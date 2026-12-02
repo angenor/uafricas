@@ -16,7 +16,7 @@ use uuid::Uuid;
 use crate::errors::ApiErreur;
 use crate::middleware::admin::AdminUtilisateur;
 use crate::models::engagement_cadeau::*;
-use crate::services::audit;
+use crate::services::{audit, paiement};
 use crate::verifier_permission;
 use crate::ApiResponse;
 
@@ -435,6 +435,14 @@ pub async fn modifier_parametres(
     if devise.len() != 3 {
         return Err(ApiErreur::Validation(
             "La devise doit être un code ISO de 3 lettres (XOF, EUR…).".to_string(),
+        ));
+    }
+    // Activer le « paiement réel » avant le branchement de CinetPay ferait
+    // disparaître le bandeau de simulation pour des paiements toujours fictifs.
+    if body.paiement_reel_actif && !paiement::PAIEMENT_REEL_DISPONIBLE {
+        return Err(ApiErreur::Validation(
+            "Le paiement réel n'est pas encore branché (CinetPay) : il ne peut pas être activé."
+                .to_string(),
         ));
     }
 

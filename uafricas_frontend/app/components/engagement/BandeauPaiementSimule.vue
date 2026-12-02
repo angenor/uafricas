@@ -6,10 +6,10 @@
  * trompeur : le membre croirait soutenir financièrement un auteur. Ce bandeau
  * doit donc précéder toute étape de paiement, jamais la suivre.
  *
- * Il mentionne aussi la purge à venir : les points obtenus par cadeau simulé
- * seront retirés à la mise en service de l'encaissement réel. Le dire à
- * l'avance est la seule façon que cette purge ne soit pas ressentie comme une
- * sanction arbitraire.
+ * Il dit aussi qu'un cadeau simulé ne rapporte aucun point (le serveur ne les
+ * crédite pas : l'offreur choisissant l'issue du paiement, ce serait des points
+ * gratuits), et que les cagnottes simulées seront purgées à la mise en service
+ * de l'encaissement réel.
  */
 withDefaults(defineProps<{
   /** `false` masque entièrement le bandeau (paiement réel branché). */
@@ -38,9 +38,9 @@ withDefaults(defineProps<{
       <p class="mt-0.5">
         Aucun montant n'est réellement prélevé et aucune somme n'est réellement versée.
         <template v-if="!compact">
-          Les points obtenus par cadeau pendant cette phase seront
-          <strong>retirés</strong> à la mise en service du paiement réel, ainsi que les
-          cagnottes correspondantes.
+          Les cadeaux offerts pendant cette phase <strong>ne rapportent aucun point</strong>
+          à leur destinataire. Les cagnottes correspondantes seront retirées à la mise en
+          service du paiement réel.
         </template>
       </p>
     </div>

@@ -263,11 +263,12 @@ const enregistrerParametres = async () => {
         <div class="alert alert-warning py-2 text-sm">
           <font-awesome-icon icon="fa-solid fa-triangle-exclamation" />
           <span>
-            Tant que <strong>« paiement réel »</strong> est désactivé, tout paiement est
-            <strong>simulé</strong> : les membres obtiennent gratuitement points et cagnottes.
-            C'est un risque accepté le temps de la phase de test, et la
+            Tant que le paiement réel (CinetPay) n'est pas branché, tout paiement est
+            <strong>simulé</strong> et le drapeau « paiement réel » ne peut pas être activé.
+            Un cadeau simulé ne crédite <strong>aucun point</strong> ; seules les cagnottes
+            simulées s'accumulent, et la
             <NuxtLink to="/admin/engagement/transactions" class="link">purge de fin de phase</NuxtLink>
-            en est la contrepartie : elle n'est d'ailleurs accessible qu'une fois ce drapeau activé.
+            les retirera au branchement.
           </span>
         </div>
 

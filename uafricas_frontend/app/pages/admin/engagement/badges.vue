@@ -30,16 +30,20 @@ const chargement = ref(true)
 const message = ref('')
 const erreur = ref('')
 
-/** Les 5 conditions automatiques, avec les paramètres que chacune consomme. */
+/**
+ * Les conditions automatiques proposables, avec les paramètres que chacune
+ * consomme. « Palier de popularité » n'est plus proposé : les paliers sont
+ * désactivés depuis le recadrage (35f), un tel badge ne se débloquerait jamais.
+ * Pour « N j'aime reçus », compter l'action `jaime_recu`.
+ */
 const CONDITIONS = [
   { valeur: 'actions_comptees', libelle: 'Nombre d\'actions comptées', champs: ['action', 'seuil'] },
   { valeur: 'points_categorie', libelle: 'Points dans une catégorie', champs: ['categorie', 'seuil'] },
   { valeur: 'solde_total', libelle: 'Solde total de points', champs: ['seuil'] },
   { valeur: 'niveau_atteint', libelle: 'Niveau atteint', champs: ['niveau'] },
-  { valeur: 'palier_popularite', libelle: 'Palier de popularité franchi', champs: ['seuil'] },
 ] as const
 
-const COULEURS = ['green', 'chocolat', 'amber', 'sky', 'violet', 'rose', 'slate', 'gray']
+const COULEURS = ['green', 'chocolat', 'amber', 'yellow', 'sky', 'violet', 'rose', 'slate', 'gray']
 
 const formulaire = ref(false)
 const vierge = () => ({

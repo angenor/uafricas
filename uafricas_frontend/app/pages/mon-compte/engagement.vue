@@ -46,10 +46,17 @@ onMounted(async () => {
   }
 })
 
-/** Aucun mouvement : on montre le barème plutôt qu'un écran vide (FR-015). */
+/**
+ * Aucun point gagné. Se lit sur le TOTAL et non sur le nombre de catégories :
+ * une partie de jeu écrit une ligne à 0 point, qui faisait apparaître une
+ * catégorie « Activités » vide et masquait le barème d'un membre sans point.
+ */
 const aucunPoint = computed(
-  () => !chargement.value && (ventilation.value?.categories.length ?? 0) === 0,
+  () => !chargement.value && (ventilation.value?.total_gagne ?? 0) === 0,
 )
+
+/** Au moins un mouvement, même à 0 point : la ventilation et l'historique ont un sens. */
+const aDesMouvements = computed(() => (ventilation.value?.categories.length ?? 0) > 0)
 
 /** Le barème regroupé par catégorie, pour l'état vide pédagogique. */
 const baremeParCategorie = computed(() => {
@@ -103,9 +110,18 @@ const baremeParCategorie = computed(() => {
       <div v-else class="flex flex-col gap-8">
         <EngagementResumeEngagement :compte="compte" />
 
-        <!-- État vide pédagogique : le barème vient de l'API, jamais du code front -->
-        <section v-if="aucunPoint" class="space-y-4">
-          <div class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
+        <template v-if="aDesMouvements">
+          <EngagementVentilationCategories :ventilation="ventilation" />
+        </template>
+
+        <EngagementMesBadges />
+
+        <!--
+          Le barème reste visible en permanence : savoir comment gagner des points
+          ne sert pas qu'au premier jour. Il vient de l'API, jamais du code front.
+        -->
+        <section class="space-y-4">
+          <div v-if="aucunPoint" class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
             <font-awesome-icon icon="fa-solid fa-seedling" class="text-4xl text-af-vert" />
             <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">
               Vous n'avez pas encore de points
@@ -115,6 +131,9 @@ const baremeParCategorie = computed(() => {
               validée, votre solde, votre statut et votre historique apparaîtront ici.
             </p>
           </div>
+          <h2 v-else class="text-[17px]/[1.4] font-bold text-af-encre">
+            Comment gagner des points
+          </h2>
 
           <ul v-if="baremeParCategorie.length > 0" class="grid gap-3 sm:grid-cols-2">
             <li
@@ -145,11 +164,7 @@ const baremeParCategorie = computed(() => {
           </ul>
         </section>
 
-        <template v-else>
-          <EngagementVentilationCategories :ventilation="ventilation" />
-          <EngagementMesBadges />
-          <EngagementHistoriquePoints :categories="ventilation?.categories ?? []" />
-        </template>
+        <EngagementHistoriquePoints v-if="aDesMouvements" :categories="ventilation?.categories ?? []" />
 
         <!--
           Cagnotte et cadeaux reçus (feature 008). Placés ici plutôt que sur une

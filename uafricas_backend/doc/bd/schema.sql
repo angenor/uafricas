@@ -230,6 +230,10 @@
 -- `jeu` (types de réponse, concours, confrontations). Suppose 37_jeu.sql.
 \ir schemas/38_jeu_concours.sql
 
+-- Assainissement de l'engagement (Lot 0) : plafonds, badges recâblés, paiement
+-- réel verrouillé. Données seulement. Suppose 35c à 35g.
+\ir schemas/39_engagement_assainissement.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

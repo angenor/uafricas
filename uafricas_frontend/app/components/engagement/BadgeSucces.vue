@@ -33,6 +33,7 @@ const CLASSES: Record<string, { fond: string, texte: string, anneau: string }> =
   green: { fond: 'bg-custom-green/10', texte: 'text-custom-green', anneau: 'ring-custom-green/30' },
   chocolat: { fond: 'bg-custom-chocolat/10', texte: 'text-custom-chocolat', anneau: 'ring-custom-chocolat/30' },
   amber: { fond: 'bg-amber-50', texte: 'text-amber-700', anneau: 'ring-amber-200' },
+  yellow: { fond: 'bg-yellow-50', texte: 'text-yellow-700', anneau: 'ring-yellow-300' },
   sky: { fond: 'bg-sky-50', texte: 'text-sky-700', anneau: 'ring-sky-200' },
   violet: { fond: 'bg-violet-50', texte: 'text-violet-700', anneau: 'ring-violet-200' },
   rose: { fond: 'bg-rose-50', texte: 'text-rose-600', anneau: 'ring-rose-200' },
