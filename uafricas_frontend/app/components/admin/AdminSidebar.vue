@@ -139,6 +139,7 @@ const sidebarSections: SidebarSection[] = [
       { label: 'Épreuves', faIcon: 'circle-question', route: '/admin/activites/epreuves' },
       { label: 'Revue', faIcon: 'list-check', route: '/admin/activites/revue' },
       { label: 'Concours', faIcon: 'images', route: '/admin/activites/concours' },
+      { label: 'Batailles', faIcon: 'hand-fist', route: '/admin/activites/batailles' },
       { label: 'Participations', faIcon: 'image', route: '/admin/activites/participations' },
       { label: 'Défis', faIcon: 'calendar-days', route: '/admin/activites/defis' },
       { label: 'Saisons', faIcon: 'trophy', route: '/admin/activites/saisons' },

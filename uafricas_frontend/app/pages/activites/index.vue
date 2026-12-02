@@ -173,6 +173,20 @@ onMounted(async () => {
       <!-- Concours ouverts (feature 014) : absent s'il n'y en a aucun -->
       <JeuConcoursEnCours />
 
+      <!-- Batailles photo « Qui l'emporte ? » (feature 016) -->
+      <section class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">
+        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
+          <font-awesome-icon icon="fa-solid fa-fire" />
+        </span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Qui l'emporte ?</h2>
+          <p class="text-[14px]/[1.5] text-af-corps">
+            Deux photos, un vote : la gagnante reste et affronte la suivante.
+          </p>
+        </div>
+        <AfricansBouton icone="fa-solid fa-fire" vers="/activites/batailles">Voir les batailles</AfricansBouton>
+      </section>
+
       <!-- Duels entre amis -->
       <section class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">
         <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">

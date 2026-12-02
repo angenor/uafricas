@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -288,6 +288,20 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/engagement/mise-en-avant", web::post().to(admin::engagement::mettre_en_avant))
                     .route("/engagement/mise-en-avant/{type_objet}/{objet_id}", web::get().to(admin::engagement::statut_mise_en_avant))
                     .route("/engagement/mise-en-avant/{type_objet}/{objet_id}", web::delete().to(admin::engagement::retirer_mise_en_avant))
+                    // ── Batailles photo (feature 016) : `sources` AVANT `{id}`.
+                    .route("/jeu/batailles", web::get().to(admin::jeu_bataille::lister))
+                    .route("/jeu/batailles", web::post().to(admin::jeu_bataille::creer))
+                    .route("/jeu/batailles/sources", web::get().to(admin::jeu_bataille::sources))
+                    .route("/jeu/batailles/{id}", web::get().to(admin::jeu_bataille::obtenir))
+                    .route("/jeu/batailles/{id}", web::put().to(admin::jeu_bataille::modifier))
+                    .route("/jeu/batailles/{id}", web::delete().to(admin::jeu_bataille::supprimer))
+                    .route("/jeu/batailles/{id}/publier", web::post().to(admin::jeu_bataille::publier))
+                    .route("/jeu/batailles/{id}/suspendre", web::post().to(admin::jeu_bataille::suspendre))
+                    .route("/jeu/batailles/{id}/reprendre", web::post().to(admin::jeu_bataille::reprendre))
+                    .route("/jeu/batailles/{id}/photos", web::post().to(admin::jeu_bataille::ajouter_photo))
+                    .route("/jeu/batailles/{id}/photos/ordre", web::put().to(admin::jeu_bataille::reordonner))
+                    .route("/jeu/batailles/{id}/photos/{photo_id}", web::delete().to(admin::jeu_bataille::retirer_photo))
+                    .route("/jeu/batailles/{id}/suivi", web::get().to(admin::jeu_bataille::suivi))
                     // ── Activités ludiques (feature 013) ────────────────────
                     .route("/jeu/modules", web::get().to(admin::jeu::lister_modules))
                     .route("/jeu/modules/{code}", web::patch().to(admin::jeu::modifier_module))
@@ -668,6 +682,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/jeu")
                     .route("/modules", web::get().to(jeu::lister_modules))
+                    // Le jeu dans le fil (feature 016).
+                    .route("/fil", web::get().to(jeu_fil::fil))
+                    .route("/fil/vrai-ou-fake/{epreuve_id}/repondre", web::post().to(jeu_fil::repondre_vrai_ou_fake))
+                    .route("/batailles", web::get().to(jeu_fil::lister_batailles))
+                    .route("/batailles/{id}", web::get().to(jeu_fil::obtenir_bataille))
+                    .route("/batailles/{id}/voter", web::post().to(jeu_fil::voter))
                     // Concours (feature 014) : `mes-participations` AVANT `{id}`.
                     .route("/concours", web::get().to(jeu_concours::lister_concours))
                     .route("/concours/mes-participations", web::get().to(jeu_concours::mes_participations))

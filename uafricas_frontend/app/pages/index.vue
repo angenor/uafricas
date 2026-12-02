@@ -16,6 +16,8 @@ import type { ExpertAPI } from '~/composables/useExperts'
 import type { AuteurAfricanitesAPI } from '~/composables/useAfricanite'
 import type { MembreAPI } from '~/composables/useMembres'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
+import type { CarteJeuAPI } from '~/composables/useJeuFil'
+import { intercalerCartesJeu } from '~/utils/intercalerCartesJeu'
 
 /**
  * Fil d'actualité : le mur unique de la plateforme, porté sur le gabarit de la
@@ -43,7 +45,7 @@ useHead({
   title: 'Publications de la Communauté | AfricanS',
 })
 
-type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert'
+type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
 
 interface BasePublication {
   key: string
@@ -168,7 +170,10 @@ const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
   { value: 'annonce', label: 'Afromarket', icone: 'fa-solid fa-store' },
   { value: 'sabbatique', label: 'Sabbafrica', icone: 'fa-solid fa-plane' },
   { value: 'expert', label: 'Diapertise', icone: 'fa-solid fa-user-tie' },
-  { value: 'afrolang_direct', label: 'En direct', icone: 'fa-solid fa-video' }]
+  { value: 'afrolang_direct', label: 'En direct', icone: 'fa-solid fa-video' },
+  // Cartes de jeu (feature 016) : elles ne vivent pas dans `publications`,
+  // ce filtre ne montre qu'elles.
+  { value: 'activites', label: 'Activités', icone: 'fa-solid fa-gamepad' }]
 
 /**
  * Onglets de la maquette. « Pour vous » garde l'ordre du fil : le plus récent
@@ -189,6 +194,15 @@ const erreurChargement = ref<string | null>(null)
 // APIs
 const { erreur: erreurCodimoi, listerPosts, creerPost, reagir, listerCommentaires, creerCommentaire } = useCodiMoi()
 const { getContributions, listerPartagesContributions } = useGouvernance()
+const { chargerCartes: chargerCartesJeu } = useJeuFil()
+const route = useRoute()
+
+/**
+ * Cartes de jeu du fil (feature 016) : une 14ᵉ source, chargée à part et en
+ * échec silencieux (FR-026). Elles ne sont pas des publications : la page les
+ * INTERCALE après tri et filtres (`intercalerCartesJeu`).
+ */
+const cartesJeu = ref<CarteJeuAPI[]>([])
 const { listerPartagesFiches, listerPartagesElements } = useOpportuniteAfrique()
 const { listerPartagesProfils } = useMembres()
 const { listerPartagesVideos } = useVidafrica()
@@ -284,6 +298,7 @@ const compteurs = computed<Record<FiltreValue, number>>(() => {
     annonce: 0,
     sabbatique: 0,
     expert: 0,
+    activites: cartesJeu.value.length,
   }
   // `Record<FiltreValue, number>` DEVRAIT interdire d'oublier une clé, mais le
   // build Nuxt ne typecheck pas : une clé manquante passait, et `c[…]++` sur
@@ -393,6 +408,19 @@ function engagementDe(pub: Publication): number {
 const publicationsAffichees = computed<Publication[]>(() => {
   if (ongletActif.value === 'pour-vous') return publicationsFiltrees.value
   return [...publicationsFiltrees.value].sort((a, b) => engagementDe(b) - engagementDe(a))
+})
+
+/**
+ * Le fil tel qu'il s'affiche : publications et cartes de jeu intercalées.
+ * Le filtre « Activités » ne montre que les cartes ; un filtre thématique, une
+ * recherche ou un pays n'en montrent aucune (FR-023).
+ */
+const filAffiche = computed(() => {
+  if (activeFilter.value === 'activites') {
+    return cartesJeu.value.map(c => ({ genre: 'jeu' as const, valeur: c }))
+  }
+  const avecJeu = activeFilter.value === 'tous' && !recherche.value && !paysSelectionne.value
+  return intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
 })
 
 /**
@@ -520,6 +548,8 @@ const copierLien = (chemin: string) => {
 const chargerTout = async () => {
   loading.value = true
   erreurChargement.value = null
+  // En parallèle du reste, sans jamais bloquer ni casser le fil.
+  chargerCartesJeu().then((c) => { cartesJeu.value = c }).catch(() => { cartesJeu.value = [] })
 
   const [resCodimoi, resGouv, resPartages, resPartagesElements, resPartagesProfils, resPartagesContrib, resPartagesVideos, resPartagesMedias, resSalles, resAvis, resAnnonces, resSabbatiques, resExperts] = await Promise.allSettled([
     listerPosts({ page: 1, par_page: 30 }),
@@ -1028,6 +1058,17 @@ onMounted(async () => {
   await initAuth()
   await chargerTout()
 
+  // Retour de connexion sur une carte de jeu (`#carte-jeu-…`, research R11) :
+  // les cartes arrivent après le fil, on attend leur rendu pour défiler.
+  if (route.hash.startsWith('#carte-jeu-')) {
+    const cible = route.hash.slice(1)
+    for (let essai = 0; essai < 20; essai++) {
+      const el = document.getElementById(cible)
+      if (el) { el.scrollIntoView({ block: 'center' }); break }
+      await new Promise(r => setTimeout(r, 150))
+    }
+  }
+
   // Suggestions du rail : publiques, elles ne dépendent pas de la session.
   const liste = await listerMembres({ par_page: 5 })
   if (liste) membresDecouverte.value = liste.membres
@@ -1101,8 +1142,16 @@ onMounted(async () => {
         </AfricansBouton>
       </div>
 
-      <div v-else-if="publicationsAffichees.length" class="flex flex-col gap-6">
-        <template v-for="pub in publicationsAffichees" :key="pub.key">
+      <div v-else-if="filAffiche.length" class="flex flex-col gap-6">
+        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.valeur.key">
+          <!-- Cartes de jeu (feature 016). -->
+          <template v-if="element.genre === 'jeu'">
+            <JeuFilCarteBatailleFil v-if="element.valeur.type === 'bataille'" :carte="element.valeur" />
+            <JeuFilCarteVraiOuFakeFil v-else-if="element.valeur.type === 'vrai_ou_fake'" :carte="element.valeur" />
+            <JeuFilCarteResultatJeuFil v-else :carte="element.valeur" />
+          </template>
+          <template v-else>
+          <template v-for="pub in [element.valeur]" :key="pub.key">
           <!-- Publication Codimoi : la carte du module, telle quelle. -->
           <CodiMoiCartePost
             v-if="pub.source === 'codimoi'"
@@ -1157,6 +1206,8 @@ onMounted(async () => {
 
           <!-- Les six sources de partage : une seule et même carte. -->
           <PublicationsCartePartage v-else v-bind="partageEn(pub)!" />
+          </template>
+          </template>
         </template>
       </div>
 

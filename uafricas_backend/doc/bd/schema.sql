@@ -234,6 +234,10 @@
 -- réel verrouillé. Données seulement. Suppose 35c à 35g.
 \ir schemas/39_engagement_assainissement.sql
 
+-- Le jeu entre dans le fil (feature 016) : batailles photo, cadre de partie
+-- « fil ». Suppose 37_jeu.sql.
+\ir schemas/40_jeu_fil.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

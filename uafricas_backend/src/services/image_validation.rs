@@ -254,6 +254,58 @@ pub fn normaliser_photo(
     Ok((out, format_sortie, nl, nh))
 }
 
+/// Grand format et vignette d'une photo de bataille (feature 016, research R8).
+///
+/// Contrairement à `normaliser_photo`, qui garde les octets d'origine d'une
+/// image déjà petite (et donc ses métadonnées), l'image est TOUJOURS décodée
+/// puis réencodée en JPEG : aucune donnée EXIF ni coordonnée GPS ne survit.
+/// Grand format : 1 600 px de côté au plus. Vignette : 480 px de large, pour
+/// le fil (FR-027).
+pub fn photo_et_vignette(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>), ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_ENTREE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_ENTREE,
+        });
+    }
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+
+    let img = image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+
+    let encoder = |image: &image::DynamicImage, qualite: u8| -> Result<Vec<u8>, ErreurValidationPhoto> {
+        let mut out = Vec::new();
+        JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), qualite)
+            .encode_image(image)
+            .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+        Ok(out)
+    };
+
+    let (l, h) = rgb.dimensions();
+    let grand = if l > 1600 || h > 1600 {
+        rgb.resize(1600, 1600, image::imageops::FilterType::Lanczos3)
+    } else {
+        rgb.clone()
+    };
+    let vignette = if l > 480 {
+        rgb.resize(480, u32::MAX, image::imageops::FilterType::Triangle)
+    } else {
+        rgb
+    };
+
+    Ok((encoder(&grand, 82)?, encoder(&vignette, 72)?))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
