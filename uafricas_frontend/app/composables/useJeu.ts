@@ -105,6 +105,10 @@ export interface CorrectionAPI extends SolutionAPI {
   lien: string | null
   score_gagne: number
   signalable: boolean
+  /** Auteur et licence du média (« Photo : … · CC BY-SA 4.0 »), montrés après la réponse seulement. */
+  credit_media?: string
+  /** Page d'origine du média, pour l'attribution. */
+  source_media?: string
 }
 
 export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape'

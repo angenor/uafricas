@@ -50,6 +50,22 @@
             </p>
           </div>
 
+          <!-- Attribution exigée par les licences CC BY / BY-SA. Elle ne vient
+               qu'avec la correction : le nom d'un auteur ou d'un fichier dit
+               souvent la réponse. -->
+          <p v-if="correction.credit_media" class="text-[12px]/[1.4] text-af-atone">
+            {{ correction.credit_media }}
+            <template v-if="correction.source_media">
+              ·
+              <a
+                :href="correction.source_media"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline underline-offset-2 hover:text-af-chocolat"
+              >source</a>
+            </template>
+          </p>
+
           <div
             v-if="correction.lien || correction.signalable"
             class="flex flex-wrap items-center gap-x-6 gap-y-2"

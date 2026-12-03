@@ -117,13 +117,18 @@ pub struct EpreuveRow {
     pub forme: Option<String>,
     /// Le pays dont parle l'épreuve.
     pub pays_id: Option<Uuid>,
+    /// Auteur et licence du média (migration 46) : montrés à la correction
+    /// seulement, ils trahiraient souvent la réponse avec la question.
+    pub media_credit: Option<String>,
+    pub media_source_url: Option<String>,
 }
 
 /// La SEULE liste de colonnes d'une épreuve : toute lecture d'[`EpreuveRow`]
 /// passe par elle, une colonne ajoutée ne peut donc être oubliée nulle part.
 pub const EPREUVE_COLONNES: &str = "e.id, e.module_code, e.enonce, e.media_type, e.media_url, \
      e.propositions, e.bonne_reponse, e.explication, e.difficulte, e.type_source, e.source_id, \
-     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id";
+     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id, \
+     e.media_credit, e.media_source_url";
 
 /// Une proposition telle qu'elle est servie : `cle` est son rang d'origine dans
 /// l'épreuve. Il ne révèle rien, le client ne sait pas lequel est le bon.
@@ -217,6 +222,12 @@ pub struct Correction {
     pub lien: Option<String>,
     pub score_gagne: i32,
     pub signalable: bool,
+    /// Crédit du média de l'épreuve (auteur · licence), s'il en a un.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub credit_media: Option<String>,
+    /// Page d'origine du média, pour l'attribution CC BY.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_media: Option<String>,
 }
 
 // ─── Parties ─────────────────────────────────────────────────────────────────

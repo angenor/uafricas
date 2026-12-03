@@ -598,6 +598,8 @@ async fn correction_existante(
         explication: epreuve.explication,
         lien,
         score_gagne,
+        credit_media: epreuve.media_credit,
+        source_media: epreuve.media_source_url,
     }))
 }
 
@@ -791,6 +793,8 @@ async fn inscrire_reponse(
         lien,
         score_gagne,
         signalable,
+        credit_media: epreuve.media_credit,
+        source_media: epreuve.media_source_url,
     })
 }
 
