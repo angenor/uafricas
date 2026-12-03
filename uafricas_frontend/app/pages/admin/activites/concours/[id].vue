@@ -39,6 +39,9 @@ const formVide = (): ConcoursForm => ({
   jury_delai_jours: 7,
   prime_participation: null,
   prime_podium: null,
+  mode: 'aveugle',
+  taille_tableau: null,
+  duree_tour_heures: null,
 })
 
 const form = ref<ConcoursForm>(formVide())
@@ -61,6 +64,7 @@ const remplir = (c: ConcoursAdminAPI) => {
     votes_max: c.votes_max, presentations_min: c.presentations_min, jury: c.jury,
     jury_finalistes: c.jury_finalistes, jury_delai_jours: c.jury_delai_jours,
     prime_participation: c.prime_participation, prime_podium: c.prime_podium,
+    mode: c.mode, taille_tableau: c.taille_tableau, duree_tour_heures: c.duree_tour_heures,
   }
 }
 

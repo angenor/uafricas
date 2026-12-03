@@ -50,6 +50,10 @@ pub async fn cartes_du_fil(pool: &PgPool, lecteur: Option<Uuid>) -> Vec<CarteJeu
         }
         Err(e) => log::error!("Fil de jeu : résultats de bataille indisponibles : {e}"),
     }
+    match cartes_match_tournoi(pool, lecteur).await {
+        Ok(c) => cartes.extend(c),
+        Err(e) => log::error!("Fil de jeu : matchs de tournoi indisponibles : {e}"),
+    }
     match carte_podium(pool).await {
         Ok(Some(c)) => cartes.push(c),
         Ok(None) => {}
@@ -427,4 +431,27 @@ async fn cartes_duel(pool: &PgPool, lecteur: Uuid) -> Result<Vec<CarteJeu>, sqlx
         });
     }
     Ok(cartes)
+}
+
+// ─── Matchs de tournoi (feature 017) ─────────────────────────────────────────
+
+const MAX_MATCHS_TOURNOI: usize = 2;
+
+/// Au plus 2 matchs ouverts, d'abord ceux où le lecteur n'a pas voté ; jamais
+/// un match où figure sa propre photo (FR-025).
+async fn cartes_match_tournoi(pool: &PgPool, lecteur: Option<Uuid>) -> Result<Vec<CarteJeu>, ApiErreur> {
+    let mut matchs = crate::services::jeu_tournoi::matchs_ouverts(pool, lecteur).await?;
+    matchs.sort_by_key(|(_, m, _)| m.mon_vote.is_some());
+    Ok(matchs
+        .into_iter()
+        .take(MAX_MATCHS_TOURNOI)
+        .map(|(c, m, libelle)| CarteJeu::MatchTournoi {
+            id: format!("match:{}", m.id),
+            carte: CarteMatchTournoi {
+                concours: ConcoursBref { id: c.id, titre: c.titre },
+                tour_libelle: libelle,
+                match_: m,
+            },
+        })
+        .collect())
 }

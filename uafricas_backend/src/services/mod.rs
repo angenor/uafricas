@@ -13,6 +13,7 @@ pub mod jeu_bataille;
 pub mod jeu_concours;
 pub mod jeu_fil;
 pub mod jeu_ligue;
+pub mod jeu_tournoi;
 pub mod jeu_derivation;
 pub mod matching;
 pub mod messagerie_sse;

@@ -40,6 +40,13 @@ pub struct ConcoursRequest {
     pub prime_participation: Option<i16>,
     #[serde(default)]
     pub prime_podium: Option<Vec<i16>>,
+    /// `aveugle` (par défaut) ou `tournoi` (feature 017).
+    #[serde(default)]
+    pub mode: Option<String>,
+    #[serde(default)]
+    pub taille_tableau: Option<i16>,
+    #[serde(default)]
+    pub duree_tour_heures: Option<i16>,
 }
 
 fn format_par_defaut() -> String {
@@ -109,6 +116,31 @@ impl ConcoursRequest {
                 return Err("Primes du podium : trois montants positifs, du premier au troisième, sans augmenter".into());
             }
         }
+        // Mode tournoi : taille du tableau et durée d'un tour, avec leurs
+        // défauts ; en mode aveugle, ni l'une ni l'autre (CHECK en base).
+        let mode = self.mode.as_deref().map(str::trim).unwrap_or("aveugle").to_string();
+        match mode.as_str() {
+            "aveugle" => {
+                self.taille_tableau = None;
+                self.duree_tour_heures = None;
+            }
+            "tournoi" => {
+                let taille = self.taille_tableau.unwrap_or(16);
+                if ![8, 16, 32].contains(&taille) {
+                    return Err("Taille du tableau : 8, 16 ou 32 photos".into());
+                }
+                let duree = self.duree_tour_heures.unwrap_or(24);
+                if !(12..=72).contains(&duree) {
+                    return Err("Durée d'un tour : de 12 à 72 heures".into());
+                }
+                self.taille_tableau = Some(taille);
+                self.duree_tour_heures = Some(duree);
+                // Un tournoi a besoin d'au moins quatre photos (FR-019).
+                self.minimum_participations = Some(self.minimum_participations.unwrap_or(4).max(4));
+            }
+            _ => return Err("Mode : vote à l'aveugle ou tournoi".into()),
+        }
+        self.mode = Some(mode);
         Ok(self)
     }
 }

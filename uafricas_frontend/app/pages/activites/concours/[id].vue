@@ -138,14 +138,15 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
       <template v-else>
         <header class="flex flex-col gap-3">
           <p class="text-[13px]/[1.3] font-bold uppercase tracking-wide text-af-atone">
-            Bataille de photos<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
+            {{ concours.mode === 'tournoi' ? `Tournoi de photos · tableau de ${concours.taille_tableau}` : 'Bataille de photos' }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
           </p>
           <h1 class="text-[26px]/[1.25] font-bold text-af-encre">{{ concours.titre }}</h1>
           <p class="max-w-3xl text-[16px]/[1.6] text-af-corps">{{ concours.theme }}</p>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]/[1.4] text-af-corps">
             <AfricansEtiquette :ton="phase === 'vote' ? 'vert' : 'gris'">{{ LIBELLES_PHASE_PUBLIQUE[concours.phase] }}</AfricansEtiquette>
             <span v-if="phase === 'appel'">Dépôts jusqu'au {{ dateLongue(concours.vote_debut) }}</span>
-            <span v-else-if="phase === 'vote'">Vote jusqu'au {{ dateLongue(concours.vote_fin) }}</span>
+            <span v-else-if="phase === 'vote'">{{ concours.mode === 'tournoi' ? 'Qualification' : 'Vote' }} jusqu'au {{ dateLongue(concours.vote_fin) }}</span>
+            <span v-else-if="phase === 'tableau'">Un tour toutes les {{ concours.duree_tour_heures }} heures</span>
             <span>{{ concours.participations_publiees }} photo{{ concours.participations_publiees > 1 ? 's' : '' }} publiée{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
           </div>
         </header>
@@ -218,6 +219,16 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
             <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter pour voter</AfricansBouton>
           </div>
           <JeuReglesVote />
+        </section>
+
+        <!-- Tournoi (feature 017) : le tableau, pendant les tours puis après -->
+        <section v-if="concours.mode === 'tournoi' && ['tableau', 'deliberation', 'resultats'].includes(phase)" class="flex flex-col gap-3">
+          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">Le tableau</h2>
+          <p class="text-[13px]/[1.4] text-af-atone">
+            La photo qui a le plus de voix passe au tour suivant ; à égalité, la meilleure tête de série.
+            Les auteurs restent anonymes jusqu'aux résultats.
+          </p>
+          <JeuTableauTournoi :concours-id="concours.id" />
         </section>
 
         <!-- Résultats : le podium, puis toute la galerie classée -->

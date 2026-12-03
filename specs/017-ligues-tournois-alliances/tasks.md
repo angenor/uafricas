@@ -47,19 +47,19 @@
 
 **Test** : quickstart §4.
 
-- [ ] T013 [US4] Dans `B/src/models/jeu_concours.rs` : colonnes du mode, `Phase::Tableau`, et `phase()` sensible au mode et à `qualification` / `tableau_fin_at`.
-- [ ] T014 [US4] Créer `B/src/services/jeu_tournoi.rs` avec :
+- [X] T013 [US4] Dans `B/src/models/jeu_concours.rs` : colonnes du mode, `Phase::Tableau`, et `phase()` sensible au mode et à `qualification` / `tableau_fin_at`.
+- [X] T014 [US4] Créer `B/src/services/jeu_tournoi.rs` avec :
   - `constituer` (qualification ou tirage, têtes de série, exemptions) ;
   - `resoudre_tableau`, sous `FOR UPDATE` du concours : trancher les matchs échus et ouvrir le tour suivant, ou fixer `tableau_fin_at` ;
   - `voter` (anti-auteur, voix comptée, idempotent) ;
   - `tableau_public` ;
   - `lignes_resultats`.
-- [ ] T015 [US4] Dans `B/src/services/jeu_concours.rs` : `resoudre_concours` appelle `resoudre_tableau` en mode tournoi, et `etablir_resultats` produit ses lignes avec `lignes_resultats` en mode tournoi.
-- [ ] T016 [US4] Ajouter `GET /jeu/concours/{id}/tableau` et `POST /jeu/concours/{id}/matchs/{mid}/voter` (avec `noter_activite`) dans `B/src/handlers/jeu_concours.rs`, et les routes. Accepter les champs du mode dans `B/src/handlers/admin/jeu_concours.rs` et ses modèles.
-- [ ] T017 [US5] Ajouter les cartes `match_tournoi` (2 au plus, d'abord les matchs non votés) dans `B/src/services/jeu_fil.rs` et `B/src/models/jeu_bataille.rs`.
-- [ ] T018 [P] [US4] Front, données : types et appels (tableau, voter un match) dans `F/composables/useConcours.ts` ; champs du mode dans `F/composables/useAdminConcours.ts` et le formulaire `F/pages/admin/activites/concours/…`.
-- [ ] T019 [US4] Front, tableau : créer `F/components/jeu/TableauTournoi.vue` et `MatchTournoi.vue`, et les afficher dans `F/pages/activites/concours/[id].vue` en mode tournoi.
-- [ ] T020 [US5] Front, fil : créer `F/components/jeu/fil/CarteMatchTournoiFil.vue`, et ajouter son type et son rendu dans `F/composables/useJeuFil.ts` et `F/pages/index.vue`.
+- [X] T015 [US4] Dans `B/src/services/jeu_concours.rs` : `resoudre_concours` appelle `resoudre_tableau` en mode tournoi, et `etablir_resultats` produit ses lignes avec `lignes_resultats` en mode tournoi.
+- [X] T016 [US4] Ajouter `GET /jeu/concours/{id}/tableau` et `POST /jeu/concours/{id}/matchs/{mid}/voter` (avec `noter_activite`) dans `B/src/handlers/jeu_concours.rs`, et les routes. Accepter les champs du mode dans `B/src/handlers/admin/jeu_concours.rs` et ses modèles.
+- [X] T017 [US5] Ajouter les cartes `match_tournoi` (2 au plus, d'abord les matchs non votés) dans `B/src/services/jeu_fil.rs` et `B/src/models/jeu_bataille.rs`.
+- [X] T018 [P] [US4] Front, données : types et appels (tableau, voter un match) dans `F/composables/useConcours.ts` ; champs du mode dans `F/composables/useAdminConcours.ts` et le formulaire `F/pages/admin/activites/concours/…`.
+- [X] T019 [US4] Front, tableau : créer `F/components/jeu/TableauTournoi.vue` et `MatchTournoi.vue`, et les afficher dans `F/pages/activites/concours/[id].vue` en mode tournoi.
+- [X] T020 [US5] Front, fil : créer `F/components/jeu/fil/CarteMatchTournoiFil.vue`, et ajouter son type et son rendu dans `F/composables/useJeuFil.ts` et `F/pages/index.vue`.
 
 ## Phase 5 : US6 (page Activités)
 

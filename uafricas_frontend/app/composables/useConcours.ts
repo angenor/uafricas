@@ -6,7 +6,7 @@
  * `ParticipationAnonymeAPI` n'a pas de champ auteur.
  */
 
-export type PhaseConcoursPublique = 'appel' | 'vote' | 'deliberation' | 'resultats' | 'annule'
+export type PhaseConcoursPublique = 'appel' | 'vote' | 'tableau' | 'deliberation' | 'resultats' | 'annule'
 export type EtatMaParticipation = 'en_attente' | 'publiee' | 'rejetee' | 'retiree' | 'suspendue'
 
 export interface MaParticipationAPI {
@@ -35,6 +35,12 @@ export interface ConcoursPublicAPI {
   jury: boolean
   motif_annulation: string | null
   participations_publiees: number
+  /** `aveugle` ou `tournoi` (feature 017). */
+  mode: 'aveugle' | 'tournoi'
+  taille_tableau: number | null
+  duree_tour_heures: number | null
+  /** En mode tournoi : une qualification par vote à l'aveugle a-t-elle lieu ? */
+  qualification: boolean | null
   /** Présent seulement pour un membre connecté. */
   moi?: {
     participations: MaParticipationAPI[]
@@ -88,9 +94,40 @@ export type TirageAPI =
   }
   | { termine: true, raison: 'toutes_vues' | 'plafond', votes_exprimes: number }
 
+/** Une photo d'un match de tournoi : jamais son auteur avant les résultats. */
+export interface PhotoMatchAPI {
+  participation_id: string
+  media_url: string
+  legende: string | null
+  seed: number | null
+}
+
+export interface MatchTournoiAPI {
+  id: string
+  tour: number
+  position: number
+  a: PhotoMatchAPI | null
+  b: PhotoMatchAPI | null
+  ouvert: boolean
+  echeance_at: string | null
+  /** Seulement pour qui a voté, ou une fois le match tranché. */
+  voix_a?: number
+  voix_b?: number
+  vainqueur_id: string | null
+  mon_vote: string | null
+  /** Le lecteur est l'auteur d'une des deux photos : il ne vote pas. */
+  ma_photo: boolean
+}
+
+export interface TableauTournoiAPI {
+  tours: { tour: number, libelle: string, matchs: MatchTournoiAPI[] }[]
+  nombre_tours: number
+}
+
 export const LIBELLES_PHASE_PUBLIQUE: Record<PhaseConcoursPublique, string> = {
   appel: 'Appel à participation',
   vote: 'Vote en cours',
+  tableau: 'Tournoi en cours',
   deliberation: 'Délibération du jury',
   resultats: 'Résultats',
   annule: 'Annulé',
@@ -185,5 +222,12 @@ export const useConcours = () => {
   const signaler = (id: string, pid: string, motif: string) =>
     appel<{ signale: boolean }>(`/${id}/participations/${pid}/signaler`, { method: 'POST', body: { motif } })
 
-  return { lister, obtenir, galerie, deposer, remplacer, retirer, mesParticipations, confrontation, voter, signaler }
+  /** Tableau d'un concours tournoi (feature 017). */
+  const tableau = (id: string) => appel<TableauTournoiAPI>(`/${id}/tableau`)
+
+  /** Vote dans un match ouvert du tableau ; renvoie le match à jour. */
+  const voterMatch = (id: string, matchId: string, choixId: string) =>
+    appel<MatchTournoiAPI>(`/${id}/matchs/${matchId}/voter`, { method: 'POST', body: { choix_id: choixId } })
+
+  return { lister, obtenir, galerie, deposer, remplacer, retirer, mesParticipations, confrontation, voter, signaler, tableau, voterMatch }
 }

@@ -42,13 +42,22 @@ pub struct ConcoursRow {
     pub delibere_at: Option<DateTime<Utc>>,
     pub resultats_at: Option<DateTime<Utc>>,
     pub created_at: DateTime<Utc>,
+    // ── Mode tournoi (feature 017, research R6) ──
+    pub mode: String,
+    pub taille_tableau: Option<i16>,
+    pub duree_tour_heures: Option<i16>,
+    /// Figé à la constitution du tableau : une qualification a-t-elle eu lieu ?
+    pub qualification: Option<bool>,
+    pub tableau_debut_at: Option<DateTime<Utc>>,
+    pub tableau_fin_at: Option<DateTime<Utc>>,
 }
 
 pub const CONCOURS_COLONNES: &str = "c.id, c.format, c.titre, c.theme, c.reglement, c.rattachement, \
      c.image_url, c.appel_debut, c.vote_debut, c.vote_fin, c.participations_max, \
      c.minimum_participations, c.votes_max, c.presentations_min, c.jury, c.jury_finalistes, \
      c.jury_delai_jours, c.prime_participation, c.prime_podium, c.etat, c.motif_annulation, \
-     c.podium_jury, c.delibere_at, c.resultats_at, c.created_at";
+     c.podium_jury, c.delibere_at, c.resultats_at, c.created_at, c.mode, c.taille_tableau, \
+     c.duree_tour_heures, c.qualification, c.tableau_debut_at, c.tableau_fin_at";
 
 /// La phase d'un concours, CALCULÉE à la lecture d'après ses dates et son état :
 /// elle n'est jamais stockée (research D6).
@@ -58,6 +67,8 @@ pub enum Phase {
     AVenir,
     Appel,
     Vote,
+    /// Mode tournoi : le tableau à élimination directe est en cours.
+    Tableau,
     Deliberation,
     Resultats,
     Annule,
@@ -69,6 +80,7 @@ impl Phase {
             Phase::AVenir => "a_venir",
             Phase::Appel => "appel",
             Phase::Vote => "vote",
+            Phase::Tableau => "tableau",
             Phase::Deliberation => "deliberation",
             Phase::Resultats => "resultats",
             Phase::Annule => "annule",
@@ -88,10 +100,29 @@ impl ConcoursRow {
             return Phase::Resultats;
         }
         if maintenant < self.appel_debut {
-            Phase::AVenir
-        } else if maintenant < self.vote_debut {
-            Phase::Appel
-        } else if maintenant < self.vote_fin {
+            return Phase::AVenir;
+        }
+        if maintenant < self.vote_debut {
+            return Phase::Appel;
+        }
+        if self.mode == "tournoi" {
+            // Qualification seulement si elle a été décidée à la constitution
+            // du tableau ; tant que le tableau n'est pas constitué (lecture
+            // avant résolution), on est déjà au tableau (research R6).
+            if self.qualification == Some(true) && maintenant < self.vote_fin {
+                return Phase::Vote;
+            }
+            let Some(fin) = self.tableau_fin_at else { return Phase::Tableau };
+            return if self.jury
+                && self.delibere_at.is_none()
+                && maintenant < fin + Duration::days(i64::from(self.jury_delai_jours))
+            {
+                Phase::Deliberation
+            } else {
+                Phase::Resultats
+            };
+        }
+        if maintenant < self.vote_fin {
             Phase::Vote
         } else if self.jury
             && self.delibere_at.is_none()
@@ -145,6 +176,11 @@ pub struct ConcoursPublic {
     pub jury: bool,
     pub motif_annulation: Option<String>,
     pub participations_publiees: i64,
+    /// `aveugle` ou `tournoi` (feature 017).
+    pub mode: String,
+    pub taille_tableau: Option<i16>,
+    pub duree_tour_heures: Option<i16>,
+    pub qualification: Option<bool>,
     /// Présent seulement pour un membre connecté.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub moi: Option<MoiConcours>,

@@ -84,6 +84,10 @@ async fn vue_publique(
         jury: concours.jury,
         motif_annulation: concours.motif_annulation,
         participations_publiees: publiees,
+        mode: concours.mode,
+        taille_tableau: concours.taille_tableau,
+        duree_tour_heures: concours.duree_tour_heures,
+        qualification: concours.qualification,
         moi,
     })
 }
@@ -126,7 +130,7 @@ pub async fn lister_concours(
         let phase = concours.phase(Utc::now());
         let retenu = match filtre {
             "" => true,
-            "en_cours" => matches!(phase, Phase::Appel | Phase::Vote),
+            "en_cours" => matches!(phase, Phase::Appel | Phase::Vote | Phase::Tableau),
             "termines" => matches!(phase, Phase::Resultats | Phase::Deliberation),
             autre => phase.code() == autre,
         };
@@ -198,7 +202,7 @@ pub async fn galerie(
 
     let data = match phase {
         Phase::AVenir => return Err(ApiErreur::NonTrouve("Concours introuvable".into())),
-        Phase::Appel | Phase::Vote | Phase::Deliberation => Galerie::Anonyme(
+        Phase::Appel | Phase::Vote | Phase::Tableau | Phase::Deliberation => Galerie::Anonyme(
             sqlx::query_as::<_, ParticipationAnonyme>(
                 "SELECT id, media_type, media_url, legende FROM jeu.participation
                   WHERE concours_id = $1 AND etat = 'publiee' ORDER BY random() LIMIT 300",
@@ -662,4 +666,40 @@ pub async fn signaler(
         .await;
     }
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(serde_json::json!({ "signale": true })), error: None }))
+}
+
+// ─── Tournoi (feature 017) ───────────────────────────────────────────────────
+
+#[derive(Debug, Deserialize)]
+pub struct VoteMatchRequest {
+    pub choix_id: Uuid,
+}
+
+/// GET /api/jeu/concours/{id}/tableau — le tableau d'un concours tournoi.
+pub async fn tableau(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<Uuid>,
+) -> Result<HttpResponse, ApiErreur> {
+    let concours = cycle::resoudre_concours(pool.get_ref(), path.into_inner()).await?; // PC1
+    if concours.mode != "tournoi" || concours.phase(Utc::now()) == Phase::AVenir {
+        return Err(ApiErreur::NonTrouve("Ce concours n'a pas de tableau".into()));
+    }
+    let lecteur = crate::handlers::jeu::joueur_optionnel(&req);
+    let tableau = crate::services::jeu_tournoi::tableau_public(pool.get_ref(), &concours, lecteur).await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(tableau), error: None }))
+}
+
+/// POST /api/jeu/concours/{id}/matchs/{match_id}/voter — membre.
+pub async fn voter_match(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<(Uuid, Uuid)>,
+    body: web::Json<VoteMatchRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let votant = garde_joueur(pool.get_ref(), &req).await?;
+    let (id, match_id) = path.into_inner();
+    let m = crate::services::jeu_tournoi::voter(pool.get_ref(), votant, id, match_id, body.choix_id).await?;
+    crate::services::jeu::noter_activite(pool.get_ref(), votant).await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(m), error: None }))
 }

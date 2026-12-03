@@ -225,6 +225,26 @@ pub enum CarteJeu {
         #[serde(flatten)]
         carte: CarteDuel,
     },
+    /// Feature 017 : un match ouvert d'un tournoi de concours.
+    MatchTournoi {
+        id: String,
+        #[serde(flatten)]
+        carte: CarteMatchTournoi,
+    },
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ConcoursBref {
+    pub id: Uuid,
+    pub titre: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CarteMatchTournoi {
+    pub concours: ConcoursBref,
+    pub tour_libelle: String,
+    #[serde(rename = "match")]
+    pub match_: crate::services::jeu_tournoi::MatchPublic,
 }
 
 #[derive(Debug, Serialize)]

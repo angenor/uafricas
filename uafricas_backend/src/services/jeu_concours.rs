@@ -171,15 +171,29 @@ pub async fn resoudre_concours(pool: &PgPool, id: Uuid) -> Result<ConcoursRow, A
         return Ok(concours);
     }
     let phase = concours.phase(Utc::now());
-    if !matches!(phase, Phase::Vote | Phase::Deliberation | Phase::Resultats) {
+    if !matches!(phase, Phase::Vote | Phase::Tableau | Phase::Deliberation | Phase::Resultats) {
         return Ok(concours);
     }
 
-    // Seuil du vote : trop peu de participations publiées, le concours est annulé.
-    if compter_publiees(pool, id).await? < i64::from(concours.minimum_participations) {
+    // Seuil du vote : trop peu de participations publiées, le concours est
+    // annulé. Un tournoi ne le vérifie qu'avant la constitution de son
+    // tableau : une photo suspendue en cours de tableau perd son match, elle
+    // n'annule pas le tournoi (FR-019, FR-021).
+    let avant_tableau = concours.mode != "tournoi" || concours.qualification.is_none();
+    if avant_tableau && compter_publiees(pool, id).await? < i64::from(concours.minimum_participations) {
         annuler(pool, id, "participations publiées insuffisantes à l'ouverture du vote").await?;
         return charger_concours(pool, id).await;
     }
+
+    // Tournoi (feature 017) : le tableau avance d'abord, la phase se relit.
+    let (concours, phase) = if concours.mode == "tournoi" {
+        crate::services::jeu_tournoi::resoudre_tableau(pool, id).await?;
+        let relu = charger_concours(pool, id).await?;
+        let phase = relu.phase(Utc::now());
+        (relu, phase)
+    } else {
+        (concours, phase)
+    };
 
     if phase == Phase::Resultats {
         etablir_resultats(pool, id).await?;
@@ -309,7 +323,11 @@ async fn etablir_resultats(pool: &PgPool, id: Uuid) -> Result<(), ApiErreur> {
         return Ok(());
     }
 
-    let lignes = classement(&mut tx, &concours).await?;
+    let lignes = if concours.mode == "tournoi" {
+        crate::services::jeu_tournoi::lignes_resultats(&mut tx, &concours).await?
+    } else {
+        classement(&mut tx, &concours).await?
+    };
     for l in &lignes {
         sqlx::query(
             "INSERT INTO jeu.resultat_concours

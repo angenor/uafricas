@@ -14,6 +14,18 @@ const props = defineProps<{ phase?: PhaseConcours | null }>()
 
 /** Avant l'ouverture de l'appel (ou à la création), tout se modifie. */
 const libre = computed(() => !props.phase || props.phase === 'a_venir')
+
+/** Le mode tournoi a besoin d'une taille et d'une durée ; le mode aveugle d'aucune. */
+const ajusterMode = () => {
+  if (form.value.mode === 'tournoi') {
+    form.value.taille_tableau ??= 16
+    form.value.duree_tour_heures ??= 24
+  }
+  else {
+    form.value.taille_tableau = null
+    form.value.duree_tour_heures = null
+  }
+}
 const maintenant = Date.now()
 const dateFigee = (iso: string) => !libre.value && new Date(iso).getTime() <= maintenant
 
@@ -80,6 +92,36 @@ const primesPodium = computed({
         Les règles d'admissibilité des voix (comptes récents, adresses non vérifiées, votes trop rapides) sont ajoutées automatiquement à la page publique.
       </span>
     </label>
+
+    <!-- Mode du concours (feature 017) : vote à l'aveugle ou tournoi -->
+    <div class="grid gap-4 md:grid-cols-3">
+      <label class="flex flex-col">
+        <span class="label-text mb-1 font-medium">Déroulement</span>
+        <select v-model="form.mode" class="select select-bordered select-sm w-full" :disabled="!libre" @change="ajusterMode">
+          <option value="aveugle">Vote à l'aveugle (classement)</option>
+          <option value="tournoi">Tournoi à élimination directe</option>
+        </select>
+      </label>
+      <template v-if="form.mode === 'tournoi'">
+        <label class="flex flex-col">
+          <span class="label-text mb-1">Taille du tableau</span>
+          <select v-model.number="form.taille_tableau" class="select select-bordered select-sm w-full" :disabled="!libre">
+            <option :value="8">8 photos</option>
+            <option :value="16">16 photos</option>
+            <option :value="32">32 photos</option>
+          </select>
+        </label>
+        <label class="flex flex-col">
+          <span class="label-text mb-1">Durée d'un tour (heures)</span>
+          <input v-model.number="form.duree_tour_heures" type="number" min="12" max="72" class="input input-bordered input-sm w-full" :disabled="!libre">
+        </label>
+        <p class="text-xs opacity-70 md:col-span-3">
+          À l'ouverture du vote : s'il y a plus de photos que de places, le vote à l'aveugle sert de qualification
+          jusqu'à la clôture du vote, puis le tableau commence ; sinon le tableau commence tout de suite, avec des
+          exemptions pour les meilleures têtes de série.
+        </p>
+      </template>
+    </div>
 
     <div class="grid gap-4 md:grid-cols-3">
       <label class="flex flex-col">

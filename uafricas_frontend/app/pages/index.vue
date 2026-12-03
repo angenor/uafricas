@@ -1148,6 +1148,7 @@ onMounted(async () => {
           <template v-if="element.genre === 'jeu'">
             <JeuFilCarteBatailleFil v-if="element.valeur.type === 'bataille'" :carte="element.valeur" />
             <JeuFilCarteVraiOuFakeFil v-else-if="element.valeur.type === 'vrai_ou_fake'" :carte="element.valeur" />
+            <JeuFilCarteMatchTournoiFil v-else-if="element.valeur.type === 'match_tournoi'" :carte="element.valeur" />
             <JeuFilCarteResultatJeuFil v-else :carte="element.valeur" />
           </template>
           <template v-else>

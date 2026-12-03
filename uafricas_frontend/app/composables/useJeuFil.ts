@@ -95,6 +95,13 @@ export type CarteJeuAPI =
     vainqueur_id: string | null
     termine_at: string
   }
+  | {
+    type: 'match_tournoi'
+    id: string
+    concours: { id: string, titre: string }
+    tour_libelle: string
+    match: import('~/composables/useConcours').MatchTournoiAPI
+  }
 
 export type TypeCarteJeu = CarteJeuAPI['type']
 

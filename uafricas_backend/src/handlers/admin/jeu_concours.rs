@@ -135,10 +135,11 @@ pub async fn creer_concours(
         "INSERT INTO jeu.concours
             (format, titre, theme, reglement, rattachement, image_url, appel_debut, vote_debut, vote_fin,
              participations_max, minimum_participations, votes_max, presentations_min, jury,
-             jury_finalistes, jury_delai_jours, prime_participation, prime_podium, cree_par)
+             jury_finalistes, jury_delai_jours, prime_participation, prime_podium, cree_par,
+             mode, taille_tableau, duree_tour_heures)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
                  COALESCE($10, 1), COALESCE($11, 4), $12, COALESCE($13, 10), COALESCE($14, FALSE),
-                 COALESCE($15, 10), COALESCE($16, 7), $17, $18, $19)
+                 COALESCE($15, 10), COALESCE($16, 7), $17, $18, $19, $20, $21, $22)
          RETURNING id",
     )
     .bind(&c.format)
@@ -160,6 +161,9 @@ pub async fn creer_concours(
     .bind(c.prime_participation)
     .bind(&c.prime_podium)
     .bind(admin.id)
+    .bind(c.mode.as_deref().unwrap_or("aveugle"))
+    .bind(c.taille_tableau)
+    .bind(c.duree_tour_heures)
     .fetch_one(pool.get_ref())
     .await?;
 
@@ -203,6 +207,9 @@ pub async fn modifier_concours(
             }
         };
         fige("Format", c.format != avant.format)?;
+        fige("Mode", c.mode.as_deref() != Some(avant.mode.as_str()))?;
+        fige("Taille du tableau", c.taille_tableau != avant.taille_tableau)?;
+        fige("Durée d'un tour", c.duree_tour_heures != avant.duree_tour_heures)?;
         fige("Titre", c.titre != avant.titre)?;
         fige("Rattachement", c.rattachement != avant.rattachement)?;
         fige("Participations par membre", c.participations_max.unwrap_or(avant.participations_max) != avant.participations_max)?;
@@ -238,7 +245,8 @@ pub async fn modifier_concours(
             votes_max = $13, presentations_min = COALESCE($14, presentations_min),
             jury = COALESCE($15, jury), jury_finalistes = COALESCE($16, jury_finalistes),
             jury_delai_jours = COALESCE($17, jury_delai_jours),
-            prime_participation = $18, prime_podium = $19, updated_at = NOW()
+            prime_participation = $18, prime_podium = $19,
+            mode = $20, taille_tableau = $21, duree_tour_heures = $22, updated_at = NOW()
           WHERE id = $1",
     )
     .bind(id)
@@ -260,6 +268,9 @@ pub async fn modifier_concours(
     .bind(c.jury_delai_jours)
     .bind(c.prime_participation)
     .bind(&c.prime_podium)
+    .bind(c.mode.as_deref().unwrap_or("aveugle"))
+    .bind(c.taille_tableau)
+    .bind(c.duree_tour_heures)
     .execute(pool.get_ref())
     .await?;
 
@@ -591,7 +602,12 @@ pub struct Finaliste {
 /// résultats (`cycle::classement`), sans rien écrire.
 async fn classement_affichable(pool: &PgPool, concours: &ConcoursRow) -> Result<Vec<Finaliste>, ApiErreur> {
     let mut conn = pool.acquire().await?;
-    let lignes = cycle::classement(&mut conn, concours).await?;
+    // Tournoi (feature 017) : le classement est celui du tableau.
+    let lignes = if concours.mode == "tournoi" {
+        crate::services::jeu_tournoi::lignes_resultats(&mut conn, concours).await?
+    } else {
+        cycle::classement(&mut conn, concours).await?
+    };
     let mut sortie = Vec::with_capacity(lignes.len());
     for l in lignes {
         let (media_url, legende, prenom, nom): (String, Option<String>, String, String) = sqlx::query_as(

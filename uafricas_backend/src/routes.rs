@@ -702,6 +702,8 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/concours/{id}/participations/{pid}", web::put().to(jeu_concours::remplacer))
                     .route("/concours/{id}/participations/{pid}", web::delete().to(jeu_concours::retirer))
                     .route("/concours/{id}/confrontations", web::post().to(jeu_concours::confrontation_courante))
+                    .route("/concours/{id}/tableau", web::get().to(jeu_concours::tableau))
+                    .route("/concours/{id}/matchs/{match_id}/voter", web::post().to(jeu_concours::voter_match))
                     .route("/concours/{id}/confrontations/{cid}/voter", web::post().to(jeu_concours::voter))
                     .route("/concours/{id}/participations/{pid}/signaler", web::post().to(jeu_concours::signaler))
                     .route("/parties", web::post().to(jeu::creer_partie))
