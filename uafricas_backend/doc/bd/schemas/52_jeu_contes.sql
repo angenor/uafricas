@@ -417,13 +417,34 @@ INSERT INTO jeu.module (code, libelle, route, icone, ordre)
 VALUES ('contes', 'Contes du terroir', '/activites/contes', 'fire', 6)
 ON CONFLICT (code) DO NOTHING;
 
-ALTER TABLE jeu.partie DROP CONSTRAINT IF EXISTS ck_partie_cadre;
-ALTER TABLE jeu.partie ADD CONSTRAINT ck_partie_cadre
-    CHECK (cadre IN ('libre', 'entrainement', 'defi', 'duel', 'fil', 'pose', 'etape', 'mystere', 'visite', 'conte'));
-
-ALTER TABLE jeu.gain DROP CONSTRAINT IF EXISTS ck_gain_origine;
-ALTER TABLE jeu.gain ADD CONSTRAINT ck_gain_origine
-    CHECK (origine IN ('partie', 'defi', 'duel', 'concours', 'quiz', 'tour', 'puzzle', 'visite', 'conte'));
+-- Cadre de partie et origine de gain `conte`. Ces deux listes sont aussi
+-- étendues par d'autres migrations écrites en parallèle (la 53 des
+-- Découvertes ajoute le cadre `decouverte`) : une liste fermée réécrite ici
+-- effacerait leurs valeurs à chaque rejeu. On relit donc la contrainte en
+-- place et on y AJOUTE la valeur si elle manque.
+DO $$
+DECLARE
+    cible   record;
+    def     text;
+    valeurs text[];
+BEGIN
+    FOR cible IN
+        SELECT * FROM (VALUES ('jeu.partie', 'ck_partie_cadre', 'cadre'),
+                              ('jeu.gain',   'ck_gain_origine', 'origine')) AS t(tab, nom, col)
+    LOOP
+        SELECT pg_get_constraintdef(oid) INTO def
+          FROM pg_constraint
+         WHERE conname = cible.nom AND conrelid = cible.tab::regclass;
+        IF def IS NULL OR position('''conte''' IN def) > 0 THEN
+            CONTINUE;
+        END IF;
+        SELECT array_agg(m[1]) INTO valeurs FROM regexp_matches(def, '''([a-z_]+)''', 'g') AS m;
+        valeurs := valeurs || 'conte'::text;
+        EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I', cible.tab, cible.nom);
+        EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I CHECK (%I IN (%s))', cible.tab, cible.nom, cible.col,
+                       (SELECT string_agg(quote_literal(v), ', ') FROM unnest(valeurs) v));
+    END LOOP;
+END $$;
 
 ALTER TABLE jeu.regles ADD COLUMN IF NOT EXISTS prime_conte SMALLINT NOT NULL DEFAULT 30;
 ALTER TABLE jeu.regles DROP CONSTRAINT IF EXISTS ck_regles_prime_conte;

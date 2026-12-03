@@ -58,6 +58,7 @@ const scene = ref<SceneAPI | null>(null)
 const narrationFinie = ref(false)
 const revelation = ref<RevelationPariAPI | null>(null)
 const narration = ref<{ suite: () => Promise<void> } | null>(null)
+const titreScene = ref<HTMLElement | null>(null)
 const personnage = ref<PersonnageAPI | null>(null)
 const ficheOuverte = ref(false)
 const bilan = ref<BilanConteAPI | null>(null)
@@ -111,7 +112,11 @@ const ouvrirPageVeillee = async (rang: number) => {
   narrationFinie.value = false
   humeur.value = 'accueil'
   phraseGriot.value = p.scene ? phraseEntree(p.rang) : null
-  if (import.meta.client) window.scrollTo({ top: 0 })
+  if (import.meta.client) {
+    window.scrollTo({ top: 0 })
+    // Le lecteur d'écran annonce la nouvelle scène : le focus va sur son titre.
+    nextTick(() => titreScene.value?.focus())
+  }
 }
 
 const ecouterVeillee = async () => {
@@ -134,7 +139,11 @@ const chargerScene = async (rang: number) => {
   humeur.value = 'accueil'
   phraseGriot.value = phraseEntree(rang)
   annonce.value = ''
-  if (import.meta.client) window.scrollTo({ top: 0 })
+  if (import.meta.client) {
+    window.scrollTo({ top: 0 })
+    // Le lecteur d'écran annonce la nouvelle scène : le focus va sur son titre.
+    nextTick(() => titreScene.value?.focus())
+  }
 }
 
 const allerOuEtat = async (e: EtatLectureAPI) => {
@@ -506,7 +515,7 @@ const revenirPresentation = () => {
       <!-- ── Veillée ─────────────────────────────────────────────────── -->
       <template v-else-if="mode === 'veillee' && page">
         <template v-if="page.scene">
-          <h2 class="text-[24px]/[1.15] text-af-encre">{{ page.scene.titre }}</h2>
+          <h2 ref="titreScene" tabindex="-1" class="text-[24px]/[1.15] text-af-encre focus:outline-none">{{ page.scene.titre }}</h2>
           <JeuLudiqueGriot v-if="phraseGriot" :humeur="humeur" :phrase="phraseGriot" :taille="56" />
           <div class="h-[44svh] min-h-64">
             <JeuConteSceneConte :scene="page.scene" @personnage="ouvrirPersonnage" />
@@ -539,7 +548,7 @@ const revenirPresentation = () => {
       <!-- ── Lecture ─────────────────────────────────────────────────── -->
       <section v-else-if="mode === 'lecture' && scene && etat" class="flex flex-col gap-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-[24px]/[1.15] text-af-encre">{{ scene.titre }}</h2>
+          <h2 ref="titreScene" tabindex="-1" class="text-[24px]/[1.15] text-af-encre focus:outline-none">{{ scene.titre }}</h2>
           <p class="text-[13px] text-af-atone tabular-nums">Scène {{ scene.rang }} sur {{ etat.total }}</p>
         </div>
         <div class="h-[46svh] min-h-64">

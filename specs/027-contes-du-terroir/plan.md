@@ -43,7 +43,7 @@ Les nouveautés sont :
 
 **Project Type**: application web (monorepo `uafricas_backend/` + `uafricas_frontend/`)
 
-**Performance Goals**: scène 1 visible en moins de 8 s en 3G, scènes suivantes en moins de 5 s (SC-002) ; 450 Ko par scène hors audio, 1,5 Mo par fragment audio
+**Performance Goals**: scène 1 visible en moins de 8 s en 3G, scènes suivantes en moins de 5 s (SC-002) ; 200 Ko par scène hors audio, 1,5 Mo par fragment audio
 
 **Constraints**:
 - rien qui trahisse une réponse avant le geste (suite de pari, position de détail) ;
@@ -92,8 +92,8 @@ specs/027-contes-du-terroir/
 ```text
 uafricas_backend/
 ├── doc/bd/schemas/52_jeu_contes.sql                 # nouveau
-├── doc/bd/seeds/018_jeu_contes.{sh,sql}             # nouveaux (le .sql est généré)
-├── doc/bd/seeds/outils/generer_018_contes.py        # nouveau
+├── doc/bd/seeds/020_jeu_contes.{sh,sql}             # nouveaux (le .sql est généré)
+├── doc/bd/seeds/outils/generer_020_contes.py        # nouveau
 ├── doc/bd/seeds/outils/contes_contenu.json          # nouveau : textes réécrits, provenance, sources
 └── src/
     ├── models/jeu_conte.rs                          # nouveau : lignes et DTO publics/membre
@@ -152,7 +152,7 @@ uafricas_frontend/
    - soumission, relecture, publication, retrait ;
    - signalements.
 5. **US4 (P3)** : carnet, variantes sur la carte, veillée d'un conte terminé.
-6. **Contenu** : JSON des 3 contes réécrits et sourcés, générateur, seed 018, médias provisoires ou commandés.
+6. **Contenu** : JSON des 3 contes réécrits et sourcés, générateur, seed 020, médias provisoires ou commandés.
 7. **Finitions** :
    - accessibilité, mesure 3G ;
    - `CLAUDE.md` (index, composables, seed) ;

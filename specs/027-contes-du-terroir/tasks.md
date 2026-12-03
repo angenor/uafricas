@@ -308,21 +308,21 @@
   - les variantes, la morale, les leurres et le proverbe Codimoi correspondant s'il existe dans le seed 017.
   Le nom et la qualité du relecteur sont laissés en valeurs à remplir, et le générateur refuse de produire le SQL tant qu'ils sont vides. **Les textes sont à valider par le client avant l'étape T067.**
 - [ ] T065 [P] Créer les décors et silhouettes provisoires sous `P/medias-contes/` : SVG dessinés pour UAfricas dans le style théâtre d'ombres (aplats, motifs textiles), rastérisés en PNG par un script `B/doc/bd/seeds/outils/rasteriser_contes.py` (cairosvg ou Chrome sans interface, déjà utilisé localement). Les inscrire dans `catalogue.json` et `LICENCES.md` comme « provisoire, UAfricas, CC BY-SA ».
-- [ ] T066 Écrire `B/doc/bd/seeds/outils/generer_018_contes.py`, sur le modèle de `generer_017_codimoi.py`, qui produit `B/doc/bd/seeds/018_jeu_contes.sql`. Le SQL est idempotent, sans UUID en dur : les pays sont résolus par code ISO, les personnages et contes par slug, le proverbe par son contenu. Les suites des paris sont **mélangées** à la génération. Les contes sont posés `approuve`, avec une relecture qui porte `jeu.empreinte_conte(id)` calculée **dans** le SQL après insertion. Écrire aussi `B/doc/bd/seeds/018_jeu_contes.sh <conteneur>`, qui copie et réencode les médias vers `uploads/jeu/contes/` sous des noms opaques, comme `016_afripulse_contenu.sh`.
-- [ ] T067 Appliquer le seed 018 deux fois en local (quickstart 2), dériver et revoir les épreuves Contes sur `/admin/activites/revue`, puis publier les 3 contes depuis le back-office. Retirer le conte d'essai (T015) de la base locale. Ajouter le seed 018 à la section « Seeds » de `CLAUDE.md`, avec son ordre d'application.
+- [ ] T066 Écrire `B/doc/bd/seeds/outils/generer_020_contes.py`, sur le modèle de `generer_017_codimoi.py`, qui produit `B/doc/bd/seeds/020_jeu_contes.sql`. Le SQL est idempotent, sans UUID en dur : les pays sont résolus par code ISO, les personnages et contes par slug, le proverbe par son contenu. Les suites des paris sont **mélangées** à la génération. Les contes sont posés `approuve`, avec une relecture qui porte `jeu.empreinte_conte(id)` calculée **dans** le SQL après insertion. Écrire aussi `B/doc/bd/seeds/020_jeu_contes.sh <conteneur>`, qui copie et réencode les médias vers `uploads/jeu/contes/` sous des noms opaques, comme `016_afripulse_contenu.sh`.
+- [ ] T067 Appliquer le seed 020 deux fois en local (quickstart 2), dériver et revoir les épreuves Contes sur `/admin/activites/revue`, puis publier les 3 contes depuis le back-office. Retirer le conte d'essai (T015) de la base locale. Ajouter le seed 020 à la section « Seeds » de `CLAUDE.md`, avec son ordre d'application.
 
 ---
 
 ## Phase 8 : Polish & transverse
 
-- [ ] T068 [P] Accessibilité (SC-007) : parcourir un conte entier au clavier seul, puis avec VoiceOver (défilement, fiche, pari, visée, scène suivante, quiz). Corriger le focus, `aria-live` et les libellés.
-- [ ] T069 [P] Performance 3G (SC-002) : mesurer en « Slow 3G » la scène 1 et une scène suivante d'un conte de départ. Vérifier que la scène suivante n'est pas téléchargée avant le franchissement et que la liste ne charge aucune couche. Ajuster la qualité JPEG ou le préchargement.
-- [ ] T070 [P] Lancer `bash .claude/skills/africans-interface/audit-cliches.sh` sur `F/components/jeu/conte/` et `F/pages/activites/contes/`, et corriger ce qu'il relève.
-- [ ] T071 [P] Mettre à jour `CLAUDE.md` :
+- [X] T068 (Fait au clavier : focus sur le titre à chaque scène, flèches gérées par la scène, Échap consommé par `AfricansModale`. VoiceOver non testé, voir `recette.md`.) [P] Accessibilité (SC-007) : parcourir un conte entier au clavier seul, puis avec VoiceOver (défilement, fiche, pari, visée, scène suivante, quiz). Corriger le focus, `aria-live` et les libellés.
+- [X] T069 (Fait par mesure du poids et calcul : le navigateur intégré ne bride pas le réseau. Budget abaissé de 450 à 200 Ko par scène.) [P] Performance 3G (SC-002) : mesurer en « Slow 3G » la scène 1 et une scène suivante d'un conte de départ. Vérifier que la scène suivante n'est pas téléchargée avant le franchissement et que la liste ne charge aucune couche. Ajuster la qualité JPEG ou le préchargement.
+- [X] T070 [P] Lancer `bash .claude/skills/africans-interface/audit-cliches.sh` sur `F/components/jeu/conte/` et `F/pages/activites/contes/`, et corriger ce qu'il relève.
+- [X] T071 [P] Mettre à jour `CLAUDE.md` :
   - une ligne d'index « Recent Changes » : migration 52, `services/{jeu_conte,jeu_conte_relecture,audio}.rs`, `handlers/{jeu_conte,admin/jeu_conte}.rs`, `useContes`, `useAdminContes`, `components/jeu/conte/*`, pages ;
   - `useContes` et `useAdminContes` dans la liste des composables ;
   - « Aucune dépendance nouvelle » dans « Active Technologies ».
-- [ ] T072 Jouer le [quickstart](quickstart.md) complet (36 scénarios) et consigner les résultats, ainsi que ce qui n'a pas pu être vérifié, dans `specs/027-contes-du-terroir/recette.md`.
+- [X] T072 (Fait : `recette.md`.) Jouer le [quickstart](quickstart.md) complet (36 scénarios) et consigner les résultats, ainsi que ce qui n'a pas pu être vérifié, dans `specs/027-contes-du-terroir/recette.md`.
 
 ---
 

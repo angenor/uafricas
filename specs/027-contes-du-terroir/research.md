@@ -118,7 +118,7 @@ Chaque décision suit le format : **Décision**, **Pourquoi**, **Alternatives é
 
 La caisse `image` 0.25 a déjà les fonctionnalités `png` et `webp` (encodeur sans perte) : aucune dépendance nouvelle. Le style « théâtre d'ombres » (aplats, peu de couleurs) se compresse très bien sans perte.
 
-**Objectif de poids** : 450 Ko par scène hors audio. C'est contrôlé à l'enregistrement : une scène qui dépasse est signalée à l'auteur sans être bloquée.
+**Objectif de poids** : 200 Ko par scène hors audio (450 Ko au départ, abaissé à la recette : 450 Ko demandent environ 9 s en « Slow 3G », au-delà des 5 s de SC-002). C'est contrôlé à l'enregistrement : une scène qui dépasse est signalée à l'auteur sans être bloquée.
 
 **Pourquoi.** Trois couches suffisent à l'effet « on se déplace dans la scène » demandé, sans moteur 2D. Fixer le repère sur une seule couche évite de juger un clic dans un plan qui bouge à une autre vitesse.
 
@@ -226,8 +226,8 @@ Un détail passé compte comme manqué. Les paris n'entrent pas dans le calcul.
 
 **Décision.** Même méthode que les seeds 014 à 017 :
 - `seeds/outils/contes_contenu.json` porte les 3 contes, réécrits pour UAfricas, avec provenance, scènes, fragments, paris, détails, personnages, variantes et leurres ;
-- `seeds/outils/generer_018_contes.py` le transforme en `seeds/018_jeu_contes.sql`, idempotent, sans UUID en dur ;
-- les médias (couches, silhouettes, audios) sont rangés sous `uafricas_frontend/public/medias-contes/` avec `catalogue.json` et `LICENCES.md`, et copiés par `seeds/018_jeu_contes.sh <conteneur>` (ffmpeg pour l'audio, réencodage pour les images).
+- `seeds/outils/generer_020_contes.py` le transforme en `seeds/020_jeu_contes.sql`, idempotent, sans UUID en dur ;
+- les médias (couches, silhouettes, audios) sont rangés sous `uafricas_frontend/public/medias-contes/` avec `catalogue.json` et `LICENCES.md`, et copiés par `seeds/020_jeu_contes.sh <conteneur>` (ffmpeg pour l'audio, réencodage pour les images).
 
 Le seed pose les contes en état `approuve`, avec une relecture au nom du relecteur réellement désigné par le client. **Le seed ne publie pas** : la publication passe par l'API, après dérivation et revue des épreuves, pour respecter l'ordre du R3.
 

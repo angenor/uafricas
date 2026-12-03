@@ -88,6 +88,16 @@ const surClic = (e: MouseEvent) => {
 }
 
 const surTouche = (e: KeyboardEvent) => {
+  // Flèches, début et fin : parcourir la scène. Le défilement natif aux
+  // flèches n'est pas garanti sur un conteneur qui a le focus.
+  const d = defileur.value
+  if (d && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    e.preventDefault()
+    const pas = d.clientWidth * 0.25
+    const cible = e.key === 'Home' ? 0 : e.key === 'End' ? d.scrollWidth : d.scrollLeft + (e.key === 'ArrowRight' ? pas : -pas)
+    d.scrollTo({ left: cible, behavior: reduit.value ? 'auto' : 'smooth' })
+    return
+  }
   if (e.key !== 'Enter' || !props.visable || props.verrouille || !defileur.value) return
   e.preventDefault()
   const r = defileur.value.getBoundingClientRect()

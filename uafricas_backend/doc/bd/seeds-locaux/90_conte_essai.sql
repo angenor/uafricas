@@ -10,7 +10,7 @@
 -- d'essai, publié. Les textes sont une réécriture d'essai de la trame akan
 -- « Anansi achète les histoires de Nyame » ; les décors sont des dessins
 -- provisoires sous `public/medias-contes/essai/`. À retirer de la base dès que
--- le seed 018 (contenu de départ relu) est appliqué.
+-- le seed 020 (contenu de départ relu) est appliqué.
 
 BEGIN;
 

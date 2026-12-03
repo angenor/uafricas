@@ -391,7 +391,11 @@ pub async fn definir_pays(
 
 // ─── Scènes ──────────────────────────────────────────────────────────────────
 
-/// Poids des couches hébergées sous `uploads/jeu/contes/` (R6 : alerte au-delà de 450 Ko).
+/// Budget de poids d'une scène (R6, revu à la recette) : 200 Ko de couches
+/// s'affichent en 5 s environ en « Slow 3G » (50 Ko/s, 400 ms d'aller-retour).
+pub const POIDS_MAX_SCENE: i32 = 200 * 1024;
+
+/// Poids des couches hébergées sous `uploads/jeu/contes/`.
 fn poids_couches(upload_dir: &str, urls: &[&Option<String>]) -> i32 {
     urls.iter()
         .filter_map(|u| u.as_deref())
@@ -459,7 +463,7 @@ pub async fn creer_scene(
     tx.commit().await?;
     auditer(pool.get_ref(), &req, admin.id, "CONTE_MODIFIE", "scene_conte", Some(sid), Some(serde_json::json!({ "conte_id": id, "objet": "scene_creee" }))).await;
     let mut conn = pool.acquire().await?;
-    Ok(ok(serde_json::json!({ "scene_id": sid, "alerte_poids": poids > 450 * 1024, "conte": charger(&mut conn, id).await? })))
+    Ok(ok(serde_json::json!({ "scene_id": sid, "alerte_poids": poids > POIDS_MAX_SCENE, "conte": charger(&mut conn, id).await? })))
 }
 
 /// PUT /api/admin/jeu/contes/{id}/scenes/{sid}
@@ -505,7 +509,7 @@ pub async fn modifier_scene(
     tx.commit().await?;
     auditer(pool.get_ref(), &req, admin.id, "CONTE_MODIFIE", "scene_conte", Some(sid), Some(serde_json::json!({ "conte_id": id, "objet": "scene" }))).await;
     let mut conn = pool.acquire().await?;
-    Ok(ok(serde_json::json!({ "alerte_poids": poids > 450 * 1024, "conte": charger(&mut conn, id).await? })))
+    Ok(ok(serde_json::json!({ "alerte_poids": poids > POIDS_MAX_SCENE, "conte": charger(&mut conn, id).await? })))
 }
 
 /// DELETE /api/admin/jeu/contes/{id}/scenes/{sid} — suppression douce, puis

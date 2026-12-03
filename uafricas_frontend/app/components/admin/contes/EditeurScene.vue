@@ -110,7 +110,7 @@ const deplacer = (i: number, d: -1 | 1) => {
   <div class="flex flex-col gap-6">
     <div v-if="erreur" class="alert alert-error text-sm" role="alert">{{ erreur }}</div>
     <div v-if="message" class="alert alert-success text-sm" role="status">{{ message }}</div>
-    <div v-if="alertePoids" class="alert alert-warning text-sm">Les couches dépassent 450 Ko : la scène sera lente en 3G.</div>
+    <div v-if="alertePoids" class="alert alert-warning text-sm">Les couches dépassent 200 Ko : la scène sera lente en 3G.</div>
 
     <!-- Décor -->
     <section class="card card-bordered bg-base-100">

@@ -77,7 +77,7 @@ Migration **`52_jeu_contes.sql`** : additive, idempotente. Elle suppose les migr
 | `fond_url`, `milieu_url`, `avant_url` VARCHAR(500) | fond requis à la soumission, milieu et avant facultatifs |
 | `largeur`, `hauteur` INT | dimensions du plan médian (ou du fond s'il n'y a pas de milieu) ; repère de `u, v` |
 | `credit_auteur`, `licence` (`LICENCE`), `credit_source_url` | requis à la soumission (crédit du décor) |
-| `poids_octets` INT | somme des couches, pour l'alerte « au-delà de 450 Ko » (R6) |
+| `poids_octets` INT | somme des couches, pour l'alerte « au-delà de 200 Ko » (R6) |
 | `savez_vous` TEXT | facultatif (FR-011) |
 | `savez_vous_mot`, `savez_vous_traduction` VARCHAR(120) | facultatifs (mot en langue) |
 

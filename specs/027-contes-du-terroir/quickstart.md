@@ -12,11 +12,11 @@ docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STO
 - Contenu de départ (research R12), d'abord les médias, puis le SQL :
 
 ```bash
-uafricas_backend/doc/bd/seeds/018_jeu_contes.sh uafricas_rust
+uafricas_backend/doc/bd/seeds/020_jeu_contes.sh uafricas_rust
 ```
 
 ```bash
-docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < uafricas_backend/doc/bd/seeds/018_jeu_contes.sql
+docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < uafricas_backend/doc/bd/seeds/020_jeu_contes.sql
 ```
 
 - Backend recompilé et relancé avec `CONTE_AUTO_RELECTURE=true`, pour pouvoir relire ses propres contes en local.
@@ -28,7 +28,7 @@ docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STO
 | # | Action | Attendu | Couvre |
 |---|---|---|---|
 | 1 | Rejouer la migration 52 | Aucune erreur, aucun doublon (module, permission, badges) | idempotence |
-| 2 | Rejouer le seed 018 | Aucune ligne en double ; contes, scènes et personnages inchangés | R12 |
+| 2 | Rejouer le seed 020 | Aucune ligne en double ; contes, scènes et personnages inchangés | R12 |
 | 3 | Déconnecté, ouvrir `/activites/contes` | Carte avec les pays des 3 contes colorés, 3 contes listés, filtre par langue opérant | US2, FR-023, SC-009 |
 | 4 | Déconnecté, ouvrir un conte puis « Écouter la veillée » | Les 6 scènes se suivent avec narration, personnages, « Le saviez-vous ? » ; pas de pari posé ni de détail à chercher ; invitation à se connecter à la fin ; aucune ligne ajoutée à `jeu.lecture_conte` | US2, FR-024 |
 | 5 | Présentation d'un conte | Peuple, langue, pays, type de source, références, licence, contexte, relecteur, qualité et date affichés avant de commencer | US1-1, FR-006, SC-004 |
