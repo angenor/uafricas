@@ -120,6 +120,15 @@ export type CarteJeuAPI =
     score: { a: number, b: number }
     griot: import('~/composables/useAlliances').RepliquePubliqueAPI | null
   }
+  | ({ type: 'direct', id: string } & import('~/composables/useDirect').MatchDetailAPI)
+  | {
+    type: 'grand_quiz'
+    id: string
+    quiz: { id: string, titre: string, debut_at: string, nombre_questions: number }
+    phase: import('~/composables/useDirect').PhaseQuiz
+    inscrits: number
+    resultat?: import('~/composables/useDirect').ResultatQuizAPI
+  }
 
 export type TypeCarteJeu = CarteJeuAPI['type']
 

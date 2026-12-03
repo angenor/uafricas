@@ -121,7 +121,8 @@ const relever = async (defi: DefiAPI) => {
 onMounted(async () => {
   monTableau().then((t) => { tableauJoueur.value = t }).catch(() => { tableauJoueur.value = null })
   chargerCartes().then((cartes) => {
-    const types = ['match_tournoi', 'bataille', 'joute'] as const
+    // Le direct d'abord (feature 018) : c'est ce qui se joue maintenant.
+    const types = ['direct', 'grand_quiz', 'match_tournoi', 'bataille', 'joute'] as const
     enCeMoment.value = types
       .map(t => cartes.find(c => c.type === t))
       .filter((c): c is CarteJeuAPI => !!c)
@@ -195,7 +196,9 @@ onMounted(async () => {
         </h2>
         <div class="grid gap-4 xl:grid-cols-2">
           <template v-for="carte in enCeMoment" :key="carte.id">
-            <JeuFilCarteMatchTournoiFil v-if="carte.type === 'match_tournoi'" :carte="carte" />
+            <JeuFilCarteDirectFil v-if="carte.type === 'direct'" :carte="carte" />
+            <JeuFilCarteGrandQuizFil v-else-if="carte.type === 'grand_quiz'" :carte="carte" />
+            <JeuFilCarteMatchTournoiFil v-else-if="carte.type === 'match_tournoi'" :carte="carte" />
             <JeuFilCarteBatailleFil v-else-if="carte.type === 'bataille'" :carte="carte" />
             <JeuFilCarteJouteFil v-else-if="carte.type === 'joute'" :carte="carte" />
           </template>

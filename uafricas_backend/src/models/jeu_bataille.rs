@@ -243,6 +243,18 @@ pub enum CarteJeu {
         #[serde(flatten)]
         carte: CarteResultatJoute,
     },
+    /// Feature 018 : un match en direct à venir, en cours ou tout juste clos.
+    Direct {
+        id: String,
+        #[serde(flatten)]
+        carte: crate::models::jeu_direct::CarteDirect,
+    },
+    /// Feature 018 : un Grand Quiz à venir, en cours ou tout juste clos.
+    GrandQuiz {
+        id: String,
+        #[serde(flatten)]
+        carte: crate::models::jeu_direct::CarteGrandQuiz,
+    },
 }
 
 #[derive(Debug, Clone, Serialize)]

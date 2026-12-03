@@ -58,6 +58,24 @@ pub async fn cartes_du_fil(pool: &PgPool, lecteur: Option<Uuid>) -> Vec<CarteJeu
         Ok(c) => cartes.extend(c),
         Err(e) => log::error!("Fil de jeu : joutes indisponibles : {e}"),
     }
+    // Le direct passe en tête : c'est ce qui se joue maintenant (feature 018).
+    match crate::services::jeu_direct::carte_direct(pool, lecteur).await {
+        Ok(Some(c)) => {
+            // Un résultat reste à sa place ; un match à venir ou en jeu passe en tête.
+            let rang = if c.etat.phase == "termine" { cartes.len() } else { 0 };
+            cartes.insert(rang, CarteJeu::Direct { id: format!("direct:{}", c.r#match.id), carte: c });
+        }
+        Ok(None) => {}
+        Err(e) => log::error!("Fil de jeu : direct indisponible : {e}"),
+    }
+    match crate::services::jeu_direct::carte_grand_quiz(pool).await {
+        Ok(Some(c)) => {
+            let rang = if c.phase == "termine" { cartes.len() } else { 0 };
+            cartes.insert(rang, CarteJeu::GrandQuiz { id: format!("quiz:{}", c.quiz.id), carte: c });
+        }
+        Ok(None) => {}
+        Err(e) => log::error!("Fil de jeu : grand quiz indisponible : {e}"),
+    }
     match carte_podium(pool).await {
         Ok(Some(c)) => cartes.push(c),
         Ok(None) => {}

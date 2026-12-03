@@ -123,6 +123,7 @@ pub const ACTIONS_INSTRUMENTEES: &[CatalogueAction] = &[
     // Feature 017 : ligues et alliances (règles à 0 point, réputation seulement).
     ("jeu_division_kilimandjaro", "Division Kilimandjaro atteinte", &["ligue"], "services/jeu_ligue (tableau du joueur)"),
     ("jeu_griot_semaine", "Griot de la semaine", &["replique"], "services/jeu_alliance (griot de la semaine)"),
+    ("jeu_quiz_vainqueur", "Vainqueur d'un Grand Quiz", &["grand_quiz"], "services/jeu_direct (fin du quiz)"),
     (
         "ajustement_admin",
         "Correction manuelle (administration)",

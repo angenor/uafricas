@@ -242,6 +242,9 @@
 -- Suppose 37, 38 et 40.
 \ir schemas/41_jeu_ligues_tournois_alliances.sql
 
+-- Le direct : Match en direct et Grand Quiz (feature 018). Suppose 37 et 41.
+\ir schemas/42_jeu_direct.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

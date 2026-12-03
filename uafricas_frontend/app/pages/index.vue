@@ -1150,6 +1150,8 @@ onMounted(async () => {
             <JeuFilCarteVraiOuFakeFil v-else-if="element.valeur.type === 'vrai_ou_fake'" :carte="element.valeur" />
             <JeuFilCarteMatchTournoiFil v-else-if="element.valeur.type === 'match_tournoi'" :carte="element.valeur" />
             <JeuFilCarteJouteFil v-else-if="element.valeur.type === 'joute'" :carte="element.valeur" />
+            <JeuFilCarteDirectFil v-else-if="element.valeur.type === 'direct'" :carte="element.valeur" />
+            <JeuFilCarteGrandQuizFil v-else-if="element.valeur.type === 'grand_quiz'" :carte="element.valeur" />
             <JeuFilCarteResultatJeuFil v-else :carte="element.valeur" />
           </template>
           <template v-else>

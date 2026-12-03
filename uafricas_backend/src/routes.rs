@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -293,6 +293,21 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/alliances", web::post().to(admin::jeu_alliance::creer_alliance))
                     .route("/jeu/alliances/{id}", web::put().to(admin::jeu_alliance::modifier_alliance))
                     .route("/jeu/alliances/{id}", web::delete().to(admin::jeu_alliance::supprimer_alliance))
+                    // Le direct (feature 018).
+                    .route("/jeu/directs", web::get().to(admin::jeu_direct::lister_matchs))
+                    .route("/jeu/directs", web::post().to(admin::jeu_direct::creer_match))
+                    .route("/jeu/directs/{id}", web::get().to(admin::jeu_direct::obtenir_match))
+                    .route("/jeu/directs/{id}", web::put().to(admin::jeu_direct::modifier_match))
+                    .route("/jeu/directs/{id}/publier", web::post().to(admin::jeu_direct::publier_match))
+                    .route("/jeu/directs/{id}/annuler", web::post().to(admin::jeu_direct::annuler_match))
+                    .route("/jeu/directs/{id}/createurs/{uid}/couper-micro", web::post().to(admin::jeu_direct::couper_micro))
+                    .route("/jeu/directs/{id}/createurs/{uid}/exclure", web::post().to(admin::jeu_direct::exclure))
+                    .route("/jeu/quiz", web::get().to(admin::jeu_direct::lister_quiz))
+                    .route("/jeu/quiz", web::post().to(admin::jeu_direct::creer_quiz))
+                    .route("/jeu/quiz/{id}", web::get().to(admin::jeu_direct::obtenir_quiz))
+                    .route("/jeu/quiz/{id}", web::put().to(admin::jeu_direct::modifier_quiz))
+                    .route("/jeu/quiz/{id}/publier", web::post().to(admin::jeu_direct::publier_quiz))
+                    .route("/jeu/quiz/{id}/annuler", web::post().to(admin::jeu_direct::annuler_quiz))
                     .route("/jeu/joutes", web::get().to(admin::jeu_alliance::lister_joutes))
                     .route("/jeu/joutes", web::post().to(admin::jeu_alliance::creer_joute))
                     .route("/jeu/joutes/{id}", web::get().to(admin::jeu_alliance::obtenir_joute))
@@ -698,6 +713,16 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/jeu")
                     .route("/modules", web::get().to(jeu::lister_modules))
+                    // Le direct (feature 018).
+                    .route("/directs", web::get().to(jeu_direct::lister_matchs))
+                    .route("/directs/{id}", web::get().to(jeu_direct::obtenir_match))
+                    .route("/directs/{id}/etat", web::get().to(jeu_direct::etat_match))
+                    .route("/directs/{id}/voter", web::post().to(jeu_direct::voter))
+                    .route("/directs/{id}/jeton", web::get().to(jeu_direct::jeton))
+                    .route("/quiz", web::get().to(jeu_direct::lister_quiz))
+                    .route("/quiz/{id}/etat", web::get().to(jeu_direct::etat_quiz))
+                    .route("/quiz/{id}/inscription", web::post().to(jeu_direct::inscrire))
+                    .route("/quiz/{id}/repondre", web::post().to(jeu_direct::repondre))
                     // Bataille des alliances (feature 017).
                     .route("/joutes", web::get().to(jeu_alliance::lister))
                     .route("/joutes/{id}", web::get().to(jeu_alliance::obtenir))
