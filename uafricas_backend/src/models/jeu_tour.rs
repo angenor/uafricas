@@ -68,6 +68,10 @@ pub struct PaysPlateau {
     pub etat: &'static str,
     pub etoiles: i16,
     pub epreuves_disponibles: i64,
+    /// Date du tampon (première réussite) ; `None` tant que le pays n'est pas réussi (feature 025).
+    pub tampon_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// Le pays a un décor publié (feature 025).
+    pub a_decor: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -80,6 +84,8 @@ pub struct CompteursTour {
 #[derive(Debug, Serialize)]
 pub struct Plateau {
     pub depart: String,
+    /// Pays où poser le pion : dernière étape réussie, sinon départ (feature 025, R3).
+    pub pion: String,
     pub pays: Vec<PaysPlateau>,
     pub compteurs: CompteursTour,
 }

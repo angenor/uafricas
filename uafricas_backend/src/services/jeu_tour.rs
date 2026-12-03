@@ -141,14 +141,27 @@ pub async fn calculer_plateau(
     let pays = pays_de_la_carte(&mut *conn).await?;
     let graphe = voisinage(&mut *conn).await?;
 
-    let etapes: HashMap<Uuid, i16> = sqlx::query_as::<_, (Uuid, i16)>(
-        "SELECT pays_id, etoiles FROM jeu.etape_tour WHERE utilisateur_id = $1",
+    type LigneEtape = (Uuid, i16, chrono::DateTime<chrono::Utc>, Option<chrono::DateTime<chrono::Utc>>);
+    let lignes: Vec<LigneEtape> = sqlx::query_as(
+        "SELECT pays_id, etoiles, updated_at, premiere_reussite_at FROM jeu.etape_tour WHERE utilisateur_id = $1",
     )
     .bind(utilisateur_id)
     .fetch_all(&mut *conn)
     .await?
     .into_iter()
-    .filter(|(p, _)| Some(*p) != sans)
+    .filter(|l: &LigneEtape| Some(l.0) != sans)
+    .collect();
+    let etapes: HashMap<Uuid, i16> = lignes.iter().map(|l| (l.0, l.1)).collect();
+    let tampons: HashMap<Uuid, chrono::DateTime<chrono::Utc>> =
+        lignes.iter().filter(|l| l.1 >= 1).filter_map(|l| Some((l.0, l.3?))).collect();
+    let pion = pays_du_pion(&lignes.iter().map(|l| (l.0, l.1, l.2)).collect::<Vec<_>>(), depart);
+    // Décors publiés : le client précharge la photo du pays visé (feature 025).
+    let decores: HashSet<Uuid> = sqlx::query_scalar(
+        "SELECT pays_id FROM jeu.decor_pays WHERE deleted_at IS NULL AND etat = 'publie'",
+    )
+    .fetch_all(&mut *conn)
+    .await?
+    .into_iter()
     .collect();
 
     let reussis: HashSet<Uuid> = etapes.iter().filter(|(_, e)| **e >= 1).map(|(p, _)| *p).collect();
@@ -157,11 +170,15 @@ pub async fn calculer_plateau(
     let ouverts = ouverts(depart, &graphe, &reussis, &prets);
 
     let mut depart_iso = String::new();
+    let mut pion_iso = String::new();
     let plateau: Vec<PaysPlateau> = pays
         .into_iter()
         .map(|(id, iso, nom, n)| {
             if id == depart {
                 depart_iso = iso.clone();
+            }
+            if id == pion {
+                pion_iso = iso.clone();
             }
             let etoiles = etapes.get(&id).copied().unwrap_or(0);
             let etat = if etoiles >= 1 {
@@ -173,7 +190,16 @@ pub async fn calculer_plateau(
             } else {
                 "voile"
             };
-            PaysPlateau { iso, pays_id: id, nom, etat, etoiles, epreuves_disponibles: n }
+            PaysPlateau {
+                iso,
+                pays_id: id,
+                nom,
+                etat,
+                etoiles,
+                epreuves_disponibles: n,
+                tampon_at: tampons.get(&id).copied(),
+                a_decor: decores.contains(&id),
+            }
         })
         .collect();
 
@@ -182,7 +208,11 @@ pub async fn calculer_plateau(
         etoiles: plateau.iter().map(|p| i64::from(p.etoiles)).sum(),
         total: plateau.len() as i64,
     };
-    Ok(Plateau { depart: depart_iso, pays: plateau, compteurs })
+    // Un pion sur un pays hors carte (impossible en pratique) retombe au départ.
+    if pion_iso.is_empty() {
+        pion_iso = depart_iso.clone();
+    }
+    Ok(Plateau { depart: depart_iso, pion: pion_iso, pays: plateau, compteurs })
 }
 
 /// Pays jouables (ouverts ou réussis) dans `apres` qui ne l'étaient pas dans
@@ -201,26 +231,54 @@ pub fn pays_ouverts_par(avant: &Plateau, apres: &Plateau) -> Vec<String> {
 
 /// Tire les 5 épreuves d'une étape : celles du pays, les neuves d'abord, de
 /// formes et de modules variés (rotation de `serie_variee_sql`).
+///
+/// Anti-fuite (feature 025, R1) : si la photo du décor publié du pays montre
+/// un site touristique, les épreuves tirées de ce site sont écartées — la
+/// photo vue à l'arrivée en donnerait la réponse.
 pub async fn composer_etape(
     conn: &mut PgConnection,
     utilisateur_id: Uuid,
     pays_id: Uuid,
 ) -> Result<Vec<Uuid>, sqlx::Error> {
+    let site_du_decor = crate::services::jeu_tour_decor::site_du_decor(&mut *conn, pays_id).await?;
     let tirage = serie_variee_sql(
-        "AND e.pays_id = $1",
+        "AND e.pays_id = $1
+         AND ($4::uuid IS NULL OR NOT (e.type_source = 'site_touristique' AND e.source_id = $4))",
         "EXISTS (SELECT 1 FROM jeu.reponse r WHERE r.utilisateur_id = $2 AND r.epreuve_id = e.id)",
     );
     sqlx::query_scalar(&format!("{tirage} LIMIT $3"))
         .bind(pays_id)
         .bind(utilisateur_id)
         .bind(TAILLE_ETAPE)
+        .bind(site_du_decor)
         .fetch_all(conn)
         .await
+}
+
+/// Pays où poser le pion (feature 025, R3) : le pays réussi dont l'étape a
+/// été jouée en dernier, sinon le départ.
+pub fn pays_du_pion(etapes: &[(Uuid, i16, chrono::DateTime<chrono::Utc>)], depart: Uuid) -> Uuid {
+    etapes
+        .iter()
+        .filter(|(_, etoiles, _)| *etoiles >= 1)
+        .max_by_key(|(_, _, maj)| *maj)
+        .map(|(p, ..)| *p)
+        .unwrap_or(depart)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn le_pion_suit_la_derniere_etape_reussie() {
+        let [sn, ml, ne] = [Uuid::new_v4(), Uuid::new_v4(), Uuid::new_v4()];
+        let t = |h: i64| chrono::DateTime::<chrono::Utc>::from_timestamp(h * 3600, 0).unwrap();
+        // NE joué en dernier mais raté : le pion reste au Mali.
+        let etapes = [(sn, 3, t(1)), (ml, 1, t(2)), (ne, 0, t(3))];
+        assert_eq!(pays_du_pion(&etapes, sn), ml);
+        assert_eq!(pays_du_pion(&[], sn), sn);
+    }
 
     #[test]
     fn etoiles_sur_cinq() {

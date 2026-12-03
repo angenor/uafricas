@@ -26,6 +26,7 @@ pub mod jeu_alliance;
 pub mod jeu_direct;
 pub mod jeu_evenement;
 pub mod jeu_tour;
+pub mod jeu_tour_decor;
 pub mod jeu_visite;
 pub mod jeu_bataille;
 pub mod jeu_ligue;

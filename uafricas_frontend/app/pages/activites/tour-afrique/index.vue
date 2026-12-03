@@ -1,8 +1,12 @@
 <script setup lang="ts">
 /**
- * Le Tour d'Afrique (feature 020, US2 et US3) : le plateau du membre et la
- * fiche du pays choisi. L'étape se joue dans la page de partie commune.
+ * Le Tour d'Afrique en voyage (feature 025, US1 ; règles de la feature 020).
  *
+ * La page est la carte du voyage, en plein écran (gabarit `africans-jeu`) :
+ * le pion du griot se déplace de pays en pays ; arrivé, le joueur lance
+ * l'étape, qui se joue dans la page de partie commune.
+ *
+ * `?arrivee=ml` : pays d'où l'on revient (le pion y est posé, R3).
  * `?ouverts=gm,ml` : pays que l'étape précédente vient d'ouvrir — ils pulsent
  * sur la carte et le griot les annonce.
  *
@@ -26,6 +30,20 @@ const plateau = ref<PlateauAPI | null>(null)
 const chargement = ref(true)
 const erreur = ref('')
 const selection = ref<PaysPlateauAPI | null>(null)
+/** Phrase ponctuelle du griot (pays voilé, bientôt…), prioritaire sur l'annonce. */
+const phraseMoment = ref<string | null>(null)
+const listeOuverte = ref(false)
+const carte = ref<{ toucher: (iso: string) => void } | null>(null)
+const pionInitial = computed(() => {
+  const iso = String(route.query.arrivee ?? '').toLowerCase()
+  return /^[a-z]{2}$/.test(iso) ? iso : null
+})
+/** Pays où l'on peut aller ou revenir, pour la liste alternative (FR-009). */
+const jouables = computed(() =>
+  (plateau.value?.pays ?? [])
+    .filter(p => p.etat === 'ouvert' || p.etat === 'reussi')
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+)
 const lancement = ref(false)
 const erreurLancement = ref('')
 
@@ -44,6 +62,8 @@ const nomPays = (iso: string) =>
   plateau.value?.pays.find(p => p.iso.toLowerCase() === iso)?.nom ?? NOMS_PAYS_FR[iso] ?? iso.toUpperCase()
 
 const phraseGriot = computed(() => {
+  if (phraseMoment.value) return phraseMoment.value
+  if (selection.value) return `Vous voici : ${selection.value.nom} !`
   if (nouveauxPays.value.length) {
     const noms = nouveauxPays.value.map(nomPays)
     return `Nouveau${noms.length > 1 ? 'x' : ''} pays ouvert${noms.length > 1 ? 's' : ''} : ${noms.join(', ')}. La route continue !`
@@ -68,9 +88,27 @@ const charger = async () => {
   }
 }
 
-const choisir = (pays: PaysPlateauAPI) => {
+/** Le pion est arrivé : la fiche du pays s'ouvre (l'arrivée en grand vient en US2). */
+const arriver = (pays: PaysPlateauAPI) => {
   erreurLancement.value = ''
+  phraseMoment.value = null
   selection.value = pays
+}
+
+const inaccessible = (pays: PaysPlateauAPI) => {
+  selection.value = null
+  phraseMoment.value = pays.etat === 'bientot'
+    ? `Bientôt sur la route : ${pays.nom}. Il lui manque encore des épreuves.`
+    : `Pays voilé : ${pays.nom}. Visitez d'abord un pays voisin.`
+}
+
+/** Un drapeau absent de la médiathèque (Sahara occidental) ne laisse pas d'image cassée. */
+const masquerImage = (e: Event) => { (e.target as HTMLImageElement).style.visibility = 'hidden' }
+
+const depuisListe = (iso: string) => {
+  listeOuverte.value = false
+  selection.value = null
+  carte.value?.toucher(iso)
 }
 
 const jouer = async () => {
@@ -95,139 +133,128 @@ const jouer = async () => {
   }
 }
 
-const LIBELLES_ETAT: Record<PaysPlateauAPI['etat'], string> = {
-  reussi: 'Étape réussie',
-  ouvert: 'À jouer',
-  bientot: 'Bientôt',
-  voile: 'Voilé',
-}
 
 onMounted(charger)
 watch(connecte, charger)
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Le Tour d\'Afrique' }]" />
-    </template>
-
-    <!-- Rail : la fiche du pays choisi. La carte garde toute la colonne. -->
-    <template #rail>
-      <!-- Fiche du pays choisi -->
-      <aside
-        class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-5"
-        aria-live="polite"
-      >
-        <template v-if="selection">
-          <div class="flex items-center gap-3">
-            <img
-              :src="`https://flagcdn.com/${selection.iso.toLowerCase()}.svg`"
-              :alt="`Drapeau : ${selection.nom}`"
-              class="h-8 w-12 shrink-0 rounded-sm border border-af-bordure object-cover"
-              loading="lazy"
-            >
-            <div class="min-w-0">
-              <h2 class="text-[19px]/[1.25] font-bold text-af-encre">{{ selection.nom }}</h2>
-              <AfricansEtiquette :ton="selection.etat === 'reussi' ? 'vert' : 'gris'">
-                {{ LIBELLES_ETAT[selection.etat] }}
-              </AfricansEtiquette>
-            </div>
-          </div>
-
-          <template v-if="selection.etat === 'ouvert' || selection.etat === 'reussi'">
-            <JeuLudiqueEtoiles :key="selection.iso" :etoiles="selection.etoiles" />
-            <p class="text-[14px]/[1.5] text-af-corps">
-              {{ selection.epreuves_disponibles }} épreuve{{ selection.epreuves_disponibles > 1 ? 's' : '' }} disponible{{ selection.epreuves_disponibles > 1 ? 's' : '' }} sur ce pays.
-              <template v-if="selection.etat === 'reussi'">Rejouez pour améliorer votre note : la meilleure est gardée.</template>
-              <template v-else>Réussissez l'étape pour ouvrir ses voisins.</template>
-            </p>
-            <JeuBoutonJeu
-              :icone="selection.etat === 'reussi' ? 'fa-solid fa-rotate-right' : 'fa-solid fa-play'"
-              :desactive="lancement"
-              @click="jouer"
-            >
-              {{ lancement ? 'Lancement…' : selection.etat === 'reussi' ? 'Rejouer l\'étape' : 'Jouer l\'étape' }}
-            </JeuBoutonJeu>
-          </template>
-          <p v-else-if="selection.etat === 'bientot'" class="text-[14px]/[1.5] text-af-corps">
-            Ce pays est sur votre route, mais il n'a pas encore assez d'épreuves. Il sera bientôt jouable.
-          </p>
-          <p v-else class="text-[14px]/[1.5] text-af-corps">
-            Pays voilé : réussissez un pays voisin pour l'ouvrir.
-          </p>
-
-          <p v-if="erreurLancement" class="text-[13px]/[1.4] text-af-live" role="alert">{{ erreurLancement }}</p>
-        </template>
-
-        <template v-else>
-          <h2 class="flex items-center gap-2 text-[16px]/[1.4] font-bold text-af-encre">
-            <font-awesome-icon icon="fa-solid fa-map" class="text-af-chocolat" />
-            Choisissez une étape
-          </h2>
-          <p class="text-[14px]/[1.5] text-af-corps">
-            <template v-if="connecte">
-              Touchez un pays en couleur sur la carte, ou choisissez-le dans la liste. Chaque étape est une courte
-              série d'épreuves sur ce pays : jusqu'à trois étoiles à gagner.
-            </template>
-            <template v-else>
-              Traversez le continent pays par pays : chaque étape réussie ouvre ses voisins et rapporte jusqu'à
-              trois étoiles.
-            </template>
-          </p>
-        </template>
-      </aside>
-    </template>
-
-    <div class="flex flex-col gap-6 pb-24">
-      <JeuEnTeteJeu
-        sur-titre="Jeu de carte · aventure"
-        titre="Le Tour d'Afrique"
-        :accroche="phraseGriot"
-        :images="['/medias-jeu/sites/mg-allee-baobabs.jpg', '/medias-jeu/sites/tz-kilimandjaro.jpg']"
-        :regles="['Un pays, une étape', 'Jusqu\'à 3 étoiles', 'Ses voisins s\'ouvrent']"
-        :stats="plateau ? [
-          { valeur: `${plateau.compteurs.reussis}/${plateau.compteurs.total || 55}`, libelle: 'pays visités' },
-          { valeur: plateau.compteurs.etoiles, libelle: plateau.compteurs.etoiles > 1 ? 'étoiles' : 'étoile' },
-        ] : []"
-      >
-        <template #action>
-          <JeuBoutonJeu v-if="!connecte" icone="fa-solid fa-route" @click="redirigerVersConnexion()">Se connecter pour jouer</JeuBoutonJeu>
+  <NuxtLayout name="africans-jeu">
+    <div class="relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(circle_at_40%_50%,#1f3b2a,#0d1a14_70%)] text-white">
+      <!-- Barre du voyage : sortir, passeport, étoiles, liste, son. -->
+      <header class="relative z-10 flex items-center gap-2 px-3 py-3 sm:px-5">
+        <NuxtLink to="/activites" class="grid size-10 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20" aria-label="Quitter le voyage">
+          <font-awesome-icon icon="fa-solid fa-xmark" />
+        </NuxtLink>
+        <h1 class="mr-auto ml-1 min-w-0 truncate text-[16px] font-extrabold sm:text-[20px]">Le Tour d'Afrique</h1>
+        <template v-if="plateau">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold" :aria-label="`${plateau.compteurs.reussis} pays tamponnés sur ${plateau.compteurs.total || 55}`">
+            <font-awesome-icon icon="fa-solid fa-passport" class="text-af-or" />
+            {{ plateau.compteurs.reussis }}/{{ plateau.compteurs.total || 55 }}
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold" :aria-label="`${plateau.compteurs.etoiles} étoiles`">
+            <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" />
+            {{ plateau.compteurs.etoiles }}
+          </span>
           <button
             type="button"
-            class="grid size-11 place-items-center rounded-full bg-white/15 text-white ring-1 ring-white/30 transition hover:bg-white/25"
-            :aria-label="sonActif ? 'Couper le son' : 'Activer le son'"
-            :aria-pressed="!sonActif"
-            @click="basculerSon"
+            class="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+            aria-label="Liste des pays"
+            @click="listeOuverte = true"
           >
-            <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
+            <font-awesome-icon icon="fa-solid fa-list" />
           </button>
         </template>
-        <template #scene>
-          <img :src="`/images/jeu/griot/${nouveauxPays.length ? 'bravo' : 'accueil'}.svg`" alt="" class="mx-auto w-40 drop-shadow-[0_10px_0_rgb(0_0_0/0.25)] sm:w-48" aria-hidden="true">
-        </template>
-      </JeuEnTeteJeu>
+        <button
+          type="button"
+          class="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+          :aria-label="sonActif ? 'Couper le son' : 'Activer le son'"
+          :aria-pressed="!sonActif"
+          @click="basculerSon"
+        >
+          <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
+        </button>
+      </header>
 
-      <div v-if="chargement" class="h-96 animate-pulse rounded-[14px] bg-af-bordure" />
+      <!-- La carte prend tout l'écran restant. -->
+      <main class="relative flex flex-1 items-center justify-center px-2 pb-36 [&_svg.africa-map]:max-h-[calc(100svh-13rem)]!">
+        <div v-if="chargement" class="size-72 animate-pulse rounded-full bg-white/5" aria-label="Chargement de la carte" />
+        <p v-else-if="erreur" class="rounded-xl bg-af-live/20 px-4 py-3 text-[14px]" role="alert">{{ erreur }}</p>
+        <JeuVoyageCarteVoyage
+          v-else
+          ref="carte"
+          class="w-full max-w-3xl"
+          :plateau="plateau"
+          :pion-initial="pionInitial"
+          :nouveaux-pays="nouveauxPays"
+          @arrive="arriver"
+          @inaccessible="inaccessible"
+          @connexion="redirigerVersConnexion()"
+        />
+      </main>
 
-      <p
-        v-else-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
-        role="alert"
-      >
-        <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
-        {{ erreur }}
-      </p>
+      <!-- Bas d'écran : le griot parle ; arrivé dans un pays, la fiche s'ouvre. -->
+      <footer class="absolute inset-x-0 bottom-0 z-10 px-3 pb-4 sm:px-5">
+        <div class="mx-auto flex max-w-3xl items-end gap-3">
+          <img
+            :src="`/images/jeu/griot/${nouveauxPays.length || selection?.etat === 'reussi' ? 'bravo' : 'accueil'}.svg`"
+            alt=""
+            class="w-16 shrink-0 drop-shadow-[0_6px_0_rgb(0_0_0/0.3)] sm:w-20"
+            aria-hidden="true"
+          >
+          <div class="min-w-0 flex-1 rounded-[18px] bg-white p-3.5 text-af-encre shadow-xl sm:p-4" aria-live="polite">
+            <p class="text-[15px]/[1.35] font-extrabold sm:text-[16px]">{{ phraseGriot }}</p>
 
-      <!-- La carte se voit en entier sans défiler. -->
-      <JeuPlateauTour
-        v-else
-        class="[&_svg.africa-map]:mx-auto [&_svg.africa-map]:max-h-[calc(100svh-9rem)]!"
-        :plateau="plateau"
-        :selection="selection?.iso.toLowerCase() ?? null"
-        :nouveaux-pays="nouveauxPays"
-        @choisir="choisir"
-      />
+            <div v-if="selection" class="mt-3 flex flex-wrap items-center gap-3">
+              <img
+                :src="`/medias-jeu/drapeaux/${selection.iso.toLowerCase()}.svg`"
+                :alt="`Drapeau : ${selection.nom}`"
+                class="h-8 w-12 rounded-sm border border-af-bordure object-cover"
+                @error="masquerImage"
+              >
+              <span class="flex min-w-0 flex-col">
+                <span class="text-[13px] font-semibold text-af-corps">
+                  {{ selection.epreuves_disponibles }} épreuves · jusqu'à 3 étoiles
+                </span>
+                <span v-if="selection.etat === 'reussi'" class="text-[13px] font-bold text-af-chocolat">
+                  <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" />
+                  {{ selection.etoiles }}/3 · rejouez pour faire mieux
+                </span>
+              </span>
+              <JeuBoutonJeu
+                class="ml-auto"
+                :icone="selection.etat === 'reussi' ? 'fa-solid fa-rotate-right' : 'fa-solid fa-play'"
+                :desactive="lancement"
+                @click="jouer"
+              >
+                {{ lancement ? 'Départ…' : selection.etat === 'reussi' ? 'Rejouer' : 'Jouer l\'étape' }}
+              </JeuBoutonJeu>
+            </div>
+            <p v-if="erreurLancement" class="mt-2 text-[13px] text-af-live" role="alert">{{ erreurLancement }}</p>
+            <JeuBoutonJeu v-if="!connecte" class="mt-3" icone="fa-solid fa-route" @click="redirigerVersConnexion()">
+              Se connecter pour voyager
+            </JeuBoutonJeu>
+          </div>
+        </div>
+      </footer>
     </div>
+
+    <!-- Liste alternative à la carte : clavier, lecteur d'écran, micro-États. -->
+    <AfricansModale v-model="listeOuverte" titre="Où aller ?" icone="fa-solid fa-route">
+      <ul class="flex max-h-[60svh] flex-col gap-1.5 overflow-y-auto" role="list">
+        <li v-for="p in jouables" :key="p.iso">
+          <button
+            type="button"
+            class="flex w-full items-center gap-3 rounded-xl border-2 border-af-bordure px-3 py-2 text-left transition hover:border-af-orange focus-visible:outline-2 focus-visible:outline-af-chocolat"
+            @click="depuisListe(p.iso.toLowerCase())"
+          >
+            <img :src="`/medias-jeu/drapeaux/${p.iso.toLowerCase()}.svg`" alt="" class="h-6 w-9 rounded-sm object-cover" @error="masquerImage">
+            <span class="flex-1 text-[15px] font-bold text-af-encre">{{ p.nom }}</span>
+            <span v-if="p.etat === 'reussi'" class="text-[13px] text-af-chocolat" :aria-label="`${p.etoiles} étoiles`">{{ '★'.repeat(p.etoiles) }}</span>
+            <span v-else class="rounded-full bg-af-orange/20 px-2 py-0.5 text-[12px] font-bold text-af-chocolat">À visiter</span>
+          </button>
+        </li>
+      </ul>
+    </AfricansModale>
   </NuxtLayout>
 </template>

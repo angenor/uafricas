@@ -69,7 +69,7 @@ const libelleCadre = computed(() => {
 })
 /** Où mène la croix : la page d'où l'on vient le plus probablement. */
 const destinationSortie = computed(() => {
-  if (estEtape.value) return '/activites/tour-afrique'
+  if (estEtape.value) return partie.value?.pays_etape?.iso ? `/activites/tour-afrique?arrivee=${partie.value.pays_etape.iso.toLowerCase()}` : '/activites/tour-afrique'
   if (partie.value?.module) return `/activites/${partie.value.module}`
   return '/activites'
 })

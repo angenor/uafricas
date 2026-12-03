@@ -16,13 +16,46 @@ export interface PaysPlateauAPI {
   etat: EtatPaysTour
   etoiles: number
   epreuves_disponibles: number
+  /** Date du tampon (première réussite), `null` tant que le pays n'est pas réussi (feature 025). */
+  tampon_at: string | null
+  /** Le pays a un décor publié : sa photo peut être préchargée (feature 025). */
+  a_decor: boolean
 }
 
 export interface PlateauAPI {
   /** ISO2 du pays de départ. */
   depart: string
+  /** ISO2 du pays où poser le pion : dernière étape réussie, sinon départ (feature 025). */
+  pion: string
   pays: PaysPlateauAPI[]
   compteurs: { reussis: number, etoiles: number, total: number }
+}
+
+/** Un média et son crédit (feature 025). */
+export interface MediaCrediteAPI { url: string, credit: string, source_url: string | null }
+
+export interface HabitantAPI {
+  rang: number
+  nom: string
+  illustration_url: string
+  alternative: string
+  credit: string
+  source_url: string | null
+}
+
+/**
+ * L'arrivée dans un pays (feature 025), replis appliqués par le serveur. Ni
+ * souvenirs ni langue du salut : ils ne viennent qu'avec le bilan d'étape.
+ */
+export interface DecorArriveeAPI {
+  iso: string
+  nom: string
+  photo: { url: string, alternative: string, credit: string, source_url: string | null } | null
+  drapeau_url: string
+  son: MediaCrediteAPI | null
+  salut: { texte: string, traduction: string | null }
+  habitants: HabitantAPI[]
+  souvenirs_a_gagner: number
 }
 
 export const useTourAfrique = () => {
@@ -42,5 +75,8 @@ export const useTourAfrique = () => {
   const lancerEtape = (paysId: string) =>
     appelAuth<PartieAPI>('/tour/etapes', { method: 'POST', body: { pays_id: paysId } })
 
-  return { chargerPlateau, chargerApercu, lancerEtape }
+  /** GET /api/jeu/tour/decors/{iso} : l'arrivée dans un pays (feature 025). */
+  const decor = (iso: string) => appelAuth<DecorArriveeAPI>(`/tour/decors/${iso.toLowerCase()}`)
+
+  return { chargerPlateau, chargerApercu, lancerEtape, decor }
 }

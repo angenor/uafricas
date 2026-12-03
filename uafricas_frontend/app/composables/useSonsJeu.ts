@@ -7,7 +7,7 @@
  *   ce n'est pas une donnée de compte, aucune route n'est nécessaire.
  * - Un son qui ne se charge pas ne bloque jamais le jeu.
  */
-export type SonJeu = 'juste' | 'faux' | 'serie' | 'etoile' | 'fin'
+export type SonJeu = 'juste' | 'faux' | 'serie' | 'etoile' | 'fin' | 'trajet'
 
 const CLE_PREFERENCE = 'jeu:son'
 

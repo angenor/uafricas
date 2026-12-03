@@ -167,8 +167,14 @@ const nomPays = (iso: string) => {
 
 /** Le plateau, avec les pays que l'étape vient d'ouvrir pour les faire pulser. */
 const lienPlateau = computed(() => {
+  // `arrivee` : le pion revient sur le pays joué, réussi ou non (feature 025, R3).
+  const q = new URLSearchParams()
+  const iso = props.partie.etape?.iso ?? props.partie.pays_etape?.iso
+  if (iso) q.set('arrivee', iso.toLowerCase())
   const ouverts = props.partie.etape?.pays_ouverts ?? []
-  return ouverts.length ? `/activites/tour-afrique?ouverts=${ouverts.join(',')}` : '/activites/tour-afrique'
+  if (ouverts.length) q.set('ouverts', ouverts.join(','))
+  const chaine = q.toString()
+  return chaine ? `/activites/tour-afrique?${chaine}` : '/activites/tour-afrique'
 })
 
 const phraseEtape = computed(() => {
