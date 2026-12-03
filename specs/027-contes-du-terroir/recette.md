@@ -24,7 +24,7 @@ Comptes de test locaux : `test-admin@test.com` (auteur, administrateur) et `mart
 | # | Scénario | Résultat | Comment |
 |---|---|---|---|
 | 1 | Rejouer la migration 52 | OK | Deux passages sans erreur ni doublon. Corrigé à la recette : la 52 réécrivait `ck_partie_cadre` et `ck_gain_origine` avec une liste fermée, ce qui effaçait le cadre `decouverte` de la 53 à chaque rejeu ; elle ajoute désormais `conte` à la liste en place |
-| 2 | Rejouer le seed de contenu | Non couvert | Le seed de départ (phase 7, renuméroté 020) n'existe pas encore. Le seed local `90_conte_essai.sql` se rejoue sans doublon |
+| 2 | Rejouer le seed de contenu | OK | `020_jeu_contes.sql` appliqué deux fois : 3 contes, 6 scènes et une relecture chacun, 19 personnages, aucun doublon. Après dérivation, revue et publication, le rejeu laisse les 3 contes publiés et servables (empreinte inchangée). `90_conte_essai.sql` se rejoue aussi sans doublon |
 | 3 | Liste, carte, filtres | OK | Carte colorée (Ghana), cartes de conte, filtres région et pays. Le filtre par langue n'apparaît qu'à partir de deux langues : une seule en local |
 | 4 | Veillée sans compte | OK | Navigateur et API : scènes entières, aucun détail caché, aucune ligne écrite |
 | 5 | Provenance avant de commencer | OK | Navigateur |
@@ -70,7 +70,8 @@ Comptes de test locaux : `test-admin@test.com` (auteur, administrateur) et `mart
 
 ## Données de recette laissées en base locale
 
-- Le conte d'essai « Anansi » (seed 90), publié, avec ses épreuves saisies et ses épreuves dérivées.
+- Les 3 contes du seed 020, publiés, avec 4 épreuves dérivées et revues chacun (module « contes »).
+- Le conte d'essai « Anansi » (seed 90), retiré, avec ses épreuves saisies et dérivées.
 - Deux contes de recette « Kalulu et le puits », retirés par la source.
 - Des personnages de recette (Kalulu, Njovu, Kamba, en deux exemplaires).
 - Des lectures des deux comptes de test.

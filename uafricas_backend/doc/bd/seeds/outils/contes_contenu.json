@@ -1,0 +1,351 @@
+{
+  "_lisez_moi": "Contenu de départ des Contes du terroir (feature 027, phase 7). Textes RÉÉCRITS pour UAfricas à partir de trames traditionnelles publiées dans des recueils du domaine public, cités un par un : aucune phrase n'est recopiée. À faire relire par un référent de chaque tradition avant publication. Les décors et silhouettes sont des dessins provisoires générés par generer_020_contes.py (CC BY-SA UAfricas).",
+  "personnages": [
+    {"slug": "anansi", "nom": "Anansi", "nom_langue": "Ananse", "langue": "twi", "trait": "la ruse", "forme": "araignee",
+     "symbolique": "L'araignée des contes akan : petite et sans force, elle l'emporte par l'esprit. Elle n'est ni tout à fait bonne ni tout à fait mauvaise, et ses ruses se retournent parfois contre elle.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "onyankopon", "nom": "Onyankopɔn", "nom_langue": "Nyankonpon", "langue": "twi", "trait": "la puissance", "forme": "homme_grand",
+     "symbolique": "Le dieu du ciel des Akan, souvent appelé Nyame. Dans les contes, il possède toutes les histoires et en fixe le prix.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "aso", "nom": "Aso", "nom_langue": "Aso", "langue": "twi", "trait": "le bon conseil", "forme": "femme",
+     "symbolique": "L'épouse d'Anansi. Dans le conte du dieu du ciel, c'est elle qui trouve chaque fois le moyen ; Anansi l'exécute.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "onini", "nom": "Onini", "nom_langue": "Onini", "langue": "twi", "trait": "l'orgueil", "forme": "python",
+     "symbolique": "Le grand python. Fier de sa longueur, il se laisse prendre en voulant la prouver.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "osebo", "nom": "Osebo", "nom_langue": "Osebo", "langue": "twi", "trait": "la force", "forme": "leopard",
+     "symbolique": "Le léopard aux dents terribles : la force même, qui ne voit pas le piège ouvert sous ses pas.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "mmoatia", "nom": "Mmoatia", "nom_langue": "Mmoatia", "langue": "twi", "trait": "la gourmandise", "forme": "fee",
+     "symbolique": "Les mmoatia sont les petits êtres de la forêt des contes akan. Celle-ci ne résiste pas à une igname bien écrasée.",
+     "tradition": "Akan (Ghana)"},
+    {"slug": "kima", "nom": "Kima", "nom_langue": "Kima", "langue": "swahili", "trait": "la présence d'esprit", "forme": "singe",
+     "symbolique": "Le singe des contes swahilis. Généreux avec son ami, il garde la tête froide quand l'amitié se révèle un piège.",
+     "tradition": "Swahili (Zanzibar)"},
+    {"slug": "papa", "nom": "Papa", "nom_langue": "Papa", "langue": "swahili", "trait": "la traîtrise", "forme": "requin",
+     "symbolique": "Le requin. Il accepte les fruits de son ami et le mène pourtant à sa perte, pour servir son sultan.",
+     "tradition": "Swahili (Zanzibar)"},
+    {"slug": "sungura", "nom": "Sungura", "nom_langue": "Sungura", "langue": "swahili", "trait": "l'astuce", "forme": "lievre",
+     "symbolique": "Le lièvre des contes d'Afrique de l'Est, petit malin qui trompe les puissants. Le singe en raconte une histoire au requin.",
+     "tradition": "Swahili (Afrique de l'Est)"},
+    {"slug": "unanana", "nom": "Unanana", "nom_langue": "Unanana", "langue": "zoulou", "trait": "le courage", "forme": "femme",
+     "symbolique": "Une mère qui ne recule devant rien pour retrouver ses enfants, jusqu'au ventre de l'éléphant.",
+     "tradition": "Zoulou (Afrique du Sud)"},
+    {"slug": "elephant-une-defense", "nom": "L'éléphant à une défense", "nom_langue": null, "langue": null, "trait": "la voracité", "forme": "elephant",
+     "symbolique": "Un éléphant qui avale tout ce qu'il croise. Il porte en lui des forêts, des rivières et des villages entiers.",
+     "tradition": "Zoulou (Afrique du Sud)"},
+    {"slug": "petite-fille-gardienne", "nom": "La petite fille", "nom_langue": null, "langue": null, "trait": "la fidélité", "forme": "fillette",
+     "symbolique": "Celle qui garde la maison et les enfants d'Unanana. Elle reste, elle témoigne, elle attend.",
+     "tradition": "Zoulou (Afrique du Sud)"}
+  ],
+  "contes": [
+    {
+      "slug": "anansi-et-les-histoires-du-dieu-du-ciel",
+      "titre": "Anansi et les histoires du dieu du ciel",
+      "accroche": "Toutes les histoires du monde appartenaient au dieu du ciel. Anansi, la petite araignée, voulut les acheter.",
+      "duree_minutes": 10,
+      "pays": [["GH", true]],
+      "region": null,
+      "peuple": "Akan (Asante)",
+      "langue": "twi",
+      "type_source": "reecriture",
+      "auteur_reecriture": "Équipe éditoriale UAfricas",
+      "licence_texte": "cc_by_sa",
+      "references_sources": "R. S. Rattray, Akan-Ashanti Folk-Tales, Oxford, Clarendon Press, 1930, conte 17 « How it came about that the Sky-god's stories came to be known as 'Spider-stories' », p. 54-59 (texte twi et traduction anglaise ; Rattray est mort en 1938). https://archive.org/details/akanashantifolkt0000ratt\nMême ouvrage, préface p. v-xiii : usages du récit, formules d'ouverture et de clôture.",
+      "contexte_recit": "Chez les Asante, les contes ne se disent qu'après la tombée de la nuit, sauf aux funérailles d'un grand conteur. Le conteur commence par rappeler qu'il ne prétend pas dire vrai, et des acteurs entrent parfois dans le cercle pour jouer les personnages. Toutes ces histoires, qu'une araignée y paraisse ou non, s'appellent anansesɛm, « les histoires de l'araignée ».",
+      "formule_ouverture": "Nous ne voulons pas vraiment dire, nous ne voulons pas vraiment dire que tout cela est vrai…",
+      "formule_ouverture_langue": null,
+      "formule_cloture": "Voici mon conte que j'ai raconté : s'il est doux, ou s'il ne l'est pas, emportez-en un peu ailleurs, et laissez-en revenir un peu à moi.",
+      "formule_cloture_langue": "M'anansesem a metooye yi, se eye de o, se ennye de o, momfa bi nko, na momfa bi mmera.",
+      "morale": "Avec de l'esprit et de la ténacité, le plus petit obtient ce que la force et la richesse n'ont pas pu acheter.",
+      "morales_leurres": ["Les puissants finissent toujours par céder aux petits.", "Il vaut mieux garder ses histoires pour soi.", "La force l'emporte toujours sur la ruse."],
+      "proverbe": null,
+      "variantes": [],
+      "scenes": [
+        {
+          "titre": "Les histoires du dieu du ciel",
+          "alt": "Le soir sur un village akan : des cases, un fromager immense ; Anansi lève la tête vers le dieu du ciel, beaucoup plus grand que lui.",
+          "decor": {"ciel": "soir", "sol": "savane", "elements": [["case", 0.18], ["case", 0.3], ["fromager", 0.62]]},
+          "personnages": [["anansi", 0.4, 0.8, 0.5], ["onyankopon", 0.75, 0.7, 1.2]],
+          "fragments": [
+            ["avant_pari", "Il y a très longtemps, les hommes n'avaient aucune histoire à se dire le soir. Toutes les histoires appartenaient à Onyankopɔn, le dieu du ciel, qui les gardait près de lui."],
+            ["avant_pari", "Anansi l'araignée monta jusqu'à lui et demanda : « Combien veux-tu pour tes histoires ? »"]
+          ],
+          "savez_vous": {"texte": "Les Akan appellent les contes nyankonsɛm, « les paroles du dieu du ciel », ou anansesɛm, « les histoires de l'araignée ». Ce conte explique comment le second nom a remplacé le premier.", "mot": "anansesɛm", "traduction": "les histoires de l'araignée"}
+        },
+        {
+          "titre": "Le prix des histoires",
+          "alt": "Devant le grand arbre, Anansi, minuscule, fait face au dieu du ciel.",
+          "decor": {"ciel": "soir", "sol": "savane", "elements": [["fromager", 0.5], ["case", 0.85]]},
+          "personnages": [["anansi", 0.32, 0.8, 0.5], ["onyankopon", 0.66, 0.7, 1.2]],
+          "fragments": [
+            ["avant_pari", "Le dieu du ciel répondit : « Les grandes villes, Kokofu, Bekwai, Asumengya, sont venues avant toi. Aucune n'a pu payer. »"],
+            ["avant_pari", "« Mon prix est celui-ci : apporte-moi Onini le python, Osebo le léopard, Mmoatia la fée, et les frelons Mmoboro. »"],
+            ["apres_pari", "Anansi ne baissa pas la tête. « Je te les apporterai, dit-il, et j'y ajouterai même ma vieille mère, Nsia. » Le dieu du ciel répondit simplement : « Va. »"]
+          ],
+          "pari": {"question": "Que va répondre Anansi à ce prix que personne n'a pu payer ?",
+                   "vraie": "Il accepte, et propose même d'y ajouter sa vieille mère.",
+                   "fausses": ["Il demande un prix moins lourd.", "Il redescend sur la terre sans rien dire."]}
+        },
+        {
+          "titre": "Onini, le python",
+          "alt": "Au bord du marigot, un long python s'étire près d'une branche de palmier ; Anansi et sa femme Aso l'observent.",
+          "decor": {"ciel": "jour", "sol": "savane", "elements": [["palmier", 0.2], ["branche", 0.55], ["arbre", 0.85]]},
+          "personnages": [["aso", 0.12, 0.8, 0.8], ["anansi", 0.3, 0.8, 0.5], ["onini", 0.62, 0.8, 1.0]],
+          "fragments": [
+            ["avant_pari", "Revenu chez lui, Anansi demanda conseil à sa femme Aso. « Coupe une branche de palmier et une liane », lui dit-elle."],
+            ["avant_pari", "Anansi partit vers le python en se disputant tout haut avec lui-même : « Elle est plus longue que lui ! — Non, elle est plus courte ! »"],
+            ["apres_pari", "« Que se passe-t-il ? » demanda Onini. « Ma femme prétend que tu es plus court que cette branche. » Vexé, le python s'étendit de tout son long contre elle — et Anansi l'y attacha avec la liane, d'un bout à l'autre."]
+          ],
+          "pari": {"question": "Comment Anansi va-t-il prendre le grand python ?",
+                   "vraie": "En le poussant à prouver sa longueur contre la branche.",
+                   "fausses": ["En l'endormant d'une chanson.", "En le faisant tomber dans un trou."]},
+          "details": [
+            {"libelle": "La branche de palmier", "indice": "Trouvez l'objet qu'Anansi a apporté pour « mesurer » le python.", "indice_renforce": "Regardez au ras du sol, au milieu de la scène.", "explication": "La branche sert de mesure : piqué dans son orgueil, Onini s'allonge contre elle, et se laisse ligoter.", "element": "branche"}
+          ]
+        },
+        {
+          "titre": "Les frelons Mmoboro",
+          "alt": "Sous un grand arbre, un essaim de frelons ; Anansi tient une calebasse et s'abrite sous une feuille de bananier.",
+          "decor": {"ciel": "jour", "sol": "foret", "elements": [["arbre", 0.3], ["calebasse", 0.6], ["bananier", 0.82]]},
+          "personnages": [["anansi", 0.48, 0.8, 0.5]],
+          "fragments": [
+            ["avant_pari", "Pour les frelons, Aso conseilla de remplir une calebasse d'eau. Anansi en aspergea leur nid, versa le reste sur lui-même et se couvrit la tête d'une feuille de bananier."],
+            ["avant_pari", "« Il pleut ! cria-t-il aux frelons. Venez vous abriter dans ma calebasse ! » Ils y entrèrent tous, et Anansi la referma."]
+          ],
+          "details": [
+            {"libelle": "La calebasse", "indice": "Trouvez l'abri qu'Anansi offre aux frelons.", "indice_renforce": "Elle est posée au pied du grand arbre, vers la droite.", "explication": "La calebasse, fruit séché et évidé, sert de récipient dans toute l'Afrique de l'Ouest. Ici, elle devient un piège.", "element": "calebasse"}
+          ],
+          "savez_vous": {"texte": "Après chaque prise, le dieu du ciel répond seulement que sa main l'a touchée, et que ce qui reste à apporter reste à apporter.", "mot": null, "traduction": null}
+        },
+        {
+          "titre": "Osebo, le léopard",
+          "alt": "La nuit dans la brousse : une fosse couverte de branchages sur le chemin du léopard.",
+          "decor": {"ciel": "nuit", "sol": "savane", "elements": [["arbre", 0.15], ["fosse", 0.5], ["arbre", 0.88]]},
+          "personnages": [["anansi", 0.3, 0.8, 0.5], ["osebo", 0.7, 0.8, 1.0]],
+          "fragments": [
+            ["avant_pari", "Pour le léopard, Aso dit : « Creuse un trou. » Anansi creusa une fosse profonde sur le chemin d'Osebo et la couvrit de branchages."],
+            ["avant_pari", "Au matin, le léopard était au fond. Anansi lui tendit deux bâtons pour l'aider à remonter, l'assomma quand il parut au bord, et le ramena ligoté."]
+          ]
+        },
+        {
+          "titre": "Mmoatia et l'assemblée du ciel",
+          "alt": "Sous un arbre odum, une poupée de bois tient une igname ; une petite fée s'y colle. Plus loin, le dieu du ciel et ses anciens.",
+          "decor": {"ciel": "jour", "sol": "foret", "elements": [["odum", 0.25], ["poupee", 0.38], ["case", 0.8]]},
+          "personnages": [["mmoatia", 0.47, 0.82, 0.55], ["anansi", 0.6, 0.8, 0.5], ["onyankopon", 0.86, 0.7, 1.2]],
+          "fragments": [
+            ["avant_pari", "Restait la fée. Anansi sculpta une poupée de bois, l'enduisit de sève collante et lui mit dans la main de l'igname écrasée. Il la posa sous l'arbre odum où jouent les mmoatia."],
+            ["avant_pari", "Une fée demanda à la poupée si elle pouvait manger ; Anansi, caché, fit hocher la tête de la poupée. La fée mangea, remercia, n'eut pas de réponse, et frappa la poupée : ses mains, puis son ventre, restèrent collés."],
+            ["avant_pari", "Anansi apporta tout au dieu du ciel. Onyankopɔn réunit ses anciens et déclara : « Le prix est payé. Désormais, mes histoires s'appelleront les histoires de l'araignée. »"]
+          ],
+          "details": [
+            {"libelle": "La poupée collante", "indice": "Trouvez le piège qu'Anansi a sculpté pour la fée.", "indice_renforce": "Elle se tient sous le grand arbre, à gauche.", "explication": "La poupée enduite de sève est un piège ancien des contes : on retrouve un piège de ce genre, en Amérique, dans les histoires de Brer Rabbit.", "element": "poupee"}
+          ],
+          "savez_vous": {"texte": "Les anciens que convoque le dieu du ciel (Kontire, Akwam, Adonten, Gyase…) portent les noms des grandes divisions de la cour d'un roi asante.", "mot": null, "traduction": null}
+        }
+      ]
+    },
+    {
+      "slug": "le-singe-et-le-requin",
+      "titre": "Le singe et le requin",
+      "accroche": "Un singe nourrissait son ami le requin. Un jour, le requin l'invita chez lui : le sultan des requins avait besoin d'un cœur.",
+      "duree_minutes": 8,
+      "pays": [["TZ", true]],
+      "region": null,
+      "peuple": "Swahili (Zanzibar)",
+      "langue": "swahili",
+      "type_source": "reecriture",
+      "auteur_reecriture": "Équipe éditoriale UAfricas",
+      "licence_texte": "cc_by_sa",
+      "references_sources": "Edward Steere, Swahili Tales, as told by natives of Zanzibar, Londres, Bell & Daldy, 1870, « The Story of the Washerman's Donkey » (Kisa cha punda wa dobi), p. 1 ; conte dit par Hamisi wa Kayi, selon la préface. https://en.wikisource.org/wiki/Swahili_Tales/The_Story_of_the_Washerman%27s_Donkey",
+      "contexte_recit": "Steere a recueilli ces contes à Zanzibar dans les années 1860, tels que les racontaient des conteurs swahilis. Il note que l'histoire tient souvent dans des refrains chantés, reliés par un récit improvisé, et que chaque conteur y ajoute ses touches du moment.",
+      "formule_ouverture": null,
+      "formule_ouverture_langue": null,
+      "formule_cloture": null,
+      "formule_cloture_langue": null,
+      "morale": "Un ami qui cache son but n'est pas un ami ; et la présence d'esprit tire du danger mieux que la force.",
+      "morales_leurres": ["Il ne faut jamais quitter son arbre.", "Les requins sont plus rusés que les singes.", "On doit tout donner pour guérir un sultan."],
+      "proverbe": "La peau du léopard est belle à voir, mais au-dedans se cache un ennemi.",
+      "variantes": [
+        {"peuple": "Inde (Panchatantra)", "pays": [], "resume": "Dans le Panchatantra, recueil indien très ancien, c'est un crocodile, poussé par sa femme, qui veut le cœur de son ami le singe ; le singe s'échappe avec la même excuse du cœur laissé dans l'arbre.", "source": "Panchatantra, livre IV, « Le singe et le crocodile »"}
+      ],
+      "scenes": [
+        {
+          "titre": "L'arbre au-dessus de la mer",
+          "alt": "Un figuier penché au-dessus de la mer ; un singe sur une branche lance des fruits à un requin dont l'aileron dépasse de l'eau.",
+          "decor": {"ciel": "jour", "sol": "mer", "elements": [["mkuyu", 0.3], ["figues", 0.42], ["palmier", 0.85]]},
+          "personnages": [["kima", 0.36, 0.42, 0.55], ["papa", 0.62, 0.86, 0.9]],
+          "fragments": [
+            ["avant_pari", "Il était une fois un singe qui vivait dans un figuier penché au-dessus de la mer. Chaque jour, un requin venait sous ses branches."],
+            ["avant_pari", "Le singe lui lançait les meilleurs fruits, et ils devinrent amis."]
+          ],
+          "details": [
+            {"libelle": "Les figues", "indice": "Trouvez ce que le singe offre chaque jour à son ami.", "indice_renforce": "Elles pendent aux branches, au-dessus de l'eau.", "explication": "Le figuier sycomore, mkuyu en swahili, donne des figues en grappes, presque toute l'année.", "element": "figues"}
+          ],
+          "savez_vous": {"texte": "Le mkuyu est le figuier sycomore. Il pousse au bord de l'eau sur toute la côte de l'Afrique de l'Est.", "mot": "mkuyu", "traduction": "le figuier sycomore"}
+        },
+        {
+          "titre": "L'invitation",
+          "alt": "En pleine mer, le singe est assis sur le dos du requin ; la côte s'éloigne.",
+          "decor": {"ciel": "jour", "sol": "mer", "elements": [["mkuyu", 0.08], ["vague", 0.5], ["vague", 0.8]]},
+          "personnages": [["papa", 0.55, 0.86, 1.0], ["kima", 0.55, 0.7, 0.45]],
+          "fragments": [
+            ["avant_pari", "Un jour, le requin dit : « Tu m'as tant donné. Viens chez moi, que je te rende ton accueil. — Mais je ne sais pas nager. — Monte sur mon dos, je te porterai. »"],
+            ["avant_pari", "Le singe monta, et ils s'éloignèrent de la côte."]
+          ]
+        },
+        {
+          "titre": "Un cœur pour le sultan",
+          "alt": "Au large, plus aucune terre en vue ; le requin se retourne vers le singe.",
+          "decor": {"ciel": "jour", "sol": "mer", "elements": [["vague", 0.2], ["vague", 0.5], ["vague", 0.85]]},
+          "personnages": [["papa", 0.5, 0.86, 1.0], ["kima", 0.5, 0.7, 0.45]],
+          "fragments": [
+            ["avant_pari", "Au large, le requin parla enfin : « Il faut que je te dise. Notre sultan est très malade, et le remède qu'on lui prescrit, c'est un cœur de singe. »"],
+            ["apres_pari", "Le singe ne trembla pas. « Pourquoi ne pas l'avoir dit plus tôt ? Nous autres singes, quand nous sortons, nous laissons notre cœur dans l'arbre. Ramène-moi, j'irai le chercher. » Et le requin fit demi-tour."]
+          ],
+          "pari": {"question": "Loin de la côte, comment le singe va-t-il s'en sortir ?",
+                   "vraie": "Il prétend avoir laissé son cœur dans son arbre.",
+                   "fausses": ["Il saute à l'eau et nage jusqu'à la côte.", "Il supplie le requin d'avoir pitié."]}
+        },
+        {
+          "titre": "Du haut de l'arbre",
+          "alt": "Le singe est remonté tout en haut du figuier ; en bas, le requin l'attend dans l'eau.",
+          "decor": {"ciel": "soir", "sol": "mer", "elements": [["mkuyu", 0.35], ["cime", 0.36], ["vague", 0.8]]},
+          "personnages": [["kima", 0.37, 0.25, 0.5], ["papa", 0.66, 0.86, 0.9]],
+          "fragments": [
+            ["avant_pari", "À peine arrivé, le singe grimpa jusqu'à la plus haute branche, et n'en bougea plus."],
+            ["avant_pari", "« Alors, ce cœur ? appela le requin. Descends, on nous attend ! »"],
+            ["apres_pari", "Le singe répondit : « Me prends-tu pour l'âne du blanchisseur, qui n'avait ni cœur ni oreilles ? » Le requin, intrigué, demanda quelle était cette histoire."]
+          ],
+          "pari": {"question": "Le singe va-t-il redescendre ?",
+                   "vraie": "Non : il reste en haut et lui parle de l'âne du blanchisseur.",
+                   "fausses": ["Oui, il redescend avec un fruit à la place du cœur.", "Il lance des branches pour chasser le requin."]},
+          "details": [
+            {"libelle": "La plus haute branche", "indice": "Trouvez l'endroit où le singe s'est mis à l'abri.", "indice_renforce": "Tout en haut du figuier.", "explication": "Hors de portée du requin, le singe peut enfin dire ce qu'il pense.", "element": "cime"}
+          ]
+        },
+        {
+          "titre": "L'âne du blanchisseur",
+          "alt": "Dans la forêt, le lièvre parle à l'oreille d'un âne bien gras.",
+          "decor": {"ciel": "jour", "sol": "foret", "elements": [["arbre", 0.2], ["arbre", 0.75]]},
+          "personnages": [["sungura", 0.45, 0.82, 0.5], ["kima", 0.15, 0.6, 0.4]],
+          "fragments": [
+            ["avant_pari", "Le singe raconta : l'âne d'un blanchisseur s'était perdu dans la forêt et y avait engraissé. Le lièvre le vit, et alla le dire au lion, qui relevait de maladie."],
+            ["avant_pari", "Deux fois, le lièvre attira l'âne vers le lion ; la seconde fois, le lion le tua. Le lièvre mangea le cœur et les oreilles, et quand le lion les réclama, il répondit : « Cet âne n'avait ni cœur ni oreilles. S'il en avait eu, serait-il revenu après le premier coup ? »"]
+          ],
+          "savez_vous": {"texte": "Steere traduit sungura par « lièvre » ou « lapin ». Dans les contes swahilis, il joue le rôle que tient le renard dans les fables d'Europe.", "mot": "sungura", "traduction": "le lièvre"}
+        },
+        {
+          "titre": "Adieu, l'ami",
+          "alt": "Le soir tombe sur la côte ; le singe dans son arbre, le requin qui s'éloigne au large.",
+          "decor": {"ciel": "nuit", "sol": "mer", "elements": [["mkuyu", 0.35], ["palmier", 0.85]]},
+          "personnages": [["kima", 0.36, 0.42, 0.55], ["papa", 0.75, 0.88, 0.7]],
+          "fragments": [
+            ["avant_pari", "« Tu voulais faire de moi l'âne du blanchisseur, conclut le singe. Notre amitié s'arrête ici. Adieu. »"],
+            ["avant_pari", "Et le requin repartit au large, sans cœur de singe pour son sultan."]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "unanana-et-l-elephant",
+      "titre": "Unanana et l'éléphant à une défense",
+      "accroche": "Un éléphant avala les deux enfants d'Unanana. Elle prit un couteau et des provisions, et partit les chercher jusque dans son ventre.",
+      "duree_minutes": 9,
+      "pays": [["ZA", true]],
+      "region": null,
+      "peuple": "Zoulou",
+      "langue": "zoulou",
+      "type_source": "reecriture",
+      "auteur_reecriture": "Équipe éditoriale UAfricas",
+      "licence_texte": "cc_by_sa",
+      "references_sources": "Henry Callaway, Nursery Tales, Traditions, and Histories of the Zulus, in their own words, vol. 1, Natal et Londres, 1868, « Unanana-bosele », p. 31 environ (texte zoulou et traduction anglaise). Exemplaire numérisé : https://repository.up.ac.za/items/4a304458-6459-40ee-82d1-b75566ae6880/full\nTrame relevée d'après Alice Werner, Myths and Legends of the Bantu, Londres, 1933, chap. XIV « The Swallowing Monster », qui cite Callaway. À CONFIRMER sur le texte de Callaway par le relecteur.",
+      "contexte_recit": "Callaway a recueilli ces contes, les izinganekwane, au Natal dans les années 1850 et 1860, dictés en zoulou par des conteurs et publiés avec leur traduction. Ce sont des contes de veillée, souvent ponctués de chants que l'auditoire reprend.",
+      "formule_ouverture": null,
+      "formule_ouverture_langue": null,
+      "formule_cloture": null,
+      "formule_cloture_langue": null,
+      "morale": "Le courage d'une mère va jusqu'au cœur du danger, et ceux qu'elle sauve le lui rendent.",
+      "morales_leurres": ["Il ne faut jamais bâtir sa maison au bord du chemin.", "Les éléphants sont les gardiens de la brousse.", "Qui part chercher du bois perd ses enfants."],
+      "proverbe": "Les mains se lavent l'une l'autre.",
+      "variantes": [],
+      "scenes": [
+        {
+          "titre": "La maison au bord du chemin",
+          "alt": "Une case ronde au bord d'un chemin ; deux enfants jouent près d'une petite fille, une femme s'éloigne avec une corde à bois.",
+          "decor": {"ciel": "jour", "sol": "savane", "elements": [["case", 0.3], ["chemin", 0.6], ["arbre", 0.88]]},
+          "personnages": [["unanana", 0.72, 0.8, 0.9], ["petite-fille-gardienne", 0.38, 0.82, 0.55]],
+          "fragments": [
+            ["avant_pari", "Unanana avait bâti sa maison tout au bord d'un chemin. Un jour, elle partit chercher du bois et laissa ses deux enfants à la garde d'une petite fille."],
+            ["avant_pari", "Les bêtes passaient sur le chemin, et chacune demandait à qui étaient ces jolis enfants."]
+          ],
+          "savez_vous": {"texte": "Callaway appelle ces contes izinganekwane, les contes que l'on dit aux enfants. Ils sont souvent entrecoupés de chants que tout le monde reprend.", "mot": "izinganekwane", "traduction": "les contes de veillée"}
+        },
+        {
+          "titre": "L'éléphant à une défense",
+          "alt": "Un énorme éléphant à une seule défense se penche vers la case ; la petite fille recule.",
+          "decor": {"ciel": "jour", "sol": "savane", "elements": [["case", 0.25], ["chemin", 0.6]]},
+          "personnages": [["elephant-une-defense", 0.62, 0.82, 1.6], ["petite-fille-gardienne", 0.2, 0.82, 0.55]],
+          "fragments": [
+            ["avant_pari", "Vint un éléphant qui n'avait qu'une défense. Il demanda à qui étaient les enfants, et sans attendre la réponse, il les avala tous les deux."],
+            ["apres_pari", "La petite fille resta. Quand Unanana revint avec son bois, elle lui raconta tout : les enfants avaient été avalés par l'éléphant à une défense."]
+          ],
+          "pari": {"question": "Que va faire la petite fille ?",
+                   "vraie": "Elle reste, et raconte tout à Unanana à son retour.",
+                   "fausses": ["Elle suit l'éléphant dans la brousse.", "Elle court chercher les hommes du village."]}
+        },
+        {
+          "titre": "Le chemin des bêtes",
+          "alt": "Unanana marche, un couteau et un panier de provisions à la main, vers des pierres blanches sous de grands arbres.",
+          "decor": {"ciel": "jour", "sol": "savane", "elements": [["arbre", 0.15], ["pierres", 0.7], ["arbre", 0.82]]},
+          "personnages": [["unanana", 0.35, 0.8, 0.9]],
+          "fragments": [
+            ["avant_pari", "Unanana prit un grand couteau et des provisions, et partit. À chaque bête qu'elle croisait, elle demandait où vivait l'éléphant à une défense."],
+            ["avant_pari", "On lui indiqua enfin un endroit aux pierres blanches, sous de grands arbres."]
+          ],
+          "details": [
+            {"libelle": "Les pierres blanches", "indice": "Trouvez le lieu que les bêtes ont indiqué à Unanana.", "indice_renforce": "Sous les grands arbres, sur la droite.", "explication": "C'est là que vit l'éléphant : Unanana touche au but.", "element": "pierres"}
+          ]
+        },
+        {
+          "titre": "Dans le ventre de l'éléphant",
+          "alt": "À l'intérieur de l'éléphant, une contrée entière : des arbres, une rivière, des cases, du bétail, et un feu autour duquel les gens s'assemblent.",
+          "decor": {"ciel": "nuit", "sol": "foret", "elements": [["arbre", 0.12], ["case", 0.32], ["feu", 0.55], ["arbre", 0.85]]},
+          "personnages": [["unanana", 0.66, 0.8, 0.9]],
+          "fragments": [
+            ["avant_pari", "L'éléphant lui dit de passer son chemin. Unanana insista ; alors il l'avala elle aussi."],
+            ["avant_pari", "Dans son ventre, elle trouva un pays entier : des forêts, des rivières, des villages, du bétail. Et ses deux enfants, qui n'avaient rien mangé depuis qu'on les avait séparés d'elle."],
+            ["apres_pari", "Unanana alluma un feu, coupa des morceaux du foie de l'éléphant et les fit griller. Elle nourrit ses enfants ; les autres prisonniers firent comme elle."]
+          ],
+          "pari": {"question": "Prisonnière avec ses enfants, que fait Unanana ?",
+                   "vraie": "Elle allume un feu et nourrit tout le monde.",
+                   "fausses": ["Elle supplie l'éléphant de la laisser sortir.", "Elle attend que l'éléphant s'endorme."]},
+          "details": [
+            {"libelle": "Le feu", "indice": "Trouvez ce qu'Unanana allume dans le ventre de l'éléphant.", "indice_renforce": "Au milieu, entre les cases et les arbres.", "explication": "Le feu nourrit les prisonniers… et rend l'éléphant malade.", "element": "feu"}
+          ]
+        },
+        {
+          "titre": "L'éléphant malade",
+          "alt": "L'éléphant, affaibli, s'est couché ; une ouverture s'est faite dans son flanc, d'où sortent des gens et des bêtes.",
+          "decor": {"ciel": "soir", "sol": "savane", "elements": [["arbre", 0.12], ["arbre", 0.88]]},
+          "personnages": [["elephant-une-defense", 0.55, 0.85, 1.6], ["unanana", 0.25, 0.8, 0.9]],
+          "fragments": [
+            ["avant_pari", "L'éléphant tomba malade. Il se plaignit aux autres bêtes, mais aucune ne put rien pour lui, et il mourut."],
+            ["avant_pari", "Avec son couteau, Unanana s'ouvrit un passage. Elle sortit avec ses enfants ; derrière elle sortirent une vache, une chèvre, un chien, et tous les gens qu'il avait avalés."]
+          ]
+        },
+        {
+          "titre": "Le retour d'Unanana",
+          "alt": "Devant la case au bord du chemin, Unanana revient avec ses enfants et un troupeau ; la petite fille court à leur rencontre.",
+          "decor": {"ciel": "soir", "sol": "savane", "elements": [["case", 0.3], ["chemin", 0.6], ["arbre", 0.88]]},
+          "personnages": [["unanana", 0.62, 0.8, 0.9], ["petite-fille-gardienne", 0.38, 0.82, 0.55]],
+          "fragments": [
+            ["avant_pari", "Les gens délivrés remercièrent Unanana : ils lui donnèrent des vaches, des chèvres et des moutons."],
+            ["avant_pari", "Elle rentra chez elle, riche et entourée de ses enfants. La petite fille, qui la croyait morte, l'accueillit avec une grande joie."]
+          ],
+          "savez_vous": {"texte": "Chez les Zoulous, le bétail est la richesse par excellence : le troupeau offert à Unanana dit à la fois la reconnaissance et la fortune.", "mot": "inkomo", "traduction": "la vache, le bétail"}
+        }
+      ]
+    }
+  ]
+}

@@ -300,16 +300,20 @@
 
 ## Phase 7 : Contenu de départ (R12)
 
-- [ ] T064 Écrire `B/doc/bd/seeds/outils/contes_contenu.json`. Il contient les 3 contes (Anansi et la boîte aux histoires, Akan ; un conte d'Abunuwasi, Swahili ; un conte de Kalulu, Chewa et Bemba), **réécrits pour UAfricas**, avec :
+- [x] T064 Écrire `B/doc/bd/seeds/outils/contes_contenu.json`. Il contient les 3 contes (Anansi et la boîte aux histoires, Akan ; un conte d'Abunuwasi, Swahili ; un conte de Kalulu, Chewa et Bemba), **réécrits pour UAfricas**, avec :
   - la provenance complète ;
   - les sources de la trame, citées une par une : archives du domaine public ou sources libres, avec URL ; aucune version protégée recopiée ;
   - 6 scènes chacun (fragments, paris, détails, « Le saviez-vous ? ») ;
   - les personnages du répertoire (dont Leuk et Bouki pour la variante wolof) ;
   - les variantes, la morale, les leurres et le proverbe Codimoi correspondant s'il existe dans le seed 017.
   Le nom et la qualité du relecteur sont laissés en valeurs à remplir, et le générateur refuse de produire le SQL tant qu'ils sont vides. **Les textes sont à valider par le client avant l'étape T067.**
-- [ ] T065 [P] Créer les décors et silhouettes provisoires sous `P/medias-contes/` : SVG dessinés pour UAfricas dans le style théâtre d'ombres (aplats, motifs textiles), rastérisés en PNG par un script `B/doc/bd/seeds/outils/rasteriser_contes.py` (cairosvg ou Chrome sans interface, déjà utilisé localement). Les inscrire dans `catalogue.json` et `LICENCES.md` comme « provisoire, UAfricas, CC BY-SA ».
-- [ ] T066 Écrire `B/doc/bd/seeds/outils/generer_020_contes.py`, sur le modèle de `generer_017_codimoi.py`, qui produit `B/doc/bd/seeds/020_jeu_contes.sql`. Le SQL est idempotent, sans UUID en dur : les pays sont résolus par code ISO, les personnages et contes par slug, le proverbe par son contenu. Les suites des paris sont **mélangées** à la génération. Les contes sont posés `approuve`, avec une relecture qui porte `jeu.empreinte_conte(id)` calculée **dans** le SQL après insertion. Écrire aussi `B/doc/bd/seeds/020_jeu_contes.sh <conteneur>`, qui copie et réencode les médias vers `uploads/jeu/contes/` sous des noms opaques, comme `016_afripulse_contenu.sh`.
-- [ ] T067 Appliquer le seed 020 deux fois en local (quickstart 2), dériver et revoir les épreuves Contes sur `/admin/activites/revue`, puis publier les 3 contes depuis le back-office. Retirer le conte d'essai (T015) de la base locale. Ajouter le seed 020 à la section « Seeds » de `CLAUDE.md`, avec son ordre d'application.
+- [x] T065 [P] Créer les décors et silhouettes provisoires sous `P/medias-contes/` : SVG dessinés pour UAfricas dans le style théâtre d'ombres (aplats, motifs textiles), rastérisés en PNG par un script `B/doc/bd/seeds/outils/rasteriser_contes.py` (cairosvg ou Chrome sans interface, déjà utilisé localement). Les inscrire dans `catalogue.json` et `LICENCES.md` comme « provisoire, UAfricas, CC BY-SA ».
+- [x] T066 Écrire `B/doc/bd/seeds/outils/generer_020_contes.py`, sur le modèle de `generer_017_codimoi.py`, qui produit `B/doc/bd/seeds/020_jeu_contes.sql`. Le SQL est idempotent, sans UUID en dur : les pays sont résolus par code ISO, les personnages et contes par slug, le proverbe par son contenu. Les suites des paris sont **mélangées** à la génération. Les contes sont posés `approuve`, avec une relecture qui porte `jeu.empreinte_conte(id)` calculée **dans** le SQL après insertion. Écrire aussi `B/doc/bd/seeds/020_jeu_contes.sh <conteneur>`, qui copie et réencode les médias vers `uploads/jeu/contes/` sous des noms opaques, comme `016_afripulse_contenu.sh`.
+- [x] T067 Appliquer le seed 020 deux fois en local (quickstart 2), dériver et revoir les épreuves Contes sur `/admin/activites/revue`, puis publier les 3 contes depuis le back-office. Retirer le conte d'essai (T015) de la base locale. Ajouter le seed 020 à la section « Seeds » de `CLAUDE.md`, avec son ordre d'application.
+  > **Écarts (2026-12-03)** :
+  > - Contes retenus : Anansi (Rattray 1930, conte 17, vérifié sur archive.org), « Le singe et le requin » (Steere 1870, vérifié sur Wikisource) à la place d'Abunuwasi, et Unanana (Callaway 1868 via Werner 1933) à la place de Kalulu, faute de source libre vérifiable pour ces deux-là. La source primaire d'Unanana reste **à confirmer** (marquée dans `references_sources`). Pas de proverbe Codimoi pour Anansi.
+  > - Décors et silhouettes : SVG provisoires servis tels quels depuis `public/medias-contes/`, sans rastérisation PNG ni script `020_jeu_contes.sh` (rien à réencoder ; un vrai décor passera par l'éditeur et ses réencodages).
+  > - Seed généré avec un relecteur local de remplacement : **à régénérer avec le nom et la qualité du référent culturel avant la production**. Les textes restent à valider par le client.
 
 ---
 

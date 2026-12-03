@@ -1,1 +1,554 @@
-[]
+[
+  {
+    "fichier": "personnages/anansi.svg",
+    "objet": "silhouette",
+    "titre": "Anansi",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/onyankopon.svg",
+    "objet": "silhouette",
+    "titre": "Onyankopɔn",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/aso.svg",
+    "objet": "silhouette",
+    "titre": "Aso",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/onini.svg",
+    "objet": "silhouette",
+    "titre": "Onini",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/osebo.svg",
+    "objet": "silhouette",
+    "titre": "Osebo",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/mmoatia.svg",
+    "objet": "silhouette",
+    "titre": "Mmoatia",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/kima.svg",
+    "objet": "silhouette",
+    "titre": "Kima",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/papa.svg",
+    "objet": "silhouette",
+    "titre": "Papa",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/sungura.svg",
+    "objet": "silhouette",
+    "titre": "Sungura",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/unanana.svg",
+    "objet": "silhouette",
+    "titre": "Unanana",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/elephant-une-defense.svg",
+    "objet": "silhouette",
+    "titre": "L'éléphant à une défense",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "personnages/petite-fille-gardienne.svg",
+    "objet": "silhouette",
+    "titre": "La petite fille",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-1.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-1.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-1.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-2.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-2.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-2.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-3.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-3.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-3.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-4.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-4.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-4.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-5.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-5.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-5.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/fond-6.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/milieu-6.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/avant-6.svg",
+    "objet": "decor",
+    "titre": "Anansi et les histoires du dieu du ciel — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/couverture.svg",
+    "objet": "couverture",
+    "titre": "Anansi et les histoires du dieu du ciel",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-1.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-1.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-1.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-2.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-2.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-2.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-3.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-3.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-3.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-4.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-4.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-4.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-5.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-5.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-5.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/fond-6.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/milieu-6.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/avant-6.svg",
+    "objet": "decor",
+    "titre": "Le singe et le requin — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "le-singe-et-le-requin/couverture.svg",
+    "objet": "couverture",
+    "titre": "Le singe et le requin",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-1.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-1.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-1.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 1",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-2.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-2.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-2.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 2",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-3.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-3.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-3.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 3",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-4.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-4.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-4.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 4",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-5.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-5.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-5.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 5",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/fond-6.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/milieu-6.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/avant-6.svg",
+    "objet": "decor",
+    "titre": "Unanana et l'éléphant à une défense — scène 6",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  },
+  {
+    "fichier": "unanana-et-l-elephant/couverture.svg",
+    "objet": "couverture",
+    "titre": "Unanana et l'éléphant à une défense",
+    "auteur": "UAfricas (dessin provisoire)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": true
+  }
+]
