@@ -90,6 +90,8 @@ Mettre à jour ce fichier lors de : ajout/suppression service Docker ou dépenda
 
 | Fichier | Contenu |
 |---|---|
+| `91_masquer_tests_jeu.sql` | Masque (réversible : `91_retablir_tests_jeu.sql`) les concours, batailles, journées, fresques, matchs, quiz et joutes d'essai ; état d'origine noté dans `public.masquage_tests_jeu` |
+| `92_vitrine_jeu.py` | Vitrine du jeu (après 91 et le seed 016, backend lancé) : 3 batailles tirées des fiches pays, 3 concours à trois étapes avec photos libres (`medias-vitrine/`) et votes, 5 journées, Grand Quiz, 2 matchs, fresque. Passe par l'API admin ; l'activité des membres en SQL |
 | `96_seed_local_modules.sql` | Diapertise (4 expertises validées), Humantech (3 bibliothèques humaines), Librafrica (4 publications), Africantives (4 initiatives), Africamood radio (3 stations, 4 émissions, 5 épisodes) et Vidafrica (3 vidéos) |
 | `94_seed_local_jeu_types.sql` | Épreuves carte, ordre et paires jouables (12), mélangées par des fonctions SQL — jamais stockées dans l'ordre attendu |
 | `95_seed_local_jeu.sql` | Activités (après 99 et 98) : pays d'origine distincts et amitié des 2 comptes de test, une saison en cours, 12 proverbes avec pays + 8 citations (Codimoi), 12 factchecks tranchés, 12 épreuves Afrolang saisies — le reste se dérive depuis `/admin/activites/revue` |
