@@ -1194,6 +1194,10 @@ fn verifier_bornes(r: &ReglesJeu) -> Result<(), String> {
         return Err("Primes du podium d'un concours : trois montants positifs, du premier au troisième, sans augmenter".into());
     }
     entre("Prime par étoile du Tour d'Afrique", r.prime_etoile_tour, 0, 100)?;
+    entre("Coût de l'indice « lettre » (% du score)", r.cout_indice_lettre_pct, 0, 50)?;
+    entre("Coût de l'indice « intrus » (% du score)", r.cout_indice_intrus_pct, 0, 50)?;
+    entre("Prime d'une visite terminée", r.prime_visite, 0, 1000)?;
+    entre("Prime par étoile d'une visite", r.prime_etoile_visite, 0, 1000)?;
     entre("Prime d'un conte terminé", r.prime_conte, 0, 1000)?;
     entre("Prime par étoile d'un conte", r.prime_etoile_conte, 0, 1000)?;
     Ok(())
@@ -1244,7 +1248,9 @@ pub async fn modifier_regles(
             majoration_ordre_paires_s = $20, prime_concours_participation = $21,
             prime_concours_podium = $22, prime_etoile_tour = $23,
             pays_depart_tour_id = COALESCE($24, pays_depart_tour_id),
-            prime_conte = $25, prime_etoile_conte = $26, updated_at = NOW()
+            prime_conte = $25, prime_etoile_conte = $26,
+            cout_indice_lettre_pct = $27, cout_indice_intrus_pct = $28,
+            prime_visite = $29, prime_etoile_visite = $30, updated_at = NOW()
           WHERE id",
     )
     .bind(body.taille_partie)
@@ -1273,6 +1279,10 @@ pub async fn modifier_regles(
     .bind(body.pays_depart_tour_id)
     .bind(body.prime_conte)
     .bind(body.prime_etoile_conte)
+    .bind(body.cout_indice_lettre_pct)
+    .bind(body.cout_indice_intrus_pct)
+    .bind(body.prime_visite)
+    .bind(body.prime_etoile_visite)
     .execute(pool.get_ref())
     .await?;
 
