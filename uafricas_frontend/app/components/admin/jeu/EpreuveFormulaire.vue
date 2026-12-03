@@ -36,7 +36,7 @@ const retirerProposition = (index: number) => {
 }
 
 // ── Feature 014 : carte, ordre, paires ───────────────────────────────────
-const TYPES: TypeReponse[] = ['choix', 'carte', 'ordre', 'paires']
+const TYPES: TypeReponse[] = ['choix', 'carte', 'ordre', 'paires', 'mot']
 
 const paysTries = PAYS_AFRICAINS_ISO2
   .map(iso => ({ iso, nom: NOMS_PAYS_FR[iso] ?? iso.toUpperCase() }))
@@ -50,6 +50,13 @@ const changerType = (type: TypeReponse) => {
   }
   if (type === 'paires' && form.value.paires.length < 3) {
     form.value.paires = Array.from({ length: 4 }, () => ({ gauche: '', droite: '' }))
+  }
+  // Quatre regards (feature 026) : module dédié, énoncé fixé par le serveur,
+  // aucun média d'énoncé (les quatre photos le remplacent).
+  if (type === 'mot') {
+    form.value.module = 'regards'
+    form.value.media_type = null
+    form.value.media_url = null
   }
 }
 
@@ -98,7 +105,7 @@ const changerTypeMedia = (type: 'image' | 'audio' | null) => {
       </label>
     </div>
 
-    <label class="flex flex-col">
+    <label v-if="form.type_reponse !== 'mot'" class="flex flex-col">
       <span class="label-text mb-1 font-medium">Énoncé *</span>
       <textarea
         v-model="form.enonce"
@@ -110,7 +117,7 @@ const changerTypeMedia = (type: 'image' | 'audio' | null) => {
     </label>
 
     <!-- Média de l'énoncé -->
-    <div>
+    <div v-if="form.type_reponse !== 'mot'">
       <span class="label-text mb-2 block font-medium">Média de l'énoncé</span>
       <div class="join">
         <button
@@ -169,8 +176,54 @@ const changerTypeMedia = (type: 'image' | 'audio' | null) => {
       </div>
     </div>
 
+    <!-- Quatre regards (feature 026) -->
+    <div v-if="form.type_reponse === 'mot'" class="space-y-4">
+      <div class="grid gap-4 md:grid-cols-4">
+        <label class="flex flex-col md:col-span-2">
+          <span class="label-text mb-1 font-medium">Mot attendu *</span>
+          <input v-model="form.mot" type="text" maxlength="40" class="input input-bordered input-sm w-full" placeholder="Banco, pain de singe, Éthiopie…">
+          <span class="mt-1 text-xs text-base-content/60">3 à 12 lettres A–Z ; accents, espaces et tirets ne comptent pas.</span>
+        </label>
+        <label class="flex flex-col">
+          <span class="label-text mb-1 font-medium">Langue du mot</span>
+          <input v-model="form.mot_langue" type="text" maxlength="60" class="input input-bordered input-sm w-full" placeholder="Vide si français">
+        </label>
+        <label class="flex flex-col">
+          <span class="label-text mb-1 font-medium">Traduction</span>
+          <input v-model="form.mot_traduction" type="text" class="input input-bordered input-sm w-full" placeholder="eau, voyage…" :required="!!form.mot_langue">
+        </label>
+      </div>
+      <label class="flex max-w-xs flex-col">
+        <span class="label-text mb-1 font-medium">Lettres intruses</span>
+        <input v-model.number="form.intrus" type="number" min="2" max="6" class="input input-bordered input-sm w-24">
+        <span class="mt-1 text-xs text-base-content/60">Ajoutées à la réserve et mélangées par le serveur.</span>
+      </label>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <fieldset v-for="(photo, i) in form.photos" :key="i" class="rounded-box border border-base-300 p-3">
+          <legend class="px-1 text-sm font-medium">Photo {{ i + 1 }} *</legend>
+          <AdminJeuChampMediaEpreuve v-model="photo.url" type="image" />
+          <label class="mt-2 flex flex-col">
+            <span class="label-text mb-1 text-xs">Texte alternatif * (décrit la photo sans nommer le mot)</span>
+            <input v-model="photo.alternative" type="text" maxlength="200" class="input input-bordered input-sm w-full">
+          </label>
+          <label class="mt-2 flex flex-col">
+            <span class="label-text mb-1 text-xs">Crédit * (auteur · licence)</span>
+            <input v-model="photo.credit" type="text" maxlength="300" class="input input-bordered input-sm w-full" placeholder="BluesyPete · CC BY-SA 3.0">
+          </label>
+          <label class="mt-2 flex flex-col">
+            <span class="label-text mb-1 text-xs">Page d'origine</span>
+            <input v-model="photo.source" type="url" class="input input-bordered input-sm w-full" placeholder="https://commons.wikimedia.org/…">
+          </label>
+        </fieldset>
+      </div>
+      <p class="text-xs text-base-content/60">
+        Le crédit et le texte alternatif d'une photo ne doivent pas donner le mot. Le crédit n'est montré qu'à la correction.
+      </p>
+    </div>
+
     <!-- Carte -->
-    <label v-if="form.type_reponse === 'carte'" class="flex flex-col">
+    <label v-else-if="form.type_reponse === 'carte'" class="flex flex-col">
       <span class="label-text mb-1 font-medium">Pays attendu *</span>
       <select v-model="form.reponse_pays_iso" class="select select-bordered select-sm w-full max-w-sm" required>
         <option :value="null" disabled>Choisissez le pays</option>

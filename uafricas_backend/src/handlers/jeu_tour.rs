@@ -27,7 +27,7 @@ use crate::ApiResponse;
 /// Clôt la partie ouverte du membre dans ce cadre (R1) : l'épreuve affichée
 /// compte sans réponse. Sans cela, on pourrait lire une question, abandonner,
 /// et la retrouver dans la série suivante.
-async fn clore_ouvertes(
+pub(crate) async fn clore_ouvertes(
     conn: &mut PgConnection,
     utilisateur_id: Uuid,
     cadre: &str,
@@ -48,7 +48,7 @@ async fn clore_ouvertes(
     Ok(())
 }
 
-async fn assurer_joueur(conn: &mut PgConnection, utilisateur_id: Uuid) -> Result<(), sqlx::Error> {
+pub(crate) async fn assurer_joueur(conn: &mut PgConnection, utilisateur_id: Uuid) -> Result<(), sqlx::Error> {
     sqlx::query("INSERT INTO jeu.joueur (utilisateur_id) VALUES ($1) ON CONFLICT (utilisateur_id) DO NOTHING")
         .bind(utilisateur_id)
         .execute(conn)

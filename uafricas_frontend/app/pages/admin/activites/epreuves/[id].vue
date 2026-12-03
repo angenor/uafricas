@@ -43,6 +43,11 @@ const formVide = (): EpreuveForm => ({
   pays_id: null,
   type_source: null,
   source_id: null,
+  mot: null,
+  mot_langue: null,
+  mot_traduction: null,
+  intrus: 4,
+  photos: Array.from({ length: 4 }, () => ({ url: null, alternative: '', credit: '', source: null })),
 })
 
 const form = ref<EpreuveForm>(formVide())
@@ -79,8 +84,24 @@ const remplir = (e: EpreuveAdminAPI) => {
     pays_id: e.pays_id,
     type_source: e.type_source,
     source_id: e.source_id,
+    mot: e.mot,
+    mot_langue: e.mot_langue,
+    mot_traduction: e.mot_traduction,
+    intrus: e.type_reponse === 'mot' && e.mot
+      ? Math.max(2, e.propositions.length - (e.mot.normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '').length))
+      : 4,
+    photos: Array.from({ length: 4 }, (_, i) => ({
+      url: e.photos_url?.[i] ?? null,
+      alternative: e.photos_alt?.[i] ?? '',
+      credit: e.photos_credit?.[i] ?? '',
+      source: e.photos_source?.[i] || null,
+    })),
   }
 }
+
+/** Quatre regards (FR-018) : à cocher avant de publier, relu à chaque publication. */
+const motAbsentConfirme = ref(false)
+watch(() => epreuve.value?.id, () => { motAbsentConfirme.value = false })
 
 const notifier = (texte: string) => {
   message.value = texte
@@ -117,7 +138,7 @@ const enregistrer = () => executer(async () => {
 // celle que l'administrateur a sous les yeux.
 const publier = () => executer(async () => {
   await modifierEpreuve(id.value, form.value)
-  const publiee = await publierEpreuve(id.value)
+  const publiee = await publierEpreuve(id.value, motAbsentConfirme.value)
   if (publiee) remplir(publiee)
   notifier('Épreuve publiée : elle peut être servie.')
 })
@@ -195,6 +216,17 @@ watch(id, charger)
       <form class="card bg-base-100 shadow-sm" @submit.prevent="enregistrer">
         <div class="card-body">
           <AdminJeuEpreuveFormulaire v-model="form" :modules="modules" :desactive="figee" />
+
+          <!-- Quatre regards : l'aperçu tel que le joueur le verra (réserve
+               réelle une fois enregistrée), puis la case de revue. -->
+          <AdminJeuApercuQuatreRegards
+            v-if="form.type_reponse === 'mot' && epreuve?.type_reponse === 'mot'"
+            :epreuve="epreuve"
+          />
+          <label v-if="publiable && form.type_reponse === 'mot'" class="label mt-4 cursor-pointer justify-start gap-3">
+            <input v-model="motAbsentConfirme" type="checkbox" class="checkbox checkbox-sm">
+            <span class="label-text">J'ai vérifié qu'aucune des quatre photos ne montre le mot écrit (panneau, légende, inscription).</span>
+          </label>
 
           <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-base-200 pt-4">
             <button

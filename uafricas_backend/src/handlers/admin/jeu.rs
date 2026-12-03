@@ -37,7 +37,7 @@ use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::jeu::{
     valider_publication, BilanRevue, DecisionSignalementRequest, DefiAdmin, DefisQueryParams,
     DerivationRequest, EpreuveAdmin, EpreuveNettoyee, EpreuveRequest, EpreuveSignalee,
-    EpreuvesQueryParams, ModifierModuleRequest, ModuleAdmin, ProgrammerDefiRequest, RefusRevue,
+    EpreuvesQueryParams, ModifierModuleRequest, ModuleAdmin, ProgrammerDefiRequest, PublicationRequest, RefusRevue,
     RevueRequest, SaisonAdmin, SaisonRequest, SignalementAdmin, SignalementRow,
     SignalementsQueryParams, EPREUVE_ADMIN_SELECT,
 };
@@ -355,9 +355,10 @@ pub async fn creer_epreuve(
         "INSERT INTO jeu.epreuve
             (module_code, enonce, media_type, media_url, propositions, bonne_reponse,
              explication, difficulte, theme, pays_id, origine, type_source, source_id,
-             etat, cree_par, type_reponse, solution, appariements, valeurs, reponse_pays_id)
+             etat, cree_par, type_reponse, solution, appariements, valeurs, reponse_pays_id,
+             mot, mot_langue, mot_traduction, photos_url, photos_alt, photos_credit, photos_source)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'saisie', $11, $12, 'candidate', $13,
-                 $14, $15, $16, $17, $18)
+                 $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25)
          RETURNING id",
     )
     .bind(&epreuve.module)
@@ -378,6 +379,13 @@ pub async fn creer_epreuve(
     .bind(&epreuve.appariements)
     .bind(&epreuve.valeurs)
     .bind(epreuve.reponse_pays_id)
+    .bind(&epreuve.mot)
+    .bind(&epreuve.mot_langue)
+    .bind(&epreuve.mot_traduction)
+    .bind(&epreuve.photos_url)
+    .bind(&epreuve.photos_alt)
+    .bind(&epreuve.photos_credit)
+    .bind(&epreuve.photos_source)
     .fetch_one(pool.get_ref())
     .await?;
 
@@ -413,9 +421,31 @@ pub async fn modifier_epreuve(
     }
 
     let body = resoudre_pays_iso(pool.get_ref(), body.into_inner()).await?;
-    let epreuve = body.nettoyer().map_err(ApiErreur::Validation)?;
+    let mut epreuve = body.nettoyer().map_err(ApiErreur::Validation)?;
     verifier_references(pool.get_ref(), &epreuve).await?;
-    if avant.etat == "jouable" {
+
+    // Quatre regards (feature 026, FR-019) : si ni le mot, ni le nombre
+    // d'intrus, ni les photos ne changent, la réserve stockée est gardée (la
+    // retirer ferait danser les lettres à chaque correction de l'explication).
+    // Sinon elle est recalculée, la case de revue se décoche et une épreuve
+    // jouable repasse en revue.
+    let mut remise_en_revue = false;
+    if epreuve.type_reponse == "mot" {
+        let intrus_avant = avant.propositions.len().saturating_sub(avant.solution.as_ref().map_or(0, Vec::len));
+        let inchangee = avant.type_reponse == "mot"
+            && avant.mot.as_deref().map(crate::services::jeu_mot::normaliser_mot)
+                == epreuve.mot.as_deref().map(crate::services::jeu_mot::normaliser_mot)
+            && intrus_avant == epreuve.intrus
+            && avant.photos_url == epreuve.photos_url;
+        if inchangee {
+            epreuve.propositions = avant.propositions.clone();
+            epreuve.solution = avant.solution.clone();
+        } else {
+            remise_en_revue = true;
+        }
+    }
+
+    if avant.etat == "jouable" && !remise_en_revue {
         valider_publication(
             &epreuve.type_reponse, &epreuve.propositions, epreuve.explication.as_deref(), "conforme",
         )
@@ -427,7 +457,12 @@ pub async fn modifier_epreuve(
             SET module_code = $2, enonce = $3, media_type = $4, media_url = $5,
                 propositions = $6, bonne_reponse = $7, explication = $8, difficulte = $9,
                 theme = $10, pays_id = $11, type_reponse = $12, solution = $13,
-                appariements = $14, valeurs = $15, reponse_pays_id = $16, updated_at = NOW()
+                appariements = $14, valeurs = $15, reponse_pays_id = $16,
+                mot = $17, mot_langue = $18, mot_traduction = $19, photos_url = $20,
+                photos_alt = $21, photos_credit = $22, photos_source = $23,
+                mot_absent_confirme = mot_absent_confirme AND NOT $24,
+                etat = CASE WHEN $24 AND etat = 'jouable' THEN 'a_revoir' ELSE etat END,
+                updated_at = NOW()
           WHERE id = $1",
     )
     .bind(id)
@@ -446,6 +481,14 @@ pub async fn modifier_epreuve(
     .bind(&epreuve.appariements)
     .bind(&epreuve.valeurs)
     .bind(epreuve.reponse_pays_id)
+    .bind(&epreuve.mot)
+    .bind(&epreuve.mot_langue)
+    .bind(&epreuve.mot_traduction)
+    .bind(&epreuve.photos_url)
+    .bind(&epreuve.photos_alt)
+    .bind(&epreuve.photos_credit)
+    .bind(&epreuve.photos_source)
+    .bind(remise_en_revue)
     .execute(pool.get_ref())
     .await?;
 
@@ -477,6 +520,7 @@ pub async fn publier_epreuve(
     req: HttpRequest,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
+    body: Option<web::Json<PublicationRequest>>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "jeu", "gerer");
     let id = path.into_inner();
@@ -492,12 +536,21 @@ pub async fn publier_epreuve(
         &avant.type_reponse, &avant.propositions, avant.explication.as_deref(), &avant.source_etat,
     )
         .map_err(ApiErreur::Validation)?;
+    // Quatre regards (feature 026, FR-018) : la publication exige la
+    // confirmation explicite qu'aucune photo ne montre le mot écrit.
+    let confirme = body.map(|b| b.mot_absent_confirme).unwrap_or(false);
+    if avant.type_reponse == "mot" && !confirme {
+        return Err(ApiErreur::Validation(
+            "Confirmez qu'aucune des quatre photos ne montre le mot écrit".into(),
+        ));
+    }
 
     // Pour une épreuve dérivée, publier (après revue) vaut acceptation de la
     // source telle qu'elle est aujourd'hui : on réenregistre son empreinte.
     let touchees = sqlx::query(
         "UPDATE jeu.epreuve e
             SET etat = 'jouable', valide_par = $2, valide_at = NOW(), updated_at = NOW(),
+                mot_absent_confirme = (e.type_reponse = 'mot'),
                 source_empreinte = COALESCE(
                     (SELECT s.empreinte FROM jeu.v_source s
                       WHERE s.type_source = e.type_source AND s.source_id = e.source_id),
@@ -676,11 +729,19 @@ pub async fn revue(
                 bilan.refus.push(RefusRevue { id, raison });
                 continue;
             }
+            if epreuve.type_reponse == "mot" && !body.mot_absent_confirme {
+                bilan.refus.push(RefusRevue {
+                    id,
+                    raison: "Confirmez qu'aucune des quatre photos ne montre le mot écrit".into(),
+                });
+                continue;
+            }
             // Accepter vaut acceptation de la source telle qu'elle est
             // aujourd'hui : on réenregistre son empreinte.
             sqlx::query(
                 "UPDATE jeu.epreuve e
                     SET etat = 'jouable', valide_par = $2, valide_at = NOW(), updated_at = NOW(),
+                        mot_absent_confirme = (e.type_reponse = 'mot'),
                         source_empreinte = COALESCE(
                             (SELECT s.empreinte FROM jeu.v_source s
                               WHERE s.type_source = e.type_source AND s.source_id = e.source_id),

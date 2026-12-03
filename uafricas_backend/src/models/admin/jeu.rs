@@ -49,6 +49,16 @@ pub struct EpreuveAdmin {
     pub taux_reussite: Option<f64>,
     /// `aucune`, `conforme`, `modifiee` ou `indisponible`.
     pub source_etat: String,
+    /// mot (feature 026) : le mot, sa langue, sa traduction, ses quatre photos
+    /// et la case de revue « aucune photo ne montre le mot écrit ».
+    pub mot: Option<String>,
+    pub mot_langue: Option<String>,
+    pub mot_traduction: Option<String>,
+    pub photos_url: Option<Vec<String>>,
+    pub photos_alt: Option<Vec<String>>,
+    pub photos_credit: Option<Vec<String>>,
+    pub photos_source: Option<Vec<String>>,
+    pub mot_absent_confirme: bool,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -68,6 +78,8 @@ pub const EPREUVE_ADMIN_SELECT: &str = "
                 WHEN NOT COALESCE(s.visible, FALSE) THEN 'indisponible'
                 WHEN e.origine = 'derivee' AND s.empreinte <> e.source_empreinte THEN 'modifiee'
                 ELSE 'conforme' END AS source_etat,
+           e.mot, e.mot_langue, e.mot_traduction, e.photos_url, e.photos_alt, e.photos_credit,
+           e.photos_source, e.mot_absent_confirme,
            e.created_at, e.updated_at
       FROM jeu.epreuve e
       LEFT JOIN shared.pays p ON p.id = e.pays_id
@@ -124,6 +136,30 @@ pub struct EpreuveRequest {
     pub pays_id: Option<Uuid>,
     pub type_source: Option<String>,
     pub source_id: Option<Uuid>,
+    /// mot (feature 026) : le mot dans sa graphie ; la réserve et la solution
+    /// sont calculées par le serveur, jamais envoyées par le client.
+    #[serde(default)]
+    pub mot: Option<String>,
+    #[serde(default)]
+    pub mot_langue: Option<String>,
+    #[serde(default)]
+    pub mot_traduction: Option<String>,
+    /// mot : nombre de lettres intruses (2 à 6, 4 par défaut).
+    #[serde(default)]
+    pub intrus: Option<usize>,
+    /// mot : exactement quatre photos, déposées par `POST /api/admin/jeu/medias`.
+    #[serde(default)]
+    pub photos: Option<Vec<PhotoSaisie>>,
+}
+
+/// Une photo d'épreuve « mot », telle que l'administrateur la saisit.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PhotoSaisie {
+    pub url: String,
+    pub alternative: String,
+    pub credit: String,
+    #[serde(default)]
+    pub source: Option<String>,
 }
 
 /// Un élément d'une épreuve « ordre », tel que l'administrateur le saisit.
@@ -233,6 +269,16 @@ pub struct EpreuveNettoyee {
     pub pays_id: Option<Uuid>,
     pub type_source: Option<String>,
     pub source_id: Option<Uuid>,
+    pub mot: Option<String>,
+    pub mot_langue: Option<String>,
+    pub mot_traduction: Option<String>,
+    /// mot : nombre de lettres intruses demandé, pour savoir si la réserve
+    /// doit être recalculée à la modification.
+    pub intrus: usize,
+    pub photos_url: Option<Vec<String>>,
+    pub photos_alt: Option<Vec<String>>,
+    pub photos_credit: Option<Vec<String>>,
+    pub photos_source: Option<Vec<String>>,
 }
 
 fn texte_optionnel(valeur: &Option<String>) -> Option<String> {
@@ -243,12 +289,22 @@ impl EpreuveRequest {
     /// Ce qu'un BROUILLON doit déjà respecter : ce sont les contraintes que la
     /// table impose à toute ligne, quel que soit son état.
     pub fn nettoyer(&self) -> Result<EpreuveNettoyee, String> {
-        let enonce = self.enonce.trim().to_string();
+        let type_reponse = self.type_reponse.as_deref().map(str::trim).unwrap_or("choix").to_string();
+        // « Quatre regards » : l'énoncé est fixe, il ne dit rien du mot.
+        let enonce = if type_reponse == "mot" {
+            crate::services::jeu_mot::ENONCE.to_string()
+        } else {
+            self.enonce.trim().to_string()
+        };
         if enonce.is_empty() {
             return Err("L'énoncé est obligatoire".into());
         }
-
-        let type_reponse = self.type_reponse.as_deref().map(str::trim).unwrap_or("choix").to_string();
+        let mut module = self.module.trim().to_string();
+        let mut mot = None;
+        let mut mot_langue = None;
+        let mut mot_traduction = None;
+        let mut intrus = 0usize;
+        let (mut photos_url, mut photos_alt, mut photos_credit, mut photos_source) = (None, None, None, None);
         let mut propositions: Vec<String> = Vec::new();
         let mut bonne_reponse = None;
         let mut solution = None;
@@ -317,11 +373,58 @@ impl EpreuveRequest {
                 appariements = Some(stocke);
                 propositions = gauche;
             }
-            _ => return Err("Type de réponse inconnu : choix, carte, ordre ou paires".into()),
+            "mot" => {
+                use crate::services::jeu_mot as jm;
+                let graphie = self.mot.as_deref().map(str::trim).unwrap_or("");
+                if graphie.is_empty() {
+                    return Err("Quatre regards : saisissez le mot attendu".into());
+                }
+                let norme = jm::valider_mot(graphie)?;
+                intrus = self.intrus.unwrap_or(jm::INTRUS_DEFAUT);
+                if !(jm::INTRUS_MIN..=jm::INTRUS_MAX).contains(&intrus) {
+                    return Err(format!(
+                        "Quatre regards : de {} à {} lettres intruses",
+                        jm::INTRUS_MIN, jm::INTRUS_MAX
+                    ));
+                }
+                let photos = self.photos.as_deref().unwrap_or_default();
+                if photos.len() != 4 {
+                    return Err("Quatre regards : il faut exactement quatre photos".into());
+                }
+                for (i, ph) in photos.iter().enumerate() {
+                    let n = i + 1;
+                    if !ph.url.trim().starts_with("/uploads/jeu/images/") {
+                        return Err(format!("Photo {n} : déposez-la sur la plateforme (aucun lien externe)"));
+                    }
+                    if ph.alternative.trim().is_empty() {
+                        return Err(format!("Photo {n} : le texte alternatif est obligatoire"));
+                    }
+                    if ph.credit.trim().is_empty() {
+                        return Err(format!("Photo {n} : le crédit (auteur · licence) est obligatoire"));
+                    }
+                }
+                mot_langue = texte_optionnel(&self.mot_langue);
+                mot_traduction = texte_optionnel(&self.mot_traduction);
+                if mot_langue.is_some() && mot_traduction.is_none() {
+                    return Err("Quatre regards : un mot en langue africaine demande sa traduction".into());
+                }
+                let (reserve, sol) = jm::construire_reserve(&norme, intrus, &mut rand::thread_rng());
+                propositions = reserve;
+                solution = Some(sol);
+                mot = Some(graphie.to_string());
+                module = "regards".into();
+                photos_url = Some(photos.iter().map(|p| p.url.trim().to_string()).collect());
+                photos_alt = Some(photos.iter().map(|p| p.alternative.trim().to_string()).collect());
+                photos_credit = Some(photos.iter().map(|p| p.credit.trim().to_string()).collect());
+                photos_source = Some(
+                    photos.iter().map(|p| p.source.as_deref().unwrap_or("").trim().to_string()).collect(),
+                );
+            }
+            _ => return Err("Type de réponse inconnu : choix, carte, ordre, paires ou mot".into()),
         }
 
-        let media_type = texte_optionnel(&self.media_type);
-        let media_url = texte_optionnel(&self.media_url);
+        let media_type = if type_reponse == "mot" { None } else { texte_optionnel(&self.media_type) };
+        let media_url = if type_reponse == "mot" { None } else { texte_optionnel(&self.media_url) };
         if let Some(t) = &media_type {
             if t != "image" && t != "audio" {
                 return Err("Le média doit être une image ou un extrait sonore".into());
@@ -342,7 +445,7 @@ impl EpreuveRequest {
         }
 
         Ok(EpreuveNettoyee {
-            module: self.module.trim().to_string(),
+            module,
             enonce,
             media_type,
             media_url,
@@ -359,6 +462,14 @@ impl EpreuveRequest {
             pays_id: self.pays_id,
             type_source,
             source_id: self.source_id,
+            mot,
+            mot_langue,
+            mot_traduction,
+            intrus,
+            photos_url,
+            photos_alt,
+            photos_credit,
+            photos_source,
         })
     }
 }
@@ -435,6 +546,10 @@ pub struct DerivationRequest {
 #[derive(Debug, Deserialize)]
 pub struct RevueRequest {
     pub ids: Vec<Uuid>,
+    /// Quatre regards (feature 026) : vaut confirmation, pour toutes les
+    /// épreuves « mot » de la sélection, qu'aucune photo ne montre le mot écrit.
+    #[serde(default)]
+    pub mot_absent_confirme: bool,
     /// `accepter` ou `rejeter`.
     pub decision: String,
     pub motif: Option<String>,
@@ -601,4 +716,12 @@ pub struct JoueurAdmin {
 #[derive(Debug, Deserialize)]
 pub struct JoueursQueryParams {
     pub recherche: Option<String>,
+}
+
+/// Corps facultatif de `POST /api/admin/jeu/epreuves/{id}/publier`.
+#[derive(Debug, Default, Deserialize)]
+pub struct PublicationRequest {
+    /// Quatre regards (feature 026) : « aucune photo ne montre le mot écrit ».
+    #[serde(default)]
+    pub mot_absent_confirme: bool,
 }

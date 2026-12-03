@@ -33,7 +33,7 @@ useHead({ title: 'Partie | Activités | AfricanS' })
 const route = useRoute()
 const id = computed(() => String(route.params.id))
 
-const { obtenirPartie, suivante, repondre, declarerInjouable, creerPartie, listerModules } = useJeu()
+const { obtenirPartie, suivante, repondre, acheterIndice, declarerInjouable, creerPartie, listerModules } = useJeu()
 const { lancerEtape, decor: chargerDecor } = useTourAfrique()
 /**
  * Décor du pays d'une étape du Tour (feature 025) : un habitant pose chaque
@@ -208,6 +208,26 @@ const valider = () => {
   }
   else {
     carte.value?.valider()
+  }
+}
+
+/**
+ * Quatre regards (feature 026) : achète un indice pour l'épreuve affichée. Le
+ * serveur renvoie l'état complet des indices, qui remplace celui de l'épreuve.
+ */
+const demanderIndice = async (nature: 'lettre' | 'intrus') => {
+  const p = presentation.value
+  if (!p?.epreuve || correction.value) return
+  try {
+    const etat = await acheterIndice(id.value, p.rang, nature)
+    if (etat && presentation.value?.epreuve) presentation.value.epreuve.indices = etat
+  }
+  catch (e) {
+    erreur.value = messageErreurJeu(e, 'Cet indice n\'a pas pu être pris.')
+    // Relâche le bouton : l'état d'avant revient tel quel.
+    if (presentation.value?.epreuve?.indices) {
+      presentation.value.epreuve.indices = { ...presentation.value.epreuve.indices }
+    }
   }
 }
 
@@ -425,11 +445,12 @@ watch(id, initialiser)
               @selectionner="selectionner"
               @repondre="envoyer"
               @injouable="passerInjouable"
+              @indice="demanderIndice"
             >
               <template #minuteur>
                 <JeuMinuteur
                   :key="presentation.rang"
-                  :variante="presentation.epreuve.media_type ? 'anneau' : 'barre'"
+                  :variante="presentation.epreuve.media_type || presentation.epreuve.type_reponse === 'mot' ? 'anneau' : 'barre'"
                   :expire-a="presentation.expire_a ?? presentation.maintenant"
                   :maintenant="presentation.maintenant"
                   :duree-s="partie?.temps_epreuve_s ?? 30"

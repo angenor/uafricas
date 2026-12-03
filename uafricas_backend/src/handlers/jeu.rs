@@ -382,6 +382,51 @@ pub async fn partie_repondre(
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(correction), error: None }))
 }
 
+/// Corps de `POST /api/jeu/parties/{id}/indices` (feature 026).
+#[derive(Debug, serde::Deserialize)]
+pub struct IndiceRequest {
+    pub rang: i16,
+    /// `lettre` ou `intrus`.
+    pub nature: String,
+}
+
+/// POST /api/jeu/parties/{id}/indices : achète un indice pour l'épreuve
+/// « Quatre regards » affichée. Le coût est retiré du score que l'épreuve
+/// rapportera, jamais des points d'engagement (FR-009). Refusé en duel.
+pub async fn partie_indice(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<Uuid>,
+    body: web::Json<IndiceRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = garde_joueur(pool.get_ref(), &req).await?;
+    let regles = moteur::charger_regles(pool.get_ref()).await?;
+
+    let mut tx = pool.begin().await?;
+    let partie = charger_partie_verrouillee(&mut tx, path.into_inner(), utilisateur_id).await?;
+    let epreuve_id = *partie
+        .epreuve_ids
+        .get((body.rang - 1).max(0) as usize)
+        .ok_or_else(|| ApiErreur::Validation("Rang hors de la série".into()))?;
+    let epreuve = moteur::charger_epreuve(&mut tx, epreuve_id).await?;
+    let temps_ecoule = partie.presentee_at.is_some_and(|p| {
+        (chrono::Utc::now() - p).num_milliseconds() > moteur::delai_epreuve_ms(&regles, &epreuve)
+    });
+    let etat = crate::services::jeu_mot::acheter_indice(
+        &mut tx, &partie, &regles, body.rang, body.nature.trim(), &epreuve, temps_ecoule,
+    )
+    .await?;
+    tx.commit().await?;
+
+    // Ce que l'épreuve peut encore rapporter, pour l'afficher sous les boutons.
+    let score_possible =
+        crate::services::jeu_mot::appliquer_cout(regles.score_pour(epreuve.difficulte), etat.cout_pct);
+    let mut data = serde_json::to_value(&etat).unwrap_or_default();
+    data["score_possible"] = serde_json::json!(score_possible);
+
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None }))
+}
+
 /// POST /api/jeu/parties/{id}/injouable : le média de l'épreuve ne se charge
 /// pas. L'épreuve est consommée, ne rapporte rien et n'est pas comptée comme
 /// mauvaise. Déclarer une épreuve injouable ne fait donc jamais gagner de score.

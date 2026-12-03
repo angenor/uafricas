@@ -43,6 +43,16 @@ export interface EpreuveAdminAPI {
   /** `null` tant que l'épreuve n'a jamais été servie. */
   taux_reussite: number | null
   source_etat: SourceEtat
+  /** Quatre regards (feature 026) : le mot et ses quatre photos (tableaux alignés). */
+  mot: string | null
+  mot_langue: string | null
+  mot_traduction: string | null
+  photos_url: string[] | null
+  photos_alt: string[] | null
+  photos_credit: string[] | null
+  photos_source: string[] | null
+  /** Case de revue « aucune photo ne montre le mot écrit ». */
+  mot_absent_confirme: boolean
   created_at: string
   updated_at: string
 }
@@ -56,6 +66,15 @@ export interface ElementOrdre {
 export interface PaireSaisie {
   gauche: string
   droite: string
+}
+
+/** Une photo d'épreuve « Quatre regards », telle que saisie. */
+export interface PhotoSaisie {
+  url: string | null
+  alternative: string
+  /** « Auteur · licence ». */
+  credit: string
+  source: string | null
 }
 
 export interface EpreuveForm {
@@ -79,6 +98,12 @@ export interface EpreuveForm {
   pays_id: string | null
   type_source: string | null
   source_id: string | null
+  /** Quatre regards : le mot, sa langue et sa traduction, le nombre d'intrus, quatre photos. */
+  mot: string | null
+  mot_langue: string | null
+  mot_traduction: string | null
+  intrus: number
+  photos: PhotoSaisie[]
 }
 
 export interface ModuleAdminAPI {
@@ -111,6 +136,7 @@ export const LIBELLES_TYPE_REPONSE: Record<TypeReponse, string> = {
   carte: 'Carte',
   ordre: 'Ordre',
   paires: 'Paires',
+  mot: 'Quatre regards',
 }
 
 export interface BilanDerivationAPI {
@@ -271,9 +297,10 @@ export const useAdminJeu = () => {
       method: 'PUT', body: form,
     })).data
 
-  const publierEpreuve = async (id: string) =>
+  /** `motAbsentConfirme` : obligatoire pour une épreuve « Quatre regards ». */
+  const publierEpreuve = async (id: string, motAbsentConfirme = false) =>
     (await adminFetch<ApiResponse<EpreuveAdminAPI>>(`/api/admin/jeu/epreuves/${id}/publier`, {
-      method: 'POST',
+      method: 'POST', body: { mot_absent_confirme: motAbsentConfirme },
     })).data
 
   const retirerEpreuve = async (id: string) =>
@@ -327,9 +354,9 @@ export const useAdminJeu = () => {
       method: 'POST',
     })).data
 
-  const revue = async (ids: string[], decision: 'accepter' | 'rejeter', motif?: string) =>
+  const revue = async (ids: string[], decision: 'accepter' | 'rejeter', motif?: string, motAbsentConfirme = false) =>
     (await adminFetch<ApiResponse<BilanRevueAPI>>('/api/admin/jeu/epreuves/revue', {
-      method: 'POST', body: { ids, decision, motif: motif ?? null },
+      method: 'POST', body: { ids, decision, motif: motif ?? null, mot_absent_confirme: motAbsentConfirme },
     })).data
 
   // ── Signalements d'épreuve ─────────────────────────────────────────────
