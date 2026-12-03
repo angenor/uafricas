@@ -40,9 +40,29 @@ onMounted(async () => {
   }
 })
 
-const finSemaine = computed(() => ligue.value
-  ? new Date(ligue.value.fin_semaine).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar' })
+/** L'échelle des divisions, de la plus basse à la plus haute (migration 41). */
+const DIVISIONS = [
+  { rang: 1, libelle: 'Baobab', icone: 'fa-solid fa-tree' },
+  { rang: 2, libelle: 'Niger', icone: 'fa-solid fa-water' },
+  { rang: 3, libelle: 'Zambèze', icone: 'fa-solid fa-water' },
+  { rang: 4, libelle: 'Sahara', icone: 'fa-solid fa-sun' },
+  { rang: 5, libelle: 'Kilimandjaro', icone: 'fa-solid fa-mountain' },
+]
+const finCourte = computed(() => ligue.value
+  ? new Date(ligue.value.fin_semaine).toLocaleString('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Dakar' })
   : '')
+const statsEnTete = computed(() => {
+  const t = tableau.value
+  if (!t?.ligue) return t ? [{ valeur: t.serie.jours, libelle: t.serie.jours > 1 ? 'jours de série' : 'jour de série' }] : []
+  return [
+    { valeur: `${t.ligue.rang}${t.ligue.rang === 1 ? 'er' : 'e'}/${t.ligue.effectif}`, libelle: 'mon rang' },
+    { valeur: t.ligue.score_semaine, libelle: 'points cette semaine' },
+    { valeur: t.serie.jours, libelle: t.serie.jours > 1 ? 'jours de série' : 'jour de série' },
+  ]
+})
+const ICONES_ZONE: Record<ZoneLigue, string> = { montee: 'fa-solid fa-arrow-up', maintien: 'fa-solid fa-equals', descente: 'fa-solid fa-arrow-down' }
+const COULEURS_ZONE: Record<ZoneLigue, string> = { montee: 'text-af-vert', maintien: 'text-af-atone', descente: 'text-af-live' }
+const MEDAILLES: Record<number, string> = { 1: 'bg-af-or text-[#3a2200]', 2: 'bg-[#c9ced6] text-af-encre', 3: 'bg-[#d08a54] text-white' }
 
 /** Libellé d'une frontière de zone, posé au-dessus de la première ligne de la zone. */
 const frontiere = (i: number): string | null => {
@@ -310,17 +330,44 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Ma ligue' }]" />
     </template>
 
+    <template #rail>
+      <JeuSerieResume v-if="tableau" :serie="tableau.serie" />
+      <JeuRailAffrontements
+        actuel="/activites/ligue"
+        :astuces="['Tout score de jeu compte : parties, défis, duels, Vrai ou fake.', 'Les résultats tombent dimanche soir, heure de Dakar.', 'Un jour sans jouer casse la série, sauf si un gel la protège.']"
+      />
+    </template>
+
     <div class="flex flex-col gap-6 pb-24">
-      <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">
-          {{ ligue ? `Ligue ${ligue.division.libelle}` : 'Ma ligue' }}
-        </h1>
-        <p class="mt-1 max-w-2xl text-[15px]/[1.6] text-af-corps">
-          Chaque semaine, vous affrontez des joueurs de votre niveau. Les mieux classés montent d'une division
-          dimanche soir, les derniers descendent.
-          <template v-if="ligue">Fin de la semaine : {{ finSemaine }} (heure de Dakar).</template>
-        </p>
-      </header>
+      <JeuEnTeteJeu
+        sur-titre="Ligue de la semaine"
+        :titre="ligue ? `Ligue ${ligue.division.libelle}` : 'Ma ligue'"
+        :accroche="ligue ? `Fin ${finCourte} (heure de Dakar).` : 'Gagnez du score cette semaine pour entrer dans une ligue.'"
+        :images="['/medias-jeu/culture/kente.jpg']"
+        :regles="['Gagnez du score', 'Les premiers montent', 'Les derniers descendent']"
+        :stats="statsEnTete"
+      >
+        <template v-if="!ligue && userStore.accessToken && !chargement" #action>
+          <JeuBoutonJeu icone="fa-solid fa-play" vers="/activites">Jouer une partie</JeuBoutonJeu>
+        </template>
+        <!-- L'échelle des divisions : la sienne en relief. -->
+        <template #scene>
+          <ol class="flex w-full flex-col-reverse gap-1.5" aria-label="Les divisions">
+            <li
+              v-for="d in DIVISIONS"
+              :key="d.rang"
+              class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[13.5px] font-bold transition"
+              :class="ligue?.division.rang === d.rang ? 'scale-[1.04] bg-af-orange text-af-encre shadow-lg' : (ligue && d.rang < ligue.division.rang) ? 'bg-white/20 text-white' : 'bg-white/8 text-white/60'"
+              :style="{ marginLeft: `${(5 - d.rang) * 6}%` }"
+              :aria-current="ligue?.division.rang === d.rang ? 'step' : undefined"
+            >
+              <span class="grid size-7 place-items-center rounded-full bg-black/20"><font-awesome-icon :icon="d.icone" /></span>
+              {{ d.libelle }}
+              <font-awesome-icon v-if="ligue?.division.rang === d.rang" icon="fa-solid fa-location-dot" class="ml-auto" />
+            </li>
+          </ol>
+        </template>
+      </JeuEnTeteJeu>
 
       <!-- Invitation reçue par lien : `?code=ABC123` -->
       <section
@@ -352,38 +399,33 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
 
       <div v-if="chargement" class="h-96 animate-pulse rounded-lg bg-af-bordure" />
       <p v-else-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
-      <p v-else-if="!userStore.accessToken" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        <NuxtLink :to="{ path: '/login', query: { redirect: '/activites/ligue' } }" class="font-semibold text-af-chocolat hover:underline">Connectez-vous</NuxtLink>
-        pour rejoindre une ligue.
-      </p>
-      <p v-else-if="!ligue" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        Vous n'êtes pas encore dans une ligue cette semaine. Jouez une partie, relevez un défi ou répondez à un
-        « Vrai ou fake ? » pour la rejoindre.
-        <NuxtLink to="/activites" class="mt-2 block font-semibold text-af-chocolat hover:underline">Aller aux activités</NuxtLink>
-      </p>
+      <JeuEtatVide v-else-if="!userStore.accessToken" titre="Connectez-vous pour entrer dans l'arène." texte="Chaque semaine, 30 joueurs de votre niveau.">
+        <JeuBoutonJeu icone="fa-solid fa-right-to-bracket" :vers="'/login?redirect=/activites/ligue'">Se connecter</JeuBoutonJeu>
+      </JeuEtatVide>
+      <JeuEtatVide v-else-if="!ligue" titre="Pas encore de ligue cette semaine." texte="Une partie, un défi ou un « Vrai ou fake ? » suffit pour y entrer.">
+        <JeuBoutonJeu icone="fa-solid fa-play" vers="/activites">Jouer maintenant</JeuBoutonJeu>
+      </JeuEtatVide>
 
-      <div v-else class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <ol class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
-          <template v-for="(m, i) in ligue.membres" :key="m.utilisateur_id">
-            <li v-if="frontiere(i)" class="border-t border-af-bordure bg-af-fond px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-af-atone first:border-t-0">
-              {{ frontiere(i) }}
-            </li>
-            <li class="flex items-center gap-3 border-t border-af-bordure px-4 py-2.5 first:border-t-0" :class="[CLASSES_LIGNE[m.zone], m.moi ? 'font-bold' : '']">
-              <span class="w-6 text-right text-[14px] tabular-nums text-af-atone">{{ m.rang }}</span>
-              <AfricansAvatar :nom="m.nom" :taille="32" />
-              <span class="min-w-0 flex-1">
-                <span class="block truncate text-[14px]/[1.4] text-af-encre">{{ m.moi ? 'Vous' : m.nom }}</span>
-                <span v-if="m.pays" class="text-[12px]/[1.4] font-normal text-af-atone">{{ m.pays }}</span>
-              </span>
-              <span class="text-[15px] tabular-nums text-af-chocolat">{{ m.score }}</span>
-            </li>
-          </template>
-        </ol>
-        <div class="flex flex-col gap-4">
-          <JeuLigueResume :tableau="tableau" />
-          <JeuSerieResume v-if="tableau" :serie="tableau.serie" />
-        </div>
-      </div>
+      <ol v-else class="flex flex-col gap-1.5" aria-label="Classement de la ligue">
+        <template v-for="(m, i) in ligue.membres" :key="m.utilisateur_id">
+          <li v-if="frontiere(i)" class="mt-2 flex items-center gap-2 px-1 text-[12px] font-extrabold tracking-[0.08em] uppercase first:mt-0" :class="COULEURS_ZONE[m.zone]">
+            <font-awesome-icon :icon="ICONES_ZONE[m.zone]" /> {{ frontiere(i) }}
+          </li>
+          <li
+            class="flex items-center gap-3 rounded-[14px] border px-3 py-2 sm:px-4"
+            :class="[m.moi ? 'border-af-orange bg-af-surface shadow-[inset_4px_0_0_var(--color-af-orange)]' : 'border-af-bordure bg-af-surface', CLASSES_LIGNE[m.zone]]"
+          >
+            <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-extrabold tabular-nums" :class="MEDAILLES[m.rang] ?? 'bg-af-bordure text-af-corps'">{{ m.rang }}</span>
+            <AfricansAvatar :nom="m.nom" :taille="32" />
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-[14px]/[1.4] font-bold text-af-encre">{{ m.moi ? 'Vous' : m.nom }}</span>
+              <span v-if="m.pays" class="text-[12px]/[1.4] text-af-atone">{{ m.pays }}</span>
+            </span>
+            <span class="text-[15px] font-extrabold tabular-nums text-af-chocolat">{{ m.score }}</span>
+            <font-awesome-icon v-if="m.zone !== 'maintien'" :icon="ICONES_ZONE[m.zone]" class="w-3 text-[12px]" :class="COULEURS_ZONE[m.zone]" :aria-label="LIBELLES_ZONE[m.zone]" />
+          </li>
+        </template>
+      </ol>
 
       <template v-if="userStore.accessToken && !chargement">
         <!-- ─── Entre amis ─────────────────────────────────────────────── -->

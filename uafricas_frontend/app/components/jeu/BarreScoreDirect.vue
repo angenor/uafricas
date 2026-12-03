@@ -51,7 +51,7 @@
       <button
         type="button"
         :disabled="envoi"
-        class="min-h-11 rounded-lg bg-af-chocolat px-3 text-[14px]/[1.2] font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        class="min-h-11 rounded-full bg-af-chocolat px-3 text-[14px]/[1.2] font-extrabold text-white shadow-[0_4px_0_#6e2f10] transition hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#6e2f10] disabled:opacity-60 motion-reduce:transition-none"
         @click="$emit('voter', 'a')"
       >
         Soutenir {{ match.pays_a.nom }}
@@ -59,7 +59,7 @@
       <button
         type="button"
         :disabled="envoi"
-        class="min-h-11 rounded-lg bg-af-vert px-3 text-[14px]/[1.2] font-bold text-white transition hover:brightness-110 disabled:opacity-60"
+        class="min-h-11 rounded-full bg-af-vert px-3 text-[14px]/[1.2] font-extrabold text-white shadow-[0_4px_0_#145214] transition hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#145214] disabled:opacity-60 motion-reduce:transition-none"
         @click="$emit('voter', 'b')"
       >
         Soutenir {{ match.pays_b.nom }}

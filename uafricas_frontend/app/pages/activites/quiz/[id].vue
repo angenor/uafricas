@@ -123,6 +123,26 @@ const messageMoi = computed(() => {
   return null
 })
 
+const enJeu = computed(() => etat.value?.phase === 'question' || etat.value?.phase === 'revelation')
+const statsEnTete = computed(() => {
+  const e = etat.value
+  if (!e) return []
+  const enLice = e.survivants_par_pays.reduce((n, p) => n + p.survivants, 0)
+  return [
+    { valeur: e.inscrits, libelle: e.inscrits > 1 ? 'joueurs inscrits' : 'joueur inscrit' },
+    { valeur: e.nombre_questions, libelle: 'questions' },
+    ...(enJeu.value ? [{ valeur: enLice, libelle: 'encore en lice' }] : []),
+  ]
+})
+const surTitre = computed(() => ({
+  attente: 'Grand Quiz · bientôt',
+  question: 'Grand Quiz · en direct',
+  revelation: 'Grand Quiz · en direct',
+  termine: 'Grand Quiz · terminé',
+  annule: 'Grand Quiz · annulé',
+} as Record<string, string>)[etat.value?.phase ?? ''] ?? 'Grand Quiz')
+const MEDAILLES: Record<number, string> = { 0: 'bg-af-or text-[#3a2200]', 1: 'bg-[#c9ced6] text-af-encre', 2: 'bg-[#d08a54] text-white' }
+
 const dateDebut = computed(() => etat.value
   ? new Date(etat.value.debut_at).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
   : '')
@@ -134,47 +154,60 @@ const dateDebut = computed(() => etat.value
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Grand Quiz' }, { libelle: etat?.titre ?? 'Quiz' }]" />
     </template>
 
-    <div class="flex flex-col gap-5 pb-24">
-      <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
-      <p v-else-if="!etat" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        {{ erreur || 'Ce quiz est introuvable.' }}
-      </p>
+    <template #rail>
+      <section class="flex flex-col gap-3 rounded-[16px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-quiz">
+        <h2 id="titre-regles-quiz" class="flex items-center gap-2 text-[15px] font-extrabold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-bolt" class="text-af-orange" /> Les règles
+        </h2>
+        <ul class="flex flex-col gap-2.5 text-[13px]/[1.4] text-af-corps">
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-users" /></span> La même question pour tous, au même moment</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-live/15 text-af-live"><font-awesome-icon icon="fa-solid fa-xmark" /></span> Faux ou trop tard : éliminé</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-or/30 text-[#7a5200]"><font-awesome-icon icon="fa-solid fa-trophy" /></span> Les derniers en lice gagnent</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-vert/15 text-af-vert"><font-awesome-icon icon="fa-solid fa-earth-africa" /></span> Leur pays monte au classement</li>
+        </ul>
+      </section>
+      <JeuRailAffrontements actuel="/activites/quiz" />
+    </template>
+
+    <div class="flex flex-col gap-6 pb-24">
+      <div v-if="chargement" class="h-80 animate-pulse rounded-[22px] bg-af-bordure" />
+      <JeuEtatVide v-else-if="!etat" titre="Ce quiz s'est envolé." :texte="erreur || 'Il est introuvable.'">
+        <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Autres jeux</JeuBoutonJeu>
+      </JeuEtatVide>
       <template v-else>
-        <header class="flex flex-col gap-1 text-center">
-          <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-chocolat">Grand Quiz</p>
-          <h1 class="text-[22px]/[1.25] font-bold text-af-encre">{{ etat.titre }}</h1>
-          <p class="text-[13px]/[1.4] text-af-atone">
-            {{ etat.nombre_questions }} questions · {{ etat.inscrits }} participant{{ etat.inscrits > 1 ? 's' : '' }}
-          </p>
-        </header>
-
-        <!-- Avant le coup d'envoi. -->
-        <section v-if="etat.phase === 'attente'" class="flex flex-col items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-6 text-center">
-          <p class="text-[14px]/[1.4] text-af-corps">Coup d'envoi {{ dateDebut }}</p>
-          <p class="text-[40px]/[1] font-bold tabular-nums text-af-encre">{{ formatChrono(restant(etat.debut_at)) }}</p>
-          <p v-if="etat.moi?.inscrit" class="rounded-full bg-af-vert/10 px-3 py-1 text-[14px]/[1.4] font-semibold text-af-vert">
-            <font-awesome-icon icon="fa-solid fa-check" /> Vous participez. Restez sur cette page.
-          </p>
-          <AfricansBouton v-else :disabled="envoi" icone="fa-solid fa-bolt" @click="participer">
-            {{ userStore.accessToken ? 'Je participe' : 'Se connecter pour participer' }}
-          </AfricansBouton>
-          <ul class="mt-2 max-w-md list-disc space-y-1 pl-5 text-left text-[13px]/[1.5] text-af-corps">
-            <li>Tout le monde reçoit la même question au même moment.</li>
-            <li>Une mauvaise réponse, ou pas de réponse à temps, élimine.</li>
-            <li>Les derniers en lice gagnent, et leur pays monte au classement.</li>
-          </ul>
-        </section>
-
-        <!-- Inscription encore ouverte pendant la première question. -->
-        <AfricansBouton
-          v-if="etat.phase === 'question' && etat.numero === 1 && !etat.moi?.inscrit"
-          class="self-center"
-          :disabled="envoi"
-          icone="fa-solid fa-bolt"
-          @click="participer"
+        <JeuEnTeteJeu
+          :sur-titre="surTitre"
+          :titre="etat.titre"
+          :accroche="etat.phase === 'attente' ? `Coup d'envoi ${dateDebut}.` : undefined"
+          :images="['/medias-jeu/culture/kora.jpg']"
+          :regles="etat.phase === 'attente' ? ['Même question pour tous', 'Faux = éliminé', 'Le dernier gagne'] : []"
+          :stats="statsEnTete"
         >
-          {{ userStore.accessToken ? 'Rejoindre maintenant' : 'Se connecter pour jouer' }}
-        </AfricansBouton>
+          <template v-if="etat.phase === 'attente' || (etat.phase === 'question' && etat.numero === 1 && !etat.moi?.inscrit)" #action>
+            <span v-if="etat.moi?.inscrit" class="inline-flex items-center gap-2 rounded-full bg-[#2fbf4a] px-4 py-2 text-[14px] font-extrabold text-[#062b0f]">
+              <font-awesome-icon icon="fa-solid fa-check" /> Inscrit : restez sur cette page
+            </span>
+            <JeuBoutonJeu v-else icone="fa-solid fa-bolt" :desactive="envoi" @click="participer">
+              {{ !userStore.accessToken ? 'Se connecter pour jouer' : etat.phase === 'attente' ? 'Je participe' : 'Rejoindre maintenant' }}
+            </JeuBoutonJeu>
+          </template>
+          <template #scene>
+            <div class="mx-auto flex flex-col items-center gap-1 rounded-[20px] bg-white/10 px-8 py-6 text-center backdrop-blur-sm">
+              <template v-if="etat.phase === 'attente'">
+                <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Coup d'envoi dans</span>
+                <span class="text-[48px]/[1] font-extrabold tabular-nums">{{ formatChrono(restant(etat.debut_at)) }}</span>
+              </template>
+              <template v-else-if="enJeu">
+                <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Question</span>
+                <span class="text-[56px]/[1] font-extrabold tabular-nums">{{ etat.numero }}<span class="text-[24px] text-white/60">/{{ etat.nombre_questions }}</span></span>
+              </template>
+              <template v-else>
+                <font-awesome-icon icon="fa-solid fa-trophy" class="text-[44px] text-af-or" />
+                <span class="mt-1 text-[15px] font-extrabold">{{ etat.phase === 'annule' ? 'Annulé' : 'Terminé' }}</span>
+              </template>
+            </div>
+          </template>
+        </JeuEnTeteJeu>
 
         <!-- Question ou révélation. -->
         <template v-if="question">
@@ -195,43 +228,47 @@ const dateDebut = computed(() => etat.value
             <strong class="text-af-encre">{{ etat.revelation.survivants }}</strong> encore en lice
           </p>
         </template>
-        <p v-if="messageMoi" class="text-center text-[14px]/[1.5] font-semibold" :class="etat.moi?.elimine_a ? 'text-af-live' : 'text-af-vert'" role="status">
+        <p
+          v-if="messageMoi"
+          class="self-center rounded-full px-4 py-2 text-center text-[14px]/[1.4] font-extrabold"
+          :class="etat.moi?.elimine_a ? 'bg-af-live/10 text-af-live' : 'bg-af-vert/10 text-af-vert'"
+          role="status"
+        >
           {{ messageMoi }}
         </p>
         <p v-if="erreur" class="text-center text-[13px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
         <!-- Fin. -->
-        <section v-if="etat.phase === 'termine' && etat.resultat" class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-5">
-          <h2 class="text-center text-[18px]/[1.3] font-bold text-af-encre">
-            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-chocolat" />
+        <section v-if="etat.phase === 'termine' && etat.resultat" class="flex flex-col gap-5" aria-labelledby="titre-champions-quiz">
+          <h2 id="titre-champions-quiz" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+            <font-awesome-icon icon="fa-solid fa-crown" class="text-af-or" />
             {{ etat.resultat.vainqueurs.length > 1 ? 'Les champions' : etat.resultat.vainqueurs.length ? 'Le champion' : 'Aucun vainqueur' }}
           </h2>
-          <ul class="flex flex-wrap justify-center gap-2">
-            <li v-for="v in etat.resultat.vainqueurs" :key="v.nom" class="rounded-full bg-af-chocolat/10 px-3 py-1 text-[14px]/[1.4] font-semibold text-af-chocolat">
-              {{ v.nom }}<span v-if="v.pays" class="font-normal text-af-corps"> · {{ v.pays }}</span>
+          <ul v-if="etat.resultat.vainqueurs.length" class="flex flex-wrap gap-2.5">
+            <li v-for="v in etat.resultat.vainqueurs" :key="v.nom" class="inline-flex items-center gap-2 rounded-full bg-af-or/25 py-1.5 pr-4 pl-1.5 text-[14.5px] font-extrabold text-af-encre ring-2 ring-af-or">
+              <span class="grid size-8 place-items-center rounded-full bg-af-or text-[#3a2200]"><font-awesome-icon icon="fa-solid fa-crown" /></span>
+              {{ v.nom }}<span v-if="v.pays" class="font-semibold text-af-corps">· {{ v.pays }}</span>
             </li>
           </ul>
-          <div v-if="etat.resultat.pays.length">
-            <h3 class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">Classement des pays</h3>
-            <ol class="flex flex-col divide-y divide-af-bordure">
-              <li v-for="(p, i) in etat.resultat.pays" :key="p.pays" class="flex items-center gap-3 py-2 text-[14px]/[1.4]">
-                <span class="w-6 text-right font-bold tabular-nums text-af-atone">{{ i + 1 }}</span>
-                <span class="flex-1 font-semibold text-af-encre">{{ p.pays }}</span>
-                <span class="text-af-corps">{{ p.survivants }} en lice · {{ p.bonnes }} bonnes réponses</span>
+          <template v-if="etat.resultat.pays.length">
+            <h3 class="text-[16px] font-extrabold text-af-encre">Les pays</h3>
+            <ol class="flex flex-col gap-2" role="list">
+              <li v-for="(p, i) in etat.resultat.pays" :key="p.pays" class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.4]">
+                <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-extrabold tabular-nums" :class="MEDAILLES[i] ?? 'bg-af-bordure text-af-corps'">{{ i + 1 }}</span>
+                <span class="min-w-0 flex-1 truncate font-bold text-af-encre">{{ p.pays }}</span>
+                <span class="shrink-0 text-af-corps"><strong class="text-af-encre">{{ p.survivants }}</strong> en lice · <strong class="text-af-encre">{{ p.bonnes }}</strong> bonnes</span>
               </li>
             </ol>
-          </div>
+          </template>
         </section>
-        <p v-else-if="etat.phase === 'annule'" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-          Ce quiz a été annulé.
-        </p>
+        <JeuEtatVide v-else-if="etat.phase === 'annule'" titre="Ce quiz a été annulé." texte="Le prochain Grand Quiz arrive bientôt." />
 
         <!-- Les survivants par pays, pendant le quiz. -->
-        <section v-if="(etat.phase === 'question' || etat.phase === 'revelation') && etat.survivants_par_pays.length" class="rounded-lg border border-af-bordure bg-af-surface p-4">
-          <h2 class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">Encore en lice, par pays</h2>
+        <section v-if="enJeu && etat.survivants_par_pays.length" class="flex flex-col gap-2.5" aria-labelledby="titre-survivants">
+          <h2 id="titre-survivants" class="text-[15px] font-extrabold text-af-encre">Encore en lice, par pays</h2>
           <ul class="flex flex-wrap gap-2">
-            <li v-for="p in etat.survivants_par_pays" :key="p.pays" class="rounded-full bg-af-fond px-3 py-1 text-[13px]/[1.4] text-af-corps">
-              {{ p.pays }} <strong class="tabular-nums text-af-encre">{{ p.survivants }}</strong>
+            <li v-for="p in etat.survivants_par_pays" :key="p.pays" class="inline-flex items-center gap-1.5 rounded-full border border-af-bordure bg-af-surface px-3 py-1 text-[13px]/[1.4] font-semibold text-af-corps">
+              {{ p.pays }} <span class="rounded-full bg-af-orange px-2 text-[12px] font-extrabold tabular-nums text-af-encre">{{ p.survivants }}</span>
             </li>
           </ul>
         </section>
