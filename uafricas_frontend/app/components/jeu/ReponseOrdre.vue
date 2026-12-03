@@ -61,7 +61,7 @@
           </button>
         </li>
       </ol>
-      <div class="flex justify-end">
+      <div v-if="!sansBouton" class="flex justify-end">
         <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee" @click="valider">
           Valider cet ordre
         </AfricansBouton>
@@ -81,6 +81,8 @@ import type { PropositionServieAPI, ReponseJoueur, SolutionAPI } from '~/composa
 const props = defineProps<{
   elements: PropositionServieAPI[]
   verrouillee?: boolean
+  /** La page porte le bouton de validation (barre d'action fixe) : le composant n'affiche pas le sien. */
+  sansBouton?: boolean
   solution?: SolutionAPI | null
   jouee?: ReponseJoueur | null
 }>()
@@ -115,6 +117,9 @@ const deposer = (i: number) => {
 const valider = () => {
   if (!props.verrouillee) emit('repondre', { ordre: ordre.value.map(e => e.cle) })
 }
+
+// Un ordre est toujours complet : on peut valider celui qui est affiché.
+defineExpose({ valider, pret: computed(() => true) })
 
 const texte = (cle: number) => props.elements.find(e => e.cle === cle)?.texte ?? ''
 const bienPlace = (cle: number, rang: number) => props.jouee?.ordre?.[rang] === cle

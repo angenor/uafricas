@@ -37,7 +37,7 @@
         <template v-if="choisi">Votre choix : <strong class="text-af-encre">{{ nomPays(choisi) }}</strong></template>
         <template v-else>Touchez un pays sur la carte.</template>
       </p>
-      <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee || !choisi" @click="valider">
+      <AfricansBouton v-if="!sansBouton" icone="fa-solid fa-check" :desactive="verrouillee || !choisi" @click="valider">
         Valider
       </AfricansBouton>
     </div>
@@ -56,6 +56,8 @@ import type { ReponseJoueur, SolutionAPI } from '~/composables/useJeu'
  */
 const props = defineProps<{
   verrouillee?: boolean
+  /** La page porte le bouton de validation (barre d'action fixe) : le composant n'affiche pas le sien. */
+  sansBouton?: boolean
   /** Présente après la correction : colore le bon pays et le pays joué. */
   solution?: SolutionAPI | null
   jouee?: ReponseJoueur | null
@@ -80,6 +82,8 @@ const designer = (iso: string) => {
 const valider = () => {
   if (choisi.value && !props.verrouillee) emit('repondre', { pays: choisi.value })
 }
+
+defineExpose({ valider, pret: computed(() => choisi.value != null) })
 
 // Couleurs de la correction : vert pour le pays attendu, rouge pour un pays
 // joué à tort. Avant la correction, la sélection est colorée par la carte.

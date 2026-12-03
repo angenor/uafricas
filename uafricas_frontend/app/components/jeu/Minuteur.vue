@@ -1,5 +1,26 @@
 <template>
+  <!-- Anneau : posé sur le média de l'épreuve, il se lit sans quitter l'image des yeux. -->
   <div
+    v-if="variante === 'anneau'"
+    class="relative grid size-14 place-items-center rounded-full bg-black/45 backdrop-blur-sm"
+    role="timer"
+    :aria-label="`${secondes} seconde${secondes > 1 ? 's' : ''} restante${secondes > 1 ? 's' : ''}`"
+  >
+    <svg viewBox="0 0 56 56" class="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+      <circle cx="28" cy="28" r="24" fill="none" stroke="rgb(255 255 255 / 0.25)" stroke-width="4" />
+      <circle
+        cx="28" cy="28" r="24" fill="none" stroke-width="4" stroke-linecap="round"
+        :stroke="urgent ? 'var(--color-af-live)' : 'var(--color-af-orange)'"
+        :stroke-dasharray="CIRCONFERENCE"
+        :stroke-dashoffset="CIRCONFERENCE * (1 - fraction)"
+        class="transition-[stroke-dashoffset] duration-200 ease-linear"
+      />
+    </svg>
+    <span class="relative text-[17px] font-extrabold tabular-nums text-white">{{ secondes }}</span>
+  </div>
+
+  <div
+    v-else
     class="flex items-center gap-3"
     role="timer"
     :aria-label="`${secondes} seconde${secondes > 1 ? 's' : ''} restante${secondes > 1 ? 's' : ''}`"
@@ -36,7 +57,11 @@ const props = defineProps<{
   dureeS: number
   /** Fige l'affichage (réponse envoyée, correction affichée). */
   arrete?: boolean
+  /** `barre` (défaut) ou `anneau`, posé sur le média de l'épreuve. */
+  variante?: 'barre' | 'anneau'
 }>()
+
+const CIRCONFERENCE = 2 * Math.PI * 24
 
 const emit = defineEmits<{ expire: [] }>()
 

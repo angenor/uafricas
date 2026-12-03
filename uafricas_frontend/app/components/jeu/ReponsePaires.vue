@@ -55,7 +55,7 @@
       </div>
       <div class="flex items-center justify-between gap-3">
         <p class="text-[13px]/[1.4] text-af-corps">{{ nbLiens }} / {{ gauche.length }} paires</p>
-        <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee || nbLiens < gauche.length" @click="valider">
+        <AfricansBouton v-if="!sansBouton" icone="fa-solid fa-check" :desactive="verrouillee || nbLiens < gauche.length" @click="valider">
           Valider les paires
         </AfricansBouton>
       </div>
@@ -74,6 +74,8 @@ import type { PropositionServieAPI, ReponseJoueur, SolutionAPI } from '~/composa
 const props = defineProps<{
   gauche: PropositionServieAPI[]
   droite: PropositionServieAPI[]
+  /** La page porte le bouton de validation (barre d'action fixe) : le composant n'affiche pas le sien. */
+  sansBouton?: boolean
   verrouillee?: boolean
   solution?: SolutionAPI | null
   jouee?: ReponseJoueur | null
@@ -120,6 +122,8 @@ const valider = () => {
   const paires = [...props.gauche].sort((a, b) => a.cle - b.cle).map(g => liens.value[g.cle]!)
   emit('repondre', { paires })
 }
+
+defineExpose({ valider, pret: computed(() => nbLiens.value >= props.gauche.length) })
 
 // Une couleur par paire, attribuée par l'ordre d'affichage de la gauche.
 const PALETTE = ['bg-amber-500', 'bg-sky-500', 'bg-emerald-500', 'bg-rose-500', 'bg-violet-500']

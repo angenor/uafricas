@@ -22,6 +22,7 @@ import {
   type ReponseJoueur,
 } from '~/composables/useJeu'
 import type { HumeurGriot } from '~/components/jeu/ludique/Griot.vue'
+import type { IssueReponse } from '~/composables/useJeu'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
@@ -44,6 +45,35 @@ const erreur = ref('')
 /** L'épreuve précédente a été comptée sans réponse (rechargement, abandon). */
 const repriseSignalee = ref(false)
 
+// ── Écran de partie plein écran ────────────────────────────────────────────
+/** Choix multiple : proposition touchée, pas encore validée. */
+const selection = ref<number | null>(null)
+/** La carte d'épreuve : valide elle-même les réponses carte, ordre et paires. */
+const carte = ref<{ valider: () => void, pret: boolean } | null>(null)
+/** Issue de chaque épreuve jouée pendant cette visite, par rang. */
+const issues = ref<Record<number, IssueReponse>>({})
+/** Score de la partie, tenu à jour à chaque correction. */
+const scorePartie = ref(0)
+const quitterOuvert = ref(false)
+
+const enJeu = computed(() => !termine.value && presentation.value?.epreuve != null)
+const pret = computed(() => carte.value?.pret ?? false)
+const libelleCadre = computed(() => {
+  switch (partie.value?.cadre) {
+    case 'entrainement': return 'Entraînement, sans score'
+    case 'defi': return 'Défi'
+    case 'duel': return 'Duel'
+    case 'etape': return partie.value?.pays_etape?.nom ? `Étape : ${partie.value.pays_etape.nom}` : 'Étape du Tour'
+    default: return libelleModule.value
+  }
+})
+/** Où mène la croix : la page d'où l'on vient le plus probablement. */
+const destinationSortie = computed(() => {
+  if (estEtape.value) return '/activites/tour-afrique'
+  if (partie.value?.module) return `/activites/${partie.value.module}`
+  return '/activites'
+})
+
 const termine = computed(() => partie.value != null && partie.value.etat !== 'en_cours')
 /**
  * La partie était déjà finie à l'ouverture de la page (bilan rouvert depuis
@@ -52,9 +82,9 @@ const termine = computed(() => partie.value != null && partie.value.etat !== 'en
  */
 const dejaTermineeAuChargement = ref(false)
 
-// ── Habillage d'une étape du Tour d'Afrique (feature 020, US3) ─────────────
-// Le griot et les sons n'accompagnent QUE le cadre `etape` : le déroulé des
-// autres cadres reste celui de la feature 013.
+// ── Griot et sons ──────────────────────────────────────────────────────────
+// Introduits pour les étapes du Tour d'Afrique (feature 020), ils accompagnent
+// désormais toutes les parties : l'univers se retrouve d'un mode à l'autre.
 const estEtape = computed(() => partie.value?.cadre === 'etape')
 const humeurGriot = ref<HumeurGriot>('accueil')
 const phraseGriot = ref<string | null>(null)
@@ -69,22 +99,24 @@ const reinitialiserGriot = () => {
 
 // Nouvelle épreuve : la bulle de la correction précédente se tait, l'humeur reste.
 watch(presentation, (p) => {
-  if (p && estEtape.value && p.rang > 1) phraseGriot.value = null
+  if (p && p.rang > 1) phraseGriot.value = null
 })
 
 watch(correction, (c) => {
-  if (!c || !estEtape.value) return
+  if (!c) return
+  issues.value[c.rang] = c.issue
+  scorePartie.value += c.score_gagne
   if (c.issue === 'bonne') {
     serieBonnes.value++
     const serie = serieBonnes.value >= 3
     humeurGriot.value = serie ? 'serie' : 'bravo'
-    phraseGriot.value = (serie ? `${serieBonnes.value} bonnes réponses d'affilée !` : 'Bravo, c\'est juste !')
+    phraseGriot.value = serie ? `${serieBonnes.value} bonnes réponses d'affilée !` : 'Bravo, c\'est juste !'
     jouer(serie ? 'serie' : 'juste')
   }
   else if (c.issue === 'mauvaise' || c.issue === 'sans_reponse') {
     serieBonnes.value = 0
     humeurGriot.value = 'oups'
-    phraseGriot.value = (c.issue === 'sans_reponse' ? 'Le temps a filé… La suivante sera la bonne.' : 'Pas cette fois. On continue !')
+    phraseGriot.value = c.issue === 'sans_reponse' ? 'Le temps a filé… La suivante sera la bonne.' : 'Pas cette fois. On continue !'
     jouer('faux')
   }
 })
@@ -117,8 +149,10 @@ const avancer = async () => {
       return
     }
     repriseSignalee.value = res.precedente != null
+    if (res.precedente) issues.value[res.precedente.rang] = res.precedente.issue
     correction.value = null
     choix.value = null
+    selection.value = null
     presentation.value = res
   }
   catch (e) {
@@ -148,6 +182,60 @@ const envoyer = async (reponse: ReponseJoueur | number | null) => {
   finally {
     envoi.value = false
   }
+}
+
+/** « Valider » : la sélection du choix multiple, ou la réponse en cours des autres types. */
+const valider = () => {
+  if (!presentation.value?.epreuve || correction.value || envoi.value) return
+  if (presentation.value.epreuve.type_reponse === 'choix') {
+    if (selection.value != null) envoyer(selection.value)
+  }
+  else {
+    carte.value?.valider()
+  }
+}
+
+const selectionner = (cle: number) => {
+  if (!correction.value && !envoi.value) selection.value = cle
+}
+
+/**
+ * Clavier : 1 à 4 (ou A à D) choisissent, Entrée valide puis enchaîne,
+ * Échap propose de quitter. Entrée est intercepté même sur un bouton qui a le
+ * focus : sans cela, elle « recliquerait » la proposition au lieu de valider.
+ */
+const surTouche = (e: KeyboardEvent) => {
+  if (!enJeu.value || quitterOuvert.value) return
+  const cible = e.target
+  if (cible instanceof Element && cible.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]')) return
+  if (e.metaKey || e.ctrlKey || e.altKey) return
+
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    if (correction.value) avancer()
+    else valider()
+    return
+  }
+  if (e.key === 'Escape') {
+    quitterOuvert.value = true
+    return
+  }
+  const epreuve = presentation.value?.epreuve
+  if (!epreuve || epreuve.type_reponse !== 'choix' || correction.value) return
+  const touche = e.key.toLowerCase()
+  const index = '123456'.indexOf(touche) >= 0 ? '123456'.indexOf(touche) : 'abcdef'.indexOf(touche)
+  const proposition = index >= 0 ? epreuve.propositions[index] : undefined
+  if (proposition) {
+    e.preventDefault()
+    selectionner(proposition.cle)
+  }
+}
+onMounted(() => window.addEventListener('keydown', surTouche))
+onBeforeUnmount(() => window.removeEventListener('keydown', surTouche))
+
+const quitter = async () => {
+  quitterOuvert.value = false
+  await navigateTo(destinationSortie.value)
 }
 
 const passerInjouable = async () => {
@@ -198,9 +286,12 @@ const initialiser = async () => {
   partie.value = null
   presentation.value = null
   correction.value = null
+  selection.value = null
+  issues.value = {}
   reinitialiserGriot()
   try {
     partie.value = await obtenirPartie(id.value)
+    scorePartie.value = partie.value?.score_gagne ?? 0
     dejaTermineeAuChargement.value = partie.value != null && partie.value.etat !== 'en_cours'
     // Une série « Pose le pays » a sa propre page.
     if (partie.value?.cadre === 'pose') {
@@ -231,22 +322,44 @@ watch(id, initialiser)
 </script>
 
 <template>
-  <NuxtLayout name="africans">
-    <template #fil-ariane>
-      <AfricansFilAriane
-        :segments="[
-          { libelle: 'Activités', vers: '/activites' },
-          ...(partie?.module && libelleModule ? [{ libelle: libelleModule, vers: `/activites/${partie.module}` }] : []),
-          ...(partie?.cadre === 'etape' ? [{ libelle: 'Le Tour d\'Afrique', vers: '/activites/tour-afrique' }] : []),
-          { libelle: 'Partie' },
-        ]"
-      />
-    </template>
+  <NuxtLayout name="africans-jeu">
+    <JeuHudPartie
+      v-if="enJeu && presentation"
+      :rang="presentation.rang"
+      :sur="presentation.sur"
+      :issues="issues"
+      :serie="serieBonnes"
+      :score="scorePartie"
+      :avec-score="partie?.cadre !== 'entrainement'"
+      :son-actif="sonActif"
+      @quitter="quitterOuvert = true"
+      @basculer-son="basculerSon"
+    />
+    <header v-else class="border-b border-af-bordure bg-af-fond">
+      <div class="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3">
+        <NuxtLink
+          :to="destinationSortie"
+          class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-bold text-af-corps transition hover:bg-af-bordure/60 hover:text-af-encre"
+        >
+          <font-awesome-icon icon="fa-solid fa-arrow-left" />
+          {{ estEtape ? 'Le Tour d\'Afrique' : (libelleModule ?? 'Activités') }}
+        </NuxtLink>
+      </div>
+    </header>
 
-    <!-- `pb-24` : le dock de messagerie est ancré en bas de l'écran ; sans cette
-         marge il recouvre « Épreuve suivante », dernier élément de la page. -->
-    <div class="mx-auto flex w-full max-w-3xl flex-col gap-5 pb-24">
-      <div v-if="chargement" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+    <!-- Marge basse = hauteur de la zone d'action fixe, plus haute quand la
+         feuille de correction est ouverte : rien ne passe dessous. -->
+    <main
+      class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-4 pt-5"
+      :class="enJeu ? (correction ? 'pb-[22rem]' : 'pb-32') : 'pb-16'"
+    >
+      <div v-if="chargement" class="flex flex-col gap-4" aria-busy="true">
+        <div class="aspect-[16/10] animate-pulse rounded-2xl bg-af-bordure" />
+        <div class="h-7 w-3/4 animate-pulse rounded bg-af-bordure" />
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div v-for="n in 4" :key="n" class="h-16 animate-pulse rounded-2xl bg-af-bordure" />
+        </div>
+      </div>
 
       <template v-else>
         <p
@@ -267,72 +380,66 @@ watch(id, initialiser)
         />
 
         <template v-else-if="presentation?.epreuve">
-          <header class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-[14px]/[1.4] font-bold text-af-encre">
-              Épreuve {{ presentation.rang }} sur {{ presentation.sur }}
-            </p>
-            <div v-if="estEtape" class="flex items-center gap-2">
-              <AfricansEtiquette ton="vert">
-                Étape{{ partie?.pays_etape?.nom ? ` : ${partie.pays_etape.nom}` : '' }}
-              </AfricansEtiquette>
-              <button
-                type="button"
-                class="grid size-9 place-items-center rounded-full border border-af-bordure text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
-                :aria-label="sonActif ? 'Couper le son' : 'Activer le son'"
-                :aria-pressed="!sonActif"
-                @click="basculerSon"
-              >
-                <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
-              </button>
-            </div>
-            <AfricansEtiquette v-else-if="partie?.cadre === 'entrainement'">
-              Entraînement, sans score
-            </AfricansEtiquette>
-            <AfricansEtiquette v-else-if="partie?.cadre === 'defi'" ton="vert">
-              Défi
-            </AfricansEtiquette>
-          </header>
-
-          <JeuLudiqueGriot v-if="estEtape" :humeur="humeurGriot" :phrase="phraseGriot" :taille="72" />
+          <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-bold tracking-[0.06em] text-af-atone uppercase">
+            <span>Épreuve {{ presentation.rang }} sur {{ presentation.sur }}</span>
+            <span v-if="libelleCadre" class="text-af-chocolat">{{ libelleCadre }}</span>
+          </p>
 
           <p v-if="repriseSignalee" class="text-[13px]/[1.4] text-af-atone">
             L'épreuve précédente est restée sans réponse : elle a été comptée ainsi.
           </p>
 
-          <JeuMinuteur
-            :expire-a="presentation.expire_a ?? presentation.maintenant"
-            :maintenant="presentation.maintenant"
-            :duree-s="partie?.temps_epreuve_s ?? 30"
-            :arrete="correction != null"
-            @expire="envoyer(null)"
-          />
-
           <JeuCarteEpreuve
+            ref="carte"
+            immersif
             :epreuve="presentation.epreuve"
+            :selection="selection"
             :choix="choix"
             :bonne-cle="correction?.bonne_cle ?? null"
             :verrouillee="envoi || correction != null"
             :solution="correction"
             :jouee="correction?.jouee ?? null"
-            @choisir="envoyer"
+            @selectionner="selectionner"
             @repondre="envoyer"
             @injouable="passerInjouable"
-          />
-
-          <template v-if="correction">
-            <JeuCorrection :correction="correction" />
-            <div class="flex justify-end">
-              <AfricansBouton
-                :icone="derniere ? 'fa-solid fa-trophy' : 'fa-solid fa-chevron-right'"
-                :desactive="envoi"
-                @click="avancer"
-              >
-                {{ derniere ? 'Voir le bilan' : 'Épreuve suivante' }}
-              </AfricansBouton>
-            </div>
-          </template>
+          >
+            <template #minuteur>
+              <JeuMinuteur
+                :key="presentation.rang"
+                :variante="presentation.epreuve.media_type ? 'anneau' : 'barre'"
+                :expire-a="presentation.expire_a ?? presentation.maintenant"
+                :maintenant="presentation.maintenant"
+                :duree-s="partie?.temps_epreuve_s ?? 30"
+                :arrete="correction != null"
+                @expire="envoyer(null)"
+              />
+            </template>
+          </JeuCarteEpreuve>
         </template>
       </template>
-    </div>
+    </main>
+
+    <JeuBarreAction
+      v-if="enJeu"
+      :correction="correction"
+      :pret="pret"
+      :envoi="envoi"
+      :derniere="derniere"
+      :humeur="humeurGriot"
+      :phrase="phraseGriot"
+      :raccourcis="presentation?.epreuve?.type_reponse === 'choix'"
+      @valider="valider"
+      @continuer="avancer"
+    />
+
+    <AfricansModale v-model="quitterOuvert" titre="Quitter la partie ?" ton="chocolat" icone="fa-solid fa-door-open">
+      <p class="text-[15px]/[1.5] text-af-corps">
+        Vous pourrez la reprendre plus tard depuis vos activités. L'épreuve affichée sera alors comptée sans réponse.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-end gap-3">
+        <AfricansBouton variante="secondaire" @click="quitterOuvert = false">Continuer à jouer</AfricansBouton>
+        <AfricansBouton icone="fa-solid fa-xmark" @click="quitter">Quitter</AfricansBouton>
+      </div>
+    </AfricansModale>
   </NuxtLayout>
 </template>
