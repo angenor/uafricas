@@ -23,6 +23,7 @@ La bascule tient dans la classe **`af-carnet`** (même mécanisme que `af-cinema
 | Bordure | `--color-af-bordure` | `#DDD1BB` | filets, contours de tuile |
 | Primaire | `--color-af-chocolat` | `#A74916` | actions principales, une par écran |
 | Tampon | `--color-af-tampon` | `#8E2F1A` | tampons, cachets, mentions manuscrites |
+| Accent de jeu | `--color-af-orange` | `#FF8746` | pastilles, progression, bouton d'appel sur fond sombre ; texte encre dessus, jamais blanc |
 | Récompense | `--color-af-or` | `#FFC24B` | étoiles, score — jamais en texte sur le papier |
 | Duel / défi | `--color-af-indigo` | `#2B2D6E` | inchangé |
 | Juste / faux | `--color-af-vert` / `--color-af-faux` | `#1C8C1C` / `#B3261E` | toujours doublés d'une icône ou d'un mot |
@@ -70,6 +71,10 @@ Mode sombre : non pour le carnet. Le Musée de nuit reste possible plus tard pou
 - Le griot parle, l'interface se tait : peu de texte d'interface, des verbes (« Partir », « Valider », « Continuer »).
 - Des retours précis plutôt que des superlatifs : « Le fonio pousse en 60 jours » plutôt que « Incroyable ! ».
 - À éviter : « Découvrez », « immersif », « révolutionnaire », « en quelques clics ».
+
+## Hors périmètre pour l'instant
+- La carte du Tour d'Afrique et le Puzzle gardent leur fond nuit (aplat `#12241a`) : la carte « papier » viendra avec la suite du 025.
+- Les modales téléportées héritent des couleurs du carnet (classe sur le `body`) mais pas de ses polices.
 
 ## Éléments validés
 - `specs/maquettes-activites/directions-visuelles.html`, direction A : arrivée dans un pays, épreuve « Quatre regards, un mot ».

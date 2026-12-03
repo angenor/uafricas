@@ -18,7 +18,7 @@
 
       <div class="af-grille py-8">
         <AfricansNavLaterale class="af-zone-nav" />
-        <main :data-debug="route.path + ':' + carnet" class="af-zone-principale min-w-0" :class="{ 'af-carnet-texte': carnet }"><slot /></main>
+        <main class="af-zone-principale min-w-0" :class="{ 'af-carnet-texte': carnet }"><slot /></main>
         <aside v-if="$slots.rail" class="af-zone-rail min-w-0" :class="{ 'af-carnet-texte': carnet }">
           <div class="flex flex-col gap-6"><slot name="rail" /></div>
         </aside>
