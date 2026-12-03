@@ -168,9 +168,18 @@ const decider = async (decision: 'accepter' | 'rejeter', ids: string[], motif?: 
   if (ids.length === 0) return
   erreur.value = ''
   bilanRevue.value = null
+  // Quatre regards (feature 026, FR-018) : accepter une épreuve « mot » vaut
+  // confirmation qu'aucune de ses photos ne montre le mot écrit.
+  const avecMot = decision === 'accepter'
+    && epreuves.value.some(e => ids.includes(e.id) && e.type_reponse === 'mot')
+  let motAbsentConfirme = false
+  if (avecMot) {
+    motAbsentConfirme = confirm('Des épreuves « Quatre regards » sont sélectionnées. Confirmez-vous qu\'aucune de leurs photos ne montre le mot écrit ?')
+    if (!motAbsentConfirme) return
+  }
   enCours.value = true
   try {
-    const bilan = await revue(ids, decision, motif)
+    const bilan = await revue(ids, decision, motif, motAbsentConfirme)
     bilanRevue.value = bilan ?? null
     if (bilan) {
       notifier(decision === 'accepter'
@@ -387,7 +396,9 @@ onMounted(() => {
                     alt=""
                     class="mt-2 h-16 rounded border border-base-300"
                   >
+                  <AdminJeuApercuQuatreRegards v-if="e.type_reponse === 'mot'" :epreuve="e" />
                   <AdminJeuApercuSolution
+                    v-else
                     :type-reponse="e.type_reponse"
                     :propositions="e.propositions"
                     :bonne-reponse="e.bonne_reponse"

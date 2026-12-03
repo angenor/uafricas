@@ -251,7 +251,7 @@ pub async fn noter_activite(pool: &PgPool, utilisateur_id: Uuid) {
 
 // ─── Déroulé d'une partie, commun aux cadres libre, entraînement, défi, duel ──
 
-async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow, ApiErreur> {
+pub(crate) async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow, ApiErreur> {
     sqlx::query_as::<_, EpreuveRow>(&format!(
         "SELECT {EPREUVE_COLONNES} FROM jeu.epreuve e WHERE e.id = $1"
     ))
@@ -273,7 +273,12 @@ fn delai_ms(regles: &ReglesJeu, epreuve: &EpreuveRow) -> i64 {
     if epreuve.media_type.is_some() {
         ms += MARGE_MEDIA_MS;
     }
-    if matches!(epreuve.type_reponse.as_str(), "ordre" | "paires") {
+    // « Quatre regards » (feature 026, R7) : quatre photos à charger et un mot
+    // à composer, la même majoration que l'ordre et les paires.
+    if epreuve.type_reponse == "mot" {
+        ms += MARGE_MEDIA_MS;
+    }
+    if matches!(epreuve.type_reponse.as_str(), "ordre" | "paires" | "mot") {
         ms += i64::from(regles.majoration_ordre_paires_s) * 1_000;
     }
     ms
@@ -294,7 +299,12 @@ fn avec_cles(textes: &[String]) -> Vec<PropositionServie> {
 fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
     let mut rng = rand::thread_rng();
     let mut propositions = avec_cles(&epreuve.propositions);
-    propositions.shuffle(&mut rng);
+    // La réserve d'un « mot » est servie dans l'ordre STOCKÉ, déjà mélangé :
+    // la même pour tous les joueurs d'un défi ou d'un duel (feature 026, R2).
+    let est_mot = epreuve.type_reponse == "mot";
+    if !est_mot {
+        propositions.shuffle(&mut rng);
+    }
     let appariements = epreuve.appariements.as_deref().map(|droite| {
         let mut v = avec_cles(droite);
         v.shuffle(&mut rng);
@@ -310,7 +320,25 @@ fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
         difficulte: epreuve.difficulte,
         propositions,
         appariements,
+        photos: est_mot.then(|| photos_servies(epreuve)),
+        nb_lettres: est_mot.then(|| epreuve.solution.as_ref().map_or(0, |s| s.len() as i16)),
+        indices: None,
     }
+}
+
+/// Les quatre photos d'une épreuve « mot », SANS leur crédit : un nom
+/// d'auteur ou de fichier source trahit souvent le mot (comme pour le média
+/// unique, migration 46).
+fn photos_servies(epreuve: &EpreuveRow) -> Vec<crate::models::jeu::PhotoServie> {
+    let urls = epreuve.photos_url.clone().unwrap_or_default();
+    let alts = epreuve.photos_alt.clone().unwrap_or_default();
+    urls.into_iter()
+        .enumerate()
+        .map(|(i, url)| crate::models::jeu::PhotoServie {
+            url,
+            alternative: alts.get(i).cloned().unwrap_or_default(),
+        })
+        .collect()
 }
 
 /// Comme [`servir`], mais avec un ordre STABLE pour une graine donnée : en duel
@@ -321,6 +349,9 @@ fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
 pub fn servir_stable(epreuve: &EpreuveRow, graine: u64) -> EpreuveServie {
     use rand::SeedableRng;
     let mut servie = servir(epreuve);
+    if epreuve.type_reponse == "mot" {
+        return servie;
+    }
     servie.propositions.sort_by_key(|p| p.cle);
     servie.propositions.shuffle(&mut rand::rngs::StdRng::seed_from_u64(graine));
     if let Some(droite) = servie.appariements.as_mut() {
@@ -357,7 +388,7 @@ pub fn evaluer(
         return Ok(None);
     }
     let formes = [reponse.cle.is_some(), reponse.ordre.is_some(), reponse.paires.is_some(),
-                  reponse.pays.is_some()];
+                  reponse.pays.is_some(), reponse.lettres.is_some()];
     let autre_forme = || ApiErreur::Validation("Cette réponse ne correspond pas au type de l'épreuve".into());
     if formes.iter().filter(|f| **f).count() > 1 {
         return Err(autre_forme());
@@ -396,6 +427,10 @@ pub fn evaluer(
             let id = pays_id
                 .ok_or_else(|| ApiErreur::Validation("Pays inconnu : désignez un pays d'Afrique".into()))?;
             Ok(Some(Some(id) == epreuve.reponse_pays_id))
+        }
+        "mot" => {
+            let lettres = reponse.lettres.as_deref().ok_or_else(autre_forme)?;
+            Ok(Some(crate::services::jeu_mot::evaluer(epreuve, lettres)?))
         }
         _ => Err(autre_forme()),
     }
@@ -463,6 +498,9 @@ pub async fn solution_de(
             }),
         )
         .await?,
+        mot: epreuve.mot.clone(),
+        mot_langue: epreuve.mot_langue.clone(),
+        mot_traduction: epreuve.mot_traduction.clone(),
     })
 }
 
@@ -474,16 +512,18 @@ pub async fn jouee_depuis(
     detail: Option<Vec<i16>>,
     pays_id: Option<Uuid>,
 ) -> Result<ReponseJoueur, sqlx::Error> {
-    let (ordre, paires) = match epreuve.type_reponse.as_str() {
-        "ordre" => (detail, None),
-        "paires" => (None, detail),
-        _ => (None, None),
+    let (ordre, paires, lettres) = match epreuve.type_reponse.as_str() {
+        "ordre" => (detail, None, None),
+        "paires" => (None, detail, None),
+        "mot" => (None, None, detail),
+        _ => (None, None, None),
     };
     Ok(ReponseJoueur {
         cle,
         ordre,
         paires,
         pays: pays_correction(conn, pays_id).await?.map(|p| p.iso),
+        lettres,
     })
 }
 
@@ -595,6 +635,7 @@ async fn correction_existante(
 
     Ok(Some(Correction {
         rang,
+        credits_photos: crate::models::jeu::CreditPhoto::de(&epreuve),
         epreuve_id,
         signalable,
         issue,
@@ -652,7 +693,11 @@ async fn inscrire_reponse(
         _ => ("sans_reponse", ReponseJoueur::default()),
     };
     let cle_retenue = retenue.cle;
-    let detail_retenu = retenue.ordre.clone().or_else(|| retenue.paires.clone());
+    let detail_retenu = retenue
+        .ordre
+        .clone()
+        .or_else(|| retenue.paires.clone())
+        .or_else(|| retenue.lettres.clone());
     let pays_retenu = if retenue.pays.is_some() { pays_joue } else { None };
     let temps_ms = ecoule.clamp(0, limite) as i32;
 
@@ -681,6 +726,13 @@ async fn inscrire_reponse(
 
     let est_bonne = issue == "bonne";
     let mut score_gagne = 0;
+    // « Quatre regards » (feature 026, R5) : le coût des indices achetés se
+    // retire du score crédité, jamais des points d'engagement.
+    let cout_indices = if epreuve.type_reponse == "mot" {
+        crate::services::jeu_mot::cout_pct(&mut *conn, partie.id, rang).await?
+    } else {
+        0
+    };
 
     if let Some(reponse_id) = reponse_id {
         // Une épreuve injouable n'a pas été réellement présentée : elle n'entre
@@ -724,8 +776,10 @@ async fn inscrire_reponse(
             } else {
                 regles.score_pour(epreuve.difficulte)
             };
-            let montant = base
-                * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?;
+            let montant = crate::services::jeu_mot::appliquer_cout(
+                base * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?,
+                cout_indices,
+            );
             if crediter(
                 &mut *conn,
                 partie.utilisateur_id,
@@ -745,8 +799,11 @@ async fn inscrire_reponse(
         // c'est le résultat du duel qui rapporte ; en entraînement, rien.
         if est_bonne && matches!(partie.cadre.as_str(), "libre" | "defi") {
             // Journée d'un pays (feature 019) : score multiplié sur ses épreuves.
-            let montant = regles.score_pour(epreuve.difficulte)
-                * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?;
+            let montant = crate::services::jeu_mot::appliquer_cout(
+                regles.score_pour(epreuve.difficulte)
+                    * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?,
+                cout_indices,
+            );
             let origine = if partie.cadre == "defi" { "defi" } else { "partie" };
             if crediter(
                 &mut *conn,
@@ -791,6 +848,7 @@ async fn inscrire_reponse(
 
     Ok(Correction {
         rang,
+        credits_photos: crate::models::jeu::CreditPhoto::de(&epreuve),
         epreuve_id: epreuve.id,
         issue: issue.to_string(),
         solution,
@@ -1047,6 +1105,13 @@ pub async fn presenter_suivante(
     let epreuve =
         charger_epreuve(&mut *conn, partie.epreuve_ids[partie.rang_courant as usize - 1]).await?;
     let expire_a = maintenant + Duration::milliseconds(delai_ms(regles, &epreuve));
+    let mut servie = servir(&epreuve);
+    if epreuve.type_reponse == "mot" {
+        servie.indices = Some(
+            crate::services::jeu_mot::etat_indices(&mut *conn, partie, regles, partie.rang_courant, &epreuve)
+                .await?,
+        );
+    }
 
     Ok((
         Presentation {
@@ -1055,7 +1120,7 @@ pub async fn presenter_suivante(
             sur,
             expire_a: Some(expire_a),
             maintenant,
-            epreuve: Some(servir(&epreuve)),
+            epreuve: Some(servie),
             precedente,
         },
         false,

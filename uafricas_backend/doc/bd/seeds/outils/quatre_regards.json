@@ -1,0 +1,488 @@
+[
+  {
+    "mot": "Banco",
+    "theme": "architecture",
+    "difficulte": 2,
+    "explication": "Les quatre édifices sont bâtis en banco, la terre crue mêlée de paille : la grande mosquée de Djenné, la mosquée Djingareyber de Tombouctou, le minaret d'Agadez et les takienta du Koutammakou. Le banco garde la fraîcheur, mais demande un crépissage régulier : à Djenné, toute la ville le refait chaque année.",
+    "photos": [
+      [
+        "medias-jeu/sites/ml-mosquee-djenne.jpg",
+        "Grande mosquée aux murs ocre hérissés de poutres, devant une place"
+      ],
+      [
+        "medias-jeu/sites/ml-tombouctou-djingareyber.jpg",
+        "Mosquée aux murs beiges et au minaret trapu, sous un ciel clair"
+      ],
+      [
+        "medias-jeu/sites/ne-mosquee-agadez.jpg",
+        "Haut minaret effilé, percé de pièces de bois qui dépassent"
+      ],
+      [
+        "medias-jeu/sites/tg-koutammakou.jpg",
+        "Maisons-tours rondes aux toits coniques, au milieu de la savane"
+      ]
+    ]
+  },
+  {
+    "mot": "Pyramide",
+    "theme": "architecture",
+    "difficulte": 1,
+    "explication": "Gizeh, en Égypte, et Méroé ou le Djebel Barkal, au Soudan : l'Afrique compte plus de pyramides au Soudan, celles des rois de Koush, qu'en Égypte. Les pyramides nubiennes sont plus petites et plus pentues.",
+    "photos": [
+      [
+        "medias-jeu/sites/eg-pyramides-gizeh.jpg",
+        "Trois grands monuments de pierre sur le sable, sous un ciel bleu"
+      ],
+      [
+        "medias-jeu/sites/sd-pyramides-meroe.jpg",
+        "Monuments de pierre étroits et pointus, alignés dans le désert"
+      ],
+      [
+        "medias-afripulse/sites/sd-djebel-barkal.jpg",
+        "Montagne tabulaire isolée au milieu du désert"
+      ],
+      [
+        "medias-jeu/sites/eg-sphinx-gizeh.jpg",
+        "Grande statue couchée à tête humaine, monuments en arrière-plan"
+      ]
+    ]
+  },
+  {
+    "mot": "Volcan",
+    "theme": "sciences",
+    "difficulte": 1,
+    "explication": "Le Kilimandjaro, toit de l'Afrique, le Pico do Fogo au Cap-Vert, le Nyiragongo en RD Congo et le Karthala aux Comores sont des volcans. Le Nyiragongo abrite l'un des rares lacs de lave permanents du monde ; le Karthala a l'un des plus grands cratères encore en activité.",
+    "photos": [
+      [
+        "medias-jeu/sites/tz-kilimandjaro.jpg",
+        "Montagne au sommet enneigé qui domine une plaine"
+      ],
+      [
+        "medias-jeu/sites/cv-pico-do-fogo.jpg",
+        "Cône sombre et nu qui domine un plateau de roches"
+      ],
+      [
+        "medias-afripulse/sites/cd-nyiragongo.jpg",
+        "Lave rougeoyante et fumées au fond d'un cratère"
+      ],
+      [
+        "medias-afripulse/sites/km-karthala.jpg",
+        "Vaste cratère aux parois grises, fond clair et plat"
+      ]
+    ]
+  },
+  {
+    "mot": "Maji",
+    "langue": "swahili",
+    "traduction": "eau",
+    "theme": "langues",
+    "difficulte": 3,
+    "explication": "« Maji » veut dire « eau » en swahili, langue parlée par plus de cent millions de personnes en Afrique de l'Est. Les chutes Victoria, les chutes Murchison sur le Nil, le lac Malawi et les chutes de Karera au Burundi : quatre visages de l'eau du continent.",
+    "photos": [
+      [
+        "medias-jeu/sites/zm-chutes-victoria.jpg",
+        "Immense rideau blanc qui tombe dans une gorge, nuage de bruine"
+      ],
+      [
+        "medias-afripulse/sites/ug-chutes-murchison.jpg",
+        "Fleuve qui s'engouffre avec force dans une fente étroite de la roche"
+      ],
+      [
+        "medias-jeu/sites/mw-lac-malawi.jpg",
+        "Rive d'un grand lac, cabane de paille et collines en face"
+      ],
+      [
+        "medias-afripulse/sites/bi-chutes-de-karera.jpg",
+        "Cascade en gradins au milieu de la végétation"
+      ]
+    ]
+  },
+  {
+    "mot": "Safari",
+    "langue": "swahili",
+    "traduction": "voyage",
+    "theme": "langues",
+    "difficulte": 2,
+    "explication": "« Safari » est un mot swahili qui signifie simplement « voyage » ; il vient de l'arabe « safar ». Le français l'a gardé pour les expéditions d'observation de la faune, comme au Masai Mara, au Serengeti, à Bwindi ou dans la Lopé.",
+    "photos": [
+      [
+        "medias-jeu/sites/ke-masai-mara-zebres.jpg",
+        "Troupeau d'animaux rayés noir et blanc dans une plaine herbeuse"
+      ],
+      [
+        "medias-jeu/sites/tz-serengeti-lion.jpg",
+        "Grand félin à crinière couché dans les herbes sèches"
+      ],
+      [
+        "medias-jeu/sites/ug-bwindi-gorille.jpg",
+        "Grand primate au pelage sombre assis dans la végétation"
+      ],
+      [
+        "medias-jeu/sites/ga-elephants-lope.jpg",
+        "Savane au pied de collines, quelques grands animaux au loin"
+      ]
+    ]
+  },
+  {
+    "mot": "Ksar",
+    "langue": "arabe",
+    "traduction": "village fortifié",
+    "theme": "langues",
+    "difficulte": 3,
+    "explication": "Un ksar (pluriel ksour) est un village fortifié du Maghreb et du Sahara, aux maisons serrées derrière une enceinte, pour se protéger et garder les réserves. Le mot vient de l'arabe ; on le retrouve à Ghardaïa, Aït-Ben-Haddou, Ghadamès et Chinguetti.",
+    "photos": [
+      [
+        "medias-jeu/sites/dz-ghardaia.jpg",
+        "Ruelle aux maisons crépies et aux portes basses"
+      ],
+      [
+        "medias-jeu/sites/ma-ait-ben-haddou.jpg",
+        "Village de terre rouge en terrasses sur une colline, au bord d'un oued"
+      ],
+      [
+        "medias-afripulse/sites/ly-vieille-ville-de-ghadames.jpg",
+        "Toits et murs de terre d'une vieille ville du désert, palmiers au loin"
+      ],
+      [
+        "medias-jeu/sites/mr-chinguetti.jpg",
+        "Palmeraie et dunes à la sortie d'une vieille ville"
+      ]
+    ]
+  },
+  {
+    "mot": "Riz",
+    "theme": "gastronomie",
+    "difficulte": 1,
+    "explication": "Riz jollof, thiéboudienne, waakye et yassa : quatre plats d'Afrique de l'Ouest qui reposent sur le riz. L'Afrique a domestiqué sa propre espèce, le riz africain (Oryza glaberrima), dans le delta intérieur du Niger, il y a environ 3 000 ans.",
+    "photos": [
+      [
+        "medias-jeu/culture/jollof.jpg",
+        "Assiette de grains rouge orangé avec des légumes"
+      ],
+      [
+        "medias-jeu/culture/thieboudienne.jpg",
+        "Saladier de grains rouges et cocotte de poisson aux légumes"
+      ],
+      [
+        "medias-afripulse/plats/gh-waakye.jpg",
+        "Assiette de grains sombres cuits avec des haricots, garnitures autour"
+      ],
+      [
+        "medias-afripulse/plats/sn-yassa-au-poulet.jpg",
+        "Poulet aux oignons fondus servi avec des grains blancs"
+      ]
+    ]
+  },
+  {
+    "mot": "Manioc",
+    "theme": "gastronomie",
+    "difficulte": 2,
+    "explication": "L'attiéké est de la semoule de manioc fermentée ; le saka-saka, la matapa et l'isombe sont préparés avec ses feuilles pilées. Arrivé des Amériques au XVIᵉ siècle, le manioc est devenu un aliment de base pour des centaines de millions d'Africains.",
+    "photos": [
+      [
+        "medias-jeu/culture/attieke.jpg",
+        "Semoule blanche servie avec un poisson grillé et des oignons"
+      ],
+      [
+        "medias-afripulse/plats/cg-saka-saka.jpg",
+        "Feuilles vertes pilées et longuement mijotées"
+      ],
+      [
+        "medias-afripulse/plats/mz-matapa.jpg",
+        "Assiette de grains blancs et de feuilles vertes pilées"
+      ],
+      [
+        "medias-afripulse/plats/bi-isombe.jpg",
+        "Feuilles vert foncé pilées servies avec des grains blancs"
+      ]
+    ]
+  },
+  {
+    "mot": "Maïs",
+    "theme": "gastronomie",
+    "difficulte": 2,
+    "explication": "Sadza au Zimbabwe, nsima au Malawi, nshima en Zambie : la même pâte épaisse de farine, mangée à la main avec une sauce ; le githeri kényan mêle les grains entiers à des haricots. Venu des Amériques, le maïs est la céréale la plus cultivée d'Afrique australe.",
+    "photos": [
+      [
+        "medias-afripulse/plats/zw-sadza.jpg",
+        "Pâte blanche et ferme servie avec de la viande en sauce"
+      ],
+      [
+        "medias-afripulse/plats/mw-nsima-et-chambo.jpg",
+        "Pâte blanche à côté d'un poisson entier frit"
+      ],
+      [
+        "medias-afripulse/plats/zm-nshima-et-ifisashi.jpg",
+        "Pâte blanche accompagnée de légumes verts à l'arachide"
+      ],
+      [
+        "medias-afripulse/plats/ke-githeri.jpg",
+        "Mélange de grains jaunes et de haricots cuits ensemble"
+      ]
+    ]
+  },
+  {
+    "mot": "Instrument",
+    "theme": "musique",
+    "difficulte": 1,
+    "explication": "La kora (harpe-luth mandingue à 21 cordes), le balafon (lames de bois sur calebasses), la mbira (lamelles de métal pincées, Zimbabwe) et le tambour d'aisselle, qui « parle » en imitant les tons des langues : quatre instruments nés sur le continent.",
+    "photos": [
+      [
+        "medias-jeu/culture/kora.jpg",
+        "Grande calebasse tendue de peau, prolongée par un long manche à cordes"
+      ],
+      [
+        "medias-jeu/culture/balafon.jpg",
+        "Cortège de musiciens qui jouent en marchant"
+      ],
+      [
+        "medias-jeu/culture/mbira.jpg",
+        "Deux mains qui pincent des lamelles de métal fixées sur du bois"
+      ],
+      [
+        "medias-jeu/culture/talking-drum.jpg",
+        "Tambour tendu de cordelettes rouges et blanches"
+      ]
+    ]
+  },
+  {
+    "mot": "Île",
+    "theme": "histoire",
+    "difficulte": 2,
+    "explication": "Gorée au Sénégal, l'île Kunta Kinteh en Gambie, Bunce Island en Sierra Leone et l'île de Mozambique ont été des comptoirs de la traite atlantique ou de l'océan Indien. Leur isolement en faisait des lieux faciles à défendre et à contrôler ; elles sont aujourd'hui des lieux de mémoire.",
+    "photos": [
+      [
+        "medias-jeu/sites/sn-ile-de-goree.jpg",
+        "Petite terre basse à l'horizon, au milieu de la mer"
+      ],
+      [
+        "medias-afripulse/sites/gm-ile-kunta-kinteh.jpg",
+        "Vieux canon rouillé au bord de l'eau, près d'un mur en ruine"
+      ],
+      [
+        "medias-afripulse/sites/sl-ile-de-bunce.jpg",
+        "Gravure ancienne : une terre fortifiée entourée de navires"
+      ],
+      [
+        "medias-jeu/sites/mz-ilha-de-mocambique.jpg",
+        "Fortin de pierre au bord d'une eau turquoise, un voilier au large"
+      ]
+    ]
+  },
+  {
+    "mot": "Romain",
+    "theme": "histoire",
+    "difficulte": 2,
+    "explication": "Le théâtre de Leptis Magna en Libye, l'amphithéâtre d'El Jem et les thermes d'Antonin à Carthage en Tunisie, la ville de Timgad en Algérie : l'Afrique du Nord était une province riche de l'Empire, et Leptis Magna a vu naître l'empereur Septime Sévère.",
+    "photos": [
+      [
+        "medias-jeu/sites/ly-leptis-magna.jpg",
+        "Colonnade et gradins de pierre en bord de mer"
+      ],
+      [
+        "medias-jeu/sites/tn-amphitheatre-el-jem.jpg",
+        "Couloir voûté de pierre blonde"
+      ],
+      [
+        "medias-jeu/sites/tn-carthage-thermes-antonin.jpg",
+        "Colonne isolée vue à travers une ouverture dans un mur antique"
+      ],
+      [
+        "medias-afripulse/sites/dz-timgad.jpg",
+        "Gradins en demi-cercle dans une plaine de ruines"
+      ]
+    ]
+  },
+  {
+    "mot": "Pierre",
+    "theme": "histoire",
+    "difficulte": 2,
+    "explication": "Les murs sans mortier et la tour conique du Grand Zimbabwe (XIᵉ–XVᵉ siècle), les cercles mégalithiques de Wassu en Gambie et les murailles de Loropéni au Burkina Faso : des bâtisseurs africains qui savaient empiler et ajuster la pierre sans liant pour qu'elle tienne des siècles.",
+    "photos": [
+      [
+        "medias-jeu/visites/zw-grand-zimbabwe-tour-conique.jpg",
+        "Tour conique faite de blocs empilés, derrière un haut mur"
+      ],
+      [
+        "medias-jeu/sites/zw-grand-zimbabwe.jpg",
+        "Grande enceinte ovale vue d'en haut, au milieu des collines"
+      ],
+      [
+        "medias-afripulse/sites/gm-cercles-de-pierres-de-wassu.jpg",
+        "Cercle de blocs dressés dans l'herbe"
+      ],
+      [
+        "medias-jeu/sites/bf-ruines-loropeni.jpg",
+        "Hauts murs anciens en ruine au milieu des arbres"
+      ]
+    ]
+  },
+  {
+    "mot": "Nobel",
+    "theme": "histoire",
+    "difficulte": 3,
+    "explication": "Naguib Mahfouz (littérature, 1988), Nelson Mandela (paix, 1993), Leymah Gbowee (paix, 2011) et Abdulrazak Gurnah (littérature, 2021) ont reçu le prix Nobel. Le continent compte d'autres lauréats, en sciences aussi : Allan Cormack pour le scanner, Ahmed Zewail pour la femtochimie.",
+    "photos": [
+      [
+        "medias-afripulse/portraits/eg-naguib-mahfouz.jpg",
+        "Portrait d'un homme âgé aux lunettes teintées"
+      ],
+      [
+        "medias-afripulse/portraits/za-nelson-mandela.jpg",
+        "Portrait d'un homme âgé aux cheveux blancs, souriant"
+      ],
+      [
+        "medias-afripulse/portraits/lr-leymah-gbowee.jpg",
+        "Portrait d'une femme souriante"
+      ],
+      [
+        "medias-afripulse/portraits/tz-abdulrazak-gurnah.jpg",
+        "Portrait d'un homme aux cheveux gris et à la barbe courte"
+      ]
+    ]
+  },
+  {
+    "mot": "Canyon",
+    "theme": "sciences",
+    "difficulte": 2,
+    "explication": "Le canyon de la Fish River en Namibie est l'un des plus grands du monde ; ceux de la Blyde River en Afrique du Sud, les gorges de Diosso au Congo et le Miradouro da Lua en Angola montrent la même force : l'eau et le vent qui creusent la roche pendant des millions d'années.",
+    "photos": [
+      [
+        "medias-afripulse/sites/na-canyon-de-la-fish-river.jpg",
+        "Gorge profonde et sinueuse creusée dans un plateau aride"
+      ],
+      [
+        "medias-afripulse/sites/za-canyon-de-la-blyde-river.jpg",
+        "Vallée encaissée aux parois verticales, rivière au fond"
+      ],
+      [
+        "medias-afripulse/sites/cg-gorges-de-diosso.jpg",
+        "Falaises rouges ravinées bordées de forêt"
+      ],
+      [
+        "medias-afripulse/sites/ao-miradouro-da-lua.jpg",
+        "Falaises érodées en cannelures de couleur ocre"
+      ]
+    ]
+  },
+  {
+    "mot": "Lac",
+    "theme": "sciences",
+    "difficulte": 1,
+    "explication": "Le lac Assal à Djibouti, à 155 m sous le niveau de la mer, est le point le plus bas d'Afrique et l'une des eaux les plus salées du monde ; le lac Retba doit sa couleur rose à une algue ; le Bosumtwi, au Ghana, remplit un cratère de météorite ; les lacs d'Ounianga, au Tchad, survivent en plein Sahara.",
+    "photos": [
+      [
+        "medias-afripulse/sites/dj-lac-assal.jpg",
+        "Rive caillouteuse d'une eau bleue sous des montagnes arides"
+      ],
+      [
+        "medias-jeu/sites/sn-lac-retba.jpg",
+        "Eau rouge sombre bordée de constructions, vue d'en haut"
+      ],
+      [
+        "medias-afripulse/sites/gh-lac-bosumtwi.jpg",
+        "Rive d'une étendue d'eau entourée de collines boisées"
+      ],
+      [
+        "medias-afripulse/sites/td-lacs-d-ounianga.jpg",
+        "Eau bleue entre une falaise et une plage de sable"
+      ]
+    ]
+  },
+  {
+    "mot": "Fort",
+    "theme": "histoire",
+    "difficulte": 2,
+    "explication": "Fort Jésus à Mombasa, le château de Cape Coast au Ghana, la forteresse de Cacheu en Guinée-Bissau et le fort São Sebastião à São Tomé : des places fortes bâties par les Européens à partir du XVIᵉ siècle pour contrôler le commerce, dont celui des personnes réduites en esclavage.",
+    "photos": [
+      [
+        "medias-jeu/sites/ke-fort-jesus.jpg",
+        "Épais remparts ocre au bord de l'océan"
+      ],
+      [
+        "medias-jeu/sites/gh-cape-coast-castle.jpg",
+        "Grand bâtiment blanc à créneaux et canons face à la mer"
+      ],
+      [
+        "medias-afripulse/sites/gw-forteresse-de-cacheu.jpg",
+        "Murs bas blanchis et petit canon sous un ciel bleu"
+      ],
+      [
+        "medias-afripulse/sites/st-forte-de-sao-sebastiao.jpg",
+        "Mur blanc crénelé au bord d'une plage"
+      ]
+    ]
+  },
+  {
+    "mot": "Église",
+    "theme": "architecture",
+    "difficulte": 1,
+    "explication": "Bete Giyorgis à Lalibela, taillée dans la roche au XIIᵉ ou XIIIᵉ siècle, la basilique de Yamoussoukro, la basilique Sainte-Anne de Brazzaville et la cathédrale de Malabo : le christianisme est présent en Afrique depuis le IVᵉ siècle en Éthiopie.",
+    "photos": [
+      [
+        "medias-jeu/sites/et-lalibela.jpg",
+        "Édifice en forme de croix creusé dans la roche, vu d'en haut"
+      ],
+      [
+        "medias-jeu/sites/ci-basilique-yamoussoukro.jpg",
+        "Immense dôme précédé d'une colonnade, sous un ciel bleu"
+      ],
+      [
+        "medias-afripulse/sites/cg-basilique-sainte-anne-du-congo.jpg",
+        "Édifice aux toits de tuiles vertes et à la haute flèche"
+      ],
+      [
+        "medias-afripulse/sites/gq-cathedrale-sainte-elisabeth-de-malabo.jpg",
+        "Façade néogothique à deux tours pointues"
+      ]
+    ]
+  },
+  {
+    "mot": "Désert",
+    "theme": "sciences",
+    "difficulte": 1,
+    "explication": "Les dunes rouges de Sossusvlei dans le Namib, la structure de Richat en Mauritanie (un cercle de 40 km visible de l'espace), le massif de l'Aïr au Niger et la guelta d'Archei au Tchad, où vivent encore quelques crocodiles : le désert couvre près d'un tiers du continent.",
+    "photos": [
+      [
+        "medias-jeu/sites/na-sossusvlei.jpg",
+        "Grande dune orange aux arêtes nettes sous un ciel bleu"
+      ],
+      [
+        "medias-afripulse/sites/mr-structure-de-richat.jpg",
+        "Grands cercles concentriques de roche vus de très haut"
+      ],
+      [
+        "medias-afripulse/sites/ne-massif-de-l-air.jpg",
+        "Massif sombre au milieu du sable, vu de l'espace"
+      ],
+      [
+        "medias-afripulse/sites/td-guelta-d-archei.jpg",
+        "Gorge étroite aux falaises ocre, eau sombre au fond"
+      ]
+    ]
+  },
+  {
+    "mot": "Forêt",
+    "theme": "sciences",
+    "difficulte": 1,
+    "explication": "La forêt de Nyungwe au Rwanda, le parc de Kahuzi-Biega en RD Congo, la vallée de Mai aux Seychelles et le parc de Loango au Gabon : le bassin du Congo forme le deuxième massif de forêt tropicale du monde après l'Amazonie, et la vallée de Mai abrite le coco de mer, la plus grosse graine du monde.",
+    "photos": [
+      [
+        "medias-afripulse/sites/rw-foret-de-nyungwe.jpg",
+        "Arbres touffus et feuillage dense en montagne"
+      ],
+      [
+        "medias-afripulse/sites/cd-parc-national-de-kahuzi-biega.jpg",
+        "Couvert d'arbres dense vu d'avion, une cascade au milieu"
+      ],
+      [
+        "medias-afripulse/sites/sc-vallee-de-mai.jpg",
+        "Collines boisées vues depuis un abri"
+      ],
+      [
+        "medias-afripulse/sites/ga-parc-national-de-loango.jpg",
+        "Deux éléphants sur une prairie devant un mur d'arbres"
+      ]
+    ]
+  }
+]

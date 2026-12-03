@@ -33,13 +33,16 @@ const IMAGES_MODULES: Record<string, string[]> = {
   codimoi: ['/medias-jeu/culture/bogolan.jpg', '/medias-jeu/culture/kente.jpg'],
   afripulse: ['/medias-jeu/sites/ma-ait-ben-haddou.jpg', '/medias-jeu/sites/tz-kilimandjaro.jpg'],
   factcheck: ['/medias-jeu/culture/masque-senoufo.jpg', '/medias-jeu/sites/ml-tombouctou-djingareyber.jpg'],
+  // Aucune photo d'une épreuve « Quatre regards » : l'en-tête ne doit rien souffler.
+  regards: ['/medias-jeu/sites/mg-allee-baobabs.jpg', '/medias-jeu/culture/kente.jpg'],
 }
-const TONS_MODULES: Record<string, 'chocolat' | 'vert' | 'orange' | 'encre'> = { afrolang: 'vert', codimoi: 'chocolat', afripulse: 'orange', factcheck: 'encre' }
+const TONS_MODULES: Record<string, 'chocolat' | 'vert' | 'orange' | 'encre'> = { afrolang: 'vert', codimoi: 'chocolat', afripulse: 'orange', factcheck: 'encre', regards: 'chocolat' }
 const ACCROCHES: Record<string, string> = {
   afrolang: 'Mots, salutations et écritures : les langues d\'Afrique en dix épreuves.',
   codimoi: 'Retrouvez les proverbes et les citations du continent.',
   afripulse: 'Pays, capitales, sites, cultures et économies d\'Afrique.',
   factcheck: 'Vrai ou faux ? Démêlez les idées reçues sur l\'Afrique.',
+  regards: 'Quatre photos montrent un même mot : trouvez-le avec les lettres proposées.',
 }
 const chargement = ref(true)
 const lancement = ref(false)

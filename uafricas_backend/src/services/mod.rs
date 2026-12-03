@@ -14,6 +14,7 @@ pub mod jeu_fresque;
 pub mod jeu_journee;
 pub mod jeu_pose;
 pub mod jeu_mystere;
+pub mod jeu_mot;
 pub mod jeu_ligue_amis;
 pub mod jeu_notifications;
 pub mod media_externe;

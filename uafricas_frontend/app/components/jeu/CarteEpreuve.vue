@@ -57,6 +57,26 @@
       />
     </div>
 
+    <!-- Quatre regards (feature 026) : quatre photos en tirage 2 × 2, le
+         minuteur posé dessus. Une photo qui ne charge pas laisse une case grise :
+         le jeu continue avec les trois autres. -->
+    <div
+      v-else-if="epreuve.type_reponse === 'mot' && epreuve.photos?.length"
+      class="relative mx-auto grid w-full grid-cols-2 sm:max-w-[40svh] gap-1.5 rounded-lg border border-af-bordure bg-af-surface p-1.5"
+    >
+      <div v-for="(photo, i) in epreuve.photos" :key="photo.url" class="aspect-square overflow-hidden rounded-sm bg-af-bordure">
+        <img
+          v-if="!photosEnErreur.has(i)"
+          :src="urlMedia(photo.url) ?? ''"
+          :alt="photo.alternative"
+          class="size-full object-cover"
+          @error="photosEnErreur = new Set([...photosEnErreur, i])"
+        >
+        <span v-else class="grid size-full place-items-center px-2 text-center text-[13px] text-af-atone">Photo indisponible</span>
+      </div>
+      <div class="absolute top-3 right-3"><slot name="minuteur" /></div>
+    </div>
+
     <!-- Sans média, le minuteur précède l'énoncé. -->
     <div v-else><slot name="minuteur" /></div>
 
@@ -80,8 +100,22 @@
       {{ epreuve.enonce }}
     </h2>
 
+    <JeuReponseMot
+      v-if="epreuve.type_reponse === 'mot'"
+      :key="`mot-${epreuve.id}`"
+      ref="reponse"
+      sans-bouton
+      :reserve="epreuve.propositions"
+      :nb-lettres="epreuve.nb_lettres ?? 0"
+      :indices="epreuve.indices ?? null"
+      :verrouillee="verrouillee"
+      :solution="solution"
+      :jouee="jouee"
+      @repondre="$emit('repondre', $event)"
+      @indice="$emit('indice', $event)"
+    />
     <JeuReponseCarte
-      v-if="epreuve.type_reponse === 'carte'"
+      v-else-if="epreuve.type_reponse === 'carte'"
       :key="`carte-${epreuve.id}`"
       ref="reponse"
       sans-bouton
@@ -187,8 +221,30 @@
 
     <!-- Feature 014 : les autres façons de répondre. Chacune envoie une réponse
          complète à la validation, et affiche elle-même sa correction. -->
+    <template v-if="epreuve.type_reponse === 'mot'">
+      <div v-if="epreuve.photos?.length" class="mt-5 grid grid-cols-2 gap-1.5">
+        <img
+          v-for="photo in epreuve.photos"
+          :key="photo.url"
+          :src="urlMedia(photo.url) ?? ''"
+          :alt="photo.alternative"
+          class="aspect-square w-full rounded-sm bg-af-bordure object-cover"
+        >
+      </div>
+      <JeuReponseMot
+        :key="`mot-${epreuve.id}`"
+        class="mt-6"
+        :reserve="epreuve.propositions"
+        :nb-lettres="epreuve.nb_lettres ?? 0"
+        :indices="epreuve.indices ?? null"
+        :verrouillee="verrouillee"
+        :solution="solution"
+        :jouee="jouee"
+        @repondre="$emit('repondre', $event)"
+      />
+    </template>
     <JeuReponseCarte
-      v-if="epreuve.type_reponse === 'carte'"
+      v-else-if="epreuve.type_reponse === 'carte'"
       :key="`carte-${epreuve.id}`"
       class="mt-6"
       :verrouillee="verrouillee"
@@ -278,13 +334,17 @@ defineEmits<{
   selectionner: [cle: number]
   repondre: [reponse: ReponseJoueur]
   injouable: []
+  /** Quatre regards : le joueur demande un indice ; la page l'achète. */
+  indice: [nature: 'lettre' | 'intrus']
 }>()
 
 const LETTRES = ['A', 'B', 'C', 'D', 'E', 'F']
 
 const mediaEnErreur = ref(false)
+const photosEnErreur = ref(new Set<number>())
 watch(() => props.epreuve.id, () => {
   mediaEnErreur.value = false
+  photosEnErreur.value = new Set()
   enLecture.value = false
   avancement.value = 0
 })
@@ -311,7 +371,7 @@ watch(() => props.verrouillee, (v) => { if (v) lecteur.value?.pause() })
 // ── Validation portée par la page (carte, ordre, paires) ──────────────────
 const reponse = ref<{ valider: () => void, pret: boolean } | null>(null)
 defineExpose({
-  /** Valide la réponse en cours d'un type carte, ordre ou paires. */
+  /** Valide la réponse en cours d'un type carte, ordre, paires ou mot. */
   valider: () => reponse.value?.valider(),
   /** Vrai quand la réponse en cours peut être validée. */
   pret: computed(() => {

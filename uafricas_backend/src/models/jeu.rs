@@ -45,6 +45,20 @@ pub struct ReglesJeu {
     /// Départ du Tour d'un membre sans pays africain (feature 020, R5).
     #[serde(default)]
     pub pays_depart_tour_id: Option<Uuid>,
+    /// « Quatre regards, un mot » (feature 026) : coût d'un indice, en
+    /// pourcentage du score de l'épreuve. Jamais des points d'engagement.
+    #[serde(default = "cout_lettre_par_defaut")]
+    pub cout_indice_lettre_pct: i16,
+    #[serde(default = "cout_intrus_par_defaut")]
+    pub cout_indice_intrus_pct: i16,
+}
+
+fn cout_lettre_par_defaut() -> i16 {
+    25
+}
+
+fn cout_intrus_par_defaut() -> i16 {
+    30
 }
 
 fn prime_etoile_par_defaut() -> i16 {
@@ -56,7 +70,8 @@ pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_
      prime_defi_semaine, prime_duel_victoire, prime_duel_nul, delai_duel_h, delai_direct_min, \
      grace_direct_s, pause_revelation_s, duels_comptes_par_paire_jour, \
      duels_comptes_par_membre_jour, joueurs_par_pays, majoration_ordre_paires_s, \
-     prime_concours_participation, prime_concours_podium, prime_etoile_tour, pays_depart_tour_id";
+     prime_concours_participation, prime_concours_podium, prime_etoile_tour, pays_depart_tour_id, \
+     cout_indice_lettre_pct, cout_indice_intrus_pct";
 
 impl ReglesJeu {
     /// Score d'une bonne réponse selon le niveau de difficulté (1 à 3).
@@ -121,6 +136,17 @@ pub struct EpreuveRow {
     /// seulement, ils trahiraient souvent la réponse avec la question.
     pub media_credit: Option<String>,
     pub media_source_url: Option<String>,
+    /// mot (feature 026) : le mot attendu, dans sa graphie. JAMAIS servi avant
+    /// la réponse ; la réserve est dans `propositions`, une lettre par élément.
+    pub mot: Option<String>,
+    pub mot_langue: Option<String>,
+    pub mot_traduction: Option<String>,
+    /// mot : les quatre photos, tableaux alignés (url, texte alternatif neutre,
+    /// crédit « auteur · licence », page d'origine).
+    pub photos_url: Option<Vec<String>>,
+    pub photos_alt: Option<Vec<String>>,
+    pub photos_credit: Option<Vec<String>>,
+    pub photos_source: Option<Vec<String>>,
 }
 
 /// La SEULE liste de colonnes d'une épreuve : toute lecture d'[`EpreuveRow`]
@@ -128,7 +154,8 @@ pub struct EpreuveRow {
 pub const EPREUVE_COLONNES: &str = "e.id, e.module_code, e.enonce, e.media_type, e.media_url, \
      e.propositions, e.bonne_reponse, e.explication, e.difficulte, e.type_source, e.source_id, \
      e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id, \
-     e.media_credit, e.media_source_url";
+     e.media_credit, e.media_source_url, e.mot, e.mot_langue, e.mot_traduction, e.photos_url, \
+     e.photos_alt, e.photos_credit, e.photos_source";
 
 /// Une proposition telle qu'elle est servie : `cle` est son rang d'origine dans
 /// l'épreuve. Il ne révèle rien, le client ne sait pas lequel est le bon.
@@ -154,6 +181,46 @@ pub struct EpreuveServie {
     pub propositions: Vec<PropositionServie>,
     /// paires : la colonne de droite, mélangée indépendamment de la gauche.
     pub appariements: Option<Vec<PropositionServie>>,
+    /// mot (feature 026) : les quatre photos, sans crédit (il trahirait le mot).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub photos: Option<Vec<PhotoServie>>,
+    /// mot : le nombre de cases à remplir.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nb_lettres: Option<i16>,
+    /// mot : les indices déjà achetés pour ce rang, joints par l'appelant qui
+    /// connaît la partie (une épreuve seule ne les connaît pas).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub indices: Option<EtatIndices>,
+}
+
+/// Une photo d'épreuve « mot », telle que servie avant la réponse.
+#[derive(Debug, Clone, Serialize)]
+pub struct PhotoServie {
+    pub url: String,
+    pub alternative: String,
+}
+
+/// Une lettre révélée par indice : la case (à partir de 1) et la clé de la
+/// réserve qui la remplit, verrouillée.
+#[derive(Debug, Clone, Serialize)]
+pub struct LettreRevelee {
+    pub position: i16,
+    pub cle: i16,
+}
+
+/// État des indices d'une épreuve « mot » dans une partie (feature 026, R5).
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct EtatIndices {
+    pub lettres: Vec<LettreRevelee>,
+    /// Clés des lettres intruses, retirées de la réserve.
+    pub intrus: Vec<i16>,
+    /// Coût cumulé, en pourcentage du score de l'épreuve.
+    pub cout_pct: i16,
+    /// Faux en duel : le duel se gagne au compte des bonnes réponses.
+    pub disponibles: bool,
+    /// Prix de chaque indice, en pourcentage, pour l'afficher avant l'achat.
+    pub cout_lettre_pct: i16,
+    pub cout_intrus_pct: i16,
 }
 
 /// La réponse d'un membre, quel que soit le type de l'épreuve : UNE seule des
@@ -174,11 +241,18 @@ pub struct ReponseJoueur {
     /// carte : code ISO2 du pays désigné.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pays: Option<String>,
+    /// mot (feature 026) : clés de la réserve, dans l'ordre des cases.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lettres: Option<Vec<i16>>,
 }
 
 impl ReponseJoueur {
     pub fn est_vide(&self) -> bool {
-        self.cle.is_none() && self.ordre.is_none() && self.paires.is_none() && self.pays.is_none()
+        self.cle.is_none()
+            && self.ordre.is_none()
+            && self.paires.is_none()
+            && self.pays.is_none()
+            && self.lettres.is_none()
     }
 }
 
@@ -203,6 +277,13 @@ pub struct Solution {
     pub valeurs: Option<std::collections::BTreeMap<i16, String>>,
     /// carte : le bon pays.
     pub bon_pays: Option<PaysCorrection>,
+    /// mot (feature 026) : le mot attendu, sa langue et sa traduction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot_langue: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot_traduction: Option<String>,
 }
 
 /// Ce qu'un membre reçoit APRÈS sa réponse, ou après l'expiration du temps.
@@ -228,6 +309,34 @@ pub struct Correction {
     /// Page d'origine du média, pour l'attribution CC BY.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_media: Option<String>,
+    /// mot (feature 026) : le crédit de chacune des quatre photos.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub credits_photos: Option<Vec<CreditPhoto>>,
+}
+
+/// Crédit d'une photo d'épreuve « mot », servi à la correction seulement.
+#[derive(Debug, Clone, Serialize)]
+pub struct CreditPhoto {
+    pub credit: String,
+    pub source: Option<String>,
+}
+
+impl CreditPhoto {
+    /// Les crédits alignés d'une épreuve « mot » ; `None` pour les autres types.
+    pub fn de(epreuve: &EpreuveRow) -> Option<Vec<CreditPhoto>> {
+        let credits = epreuve.photos_credit.as_ref()?;
+        let sources = epreuve.photos_source.clone().unwrap_or_default();
+        Some(
+            credits
+                .iter()
+                .enumerate()
+                .map(|(i, c)| CreditPhoto {
+                    credit: c.clone(),
+                    source: sources.get(i).filter(|s| !s.trim().is_empty()).cloned(),
+                })
+                .collect(),
+        )
+    }
 }
 
 // ─── Parties ─────────────────────────────────────────────────────────────────

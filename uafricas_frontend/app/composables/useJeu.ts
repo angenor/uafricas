@@ -28,7 +28,7 @@ export interface PropositionServieAPI {
 }
 
 /** Les façons de répondre (feature 014). */
-export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires'
+export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires' | 'mot'
 
 /**
  * L'épreuve AVANT la réponse : aucune clé de ce type ne dit la bonne réponse.
@@ -46,6 +46,35 @@ export interface EpreuveServieAPI {
   propositions: PropositionServieAPI[]
   /** paires : colonne de droite, mélangée indépendamment. */
   appariements: PropositionServieAPI[] | null
+  /** mot (feature 026) : les quatre photos, sans crédit. `propositions` est la réserve de lettres. */
+  photos?: PhotoServieAPI[]
+  /** mot : le nombre de cases à remplir. */
+  nb_lettres?: number
+  /** mot : les indices déjà achetés pour cette épreuve. */
+  indices?: EtatIndicesAPI
+}
+
+/** Une photo d'épreuve « Quatre regards », avant la réponse. */
+export interface PhotoServieAPI {
+  url: string
+  alternative: string
+}
+
+/** Indices d'une épreuve « Quatre regards » (feature 026). */
+export interface EtatIndicesAPI {
+  /** Cases déjà remplies par indice (à partir de 1) et la clé de réserve qui les remplit. */
+  lettres: { position: number, cle: number }[]
+  /** Clés des lettres intruses, retirées de la réserve. */
+  intrus: number[]
+  /** Coût cumulé, en pourcentage du score de l'épreuve. */
+  cout_pct: number
+  /** Faux en duel. */
+  disponibles: boolean
+  /** Prix de chaque indice, en pourcentage du score de l'épreuve. */
+  cout_lettre_pct: number
+  cout_intrus_pct: number
+  /** Renvoyé par l'achat : ce que l'épreuve rapporte encore. */
+  score_possible?: number
 }
 
 /**
@@ -60,6 +89,8 @@ export interface ReponseJoueur {
   paires?: number[]
   /** carte : code ISO2 du pays désigné, en minuscules. */
   pays?: string
+  /** mot : clés de la réserve, dans l'ordre des cases. */
+  lettres?: number[]
 }
 
 /** Une réponse est-elle juste, au vu de la solution ? Sert l'affichage du duel direct. */
@@ -70,6 +101,9 @@ export const reponseJuste = (solution: SolutionAPI, reponse: ReponseJoueur | nul
     case 'carte': return reponse.pays != null && reponse.pays === solution.bon_pays?.iso
     case 'ordre': return JSON.stringify(reponse.ordre ?? null) === JSON.stringify(solution.solution)
     case 'paires': return JSON.stringify(reponse.paires ?? null) === JSON.stringify(solution.solution)
+    // Approché : deux lettres identiques échangées sont jugées justes par le
+    // serveur, mais pas ici. Sert seulement l'affichage du duel direct.
+    case 'mot': return JSON.stringify(reponse.lettres ?? null) === JSON.stringify(solution.solution)
   }
 }
 
@@ -89,6 +123,10 @@ export interface SolutionAPI {
   valeurs: Record<string, string> | null
   /** carte : le bon pays. */
   bon_pays: PaysCorrectionAPI | null
+  /** mot : le mot attendu, sa langue et sa traduction (feature 026). */
+  mot?: string
+  mot_langue?: string
+  mot_traduction?: string
 }
 
 export type IssueReponse = 'bonne' | 'mauvaise' | 'sans_reponse' | 'injouable'
@@ -109,6 +147,8 @@ export interface CorrectionAPI extends SolutionAPI {
   credit_media?: string
   /** Page d'origine du média, pour l'attribution. */
   source_media?: string
+  /** mot : le crédit de chacune des quatre photos. */
+  credits_photos?: { credit: string, source: string | null }[]
 }
 
 export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape'
@@ -385,6 +425,14 @@ export const useJeu = () => {
     return appelAuth<CorrectionAPI>(`/parties/${id}/repondre`, { method: 'POST', body: { rang, ...corps } })
   }
 
+  /**
+   * POST /api/jeu/parties/{id}/indices (feature 026) : achète « lettre » ou
+   * « intrus » pour l'épreuve affichée. Le coût se retire du score de
+   * l'épreuve, jamais des points d'engagement.
+   */
+  const acheterIndice = (id: string, rang: number, nature: 'lettre' | 'intrus') =>
+    appelAuth<EtatIndicesAPI>(`/parties/${id}/indices`, { method: 'POST', body: { rang, nature } })
+
   /** POST /api/jeu/parties/{id}/injouable : le média ne se charge pas. */
   const declarerInjouable = (id: string, rang: number) =>
     appelAuth<CorrectionAPI>(`/parties/${id}/injouable`, { method: 'POST', body: { rang } })
@@ -442,6 +490,7 @@ export const useJeu = () => {
     obtenirPartie,
     suivante,
     repondre,
+    acheterIndice,
     declarerInjouable,
   }
 }

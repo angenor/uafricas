@@ -252,6 +252,7 @@
 \ir schemas/48_jeu_ligues_amis_notifications.sql
 \ir schemas/49_afripulse_credits_photos.sql
 \ir schemas/50_jeu_tour_decors.sql
+\ir schemas/51_jeu_quatre_regards.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

@@ -819,6 +819,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/parties/{id}/suivante", web::post().to(jeu::partie_suivante))
                     .route("/parties/{id}/repondre", web::post().to(jeu::partie_repondre))
                     .route("/parties/{id}/injouable", web::post().to(jeu::partie_injouable))
+                    .route("/parties/{id}/indices", web::post().to(jeu::partie_indice))
                     .route("/epreuves/{id}/signaler", web::post().to(jeu::signaler_epreuve))
                     // `/defis/courants` AVANT `/defis/{id}/…`.
                     .route("/defis/courants", web::get().to(jeu_defi::defis_courants))

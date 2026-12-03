@@ -45,6 +45,14 @@
             <p v-if="correction.bon_pays && correction.issue !== 'bonne'" class="text-[15px]/[1.5] text-af-encre">
               Le pays attendu : <strong>{{ correction.bon_pays.nom }}</strong>
             </p>
+            <!-- Quatre regards (feature 026) : le mot, et sa traduction s'il
+                 vient d'une langue africaine. -->
+            <p v-if="correction.mot" class="text-[15px]/[1.5] text-af-encre">
+              <span class="font-af-titre text-[18px]">{{ correction.mot }}</span>
+              <template v-if="correction.mot_langue">
+                — en {{ correction.mot_langue }}, « {{ correction.mot_traduction }} »
+              </template>
+            </p>
             <p v-if="correction.explication" class="text-[15px]/[1.55] text-af-corps">
               {{ correction.explication }}
             </p>
@@ -63,6 +71,19 @@
                 rel="noopener noreferrer"
                 class="underline underline-offset-2 hover:text-af-chocolat"
               >source</a>
+            </template>
+          </p>
+          <p v-if="correction.credits_photos?.length" class="text-[12px]/[1.4] text-af-atone">
+            Photos :
+            <template v-for="(c, i) in correction.credits_photos" :key="i">
+              <span>{{ i + 1 }}. {{ c.credit }}</span>
+              <template v-if="c.source">
+                (<a
+                  :href="c.source"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline underline-offset-2 hover:text-af-chocolat"
+                >source</a>)</template><template v-if="i < correction.credits_photos.length - 1"> · </template>
             </template>
           </p>
 
