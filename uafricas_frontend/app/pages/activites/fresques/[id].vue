@@ -5,15 +5,15 @@
  * la silhouette. L'image entière se charge une fois ; ensuite, seules les
  * poses nouvelles sont relues toutes les 3 secondes.
  */
-import type { FresqueCompleteAPI } from '~/composables/useEvenements'
-import { PALETTE_FRESQUE, messageErreurEvenement } from '~/composables/useEvenements'
+import type { FresqueCompleteAPI } from '~/composables/useJeuEvenements'
+import { PALETTE_FRESQUE, messageErreurEvenement } from '~/composables/useJeuEvenements'
 import { formatChrono, useHorlogeServeur } from '~/composables/useDirect'
 
 definePageMeta({ layout: false })
 
 const route = useRoute()
 const userStore = useUserStore()
-const { obtenirFresque, rattraperFresque, poser } = useEvenements()
+const { obtenirFresque, rattraperFresque, poser } = useJeuEvenements()
 const { recaler, restant } = useHorlogeServeur(500)
 
 const id = route.params.id as string

@@ -7,7 +7,7 @@
  * L'image vient de la route publique (`GET /api/jeu/fresques/{id}`) : une
  * lettre par case, `0`–`f` index de `PALETTE_FRESQUE`, `.` vide.
  */
-import { PALETTE_FRESQUE } from '~/composables/useEvenements'
+import { PALETTE_FRESQUE } from '~/composables/useJeuEvenements'
 import { messageErreurDirect } from '~/composables/useAdminDirect'
 import {
   LIBELLES_PHASE_FRESQUE,

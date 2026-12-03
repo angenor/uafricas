@@ -4,8 +4,8 @@
  * ce pays rapporte un score multiplié. La page propose de jouer sur le pays
  * dans chaque module qui a assez d'épreuves, et montre le concours éclair.
  */
-import type { JourneeDetailAPI } from '~/composables/useEvenements'
-import { dateJournee, messageErreurEvenement } from '~/composables/useEvenements'
+import type { JourneeDetailAPI } from '~/composables/useJeuEvenements'
+import { dateJournee, messageErreurEvenement } from '~/composables/useJeuEvenements'
 import { drapeau } from '~/composables/useDirect'
 import { messageErreurJeu } from '~/composables/useJeu'
 
@@ -13,7 +13,7 @@ definePageMeta({ layout: false })
 
 const route = useRoute()
 const userStore = useUserStore()
-const { obtenirJournee } = useEvenements()
+const { obtenirJournee } = useJeuEvenements()
 const { creerPartie } = useJeu()
 const { redirigerVersConnexion } = useAuth()
 

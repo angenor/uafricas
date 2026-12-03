@@ -25,8 +25,8 @@
 </template>
 
 <script setup lang="ts">
-import type { FresqueAPI, PhaseFresque } from '~/composables/useEvenements'
-import { PALETTE_FRESQUE } from '~/composables/useEvenements'
+import type { FresqueAPI, PhaseFresque } from '~/composables/useJeuEvenements'
+import { PALETTE_FRESQUE } from '~/composables/useJeuEvenements'
 
 defineProps<{ carte: { id: string, fresque: FresqueAPI, phase: PhaseFresque, fin_at: string, participants: number } }>()
 
