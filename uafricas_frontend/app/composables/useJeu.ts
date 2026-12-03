@@ -132,6 +132,8 @@ export interface PartieAPI {
   pose?: BilanPoseAPI
   /** Étape du Tour d'Afrique terminée (feature 020). */
   etape?: BilanEtapeAPI
+  /** Pays d'une étape du Tour, dès la première épreuve (feature 020). */
+  pays_etape?: { iso: string, nom: string }
 }
 
 export interface RecordPoseAPI {

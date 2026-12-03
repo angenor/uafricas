@@ -309,6 +309,10 @@ pub struct PartieResponse {
     /// Bilan d'une étape du Tour d'Afrique terminée (feature 020).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub etape: Option<crate::models::jeu_tour::BilanEtape>,
+    /// Pays d'une étape du Tour, dès la première épreuve : l'en-tête de la
+    /// partie le nomme sans attendre le bilan (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_etape: Option<PaysEtape>,
 }
 
 /// Réponse de `POST /parties/{id}/suivante`.
@@ -780,4 +784,11 @@ pub struct RepondreDirectRequest {
     pub rang: i16,
     #[serde(flatten)]
     pub reponse: ReponseJoueur,
+}
+
+/// Pays d'une étape du Tour d'Afrique (feature 020).
+#[derive(Debug, Serialize)]
+pub struct PaysEtape {
+    pub iso: String,
+    pub nom: String,
 }

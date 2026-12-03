@@ -12,9 +12,16 @@ const props = withDefaults(defineProps<{
   /** Étoiles de l'étape ; omis pour une série « Pose le pays ». */
   etoiles?: number | null
   phrase?: string | null
+  /**
+   * La fin vient d'arriver sous les yeux du joueur : sons, score qui défile,
+   * étoiles une à une. Faux pour un bilan rouvert plus tard : tout s'affiche
+   * d'emblée, en silence.
+   */
+  celebrer?: boolean
 }>(), {
   etoiles: null,
   phrase: null,
+  celebrer: true,
 })
 
 const { jouer } = useSonsJeu()
@@ -22,9 +29,9 @@ const { jouer } = useSonsJeu()
 const affiche = ref(0)
 
 onMounted(() => {
-  jouer('fin')
+  if (props.celebrer) jouer('fin')
   const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduit || props.score <= 0) {
+  if (!props.celebrer || reduit || props.score <= 0) {
     affiche.value = props.score
     return
   }
@@ -46,7 +53,7 @@ onMounted(() => {
     <JeuLudiqueEtoiles
       v-if="props.etoiles != null"
       :etoiles="props.etoiles"
-      anime
+      :anime="props.celebrer"
       taille="grande"
       @allumee="jouer('etoile')"
     />

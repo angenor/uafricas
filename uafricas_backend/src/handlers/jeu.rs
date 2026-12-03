@@ -125,6 +125,7 @@ pub(crate) fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieRe
         rang_saison: None,
         pose: None,
         etape: None,
+        pays_etape: None,
     }
 }
 
@@ -266,6 +267,19 @@ pub async fn obtenir_partie(
     tx.commit().await?;
 
     let mut reponse = reponse_partie(&partie, &regles);
+
+    // Étape du Tour (feature 020) : le pays, pour l'en-tête pendant la partie.
+    if partie.cadre == "etape" {
+        if let Some(pays_id) = partie.pays_id {
+            reponse.pays_etape = sqlx::query_as::<_, (String, String)>(
+                "SELECT LOWER(code_iso2), nom FROM shared.pays WHERE id = $1 AND code_iso2 IS NOT NULL",
+            )
+            .bind(pays_id)
+            .fetch_optional(pool.get_ref())
+            .await?
+            .map(|(iso, nom)| crate::models::jeu::PaysEtape { iso, nom });
+        }
+    }
 
     if partie.etat != "en_cours" {
         reponse.reponses = Some(

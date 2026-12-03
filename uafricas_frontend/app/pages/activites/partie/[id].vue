@@ -45,6 +45,12 @@ const erreur = ref('')
 const repriseSignalee = ref(false)
 
 const termine = computed(() => partie.value != null && partie.value.etat !== 'en_cours')
+/**
+ * La partie était déjà finie à l'ouverture de la page (bilan rouvert depuis
+ * l'historique, rechargement) : l'écran de fin s'affiche sans rejouer ses sons
+ * ni ses animations.
+ */
+const dejaTermineeAuChargement = ref(false)
 
 // ── Habillage d'une étape du Tour d'Afrique (feature 020, US3) ─────────────
 // Le griot et les sons n'accompagnent QUE le cadre `etape` : le déroulé des
@@ -195,6 +201,7 @@ const initialiser = async () => {
   reinitialiserGriot()
   try {
     partie.value = await obtenirPartie(id.value)
+    dejaTermineeAuChargement.value = partie.value != null && partie.value.etat !== 'en_cours'
     // Une série « Pose le pays » a sa propre page.
     if (partie.value?.cadre === 'pose') {
       await navigateTo('/activites/pose-le-pays', { replace: true })
@@ -254,6 +261,7 @@ watch(id, initialiser)
         <JeuBilanPartie
           v-if="partie && termine"
           :partie="partie"
+          :celebrer="!dejaTermineeAuChargement"
           @rejouer="rejouer"
           @rejouer-etape="rejouerEtape"
         />
@@ -265,7 +273,7 @@ watch(id, initialiser)
             </p>
             <div v-if="estEtape" class="flex items-center gap-2">
               <AfricansEtiquette ton="vert">
-                Étape{{ partie?.etape?.nom ? ` : ${partie.etape.nom}` : '' }}
+                Étape{{ partie?.pays_etape?.nom ? ` : ${partie.pays_etape.nom}` : '' }}
               </AfricansEtiquette>
               <button
                 type="button"

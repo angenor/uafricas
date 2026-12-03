@@ -6,6 +6,7 @@
     :score="partie.score_gagne"
     :etoiles="partie.etape.etoiles"
     :phrase="phraseEtape"
+    :celebrer="celebrer"
   >
     <p class="text-[14px]/[1.5] text-af-corps">
       {{ partie.bonnes }} bonne{{ partie.bonnes > 1 ? 's' : '' }} réponse{{ partie.bonnes > 1 ? 's' : '' }} sur {{ partie.nombre_epreuves }}.
@@ -143,7 +144,11 @@
 import type { IssueReponse, PartieAPI } from '~/composables/useJeu'
 import { NOMS_PAYS_FR } from '~/utils/carteAfrique'
 
-const props = defineProps<{ partie: PartieAPI }>()
+const props = withDefaults(defineProps<{
+  partie: PartieAPI
+  /** La partie vient de se terminer ici : l'écran de fin d'étape célèbre (sons, animations). */
+  celebrer?: boolean
+}>(), { celebrer: true })
 defineEmits<{ rejouer: [], rejouerEtape: [] }>()
 
 // `NOMS_PAYS_FR` est écrit sans accents (clés de recherche) : le nom affiché
