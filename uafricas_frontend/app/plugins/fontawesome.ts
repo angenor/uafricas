@@ -2,6 +2,7 @@ import { library, config } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faArrowRight,
+  faPassport,
   faArrowDown,
   faTv,
   faEnvelope,
@@ -325,6 +326,7 @@ library.add(
   faVolumeXmark,
   faCircleQuestion,
   faArrowRight,
+  faPassport,
   faArrowDown,
   faTv,
   faEnvelope,

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { TableauJoueurAPI } from '~/composables/useLigue'
 import type { CarteJeuAPI } from '~/composables/useJeuFil'
+import type { VisiteListeAPI } from '~/composables/useVisites'
 /**
  * Hub des activités ludiques (feature 013).
  *
@@ -22,15 +23,34 @@ const userStore = useUserStore()
 
 /** Mini-jeux de carte (feature 021), sous « Pose le pays » et le Tour. */
 const MINI_JEUX_CARTE = [
-  { vers: '/activites/pose-le-pays', icone: 'fa-solid fa-shapes', titre: 'Silhouette', texte: 'Reconnaissez un pays à sa seule forme (indice de « Pose le pays »).' },
-  { vers: '/activites/pays-mystere', icone: 'fa-solid fa-magnifying-glass-location', titre: 'Pays mystère', texte: 'Chaud ou froid ? Devinez le pays caché en six essais.' },
-  { vers: '/activites/puzzle', icone: 'fa-solid fa-puzzle-piece', titre: 'Puzzle de la carte', texte: 'Reconstituez la carte d\'une région, pièce par pièce.' },
+  { vers: '/activites/pose-le-pays', icone: 'fa-solid fa-shapes', titre: 'Silhouette', texte: 'Reconnaissez un pays à sa seule forme (indice de « Pose le pays »).', ton: 'vert' as const },
+  { vers: '/activites/pays-mystere', icone: 'fa-solid fa-magnifying-glass-location', titre: 'Pays mystère', texte: 'Chaud ou froid ? Devinez le pays caché en six essais.', ton: 'orange' as const },
+  { vers: '/activites/puzzle', icone: 'fa-solid fa-puzzle-piece', titre: 'Puzzle de la carte', texte: 'Reconstituez la carte d\'une région, pièce par pièce.', ton: 'encre' as const },
 ]
+/** Une couleur de médaille par module. */
+const TONS_MODULES: Record<string, 'chocolat' | 'vert' | 'orange' | 'encre'> = {
+  afrolang: 'vert',
+  codimoi: 'chocolat',
+  afripulse: 'orange',
+  factcheck: 'encre',
+}
+/** Une phrase par module de quiz, pour la tuile. */
+const DESCRIPTIONS_MODULES: Record<string, string> = {
+  afrolang: 'Les langues d\'Afrique : mots, salutations, écritures.',
+  codimoi: 'Proverbes et citations du continent.',
+  afripulse: 'Pays, capitales, sites, cultures et économies.',
+  factcheck: 'Vrai ou faux ? Démêlez les idées reçues sur l\'Afrique.',
+}
 const { monTableau } = useLigue()
 const { chargerCartes } = useJeuFil()
 const { chargerApercu: chargerApercuTour } = useTourAfrique()
 /** Compteurs du Tour d'Afrique (feature 020), pour l'aperçu de la tuile. */
 const compteursTour = ref<{ reussis: number, etoiles: number, total: number } | null>(null)
+
+// Visites guidées (feature 023) : un aperçu des trois premières.
+const { lister: listerVisites } = useVisites()
+const visitesApercu = ref<VisiteListeAPI[]>([])
+const nombreVisites = ref(0)
 /**
  * « En ce moment » (feature 017, US6) : les affrontements en cours, repris des
  * cartes du fil — une bataille, un match de tournoi, une joute au plus.
@@ -141,6 +161,10 @@ onMounted(async () => {
       .map(t => cartes.find(c => c.type === t))
       .filter((c): c is CarteJeuAPI => !!c)
   }).catch(() => { enCeMoment.value = [] })
+  listerVisites().then((l) => {
+    visitesApercu.value = l?.visites.slice(0, 3) ?? []
+    nombreVisites.value = l?.visites.length ?? 0
+  }).catch(() => { visitesApercu.value = [] })
   chargerDefis()
   chargerApercu()
   chargerDuels()
@@ -159,10 +183,10 @@ onMounted(async () => {
 <template>
   <NuxtLayout name="africans">
     <template #bandeau>
-      <AfricansBandeauModule
-        titre="Activités"
-        sous-titre="Jouez, apprenez, faites gagner votre pays"
-        aide="C'est quoi les Activités ?"
+      <JeuBanniereActivites
+        :tableau="tableauJoueur"
+        :serie-defis="defis?.serie_jours"
+        :tour="compteursTour"
         @aide="decouverte = true"
       />
     </template>
@@ -171,7 +195,8 @@ onMounted(async () => {
       <AfricansFilAriane :segments="[{ libelle: 'Activités' }]" />
     </template>
 
-    <!-- Rail (feature 017, US6) : ma ligue, ma série, le griot, les concours -->
+    <!-- Rail : ce qui fait revenir (ligue, série, classement), puis la vie de
+         la communauté (griot de la semaine, concours). -->
     <template #rail>
       <template v-if="tableauJoueur">
         <JeuLigueResume :tableau="tableauJoueur" />
@@ -184,6 +209,35 @@ onMounted(async () => {
         </p>
         <AfricansBouton variante="secondaire" @click="redirigerVersConnexion">Se connecter</AfricansBouton>
       </section>
+
+      <!-- Championship : le podium et ma place, le classement complet à part. -->
+      <section v-if="saisonCourante" class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+        <h2 class="flex items-center justify-between gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <span class="flex items-center gap-2">
+            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-chocolat" />
+            Championship
+          </span>
+          <NuxtLink to="/activites/championship" class="text-[12px] font-semibold text-af-chocolat hover:underline">Classement</NuxtLink>
+        </h2>
+        <p class="-mt-2 text-[12px] text-af-atone">{{ saisonCourante.nom }}</p>
+        <ol v-if="apercu?.elements.length" class="flex flex-col gap-1.5" role="list">
+          <li
+            v-for="l in apercu.elements.slice(0, 3)"
+            :key="l.utilisateur_id"
+            class="flex items-center gap-2.5 text-[13px]"
+            :class="l.utilisateur_id === userStore.user?.id ? 'font-bold text-af-chocolat' : 'text-af-encre'"
+          >
+            <span class="w-4 text-right font-bold tabular-nums text-af-atone">{{ l.rang }}</span>
+            <span class="min-w-0 flex-1 truncate">{{ l.prenom }} {{ l.nom }}</span>
+            <span class="tabular-nums">{{ l.score }}</span>
+          </li>
+        </ol>
+        <p v-else class="text-[13px] text-af-corps">Personne n'a encore de score cette saison. Soyez le premier.</p>
+        <p v-if="apercu?.moi && !apercu.elements.slice(0, 3).some(l => l.utilisateur_id === userStore.user?.id)" class="border-t border-af-bordure pt-2 text-[13px] text-af-corps">
+          Vous êtes <strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>e</sup></strong> avec {{ apercu.moi.score }}.
+        </p>
+      </section>
+
       <section v-if="tableauJoueur?.griot" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
         <h2 class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-feather" class="text-af-chocolat" />
@@ -201,220 +255,166 @@ onMounted(async () => {
       </section>
     </template>
 
-    <div class="flex flex-col gap-8">
-      <!-- En ce moment : les affrontements en cours (feature 017, US6) -->
-      <section v-if="enCeMoment.length" class="flex flex-col gap-4">
-        <h2 class="flex items-center gap-2 text-[20px]/[1.4] font-bold text-af-encre">
-          <span class="size-2.5 animate-pulse rounded-full bg-af-live" aria-hidden="true" />
-          En ce moment
-        </h2>
-        <div class="grid gap-4 xl:grid-cols-2">
-          <template v-for="carte in enCeMoment" :key="carte.id">
-            <JeuFilCarteJourneeFil v-if="carte.type === 'journee_pays'" :carte="carte" />
-            <JeuFilCarteFresqueFil v-else-if="carte.type === 'fresque'" :carte="carte" />
-            <JeuFilCarteDirectFil v-else-if="carte.type === 'direct'" :carte="carte" />
-            <JeuFilCarteGrandQuizFil v-else-if="carte.type === 'grand_quiz'" :carte="carte" />
-            <JeuFilCarteMatchTournoiFil v-else-if="carte.type === 'match_tournoi'" :carte="carte" />
-            <JeuFilCarteBatailleFil v-else-if="carte.type === 'bataille'" :carte="carte" />
-            <JeuFilCarteJouteFil v-else-if="carte.type === 'joute'" :carte="carte" />
-          </template>
-        </div>
-      </section>
-
-      <!-- Jeux de carte (feature 020) : Pose le pays et le Tour d'Afrique -->
-      <section class="flex flex-col gap-4">
-        <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Jeux de carte</h2>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <NuxtLink
-            to="/activites/pose-le-pays"
-            class="group flex items-start gap-4 rounded-[14px] border-2 border-af-chocolat/30 bg-gradient-to-br from-af-chocolat/10 to-af-surface p-5 transition hover:border-af-chocolat"
-          >
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat text-[20px] text-white motion-safe:transition motion-safe:group-hover:scale-110">
-              <font-awesome-icon icon="fa-solid fa-location-dot" />
-            </span>
-            <span>
-              <span class="block text-[18px]/[1.3] font-bold text-af-encre">Pose le pays</span>
-              <span class="mt-1 block text-[14px]/[1.5] text-af-corps">Situez les pays d'Afrique sur la carte, par leur nom, leur capitale ou leur drapeau.</span>
-            </span>
-          </NuxtLink>
-          <NuxtLink
-            to="/activites/tour-afrique"
-            class="group flex items-start gap-4 rounded-[14px] border-2 border-af-vert/30 bg-gradient-to-br from-af-vert/10 to-af-surface p-5 transition hover:border-af-vert"
-          >
-            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-vert text-[20px] text-white motion-safe:transition motion-safe:group-hover:scale-110">
-              <font-awesome-icon icon="fa-solid fa-route" />
-            </span>
-            <span>
-              <span class="block text-[18px]/[1.3] font-bold text-af-encre">Le Tour d'Afrique</span>
-              <span class="mt-1 block text-[14px]/[1.5] text-af-corps">Traversez le continent pays par pays, gagnez vos étoiles.</span>
-              <span v-if="compteursTour" class="mt-2 flex flex-wrap items-center gap-x-3 text-[13px]/[1.4] font-semibold text-af-vert">
-                <span>{{ compteursTour.reussis }} pays visité{{ compteursTour.reussis > 1 ? 's' : '' }} sur {{ compteursTour.total || 55 }}</span>
-                <span class="inline-flex items-center gap-1">
-                  <font-awesome-icon icon="fa-solid fa-star" class="text-amber-400" />
-                  {{ compteursTour.etoiles }} étoile{{ compteursTour.etoiles > 1 ? 's' : '' }}
-                </span>
-              </span>
-            </span>
-          </NuxtLink>
-        </div>
-        <!-- Mini-jeux de carte (feature 021) -->
-        <div class="grid gap-3 sm:grid-cols-3">
-          <NuxtLink
-            v-for="jeu in MINI_JEUX_CARTE"
-            :key="jeu.vers"
-            :to="jeu.vers"
-            class="group flex items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4 transition hover:border-af-chocolat"
-          >
-            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat motion-safe:transition motion-safe:group-hover:scale-110">
-              <font-awesome-icon :icon="jeu.icone" />
-            </span>
-            <span>
-              <span class="block text-[16px]/[1.3] font-bold text-af-encre">{{ jeu.titre }}</span>
-              <span class="mt-0.5 block text-[13px]/[1.45] text-af-corps">{{ jeu.texte }}</span>
-            </span>
-          </NuxtLink>
-        </div>
-      </section>
-
-      <!-- Batailles, joutes et duels -->
-      <section class="flex flex-col gap-4">
-        <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Batailles et joutes</h2>
-        <div class="grid gap-4 sm:grid-cols-2">
-          <NuxtLink to="/activites/batailles" class="flex items-start gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat">
-            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
-              <font-awesome-icon icon="fa-solid fa-fire" />
-            </span>
-            <span>
-              <span class="block text-[17px]/[1.4] font-bold text-af-encre">Qui l'emporte ?</span>
-              <span class="block text-[14px]/[1.5] text-af-corps">Deux photos, un vote : la gagnante reste et affronte la suivante.</span>
-            </span>
-          </NuxtLink>
-          <NuxtLink to="/activites/joutes" class="flex items-start gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat">
-            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-vert/10 text-af-vert">
-              <font-awesome-icon icon="fa-solid fa-feather" />
-            </span>
-            <span>
-              <span class="block text-[17px]/[1.4] font-bold text-af-encre">Bataille des alliances</span>
-              <span class="block text-[14px]/[1.5] text-af-corps">Joutes amicales entre peuples liés par une alliance à plaisanterie.</span>
-            </span>
-          </NuxtLink>
-        </div>
-      </section>
-
-      <!-- Défis : la même série pour tous, un jour ou une semaine -->
-      <section v-if="defis && (defis.jour || defis.semaine)">
-        <header class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Les défis</h2>
-          <p
-            v-if="defis.serie_jours > 0"
-            class="inline-flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat"
-          >
+    <div class="flex flex-col gap-10 pb-12">
+      <!-- 1. Aujourd'hui : ce qui se joue une fois par jour ou par semaine. -->
+      <section class="flex flex-col gap-4" aria-labelledby="titre-aujourdhui">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="titre-aujourdhui" class="text-[20px]/[1.3] font-bold text-af-encre">Aujourd'hui</h2>
+          <p v-if="defis && defis.serie_jours > 0" class="inline-flex items-center gap-2 text-[14px] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-fire" />
             {{ defis.serie_jours }} jour{{ defis.serie_jours > 1 ? 's' : '' }} de suite
           </p>
-        </header>
+        </div>
+        <p v-if="erreurDefi" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreurDefi }}</p>
+        <div class="grid gap-4 md:grid-cols-2">
+          <JeuCarteDefi v-if="defis?.jour" :defi="defis.jour" :maintenant="defis.maintenant" :occupe="defiEnLancement" @jouer="relever" />
+          <JeuCarteDefi v-if="defis?.semaine" :defi="defis.semaine" :maintenant="defis.maintenant" :occupe="defiEnLancement" @jouer="relever" />
+        </div>
+        <div class="flex flex-wrap items-center gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-4">
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-af-chocolat/10 text-[18px] text-af-chocolat" aria-hidden="true">
+            <font-awesome-icon icon="fa-solid fa-hand-fist" />
+          </span>
+          <div class="min-w-0 flex-1">
+            <h3 class="text-[16px]/[1.3] font-bold text-af-encre">Duels entre amis</h3>
+            <p class="text-[13.5px]/[1.45] text-af-corps">
+              <template v-if="duelsEnAttente && (duelsEnAttente.aRepondre + duelsEnAttente.aJouer) > 0">
+                <strong class="text-af-chocolat">
+                  {{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer }} duel{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 's' : '' }}
+                </strong>
+                vous attend{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 'ent' : '' }}.
+              </template>
+              <template v-else>La même série, chacun quand il veut : le meilleur l'emporte.</template>
+            </p>
+            <p v-if="messageDuel" class="mt-1 text-[13.5px]/[1.45] text-af-vert">{{ messageDuel }}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <AfricansBouton v-if="userStore.isAuthenticated" variante="secondaire" vers="/activites/duels">Mes duels</AfricansBouton>
+            <AfricansBouton icone="fa-solid fa-hand-fist" @click="defier">Défier un ami</AfricansBouton>
+          </div>
+        </div>
+      </section>
 
-        <p v-if="erreurDefi" class="mt-3 text-[14px]/[1.4] text-af-live" role="alert">{{ erreurDefi }}</p>
+      <!-- 2. En ce moment : une rangée de cartes de MÊME forme, bornée à la
+           colonne ; elle défile quand elles ne tiennent pas toutes. -->
+      <section v-if="enCeMoment.length" class="flex flex-col gap-4" aria-labelledby="titre-en-ce-moment">
+        <h2 id="titre-en-ce-moment" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
+          <span class="size-2.5 animate-pulse rounded-full bg-af-live" aria-hidden="true" />
+          En ce moment
+          <span class="text-[14px] font-normal text-af-atone">· {{ enCeMoment.length }}</span>
+        </h2>
+        <ul class="-mx-1 grid snap-x snap-mandatory auto-cols-[minmax(240px,1fr)] grid-flow-col gap-4 overflow-x-auto px-1 pt-1 pb-3" role="list">
+          <li v-for="carte in enCeMoment" :key="carte.id" class="snap-start">
+            <JeuCarteEnCeMoment :carte="carte" />
+          </li>
+        </ul>
+      </section>
 
-        <div class="mt-5 grid gap-4 sm:grid-cols-2">
-          <JeuCarteDefi
-            v-if="defis.jour"
-            :defi="defis.jour"
-            :maintenant="defis.maintenant"
-            :occupe="defiEnLancement"
-            @jouer="relever"
+      <!-- 3. Les jeux, par famille, tous sur la même tuile, deux par ligne :
+           la colonne centrale (entre navigation et rail) ne loge pas plus. -->
+      <section class="flex flex-col gap-4" aria-labelledby="titre-explorer">
+        <div>
+          <h2 id="titre-explorer" class="text-[20px]/[1.3] font-bold text-af-encre">Explorer l'Afrique</h2>
+          <p class="text-[14px]/[1.5] text-af-atone">De site en site, de pays en pays, la carte comme terrain de jeu.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <JeuTuileActivite
+            vers="/activites/visites"
+            icone="fa-solid fa-compass"
+            titre="Visites guidées"
+            texte="Le griot vous fait visiter un site, arrêt par arrêt : retrouvez les détails, répondez à ses questions."
+            :meta="nombreVisites > 0 ? `${nombreVisites} visite${nombreVisites > 1 ? 's' : ''} · en 360° ou en photo` : 'En 360° ou en photo'"
+            :image="visitesApercu[0] ? urlMedia(visitesApercu[0].vignette_url) : null"
+            badge="Nouveau"
+            forme="affiche"
+            cta="Visiter"
+            vedette
           />
-          <JeuCarteDefi
-            v-if="defis.semaine"
-            :defi="defis.semaine"
-            :maintenant="defis.maintenant"
-            :occupe="defiEnLancement"
-            @jouer="relever"
+          <JeuTuileActivite
+            vers="/activites/tour-afrique"
+            icone="fa-solid fa-route"
+            titre="Le Tour d'Afrique"
+            texte="Traversez le continent pays par pays, gagnez vos étoiles."
+            image="/medias-jeu/sites/mg-allee-baobabs.jpg"
+            forme="affiche"
+            :progression="compteursTour ? compteursTour.reussis / (compteursTour.total || 55) : null"
+            :cta="compteursTour?.reussis ? 'Continuer' : 'Partir'"
+          >
+            <template v-if="compteursTour" #meta>
+              {{ compteursTour.reussis }} pays sur {{ compteursTour.total || 55 }} ·
+              <font-awesome-icon icon="fa-solid fa-star" class="text-amber-400" /> {{ compteursTour.etoiles }}
+            </template>
+          </JeuTuileActivite>
+          <JeuTuileActivite
+            vers="/activites/pose-le-pays"
+            icone="fa-solid fa-location-dot"
+            titre="Pose le pays"
+            texte="Situez les pays par leur nom, leur capitale, leur drapeau ou leur silhouette."
+            ton="vert"
+          />
+          <JeuTuileActivite
+            v-for="jeu in MINI_JEUX_CARTE.filter(j => j.titre !== 'Silhouette')"
+            :key="jeu.vers"
+            :vers="jeu.vers"
+            :icone="jeu.icone"
+            :titre="jeu.titre"
+            :texte="jeu.texte"
+            :ton="jeu.ton"
           />
         </div>
       </section>
 
-      <!-- Duels entre amis -->
-      <section class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
-          <font-awesome-icon icon="fa-solid fa-hand-fist" />
-        </span>
-        <div class="min-w-0 flex-1">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Duels entre amis</h2>
-          <p class="text-[14px]/[1.5] text-af-corps">
-            <template v-if="duelsEnAttente && (duelsEnAttente.aRepondre + duelsEnAttente.aJouer) > 0">
-              <strong class="text-af-chocolat">
-                {{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer }} duel{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 's' : '' }}
-              </strong>
-              vous attend{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 'ent' : '' }}.
-            </template>
-            <template v-else>La même série, chacun quand il veut : le meilleur l'emporte.</template>
-          </p>
-          <p v-if="messageDuel" class="mt-1 text-[14px]/[1.5] text-af-vert">{{ messageDuel }}</p>
+      <section class="flex flex-col gap-4" aria-labelledby="titre-quiz">
+        <div>
+          <h2 id="titre-quiz" class="text-[20px]/[1.3] font-bold text-af-encre">Quiz par thème</h2>
+          <p class="text-[14px]/[1.5] text-af-atone">Dix épreuves en temps limité : chaque bonne réponse rapporte du score de jeu.</p>
         </div>
-        <AfricansBouton v-if="userStore.isAuthenticated" variante="secondaire" vers="/activites/duels">Mes duels</AfricansBouton>
-        <AfricansBouton icone="fa-solid fa-hand-fist" @click="defier">Défier un ami</AfricansBouton>
-      </section>
-
-      <!-- Championship : aperçu de la saison en cours -->
-      <section v-if="saisonCourante">
-        <header class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">
-            Championship <span class="font-normal text-af-atone">· {{ saisonCourante.nom }}</span>
-          </h2>
-          <NuxtLink
-            to="/activites/championship"
-            class="text-[14px]/[1.4] font-bold text-af-chocolat underline-offset-2 hover:underline"
-          >
-            Tout le classement
-          </NuxtLink>
-        </header>
-        <div class="mt-5 rounded-[10px] border border-af-bordure bg-af-surface">
-          <JeuTableauClassement :lignes="apercu?.elements ?? []" :moi-id="userStore.user?.id ?? null">
-            <template #vide>
-              Personne n'a encore de score cette saison. Soyez le premier.
-            </template>
-          </JeuTableauClassement>
-          <p
-            v-if="apercu?.moi && !apercu.elements.some(l => l.utilisateur_id === userStore.user?.id)"
-            class="border-t border-af-bordure px-5 py-3 text-[14px]/[1.5] text-af-corps"
-          >
-            Vous êtes <strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>e</sup></strong>
-            avec {{ apercu.moi.score }} de score.
-          </p>
+        <div v-if="chargement" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div v-for="n in 4" :key="n" class="h-56 animate-pulse rounded-[14px] bg-af-bordure" />
         </div>
-      </section>
-
-      <section>
-        <header>
-          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Choisissez un module</h2>
-          <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-            Une partie, c'est une série d'épreuves en temps limité. Chaque bonne réponse rapporte du
-            score de jeu.
-          </p>
-        </header>
-
-        <div v-if="chargement" class="mt-5 grid gap-4 sm:grid-cols-2">
-          <div v-for="n in 4" :key="n" class="h-[90px] animate-pulse rounded-[10px] bg-af-bordure" />
-        </div>
-
         <p
           v-else-if="erreur"
-          class="mt-5 flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
           {{ erreur }}
         </p>
-
-        <p
-          v-else-if="modules.length === 0"
-          class="mt-5 rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps"
-        >
+        <p v-else-if="modules.length === 0" class="rounded-[14px] border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps">
           Les activités ouvrent bientôt.
         </p>
+        <div v-else class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <JeuTuileActivite
+            v-for="m in modules"
+            :key="m.code"
+            :vers="m.disponible ? `/activites/${m.code}` : m.route"
+            :icone="`fa-solid fa-${m.icone || 'gamepad'}`"
+            :titre="m.libelle"
+            :texte="DESCRIPTIONS_MODULES[m.code] ?? 'Une série d\'épreuves sur ce thème.'"
+            :meta="m.disponible ? `${m.epreuves_jouables} épreuve${m.epreuves_jouables > 1 ? 's' : ''}` : 'En préparation : contribuez pour l\'ouvrir'"
+            :attenue="!m.disponible"
+            forme="medaille"
+            :ton="m.disponible ? TONS_MODULES[m.code] ?? 'chocolat' : 'atone'"
+          />
+        </div>
+      </section>
 
-        <div v-else class="mt-5 grid gap-4 sm:grid-cols-2">
-          <JeuCarteModule v-for="module in modules" :key="module.code" :module="module" />
+      <section class="flex flex-col gap-4" aria-labelledby="titre-affronter">
+        <div>
+          <h2 id="titre-affronter" class="text-[20px]/[1.3] font-bold text-af-encre">Affronter les autres</h2>
+          <p class="text-[14px]/[1.5] text-af-atone">Votes, joutes et concours de la communauté.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <JeuTuileActivite vers="/activites/batailles" icone="fa-solid fa-fire" titre="Qui l'emporte ?" texte="Deux photos, un vote : la gagnante reste et affronte la suivante." cta="Voter" ton="orange" />
+          <JeuTuileActivite vers="/activites/joutes" icone="fa-solid fa-feather" titre="Bataille des alliances" texte="Joutes amicales entre peuples liés par une alliance à plaisanterie." cta="Répliquer" ton="vert" />
+          <JeuTuileActivite vers="/activites/concours" icone="fa-solid fa-camera" titre="Concours" texte="Déposez une photo ou une vidéo, votez à l'aveugle, montez sur le podium." cta="Participer" />
+          <JeuTuileActivite
+            vers="/activites/championship"
+            icone="fa-solid fa-trophy"
+            titre="Championship"
+            texte="Chaque bonne réponse fait monter votre pays au classement de la saison."
+            :meta="saisonCourante ? saisonCourante.nom : undefined"
+            cta="Classement"
+            ton="encre"
+          />
         </div>
       </section>
     </div>

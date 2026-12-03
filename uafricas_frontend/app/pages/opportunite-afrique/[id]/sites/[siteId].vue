@@ -45,6 +45,20 @@
          et navigation ne disputent plus leur largeur au texte. -->
     <template #rail>
       <template v-if="site">
+        <!-- Visite guidée du site (feature 023, FR-023) -->
+        <NuxtLink
+          v-if="slugVisite"
+          :to="`/activites/visites/${slugVisite}`"
+          class="group flex items-center gap-4 rounded-[10px] border-2 border-af-chocolat/30 bg-gradient-to-br from-af-chocolat/10 to-af-surface p-5 transition hover:border-af-chocolat"
+        >
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat text-[20px] text-white motion-safe:transition motion-safe:group-hover:scale-110">
+            <font-awesome-icon icon="fa-solid fa-compass" />
+          </span>
+          <span>
+            <span class="block text-[16px]/[1.3] font-bold text-af-encre">Visiter ce site avec le griot</span>
+            <span class="mt-0.5 block text-[13px]/[1.45] text-af-corps">Visite guidée arrêt par arrêt, dans Activités.</span>
+          </span>
+        </NuxtLink>
         <!-- Informations pratiques -->
         <section
           v-if="localisation || site.gestionnaire || aGps || site.site_web_url"
@@ -332,6 +346,13 @@ const aGps = computed(() => site.value?.latitude !== null && site.value?.longitu
 const localisation = computed(() =>
   site.value ? [site.value.ville, site.value.village].filter(Boolean).join(', ') || null : null,
 )
+
+// Visite guidée rattachée au site, s'il y en a une publiée (feature 023).
+const { visiteDuSite } = useVisites()
+const slugVisite = ref<string | null>(null)
+onMounted(() => {
+  visiteDuSite(siteId).then((s) => { slugVisite.value = s ?? null }).catch(() => { slugVisite.value = null })
+})
 
 const onCle = (e: KeyboardEvent) => {
   if (e.key === 'ArrowRight') naviguer(1)

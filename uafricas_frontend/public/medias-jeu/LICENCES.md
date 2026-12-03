@@ -186,3 +186,18 @@ Tous les fichiers de ce dossier proviennent de **Wikimedia Commons** ou de **Fre
 | `panoramas/za-cape-point-phare.jpg` | Discott | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [page](https://commons.wikimedia.org/wiki/File:Wikimania_2018_scouting_trip,_Cape_Point_lighthouse-_360_degrees.jpg) |
 | `panoramas/za-manchots-simons-town.jpg` | Discott | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [page](https://commons.wikimedia.org/wiki/File:African_penguin_colony,_Simons_Town,_360_degrees.jpg) |
 | `panoramas/za-montagne-de-la-table.jpg` | Greg Zaal (Panorama) Rico Cilliers (Backplates) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [page](https://commons.wikimedia.org/wiki/File:Table_mountain_1_%E2%80%93_Panorama_(Greg_Zaal_and_Rico_Cilliers_via_Poly_Haven).jpg) |
+
+## Visites guidées
+
+| Fichier | Auteur | Licence | Source |
+|---|---|---|---|
+| `visites/et-lalibela-medhane-alem.jpg` | Sailko | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [page](https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno_04,0.jpg) |
+| `visites/et-lalibela-tranchee-gabriel-rufael.jpg` | Chuck Moravec | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [page](https://commons.wikimedia.org/wiki/File:Lalibela_Bet_Gabriel-Rufael_1_(28502451205).jpg) |
+| `visites/zw-grand-zimbabwe-tour-conique.jpg` | Andrew Moore from Johannesburg, South Africa | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [page](https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg) |
+| `visites/zw-grand-zimbabwe-complexe-colline.jpg` | Andrew Moore | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [page](https://commons.wikimedia.org/wiki/File:The_Great_Zimbabwe_Hill_Complex.jpg) |
+| `visites/ml-djenne-marche-mosquee.jpg` | qiv | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [page](https://commons.wikimedia.org/wiki/File:Moschee_von_Djenn%C3%A9.jpg) |
+| `visites/ml-djenne-tour-toron.jpg` | Angeline A. van Achterberg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [page](https://commons.wikimedia.org/wiki/File:ASC_Leiden_-_van_Achterberg_Collection_-_05_-_92_-_Une_tour_dans_le_mur_ext%C3%A9rieur_de_la_Grande_Mosqu%C3%A9e_-_Djenn%C3%A9,_Mali_-_Novembre-d%C3%A9cembre_1993.jpg) |
+| `visites/ml-tombouctou-sankore.jpg` | Ousmane Garba Kounta | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [page](https://commons.wikimedia.org/wiki/File:La_Mosqu%C3%A9e_de_Sankor%C3%A9.jpg) |
+| `visites/ml-tombouctou-porte-cloutee.jpg` | Anne and David | Domaine public | [page](https://commons.wikimedia.org/wiki/File:Mali._Timbuktu.jpg) |
+| `visites/sn-goree-maison-des-esclaves.jpg` | Nina Volare | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [page](https://commons.wikimedia.org/wiki/File:La_Maison_des_Esclaves.jpg) |
+| `visites/sn-goree-ruelle.jpg` | Issiaga0 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [page](https://commons.wikimedia.org/wiki/File:Rues_de_Gor%C3%A9e_S%C3%A9n%C3%A9gal.jpg) |

@@ -99,6 +99,8 @@ Mettre à jour ce fichier lors de : ajout/suppression service Docker ou dépenda
 
 Les **épreuves à média libre** (119 : sites en photo, choix et carte, instruments, plats, tissus, langues et ambiances en son) viennent de `seeds/014_jeu_medias_libres.sql`, GÉNÉRÉ par `seeds/outils/generer_014_medias_libres.py` depuis `public/medias-jeu/catalogue.json`. Copier d'abord les fichiers avec `seeds/014_jeu_medias_libres.sh <conteneur du backend>` (ffmpeg : métadonnées retirées, sons en MP3, noms opaques sous `uploads/jeu/medias-libres/`), puis appliquer le SQL. Suppose la migration 46.
 
+Les **6 visites guidées de départ** (Lalibela, Grand Zimbabwe, Djenné, Tombouctou, Gorée, Le Cap : 18 arrêts, 52 points d'intérêt, 12 questions) viennent de `seeds/015_jeu_visites_depart.sql`, GÉNÉRÉ par `seeds/outils/generer_015_visites_depart.py` (points placés à l'œil, à modifier dans le générateur : un point déjà semé n'est pas mis à jour au rejeu). Copier d'abord les images avec `seeds/015_jeu_visites_depart.sh <conteneur du backend>` (vers `uploads/jeu/visites/`). Crée les sites manquants dans les fiches pays. Suppose la migration 47.
+
 La **télé** d'Africamood vient de `seeds/009_demo_medias.sql` (3 chaînes, 4 émissions, 13 épisodes, vraies URL YouTube) — seed manuel lui aussi, à appliquer explicitement.
 
 Application : `docker exec -i uafricas_postgres psql -U uafricas -d africans_db < <fichier>`
