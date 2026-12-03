@@ -148,6 +148,8 @@ const sidebarSections: SidebarSection[] = [
       { label: 'Journées d\'un pays', faIcon: 'calendar-day', route: '/admin/activites/journees' },
       { label: 'Fresques d\'Afrique', faIcon: 'palette', route: '/admin/activites/fresques' },
       { label: 'Couverture du Tour', faIcon: 'earth-africa', route: '/admin/activites/couverture-tour' },
+      { label: 'Contes du terroir', faIcon: 'book-open', route: '/admin/activites/contes' },
+      { label: 'Relecture des contes', faIcon: 'feather', route: '/admin/activites/contes/relecture' },
       { label: 'Participations', faIcon: 'image', route: '/admin/activites/participations' },
       { label: 'Défis', faIcon: 'calendar-days', route: '/admin/activites/defis' },
       { label: 'Saisons', faIcon: 'trophy', route: '/admin/activites/saisons' },

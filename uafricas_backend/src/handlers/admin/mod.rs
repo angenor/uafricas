@@ -5,6 +5,7 @@ pub mod jeu_alliance;
 pub mod jeu_direct;
 pub mod jeu_evenement;
 pub mod jeu_tour;
+pub mod jeu_conte;
 pub mod jeu_bataille;
 pub mod jeu_concours;
 pub mod engagement_cadeau;

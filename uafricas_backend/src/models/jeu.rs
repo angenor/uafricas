@@ -51,6 +51,34 @@ pub struct ReglesJeu {
     pub cout_indice_lettre_pct: i16,
     #[serde(default = "cout_intrus_par_defaut")]
     pub cout_indice_intrus_pct: i16,
+    /// Visites guidées (feature 023) : prime de la première visite terminée,
+    /// puis prime par étoile nouvelle. Bornes : `ck_regles_prime_*visite` (0 à 1000).
+    #[serde(default = "prime_visite_par_defaut")]
+    pub prime_visite: i16,
+    #[serde(default = "prime_etoile_visite_par_defaut")]
+    pub prime_etoile_visite: i16,
+    /// Contes du terroir (feature 027) : prime de la première lecture terminée,
+    /// puis prime par étoile nouvelle. Bornes : `ck_regles_prime_*conte` (0 à 1000).
+    #[serde(default = "prime_conte_par_defaut")]
+    pub prime_conte: i16,
+    #[serde(default = "prime_etoile_conte_par_defaut")]
+    pub prime_etoile_conte: i16,
+}
+
+fn prime_visite_par_defaut() -> i16 {
+    50
+}
+
+fn prime_etoile_visite_par_defaut() -> i16 {
+    20
+}
+
+fn prime_conte_par_defaut() -> i16 {
+    30
+}
+
+fn prime_etoile_conte_par_defaut() -> i16 {
+    15
 }
 
 fn cout_lettre_par_defaut() -> i16 {
@@ -71,7 +99,8 @@ pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_
      grace_direct_s, pause_revelation_s, duels_comptes_par_paire_jour, \
      duels_comptes_par_membre_jour, joueurs_par_pays, majoration_ordre_paires_s, \
      prime_concours_participation, prime_concours_podium, prime_etoile_tour, pays_depart_tour_id, \
-     cout_indice_lettre_pct, cout_indice_intrus_pct";
+     cout_indice_lettre_pct, cout_indice_intrus_pct, prime_visite, prime_etoile_visite, \
+     prime_conte, prime_etoile_conte";
 
 impl ReglesJeu {
     /// Score d'une bonne réponse selon le niveau de difficulté (1 à 3).

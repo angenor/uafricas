@@ -394,6 +394,85 @@ fn reencoder_media_visite(bytes: &[u8], panorama: bool) -> Result<MediaVisite, E
     })
 }
 
+// ─── Contes du terroir (feature 027, research R6) ───────────────────────────
+
+/// Entrée maximale d'une couche de décor, d'une silhouette ou d'une couverture.
+pub const TAILLE_MAX_MEDIA_CONTE: usize = 15 * 1024 * 1024;
+
+/// Un média de conte prêt à servir.
+pub struct MediaConte {
+    pub octets: Vec<u8>,
+    /// `jpg` ou `webp`.
+    pub extension: &'static str,
+    pub largeur: u32,
+    pub hauteur: u32,
+}
+
+fn decoder_media_conte(bytes: &[u8]) -> Result<image::DynamicImage, ErreurValidationPhoto> {
+    if bytes.len() > TAILLE_MAX_MEDIA_CONTE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_MEDIA_CONTE,
+        });
+    }
+    // Un SVG peut porter du script : il n'est pas une image reconnue ici, donc refusé.
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+    image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)
+}
+
+/// Fond d'une scène : opaque, JPEG qualité 80, 2 400 px de large au plus.
+/// Toujours réencodé : aucune métadonnée ne survit.
+pub fn fond_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+    let img = decoder_media_conte(bytes)?;
+    let (l, _) = img.dimensions();
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+    let grand = if l > 2400 { rgb.resize(2400, u32::MAX, image::imageops::FilterType::Lanczos3) } else { rgb };
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), 80)
+        .encode_image(&grand)
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let (largeur, hauteur) = grand.dimensions();
+    Ok(MediaConte { octets: out, extension: "jpg", largeur, hauteur })
+}
+
+fn webp_sans_perte(img: image::DynamicImage) -> Result<MediaConte, ErreurValidationPhoto> {
+    use image::codecs::webp::WebPEncoder;
+    let rgba = img.to_rgba8();
+    let (largeur, hauteur) = rgba.dimensions();
+    let mut out = Vec::new();
+    WebPEncoder::new_lossless(&mut out)
+        .encode(rgba.as_raw(), largeur, hauteur, image::ExtendedColorType::Rgba8)
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    Ok(MediaConte { octets: out, extension: "webp", largeur, hauteur })
+}
+
+/// Plan médian ou avant-plan : transparence gardée, WebP SANS PERTE (les
+/// aplats du théâtre d'ombres s'y compressent très bien), 2 400 px de large au plus.
+pub fn couche_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    let img = decoder_media_conte(bytes)?;
+    let (l, _) = img.dimensions();
+    let img = if l > 2400 { img.resize(2400, u32::MAX, image::imageops::FilterType::Lanczos3) } else { img };
+    webp_sans_perte(img)
+}
+
+/// Silhouette d'un personnage : transparence gardée, WebP sans perte,
+/// 600 px de haut au plus.
+pub fn silhouette_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    let img = decoder_media_conte(bytes)?;
+    let (_, h) = img.dimensions();
+    let img = if h > 600 { img.resize(u32::MAX, 600, image::imageops::FilterType::Lanczos3) } else { img };
+    webp_sans_perte(img)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

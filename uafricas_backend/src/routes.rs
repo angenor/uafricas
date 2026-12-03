@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -294,6 +294,37 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/alliances/{id}", web::put().to(admin::jeu_alliance::modifier_alliance))
                     .route("/jeu/alliances/{id}", web::delete().to(admin::jeu_alliance::supprimer_alliance))
                     // Les événements (feature 019).
+                    // Contes du terroir (feature 027, US3) : segments littéraux
+                    // (medias, personnages, relecture, signalements) AVANT `{id}`.
+                    .route("/jeu/contes", web::get().to(admin::jeu_conte::lister))
+                    .route("/jeu/contes", web::post().to(admin::jeu_conte::creer))
+                    .route("/jeu/contes/medias", web::post().to(admin::jeu_conte::deposer_media))
+                    .route("/jeu/contes/personnages", web::get().to(admin::jeu_conte::lister_personnages))
+                    .route("/jeu/contes/personnages", web::post().to(admin::jeu_conte::creer_personnage))
+                    .route("/jeu/contes/personnages/{pid}", web::put().to(admin::jeu_conte::modifier_personnage))
+                    .route("/jeu/contes/relecture", web::get().to(admin::jeu_conte::file_relecture))
+                    .route("/jeu/contes/signalements", web::get().to(admin::jeu_conte::lister_signalements))
+                    .route("/jeu/contes/signalements/{sid}/traiter", web::post().to(admin::jeu_conte::traiter_signalement))
+                    .route("/jeu/contes/{id}", web::get().to(admin::jeu_conte::obtenir))
+                    .route("/jeu/contes/{id}", web::put().to(admin::jeu_conte::modifier))
+                    .route("/jeu/contes/{id}", web::delete().to(admin::jeu_conte::supprimer))
+                    .route("/jeu/contes/{id}/pays", web::put().to(admin::jeu_conte::definir_pays))
+                    .route("/jeu/contes/{id}/variantes", web::put().to(admin::jeu_conte::definir_variantes))
+                    .route("/jeu/contes/{id}/epreuves", web::put().to(admin::jeu_conte::definir_epreuves))
+                    .route("/jeu/contes/{id}/soumettre", web::post().to(admin::jeu_conte::soumettre))
+                    .route("/jeu/contes/{id}/approuver", web::post().to(admin::jeu_conte::approuver))
+                    .route("/jeu/contes/{id}/renvoyer", web::post().to(admin::jeu_conte::renvoyer))
+                    .route("/jeu/contes/{id}/publier", web::post().to(admin::jeu_conte::publier))
+                    .route("/jeu/contes/{id}/retirer", web::post().to(admin::jeu_conte::retirer))
+                    .route("/jeu/contes/{id}/scenes", web::post().to(admin::jeu_conte::creer_scene))
+                    .route("/jeu/contes/{id}/scenes/ordre", web::put().to(admin::jeu_conte::ordonner_scenes))
+                    .route("/jeu/contes/{id}/scenes/{sid}", web::put().to(admin::jeu_conte::modifier_scene))
+                    .route("/jeu/contes/{id}/scenes/{sid}", web::delete().to(admin::jeu_conte::supprimer_scene))
+                    .route("/jeu/contes/{id}/scenes/{sid}/fragments", web::put().to(admin::jeu_conte::definir_fragments))
+                    .route("/jeu/contes/{id}/scenes/{sid}/personnages", web::put().to(admin::jeu_conte::definir_placements))
+                    .route("/jeu/contes/{id}/scenes/{sid}/pari", web::put().to(admin::jeu_conte::definir_pari))
+                    .route("/jeu/contes/{id}/scenes/{sid}/pari", web::delete().to(admin::jeu_conte::supprimer_pari))
+                    .route("/jeu/contes/{id}/scenes/{sid}/details", web::put().to(admin::jeu_conte::definir_details))
                     .route("/jeu/tour/couverture", web::get().to(admin::jeu_tour::couverture))
                     .route("/jeu/notifications/tournee", web::post().to(admin::jeu::lancer_tournee))
                     .route("/jeu/journees", web::get().to(admin::jeu_evenement::lister_journees))
@@ -820,6 +851,20 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/visites", web::get().to(jeu_visite::lister))
                     .route("/visites/{slug}", web::get().to(jeu_visite::presentation))
                     .route("/sites/{site_id}/visite", web::get().to(jeu_visite::visite_du_site))
+                    // Contes du terroir (feature 027) : segments littéraux
+                    // (`lectures`, `veillee`) AVANT `{id}` / `{slug}`.
+                    .route("/contes/lectures/{lid}/scenes/{rang}", web::get().to(jeu_conte::scene))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/pari", web::post().to(jeu_conte::parier))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/viser", web::post().to(jeu_conte::viser))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/franchir", web::post().to(jeu_conte::franchir))
+                    .route("/contes/lectures/{lid}/details/{did}/passer", web::post().to(jeu_conte::passer))
+                    .route("/contes/lectures/{lid}/terminer", web::post().to(jeu_conte::terminer))
+                    .route("/contes/carnet", web::get().to(jeu_conte::carnet))
+                    .route("/contes/{id}/lectures", web::post().to(jeu_conte::commencer))
+                    .route("/contes/{id}/signaler", web::post().to(jeu_conte::signaler))
+                    .route("/contes/{slug}/veillee", web::get().to(jeu_conte::veillee))
+                    .route("/contes", web::get().to(jeu_conte::lister))
+                    .route("/contes/{slug}", web::get().to(jeu_conte::presentation))
                     .route("/parties", web::post().to(jeu::creer_partie))
                     .route("/parties/{id}", web::get().to(jeu::obtenir_partie))
                     .route("/parties/{id}/suivante", web::post().to(jeu::partie_suivante))

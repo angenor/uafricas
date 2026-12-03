@@ -1027,6 +1027,110 @@ pub const FORMES: &[Forme] = &[
                  AND btrim(COALESCE(f.realite_titre, '')) <> ''
                  AND cardinality(o.prejuges) = 3 AND $1::text[] IS NOT NULL",
     },
+    // Contes du terroir (feature 027, research R3). La source est le conte
+    // approuvé ou publié : on dérive le quiz d'un texte relu, avant de publier.
+    Forme {
+        code: "conte_ordre_scenes",
+        module: "contes",
+        type_reponse: "ordre",
+        type_source: "conte",
+        libelle: "Remettre dans l'ordre les moments d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        // Quatre scènes tirées en gardant leur ordre : la première, la
+        // dernière, et deux aux tiers du récit.
+        sql: "SELECT c.id AS source_id,
+                     'Remettez dans l''ordre ces moments du conte « ' || c.titre || ' ».' AS enonce,
+                     c.titre AS bonne,
+                     'Dans l''ordre du récit : ' || t.detail || '.' AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     t.elements, t.valeurs_ordre
+                FROM jeu.conte c
+          CROSS JOIN LATERAL (SELECT COUNT(*) AS n FROM jeu.scene_conte s
+                               WHERE s.conte_id = c.id AND s.deleted_at IS NULL) nb
+          CROSS JOIN LATERAL (
+                     SELECT array_agg(x.titre ORDER BY x.r) AS elements,
+                            array_agg('Scène ' || x.r ORDER BY x.r) AS valeurs_ordre,
+                            string_agg(x.titre, ' → ' ORDER BY x.r) AS detail
+                       FROM (SELECT s.titre, ROW_NUMBER() OVER (ORDER BY s.ordre) AS r
+                               FROM jeu.scene_conte s
+                              WHERE s.conte_id = c.id AND s.deleted_at IS NULL) x
+                      WHERE x.r IN (1, CEIL(nb.n / 3.0), CEIL(2 * nb.n / 3.0), nb.n)) t
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND nb.n >= 4 AND $1::text[] IS NOT NULL",
+    },
+    Forme {
+        code: "conte_paires_personnages",
+        module: "contes",
+        type_reponse: "paires",
+        type_source: "conte",
+        libelle: "Associer les personnages d'un conte à leur trait",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT c.id AS source_id,
+                     'Associez chaque personnage du conte « ' || c.titre || ' » à son trait.' AS enonce,
+                     c.titre AS bonne,
+                     COALESCE('Chez les ' || c.peuple || ' : ', '') || x.detail || '.' AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     x.noms AS elements, x.traits AS droite
+                FROM jeu.conte c
+          CROSS JOIN LATERAL (
+                     SELECT array_agg(p.nom ORDER BY p.nom) AS noms,
+                            array_agg(p.trait ORDER BY p.nom) AS traits,
+                            string_agg(p.nom || ', ' || p.trait, ' ; ' ORDER BY p.nom) AS detail
+                       FROM (SELECT DISTINCT pe.nom, pe.trait
+                               FROM jeu.scene_conte s
+                               JOIN jeu.scene_personnage sp ON sp.scene_id = s.id
+                               JOIN jeu.personnage_conte pe ON pe.id = sp.personnage_id AND pe.deleted_at IS NULL
+                              WHERE s.conte_id = c.id AND s.deleted_at IS NULL
+                              ORDER BY pe.nom LIMIT 5) p) x
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND cardinality(x.noms) >= 3 AND $1::text[] IS NOT NULL",
+    },
+    // Les mauvaises réponses sont les « fausses morales » écrites par
+    // l'auteur : il en faut trois pour que la question soit dérivée.
+    Forme {
+        code: "conte_morale",
+        module: "contes",
+        type_reponse: "choix",
+        type_source: "conte",
+        libelle: "Retrouver la morale d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Fournis,
+        sql: "SELECT c.id AS source_id,
+                     'Quelle leçon le conte « ' || c.titre || ' » transmet-il ?' AS enonce,
+                     btrim(c.morale) AS bonne,
+                     COALESCE(NULLIF(btrim(left(c.contexte_recit, 400)), ''), btrim(c.morale)) AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     c.morales_leurres AS distracteurs
+                FROM jeu.conte c
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND btrim(COALESCE(c.morale, '')) <> '' AND $1::text[] IS NOT NULL",
+    },
+    // Un seul pays : un peuple partagé entre pays aurait plusieurs bonnes réponses.
+    Forme {
+        code: "conte_peuple_carte",
+        module: "contes",
+        type_reponse: "carte",
+        type_source: "conte",
+        libelle: "Situer sur la carte le pays d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT c.id AS source_id,
+                     'D''où vient le conte « ' || c.titre || ' » ? Désignez son pays sur la carte.' AS enonce,
+                     p.nom AS bonne,
+                     'Ce conte se raconte chez les ' || COALESCE(c.peuple, 'peuples de ce pays') || ' (' || p.nom || ').' AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM jeu.conte c
+                JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+                JOIN shared.pays p ON p.id = pp.pays_id
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND (SELECT COUNT(*) FROM jeu.conte_pays x WHERE x.conte_id = c.id) = 1
+                 AND LOWER(p.code_iso2) = ANY($1)",
+    },
 ];
 
 #[derive(FromRow)]

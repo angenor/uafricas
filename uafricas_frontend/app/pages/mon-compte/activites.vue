@@ -127,6 +127,9 @@ watch(page, () => {
         <!-- Concours (feature 014) : absent si le membre n'a rien déposé -->
         <JeuMesParticipationsConcours />
 
+        <!-- Contes du terroir (feature 027) : le carnet des contes écoutés -->
+        <JeuConteCarnetContes />
+
         <!-- Distinctions du jeu -->
         <section
           v-if="distinctions.obtenues.length || distinctions.aDebloquer.length"

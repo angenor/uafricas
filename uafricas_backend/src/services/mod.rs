@@ -1,6 +1,7 @@
 pub mod afrolang_rate_limit;
 pub mod appels;
 pub mod audit;
+pub mod audio;
 pub mod contacts_media;
 pub mod engagement;
 pub mod livekit_moderation;
@@ -22,6 +23,8 @@ pub mod silhouette;
 pub mod jeu_tour;
 pub mod jeu_tour_decor;
 pub mod jeu_visite;
+pub mod jeu_conte;
+pub mod jeu_conte_relecture;
 pub mod video;
 pub mod jeu_bataille;
 pub mod jeu_concours;

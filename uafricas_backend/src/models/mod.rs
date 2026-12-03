@@ -28,6 +28,7 @@ pub mod jeu_evenement;
 pub mod jeu_tour;
 pub mod jeu_tour_decor;
 pub mod jeu_visite;
+pub mod jeu_conte;
 pub mod jeu_decouverte;
 pub mod jeu_cuisine;
 pub mod jeu_bataille;

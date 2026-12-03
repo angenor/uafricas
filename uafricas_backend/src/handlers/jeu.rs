@@ -75,6 +75,9 @@ pub async fn lister_modules(pool: web::Data<PgPool>) -> Result<HttpResponse, Api
            FROM jeu.module mo
            LEFT JOIN (SELECT e.id, e.module_code {SERVABLE_SQL}) j ON j.module_code = mo.code
           WHERE mo.ouvert
+            -- Les contes ont leur propre page : leurs épreuves ne se jouent
+            -- qu'en fin de conte, jamais en partie par thème.
+            AND mo.code <> 'contes'
           GROUP BY mo.code, mo.libelle, mo.route, mo.icone, mo.ordre
           ORDER BY mo.ordre"
     ))

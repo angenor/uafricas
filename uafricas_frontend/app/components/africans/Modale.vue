@@ -101,7 +101,12 @@ function fermer() {
 }
 
 function surTouche(e: KeyboardEvent) {
-  if (e.key === 'Escape') fermer()
+  if (e.key !== 'Escape') return
+  // L'Échap qui ferme la modale est consommé : sans cela il remonterait
+  // jusqu'à la page, qui l'interprète souvent (« Quitter la partie ? »).
+  e.preventDefault()
+  e.stopPropagation()
+  fermer()
 }
 
 /**

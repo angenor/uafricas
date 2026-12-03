@@ -80,6 +80,18 @@ const GROUPES: Array<{ titre: string, champs: Array<{ cle: string, libelle: stri
   { titre: 'Tour d\'Afrique', champs: [
     { cle: 'prime_etoile_tour', libelle: 'Prime par étoile', min: 0, max: 100 },
   ] },
+  { titre: 'Quatre regards, un mot', champs: [
+    { cle: 'cout_indice_lettre_pct', libelle: 'Score retiré par l\'indice « lettre »', min: 0, max: 50, unite: '%' },
+    { cle: 'cout_indice_intrus_pct', libelle: 'Score retiré par l\'indice « intrus »', min: 0, max: 50, unite: '%' },
+  ] },
+  { titre: 'Visites guidées', champs: [
+    { cle: 'prime_visite', libelle: 'Prime d\'une visite terminée (première fois)', min: 0, max: 1000 },
+    { cle: 'prime_etoile_visite', libelle: 'Prime par étoile nouvelle', min: 0, max: 1000 },
+  ] },
+  { titre: 'Contes du terroir', champs: [
+    { cle: 'prime_conte', libelle: 'Prime d\'un conte terminé (première fois)', min: 0, max: 1000 },
+    { cle: 'prime_etoile_conte', libelle: 'Prime par étoile nouvelle', min: 0, max: 1000 },
+  ] },
 ]
 
 const charger = async () => {
