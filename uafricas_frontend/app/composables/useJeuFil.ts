@@ -102,6 +102,24 @@ export type CarteJeuAPI =
     tour_libelle: string
     match: import('~/composables/useConcours').MatchTournoiAPI
   }
+  | {
+    type: 'joute'
+    id: string
+    joute: { id: string, titre: string, peuples: [string, string] }
+    manche: { numero: number, defi: string, echeance_at: string }
+    repliques: import('~/composables/useAlliances').RepliquePubliqueAPI[]
+    mon_camp: 'a' | 'b' | null
+    mon_vote: string | null
+    score: { a: number, b: number }
+  }
+  | {
+    type: 'resultat_joute'
+    id: string
+    joute: { id: string, titre: string, peuples: [string, string] }
+    vainqueur: 'a' | 'b' | null
+    score: { a: number, b: number }
+    griot: import('~/composables/useAlliances').RepliquePubliqueAPI | null
+  }
 
 export type TypeCarteJeu = CarteJeuAPI['type']
 

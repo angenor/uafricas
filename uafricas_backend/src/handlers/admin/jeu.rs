@@ -1561,13 +1561,13 @@ pub async fn annuler_gains(
 /// Plafond d'un extrait sonore : environ 30 s à 256 kbit/s. La durée exacte est
 /// contrôlée par le navigateur de l'administrateur avant l'envoi ; ce plafond est
 /// le garde-fou côté serveur, sans bibliothèque audio.
-const TAILLE_MAX_AUDIO_EPREUVE: usize = 1024 * 1024;
+pub(crate) const TAILLE_MAX_AUDIO_EPREUVE: usize = 1024 * 1024;
 /// Lecture bornée d'un fichier déposé : au-delà, `normaliser_photo` refuserait.
 const TAILLE_MAX_LECTURE: usize = 15 * 1024 * 1024;
 
 /// Reconnaît un extrait sonore par sa SIGNATURE binaire, jamais par son
 /// extension : un PNG renommé en `.mp3` est refusé.
-fn format_audio(octets: &[u8]) -> Option<&'static str> {
+pub(crate) fn format_audio(octets: &[u8]) -> Option<&'static str> {
     let debut = |s: &[u8]| octets.starts_with(s);
     if debut(b"ID3") || (octets.len() > 1 && octets[0] == 0xFF && octets[1] & 0xE0 == 0xE0) {
         Some("mp3")

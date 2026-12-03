@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TableauJoueurAPI } from '~/composables/useLigue'
+import type { CarteJeuAPI } from '~/composables/useJeuFil'
 /**
  * Hub des activités ludiques (feature 013).
  *
@@ -19,6 +20,14 @@ const { listerModules, defisCourants, jouerDefi } = useJeu()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
 const { monTableau } = useLigue()
+const { chargerCartes } = useJeuFil()
+/**
+ * « En ce moment » (feature 017, US6) : les affrontements en cours, repris des
+ * cartes du fil — une bataille, un match de tournoi, une joute au plus.
+ */
+const enCeMoment = ref<CarteJeuAPI[]>([])
+/** Concours ouverts : l'encart du rail disparaît s'il n'y en a aucun. */
+const nombreConcours = ref(0)
 /** Ligue de la semaine et série du joueur connecté (feature 017). */
 const tableauJoueur = ref<TableauJoueurAPI | null>(null)
 
@@ -111,6 +120,12 @@ const relever = async (defi: DefiAPI) => {
 
 onMounted(async () => {
   monTableau().then((t) => { tableauJoueur.value = t }).catch(() => { tableauJoueur.value = null })
+  chargerCartes().then((cartes) => {
+    const types = ['match_tournoi', 'bataille', 'joute'] as const
+    enCeMoment.value = types
+      .map(t => cartes.find(c => c.type === t))
+      .filter((c): c is CarteJeuAPI => !!c)
+  }).catch(() => { enCeMoment.value = [] })
   chargerDefis()
   chargerApercu()
   chargerDuels()
@@ -141,7 +156,77 @@ onMounted(async () => {
       <AfricansFilAriane :segments="[{ libelle: 'Activités' }]" />
     </template>
 
+    <!-- Rail (feature 017, US6) : ma ligue, ma série, le griot, les concours -->
+    <template #rail>
+      <template v-if="tableauJoueur">
+        <JeuLigueResume :tableau="tableauJoueur" />
+        <JeuSerieResume :serie="tableauJoueur.serie" />
+      </template>
+      <section v-else class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+        <h2 class="text-[15px]/[1.4] font-bold text-af-encre">Ligues et séries</h2>
+        <p class="text-[13px]/[1.5] text-af-corps">
+          Connectez-vous pour rejoindre une ligue de joueurs de votre niveau et suivre votre série de jours joués.
+        </p>
+        <AfricansBouton variante="secondaire" @click="redirigerVersConnexion">Se connecter</AfricansBouton>
+      </section>
+      <section v-if="tableauJoueur?.griot" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+        <h2 class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-feather" class="text-af-chocolat" />
+          Griot de la semaine
+        </h2>
+        <p class="text-[14px]/[1.5] text-af-encre">« {{ tableauJoueur.griot.replique }} »</p>
+        <p class="text-[12px]/[1.4] text-af-atone">{{ tableauJoueur.griot.auteur }} · {{ tableauJoueur.griot.joute }}</p>
+      </section>
+      <section v-show="nombreConcours > 0" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+        <h2 class="flex items-center justify-between gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          Concours en cours
+          <NuxtLink to="/activites/concours" class="text-[12px] font-semibold text-af-chocolat hover:underline">Tous</NuxtLink>
+        </h2>
+        <JeuConcoursEnCours compact @charge="n => { nombreConcours = n }" />
+      </section>
+    </template>
+
     <div class="flex flex-col gap-8">
+      <!-- En ce moment : les affrontements en cours (feature 017, US6) -->
+      <section v-if="enCeMoment.length" class="flex flex-col gap-4">
+        <h2 class="flex items-center gap-2 text-[20px]/[1.4] font-bold text-af-encre">
+          <span class="size-2.5 animate-pulse rounded-full bg-af-live" aria-hidden="true" />
+          En ce moment
+        </h2>
+        <div class="grid gap-4 xl:grid-cols-2">
+          <template v-for="carte in enCeMoment" :key="carte.id">
+            <JeuFilCarteMatchTournoiFil v-if="carte.type === 'match_tournoi'" :carte="carte" />
+            <JeuFilCarteBatailleFil v-else-if="carte.type === 'bataille'" :carte="carte" />
+            <JeuFilCarteJouteFil v-else-if="carte.type === 'joute'" :carte="carte" />
+          </template>
+        </div>
+      </section>
+
+      <!-- Batailles, joutes et duels -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Batailles et joutes</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <NuxtLink to="/activites/batailles" class="flex items-start gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
+              <font-awesome-icon icon="fa-solid fa-fire" />
+            </span>
+            <span>
+              <span class="block text-[17px]/[1.4] font-bold text-af-encre">Qui l'emporte ?</span>
+              <span class="block text-[14px]/[1.5] text-af-corps">Deux photos, un vote : la gagnante reste et affronte la suivante.</span>
+            </span>
+          </NuxtLink>
+          <NuxtLink to="/activites/joutes" class="flex items-start gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-vert/10 text-af-vert">
+              <font-awesome-icon icon="fa-solid fa-feather" />
+            </span>
+            <span>
+              <span class="block text-[17px]/[1.4] font-bold text-af-encre">Bataille des alliances</span>
+              <span class="block text-[14px]/[1.5] text-af-corps">Joutes amicales entre peuples liés par une alliance à plaisanterie.</span>
+            </span>
+          </NuxtLink>
+        </div>
+      </section>
+
       <!-- Défis : la même série pour tous, un jour ou une semaine -->
       <section v-if="defis && (defis.jour || defis.semaine)">
         <header class="flex flex-wrap items-baseline justify-between gap-3">
@@ -173,29 +258,6 @@ onMounted(async () => {
             @jouer="relever"
           />
         </div>
-      </section>
-
-      <!-- Concours ouverts (feature 014) : absent s'il n'y en a aucun -->
-      <JeuConcoursEnCours />
-
-      <!-- Ma ligue et ma série (feature 017) -->
-      <div v-if="tableauJoueur" class="grid gap-4 sm:grid-cols-2">
-        <JeuLigueResume :tableau="tableauJoueur" />
-        <JeuSerieResume :serie="tableauJoueur.serie" />
-      </div>
-
-      <!-- Batailles photo « Qui l'emporte ? » (feature 016) -->
-      <section class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
-          <font-awesome-icon icon="fa-solid fa-fire" />
-        </span>
-        <div class="min-w-0 flex-1">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Qui l'emporte ?</h2>
-          <p class="text-[14px]/[1.5] text-af-corps">
-            Deux photos, un vote : la gagnante reste et affronte la suivante.
-          </p>
-        </div>
-        <AfricansBouton icone="fa-solid fa-fire" vers="/activites/batailles">Voir les batailles</AfricansBouton>
       </section>
 
       <!-- Duels entre amis -->

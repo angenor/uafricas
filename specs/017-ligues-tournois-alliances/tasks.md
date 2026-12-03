@@ -65,7 +65,7 @@
 
 **Test** : quickstart §5.
 
-- [ ] T021 [US6] Refondre `F/pages/activites/index.vue` :
+- [X] T021 [US6] Refondre `F/pages/activites/index.vue` :
   - section « En ce moment » (tournoi au tableau, bataille la plus suivie, joute ouverte) ;
   - puis batailles et joutes, défis, modules ;
   - rail avec ligue, série, concours et griot (visiteur : invitation) ;
@@ -75,7 +75,7 @@
 
 **Test** : quickstart §6.
 
-- [ ] T022 [US7] Créer `B/src/services/jeu_alliance.rs` avec :
+- [X] T022 [US7] Créer `B/src/services/jeu_alliance.rs` avec :
   - les horaires dérivés des manches ;
   - `resoudre_joute`, sous `FOR UPDATE` : clôture des manches échues et vainqueur de la joute ;
   - `soumettre` (camp définitif, unicité, audio) ;
@@ -83,18 +83,18 @@
   - `signaler`, avec suspension au-delà de 10 ;
   - `griot_semaine` ;
   - `verser_codimoi`.
-- [ ] T023 [US7] Créer `B/src/handlers/jeu_alliance.rs` (public et membre) et `B/src/handlers/admin/jeu_alliance.rs` (alliances, joutes, file de modération, versement), puis déclarer les routes en plaçant les littéraux en premier.
-- [ ] T024 [US7] Ajouter les cartes `joute` et `resultat_joute` dans `jeu_fil`, avec dédoublonnage par joute.
-- [ ] T025 [P] [US7] Créer `F/composables/useAlliances.ts` et `F/composables/useAdminAlliances.ts`.
-- [ ] T026 [US7] Créer `F/pages/activites/joutes/index.vue` et `[id].vue` (manches, défis, choix du camp, réplique avec audio, vote, signalement, règles du ton), ainsi que `F/components/jeu/RepliqueJoute.vue`.
-- [ ] T027 [US7] Créer `F/components/jeu/fil/CarteJouteFil.vue` et ajouter la variante `resultat_joute` à `CarteResultatJeuFil.vue`, puis brancher les deux dans `F/pages/index.vue`.
-- [ ] T028 [US7] Créer `F/pages/admin/activites/{alliances,joutes,repliques}` (daisyUI) et ajouter les entrées de navigation.
-- [ ] T029 [US7] Brancher le griot dans le rail de `F/pages/activites/index.vue`, et les titres sur le profil (`/profil/[id]`, via `GET /jeu/titres/{uid}`).
+- [X] T023 [US7] Créer `B/src/handlers/jeu_alliance.rs` (public et membre) et `B/src/handlers/admin/jeu_alliance.rs` (alliances, joutes, file de modération, versement), puis déclarer les routes en plaçant les littéraux en premier.
+- [X] T024 [US7] Ajouter les cartes `joute` et `resultat_joute` dans `jeu_fil`, avec dédoublonnage par joute.
+- [X] T025 [P] [US7] Créer `F/composables/useAlliances.ts` et `F/composables/useAdminAlliances.ts`.
+- [X] T026 [US7] Créer `F/pages/activites/joutes/index.vue` et `[id].vue` (manches, défis, choix du camp, réplique avec audio, vote, signalement, règles du ton), ainsi que `F/components/jeu/RepliqueJoute.vue`.
+- [X] T027 [US7] Créer `F/components/jeu/fil/CarteJouteFil.vue` et ajouter la variante `resultat_joute` à `CarteResultatJeuFil.vue`, puis brancher les deux dans `F/pages/index.vue`.
+- [X] T028 [US7] Créer `F/pages/admin/activites/{alliances,joutes,repliques}` (daisyUI) et ajouter les entrées de navigation.
+- [X] T029 [US7] Brancher le griot dans le rail de `F/pages/activites/index.vue`, et les titres sur le profil (`/profil/[id]`, via `GET /jeu/titres/{uid}`).
 
 ## Phase 7 : Finitions
 
 - [ ] T030 Dérouler `quickstart.md` en entier et corriger les écarts.
-- [ ] T031 [P] Mettre à jour `CLAUDE.md` (Recent Changes, composables) et cocher les tâches faites.
+- [X] T031 [P] Mettre à jour `CLAUDE.md` (Recent Changes, composables) et cocher les tâches faites.
 
 ## Dépendances
 

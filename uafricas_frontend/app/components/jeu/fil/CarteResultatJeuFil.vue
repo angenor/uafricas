@@ -64,6 +64,22 @@
       </p>
     </template>
 
+    <!-- Bataille des alliances terminée -->
+    <template v-else-if="carte.type === 'resultat_joute'">
+      <p class="px-4 text-center text-[28px]/[1] font-bold tabular-nums text-af-encre">{{ carte.score.a }} – {{ carte.score.b }}</p>
+      <p class="px-4 pt-2 text-center text-[14px]/[1.5] text-af-corps">
+        <template v-if="carte.vainqueur">Victoire des <strong class="text-af-encre">{{ carte.joute.peuples[carte.vainqueur === 'a' ? 0 : 1] }}</strong>.</template>
+        <template v-else>Match nul : l'alliance tient bon.</template>
+      </p>
+      <blockquote v-if="carte.griot" class="mx-4 mt-3 rounded-lg bg-af-fond px-3 py-2 text-[14px]/[1.5] text-af-encre">
+        « {{ carte.griot.texte }} »
+        <footer class="mt-1 text-[12px] text-af-atone">{{ carte.griot.auteur }}, réplique la plus votée</footer>
+      </blockquote>
+      <p class="px-4 py-3 text-[14px]/[1.5]">
+        <NuxtLink :to="`/activites/joutes/${carte.joute.id}`" class="font-semibold text-af-chocolat hover:underline">Relire la joute</NuxtLink>
+      </p>
+    </template>
+
     <!-- Duel entre amis -->
     <template v-else-if="carte.type === 'duel'">
       <div class="flex items-center justify-center gap-4 px-4 pb-1">
@@ -89,7 +105,7 @@
 import type { CarteJeuAPI } from '~/composables/useJeuFil'
 import { urlMedia } from '~/utils/media'
 
-type CarteResultat = Extract<CarteJeuAPI, { type: 'resultat_manche' | 'fin_bataille' | 'podium_concours' | 'duel' }>
+type CarteResultat = Extract<CarteJeuAPI, { type: 'resultat_manche' | 'fin_bataille' | 'podium_concours' | 'duel' | 'resultat_joute' }>
 
 const props = defineProps<{ carte: CarteResultat }>()
 
@@ -98,6 +114,7 @@ const icone = computed(() => ({
   fin_bataille: 'crown',
   podium_concours: 'trophy',
   duel: 'hand-fist',
+  resultat_joute: 'feather',
 })[props.carte.type])
 
 const surtitre = computed(() => ({
@@ -105,6 +122,7 @@ const surtitre = computed(() => ({
   fin_bataille: 'Fin de la bataille',
   podium_concours: 'Podium du concours',
   duel: 'Duel entre amis',
+  resultat_joute: 'Bataille des alliances',
 })[props.carte.type])
 
 const titre = computed(() => {
@@ -112,6 +130,7 @@ const titre = computed(() => {
   if (c.type === 'resultat_manche') return `${c.bataille.titre} · manche ${c.numero}`
   if (c.type === 'fin_bataille') return c.bataille.titre
   if (c.type === 'podium_concours') return c.titre
+  if (c.type === 'resultat_joute') return `${c.joute.peuples[0]} contre ${c.joute.peuples[1]}`
   return c.joueurs.map(j => j.nom).join(' contre ')
 })
 </script>

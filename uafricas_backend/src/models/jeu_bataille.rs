@@ -231,6 +231,50 @@ pub enum CarteJeu {
         #[serde(flatten)]
         carte: CarteMatchTournoi,
     },
+    /// Feature 017 : la manche ouverte d'une Bataille des alliances.
+    Joute {
+        id: String,
+        #[serde(flatten)]
+        carte: CarteJoute,
+    },
+    /// Feature 017 : une joute close depuis moins de 48 h.
+    ResultatJoute {
+        id: String,
+        #[serde(flatten)]
+        carte: CarteResultatJoute,
+    },
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct JouteBref {
+    pub id: Uuid,
+    pub titre: String,
+    pub peuples: [String; 2],
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct MancheBref {
+    pub numero: i16,
+    pub defi: String,
+    pub echeance_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CarteJoute {
+    pub joute: JouteBref,
+    pub manche: MancheBref,
+    pub repliques: Vec<crate::models::jeu_alliance::RepliquePublique>,
+    pub mon_camp: Option<String>,
+    pub mon_vote: Option<Uuid>,
+    pub score: crate::models::jeu_alliance::ScoreJoute,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct CarteResultatJoute {
+    pub joute: JouteBref,
+    pub vainqueur: Option<String>,
+    pub score: crate::models::jeu_alliance::ScoreJoute,
+    pub griot: Option<crate::models::jeu_alliance::RepliquePublique>,
 }
 
 #[derive(Debug, Clone, Serialize)]

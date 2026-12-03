@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TitreMembreAPI } from '~/composables/useLigue'
 import type { BiblioHumaineAPI } from '~/composables/useBibliothequeHumaine'
 import type { ExpertAPI } from '~/composables/useExperts'
 import type { MembreAPI } from '~/composables/useMembres'
@@ -10,6 +11,10 @@ definePageMeta({ layout: false })
 
 const route = useRoute()
 const id = route.params.id as string
+
+/** Titres de jeu détenus par le membre (feature 017) : Champion, Légende locale, Griot. */
+const { titresMembre } = useLigue()
+const titresJeu = ref<TitreMembreAPI[]>([])
 
 const { obtenirBiblio } = useBibliothequeHumaine()
 const { obtenirExpert } = useExperts()
@@ -209,6 +214,7 @@ const dateInscriptionFormatee = computed(() => {
 
 onMounted(async () => {
   chargement.value = true
+  titresMembre(id).then((t) => { titresJeu.value = t }).catch(() => { titresJeu.value = [] })
   const [m, b, e, bg] = await Promise.all([
     obtenirMembre(id).catch(() => null),
     obtenirBiblio(id).catch(() => null),
@@ -290,6 +296,16 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
           <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ profil.prenom }} {{ profil.nom }}</h1>
             <EngagementBadgeStatut :utilisateur-id="id" taille="sm" />
+          </div>
+          <div v-if="titresJeu.length" class="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
+            <span
+              v-for="t in titresJeu"
+              :key="t.libelle"
+              class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat/10 px-2.5 py-0.5 text-[12px]/[1.4] font-semibold text-af-chocolat"
+            >
+              <font-awesome-icon :icon="t.titre === 'griot' ? 'fa-solid fa-feather' : t.titre === 'champion' ? 'fa-solid fa-crown' : 'fa-solid fa-fire'" />
+              {{ t.libelle }}
+            </span>
           </div>
           <p v-if="profil.fonction" class="mt-1 text-[16px]/[1.4] font-bold text-af-chocolat">
             {{ profil.fonction }}

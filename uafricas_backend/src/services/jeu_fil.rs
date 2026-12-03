@@ -54,6 +54,10 @@ pub async fn cartes_du_fil(pool: &PgPool, lecteur: Option<Uuid>) -> Vec<CarteJeu
         Ok(c) => cartes.extend(c),
         Err(e) => log::error!("Fil de jeu : matchs de tournoi indisponibles : {e}"),
     }
+    match cartes_joute(pool, lecteur).await {
+        Ok(c) => cartes.extend(c),
+        Err(e) => log::error!("Fil de jeu : joutes indisponibles : {e}"),
+    }
     match carte_podium(pool).await {
         Ok(Some(c)) => cartes.push(c),
         Ok(None) => {}
@@ -454,4 +458,65 @@ async fn cartes_match_tournoi(pool: &PgPool, lecteur: Option<Uuid>) -> Result<Ve
             },
         })
         .collect())
+}
+
+// ─── Bataille des alliances (feature 017) ────────────────────────────────────
+
+/// Une carte de manche ouverte (celle que le lecteur n'a pas encore votée
+/// d'abord) et une carte de joute close depuis moins de 48 h ; jamais deux
+/// cartes de la même joute.
+async fn cartes_joute(pool: &PgPool, lecteur: Option<Uuid>) -> Result<Vec<CarteJeu>, ApiErreur> {
+    use crate::services::jeu_alliance as alliances;
+    let mut cartes = Vec::new();
+
+    let mut ouvertes = Vec::new();
+    for j in alliances::lister(pool).await? {
+        if j.close_at.is_some() {
+            continue;
+        }
+        let d = alliances::detail(pool, j.id, lecteur).await?;
+        let Some(m) = d.manches.iter().find(|m| m.etat == "ouverte") else { continue };
+        let carte = CarteJoute {
+            joute: JouteBref { id: j.id, titre: j.titre.clone(), peuples: [j.peuple_a.clone(), j.peuple_b.clone()] },
+            manche: MancheBref { numero: m.numero, defi: m.defi.clone(), echeance_at: m.echeance_at },
+            repliques: m.repliques.iter().take(4).cloned().collect(),
+            mon_camp: d.mon_camp.clone(),
+            mon_vote: m.mon_vote,
+            score: d.score.clone(),
+        };
+        ouvertes.push(carte);
+    }
+    ouvertes.sort_by_key(|c| c.mon_vote.is_some());
+    let mut vues: Vec<Uuid> = Vec::new();
+    if let Some(c) = ouvertes.into_iter().next() {
+        vues.push(c.joute.id);
+        cartes.push(CarteJeu::Joute { id: format!("joute:{}", c.joute.id), carte: c });
+    }
+
+    let closes: Vec<(Uuid, String, String, String)> = sqlx::query_as(
+        "SELECT j.id, j.titre, a.peuple_a, a.peuple_b FROM jeu.joute j JOIN jeu.alliance a ON a.id = j.alliance_id
+          WHERE j.etat = 'publiee' AND j.deleted_at IS NULL AND j.close_at > NOW() - INTERVAL '48 hours'
+          ORDER BY j.close_at DESC LIMIT 3",
+    )
+    .fetch_all(pool)
+    .await?;
+    if let Some((id, titre, a, b)) = closes.into_iter().find(|(id, ..)| !vues.contains(id)) {
+        let d = alliances::detail(pool, id, lecteur).await?;
+        let griot = d
+            .manches
+            .iter()
+            .flat_map(|m| m.repliques.iter().filter(|r| r.gagnante))
+            .max_by_key(|r| r.voix.unwrap_or(0))
+            .cloned();
+        cartes.push(CarteJeu::ResultatJoute {
+            id: format!("fin-joute:{id}"),
+            carte: CarteResultatJoute {
+                joute: JouteBref { id, titre, peuples: [a, b] },
+                vainqueur: d.vainqueur,
+                score: d.score,
+                griot,
+            },
+        });
+    }
+    Ok(cartes)
 }

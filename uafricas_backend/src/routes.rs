@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -288,6 +288,22 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/engagement/mise-en-avant", web::post().to(admin::engagement::mettre_en_avant))
                     .route("/engagement/mise-en-avant/{type_objet}/{objet_id}", web::get().to(admin::engagement::statut_mise_en_avant))
                     .route("/engagement/mise-en-avant/{type_objet}/{objet_id}", web::delete().to(admin::engagement::retirer_mise_en_avant))
+                    // ── Bataille des alliances (feature 017) ────────────────
+                    .route("/jeu/alliances", web::get().to(admin::jeu_alliance::lister_alliances))
+                    .route("/jeu/alliances", web::post().to(admin::jeu_alliance::creer_alliance))
+                    .route("/jeu/alliances/{id}", web::put().to(admin::jeu_alliance::modifier_alliance))
+                    .route("/jeu/alliances/{id}", web::delete().to(admin::jeu_alliance::supprimer_alliance))
+                    .route("/jeu/joutes", web::get().to(admin::jeu_alliance::lister_joutes))
+                    .route("/jeu/joutes", web::post().to(admin::jeu_alliance::creer_joute))
+                    .route("/jeu/joutes/{id}", web::get().to(admin::jeu_alliance::obtenir_joute))
+                    .route("/jeu/joutes/{id}", web::put().to(admin::jeu_alliance::modifier_joute))
+                    .route("/jeu/joutes/{id}/publier", web::post().to(admin::jeu_alliance::publier_joute))
+                    .route("/jeu/joutes/{id}/annuler", web::post().to(admin::jeu_alliance::annuler_joute))
+                    .route("/jeu/repliques", web::get().to(admin::jeu_alliance::lister_repliques))
+                    .route("/jeu/repliques/{id}/accepter", web::post().to(admin::jeu_alliance::accepter))
+                    .route("/jeu/repliques/{id}/rejeter", web::post().to(admin::jeu_alliance::rejeter))
+                    .route("/jeu/repliques/{id}/retablir", web::post().to(admin::jeu_alliance::retablir))
+                    .route("/jeu/repliques/{id}/verser-codimoi", web::post().to(admin::jeu_alliance::verser_codimoi))
                     // ── Batailles photo (feature 016) : `sources` AVANT `{id}`.
                     .route("/jeu/batailles", web::get().to(admin::jeu_bataille::lister))
                     .route("/jeu/batailles", web::post().to(admin::jeu_bataille::creer))
@@ -682,6 +698,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/jeu")
                     .route("/modules", web::get().to(jeu::lister_modules))
+                    // Bataille des alliances (feature 017).
+                    .route("/joutes", web::get().to(jeu_alliance::lister))
+                    .route("/joutes/{id}", web::get().to(jeu_alliance::obtenir))
+                    .route("/joutes/{id}/repliques", web::post().to(jeu_alliance::soumettre))
+                    .route("/joutes/{id}/manches/{numero}/voter", web::post().to(jeu_alliance::voter))
+                    .route("/repliques/{id}/signaler", web::post().to(jeu_alliance::signaler))
                     // Ligues, série et titres (feature 017) : littéraux avant `{id}`.
                     .route("/moi/tableau", web::get().to(jeu_ligue::mon_tableau))
                     .route("/ligues/{id}", web::get().to(jeu_ligue::ligue))
