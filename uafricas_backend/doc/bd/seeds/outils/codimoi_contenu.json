@@ -1,0 +1,1576 @@
+{
+ "proverbes": [
+  {
+   "pays": "SN",
+   "groupe_ethnique": "Wolof",
+   "contenu": "Toute calebasse a son couvercle.",
+   "explication": "Chacun finit par rencontrer la personne qui lui correspond, comme un couvercle trouve son récipient.",
+   "source": "https://afrolegends.com/2026/02/11/chacun-a-son-ame-soeur-everyone-has-a-soulmate/"
+  },
+  {
+   "pays": "SN",
+   "groupe_ethnique": "Wolof",
+   "contenu": "Un homme se mesure à ce qu'il fait, non à ce qu'il dit.",
+   "explication": "Ce sont les actes, et non les belles paroles, qui révèlent la valeur d'une personne.",
+   "source": "https://afrolegends.com/2024/03/28/laction-a-plus-de-poids-que-les-mots-actions-speak-louder-than-words/"
+  },
+  {
+   "pays": "SN",
+   "groupe_ethnique": "Wolof",
+   "contenu": "La vraie beauté est dans le caractère.",
+   "explication": "Ce qui rend quelqu'un beau, c'est sa conduite et sa bonté, bien plus que son apparence.",
+   "source": "https://afrolegends.com/2024/05/22/proverbe-senegalais-sur-la-beaute-senegalese-proverb-on-beauty/"
+  },
+  {
+   "pays": "ML",
+   "groupe_ethnique": "Bambara",
+   "contenu": "Tout a une fin, sauf la banane qui en a deux.",
+   "explication": "Dit avec humour : rien en ce monde ne dure toujours, tout finit un jour par s'achever.",
+   "source": "https://en.wikiquote.org/wiki/Malian_proverbs (proverbe bamana, cité dans « Il mondo a tavola », Internazionale n° 478, p. 73)"
+  },
+  {
+   "pays": "ML",
+   "groupe_ethnique": "Bambara",
+   "contenu": "On dit devant le cadavre du lion ce qu'on taisait de son vivant.",
+   "explication": "On ose critiquer les puissants une fois tombés, alors qu'on les craignait quand ils régnaient.",
+   "source": "https://afrolegends.com/2014/03/26/proverbe-bambara-sur-le-temoignage-bambara-proverb-on-witnessing/"
+  },
+  {
+   "pays": "ML",
+   "groupe_ethnique": "Bambara",
+   "contenu": "Même une grande pirogue peut chavirer.",
+   "explication": "Personne n'est à l'abri de la chute, pas même le plus fort ou le plus solide.",
+   "source": "https://afrolegends.com/2015/12/01/proverbe-bambara-sur-la-force-bambara-proverb-on-strength/"
+  },
+  {
+   "pays": "BF",
+   "groupe_ethnique": "Mossi",
+   "contenu": "Le cheval soigné par deux palefreniers meurt de faim.",
+   "explication": "Quand une tâche a deux responsables, chacun compte sur l'autre et elle finit négligée.",
+   "source": "https://afrolegends.com/2022/08/03/too-many-cooks-in-the-kitchen/"
+  },
+  {
+   "pays": "BF",
+   "groupe_ethnique": "Mossi",
+   "contenu": "Si l'ombre ne vient pas à la chèvre, la chèvre ira à l'ombre.",
+   "explication": "Ce dont on a besoin ne vient pas tout seul : il faut se déplacer et faire l'effort de l'obtenir.",
+   "source": "https://afrolegends.com/2023/03/16/les-efforts-sont-necessaires-effort-is-needed/"
+  },
+  {
+   "pays": "BF",
+   "groupe_ethnique": "Mossi",
+   "contenu": "L'orphelin a Dieu pour père.",
+   "explication": "Celui qui n'a plus personne pour le protéger reste sous la garde de Dieu.",
+   "source": "https://afrolegends.com/2022/10/20/dieu-est-au-service-des-orphelins-god-is-at-the-service-of-orphans/"
+  },
+  {
+   "pays": "GH",
+   "groupe_ethnique": "Ashanti (akan)",
+   "contenu": "Le temps est comme l'oiseau : si tu ne l'attrapes pas, il s'enfuit.",
+   "explication": "Une occasion qu'on ne saisit pas au bon moment est perdue pour de bon.",
+   "source": "https://afrolegends.com/2017/04/14/proverbe-sur-le-temps-proverb-on-time-gone/"
+  },
+  {
+   "pays": "GH",
+   "groupe_ethnique": "Akan",
+   "contenu": "Le chien ne préfère pas l'os à la viande : c'est qu'on ne lui donne pas de viande.",
+   "explication": "On se contente de peu non par goût, mais parce qu'on n'a pas d'autre choix.",
+   "source": "https://afrolegends.com/2016/10/14/proverbe-akan-sur-labsence-de-choix-akan-proverb-on-the-lack-of-choices/"
+  },
+  {
+   "pays": "GH",
+   "groupe_ethnique": "Akan (twi)",
+   "contenu": "Retourner chercher ce qu'on a oublié n'a rien de honteux.",
+   "explication": "Revenir vers son passé et ses racines pour y reprendre ce qu'on a perdu est une sagesse, pas un recul.",
+   "source": "https://en.wikipedia.org/wiki/Sankofa (« Se wo were fi na wosankofa a yenkyi »)"
+  },
+  {
+   "pays": "CI",
+   "groupe_ethnique": "Bété",
+   "contenu": "Quand l'œil pleure, le nez ne se réjouit pas.",
+   "explication": "Le malheur d'une personne touche aussi ses proches, qui ne peuvent pas s'en réjouir.",
+   "source": "https://afrolegends.com/2018/08/24/proverbe-bete-sur-la-solidarite-bete-proverb-on-solidarity/"
+  },
+  {
+   "pays": "CI",
+   "groupe_ethnique": "Bété",
+   "contenu": "On ne juge pas le python à sa longueur.",
+   "explication": "La taille impressionne, mais elle ne dit rien de la force réelle ni du danger véritable.",
+   "source": "https://afrolegends.com/2024/03/14/la-taille-nest-pas-tout-size-is-not-everything/"
+  },
+  {
+   "pays": "CI",
+   "groupe_ethnique": "Bété",
+   "contenu": "Le doigt désœuvré finit toujours dans le nez.",
+   "explication": "L'oisiveté pousse aux bêtises : qui n'a rien à faire finit par mal faire.",
+   "source": "https://afrolegends.com/2016/08/30/proverbe-bete-sur-loisivete-bete-proverb-on-idleness/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Mandinka",
+   "contenu": "Seul le fer peut entamer le fer.",
+   "explication": "Seuls les parents peuvent vraiment corriger les défauts de leurs propres enfants.",
+   "source": "https://afrolegends.com/2025/07/16/proverbe-mandingue-sur-leducation-mandinka-proverb-on-education/",
+   "pays_partage": "GM"
+  },
+  {
+   "pays": "GM",
+   "groupe_ethnique": "Mandinka",
+   "contenu": "Un sac vide ne tient pas debout.",
+   "explication": "Celui qui a le ventre creux n'a pas la force de travailler ; il faut d'abord se nourrir.",
+   "source": "https://afrolegends.com/2021/05/14/proverbe-mandingue-mandinka-proverb/"
+  },
+  {
+   "pays": "GM",
+   "groupe_ethnique": "Mandinka",
+   "contenu": "Avant de sacrifier la poule, juge d'abord ton invité.",
+   "explication": "Avant d'honorer quelqu'un de ta générosité, assure-toi qu'il la mérite vraiment.",
+   "source": "https://afrolegends.com/2022/02/04/proverbe-mandingue-mandinka-proverb-2/"
+  },
+  {
+   "pays": "GN",
+   "groupe_ethnique": "Toma (loma)",
+   "contenu": "Ce n'est pas le jour du combat qu'on aiguise sa lance.",
+   "explication": "Il faut se préparer longtemps à l'avance, bien avant que l'épreuve n'arrive.",
+   "source": "https://afrolegends.com/2014/03/12/proverbe-toma-sur-la-prevoyance-toma-proverb-on-foresightedness/"
+  },
+  {
+   "pays": "GN",
+   "groupe_ethnique": "Toma (loma)",
+   "contenu": "Montre ton or à un ignorant, il en fera une hache.",
+   "explication": "Ne confie un bien précieux qu'à quelqu'un capable d'en mesurer la valeur.",
+   "source": "https://afrolegends.com/2016/11/16/__trashed-4/"
+  },
+  {
+   "pays": "GN",
+   "groupe_ethnique": "Peul",
+   "contenu": "La vache bouscule son veau, mais ne le hait pas.",
+   "explication": "Les parents punissent leurs enfants sans jamais cesser de les aimer.",
+   "source": "https://afrolegends.com/2023/09/27/proverbe-peul-sur-les-parents-fula-proverb-on-parents/"
+  },
+  {
+   "pays": "GW",
+   "groupe_ethnique": "Kriol (créole bissau-guinéen)",
+   "contenu": "La fourmi va lentement, mais elle arrive.",
+   "explication": "Avancer sans hâte mais sans relâche mène au but plus sûrement que la précipitation.",
+   "source": "H. C. Cabral, « Expressão cultural nos provérbios tradicionais da Guiné-Bissau », África e Africanidades n° 30, 2019 (d'après H. H. do Couto, Provérbios crioulos da Guiné-Bissau) : https://www.africaeafricanidades.com.br/documentos/0010052019.pdf"
+  },
+  {
+   "pays": "GW",
+   "groupe_ethnique": "Kriol (créole bissau-guinéen)",
+   "contenu": "Le remède que tu refuses à ta plaie, ne l'applique pas à celle d'autrui.",
+   "explication": "N'impose pas aux autres ce que tu refuserais de subir toi-même.",
+   "source": "H. C. Cabral, África e Africanidades n° 30, 2019 : https://www.africaeafricanidades.com.br/documentos/0010052019.pdf"
+  },
+  {
+   "pays": "GW",
+   "groupe_ethnique": "Kriol (créole bissau-guinéen)",
+   "contenu": "Qui a du poil aux jambes ne traverse pas le feu.",
+   "explication": "Évite les situations où ta propre faiblesse te met directement en danger.",
+   "source": "H. C. Cabral, África e Africanidades n° 30, 2019 : https://www.africaeafricanidades.com.br/documentos/0010052019.pdf"
+  },
+  {
+   "pays": "LR",
+   "groupe_ethnique": "Jabo (kru)",
+   "contenu": "Quand l'arbre aura grandi, tu y attacheras ta vache.",
+   "explication": "On ne s'appuie sur quelqu'un qu'une fois qu'il a acquis assez d'expérience pour tenir.",
+   "source": "https://afrolegends.com/2016/03/04/proverbe-sur-lexperience-proverb-on-experience/"
+  },
+  {
+   "pays": "LR",
+   "groupe_ethnique": "Jabo (kru)",
+   "contenu": "Le coq étranger chante dès son arrivée au village.",
+   "explication": "Celui qui a du poids se fait entendre et prend ses aises partout où il arrive.",
+   "source": "https://afrolegends.com/2019/06/26/proverbe-liberien-sur-les-grands-hommes-liberian-proverb-on-big-men/"
+  },
+  {
+   "pays": "LR",
+   "groupe_ethnique": "Vaï",
+   "contenu": "Qu'on l'aime ou non, l'éléphant poursuit sa croissance.",
+   "explication": "Ce qui est bon finit par s'imposer, même contre l'hostilité de ceux qu'il dérange.",
+   "source": "https://afrolegends.com/2025/12/17/le-bien-triomphe-toujours-good-always-triumphs/"
+  },
+  {
+   "pays": "SL",
+   "groupe_ethnique": "Mendé",
+   "contenu": "Même amaigri, l'éléphant ne s'aventure pas sur un pont de lianes.",
+   "explication": "Même affaibli, on garde le bon sens de ne pas risquer sa vie sans nécessité.",
+   "source": "https://afrolegends.com/2025/12/10/bon-sens-common-sense/"
+  },
+  {
+   "pays": "SL",
+   "groupe_ethnique": "Krio",
+   "contenu": "Qui se fait paillasson finit piétiné.",
+   "explication": "Celui qui se laisse toujours faire invite les autres à le traiter sans respect.",
+   "source": "https://en.wikiquote.org/wiki/Krio_proverbs (E. Lewis-Coker, Creoles of Sierra Leone Proverbs, AuthorHouse, 2018, p. 66)"
+  },
+  {
+   "pays": "SL",
+   "groupe_ethnique": "Mendé",
+   "contenu": "Le chien amoureux ne craint pas la pluie.",
+   "explication": "L'amour rend aveugle aux obstacles : on brave tout pour rejoindre l'être aimé.",
+   "source": "https://afriprov.tangaza.ac.ke/?p=325"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Haoussa",
+   "contenu": "Aussi longue que soit la nuit, l'aube finira par poindre.",
+   "explication": "Les épreuves ont une fin ; il faut tenir jusqu'à ce que la situation s'éclaircisse.",
+   "source": "https://afrolegends.com/2024/11/07/les-epreuves-ne-durent-pas-toujours-trials-dont-last-forever/",
+   "pays_partage": "NE"
+  },
+  {
+   "pays": "NE",
+   "groupe_ethnique": "Haoussa",
+   "contenu": "L'homme est un piment : qui n'y a pas goûté ignore sa brûlure.",
+   "explication": "On ne juge pas la force de quelqu'un avant de l'avoir vu à l'œuvre.",
+   "source": "https://afrolegends.com/2024/06/13/ne-sous-estimez-personne-dont-underestimate-anyone/"
+  },
+  {
+   "pays": "NE",
+   "groupe_ethnique": "Haoussa",
+   "contenu": "Quand le propriétaire du lit veut dormir, l'invité roule sa natte.",
+   "explication": "Quand le maître des lieux revient, celui qui profitait de sa place doit la lui rendre.",
+   "source": "https://afrolegends.com/2024/11/13/place-au-proprietaire-make-way-for-the-owner/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Yoruba",
+   "contenu": "Personne ne peut déraciner l'arbre que Dieu a planté.",
+   "explication": "Ce que la volonté divine a établi, aucune main humaine ne parvient à le défaire.",
+   "source": "https://afrolegends.com/2023/06/08/proverbe-yoruba-sur-dieu-le-seul-pouvoir-yoruba-proverb-on-god-the-only-power/",
+   "pays_partage": "NG"
+  },
+  {
+   "pays": "NG",
+   "groupe_ethnique": "Yoruba",
+   "contenu": "Celui qui attend la chance risque d'attendre un an.",
+   "explication": "Compter sur le hasard fait perdre son temps : mieux vaut agir que l'espérer.",
+   "source": "https://afrolegends.com/2025/01/01/take-a-leap-of-faith/"
+  },
+  {
+   "pays": "NG",
+   "groupe_ethnique": "Igbo",
+   "contenu": "L'oiseau qui quitte le sol pour une fourmilière reste à terre.",
+   "explication": "Un petit déplacement ne change rien au fond : on demeure au même niveau qu'avant.",
+   "source": "https://afrolegends.com/2022/10/26/proverbe-nigerian-nigerian-proverb/"
+  },
+  {
+   "pays": "TG",
+   "groupe_ethnique": "Ewe",
+   "contenu": "Quand la bouche est pleine, la barbe ramasse les miettes.",
+   "explication": "La gourmandise finit toujours par salir et ridiculiser celui qui s'y abandonne.",
+   "source": "https://afrolegends.com/2020/02/05/proverbe-ewe-sur-la-gourmandise-ewe-proverb-on-greediness/"
+  },
+  {
+   "pays": "TG",
+   "groupe_ethnique": "Ewe",
+   "contenu": "Qui a de l'eau dans la bouche ne souffle pas sur le feu.",
+   "explication": "On ne peut pas mener deux actions contraires à la fois : il faut choisir.",
+   "source": "https://afrolegends.com/2018/02/22/proverbe-sur-faire-les-choses-parallelement-proverb-on-multitasking/"
+  },
+  {
+   "pays": "TG",
+   "groupe_ethnique": "Mina (gen)",
+   "contenu": "L'œil a beau regarder l'arachide, il ne peut pas la manger.",
+   "explication": "Se dit à l'envieux : tu peux convoiter ce que j'ai, tu ne t'en empareras pas.",
+   "source": "https://afrolegends.com/2020/07/22/que-dit-on-a-lennemi-what-do-we-say-to-the-ennemy/"
+  },
+  {
+   "pays": "BJ",
+   "groupe_ethnique": "Fon",
+   "contenu": "Avant de réclamer un siège, regarde comment sont assis tes hôtes.",
+   "explication": "Le visiteur observe les usages de ceux qui l'accueillent avant de leur demander quoi que ce soit.",
+   "source": "M. Dujarier, « Les proverbes fon (Sud-Bénin). Sagesse d'un peuple », proverbe n° 367 : https://sourceschretiennes.org/sites/default/files/documents/proverbes%20fon%20M.%20Dujarier.pdf"
+  },
+  {
+   "pays": "BJ",
+   "groupe_ethnique": "Fon",
+   "contenu": "Un regard mauvais n'a jamais tué le margouillat sur son mur.",
+   "explication": "La haine ou l'envie des autres ne suffisent pas à abattre celui qui en est la cible.",
+   "source": "M. Dujarier, « Les proverbes fon (Sud-Bénin). Sagesse d'un peuple » : https://sourceschretiennes.org/sites/default/files/documents/proverbes%20fon%20M.%20Dujarier.pdf"
+  },
+  {
+   "pays": "BJ",
+   "groupe_ethnique": "Fon",
+   "contenu": "Le cultivateur n'a pas semé de farine : il a labouré son champ.",
+   "explication": "Aucun résultat n'arrive tout prêt ; il faut d'abord accomplir le long travail de base.",
+   "source": "M. Dujarier, « Les proverbes fon (Sud-Bénin). Sagesse d'un peuple », proverbe n° 348 : https://sourceschretiennes.org/sites/default/files/documents/proverbes%20fon%20M.%20Dujarier.pdf"
+  },
+  {
+   "pays": "CV",
+   "groupe_ethnique": "Cap-verdiens (kriolu)",
+   "contenu": "Le veau docile tète toutes les vaches du champ.",
+   "explication": "Avec de la douceur et de bonnes manières, on obtient ce que l'on veut de chacun.",
+   "source": "Ministério da Educação de Cabo Verde, Caderno experimental de História e Geografia de Cabo Verde, 6º ano, 2020 (d'après L. Romano, Cabo Verde – Renascença de uma civilização no Atlântico Médio, 1970, p. 70) : https://minedu.gov.cv/media/manuais/2020/10/07/Caderno_Experimental_Hist%C3%B3ria_e_Geografia_de_Cabo_Verde_6%C2%BA_Ano.pdf"
+  },
+  {
+   "pays": "CV",
+   "groupe_ethnique": "Cap-verdiens (kriolu)",
+   "contenu": "Qui a les doigts n'a pas la bague.",
+   "explication": "La chance tombe souvent sur ceux qui ne savent pas en profiter, et manque à ceux qui sauraient.",
+   "source": "Ministério da Educação de Cabo Verde, Caderno experimental de História e Geografia de Cabo Verde, 6º ano, 2020 : https://minedu.gov.cv/media/manuais/2020/10/07/Caderno_Experimental_Hist%C3%B3ria_e_Geografia_de_Cabo_Verde_6%C2%BA_Ano.pdf"
+  },
+  {
+   "pays": "CV",
+   "groupe_ethnique": "Cap-verdiens (kriolu)",
+   "contenu": "Les jurons ne font qu'engraisser le voleur.",
+   "explication": "Celui qui jure le plus fort de sa bonne foi est souvent celui qui ment le plus.",
+   "source": "Ministério da Educação de Cabo Verde, Caderno experimental de História e Geografia de Cabo Verde, 6º ano, 2020 : https://minedu.gov.cv/media/manuais/2020/10/07/Caderno_Experimental_Hist%C3%B3ria_e_Geografia_de_Cabo_Verde_6%C2%BA_Ano.pdf"
+  },
+  {
+   "pays": "ST",
+   "groupe_ethnique": "Forros (forro)",
+   "contenu": "La sardine est maigre, mais c'est un poisson de qualité.",
+   "explication": "La petite taille ou l'apparence modeste n'enlève rien à la vraie valeur d'une chose.",
+   "source": "N. Czopek, « Sandjá sá mlágo magi ê sa pichi gôdo », Studia Iberystyczne 21, 2022, p. 187 : https://doi.org/10.12797/SI.21.2022.21.10"
+  },
+  {
+   "pays": "ST",
+   "groupe_ethnique": "Forros (forro)",
+   "contenu": "La chance tient dans la paume de la main.",
+   "explication": "À celui que le sort favorise, tout réussit comme si la fortune lui était déjà acquise.",
+   "source": "N. Czopek, Studia Iberystyczne 21, 2022, p. 194 (véssu « Sótxi sa sala món », d'après Santo 1998) : https://doi.org/10.12797/SI.21.2022.21.10"
+  },
+  {
+   "pays": "ST",
+   "groupe_ethnique": "Forros (forro)",
+   "contenu": "L'enfant peut mourir, le compérage ne se défait pas.",
+   "explication": "Les liens tissés entre deux familles survivent à la disparition de ce qui les a fait naître.",
+   "source": "N. Czopek, Studia Iberystyczne 21, 2022, p. 194 (véssu « Mina pô môlê, cumá cu cumá na ca blagá fa », d'après Santo 1998) : https://doi.org/10.12797/SI.21.2022.21.10"
+  },
+  {
+   "pays": "MR",
+   "groupe_ethnique": "Maures (hassanya)",
+   "contenu": "Si l'on te vante les pâturages d'ailleurs, continue de faire paître ton troupeau.",
+   "explication": "Ne te laisse pas séduire par l'herbe d'ailleurs ; prends soin de ce que tu possèdes.",
+   "source": "https://afrolegends.com/2017/12/21/proverbe-sur-limmigration-et-la-convoitise-proverb-on-immigration-and-coveting/"
+  },
+  {
+   "pays": "MR",
+   "groupe_ethnique": "Maures (hassanya)",
+   "contenu": "Fuis la compagnie du menteur ; si tu ne peux le fuir, ne le crois pas.",
+   "explication": "Tiens-toi loin des menteurs, ou du moins ne leur accorde jamais ta confiance.",
+   "source": "https://afrolegends.com/2019/10/14/proverbe-sur-les-menteurs-proverb-on-liars/"
+  },
+  {
+   "pays": "MR",
+   "groupe_ethnique": "Toucouleurs (pulaar)",
+   "contenu": "La parole est une eau qui coule : on ne la ramasse pas avec les doigts.",
+   "explication": "Une parole prononcée ne se reprend pas ; il faut réfléchir avant de parler.",
+   "source": "https://afrolegends.com/2019/09/25/proverbe-sur-trop-parler-proverb-on-talking-too-much/"
+  },
+  {
+   "pays": "TD",
+   "groupe_ethnique": "Kanouri",
+   "contenu": "Envoie quelqu'un à ta place : tes pieds se reposeront, ton cœur non.",
+   "explication": "Déléguer une tâche épargne la fatigue, mais pas l'inquiétude de la voir mal accomplie.",
+   "source": "https://afrolegends.com/2017/03/13/proverbe-tchadien-sur-deleguer-les-choses-chadian-proverb-on-delegating/"
+  },
+  {
+   "pays": "TD",
+   "groupe_ethnique": "Kanouri",
+   "contenu": "Même la nuit, le lait reste blanc.",
+   "explication": "La nature d'une chose ne dépend pas du regard : elle demeure même quand l'ombre la cache.",
+   "source": "https://afrolegends.com/2019/03/20/proverbe-bornu-sur-les-choses-invariables-bornu-proverb-on-unalterable-facts/"
+  },
+  {
+   "pays": "TD",
+   "groupe_ethnique": "Kanouri",
+   "contenu": "L'âne n'a pas reçu de cornes, et c'est tant mieux.",
+   "explication": "Heureusement que les brutaux n'ont pas toujours les moyens de nuire à la mesure de leur humeur.",
+   "source": "https://afrolegends.com/2026/05/13/gods-wisdom/"
+  },
+  {
+   "pays": "CM",
+   "groupe_ethnique": "Douala",
+   "contenu": "Le léopard rentre ses griffes en terre étrangère.",
+   "explication": "Loin de chez soi ou pour séduire, on cache volontiers ses défauts et sa vraie nature.",
+   "source": "https://afrolegends.com/2026/03/18/avant-le-mariage-before-marriage/"
+  },
+  {
+   "pays": "CM",
+   "groupe_ethnique": "Douala",
+   "contenu": "On lâche vite le couteau saisi par la lame.",
+   "explication": "Qui s'attaque à plus fort que lui comprend vite qu'il doit renoncer.",
+   "source": "https://afrolegends.com/2019/01/10/proverbe-douala-sur-la-sagesse-duala-proverb-on-wisdom/"
+  },
+  {
+   "pays": "CM",
+   "groupe_ethnique": "Bamiléké",
+   "contenu": "Le vent n'arrache jamais la queue de la poule.",
+   "explication": "Celui qui menace peut faire du bruit et intimider, il ne peut pas vraiment te nuire.",
+   "source": "https://afrolegends.com/2024/01/24/proverbe-bamileke-sur-lintimidation-bamileke-proverb-on-intimidation/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Myènè (mpongwè)",
+   "contenu": "Une seule dent cariée finit par gâter toute la mâchoire.",
+   "explication": "Un mauvais compagnon finit par corrompre tout le groupe qui l'entoure.",
+   "source": "https://afrolegends.com/2026/02/25/le-choix-dune-compagnone-the-choice-of-a-companion/",
+   "pays_partage": "GA"
+  },
+  {
+   "pays": "GA",
+   "groupe_ethnique": "Ambede",
+   "contenu": "Quand tu portes un panier d'œufs, ne danse pas.",
+   "explication": "Quand on a la charge de choses fragiles, il faut rester prudent et mesuré.",
+   "source": "https://afrolegends.com/2017/10/06/proverbe-sur-lattention-proverb-on-attentiveness/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Ambede",
+   "contenu": "Le rat et le serpent ne font jamais bon ménage.",
+   "explication": "Certaines natures sont incompatibles : inutile de vouloir les faire vivre ensemble.",
+   "source": "https://afrolegends.com/2026/08/26/discorde-discord/",
+   "pays_partage": "GA"
+  },
+  {
+   "pays": "GQ",
+   "groupe_ethnique": "Fang",
+   "contenu": "On ne montre pas le chemin au vieux gorille.",
+   "explication": "On n'apprend rien à celui que l'expérience a déjà formé ; il connaît sa route.",
+   "source": "https://afrolegends.com/2016/07/13/proverbe-fang-sur-lexperience-fang-proverb-on-experience-2/"
+  },
+  {
+   "pays": "GQ",
+   "groupe_ethnique": "Fang",
+   "contenu": "Les papillons sucent la canne à sucre et fuient le piment.",
+   "explication": "Chacun recherche ce qui lui est agréable et se détourne de ce qui le fait souffrir.",
+   "source": "https://afrolegends.com/2026/07/23/sweet-vs-hot-preference/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Fang",
+   "contenu": "Un piège à rat ne retient pas l'éléphant.",
+   "explication": "Une petite querelle n'a pas de prise sur un grand personnage.",
+   "source": "https://afrolegends.com/2023/09/01/proverbe-sur-un-piege-proverb-on-a-trap/",
+   "pays_partage": "GQ"
+  },
+  {
+   "pays": "CF",
+   "groupe_ethnique": "Ngbandi",
+   "contenu": "Dire bonjour à quelqu'un n'est pas encore être son ami.",
+   "explication": "Une simple politesse ne suffit pas à faire naître une véritable amitié.",
+   "source": "https://afrolegends.com/2023/07/26/debut-damitie-beginning-of-friendship/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Ngbandi",
+   "contenu": "Pour régler une grande palabre, on ne vient pas avec des noix de cola.",
+   "explication": "Un conflit grave exige bien davantage que de petits gestes de bonne volonté.",
+   "source": "https://afrolegends.com/2021/09/29/comment-resoudre-de-grandes-palabres-how-to-resolve-disputes/",
+   "pays_partage": "CF"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Zandé",
+   "contenu": "L'amour et la haine sont tous deux enfants du vin.",
+   "explication": "L'ivresse peut aussi bien rapprocher les gens que les dresser les uns contre les autres.",
+   "source": "https://afrolegends.com/2025/04/30/amour-et-haine-love-and-hate/",
+   "pays_partage": "CF"
+  },
+  {
+   "pays": "CG",
+   "groupe_ethnique": "Lari",
+   "contenu": "Il n'y a pas de cachette à la surface de l'eau.",
+   "explication": "Rien ne reste caché bien longtemps : ce qu'on dissimule finit toujours par se voir.",
+   "source": "https://afrolegends.com/2023/12/06/proverbe-lari-sur-les-secrets-lari-proverb-on-secrets/"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Kongo",
+   "contenu": "On lance des pierres à l'arbre qui porte des fruits.",
+   "explication": "Plus on réussit ou détient de pouvoir, plus on attire convoitises et critiques.",
+   "source": "https://afrolegends.com/2015/04/13/proverbe-sur-le-riche-proverb-on-the-rich/",
+   "pays_partage": "CG"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Yombe (kongo)",
+   "contenu": "Le faux pas de celui qui marche devant avertit ceux qui suivent.",
+   "explication": "Les erreurs de ceux qui nous précèdent nous apprennent à éviter les mêmes pièges.",
+   "source": "https://afrolegends.com/2024/07/10/un-homme-avertit-en-vaut-2-forewarned-is-forearmed/",
+   "pays_partage": "CG"
+  },
+  {
+   "pays": "CD",
+   "groupe_ethnique": "Mongo",
+   "contenu": "Tu es encore dans l'eau et tu essores déjà tes habits.",
+   "explication": "Il ne faut pas crier victoire tant que l'affaire n'est pas réellement terminée.",
+   "source": "https://afrolegends.com/2024/07/24/ne-vous-declarez-pas-vainqueur-trop-tot-dont-declare-yourself-winner-too-soon/"
+  },
+  {
+   "pays": "CD",
+   "groupe_ethnique": "Ntomba",
+   "contenu": "La pluie ne se gêne pas : elle mouille même la belle-mère.",
+   "explication": "La justice doit frapper chacun de la même façon, sans égard pour son rang.",
+   "source": "https://afrolegends.com/2024/10/10/limpartialite-impartiality/"
+  },
+  {
+   "pays": "CD",
+   "groupe_ethnique": "Mongo",
+   "contenu": "La blessure d'une parole ne guérit pas.",
+   "explication": "Les mots qui font mal laissent une trace que le temps n'efface pas.",
+   "source": "https://afrolegends.com/2023/07/05/proverbe-congolais-sur-les-paroles-blessantes-congolese-proverb-on-hurtful-words/"
+  },
+  {
+   "pays": "AO",
+   "groupe_ethnique": "Ambundu (kimbundu)",
+   "contenu": "L'éléphant naît avec ses chaussures.",
+   "explication": "L'enfant d'une famille aisée possède dès sa naissance ce que d'autres doivent gagner.",
+   "source": "https://afrolegends.com/2017/11/15/proverbe-angolais-sur-la-richesse-angolan-proverb-on-wealth/"
+  },
+  {
+   "pays": "AO",
+   "groupe_ethnique": "Ovimbundu (umbundu)",
+   "contenu": "Qui a été trempé par l'orage ne craint plus la bruine.",
+   "explication": "Celui qui a traversé de grandes épreuves n'est plus atteint par les petites.",
+   "source": "https://afrolegends.com/2017/09/21/proverbe-sur-lexperience-acquise-avec-lage-proverb-on-experience-through-age/"
+  },
+  {
+   "pays": "AO",
+   "groupe_ethnique": "Ovimbundu (umbundu)",
+   "contenu": "On ne reproche pas à la punaise qu'on écrase de sentir mauvais.",
+   "explication": "Quand on a fait du tort à quelqu'un, on doit s'attendre à ce qu'il réagisse.",
+   "source": "https://afrolegends.com/2014/12/18/proverb-on-expecting-a-trial-for-wrongdoing-proverbe-sur-lattente-dun-proces/"
+  },
+  {
+   "pays": "BI",
+   "groupe_ethnique": "Rundi (kirundi)",
+   "contenu": "Maison dont rien ne sort, maison où rien n'entre.",
+   "explication": "Celui qui ne donne jamais rien finit par ne plus rien recevoir des autres.",
+   "source": "https://afrolegends.com/2018/11/27/proverbe-sur-lavarice-proverb-on-stinginess/"
+  },
+  {
+   "pays": "BI",
+   "groupe_ethnique": "Rundi (kirundi)",
+   "contenu": "Le crocodile sort du fleuve pour aller lécher la rosée.",
+   "explication": "Se dit de l'insatiable qui, même comblé, cherche encore à prendre davantage.",
+   "source": "https://afrolegends.com/2018/08/08/proverbe-burundais-burundi-proverb-on-having-enough/"
+  },
+  {
+   "pays": "BI",
+   "groupe_ethnique": "Rundi (kirundi)",
+   "contenu": "Qui reçoit de Dieu tend les deux mains.",
+   "explication": "Un bienfait s'accueille avec respect et reconnaissance, jamais à la légère.",
+   "source": "https://afrolegends.com/2024/12/24/gratitude/"
+  },
+  {
+   "pays": "DJ",
+   "groupe_ethnique": "Afar",
+   "contenu": "Les proverbes sont la crème de la langue.",
+   "explication": "Un proverbe bien choisi dit l'essentiel en peu de mots et donne toute sa saveur au discours.",
+   "source": "M. Schipper, Source of All Evil (1991), p. 13, citant Meier-Pfaller 1980 : https://scholarlypublications.universiteitleiden.nl/handle/1887/7802"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Somali (Issa)",
+   "contenu": "Qui dédaigne le conseil d'un frère finit par se briser le bras.",
+   "explication": "Négliger l'avis de ses proches expose à des malheurs qu'on aurait pu facilement éviter.",
+   "source": "« Talo walaal diide taagoogta ayuu kajabaa » : https://en.wikiquote.org/wiki/Somali_proverbs (H. Knowles, Welcome to Somalia, 2011, p. 84)",
+   "pays_partage": "DJ"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Somali (Issa)",
+   "contenu": "Les dents et la langue sont voisines, et pourtant elles se mordent.",
+   "explication": "Même entre proches surgissent des querelles, sans que le lien qui les unit soit rompu pour autant.",
+   "source": "« Ilko iyo carrab baa is-ugu dhow, wayna is-qaniinaan », M. Osman (2026) : https://blogs.timesofisrael.com/the-moving-shade-timeless-somali-wisdom-for-a-changing-world/",
+   "pays_partage": "DJ"
+  },
+  {
+   "pays": "ER",
+   "groupe_ethnique": "Tigrinya",
+   "contenu": "Quand on trie le grain, il en ressort pur.",
+   "explication": "Une querelle que l'on prend le temps d'examiner ensemble finit toujours par s'éclaircir.",
+   "source": "https://afriprov.tangaza.ac.ke/?p=320 (proverbe du mois, sept. 2006)"
+  },
+  {
+   "pays": "ER",
+   "groupe_ethnique": "Tigrinya",
+   "contenu": "Qui a eu peur d'un serpent s'enfuit devant une corde.",
+   "explication": "Une mauvaise expérience rend méfiant, même face à ce qui ne présente aucun danger réel.",
+   "source": "« bə-tämän zə-sänbädä, bə-ləḥṣi tädahlä », F. Busau, Comparative analysis of some Tigrinya proverbs, n° 25 : https://hrcak.srce.hr/file/402886"
+  },
+  {
+   "pays": "ER",
+   "groupe_ethnique": "Tigrinya",
+   "contenu": "Fuyant le lion, ils grimpent à l'arbre, où les attend un léopard.",
+   "explication": "En fuyant un danger, on se jette parfois dans un autre, plus redoutable encore.",
+   "source": "F. Busau, Comparative analysis of some Tigrinya proverbs, n° 26 : https://hrcak.srce.hr/file/402886"
+  },
+  {
+   "pays": "ET",
+   "groupe_ethnique": "Amhara",
+   "contenu": "Quand les toiles d'araignée s'unissent, elles ligotent un lion.",
+   "explication": "Des faibles qui s'unissent viennent à bout d'un adversaire bien plus puissant que chacun d'eux.",
+   "source": "« ድር ቢያብር አንበሳ ያስር » (dər biyabər anbäsa yasər) : https://sublearn.com/fr/learn/am/phrases/%E1%8B%B5%E1%88%AD-%E1%89%A2%E1%8B%AB%E1%89%A5%E1%88%AD-%E1%8A%A0%E1%8A%95%E1%89%A0%E1%88%B3-%E1%8B%AB%E1%88%B5%E1%88%AD"
+  },
+  {
+   "pays": "ET",
+   "groupe_ethnique": "Amhara",
+   "contenu": "Qui dédaigne la miette passe la nuit le ventre vide.",
+   "explication": "Mépriser les petites choses qu'on vous offre, c'est risquer de se retrouver sans rien du tout.",
+   "source": "« ቁራሽ የናቀ ጦሙን ያድራል », Boston University, African Language Program, Amharic Proverbs : https://www.bu.edu/africa/?p=7261"
+  },
+  {
+   "pays": "ET",
+   "groupe_ethnique": "Oromo",
+   "contenu": "Un ennemi sage vaut mieux qu'un ami insensé.",
+   "explication": "Mieux vaut avoir affaire à quelqu'un de réfléchi, même hostile, qu'à un proche dont la sottise vous nuit.",
+   "source": "G. Cotter, Proverbs and Sayings of the Oromo People of Ethiopia and Kenya (1992), n° 2598 : https://en.wikiquote.org/wiki/Oromo_proverbs"
+  },
+  {
+   "pays": "KE",
+   "groupe_ethnique": "Kikuyu",
+   "contenu": "Le bois qui attend le feu se moque de celui qui brûle.",
+   "explication": "On rit du malheur des autres sans voir que le même sort nous attend bientôt.",
+   "source": "« Ke rûtarara gathekaga ke riko », Macmillan/Barra, 1,000 Kikuyu proverbs (1960), p. 55 : https://en.wikiquote.org/wiki/Kikuyu_proverbs"
+  },
+  {
+   "pays": "KE",
+   "groupe_ethnique": "Kikuyu",
+   "contenu": "Un tronc qui flotte dans la rivière ne deviendra jamais un crocodile.",
+   "explication": "On ne change pas de nature profonde, même en vivant longtemps au milieu des autres.",
+   "source": "« Mũgogo wĩ rũũĩ ndũrĩ hĩndĩ ũgatwĩka kĩng'ang'i », https://afriprov.tangaza.ac.ke/tag/kikuyu (proverbe du mois, sept. 2012)"
+  },
+  {
+   "pays": "KE",
+   "groupe_ethnique": "Kikuyu",
+   "contenu": "Sur le chemin de l'être aimé, il n'y a pas de collines.",
+   "explication": "L'amour rend légers les efforts et fait oublier la fatigue de la route.",
+   "source": "« Kwa mwendwa gutiri irima », https://afriprov.tangaza.ac.ke/tag/kikuyu (proverbe du mois, août 2024)"
+  },
+  {
+   "pays": "KM",
+   "groupe_ethnique": "Comoriens (shimaore, shindzuani)",
+   "contenu": "La pierre que tu as vue en plein jour, tu ne buteras pas dessus le soir.",
+   "explication": "Un danger repéré à temps se laisse éviter : être averti, c'est déjà être protégé.",
+   "source": "« Ɓwe waliona mutsana uku kutsolikwala », ORELC : https://orelc.ac/academy/Resources/getResource/77"
+  },
+  {
+   "pays": "KM",
+   "groupe_ethnique": "Comoriens (shimaore, shindzuani)",
+   "contenu": "On ne court pas après la marée montante.",
+   "explication": "Certaines choses arrivent à leur heure ; il est vain de vouloir les presser.",
+   "source": "« Maji yajaya kaya endrelewa mɓiyo », ORELC : https://orelc.ac/academy/Resources/getResource/77"
+  },
+  {
+   "pays": "KM",
+   "groupe_ethnique": "Comoriens",
+   "contenu": "Un bel arbre ne reste pas longtemps dans la forêt.",
+   "explication": "Les êtres les meilleurs sont souvent ceux qui nous quittent les premiers.",
+   "source": "« Mdri mwema kauhoma msiruni », ORELC : https://orelc.ac/academy/Resources/getResource/77"
+  },
+  {
+   "pays": "MG",
+   "groupe_ethnique": "Malgaches",
+   "contenu": "Vivants, sous le même toit ; morts, dans le même tombeau.",
+   "explication": "Les liens de la famille unissent pour toute la vie, et même au-delà de la mort.",
+   "source": "« Velona iray trano, maty iray fasana », https://afriprov.tangaza.ac.ke/tag/malagasy (proverbe du mois, avril 2009)"
+  },
+  {
+   "pays": "MG",
+   "groupe_ethnique": "Malgaches",
+   "contenu": "Si l'arbre est devenu pirogue, c'est grâce à la terre où il a poussé.",
+   "explication": "Toute réussite doit beaucoup à ceux qui nous ont nourris et à la terre de nos origines.",
+   "source": "« Ny hazo no vanon-ko lakana, ny tany naniriany no tsara », J. A. Houlder, Ohabolana ou proverbes malgaches (1915)"
+  },
+  {
+   "pays": "MG",
+   "groupe_ethnique": "Malgaches",
+   "contenu": "L'avis de plusieurs porte loin.",
+   "explication": "Une décision mûrie à plusieurs voit plus loin que le jugement d'une seule personne.",
+   "source": "« Ny hevitry ny maro mahataka-davitra », J. A. Houlder, Ohabolana ou proverbes malgaches (1915)"
+  },
+  {
+   "pays": "MU",
+   "groupe_ethnique": "Créoles mauriciens",
+   "contenu": "Le moustique est petit, mais quand il chante, il remplit votre oreille.",
+   "explication": "Une personne modeste peut se faire entendre et peser bien plus qu'on ne l'imagine.",
+   "source": "« Moustique pitit ; mes l'hère li çanté vous zoréye plein », L. Hearn, Gombo Zhèbes (1885), n° 214, d'après Baissac : https://archive.org/details/gombozhbeslitt00hearuoft"
+  },
+  {
+   "pays": "MU",
+   "groupe_ethnique": "Créoles mauriciens",
+   "contenu": "Ne remuez pas le fumier sec.",
+   "explication": "Il vaut mieux ne pas ressortir les vieux scandales que tout le monde avait oubliés.",
+   "source": "« Napas rémié fimié sec », L. Hearn, Gombo Zhèbes (1885), n° 216 : https://archive.org/details/gombozhbeslitt00hearuoft"
+  },
+  {
+   "pays": "MU",
+   "groupe_ethnique": "Créoles mauriciens",
+   "contenu": "Les yeux n'ont pas de frontière.",
+   "explication": "Chacun a le droit de regarder et d'admirer, quels que soient son rang ou sa condition.",
+   "source": "« Lizié napas éna balizaze », L. Hearn, Gombo Zhèbes (1885), n° 183 : https://archive.org/details/gombozhbeslitt00hearuoft"
+  },
+  {
+   "pays": "RW",
+   "groupe_ethnique": "Banyarwanda",
+   "contenu": "Qui ne parle pas à son père ne saura jamais ce qu'a dit son grand-père.",
+   "explication": "La sagesse des anciens ne se transmet que par le dialogue entre les générations.",
+   "source": "P. Rusesabagina, An Ordinary Man (2006), ch. 10 : https://en.wikiquote.org/wiki/Rwandan_proverbs"
+  },
+  {
+   "pays": "RW",
+   "groupe_ethnique": "Banyarwanda",
+   "contenu": "Qui veut posséder des vaches doit dormir aux champs avec elles.",
+   "explication": "Toute richesse se gagne au prix d'efforts et de sacrifices quotidiens.",
+   "source": "P. Rusesabagina, An Ordinary Man (2006), ch. 10 : https://en.wikiquote.org/wiki/Rwandan_proverbs"
+  },
+  {
+   "pays": "RW",
+   "groupe_ethnique": "Banyarwanda",
+   "contenu": "Le message est confié à tous, mais seuls ceux qu'il vise le comprennent.",
+   "explication": "Un propos voilé n'atteint que la personne visée ; les autres n'y entendent rien.",
+   "source": "D. G. McNeil Jr., « Killer Songs », The New York Times, 17 mars 2002 : https://en.wikiquote.org/wiki/Rwandan_proverbs"
+  },
+  {
+   "pays": "SC",
+   "groupe_ethnique": "Créoles seychellois",
+   "contenu": "Garde ta langue pour manger ton riz.",
+   "explication": "Mieux vaut savoir se taire et garder un secret que répandre des rumeurs.",
+   "source": "« Gard lalang pour manz diri », P. T. Choppy, Attitudes to slavery and race in Seychellois Creole oral literature (2018), p. 86 : https://etheses.bham.ac.uk/id/eprint/8082/"
+  },
+  {
+   "pays": "SC",
+   "groupe_ethnique": "Créoles seychellois",
+   "contenu": "La sterne blanche n'abandonne jamais son badamier.",
+   "explication": "On finit toujours par revenir vers les siens, malgré les brouilles ou les longues absences.",
+   "source": "« Golan pa fer serman pye bodanmyen », P. T. Choppy (2018), p. 87, d'après E. Meriton : https://etheses.bham.ac.uk/id/eprint/8082/"
+  },
+  {
+   "pays": "SC",
+   "groupe_ethnique": "Créoles seychellois",
+   "contenu": "Plus un chien est maigre, plus il a de puces.",
+   "explication": "Les malheurs s'acharnent souvent sur ceux qui sont déjà les plus faibles.",
+   "source": "« Pli en lisyen i meg, pli pis i antour li », P. T. Choppy (2018), p. 91 : https://etheses.bham.ac.uk/id/eprint/8082/"
+  },
+  {
+   "pays": "SO",
+   "groupe_ethnique": "Somali",
+   "contenu": "Être sans savoir, c'est être sans lumière.",
+   "explication": "L'ignorance laisse dans l'obscurité ; seule l'instruction éclaire les choix de la vie.",
+   "source": "« Aqoon la'aani waa iftiin la'aan » : https://folklore.usc.edu/tag/somali/"
+  },
+  {
+   "pays": "SO",
+   "groupe_ethnique": "Somali",
+   "contenu": "C'est l'eau bue dans le creux de ses propres mains qui désaltère.",
+   "explication": "On n'est jamais si bien servi que par soi-même : il faut d'abord compter sur ses propres forces.",
+   "source": "« Biyo sacabbadaada lagaga dhergaa », M. Osman (2026) : https://blogs.timesofisrael.com/the-moving-shade-timeless-somali-wisdom-for-a-changing-world/"
+  },
+  {
+   "pays": "SO",
+   "groupe_ethnique": "Somali",
+   "contenu": "Celui qui a mangé chez autrui en devient timide.",
+   "explication": "Accepter les faveurs de quelqu'un, c'est perdre un peu de sa liberté de parole envers lui.",
+   "source": "« Nin wax cunay xishood », OMIMEE's English-Somali Dictionary (1993), p. 11 : https://en.wikiquote.org/wiki/Somali_proverbs"
+  },
+  {
+   "pays": "SS",
+   "groupe_ethnique": "Dinka",
+   "contenu": "Un ami est quelqu'un avec qui l'on partage le chemin.",
+   "explication": "L'amitié véritable se prouve en marchant ensemble, dans les bons comme dans les mauvais jours.",
+   "source": "https://afriprov.tangaza.ac.ke/?p=7283 (proverbe du mois, juin 2022)"
+  },
+  {
+   "pays": "SS",
+   "groupe_ethnique": "Nuer",
+   "contenu": "Il n'y a pas de grandes cornes : ce sont toutes des cornes.",
+   "explication": "Chacun mérite le même respect, quelle que soit son apparence ou sa position sociale.",
+   "source": "« Thilɛ dit tuɔ̱ŋ », https://afriprov.tangaza.ac.ke/?p=6766 (proverbe du mois, juillet 2020)"
+  },
+  {
+   "pays": "SS",
+   "groupe_ethnique": "Lopit",
+   "contenu": "Le rat a creusé la terre pour s'y cacher.",
+   "explication": "Quand les adversaires se multiplient, il faut savoir se ménager une issue pour leur échapper.",
+   "source": "B. B. Chelo, A Collection of 100 Lopit (South Sudan) Proverbs (2020) : https://afriprov.tangaza.ac.ke/wp-content/uploads/2008/11/ebooks_benon_2019.pdf"
+  },
+  {
+   "pays": "TZ",
+   "groupe_ethnique": "Swahili",
+   "contenu": "Une conscience pure est une couche bien douce.",
+   "explication": "Celui qui n'a rien à se reprocher dort en paix, sans inquiétude ni remords.",
+   "source": "« Dhamiri safi ni tandiko laini » : http://swahiliproverbs.afrst.illinois.edu/god%20and%20religion.html"
+  },
+  {
+   "pays": "TZ",
+   "groupe_ethnique": "Swahili",
+   "contenu": "Si la fondation penche, n'accuse pas le mur qui s'effondre.",
+   "explication": "Un échec a souvent sa cause dans un départ mal préparé, non dans ce qui a cédé en dernier.",
+   "source": "« Msingi ukiinama hauna nguvu ; usiushtaki ukuta ukianguka » : http://swahiliproverbs.afrst.illinois.edu/ambition.html"
+  },
+  {
+   "pays": "TZ",
+   "groupe_ethnique": "Swahili",
+   "contenu": "La peau du léopard est belle à voir, mais au-dedans se cache un ennemi.",
+   "explication": "Une belle apparence peut cacher un être dangereux ; il ne faut pas se fier aux dehors.",
+   "source": "« Ngozi ya chui uzuri kwa macho, ndani adui » : http://swahiliproverbs.afrst.illinois.edu/appearance.html"
+  },
+  {
+   "pays": "UG",
+   "groupe_ethnique": "Ganda",
+   "contenu": "Qui n'a jamais voyagé croit que sa mère est la seule bonne cuisinière.",
+   "explication": "Sans connaître le monde, on juge tout à l'aune de ce qu'on a toujours connu.",
+   "source": "« Atannayita : y'atenda nnyina obufumbi », https://afriprov.tangaza.ac.ke (proverbe du mois, août 1998)"
+  },
+  {
+   "pays": "UG",
+   "groupe_ethnique": "Ganda",
+   "contenu": "On redresse le fer tant qu'il est encore chaud.",
+   "explication": "C'est dans la jeunesse qu'on forme et corrige le plus facilement une personne.",
+   "source": "« Ekyuma kigololwa kikyali kyokya », F. Walser, Luganda Proverbs (1982)"
+  },
+  {
+   "pays": "UG",
+   "groupe_ethnique": "Ganda",
+   "contenu": "L'eau renversée ne se ramasse plus.",
+   "explication": "Ce qui est fait ne peut être défait ; inutile de ressasser une erreur passée.",
+   "source": "« Amazzi agayiise tegayoleka », F. Walser, Luganda Proverbs (1982)"
+  },
+  {
+   "pays": "DZ",
+   "groupe_ethnique": "Arabes algériens",
+   "contenu": "Traverse l'oued qui gronde, jamais l'oued silencieux.",
+   "explication": "Il faut se méfier davantage des gens taiseux que de ceux qui expriment ouvertement leur colère.",
+   "source": "« جوز على الواد الهادر ولا تجوز على الواد الساكت », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "DZ",
+   "groupe_ethnique": "Arabes algériens",
+   "contenu": "L'amour vient de bon gré, jamais sous la menace de l'épée.",
+   "explication": "L'affection ne s'impose pas par la force ; elle ne peut naître que librement.",
+   "source": "« المحبة تجي بالكيف ماشي بالسيف », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "DZ",
+   "groupe_ethnique": "Arabes algériens",
+   "contenu": "Qui veut tout garder finit par tout laisser.",
+   "explication": "À vouloir tout obtenir sans jamais rien céder, on risque de tout perdre.",
+   "source": "« اللي بغاها قاع خلها قاع », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "EG",
+   "groupe_ethnique": "Arabes égyptiens",
+   "contenu": "Celui qui cuisine le poison finit par y goûter.",
+   "explication": "Le mal qu'on prépare pour nuire aux autres se retourne tôt ou tard contre son auteur.",
+   "source": "« طباخ السم بيدوقه », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": null,
+   "groupe_ethnique": "Arabes égyptiens",
+   "contenu": "C'est l'eau qui dément le plongeur.",
+   "explication": "Les vantardises ne valent rien : c'est l'épreuve des faits qui révèle la vraie valeur de chacun.",
+   "source": "« المية تكدب الغطاس », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark",
+   "pays_partage": "EG"
+  },
+  {
+   "pays": "EG",
+   "groupe_ethnique": "Arabes égyptiens",
+   "contenu": "Aux yeux de sa mère, le singe est une gazelle.",
+   "explication": "L'amour qu'on porte à un proche embellit tout et empêche de voir ses défauts.",
+   "source": "« القرد في عين أمه غزال », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "LY",
+   "groupe_ethnique": "Arabes libyens",
+   "contenu": "Mêle-toi au son, et les poules viendront te picorer.",
+   "explication": "Qui fréquente de mauvaises compagnies finit par en subir le même sort.",
+   "source": "« خلط روحك مع النخالة يبربشك الدجاج », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "LY",
+   "groupe_ethnique": "Arabes libyens",
+   "contenu": "Sois indulgent pour l'hôte : visite et repars vite.",
+   "explication": "Un invité avisé ne s'attarde pas, pour ne pas devenir un fardeau pour celui qui le reçoit.",
+   "source": "« ارحم من زار وخفّف », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "LY",
+   "groupe_ethnique": "Arabes libyens",
+   "contenu": "Compte-moi comme ton frère, mais traite avec moi comme avec ton ennemi.",
+   "explication": "En affaires, l'amitié ne doit pas empêcher des comptes clairs et rigoureux.",
+   "source": "« احسبني كيف خوك، وعاملني كيف عدوك », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "MA",
+   "groupe_ethnique": "Arabes marocains",
+   "contenu": "Un seul poisson pourri gâte toute la cargaison.",
+   "explication": "Un seul élément corrompu suffit à gâter tout un groupe qui était sain.",
+   "source": "« حوتة وحدة تخنز الشواري », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "MA",
+   "groupe_ethnique": "Arabes marocains",
+   "contenu": "Le lever matinal s'achète au prix de l'or.",
+   "explication": "Se lever tôt pour travailler est une richesse qui rapporte autant que l'or.",
+   "source": "« الفياق بكري بالذهب مشري », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "MA",
+   "groupe_ethnique": "Arabes marocains",
+   "contenu": "Que savent les ânes du gingembre ?",
+   "explication": "Celui qui ignore la valeur d'une chose précieuse est incapable de l'apprécier.",
+   "source": "« اش عرف الحمير في سكينجبير », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "SD",
+   "groupe_ethnique": "Arabes soudanais",
+   "contenu": "Le chien aboie et le chameau passe son chemin.",
+   "explication": "Qui avance sûr de son droit ne s'arrête pas aux critiques ni aux jalousies.",
+   "source": "« الكلب ينبح والجمل يفوت », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "SD",
+   "groupe_ethnique": "Arabes soudanais",
+   "contenu": "Mieux vaut la bouillie de l'homme souriant que le festin de l'homme renfrogné.",
+   "explication": "Un petit don offert avec chaleur vaut plus qu'un grand présent donné à contrecœur.",
+   "source": "« بليلة المباشر ولا ضبيحة المكاشر », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "SD",
+   "groupe_ethnique": "Arabes soudanais",
+   "contenu": "Les bâtonnets de khôl finissent par user la montagne de khôl.",
+   "explication": "Les petites dépenses répétées finissent par épuiser les plus grandes richesses.",
+   "source": "« جبل الكُحل هدنوا المراويد », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "TN",
+   "groupe_ethnique": "Arabes tunisiens",
+   "contenu": "Les paroles de la nuit sont enduites de beurre : le soleil se lève et elles fondent.",
+   "explication": "Les promesses faites à la légère s'évanouissent dès qu'il faut les tenir.",
+   "source": "« كلام الليل مدهون بالزبدة تطلع عليه الشمس يذوب », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "TN",
+   "groupe_ethnique": "Arabes tunisiens",
+   "contenu": "Seul celui qui marche sur la braise en sent la brûlure.",
+   "explication": "Personne ne mesure vraiment la souffrance d'autrui sans l'avoir vécue soi-même.",
+   "source": "« ما يْحِس الجَمرة كان الِّي يعْفَسْ عليها », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "TN",
+   "groupe_ethnique": "Arabes tunisiens",
+   "contenu": "Donne-leur tes yeux, ils convoiteront tes sourcils.",
+   "explication": "Certains profitent de chaque concession pour réclamer toujours davantage.",
+   "source": "« تعطيهم عينيك يطمعوا في حواجبك », Jawaher (UBC-NLP, 2025), corpus de proverbes arabes dialectaux : https://huggingface.co/datasets/UBC-NLP/Jawaher-benchmark"
+  },
+  {
+   "pays": "BW",
+   "groupe_ethnique": "Tswana",
+   "contenu": "Celui qui porte une mauvaise nouvelle a aussi le droit de parler.",
+   "explication": "Au conseil, chacun doit pouvoir s'exprimer librement, même pour dire ce qui déplaît.",
+   "source": "« Mmualebe o bua la gagwe », proverbe du kgotla : S. T. Plaatje, Sechuana Proverbs with Literal Translations (1916)"
+  },
+  {
+   "pays": "BW",
+   "groupe_ethnique": "Tswana",
+   "contenu": "La plus grande bataille se livre avec la bouche.",
+   "explication": "Les différends se règlent mieux par la parole et la négociation que par la force.",
+   "source": "« Ntwa kgolo ke ya molomo », S. T. Plaatje, Sechuana Proverbs with Literal Translations (1916)"
+  },
+  {
+   "pays": "BW",
+   "groupe_ethnique": "Tswana",
+   "contenu": "Me voilà entre les cornes du buffle.",
+   "explication": "Se trouver dans une situation périlleuse où chaque issue présente un danger.",
+   "source": "« Ke fa gare ga naka tsa nare », S. T. Plaatje (1916), n° 228 : https://en.wikiquote.org/wiki/Sotho_proverbs"
+  },
+  {
+   "pays": "LS",
+   "groupe_ethnique": "Basotho",
+   "contenu": "L'enfant qui ne pleure pas meurt sur le dos de sa mère.",
+   "explication": "Qui n'exprime pas ses besoins ou ses difficultés risque de ne jamais recevoir d'aide.",
+   "source": "« Ngoana ea sa lleng o shoela tharing », M. I. Mokitimi, The Voice of the People: Proverbs of the Basotho (1997)"
+  },
+  {
+   "pays": "LS",
+   "groupe_ethnique": "Basotho",
+   "contenu": "Le chef n'est chef que par son peuple.",
+   "explication": "Une autorité ne tient sa force que du soutien et du respect de ceux qu'elle sert.",
+   "source": "« Morena ke morena ka sechaba », M. I. Mokitimi, The Voice of the People: Proverbs of the Basotho (1997)"
+  },
+  {
+   "pays": "LS",
+   "groupe_ethnique": "Basotho",
+   "contenu": "La mère de l'enfant saisit le couteau par la lame.",
+   "explication": "Une mère est prête à souffrir et à affronter tous les dangers pour protéger ses enfants.",
+   "source": "« Mmangoana o tšoara thipa ka bohaleng », M. I. Mokitimi, The Voice of the People: Proverbs of the Basotho (1997)"
+  },
+  {
+   "pays": "MW",
+   "groupe_ethnique": "Chewa",
+   "contenu": "Quand une feuille tombe, c'est l'arbre qui porte la honte.",
+   "explication": "La faute d'un seul membre rejaillit sur toute sa famille ou sa communauté.",
+   "source": "« Tsamba likagwa manyazi yagwira mtengo », https://afriprov.tangaza.ac.ke/tag/chewa (proverbe du mois, déc. 2008)"
+  },
+  {
+   "pays": "MW",
+   "groupe_ethnique": "Chewa",
+   "contenu": "Si tu n'as plus de dents, ne casse pas la marmite d'argile.",
+   "explication": "Ne détruis pas ce dont tu auras encore besoin, surtout quand tu es vulnérable.",
+   "source": "« Ukapanda mano usamaswe phale », https://afriprov.tangaza.ac.ke/tag/chewa (proverbe du mois, oct. 1998)"
+  },
+  {
+   "pays": "MW",
+   "groupe_ethnique": "Chewa",
+   "contenu": "Un bambou encore tendre n'est pas recherché pour bâtir.",
+   "explication": "On ne confie pas de lourdes responsabilités à qui manque encore de maturité.",
+   "source": "« Nsungwi ya mtuwa sisiliridwa », https://afriprov.tangaza.ac.ke/tag/chewa (proverbe du mois, fév. 2000)"
+  },
+  {
+   "pays": "MZ",
+   "groupe_ethnique": "Makhuwa",
+   "contenu": "Le fardeau pèse davantage à l'arrivée.",
+   "explication": "Les dernières étapes sont les plus dures : il faut tenir bon jusqu'au bout de l'effort.",
+   "source": "« Nrintti unlemela onaphile », C. Chafim, Provérbios como expressões populares… (Montepuez), AXÉUNILAB 1 (2025) : https://revistas.unilab.edu.br/riell/article/download/2236/1604/8378"
+  },
+  {
+   "pays": "MZ",
+   "groupe_ethnique": "Makhuwa",
+   "contenu": "La honte tue.",
+   "explication": "Craindre le regard des autres empêche d'agir et pousse à vivre dans les apparences.",
+   "source": "« Ehaya enawiva », C. Chafim, AXÉUNILAB 1 (2025) : https://revistas.unilab.edu.br/riell/article/download/2236/1604/8378"
+  },
+  {
+   "pays": "MZ",
+   "groupe_ethnique": "Tsonga (Changana)",
+   "contenu": "La force du crocodile, c'est l'eau.",
+   "explication": "Le puissant ne l'est que dans son milieu ; privé de ses appuis, il devient vulnérable.",
+   "source": "« Ntamu wa ngwenya i mati », titre d'une étude sur la pensée des proverbes tsonga : https://researchprofiles.csumb.edu/en/publications/the-strength-of-a-crocodile-is-water-thought-in-tsonga-proverbs/ ; H. P. Junod, Vutlhari bya Vatsonga (1957)"
+  },
+  {
+   "pays": "NA",
+   "groupe_ethnique": "Herero",
+   "contenu": "Ta bonne année n'est pas celle de ton voisin.",
+   "explication": "Chacun connaît ses bons et ses mauvais moments ; la chance ne sourit pas à tous en même temps.",
+   "source": "Omiano vya Tjipangandjara: Otjiherero Proverbs and Idioms (UNAM Press, 2013) : https://www.namibian.com.na/a-refreshing-take-on-otjiherero-through-proverbs-and-idioms/"
+  },
+  {
+   "pays": "NA",
+   "groupe_ethnique": "Herero",
+   "contenu": "Ce que tu ignores, tu finiras par le voir.",
+   "explication": "Ce qu'on ne sait pas encore, l'expérience de la vie se chargera de nous l'apprendre.",
+   "source": "Omiano vya Tjipangandjara: Otjiherero Proverbs and Idioms (UNAM Press, 2013) : https://www.namibian.com.na/a-refreshing-take-on-otjiherero-through-proverbs-and-idioms/"
+  },
+  {
+   "pays": "NA",
+   "groupe_ethnique": "Ovambo (oshiwambo)",
+   "contenu": "Mets des enfants au monde, et tu porteras des soucis.",
+   "explication": "Avoir des enfants, c'est accepter de s'inquiéter pour eux toute sa vie.",
+   "source": "M. Schipper, Source of All Evil (1991), ch. « Mère », n° 7 : https://scholarlypublications.universiteitleiden.nl/handle/1887/7802"
+  },
+  {
+   "pays": "SZ",
+   "groupe_ethnique": "Swazi",
+   "contenu": "Ce sont ceux qui n'ont pas de marmite qui récoltent le plus de citrouilles.",
+   "explication": "La bonne fortune arrive souvent à l'improviste, chez ceux qui ne l'attendaient pas.",
+   "source": "« Ematsanga ahlantela labangenamabhodo » : https://motivation.africa/15-swazi-proverbs-and-their-meanings.html"
+  },
+  {
+   "pays": "SZ",
+   "groupe_ethnique": "Swazi",
+   "contenu": "On sonde l'eau avec son bâton de marche.",
+   "explication": "Avant de s'engager, il faut prudemment évaluer la situation au lieu de foncer tête baissée.",
+   "source": "« Emanti eviwa ngeludvondvolo » : https://motivation.africa/15-swazi-proverbs-and-their-meanings.html"
+  },
+  {
+   "pays": "SZ",
+   "groupe_ethnique": "Swazi",
+   "contenu": "L'espoir n'a jamais tué personne.",
+   "explication": "Garder confiance ne coûte rien ; mieux vaut espérer, même quand tout semble perdu.",
+   "source": "« Litsemba alibulali » : https://motivation.africa/15-swazi-proverbs-and-their-meanings.html"
+  },
+  {
+   "pays": "ZA",
+   "groupe_ethnique": "Zoulou",
+   "contenu": "Le chemin se demande à ceux qui marchent devant.",
+   "explication": "Pour réussir une entreprise, il faut écouter ceux qui l'ont déjà vécue avant nous.",
+   "source": "« Indlela ibuzwa kwabaphambili », C. L. S. Nyembezi, Zulu Proverbs (1954)"
+  },
+  {
+   "pays": "ZA",
+   "groupe_ethnique": "Xhosa",
+   "contenu": "On ne devient pas grand en proclamant sa grandeur.",
+   "explication": "On est jugé sur ses actes et non sur ce qu'on prétend être.",
+   "source": "https://en.wikiquote.org/wiki/Xhosa_proverbs (cité par Ure, In Search of Nomads, 2003, p. 138)"
+  },
+  {
+   "pays": "ZA",
+   "groupe_ethnique": "Zoulou",
+   "contenu": "Les mains se lavent l'une l'autre.",
+   "explication": "Il faut rendre service à ceux qui nous aident : l'entraide est un échange.",
+   "source": "« Izandla ziyagezana », C. L. S. Nyembezi, Zulu Proverbs (1954)"
+  },
+  {
+   "pays": "ZM",
+   "groupe_ethnique": "Bemba",
+   "contenu": "L'eau lointaine n'éteint pas le feu d'ici.",
+   "explication": "Une aide trop éloignée ne sert à rien face à l'urgence ; il faut compter sur ce qui est à portée.",
+   "source": "« Amenshi ya kutali tayashimya mulilo », L. M. Luiza, A Collection of 100 Bemba Proverbs (2015), n° 11 : https://afriprov.tangaza.ac.ke/wp-content/uploads/2008/11/ebooks_bemba-1.pdf"
+  },
+  {
+   "pays": "ZM",
+   "groupe_ethnique": "Bemba",
+   "contenu": "Les jeunes arbres qui poussent sont la forêt de demain.",
+   "explication": "Les enfants d'aujourd'hui formeront la société future ; il faut en prendre soin.",
+   "source": "« Imiti ikula empanga », L. M. Luiza, A Collection of 100 Bemba Proverbs (2015) : https://afriprov.tangaza.ac.ke/wp-content/uploads/2008/11/ebooks_bemba-1.pdf"
+  },
+  {
+   "pays": "ZM",
+   "groupe_ethnique": "Bemba",
+   "contenu": "La main qui donne reçoit en retour.",
+   "explication": "La générosité finit toujours par revenir vers celui qui sait donner.",
+   "source": "« Akaboko kakonka akaboko kabiye », L. M. Luiza (2015), n° 9 : https://afriprov.tangaza.ac.ke/wp-content/uploads/2008/11/ebooks_bemba-1.pdf"
+  },
+  {
+   "pays": "ZW",
+   "groupe_ethnique": "Shona",
+   "contenu": "Un seul pouce ne peut écraser un pou.",
+   "explication": "Certaines tâches exigent l'aide d'autrui : seul, on n'en vient jamais à bout.",
+   "source": "« Chara chimwe hachitswanyi inda », M. Hamutyinei et A. Plangger, Tsumo-Shumo: Shona Proverbial Lore and Wisdom (1987)"
+  },
+  {
+   "pays": "ZW",
+   "groupe_ethnique": "Ndebele",
+   "contenu": "La chance ne se présente pas deux fois.",
+   "explication": "Une occasion favorable doit être saisie aussitôt, car elle ne revient pas.",
+   "source": "« Inhlanhla kayiphindwa kabili », J. N. Pelling, A Practical Ndebele Dictionary (1994), p. 152 : https://en.wikiquote.org/wiki/Ndebele_proverbs"
+  },
+  {
+   "pays": "ZW",
+   "groupe_ethnique": "Ndebele",
+   "contenu": "La royauté n'est que rosée.",
+   "explication": "La richesse et le pouvoir sont passagers, comme la rosée qui s'évapore au matin.",
+   "source": "« Ubukhosi ngamazolo », J. N. Pelling, A Practical Ndebele Dictionary (1994), p. 153 : https://en.wikiquote.org/wiki/Ndebele_proverbs"
+  }
+ ],
+ "citations": [
+  {
+   "auteur": "Nelson Mandela",
+   "pays": "ZA",
+   "contenu": "J'ai appris que le courage n'était pas l'absence de peur, mais la victoire sur la peur.",
+   "explication": "Tiré de ses mémoires : 27 ans de prison lui ont appris que le courage consiste à dominer sa peur, non à l'ignorer.",
+   "source": "Un long chemin vers la liberté (Long Walk to Freedom), 1994",
+   "source_url": "https://en.wikiquote.org/wiki/Nelson_Mandela",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Thomas Sankara",
+   "pays": "BF",
+   "contenu": "Lorsque le peuple se met debout, l'impérialisme tremble.",
+   "explication": "Prononcé quelques mois avant son arrivée au pouvoir, dans un discours sur les « ennemis du peuple ».",
+   "source": "Discours « Qui sont les ennemis du peuple ? », Ouagadougou, 26 mars 1983",
+   "source_url": "https://fr.wikiquote.org/wiki/Thomas_Sankara",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Kwame Nkrumah",
+   "pays": "GH",
+   "contenu": "Les révolutions sont faites par des hommes, par des hommes qui pensent en hommes d'action et agissent en hommes de pensée.",
+   "explication": "Le père de l'indépendance du Ghana y réclame une révolution qui unisse la réflexion et l'action.",
+   "source": "Le Consciencisme (Consciencism), 1964",
+   "source_url": "https://fr.wikiquote.org/wiki/Kwame_Nkrumah",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Patrice Lumumba",
+   "pays": "CD",
+   "contenu": "L'indépendance du Congo marque un pas décisif vers la libération de tout le continent africain.",
+   "explication": "Dit le jour même de l'indépendance du Congo, devant le roi des Belges, dans un discours resté célèbre.",
+   "source": "Discours de l'indépendance, Léopoldville, 30 juin 1960",
+   "source_url": "https://fr.wikiquote.org/wiki/Patrice_Lumumba",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Léopold Sédar Senghor",
+   "pays": "SN",
+   "contenu": "Nous sommes les hommes de la danse, dont les pieds reprennent vigueur en frappant le sol dur.",
+   "explication": "Vers de « Prière aux masques » : le poète de la Négritude célèbre le rythme comme force vitale africaine.",
+   "source": "Chants d'ombre (« Prière aux masques »), 1945",
+   "source_url": "https://fr.wikiquote.org/wiki/L%C3%A9opold_S%C3%A9dar_Senghor",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Wole Soyinka",
+   "pays": "NG",
+   "contenu": "L'homme continue de mourir en tous ceux qui se taisent face à la tyrannie.",
+   "explication": "Écrit après sa détention pendant la guerre du Biafra : se taire devant l'oppression, c'est déjà y céder.",
+   "source": "Cet homme est mort (The Man Died), 1972 ; trad. Étienne Galle, 1986",
+   "source_url": "https://fr.wikiquote.org/wiki/Wole_Soyinka",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Kofi Annan",
+   "pays": "GH",
+   "contenu": "Plus que jamais dans l'histoire humaine, nous partageons un destin commun. Nous ne pouvons le maîtriser que si nous l'affrontons ensemble.",
+   "explication": "Le secrétaire général de l'ONU salue l'an 2000 en rappelant pourquoi les nations ont besoin d'agir ensemble.",
+   "source": "Message pour le nouveau millénaire, 31 décembre 1999",
+   "source_url": "https://en.wikiquote.org/wiki/Kofi_Annan",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Steve Biko",
+   "pays": "ZA",
+   "contenu": "L'arme la plus puissante entre les mains de l'oppresseur, c'est l'esprit de l'opprimé.",
+   "explication": "Fondateur de la Conscience noire, il pensait que la libération politique passe d'abord par celle des esprits.",
+   "source": "I Write What I Like (« White Racism and Black Consciousness »), 1978",
+   "source_url": "https://en.wikiquote.org/wiki/Steve_Biko",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Julius Nyerere",
+   "pays": "TZ",
+   "contenu": "Nous, en Afrique, n'avons pas plus besoin d'être « convertis » au socialisme que d'apprendre la démocratie. Tous deux sont enracinés dans notre passé.",
+   "explication": "Le premier président tanzanien fonde l'Ujamaa sur l'entraide des sociétés villageoises africaines.",
+   "source": "« Ujamaa, the Basis of African Socialism », 1962",
+   "source_url": "https://en.wikiquote.org/wiki/Julius_Nyerere",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Desmond Tutu",
+   "pays": "ZA",
+   "contenu": "Une personne est une personne parce qu'elle reconnaît les autres comme des personnes.",
+   "explication": "Formulation de l'ubuntu, philosophie du lien qui guidera plus tard la Commission vérité et réconciliation.",
+   "source": "Discours d'intronisation comme archevêque du Cap, 7 septembre 1986",
+   "source_url": "https://en.wikiquote.org/wiki/Desmond_Tutu",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Ngũgĩ wa Thiong'o",
+   "pays": "KE",
+   "contenu": "Quelle différence entre un politicien qui dit que l'Afrique ne peut se passer de l'impérialisme et l'écrivain qui dit qu'elle ne peut se passer des langues européennes ?",
+   "explication": "Plaidoyer pour écrire en langues africaines ; l'auteur a lui-même abandonné l'anglais pour le gikuyu.",
+   "source": "Décoloniser l'esprit (Decolonising the Mind), 1986",
+   "source_url": "https://en.wikiquote.org/wiki/Ng%C5%A9g%C4%A9_wa_Thiong'o",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Abdulrazak Gurnah",
+   "pays": "TZ",
+   "contenu": "Il fallait écrire les persécutions et les cruautés que l'autosatisfaction de nos dirigeants cherchait à effacer de notre mémoire.",
+   "explication": "Le Nobel 2021, né à Zanzibar, explique pourquoi il écrit : garder la mémoire de ce que le pouvoir voulait taire.",
+   "source": "Conférence Nobel de littérature, 2021",
+   "source_url": "https://en.wikiquote.org/wiki/Abdulrazak_Gurnah",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Chinua Achebe",
+   "pays": "NG",
+   "contenu": "Chez les Ibos, on tient en grande estime l'art de la conversation, et les proverbes sont l'huile de palme avec laquelle on accommode les mots.",
+   "explication": "Phrase célèbre du roman fondateur de la littérature africaine moderne, qui montre la place de l'oralité.",
+   "source": "Tout s'effondre (Things Fall Apart), 1958 ; trad. Pierre Girard, 2013, p. 15",
+   "source_url": "https://fr.wikiquote.org/wiki/Chinua_Achebe",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Camara Laye",
+   "pays": "GN",
+   "contenu": "Un être humain vaut plus que tous les comptes en banque de la terre.",
+   "explication": "Dans ce roman du retour au pays, l'auteur de L'Enfant noir place la dignité humaine au-dessus de l'argent.",
+   "source": "Dramouss, 1966, p. 72",
+   "source_url": "https://fr.wikiquote.org/wiki/Camara_Laye",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Joseph Ki-Zerbo",
+   "pays": "BF",
+   "contenu": "Là où il y a des humains, il y a histoire, avec ou sans écriture !",
+   "explication": "L'historien burkinabè défend l'histoire de l'Afrique, longtemps niée parce qu'elle était surtout orale.",
+   "source": "À quand l'Afrique ? Entretien avec René Holenstein, 2003",
+   "source_url": "https://fr.wikiquote.org/wiki/Joseph_Ki-Zerbo",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Gaël Faye",
+   "pays": "BI",
+   "contenu": "Je pensais être exilé de mon pays. En revenant sur les traces de mon passé, j'ai compris que je l'étais de mon enfance.",
+   "explication": "Fin du roman inspiré de son enfance au Burundi, quittée à cause de la guerre : l'exil le plus dur est intérieur.",
+   "source": "Petit Pays, 2016, p. 213",
+   "source_url": "https://fr.wikiquote.org/wiki/Ga%C3%ABl_Faye",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Mia Couto",
+   "pays": "MZ",
+   "contenu": "Ce n'est pas en lui tenant les ailes qu'on aide un oiseau à voler. L'oiseau vole simplement parce qu'on l'a laissé être oiseau.",
+   "explication": "L'écrivain mozambicain parle de liberté : on aide quelqu'un à grandir en le laissant être lui-même.",
+   "source": "L'Accordeur de silences, 2009 ; trad. française 2011, p. 48",
+   "source_url": "https://fr.wikiquote.org/wiki/Mia_Couto",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Amílcar Cabral",
+   "pays": "GW",
+   "contenu": "Si la domination impérialiste a besoin de pratiquer l'oppression culturelle, la libération nationale est nécessairement un acte de culture.",
+   "explication": "Le leader de l'indépendance de Guinée-Bissau et du Cap-Vert voyait dans la culture le cœur de la lutte.",
+   "source": "Discours « Libération nationale et culture », 1970",
+   "source_url": "https://en.wikiquote.org/wiki/Am%C3%ADlcar_Cabral",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Kenneth Kaunda",
+   "pays": "ZM",
+   "contenu": "Rien ne peut être accompli, nulle part et dans aucun domaine, sans une bonne organisation.",
+   "explication": "Écrit avant l'indépendance de la Zambie, dont il deviendra le premier président en 1964.",
+   "source": "Zambia Shall Be Free, 1962, p. 152",
+   "source_url": "https://en.wikiquote.org/wiki/Kenneth_Kaunda",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "George Weah",
+   "pays": "LR",
+   "contenu": "Beaucoup se demandent pourquoi un ancien footballeur brigue la présidence du pays, mais personne ne pose la question à un avocat ou à un homme d'affaires.",
+   "explication": "Seul Ballon d'or africain, il répond à ceux qui doutaient de lui ; il fut élu président du Liberia fin 2017.",
+   "source": "Propos de 2017 cités par The Guardian, 25 décembre 2017",
+   "source_url": "https://en.wikiquote.org/wiki/George_Weah",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Okot p'Bitek",
+   "pays": "UG",
+   "contenu": "Quelle musique est plus douce que les cris des enfants ?",
+   "explication": "Lawino, héroïne du poème, répond à son mari qui, devenu « moderne », se plaint du bruit des enfants.",
+   "source": "Song of Lawino, 1966, chap. 7, p. 67",
+   "source_url": "https://en.wikiquote.org/wiki/Okot_p'Bitek",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Tayeb Salih",
+   "pays": "SD",
+   "contenu": "Où finit la lumière de la lampe ? Où commence l'obscurité ? Et cela a-t-il de l'importance ?",
+   "explication": "Le romancier soudanais interroge la frontière, souvent floue, entre ce que l'on voit et ce qui reste caché.",
+   "source": "Les Noces de Zein (The Wedding of Zein), éd. anglaise 1968, p. 105",
+   "source_url": "https://en.wikiquote.org/wiki/Tayeb_Salih",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Aliko Dangote",
+   "pays": "NG",
+   "contenu": "Si vous pensez petit, vous ne grandissez pas. Si vous pensez grand, vous grandissez. Mieux vaut essayer et échouer que ne jamais essayer.",
+   "explication": "L'industriel nigérian, première fortune d'Afrique, encourage les patrons africains à viser haut.",
+   "source": "Discours aux dirigeants d'entreprises africaines, Dangote Industries, 2025",
+   "source_url": "https://en.wikiquote.org/wiki/Aliko_Dangote",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Wangari Maathai",
+   "pays": "KE",
+   "contenu": "Nous partageons tous une seule et même planète et nous formons une seule et même humanité.",
+   "explication": "La biologiste kényane, prix Nobel de la paix 2004, relie l'avenir de l'Afrique à celui de toute la Terre.",
+   "source": "Un défi pour l'Afrique (The Challenge for Africa), 2009 ; trad. Isabelle Taudière",
+   "source_url": "https://fr.wikiquote.org/wiki/Wangari_Maathai",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Miriam Makeba",
+   "pays": "ZA",
+   "contenu": "Je regarde une fourmi et je me vois : une Sud-Africaine de naissance, dotée d'une force bien plus grande que sa taille, pour supporter le poids du racisme.",
+   "explication": "« Mama Africa », exilée trente ans pour avoir dénoncé l'apartheid, puise sa force dans une image modeste.",
+   "source": "Entretien à Al-Ahram Weekly, novembre 2001",
+   "source_url": "https://en.wikiquote.org/wiki/Miriam_Makeba",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Ellen Johnson Sirleaf",
+   "pays": "LR",
+   "contenu": "Aux filles et aux femmes du monde entier, je lancerais cette simple invitation : mes sœurs, mes filles, mes amies, trouvez votre voix !",
+   "explication": "Première femme élue à la tête d'un État africain, elle reçoit le Nobel de la paix 2011 pour les droits des femmes.",
+   "source": "Conférence du prix Nobel de la paix, 10 décembre 2011",
+   "source_url": "https://en.wikiquote.org/wiki/Ellen_Johnson_Sirleaf",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Leymah Gbowee",
+   "pays": "LR",
+   "contenu": "Les femmes sont celles qui portent le plus lourd fardeau. Nous sommes aussi celles qui prennent soin des sociétés.",
+   "explication": "Elle mena les femmes libériennes dont la mobilisation pacifique aida à mettre fin à la guerre civile en 2003.",
+   "source": "Entretien à Women's eNews, « 21 Leaders for the 21st Century », 2008",
+   "source_url": "https://en.wikiquote.org/wiki/Leymah_Gbowee",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Nadine Gordimer",
+   "pays": "ZA",
+   "contenu": "La vérité n'est pas toujours la beauté, mais la faim de vérité, elle, l'est.",
+   "explication": "La romancière sud-africaine, Nobel 1991, a consacré son œuvre à dire la vérité de l'apartheid.",
+   "source": "« Leaving School – II », The London Magazine, mai 1963",
+   "source_url": "https://en.wikiquote.org/wiki/Nadine_Gordimer",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Bessie Head",
+   "pays": "BW",
+   "contenu": "L'amour est si puissant, c'est comme des fleurs invisibles sous vos pieds quand vous marchez.",
+   "explication": "Née en Afrique du Sud, réfugiée au Botswana, elle signe un roman sur la folie et la guérison.",
+   "source": "A Question of Power, 1973, p. 86",
+   "source_url": "https://en.wikiquote.org/wiki/Bessie_Head",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Buchi Emecheta",
+   "pays": "NG",
+   "contenu": "Dieu, quand créeras-tu une femme qui s'accomplisse en elle-même, un être humain à part entière, l'appendice de personne ?",
+   "explication": "Prière de Nnu Ego, héroïne qui a tout sacrifié à ses enfants : une critique du sort fait aux mères.",
+   "source": "Les Enfants sont l'avenir (The Joys of Motherhood), 1979",
+   "source_url": "https://en.wikiquote.org/wiki/Buchi_Emecheta",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Ama Ata Aidoo",
+   "pays": "GH",
+   "contenu": "La meilleure façon d'aiguiser un couteau n'est pas d'en affûter un seul côté. Et l'on ne résout pas une devinette en n'en regardant qu'un bout.",
+   "explication": "Proverbe de sa première pièce : pour comprendre une situation, il faut en considérer toutes les faces.",
+   "source": "The Dilemma of a Ghost, 1964",
+   "source_url": "https://en.wikiquote.org/wiki/Ama_Ata_Aidoo",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Graça Machel",
+   "pays": "MZ",
+   "contenu": "Les femmes ont fait beaucoup de chemin en cinquante ans. Elles l'ont fait en grande partie malgré l'attitude des hommes de pouvoir, et non grâce à elle.",
+   "explication": "Ancienne ministre de l'Éducation du Mozambique, militante des droits des femmes et des enfants.",
+   "source": "The Guardian, 8 mars 2011 (Journée internationale des femmes)",
+   "source_url": "https://en.wikiquote.org/wiki/Gra%C3%A7a_Machel",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Fatima Mernissi",
+   "pays": "MA",
+   "contenu": "Quand ta situation est sans espoir, tout ce que tu peux faire, c'est renverser le monde, le transformer selon tes désirs et le recréer.",
+   "explication": "Souvenirs d'une enfance dans un harem de Fès : l'imagination comme première forme de liberté.",
+   "source": "Rêves de femmes (Dreams of Trespass), 1994",
+   "source_url": "https://en.wikiquote.org/wiki/Fatema_Mernissi",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Tsitsi Dangarembga",
+   "pays": "ZW",
+   "contenu": "Il fallait connaître les faits si l'on voulait un jour trouver les solutions.",
+   "explication": "Parole de Nyasha, jeune fille révoltée d'un roman majeur sur l'éducation des filles au Zimbabwe colonial.",
+   "source": "Nervous Conditions, 1988, p. 93",
+   "source_url": "https://en.wikiquote.org/wiki/Tsitsi_Dangarembga",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Chimamanda Ngozi Adichie",
+   "pays": "NG",
+   "contenu": "L'histoire unique crée des stéréotypes, et le problème des stéréotypes n'est pas qu'ils sont inexacts, c'est qu'ils sont incomplets.",
+   "explication": "Conférence très vue où elle montre qu'un seul récit sur un peuple ou un continent finit par le réduire.",
+   "source": "Le danger de l'histoire unique (conférence TED), 2009",
+   "source_url": "https://fr.wikiquote.org/wiki/Chimamanda_Ngozi_Adichie",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Chimamanda Ngozi Adichie",
+   "pays": "NG",
+   "contenu": "La culture ne crée pas les gens. Les gens créent la culture.",
+   "explication": "Tiré de son essai sur le féminisme : une culture peut changer, car ce sont les gens qui la font.",
+   "source": "Nous sommes tous des féministes, 2014",
+   "source_url": "https://fr.wikiquote.org/wiki/Chimamanda_Ngozi_Adichie",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Nawal El Saadawi",
+   "pays": "EG",
+   "contenu": "La vie est très dure. Les seuls qui vivent vraiment sont ceux qui sont plus durs que la vie elle-même.",
+   "explication": "Roman inspiré d'une détenue rencontrée par la psychiatre et féministe égyptienne, en prison au Caire.",
+   "source": "Ferdaous, une voix en enfer (Woman at Point Zero), 1975",
+   "source_url": "https://en.wikiquote.org/wiki/Nawal_El_Saadawi",
+   "traduction_personnelle": true
+  },
+  {
+   "auteur": "Mariama Bâ",
+   "pays": "SN",
+   "contenu": "La femme est la racine première, fondamentale de la nation, où se greffe tout apport, d'où part aussi toute floraison.",
+   "explication": "Dans ce roman épistolaire, la narratrice défend le rôle central des femmes dans le Sénégal indépendant.",
+   "source": "Une si longue lettre, 1979",
+   "source_url": "https://fr.wikiquote.org/wiki/Mariama_B%C3%A2",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Aminata Sow Fall",
+   "pays": "SN",
+   "contenu": "Il n'y a pas de fatalité de la pauvreté là où sont des hommes et des femmes déterminés.",
+   "explication": "Roman du retour au pays : l'héroïne choisit de bâtir son avenir en cultivant la terre sénégalaise.",
+   "source": "Douceurs du bercail, 1998, p. 59",
+   "source_url": "https://fr.wikiquote.org/wiki/Aminata_Sow_Fall",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Assia Djebar",
+   "pays": "DZ",
+   "contenu": "N'oublie jamais ! Mets-toi toujours à la place de l'autre ! Renverse toujours la situation, avant de juger, de décider !",
+   "explication": "Première écrivaine du Maghreb élue à l'Académie française, elle prône ici l'empathie avant le jugement.",
+   "source": "La Disparition de la langue française, 2003, p. 231",
+   "source_url": "https://fr.wikiquote.org/wiki/Assia_Djebar",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Calixthe Beyala",
+   "pays": "CM",
+   "contenu": "Chaque fois qu'on se fait juge, on est aussi l'accusé.",
+   "explication": "La romancière camerounaise rappelle que juger les autres revient aussi à révéler ce que l'on est.",
+   "source": "Seul le diable le savait, 1990, p. 86",
+   "source_url": "https://fr.wikiquote.org/wiki/Calixthe_Beyala",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Léonora Miano",
+   "pays": "CM",
+   "contenu": "Révéler son nom à quelqu'un, c'est lui confier une part précieuse de soi-même, se dénuder devant lui.",
+   "explication": "Roman sur la traite vue depuis l'Afrique, où le nom porte l'identité et la mémoire d'une personne.",
+   "source": "La Saison de l'ombre, 2013, p. 81",
+   "source_url": "https://fr.wikiquote.org/wiki/L%C3%A9onora_Miano",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Fatou Diome",
+   "pays": "SN",
+   "contenu": "Il faut semer la graine du savoir partout où elle est susceptible de pousser.",
+   "explication": "Roman entre la France et l'île sénégalaise de Niodior, où l'école ouvre à la narratrice un autre destin.",
+   "source": "Le Ventre de l'Atlantique, 2003, p. 62",
+   "source_url": "https://fr.wikiquote.org/wiki/Fatou_Diome",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Véronique Tadjo",
+   "pays": "CI",
+   "contenu": "Se souvenir. Témoigner. C'est ce qui nous reste pour combattre le passé et restaurer notre humanité.",
+   "explication": "Écrit après des voyages au Rwanda, quelques années après le génocide des Tutsi de 1994.",
+   "source": "L'Ombre d'Imana : voyages jusqu'au bout du Rwanda, 2000",
+   "source_url": "https://fr.wikiquote.org/wiki/V%C3%A9ronique_Tadjo",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Scholastique Mukasonga",
+   "pays": "RW",
+   "contenu": "Si, comme le soulignent les rescapés, les Rwandais ne veulent être otages de leur passé, il n'est pas non plus question de l'oublier.",
+   "explication": "Rescapée dont la famille fut tuée en 1994, elle écrit pour que la mémoire des victimes ne s'efface pas.",
+   "source": "« Les Rwandais ne veulent pas être otages de leur passé », Le Monde, 7 avril 2019",
+   "source_url": "https://fr.wikiquote.org/wiki/Scholastique_Mukasonga",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Angélique Kidjo",
+   "pays": "BJ",
+   "contenu": "Quand on est engagé, le silence n'est pas une option : lorsqu'on se tait, les injustices continuent.",
+   "explication": "La chanteuse béninoise, ambassadrice de l'UNICEF, explique pourquoi musique et engagement sont liés.",
+   "source": "Entretien, revue Hommes & migrations, novembre 2020",
+   "source_url": "https://fr.wikiquote.org/wiki/Ang%C3%A9lique_Kidjo",
+   "traduction_personnelle": false
+  },
+  {
+   "auteur": "Ananda Devi",
+   "pays": "MU",
+   "contenu": "De livre en livre, j'ai l'impression de n'écrire que le même roman, celui de la condition féminine.",
+   "explication": "La romancière mauricienne résume le fil de son œuvre, consacrée au corps et à la voix des femmes.",
+   "source": "Entretien à RFI, 2 avril 2013",
+   "source_url": "https://fr.wikiquote.org/wiki/Ananda_Devi",
+   "traduction_personnelle": false
+  }
+ ]
+}
