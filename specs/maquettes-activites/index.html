@@ -1,0 +1,626 @@
+<meta charset="utf-8">
+<title>Activités UAfricas — refonte du jeu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
+<style>
+/* pannellum 2.5.6 (MIT) — feuille de style intégrée */
+/* Pannellum 2.5.6, https://github.com/mpetroff/pannellum */
+.pnlm-container{margin:0;padding:0;overflow:hidden;position:relative;cursor:default;width:100%;height:100%;font-family:Helvetica,"Nimbus Sans L","Liberation Sans",Arial,sans-serif;background:#f4f4f4 url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2267%22%20height%3D%22100%22%20viewBox%3D%220%200%2067%20100%22%3E%0A%3Cpath%20stroke%3D%22%23ccc%22%20fill%3D%22none%22%20d%3D%22M33.5%2C50%2C0%2C63%2C33.5%2C75%2C67%2C63%2C33.5%2C50m-33.5-50%2C67%2C25m-0.5%2C0%2C0%2C75m-66.5-75%2C67-25m-33.5%2C75%2C0%2C25m0-100%2C0%2C50%22%2F%3E%0A%3C%2Fsvg%3E%0A') repeat;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-o-user-select:none;-ms-user-select:none;user-select:none;outline:0;line-height:1.4;contain:content}.pnlm-container *{box-sizing:content-box}.pnlm-ui{position:absolute;width:100%;height:100%;z-index:1}.pnlm-grab{cursor:grab;cursor:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2226%22%20width%3D%2226%22%3E%0A%3Cpath%20stroke%3D%22%23000%22%20stroke-width%3D%221px%22%20fill%3D%22%23fff%22%20d%3D%22m15.3%2020.5s6.38-6.73%204.64-8.24-3.47%201.01-3.47%201.01%203.61-5.72%201.41-6.49c-2.2-0.769-3.33%204.36-3.33%204.36s0.873-5.76-1.06-5.76-1.58%205.39-1.58%205.39-0.574-4.59-2.18-4.12c-1.61%200.468-0.572%205.51-0.572%205.51s-1.58-4.89-2.93-3.79c-1.35%201.11%200.258%205.25%200.572%206.62%200.836%202.43%202.03%202.94%202.17%205.55%22%2F%3E%0A%3C%2Fsvg%3E%0A') 12 8,default}.pnlm-grabbing{cursor:grabbing;cursor:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2226%22%20width%3D%2226%22%3E%0A%3Cpath%20stroke%3D%22%23000%22%20stroke-width%3D%221px%22%20fill%3D%22%23fff%22%20d%3D%22m15.3%2020.5s5.07-5.29%203.77-6.74c-1.31-1.45-2.53%200.14-2.53%200.14s2.74-3.29%200.535-4.06c-2.2-0.769-2.52%201.3-2.52%201.3s0.81-2.13-1.12-2.13-1.52%201.77-1.52%201.77-0.261-1.59-1.87-1.12c-1.61%200.468-0.874%202.17-0.874%202.17s-0.651-1.55-2-0.445c-1.35%201.11-0.68%202.25-0.365%203.62%200.836%202.43%202.03%202.94%202.17%205.55%22%2F%3E%0A%3C%2Fsvg%3E%0A') 12 8,default}.pnlm-sprite{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%22208%22%3E%0A%3Ccircle%20fill-opacity%3D%22.78%22%20cy%3D%22117%22%20cx%3D%2213%22%20r%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20fill-opacity%3D%22.78%22%20cy%3D%22143%22%20cx%3D%2213%22%20r%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%3Ccircle%20cy%3D%22169%22%20cx%3D%2213%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%2F%3E%0A%3Ccircle%20cy%3D%22195%22%20cx%3D%2213%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%2F%3E%0A%3Ccircle%20cx%3D%2213%22%20cy%3D%22195%22%20r%3D%222.5%22%2F%3E%0A%3Cpath%20d%3D%22m5%2083v6h2v-4h4v-2zm10%200v2h4v4h2v-6zm-5%205v6h6v-6zm-5%205v6h6v-2h-4v-4zm14%200v4h-4v2h6v-6z%22%2F%3E%0A%3Cpath%20d%3D%22m13%20110a7%207%200%200%200%20-7%207%207%207%200%200%200%207%207%207%207%200%200%200%207%20-7%207%207%200%200%200%20-7%20-7zm-1%203h2v2h-2zm0%203h2v5h-2z%22%2F%3E%0A%3Cpath%20d%3D%22m5%2057v6h2v-4h4v-2zm10%200v2h4v4h2v-6zm-10%2010v6h6v-2h-4v-4zm14%200v4h-4v2h6v-6z%22%2F%3E%0A%3Cpath%20d%3D%22m17%2038v2h-8v-2z%22%2F%3E%0A%3Cpath%20d%3D%22m12%209v3h-3v2h3v3h2v-3h3v-2h-3v-3z%22%2F%3E%0A%3Cpath%20d%3D%22m13%20136-6.125%206.125h4.375v7.875h3.5v-7.875h4.375z%22%2F%3E%0A%3Cpath%20d%3D%22m10.428%20173.33v-5.77l5-2.89v5.77zm1-1.73%203-1.73-3.001-1.74z%22%2F%3E%0A%3C%2Fsvg%3E%0A')}.pnlm-container:-moz-full-screen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:-webkit-full-screen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:-ms-fullscreen{height:100%!important;width:100%!important;position:static!important}.pnlm-container:fullscreen{height:100%!important;width:100%!important;position:static!important}.pnlm-render-container{cursor:inherit;position:absolute;height:100%;width:100%}.pnlm-controls{margin-top:4px;background-color:#fff;border:1px solid #999;border-color:rgba(0,0,0,0.4);border-radius:3px;cursor:pointer;z-index:2;-webkit-transform:translateZ(9999px);transform:translateZ(9999px)}.pnlm-control:hover{background-color:#f8f8f8}.pnlm-controls-container{position:absolute;top:0;left:4px;z-index:1}.pnlm-zoom-controls{width:26px;height:52px}.pnlm-zoom-in{width:100%;height:50%;position:absolute;top:0;border-radius:3px 3px 0 0}.pnlm-zoom-out{width:100%;height:50%;position:absolute;bottom:0;background-position:0 -26px;border-top:1px solid #ddd;border-top-color:rgba(0,0,0,0.10);border-radius:0 0 3px 3px}.pnlm-fullscreen-toggle-button,.pnlm-orientation-button,.pnlm-hot-spot-debug-indicator{width:26px;height:26px}.pnlm-hot-spot-debug-indicator{position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px 0 0 -13px;background-color:rgba(255,255,255,0.5);border-radius:13px;display:none}.pnlm-orientation-button-inactive{background-position:0 -156px}.pnlm-orientation-button-active{background-position:0 -182px}.pnlm-fullscreen-toggle-button-inactive{background-position:0 -52px}.pnlm-fullscreen-toggle-button-active{background-position:0 -78px}.pnlm-panorama-info{position:absolute;bottom:4px;background-color:rgba(0,0,0,0.7);border-radius:0 3px 3px 0;padding-right:10px;color:#fff;text-align:left;display:none;z-index:2;-webkit-transform:translateZ(9999px);transform:translateZ(9999px)}.pnlm-title-box{position:relative;font-size:20px;display:table;padding-left:5px;margin-bottom:3px}.pnlm-author-box{position:relative;font-size:12px;display:table;padding-left:5px}.pnlm-load-box{position:absolute;top:50%;left:50%;width:200px;height:150px;margin:-75px 0 0 -100px;background-color:rgba(0,0,0,0.7);border-radius:3px;text-align:center;font-size:20px;display:none;color:#fff}.pnlm-load-box p{margin:20px 0}.pnlm-lbox{position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;display:none}.pnlm-loading{animation-duration:1.5s;-webkit-animation-duration:1.5s;animation-name:pnlm-mv;-webkit-animation-name:pnlm-mv;animation-iteration-count:infinite;-webkit-animation-iteration-count:infinite;animation-timing-function:linear;-webkit-animation-timing-function:linear;height:10px;width:10px;background-color:#fff;position:relative}@keyframes pnlm-mv{from{left:0;top:0}25%{left:10px;top:0}50%{left:10px;top:10px}75%{left:0;top:10px}to{left:0;top:0}}@-webkit-keyframes pnlm-mv{from{left:0;top:0}25%{left:10px;top:0}50%{left:10px;top:10px}75%{left:0;top:10px}to{left:0;top:0}}.pnlm-load-button{position:absolute;top:50%;left:50%;width:200px;height:100px;margin:-50px 0 0 -100px;background-color:rgba(0,0,0,.7);border-radius:3px;text-align:center;font-size:20px;display:table;color:#fff;cursor:pointer}.pnlm-load-button:hover{background-color:rgba(0,0,0,.8)}.pnlm-load-button p{display:table-cell;vertical-align:middle}.pnlm-info-box{font-size:15px;position:absolute;top:50%;left:50%;width:200px;height:150px;margin:-75px 0 0 -100px;background-color:#000;border-radius:3px;display:table;text-align:center;color:#fff;table-layout:fixed}.pnlm-info-box a,.pnlm-author-box a{color:#fff;word-wrap:break-word;overflow-wrap:break-word}.pnlm-info-box p{display:table-cell;vertical-align:middle;padding:0 5px 0 5px}.pnlm-error-msg{display:none}.pnlm-about-msg{font-size:11px;line-height:11px;color:#fff;padding:5px 8px 5px 8px;background:rgba(0,0,0,0.7);border-radius:3px;position:absolute;top:50px;left:50px;display:none;opacity:0;-moz-transition:opacity .3s ease-in-out;-webkit-transition:opacity .3s ease-in-out;-o-transition:opacity .3s ease-in-out;-ms-transition:opacity .3s ease-in-out;transition:opacity .3s ease-in-out;z-index:1}.pnlm-about-msg a:link,.pnlm-about-msg a:visited{color:#fff}.pnlm-about-msg a:hover,.pnlm-about-msg a:active{color:#eee}.pnlm-hotspot-base{position:absolute;visibility:hidden;cursor:default;vertical-align:middle;top:0;z-index:1}.pnlm-hotspot{height:26px;width:26px;border-radius:13px}.pnlm-hotspot:hover{background-color:rgba(255,255,255,0.2)}.pnlm-hotspot.pnlm-info{background-position:0 -104px}.pnlm-hotspot.pnlm-scene{background-position:0 -130px}div.pnlm-tooltip span{visibility:hidden;position:absolute;border-radius:3px;background-color:rgba(0,0,0,0.7);color:#fff;text-align:center;max-width:200px;padding:5px 10px;margin-left:-220px;cursor:default}div.pnlm-tooltip:hover span{visibility:visible}div.pnlm-tooltip:hover span:after{content:'';position:absolute;width:0;height:0;border-width:10px;border-style:solid;border-color:rgba(0,0,0,0.7) transparent transparent transparent;bottom:-20px;left:-10px;margin:0 50%}.pnlm-compass{position:absolute;width:50px;height:50px;right:4px;bottom:4px;border-radius:25px;background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2250%22%20width%3D%2250%22%3E%0A%3Cpath%20d%3D%22m24.5078%206-3.2578%2018h7.5l-3.25781-18h-0.984376zm-3.2578%2020%203.2578%2018h0.9844l3.2578-18h-7.5zm1.19531%200.9941h5.10938l-2.5547%2014.1075-2.5547-14.1075z%22%2F%3E%0A%3C%2Fsvg%3E%0A');cursor:default;display:none}.pnlm-world{position:absolute;left:50%;top:50%}.pnlm-face{position:absolute;-webkit-transform-origin:0 0;transform-origin:0 0}.pnlm-dragfix,.pnlm-preview-img{position:absolute;height:100%;width:100%}.pnlm-preview-img{background-size:cover;background-position:center}.pnlm-lbar{width:150px;margin:0 auto;border:#fff 1px solid;height:6px}.pnlm-lbar-fill{background:#fff;height:100%;width:0}.pnlm-lmsg{font-size:12px}.pnlm-fade-img{position:absolute;top:0;left:0}.pnlm-pointer{cursor:pointer}
+/* Layout : une longue page de présentation — constat, principes, 3 directions jouables, écrans clés, visite guidée, médias, feuille de route. */
+:root{
+  --fond:#F6F3EE; --surface:#FFFFFF; --encre:#16161D; --corps:#3A3B45; --atone:#7D7D93; --filet:#E2DDD4;
+  --chocolat:#A74916; --orange:#FF8746; --vert:#1C8C1C; --rouge:#D7261E; --indigo:#2B2D6E; --sable:#E9C98B;
+  --f-titre:"Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-texte:"Inter", ui-sans-serif, system-ui, sans-serif;
+  --f-main:"Caveat", "Bricolage Grotesque", cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fond:#121216; --surface:#1C1C22; --encre:#F3F1EC; --corps:#CFCDD6; --atone:#9A98AC; --filet:#2E2D36;
+  --chocolat:#F07A3A; --vert:#3DBA4A; --rouge:#FF5A52; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --fond:#121216; --surface:#1C1C22; --encre:#F3F1EC; --corps:#CFCDD6; --atone:#9A98AC; --filet:#2E2D36;
+  --chocolat:#F07A3A; --vert:#3DBA4A; --rouge:#FF5A52; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--corps);font-family:var(--f-texte);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:88px}
+h1,h2,h3,h4{font-family:var(--f-titre);color:var(--encre);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800}
+h3{font-size:22px;line-height:1.2;font-weight:700}
+p{margin:0;max-width:68ch}
+.surtitre{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chocolat)}
+.chapo{font-size:19px;color:var(--corps);max-width:62ch}
+section{display:flex;flex-direction:column;gap:28px}
+.entete-section{display:flex;flex-direction:column;gap:10px}
+code{font-size:.88em;background:color-mix(in srgb,var(--filet) 60%,transparent);padding:1px 5px;border-radius:4px}
+a{color:var(--chocolat)}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-texte{display:flex;flex-direction:column;gap:20px;min-width:0}
+.mosaique{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:120px;gap:8px}
+.mosaique figure{margin:0;border-radius:10px;overflow:hidden;background:var(--filet)}
+.mosaique figure:nth-child(1){grid-row:span 2;grid-column:span 2}
+.mosaique img{width:100%;height:100%;object-fit:cover;display:block}
+.chiffres{display:flex;flex-wrap:wrap;gap:28px}
+.chiffres div{display:flex;flex-direction:column}
+.chiffres b{font-family:var(--f-titre);font-size:34px;color:var(--encre);line-height:1;font-variant-numeric:tabular-nums}
+.chiffres span{font-size:13px;color:var(--atone)}
+
+/* ---------- Constat ---------- */
+.constat{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--filet);border:1px solid var(--filet);border-radius:12px;overflow:hidden}
+.constat article{background:var(--surface);padding:22px;display:grid;grid-template-columns:28px 1fr;gap:4px 14px;min-width:0}
+.constat .gravite{grid-row:span 3;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--orange)}
+.constat .gravite.haute{background:var(--rouge)}
+.constat h4{font-size:17px}
+.constat p{font-size:14px}
+.constat .ou{font-size:12px;color:var(--atone)}
+
+/* ---------- Principes ---------- */
+.principes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.principes div{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:3px solid var(--encre)}
+.principes b{font-family:var(--f-titre);font-size:18px;color:var(--encre);line-height:1.2}
+.principes p{font-size:14px}
+
+/* ---------- Directions ---------- */
+.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.direction{display:flex;flex-direction:column;gap:16px;min-width:0}
+.direction .legende{display:flex;flex-direction:column;gap:6px}
+.direction .legende p{font-size:14px}
+.pour{font-size:13px;color:var(--atone)}
+.essayer{font-size:12px;font-weight:600;color:var(--chocolat)}
+
+/* Cadre téléphone commun */
+.tel{position:relative;width:100%;max-width:340px;aspect-ratio:9/19;margin-inline:auto;border-radius:38px;padding:10px;background:#0d0d10;box-shadow:0 24px 50px -24px rgba(0,0,0,.5)}
+.ecran{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.ecran button{font:inherit;cursor:pointer}
+.ecran button:focus-visible{outline:3px solid #FFB86B;outline-offset:2px}
+
+/* === Direction A : Plateau (clair) === */
+.A{background:#FBF8F3;color:#1d1d24;font-family:var(--f-texte)}
+.A .hud{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
+.A .quitter{width:30px;height:30px;border:0;background:none;color:#8a8a99;font-size:22px;line-height:1}
+.A .progres{flex:1;display:flex;gap:3px}
+.A .progres i{flex:1;height:8px;border-radius:4px;background:#E7E1D7}
+.A .progres i.ok{background:#1C8C1C}.A .progres i.ko{background:#D7261E}.A .progres i.ici{background:#A74916}
+.A .serie{font:700 13px var(--f-titre);color:#A74916;display:flex;align-items:center;gap:3px}
+.A .media{position:relative;margin:4px 16px 0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#e8e2d8}
+.A .media img{width:100%;height:100%;object-fit:cover;display:block}
+.A .anneau{position:absolute;top:10px;right:10px;width:46px;height:46px}
+.A .anneau span{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--f-titre);color:#fff}
+.A .question{padding:14px 18px 0;font:700 19px/1.2 var(--f-titre);color:#16161D}
+.A .choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px 0}
+.A .choix button{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px;border-radius:14px;border:2px solid #E2DBCF;border-bottom-width:4px;background:#fff;color:#1d1d24;text-align:left;font-size:14px;font-weight:600}
+.A .choix button kbd{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #d6cfc2;display:grid;place-items:center;font:700 11px var(--f-texte);color:#8a8a99}
+.A .choix button[aria-pressed="true"]{border-color:#A74916;background:#FFF2EA}
+.A .choix button.juste{border-color:#1C8C1C;background:#EAF6EA}
+.A .choix button.faux{border-color:#D7261E;background:#FDECEB}
+.A .barre{margin-top:auto;padding:14px 16px 18px;border-top:1px solid #ECE6DC;background:#FBF8F3}
+.A .action{width:100%;height:52px;border-radius:14px;border:0;border-bottom:4px solid #7a3510;background:#A74916;color:#fff;font:800 16px var(--f-titre);letter-spacing:.02em}
+.A .action:disabled{background:#E2DBCF;border-color:#cfc6b6;color:#9c958a;cursor:not-allowed}
+.A .feuille{position:absolute;left:0;right:0;bottom:0;padding:16px 16px 18px;transform:translateY(100%);transition:transform .25s ease-out;display:flex;flex-direction:column;gap:10px}
+.A .feuille.ouverte{transform:none}
+.A .feuille.ok{background:#DFF2DF}.A .feuille.ko{background:#FBE1DF}
+.A .feuille h5{margin:0;font:800 18px var(--f-titre)}
+.A .feuille.ok h5{color:#14681a}.A .feuille.ko h5{color:#b11d16}
+.A .feuille p{font-size:13px;color:#33363F}
+.A .feuille.ok .action{background:#1C8C1C;border-color:#11601a}
+.A .feuille.ko .action{background:#D7261E;border-color:#8f1611}
+
+/* === Direction B : Veillée (nuit) === */
+.B{background:#0E0F1A;color:#fff;font-family:var(--f-texte)}
+.B .scene{position:relative;flex:0 0 52%;overflow:hidden}
+.B .scene img{width:100%;height:100%;object-fit:cover;display:block}
+.B .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,26,.55) 0%,rgba(14,15,26,0) 30%,rgba(14,15,26,0) 55%,#0E0F1A 100%)}
+.B .hud{position:absolute;z-index:2;top:16px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between}
+.B .pastille{font:700 12px var(--f-texte);background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
+.B .compte{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px var(--f-titre);background:#FF8746;color:#1a0d04;box-shadow:0 0 0 5px rgba(255,135,70,.25)}
+.B .question{position:absolute;z-index:2;left:16px;right:16px;bottom:10px;font:800 21px/1.15 var(--f-titre)}
+.B .choix{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 12px 16px}
+.B .choix button{position:relative;border:0;border-radius:16px;color:#fff;font:700 15px var(--f-titre);padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s, opacity .2s}
+.B .choix button:active{transform:scale(.97)}
+.B .choix button small{font:600 11px var(--f-texte);opacity:.75}
+.B .c1{background:#C2410C}.B .c2{background:#2B2D6E}.B .c3{background:#15803D}.B .c4{background:#7C2D5B}
+.B .choix button.eteint{opacity:.25}
+.B .choix button.juste{box-shadow:0 0 0 3px #fff inset}
+.B .eclat{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.B .eclat.vu{opacity:1}
+.B .eclat div{text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(14,15,26,.85);padding:18px 22px;border-radius:20px}
+.B .eclat b{font:800 40px var(--f-titre);color:#FFB86B}
+.B .eclat span{font-size:13px;opacity:.8}
+
+/* === Direction C : Carnet de voyage === */
+.C{background:#EFE3C8;color:#2b2116;font-family:var(--f-texte);
+  background-image:radial-gradient(rgba(120,80,30,.08) 1px,transparent 1px);background-size:6px 6px}
+.C .bandeau{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 8px}
+.C .etape{font:700 12px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;color:#7a4a1c}
+.C .tampons{display:flex;gap:4px}
+.C .tampons i{width:20px;height:20px;border-radius:50%;border:2px dashed #b48a52}
+.C .tampons i.ok{border-style:solid;border-color:#1C8C1C;background:rgba(28,140,28,.15)}
+.C .carte-postale{position:relative;margin:6px 18px 0;background:#fff;padding:8px 8px 10px;transform:rotate(-1.5deg);box-shadow:0 8px 18px -10px rgba(60,40,10,.6)}
+.C .carte-postale img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.C .carte-postale figcaption{font:600 22px var(--f-main);color:#3b2a18;padding-top:4px}
+.C .tampon{position:absolute;right:-6px;top:-10px;transform:rotate(14deg);font:800 13px var(--f-titre);letter-spacing:.08em;color:#1C8C1C;border:3px solid #1C8C1C;border-radius:8px;padding:4px 8px;background:rgba(255,255,255,.7);opacity:0;scale:1.6;transition:opacity .2s, scale .25s cubic-bezier(.2,1.6,.4,1)}
+.C .tampon.vu{opacity:1;scale:1}
+.C .tampon.rate{color:#b11d16;border-color:#b11d16}
+.C .griot{display:flex;gap:10px;align-items:flex-end;padding:14px 16px 0}
+.C .griot .tete{flex:none;width:44px;height:44px;border-radius:50%;background:#A74916;display:grid;place-items:center;color:#fff;font:800 18px var(--f-titre)}
+.C .bulle{position:relative;background:#fff;border-radius:14px 14px 14px 4px;padding:8px 12px;font-size:13.5px;line-height:1.35;color:#2b2116}
+.C .choix{display:flex;flex-direction:column;gap:7px;padding:12px 16px 16px;margin-top:auto}
+.C .choix button{display:flex;align-items:center;gap:10px;border:0;background:#FBF4E4;border-radius:6px 22px 22px 6px;padding:10px 14px;color:#2b2116;font-weight:600;font-size:14px;text-align:left;box-shadow:inset 0 0 0 1.5px #d7bd8c}
+.C .choix button::before{content:"";width:8px;height:8px;border-radius:50%;background:#EFE3C8;box-shadow:inset 0 0 0 1.5px #b48a52}
+.C .choix button.juste{background:#E1F1DD;box-shadow:inset 0 0 0 2px #1C8C1C}
+.C .choix button.faux{background:#F8DEDB;box-shadow:inset 0 0 0 2px #b11d16}
+
+/* ---------- Écrans clés ---------- */
+.ecrans{display:grid;grid-template-columns:1.25fr .75fr;gap:28px}
+.navig{border-radius:14px;overflow:hidden;border:1px solid var(--filet);background:var(--surface);min-width:0}
+.navig .chrome{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--filet)}
+.navig .chrome i{width:10px;height:10px;border-radius:50%;background:var(--filet)}
+.hub{display:grid;grid-template-columns:1fr 210px;gap:16px;padding:18px}
+.hub-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.une{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:21/9;color:#fff}
+.une img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.une::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.85),rgba(10,8,6,.1) 70%)}
+.une div{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:18px;max-width:60%}
+.une small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FFB86B}
+.une b{font:800 24px/1.1 var(--f-titre)}
+.une span{font-size:12.5px;opacity:.85}
+.btn-jouer{align-self:flex-start;margin-top:6px;border:0;border-radius:999px;background:#FF8746;color:#1a0d04;font:800 14px var(--f-titre);padding:9px 18px}
+.titre-rangee{font:700 14px var(--f-titre);color:var(--encre);display:flex;justify-content:space-between}
+.titre-rangee span{font:500 12px var(--f-texte);color:var(--atone)}
+.direct-rangee{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tuile{border-radius:12px;overflow:hidden;background:var(--fond);border:1px solid var(--filet);min-width:0}
+.tuile .vis{position:relative;aspect-ratio:16/10}
+.tuile .vis img{width:100%;height:100%;object-fit:cover;display:block}
+.tuile .etiq{position:absolute;left:8px;top:8px;font:700 10px var(--f-texte);background:#fff;color:#16161D;border-radius:999px;padding:3px 8px}
+.tuile .etiq.live{background:#D7261E;color:#fff}
+.tuile p{padding:8px 10px 10px;font-size:12.5px;line-height:1.3;color:var(--encre);font-weight:600}
+.tuile p span{display:block;font-weight:400;color:var(--atone);font-size:11.5px;margin-top:2px}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mode{border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:22px;color:#fff;min-height:110px;justify-content:space-between}
+.mode b{font:800 15px/1.1 var(--f-titre)}
+.mode span{font-size:11px;opacity:.85}
+.m1{background:#A74916}.m2{background:#2B2D6E}.m3{background:#15803D}.m4{background:#7C2D5B}
+.rail{display:flex;flex-direction:column;gap:12px}
+.bloc{border:1px solid var(--filet);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.bloc b{font:800 13px var(--f-titre);color:var(--encre)}
+.semaine{display:flex;gap:4px}
+.semaine i{flex:1;aspect-ratio:1;border-radius:6px;background:var(--filet)}
+.semaine i.f{background:#FF8746}
+.ligue li{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;color:var(--corps)}
+.ligue li.moi{font-weight:700;color:var(--chocolat)}
+.ligue{list-style:none;margin:0;padding:0}
+
+.fin{background:linear-gradient(180deg,#2B2D6E,#151634);color:#fff;font-family:var(--f-texte);align-items:center;text-align:center;padding:26px 18px 18px;gap:10px}
+.fin .etoiles{display:flex;gap:6px;justify-content:center;font-size:34px;color:#FFC24B}
+.fin .etoiles .v{color:rgba(255,255,255,.2)}
+.fin .score{font:800 52px var(--f-titre);line-height:1;font-variant-numeric:tabular-nums}
+.fin .sous{font-size:13px;opacity:.75}
+.fin ul{list-style:none;margin:8px 0 0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
+.fin li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:10px;padding:6px}
+.fin li img{width:38px;height:38px;border-radius:7px;object-fit:cover}
+.fin li span{flex:1;font-size:12.5px}
+.fin li b{font-size:16px}
+.fin .ok{color:#5BD36A}.fin .ko{color:#FF7A70}
+.fin .gain{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.fin .gain span{font:700 11px var(--f-texte);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 10px}
+.fin .actions{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.fin .actions button{height:48px;border-radius:14px;font:800 14px var(--f-titre);border:0}
+.fin .sec{background:rgba(255,255,255,.12);color:#fff}
+.fin .pri{background:#FF8746;color:#1a0d04}
+
+/* ---------- Visite guidée ---------- */
+.visite{display:grid;grid-template-columns:1fr 300px;border-radius:14px;overflow:hidden;border:1px solid var(--filet);background:#0E0F1A;min-height:520px}
+#panorama{position:relative;min-height:420px;background:#1b1c28}
+.pano-repli{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visite aside{background:#16172A;color:#E9E8F2;display:flex;flex-direction:column;gap:14px;padding:18px;min-width:0}
+.visite aside h3{color:#fff;font-size:20px}
+.visite aside .meta{font-size:12px;color:#A9A8C2}
+.arrets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:arret}
+.arrets li{counter-increment:arret;display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.arrets li::before{content:counter(arret);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--f-texte);background:rgba(255,255,255,.12)}
+.arrets li.fait::before{content:"✓";background:#1C8C1C}
+.arrets li.ici{background:rgba(255,135,70,.16);color:#fff}
+.arrets li.ici::before{background:#FF8746;color:#1a0d04}
+.narration{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:12px;padding:10px}
+.narration button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#FF8746;color:#1a0d04;font-size:14px;cursor:pointer}
+.narration p{font-size:12.5px;line-height:1.4}
+.mini-quiz{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.mini-quiz b{font:700 13px var(--f-titre);color:#fff}
+.mini-quiz button{border:1px solid rgba(255,255,255,.16);background:transparent;color:#E9E8F2;border-radius:10px;padding:8px 10px;text-align:left;font:500 13px var(--f-texte);cursor:pointer}
+.mini-quiz button.juste{background:#15803D;border-color:#15803D;color:#fff}
+.mini-quiz button.faux{background:#7f1d1d;border-color:#7f1d1d;color:#fff}
+.mecaniques{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mecaniques div{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.mecaniques b{font-family:var(--f-titre);font-size:16px;color:var(--encre)}
+.mecaniques p{font-size:14px}
+/* hotspot pannellum */
+.pnlm-hotspot-base.point-af{width:26px;height:26px;border-radius:50%;background:#FF8746;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,135,70,.35);cursor:pointer}
+.info-bulle{position:absolute;left:16px;bottom:16px;right:16px;max-width:420px;z-index:3;background:rgba(14,15,26,.92);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.4}
+.info-bulle b{display:block;font:800 15px var(--f-titre);margin-bottom:2px;color:#FFB86B}
+
+/* ---------- Médiathèque ---------- */
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+.filtres button{font:600 13px var(--f-texte);border:1px solid var(--filet);background:var(--surface);color:var(--corps);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.galerie figure{margin:0;background:var(--surface);border:1px solid var(--filet);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.galerie .vis{aspect-ratio:4/3;background:var(--filet);display:grid;place-items:center;overflow:hidden}
+.galerie .vis img,.galerie .vis video{width:100%;height:100%;object-fit:cover;display:block}
+.galerie .vis.drapeau img{object-fit:contain;padding:14px}
+.galerie .vis audio{width:92%}
+.galerie figcaption{padding:8px 10px 10px;font-size:12.5px;line-height:1.3;color:var(--encre);font-weight:600;display:flex;flex-direction:column;gap:3px}
+.galerie figcaption span{font-weight:400;color:var(--atone);font-size:11px;overflow-wrap:anywhere}
+.bilan-medias{font-size:14px;color:var(--atone)}
+
+/* ---------- Feuille de route ---------- */
+.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lot{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.lot .quand{font:700 12px var(--f-texte);letter-spacing:.1em;text-transform:uppercase;color:var(--chocolat)}
+.lot ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:5px}
+
+@media (max-width:980px){
+  .hero,.ecrans,.visite{grid-template-columns:1fr}
+  .directions{grid-template-columns:1fr}
+  .principes{grid-template-columns:repeat(2,1fr)}
+  .lots,.mecaniques{grid-template-columns:1fr}
+  .hub{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .constat{grid-template-columns:1fr}
+  .principes{grid-template-columns:1fr}
+  .modes{grid-template-columns:repeat(2,1fr)}
+  .direct-rangee{grid-template-columns:1fr 1fr}
+  .une div{max-width:90%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-texte">
+    <span class="surtitre">UAfricas · Activités · Présentation du 3 décembre 2026</span>
+    <h1>Faire de chaque partie un voyage à travers l'Afrique</h1>
+    <p class="chapo">Le socle du jeu est solide : horloge serveur, 22 formes d'épreuves, Tour d'Afrique, concours, direct. Ce qui manque, c'est l'image, le son et un écran de jeu qui se prend en main sans mode d'emploi. Voici le constat, trois directions jouables, les écrans clés, la visite guidée de sites et une première médiathèque libre de droits.</p>
+    <div class="chiffres" id="chiffres">
+      <div><b data-compte="site">—</b><span>photos de sites</span></div>
+      <div><b data-compte="drapeau">—</b><span>drapeaux</span></div>
+      <div><b data-compte="son">—</b><span>sons</span></div>
+      <div><b data-compte="panorama">—</b><span>panoramas 360°</span></div>
+    </div>
+  </div>
+  <div class="mosaique" id="mosaique" aria-hidden="true"></div>
+</header>
+
+<!-- ================= CONSTAT ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">1 · Constat</span>
+    <h2>Pourquoi le jeu est difficile à prendre en main aujourd'hui</h2>
+    <p>Relevé sur l'écran de partie actuel (<code>pages/activites/partie/[id].vue</code>, <code>components/jeu/CarteEpreuve.vue</code>). Point rouge : bloque la compréhension. Point orange : gêne.</p>
+  </div>
+  <div class="constat">
+    <article><i class="gravite haute"></i><h4>Le jeu vit dans le gabarit du site</h4><p>Barre supérieure, navigation latérale, rail, fil d'Ariane et dock de messagerie entourent une colonne de 768 px. La partie n'est jamais « plein écran ».</p><span class="ou">gabarit <code>africans</code>, marge <code>pb-24</code> qui contourne le dock</span></article>
+    <article><i class="gravite haute"></i><h4>Le bouton suivant change de place</h4><p>« Épreuve suivante » apparaît sous la correction, en bas à droite : sa position dépend de la longueur de la correction, et sur téléphone il faut défiler pour le trouver.</p><span class="ou">bloc <code>v-if="correction"</code> sous la carte</span></article>
+    <article><i class="gravite haute"></i><h4>L'image est la plus petite chose de l'écran</h4><p>Quand la question est une photo, elle est plafonnée à 256 px de haut, sous l'énoncé, centrée avec des bandes vides. Le son est un lecteur audio natif du navigateur.</p><span class="ou"><code>max-h-64</code>, <code>&lt;audio controls&gt;</code></span></article>
+    <article><i class="gravite"></i><h4>Aucun repère pendant la partie</h4><p>Ni score, ni série, ni progression visuelle : seulement « Épreuve 3 sur 10 » en texte. Le minuteur est une barre fine séparée de la question.</p><span class="ou"><code>JeuMinuteur</code> hors de la carte</span></article>
+    <article><i class="gravite"></i><h4>Réponses en liste, sans repères</h4><p>Quatre lignes pleine largeur, sans lettres A/B/C/D ni raccourcis clavier ; sur téléphone, les dernières propositions passent sous le pouce, hors de portée.</p><span class="ou">liste <code>flex-col</code> des propositions</span></article>
+    <article><i class="gravite"></i><h4>Deux jeux différents selon le mode</h4><p>Griot et son n'existent que dans les étapes du Tour d'Afrique. Une partie libre est muette et sans personnage : l'univers ne se retrouve pas d'un écran à l'autre.</p><span class="ou">condition <code>estEtape</code></span></article>
+  </div>
+</section>
+
+<!-- ================= PRINCIPES ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">2 · Cinq règles pour tous les jeux</span>
+    <h2>Un seul écran de jeu, quelle que soit l'activité</h2>
+  </div>
+  <div class="principes">
+    <div><b>Plein écran</b><p>Un gabarit <code>africans-jeu</code> sans navigation ni rail ni dock. On sort par une croix, avec confirmation.</p></div>
+    <div><b>L'action reste au même endroit</b><p>Une barre basse fixe : « Valider » puis « Continuer », au même pixel, à portée de pouce.</p></div>
+    <div><b>Le média d'abord</b><p>Photo, drapeau ou son occupent la moitié haute. La question se lit dessous en une ligne ou deux.</p></div>
+    <div><b>Correction en feuille</b><p>Verte ou rouge, elle monte du bas avec l'explication. La page ne saute jamais.</p></div>
+    <div><b>Repères constants</b><p>Progression segmentée, série, minuteur en anneau sur le média, son coupable partout, griot partout.</p></div>
+  </div>
+</section>
+
+<!-- ================= DIRECTIONS ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">3 · Trois directions, jouables</span>
+    <h2>Choisissez l'ambiance de l'écran de partie</h2>
+    <p>Trois épreuves, trois traitements. Touchez une réponse pour voir la correction ; la croix ou « Continuer » relance l'épreuve. On peut mélanger : la barre basse de A avec la nuit de B, par exemple.</p>
+  </div>
+  <div class="directions">
+    <div class="direction">
+      <div class="tel"><div class="ecran A" id="dirA">
+        <div class="hud">
+          <button class="quitter" aria-label="Quitter la partie" data-reset>×</button>
+          <div class="progres" aria-label="Épreuve 4 sur 10"><i class="ok"></i><i class="ok"></i><i class="ko"></i><i class="ici"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="serie" title="Série">🔥 2</span>
+        </div>
+        <div class="media"><img data-media="A" alt="">
+          <svg class="anneau" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="rgba(0,0,0,.45)"/><circle cx="23" cy="23" r="20" fill="none" stroke="#FF8746" stroke-width="4" stroke-dasharray="125.6" stroke-dashoffset="40" transform="rotate(-90 23 23)" stroke-linecap="round"/></svg>
+          <div class="anneau"><span>18</span></div>
+        </div>
+        <p class="question" data-question="A"></p>
+        <div class="choix" data-choix="A"></div>
+        <div class="barre"><button class="action" disabled data-valider>Valider</button></div>
+        <div class="feuille" data-feuille>
+          <h5 data-verdict></h5><p data-explication></p>
+          <button class="action" data-reset>Continuer</button>
+        </div>
+      </div></div>
+      <div class="legende"><h3>A · Plateau</h3><p>Clair, généreux, très lisible. On choisit puis on valide : moins d'erreurs de doigt sur téléphone. La correction monte du bas avec l'explication.</p><span class="pour">Pour : parties d'apprentissage, défis du jour, public large et scolaire.</span></div>
+    </div>
+
+    <div class="direction">
+      <div class="tel"><div class="ecran B" id="dirB">
+        <div class="scene"><img data-media="B" alt="">
+          <div class="hud"><span class="pastille">Grand Quiz · 6/12</span><span class="compte" aria-label="Secondes restantes">9</span></div>
+          <p class="question" data-question="B"></p>
+        </div>
+        <div class="choix" data-choix="B"></div>
+        <div class="eclat" data-eclat><div><b data-points>+120</b><span data-verdict></span><span style="opacity:.6;font-size:11px">touchez pour rejouer</span></div></div>
+      </div></div>
+      <div class="legende"><h3>B · Veillée</h3><p>Nuit, image plein cadre, quatre tuiles de couleur. Un toucher suffit, le score jaillit. Reprend le thème nuit déjà livré pour la Télé (<code>.af-cinema</code>).</p><span class="pour">Pour : Grand Quiz, Match en direct, duels, soirées en famille.</span></div>
+    </div>
+
+    <div class="direction">
+      <div class="tel"><div class="ecran C" id="dirC">
+        <div class="bandeau"><span class="etape" data-etape>Étape · Éthiopie</span><span class="tampons"><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i></span></div>
+        <figure class="carte-postale" style="margin-block:0"><img data-media="C" alt=""><figcaption data-legende-c></figcaption><span class="tampon" data-tampon>Validé</span></figure>
+        <div class="griot"><span class="tete" aria-hidden="true">G</span><p class="bulle" data-question="C"></p></div>
+        <div class="choix" data-choix="C"></div>
+      </div></div>
+      <div class="legende"><h3>C · Carnet de voyage</h3><p>Papier, cartes postales, tampons, le griot raconte. Chaque bonne réponse tamponne le carnet ; cinq tampons valident le pays.</p><span class="pour">Pour : Le Tour d'Afrique, Journée d'un pays, visites guidées.</span></div>
+    </div>
+  </div>
+  <p><b style="color:var(--encre)">Recommandation :</b> A comme écran par défaut, B pour tout ce qui est en direct, C pour le Tour et les visites. Les trois partagent la même structure (HUD en haut, média, question, zone d'action en bas) : un seul composant <code>JeuEcranPartie</code> avec un thème, pas trois écrans.</p>
+</section>
+
+<!-- ================= ÉCRANS CLÉS ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">4 · Écrans clés</span>
+    <h2>L'accueil des activités et la fin de partie</h2>
+    <p>L'accueil met une seule chose en avant (la partie du jour), puis ce qui se passe maintenant, puis les modes. Le rail garde la série et la ligue, qui font revenir.</p>
+  </div>
+  <div class="ecrans">
+    <div class="navig">
+      <div class="chrome"><i></i><i></i><i></i></div>
+      <div class="hub">
+        <div class="hub-main">
+          <div class="une"><img data-media="hub" alt=""><div><small>Journée du pays · ×2 aujourd'hui</small><b data-hub-titre>Le Sénégal en 10 épreuves</b><span>Lieux, langues, cuisine. 4 minutes, points doublés jusqu'à minuit.</span><button class="btn-jouer" type="button">Jouer</button></div></div>
+          <div class="titre-rangee">En ce moment <span>3 activités ouvertes</span></div>
+          <div class="direct-rangee" id="direct-rangee"></div>
+          <div class="titre-rangee">Jouer seul</div>
+          <div class="modes">
+            <div class="mode m1"><b>Pose le pays</b><span>Drapeau ou monument → carte</span></div>
+            <div class="mode m2"><b>Le Tour d'Afrique</b><span>12 pays visités sur 55</span></div>
+            <div class="mode m3"><b>Visites guidées</b><span>Nouveau · 360°</span></div>
+            <div class="mode m4"><b>Duel</b><span>Défiez un ami</span></div>
+          </div>
+        </div>
+        <div class="rail">
+          <div class="bloc"><b>Série · 5 jours</b><div class="semaine"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div><span style="font-size:11px;color:var(--atone)">1 gel disponible</span></div>
+          <div class="bloc"><b>Ligue Baobab</b><ul class="ligue"><li><span>1 · Awa K.</span><span>1 240</span></li><li><span>2 · Kofi M.</span><span>1 105</span></li><li class="moi"><span>3 · Vous</span><span>980</span></li><li><span>4 · Leïla B.</span><span>960</span></li></ul></div>
+          <div class="bloc"><b>Défi de la semaine</b><span style="font-size:12px">10 drapeaux d'Afrique de l'Ouest sans faute</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tel"><div class="ecran fin">
+      <span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Étape terminée · Éthiopie</span>
+      <div class="etoiles" aria-label="2 étoiles sur 3"><span>★</span><span>★</span><span class="v">★</span></div>
+      <div class="score" id="score-fin">0</div>
+      <span class="sous">points de jeu · 4 bonnes réponses sur 5</span>
+      <div class="gain"><span>🔥 série 6</span><span>+1 tampon</span><span>Ligue : 3ᵉ</span></div>
+      <ul id="recap"></ul>
+      <div class="actions"><button class="sec" type="button">Rejouer</button><button class="pri" type="button">Pays suivant →</button></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= VISITE GUIDÉE ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">5 · Nouveau : visites guidées</span>
+    <h2>Visiter un site en 360°, arrêt par arrêt, avec le griot</h2>
+    <p>Démonstration avec un vrai panorama libre de droits et le visualiseur open source Pannellum (MIT). Faites glisser pour regarder autour ; touchez un point orange pour l'histoire du lieu. Chaque arrêt se termine par une question qui réutilise le moteur d'épreuves existant.</p>
+  </div>
+  <div class="visite">
+    <div id="panorama"><img class="pano-repli" data-media="pano" alt=""></div>
+    <aside>
+      <div><span class="meta" data-pano-pays>Visite guidée</span><h3 data-pano-titre>Visite guidée</h3><span class="meta">5 arrêts · 8 minutes · un tampon du carnet à la clé</span></div>
+      <ol class="arrets"><li class="fait">Le téléphérique</li><li class="ici">Le plateau sommital</li><li>Maclear's Beacon</li><li>Vue sur l'Atlantique</li><li>Lion's Head</li></ol>
+      <div class="narration"><button type="button" aria-label="Écouter le griot">▶</button><p data-pano-texte>Écoutez le griot raconter ce lieu avant de regarder autour de vous.</p></div>
+      <div class="mini-quiz" data-mini-quiz><b>Question de l'arrêt</b></div>
+    </aside>
+  </div>
+  <div class="mecaniques">
+    <div><b>Points d'intérêt à trouver</b><p>Le griot donne un indice (« cherchez la porte sculptée »), le joueur tourne la vue et touche le bon endroit. Réponse de type carte, déjà gérée par le moteur.</p></div>
+    <div><b>Carnet et tampons</b><p>Chaque visite terminée tamponne le carnet de voyage ; le Tour d'Afrique compte une visite comme une étape réussie.</p></div>
+    <div><b>Raccord au contenu existant</b><p>Une visite s'attache à une fiche <code>site_touristique</code> d'Opportunité Afrique : la fiche gagne « Visiter en 360° », la visite renvoie à la fiche.</p></div>
+  </div>
+  <div class="mecaniques">
+    <div><b>Visualiseur retenu</b><p>Photo Sphere Viewer v5 (MIT) pour la production : visite multi-arrêts, marqueurs, gyroscope sur téléphone. Chargé seulement sur la page de visite. Pannellum, utilisé ici, reste le plan B léger.</p></div>
+    <div><b>Contenus autorisés</b><p>Wikimedia Commons et Mapillary (CC BY-SA, crédit affiché), nos propres prises de vue. Zamani (tous droits réservés) et CyArk (non commercial) : lien sortant ou partenariat seulement.</p></div>
+    <div><b>Données de départ</b><p>Wikidata recense 161 biens UNESCO dans 48 pays d'Afrique, dont 152 avec une image libre et 159 avec coordonnées : de quoi amorcer les fiches de visite.</p></div>
+  </div>
+  <p data-recherche-visites>Détail technique (comparatif, requête Wikidata, modèle <code>jeu.visite</code> / <code>arret_visite</code> / <code>point_interet</code>, crédit idempotent <code>visite:{uid}:{visite}</code>) : <code>specs/recherche-visites-guidees.md</code>.</p>
+</section>
+
+<!-- ================= MÉDIATHÈQUE ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">6 · Médiathèque du jeu</span>
+    <h2>Des médias réels, libres de droits, déjà classés</h2>
+    <p>Collectés sur Wikimedia Commons et Openverse, licence vérifiée fichier par fichier (domaine public, CC0, CC BY, CC BY-SA). Chaque fichier porte son pays, sa région et une phrase de description qui sert à écrire la question. Dossier : <code>uafricas_frontend/public/medias-jeu/</code>, crédits dans <code>LICENCES.md</code>.</p>
+  </div>
+  <div class="filtres" id="filtres" role="group" aria-label="Filtrer par type"></div>
+  <p class="bilan-medias" id="bilan-medias"></p>
+  <div class="galerie" id="galerie"></div>
+</section>
+
+<!-- ================= FEUILLE DE ROUTE ================= -->
+<section>
+  <div class="entete-section">
+    <span class="surtitre">7 · Vers la production</span>
+    <h2>Trois lots, du plus visible au plus profond</h2>
+  </div>
+  <div class="lots">
+    <div class="lot"><span class="quand">Lot 1 · 1 semaine</span><h3>Écran de partie</h3><ul><li>Gabarit <code>africans-jeu</code> plein écran</li><li><code>JeuEcranPartie</code> : HUD, média d'abord, barre d'action fixe, feuille de correction</li><li>Thèmes Plateau / Veillée / Carnet</li><li>Raccourcis clavier 1–4 et Entrée</li><li>Son et griot dans tous les modes</li></ul></div>
+    <div class="lot"><span class="quand">Lot 2 · 1 semaine</span><h3>Contenu</h3><ul><li>Seed des médias : épreuves photo, drapeau, son</li><li>Crédits affichés sous chaque média (obligation CC BY)</li><li>Copie des fichiers dans <code>uploads/jeu</code> en production</li><li>Accueil Activités refondu</li></ul></div>
+    <div class="lot"><span class="quand">Lot 3 · 2 semaines</span><h3>Visites guidées</h3><ul><li>Tables <code>jeu.visite</code>, arrêts et points d'intérêt</li><li>Visualiseur 360° en composant Vue</li><li>Back-office de création de visite</li><li>Carnet, tampons, lien avec le Tour d'Afrique</li></ul></div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+<script>
+/* Données de démonstration : remplies depuis le catalogue des médias collectés. */
+const BASE = 'medias/';
+const DEMO = {
+  A: { fichier: null, question: 'Dans quel pays se trouvent ces églises taillées dans la roche ?', choix: ['Éthiopie','Égypte','Soudan','Érythrée'], juste: 0, explication: 'Lalibela, en Éthiopie : onze églises creusées dans le basalte au XIIᵉ–XIIIᵉ siècle.' },
+  B: { fichier: null, question: 'Quelle ville abrite cette grande mosquée en terre crue ?', choix: ['Djenné','Tombouctou','Agadez','Kano'], juste: 0, explication: 'Djenné, au Mali.' },
+  C: { fichier: null, question: 'Ces stèles géantes ont été dressées par quel royaume ?', choix: ['Aksoum','Kouch','Zimbabwe','Ghana'], juste: 0, legende: 'Aksoum', etape: 'Étape · Éthiopie', explication: 'Le royaume d\'Aksoum.' },
+  hub: null, pano: null, panoPays: 'Afrique du Sud',
+  miniQuiz: { q: 'Quelle ville s\'étend au pied de cette montagne ?', c: ['Le Cap','Johannesburg','Durban'], j: 0 },
+  points: [ { pitch: -8, yaw: 30, titre: 'Le plateau sommital', texte: 'Un plateau de grès long de 3 km, souvent coiffé d\'un nuage que les Capétois appellent « la nappe ».' }, { pitch: -4, yaw: -110, titre: 'Retrouvez l\'océan', texte: 'Le griot demandera de pointer l\'Atlantique : c\'est une épreuve de type carte, déjà gérée par le moteur.' } ],
+  recap: [], direct: [], mosaique: []
+};
+let CATALOGUE = [];
+
+function el(tag, attrs = {}, ...enfants){ const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); } enfants.forEach(c => e.append(c)); return e; }
+const lettres = ['A','B','C','D'];
+
+function montrerDirection(cle){
+  const d = DEMO[cle]; const racine = document.getElementById('dir' + cle);
+  const img = racine.querySelector('[data-media]'); if (d.fichier) img.src = BASE + d.fichier;
+  racine.querySelector('[data-question]').textContent = d.question;
+  const zone = racine.querySelector('[data-choix]'); zone.replaceChildren();
+  let choisi = null;
+  d.choix.forEach((texte, i) => {
+    let b;
+    if (cle === 'A') b = el('button', {type:'button','aria-pressed':'false'}, el('kbd',{text:lettres[i]}), el('span',{text:texte}));
+    else if (cle === 'B') b = el('button', {type:'button', class:'c' + (i+1)}, el('small',{text:lettres[i]}), el('span',{text:texte}));
+    else b = el('button', {type:'button', text:texte});
+    b.addEventListener('click', () => {
+      if (cle === 'A') { choisi = i; zone.querySelectorAll('button').forEach((x,j) => x.setAttribute('aria-pressed', j === i)); racine.querySelector('[data-valider]').disabled = false; }
+      else corriger(cle, i);
+    });
+    zone.append(b);
+  });
+  if (cle === 'A') {
+    const v = racine.querySelector('[data-valider]'); v.disabled = true;
+    v.onclick = () => { if (choisi != null) corriger('A', choisi); };
+    racine.querySelector('[data-feuille]').className = 'feuille';
+  }
+  if (cle === 'B') racine.querySelector('[data-eclat]').className = 'eclat';
+  if (cle === 'C') { racine.querySelector('[data-tampon]').className = 'tampon'; racine.querySelector('[data-legende-c]').textContent = d.legende; racine.querySelector('[data-etape]').textContent = d.etape; }
+}
+function corriger(cle, i){
+  const d = DEMO[cle]; const racine = document.getElementById('dir' + cle); const ok = i === d.juste;
+  const boutons = racine.querySelectorAll('[data-choix] button');
+  boutons.forEach((b,j) => { b.disabled = true; if (j === d.juste) b.classList.add('juste'); else if (j === i) b.classList.add('faux'); else if (cle === 'B') b.classList.add('eteint'); });
+  if (cle === 'A') { const f = racine.querySelector('[data-feuille]'); f.className = 'feuille ouverte ' + (ok ? 'ok' : 'ko'); f.querySelector('[data-verdict]').textContent = ok ? 'Bien joué !' : 'Pas tout à fait'; f.querySelector('[data-explication]').textContent = d.explication; f.querySelector('.action').focus(); }
+  if (cle === 'B') { const e = racine.querySelector('[data-eclat]'); e.className = 'eclat vu'; e.style.pointerEvents = 'auto'; e.querySelector('[data-points]').textContent = ok ? '+120' : '+0'; e.querySelector('[data-verdict]').textContent = ok ? 'Bonne réponse, 3ᵉ du classement' : 'C\'était ' + d.choix[d.juste]; e.onclick = () => { e.style.pointerEvents = 'none'; montrerDirection('B'); }; }
+  if (cle === 'C') { const t = racine.querySelector('[data-tampon]'); t.textContent = ok ? 'Validé' : 'Raté'; t.className = 'tampon vu' + (ok ? '' : ' rate'); racine.querySelector('[data-question]').textContent = (ok ? 'Bravo ! ' : 'Presque… ') + d.explication; setTimeout(() => montrerDirection('C'), 3200); }
+}
+document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => montrerDirection('A')));
+
+/* Fin de partie : compteur */
+function compter(){ const n = document.getElementById('score-fin'); const cible = 840; const t0 = performance.now(); const pas = t => { const p = Math.min(1, (t - t0) / 900); n.textContent = Math.round(cible * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(pas); }; if (matchMedia('(prefers-reduced-motion: reduce)').matches) n.textContent = cible; else requestAnimationFrame(pas); }
+
+/* Médiathèque */
+const LIBELLES = { site:'Sites', culture:'Culture', drapeau:'Drapeaux', son:'Sons', video:'Vidéos', panorama:'Panoramas 360°' };
+let filtre = 'site';
+function rendreGalerie(){
+  const g = document.getElementById('galerie'); g.replaceChildren();
+  CATALOGUE.filter(m => m.type === filtre).forEach(m => {
+    const vis = el('div', {class:'vis' + (m.type === 'drapeau' ? ' drapeau' : '')});
+    if (m.type === 'son') vis.append(el('audio', {controls:'', preload:'none', src: BASE + m.fichier}));
+    else if (m.type === 'video') vis.append(el('video', {controls:'', preload:'metadata', src: BASE + m.fichier, muted:''}));
+    else vis.append(el('img', {src: BASE + m.fichier, alt: m.titre_fr || '', loading:'lazy'}));
+    const credit = [m.auteur, m.licence].filter(Boolean).join(' · ');
+    g.append(el('figure', {}, vis, el('figcaption', {}, el('span', {text:''}), document.createTextNode(m.titre_fr || m.fichier), el('span', {text: credit}))));
+    g.lastChild.querySelector('figcaption span').remove();
+  });
+}
+function rendreFiltres(){
+  const f = document.getElementById('filtres'); f.replaceChildren();
+  Object.entries(LIBELLES).forEach(([cle, lib]) => {
+    const n = CATALOGUE.filter(m => m.type === cle).length; if (!n) return;
+    const b = el('button', {type:'button','aria-pressed': String(cle === filtre), text: `${lib} · ${n}`});
+    b.onclick = () => { filtre = cle; rendreFiltres(); rendreGalerie(); };
+    f.append(b);
+  });
+  const pays = new Set(CATALOGUE.map(m => m.pays_iso2).filter(Boolean));
+  document.getElementById('bilan-medias').textContent = `${CATALOGUE.length} fichiers · ${pays.size} pays couverts`;
+}
+
+function trouver(motif, type){ return CATALOGUE.find(m => (!type || m.type === type) && (m.fichier + ' ' + (m.titre_fr||'')).toLowerCase().includes(motif)); }
+
+function appliquerCatalogue(){
+  const sites = CATALOGUE.filter(m => m.type === 'site');
+  const A = trouver('lalibela','site'); if (A) DEMO.A.fichier = A.fichier;
+  const B = trouver('djenn','site'); if (B) DEMO.B.fichier = B.fichier;
+  const C = trouver('axoum','site') || trouver('aksum','site'); if (C) DEMO.C.fichier = C.fichier;
+  ['A','B','C'].forEach(k => { if (!DEMO[k].fichier && sites.length) DEMO[k].fichier = sites[k.charCodeAt(0) % sites.length].fichier; });
+  const hub = trouver('goree','site') || trouver('gor','site') || trouver('retba','site') || sites[0]; if (hub) document.querySelector('[data-media="hub"]').src = BASE + hub.fichier;
+  // Mosaïque
+  const mos = document.getElementById('mosaique');
+  [...sites.slice(0,4), ...CATALOGUE.filter(m => m.type === 'culture').slice(0,2)].slice(0,6).forEach(m => mos.append(el('figure', {}, el('img', {src: BASE + m.fichier, alt:''}))));
+  // En ce moment
+  const rangee = document.getElementById('direct-rangee');
+  const tuiles = [
+    { m: trouver('pyram','site') || sites[3], etiq:'En direct', live:true, t:'Grand Quiz du soir', s:'1 204 joueurs · question 4/12' },
+    { m: CATALOGUE.find(m => m.type === 'culture') || sites[4], etiq:'Concours', t:'Photo : marchés d\'Afrique', s:'Vote à l\'aveugle · 2 j' },
+    { m: trouver('victoria','site') || sites[5], etiq:'Bataille', t:'Qui l\'emporte ?', s:'Chutes Victoria contre Kalandula' },
+  ];
+  tuiles.forEach(x => { if (!x.m) return; rangee.append(el('div', {class:'tuile'}, el('div', {class:'vis'}, el('img', {src: BASE + x.m.fichier, alt:''}), el('span', {class:'etiq' + (x.live ? ' live' : ''), text:x.etiq})), el('p', {}, document.createTextNode(x.t), el('span', {text:x.s})))); });
+  // Récap fin
+  const recap = document.getElementById('recap');
+  const lignes = [ [A,'Lalibela, églises rupestres',1], [C,'Stèles d\'Axoum',1], [trouver('injera'),'L\'injera, plat national',0], [trouver('drapeaux/et.svg','drapeau'),'Le drapeau éthiopien',1] ];
+  lignes.forEach(([m,t,ok]) => { if (!m) return; recap.append(el('li', {}, el('img', {src: BASE + m.fichier, alt:''}), el('span', {text:t}), el('b', {class: ok ? 'ok':'ko', text: ok ? '✓' : '✗'}))); });
+  // Compteurs
+  document.querySelectorAll('[data-compte]').forEach(b => b.textContent = CATALOGUE.filter(m => m.type === b.dataset.compte).length);
+  // Panorama
+  const pano = trouver('montagne-de-la-table','panorama') || CATALOGUE.find(m => m.type === 'panorama' && m.hauteur * 2 === m.largeur);
+  if (pano) {
+    document.querySelector('[data-pano-titre]').textContent = pano.titre_fr.replace(/\s*\(360°\)/,'');
+    document.querySelector('[data-pano-pays]').textContent = 'Visite guidée · ' + (DEMO.panoPays || pano.pays_iso2 || '');
+    document.querySelector('[data-pano-texte]').textContent = pano.description_fr || '';
+    document.querySelector('[data-media="pano"]').src = BASE + pano.fichier;
+    lancerPanorama(pano);
+  }
+  // Mini quiz de l'arrêt
+  const q = document.querySelector('[data-mini-quiz]');
+  const quiz = DEMO.miniQuiz || { q: 'Sur quel continent se trouve ce site ?', c: ['Afrique','Asie','Europe'], j: 0 };
+  q.replaceChildren(el('b', {text: quiz.q}));
+  quiz.c.forEach((t,i) => { const b = el('button', {type:'button', text:t}); b.onclick = () => { q.querySelectorAll('button').forEach((x,j) => { x.disabled = true; if (j === quiz.j) x.classList.add('juste'); else if (j === i) x.classList.add('faux'); }); }; q.append(b); });
+  rendreFiltres(); rendreGalerie();
+  ['A','B','C'].forEach(montrerDirection);
+}
+
+function lancerPanorama(pano){
+  if (!window.pannellum) return;
+  const cont = document.getElementById('panorama');
+  try {
+    const points = (DEMO.points || [{ pitch: -5, yaw: 40, titre: 'Point d\'intérêt', texte: pano.description_fr || '' }, { pitch: 5, yaw: -120, titre: 'Regardez par ici', texte: 'Le griot vous demandera de retrouver ce détail.' }]);
+    const v = pannellum.viewer(cont, { type:'equirectangular', panorama: BASE + pano.fichier, autoLoad:true, autoRotate:-2, showControls:true, compass:false,
+      hotSpots: points.map(p => ({ pitch:p.pitch, yaw:p.yaw, cssClass:'point-af', createTooltipFunc: (div) => { div.setAttribute('role','button'); div.setAttribute('aria-label', p.titre); div.tabIndex = 0; }, clickHandlerFunc: () => montrerInfo(p) })) });
+    cont.querySelector('.pano-repli')?.remove();
+  } catch (e) { /* le visuel fixe reste affiché */ }
+}
+function montrerInfo(p){ const cont = document.getElementById('panorama'); cont.querySelector('.info-bulle')?.remove(); cont.append(el('div', {class:'info-bulle'}, el('b', {text:p.titre}), document.createTextNode(p.texte))); }
+
+fetch(BASE + 'catalogue.json').then(r => r.json()).then(d => { CATALOGUE = Array.isArray(d) ? d : (d.medias || []); appliquerCatalogue(); compter(); }).catch(() => { ['A','B','C'].forEach(montrerDirection); compter(); });
+</script>
