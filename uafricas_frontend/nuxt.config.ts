@@ -22,6 +22,8 @@ export default defineNuxtConfig({
     ssrApiBaseUrl: process.env.NUXT_SSR_API_BASE_URL || '',
     public: {
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'http://localhost:8080',
+      // Adresse publique du site : URL canoniques, sitemap, données structurées.
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://www.africans-world.org',
       // Visioconférence P2P (feature 001-rendez-vous-visio) — surchargeable via NUXT_PUBLIC_*.
       // Hôte de signalisation PeerJS : vide = cloud public 0.peerjs.com.
       peerjsHost: process.env.NUXT_PUBLIC_PEERJS_HOST || '',
@@ -50,17 +52,45 @@ export default defineNuxtConfig({
     '/africain-afro-americain': {
       redirect: { to: '/centres', statusCode: 301 },
     },
+    // Espaces privés ou techniques : jamais indexés, même si un lien externe y mène
+    // (robots.txt empêche l'exploration, pas l'indexation d'une URL connue).
+    '/admin/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/mon-compte/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/login': { headers: { 'X-Robots-Tag': 'noindex' } },
+    '/register': { headers: { 'X-Robots-Tag': 'noindex' } },
+    '/verification-email': { headers: { 'X-Robots-Tag': 'noindex' } },
+    '/verification-email-envoyee': { headers: { 'X-Robots-Tag': 'noindex' } },
+    '/notifications': { headers: { 'X-Robots-Tag': 'noindex' } },
+    '/refonte': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
   },
 
   app: {
     head: {
-      title: 'UAfricas - United Africa for Sustainable Development',
+      htmlAttrs: { lang: 'fr' },
+      title: 'AfricanS : United Africa for Sustainable Development',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Plateforme panafricaine pour le développement durable' },
+        { name: 'description', content: 'AfricanS, la plateforme panafricaine du développement durable : médias, culture, savoirs, opportunités et jeux autour des 55 pays d’Afrique.' },
+        { name: 'theme-color', content: '#A54A1C' },
+        { name: 'application-name', content: 'AfricanS' },
+        { name: 'apple-mobile-web-app-title', content: 'AfricanS' },
+        // Valeurs par défaut du partage : une page qui pose les siennes les remplace (même clé).
+        { property: 'og:site_name', content: 'AfricanS' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'fr_FR' },
+        { property: 'og:image', content: 'https://www.africans-world.org/images/og-africans.png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Logo AfricanS : United Africa for Sustainable Development' },
+        { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
+        // Favicon AfricanS (emblème du logo), générée depuis public/logos/logo_uafracas.png.
+        { rel: 'icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', href: '/icons/app/favicon-96x96.png', sizes: '96x96' },
+        { rel: 'apple-touch-icon', href: '/icons/app/apple-touch-icon.png', sizes: '180x180' },
+        { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap' },

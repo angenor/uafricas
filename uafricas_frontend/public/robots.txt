@@ -1,2 +1,12 @@
-User-Agent: *
-Disallow:
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /mon-compte
+Disallow: /login
+Disallow: /register
+Disallow: /verification-email
+Disallow: /notifications
+Disallow: /refonte
+Disallow: /activites/desabonnement
+
+Sitemap: https://www.africans-world.org/sitemap.xml
