@@ -14,6 +14,7 @@ pub mod jeu_fresque;
 pub mod jeu_journee;
 pub mod jeu_pose;
 pub mod jeu_mystere;
+pub mod media_externe;
 pub mod silhouette;
 pub mod jeu_tour;
 pub mod video;

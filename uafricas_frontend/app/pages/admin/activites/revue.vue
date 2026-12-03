@@ -22,7 +22,38 @@ import type { ApiResponse, PaginatedResponse } from '~/types/admin'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
-const { listerModules, listerFormes, deriver, revue } = useAdminJeu()
+const { listerModules, listerFormes, deriver, revue, etatMediasExternes, rapatrierMedias } = useAdminJeu()
+
+// Médias externes (Lot 7) : une URL comme `flagcdn.com/ly.svg` donne la réponse
+// avant la réponse. On les compte, et on propose de les rapatrier.
+const mediasExternes = ref(0)
+const rapatriement = ref(false)
+const chargerMediasExternes = async () => {
+  try {
+    mediasExternes.value = await etatMediasExternes()
+  }
+  catch {
+    mediasExternes.value = 0
+  }
+}
+const lancerRapatriement = async () => {
+  rapatriement.value = true
+  erreur.value = ''
+  try {
+    const bilan = await rapatrierMedias()
+    message.value = bilan
+      ? `${bilan.rapatries} image${bilan.rapatries > 1 ? 's' : ''} rapatriée${bilan.rapatries > 1 ? 's' : ''}`
+        + (bilan.echecs.length ? `, ${bilan.echecs.length} échec${bilan.echecs.length > 1 ? 's' : ''} (à revoir)` : '')
+      : ''
+    await chargerMediasExternes()
+  }
+  catch (e) {
+    erreur.value = messageErreurAdminJeu(e)
+  }
+  finally {
+    rapatriement.value = false
+  }
+}
 const { adminFetch } = useAdmin()
 
 const modules = ref<ModuleAdminAPI[]>([])
@@ -174,7 +205,10 @@ watch(page, () => {
   chargerEpreuves().catch(e => { erreur.value = messageErreurAdminJeu(e) })
 })
 
-onMounted(rafraichir)
+onMounted(() => {
+  rafraichir()
+  chargerMediasExternes()
+})
 </script>
 
 <template>
@@ -192,6 +226,17 @@ onMounted(rafraichir)
     </div>
 
     <template v-else>
+      <div v-if="mediasExternes > 0" class="alert alert-warning mb-4 text-sm">
+        <span>
+          {{ mediasExternes }} épreuve{{ mediasExternes > 1 ? 's' : '' }} servent une image hébergée ailleurs.
+          Son adresse peut donner la réponse (par exemple le code du pays dans l'adresse d'un drapeau).
+        </span>
+        <button class="btn btn-sm" :disabled="rapatriement" @click="lancerRapatriement">
+          <span v-if="rapatriement" class="loading loading-spinner loading-xs" />
+          Rapatrier les images
+        </button>
+      </div>
+
       <!-- 1. Proposer des épreuves -->
       <section class="mb-6">
         <h2 class="mb-3 text-lg font-bold">Proposer des épreuves</h2>

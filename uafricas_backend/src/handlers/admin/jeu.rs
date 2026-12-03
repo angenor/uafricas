@@ -1688,3 +1688,80 @@ pub async fn deposer_media(
         error: None,
     }))
 }
+
+// ─── Médias externes des épreuves (Lot 7) ────────────────────────────────────
+
+#[derive(Debug, serde::Serialize)]
+pub struct EtatMediasExternes {
+    /// Épreuves dont le média est encore une URL externe.
+    pub externes: i64,
+}
+
+#[derive(Debug, serde::Serialize)]
+pub struct BilanRapatriement {
+    pub rapatries: i64,
+    /// Épreuves dont l'image n'a pas pu être rapatriée (hôte non autorisé,
+    /// échec réseau, contenu non reconnu) : leur URL reste, à revoir.
+    pub echecs: Vec<Uuid>,
+}
+
+/// GET /api/admin/jeu/epreuves/medias-externes : combien d'épreuves servent
+/// encore une URL externe (qui peut donner la réponse, comme `flagcdn.com/ly.svg`).
+pub async fn etat_medias_externes(
+    admin: AdminUtilisateur,
+    pool: web::Data<PgPool>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let externes: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM jeu.epreuve WHERE media_url ~ '^https?://'",
+    )
+    .fetch_one(pool.get_ref())
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(EtatMediasExternes { externes }), error: None }))
+}
+
+/// POST /api/admin/jeu/epreuves/rapatrier-medias : copie chaque image externe
+/// sous `uploads/jeu/images/<uuid>` et réécrit l'URL de l'épreuve. Rejouable :
+/// une épreuve déjà rapatriée n'a plus d'URL externe.
+pub async fn rapatrier_medias(
+    admin: AdminUtilisateur,
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    upload_dir: web::Data<String>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let externes: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, media_url FROM jeu.epreuve WHERE media_url ~ '^https?://' ORDER BY created_at",
+    )
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let mut bilan = BilanRapatriement { rapatries: 0, echecs: Vec::new() };
+    for (id, url) in externes {
+        let Some(copie) = crate::services::media_externe::rapatrier(upload_dir.get_ref(), &url).await else {
+            bilan.echecs.push(id);
+            continue;
+        };
+        // Conditionnel sur l'ancienne URL : deux rapatriements simultanés ne
+        // s'écrasent pas.
+        let touchees = sqlx::query("UPDATE jeu.epreuve SET media_url = $2 WHERE id = $1 AND media_url = $3")
+            .bind(id)
+            .bind(&copie)
+            .bind(&url)
+            .execute(pool.get_ref())
+            .await?
+            .rows_affected();
+        if touchees == 1 {
+            bilan.rapatries += 1;
+        } else if let Some(nom) = copie.strip_prefix("/uploads/jeu/images/") {
+            let _ = std::fs::remove_file(std::path::Path::new(upload_dir.get_ref()).join("jeu/images").join(nom));
+        }
+    }
+
+    auditer(
+        pool.get_ref(), &req, admin.id, "MEDIAS_EPREUVES_RAPATRIES", "epreuve", None, None,
+        serde_json::to_value(&bilan).ok(),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(bilan), error: None }))
+}

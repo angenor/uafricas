@@ -379,6 +379,8 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/epreuves/formes", web::get().to(admin::jeu::lister_formes))
                     .route("/jeu/epreuves/derivation", web::post().to(admin::jeu::deriver))
                     .route("/jeu/epreuves/revue", web::post().to(admin::jeu::revue))
+                    .route("/jeu/epreuves/medias-externes", web::get().to(admin::jeu::etat_medias_externes))
+                    .route("/jeu/epreuves/rapatrier-medias", web::post().to(admin::jeu::rapatrier_medias))
                     .route("/jeu/epreuves/{id}", web::get().to(admin::jeu::obtenir_epreuve))
                     .route("/jeu/epreuves/{id}", web::put().to(admin::jeu::modifier_epreuve))
                     .route("/jeu/epreuves/{id}/publier", web::post().to(admin::jeu::publier_epreuve))

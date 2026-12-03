@@ -1186,8 +1186,8 @@ pub async fn etat_des_formes(pool: &PgPool) -> Result<Vec<EtatForme>, sqlx::Erro
 /// d'une recette ne transforme pas une épreuve déjà revue en question sur une
 /// autre image.
 ///
-/// Une URL externe (`http…`) est gardée telle quelle : la copier demanderait un
-/// client HTTP, donc une dépendance nouvelle. `None` : fichier local introuvable.
+/// Une URL externe ne passe plus par ici : elle est rapatriée par
+/// `services::media_externe` (Lot 7). `None` : fichier local introuvable.
 fn copier_media(upload_dir: &str, url: &str) -> Option<String> {
     let url = url.trim();
     // Silhouette (feature 021) : l'image est fabriquée, pas copiée.
@@ -1195,7 +1195,7 @@ fn copier_media(upload_dir: &str, url: &str) -> Option<String> {
         return crate::services::silhouette::generer(upload_dir, iso);
     }
     if url.starts_with("http://") || url.starts_with("https://") {
-        return Some(url.to_string());
+        return None;
     }
     let relatif = url.strip_prefix("/uploads/")?;
     if relatif.contains("..") {
@@ -1335,6 +1335,17 @@ pub async fn deriver_forme(
 
         // Une forme à image copie son média ; sans fichier, pas de candidate.
         let media_url = match (forme.media_type, source.media_url.as_deref()) {
+            // Une image externe est RAPATRIÉE sous un nom aléatoire : son URL
+            // (flagcdn.com/ly.svg) donnerait la réponse avant la réponse.
+            (Some(_), Some(url)) if crate::services::media_externe::est_externe(url) => {
+                match crate::services::media_externe::rapatrier(upload_dir, url).await {
+                    Some(copie) => Some(copie),
+                    None => {
+                        bilan.sans_media += 1;
+                        continue;
+                    }
+                }
+            }
             (Some(_), Some(url)) => match copier_media(upload_dir, url) {
                 Some(copie) => Some(copie),
                 None => {

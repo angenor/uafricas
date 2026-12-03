@@ -314,6 +314,19 @@ export const useAdminJeu = () => {
       method: 'POST', body: { module, formes: formes ?? null },
     })).data
 
+  /**
+   * Médias externes (Lot 7) : une épreuve qui sert une URL externe peut donner
+   * la réponse (`flagcdn.com/ly.svg`). Le rapatriement les copie sous un nom
+   * aléatoire.
+   */
+  const etatMediasExternes = async () =>
+    (await adminFetch<ApiResponse<{ externes: number }>>('/api/admin/jeu/epreuves/medias-externes')).data?.externes ?? 0
+
+  const rapatrierMedias = async () =>
+    (await adminFetch<ApiResponse<{ rapatries: number, echecs: string[] }>>('/api/admin/jeu/epreuves/rapatrier-medias', {
+      method: 'POST',
+    })).data
+
   const revue = async (ids: string[], decision: 'accepter' | 'rejeter', motif?: string) =>
     (await adminFetch<ApiResponse<BilanRevueAPI>>('/api/admin/jeu/epreuves/revue', {
       method: 'POST', body: { ids, decision, motif: motif ?? null },
@@ -406,6 +419,7 @@ export const useAdminJeu = () => {
     chargerEpreuves, obtenirEpreuve, creerEpreuve, modifierEpreuve,
     publierEpreuve, retirerEpreuve, listerModules, modifierModule, deposerMedia,
     listerFormes, deriver, revue, listerSignalements, deciderSignalement,
+    etatMediasExternes, rapatrierMedias,
     allerPage, changerTri, reinitialiserPagination,
   }
 }
