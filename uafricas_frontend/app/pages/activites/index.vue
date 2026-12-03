@@ -12,7 +12,7 @@ import { urlConte } from '~/composables/useContes'
  *
  * Tailwind v4 pur : aucune classe daisyUI (Principe VI).
  */
-import { messageErreurJeu, type DefiAPI, type DefisCourantsAPI, type ModuleJeuAPI } from '~/composables/useJeu'
+import { messageErreurJeu, useJeu, type DefiAPI, type DefisCourantsAPI, type ModuleJeuAPI } from '~/composables/useJeu'
 import type { ClassementMembresAPI, SaisonAPI } from '~/composables/useChampionship'
 import type { DuelAPI } from '~/composables/useDuels'
 
