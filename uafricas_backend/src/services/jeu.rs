@@ -211,7 +211,19 @@ pub async fn crediter(
     .execute(&mut *conn)
     .await?;
 
+    // Ligue de la semaine (feature 017) : placement au premier gain, sous un
+    // point de sauvegarde qui n'annule jamais ce gain en cas d'échec.
+    crate::services::jeu_ligue::placer(conn, utilisateur_id).await;
+
     Ok(true)
+}
+
+/// Note une activité du jour pour la série (feature 017, research R4). Non
+/// bloquant : une série jamais à jour ne doit pas faire échouer un vote.
+pub async fn noter_activite(pool: &PgPool, utilisateur_id: Uuid) {
+    if let Err(e) = sqlx::query("SELECT jeu.noter_activite($1)").bind(utilisateur_id).execute(pool).await {
+        log::error!("Série : activité non notée pour {utilisateur_id} : {e}");
+    }
 }
 
 // ─── Déroulé d'une partie, commun aux cadres libre, entraînement, défi, duel ──
@@ -948,6 +960,7 @@ pub async fn clore(
 /// échouer une partie). Le jalon « première partie » est idempotent par sa clé :
 /// il ne s'écrit qu'une fois par membre.
 pub async fn apres_fin_de_partie(pool: &PgPool, partie: &PartieRow) {
+    noter_activite(pool, partie.utilisateur_id).await;
     engagement::attribuer(
         pool,
         partie.utilisateur_id,

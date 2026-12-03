@@ -8,7 +8,7 @@
 
 ## Phase 1 : Setup
 
-- [ ] T001 Créer la migration `B/doc/bd/schemas/41_jeu_ligues_tournois_alliances.sql`, idempotente. Elle contient :
+- [X] T001 Créer la migration `B/doc/bd/schemas/41_jeu_ligues_tournois_alliances.sql`, idempotente. Elle contient :
   - les divisions semées ;
   - `jeu.ligue` et `jeu.membre_ligue` ;
   - les colonnes de série sur `jeu.joueur` et la fonction `jeu.noter_activite` ;
@@ -16,19 +16,19 @@
   - `jeu.match_tournoi` et `jeu.voix_match` ;
   - les 7 tables des alliances ;
   - les 2 règles d'engagement à 0 point et les 2 badges.
-- [ ] T002 Ajouter `\ir` de la migration 41 dans `B/doc/bd/schema.sql`. L'appliquer deux fois en local.
+- [X] T002 Ajouter `\ir` de la migration 41 dans `B/doc/bd/schema.sql`. L'appliquer deux fois en local.
 
 ## Phase 2 : Fondations
 
-- [ ] T003 [P] Créer `B/src/models/jeu_ligue.rs` : rows, DTO du tableau du joueur, ligue, titres.
-- [ ] T004 [P] Créer `B/src/models/jeu_alliance.rs` : rows et DTO des alliances, joutes, manches, répliques, requêtes.
-- [ ] T005 Ajouter `noter_activite(pool, uid)` dans `B/src/services/jeu.rs` : non bloquant, journalise les erreurs. L'appeler en fin de partie (`apres_fin_de_partie`), après un vote de bataille (`jeu_bataille::voter`), après un vote de confrontation (`jeu_concours::voter`) et après une réponse Vrai ou fake (`jeu_fil::repondre_vrai_ou_fake`).
+- [X] T003 [P] Créer `B/src/models/jeu_ligue.rs` : rows, DTO du tableau du joueur, ligue, titres.
+- [X] T004 [P] Créer `B/src/models/jeu_alliance.rs` : rows et DTO des alliances, joutes, manches, répliques, requêtes.
+- [X] T005 Ajouter `noter_activite(pool, uid)` dans `B/src/services/jeu.rs` : non bloquant, journalise les erreurs. L'appeler en fin de partie (`apres_fin_de_partie`), après un vote de bataille (`jeu_bataille::voter`), après un vote de confrontation (`jeu_concours::voter`) et après une réponse Vrai ou fake (`jeu_fil::repondre_vrai_ou_fake`).
 
 ## Phase 3 : US1, US2, US3 (ligues, séries, titres)
 
 **Test** : quickstart §1 à §3.
 
-- [ ] T006 [US1] Créer `B/src/services/jeu_ligue.rs` avec :
+- [X] T006 [US1] Créer `B/src/services/jeu_ligue.rs` avec :
   - `semaine_de(date)` ;
   - `placer(conn, uid)` : division selon R2, ligue de moins de 30 membres sous `FOR UPDATE SKIP LOCKED` ou nouvelle ligue, résultat de la semaine précédente figé ;
   - `classement_ligue(pool, ligue_id)` : score et égalité selon R3 ;
@@ -36,12 +36,12 @@
   - `tableau_joueur(pool, uid)` ;
   - `titres_module(pool, code)` et `titres_membre(pool, uid)` (R5) ;
   - l'attribution du badge Kilimandjaro au placement en division 5.
-- [ ] T007 [US1] Appeler `jeu_ligue::placer` dans `crediter` (`B/src/services/jeu.rs`), après l'insertion d'un gain, dans la même transaction.
-- [ ] T008 [US1] Créer `B/src/handlers/jeu_ligue.rs` (`GET /jeu/moi/tableau`, `/jeu/ligues/{id}`, `/jeu/modules/{code}/titres`, `/jeu/titres/{uid}`) et déclarer les routes dans `B/src/routes.rs`.
-- [ ] T009 [P] [US1] Créer `F/composables/useLigue.ts` (tableau, ligue, titres) et ses types.
-- [ ] T010 [P] [US1] Créer `F/components/jeu/LigueResume.vue` (division, rang, zone, temps restant) et `F/components/jeu/SerieResume.vue` (jours, gels, meilleure série).
-- [ ] T011 [US1] Créer `F/pages/activites/ligue.vue` : la ligue complète, avec les zones et la ligne du lecteur.
-- [ ] T012 [US3] Afficher Champion et Légende locale dans `F/pages/activites/[module].vue`.
+- [X] T007 [US1] Appeler `jeu_ligue::placer` dans `crediter` (`B/src/services/jeu.rs`), après l'insertion d'un gain, dans la même transaction.
+- [X] T008 [US1] Créer `B/src/handlers/jeu_ligue.rs` (`GET /jeu/moi/tableau`, `/jeu/ligues/{id}`, `/jeu/modules/{code}/titres`, `/jeu/titres/{uid}`) et déclarer les routes dans `B/src/routes.rs`.
+- [X] T009 [P] [US1] Créer `F/composables/useLigue.ts` (tableau, ligue, titres) et ses types.
+- [X] T010 [P] [US1] Créer `F/components/jeu/LigueResume.vue` (division, rang, zone, temps restant) et `F/components/jeu/SerieResume.vue` (jours, gels, meilleure série).
+- [X] T011 [US1] Créer `F/pages/activites/ligue.vue` : la ligue complète, avec les zones et la ligne du lecteur.
+- [X] T012 [US3] Afficher Champion et Légende locale dans `F/pages/activites/[module].vue`.
 
 ## Phase 4 : US4, US5 (tournois)
 

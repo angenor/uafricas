@@ -36,6 +36,7 @@ pub async fn voter(
     let uid = garde_joueur(pool.get_ref(), &req).await?;
     match batailles::voter(pool.get_ref(), uid, chemin.into_inner(), &body).await? {
         IssueVote::Carte(carte) => {
+            crate::services::jeu::noter_activite(pool.get_ref(), uid).await;
             Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(carte), error: None }))
         }
         // La manche vient de se terminer : 409, avec son résultat pour
@@ -99,6 +100,7 @@ pub async fn repondre_vrai_ou_fake(
     let uid = garde_joueur(pool.get_ref(), &req).await?;
     let (nouvelle, correction) =
         jeu_fil::repondre_vrai_ou_fake(pool.get_ref(), uid, chemin.into_inner(), body.proposition).await?;
+    crate::services::jeu::noter_activite(pool.get_ref(), uid).await;
     let reponse = ApiResponse {
         success: nouvelle,
         data: Some(correction),

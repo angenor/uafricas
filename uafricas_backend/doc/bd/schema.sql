@@ -238,6 +238,10 @@
 -- « fil ». Suppose 37_jeu.sql.
 \ir schemas/40_jeu_fil.sql
 
+-- Ligues, séries, tournois et Bataille des alliances (feature 017).
+-- Suppose 37, 38 et 40.
+\ir schemas/41_jeu_ligues_tournois_alliances.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

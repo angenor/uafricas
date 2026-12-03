@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -682,6 +682,11 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/jeu")
                     .route("/modules", web::get().to(jeu::lister_modules))
+                    // Ligues, série et titres (feature 017) : littéraux avant `{id}`.
+                    .route("/moi/tableau", web::get().to(jeu_ligue::mon_tableau))
+                    .route("/ligues/{id}", web::get().to(jeu_ligue::ligue))
+                    .route("/modules/{code}/titres", web::get().to(jeu_ligue::titres_module))
+                    .route("/titres/{utilisateur_id}", web::get().to(jeu_ligue::titres_membre))
                     // Le jeu dans le fil (feature 016).
                     .route("/fil", web::get().to(jeu_fil::fil))
                     .route("/fil/vrai-ou-fake/{epreuve_id}/repondre", web::post().to(jeu_fil::repondre_vrai_ou_fake))

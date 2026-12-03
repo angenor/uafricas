@@ -575,6 +575,7 @@ pub async fn voter(
     };
     let concours = concours_en_vote(pool.get_ref(), id).await?;
     let suivante = cycle::voter(pool.get_ref(), &concours, votant, confrontation, gauche).await?;
+    crate::services::jeu::noter_activite(pool.get_ref(), votant).await;
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(suivante), error: None }))
 }
 

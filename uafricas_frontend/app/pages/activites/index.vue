@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TableauJoueurAPI } from '~/composables/useLigue'
 /**
  * Hub des activités ludiques (feature 013).
  *
@@ -17,6 +18,9 @@ useHead({ title: 'Activités | AfricanS' })
 const { listerModules, defisCourants, jouerDefi } = useJeu()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
+const { monTableau } = useLigue()
+/** Ligue de la semaine et série du joueur connecté (feature 017). */
+const tableauJoueur = ref<TableauJoueurAPI | null>(null)
 
 const modules = ref<ModuleJeuAPI[]>([])
 const decouverte = ref(false)
@@ -106,6 +110,7 @@ const relever = async (defi: DefiAPI) => {
 }
 
 onMounted(async () => {
+  monTableau().then((t) => { tableauJoueur.value = t }).catch(() => { tableauJoueur.value = null })
   chargerDefis()
   chargerApercu()
   chargerDuels()
@@ -172,6 +177,12 @@ onMounted(async () => {
 
       <!-- Concours ouverts (feature 014) : absent s'il n'y en a aucun -->
       <JeuConcoursEnCours />
+
+      <!-- Ma ligue et ma série (feature 017) -->
+      <div v-if="tableauJoueur" class="grid gap-4 sm:grid-cols-2">
+        <JeuLigueResume :tableau="tableauJoueur" />
+        <JeuSerieResume :serie="tableauJoueur.serie" />
+      </div>
 
       <!-- Batailles photo « Qui l'emporte ? » (feature 016) -->
       <section class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">

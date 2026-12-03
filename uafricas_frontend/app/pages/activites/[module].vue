@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TitresModuleAPI } from '~/composables/useLigue'
 /**
  * Espace d'activités d'un module (feature 013).
  *
@@ -17,6 +18,9 @@ const route = useRoute()
 const code = computed(() => String(route.params.module))
 
 const { listerModules, creerPartie } = useJeu()
+const { titresModule } = useLigue()
+/** Champion et Légende locale du module, sur 90 jours (feature 017, US3). */
+const titres = ref<TitresModuleAPI | null>(null)
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
 
@@ -41,6 +45,7 @@ useHead(() => ({ title: `${moduleJeu.value?.libelle ?? 'Activités'} | Activité
 onMounted(async () => {
   try {
     moduleJeu.value = (await listerModules()).find(m => m.code === code.value) ?? null
+    titresModule(code.value).then((t) => { titres.value = t }).catch(() => { titres.value = null })
   }
   catch {
     erreur.value = 'Impossible de charger ce module pour le moment.'
@@ -105,6 +110,29 @@ const accepterEntrainement = async () => {
       </section>
 
       <template v-else>
+        <section v-if="titres?.champion || titres?.legende" class="grid gap-3 sm:grid-cols-2" aria-label="Titres du module">
+          <div v-if="titres?.champion" class="flex items-center gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
+              <font-awesome-icon icon="fa-solid fa-crown" />
+            </span>
+            <div class="min-w-0">
+              <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-chocolat">Champion</p>
+              <p class="truncate text-[15px]/[1.4] font-bold text-af-encre">{{ titres.champion.nom }}</p>
+              <p class="text-[12px]/[1.4] text-af-atone">{{ titres.champion.score }} points sur 90 jours</p>
+            </div>
+          </div>
+          <div v-if="titres?.legende" class="flex items-center gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-vert/10 text-af-vert">
+              <font-awesome-icon icon="fa-solid fa-fire" />
+            </span>
+            <div class="min-w-0">
+              <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-vert">Légende locale</p>
+              <p class="truncate text-[15px]/[1.4] font-bold text-af-encre">{{ titres.legende.nom }}</p>
+              <p class="text-[12px]/[1.4] text-af-atone">{{ titres.legende.jours }} jours joués sur 90</p>
+            </div>
+          </div>
+        </section>
+
         <section class="rounded-[10px] border border-af-bordure bg-af-surface p-8">
           <div class="flex flex-wrap items-center gap-5">
             <span class="grid size-16 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
