@@ -74,6 +74,8 @@ pub enum ErreurValidationPhoto {
     FormatNonAutorise { format_detecte: Option<String> },
     DimensionsTropGrandes { largeur: u32, hauteur: u32, max: u32 },
     DecodageImpossible,
+    /// Un panorama équirectangulaire doit être deux fois plus large que haut.
+    ProportionsPanorama { largeur: u32, hauteur: u32 },
 }
 
 impl ErreurValidationPhoto {
@@ -92,6 +94,10 @@ impl ErreurValidationPhoto {
                 largeur, hauteur, max, max
             ),
             Self::DecodageImpossible => "Photo illisible ou corrompue.".to_string(),
+            Self::ProportionsPanorama { largeur, hauteur } => format!(
+                "Un panorama doit être deux fois plus large que haut (reçu {} × {}).",
+                largeur, hauteur
+            ),
         }
     }
 }
@@ -304,6 +310,88 @@ pub fn photo_et_vignette(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>), ErreurValid
     };
 
     Ok((encoder(&grand, 82)?, encoder(&vignette, 72)?))
+}
+
+/// Entrée maximale d'un média de visite guidée (feature 023, research R6) :
+/// un panorama d'origine dépasse souvent les 15 Mo d'une photo ordinaire.
+pub const TAILLE_MAX_MEDIA_VISITE: usize = 30 * 1024 * 1024;
+
+/// Un média de visite prêt à servir : grand format, vignette, dimensions servies.
+pub struct MediaVisite {
+    pub grand: Vec<u8>,
+    pub vignette: Vec<u8>,
+    pub largeur: u32,
+    pub hauteur: u32,
+}
+
+/// Panorama équirectangulaire d'un arrêt de visite (feature 023, research R6).
+///
+/// Comme [`photo_et_vignette`], l'image est TOUJOURS décodée puis réencodée en
+/// JPEG : aucune donnée EXIF ni coordonnée GPS ne survit. Rapport 2 pour 1 à
+/// ± 2 % exigé, largeur ramenée à 4 096 px au plus (au-delà, le poids pénalise
+/// le mobile en 3G sans gain visible), vignette de 480 px.
+pub fn panorama_et_vignette(bytes: &[u8]) -> Result<MediaVisite, ErreurValidationPhoto> {
+    reencoder_media_visite(bytes, true)
+}
+
+/// Photo d'un arrêt de visite : 1 600 px de côté au plus, réencodée, vignette.
+pub fn photo_visite_et_vignette(bytes: &[u8]) -> Result<MediaVisite, ErreurValidationPhoto> {
+    reencoder_media_visite(bytes, false)
+}
+
+fn reencoder_media_visite(bytes: &[u8], panorama: bool) -> Result<MediaVisite, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_MEDIA_VISITE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_MEDIA_VISITE,
+        });
+    }
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+
+    let img = image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let (l, h) = img.dimensions();
+    if panorama && (l as i64 - 2 * h as i64).unsigned_abs() > (l as u64) / 50 {
+        return Err(ErreurValidationPhoto::ProportionsPanorama { largeur: l, hauteur: h });
+    }
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+
+    let grand = if panorama {
+        if l > 4096 { rgb.resize(4096, u32::MAX, image::imageops::FilterType::Lanczos3) } else { rgb.clone() }
+    } else if l > 1600 || h > 1600 {
+        rgb.resize(1600, 1600, image::imageops::FilterType::Lanczos3)
+    } else {
+        rgb.clone()
+    };
+    let vignette = if l > 480 {
+        rgb.resize(480, u32::MAX, image::imageops::FilterType::Triangle)
+    } else {
+        rgb
+    };
+
+    let encoder = |image: &image::DynamicImage, qualite: u8| -> Result<Vec<u8>, ErreurValidationPhoto> {
+        let mut out = Vec::new();
+        JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), qualite)
+            .encode_image(image)
+            .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+        Ok(out)
+    };
+    let (largeur, hauteur) = grand.dimensions();
+    Ok(MediaVisite {
+        grand: encoder(&grand, if panorama { 85 } else { 82 })?,
+        vignette: encoder(&vignette, 72)?,
+        largeur,
+        hauteur,
+    })
 }
 
 #[cfg(test)]

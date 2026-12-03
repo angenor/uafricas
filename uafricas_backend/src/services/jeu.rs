@@ -692,12 +692,13 @@ async fn inscrire_reponse(
             .await?;
         }
 
-        // « Pose le pays » et le Tour (feature 020, R2) : une épreuve ne
-        // rapporte qu'à la DÉCOUVERTE, c'est-à-dire si le membre n'y avait
-        // jamais répondu, dans aucun cadre. Ces cadres se rejouent : sans cette
-        // règle, rejouer la même série ferait monter le Championship sans fin.
+        // « Pose le pays », le Tour (feature 020, R2) et les visites guidées
+        // (feature 023, R3) : une épreuve ne rapporte qu'à la DÉCOUVERTE,
+        // c'est-à-dire si le membre n'y avait jamais répondu, dans aucun cadre.
+        // Ces cadres se rejouent : sans cette règle, rejouer la même série
+        // ferait monter le Championship sans fin.
         let decouverte = est_bonne
-            && matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere")
+            && matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere" | "visite")
             && !sqlx::query_scalar::<_, bool>(
                 "SELECT EXISTS(SELECT 1 FROM jeu.reponse
                                 WHERE utilisateur_id = $1 AND epreuve_id = $2 AND id <> $3)",

@@ -39,7 +39,7 @@ Présentation avant de commencer. **Aucun média d'arrêt, aucun point, aucun cr
   "terminee": false }
 ```
 
-### `GET /api/opportunite-afrique/sites/{site_id}/visite`
+### `GET /api/jeu/sites/{site_id}/visite`
 
 `{ "slug": "…" }` si une visite publiée est rattachée au site, `null` sinon (bouton « Visiter », FR-023).
 
@@ -100,7 +100,7 @@ Possible à partir de 10 essais manqués (`passer_dispo`). Le point devient `pas
 
 Délivre l'épreuve de l'arrêt dans la partie de la tentative (démarre son horloge). 409 si des points obligatoires restent à traiter.
 
-Réponse : la `PresentationAPI` existante (`rang`, `sur`, `expire_a`, `maintenant`, `epreuve`). Rappeler la route une fois servie renvoie la même présentation (rechargement). Épreuve devenue injouable : la réponse porte `epreuve: null` et l'arrêt est marqué sans quiz pour cette tentative.
+Réponse : `{ "presentation": PresentationAPI, "etat": … }` (`rang`, `sur`, `expire_a`, `maintenant`, `epreuve`). Rappeler la route une fois l'épreuve servie et laissée sans réponse (rechargement) l'enregistre **sans réponse**, comme partout dans le jeu, et répond 409 : recharger ne permet pas de revoir une question. Une épreuve qui n'était plus servable à l'ouverture de la tentative est écartée : l'arrêt est sans quiz pour cette tentative (`quiz.present = false`).
 
 ### `POST /api/jeu/visites/tentatives/{tid}/arrets/{arret}/franchir`
 
