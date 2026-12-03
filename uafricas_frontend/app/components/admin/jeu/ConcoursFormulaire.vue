@@ -29,18 +29,15 @@ const ajusterMode = () => {
 }
 
 /**
- * Format et collection (feature 019). Le serveur refuse vidéo + tournoi, et
- * « Mémoire des familles » hors photo : le formulaire ne les laisse pas choisir.
+ * Format et collection (feature 019). Le serveur refuse « Mémoire des familles »
+ * hors photo : le formulaire ne la laisse pas choisir. Le tournoi est ouvert
+ * aux deux formats (feature 024).
  */
 const formats = Object.keys(LIBELLES_FORMAT_CONCOURS) as FormatConcours[]
 const changerFormat = (f: FormatConcours) => {
   form.value.format = f
   if (f === 'video') {
     form.value.collection = null
-    if (form.value.mode === 'tournoi') {
-      form.value.mode = 'aveugle'
-      ajusterMode()
-    }
   }
 }
 /** « Mémoire des familles » coche « Récit obligatoire » par défaut. */
@@ -129,7 +126,7 @@ const primesPodium = computed({
           </label>
         </div>
         <span v-if="form.format === 'video'" class="text-xs text-base-content/60">
-          Une vidéo de 60 secondes au plus par participation, vote à l'aveugle seulement.
+          Une vidéo de 60 secondes au plus par participation, en vote à l'aveugle ou en tournoi.
         </span>
       </fieldset>
       <label class="flex flex-col">
@@ -151,7 +148,7 @@ const primesPodium = computed({
         <span class="label-text mb-1 font-medium">Déroulement</span>
         <select v-model="form.mode" class="select select-bordered select-sm w-full" :disabled="!libre" @change="ajusterMode">
           <option value="aveugle">Vote à l'aveugle (classement)</option>
-          <option value="tournoi" :disabled="form.format === 'video'">Tournoi à élimination directe{{ form.format === 'video' ? ' (photo seulement)' : '' }}</option>
+          <option value="tournoi">Tournoi à élimination directe</option>
         </select>
       </label>
       <template v-if="form.mode === 'tournoi'">

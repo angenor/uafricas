@@ -49,6 +49,8 @@ services:
       LIVEKIT_API_URL: ${LIVEKIT_API_URL:-http://uafricas_livekit:7880}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
+      # Notifications du jeu (feature 024) : tournée toutes les N minutes, 0 la désactive.
+      JEU_TOURNEE_MINUTES: ${JEU_TOURNEE_MINUTES:-15}
       SMTP_HOST: ${SMTP_HOST}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USERNAME: ${SMTP_USERNAME}

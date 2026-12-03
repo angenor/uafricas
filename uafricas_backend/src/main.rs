@@ -101,6 +101,10 @@ async fn main() -> std::io::Result<()> {
     // Registre des appels directs en cours (éphémère, mono-instance)
     let registre_appels = services::appels::RegistreAppels::new();
 
+    // Notifications du jeu (feature 024) : la seule tournée périodique du jeu,
+    // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
+    services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
+
     log::info!(
         "Serveur en ecoute sur http://{}:{}",
         app_config.host,

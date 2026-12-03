@@ -138,9 +138,6 @@ impl ConcoursRequest {
                 self.taille_tableau = None;
                 self.duree_tour_heures = None;
             }
-            "tournoi" if self.format == "video" => {
-                return Err("Un défi vidéo se départage au vote à l'aveugle, pas en tournoi".into());
-            }
             "tournoi" => {
                 let taille = self.taille_tableau.unwrap_or(16);
                 if ![8, 16, 32].contains(&taille) {

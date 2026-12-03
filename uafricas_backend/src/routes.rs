@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -295,6 +295,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/alliances/{id}", web::delete().to(admin::jeu_alliance::supprimer_alliance))
                     // Les événements (feature 019).
                     .route("/jeu/tour/couverture", web::get().to(admin::jeu_tour::couverture))
+                    .route("/jeu/notifications/tournee", web::post().to(admin::jeu::lancer_tournee))
                     .route("/jeu/journees", web::get().to(admin::jeu_evenement::lister_journees))
                     .route("/jeu/journees", web::post().to(admin::jeu_evenement::creer_journee))
                     .route("/jeu/journees/{id}", web::get().to(admin::jeu_evenement::obtenir_journee))
@@ -781,6 +782,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/concours/{id}/participations/{pid}/signaler", web::post().to(jeu_concours::signaler))
                     .route("/pose/combinaisons", web::get().to(jeu_tour::combinaisons))
                     .route("/mystere/zones", web::get().to(jeu_mini_jeux::zones_mystere))
+                    .route("/ligue/amis", web::get().to(jeu_ligue_amis::classement_amis))
+                    .route("/ligues-privees", web::get().to(jeu_ligue_amis::mes_ligues))
+                    .route("/ligues-privees", web::post().to(jeu_ligue_amis::creer))
+                    .route("/ligues-privees/rejoindre", web::post().to(jeu_ligue_amis::rejoindre))
+                    .route("/ligues-privees/{id}", web::get().to(jeu_ligue_amis::detail))
+                    .route("/ligues-privees/{id}", web::patch().to(jeu_ligue_amis::modifier))
+                    .route("/ligues-privees/{id}", web::delete().to(jeu_ligue_amis::supprimer))
+                    .route("/ligues-privees/{id}/quitter", web::post().to(jeu_ligue_amis::quitter))
+                    .route("/notifications/preferences", web::get().to(jeu_ligue_amis::preferences))
+                    .route("/notifications/preferences", web::put().to(jeu_ligue_amis::modifier_preferences))
+                    .route("/notifications/desabonnement", web::post().to(jeu_ligue_amis::desabonnement))
                     .route("/mystere/parties", web::post().to(jeu_mini_jeux::lancer_mystere))
                     .route("/parties/{id}/essai", web::post().to(jeu_mini_jeux::essai))
                     .route("/puzzle/records", web::get().to(jeu_mini_jeux::records_puzzle))

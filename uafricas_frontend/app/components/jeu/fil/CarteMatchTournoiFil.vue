@@ -17,7 +17,40 @@
       </NuxtLink>
     </header>
 
-    <div class="relative grid grid-cols-2 gap-1.5 px-4">
+    <!-- Match vidéo (feature 024) : aperçu et lecture au clic, lecture exclusive,
+         vote fermé tant que les deux vidéos n'ont pas été lancées. -->
+    <div v-if="estVideo" class="relative grid grid-cols-2 gap-1.5 px-4">
+      <div v-for="cote in cotes" :key="cote.photo.participation_id" class="flex min-w-0 flex-col gap-1.5">
+        <div
+          class="overflow-hidden rounded-lg"
+          :class="match.mon_vote === cote.photo.participation_id ? 'ring-3 ring-af-orange ring-offset-2 ring-offset-af-surface' : ''"
+        >
+          <JeuMediaParticipation
+            :ref="(el) => { lecteurs[cote.cle] = el as { pause: () => void } | null }"
+            :participation="mediaDuCote(cote.photo)"
+            :alt="cote.photo.legende ?? ''"
+            classe-cadre="aspect-[3/4] w-full"
+            :recadrer="false"
+            @lecture="enLecture(cote.cle)"
+          />
+        </div>
+        <p class="truncate text-[13px]/[1.3] font-bold text-af-encre">{{ cote.photo.legende || 'Vidéo' }}</p>
+        <p v-if="cote.voix !== undefined" class="text-[15px] font-bold tabular-nums text-af-chocolat">{{ pourcentage(cote.voix) }} %</p>
+        <button
+          v-else
+          type="button"
+          class="rounded-full bg-af-chocolat/10 px-3 py-1.5 text-[13px] font-bold text-af-chocolat transition hover:bg-af-chocolat hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:pointer-events-none disabled:opacity-50"
+          :disabled="envoi || !!match.mon_vote || termine || !deuxLancees"
+          :aria-label="`Voter pour ${cote.photo.legende || 'cette vidéo'}`"
+          @click="voterPour(cote.photo.participation_id)"
+        >
+          Voter
+        </button>
+      </div>
+      <span class="pointer-events-none absolute left-1/2 top-[38%] grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-af-surface bg-gradient-to-br from-af-orange to-af-chocolat text-[13px] font-bold text-white">VS</span>
+    </div>
+
+    <div v-else class="relative grid grid-cols-2 gap-1.5 px-4">
       <button
         v-for="cote in cotes"
         :key="cote.photo.participation_id"
@@ -41,14 +74,16 @@
 
     <p class="px-4 py-3 text-[13px]/[1.4]" :class="erreur ? 'text-af-live' : 'text-af-atone'">
       <template v-if="erreur">{{ erreur }}</template>
-      <template v-else-if="match.mon_vote">Vote enregistré. La photo qui a le plus de voix passe au tour suivant.</template>
+      <template v-else-if="match.mon_vote">Vote enregistré. La {{ estVideo ? 'vidéo' : 'photo' }} qui a le plus de voix passe au tour suivant.</template>
       <template v-else-if="!userStore.accessToken">Connectez-vous pour voter.</template>
+      <template v-else-if="estVideo && !deuxLancees">Regardez les deux vidéos pour voter.</template>
       <template v-else>Laquelle mérite le tour suivant ?</template>
     </p>
   </article>
 </template>
 
 <script setup lang="ts">
+import { estVideoMatch, mediaDuCote } from '~/composables/useConcours'
 import type { MatchTournoiAPI } from '~/composables/useConcours'
 import { tempsRestant } from '~/composables/useJeuFil'
 import { urlMedia } from '~/utils/media'
@@ -67,9 +102,22 @@ const erreur = ref('')
 const termine = ref(false)
 
 const cotes = computed(() => [
-  { photo: match.value.a!, voix: match.value.voix_a },
-  { photo: match.value.b!, voix: match.value.voix_b },
+  { cle: 'a' as const, photo: match.value.a!, voix: match.value.voix_a },
+  { cle: 'b' as const, photo: match.value.b!, voix: match.value.voix_b },
 ].filter(c => c.photo))
+
+/*
+ * Match vidéo (feature 024) : rien ne se lit seul, lancer l'une met l'autre en
+ * pause, et le vote reste fermé tant que les DEUX n'ont pas été lancées.
+ */
+const estVideo = computed(() => estVideoMatch(match.value.a) || estVideoMatch(match.value.b))
+const lancees = reactive({ a: false, b: false })
+const lecteurs: Record<'a' | 'b', { pause: () => void } | null> = { a: null, b: null }
+const deuxLancees = computed(() => lancees.a && lancees.b)
+const enLecture = (cote: 'a' | 'b') => {
+  lancees[cote] = true
+  lecteurs[cote === 'a' ? 'b' : 'a']?.pause()
+}
 
 const pourcentage = (voix: number) => {
   const total = (match.value.voix_a ?? 0) + (match.value.voix_b ?? 0)
@@ -86,6 +134,7 @@ const voterPour = async (choix: string) => {
     await navigateTo({ path: '/login', query: { redirect: `${route.path}#carte-jeu-${props.carte.id}` } })
     return
   }
+  if (estVideo.value && !deuxLancees.value) return
   envoi.value = true
   erreur.value = ''
   try {

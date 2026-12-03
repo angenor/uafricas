@@ -247,7 +247,7 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
         <section v-if="concours.mode === 'tournoi' && ['tableau', 'deliberation', 'resultats'].includes(phase)" class="flex flex-col gap-3">
           <h2 class="text-[18px]/[1.4] font-bold text-af-encre">Le tableau</h2>
           <p class="text-[13px]/[1.4] text-af-atone">
-            La photo qui a le plus de voix passe au tour suivant ; à égalité, la meilleure tête de série.
+            La {{ media }} qui a le plus de voix passe au tour suivant ; à égalité, la meilleure tête de série.
             Les auteurs restent anonymes jusqu'aux résultats.
           </p>
           <JeuTableauTournoi :concours-id="concours.id" />

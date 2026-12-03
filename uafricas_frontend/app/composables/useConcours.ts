@@ -137,7 +137,26 @@ export interface PhotoMatchAPI {
   media_url: string
   legende: string | null
   seed: number | null
+  /** Participation vidéo (feature 024) : image d'aperçu. Absente pour une photo. */
+  vignette_url?: string
+  /** Participation vidéo : durée mesurée par le serveur. Absente pour une photo. */
+  duree_ms?: number
 }
+
+/** Un côté de match est une vidéo s'il porte une durée ou une image d'aperçu. */
+export const estVideoMatch = (c: PhotoMatchAPI | null | undefined) =>
+  !!c && (c.duree_ms != null || c.vignette_url != null)
+
+/** Adapte un côté de match au composant `JeuMediaParticipation`. */
+export const mediaDuCote = (c: PhotoMatchAPI): MediaParticipationAPI => ({
+  media_type: estVideoMatch(c) ? 'video' : 'image',
+  media_url: c.media_url,
+  legende: c.legende,
+  recit: null,
+  annee: null,
+  vignette_url: c.vignette_url ?? null,
+  duree_ms: c.duree_ms ?? null,
+})
 
 export interface MatchTournoiAPI {
   id: string

@@ -45,6 +45,11 @@ pub struct PhotoMatch {
     pub media_url: String,
     pub legende: Option<String>,
     pub seed: Option<i16>,
+    /// Tournoi vidéo (feature 024) : l'aperçu et la durée de la vidéo.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vignette_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub duree_ms: Option<i32>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -366,11 +371,37 @@ pub async fn voter(
         return Err(ApiErreur::AccesInterdit("Vous ne pouvez pas voter dans un match où figure votre photo".into()));
     }
 
-    let comptee: bool = sqlx::query_scalar("SELECT created_at < $2 FROM iam.utilisateur WHERE id = $1")
+    let mut comptee: bool = sqlx::query_scalar("SELECT created_at < $2 FROM iam.utilisateur WHERE id = $1")
         .bind(utilisateur_id)
         .bind(m.ouvert_at)
         .fetch_one(&mut *tx)
         .await?;
+
+    // Tournoi vidéo (feature 024) : la voix ne compte que si le votant a ouvert
+    // le match depuis au moins `min(plus courte, 20 s)`, mesuré par le serveur
+    // (comme le vote à l'aveugle, spec 015 FR-017). Sinon : enregistrée, non
+    // comptée.
+    let format: String = sqlx::query_scalar("SELECT format FROM jeu.concours WHERE id = $1")
+        .bind(concours_id)
+        .fetch_one(&mut *tx)
+        .await?;
+    if format == "video" && comptee {
+        let delai_ms: Option<i64> = sqlx::query_scalar(
+            "SELECT LEAST(MIN(duree_ms), 20000)::bigint FROM jeu.participation WHERE id = ANY($1)",
+        )
+        .bind(vec![m.a_id, m.b_id].into_iter().flatten().collect::<Vec<_>>())
+        .fetch_one(&mut *tx)
+        .await?;
+        let vue_depuis_ms: Option<i64> = sqlx::query_scalar(
+            "SELECT (EXTRACT(EPOCH FROM (NOW() - vue_at)) * 1000)::bigint
+               FROM jeu.vue_match WHERE match_id = $1 AND utilisateur_id = $2",
+        )
+        .bind(m.id)
+        .bind(utilisateur_id)
+        .fetch_optional(&mut *tx)
+        .await?;
+        comptee = matches!(vue_depuis_ms, Some(v) if v >= delai_ms.unwrap_or(20_000));
+    }
     let insere = sqlx::query(
         "INSERT INTO jeu.voix_match (match_id, utilisateur_id, choix_id, comptee)
          VALUES ($1, $2, $3, $4) ON CONFLICT (match_id, utilisateur_id) DO NOTHING",
@@ -408,12 +439,20 @@ pub async fn voter(
 
 async fn photo(conn: &mut PgConnection, id: Option<Uuid>, seed: Option<i16>) -> Result<Option<PhotoMatch>, sqlx::Error> {
     let Some(id) = id else { return Ok(None) };
-    let ligne: Option<(String, Option<String>)> =
-        sqlx::query_as("SELECT media_url, legende FROM jeu.participation WHERE id = $1")
-            .bind(id)
-            .fetch_optional(conn)
-            .await?;
-    Ok(ligne.map(|(media_url, legende)| PhotoMatch { participation_id: id, media_url, legende, seed }))
+    let ligne: Option<(String, Option<String>, Option<String>, Option<i32>)> = sqlx::query_as(
+        "SELECT media_url, legende, vignette_url, duree_ms FROM jeu.participation WHERE id = $1",
+    )
+    .bind(id)
+    .fetch_optional(conn)
+    .await?;
+    Ok(ligne.map(|(media_url, legende, vignette_url, duree_ms)| PhotoMatch {
+        participation_id: id,
+        media_url,
+        legende,
+        seed,
+        vignette_url,
+        duree_ms,
+    }))
 }
 
 pub async fn match_public(
@@ -423,6 +462,18 @@ pub async fn match_public(
 ) -> Result<MatchPublic, sqlx::Error> {
     let (mon_vote, ma_photo) = match lecteur {
         Some(uid) => {
+            // Première ouverture du match par ce lecteur (feature 024) : le
+            // délai de visionnage d'un tournoi vidéo se mesure depuis elle.
+            if m.close_at.is_none() && m.ouvert_at.is_some() {
+                sqlx::query(
+                    "INSERT INTO jeu.vue_match (match_id, utilisateur_id) VALUES ($1, $2)
+                     ON CONFLICT DO NOTHING",
+                )
+                .bind(m.id)
+                .bind(uid)
+                .execute(&mut *conn)
+                .await?;
+            }
             let vote: Option<Uuid> = sqlx::query_scalar(
                 "SELECT choix_id FROM jeu.voix_match WHERE match_id = $1 AND utilisateur_id = $2",
             )

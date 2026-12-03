@@ -1765,3 +1765,21 @@ pub async fn rapatrier_medias(
     .await;
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(bilan), error: None }))
 }
+
+/// POST /api/admin/jeu/notifications/tournee : lance la tournée des
+/// notifications du jeu maintenant (feature 024). Idempotente.
+pub async fn lancer_tournee(
+    admin: AdminUtilisateur,
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    smtp: web::Data<crate::config::SmtpConfig>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let bilan = crate::services::jeu_notifications::tournee(pool.get_ref(), smtp.get_ref()).await?;
+    auditer(
+        pool.get_ref(), &req, admin.id, "TOURNEE_NOTIFICATIONS_JEU", "envoi_notification", None, None,
+        serde_json::to_value(&bilan).ok(),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(bilan), error: None }))
+}

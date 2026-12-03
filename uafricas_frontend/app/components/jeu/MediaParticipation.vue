@@ -18,6 +18,7 @@
     playsinline
     preload="none"
     :class="[classeCadre, 'bg-black object-contain']"
+    @play="emit('lecture')"
   />
 
   <!-- Vidéo au repos : son image d'aperçu ; rien n'est chargé avant le clic. -->
@@ -70,15 +71,23 @@ withDefaults(defineProps<{
   recadrer: true,
 })
 
+/** `lecture` : la vidéo vient d'être lancée (clic ou reprise) — sert à la lecture exclusive d'un match. */
+const emit = defineEmits<{ lecture: [] }>()
+
 const lancee = ref(false)
 const lecteur = ref<HTMLVideoElement | null>(null)
 
 /** Le clic du visiteur est le geste qui autorise la lecture avec le son. */
 const lancer = async () => {
   lancee.value = true
+  emit('lecture')
   await nextTick()
   lecteur.value?.play().catch(() => {})
 }
+
+/** Met la vidéo en pause (lecture exclusive : une autre vient d'être lancée). */
+const pause = () => lecteur.value?.pause()
+defineExpose({ pause })
 
 const dureeLisible = (ms: number) => {
   const s = Math.round(ms / 1000)

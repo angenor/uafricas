@@ -34,6 +34,10 @@ export type TypeNotification =
   | 'jeu.concours_resultats'
   | 'jeu.concours_laureat'
   | 'jeu.concours_annule'
+  // Ligues entre amis et rappels du jeu (feature 024)
+  | 'jeu_ligue'
+  | 'jeu_serie'
+  | 'jeu_tournoi'
 
 export interface Notification {
   id: string
@@ -94,6 +98,9 @@ export const iconeNotification = (type: TypeNotification): string => {
     'jeu.concours_resultats': 'trophy',
     'jeu.concours_laureat': 'medal',
     'jeu.concours_annule': 'ban',
+    jeu_ligue: 'ranking-star',
+    jeu_serie: 'fire',
+    jeu_tournoi: 'trophy',
   }
   return icones[type] || 'bell'
 }
@@ -121,6 +128,9 @@ export const couleurNotification = (type: TypeNotification): string => {
     'jeu.concours_resultats': 'text-amber-600',
     'jeu.concours_laureat': 'text-[var(--color-custom-chocolat)]',
     'jeu.concours_annule': 'text-stone-500',
+    jeu_ligue: 'text-[var(--color-custom-chocolat)]',
+    jeu_serie: 'text-orange-500',
+    jeu_tournoi: 'text-amber-600',
   }
   return couleurs[type] || 'text-stone-500'
 }

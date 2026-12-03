@@ -248,6 +248,7 @@
 \ir schemas/44_jeu_tour_afrique.sql
 \ir schemas/45_jeu_mini_jeux.sql
 \ir schemas/46_jeu_medias_credits.sql
+\ir schemas/48_jeu_ligues_amis_notifications.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

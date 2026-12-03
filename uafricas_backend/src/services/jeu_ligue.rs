@@ -135,24 +135,7 @@ async fn placer_interne(conn: &mut PgConnection, uid: Uuid) -> Result<(), sqlx::
         Some((ligue_id, s0, d0, fige)) => {
             let res = match fige {
                 Some(r) => r,
-                None => {
-                    let (_, lignes) = classement(conn, ligue_id, None).await?;
-                    let r = lignes
-                        .iter()
-                        .find(|l| l.utilisateur_id == uid)
-                        .map_or("maintien", |l| l.zone)
-                        .to_string();
-                    sqlx::query(
-                        "UPDATE jeu.membre_ligue SET resultat = $3
-                          WHERE ligue_id = $1 AND utilisateur_id = $2 AND resultat IS NULL",
-                    )
-                    .bind(ligue_id)
-                    .bind(uid)
-                    .bind(&r)
-                    .execute(&mut *conn)
-                    .await?;
-                    r
-                }
+                None => figer_resultat(conn, ligue_id, uid).await?.0,
             };
             let delta: i16 = match res.as_str() {
                 "montee" => 1,
@@ -205,6 +188,35 @@ async fn placer_interne(conn: &mut PgConnection, uid: Uuid) -> Result<(), sqlx::
     .execute(&mut *conn)
     .await?;
     Ok(())
+}
+
+/// Fige le résultat d'un membre dans une ligue close (montée, maintien,
+/// descente) et le renvoie, avec son rang et l'effectif. La SEULE définition :
+/// le placement de la semaine suivante et la tournée des notifications
+/// (feature 024) passent par elle, et donnent donc le même résultat. Un
+/// résultat déjà figé n'est jamais réécrit.
+pub async fn figer_resultat(
+    conn: &mut PgConnection,
+    ligue_id: Uuid,
+    uid: Uuid,
+) -> Result<(String, i32, i32), sqlx::Error> {
+    let (_, lignes) = classement(conn, ligue_id, None).await?;
+    let effectif = lignes.len() as i32;
+    let (zone, rang) = lignes
+        .iter()
+        .find(|l| l.utilisateur_id == uid)
+        .map_or(("maintien", effectif), |l| (l.zone, l.rang));
+    let fige: Option<String> = sqlx::query_scalar(
+        "UPDATE jeu.membre_ligue SET resultat = COALESCE(resultat, $3)
+          WHERE ligue_id = $1 AND utilisateur_id = $2
+          RETURNING resultat",
+    )
+    .bind(ligue_id)
+    .bind(uid)
+    .bind(zone)
+    .fetch_optional(&mut *conn)
+    .await?;
+    Ok((fige.unwrap_or_else(|| zone.to_string()), rang, effectif))
 }
 
 async fn division(conn: &mut PgConnection, rang: i16) -> Result<Division, sqlx::Error> {
