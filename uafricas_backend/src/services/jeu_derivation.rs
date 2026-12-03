@@ -431,7 +431,8 @@ pub const FORMES: &[Forme] = &[
                      p.nom AS bonne,
                      o.titre || ', un plat de ce pays : ' || p.nom || '.'
                        || COALESCE(' ' || NULLIF(btrim(left(o.histoire, 300)), ''), '') AS explication,
-                     btrim(o.images[1]) AS media_url, p.id AS pays_id
+                     btrim(o.images[1]) AS media_url, p.id AS pays_id,
+                     o.credit_photo AS media_credit, o.source_photo_url AS media_source_url
                 FROM country_profile.recette_culinaire o
                 JOIN country_profile.fiche_pays fp ON fp.id = o.fiche_pays_id
                 JOIN shared.pays p ON p.id = fp.pays_id
@@ -452,7 +453,8 @@ pub const FORMES: &[Forme] = &[
                      p.nom AS bonne,
                      o.nom || ' se trouve dans ce pays : ' || p.nom || '.'
                        || COALESCE(' ' || NULLIF(btrim(left(o.description, 300)), ''), '') AS explication,
-                     btrim(o.image_url) AS media_url, p.id AS pays_id
+                     btrim(o.image_url) AS media_url, p.id AS pays_id,
+                     o.credit_photo AS media_credit, o.source_photo_url AS media_source_url
                 FROM country_profile.site_touristique o
                 JOIN country_profile.fiche_pays fp ON fp.id = o.fiche_pays_id
                 JOIN shared.pays p ON p.id = fp.pays_id
@@ -1035,6 +1037,11 @@ struct SourceEligible {
     explication: Option<String>,
     media_url: Option<String>,
     pays_id: Option<Uuid>,
+    /// Auteur et licence de la photo source (migration 49) ; formes à photo seulement.
+    #[sqlx(default)]
+    media_credit: Option<String>,
+    #[sqlx(default)]
+    media_source_url: Option<String>,
     /// Pour `Distracteurs::Fournis` seulement ; absente des autres requêtes.
     #[sqlx(default)]
     distracteurs: Option<Vec<String>>,
@@ -1363,9 +1370,9 @@ pub async fn deriver_forme(
                 (module_code, enonce, media_type, media_url, propositions, bonne_reponse,
                  explication, difficulte, pays_id, origine, type_source, source_id, forme,
                  source_empreinte, etat, type_reponse, solution, appariements, valeurs,
-                 reponse_pays_id)
+                 reponse_pays_id, media_credit, media_source_url)
              SELECT $1, $2, $3, $4, $5, $6, $7, 1, $8, 'derivee', $9, $10, $11,
-                    s.empreinte, 'candidate', $12, $13, $14, $15, $16
+                    s.empreinte, 'candidate', $12, $13, $14, $15, $16, $17, $18
                FROM jeu.v_source s
               WHERE s.type_source = $9 AND s.source_id = $10 AND s.visible
              ON CONFLICT (type_source, source_id, forme) WHERE origine = 'derivee' DO NOTHING",
@@ -1386,6 +1393,9 @@ pub async fn deriver_forme(
         .bind(&contenu.appariements)
         .bind(&contenu.valeurs)
         .bind(contenu.reponse_pays_id)
+        // Un crédit sans média violerait ck_epreuve_media_credit.
+        .bind(source.media_credit.as_deref().filter(|_| media_url.is_some()))
+        .bind(source.media_source_url.as_deref().filter(|_| media_url.is_some()))
         .execute(pool)
         .await?
         .rows_affected();

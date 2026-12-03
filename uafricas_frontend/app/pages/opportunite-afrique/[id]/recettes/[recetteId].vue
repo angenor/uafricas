@@ -13,6 +13,8 @@
         :titre="recette.titre"
         :sous-titre="recette.territoires_consommation"
         :image="images.length ? resoudreUrlImage(images[0]!) : null"
+        :credit="recette.credit_photo"
+        :source-credit="recette.source_photo_url"
       >
         <template #badges>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3 py-1 text-sm font-bold text-white">

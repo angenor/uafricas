@@ -54,6 +54,15 @@
         <slot name="meta" />
       </div>
     </div>
+
+    <!-- Crédit de la photo (CC BY, CC BY-SA : auteur et licence obligatoires). -->
+    <p
+      v-if="credit && (image || portrait)"
+      class="absolute right-3 bottom-2 max-w-[60%] truncate text-right text-[11px]/[1.4] text-white/70"
+    >
+      <a v-if="sourceCredit" :href="sourceCredit" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">{{ credit }}</a>
+      <template v-else>{{ credit }}</template>
+    </p>
   </section>
 </template>
 
@@ -68,8 +77,14 @@ withDefaults(
     portrait?: string | null
     /** Position de l'image de fond (ex. `object-top`) */
     positionImage?: string
+    /** Auteur et licence de la photo (« Photo : X · CC BY-SA 4.0 »). */
+    credit?: string | null
+    /** Page d'origine de la photo (page Commons). */
+    sourceCredit?: string | null
   }>(),
   {
+    credit: null,
+    sourceCredit: null,
     sousTitre: null,
     image: null,
     portrait: null,

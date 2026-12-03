@@ -13,6 +13,8 @@
         :titre="personnalite.nom_complet"
         :sous-titre="periodeVie"
         :portrait="personnalite.portrait_url ? resoudreUrlImage(personnalite.portrait_url) : null"
+        :credit="personnalite.credit_photo"
+        :source-credit="personnalite.source_photo_url"
       >
         <template #badges>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-sm font-bold text-white">

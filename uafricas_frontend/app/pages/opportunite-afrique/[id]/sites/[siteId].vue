@@ -13,6 +13,8 @@
         :titre="site.nom"
         :sous-titre="localisation"
         :image="galerie.length ? resoudreUrlImage(galerie[0]!) : null"
+        :credit="site.credit_photo"
+        :source-credit="site.source_photo_url"
       >
         <template #badges>
           <span v-if="libelleSousType" class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3 py-1 text-sm font-bold text-white">

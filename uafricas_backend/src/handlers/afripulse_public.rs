@@ -43,6 +43,11 @@ pub struct SiteTouristiqueResponse {
     pub description: Option<String>,
     pub info_pertinente: Option<String>,
     pub image_url: Option<String>,
+    /// Auteur et licence de la photo de tête (migration 49).
+    #[sqlx(default)]
+    pub credit_photo: Option<String>,
+    #[sqlx(default)]
+    pub source_photo_url: Option<String>,
     pub images: Vec<String>,
     pub gestionnaire: Option<String>,
     pub ville: Option<String>,
@@ -79,6 +84,7 @@ pub struct SiteTouristiqueQuery {
 const SITE_TOURISTIQUE_SELECT: &str = "SELECT st.id, st.fiche_pays_id, st.nom,
         st.categorie::text AS categorie, st.sous_type::text AS sous_type,
         st.description, st.info_pertinente, st.image_url, st.images,
+        st.credit_photo, st.source_photo_url,
         st.gestionnaire, st.ville, st.village,
         st.latitude::float8 AS latitude, st.longitude::float8 AS longitude,
         st.contact_telephone, st.contact_courriel, st.contact_adresse,
@@ -326,6 +332,11 @@ pub struct RecetteCulinaireResponse {
     pub ingredients: Vec<String>,
     pub etapes_preparation: Vec<String>,
     pub images: Vec<String>,
+    /// Auteur et licence de la photo de tête (migration 49).
+    #[sqlx(default)]
+    pub credit_photo: Option<String>,
+    #[sqlx(default)]
+    pub source_photo_url: Option<String>,
     pub nombre_signalements: i32,
     pub suspendu: bool,
     pub a_signale: bool,
@@ -346,7 +357,7 @@ pub async fn lister_recettes_culinaires(
 
     let rows: Vec<RecetteCulinaireResponse> = sqlx::query_as(
         "SELECT rc.id, rc.fiche_pays_id, rc.titre, rc.territoires_consommation, rc.histoire,
-                rc.ingredients, rc.etapes_preparation, rc.images,
+                rc.ingredients, rc.etapes_preparation, rc.images, rc.credit_photo, rc.source_photo_url,
                 rc.nombre_signalements, rc.suspendu,
                 EXISTS(SELECT 1 FROM country_profile.signalement_contribution sc
                        WHERE sc.type_objet = 'recette_culinaire'::country_profile.type_objet_contribution
@@ -393,7 +404,7 @@ pub async fn obtenir_recette_culinaire(
 
     let recette: Option<RecetteCulinaireResponse> = sqlx::query_as(
         "SELECT rc.id, rc.fiche_pays_id, rc.titre, rc.territoires_consommation, rc.histoire,
-                rc.ingredients, rc.etapes_preparation, rc.images,
+                rc.ingredients, rc.etapes_preparation, rc.images, rc.credit_photo, rc.source_photo_url,
                 rc.nombre_signalements, rc.suspendu,
                 EXISTS(SELECT 1 FROM country_profile.signalement_contribution sc
                        WHERE sc.type_objet = 'recette_culinaire'::country_profile.type_objet_contribution
@@ -440,6 +451,11 @@ pub struct PersonnaliteResponse {
     pub annee_naissance: Option<i16>,
     pub annee_deces: Option<i16>,
     pub portrait_url: Option<String>,
+    /// Auteur et licence de la photo de tête (migration 49).
+    #[sqlx(default)]
+    pub credit_photo: Option<String>,
+    #[sqlx(default)]
+    pub source_photo_url: Option<String>,
     pub lien_reference: Option<String>,
     pub cree_par: Uuid,
     pub nombre_signalements: i32,
@@ -488,7 +504,7 @@ pub async fn lister_personnalites(
         sqlx::query_as(
             "SELECT pc.id, pc.fiche_pays_id, pc.nom_complet, pc.domaine::text AS domaine,
                     pc.biographie_courte, pc.annee_naissance, pc.annee_deces,
-                    pc.portrait_url, pc.lien_reference, pc.cree_par,
+                    pc.portrait_url, pc.credit_photo, pc.source_photo_url, pc.lien_reference, pc.cree_par,
                     pc.nombre_signalements, pc.suspendu,
                     EXISTS(SELECT 1 FROM country_profile.signalement_contribution sc
                            WHERE sc.type_objet = 'personnalite_connue'::country_profile.type_objet_contribution
@@ -517,7 +533,7 @@ pub async fn lister_personnalites(
         sqlx::query_as(
             "SELECT pc.id, pc.fiche_pays_id, pc.nom_complet, pc.domaine::text AS domaine,
                     pc.biographie_courte, pc.annee_naissance, pc.annee_deces,
-                    pc.portrait_url, pc.lien_reference, pc.cree_par,
+                    pc.portrait_url, pc.credit_photo, pc.source_photo_url, pc.lien_reference, pc.cree_par,
                     pc.nombre_signalements, pc.suspendu,
                     EXISTS(SELECT 1 FROM country_profile.signalement_contribution sc
                            WHERE sc.type_objet = 'personnalite_connue'::country_profile.type_objet_contribution
@@ -566,7 +582,7 @@ pub async fn obtenir_personnalite(
     let perso: Option<PersonnaliteResponse> = sqlx::query_as(
         "SELECT pc.id, pc.fiche_pays_id, pc.nom_complet, pc.domaine::text AS domaine,
                 pc.biographie_courte, pc.annee_naissance, pc.annee_deces,
-                pc.portrait_url, pc.lien_reference, pc.cree_par,
+                pc.portrait_url, pc.credit_photo, pc.source_photo_url, pc.lien_reference, pc.cree_par,
                 pc.nombre_signalements, pc.suspendu,
                 EXISTS(SELECT 1 FROM country_profile.signalement_contribution sc
                        WHERE sc.type_objet = 'personnalite_connue'::country_profile.type_objet_contribution

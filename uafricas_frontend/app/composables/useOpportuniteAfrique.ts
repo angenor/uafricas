@@ -329,6 +329,9 @@ export interface UtilisateurPublicAPI {
 
 /** Personnalité connue */
 export interface PersonnaliteConnueAPI {
+  /** Auteur et licence de la photo de tête (migration 49). */
+  credit_photo?: string | null
+  source_photo_url?: string | null
   id: string
   fiche_pays_id: string
   nom_complet: string
@@ -387,6 +390,9 @@ export interface PhotoVisiteurAPI {
 
 /** Site touristique (emblématique ou privé), enrichi (feature 001-sites-touristiques-enrichis) */
 export interface SiteTouristiqueAPI {
+  /** Auteur et licence de la photo de tête (migration 49). */
+  credit_photo?: string | null
+  source_photo_url?: string | null
   id: string
   fiche_pays_id: string
   nom: string
@@ -467,6 +473,9 @@ export interface SecteurOpportuniteAPI {
 
 /** Recette culinaire populaire (objet Afripulse contribué/modéré) */
 export interface RecetteCulinaireAPI {
+  /** Auteur et licence de la photo de tête (migration 49). */
+  credit_photo?: string | null
+  source_photo_url?: string | null
   id: string
   fiche_pays_id: string
   titre: string
