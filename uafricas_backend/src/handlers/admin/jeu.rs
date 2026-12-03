@@ -1194,6 +1194,8 @@ fn verifier_bornes(r: &ReglesJeu) -> Result<(), String> {
         return Err("Primes du podium d'un concours : trois montants positifs, du premier au troisième, sans augmenter".into());
     }
     entre("Prime par étoile du Tour d'Afrique", r.prime_etoile_tour, 0, 100)?;
+    entre("Prime d'un conte terminé", r.prime_conte, 0, 1000)?;
+    entre("Prime par étoile d'un conte", r.prime_etoile_conte, 0, 1000)?;
     Ok(())
 }
 
@@ -1241,7 +1243,8 @@ pub async fn modifier_regles(
             duels_comptes_par_membre_jour = $18, joueurs_par_pays = $19,
             majoration_ordre_paires_s = $20, prime_concours_participation = $21,
             prime_concours_podium = $22, prime_etoile_tour = $23,
-            pays_depart_tour_id = COALESCE($24, pays_depart_tour_id), updated_at = NOW()
+            pays_depart_tour_id = COALESCE($24, pays_depart_tour_id),
+            prime_conte = $25, prime_etoile_conte = $26, updated_at = NOW()
           WHERE id",
     )
     .bind(body.taille_partie)
@@ -1268,6 +1271,8 @@ pub async fn modifier_regles(
     .bind(&body.prime_concours_podium)
     .bind(body.prime_etoile_tour)
     .bind(body.pays_depart_tour_id)
+    .bind(body.prime_conte)
+    .bind(body.prime_etoile_conte)
     .execute(pool.get_ref())
     .await?;
 

@@ -58,7 +58,7 @@ Comptes de test locaux : `test-admin@test.com` (auteur, administrateur) et `mart
 | 33 | Modifier un conte publié | OK | Renvoyé en relecture et retiré de la liste publique |
 | 34 | Modifier une fiche de personnage | En partie | Aucun conte renvoyé en relecture. Le renvoi en revue des questions « personnage ↔ trait » n'a pas été provoqué (nom et trait inchangés) |
 | 35 | Retrait « source » | OK | Voix supprimée du disque, adresses effacées, mention dans le carnet |
-| 36 | Primes réglables | Non couvert | T050 attend la fusion de la 024 (écran des règles) |
+| 36 | Primes réglables | OK | Après fusion de la 024 : `prime_conte` et `prime_etoile_conte` lues et écrites par `/api/admin/jeu/regles` (40/12 relus en base, 1001 refusé en 400, autres colonnes inchangées), groupe « Contes du terroir » visible sur `/admin/activites/regles` |
 
 ## Non vérifié, à reprendre
 
@@ -66,7 +66,6 @@ Comptes de test locaux : `test-admin@test.com` (auteur, administrateur) et `mart
 - VoiceOver (scénario 22).
 - Mode « animations réduites » (scénario 7).
 - Premier affichage en 3G sur une construction de production. Elle échoue aujourd'hui sur la branche de base, pour des imports cassés des Événements et de Vidafrica, sans rapport avec les contes ; le correctif est sur `fix/collision-use-evenements`.
-- Primes dans l'écran des règles (T050).
 
 ## Données de recette laissées en base locale
 

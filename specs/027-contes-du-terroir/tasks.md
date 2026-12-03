@@ -259,7 +259,7 @@
   - 400 qui nomme les manques sur un brouillon vide ;
   - refus d'un PNG renommé en `.mp3`.
 - [X] T049 [US3] Membre : dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `POST /api/jeu/contes/{id}/signaler` : motif dans la liste fermée, texte de 500 caractères au plus, 409 sur doublon, conte non retiré. Prévenir l'administration comme le fait le signalement d'épreuve (repérer la notification émise par `jeu.signalement_epreuve` dans `B/src/handlers/jeu.rs`). Déclarer la route.
-- [ ] T050 (Toujours reporté : la 024 n'est pas fusionnée.) [US3] Règles du jeu : dans `B/src/handlers/admin/jeu.rs` et le modèle des règles, exposer `prime_conte` et `prime_etoile_conte`. Dans `F/composables/useAdminJeu.ts` et `F/pages/admin/activites/regles.vue`, ajouter les deux champs. **À faire seulement après la fusion de la 024** (même raison que la tâche T008 reportée de la 023) ; en attendant, le service lit déjà `jeu.regles`.
+- [x] T050 (Fait le 2026-12-03 après la fusion de la branche 024 dans la 027.) [US3] Règles du jeu : dans `B/src/handlers/admin/jeu.rs` et le modèle des règles, exposer `prime_conte` et `prime_etoile_conte`. Dans `F/composables/useAdminJeu.ts` et `F/pages/admin/activites/regles.vue`, ajouter les deux champs. **À faire seulement après la fusion de la 024** (même raison que la tâche T008 reportée de la 023) ; en attendant, le service lit déjà `jeu.regles`.
 
 ### Back-office (interface, daisyUI)
 
@@ -336,7 +336,7 @@
 - **Foundational (T004–T014)** : bloque toutes les stories. T004 → T005 → T006 → T007 → T008 se suivent (même fichier, puis application). T009, T010, T011 et T013 sont parallèles entre eux. T012 précède T014.
 - **US1 (T015–T032)** : après la Phase 2. T016 → T017 → T018 → T019 → T020 → T021 (même fichier). T022 → T023. T024 à T030 sont parallèles entre eux et avec le backend, une fois le contrat figé. T031 attend T024 à T030 et T023.
 - **US2 (T033–T040)** : après la Phase 2 ; elle partage `jeu_conte.rs` avec US1, donc elle se fait après T021 pour éviter les conflits. T038 étend la page de T031.
-- **US3 (T041–T058)** : après la Phase 2. Elle ne dépend pas d'US1 côté backend, mais T044 réutilise la requête de série de T016. T050 attend la fusion de la 024.
+- **US3 (T041–T058)** : après la Phase 2. Elle ne dépend pas d'US1 côté backend, mais T044 réutilise la requête de série de T016. T050 attendait la fusion de la 024 (faite).
 - **US4 (T059–T063)** : après US1 (lectures terminées) et T034.
 - **Contenu (T064–T067)** : T064 et T065 dès le départ, en parallèle (pas de code). T066 attend T004 à T008. T067 attend US3 (dérivation, publication).
 - **Polish (T068–T072)** : en dernier.

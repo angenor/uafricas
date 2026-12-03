@@ -80,6 +80,10 @@ const GROUPES: Array<{ titre: string, champs: Array<{ cle: string, libelle: stri
   { titre: 'Tour d\'Afrique', champs: [
     { cle: 'prime_etoile_tour', libelle: 'Prime par étoile', min: 0, max: 100 },
   ] },
+  { titre: 'Contes du terroir', champs: [
+    { cle: 'prime_conte', libelle: 'Prime d\'un conte terminé (première fois)', min: 0, max: 1000 },
+    { cle: 'prime_etoile_conte', libelle: 'Prime par étoile nouvelle', min: 0, max: 1000 },
+  ] },
 ]
 
 const charger = async () => {
