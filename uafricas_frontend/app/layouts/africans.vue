@@ -8,18 +8,18 @@
       - les gouttières y valent 73 et 26 px → une seule valeur de 40 px, qui
         redonne 739 px à la colonne principale, à 6 px du 733 d'origine.
   -->
-  <div class="flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased" :class="{ 'af-carnet': carnet }">
+  <div class="flex min-h-screen flex-col bg-af-fond font-af text-af-encre antialiased">
     <AfricansBarreSuperieure />
 
-    <div :class="{ 'af-carnet-texte': carnet }"><slot name="bandeau" /></div>
+    <slot name="bandeau" />
 
     <div class="mx-auto w-full max-w-af-conteneur flex-1 px-6">
       <slot name="fil-ariane" />
 
       <div class="af-grille py-8">
         <AfricansNavLaterale class="af-zone-nav" />
-        <main class="af-zone-principale min-w-0" :class="{ 'af-carnet-texte': carnet }"><slot /></main>
-        <aside v-if="$slots.rail" class="af-zone-rail min-w-0" :class="{ 'af-carnet-texte': carnet }">
+        <main class="af-zone-principale min-w-0"><slot /></main>
+        <aside v-if="$slots.rail" class="af-zone-rail min-w-0">
           <div class="flex flex-col gap-6"><slot name="rail" /></div>
         </aside>
       </div>
@@ -43,12 +43,7 @@ import { useUserStore } from '~/stores/user'
 const userStore = useUserStore()
 const estConnecte = computed(() => userStore.isAuthenticated)
 
-// Les pages d'activités prennent la direction « Carnet de route » (DESIGN.md) :
-// le papier sur toute la page, ses polices dans la zone principale et le rail
-// seulement (barre et navigation restent en Inter, dimensionnées contre elle).
-const route = useRoute()
-const carnet = computed(() => route.path === '/activites' || route.path.startsWith('/activites/'))
-useHead({ bodyAttrs: { class: computed(() => (carnet.value ? 'af-carnet' : '')) } })
+// Couleurs et polices du carnet : posées sur le `body` par `app.vue` pour tout le site public.
 </script>
 
 <style>

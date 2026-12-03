@@ -53,9 +53,9 @@ const dateFormatee = computed(() =>
 </script>
 
 <template>
-  <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-gray-200">
+  <div class="bg-af-surface rounded-lg shadow-md hover:shadow-md transition-all duration-300 overflow-hidden border border-af-bordure hover:border-af-bordure">
     <!-- Bande colorée -->
-    <div class="h-1.5 bg-linear-to-r from-custom-chocolat to-amber-600"></div>
+    <div class="h-1.5 bg-custom-chocolat"></div>
 
     <div class="p-6">
       <!-- En-tête auteur -->
@@ -69,29 +69,29 @@ const dateFormatee = computed(() =>
           >
           <div
             v-else
-            class="w-11 h-11 rounded-full bg-linear-to-br from-custom-chocolat to-amber-600 flex items-center justify-center text-white font-bold text-sm"
+            class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm bg-custom-chocolat"
           >
             {{ initiales }}
           </div>
         </div>
         <div class="min-w-0">
-          <p class="text-sm text-gray-900">
+          <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> {{ habillage.verbe }}</span>
+            <span class="text-af-atone"> {{ habillage.verbe }}</span>
           </p>
-          <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
+          <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
             {{ dateFormatee }}
           </p>
         </div>
-        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
+        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-af-or/15 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="habillage.icone" class="text-[10px]" />
           {{ habillage.badge }}
         </span>
       </div>
 
       <!-- Légende -->
-      <p v-if="partage.legende" class="text-gray-700 text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3">
+      <p v-if="partage.legende" class="text-af-corps text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3">
         « {{ partage.legende }} »
       </p>
 
@@ -102,29 +102,29 @@ const dateFormatee = computed(() =>
       <NuxtLink
         v-if="lien"
         :to="lien"
-        class="group block rounded-xl overflow-hidden border border-gray-100 hover:border-custom-chocolat/40 transition-all duration-300"
+        class="group block rounded-lg overflow-hidden border border-af-bordure hover:border-custom-chocolat/40 transition-all duration-300"
       >
-        <div class="relative aspect-video bg-gray-200 overflow-hidden">
+        <div class="relative aspect-video bg-af-bordure overflow-hidden">
           <img
             v-if="illustration"
             :src="illustration"
             :alt="partage.media.titre"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="w-full h-full object-cover transition-transform duration-500"
           >
-          <div v-else class="w-full h-full flex items-center justify-center bg-linear-to-br from-custom-chocolat to-amber-700">
+          <div v-else class="w-full h-full flex items-center justify-center bg-custom-chocolat">
             <font-awesome-icon :icon="habillage.icone" class="text-4xl text-white/70" />
           </div>
 
           <div v-if="true" class="absolute inset-0 flex items-center justify-center">
-            <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
+            <span class="w-14 h-14 rounded-full bg-black/50 flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
               <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ml-0.5" />
             </span>
           </div>
         </div>
 
         <!-- Pied : titre -->
-        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
-          <h3 class="text-sm font-semibold text-gray-800 line-clamp-1 group-hover:text-custom-chocolat transition-colors">
+        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-af-fond">
+          <h3 class="text-sm font-semibold text-af-encre line-clamp-1 group-hover:text-custom-chocolat transition-colors">
             {{ partage.media.titre }}
           </h3>
           <span v-if="true" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-custom-chocolat group-hover:gap-2.5 transition-all">
@@ -137,29 +137,29 @@ const dateFormatee = computed(() =>
       <!-- Sans slug, aucune page de détail à viser : la carte reste inerte. -->
       <div
         v-else
-        class="block rounded-xl overflow-hidden border border-gray-100"
+        class="block rounded-lg overflow-hidden border border-af-bordure"
       >
-        <div class="relative aspect-video bg-gray-200 overflow-hidden">
+        <div class="relative aspect-video bg-af-bordure overflow-hidden">
           <img
             v-if="illustration"
             :src="illustration"
             :alt="partage.media.titre"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="w-full h-full object-cover transition-transform duration-500"
           >
-          <div v-else class="w-full h-full flex items-center justify-center bg-linear-to-br from-custom-chocolat to-amber-700">
+          <div v-else class="w-full h-full flex items-center justify-center bg-custom-chocolat">
             <font-awesome-icon :icon="habillage.icone" class="text-4xl text-white/70" />
           </div>
 
           <div v-if="false" class="absolute inset-0 flex items-center justify-center">
-            <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
+            <span class="w-14 h-14 rounded-full bg-black/50 flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
               <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ml-0.5" />
             </span>
           </div>
         </div>
 
         <!-- Pied : titre -->
-        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
-          <h3 class="text-sm font-semibold text-gray-800 line-clamp-1">
+        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-af-fond">
+          <h3 class="text-sm font-semibold text-af-encre line-clamp-1">
             {{ partage.media.titre }}
           </h3>
           <span v-if="false" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-custom-chocolat group-hover:gap-2.5 transition-all">

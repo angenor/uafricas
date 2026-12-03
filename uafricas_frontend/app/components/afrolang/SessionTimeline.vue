@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <!-- Ligne verticale -->
-    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-200" />
+    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-af-bordure" />
 
     <!-- Sessions -->
     <div class="space-y-6">
@@ -21,8 +21,8 @@
     </div>
 
     <!-- Vide -->
-    <div v-if="sessions.length === 0" class="text-center py-8 text-gray-500">
-      <font-awesome-icon :icon="['fas', 'video']" class="w-8 h-8 text-gray-300 mb-3" />
+    <div v-if="sessions.length === 0" class="text-center py-8 text-af-atone">
+      <font-awesome-icon :icon="['fas', 'video']" class="w-8 h-8 text-af-atone-2 mb-3" />
       <p>Aucune session pour le moment</p>
     </div>
   </div>
@@ -37,11 +37,11 @@ defineProps<{
 
 const dotClass = (etat: EtatSession): string => {
   switch (etat) {
-    case 'en_cours': return 'bg-emerald-500'
-    case 'planifiee': return 'bg-blue-500'
-    case 'terminee': return 'bg-gray-400'
-    case 'annulee': return 'bg-red-400'
-    default: return 'bg-gray-300'
+    case 'en_cours': return 'bg-af-vert'
+    case 'planifiee': return 'bg-af-indigo'
+    case 'terminee': return 'bg-af-atone'
+    case 'annulee': return 'bg-af-faux'
+    default: return 'bg-af-bordure'
   }
 }
 </script>

@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <Carousel
-    class="rounded-xl overflow-hidden"
+    class="rounded-lg overflow-hidden"
     :pauseAutoplayOnHover="true"
     :wrapAround="true"
     :autoplay="4000"
@@ -18,7 +18,7 @@ defineProps<{
   >
     <Slide v-for="(image, index) in images" :key="index">
       <img
-        class="bg-white rounded-xl h-80 md:h-96 w-full object-cover"
+        class="bg-af-surface rounded-lg h-80 md:h-96 w-full object-cover"
         :src="image"
         alt="Culture africaine"
       />

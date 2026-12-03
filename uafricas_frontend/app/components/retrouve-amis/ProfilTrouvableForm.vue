@@ -146,7 +146,7 @@ const soumettre = () => {
 <template>
   <div class="space-y-6">
     <!-- Section bascule trouvable -->
-    <div class="rounded-lg border border-af-bordure bg-white p-6 shadow-sm">
+    <div class="rounded-lg border border-af-bordure bg-af-surface p-6 shadow-sm">
       <div class="flex items-center justify-between gap-4">
         <div class="flex-1">
           <h3 class="text-lg font-bold text-af-encre">Profil trouvable</h3>
@@ -169,13 +169,13 @@ const soumettre = () => {
         </div>
         <button
           type="button"
-          class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-af-vert focus:ring-offset-2"
+          class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-af-vert focus:ring-offset-1"
           :class="estTrouvable ? 'bg-af-vert' : 'bg-af-bordure'"
           :disabled="chargement"
           @click="emit('basculer-trouvable')"
         >
           <span
-            class="inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition-transform duration-200"
+            class="inline-block h-6 w-6 transform rounded-full bg-af-surface shadow-md transition-transform duration-200"
             :class="estTrouvable ? 'translate-x-7' : 'translate-x-1'"
           />
         </button>
@@ -183,7 +183,7 @@ const soumettre = () => {
     </div>
 
     <!-- Liste des parcours -->
-    <div class="rounded-lg border border-af-bordure bg-white p-6 shadow-sm">
+    <div class="rounded-lg border border-af-bordure bg-af-surface p-6 shadow-sm">
       <div class="mb-4 flex items-center justify-between">
         <h3 class="text-lg font-bold text-af-encre">Mon parcours</h3>
         <button
@@ -269,7 +269,7 @@ const soumettre = () => {
       <!-- Formulaire ajout / edition -->
       <div
         v-if="formulaireOuvert"
-        class="mt-4 rounded-lg border border-af-bordure bg-white p-5"
+        class="mt-4 rounded-lg border border-af-bordure bg-af-surface p-5"
       >
         <h4 class="mb-4 text-sm font-semibold text-af-encre">
           {{ modeEdition ? 'Modifier le parcours' : 'Ajouter un parcours' }}
@@ -280,7 +280,7 @@ const soumettre = () => {
             <label class="mb-1 block text-sm font-medium text-af-corps">Type</label>
             <select
               v-model="formulaire.type_entree"
-              class="w-full rounded-lg border border-af-bordure bg-white px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
+              class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
             >
               <option v-for="type in typesEntree" :key="type.valeur" :value="type.valeur">
                 {{ type.label }}
@@ -315,7 +315,7 @@ const soumettre = () => {
               <label class="mb-1 block text-sm font-medium text-af-corps">Territoire</label>
               <select
                 v-model="formulaire.pays_id"
-                class="w-full rounded-lg border border-af-bordure bg-white px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
+                class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
               >
                 <option value="">-- Sélectionner un territoire --</option>
                 <option v-for="pays in listePays" :key="pays.id" :value="pays.id">

@@ -141,8 +141,8 @@ const classePastille = (actif: boolean) => [
   'inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange',
   actif
-    ? 'bg-af-orange text-black hover:bg-af-orange'
-    : 'bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-xs hover:bg-white/20',
+    ? 'bg-af-orange text-af-encre hover:bg-af-orange'
+    : 'bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20',
 ]
 
 /**
@@ -152,14 +152,14 @@ const classePastille = (actif: boolean) => [
  * suffit à faire déborder la barre.
  */
 const classeSelect = [
-  'appearance-none truncate rounded-full bg-white/10 text-white text-sm font-medium ring-1 ring-white/25 backdrop-blur-xs',
+  'appearance-none truncate rounded-full bg-white/10 text-white text-sm font-medium ring-1 ring-white/25',
   'pl-9 pr-9 py-2 cursor-pointer hover:bg-white/20 transition-colors',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange',
 ]
 </script>
 
 <template>
-  <div class="w-full bg-linear-to-t from-black via-black/80 to-transparent pt-12 pb-5">
+  <div class="w-full pt-12 pb-5 bg-black/50">
     <!-- Le dégradé seul laissait les pastilles à nu sur l'image : un panneau
          teinté et flouté leur donne un socle commun, qui tient la barre lisible
          quelle que soit la vedette diffusée derrière. Le chocolat de la charte
@@ -172,7 +172,7 @@ const classeSelect = [
            conteneur défilant lui-même, il reste donc fixe sous les pastilles
            qui glissent. -->
       <div
-        class="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible rounded-2xl bg-linear-to-r from-black/85 via-af-chocolat/45 to-black/85 ring-1 ring-af-orange/35 backdrop-blur-md shadow-lg shadow-black/50 px-3 py-2.5"
+        class="flex flex-nowrap sm:flex-wrap items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible rounded-lg ring-1 ring-af-orange/35 shadow-md shadow-black/50 px-3 py-2.5 bg-black/50"
       >
         <!-- Africans Télé International (chaînes de la plateforme) : porte
              aussi le panneau de ses 44 lignes éditoriales (09u). -->

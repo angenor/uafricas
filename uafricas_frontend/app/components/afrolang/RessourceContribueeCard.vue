@@ -71,10 +71,10 @@ const statutAccompagnateurBadge = computed(() => {
   const a = props.ressource.accompagnateur
   if (!a) return null
   switch (a.statut) {
-    case 'acceptee': return { libelle: 'Accepté', couleurs: 'bg-green-50 text-green-700 border-green-200' }
-    case 'en_attente': return { libelle: 'En attente', couleurs: 'bg-amber-50 text-amber-700 border-amber-200' }
-    case 'refusee': return { libelle: 'Refusé', couleurs: 'bg-red-50 text-red-700 border-red-200' }
-    case 'retiree': return { libelle: 'Retiré', couleurs: 'bg-gray-100 text-gray-700 border-gray-200' }
+    case 'acceptee': return { libelle: 'Accepté', couleurs: 'bg-af-vert/10 text-af-vert border-af-vert/30' }
+    case 'en_attente': return { libelle: 'En attente', couleurs: 'bg-af-or/15 text-af-chocolat border-af-or/40' }
+    case 'refusee': return { libelle: 'Refusé', couleurs: 'bg-af-faux/10 text-af-faux border-af-faux/30' }
+    case 'retiree': return { libelle: 'Retiré', couleurs: 'bg-af-fond text-af-corps border-af-bordure' }
     default: return null
   }
 })
@@ -87,7 +87,7 @@ const onSupprimer = () => {
 </script>
 
 <template>
-  <article class="relative bg-white rounded-xl border border-gray-200 p-4 hover:shadow-md transition-all">
+  <article class="relative bg-af-surface rounded-lg border border-af-bordure p-4 hover:shadow-md transition-all">
     <!-- En-tête : icône + type + actions -->
     <div class="flex items-start gap-3 mb-3">
       <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-custom-chocolat/10 text-custom-chocolat shrink-0">
@@ -102,11 +102,11 @@ const onSupprimer = () => {
             {{ statutAccompagnateurBadge.libelle }}
           </span>
         </div>
-        <h4 class="font-medium text-gray-900 text-sm line-clamp-2">{{ ressource.titre }}</h4>
+        <h4 class="font-medium text-af-encre text-sm line-clamp-2">{{ ressource.titre }}</h4>
       </div>
       <button v-if="peutSupprimer"
               type="button"
-              class="text-gray-400 hover:text-red-600 transition-colors p-1.5 rounded-md hover:bg-red-50"
+              class="text-af-atone hover:text-af-faux transition-colors p-1.5 rounded-md hover:bg-af-faux/10"
               title="Supprimer"
               @click="onSupprimer">
         <font-awesome-icon icon="fa-solid fa-trash" class="text-sm" />
@@ -124,11 +124,11 @@ const onSupprimer = () => {
           <font-awesome-icon icon="fa-solid fa-download" class="text-xs" />
           Télécharger
         </a>
-        <span v-if="tailleFichierFormatee" class="text-xs text-gray-500">{{ tailleFichierFormatee }}</span>
+        <span v-if="tailleFichierFormatee" class="text-xs text-af-atone">{{ tailleFichierFormatee }}</span>
       </div>
 
       <!-- Vidéo YouTube : iframe embed -->
-      <div v-else-if="ressource.type === 'video_youtube' && embedYoutubeUrl" class="aspect-video rounded-lg overflow-hidden bg-gray-900">
+      <div v-else-if="ressource.type === 'video_youtube' && embedYoutubeUrl" class="aspect-video rounded-lg overflow-hidden bg-af-encre">
         <iframe :src="embedYoutubeUrl"
                 class="w-full h-full"
                 frameborder="0"
@@ -147,24 +147,24 @@ const onSupprimer = () => {
       </a>
 
       <!-- Accompagnateur : mini-profil + motif -->
-      <div v-else-if="ressource.type === 'accompagnateur' && ressource.accompagnateur" class="flex gap-3 p-3 rounded-lg bg-amber-50/50 border border-amber-100">
-        <div class="w-10 h-10 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center font-semibold text-sm shrink-0">
+      <div v-else-if="ressource.type === 'accompagnateur' && ressource.accompagnateur" class="flex gap-3 p-3 rounded-lg bg-af-or/50 border border-af-or/40">
+        <div class="w-10 h-10 rounded-full bg-af-or/30 text-af-chocolat flex items-center justify-center font-semibold text-sm shrink-0">
           {{ ressource.accompagnateur.membre.prenom.charAt(0) }}{{ ressource.accompagnateur.membre.nom.charAt(0) }}
         </div>
         <div class="flex-1 min-w-0">
-          <div class="text-sm font-medium text-gray-900">
+          <div class="text-sm font-medium text-af-encre">
             {{ ressource.accompagnateur.membre.prenom }} {{ ressource.accompagnateur.membre.nom }}
           </div>
-          <p class="text-xs text-gray-700 mt-1 line-clamp-3 italic">« {{ ressource.accompagnateur.motif }} »</p>
+          <p class="text-xs text-af-corps mt-1 line-clamp-3 italic">« {{ ressource.accompagnateur.motif }} »</p>
         </div>
       </div>
     </div>
 
     <!-- Description (optionnelle) -->
-    <p v-if="ressource.description" class="text-xs text-gray-600 mb-3 line-clamp-2">{{ ressource.description }}</p>
+    <p v-if="ressource.description" class="text-xs text-af-corps mb-3 line-clamp-2">{{ ressource.description }}</p>
 
     <!-- Pied : auteur + date -->
-    <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100 text-xs text-gray-500">
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-af-bordure text-xs text-af-atone">
       <div class="flex items-center gap-1.5 min-w-0">
         <font-awesome-icon icon="fa-solid fa-user" class="text-[10px] shrink-0" />
         <span class="truncate">{{ ressource.auteur.prenom }} {{ ressource.auteur.nom }}</span>

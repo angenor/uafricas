@@ -139,14 +139,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
     <!-- Progression -->
     <div class="flex items-center gap-3">
-      <div class="flex-1 h-2 rounded-full bg-gray-200 overflow-hidden">
+      <div class="flex-1 h-2 rounded-full bg-af-bordure overflow-hidden">
         <div class="h-full bg-custom-chocolat transition-all duration-150" :style="{ width: `${progression}%` }" />
       </div>
-      <span class="text-sm font-mono text-gray-600">{{ motCourantIndex }}/{{ mots.length }}</span>
+      <span class="text-sm font-mono text-af-corps">{{ motCourantIndex }}/{{ mots.length }}</span>
     </div>
 
     <!-- Mots à marquer -->
-    <div class="bg-gray-50 rounded-lg p-4 min-h-[60px]">
+    <div class="bg-af-fond rounded-lg p-4 min-h-[60px]">
       <div class="flex flex-wrap gap-1">
         <span
           v-for="(mot, i) in mots" :key="i"
@@ -154,7 +154,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           :class="{
             'bg-custom-green text-white': i < motCourantIndex,
             'bg-custom-chocolat text-white scale-110 shadow': i === motCourantIndex && enCours,
-            'bg-gray-200 text-gray-500': i > motCourantIndex || (!enCours && i === motCourantIndex),
+            'bg-af-bordure text-af-atone': i > motCourantIndex || (!enCours && i === motCourantIndex),
           }"
         >
           {{ mot }}
@@ -165,8 +165,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <!-- Mot courant (gros) -->
     <div v-if="enCours" class="text-center">
       <p class="text-3xl font-bold text-custom-chocolat">{{ motCourant }}</p>
-      <p class="text-sm text-gray-500 mt-1">
-        Appuyez sur <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-xs font-mono">Espace</kbd>
+      <p class="text-sm text-af-atone mt-1">
+        Appuyez sur <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-xs font-mono">Espace</kbd>
         ou cliquez le bouton pour marquer
       </p>
     </div>
@@ -196,7 +196,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         </button>
         <button
           v-if="termine || enCours"
-          class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+          class="px-4 py-2 rounded-lg text-sm font-medium text-af-corps hover:bg-af-fond transition-colors"
           @click="recommencer"
         >
           <font-awesome-icon icon="redo" class="mr-1" /> Recommencer
@@ -204,7 +204,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </div>
       <div class="flex gap-2">
         <button
-          class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+          class="px-4 py-2 rounded-lg text-sm font-medium text-af-corps hover:bg-af-fond transition-colors"
           @click="emit('annuler')"
         >
           Annuler

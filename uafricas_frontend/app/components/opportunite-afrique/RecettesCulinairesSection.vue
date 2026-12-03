@@ -121,7 +121,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
             <select
               id="filtre-zone-recette"
               v-model="zoneSelectionnee"
-              class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Toutes les zones</option>
               <option v-for="zone in zonesDisponibles" :key="zone" :value="zone">{{ zone }}</option>
@@ -145,12 +145,12 @@ const proposerRecette = () => ouvrirContribution('ajout')
           </div>
 
         <div v-if="chargement" class="space-y-4">
-          <div v-for="n in 2" :key="n" class="bg-gray-200 rounded-lg h-40 animate-pulse" />
+          <div v-for="n in 2" :key="n" class="bg-af-bordure rounded-lg h-40 animate-pulse" />
         </div>
 
         <div
           v-else-if="recettes.length === 0"
-          class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+          class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
         >
           <p class="text-[14px]/[1.4] text-af-corps">Aucune recette pour l'instant.</p>
         </div>
@@ -161,7 +161,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
 
           <div
             v-if="recettesFiltrees.length === 0"
-            class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+            class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
           >
             <p class="text-[14px]/[1.4] text-af-corps">Aucune recette pour cette zone.</p>
           </div>
@@ -170,7 +170,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
           <article
             v-for="recette in recettesPage"
             :key="recette.id"
-            class="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+            class="group bg-af-surface rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
           >
             <!-- Couverture cliquable -->
             <button
@@ -182,7 +182,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                 v-if="recette.images && recette.images.length"
                 :src="resoudreUrlImage(recette.images[0])"
                 :alt="recette.titre"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                class="w-full h-full object-cover transition-transform duration-300"
               />
               <span
                 v-else
@@ -210,7 +210,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
 
               <p
                 v-if="recette.territoires_consommation"
-                class="inline-flex items-center gap-1.5 text-xs text-gray-500 mt-1.5"
+                class="inline-flex items-center gap-1.5 text-xs text-af-atone mt-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="w-3 h-3 text-af-atone shrink-0" />
                 <span class="truncate">{{ recette.territoires_consommation }}</span>
@@ -226,7 +226,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                 </span>
                 <span
                   v-if="recette.etapes_preparation && recette.etapes_preparation.length"
-                  class="px-2 py-0.5 text-[11px] font-medium bg-orange-100 text-orange-800 rounded-full"
+                  class="px-2 py-0.5 text-[11px] font-medium bg-af-chocolat/10 text-af-chocolat rounded-full"
                 >
                   {{ recette.etapes_preparation.length }} étape{{ recette.etapes_preparation.length > 1 ? 's' : '' }}
                 </span>
@@ -235,7 +235,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
               <!-- Bandeau de suspension (>10 signalements) -->
               <div
                 v-if="recette.suspendu"
-                class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
+                class="mt-3 flex items-start gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
               >
                 <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                 <span>Contribution suspendue : en cours de vérification par la modération.</span>

@@ -1,5 +1,5 @@
 <template>
-  <article class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-white p-4">
+  <article class="flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-4">
     <div class="flex items-start gap-2">
       <h4 class="line-clamp-1 flex-1 text-[14px]/[1.4] font-bold">{{ titre }}</h4>
 

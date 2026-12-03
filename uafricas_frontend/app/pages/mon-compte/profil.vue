@@ -18,8 +18,8 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
-      <div class="h-96 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div class="h-40 animate-pulse rounded-lg bg-af-bordure" />
+      <div class="h-96 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
     <div v-else-if="profil" class="flex flex-col gap-6">
@@ -27,7 +27,7 @@
            Le bandeau dégradé orange→vert qui coiffait cette carte est retiré :
            il n'appartient à aucun jeton de la refonte, et il ne servait que de
            support à un avatar posé à cheval dessus. -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-left">
+      <section class="flex flex-col items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 text-center sm:flex-row sm:items-start sm:text-left">
         <!-- La photo se change au survol de l'avatar. `focus-within` est
              indispensable : sans lui, le bouton reste invisible pour qui
              navigue au clavier, et donc inatteignable. -->
@@ -89,7 +89,7 @@
       >
         <div
           v-if="profilComposable.success.value"
-          class="flex items-center gap-2 rounded-[10px] border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
+          class="flex items-center gap-2 rounded-lg border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" />
           {{ profilComposable.success.value }}
@@ -106,7 +106,7 @@
       >
         <div
           v-if="profilComposable.error.value"
-          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
           {{ profilComposable.error.value }}
@@ -118,7 +118,7 @@
            déjà la colonne de gauche avec la navigation de la plateforme, et
            deux menus verticaux côte à côte ne se distinguent plus l'un de
            l'autre. -->
-      <div ref="zoneOnglets" class="min-w-0 scroll-mt-28 rounded-[10px] border border-af-bordure bg-white p-6">
+      <div ref="zoneOnglets" class="min-w-0 scroll-mt-28 rounded-lg border border-af-bordure bg-af-surface p-6">
 
             <!-- ─── Onglet Informations ─── -->
             <div v-if="ongletActif === 'informations'" class="space-y-6">
@@ -156,7 +156,7 @@
                     <input
                       v-model="formulaire.prenom"
                       type="text"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -164,7 +164,7 @@
                     <input
                       v-model="formulaire.nom"
                       type="text"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -173,14 +173,14 @@
                       v-model="formulaire.telephone"
                       type="tel"
                       placeholder="+225 00 00 00 00"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
                     <label class="text-sm font-medium text-af-corps block">Genre</label>
                     <select
                       v-model="formulaire.genre"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     >
                       <option value="non_precise">Non précisé</option>
                       <option value="homme">Homme</option>
@@ -192,7 +192,7 @@
                     <input
                       v-model="formulaire.date_naissance"
                       type="date"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -201,7 +201,7 @@
                       v-model="formulaire.fonction"
                       type="text"
                       placeholder="Ex: Developpeur, Enseignant..."
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                 </div>
@@ -211,7 +211,7 @@
                     v-model="formulaire.biographie"
                     rows="4"
                     placeholder="Parlez de vous..."
-                    class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white resize-none"
+                    class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface resize-none"
                   ></textarea>
                 </div>
 
@@ -226,7 +226,7 @@
                   </button>
                   <button
                     type="submit"
-                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300 disabled:opacity-50"
                     :disabled="profilComposable.loading.value"
                   >
                     <font-awesome-icon
@@ -269,7 +269,7 @@
                       v-model="formulaireLocalisation.ville"
                       type="text"
                       placeholder="Ex: Abidjan, Dakar..."
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -278,14 +278,14 @@
                       v-model="formulaireLocalisation.localite"
                       type="text"
                       placeholder="Ex: Cocody, Plateau..."
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
                     <label class="text-sm font-medium text-af-corps block">Langue preferee</label>
                     <select
                       v-model="formulaireLocalisation.langue_preferee"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     >
                       <option value="fr">Francais</option>
                       <option value="en">Anglais</option>
@@ -306,7 +306,7 @@
                   </button>
                   <button
                     type="submit"
-                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300 disabled:opacity-50"
                     :disabled="profilComposable.loading.value"
                   >
                     <font-awesome-icon
@@ -459,7 +459,7 @@
                       v-model="formulaireMdp.ancien_mot_de_passe"
                       type="password"
                       required
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -470,7 +470,7 @@
                         type="password"
                         required
                         minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                       />
                     </div>
                     <div class="space-y-2">
@@ -480,7 +480,7 @@
                         type="password"
                         required
                         minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                       />
                     </div>
                   </div>
@@ -514,7 +514,7 @@
                 <p class="text-af-atone text-sm mb-4">Vous n'avez pas encore soumis de demande pour rejoindre la Bibliothèque Humaine.</p>
                 <NuxtLink
                   to="/bibliotheque/humaine"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
                   Soumettre une demande
@@ -571,7 +571,7 @@
                 <div v-if="maDemande.statut === 'rejete'" class="text-center pt-2">
                   <NuxtLink
                     to="/bibliotheque/humaine"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-right" />
                     Soumettre une nouvelle demande
@@ -615,7 +615,7 @@
                 <p class="text-af-atone text-sm mb-4">Vous n'avez pas encore soumis de demande pour devenir expert.</p>
                 <NuxtLink
                   to="/devenir-expert"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
                   Apporter mon expertise
@@ -672,7 +672,7 @@
                 <div v-if="maCandidatureExpert.statut === 'refuse'" class="text-center pt-2">
                   <NuxtLink
                     to="/devenir-expert"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-left" />
                     Soumettre une nouvelle demande

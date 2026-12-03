@@ -1,5 +1,5 @@
 <template>
-  <article class="rounded-lg border border-af-bordure bg-white p-5 transition hover:border-af-chocolat">
+  <article class="rounded-lg border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat">
     <header class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <h3 class="line-clamp-2 text-base font-bold text-af-encre">{{ proposition.titre }}</h3>
@@ -52,7 +52,7 @@
         v-if="proposition.statut === 'en_attente'"
         type="button"
         :disabled="enRetrait"
-        class="inline-flex items-center gap-1.5 rounded-md border border-af-bordure bg-white px-3 py-1.5 text-[12px] font-bold text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat disabled:opacity-50"
+        class="inline-flex items-center gap-1.5 rounded-md border border-af-bordure bg-af-surface px-3 py-1.5 text-[12px] font-bold text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat disabled:opacity-50"
         @click="retirer"
       >
         <font-awesome-icon

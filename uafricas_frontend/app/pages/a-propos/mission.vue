@@ -1,13 +1,13 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-af-fond">
     <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-gradient-to-br from-custom-green via-emerald-600 to-teal-600 overflow-hidden">
+    <div class="group relative overflow-hidden bg-custom-green">
       <div class="absolute inset-0 opacity-10">
         <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
       </div>
 
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+        <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'rocket']" class="w-4 h-4" />
           Notre engagement
         </div>
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Breadcrumb -->
-    <div class="bg-gray-50">
+    <div class="bg-af-fond">
       <div class="max-w-7xl mx-auto px-4 py-4">
         <CommonBreadcrumbNav />
       </div>
@@ -44,7 +44,7 @@
           <h2 class="text-custom-green text-2xl sm:text-3xl lg:text-4xl font-display mb-6">
             <span class="font-bold">Q</span>ui sommes-nous ?
           </h2>
-          <div class="text-justify text-sm sm:text-base space-y-4 leading-relaxed text-gray-700">
+          <div class="text-justify text-sm sm:text-base space-y-4 leading-relaxed text-af-corps">
             <p>
               Nous sommes un réseau international qui réunit tous les africain(e)s
               et afro-descendant(e)s convaincus par les valeurs positives
@@ -87,19 +87,19 @@
         <!-- Responsable -->
         <div class="w-full md:w-4/12 flex flex-col items-center justify-start pt-4">
           <img
-            class="h-36 w-36 sm:h-44 sm:w-44 lg:h-52 lg:w-52 object-cover rounded-full shadow-lg"
+            class="h-36 w-36 sm:h-44 sm:w-44 lg:h-52 lg:w-52 object-cover rounded-full shadow-md"
             :src="responsable.photo"
             :alt="responsable.nom"
             loading="lazy"
           />
           <p class="font-serif font-semibold mt-3 text-center">{{ responsable.nom }}</p>
-          <p class="text-sm text-gray-600 text-center">{{ responsable.role }}</p>
+          <p class="text-sm text-af-corps text-center">{{ responsable.role }}</p>
         </div>
       </div>
     </section>
 
     <!-- Nos Objectifs -->
-    <section class="bg-white py-12">
+    <section class="bg-af-surface py-12">
       <div class="max-w-7xl mx-auto px-4 md:px-8">
         <h2 class="text-custom-chocolat text-2xl sm:text-3xl font-display mb-8 text-center">
           <span class="font-bold">N</span>os Objectifs
@@ -108,14 +108,14 @@
           <div
             v-for="(objectif, index) in objectifs"
             :key="index"
-            class="flex items-start gap-4 p-5 bg-gray-50 rounded-xl border border-gray-100"
+            class="flex items-start gap-4 p-5 bg-af-fond rounded-lg border border-af-bordure"
           >
             <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
               :class="index % 2 === 0 ? 'bg-custom-green/10 text-custom-green' : 'bg-custom-chocolat/10 text-custom-chocolat'"
             >
               <font-awesome-icon :icon="objectif.icone" class="w-5 h-5" />
             </div>
-            <p class="text-sm text-gray-700 leading-relaxed">{{ objectif.texte }}</p>
+            <p class="text-sm text-af-corps leading-relaxed">{{ objectif.texte }}</p>
           </div>
         </div>
       </div>
@@ -129,7 +129,7 @@ import { responsable } from '~/mocks/homepage'
 useHead({
   title: 'Notre Mission - AfricanS',
   meta: [
-    { name: 'description', content: 'Découvrez la mission et les objectifs de AfricanS - United Africa for Sustainable Development.' }
+    { name: 'description', content: 'La mission et les objectifs de AfricanS - United Africa for Sustainable Development.' }
   ]
 })
 

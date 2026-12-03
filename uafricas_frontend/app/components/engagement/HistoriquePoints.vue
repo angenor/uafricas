@@ -161,15 +161,15 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
 
 <template>
   <section class="space-y-4">
-    <h2 class="font-oswald text-xl font-bold text-gray-900">Historique de mes points</h2>
+    <h2 class="font-oswald text-xl font-bold text-af-encre">Historique de mes points</h2>
 
     <!-- Filtres -->
-    <div class="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-100 bg-white p-4">
+    <div class="flex flex-wrap items-end gap-3 rounded-lg border border-af-bordure bg-af-surface p-4">
       <label class="flex min-w-40 flex-1 flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Catégorie</span>
+        <span class="text-xs font-medium text-af-atone">Catégorie</span>
         <select
           v-model="filtreCategorie"
-          class="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
+          class="rounded-lg border border-af-bordure px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
           @change="appliquerFiltres"
         >
           <option value="">Toutes les catégories</option>
@@ -180,21 +180,21 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
       </label>
 
       <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Du</span>
+        <span class="text-xs font-medium text-af-atone">Du</span>
         <input
           v-model="filtreDepuis"
           type="date"
-          class="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
+          class="rounded-lg border border-af-bordure px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
           @change="appliquerFiltres"
         >
       </label>
 
       <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Au</span>
+        <span class="text-xs font-medium text-af-atone">Au</span>
         <input
           v-model="filtreJusquA"
           type="date"
-          class="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
+          class="rounded-lg border border-af-bordure px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
           @change="appliquerFiltres"
         >
       </label>
@@ -202,7 +202,7 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
       <button
         v-if="auMoinsUnFiltre"
         type="button"
-        class="rounded-lg px-3 py-2 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-800"
+        class="rounded-lg px-3 py-2 text-sm text-af-atone transition hover:bg-af-fond hover:text-af-encre"
         @click="reinitialiser"
       >
         <font-awesome-icon icon="fa-solid fa-xmark" /> Réinitialiser
@@ -210,29 +210,29 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
     </div>
 
     <!-- Liste -->
-    <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-      <p v-if="chargement" class="px-5 py-10 text-center text-sm text-gray-400">
+    <div class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
+      <p v-if="chargement" class="px-5 py-10 text-center text-sm text-af-atone">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> Chargement…
       </p>
 
-      <p v-else-if="mouvements.length === 0" class="px-5 py-10 text-center text-sm text-gray-400">
+      <p v-else-if="mouvements.length === 0" class="px-5 py-10 text-center text-sm text-af-atone">
         {{ auMoinsUnFiltre
           ? 'Aucun mouvement ne correspond à ces filtres.'
           : 'Aucun mouvement pour l\'instant.' }}
       </p>
 
-      <ul v-else class="divide-y divide-gray-50">
+      <ul v-else class="divide-y divide-af-bordure">
         <li
           v-for="m in mouvements"
           :key="m.id"
           class="flex items-start justify-between gap-3 px-5 py-3.5"
         >
           <div class="min-w-0">
-            <p class="truncate text-sm font-medium text-gray-800">
+            <p class="truncate text-sm font-medium text-af-encre">
               {{ m.libelle || m.type_action }}
             </p>
             <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-              <span class="text-gray-400">{{ formaterDate(m.created_at) }}</span>
+              <span class="text-af-atone">{{ formaterDate(m.created_at) }}</span>
               <!--
                 Depuis le recadrage, un mouvement dit « J'aime reçu sur un
                 contenu » sans dire lequel : trois j'aime le même jour
@@ -243,17 +243,17 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
                 :is="lienContenu(m) ? LienNuxt : 'span'"
                 v-if="m.type_objet"
                 :to="lienContenu(m)"
-                class="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-gray-600"
-                :class="lienContenu(m) ? 'transition hover:bg-gray-200 hover:text-gray-900' : ''"
+                class="inline-flex items-center gap-1 rounded-full bg-af-fond px-2 py-0.5 text-af-corps"
+                :class="lienContenu(m) ? 'transition hover:bg-af-bordure hover:text-af-encre' : ''"
               >
                 <font-awesome-icon :icon="`fa-solid fa-${ICONE_FAMILLE[m.type_objet] || 'circle-nodes'}`" />
                 {{ LIBELLE_FAMILLE[m.type_objet] || m.type_objet }}
               </component>
               <span
                 v-if="m.categorie_libelle"
-                class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600"
+                class="rounded-full bg-af-fond px-2 py-0.5 text-af-corps"
               >{{ m.categorie_libelle }}</span>
-              <span v-if="mentionPlafond(m)" class="font-medium text-amber-600">
+              <span v-if="mentionPlafond(m)" class="font-medium text-af-chocolat">
                 <font-awesome-icon icon="fa-solid fa-circle-info" />
                 {{ mentionPlafond(m) }}
               </span>
@@ -263,32 +263,32 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
           <div class="shrink-0 pl-2 text-right">
             <span
               class="font-oswald text-base font-bold"
-              :class="m.points > 0 ? 'text-custom-green' : m.points < 0 ? 'text-red-600' : 'text-gray-400'"
+              :class="m.points > 0 ? 'text-custom-green' : m.points < 0 ? 'text-af-faux' : 'text-af-atone'"
             >{{ signe(m.points) }}</span>
             <span v-if="m.reputation_delta !== 0" class="block text-[11px] text-custom-chocolat">
               réputation {{ signe(m.reputation_delta) }}
             </span>
-            <span class="block text-[11px] text-gray-400">solde {{ m.solde_apres }}</span>
+            <span class="block text-[11px] text-af-atone">solde {{ m.solde_apres }}</span>
           </div>
         </li>
       </ul>
 
       <div
         v-if="totalPages > 1"
-        class="flex items-center justify-between border-t border-gray-100 px-5 py-3"
+        class="flex items-center justify-between border-t border-af-bordure px-5 py-3"
       >
         <button
           type="button"
-          class="text-sm text-gray-500 transition hover:text-gray-900 disabled:opacity-40"
+          class="text-sm text-af-atone transition hover:text-af-encre disabled:opacity-40"
           :disabled="page <= 1"
           @click="changerPage(page - 1)"
         >
           <font-awesome-icon icon="fa-solid fa-chevron-left" /> Précédent
         </button>
-        <span class="text-xs text-gray-400">Page {{ page }} / {{ totalPages }} - {{ total }} mouvement{{ total > 1 ? 's' : '' }}</span>
+        <span class="text-xs text-af-atone">Page {{ page }} / {{ totalPages }} - {{ total }} mouvement{{ total > 1 ? 's' : '' }}</span>
         <button
           type="button"
-          class="text-sm text-gray-500 transition hover:text-gray-900 disabled:opacity-40"
+          class="text-sm text-af-atone transition hover:text-af-encre disabled:opacity-40"
           :disabled="page >= totalPages"
           @click="changerPage(page + 1)"
         >

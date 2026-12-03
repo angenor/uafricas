@@ -119,7 +119,7 @@ const proposerSecteur = () => {
             <select
               id="filtre-localite-secteur"
               v-model="localiteSelectionnee"
-              class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Toutes les localités</option>
               <option v-for="localite in localitesDisponibles" :key="localite" :value="localite">{{ localite }}</option>
@@ -144,12 +144,12 @@ const proposerSecteur = () => {
 
 
       <div v-if="chargement" class="space-y-4">
-        <div v-for="n in 3" :key="n" class="h-24 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 3" :key="n" class="h-24 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <div
         v-else-if="secteurs.length === 0"
-        class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+        class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
       >
         <p class="text-[14px]/[1.4] text-af-corps">Aucun secteur pour l'instant.</p>
       </div>
@@ -162,7 +162,7 @@ const proposerSecteur = () => {
 
         <div
           v-if="secteursFiltres.length === 0"
-          class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+          class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
         >
           <p class="text-[14px]/[1.4] text-af-corps">Aucun secteur pour cette localité.</p>
         </div>
@@ -171,7 +171,7 @@ const proposerSecteur = () => {
         <li
           v-for="secteur in secteursPage"
           :key="secteur.id"
-          class="flex flex-col sm:flex-row gap-5 rounded-[10px] border border-af-bordure bg-white p-6 transition hover:border-af-chocolat"
+          class="flex flex-col sm:flex-row gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 transition hover:border-af-chocolat"
         >
           <!-- Image illustrative (optionnelle) : cliquable -->
           <button
@@ -183,7 +183,7 @@ const proposerSecteur = () => {
             <img
               :src="resoudreUrlImage(secteur.image_url)"
               :alt="secteur.nom"
-              class="w-full h-full object-cover transition-transform hover:scale-105"
+              class="w-full h-full object-cover transition-transform"
             />
           </button>
 
@@ -194,18 +194,18 @@ const proposerSecteur = () => {
             >
               {{ secteur.nom }}
             </h3>
-            <p v-if="secteur.localite" class="inline-flex items-center gap-1.5 text-sm text-gray-500 mb-2">
+            <p v-if="secteur.localite" class="inline-flex items-center gap-1.5 text-sm text-af-atone mb-2">
               <font-awesome-icon :icon="['fas', 'location-dot']" class="w-3.5 h-3.5 text-af-atone" />
               {{ secteur.localite }}
             </p>
-            <p v-if="secteur.description" class="text-gray-600 leading-relaxed line-clamp-3">
+            <p v-if="secteur.description" class="text-af-corps leading-relaxed line-clamp-3">
               {{ secteur.description }}
             </p>
 
           <!-- Bandeau de suspension (>10 signalements) -->
           <div
             v-if="secteur.suspendu"
-            class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
+            class="mt-3 flex items-start gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
           >
             <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
             <span>Contribution suspendue : en cours de vérification par la modération.</span>

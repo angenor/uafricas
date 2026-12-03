@@ -28,23 +28,23 @@ onMounted(async () => {
 
 <template>
   <section v-if="!chargement && cagnotte" class="space-y-3">
-    <h2 class="font-oswald text-xl font-bold text-gray-900">Ma cagnotte</h2>
+    <h2 class="font-oswald text-xl font-bold text-af-encre">Ma cagnotte</h2>
 
-    <div class="rounded-2xl border border-gray-100 bg-linear-to-br from-custom-chocolat/5 to-custom-chocolat/10 p-5">
-      <p class="text-xs uppercase tracking-wide text-gray-500">Montant cumulé</p>
+    <div class="rounded-lg border border-af-bordure p-5 bg-custom-chocolat/5">
+      <p class="text-xs uppercase tracking-wide text-af-atone">Montant cumulé</p>
       <p class="mt-1 font-oswald text-4xl font-bold text-custom-chocolat">
         {{ formaterMontant(cagnotte.montant_cumule, cagnotte.devise) }}
       </p>
-      <p class="mt-1 text-xs text-gray-500">
+      <p class="mt-1 text-xs text-af-atone">
         Part des cadeaux « soutien financier » qui vous revient.
       </p>
 
       <!-- Un solde affiché sans cette mention se lit comme un solde retirable. -->
       <p
         v-if="!cagnotte.versement_disponible"
-        class="mt-4 flex items-start gap-2 rounded-xl bg-white/70 px-3 py-2.5 text-xs leading-relaxed text-gray-600"
+        class="mt-4 flex items-start gap-2 rounded-lg bg-white/70 px-3 py-2.5 text-xs leading-relaxed text-af-corps"
       >
-        <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 shrink-0 text-gray-400" />
+        <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 shrink-0 text-af-atone" />
         <span>
           <strong>Le versement n'est pas encore disponible.</strong>
           Votre cagnotte s'accumule et sera versable dès la mise en service des
@@ -54,11 +54,11 @@ onMounted(async () => {
 
       <p
         v-if="cagnotte.part_simulee > 0"
-        class="mt-2 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2.5 text-xs leading-relaxed text-amber-900"
+        class="mt-2 flex items-start gap-2 rounded-lg bg-af-or/15 px-3 py-2.5 text-xs leading-relaxed text-af-chocolat"
       >
         <font-awesome-icon
           icon="fa-solid fa-triangle-exclamation"
-          class="mt-0.5 shrink-0 text-amber-600"
+          class="mt-0.5 shrink-0 text-af-chocolat"
         />
         <span>
           Dont <strong>{{ formaterMontant(cagnotte.part_simulee, cagnotte.devise) }}</strong>

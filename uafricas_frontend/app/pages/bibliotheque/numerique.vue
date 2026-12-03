@@ -126,7 +126,7 @@ function formatDate(dateString: string | null) {
           v-model="searchQuery"
           type="search"
           placeholder="Titre, auteur, mot-clé…"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 
@@ -145,10 +145,10 @@ function formatDate(dateString: string | null) {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <p v-else-if="erreur" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
+      <p v-else-if="erreur" role="alert" class="flex items-center gap-2 rounded-lg bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreur }}
       </p>
@@ -157,7 +157,7 @@ function formatDate(dateString: string | null) {
         <article
           v-for="document in livres"
           :key="document.id"
-          class="flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat"
+          class="flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
         >
           <button
             type="button"
@@ -168,7 +168,7 @@ function formatDate(dateString: string | null) {
               v-if="document.image_couverture_url"
               :src="document.image_couverture_url"
               :alt="document.titre"
-              class="size-full object-cover transition duration-500 group-hover:scale-105"
+              class="size-full object-cover transition duration-500"
             />
             <!-- Repli local : un document sans couverture n'a pas à aller
                  chercher une image chez un hébergeur tiers. -->
@@ -176,7 +176,7 @@ function formatDate(dateString: string | null) {
               <font-awesome-icon icon="fa-solid fa-file-lines" class="text-5xl text-af-atone-2" />
             </span>
 
-            <span class="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/80 to-transparent p-4 text-[14px]/[1.4] font-bold text-white opacity-0 transition group-hover:opacity-100">
+            <span class="absolute inset-0 flex items-end justify-center p-4 text-[14px]/[1.4] font-bold text-white opacity-0 transition group-hover:opacity-100 bg-black/50">
               Cliquer pour consulter
             </span>
           </button>
@@ -194,7 +194,7 @@ function formatDate(dateString: string | null) {
         </article>
       </div>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-file-lines" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun document trouvé</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">

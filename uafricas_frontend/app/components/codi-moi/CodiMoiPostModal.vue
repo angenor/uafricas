@@ -1,30 +1,30 @@
 <template>
   <Transition name="modal-fade">
     <div v-if="post" class="z-50 fixed inset-0 flex items-center justify-center">
-      <div @click="emit('close')" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+      <div @click="emit('close')" class="absolute inset-0 bg-black/60"></div>
 
       <div class="relative w-full max-w-3xl mx-4 md:mx-auto animate-slideIn">
-        <div class="bg-white rounded-xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="bg-af-surface rounded-lg overflow-hidden shadow-md max-h-[90vh] overflow-y-auto">
           <!-- Bouton fermer -->
           <button
             @click="emit('close')"
-            class="absolute top-3 right-3 z-20 w-9 h-9 flex items-center justify-center rounded-full bg-white/90 hover:bg-white shadow-md text-gray-600 hover:text-gray-800 transition-colors"
+            class="absolute top-3 right-3 z-20 w-9 h-9 flex items-center justify-center rounded-full bg-white/90 hover:bg-af-surface shadow-md text-af-corps hover:text-af-encre transition-colors"
           >
             <font-awesome-icon icon="fa-solid fa-xmark" class="text-lg" />
           </button>
 
           <!-- En-tête -->
-          <div class="p-6 border-b border-gray-100">
+          <div class="p-6 border-b border-af-bordure">
             <div class="flex items-start justify-between pr-10">
               <div class="flex items-center space-x-4">
-                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-custom-chocolat to-amber-600 flex items-center justify-center text-white font-bold text-xl">
+                <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl bg-custom-chocolat">
                   {{ (post.auteur.prenom || post.auteur.nom).charAt(0) }}
                 </div>
                 <div>
-                  <h2 class="font-bold text-xl text-gray-800">
+                  <h2 class="font-bold text-xl text-af-encre">
                     {{ post.auteur.prenom }} {{ post.auteur.nom }}
                   </h2>
-                  <div class="flex items-center flex-wrap gap-x-2 text-sm text-gray-500">
+                  <div class="flex items-center flex-wrap gap-x-2 text-sm text-af-atone">
                     <span>{{ formatDateRelative(post.created_at) }}</span>
                     <span>&#8226;</span>
                     <span class="flex items-center">
@@ -52,7 +52,7 @@
             <!-- Style proverbe/citation -->
             <div
               v-if="post.type === 'proverbe_adage' || post.type === 'citation'"
-              class="relative p-8 rounded-xl text-white text-center mb-6"
+              class="relative p-8 rounded-lg text-white text-center mb-6"
               :style="{ backgroundColor: post.couleur_fond || '#2D5A27' }"
             >
               <p class="text-2xl font-medium leading-relaxed mb-4">
@@ -68,16 +68,16 @@
               <img
                 v-if="post.image_couverture_url"
                 :src="post.image_couverture_url"
-                class="w-full h-80 object-cover rounded-xl mb-4"
+                class="w-full h-80 object-cover rounded-lg mb-4"
               />
-              <p class="text-lg text-gray-800 leading-relaxed">{{ post.contenu }}</p>
+              <p class="text-lg text-af-encre leading-relaxed">{{ post.contenu }}</p>
             </div>
 
             <!-- Explication -->
             <div
               v-if="post.explication"
-              class="relative p-6 rounded-xl overflow-hidden"
-              :class="post.image_arriere_plan_url ? '' : 'bg-gray-50'"
+              class="relative p-6 rounded-lg overflow-hidden"
+              :class="post.image_arriere_plan_url ? '' : 'bg-af-fond'"
             >
               <div
                 v-if="post.image_arriere_plan_url"
@@ -94,12 +94,12 @@
               <div class="relative z-10" :class="post.image_arriere_plan_url ? 'text-white' : ''">
                 <h3
                   class="font-bold text-lg mb-2"
-                  :class="post.image_arriere_plan_url ? 'text-white' : 'text-gray-800'"
+                  :class="post.image_arriere_plan_url ? 'text-white' : 'text-af-encre'"
                 >
                   Explication
                 </h3>
                 <p
-                  :class="post.image_arriere_plan_url ? 'text-gray-100' : 'text-gray-700'"
+                  :class="post.image_arriere_plan_url ? 'text-af-surface' : 'text-af-corps'"
                   class="leading-relaxed"
                 >
                   {{ post.explication }}
@@ -113,7 +113,7 @@
                 <span
                   v-for="hashtag in post.hashtags"
                   :key="hashtag"
-                  class="text-custom-green hover:text-green-600 text-sm cursor-pointer bg-green-50 px-3 py-1 rounded-full"
+                  class="text-custom-green hover:text-af-vert text-sm cursor-pointer bg-af-vert/10 px-3 py-1 rounded-full"
                 >
                   #{{ hashtag }}
                 </span>
@@ -122,13 +122,13 @@
           </div>
 
           <!-- Actions -->
-          <div class="px-6 py-4 border-t border-gray-100 bg-gray-50">
+          <div class="px-6 py-4 border-t border-af-bordure bg-af-fond">
             <div class="flex items-center justify-between">
               <div class="flex items-center space-x-6">
                 <button
                   @click="emit('like')"
                   class="flex items-center space-x-2 transition-colors"
-                  :class="post.user_reaction === 'like' ? 'text-red-500' : 'text-gray-600 hover:text-red-500'"
+                  :class="post.user_reaction === 'like' ? 'text-af-faux' : 'text-af-corps hover:text-af-faux'"
                 >
                   <font-awesome-icon :icon="post.user_reaction === 'like' ? 'fa-solid fa-heart' : 'fa-regular fa-heart'" class="text-xl" />
                   <span>{{ post.nombre_likes }}</span>
@@ -136,18 +136,18 @@
                 <button
                   @click="emit('dislike')"
                   class="flex items-center space-x-2 transition-colors"
-                  :class="post.user_reaction === 'dislike' ? 'text-orange-500' : 'text-gray-600 hover:text-gray-800'"
+                  :class="post.user_reaction === 'dislike' ? 'text-af-chocolat' : 'text-af-corps hover:text-af-encre'"
                 >
                   <font-awesome-icon icon="fa-solid fa-thumbs-down" class="text-xl" />
                   <span>{{ post.nombre_dislikes }}</span>
                 </button>
-                <span class="flex items-center space-x-2 text-gray-600">
+                <span class="flex items-center space-x-2 text-af-corps">
                   <font-awesome-icon icon="fa-solid fa-comment" class="text-xl" />
                   <span>{{ commentaires.length }}</span>
                 </span>
                 <button
                   @click="emit('share')"
-                  class="flex items-center space-x-2 text-gray-600 hover:text-green-500 transition-colors"
+                  class="flex items-center space-x-2 text-af-corps hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-share" class="text-xl" />
                 </button>
@@ -160,40 +160,40 @@
                   @offert="cadeauxRef?.rafraichir()"
                 />
               </div>
-              <div class="text-sm text-gray-500">
+              <div class="text-sm text-af-atone">
                 <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />
                 (vues non comptées)
               </div>
             </div>
           </div>
 
-          <div class="border-t border-gray-100 px-6 py-4">
+          <div class="border-t border-af-bordure px-6 py-4">
             <EngagementCadeauxRecus ref="cadeauxRef" type-objet="codimoi" :objet-id="post.id" />
           </div>
 
           <!-- Section Commentaires -->
-          <div class="px-6 py-6 border-t border-gray-100">
-            <h3 class="font-bold text-xl text-gray-800 mb-6">
+          <div class="px-6 py-6 border-t border-af-bordure">
+            <h3 class="font-bold text-xl text-af-encre mb-6">
               Commentaires ({{ commentaires.length }})
             </h3>
 
             <!-- Formulaire commentaire -->
-            <div class="flex items-start space-x-4 mb-6 pb-6 border-b border-gray-100">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-custom-green to-emerald-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+            <div class="flex items-start space-x-4 mb-6 pb-6 border-b border-af-bordure">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0 bg-custom-green">
                 {{ userInitial }}
               </div>
               <div class="flex-1">
                 <textarea
                   v-model="nouveauCommentaire"
                   placeholder="Partagez votre réflexion..."
-                  class="w-full p-4 border border-gray-200 rounded-xl resize-none focus:outline-hidden focus:ring-2 focus:ring-custom-green text-sm"
+                  class="w-full p-4 border border-af-bordure rounded-lg resize-none focus:outline-hidden focus:ring-2 focus:ring-custom-green text-sm"
                   rows="2"
                 ></textarea>
                 <div class="flex justify-end mt-2">
                   <button
                     @click="soumettreCommentaire"
                     :disabled="!nouveauCommentaire.trim() || envoiCommentaire"
-                    class="px-5 py-2 bg-custom-green text-white rounded-lg text-sm font-medium hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    class="px-5 py-2 bg-custom-green text-white rounded-lg text-sm font-medium hover:bg-af-vert disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     <font-awesome-icon v-if="envoiCommentaire" icon="fa-solid fa-spinner" class="animate-spin mr-2" />
                     <font-awesome-icon v-else icon="fa-solid fa-paper-plane" class="mr-2" />
@@ -213,23 +213,23 @@
               <div
                 v-for="commentaire in commentaires"
                 :key="commentaire.id"
-                class="flex items-start space-x-3 p-4 bg-gray-50 rounded-xl"
+                class="flex items-start space-x-3 p-4 bg-af-fond rounded-lg"
               >
-                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center text-white font-bold text-xs shrink-0">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0 bg-af-atone">
                   {{ (commentaire.auteur.prenom || commentaire.auteur.nom).charAt(0) }}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center space-x-2 mb-1">
-                    <span class="font-semibold text-gray-800 text-sm">
+                    <span class="font-semibold text-af-encre text-sm">
                       {{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }}
                     </span>
-                    <span class="text-xs text-gray-500">
+                    <span class="text-xs text-af-atone">
                       {{ formatDateRelative(commentaire.created_at) }}
                     </span>
                   </div>
-                  <p class="text-gray-700 text-sm">{{ commentaire.contenu }}</p>
+                  <p class="text-af-corps text-sm">{{ commentaire.contenu }}</p>
                   <div class="flex items-center space-x-4 mt-2">
-                    <button class="text-xs text-gray-500 hover:text-custom-green flex items-center">
+                    <button class="text-xs text-af-atone hover:text-custom-green flex items-center">
                       <font-awesome-icon icon="fa-regular fa-heart" class="mr-1" />
                       {{ commentaire.nombre_likes }}
                     </button>
@@ -238,9 +238,9 @@
               </div>
 
               <div v-if="commentaires.length === 0" class="text-center py-8">
-                <font-awesome-icon icon="fa-regular fa-comment-dots" class="text-4xl text-gray-300 mb-3" />
-                <p class="text-gray-500 text-sm">Aucun commentaire pour le moment.</p>
-                <p class="text-gray-400 text-xs mt-1">Soyez le premier à commenter !</p>
+                <font-awesome-icon icon="fa-regular fa-comment-dots" class="text-4xl text-af-atone-2 mb-3" />
+                <p class="text-af-atone text-sm">Aucun commentaire pour le moment.</p>
+                <p class="text-af-atone text-xs mt-1">Soyez le premier à commenter !</p>
               </div>
             </div>
           </div>

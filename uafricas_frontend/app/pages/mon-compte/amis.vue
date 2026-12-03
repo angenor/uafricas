@@ -199,7 +199,7 @@ onMounted(charger)
            ne tenaient pas : le cinquième, « Notifications », était coupé au
            bord du cadre, et son `overflow-x-auto` ne l'annonçait par aucune
            ombre ni flèche — on ne pouvait le trouver qu'en tirant au hasard. -->
-      <div class="rounded-[10px] border border-af-bordure bg-white p-6">
+      <div class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <!-- Chargement -->
           <div v-if="chargement" class="flex justify-center py-16">
             <font-awesome-icon icon="fa-solid fa-spinner" class="text-3xl text-af-chocolat animate-spin" />
@@ -214,7 +214,7 @@ onMounted(charger)
                   v-model="rechercheAmis"
                   type="search"
                   placeholder="Rechercher un ami…"
-                  class="w-full rounded-lg border border-af-bordure pl-9 pr-3 py-2.5 text-sm bg-af-fond focus:bg-white focus:ring-2 focus:ring-af-vert focus:border-transparent transition"
+                  class="w-full rounded-lg border border-af-bordure pl-9 pr-3 py-2.5 text-sm bg-af-fond focus:bg-af-surface focus:ring-2 focus:ring-af-vert focus:border-transparent transition"
                 />
               </div>
             </div>
@@ -229,7 +229,7 @@ onMounted(charger)
               </NuxtLink>
             </div>
 
-            <ul v-else class="divide-y divide-gray-100">
+            <ul v-else class="divide-y divide-af-bordure">
               <li v-for="a in amis" :key="a.utilisateur.id" class="flex items-center gap-4 py-4">
                 <NuxtLink :to="`/profil/${a.utilisateur.id}`" class="shrink-0">
                   <img
@@ -282,7 +282,7 @@ onMounted(charger)
               <p class="text-af-atone text-sm">Aucune demande d'amitié en attente.</p>
             </div>
 
-            <ul v-else class="divide-y divide-gray-100">
+            <ul v-else class="divide-y divide-af-bordure">
               <li v-for="d in demandes" :key="d.demande_id" class="flex items-center gap-4 py-4">
                 <NuxtLink :to="`/profil/${d.demandeur.id}`" class="shrink-0">
                   <img
@@ -335,7 +335,7 @@ onMounted(charger)
               <p class="text-af-atone text-sm">Aucune demande envoyée en attente.</p>
             </div>
 
-            <ul v-else class="divide-y divide-gray-100">
+            <ul v-else class="divide-y divide-af-bordure">
               <li v-for="d in envoyees" :key="d.demande_id" class="flex items-center gap-4 py-4">
                 <NuxtLink :to="`/profil/${d.destinataire.id}`" class="shrink-0">
                   <img
@@ -377,7 +377,7 @@ onMounted(charger)
               <p class="text-af-atone text-sm">Vous n'avez bloqué aucun membre.</p>
             </div>
 
-            <ul v-else class="divide-y divide-gray-100">
+            <ul v-else class="divide-y divide-af-bordure">
               <li v-for="b in bloques" :key="b.utilisateur.id" class="flex items-center gap-4 py-4">
                 <div class="shrink-0">
                   <img
@@ -416,7 +416,7 @@ onMounted(charger)
               <p class="text-af-atone text-sm">Aucune notification.</p>
             </div>
 
-            <ul v-else class="divide-y divide-gray-100">
+            <ul v-else class="divide-y divide-af-bordure">
               <li
                 v-for="n in notifications"
                 :key="n.id"
@@ -476,7 +476,7 @@ onMounted(charger)
         class="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4"
         @click.self="confirmation = null"
       >
-        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6">
+        <div class="bg-af-surface rounded-lg shadow-md max-w-sm w-full p-6">
           <div
             class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4"
             :class="confirmation.action === 'bloquer' ? 'bg-af-live/5 text-af-live' : 'bg-af-fond text-af-atone'"

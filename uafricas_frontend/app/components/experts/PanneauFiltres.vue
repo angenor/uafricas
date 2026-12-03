@@ -24,7 +24,7 @@
         <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
         <select
           v-model="selectedCountry"
-          class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+          class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
         >
           <option value="">{{ libelleTousTerritoires }}</option>
           <option v-for="t in territoires" :key="t" :value="t">{{ t }}</option>
@@ -36,7 +36,7 @@
         <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Spécialité</span>
         <select
           v-model="selectedSpecialty"
-          class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+          class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
         >
           <option value="">Toutes les spécialités</option>
           <option v-for="s in specialites" :key="s" :value="s">{{ s }}</option>
@@ -51,7 +51,7 @@
             v-for="profil in PROFILS"
             :key="profil.id"
             type="button"
-            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
             :class="estActif(profil.id) ? 'font-bold text-af-chocolat' : 'text-af-corps'"
             @click="$emit('filtrerProfil', profil.id)"
           >

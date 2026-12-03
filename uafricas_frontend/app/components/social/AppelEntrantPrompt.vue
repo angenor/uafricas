@@ -75,14 +75,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="fixed right-6 z-[75] w-[20rem] max-w-[calc(100vw-3rem)] bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden"
+    class="fixed right-6 z-[75] w-[20rem] max-w-[calc(100vw-3rem)] bg-af-surface rounded-lg shadow-md border border-af-bordure overflow-hidden"
     :class="lectureMediaActive ? 'bottom-46' : 'bottom-24'"
   >
     <!-- Bandeau dégradé -->
-    <div class="bg-linear-to-r from-custom-chocolat to-custom-green px-4 py-2.5 flex items-center gap-2 text-white">
+    <div class="px-4 py-2.5 flex items-center gap-2 text-white bg-custom-chocolat">
       <span class="relative flex h-2.5 w-2.5">
-        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />
-        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+        <span class="absolute inline-flex h-full w-full rounded-full bg-white/70" />
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-af-surface" />
       </span>
       <font-awesome-icon :icon="appel.video ? 'fa-solid fa-video' : 'fa-solid fa-phone'" class="text-xs" />
       <p class="text-xs font-semibold tracking-wide uppercase">Appel entrant</p>
@@ -104,9 +104,9 @@ onBeforeUnmount(() => {
         {{ initiaux }}
       </div>
 
-      <p class="mt-3 font-semibold text-gray-800">{{ nomComplet }}</p>
-      <p v-if="appelant.fonction" class="text-xs text-gray-500 truncate max-w-full">{{ appelant.fonction }}</p>
-      <p class="text-xs text-gray-400 mt-0.5">{{ appel.video ? 'vous appelle en visio…' : 'vous appelle…' }}</p>
+      <p class="mt-3 font-semibold text-af-encre">{{ nomComplet }}</p>
+      <p v-if="appelant.fonction" class="text-xs text-af-atone truncate max-w-full">{{ appelant.fonction }}</p>
+      <p class="text-xs text-af-atone mt-0.5">{{ appel.video ? 'vous appelle en visio…' : 'vous appelle…' }}</p>
 
       <!-- Actions -->
       <div class="mt-4 flex items-center justify-center gap-6">
@@ -116,10 +116,10 @@ onBeforeUnmount(() => {
           aria-label="Refuser l'appel"
           @click="emit('refuser')"
         >
-          <span class="w-12 h-12 rounded-full bg-red-600 group-hover:bg-red-700 text-white flex items-center justify-center shadow transition">
+          <span class="w-12 h-12 rounded-full bg-af-faux group-hover:bg-af-faux text-white flex items-center justify-center shadow transition">
             <font-awesome-icon icon="fa-solid fa-phone-slash" />
           </span>
-          <span class="text-[11px] text-gray-500">Refuser</span>
+          <span class="text-[11px] text-af-atone">Refuser</span>
         </button>
         <button
           type="button"
@@ -127,10 +127,10 @@ onBeforeUnmount(() => {
           aria-label="Accepter l'appel"
           @click="emit('accepter')"
         >
-          <span class="w-12 h-12 rounded-full bg-custom-green group-hover:brightness-110 text-white flex items-center justify-center shadow transition animate-bounce">
+          <span class="w-12 h-12 rounded-full bg-custom-green group-hover:brightness-110 text-white flex items-center justify-center shadow transition">
             <font-awesome-icon icon="fa-solid fa-phone" />
           </span>
-          <span class="text-[11px] text-gray-500">Accepter</span>
+          <span class="text-[11px] text-af-atone">Accepter</span>
         </button>
       </div>
     </div>

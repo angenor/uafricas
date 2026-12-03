@@ -33,7 +33,7 @@
     <template #rail>
       <template v-if="recette">
         <!-- Repères -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">En bref</h2>
           <dl class="space-y-3 text-sm">
             <div v-if="recette.territoires_consommation" class="flex items-start gap-3">
@@ -67,7 +67,7 @@
         </section>
 
         <!-- Réactions & partage -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Cette recette vous met en appétit ?</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="recette_culinaire"
@@ -101,7 +101,7 @@
         </section>
 
         <!-- Cadeaux reçus par cette recette -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <EngagementCadeauxRecus
             ref="cadeauxRef"
             type-objet="recette_culinaire"
@@ -110,7 +110,7 @@
         </section>
 
         <!-- Actions -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <NuxtLink
             :to="`/opportunite-afrique/${ficheId}`"
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
@@ -155,28 +155,28 @@
         <!-- Bandeau de suspension -->
         <div
           v-if="recette.suspendu"
-          class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
+          class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
           <span>Contribution suspendue : en cours de vérification par la modération.</span>
         </div>
 
         <!-- Galerie -->
-        <section v-if="images.length" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <section v-if="images.length" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="relative aspect-video bg-af-fond">
             <img :src="imagePrincipale" :alt="recette.titre" class="h-full w-full object-cover" />
 
             <template v-if="images.length > 1">
               <button
                 type="button"
-                class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-white"
+                class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-af-surface"
                 @click="precedente"
               >
                 <font-awesome-icon :icon="['fas', 'chevron-left']" class="w-4 h-4" />
               </button>
               <button
                 type="button"
-                class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-white"
+                class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-af-surface"
                 @click="suivante"
               >
                 <font-awesome-icon :icon="['fas', 'chevron-right']" class="w-4 h-4" />
@@ -186,7 +186,7 @@
                   v-for="(img, i) in images"
                   :key="i"
                   class="h-2 w-2 rounded-full transition-colors"
-                  :class="i === indexImage ? 'bg-white' : 'bg-white/50'"
+                  :class="i === indexImage ? 'bg-af-surface' : 'bg-white/50'"
                 />
               </div>
             </template>
@@ -194,7 +194,7 @@
         </section>
 
         <!-- Histoire -->
-        <section v-if="recette.histoire" class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section v-if="recette.histoire" class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <h2 class="mb-4 flex items-center gap-2 font-oswald text-xl font-bold text-af-encre">
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book-open']" class="w-4 h-4" />
@@ -207,7 +207,7 @@
         <!-- Ingrédients + préparation -->
         <section
           v-if="(recette.ingredients && recette.ingredients.length) || (recette.etapes_preparation && recette.etapes_preparation.length)"
-          class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8"
+          class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8"
         >
           <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
             <div v-if="recette.ingredients && recette.ingredients.length">

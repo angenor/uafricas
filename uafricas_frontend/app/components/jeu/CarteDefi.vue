@@ -74,7 +74,7 @@
       <NuxtLink
         v-if="etat === 'termine'"
         :to="`/activites/defis/${defi.id}`"
-        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
+        class="inline-flex items-center gap-2 rounded-full bg-af-surface px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
       >
         <font-awesome-icon icon="fa-solid fa-ranking-star" /> Classement
       </NuxtLink>
@@ -84,7 +84,7 @@
         :disabled="occupe"
         class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold transition active:translate-y-0.5 disabled:opacity-60"
         :class="etat === 'en_cours'
-          ? 'bg-white text-af-encre'
+          ? 'bg-af-surface text-af-encre'
           : 'bg-af-orange text-af-encre'"
         @click="$emit('jouer', defi)"
       >

@@ -44,7 +44,7 @@ const aller = (p: number) => {
     <button
       type="button"
       :disabled="page <= 1"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-default"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-af-bordure bg-af-surface text-af-corps hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-af-surface transition-colors cursor-pointer disabled:cursor-default"
       aria-label="Page précédente"
       @click="aller(page - 1)"
     >
@@ -54,7 +54,7 @@ const aller = (p: number) => {
     <template v-for="(p, i) in pages" :key="i">
       <span
         v-if="p === '…'"
-        class="inline-flex items-center justify-center w-9 h-9 text-gray-400 select-none"
+        class="inline-flex items-center justify-center w-9 h-9 text-af-atone select-none"
       >…</span>
       <button
         v-else
@@ -62,7 +62,7 @@ const aller = (p: number) => {
         class="inline-flex items-center justify-center w-9 h-9 rounded-md border text-sm font-medium transition-colors cursor-pointer"
         :class="p === page
           ? accentClass
-          : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-50'"
+          : 'border-af-bordure bg-af-surface text-af-corps hover:bg-af-fond'"
         :aria-current="p === page ? 'page' : undefined"
         @click="aller(p)"
       >
@@ -73,7 +73,7 @@ const aller = (p: number) => {
     <button
       type="button"
       :disabled="page >= totalPages"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-default"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-af-bordure bg-af-surface text-af-corps hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-af-surface transition-colors cursor-pointer disabled:cursor-default"
       aria-label="Page suivante"
       @click="aller(page + 1)"
     >

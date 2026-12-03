@@ -129,7 +129,7 @@ useHead({
          ni avis, ni correspondances, ni statistiques à y voir. -->
     <div class="min-w-0">
       <!-- Erreur / non disponible -->
-      <div v-if="nonDisponible" class="rounded-[10px] bg-white p-14 text-center border border-af-bordure">
+      <div v-if="nonDisponible" class="rounded-lg bg-af-surface p-14 text-center border border-af-bordure">
         <div class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-af-fond">
           <font-awesome-icon :icon="['fas', 'circle-xmark']" class="text-4xl text-af-atone-2" />
         </div>
@@ -149,7 +149,7 @@ useHead({
       </div>
 
       <!-- Avis non actif (cloture / suspendu) -->
-      <div v-else-if="estNonActif" class="rounded-[10px] bg-white p-14 text-center border border-af-bordure">
+      <div v-else-if="estNonActif" class="rounded-lg bg-af-surface p-14 text-center border border-af-bordure">
         <div
           class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full"
           :class="(avis as AvisPublicEtat).etat === 'cloture'
@@ -195,7 +195,7 @@ useHead({
         <!-- CTA connexion pour visiteurs non connectes -->
         <div
           v-if="!userStore.isAuthenticated"
-          class="mt-6 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 p-8 text-center"
+          class="mt-6 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 p-8 text-center"
         >
           <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-af-chocolat/10">
             <font-awesome-icon :icon="['fas', 'user-lock']" class="text-xl text-af-chocolat" />
@@ -227,7 +227,7 @@ useHead({
              page publique est souvent le seul écran du module qu'il rouvre. -->
         <p
           v-if="userStore.isAuthenticated && userStore.user?.id === (avis as AvisPublicDetail).auteur_id"
-          class="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-[10px] border border-af-bordure bg-af-fond px-5 py-4 text-[14px]/[1.4] text-af-corps"
+          class="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-lg border border-af-bordure bg-af-fond px-5 py-4 text-[14px]/[1.4] text-af-corps"
         >
           <font-awesome-icon icon="fa-solid fa-handshake" class="text-af-chocolat" />
           Vous êtes l'auteur de cet avis. Les réponses vous parviennent dans

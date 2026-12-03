@@ -172,7 +172,7 @@ const surTempsEcoule = () => {
        cadre noir dont le visiteur ne saurait pas quoi penser. -->
   <div
     v-else
-    class="w-full h-full min-h-40 flex flex-col items-center justify-center gap-3 bg-neutral-900 text-white/80 px-6 text-center"
+    class="w-full h-full min-h-40 flex flex-col items-center justify-center gap-3 bg-af-encre text-white/80 px-6 text-center"
   >
     <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="text-2xl text-af-orange" />
     <p class="text-sm">

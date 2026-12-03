@@ -34,28 +34,28 @@ const auteurDisplay = computed(() => {
 <template>
   <NuxtLink
     :to="`/retrouve-amis/public/${props.avis.slug}`"
-    class="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-af-bordure/60 transition-all duration-300 hover:shadow-xl hover:ring-af-chocolat/30 hover:-translate-y-1"
+    class="group relative flex flex-col overflow-hidden rounded-lg bg-af-surface shadow-md ring-1 ring-af-bordure/60 transition-all duration-300 hover:shadow-md hover:ring-af-chocolat/30"
   >
     <!-- Badge etat en haut a gauche -->
     <div
       v-if="props.avis.etat === 'cloture'"
-      class="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-xs font-bold text-white shadow-lg"
+      class="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-xs font-bold text-white shadow-md"
     >
       <font-awesome-icon :icon="['fas', 'heart']" />
       Retrouve(e) !
     </div>
 
     <!-- Zone visuelle : photo ou avatar stylise -->
-    <div class="relative h-56 overflow-hidden bg-linear-to-br from-af-chocolat/10 to-af-chocolat/5">
+    <div class="relative h-56 overflow-hidden bg-af-chocolat/10">
       <img
         v-if="photoComplete"
         :src="photoComplete"
         :alt="`Photo de ${props.avis.nom_recherche}`"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        class="h-full w-full object-cover transition-transform duration-500"
         :class="{ 'grayscale opacity-60': props.avis.etat === 'cloture' }"
       >
       <!-- Placeholder silhouette inconnu -->
-      <div v-else class="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-af-bordure to-af-bordure">
+      <div v-else class="flex h-full w-full flex-col items-center justify-center bg-af-bordure">
         <!-- Silhouette tete + epaules -->
         <div class="relative mb-1">
           <div class="h-16 w-16 rounded-full bg-af-atone-2/50" />
@@ -64,10 +64,10 @@ const auteurDisplay = computed(() => {
         <span class="mt-6 text-xs font-semibold uppercase tracking-wider text-af-atone/80">Photo non disponible</span>
       </div>
       <!-- Degrade bas pour lisibilite -->
-      <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/50 to-transparent" />
+      <div class="absolute inset-x-0 bottom-0 h-20 bg-black/50" />
       <!-- Nom en overlay bas -->
       <div class="absolute inset-x-0 bottom-0 p-4">
-        <h3 class="text-lg font-bold text-white drop-shadow-md">
+        <h3 class="text-lg font-bold text-white">
           {{ props.avis.prenom_recherche }}
           <span class="uppercase">{{ props.avis.nom_recherche }}</span>
         </h3>

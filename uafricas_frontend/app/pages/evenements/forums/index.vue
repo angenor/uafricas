@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen z-0">
     <!-- Hero (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-linear-to-r from-custom-chocolat to-black/90">
+    <div class="group relative bg-black/50">
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-6 text-center select-none">
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-4xl font-bold transition-opacity duration-300 group-hover:opacity-0">
@@ -33,7 +33,7 @@
         <div class="flex justify-center mb-2 mx-auto">
           <button
             @click="showCreateModal = true"
-            class="text-custom-green border-2 border-custom-green px-4 py-2 my-2 rounded-md hover:scale-105 active:scale-95 transition-transform"
+            class="text-custom-green border-2 border-custom-green px-4 py-2 my-2 rounded-md active:scale-95 transition-transform"
           >
             Faire une publication
           </button>
@@ -50,13 +50,13 @@
 
         <!-- État vide -->
         <div v-if="filteredForums.length === 0" class="text-center py-16">
-          <div class="text-5xl text-gray-300 mb-4">
+          <div class="text-5xl text-af-atone-2 mb-4">
             <font-awesome-icon icon="fa-solid fa-comments" />
           </div>
-          <h3 class="text-xl font-semibold text-gray-500">
+          <h3 class="text-xl font-semibold text-af-atone">
             Aucune publication trouvée
           </h3>
-          <p class="text-gray-400 mt-2">
+          <p class="text-af-atone mt-2">
             Soyez le premier à partager votre savoir !
           </p>
         </div>

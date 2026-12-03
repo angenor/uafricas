@@ -3,7 +3,7 @@
     <!-- Style Proverbe/Citation -->
     <template v-if="forum.type === 'Proverbe' || forum.type === 'Citation'">
       <div
-        class="flex relative min-h-72 items-center text-center font-bold h-32 text-3xl text-white px-12 py-4 rounded-t-xl"
+        class="flex relative min-h-72 items-center text-center font-bold h-32 text-3xl text-white px-12 py-4 rounded-t-lg"
         :class="forum.couleurSelected"
       >
         <!-- Info auteur -->
@@ -13,7 +13,7 @@
             <span class="underline">{{ forum.user.prenom }} {{ forum.user.nom }}</span>
           </div>
           <img
-            class="h-8 w-8 mx-auto rounded-full border border-green-500 object-cover"
+            class="h-8 w-8 mx-auto rounded-full border border-af-vert object-cover"
             :src="forum.user.photo_url || 'https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Clipart.png'"
           />
         </div>
@@ -23,7 +23,7 @@
 
         <!-- Likes -->
         <div class="absolute text-xl bottom-2 left-2 px-3 bg-white/50 border border-white rounded-full text-custom-green">
-          <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 hover:scale-125 active:scale-95 transition-all cursor-pointer" />
+          <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 active:scale-95 transition-all cursor-pointer" />
           {{ forum.likes }}
         </div>
 
@@ -39,7 +39,7 @@
       </div>
 
       <!-- Explication -->
-      <div class="relative bg-white rounded-b-xl border">
+      <div class="relative bg-af-surface rounded-b-lg border">
         <div class="relative">
           <img
             v-if="forum.proverbe.photo_url"
@@ -55,7 +55,7 @@
           </div>
 
           <div class="flex relative flex-wrap space-x-2 mb-4 z-20">
-            <div class="text-sm px-2 bg-white/80 m-2 border border-custom-green rounded-full text-green-800 font-bold">
+            <div class="text-sm px-2 bg-white/80 m-2 border border-custom-green rounded-full text-af-vert font-bold">
               <font-awesome-icon icon="fa-solid fa-flag" class="mr-1" />
               {{ forum.type === 'Proverbe' ? forum.proverbe.pays : forum.citation.pays }}
             </div>
@@ -73,10 +73,10 @@
 
     <!-- Style Bonne pratique/Histoire -->
     <template v-else>
-      <div class="relative min-h-72 items-center text-center font-bold h-32 text-3xl text-white rounded-t-xl">
+      <div class="relative min-h-72 items-center text-center font-bold h-32 text-3xl text-white rounded-t-lg">
         <img
           v-if="forum.bonne_pratique.photo_url || forum.histoire.photo_url"
-          class="absolute w-full h-full rounded-t-xl object-cover"
+          class="absolute w-full h-full rounded-t-lg object-cover"
           :src="forum.bonne_pratique.photo_url || forum.histoire.photo_url"
           alt=""
         />
@@ -88,7 +88,7 @@
             <span class="underline">{{ forum.user.prenom }} {{ forum.user.nom }}</span>
           </div>
           <img
-            class="h-8 w-8 mx-auto rounded-full border border-green-500 object-cover"
+            class="h-8 w-8 mx-auto rounded-full border border-af-vert object-cover"
             :src="forum.user.photo_url || 'https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Clipart.png'"
           />
         </div>
@@ -100,7 +100,7 @@
 
         <!-- Likes -->
         <div class="absolute text-xl bottom-2 left-2 px-3 bg-white/50 border border-white rounded-full text-custom-green">
-          <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 hover:scale-125 active:scale-95 transition-all cursor-pointer" />
+          <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 active:scale-95 transition-all cursor-pointer" />
           {{ forum.likes }}
         </div>
 
@@ -110,7 +110,7 @@
         </div>
       </div>
 
-      <div class="bg-white p-3 rounded-b-xl border">
+      <div class="bg-af-surface p-3 rounded-b-lg border">
         <div class="font-bold text-center underline mb-2">
           {{ forum.bonne_pratique.description ? 'Bonne pratique' : 'Histoire' }}
         </div>

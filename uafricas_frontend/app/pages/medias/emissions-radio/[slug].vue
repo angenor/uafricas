@@ -103,7 +103,7 @@ useHead(() => {
 
       <!-- Identité du programme -->
       <header class="flex flex-col sm:flex-row gap-6 mb-10">
-        <div class="w-full sm:w-72 shrink-0 aspect-video rounded-xl overflow-hidden bg-af-fond">
+        <div class="w-full sm:w-72 shrink-0 aspect-video rounded-lg overflow-hidden bg-af-fond">
           <img
             v-if="emission.image_couverture_url"
             :src="emission.image_couverture_url"

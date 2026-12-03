@@ -11,7 +11,7 @@
        correspondance s'accepte ou se refuse. -->
   <NuxtLink
     :to="`/retrouve-amis/correspondances/${correspondance.id}`"
-    class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-white p-5 transition hover:border-af-chocolat md:flex-row md:items-center"
+    class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat md:flex-row md:items-center"
   >
     <span
       class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[16px] font-bold text-af-chocolat"

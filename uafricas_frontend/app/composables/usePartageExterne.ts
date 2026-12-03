@@ -56,7 +56,7 @@ export const construireReseaux = (texte: string, url: string): OptionReseau[] =>
   return [
     { nom: 'WhatsApp', url: `https://wa.me/?text=${encodeURIComponent(`${texte} ${url}`)}`, icon: ['fab', 'whatsapp'], couleur: 'bg-[#25D366] hover:bg-[#1da851]', reseau: 'whatsapp' },
     { nom: 'Facebook', url: `https://www.facebook.com/sharer/sharer.php?u=${u}`, icon: ['fab', 'facebook'], couleur: 'bg-[#1877F2] hover:bg-[#0d65d9]', reseau: 'facebook' },
-    { nom: 'X / Twitter', url: `https://twitter.com/intent/tweet?url=${u}&text=${t}`, icon: ['fab', 'twitter'], couleur: 'bg-black hover:bg-gray-800', reseau: 'x' },
+    { nom: 'X / Twitter', url: `https://twitter.com/intent/tweet?url=${u}&text=${t}`, icon: ['fab', 'twitter'], couleur: 'bg-black hover:bg-af-encre', reseau: 'x' },
     { nom: 'LinkedIn', url: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`, icon: ['fab', 'linkedin'], couleur: 'bg-[#0A66C2] hover:bg-[#084e96]', reseau: 'linkedin' },
     { nom: 'Telegram', url: `https://t.me/share/url?url=${u}&text=${t}`, icon: ['fab', 'telegram'], couleur: 'bg-[#229ED9] hover:bg-[#1b7fae]', reseau: 'telegram' },
     { nom: 'E-mail', url: `mailto:?subject=${t}&body=${encodeURIComponent(`${texte} ${url}`)}`, icon: ['fas', 'envelope'], couleur: 'bg-af-corps hover:opacity-90', reseau: 'email' },

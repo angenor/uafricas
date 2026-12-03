@@ -27,7 +27,7 @@
          Elle REMPLACE le formulaire au lieu de le coiffer : laisser dix-huit
          champs vidés sous un message de succès se lit comme un formulaire à
          remplir de nouveau. -->
-    <div v-if="succes" class="rounded-[10px] border border-af-vert/30 bg-white p-12 text-center">
+    <div v-if="succes" class="rounded-lg border border-af-vert/30 bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-5xl text-af-vert" />
       <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">Projet soumis</h1>
       <p class="mx-auto mt-2 max-w-lg text-[14px]/[1.5] text-af-corps">
@@ -54,10 +54,10 @@
           v-for="(e, i) in ETAPES"
           :key="e.titre"
           type="button"
-          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
+          class="flex min-w-0 flex-1 items-center gap-3 rounded-lg border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
           :class="i === etape
             ? 'border-af-chocolat bg-af-chocolat/[0.07]'
-            : 'border-af-bordure bg-white hover:border-af-chocolat'"
+            : 'border-af-bordure bg-af-surface hover:border-af-chocolat'"
           :disabled="i > 0 && !etapeUnValide"
           :aria-current="i === etape ? 'step' : undefined"
           @click="allerA(i)"
@@ -87,7 +87,7 @@
            de l'apprendre tout de suite. -->
       <div
         v-if="brouillonRestaure"
-        class="flex flex-wrap items-center gap-3 rounded-[10px] border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-corps"
+        class="flex flex-wrap items-center gap-3 rounded-lg border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-corps"
       >
         <font-awesome-icon icon="fa-solid fa-clock-rotate-left" class="shrink-0 text-af-vert" />
         <span class="min-w-0 flex-1">
@@ -110,7 +110,7 @@
         </button>
       </div>
 
-      <div v-if="erreurMessage" class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live">
+      <div v-if="erreurMessage" class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreurMessage }}
       </div>
@@ -118,7 +118,7 @@
       <!-- `v-show` et non `v-if` : démonter une étape recrée son champ de
            fichier au retour, et le navigateur perd alors le nom du fichier
            choisi — alors que la sélection, elle, vit dans `couvertureFile`. -->
-      <section class="flex flex-col gap-5 rounded-[10px] border border-af-bordure bg-white p-6">
+      <section class="flex flex-col gap-5 rounded-lg border border-af-bordure bg-af-surface p-6">
         <!-- ─── 1. Le projet ─── -->
         <template v-if="etape === 0">
           <header>
@@ -149,7 +149,7 @@
                 v-model="objectifs[index]"
                 type="text"
                 :placeholder="`Objectif ${index + 1}`"
-                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
               />
               <button
                 v-if="objectifs.length > 1"
@@ -174,7 +174,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-[14px]/[1.4] text-af-atone italic">Image de couverture</span>
             <div v-if="couverturePreview" class="relative w-fit">
-              <img :src="couverturePreview" alt="Aperçu de la couverture" class="h-32 w-48 rounded-[10px] border border-af-bordure object-cover" />
+              <img :src="couverturePreview" alt="Aperçu de la couverture" class="h-32 w-48 rounded-lg border border-af-bordure object-cover" />
               <button
                 type="button"
                 class="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-af-live text-xs text-white transition hover:opacity-80"
@@ -243,7 +243,7 @@
                 min="0"
                 step="1000"
                 placeholder="Ex : 5000000"
-                class="h-11 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+                class="h-11 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
               />
             </label>
 
@@ -255,7 +255,7 @@
               <span class="text-[14px]/[1.4] text-af-atone italic">Durée du projet</span>
               <select
                 v-model="form.dureeMois"
-                class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+                class="h-11 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
               >
                 <option :value="null">Choisir une durée</option>
                 <option v-for="duree in DUREES_MOIS_FORM" :key="duree.value" :value="duree.value">{{ duree.label }}</option>
@@ -267,7 +267,7 @@
               <input
                 v-model="form.dateDebutSouhaitee"
                 type="date"
-                class="h-11 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+                class="h-11 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
               />
             </label>
           </div>

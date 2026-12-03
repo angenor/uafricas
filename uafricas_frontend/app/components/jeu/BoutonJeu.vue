@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<{
 
 const VARIANTES = {
   orange: 'bg-af-chocolat text-[#FFF8EE]',
-  blanc: 'bg-white text-af-encre',
+  blanc: 'bg-af-surface text-af-encre',
   vert: 'bg-[#2fbf4a] text-[#062b0f]',
   contour: 'border-2 border-af-bordure bg-af-surface text-af-encre',
 }

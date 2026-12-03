@@ -209,7 +209,7 @@ watch(connecte, charger)
             class="w-16 shrink-0 drop- sm:w-20"
             aria-hidden="true"
           >
-          <div class="min-w-0 flex-1 rounded-lg bg-white p-3.5 text-af-encre shadow-md sm:p-4" aria-live="polite">
+          <div class="min-w-0 flex-1 rounded-lg bg-af-surface p-3.5 text-af-encre shadow-md sm:p-4" aria-live="polite">
             <p class="text-[15px]/[1.35] font-bold sm:text-[16px]">{{ phraseGriot }}</p>
 
             <div v-if="selection" class="mt-3 flex flex-wrap items-center gap-3">

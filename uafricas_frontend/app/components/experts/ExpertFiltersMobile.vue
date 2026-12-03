@@ -4,13 +4,13 @@
       'translate-x-0': isOpen,
       '-translate-x-full': !isOpen,
     }"
-    class="fixed top-0 left-0 w-80 h-full bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto sidebar-content"
+    class="fixed top-0 left-0 w-80 h-full bg-af-surface shadow-md z-50 transform transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto sidebar-content"
   >
     <!-- Sidebar Header -->
-    <div class="p-6 border-b border-gray-200">
+    <div class="p-6 border-b border-af-bordure">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-bold text-gray-900">Filtres</h2>
-        <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" @click="$emit('close')">
+        <h2 class="text-xl font-bold text-af-encre">Filtres</h2>
+        <button class="p-2 rounded-lg hover:bg-af-fond transition-colors" @click="$emit('close')">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
@@ -24,8 +24,8 @@
     </div>
 
     <!-- Profile Filters Mobile -->
-    <div class="p-6 border-b border-gray-200">
-      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
+    <div class="p-6 border-b border-af-bordure">
+      <h3 class="text-sm font-medium text-af-atone uppercase tracking-wider mb-4">
         Situation Professionnelle
       </h3>
       <div class="space-y-2">
@@ -33,12 +33,12 @@
           v-for="profile in profiles"
           :key="profile.id"
           :class="[
-            'w-full flex items-center gap-3 p-3 rounded-xl text-sm font-medium transition-all',
+            'w-full flex items-center gap-3 p-3 rounded-lg text-sm font-medium transition-all',
             `profile-btn-${profile.id}`,
             {
               active:
                 selectedProfile === profile.id || (profile.id === 'tous' && !selectedProfile),
-              'bg-gray-50 text-gray-700':
+              'bg-af-fond text-af-corps':
                 selectedProfile !== profile.id && !(profile.id === 'tous' && !selectedProfile),
             },
           ]"
@@ -48,15 +48,15 @@
           <span class="flex-1 text-left">{{ profile.label }}</span>
           <span
             v-if="selectedProfile === profile.id || (profile.id === 'tous' && !selectedProfile)"
-            class="w-2 h-2 bg-white rounded-full"
+            class="w-2 h-2 bg-af-surface rounded-full"
           />
         </button>
       </div>
     </div>
 
     <!-- Filtre Territoire Mobile -->
-    <div class="p-6 border-b border-gray-200">
-      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">Territoire</h3>
+    <div class="p-6 border-b border-af-bordure">
+      <h3 class="text-sm font-medium text-af-atone uppercase tracking-wider mb-4">Territoire</h3>
 
       <!-- Choix de la zone (radio) -->
       <div class="grid grid-cols-3 gap-2 mb-3">
@@ -64,10 +64,10 @@
           v-for="option in zones"
           :key="option.value"
           :class="[
-            'flex items-center justify-center gap-2 px-2 py-2.5 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer transition-all',
+            'flex items-center justify-center gap-2 px-2 py-2.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-all',
             zone === option.value
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md'
-              : 'bg-gray-50 text-gray-700 hover:bg-gray-100',
+              ? 'text-white shadow-md bg-af-vert'
+              : 'bg-af-fond text-af-corps hover:bg-af-fond',
           ]"
         >
           <input
@@ -83,7 +83,7 @@
       <!-- Menu déroulant des territoires -->
       <select
         v-model="selectedCountry"
-        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+        class="w-full px-4 py-3 bg-af-fond border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-hidden focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all"
       >
         <option value="">
           {{ libelleTousTerritoires }}
@@ -95,13 +95,13 @@
     </div>
 
     <!-- Filtre Spécialité Mobile -->
-    <div class="p-6 border-b border-gray-200">
-      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">Spécialité</h3>
+    <div class="p-6 border-b border-af-bordure">
+      <h3 class="text-sm font-medium text-af-atone uppercase tracking-wider mb-4">Spécialité</h3>
 
       <!-- Menu déroulant des spécialités -->
       <select
         v-model="selectedSpecialty"
-        class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+        class="w-full px-4 py-3 bg-af-fond border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-hidden focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all"
       >
         <option value="">
           Toutes les spécialités
@@ -115,7 +115,7 @@
     <!-- Reset Filters Mobile -->
     <div class="p-6">
       <button
-        class="w-full flex items-center justify-center gap-2 p-3 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors"
+        class="w-full flex items-center justify-center gap-2 p-3 bg-af-fond text-af-corps rounded-lg hover:bg-af-bordure transition-colors"
         @click="$emit('reset')"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

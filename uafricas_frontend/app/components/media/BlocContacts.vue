@@ -90,7 +90,7 @@ const entrees = computed(() => {
           :href="entree.lien || undefined"
           :target="entree.lien && entree.externe ? '_blank' : undefined"
           :rel="entree.lien && entree.externe ? 'noopener noreferrer' : undefined"
-          class="flex items-start gap-3 rounded-xl border border-af-bordure bg-af-fond px-4 py-3 transition-colors"
+          class="flex items-start gap-3 rounded-lg border border-af-bordure bg-af-fond px-4 py-3 transition-colors"
           :class="entree.lien ? 'hover:border-af-chocolat/60 hover:bg-af-fond' : ''"
         >
           <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-af-fond text-af-chocolat">

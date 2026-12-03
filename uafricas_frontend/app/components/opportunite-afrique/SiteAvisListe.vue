@@ -73,22 +73,22 @@ const allerConnexion = () => redirigerVersConnexion()
 </script>
 
 <template>
-  <div class="mt-4 pt-4 border-t border-gray-100">
+  <div class="mt-4 pt-4 border-t border-af-bordure">
     <!-- En-tête : note moyenne + nombre -->
     <div class="flex items-center justify-between mb-3">
-      <h5 class="font-oswald text-sm font-semibold text-gray-800">Avis des visiteurs</h5>
+      <h5 class="font-oswald text-sm font-semibold text-af-encre">Avis des visiteurs</h5>
       <div v-if="noteMoyenne !== null" class="flex items-center gap-1.5 text-sm">
-        <font-awesome-icon :icon="['fas', 'star']" class="w-3.5 h-3.5 text-amber-400" />
-        <span class="font-semibold text-gray-900">{{ noteMoyenne.toFixed(1) }}</span>
-        <span class="text-gray-500">({{ nombreTotal }})</span>
+        <font-awesome-icon :icon="['fas', 'star']" class="w-3.5 h-3.5 text-af-or" />
+        <span class="font-semibold text-af-encre">{{ noteMoyenne.toFixed(1) }}</span>
+        <span class="text-af-atone">({{ nombreTotal }})</span>
       </div>
     </div>
 
     <div v-if="chargement" class="space-y-2">
-      <div v-for="n in 2" :key="n" class="h-12 bg-gray-100 rounded animate-pulse" />
+      <div v-for="n in 2" :key="n" class="h-12 bg-af-fond rounded animate-pulse" />
     </div>
 
-    <p v-else-if="nombreTotal === 0" class="text-xs text-gray-500 mb-3">
+    <p v-else-if="nombreTotal === 0" class="text-xs text-af-atone mb-3">
       Aucun avis pour l'instant. Soyez le premier à donner le vôtre.
     </p>
 
@@ -101,10 +101,10 @@ const allerConnexion = () => redirigerVersConnexion()
             :alt="avis.utilisateur.prenom"
             class="w-6 h-6 rounded-full object-cover"
           />
-          <span v-else class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center">
-            <font-awesome-icon :icon="['fas', 'user']" class="w-3 h-3 text-gray-500" />
+          <span v-else class="w-6 h-6 rounded-full bg-af-bordure flex items-center justify-center">
+            <font-awesome-icon :icon="['fas', 'user']" class="w-3 h-3 text-af-atone" />
           </span>
-          <span class="font-medium text-gray-800">
+          <span class="font-medium text-af-encre">
             {{ avis.utilisateur.prenom }} {{ avis.utilisateur.nom }}
           </span>
           <span class="flex items-center gap-0.5 ml-auto">
@@ -113,12 +113,12 @@ const allerConnexion = () => redirigerVersConnexion()
               :key="i"
               :icon="['fas', 'star']"
               class="w-3 h-3"
-              :class="i <= avis.note ? 'text-amber-400' : 'text-gray-300'"
+              :class="i <= avis.note ? 'text-af-or' : 'text-af-atone-2'"
             />
           </span>
         </div>
-        <p class="text-gray-600 whitespace-pre-line">{{ avis.commentaire }}</p>
-        <p class="text-xs text-gray-400 mt-0.5">{{ formatDateShort(avis.created_at) }}</p>
+        <p class="text-af-corps whitespace-pre-line">{{ avis.commentaire }}</p>
+        <p class="text-xs text-af-atone mt-0.5">{{ formatDateShort(avis.created_at) }}</p>
       </li>
     </ul>
 
@@ -127,16 +127,16 @@ const allerConnexion = () => redirigerVersConnexion()
       <button
         type="button"
         :disabled="page <= 1"
-        class="px-2 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        class="px-2 py-1 rounded border border-af-bordure text-af-corps hover:bg-af-fond disabled:opacity-40 disabled:cursor-not-allowed"
         @click="changerPage(-1)"
       >
         Précédent
       </button>
-      <span class="text-gray-500">{{ page }} / {{ totalPages }}</span>
+      <span class="text-af-atone">{{ page }} / {{ totalPages }}</span>
       <button
         type="button"
         :disabled="page >= totalPages"
-        class="px-2 py-1 rounded border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed"
+        class="px-2 py-1 rounded border border-af-bordure text-af-corps hover:bg-af-fond disabled:opacity-40 disabled:cursor-not-allowed"
         @click="changerPage(1)"
       >
         Suivant
@@ -144,9 +144,9 @@ const allerConnexion = () => redirigerVersConnexion()
     </div>
 
     <!-- Dépôt d'avis -->
-    <div class="bg-gray-50 rounded-md p-3">
+    <div class="bg-af-fond rounded-md p-3">
       <template v-if="estAuthentifie">
-        <p class="text-xs font-medium text-gray-700 mb-2">Laisser un avis</p>
+        <p class="text-xs font-medium text-af-corps mb-2">Laisser un avis</p>
         <div class="flex items-center gap-1 mb-2" @mouseleave="noteSurvol = 0">
           <button
             v-for="i in 5"
@@ -160,7 +160,7 @@ const allerConnexion = () => redirigerVersConnexion()
             <font-awesome-icon
               :icon="['fas', 'star']"
               class="w-5 h-5 transition-colors"
-              :class="i <= (noteSurvol || noteSaisie) ? 'text-amber-400' : 'text-gray-300'"
+              :class="i <= (noteSurvol || noteSaisie) ? 'text-af-or' : 'text-af-atone-2'"
             />
           </button>
         </div>
@@ -169,10 +169,10 @@ const allerConnexion = () => redirigerVersConnexion()
           rows="2"
           maxlength="2000"
           placeholder="Partagez votre expérience…"
-          class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-custom-chocolat focus:border-transparent resize-y"
+          class="w-full px-3 py-2 text-sm border border-af-bordure rounded-md focus:ring-2 focus:ring-custom-chocolat focus:border-transparent resize-y"
         />
-        <p v-if="messageErreur" class="text-xs text-red-600 mt-1">{{ messageErreur }}</p>
-        <p v-if="messageSucces" class="text-xs text-green-600 mt-1">{{ messageSucces }}</p>
+        <p v-if="messageErreur" class="text-xs text-af-faux mt-1">{{ messageErreur }}</p>
+        <p v-if="messageSucces" class="text-xs text-af-vert mt-1">{{ messageSucces }}</p>
         <button
           type="button"
           :disabled="envoiEnCours"
@@ -183,7 +183,7 @@ const allerConnexion = () => redirigerVersConnexion()
         </button>
       </template>
       <template v-else>
-        <p class="text-xs text-gray-600">
+        <p class="text-xs text-af-corps">
           <button type="button" class="text-custom-chocolat font-medium hover:underline" @click="allerConnexion">
             Connectez-vous
           </button>

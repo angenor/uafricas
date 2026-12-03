@@ -32,16 +32,16 @@ const props = withDefaults(defineProps<{
 const CLASSES: Record<string, { fond: string, texte: string, anneau: string }> = {
   green: { fond: 'bg-custom-green/10', texte: 'text-custom-green', anneau: 'ring-custom-green/30' },
   chocolat: { fond: 'bg-custom-chocolat/10', texte: 'text-custom-chocolat', anneau: 'ring-custom-chocolat/30' },
-  amber: { fond: 'bg-amber-50', texte: 'text-amber-700', anneau: 'ring-amber-200' },
-  yellow: { fond: 'bg-yellow-50', texte: 'text-yellow-700', anneau: 'ring-yellow-300' },
-  sky: { fond: 'bg-sky-50', texte: 'text-sky-700', anneau: 'ring-sky-200' },
-  violet: { fond: 'bg-violet-50', texte: 'text-violet-700', anneau: 'ring-violet-200' },
-  rose: { fond: 'bg-rose-50', texte: 'text-rose-600', anneau: 'ring-rose-200' },
-  slate: { fond: 'bg-slate-100', texte: 'text-slate-700', anneau: 'ring-slate-300' },
-  gray: { fond: 'bg-gray-100', texte: 'text-gray-600', anneau: 'ring-gray-200' },
+  amber: { fond: 'bg-af-or/15', texte: 'text-af-chocolat', anneau: 'ring-af-or/40' },
+  yellow: { fond: 'bg-af-or/15', texte: 'text-af-chocolat', anneau: 'ring-af-or/40' },
+  sky: { fond: 'bg-af-indigo/10', texte: 'text-af-indigo', anneau: 'ring-af-indigo/30' },
+  violet: { fond: 'bg-af-indigo/10', texte: 'text-af-indigo', anneau: 'ring-af-indigo/30' },
+  rose: { fond: 'bg-af-faux/10', texte: 'text-af-faux', anneau: 'ring-af-faux/30' },
+  slate: { fond: 'bg-af-fond', texte: 'text-af-corps', anneau: 'ring-af-bordure' },
+  gray: { fond: 'bg-af-fond', texte: 'text-af-corps', anneau: 'ring-af-bordure' },
 }
 
-const VERROUILLE = { fond: 'bg-gray-50', texte: 'text-gray-400', anneau: 'ring-gray-200' }
+const VERROUILLE = { fond: 'bg-af-fond', texte: 'text-af-atone', anneau: 'ring-af-bordure' }
 
 const classes = computed(() =>
   props.obtenu ? (CLASSES[props.couleur || 'gray'] || CLASSES.gray) : VERROUILLE,
@@ -64,7 +64,7 @@ const dateFormatee = computed(() =>
 
 <template>
   <div
-    class="flex items-start rounded-2xl ring-1 transition"
+    class="flex items-start rounded-lg ring-1 transition"
     :class="[classes.fond, classes.anneau, dimensions.bloc]"
     :title="description || libelle"
   >
@@ -79,10 +79,10 @@ const dateFormatee = computed(() =>
 
     <div class="min-w-0 flex-1">
       <p class="font-semibold" :class="[dimensions.titre, classes.texte]">{{ libelle }}</p>
-      <p v-if="description" class="mt-0.5 text-xs leading-snug text-gray-500">
+      <p v-if="description" class="mt-0.5 text-xs leading-snug text-af-atone">
         {{ description }}
       </p>
-      <p v-if="obtenu && dateFormatee" class="mt-1 text-[11px] text-gray-400">
+      <p v-if="obtenu && dateFormatee" class="mt-1 text-[11px] text-af-atone">
         Obtenu le {{ dateFormatee }}
       </p>
       <slot />

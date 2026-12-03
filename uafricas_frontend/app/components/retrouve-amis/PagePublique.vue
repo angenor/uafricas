@@ -48,7 +48,7 @@ const lieuxRencontre = computed(() => {
 
 <template>
   <article class="max-w-4xl mx-auto">
-    <div class="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-af-bordure/60">
+    <div class="overflow-hidden rounded-lg bg-af-surface shadow-md ring-1 ring-af-bordure/60">
 
       <!-- ═══════════════════════════════════════════════════════
            BANDEAU "AVIS DE RECHERCHE"
@@ -58,7 +58,7 @@ const lieuxRencontre = computed(() => {
           <span class="hidden sm:block h-px w-12 bg-white/30" />
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60">Retrouv'Amis</p>
-            <h1 class="text-xl md:text-2xl font-black uppercase tracking-wider text-white font-[Oswald]">
+            <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wider text-white font-[Oswald]">
               Avis de recherche
             </h1>
           </div>
@@ -69,7 +69,7 @@ const lieuxRencontre = computed(() => {
       <!-- ═══════════════════════════════════════════════════════
            QUI RECHERCHE QUI : la zone principale
            ═══════════════════════════════════════════════════════ -->
-      <div class="bg-linear-to-b from-af-chocolat/5 to-white px-6 py-8 md:px-10 md:py-10">
+      <div class="px-6 py-8 md:px-10 md:py-10 bg-af-chocolat/5">
         <!-- Phrase narrative -->
         <p class="mb-6 text-center text-sm text-af-atone">
           <span class="font-semibold text-af-chocolat">{{ auteurDisplay }}</span>
@@ -82,7 +82,7 @@ const lieuxRencontre = computed(() => {
         </p>
 
         <!-- Carte personne recherchee -->
-        <div class="relative rounded-2xl bg-white p-6 md:p-8 shadow-md ring-1 ring-af-bordure/60">
+        <div class="relative rounded-lg bg-af-surface p-6 md:p-8 shadow-md ring-1 ring-af-bordure/60">
           <!-- Badge "Personne recherchée" -->
           <div class="absolute -top-3 left-6 md:left-8">
             <span class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
@@ -94,7 +94,7 @@ const lieuxRencontre = computed(() => {
           <div class="mt-3 flex flex-col sm:flex-row gap-6 items-start">
             <!-- Photo ou silhouette -->
             <div class="shrink-0 mx-auto sm:mx-0">
-              <div v-if="photoComplete" class="h-40 w-40 md:h-48 md:w-48 overflow-hidden rounded-lg ring-2 ring-af-bordure shadow-lg">
+              <div v-if="photoComplete" class="h-40 w-40 md:h-48 md:w-48 overflow-hidden rounded-lg ring-2 ring-af-bordure shadow-md">
                 <img
                   :src="photoComplete"
                   :alt="`Photo de ${props.avis.nom_recherche}`"
@@ -268,7 +268,7 @@ const lieuxRencontre = computed(() => {
         <!-- Appel à l'action. Masqué pour l'AUTEUR de l'avis : « Vous
              reconnaissez cette personne ? » ne s'adresse pas à celui qui la
              cherche, et aucun formulaire de réponse ne lui est servi. -->
-        <div v-if="peutRepondre" class="rounded-lg bg-linear-to-r from-af-vert/10 to-af-vert/5 p-5 ring-1 ring-af-vert/30 text-center">
+        <div v-if="peutRepondre" class="rounded-lg p-5 ring-1 ring-af-vert/30 text-center bg-af-vert/10">
           <p class="text-sm font-medium text-af-corps mb-1">
             <font-awesome-icon :icon="['fas', 'heart']" class="text-af-vert mr-1" />
             Vous reconnaissez cette personne ?

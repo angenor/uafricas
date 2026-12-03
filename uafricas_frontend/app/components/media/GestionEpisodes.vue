@@ -222,7 +222,7 @@ const badgeEtat = (etat: string) => {
 
 const champClasses = computed(() => props.sombre
   ? 'w-full rounded-lg px-3 py-2 text-sm bg-af-fond border border-white/15 text-af-encre placeholder-af-atone-2 outline-none focus:border-af-chocolat'
-  : 'w-full rounded-lg px-3 py-2 text-sm bg-white border border-af-bordure text-af-encre placeholder-af-atone-2 outline-none focus:border-af-encre')
+  : 'w-full rounded-lg px-3 py-2 text-sm bg-af-surface border border-af-bordure text-af-encre placeholder-af-atone-2 outline-none focus:border-af-encre')
 </script>
 
 <template>
@@ -239,7 +239,7 @@ const champClasses = computed(() => props.sombre
         class="rounded-full px-4 py-1.5 text-sm font-semibold transition-colors"
         :class="sombre
           ? 'bg-af-chocolat text-white hover:bg-af-chocolat'
-          : 'bg-gray-900 text-af-encre hover:bg-gray-700'"
+          : 'bg-af-encre text-af-encre hover:bg-af-encre'"
         @click="ouvrirAjout"
       >
         + Ajouter un épisode
@@ -279,7 +279,7 @@ const champClasses = computed(() => props.sombre
         v-for="(episode, index) in episodes"
         :key="episode.id"
         class="rounded-lg border p-3 flex flex-wrap items-start gap-3"
-        :class="sombre ? 'border-af-bordure bg-af-fond' : 'border-af-bordure bg-white'"
+        :class="sombre ? 'border-af-bordure bg-af-fond' : 'border-af-bordure bg-af-surface'"
       >
         <!-- Rang : c'est lui qui pilote la rotation en grille -->
         <div class="flex flex-col gap-1">
@@ -366,8 +366,8 @@ const champClasses = computed(() => props.sombre
     <!-- Formulaire -->
     <div v-if="showFormulaire" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="showFormulaire = false">
       <div
-        class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-xl p-6"
-        :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-white'"
+        class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-lg p-6"
+        :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-af-surface'"
       >
         <h4 class="font-oswald text-xl font-bold mb-4" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
           {{ enEdition ? 'Modifier l’épisode' : 'Nouvel épisode' }}
@@ -425,7 +425,7 @@ const champClasses = computed(() => props.sombre
           <button
             type="button"
             class="rounded-full px-5 py-2 text-sm font-semibold"
-            :class="sombre ? 'bg-af-chocolat text-white hover:bg-af-chocolat' : 'bg-gray-900 text-af-encre hover:bg-gray-700'"
+            :class="sombre ? 'bg-af-chocolat text-white hover:bg-af-chocolat' : 'bg-af-encre text-af-encre hover:bg-af-encre'"
             @click="enregistrer"
           >
             {{ enEdition ? 'Enregistrer' : (admin ? 'Publier' : 'Soumettre') }}
@@ -436,7 +436,7 @@ const champClasses = computed(() => props.sombre
 
     <!-- Suppression -->
     <div v-if="cibleSuppression" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="cibleSuppression = null">
-      <div class="w-full max-w-md rounded-xl p-6" :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-white'">
+      <div class="w-full max-w-md rounded-lg p-6" :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-af-surface'">
         <h4 class="font-bold text-lg mb-2" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
           Supprimer « {{ cibleSuppression.titre }} » ?
         </h4>

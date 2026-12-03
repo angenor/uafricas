@@ -195,7 +195,7 @@ watch(() => props.modelValue, (ouvert) => {
 
         <div class="grid gap-4 sm:grid-cols-2">
           <label
-            class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed p-4 text-center transition hover:border-af-chocolat"
+            class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed p-4 text-center transition hover:border-af-chocolat"
             :class="fichier ? 'border-af-vert' : 'border-af-bordure'"
           >
             <font-awesome-icon icon="fa-solid fa-file-pdf" class="text-2xl" :class="fichier ? 'text-af-vert' : 'text-af-chocolat'" />
@@ -204,7 +204,7 @@ watch(() => props.modelValue, (ouvert) => {
             <input type="file" class="sr-only" accept=".pdf" @change="surFichier" />
           </label>
 
-          <label class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
+          <label class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-image" class="text-2xl text-af-chocolat" />
             <span class="text-[14px]/[1.4] font-bold">Image de couverture</span>
             <span class="w-full truncate text-[12px]/[1.4] text-af-atone">{{ image ? image.name : 'Facultative' }}</span>
@@ -230,7 +230,7 @@ watch(() => props.modelValue, (ouvert) => {
           <input
             v-model="formulaire.datePublication"
             type="date"
-            class="h-11 w-full rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+            class="h-11 w-full rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
           />
         </label>
       </template>

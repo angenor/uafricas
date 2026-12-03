@@ -165,7 +165,7 @@ onUnmounted(() => {
       <div class="flex flex-col sm:flex-row gap-4 mb-8">
         <select
           v-model="filtreEtat"
-          class="px-4 py-2.5 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
+          class="px-4 py-2.5 bg-af-surface border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
         >
           <option v-for="opt in optionsEtat" :key="opt.value" :value="opt.value">
             {{ opt.label }}
@@ -176,7 +176,7 @@ onUnmounted(() => {
           v-model="filtreAvisId"
           type="text"
           placeholder="Filtrer par ID d'avis..."
-          class="px-4 py-2.5 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
+          class="px-4 py-2.5 bg-af-surface border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
         />
 
         <div class="flex items-center gap-2 ml-auto">
@@ -185,7 +185,7 @@ onUnmounted(() => {
             class="px-3 py-2 text-sm rounded-lg border transition-colors cursor-pointer"
             :class="tri === 'score'
               ? 'bg-af-chocolat text-white border-af-chocolat'
-              : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat'"
+              : 'bg-af-surface text-af-corps border-af-bordure hover:border-af-chocolat'"
             @click="tri = 'score'"
           >
             Score
@@ -194,7 +194,7 @@ onUnmounted(() => {
             class="px-3 py-2 text-sm rounded-lg border transition-colors cursor-pointer"
             :class="tri === 'date'
               ? 'bg-af-chocolat text-white border-af-chocolat'
-              : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat'"
+              : 'bg-af-surface text-af-corps border-af-bordure hover:border-af-chocolat'"
             @click="tri = 'date'"
           >
             Date
@@ -204,7 +204,7 @@ onUnmounted(() => {
 
       <!-- Chargement -->
       <div v-if="chargement" class="flex justify-center py-20">
-        <div class="w-10 h-10 border-4 border-af-chocolat/20 border-t-amber-700 rounded-full animate-spin" />
+        <div class="w-10 h-10 border-4 border-af-chocolat/20 border-t-af-or rounded-full animate-spin" />
       </div>
 
       <!-- Grille des correspondances -->
@@ -222,7 +222,7 @@ onUnmounted(() => {
       <!-- Etat vide -->
       <div
         v-else
-        class="text-center py-20 bg-white rounded-2xl border border-af-bordure"
+        class="text-center py-20 bg-af-surface rounded-lg border border-af-bordure"
       >
         <font-awesome-icon :icon="['fas', 'users-slash']" class="text-4xl text-af-atone-2 mb-4" />
         <p class="text-af-atone text-lg mb-2">Aucune correspondance trouvee</p>
@@ -237,7 +237,7 @@ onUnmounted(() => {
         class="flex items-center justify-center gap-2 mt-10"
       >
         <button
-          class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-white text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-af-surface text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           :disabled="page <= 1"
           @click="allerPage(page - 1)"
         >
@@ -250,7 +250,7 @@ onUnmounted(() => {
             class="px-3.5 py-2 text-sm rounded-lg border transition-colors cursor-pointer"
             :class="p === page
               ? 'bg-af-chocolat text-white border-af-chocolat'
-              : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
+              : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond'"
             @click="allerPage(p)"
           >
             {{ p }}
@@ -262,7 +262,7 @@ onUnmounted(() => {
         </template>
 
         <button
-          class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-white text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-af-surface text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           :disabled="page >= totalPages"
           @click="allerPage(page + 1)"
         >

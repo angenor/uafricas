@@ -98,7 +98,7 @@ const debloquerMembre = async () => {
       v-if="etatLocal === 'aucune'"
       type="button"
       :disabled="enCours"
-      class="inline-flex items-center justify-center rounded-xl font-semibold text-white bg-linear-to-r from-custom-chocolat to-custom-green hover:shadow-lg transition disabled:opacity-60"
+      class="inline-flex items-center justify-center rounded-lg font-semibold text-white hover:shadow-md transition disabled:opacity-60 bg-custom-chocolat"
       :class="classesTaille"
       @click="demander"
     >
@@ -109,7 +109,7 @@ const debloquerMembre = async () => {
     <!-- Demande envoyée : en attente -->
     <span
       v-else-if="etatLocal === 'demande_envoyee'"
-      class="inline-flex items-center justify-center rounded-xl font-semibold text-gray-500 bg-gray-100 cursor-default"
+      class="inline-flex items-center justify-center rounded-lg font-semibold text-af-atone bg-af-fond cursor-default"
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-clock" />
@@ -120,7 +120,7 @@ const debloquerMembre = async () => {
     <NuxtLink
       v-else-if="etatLocal === 'demande_recue'"
       to="/mon-compte/amis"
-      class="inline-flex items-center justify-center rounded-xl font-semibold text-white bg-custom-chocolat hover:shadow-lg transition"
+      class="inline-flex items-center justify-center rounded-lg font-semibold text-white bg-custom-chocolat hover:shadow-md transition"
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-check" />
@@ -130,7 +130,7 @@ const debloquerMembre = async () => {
     <!-- Déjà amis -->
     <span
       v-else-if="etatLocal === 'amis'"
-      class="inline-flex items-center justify-center rounded-xl font-semibold text-custom-green bg-custom-green/10 cursor-default"
+      class="inline-flex items-center justify-center rounded-lg font-semibold text-custom-green bg-custom-green/10 cursor-default"
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-check" />
@@ -142,7 +142,7 @@ const debloquerMembre = async () => {
       v-else-if="etatLocal === 'bloque_par_moi'"
       type="button"
       :disabled="enCours"
-      class="inline-flex items-center justify-center rounded-xl font-semibold text-red-600 bg-red-50 hover:bg-red-100 transition disabled:opacity-60"
+      class="inline-flex items-center justify-center rounded-lg font-semibold text-af-faux bg-af-faux/10 hover:bg-af-faux/10 transition disabled:opacity-60"
       :class="classesTaille"
       @click="debloquerMembre"
     >
@@ -150,6 +150,6 @@ const debloquerMembre = async () => {
       Débloquer
     </button>
 
-    <p v-if="message" class="text-xs text-red-600 mt-1.5">{{ message }}</p>
+    <p v-if="message" class="text-xs text-af-faux mt-1.5">{{ message }}</p>
   </div>
 </template>

@@ -86,7 +86,7 @@ const lienDetail = computed(() =>
     <!-- Voile de lisibilité : le texte doit rester lisible sur toute image. -->
     <div
       v-if="programme"
-      class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black via-black/70 to-transparent pointer-events-none"
+      class="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none bg-black/50"
     />
 
     <!-- Identité du contenu -->
@@ -115,7 +115,7 @@ const lienDetail = computed(() =>
         <button
           v-if="commandesDisponibles"
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-white text-black font-semibold px-6 py-2.5 hover:bg-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+          class="inline-flex items-center gap-2 rounded-full bg-af-surface text-af-encre font-semibold px-6 py-2.5 hover:bg-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
           :aria-label="enPause ? 'Reprendre la lecture' : 'Mettre en pause'"
           @click="basculerLecture"
         >

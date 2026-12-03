@@ -32,7 +32,7 @@ defineExpose({
     :is-open="isOpen"
     :est-connecte="estConnecte !== false"
     titre="Partager ce territoire"
-    :texte-partage="`Découvrez ${paysNom} sur AfricanS`"
+    :texte-partage="`${paysNom} sur AfricanS : la fiche pays`"
     type-objet="fiche_pays"
     :objet-id="ficheId"
     @close="$emit('close')"

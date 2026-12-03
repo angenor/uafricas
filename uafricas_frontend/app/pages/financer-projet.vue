@@ -3,7 +3,7 @@
     <template #bandeau>
       <AfricansBandeauModule
         titre="Financer un projet"
-        sous-titre="Découvrez des projets innovants et contribuez au développement durable du continent africain"
+        sous-titre="Des projets portés sur le continent, à soutenir pour son développement durable"
         image="/images/finance_projet_banire.png"
       />
     </template>
@@ -35,14 +35,14 @@
             v-model="filtres.recherche"
             type="search"
             placeholder="Titre, porteur, mot-clé…"
-            class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
         <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">Rechercher</AfricansBouton>
       </form>
 
       <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="projets.length > 0">
@@ -54,7 +54,7 @@
           <button
             type="button"
             :disabled="currentPage === 1"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page précédente"
             @click="currentPage--"
           >
@@ -64,8 +64,8 @@
             v-for="page in visiblePages"
             :key="page"
             type="button"
-            class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-            :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+            class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+            :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
             :aria-current="page === currentPage ? 'page' : undefined"
             @click="currentPage = page"
           >
@@ -74,7 +74,7 @@
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page suivante"
             @click="currentPage++"
           >
@@ -85,7 +85,7 @@
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « aucun
            projet n'est publié », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-folder-open" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ statistics.total > 0 ? 'Aucun projet ne correspond à vos critères' : 'Aucun projet publié pour le moment' }}
@@ -200,7 +200,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Découvrez des projets de développement innovants en Afrique et contribuez à leur financement.',
+      content: 'Des projets de développement en Afrique, à financer directement.',
     },
   ],
 })

@@ -25,7 +25,7 @@
               <div
                 v-for="item in FONCTIONNALITES"
                 :key="item.titre"
-                class="flex gap-3 rounded-[10px] border border-af-bordure p-4"
+                class="flex gap-3 rounded-lg border border-af-bordure p-4"
               >
                 <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
                 <div class="min-w-0">
@@ -69,7 +69,7 @@ defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
 const FONCTIONNALITES = [
-  { icone: 'fa-solid fa-users', titre: 'Un répertoire mondial', texte: 'Découvrez des experts et des professionnels africains et afrodescendants, où qu\'ils soient.' },
+  { icone: 'fa-solid fa-users', titre: 'Un répertoire mondial', texte: 'Des experts et des professionnels africains et afrodescendants, où qu\'ils soient.' },
   { icone: 'fa-solid fa-magnifying-glass', titre: 'Une recherche sur mesure', texte: 'Filtrez par domaine, territoire ou situation professionnelle et affinez selon vos critères.' },
   { icone: 'fa-solid fa-envelope', titre: 'Un contact direct', texte: 'Consultez la fiche d\'un expert et prenez contact directement avec lui.' },
   { icone: 'fa-solid fa-user-plus', titre: 'Proposez votre expertise', texte: 'Déposez votre candidature et votre CV pour rejoindre le répertoire des experts.' }]

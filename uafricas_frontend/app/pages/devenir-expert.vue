@@ -25,11 +25,11 @@
     </template>
 
     <div v-if="chargementInit" class="flex flex-col gap-6">
-      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
     <!-- ═══ Confirmation ═══ -->
-    <div v-else-if="succes" class="rounded-[10px] border border-af-vert/30 bg-white p-12 text-center">
+    <div v-else-if="succes" class="rounded-lg border border-af-vert/30 bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-5xl text-af-vert" />
       <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">Demande envoyée</h1>
       <p class="mx-auto mt-2 max-w-lg text-[14px]/[1.5] text-af-corps">
@@ -44,7 +44,7 @@
     </div>
 
     <!-- ═══ Demande déjà déposée ═══ -->
-    <div v-else-if="candidatureActive" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="candidatureActive" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon
         :icon="candidatureActive.statut === 'valide' ? 'fa-solid fa-circle-check' : 'fa-solid fa-clock'"
         class="text-5xl"
@@ -67,7 +67,7 @@
     <form v-else class="flex flex-col gap-6" @submit.prevent="soumettre">
       <div
         v-if="candidatureRefusee"
-        class="rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4]"
+        class="rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4]"
       >
         <p class="font-bold text-af-live">Votre demande précédente a été refusée.</p>
         <p v-if="candidatureRefusee.commentaireAdmin" class="mt-1 text-af-corps">
@@ -82,8 +82,8 @@
           v-for="(e, i) in ETAPES"
           :key="e.titre"
           type="button"
-          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-left transition"
-          :class="i === etape ? 'border-af-chocolat bg-af-chocolat/[0.07]' : 'border-af-bordure bg-white hover:border-af-chocolat'"
+          class="flex min-w-0 flex-1 items-center gap-3 rounded-lg border p-3 text-left transition"
+          :class="i === etape ? 'border-af-chocolat bg-af-chocolat/[0.07]' : 'border-af-bordure bg-af-surface hover:border-af-chocolat'"
           :aria-current="i === etape ? 'step' : undefined"
           @click="allerA(i)"
         >
@@ -103,13 +103,13 @@
       <p
         v-if="messageEtape || erreurForm"
         role="alert"
-        class="flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-start gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-0.5 shrink-0" />
         {{ messageEtape || erreurForm }}
       </p>
 
-      <section class="flex flex-col gap-5 rounded-[10px] border border-af-bordure bg-white p-6">
+      <section class="flex flex-col gap-5 rounded-lg border border-af-bordure bg-af-surface p-6">
         <!-- ─── 1. Mon profil ─── -->
         <template v-if="etape === 0">
           <div class="flex items-center gap-5">
@@ -155,7 +155,7 @@
                 v-model="specialiteInput"
                 type="text"
                 placeholder="Ex : développement web, cardiologie…"
-                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
                 @keydown.enter.prevent="ajouterSpecialite"
               />
               <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterSpecialite">Ajouter</AfricansBouton>
@@ -193,7 +193,7 @@
               v-model.number="form.nbAnnees"
               type="number"
               min="0"
-              class="h-11 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+              class="h-11 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
             />
           </label>
 
@@ -241,7 +241,7 @@
                 v-model="realisationInput"
                 type="text"
                 placeholder="Une réalisation marquante"
-                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+                class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
                 @keydown.enter.prevent="ajouterRealisation"
               />
               <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterRealisation">Ajouter</AfricansBouton>

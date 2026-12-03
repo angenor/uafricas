@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+  <div class="bg-af-surface rounded-lg shadow-md p-6 sticky top-24">
     <h3 class="font-semibold text-af-encre mb-6 flex items-center gap-2">
       <font-awesome-icon :icon="['fas', 'filter']" class="w-4 h-4 text-af-vert" />
       Filtres
@@ -71,7 +71,7 @@
       <select
         :value="modelValue.tri"
         @change="updateTri"
-        class="w-full px-3 py-2 text-sm border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-af-vert bg-white"
+        class="w-full px-3 py-2 text-sm border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-af-vert bg-af-surface"
       >
         <option value="recent">Plus récent</option>
         <option value="price-asc">Prix croissant</option>

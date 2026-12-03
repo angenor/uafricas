@@ -45,7 +45,7 @@ const soumettre = async (legende: string) => {
     :is-open="isOpen"
     :est-connecte="estConnecte !== false"
     :titre="`Partager ${typeLabel}`"
-    :texte-partage="`Découvrez ${titre} sur AfricanS`"
+    :texte-partage="`${titre}, à voir sur AfricanS`"
     :type-objet="typeObjet"
     :objet-id="objetId"
     @close="$emit('close')"

@@ -59,16 +59,16 @@ watch(() => messages.value.length, defilerEnBas)
 <template>
   <div class="flex flex-col h-full">
     <!-- En-tête -->
-    <header class="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100 shrink-0">
+    <header class="flex items-center gap-2 px-3 py-2.5 border-b border-af-bordure shrink-0">
       <button
         type="button"
-        class="p-1.5 text-gray-500 hover:text-custom-chocolat rounded-lg hover:bg-gray-100 transition"
+        class="p-1.5 text-af-atone hover:text-custom-chocolat rounded-lg hover:bg-af-fond transition"
         aria-label="Retour"
         @click="$emit('retour')"
       >
         <font-awesome-icon icon="fa-solid fa-chevron-left" />
       </button>
-      <NuxtLink :to="`/profil/${ami.id}`" class="font-semibold text-gray-800 text-sm truncate hover:text-custom-chocolat">
+      <NuxtLink :to="`/profil/${ami.id}`" class="font-semibold text-af-encre text-sm truncate hover:text-custom-chocolat">
         {{ ami.prenom }} {{ ami.nom }}
       </NuxtLink>
     </header>
@@ -84,13 +84,13 @@ watch(() => messages.value.length, defilerEnBas)
     </NuxtLink>
 
     <!-- Fil de messages -->
-    <div ref="filRef" class="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-gray-50">
+    <div ref="filRef" class="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-af-fond">
       <div v-if="chargementMessages" class="flex justify-center py-8">
         <font-awesome-icon icon="fa-solid fa-spinner" class="text-xl text-custom-chocolat animate-spin" />
       </div>
 
       <template v-else>
-        <p v-if="messages.length === 0" class="text-center text-xs text-gray-400 py-8">
+        <p v-if="messages.length === 0" class="text-center text-xs text-af-atone py-8">
           Aucun message. Dites bonjour à {{ ami.prenom }} !
         </p>
 
@@ -105,7 +105,7 @@ watch(() => messages.value.length, defilerEnBas)
             <button
               v-if="m.expediteur_id === moi && !m.supprime"
               type="button"
-              class="opacity-0 group-hover:opacity-100 p-1 text-gray-300 hover:text-red-500 transition shrink-0"
+              class="opacity-0 group-hover:opacity-100 p-1 text-af-atone-2 hover:text-af-faux transition shrink-0"
               aria-label="Supprimer le message"
               @click="supprimerMessage(m.id)"
             >
@@ -113,10 +113,10 @@ watch(() => messages.value.length, defilerEnBas)
             </button>
 
             <div
-              class="rounded-2xl px-3.5 py-2 text-sm break-words"
+              class="rounded-lg px-3.5 py-2 text-sm break-words"
               :class="m.expediteur_id === moi
                 ? 'bg-custom-chocolat text-white rounded-br-sm'
-                : 'bg-white text-gray-800 border border-gray-200 rounded-bl-sm'"
+                : 'bg-af-surface text-af-encre border border-af-bordure rounded-bl-sm'"
             >
               <span v-if="m.supprime" class="italic opacity-70">
                 <font-awesome-icon icon="fa-solid fa-ban" class="mr-1 text-[11px]" />Message supprimé
@@ -124,7 +124,7 @@ watch(() => messages.value.length, defilerEnBas)
               <span v-else>{{ m.contenu }}</span>
               <span
                 class="block text-[10px] mt-0.5 text-right"
-                :class="m.expediteur_id === moi ? 'text-white/70' : 'text-gray-400'"
+                :class="m.expediteur_id === moi ? 'text-white/70' : 'text-af-atone'"
               >{{ heure(m.created_at) }}</span>
             </div>
           </div>
@@ -133,8 +133,8 @@ watch(() => messages.value.length, defilerEnBas)
     </div>
 
     <!-- Saisie -->
-    <footer class="border-t border-gray-100 p-2.5 shrink-0">
-      <div v-if="verrouillee" class="text-center text-xs text-gray-400 italic py-2">
+    <footer class="border-t border-af-bordure p-2.5 shrink-0">
+      <div v-if="verrouillee" class="text-center text-xs text-af-atone italic py-2">
         <font-awesome-icon icon="fa-solid fa-ban" class="mr-1" />
         Conversation verrouillée (vous n'êtes plus amis ou ce membre est bloqué).
       </div>
@@ -145,10 +145,10 @@ watch(() => messages.value.length, defilerEnBas)
             rows="1"
             :maxlength="CONTENU_MAX"
             placeholder="Écrire un message…"
-            class="w-full resize-none rounded-xl border border-gray-200 px-3 py-2 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-custom-green focus:border-transparent transition max-h-28"
+            class="w-full resize-none rounded-lg border border-af-bordure px-3 py-2 text-sm bg-af-fond focus:bg-af-surface focus:ring-2 focus:ring-custom-green focus:border-transparent transition max-h-28"
             @keydown.enter.exact.prevent="envoyer"
           />
-          <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-gray-400 text-right mt-0.5">
+          <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-af-atone text-right mt-0.5">
             {{ brouillon.length }}/{{ CONTENU_MAX }}
           </p>
         </div>

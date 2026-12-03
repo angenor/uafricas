@@ -1,7 +1,7 @@
 <template>
   <!-- Hero compact : titre ↔ sous-titre en crossfade au survol -->
   <div class="group relative bg-cover bg-center bg-font-baniere-ethnie">
-    <div class="absolute inset-0 bg-gradient-to-r from-custom-chocolat/80 to-black/70"></div>
+    <div class="absolute inset-0 bg-black/50"></div>
 
     <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-6 text-center select-none">
       <!-- Conteneur fixe : le titre et le sous-titre se superposent (crossfade au survol) -->

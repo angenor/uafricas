@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <div
-    class="text-2xl font-bold p-5 bg-white rounded-r-xl mt-3 border-l-4 border-custom-green"
+    class="text-2xl font-bold p-5 bg-af-surface rounded-r-lg mt-3 border-l-4 border-custom-green"
     data-aos="fade-up"
     data-aos-duration="800"
   >
@@ -22,7 +22,7 @@ defineProps<{
         </div>
       </div>
     </div>
-    <div class="text-base font-normal mt-3 text-gray-700">
+    <div class="text-base font-normal mt-3 text-af-corps">
       Les centres culturels africain et afro-descendant (CCAD) sont une
       innovation d'Africans destinée à mettre en avant les valeurs et les
       bonnes pratiques communes aux peuples issus ou descendant d'Afrique.

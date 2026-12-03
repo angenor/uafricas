@@ -1,16 +1,16 @@
 <template>
   <aside
-    class="flex flex-col w-80 bg-white border-l border-gray-200 text-gray-900 shadow-lg"
+    class="flex flex-col w-80 bg-af-surface border-l border-af-bordure text-af-encre shadow-md"
     aria-label="Panneau de modération de session"
   >
-    <header class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
+    <header class="flex items-center justify-between px-4 py-3 border-b border-af-bordure bg-af-fond">
       <div class="flex items-center gap-2">
         <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-4 h-4 text-custom-chocolat" />
         <h2 class="font-semibold text-sm">Modération de session</h2>
       </div>
       <button
         type="button"
-        class="inline-flex items-center justify-center w-7 h-7 rounded text-gray-500 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 transition"
+        class="inline-flex items-center justify-center w-7 h-7 rounded text-af-atone hover:bg-af-bordure focus:outline-none focus:ring-2 focus:ring-af-bordure transition"
         aria-label="Fermer le panneau"
         @click="$emit('fermer')"
       >
@@ -18,7 +18,7 @@
       </button>
     </header>
 
-    <div class="px-4 py-2 text-xs text-gray-600 bg-amber-50 border-b border-amber-100">
+    <div class="px-4 py-2 text-xs text-af-corps bg-af-or/15 border-b border-af-or/40">
       <p>
         Vous êtes
         <span class="font-semibold">{{ libelleNiveau(monNiveauModerateurSession) }}</span>
@@ -29,12 +29,12 @@
     <section class="flex-1 overflow-y-auto">
       <!-- Micros : coupure appliquée par le SFU, pas par le client visé. -->
       <div class="flex items-center justify-between px-4 py-2">
-        <h3 class="text-xs uppercase tracking-wide text-gray-500 font-semibold">
+        <h3 class="text-xs uppercase tracking-wide text-af-atone font-semibold">
           Micros
         </h3>
         <button
           type="button"
-          class="text-xs px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 transition disabled:opacity-50"
+          class="text-xs px-2 py-1 rounded bg-af-faux text-white hover:bg-af-faux focus:outline-none focus:ring-2 focus:ring-af-faux/30 transition disabled:opacity-50"
           :disabled="coupureGlobaleEnCours"
           title="Coupe le micro de tous les participants, modérateurs exceptés"
           @click="couperTout"
@@ -44,36 +44,36 @@
         </button>
       </div>
 
-      <div v-if="erreurMicro" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700">
+      <div v-if="erreurMicro" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-faux/10 border border-af-faux/30 text-af-faux">
         {{ erreurMicro }}
       </div>
-      <div v-if="infoMicro" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-gray-50 border border-gray-200 text-gray-600">
+      <div v-if="infoMicro" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-fond border border-af-bordure text-af-corps">
         {{ infoMicro }}
       </div>
 
-      <ul class="divide-y divide-gray-100">
+      <ul class="divide-y divide-af-bordure">
         <li
           v-for="p in participants"
           :key="`mic-${p.identity}`"
           class="flex items-center gap-3 px-4 py-2"
         >
-          <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-700">
+          <div class="w-8 h-8 rounded-full bg-af-bordure flex items-center justify-center text-xs font-semibold text-af-corps">
             {{ initiales(p.name) }}
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-af-atone">Vous</p>
           </div>
           <span
             v-if="p.isMuted"
-            class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 font-medium shrink-0"
+            class="text-[11px] px-2 py-0.5 rounded-full bg-af-fond text-af-atone font-medium shrink-0"
           >
             Micro coupé
           </span>
           <button
             v-else-if="peutCouperMicro(p)"
             type="button"
-            class="text-xs px-2 py-1 rounded border border-red-200 text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200 transition shrink-0 disabled:opacity-50"
+            class="text-xs px-2 py-1 rounded border border-af-faux/30 text-af-faux hover:bg-af-faux/10 focus:outline-none focus:ring-2 focus:ring-af-faux/30 transition shrink-0 disabled:opacity-50"
             :disabled="microEnCours.has(p.identity)"
             :title="`Couper le micro de ${p.name || 'ce participant'}`"
             @click="couperMicro(p)"
@@ -83,28 +83,28 @@
           </button>
           <span
             v-else
-            class="text-[11px] px-2 py-0.5 rounded-full bg-gray-50 text-gray-400 font-medium shrink-0"
+            class="text-[11px] px-2 py-0.5 rounded-full bg-af-fond text-af-atone font-medium shrink-0"
             :title="p.isLocal ? 'Utilisez votre bouton micro' : 'Rang insuffisant'"
           >-</span>
         </li>
       </ul>
 
       <!-- Co-modérateurs : nommer un participant, révoquer une nomination. -->
-      <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
+      <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-af-atone font-semibold border-t border-af-bordure">
         Modérateurs de session
       </h3>
 
-      <div v-if="erreurModeration" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700">
+      <div v-if="erreurModeration" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-faux/10 border border-af-faux/30 text-af-faux">
         {{ erreurModeration }}
       </div>
 
-      <ul class="divide-y divide-gray-100">
+      <ul class="divide-y divide-af-bordure">
         <li
           v-for="m in moderateursOffice"
           :key="`mod-${m.utilisateur_id}`"
           class="flex items-center gap-3 px-4 py-2"
         >
-          <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-700 overflow-hidden">
+          <div class="w-8 h-8 rounded-full bg-af-bordure flex items-center justify-center text-xs font-semibold text-af-corps overflow-hidden">
             <img
               v-if="m.avatar_url"
               :src="m.avatar_url"
@@ -122,7 +122,7 @@
           <button
             v-if="estRevocable(m.niveau)"
             type="button"
-            class="text-xs px-2 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition shrink-0 disabled:opacity-50"
+            class="text-xs px-2 py-1 rounded border border-af-bordure text-af-corps hover:bg-af-fond focus:outline-none focus:ring-2 focus:ring-af-bordure transition shrink-0 disabled:opacity-50"
             :disabled="moderationEnCours.has(m.utilisateur_id)"
             title="Retirer la modération accordée en séance"
             @click="revoquerModerateur(m.utilisateur_id)"
@@ -136,16 +136,16 @@
           :key="`promo-${p.identity}`"
           class="flex items-center gap-3 px-4 py-2"
         >
-          <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-700">
+          <div class="w-8 h-8 rounded-full bg-af-bordure flex items-center justify-center text-xs font-semibold text-af-corps">
             {{ initiales(p.name) }}
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-af-atone">Vous</p>
           </div>
           <button
             type="button"
-            class="text-xs px-2 py-1 rounded bg-custom-chocolat text-white hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-300 transition shrink-0 disabled:opacity-50"
+            class="text-xs px-2 py-1 rounded bg-custom-chocolat text-white hover:bg-af-chocolat focus:outline-none focus:ring-2 focus:ring-af-or/40 transition shrink-0 disabled:opacity-50"
             :disabled="moderationEnCours.has(p.identity)"
             :title="`Nommer ${p.name || 'ce participant'} modérateur de la session`"
             @click="nommerModerateur(p)"
@@ -156,30 +156,30 @@
         </li>
       </ul>
 
-      <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
+      <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-af-atone font-semibold border-t border-af-bordure">
         Permissions tableau blanc
       </h3>
 
-      <div v-if="erreurAffichee" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700">
+      <div v-if="erreurAffichee" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-faux/10 border border-af-faux/30 text-af-faux">
         {{ erreurAffichee }}
       </div>
 
-      <p class="px-4 pb-2 text-[11px] text-gray-500">
+      <p class="px-4 pb-2 text-[11px] text-af-atone">
         Les modérateurs écrivent d'office : seuls les autres participants sont listés ici.
       </p>
 
-      <ul class="divide-y divide-gray-100">
+      <ul class="divide-y divide-af-bordure">
         <li
           v-for="p in participantsToggleables"
           :key="`p-${p.identity}`"
           class="flex items-center gap-3 px-4 py-2"
         >
-          <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-700">
+          <div class="w-8 h-8 rounded-full bg-af-bordure flex items-center justify-center text-xs font-semibold text-af-corps">
             {{ initiales(p.name) }}
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-af-atone">Vous</p>
           </div>
           <label class="inline-flex items-center cursor-pointer">
             <input
@@ -190,18 +190,18 @@
               @change="basculer(p)"
             >
             <span
-              class="w-9 h-5 rounded-full bg-gray-300 peer-checked:bg-custom-green relative transition-colors"
+              class="w-9 h-5 rounded-full bg-af-bordure peer-checked:bg-custom-green relative transition-colors"
               :class="{ 'opacity-50': enCours.has(p.identity) }"
             >
               <span
-                class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"
+                class="absolute top-0.5 left-0.5 w-4 h-4 bg-af-surface rounded-full transition-transform"
                 :class="{ 'translate-x-4': estAutorise(p.identity) }"
               />
             </span>
           </label>
         </li>
 
-        <li v-if="!participantsToggleables.length" class="px-4 py-6 text-center text-xs text-gray-400">
+        <li v-if="!participantsToggleables.length" class="px-4 py-6 text-center text-xs text-af-atone">
           Aucun participant à autoriser.
         </li>
       </ul>
@@ -209,20 +209,20 @@
       <!-- Section spotlight (FR-001b + FR-027) :
            visible uniquement pour admin_plateforme | admin_salle ET session publique. -->
       <template v-if="peutSpotlight && estSessionPublique">
-        <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
+        <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-af-atone font-semibold border-t border-af-bordure">
           Mise en évidence
         </h3>
 
         <div
           v-if="erreurSpotlight"
-          class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700"
+          class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-faux/10 border border-af-faux/30 text-af-faux"
         >
           {{ erreurSpotlight }}
         </div>
 
         <div
           v-if="spotlightActif"
-          class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-between gap-2"
+          class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-af-or/15 border border-af-or/40 text-af-chocolat flex items-center justify-between gap-2"
         >
           <span class="flex items-center gap-2 min-w-0">
             <font-awesome-icon :icon="['fas', 'star']" class="w-3 h-3 text-custom-chocolat shrink-0" />
@@ -230,7 +230,7 @@
           </span>
           <button
             type="button"
-            class="text-xs px-2 py-1 rounded bg-white border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition shrink-0"
+            class="text-xs px-2 py-1 rounded bg-af-surface border border-af-bordure hover:bg-af-fond focus:outline-none focus:ring-2 focus:ring-af-bordure transition shrink-0"
             :disabled="spotlightEnCours"
             @click="desactiverSpotlight"
           >
@@ -238,23 +238,23 @@
           </button>
         </div>
 
-        <ul class="divide-y divide-gray-100">
+        <ul class="divide-y divide-af-bordure">
           <li
             v-for="p in participants"
             :key="`s-${p.identity}`"
             class="flex items-center gap-3 px-4 py-2"
           >
-            <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-700">
+            <div class="w-8 h-8 rounded-full bg-af-bordure flex items-center justify-center text-xs font-semibold text-af-corps">
               {{ initiales(p.name) }}
             </div>
             <div class="flex-1 min-w-0">
               <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-              <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+              <p v-if="p.isLocal" class="text-[11px] text-af-atone">Vous</p>
             </div>
             <button
               v-if="!estEnVedette(p.identity)"
               type="button"
-              class="text-xs px-2 py-1 rounded bg-custom-chocolat text-white hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-300 transition shrink-0"
+              class="text-xs px-2 py-1 rounded bg-custom-chocolat text-white hover:bg-af-chocolat focus:outline-none focus:ring-2 focus:ring-af-or/40 transition shrink-0"
               :disabled="spotlightEnCours"
               @click="activerSpotlight(p)"
             >
@@ -263,7 +263,7 @@
             </button>
             <span
               v-else
-              class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium"
+              class="text-[11px] px-2 py-0.5 rounded-full bg-af-or/15 text-af-chocolat font-medium"
             >
               En vedette
             </span>

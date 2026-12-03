@@ -26,16 +26,16 @@
   >
     <div
       v-if="isOpen"
-      class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl overflow-y-auto"
+      class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-af-surface z-50 shadow-md overflow-y-auto"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between p-4 border-b border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-          <font-awesome-icon :icon="['fas', 'filter']" class="w-5 h-5 text-blue-500" />
+      <div class="flex items-center justify-between p-4 border-b border-af-bordure">
+        <h3 class="text-lg font-semibold text-af-encre flex items-center gap-2">
+          <font-awesome-icon :icon="['fas', 'filter']" class="w-5 h-5 text-af-indigo" />
           Filtres
         </h3>
         <button
-          class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+          class="p-2 text-af-atone hover:text-af-corps hover:bg-af-fond rounded-lg transition-colors"
           @click="$emit('close')"
         >
           <font-awesome-icon :icon="['fas', 'times']" class="w-5 h-5" />
@@ -46,13 +46,13 @@
       <div class="p-4 space-y-6">
         <!-- Filtre par langue -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 mr-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 mr-2 text-af-atone" />
             Langue
           </label>
           <select
             v-model="localFiltres.langue"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-indigo focus:border-transparent"
             @change="emitChange"
           >
             <option value="">Toutes les langues</option>
@@ -64,8 +64,8 @@
 
         <!-- Filtre par pays d'origine (feature 001-afrolang-pays-origine) -->
         <div v-if="pays.length > 0">
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 mr-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 mr-2 text-af-atone" />
             Territoire d'origine
           </label>
 
@@ -75,10 +75,10 @@
               v-for="option in ZONES_TERRITOIRE"
               :key="option.value"
               :class="[
-                'flex items-center justify-center px-2 py-2 rounded-xl text-xs font-medium whitespace-nowrap cursor-pointer transition-all',
+                'flex items-center justify-center px-2 py-2 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer transition-all',
                 zoneTerritoire === option.value
-                  ? 'bg-blue-500 text-white shadow-sm'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200',
+                  ? 'bg-af-indigo text-white shadow-sm'
+                  : 'bg-af-fond text-af-corps hover:bg-af-bordure',
               ]"
             >
               <input
@@ -93,7 +93,7 @@
 
           <select
             v-model="localFiltres.pays_id"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-indigo focus:border-transparent"
             @change="emitChange"
           >
             <option value="">Tous les territoires</option>
@@ -104,15 +104,15 @@
         </div>
 
         <!-- Statistiques -->
-        <div class="pt-4 border-t border-gray-200">
+        <div class="pt-4 border-t border-af-bordure">
           <div class="space-y-3">
-            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-              <span class="text-sm text-gray-600">Total salles</span>
-              <span class="font-bold text-gray-900">{{ totalSalles }}</span>
+            <div class="flex justify-between items-center p-3 bg-af-fond rounded-lg">
+              <span class="text-sm text-af-corps">Total salles</span>
+              <span class="font-bold text-af-encre">{{ totalSalles }}</span>
             </div>
-            <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
-              <span class="text-sm text-blue-700">Résultats</span>
-              <span class="font-bold text-blue-600">{{ filteredCount }}</span>
+            <div class="flex justify-between items-center p-3 bg-af-indigo/10 rounded-lg">
+              <span class="text-sm text-af-indigo">Résultats</span>
+              <span class="font-bold text-af-indigo">{{ filteredCount }}</span>
             </div>
           </div>
         </div>
@@ -120,13 +120,13 @@
         <!-- Boutons d'action -->
         <div class="space-y-3 pt-4">
           <button
-            class="w-full p-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+            class="w-full p-3 text-white rounded-lg font-medium hover:shadow-md transition-all bg-af-indigo"
             @click="$emit('close')"
           >
             Appliquer les filtres
           </button>
           <button
-            class="w-full p-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-all"
+            class="w-full p-3 bg-af-fond text-af-corps rounded-lg font-medium hover:bg-af-bordure transition-all"
             @click="resetAndClose"
           >
             Réinitialiser

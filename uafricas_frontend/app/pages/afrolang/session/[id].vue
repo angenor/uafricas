@@ -40,17 +40,17 @@
     <Transition name="fade-slide">
       <div
         v-if="toastCreation"
-        class="fixed bottom-6 right-6 z-10001 max-w-sm bg-green-600 text-white rounded-xl shadow-2xl p-4"
+        class="fixed bottom-6 right-6 z-10001 max-w-sm bg-af-vert text-white rounded-lg shadow-md p-4"
       >
         <div class="flex items-start gap-3">
           <font-awesome-icon :icon="['fas', 'circle-check']" class="w-5 h-5 mt-0.5 shrink-0" />
           <div class="flex-1 min-w-0">
             <p class="font-semibold text-sm">Salle privée créée !</p>
-            <p class="text-xs text-green-100 mt-1">
+            <p class="text-xs text-af-vert mt-1">
               Code secret :
-              <code class="bg-green-700/50 px-1.5 py-0.5 rounded font-mono">{{ toastCreation.code }}</code>
+              <code class="bg-af-vert/50 px-1.5 py-0.5 rounded font-mono">{{ toastCreation.code }}</code>
             </p>
-            <p class="text-xs text-green-100 mt-1">Notez-le, il ne sera plus jamais affiché.</p>
+            <p class="text-xs text-af-vert mt-1">Notez-le, il ne sera plus jamais affiché.</p>
           </div>
           <button type="button" class="text-white/80 hover:text-white" @click="toastCreation = null">
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-4 h-4" />
@@ -61,11 +61,11 @@
   </div>
 
   <!-- Mode chargement / erreur -->
-  <div v-else class="min-h-screen bg-linear-to-br from-slate-50 to-slate-100">
+  <div v-else class="min-h-screen bg-af-fond">
     <div v-if="loading" class="min-h-screen flex flex-col items-center justify-center p-4">
       <div class="text-center mb-6">
-        <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4" />
-        <p class="text-gray-500">Connexion au livestream...</p>
+        <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-indigo border-t-transparent mx-auto mb-4" />
+        <p class="text-af-atone">Connexion au livestream...</p>
       </div>
       <!-- Feature 001-ressources-fermeture-session : panneau des ressources contribuées
            pré-affiché pendant la phase d'attente. -->
@@ -76,12 +76,12 @@
 
     <div v-else-if="erreur" class="min-h-screen flex items-center justify-center px-4">
       <div class="text-center max-w-md">
-        <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-red-300 mx-auto mb-4" />
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Livestream indisponible</h1>
-        <p class="text-gray-500 mb-6">{{ erreur }}</p>
+        <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-af-faux mx-auto mb-4" />
+        <h1 class="text-2xl font-bold text-af-encre mb-2">Livestream indisponible</h1>
+        <p class="text-af-atone mb-6">{{ erreur }}</p>
         <NuxtLink
           to="/afrolang"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-medium rounded-xl hover:bg-blue-600 transition-colors"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-af-indigo text-white font-medium rounded-lg hover:bg-af-indigo transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
           Retour aux salles

@@ -51,7 +51,7 @@
             class="size-9 rounded-full border-2 transition"
             :class="formulaire.couleurFond === couleur
               ? 'border-af-encre scale-110'
-              : 'border-transparent hover:scale-105'"
+              : 'border-transparent'"
             :style="{ backgroundColor: couleur }"
             :aria-label="`Couleur ${couleur}`"
             :aria-pressed="formulaire.couleurFond === couleur"

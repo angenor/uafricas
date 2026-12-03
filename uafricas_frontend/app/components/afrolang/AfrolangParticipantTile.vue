@@ -1,9 +1,9 @@
 <template>
   <div
-    class="relative bg-gray-800 rounded-xl overflow-hidden"
+    class="relative bg-af-encre rounded-lg overflow-hidden"
     :class="{
-      'ring-2 ring-emerald-400': isDominant && !participant.isMuted,
-      'ring-2 ring-blue-400': participant.isLocal && !isScreenShare,
+      'ring-2 ring-af-vert': isDominant && !participant.isMuted,
+      'ring-2 ring-af-indigo': participant.isLocal && !isScreenShare,
       'h-full': isScreenShare && !prominent,
       // Mode « mis en évidence » : la tuile ne s'étire plus sur toute la largeur ;
       // elle est centrée et bornée au ratio de la source (max 16:9 / 9:16).
@@ -44,9 +44,9 @@
     <!-- Avatar fallback (pas de track ou caméra off) -->
     <div
       v-if="!isScreenShare && (!participant.videoTrack || participant.isCameraOff)"
-      class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-800"
+      class="w-full h-full flex items-center justify-center bg-af-encre"
     >
-      <div class="w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-2xl sm:text-3xl font-bold text-white">
+      <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-2xl sm:text-3xl font-bold text-white bg-af-indigo">
         {{ initiales }}
       </div>
     </div>
@@ -55,20 +55,20 @@
          couper lors des changements de layout (partage d'écran, spotlight…). -->
 
     <!-- Overlay bottom -->
-    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-2 sm:p-3">
+    <div class="absolute bottom-0 inset-x-0 p-2 sm:p-3 bg-black/50">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="text-sm font-medium text-white truncate">
             {{ participant.name }}
           </span>
-          <span v-if="isScreenShare" class="text-xs text-emerald-300 flex items-center gap-1">
+          <span v-if="isScreenShare" class="text-xs text-af-vert flex items-center gap-1">
             <font-awesome-icon :icon="['fas', 'display']" class="w-3 h-3" />
             Partage d'écran
           </span>
-          <span v-else-if="participant.isLocal" class="text-xs text-blue-300">(vous)</span>
+          <span v-else-if="participant.isLocal" class="text-xs text-af-surface">(vous)</span>
           <span
             v-if="participant.isModerator"
-            class="bg-blue-500/80 text-white text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0"
+            class="bg-af-indigo/80 text-white text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0"
           >
             Mod
           </span>
@@ -78,7 +78,7 @@
           <!-- Indicateur micro -->
           <span
             class="w-6 h-6 rounded-full flex items-center justify-center text-xs"
-            :class="participant.isMuted ? 'bg-red-500/80 text-white' : 'bg-gray-800/50 text-gray-300'"
+            :class="participant.isMuted ? 'bg-af-faux/80 text-white' : 'bg-af-encre/50 text-af-atone-2'"
           >
             <font-awesome-icon
               :icon="['fas', participant.isMuted ? 'volume-mute' : 'volume-up']"
@@ -89,7 +89,7 @@
           <!-- Indicateur speaking -->
           <span
             v-if="participant.isSpeaking && !participant.isMuted"
-            class="w-6 h-6 rounded-full bg-emerald-500/80 flex items-center justify-center animate-pulse"
+            class="w-6 h-6 rounded-full bg-af-vert/80 flex items-center justify-center animate-pulse"
           >
             <font-awesome-icon :icon="['fas', 'volume-up']" class="w-3 h-3 text-white" />
           </span>
@@ -102,7 +102,7 @@
       v-if="participant.isCameraOff && !participant.screenTrack"
       class="absolute top-2 right-2"
     >
-      <span class="bg-gray-800/70 text-gray-400 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+      <span class="bg-af-encre/70 text-af-atone text-xs px-2 py-1 rounded-full flex items-center gap-1">
         <font-awesome-icon :icon="['fas', 'video']" class="w-3 h-3 line-through" />
       </span>
     </div>

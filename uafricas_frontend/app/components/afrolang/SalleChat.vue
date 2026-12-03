@@ -235,15 +235,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="flex h-full min-h-0 flex-col bg-gray-800 text-gray-100">
-    <header class="flex items-center justify-between border-b border-gray-700 px-4 py-2">
+  <section class="flex h-full min-h-0 flex-col bg-af-encre text-af-surface">
+    <header class="flex items-center justify-between border-b border-af-encre px-4 py-2">
       <span class="flex items-center gap-2 text-sm font-semibold">
-        <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4 text-sky-400" />
+        <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4 text-af-indigo" />
         Commentaires
       </span>
       <button
         type="button"
-        class="text-gray-400 transition-colors hover:text-white"
+        class="text-af-atone transition-colors hover:text-white"
         aria-label="Fermer les commentaires"
         @click="emit('fermer')"
       >
@@ -257,10 +257,10 @@ onBeforeUnmount(() => {
         class="h-full overflow-y-auto px-4 py-3 space-y-3"
         @scroll="surDefilement"
       >
-        <p v-if="chargementHistorique" class="text-center text-sm text-gray-400">
+        <p v-if="chargementHistorique" class="text-center text-sm text-af-atone">
           Chargement des commentaires...
         </p>
-        <p v-else-if="messages.length === 0" class="text-center text-sm text-gray-400">
+        <p v-else-if="messages.length === 0" class="text-center text-sm text-af-atone">
           Aucun commentaire : lancez la discussion.
         </p>
 
@@ -286,14 +286,14 @@ onBeforeUnmount(() => {
           </div>
 
           <div
-            class="max-w-[80%] rounded-2xl px-3 py-2 text-sm"
+            class="max-w-[80%] rounded-lg px-3 py-2 text-sm"
             :class="estMoi(message.auteur_id)
-              ? 'bg-sky-600 text-white rounded-br-sm'
-              : 'bg-gray-700 text-gray-100 rounded-bl-sm'"
+              ? 'bg-af-indigo text-white rounded-br-sm'
+              : 'bg-af-encre text-af-surface rounded-bl-sm'"
           >
             <p
               v-if="!estMoi(message.auteur_id)"
-              class="text-xs font-medium text-sky-300"
+              class="text-xs font-medium text-af-surface"
             >
               {{ nomAuteur(message) }}
             </p>
@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
       <button
         v-if="nouveauxEnBas > 0"
         type="button"
-        class="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-sky-600 px-3 py-1.5 text-xs font-medium text-white shadow-lg transition-colors hover:bg-sky-500"
+        class="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-af-indigo px-3 py-1.5 text-xs font-medium text-white shadow-md transition-colors hover:bg-af-indigo"
         @click="colleEnBas = true; defiler(true)"
       >
         <font-awesome-icon :icon="['fas', 'arrow-down']" class="h-3 w-3" />
@@ -315,8 +315,8 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <form class="border-t border-gray-700 p-3" @submit.prevent="envoyer">
-      <p v-if="erreurEnvoi" class="mb-2 text-xs text-red-300">{{ erreurEnvoi }}</p>
+    <form class="border-t border-af-encre p-3" @submit.prevent="envoyer">
+      <p v-if="erreurEnvoi" class="mb-2 text-xs text-af-faux">{{ erreurEnvoi }}</p>
       <div class="flex items-end gap-2">
         <textarea
           ref="champSaisie"
@@ -324,13 +324,13 @@ onBeforeUnmount(() => {
           rows="1"
           maxlength="4000"
           placeholder="Écrire un commentaire..."
-          class="max-h-32 flex-1 resize-none rounded-xl border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-sky-500 focus:outline-none"
+          class="max-h-32 flex-1 resize-none rounded-lg border border-af-atone bg-af-encre px-3 py-2 text-sm text-af-surface placeholder-af-atone-2 focus:border-af-indigo focus:outline-none"
           @keydown.enter.exact.prevent="envoyer"
         />
         <button
           type="submit"
           :disabled="envoyerEnCours || !nouveauMessage.trim()"
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-40"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-af-indigo text-white transition-colors hover:bg-af-indigo disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Envoyer le commentaire"
           title="Envoyer (Entrée) : Maj+Entrée pour aller à la ligne"
         >

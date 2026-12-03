@@ -22,7 +22,7 @@
               <div
                 v-for="item in FONCTIONNALITES"
                 :key="item.titre"
-                class="flex gap-3 rounded-[10px] border border-af-bordure p-4"
+                class="flex gap-3 rounded-lg border border-af-bordure p-4"
               >
                 <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
                 <div class="min-w-0">

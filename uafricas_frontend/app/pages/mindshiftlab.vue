@@ -52,7 +52,7 @@ useHead({
         v-for="app in univers?.items ?? []"
         :key="app.to"
         :to="app.to"
-        class="group flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-white p-6 transition hover:border-af-chocolat"
+        class="group flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-6 transition hover:border-af-chocolat"
       >
         <span class="grid size-12 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
           <font-awesome-icon :icon="app.icon" class="text-xl" />

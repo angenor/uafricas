@@ -96,12 +96,12 @@ const baremeParCategorie = computed(() => {
       </header>
 
       <div v-if="chargement" class="flex flex-col gap-6">
-        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <p
         v-else-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreur }}
@@ -121,7 +121,7 @@ const baremeParCategorie = computed(() => {
           ne sert pas qu'au premier jour. Il vient de l'API, jamais du code front.
         -->
         <section class="space-y-4">
-          <div v-if="aucunPoint" class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
+          <div v-if="aucunPoint" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
             <font-awesome-icon icon="fa-solid fa-seedling" class="text-4xl text-af-vert" />
             <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">
               Vous n'avez pas encore de points
@@ -139,7 +139,7 @@ const baremeParCategorie = computed(() => {
             <li
               v-for="groupe in baremeParCategorie"
               :key="groupe.libelle"
-              class="rounded-[10px] border border-af-bordure bg-white p-4"
+              class="rounded-lg border border-af-bordure bg-af-surface p-4"
             >
               <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-encre">
                 <font-awesome-icon :icon="`fa-solid fa-${groupe.icone || 'circle-nodes'}`" class="text-af-chocolat" />

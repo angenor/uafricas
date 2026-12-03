@@ -43,14 +43,14 @@ onMounted(chargerSiBesoin)
 // en ajouter un cinquième ne demande aucune livraison, seulement un jeton connu
 // de cette table.
 const CLASSES: Record<string, string> = {
-  gray: 'bg-gray-100 text-gray-700 ring-gray-300',
-  amber: 'bg-amber-100 text-amber-800 ring-amber-300',
-  yellow: 'bg-yellow-100 text-yellow-800 ring-yellow-400',
-  slate: 'bg-slate-800 text-white ring-slate-500',
+  gray: 'bg-af-fond text-af-corps ring-af-bordure',
+  amber: 'bg-af-or/15 text-af-chocolat ring-af-or/40',
+  yellow: 'bg-af-or/15 text-af-chocolat ring-af-or',
+  slate: 'bg-af-encre text-white ring-af-atone',
   green: 'bg-custom-green/10 text-custom-green ring-custom-green/40',
-  rose: 'bg-rose-100 text-rose-700 ring-rose-300',
-  sky: 'bg-sky-100 text-sky-800 ring-sky-300',
-  violet: 'bg-violet-100 text-violet-800 ring-violet-300',
+  rose: 'bg-af-faux/10 text-af-faux ring-af-faux/30',
+  sky: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
+  violet: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
 }
 
 const classesCouleur = computed(() =>

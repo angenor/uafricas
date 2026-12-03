@@ -75,21 +75,21 @@ const basculerTerminee = async (lecon: LeconPublic) => {
 </script>
 
 <template>
-  <div class="bg-white rounded-lg shadow-md p-6">
+  <div class="bg-af-surface rounded-lg shadow-md p-6">
     <div class="flex items-center justify-between mb-4 gap-3">
       <h2 class="text-2xl font-bold">Programme de la formation</h2>
-      <span v-if="aDuContenu" class="text-sm text-gray-500 whitespace-nowrap">
+      <span v-if="aDuContenu" class="text-sm text-af-atone whitespace-nowrap">
         {{ contenu?.chapitres.length }} chapitre(s) · {{ contenu?.nombre_lecons }} leçon(s)
       </span>
     </div>
 
     <!-- Chargement -->
     <div v-if="chargement" class="space-y-3">
-      <div v-for="i in 3" :key="i" class="h-12 bg-gray-100 rounded-lg animate-pulse"></div>
+      <div v-for="i in 3" :key="i" class="h-12 bg-af-fond rounded-lg animate-pulse"></div>
     </div>
 
     <!-- Vide -->
-    <p v-else-if="!aDuContenu" class="text-gray-500 text-sm py-4">
+    <p v-else-if="!aDuContenu" class="text-af-atone text-sm py-4">
       Le programme détaillé de cette formation sera bientôt disponible.
     </p>
 
@@ -97,12 +97,12 @@ const basculerTerminee = async (lecon: LeconPublic) => {
       <!-- Barre de progression (inscrit) -->
       <div v-if="contenu?.est_inscrit" class="mb-5">
         <div class="flex items-center justify-between text-sm mb-1">
-          <span class="font-medium text-gray-700">Ma progression</span>
-          <span class="text-gray-500">
+          <span class="font-medium text-af-corps">Ma progression</span>
+          <span class="text-af-atone">
             {{ contenu.nombre_lecons_terminees }}/{{ contenu.nombre_lecons }} leçons · {{ Math.round(contenu.progression) }}%
           </span>
         </div>
-        <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
+        <div class="w-full h-2.5 bg-af-bordure rounded-full overflow-hidden">
           <div class="h-full bg-custom-green rounded-full transition-all duration-500"
                :style="{ width: `${contenu.progression}%` }"></div>
         </div>
@@ -110,14 +110,14 @@ const basculerTerminee = async (lecon: LeconPublic) => {
 
       <!-- Accès verrouillé (visiteur non inscrit, non créateur) -->
       <div v-else-if="!accessible"
-           class="mb-5 flex items-start gap-3 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3">
-        <svg class="w-5 h-5 text-amber-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+           class="mb-5 flex items-start gap-3 rounded-lg bg-af-or/15 border border-af-or/40 px-4 py-3">
+        <svg class="w-5 h-5 text-af-chocolat mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
         </svg>
-        <div class="text-sm text-amber-800">
+        <div class="text-sm text-af-chocolat">
           <p class="font-medium">Contenu réservé aux inscrits</p>
           <p>Inscrivez-vous gratuitement pour accéder aux vidéos, supports et ressources de chaque leçon.</p>
-          <button class="mt-2 text-amber-900 font-semibold underline underline-offset-2 hover:text-amber-700"
+          <button class="mt-2 text-af-chocolat font-semibold underline underline-offset-2 hover:text-af-chocolat"
                   @click="emit('require-inscription')">
             S'inscrire pour accéder →
           </button>
@@ -127,35 +127,35 @@ const basculerTerminee = async (lecon: LeconPublic) => {
       <!-- Chapitres -->
       <div class="space-y-4">
         <div v-for="(chapitre, idx) in contenu!.chapitres" :key="chapitre.id"
-             class="border border-gray-200 rounded-lg overflow-hidden">
+             class="border border-af-bordure rounded-lg overflow-hidden">
           <!-- En-tête de chapitre -->
-          <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+          <div class="bg-af-fond px-4 py-3 border-b border-af-bordure">
             <div class="flex items-center justify-between gap-3">
-              <h3 class="font-semibold text-gray-800">
+              <h3 class="font-semibold text-af-encre">
                 <span class="text-custom-green">Chapitre {{ idx + 1 }}.</span> {{ chapitre.titre }}
               </h3>
-              <span class="text-xs text-gray-500 whitespace-nowrap">
+              <span class="text-xs text-af-atone whitespace-nowrap">
                 {{ chapitre.lecons.length }} leçon(s)<template v-if="dureeChapitre(chapitre)"> · {{ dureeChapitre(chapitre) }}</template>
               </span>
             </div>
-            <p v-if="chapitre.description" class="text-sm text-gray-500 mt-1 whitespace-pre-line">
+            <p v-if="chapitre.description" class="text-sm text-af-atone mt-1 whitespace-pre-line">
               {{ chapitre.description }}
             </p>
           </div>
 
           <!-- Leçons -->
-          <ul class="divide-y divide-gray-100">
+          <ul class="divide-y divide-af-bordure">
             <li v-for="(lecon, li) in chapitre.lecons" :key="lecon.id">
               <!-- Ligne de leçon -->
               <button type="button"
-                      class="w-full flex items-center gap-3 px-4 py-3 text-left transition hover:bg-gray-50"
+                      class="w-full flex items-center gap-3 px-4 py-3 text-left transition hover:bg-af-fond"
                       :class="{ 'cursor-default': !lecon.accessible }"
                       @click="basculerLecon(lecon)">
                 <!-- Indicateur -->
                 <span class="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold"
                       :class="lecon.terminee
                         ? 'bg-custom-green text-white'
-                        : (lecon.accessible ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-400')">
+                        : (lecon.accessible ? 'bg-af-indigo/10 text-af-indigo' : 'bg-af-fond text-af-atone')">
                   <svg v-if="lecon.terminee" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                   </svg>
@@ -167,8 +167,8 @@ const basculerTerminee = async (lecon: LeconPublic) => {
 
                 <!-- Titre + méta -->
                 <span class="flex-1 min-w-0">
-                  <span class="block font-medium text-gray-800 truncate">{{ lecon.titre }}</span>
-                  <span class="flex items-center gap-2 text-xs text-gray-400 mt-0.5">
+                  <span class="block font-medium text-af-encre truncate">{{ lecon.titre }}</span>
+                  <span class="flex items-center gap-2 text-xs text-af-atone mt-0.5">
                     <span v-if="lecon.a_video" class="inline-flex items-center gap-1">
                       <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
                       Vidéo
@@ -182,7 +182,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                 </span>
 
                 <!-- Chevron (accessible) ou cadenas -->
-                <svg v-if="lecon.accessible" class="w-4 h-4 text-gray-400 flex-shrink-0 transition-transform"
+                <svg v-if="lecon.accessible" class="w-4 h-4 text-af-atone flex-shrink-0 transition-transform"
                      :class="{ 'rotate-180': leconOuverte === lecon.id }"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -190,7 +190,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
               </button>
 
               <!-- Contenu déplié (accessible uniquement) -->
-              <div v-if="lecon.accessible && leconOuverte === lecon.id" class="px-4 pb-4 pt-1 bg-gray-50/60 space-y-4">
+              <div v-if="lecon.accessible && leconOuverte === lecon.id" class="px-4 pb-4 pt-1 bg-af-fond/60 space-y-4">
                 <!-- Vidéo YouTube -->
                 <div v-if="lecon.video_url && youtubeEmbedUrl(lecon.video_url)"
                      class="aspect-video w-full rounded-lg overflow-hidden bg-black">
@@ -204,13 +204,13 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                        class="w-full max-h-[28rem] rounded-lg bg-black"></video>
 
                 <!-- Contenu texte -->
-                <p v-if="lecon.contenu" class="text-gray-700 leading-relaxed whitespace-pre-line text-sm">
+                <p v-if="lecon.contenu" class="text-af-corps leading-relaxed whitespace-pre-line text-sm">
                   {{ lecon.contenu }}
                 </p>
 
                 <!-- Document -->
                 <a v-if="lecon.document_url" :href="lecon.document_url" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:underline">
+                   class="inline-flex items-center gap-2 text-sm font-medium text-af-indigo hover:underline">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
                   Télécharger le document
                 </a>
@@ -220,8 +220,8 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                   <button type="button"
                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition disabled:opacity-60"
                           :class="lecon.terminee
-                            ? 'bg-green-50 text-custom-green border border-custom-green/40 hover:bg-green-100'
-                            : 'bg-custom-green text-white hover:bg-green-700'"
+                            ? 'bg-af-vert/10 text-custom-green border border-custom-green/40 hover:bg-af-vert/10'
+                            : 'bg-custom-green text-white hover:bg-af-vert'"
                           :disabled="leconOccupee === lecon.id"
                           @click="basculerTerminee(lecon)">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">

@@ -1116,7 +1116,7 @@ onMounted(async () => {
 
       <!-- Chargement : squelettes à l'anatomie d'une carte du fil. -->
       <div v-if="loading" class="flex flex-col gap-6">
-        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="flex items-center gap-3 p-4">
             <div class="size-11 animate-pulse rounded-full bg-af-bordure" />
             <div class="flex-1 space-y-2">
@@ -1131,7 +1131,7 @@ onMounted(async () => {
 
       <!-- Erreur : le message technique est montré, pas masqué derrière un
            « une erreur est survenue » qui n'aide personne à diagnostiquer. -->
-      <div v-else-if="erreurChargement" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6">
+      <div v-else-if="erreurChargement" class="rounded-lg border border-af-live/30 bg-af-live/[0.05] p-6">
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
           Le fil n'a pas pu être chargé
@@ -1217,7 +1217,7 @@ onMounted(async () => {
         </template>
       </div>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-layer-group" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ hasFiltresActifs ? 'Aucun résultat pour ces critères' : 'Le fil est encore vide' }}
@@ -1402,7 +1402,7 @@ onMounted(async () => {
     <Transition name="af-surgir">
       <div
         v-if="showToast"
-        class="fixed right-6 bottom-6 z-100 rounded-[10px] border border-af-vert bg-white px-5 py-4 shadow-xl font-af"
+        class="fixed right-6 bottom-6 z-100 rounded-lg border border-af-vert bg-af-surface px-5 py-4 shadow-md font-af"
         role="status"
       >
         <p class="flex items-center gap-3 text-[14px]/[1.4]">

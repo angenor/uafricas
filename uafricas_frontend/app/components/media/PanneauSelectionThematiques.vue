@@ -11,7 +11,7 @@
  * Elle ne peut pas vivre dans la barre : celle-ci est collée au bas d'une
  * vedette qui occupe tout l'écran, donc un panneau ouvert vers le bas sort du
  * champ ; et la rangée de pastilles porte `overflow-x-auto`, qui le rogne. Un
- * simple `fixed` ne suffirait pas non plus, le `backdrop-blur` de la barre
+ * simple `fixed` ne suffirait pas non plus, le `` de la barre
  * crée un bloc conteneur qui capture jusqu'aux éléments fixes. Sortir du
  * sous-arbre est le seul remède qui tienne dans les trois cas.
  *
@@ -74,7 +74,7 @@ const basculer = (id: string) => {
       <div
         role="dialog"
         :aria-label="`${titre}, filtrer par thématique`"
-        class="absolute inset-x-3 bottom-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[36rem] max-h-[65vh] flex flex-col rounded-2xl bg-black/80 ring-1 ring-white/15 shadow-2xl"
+        class="absolute inset-x-3 bottom-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[36rem] max-h-[65vh] flex flex-col rounded-lg bg-black/80 ring-1 ring-white/15 shadow-md"
       >
         <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-3 border-b border-white/10">
           <div class="min-w-0">
@@ -120,7 +120,7 @@ const basculer = (id: string) => {
             :title="t.description || undefined"
             class="rounded-full border px-3 py-1.5 text-xs transition-colors"
             :class="selection.includes(t.id)
-              ? 'bg-af-orange border-af-orange text-black font-semibold'
+              ? 'bg-af-orange border-af-orange text-af-encre font-semibold'
               : t.nombre_supports > 0
                 ? 'bg-white/5 border-white/15 text-white/80 hover:border-af-orange'
                 : 'bg-transparent border-white/10 text-white/60 hover:border-af-orange/60 hover:text-white/80'"
@@ -133,7 +133,7 @@ const basculer = (id: string) => {
         <div class="px-4 pb-4 pt-1 border-t border-white/10">
           <button
             type="button"
-            class="w-full rounded-full bg-af-orange text-black font-semibold py-2.5 text-sm hover:bg-af-orange transition-colors"
+            class="w-full rounded-full bg-af-orange text-af-encre font-semibold py-2.5 text-sm hover:bg-af-orange transition-colors"
             @click="emit('fermer')"
           >
             Voir les résultats

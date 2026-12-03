@@ -190,9 +190,9 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
 </script>
 
 <template>
-  <div class="bg-white rounded-2xl shadow-md border border-af-bordure overflow-hidden">
+  <div class="bg-af-surface rounded-lg shadow-md border border-af-bordure overflow-hidden">
     <!-- En-tete -->
-    <div class="bg-linear-to-r from-af-chocolat/5 to-af-chocolat/5 p-6 border-b border-af-bordure">
+    <div class="p-6 border-b border-af-bordure bg-af-chocolat/5">
       <div class="flex flex-wrap items-center gap-4">
         <!-- Initiales -->
         <div class="w-16 h-16 rounded-full bg-af-chocolat text-white font-bold flex items-center justify-center text-xl shadow-sm shrink-0">
@@ -314,7 +314,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-colors"
                 :class="idx <= indexEtatActuel
                   ? 'bg-af-chocolat border-af-chocolat text-white'
-                  : 'bg-white border-af-bordure text-af-atone-2'"
+                  : 'bg-af-surface border-af-bordure text-af-atone-2'"
               >
                 <font-awesome-icon
                   v-if="idx <= indexEtatActuel"
@@ -412,7 +412,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
             Accepter
           </button>
           <button
-            class="px-6 py-2.5 bg-white text-af-live font-medium rounded-lg border border-af-live/30 hover:bg-af-live/5 transition-colors cursor-pointer"
+            class="px-6 py-2.5 bg-af-surface text-af-live font-medium rounded-lg border border-af-live/30 hover:bg-af-live/5 transition-colors cursor-pointer"
             @click="onRefuser"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="mr-2" />
@@ -505,7 +505,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
           <div class="space-y-3">
             <select
               v-model="motifSignalement"
-              class="w-full px-3 py-2 bg-white border border-af-live/30 rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
+              class="w-full px-3 py-2 bg-af-surface border border-af-live/30 rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
             >
               <option v-for="m in MOTIFS_SIGNALEMENT" :key="m.value" :value="m.value">
                 {{ m.label }}
@@ -515,7 +515,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
               v-model="descriptionSignalement"
               rows="3"
               placeholder="Description optionnelle..."
-              class="w-full px-3 py-2 bg-white border border-af-live/30 rounded-lg text-sm text-af-corps resize-none focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
+              class="w-full px-3 py-2 bg-af-surface border border-af-live/30 rounded-lg text-sm text-af-corps resize-none focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
             />
             <div class="flex items-center gap-3">
               <button

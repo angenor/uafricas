@@ -47,9 +47,9 @@ const genreLabel = computed(() => {
 })
 
 const fondInitiales = computed(() => {
-  if (props.personne.genre === 'masculin') return 'bg-sky-100 text-sky-700'
-  if (props.personne.genre === 'feminin') return 'bg-pink-100 text-pink-700'
-  return 'bg-stone-100 text-stone-600'
+  if (props.personne.genre === 'masculin') return 'bg-af-indigo/10 text-af-indigo'
+  if (props.personne.genre === 'feminin') return 'bg-af-faux/10 text-af-faux'
+  return 'bg-af-fond text-af-corps'
 })
 
 const nbLiensTotal = computed(() => {
@@ -110,26 +110,26 @@ const surConfirmerSuppression = () => {
 <template>
   <div
     class="
-      absolute right-0 top-0 z-10 h-full w-80 border-l border-stone-200 bg-white shadow-lg
+      absolute right-0 top-0 z-10 h-full w-80 border-l border-af-bordure bg-af-surface shadow-md
       max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:top-auto max-md:h-auto max-md:max-h-[55vh]
-      max-md:w-full max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t
+      max-md:w-full max-md:rounded-t-lg max-md:border-l-0 max-md:border-t
       animate-slide-in overflow-hidden flex flex-col
     "
   >
     <!-- En-tête -->
-    <div class="flex shrink-0 items-center justify-between border-b border-stone-100 p-4">
+    <div class="flex shrink-0 items-center justify-between border-b border-af-bordure p-4">
       <div class="flex items-center gap-2">
         <button
           v-if="mode !== 'fiche'"
-          class="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+          class="rounded-lg p-1.5 text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
           @click="emit('retour-fiche')"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="text-sm" />
         </button>
-        <h3 class="text-sm font-semibold text-stone-500">{{ titreMode }}</h3>
+        <h3 class="text-sm font-semibold text-af-atone">{{ titreMode }}</h3>
       </div>
       <button
-        class="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+        class="rounded-lg p-1.5 text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
         @click="emit('fermer')"
       >
         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,38 +158,38 @@ const surConfirmerSuppression = () => {
             {{ initiales }}
           </div>
           <div>
-            <p class="text-lg font-bold text-stone-800">{{ nomComplet }}</p>
-            <p class="text-sm text-stone-500">{{ genreLabel }}</p>
+            <p class="text-lg font-bold text-af-encre">{{ nomComplet }}</p>
+            <p class="text-sm text-af-atone">{{ genreLabel }}</p>
           </div>
         </div>
 
         <!-- Dates -->
         <div class="mb-4 space-y-2">
           <div v-if="personne.naissance" class="flex items-start gap-2 text-sm">
-            <span class="mt-0.5 text-stone-400">★</span>
+            <span class="mt-0.5 text-af-atone">★</span>
             <div>
-              <span class="text-stone-700">{{ formaterDate(personne.naissance) }}</span>
-              <span v-if="personne.naissance_lieu" class="text-stone-500">, {{ personne.naissance_lieu }}</span>
+              <span class="text-af-corps">{{ formaterDate(personne.naissance) }}</span>
+              <span v-if="personne.naissance_lieu" class="text-af-atone">, {{ personne.naissance_lieu }}</span>
             </div>
           </div>
           <div v-if="personne.deces" class="flex items-start gap-2 text-sm">
-            <span class="mt-0.5 text-stone-400">✝</span>
+            <span class="mt-0.5 text-af-atone">✝</span>
             <div>
-              <span class="text-stone-700">{{ formaterDate(personne.deces) }}</span>
-              <span v-if="personne.deces_lieu" class="text-stone-500">, {{ personne.deces_lieu }}</span>
+              <span class="text-af-corps">{{ formaterDate(personne.deces) }}</span>
+              <span v-if="personne.deces_lieu" class="text-af-atone">, {{ personne.deces_lieu }}</span>
             </div>
           </div>
         </div>
 
         <!-- Stats liens -->
         <div class="mb-4 flex flex-wrap gap-2">
-          <div v-if="personne.parents.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
+          <div v-if="personne.parents.length > 0" class="rounded-lg bg-af-fond px-3 py-1.5 text-xs text-af-corps">
             {{ personne.parents.length }} parent{{ personne.parents.length > 1 ? 's' : '' }}
           </div>
-          <div v-if="personne.enfants.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
+          <div v-if="personne.enfants.length > 0" class="rounded-lg bg-af-fond px-3 py-1.5 text-xs text-af-corps">
             {{ personne.enfants.length }} enfant{{ personne.enfants.length > 1 ? 's' : '' }}
           </div>
-          <div v-if="personne.conjoints.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
+          <div v-if="personne.conjoints.length > 0" class="rounded-lg bg-af-fond px-3 py-1.5 text-xs text-af-corps">
             {{ personne.conjoints.length }} conjoint{{ personne.conjoints.length > 1 ? 's' : '' }}
           </div>
         </div>
@@ -197,7 +197,7 @@ const surConfirmerSuppression = () => {
         <!-- Bouton détail -->
         <NuxtLink
           :to="`/arbre-genealogique/${personne.personne_id}`"
-          class="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-custom-chocolat)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
+          class="mb-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--color-custom-chocolat)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
         >
           Voir le détail complet
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -206,39 +206,39 @@ const surConfirmerSuppression = () => {
         </NuxtLink>
 
         <!-- Actions -->
-        <div class="space-y-2 border-t border-stone-100 pt-4">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">Actions</p>
+        <div class="space-y-2 border-t border-af-bordure pt-4">
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-af-atone">Actions</p>
           <button
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-af-corps transition-colors hover:bg-af-fond"
             @click="emit('action-ajouter', 'parent')"
           >
-            <font-awesome-icon :icon="['fas', 'arrow-up']" class="w-4 text-stone-400" />
+            <font-awesome-icon :icon="['fas', 'arrow-up']" class="w-4 text-af-atone" />
             Ajouter un parent
           </button>
           <button
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-af-corps transition-colors hover:bg-af-fond"
             @click="emit('action-ajouter', 'enfant')"
           >
-            <font-awesome-icon :icon="['fas', 'arrow-down']" class="w-4 text-stone-400" />
+            <font-awesome-icon :icon="['fas', 'arrow-down']" class="w-4 text-af-atone" />
             Ajouter un enfant
           </button>
           <button
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-af-corps transition-colors hover:bg-af-fond"
             @click="emit('action-ajouter', 'conjoint')"
           >
             <font-awesome-icon :icon="['fas', 'heart']" class="w-4 text-[var(--color-custom-chocolat)]" />
             Ajouter un(e) conjoint(e)
           </button>
-          <div class="my-2 border-t border-stone-100" />
+          <div class="my-2 border-t border-af-bordure" />
           <button
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-af-corps transition-colors hover:bg-af-fond"
             @click="emit('action-modifier')"
           >
-            <font-awesome-icon :icon="['fas', 'pen-to-square']" class="w-4 text-stone-400" />
+            <font-awesome-icon :icon="['fas', 'pen-to-square']" class="w-4 text-af-atone" />
             Modifier
           </button>
           <button
-            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition-colors hover:bg-red-50"
+            class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-af-faux transition-colors hover:bg-af-faux/10"
             @click="confirmationSuppression = true"
           >
             <font-awesome-icon :icon="['fas', 'trash']" class="w-4" />
@@ -249,23 +249,23 @@ const surConfirmerSuppression = () => {
         <!-- Confirmation suppression -->
         <div
           v-if="confirmationSuppression"
-          class="mt-4 rounded-xl border border-red-200 bg-red-50 p-4"
+          class="mt-4 rounded-lg border border-af-faux/30 bg-af-faux/10 p-4"
         >
-          <p class="mb-2 text-sm font-semibold text-red-800">Supprimer {{ nomComplet }} ?</p>
-          <p class="mb-3 text-xs text-red-600">
+          <p class="mb-2 text-sm font-semibold text-af-faux">Supprimer {{ nomComplet }} ?</p>
+          <p class="mb-3 text-xs text-af-faux">
             Cette personne sera retirée de l'arbre.
             <span v-if="nbLiensTotal > 0">{{ nbLiensTotal }} lien{{ nbLiensTotal > 1 ? 's' : '' }} familial{{ nbLiensTotal > 1 ? 'aux' : '' }} {{ nbLiensTotal > 1 ? 'seront supprimés' : 'sera supprimé' }}.</span>
           </p>
           <div class="flex gap-2">
             <button
-              class="flex-1 rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+              class="flex-1 rounded-lg bg-af-faux px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-af-faux"
               :disabled="mutationEnCours"
               @click="surConfirmerSuppression"
             >
               {{ mutationEnCours ? 'Suppression...' : 'Confirmer' }}
             </button>
             <button
-              class="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
+              class="flex-1 rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-corps transition-colors hover:bg-af-fond"
               @click="confirmationSuppression = false"
             >
               Annuler
@@ -278,10 +278,10 @@ const surConfirmerSuppression = () => {
       <template v-else-if="mode === 'ajout' && contexteAjout">
         <!-- Sélecteur type de lien -->
         <div class="mb-4">
-          <label class="mb-1 block text-xs font-semibold text-stone-500">Type de lien</label>
+          <label class="mb-1 block text-xs font-semibold text-af-atone">Type de lien</label>
           <select
             v-model="typeLienChoisi"
-            class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
+            class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
           >
             <option value="pere">Père</option>
             <option value="mere">Mère</option>
@@ -291,7 +291,7 @@ const surConfirmerSuppression = () => {
         </div>
 
         <!-- Erreur mutation -->
-        <div v-if="erreurMutation" class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div v-if="erreurMutation" class="mb-4 rounded-lg bg-af-faux/10 p-3 text-sm text-af-faux">
           {{ erreurMutation }}
         </div>
 
@@ -306,7 +306,7 @@ const surConfirmerSuppression = () => {
       <!-- ═══ MODE MODIFIER ═══ -->
       <template v-else-if="mode === 'modifier'">
         <!-- Erreur mutation -->
-        <div v-if="erreurMutation" class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div v-if="erreurMutation" class="mb-4 rounded-lg bg-af-faux/10 p-3 text-sm text-af-faux">
           {{ erreurMutation }}
         </div>
 

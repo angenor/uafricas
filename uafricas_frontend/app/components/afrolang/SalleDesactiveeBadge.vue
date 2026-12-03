@@ -21,7 +21,7 @@ const tooltipFallback = "Désactivée par l'administration"
 <template>
   <span
     v-if="desactivation"
-    class="inline-flex items-center gap-1.5 rounded-full border-2 border-red-700/40 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700"
+    class="inline-flex items-center gap-1.5 rounded-full border-2 border-af-faux/40 bg-af-faux/10 px-2.5 py-1 text-xs font-semibold text-af-faux"
     :title="motifTooltip || tooltipFallback"
   >
     <font-awesome-icon :icon="['fas', 'ban']" class="h-3 w-3" />

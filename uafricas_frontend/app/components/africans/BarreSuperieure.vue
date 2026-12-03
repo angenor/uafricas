@@ -124,7 +124,7 @@
 
             <div
               v-if="menuOuvert"
-              class="absolute right-0 z-50 mt-3 w-60 overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface py-2 shadow-lg"
+              class="absolute right-0 z-50 mt-3 w-60 overflow-hidden rounded-lg border border-af-bordure bg-af-surface py-2 shadow-md"
             >
               <NuxtLink
                 v-for="lien in liensCompte"

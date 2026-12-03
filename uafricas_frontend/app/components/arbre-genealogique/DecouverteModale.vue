@@ -24,7 +24,7 @@
               <div
                 v-for="item in FONCTIONNALITES"
                 :key="item.titre"
-                class="flex gap-3 rounded-[10px] border border-af-bordure p-4"
+                class="flex gap-3 rounded-lg border border-af-bordure p-4"
               >
                 <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
                 <div class="min-w-0">
@@ -71,7 +71,7 @@ defineEmits<{ 'update:modelValue': [boolean] }>()
 const FONCTIONNALITES = [
   { icone: 'fa-solid fa-sitemap', titre: 'Construisez votre arbre', texte: 'Bâtissez votre arbre généalogique en famille et reliez les générations, main dans la main.' },
   { icone: 'fa-solid fa-image', titre: 'Ajoutez des photos', texte: 'Donnez un visage aux vôtres en attachant une photo à chaque membre de l\'arbre.' },
-  { icone: 'fa-solid fa-user-check', titre: 'Retrouvez vos correspondances', texte: 'Découvrez d\'autres membres dont l\'arbre recoupe le vôtre et confirmez ensemble vos correspondances.' }]
+  { icone: 'fa-solid fa-user-check', titre: 'Retrouvez vos correspondances', texte: 'Trouvez les membres dont l\'arbre recoupe le vôtre et confirmez ensemble vos correspondances.' }]
 
 const OUTILS = ['Arbre interactif', 'Photos', 'Validation collaborative']
 </script>

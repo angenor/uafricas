@@ -24,10 +24,10 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="erreur || !programmation" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="erreur || !programmation" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Programmation introuvable</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur || "Cette programmation n'existe pas ou a été retirée." }}</p>
@@ -142,7 +142,7 @@
 
           <p
             v-if="messageInscription"
-            class="rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-3 text-[12px]/[1.4] text-af-vert"
+            class="rounded-lg border border-af-vert/30 bg-af-vert/5 p-3 text-[12px]/[1.4] text-af-vert"
           >
             {{ messageInscription }}
           </p>

@@ -162,12 +162,12 @@ export const OPTIONS_TRI: { value: string; label: string }[] = [
 ]
 
 export const STATUTS_LABELS: Record<StatutProjet, { label: string; color: string }> = {
-  valide: { label: 'Validé', color: 'bg-green-100 text-green-800' },
-  en_cours: { label: 'En cours', color: 'bg-blue-100 text-blue-800' },
-  termine: { label: 'Terminé', color: 'bg-gray-100 text-gray-800' },
-  soumis: { label: 'Soumis', color: 'bg-yellow-100 text-yellow-800' },
-  brouillon: { label: 'Brouillon', color: 'bg-orange-100 text-orange-800' },
-  rejete: { label: 'Rejeté', color: 'bg-red-100 text-red-800' },
+  valide: { label: 'Validé', color: 'bg-af-vert/10 text-af-vert' },
+  en_cours: { label: 'En cours', color: 'bg-af-indigo/10 text-af-indigo' },
+  termine: { label: 'Terminé', color: 'bg-af-fond text-af-encre' },
+  soumis: { label: 'Soumis', color: 'bg-af-or/15 text-af-chocolat' },
+  brouillon: { label: 'Brouillon', color: 'bg-af-chocolat/10 text-af-chocolat' },
+  rejete: { label: 'Rejeté', color: 'bg-af-faux/10 text-af-faux' },
 }
 
 export const DEVISES_LABELS: Record<DeviseProjet, string> = {
@@ -220,7 +220,7 @@ export const formatDate = (dateStr: string): string => {
 
 /** Obtenir les infos d'un statut (label + couleur) */
 export const getStatutInfo = (statut: StatutProjet) => {
-  return STATUTS_LABELS[statut] || { label: statut, color: 'bg-gray-100 text-gray-800' }
+  return STATUTS_LABELS[statut] || { label: statut, color: 'bg-af-fond text-af-encre' }
 }
 
 /** Obtenir les initiales d'un nom et prenom */

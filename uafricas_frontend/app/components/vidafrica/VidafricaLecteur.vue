@@ -280,7 +280,7 @@ onUnmounted(() => {
             <span
               v-for="(mot, i) in segmentCourant.mots" :key="mot.position"
               class="transition-colors duration-100"
-              :class="i <= motCourantIndex ? 'text-yellow-300' : 'text-white/60'"
+              :class="i <= motCourantIndex ? 'text-af-or' : 'text-white/60'"
             >{{ mot.mot }}{{ i < segmentCourant.mots.length - 1 ? ' ' : '' }}</span>
           </p>
         </div>
@@ -289,7 +289,7 @@ onUnmounted(() => {
 
     <!-- Barre de lecture PERSISTANTE (la timeline reste toujours visible) -->
     <div
-      class="shrink-0 flex items-center gap-2 sm:gap-3 px-3 py-2 bg-gray-900 text-white select-none"
+      class="shrink-0 flex items-center gap-2 sm:gap-3 px-3 py-2 bg-af-encre text-white select-none"
       :class="plein ? '' : 'rounded-b-lg'"
     >
       <button

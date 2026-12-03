@@ -46,13 +46,13 @@ useHead({
         v-for="card in mediaCards"
         :key="card.id"
         :to="card.link"
-        class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat"
+        class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
       >
         <div class="relative aspect-[16/10] overflow-hidden">
           <img
             :src="card.image"
             alt=""
-            class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="size-full object-cover transition-transform duration-500"
             loading="lazy"
           />
           <span

@@ -20,10 +20,10 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="erreur404" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="erreur404" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Personne introuvable</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -36,7 +36,7 @@
 
     <div v-else-if="detail" class="flex flex-col gap-5">
       <!-- Identité -->
-      <div class="flex flex-col gap-5 rounded-[10px] border border-af-bordure bg-white p-6">
+      <div class="flex flex-col gap-5 rounded-lg border border-af-bordure bg-af-surface p-6">
         <div class="flex items-start gap-4">
           <img
             v-if="urlMedia(detail.personne.photo_url)"
@@ -96,7 +96,7 @@
            pouvoir relire à côté de la fiche qu'on s'apprête à supprimer. -->
       <div
         v-if="confirmerSuppression"
-        class="flex flex-col gap-3 rounded-[10px] border border-af-live/30 bg-af-live/5 p-5"
+        class="flex flex-col gap-3 rounded-lg border border-af-live/30 bg-af-live/5 p-5"
       >
         <p class="text-[14px]/[1.4] font-bold text-af-live">
           Confirmer la suppression de {{ nomComplet }} ?
@@ -136,7 +136,7 @@
           <li
             v-for="lien in groupe.liens"
             :key="lien.lien_id"
-            class="flex items-center justify-between gap-3 rounded-[10px] bg-af-fond p-3"
+            class="flex items-center justify-between gap-3 rounded-lg bg-af-fond p-3"
           >
             <div class="flex min-w-0 items-center gap-3">
               <AfricansEtiquette>{{ groupe.libelle(lien) }}</AfricansEtiquette>
@@ -160,7 +160,7 @@
       </AfricansAccordeon>
 
       <!-- Ajout d'un lien -->
-      <div class="rounded-[10px] border border-af-bordure bg-white p-6">
+      <div class="rounded-lg border border-af-bordure bg-af-surface p-6">
         <div v-if="!afficherFormLien" class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Ajouter un lien familial</h2>
           <AfricansBouton icone="fa-solid fa-plus" @click="afficherFormLien = true">

@@ -15,11 +15,11 @@
           v-for="item in ITEMS"
           :key="item.titre"
           :to="item.vers"
-          class="group flex flex-col items-center gap-2 rounded-[10px] border border-af-bordure bg-white p-6 text-center transition hover:border-af-chocolat"
+          class="group flex flex-col items-center gap-2 rounded-lg border border-af-bordure bg-af-surface p-6 text-center transition hover:border-af-chocolat"
         >
           <font-awesome-icon
             :icon="item.icone"
-            class="mb-2 size-8 text-af-chocolat transition group-hover:scale-110"
+            class="mb-2 size-8 text-af-chocolat transition"
           />
           <h3 class="text-[16px]/[1.4] font-bold text-af-encre transition group-hover:text-af-chocolat">
             {{ item.titre }}
@@ -48,7 +48,7 @@ const ITEMS = [
   {
     icone: 'fa-solid fa-handshake',
     titre: 'Nos partenaires',
-    description: 'Découvrez les organisations qui soutiennent notre mission panafricaine.',
+    description: 'Les organisations qui soutiennent notre mission panafricaine.',
     vers: '/a-propos/partenaires',
   },
   {

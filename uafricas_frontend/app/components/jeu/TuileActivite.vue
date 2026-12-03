@@ -63,7 +63,7 @@
       <div class="relative h-20 shrink-0" :class="FONDS[ton]" aria-hidden="true">
         <span
           v-if="badge"
-          class="absolute top-3 right-3 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.06em] text-af-encre uppercase"
+          class="absolute top-3 right-3 rounded-full bg-af-surface px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.06em] text-af-encre uppercase"
         >{{ badge }}</span>
       </div>
       <span

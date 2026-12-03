@@ -139,12 +139,12 @@ export const formatDateRelative = (dateStr: string): string => {
 
 export const getCategoryStyle = (categorie: CategoriePost): string => {
   const styles: Record<CategoriePost, string> = {
-    proverbe_adage: 'bg-purple-100 text-purple-800',
-    citation: 'bg-blue-100 text-blue-800',
-    ressource_historique: 'bg-orange-100 text-orange-800',
-    bonne_pratique: 'bg-green-100 text-green-800',
+    proverbe_adage: 'bg-af-indigo/10 text-af-indigo',
+    citation: 'bg-af-indigo/10 text-af-indigo',
+    ressource_historique: 'bg-af-chocolat/10 text-af-chocolat',
+    bonne_pratique: 'bg-af-vert/10 text-af-vert',
   }
-  return styles[categorie] || 'bg-gray-100 text-gray-800'
+  return styles[categorie] || 'bg-af-fond text-af-encre'
 }
 
 export const getCategoryLabel = (categorie: CategoriePost): string => {

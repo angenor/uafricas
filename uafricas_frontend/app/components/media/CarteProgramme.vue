@@ -106,7 +106,7 @@ const reperes = computed(() => {
       data-couverture
       class="relative aspect-video overflow-hidden rounded-lg bg-af-fond ring-1 ring-af-bordure transition duration-300"
       :class="format === 'rangee'
-        ? 'group-hover:scale-[1.04] group-hover:shadow-xl group-hover:ring-af-chocolat'
+        ? ' group-hover:shadow-md group-hover:ring-af-chocolat'
         : ''"
     >
       <img
@@ -115,7 +115,7 @@ const reperes = computed(() => {
         :alt="programme.titre"
         loading="lazy"
         class="h-full w-full object-cover transition-transform duration-300"
-        :class="format === 'grille' ? 'group-hover:scale-105' : ''"
+        :class="format === 'grille' ? '' : ''"
       >
       <span v-else class="flex h-full w-full items-center justify-center">
         <font-awesome-icon :icon="iconeRepli" class="text-3xl text-af-atone-2" />
@@ -127,12 +127,12 @@ const reperes = computed(() => {
            aucun survol n'existe. -->
       <template v-if="format === 'rangee'">
         <span
-          class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 bg-black/50"
         />
         <span
           class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-black shadow-lg">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-af-encre shadow-md">
             <font-awesome-icon :icon="['fas', 'play']" />
           </span>
         </span>

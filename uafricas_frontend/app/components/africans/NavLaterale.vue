@@ -16,7 +16,7 @@
     <div
       v-for="entree in NAV_AFRICANS"
       :key="entree.libelle"
-      class="shrink-0 transition-colors duration-200 lg:w-full lg:rounded-xl"
+      class="shrink-0 transition-colors duration-200 lg:w-full lg:rounded-lg"
       :class="entree.sousEntrees && estDeplie(entree) && 'lg:bg-af-chocolat/[0.05]'"
       @pointerenter="entrer(entree, $event)"
       @pointerleave="sortir(entree)"

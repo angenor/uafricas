@@ -15,22 +15,22 @@
   />
 
   <!-- Mode chargement / erreur -->
-  <div v-else class="min-h-screen bg-linear-to-br from-slate-50 to-slate-100">
+  <div v-else class="min-h-screen bg-af-fond">
     <div v-if="loading" class="min-h-screen flex items-center justify-center">
       <div class="text-center">
-        <div class="animate-spin rounded-full h-12 w-12 border-4 border-amber-500 border-t-transparent mx-auto mb-4" />
-        <p class="text-gray-500">Connexion à la salle privée...</p>
+        <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-or border-t-transparent mx-auto mb-4" />
+        <p class="text-af-atone">Connexion à la salle privée...</p>
       </div>
     </div>
 
     <div v-else-if="erreur" class="min-h-screen flex items-center justify-center px-4">
       <div class="text-center max-w-md">
-        <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-red-300 mx-auto mb-4" />
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Salle privée indisponible</h1>
-        <p class="text-gray-500 mb-6">{{ erreur }}</p>
+        <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-af-faux mx-auto mb-4" />
+        <h1 class="text-2xl font-bold text-af-encre mb-2">Salle privée indisponible</h1>
+        <p class="text-af-atone mb-6">{{ erreur }}</p>
         <NuxtLink
           to="/afrolang"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-amber-500 text-white font-medium rounded-xl hover:bg-amber-600 transition-colors"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-af-or text-white font-medium rounded-lg hover:bg-af-chocolat transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
           Retour aux salles

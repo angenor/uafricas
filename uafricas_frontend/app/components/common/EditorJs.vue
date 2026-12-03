@@ -219,7 +219,7 @@ defineExpose({
 
 /* Toolbar inline */
 :deep(.ce-inline-toolbar) {
-  @apply bg-base-100 border border-base-300 shadow-lg rounded-lg;
+  @apply bg-base-100 border border-base-300 shadow-md rounded-lg;
 }
 
 :deep(.ce-inline-tool) {
@@ -232,7 +232,7 @@ defineExpose({
 
 /* Conversion toolbar */
 :deep(.ce-conversion-toolbar) {
-  @apply bg-base-100 border border-base-300 shadow-lg rounded-lg;
+  @apply bg-base-100 border border-base-300 shadow-md rounded-lg;
 }
 
 :deep(.ce-conversion-tool) {
@@ -241,7 +241,7 @@ defineExpose({
 
 /* Block settings */
 :deep(.ce-settings) {
-  @apply bg-base-100 border border-base-300 shadow-lg rounded-lg;
+  @apply bg-base-100 border border-base-300 shadow-md rounded-lg;
 }
 
 :deep(.ce-settings__button) {

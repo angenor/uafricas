@@ -52,7 +52,7 @@ const soumettre = async (legende: string) => {
     ref="coquille"
     :is-open="isOpen"
     titre="Partager ce contenu"
-    :texte-partage="`Découvrez ${titre} sur AfricanS`"
+    :texte-partage="`${titre}, à voir sur AfricanS`"
     :type-objet="typeMedia"
     :objet-id="mediaId"
     :url="urlDetail"

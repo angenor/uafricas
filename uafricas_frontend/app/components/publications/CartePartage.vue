@@ -11,7 +11,7 @@
            lui qui porte le lien. La légende, elle, appartient au partageur. -->
       <NuxtLink :to="apercu.vers" class="group block">
         <div v-if="apercu.image" class="relative aspect-[16/10] w-full overflow-hidden bg-af-bordure">
-          <img :src="apercu.image" alt="" class="size-full object-cover transition duration-300 group-hover:scale-105" />
+          <img :src="apercu.image" alt="" class="size-full object-cover transition duration-300" />
           <span
             v-if="apercu.surImage"
             class="absolute right-3 bottom-3 rounded bg-black/75 px-2 py-1 text-[12px]/[1.4] text-white"

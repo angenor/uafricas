@@ -168,10 +168,10 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
       </p>
 
       <div v-if="chargement" class="flex flex-col gap-4">
-        <div v-for="n in 4" :key="n" class="h-24 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-24 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="!contributions.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="!contributions.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-clipboard-list" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ filtreActif ? 'Aucune contribution ne correspond' : 'Aucune contribution pour le moment' }}
@@ -188,7 +188,7 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
         <article
           v-for="c in contributions"
           :key="c.id"
-          class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-white p-5 transition hover:border-af-chocolat"
+          class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat"
         >
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="flex min-w-0 flex-col gap-2">
@@ -228,7 +228,7 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
 
           <p
             v-if="c.note_moderation"
-            class="rounded-[10px] border border-af-live/30 bg-af-live/5 p-3 text-[12px]/[1.4] text-af-live"
+            class="rounded-lg border border-af-live/30 bg-af-live/5 p-3 text-[12px]/[1.4] text-af-live"
           >
             <span class="font-bold">Motif :</span> {{ c.note_moderation }}
           </p>
@@ -253,7 +253,7 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">État</span>
             <select
               v-model="filtres.etat"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               @change="rafraichir"
             >
               <option value="">Tous les états</option>
@@ -268,7 +268,7 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Type</span>
             <select
               v-model="filtres.type_objet"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               @change="rafraichir"
             >
               <option value="">Tous les types</option>

@@ -117,7 +117,7 @@ const retourListe = () => {
          dépliement plutôt que d'ouverture d'une fenêtre. -->
     <section
       v-if="!sansDock"
-      class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-af-bordure bg-white font-af shadow-2xl transition-[height] duration-200"
+      class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-lg border border-b-0 border-af-bordure bg-af-surface font-af shadow-md transition-[height] duration-200"
       :class="[lectureMediaActive ? 'bottom-24' : 'bottom-0', ouvert ? 'h-[32rem] max-h-[calc(100svh-6rem)]' : 'h-14']"
       aria-label="Messagerie"
     >

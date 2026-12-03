@@ -132,7 +132,7 @@ function soumettreInscription() {
       <div v-if="chargement" class="flex flex-col gap-6">
         <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
         <div class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
             <div class="aspect-video w-full animate-pulse bg-af-bordure" />
             <div class="flex flex-col gap-3 p-4">
               <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
@@ -142,7 +142,7 @@ function soumettreInscription() {
         </div>
       </div>
 
-      <div v-else-if="erreur && !centre" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-8 text-center">
+      <div v-else-if="erreur && !centre" class="rounded-lg border border-af-live/30 bg-af-live/[0.05] p-8 text-center">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-4xl text-af-live" />
         <p class="mt-4 text-[20px]/[1.4] font-bold">Centre introuvable</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
@@ -156,7 +156,7 @@ function soumettreInscription() {
           {{ centre.description }}
         </p>
 
-        <div v-if="inscriptionIndisponible" class="rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/15 p-5">
+        <div v-if="inscriptionIndisponible" class="rounded-lg border border-af-chocolat/30 bg-af-chocolat/15 p-5">
           <p class="text-[14px]/[1.4] text-af-corps">
             <strong class="text-af-chocolat">L'inscription au centre n'est pas encore ouverte.</strong>
             Vos préférences n'ont pas été enregistrées. En attendant, vous pouvez vous inscrire
@@ -185,7 +185,7 @@ function soumettreInscription() {
             />
           </div>
 
-          <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+          <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
             <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
             <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune programmation pour le moment</p>
           </div>

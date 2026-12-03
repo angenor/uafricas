@@ -42,7 +42,7 @@ const soumettre = async (legende: string) => {
     ref="coquille"
     :is-open="modelValue"
     titre="Partager cette vidéo"
-    :texte-partage="`Découvrez ${video.titre} sur AfricanS`"
+    :texte-partage="`${video.titre}, à voir sur AfricanS`"
     type-objet="video"
     :objet-id="video.id"
     :url="`/vidafrica/${video.slug}`"

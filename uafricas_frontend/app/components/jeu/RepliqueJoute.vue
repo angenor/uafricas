@@ -23,7 +23,7 @@
       <button
         v-if="votable"
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-bold text-af-chocolat transition active:translate-y-0.5 disabled:opacity-60"
+        class="inline-flex items-center gap-1.5 rounded-full bg-af-surface px-3 py-1.5 text-[12.5px] font-bold text-af-chocolat transition active:translate-y-0.5 disabled:opacity-60"
         :disabled="envoi"
         @click="$emit('voter', replique.id)"
       >

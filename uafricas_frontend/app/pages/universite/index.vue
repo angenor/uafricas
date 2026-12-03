@@ -43,7 +43,7 @@ const formationsRecentes = ref<FormationAPI[]>([])
 const SECTIONS = [
   {
     titre: 'Facultés',
-    description: "Découvrez nos facultés partenaires et leurs programmes d'excellence.",
+    description: "Nos facultés partenaires et leurs programmes.",
     icone: 'fa-solid fa-building-columns',
     vers: '/universite/facultes',
     action: 'Explorer les facultés',
@@ -115,9 +115,9 @@ onMounted(() => {
           v-for="section in SECTIONS"
           :key="section.titre"
           :to="section.vers"
-          class="group flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-white p-6 transition hover:border-af-chocolat"
+          class="group flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-6 transition hover:border-af-chocolat"
         >
-          <font-awesome-icon :icon="section.icone" class="size-8 text-af-chocolat transition group-hover:scale-110" />
+          <font-awesome-icon :icon="section.icone" class="size-8 text-af-chocolat transition" />
           <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ section.titre }}</h2>
           <p class="text-[14px]/[1.4] text-af-corps">{{ section.description }}</p>
           <span class="mt-auto flex items-center gap-2 pt-2 text-[14px]/[1.4] font-bold text-af-chocolat">
@@ -135,7 +135,7 @@ onMounted(() => {
 
         <!-- Chargement : squelettes aux dimensions réelles des cartes. -->
         <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
             <div class="aspect-[16/10] w-full animate-pulse bg-af-bordure" />
             <div class="flex flex-col gap-3 p-4">
               <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
@@ -149,14 +149,14 @@ onMounted(() => {
             v-for="formation in formationsRecentes"
             :key="formation.id"
             :to="`/universite/formations/${formation.id}`"
-            class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat"
+            class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
           >
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-af-bordure">
               <img
                 v-if="formation.couverture_url"
                 :src="formation.couverture_url"
                 alt=""
-                class="size-full object-cover transition duration-300 group-hover:scale-105"
+                class="size-full object-cover transition duration-300"
               />
               <span v-else class="grid size-full place-items-center">
                 <font-awesome-icon icon="fa-solid fa-book-open" class="text-3xl text-af-atone-2" />
@@ -183,7 +183,7 @@ onMounted(() => {
           </NuxtLink>
         </div>
 
-        <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune formation à venir pour le moment</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">

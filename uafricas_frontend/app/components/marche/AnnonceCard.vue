@@ -5,7 +5,7 @@
        de la carte courte flottait au-dessus du bas de la carte. -->
   <NuxtLink
     :to="`/marche-africain/${annonce.id}`"
-    class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:-translate-y-1 hover:border-af-chocolat"
+    class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
   >
     <!-- Image -->
     <div class="relative aspect-[16/10] shrink-0 overflow-hidden">
@@ -13,7 +13,7 @@
         v-if="annonce.photo_url"
         :src="annonce.photo_url"
         :alt="annonce.titre"
-        class="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+        class="size-full object-cover transition-transform duration-500"
       />
       <!-- Pas de `<img src="…placeholder.jpg">` : ce fichier n'a jamais existé,
            si bien qu'une annonce sans photo affichait une image CASSÉE avec son
@@ -43,12 +43,12 @@
            fond blanc seul serait invisible. -->
       <span
         v-if="annonce.quantite && annonce.quantite > 1"
-        class="absolute bottom-3 left-3 rounded-full border border-af-bordure bg-white px-2 py-1 text-xs font-bold text-af-corps"
+        class="absolute bottom-3 left-3 rounded-full border border-af-bordure bg-af-surface px-2 py-1 text-xs font-bold text-af-corps"
       >
         Min. {{ annonce.quantite }} unités
       </span>
 
-      <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <div class="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-black/50" />
     </div>
 
     <!-- Contenu -->

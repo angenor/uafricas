@@ -1,13 +1,13 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-af-fond">
     <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-gradient-to-br from-custom-chocolat via-amber-700 to-orange-700 overflow-hidden">
+    <div class="group relative overflow-hidden bg-custom-chocolat">
       <div class="absolute inset-0 opacity-10">
         <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
       </div>
 
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+        <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'handshake']" class="w-4 h-4" />
           Ensemble pour l'Afrique
         </div>
@@ -17,7 +17,7 @@
             Nos Partenaires
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Découvrez les organisations qui soutiennent notre mission panafricaine de développement durable.
+            Les organisations qui soutiennent notre mission panafricaine de développement durable.
           </p>
         </div>
       </div>
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Breadcrumb -->
-    <div class="bg-gray-50">
+    <div class="bg-af-fond">
       <div class="max-w-7xl mx-auto px-4 py-4">
         <CommonBreadcrumbNav />
       </div>
@@ -42,7 +42,7 @@
         <h2 class="text-custom-chocolat text-2xl sm:text-3xl font-display mb-4">
           <span class="font-bold">U</span>n réseau de partenaires engagés
         </h2>
-        <p class="text-gray-600 leading-relaxed">
+        <p class="text-af-corps leading-relaxed">
           AfricanS collabore avec des organisations internationales, des entreprises et des institutions
           partageant notre vision d'une Afrique unie et prospère. Nos partenaires contribuent activement
           au développement culturel, économique et scientifique du continent.
@@ -50,7 +50,7 @@
       </div>
 
       <!-- Logos partenaires -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
+      <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-8 md:p-12">
         <div class="flex flex-wrap justify-center items-center gap-10 sm:gap-14 lg:gap-20">
           <img
             v-for="partenaire in partenaires"
@@ -65,7 +65,7 @@
 
       <!-- CTA -->
       <div class="text-center mt-12">
-        <p class="text-gray-600 mb-4">Vous souhaitez rejoindre notre réseau de partenaires ?</p>
+        <p class="text-af-corps mb-4">Vous souhaitez rejoindre notre réseau de partenaires ?</p>
         <NuxtLink
           to="/devenir-partenaire"
           class="inline-flex items-center gap-2 px-6 py-3 bg-custom-green text-white rounded-full hover:bg-custom-green/90 transition-colors shadow-md"
@@ -84,7 +84,7 @@ import { partenaires } from '~/mocks/homepage'
 useHead({
   title: 'Nos Partenaires - AfricanS',
   meta: [
-    { name: 'description', content: 'Découvrez les partenaires de AfricanS qui soutiennent le développement durable en Afrique.' }
+    { name: 'description', content: 'Les partenaires de AfricanS qui soutiennent le développement durable en Afrique.' }
   ]
 })
 </script>

@@ -23,7 +23,7 @@
             class="h-1 flex-1 overflow-hidden rounded-full bg-white/30"
           >
             <span
-              class="block h-full rounded-full bg-white transition-[width] duration-100 ease-linear"
+              class="block h-full rounded-full bg-af-surface transition-[width] duration-100 ease-linear"
               :style="{ width: i < indexAfricanite ? '100%' : i === indexAfricanite ? `${progression}%` : '0%' }"
             />
           </span>
@@ -70,14 +70,14 @@
               v-if="africaniteCourante?.forme === 'image'"
               :src="resoudreMedia(africaniteCourante.media_url) ?? ''"
               alt=""
-              class="max-h-full max-w-full rounded-[10px] object-contain"
+              class="max-h-full max-w-full rounded-lg object-contain"
             />
 
             <video
               v-else-if="africaniteCourante?.forme === 'video'"
               ref="lecteur"
               :src="resoudreMedia(africaniteCourante.media_url) ?? ''"
-              class="max-h-full max-w-full rounded-[10px]"
+              class="max-h-full max-w-full rounded-lg"
               autoplay
               playsinline
               @ended="suivant"
@@ -85,7 +85,7 @@
 
             <div
               v-else-if="africaniteCourante"
-              class="grid size-full max-w-lg place-items-center rounded-[10px] p-10 text-center"
+              class="grid size-full max-w-lg place-items-center rounded-lg p-10 text-center"
               :style="{ backgroundColor: africaniteCourante.couleur_fond || '#A74916' }"
             >
               <p class="text-[24px]/[1.4] font-bold whitespace-pre-line text-white">

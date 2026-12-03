@@ -131,15 +131,15 @@ const soumettre = async () => {
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       @click.self="fermer"
     >
-      <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="bg-af-surface rounded-lg shadow-md w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <!-- En-tête -->
-        <div class="flex items-center justify-between p-5 border-b border-gray-200">
-          <h2 class="text-xl font-bold text-gray-900">
+        <div class="flex items-center justify-between p-5 border-b border-af-bordure">
+          <h2 class="text-xl font-bold text-af-encre">
             Proposer une nouvelle fiche territoire
           </h2>
           <button
             type="button"
-            class="text-gray-400 hover:text-gray-600 transition-colors"
+            class="text-af-atone hover:text-af-corps transition-colors"
             @click="fermer"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -149,7 +149,7 @@ const soumettre = async () => {
         </div>
 
         <!-- Messages d'erreur UX -->
-        <div v-if="conflit" class="m-5 p-4 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
+        <div v-if="conflit" class="m-5 p-4 bg-af-or/15 border border-af-or/40 rounded-lg text-sm text-af-chocolat">
           <p class="font-semibold mb-1">Cette fiche territoire existe déjà</p>
           <p class="mb-2">{{ conflit.message }}</p>
           <NuxtLink
@@ -159,17 +159,17 @@ const soumettre = async () => {
           >
             Voir la fiche existante &rarr;
           </NuxtLink>
-          <p class="mt-2 text-xs text-amber-700">
+          <p class="mt-2 text-xs text-af-chocolat">
             Proposez plutôt une modification depuis la page du territoire.
           </p>
         </div>
 
-        <div v-if="horsPerimetre" class="m-5 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-800">
+        <div v-if="horsPerimetre" class="m-5 p-4 bg-af-faux/10 border border-af-faux/30 rounded-lg text-sm text-af-faux">
           <p class="font-semibold mb-1">Territoire hors périmètre Afripulse</p>
           <p>Afripulse couvre uniquement les 54 territoires africains (codes ISO 2).</p>
         </div>
 
-        <div v-if="erreurGlobale" class="m-5 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-800">
+        <div v-if="erreurGlobale" class="m-5 p-3 bg-af-faux/10 border border-af-faux/30 rounded text-sm text-af-faux">
           {{ erreurGlobale }}
         </div>
 
@@ -178,13 +178,13 @@ const soumettre = async () => {
           <div class="p-5 space-y-4">
             <!-- Pays -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
-                Territoire <span class="text-red-500">*</span>
+              <label class="block text-sm font-medium text-af-corps mb-1">
+                Territoire <span class="text-af-faux">*</span>
               </label>
               <select
                 v-model="form.code_iso2"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               >
                 <option value="">Sélectionnez un territoire africain</option>
                 <option
@@ -199,34 +199,34 @@ const soumettre = async () => {
 
             <!-- Slogan -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Slogan</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Slogan</label>
               <input
                 v-model="form.slogan"
                 type="text"
                 maxlength="300"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               />
             </div>
 
             <!-- Population / Superficie -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Population</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Population</label>
                 <input
                   v-model="form.population"
                   type="number"
                   min="0"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Superficie (km²)</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Superficie (km²)</label>
                 <input
                   v-model="form.superficie_km2"
                   type="number"
                   min="0"
                   step="0.01"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
             </div>
@@ -234,22 +234,22 @@ const soumettre = async () => {
             <!-- Monnaie / Fuseau -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Monnaie</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Monnaie</label>
                 <input
                   v-model="form.monnaie"
                   type="text"
                   maxlength="50"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Fuseau horaire</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Fuseau horaire</label>
                 <input
                   v-model="form.fuseau_horaire"
                   type="text"
                   maxlength="50"
                   placeholder="UTC+1"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
             </div>
@@ -257,79 +257,79 @@ const soumettre = async () => {
             <!-- Langues -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Langue officielle</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Langue officielle</label>
                 <input
                   v-model="form.langue_officielle"
                   type="text"
                   maxlength="100"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Langues populaires</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">Langues populaires</label>
                 <input
                   v-model="form.langues_populaires"
                   type="text"
                   maxlength="200"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
             </div>
 
             <!-- Biographie -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Biographie</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Biographie</label>
               <textarea
                 v-model="form.biographie"
                 rows="4"
                 maxlength="5000"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               />
-              <p class="mt-1 text-xs text-gray-500">{{ form.biographie.length }} / 5000</p>
+              <p class="mt-1 text-xs text-af-atone">{{ form.biographie.length }} / 5000</p>
             </div>
 
             <!-- Contexte -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Contexte général</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Contexte général</label>
               <textarea
                 v-model="form.contexte"
                 rows="3"
                 maxlength="3000"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               />
             </div>
 
             <!-- Images -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL drapeau</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">URL drapeau</label>
                 <input
                   v-model="form.image_drapeau_url"
                   type="url"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL couverture</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">URL couverture</label>
                 <input
                   v-model="form.image_couverture_url"
                   type="url"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL emblème</label>
+                <label class="block text-sm font-medium text-af-corps mb-1">URL emblème</label>
                 <input
                   v-model="form.image_embleme_url"
                   type="url"
-                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                  class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
                 />
               </div>
             </div>
 
             <!-- Justification -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">
+              <label class="block text-sm font-medium text-af-corps mb-1">
                 Justification (optionnelle)
               </label>
               <textarea
@@ -337,16 +337,16 @@ const soumettre = async () => {
                 rows="2"
                 maxlength="1000"
                 placeholder="Expliquez brièvement vos sources…"
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
+                class="w-full px-3 py-2 border border-af-bordure rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               />
             </div>
           </div>
 
           <!-- Pied de modal -->
-          <div class="flex items-center justify-end gap-2 p-5 border-t border-gray-200 bg-gray-50">
+          <div class="flex items-center justify-end gap-2 p-5 border-t border-af-bordure bg-af-fond">
             <button
               type="button"
-              class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+              class="px-4 py-2 text-sm font-medium text-af-corps bg-af-surface border border-af-bordure rounded-md hover:bg-af-fond"
               :disabled="chargement"
               @click="fermer"
             >

@@ -193,7 +193,7 @@ onMounted(async () => {
             v-model="searchTerm"
             type="search"
             placeholder="Nom, domaine, mot-clé…"
-            class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
         <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">Rechercher</AfricansBouton>
@@ -225,7 +225,7 @@ onMounted(async () => {
           <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
           <select
             v-model="sortOrder"
-            class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
             <option v-for="tri in TRIS" :key="tri.id" :value="tri.id">{{ tri.libelle }}</option>
           </select>
@@ -233,7 +233,7 @@ onMounted(async () => {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="experts.length > 0">
@@ -250,7 +250,7 @@ onMounted(async () => {
           <button
             type="button"
             :disabled="currentPage === 1"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page précédente"
             @click="currentPage--"
           >
@@ -260,8 +260,8 @@ onMounted(async () => {
             v-for="p in visiblePages"
             :key="p"
             type="button"
-            class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-            :class="p === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+            class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+            :class="p === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
             :aria-current="p === currentPage ? 'page' : undefined"
             @click="currentPage = p"
           >
@@ -270,7 +270,7 @@ onMounted(async () => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page suivante"
             @click="currentPage++"
           >
@@ -279,7 +279,7 @@ onMounted(async () => {
         </nav>
       </template>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun(e) expert(e) trouvé(e)</p>
         <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">

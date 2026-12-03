@@ -345,7 +345,7 @@ const bulle = (id: string): string | null => {
 }
 
 @keyframes pays-nouveau {
-  0% { filter: brightness(1.5) drop-shadow(0 0 1px #A54A1C); }
+  0% { filter: brightness(1.5)(0 0 1px #A54A1C); }
   100% { filter: brightness(1); }
 }
 

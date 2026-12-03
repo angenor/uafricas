@@ -120,7 +120,7 @@ const dateCourte = (valeur: string | null) => {
         <li
           v-for="d in actifs"
           :key="d.id"
-          class="flex items-center gap-4 rounded-xl border border-af-bordure bg-af-fond px-4 py-3"
+          class="flex items-center gap-4 rounded-lg border border-af-bordure bg-af-fond px-4 py-3"
         >
           <img
             v-if="d.utilisateur_photo"
@@ -167,7 +167,7 @@ const dateCourte = (valeur: string | null) => {
 
       <p
         v-else
-        class="rounded-xl border border-af-bordure bg-af-fond px-6 py-10 text-center text-af-corps"
+        class="rounded-lg border border-af-bordure bg-af-fond px-6 py-10 text-center text-af-corps"
       >
         Aucun détenteur actif pour ce support.
       </p>
@@ -175,7 +175,7 @@ const dateCourte = (valeur: string | null) => {
       <!-- Invitation d'un co-détenteur ou d'un programmateur -->
       <form
         v-if="peutGerer"
-        class="mt-6 rounded-xl border border-af-bordure bg-af-fond p-5"
+        class="mt-6 rounded-lg border border-af-bordure bg-af-fond p-5"
         @submit.prevent="envoyerInvitation"
       >
         <h3 class="text-sm font-bold uppercase tracking-wide text-af-corps mb-4">

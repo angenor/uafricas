@@ -21,7 +21,7 @@
          pour garantir la lisibilité du texte blanc. -->
     <div
       class="absolute inset-0"
-      :class="image ? 'bg-gradient-to-t from-black/80 via-black/45 to-black/25' : 'bg-af-degrade'"
+      :class="image ? 'bg-black/50' : 'bg-af-degrade'"
     />
 
     <div class="relative mx-auto flex min-h-af-bandeau max-w-af-conteneur items-end gap-6 px-6 pt-20 pb-8">
@@ -32,7 +32,7 @@
            le cadrage large est justement le sujet. -->
       <div
         v-if="portrait"
-        class="hidden size-40 shrink-0 overflow-hidden rounded-[10px] border-4 border-white/25 bg-af-fond sm:block"
+        class="hidden size-40 shrink-0 overflow-hidden rounded-lg border-4 border-white/25 bg-af-fond sm:block"
       >
         <img :src="portrait" :alt="titre" class="size-full object-cover object-top" />
       </div>

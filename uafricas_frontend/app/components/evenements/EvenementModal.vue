@@ -59,7 +59,7 @@
 
         <!-- L'astérisque de ce libellé était MENSONGER : `isFormValid` n'a
              jamais exigé de couverture. Le champ reste facultatif, il le dit. -->
-        <label class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
+        <label class="flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
           <font-awesome-icon icon="fa-solid fa-image" class="text-2xl text-af-chocolat" />
           <span class="text-[14px]/[1.4] font-bold">Image de couverture</span>
           <span class="w-full truncate text-[12px]/[1.4] text-af-atone">
@@ -93,7 +93,7 @@
             <input
               v-model="form.date_heure_debut"
               type="datetime-local"
-              class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+              class="h-11 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
             />
           </label>
           <label class="flex flex-col gap-2">
@@ -101,7 +101,7 @@
             <input
               v-model="form.date_heure_fin"
               type="datetime-local"
-              class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-none"
+              class="h-11 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-none"
               :class="dateFinValide ? 'border-af-bordure focus:border-af-chocolat' : 'border-af-live'"
             />
           </label>
@@ -130,7 +130,7 @@
             type="number"
             min="1"
             placeholder="Laisser vide si illimité"
-            class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+            class="h-11 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
           />
         </label>
       </div>
@@ -143,7 +143,7 @@
             <label
               v-for="choix in ORGANISATEURS"
               :key="choix.valeur"
-              class="flex cursor-pointer items-start gap-3 rounded-[10px] border p-4 transition"
+              class="flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition"
               :class="form.type_organisateur === choix.valeur
                 ? 'border-af-chocolat bg-af-chocolat/[0.07]'
                 : 'border-af-bordure hover:border-af-chocolat'"

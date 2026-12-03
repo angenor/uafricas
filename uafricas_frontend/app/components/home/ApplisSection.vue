@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full bg-white py-16 font-af md:py-24">
+  <section class="w-full bg-af-surface py-16 font-af md:py-24">
     <div class="mx-auto max-w-af-conteneur px-6">
       <header class="flex flex-col items-center gap-3 text-center">
         <p class="text-[16px]/[1.4] text-af-corps">Écosystème digital</p>
@@ -18,11 +18,11 @@
           v-for="appli in APPLIS"
           :key="appli.label"
           :to="appli.to"
-          class="group flex flex-col items-center gap-1 rounded-[10px] border border-af-bordure bg-white p-5 text-center transition hover:border-af-chocolat"
+          class="group flex flex-col items-center gap-1 rounded-lg border border-af-bordure bg-af-surface p-5 text-center transition hover:border-af-chocolat"
         >
           <font-awesome-icon
             :icon="appli.icone"
-            class="mb-2 size-8 text-af-chocolat transition group-hover:scale-110"
+            class="mb-2 size-8 text-af-chocolat transition"
           />
           <h3 class="text-[16px]/[1.4] font-bold text-af-encre transition group-hover:text-af-chocolat">
             {{ appli.label }}

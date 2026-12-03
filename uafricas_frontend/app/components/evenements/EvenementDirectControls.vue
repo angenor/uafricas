@@ -2,14 +2,14 @@
   <!-- Barre de contrôles du direct (Tailwind v4 pur). Conditionnée au rôle :
        diffuseur (organisateur/intervenant) → micro/caméra/écran ;
        organisateur → clôturer ; spectateur → lever la main ; tous → quitter. -->
-  <div class="flex items-center justify-center gap-2 sm:gap-3 px-4 py-3 bg-gray-800 border-t border-gray-700">
+  <div class="flex items-center justify-center gap-2 sm:gap-3 px-4 py-3 bg-af-encre border-t border-af-encre">
     <!-- Contrôles diffuseur -->
     <template v-if="estDiffuseur">
       <button
         type="button"
         :disabled="!connected"
         class="flex h-12 w-12 items-center justify-center rounded-full transition-colors disabled:opacity-40"
-        :class="microActif ? 'bg-gray-600 text-white hover:bg-gray-500' : 'bg-red-500 text-white hover:bg-red-600'"
+        :class="microActif ? 'bg-af-encre text-white hover:bg-af-atone' : 'bg-af-faux text-white hover:bg-af-faux'"
         :aria-label="microActif ? 'Couper le micro' : 'Activer le micro'"
         :title="microActif ? 'Couper le micro' : 'Activer le micro'"
         @click="emit('toggle-micro')"
@@ -20,7 +20,7 @@
         type="button"
         :disabled="!connected"
         class="flex h-12 w-12 items-center justify-center rounded-full transition-colors disabled:opacity-40"
-        :class="cameraActive ? 'bg-gray-600 text-white hover:bg-gray-500' : 'bg-red-500 text-white hover:bg-red-600'"
+        :class="cameraActive ? 'bg-af-encre text-white hover:bg-af-atone' : 'bg-af-faux text-white hover:bg-af-faux'"
         :aria-label="cameraActive ? 'Couper la caméra' : 'Activer la caméra'"
         :title="cameraActive ? 'Couper la caméra' : 'Activer la caméra'"
         @click="emit('toggle-camera')"
@@ -31,7 +31,7 @@
         type="button"
         :disabled="!connected"
         class="hidden h-12 w-12 items-center justify-center rounded-full transition-colors disabled:opacity-40 sm:flex"
-        :class="ecranPartage ? 'bg-custom-green text-white hover:brightness-110' : 'bg-gray-600 text-white hover:bg-gray-500'"
+        :class="ecranPartage ? 'bg-custom-green text-white hover:brightness-110' : 'bg-af-encre text-white hover:bg-af-atone'"
         :aria-label="ecranPartage ? 'Arrêter le partage d\'écran' : 'Partager l\'écran'"
         :title="ecranPartage ? 'Arrêter le partage d\'écran' : 'Partager l\'écran'"
         @click="emit('toggle-ecran')"
@@ -46,7 +46,7 @@
       type="button"
       :disabled="!connected"
       class="flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium transition-colors disabled:opacity-40"
-      :class="mainLevee ? 'bg-amber-500 text-white hover:bg-amber-600' : 'bg-gray-600 text-white hover:bg-gray-500'"
+      :class="mainLevee ? 'bg-af-or text-white hover:bg-af-chocolat' : 'bg-af-encre text-white hover:bg-af-atone'"
       :aria-label="mainLevee ? 'Baisser la main' : 'Lever la main'"
       @click="emit('lever-main')"
     >
@@ -61,7 +61,7 @@
     <button
       v-if="role === 'organisateur'"
       type="button"
-      class="flex items-center gap-2 rounded-full bg-red-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+      class="flex items-center gap-2 rounded-full bg-af-faux px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-af-faux"
       aria-label="Clôturer le direct"
       @click="emit('cloturer')"
     >
@@ -72,7 +72,7 @@
     <!-- Quitter (tous) -->
     <button
       type="button"
-      class="flex items-center gap-2 rounded-full bg-gray-700 px-4 py-3 text-sm font-medium text-gray-200 transition-colors hover:bg-gray-600"
+      class="flex items-center gap-2 rounded-full bg-af-encre px-4 py-3 text-sm font-medium text-af-atone-2 transition-colors hover:bg-af-encre"
       aria-label="Quitter le direct"
       @click="emit('quitter')"
     >

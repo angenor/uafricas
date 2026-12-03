@@ -57,7 +57,7 @@ const basculer = async (type: 'like' | 'dislike') => {
         compact ? 'py-2 text-sm' : 'py-2.5',
         maReaction === 'like'
           ? 'bg-custom-green text-white border-custom-green'
-          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50',
+          : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond',
       ]"
       @click="basculer('like')"
     >
@@ -71,8 +71,8 @@ const basculer = async (type: 'like' | 'dislike') => {
       :class="[
         compact ? 'py-2 text-sm' : 'py-2.5',
         maReaction === 'dislike'
-          ? 'bg-red-500 text-white border-red-500'
-          : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50',
+          ? 'bg-af-faux text-white border-af-faux'
+          : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond',
       ]"
       @click="basculer('dislike')"
     >

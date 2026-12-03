@@ -51,7 +51,7 @@
       <NuxtLink
         v-if="total > 0"
         to="/activites/duels"
-        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
+        class="inline-flex items-center gap-2 rounded-full bg-af-surface px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
       >
         Tous mes duels ({{ total }})
       </NuxtLink>

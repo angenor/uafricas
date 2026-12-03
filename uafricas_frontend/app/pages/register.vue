@@ -138,7 +138,7 @@ const handleRegister = async () => {
       <div
         v-if="displayError"
         role="alert"
-        class="flex items-start gap-3 rounded-[10px] border border-af-live/30 bg-af-live/[0.05] px-4 py-3 text-[14px]/[1.4] text-af-corps"
+        class="flex items-start gap-3 rounded-lg border border-af-live/30 bg-af-live/[0.05] px-4 py-3 text-[14px]/[1.4] text-af-corps"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-1 shrink-0 text-af-live" />
         {{ displayError }}

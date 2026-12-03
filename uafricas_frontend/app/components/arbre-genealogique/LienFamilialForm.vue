@@ -87,32 +87,32 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
 
 <template>
   <form class="space-y-4" @submit.prevent="soumettre">
-    <p v-if="erreurApi" class="text-sm text-red-500 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+    <p v-if="erreurApi" class="text-sm text-af-faux bg-af-faux/10 border border-af-faux/30 rounded-lg px-3 py-2">
       {{ erreurApi }}
     </p>
 
     <!-- Recherche + sélection de la personne cible -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">
-        Relier avec <span class="text-red-500">*</span>
+      <label class="block text-sm font-semibold text-af-corps mb-1">
+        Relier avec <span class="text-af-faux">*</span>
       </label>
       <input
         v-model="recherchePersonne"
         type="text"
         placeholder="Rechercher une personne…"
-        class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50 mb-2"
+        class="w-full px-3 py-2 border border-af-bordure rounded-lg text-sm text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50 mb-2"
       />
-      <div v-if="chargementPersonnes" class="text-sm text-stone-400 text-center py-4">
+      <div v-if="chargementPersonnes" class="text-sm text-af-atone text-center py-4">
         Chargement des personnes…
       </div>
       <div
         v-else
-        class="border border-stone-200 rounded-lg max-h-48 overflow-y-auto divide-y divide-stone-100"
+        class="border border-af-bordure rounded-lg max-h-48 overflow-y-auto divide-y divide-af-bordure"
       >
         <label
           v-for="p in personnesFiltrees"
           :key="p.id"
-          class="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-stone-50 transition-colors"
+          class="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-af-fond transition-colors"
           :class="rattachementCibleId === p.id ? 'bg-custom-chocolat/5' : ''"
         >
           <input
@@ -121,12 +121,12 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
             :value="p.id"
             class="accent-custom-chocolat"
           />
-          <span class="text-sm text-stone-800">
+          <span class="text-sm text-af-encre">
             {{ p.prenoms ? `${p.prenoms} ${p.nom}` : p.nom }}
-            <span v-if="p.naissance?.annee" class="text-stone-400 text-xs ml-1">({{ p.naissance.annee }})</span>
+            <span v-if="p.naissance?.annee" class="text-af-atone text-xs ml-1">({{ p.naissance.annee }})</span>
           </span>
         </label>
-        <div v-if="personnesFiltrees.length === 0" class="text-sm text-stone-400 text-center py-4">
+        <div v-if="personnesFiltrees.length === 0" class="text-sm text-af-atone text-center py-4">
           Aucune personne trouvée
         </div>
       </div>
@@ -134,8 +134,8 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
 
     <!-- Type de lien -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">
-        Type de lien <span class="text-red-500">*</span>
+      <label class="block text-sm font-semibold text-af-corps mb-1">
+        Type de lien <span class="text-af-faux">*</span>
       </label>
       <div class="grid grid-cols-2 gap-2">
         <label
@@ -144,7 +144,7 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
           class="flex items-center gap-2 border rounded-lg px-3 py-2 cursor-pointer transition-colors"
           :class="typeLien === t.valeur
             ? 'border-custom-chocolat bg-custom-chocolat/5 text-custom-chocolat'
-            : 'border-stone-200 hover:border-stone-300 text-stone-700'"
+            : 'border-af-bordure hover:border-af-bordure text-af-corps'"
         >
           <input v-model="typeLien" type="radio" :value="t.valeur" class="sr-only" />
           <span class="text-sm font-medium">{{ t.libelle }}</span>
@@ -164,7 +164,7 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
       </button>
       <button
         type="button"
-        class="px-4 py-2.5 border border-stone-300 text-stone-700 font-semibold rounded-lg hover:bg-stone-50 transition-colors"
+        class="px-4 py-2.5 border border-af-bordure text-af-corps font-semibold rounded-lg hover:bg-af-fond transition-colors"
         @click="emit('annuler')"
       >
         Annuler

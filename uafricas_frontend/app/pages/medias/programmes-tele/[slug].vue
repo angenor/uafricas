@@ -112,7 +112,7 @@ useHead(() => {
         <!-- Fil d'Ariane -->
 
         <!-- Lecteur -->
-        <div class="rounded-2xl overflow-hidden bg-black mb-8">
+        <div class="rounded-lg overflow-hidden bg-black mb-8">
           <MediaLecteurMedia
             :url="programme.videoUrl"
             type="video"
@@ -246,7 +246,7 @@ useHead(() => {
               v-for="voisin in voisins"
               :key="voisin.id"
               :to="`/medias/programmes-tele/${voisin.slug}`"
-              class="group block rounded-xl overflow-hidden bg-af-fond border border-af-bordure hover:border-af-chocolat/60 transition-colors"
+              class="group block rounded-lg overflow-hidden bg-af-fond border border-af-bordure hover:border-af-chocolat/60 transition-colors"
             >
               <div class="aspect-video bg-af-fond overflow-hidden">
                 <img
@@ -254,7 +254,7 @@ useHead(() => {
                   :src="voisin.banner"
                   :alt="voisin.title"
                   loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover transition-transform duration-300"
                 >
               </div>
               <p class="p-3 text-sm text-af-encre line-clamp-2">{{ voisin.title }}</p>

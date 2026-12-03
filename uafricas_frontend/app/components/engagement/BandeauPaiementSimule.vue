@@ -25,13 +25,13 @@ withDefaults(defineProps<{
 <template>
   <div
     v-if="simule"
-    class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900"
+    class="flex items-start gap-3 rounded-lg border border-af-or/40 bg-af-or/15 text-af-chocolat"
     :class="compact ? 'px-3 py-2' : 'px-4 py-3'"
     role="status"
   >
     <font-awesome-icon
       icon="fa-solid fa-triangle-exclamation"
-      class="mt-0.5 shrink-0 text-amber-600"
+      class="mt-0.5 shrink-0 text-af-chocolat"
     />
     <div :class="compact ? 'text-[11px] leading-relaxed' : 'text-xs leading-relaxed'">
       <p class="font-semibold">Paiement simulé, phase de test</p>

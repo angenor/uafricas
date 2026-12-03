@@ -2,7 +2,7 @@
   <component
     :is="vers ? LienNuxt : 'article'"
     :to="vers"
-    class="block overflow-hidden rounded-[10px] border border-af-bordure bg-white transition"
+    class="block overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition"
     :class="vers && 'hover:border-af-chocolat'"
   >
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-af-bordure">

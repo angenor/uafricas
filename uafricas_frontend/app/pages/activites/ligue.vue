@@ -631,7 +631,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
             :class="emailsJeu ? 'bg-af-vert' : 'bg-af-bordure'"
             @click="basculerEmails"
           >
-            <span class="absolute top-1 left-1 size-5 rounded-full bg-white shadow transition" :class="emailsJeu ? 'translate-x-5' : ''" />
+            <span class="absolute top-1 left-1 size-5 rounded-full bg-af-surface shadow transition" :class="emailsJeu ? 'translate-x-5' : ''" />
           </button>
         </section>
       </template>

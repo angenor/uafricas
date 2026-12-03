@@ -3,21 +3,21 @@
     <div v-if="url" class="fixed inset-0 z-50 flex items-center justify-center">
       <!-- Overlay -->
       <div
-        class="absolute inset-0 bg-black/70 backdrop-blur-xs"
+        class="absolute inset-0 bg-black/70"
         @click="$emit('close')"
       ></div>
 
       <!-- Modal content - Full height -->
       <div class="relative w-full h-full max-w-5xl mx-auto my-8 animate-zoomIn">
-        <div class="bg-white rounded-xl overflow-hidden shadow-2xl h-full flex flex-col">
+        <div class="bg-af-surface rounded-lg overflow-hidden shadow-md h-full flex flex-col">
           <!-- Header -->
-          <div class="bg-gradient-to-r from-custom-chocolat to-amber-800 py-3 px-4 flex items-center justify-between">
+          <div class="py-3 px-4 flex items-center justify-between bg-custom-chocolat">
             <h2 class="text-white font-bold">Visualisation du document</h2>
             <div class="flex space-x-2">
               <button
                 v-if="acces === 'Téléchargeable'"
                 @click="downloadPDF"
-                class="px-3 py-1 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors flex items-center"
+                class="px-3 py-1 bg-af-vert text-white rounded-lg hover:bg-af-vert transition-colors flex items-center"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -26,7 +26,7 @@
               </button>
               <button
                 @click="$emit('close')"
-                class="p-1 hover:bg-red-600/20 rounded-full transition-colors"
+                class="p-1 hover:bg-af-faux/20 rounded-full transition-colors"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -36,7 +36,7 @@
           </div>
 
           <!-- PDF viewer body -->
-          <div class="flex-1 bg-gray-100 overflow-hidden">
+          <div class="flex-1 bg-af-fond overflow-hidden">
             <iframe
               :src="`${url}#toolbar=0`"
               class="w-full h-full"
@@ -45,9 +45,9 @@
           </div>
 
           <!-- Page navigation footer -->
-          <div class="bg-gray-100 border-t border-gray-200 px-4 py-3 flex justify-between items-center">
+          <div class="bg-af-fond border-t border-af-bordure px-4 py-3 flex justify-between items-center">
             <button
-              class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center"
+              class="px-4 py-2 bg-af-bordure text-af-corps rounded-lg hover:bg-af-bordure transition-colors flex items-center"
               @click="previousPage"
             >
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -55,11 +55,11 @@
               </svg>
               Page précédente
             </button>
-            <div class="text-gray-600">
+            <div class="text-af-corps">
               Page <span class="font-bold">{{ currentPage }}</span> / <span>{{ totalPages }}</span>
             </div>
             <button
-              class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center"
+              class="px-4 py-2 bg-af-bordure text-af-corps rounded-lg hover:bg-af-bordure transition-colors flex items-center"
               @click="nextPage"
             >
               Page suivante

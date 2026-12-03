@@ -9,11 +9,11 @@
   input,
   textarea,
   select {
-    color: var(--color-gray-900, #111827);
+    color: var(--color-af-encre);
   }
   input::placeholder,
   textarea::placeholder {
-    color: var(--color-gray-400, #9ca3af);
+    color: var(--color-af-atone-2);
   }
 }
 
@@ -24,28 +24,27 @@
      les pages non encore reprises. Les deux jeux cohabitent le temps du chantier ;
      `custom-*` disparaîtra quand le dernier écran sera porté. */
   --color-af-chocolat: #A74916;  /* couleur de marque, titres de section, actions */
-  --color-af-orange: #FF8746;    /* extrémité claire du dégradé, jamais en aplat */
+  --color-af-orange: #FF8746;    /* accent de jeu : pastilles, progression ; texte encre dessus, jamais blanc */
   --color-af-vert: #1C8C1C;      /* badges de catégorie et de région, vérifié */
   --color-af-or: #FFC24B;        /* jeu : étoiles, récompenses, barres de progression */
   --color-af-indigo: #2B2D6E;    /* jeu : défi de la semaine, duels */
-  --color-af-fond: #F5F5F5;      /* ground applicatif */
-  --color-af-surface: #FFFFFF;   /* cartes, barres, modales, champs : ce qui SE POSE sur le ground */
-  --color-af-bordure: #D9D9D9;   /* contours, filets, fonds d'étiquette */
+  --color-af-fond: #F1EADC;      /* papier du carnet : ground de tout le site public */
+  --color-af-surface: #FFFDF8;   /* tirages, cartes, barres, modales, champs : ce qui SE POSE sur le papier */
+  --color-af-bordure: #DDD1BB;   /* filets, contours de tuile */
   --color-af-live: #FF0004;      /* pastille direct, usage unique */
-  --color-af-encre: #16161D;     /* Grey/900 */
-  --color-af-corps: #33363F;     /* Line_icon, texte courant */
-  --color-af-atone: #8B8BA7;     /* Grey/400, métadonnées */
-  --color-af-atone-2: #A8A8BD;   /* Grey/300, placeholders, inactif */
-  --color-af-icone: #222222;     /* fill_icon */
+  --color-af-encre: #2A251E;     /* titres, encre (12,7:1 sur le papier) */
+  --color-af-corps: #4A4238;     /* texte courant (8,3:1) */
+  --color-af-atone: #6E6352;     /* métadonnées, crédits (4,9:1) */
+  --color-af-atone-2: #A39782;   /* inactif, placeholders : jamais du texte à lire */
+  --color-af-icone: #2A251E;     /* icônes pleines */
   --color-af-tampon: #8E2F1A;    /* activités : tampons, cachets (DESIGN.md) */
   --color-af-faux: #B3261E;      /* activités : réponse fausse, toujours doublée d'une icône */
 
-  /* Police de la refonte : Inter, TRANCHÉ. Le gabarit et les composants ont été
-     dimensionnés au pixel contre elle (48/20/17/16/14/12, interlignage 1.4) ;
-     Oswald est condensé et les mêmes titres n'occuperaient plus les mêmes
-     largeurs. Oswald + Open Sans (`--font-display` / `--font-body`) restent en
-     service sur les écrans non encore portés et disparaîtront avec eux. */
-  --font-af: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Direction « Carnet de route » (DESIGN.md), étendue à tout le site public le
+     2026-12-03 : Source Sans 3 pour le texte, Young Serif pour les titres h1–h3
+     (règle `.af-carnet-texte`). Oswald et Open Sans (`--font-display` /
+     `--font-body`) ne restent qu'au back-office. */
+  --font-af: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   /* Univers des activités, direction « Carnet de route » (DESIGN.md). */
   --font-af-titre: "Young Serif", Georgia, serif;
   --font-af-carnet: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
@@ -123,10 +122,10 @@
   }
 }
 
-/* Dégradé primaire de la maquette. Déclaré une fois : il revient sur le bouton
-   principal, le segment actif d'une bascule et le voile des bandeaux de module. */
+/* Ancien dégradé primaire de la maquette, devenu un APLAT chocolat (DESIGN.md :
+   aucun dégradé décoratif). Le nom reste pour ne pas toucher ses ~20 usages. */
 @utility bg-af-degrade {
-  background-image: linear-gradient(90deg, var(--color-af-orange), var(--color-af-chocolat));
+  background-color: var(--color-af-chocolat);
 }
 
 /* Masquer la barre de défilement tout en gardant le défilement actif */
@@ -183,22 +182,13 @@
   color: var(--color-af-encre);
 }
 
-/* ===== Univers des activités : direction « Carnet de route » (DESIGN.md) =====
-   Même mécanisme que `.af-cinema` : la classe redéclare les jetons `af-*`, le
-   sous-arbre bascule sans qu'aucun composant connaisse deux jeux de classes.
-   Les COULEURS vont sur toute la page (papier sous la barre et la navigation) ;
-   les POLICES seulement sur `.af-carnet-texte` (zone principale et rail) : la
-   barre supérieure et la navigation ont été dimensionnées au pixel contre Inter. */
-.af-carnet {
-  --color-af-fond: #F1EADC;      /* papier du carnet */
-  --color-af-surface: #FFFDF8;   /* tirages, cartes, feuilles, champs */
-  --color-af-bordure: #DDD1BB;
-  --color-af-encre: #2A251E;     /* 12,7:1 sur le papier */
-  --color-af-corps: #4A4238;     /* 8,3:1 */
-  --color-af-atone: #6E6352;     /* 4,9:1 : métadonnées, crédits */
-  --color-af-atone-2: #A39782;   /* inactif, jamais du texte à lire */
-  --color-af-icone: #2A251E;
-}
+/* ===== Direction « Carnet de route » (DESIGN.md) ================================
+   Née sur les activités, étendue à tout le site public le 2026-12-03 : ses
+   couleurs sont désormais les valeurs PAR DÉFAUT des jetons `af-*` (@theme
+   ci-dessus). La classe `.af-carnet` ne redéclare donc plus rien ; elle reste
+   posée par les gabarits comme repère. Les POLICES passent par
+   `.af-carnet-texte`, posée sur la racine de chaque gabarit public : jamais sur
+   le back-office, qui garde daisyUI. */
 .af-carnet-texte {
   --font-af: var(--font-af-carnet);
   font-family: var(--font-af-carnet);
@@ -206,6 +196,10 @@
 /* Young Serif n'a qu'une graisse : sans `font-synthesis: none`, les
    `font-bold`/`font-extrabold` des titres existants produiraient un gras
    synthétique baveux. Hors couche, la règle l'emporte sur les utilitaires. */
+/* Écrans hérités (gabarit `default`) : Oswald et Open Sans y étaient posés par
+   `font-display` / `font-body`. Sous le carnet, ils prennent ses deux polices. */
+.af-carnet-texte .font-display { font-family: var(--font-af-titre); font-weight: 400; font-synthesis: none; }
+.af-carnet-texte .font-body { font-family: var(--font-af-carnet); }
 .af-carnet-texte :is(h1, h2, h3) {
   font-family: var(--font-af-titre);
   font-weight: 400;

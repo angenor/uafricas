@@ -151,7 +151,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
                 aria-hidden="true"
               >{{ peuple(c).charAt(0) }}</span>
               <span class="text-[17px]/[1.2] font-bold sm:text-[20px]">{{ peuple(c) }}</span>
-              <span v-if="joute.mon_camp === c" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-af-encre">Votre camp</span>
+              <span v-if="joute.mon_camp === c" class="rounded-full bg-af-surface px-2.5 py-0.5 text-[11px] font-bold text-af-encre">Votre camp</span>
             </div>
             <div class="order-2 flex flex-col items-center">
               <span class="text-[44px]/[1] font-bold tabular-nums sm:text-[56px]/[1]">{{ joute.score.a }} – {{ joute.score.b }}</span>

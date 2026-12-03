@@ -100,9 +100,9 @@ onMounted(async () => {
             v-for="espace in ESPACES"
             :key="espace.titre"
             :to="espace.vers"
-            class="group flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-white p-6 transition hover:border-af-chocolat"
+            class="group flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-6 transition hover:border-af-chocolat"
           >
-            <font-awesome-icon :icon="espace.icone" class="size-8 text-af-chocolat transition group-hover:scale-110" />
+            <font-awesome-icon :icon="espace.icone" class="size-8 text-af-chocolat transition" />
             <h3 class="text-[17px]/[1.4] font-bold text-af-encre">{{ espace.titre }}</h3>
             <p class="text-[14px]/[1.4] text-af-corps">{{ espace.description }}</p>
             <span class="mt-auto flex items-center gap-2 pt-2 text-[14px]/[1.4] font-bold text-af-chocolat">
@@ -117,7 +117,7 @@ onMounted(async () => {
         <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">Dernières contributions</h2>
 
         <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+          <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
         </div>
 
         <div v-else-if="dernieresContributions.length" class="grid gap-5 sm:grid-cols-2">
@@ -128,7 +128,7 @@ onMounted(async () => {
           />
         </div>
 
-        <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-comments" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune contribution pour le moment</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">

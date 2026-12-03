@@ -73,7 +73,7 @@ const dureeLisible = (minutes: number | null) =>
               :src="episode.image_couverture_url"
               :alt="episode.titre"
               loading="lazy"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              class="w-full h-full object-cover transition-transform duration-300"
             >
             <span v-else class="w-full h-full flex items-center justify-center">
               <font-awesome-icon :icon="['fas', 'play']" class="text-af-atone-2" />

@@ -256,10 +256,10 @@ onMounted(chargerContributions)
       </p>
 
       <div v-if="chargement" class="flex flex-col gap-5">
-        <div v-for="n in 3" :key="n" class="h-52 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 3" :key="n" class="h-52 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="erreurChargement" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="erreurChargement" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Impossible de charger les contributions</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreurChargement }}</p>
@@ -268,7 +268,7 @@ onMounted(chargerContributions)
         </AfricansBouton>
       </div>
 
-      <div v-else-if="!contributionsFiltrees.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="!contributionsFiltrees.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun résultat trouvé</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -304,10 +304,10 @@ onMounted(chargerContributions)
               v-for="(img, idx) in imagesPreuves(contribution)"
               :key="img"
               type="button"
-              class="size-20 cursor-zoom-in overflow-hidden rounded-[10px] border border-af-bordure"
+              class="size-20 cursor-zoom-in overflow-hidden rounded-lg border border-af-bordure"
               @click.stop="ouvrirViewer(imagesPreuves(contribution), idx)"
             >
-              <img :src="img" alt="Preuve" class="size-full object-cover transition hover:scale-105" />
+              <img :src="img" alt="Preuve" class="size-full object-cover transition" />
             </button>
             <a
               v-for="pdf in pdfsPreuves(contribution)"
@@ -315,7 +315,7 @@ onMounted(chargerContributions)
               :href="pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex size-20 flex-col items-center justify-center gap-1 rounded-[10px] border border-af-bordure bg-af-fond text-af-live transition hover:border-af-live"
+              class="flex size-20 flex-col items-center justify-center gap-1 rounded-lg border border-af-bordure bg-af-fond text-af-live transition hover:border-af-live"
               @click.stop
             >
               <font-awesome-icon icon="fa-solid fa-file-pdf" class="text-2xl" />
@@ -358,7 +358,7 @@ onMounted(chargerContributions)
               v-model="recherche"
               type="search"
               placeholder="Rechercher…"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 
@@ -366,7 +366,7 @@ onMounted(chargerContributions)
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
             <select
               v-model="paysSelectionne"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Tous les territoires</option>
               <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ pays }}</option>

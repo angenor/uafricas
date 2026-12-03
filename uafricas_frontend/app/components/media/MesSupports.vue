@@ -259,7 +259,7 @@ const dateFormatee = (iso: string) =>
         </NuxtLink>
         <NuxtLink
           to="/mon-compte/invitations-medias"
-          class="rounded-full border border-af-bordure bg-white px-5 py-2 font-medium text-af-corps transition-colors hover:bg-af-fond"
+          class="rounded-full border border-af-bordure bg-af-surface px-5 py-2 font-medium text-af-corps transition-colors hover:bg-af-fond"
         >
           Mes invitations
         </NuxtLink>
@@ -311,7 +311,7 @@ const dateFormatee = (iso: string) =>
       <li
         v-for="detenteur in supports"
         :key="detenteur.id"
-        class="bg-white rounded-xl shadow-sm border border-af-bordure overflow-hidden"
+        class="bg-af-surface rounded-lg shadow-sm border border-af-bordure overflow-hidden"
       >
         <div class="p-5">
           <div class="flex items-start gap-4">
@@ -351,7 +351,7 @@ const dateFormatee = (iso: string) =>
             <NuxtLink
               v-if="lienPublic(detenteur)"
               :to="lienPublic(detenteur)!"
-              class="inline-flex items-center gap-2 rounded-full border border-af-bordure bg-white px-4 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond"
+              class="inline-flex items-center gap-2 rounded-full border border-af-bordure bg-af-surface px-4 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond"
             >
               <font-awesome-icon :icon="['fas', 'eye']" class="w-3.5 h-3.5" />
               Voir la page publique
@@ -361,7 +361,7 @@ const dateFormatee = (iso: string) =>
               type="button"
               class="inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
               :class="gestionOuverte === detenteur.id
-                ? 'bg-gray-800 text-af-encre'
+                ? 'bg-af-encre text-af-encre'
                 : 'bg-af-chocolat text-white hover:bg-af-chocolat/90'"
               :aria-expanded="gestionOuverte === detenteur.id"
               @click="basculerGestion(detenteur)"
@@ -400,7 +400,7 @@ const dateFormatee = (iso: string) =>
               <li
                 v-for="emission in emissionsParSupport[detenteur.support_id]"
                 :key="emission.id"
-                class="rounded-lg border border-af-bordure bg-white"
+                class="rounded-lg border border-af-bordure bg-af-surface"
               >
                 <div class="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div class="min-w-0">
@@ -477,7 +477,7 @@ const dateFormatee = (iso: string) =>
                 ? 'Thématique du support'
                 : 'Thématiques &amp; couverture' }}
             </h3>
-            <div class="space-y-5 rounded-lg border border-af-bordure bg-white p-4">
+            <div class="space-y-5 rounded-lg border border-af-bordure bg-af-surface p-4">
               <MediaSelecteurThematiques
                 :model-value="ficheParSupport[detenteur.support_id]!.thematiques"
                 :options="thematiquesRef"
@@ -570,7 +570,7 @@ const dateFormatee = (iso: string) =>
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
       @click.self="creationPour = null"
     >
-      <div class="w-full max-w-md rounded-xl bg-white p-6">
+      <div class="w-full max-w-md rounded-lg bg-af-surface p-6">
         <h3 class="font-oswald text-xl font-bold text-af-encre mb-1">Nouveau programme</h3>
         <p class="text-sm text-af-atone mb-4">
           Sur {{ creationPour.support_nom }}. Le programme est créé en brouillon ;

@@ -106,24 +106,24 @@ onBeforeUnmount(() => {
       <!-- CIBLE (placeholder) : prompt d'acceptation -->
       <div
         v-if="estCible"
-        class="rounded-2xl bg-white text-gray-900 shadow-2xl border border-amber-200 overflow-hidden"
+        class="rounded-lg bg-af-surface text-af-encre shadow-md border border-af-or/40 overflow-hidden"
       >
         <div class="px-5 py-4">
           <div class="flex items-start gap-3">
             <div
-              class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"
+              class="w-10 h-10 rounded-full bg-af-or/15 text-af-chocolat flex items-center justify-center shrink-0"
             >
               <font-awesome-icon :icon="['fas', 'user-shield']" class="w-5 h-5" />
             </div>
             <div class="min-w-0">
               <p class="font-semibold text-sm">Passation de modération</p>
-              <p class="text-sm text-gray-600 mt-0.5">
+              <p class="text-sm text-af-corps mt-0.5">
                 <span class="font-medium">{{ demandeurNom }}</span>, modérateur désigné,
                 vient d'entrer. Souhaitez-vous lui transmettre la modération ?
               </p>
-              <p class="text-xs text-gray-400 mt-1">
+              <p class="text-xs text-af-atone mt-1">
                 Sans réponse, elle lui sera transmise dans
-                <span class="font-mono font-semibold text-amber-600">{{ minuteur }}</span>.
+                <span class="font-mono font-semibold text-af-chocolat">{{ minuteur }}</span>.
               </p>
             </div>
           </div>
@@ -139,9 +139,9 @@ onBeforeUnmount(() => {
             </button>
           </div>
         </div>
-        <div class="h-1 bg-amber-100">
+        <div class="h-1 bg-af-or/15">
           <div
-            class="h-full bg-amber-400 transition-[width] duration-500 ease-linear"
+            class="h-full bg-af-or transition-[width] duration-500 ease-linear"
             :style="{ width: `${pourcentageRestant}%` }"
           />
         </div>
@@ -150,16 +150,16 @@ onBeforeUnmount(() => {
       <!-- DEMANDEUR (modérateur désigné entrant) : bannière d'attente -->
       <div
         v-else
-        class="rounded-2xl bg-gray-900/95 text-white shadow-2xl border border-white/10 px-5 py-3"
+        class="rounded-lg bg-af-encre/95 text-white shadow-md border border-white/10 px-5 py-3"
       >
         <div class="flex items-center gap-3">
           <font-awesome-icon
             :icon="['fas', 'hourglass-half']"
-            class="w-4 h-4 text-amber-300 animate-pulse shrink-0"
+            class="w-4 h-4 text-af-or animate-pulse shrink-0"
           />
           <p class="text-sm flex-1">
             Demande de modération envoyée au démarreur. Promotion automatique dans
-            <span class="font-mono font-semibold text-amber-300">{{ minuteur }}</span>.
+            <span class="font-mono font-semibold text-af-or">{{ minuteur }}</span>.
           </p>
         </div>
       </div>

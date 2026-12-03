@@ -150,19 +150,19 @@ const proposerSavoir = () => {
       </div>
 
       <!-- Bloc « Infos pratiques » : champs structurés contribuables par tous -->
-      <div class="bg-white rounded-lg shadow-sm p-5 mb-6">
+      <div class="bg-af-surface rounded-lg shadow-sm p-5 mb-6">
         <h3 class="text-[17px]/[1.4] font-bold text-af-encre mb-1">Infos pratiques</h3>
-        <p class="text-sm text-gray-500 mb-5">
+        <p class="text-sm text-af-atone mb-5">
           L'essentiel à connaître avant de partir. Chaque information peut être proposée ou corrigée par la communauté (validation par un administrateur).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
           <div
             v-for="info in infosVoyage"
             :key="info.section"
-            class="border-b border-gray-100 pb-4"
+            class="border-b border-af-bordure pb-4"
           >
             <div class="flex items-start justify-between gap-3">
-              <h4 class="text-sm font-medium text-gray-500">{{ info.label }}</h4>
+              <h4 class="text-sm font-medium text-af-atone">{{ info.label }}</h4>
               <button
                 type="button"
                 class="shrink-0 inline-flex items-center gap-1 text-[12px]/[1.4] font-bold text-af-corps transition hover:text-af-chocolat"
@@ -174,10 +174,10 @@ const proposerSavoir = () => {
                 {{ info.valeur ? 'Modifier' : 'Contribuer' }}
               </button>
             </div>
-            <p v-if="info.valeur" class="mt-1 text-sm text-gray-800 leading-relaxed whitespace-pre-line">
+            <p v-if="info.valeur" class="mt-1 text-sm text-af-encre leading-relaxed whitespace-pre-line">
               {{ info.valeur }}
             </p>
-            <p v-else class="mt-1 text-sm italic text-gray-400">
+            <p v-else class="mt-1 text-sm italic text-af-atone">
               Non renseigné : proposez cette information.
             </p>
           </div>
@@ -185,12 +185,12 @@ const proposerSavoir = () => {
       </div>
 
       <div v-if="chargement" class="space-y-3">
-        <div v-for="n in 4" :key="n" class="bg-white rounded-lg h-16 animate-pulse" />
+        <div v-for="n in 4" :key="n" class="bg-af-surface rounded-lg h-16 animate-pulse" />
       </div>
 
       <div
         v-else-if="savoirs.length === 0"
-        class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+        class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
       >
         <p class="text-[14px]/[1.4] text-af-corps">Aucun savoir pratique pour l'instant.</p>
       </div>
@@ -199,22 +199,22 @@ const proposerSavoir = () => {
         <div
           v-for="cat in categories"
           :key="cat.value"
-          class="bg-white rounded-lg overflow-hidden shadow-sm"
+          class="bg-af-surface rounded-lg overflow-hidden shadow-sm"
         >
           <button
             v-if="savoirsParCategorie[cat.value] && savoirsParCategorie[cat.value]!.length > 0"
             type="button"
-            class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition-colors"
+            class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-af-fond transition-colors"
             @click="basculerCategorie(cat.value)"
           >
             <span class="text-[17px]/[1.4] font-bold text-af-encre">
               {{ cat.label }}
-              <span class="ml-2 text-sm font-normal text-gray-500">
+              <span class="ml-2 text-sm font-normal text-af-atone">
                 ({{ savoirsParCategorie[cat.value]!.length }})
               </span>
             </span>
             <svg
-              class="w-5 h-5 text-gray-500 transition-transform"
+              class="w-5 h-5 text-af-atone transition-transform"
               :class="{ 'rotate-180': categorieOuverte === cat.value }"
               fill="none"
               stroke="currentColor"
@@ -226,7 +226,7 @@ const proposerSavoir = () => {
 
           <div
             v-if="categorieOuverte === cat.value && savoirsParCategorie[cat.value]"
-            class="border-t border-gray-200 divide-y divide-gray-100"
+            class="border-t border-af-bordure divide-y divide-af-bordure"
           >
             <article
               v-for="s in savoirsParCategorie[cat.value]"

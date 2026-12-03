@@ -77,7 +77,7 @@
 
       <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-af-fond px-3.5 py-2.5">
         <input v-model="enDirect" type="checkbox" class="peer sr-only">
-        <span class="relative h-6 w-11 shrink-0 rounded-full bg-af-bordure transition peer-checked:bg-af-orange peer-focus-visible:outline-2 peer-focus-visible:outline-af-chocolat after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true" />
+        <span class="relative h-6 w-11 shrink-0 rounded-full bg-af-bordure transition peer-checked:bg-af-orange peer-focus-visible:outline-2 peer-focus-visible:outline-af-chocolat after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-af-surface after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true" />
         <span class="flex flex-col">
           <span class="text-[14px] font-bold text-af-encre"><font-awesome-icon icon="fa-solid fa-bolt" class="text-af-chocolat" /> Jouer en direct</span>
           <span class="text-[12.5px] text-af-atone">{{ enDirect ? 'Au même moment : votre ami a quelques minutes pour accepter.' : 'Sinon, chacun joue quand il veut, dans les 48 h.' }}</span>

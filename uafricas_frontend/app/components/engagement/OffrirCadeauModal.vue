@@ -196,7 +196,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             class="flex flex-col items-center gap-1.5 rounded-lg border-2 px-3 py-3 text-center transition active:scale-95"
             :class="cadeauChoisi?.id === c.id
               ? 'border-af-vert bg-af-vert/5'
-              : 'border-af-bordure bg-white hover:border-af-chocolat'"
+              : 'border-af-bordure bg-af-surface hover:border-af-chocolat'"
             @click="cadeauChoisi = c"
           >
             <font-awesome-icon :icon="`fa-solid fa-${c.icone || 'gift'}`" class="text-2xl text-af-chocolat" />

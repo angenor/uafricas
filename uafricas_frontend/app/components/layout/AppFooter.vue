@@ -1,5 +1,5 @@
 <template>
-  <footer class="bg-white text-gray-800">
+  <footer class="bg-af-surface text-af-encre">
     <div class="container mx-auto px-6 md:px-12 py-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
 
@@ -8,7 +8,7 @@
           <NuxtLink to="/">
             <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo_uafracas.png" alt="AfricanS Logo" />
           </NuxtLink>
-          <p class="mt-3 text-sm text-gray-500 text-center md:text-left max-w-xs">
+          <p class="mt-3 text-sm text-af-atone text-center md:text-left max-w-xs">
             Afrique, une Nation pour le développement durable.
           </p>
         </div>
@@ -20,7 +20,7 @@
             <li v-for="lien in liensRapides" :key="lien.to">
               <NuxtLink
                 :to="lien.to"
-                class="text-sm text-gray-600 hover:text-custom-green transition-colors flex items-center gap-2"
+                class="text-sm text-af-corps hover:text-custom-green transition-colors flex items-center gap-2"
               >
                 <font-awesome-icon :icon="lien.icone" class="w-3.5 h-3.5 text-custom-chocolat/60" />
                 {{ lien.label }}
@@ -33,7 +33,7 @@
         <div>
           <h3 class="text-custom-chocolat font-semibold text-lg mb-4 font-display">Contact</h3>
           <div class="space-y-3 mb-6">
-            <a href="mailto:uafricas@gmail.com" class="flex items-center gap-2.5 text-sm text-gray-600 hover:text-custom-green transition-colors">
+            <a href="mailto:uafricas@gmail.com" class="flex items-center gap-2.5 text-sm text-af-corps hover:text-custom-green transition-colors">
               <font-awesome-icon icon="fa-solid fa-envelope" class="w-4 h-4 text-custom-chocolat/60" />
               uafricas@gmail.com
             </a>
@@ -96,10 +96,10 @@ const liensRapides = [
  * une sont affichés — renseigner `url` suffit à rallumer un réseau.
  */
 const reseauxSociaux = [
-  { nom: 'Facebook', icone: 'facebook', bg: 'bg-blue-600', url: '' },
-  { nom: 'Twitter', icone: 'twitter', bg: 'bg-sky-500', url: '' },
-  { nom: 'LinkedIn', icone: 'linkedin', bg: 'bg-blue-700', url: '' },
-  { nom: 'Instagram', icone: 'instagram', bg: 'bg-pink-600', url: '' },
-  { nom: 'YouTube', icone: 'youtube', bg: 'bg-red-600', url: '' },
+  { nom: 'Facebook', icone: 'facebook', bg: 'bg-af-indigo', url: '' },
+  { nom: 'Twitter', icone: 'twitter', bg: 'bg-af-indigo', url: '' },
+  { nom: 'LinkedIn', icone: 'linkedin', bg: 'bg-af-indigo', url: '' },
+  { nom: 'Instagram', icone: 'instagram', bg: 'bg-af-faux', url: '' },
+  { nom: 'YouTube', icone: 'youtube', bg: 'bg-af-faux', url: '' },
 ].filter(r => r.url)
 </script>

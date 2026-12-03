@@ -21,7 +21,7 @@
 useHead({
   title: 'Découvrir AfricanS',
   meta: [
-    { name: 'description', content: "AfricanS, Africains, afrodescendants, Nation et développement soutenable. Découvrez l'écosystème d'applications panafricain." }
+    { name: 'description', content: "AfricanS, Africains, afrodescendants, Nation et développement soutenable. L'écosystème d'applications panafricain." }
   ]
 })
 </script>

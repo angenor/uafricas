@@ -12,14 +12,14 @@
         <p class="mt-1 text-[14px]/[1.5] text-af-corps">Vous avez été recommandé(e) pour accompagner certaines salles Afrolang. Acceptez ou refusez chaque proposition.</p>
       </header>
       <!-- Filtres -->
-      <div class="bg-white rounded-2xl shadow-sm border border-af-bordure p-4 mb-6 flex flex-wrap gap-2">
+      <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-4 mb-6 flex flex-wrap gap-2">
         <button v-for="f in filtres"
                 :key="f.code ?? 'tous'"
                 type="button"
                 class="px-3 py-1.5 text-sm rounded-full border transition-colors"
                 :class="statutFiltre === f.code
                   ? 'bg-af-chocolat text-white border-af-chocolat'
-                  : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat hover:text-af-chocolat'"
+                  : 'bg-af-surface text-af-corps border-af-bordure hover:border-af-chocolat hover:text-af-chocolat'"
                 @click="statutFiltre = f.code; page = 1; recharger()">
           {{ f.libelle }}
         </button>
@@ -30,7 +30,7 @@
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-2xl text-af-chocolat mb-3" />
         <p>Chargement…</p>
       </div>
-      <div v-else-if="recommandations.length === 0" class="text-center py-12 text-sm text-af-atone bg-white rounded-2xl border border-af-bordure">
+      <div v-else-if="recommandations.length === 0" class="text-center py-12 text-sm text-af-atone bg-af-surface rounded-lg border border-af-bordure">
         <font-awesome-icon icon="fa-regular fa-envelope-open" class="text-4xl text-af-atone-2 mb-3" />
         <p>Aucune recommandation à afficher.</p>
       </div>

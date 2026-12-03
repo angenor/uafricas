@@ -27,10 +27,10 @@
     </template>
 
     <div v-if="chargement && !evenement" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!evenement" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!evenement" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Événement introuvable</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur || "Il a peut-être été annulé ou retiré." }}</p>
@@ -44,7 +44,7 @@
            seule chose que le visiteur cherche. -->
       <div
         v-if="etatDirect && etatDirect.statut_direct === 'en_direct'"
-        class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-live/40 bg-af-live/5 p-5"
+        class="flex flex-wrap items-center gap-4 rounded-lg border border-af-live/40 bg-af-live/5 p-5"
       >
         <span class="flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-live">
           <span class="size-2.5 animate-pulse rounded-full bg-af-live" />
@@ -79,7 +79,7 @@
 
       <div
         v-else-if="etatDirect && etatDirect.statut_direct === 'en_attente' && etatDirect.peut_ouvrir"
-        class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/5 p-5"
+        class="flex flex-wrap items-center gap-4 rounded-lg border border-af-chocolat/30 bg-af-chocolat/5 p-5"
       >
         <span class="text-[14px]/[1.4] text-af-corps">Le direct n'est pas encore ouvert.</span>
         <AfricansBouton class="ml-auto" icone="fa-solid fa-video" @click="rejoindreLeDirect">
@@ -89,7 +89,7 @@
 
       <p
         v-else-if="etatDirect && etatDirect.statut_direct === 'termine'"
-        class="rounded-[10px] border border-af-bordure bg-white p-5 text-[14px]/[1.4] text-af-corps"
+        class="rounded-lg border border-af-bordure bg-af-surface p-5 text-[14px]/[1.4] text-af-corps"
       >
         Le direct de cet événement est terminé.
       </p>
@@ -169,7 +169,7 @@
       </AfricansAccordeon>
 
       <AfricansAccordeon v-if="estTermine && enregistrementUrl" titre="Rediffusion" icone="fa-solid fa-play" par-defaut-ouvert>
-        <div v-if="enregistrementEmbed" class="aspect-video w-full overflow-hidden rounded-[10px]">
+        <div v-if="enregistrementEmbed" class="aspect-video w-full overflow-hidden rounded-lg">
           <iframe
             :src="enregistrementEmbed"
             class="size-full"
@@ -396,8 +396,8 @@ useHead(() => {
 
 const badgeFormatClasses = computed(() => {
   const type = evenement.value?.type || ''
-  if (type.includes('ligne')) return 'bg-blue-600'
-  if (type.includes('Hybride') || type.includes('hybride')) return 'bg-purple-600'
+  if (type.includes('ligne')) return 'bg-af-indigo'
+  if (type.includes('Hybride') || type.includes('hybride')) return 'bg-af-indigo'
   return 'bg-custom-chocolat'
 })
 
@@ -410,11 +410,11 @@ const formatIcon = computed(() => {
 
 const badgeStatutClasses = computed(() => {
   switch (evenement.value?.statut) {
-    case 'a_venir': return 'bg-green-100 text-green-700'
-    case 'en_cours': return 'bg-blue-100 text-blue-700'
-    case 'termine': return 'bg-gray-200 text-gray-600'
-    case 'annule': return 'bg-red-100 text-red-700'
-    default: return 'bg-gray-200 text-gray-600'
+    case 'a_venir': return 'bg-af-vert/10 text-af-vert'
+    case 'en_cours': return 'bg-af-indigo/10 text-af-indigo'
+    case 'termine': return 'bg-af-bordure text-af-corps'
+    case 'annule': return 'bg-af-faux/10 text-af-faux'
+    default: return 'bg-af-bordure text-af-corps'
   }
 })
 

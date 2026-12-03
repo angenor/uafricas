@@ -35,7 +35,7 @@
       </div>
 
       <!-- Vide -->
-      <div v-else-if="annonces.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-xs">
+      <div v-else-if="annonces.length === 0" class="text-center py-16 bg-af-surface rounded-lg shadow-xs">
         <font-awesome-icon :icon="['far', 'heart']" class="w-16 h-16 text-af-atone-2 mx-auto mb-4" />
         <h3 class="text-lg font-semibold text-af-corps mb-2">Aucun favori</h3>
         <p class="text-af-atone mb-4">Parcourez le marché et ajoutez des annonces à vos favoris.</p>

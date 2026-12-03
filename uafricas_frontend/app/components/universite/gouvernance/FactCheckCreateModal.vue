@@ -44,7 +44,7 @@
               class="flex items-start gap-2 rounded-lg border-2 px-3 py-2.5 text-left text-[12px] font-bold transition"
               :class="form.type_publication === t.value
                 ? 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat'
-                : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
+                : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat'"
               @click="form.type_publication = t.value"
             >
               <font-awesome-icon :icon="t.icon" class="mt-0.5" />
@@ -78,7 +78,7 @@
             <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">Preuve (photo ou PDF)</p>
             <div v-if="!preuveUrl" class="flex flex-wrap items-center gap-3">
               <label
-                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-white px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-af-surface px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
                 :class="televersementEnCours && 'cursor-not-allowed opacity-50'"
               >
                 <font-awesome-icon
@@ -123,7 +123,7 @@
               :key="v.value"
               type="button"
               class="rounded-lg border-2 px-3 py-2 text-[12px] font-bold transition"
-              :class="form.verdict === v.value ? v.activeClass : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
+              :class="form.verdict === v.value ? v.activeClass : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat'"
               @click="form.verdict = form.verdict === v.value ? undefined : v.value"
             >
               <font-awesome-icon :icon="v.icon" class="mr-1" />
@@ -170,7 +170,7 @@
             <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">Image illustrative</p>
             <div v-if="!imageApercu" class="flex flex-wrap items-center gap-3">
               <label
-                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-white px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-af-surface px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
                 :class="imageEnCours && 'cursor-not-allowed opacity-50'"
               >
                 <font-awesome-icon

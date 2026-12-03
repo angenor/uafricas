@@ -7,8 +7,8 @@
         :key="annee"
         @click="emit('update:anneeSelected', annee)"
         :class="[
-          'bg-custom-chocolat rounded-full text-white px-3 py-1 hover:scale-105 transition-all text-sm',
-          anneeSelected === annee ? 'ring-2 ring-offset-2 ring-custom-chocolat' : ''
+          'bg-custom-chocolat rounded-full text-white px-3 py-1 transition-all text-sm',
+          anneeSelected === annee ? 'ring-2 ring-offset-1 ring-custom-chocolat' : ''
         ]"
       >
         {{ annee }}
@@ -20,7 +20,7 @@
       <select
         :value="filtreType"
         @change="emit('update:filtreType', ($event.target as HTMLSelectElement).value)"
-        class="rounded-md border border-custom-chocolat bg-white px-3 py-1 text-sm focus:outline-hidden focus:ring-2 focus:ring-custom-chocolat"
+        class="rounded-md border border-custom-chocolat bg-af-surface px-3 py-1 text-sm focus:outline-hidden focus:ring-2 focus:ring-custom-chocolat"
       >
         <option v-for="type in TYPES_EVENEMENT" :key="type.value" :value="type.value">
           {{ type.label }}
@@ -38,7 +38,7 @@
             'px-3 py-1 whitespace-nowrap transition-colors',
             (filtreZone ?? 'tout') === option.value
               ? 'bg-custom-chocolat text-white'
-              : 'bg-white text-custom-chocolat hover:bg-custom-chocolat/10',
+              : 'bg-af-surface text-custom-chocolat hover:bg-custom-chocolat/10',
           ]"
         >
           {{ option.label }}
@@ -54,7 +54,7 @@
         v-if="(filtreZone ?? 'tout') !== 'hors_afrique'"
         :value="filtrePays"
         @change="emit('update:filtrePays', ($event.target as HTMLSelectElement).value)"
-        class="rounded-md border border-custom-chocolat bg-white px-3 py-1 text-sm focus:outline-hidden focus:ring-2 focus:ring-custom-chocolat"
+        class="rounded-md border border-custom-chocolat bg-af-surface px-3 py-1 text-sm focus:outline-hidden focus:ring-2 focus:ring-custom-chocolat"
       >
         <option value="">Tous les territoires</option>
         <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">

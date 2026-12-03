@@ -17,7 +17,7 @@ definePageMeta({ layout: false })
 useHead({
   title: 'Actions | AfricanS',
   meta: [
-    { name: 'description', content: "Découvrez nos initiatives pour l'Afrique" }],
+    { name: 'description', content: "Nos initiatives pour l'Afrique" }],
 })
 
 const LienNuxt = resolveComponent('NuxtLink')
@@ -49,16 +49,16 @@ const LienNuxt = resolveComponent('NuxtLink')
         v-for="card in actionCards"
         :key="card.id"
         :to="card.link ?? undefined"
-        class="group relative block h-72 overflow-hidden rounded-[10px] border border-af-bordure"
+        class="group relative block h-72 overflow-hidden rounded-lg border border-af-bordure"
         :class="card.link ? 'transition hover:border-af-chocolat' : 'cursor-default'"
       >
         <img
           :src="card.image"
           alt=""
-          class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+          class="absolute inset-0 size-full object-cover transition-transform duration-700"
           loading="lazy"
         />
-        <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
+        <div class="absolute inset-0 bg-black/50" />
 
         <span
           class="absolute top-4 right-4 grid size-12 place-items-center rounded-full text-white"

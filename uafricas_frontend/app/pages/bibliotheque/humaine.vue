@@ -26,7 +26,7 @@ definePageMeta({ layout: false })
 useHead({
   title: 'Humantech : Bibliothèques humaines | AfricanS',
   meta: [
-    { name: 'description', content: 'Découvrez les personnes-livres et partagez des histoires vivantes.' }],
+    { name: 'description', content: 'Les personnes-livres et leurs histoires, à écouter et à partager.' }],
 })
 
 const userStore = useUserStore()
@@ -196,7 +196,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
       <template v-if="maDemande">
         <div
           v-if="maDemande.statut === 'en_attente'"
-          class="flex items-start gap-3 rounded-[10px] border border-af-bordure bg-af-fond p-4"
+          class="flex items-start gap-3 rounded-lg border border-af-bordure bg-af-fond p-4"
         >
           <font-awesome-icon icon="fa-solid fa-clock" class="mt-0.5 shrink-0 text-af-chocolat" />
           <div>
@@ -209,7 +209,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
 
         <div
           v-else-if="maDemande.statut === 'valide'"
-          class="flex items-start gap-3 rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-4"
+          class="flex items-start gap-3 rounded-lg border border-af-vert/30 bg-af-vert/5 p-4"
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 shrink-0 text-af-vert" />
           <div>
@@ -222,7 +222,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
 
         <div
           v-else-if="maDemande.statut === 'rejete'"
-          class="flex items-start gap-3 rounded-[10px] border border-af-live/30 bg-af-live/5 p-4"
+          class="flex items-start gap-3 rounded-lg border border-af-live/30 bg-af-live/5 p-4"
         >
           <font-awesome-icon icon="fa-solid fa-circle-xmark" class="mt-0.5 shrink-0 text-af-live" />
           <div>
@@ -247,7 +247,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
           v-model="searchQuery"
           type="search"
           placeholder="Nom, spécialité, mot-clé…"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 
@@ -266,10 +266,10 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <p v-else-if="erreur" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
+      <p v-else-if="erreur" role="alert" class="flex items-center gap-2 rounded-lg bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreur }}
       </p>
@@ -280,7 +280,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
             v-for="biblio in biblios"
             :key="biblio.id"
             :to="`/profil/${biblio.userId}`"
-            class="group flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-white p-5 transition hover:border-af-chocolat"
+            class="group flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat"
           >
             <div class="flex items-start gap-4">
               <img
@@ -329,8 +329,8 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
             v-for="p in totalPages"
             :key="p"
             type="button"
-            class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-            :class="p === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+            class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+            :class="p === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
             :aria-current="p === currentPage ? 'page' : undefined"
             @click="changerPage(p)"
           >
@@ -339,7 +339,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
         </nav>
       </template>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-chalkboard-user" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune bibliothèque humaine trouvée</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -392,7 +392,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
           <span class="text-[14px]/[1.4] font-bold">Territoire d'origine</span>
           <select
             v-model="formInscription.pays"
-            class="h-11 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
             <option value="">Sélectionner un territoire</option>
             <option v-for="p in PAYS" :key="p" :value="p">{{ p }}</option>
@@ -410,7 +410,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
 
         <div class="flex flex-col gap-2">
           <p class="text-[14px]/[1.4] font-bold">Spécialités <span class="text-af-live">*</span></p>
-          <div class="flex max-h-48 flex-col overflow-y-auto rounded-[10px] border border-af-bordure p-2">
+          <div class="flex max-h-48 flex-col overflow-y-auto rounded-lg border border-af-bordure p-2">
             <label
               v-for="spec in specialitesDisponibles"
               :key="spec.id"

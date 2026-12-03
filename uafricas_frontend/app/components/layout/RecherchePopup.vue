@@ -10,7 +10,7 @@
     >
       <div
         v-if="ouvert"
-        class="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm flex items-start justify-center pt-[10vh] sm:pt-[15vh] px-4"
+        class="fixed inset-0 z-[60] bg-black/40 flex items-start justify-center pt-[10vh] sm:pt-[15vh] px-4"
         @click.self="emit('fermer')"
         @keydown.escape="emit('fermer')"
       >
@@ -25,7 +25,7 @@
         >
           <div
             v-if="ouvert"
-            class="w-full max-w-2xl bg-white/70 backdrop-blur-xl border border-white/30 rounded-2xl shadow-2xl overflow-hidden"
+            class="w-full max-w-2xl bg-white/70 border border-white/30 rounded-lg shadow-md overflow-hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Recherche globale"
@@ -41,7 +41,7 @@
                 v-model="termeRecherche"
                 type="text"
                 placeholder="Rechercher sur AfricanS..."
-                class="flex-1 bg-transparent text-gray-800 placeholder-gray-400 text-lg outline-none font-body"
+                class="flex-1 bg-transparent text-af-encre placeholder-af-atone-2 text-lg outline-none font-body"
                 autocomplete="off"
                 aria-label="Terme de recherche"
                 @keydown.down.prevent="naviguerBas"
@@ -55,14 +55,14 @@
               />
               <kbd
                 v-if="!termeRecherche"
-                class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-gray-400 bg-gray-100/50 border border-gray-200/50 rounded-md font-body"
+                class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-af-atone bg-af-fond/50 border border-af-bordure/50 rounded-md font-body"
               >
                 ESC
               </kbd>
               <button
                 v-else
                 @click="viderRecherche"
-                class="p-1 text-gray-400 hover:text-gray-600 transition-colors flex-shrink-0"
+                class="p-1 text-af-atone hover:text-af-corps transition-colors flex-shrink-0"
                 aria-label="Effacer la recherche"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -74,12 +74,12 @@
               <!-- Recherches recentes -->
               <div v-if="!termeRecherche && recherchesRecentes.length > 0" class="p-4">
                 <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
+                  <h3 class="text-xs font-semibold text-af-atone uppercase tracking-wide">
                     Recherches récentes
                   </h3>
                   <button
                     @click="viderRecherchesRecentes"
-                    class="text-xs text-gray-400 hover:text-custom-chocolat transition-colors"
+                    class="text-xs text-af-atone hover:text-custom-chocolat transition-colors"
                   >
                     Effacer
                   </button>
@@ -93,15 +93,15 @@
                 >
                   <font-awesome-icon
                     icon="fa-solid fa-clock-rotate-left"
-                    class="text-gray-400 text-sm"
+                    class="text-af-atone text-sm"
                   />
-                  <span class="text-sm text-gray-700">{{ terme }}</span>
+                  <span class="text-sm text-af-corps">{{ terme }}</span>
                 </div>
               </div>
 
               <!-- Acces rapide -->
               <div v-else-if="!termeRecherche" class="p-4">
-                <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                <h3 class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-3">
                   Accès rapide
                 </h3>
                 <div class="grid grid-cols-2 gap-2">
@@ -113,7 +113,7 @@
                     class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-white/50 transition-colors"
                   >
                     <font-awesome-icon :icon="raccourci.icone" class="text-custom-chocolat/60 text-sm w-4" />
-                    <span class="text-sm text-gray-700">{{ raccourci.label }}</span>
+                    <span class="text-sm text-af-corps">{{ raccourci.label }}</span>
                   </NuxtLink>
                 </div>
               </div>
@@ -127,7 +127,7 @@
                 >
                   <h3 class="px-5 py-2 text-xs font-semibold text-custom-chocolat/70 uppercase tracking-wide">
                     {{ groupe.categorie }}
-                    <span class="text-gray-400 font-normal">({{ groupe.total || groupe.resultats.length }})</span>
+                    <span class="text-af-atone font-normal">({{ groupe.total || groupe.resultats.length }})</span>
                   </h3>
                   <div
                     v-for="(resultat, rIndex) in groupe.resultats.slice(0, 3)"
@@ -145,14 +145,14 @@
                     />
                     <div class="flex-1 min-w-0">
                       <!-- eslint-disable-next-line vue/no-v-html -->
-                      <p class="text-sm text-gray-800 truncate" v-html="sanitiserHtml(surligner(resultat.titre))" />
-                      <p v-if="resultat.sousTexte" class="text-xs text-gray-500 truncate">
+                      <p class="text-sm text-af-encre truncate" v-html="sanitiserHtml(surligner(resultat.titre))" />
+                      <p v-if="resultat.sousTexte" class="text-xs text-af-atone truncate">
                         {{ resultat.sousTexte }}
                       </p>
                     </div>
                     <font-awesome-icon
                       icon="fa-solid fa-arrow-right"
-                      class="text-gray-300 text-xs flex-shrink-0"
+                      class="text-af-atone-2 text-xs flex-shrink-0"
                     />
                   </div>
                 </div>
@@ -162,12 +162,12 @@
               <div v-else-if="termeRecherche && !enChargement" class="p-8 text-center">
                 <font-awesome-icon
                   icon="fa-solid fa-magnifying-glass"
-                  class="text-gray-300 text-3xl mb-3"
+                  class="text-af-atone-2 text-3xl mb-3"
                 />
-                <p class="text-gray-500 text-sm">
+                <p class="text-af-atone text-sm">
                   Aucun résultat pour <strong>"{{ termeRecherche }}"</strong>
                 </p>
-                <p class="text-gray-400 text-xs mt-1">
+                <p class="text-af-atone text-xs mt-1">
                   Essayez avec d'autres termes de recherche
                 </p>
               </div>
@@ -175,21 +175,21 @@
 
             <!-- Footer -->
             <div class="flex items-center justify-between px-5 py-3 border-t border-white/20 bg-white/30">
-              <div class="flex items-center gap-4 text-xs text-gray-400">
+              <div class="flex items-center gap-4 text-xs text-af-atone">
                 <span class="hidden sm:flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">↑↓</kbd>
+                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">↑↓</kbd>
                   naviguer
                 </span>
                 <span class="hidden sm:flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">↵</kbd>
+                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">↵</kbd>
                   ouvrir
                 </span>
                 <span class="flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">esc</kbd>
+                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">esc</kbd>
                   fermer
                 </span>
               </div>
-              <span v-if="termeRecherche && !enChargement" class="text-xs text-gray-400">
+              <span v-if="termeRecherche && !enChargement" class="text-xs text-af-atone">
                 {{ nombreTotalResultats }} résultat{{ nombreTotalResultats > 1 ? 's' : '' }}
               </span>
             </div>

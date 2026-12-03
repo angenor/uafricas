@@ -152,16 +152,16 @@ onMounted(chargerContributions)
         <span v-if="filtreActif">(filtré{{ contributionsFiltrees.length > 1 ? 's' : '' }})</span>
       </p>
 
-      <p v-if="erreurChargement" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
+      <p v-if="erreurChargement" role="alert" class="flex items-center gap-2 rounded-lg bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreurChargement }}
       </p>
 
       <div v-if="chargement && !contributions.length" class="flex flex-col gap-5">
-        <div v-for="n in 3" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 3" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="!contributionsFiltrees.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="!contributionsFiltrees.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune idée trouvée</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -179,7 +179,7 @@ onMounted(chargerContributions)
           type-objet="idea_force"
           :ciblee="pubCible === contribution.id"
         >
-          <div v-if="contribution.proposition" class="rounded-[10px] border border-af-bordure bg-af-fond p-4">
+          <div v-if="contribution.proposition" class="rounded-lg border border-af-bordure bg-af-fond p-4">
             <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-chocolat uppercase">
               <font-awesome-icon icon="fa-solid fa-rocket" />
               Objectif
@@ -233,7 +233,7 @@ onMounted(chargerContributions)
               v-model="recherche"
               type="search"
               placeholder="Rechercher…"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 
@@ -241,7 +241,7 @@ onMounted(chargerContributions)
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
             <select
               v-model="paysSelectionne"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Tous les territoires</option>
               <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ pays }}</option>

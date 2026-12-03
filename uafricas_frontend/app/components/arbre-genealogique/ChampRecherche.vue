@@ -84,13 +84,13 @@ const fermer = () => {
 <template>
   <div class="relative">
     <!-- Toggle + Champ -->
-    <div class="flex items-center gap-1 rounded-lg border border-stone-300 bg-white px-2 py-1 focus-within:ring-2 focus-within:ring-[var(--color-custom-chocolat)]/30">
+    <div class="flex items-center gap-1 rounded-lg border border-af-bordure bg-af-surface px-2 py-1 focus-within:ring-2 focus-within:ring-[var(--color-custom-chocolat)]/30">
       <!-- Toggle Mon arbre / Tous -->
-      <div class="flex shrink-0 items-center gap-0.5 rounded bg-stone-100 p-0.5 text-[10px]">
+      <div class="flex shrink-0 items-center gap-0.5 rounded bg-af-fond p-0.5 text-[10px]">
         <button
           :class="[
             'rounded px-1.5 py-0.5 font-medium transition-all',
-            !modePublic ? 'bg-white text-stone-800 shadow-sm' : 'text-stone-500',
+            !modePublic ? 'bg-af-surface text-af-encre shadow-sm' : 'text-af-atone',
           ]"
           @click="modePublic = false"
         >
@@ -99,7 +99,7 @@ const fermer = () => {
         <button
           :class="[
             'rounded px-1.5 py-0.5 font-medium transition-all',
-            modePublic ? 'bg-[var(--color-custom-green)] text-white shadow-sm' : 'text-stone-500',
+            modePublic ? 'bg-[var(--color-custom-green)] text-white shadow-sm' : 'text-af-atone',
           ]"
           @click="modePublic = true"
         >
@@ -112,31 +112,31 @@ const fermer = () => {
         v-model="terme"
         type="text"
         placeholder="Rechercher..."
-        class="w-32 border-none bg-transparent text-sm text-stone-800 placeholder-stone-400 outline-none focus:w-48 transition-all max-sm:w-24"
+        class="w-32 border-none bg-transparent text-sm text-af-encre placeholder-af-atone-2 outline-none focus:w-48 transition-all max-sm:w-24"
         @focus="ouvert = resultats.length > 0"
         @blur="setTimeout(fermer, 200)"
       />
 
       <!-- Spinner -->
-      <div v-if="chargement" class="h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-stone-500" />
+      <div v-if="chargement" class="h-4 w-4 animate-spin rounded-full border-2 border-af-bordure border-t-af-atone" />
     </div>
 
     <!-- Dropdown résultats -->
     <div
       v-if="ouvert && resultats.length > 0"
-      class="absolute left-0 top-full z-50 mt-1 max-h-64 w-80 overflow-y-auto rounded-xl border border-stone-200 bg-white shadow-lg"
+      class="absolute left-0 top-full z-50 mt-1 max-h-64 w-80 overflow-y-auto rounded-lg border border-af-bordure bg-af-surface shadow-md"
     >
       <button
         v-for="(r, i) in resultats"
         :key="i"
-        class="flex w-full items-center gap-3 border-b border-stone-50 px-3 py-2 text-left transition-colors last:border-b-0 hover:bg-stone-50"
+        class="flex w-full items-center gap-3 border-b border-af-bordure px-3 py-2 text-left transition-colors last:border-b-0 hover:bg-af-fond"
         @mousedown.prevent="surSelection(r)"
       >
         <div class="min-w-0 flex-1">
-          <p class="truncate text-sm font-semibold text-stone-800">
+          <p class="truncate text-sm font-semibold text-af-encre">
             {{ r.prenoms }} {{ r.nom }}
           </p>
-          <p class="truncate text-xs text-stone-500">
+          <p class="truncate text-xs text-af-atone">
             <span v-if="r.naissance_annee">{{ r.naissance_annee }}</span>
             <span v-if="r.naissance_lieu">, {{ r.naissance_lieu }}</span>
           </p>
@@ -144,7 +144,7 @@ const fermer = () => {
         <span
           :class="[
             'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium',
-            r.source === 'mon_arbre' ? 'bg-stone-100 text-stone-600' : 'bg-[var(--color-custom-green)]/10 text-[var(--color-custom-green)]',
+            r.source === 'mon_arbre' ? 'bg-af-fond text-af-corps' : 'bg-[var(--color-custom-green)]/10 text-[var(--color-custom-green)]',
           ]"
         >
           {{ r.source === 'mon_arbre' ? 'Votre arbre' : 'Autre arbre' }}
@@ -155,7 +155,7 @@ const fermer = () => {
     <!-- Aucun résultat -->
     <div
       v-if="ouvert && resultats.length === 0 && terme.length >= 2 && !chargement"
-      class="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-stone-200 bg-white p-4 text-center text-sm text-stone-500 shadow-lg"
+      class="absolute left-0 top-full z-50 mt-1 w-80 rounded-lg border border-af-bordure bg-af-surface p-4 text-center text-sm text-af-atone shadow-md"
     >
       Aucun résultat pour « {{ terme }} »
     </div>

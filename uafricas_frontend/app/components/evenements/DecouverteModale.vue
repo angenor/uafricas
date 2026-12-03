@@ -24,7 +24,7 @@
               <div
                 v-for="item in FONCTIONNALITES"
                 :key="item.titre"
-                class="flex gap-3 rounded-[10px] border border-af-bordure p-4"
+                class="flex gap-3 rounded-lg border border-af-bordure p-4"
               >
                 <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
                 <div class="min-w-0">
@@ -65,7 +65,7 @@ defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
 const FONCTIONNALITES = [
-  { icone: 'fa-solid fa-calendar-plus', titre: 'Organiser vos événements', texte: 'Webinaires, conférences, forums ou ateliers collaboratifs : lancez et animez votre événement en quelques clics.' },
+  { icone: 'fa-solid fa-calendar-plus', titre: 'Organiser vos événements', texte: 'Webinaires, conférences, forums ou ateliers collaboratifs : lancez et animez votre événement depuis la plateforme.' },
   { icone: 'fa-solid fa-comments', titre: 'Participer en direct', texte: 'Inscrivez-vous en ligne, intervenez pendant les sessions et posez vos questions en temps réel.' },
   { icone: 'fa-solid fa-play', titre: 'Revoir à tout moment', texte: 'Une fois l\'événement terminé, sa rediffusion reste accessible quand vous le souhaitez.' }]
 

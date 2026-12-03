@@ -21,7 +21,7 @@
             <div
               v-for="item in FONCTIONNALITES"
               :key="item.titre"
-              class="flex gap-3 rounded-[10px] border border-af-bordure p-4"
+              class="flex gap-3 rounded-lg border border-af-bordure p-4"
             >
               <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
               <div class="min-w-0">
@@ -59,7 +59,7 @@ const FONCTIONNALITES = [
   {
     icone: 'fa-solid fa-masks-theater',
     titre: 'Promotion des valeurs',
-    texte: "Découvrez le patrimoine culturel africain et afrodescendant, matériel comme immatériel, et les rendez-vous, centres culturels et produits qui le font vivre.",
+    texte: "Le patrimoine culturel africain et afrodescendant, matériel comme immatériel, et les rendez-vous, centres culturels et produits qui le font vivre.",
   },
   {
     icone: 'fa-solid fa-user-graduate',

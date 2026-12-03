@@ -110,7 +110,7 @@ const fermer = () => {
     <!-- Formulaire de reponse -->
     <div
       v-if="formulaireOuvert"
-      class="bg-white border border-af-bordure rounded-lg shadow-sm p-6 space-y-5"
+      class="bg-af-surface border border-af-bordure rounded-lg shadow-sm p-6 space-y-5"
     >
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-semibold text-af-encre">

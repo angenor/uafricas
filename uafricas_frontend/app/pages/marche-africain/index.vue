@@ -226,7 +226,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           v-model="filtres.recherche"
           type="search"
           placeholder="Produit, service, mot-clé…"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 
@@ -257,7 +257,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
           <select
             v-model="filtres.tri"
-            class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
             <option v-for="tri in TRIS" :key="tri.valeur" :value="tri.valeur">{{ tri.libelle }}</option>
           </select>
@@ -265,10 +265,10 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="erreur" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="erreur" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Impossible de charger les annonces</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
@@ -286,7 +286,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <button
             type="button"
             :disabled="currentPage === 1"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page précédente"
             @click="goToPage(currentPage - 1)"
           >
@@ -298,8 +298,8 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
             <button
               v-else
               type="button"
-              class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-              :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+              class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+              :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
               :aria-current="page === currentPage ? 'page' : undefined"
               @click="goToPage(page)"
             >
@@ -310,7 +310,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             aria-label="Page suivante"
             @click="goToPage(currentPage + 1)"
           >
@@ -319,7 +319,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
         </nav>
       </template>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune annonce trouvée</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -361,7 +361,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 type="number"
                 min="0"
                 placeholder="Min"
-                class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
               <span class="text-af-atone">–</span>
               <input
@@ -369,7 +369,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 type="number"
                 min="0"
                 placeholder="Max"
-                class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
             </div>
           </div>

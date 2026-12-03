@@ -111,7 +111,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
     <div class="flex flex-col gap-6">
       <div
         v-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
         <span class="min-w-0 flex-1">{{ erreur }}</span>
@@ -119,21 +119,21 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
       </div>
 
       <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <div v-else-if="facultes.length > 0" class="grid gap-5 sm:grid-cols-2">
         <article
           v-for="faculte in facultes"
           :key="faculte.id"
-          class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat"
+          class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
         >
           <div class="relative aspect-[16/9] overflow-hidden bg-af-fond">
             <img
               v-if="faculte.imageCouverture"
               :src="faculte.imageCouverture"
               :alt="faculte.titre"
-              class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+              class="size-full object-cover transition-transform duration-500"
               loading="lazy"
             />
             <!-- Pas de repli sur un fichier : une faculté sans couverture
@@ -187,7 +187,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « aucun
            partenariat », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-building-columns" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ aucunFiltreActif ? 'Aucune faculté partenaire pour le moment' : 'Aucune faculté ne correspond à vos critères' }}

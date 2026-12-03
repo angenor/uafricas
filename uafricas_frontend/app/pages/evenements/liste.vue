@@ -245,10 +245,10 @@ const handleMapClick = (location: { id: string }) => {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="erreur" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="erreur" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Erreur de chargement</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
@@ -266,7 +266,7 @@ const handleMapClick = (location: { id: string }) => {
         />
       </div>
 
-      <div v-else-if="viewMode === 'grille'" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="viewMode === 'grille'" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun événement trouvé</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -279,7 +279,7 @@ const handleMapClick = (location: { id: string }) => {
 
       <!-- Carte -->
       <div v-else class="flex flex-col gap-5">
-        <div class="rounded-[10px] border border-af-bordure bg-white p-2">
+        <div class="rounded-lg border border-af-bordure bg-af-surface p-2">
           <div class="relative" @mousemove="handleMapMouseMove">
             <svg
               ref="svgRef"
@@ -362,7 +362,7 @@ const handleMapClick = (location: { id: string }) => {
           </div>
         </div>
 
-        <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
+        <p v-else class="rounded-lg border border-af-bordure bg-af-surface p-6 text-center text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-hand-pointer" class="mr-2 text-af-atone-2" />
           Cliquez sur un territoire mis en évidence pour voir ses événements.
         </p>
@@ -395,7 +395,7 @@ const handleMapClick = (location: { id: string }) => {
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Format</span>
             <select
               v-model="filtreType"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="type in TYPES_EVENEMENT" :key="type.value" :value="type.value">
                 {{ type.label }}
@@ -427,7 +427,7 @@ const handleMapClick = (location: { id: string }) => {
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
             <select
               v-model="filtrePays"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Tous les territoires</option>
               <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">{{ pays }}</option>

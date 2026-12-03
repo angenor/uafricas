@@ -132,7 +132,7 @@ const proposerPersonnalite = () => {
           class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors border"
           :class="domaineFiltre === d.value
             ? 'bg-af-chocolat text-white border-af-chocolat'
-            : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
+            : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="domaineFiltre = d.value"
         >
           {{ d.label }}
@@ -147,12 +147,12 @@ const proposerPersonnalite = () => {
       </div>
 
       <div v-if="chargement" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div v-for="n in 4" :key="n" class="bg-gray-100 rounded-lg h-80 animate-pulse" />
+        <div v-for="n in 4" :key="n" class="bg-af-fond rounded-lg h-80 animate-pulse" />
       </div>
 
       <div
         v-else-if="personnalites.length === 0"
-        class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
+        class="rounded-lg border border-af-bordure bg-af-surface py-12 text-center"
       >
         <p class="text-[14px]/[1.4] text-af-corps">Aucune personnalité pour l'instant.</p>
       </div>
@@ -164,11 +164,11 @@ const proposerPersonnalite = () => {
         <article
           v-for="p in personnalitesPage"
           :key="p.id"
-          class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
+          class="bg-af-surface rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
         >
           <button
             type="button"
-            class="aspect-square bg-gray-100 relative overflow-hidden cursor-pointer group"
+            class="aspect-square bg-af-fond relative overflow-hidden cursor-pointer group"
             :aria-label="`Voir la fiche de ${p.nom_complet}`"
             @click="ouvrirDetail(p)"
           >
@@ -176,7 +176,7 @@ const proposerPersonnalite = () => {
               v-if="p.portrait_url"
               :src="resoudreUrlImage(p.portrait_url)"
               :alt="p.nom_complet"
-              class="w-full h-full object-cover transition-transform group-hover:scale-105"
+              class="w-full h-full object-cover transition-transform"
             />
             <div
               v-else
@@ -199,11 +199,11 @@ const proposerPersonnalite = () => {
             </span>
             <p
               v-if="p.annee_naissance || p.annee_deces"
-              class="text-xs text-gray-500 mb-2"
+              class="text-xs text-af-atone mb-2"
             >
               {{ p.annee_naissance ?? '?' }} - {{ p.annee_deces ?? '' }}
             </p>
-            <p class="text-sm text-gray-600 line-clamp-3 flex-1">
+            <p class="text-sm text-af-corps line-clamp-3 flex-1">
               {{ p.biographie_courte }}
             </p>
             <a
@@ -218,7 +218,7 @@ const proposerPersonnalite = () => {
             <!-- Bandeau de suspension (>10 signalements) -->
             <div
               v-if="p.suspendu"
-              class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
+              class="mt-3 flex items-start gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
             >
               <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
               <span>Contribution suspendue : en cours de vérification.</span>

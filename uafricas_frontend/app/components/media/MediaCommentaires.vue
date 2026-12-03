@@ -141,7 +141,7 @@ onMounted(() => charger(1))
         class="w-full px-3.5 py-2.5 rounded-lg text-sm resize-none focus:ring-2 focus:ring-af-vert focus:border-transparent"
         :class="sombre
           ? 'bg-af-fond border border-af-bordure text-af-encre placeholder-white/40'
-          : 'bg-white border border-af-bordure text-af-encre'"
+          : 'bg-af-surface border border-af-bordure text-af-encre'"
         :disabled="envoiEnCours"
       ></textarea>
       <div class="flex items-center justify-between mt-2">
@@ -183,7 +183,7 @@ onMounted(() => charger(1))
       <li
         v-for="commentaire in commentaires"
         :key="commentaire.id"
-        class="flex gap-3 rounded-xl p-4"
+        class="flex gap-3 rounded-lg p-4"
         :class="sombre ? 'bg-af-fond' : 'bg-af-fond'"
       >
         <div class="shrink-0">
@@ -195,7 +195,7 @@ onMounted(() => charger(1))
           >
           <div
             v-else
-            class="w-10 h-10 rounded-full bg-linear-to-br from-af-chocolat to-af-chocolat flex items-center justify-center text-af-encre font-bold text-xs"
+            class="w-10 h-10 rounded-full flex items-center justify-center text-af-encre font-bold text-xs bg-af-chocolat"
           >
             {{ initiales(commentaire) }}
           </div>

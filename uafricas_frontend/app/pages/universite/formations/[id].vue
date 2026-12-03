@@ -25,10 +25,10 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!formation" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!formation" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-graduation-cap" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Formation introuvable</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
@@ -58,7 +58,7 @@
         </p>
         <div
           v-if="formation.prerequis"
-          class="mt-5 flex items-start gap-3 rounded-[10px] border border-af-bordure bg-af-fond p-4"
+          class="mt-5 flex items-start gap-3 rounded-lg border border-af-bordure bg-af-fond p-4"
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 size-4 shrink-0 text-af-vert" />
           <div class="min-w-0">

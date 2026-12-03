@@ -46,7 +46,7 @@
                 :key="u.value"
                 type="button"
                 class="flex-1 rounded-lg border-2 px-3 py-2.5 text-[12px] font-bold transition"
-                :class="form.urgence === u.value ? u.activeClass : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
+                :class="form.urgence === u.value ? u.activeClass : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat'"
                 @click="form.urgence = u.value"
               >
                 <font-awesome-icon :icon="u.icon" class="mr-1" />
@@ -137,7 +137,7 @@
               type="text"
               maxlength="500"
               :placeholder="`Étape ${idx + 1}…`"
-              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             />
             <button
               type="button"
@@ -193,7 +193,7 @@
               v-model="mediasUrls[idx]"
               type="url"
               placeholder="https://…"
-              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             />
             <button
               type="button"

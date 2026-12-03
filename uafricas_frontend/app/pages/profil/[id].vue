@@ -32,12 +32,12 @@ const badgesPublics = ref<BadgeObtenu[]>([])
 const CLASSES_BADGE: Record<string, string> = {
   green: 'bg-custom-green/10 text-custom-green ring-custom-green/30',
   chocolat: 'bg-custom-chocolat/10 text-custom-chocolat ring-custom-chocolat/30',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-200',
-  sky: 'bg-sky-50 text-sky-700 ring-sky-200',
-  violet: 'bg-violet-50 text-violet-700 ring-violet-200',
-  rose: 'bg-rose-50 text-rose-600 ring-rose-200',
-  slate: 'bg-slate-100 text-slate-700 ring-slate-300',
-  gray: 'bg-gray-100 text-gray-600 ring-gray-200',
+  amber: 'bg-af-or/15 text-af-chocolat ring-af-or/40',
+  sky: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
+  violet: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
+  rose: 'bg-af-faux/10 text-af-faux ring-af-faux/30',
+  slate: 'bg-af-fond text-af-corps ring-af-bordure',
+  gray: 'bg-af-fond text-af-corps ring-af-bordure',
 }
 
 const classesBadge = (couleur: string | null) =>
@@ -272,11 +272,11 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
-      <div class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div class="h-40 animate-pulse rounded-lg bg-af-bordure" />
+      <div class="h-64 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!profil" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!profil" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Profil introuvable</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
@@ -289,7 +289,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
 
     <div v-else class="flex flex-col gap-6">
       <!-- Identité -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-left">
+      <section class="flex flex-col items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 text-center sm:flex-row sm:items-start sm:text-left">
         <AfricansAvatar :nom="`${profil.prenom} ${profil.nom}`" :src="photoComplete" :taille="112" />
 
         <div class="min-w-0 flex-1">
@@ -348,7 +348,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
       </section>
 
       <!-- Onglets : « À propos » toujours, les deux autres selon les rôles -->
-      <section class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+      <section class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
         <AfricansOnglets
           v-if="onglets.length > 1"
           :model-value="ongletActif"
@@ -408,11 +408,11 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             </h2>
 
             <div class="grid gap-4 sm:grid-cols-3">
-              <div class="rounded-[10px] bg-af-fond p-4">
+              <div class="rounded-lg bg-af-fond p-4">
                 <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Domaine</p>
                 <p class="text-[14px]/[1.4] font-bold">{{ expert.expertiseInfo.domaine }}</p>
               </div>
-              <div class="rounded-[10px] bg-af-fond p-4">
+              <div class="rounded-lg bg-af-fond p-4">
                 <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Expérience</p>
                 <p class="text-[14px]/[1.4] font-bold">{{ expert.expertiseInfo.nbAnneesExperience }} ans</p>
               </div>

@@ -1,19 +1,19 @@
 <template>
-  <div class="min-h-screen bg-gray-900">
+  <div class="min-h-screen bg-af-encre">
     <!-- Chargement -->
     <div v-if="chargement" class="flex min-h-screen items-center justify-center">
       <div class="text-center text-white">
         <font-awesome-icon icon="fa-solid fa-spinner" class="mb-4 inline-block animate-spin text-5xl text-custom-green" />
-        <p class="text-gray-300">Connexion au direct…</p>
+        <p class="text-af-atone-2">Connexion au direct…</p>
       </div>
     </div>
 
     <!-- Erreur d'accès (403 non inscrit, 409 capacité/non ouvert, 422 hors fenêtre) -->
     <div v-else-if="erreur" class="flex min-h-screen items-center justify-center p-6">
-      <div class="max-w-md rounded-2xl bg-gray-800 p-8 text-center text-white">
-        <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mb-4 text-4xl text-amber-400" />
+      <div class="max-w-md rounded-lg bg-af-encre p-8 text-center text-white">
+        <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mb-4 text-4xl text-af-or" />
         <h3 class="mb-2 text-lg font-semibold">Accès au direct impossible</h3>
-        <p class="mb-6 text-sm text-gray-400">{{ erreur }}</p>
+        <p class="mb-6 text-sm text-af-atone">{{ erreur }}</p>
         <div class="flex flex-col items-center gap-3">
           <a
             v-if="lienEnLigne"
@@ -27,7 +27,7 @@
           </a>
           <NuxtLink
             :to="`/evenements/${evenementId}`"
-            class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white"
+            class="inline-flex items-center gap-2 text-sm text-af-atone-2 hover:text-white"
           >
             <font-awesome-icon icon="fa-solid fa-arrow-left" />
             Retour à l'événement

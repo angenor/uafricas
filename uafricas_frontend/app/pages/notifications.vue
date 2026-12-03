@@ -143,10 +143,10 @@ const dateRelative = (iso: string): string => {
 
     <div class="flex flex-col gap-5">
       <div v-if="chargement && !notifications.length" class="flex flex-col gap-3">
-        <div v-for="n in 5" :key="n" class="h-20 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 5" :key="n" class="h-20 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="!notifications.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="!notifications.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-bell" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ typeFiltre ? 'Aucune notification de ce type' : 'Aucune notification' }}
@@ -161,7 +161,7 @@ const dateRelative = (iso: string): string => {
           v-for="n in notifications"
           :key="n.id"
           type="button"
-          class="flex w-full items-start gap-4 rounded-[10px] border bg-white p-4 text-left transition hover:border-af-chocolat"
+          class="flex w-full items-start gap-4 rounded-lg border bg-af-surface p-4 text-left transition hover:border-af-chocolat"
           :class="n.lu ? 'border-af-bordure' : 'border-af-chocolat/30 bg-af-chocolat/5'"
           @click="ouvrir(n)"
         >
@@ -208,7 +208,7 @@ const dateRelative = (iso: string): string => {
             v-for="(libelle, cle) in TYPES"
             :key="cle"
             type="button"
-            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
+            class="flex items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
             :class="typeFiltre === cle ? 'font-bold text-af-chocolat' : 'text-af-corps'"
             @click="typeFiltre = cle"
           >

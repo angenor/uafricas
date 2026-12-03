@@ -29,7 +29,7 @@
           <button
             type="button"
             class="flex items-center justify-center gap-2 rounded-lg py-2.5 text-[14px]/[1.4] font-bold transition"
-            :class="!estBonne ? 'bg-white text-af-chocolat shadow-sm' : 'text-af-atone hover:text-af-corps'"
+            :class="!estBonne ? 'bg-af-surface text-af-chocolat shadow-sm' : 'text-af-atone hover:text-af-corps'"
             @click="changerMode('mauvaise')"
           >
             <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-[12px]" />
@@ -38,7 +38,7 @@
           <button
             type="button"
             class="flex items-center justify-center gap-2 rounded-lg py-2.5 text-[14px]/[1.4] font-bold transition"
-            :class="estBonne ? 'bg-white text-af-vert shadow-sm' : 'text-af-atone hover:text-af-corps'"
+            :class="estBonne ? 'bg-af-surface text-af-vert shadow-sm' : 'text-af-atone hover:text-af-corps'"
             @click="changerMode('bonne')"
           >
             <font-awesome-icon icon="fa-solid fa-thumbs-up" class="text-[12px]" />
@@ -71,7 +71,7 @@
                 :key="n.value"
                 type="button"
                 class="flex-1 rounded-lg border-2 px-3 py-2.5 text-[12px] font-bold transition"
-                :class="niveauCourant === n.value ? n.activeClass : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
+                :class="niveauCourant === n.value ? n.activeClass : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat'"
                 @click="changerNiveau(n.value)"
               >
                 <font-awesome-icon :icon="n.icon" class="mr-1" />
@@ -146,7 +146,7 @@
               type="text"
               maxlength="500"
               :placeholder="`Modalité ${idx + 1}…`"
-              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             >
             <button
               type="button"
@@ -206,7 +206,7 @@
               type="text"
               maxlength="500"
               :placeholder="`Proposition ${idx + 1}…`"
-              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             >
             <button
               type="button"
@@ -320,7 +320,7 @@
               v-model="mediasUrls[idx]"
               type="url"
               placeholder="https://…"
-              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+              class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             />
             <button
               type="button"

@@ -23,10 +23,10 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 bg-white px-4 py-2">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-af-bordure bg-af-surface px-4 py-2">
     <!-- Gauche : modes + incomplétude -->
     <div class="flex items-center gap-3">
-      <div class="flex items-center gap-1 rounded-lg bg-stone-100 p-0.5">
+      <div class="flex items-center gap-1 rounded-lg bg-af-fond p-0.5">
         <button
           v-for="m in modes"
           :key="m.valeur"
@@ -34,7 +34,7 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
             'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-all',
             mode === m.valeur
               ? 'bg-[var(--color-custom-green)] text-white shadow-sm'
-              : 'text-stone-600 hover:text-stone-800',
+              : 'text-af-corps hover:text-af-encre',
           ]"
           @click="emit('mode-change', m.valeur)"
         >
@@ -46,9 +46,9 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
       <!-- Compteur branches incomplètes -->
       <div
         v-if="nbBranchesIncompletes && nbBranchesIncompletes > 0"
-        class="flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700 max-sm:hidden"
+        class="flex items-center gap-1.5 rounded-full bg-af-or/15 px-3 py-1 text-xs font-medium text-af-chocolat max-sm:hidden"
       >
-        <span class="flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 text-[10px] text-white">
+        <span class="flex h-4 w-4 items-center justify-center rounded-full bg-af-or text-[10px] text-white">
           {{ nbBranchesIncompletes }}
         </span>
         <span>branche{{ nbBranchesIncompletes > 1 ? 's' : '' }} à compléter</span>
@@ -66,7 +66,7 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
 
       <!-- Réinitialiser -->
       <button
-        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-700"
+        class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
         @click="emit('reset-view')"
       >
         <font-awesome-icon :icon="['fas', 'compress-arrows-alt']" class="text-xs" />

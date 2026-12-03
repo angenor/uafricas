@@ -175,22 +175,22 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="rounded-xl bg-custom-chocolat/5 ring-1 ring-custom-chocolat/15 p-3 mb-4">
+  <div class="rounded-lg bg-custom-chocolat/5 ring-1 ring-custom-chocolat/15 p-3 mb-4">
     <!-- Repère d'intervalle -->
     <div class="flex items-center justify-between gap-2 mb-2.5">
       <span class="flex items-center gap-2 text-xs font-bold text-custom-chocolat font-['Oswald'] uppercase tracking-wide">
         <font-awesome-icon icon="wand-magic-sparkles" /> Au fil de la lecture
       </span>
-      <span class="font-mono text-xs text-gray-500 tabular-nums">
+      <span class="font-mono text-xs text-af-atone tabular-nums">
         {{ formaterTimestamp(curseurMs) }}
-        <span class="text-gray-400">→</span>
+        <span class="text-af-atone">→</span>
         {{ finMs !== null ? formaterTimestamp(finMs) : '…' }}
-        <span v-if="dureeSegment > 0" class="text-gray-400">({{ (dureeSegment / 1000).toFixed(1) }}s)</span>
+        <span v-if="dureeSegment > 0" class="text-af-atone">({{ (dureeSegment / 1000).toFixed(1) }}s)</span>
       </span>
     </div>
 
     <!-- Piste non prête -->
-    <p v-if="!pisteId || !pisteEditable" class="text-sm text-gray-500 py-1">
+    <p v-if="!pisteId || !pisteEditable" class="text-sm text-af-atone py-1">
       Sélectionnez ou créez une piste éditable ci-dessous pour démarrer le sous-titrage direct.
     </p>
 
@@ -222,15 +222,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </template>
 
       <button
-        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-af-surface text-af-corps text-sm font-medium ring-1 ring-af-bordure hover:bg-af-fond transition-colors"
         title="Replacer la lecture au dernier repère"
         @click="reecouter"
       >
         <font-awesome-icon icon="rotate-left" /> Réécouter
       </button>
 
-      <span class="text-xs text-gray-400 ml-auto hidden sm:block">
-        <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Espace</kbd>
+      <span class="text-xs text-af-atone ml-auto hidden sm:block">
+        <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">Espace</kbd>
         pour couper
       </span>
     </div>
@@ -242,7 +242,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         v-model="texte"
         rows="2"
         placeholder="Tapez le sous-titre du passage écoulé…"
-        class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat resize-none"
+        class="w-full px-3 py-2 rounded-lg border border-af-bordure bg-af-surface text-af-encre text-sm placeholder:text-af-atone focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat resize-none"
         @keydown.enter.exact.prevent="validerDirect"
       />
       <div class="flex flex-wrap items-center gap-2">
@@ -255,22 +255,22 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           Valider &amp; continuer
         </button>
         <button
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-af-surface text-af-corps text-sm font-medium ring-1 ring-af-bordure hover:bg-af-fond transition-colors"
           title="Aucun dialogue ici : avancer sans créer de sous-titre"
           @click="passerBlanc"
         >
           <font-awesome-icon icon="forward" /> Passer (blanc)
         </button>
         <button
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-gray-500 text-sm font-medium hover:bg-gray-100 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-af-atone text-sm font-medium hover:bg-af-fond transition-colors"
           @click="annulerCapture"
         >
           Annuler
         </button>
-        <span class="text-xs text-gray-400 ml-auto hidden sm:block">
-          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Entrée</kbd>
+        <span class="text-xs text-af-atone ml-auto hidden sm:block">
+          <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">Entrée</kbd>
           valider ·
-          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Échap</kbd>
+          <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">Échap</kbd>
           annuler
         </span>
       </div>

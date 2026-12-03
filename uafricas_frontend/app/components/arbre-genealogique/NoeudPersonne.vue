@@ -35,16 +35,16 @@ const estDecede = computed(() => Boolean(props.data.deces?.annee))
 
 // Anneau dégradé du médaillon selon le genre (ou chocolat si sélectionné)
 const anneauGenre = computed(() => {
-  if (props.selected) return 'from-[var(--color-custom-chocolat)] to-amber-500'
-  if (props.data.genre === 'masculin') return 'from-sky-300 to-sky-500'
-  if (props.data.genre === 'feminin') return 'from-pink-300 to-rose-500'
-  return 'from-stone-300 to-stone-400'
+  if (props.selected) return 'from-[var(--color-custom-chocolat)] to-af-or'
+  if (props.data.genre === 'masculin') return 'from-af-indigo/20 to-af-indigo'
+  if (props.data.genre === 'feminin') return 'from-af-faux/20 to-af-faux'
+  return 'from-af-bordure to-af-atone'
 })
 
 const fondInitiales = computed(() => {
-  if (props.data.genre === 'masculin') return 'bg-sky-50 text-sky-700'
-  if (props.data.genre === 'feminin') return 'bg-pink-50 text-rose-700'
-  return 'bg-stone-50 text-stone-600'
+  if (props.data.genre === 'masculin') return 'bg-af-indigo/10 text-af-indigo'
+  if (props.data.genre === 'feminin') return 'bg-af-faux/10 text-af-faux'
+  return 'bg-af-fond text-af-corps'
 })
 
 const surClicBadge = (e: MouseEvent) => {
@@ -58,7 +58,7 @@ const surClicBadge = (e: MouseEvent) => {
     <!-- Badge incomplétude -->
     <button
       v-if="data.incompletude?.estIncomplet"
-      class="absolute right-7 top-0 z-20 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[11px] font-bold leading-none text-white shadow ring-2 ring-white transition-transform hover:scale-110"
+      class="absolute right-7 top-0 z-20 flex h-5 w-5 items-center justify-center rounded-full bg-af-or text-[11px] font-bold leading-none text-white shadow ring-2 ring-white transition-transform"
       :title="data.incompletude.messageManquant || 'Parents manquants'"
       @click="surClicBadge"
     >
@@ -68,11 +68,11 @@ const surClicBadge = (e: MouseEvent) => {
     <!-- Médaillon photo (anneau dégradé) -->
     <div
       :class="[
-        'relative rounded-full bg-gradient-to-br p-[3px] shadow-md transition-all duration-200',
+        'relative rounded-full p-[3px] shadow-md transition-all duration-200',
         anneauGenre,
         selected
-          ? 'scale-105 shadow-lg ring-4 ring-[var(--color-custom-chocolat)]/25'
-          : 'group-hover:scale-105 group-hover:shadow-lg',
+          ? 'scale-105 shadow-md ring-2 ring-[var(--color-custom-chocolat)]/25'
+          : ' group-hover:shadow-md',
       ]"
     >
       <img
@@ -97,7 +97,7 @@ const surClicBadge = (e: MouseEvent) => {
       <!-- Marqueur personne décédée -->
       <span
         v-if="estDecede"
-        class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-stone-700 text-[9px] text-white shadow ring-2 ring-white"
+        class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-af-encre text-[9px] text-white shadow ring-2 ring-white"
         title="Personne décédée"
       >
         ✝
@@ -105,9 +105,9 @@ const surClicBadge = (e: MouseEvent) => {
     </div>
 
     <!-- Nom + années sur pilule translucide (lisible sur le fond dégradé) -->
-    <div class="mt-2 max-w-[150px] rounded-xl bg-white/85 px-2.5 py-1 text-center shadow-sm ring-1 ring-black/5 backdrop-blur-sm">
-      <p class="truncate text-[13px] font-semibold leading-tight text-stone-800">{{ nomComplet }}</p>
-      <p v-if="anneesVie" class="truncate text-[10px] leading-tight text-stone-500">{{ anneesVie }}</p>
+    <div class="mt-2 max-w-[150px] rounded-lg bg-white/85 px-2.5 py-1 text-center shadow-sm ring-1 ring-black/5">
+      <p class="truncate text-[13px] font-semibold leading-tight text-af-encre">{{ nomComplet }}</p>
+      <p v-if="anneesVie" class="truncate text-[10px] leading-tight text-af-atone">{{ anneesVie }}</p>
     </div>
 
     <!-- Handles (connexions branches) : IDs explicites pour un routage net -->

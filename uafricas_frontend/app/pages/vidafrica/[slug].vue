@@ -80,9 +80,9 @@ onMounted(() => charger())
 </script>
 
 <template>
-  <div class="bg-gray-100 min-h-screen lg:h-screen lg:overflow-hidden lg:flex lg:flex-col">
+  <div class="bg-af-fond min-h-screen lg:h-screen lg:overflow-hidden lg:flex lg:flex-col">
     <!-- Barre d'outils (dégage la NavBar absolue) -->
-    <header class="shrink-0 bg-linear-to-r from-custom-chocolat to-custom-chocolat/85 text-white shadow-md">
+    <header class="shrink-0 text-white shadow-md bg-custom-chocolat">
       <div class="px-4 pt-20 pb-3 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <NuxtLink to="/vidafrica" class="inline-flex items-center gap-1 text-white/75 hover:text-white text-xs transition-colors">
@@ -99,7 +99,7 @@ onMounted(() => charger())
             v-if="estConnecte && video.fichierVideoUrl"
             class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-colors"
             :class="showContribution
-              ? 'bg-white text-custom-chocolat'
+              ? 'bg-af-surface text-custom-chocolat'
               : 'bg-white/15 text-white hover:bg-white/25 ring-1 ring-white/30'"
             @click="showContribution = !showContribution"
           >
@@ -125,7 +125,7 @@ onMounted(() => charger())
 
     <!-- Erreur -->
     <div v-else-if="erreur" class="flex-1 flex flex-col justify-center items-center px-4 py-32 text-center">
-      <p class="text-xl text-gray-500">{{ erreur }}</p>
+      <p class="text-xl text-af-atone">{{ erreur }}</p>
       <NuxtLink to="/vidafrica" class="mt-4 inline-block text-custom-chocolat hover:underline">
         ← Retour au catalogue
       </NuxtLink>
@@ -137,8 +137,8 @@ onMounted(() => charger())
         <!-- ── PANNEAU GAUCHE : options & infos ─────────────────── -->
         <aside class="order-2 lg:order-1 lg:min-h-0 lg:overflow-y-auto flex flex-col gap-3">
           <!-- Langues de sous-titrage -->
-          <div class="rounded-xl bg-white shadow-sm p-4">
-            <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide mb-3">
+          <div class="rounded-lg bg-af-surface shadow-sm p-4">
+            <h2 class="flex items-center gap-2 text-sm font-bold text-af-encre font-['Oswald'] uppercase tracking-wide mb-3">
               <font-awesome-icon icon="language" class="text-custom-chocolat" /> Sous-titres
             </h2>
             <div v-if="video.languesDisponibles.length" class="flex flex-col gap-1.5">
@@ -147,18 +147,18 @@ onMounted(() => charger())
                 class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all text-left"
                 :class="langue === langueActive
                   ? 'bg-custom-chocolat text-white shadow-sm'
-                  : 'bg-gray-50 text-gray-700 hover:bg-gray-100'"
+                  : 'bg-af-fond text-af-corps hover:bg-af-fond'"
                 @click="changerLangue(langue)"
               >
                 <span>{{ LANGUES_LABELS[langue] || langue }}</span>
                 <font-awesome-icon v-if="langue === langueActive" icon="check" class="text-xs" />
               </button>
             </div>
-            <p v-else class="text-sm text-gray-400">Aucun sous-titre disponible pour le moment.</p>
+            <p v-else class="text-sm text-af-atone">Aucun sous-titre disponible pour le moment.</p>
           </div>
 
           <!-- Réactions -->
-          <div class="rounded-xl bg-white shadow-sm p-4">
+          <div class="rounded-lg bg-af-surface shadow-sm p-4">
             <VidafricaReactionsBar :video="video" :peut-interagir="estConnecte" />
             <div class="mt-3">
               <EngagementOffrirCadeauBouton
@@ -172,17 +172,17 @@ onMounted(() => charger())
           </div>
 
           <!-- Cadeaux reçus par la vidéo -->
-          <div class="rounded-xl bg-white shadow-sm p-4">
+          <div class="rounded-lg bg-af-surface shadow-sm p-4">
             <EngagementCadeauxRecus ref="cadeauxRef" type-objet="video" :objet-id="video.id" />
           </div>
 
           <!-- Infos vidéo -->
-          <div class="rounded-xl bg-white shadow-sm p-4">
-            <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide mb-3">
+          <div class="rounded-lg bg-af-surface shadow-sm p-4">
+            <h2 class="flex items-center gap-2 text-sm font-bold text-af-encre font-['Oswald'] uppercase tracking-wide mb-3">
               <font-awesome-icon icon="circle-info" class="text-custom-chocolat" /> Informations
             </h2>
 
-            <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+            <div class="flex items-center gap-4 text-xs text-af-atone mb-3">
               <span v-if="video.dureeSecondes">
                 <font-awesome-icon icon="clock" class="mr-1" />{{ formaterDuree(video.dureeSecondes) }}
               </span>
@@ -191,14 +191,14 @@ onMounted(() => charger())
               </span>
             </div>
 
-            <p v-if="video.description" class="text-sm text-gray-700 leading-relaxed mb-3">
+            <p v-if="video.description" class="text-sm text-af-corps leading-relaxed mb-3">
               {{ video.description }}
             </p>
 
-            <dl class="space-y-3 text-sm border-t border-gray-100 pt-3">
+            <dl class="space-y-3 text-sm border-t border-af-bordure pt-3">
               <div v-if="video.territoires.length">
-                <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-1">
-                  <font-awesome-icon icon="location-dot" class="text-gray-400" /> Territoires
+                <dt class="flex items-center gap-1.5 text-af-atone font-medium mb-1">
+                  <font-awesome-icon icon="location-dot" class="text-af-atone" /> Territoires
                 </dt>
                 <dd class="flex flex-wrap gap-1.5">
                   <span
@@ -209,39 +209,39 @@ onMounted(() => charger())
               </div>
 
               <div v-if="video.langueOriginale">
-                <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="language" class="text-gray-400" /> Langue de la vidéo
+                <dt class="flex items-center gap-1.5 text-af-atone font-medium mb-0.5">
+                  <font-awesome-icon icon="language" class="text-af-atone" /> Langue de la vidéo
                 </dt>
-                <dd class="font-medium text-gray-800">{{ video.langueOriginale }}</dd>
+                <dd class="font-medium text-af-encre">{{ video.langueOriginale }}</dd>
               </div>
 
               <div v-if="video.auteurReel">
-                <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="user" class="text-gray-400" /> Auteur
+                <dt class="flex items-center gap-1.5 text-af-atone font-medium mb-0.5">
+                  <font-awesome-icon icon="user" class="text-af-atone" /> Auteur
                 </dt>
-                <dd class="font-medium text-gray-800">{{ video.auteurReel }}</dd>
+                <dd class="font-medium text-af-encre">{{ video.auteurReel }}</dd>
               </div>
 
               <div>
-                <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="calendar-days" class="text-gray-400" /> Ajoutée le
+                <dt class="flex items-center gap-1.5 text-af-atone font-medium mb-0.5">
+                  <font-awesome-icon icon="calendar-days" class="text-af-atone" /> Ajoutée le
                 </dt>
-                <dd class="text-gray-700">
+                <dd class="text-af-corps">
                   {{ new Date(video.createdAt).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) }}
                 </dd>
               </div>
             </dl>
 
-            <div class="mt-3 pt-3 border-t border-gray-100 space-y-1">
-              <p class="text-xs italic text-gray-400">
+            <div class="mt-3 pt-3 border-t border-af-bordure space-y-1">
+              <p class="text-xs italic text-af-atone">
                 Le contributeur déclare ne pas être l'auteur de cette œuvre et ne revendiquer aucun droit à ce sujet.
               </p>
-              <p class="text-xs italic text-gray-400">
+              <p class="text-xs italic text-af-atone">
                 Le sous-titrage réalisé est une courtoisie et n'est aucunement professionnel.
               </p>
             </div>
 
-            <p v-if="!estConnecte" class="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+            <p v-if="!estConnecte" class="mt-3 pt-3 border-t border-af-bordure text-xs text-af-atone">
               <NuxtLink to="/login" class="text-custom-chocolat hover:underline">Connectez-vous</NuxtLink>
               pour proposer une vidéo ou contribuer des sous-titres.
             </p>
@@ -249,7 +249,7 @@ onMounted(() => charger())
         </aside>
 
         <!-- ── CANVAS CENTRAL : lecteur vidéo (pleine taille) ────── -->
-        <main class="order-1 lg:order-2 lg:min-h-0 flex flex-col rounded-xl bg-gray-900 shadow-sm overflow-hidden">
+        <main class="order-1 lg:order-2 lg:min-h-0 flex flex-col rounded-lg bg-af-encre shadow-sm overflow-hidden">
           <div class="lg:flex-1 min-h-0 flex items-center justify-center p-3 lg:p-4">
             <VidafricaLecteur
               v-if="video.fichierVideoUrl"
@@ -261,32 +261,32 @@ onMounted(() => charger())
               @lecture="lectureEnCours = $event"
               @fin="videoTerminee = $event"
             />
-            <p v-else class="text-gray-400 text-sm">Vidéo indisponible.</p>
+            <p v-else class="text-af-atone text-sm">Vidéo indisponible.</p>
           </div>
 
           <!-- Mention auteur -->
-          <p v-if="sousTitres?.auteur" class="shrink-0 px-4 pb-3 text-xs text-gray-400 text-center">
+          <p v-if="sousTitres?.auteur" class="shrink-0 px-4 pb-3 text-xs text-af-atone text-center">
             <font-awesome-icon icon="closed-captioning" class="mr-1" />
             Sous-titres<template v-if="langueActive"> en {{ LANGUES_LABELS[langueActive] || langueActive }}</template>
-            proposés par <span class="font-medium text-gray-200">{{ sousTitres.auteur }}</span>.
+            proposés par <span class="font-medium text-af-atone-2">{{ sousTitres.auteur }}</span>.
             La plateforme n'est pas responsable de l'exactitude de la traduction.
           </p>
         </main>
 
         <!-- ── PANNEAU DROIT : sous-titres enregistrés (+ atelier en overlay) ── -->
-        <aside class="order-3 lg:min-h-0 relative flex flex-col rounded-xl bg-white shadow-sm overflow-hidden">
-          <header class="shrink-0 flex items-center justify-between gap-2 px-4 py-3 border-b border-gray-100">
-            <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide">
+        <aside class="order-3 lg:min-h-0 relative flex flex-col rounded-lg bg-af-surface shadow-sm overflow-hidden">
+          <header class="shrink-0 flex items-center justify-between gap-2 px-4 py-3 border-b border-af-bordure">
+            <h2 class="flex items-center gap-2 text-sm font-bold text-af-encre font-['Oswald'] uppercase tracking-wide">
               <font-awesome-icon icon="closed-captioning" class="text-custom-chocolat" /> Sous-titres enregistrés
             </h2>
             <span
               v-if="langueActive"
-              class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium shrink-0"
+              class="px-2 py-0.5 rounded-full bg-af-fond text-af-corps text-xs font-medium shrink-0"
             >{{ LANGUES_LABELS[langueActive] || langueActive }}</span>
           </header>
 
           <div class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto p-2">
-            <p v-if="!segments.length" class="text-sm text-gray-400 text-center py-8 px-3">
+            <p v-if="!segments.length" class="text-sm text-af-atone text-center py-8 px-3">
               Aucun sous-titre enregistré dans cette langue.
             </p>
             <ul v-else class="space-y-1">
@@ -295,13 +295,13 @@ onMounted(() => charger())
                 class="rounded-lg p-2.5 cursor-pointer transition-colors border"
                 :class="seg.position === positionActive
                   ? 'bg-custom-chocolat/10 border-custom-chocolat/40'
-                  : 'border-transparent hover:bg-gray-50'"
+                  : 'border-transparent hover:bg-af-fond'"
                 @click="allerAuSegment(seg)"
               >
                 <div class="flex items-center gap-2 mb-0.5">
                   <span
                     class="inline-flex items-center gap-1 text-xs font-mono"
-                    :class="seg.position === positionActive ? 'text-custom-chocolat' : 'text-gray-400'"
+                    :class="seg.position === positionActive ? 'text-custom-chocolat' : 'text-af-atone'"
                   >
                     <font-awesome-icon icon="play" class="text-[0.6rem]" />
                     {{ formaterTimestamp(seg.debut_ms) }}
@@ -309,7 +309,7 @@ onMounted(() => charger())
                 </div>
                 <p
                   class="text-sm leading-snug"
-                  :class="seg.position === positionActive ? 'text-gray-900 font-medium' : 'text-gray-700'"
+                  :class="seg.position === positionActive ? 'text-af-encre font-medium' : 'text-af-corps'"
                 >{{ seg.texte }}</p>
               </li>
             </ul>
@@ -319,7 +319,7 @@ onMounted(() => charger())
           <Transition name="atelier">
             <section
               v-if="estConnecte && showContribution && video.fichierVideoUrl"
-              class="static lg:absolute lg:inset-0 lg:z-20 flex flex-col overflow-hidden rounded-xl bg-linear-to-br from-custom-chocolat via-custom-chocolat/90 to-amber-900/90 lg:shadow-2xl"
+              class="static lg:absolute lg:inset-0 lg:z-20 flex flex-col overflow-hidden rounded-lg lg:shadow-md bg-custom-chocolat"
             >
               <header class="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-white border-b border-white/15">
                 <span class="flex items-center gap-2 text-sm font-bold font-['Oswald'] uppercase tracking-wide">

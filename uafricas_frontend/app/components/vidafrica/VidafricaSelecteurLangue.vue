@@ -18,7 +18,7 @@ const emit = defineEmits<{
       class="px-4 py-2 rounded-full text-sm font-medium transition-all"
       :class="langue === langueActive
         ? 'bg-custom-chocolat text-white shadow-md'
-        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+        : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
       @click="emit('changer-langue', langue)"
     >
       {{ LANGUES_LABELS[langue] || langue }}

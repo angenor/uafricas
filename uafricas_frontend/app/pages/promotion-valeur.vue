@@ -8,8 +8,8 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
  * istockphoto, static-rmg.be) ; la première ne chargeait pas et la carte ne
  * montrait plus que son texte de remplacement. Elles sont rapatriées en local.
  *
- * Le dégradé coloré derrière chaque image disparaît avec elles : `from-green-500
- * to-blue-500`, `from-purple-500 to-pink-500`… trois duos pris hors de la
+ * Le dégradé coloré derrière chaque image disparaît avec elles : `from-af-vert
+ * to-af-indigo`, `from-af-indigo to-af-faux`… trois duos pris hors de la
  * palette de marque, qui teintaient les photos en `mix-blend-overlay`.
  *
  * Le fil d'Ariane annonçait « AfricaCulture » : le module s'appelle
@@ -32,7 +32,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les valeurs africaines et afro-descendantes à travers ForAfrica, Afrocult et Afromarket',
+      content: 'Les valeurs africaines et afro-descendantes portées par ForAfrica, Afrocult et Afromarket',
     },
   ],
 })
@@ -65,13 +65,13 @@ useHead({
       <article
         v-for="card in promotionValeurCards"
         :key="card.id"
-        class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat sm:flex-row"
+        class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat sm:flex-row"
       >
         <div class="relative aspect-[16/10] shrink-0 overflow-hidden sm:aspect-auto sm:w-64">
           <img
             :src="card.image"
             alt=""
-            class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="size-full object-cover transition-transform duration-500"
             loading="lazy"
           />
         </div>

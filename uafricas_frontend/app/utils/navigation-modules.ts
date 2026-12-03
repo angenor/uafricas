@@ -41,7 +41,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     subtitle: 'Culture & identité',
     description: 'Découvrez et célébrez la richesse culturelle et identitaire de l\'Afrique',
     to: '/africa-culture',
-    gradient: 'bg-linear-to-br from-amber-700 to-orange-900',
+    gradient: 'bg-af-chocolat',
     image: '/images/danse-afrique.jpg',
     items: [
       { label: 'Afrolang', to: '/afrolang', description: 'Sauvons nos langues', icon: 'fa-solid fa-language' },
@@ -55,7 +55,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     subtitle: 'Opportunités',
     description: 'Saisir les opportunités et agir concrètement pour le développement du continent',
     to: '/actions',
-    gradient: 'bg-linear-to-br from-teal-600 to-cyan-800',
+    gradient: 'bg-af-vert',
     image: '/images/fiche-opportunite.jpg',
     items: [
       { label: 'Rootstree', to: '/arbre-genealogique', description: 'Tracer son arbre généalogique', icon: 'fa-solid fa-tree' },
@@ -70,7 +70,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     subtitle: 'Gouvernance',
     description: 'Promouvoir une gouvernance transparente et responsable en Afrique',
     to: '/universite/gouvernance',
-    gradient: 'bg-linear-to-br from-violet-700 to-purple-900',
+    gradient: 'bg-af-indigo',
     image: '/images/bonne_gouvernance.png',
     items: [
       { label: 'Factcheck', to: '/universite/gouvernance/factcheck', description: 'Vérifier des idées reçues sur l\'Afrique', icon: 'fa-solid fa-scale-balanced' },
@@ -87,7 +87,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     // et s'allumaient tous deux dans le menu. Mindshiftlab a désormais son
     // carrefour, comme les cinq autres univers.
     to: '/mindshiftlab',
-    gradient: 'bg-linear-to-br from-blue-700 to-indigo-900',
+    gradient: 'bg-af-indigo',
     image: '/images/education.png',
     items: [
       { label: 'Africalive', to: '/evenements/liste', description: 'Organiser un événement mettant en valeur l\'Afrique et son développement', icon: 'fa-solid fa-calendar-days' },
@@ -101,7 +101,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     subtitle: 'Initiatives & projets',
     description: 'Valoriser les initiatives et projets porteurs du développement du continent',
     to: '/africantives',
-    gradient: 'bg-linear-to-br from-rose-600 to-pink-800',
+    gradient: 'bg-af-faux',
     items: []
   },
   {
@@ -110,7 +110,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
     subtitle: 'Médias',
     description: 'Suivre l\'actualité médiatique et culturelle du continent africain',
     to: '/medias',
-    gradient: 'bg-linear-to-br from-emerald-600 to-green-800',
+    gradient: 'bg-af-vert',
     image: '/images/tele_baniere.png',
     items: [
       { label: 'Vidafrica', to: '/vidafrica', description: 'Votre musique et des vidéos spéciales sur l\'Afrique à votre portée', icon: 'fa-solid fa-video' },

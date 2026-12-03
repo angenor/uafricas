@@ -146,7 +146,7 @@ onMounted(() => {
       <!-- Confirmation -->
       <div
         v-if="succes"
-        class="relative overflow-hidden rounded-[10px] border border-af-vert/30 bg-white p-8 text-center"
+        class="relative overflow-hidden rounded-lg border border-af-vert/30 bg-af-surface p-8 text-center"
       >
         <div ref="conteneurConfettisRef" class="pointer-events-none absolute inset-0 overflow-hidden" />
 
@@ -193,7 +193,7 @@ onMounted(() => {
         <p
           v-if="erreur"
           ref="erreurRef"
-          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
           {{ erreur }}

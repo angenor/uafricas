@@ -499,14 +499,14 @@ watch(() => props.legacyContext, (ctx) => {
     <form id="form-contribution-afripulse" class="flex flex-col gap-5" @submit.prevent="handleSubmit">
           <div
             v-if="form.submitted"
-            class="rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-4 text-[14px]/[1.4] text-af-vert"
+            class="rounded-lg border border-af-vert/30 bg-af-vert/5 p-4 text-[14px]/[1.4] text-af-vert"
           >
             Contribution soumise avec succès ! Elle sera examinée par un administrateur.
           </div>
 
           <div
             v-if="form.error"
-            class="rounded-[10px] border border-af-live/30 bg-af-live/5 p-4 text-[14px]/[1.4] text-af-live"
+            class="rounded-lg border border-af-live/30 bg-af-live/5 p-4 text-[14px]/[1.4] text-af-live"
           >
             {{ form.errorMessage }}
           </div>
@@ -514,7 +514,7 @@ watch(() => props.legacyContext, (ctx) => {
           <template v-if="estModeAfripulse && contexteAfripulse">
             <div
               v-if="estSuppression"
-              class="rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/5 p-4 text-[14px]/[1.4] text-af-chocolat"
+              class="rounded-lg border border-af-chocolat/30 bg-af-chocolat/5 p-4 text-[14px]/[1.4] text-af-chocolat"
             >
               <p class="font-medium mb-1">Proposer la suppression de cet élément</p>
               <p v-if="contexteAfripulse.libelle">
@@ -533,7 +533,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.nom"
                   type="text"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
@@ -541,7 +541,7 @@ watch(() => props.legacyContext, (ctx) => {
                 <select
                   v-model="formAfripulse.sous_type"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
                   <option value="">Sélectionnez un type</option>
                   <option v-for="st in sousTypesDisponibles" :key="st.value" :value="st.value">
@@ -556,7 +556,7 @@ watch(() => props.legacyContext, (ctx) => {
                   type="text"
                   required
                   placeholder="Nom du gestionnaire / propriétaire"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div class="grid grid-cols-2 gap-4">
@@ -566,7 +566,7 @@ watch(() => props.legacyContext, (ctx) => {
                     v-model="formAfripulse.ville"
                     type="text"
                     required
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
                 <div>
@@ -574,7 +574,7 @@ watch(() => props.legacyContext, (ctx) => {
                   <input
                     v-model="formAfripulse.village"
                     type="text"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </div>
@@ -587,7 +587,7 @@ watch(() => props.legacyContext, (ctx) => {
                     step="any"
                     required
                     placeholder="5.1962"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
                 <div>
@@ -598,7 +598,7 @@ watch(() => props.legacyContext, (ctx) => {
                     step="any"
                     required
                     placeholder="-3.7388"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </div>
@@ -609,7 +609,7 @@ watch(() => props.legacyContext, (ctx) => {
                   rows="3"
                   required
                   placeholder="Accès, horaires, particularités utiles au visiteur…"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
@@ -617,12 +617,12 @@ watch(() => props.legacyContext, (ctx) => {
                 <textarea
                   v-model="formAfripulse.description"
                   rows="3"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <!-- Contacts : requis (au moins un) pour un site privé (FR-006) -->
-              <fieldset class="rounded-[10px] border border-af-bordure p-4">
+              <fieldset class="rounded-lg border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">
                   Contacts {{ estSitePrive ? '(au moins un requis)' : '(optionnel)' }}
                 </legend>
@@ -631,19 +631,19 @@ watch(() => props.legacyContext, (ctx) => {
                     v-model="formAfripulse.contact_telephone"
                     type="tel"
                     placeholder="Téléphone"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_courriel"
                     type="email"
                     placeholder="Courriel"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_adresse"
                     type="text"
                     placeholder="Adresse"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </fieldset>
@@ -656,7 +656,7 @@ watch(() => props.legacyContext, (ctx) => {
                   type="url"
                   inputmode="url"
                   placeholder="https://exemple.com"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
                 <p class="mt-1 text-[12px]/[1.4] text-af-atone">Doit commencer par http:// ou https://</p>
               </div>
@@ -668,20 +668,20 @@ watch(() => props.legacyContext, (ctx) => {
               />
 
               <!-- Constitution légale (facultatif : US4) -->
-              <fieldset class="rounded-[10px] border border-af-bordure p-4">
+              <fieldset class="rounded-lg border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Constitution légale (optionnel)</legend>
                 <div class="space-y-3">
                   <input
                     v-model="formAfripulse.constitution_statut_juridique"
                     type="text"
                     placeholder="Statut juridique (ex. SARL)"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.constitution_numero"
                     type="text"
                     placeholder="Numéro d'enregistrement"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <OpportuniteAfriqueImageUploadField
                     v-model="formAfripulse.constitution_document_url"
@@ -698,7 +698,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.nom"
                   type="text"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
@@ -707,7 +707,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.description"
                   rows="4"
                   required
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
@@ -716,31 +716,31 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.localite"
                   type="text"
                   placeholder="Ville, région ou zone concernée"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <!-- Contacts (optionnels) -->
-              <fieldset class="rounded-[10px] border border-af-bordure p-4">
+              <fieldset class="rounded-lg border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Contacts (optionnel)</legend>
                 <div class="space-y-3">
                   <input
                     v-model="formAfripulse.contact_telephone"
                     type="tel"
                     placeholder="Téléphone"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_courriel"
                     type="email"
                     placeholder="Courriel"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_adresse"
                     type="text"
                     placeholder="Adresse"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </fieldset>
@@ -751,7 +751,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.references_utiles"
                   rows="2"
                   placeholder="Sources, rapports, organismes de référence…"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
@@ -762,7 +762,7 @@ watch(() => props.legacyContext, (ctx) => {
                   type="url"
                   inputmode="url"
                   placeholder="https://exemple.com"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
                 <p class="mt-1 text-[12px]/[1.4] text-af-atone">Doit commencer par http:// ou https://</p>
               </div>
@@ -780,14 +780,14 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.nom_complet"
                   type="text"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
                 <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Domaine *</label>
                 <select
                   v-model="formAfripulse.domaine"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
                   <option v-for="d in domaines" :key="d.value" :value="d.value">{{ d.label }}</option>
                 </select>
@@ -798,7 +798,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.biographie_courte"
                   rows="3"
                   required
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div class="grid grid-cols-2 gap-4">
@@ -807,7 +807,7 @@ watch(() => props.legacyContext, (ctx) => {
                   <input
                     v-model="formAfripulse.annee_naissance"
                     type="number"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
                 <div>
@@ -815,7 +815,7 @@ watch(() => props.legacyContext, (ctx) => {
                   <input
                     v-model="formAfripulse.annee_deces"
                     type="number"
-                    class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                    class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </div>
@@ -828,7 +828,7 @@ watch(() => props.legacyContext, (ctx) => {
                 <input
                   v-model="formAfripulse.lien_reference"
                   type="url"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
             </template>
@@ -840,14 +840,14 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.titre"
                   type="text"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
                 <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Catégorie *</label>
                 <select
                   v-model="formAfripulse.categorie"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
                   <option v-for="c in categoriesSavoir" :key="c.value" :value="c.value">{{ c.label }}</option>
                 </select>
@@ -858,7 +858,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.explication"
                   rows="4"
                   required
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
@@ -866,7 +866,7 @@ watch(() => props.legacyContext, (ctx) => {
                 <textarea
                   v-model="formAfripulse.exemple"
                   rows="2"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
             </template>
@@ -879,7 +879,7 @@ watch(() => props.legacyContext, (ctx) => {
                   type="text"
                   required
                   placeholder="Ex. : Thiéboudienne, Mafé, Ndolé…"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
@@ -889,7 +889,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.territoires_consommation"
                   type="text"
                   placeholder="Ex. : Dakar, Bamako, Abidjan…"
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
@@ -899,12 +899,12 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="formAfripulse.histoire"
                   rows="3"
                   placeholder="Origine, occasion, anecdotes…"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <!-- Ingrédients nécessaires -->
-              <fieldset class="rounded-[10px] border border-af-bordure p-4">
+              <fieldset class="rounded-lg border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Ingrédients nécessaires</legend>
                 <div class="space-y-2">
                   <div v-for="(ing, i) in formAfripulse.ingredients" :key="i" class="flex gap-2 items-center">
@@ -913,7 +913,7 @@ watch(() => props.legacyContext, (ctx) => {
                       v-model="formAfripulse.ingredients[i]"
                       type="text"
                       placeholder="Ex. : 500 g de riz brisé"
-                      class="flex-1 rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                      class="flex-1 rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                     />
                     <button
                       type="button"
@@ -934,7 +934,7 @@ watch(() => props.legacyContext, (ctx) => {
               </fieldset>
 
               <!-- Mode de préparation (étapes 1 à 10) -->
-              <fieldset class="rounded-[10px] border border-af-bordure p-4">
+              <fieldset class="rounded-lg border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Mode de préparation (étapes 1 à 10)</legend>
                 <div class="space-y-2">
                   <div v-for="(etape, i) in formAfripulse.etapes_preparation" :key="i" class="flex gap-2 items-start">
@@ -943,7 +943,7 @@ watch(() => props.legacyContext, (ctx) => {
                       v-model="formAfripulse.etapes_preparation[i]"
                       rows="2"
                       placeholder="Décrivez cette étape…"
-                      class="flex-1 resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                      class="flex-1 resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                     />
                     <button
                       type="button"
@@ -987,7 +987,7 @@ watch(() => props.legacyContext, (ctx) => {
                   rows="5"
                   required
                   placeholder="Saisissez l'information…"
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
             </template>
@@ -999,7 +999,7 @@ watch(() => props.legacyContext, (ctx) => {
                 <select
                   v-model="form.section"
                   required
-                  class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
                   <option value="">Sélectionnez une section</option>
                   <option v-for="s in sections" :key="s.value" :value="s.value">{{ s.label }}</option>
@@ -1028,7 +1028,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="form.nouvelle_valeur"
                   rows="4"
                   required
-                  class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                  class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
             </template>
@@ -1041,7 +1041,7 @@ watch(() => props.legacyContext, (ctx) => {
             <textarea
               v-model="form.justification"
               rows="2"
-              class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="w-full resize-y rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               :placeholder="contexteAfripulse?.type_objet_contribution === 'recette_culinaire' ? 'Lien vers la recette complète, une vidéo, la source…' : 'Source, contexte, raison...'"
             />
           </div>

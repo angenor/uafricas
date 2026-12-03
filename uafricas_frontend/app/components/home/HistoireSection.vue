@@ -11,7 +11,7 @@
         </h2>
 
         <p class="max-w-2xl text-[16px]/[1.4] text-af-corps sm:text-[20px]/[1.4]">
-          Découvrez toute la richesse culturelle de l'Afrique, les territoires, cultures,
+          La culture de l'Afrique : ses territoires, ses cultures,
           les ethnies, les contes et histoires ainsi que le lien entre chaque culture.
         </p>
 

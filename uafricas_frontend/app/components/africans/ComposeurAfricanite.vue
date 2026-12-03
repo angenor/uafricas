@@ -21,7 +21,7 @@
            verront les lecteurs, il n'y a pas de raison de le leur cacher. -->
       <template v-if="forme === 'texte'">
         <div
-          class="grid min-h-40 place-items-center rounded-[10px] p-6 text-center"
+          class="grid min-h-40 place-items-center rounded-lg p-6 text-center"
           :style="{ backgroundColor: couleur }"
         >
           <p class="text-[20px]/[1.4] font-bold whitespace-pre-line text-white">
@@ -45,7 +45,7 @@
               :key="c"
               type="button"
               class="size-9 rounded-full border-2 transition"
-              :class="couleur === c ? 'border-af-encre scale-110' : 'border-transparent hover:scale-105'"
+              :class="couleur === c ? 'border-af-encre scale-110' : 'border-transparent'"
               :style="{ backgroundColor: c }"
               :aria-label="`Couleur ${c}`"
               :aria-pressed="couleur === c"
@@ -58,7 +58,7 @@
       <!-- Formes image et vidéo -->
       <template v-else>
         <label
-          class="flex cursor-pointer flex-col items-center gap-3 rounded-[10px] border-2 border-dashed border-af-bordure px-6 py-10 text-center transition hover:border-af-chocolat"
+          class="flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-af-bordure px-6 py-10 text-center transition hover:border-af-chocolat"
         >
           <font-awesome-icon
             :icon="forme === 'image' ? 'fa-solid fa-image' : 'fa-solid fa-video'"

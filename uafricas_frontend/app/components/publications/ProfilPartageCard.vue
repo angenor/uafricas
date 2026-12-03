@@ -43,9 +43,9 @@ const dateFormatee = computed(() =>
 </script>
 
 <template>
-  <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-gray-200">
+  <div class="bg-af-surface rounded-lg shadow-md hover:shadow-md transition-all duration-300 overflow-hidden border border-af-bordure hover:border-af-bordure">
     <!-- Bande colorée -->
-    <div class="h-1.5 bg-linear-to-r from-custom-chocolat to-amber-700"></div>
+    <div class="h-1.5 bg-custom-chocolat"></div>
 
     <div class="p-6">
       <!-- En-tête auteur du partage -->
@@ -59,22 +59,22 @@ const dateFormatee = computed(() =>
           >
           <div
             v-else
-            class="w-11 h-11 rounded-full bg-linear-to-br from-custom-chocolat to-amber-700 flex items-center justify-center text-white font-bold text-sm"
+            class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm bg-custom-chocolat"
           >
             {{ initialesAuteur }}
           </div>
         </div>
         <div class="min-w-0">
-          <p class="text-sm text-gray-900">
+          <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé un profil</span>
+            <span class="text-af-atone"> a partagé un profil</span>
           </p>
-          <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
+          <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
             {{ dateFormatee }}
           </p>
         </div>
-        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
+        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-af-or/15 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'user']" class="text-[10px]" />
           Profil
         </span>
@@ -83,7 +83,7 @@ const dateFormatee = computed(() =>
       <!-- Légende -->
       <p
         v-if="partage.legende"
-        class="text-gray-700 text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3"
+        class="text-af-corps text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3"
       >
         « {{ partage.legende }} »
       </p>
@@ -91,9 +91,9 @@ const dateFormatee = computed(() =>
       <!-- Aperçu cliquable du profil -->
       <NuxtLink
         :to="`/profil/${partage.profil.id}`"
-        class="group block rounded-xl overflow-hidden border border-gray-100 hover:border-custom-chocolat/40 transition-all duration-300"
+        class="group block rounded-lg overflow-hidden border border-af-bordure hover:border-custom-chocolat/40 transition-all duration-300"
       >
-        <div class="flex gap-4 p-4 bg-gray-50 group-hover:bg-gray-100 transition">
+        <div class="flex gap-4 p-4 bg-af-fond group-hover:bg-af-fond transition">
           <img
             v-if="photoProfil"
             :src="photoProfil"
@@ -102,19 +102,19 @@ const dateFormatee = computed(() =>
           >
           <div
             v-else
-            class="w-16 h-16 rounded-lg bg-linear-to-br from-custom-chocolat to-amber-700 flex items-center justify-center text-white font-bold text-lg shrink-0"
+            class="w-16 h-16 rounded-lg flex items-center justify-center text-white font-bold text-lg shrink-0 bg-custom-chocolat"
           >
             {{ initialesProfil }}
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="font-bold text-gray-900 group-hover:text-custom-chocolat transition-colors truncate">
+            <h3 class="font-bold text-af-encre group-hover:text-custom-chocolat transition-colors truncate">
               {{ partage.profil.prenom }} {{ partage.profil.nom }}
             </h3>
-            <p v-if="partage.profil.fonction" class="text-sm text-gray-600 truncate">{{ partage.profil.fonction }}</p>
+            <p v-if="partage.profil.fonction" class="text-sm text-af-corps truncate">{{ partage.profil.fonction }}</p>
             <div class="flex flex-wrap items-center gap-2 mt-1.5">
               <span
                 v-if="partage.profil.est_expert"
-                class="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full"
+                class="inline-flex items-center gap-1 px-2 py-0.5 bg-af-vert/10 text-af-vert text-xs font-semibold rounded-full"
               >
                 <font-awesome-icon :icon="['fas', 'briefcase']" class="text-[10px]" /> Expert
               </span>
@@ -124,7 +124,7 @@ const dateFormatee = computed(() =>
               >
                 <font-awesome-icon :icon="['fas', 'book-open']" class="text-[10px]" /> Bibliothèque
               </span>
-              <span v-if="localisation" class="text-xs text-gray-500 flex items-center gap-1">
+              <span v-if="localisation" class="text-xs text-af-atone flex items-center gap-1">
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="text-custom-chocolat" />
                 {{ localisation }}
               </span>

@@ -21,7 +21,7 @@
           v-if="video.vignetteUrl"
           :src="video.vignetteUrl"
           :alt="''"
-          class="size-full object-cover transition duration-300 group-hover:scale-105"
+          class="size-full object-cover transition duration-300"
         />
         <span v-else class="grid size-full place-items-center">
           <font-awesome-icon icon="fa-solid fa-video" class="text-4xl text-af-atone-2" />

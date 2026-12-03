@@ -353,12 +353,12 @@ export const ETATS_AVIS: { value: EtatAvis | ''; label: string }[] = [
 ]
 
 export const ETATS_CORRESPONDANCE: { value: EtatCorrespondance; label: string; couleur: string }[] = [
-  { value: 'en_attente', label: 'En attente', couleur: 'bg-yellow-100 text-yellow-800' },
-  { value: 'acceptee_a', label: 'Acceptee (vous)', couleur: 'bg-blue-100 text-blue-800' },
-  { value: 'acceptee_b', label: 'Acceptee (autre)', couleur: 'bg-blue-100 text-blue-800' },
-  { value: 'mutuelle', label: 'Mutuelle', couleur: 'bg-green-100 text-green-800' },
-  { value: 'declinee', label: 'Declinee', couleur: 'bg-red-100 text-red-800' },
-  { value: 'archivee', label: 'Archivee', couleur: 'bg-gray-100 text-gray-800' },
+  { value: 'en_attente', label: 'En attente', couleur: 'bg-af-or/15 text-af-chocolat' },
+  { value: 'acceptee_a', label: 'Acceptee (vous)', couleur: 'bg-af-indigo/10 text-af-indigo' },
+  { value: 'acceptee_b', label: 'Acceptee (autre)', couleur: 'bg-af-indigo/10 text-af-indigo' },
+  { value: 'mutuelle', label: 'Mutuelle', couleur: 'bg-af-vert/10 text-af-vert' },
+  { value: 'declinee', label: 'Declinee', couleur: 'bg-af-faux/10 text-af-faux' },
+  { value: 'archivee', label: 'Archivee', couleur: 'bg-af-fond text-af-encre' },
 ]
 
 export const MOTIFS_SIGNALEMENT: { value: MotifSignalement; label: string }[] = [
@@ -440,7 +440,7 @@ export const getEtatAvisLabel = (etat: EtatAvis): string => {
 /** Obtenir la couleur CSS d'un etat de correspondance */
 export const getEtatCorrespondanceCouleur = (etat: EtatCorrespondance): string => {
   const info = ETATS_CORRESPONDANCE.find(e => e.value === etat)
-  return info?.couleur || 'bg-gray-100 text-gray-800'
+  return info?.couleur || 'bg-af-fond text-af-encre'
 }
 
 /** Formater une periode (ex: "2010 - 2015") */

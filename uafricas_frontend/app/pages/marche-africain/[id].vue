@@ -24,10 +24,10 @@
     </template>
 
     <div v-if="loading" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!annonce" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!annonce" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">Annonce introuvable</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">Elle a peut-être été retirée par son auteur.</p>
@@ -38,7 +38,7 @@
 
     <div v-else class="flex flex-col gap-5">
       <!-- Prix et métadonnées -->
-      <div class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-white p-6">
+      <div class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-6">
         <p class="text-[32px]/[1.2] font-bold text-af-chocolat">{{ prixFormate }}</p>
 
         <p class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]/[1.4] text-af-atone">
@@ -70,7 +70,7 @@
         v-if="annonce.photo_url"
         :src="annonce.photo_url"
         :alt="annonce.titre"
-        class="w-full rounded-[10px] border border-af-bordure object-cover"
+        class="w-full rounded-lg border border-af-bordure object-cover"
       />
 
       <AfricansAccordeon titre="Description" icone="fa-solid fa-align-left" fond="blanc" par-defaut-ouvert>

@@ -52,7 +52,7 @@ const utile = computed(() => props.thematiquesDisponibles.length > 0)
         class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors cursor-pointer"
         :class="thematiques.length
           ? 'bg-af-chocolat text-white hover:opacity-90'
-          : 'border border-af-bordure bg-white text-af-corps hover:border-af-chocolat hover:text-af-chocolat'"
+          : 'border border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat hover:text-af-chocolat'"
         :aria-expanded="panneauOuvert"
         @click="panneauOuvert = !panneauOuvert"
       >
@@ -65,7 +65,7 @@ const utile = computed(() => props.thematiquesDisponibles.length > 0)
 
       <div
         v-if="panneauOuvert"
-        class="absolute left-1/2 -translate-x-1/2 top-full z-20 mt-2 w-72 max-h-72 overflow-y-auto rounded-xl bg-white ring-1 ring-white/15 p-3 shadow-xl"
+        class="absolute left-1/2 -translate-x-1/2 top-full z-20 mt-2 w-72 max-h-72 overflow-y-auto rounded-lg bg-af-surface ring-1 ring-white/15 p-3 shadow-md"
       >
         <div class="flex flex-wrap gap-2">
           <button

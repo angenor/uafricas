@@ -1,13 +1,13 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-af-fond">
     <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-gradient-to-br from-custom-green via-emerald-600 to-teal-600 overflow-hidden">
+    <div class="group relative overflow-hidden bg-custom-green">
       <div class="absolute inset-0 opacity-10">
         <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
       </div>
 
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+        <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'circle-info']" class="w-4 h-4" />
           Aide & Support
         </div>
@@ -30,7 +30,7 @@
     </div>
 
     <!-- Breadcrumb -->
-    <div class="bg-gray-50">
+    <div class="bg-af-fond">
       <div class="max-w-7xl mx-auto px-4 py-4">
         <CommonBreadcrumbNav />
       </div>
@@ -42,13 +42,13 @@
         <div
           v-for="(item, index) in faqItems"
           :key="index"
-          class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
+          class="bg-af-surface rounded-lg border border-af-bordure shadow-sm overflow-hidden"
         >
           <button
-            class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+            class="w-full flex items-center justify-between p-5 text-left hover:bg-af-fond transition-colors"
             @click="toggleItem(index)"
           >
-            <span class="font-semibold text-gray-800 pr-4">{{ item.question }}</span>
+            <span class="font-semibold text-af-encre pr-4">{{ item.question }}</span>
             <font-awesome-icon
               :icon="['fas', ouvert === index ? 'chevron-up' : 'chevron-down']"
               class="w-4 h-4 text-custom-green flex-shrink-0 transition-transform"
@@ -56,7 +56,7 @@
           </button>
           <div
             v-show="ouvert === index"
-            class="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-4"
+            class="px-5 pb-5 text-sm text-af-corps leading-relaxed border-t border-af-bordure pt-4"
           >
             {{ item.reponse }}
           </div>
@@ -64,10 +64,10 @@
       </div>
 
       <!-- CTA Contact -->
-      <div class="text-center mt-12 p-8 bg-white rounded-2xl border border-gray-100 shadow-sm">
+      <div class="text-center mt-12 p-8 bg-af-surface rounded-lg border border-af-bordure shadow-sm">
         <font-awesome-icon :icon="['fas', 'comments']" class="w-8 h-8 text-custom-green mb-3" />
-        <h3 class="text-lg font-semibold text-gray-800 mb-2">Vous n'avez pas trouvé votre réponse ?</h3>
-        <p class="text-gray-600 text-sm mb-4">N'hésitez pas à nous contacter directement.</p>
+        <h3 class="text-lg font-semibold text-af-encre mb-2">Vous n'avez pas trouvé votre réponse ?</h3>
+        <p class="text-af-corps text-sm mb-4">N'hésitez pas à nous contacter directement.</p>
         <NuxtLink
           to="/a-propos/contact"
           class="inline-flex items-center gap-2 px-6 py-3 bg-custom-green text-white rounded-full hover:bg-custom-green/90 transition-colors shadow-md"

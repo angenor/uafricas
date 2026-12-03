@@ -1,7 +1,8 @@
-# DESIGN.md — UAfricas, univers des activités
+# DESIGN.md — UAfricas, direction « Carnet de route »
 
-> Source de vérité visuelle des **activités** (`pages/activites/**`, `components/jeu/**`, gabarit `africans-jeu`).
-> Le reste de la plateforme suit la refonte « Africans » (jetons `af-*`, Inter) décrite dans `app/assets/css/main.css`.
+> Source de vérité visuelle de **tout le site public** (née sur les activités, étendue le 2026-12-03).
+> Seul le back-office `/admin/**` y échappe : il garde daisyUI.
+> Skill de rappel : `.claude/skills/africans-interface` (recette + `audit-cliches.sh`).
 
 ## Identité
 - Activité / cible : jeux, défis et concours pour comprendre la culture africaine. Tous publics : familles, scolaires, diaspora. Surtout sur mobile, souvent en 3G.
@@ -10,7 +11,7 @@
 - Direction retenue : **Carnet de route**, 2026-12-03. Planche : `specs/maquettes-activites/directions-visuelles.html`. Analyse : `specs/analyse-immersion-activites.md`.
 
 ## Couleurs
-La bascule tient dans la classe **`af-carnet`** (même mécanisme que `af-cinema`) : elle redéclare les jetons `af-*`, aucun composant n'a deux jeux de classes.
+Ces valeurs sont celles PAR DÉFAUT des jetons `af-*` (`@theme` de `main.css`). `app.vue` pose `af-carnet af-carnet-texte` sur le `body` hors `/admin` ; le thème nuit `af-cinema` (Télé) redéclare les mêmes jetons. Les couleurs Tailwind brutes (`gray-*`, `amber-*`…) ne s'écrivent plus : un jeton `af-*` pour chaque usage.
 
 | Rôle | Jeton | Valeur | Usage |
 |---|---|---|---|
@@ -35,7 +36,7 @@ Mode sombre : non pour le carnet. Le Musée de nuit reste possible plus tard pou
 - Texte : **Source Sans 3** 400 / 600 / 700.
 - Chiffres du HUD et des classements : Source Sans 3 en `tabular-nums`.
 - Échelle : 12 / 14 / 16 / 18 / 22 / 28 / 36. Interlignage texte 1.5, titres 1.15.
-- Hors des pages d'activités, la barre supérieure et la navigation gardent Inter (dimensionnées au pixel contre elle).
+- Barre supérieure et navigation comprises : Inter n'est plus servie hors back-office. `font-display` / `font-body` (Oswald, Open Sans) des écrans hérités sont redirigés vers Young Serif / Source Sans 3 sous `.af-carnet-texte`.
 
 ## Espacements, rayons, ombres
 - Espacement : échelle Tailwind (base 4 px).
@@ -74,7 +75,7 @@ Mode sombre : non pour le carnet. Le Musée de nuit reste possible plus tard pou
 
 ## Hors périmètre pour l'instant
 - La carte du Tour d'Afrique et le Puzzle gardent leur fond nuit (aplat `#12241a`) : la carte « papier » viendra avec la suite du 025.
-- Les modales téléportées héritent des couleurs du carnet (classe sur le `body`) mais pas de ses polices.
+- Les bandeaux de module (photo + titre) gardent le titre sur la photo derrière un voile PLEIN (`bg-black/50`), sans dégradé, en attendant d'être redessinés.
 
 ## Éléments validés
 - `specs/maquettes-activites/directions-visuelles.html`, direction A : arrivée dans un pays, épreuve « Quatre regards, un mot ».

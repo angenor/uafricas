@@ -36,14 +36,14 @@
             v-model="recherche"
             type="search"
             placeholder="Titre, intervenant, mot-clé…"
-            class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
         <label class="flex items-center gap-2">
           <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
           <select
             v-model="triSelectionne"
-            class="h-11 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
             <option value="date">Date</option>
             <option value="titre">Titre</option>
@@ -53,7 +53,7 @@
 
       <div
         v-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
         <span class="min-w-0 flex-1">{{ erreur }}</span>
@@ -61,7 +61,7 @@
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="formationsTriees.length > 0">
@@ -80,8 +80,8 @@
             v-for="p in totalPages"
             :key="p"
             type="button"
-            class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-            :class="p === pageActuelle ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+            class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+            :class="p === pageActuelle ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
             :aria-current="p === pageActuelle ? 'page' : undefined"
             @click="allerPage(p)"
           >
@@ -92,7 +92,7 @@
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien n'est
            programmé », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-graduation-cap" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ formations.length > 0 ? 'Aucune formation ne correspond à vos critères' : 'Aucune formation programmée pour le moment' }}

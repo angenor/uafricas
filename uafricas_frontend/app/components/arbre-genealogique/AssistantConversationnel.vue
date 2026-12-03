@@ -149,32 +149,32 @@ onMounted(() => {
 <template>
   <aside
     class="
-      flex w-full shrink-0 flex-col border-l border-stone-200 bg-stone-50
+      flex w-full shrink-0 flex-col border-l border-af-bordure bg-af-fond
       md:w-[24rem]
       max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:border-l-0
     "
   >
     <!-- En-tête -->
-    <header class="flex shrink-0 items-center justify-between border-b border-stone-200 bg-white px-4 py-3">
+    <header class="flex shrink-0 items-center justify-between border-b border-af-bordure bg-af-surface px-4 py-3">
       <div class="flex items-center gap-3">
         <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-custom-green)]/15">
           <font-awesome-icon :icon="['fas', 'seedling']" class="text-[var(--color-custom-green)]" />
         </div>
         <div>
-          <p class="text-sm font-bold text-stone-800">Assistant arbre</p>
-          <p class="text-xs text-stone-500">{{ phaseLabel }}</p>
+          <p class="text-sm font-bold text-af-encre">Assistant arbre</p>
+          <p class="text-xs text-af-atone">{{ phaseLabel }}</p>
         </div>
       </div>
       <div class="flex items-center gap-1">
         <button
-          class="flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+          class="flex h-8 w-8 items-center justify-center rounded-full text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
           title="Recommencer"
           @click="confirmerReset = true"
         >
           <font-awesome-icon :icon="['fas', 'rotate-left']" class="text-sm" />
         </button>
         <button
-          class="flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+          class="flex h-8 w-8 items-center justify-center rounded-full text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
           title="Fermer"
           @click="emit('fermer')"
         >
@@ -184,17 +184,17 @@ onMounted(() => {
     </header>
 
     <!-- Confirmation reset -->
-    <div v-if="confirmerReset" class="border-b border-amber-200 bg-amber-50 px-4 py-3">
-      <p class="mb-2 text-sm text-amber-800">Recommencer la conversation ? Les personnes déjà ajoutées resteront dans l’arbre.</p>
+    <div v-if="confirmerReset" class="border-b border-af-or/40 bg-af-or/15 px-4 py-3">
+      <p class="mb-2 text-sm text-af-chocolat">Recommencer la conversation ? Les personnes déjà ajoutées resteront dans l’arbre.</p>
       <div class="flex gap-2">
         <button
-          class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-amber-700"
+          class="rounded-lg bg-af-chocolat px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-af-chocolat"
           @click="relancer"
         >
           Recommencer
         </button>
         <button
-          class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs text-stone-600 transition-colors hover:bg-white"
+          class="rounded-lg border border-af-bordure px-3 py-1.5 text-xs text-af-corps transition-colors hover:bg-af-surface"
           @click="confirmerReset = false"
         >
           Annuler
@@ -216,21 +216,21 @@ onMounted(() => {
             <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-custom-green)]/15">
               <font-awesome-icon :icon="['fas', msg.icone || 'comment-dots']" class="text-xs text-[var(--color-custom-green)]" />
             </div>
-            <div class="rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-sm leading-relaxed text-stone-700 shadow-sm">
+            <div class="rounded-lg rounded-tl-sm bg-af-surface px-3 py-2 text-sm leading-relaxed text-af-corps shadow-sm">
               {{ msg.texte }}
             </div>
           </div>
           <!-- Utilisateur -->
           <div
             v-else
-            class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[var(--color-custom-chocolat)] px-3 py-2 text-sm text-white shadow-sm"
+            class="max-w-[85%] rounded-lg rounded-tr-sm bg-[var(--color-custom-chocolat)] px-3 py-2 text-sm text-white shadow-sm"
           >
             {{ msg.texte }}
           </div>
         </div>
 
         <!-- Indicateur de traitement -->
-        <div v-if="enCours" key="__typing" class="flex items-center gap-2 pl-9 text-xs text-stone-400">
+        <div v-if="enCours" key="__typing" class="flex items-center gap-2 pl-9 text-xs text-af-atone">
           <font-awesome-icon :icon="['fas', 'spinner']" class="animate-spin" />
           Enregistrement…
         </div>
@@ -238,9 +238,9 @@ onMounted(() => {
     </div>
 
     <!-- Zone d'interaction -->
-    <footer class="shrink-0 border-t border-stone-200 bg-white px-4 py-3">
+    <footer class="shrink-0 border-t border-af-bordure bg-af-surface px-4 py-3">
       <!-- Erreur -->
-      <div v-if="erreur" class="mb-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+      <div v-if="erreur" class="mb-2 rounded-lg bg-af-faux/10 px-3 py-2 text-xs text-af-faux">
         {{ erreur }}
       </div>
 
@@ -253,14 +253,14 @@ onMounted(() => {
             v-model="formulaire.prenoms"
             type="text"
             placeholder="Prénom(s)"
-            class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
+            class="rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
           />
           <input
             v-model="formulaire.nom"
             type="text"
             placeholder="Nom *"
-            class="rounded-lg border px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
-            :class="erreurChamp && !formulaire.nom.trim() ? 'border-red-400' : 'border-stone-300'"
+            class="rounded-lg border px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
+            :class="erreurChamp && !formulaire.nom.trim() ? 'border-af-faux' : 'border-af-bordure'"
           />
         </div>
 
@@ -272,7 +272,7 @@ onMounted(() => {
             class="flex-1 rounded-lg border px-2 py-1.5 text-xs transition-all"
             :class="formulaire.genre === opt.valeur
               ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold text-[var(--color-custom-chocolat)]'
-              : 'border-stone-300 text-stone-600 hover:border-[var(--color-custom-chocolat)]/60'"
+              : 'border-af-bordure text-af-corps hover:border-[var(--color-custom-chocolat)]/60'"
             @click="formulaire.genre = opt.valeur"
           >
             {{ opt.label }}
@@ -286,22 +286,22 @@ onMounted(() => {
             placeholder="Année naiss."
             min="1"
             :max="anneeMax"
-            class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
+            class="rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
           />
           <input
             v-model="formulaire.lieu"
             type="text"
             placeholder="Lieu naiss."
-            class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
+            class="rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
           />
         </div>
 
-        <label class="flex items-center gap-2 text-xs text-stone-500">
-          <input v-model="formulaire.est_decede" type="checkbox" class="rounded border-stone-300 text-[var(--color-custom-chocolat)] focus:ring-[var(--color-custom-chocolat)]/40" />
+        <label class="flex items-center gap-2 text-xs text-af-atone">
+          <input v-model="formulaire.est_decede" type="checkbox" class="rounded border-af-bordure text-[var(--color-custom-chocolat)] focus:ring-[var(--color-custom-chocolat)]/40" />
           Personne décédée
         </label>
 
-        <p v-if="erreurChamp" class="text-xs text-red-500">{{ erreurChamp }}</p>
+        <p v-if="erreurChamp" class="text-xs text-af-faux">{{ erreurChamp }}</p>
 
         <div class="flex items-center gap-2 pt-1">
           <button
@@ -317,7 +317,7 @@ onMounted(() => {
             v-if="promptActif && promptActif.type === 'saisie' && promptActif.permetPasser"
             type="button"
             :disabled="enCours"
-            class="rounded-lg border border-stone-300 px-3 py-2.5 text-xs text-stone-500 transition-colors hover:bg-stone-50 disabled:opacity-50"
+            class="rounded-lg border border-af-bordure px-3 py-2.5 text-xs text-af-atone transition-colors hover:bg-af-fond disabled:opacity-50"
             @click="passer"
           >
             Je ne sais pas
@@ -335,7 +335,7 @@ onMounted(() => {
           {{ promptActif.ouiLabel }}
         </button>
         <button
-          class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
+          class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-semibold text-af-corps transition-colors hover:bg-af-fond"
           @click="repondre(false)"
         >
           <font-awesome-icon :icon="['fas', 'xmark']" class="text-xs" />
@@ -350,7 +350,7 @@ onMounted(() => {
           :key="opt.valeur"
           class="flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-semibold transition-all"
           :class="opt.valeur === 'fin'
-            ? 'border-stone-300 text-stone-500 hover:bg-stone-50'
+            ? 'border-af-bordure text-af-atone hover:bg-af-fond'
             : 'border-[var(--color-custom-chocolat)]/40 text-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/10'"
           @click="choisirAction(opt.valeur)"
         >
@@ -360,7 +360,7 @@ onMounted(() => {
       </div>
 
       <!-- IDLE : invite à cliquer sur l'arbre -->
-      <div v-else-if="estIdle" class="text-center text-xs text-stone-400">
+      <div v-else-if="estIdle" class="text-center text-xs text-af-atone">
         <font-awesome-icon :icon="['fas', 'hand-pointer']" class="mr-1" />
         Cliquez sur une personne de l'arbre pour l'enrichir.
       </div>
@@ -375,7 +375,7 @@ onMounted(() => {
           Voir mon arbre
         </button>
         <button
-          class="rounded-lg border border-stone-300 px-3 py-2.5 text-xs text-stone-500 transition-colors hover:bg-stone-50"
+          class="rounded-lg border border-af-bordure px-3 py-2.5 text-xs text-af-atone transition-colors hover:bg-af-fond"
           @click="confirmerReset = true"
         >
           Recommencer

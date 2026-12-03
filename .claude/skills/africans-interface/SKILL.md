@@ -15,8 +15,8 @@ Puis suivre la recette ci-dessous. La source de vérité reste `DESIGN.md` à la
 ## Recette, dans l'ordre
 
 1. **Situer l'écran.**
-   - `pages/activites/**`, `components/jeu/**`, gabarit `africans-jeu` → direction **Carnet de route** (papier, encre, Young Serif + Source Sans 3). Les classes `af-carnet` / `af-carnet-texte` sont posées par les gabarits : ne pas les reposer dans un composant.
-   - Reste du site public → jetons `af-*` et Inter de la refonte Africans ; **les interdits ci-dessous valent aussi**.
+   - Tout le site public (accueil, modules, compte, activités, gabarits `africans`, `africans-jeu`, `default`, `auth`) → direction **Carnet de route** : papier, encre, Young Serif pour h1–h3, Source Sans 3 pour le reste. `app.vue` pose `af-carnet af-carnet-texte` sur le `body` : ne pas les reposer dans un composant.
+   - Télé (`africans-cinema`) → même vocabulaire, jetons redéclarés en nuit par `.af-cinema`.
    - Back-office `/admin/**` → daisyUI, hors de cette skill.
 2. **Réutiliser avant de créer.** Chercher dans `components/jeu/` (`EnTeteJeu`, `BoutonJeu`, `EtatVide`, `CarteEpreuve`, `BarreAction`, `TuileActivite`…) et `components/africans/`.
 3. **Écrire avec ce vocabulaire seulement :**
@@ -43,6 +43,7 @@ Puis suivre la recette ci-dessous. La source de vérité reste `DESIGN.md` à la
 
 ```bash
 bash .claude/skills/africans-interface/audit-cliches.sh            # périmètre activités
+bash .claude/skills/africans-interface/audit-cliches.sh $(cd uafricas_frontend/app && ls -d pages/* components/* layouts | grep -v admin)  # tout le site public
 bash .claude/skills/africans-interface/audit-cliches.sh pages/medias # un autre dossier, relatif à uafricas_frontend/app
 ```
 

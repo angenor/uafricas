@@ -3,13 +3,13 @@
        (réutilise le pattern AfrolangReactionsOverlay). Tailwind v4 pur. -->
   <div class="relative">
     <!-- Picker -->
-    <div class="flex items-center gap-1 rounded-full bg-gray-700 px-2 py-1">
+    <div class="flex items-center gap-1 rounded-full bg-af-encre px-2 py-1">
       <button
         v-for="emoji in EMOJIS"
         :key="emoji"
         type="button"
         :disabled="!connected"
-        class="flex h-9 w-9 items-center justify-center rounded-full text-xl transition hover:bg-gray-600 disabled:opacity-40"
+        class="flex h-9 w-9 items-center justify-center rounded-full text-xl transition hover:bg-af-encre disabled:opacity-40"
         :aria-label="`Envoyer la réaction ${emoji}`"
         @click="envoyer(emoji)"
       >
@@ -27,10 +27,10 @@
           :style="{ left: r.leftPct + '%', animationDuration: r.durationMs + 'ms', '--sway': r.swayPx + 'px' }"
         >
           <div class="flex flex-col items-center gap-1">
-            <span class="text-5xl drop-shadow-lg sm:text-6xl">{{ r.emoji }}</span>
+            <span class="text-5xl sm:text-6xl">{{ r.emoji }}</span>
             <span
               v-if="r.nom"
-              class="rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm"
+              class="rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white"
             >{{ r.nom }}</span>
           </div>
         </div>

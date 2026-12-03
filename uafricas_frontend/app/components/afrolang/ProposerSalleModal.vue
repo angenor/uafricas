@@ -170,7 +170,7 @@ onMounted(() => {
           <h3 class="text-base font-bold text-af-encre">Suivi de mes soumissions</h3>
           <select
             v-model="filtreStatut"
-            class="h-10 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] text-af-corps focus:border-af-chocolat focus:outline-none"
+            class="h-10 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] text-af-corps focus:border-af-chocolat focus:outline-none"
             @change="aller(1)"
           >
             <option value="">Tous les statuts</option>
@@ -205,7 +205,7 @@ onMounted(() => {
           <button
             type="button"
             :disabled="page <= 1"
-            class="grid size-9 place-items-center rounded-md border border-af-bordure bg-white text-af-corps transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-9 place-items-center rounded-md border border-af-bordure bg-af-surface text-af-corps transition hover:border-af-chocolat disabled:opacity-40"
             @click="aller(page - 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -214,7 +214,7 @@ onMounted(() => {
           <button
             type="button"
             :disabled="page >= totalPages"
-            class="grid size-9 place-items-center rounded-md border border-af-bordure bg-white text-af-corps transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-9 place-items-center rounded-md border border-af-bordure bg-af-surface text-af-corps transition hover:border-af-chocolat disabled:opacity-40"
             @click="aller(page + 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />

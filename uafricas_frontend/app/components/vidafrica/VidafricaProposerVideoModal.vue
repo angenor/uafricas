@@ -188,12 +188,12 @@ const soumettre = async () => {
       <div class="absolute inset-0 bg-black/50" @click="fermer" />
 
       <!-- Boîte -->
-      <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="relative w-full max-w-lg bg-af-surface rounded-lg shadow-md max-h-[90vh] overflow-y-auto">
         <!-- En-tête -->
-        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-bold text-gray-900 font-['Oswald']">Proposer une vidéo</h2>
+        <div class="flex items-center justify-between px-6 py-4 border-b border-af-bordure">
+          <h2 class="text-lg font-bold text-af-encre font-['Oswald']">Proposer une vidéo</h2>
           <button
-            class="text-gray-400 hover:text-gray-600 transition-colors"
+            class="text-af-atone hover:text-af-corps transition-colors"
             :disabled="chargement"
             @click="fermer"
           >
@@ -208,8 +208,8 @@ const soumettre = async () => {
             <div class="mx-auto w-14 h-14 rounded-full bg-custom-green/10 flex items-center justify-center mb-4">
               <font-awesome-icon icon="check" class="text-2xl text-custom-green" />
             </div>
-            <p class="text-lg font-semibold text-gray-900">Vidéo envoyée !</p>
-            <p class="text-sm text-gray-500 mt-2">
+            <p class="text-lg font-semibold text-af-encre">Vidéo envoyée !</p>
+            <p class="text-sm text-af-atone mt-2">
               Votre vidéo a été soumise et sera publiée après validation par un administrateur.
             </p>
             <button
@@ -222,37 +222,37 @@ const soumettre = async () => {
 
           <!-- Formulaire -->
           <form v-else class="space-y-4" @submit.prevent="soumettre">
-            <div v-if="erreur" class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+            <div v-if="erreur" class="rounded-lg bg-af-faux/10 border border-af-faux/30 px-3 py-2 text-sm text-af-faux">
               {{ erreur }}
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Titre <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Titre <span class="text-af-faux">*</span></label>
               <input
                 v-model="titre"
                 type="text"
                 maxlength="300"
                 placeholder="Titre de la vidéo"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Description</label>
               <textarea
                 v-model="description"
                 rows="3"
                 placeholder="Décrivez brièvement la vidéo (optionnel)"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               />
             </div>
 
             <!-- Territoires -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Territoires</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Territoires</label>
               <select
                 v-model="territoireAAjouter"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
                 @change="ajouterTerritoire"
               >
                 <option value="">Ajouter un territoire…</option>
@@ -264,7 +264,7 @@ const soumettre = async () => {
                   class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full bg-custom-chocolat/10 text-custom-chocolat text-xs font-medium"
                 >
                   {{ t }}
-                  <button type="button" class="hover:text-red-600" @click="retirerTerritoire(t)">
+                  <button type="button" class="hover:text-af-faux" @click="retirerTerritoire(t)">
                     <font-awesome-icon icon="xmark" />
                   </button>
                 </span>
@@ -273,10 +273,10 @@ const soumettre = async () => {
 
             <!-- Langue initiale de la vidéo -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Langue initiale de la vidéo</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Langue initiale de la vidéo</label>
               <select
                 v-model="langueChoisie"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
                 <option value="">Sélectionner la langue…</option>
                 <option v-for="l in languesAfrolang" :key="l" :value="l">{{ l }}</option>
@@ -288,62 +288,62 @@ const soumettre = async () => {
                 type="text"
                 maxlength="80"
                 placeholder="Précisez la langue de la vidéo"
-                class="mt-2 w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="mt-2 w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
-              <p class="text-xs text-gray-400 mt-1">Langue parlée ou chantée dans la vidéo.</p>
+              <p class="text-xs text-af-atone mt-1">Langue parlée ou chantée dans la vidéo.</p>
             </div>
 
             <!-- Auteur réel -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Auteur réel</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Auteur réel</label>
               <input
                 v-model="auteurReel"
                 type="text"
                 maxlength="300"
                 placeholder="Nom de l'auteur réel de la chanson (le cas échéant)"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
 
             <!-- Décharge de droits -->
-            <label class="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5 cursor-pointer">
+            <label class="flex items-start gap-2 rounded-lg bg-af-or/15 border border-af-or/40 px-3 py-2.5 cursor-pointer">
               <input
                 v-model="dechargeAcceptee"
                 type="checkbox"
-                class="mt-0.5 h-4 w-4 rounded border-gray-300 text-custom-chocolat focus:ring-custom-chocolat/40"
+                class="mt-0.5 h-4 w-4 rounded border-af-bordure text-custom-chocolat focus:ring-custom-chocolat/40"
               >
-              <span class="text-sm text-amber-900">
+              <span class="text-sm text-af-chocolat">
                 Je ne suis pas l'auteur de cette chanson et ne revendique aucun droit à ce sujet.
-                <span class="text-red-500">*</span>
+                <span class="text-af-faux">*</span>
               </span>
             </label>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Fichier vidéo <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Fichier vidéo <span class="text-af-faux">*</span></label>
               <input
                 type="file"
                 accept=".mp4,.webm"
-                class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
+                class="block w-full text-sm text-af-corps file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
                 @change="onVideoChange"
               >
-              <p class="text-xs text-gray-400 mt-1">MP4 ou WebM, 500 Mo maximum.</p>
+              <p class="text-xs text-af-atone mt-1">MP4 ou WebM, 500 Mo maximum.</p>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Vignette</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">Vignette</label>
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,.webp"
-                class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                class="block w-full text-sm text-af-corps file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-af-fond file:text-af-corps hover:file:bg-af-bordure cursor-pointer"
                 @change="onVignetteChange"
               >
-              <p class="text-xs text-gray-400 mt-1">JPG, PNG ou WebP, 5 Mo maximum (optionnel).</p>
+              <p class="text-xs text-af-atone mt-1">JPG, PNG ou WebP, 5 Mo maximum (optionnel).</p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2">
               <button
                 type="button"
-                class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+                class="px-4 py-2 rounded-lg text-sm font-medium text-af-corps hover:bg-af-fond transition-colors"
                 :disabled="chargement"
                 @click="fermer"
               >

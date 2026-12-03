@@ -243,13 +243,13 @@ export function classeTypeEchange(type: string): string {
     case 'Vente':
       return 'bg-af-chocolat text-white'
     case "Opportunité d'investissement":
-      return 'border border-af-chocolat bg-white text-af-chocolat'
+      return 'border border-af-chocolat bg-af-surface text-af-chocolat'
     case 'Troc':
       return 'bg-af-vert text-white'
     case 'Don':
-      return 'border border-af-vert bg-white text-af-vert'
+      return 'border border-af-vert bg-af-surface text-af-vert'
     default:
-      return 'border border-af-bordure bg-white text-af-corps'
+      return 'border border-af-bordure bg-af-surface text-af-corps'
   }
 }
 /**
@@ -291,10 +291,10 @@ export const CATEGORIES: { key: Categorie | 'Tout'; label: string }[] = [
 ]
 
 export const TYPES_ECHANGE: { value: TypeEchange; label: string; color: string }[] = [
-  { value: 'Vente', label: 'Vente', color: 'bg-white/90 text-gray-700' },
-  { value: 'Troc', label: 'Troc', color: 'bg-purple-100/90 text-purple-700' },
-  { value: 'Don', label: 'Don', color: 'bg-blue-100/90 text-blue-700' },
-  { value: "Opportunité d'investissement", label: "Opportunité d'investissement", color: 'bg-amber-100/90 text-amber-700' },
+  { value: 'Vente', label: 'Vente', color: 'bg-white/90 text-af-corps' },
+  { value: 'Troc', label: 'Troc', color: 'bg-af-indigo/90 text-af-indigo' },
+  { value: 'Don', label: 'Don', color: 'bg-af-indigo/90 text-af-indigo' },
+  { value: "Opportunité d'investissement", label: "Opportunité d'investissement", color: 'bg-af-or/90 text-af-chocolat' },
 ]
 
 export const DEVISES: { value: Devise; label: string; symbol: string }[] = [
@@ -342,7 +342,7 @@ export function formatPrix(prix: number, devise: string): string {
 /** Obtenir la couleur CSS du type d'echange */
 export function getTypeEchangeColor(type: string): string {
   const info = TYPES_ECHANGE.find(t => t.value === type)
-  return info?.color || 'bg-gray-100 text-gray-700'
+  return info?.color || 'bg-af-fond text-af-corps'
 }
 
 /** Compter les annonces par type d'echange */

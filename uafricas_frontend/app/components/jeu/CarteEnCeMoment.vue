@@ -26,7 +26,7 @@
         aria-hidden="true"
       >VS</span>
       <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.04em] uppercase" :class="vue.enDirect ? 'bg-af-live text-white' : 'bg-white/90 text-af-encre'">
-        <span v-if="vue.enDirect" class="size-1.5 rounded-full bg-white" aria-hidden="true" />
+        <span v-if="vue.enDirect" class="size-1.5 rounded-full bg-af-surface" aria-hidden="true" />
         <font-awesome-icon v-else :icon="vue.icone" class="text-af-chocolat" />
         {{ vue.type }}
       </span>
