@@ -1152,6 +1152,8 @@ onMounted(async () => {
             <JeuFilCarteJouteFil v-else-if="element.valeur.type === 'joute'" :carte="element.valeur" />
             <JeuFilCarteDirectFil v-else-if="element.valeur.type === 'direct'" :carte="element.valeur" />
             <JeuFilCarteGrandQuizFil v-else-if="element.valeur.type === 'grand_quiz'" :carte="element.valeur" />
+            <JeuFilCarteJourneeFil v-else-if="element.valeur.type === 'journee_pays'" :carte="element.valeur" />
+            <JeuFilCarteFresqueFil v-else-if="element.valeur.type === 'fresque'" :carte="element.valeur" />
             <JeuFilCarteResultatJeuFil v-else :carte="element.valeur" />
           </template>
           <template v-else>

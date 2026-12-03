@@ -47,6 +47,11 @@ pub struct ConcoursRequest {
     pub taille_tableau: Option<i16>,
     #[serde(default)]
     pub duree_tour_heures: Option<i16>,
+    /// `memoire_familles` (feature 019) ou rien.
+    #[serde(default)]
+    pub collection: Option<String>,
+    #[serde(default)]
+    pub recit_requis: Option<bool>,
 }
 
 fn format_par_defaut() -> String {
@@ -63,9 +68,18 @@ impl ConcoursRequest {
     /// dire POURQUOI (FR-022).
     pub fn nettoyer(mut self) -> Result<Self, String> {
         self.format = self.format.trim().to_string();
-        if self.format != "photo" {
-            return Err("Format : seule la bataille de photos est disponible pour l'instant".into());
+        if self.format != "photo" && self.format != "video" {
+            return Err("Format : photo ou vidéo".into());
         }
+        // Mémoire des familles (feature 019) : une collection de photos à récit.
+        self.collection = texte(&self.collection);
+        match self.collection.as_deref() {
+            None => {}
+            Some("memoire_familles") if self.format == "photo" => {}
+            Some("memoire_familles") => return Err("Mémoire des familles : un concours de photos".into()),
+            Some(_) => return Err("Collection inconnue".into()),
+        }
+        self.recit_requis = Some(self.recit_requis.unwrap_or(false));
         self.titre = self.titre.trim().to_string();
         self.theme = self.theme.trim().to_string();
         self.reglement = self.reglement.trim().to_string();
@@ -124,6 +138,9 @@ impl ConcoursRequest {
                 self.taille_tableau = None;
                 self.duree_tour_heures = None;
             }
+            "tournoi" if self.format == "video" => {
+                return Err("Un défi vidéo se départage au vote à l'aveugle, pas en tournoi".into());
+            }
             "tournoi" => {
                 let taille = self.taille_tableau.unwrap_or(16);
                 if ![8, 16, 32].contains(&taille) {
@@ -180,6 +197,10 @@ pub struct ParticipationModeration {
     pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
     pub etat: String,
     pub motif_rejet: Option<String>,
     pub nombre_signalements: i32,

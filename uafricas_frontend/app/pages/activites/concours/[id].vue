@@ -86,6 +86,18 @@ const mesActives = computed(() =>
 const remplacable = (p: MaParticipationAPI) =>
   p.etat === 'en_attente' || (p.etat === 'rejetee' && !!moi.value?.peut_participer)
 const phase = computed(() => concours.value?.phase)
+const estVideo = computed(() => concours.value?.format === 'video')
+const memoire = computed(() => concours.value?.collection === 'memoire_familles')
+/** « photo » ou « vidéo », pour les libellés. */
+const media = computed(() => estVideo.value ? 'vidéo' : 'photo')
+const medias = computed(() => estVideo.value ? 'vidéos' : 'photos')
+const typeConcours = computed(() => {
+  const c = concours.value
+  if (!c) return ''
+  if (memoire.value) return 'Mémoire des familles'
+  if (c.mode === 'tournoi') return `Tournoi de ${medias.value} · tableau de ${c.taille_tableau}`
+  return estVideo.value ? 'Défi vidéo' : 'Bataille de photos'
+})
 
 const dateLongue = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
@@ -99,7 +111,7 @@ const classeEtat = (etat: MaParticipationAPI['etat']) => ({
 }[etat])
 
 const retirerMaPhoto = async (p: MaParticipationAPI) => {
-  if (!confirm('Retirer votre photo de ce concours ?')) return
+  if (!confirm(`Retirer votre ${media.value} de ce concours ?`)) return
   erreur.value = ''
   try {
     await retirer(id.value, p.id)
@@ -138,7 +150,7 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
       <template v-else>
         <header class="flex flex-col gap-3">
           <p class="text-[13px]/[1.3] font-bold uppercase tracking-wide text-af-atone">
-            {{ concours.mode === 'tournoi' ? `Tournoi de photos · tableau de ${concours.taille_tableau}` : 'Bataille de photos' }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
+            {{ typeConcours }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
           </p>
           <h1 class="text-[26px]/[1.25] font-bold text-af-encre">{{ concours.titre }}</h1>
           <p class="max-w-3xl text-[16px]/[1.6] text-af-corps">{{ concours.theme }}</p>
@@ -147,13 +159,16 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
             <span v-if="phase === 'appel'">Dépôts jusqu'au {{ dateLongue(concours.vote_debut) }}</span>
             <span v-else-if="phase === 'vote'">{{ concours.mode === 'tournoi' ? 'Qualification' : 'Vote' }} jusqu'au {{ dateLongue(concours.vote_fin) }}</span>
             <span v-else-if="phase === 'tableau'">Un tour toutes les {{ concours.duree_tour_heures }} heures</span>
-            <span>{{ concours.participations_publiees }} photo{{ concours.participations_publiees > 1 ? 's' : '' }} publiée{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
+            <span>{{ concours.participations_publiees }} {{ media }}{{ concours.participations_publiees > 1 ? 's' : '' }} publiée{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
           </div>
+          <NuxtLink v-if="memoire" to="/activites/memoire-des-familles" class="w-fit text-[14px] font-bold text-af-chocolat hover:underline">
+            <font-awesome-icon icon="fa-solid fa-book-open" class="mr-1.5" />La galerie « Mémoire des familles », édition par édition
+          </NuxtLink>
         </header>
 
         <p v-if="phase === 'annule'" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-4 text-[15px]/[1.5] text-af-encre">
           Ce concours est annulé<template v-if="concours.motif_annulation"> : {{ concours.motif_annulation }}</template>.
-          Les photos publiées ont reçu leur récompense de participation.
+          Les {{ medias }} publiées ont reçu leur récompense de participation.
         </p>
 
         <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
@@ -167,10 +182,11 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
                 :key="p.id"
                 class="flex gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-4"
               >
-                <img :src="urlMedia(p.media_url) ?? undefined" alt="Ma photo" class="size-24 shrink-0 rounded-lg object-cover">
+                <JeuMediaParticipation :participation="p" :alt="`Ma ${media}`" classe-cadre="size-24 shrink-0 rounded-lg" />
                 <div class="flex min-w-0 flex-1 flex-col gap-1.5">
                   <span class="w-fit rounded-full px-2.5 py-0.5 text-[12px] font-bold" :class="classeEtat(p.etat)">{{ LIBELLES_MA_PARTICIPATION[p.etat] }}</span>
                   <p v-if="p.legende" class="text-[14px]/[1.4] text-af-encre">{{ p.legende }}</p>
+                  <JeuRecitParticipation :recit="p.recit" :annee="p.annee" :lignes="2" />
                   <p v-if="p.motif_rejet" class="text-[13px]/[1.4] text-af-live">Motif : {{ p.motif_rejet }}</p>
                   <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-bold">
                     <button v-if="remplacable(p)" type="button" class="text-af-chocolat hover:underline" @click="remplacee = p">
@@ -187,6 +203,9 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
                 v-if="remplacee"
                 :key="remplacee.id"
                 :concours-id="concours.id"
+                :format="concours.format"
+                :collection="concours.collection"
+                :recit-requis="concours.recit_requis"
                 :remplace="remplacee"
                 @depose="apresDepot"
                 @annuler="remplacee = null"
@@ -194,12 +213,15 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
               <JeuDeposerParticipation
                 v-else-if="moi.peut_participer"
                 :concours-id="concours.id"
+                :format="concours.format"
+                :collection="concours.collection"
+                :recit-requis="concours.recit_requis"
                 @depose="apresDepot"
               />
-              <p v-else-if="!mesActives.length" class="text-[14px]/[1.5] text-af-corps">Vous ne pouvez plus déposer de photo dans ce concours.</p>
+              <p v-else-if="!mesActives.length" class="text-[14px]/[1.5] text-af-corps">Vous ne pouvez plus déposer de {{ media }} dans ce concours.</p>
             </template>
             <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-              <p class="text-[15px]/[1.5] text-af-encre">Connectez-vous pour déposer votre photo.</p>
+              <p class="text-[15px]/[1.5] text-af-encre">Connectez-vous pour déposer votre {{ media }}.</p>
               <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter</AfricansBouton>
             </div>
           </div>
@@ -215,7 +237,7 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
         <section v-else-if="phase === 'vote'" class="flex flex-col gap-4">
           <JeuConfrontation v-if="moi" :concours-id="concours.id" />
           <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-            <p class="text-[15px]/[1.5] text-af-encre">Le vote est ouvert : connectez-vous pour départager les photos.</p>
+            <p class="text-[15px]/[1.5] text-af-encre">Le vote est ouvert : connectez-vous pour départager les {{ medias }}.</p>
             <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter pour voter</AfricansBouton>
           </div>
           <JeuReglesVote />
@@ -236,7 +258,7 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
 
         <section class="flex flex-col gap-3">
           <h2 class="text-[18px]/[1.4] font-bold text-af-encre">
-            {{ phase === 'resultats' ? 'Classement' : 'Les photos' }}
+            {{ phase === 'resultats' ? 'Classement' : `Les ${medias}` }}
           </h2>
           <p v-if="phase === 'appel' || phase === 'vote'" class="text-[13px]/[1.4] text-af-atone">
             Les auteurs restent anonymes et l'ordre change à chaque visite jusqu'aux résultats.

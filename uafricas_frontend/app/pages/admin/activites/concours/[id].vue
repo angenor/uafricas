@@ -10,6 +10,7 @@ import {
   type ConcoursAdminAPI,
   type ConcoursForm,
 } from '~/composables/useAdminConcours'
+import type { ConcoursAdminEvenement, ConcoursFormEvenement } from '~/composables/useAdminJeuEvenements'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
@@ -20,8 +21,10 @@ const creation = computed(() => id.value === 'nouveau')
 const { obtenir, creer, modifier, supprimer, annuler } = useAdminConcours()
 
 const dans = (heures: number) => new Date(Date.now() + heures * 3600 * 1000).toISOString()
-const formVide = (): ConcoursForm => ({
+const formVide = (): ConcoursFormEvenement => ({
   format: 'photo',
+  collection: null,
+  recit_requis: false,
   titre: '',
   theme: '',
   reglement: '',
@@ -44,7 +47,7 @@ const formVide = (): ConcoursForm => ({
   duree_tour_heures: null,
 })
 
-const form = ref<ConcoursForm>(formVide())
+const form = ref<ConcoursFormEvenement>(formVide())
 const concours = ref<ConcoursAdminAPI | null>(null)
 const onglet = ref<'fiche' | 'participations' | 'suivi' | 'jury'>('fiche')
 const chargement = ref(true)
@@ -54,10 +57,13 @@ const message = ref('')
 const motifAnnulation = ref('')
 const annulationOuverte = ref(false)
 
-const remplir = (c: ConcoursAdminAPI) => {
-  concours.value = c
+const remplir = (brut: ConcoursAdminAPI) => {
+  concours.value = brut
+  // Champs de la feature 019 (format vidéo, collection, récit) : absents du type d'origine.
+  const c = brut as unknown as ConcoursAdminEvenement
   form.value = {
-    format: c.format, titre: c.titre, theme: c.theme, reglement: c.reglement,
+    format: c.format ?? 'photo', collection: c.collection ?? null, recit_requis: !!c.recit_requis,
+    titre: c.titre, theme: c.theme, reglement: c.reglement,
     rattachement: c.rattachement, image_url: c.image_url,
     appel_debut: c.appel_debut, vote_debut: c.vote_debut, vote_fin: c.vote_fin,
     participations_max: c.participations_max, minimum_participations: c.minimum_participations,
@@ -74,7 +80,8 @@ const corps = (): ConcoursForm => {
   for (const cle of ['votes_max', 'prime_participation'] as const) {
     if ((f[cle] as unknown) === '') f[cle] = null
   }
-  return f
+  // `ConcoursForm.format` ne connaît que la photo : le corps porte aussi la vidéo.
+  return f as unknown as ConcoursForm
 }
 
 const notifier = (texte: string) => {

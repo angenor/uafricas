@@ -129,6 +129,20 @@ export type CarteJeuAPI =
     inscrits: number
     resultat?: import('~/composables/useDirect').ResultatQuizAPI
   }
+  | {
+    type: 'journee_pays'
+    id: string
+    journee: import('~/composables/useEvenements').JourneeAPI
+    phase: import('~/composables/useEvenements').PhaseJournee
+  }
+  | {
+    type: 'fresque'
+    id: string
+    fresque: import('~/composables/useEvenements').FresqueAPI
+    phase: import('~/composables/useEvenements').PhaseFresque
+    fin_at: string
+    participants: number
+  }
 
 export type TypeCarteJeu = CarteJeuAPI['type']
 

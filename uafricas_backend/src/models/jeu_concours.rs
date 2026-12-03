@@ -50,6 +50,9 @@ pub struct ConcoursRow {
     pub qualification: Option<bool>,
     pub tableau_debut_at: Option<DateTime<Utc>>,
     pub tableau_fin_at: Option<DateTime<Utc>>,
+    // ── Événements (feature 019) ──
+    pub collection: Option<String>,
+    pub recit_requis: bool,
 }
 
 pub const CONCOURS_COLONNES: &str = "c.id, c.format, c.titre, c.theme, c.reglement, c.rattachement, \
@@ -57,7 +60,7 @@ pub const CONCOURS_COLONNES: &str = "c.id, c.format, c.titre, c.theme, c.regleme
      c.minimum_participations, c.votes_max, c.presentations_min, c.jury, c.jury_finalistes, \
      c.jury_delai_jours, c.prime_participation, c.prime_podium, c.etat, c.motif_annulation, \
      c.podium_jury, c.delibere_at, c.resultats_at, c.created_at, c.mode, c.taille_tableau, \
-     c.duree_tour_heures, c.qualification, c.tableau_debut_at, c.tableau_fin_at";
+     c.duree_tour_heures, c.qualification, c.tableau_debut_at, c.tableau_fin_at, c.collection, c.recit_requis";
 
 /// La phase d'un concours, CALCULÉE à la lecture d'après ses dates et son état :
 /// elle n'est jamais stockée (research D6).
@@ -145,7 +148,14 @@ pub struct ParticipationAnonyme {
     pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
 }
+
+/// Les colonnes de [`ParticipationAnonyme`] (et des vues qui l'étendent).
+pub const PARTICIPATION_ANONYME: &str = "id, media_type, media_url, legende, recit, annee, vignette_url, duree_ms";
 
 /// L'auteur d'une participation, révélé avec les résultats.
 #[derive(Debug, Clone, Serialize)]
@@ -181,6 +191,9 @@ pub struct ConcoursPublic {
     pub taille_tableau: Option<i16>,
     pub duree_tour_heures: Option<i16>,
     pub qualification: Option<bool>,
+    /// Feature 019 : `memoire_familles` ou rien ; récit exigé au dépôt.
+    pub collection: Option<String>,
+    pub recit_requis: bool,
     /// Présent seulement pour un membre connecté.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub moi: Option<MoiConcours>,
@@ -204,6 +217,13 @@ pub struct MaParticipation {
     pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
     pub motif_rejet: Option<String>,
     pub created_at: DateTime<Utc>,
 }
+
+/// Les colonnes de [`MaParticipation`].
+pub const MA_PARTICIPATION: &str = "id, etat, media_type, media_url, legende, recit, annee, vignette_url, duree_ms, motif_rejet, created_at";

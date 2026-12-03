@@ -5,21 +5,21 @@
   >
     <div class="relative grid aspect-[16/7] place-items-center bg-af-chocolat/[0.08]">
       <img v-if="visuel" :src="visuel" alt="" class="absolute inset-0 size-full object-cover">
-      <font-awesome-icon v-else icon="fa-solid fa-images" class="text-4xl text-af-chocolat/50" />
+      <font-awesome-icon v-else :icon="concours.format === 'video' ? 'fa-solid fa-video' : 'fa-solid fa-images'" class="text-4xl text-af-chocolat/50" />
       <span class="absolute left-3 top-3 rounded-full px-3 py-1 text-[12px] font-bold" :class="classePhase">
         {{ LIBELLES_PHASE_PUBLIQUE[concours.phase] }}
       </span>
     </div>
     <div class="flex flex-1 flex-col gap-2 p-4">
       <p class="text-[12px]/[1.3] font-bold uppercase tracking-wide text-af-atone">
-        Bataille de photos<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
+        {{ concours.collection === 'memoire_familles' ? 'Mémoire des familles' : concours.format === 'video' ? 'Défi vidéo' : 'Bataille de photos' }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
       </p>
       <h3 class="text-[17px]/[1.35] font-bold text-af-encre group-hover:text-af-chocolat">{{ concours.titre }}</h3>
       <p class="line-clamp-2 text-[14px]/[1.5] text-af-corps">{{ concours.theme }}</p>
       <p class="mt-auto flex items-center gap-2 pt-2 text-[13px]/[1.4] text-af-corps">
         <font-awesome-icon icon="fa-solid fa-hourglass-half" class="text-af-atone" />
         {{ echeance }}
-        <span class="ml-auto">{{ concours.participations_publiees }} photo{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
+        <span class="ml-auto">{{ concours.participations_publiees }} {{ concours.format === 'video' ? 'vidéo' : 'photo' }}{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
       </p>
     </div>
   </NuxtLink>

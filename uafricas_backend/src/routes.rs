@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -293,6 +293,20 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/alliances", web::post().to(admin::jeu_alliance::creer_alliance))
                     .route("/jeu/alliances/{id}", web::put().to(admin::jeu_alliance::modifier_alliance))
                     .route("/jeu/alliances/{id}", web::delete().to(admin::jeu_alliance::supprimer_alliance))
+                    // Les événements (feature 019).
+                    .route("/jeu/journees", web::get().to(admin::jeu_evenement::lister_journees))
+                    .route("/jeu/journees", web::post().to(admin::jeu_evenement::creer_journee))
+                    .route("/jeu/journees/{id}", web::get().to(admin::jeu_evenement::obtenir_journee))
+                    .route("/jeu/journees/{id}", web::put().to(admin::jeu_evenement::modifier_journee))
+                    .route("/jeu/journees/{id}/publier", web::post().to(admin::jeu_evenement::publier_journee))
+                    .route("/jeu/journees/{id}/annuler", web::post().to(admin::jeu_evenement::annuler_journee))
+                    .route("/jeu/fresques", web::get().to(admin::jeu_evenement::lister_fresques))
+                    .route("/jeu/fresques", web::post().to(admin::jeu_evenement::creer_fresque))
+                    .route("/jeu/fresques/{id}", web::get().to(admin::jeu_evenement::obtenir_fresque))
+                    .route("/jeu/fresques/{id}", web::put().to(admin::jeu_evenement::modifier_fresque))
+                    .route("/jeu/fresques/{id}/publier", web::post().to(admin::jeu_evenement::publier_fresque))
+                    .route("/jeu/fresques/{id}/annuler", web::post().to(admin::jeu_evenement::annuler_fresque))
+                    .route("/jeu/fresques/{id}/effacer", web::post().to(admin::jeu_evenement::effacer_zone))
                     // Le direct (feature 018).
                     .route("/jeu/directs", web::get().to(admin::jeu_direct::lister_matchs))
                     .route("/jeu/directs", web::post().to(admin::jeu_direct::creer_match))
@@ -713,6 +727,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/jeu")
                     .route("/modules", web::get().to(jeu::lister_modules))
+                    // Les événements (feature 019).
+                    .route("/journees", web::get().to(jeu_evenement::lister_journees))
+                    .route("/memoire-des-familles", web::get().to(jeu_concours::memoire_des_familles))
+                    .route("/journees/{id}", web::get().to(jeu_evenement::obtenir_journee))
+                    .route("/fresques", web::get().to(jeu_evenement::lister_fresques))
+                    .route("/fresques/{id}", web::get().to(jeu_evenement::obtenir_fresque))
+                    .route("/fresques/{id}/poses", web::get().to(jeu_evenement::rattraper_fresque))
+                    .route("/fresques/{id}/poses", web::post().to(jeu_evenement::poser_pixel))
                     // Le direct (feature 018).
                     .route("/directs", web::get().to(jeu_direct::lister_matchs))
                     .route("/directs/{id}", web::get().to(jeu_direct::obtenir_match))
@@ -752,6 +774,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/concours/{id}/tableau", web::get().to(jeu_concours::tableau))
                     .route("/concours/{id}/matchs/{match_id}/voter", web::post().to(jeu_concours::voter_match))
                     .route("/concours/{id}/confrontations/{cid}/voter", web::post().to(jeu_concours::voter))
+                    .route("/concours/{id}/confrontations/{cid}/illisible", web::post().to(jeu_concours::declarer_illisible))
                     .route("/concours/{id}/participations/{pid}/signaler", web::post().to(jeu_concours::signaler))
                     .route("/parties", web::post().to(jeu::creer_partie))
                     .route("/parties/{id}", web::get().to(jeu::obtenir_partie))

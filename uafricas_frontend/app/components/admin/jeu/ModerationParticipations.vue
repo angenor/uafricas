@@ -8,8 +8,8 @@ import {
   LIBELLES_ETAT_PARTICIPATION,
   messageErreurConcours,
   type EtatParticipation,
-  type ParticipationModerationAPI,
 } from '~/composables/useAdminConcours'
+import { dureeLisible, type ParticipationModerationEvenement } from '~/composables/useAdminJeuEvenements'
 
 const props = defineProps<{ concoursId?: string }>()
 const emit = defineEmits<{ change: [] }>()
@@ -17,7 +17,7 @@ const emit = defineEmits<{ change: [] }>()
 const { listerParticipations, accepter, rejeter, modererGroupe, retablir } = useAdminConcours()
 
 const etat = ref<EtatParticipation | 'toutes'>('en_attente')
-const elements = ref<ParticipationModerationAPI[]>([])
+const elements = ref<ParticipationModerationEvenement[]>([])
 const total = ref(0)
 const page = ref(1)
 const chargement = ref(true)
@@ -33,7 +33,8 @@ const charger = async () => {
   erreur.value = ''
   try {
     const res = await listerParticipations({ etat: etat.value, concours: props.concoursId, page: page.value })
-    elements.value = res?.data ?? []
+    // Vidéo, vignette, durée, récit et année (feature 019) : absents du type d'origine.
+    elements.value = (res?.data ?? []) as unknown as ParticipationModerationEvenement[]
     total.value = res?.total ?? 0
     selection.value = new Set()
   }
@@ -73,11 +74,11 @@ const confirmerRejet = () => {
   }
   if (rejetEnCours.value === 'groupe') {
     const ids = [...selection.value]
-    agir(() => modererGroupe(ids, 'rejeter', m), `${ids.length} photo(s) refusée(s).`)
+    agir(() => modererGroupe(ids, 'rejeter', m), `${ids.length} participation(s) refusée(s).`)
   }
   else if (rejetEnCours.value) {
     const id = rejetEnCours.value
-    agir(() => rejeter(id, m), 'Photo refusée, le membre est prévenu.')
+    agir(() => rejeter(id, m), 'Participation refusée, le membre est prévenu.')
   }
 }
 
@@ -113,9 +114,9 @@ const dateLisible = (iso: string) =>
         <option value="rejetee">Refusées</option>
         <option value="toutes">Toutes</option>
       </select>
-      <span class="text-sm text-base-content/60">{{ total }} photo(s)</span>
+      <span class="text-sm text-base-content/60">{{ total }} participation(s)</span>
       <div v-if="etat === 'en_attente' && selection.size" class="ml-auto flex gap-2">
-        <button type="button" class="btn btn-success btn-sm" :disabled="enCours" @click="agir(() => modererGroupe([...selection], 'accepter'), `${selection.size} photo(s) publiée(s).`)">
+        <button type="button" class="btn btn-success btn-sm" :disabled="enCours" @click="agir(() => modererGroupe([...selection], 'accepter'), `${selection.size} participation(s) publiée(s).`)">
           Accepter la sélection ({{ selection.size }})
         </button>
         <button type="button" class="btn btn-outline btn-error btn-sm" :disabled="enCours" @click="rejetEnCours = 'groupe'">
@@ -131,7 +132,7 @@ const dateLisible = (iso: string) =>
       <div class="card-body gap-3">
         <label class="flex flex-col">
           <span class="label-text mb-1 font-medium">
-            Motif du refus {{ rejetEnCours === 'groupe' ? `(${selection.size} photos)` : '' }} *
+            Motif du refus {{ rejetEnCours === 'groupe' ? `(${selection.size} participations)` : '' }} *
           </span>
           <input v-model="motif" type="text" class="input input-bordered input-sm w-full" placeholder="Hors sujet, photo floue, visage d'un mineur…" @keyup.enter="confirmerRejet">
         </label>
@@ -143,12 +144,25 @@ const dateLisible = (iso: string) =>
     </div>
 
     <div v-if="chargement" class="skeleton h-64 w-full" />
-    <p v-else-if="!elements.length" class="py-10 text-center text-base-content/60">Aucune photo dans cet état.</p>
+    <p v-else-if="!elements.length" class="py-10 text-center text-base-content/60">Aucune participation dans cet état.</p>
 
     <div v-else class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
       <article v-for="p in elements" :key="p.id" class="card border border-base-300 bg-base-100">
-        <figure class="bg-base-200">
-          <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? 'Photo de concours'" class="h-60 w-full object-contain">
+        <figure class="relative bg-base-200">
+          <!-- Une vidéo se regarde en entier, avec le son, avant de décider. -->
+          <video
+            v-if="p.media_type === 'video'"
+            :src="urlMedia(p.media_url) ?? undefined"
+            :poster="urlMedia(p.vignette_url) ?? undefined"
+            controls
+            preload="metadata"
+            playsinline
+            class="h-60 w-full bg-black object-contain"
+          />
+          <img v-else :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? 'Photo de concours'" class="h-60 w-full object-contain">
+          <span v-if="p.media_type === 'video' && p.duree_ms != null" class="badge badge-neutral badge-sm absolute right-2 top-2">
+            <font-awesome-icon icon="video" class="mr-1" /> {{ dureeLisible(p.duree_ms) }}
+          </span>
         </figure>
         <div class="card-body gap-2 p-4">
           <div class="flex items-center gap-2">
@@ -157,13 +171,18 @@ const dateLisible = (iso: string) =>
               type="checkbox"
               class="checkbox checkbox-sm"
               :checked="selection.has(p.id)"
-              :aria-label="`Sélectionner la photo de ${p.auteur_prenom} ${p.auteur_nom}`"
+              :aria-label="`Sélectionner la participation de ${p.auteur_prenom} ${p.auteur_nom}`"
               @change="basculer(p.id)"
             >
             <span class="badge badge-sm" :class="CLASSES_ETAT[p.etat]">{{ LIBELLES_ETAT_PARTICIPATION[p.etat] }}</span>
             <span v-if="p.nombre_signalements" class="badge badge-error badge-outline badge-sm">{{ p.nombre_signalements }} signalement(s)</span>
           </div>
           <p v-if="p.legende" class="text-sm">« {{ p.legende }} »</p>
+          <p v-if="p.annee" class="text-xs font-medium text-base-content/70">Année : {{ p.annee }}</p>
+          <details v-if="p.recit" class="text-sm" open>
+            <summary class="cursor-pointer text-xs font-medium text-base-content/70">Récit</summary>
+            <p class="mt-1 max-h-40 overflow-y-auto whitespace-pre-line">{{ p.recit }}</p>
+          </details>
           <p class="text-xs text-base-content/60">
             {{ p.auteur_prenom }} {{ p.auteur_nom }} · {{ dateLisible(p.created_at) }}
             <template v-if="!concoursId"> · <NuxtLink :to="`/admin/activites/concours/${p.concours_id}`" class="link">{{ p.concours_titre }}</NuxtLink></template>
@@ -171,11 +190,11 @@ const dateLisible = (iso: string) =>
           <p v-if="p.motif_rejet" class="text-xs text-error">Motif : {{ p.motif_rejet }}</p>
           <div class="card-actions mt-1">
             <template v-if="p.etat === 'en_attente'">
-              <button type="button" class="btn btn-success btn-xs" :disabled="enCours" @click="agir(() => accepter(p.id), 'Photo publiée, le membre est prévenu.')">Accepter</button>
+              <button type="button" class="btn btn-success btn-xs" :disabled="enCours" @click="agir(() => accepter(p.id), 'Participation publiée, le membre est prévenu.')">Accepter</button>
               <button type="button" class="btn btn-outline btn-error btn-xs" :disabled="enCours" @click="rejetEnCours = p.id">Refuser</button>
             </template>
             <button v-else-if="p.etat === 'publiee'" type="button" class="btn btn-outline btn-error btn-xs" :disabled="enCours" @click="rejetEnCours = p.id">Retirer du concours</button>
-            <button v-else-if="p.etat === 'suspendue'" type="button" class="btn btn-outline btn-xs" :disabled="enCours" @click="agir(() => retablir(p.id), 'Photo rétablie.')">Rétablir</button>
+            <button v-else-if="p.etat === 'suspendue'" type="button" class="btn btn-outline btn-xs" :disabled="enCours" @click="agir(() => retablir(p.id), 'Participation rétablie.')">Rétablir</button>
           </div>
         </div>
       </article>

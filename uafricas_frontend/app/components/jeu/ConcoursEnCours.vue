@@ -15,7 +15,7 @@
     <li v-for="c in concours.slice(0, 2)" :key="c.id">
       <NuxtLink :to="`/activites/concours/${c.id}`" class="flex items-start gap-2 text-[14px]/[1.45] text-af-encre hover:text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-images" class="mt-1 text-af-chocolat" />
-        <span><strong>{{ c.titre }}</strong> · {{ c.phase === 'appel' ? 'déposez votre photo' : c.phase === 'tableau' ? 'tournoi en cours' : 'votez' }}</span>
+        <span><strong>{{ c.titre }}</strong> · {{ c.phase === 'appel' ? (c.format === 'video' ? 'déposez votre vidéo' : 'déposez votre photo') : c.phase === 'tableau' ? 'tournoi en cours' : 'votez' }}</span>
       </NuxtLink>
     </li>
   </ul>

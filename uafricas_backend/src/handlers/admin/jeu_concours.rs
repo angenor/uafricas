@@ -136,10 +136,10 @@ pub async fn creer_concours(
             (format, titre, theme, reglement, rattachement, image_url, appel_debut, vote_debut, vote_fin,
              participations_max, minimum_participations, votes_max, presentations_min, jury,
              jury_finalistes, jury_delai_jours, prime_participation, prime_podium, cree_par,
-             mode, taille_tableau, duree_tour_heures)
+             mode, taille_tableau, duree_tour_heures, collection, recit_requis)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
                  COALESCE($10, 1), COALESCE($11, 4), $12, COALESCE($13, 10), COALESCE($14, FALSE),
-                 COALESCE($15, 10), COALESCE($16, 7), $17, $18, $19, $20, $21, $22)
+                 COALESCE($15, 10), COALESCE($16, 7), $17, $18, $19, $20, $21, $22, $23, COALESCE($24, FALSE))
          RETURNING id",
     )
     .bind(&c.format)
@@ -164,6 +164,8 @@ pub async fn creer_concours(
     .bind(c.mode.as_deref().unwrap_or("aveugle"))
     .bind(c.taille_tableau)
     .bind(c.duree_tour_heures)
+    .bind(&c.collection)
+    .bind(c.recit_requis)
     .fetch_one(pool.get_ref())
     .await?;
 
@@ -246,7 +248,8 @@ pub async fn modifier_concours(
             jury = COALESCE($15, jury), jury_finalistes = COALESCE($16, jury_finalistes),
             jury_delai_jours = COALESCE($17, jury_delai_jours),
             prime_participation = $18, prime_podium = $19,
-            mode = $20, taille_tableau = $21, duree_tour_heures = $22, updated_at = NOW()
+            mode = $20, taille_tableau = $21, duree_tour_heures = $22,
+            collection = $23, recit_requis = COALESCE($24, recit_requis), updated_at = NOW()
           WHERE id = $1",
     )
     .bind(id)
@@ -271,6 +274,8 @@ pub async fn modifier_concours(
     .bind(c.mode.as_deref().unwrap_or("aveugle"))
     .bind(c.taille_tableau)
     .bind(c.duree_tour_heures)
+    .bind(&c.collection)
+    .bind(c.recit_requis)
     .execute(pool.get_ref())
     .await?;
 
@@ -333,7 +338,7 @@ pub async fn annuler_concours(
 const MODERATION_SELECT: &str = "
     SELECT p.id, p.concours_id, c.titre AS concours_titre, p.auteur_id,
            u.nom AS auteur_nom, u.prenom AS auteur_prenom, p.media_type, p.media_url, p.legende,
-           p.etat, p.motif_rejet, p.nombre_signalements, p.created_at
+           p.recit, p.annee, p.vignette_url, p.duree_ms, p.etat, p.motif_rejet, p.nombre_signalements, p.created_at
       FROM jeu.participation p
       JOIN jeu.concours c ON c.id = p.concours_id
       JOIN iam.utilisateur u ON u.id = p.auteur_id";

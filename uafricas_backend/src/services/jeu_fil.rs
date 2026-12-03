@@ -76,6 +76,24 @@ pub async fn cartes_du_fil(pool: &PgPool, lecteur: Option<Uuid>) -> Vec<CarteJeu
         Ok(None) => {}
         Err(e) => log::error!("Fil de jeu : grand quiz indisponible : {e}"),
     }
+    // La Journée d'un pays (feature 019) : en tête le jour J, à sa place la veille.
+    match crate::services::jeu_journee::carte(pool).await {
+        Ok(Some(c)) => {
+            let rang = if c.phase == "aujourdhui" { 0 } else { cartes.len() };
+            cartes.insert(rang, CarteJeu::JourneePays { id: format!("journee:{}", c.journee.id), carte: c });
+        }
+        Ok(None) => {}
+        Err(e) => log::error!("Fil de jeu : journée d'un pays indisponible : {e}"),
+    }
+    // La Fresque d'Afrique ouverte (feature 019) passe en tête.
+    match crate::services::jeu_fresque::carte(pool).await {
+        Ok(Some(c)) => {
+            let rang = if c.phase == "ouverte" { 0 } else { cartes.len() };
+            cartes.insert(rang, CarteJeu::Fresque { id: format!("fresque:{}", c.fresque.id), carte: c });
+        }
+        Ok(None) => {}
+        Err(e) => log::error!("Fil de jeu : fresque indisponible : {e}"),
+    }
     match carte_podium(pool).await {
         Ok(Some(c)) => cartes.push(c),
         Ok(None) => {}
@@ -307,7 +325,8 @@ pub async fn repondre_vrai_ou_fake(
 
     if bonne {
         let regles = moteur::charger_regles(&mut *tx).await?;
-        let montant = regles.score_pour(epreuve.difficulte);
+        let montant = regles.score_pour(epreuve.difficulte)
+            * crate::services::jeu_journee::multiplicateur_epreuve(&mut tx, epreuve.id).await?;
         moteur::crediter(
             &mut tx,
             utilisateur_id,
@@ -325,6 +344,7 @@ pub async fn repondre_vrai_ou_fake(
             .await?;
     }
     tx.commit().await?;
+    crate::services::jeu_journee::apres_partie(pool, utilisateur_id, partie_id).await;
 
     Ok((true, correction(pool, epreuve_id, issue, reponse_id).await?))
 }

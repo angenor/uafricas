@@ -122,7 +122,7 @@ onMounted(async () => {
   monTableau().then((t) => { tableauJoueur.value = t }).catch(() => { tableauJoueur.value = null })
   chargerCartes().then((cartes) => {
     // Le direct d'abord (feature 018) : c'est ce qui se joue maintenant.
-    const types = ['direct', 'grand_quiz', 'match_tournoi', 'bataille', 'joute'] as const
+    const types = ['journee_pays', 'fresque', 'direct', 'grand_quiz', 'match_tournoi', 'bataille', 'joute'] as const
     enCeMoment.value = types
       .map(t => cartes.find(c => c.type === t))
       .filter((c): c is CarteJeuAPI => !!c)
@@ -196,7 +196,9 @@ onMounted(async () => {
         </h2>
         <div class="grid gap-4 xl:grid-cols-2">
           <template v-for="carte in enCeMoment" :key="carte.id">
-            <JeuFilCarteDirectFil v-if="carte.type === 'direct'" :carte="carte" />
+            <JeuFilCarteJourneeFil v-if="carte.type === 'journee_pays'" :carte="carte" />
+            <JeuFilCarteFresqueFil v-else-if="carte.type === 'fresque'" :carte="carte" />
+            <JeuFilCarteDirectFil v-else-if="carte.type === 'direct'" :carte="carte" />
             <JeuFilCarteGrandQuizFil v-else-if="carte.type === 'grand_quiz'" :carte="carte" />
             <JeuFilCarteMatchTournoiFil v-else-if="carte.type === 'match_tournoi'" :carte="carte" />
             <JeuFilCarteBatailleFil v-else-if="carte.type === 'bataille'" :carte="carte" />

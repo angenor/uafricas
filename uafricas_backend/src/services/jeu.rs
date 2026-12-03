@@ -664,7 +664,9 @@ async fn inscrire_reponse(
         // Seuls la partie libre et le défi rapportent à la réponse. En duel,
         // c'est le résultat du duel qui rapporte ; en entraînement, rien.
         if est_bonne && matches!(partie.cadre.as_str(), "libre" | "defi") {
-            let montant = regles.score_pour(epreuve.difficulte);
+            // Journée d'un pays (feature 019) : score multiplié sur ses épreuves.
+            let montant = regles.score_pour(epreuve.difficulte)
+                * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?;
             let origine = if partie.cadre == "defi" { "defi" } else { "partie" };
             if crediter(
                 &mut *conn,
@@ -961,6 +963,7 @@ pub async fn clore(
 /// il ne s'écrit qu'une fois par membre.
 pub async fn apres_fin_de_partie(pool: &PgPool, partie: &PartieRow) {
     noter_activite(pool, partie.utilisateur_id).await;
+    crate::services::jeu_journee::apres_partie(pool, partie.utilisateur_id, partie.id).await;
     engagement::attribuer(
         pool,
         partie.utilisateur_id,

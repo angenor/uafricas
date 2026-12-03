@@ -255,6 +255,18 @@ pub enum CarteJeu {
         #[serde(flatten)]
         carte: crate::models::jeu_direct::CarteGrandQuiz,
     },
+    /// Feature 019 : la Journée d'un pays, la veille (annonce) et le jour J.
+    JourneePays {
+        id: String,
+        #[serde(flatten)]
+        carte: crate::models::jeu_evenement::CarteJournee,
+    },
+    /// Feature 019 : une Fresque d'Afrique ouverte.
+    Fresque {
+        id: String,
+        #[serde(flatten)]
+        carte: crate::models::jeu_evenement::CarteFresque,
+    },
 }
 
 #[derive(Debug, Clone, Serialize)]

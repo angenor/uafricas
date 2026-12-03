@@ -10,6 +10,9 @@ pub mod jeu;
 /// Dérivation d'épreuves candidates depuis le contenu publié (feature 013).
 pub mod jeu_alliance;
 pub mod jeu_direct;
+pub mod jeu_fresque;
+pub mod jeu_journee;
+pub mod video;
 pub mod jeu_bataille;
 pub mod jeu_concours;
 pub mod jeu_fil;

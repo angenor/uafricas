@@ -432,8 +432,24 @@ const VOTE_MIN_MS: i64 = 1_000;
 #[derive(Debug, serde::Serialize, sqlx::FromRow)]
 pub struct CoteConfrontation {
     pub id: Uuid,
+    pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
+}
+
+/// Délai minimal entre la présentation d'une paire et une voix qui compte.
+/// Photo : 1 s. Vidéo (spec 015, FR-017) : la durée de la plus courte des deux,
+/// plafonnée à 20 s.
+pub fn delai_min_ms(format: &str, duree_a: Option<i32>, duree_b: Option<i32>) -> i64 {
+    if format != "video" {
+        return VOTE_MIN_MS;
+    }
+    let plus_courte = i64::from(duree_a.unwrap_or(0).min(duree_b.unwrap_or(0)));
+    plus_courte.clamp(VOTE_MIN_MS, 20_000)
 }
 
 #[derive(Debug, serde::Serialize)]
@@ -480,7 +496,9 @@ async fn servir_paire(
 ) -> Result<Tirage, ApiErreur> {
     let (id, a, b, gauche_est_a) = confrontation;
     let charger = |pid: Uuid| {
-        sqlx::query_as::<_, CoteConfrontation>("SELECT id, media_url, legende FROM jeu.participation WHERE id = $1")
+        sqlx::query_as::<_, CoteConfrontation>(
+            "SELECT id, media_type, media_url, legende, recit, annee, vignette_url, duree_ms FROM jeu.participation WHERE id = $1",
+        )
             .bind(pid)
     };
     let cote_a = charger(a).fetch_one(&mut *conn).await?;
@@ -502,7 +520,7 @@ async fn confrontation_ouverte(
 ) -> Result<Option<(Uuid, Uuid, Uuid, bool)>, sqlx::Error> {
     sqlx::query_as(
         "SELECT id, a_id, b_id, gauche_est_a FROM jeu.confrontation
-          WHERE concours_id = $1 AND votant_id = $2 AND choix_id IS NULL",
+          WHERE concours_id = $1 AND votant_id = $2 AND choix_id IS NULL AND illisible_at IS NULL",
     )
     .bind(concours_id)
     .bind(votant)
@@ -616,8 +634,9 @@ pub async fn voter(
 ) -> Result<Tirage, ApiErreur> {
     let mut tx = pool.begin().await?;
     #[allow(clippy::type_complexity)]
-    let ligne: Option<(Uuid, Uuid, bool, Option<Uuid>, chrono::DateTime<Utc>, Uuid, Uuid)> = sqlx::query_as(
-        "SELECT c.a_id, c.b_id, c.gauche_est_a, c.choix_id, c.presentee_at, pa.auteur_id, pb.auteur_id
+    let ligne: Option<(Uuid, Uuid, bool, Option<Uuid>, chrono::DateTime<Utc>, Uuid, Uuid, Option<i32>, Option<i32>)> = sqlx::query_as(
+        "SELECT c.a_id, c.b_id, c.gauche_est_a, c.choix_id, c.presentee_at, pa.auteur_id, pb.auteur_id,
+                pa.duree_ms, pb.duree_ms
            FROM jeu.confrontation c
            JOIN jeu.participation pa ON pa.id = c.a_id
            JOIN jeu.participation pb ON pb.id = c.b_id
@@ -629,7 +648,7 @@ pub async fn voter(
     .bind(votant)
     .fetch_optional(&mut *tx)
     .await?;
-    let (a, b, gauche_est_a, deja, presentee_at, auteur_a, auteur_b) =
+    let (a, b, gauche_est_a, deja, presentee_at, auteur_a, auteur_b, duree_a, duree_b) =
         ligne.ok_or_else(|| ApiErreur::NonTrouve("Confrontation introuvable".into()))?;
     if auteur_a == votant || auteur_b == votant {
         // Impossible par le tirage ; refusé quand même (défense en profondeur).
@@ -643,7 +662,7 @@ pub async fn voter(
                 .bind(votant)
                 .fetch_one(&mut *tx)
                 .await?;
-        let motif = if (Utc::now() - presentee_at).num_milliseconds() < VOTE_MIN_MS {
+        let motif = if (Utc::now() - presentee_at).num_milliseconds() < delai_min_ms(&concours.format, duree_a, duree_b) {
             Some("trop_rapide")
         } else if cree > concours.vote_debut {
             Some("compte_recent")
@@ -667,5 +686,41 @@ pub async fn voter(
     tx.commit().await?;
 
     // Un renvoi du même vote est idempotent : on enchaîne simplement.
+    tirer_confrontation(pool, concours, votant).await
+}
+
+/// « Ne se lit pas » (spec 015, FR-018) : le votant écarte la paire SANS voter ;
+/// elle ne lui sera plus présentée, et une autre lui est tirée.
+pub async fn declarer_illisible(
+    pool: &PgPool,
+    concours: &ConcoursRow,
+    votant: Uuid,
+    confrontation_id: Uuid,
+    participation_id: Uuid,
+) -> Result<Tirage, ApiErreur> {
+    let maj = sqlx::query(
+        "UPDATE jeu.confrontation SET illisible_id = $4, illisible_at = NOW()
+          WHERE id = $1 AND concours_id = $2 AND votant_id = $3 AND choix_id IS NULL
+            AND illisible_at IS NULL AND $4 IN (a_id, b_id)",
+    )
+    .bind(confrontation_id)
+    .bind(concours.id)
+    .bind(votant)
+    .bind(participation_id)
+    .execute(pool)
+    .await?
+    .rows_affected();
+    if maj == 0 {
+        let deja: bool = sqlx::query_scalar(
+            "SELECT EXISTS (SELECT 1 FROM jeu.confrontation WHERE id = $1 AND votant_id = $2 AND illisible_at IS NOT NULL)",
+        )
+        .bind(confrontation_id)
+        .bind(votant)
+        .fetch_one(pool)
+        .await?;
+        if !deja {
+            return Err(ApiErreur::NonTrouve("Confrontation introuvable".into()));
+        }
+    }
     tirer_confrontation(pool, concours, votant).await
 }

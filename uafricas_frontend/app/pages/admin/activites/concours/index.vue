@@ -10,11 +10,15 @@ import {
   type ConcoursAdminAPI,
   type PhaseConcours,
 } from '~/composables/useAdminConcours'
+import type { ConcoursAdminEvenement } from '~/composables/useAdminJeuEvenements'
 import { libelleModulePlateforme } from '~/utils/modulesPlateforme'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { lister } = useAdminConcours()
+
+/** Format et collection (feature 019), absents du type d'origine. */
+const evt = (c: ConcoursAdminAPI) => c as unknown as ConcoursAdminEvenement
 
 const phase = ref<PhaseConcours | ''>('')
 const concours = ref<ConcoursAdminAPI[]>([])
@@ -52,7 +56,7 @@ onMounted(charger)
 
 <template>
   <div>
-    <AdminPageHeader titre="Concours" sous-titre="Batailles de photos : appel, modération, vote à l'aveugle, résultats">
+    <AdminPageHeader titre="Concours" sous-titre="Batailles de photos et de vidéos : appel, modération, vote à l'aveugle, résultats">
       <template #actions>
         <NuxtLink to="/admin/activites/concours/nouveau" class="btn btn-primary btn-sm">
           <font-awesome-icon icon="plus" class="mr-1" /> Nouveau concours
@@ -88,6 +92,8 @@ onMounted(charger)
           <tr v-for="c in concours" :key="c.id" class="hover">
             <td>
               <NuxtLink :to="`/admin/activites/concours/${c.id}`" class="link font-medium">{{ c.titre }}</NuxtLink>
+              <span v-if="evt(c).format === 'video'" class="badge badge-info badge-xs ml-2">Vidéo</span>
+              <span v-if="evt(c).collection === 'memoire_familles'" class="badge badge-secondary badge-xs ml-2">Mémoire des familles</span>
               <div v-if="c.rattachement" class="text-xs text-base-content/60">{{ libelleModulePlateforme(c.rattachement) }}</div>
             </td>
             <td><span class="badge badge-sm" :class="CLASSES_PHASE[c.phase]">{{ LIBELLES_PHASE[c.phase] }}</span></td>

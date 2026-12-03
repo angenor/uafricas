@@ -24,6 +24,7 @@ pub mod gouvernance;
 pub mod jeu;
 pub mod jeu_alliance;
 pub mod jeu_direct;
+pub mod jeu_evenement;
 pub mod jeu_bataille;
 pub mod jeu_ligue;
 pub mod jeu_concours;

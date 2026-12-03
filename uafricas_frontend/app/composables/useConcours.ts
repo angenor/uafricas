@@ -8,20 +8,51 @@
 
 export type PhaseConcoursPublique = 'appel' | 'vote' | 'tableau' | 'deliberation' | 'resultats' | 'annule'
 export type EtatMaParticipation = 'en_attente' | 'publiee' | 'rejetee' | 'retiree' | 'suspendue'
+export type TypeMediaParticipation = 'image' | 'video'
 
-export interface MaParticipationAPI {
-  id: string
-  etat: EtatMaParticipation
-  media_type: 'image'
+/**
+ * Ce que toute participation porte, photo ou vidéo (spec 015) et récit de la
+ * collection « Mémoire des familles » (feature 019). Jamais d'auteur ici.
+ */
+export interface MediaParticipationAPI {
+  media_type: TypeMediaParticipation
   media_url: string
   legende: string | null
+  /** Récit de la photo (40 à 2 000 signes), s'il y en a un. */
+  recit: string | null
+  /** Année approximative de la photo (1850 à l'année en cours). */
+  annee: number | null
+  /** Image d'aperçu JPEG d'une vidéo ; null pour une photo. */
+  vignette_url: string | null
+  /** Durée d'une vidéo, mesurée par le serveur. */
+  duree_ms: number | null
+}
+
+/** Ce qu'envoie le formulaire de dépôt : une photo OU une vidéo. */
+export interface DonneesDepot {
+  photo?: File | null
+  video?: File | null
+  legende: string
+  recit?: string
+  annee?: number | null
+  /** Moment de la vidéo choisi comme image d'aperçu, en secondes. */
+  apercu_s?: number
+}
+
+export interface MaParticipationAPI extends MediaParticipationAPI {
+  id: string
+  etat: EtatMaParticipation
   motif_rejet: string | null
   created_at: string
 }
 
 export interface ConcoursPublicAPI {
   id: string
-  format: 'photo'
+  format: 'photo' | 'video'
+  /** Collection à laquelle appartient le concours (feature 019). */
+  collection: 'memoire_familles' | null
+  /** Le dépôt exige-t-il un récit ? */
+  recit_requis: boolean
   titre: string
   theme: string
   reglement: string
@@ -51,11 +82,8 @@ export interface ConcoursPublicAPI {
   }
 }
 
-export interface ParticipationAnonymeAPI {
+export interface ParticipationAnonymeAPI extends MediaParticipationAPI {
   id: string
-  media_type: 'image'
-  media_url: string
-  legende: string | null
 }
 
 export interface ParticipationClasseeAPI extends ParticipationAnonymeAPI {
@@ -73,8 +101,12 @@ export interface ParticipationHistoriqueAPI {
   concours_id: string
   concours_titre: string
   etat: EtatMaParticipation
+  media_type: TypeMediaParticipation
   media_url: string
+  vignette_url: string | null
   legende: string | null
+  recit?: string | null
+  annee?: number | null
   motif_rejet: string | null
   created_at: string
   rang: number | null
@@ -83,12 +115,17 @@ export interface ParticipationHistoriqueAPI {
   phase: PhaseConcoursPublique | 'a_venir' | null
 }
 
-/** Une paire à départager : deux photos, aucun auteur, aucun décompte. */
+/** Un côté d'une paire : le média et son récit, jamais son auteur. */
+export interface CoteConfrontationAPI extends MediaParticipationAPI {
+  id: string
+}
+
+/** Une paire à départager : deux photos ou deux vidéos, aucun auteur, aucun décompte. */
 export type TirageAPI =
   | {
     id: string
-    gauche: { id: string, media_url: string, legende: string | null }
-    droite: { id: string, media_url: string, legende: string | null }
+    gauche: CoteConfrontationAPI
+    droite: CoteConfrontationAPI
     votes_exprimes: number
     votes_max: number | null
   }
@@ -122,6 +159,20 @@ export interface MatchTournoiAPI {
 export interface TableauTournoiAPI {
   tours: { tour: number, libelle: string, matchs: MatchTournoiAPI[] }[]
   nombre_tours: number
+}
+
+/** Une édition de « Mémoire des familles » dans la galerie permanente (feature 019). */
+export interface EditionMemoireAPI {
+  id: string
+  titre: string
+  theme: string
+  image_url: string | null
+  phase: PhaseConcoursPublique
+  vote_fin: string
+  resultats_at: string | null
+  jury: boolean
+  /** Rempli seulement quand l'édition est aux résultats. */
+  participations: ParticipationClasseeAPI[]
 }
 
 export const LIBELLES_PHASE_PUBLIQUE: Record<PhaseConcoursPublique, string> = {
@@ -193,18 +244,26 @@ export const useConcours = () => {
   const galerie = (id: string) =>
     appel<Array<ParticipationAnonymeAPI | ParticipationClasseeAPI>>(`/${id}/participations`)
 
-  const formulaire = (photo: File | null, legende: string) => {
+  /**
+   * Le corps multipart du dépôt. Un champ facultatif vide n'est pas envoyé,
+   * sauf le récit : l'envoyer vide sur un remplacement l'efface.
+   */
+  const formulaire = (d: DonneesDepot) => {
     const corps = new FormData()
-    if (photo) corps.append('photo', photo)
-    corps.append('legende', legende)
+    if (d.video) corps.append('video', d.video)
+    else if (d.photo) corps.append('photo', d.photo)
+    corps.append('legende', d.legende)
+    if (d.recit !== undefined) corps.append('recit', d.recit)
+    if (d.annee != null) corps.append('annee', String(d.annee))
+    if (d.video && d.apercu_s != null) corps.append('apercu_s', d.apercu_s.toFixed(2))
     return corps
   }
 
-  const deposer = (id: string, photo: File, legende: string) =>
-    appel<MaParticipationAPI>(`/${id}/participations`, { method: 'POST', body: formulaire(photo, legende) })
+  const deposer = (id: string, donnees: DonneesDepot) =>
+    appel<MaParticipationAPI>(`/${id}/participations`, { method: 'POST', body: formulaire(donnees) })
 
-  const remplacer = (id: string, pid: string, photo: File | null, legende: string) =>
-    appel<MaParticipationAPI>(`/${id}/participations/${pid}`, { method: 'PUT', body: formulaire(photo, legende) })
+  const remplacer = (id: string, pid: string, donnees: DonneesDepot) =>
+    appel<MaParticipationAPI>(`/${id}/participations/${pid}`, { method: 'PUT', body: formulaire(donnees) })
 
   const retirer = (id: string, pid: string) =>
     appel<{ retiree: boolean }>(`/${id}/participations/${pid}`, { method: 'DELETE' })
@@ -218,6 +277,17 @@ export const useConcours = () => {
   const voter = (id: string, confrontationId: string, choix: 'gauche' | 'droite') =>
     appel<TirageAPI>(`/${id}/confrontations/${confrontationId}/voter`, { method: 'POST', body: { choix } })
 
+  /**
+   * « Cette vidéo ne se lit pas » : la paire est écartée sans vote, la
+   * suivante arrive aussitôt (spec 015).
+   */
+  const declarerIllisible = (id: string, confrontationId: string, participationId: string) =>
+    appel<TirageAPI>(`/${id}/confrontations/${confrontationId}/illisible`, { method: 'POST', body: { participation_id: participationId } })
+
+  /** La galerie permanente « Mémoire des familles » (feature 019), publique. */
+  const memoireDesFamilles = () =>
+    $fetch<ApiResponse<EditionMemoireAPI[]>>(`${apiBase}/api/jeu/memoire-des-familles`).then(r => r.data ?? [])
+
   /** Une fois par membre ; au-delà du seuil, la photo est suspendue. */
   const signaler = (id: string, pid: string, motif: string) =>
     appel<{ signale: boolean }>(`/${id}/participations/${pid}/signaler`, { method: 'POST', body: { motif } })
@@ -229,5 +299,20 @@ export const useConcours = () => {
   const voterMatch = (id: string, matchId: string, choixId: string) =>
     appel<MatchTournoiAPI>(`/${id}/matchs/${matchId}/voter`, { method: 'POST', body: { choix_id: choixId } })
 
-  return { lister, obtenir, galerie, deposer, remplacer, retirer, mesParticipations, confrontation, voter, signaler, tableau, voterMatch }
+  return {
+    lister,
+    obtenir,
+    galerie,
+    deposer,
+    remplacer,
+    retirer,
+    mesParticipations,
+    confrontation,
+    voter,
+    declarerIllisible,
+    signaler,
+    tableau,
+    voterMatch,
+    memoireDesFamilles,
+  }
 }
