@@ -6,8 +6,8 @@
  */
 import type { JourneeDetailAPI } from '~/composables/useEvenements'
 import { dateJournee, messageErreurEvenement } from '~/composables/useEvenements'
-import { drapeau } from '~/composables/useDirect'
 import { messageErreurJeu } from '~/composables/useJeu'
+import { photoSitePays } from '~/utils/photosPays'
 
 definePageMeta({ layout: false })
 
@@ -60,71 +60,109 @@ const jouer = async (module: string) => {
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Journée d\'un pays' }, { libelle: detail?.journee.pays ?? 'Journée' }]" />
     </template>
 
-    <div class="flex flex-col gap-5 pb-24">
-      <div v-if="chargement" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
-      <p v-else-if="!detail" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        {{ erreur || 'Cette journée est introuvable.' }}
-      </p>
+    <!-- Rail : la règle de la journée, le concours éclair, la distinction. -->
+    <template v-if="detail" #rail>
+      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regle-journee">
+        <h2 id="titre-regle-journee" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-bolt" class="text-af-or" />
+          La règle du jour
+        </h2>
+        <p class="text-[13px]/[1.5] text-af-corps">
+          <template v-if="detail.phase === 'aujourdhui'">Chaque bonne réponse sur le {{ detail.journee.pays }} compte ×{{ detail.journee.multiplicateur }} jusqu'à minuit (heure d'Abidjan), où que vous la jouiez.</template>
+          <template v-else-if="detail.phase === 'a_venir'">Entraînez-vous dès maintenant : le multiplicateur s'active le jour J.</template>
+          <template v-else>La journée est finie : les épreuves restent jouables, au score habituel.</template>
+        </p>
+      </section>
+      <NuxtLink
+        v-if="detail.concours"
+        :to="`/activites/concours/${detail.concours.id}`"
+        class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4 transition hover:border-af-chocolat"
+      >
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-af-vert text-white shadow-[0_3px_0_rgb(0_0_0/0.15)]"><font-awesome-icon icon="fa-solid fa-camera" /></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-[11px] font-bold tracking-wide text-af-vert uppercase">Concours photo éclair</span>
+          <span class="block text-[14px] font-bold text-af-encre">{{ detail.concours.titre }}</span>
+        </span>
+        <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-af-atone" />
+      </NuxtLink>
+      <section class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-full text-[16px]" :class="detail.j_ai_joue ? 'bg-af-vert text-white' : 'bg-af-bordure/60 text-af-atone'"><font-awesome-icon icon="fa-solid fa-compass" /></span>
+        <p class="text-[13px]/[1.45] text-af-corps">
+          <strong class="text-af-encre">Explorateur du continent</strong> ·
+          {{ detail.j_ai_joue ? 'cette journée compte pour votre distinction.' : 'jouez aujourd\'hui pour qu\'elle compte.' }}
+        </p>
+      </section>
+    </template>
+
+    <div class="flex flex-col gap-8 pb-24">
+      <div v-if="chargement" class="h-72 animate-pulse rounded-[22px] bg-af-bordure" />
+      <JeuEtatVide v-else-if="!detail" :titre="erreur || 'Cette journée est introuvable.'">
+        <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Voir les activités</JeuBoutonJeu>
+      </JeuEtatVide>
       <template v-else>
-        <header class="relative overflow-hidden rounded-[10px] bg-gradient-to-br from-af-orange to-af-chocolat p-6 text-white sm:p-8">
-          <span class="pointer-events-none absolute -right-4 -top-6 text-[140px]/[1] opacity-25" aria-hidden="true">{{ drapeau(detail.journee.code_iso2) }}</span>
-          <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-white/85">Journée d'un pays · {{ dateJournee(detail.journee.jour) }}</p>
-          <h1 class="mt-1 text-[26px]/[1.2] font-bold">{{ detail.journee.titre }}</h1>
-          <p class="mt-2 max-w-xl text-[16px]/[1.5] text-white/90">{{ detail.journee.accroche }}</p>
-          <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1.5 text-[14px]/[1.3] font-semibold">
-            <font-awesome-icon icon="fa-solid fa-bolt" />
-            <template v-if="detail.phase === 'aujourdhui'">C'est aujourd'hui : score ×{{ detail.journee.multiplicateur }} sur le {{ detail.journee.pays }}</template>
-            <template v-else-if="detail.phase === 'a_venir'">Score ×{{ detail.journee.multiplicateur }} le jour J</template>
-            <template v-else>Journée terminée</template>
-          </p>
-        </header>
+        <JeuEnTeteJeu
+          :sur-titre="`Journée d'un pays · ${dateJournee(detail.journee.jour)}`"
+          :titre="detail.journee.titre"
+          :accroche="detail.journee.accroche"
+          :images="photoSitePays(detail.journee.code_iso2) ? [photoSitePays(detail.journee.code_iso2)!] : []"
+          :regles="['Jouez sur ce pays', `Score ×${detail.journee.multiplicateur}`, 'Jusqu\'à minuit']"
+          :stats="[
+            { valeur: detail.joueurs, libelle: detail.joueurs > 1 ? 'joueurs ce jour-là' : 'joueur ce jour-là' },
+            { valeur: detail.phase === 'aujourdhui' ? 'Aujourd\'hui' : detail.phase === 'a_venir' ? 'À venir' : 'Terminée', libelle: 'journée' },
+          ]"
+        >
+          <template v-if="detail.modules.length" #action>
+            <JeuBoutonJeu icone="fa-solid fa-play" :desactive="lancement !== null" @click="jouer(detail.modules[0]!.code)">
+              {{ lancement ? 'Préparation…' : detail.phase === 'aujourdhui' ? `Jouer ×${detail.journee.multiplicateur}` : 'S\'entraîner' }}
+            </JeuBoutonJeu>
+          </template>
+          <template #scene>
+            <div class="relative mx-auto w-full max-w-xs">
+              <img
+                v-if="detail.journee.code_iso2"
+                :src="`/medias-jeu/drapeaux/${detail.journee.code_iso2.toLowerCase()}.svg`"
+                :alt="`Drapeau : ${detail.journee.pays}`"
+                class="w-full rotate-[-4deg] rounded-xl border-4 border-white shadow-[0_10px_0_rgb(0_0_0/0.3)]"
+              >
+              <span
+                class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[26px] font-extrabold text-[#3a2200] shadow-[0_5px_0_rgb(0_0_0/0.3)] ring-4 ring-white"
+                aria-hidden="true"
+              >×{{ detail.journee.multiplicateur }}</span>
+            </div>
+          </template>
+        </JeuEnTeteJeu>
 
         <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
-        <section class="flex flex-col gap-3">
-          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">Jouer sur le {{ detail.journee.pays }}</h2>
-          <p class="text-[14px]/[1.5] text-af-corps">
-            <template v-if="detail.phase === 'aujourdhui'">Chaque bonne réponse sur ce pays compte ×{{ detail.journee.multiplicateur }} jusqu'à minuit (heure d'Abidjan), où que vous la jouiez.</template>
-            <template v-else-if="detail.phase === 'a_venir'">Entraînez-vous dès maintenant : le multiplicateur s'active le jour J.</template>
-            <template v-else>Les épreuves restent jouables, au score habituel.</template>
-            <span v-if="detail.joueurs">{{ ` ${detail.joueurs} joueur${detail.joueurs > 1 ? 's' : ''} ce jour-là.` }}</span>
-          </p>
-          <div v-if="detail.modules.length" class="grid gap-3 sm:grid-cols-2">
-            <div v-for="m in detail.modules" :key="m.code" class="flex items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-4">
-              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
+        <section class="flex flex-col gap-4" aria-labelledby="titre-jouer-pays">
+          <h2 id="titre-jouer-pays" class="text-[20px]/[1.3] font-extrabold text-af-encre">Jouer sur le {{ detail.journee.pays }}</h2>
+          <div v-if="detail.modules.length" class="grid gap-4 sm:grid-cols-2">
+            <button
+              v-for="m in detail.modules"
+              :key="m.code"
+              type="button"
+              class="group relative flex flex-col overflow-hidden rounded-[18px] border-2 border-af-encre/10 bg-af-surface text-left shadow-[0_6px_0_rgb(0_0_0/0.08)] transition hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_rgb(0_0_0/0.08)] disabled:opacity-60 motion-reduce:transition-none"
+              :disabled="lancement !== null"
+              @click="jouer(m.code)"
+            >
+              <span class="h-16 bg-af-chocolat bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.12)_0_8px,transparent_8px_18px)]" aria-hidden="true" />
+              <span class="absolute top-7 left-5 grid size-14 place-items-center rounded-2xl border-4 border-af-surface bg-af-surface text-[22px] text-af-chocolat shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6" aria-hidden="true">
                 <font-awesome-icon :icon="`fa-solid fa-${m.icone || 'gamepad'}`" />
               </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-[16px]/[1.3] font-bold text-af-encre">{{ m.libelle }}</span>
-                <span class="block text-[13px]/[1.4] text-af-atone">{{ m.epreuves }} épreuves sur ce pays</span>
+              <span v-if="detail.phase === 'aujourdhui'" class="absolute top-3 right-3 rounded-full bg-af-or px-2.5 py-0.5 text-[12px] font-extrabold text-[#3a2200]">×{{ detail.journee.multiplicateur }}</span>
+              <span class="flex flex-1 flex-col gap-1 px-5 pt-9 pb-5">
+                <span class="text-[18px]/[1.2] font-extrabold text-af-encre">{{ m.libelle }}</span>
+                <span class="text-[13.5px] text-af-corps">{{ m.epreuves }} épreuves sur ce pays</span>
+                <span class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-af-chocolat transition group-hover:translate-x-0.5">
+                  {{ lancement === m.code ? 'Préparation…' : 'Jouer' }} <font-awesome-icon icon="fa-solid fa-arrow-right" />
+                </span>
               </span>
-              <AfricansBouton :disabled="lancement !== null" @click="jouer(m.code)">
-                {{ lancement === m.code ? '…' : 'Jouer' }}
-              </AfricansBouton>
-            </div>
+            </button>
           </div>
-          <p v-else class="rounded-[10px] border border-af-bordure bg-af-surface px-4 py-6 text-center text-[14px]/[1.5] text-af-corps">
-            Pas encore assez d'épreuves sur ce pays pour une partie entière.
-          </p>
-          <p v-if="detail.j_ai_joue" class="text-[13px]/[1.4] font-semibold text-af-vert">
-            <font-awesome-icon icon="fa-solid fa-check" /> Cette journée compte pour votre distinction « Explorateur du continent ».
-          </p>
+          <JeuEtatVide v-else titre="Pas encore assez d'épreuves sur ce pays." texte="Il faut de quoi composer une partie entière. Essayez le Tour d'Afrique en attendant.">
+            <JeuBoutonJeu icone="fa-solid fa-route" vers="/activites/tour-afrique">Le Tour d'Afrique</JeuBoutonJeu>
+          </JeuEtatVide>
         </section>
-
-        <NuxtLink
-          v-if="detail.concours"
-          :to="`/activites/concours/${detail.concours.id}`"
-          class="flex items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5 transition hover:border-af-chocolat"
-        >
-          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-vert/10 text-af-vert">
-            <font-awesome-icon icon="fa-solid fa-camera" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-vert">Concours photo éclair</span>
-            <span class="block text-[16px]/[1.3] font-bold text-af-encre">{{ detail.concours.titre }}</span>
-          </span>
-          <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-af-atone" />
-        </NuxtLink>
       </template>
     </div>
   </NuxtLayout>

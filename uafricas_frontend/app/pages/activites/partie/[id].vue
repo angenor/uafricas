@@ -441,5 +441,6 @@ watch(id, initialiser)
         <AfricansBouton icone="fa-solid fa-xmark" @click="quitter">Quitter</AfricansBouton>
       </div>
     </AfricansModale>
+    <JeuAstuceGriot v-if="enJeu && presentation" cle="partie" texte="Choisissez une réponse, puis touchez « Valider »." />
   </NuxtLayout>
 </template>

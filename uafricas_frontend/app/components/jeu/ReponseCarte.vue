@@ -1,6 +1,9 @@
 <template>
   <div class="flex flex-col gap-4">
-    <div class="rounded-lg border border-af-bordure bg-af-fond/40 p-2">
+    <!-- La carte tient dans la hauteur de l'écran : sans borne, son bas
+         passait sous la barre « Valider » de l'écran de partie. La viewBox
+         garde les proportions et la centre. -->
+    <div class="rounded-lg border border-af-bordure bg-af-fond/40 p-2 [&_svg.africa-map]:max-h-[max(320px,calc(100svh-21rem))]!">
       <CommonCarteAfriqueValeurs
         :comptes="{}"
         :selected-iso="solution ? null : choisi"

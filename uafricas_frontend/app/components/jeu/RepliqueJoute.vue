@@ -1,10 +1,10 @@
 <template>
   <!-- Une réplique de la Bataille des alliances (feature 017, US7). -->
   <article
-    class="flex flex-col gap-2 rounded-[10px] border p-3"
+    class="flex flex-col gap-2 rounded-[16px] border-2 p-3.5"
     :class="[
-      replique.camp === 'a' ? 'border-l-4 border-l-af-chocolat' : 'border-l-4 border-l-af-vert',
-      choisie ? 'border-af-orange bg-af-orange/[0.06]' : 'border-af-bordure bg-af-surface',
+      replique.camp === 'a' ? 'border-af-chocolat/40 bg-af-chocolat/[0.06]' : 'border-af-vert/40 bg-af-vert/[0.06]',
+      choisie ? 'ring-4 ring-af-or/60' : '',
     ]"
   >
     <header class="flex items-center gap-2 text-[12px]/[1.4]">
@@ -14,7 +14,7 @@
         <font-awesome-icon icon="fa-solid fa-crown" /> Gagnante
       </span>
     </header>
-    <p class="text-[15px]/[1.5] text-af-encre">« {{ replique.texte }} »</p>
+    <p class="text-[16px]/[1.45] font-semibold text-af-encre">« {{ replique.texte }} »</p>
     <audio v-if="replique.audio_url" :src="urlMedia(replique.audio_url) ?? ''" controls preload="none" class="h-9 w-full" />
     <footer class="flex flex-wrap items-center gap-3 text-[12px]/[1.4]">
       <span v-if="replique.voix !== undefined" class="font-semibold tabular-nums text-af-chocolat">
@@ -23,13 +23,13 @@
       <button
         v-if="votable"
         type="button"
-        class="rounded-full bg-gradient-to-r from-af-orange to-af-chocolat px-3 py-1 font-semibold text-white disabled:opacity-60"
+        class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-extrabold text-af-chocolat shadow-[0_3px_0_rgb(0_0_0/0.15)] transition active:translate-y-0.5 disabled:opacity-60"
         :disabled="envoi"
         @click="$emit('voter', replique.id)"
       >
-        Meilleure réplique
+        <font-awesome-icon icon="fa-solid fa-heart" /> La meilleure
       </button>
-      <span v-else-if="choisie" class="font-semibold text-af-chocolat">Votre vote</span>
+      <span v-else-if="choisie" class="inline-flex items-center gap-1 font-extrabold text-af-chocolat"><font-awesome-icon icon="fa-solid fa-heart" /> Votre vote</span>
       <button v-if="signalable" type="button" class="ml-auto text-af-atone hover:text-af-live" @click="$emit('signaler', replique.id)">
         Signaler
       </button>

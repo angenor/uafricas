@@ -21,6 +21,7 @@ import { urlMedia } from '~/utils/media'
 import {
   messageErreurJeu,
   type CorrectionAPI,
+  type IssueReponse,
   type PartieAPI,
   type PresentationAPI,
 } from '~/composables/useJeu'
@@ -106,9 +107,32 @@ const arreterMinuteries = () => {
 onBeforeUnmount(arreterMinuteries)
 
 const humeur = ref<HumeurGriot>('accueil')
+/** Les autres jeux de carte, dans le rail de l'écran de choix. */
+const AUTRES_JEUX_CARTE = [
+  { vers: '/activites/tour-afrique', icone: 'fa-solid fa-route', titre: 'Le Tour d\'Afrique', texte: 'Pays par pays, gagnez vos étoiles', fond: 'bg-af-vert' },
+  { vers: '/activites/pays-mystere', icone: 'fa-solid fa-magnifying-glass-location', titre: 'Pays mystère', texte: 'Chaud ou froid, en six essais', fond: 'bg-af-orange' },
+  { vers: '/activites/puzzle', icone: 'fa-solid fa-puzzle-piece', titre: 'Puzzle de la carte', texte: 'Reconstituez une région', fond: 'bg-af-indigo' },
+]
 const phraseGriot = ref<string | null>(null)
 
 const bonnes = computed(() => coups.value.filter(c => c.juste).length)
+const quitterOuvert = ref(false)
+/** Les cases de progression de la barre de jeu, une par pays déjà joué. */
+const issuesHud = computed<Record<number, IssueReponse>>(() =>
+  Object.fromEntries(coups.value.map((c, i) => [i + 1, c.juste ? 'bonne' : c.joue ? 'mauvaise' : 'sans_reponse'])),
+)
+/** La consigne en une ligne : « Où est la Gambie ? » plutôt que l'énoncé long. */
+const consigneCourte = computed(() => {
+  const e = presentation.value?.epreuve
+  if (!e) return ''
+  if (estSilhouette.value) return 'Quel est ce pays ?'
+  if (indice.value === 'drapeau') return 'Où est le pays de ce drapeau ?'
+  // « Où se trouve ce pays : Gambie ? Désignez-le sur la carte. » → « Trouvez : Gambie » (sans article : il varie selon le pays)
+  const nom = indice.value === 'nom' ? /:\s*(.+?)\s*\?/.exec(e.enonce)?.[1] : undefined
+  if (nom) return `Trouvez : ${nom}`
+  const capitale = indice.value === 'capitale' ? /capitale est (.+?)\.?$/.exec(e.enonce)?.[1] : undefined
+  return capitale ? `Capitale : ${capitale}` : e.enonce
+})
 
 const avancer = async () => {
   if (!partie.value) return
@@ -291,12 +315,45 @@ onMounted(charger)
 </script>
 
 <template>
-  <NuxtLayout name="africans">
+  <!-- La partie se joue en plein écran (gabarit `africans-jeu`, comme les
+       quiz) : la carte, la consigne et le chrono tiennent sans défiler. -->
+  <NuxtLayout :name="ecran === 'jeu' ? 'africans-jeu' : 'africans'">
     <template #fil-ariane>
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Pose le pays' }]" />
     </template>
 
-    <div class="mx-auto flex w-full max-w-4xl flex-col gap-5 pb-24">
+    <!-- Rail, à l'écran de choix seulement : pendant la partie, la carte
+         prend toute la place. -->
+    <template v-if="ecran === 'choix'" #rail>
+      <section v-if="catalogue" class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-records">
+        <h2 id="titre-records" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" />
+          Vos records · {{ libelleZone }}
+        </h2>
+        <ul class="flex flex-col gap-2" role="list">
+          <li v-for="(info, code) in LIBELLES_INDICE" :key="code" class="flex items-center gap-2.5 text-[13px]">
+            <font-awesome-icon :icon="info.icone" class="w-4 text-af-chocolat" />
+            <span class="flex-1 text-af-corps">{{ info.libelle }}</span>
+            <span v-if="combinaison(zone, code)?.record" class="font-bold tabular-nums text-af-encre">
+              {{ combinaison(zone, code)?.record?.bonnes }}/{{ combinaison(zone, code)?.record?.total }} · {{ formaterTemps(combinaison(zone, code)?.record?.temps_ms ?? 0) }}
+            </span>
+            <span v-else class="text-af-atone-2">—</span>
+          </li>
+        </ul>
+      </section>
+      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-autres-cartes">
+        <h2 id="titre-autres-cartes" class="text-[15px]/[1.4] font-bold text-af-encre">Autres jeux de carte</h2>
+        <NuxtLink v-for="j in AUTRES_JEUX_CARTE" :key="j.vers" :to="j.vers" class="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-af-fond">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-[0_3px_0_rgb(0_0_0/0.15)]" :class="j.fond" aria-hidden="true"><font-awesome-icon :icon="j.icone" /></span>
+          <span class="flex min-w-0 flex-col">
+            <span class="text-[14px] font-extrabold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
+            <span class="truncate text-[12px] text-af-atone">{{ j.texte }}</span>
+          </span>
+        </NuxtLink>
+      </section>
+    </template>
+
+    <div class="mx-auto flex w-full flex-col gap-5" :class="ecran === 'jeu' ? 'flex-1' : 'max-w-4xl pb-24'">
       <p
         v-if="erreur"
         class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
@@ -308,28 +365,32 @@ onMounted(charger)
 
       <!-- ═══ Choix de la zone et de l'indice ═══ -->
       <template v-if="ecran === 'choix'">
-        <header class="flex flex-col gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-5 sm:flex-row sm:items-center">
-          <JeuLudiqueGriot
-            humeur="accueil"
-            phrase="Je dis un pays, vous le posez sur la carte. Dix questions, le plus vite possible !"
-          />
-        </header>
+        <JeuEnTeteJeu
+          sur-titre="Jeu de carte"
+          titre="Pose le pays"
+          accroche="Je dis un pays, vous le posez sur la carte. Dix questions, le plus vite possible !"
+          :images="['/medias-jeu/sites/mg-allee-baobabs.jpg', '/medias-jeu/sites/na-sossusvlei.jpg']"
+          :regles="['Une zone', 'Un indice', 'Dix pays à poser']"
+        >
+          <template #scene>
+            <img src="/images/jeu/griot/accueil.svg" alt="" class="mx-auto w-40 drop-shadow-[0_10px_0_rgb(0_0_0/0.25)] sm:w-48" aria-hidden="true">
+          </template>
+        </JeuEnTeteJeu>
 
         <div v-if="chargement" class="h-64 animate-pulse rounded-[14px] bg-af-bordure" />
 
         <template v-else-if="catalogue">
           <section class="flex flex-col gap-3">
-            <h1 class="text-[22px]/[1.2] font-bold text-af-encre">Pose le pays</h1>
-            <h2 class="text-[15px]/[1.4] font-bold text-af-encre">1. Choisissez une zone</h2>
-            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-extrabold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">1</span> La zone</h2>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <button
                 v-for="z in catalogue.zones"
                 :key="z.code"
                 type="button"
-                class="rounded-[10px] border px-3 py-3 text-left text-[14px]/[1.3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+                class="rounded-[14px] border-2 px-3.5 py-3 text-left text-[14.5px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5"
                 :class="zone === z.code
-                  ? 'border-af-chocolat bg-af-chocolat/10 font-bold text-af-encre'
-                  : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat/50'"
+                  ? 'border-af-orange bg-af-orange/15 text-af-encre shadow-[0_4px_0_#e0662a]'
+                  : 'border-af-bordure bg-af-surface text-af-corps shadow-[0_4px_0_var(--color-af-bordure)] hover:border-af-orange/60'"
                 :aria-pressed="zone === z.code"
                 @click="zone = z.code"
               >
@@ -340,16 +401,16 @@ onMounted(charger)
           </section>
 
           <section class="flex flex-col gap-3">
-            <h2 class="text-[15px]/[1.4] font-bold text-af-encre">2. Choisissez l'indice</h2>
-            <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-extrabold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">2</span> L'indice</h2>
+            <div class="grid gap-3 sm:grid-cols-2">
               <button
                 v-for="(info, code) in LIBELLES_INDICE"
                 :key="code"
                 type="button"
-                class="flex flex-col gap-1 rounded-[10px] border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-not-allowed disabled:opacity-50"
+                class="flex flex-col gap-1 rounded-[14px] border-2 px-4 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
                 :class="indice === code
-                  ? 'border-af-chocolat bg-af-chocolat/10'
-                  : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
+                  ? 'border-af-orange bg-af-orange/15 shadow-[0_4px_0_#e0662a]'
+                  : 'border-af-bordure bg-af-surface shadow-[0_4px_0_var(--color-af-bordure)] hover:border-af-orange/60'"
                 :aria-pressed="indice === code"
                 :disabled="(combinaison(zone, code)?.disponibles ?? 0) < MINIMUM_SERIE_POSE"
                 @click="indice = code"
@@ -373,19 +434,18 @@ onMounted(charger)
             </div>
           </section>
 
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-[14px]/[1.4] text-af-corps">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-af-surface p-4 shadow-sm">
+            <p class="text-[14px]/[1.4] font-semibold text-af-corps">
               {{ libelleZone }} · {{ LIBELLES_INDICE[indice].libelle.toLowerCase() }}
             </p>
-            <AfricansBouton
+            <JeuBoutonJeu
               v-if="connecte"
               icone="fa-solid fa-location-dot"
               :desactive="!jouable || envoi"
-              :tourne="envoi"
               @click="demarrer"
             >
-              Jouer
-            </AfricansBouton>
+              {{ envoi ? 'Préparation…' : 'Jouer' }}
+            </JeuBoutonJeu>
             <AfricansBouton v-else variante="secondaire" @click="redirigerVersConnexion">
               Se connecter pour jouer
             </AfricansBouton>
@@ -393,48 +453,37 @@ onMounted(charger)
         </template>
       </template>
 
-      <!-- ═══ Jeu ═══ -->
+      <!-- ═══ Jeu (plein écran) ═══ -->
       <template v-else-if="ecran === 'jeu'">
-        <div class="sticky top-[calc(var(--spacing-af-barre)+8px)] z-10 flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface/95 p-3 backdrop-blur sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[14px]/[1.3] text-af-corps">
-            <span class="font-bold text-af-encre">
-              Question {{ presentation?.rang ?? coups.length }} sur {{ presentation?.sur ?? partie?.nombre_epreuves }}
-            </span>
-            <span class="flex items-center gap-4">
-              <span class="tabular-nums" aria-label="Temps écoulé">
-                <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-atone" /> {{ formaterTemps(chronoMs) }}
-              </span>
-              <span class="tabular-nums" aria-label="Bonnes réponses">
-                <font-awesome-icon icon="fa-solid fa-check" class="text-af-vert" /> {{ bonnes }}
-              </span>
-              <span v-if="serieEnCours >= 2" class="tabular-nums font-bold text-af-chocolat" aria-label="Série juste en cours">
-                <font-awesome-icon icon="fa-solid fa-fire" /> {{ serieEnCours }}
-              </span>
-              <button
-                type="button"
-                class="text-af-atone hover:text-af-encre focus-visible:outline-2 focus-visible:outline-af-chocolat"
-                :aria-label="sonActif ? 'Couper le son' : 'Rétablir le son'"
-                :aria-pressed="!sonActif"
-                @click="basculerSon"
-              >
-                <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
-              </button>
-            </span>
-          </div>
+        <JeuHudPartie
+          :rang="presentation?.rang ?? coups.length + 1"
+          :sur="presentation?.sur ?? partie?.nombre_epreuves ?? 10"
+          :issues="issuesHud"
+          :serie="serieEnCours"
+          :score="0"
+          :avec-score="false"
+          :son-actif="sonActif"
+          @quitter="quitterOuvert = true"
+          @basculer-son="basculerSon"
+        />
 
-          <!-- L'indice : nom, capitale ou drapeau -->
-          <div v-if="presentation?.epreuve && !estSilhouette" class="flex items-center gap-3">
-            <img
-              v-if="drapeau"
-              :src="drapeau"
-              alt="Le drapeau à situer"
-              class="h-12 w-auto rounded border border-af-bordure shadow-sm"
-            >
-            <p class="text-[17px]/[1.35] font-bold text-af-encre">{{ presentation.epreuve.enonce }}</p>
+        <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 pt-3 pb-28">
+          <!-- La consigne tient dans la bulle du griot, qui réagit aussi à la
+               correction : une seule zone de texte à lire. -->
+          <div class="flex items-center gap-3">
+            <JeuLudiqueGriot :humeur="humeur" :phrase="null" :taille="56" />
+            <div class="flex min-w-0 flex-1 items-center gap-3 rounded-[16px] bg-af-surface px-4 py-2.5 shadow-sm">
+              <img
+                v-if="drapeau && !estSilhouette"
+                :src="drapeau"
+                alt="Le drapeau à situer"
+                class="h-10 w-auto rounded border border-af-bordure"
+              >
+              <p class="text-[17px]/[1.3] font-extrabold text-af-encre sm:text-[19px]/[1.3]" aria-live="polite">
+                {{ correction && phraseGriot ? phraseGriot : consigneCourte }}
+              </p>
+            </div>
           </div>
-          <p v-else-if="presentation?.epreuve" class="text-[17px]/[1.35] font-bold text-af-encre">
-            {{ presentation.epreuve.enonce }}
-          </p>
 
           <JeuMinuteur
             v-if="presentation?.epreuve"
@@ -445,41 +494,38 @@ onMounted(charger)
             :arrete="correction != null"
             @expire="envoyer(null)"
           />
-        </div>
 
-        <!-- Silhouette : l'ombre du pays et quatre propositions. La carte, à
-             côté, s'allume à la correction pour montrer où se trouve la forme. -->
-        <div
-          v-if="estSilhouette && presentation?.epreuve"
-          class="flex flex-col items-center gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-4 sm:flex-row"
-        >
-          <img
-            v-if="drapeau"
-            :key="presentation.epreuve.id"
-            :src="drapeau"
-            alt="La silhouette du pays à reconnaître"
-            width="176"
-            height="176"
-            class="size-44 shrink-0 select-none motion-safe:animate-[griot-entree_0.35s_ease-out]"
-            draggable="false"
+          <!-- Silhouette : l'ombre du pays et quatre propositions. -->
+          <div
+            v-if="estSilhouette && presentation?.epreuve"
+            class="flex flex-col items-center gap-4 rounded-[16px] bg-af-surface p-4 shadow-sm sm:flex-row"
           >
-          <div class="grid w-full gap-2 sm:grid-cols-2">
-            <button
-              v-for="p in presentation.epreuve.propositions"
-              :key="p.cle"
-              type="button"
-              class="rounded-[10px] border px-4 py-3 text-left text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
-              :class="classeProposition(p.cle)"
-              :disabled="verrouillee"
-              @click="envoyer(p.cle)"
+            <img
+              v-if="drapeau"
+              :key="presentation.epreuve.id"
+              :src="drapeau"
+              alt="La silhouette du pays à reconnaître"
+              width="160"
+              height="160"
+              class="size-40 shrink-0 select-none motion-safe:animate-[griot-entree_0.35s_ease-out]"
+              draggable="false"
             >
-              {{ p.texte }}
-            </button>
+            <div class="grid w-full grid-cols-2 gap-2">
+              <button
+                v-for="p in presentation.epreuve.propositions"
+                :key="p.cle"
+                type="button"
+                class="rounded-[12px] border-2 px-3 py-3 text-left text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
+                :class="classeProposition(p.cle)"
+                :disabled="verrouillee"
+                @click="envoyer(p.cle)"
+              >
+                {{ p.texte }}
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="flex flex-col gap-4">
-          <div class="min-w-0 flex-1 rounded-[14px] border border-af-bordure bg-af-surface p-2">
+          <div class="rounded-[16px] bg-af-surface p-2 shadow-sm [&_svg.africa-map]:max-h-[max(300px,calc(100svh-17rem))]!">
             <CommonCarteAfriqueValeurs
               :comptes="{}"
               :selected-iso="null"
@@ -492,36 +538,46 @@ onMounted(charger)
               @select="envoyer"
             />
           </div>
-
-          <aside class="flex flex-col gap-4">
-            <JeuLudiqueGriot :humeur="humeur" :phrase="phraseGriot" :taille="72" />
-
-            <!-- La liste dit la même chose que la carte, sans pointeur. -->
-            <label v-if="!estSilhouette" class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
-              Ou choisissez dans la liste
-              <select
-                v-model="choixListe"
-                :disabled="verrouillee"
-                class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[15px] font-normal text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:text-af-atone"
-              >
-                <option :value="null" disabled>Sélectionnez un pays</option>
-                <option v-for="p in paysListe" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
-              </select>
-            </label>
-            <AfricansBouton
-              v-if="!estSilhouette"
-              icone="fa-solid fa-check"
-              variante="secondaire"
-              :desactive="verrouillee || !choixListe"
-              @click="envoyer(choixListe)"
-            >
-              Valider
-            </AfricansBouton>
-            <button type="button" class="text-left text-[13px] text-af-atone underline hover:text-af-encre" @click="changerDeZone">
-              Abandonner la série
-            </button>
-          </aside>
         </div>
+
+        <!-- Barre du bas : le chrono de la série et, pour qui ne vise pas la
+             carte (clavier, lecteur d'écran, micro-États), la liste. -->
+        <div class="fixed inset-x-0 bottom-0 z-20 border-t border-af-bordure bg-af-surface/95 backdrop-blur">
+          <div class="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-3 px-4 py-3">
+            <span class="inline-flex items-center gap-1.5 text-[14px] font-bold tabular-nums text-af-corps" aria-label="Temps de la série">
+              <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-atone" /> {{ formaterTemps(chronoMs) }}
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[14px] font-bold tabular-nums text-af-vert" aria-label="Pays trouvés">
+              <font-awesome-icon icon="fa-solid fa-check" /> {{ bonnes }}
+            </span>
+            <template v-if="!estSilhouette">
+              <label class="ml-auto min-w-0 flex-1 sm:max-w-64">
+                <span class="sr-only">Choisir le pays dans la liste</span>
+                <select
+                  v-model="choixListe"
+                  :disabled="verrouillee"
+                  class="w-full rounded-full border-2 border-af-bordure bg-af-surface px-3 py-2 text-[14px] text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:text-af-atone"
+                >
+                  <option :value="null" disabled>⌨ Liste des pays</option>
+                  <option v-for="p in paysListe" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
+                </select>
+              </label>
+              <JeuBoutonJeu icone="fa-solid fa-check" :desactive="verrouillee || !choixListe" @click="envoyer(choixListe)">
+                Valider
+              </JeuBoutonJeu>
+            </template>
+          </div>
+        </div>
+
+        <JeuAstuceGriot cle="pose-le-pays" texte="Touchez le pays sur la carte : il est posé aussitôt." />
+
+        <AfricansModale v-model="quitterOuvert" titre="Abandonner la série ?" icone="fa-solid fa-flag">
+          <p class="text-[15px]/[1.5] text-af-corps">Les pays déjà posés ne comptent pas pour votre record.</p>
+          <template #actions>
+            <button type="button" class="text-base font-bold text-af-chocolat hover:opacity-70" @click="quitterOuvert = false">Continuer</button>
+            <JeuBoutonJeu variante="contour" icone="fa-solid fa-flag" @click="quitterOuvert = false; changerDeZone()">Abandonner</JeuBoutonJeu>
+          </template>
+        </AfricansModale>
       </template>
 
       <!-- ═══ Récapitulatif ═══ -->
