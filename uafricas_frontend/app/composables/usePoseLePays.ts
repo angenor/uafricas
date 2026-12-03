@@ -6,7 +6,7 @@
 import type { PartieAPI, RecordPoseAPI } from '~/composables/useJeu'
 
 export type ZonePose = 'afrique' | 'nord' | 'ouest' | 'centre' | 'est' | 'australe'
-export type IndicePose = 'nom' | 'capitale' | 'drapeau'
+export type IndicePose = 'nom' | 'capitale' | 'drapeau' | 'silhouette'
 
 export interface ZonePoseAPI {
   code: ZonePose
@@ -34,6 +34,7 @@ export const LIBELLES_INDICE: Record<IndicePose, { libelle: string, aide: string
   nom: { libelle: 'Par le nom', aide: '« Où se trouve le Ghana ? »', icone: 'fa-solid fa-location-dot' },
   capitale: { libelle: 'Par la capitale', aide: '« Dont la capitale est Accra »', icone: 'fa-solid fa-landmark' },
   drapeau: { libelle: 'Par le drapeau', aide: 'Le drapeau seul, sans le nom', icone: 'fa-solid fa-flag' },
+  silhouette: { libelle: 'Par la silhouette', aide: 'L\'ombre du pays, parmi quatre noms', icone: 'fa-solid fa-shapes' },
 }
 
 export const MINIMUM_SERIE_POSE = 3

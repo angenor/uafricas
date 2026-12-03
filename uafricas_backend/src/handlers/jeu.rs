@@ -90,7 +90,7 @@ pub async fn lister_modules(pool: web::Data<PgPool>) -> Result<HttpResponse, Api
 
 /// Charge la partie du membre sous verrou. 404 si elle n'est pas la sienne :
 /// on ne dit pas qu'elle existe.
-async fn charger_partie_verrouillee(
+pub(crate) async fn charger_partie_verrouillee(
     conn: &mut PgConnection,
     partie_id: Uuid,
     utilisateur_id: Uuid,
@@ -362,6 +362,13 @@ pub async fn partie_repondre(
 
     let mut tx = pool.begin().await?;
     let mut partie = charger_partie_verrouillee(&mut tx, path.into_inner(), utilisateur_id).await?;
+    // Pays mystère (feature 021) : on répond par les essais. Seule l'absence
+    // de réponse (temps écoulé) passe ici, pour clore la manche.
+    if partie.cadre == "mystere" && !body.reponse.est_vide() {
+        return Err(ApiErreur::Conflit(
+            "Au Pays mystère, proposez un pays par les essais".into(),
+        ));
+    }
     let (correction, vient_de_finir) =
         moteur::repondre(&mut tx, &mut partie, &regles, body.rang, &body.reponse, None).await?;
     tx.commit().await?;

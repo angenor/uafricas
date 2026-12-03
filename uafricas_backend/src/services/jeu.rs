@@ -45,6 +45,23 @@ pub const SERVABLE_SQL: &str = "
            ON s.type_source = e.type_source AND s.source_id = e.source_id
    WHERE e.etat = 'jouable'
      AND m.ouvert
+     AND e.forme IS DISTINCT FROM 'mystere'
+     AND (e.type_source IS NULL
+          OR (COALESCE(s.visible, FALSE)
+              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))";
+
+/// Les épreuves du Pays mystère (feature 021) : servables selon les MÊMES
+/// règles que [`SERVABLE_SQL`], mais tenues hors de tout autre tirage. Leur
+/// énoncé ne nomme pas le pays : servies dans une partie ordinaire, sans
+/// essais ni indices, elles seraient injouables.
+pub const SERVABLE_MYSTERE_SQL: &str = "
+    FROM jeu.epreuve e
+    JOIN jeu.module m ON m.code = e.module_code
+    LEFT JOIN jeu.v_source s
+           ON s.type_source = e.type_source AND s.source_id = e.source_id
+   WHERE e.etat = 'jouable'
+     AND m.ouvert
+     AND e.forme = 'mystere'
      AND (e.type_source IS NULL
           OR (COALESCE(s.visible, FALSE)
               AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))";
@@ -242,6 +259,10 @@ async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow
 /// L'ordre et les paires disposent d'un temps majoré : déplacer quatre
 /// éléments demande plus que cliquer une proposition (feature 014, D3).
 fn delai_ms(regles: &ReglesJeu, epreuve: &EpreuveRow) -> i64 {
+    // Pays mystère (feature 021) : six essais, deux minutes pour la manche.
+    if epreuve.forme.as_deref() == Some("mystere") {
+        return crate::services::jeu_mystere::DELAI_MANCHE_MS;
+    }
     let mut ms = i64::from(regles.temps_epreuve_s) * 1_000;
     if epreuve.media_type.is_some() {
         ms += MARGE_MEDIA_MS;
@@ -427,7 +448,15 @@ pub async fn solution_de(
         bonne_cle: epreuve.bonne_reponse,
         solution: epreuve.solution.clone(),
         valeurs,
-        bon_pays: pays_correction(conn, epreuve.reponse_pays_id).await?,
+        // La silhouette est une épreuve à choix : son pays, montré sur la carte
+        // à la correction, est celui de l'épreuve (feature 021).
+        bon_pays: pays_correction(
+            conn,
+            epreuve.reponse_pays_id.or_else(|| {
+                (epreuve.forme.as_deref() == Some("silhouette")).then_some(epreuve.pays_id).flatten()
+            }),
+        )
+        .await?,
     })
 }
 
@@ -666,7 +695,7 @@ async fn inscrire_reponse(
         // jamais répondu, dans aucun cadre. Ces cadres se rejouent : sans cette
         // règle, rejouer la même série ferait monter le Championship sans fin.
         let decouverte = est_bonne
-            && matches!(partie.cadre.as_str(), "pose" | "etape")
+            && matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere")
             && !sqlx::query_scalar::<_, bool>(
                 "SELECT EXISTS(SELECT 1 FROM jeu.reponse
                                 WHERE utilisateur_id = $1 AND epreuve_id = $2 AND id <> $3)",
@@ -677,7 +706,16 @@ async fn inscrire_reponse(
             .fetch_one(&mut *conn)
             .await?;
         if decouverte {
-            let montant = regles.score_pour(epreuve.difficulte)
+            // Pays mystère : score dégressif selon les essais (décision du
+            // porteur, feature 021).
+            let base = if epreuve.forme.as_deref() == Some("mystere") {
+                crate::services::jeu_mystere::score_selon_essais(
+                    crate::services::jeu_mystere::essais_de(&mut *conn, partie.id, rang).await?,
+                )
+            } else {
+                regles.score_pour(epreuve.difficulte)
+            };
+            let montant = base
                 * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?;
             if crediter(
                 &mut *conn,

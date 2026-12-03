@@ -6,15 +6,15 @@
 
 /** Noms français des pays africains, indexés par code ISO2 (minuscule). */
 export const NOMS_PAYS_FR: Record<string, string> = {
-  dz: 'Algerie', ao: 'Angola', bj: 'Benin', bw: 'Botswana', bf: 'Burkina Faso',
+  dz: 'Algérie', ao: 'Angola', bj: 'Bénin', bw: 'Botswana', bf: 'Burkina Faso',
   bi: 'Burundi', cv: 'Cap-Vert', cm: 'Cameroun', cf: 'Centrafrique',
-  td: 'Tchad', km: 'Comores', cg: 'Congo', cd: 'RD Congo', ci: "Cote d'Ivoire",
-  dj: 'Djibouti', eg: 'Egypte', gq: 'Guinee equatoriale', er: 'Erythree',
-  sz: 'Eswatini', et: 'Ethiopie', ga: 'Gabon', gm: 'Gambie', gh: 'Ghana',
-  gn: 'Guinee', gw: 'Guinee-Bissau', ke: 'Kenya', ls: 'Lesotho', lr: 'Liberia',
+  td: 'Tchad', km: 'Comores', cg: 'Congo', cd: 'RD Congo', ci: "Côte d'Ivoire",
+  dj: 'Djibouti', eg: 'Égypte', gq: 'Guinée équatoriale', er: 'Érythrée',
+  sz: 'Eswatini', et: 'Éthiopie', ga: 'Gabon', gm: 'Gambie', gh: 'Ghana',
+  gn: 'Guinée', gw: 'Guinée-Bissau', ke: 'Kenya', ls: 'Lesotho', lr: 'Libéria',
   ly: 'Libye', mg: 'Madagascar', mw: 'Malawi', ml: 'Mali', mr: 'Mauritanie',
   mu: 'Maurice', ma: 'Maroc', mz: 'Mozambique', na: 'Namibie', ne: 'Niger',
-  ng: 'Nigeria', rw: 'Rwanda', st: 'Sao Tome-et-Principe', sn: 'Senegal',
+  ng: 'Nigéria', rw: 'Rwanda', st: 'Sao Tomé-et-Principe', sn: 'Sénégal',
   sc: 'Seychelles', sl: 'Sierra Leone', so: 'Somalie', za: 'Afrique du Sud',
   ss: 'Soudan du Sud', sd: 'Soudan', tz: 'Tanzanie', tg: 'Togo', tn: 'Tunisie',
   ug: 'Ouganda', zm: 'Zambie', zw: 'Zimbabwe', eh: 'Sahara occidental',

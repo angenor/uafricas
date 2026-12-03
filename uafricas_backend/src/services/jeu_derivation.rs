@@ -831,6 +831,51 @@ pub const FORMES: &[Forme] = &[
                WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)
                  AND btrim(COALESCE(fp.image_drapeau_url, '')) <> ''",
     },
+    // Silhouette (feature 021) : l'image est GÉNÉRÉE à la dérivation
+    // (`services::silhouette`) ; le marqueur `silhouette:<iso>` le demande.
+    // Mauvaises réponses tirées dans la même région : sinon la bonne se
+    // devinerait par la géographie plus que par la forme.
+    Forme {
+        code: "silhouette",
+        module: "afripulse",
+        type_reponse: "choix",
+        type_source: "fiche_pays",
+        libelle: "Pays d'une silhouette",
+        media_type: Some("image"),
+        distracteurs: Distracteurs::PaysAfricains,
+        sql: fiche!(
+            "'À quel pays appartient cette silhouette ?' AS enonce, p.nom AS bonne,
+             'C''est la forme de ce pays : ' || p.nom || '.' AS explication,
+             'silhouette:' || LOWER(p.code_iso2) AS media_url, LOWER(p.code_iso2) AS iso",
+            "TRUE"
+        ),
+    },
+    // Pays mystère (feature 021) : l'énoncé ne nomme PAS le pays ; les indices
+    // progressifs (dans `valeurs`) ne sont servis qu'essai après essai.
+    // Tenue hors des tirages ordinaires par `SERVABLE_SQL`.
+    Forme {
+        code: "mystere",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Pays mystère (chaud-froid)",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Trouvez le pays mystère : désignez un pays, je vous dirai si vous chauffez.' AS enonce,
+                     p.nom AS bonne,
+                     'Le pays mystère : ' || p.nom || COALESCE(', capitale ' || NULLIF(btrim(p.capitale), ''), '') || '.' AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id,
+                     LOWER(p.code_iso2) AS iso,
+                     array_remove(ARRAY[
+                         'Langue officielle : ' || NULLIF(btrim(fp.langue_officielle), '') || '.',
+                         'Sa capitale commence par « ' || upper(left(NULLIF(btrim(p.capitale), ''), 1)) || ' ».',
+                         'Monnaie : ' || NULLIF(btrim(fp.monnaie), '') || '.'
+                     ], NULL) AS elements
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)",
+    },
     Forme {
         code: "carte_site",
         module: "afripulse",
@@ -1005,6 +1050,9 @@ struct SourceEligible {
     /// carte : le pays attendu.
     #[sqlx(default)]
     reponse_pays_id: Option<Uuid>,
+    /// Code ISO2 du pays (silhouette, pays mystère).
+    #[sqlx(default)]
+    iso: Option<String>,
 }
 
 /// Ce qu'une candidate écrit, selon le type de réponse de sa forme.
@@ -1030,7 +1078,12 @@ fn tous_distincts(textes: &[String]) -> bool {
 fn composer_type(forme: &Forme, source: &SourceEligible) -> Option<Contenu> {
     use crate::models::admin::jeu::melanger;
     match forme.type_reponse {
-        "carte" => Some(Contenu { reponse_pays_id: Some(source.reponse_pays_id?), ..Default::default() }),
+        "carte" => Some(Contenu {
+            reponse_pays_id: Some(source.reponse_pays_id?),
+            // Pays mystère : les indices progressifs (feature 021).
+            valeurs: (forme.code == "mystere").then(|| source.elements.clone()).flatten(),
+            ..Default::default()
+        }),
         "ordre" => {
             let elements = source.elements.as_ref()?;
             if !(3..=6).contains(&elements.len()) || !tous_distincts(elements) {
@@ -1137,6 +1190,10 @@ pub async fn etat_des_formes(pool: &PgPool) -> Result<Vec<EtatForme>, sqlx::Erro
 /// client HTTP, donc une dépendance nouvelle. `None` : fichier local introuvable.
 fn copier_media(upload_dir: &str, url: &str) -> Option<String> {
     let url = url.trim();
+    // Silhouette (feature 021) : l'image est fabriquée, pas copiée.
+    if let Some(iso) = url.strip_prefix("silhouette:") {
+        return crate::services::silhouette::generer(upload_dir, iso);
+    }
     if url.starts_with("http://") || url.starts_with("https://") {
         return Some(url.to_string());
     }
@@ -1233,13 +1290,37 @@ pub async fn deriver_forme(
 
     let mut bilan = BilanForme { forme: forme.code, libelle: forme.libelle, ..Default::default() };
 
+    // (ISO2, nom) des pays d'Afrique : le réservoir régional des silhouettes.
+    let noms_par_iso: Vec<(String, String)> = if forme.code == "silhouette" {
+        sqlx::query_as("SELECT LOWER(code_iso2), nom FROM shared.pays WHERE LOWER(code_iso2) = ANY($1)")
+            .bind(codes_pays())
+            .fetch_all(pool)
+            .await?
+    } else {
+        Vec::new()
+    };
+
     for source in &sources {
         if deja.contains(&source.source_id) {
             bilan.deja_proposees += 1;
             continue;
         }
+        // Silhouette : les mauvaises réponses viennent de la même région.
+        let reservoir_region: Vec<String>;
+        let reservoir = match (forme.code, source.iso.as_deref()) {
+            ("silhouette", Some(iso)) => {
+                let region = crate::models::fiche_pays::region_depuis_code(Some(iso));
+                reservoir_region = noms_par_iso
+                    .iter()
+                    .filter(|(i, _)| crate::models::fiche_pays::region_depuis_code(Some(i)) == region)
+                    .map(|(_, n)| n.clone())
+                    .collect();
+                &reservoir_region
+            }
+            _ => &reservoir,
+        };
         let contenu = if forme.type_reponse == "choix" {
-            composer_propositions(forme, source, &reservoir).map(|(propositions, bonne)| Contenu {
+            composer_propositions(forme, source, reservoir).map(|(propositions, bonne)| Contenu {
                 propositions,
                 bonne_reponse: Some(bonne),
                 ..Default::default()

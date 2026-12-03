@@ -160,12 +160,25 @@ const demarrer = async () => {
   }
 }
 
-/** Envoie la réponse ; `null` : le temps s'est écoulé. */
-const envoyer = async (iso: string | null) => {
+/**
+ * Silhouette (feature 021) : une épreuve à CHOIX. On répond par une clé, et la
+ * correction donne le pays, que la carte allume.
+ */
+const estSilhouette = computed(() => presentation.value?.epreuve?.type_reponse === 'choix')
+/** Clé choisie à la Silhouette, pour colorer les propositions. */
+const cleChoisie = ref<number | null>(null)
+
+/** Envoie une clé (Silhouette) ou un pays (carte) ; `null` : le temps s'est écoulé. */
+const envoyer = async (reponse: string | number | null) => {
   if (!partie.value || !presentation.value || correction.value || envoi.value) return
   envoi.value = true
+  cleChoisie.value = typeof reponse === 'number' ? reponse : null
   try {
-    const c = await repondre(partie.value.id, presentation.value.rang, iso ? { pays: iso } : null)
+    const c = await repondre(
+      partie.value.id,
+      presentation.value.rang,
+      typeof reponse === 'string' ? { pays: reponse } : reponse,
+    )
     if (!c) return
     correction.value = c
     const juste = c.issue === 'bonne'
@@ -259,6 +272,14 @@ const paysListe = computed(() =>
 
 const drapeau = computed(() => urlMedia(presentation.value?.epreuve?.media_url))
 
+const classeProposition = (cle: number) => {
+  const c = correction.value
+  if (!c) return 'border-af-bordure bg-af-surface text-af-encre hover:border-af-chocolat'
+  if (cle === c.bonne_cle) return 'border-af-vert bg-af-vert/10 font-bold text-af-encre'
+  if (cle === cleChoisie.value) return 'border-af-live bg-af-live/5 text-af-encre'
+  return 'border-af-bordure text-af-atone'
+}
+
 const titreFin = computed(() => {
   const p = partie.value
   if (!p) return 'Série terminée'
@@ -320,7 +341,7 @@ onMounted(charger)
 
           <section class="flex flex-col gap-3">
             <h2 class="text-[15px]/[1.4] font-bold text-af-encre">2. Choisissez l'indice</h2>
-            <div class="grid gap-2 sm:grid-cols-3">
+            <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               <button
                 v-for="(info, code) in LIBELLES_INDICE"
                 :key="code"
@@ -402,7 +423,7 @@ onMounted(charger)
           </div>
 
           <!-- L'indice : nom, capitale ou drapeau -->
-          <div v-if="presentation?.epreuve" class="flex items-center gap-3">
+          <div v-if="presentation?.epreuve && !estSilhouette" class="flex items-center gap-3">
             <img
               v-if="drapeau"
               :src="drapeau"
@@ -411,6 +432,9 @@ onMounted(charger)
             >
             <p class="text-[17px]/[1.35] font-bold text-af-encre">{{ presentation.epreuve.enonce }}</p>
           </div>
+          <p v-else-if="presentation?.epreuve" class="text-[17px]/[1.35] font-bold text-af-encre">
+            {{ presentation.epreuve.enonce }}
+          </p>
 
           <JeuMinuteur
             v-if="presentation?.epreuve"
@@ -423,26 +447,57 @@ onMounted(charger)
           />
         </div>
 
-        <div class="flex flex-col gap-4 lg:flex-row-reverse lg:items-start">
+        <!-- Silhouette : l'ombre du pays et quatre propositions. La carte, à
+             côté, s'allume à la correction pour montrer où se trouve la forme. -->
+        <div
+          v-if="estSilhouette && presentation?.epreuve"
+          class="flex flex-col items-center gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-4 sm:flex-row"
+        >
+          <img
+            v-if="drapeau"
+            :key="presentation.epreuve.id"
+            :src="drapeau"
+            alt="La silhouette du pays à reconnaître"
+            width="176"
+            height="176"
+            class="size-44 shrink-0 select-none motion-safe:animate-[griot-entree_0.35s_ease-out]"
+            draggable="false"
+          >
+          <div class="grid w-full gap-2 sm:grid-cols-2">
+            <button
+              v-for="p in presentation.epreuve.propositions"
+              :key="p.cle"
+              type="button"
+              class="rounded-[10px] border px-4 py-3 text-left text-[15px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
+              :class="classeProposition(p.cle)"
+              :disabled="verrouillee"
+              @click="envoyer(p.cle)"
+            >
+              {{ p.texte }}
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
           <div class="min-w-0 flex-1 rounded-[14px] border border-af-bordure bg-af-surface p-2">
             <CommonCarteAfriqueValeurs
               :comptes="{}"
               :selected-iso="null"
               :cadrer-sur="zone === 'afrique' ? undefined : paysDeZone"
               :couleur="couleurJeu"
-              :est-cliquable="(iso: string) => !verrouillee && dansLaZone(iso)"
+              :est-cliquable="(iso: string) => !estSilhouette && !verrouillee && dansLaZone(iso)"
               :classe-pays="classeJeu"
-              :libelle-bulle="() => (verrouillee ? '' : 'Toucher pour poser')"
+              :libelle-bulle="() => (verrouillee || estSilhouette ? '' : 'Toucher pour poser')"
               bulle-vide=""
               @select="envoyer"
             />
           </div>
 
-          <aside class="flex flex-col gap-4 lg:w-72">
+          <aside class="flex flex-col gap-4">
             <JeuLudiqueGriot :humeur="humeur" :phrase="phraseGriot" :taille="72" />
 
             <!-- La liste dit la même chose que la carte, sans pointeur. -->
-            <label class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
+            <label v-if="!estSilhouette" class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
               Ou choisissez dans la liste
               <select
                 v-model="choixListe"
@@ -454,6 +509,7 @@ onMounted(charger)
               </select>
             </label>
             <AfricansBouton
+              v-if="!estSilhouette"
               icone="fa-solid fa-check"
               variante="secondaire"
               :desactive="verrouillee || !choixListe"

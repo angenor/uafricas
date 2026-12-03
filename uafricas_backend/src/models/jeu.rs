@@ -112,13 +112,18 @@ pub struct EpreuveRow {
     pub valeurs: Option<Vec<String>>,
     /// carte : le pays attendu.
     pub reponse_pays_id: Option<Uuid>,
+    /// Forme de dérivation (`None` pour une saisie) : la silhouette et le
+    /// pays mystère ont des règles propres (feature 021).
+    pub forme: Option<String>,
+    /// Le pays dont parle l'épreuve.
+    pub pays_id: Option<Uuid>,
 }
 
 /// La SEULE liste de colonnes d'une épreuve : toute lecture d'[`EpreuveRow`]
 /// passe par elle, une colonne ajoutée ne peut donc être oubliée nulle part.
 pub const EPREUVE_COLONNES: &str = "e.id, e.module_code, e.enonce, e.media_type, e.media_url, \
      e.propositions, e.bonne_reponse, e.explication, e.difficulte, e.type_source, e.source_id, \
-     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id";
+     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id";
 
 /// Une proposition telle qu'elle est servie : `cle` est son rang d'origine dans
 /// l'épreuve. Il ne révèle rien, le client ne sait pas lequel est le bon.

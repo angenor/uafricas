@@ -246,6 +246,7 @@
 \ir schemas/42_jeu_direct.sql
 \ir schemas/43_jeu_evenements.sql
 \ir schemas/44_jeu_tour_afrique.sql
+\ir schemas/45_jeu_mini_jeux.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

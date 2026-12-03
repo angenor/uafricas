@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -778,6 +778,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/concours/{id}/confrontations/{cid}/illisible", web::post().to(jeu_concours::declarer_illisible))
                     .route("/concours/{id}/participations/{pid}/signaler", web::post().to(jeu_concours::signaler))
                     .route("/pose/combinaisons", web::get().to(jeu_tour::combinaisons))
+                    .route("/mystere/zones", web::get().to(jeu_mini_jeux::zones_mystere))
+                    .route("/mystere/parties", web::post().to(jeu_mini_jeux::lancer_mystere))
+                    .route("/parties/{id}/essai", web::post().to(jeu_mini_jeux::essai))
+                    .route("/puzzle/records", web::get().to(jeu_mini_jeux::records_puzzle))
+                    .route("/puzzle/parties", web::post().to(jeu_mini_jeux::lancer_puzzle))
+                    .route("/puzzle/parties/{id}/terminer", web::post().to(jeu_mini_jeux::terminer_puzzle))
                     .route("/pose/parties", web::post().to(jeu_tour::lancer_pose))
                     .route("/tour", web::get().to(jeu_tour::plateau))
                     .route("/tour/apercu", web::get().to(jeu_tour::apercu))

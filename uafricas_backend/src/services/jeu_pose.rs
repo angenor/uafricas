@@ -35,7 +35,7 @@ pub const ZONES: &[(&str, &str)] = &[
     ("nord", "Afrique du Nord"),
 ];
 
-pub const INDICES: &[&str] = &["nom", "capitale", "drapeau"];
+pub const INDICES: &[&str] = &["nom", "capitale", "drapeau", "silhouette"];
 
 pub fn libelle_zone(code: &str) -> Option<&'static str> {
     ZONES.iter().find(|(c, _)| *c == code).map(|(_, l)| *l)
@@ -59,15 +59,18 @@ pub fn forme_de_indice(indice: &str) -> Option<&'static str> {
         "nom" => Some("carte_nom"),
         "capitale" => Some("carte_capitale"),
         "drapeau" => Some("carte_drapeau"),
+        // Silhouette (feature 021) : une épreuve à CHOIX, dont le pays est
+        // `pays_id` et non `reponse_pays_id`.
+        "silhouette" => Some("silhouette"),
         _ => None,
     }
 }
 
 /// Filtre commun : épreuves « carte » de la forme, dont le pays attendu est
 /// dans la zone. `$1` : forme, `$2` : codes ISO2.
-const FILTRE_POSE: &str = "AND e.type_reponse = 'carte' AND e.forme = $1
+const FILTRE_POSE: &str = "AND e.forme = $1
      AND EXISTS (SELECT 1 FROM shared.pays pz
-                  WHERE pz.id = e.reponse_pays_id AND LOWER(pz.code_iso2) = ANY($2))";
+                  WHERE pz.id = COALESCE(e.reponse_pays_id, e.pays_id) AND LOWER(pz.code_iso2) = ANY($2))";
 
 /// Épreuves servables d'une combinaison, une par pays attendu.
 pub async fn compter_disponibles<'e, E: PgExecutor<'e>>(
@@ -79,7 +82,7 @@ pub async fn compter_disponibles<'e, E: PgExecutor<'e>>(
         return Ok(0);
     };
     sqlx::query_scalar(&format!(
-        "SELECT COUNT(DISTINCT e.reponse_pays_id) {SERVABLE_SQL} {FILTRE_POSE}"
+        "SELECT COUNT(DISTINCT COALESCE(e.reponse_pays_id, e.pays_id)) {SERVABLE_SQL} {FILTRE_POSE}"
     ))
     .bind(forme)
     .bind(iso_de_zone(zone))
@@ -94,10 +97,10 @@ pub async fn disponibles_par_combinaison<'e, E: PgExecutor<'e>>(
     // Le pays attendu et la forme suffisent : la zone se déduit en Rust.
     let lignes: Vec<(String, Option<String>)> = sqlx::query_as(&format!(
         "SELECT DISTINCT e.forme,
-                (SELECT LOWER(pz.code_iso2) FROM shared.pays pz WHERE pz.id = e.reponse_pays_id)
+                (SELECT LOWER(pz.code_iso2) FROM shared.pays pz
+                  WHERE pz.id = COALESCE(e.reponse_pays_id, e.pays_id))
            {SERVABLE_SQL}
-            AND e.type_reponse = 'carte'
-            AND e.forme IN ('carte_nom', 'carte_capitale', 'carte_drapeau')"
+            AND e.forme IN ('carte_nom', 'carte_capitale', 'carte_drapeau', 'silhouette')"
     ))
     .fetch_all(ex)
     .await?;
@@ -143,7 +146,7 @@ pub async fn composer_serie_pose(
     // Une épreuve par pays attendu : une saisie manuelle de la même forme
     // pourrait doubler un pays.
     let pays: std::collections::HashMap<Uuid, Option<Uuid>> = sqlx::query_as::<_, (Uuid, Option<Uuid>)>(
-        "SELECT id, reponse_pays_id FROM jeu.epreuve WHERE id = ANY($1)",
+        "SELECT id, COALESCE(reponse_pays_id, pays_id) FROM jeu.epreuve WHERE id = ANY($1)",
     )
     .bind(&tirees)
     .fetch_all(&mut *conn)

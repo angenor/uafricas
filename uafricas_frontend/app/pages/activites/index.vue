@@ -19,6 +19,13 @@ useHead({ title: 'Activités | AfricanS' })
 const { listerModules, defisCourants, jouerDefi } = useJeu()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
+
+/** Mini-jeux de carte (feature 021), sous « Pose le pays » et le Tour. */
+const MINI_JEUX_CARTE = [
+  { vers: '/activites/pose-le-pays', icone: 'fa-solid fa-shapes', titre: 'Silhouette', texte: 'Reconnaissez un pays à sa seule forme (indice de « Pose le pays »).' },
+  { vers: '/activites/pays-mystere', icone: 'fa-solid fa-magnifying-glass-location', titre: 'Pays mystère', texte: 'Chaud ou froid ? Devinez le pays caché en six essais.' },
+  { vers: '/activites/puzzle', icone: 'fa-solid fa-puzzle-piece', titre: 'Puzzle de la carte', texte: 'Reconstituez la carte d\'une région, pièce par pièce.' },
+]
 const { monTableau } = useLigue()
 const { chargerCartes } = useJeuFil()
 const { chargerApercu: chargerApercuTour } = useTourAfrique()
@@ -247,6 +254,23 @@ onMounted(async () => {
                   {{ compteursTour.etoiles }} étoile{{ compteursTour.etoiles > 1 ? 's' : '' }}
                 </span>
               </span>
+            </span>
+          </NuxtLink>
+        </div>
+        <!-- Mini-jeux de carte (feature 021) -->
+        <div class="grid gap-3 sm:grid-cols-3">
+          <NuxtLink
+            v-for="jeu in MINI_JEUX_CARTE"
+            :key="jeu.vers"
+            :to="jeu.vers"
+            class="group flex items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4 transition hover:border-af-chocolat"
+          >
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat motion-safe:transition motion-safe:group-hover:scale-110">
+              <font-awesome-icon :icon="jeu.icone" />
+            </span>
+            <span>
+              <span class="block text-[16px]/[1.3] font-bold text-af-encre">{{ jeu.titre }}</span>
+              <span class="mt-0.5 block text-[13px]/[1.45] text-af-corps">{{ jeu.texte }}</span>
             </span>
           </NuxtLink>
         </div>
