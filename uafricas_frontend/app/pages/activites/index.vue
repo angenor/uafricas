@@ -35,6 +35,7 @@ const TONS_MODULES: Record<string, 'chocolat' | 'vert' | 'orange' | 'encre'> = {
   afripulse: 'orange',
   factcheck: 'encre',
   regards: 'chocolat',
+  decouvertes: 'encre',
 }
 /** Une phrase par module de quiz, pour la tuile. */
 const DESCRIPTIONS_MODULES: Record<string, string> = {
@@ -43,6 +44,7 @@ const DESCRIPTIONS_MODULES: Record<string, string> = {
   afripulse: 'Pays, capitales, sites, cultures et économies.',
   factcheck: 'Vrai ou faux ? Démêlez les idées reçues sur l\'Afrique.',
   regards: 'Quatre photos, un mot à trouver.',
+  decouvertes: 'L\'atelier des inventeurs africains.',
 }
 const { monTableau } = useLigue()
 const { chargerCartes } = useJeuFil()
