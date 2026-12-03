@@ -348,6 +348,35 @@ const quitter = async () => {
   await navigateTo('/activites/contes')
 }
 
+// ── Signaler un conte (FR-032) : jamais de retrait automatique ─────────────
+const MOTIFS_SIGNALEMENT = [
+  { value: 'sacre', label: 'Ce conte est sacré ou initiatique' },
+  { value: 'inexact', label: 'Il est inexact ou mal attribué' },
+  { value: 'irrespectueux', label: 'Il manque de respect à sa tradition' },
+  { value: 'droits', label: 'Il reprend un texte protégé' },
+  { value: 'autre', label: 'Autre raison' },
+]
+const signalementOuvert = ref(false)
+const modaleSignalement = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: (m: string) => void } | null>(null)
+const ouvrirSignalement = async () => {
+  if (!userStore.isAuthenticated) {
+    await navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
+    return
+  }
+  signalementOuvert.value = true
+}
+const envoyerSignalement = async ({ motif, description }: { motif: string, description: string }) => {
+  if (!conte.value) return
+  modaleSignalement.value?.setLoading(true)
+  try {
+    await contes.signaler(conte.value.id, motif, description)
+    modaleSignalement.value?.setSuccess('Merci : l\'équipe va relire ce conte avec sa source.')
+  }
+  catch (e) {
+    modaleSignalement.value?.setError(messageErreurJeu(e, 'Le signalement n\'a pas pu être envoyé.').replace(/^Conflit\s*:\s*/, ''))
+  }
+}
+
 const revenirPresentation = () => {
   mode.value = 'presentation'
   page.value = null
@@ -452,7 +481,7 @@ const revenirPresentation = () => {
                 :disabled="envoi"
                 @click="ecouterVeillee"
               >
-                <font-awesome-icon icon="fa-solid fa-moon" class="mr-2" />
+                <font-awesome-icon icon="fa-solid fa-fire" class="mr-2" />
                 Écouter la veillée
               </button>
             </div>
@@ -467,6 +496,10 @@ const revenirPresentation = () => {
         <section class="rounded-lg border border-af-bordure bg-af-surface p-5" aria-labelledby="provenance-titre">
           <h2 id="provenance-titre" class="mb-4 text-[20px] text-af-encre">D'où vient ce conte</h2>
           <JeuConteProvenanceConte :provenance="conte.provenance" :relecture="conte.relecture" />
+          <button type="button" class="mt-4 inline-flex items-center gap-2 text-[13px] text-af-atone hover:text-af-chocolat hover:underline" @click="ouvrirSignalement">
+            <font-awesome-icon icon="fa-solid fa-flag" />
+            Signaler ce conte
+          </button>
         </section>
       </section>
 
@@ -650,6 +683,15 @@ const revenirPresentation = () => {
     />
 
     <JeuConteFichePersonnage v-model="ficheOuverte" :personnage="personnage" />
+
+    <AfricansModaleSignalement
+      ref="modaleSignalement"
+      :is-open="signalementOuvert"
+      titre="Signaler ce conte"
+      :motifs="MOTIFS_SIGNALEMENT"
+      @close="signalementOuvert = false"
+      @submit="envoyerSignalement"
+    />
 
     <AfricansModale v-model="quitterOuvert" titre="Quitter le conte ?" ton="chocolat" icone="fa-solid fa-door-open">
       <p class="text-[15px]/[1.5] text-af-corps">

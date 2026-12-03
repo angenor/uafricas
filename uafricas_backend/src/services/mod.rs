@@ -1,6 +1,7 @@
 pub mod afrolang_rate_limit;
 pub mod appels;
 pub mod audit;
+pub mod audio;
 pub mod contacts_media;
 pub mod engagement;
 pub mod livekit_moderation;

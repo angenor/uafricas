@@ -1168,3 +1168,50 @@ pub async fn veillee(
     let scene = composer_scene(&mut *conn, &scenes[(rang - 1) as usize], total, None).await?;
     Ok(PageVeillee { rang, total, scene: Some(scene), fin: None })
 }
+
+// ─── Signalement (FR-032, R10) ───────────────────────────────────────────────
+
+pub const MOTIFS_SIGNALEMENT_CONTE: &[&str] = &["sacre", "inexact", "irrespectueux", "droits", "autre"];
+
+/// Un membre signale un conte. Un seul signalement par membre et par conte ;
+/// jamais de retrait automatique : l'administration le lit dans sa file et
+/// décide (renvoi en relecture ou retrait).
+pub async fn signaler(
+    conn: &mut PgConnection,
+    conte_id: Uuid,
+    utilisateur_id: Uuid,
+    motif: &str,
+    texte: Option<&str>,
+) -> Result<(), ApiErreur> {
+    if !MOTIFS_SIGNALEMENT_CONTE.contains(&motif) {
+        return Err(ApiErreur::Validation("Motif : sacré, inexact, irrespectueux, droits ou autre".into()));
+    }
+    let texte = texte.map(str::trim).filter(|t| !t.is_empty());
+    if texte.map(|t| t.chars().count() > 500).unwrap_or(false) {
+        return Err(ApiErreur::Validation("500 caractères au plus".into()));
+    }
+    let visible: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM jeu.conte WHERE id = $1 AND deleted_at IS NULL AND etat <> 'retire')",
+    )
+    .bind(conte_id)
+    .fetch_one(&mut *conn)
+    .await?;
+    if !visible {
+        return Err(ApiErreur::NonTrouve("Conte introuvable".into()));
+    }
+    let cree = sqlx::query(
+        "INSERT INTO jeu.signalement_conte (conte_id, utilisateur_id, motif, texte) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (conte_id, utilisateur_id) DO NOTHING",
+    )
+    .bind(conte_id)
+    .bind(utilisateur_id)
+    .bind(motif)
+    .bind(texte)
+    .execute(&mut *conn)
+    .await?
+    .rows_affected();
+    if cree == 0 {
+        return Err(ApiErreur::Conflit("Vous avez déjà signalé ce conte : l'équipe l'examine".into()));
+    }
+    Ok(())
+}

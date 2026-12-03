@@ -300,5 +300,7 @@ export const useContes = () => {
     franchir: (lid: string, scene: string) =>
       poster<EtatLectureAPI>(`/contes/lectures/${lid}/scenes/${scene}/franchir`),
     terminer: (lid: string) => poster<BilanConteAPI>(`/contes/lectures/${lid}/terminer`),
+    signaler: (conteId: string, motif: string, texte: string) =>
+      poster<{ signale: boolean }>(`/contes/${conteId}/signaler`, { motif, texte }),
   }
 }

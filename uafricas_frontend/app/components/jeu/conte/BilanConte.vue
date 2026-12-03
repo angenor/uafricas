@@ -54,7 +54,7 @@ const phrase = computed(() => {
 
     <div class="flex flex-wrap justify-center gap-3">
       <AfricansBouton vers="/activites/contes" icone="fa-solid fa-book-open">Revenir aux contes</AfricansBouton>
-      <AfricansBouton variante="secondaire" icone="fa-solid fa-moon" @click="$emit('veillee')">Réécouter en veillée</AfricansBouton>
+      <AfricansBouton variante="secondaire" icone="fa-solid fa-fire" @click="$emit('veillee')">Réécouter en veillée</AfricansBouton>
     </div>
   </section>
 </template>

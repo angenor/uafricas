@@ -57,17 +57,17 @@
   Recopier la vue ENTIÈRE depuis sa dernière définition (repérer la migration la plus récente qui fait `CREATE OR REPLACE VIEW jeu.v_source`). Encadrer le remplacement par le relevé et le réalignement des empreintes de `37_jeu.sql` (table temporaire `_empreinte_avant`).
 - [X] T008 Ajouter `\ir schemas/52_jeu_contes.sql` dans `B/doc/bd/schema.sql` à sa place numérique. Appliquer la migration deux fois en local (`docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < …`) : aucune erreur, aucun doublon (quickstart 1). Vérifier `SELECT count(*) FROM jeu.v_source` avant et après : inchangé hors contes.
 - [X] T009 [P] Dans `B/src/services/jeu.rs` (vers la ligne 706), ajouter `"conte"` au `matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere" | "visite")` qui réserve le gain d'une épreuve à sa découverte. Aucune branche de clôture n'est à ajouter : le `match` de la ligne 835 a un `_ => {}`.
-- [ ] T010 (Reporté à l'US3 avec T046 : sans téléversement, ces fonctions seraient du code mort.) [P] Dans `B/src/services/image_validation.rs`, ajouter trois fonctions publiques sur le modèle de `reencoder_media_visite` : décodage puis réencodage systématique, donc aucune métadonnée. Chacune renvoie octets, largeur, hauteur et poids. Erreurs explicites « image trop large / format non reconnu ». Les fonctions :
+- [X] T010 (Fait avec l'US3.) [P] Dans `B/src/services/image_validation.rs`, ajouter trois fonctions publiques sur le modèle de `reencoder_media_visite` : décodage puis réencodage systématique, donc aucune métadonnée. Chacune renvoie octets, largeur, hauteur et poids. Erreurs explicites « image trop large / format non reconnu ». Les fonctions :
   - `fond_conte(bytes)` : JPEG q80, 2 400 px de large au plus ;
   - `couche_conte(bytes)` : WebP **sans perte** avec transparence, 2 400 px de large au plus ;
   - `silhouette_conte(bytes)` : WebP sans perte avec transparence, 600 px de haut au plus.
   Entrée : JPEG, PNG ou WebP, 15 Mo au plus. Un SVG est refusé (research R6).
-- [ ] T011 (Reporté à l'US3 avec T046, même raison.) [P] Créer `B/src/services/audio.rs`, déclaré dans `B/src/services/mod.rs`, avec `pub fn nettoyer_mp3(source: &Path, cible: &Path) -> Result<(), ApiErreur>`. Il appelle `ffmpeg -i source -map_metadata -1 -c:a copy -f mp3 cible`, comme `services/video.rs` le fait pour la vidéo, et refuse une entrée de plus de 1,5 Mo. La signature est vérifiée avant par `handlers::admin::jeu::format_audio`, et seul `mp3` est accepté (research R5).
+- [X] T011 (Fait avec l'US3 ; non vérifié en local : ffmpeg est absent du conteneur Rust de développement, il l'est dans l'image de production.) [P] Créer `B/src/services/audio.rs`, déclaré dans `B/src/services/mod.rs`, avec `pub fn nettoyer_mp3(source: &Path, cible: &Path) -> Result<(), ApiErreur>`. Il appelle `ffmpeg -i source -map_metadata -1 -c:a copy -f mp3 cible`, comme `services/video.rs` le fait pour la vidéo, et refuse une entrée de plus de 1,5 Mo. La signature est vérifiée avant par `handlers::admin::jeu::format_audio`, et seul `mp3` est accepté (research R5).
 - [X] T012 Créer `B/src/models/jeu_conte.rs`, déclaré dans `B/src/models/mod.rs`. Il contient :
   - les lignes `FromRow`, chacune avec sa `const …_COLONNES` : `ConteRow`, `SceneRow`, `FragmentRow`, `PersonnageRow`, `PlacementRow`, `PariRow`, `DetailRow`, `VarianteRow`, `LectureRow` ;
   - les DTO sérialisés des sections « Public » et « Membre » du [contrat](contracts/api.md) : `ConteListe`, `ContePresentation`, `Provenance`, `RelecturePublique`, `EtatLecture`, `SceneServie`, `PariServi`, `DetailServi`, `RevelationPari`, `ResultatVisee`, `BilanConte`, `EntreeCarnet`, `SceneVeillee`.
   Dans `PariServi`, `vraie` est une `Option`. Dans `DetailServi`, `position`, `libelle`, `explication` et `indice_renforce` sont des `Option`. Toutes ces `Option` portent `#[serde(skip_serializing_if = "Option::is_none")]`.
-- [ ] T013 (Reporté à l'US3 : aucun DTO admin n'est utilisé par le MVP.) [P] Créer `B/src/models/admin/jeu_conte.rs`, déclaré dans `B/src/models/admin/mod.rs`. Il contient les DTO de la section « Administration » du [contrat](contracts/api.md) :
+- [X] T013 (Fait avec l'US3.) [P] Créer `B/src/models/admin/jeu_conte.rs`, déclaré dans `B/src/models/admin/mod.rs`. Il contient les DTO de la section « Administration » du [contrat](contracts/api.md) :
   - corps de création et modification du conte, des pays, des scènes, des fragments, des placements, du pari (`question`, `suites`, `vraie`), des détails, des variantes, des épreuves liées ;
   - `ConteAdmin` complet, avec `relectures` ;
   - `ConteAdminListe`, avec `servable`, `a_relire`, `epreuves_servables`, `signalements_ouverts` ;
@@ -205,7 +205,7 @@
 
 ### Dérivation du quiz (R3)
 
-- [ ] T041 [US3] Dans `B/src/services/jeu_derivation.rs`, ajouter 4 entrées à `FORMES`, module `contes`, `type_source` `conte`. Chaque requête ne lit que les contes `approuve` ou `publie`, non supprimés.
+- [X] T041 (Fait. La forme `conte_morale` exige 3 fausses morales : `tirer_distracteurs` en demande 3 ; avec 2, la forme ne produit rien.) [US3] Dans `B/src/services/jeu_derivation.rs`, ajouter 4 entrées à `FORMES`, module `contes`, `type_source` `conte`. Chaque requête ne lit que les contes `approuve` ou `publie`, non supprimés.
   - `conte_ordre_scenes` (ordre) : sources = contes d'au moins 4 scènes ; `elements` = 4 titres tirés en gardant leur ordre relatif (prendre les scènes 1, ⌈n/3⌉, ⌈2n/3⌉, n) ; énoncé « Remettez les scènes de « {titre} » dans l'ordre ».
   - `conte_paires_personnages` (paires) : personnages placés distincts du conte, 3 à 5, gauche = nom, droite = trait ; écarter un conte dont deux personnages ont le même trait.
   - `conte_morale` (choix) : bonne = `morale`, distracteurs = `morales_leurres`.
@@ -214,7 +214,7 @@
 
 ### Transitions et gardes
 
-- [ ] T042 [US3] Dans `B/src/services/jeu_conte_relecture.rs`, écrire `manques_soumission(conn, id) -> Vec<ManqueSoumission>`, gardes du tableau « Transitions » du [data-model](data-model.md) :
+- [X] T042 [US3] Dans `B/src/services/jeu_conte_relecture.rs`, écrire `manques_soumission(conn, id) -> Vec<ManqueSoumission>`, gardes du tableau « Transitions » du [data-model](data-model.md) :
   - 5 à 8 scènes ;
   - chaque scène a un fond, un crédit, un texte de remplacement et au moins un fragment ;
   - une scène à pari a des fragments des deux moments ; une scène sans pari n'a pas de fragment `apres_pari` ;
@@ -225,62 +225,62 @@
   - au moins 2 leurres ;
   - un `proverbe_id` donné pointe sur un `culture.codimoi` de type proverbe.
   Écrire `soumettre`, qui renvoie 400 avec `{ manques }` ou passe le conte en `en_relecture`.
-- [ ] T043 [US3] Dans le même service, écrire `approuver(conn, id, relecteur, qualite, atteste)` et `renvoyer(conn, id, relecteur, qualite, motif)` :
+- [X] T043 [US3] Dans le même service, écrire `approuver(conn, id, relecteur, qualite, atteste)` et `renvoyer(conn, id, relecteur, qualite, motif)` :
   - permission `conte.relire` vérifiée par le handler ;
   - conte `en_relecture` exigé, sinon 409 ;
   - `atteste_non_sacre` vrai exigé pour approuver ;
   - relecteur ≠ `cree_par` sauf si `CONTE_AUTO_RELECTURE` (403) ;
   - ligne `relecture_conte` avec `jeu.empreinte_conte(id)` ;
   - transition `approuve` ou `brouillon`.
-- [ ] T044 [US3] Dans le même service, écrire :
+- [X] T044 [US3] Dans le même service, écrire :
   - `publier` : `approuve` exigé, dernière approbation = empreinte courante, sinon 409 « La relecture ne porte plus sur ce texte » ; au moins 3 servables par la même requête de série que T016, sinon 409 « Il faut au moins 3 questions jouables » ;
   - `retirer(id, motif, texte)` : depuis `approuve` ou `publie`. Avec `source`, supprimer du disque chaque `audio_url` et `audio_langue_url` du conte (chemins sous `uploads/jeu/contes/` seulement), puis vider ces colonnes et `credit_voix` ;
   - `remettre_en_relecture_si_publie(conn, id)` : appelée par toute écriture de contenu ; `publie` ou `approuve` → `en_relecture` (FR-038, R8).
 
 ### Back-office (API)
 
-- [ ] T045 [US3] Créer `B/src/handlers/admin/jeu_conte.rs`, déclaré dans `B/src/handlers/admin/mod.rs`, avec `AdminUtilisateur` et `verifier_permission!(admin, "jeu", "gerer")` sur chaque route (comme `handlers/admin/jeu.rs`). Routes de la section « Administration » du [contrat](contracts/api.md) :
+- [X] T045 (Fait. Pendant la relecture, le contenu est en lecture seule (409) : le relecteur approuve ce qu'il a lu.) [US3] Créer `B/src/handlers/admin/jeu_conte.rs`, déclaré dans `B/src/handlers/admin/mod.rs`, avec `AdminUtilisateur` et `verifier_permission!(admin, "jeu", "gerer")` sur chaque route (comme `handlers/admin/jeu.rs`). Routes de la section « Administration » du [contrat](contracts/api.md) :
   - liste, création (slug dérivé du titre par `handlers::media_emission::slug_unique` ou un utilitaire équivalent du jeu), lecture complète, modification, pays ;
   - scènes, ordre, fragments, placements, pari (le serveur **mélange** les suites avec `models::admin::jeu::melanger` et stocke `bonne_suite`), détails, variantes, épreuves liées ;
   - `soumettre`, `publier`, `retirer`, suppression (brouillon seulement).
   Toute écriture de contenu appelle `remettre_en_relecture_si_publie` dans la même transaction. Audit avec les codes du [data-model](data-model.md).
-- [ ] T046 [US3] Dans le même handler, `POST /api/admin/jeu/contes/medias`, en multipart `fichier` + `nature` :
+- [X] T046 [US3] Dans le même handler, `POST /api/admin/jeu/contes/medias`, en multipart `fichier` + `nature` :
   - `fond` → `fond_conte` ; `couche` → `couche_conte` ; `silhouette` → `silhouette_conte` ; `couverture` → `photo_et_vignette` ;
   - `audio` → `format_audio` = mp3, puis `audio::nettoyer_mp3` ;
   - écriture sous `uploads/jeu/contes/<uuid>.<ext>` (`create_dir_all`) ;
   - réponse `{ url, vignette_url?, largeur?, hauteur?, octets }`.
   Ajouter aussi `PUT` sur la scène, qui recalcule `poids_octets` depuis les tailles des fichiers des couches et renvoie `alerte_poids: true` au-delà de 450 Ko. Audit `MEDIA_CONTE_TELEVERSE`.
-- [ ] T047 [US3] Dans le même handler :
+- [X] T047 [US3] Dans le même handler :
   - répertoire `GET/POST /personnages` et `PUT /personnages/{pid}`, avec slug unique et crédit exigé si silhouette (audit `PERSONNAGE_CONTE_MODIFIE`) ;
   - relecture `GET /relecture`, `POST /{id}/approuver`, `POST /{id}/renvoyer` avec `verifier_permission!(admin, "conte", "relire")` **à la place** de `jeu.gerer` ;
   - signalements `GET /signalements` et `POST /signalements/{id}/traiter`.
-- [ ] T048 [US3] Déclarer les routes admin dans `B/src/routes.rs`, dans le scope admin du jeu : `contes/medias`, `contes/personnages…`, `contes/relecture`, `contes/signalements…` et `contes/scenes/ordre` **avant** `contes/{id}…`. `cargo build`, relancer, vérifier par `curl` :
+- [X] T048 [US3] Déclarer les routes admin dans `B/src/routes.rs`, dans le scope admin du jeu : `contes/medias`, `contes/personnages…`, `contes/relecture`, `contes/signalements…` et `contes/scenes/ordre` **avant** `contes/{id}…`. `cargo build`, relancer, vérifier par `curl` :
   - 403 sans `conte.relire` sur `/relecture` ;
   - 400 qui nomme les manques sur un brouillon vide ;
   - refus d'un PNG renommé en `.mp3`.
-- [ ] T049 [US3] Membre : dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `POST /api/jeu/contes/{id}/signaler` : motif dans la liste fermée, texte de 500 caractères au plus, 409 sur doublon, conte non retiré. Prévenir l'administration comme le fait le signalement d'épreuve (repérer la notification émise par `jeu.signalement_epreuve` dans `B/src/handlers/jeu.rs`). Déclarer la route.
-- [ ] T050 [US3] Règles du jeu : dans `B/src/handlers/admin/jeu.rs` et le modèle des règles, exposer `prime_conte` et `prime_etoile_conte`. Dans `F/composables/useAdminJeu.ts` et `F/pages/admin/activites/regles.vue`, ajouter les deux champs. **À faire seulement après la fusion de la 024** (même raison que la tâche T008 reportée de la 023) ; en attendant, le service lit déjà `jeu.regles`.
+- [X] T049 [US3] Membre : dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `POST /api/jeu/contes/{id}/signaler` : motif dans la liste fermée, texte de 500 caractères au plus, 409 sur doublon, conte non retiré. Prévenir l'administration comme le fait le signalement d'épreuve (repérer la notification émise par `jeu.signalement_epreuve` dans `B/src/handlers/jeu.rs`). Déclarer la route.
+- [ ] T050 (Toujours reporté : la 024 n'est pas fusionnée.) [US3] Règles du jeu : dans `B/src/handlers/admin/jeu.rs` et le modèle des règles, exposer `prime_conte` et `prime_etoile_conte`. Dans `F/composables/useAdminJeu.ts` et `F/pages/admin/activites/regles.vue`, ajouter les deux champs. **À faire seulement après la fusion de la 024** (même raison que la tâche T008 reportée de la 023) ; en attendant, le service lit déjà `jeu.regles`.
 
 ### Back-office (interface, daisyUI)
 
-- [ ] T051 [P] [US3] Créer `F/composables/useAdminContes.ts` (base `useAdmin` et `adminFetch`, envoi de fichier sans en-tête JSON forcé) : toutes les routes admin et de relecture du [contrat](contracts/api.md).
-- [ ] T052 [P] [US3] Créer `F/components/admin/contes/FormulaireProvenance.vue`. Champs de la provenance, avec affichage conditionnel par type de source : collecte orale → conteur, collecteur, date, case « consentement recueilli par écrit » ; réécriture → auteur et références ; archive → références. Licence en liste fermée. Formules et leur version en langue. Pays avec un principal, région de repli. Morale, leurres, choix d'un proverbe Codimoi par recherche.
-- [ ] T053 [P] [US3] Créer `F/components/admin/contes/PlacementScene.vue`. Il affiche les trois couches à l'échelle. Un clic pose le personnage sélectionné, ou un détail en mode « détail ». Les éléments posés se déplacent par glisser. L'échelle et le miroir se règlent par personnage. Pour un détail, un curseur de tolérance dessine la zone couverte, avec libellé, indice, indice renforcé et explication.
-- [ ] T054 [US3] Créer `F/components/admin/contes/EditeurScene.vue`. Il permet :
+- [X] T051 [P] [US3] Créer `F/composables/useAdminContes.ts` (base `useAdmin` et `adminFetch`, envoi de fichier sans en-tête JSON forcé) : toutes les routes admin et de relecture du [contrat](contracts/api.md).
+- [X] T052 [P] [US3] Créer `F/components/admin/contes/FormulaireProvenance.vue`. Champs de la provenance, avec affichage conditionnel par type de source : collecte orale → conteur, collecteur, date, case « consentement recueilli par écrit » ; réécriture → auteur et références ; archive → références. Licence en liste fermée. Formules et leur version en langue. Pays avec un principal, région de repli. Morale, leurres, choix d'un proverbe Codimoi par recherche.
+- [X] T053 [P] [US3] Créer `F/components/admin/contes/PlacementScene.vue`. Il affiche les trois couches à l'échelle. Un clic pose le personnage sélectionné, ou un détail en mode « détail ». Les éléments posés se déplacent par glisser. L'échelle et le miroir se règlent par personnage. Pour un détail, un curseur de tolérance dessine la zone couverte, avec libellé, indice, indice renforcé et explication.
+- [X] T054 [US3] Créer `F/components/admin/contes/EditeurScene.vue`. Il permet :
   - le téléversement des trois couches et l'alerte de poids ;
   - le titre, le texte de remplacement et le crédit du décor ;
   - les fragments ordonnés (texte, moment, transcription, voix française et en langue avec crédit et licence) ;
   - le pari (question, suites, vraie ; affiché dans l'ordre saisi, le serveur mélange) ;
   - le « Le saviez-vous ? » ;
   - `PlacementScene` intégré.
-- [ ] T055 [P] [US3] Créer `F/components/admin/contes/RepertoirePersonnages.vue` : liste, création et modification, silhouette, crédit. Un avertissement indique que modifier le nom ou le trait renvoie en revue les épreuves « paires » qui les portent.
-- [ ] T056 [US3] Créer les pages admin :
+- [X] T055 [P] [US3] Créer `F/components/admin/contes/RepertoirePersonnages.vue` : liste, création et modification, silhouette, crédit. Un avertissement indique que modifier le nom ou le trait renvoie en revue les épreuves « paires » qui les portent.
+- [X] T056 [US3] Créer les pages admin :
   - `F/pages/admin/activites/contes/index.vue` : liste avec état, badges « à relire », « servable », nombre d'épreuves servables, signalements ouverts ; création ;
   - `F/pages/admin/activites/contes/[id].vue` : onglets Provenance, Scènes (réordonnables), Variantes, Quiz (épreuves dérivées avec lien vers la revue, épreuves liées), Relectures (journal) ; actions Prévisualiser (veillée), Soumettre (affiche la liste des manques), Publier, Retirer (motif, avertissement sur la suppression des voix pour « source ») ;
   - `F/pages/admin/activites/contes/relecture.vue` : file des contes en relecture, lecture complète en veillée, formulaire de décision (qualité, attestation, motif).
   Ajouter les entrées dans la navigation admin des activités. La page de relecture n'est visible qu'avec `conte.relire`.
-- [ ] T057 [US3] Dans `F/pages/admin/activites/signalements.vue`, ajouter la section « Contes » (motif, texte, membre, date, « traité », lien vers le conte). Dans `F/pages/activites/contes/[slug].vue`, ajouter le bouton « Signaler » (modale sur le modèle de `F/components/jeu/SignalerEpreuve.vue`, motifs du contrat).
-- [ ] T058 [US3] Jouer les scénarios 24 à 36 du [quickstart](quickstart.md), dont la vérification des fichiers servis (`exiftool` sans sortie, WebP avec transparence) et les lignes d'audit.
+- [X] T057 [US3] Dans `F/pages/admin/activites/signalements.vue`, ajouter la section « Contes » (motif, texte, membre, date, « traité », lien vers le conte). Dans `F/pages/activites/contes/[slug].vue`, ajouter le bouton « Signaler » (modale sur le modèle de `F/components/jeu/SignalerEpreuve.vue`, motifs du contrat).
+- [X] T058 (Fait par `recette_admin_contes.py` : 39 vérifications sur 39, plus l'éditeur, la relecture et les signalements au navigateur. Non vérifié : le téléversement d'une vraie voix MP3, faute de ffmpeg dans le conteneur local.) [US3] Jouer les scénarios 24 à 36 du [quickstart](quickstart.md), dont la vérification des fichiers servis (`exiftool` sans sortie, WebP avec transparence) et les lignes d'audit.
 
 ---
 

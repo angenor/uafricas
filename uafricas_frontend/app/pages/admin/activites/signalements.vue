@@ -181,5 +181,8 @@ onMounted(charger)
         </div>
       </li>
     </ul>
+
+    <div class="divider" />
+    <AdminContesSignalementsContes />
   </div>
 </template>

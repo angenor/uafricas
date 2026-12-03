@@ -189,3 +189,22 @@ pub async fn veillee(
     let p = jeu_conte::veillee(&mut conn, &chemin.into_inner(), page.scene.unwrap_or(1), utilisateur_id).await?;
     Ok(ok(p))
 }
+
+#[derive(serde::Deserialize)]
+pub struct SignalementPayload {
+    motif: String,
+    texte: Option<String>,
+}
+
+/// POST /api/jeu/contes/{id}/signaler
+pub async fn signaler(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    chemin: web::Path<Uuid>,
+    corps: web::Json<SignalementPayload>,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = garde_joueur(pool.get_ref(), &req).await?;
+    let mut conn = pool.acquire().await?;
+    jeu_conte::signaler(&mut conn, chemin.into_inner(), utilisateur_id, corps.motif.trim(), corps.texte.as_deref()).await?;
+    Ok(ok(serde_json::json!({ "signale": true })))
+}
