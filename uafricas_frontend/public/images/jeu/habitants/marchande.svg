@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="La marchande et son panier de fruits">
+  <title>La marchande et son panier de fruits</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#2B6CB0"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#FFC24B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#FFC24B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 112 Q40 124 52 124" stroke="#2B6CB0" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M116 110 Q134 96 132 72" stroke="#2B6CB0" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="132" cy="68" r="7" fill="#8B5A3C"/>
+  <ellipse cx="132" cy="54" rx="18" ry="8" fill="#a8732f"/><path d="M114 54 Q116 72 132 72 Q148 72 150 54 Z" fill="#c8913f"/><path d="M118 60 h28 M120 66 h24" stroke="#7a4a12" stroke-width="2"/><circle cx="126" cy="50" r="5" fill="#e0662a"/><circle cx="136" cy="49" r="5" fill="#228B22"/>
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#6E4429"/>
+  <circle cx="80" cy="62" r="24" fill="#8B5A3C"/>
+  <circle cx="57" cy="64" r="5" fill="#6E4429"/>
+  <circle cx="103" cy="64" r="5" fill="#6E4429"/>
+  <path d="M54 56 Q54 28 80 28 Q106 28 106 56 Q104 44 80 42 Q56 44 54 56 Z" fill="#FFC24B"/><path d="M98 34 Q116 30 112 46 Q108 40 100 42 Z" fill="#FFC24B"/><path d="M56 46 Q80 38 104 46" stroke="#f6e3c0" stroke-width="3" fill="none"/>
+  <path d="M65 55 q6 -3 12 0 M83 55 q6 -3 12 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <path d="M70 72 q10 9 20 0" stroke="#2B1A10" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

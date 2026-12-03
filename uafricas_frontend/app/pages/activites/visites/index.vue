@@ -80,7 +80,7 @@ const choisirRegion = (code: string | null) => {
     <!-- Rail : le carnet du joueur et le mode d'emploi. Sans lui, le gabarit
          gardait la colonne de droite vide sur grand écran. -->
     <template #rail>
-      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-carnet">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-carnet">
         <h2 id="titre-carnet" class="flex items-center justify-between gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <span class="flex items-center gap-2">
             <font-awesome-icon icon="fa-solid fa-passport" class="text-af-chocolat" />
@@ -130,7 +130,7 @@ const choisirRegion = (code: string | null) => {
         </template>
       </section>
 
-      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-mode-emploi">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-mode-emploi">
         <h2 id="titre-mode-emploi" class="text-[15px]/[1.4] font-bold text-af-encre">Comment ça marche</h2>
         <ol class="flex flex-col gap-3" role="list">
           <li v-for="(etape, i) in MODE_EMPLOI" :key="etape.titre" class="flex gap-3">
@@ -159,7 +159,7 @@ const choisirRegion = (code: string | null) => {
             <span><font-awesome-icon icon="fa-solid fa-earth-africa" class="mr-1.5 text-af-chocolat" />{{ Object.keys(comptes).length }} pays</span>
           </p>
         </header>
-        <div class="rounded-[14px] border border-af-bordure bg-af-surface p-3">
+        <div class="rounded-lg border border-af-bordure bg-af-surface p-3">
           <ClientOnly>
             <CommonCarteAfriqueValeurs
               :comptes="comptes"
@@ -208,10 +208,10 @@ const choisirRegion = (code: string | null) => {
         </div>
 
         <div v-if="status === 'pending' && !data" class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 6" :key="n" class="h-80 animate-pulse rounded-[14px] bg-af-bordure" />
+          <div v-for="n in 6" :key="n" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
         </div>
 
-        <p v-else-if="visibles.length === 0" class="rounded-[14px] border border-dashed border-af-bordure p-8 text-center text-[15px] text-af-corps">
+        <p v-else-if="visibles.length === 0" class="rounded-lg border border-dashed border-af-bordure p-8 text-center text-[15px] text-af-corps">
           {{ liste.visites.length === 0 ? 'Les premières visites arrivent bientôt.' : 'Aucune visite pour ce choix. Essayez une autre région.' }}
         </p>
 
@@ -219,7 +219,7 @@ const choisirRegion = (code: string | null) => {
           <li v-for="v in visibles" :key="v.id">
             <NuxtLink
               :to="`/activites/visites/${v.slug}`"
-              class="group flex h-full flex-col overflow-hidden rounded-[14px] border border-af-bordure bg-af-surface transition hover:-translate-y-0.5 hover:border-af-chocolat/60 hover:shadow-md motion-reduce:hover:translate-y-0"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:-translate-y-0.5 hover:border-af-chocolat/60 hover:shadow-md motion-reduce:hover:translate-y-0"
             >
               <div class="relative aspect-[4/3] overflow-hidden bg-af-encre">
                 <img
@@ -229,7 +229,6 @@ const choisirRegion = (code: string | null) => {
                   class="size-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
                   loading="lazy"
                 >
-                <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true" />
                 <span class="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-bold text-af-encre">{{ v.pays.nom }}</span>
                 <span
                   v-if="v.mes_etoiles != null"

@@ -122,6 +122,9 @@ const paysJuste = ref<string | null>(null)
 const annonce = ref<string | null>(null)
 /** Pays choisi dans la liste accessible, en attente de « Poser ». */
 const choixListe = ref<string | null>(null)
+/** La liste nomme les pays : elle ne s'ouvre qu'à la demande (clavier, lecteur d'écran). */
+const listeOuverte = ref(false)
+const quitterOuvert = ref(false)
 
 const humeur = ref<HumeurGriot>('accueil')
 const phraseGriot = ref<string | null>(null)
@@ -177,6 +180,7 @@ const demarrer = async () => {
     bilan.value = null
     humeur.value = 'accueil'
     phraseGriot.value = `${libelleZone.value} : touchez une pièce, puis l'endroit où elle va sur la carte.`
+    listeOuverte.value = false
     ecran.value = 'jeu'
     arreterMinuteries()
     debutMs.value = Date.now()
@@ -260,27 +264,34 @@ const changerDeZone = () => {
 const nomPays = (iso: string) => NOMS_PAYS_FR[iso] ?? iso.toUpperCase()
 const dansLaZone = (iso: string) => paysDeZone.value.includes(iso)
 
+/**
+ * Carte de nuit. Les pays libres de la zone ont TOUS la même teinte et un
+ * contour de cette teinte (classe `pays-libre`) : on ne voit que la silhouette
+ * de la région, pas ses frontières. Un pays posé reprend ses frontières.
+ */
 const couleurJeu = (_v: number, iso: string) => {
-  if (posees.value.includes(iso)) return '#228B22'
+  if (posees.value.includes(iso)) return '#5fa86b'
   if (iso === paysFaux.value) return '#dc2626'
-  return dansLaZone(iso) ? '#d6d3d1' : '#e5e7eb'
+  return dansLaZone(iso) ? '#56675c' : '#26332c'
 }
 
 const classeJeu = (iso: string) => {
   if (!dansLaZone(iso)) return 'pays-hors-zone'
   if (iso === paysFaux.value) return 'pays-faux'
   if (iso === paysJuste.value) return 'pays-juste'
+  if (!posees.value.includes(iso)) return 'pays-libre'
   return undefined
 }
 
 const cliquable = (iso: string) =>
   !!selection.value && !envoi.value && dansLaZone(iso) && !posees.value.includes(iso)
 
-const bulleJeu = (_v: number, iso: string) => {
-  if (!dansLaZone(iso)) return ''
-  if (posees.value.includes(iso)) return 'Posé'
-  return selection.value ? 'Poser ici' : 'Choisissez d\'abord une pièce'
-}
+/**
+ * Pas de bulle pendant le puzzle : apparaissant au-dessus des seuls pays de
+ * la zone et réapparaissant à chaque frontière franchie, elle dessinerait la
+ * carte au bout du curseur. La consigne est dans la barre du bas.
+ */
+const bulleJeu = () => ''
 
 /** Les pays encore libres : sans leur nom sur la carte, la liste les nomme. */
 const paysListe = computed(() =>
@@ -315,9 +326,33 @@ onMounted(async () => {
 </script>
 
 <template>
-  <NuxtLayout name="africans">
+  <!-- La partie se joue en plein écran, sur la carte de nuit (comme le Tour). -->
+  <NuxtLayout :name="ecran === 'jeu' ? 'africans-jeu' : 'africans'">
     <template #fil-ariane>
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Puzzle de la carte' }]" />
+    </template>
+
+    <template v-if="ecran === 'choix'" #rail>
+      <section v-if="zones.length" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-records-puzzle">
+        <h2 id="titre-records-puzzle" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> Vos records
+        </h2>
+        <ul class="flex flex-col gap-2" role="list">
+          <li v-for="z in zones" :key="z.code" class="flex items-center gap-2 text-[13px]">
+            <span class="flex-1 text-af-corps">{{ z.libelle }}</span>
+            <span v-if="libelleRecord(z)" class="font-bold tabular-nums text-af-encre">{{ libelleRecord(z) }}</span>
+            <span v-else class="text-af-atone-2">—</span>
+          </li>
+        </ul>
+      </section>
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-puzzle">
+        <h2 id="titre-regles-puzzle" class="text-[15px]/[1.4] font-bold text-af-encre">Sans aide</h2>
+        <ul class="flex flex-col gap-2.5 text-[13px]/[1.45] text-af-corps" role="list">
+          <li class="flex gap-2.5"><font-awesome-icon icon="fa-solid fa-eye-slash" class="mt-0.5 text-af-chocolat" />Aucun nom de pays sur la carte.</li>
+          <li class="flex gap-2.5"><font-awesome-icon icon="fa-solid fa-draw-polygon" class="mt-0.5 text-af-chocolat" />Pas de frontières : seule la silhouette de la région est dessinée. Chaque pièce posée trace les siennes.</li>
+          <li class="flex gap-2.5"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mt-0.5 text-af-chocolat" />Le temps et les erreurs comptent pour le record.</li>
+        </ul>
+      </section>
     </template>
 
     <!-- Mesure des contours, hors de la vue : sert à cadrer chaque pièce. -->
@@ -330,10 +365,10 @@ onMounted(async () => {
       <path v-for="(d, iso) in contours" :key="iso" :data-iso="iso" :d="d" />
     </svg>
 
-    <div class="mx-auto flex w-full max-w-4xl flex-col gap-5 pb-24">
+    <div class="mx-auto flex w-full flex-col gap-5" :class="ecran === 'jeu' ? 'min-h-svh flex-1 bg-[#12241a] text-white' : 'max-w-4xl pb-24'">
       <p
         v-if="erreur"
-        class="flex flex-wrap items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex flex-wrap items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         role="alert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
@@ -350,28 +385,32 @@ onMounted(async () => {
 
       <!-- ═══ Choix de la zone ═══ -->
       <template v-if="ecran === 'choix'">
-        <header class="flex flex-col gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-5 sm:flex-row sm:items-center">
-          <JeuLudiqueGriot
-            humeur="accueil"
-            phrase="La carte s'est défaite ! Remettez chaque pays à sa place, le plus vite possible."
-          />
-        </header>
+        <JeuEnTeteJeu
+          sur-titre="Jeu de carte"
+          titre="Puzzle de la carte"
+          accroche="La carte s'est défaite ! Remettez chaque pays à sa place, sans nom ni frontière pour vous guider."
+          :images="['/medias-jeu/sites/mg-allee-baobabs.jpg', '/medias-jeu/sites/ma-ait-ben-haddou.jpg']"
+          :regles="['Une pièce', 'Sa place', 'Le plus vite possible']"
+        >
+          <template #scene>
+            <img src="/images/jeu/griot/accueil.svg" alt="" class="mx-auto w-40 drop- sm:w-48" aria-hidden="true">
+          </template>
+        </JeuEnTeteJeu>
 
-        <div v-if="chargement" class="h-64 animate-pulse rounded-[14px] bg-af-bordure" />
+        <div v-if="chargement" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
 
         <template v-else-if="zones.length">
           <section class="flex flex-col gap-3">
-            <h1 class="text-[22px]/[1.2] font-bold text-af-encre">Puzzle de la carte</h1>
-            <h2 class="text-[15px]/[1.4] font-bold text-af-encre">Choisissez une zone</h2>
+            <h2 class="text-[18px]/[1.3] font-extrabold text-af-encre">La région à reconstituer</h2>
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <button
                 v-for="z in zones"
                 :key="z.code"
                 type="button"
-                class="flex flex-col gap-0.5 rounded-[10px] border px-3 py-3 text-left text-[14px]/[1.3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+                class="flex flex-col gap-0.5 rounded-lg border-2 px-3.5 py-3 text-left text-[14.5px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5"
                 :class="zone === z.code
-                  ? 'border-af-chocolat bg-af-chocolat/10 font-bold text-af-encre'
-                  : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat/50'"
+                  ? 'border-af-orange bg-af-orange/15 text-af-encre'
+                  : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-orange/60'"
                 :aria-pressed="zone === z.code"
                 @click="zone = z.code"
               >
@@ -385,19 +424,18 @@ onMounted(async () => {
             </div>
           </section>
 
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-[14px]/[1.4] text-af-corps">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-af-surface p-4 shadow-sm">
+            <p class="text-[14px]/[1.4] font-semibold text-af-corps">
               {{ libelleZone }} · {{ paysDeZone.length }} pièces
             </p>
-            <AfricansBouton
+            <JeuBoutonJeu
               v-if="connecte"
               icone="fa-solid fa-puzzle-piece"
               :desactive="envoi || !paysDeZone.length"
-              :tourne="envoi"
               @click="demarrer"
             >
-              Commencer
-            </AfricansBouton>
+              {{ envoi ? 'Préparation…' : 'Commencer' }}
+            </JeuBoutonJeu>
             <AfricansBouton v-else variante="secondaire" @click="redirigerVersConnexion()">
               Se connecter pour jouer
             </AfricansBouton>
@@ -405,129 +443,120 @@ onMounted(async () => {
         </template>
       </template>
 
-      <!-- ═══ Jeu ═══ -->
+      <!-- ═══ Jeu (plein écran, carte de nuit) ═══ -->
       <template v-else-if="ecran === 'jeu'">
-        <div class="sticky top-[calc(var(--spacing-af-barre)+8px)] z-10 flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface/95 p-3 backdrop-blur sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[14px]/[1.3] text-af-corps">
-            <span class="font-bold text-af-encre">{{ posees.length }} / {{ total }} pièces posées</span>
-            <span class="flex items-center gap-4">
-              <span class="tabular-nums" aria-label="Temps écoulé">
-                <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-atone" /> {{ formaterTemps(chronoMs) }}
-              </span>
-              <span class="tabular-nums" :class="erreurs ? 'text-af-live' : ''" aria-label="Erreurs">
-                <font-awesome-icon icon="fa-solid fa-xmark" /> {{ erreurs }}
-              </span>
-              <button
-                type="button"
-                class="text-af-atone hover:text-af-encre focus-visible:outline-2 focus-visible:outline-af-chocolat"
-                :aria-label="sonActif ? 'Couper le son' : 'Rétablir le son'"
-                :aria-pressed="!sonActif"
-                @click="basculerSon"
-              >
-                <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
-              </button>
-            </span>
-          </div>
-
-          <!-- Le plateau : les pièces restantes, mélangées, sans leur nom. -->
-          <ul
-            class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:max-h-44 lg:flex-wrap lg:overflow-y-auto lg:overflow-x-visible"
-            aria-label="Pièces à poser"
+        <header class="relative z-10 flex items-center gap-2 px-3 py-3 sm:px-5">
+          <button
+            type="button"
+            class="grid size-10 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20"
+            aria-label="Abandonner le puzzle"
+            @click="quitterOuvert = true"
           >
-            <!-- Une pièce posée laisse sa case vide : le plateau garde sa hauteur
-                 et la carte ne se déplace pas sous le doigt. -->
-            <li v-for="iso in pieces" :key="iso" class="shrink-0">
-              <span
-                v-if="posees.includes(iso)"
-                class="block size-14 rounded-[10px] border border-dashed border-af-bordure sm:size-16"
-                aria-hidden="true"
-              />
-              <button
-                v-else
-                type="button"
-                class="flex size-14 items-center justify-center rounded-[10px] border p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat sm:size-16"
-                :class="selection === iso
-                  ? 'border-af-chocolat bg-af-chocolat/10 ring-2 ring-af-chocolat ring-offset-2'
-                  : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
-                :aria-label="`Pièce ${numeroPiece(iso)} sur ${total}`"
-                :aria-pressed="selection === iso"
-                @click="choisirPiece(iso)"
-              >
-                <svg
-                  v-if="viewBoxes[iso]"
-                  :viewBox="viewBoxes[iso]"
-                  class="size-full"
-                  aria-hidden="true"
-                >
-                  <path
-                    :d="contours[iso]"
-                    :fill="selection === iso ? '#A54A1C' : '#8b6a55'"
-                    stroke="#fff"
-                    stroke-width="1"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-              </button>
-            </li>
-          </ul>
-
-          <p class="min-h-5 text-[13px]/[1.4] text-af-atone" aria-live="polite">
-            <span v-if="annonce" class="font-bold text-af-vert">
-              <font-awesome-icon icon="fa-solid fa-check" /> {{ annonce }}
-            </span>
-            <template v-else-if="selection">Pièce {{ numeroPiece(selection) }} choisie : touchez sa place sur la carte.</template>
-            <template v-else-if="restantes.length">Touchez une pièce pour la prendre.</template>
-            <template v-else>Enregistrement…</template>
-          </p>
-        </div>
-
-        <!-- Carte d'abord, pleine largeur : la colonne du gabarit est trop étroite
-             pour lui retrancher une colonne latérale. -->
-        <div class="flex flex-col gap-4">
-          <div class="min-w-0 rounded-[14px] border border-af-bordure bg-af-surface p-2">
-            <CommonCarteAfriqueValeurs
-              :comptes="{}"
-              :selected-iso="null"
-              :cadrer-sur="zone === 'afrique' ? undefined : paysDeZone"
-              :couleur="couleurJeu"
-              :est-cliquable="cliquable"
-              :classe-pays="classeJeu"
-              :libelle-bulle="bulleJeu"
-              bulle-vide=""
-              @select="poser"
-            />
+            <font-awesome-icon icon="fa-solid fa-xmark" />
+          </button>
+          <div class="mx-2 h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" :aria-valuenow="posees.length" :aria-valuemax="total" aria-label="Pièces posées">
+            <div class="h-full rounded-full bg-[#5fa86b] transition-[width] duration-300" :style="{ width: `${total ? (posees.length / total) * 100 : 0}%` }" />
           </div>
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums">{{ posees.length }}/{{ total }}</span>
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums" aria-label="Temps écoulé">
+            <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-or" /> {{ formaterTemps(chronoMs) }}
+          </span>
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums" :class="erreurs ? 'text-[#ff8a80]' : ''" aria-label="Erreurs">
+            <font-awesome-icon icon="fa-solid fa-xmark" /> {{ erreurs }}
+          </span>
+          <button
+            type="button"
+            class="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+            :aria-label="sonActif ? 'Couper le son' : 'Rétablir le son'"
+            :aria-pressed="!sonActif"
+            @click="basculerSon"
+          >
+            <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
+          </button>
+        </header>
 
-          <aside class="flex flex-col gap-4">
-            <JeuLudiqueGriot :humeur="humeur" :phrase="phraseGriot" :taille="72" />
+        <!-- La carte : sans nom ni frontière intérieure tant qu'un pays n'est pas posé. -->
+        <main class="puzzle-carte relative flex flex-1 items-center justify-center px-2 pb-52 [&_svg.africa-map]:max-h-[calc(100svh-17rem)]!">
+          <CommonCarteAfriqueValeurs
+            class="w-full max-w-5xl"
+            :comptes="{}"
+            :selected-iso="null"
+            :cadrer-sur="zone === 'afrique' ? undefined : paysDeZone"
+            :couleur="couleurJeu"
+            :est-cliquable="cliquable"
+            :classe-pays="classeJeu"
+            :libelle-bulle="bulleJeu"
+            bulle-vide=""
+            masquer-noms
+            survol-neutre
+            @select="poser"
+          />
+        </main>
 
-            <!-- La liste fait la même chose que la carte, sans pointeur. -->
-            <template v-if="selection">
-              <label class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
-                Où va cette pièce ?
-                <select
-                  v-model="choixListe"
-                  :disabled="envoi"
-                  class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[15px] font-normal text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:text-af-atone"
+        <!-- Le plateau de pièces, en bas comme une main de cartes. -->
+        <footer class="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-[#0d1a14]">
+          <div class="mx-auto flex w-full max-w-4xl flex-col gap-2 px-3 pt-2.5 pb-3">
+            <p class="flex min-h-6 items-center gap-2 text-[14px] font-bold" aria-live="polite">
+              <img :src="`/images/jeu/griot/${humeur}.svg`" alt="" class="size-7" aria-hidden="true">
+              <span v-if="annonce" class="text-[#8fe3a0]"><font-awesome-icon icon="fa-solid fa-check" /> {{ annonce }}</span>
+              <span v-else-if="selection">Pièce choisie : touchez sa place sur la carte.</span>
+              <span v-else-if="phraseGriot && humeur === 'oups'" class="text-[#ffb4a8]">{{ phraseGriot }}</span>
+              <span v-else-if="restantes.length">Touchez une pièce pour la prendre.</span>
+              <span v-else>Enregistrement…</span>
+              <button type="button" class="ml-auto shrink-0 rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold text-white/80 hover:bg-white/20" @click="listeOuverte = !listeOuverte">
+                <font-awesome-icon icon="fa-solid fa-keyboard" /> Placer sans la carte
+              </button>
+            </p>
+            <ul class="flex gap-2 overflow-x-auto pb-1" aria-label="Pièces à poser">
+              <li v-for="iso in restantes" :key="iso" class="shrink-0">
+                <button
+                  type="button"
+                  class="flex size-16 items-center justify-center rounded-lg border-2 p-1.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-or sm:size-[4.5rem]"
+                  :class="selection === iso
+                    ? '-translate-y-2 border-af-or bg-af-or/20'
+                    : 'border-white/15 bg-white/5 hover:-translate-y-1 hover:border-white/40'"
+                  :aria-label="`Pièce ${numeroPiece(iso)} sur ${total}`"
+                  :aria-pressed="selection === iso"
+                  @click="choisirPiece(iso)"
                 >
-                  <option :value="null" disabled>Sélectionnez un pays</option>
-                  <option v-for="p in paysListe" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
-                </select>
-              </label>
-              <AfricansBouton
-                icone="fa-solid fa-check"
-                variante="secondaire"
-                :desactive="envoi || !choixListe"
-                @click="poser(choixListe)"
+                  <svg v-if="viewBoxes[iso]" :viewBox="viewBoxes[iso]" class="size-full" aria-hidden="true">
+                    <path
+                      :d="contours[iso]"
+                      :fill="selection === iso ? '#FFC24B' : '#c9a27e'"
+                      stroke="#0d1a14"
+                      stroke-width="1"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  </svg>
+                </button>
+              </li>
+            </ul>
+            <!-- La liste fait la même chose que la carte, sans pointeur : elle nomme
+                 les pays, elle n'est donc ouverte qu'à la demande. -->
+            <div v-if="listeOuverte && selection" class="flex flex-wrap items-center gap-2">
+              <label class="sr-only" for="puzzle-liste">Où va cette pièce ?</label>
+              <select
+                id="puzzle-liste"
+                v-model="choixListe"
+                :disabled="envoi"
+                class="min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[14px] text-white focus-visible:outline-2 focus-visible:outline-af-or [&>option]:text-af-encre"
               >
-                Poser
-              </AfricansBouton>
-            </template>
-            <button type="button" class="text-left text-[13px] text-af-atone underline hover:text-af-encre" @click="changerDeZone">
-              Abandonner le puzzle
-            </button>
-          </aside>
-        </div>
+                <option :value="null" disabled>Où va cette pièce ?</option>
+                <option v-for="p in paysListe" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
+              </select>
+              <JeuBoutonJeu icone="fa-solid fa-check" :desactive="envoi || !choixListe" @click="poser(choixListe)">Poser</JeuBoutonJeu>
+            </div>
+          </div>
+        </footer>
+
+        <AfricansModale v-model="quitterOuvert" titre="Abandonner le puzzle ?" icone="fa-solid fa-flag">
+          <p class="text-[15px]/[1.5] text-af-corps">Le temps ne comptera pas pour votre record.</p>
+          <template #actions>
+            <button type="button" class="text-base font-bold text-af-chocolat hover:opacity-70" @click="quitterOuvert = false">Continuer</button>
+            <JeuBoutonJeu variante="contour" icone="fa-solid fa-flag" @click="quitterOuvert = false; changerDeZone()">Abandonner</JeuBoutonJeu>
+          </template>
+        </AfricansModale>
+        <JeuAstuceGriot cle="puzzle" texte="Touchez une pièce, puis sa place : ni nom ni frontière pour vous aider !" />
       </template>
 
       <!-- ═══ Bilan ═══ -->
@@ -566,7 +595,7 @@ onMounted(async () => {
           </template>
         </JeuLudiqueEcranFin>
 
-        <div class="rounded-[14px] border border-af-bordure bg-af-surface p-2">
+        <div class="rounded-lg border border-af-bordure bg-af-surface p-2">
           <CommonCarteAfriqueValeurs
             :comptes="{}"
             :selected-iso="null"
@@ -582,3 +611,20 @@ onMounted(async () => {
     </div>
   </NuxtLayout>
 </template>
+
+<style scoped>
+/* Pays libres : contour de la même teinte que le fond, donc sans frontière. */
+.puzzle-carte :deep(.map-path.pays-libre) {
+  stroke: #56675c;
+}
+/* Le survol atténuerait le seul pays pointé et dessinerait sa forme : pas ici. */
+.puzzle-carte :deep(.map-path.pays-libre:hover) {
+  opacity: 1;
+}
+.puzzle-carte :deep(.map-path.pays-hors-zone) {
+  stroke: rgb(255 255 255 / 0.08);
+}
+.puzzle-carte :deep(.map-path) {
+  stroke: rgb(255 255 255 / 0.35);
+}
+</style>

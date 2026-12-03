@@ -42,12 +42,22 @@ const relire = async () => {
 const photos = ref<Array<ParticipationAnonymeAPI | ParticipationClasseeAPI>>([])
 const remplacee = ref<MaParticipationAPI | null>(null)
 
+// `urlMedia` lit la configuration : appelé dans un getter de `useSeoMeta`, il
+// l'est hors du contexte du composant au rendu serveur (erreur 500 au
+// chargement direct). La base est donc lue ici, une fois, dans `setup`.
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
+const imageOg = computed(() => {
+  const chemin = concours.value?.image_url
+  if (!chemin) return undefined
+  return /^https?:\/\//.test(chemin) ? chemin : `${apiBase}${chemin}`
+})
+
 useSeoMeta({
   title: () => concours.value ? `${concours.value.titre} | Concours | AfricanS` : 'Concours | AfricanS',
   description: () => concours.value?.theme ?? '',
   ogTitle: () => concours.value?.titre ?? 'Concours AfricanS',
   ogDescription: () => concours.value?.theme ?? '',
-  ogImage: () => urlMedia(concours.value?.image_url ?? null) ?? undefined,
+  ogImage: () => imageOg.value,
 })
 
 const chargerGalerie = async () => {
@@ -99,8 +109,8 @@ const typeConcours = computed(() => {
   return estVideo.value ? 'Défi vidéo' : 'Bataille de photos'
 })
 
-const dateLongue = (iso: string) =>
-  new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+const dateCourte = (iso: string) =>
+  new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
 const classeEtat = (etat: MaParticipationAPI['etat']) => ({
   en_attente: 'bg-af-orange/15 text-af-chocolat',
@@ -142,31 +152,47 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
       />
     </template>
 
-    <div class="flex flex-col gap-6 pb-24">
-      <p v-if="error || !concours" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-af-corps">
+    <!-- Rail : le règlement et les règles du vote, hors du chemin du jeu. -->
+    <template v-if="concours" #rail>
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-reglement">
+        <h2 id="titre-reglement" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-scale-balanced" class="text-af-chocolat" /> Règlement
+        </h2>
+        <p class="text-[13px]/[1.55] whitespace-pre-line text-af-corps">{{ concours.reglement }}</p>
+        <JeuReglesVote />
+      </section>
+      <JeuRailAffrontements actuel="/activites/concours" />
+    </template>
+
+    <div class="flex flex-col gap-8 pb-24">
+      <p v-if="error || !concours" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-af-corps">
         Ce concours est introuvable.
       </p>
 
       <template v-else>
-        <header class="flex flex-col gap-3">
-          <p class="text-[13px]/[1.3] font-bold uppercase tracking-wide text-af-atone">
-            {{ typeConcours }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
-          </p>
-          <h1 class="text-[26px]/[1.25] font-bold text-af-encre">{{ concours.titre }}</h1>
-          <p class="max-w-3xl text-[16px]/[1.6] text-af-corps">{{ concours.theme }}</p>
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]/[1.4] text-af-corps">
-            <AfricansEtiquette :ton="phase === 'vote' ? 'vert' : 'gris'">{{ LIBELLES_PHASE_PUBLIQUE[concours.phase] }}</AfricansEtiquette>
-            <span v-if="phase === 'appel'">Dépôts jusqu'au {{ dateLongue(concours.vote_debut) }}</span>
-            <span v-else-if="phase === 'vote'">{{ concours.mode === 'tournoi' ? 'Qualification' : 'Vote' }} jusqu'au {{ dateLongue(concours.vote_fin) }}</span>
-            <span v-else-if="phase === 'tableau'">Un tour toutes les {{ concours.duree_tour_heures }} heures</span>
-            <span>{{ concours.participations_publiees }} {{ media }}{{ concours.participations_publiees > 1 ? 's' : '' }} publiée{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
-          </div>
-          <NuxtLink v-if="memoire" to="/activites/memoire-des-familles" class="w-fit text-[14px] font-bold text-af-chocolat hover:underline">
-            <font-awesome-icon icon="fa-solid fa-book-open" class="mr-1.5" />La galerie « Mémoire des familles », édition par édition
-          </NuxtLink>
-        </header>
+        <JeuEnTeteJeu
+          :sur-titre="`${typeConcours}${concours.rattachement ? ' · ' + libelleModulePlateforme(concours.rattachement) : ''}`"
+          :titre="concours.titre"
+          :accroche="concours.theme"
+          :images="urlMedia(concours.image_url) ? [urlMedia(concours.image_url)!] : ['/medias-jeu/culture/kente.jpg']"
+          :regles="phase === 'appel' ? [`Une ${media}`, 'Relue avant publication', 'Vote à l\'aveugle'] : phase === 'vote' ? [`Deux ${medias}`, 'Une préférence', 'Sans nom d\'auteur'] : []"
+          :stats="[
+            { valeur: LIBELLES_PHASE_PUBLIQUE[concours.phase], libelle: 'étape' },
+            ...(phase === 'appel' ? [{ valeur: dateCourte(concours.vote_debut), libelle: 'fin des dépôts' }] : []),
+            ...(phase === 'vote' ? [{ valeur: dateCourte(concours.vote_fin), libelle: 'fin du vote' }] : []),
+            { valeur: concours.participations_publiees, libelle: `${concours.participations_publiees > 1 ? medias : media} en lice` },
+          ]"
+        >
+          <template #action>
+            <JeuBoutonJeu v-if="phase === 'appel'" icone="fa-solid fa-upload" vers="#deposer">Déposer ma {{ media }}</JeuBoutonJeu>
+            <JeuBoutonJeu v-else-if="phase === 'vote'" icone="fa-solid fa-heart" vers="#voter">Voter</JeuBoutonJeu>
+            <NuxtLink v-if="memoire" to="/activites/memoire-des-familles" class="text-[13px] font-bold text-white/85 underline-offset-4 hover:underline">
+              <font-awesome-icon icon="fa-solid fa-book-open" class="mr-1.5" />La galerie, édition par édition
+            </NuxtLink>
+          </template>
+        </JeuEnTeteJeu>
 
-        <p v-if="phase === 'annule'" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-4 text-[15px]/[1.5] text-af-encre">
+        <p v-if="phase === 'annule'" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-4 text-[15px]/[1.5] text-af-encre">
           Ce concours est annulé<template v-if="concours.motif_annulation"> : {{ concours.motif_annulation }}</template>.
           Les {{ medias }} publiées ont reçu leur récompense de participation.
         </p>
@@ -174,13 +200,13 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
         <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
         <!-- Appel à participation : mes photos et le dépôt -->
-        <section v-if="phase === 'appel'" class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <section v-if="phase === 'appel'" id="deposer" class="scroll-mt-24">
           <div class="flex flex-col gap-4">
             <template v-if="moi">
               <article
                 v-for="p in mesActives"
                 :key="p.id"
-                class="flex gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-4"
+                class="flex gap-4 rounded-lg border border-af-bordure bg-af-surface p-4"
               >
                 <JeuMediaParticipation :participation="p" :alt="`Ma ${media}`" classe-cadre="size-24 shrink-0 rounded-lg" />
                 <div class="flex min-w-0 flex-1 flex-col gap-1.5">
@@ -220,27 +246,21 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
               />
               <p v-else-if="!mesActives.length" class="text-[14px]/[1.5] text-af-corps">Vous ne pouvez plus déposer de {{ media }} dans ce concours.</p>
             </template>
-            <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
+            <div v-else class="flex flex-col items-start gap-3 rounded-lg border border-af-bordure bg-af-surface p-5">
               <p class="text-[15px]/[1.5] text-af-encre">Connectez-vous pour déposer votre {{ media }}.</p>
               <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter</AfricansBouton>
             </div>
           </div>
 
-          <div class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-            <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Règlement</h2>
-            <p class="whitespace-pre-line text-[14px]/[1.6] text-af-corps">{{ concours.reglement }}</p>
-            <JeuReglesVote />
-          </div>
         </section>
 
         <!-- Vote à l'aveugle -->
-        <section v-else-if="phase === 'vote'" class="flex flex-col gap-4">
+        <section v-else-if="phase === 'vote'" id="voter" class="flex scroll-mt-24 flex-col gap-4">
           <JeuConfrontation v-if="moi" :concours-id="concours.id" />
-          <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
+          <div v-else class="flex flex-col items-start gap-3 rounded-lg border border-af-bordure bg-af-surface p-5">
             <p class="text-[15px]/[1.5] text-af-encre">Le vote est ouvert : connectez-vous pour départager les {{ medias }}.</p>
             <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter pour voter</AfricansBouton>
           </div>
-          <JeuReglesVote />
         </section>
 
         <!-- Tournoi (feature 017) : le tableau, pendant les tours puis après -->

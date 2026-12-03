@@ -4,7 +4,7 @@
   <NuxtLink
     :id="`carte-jeu-${carte.id}`"
     :to="`/activites/journees/${carte.journee.id}`"
-    class="relative block scroll-mt-24 overflow-hidden rounded-[10px] bg-gradient-to-br from-af-orange to-af-chocolat p-5 text-white transition hover:brightness-105"
+    class="relative block scroll-mt-24 overflow-hidden rounded-lg bg-af-chocolat p-5 text-white transition hover:brightness-105"
   >
     <span class="pointer-events-none absolute -right-2 -top-4 text-[96px]/[1] opacity-25" aria-hidden="true">{{ drapeau(carte.journee.code_iso2) }}</span>
     <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-white/85">

@@ -47,7 +47,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="flex flex-col items-center gap-4 rounded-[14px] border border-af-bordure bg-af-surface px-5 py-7 text-center">
+  <section class="flex flex-col items-center gap-4 rounded-lg border border-af-bordure bg-af-surface px-5 py-7 text-center">
     <JeuLudiqueGriot humeur="fin" :phrase="props.phrase" :taille="104" />
     <h2 class="text-[24px]/[1.2] font-bold text-af-encre">{{ props.titre }}</h2>
     <JeuLudiqueEtoiles

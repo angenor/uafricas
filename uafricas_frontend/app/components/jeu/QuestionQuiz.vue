@@ -2,7 +2,7 @@
   <!-- Une question du Grand Quiz (feature 018, US2). Pendant la question, on
        choisit ; à la révélation, la bonne réponse s'allume et le choix du
        joueur se colore. Le chrono vient de la page, recalé sur le serveur. -->
-  <section class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-4 sm:p-5">
+  <section class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-4 sm:p-5">
     <header class="flex items-center justify-between gap-3">
       <p class="text-[13px]/[1.4] font-bold uppercase tracking-wide text-af-atone">Question {{ numero }} / {{ total }}</p>
       <p

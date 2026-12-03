@@ -1,5 +1,5 @@
 <template>
-  <section v-if="participations.length" class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
+  <section v-if="participations.length" class="rounded-lg border border-af-bordure bg-af-surface p-6">
     <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Mes participations aux concours</h2>
     <ul class="mt-4 flex flex-col divide-y divide-af-bordure" role="list">
       <li v-for="p in participations" :key="p.id" class="flex items-center gap-4 py-3">

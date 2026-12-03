@@ -609,8 +609,12 @@ pub async fn historique(
     limite: i64,
 ) -> Result<Vec<LigneHistorique>, sqlx::Error> {
     sqlx::query_as::<_, LigneHistorique>(
+        // Les voix d'une manche OUVERTE restent cachées : la carte ne montre
+        // les pourcentages qu'après le vote (FR-025), l'historique non plus.
         "SELECT m.numero, t.libelle AS tenant, c.libelle AS challenger, m.issue,
-                m.voix_tenant, m.voix_challenger, m.close_at
+                CASE WHEN m.issue IS NULL THEN 0 ELSE m.voix_tenant END AS voix_tenant,
+                CASE WHEN m.issue IS NULL THEN 0 ELSE m.voix_challenger END AS voix_challenger,
+                m.close_at
            FROM jeu.manche_bataille m
            JOIN jeu.photo_bataille t ON t.id = m.tenant_id
            JOIN jeu.photo_bataille c ON c.id = m.challenger_id
@@ -639,16 +643,22 @@ pub async fn bataille_publique(
     let ouverte = manche_ouverte(&mut conn, id).await?;
     drop(conn);
 
+    // La cote des deux photos en lice bouge à chaque voix : la publier
+    // trahirait qui mène avant le vote (FR-025). Elles sont dans l'arène,
+    // le classement ne montre que les autres.
+    let en_lice: Vec<Uuid> = ouverte.as_ref().map(|m| vec![m.tenant_id, m.challenger_id]).unwrap_or_default();
     let carte = match ouverte {
         Some(m) => Some(carte_bataille(pool, &b, &m, lecteur, true).await?),
         None => None,
     };
+    let mut lignes = classement(pool, id).await?;
+    lignes.retain(|l| !en_lice.contains(&l.photo_id));
     Ok(BataillePublique {
         bataille: bref(&b),
         etat: b.etat.clone(),
         champion: champion(pool, &b).await?.as_ref().map(photo_resultat),
         carte,
-        classement: classement(pool, id).await?,
+        classement: lignes,
         historique: historique(pool, id, 50).await?,
     })
 }

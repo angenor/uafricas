@@ -167,6 +167,14 @@ export interface BilanEtapeAPI {
   prime: number
   /** Pays que cette réussite vient d'ouvrir. */
   pays_ouverts: string[]
+  /** Date du tampon du pays (première réussite), `null` sans étoile (feature 025). */
+  tampon_at?: string | null
+  /** Cette partie a posé le tampon. */
+  premier_tampon?: boolean
+  /** Souvenirs déballés par cette partie : un par étoile nouvelle. */
+  souvenirs_gagnes?: { rang: number, nom: string, image_url: string, alternative: string, credit: string, source_url: string | null }[]
+  /** Langue du salut du décor, révélée seulement ici. */
+  salut_langue?: string | null
 }
 
 export interface PresentationAPI {

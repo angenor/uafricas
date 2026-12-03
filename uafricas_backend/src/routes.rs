@@ -802,6 +802,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/tour", web::get().to(jeu_tour::plateau))
                     .route("/tour/apercu", web::get().to(jeu_tour::apercu))
                     .route("/tour/etapes", web::post().to(jeu_tour::lancer_etape))
+                    .route("/tour/decors/{iso}", web::get().to(jeu_tour::decor_arrivee))
                     // Visites guidées (feature 023) : segments littéraux
                     // (`tentatives`) AVANT `{id}`, sinon ils seraient captés.
                     .route("/visites/tentatives/{tid}/arrets/{arret}/viser", web::post().to(jeu_visite::viser))

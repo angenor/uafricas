@@ -1,11 +1,11 @@
 <template>
   <div>
-    <p v-if="!elements.length" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+    <p v-if="!elements.length" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
       Aucune participation publiée pour l'instant.
     </p>
     <ul v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="list">
       <li v-for="p in elements" :key="p.id">
-        <figure class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+        <figure class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="relative">
             <JeuMediaParticipation :participation="p" :alt="p.legende ?? 'Photo du concours'" />
             <!-- Mode classé (après les résultats) : rang sur la photo. -->

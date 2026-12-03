@@ -5,7 +5,7 @@
 
     - `affiche` : la photo occupe la carte, le texte se pose dessus. Pour ce
       qui se VOIT (visites, Tour d'Afrique) : l'image est la promesse du jeu.
-    - `boite` : un bandeau de couleur à motif, une grosse icône qui le
+    - `boite` : un bandeau de couleur pleine, une grosse icône qui le
       chevauche, une ombre de jouet qui s'enfonce au clic. Pour les jeux de
       carte et les affrontements.
     - `medaille` : une icône cerclée d'un anneau de progression, centrée. Pour
@@ -16,7 +16,7 @@
   -->
   <NuxtLink
     :to="vers"
-    class="group relative flex h-full flex-col overflow-hidden rounded-[18px] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
+    class="group relative flex h-full flex-col overflow-hidden rounded-lg transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
     :class="[CADRES[forme], vedette ? 'sm:col-span-2' : '', attenue ? 'opacity-80' : '']"
   >
     <!-- A. Affiche -->
@@ -29,13 +29,13 @@
           class="absolute inset-0 size-full object-cover transition duration-700 motion-safe:group-hover:scale-105"
           loading="lazy"
         >
-        <div class="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-black/5" aria-hidden="true" />
+        <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
         <span
           v-if="badge"
           class="absolute top-4 left-4 rounded-full bg-af-orange px-3 py-1 text-[11px] font-extrabold tracking-[0.08em] text-af-encre uppercase shadow"
         >{{ badge }}</span>
         <span
-          class="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-white/15 text-[16px] text-white ring-1 ring-white/30 backdrop-blur-sm"
+          class="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-black/50 text-[16px] text-white ring-1 ring-white/30"
           aria-hidden="true"
         >
           <font-awesome-icon :icon="icone" />
@@ -47,7 +47,7 @@
             <div class="h-full rounded-full bg-af-orange" :style="{ width: `${Math.round(progression * 100)}%` }" />
           </div>
           <span class="mt-1 flex flex-wrap items-center gap-2">
-            <span v-if="$slots.meta || meta" class="rounded-full bg-white/15 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/20 backdrop-blur-sm">
+            <span v-if="$slots.meta || meta" class="rounded-full bg-black/50 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/20">
               <slot name="meta">{{ meta }}</slot>
             </span>
             <span class="ml-auto inline-flex items-center gap-2 rounded-full bg-af-orange px-4 py-2 text-[13px] font-extrabold text-af-encre transition group-hover:brightness-110">
@@ -60,14 +60,14 @@
 
     <!-- B. Boîte -->
     <template v-else-if="forme === 'boite'">
-      <div class="relative h-20 shrink-0" :class="FONDS[ton]" :style="{ backgroundImage: MOTIFS[ton], backgroundSize: TAILLES_MOTIF[ton] }" aria-hidden="true">
+      <div class="relative h-20 shrink-0" :class="FONDS[ton]" aria-hidden="true">
         <span
           v-if="badge"
           class="absolute top-3 right-3 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-[0.06em] text-af-encre uppercase"
         >{{ badge }}</span>
       </div>
       <span
-        class="absolute top-10 left-5 grid size-16 place-items-center rounded-2xl border-4 border-af-surface bg-af-surface text-[26px] shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110"
+        class="absolute top-10 left-5 grid size-16 place-items-center rounded-lg border-4 border-af-surface bg-af-surface text-[26px] shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110"
         :class="ICONES[ton]"
         aria-hidden="true"
       >
@@ -139,9 +139,9 @@ const props = withDefaults(defineProps<{
 const anneau = computed(() => props.attenue ? 0 : (props.progression ?? 1))
 
 const CADRES = {
-  affiche: 'shadow-sm hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0',
+  affiche: 'shadow-sm hover:-translate-y-1 hover:shadow-md motion-reduce:hover:translate-y-0',
   // L'ombre « de jouet » : un bord plein sous la carte, qui s'écrase au clic.
-  boite: 'border-2 border-af-encre/10 bg-af-surface shadow-[0_6px_0_rgb(0_0_0/0.08)] hover:-translate-y-1 hover:shadow-[0_10px_0_rgb(0_0_0/0.08)] active:translate-y-1 active:shadow-[0_2px_0_rgb(0_0_0/0.08)] motion-reduce:hover:translate-y-0',
+  boite: 'border-2 border-af-encre/10 bg-af-surface hover:-translate-y-1 active:translate-y-1 motion-reduce:hover:translate-y-0',
   medaille: 'border border-af-bordure bg-af-surface hover:-translate-y-0.5 hover:border-af-chocolat/50 hover:shadow-md motion-reduce:hover:translate-y-0',
 }
 
@@ -151,21 +151,6 @@ const FONDS: Record<Ton, string> = {
   orange: 'bg-af-orange',
   encre: 'bg-af-encre',
   atone: 'bg-af-atone',
-}
-/** Un motif par famille de couleur, dessiné en CSS : aucun fichier à servir. */
-const MOTIFS: Record<Ton, string> = {
-  chocolat: 'repeating-linear-gradient(45deg, rgb(255 255 255 / 0.12) 0 8px, transparent 8px 18px)',
-  vert: 'radial-gradient(rgb(255 255 255 / 0.22) 2px, transparent 2.5px)',
-  orange: 'repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 6px, transparent 6px 16px)',
-  encre: 'radial-gradient(circle at 0 0, rgb(255 255 255 / 0.10) 0 30%, transparent 31%), radial-gradient(rgb(255 255 255 / 0.15) 1.5px, transparent 2px)',
-  atone: 'repeating-linear-gradient(90deg, rgb(255 255 255 / 0.10) 0 2px, transparent 2px 12px)',
-}
-const TAILLES_MOTIF: Record<Ton, string> = {
-  chocolat: 'auto',
-  vert: '14px 14px',
-  orange: 'auto',
-  encre: '160px 160px, 12px 12px',
-  atone: 'auto',
 }
 const ICONES: Record<Ton, string> = {
   chocolat: 'text-af-chocolat',

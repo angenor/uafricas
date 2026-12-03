@@ -2,7 +2,7 @@
   <!-- Anneau : posé sur le média de l'épreuve, il se lit sans quitter l'image des yeux. -->
   <div
     v-if="variante === 'anneau'"
-    class="relative grid size-14 place-items-center rounded-full bg-black/45 backdrop-blur-sm"
+    class="relative grid size-14 place-items-center rounded-full bg-black/45"
     role="timer"
     :aria-label="`${secondes} seconde${secondes > 1 ? 's' : ''} restante${secondes > 1 ? 's' : ''}`"
   >

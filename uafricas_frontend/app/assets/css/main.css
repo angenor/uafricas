@@ -37,6 +37,8 @@
   --color-af-atone: #8B8BA7;     /* Grey/400, métadonnées */
   --color-af-atone-2: #A8A8BD;   /* Grey/300, placeholders, inactif */
   --color-af-icone: #222222;     /* fill_icon */
+  --color-af-tampon: #8E2F1A;    /* activités : tampons, cachets (DESIGN.md) */
+  --color-af-faux: #B3261E;      /* activités : réponse fausse, toujours doublée d'une icône */
 
   /* Police de la refonte : Inter, TRANCHÉ. Le gabarit et les composants ont été
      dimensionnés au pixel contre elle (48/20/17/16/14/12, interlignage 1.4) ;
@@ -44,6 +46,9 @@
      largeurs. Oswald + Open Sans (`--font-display` / `--font-body`) restent en
      service sur les écrans non encore portés et disparaîtront avec eux. */
   --font-af: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Univers des activités, direction « Carnet de route » (DESIGN.md). */
+  --font-af-titre: "Young Serif", Georgia, serif;
+  --font-af-carnet: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
 
   /* Gabarit mesuré dans Figma (artboard 1920). */
   --spacing-af-conteneur: 1443px;
@@ -176,4 +181,46 @@
 .af-cinema select option {
   background-color: var(--color-af-surface);
   color: var(--color-af-encre);
+}
+
+/* ===== Univers des activités : direction « Carnet de route » (DESIGN.md) =====
+   Même mécanisme que `.af-cinema` : la classe redéclare les jetons `af-*`, le
+   sous-arbre bascule sans qu'aucun composant connaisse deux jeux de classes.
+   Les COULEURS vont sur toute la page (papier sous la barre et la navigation) ;
+   les POLICES seulement sur `.af-carnet-texte` (zone principale et rail) : la
+   barre supérieure et la navigation ont été dimensionnées au pixel contre Inter. */
+.af-carnet {
+  --color-af-fond: #F1EADC;      /* papier du carnet */
+  --color-af-surface: #FFFDF8;   /* tirages, cartes, feuilles, champs */
+  --color-af-bordure: #DDD1BB;
+  --color-af-encre: #2A251E;     /* 12,7:1 sur le papier */
+  --color-af-corps: #4A4238;     /* 8,3:1 */
+  --color-af-atone: #6E6352;     /* 4,9:1 : métadonnées, crédits */
+  --color-af-atone-2: #A39782;   /* inactif, jamais du texte à lire */
+  --color-af-icone: #2A251E;
+}
+.af-carnet-texte {
+  --font-af: var(--font-af-carnet);
+  font-family: var(--font-af-carnet);
+}
+/* Young Serif n'a qu'une graisse : sans `font-synthesis: none`, les
+   `font-bold`/`font-extrabold` des titres existants produiraient un gras
+   synthétique baveux. Hors couche, la règle l'emporte sur les utilitaires. */
+.af-carnet-texte :is(h1, h2, h3) {
+  font-family: var(--font-af-titre);
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+/* Animations du jeu, déclarées ici pour qu'elles existent sur toute page
+   (feature 025) : l'entrée d'un personnage, le coup de tampon du passeport. */
+@keyframes griot-entree {
+  0% { transform: translateY(6px) scale(0.96); opacity: 0.4; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes tampon-pose {
+  0% { transform: rotate(-10deg) scale(2.2); opacity: 0; }
+  60% { transform: rotate(-10deg) scale(0.92); opacity: 1; }
+  100% { transform: rotate(-10deg) scale(1); opacity: 1; }
 }

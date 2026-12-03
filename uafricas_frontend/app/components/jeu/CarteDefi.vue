@@ -7,10 +7,9 @@
     gagne. Le bouton s'enfonce au clic, comme un bouton de jeu.
   -->
   <article
-    class="relative isolate flex flex-col gap-4 overflow-hidden rounded-[20px] p-5 text-white"
-    :class="jour ? 'bg-linear-135 from-[#7a2e0a] via-af-chocolat to-[#e0662a]' : 'bg-linear-135 from-[#1b1c4a] via-af-indigo to-[#4a3f9e]'"
+    class="relative isolate flex flex-col gap-4 overflow-hidden rounded-lg p-5 text-white"
+    :class="jour ? 'bg-af-chocolat' : 'bg-af-indigo'"
   >
-    <div class="absolute inset-0 -z-10 bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.06)_0_10px,transparent_10px_22px)]" aria-hidden="true" />
     <!-- Encoche de ticket -->
     <span class="absolute top-1/2 -right-3.5 size-7 -translate-y-1/2 rounded-full bg-af-fond" aria-hidden="true" />
 
@@ -24,7 +23,7 @@
           {{ defi.titre || (jour ? 'La série du jour' : 'Le grand défi de la semaine') }}
         </h3>
       </div>
-      <div class="flex min-w-[88px] shrink-0 flex-col items-center rounded-[14px] bg-black/25 px-3 py-2">
+      <div class="flex min-w-[88px] shrink-0 flex-col items-center rounded-lg bg-black/25 px-3 py-2">
         <span class="text-[22px]/[1] font-extrabold tabular-nums">{{ reste }}</span>
         <span class="mt-0.5 text-[10px] tracking-[0.08em] uppercase opacity-80">restant</span>
       </div>
@@ -75,7 +74,7 @@
       <NuxtLink
         v-if="etat === 'termine'"
         :to="`/activites/defis/${defi.id}`"
-        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-extrabold text-af-encre shadow-[0_4px_0_rgb(0_0_0/0.25)] transition active:translate-y-0.5 active:shadow-[0_1px_0_rgb(0_0_0/0.25)]"
+        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition active:translate-y-0.5"
       >
         <font-awesome-icon icon="fa-solid fa-ranking-star" /> Classement
       </NuxtLink>
@@ -85,8 +84,8 @@
         :disabled="occupe"
         class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-extrabold transition active:translate-y-0.5 disabled:opacity-60"
         :class="etat === 'en_cours'
-          ? 'bg-white text-af-encre shadow-[0_4px_0_rgb(0_0_0/0.25)] active:shadow-[0_1px_0_rgb(0_0_0/0.25)]'
-          : 'bg-af-orange text-af-encre shadow-[0_4px_0_#b4561f] active:shadow-[0_1px_0_#b4561f]'"
+          ? 'bg-white text-af-encre'
+          : 'bg-af-orange text-af-encre'"
         @click="$emit('jouer', defi)"
       >
         <font-awesome-icon icon="fa-solid fa-play" />

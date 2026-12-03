@@ -17,7 +17,7 @@
       • La barre de lecture persistante des médias : une émission qui jouerait
         sous la partie couvrirait les sons des épreuves.
   -->
-  <div class="flex min-h-svh flex-col bg-af-fond font-af text-af-encre antialiased">
+  <div class="af-carnet af-carnet-texte flex min-h-svh flex-col bg-af-fond font-af text-af-encre antialiased">
     <slot />
 
     <ClientOnly>
@@ -31,4 +31,8 @@ import { useUserStore } from '~/stores/user'
 
 const userStore = useUserStore()
 const estConnecte = computed(() => userStore.isAuthenticated)
+
+// Direction « Carnet de route » (DESIGN.md). Posée aussi sur le body : les
+// modales se téléportent hors du gabarit et s'ouvriraient sans le papier.
+useHead({ bodyAttrs: { class: 'af-carnet' } })
 </script>

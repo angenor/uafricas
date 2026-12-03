@@ -62,13 +62,16 @@ pub async fn du_jour(pool: &PgPool) -> Result<Option<JourneeRow>, sqlx::Error> {
     .await
 }
 
-/// Les modules où l'on peut lancer une partie entière sur le pays.
+/// Les modules où l'on peut lancer une partie entière sur le pays. Les
+/// épreuves dont la réponse est ce pays ne comptent pas : elles ne sont pas
+/// tirées quand le pays est imposé (`moteur::composer_serie`).
 async fn modules_jouables(pool: &PgPool, pays_id: Uuid) -> Result<Vec<ModuleJournee>, sqlx::Error> {
     let regles = moteur::charger_regles(pool).await?;
+    let sans_reponse_pays = crate::services::jeu_tour::SANS_REPONSE_PAYS_SQL;
     sqlx::query_as::<_, ModuleJournee>(&format!(
         "SELECT mo.code, mo.libelle, mo.icone, COUNT(*) AS epreuves
            FROM jeu.module mo
-           JOIN (SELECT e.id, e.module_code {SERVABLE_SQL} AND e.pays_id = $1) j ON j.module_code = mo.code
+           JOIN (SELECT e.id, e.module_code {SERVABLE_SQL} AND e.pays_id = $1 {sans_reponse_pays}) j ON j.module_code = mo.code
           WHERE mo.ouvert
           GROUP BY mo.code, mo.libelle, mo.icone, mo.ordre
          HAVING COUNT(*) >= $2

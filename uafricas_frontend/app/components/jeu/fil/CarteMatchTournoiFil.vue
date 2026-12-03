@@ -1,7 +1,7 @@
 <template>
   <!-- Carte d'un match de tournoi dans le fil (feature 017, US5). Même geste
        que la bataille photo : un tap vote, les voix se montrent après. -->
-  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <header class="flex items-start gap-3 p-4 pb-3">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-trophy" />
@@ -47,7 +47,7 @@
           Voter
         </button>
       </div>
-      <span class="pointer-events-none absolute left-1/2 top-[38%] grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-af-surface bg-gradient-to-br from-af-orange to-af-chocolat text-[13px] font-bold text-white">VS</span>
+      <span class="pointer-events-none absolute left-1/2 top-[38%] grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-af-surface bg-af-chocolat text-[13px] font-bold text-white">VS</span>
     </div>
 
     <div v-else class="relative grid grid-cols-2 gap-1.5 px-4">
@@ -62,14 +62,14 @@
         @click="voterPour(cote.photo.participation_id)"
       >
         <img :src="urlMedia(cote.photo.media_url) ?? ''" :alt="cote.photo.legende ?? ''" loading="lazy" class="size-full object-cover">
-        <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 pt-8 text-[13px]/[1.3] font-bold text-white">
+        <span class="absolute inset-x-0 bottom-0 bg-black/70 p-2.5 text-[13px]/[1.3] font-bold text-white">
           {{ cote.photo.legende || 'Photo' }}
         </span>
         <span v-if="cote.voix !== undefined" class="absolute inset-0 flex items-center justify-center bg-black/45 text-[28px] font-bold tabular-nums text-white">
           {{ pourcentage(cote.voix) }} %
         </span>
       </button>
-      <span class="pointer-events-none absolute left-1/2 top-[45%] grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-af-surface bg-gradient-to-br from-af-orange to-af-chocolat text-[13px] font-bold text-white">VS</span>
+      <span class="pointer-events-none absolute left-1/2 top-[45%] grid size-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-af-surface bg-af-chocolat text-[13px] font-bold text-white">VS</span>
     </div>
 
     <p class="px-4 py-3 text-[13px]/[1.4]" :class="erreur ? 'text-af-live' : 'text-af-atone'">

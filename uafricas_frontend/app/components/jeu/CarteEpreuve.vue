@@ -14,7 +14,7 @@
   <article v-if="immersif" class="flex flex-col gap-5">
     <div
       v-if="epreuve.media_type === 'image' && source"
-      class="relative overflow-hidden rounded-2xl bg-af-bordure"
+      class="relative overflow-hidden rounded-lg bg-af-bordure"
     >
       <img
         :src="source"
@@ -27,7 +27,7 @@
 
     <div
       v-else-if="epreuve.media_type === 'audio' && source"
-      class="relative flex items-center gap-4 rounded-2xl bg-af-encre px-5 py-6 text-white"
+      class="relative flex items-center gap-4 rounded-lg bg-af-encre px-5 py-6 text-white"
     >
       <button
         type="button"
@@ -75,7 +75,8 @@
       </button>
     </p>
 
-    <h2 class="text-[21px]/[1.25] font-extrabold text-balance text-af-encre sm:text-[24px]/[1.25]">
+    <!-- `sansEnonce` : un habitant du Tour le pose dans sa bulle (feature 025). -->
+    <h2 v-if="!sansEnonce" class="text-[21px]/[1.25] font-extrabold text-balance text-af-encre sm:text-[24px]/[1.25]">
       {{ epreuve.enonce }}
     </h2>
 
@@ -117,7 +118,7 @@
       <li v-for="(proposition, i) in epreuve.propositions" :key="proposition.cle">
         <button
           type="button"
-          class="flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 border-b-4 px-4 py-3 text-left text-[16px]/[1.35] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px"
+          class="flex min-h-16 w-full items-center gap-3 rounded-lg border-2 px-4 py-3 text-left text-[16px]/[1.35] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px"
           :class="classesTuile(proposition.cle)"
           :disabled="verrouillee"
           :aria-pressed="(bonneCle == null ? selection : choix) === proposition.cle"
@@ -143,7 +144,7 @@
     </ul>
   </article>
 
-  <article v-else class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
+  <article v-else class="rounded-lg border border-af-bordure bg-af-surface p-6">
     <h2 class="text-[20px]/[1.4] font-bold text-af-encre">{{ epreuve.enonce }}</h2>
 
     <!-- Média de l'énoncé. Un média qui ne se charge pas n'est pas compté contre
@@ -268,6 +269,8 @@ const props = defineProps<{
   immersif?: boolean
   /** Mode immersif : proposition sélectionnée, pas encore envoyée. */
   selection?: number | null
+  /** L'énoncé est porté ailleurs (bulle d'un habitant du Tour, feature 025). */
+  sansEnonce?: boolean
 }>()
 
 defineEmits<{

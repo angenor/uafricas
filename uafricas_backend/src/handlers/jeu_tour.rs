@@ -4,6 +4,7 @@
 //! - `GET  /api/jeu/tour` (membre)
 //! - `GET  /api/jeu/tour/apercu` (membre, lecture seule)
 //! - `POST /api/jeu/tour/etapes` (membre)
+//! - `GET  /api/jeu/tour/decors/{iso}` (public) : l'arrivée dans un pays (feature 025)
 //!
 //! Une partie créée ici se joue ensuite par les routes de partie existantes
 //! (`/api/jeu/parties/{id}/…`). Contrat : `specs/020-pose-le-pays-tour-afrique/contracts/api.md`.
@@ -20,7 +21,7 @@ use crate::models::jeu_tour::{
     RecordPose, ZonePose,
 };
 use crate::services::jeu::{self as moteur};
-use crate::services::{jeu_pose, jeu_tour};
+use crate::services::{jeu_pose, jeu_tour, jeu_tour_decor};
 use crate::ApiResponse;
 
 /// Clôt la partie ouverte du membre dans ce cadre (R1) : l'épreuve affichée
@@ -324,6 +325,32 @@ pub async fn bilan_etape(pool: &PgPool, partie: &PartieRow) -> Result<Option<Bil
     .fetch_one(&mut *conn)
     .await?;
 
+    // Feature 025 : tampon, souvenirs déballés et langue du salut. Les étoiles
+    // nouvelles de CETTE partie se lisent dans ses primes, une par étoile
+    // (`tour:{uid}:{pays}:{k}`) : leurs rangs sont ceux des souvenirs gagnés.
+    let tampon_at: Option<chrono::DateTime<chrono::Utc>> = sqlx::query_scalar(
+        "SELECT premiere_reussite_at FROM jeu.etape_tour WHERE utilisateur_id = $1 AND pays_id = $2",
+    )
+    .bind(partie.utilisateur_id)
+    .bind(pays_id)
+    .fetch_optional(&mut *conn)
+    .await?
+    .flatten();
+    let rangs_nouveaux: Vec<i16> = sqlx::query_scalar(
+        "SELECT split_part(cle_idempotence, ':', 4)::smallint FROM jeu.gain
+          WHERE origine = 'tour' AND reference_id = $1 AND annule_at IS NULL
+            AND cle_idempotence LIKE 'tour:%'",
+    )
+    .bind(partie.id)
+    .fetch_all(&mut *conn)
+    .await?;
+    let souvenirs_gagnes: Vec<_> = jeu_tour_decor::souvenirs_publies(&mut conn, pays_id)
+        .await?
+        .into_iter()
+        .filter(|s| rangs_nouveaux.contains(&s.rang))
+        .collect();
+    let salut_langue = jeu_tour_decor::decor_publie(&mut conn, pays_id).await?.and_then(|d| d.salut_langue);
+
     let pays_ouverts = if premiere {
         let avant = jeu_tour::calculer_plateau(&mut conn, partie.utilisateur_id, Some(pays_id)).await?;
         let apres = jeu_tour::calculer_plateau(&mut conn, partie.utilisateur_id, None).await?;
@@ -340,5 +367,30 @@ pub async fn bilan_etape(pool: &PgPool, partie: &PartieRow) -> Result<Option<Bil
         meilleures_etoiles: meilleures,
         prime,
         pays_ouverts,
+        tampon_at,
+        premier_tampon: premiere,
+        souvenirs_gagnes,
+        salut_langue,
     }))
+}
+
+/// GET /api/jeu/tour/decors/{iso} (public) : l'arrivée dans un pays, replis
+/// appliqués (feature 025). Ni souvenirs ni langue du salut : ils partent avec
+/// le bilan d'étape (research R1). 404 hors de la carte du Tour.
+pub async fn decor_arrivee(pool: web::Data<PgPool>, chemin: web::Path<String>) -> Result<HttpResponse, ApiErreur> {
+    let iso = chemin.into_inner().to_lowercase();
+    if iso.len() != 2 || !jeu_tour::est_sur_la_carte(&iso) {
+        return Err(ApiErreur::NonTrouve("Ce pays n'est pas sur la carte du Tour.".into()));
+    }
+    let mut conn = pool.acquire().await?;
+    let pays: Option<(Uuid, String)> =
+        sqlx::query_as("SELECT id, nom FROM shared.pays WHERE LOWER(code_iso2) = $1")
+            .bind(&iso)
+            .fetch_optional(&mut *conn)
+            .await?;
+    let Some((pays_id, nom)) = pays else {
+        return Err(ApiErreur::NonTrouve("Ce pays n'est pas sur la carte du Tour.".into()));
+    };
+    let decor = jeu_tour_decor::arrivee(&mut conn, pays_id, &iso, &nom).await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(decor), error: None }))
 }

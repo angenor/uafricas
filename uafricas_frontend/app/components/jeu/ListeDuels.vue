@@ -11,7 +11,7 @@
         <li
           v-for="duel in groupe.duels"
           :key="duel.id"
-          class="flex flex-wrap items-center gap-3 rounded-[16px] border-2 bg-af-surface px-4 py-3 shadow-[0_4px_0_rgb(0_0_0/0.05)]"
+          class="flex flex-wrap items-center gap-3 rounded-lg border-2 bg-af-surface px-4 py-3"
           :class="groupe.cle === 'a_repondre' || groupe.cle === 'a_jouer' ? 'border-af-orange/60' : 'border-af-bordure'"
         >
           <AfricansAvatar

@@ -127,15 +127,15 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
-      <div v-if="chargement" class="h-96 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-96 animate-pulse rounded-lg bg-af-bordure" />
       <JeuEtatVide v-else-if="!joute" :titre="erreur || 'Cette joute est introuvable.'">
         <JeuBoutonJeu variante="contour" icone="fa-solid fa-feather" vers="/activites/joutes">Toutes les joutes</JeuBoutonJeu>
       </JeuEtatVide>
 
       <template v-else>
         <!-- Le face-à-face : deux équipes, un score, la manche qui se joue. -->
-        <header class="relative isolate overflow-hidden rounded-[22px] bg-[#14131C] text-white">
-          <div class="absolute inset-0 -z-10 bg-linear-to-r from-af-chocolat/85 via-[#14131C]/70 to-af-vert/85" aria-hidden="true" />
+        <header class="relative isolate overflow-hidden rounded-lg bg-[#14131C] text-white">
+          <div class="absolute inset-0 -z-10 bg-[#14131C]/75" aria-hidden="true" />
           <button
             type="button"
             class="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[12px] font-bold ring-1 ring-white/25 hover:bg-white/25"
@@ -146,7 +146,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 pt-12 pb-6 sm:px-8">
             <div v-for="c in (['a', 'b'] as const)" :key="c" class="flex flex-col items-center gap-2 text-center" :class="c === 'b' ? 'order-3' : 'order-1'">
               <span
-                class="grid size-16 place-items-center rounded-[18px] border-[3px] border-white text-[26px] font-extrabold shadow-[0_5px_0_rgb(0_0_0/0.35)] sm:size-20 sm:text-[32px]"
+                class="grid size-16 place-items-center rounded-lg border-[3px] border-white text-[26px] font-extrabold sm:size-20 sm:text-[32px]"
                 :class="c === 'a' ? 'bg-af-chocolat' : 'bg-af-vert'"
                 aria-hidden="true"
               >{{ peuple(c).charAt(0) }}</span>
@@ -179,9 +179,9 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
               v-for="c in (['a', 'b'] as const)"
               :key="c"
               type="button"
-              class="rounded-[16px] px-4 py-4 text-[16px] font-extrabold text-white transition active:translate-y-1"
+              class="rounded-lg px-4 py-4 text-[16px] font-extrabold text-white transition active:translate-y-1"
               :class="[
-                c === 'a' ? 'bg-af-chocolat shadow-[0_5px_0_#6e300f]' : 'bg-af-vert shadow-[0_5px_0_#0f5a0f]',
+                c === 'a' ? 'bg-af-chocolat' : 'bg-af-vert',
                 campChoisi && campChoisi !== c ? 'opacity-45' : '',
                 campChoisi === c ? 'ring-4 ring-af-or ring-offset-2' : '',
               ]"
@@ -196,10 +196,10 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
 
         <!-- Les manches : celle qui se joue en grand, les autres en une ligne. -->
         <template v-for="m in joute.manches" :key="m.numero">
-          <section v-if="m.etat === 'ouverte'" class="flex flex-col gap-4 rounded-[20px] border-2 border-af-orange/50 bg-af-surface p-4 shadow-[0_6px_0_rgb(0_0_0/0.06)] sm:p-5" :aria-label="`Manche ${m.numero}`">
+          <section v-if="m.etat === 'ouverte'" class="flex flex-col gap-4 rounded-lg border-2 border-af-orange/50 bg-af-surface p-4 sm:p-5" :aria-label="`Manche ${m.numero}`">
             <div class="flex items-center gap-3">
               <img src="/images/jeu/griot/accueil.svg" alt="" class="w-14 shrink-0" aria-hidden="true">
-              <p class="relative flex-1 rounded-[16px] bg-af-fond px-4 py-3 text-[17px]/[1.35] font-extrabold text-af-encre">
+              <p class="relative flex-1 rounded-lg bg-af-fond px-4 py-3 text-[17px]/[1.35] font-extrabold text-af-encre">
                 {{ m.defi }}
               </p>
             </div>
@@ -220,7 +220,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
             </div>
             <p v-else class="text-center text-[14px] text-af-atone">Aucune réplique encore : lancez la première !</p>
 
-            <p v-if="m.ma_replique && m.ma_replique.etat !== 'publiee'" class="rounded-xl px-3 py-2 text-[13px]/[1.5]" :class="m.ma_replique.etat === 'rejetee' ? 'bg-af-live/[0.06] text-af-live' : 'bg-af-fond text-af-corps'">
+            <p v-if="m.ma_replique && m.ma_replique.etat !== 'publiee'" class="rounded-lg px-3 py-2 text-[13px]/[1.5]" :class="m.ma_replique.etat === 'rejetee' ? 'bg-af-live/[0.06] text-af-live' : 'bg-af-fond text-af-corps'">
               <font-awesome-icon :icon="m.ma_replique.etat === 'en_attente' ? 'fa-solid fa-hourglass-half' : 'fa-solid fa-circle-exclamation'" />
               <template v-if="m.ma_replique.etat === 'en_attente'"> Votre réplique est en relecture.</template>
               <template v-else-if="m.ma_replique.etat === 'rejetee'"> Réplique refusée ({{ m.ma_replique.motif_rejet }}). Proposez-en une autre.</template>
@@ -237,7 +237,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
                   maxlength="280"
                   rows="2"
                   required
-                  class="w-full rounded-[14px] border-2 bg-af-surface px-3.5 py-2.5 text-[15px]/[1.5] text-af-encre focus:outline-none"
+                  class="w-full rounded-lg border-2 bg-af-surface px-3.5 py-2.5 text-[15px]/[1.5] text-af-encre focus:outline-none"
                   :class="(joute.mon_camp ?? campChoisi) === 'a' ? 'border-af-chocolat/40 focus:border-af-chocolat' : 'border-af-vert/40 focus:border-af-vert'"
                   :placeholder="`Votre réplique pour les ${peuple(joute.mon_camp ?? campChoisi)}…`"
                 />
@@ -254,7 +254,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
             </form>
           </section>
 
-          <details v-else class="group rounded-[16px] border border-af-bordure bg-af-surface px-4 py-3">
+          <details v-else class="group rounded-lg border border-af-bordure bg-af-surface px-4 py-3">
             <summary class="flex cursor-pointer list-none items-center gap-3 text-[14px]">
               <span class="grid size-8 place-items-center rounded-full text-[13px] font-extrabold" :class="m.etat === 'a_venir' ? 'bg-af-bordure/60 text-af-atone' : 'bg-af-or/30 text-af-chocolat'">{{ m.numero }}</span>
               <span class="flex-1 font-bold text-af-encre">Manche {{ m.numero }}</span>
@@ -265,7 +265,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
               <font-awesome-icon v-if="m.etat !== 'a_venir'" icon="fa-solid fa-chevron-down" class="text-af-atone transition group-open:rotate-180" />
             </summary>
             <div v-if="m.etat !== 'a_venir'" class="mt-3 flex flex-col gap-3">
-              <p class="rounded-xl bg-af-fond px-3 py-2 text-[14.5px] font-bold text-af-encre">{{ m.defi }}</p>
+              <p class="rounded-lg bg-af-fond px-3 py-2 text-[14.5px] font-bold text-af-encre">{{ m.defi }}</p>
               <div v-if="m.repliques.length" class="grid gap-2 sm:grid-cols-2">
                 <JeuRepliqueJoute
                   v-for="r in m.repliques"

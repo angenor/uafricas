@@ -1,7 +1,7 @@
 <template>
   <!-- Résumé de la ligue de la semaine (feature 017, US1) : pour le rail de la
        page Activités. Sans ligue cette semaine, il invite à jouer. -->
-  <section class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+  <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4">
     <header class="flex items-center justify-between gap-2">
       <h2 class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
         <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-chocolat" />

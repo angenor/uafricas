@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RencontreHabillage from '~/components/jeu/voyage/RencontreHabillage.vue'
+import type { DecorArriveeAPI } from '~/composables/useTourAfrique'
 /**
  * L'écran de jeu, commun aux cadres libre, entraînement, défi et duel différé
  * (feature 013). Seuls changent la composition de la série et ce que le
@@ -32,7 +34,13 @@ const route = useRoute()
 const id = computed(() => String(route.params.id))
 
 const { obtenirPartie, suivante, repondre, declarerInjouable, creerPartie, listerModules } = useJeu()
-const { lancerEtape } = useTourAfrique()
+const { lancerEtape, decor: chargerDecor } = useTourAfrique()
+/**
+ * Décor du pays d'une étape du Tour (feature 025) : un habitant pose chaque
+ * épreuve sur la photo floutée du pays. Ni souvenir ni langue : ils viennent
+ * avec le bilan. Un décor qui ne charge pas laisse l'écran ordinaire.
+ */
+const decorEtape = ref<DecorArriveeAPI | null>(null)
 const { sonActif, basculerSon, jouer } = useSonsJeu()
 
 const partie = ref<PartieAPI | null>(null)
@@ -86,6 +94,14 @@ const dejaTermineeAuChargement = ref(false)
 // Introduits pour les étapes du Tour d'Afrique (feature 020), ils accompagnent
 // désormais toutes les parties : l'univers se retrouve d'un mode à l'autre.
 const estEtape = computed(() => partie.value?.cadre === 'etape')
+watch(
+  () => (estEtape.value ? partie.value?.pays_etape?.iso : null),
+  async (iso) => {
+    if (!iso || decorEtape.value?.iso === iso.toLowerCase()) return
+    decorEtape.value = await chargerDecor(iso).catch(() => null)
+  },
+  { immediate: true },
+)
 const humeurGriot = ref<HumeurGriot>('accueil')
 const phraseGriot = ref<string | null>(null)
 /** Bonnes réponses d'affilée, pour l'humeur « série ». */
@@ -354,17 +370,17 @@ watch(id, initialiser)
       :class="enJeu ? (correction ? 'pb-[22rem]' : 'pb-32') : 'pb-16'"
     >
       <div v-if="chargement" class="flex flex-col gap-4" aria-busy="true">
-        <div class="aspect-[16/10] animate-pulse rounded-2xl bg-af-bordure" />
+        <div class="aspect-[16/10] animate-pulse rounded-lg bg-af-bordure" />
         <div class="h-7 w-3/4 animate-pulse rounded bg-af-bordure" />
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div v-for="n in 4" :key="n" class="h-16 animate-pulse rounded-2xl bg-af-bordure" />
+          <div v-for="n in 4" :key="n" class="h-16 animate-pulse rounded-lg bg-af-bordure" />
         </div>
       </div>
 
       <template v-else>
         <p
           v-if="erreur"
-          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
           role="alert"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
@@ -389,32 +405,40 @@ watch(id, initialiser)
             L'épreuve précédente est restée sans réponse : elle a été comptée ainsi.
           </p>
 
-          <JeuCarteEpreuve
-            ref="carte"
-            immersif
-            :epreuve="presentation.epreuve"
-            :selection="selection"
-            :choix="choix"
-            :bonne-cle="correction?.bonne_cle ?? null"
-            :verrouillee="envoi || correction != null"
-            :solution="correction"
-            :jouee="correction?.jouee ?? null"
-            @selectionner="selectionner"
-            @repondre="envoyer"
-            @injouable="passerInjouable"
+          <!-- Étape du Tour (feature 025) : un habitant du pays pose l'épreuve. -->
+          <component
+            :is="decorEtape ? RencontreHabillage : 'div'"
+            v-bind="decorEtape ? { decor: decorEtape, rang: presentation.rang, enonce: presentation.epreuve.enonce, juste: correction?.issue === 'bonne' } : {}"
+            class="flex flex-col gap-4"
           >
-            <template #minuteur>
-              <JeuMinuteur
-                :key="presentation.rang"
-                :variante="presentation.epreuve.media_type ? 'anneau' : 'barre'"
-                :expire-a="presentation.expire_a ?? presentation.maintenant"
-                :maintenant="presentation.maintenant"
-                :duree-s="partie?.temps_epreuve_s ?? 30"
-                :arrete="correction != null"
-                @expire="envoyer(null)"
-              />
-            </template>
-          </JeuCarteEpreuve>
+            <JeuCarteEpreuve
+              ref="carte"
+              immersif
+              :sans-enonce="!!decorEtape"
+              :epreuve="presentation.epreuve"
+              :selection="selection"
+              :choix="choix"
+              :bonne-cle="correction?.bonne_cle ?? null"
+              :verrouillee="envoi || correction != null"
+              :solution="correction"
+              :jouee="correction?.jouee ?? null"
+              @selectionner="selectionner"
+              @repondre="envoyer"
+              @injouable="passerInjouable"
+            >
+              <template #minuteur>
+                <JeuMinuteur
+                  :key="presentation.rang"
+                  :variante="presentation.epreuve.media_type ? 'anneau' : 'barre'"
+                  :expire-a="presentation.expire_a ?? presentation.maintenant"
+                  :maintenant="presentation.maintenant"
+                  :duree-s="partie?.temps_epreuve_s ?? 30"
+                  :arrete="correction != null"
+                  @expire="envoyer(null)"
+                />
+              </template>
+            </JeuCarteEpreuve>
+          </component>
         </template>
       </template>
     </main>

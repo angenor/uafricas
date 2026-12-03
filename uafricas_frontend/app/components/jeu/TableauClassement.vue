@@ -9,11 +9,12 @@
         v-for="ligne in lignes"
         :key="ligne.utilisateur_id"
         class="flex items-center gap-3 px-5 py-3 sm:gap-4"
-        :class="ligne.utilisateur_id === moiId && 'bg-af-chocolat/[0.06]'"
+        :class="ligne.utilisateur_id === moiId && 'border-l-4 border-af-orange bg-af-orange/10'"
       >
+        <!-- Médaille pour le podium, rang simple ensuite. -->
         <span
-          class="w-8 shrink-0 text-center text-[15px] font-bold tabular-nums"
-          :class="ligne.rang <= 3 ? 'text-af-chocolat' : 'text-af-atone'"
+          class="grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-extrabold tabular-nums"
+          :class="MEDAILLES[ligne.rang] ?? 'text-af-atone'"
         >{{ ligne.rang }}</span>
 
         <AfricansAvatar
@@ -46,6 +47,12 @@
 
 <script setup lang="ts">
 import type { LigneClassementAPI } from '~/composables/useChampionship'
+
+const MEDAILLES: Record<number, string> = {
+  1: 'bg-af-or text-[#3a2200]',
+  2: 'bg-[#c9ced6] text-af-encre',
+  3: 'bg-[#d08a54] text-white',
+}
 
 /**
  * Un classement de membres. Il ne montre que ce que le classement a le droit

@@ -1,6 +1,6 @@
 <template>
   <!-- Série de jours joués (feature 017, US2) : jours, gels gagnés, record. -->
-  <section class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+  <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4">
     <h2 class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
       <font-awesome-icon icon="fa-solid fa-fire" :class="serie.jours > 0 ? 'text-af-orange' : 'text-af-atone-2'" />
       Ma série

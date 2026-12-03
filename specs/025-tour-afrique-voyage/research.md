@@ -13,6 +13,8 @@ Décisions de la phase 0. Chaque entrée : décision, raison, alternatives écar
 
 **Raison** : la règle du jeu est que la bonne réponse ne part jamais avant la réponse. Une étape tire 5 épreuves du même pays : un souvenir « thiéboudienne » montré après la 1ʳᵉ réponse soufflerait une 3ᵉ épreuve « Quel est le plat national du Sénégal ? » ; « Bonjour, en bambara » soufflerait « Quelle langue parle-t-on surtout au Mali ? ». Retarder au bilan règle les deux sans filtrage sémantique fragile. Pour la photo, l'exclusion par site est exacte et bon marché (une condition de plus dans le tirage existant).
 
+5. Toute épreuve dont la bonne réponse est **le pays de l'étape lui-même** est écartée (« De quel pays vient ce plat ? », « Désignez sur la carte le pays dont la capitale est Bamako », « Lequel est le plus peuplé ? » quand le pays est parmi les choix). Mesuré sur le Mali : environ deux tiers des épreuves jouables étaient dans ce cas ; aucun des 55 pays ne passe sous le seuil de 5 épreuves. La même règle vaut pour la Journée d'un pays.
+
 **Alternatives écartées** : filtrer les épreuves dont la réponse ressemble au nom d'un souvenir (fragile, faux positifs) ; ne jamais montrer de photo de site (perd l'essentiel de l'immersion) ; montrer le souvenir déballé après chaque bonne réponse (fuite démontrée ci-dessus).
 
 ## R2. Passeport et sac : calculés, pas stockés

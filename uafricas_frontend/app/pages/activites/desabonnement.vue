@@ -42,9 +42,9 @@ onMounted(async () => {
     <div class="mx-auto flex max-w-xl flex-col gap-4 py-10">
       <h1 class="text-[24px]/[1.3] font-bold text-af-encre">E-mails du jeu</h1>
 
-      <div v-if="etat === 'chargement'" class="h-28 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-if="etat === 'chargement'" class="h-28 animate-pulse rounded-lg bg-af-bordure" />
 
-      <div v-else-if="etat === 'fait'" class="flex gap-4 rounded-[10px] border border-af-bordure bg-af-surface px-5 py-6" role="status">
+      <div v-else-if="etat === 'fait'" class="flex gap-4 rounded-lg border border-af-bordure bg-af-surface px-5 py-6" role="status">
         <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 text-2xl text-af-vert" />
         <div>
           <p class="text-[15px]/[1.6] text-af-encre">
@@ -54,7 +54,7 @@ onMounted(async () => {
         </div>
       </div>
 
-      <div v-else class="flex gap-4 rounded-[10px] border border-af-live/40 bg-af-surface px-5 py-6" role="alert">
+      <div v-else class="flex gap-4 rounded-lg border border-af-live/40 bg-af-surface px-5 py-6" role="alert">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-0.5 text-2xl text-af-live" />
         <div>
           <p class="text-[15px]/[1.6] text-af-encre">

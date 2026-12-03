@@ -61,6 +61,9 @@ const messagePhase = (e: EditionMemoireAPI) => {
   return ''
 }
 
+/** L'édition où l'on peut encore participer ou voter : l'appel de l'en-tête. */
+const editionOuverte = computed(() => (editions.value ?? []).find(e => !terminee(e) && e.phase !== 'deliberation') ?? null)
+
 const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
 </script>
 
@@ -76,34 +79,54 @@ const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
       />
     </template>
 
+    <!-- Rail : l'idée en deux lignes et la règle, hors du chemin de la galerie. -->
+    <template #rail>
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-idee">
+        <h2 id="titre-idee" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-book-open" class="text-af-chocolat" /> L'idée
+        </h2>
+        <p class="text-[13px]/[1.55] text-af-corps">
+          Une photo jaunie, un portrait d'aïeul, un mariage au village : une fois par an, chaque famille partage une image, son année et son histoire.
+        </p>
+      </section>
+      <JeuRailAffrontements
+        actuel="/activites/concours"
+        :astuces="['Déposez une photo ancienne de votre famille, avec son année et son récit.', 'Un jury et le public désignent chacun leurs lauréats.', 'Toutes les photos publiées restent ici, édition après édition.']"
+      />
+    </template>
+
     <div class="flex flex-col gap-10 pb-24">
-      <header class="flex flex-col gap-3">
-        <p class="text-[13px]/[1.3] font-bold uppercase tracking-wide text-af-atone">Concours annuel · galerie permanente</p>
-        <h1 class="text-[26px]/[1.25] font-bold text-af-encre">{{ TITRE }}</h1>
-        <div class="flex max-w-3xl flex-col gap-2 text-[16px]/[1.6] text-af-corps">
-          <p>
-            Une photo jaunie au fond d'un tiroir, un portrait d'aïeul, un mariage au village : chaque famille garde des
-            images qui racontent une histoire. Une fois par an, la communauté les partage, avec l'année où elles ont été
-            prises et le récit de ce qu'elles montrent.
-          </p>
-          <p>
-            Un jury et le public désignent leurs lauréats ; toutes les photos publiées restent ensuite ici, édition après
-            édition, pour que ces mémoires ne se perdent pas.
-          </p>
-        </div>
-      </header>
+      <JeuEnTeteJeu
+        sur-titre="Concours annuel · galerie permanente"
+        :titre="TITRE"
+        accroche="Les photos anciennes et les récits des familles africaines, gardés pour ne pas se perdre."
+        :images="['/medias-jeu/visites/sn-goree-ruelle.jpg', '/medias-jeu/culture/bogolan.jpg']"
+        :regles="['Une photo de famille', 'Son année, son récit', 'Jury et public']"
+        :stats="editions?.length ? [{ valeur: editions.length, libelle: editions.length > 1 ? 'éditions' : 'édition' }] : []"
+      >
+        <template v-if="editionOuverte" #action>
+          <JeuBoutonJeu :icone="appelAction(editionOuverte).icone" :vers="`/activites/concours/${editionOuverte.id}`">
+            {{ appelAction(editionOuverte).libelle }}
+          </JeuBoutonJeu>
+        </template>
+      </JeuEnTeteJeu>
 
       <div v-if="status === 'pending'" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div v-for="i in 3" :key="i" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="i in 3" :key="i" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <p v-else-if="error" class="text-[14px]/[1.4] text-af-live" role="alert">
         La galerie n'a pas pu être chargée. Réessayez dans un instant.
       </p>
 
-      <p v-else-if="!editions?.length" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        La première édition n'a pas encore commencé. Revenez bientôt !
-      </p>
+      <JeuEtatVide
+        v-else-if="!editions?.length"
+        humeur="accueil"
+        titre="La première édition arrive bientôt."
+        texte="Ouvrez vos albums dès maintenant : une photo ancienne, son année, et l'histoire que votre famille en raconte."
+      >
+        <JeuBoutonJeu variante="contour" icone="fa-solid fa-camera" vers="/activites/concours">Les autres concours</JeuBoutonJeu>
+      </JeuEtatVide>
 
       <template v-else>
         <section
@@ -125,12 +148,12 @@ const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
           <!-- Édition en cours : on y participe ou on y vote sur la page du concours. -->
           <div
             v-if="!terminee(e)"
-            class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5 sm:flex-row sm:items-center sm:justify-between"
+            class="flex flex-col items-start gap-3 rounded-lg border-2 border-af-encre/10 bg-af-surface p-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <p class="text-[15px]/[1.5] text-af-encre">{{ messagePhase(e) }}</p>
-            <AfricansBouton :vers="`/activites/concours/${e.id}`" :icone="appelAction(e).icone" class="shrink-0">
+            <p class="text-[15px]/[1.5] font-semibold text-af-encre">{{ messagePhase(e) }}</p>
+            <JeuBoutonJeu :vers="`/activites/concours/${e.id}`" :icone="appelAction(e).icone" class="shrink-0">
               {{ appelAction(e).libelle }}
-            </AfricansBouton>
+            </JeuBoutonJeu>
           </div>
 
           <template v-else>
@@ -142,7 +165,7 @@ const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
                   Prix du jury
                 </h3>
                 <ol class="flex flex-col gap-3" role="list">
-                  <li v-for="p in prixJury(e)" :key="`j-${p.id}`" class="flex gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-3">
+                  <li v-for="p in prixJury(e)" :key="`j-${p.id}`" class="flex gap-3 rounded-lg border border-af-bordure bg-af-surface p-3">
                     <JeuMediaParticipation :participation="p" :alt="p.legende ?? `Photo lauréate du jury, ${ordinal(p.place_jury!)} prix`" classe-cadre="size-24 shrink-0 rounded-lg" />
                     <div class="flex min-w-0 flex-col gap-1">
                       <p class="flex items-center gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
@@ -162,7 +185,7 @@ const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
                   Prix du public
                 </h3>
                 <ol class="flex flex-col gap-3" role="list">
-                  <li v-for="p in prixPublic(e)" :key="`p-${p.id}`" class="flex gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-3">
+                  <li v-for="p in prixPublic(e)" :key="`p-${p.id}`" class="flex gap-3 rounded-lg border border-af-bordure bg-af-surface p-3">
                     <JeuMediaParticipation :participation="p" :alt="p.legende ?? `Photo lauréate du public, ${ordinal(p.rang!)} prix`" classe-cadre="size-24 shrink-0 rounded-lg" />
                     <div class="flex min-w-0 flex-col gap-1">
                       <p class="flex items-center gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
@@ -187,7 +210,7 @@ const annee = (iso: string | null) => (iso ? new Date(iso).getFullYear() : null)
               <p v-if="!e.participations.length" class="text-[14px]/[1.5] text-af-corps">Aucune photo publiée pour cette édition.</p>
               <ul v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
                 <li v-for="p in e.participations" :key="p.id">
-                  <figure class="flex h-full flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+                  <figure class="flex h-full flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
                     <JeuMediaParticipation
                       :participation="p"
                       :alt="p.legende ?? `Photo de famille partagée par ${auteur(p)}`"

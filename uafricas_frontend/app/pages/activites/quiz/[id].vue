@@ -135,8 +135,8 @@ const dateDebut = computed(() => etat.value
     </template>
 
     <div class="flex flex-col gap-5 pb-24">
-      <div v-if="chargement" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
-      <p v-else-if="!etat" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+      <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
+      <p v-else-if="!etat" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
         {{ erreur || 'Ce quiz est introuvable.' }}
       </p>
       <template v-else>
@@ -149,7 +149,7 @@ const dateDebut = computed(() => etat.value
         </header>
 
         <!-- Avant le coup d'envoi. -->
-        <section v-if="etat.phase === 'attente'" class="flex flex-col items-center gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-6 text-center">
+        <section v-if="etat.phase === 'attente'" class="flex flex-col items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-6 text-center">
           <p class="text-[14px]/[1.4] text-af-corps">Coup d'envoi {{ dateDebut }}</p>
           <p class="text-[40px]/[1] font-bold tabular-nums text-af-encre">{{ formatChrono(restant(etat.debut_at)) }}</p>
           <p v-if="etat.moi?.inscrit" class="rounded-full bg-af-vert/10 px-3 py-1 text-[14px]/[1.4] font-semibold text-af-vert">
@@ -201,7 +201,7 @@ const dateDebut = computed(() => etat.value
         <p v-if="erreur" class="text-center text-[13px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
         <!-- Fin. -->
-        <section v-if="etat.phase === 'termine' && etat.resultat" class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5">
+        <section v-if="etat.phase === 'termine' && etat.resultat" class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-5">
           <h2 class="text-center text-[18px]/[1.3] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-chocolat" />
             {{ etat.resultat.vainqueurs.length > 1 ? 'Les champions' : etat.resultat.vainqueurs.length ? 'Le champion' : 'Aucun vainqueur' }}
@@ -222,12 +222,12 @@ const dateDebut = computed(() => etat.value
             </ol>
           </div>
         </section>
-        <p v-else-if="etat.phase === 'annule'" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+        <p v-else-if="etat.phase === 'annule'" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
           Ce quiz a été annulé.
         </p>
 
         <!-- Les survivants par pays, pendant le quiz. -->
-        <section v-if="(etat.phase === 'question' || etat.phase === 'revelation') && etat.survivants_par_pays.length" class="rounded-[10px] border border-af-bordure bg-af-surface p-4">
+        <section v-if="(etat.phase === 'question' || etat.phase === 'revelation') && etat.survivants_par_pays.length" class="rounded-lg border border-af-bordure bg-af-surface p-4">
           <h2 class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">Encore en lice, par pays</h2>
           <ul class="flex flex-wrap gap-2">
             <li v-for="p in etat.survivants_par_pays" :key="p.pays" class="rounded-full bg-af-fond px-3 py-1 text-[13px]/[1.4] text-af-corps">

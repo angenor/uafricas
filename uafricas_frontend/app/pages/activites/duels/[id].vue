@@ -132,6 +132,28 @@ watch(signal, () => {
   if (dernierSignal.value?.duel_id === id.value) charger()
 })
 onMounted(charger)
+
+// ── Arène ─────────────────────────────────────────────────────────────────
+const termine = computed(() => duel.value?.etat === 'termine')
+const ouvert = computed(() => !!duel.value && !['termine', 'refuse', 'annule', 'expire'].includes(duel.value.etat))
+const monNom = computed(() => userStore.user ? `${userStore.user.prenom} ${userStore.user.nom}` : 'Vous')
+const cotes = computed(() => {
+  const d = duel.value
+  if (!d) return []
+  return [
+    { cle: 'moi', libelle: 'Vous', nom: monNom.value, photo: urlMedia(userStore.user?.photo_url), partie: d.ma_partie, gagne: !!d.vainqueur_id && d.vainqueur_id === moiId.value },
+    { cle: 'lui', libelle: d.adversaire?.prenom ?? 'Adversaire', nom: nomAdversaire.value, photo: urlMedia(d.adversaire?.photoUrl), partie: d.sa_partie, gagne: !!d.vainqueur_id && d.vainqueur_id !== moiId.value },
+  ]
+})
+const statsEnTete = computed(() => {
+  const d = duel.value
+  if (!d) return []
+  return [
+    ...(d.nombre_epreuves ? [{ valeur: d.nombre_epreuves, libelle: 'questions' }] : []),
+    ...(ouvert.value ? [{ valeur: dureeRestante(d.echeance_at), libelle: 'pour jouer' }] : []),
+    ...(termine.value && d.mon_gain > 0 ? [{ valeur: `+${d.mon_gain}`, libelle: 'score gagné' }] : []),
+  ]
+})
 </script>
 
 <template>
@@ -146,77 +168,93 @@ onMounted(charger)
       />
     </template>
 
-    <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-24">
-      <div v-if="chargement" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+    <template #rail>
+      <JeuRailAffrontements
+        actuel="/activites/duels"
+        :astuces="[
+          'Le score de l\'autre reste caché tant que le duel n\'est pas fini.',
+          'Même série pour les deux : à égalité de bonnes réponses, le plus rapide gagne.',
+          'Au-delà du nombre de duels comptés du jour, un duel reste amical.',
+        ]"
+      />
+    </template>
 
-      <p
-        v-else-if="!duel"
-        class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps"
-      >
-        {{ erreur || 'Ce duel est introuvable.' }}
-      </p>
+    <div class="flex flex-col gap-6 pb-24">
+      <div v-if="chargement" class="h-72 animate-pulse rounded-[22px] bg-af-bordure" />
+
+      <JeuEtatVide v-else-if="!duel" titre="Ce duel a quitté l'arène." :texte="erreur || 'Il est introuvable.'">
+        <JeuBoutonJeu icone="fa-solid fa-hand-fist" vers="/activites/duels">Mes duels</JeuBoutonJeu>
+      </JeuEtatVide>
 
       <template v-else>
-        <section class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
-          <div class="flex flex-wrap items-center gap-4">
-            <AfricansAvatar :nom="nomAdversaire" :src="urlMedia(duel.adversaire?.photoUrl) ?? undefined" :taille="56" />
-            <div class="min-w-0 flex-1">
-              <h1 class="text-[22px]/[1.3] font-bold text-af-encre">Duel contre {{ nomAdversaire }}</h1>
-              <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-                <template v-if="duel.mode === 'direct'"><strong class="text-af-chocolat">En direct</strong> · </template>
-                {{ duel.module_libelle }}
-                <template v-if="duel.nombre_epreuves"> · {{ duel.nombre_epreuves }} épreuves</template>
-                <template v-if="!['termine', 'refuse', 'annule', 'expire'].includes(duel.etat)">
-                  · plus que {{ dureeRestante(duel.echeance_at) }}
-                </template>
-              </p>
-            </div>
-          </div>
-
-          <p
-            v-if="!duel.compte"
-            class="mt-4 flex items-center gap-2 rounded-lg border border-af-bordure bg-af-fond px-4 py-3 text-[14px]/[1.5] text-af-corps"
-          >
-            <font-awesome-icon icon="fa-solid fa-circle-info" class="text-af-chocolat" />
-            Duel amical : le nombre de duels comptés du jour est atteint, celui-ci ne rapporte rien.
-          </p>
-
-          <p class="mt-4 text-[16px]/[1.5] font-bold" :class="duel.vainqueur_id && duel.vainqueur_id === moiId ? 'text-af-vert' : 'text-af-encre'">
-            {{ statut }}
-          </p>
-
-          <p v-if="erreur" class="mt-3 text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
-
-          <div class="mt-5 flex flex-wrap gap-3">
+        <JeuEnTeteJeu
+          :sur-titre="`${duel.mode === 'direct' ? 'Duel en direct' : 'Duel'} · ${duel.module_libelle}`"
+          :titre="`Vous contre ${duel.adversaire?.prenom ?? 'votre adversaire'}`"
+          :accroche="statut || undefined"
+          :images="['/medias-jeu/culture/talking-drum.jpg']"
+          :stats="statsEnTete"
+        >
+          <template #action>
             <template v-if="duel.etat === 'propose' && !duel.je_propose">
-              <AfricansBouton icone="fa-solid fa-check" :desactive="occupe" @click="agir(() => accepter(duel!.id))">
-                Accepter
-              </AfricansBouton>
-              <AfricansBouton variante="secondaire" :desactive="occupe" @click="agir(() => refuser(duel!.id))">
-                Refuser
-              </AfricansBouton>
+              <JeuBoutonJeu icone="fa-solid fa-check" :desactive="occupe" @click="agir(() => accepter(duel!.id))">Accepter</JeuBoutonJeu>
+              <JeuBoutonJeu variante="blanc" :desactive="occupe" @click="agir(() => refuser(duel!.id))">Refuser</JeuBoutonJeu>
             </template>
-            <AfricansBouton
+            <JeuBoutonJeu
               v-else-if="duel.etat === 'propose' && duel.je_propose"
-              variante="secondaire"
+              variante="blanc"
               :desactive="occupe"
               @click="agir(() => annuler(duel!.id))"
             >
               Annuler le défi
-            </AfricansBouton>
-            <AfricansBouton
-              v-if="convertible"
-              icone="fa-solid fa-rotate-right"
-              :desactive="occupe"
-              @click="rouvrirEnDiffere"
-            >
+            </JeuBoutonJeu>
+            <JeuBoutonJeu v-if="convertible" icone="fa-solid fa-rotate-right" :desactive="occupe" @click="rouvrirEnDiffere">
               Transformer en duel différé
-            </AfricansBouton>
-            <AfricansBouton v-if="peutJouer" icone="fa-solid fa-play" :desactive="occupe" @click="lancer">
+            </JeuBoutonJeu>
+            <JeuBoutonJeu v-if="peutJouer" icone="fa-solid fa-play" :desactive="occupe" @click="lancer">
               {{ duel.ma_partie ? 'Reprendre ma partie' : 'Jouer ma partie' }}
-            </AfricansBouton>
-          </div>
-        </section>
+            </JeuBoutonJeu>
+            <JeuBoutonJeu v-if="termine" variante="blanc" icone="fa-solid fa-hand-fist" vers="/activites/duels">Nouveau duel</JeuBoutonJeu>
+            <p v-if="erreur" class="w-full text-[14px]/[1.4] font-semibold text-af-or" role="alert">{{ erreur }}</p>
+          </template>
+
+          <!-- Le face-à-face : les deux joueurs, leurs scores une fois le duel fini. -->
+          <template #scene>
+            <div class="relative grid w-full grid-cols-2 gap-3">
+              <div
+                v-for="c in cotes"
+                :key="c.cle"
+                class="flex flex-col items-center gap-2 rounded-[18px] px-3 py-5 text-center"
+                :class="c.gagne ? 'bg-af-or/20 ring-2 ring-af-or' : 'bg-white/10'"
+              >
+                <span class="relative rounded-full bg-af-surface ring-4 ring-white/80">
+                  <AfricansAvatar :nom="c.nom" :src="c.photo ?? undefined" :taille="72" />
+                  <span v-if="c.gagne" class="absolute -top-3 left-1/2 -translate-x-1/2 text-[22px] text-af-or drop-shadow" aria-label="Vainqueur">
+                    <font-awesome-icon icon="fa-solid fa-crown" />
+                  </span>
+                </span>
+                <span class="w-full truncate text-[15px] font-extrabold">{{ c.libelle }}</span>
+                <template v-if="termine">
+                  <span v-if="c.partie" class="text-[34px]/[1] font-extrabold tabular-nums">{{ c.partie.bonnes }}<span class="text-[16px] text-white/60">/{{ duel.nombre_epreuves }}</span></span>
+                  <span v-if="c.partie" class="text-[12.5px] font-semibold text-white/75"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mr-1" />{{ duree(c.partie.temps_total_ms) }}</span>
+                  <span v-else class="text-[13px] text-white/70">n'a pas joué à temps</span>
+                </template>
+                <span v-else class="rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-bold">
+                  <template v-if="c.cle === 'moi'">{{ jAiFini ? 'a joué' : peutJouer ? 'à vous !' : 'prêt' }}</template>
+                  <template v-else>{{ duel.etat === 'propose' ? (duel.je_propose ? 'doit accepter' : 'vous défie') : '?' }}</template>
+                </span>
+              </div>
+              <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-[#14131C] bg-af-orange text-[16px] font-extrabold text-af-encre" aria-hidden="true">VS</span>
+            </div>
+          </template>
+        </JeuEnTeteJeu>
+
+        <p
+          v-if="!duel.compte"
+          class="flex items-center gap-2.5 rounded-[14px] border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.5] text-af-corps"
+        >
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-handshake" /></span>
+          Duel amical : le plafond de duels comptés du jour est atteint, celui-ci ne rapporte rien.
+        </p>
 
         <!-- Duel direct : la salle, au même moment pour les deux -->
         <JeuDuelDirectSalle
@@ -225,28 +263,6 @@ onMounted(charger)
           :adversaire-nom="duel.adversaire?.prenom ?? nomAdversaire"
           @termine="charger"
         />
-
-        <!-- Résultat : les deux parties, une fois le duel terminé -->
-        <section v-if="duel.etat === 'termine'" class="grid gap-4 sm:grid-cols-2">
-          <div
-            v-for="(partie, index) in [duel.ma_partie, duel.sa_partie]"
-            :key="index"
-            class="rounded-[10px] border bg-af-surface p-5"
-            :class="partie && partie.utilisateur_id === duel.vainqueur_id ? 'border-af-vert' : 'border-af-bordure'"
-          >
-            <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ index === 0 ? 'Vous' : nomAdversaire }}</p>
-            <template v-if="partie">
-              <p class="mt-2 text-[28px]/[1.2] font-bold text-af-encre">
-                {{ partie.bonnes }}<span class="text-[15px] font-normal text-af-atone"> / {{ duel.nombre_epreuves }}</span>
-              </p>
-              <p class="text-[13px]/[1.4] text-af-atone">en {{ duree(partie.temps_total_ms) }}</p>
-            </template>
-            <p v-else class="mt-2 text-[14px]/[1.5] text-af-atone">N'a pas joué à temps.</p>
-          </div>
-          <p v-if="duel.mon_gain > 0" class="text-[14px]/[1.5] text-af-corps sm:col-span-2">
-            Ce duel vous rapporte <strong class="text-af-vert">+{{ duel.mon_gain }}</strong> de score.
-          </p>
-        </section>
       </template>
     </div>
   </NuxtLayout>

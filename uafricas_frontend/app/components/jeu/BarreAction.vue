@@ -100,7 +100,7 @@
         <button
           ref="bouton"
           type="button"
-          class="h-14 w-full rounded-2xl border-b-4 text-[17px] font-extrabold tracking-[0.01em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed sm:w-64"
+          class="h-14 w-full rounded-lg text-[17px] font-extrabold tracking-[0.01em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed sm:w-64"
           :class="classesBouton"
           :disabled="envoi || (!correction && !pret)"
           @click="correction ? $emit('continuer') : $emit('valider')"

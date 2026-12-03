@@ -45,7 +45,20 @@ const props = withDefaults(defineProps<{
   classePays?: (iso: string) => string | undefined
   /** Texte de la bulle quand `libelleBulle` ne dit rien. Défaut : « Aucun avis ». */
   bulleVide?: string
+  /**
+   * Ne jamais écrire le nom du pays survolé, pour un jeu où il faut le trouver
+   * (Pose le pays, puzzle) : la bulle ne garde que `libelleBulle` et disparaît
+   * s'il ne dit rien.
+   */
+  masquerNoms?: boolean
+  /**
+   * Pas d'assombrissement du pays survolé (puzzle) : sur une région de teinte
+   * uniforme, sans frontières, il dessinerait la forme exacte du pays.
+   */
+  survolNeutre?: boolean
 }>(), {
+  masquerNoms: false,
+  survolNeutre: false,
   couleur: undefined,
   libelleBulle: undefined,
   cliquableAZero: false,
@@ -174,7 +187,7 @@ const couleurChaleur = couleurChaleurAvis
 const getMapColor = (id: string): string => {
   const iso = id.toLowerCase()
   const compte = compteFor(iso)
-  const isHovered = hoveredCountry.value?.id.toLowerCase() === iso
+  const isHovered = !props.survolNeutre && hoveredCountry.value?.id.toLowerCase() === iso
   const isSelected = props.selectedIso === iso
 
   if (isSelected) return '#A54A1C' // af-chocolat
@@ -233,18 +246,18 @@ const bulle = (id: string): string | null => {
     <!-- Tooltip -->
     <Transition name="map-fade">
       <div
-        v-if="hoveredCountry"
+        v-if="hoveredCountry && (!masquerNoms || bulle(hoveredCountry.id))"
         class="map-tooltip"
         :class="{ 'map-tooltip-clickable': estCliquable(hoveredCountry.id) }"
         :style="{ left: mousePos.x + 15 + 'px', top: mousePos.y - 10 + 'px' }"
       >
-        <span class="font-semibold">
+        <span v-if="!masquerNoms" class="font-semibold">
           {{ NOMS_PAYS_FR[hoveredCountry.id.toLowerCase()] || hoveredCountry.name }}
         </span>
         <span v-if="bulle(hoveredCountry.id)" class="text-xs opacity-80">
           {{ bulle(hoveredCountry.id) }}
         </span>
-        <span v-else class="text-xs opacity-70">{{ bulleVide }}</span>
+        <span v-else-if="!masquerNoms" class="text-xs opacity-70">{{ bulleVide }}</span>
       </div>
     </Transition>
   </div>

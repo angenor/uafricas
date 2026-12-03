@@ -42,7 +42,7 @@ const LIBELLES: Record<HumeurGriot, string> = {
     <p
       v-if="props.phrase"
       aria-live="polite"
-      class="relative mb-3 max-w-md rounded-2xl rounded-bl-sm border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.45] text-af-encre shadow-sm"
+      class="relative mb-3 max-w-md rounded-lg rounded-bl-sm border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.45] text-af-encre shadow-sm"
     >
       {{ props.phrase }}
     </p>

@@ -103,14 +103,14 @@ onMounted(charger)
         </template>
       </JeuEnTeteJeu>
 
-      <p v-if="message" class="rounded-[10px] border border-af-vert/40 bg-af-vert/5 px-4 py-3 text-[14px]/[1.5] text-af-encre">
+      <p v-if="message" class="rounded-lg border border-af-vert/40 bg-af-vert/5 px-4 py-3 text-[14px]/[1.5] text-af-encre">
         {{ message }}
       </p>
-      <p v-if="erreur" class="rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live" role="alert">
+      <p v-if="erreur" class="rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live" role="alert">
         {{ erreur }}
       </p>
 
-      <div v-if="chargement" class="h-64 animate-pulse rounded-[18px] bg-af-bordure" />
+      <div v-if="chargement" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       <JeuEtatVide
         v-else-if="duels && !duels.a_repondre.length && !duels.a_jouer.length && !duels.en_attente.length && !duels.termines.length"
         humeur="accueil"

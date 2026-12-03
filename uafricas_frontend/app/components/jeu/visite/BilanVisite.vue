@@ -28,7 +28,7 @@
     <!-- Le tampon du carnet de voyage. -->
     <div
       v-if="bilan.premiere_completion"
-      class="flex items-center gap-3 rounded-2xl border-2 border-dashed border-af-chocolat/50 bg-af-chocolat/[0.06] px-4 py-3 text-left"
+      class="flex items-center gap-3 rounded-lg border-2 border-dashed border-af-chocolat/50 bg-af-chocolat/[0.06] px-4 py-3 text-left"
     >
       <span class="grid size-12 shrink-0 -rotate-12 place-items-center rounded-full border-[3px] border-af-chocolat text-[18px] text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-compass" />

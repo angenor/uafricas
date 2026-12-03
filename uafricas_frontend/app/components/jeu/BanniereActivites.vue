@@ -22,8 +22,7 @@
     </div>
     <!-- Voile : sombre à gauche pour le texte, s'ouvre vers la droite pour
          laisser voir les photos. -->
-    <div class="absolute inset-0 bg-linear-to-r from-black/85 via-black/60 to-black/10" aria-hidden="true" />
-    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-black/50 to-transparent" aria-hidden="true" />
+    <div class="absolute inset-0 bg-black/60" aria-hidden="true" />
 
     <div class="relative mx-auto flex min-h-[300px] max-w-af-conteneur flex-col justify-center gap-4 px-6 py-10 sm:min-h-[340px]">
       <p class="text-[12px] font-bold tracking-[0.14em] text-af-orange uppercase">55 pays · un seul terrain de jeu</p>
@@ -34,7 +33,7 @@
         <li
           v-for="p in pastilles"
           :key="p.texte"
-          class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[13px] font-bold text-white ring-1 ring-white/25 backdrop-blur-sm"
+          class="inline-flex items-center gap-2 rounded-full bg-black/50 px-3.5 py-1.5 text-[13px] font-bold text-white ring-1 ring-white/25"
         >
           <font-awesome-icon :icon="p.icone" :class="p.couleur" />
           {{ p.texte }}
@@ -44,7 +43,7 @@
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <NuxtLink
           :to="cta.vers"
-          class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-extrabold text-af-encre shadow-[0_4px_0_rgb(0_0_0/0.35)] transition hover:brightness-110 active:translate-y-0.5 active:shadow-[0_2px_0_rgb(0_0_0/0.35)]"
+          class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition hover:brightness-110 active:translate-y-0.5"
         >
           <font-awesome-icon icon="fa-solid fa-play" />
           {{ cta.libelle }}

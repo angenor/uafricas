@@ -17,10 +17,10 @@
     <ol class="grid grid-cols-7 gap-1.5 sm:gap-2" aria-label="Votre semaine de défis">
       <li v-for="j in jours" :key="j.date" class="flex flex-col items-center gap-1">
         <span
-          class="grid aspect-square w-full max-w-14 place-items-center rounded-xl text-[18px] sm:text-[20px]"
+          class="grid aspect-square w-full max-w-14 place-items-center rounded-lg text-[18px] sm:text-[20px]"
           :class="{
-            'bg-linear-160 from-[#ffb36b] to-af-orange text-white shadow-[0_3px_0_#c45a1c]': j.etat === 'fait',
-            'border-[3px] border-af-orange bg-af-surface text-af-chocolat motion-safe:animate-pulse': j.etat === 'aujourdhui',
+            'bg-af-chocolat text-white': j.etat === 'fait',
+            'border-[3px] border-af-orange bg-af-surface text-af-chocolat': j.etat === 'aujourdhui',
             'bg-af-bordure/40': j.etat === 'manque',
             'bg-af-bordure/30 text-af-atone-2': j.etat === 'futur',
           }"

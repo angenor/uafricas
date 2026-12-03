@@ -3,9 +3,9 @@
        un match par case. On vote d'un tap dans un match ouvert ; les voix ne
        se montrent qu'après son vote, ou une fois le match tranché. -->
   <section class="flex flex-col gap-3">
-    <div v-if="chargement" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+    <div v-if="chargement" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
     <p v-else-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
-    <p v-else-if="!tableau || !tableau.tours.length" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-6 text-center text-[14px]/[1.5] text-af-corps">
+    <p v-else-if="!tableau || !tableau.tours.length" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-6 text-center text-[14px]/[1.5] text-af-corps">
       Le tableau sera constitué à l'ouverture du tournoi.
     </p>
 
@@ -17,7 +17,7 @@
             <article
               v-for="m in t.matchs"
               :key="m.id"
-              class="flex flex-col gap-1.5 rounded-[10px] border bg-af-surface p-2"
+              class="flex flex-col gap-1.5 rounded-lg border bg-af-surface p-2"
               :class="m.ouvert ? 'border-af-chocolat' : 'border-af-bordure'"
             >
               <template v-for="cote in ([['a', m.a, m.voix_a], ['b', m.b, m.voix_b]] as const)" :key="cote[0]">

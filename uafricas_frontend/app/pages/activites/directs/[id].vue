@@ -112,8 +112,8 @@ const dateDebut = computed(() => detail.value
     </template>
 
     <div class="flex flex-col gap-5 pb-24">
-      <div v-if="chargement" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
-      <p v-else-if="!detail || !etat" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+      <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
+      <p v-else-if="!detail || !etat" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
         {{ erreur || 'Ce match est introuvable.' }}
       </p>
       <template v-else>
@@ -131,7 +131,7 @@ const dateDebut = computed(() => detail.value
           :createur-b="detail.match.createur_b"
         />
 
-        <section class="rounded-[10px] border border-af-bordure bg-af-surface p-4 sm:p-5">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-4 sm:p-5">
           <JeuBarreScoreDirect
             :match="detail.match"
             :etat="etat"
@@ -150,7 +150,7 @@ const dateDebut = computed(() => detail.value
           Score seul (sans vidéo, pour économiser les données)
         </label>
 
-        <details class="rounded-[10px] border border-af-bordure bg-af-surface p-4 text-[14px]/[1.5] text-af-corps">
+        <details class="rounded-lg border border-af-bordure bg-af-surface p-4 text-[14px]/[1.5] text-af-corps">
           <summary class="cursor-pointer font-semibold text-af-encre">Comment ça marche ?</summary>
           <ul class="mt-2 list-disc space-y-1 pl-5">
             <li>Chaque membre soutient un camp, une seule fois par match. C'est gratuit.</li>

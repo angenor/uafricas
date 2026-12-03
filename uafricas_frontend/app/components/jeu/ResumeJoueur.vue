@@ -1,5 +1,5 @@
 <template>
-  <section class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
+  <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
     <dl class="grid grid-cols-2 gap-4 sm:grid-cols-4">
       <div class="rounded-lg bg-af-fond p-4">
         <dt class="text-[13px]/[1.4] text-af-atone">Score total</dt>

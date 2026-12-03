@@ -83,13 +83,13 @@ onMounted(async () => {
             <figure
               v-for="(photo, i) in [manche.tenant, manche.challenger]"
               :key="photo.photo_id"
-              class="relative m-0 aspect-[4/5] overflow-hidden rounded-[14px] border-[3px] border-white"
+              class="relative m-0 aspect-[4/5] overflow-hidden rounded-lg border-[3px] border-white"
             >
               <img :src="urlMedia(photo.vignette_url) ?? ''" :alt="photo.libelle" class="size-full object-cover">
               <span v-if="i === 0" class="absolute top-2 left-2 rounded-full bg-af-or px-2 py-0.5 text-[11px] font-extrabold text-[#3a2200]">
                 <font-awesome-icon icon="fa-solid fa-crown" /> tenant · {{ photo.serie }} manche{{ photo.serie > 1 ? 's' : '' }}
               </span>
-              <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent p-2 text-[12.5px] font-bold">{{ photo.libelle }}</figcaption>
+              <figcaption class="absolute inset-x-0 bottom-0 bg-black/70 p-2 text-[12.5px] font-bold">{{ photo.libelle }}</figcaption>
             </figure>
             <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-white bg-af-orange text-[17px] font-extrabold text-af-encre" aria-hidden="true">VS</span>
           </NuxtLink>
@@ -104,7 +104,7 @@ onMounted(async () => {
           En jeu maintenant
         </h2>
         <div v-if="chargement" class="grid gap-4 sm:grid-cols-2">
-          <div v-for="i in 2" :key="i" class="h-60 animate-pulse rounded-[18px] bg-af-bordure" />
+          <div v-for="i in 2" :key="i" class="h-60 animate-pulse rounded-lg bg-af-bordure" />
         </div>
         <JeuEtatVide
           v-else-if="!enCours.length"
@@ -118,7 +118,7 @@ onMounted(async () => {
           <li v-for="b in enCours" :key="b.id">
             <NuxtLink
               :to="`/activites/batailles/${b.id}`"
-              class="group flex h-full flex-col overflow-hidden rounded-[18px] border-2 border-af-encre/10 bg-af-surface shadow-[0_6px_0_rgb(0_0_0/0.08)] transition hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_rgb(0_0_0/0.08)] motion-reduce:transition-none"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition hover:-translate-y-1 active:translate-y-1 motion-reduce:transition-none"
             >
               <div class="relative grid h-40 grid-cols-2 gap-0.5 bg-af-encre">
                 <img v-for="(v, i) in b.vignettes.slice(0, 2)" :key="i" :src="urlMedia(v) ?? ''" alt="" loading="lazy" class="size-full object-cover" :class="b.vignettes.length === 1 ? 'col-span-2' : ''">
@@ -149,13 +149,13 @@ onMounted(async () => {
           <li v-for="b in terminees" :key="b.id">
             <NuxtLink
               :to="`/activites/batailles/${b.id}`"
-              class="flex items-center gap-3 rounded-[16px] border border-af-bordure bg-af-surface p-2.5 pr-4 transition hover:border-af-chocolat/50 hover:shadow-md"
+              class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-2.5 pr-4 transition hover:border-af-chocolat/50 hover:shadow-md"
             >
               <span class="relative shrink-0">
                 <img
                   :src="urlMedia(champions.find(c => c.id === b.id)?.champion?.vignette_url ?? b.vignettes[0]) ?? ''"
                   alt=""
-                  class="size-16 rounded-xl object-cover"
+                  class="size-16 rounded-lg object-cover"
                   loading="lazy"
                 >
                 <span class="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full bg-af-or text-[12px] text-[#3a2200] ring-2 ring-af-surface" aria-hidden="true">

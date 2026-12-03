@@ -28,6 +28,8 @@ let cases = new Int8Array(0)
 let silhouette = new Uint8Array(0)
 let curseur = 0
 const canvas = ref<HTMLCanvasElement | null>(null)
+const plateau = ref<HTMLElement | null>(null)
+const ZOOM_MAX = 16
 const zoom = ref(4)
 const selection = ref<{ x: number, y: number } | null>(null)
 const couleur = ref(5)
@@ -83,9 +85,10 @@ const charger = async () => {
   chargement.value = false
   await nextTick()
   dessinerTout()
-  // Zoom de départ : la fresque entière dans la largeur disponible.
-  const dispo = (canvas.value?.parentElement?.clientWidth ?? 600) - 4
-  zoom.value = Math.max(1, Math.min(8, Math.floor(dispo / f.fresque.largeur)))
+  // Zoom de départ : la fresque entière dans la largeur ET dans la hauteur visibles.
+  const dispo = (plateau.value?.clientWidth ?? 600) - 24
+  const haut = Math.max(240, window.innerHeight * 0.62)
+  zoom.value = Math.max(1, Math.min(ZOOM_MAX, Math.floor(dispo / f.fresque.largeur), Math.floor(haut / f.fresque.hauteur)))
 }
 
 let minuteur: ReturnType<typeof setTimeout> | null = null
@@ -180,6 +183,28 @@ const peindre = async () => {
 }
 
 const finDans = computed(() => restant(fresque.value?.fin_at))
+/** Part du délai déjà écoulée, pour la jauge du pinceau (0 → 1). */
+const recharge = computed(() => {
+  const d = fresque.value?.fresque.delai_pose_s ?? 0
+  return d > 0 ? 1 - Math.min(attente.value, d) / d : 1
+})
+const NOMS_COULEURS = ['blanc', 'gris clair', 'gris', 'noir', 'rose', 'rouge', 'orange', 'brun', 'jaune', 'vert clair', 'vert', 'turquoise', 'bleu', 'bleu roi', 'mauve', 'violet']
+const statsEnTete = computed(() => {
+  const f = fresque.value
+  if (!f) return []
+  return [
+    { valeur: participants.value, libelle: participants.value > 1 ? 'artistes' : 'artiste' },
+    ...(ouverte.value ? [{ valeur: formatChrono(finDans.value), libelle: 'avant la fin' }] : []),
+    ...(f.phase === 'a_venir' ? [{ valeur: formatChrono(debutDans.value), libelle: 'avant l\'ouverture' }] : []),
+    ...(f.moi ? [{ valeur: f.moi.poses, libelle: f.moi.poses === 1 ? 'mon pixel' : 'mes pixels' }] : []),
+  ]
+})
+const surTitre = computed(() => ({
+  ouverte: 'Fresque d\'Afrique · ouverte',
+  a_venir: 'Fresque d\'Afrique · bientôt',
+  terminee: 'Fresque d\'Afrique · figée',
+  annulee: 'Fresque d\'Afrique · annulée',
+} as Record<string, string>)[fresque.value?.phase ?? ''] ?? 'Fresque d\'Afrique')
 const debutDans = computed(() => restant(fresque.value?.fresque.debut_at))
 </script>
 
@@ -189,98 +214,117 @@ const debutDans = computed(() => restant(fresque.value?.fresque.debut_at))
       <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Fresque d\'Afrique' }, { libelle: fresque?.fresque.titre ?? 'Fresque' }]" />
     </template>
 
-    <div class="flex flex-col gap-4 pb-24">
-      <div v-if="chargement" class="h-96 animate-pulse rounded-[10px] bg-af-bordure" />
-      <p v-else-if="!fresque" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-        {{ erreur || 'Cette fresque est introuvable.' }}
-      </p>
+    <template #rail>
+      <section v-if="fresque" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles">
+        <h2 id="titre-regles" class="flex items-center gap-2 text-[15px] font-extrabold text-af-encre">
+          <font-awesome-icon icon="fa-solid fa-palette" class="text-af-orange" /> Les règles
+        </h2>
+        <ul class="flex flex-col gap-2.5 text-[13px]/[1.4] text-af-corps">
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-hourglass-half" /></span> 1 pixel, puis {{ fresque.fresque.delai_pose_s }} s d'attente</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-earth-africa" /></span> Seulement sur le continent</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-rotate-right" /></span> Tout pixel peut être repeint</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-shield-halved" /></span> Haine et symboles qui divisent effacés</li>
+          <li class="flex items-center gap-2.5"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-or/30 text-[#7a5200]"><font-awesome-icon icon="fa-solid fa-medal" /></span> À la fin : « Bâtisseur de la fresque »</li>
+        </ul>
+      </section>
+      <JeuRailAffrontements actuel="/activites/fresques" />
+    </template>
+
+    <div class="flex flex-col gap-6 pb-24">
+      <div v-if="chargement" class="h-96 animate-pulse rounded-lg bg-af-bordure" />
+      <JeuEtatVide v-else-if="!fresque" titre="Cette fresque a pris la poussière." :texte="erreur || 'Elle est introuvable ou n\'est plus publiée.'">
+        <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Autres jeux</JeuBoutonJeu>
+      </JeuEtatVide>
       <template v-else>
-        <header class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="text-[12px]/[1.4] font-bold uppercase tracking-wide text-af-chocolat">Fresque d'Afrique</p>
-            <h1 class="text-[22px]/[1.25] font-bold text-af-encre">{{ fresque.fresque.titre }}</h1>
-            <p class="text-[13px]/[1.4] text-af-atone">
-              {{ participants }} artiste{{ participants > 1 ? 's' : '' }}
-              <template v-if="ouverte"> · fin dans {{ formatChrono(finDans) }}</template>
-              <template v-else-if="fresque.phase === 'a_venir'"> · ouverture dans {{ formatChrono(debutDans) }}</template>
-              <template v-else-if="fresque.phase === 'terminee'"> · terminée, la fresque est figée</template>
-            </p>
-          </div>
-          <div class="flex items-center gap-1 rounded-full border border-af-bordure bg-af-surface p-1" role="group" aria-label="Zoom">
-            <button type="button" class="grid size-8 place-items-center rounded-full text-af-corps hover:bg-af-fond" aria-label="Dézoomer" @click="zoom = Math.max(1, zoom - 1)">
-              <font-awesome-icon icon="fa-solid fa-minus" />
-            </button>
-            <span class="w-10 text-center text-[13px]/[1] font-semibold tabular-nums text-af-encre">×{{ zoom }}</span>
-            <button type="button" class="grid size-8 place-items-center rounded-full text-af-corps hover:bg-af-fond" aria-label="Zoomer" @click="zoom = Math.min(12, zoom + 1)">
-              <font-awesome-icon icon="fa-solid fa-plus" />
-            </button>
-          </div>
-        </header>
+        <JeuEnTeteJeu
+          :sur-titre="surTitre"
+          :titre="fresque.fresque.titre"
+          accroche="Un pixel chacun, tout le continent ensemble."
+          :images="['/medias-jeu/culture/bogolan.jpg']"
+          :regles="ouverte ? ['Une couleur', 'Une case', `${fresque.fresque.delai_pose_s} s de pause`] : []"
+          :stats="statsEnTete"
+        />
 
-        <!-- La fresque : dessinée à sa taille réelle, agrandie sans lissage. -->
-        <div class="max-h-[70vh] overflow-auto rounded-[10px] border border-af-bordure bg-af-encre/90 p-2">
-          <div class="relative mx-auto" :style="{ width: `${largeur * zoom}px`, height: `${hauteur * zoom}px` }">
-            <canvas
-              ref="canvas"
-              :width="largeur"
-              :height="hauteur"
-              class="block size-full cursor-crosshair [image-rendering:pixelated]"
-              @click="choisirCase"
-            />
-            <span
-              v-if="selection"
-              class="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_black]"
-              :style="{ left: `${selection.x * zoom - 2}px`, top: `${selection.y * zoom - 2}px`, width: `${zoom + 4}px`, height: `${zoom + 4}px` }"
-              aria-hidden="true"
-            />
+        <!-- Le plateau : la fresque sur fond de nuit, la palette et le pinceau dessous. -->
+        <section ref="plateau" class="flex flex-col overflow-hidden rounded-lg bg-[#14131C] text-white" aria-label="La fresque">
+          <div class="relative">
+            <div class="max-h-[70vh] overflow-auto p-3">
+              <div class="relative mx-auto" :style="{ width: `${largeur * zoom}px`, height: `${hauteur * zoom}px` }">
+                <!-- Dessinée à sa taille réelle, agrandie sans lissage. -->
+                <canvas
+                  ref="canvas"
+                  :width="largeur"
+                  :height="hauteur"
+                  class="block size-full [image-rendering:pixelated]"
+                  :class="ouverte ? 'cursor-crosshair' : ''"
+                  @click="choisirCase"
+                />
+                <!-- Aperçu : la case choisie prend déjà la couleur du pinceau. -->
+                <span
+                  v-if="selection"
+                  class="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_black,0_0_12px_rgb(255_255_255/0.6)] motion-safe:animate-pulse"
+                  :style="{ left: `${selection.x * zoom - 2}px`, top: `${selection.y * zoom - 2}px`, width: `${zoom + 4}px`, height: `${zoom + 4}px`, backgroundColor: PALETTE_FRESQUE[couleur] }"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+            <div class="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-black/55 p-1" role="group" aria-label="Zoom">
+              <button type="button" class="grid size-8 place-items-center rounded-full hover:bg-white/15" aria-label="Dézoomer" @click="zoom = Math.max(1, zoom - 1)">
+                <font-awesome-icon icon="fa-solid fa-minus" />
+              </button>
+              <span class="w-9 text-center text-[12.5px]/[1] font-bold tabular-nums">×{{ zoom }}</span>
+              <button type="button" class="grid size-8 place-items-center rounded-full hover:bg-white/15" aria-label="Zoomer" @click="zoom = Math.min(ZOOM_MAX, zoom + 1)">
+                <font-awesome-icon icon="fa-solid fa-plus" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        <!-- Palette et pose. -->
-        <section v-if="ouverte" class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
-          <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Couleur">
-            <button
-              v-for="(hex, i) in PALETTE_FRESQUE"
-              :key="hex"
-              type="button"
-              role="radio"
-              :aria-checked="couleur === i"
-              :aria-label="`Couleur ${i + 1}`"
-              class="size-9 rounded-md border-2 transition"
-              :class="couleur === i ? 'scale-110 border-af-encre' : 'border-af-bordure'"
-              :style="{ backgroundColor: hex }"
-              @click="couleur = i"
-            />
+          <div v-if="ouverte" class="flex flex-col gap-3 border-t border-white/10 bg-white/5 p-4">
+            <div class="grid grid-cols-8 gap-2 sm:grid-cols-16" role="radiogroup" aria-label="Couleur du pinceau">
+              <button
+                v-for="(hex, i) in PALETTE_FRESQUE"
+                :key="hex"
+                type="button"
+                role="radio"
+                :aria-checked="couleur === i"
+                :aria-label="NOMS_COULEURS[i]"
+                class="mx-auto aspect-square w-full max-w-10 rounded-full ring-2 transition motion-reduce:transition-none"
+                :class="couleur === i ? 'scale-115 ring-white ring-offset-2 ring-offset-[#2a2933]' : 'ring-white/15 hover:scale-105'"
+                :style="{ backgroundColor: hex }"
+                @click="couleur = i"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <p class="min-w-0 flex-1 text-[14px]/[1.4] font-semibold text-white/90" role="status">
+                <template v-if="erreur"><span class="text-af-or">{{ erreur }}</span></template>
+                <template v-else-if="!userStore.accessToken">Connectez-vous pour peindre.</template>
+                <template v-else-if="fresque.moi?.spectateur">Compte créé après l'ouverture : vous regardez.</template>
+                <template v-else-if="attente > 0">Pinceau en recharge : <strong class="tabular-nums text-af-or">{{ attente }} s</strong></template>
+                <template v-else-if="message">{{ message }}</template>
+                <template v-else-if="selection">Prêt ! Peignez la case en {{ NOMS_COULEURS[couleur] }}.</template>
+                <template v-else>Touchez une case du continent.</template>
+              </p>
+              <span class="relative">
+                <JeuBoutonJeu
+                  icone="fa-solid fa-paintbrush"
+                  :desactive="envoi || (!!userStore.accessToken && (!peutPoser || !selection))"
+                  @click="peindre"
+                >
+                  {{ userStore.accessToken ? 'Peindre' : 'Se connecter' }}
+                </JeuBoutonJeu>
+                <span v-if="attente > 0" class="absolute inset-x-3 -bottom-2 h-1 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+                  <span class="block h-full bg-af-or transition-[width] duration-500" :style="{ width: `${recharge * 100}%` }" />
+                </span>
+              </span>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-[14px]/[1.4] text-af-corps">
-              <template v-if="!userStore.accessToken">Connectez-vous pour peindre.</template>
-              <template v-else-if="fresque.moi?.spectateur">Votre compte a été créé après l'ouverture : vous regardez la fresque.</template>
-              <template v-else-if="attente > 0">Prochain pixel dans <strong class="tabular-nums text-af-encre">{{ attente }} s</strong></template>
-              <template v-else-if="selection">Case {{ selection.x }}, {{ selection.y }} : choisissez une couleur puis peignez.</template>
-              <template v-else>Touchez une case de la carte.</template>
-            </p>
-            <AfricansBouton
-              icone="fa-solid fa-paintbrush"
-              :disabled="envoi || (!!userStore.accessToken && (!peutPoser || !selection))"
-              @click="peindre"
-            >
-              {{ userStore.accessToken ? 'Peindre' : 'Se connecter' }}
-            </AfricansBouton>
-          </div>
-          <p v-if="erreur" class="text-[13px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
-          <p v-else-if="message" class="text-[13px]/[1.4] text-af-vert" role="status">{{ message }}</p>
+          <p v-else-if="fresque.phase === 'terminee'" class="border-t border-white/10 px-4 py-3 text-center text-[14px] font-semibold text-white/85">
+            <font-awesome-icon icon="fa-solid fa-lock" class="mr-1.5 text-af-or" /> La fresque est figée : merci aux {{ participants }} artistes.
+          </p>
+          <p v-else-if="fresque.phase === 'a_venir'" class="border-t border-white/10 px-4 py-3 text-center text-[14px] font-semibold text-white/85">
+            Les pinceaux s'ouvrent dans {{ formatChrono(debutDans) }}.
+          </p>
         </section>
-
-        <details class="rounded-[10px] border border-af-bordure bg-af-surface p-4 text-[14px]/[1.5] text-af-corps">
-          <summary class="cursor-pointer font-semibold text-af-encre">Les règles de la fresque</summary>
-          <ul class="mt-2 list-disc space-y-1 pl-5">
-            <li>Chacun pose un pixel à la fois, puis attend {{ fresque.fresque.delai_pose_s }} secondes.</li>
-            <li>On ne peint qu'à l'intérieur du continent ; un pixel peut être repeint par un autre.</li>
-            <li>Les messages haineux ou les symboles qui divisent sont effacés par la modération.</li>
-            <li>À la fin, la fresque est figée et reste visible ; chaque artiste reçoit « Bâtisseur de la fresque ».</li>
-          </ul>
-        </details>
       </template>
     </div>
   </NuxtLayout>

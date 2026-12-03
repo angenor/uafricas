@@ -1,7 +1,7 @@
 <template>
   <!-- Un Grand Quiz dans le fil (feature 018) : l'invitation avant le coup
        d'envoi, l'appel à rejoindre pendant, le podium après. -->
-  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-[10px] border bg-af-surface" :class="enCours ? 'border-af-live' : 'border-af-bordure'">
+  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-lg border bg-af-surface" :class="enCours ? 'border-af-live' : 'border-af-bordure'">
     <div class="flex items-start gap-3 p-4">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-bolt" />

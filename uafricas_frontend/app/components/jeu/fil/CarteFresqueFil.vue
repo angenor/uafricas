@@ -4,7 +4,7 @@
   <NuxtLink
     :id="`carte-jeu-${carte.id}`"
     :to="`/activites/fresques/${carte.fresque.id}`"
-    class="flex scroll-mt-24 items-center gap-4 overflow-hidden rounded-[10px] border bg-af-surface p-4 transition hover:border-af-chocolat"
+    class="flex scroll-mt-24 items-center gap-4 overflow-hidden rounded-lg border bg-af-surface p-4 transition hover:border-af-chocolat"
     :class="carte.phase === 'ouverte' ? 'border-af-chocolat' : 'border-af-bordure'"
   >
     <span class="grid size-14 shrink-0 grid-cols-4 overflow-hidden rounded-lg" aria-hidden="true">

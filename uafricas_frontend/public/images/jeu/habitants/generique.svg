@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Un habitant du pays, souriant, qui vous accueille">
+  <title>Un habitant du pays, souriant, qui vous accueille</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#E0662A"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#FFC24B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#FFC24B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 112 Q40 124 52 124" stroke="#E0662A" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M116 110 Q134 96 132 72" stroke="#E0662A" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="132" cy="68" r="7" fill="#8B5A3C"/>
+  
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#6E4429"/>
+  <circle cx="80" cy="62" r="24" fill="#8B5A3C"/>
+  <circle cx="57" cy="64" r="5" fill="#6E4429"/>
+  <circle cx="103" cy="64" r="5" fill="#6E4429"/>
+  <path d="M58 46 Q60 32 80 32 Q100 32 102 46 Z" fill="#FFC24B"/><path d="M60 42 h40" stroke="#E0662A" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M65 55 q6 -3 12 0 M83 55 q6 -3 12 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <path d="M70 72 q10 9 20 0" stroke="#2B1A10" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

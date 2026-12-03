@@ -108,6 +108,14 @@ pub struct BilanEtape {
     pub prime: i32,
     /// Pays ouverts par cette réussite, pour l'animation du plateau.
     pub pays_ouverts: Vec<String>,
+    /// Date du tampon du pays (première réussite) ; `None` sans étoile (feature 025).
+    pub tampon_at: Option<chrono::DateTime<chrono::Utc>>,
+    /// Cette partie a posé le tampon : première réussite du pays.
+    pub premier_tampon: bool,
+    /// Souvenirs déballés par cette partie : rangs des étoiles nouvelles (R1, R2).
+    pub souvenirs_gagnes: Vec<crate::models::jeu_tour_decor::Souvenir>,
+    /// Langue du salut du décor, révélée seulement ici (FR-013b).
+    pub salut_langue: Option<String>,
 }
 
 // ─── Administration ──────────────────────────────────────────────────────────

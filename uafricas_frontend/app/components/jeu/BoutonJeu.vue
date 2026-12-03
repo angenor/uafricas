@@ -23,10 +23,10 @@ const props = withDefaults(defineProps<{
 }>(), { variante: 'orange', vers: undefined, icone: undefined })
 
 const VARIANTES = {
-  orange: 'bg-af-orange text-af-encre shadow-[0_4px_0_#b4561f] active:shadow-[0_1px_0_#b4561f]',
-  blanc: 'bg-white text-af-encre shadow-[0_4px_0_rgb(0_0_0/0.25)] active:shadow-[0_1px_0_rgb(0_0_0/0.25)]',
-  vert: 'bg-[#2fbf4a] text-[#062b0f] shadow-[0_4px_0_#157a28] active:shadow-[0_1px_0_#157a28]',
-  contour: 'border-2 border-af-bordure bg-af-surface text-af-encre shadow-[0_4px_0_var(--color-af-bordure)] active:shadow-[0_1px_0_var(--color-af-bordure)]',
+  orange: 'bg-af-chocolat text-[#FFF8EE]',
+  blanc: 'bg-white text-af-encre',
+  vert: 'bg-[#2fbf4a] text-[#062b0f]',
+  contour: 'border-2 border-af-bordure bg-af-surface text-af-encre',
 }
 
 const classes = computed(() => [

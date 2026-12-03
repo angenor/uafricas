@@ -343,21 +343,93 @@ def matchs():
         print(f'  « {titre} » : {debut:%d/%m %H:%M} UTC')
 
 
+CONTOURS = ICI.parent.parent.parent / 'src' / 'constants' / 'contours_afrique.json'
+
+
+def _polygones(trace: str) -> list[list[tuple[float, float]]]:
+    """Les contours de la carte n'emploient que `m` (relatif, lignes implicites) et `z`."""
+    import re
+    jetons = re.findall(r'[mMzZ]|-?\d*\.?\d+(?:e-?\d+)?', trace)
+    polys: list[list[tuple[float, float]]] = []
+    x = y = 0.0
+    depart = (0.0, 0.0)
+    courant: list[tuple[float, float]] = []
+    i = 0
+    while i < len(jetons):
+        t = jetons[i]
+        if t in 'zZ':
+            if courant:
+                polys.append(courant)
+            courant = []
+            x, y = depart
+            i += 1
+        elif t in 'mM':
+            if courant:
+                polys.append(courant)
+            x, y = x + float(jetons[i + 1]), y + float(jetons[i + 2])
+            depart = (x, y)
+            courant = [(x, y)]
+            i += 3
+        else:
+            x, y = x + float(t), y + float(jetons[i + 1])
+            courant.append((x, y))
+            i += 2
+    if courant:
+        polys.append(courant)
+    return polys
+
+
+def masque_afrique(largeur: int, hauteur: int) -> str:
+    """Silhouette du continent en `largeur × hauteur` cases, hexadécimal d'octets 0/1.
+
+    Même source que la carte du jeu (contours @svg-maps/world, CC BY 4.0) :
+    règle pair-impair par pays, union des 55 pays, proportions conservées.
+    """
+    donnees = json.loads(CONTOURS.read_text())
+    pays = [_polygones(v) for k, v in donnees.items() if not k.startswith('_')]
+    points = [pt for polys in pays for poly in polys for pt in poly]
+    x0, x1 = min(p[0] for p in points), max(p[0] for p in points)
+    y0, y1 = min(p[1] for p in points), max(p[1] for p in points)
+    echelle = min((largeur - 2) / (x1 - x0), (hauteur - 2) / (y1 - y0))
+    dx = (largeur - (x1 - x0) * echelle) / 2
+    dy = (hauteur - (y1 - y0) * echelle) / 2
+
+    def dedans(px: float, py: float, polys) -> bool:
+        c = False
+        for poly in polys:
+            n = len(poly)
+            for k in range(n):
+                (ax, ay), (bx, by) = poly[k], poly[(k + 1) % n]
+                if (ay > py) != (by > py) and px < ax + (py - ay) * (bx - ax) / (by - ay):
+                    c = not c
+        return c
+
+    octets = bytearray(largeur * hauteur)
+    for j in range(hauteur):
+        for i in range(largeur):
+            px = x0 + (i + 0.5 - dx) / echelle
+            py = y0 + (j + 0.5 - dy) / echelle
+            if any(dedans(px, py, polys) for polys in pays):
+                octets[j * largeur + i] = 1
+    return octets.hex()
+
+
 def fresque():
     titre = 'Fresque d\'Afrique de décembre'
+    largeur, hauteur = 80, 72
     if existe('fresque', titre):
+        # Une vitrine semée avant ce correctif portait le masque rectangulaire d'un
+        # essai : on lui rend la silhouette, tant que personne n'y a peint.
+        sql(f"""UPDATE jeu.fresque SET largeur = {largeur}, hauteur = {hauteur},
+                       masque = decode('{masque_afrique(largeur, hauteur)}', 'hex')
+                 WHERE titre = {lit(titre)} AND deleted_at IS NULL
+                   AND NOT EXISTS (SELECT 1 FROM jeu.pose_fresque p WHERE p.fresque_id = jeu.fresque.id)""")
         print(f'  « {titre} » : déjà là')
         return
-    # La silhouette du continent est rasterisée par le navigateur de l'admin : on
-    # reprend le masque d'une fresque existante (même masquée).
-    src = sql("SELECT id FROM jeu.fresque WHERE octet_length(masque) > 0 ORDER BY created_at LIMIT 1")
-    if not src:
-        print('  fresque : aucun masque à reprendre, ignorée')
-        return
     sql(f"""INSERT INTO jeu.fresque (titre, debut_at, duree_heures, delai_pose_s, largeur, hauteur, masque, etat, cree_par)
-            SELECT {lit(titre)}, '{iso(MAINTENANT - timedelta(days=1))}', 168, 30, largeur, hauteur, masque, 'publiee',
-                   (SELECT id FROM iam.utilisateur WHERE email = 'test-admin@test.com')
-              FROM jeu.fresque WHERE id = '{src[0][0]}'""")
+            VALUES ({lit(titre)}, '{iso(MAINTENANT - timedelta(days=1))}', 168, 30, {largeur}, {hauteur},
+                    decode('{masque_afrique(largeur, hauteur)}', 'hex'), 'publiee',
+                    (SELECT id FROM iam.utilisateur WHERE email = 'test-admin@test.com'))""")
     print(f'  « {titre} » : ouverte 7 jours')
 
 

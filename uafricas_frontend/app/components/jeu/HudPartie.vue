@@ -5,7 +5,7 @@
     série en cours, le score, le son. Rien ne s'y déplace : seul son contenu
     change.
   -->
-  <header class="sticky top-0 z-30 border-b border-af-bordure bg-af-fond/95 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b border-af-bordure bg-af-fond">
     <div class="mx-auto flex w-full max-w-3xl items-center gap-3 px-4 py-3 sm:gap-4">
       <button
         type="button"

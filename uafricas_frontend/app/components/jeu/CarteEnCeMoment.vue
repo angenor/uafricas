@@ -9,7 +9,7 @@
   -->
   <NuxtLink
     :to="vue.vers"
-    class="group flex h-full flex-col overflow-hidden rounded-[16px] border-2 border-af-encre/10 bg-af-surface shadow-[0_5px_0_rgb(0_0_0/0.07)] transition hover:-translate-y-0.5 hover:border-af-chocolat/40 active:translate-y-0.5 active:shadow-[0_2px_0_rgb(0_0_0/0.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
+    class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition hover:-translate-y-0.5 hover:border-af-chocolat/40 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
   >
     <div class="relative h-32 shrink-0 overflow-hidden" :class="vue.fond">
       <!-- Deux images face à face pour un affrontement, une seule sinon. -->
@@ -19,7 +19,7 @@
       <div v-else class="absolute inset-0 grid place-items-center text-[44px] text-white/90" aria-hidden="true">
         <font-awesome-icon :icon="vue.icone" />
       </div>
-      <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" aria-hidden="true" />
+      <div class="absolute inset-0 bg-black/45" aria-hidden="true" />
       <span
         v-if="vue.images.length > 1"
         class="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-af-orange text-[11px] font-black text-af-encre ring-4 ring-af-surface"

@@ -56,7 +56,7 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: '
 
       <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
       <div v-if="chargement" class="grid gap-4 sm:grid-cols-2">
-        <div v-for="i in 2" :key="i" class="h-40 animate-pulse rounded-[18px] bg-af-bordure" />
+        <div v-for="i in 2" :key="i" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else>
@@ -72,18 +72,18 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: '
             <li v-for="j in enCours" :key="j.id">
               <NuxtLink
                 :to="`/activites/joutes/${j.id}`"
-                class="group relative isolate flex flex-col overflow-hidden rounded-[18px] text-white shadow-[0_6px_0_rgb(0_0_0/0.12)] transition hover:-translate-y-1 active:translate-y-1"
+                class="group relative isolate flex flex-col overflow-hidden rounded-lg text-white transition hover:-translate-y-1 active:translate-y-1"
               >
                 <div class="absolute inset-0 -z-10 bg-[#14131C]" aria-hidden="true" />
-                <div class="absolute inset-0 -z-10 bg-linear-to-r from-af-chocolat/90 via-transparent to-af-vert/90" aria-hidden="true" />
+                <div class="absolute inset-0 -z-10 bg-[#14131C]/60" aria-hidden="true" />
                 <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 pt-5 pb-3">
                   <span class="flex flex-col items-center gap-1.5">
-                    <span class="grid size-12 place-items-center rounded-[14px] border-2 border-white bg-af-chocolat text-[20px] font-extrabold" aria-hidden="true">{{ j.peuple_a.charAt(0) }}</span>
+                    <span class="grid size-12 place-items-center rounded-lg border-2 border-white bg-af-chocolat text-[20px] font-extrabold" aria-hidden="true">{{ j.peuple_a.charAt(0) }}</span>
                     <span class="text-[14px] font-extrabold">{{ j.peuple_a }}</span>
                   </span>
                   <span class="text-[22px] font-extrabold text-af-or">VS</span>
                   <span class="flex flex-col items-center gap-1.5">
-                    <span class="grid size-12 place-items-center rounded-[14px] border-2 border-white bg-af-vert text-[20px] font-extrabold" aria-hidden="true">{{ j.peuple_b.charAt(0) }}</span>
+                    <span class="grid size-12 place-items-center rounded-lg border-2 border-white bg-af-vert text-[20px] font-extrabold" aria-hidden="true">{{ j.peuple_b.charAt(0) }}</span>
                     <span class="text-[14px] font-extrabold">{{ j.peuple_b }}</span>
                   </span>
                 </div>
@@ -102,9 +102,9 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: '
           </h2>
           <ul class="grid gap-3 sm:grid-cols-2" role="list">
             <li v-for="j in closes" :key="j.id">
-              <NuxtLink :to="`/activites/joutes/${j.id}`" class="flex items-center gap-3 rounded-[16px] border border-af-bordure bg-af-surface p-3 transition hover:border-af-chocolat/50 hover:shadow-md">
+              <NuxtLink :to="`/activites/joutes/${j.id}`" class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-3 transition hover:border-af-chocolat/50 hover:shadow-md">
                 <span
-                  class="grid size-11 shrink-0 place-items-center rounded-[12px] text-[18px] font-extrabold text-white"
+                  class="grid size-11 shrink-0 place-items-center rounded-lg text-[18px] font-extrabold text-white"
                   :class="j.vainqueur === 'a' ? 'bg-af-chocolat' : j.vainqueur === 'b' ? 'bg-af-vert' : 'bg-af-atone'"
                   aria-hidden="true"
                 >

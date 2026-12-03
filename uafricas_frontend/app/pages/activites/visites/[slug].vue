@@ -349,7 +349,7 @@ const rejouer = async () => {
     >
       <p
         v-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         role="alert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
@@ -364,7 +364,7 @@ const rejouer = async () => {
 
       <!-- ── Présentation ────────────────────────────────────────────── -->
       <section v-else-if="phase === 'presentation'" class="grid gap-8 py-4 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-        <div class="relative overflow-hidden rounded-3xl bg-af-encre">
+        <div class="relative overflow-hidden rounded-lg bg-af-encre">
           <img
             v-if="visite.vignette_url"
             :src="urlMedia(visite.vignette_url) ?? ''"
@@ -393,7 +393,7 @@ const rejouer = async () => {
           <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              class="h-14 rounded-2xl border-b-4 border-[#7a3510] bg-af-chocolat px-8 text-[17px] font-extrabold text-white transition hover:brightness-110 active:translate-y-px disabled:opacity-60"
+              class="h-14 rounded-lg bg-af-chocolat px-8 text-[17px] font-extrabold text-white transition hover:brightness-110 active:translate-y-px disabled:opacity-60"
               :disabled="envoi"
               @click="commencer"
             >
@@ -499,7 +499,7 @@ const rejouer = async () => {
         </p>
         <button
           type="button"
-          class="h-14 w-full shrink-0 rounded-2xl border-b-4 text-[17px] font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed md:w-80"
+          class="h-14 w-full shrink-0 rounded-lg text-[17px] font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed md:w-80"
           :class="actionArret.active ? 'border-[#7a3510] bg-af-chocolat text-white hover:brightness-110' : 'border-af-bordure bg-af-bordure/70 text-af-atone'"
           :disabled="!actionArret.active || envoi"
           @click="actionArret.faire()"

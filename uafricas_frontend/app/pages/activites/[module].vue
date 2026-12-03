@@ -113,7 +113,7 @@ const accepterEntrainement = async () => {
 
     <!-- Rail : les titres du module et la règle du jeu. -->
     <template #rail>
-      <section v-if="titres?.champion || titres?.legende" class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-titres">
+      <section v-if="titres?.champion || titres?.legende" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-titres">
         <h2 id="titre-titres" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-crown" class="text-af-or" />
           Les titres du module
@@ -135,7 +135,7 @@ const accepterEntrainement = async () => {
           </div>
         </div>
       </section>
-      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles">
         <h2 id="titre-regles" class="text-[15px]/[1.4] font-bold text-af-encre">Comment ça marche</h2>
         <ul class="flex flex-col gap-3 text-[13px]/[1.45] text-af-corps" role="list">
           <li class="flex gap-3"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mt-0.5 text-af-chocolat" />Chaque épreuve est en temps limité : le temps écoulé compte comme une absence de réponse.</li>
@@ -146,7 +146,7 @@ const accepterEntrainement = async () => {
     </template>
 
     <div class="flex flex-col gap-10 pb-16">
-      <div v-if="chargement" class="h-64 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
 
       <JeuEtatVide
         v-else-if="!moduleJeu"
@@ -175,7 +175,7 @@ const accepterEntrainement = async () => {
           </template>
           <template #scene>
             <span class="mx-auto grid size-40 place-items-center rounded-full bg-white/10 ring-8 ring-white/10 sm:size-48" aria-hidden="true">
-              <span class="grid size-28 place-items-center rounded-full text-[52px] shadow-[0_8px_0_rgb(0_0_0/0.3)] sm:size-36 sm:text-[64px]" :class="{ vert: 'bg-af-vert text-white', chocolat: 'bg-af-chocolat text-white', orange: 'bg-af-orange text-af-encre', encre: 'bg-af-indigo text-white' }[TONS_MODULES[moduleJeu.code] ?? 'chocolat']">
+              <span class="grid size-28 place-items-center rounded-full text-[52px] sm:size-36 sm:text-[64px]" :class="{ vert: 'bg-af-vert text-white', chocolat: 'bg-af-chocolat text-white', orange: 'bg-af-orange text-af-encre', encre: 'bg-af-indigo text-white' }[TONS_MODULES[moduleJeu.code] ?? 'chocolat']">
                 <font-awesome-icon :icon="`fa-solid fa-${moduleJeu.icone || 'gamepad'}`" />
               </span>
             </span>

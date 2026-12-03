@@ -5,7 +5,7 @@
       <li
         v-for="(p, i) in podium"
         :key="p.id"
-        class="flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface"
+        class="flex flex-col overflow-hidden rounded-lg border-2 bg-af-surface"
         :class="[ORDRE[i], p.rang === 1 ? 'border-af-orange' : 'border-af-bordure', MARCHE[p.rang ?? 3]]"
       >
         <div class="relative">

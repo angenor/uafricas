@@ -1,9 +1,9 @@
 <template>
   <section class="flex flex-col gap-4" aria-live="polite">
-    <div v-if="chargement" class="h-80 animate-pulse rounded-[10px] bg-af-bordure" />
+    <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
 
     <!-- Plus rien à départager pour ce votant -->
-    <div v-else-if="tirage && 'termine' in tirage" class="rounded-[10px] border border-af-bordure bg-af-surface p-6 text-center">
+    <div v-else-if="tirage && 'termine' in tirage" class="rounded-lg border border-af-bordure bg-af-surface p-6 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-3xl text-af-vert" />
       <p class="mt-3 text-[17px]/[1.4] font-bold text-af-encre">
         {{ tirage.raison === 'plafond' ? 'Vous avez donné tous vos votes.' : 'Vous avez départagé toutes les paires.' }}
@@ -13,18 +13,23 @@
 
     <template v-else-if="tirage && 'id' in tirage">
       <div class="flex items-center justify-between gap-3">
-        <p class="text-[16px]/[1.4] font-bold text-af-encre">Quelle {{ estVideo ? 'vidéo' : 'photo' }} préférez-vous ?</p>
-        <p class="text-[13px]/[1.4] text-af-atone">
+        <p class="text-[19px]/[1.3] font-extrabold text-af-encre">Laquelle préférez-vous ?</p>
+        <p class="rounded-full bg-af-bordure/50 px-3 py-1 text-[12.5px] font-bold tabular-nums text-af-corps">
           {{ tirage.votes_exprimes }} vote{{ tirage.votes_exprimes > 1 ? 's' : '' }}<template v-if="tirage.votes_max"> sur {{ tirage.votes_max }}</template>
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <!-- Face-à-face : la pastille VS entre les deux, comme « Qui l'emporte ? ». -->
+      <div class="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
+        <span
+          class="absolute top-[42%] left-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-af-fond bg-af-orange text-[17px] font-extrabold text-af-encre shadow-md sm:grid"
+          aria-hidden="true"
+        >VS</span>
         <article
           v-for="cote in COTES"
           :key="tirage[cote].id"
-          class="flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface transition"
-          :class="choisi === cote ? 'border-af-chocolat' : 'border-af-bordure hover:border-af-chocolat'"
+          class="flex flex-col overflow-hidden rounded-lg border-2 bg-af-surface transition motion-safe:hover:-translate-y-1"
+          :class="choisi === cote ? 'border-af-orange ring-4 ring-af-or/50' : 'border-af-encre/10 hover:border-af-orange/60'"
         >
           <!-- Vidéo : image d'aperçu tant qu'elle n'est pas lancée, puis lecteur natif.
                Cadre entier (object-contain) : verticale ou horizontale, rien n'est recadré. -->
@@ -73,7 +78,7 @@
             :aria-label="`Choisir la photo de ${cote}${tirage[cote].legende ? ' : ' + tirage[cote].legende : ''}`"
             @click="choisir(cote)"
           >
-            <img :src="urlMedia(tirage[cote].media_url) ?? undefined" alt="" class="aspect-[4/3] w-full bg-af-fond object-contain">
+            <img :src="urlMedia(tirage[cote].media_url) ?? undefined" alt="" class="aspect-[4/3] w-full bg-af-encre object-contain">
           </button>
 
           <div class="flex flex-1 flex-col gap-2 p-3">
@@ -88,15 +93,10 @@
             </button>
             <p class="text-[14px]/[1.4] text-af-encre">{{ tirage[cote].legende || 'Sans légende' }}</p>
             <JeuRecitParticipation :recit="tirage[cote].recit" :annee="tirage[cote].annee" />
-            <div class="mt-auto flex justify-end pt-1">
-              <button
-                type="button"
-                class="rounded-full bg-af-chocolat/10 px-4 py-1.5 text-[13px] font-bold text-af-chocolat transition hover:bg-af-chocolat hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:pointer-events-none disabled:opacity-50"
-                :disabled="!peutChoisir"
-                @click="choisir(cote)"
-              >
-                Je préfère
-              </button>
+            <div class="mt-auto flex justify-center pt-1">
+              <JeuBoutonJeu icone="fa-solid fa-heart" :desactive="!peutChoisir" @click="choisir(cote)">
+                Celle-ci
+              </JeuBoutonJeu>
             </div>
           </div>
         </article>

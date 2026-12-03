@@ -7,7 +7,7 @@
     jamais le poids (SC-002). Toucher la vue VISE ; glisser la fait tourner.
     Au clavier : les flèches orientent, Entrée vise le centre de la vue.
   -->
-  <div class="relative h-full w-full overflow-hidden rounded-2xl bg-af-encre">
+  <div class="relative h-full w-full overflow-hidden rounded-lg bg-af-encre">
     <div
       ref="conteneur"
       class="h-full w-full"
@@ -32,7 +32,7 @@
     <button
       v-if="pret && gyroscopeDispo"
       type="button"
-      class="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-black/55 px-3 py-2 text-[13px] font-bold text-white backdrop-blur hover:bg-black/70"
+      class="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-black/55 px-3 py-2 text-[13px] font-bold text-white hover:bg-black/70"
       :aria-pressed="gyroscopeActif"
       @click="basculerGyroscope"
     >

@@ -7,7 +7,7 @@
   -->
   <div
     ref="cadre"
-    class="relative flex h-full w-full touch-none items-center justify-center overflow-hidden rounded-2xl bg-af-encre select-none"
+    class="relative flex h-full w-full touch-none items-center justify-center overflow-hidden rounded-lg bg-af-encre select-none"
   >
     <div
       ref="calque"
@@ -37,7 +37,7 @@
       <span
         v-for="p in reperes"
         :key="p.id"
-        class="absolute grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-af-vert text-[13px] text-white shadow-lg"
+        class="absolute grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white bg-af-vert text-[13px] text-white shadow-md"
         :class="p.statut === 'passe' ? 'bg-af-atone' : 'bg-af-vert'"
         :style="{ left: `${p.u * 100}%`, top: `${p.v * 100}%`, scale: `${1 / zoom}` }"
         :title="p.libelle"
@@ -64,7 +64,7 @@
     <div class="absolute right-3 bottom-3 flex flex-col gap-2">
       <button
         type="button"
-        class="grid size-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/70"
+        class="grid size-10 place-items-center rounded-full bg-black/55 text-white hover:bg-black/70"
         aria-label="Agrandir"
         @click="zoomer(1.5)"
       >
@@ -72,7 +72,7 @@
       </button>
       <button
         type="button"
-        class="grid size-10 place-items-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/70 disabled:opacity-40"
+        class="grid size-10 place-items-center rounded-full bg-black/55 text-white hover:bg-black/70 disabled:opacity-40"
         aria-label="Réduire"
         :disabled="zoom <= 1"
         @click="zoomer(1 / 1.5)"

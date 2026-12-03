@@ -212,7 +212,7 @@ onMounted(async () => {
         <JeuLigueResume :tableau="tableauJoueur" />
         <JeuSerieResume :serie="tableauJoueur.serie" />
       </template>
-      <section v-else class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+      <section v-else class="flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-4">
         <h2 class="text-[15px]/[1.4] font-bold text-af-encre">Ligues et séries</h2>
         <p class="text-[13px]/[1.5] text-af-corps">
           Connectez-vous pour rejoindre une ligue de joueurs de votre niveau et suivre votre série de jours joués.
@@ -221,7 +221,7 @@ onMounted(async () => {
       </section>
 
       <!-- Championship : le podium et ma place, le classement complet à part. -->
-      <section v-if="saisonCourante" class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+      <section v-if="saisonCourante" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4">
         <h2 class="flex items-center justify-between gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <span class="flex items-center gap-2">
             <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-chocolat" />
@@ -248,7 +248,7 @@ onMounted(async () => {
         </p>
       </section>
 
-      <section v-if="tableauJoueur?.griot" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+      <section v-if="tableauJoueur?.griot" class="flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-4">
         <h2 class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-feather" class="text-af-chocolat" />
           Griot de la semaine
@@ -256,7 +256,7 @@ onMounted(async () => {
         <p class="text-[14px]/[1.5] text-af-encre">« {{ tableauJoueur.griot.replique }} »</p>
         <p class="text-[12px]/[1.4] text-af-atone">{{ tableauJoueur.griot.auteur }} · {{ tableauJoueur.griot.joute }}</p>
       </section>
-      <section v-show="nombreConcours > 0" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4">
+      <section v-show="nombreConcours > 0" class="flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-4">
         <h2 class="flex items-center justify-between gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           Concours en cours
           <NuxtLink to="/activites/concours" class="text-[12px] font-semibold text-af-chocolat hover:underline">Tous</NuxtLink>
@@ -277,7 +277,7 @@ onMounted(async () => {
           <JeuCarteDefi v-if="defis?.semaine" :defi="defis.semaine" :maintenant="defis.maintenant" :occupe="defiEnLancement" @jouer="relever" />
         </div>
         <!-- La semaine de flammes : ce qu'on perd si on ne joue pas. -->
-        <div v-if="defis?.jour && userStore.isAuthenticated" class="rounded-[18px] border border-af-bordure bg-af-surface p-4">
+        <div v-if="defis?.jour && userStore.isAuthenticated" class="rounded-lg border border-af-bordure bg-af-surface p-4">
           <JeuSemaineSerie
             :serie="defis.serie_jours"
             :fait-aujourdhui="!!defis.jour.ma_partie && defis.jour.ma_partie.etat !== 'en_cours'"
@@ -374,16 +374,16 @@ onMounted(async () => {
           <p class="text-[14px]/[1.5] text-af-atone">Dix épreuves en temps limité : chaque bonne réponse rapporte du score de jeu.</p>
         </div>
         <div v-if="chargement" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div v-for="n in 4" :key="n" class="h-56 animate-pulse rounded-[14px] bg-af-bordure" />
+          <div v-for="n in 4" :key="n" class="h-56 animate-pulse rounded-lg bg-af-bordure" />
         </div>
         <p
           v-else-if="erreur"
-          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
           {{ erreur }}
         </p>
-        <p v-else-if="modules.length === 0" class="rounded-[14px] border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps">
+        <p v-else-if="modules.length === 0" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps">
           Les activités ouvrent bientôt.
         </p>
         <div v-else class="grid grid-cols-2 gap-4 lg:grid-cols-4">

@@ -5,7 +5,7 @@
        plutôt qu'à attendre un « bientôt disponible » sans issue. -->
   <NuxtLink
     :to="module.disponible ? `/activites/${module.code}` : module.route"
-    class="flex items-center gap-4 rounded-[10px] border bg-af-surface p-5 transition hover:border-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+    class="flex items-center gap-4 rounded-lg border bg-af-surface p-5 transition hover:border-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
     :class="module.disponible ? 'border-af-bordure' : 'border-dashed border-af-bordure'"
   >
     <span

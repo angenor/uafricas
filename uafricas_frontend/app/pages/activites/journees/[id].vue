@@ -62,7 +62,7 @@ const jouer = async (module: string) => {
 
     <!-- Rail : la règle de la journée, le concours éclair, la distinction. -->
     <template v-if="detail" #rail>
-      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regle-journee">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regle-journee">
         <h2 id="titre-regle-journee" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-bolt" class="text-af-or" />
           La règle du jour
@@ -76,16 +76,16 @@ const jouer = async (module: string) => {
       <NuxtLink
         v-if="detail.concours"
         :to="`/activites/concours/${detail.concours.id}`"
-        class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4 transition hover:border-af-chocolat"
+        class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-4 transition hover:border-af-chocolat"
       >
-        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-af-vert text-white shadow-[0_3px_0_rgb(0_0_0/0.15)]"><font-awesome-icon icon="fa-solid fa-camera" /></span>
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-af-vert text-white"><font-awesome-icon icon="fa-solid fa-camera" /></span>
         <span class="min-w-0 flex-1">
           <span class="block text-[11px] font-bold tracking-wide text-af-vert uppercase">Concours photo éclair</span>
           <span class="block text-[14px] font-bold text-af-encre">{{ detail.concours.titre }}</span>
         </span>
         <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-af-atone" />
       </NuxtLink>
-      <section class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4">
+      <section class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-4">
         <span class="grid size-10 shrink-0 place-items-center rounded-full text-[16px]" :class="detail.j_ai_joue ? 'bg-af-vert text-white' : 'bg-af-bordure/60 text-af-atone'"><font-awesome-icon icon="fa-solid fa-compass" /></span>
         <p class="text-[13px]/[1.45] text-af-corps">
           <strong class="text-af-encre">Explorateur du continent</strong> ·
@@ -95,7 +95,7 @@ const jouer = async (module: string) => {
     </template>
 
     <div class="flex flex-col gap-8 pb-24">
-      <div v-if="chargement" class="h-72 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
       <JeuEtatVide v-else-if="!detail" :titre="erreur || 'Cette journée est introuvable.'">
         <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Voir les activités</JeuBoutonJeu>
       </JeuEtatVide>
@@ -122,10 +122,10 @@ const jouer = async (module: string) => {
                 v-if="detail.journee.code_iso2"
                 :src="`/medias-jeu/drapeaux/${detail.journee.code_iso2.toLowerCase()}.svg`"
                 :alt="`Drapeau : ${detail.journee.pays}`"
-                class="w-full rotate-[-4deg] rounded-xl border-4 border-white shadow-[0_10px_0_rgb(0_0_0/0.3)]"
+                class="w-full rotate-[-4deg] rounded-lg border-4 border-white"
               >
               <span
-                class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[26px] font-extrabold text-[#3a2200] shadow-[0_5px_0_rgb(0_0_0/0.3)] ring-4 ring-white"
+                class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[26px] font-extrabold text-[#3a2200] ring-4 ring-white"
                 aria-hidden="true"
               >×{{ detail.journee.multiplicateur }}</span>
             </div>
@@ -141,12 +141,12 @@ const jouer = async (module: string) => {
               v-for="m in detail.modules"
               :key="m.code"
               type="button"
-              class="group relative flex flex-col overflow-hidden rounded-[18px] border-2 border-af-encre/10 bg-af-surface text-left shadow-[0_6px_0_rgb(0_0_0/0.08)] transition hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_rgb(0_0_0/0.08)] disabled:opacity-60 motion-reduce:transition-none"
+              class="group relative flex flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface text-left transition hover:-translate-y-1 active:translate-y-1 disabled:opacity-60 motion-reduce:transition-none"
               :disabled="lancement !== null"
               @click="jouer(m.code)"
             >
-              <span class="h-16 bg-af-chocolat bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.12)_0_8px,transparent_8px_18px)]" aria-hidden="true" />
-              <span class="absolute top-7 left-5 grid size-14 place-items-center rounded-2xl border-4 border-af-surface bg-af-surface text-[22px] text-af-chocolat shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6" aria-hidden="true">
+              <span class="h-16 bg-af-chocolat" aria-hidden="true" />
+              <span class="absolute top-7 left-5 grid size-14 place-items-center rounded-lg border-4 border-af-surface bg-af-surface text-[22px] text-af-chocolat shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6" aria-hidden="true">
                 <font-awesome-icon :icon="`fa-solid fa-${m.icone || 'gamepad'}`" />
               </span>
               <span v-if="detail.phase === 'aujourdhui'" class="absolute top-3 right-3 rounded-full bg-af-or px-2.5 py-0.5 text-[12px] font-extrabold text-[#3a2200]">×{{ detail.journee.multiplicateur }}</span>

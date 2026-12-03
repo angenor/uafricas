@@ -28,7 +28,7 @@
               type="button"
               role="radio"
               :aria-checked="adversaireId === ami.utilisateur.id"
-              class="group flex w-full flex-col items-center gap-1.5 rounded-xl p-1.5 text-center focus-visible:outline-2 focus-visible:outline-af-chocolat"
+              class="group flex w-full flex-col items-center gap-1.5 rounded-lg p-1.5 text-center focus-visible:outline-2 focus-visible:outline-af-chocolat"
               @click="adversaireId = ami.utilisateur.id"
             >
               <span
@@ -75,7 +75,7 @@
         </div>
       </div>
 
-      <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-af-fond px-3.5 py-2.5">
+      <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-af-fond px-3.5 py-2.5">
         <input v-model="enDirect" type="checkbox" class="peer sr-only">
         <span class="relative h-6 w-11 shrink-0 rounded-full bg-af-bordure transition peer-checked:bg-af-orange peer-focus-visible:outline-2 peer-focus-visible:outline-af-chocolat after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true" />
         <span class="flex flex-col">

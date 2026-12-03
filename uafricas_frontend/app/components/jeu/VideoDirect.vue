@@ -7,7 +7,7 @@
       <div
         v-for="(tuile, i) in tuiles"
         :key="i"
-        class="relative aspect-[3/4] overflow-hidden rounded-[10px] bg-af-encre sm:aspect-video"
+        class="relative aspect-[3/4] overflow-hidden rounded-lg bg-af-encre sm:aspect-video"
       >
         <video
           v-if="tuile.piste"

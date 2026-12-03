@@ -13,7 +13,7 @@
     >
       <div
         v-if="visible"
-        class="fixed inset-x-3 z-30 mx-auto flex max-w-md items-center gap-3 rounded-[18px] border-2 border-af-orange/60 bg-af-surface p-3 shadow-xl"
+        class="fixed inset-x-3 z-30 mx-auto flex max-w-md items-center gap-3 rounded-lg border-2 border-af-orange/60 bg-af-surface p-3 shadow-md"
         :class="haut ? 'top-20' : 'bottom-24'"
         role="status"
       >
@@ -21,7 +21,7 @@
         <p class="flex-1 text-[15px]/[1.35] font-extrabold text-af-encre">{{ texte }}</p>
         <button
           type="button"
-          class="shrink-0 rounded-full bg-af-orange px-3.5 py-2 text-[13px] font-extrabold text-af-encre shadow-[0_3px_0_#b4561f] active:translate-y-0.5"
+          class="shrink-0 rounded-full bg-af-orange px-3.5 py-2 text-[13px] font-extrabold text-af-encre active:translate-y-0.5"
           @click="fermer"
         >
           Compris

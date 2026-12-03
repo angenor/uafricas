@@ -105,17 +105,20 @@ pub async fn charger_regles<'e, E: PgExecutor<'e>>(ex: E) -> Result<ReglesJeu, s
         .await
 }
 
-/// Nombre d'épreuves servables, éventuellement restreint.
+/// Nombre d'épreuves servables, éventuellement restreint. Avec un pays, les
+/// épreuves dont la réponse est ce pays ne comptent pas (elles ne sont pas
+/// tirées : `composer_serie`).
 pub async fn compter_servables<'e, E: PgExecutor<'e>>(
     ex: E,
     module: Option<&str>,
     pays_id: Option<Uuid>,
     theme: Option<&str>,
 ) -> Result<i64, sqlx::Error> {
+    let sans_reponse_pays = crate::services::jeu_tour::SANS_REPONSE_PAYS_SQL;
     sqlx::query_scalar(&format!(
         "SELECT COUNT(*) {SERVABLE_SQL}
             AND ($1::text IS NULL OR e.module_code = $1)
-            AND ($2::uuid IS NULL OR e.pays_id = $2)
+            AND ($2::uuid IS NULL OR (e.pays_id = $2 {sans_reponse_pays}))
             AND ($3::text IS NULL OR e.theme = $3)"
     ))
     .bind(module)
@@ -138,15 +141,18 @@ pub async fn composer_serie(
     taille: i16,
     neuves_seulement: bool,
 ) -> Result<Vec<Uuid>, sqlx::Error> {
-    let tirage = serie_variee_sql(
+    // Pays imposé (Journée d'un pays) : pas d'épreuve dont la réponse est ce
+    // pays même, elle serait donnée d'avance (voir `SANS_REPONSE_PAYS_SQL`).
+    let filtre = format!(
         "AND ($1::text IS NULL OR e.module_code = $1)
-         AND ($2::uuid IS NULL OR e.pays_id = $2)
+         AND ($2::uuid IS NULL OR (e.pays_id = $2 {}))
          AND ($3::text IS NULL OR e.theme = $3)
          AND (NOT $4 OR NOT EXISTS (
                  SELECT 1 FROM jeu.reponse r
                   WHERE r.utilisateur_id = $5 AND r.epreuve_id = e.id))",
-        "FALSE",
+        crate::services::jeu_tour::SANS_REPONSE_PAYS_SQL
     );
+    let tirage = serie_variee_sql(&filtre, "FALSE");
     sqlx::query_scalar(&format!("{tirage} LIMIT $6"))
     .bind(module)
     .bind(pays_id)

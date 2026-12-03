@@ -9,11 +9,11 @@
     Une page qui passe dans ce gabarit garde le même plan : en-tête, ce qui se
     joue maintenant, les champions, l'historique.
   -->
-  <header class="relative isolate grid gap-6 overflow-hidden rounded-[22px] bg-[#14131C] p-6 text-white sm:p-7" :class="$slots.scene ? 'lg:grid-cols-[1.15fr_1fr]' : ''">
+  <header class="relative isolate grid gap-6 overflow-hidden rounded-lg bg-[#14131C] p-6 text-white sm:p-7" :class="$slots.scene ? 'lg:grid-cols-[1.15fr_1fr]' : ''">
     <div v-if="images.length" class="absolute inset-0 -z-20 grid" :class="images.length > 1 ? 'grid-cols-2' : ''" aria-hidden="true">
       <img v-for="src in images" :key="src" :src="src" alt="" class="size-full object-cover">
     </div>
-    <div class="absolute inset-0 -z-10 bg-linear-to-r from-[#14131C]/95 via-[#14131C]/80 to-[#14131C]/35" aria-hidden="true" />
+    <div class="absolute inset-0 -z-10 bg-[#14131C]/80" aria-hidden="true" />
 
     <div class="flex min-w-0 flex-col justify-center gap-3.5">
       <p v-if="surTitre" class="text-[12px] font-bold tracking-[0.14em] text-af-orange uppercase">{{ surTitre }}</p>
@@ -28,7 +28,7 @@
       </ol>
 
       <dl v-if="stats.length" class="flex flex-wrap gap-2.5">
-        <div v-for="st in stats" :key="st.libelle" class="flex flex-col rounded-xl bg-white/12 px-3.5 py-2">
+        <div v-for="st in stats" :key="st.libelle" class="flex flex-col rounded-lg bg-white/12 px-3.5 py-2">
           <dt class="order-2 text-[10.5px] tracking-[0.06em] uppercase opacity-75">{{ st.libelle }}</dt>
           <dd class="order-1 text-[20px]/[1.15] font-extrabold tabular-nums">{{ st.valeur }}</dd>
         </div>

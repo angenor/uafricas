@@ -18,7 +18,7 @@
       <li
         v-for="p in arret.points"
         :key="p.id"
-        class="flex gap-3 rounded-2xl border-2 px-4 py-3"
+        class="flex gap-3 rounded-lg border-2 px-4 py-3"
         :class="p.statut === 'trouve' ? 'border-af-vert/40 bg-af-vert/[0.06]' : p.statut === 'passe' ? 'border-af-bordure bg-af-surface' : 'border-af-bordure bg-af-surface'"
       >
         <span

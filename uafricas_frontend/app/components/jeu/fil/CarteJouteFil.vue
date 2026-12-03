@@ -1,7 +1,7 @@
 <template>
   <!-- La manche ouverte d'une Bataille des alliances, dans le fil (feature 017,
        US7). On vote pour la meilleure réplique, ou on va répondre au défi. -->
-  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <header class="flex items-start gap-3 p-4 pb-3">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-feather" />

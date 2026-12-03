@@ -28,8 +28,29 @@ pub const SEUIL_PRET: i64 = 5;
 /// Épreuves d'une étape.
 pub const TAILLE_ETAPE: i64 = 5;
 
+/// Écarte les épreuves dont la bonne réponse est le pays lui-même (alias `e`).
+///
+/// Dans l'étape d'un pays, « De quel pays vient ce plat ? », « Désignez sur la
+/// carte le pays dont la capitale est Bamako » ou « Lequel est le plus
+/// peuplé ? » quand le pays figure parmi les choix ont leur réponse donnée
+/// d'avance par l'étape. Deux cas : la réponse est un pays désigné
+/// (`reponse_pays_id`), ou une proposition dont le texte est le nom du pays
+/// (`propositions` est indexé à partir de 1 par `bonne_reponse`).
+///
+/// Appliqué au tirage ET au compte qui dit si un pays est prêt : sinon un
+/// pays « ouvert » pourrait ne plus avoir de quoi composer une étape.
+pub const SANS_REPONSE_PAYS_SQL: &str = "
+     AND e.reponse_pays_id IS DISTINCT FROM e.pays_id
+     AND NOT (e.type_reponse = 'choix'
+              AND e.propositions[e.bonne_reponse] = (SELECT pp.nom FROM shared.pays pp WHERE pp.id = e.pays_id))";
+
 fn codes_carte() -> Vec<String> {
     PAYS_AFRICAINS_ISO2.iter().map(|c| c.to_string()).collect()
+}
+
+/// Le pays (ISO2, minuscules ou majuscules) est-il sur la carte du Tour ?
+pub fn est_sur_la_carte(iso: &str) -> bool {
+    PAYS_AFRICAINS_ISO2.iter().any(|c| c.eq_ignore_ascii_case(iso))
 }
 
 /// Étoiles d'une étape (R3) : des proportions, pas des comptes. Sur 5
@@ -81,7 +102,7 @@ async fn pays_de_la_carte(conn: &mut PgConnection) -> Result<Vec<(Uuid, String, 
     sqlx::query_as(&format!(
         "SELECT p.id, LOWER(p.code_iso2), p.nom, COALESCE(s.n, 0)
            FROM shared.pays p
-           LEFT JOIN (SELECT e.pays_id, COUNT(*) AS n {SERVABLE_SQL} GROUP BY e.pays_id) s
+           LEFT JOIN (SELECT e.pays_id, COUNT(*) AS n {SERVABLE_SQL} {SANS_REPONSE_PAYS_SQL} GROUP BY e.pays_id) s
                   ON s.pays_id = p.id
           WHERE LOWER(p.code_iso2) = ANY($1)
           ORDER BY p.nom"
@@ -241,9 +262,13 @@ pub async fn composer_etape(
     pays_id: Uuid,
 ) -> Result<Vec<Uuid>, sqlx::Error> {
     let site_du_decor = crate::services::jeu_tour_decor::site_du_decor(&mut *conn, pays_id).await?;
-    let tirage = serie_variee_sql(
+    let filtre = format!(
         "AND e.pays_id = $1
-         AND ($4::uuid IS NULL OR NOT (e.type_source = 'site_touristique' AND e.source_id = $4))",
+         AND ($4::uuid IS NULL OR NOT (e.type_source = 'site_touristique' AND e.source_id = $4))
+         {SANS_REPONSE_PAYS_SQL}"
+    );
+    let tirage = serie_variee_sql(
+        &filtre,
         "EXISTS (SELECT 1 FROM jeu.reponse r WHERE r.utilisateur_id = $2 AND r.epreuve_id = e.id)",
     );
     sqlx::query_scalar(&format!("{tirage} LIMIT $3"))

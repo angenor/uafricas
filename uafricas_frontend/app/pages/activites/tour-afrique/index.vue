@@ -13,7 +13,7 @@
  * Tailwind v4 pur : aucune classe daisyUI (Principe VI).
  */
 import { messageErreurJeu } from '~/composables/useJeu'
-import type { PaysPlateauAPI, PlateauAPI } from '~/composables/useTourAfrique'
+import type { DecorArriveeAPI, PaysPlateauAPI, PlateauAPI } from '~/composables/useTourAfrique'
 import { NOMS_PAYS_FR } from '~/utils/carteAfrique'
 
 definePageMeta({ layout: false })
@@ -23,7 +23,7 @@ useHead({ title: 'Le Tour d\'Afrique | Activités | AfricanS' })
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
-const { chargerPlateau, lancerEtape } = useTourAfrique()
+const { chargerPlateau, lancerEtape, decor: chargerDecor } = useTourAfrique()
 const { sonActif, basculerSon } = useSonsJeu()
 
 const plateau = ref<PlateauAPI | null>(null)
@@ -88,11 +88,18 @@ const charger = async () => {
   }
 }
 
-/** Le pion est arrivé : la fiche du pays s'ouvre (l'arrivée en grand vient en US2). */
-const arriver = (pays: PaysPlateauAPI) => {
+/**
+ * L'arrivée en grand (feature 025, US2) : photo, salut, habitants. Si le décor
+ * ne charge pas, la fiche du bas d'écran reste : le pays se joue quand même.
+ */
+const arrivee = ref<DecorArriveeAPI | null>(null)
+
+/** Le pion est arrivé : l'arrivée du pays s'ouvre. */
+const arriver = async (pays: PaysPlateauAPI) => {
   erreurLancement.value = ''
   phraseMoment.value = null
   selection.value = pays
+  arrivee.value = await chargerDecor(pays.iso).catch(() => null)
 }
 
 const inaccessible = (pays: PaysPlateauAPI) => {
@@ -140,7 +147,7 @@ watch(connecte, charger)
 
 <template>
   <NuxtLayout name="africans-jeu">
-    <div class="relative flex min-h-svh flex-col overflow-hidden bg-[radial-gradient(circle_at_40%_50%,#1f3b2a,#0d1a14_70%)] text-white">
+    <div class="relative flex min-h-svh flex-col overflow-hidden bg-[#12241a] text-white">
       <!-- Barre du voyage : sortir, passeport, étoiles, liste, son. -->
       <header class="relative z-10 flex items-center gap-2 px-3 py-3 sm:px-5">
         <NuxtLink to="/activites" class="grid size-10 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20" aria-label="Quitter le voyage">
@@ -179,7 +186,7 @@ watch(connecte, charger)
       <!-- La carte prend tout l'écran restant. -->
       <main class="relative flex flex-1 items-center justify-center px-2 pb-36 [&_svg.africa-map]:max-h-[calc(100svh-13rem)]!">
         <div v-if="chargement" class="size-72 animate-pulse rounded-full bg-white/5" aria-label="Chargement de la carte" />
-        <p v-else-if="erreur" class="rounded-xl bg-af-live/20 px-4 py-3 text-[14px]" role="alert">{{ erreur }}</p>
+        <p v-else-if="erreur" class="rounded-lg bg-af-live/20 px-4 py-3 text-[14px]" role="alert">{{ erreur }}</p>
         <JeuVoyageCarteVoyage
           v-else
           ref="carte"
@@ -199,10 +206,10 @@ watch(connecte, charger)
           <img
             :src="`/images/jeu/griot/${nouveauxPays.length || selection?.etat === 'reussi' ? 'bravo' : 'accueil'}.svg`"
             alt=""
-            class="w-16 shrink-0 drop-shadow-[0_6px_0_rgb(0_0_0/0.3)] sm:w-20"
+            class="w-16 shrink-0 drop- sm:w-20"
             aria-hidden="true"
           >
-          <div class="min-w-0 flex-1 rounded-[18px] bg-white p-3.5 text-af-encre shadow-xl sm:p-4" aria-live="polite">
+          <div class="min-w-0 flex-1 rounded-lg bg-white p-3.5 text-af-encre shadow-md sm:p-4" aria-live="polite">
             <p class="text-[15px]/[1.35] font-extrabold sm:text-[16px]">{{ phraseGriot }}</p>
 
             <div v-if="selection" class="mt-3 flex flex-wrap items-center gap-3">
@@ -239,13 +246,23 @@ watch(connecte, charger)
       </footer>
     </div>
 
+    <JeuVoyageArriveeVoyage
+      v-if="arrivee && selection"
+      :decor="arrivee"
+      :pays="selection"
+      :lancement="lancement"
+      :erreur="erreurLancement"
+      @partir="jouer"
+      @retour="arrivee = null"
+    />
+
     <!-- Liste alternative à la carte : clavier, lecteur d'écran, micro-États. -->
     <AfricansModale v-model="listeOuverte" titre="Où aller ?" icone="fa-solid fa-route">
       <ul class="flex max-h-[60svh] flex-col gap-1.5 overflow-y-auto" role="list">
         <li v-for="p in jouables" :key="p.iso">
           <button
             type="button"
-            class="flex w-full items-center gap-3 rounded-xl border-2 border-af-bordure px-3 py-2 text-left transition hover:border-af-orange focus-visible:outline-2 focus-visible:outline-af-chocolat"
+            class="flex w-full items-center gap-3 rounded-lg border-2 border-af-bordure px-3 py-2 text-left transition hover:border-af-orange focus-visible:outline-2 focus-visible:outline-af-chocolat"
             @click="depuisListe(p.iso.toLowerCase())"
           >
             <img :src="`/medias-jeu/drapeaux/${p.iso.toLowerCase()}.svg`" alt="" class="h-6 w-9 rounded-sm object-cover" @error="masquerImage">

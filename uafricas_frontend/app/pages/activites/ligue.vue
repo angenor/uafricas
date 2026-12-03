@@ -325,7 +325,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
       <!-- Invitation reçue par lien : `?code=ABC123` -->
       <section
         v-if="codeInvitation"
-        class="flex flex-col gap-3 rounded-[10px] border border-af-chocolat/40 bg-af-chocolat/[0.05] px-5 py-4 sm:flex-row sm:items-center"
+        class="flex flex-col gap-3 rounded-lg border border-af-chocolat/40 bg-af-chocolat/[0.05] px-5 py-4 sm:flex-row sm:items-center"
         aria-labelledby="titre-invitation"
       >
         <font-awesome-icon icon="fa-solid fa-user-plus" class="hidden text-xl text-af-chocolat sm:block" />
@@ -350,20 +350,20 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
         <p v-if="messageLigues && userStore.accessToken" class="text-[13px]/[1.4] text-af-live sm:basis-full" role="alert">{{ messageLigues }}</p>
       </section>
 
-      <div v-if="chargement" class="h-96 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-if="chargement" class="h-96 animate-pulse rounded-lg bg-af-bordure" />
       <p v-else-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
-      <p v-else-if="!userStore.accessToken" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+      <p v-else-if="!userStore.accessToken" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
         <NuxtLink :to="{ path: '/login', query: { redirect: '/activites/ligue' } }" class="font-semibold text-af-chocolat hover:underline">Connectez-vous</NuxtLink>
         pour rejoindre une ligue.
       </p>
-      <p v-else-if="!ligue" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
+      <p v-else-if="!ligue" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
         Vous n'êtes pas encore dans une ligue cette semaine. Jouez une partie, relevez un défi ou répondez à un
         « Vrai ou fake ? » pour la rejoindre.
         <NuxtLink to="/activites" class="mt-2 block font-semibold text-af-chocolat hover:underline">Aller aux activités</NuxtLink>
       </p>
 
       <div v-else class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <ol class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+        <ol class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <template v-for="(m, i) in ligue.membres" :key="m.utilisateur_id">
             <li v-if="frontiere(i)" class="border-t border-af-bordure bg-af-fond px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-af-atone first:border-t-0">
               {{ frontiere(i) }}
@@ -393,12 +393,12 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
             <p class="text-[14px]/[1.5] text-af-corps">Votre score de la semaine face à celui de vos amis.</p>
           </div>
           <p v-if="erreurAmis" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreurAmis }}</p>
-          <div v-else-if="!amis" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
-          <p v-else-if="amis.amis === 0" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-6 text-center text-[15px]/[1.5] text-af-corps">
+          <div v-else-if="!amis" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
+          <p v-else-if="amis.amis === 0" class="rounded-lg border border-af-bordure bg-af-surface px-5 py-6 text-center text-[15px]/[1.5] text-af-corps">
             Vous n'avez pas encore d'amis sur AfricanS : ajoutez-en pour vous mesurer à eux chaque semaine.
             <NuxtLink to="/profil" class="mt-2 block font-semibold text-af-chocolat hover:underline">Parcourir l'annuaire des membres</NuxtLink>
           </p>
-          <div v-else class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+          <div v-else class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
             <AfricansOnglets v-model="periodeAmis" :onglets="ONGLETS_PERIODE" />
             <p class="px-4 pt-3 text-[12px]/[1.4] text-af-atone">
               Semaine du {{ formaterSemaine(amis[periodeAmis].semaine) }}
@@ -451,10 +451,10 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
           <p v-if="messageLigues && !codeInvitation && !modaleCreation" class="text-[13px]/[1.4] text-af-live" role="alert">{{ messageLigues }}</p>
 
           <p v-if="erreurLigues" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreurLigues }}</p>
-          <p v-else-if="!liguesPrivees.length" class="rounded-[10px] border border-dashed border-af-bordure px-5 py-6 text-center text-[14px]/[1.5] text-af-atone">
+          <p v-else-if="!liguesPrivees.length" class="rounded-lg border border-dashed border-af-bordure px-5 py-6 text-center text-[14px]/[1.5] text-af-atone">
             Vous ne faites partie d'aucune ligue privée.
           </p>
-          <ul v-else class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+          <ul v-else class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
             <li v-for="l in liguesPrivees" :key="l.id" class="border-t border-af-bordure first:border-t-0">
               <button
                 type="button"
@@ -474,9 +474,9 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
               <!-- Détail de la ligue ouverte -->
               <div v-if="ouverteId === l.id" class="border-t border-af-bordure bg-af-fond px-4 py-4">
                 <p v-if="erreurDetail" class="mb-3 text-[13px]/[1.4] text-af-live" role="alert">{{ erreurDetail }}</p>
-                <div v-if="!detail" class="h-32 animate-pulse rounded-[10px] bg-af-bordure" />
+                <div v-if="!detail" class="h-32 animate-pulse rounded-lg bg-af-bordure" />
                 <div v-else class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_260px]">
-                  <div class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+                  <div class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
                     <AfricansOnglets v-model="periodeDetail" :onglets="ONGLETS_PERIODE" />
                     <p class="px-4 pt-3 text-[12px]/[1.4] text-af-atone">
                       Semaine du {{ formaterSemaine(detail[periodeDetail].semaine) }}
@@ -512,7 +512,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
                   </div>
 
                   <div class="flex flex-col gap-4">
-                    <div class="rounded-[10px] border border-af-bordure bg-af-surface p-4 text-center">
+                    <div class="rounded-lg border border-af-bordure bg-af-surface p-4 text-center">
                       <p class="text-[12px] font-semibold uppercase tracking-wide text-af-atone">Code d'invitation</p>
                       <p class="my-2 text-[32px]/[1.2] font-bold tracking-[0.2em] break-all text-af-chocolat">{{ detail.code }}</p>
                       <AfricansBouton variante="secondaire" :icone="copie ? 'fa-solid fa-check' : 'fa-solid fa-link'" pleine-largeur class="h-auto! min-h-10 py-2 leading-tight" @click="copierLien">
@@ -530,7 +530,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
                       </div>
                     </div>
 
-                    <form v-if="detail.createur" class="flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-af-surface p-4" @submit.prevent="renommer">
+                    <form v-if="detail.createur" class="flex flex-col gap-2 rounded-lg border border-af-bordure bg-af-surface p-4" @submit.prevent="renommer">
                       <label :for="`nom-${detail.id}`" class="text-[14px] font-semibold text-af-encre">Nom de la ligue</label>
                       <input
                         :id="`nom-${detail.id}`"
@@ -573,7 +573,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
         </section>
 
         <!-- ─── E-mails du jeu ─────────────────────────────────────────── -->
-        <section class="flex items-start gap-4 rounded-[10px] border border-af-bordure bg-af-surface px-5 py-4" aria-labelledby="titre-emails-jeu">
+        <section class="flex items-start gap-4 rounded-lg border border-af-bordure bg-af-surface px-5 py-4" aria-labelledby="titre-emails-jeu">
           <div class="min-w-0 flex-1">
             <h2 id="titre-emails-jeu" class="text-[15px]/[1.4] font-semibold text-af-encre">Recevoir les e-mails du jeu</h2>
             <p class="text-[13px]/[1.5] text-af-atone">Résultat de ligue, série en danger, tournois. Les notifications restent visibles dans la cloche du site.</p>

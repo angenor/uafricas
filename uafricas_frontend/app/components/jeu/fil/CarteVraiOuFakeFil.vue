@@ -1,7 +1,7 @@
 <template>
   <!-- Carte « Vrai ou fake ? » (feature 016, US4) : une affirmation tirée des
        vérifications publiées. La correction n'arrive qu'après la réponse. -->
-  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+  <article :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <header class="flex items-center gap-3 p-4 pb-2">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-vert/10 text-af-vert">
         <font-awesome-icon icon="fa-solid fa-scale-balanced" />
@@ -19,7 +19,7 @@
         v-for="(libelle, i) in carte.propositions"
         :key="libelle"
         type="button"
-        class="rounded-[10px] border-2 px-3 py-3 text-[15px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
+        class="rounded-lg border-2 px-3 py-3 text-[15px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
         :class="classeBouton(i + 1)"
         :disabled="envoi || !!correction"
         @click="repondre(i + 1)"
@@ -33,7 +33,7 @@
       </button>
     </div>
 
-    <div v-if="correction" class="m-4 mb-0 rounded-[10px] px-3 py-3" :class="correction.issue === 'bonne' ? 'bg-af-vert/[0.08]' : 'bg-af-live/[0.06]'">
+    <div v-if="correction" class="m-4 mb-0 rounded-lg px-3 py-3" :class="correction.issue === 'bonne' ? 'bg-af-vert/[0.08]' : 'bg-af-live/[0.06]'">
       <p class="text-[14px]/[1.4] font-bold" :class="correction.issue === 'bonne' ? 'text-af-vert' : 'text-af-live'">
         {{ correction.issue === 'bonne' ? 'Bien vu !' : 'Raté.' }}
         <span class="font-normal text-af-corps">

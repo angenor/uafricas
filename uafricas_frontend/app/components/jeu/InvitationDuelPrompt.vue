@@ -1,10 +1,10 @@
 <template>
   <div
-    class="fixed right-6 bottom-24 z-[75] w-[20rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface shadow-2xl"
+    class="fixed right-6 bottom-24 z-[75] w-[20rem] max-w-[calc(100vw-3rem)] overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md"
     role="alertdialog"
     aria-labelledby="titre-invitation-duel"
   >
-    <div class="flex items-center gap-2 bg-af-degrade px-4 py-2.5 text-white">
+    <div class="flex items-center gap-2 bg-af-chocolat px-4 py-2.5 text-white">
       <font-awesome-icon icon="fa-solid fa-bolt" />
       <span id="titre-invitation-duel" class="text-[14px] font-bold">Duel en direct</span>
       <span class="ml-auto text-[13px] tabular-nums opacity-90">{{ reste }}</span>

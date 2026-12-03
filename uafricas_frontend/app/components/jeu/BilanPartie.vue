@@ -8,6 +8,42 @@
     :phrase="phraseEtape"
     :celebrer="celebrer"
   >
+    <!-- Tampon du passeport (feature 025) : posé à la première réussite. -->
+    <div v-if="partie.etape.tampon_at" class="flex flex-col items-center gap-1">
+      <JeuVoyageTamponPays
+        :nom="partie.etape.nom"
+        :date="partie.etape.tampon_at"
+        :etoiles="partie.etape.meilleures_etoiles"
+        grand
+        :class="partie.etape.premier_tampon ? 'motion-safe:animate-[tampon-pose_0.5s_ease-out]' : ''"
+      />
+      <p v-if="partie.etape.premier_tampon" class="text-[13px] font-bold text-af-chocolat">Passeport tamponné !</p>
+    </div>
+
+    <!-- Souvenirs déballés : un par étoile nouvelle (R1, R2). -->
+    <section v-if="partie.etape.souvenirs_gagnes?.length" class="flex w-full max-w-md flex-col gap-2" aria-labelledby="titre-souvenirs">
+      <h3 id="titre-souvenirs" class="text-[15px] font-extrabold text-af-encre">
+        Vous rapportez {{ partie.etape.souvenirs_gagnes.length }} souvenir{{ partie.etape.souvenirs_gagnes.length > 1 ? 's' : '' }}
+      </h3>
+      <ul class="flex flex-wrap justify-center gap-3" role="list">
+        <li
+          v-for="(s, i) in partie.etape.souvenirs_gagnes"
+          :key="s.rang"
+          class="flex w-28 flex-col items-center gap-1.5 text-center motion-safe:animate-[griot-entree_0.4s_ease-out_both]"
+          :style="{ animationDelay: `${i * 0.25}s` }"
+        >
+          <img :src="s.image_url" :alt="s.alternative" class="size-24 rounded-lg object-cover shadow-md ring-4 ring-af-or/60">
+          <span class="text-[13px] font-extrabold text-af-encre">{{ s.nom }}</span>
+          <span class="text-[10.5px]/[1.3] text-af-atone">{{ s.credit }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <p v-if="partie.etape.salut_langue" class="text-[14px] text-af-corps">
+      <font-awesome-icon icon="fa-solid fa-comment-dots" class="text-af-chocolat" />
+      Le salut de votre arrivée était en <strong class="text-af-encre">{{ partie.etape.salut_langue }}</strong>.
+    </p>
+
     <p class="text-[14px]/[1.5] text-af-corps">
       {{ partie.bonnes }} bonne{{ partie.bonnes > 1 ? 's' : '' }} réponse{{ partie.bonnes > 1 ? 's' : '' }} sur {{ partie.nombre_epreuves }}.
       Meilleure note gardée :
@@ -18,7 +54,7 @@
     </p>
     <p
       v-if="partie.etape.pays_ouverts.length"
-      class="max-w-md rounded-[14px] bg-af-chocolat/10 px-4 py-2 text-[14px]/[1.5] font-semibold text-af-chocolat"
+      class="max-w-md rounded-lg bg-af-chocolat/10 px-4 py-2 text-[14px]/[1.5] font-semibold text-af-chocolat"
     >
       <font-awesome-icon icon="fa-solid fa-route" class="mr-1.5" />
       Nouveau{{ partie.etape.pays_ouverts.length > 1 ? 'x' : '' }} pays ouvert{{ partie.etape.pays_ouverts.length > 1 ? 's' : '' }} :
@@ -42,16 +78,16 @@
     </ol>
 
     <template #actions>
-      <AfricansBouton icone="fa-solid fa-rotate-right" @click="$emit('rejouerEtape')">
-        Rejouer l'étape
-      </AfricansBouton>
-      <AfricansBouton variante="secondaire" icone="fa-solid fa-map" :vers="lienPlateau">
-        Retour au plateau
-      </AfricansBouton>
+      <JeuBoutonJeu icone="fa-solid fa-map" :vers="lienPlateau">
+        Retour à la carte
+      </JeuBoutonJeu>
+      <JeuBoutonJeu variante="contour" icone="fa-solid fa-rotate-right" @click="$emit('rejouerEtape')">
+        {{ partie.etape.etoiles > 0 ? 'Rejouer l\'étape' : 'Réessayer' }}
+      </JeuBoutonJeu>
     </template>
   </JeuLudiqueEcranFin>
 
-  <section v-else class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center">
+  <section v-else class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
     <font-awesome-icon icon="fa-solid fa-trophy" class="text-4xl text-af-chocolat" />
     <h2 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">
       <template v-if="partie.cadre === 'defi'">Défi terminé</template>

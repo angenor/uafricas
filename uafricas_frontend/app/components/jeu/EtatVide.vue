@@ -4,7 +4,7 @@
     chose à faire. Une page de jeu ne doit jamais s'arrêter sur une phrase
     grise du type « Revenez bientôt ».
   -->
-  <div class="flex flex-col items-center gap-4 rounded-[18px] border-2 border-dashed border-af-bordure bg-af-surface p-5 text-center sm:flex-row sm:text-left">
+  <div class="flex flex-col items-center gap-4 rounded-lg border-2 border-dashed border-af-bordure bg-af-surface p-5 text-center sm:flex-row sm:text-left">
     <img :src="`/images/jeu/griot/${humeur}.svg`" alt="" class="w-24 shrink-0" aria-hidden="true">
     <div class="flex flex-col gap-1.5">
       <p class="text-[18px]/[1.3] font-extrabold text-af-encre">{{ titre }}</p>

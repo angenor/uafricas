@@ -2,7 +2,7 @@
   <!-- Un match en direct dans le fil (feature 018, US4) : la barre de score,
        relue toutes les 3 s tant que la carte est à l'écran, et le soutien en
        un geste. Le détail (et la vidéo) se trouve sur la page du match. -->
-  <article ref="racine" :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-[10px] border bg-af-surface" :class="enJeu ? 'border-af-live' : 'border-af-bordure'">
+  <article ref="racine" :id="`carte-jeu-${carte.id}`" class="scroll-mt-24 overflow-hidden rounded-lg border bg-af-surface" :class="enJeu ? 'border-af-live' : 'border-af-bordure'">
     <header class="flex items-start gap-3 p-4 pb-3">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-live/10 text-af-live">
         <font-awesome-icon icon="fa-solid fa-tower-broadcast" />

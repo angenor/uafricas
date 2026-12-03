@@ -1,12 +1,12 @@
 <template>
-  <form class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-5" @submit.prevent="envoyer">
-    <h3 class="text-[17px]/[1.4] font-bold text-af-encre">{{ remplace ? `Remplacer ma ${nomMedia}` : `Déposer ma ${nomMedia}` }}</h3>
+  <form class="flex flex-col gap-4 rounded-lg border-2 border-af-encre/10 bg-af-surface p-5" @submit.prevent="envoyer">
+    <h3 class="text-[19px]/[1.3] font-extrabold text-af-encre">{{ remplace ? `Remplacer ma ${nomMedia}` : `Déposer ma ${nomMedia}` }}</h3>
 
     <!-- Vidéo (spec 015) -->
     <div v-if="estVideo" class="flex flex-col gap-2">
       <label :for="`video-${concoursId}`" class="text-[14px]/[1.4] font-bold text-af-encre">Vidéo (MP4, MOV ou WebM · 60 secondes et 100 Mo au plus)</label>
       <div
-        class="grid min-h-44 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-af-bordure bg-af-fond/40"
+        class="grid min-h-44 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-af-orange/50 bg-af-orange/5"
         :class="apercu ? '' : 'p-6'"
       >
         <!-- Aperçu local : jamais lancé seul, jamais de son sans geste. -->
@@ -57,7 +57,7 @@
     <label v-else class="flex flex-col gap-2">
       <span class="text-[14px]/[1.4] font-bold text-af-encre">Photo (JPEG, PNG ou WebP)</span>
       <div
-        class="grid min-h-44 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-af-bordure bg-af-fond/40"
+        class="grid min-h-44 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-af-orange/50 bg-af-orange/5"
         :class="apercu ? '' : 'p-6'"
       >
         <img v-if="apercu" :src="apercu" alt="Aperçu de la photo choisie" class="max-h-72 w-full object-contain">

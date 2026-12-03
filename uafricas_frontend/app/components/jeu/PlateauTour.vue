@@ -106,7 +106,7 @@ const ETOILE = cheminEtoile(1.9)
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="rounded-[14px] border border-af-bordure bg-af-surface p-2 sm:p-4">
+    <div class="rounded-lg border border-af-bordure bg-af-surface p-2 sm:p-4">
       <CommonCarteAfriqueValeurs
         :comptes="{}"
         :selected-iso="selection"

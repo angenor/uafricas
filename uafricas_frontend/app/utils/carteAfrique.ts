@@ -71,13 +71,21 @@ export const couleurChaleurAvis = (compte: number): string =>
  * Même logique que `PALIERS_CHALEUR` : partagée par la carte et sa légende, et
  * ordonnée pour que le PREMIER palier atteint l'emporte.
  */
+/**
+ * Paliers de la carte du Championship, posée sur fond de nuit : le podium en
+ * or, argent et bronze (comme les médailles du classement), puis des orangés
+ * qui s'assombrissent avec le rang.
+ */
 export const PALIERS_RANG = [
-  { max: 3, couleur: '#7c2d12', libelle: 'Podium' },
-  { max: 10, couleur: '#A54A1C', libelle: 'Rangs 4 à 10' },
-  { max: 25, couleur: '#ea8a4f', libelle: 'Rangs 11 à 25' },
-  { max: Infinity, couleur: '#f6c7a4', libelle: 'Au-delà' }]
+  { max: 1, couleur: '#FFC24B', libelle: '1er' },
+  { max: 2, couleur: '#c9ced6', libelle: '2e' },
+  { max: 3, couleur: '#d08a54', libelle: '3e' },
+  { max: 10, couleur: '#f3a56e', libelle: 'Rangs 4 à 10' },
+  { max: 25, couleur: '#c26a3a', libelle: 'Rangs 11 à 25' },
+  { max: Infinity, couleur: '#7a5440', libelle: 'Au-delà' }]
 
-export const COULEUR_SANS_JOUEUR = '#e5e7eb'
+/** Pays sans joueur : la teinte de la nuit, il se fond dans le fond. */
+export const COULEUR_SANS_JOUEUR = '#2f3d35'
 
 /** Couleur d'un pays selon son rang ; `null` (aucun score) en gris. */
 export const couleurRangPays = (rang: number | null | undefined): string =>

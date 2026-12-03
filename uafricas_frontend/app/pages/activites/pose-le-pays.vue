@@ -325,7 +325,7 @@ onMounted(charger)
     <!-- Rail, à l'écran de choix seulement : pendant la partie, la carte
          prend toute la place. -->
     <template v-if="ecran === 'choix'" #rail>
-      <section v-if="catalogue" class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-records">
+      <section v-if="catalogue" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-records">
         <h2 id="titre-records" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" />
           Vos records · {{ libelleZone }}
@@ -341,10 +341,10 @@ onMounted(charger)
           </li>
         </ul>
       </section>
-      <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-autres-cartes">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-autres-cartes">
         <h2 id="titre-autres-cartes" class="text-[15px]/[1.4] font-bold text-af-encre">Autres jeux de carte</h2>
-        <NuxtLink v-for="j in AUTRES_JEUX_CARTE" :key="j.vers" :to="j.vers" class="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-af-fond">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-[0_3px_0_rgb(0_0_0/0.15)]" :class="j.fond" aria-hidden="true"><font-awesome-icon :icon="j.icone" /></span>
+        <NuxtLink v-for="j in AUTRES_JEUX_CARTE" :key="j.vers" :to="j.vers" class="group flex items-center gap-3 rounded-lg p-1.5 transition hover:bg-af-fond">
+          <span class="grid size-10 shrink-0 place-items-center rounded-lg text-white" :class="j.fond" aria-hidden="true"><font-awesome-icon :icon="j.icone" /></span>
           <span class="flex min-w-0 flex-col">
             <span class="text-[14px] font-extrabold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
             <span class="truncate text-[12px] text-af-atone">{{ j.texte }}</span>
@@ -356,7 +356,7 @@ onMounted(charger)
     <div class="mx-auto flex w-full flex-col gap-5" :class="ecran === 'jeu' ? 'flex-1' : 'max-w-4xl pb-24'">
       <p
         v-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         role="alert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
@@ -373,11 +373,11 @@ onMounted(charger)
           :regles="['Une zone', 'Un indice', 'Dix pays à poser']"
         >
           <template #scene>
-            <img src="/images/jeu/griot/accueil.svg" alt="" class="mx-auto w-40 drop-shadow-[0_10px_0_rgb(0_0_0/0.25)] sm:w-48" aria-hidden="true">
+            <img src="/images/jeu/griot/accueil.svg" alt="" class="mx-auto w-40 drop- sm:w-48" aria-hidden="true">
           </template>
         </JeuEnTeteJeu>
 
-        <div v-if="chargement" class="h-64 animate-pulse rounded-[14px] bg-af-bordure" />
+        <div v-if="chargement" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
 
         <template v-else-if="catalogue">
           <section class="flex flex-col gap-3">
@@ -387,10 +387,10 @@ onMounted(charger)
                 v-for="z in catalogue.zones"
                 :key="z.code"
                 type="button"
-                class="rounded-[14px] border-2 px-3.5 py-3 text-left text-[14.5px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5"
+                class="rounded-lg border-2 px-3.5 py-3 text-left text-[14.5px]/[1.3] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5"
                 :class="zone === z.code
-                  ? 'border-af-orange bg-af-orange/15 text-af-encre shadow-[0_4px_0_#e0662a]'
-                  : 'border-af-bordure bg-af-surface text-af-corps shadow-[0_4px_0_var(--color-af-bordure)] hover:border-af-orange/60'"
+                  ? 'border-af-orange bg-af-orange/15 text-af-encre'
+                  : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-orange/60'"
                 :aria-pressed="zone === z.code"
                 @click="zone = z.code"
               >
@@ -407,10 +407,10 @@ onMounted(charger)
                 v-for="(info, code) in LIBELLES_INDICE"
                 :key="code"
                 type="button"
-                class="flex flex-col gap-1 rounded-[14px] border-2 px-4 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
+                class="flex flex-col gap-1 rounded-lg border-2 px-4 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
                 :class="indice === code
-                  ? 'border-af-orange bg-af-orange/15 shadow-[0_4px_0_#e0662a]'
-                  : 'border-af-bordure bg-af-surface shadow-[0_4px_0_var(--color-af-bordure)] hover:border-af-orange/60'"
+                  ? 'border-af-orange bg-af-orange/15'
+                  : 'border-af-bordure bg-af-surface hover:border-af-orange/60'"
                 :aria-pressed="indice === code"
                 :disabled="(combinaison(zone, code)?.disponibles ?? 0) < MINIMUM_SERIE_POSE"
                 @click="indice = code"
@@ -434,7 +434,7 @@ onMounted(charger)
             </div>
           </section>
 
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-af-surface p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-af-surface p-4 shadow-sm">
             <p class="text-[14px]/[1.4] font-semibold text-af-corps">
               {{ libelleZone }} · {{ LIBELLES_INDICE[indice].libelle.toLowerCase() }}
             </p>
@@ -472,7 +472,7 @@ onMounted(charger)
                correction : une seule zone de texte à lire. -->
           <div class="flex items-center gap-3">
             <JeuLudiqueGriot :humeur="humeur" :phrase="null" :taille="56" />
-            <div class="flex min-w-0 flex-1 items-center gap-3 rounded-[16px] bg-af-surface px-4 py-2.5 shadow-sm">
+            <div class="flex min-w-0 flex-1 items-center gap-3 rounded-lg bg-af-surface px-4 py-2.5 shadow-sm">
               <img
                 v-if="drapeau && !estSilhouette"
                 :src="drapeau"
@@ -498,7 +498,7 @@ onMounted(charger)
           <!-- Silhouette : l'ombre du pays et quatre propositions. -->
           <div
             v-if="estSilhouette && presentation?.epreuve"
-            class="flex flex-col items-center gap-4 rounded-[16px] bg-af-surface p-4 shadow-sm sm:flex-row"
+            class="flex flex-col items-center gap-4 rounded-lg bg-af-surface p-4 shadow-sm sm:flex-row"
           >
             <img
               v-if="drapeau"
@@ -515,7 +515,7 @@ onMounted(charger)
                 v-for="p in presentation.epreuve.propositions"
                 :key="p.cle"
                 type="button"
-                class="rounded-[12px] border-2 px-3 py-3 text-left text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
+                class="rounded-lg border-2 px-3 py-3 text-left text-[15px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
                 :class="classeProposition(p.cle)"
                 :disabled="verrouillee"
                 @click="envoyer(p.cle)"
@@ -525,7 +525,7 @@ onMounted(charger)
             </div>
           </div>
 
-          <div class="rounded-[16px] bg-af-surface p-2 shadow-sm [&_svg.africa-map]:max-h-[max(300px,calc(100svh-17rem))]!">
+          <div class="rounded-lg bg-af-surface p-2 shadow-sm [&_svg.africa-map]:max-h-[max(300px,calc(100svh-17rem))]!">
             <CommonCarteAfriqueValeurs
               :comptes="{}"
               :selected-iso="null"
@@ -535,6 +535,7 @@ onMounted(charger)
               :classe-pays="classeJeu"
               :libelle-bulle="() => (verrouillee || estSilhouette ? '' : 'Toucher pour poser')"
               bulle-vide=""
+              masquer-noms
               @select="envoyer"
             />
           </div>
@@ -542,7 +543,7 @@ onMounted(charger)
 
         <!-- Barre du bas : le chrono de la série et, pour qui ne vise pas la
              carte (clavier, lecteur d'écran, micro-États), la liste. -->
-        <div class="fixed inset-x-0 bottom-0 z-20 border-t border-af-bordure bg-af-surface/95 backdrop-blur">
+        <div class="fixed inset-x-0 bottom-0 z-20 border-t border-af-bordure bg-af-surface">
           <div class="mx-auto flex w-full max-w-3xl flex-wrap items-center gap-3 px-4 py-3">
             <span class="inline-flex items-center gap-1.5 text-[14px] font-bold tabular-nums text-af-corps" aria-label="Temps de la série">
               <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-atone" /> {{ formaterTemps(chronoMs) }}
@@ -551,7 +552,7 @@ onMounted(charger)
               <font-awesome-icon icon="fa-solid fa-check" /> {{ bonnes }}
             </span>
             <template v-if="!estSilhouette">
-              <label class="ml-auto min-w-0 flex-1 sm:max-w-64">
+              <label class="ml-auto min-w-[10rem] flex-1 sm:max-w-64">
                 <span class="sr-only">Choisir le pays dans la liste</span>
                 <select
                   v-model="choixListe"
@@ -618,7 +619,7 @@ onMounted(charger)
           </template>
         </JeuLudiqueEcranFin>
 
-        <div class="rounded-[14px] border border-af-bordure bg-af-surface p-2">
+        <div class="rounded-lg border border-af-bordure bg-af-surface p-2">
           <CommonCarteAfriqueValeurs
             :comptes="{}"
             :selected-iso="null"

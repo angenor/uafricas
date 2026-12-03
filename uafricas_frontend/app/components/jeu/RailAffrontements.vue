@@ -4,7 +4,7 @@
     gagne, puis les autres façons d'affronter la communauté. Sans rail, le
     gabarit `africans` laisse la colonne de droite vide sur grand écran.
   -->
-  <section v-if="astuces.length" class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-comment-gagner">
+  <section v-if="astuces.length" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-comment-gagner">
     <h2 id="titre-comment-gagner" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
       <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-af-or" />
       Comment gagner
@@ -17,12 +17,12 @@
     </ol>
   </section>
 
-  <section class="flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-autres-affrontements">
+  <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-autres-affrontements">
     <h2 id="titre-autres-affrontements" class="text-[15px]/[1.4] font-bold text-af-encre">Autres affrontements</h2>
     <ul class="flex flex-col gap-2" role="list">
       <li v-for="j in JEUX.filter(x => x.vers !== actuel)" :key="j.vers">
-        <NuxtLink :to="j.vers" class="group flex items-center gap-3 rounded-xl p-1.5 transition hover:bg-af-fond">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl text-[16px] text-white shadow-[0_3px_0_rgb(0_0_0/0.15)]" :class="j.fond" aria-hidden="true">
+        <NuxtLink :to="j.vers" class="group flex items-center gap-3 rounded-lg p-1.5 transition hover:bg-af-fond">
+          <span class="grid size-10 shrink-0 place-items-center rounded-lg text-[16px] text-white" :class="j.fond" aria-hidden="true">
             <font-awesome-icon :icon="j.icone" />
           </span>
           <span class="flex min-w-0 flex-col">

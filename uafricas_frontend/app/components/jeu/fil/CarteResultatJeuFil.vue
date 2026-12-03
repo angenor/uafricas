@@ -1,7 +1,7 @@
 <template>
   <!-- Cartes de résultat du fil (feature 016, US5) : fin de manche, fin de
        bataille, podium de concours et duel entre amis. -->
-  <article :id="`carte-jeu-${carte.id}`" class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
+  <article :id="`carte-jeu-${carte.id}`" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <header class="flex items-center gap-3 p-4 pb-3">
       <span class="grid size-11 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-af-chocolat">
         <font-awesome-icon :icon="`fa-solid fa-${icone}`" />
@@ -17,7 +17,7 @@
       <div class="grid grid-cols-2 gap-1.5 px-4">
         <figure v-for="(p, i) in [carte.gagnant, carte.perdant]" :key="i" class="relative aspect-[4/3] overflow-hidden rounded-lg bg-af-bordure" :class="i === 1 && carte.issue !== 'egalite' && carte.issue !== 'sans_voix' ? 'opacity-55' : ''">
           <img v-if="p" :src="urlMedia(p.vignette_url) ?? ''" :alt="p.libelle" loading="lazy" class="size-full object-cover">
-          <figcaption v-if="p" class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2 pt-6 text-[12px]/[1.3] font-bold text-white">
+          <figcaption v-if="p" class="absolute inset-x-0 bottom-0 bg-black/70 p-2 text-[12px]/[1.3] font-bold text-white">
             {{ p.libelle }}
           </figcaption>
         </figure>
@@ -37,7 +37,7 @@
     <template v-else-if="carte.type === 'fin_bataille'">
       <figure v-if="carte.champion" class="relative mx-4 aspect-[16/9] overflow-hidden rounded-lg bg-af-bordure">
         <img :src="urlMedia(carte.champion.vignette_url) ?? ''" :alt="carte.champion.libelle" loading="lazy" class="size-full object-cover">
-        <figcaption class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/80 to-transparent p-3 pt-10 text-white">
+        <figcaption class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-black/70 p-3 text-white">
           <font-awesome-icon icon="fa-solid fa-crown" class="text-af-orange" />
           <span class="text-[15px]/[1.3] font-bold">{{ carte.champion.libelle }}</span>
         </figcaption>
