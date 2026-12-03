@@ -151,7 +151,7 @@ export interface CorrectionAPI extends SolutionAPI {
   credits_photos?: { credit: string, source: string | null }[]
 }
 
-export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape' | 'decouverte'
+export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape' | 'decouverte' | 'cuisine'
 
 export interface PartieAPI {
   id: string

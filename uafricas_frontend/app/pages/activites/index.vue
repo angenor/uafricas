@@ -36,6 +36,7 @@ const TONS_MODULES: Record<string, 'chocolat' | 'vert' | 'orange' | 'encre'> = {
   factcheck: 'encre',
   regards: 'chocolat',
   decouvertes: 'encre',
+  cuisine: 'orange',
 }
 /** Une phrase par module de quiz, pour la tuile. */
 const DESCRIPTIONS_MODULES: Record<string, string> = {
@@ -45,6 +46,7 @@ const DESCRIPTIONS_MODULES: Record<string, string> = {
   factcheck: 'Vrai ou faux ? Démêlez les idées reçues sur l\'Afrique.',
   regards: 'Quatre photos, un mot à trouver.',
   decouvertes: 'L\'atelier des inventeurs africains.',
+  cuisine: 'Faire le marché, comprendre un plat.',
 }
 const { monTableau } = useLigue()
 const { chargerCartes } = useJeuFil()

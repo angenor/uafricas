@@ -254,6 +254,7 @@
 \ir schemas/50_jeu_tour_decors.sql
 \ir schemas/51_jeu_quatre_regards.sql
 \ir schemas/53_jeu_decouvertes.sql
+\ir schemas/54_jeu_cuisine.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════
