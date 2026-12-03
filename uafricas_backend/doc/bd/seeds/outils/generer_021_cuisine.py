@@ -2,12 +2,12 @@
 """
 Génère le seed 020 (« En cuisine », feature 029).
 
-    python3 -I uafricas_backend/doc/bd/seeds/outils/generer_020_cuisine.py
+    python3 -I uafricas_backend/doc/bd/seeds/outils/generer_021_cuisine.py
 
 Entrées : cuisine.json (ingrédients aux origines vérifiées, voir
 specs/029-en-cuisine/research.md R4 ; plats) et afripulse_contenu.json (les
 recettes du seed 016, seules déployées : étapes reprises pour l'épreuve d'ordre).
-Sortie : seeds/020_jeu_cuisine.sql.
+Sortie : seeds/021_jeu_cuisine.sql.
 
 Garanties (le script échoue sinon) : chaque plat renvoie à une recette du seed
 016, 4 à 6 ingrédients clés et 4 intrus connus du référentiel, 3 à 6 étapes
@@ -22,7 +22,7 @@ import random
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-SORTIE = ICI.parent / '020_jeu_cuisine.sql'
+SORTIE = ICI.parent / '021_jeu_cuisine.sql'
 
 
 def sql(t):
@@ -110,7 +110,7 @@ SELECT {commun}, 'carte', {sql(f'De quel pays vient ce plat : {titre} ?')}, '{{}
     entete = f"""-- ============================================================================
 --  Seed 020 — En cuisine (feature 029) : {len(data['plats'])} plats, {len(data['ingredients'])} ingrédients
 -- ============================================================================
---  GÉNÉRÉ par seeds/outils/generer_020_cuisine.py depuis seeds/outils/cuisine.json
+--  GÉNÉRÉ par seeds/outils/generer_021_cuisine.py depuis seeds/outils/cuisine.json
 --  et les recettes du seed 016 : ne pas modifier à la main.
 --  Origines vérifiées : specs/029-en-cuisine/research.md (R4).
 --  Suppose la migration 54 et le seed 016. Idempotent.

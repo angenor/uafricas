@@ -1,7 +1,7 @@
 -- ============================================================================
 --  Seed 020 — En cuisine (feature 029) : 6 plats, 23 ingrédients
 -- ============================================================================
---  GÉNÉRÉ par seeds/outils/generer_020_cuisine.py depuis seeds/outils/cuisine.json
+--  GÉNÉRÉ par seeds/outils/generer_021_cuisine.py depuis seeds/outils/cuisine.json
 --  et les recettes du seed 016 : ne pas modifier à la main.
 --  Origines vérifiées : specs/029-en-cuisine/research.md (R4).
 --  Suppose la migration 54 et le seed 016. Idempotent.

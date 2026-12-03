@@ -31,7 +31,7 @@ Dérivé : épreuves jouables (`SERVABLE_SQL AND module_code = 'cuisine' AND typ
 docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < uafricas_backend/doc/bd/schemas/54_jeu_cuisine.sql
 ```
 ```bash
-docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < uafricas_backend/doc/bd/seeds/020_jeu_cuisine.sql
+docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < uafricas_backend/doc/bd/seeds/021_jeu_cuisine.sql
 ```
 1. Rejouer migration et seed : 6 plats, 23 ingrédients, 18 épreuves `jouable`, rien de plus ; `ck_partie_cadre` contient `cuisine` et les valeurs d'avant.
 2. `/activites/cuisine` : 6 plats, sans compte.

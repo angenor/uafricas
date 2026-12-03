@@ -13,7 +13,7 @@
 
 ## Phase 3 — Contenu
 - [x] T008 Ingrédients (origines vérifiées, research R4) et 6 plats — `seeds/outils/cuisine.json`
-- [x] T009 Générateur idempotent → `seeds/020_jeu_cuisine.sql` (épreuves ordre, choix, carte depuis les recettes du seed 016)
+- [x] T009 Générateur idempotent → `seeds/021_jeu_cuisine.sql` (épreuves ordre, choix, carte depuis les recettes du seed 016)
 
 ## Phase 4 — Finitions
 - [x] T010 Tuile du hub — `app/pages/activites/index.vue`
