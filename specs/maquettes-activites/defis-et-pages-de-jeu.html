@@ -1,0 +1,347 @@
+<title>Activités UAfricas — défis, duels et pages de jeu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : planche de décision — diagnostic, 2 directions pour les défis, la carte de duel, puis le gabarit commun des pages de jeu appliqué à « Qui l'emporte ? » et « Mes duels », et la liste des pages à aligner. */
+:root{
+  --fond:#F5F3EF; --surface:#fff; --encre:#16161D; --corps:#3A3B45; --atone:#7D7D93; --filet:#E4DED4;
+  --chocolat:#A74916; --orange:#FF8746; --or:#FFC24B; --vert:#1C8C1C; --rouge:#D7261E; --indigo:#2B2D6E; --nuit:#14131C;
+  --f-titre:"Bricolage Grotesque","Inter",ui-sans-serif,system-ui,sans-serif;
+  --f-texte:"Inter",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--corps);font:15px/1.55 var(--f-texte);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1120px;margin:0 auto;padding-block:36px 72px;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--f-titre);color:var(--encre);margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800}
+h3{font-size:19px;font-weight:800}
+p{margin:0;max-width:70ch}
+.sur{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chocolat)}
+section{display:flex;flex-direction:column;gap:22px}
+.tete{display:flex;flex-direction:column;gap:8px}
+.reco{border-left:4px solid var(--orange);background:var(--surface);padding:14px 16px;border-radius:0 10px 10px 0;color:var(--encre);font-size:14.5px}
+.legende{font-size:13.5px;color:var(--atone)}
+
+/* Diagnostic */
+.diag{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.diag article{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.diag b{font-family:var(--f-titre);color:var(--encre);font-size:17px}
+.diag .cause{font-size:13.5px}
+.diag .remede{font-size:13.5px;color:var(--encre);border-top:1px solid var(--filet);padding-top:8px}
+
+/* Boutons « jouet » */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;font:800 14px var(--f-titre);padding:11px 20px;cursor:pointer;background:var(--orange);color:#1a0d04;box-shadow:0 4px 0 #b4561f;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b4561f}
+.btn.clair{background:#fff;color:var(--encre);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.vert{background:#2fbf4a;color:#062b0f;box-shadow:0 4px 0 #157a28}
+
+/* Défis — A Ticket */
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ticket{position:relative;border-radius:20px;overflow:hidden;color:#fff;padding:20px;display:flex;flex-direction:column;gap:14px;isolation:isolate;min-height:250px}
+.ticket.jour{background:linear-gradient(135deg,#7a2e0a,#A74916 55%,#e0662a)}
+.ticket.semaine{background:linear-gradient(135deg,#1b1c4a,#2B2D6E 60%,#4a3f9e)}
+.ticket::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 22px)}
+/* Encoches de ticket */
+.ticket::after{content:"";position:absolute;right:-14px;top:50%;width:28px;height:28px;border-radius:50%;background:var(--fond);transform:translateY(-50%)}
+.ticket .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ticket .type{font:800 12px var(--f-titre);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.ticket .titre{font:800 26px/1.05 var(--f-titre)}
+.chrono{display:flex;flex-direction:column;align-items:center;background:rgba(0,0,0,.28);border-radius:14px;padding:8px 12px;min-width:92px}
+.chrono b{font:800 26px/1 var(--f-titre);font-variant-numeric:tabular-nums}
+.chrono span{font-size:10.5px;opacity:.8;text-transform:uppercase;letter-spacing:.08em}
+.pastilles{display:flex;gap:6px;flex-wrap:wrap}
+.pastilles i{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.pastilles i.ok{background:#2fbf4a;border:2px solid #2fbf4a}
+.pastilles i.ko{background:#D7261E;border:2px solid #D7261E}
+.gain{display:flex;gap:8px;flex-wrap:wrap}
+.gain span{font-size:12.5px;font-weight:700;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+.ticket .bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.barre{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;flex:1;min-width:120px}
+.barre i{display:block;height:100%;background:var(--or);border-radius:9px}
+
+/* Défis — B Calendrier de série */
+.serie{background:var(--surface);border:1px solid var(--filet);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.jours div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--atone);font-weight:600}
+.jours .rond{width:100%;aspect-ratio:1;max-width:64px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--filet) 60%,transparent)}
+.jours .fait .rond{background:linear-gradient(160deg,#ffb36b,#ff7a2f);box-shadow:0 4px 0 #c45a1c}
+.jours .auj .rond{background:var(--surface);border:3px solid var(--orange);animation:pouls 1.6s ease-in-out infinite}
+.jours .auj{color:var(--chocolat)}
+.jours .futur .rond{opacity:.5}
+@keyframes pouls{50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.jours .auj .rond{animation:none}}
+.serie .ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.serie .ligne b{font:800 20px var(--f-titre);color:var(--encre)}
+
+/* Duel — carte VS */
+.duel{position:relative;border-radius:20px;overflow:hidden;background:var(--nuit);color:#fff;padding:22px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;isolation:isolate}
+.duel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,135,70,.35),transparent 45%,transparent 55%,rgba(47,191,74,.3))}
+.joueur{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:800 28px var(--f-titre);border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.av.moi{background:#FF8746;color:#1a0d04}.av.ami{background:#2fbf4a;color:#062b0f}.av.inconnu{background:#3a3946;color:#fff;border-style:dashed}
+.joueur b{font:800 16px var(--f-titre)}
+.joueur span{font-size:12px;opacity:.75}
+.vs{font:800 36px var(--f-titre);color:var(--or);text-shadow:0 3px 0 rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:6px}
+.vs small{font:600 11px var(--f-texte);color:#fff;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.duel .actions{grid-column:1/-1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.mini-duels{display:flex;flex-direction:column;gap:8px}
+.mini{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--filet);border-radius:14px;padding:10px 14px}
+.mini .p{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--f-titre);color:#fff}
+.mini b{color:var(--encre);font-size:14px}
+.mini .etat{margin-left:auto;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.etat.attente{background:#FFE7D6;color:#A74916}.etat.gagne{background:#DDF5E1;color:#157a28}.etat.perdu{background:#FBE0DE;color:#a51b14}
+
+/* Gabarit d'en-tête de jeu */
+.arene{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--filet)}
+.entete{position:relative;color:#fff;padding:26px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;isolation:isolate;min-height:260px}
+.entete .fond{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:1fr 1fr}
+.entete .fond img{width:100%;height:100%;object-fit:cover;display:block}
+.entete::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,19,28,.95) 0%,rgba(20,19,28,.75) 50%,rgba(20,19,28,.2) 100%)}
+.entete .g{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.entete .g b{font:800 40px/1 var(--f-titre)}
+.regles{display:flex;gap:8px;flex-wrap:wrap}
+.regles span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.12);padding:6px 11px;border-radius:999px}
+.regles em{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#1a0d04;display:grid;place-items:center;font-size:11px;font-weight:800}
+.moi-stats{display:flex;gap:10px;flex-wrap:wrap}
+.moi-stats div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.moi-stats b{font:800 20px var(--f-titre)!important}
+.moi-stats span{font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}
+
+/* Bataille : VS photo */
+.vs-photo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-self:center}
+.vs-photo figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;border:3px solid #fff}
+.vs-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.vs-photo figcaption{position:absolute;inset-inline:0;bottom:0;padding:8px;font-size:12px;font-weight:700;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent)}
+.vs-photo .couronne{position:absolute;top:8px;left:8px;background:var(--or);color:#3a2200;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.vs-photo .rond-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--orange);color:#1a0d04;display:grid;place-items:center;font:800 18px var(--f-titre);border:4px solid #fff;z-index:1}
+.corps-arene{padding:22px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.bloc{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bloc h3{font-size:17px}
+.file{display:flex;gap:8px;overflow:auto;padding-bottom:4px}
+.file figure{margin:0;flex:0 0 86px;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--atone);text-align:center}
+.file img{width:86px;height:86px;object-fit:cover;border-radius:12px;border:2px solid var(--filet)}
+.podium{display:flex;flex-direction:column;gap:8px}
+.podium div{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--filet) 35%,transparent);border-radius:12px;padding:8px}
+.podium img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.podium b{color:var(--encre);font-size:13.5px}
+.podium small{display:block;font-size:12px;color:var(--atone)}
+.podium .rang{margin-left:auto;font:800 18px var(--f-titre);color:var(--chocolat)}
+.voix{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--encre)}
+.voix .barre{background:color-mix(in srgb,var(--filet) 80%,transparent);height:12px}
+.voix .barre i{background:linear-gradient(90deg,var(--orange),var(--or))}
+
+/* Vide joyeux */
+.vide{display:flex;align-items:center;gap:18px;background:var(--surface);border:2px dashed var(--filet);border-radius:18px;padding:18px}
+.vide img{width:92px;flex:0 0 92px}
+.vide b{font:800 18px var(--f-titre);color:var(--encre)}
+
+/* Liste des pages */
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pages article{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pages b{font-family:var(--f-titre);color:var(--encre);font-size:16px}
+.pages span{font-size:13px}
+
+@media (max-width:820px){
+  .diag,.deux,.pages,.corps-arene,.entete{grid-template-columns:1fr}
+  .duel{grid-template-columns:1fr auto 1fr;padding:16px}
+  .av{width:58px;height:58px;font-size:22px}
+}
+</style>
+
+<main class="page">
+  <header class="tete">
+    <p class="sur">Activités · proposition 2</p>
+    <h1>Défis, duels et pages de jeu</h1>
+    <p>Les défis et les duels ressemblent aujourd'hui à des formulaires, et les pages comme « Qui l'emporte ? » ou « Mes duels » perdent l'ambiance de jeu dès le premier clic. Voici comment les mettre au niveau de la nouvelle page Activités.</p>
+  </header>
+
+  <section>
+    <div class="tete"><p class="sur">Ce qui ne marche pas</p><h2>Trois raisons pour lesquelles ça ne donne pas envie</h2></div>
+    <div class="diag">
+      <article>
+        <b>Aucun enjeu visible</b>
+        <p class="cause">Le défi montre une icône, une phrase et un bouton. On ne voit ni ce qu'on gagne, ni le temps qui file, ni où on en est.</p>
+        <p class="remede">Montrer le compte à rebours, la récompense, et une pastille par épreuve.</p>
+      </article>
+      <article>
+        <b>Le duel n'a pas d'adversaire</b>
+        <p class="cause">« Duels entre amis » est un bandeau gris. Or un duel, c'est deux visages face à face.</p>
+        <p class="remede">Une carte « VS » : moi contre un ami, le score, à qui de jouer.</p>
+      </article>
+      <article>
+        <b>Les pages de jeu redeviennent un site</b>
+        <p class="cause">Titre, paragraphe, liste. Quand rien n'est en cours, il reste une phrase grise : la page est morte.</p>
+        <p class="remede">Un gabarit commun : en-tête de jeu, ce qui se joue maintenant, champions, et un vide qui propose quelque chose.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">1 · Défis du jour et de la semaine</p>
+      <h2>Direction A — le ticket de défi</h2>
+      <p class="legende">Une carte couleur pleine, un chrono, une pastille par épreuve, ce qu'on gagne. Le jour en chocolat, la semaine en indigo : on les distingue sans lire.</p>
+    </div>
+    <div class="deux">
+      <article class="ticket jour">
+        <div class="haut">
+          <div><p class="type">⚡ Défi du jour</p><p class="titre">Capitales d'Afrique de l'Ouest</p></div>
+          <div class="chrono"><b>11:06</b><span>restantes</span></div>
+        </div>
+        <div class="pastilles" aria-label="5 épreuves, aucune jouée"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+        <div class="gain"><span>🏆 jusqu'à +50 de score</span><span>🔥 garde ta série de 6 jours</span></div>
+        <div class="bas"><span style="font-size:13px;opacity:.85">La même série pour tous · un seul essai</span><button class="btn">▶ Relever le défi</button></div>
+      </article>
+      <article class="ticket semaine">
+        <div class="haut">
+          <div><p class="type">📅 Défi de la semaine</p><p class="titre">Le grand tour des langues</p></div>
+          <div class="chrono"><b>3 j 11 h</b><span>restants</span></div>
+        </div>
+        <div class="pastilles" aria-label="3 bonnes, 1 mauvaise"><i class="ok">✓</i><i class="ok">✓</i><i class="ko">✗</i><i class="ok">✓</i><i>5</i><i>6</i><i>7</i><i>…</i></div>
+        <div class="gain"><span>⭐ 3 / 15 bonnes réponses</span><span>+21 de score</span></div>
+        <div class="bas"><div class="barre"><i style="width:27%"></i></div><button class="btn clair">Reprendre</button></div>
+      </article>
+    </div>
+
+    <div class="tete" style="margin-top:12px">
+      <h2>Direction B — le calendrier de série</h2>
+      <p class="legende">Le défi du jour devient la case du jour dans une semaine de flammes. Très fort pour faire revenir, moins clair sur ce qu'on joue.</p>
+    </div>
+    <div class="serie">
+      <div class="ligne"><b>🔥 6 jours de suite</b><span class="legende">Record : 14 jours · 1 gel en réserve</span></div>
+      <div class="jours">
+        <div class="fait"><span class="rond">🔥</span>lun</div>
+        <div class="fait"><span class="rond">🔥</span>mar</div>
+        <div class="fait"><span class="rond">🔥</span>mer</div>
+        <div class="auj"><span class="rond">⚡</span>aujourd'hui</div>
+        <div class="futur"><span class="rond">🎁</span>ven</div>
+        <div class="futur"><span class="rond"></span>sam</div>
+        <div class="futur"><span class="rond">🏆</span>dim</div>
+      </div>
+      <div class="ligne"><span class="legende">Défi du jour : <b style="font-size:15px">Capitales d'Afrique de l'Ouest</b> · 5 épreuves · encore 11 h</span><button class="btn">▶ Allumer la flamme</button></div>
+    </div>
+    <p class="reco"><b>Ma recommandation :</b> le ticket (A) pour les deux défis, et la rangée de 7 jours (B) en petit sous le ticket du jour. Le ticket dit ce qu'on gagne, la rangée dit ce qu'on perd si on ne joue pas.</p>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">2 · Duels entre amis</p>
+      <h2>La carte « VS »</h2>
+      <p class="legende">Sur la page Activités : le duel le plus urgent face à face. Sans duel en cours, la place de l'ami est un « ? » qui invite à défier.</p>
+    </div>
+    <div class="deux">
+      <article class="duel">
+        <div class="joueur"><span class="av moi">A</span><b>Vous</b><span>7 bonnes</span></div>
+        <div class="vs">VS<small>à votre tour</small></div>
+        <div class="joueur"><span class="av ami">M</span><b>Mariam</b><span>8 bonnes · Sénégal</span></div>
+        <div class="actions"><button class="btn">▶ Jouer ma manche</button><button class="btn clair">Tous mes duels (3)</button></div>
+      </article>
+      <article class="duel">
+        <div class="joueur"><span class="av moi">A</span><b>Vous</b><span>série de 4 victoires</span></div>
+        <div class="vs">VS<small>qui ose ?</small></div>
+        <div class="joueur"><span class="av inconnu">?</span><b>Un ami</b><span>48 h pour répondre</span></div>
+        <div class="actions"><button class="btn vert">✊ Défier un ami</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">3 · Les pages de jeu</p>
+      <h2>Un gabarit commun : l'arène</h2>
+      <p class="legende">Chaque page de jeu suit le même plan : un en-tête de jeu (titre, règles en 3 pastilles, mes chiffres, un appel), ce qui se joue maintenant, les champions, puis l'historique. Exemple avec « Qui l'emporte ? ».</p>
+    </div>
+
+    <article class="arene">
+      <div class="entete">
+        <div class="fond"><img src="medias/culture/thieboudienne.jpg" alt=""><img src="medias/culture/jollof.jpg" alt=""></div>
+        <div class="g">
+          <p class="sur" style="color:var(--orange)">Bataille en cours · manche 4</p>
+          <b>Qui l'emporte ?</b>
+          <p style="font-size:15px;opacity:.9">Plats et lieux : lequel te donne le plus envie ?</p>
+          <div class="regles"><span><em>1</em>Deux photos</span><span><em>2</em>Un vote</span><span><em>3</em>La gagnante reste</span></div>
+          <div class="moi-stats"><div><b>12</b><span>mes votes</span></div><div><b>68 %</b><span>avec la majorité</span></div><div><b>⏱ 5 h</b><span>fin de manche</span></div></div>
+        </div>
+        <div class="vs-photo">
+          <figure><span class="couronne">👑 tenant · 3 manches</span><img src="medias/culture/thieboudienne.jpg" alt="Thiéboudienne"><figcaption>Thiéboudienne</figcaption></figure>
+          <span class="rond-vs">VS</span>
+          <figure><img src="medias/culture/jollof.jpg" alt="Riz jollof"><figcaption>Riz jollof</figcaption></figure>
+        </div>
+      </div>
+      <div class="corps-arene">
+        <div class="bloc">
+          <h3>Votez avant la fin de la manche</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">Thiéboudienne</button><button class="btn">Riz jollof</button></div>
+          <div class="voix"><span>Après votre vote :</span><div class="barre"><i style="width:57%"></i></div><span>57 %</span></div>
+          <h3 style="margin-top:6px">Les prochaines challengers</h3>
+          <div class="file">
+            <figure><img src="medias/culture/attieke.jpg" alt=""><span>Attiéké</span></figure>
+            <figure><img src="medias/culture/injera.jpg" alt=""><span>Injera</span></figure>
+            <figure><img src="medias/sites/sn-ile-de-goree.jpg" alt=""><span>Gorée</span></figure>
+            <figure><img src="medias/sites/ml-mosquee-djenne.jpg" alt=""><span>Djenné</span></figure>
+          </div>
+        </div>
+        <div class="bloc">
+          <h3>🏆 Hall des champions</h3>
+          <div class="podium">
+            <div><img src="medias/sites/et-lalibela.jpg" alt=""><span><b>Lalibela</b><small>Sites sacrés · 7 manches</small></span><span class="rang">1</span></div>
+            <div><img src="medias/culture/kente.jpg" alt=""><span><b>Kente</b><small>Tissus · 5 manches</small></span><span class="rang">2</span></div>
+            <div><img src="medias/culture/kora.jpg" alt=""><span><b>Kora</b><small>Instruments · 4 manches</small></span><span class="rang">3</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="tete"><h3>Quand rien n'est en cours : un vide qui propose</h3></div>
+    <div class="vide">
+      <img src="medias/griot/oups.svg" alt="">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <b>Pas de bataille ce soir… le griot s'ennuie.</b>
+        <p style="font-size:14px">Revotez pour les champions d'hier, ou jouez au « Vrai ou fake ? » en attendant la prochaine bataille.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><button class="btn">Voir les champions</button><button class="btn clair" style="box-shadow:0 4px 0 var(--filet);border:1px solid var(--filet)">Vrai ou fake ?</button></div>
+      </div>
+    </div>
+
+    <div class="tete" style="margin-top:12px"><h3>Le même gabarit pour « Mes duels »</h3></div>
+    <article class="arene">
+      <div class="entete" style="min-height:200px">
+        <div class="fond"><img src="medias/culture/djembe.jpg" alt=""><img src="medias/culture/talking-drum.jpg" alt=""></div>
+        <div class="g">
+          <b>Mes duels</b>
+          <div class="regles"><span><em>1</em>Même série</span><span><em>2</em>Chacun son tour</span><span><em>3</em>48 h pour jouer</span></div>
+          <div class="moi-stats"><div><b>14</b><span>victoires</span></div><div><b>4</b><span>série en cours</span></div><div><b>3</b><span>en attente</span></div></div>
+        </div>
+        <div class="g" style="align-items:flex-end"><button class="btn vert">✊ Défier un ami</button></div>
+      </div>
+      <div class="corps-arene" style="grid-template-columns:1fr">
+        <div class="mini-duels">
+          <div class="mini"><span class="p" style="background:#2fbf4a">M</span><b>Mariam</b><span class="legende">7 – 8</span><span class="etat attente">À vous de jouer · 31 h</span></div>
+          <div class="mini"><span class="p" style="background:#2B2D6E">K</span><b>Kofi</b><span class="legende">9 – 6</span><span class="etat gagne">Gagné</span></div>
+          <div class="mini"><span class="p" style="background:#A74916">A</span><b>Awa</b><span class="legende">5 – 7</span><span class="etat perdu">Perdu · revanche ?</span></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">4 · Jusqu'où aller</p>
+      <h2>Les pages à passer dans le gabarit</h2>
+      <p class="legende">Un seul composant d'en-tête de jeu (titre, image, 3 règles, mes chiffres, un appel) et un état vide commun, réutilisés partout.</p>
+    </div>
+    <div class="pages">
+      <article><b>Qui l'emporte ?</b><span>VS des deux photos, file des challengers, hall des champions.</span></article>
+      <article><b>Mes duels</b><span>Cartes VS, victoires et série, revanche en un clic.</span></article>
+      <article><b>Défi (classement)</b><span>Ticket du défi, mon rang, podium du jour.</span></article>
+      <article><b>Bataille des alliances</b><span>Deux peuples face à face, score de la joute, répliques.</span></article>
+      <article><b>Concours</b><span>Affiche du thème, compte à rebours de dépôt, podium.</span></article>
+      <article><b>Ligue et Championship</b><span>Écusson de division, zones montée / descente en couleur, carte des pays.</span></article>
+    </div>
+    <p class="reco"><b>Ordre proposé :</b> 1) tickets de défi et carte VS sur la page Activités, 2) l'en-tête de jeu commun et l'état vide, 3) « Qui l'emporte ? » et « Mes duels », 4) les autres pages une par une.</p>
+  </section>
+</main>

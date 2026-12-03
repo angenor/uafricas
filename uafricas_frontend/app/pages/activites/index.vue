@@ -12,6 +12,7 @@ import type { VisiteListeAPI } from '~/composables/useVisites'
  */
 import { messageErreurJeu, type DefiAPI, type DefisCourantsAPI, type ModuleJeuAPI } from '~/composables/useJeu'
 import type { ClassementMembresAPI, SaisonAPI } from '~/composables/useChampionship'
+import type { DuelAPI } from '~/composables/useDuels'
 
 definePageMeta({ layout: false })
 
@@ -85,6 +86,10 @@ const chargerApercu = async () => {
 // Duels : ce qui attend le membre, et le bouton pour défier un ami.
 const { listerDuels, signal: signalDuel } = useDuels()
 const duelsEnAttente = ref<{ aRepondre: number, aJouer: number } | null>(null)
+/** Le duel le plus urgent, pour la carte « VS » : on vous défie, puis à vous, puis à lui. */
+const duelVedette = ref<{ duel: DuelAPI, groupe: 'a_repondre' | 'a_jouer' | 'en_attente' } | null>(null)
+const totalDuels = ref(0)
+const victoires = ref(0)
 const proposition = ref(false)
 const messageDuel = ref('')
 
@@ -93,6 +98,11 @@ const chargerDuels = async () => {
   try {
     const d = await listerDuels()
     duelsEnAttente.value = d ? { aRepondre: d.a_repondre.length, aJouer: d.a_jouer.length } : null
+    const groupes = ['a_repondre', 'a_jouer', 'en_attente'] as const
+    const g = d ? groupes.find(k => d[k].length > 0) : undefined
+    duelVedette.value = d && g ? { duel: d[g][0]!, groupe: g } : null
+    totalDuels.value = d ? d.a_repondre.length + d.a_jouer.length + d.en_attente.length : 0
+    victoires.value = d ? d.termines.filter(x => x.vainqueur_id === userStore.user?.id).length : 0
   }
   catch {
     duelsEnAttente.value = null
@@ -260,38 +270,33 @@ onMounted(async () => {
       <section class="flex flex-col gap-4" aria-labelledby="titre-aujourdhui">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="titre-aujourdhui" class="text-[20px]/[1.3] font-bold text-af-encre">Aujourd'hui</h2>
-          <p v-if="defis && defis.serie_jours > 0" class="inline-flex items-center gap-2 text-[14px] font-bold text-af-chocolat">
-            <font-awesome-icon icon="fa-solid fa-fire" />
-            {{ defis.serie_jours }} jour{{ defis.serie_jours > 1 ? 's' : '' }} de suite
-          </p>
         </div>
         <p v-if="erreurDefi" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreurDefi }}</p>
-        <div class="grid gap-4 md:grid-cols-2">
-          <JeuCarteDefi v-if="defis?.jour" :defi="defis.jour" :maintenant="defis.maintenant" :occupe="defiEnLancement" @jouer="relever" />
+        <div class="grid gap-5 md:grid-cols-2">
+          <JeuCarteDefi v-if="defis?.jour" :defi="defis.jour" :maintenant="defis.maintenant" :occupe="defiEnLancement" :serie="defis.serie_jours" @jouer="relever" />
           <JeuCarteDefi v-if="defis?.semaine" :defi="defis.semaine" :maintenant="defis.maintenant" :occupe="defiEnLancement" @jouer="relever" />
         </div>
-        <div class="flex flex-wrap items-center gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-4">
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-af-chocolat/10 text-[18px] text-af-chocolat" aria-hidden="true">
-            <font-awesome-icon icon="fa-solid fa-hand-fist" />
-          </span>
-          <div class="min-w-0 flex-1">
-            <h3 class="text-[16px]/[1.3] font-bold text-af-encre">Duels entre amis</h3>
-            <p class="text-[13.5px]/[1.45] text-af-corps">
-              <template v-if="duelsEnAttente && (duelsEnAttente.aRepondre + duelsEnAttente.aJouer) > 0">
-                <strong class="text-af-chocolat">
-                  {{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer }} duel{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 's' : '' }}
-                </strong>
-                vous attend{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 'ent' : '' }}.
-              </template>
-              <template v-else>La même série, chacun quand il veut : le meilleur l'emporte.</template>
-            </p>
-            <p v-if="messageDuel" class="mt-1 text-[13.5px]/[1.45] text-af-vert">{{ messageDuel }}</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <AfricansBouton v-if="userStore.isAuthenticated" variante="secondaire" vers="/activites/duels">Mes duels</AfricansBouton>
-            <AfricansBouton icone="fa-solid fa-hand-fist" @click="defier">Défier un ami</AfricansBouton>
-          </div>
+        <!-- La semaine de flammes : ce qu'on perd si on ne joue pas. -->
+        <div v-if="defis?.jour && userStore.isAuthenticated" class="rounded-[18px] border border-af-bordure bg-af-surface p-4">
+          <JeuSemaineSerie
+            :serie="defis.serie_jours"
+            :fait-aujourdhui="!!defis.jour.ma_partie && defis.jour.ma_partie.etat !== 'en_cours'"
+            :maintenant="defis.maintenant"
+          />
         </div>
+        <p v-if="messageDuel" class="text-[13.5px]/[1.45] font-semibold text-af-vert">{{ messageDuel }}</p>
+        <!-- Client seulement : la carte lit le membre connecté, inconnu du rendu serveur. -->
+        <ClientOnly>
+          <JeuCarteDuelVs
+            :duel="duelVedette?.duel ?? null"
+            :groupe="duelVedette?.groupe ?? null"
+            :moi="{ nom: userStore.user ? `${userStore.user.prenom} ${userStore.user.nom}` : 'Vous', photo: urlMedia(userStore.user?.photo_url) ?? null }"
+            :total="totalDuels"
+            :victoires="victoires"
+            @ouvrir="d => navigateTo(`/activites/duels/${d.id}`)"
+            @defier="defier"
+          />
+        </ClientOnly>
       </section>
 
       <!-- 2. En ce moment : une rangée de cartes de MÊME forme, bornée à la
