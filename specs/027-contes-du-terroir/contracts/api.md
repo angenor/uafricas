@@ -102,8 +102,8 @@ N'est servi que pour une scène **franchie ou courante**, sinon 409. Même forme
 ### `POST /api/jeu/contes/lectures/{lid}/scenes/{scene}/pari`
 
 Corps : `{ "choix": 2 }`, de 1 à N.
-- Le premier appel enregistre le choix et renvoie `{ juste, vraie, suite, fragments_apres: [...] }`.
-- Un second appel renvoie 409, avec la même révélation dans `data`.
+- Le premier appel enregistre le choix et renvoie `{ juste, vraie, suite, mon_choix, deja_fait: false, fragments_apres: [...] }`.
+- Un second appel renvoie 200 avec la MÊME révélation, `deja_fait: true` et le premier choix dans `mon_choix` : le choix envoyé est ignoré. (Décision d'implémentation : `ApiErreur::Conflit` ne porte pas de données, et un pari rejoué n'est pas une erreur pour l'écran.)
 - Ne change rien au récit (FR-015).
 
 ### `POST /api/jeu/contes/lectures/{lid}/scenes/{scene}/viser`

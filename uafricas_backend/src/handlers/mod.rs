@@ -31,6 +31,7 @@ pub mod jeu_evenement;
 pub mod jeu_tour;
 pub mod jeu_mini_jeux;
 pub mod jeu_visite;
+pub mod jeu_conte;
 pub mod jeu_ligue_amis;
 pub mod jeu_classement;
 pub mod jeu_concours;

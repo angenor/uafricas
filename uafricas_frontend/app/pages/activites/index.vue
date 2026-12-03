@@ -2,6 +2,8 @@
 import type { TableauJoueurAPI } from '~/composables/useLigue'
 import type { CarteJeuAPI } from '~/composables/useJeuFil'
 import type { VisiteListeAPI } from '~/composables/useVisites'
+import type { ConteListeAPI } from '~/composables/useContes'
+import { urlConte } from '~/composables/useContes'
 /**
  * Hub des activités ludiques (feature 013).
  *
@@ -52,6 +54,9 @@ const compteursTour = ref<{ reussis: number, etoiles: number, total: number } | 
 const { lister: listerVisites } = useVisites()
 const visitesApercu = ref<VisiteListeAPI[]>([])
 const nombreVisites = ref(0)
+// Contes du terroir (feature 027) : le nombre de contes et une couverture.
+const { lister: listerContes } = useContes()
+const contesApercu = ref<ConteListeAPI[]>([])
 /**
  * « En ce moment » (feature 017, US6) : les affrontements en cours, repris des
  * cartes du fil — une bataille, un match de tournoi, une joute au plus.
@@ -175,6 +180,7 @@ onMounted(async () => {
     visitesApercu.value = l?.visites.slice(0, 3) ?? []
     nombreVisites.value = l?.visites.length ?? 0
   }).catch(() => { visitesApercu.value = [] })
+  listerContes().then((l) => { contesApercu.value = l?.contes ?? [] }).catch(() => { contesApercu.value = [] })
   chargerDefis()
   chargerApercu()
   chargerDuels()
@@ -364,6 +370,26 @@ onMounted(async () => {
             :titre="jeu.titre"
             :texte="jeu.texte"
             :ton="jeu.ton"
+          />
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-4" aria-labelledby="titre-veillee">
+        <div>
+          <h2 id="titre-veillee" class="text-[20px]/[1.3] font-bold text-af-encre">La veillée</h2>
+          <p class="text-[14px]/[1.5] text-af-atone">Les contes des peuples d'Afrique, racontés avec leur source.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <JeuTuileActivite
+            vers="/activites/contes"
+            icone="fa-solid fa-book-open"
+            titre="Contes du terroir"
+            texte="Écoutez un conte scène par scène, pariez sur la suite, cherchez les détails, répondez au griot."
+            :meta="contesApercu.length > 0 ? `${contesApercu.length} conte${contesApercu.length > 1 ? 's' : ''} · sans compte pour écouter` : 'Sans compte pour écouter'"
+            :image="contesApercu[0] ? urlConte(contesApercu[0].vignette_url) : null"
+            badge="Nouveau"
+            forme="affiche"
+            cta="Écouter"
           />
         </div>
       </section>

@@ -29,9 +29,9 @@
 
 ## Phase 1 : Setup
 
-- [ ] T001 Créer le conteneur Rust dédié au worktree : nom `uafricas_rust_027`, volume `uafricas_target_027`, port 8090, réseau `uafricas_default`, `DATABASE_URL` vers `postgres:5432`, `CARGO_BUILD_JOBS=2`, monté sur `.claude/worktrees/027-contes-du-terroir/uafricas_backend`. Recopier la commande de `uafricas_rust_022` (`docker inspect uafricas_rust_022`). Vérifier que `cargo build` passe sur la branche telle quelle.
-- [ ] T002 [P] Créer `P/medias-contes/` avec `catalogue.json` (tableau vide, même forme que `P/medias-jeu/catalogue.json`) et `LICENCES.md`. L'en-tête de ce dernier dit que chaque couche, silhouette et voix y est créditée, et que les décors marqués « provisoire » sont des dessins UAfricas en CC BY-SA à remplacer (research R12).
-- [ ] T003 [P] Dans `B/src/config.rs`, lire `CONTE_AUTO_RELECTURE` (booléen, défaut `false`), exposé dans la config de l'application. Le documenter dans la section « Backend Env Vars » de `CLAUDE.md` (research R8).
+- [X] T001 (Fait sur le port **8091** : 8090 est pris par `uafricas_rust_022`. Compiler avec `CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0`, sinon la VM Docker tue rustc faute de mémoire.) Créer le conteneur Rust dédié au worktree : nom `uafricas_rust_027`, volume `uafricas_target_027`, port 8090, réseau `uafricas_default`, `DATABASE_URL` vers `postgres:5432`, `CARGO_BUILD_JOBS=2`, monté sur `.claude/worktrees/027-contes-du-terroir/uafricas_backend`. Recopier la commande de `uafricas_rust_022` (`docker inspect uafricas_rust_022`). Vérifier que `cargo build` passe sur la branche telle quelle.
+- [X] T002 [P] Créer `P/medias-contes/` avec `catalogue.json` (tableau vide, même forme que `P/medias-jeu/catalogue.json`) et `LICENCES.md`. L'en-tête de ce dernier dit que chaque couche, silhouette et voix y est créditée, et que les décors marqués « provisoire » sont des dessins UAfricas en CC BY-SA à remplacer (research R12).
+- [X] T003 (Fait : lu par `jeu_conte_relecture::auto_relecture_permise()` plutôt que dans `AppConfig`, seul l'US3 s'en sert.) [P] Dans `B/src/config.rs`, lire `CONTE_AUTO_RELECTURE` (booléen, défaut `false`), exposé dans la config de l'application. Le documenter dans la section « Backend Env Vars » de `CLAUDE.md` (research R8).
 
 ---
 
@@ -39,42 +39,42 @@
 
 **But** : schéma, socle du jeu élargi, médias, modèles, servabilité.
 
-- [ ] T004 Écrire `B/doc/bd/schemas/52_jeu_contes.sql`, additive et idempotente, en `BEGIN … COMMIT`. En-tête : « Suppose 37, 38, 44, 46, 47 ; le numéro 51 est réservé à la feature 026 ».
+- [X] T004 Écrire `B/doc/bd/schemas/52_jeu_contes.sql`, additive et idempotente, en `BEGIN … COMMIT`. En-tête : « Suppose 37, 38, 44, 46, 47 ; le numéro 51 est réservé à la feature 026 ».
   - **Tables**, avec tous leurs CHECK, index uniques et partiels, exactement selon les sections 1 à 11, 13 et 14 du [data-model](data-model.md) : `jeu.conte`, `conte_pays`, `personnage_conte`, `scene_conte`, `fragment_conte`, `scene_personnage`, `pari_conte`, `detail_conte`, `variante_conte`, `variante_pays`, `conte_epreuve`, `relecture_conte`, `lecture_conte`, `scene_lecture`, `detail_lecture`, `pari_lecture`, `signalement_conte`.
   - **Licences** : reprendre la liste fermée de `47_jeu_visites.sql`.
   - **Mise à jour automatique** : triggers `updated_at` comme les autres tables éditoriales du schéma `jeu`.
-- [ ] T005 Dans la même migration, section 15 du [data-model](data-model.md), le socle du jeu :
+- [X] T005 Dans la même migration, section 15 du [data-model](data-model.md), le socle du jeu :
   - **Module** : ligne `jeu.module` `contes` (libellé « Contes du terroir », route `/activites/contes`, icône `book-open`, ordre après les visites) en `ON CONFLICT DO NOTHING`.
   - **Contraintes élargies** à `'conte'` : `ck_partie_cadre` (repartir de la liste de `47_jeu_visites.sql` : `'libre','entrainement','defi','duel','fil','pose','etape','mystere','visite'`) et `ck_gain_origine` (repartir de `…,'puzzle','visite'`). Vérifier d'abord dans `48`–`50` qu'aucune migration plus récente ne les a déjà élargies ; si c'est le cas, repartir de la dernière liste.
   - **Primes** : `jeu.regles.prime_conte` (30) et `prime_etoile_conte` (15), CHECK `BETWEEN 0 AND 1000`.
   - **Permission** `conte.relire`, rattachée au seul rôle `super_admin`, sur le modèle du bloc 14.5 de `37_jeu.sql`.
   - **Engagement** : règle `jeu_conte_termine` à 0 point et badges `jeu_conte_1` « Auditeur de la veillée », `jeu_conte_5` « Gardien des contes », `jeu_conte_15` « Maître de la parole ». Recopier la forme exacte du bloc 7 de `47_jeu_visites.sql`, ordres 38–40, icônes `book-open`, `feather`, `microphone`.
-- [ ] T006 Dans la même migration, les fonctions SQL `STABLE` `jeu.empreinte_conte(uuid) RETURNS varchar(32)` et `jeu.conte_servable(uuid) RETURNS boolean`, exactement selon les sections 12 du [data-model](data-model.md) et R8. Concaténation ordonnée par `ordre`, valeurs nulles remplacées par `''`, séparateur `'|'`. Pays triés par id. Ni médias ni fiches du répertoire.
-- [ ] T007 Dans la même migration, la branche `conte` de `jeu.v_source` :
+- [X] T006 Dans la même migration, les fonctions SQL `STABLE` `jeu.empreinte_conte(uuid) RETURNS varchar(32)` et `jeu.conte_servable(uuid) RETURNS boolean`, exactement selon les sections 12 du [data-model](data-model.md) et R8. Concaténation ordonnée par `ordre`, valeurs nulles remplacées par `''`, séparateur `'|'`. Pays triés par id. Ni médias ni fiches du répertoire.
+- [X] T007 Dans la même migration, la branche `conte` de `jeu.v_source` :
   - `visible` = `etat IN ('approuve','publie') AND deleted_at IS NULL` ;
   - empreinte de dérivation selon R3 : titres de scènes, noms et traits des personnages placés, morale, leurres, pays principal ;
   - `pays_id` = pays principal.
   Recopier la vue ENTIÈRE depuis sa dernière définition (repérer la migration la plus récente qui fait `CREATE OR REPLACE VIEW jeu.v_source`). Encadrer le remplacement par le relevé et le réalignement des empreintes de `37_jeu.sql` (table temporaire `_empreinte_avant`).
-- [ ] T008 Ajouter `\ir schemas/52_jeu_contes.sql` dans `B/doc/bd/schema.sql` à sa place numérique. Appliquer la migration deux fois en local (`docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < …`) : aucune erreur, aucun doublon (quickstart 1). Vérifier `SELECT count(*) FROM jeu.v_source` avant et après : inchangé hors contes.
-- [ ] T009 [P] Dans `B/src/services/jeu.rs` (vers la ligne 706), ajouter `"conte"` au `matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere" | "visite")` qui réserve le gain d'une épreuve à sa découverte. Aucune branche de clôture n'est à ajouter : le `match` de la ligne 835 a un `_ => {}`.
-- [ ] T010 [P] Dans `B/src/services/image_validation.rs`, ajouter trois fonctions publiques sur le modèle de `reencoder_media_visite` : décodage puis réencodage systématique, donc aucune métadonnée. Chacune renvoie octets, largeur, hauteur et poids. Erreurs explicites « image trop large / format non reconnu ». Les fonctions :
+- [X] T008 Ajouter `\ir schemas/52_jeu_contes.sql` dans `B/doc/bd/schema.sql` à sa place numérique. Appliquer la migration deux fois en local (`docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STOP=1 < …`) : aucune erreur, aucun doublon (quickstart 1). Vérifier `SELECT count(*) FROM jeu.v_source` avant et après : inchangé hors contes.
+- [X] T009 [P] Dans `B/src/services/jeu.rs` (vers la ligne 706), ajouter `"conte"` au `matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere" | "visite")` qui réserve le gain d'une épreuve à sa découverte. Aucune branche de clôture n'est à ajouter : le `match` de la ligne 835 a un `_ => {}`.
+- [ ] T010 (Reporté à l'US3 avec T046 : sans téléversement, ces fonctions seraient du code mort.) [P] Dans `B/src/services/image_validation.rs`, ajouter trois fonctions publiques sur le modèle de `reencoder_media_visite` : décodage puis réencodage systématique, donc aucune métadonnée. Chacune renvoie octets, largeur, hauteur et poids. Erreurs explicites « image trop large / format non reconnu ». Les fonctions :
   - `fond_conte(bytes)` : JPEG q80, 2 400 px de large au plus ;
   - `couche_conte(bytes)` : WebP **sans perte** avec transparence, 2 400 px de large au plus ;
   - `silhouette_conte(bytes)` : WebP sans perte avec transparence, 600 px de haut au plus.
   Entrée : JPEG, PNG ou WebP, 15 Mo au plus. Un SVG est refusé (research R6).
-- [ ] T011 [P] Créer `B/src/services/audio.rs`, déclaré dans `B/src/services/mod.rs`, avec `pub fn nettoyer_mp3(source: &Path, cible: &Path) -> Result<(), ApiErreur>`. Il appelle `ffmpeg -i source -map_metadata -1 -c:a copy -f mp3 cible`, comme `services/video.rs` le fait pour la vidéo, et refuse une entrée de plus de 1,5 Mo. La signature est vérifiée avant par `handlers::admin::jeu::format_audio`, et seul `mp3` est accepté (research R5).
-- [ ] T012 Créer `B/src/models/jeu_conte.rs`, déclaré dans `B/src/models/mod.rs`. Il contient :
+- [ ] T011 (Reporté à l'US3 avec T046, même raison.) [P] Créer `B/src/services/audio.rs`, déclaré dans `B/src/services/mod.rs`, avec `pub fn nettoyer_mp3(source: &Path, cible: &Path) -> Result<(), ApiErreur>`. Il appelle `ffmpeg -i source -map_metadata -1 -c:a copy -f mp3 cible`, comme `services/video.rs` le fait pour la vidéo, et refuse une entrée de plus de 1,5 Mo. La signature est vérifiée avant par `handlers::admin::jeu::format_audio`, et seul `mp3` est accepté (research R5).
+- [X] T012 Créer `B/src/models/jeu_conte.rs`, déclaré dans `B/src/models/mod.rs`. Il contient :
   - les lignes `FromRow`, chacune avec sa `const …_COLONNES` : `ConteRow`, `SceneRow`, `FragmentRow`, `PersonnageRow`, `PlacementRow`, `PariRow`, `DetailRow`, `VarianteRow`, `LectureRow` ;
   - les DTO sérialisés des sections « Public » et « Membre » du [contrat](contracts/api.md) : `ConteListe`, `ContePresentation`, `Provenance`, `RelecturePublique`, `EtatLecture`, `SceneServie`, `PariServi`, `DetailServi`, `RevelationPari`, `ResultatVisee`, `BilanConte`, `EntreeCarnet`, `SceneVeillee`.
   Dans `PariServi`, `vraie` est une `Option`. Dans `DetailServi`, `position`, `libelle`, `explication` et `indice_renforce` sont des `Option`. Toutes ces `Option` portent `#[serde(skip_serializing_if = "Option::is_none")]`.
-- [ ] T013 [P] Créer `B/src/models/admin/jeu_conte.rs`, déclaré dans `B/src/models/admin/mod.rs`. Il contient les DTO de la section « Administration » du [contrat](contracts/api.md) :
+- [ ] T013 (Reporté à l'US3 : aucun DTO admin n'est utilisé par le MVP.) [P] Créer `B/src/models/admin/jeu_conte.rs`, déclaré dans `B/src/models/admin/mod.rs`. Il contient les DTO de la section « Administration » du [contrat](contracts/api.md) :
   - corps de création et modification du conte, des pays, des scènes, des fragments, des placements, du pari (`question`, `suites`, `vraie`), des détails, des variantes, des épreuves liées ;
   - `ConteAdmin` complet, avec `relectures` ;
   - `ConteAdminListe`, avec `servable`, `a_relire`, `epreuves_servables`, `signalements_ouverts` ;
   - `ManqueSoumission { objet, champ }` ;
   - `DecisionRelecture { qualite, motif?, atteste_non_sacre? }` ;
   - `PersonnageAdmin`.
-- [ ] T014 Créer `B/src/services/jeu_conte_relecture.rs`, déclaré dans `services/mod.rs`, avec pour l'instant les seules fonctions de lecture dont les stories ont besoin :
+- [X] T014 Créer `B/src/services/jeu_conte_relecture.rs`, déclaré dans `services/mod.rs`, avec pour l'instant les seules fonctions de lecture dont les stories ont besoin :
   - `conte_servable(conn, id) -> bool`, qui appelle la fonction SQL ;
   - `exiger_servable(conn, id) -> Result<ConteRow, ApiErreur>` (404 sinon) ;
   - `derniere_approbation(conn, id) -> Option<(relecteur, qualite, date)>`, qui nourrit `RelecturePublique`.
@@ -90,13 +90,13 @@
 
 **Independent Test** : avec le conte d'essai semé (T015), quickstart 5 à 20.
 
-- [ ] T015 [US1] Écrire `B/doc/bd/seeds-locaux/90_conte_essai.sql`, idempotent, sans UUID en dur (clés naturelles : slug du conte, `slug` des personnages, code ISO du pays). Il contient :
+- [X] T015 [US1] Écrire `B/doc/bd/seeds-locaux/90_conte_essai.sql`, idempotent, sans UUID en dur (clés naturelles : slug du conte, `slug` des personnages, code ISO du pays). Il contient :
   - un conte d'essai (`slug = 'conte-essai-anansi'`), clairement marqué « essai » dans son titre : 6 scènes, 3 personnages du répertoire, 2 paris (fragments des deux moments), 2 détails, Ghana pays principal, provenance de type `reecriture` complète, `morales_leurres` ;
   - 3 épreuves **saisies**, `etat = 'jouable'`, module `contes`, liées par `jeu.conte_epreuve` ;
   - une relecture `approuve` portant `jeu.empreinte_conte(id)`, puis `etat = 'publie'`, `publie_at = NOW()` ;
   - des décors provisoires : réutiliser 3 images déjà présentes sous `uploads/jeu/` en local, ou des aplats générés.
   Ajouter une ligne au tableau « Seeds locaux » de `CLAUDE.md`.
-- [ ] T016 [US1] Créer `B/src/services/jeu_conte.rs`, déclaré dans `services/mod.rs`, avec en en-tête de module les règles du fichier : secrets de pari et de détail, rien de déduit stocké, quiz = partie ordinaire, gains par `crediter`. Écrire `ouvrir_ou_reprendre(conn, conte_id, uid)` en suivant `services/jeu_visite.rs::ouvrir_ou_reprendre` :
+- [X] T016 [US1] Créer `B/src/services/jeu_conte.rs`, déclaré dans `services/mod.rs`, avec en en-tête de module les règles du fichier : secrets de pari et de détail, rien de déduit stocké, quiz = partie ordinaire, gains par `crediter`. Écrire `ouvrir_ou_reprendre(conn, conte_id, uid)` en suivant `services/jeu_visite.rs::ouvrir_ou_reprendre` :
   - `exiger_servable` ;
   - `jeu.joueur` créé s'il manque ;
   - insertion `ON CONFLICT DO NOTHING` sur l'index partiel « en cours », relecture de la lecture gagnante ;
@@ -104,7 +104,7 @@
   - partie `cadre = 'conte'`, `module_code = 'contes'`, `epreuve_ids` = la série ;
   - `partie_id` écrit sur la lecture.
   Moins de 3 servables : 409 « Ce conte n'a pas encore son quiz ».
-- [ ] T017 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `etat_lecture(conn, lecture)` → `EtatLecture` :
+- [X] T017 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `etat_lecture(conn, lecture)` → `EtatLecture` :
   - scène courante = première non franchie, par `ordre`, scènes supprimées exclues ;
   - `quiz.termine` lu dans `jeu.partie.etat`.
   Écrire aussi `scene_membre(conn, lecture_id, rang, uid)` → `SceneServie` :
@@ -116,17 +116,17 @@
   - personnages avec leur fiche du répertoire ;
   - crédits de la scène ;
   - `scene_lecture` créée à la première lecture de la scène.
-- [ ] T018 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `parier(conn, lecture_id, scene_id, choix, uid)` → `RevelationPari` :
+- [X] T018 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `parier(conn, lecture_id, scene_id, choix, uid)` → `RevelationPari` :
   - verrou de la lecture (`FOR UPDATE`) ; scène courante exigée ; `choix` entre 1 et `cardinality(suites)` sinon 400 ;
   - `INSERT … ON CONFLICT DO NOTHING RETURNING` dans `pari_lecture`, avec `juste = (choix = bonne_suite)` ;
   - si la ligne existait déjà, `ApiErreur::Conflit` **avec** la révélation en données. Adapter `ApiErreur` si elle ne porte pas de données, sinon renvoyer 200 et `deja_fait: true`. Noter le choix fait dans le code ;
   - révélation = `{ juste, vraie, suite, fragments_apres }`.
-- [ ] T019 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `viser(conn, lecture_id, scene_id, u, v, uid)` et `passer_detail(conn, lecture_id, detail_id, uid)`, calqués sur `jeu_visite::viser` et `passer_point` :
+- [X] T019 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `viser(conn, lecture_id, scene_id, u, v, uid)` et `passer_detail(conn, lecture_id, detail_id, uid)`, calqués sur `jeu_visite::viser` et `passer_point` :
   - jugement par `jeu_visite::distance("photo", largeur, hauteur, …)`, dans le repère du plan médian (research R6) ;
   - un essai manqué incrémente `scene_lecture.essais_manques` ;
   - « passer » exige `SEUIL_PASSER`, sinon 409 ;
   - u et v hors de [0, 1] : 400.
-- [ ] T020 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `franchir(conn, lecture_id, scene_id, uid)` : scène courante, pari fait s'il existe, tous les détails trouvés ou passés, sinon 409 « Terminez d'abord cette scène ». Écrire aussi `terminer(conn, lecture_id, uid) -> (BilanConte, bool)`, en suivant `jeu_visite::terminer` :
+- [X] T020 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `franchir(conn, lecture_id, scene_id, uid)` : scène courante, pari fait s'il existe, tous les détails trouvés ou passés, sinon 409 « Terminez d'abord cette scène ». Écrire aussi `terminer(conn, lecture_id, uid) -> (BilanConte, bool)`, en suivant `jeu_visite::terminer` :
   - toutes les scènes franchies, partie close (`jeu.partie.etat <> 'en_cours'`), sinon 409 ;
   - `bonnes`/`comptees` : réponses du quiz (`jeu.reponse` de la partie, `injouable` exclu) plus les détails (trouvé = bonne, passé = manqué) ;
   - `etoiles = jeu_tour::etoiles(bonnes, comptees)` ;
@@ -135,11 +135,11 @@
   - primes `prime_conte` (clé `conte:{uid}:{conte}`) et `prime_etoile_conte` (clé `conte:{uid}:{conte}:{k}`), origine `conte` ;
   - bilan avec morale, proverbe (`culture.codimoi` de type proverbe, `groupe_ethnique` comme peuple), formule de clôture, variantes et crédits ;
   - rejouable sans créditer.
-- [ ] T021 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `presentation(conn, slug, uid?)` → `ContePresentation`. Elle porte provenance, pays, relecture (`derniere_approbation`), `nombre_scenes`, `nombre_quiz` (servables de la série) et `ma_lecture`. Elle ne porte **ni scène ni crédit de décor**.
-- [ ] T022 [US1] Créer `B/src/handlers/jeu_conte.rs`, déclaré dans `B/src/handlers/mod.rs`. Il contient les routes membre du [contrat](contracts/api.md) : `commencer`, `scene`, `parier`, `viser`, `passer`, `franchir`, `terminer`, ainsi que `presentation` (publique, identité facultative : repérer l'extracteur facultatif utilisé par `handlers/jeu_visite.rs::presentation`). Chaque mutation tourne dans une transaction.
+- [X] T021 [US1] Dans `B/src/services/jeu_conte.rs`, écrire `presentation(conn, slug, uid?)` → `ContePresentation`. Elle porte provenance, pays, relecture (`derniere_approbation`), `nombre_scenes`, `nombre_quiz` (servables de la série) et `ma_lecture`. Elle ne porte **ni scène ni crédit de décor**.
+- [X] T022 [US1] Créer `B/src/handlers/jeu_conte.rs`, déclaré dans `B/src/handlers/mod.rs`. Il contient les routes membre du [contrat](contracts/api.md) : `commencer`, `scene`, `parier`, `viser`, `passer`, `franchir`, `terminer`, ainsi que `presentation` (publique, identité facultative : repérer l'extracteur facultatif utilisé par `handlers/jeu_visite.rs::presentation`). Chaque mutation tourne dans une transaction.
 
   Après le COMMIT de `terminer`, si `premiere` est vrai, noter l'action `jeu_conte_termine` et évaluer les badges, **exactement** comme `handlers/jeu_visite.rs` le fait pour `jeu_visite_terminee`. Puis appeler `jeu.noter_activite` comme les visites.
-- [ ] T023 [US1] Déclarer les routes dans `B/src/routes.rs`, dans le scope du jeu, à côté des visites (vers la ligne 808), littéraux d'abord :
+- [X] T023 [US1] Déclarer les routes dans `B/src/routes.rs`, dans le scope du jeu, à côté des visites (vers la ligne 808), littéraux d'abord :
   - `/contes/lectures/{lid}/scenes/{rang}` en GET ;
   - `/contes/lectures/{lid}/scenes/{scene}/{pari|viser|franchir}` en POST ;
   - `/contes/lectures/{lid}/details/{did}/passer` ;
@@ -147,28 +147,28 @@
   - `/contes/{id}/lectures` en POST ;
   - `/contes/{slug}` en GET.
   `cargo build`, relancer, puis jouer le conte d'essai par `curl` jusqu'à `terminer` (vérifier deux `terminer` parallèles : une seule prime, quickstart 18).
-- [ ] T024 [P] [US1] Créer `F/composables/useContes.ts`. Types alignés sur le [contrat](contracts/api.md), fonctions `presentation`, `commencer`, `scene`, `parier`, `viser`, `passer`, `franchir`, `terminer`. Même base d'appel authentifié que `F/composables/useVisites.ts` (jeton en mémoire du store, jamais `localStorage`).
-- [ ] T025 [P] [US1] Créer `F/components/jeu/conte/SceneConte.vue`. Il reçoit la scène servie et émet `viser(u, v)` et `ouvrirPersonnage(id)`.
+- [X] T024 [P] [US1] Créer `F/composables/useContes.ts`. Types alignés sur le [contrat](contracts/api.md), fonctions `presentation`, `commencer`, `scene`, `parier`, `viser`, `passer`, `franchir`, `terminer`. Même base d'appel authentifié que `F/composables/useVisites.ts` (jeton en mémoire du store, jamais `localStorage`).
+- [X] T025 [P] [US1] Créer `F/components/jeu/conte/SceneConte.vue`. Il reçoit la scène servie et émet `viser(u, v)` et `ouvrirPersonnage(id)`.
   - **Défilement** : conteneur à défilement horizontal natif ; les trois couches sont des `<img>` empilées ; `transform: translateX` du fond à `0.5 × scrollLeft` et de l'avant-plan à `1.3 ×`, recalculé dans `requestAnimationFrame` au défilement ; défilement aux flèches gauche et droite quand le conteneur a le focus.
   - **Personnages** : des boutons positionnés en `u, v` du plan médian, `echelle` et `miroir` appliqués, nom accessible.
   - **Visée** : un clic hors personnage est ramené au repère du plan médian, puis émis.
   - **Rendu** : repères des détails trouvés affichés ; `texte_alternatif` en `aria-label` de la scène ; sous `prefers-reduced-motion`, les couches défilent ensemble (FR-029).
   - **Médias** : `loading="eager"` pour la scène courante seulement.
-- [ ] T026 [P] [US1] Créer `F/components/jeu/conte/NarrationConte.vue`. Il affiche les fragments un à un : bouton « Suite », espace ou Entrée.
+- [X] T026 [P] [US1] Créer `F/components/jeu/conte/NarrationConte.vue`. Il affiche les fragments un à un : bouton « Suite », espace ou Entrée.
   - **Voix** : quand un fragment a `audio_url`, il est lu (élément `<audio>` unique, préférence son de `useSonsJeu` respectée) et le texte s'affiche en sous-titre.
   - **Langue d'origine** : bascule « Écouter en langue d'origine » quand `audio_langue_url` existe ; `texte_langue` s'affiche au-dessus du français.
   - **Échec** : un échec de chargement audio laisse le texte et la progression intacts.
   - **Accessibilité** : `aria-live="polite"` sur le texte courant.
   - **Événement** : il émet `fin-avant-pari` puis `fin` (research R4, R5).
-- [ ] T027 [P] [US1] Créer `F/components/jeu/conte/FichePersonnage.vue` (nom, nom en langue, trait, symbolique, silhouette, tradition ; fermeture par Échap, focus rendu au personnage) et `F/components/jeu/conte/SavezVous.vue` (texte, mot en langue et traduction, encart à la manière du griot).
-- [ ] T028 [P] [US1] Créer `F/components/jeu/conte/PariSuite.vue`. Il affiche la question du griot et 2 à 4 suites, au clavier 1 à 4 ou A à D, comme `CarteEpreuve` en mode immersif. Au choix, il appelle `parier` et affiche « Vous l'aviez deviné » ou « Le conte en a décidé autrement », puis la vraie suite. Il émet `revele(fragments_apres)`. Le ton ne pénalise jamais.
-- [ ] T029 [P] [US1] Créer `F/components/jeu/conte/ProvenanceConte.vue` : peuple, langue, pays, type de source et références, conteur, collecteur, date, licence du texte, contexte du récit, formules (avec leur version en langue), relecteur, qualité et date. Il sert sur la présentation et en panneau pendant la lecture (FR-006).
-- [ ] T030 [P] [US1] Créer `F/components/jeu/conte/BilanConte.vue`, sur le modèle de `F/components/jeu/visite/BilanVisite.vue` : étoiles, gain détaillé, « N suites devinées sur M », morale, proverbe, formule de clôture, liste des variantes (simple, la carte vient en US4), crédits, boutons « Revenir aux contes » et « Relire en veillée ».
-- [ ] T031 [US1] Créer `F/pages/activites/contes/[slug].vue`, en suivant `F/pages/activites/visites/[slug].vue` pour l'enchaînement et le jeu du quiz par les routes de partie.
+- [X] T027 [P] [US1] Créer `F/components/jeu/conte/FichePersonnage.vue` (nom, nom en langue, trait, symbolique, silhouette, tradition ; fermeture par Échap, focus rendu au personnage) et `F/components/jeu/conte/SavezVous.vue` (texte, mot en langue et traduction, encart à la manière du griot).
+- [X] T028 [P] [US1] Créer `F/components/jeu/conte/PariSuite.vue`. Il affiche la question du griot et 2 à 4 suites, au clavier 1 à 4 ou A à D, comme `CarteEpreuve` en mode immersif. Au choix, il appelle `parier` et affiche « Vous l'aviez deviné » ou « Le conte en a décidé autrement », puis la vraie suite. Il émet `revele(fragments_apres)`. Le ton ne pénalise jamais.
+- [X] T029 [P] [US1] Créer `F/components/jeu/conte/ProvenanceConte.vue` : peuple, langue, pays, type de source et références, conteur, collecteur, date, licence du texte, contexte du récit, formules (avec leur version en langue), relecteur, qualité et date. Il sert sur la présentation et en panneau pendant la lecture (FR-006).
+- [X] T030 [P] [US1] Créer `F/components/jeu/conte/BilanConte.vue`, sur le modèle de `F/components/jeu/visite/BilanVisite.vue` : étoiles, gain détaillé, « N suites devinées sur M », morale, proverbe, formule de clôture, liste des variantes (simple, la carte vient en US4), crédits, boutons « Revenir aux contes » et « Relire en veillée ».
+- [X] T031 [US1] Créer `F/pages/activites/contes/[slug].vue`, en suivant `F/pages/activites/visites/[slug].vue` pour l'enchaînement et le jeu du quiz par les routes de partie.
   - **Présentation** (gabarit `africans`, en-tête SSR et Open Graph) : `ProvenanceConte`, « Commencer » (connexion demandée sinon), « Reprendre ».
   - **Lecture** (gabarit `africans-jeu`, `HudPartie` avec progression par scène) : formule d'ouverture dite par le griot → pour chaque scène, `SceneConte`, `NarrationConte`, `PariSuite` à la fin des fragments `avant_pari`, puis les fragments révélés, puis les détails (missions comme `MissionsArret`), puis `SavezVous`, puis « Scène suivante » (`franchir` et chargement de la seule scène suivante) → quiz (`CarteEpreuve` et `BarreAction` par la partie) → `terminer` → `BilanConte`.
   - **Quitter** : confirmation à la sortie ; à la reprise, la lecture continue à la scène courante.
-- [ ] T032 [US1] Jouer les scénarios 5 à 20 du [quickstart](quickstart.md) sur le conte d'essai, dont la lecture des échanges réseau (aucun secret, scénario 9) et la comparaison entre deux comptes (scénario 11). Corriger.
+- [X] T032 [US1] Jouer les scénarios 5 à 20 du [quickstart](quickstart.md) sur le conte d'essai, dont la lecture des échanges réseau (aucun secret, scénario 9) et la comparaison entre deux comptes (scénario 11). Corriger.
 
 **Checkpoint** : US1 démontrable seule avec le conte d'essai.
 
@@ -180,18 +180,18 @@
 
 **Independent Test** : quickstart 3 et 4.
 
-- [ ] T033 [US2] Dans `B/src/services/jeu_conte.rs`, écrire `lister(conn, filtres, uid?)` → `{ par_pays, langues, contes }`. Il ne prend que les contes servables (`jeu.conte_servable`). Filtres facultatifs `region`, `pays` (ISO2, un conte multipays compte dans chacun de ses pays), `langue`. `mes_etoiles` = meilleure note du membre. Aucune requête par conte : agrégats en une requête, comme `jeu_visite::lister`.
-- [ ] T034 [US2] Dans `B/src/services/jeu_conte.rs`, écrire `veillee(conn, slug, rang, uid?)` → `SceneVeillee` (contrat). Il sert la scène entière : tous les fragments, `pari.vraie`, fiches, voix, crédits. Il ne sert **aucun détail**. Avec `rang = n + 1`, il sert la morale, le proverbe, la formule de clôture, les variantes et les crédits. Il est accessible si le conte est servable, sinon 404 (l'ouverture au membre qui a terminé vient en US4, T060).
-- [ ] T035 [US2] Dans `B/src/handlers/jeu_conte.rs`, ajouter les routes publiques `lister` et `veillee` (identité facultative). Les déclarer dans `B/src/routes.rs` : `/contes` en GET, `/contes/{slug}/veillee` en GET, **avant** `/contes/{slug}`. Vérifier par `curl` sans jeton qu'aucune ligne n'est écrite (quickstart 4).
-- [ ] T036 [P] [US2] Dans `F/composables/useContes.ts`, ajouter `lister(filtres)` et `veillee(slug, rang)`.
-- [ ] T037 [US2] Créer `F/pages/activites/contes/index.vue` (gabarit `africans`, `af-carnet`, SSR et Open Graph).
+- [X] T033 [US2] Dans `B/src/services/jeu_conte.rs`, écrire `lister(conn, filtres, uid?)` → `{ par_pays, langues, contes }`. Il ne prend que les contes servables (`jeu.conte_servable`). Filtres facultatifs `region`, `pays` (ISO2, un conte multipays compte dans chacun de ses pays), `langue`. `mes_etoiles` = meilleure note du membre. Aucune requête par conte : agrégats en une requête, comme `jeu_visite::lister`.
+- [X] T034 [US2] Dans `B/src/services/jeu_conte.rs`, écrire `veillee(conn, slug, rang, uid?)` → `SceneVeillee` (contrat). Il sert la scène entière : tous les fragments, `pari.vraie`, fiches, voix, crédits. Il ne sert **aucun détail**. Avec `rang = n + 1`, il sert la morale, le proverbe, la formule de clôture, les variantes et les crédits. Il est accessible si le conte est servable, sinon 404 (l'ouverture au membre qui a terminé vient en US4, T060).
+- [X] T035 [US2] Dans `B/src/handlers/jeu_conte.rs`, ajouter les routes publiques `lister` et `veillee` (identité facultative). Les déclarer dans `B/src/routes.rs` : `/contes` en GET, `/contes/{slug}/veillee` en GET, **avant** `/contes/{slug}`. Vérifier par `curl` sans jeton qu'aucune ligne n'est écrite (quickstart 4).
+- [X] T036 [P] [US2] Dans `F/composables/useContes.ts`, ajouter `lister(filtres)` et `veillee(slug, rang)`.
+- [X] T037 [US2] Créer `F/pages/activites/contes/index.vue` (gabarit `africans`, `af-carnet`, SSR et Open Graph).
   - **Carte** : `CarteAfriqueValeurs` colorée par `par_pays` ; un clic sur un pays applique le filtre.
   - **Filtres** : région, pays et langue en paramètres de requête ; état vide rédigé (`EtatVide`).
   - **Liste** : cartes de conte (vignette, titre, peuple, pays, durée, étoiles du membre).
   - **Introduction** : une ligne sur la veillée, dans la voix du griot.
-- [ ] T038 [US2] Dans `F/pages/activites/contes/[slug].vue`, ajouter le **mode veillée**. C'est le bouton « Écouter la veillée » de la présentation, ouvert sans compte. Le défilement des scènes se fait par `veillee(slug, k)`, chargées une à une, avec `SceneConte` (sans visée ni détail), `NarrationConte` et `SavezVous`. Les paris ne sont pas posés : la suite est simplement racontée. La fin montre la morale, le proverbe, la formule de clôture et les variantes, puis l'invitation « Se connecter pour jouer » pour un visiteur.
-- [ ] T039 [US2] Dans `F/pages/activites/index.vue`, ajouter l'aperçu « Contes du terroir » (trois premiers contes et nombre total) sur le modèle exact du bloc « Visites guidées » (lignes 51 et suivantes), et l'entrée dans la navigation des activités là où « Visites guidées » apparaît (repérer par `grep -rn "visites" F/components/jeu F/components/layout`). Ajouter `/activites/contes` à `uafricas_frontend/server/routes/sitemap.xml.ts`.
-- [ ] T040 [US2] Jouer les scénarios 3 et 4 du [quickstart](quickstart.md).
+- [X] T038 [US2] Dans `F/pages/activites/contes/[slug].vue`, ajouter le **mode veillée**. C'est le bouton « Écouter la veillée » de la présentation, ouvert sans compte. Le défilement des scènes se fait par `veillee(slug, k)`, chargées une à une, avec `SceneConte` (sans visée ni détail), `NarrationConte` et `SavezVous`. Les paris ne sont pas posés : la suite est simplement racontée. La fin montre la morale, le proverbe, la formule de clôture et les variantes, puis l'invitation « Se connecter pour jouer » pour un visiteur.
+- [X] T039 [US2] Dans `F/pages/activites/index.vue`, ajouter l'aperçu « Contes du terroir » (trois premiers contes et nombre total) sur le modèle exact du bloc « Visites guidées » (lignes 51 et suivantes), et l'entrée dans la navigation des activités là où « Visites guidées » apparaît (repérer par `grep -rn "visites" F/components/jeu F/components/layout`). Ajouter `/activites/contes` à `uafricas_frontend/server/routes/sitemap.xml.ts`.
+- [X] T040 [US2] Jouer les scénarios 3 et 4 du [quickstart](quickstart.md).
 
 **Checkpoint** : US1 et US2 constituent le MVP présentable.
 
@@ -291,8 +291,8 @@
 **Independent Test** : quickstart 21.
 
 - [ ] T059 [US4] Dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `GET /api/jeu/contes/carnet` : par conte terminé, `MAX(etoiles)`, `MIN(terminee_at)`, morale, peuple, vignette, `retire` et `retire_source` (`motif_retrait = 'source'`). Il inclut les contes retirés depuis (FR-040). Déclarer `/contes/carnet` **avant** `/contes/{slug}`.
-- [ ] T060 [US4] Dans `veillee` (T034), ouvrir aussi le conte au membre connecté qui l'a terminé, même modifié depuis et donc non servable, tant qu'il n'est pas retiré.
-- [ ] T061 [P] [US4] Créer `F/components/jeu/conte/VariantesConte.vue` : liste des variantes (peuple, ce qui change, source) et `CarteAfriqueValeurs` qui met en évidence les pays du conte et de ses variantes, avec une légende. L'utiliser dans `BilanConte` et à la fin de la veillée, à la place de la liste simple.
+- [X] T060 (Fait en avance dans `veillee` : la requête ouvre aussi le conte au membre qui l'a terminé.) [US4] Dans `veillee` (T034), ouvrir aussi le conte au membre connecté qui l'a terminé, même modifié depuis et donc non servable, tant qu'il n'est pas retiré.
+- [X] T061 (Fait en avance : `VariantesConte` est déjà monté dans le bilan et la fin de veillée.) [P] [US4] Créer `F/components/jeu/conte/VariantesConte.vue` : liste des variantes (peuple, ce qui change, source) et `CarteAfriqueValeurs` qui met en évidence les pays du conte et de ses variantes, avec une légende. L'utiliser dans `BilanConte` et à la fin de la veillée, à la place de la liste simple.
 - [ ] T062 [P] [US4] Créer `F/components/jeu/conte/CarnetContes.vue` : entrées dessinées dans le style « Carnet de route », mention « retiré à la demande de la source », lien vers la veillée, état vide rédigé. L'intégrer dans `F/pages/mon-compte/activites.vue` à côté du carnet des visites s'il existe.
 - [ ] T063 [US4] Jouer le scénario 21 du [quickstart](quickstart.md).
 

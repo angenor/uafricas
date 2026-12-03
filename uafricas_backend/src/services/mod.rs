@@ -21,6 +21,8 @@ pub mod silhouette;
 pub mod jeu_tour;
 pub mod jeu_tour_decor;
 pub mod jeu_visite;
+pub mod jeu_conte;
+pub mod jeu_conte_relecture;
 pub mod video;
 pub mod jeu_bataille;
 pub mod jeu_concours;

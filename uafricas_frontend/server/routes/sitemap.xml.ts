@@ -7,6 +7,7 @@ const RUBRIQUES: Array<{ chemin: string, priorite: number, frequence: string }> 
   { chemin: '/publications', priorite: 0.8, frequence: 'daily' },
   { chemin: '/activites', priorite: 0.8, frequence: 'daily' },
   { chemin: '/activites/tour-afrique', priorite: 0.6, frequence: 'weekly' },
+  { chemin: '/activites/contes', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/activites/pose-le-pays', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/activites/concours', priorite: 0.6, frequence: 'daily' },
   { chemin: '/activites/championship', priorite: 0.5, frequence: 'daily' },

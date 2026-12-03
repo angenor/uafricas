@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -814,6 +814,18 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/visites", web::get().to(jeu_visite::lister))
                     .route("/visites/{slug}", web::get().to(jeu_visite::presentation))
                     .route("/sites/{site_id}/visite", web::get().to(jeu_visite::visite_du_site))
+                    // Contes du terroir (feature 027) : segments littéraux
+                    // (`lectures`, `veillee`) AVANT `{id}` / `{slug}`.
+                    .route("/contes/lectures/{lid}/scenes/{rang}", web::get().to(jeu_conte::scene))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/pari", web::post().to(jeu_conte::parier))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/viser", web::post().to(jeu_conte::viser))
+                    .route("/contes/lectures/{lid}/scenes/{scene}/franchir", web::post().to(jeu_conte::franchir))
+                    .route("/contes/lectures/{lid}/details/{did}/passer", web::post().to(jeu_conte::passer))
+                    .route("/contes/lectures/{lid}/terminer", web::post().to(jeu_conte::terminer))
+                    .route("/contes/{id}/lectures", web::post().to(jeu_conte::commencer))
+                    .route("/contes/{slug}/veillee", web::get().to(jeu_conte::veillee))
+                    .route("/contes", web::get().to(jeu_conte::lister))
+                    .route("/contes/{slug}", web::get().to(jeu_conte::presentation))
                     .route("/parties", web::post().to(jeu::creer_partie))
                     .route("/parties/{id}", web::get().to(jeu::obtenir_partie))
                     .route("/parties/{id}/suivante", web::post().to(jeu::partie_suivante))

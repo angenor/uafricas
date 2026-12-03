@@ -36,7 +36,7 @@ docker exec -i uafricas_postgres psql -U uafricas -d africans_db -v ON_ERROR_STO
 | 7 | Faire défiler le décor au doigt, à la souris, puis aux flèches | Les trois couches glissent à des vitesses différentes ; avec « réduire les animations » activé dans le système, elles glissent ensemble | FR-008, FR-029 |
 | 8 | Toucher un personnage | Sa fiche s'ouvre (nom, nom en langue, trait, symbolique) ; la narration reprend où elle était | US1-2, FR-010 |
 | 9 | Outils réseau : lire la scène d'un pari avant de parier | Ni `vraie`, ni fragment `apres_pari`, ni position de détail dans la réponse | FR-012, FR-014, SC-003 |
-| 10 | Parier faux, puis renvoyer le même pari par `curl` | Le conte continue avec la vraie suite ; le second envoi renvoie 409 avec la même révélation | US1-3, FR-014 |
+| 10 | Parier faux, puis renvoyer le même pari par `curl` | Le conte continue avec la vraie suite ; le second envoi renvoie la même révélation avec `deja_fait: true`, sans changer le choix | US1-3, FR-014 |
 | 11 | Lire le même conte avec l'autre compte en pariant autrement | Les fragments servis après chaque pari sont identiques entre les deux comptes | FR-015, SC-005 |
 | 12 | Viser à côté d'un détail 5 fois, puis 10 fois | Indice renforcé à 5 essais, « Passer » à 10 ; aucune position révélée avant | edge, FR-012 |
 | 13 | Viser dans la tolérance | Le détail apparaît avec son explication | US1-4 |
