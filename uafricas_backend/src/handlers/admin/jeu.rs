@@ -1132,6 +1132,7 @@ fn verifier_bornes(r: &ReglesJeu) -> Result<(), String> {
     if podium.len() != 3 || podium[2] < 0 || podium[0] < podium[1] || podium[1] < podium[2] {
         return Err("Primes du podium d'un concours : trois montants positifs, du premier au troisième, sans augmenter".into());
     }
+    entre("Prime par étoile du Tour d'Afrique", r.prime_etoile_tour, 0, 100)?;
     Ok(())
 }
 
@@ -1147,6 +1148,26 @@ pub async fn modifier_regles(
     verifier_permission!(admin, "jeu", "gerer");
     verifier_bornes(&body).map_err(ApiErreur::Validation)?;
 
+    // Le départ par défaut du Tour doit être un pays de la carte du jeu.
+    if let Some(pays_id) = body.pays_depart_tour_id {
+        let codes: Vec<String> = crate::constants::afripulse_pays_autorises::PAYS_AFRICAINS_ISO2
+            .iter()
+            .map(|c| c.to_string())
+            .collect();
+        let sur_la_carte: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM shared.pays WHERE id = $1 AND LOWER(code_iso2) = ANY($2))",
+        )
+        .bind(pays_id)
+        .bind(&codes)
+        .fetch_one(pool.get_ref())
+        .await?;
+        if !sur_la_carte {
+            return Err(ApiErreur::Validation(
+                "Départ du Tour d'Afrique : choisissez un pays de la carte d'Afrique".into(),
+            ));
+        }
+    }
+
     let avant = moteur::charger_regles(pool.get_ref()).await?;
 
     sqlx::query(
@@ -1158,7 +1179,8 @@ pub async fn modifier_regles(
             pause_revelation_s = $16, duels_comptes_par_paire_jour = $17,
             duels_comptes_par_membre_jour = $18, joueurs_par_pays = $19,
             majoration_ordre_paires_s = $20, prime_concours_participation = $21,
-            prime_concours_podium = $22, updated_at = NOW()
+            prime_concours_podium = $22, prime_etoile_tour = $23,
+            pays_depart_tour_id = COALESCE($24, pays_depart_tour_id), updated_at = NOW()
           WHERE id",
     )
     .bind(body.taille_partie)
@@ -1183,6 +1205,8 @@ pub async fn modifier_regles(
     .bind(body.majoration_ordre_paires_s)
     .bind(body.prime_concours_participation)
     .bind(&body.prime_concours_podium)
+    .bind(body.prime_etoile_tour)
+    .bind(body.pays_depart_tour_id)
     .execute(pool.get_ref())
     .await?;
 

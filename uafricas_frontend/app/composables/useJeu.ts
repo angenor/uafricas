@@ -107,7 +107,7 @@ export interface CorrectionAPI extends SolutionAPI {
   signalable: boolean
 }
 
-export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel'
+export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape'
 
 export interface PartieAPI {
   id: string
@@ -121,11 +121,46 @@ export interface PartieAPI {
   temps_epreuve_s: number
   bonnes: number
   score_gagne: number
+  /** Temps de réponse cumulé mesuré par le serveur, pauses exclues : celui du record. */
+  temps_total_ms: number
   /** Présents seulement sur une partie terminée ou close : le bilan. */
   score_total?: number
   /** Rang dans la saison en cours, s'il y en a une et que le membre y a du score. */
   rang_saison?: number
   reponses?: Array<{ rang: number, epreuve_id: string, issue: IssueReponse }>
+  /** « Pose le pays » terminée (feature 020). */
+  pose?: BilanPoseAPI
+  /** Étape du Tour d'Afrique terminée (feature 020). */
+  etape?: BilanEtapeAPI
+}
+
+export interface RecordPoseAPI {
+  bonnes: number
+  total: number
+  temps_ms: number
+  atteint_at: string
+}
+
+export interface BilanPoseAPI {
+  zone: string
+  indice: string
+  /** Cette partie EST le record de la combinaison. */
+  nouveau_record: boolean
+  record: RecordPoseAPI | null
+}
+
+export interface BilanEtapeAPI {
+  pays_id: string
+  iso: string
+  nom: string
+  /** Étoiles de CETTE partie. */
+  etoiles: number
+  /** Étoiles gardées sur l'étape (la meilleure note). */
+  meilleures_etoiles: number
+  /** Score versé par cette partie pour des étoiles nouvelles. */
+  prime: number
+  /** Pays que cette réussite vient d'ouvrir. */
+  pays_ouverts: string[]
 }
 
 export interface PresentationAPI {

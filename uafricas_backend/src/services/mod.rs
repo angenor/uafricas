@@ -12,6 +12,8 @@ pub mod jeu_alliance;
 pub mod jeu_direct;
 pub mod jeu_fresque;
 pub mod jeu_journee;
+pub mod jeu_pose;
+pub mod jeu_tour;
 pub mod video;
 pub mod jeu_bataille;
 pub mod jeu_concours;

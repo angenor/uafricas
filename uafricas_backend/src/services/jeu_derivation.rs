@@ -792,6 +792,45 @@ pub const FORMES: &[Forme] = &[
                WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)
                  AND btrim(COALESCE(p.capitale, '')) <> ''",
     },
+    // « Pose le pays » (feature 020) : le pays par son nom, puis par son
+    // drapeau. Une source par fiche : une série ne demande jamais deux fois le
+    // même pays.
+    Forme {
+        code: "carte_nom",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Désigner sur la carte un pays nommé",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Où se trouve ce pays : ' || p.nom || ' ? Désignez-le sur la carte.' AS enonce,
+                     p.nom AS bonne,
+                     COALESCE('Sa capitale : ' || NULLIF(btrim(p.capitale), '') || '.',
+                              'C''est ce pays : ' || p.nom || '.') AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)",
+    },
+    Forme {
+        code: "carte_drapeau",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Désigner sur la carte le pays d'un drapeau",
+        media_type: Some("image"),
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Désignez sur la carte le pays de ce drapeau.' AS enonce,
+                     p.nom AS bonne,
+                     'C''est le drapeau de ce pays : ' || p.nom || '.' AS explication,
+                     fp.image_drapeau_url AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)
+                 AND btrim(COALESCE(fp.image_drapeau_url, '')) <> ''",
+    },
     Forme {
         code: "carte_site",
         module: "afripulse",

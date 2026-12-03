@@ -1,0 +1,527 @@
+<script setup lang="ts">
+/**
+ * « Pose le pays » (feature 020, US1) : situer des pays d'Afrique sur la carte,
+ * par leur nom, leur capitale ou leur drapeau, en séries de 10.
+ *
+ * Trois écrans dans une seule page : le choix (zone × indice), le jeu, le
+ * récapitulatif. La série est une partie ordinaire du moteur :
+ *
+ *   lancer → suivante → clic sur la carte = réponse → correction → 900 ms → suivante → … → bilan
+ *
+ * Ce que le serveur tient, et que cette page ne fait que refléter : la bonne
+ * réponse n'arrive qu'avec la correction, le temps court depuis la
+ * présentation, et une épreuve laissée sans réponse est comptée ainsi.
+ *
+ * Accessibilité (014, FR-010) : chaque question se joue aussi par la liste,
+ * sans désavantage de temps.
+ */
+import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
+import { NOMS_PAYS_FR } from '~/utils/carteAfrique'
+import { urlMedia } from '~/utils/media'
+import {
+  messageErreurJeu,
+  type CorrectionAPI,
+  type PartieAPI,
+  type PresentationAPI,
+} from '~/composables/useJeu'
+import {
+  LIBELLES_INDICE,
+  MINIMUM_SERIE_POSE,
+  formaterTemps,
+  type CombinaisonsPoseAPI,
+  type IndicePose,
+  type ZonePose,
+} from '~/composables/usePoseLePays'
+import type { HumeurGriot } from '~/components/jeu/ludique/Griot.vue'
+
+definePageMeta({ layout: false })
+
+useHead({ title: 'Pose le pays | Activités | AfricanS' })
+
+const userStore = useUserStore()
+const { redirigerVersConnexion } = useAuth()
+const { chargerCombinaisons, lancer } = usePoseLePays()
+const { obtenirPartie, suivante, repondre } = useJeu()
+const { sonActif, basculerSon, jouer } = useSonsJeu()
+
+const connecte = computed(() => !!userStore.accessToken)
+
+// ── Choix ─────────────────────────────────────────────────────────────────
+const catalogue = ref<CombinaisonsPoseAPI | null>(null)
+const zone = ref<ZonePose>('ouest')
+const indice = ref<IndicePose>('nom')
+const chargement = ref(true)
+const erreur = ref('')
+
+const combinaison = (z: ZonePose, i: IndicePose) =>
+  catalogue.value?.combinaisons.find(c => c.zone === z && c.indice === i) ?? null
+const choisie = computed(() => combinaison(zone.value, indice.value))
+const jouable = computed(() => (choisie.value?.disponibles ?? 0) >= MINIMUM_SERIE_POSE)
+const paysDeZone = computed(() => catalogue.value?.zones.find(z => z.code === zone.value)?.pays ?? [])
+const libelleZone = computed(() => catalogue.value?.zones.find(z => z.code === zone.value)?.libelle ?? '')
+
+const charger = async () => {
+  chargement.value = true
+  erreur.value = ''
+  try {
+    catalogue.value = await chargerCombinaisons()
+  }
+  catch (e) {
+    erreur.value = messageErreurJeu(e, 'Les zones de jeu n\'ont pas pu être chargées.')
+  }
+  finally {
+    chargement.value = false
+  }
+}
+
+// ── Jeu ───────────────────────────────────────────────────────────────────
+type Ecran = 'choix' | 'jeu' | 'fin'
+const ecran = ref<Ecran>('choix')
+const partie = ref<PartieAPI | null>(null)
+const presentation = ref<PresentationAPI | null>(null)
+const correction = ref<CorrectionAPI | null>(null)
+const envoi = ref(false)
+/** Pays choisi dans la liste accessible, en attente de « Valider ». */
+const choixListe = ref<string | null>(null)
+
+/** Ce qui a été joué, question par question : sert le récapitulatif. */
+interface Coup { attendu: string, joue: string | null, juste: boolean }
+const coups = ref<Coup[]>([])
+const serieEnCours = ref(0)
+const meilleureSerie = ref(0)
+
+// Chrono d'affichage : le temps qui compte pour le record est celui du serveur.
+const debutMs = ref(0)
+const maintenantMs = ref(0)
+let horloge: ReturnType<typeof setInterval> | null = null
+let enchainement: ReturnType<typeof setTimeout> | null = null
+const chronoMs = computed(() => (debutMs.value ? maintenantMs.value - debutMs.value : 0))
+
+const arreterMinuteries = () => {
+  if (horloge) clearInterval(horloge)
+  if (enchainement) clearTimeout(enchainement)
+  horloge = null
+  enchainement = null
+}
+onBeforeUnmount(arreterMinuteries)
+
+const humeur = ref<HumeurGriot>('accueil')
+const phraseGriot = ref<string | null>(null)
+
+const bonnes = computed(() => coups.value.filter(c => c.juste).length)
+
+const avancer = async () => {
+  if (!partie.value) return
+  envoi.value = true
+  try {
+    const res = await suivante(partie.value.id)
+    if (!res || res.terminee) {
+      await terminer()
+      return
+    }
+    correction.value = null
+    choixListe.value = null
+    presentation.value = res
+  }
+  catch (e) {
+    erreur.value = messageErreurJeu(e, 'La question suivante n\'a pas pu être chargée.')
+  }
+  finally {
+    envoi.value = false
+  }
+}
+
+const demarrer = async () => {
+  if (!connecte.value) {
+    redirigerVersConnexion()
+    return
+  }
+  if (!jouable.value) return
+  erreur.value = ''
+  envoi.value = true
+  try {
+    partie.value = await lancer(zone.value, indice.value)
+    coups.value = []
+    serieEnCours.value = 0
+    meilleureSerie.value = 0
+    humeur.value = 'accueil'
+    phraseGriot.value = `${libelleZone.value}, ${LIBELLES_INDICE[indice.value].libelle.toLowerCase()} : à vous de jouer !`
+    ecran.value = 'jeu'
+    debutMs.value = Date.now()
+    maintenantMs.value = debutMs.value
+    arreterMinuteries()
+    horloge = setInterval(() => { maintenantMs.value = Date.now() }, 100)
+    envoi.value = false
+    await avancer()
+  }
+  catch (e) {
+    envoi.value = false
+    erreur.value = messageErreurJeu(e, 'La série n\'a pas pu être lancée.')
+  }
+}
+
+/** Envoie la réponse ; `null` : le temps s'est écoulé. */
+const envoyer = async (iso: string | null) => {
+  if (!partie.value || !presentation.value || correction.value || envoi.value) return
+  envoi.value = true
+  try {
+    const c = await repondre(partie.value.id, presentation.value.rang, iso ? { pays: iso } : null)
+    if (!c) return
+    correction.value = c
+    const juste = c.issue === 'bonne'
+    coups.value.push({ attendu: c.bon_pays?.iso ?? '', joue: c.jouee?.pays ?? null, juste })
+    if (juste) {
+      serieEnCours.value += 1
+      meilleureSerie.value = Math.max(meilleureSerie.value, serieEnCours.value)
+      const enSerie = serieEnCours.value >= 3
+      humeur.value = enSerie ? 'serie' : 'bravo'
+      jouer(enSerie && serieEnCours.value % 3 === 0 ? 'serie' : 'juste')
+      phraseGriot.value = enSerie ? `${serieEnCours.value} d'affilée !` : (c.explication ?? 'Bien vu !')
+    }
+    else {
+      serieEnCours.value = 0
+      humeur.value = 'oups'
+      jouer('faux')
+      phraseGriot.value = c.bon_pays
+        ? `C'était ici : ${c.bon_pays.nom}. ${c.explication ?? ''}`.trim()
+        : 'Le temps est écoulé.'
+    }
+    // L'erreur ne coupe jamais la lecture de la correction (FR-017) : on laisse
+    // un peu plus de temps pour la lire.
+    enchainement = setTimeout(avancer, juste ? 900 : 1800)
+  }
+  catch (e) {
+    erreur.value = messageErreurJeu(e, 'Votre réponse n\'a pas pu être enregistrée.')
+  }
+  finally {
+    envoi.value = false
+  }
+}
+
+const terminer = async () => {
+  arreterMinuteries()
+  if (partie.value) partie.value = await obtenirPartie(partie.value.id)
+  presentation.value = null
+  correction.value = null
+  ecran.value = 'fin'
+  await charger()
+}
+
+const changerDeZone = () => {
+  arreterMinuteries()
+  ecran.value = 'choix'
+  partie.value = null
+}
+
+// ── Carte ─────────────────────────────────────────────────────────────────
+const dansLaZone = (iso: string) => paysDeZone.value.includes(iso)
+const verrouillee = computed(() => envoi.value || correction.value != null)
+
+const couleurJeu = (_v: number, iso: string) => {
+  const c = correction.value
+  if (c?.bon_pays) {
+    if (iso === c.bon_pays.iso) return '#228B22'
+    if (iso === c.jouee?.pays) return '#dc2626'
+  }
+  // Pays déjà trouvés pendant la série : ils restent allumés, plus clairs.
+  const coup = coups.value.find(k => k.attendu === iso)
+  if (coup) return coup.juste ? '#86c986' : '#f3a3a3'
+  return dansLaZone(iso) ? '#f6e3d3' : '#e5e7eb'
+}
+
+const classeJeu = (iso: string) => {
+  const c = correction.value
+  if (c?.bon_pays?.iso === iso) return 'pays-juste'
+  if (c && iso === c.jouee?.pays && iso !== c.bon_pays?.iso) return 'pays-faux'
+  return dansLaZone(iso) ? undefined : 'pays-hors-zone'
+}
+
+const couleurFin = (_v: number, iso: string) => {
+  const coup = coups.value.find(k => k.attendu === iso)
+  if (coup) return coup.juste ? '#228B22' : '#dc2626'
+  return dansLaZone(iso) ? '#f6e3d3' : '#e5e7eb'
+}
+
+const bulleFin = (_v: number, iso: string) => {
+  const coup = coups.value.find(k => k.attendu === iso)
+  if (!coup) return ''
+  return coup.juste ? 'Trouvé' : `Manqué${coup.joue ? ` (vous aviez désigné ${nomPays(coup.joue)})` : ''}`
+}
+
+const nomPays = (iso: string) => NOMS_PAYS_FR[iso] ?? iso.toUpperCase()
+
+const paysListe = computed(() =>
+  PAYS_AFRICAINS_ISO2
+    .filter(iso => dansLaZone(iso))
+    .map(iso => ({ iso, nom: nomPays(iso) }))
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+)
+
+const drapeau = computed(() => urlMedia(presentation.value?.epreuve?.media_url))
+
+const titreFin = computed(() => {
+  const p = partie.value
+  if (!p) return 'Série terminée'
+  if (p.pose?.nouveau_record) return 'Nouveau record !'
+  return p.bonnes === p.nombre_epreuves ? 'Sans faute !' : 'Série terminée'
+})
+
+onMounted(charger)
+</script>
+
+<template>
+  <NuxtLayout name="africans">
+    <template #fil-ariane>
+      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Pose le pays' }]" />
+    </template>
+
+    <div class="mx-auto flex w-full max-w-4xl flex-col gap-5 pb-24">
+      <p
+        v-if="erreur"
+        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        role="alert"
+      >
+        <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
+        {{ erreur }}
+      </p>
+
+      <!-- ═══ Choix de la zone et de l'indice ═══ -->
+      <template v-if="ecran === 'choix'">
+        <header class="flex flex-col gap-4 rounded-[14px] border border-af-bordure bg-af-surface p-5 sm:flex-row sm:items-center">
+          <JeuLudiqueGriot
+            humeur="accueil"
+            phrase="Je dis un pays, vous le posez sur la carte. Dix questions, le plus vite possible !"
+          />
+        </header>
+
+        <div v-if="chargement" class="h-64 animate-pulse rounded-[14px] bg-af-bordure" />
+
+        <template v-else-if="catalogue">
+          <section class="flex flex-col gap-3">
+            <h1 class="text-[22px]/[1.2] font-bold text-af-encre">Pose le pays</h1>
+            <h2 class="text-[15px]/[1.4] font-bold text-af-encre">1. Choisissez une zone</h2>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <button
+                v-for="z in catalogue.zones"
+                :key="z.code"
+                type="button"
+                class="rounded-[10px] border px-3 py-3 text-left text-[14px]/[1.3] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+                :class="zone === z.code
+                  ? 'border-af-chocolat bg-af-chocolat/10 font-bold text-af-encre'
+                  : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat/50'"
+                :aria-pressed="zone === z.code"
+                @click="zone = z.code"
+              >
+                {{ z.libelle }}
+                <span class="block text-[12px] font-normal text-af-atone">{{ z.pays.length }} pays</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="flex flex-col gap-3">
+            <h2 class="text-[15px]/[1.4] font-bold text-af-encre">2. Choisissez l'indice</h2>
+            <div class="grid gap-2 sm:grid-cols-3">
+              <button
+                v-for="(info, code) in LIBELLES_INDICE"
+                :key="code"
+                type="button"
+                class="flex flex-col gap-1 rounded-[10px] border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-not-allowed disabled:opacity-50"
+                :class="indice === code
+                  ? 'border-af-chocolat bg-af-chocolat/10'
+                  : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
+                :aria-pressed="indice === code"
+                :disabled="(combinaison(zone, code)?.disponibles ?? 0) < MINIMUM_SERIE_POSE"
+                @click="indice = code"
+              >
+                <span class="flex items-center gap-2 text-[15px] font-bold text-af-encre">
+                  <font-awesome-icon :icon="info.icone" class="text-af-chocolat" />
+                  {{ info.libelle }}
+                </span>
+                <span class="text-[13px]/[1.4] text-af-corps">{{ info.aide }}</span>
+                <span class="text-[12px]/[1.4] text-af-atone">
+                  <template v-if="(combinaison(zone, code)?.disponibles ?? 0) < MINIMUM_SERIE_POSE">Bientôt disponible</template>
+                  <template v-else>
+                    {{ combinaison(zone, code)?.taille }} questions
+                    <template v-if="combinaison(zone, code)?.record">
+                      · record {{ combinaison(zone, code)?.record?.bonnes }}/{{ combinaison(zone, code)?.record?.total }}
+                      en {{ formaterTemps(combinaison(zone, code)?.record?.temps_ms ?? 0) }}
+                    </template>
+                  </template>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="text-[14px]/[1.4] text-af-corps">
+              {{ libelleZone }} · {{ LIBELLES_INDICE[indice].libelle.toLowerCase() }}
+            </p>
+            <AfricansBouton
+              v-if="connecte"
+              icone="fa-solid fa-location-dot"
+              :desactive="!jouable || envoi"
+              :tourne="envoi"
+              @click="demarrer"
+            >
+              Jouer
+            </AfricansBouton>
+            <AfricansBouton v-else variante="secondaire" @click="redirigerVersConnexion">
+              Se connecter pour jouer
+            </AfricansBouton>
+          </div>
+        </template>
+      </template>
+
+      <!-- ═══ Jeu ═══ -->
+      <template v-else-if="ecran === 'jeu'">
+        <div class="sticky top-[calc(var(--spacing-af-barre)+8px)] z-10 flex flex-col gap-3 rounded-[14px] border border-af-bordure bg-af-surface/95 p-3 backdrop-blur sm:p-4">
+          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[14px]/[1.3] text-af-corps">
+            <span class="font-bold text-af-encre">
+              Question {{ presentation?.rang ?? coups.length }} sur {{ presentation?.sur ?? partie?.nombre_epreuves }}
+            </span>
+            <span class="flex items-center gap-4">
+              <span class="tabular-nums" aria-label="Temps écoulé">
+                <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-atone" /> {{ formaterTemps(chronoMs) }}
+              </span>
+              <span class="tabular-nums" aria-label="Bonnes réponses">
+                <font-awesome-icon icon="fa-solid fa-check" class="text-af-vert" /> {{ bonnes }}
+              </span>
+              <span v-if="serieEnCours >= 2" class="tabular-nums font-bold text-af-chocolat" aria-label="Série juste en cours">
+                <font-awesome-icon icon="fa-solid fa-fire" /> {{ serieEnCours }}
+              </span>
+              <button
+                type="button"
+                class="text-af-atone hover:text-af-encre focus-visible:outline-2 focus-visible:outline-af-chocolat"
+                :aria-label="sonActif ? 'Couper le son' : 'Rétablir le son'"
+                :aria-pressed="!sonActif"
+                @click="basculerSon"
+              >
+                <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
+              </button>
+            </span>
+          </div>
+
+          <!-- L'indice : nom, capitale ou drapeau -->
+          <div v-if="presentation?.epreuve" class="flex items-center gap-3">
+            <img
+              v-if="drapeau"
+              :src="drapeau"
+              alt="Le drapeau à situer"
+              class="h-12 w-auto rounded border border-af-bordure shadow-sm"
+            >
+            <p class="text-[17px]/[1.35] font-bold text-af-encre">{{ presentation.epreuve.enonce }}</p>
+          </div>
+
+          <JeuMinuteur
+            v-if="presentation?.epreuve"
+            :key="presentation.rang"
+            :expire-a="presentation.expire_a ?? presentation.maintenant"
+            :maintenant="presentation.maintenant"
+            :duree-s="partie?.temps_epreuve_s ?? 30"
+            :arrete="correction != null"
+            @expire="envoyer(null)"
+          />
+        </div>
+
+        <div class="flex flex-col gap-4 lg:flex-row-reverse lg:items-start">
+          <div class="min-w-0 flex-1 rounded-[14px] border border-af-bordure bg-af-surface p-2">
+            <CommonCarteAfriqueValeurs
+              :comptes="{}"
+              :selected-iso="null"
+              :cadrer-sur="zone === 'afrique' ? undefined : paysDeZone"
+              :couleur="couleurJeu"
+              :est-cliquable="(iso: string) => !verrouillee && dansLaZone(iso)"
+              :classe-pays="classeJeu"
+              :libelle-bulle="() => (verrouillee ? '' : 'Toucher pour poser')"
+              bulle-vide=""
+              @select="envoyer"
+            />
+          </div>
+
+          <aside class="flex flex-col gap-4 lg:w-72">
+            <JeuLudiqueGriot :humeur="humeur" :phrase="phraseGriot" :taille="72" />
+
+            <!-- La liste dit la même chose que la carte, sans pointeur. -->
+            <label class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
+              Ou choisissez dans la liste
+              <select
+                v-model="choixListe"
+                :disabled="verrouillee"
+                class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[15px] font-normal text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:text-af-atone"
+              >
+                <option :value="null" disabled>Sélectionnez un pays</option>
+                <option v-for="p in paysListe" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
+              </select>
+            </label>
+            <AfricansBouton
+              icone="fa-solid fa-check"
+              variante="secondaire"
+              :desactive="verrouillee || !choixListe"
+              @click="envoyer(choixListe)"
+            >
+              Valider
+            </AfricansBouton>
+            <button type="button" class="text-left text-[13px] text-af-atone underline hover:text-af-encre" @click="changerDeZone">
+              Abandonner la série
+            </button>
+          </aside>
+        </div>
+      </template>
+
+      <!-- ═══ Récapitulatif ═══ -->
+      <template v-else-if="ecran === 'fin' && partie">
+        <JeuLudiqueEcranFin
+          :titre="titreFin"
+          :score="partie.score_gagne"
+          :phrase="partie.pose?.nouveau_record ? 'Votre meilleur résultat sur cette zone !' : 'Chaque pays trouvé reste dans la mémoire.'"
+        >
+          <dl class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <dt class="text-[12px] text-af-atone">Trouvés</dt>
+              <dd class="text-[20px] font-bold tabular-nums text-af-encre">{{ partie.bonnes }}/{{ partie.nombre_epreuves }}</dd>
+            </div>
+            <div>
+              <dt class="text-[12px] text-af-atone">Temps de réponse</dt>
+              <!-- Le temps du serveur, pauses exclues : c'est celui que le record compare. -->
+              <dd class="text-[20px] font-bold tabular-nums text-af-encre">{{ formaterTemps(partie.temps_total_ms) }}</dd>
+            </div>
+            <div>
+              <dt class="text-[12px] text-af-atone">Plus longue série</dt>
+              <dd class="text-[20px] font-bold tabular-nums text-af-encre">{{ meilleureSerie }}</dd>
+            </div>
+          </dl>
+          <p v-if="partie.pose?.record && !partie.pose.nouveau_record" class="text-[13px] text-af-atone">
+            Record : {{ partie.pose.record.bonnes }}/{{ partie.pose.record.total }}
+            en {{ formaterTemps(partie.pose.record.temps_ms) }}
+          </p>
+          <p v-if="partie.score_gagne === 0" class="text-[13px]/[1.4] text-af-atone">
+            Une épreuve ne rapporte du score que la première fois qu'on la joue.
+          </p>
+
+          <template #actions>
+            <AfricansBouton icone="fa-solid fa-rotate-right" :desactive="envoi" @click="demarrer">Rejouer</AfricansBouton>
+            <AfricansBouton variante="secondaire" icone="fa-solid fa-earth-africa" @click="changerDeZone">
+              Changer de zone
+            </AfricansBouton>
+          </template>
+        </JeuLudiqueEcranFin>
+
+        <div class="rounded-[14px] border border-af-bordure bg-af-surface p-2">
+          <CommonCarteAfriqueValeurs
+            :comptes="{}"
+            :selected-iso="null"
+            :cadrer-sur="zone === 'afrique' ? undefined : paysDeZone"
+            :couleur="couleurFin"
+            :est-cliquable="() => false"
+            :libelle-bulle="bulleFin"
+            bulle-vide=""
+          />
+          <p class="flex flex-wrap gap-4 px-2 pb-1 text-[13px] text-af-corps">
+            <span><span class="mr-1 inline-block size-3 rounded-sm bg-[#228B22] align-middle" />Trouvé</span>
+            <span><span class="mr-1 inline-block size-3 rounded-sm bg-[#dc2626] align-middle" />Manqué</span>
+          </p>
+        </div>
+      </template>
+    </div>
+  </NuxtLayout>
+</template>

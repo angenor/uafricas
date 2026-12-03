@@ -245,6 +245,7 @@
 -- Le direct : Match en direct et Grand Quiz (feature 018). Suppose 37 et 41.
 \ir schemas/42_jeu_direct.sql
 \ir schemas/43_jeu_evenements.sql
+\ir schemas/44_jeu_tour_afrique.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

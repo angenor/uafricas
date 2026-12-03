@@ -147,6 +147,7 @@ const sidebarSections: SidebarSection[] = [
       { label: 'Grand Quiz', faIcon: 'list-ol', route: '/admin/activites/quiz' },
       { label: 'Journées d\'un pays', faIcon: 'calendar-day', route: '/admin/activites/journees' },
       { label: 'Fresques d\'Afrique', faIcon: 'palette', route: '/admin/activites/fresques' },
+      { label: 'Couverture du Tour', faIcon: 'earth-africa', route: '/admin/activites/couverture-tour' },
       { label: 'Participations', faIcon: 'image', route: '/admin/activites/participations' },
       { label: 'Défis', faIcon: 'calendar-days', route: '/admin/activites/defis' },
       { label: 'Saisons', faIcon: 'trophy', route: '/admin/activites/saisons' },

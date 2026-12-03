@@ -126,6 +126,7 @@ pub const ACTIONS_INSTRUMENTEES: &[CatalogueAction] = &[
     ("jeu_quiz_vainqueur", "Vainqueur d'un Grand Quiz", &["grand_quiz"], "services/jeu_direct (fin du quiz)"),
     ("jeu_journee_pays", "A joué pendant une Journée d'un pays", &["journee_pays"], "services/jeu_journee (fin de partie)"),
     ("jeu_fresque_pixel", "A peint la Fresque d'Afrique", &["fresque"], "services/jeu_fresque (première pose)"),
+    ("jeu_tour_pays_reussi", "Pays réussi au Tour d'Afrique", &["pays"], "services/jeu (fin d'étape du Tour)"),
     (
         "ajustement_admin",
         "Correction manuelle (administration)",

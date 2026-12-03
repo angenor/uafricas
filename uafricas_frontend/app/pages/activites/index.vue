@@ -21,6 +21,9 @@ const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
 const { monTableau } = useLigue()
 const { chargerCartes } = useJeuFil()
+const { chargerApercu: chargerApercuTour } = useTourAfrique()
+/** Compteurs du Tour d'Afrique (feature 020), pour l'aperçu de la tuile. */
+const compteursTour = ref<{ reussis: number, etoiles: number, total: number } | null>(null)
 /**
  * « En ce moment » (feature 017, US6) : les affrontements en cours, repris des
  * cartes du fil — une bataille, un match de tournoi, une joute au plus.
@@ -119,6 +122,10 @@ const relever = async (defi: DefiAPI) => {
 }
 
 onMounted(async () => {
+  if (userStore.accessToken) {
+    // L'aperçu n'écrit rien : le départ du Tour se fixe à sa première ouverture.
+    chargerApercuTour().then((c) => { compteursTour.value = c ?? null }).catch(() => { compteursTour.value = null })
+  }
   monTableau().then((t) => { tableauJoueur.value = t }).catch(() => { tableauJoueur.value = null })
   chargerCartes().then((cartes) => {
     // Le direct d'abord (feature 018) : c'est ce qui se joue maintenant.
@@ -204,6 +211,44 @@ onMounted(async () => {
             <JeuFilCarteBatailleFil v-else-if="carte.type === 'bataille'" :carte="carte" />
             <JeuFilCarteJouteFil v-else-if="carte.type === 'joute'" :carte="carte" />
           </template>
+        </div>
+      </section>
+
+      <!-- Jeux de carte (feature 020) : Pose le pays et le Tour d'Afrique -->
+      <section class="flex flex-col gap-4">
+        <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Jeux de carte</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <NuxtLink
+            to="/activites/pose-le-pays"
+            class="group flex items-start gap-4 rounded-[14px] border-2 border-af-chocolat/30 bg-gradient-to-br from-af-chocolat/10 to-af-surface p-5 transition hover:border-af-chocolat"
+          >
+            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat text-[20px] text-white motion-safe:transition motion-safe:group-hover:scale-110">
+              <font-awesome-icon icon="fa-solid fa-location-dot" />
+            </span>
+            <span>
+              <span class="block text-[18px]/[1.3] font-bold text-af-encre">Pose le pays</span>
+              <span class="mt-1 block text-[14px]/[1.5] text-af-corps">Situez les pays d'Afrique sur la carte, par leur nom, leur capitale ou leur drapeau.</span>
+            </span>
+          </NuxtLink>
+          <NuxtLink
+            to="/activites/tour-afrique"
+            class="group flex items-start gap-4 rounded-[14px] border-2 border-af-vert/30 bg-gradient-to-br from-af-vert/10 to-af-surface p-5 transition hover:border-af-vert"
+          >
+            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-vert text-[20px] text-white motion-safe:transition motion-safe:group-hover:scale-110">
+              <font-awesome-icon icon="fa-solid fa-route" />
+            </span>
+            <span>
+              <span class="block text-[18px]/[1.3] font-bold text-af-encre">Le Tour d'Afrique</span>
+              <span class="mt-1 block text-[14px]/[1.5] text-af-corps">Traversez le continent pays par pays, gagnez vos étoiles.</span>
+              <span v-if="compteursTour" class="mt-2 flex flex-wrap items-center gap-x-3 text-[13px]/[1.4] font-semibold text-af-vert">
+                <span>{{ compteursTour.reussis }} pays visité{{ compteursTour.reussis > 1 ? 's' : '' }} sur {{ compteursTour.total || 55 }}</span>
+                <span class="inline-flex items-center gap-1">
+                  <font-awesome-icon icon="fa-solid fa-star" class="text-amber-400" />
+                  {{ compteursTour.etoiles }} étoile{{ compteursTour.etoiles > 1 ? 's' : '' }}
+                </span>
+              </span>
+            </span>
+          </NuxtLink>
         </div>
       </section>
 

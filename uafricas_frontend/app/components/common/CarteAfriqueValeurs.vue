@@ -32,13 +32,64 @@ const props = withDefaults(defineProps<{
   libelleBulle?: (valeur: number, iso: string) => string
   /** Un pays à 0 est-il cliquable ? Défaut : non (Africonnect n'a rien à y montrer). */
   cliquableAZero?: boolean
+  /** viewBox de la carte, pour cadrer une région (feature 020). Défaut : tout le continent. */
+  cadrage?: string
+  /**
+   * Cadre la carte sur ces pays (ISO2) : la viewBox est calculée au montage à
+   * partir de leurs contours, avec une marge. Prime sur `cadrage`.
+   */
+  cadrerSur?: string[]
+  /** Remplace la règle « cliquable si valeur > 0 » quand elle est fournie (feature 020). */
+  estCliquable?: (iso: string) => boolean
+  /** Classes d'état d'un pays (`pays-juste`, `pays-faux`, `pays-ouvert`…), qui portent les animations. */
+  classePays?: (iso: string) => string | undefined
+  /** Texte de la bulle quand `libelleBulle` ne dit rien. Défaut : « Aucun avis ». */
+  bulleVide?: string
 }>(), {
   couleur: undefined,
   libelleBulle: undefined,
   cliquableAZero: false,
+  cadrage: undefined,
+  cadrerSur: undefined,
+  estCliquable: undefined,
+  classePays: undefined,
+  bulleVide: 'Aucun avis',
 })
 
-const emit = defineEmits<{ (e: 'select', iso: string): void }>()
+const emit = defineEmits<{
+  (e: 'select', iso: string): void
+  /** Centre de chaque pays dans le repère de la carte, une fois montée : sert les calques. */
+  (e: 'centres', centres: Record<string, { x: number, y: number }>): void
+}>()
+
+const viewBoxCalculee = ref<string | null>(null)
+const viewBox = computed(() => viewBoxCalculee.value ?? props.cadrage ?? AFRICA_VIEWBOX)
+
+/** Union des contours des pays à cadrer, plus 6 % de marge, en repère carte. */
+const calculerCadrage = () => {
+  const svg = svgRef.value
+  const isos = props.cadrerSur
+  if (!svg || !isos?.length) {
+    viewBoxCalculee.value = null
+    return
+  }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
+  for (const iso of isos) {
+    const path = svg.querySelector<SVGPathElement>(`path[data-id="${iso.toUpperCase()}"], path[data-id="${iso}"]`)
+    if (!path) continue
+    const b = path.getBBox()
+    x0 = Math.min(x0, b.x)
+    y0 = Math.min(y0, b.y)
+    x1 = Math.max(x1, b.x + b.width)
+    y1 = Math.max(y1, b.y + b.height)
+  }
+  if (!Number.isFinite(x0)) {
+    viewBoxCalculee.value = null
+    return
+  }
+  const marge = Math.max(x1 - x0, y1 - y0) * 0.06
+  viewBoxCalculee.value = `${x0 - marge} ${y0 - marge} ${x1 - x0 + 2 * marge} ${y1 - y0 + 2 * marge}`
+}
 
 // ── Locations africaines filtrées depuis la carte du monde ────
 const PAYS_AFRICAINS = new Set<string>(PAYS_AFRICAINS_ISO2)
@@ -49,6 +100,21 @@ const africaLocations = computed<MapLocation[]>(() =>
 // ── Agrandissement des petites îles ───────────────────────────
 const svgRef = ref<SVGSVGElement | null>(null)
 const mapTransforms = ref<Record<string, string>>({})
+
+/** Centres des pays (îles agrandies comprises), pour les calques superposés. */
+const centres = ref<Record<string, { x: number, y: number }>>({})
+
+const calculerCentres = () => {
+  const svg = svgRef.value
+  if (!svg) return
+  const sortie: Record<string, { x: number, y: number }> = {}
+  for (const path of svg.querySelectorAll<SVGPathElement>('path[data-id]')) {
+    const b = path.getBBox()
+    sortie[(path.dataset.id ?? '').toLowerCase()] = { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+  }
+  centres.value = sortie
+  emit('centres', sortie)
+}
 
 const calculerTransformsIles = () => {
   const svg = svgRef.value
@@ -68,7 +134,10 @@ const calculerTransformsIles = () => {
 onMounted(async () => {
   await nextTick()
   calculerTransformsIles()
+  calculerCentres()
+  calculerCadrage()
 })
+watch(() => props.cadrerSur?.join(','), calculerCadrage)
 watch(africaLocations, async () => {
   await nextTick()
   calculerTransformsIles()
@@ -120,7 +189,8 @@ const getMapColor = (id: string): string => {
   return isHovered ? '#d1d5db' : '#e5e7eb'
 }
 
-const estCliquable = (id: string) => props.cliquableAZero || compteFor(id) > 0
+const estCliquable = (id: string) =>
+  props.estCliquable ? props.estCliquable(id.toLowerCase()) : props.cliquableAZero || compteFor(id) > 0
 
 const handleMapClick = (location: MapLocation) => {
   if (estCliquable(location.id)) emit('select', location.id.toLowerCase())
@@ -137,7 +207,7 @@ const bulle = (id: string): string | null => {
   <div class="map-container relative p-0 sm:p-1" @mousemove="handleMapMouseMove">
     <svg
       ref="svgRef"
-      :viewBox="AFRICA_VIEWBOX"
+      :viewBox="viewBox"
       class="africa-map w-full h-auto"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -150,12 +220,14 @@ const bulle = (id: string): string | null => {
         stroke="#fff"
         :stroke-width="0.5 / (PETITES_ILES[location.id] ?? 1)"
         class="map-path"
-        :class="{ 'cursor-pointer': estCliquable(location.id) }"
+        :class="[{ 'cursor-pointer': estCliquable(location.id) }, classePays?.(location.id.toLowerCase())]"
         :transform="mapTransforms[location.id]"
         @mouseenter="hoveredCountry = location"
         @mouseleave="hoveredCountry = null"
         @click="handleMapClick(location)"
       />
+      <!-- Calque superposé (étoiles, cadenas…), placé dans le repère de la carte. -->
+      <slot name="calque" :centres="centres" />
     </svg>
 
     <!-- Tooltip -->
@@ -172,7 +244,7 @@ const bulle = (id: string): string | null => {
         <span v-if="bulle(hoveredCountry.id)" class="text-xs opacity-80">
           {{ bulle(hoveredCountry.id) }}
         </span>
-        <span v-else class="text-xs opacity-70">Aucun avis</span>
+        <span v-else class="text-xs opacity-70">{{ bulleVide }}</span>
       </div>
     </Transition>
   </div>
@@ -227,6 +299,45 @@ const bulle = (id: string): string | null => {
 .map-tooltip-clickable:hover {
   background: rgba(165, 74, 28, 0.95);
   transform: translateY(-50%) scale(1.05);
+}
+
+/* États de jeu (feature 020). Les couleurs viennent de `couleur` : ces classes
+   n'ajoutent que le MOUVEMENT, et seulement si l'appareil ne demande pas de
+   réduire les animations. L'information reste portée par la couleur.
+   Pas de `transform-box`/`transform-origin` sur `.map-path` : l'agrandissement
+   des petites îles est un attribut `transform` calculé pour l'origine par
+   défaut, et la déplacer les enverrait hors de la carte. Les animations
+   n'utilisent que `filter` et `translate`, insensibles à l'origine. */
+@media (prefers-reduced-motion: no-preference) {
+  .pays-juste {
+    animation: pays-juste 0.5s ease-out;
+  }
+  .pays-faux {
+    animation: pays-faux 0.4s ease-in-out;
+  }
+  .pays-nouveau {
+    animation: pays-nouveau 1.2s ease-out 2;
+  }
+}
+
+@keyframes pays-juste {
+  0% { filter: brightness(1.6); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes pays-faux {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -0.6px 0; }
+  75% { translate: 0.6px 0; }
+}
+
+@keyframes pays-nouveau {
+  0% { filter: brightness(1.5) drop-shadow(0 0 1px #A54A1C); }
+  100% { filter: brightness(1); }
+}
+
+.pays-hors-zone {
+  opacity: 0.45;
 }
 
 .map-fade-enter-active,

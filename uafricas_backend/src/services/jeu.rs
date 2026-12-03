@@ -661,6 +661,39 @@ async fn inscrire_reponse(
             .await?;
         }
 
+        // « Pose le pays » et le Tour (feature 020, R2) : une épreuve ne
+        // rapporte qu'à la DÉCOUVERTE, c'est-à-dire si le membre n'y avait
+        // jamais répondu, dans aucun cadre. Ces cadres se rejouent : sans cette
+        // règle, rejouer la même série ferait monter le Championship sans fin.
+        let decouverte = est_bonne
+            && matches!(partie.cadre.as_str(), "pose" | "etape")
+            && !sqlx::query_scalar::<_, bool>(
+                "SELECT EXISTS(SELECT 1 FROM jeu.reponse
+                                WHERE utilisateur_id = $1 AND epreuve_id = $2 AND id <> $3)",
+            )
+            .bind(partie.utilisateur_id)
+            .bind(epreuve.id)
+            .bind(reponse_id)
+            .fetch_one(&mut *conn)
+            .await?;
+        if decouverte {
+            let montant = regles.score_pour(epreuve.difficulte)
+                * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?;
+            if crediter(
+                &mut *conn,
+                partie.utilisateur_id,
+                montant,
+                "partie",
+                reponse_id,
+                Some(&epreuve.module_code),
+                &format!("decouverte:{}:{}", partie.utilisateur_id, epreuve.id),
+            )
+            .await?
+            {
+                score_gagne = montant;
+            }
+        }
+
         // Seuls la partie libre et le défi rapportent à la réponse. En duel,
         // c'est le résultat du duel qui rapporte ; en entraînement, rien.
         if est_bonne && matches!(partie.cadre.as_str(), "libre" | "defi") {
@@ -750,7 +783,103 @@ async fn terminer(
     if let Some(defi_id) = partie.defi_id {
         cloturer_defi(&mut *conn, partie, defi_id, regles).await?;
     }
+    match partie.cadre.as_str() {
+        "pose" => noter_record_pose(&mut *conn, partie).await?,
+        "etape" => cloturer_etape(&mut *conn, partie, regles).await?,
+        _ => {}
+    }
     Ok(true)
+}
+
+/// Record « Pose le pays » (feature 020, R8) : remplacé seulement par un
+/// résultat strictement meilleur, plus de bonnes réponses, puis moins de temps.
+/// Une partie close (abandonnée) n'arrive jamais ici.
+async fn noter_record_pose(conn: &mut PgConnection, partie: &PartieRow) -> Result<(), sqlx::Error> {
+    let (Some(zone), Some(indice)) = (partie.zone.as_deref(), partie.indice.as_deref()) else {
+        return Ok(());
+    };
+    sqlx::query(
+        "INSERT INTO jeu.record_pose (utilisateur_id, zone, indice, bonnes, total, temps_ms, partie_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         ON CONFLICT (utilisateur_id, zone, indice) DO UPDATE
+            SET bonnes = EXCLUDED.bonnes, total = EXCLUDED.total, temps_ms = EXCLUDED.temps_ms,
+                partie_id = EXCLUDED.partie_id, atteint_at = NOW()
+          WHERE EXCLUDED.bonnes > jeu.record_pose.bonnes
+             OR (EXCLUDED.bonnes = jeu.record_pose.bonnes
+                 AND EXCLUDED.temps_ms < jeu.record_pose.temps_ms)",
+    )
+    .bind(partie.utilisateur_id)
+    .bind(zone)
+    .bind(indice)
+    .bind(partie.bonnes)
+    .bind(partie.epreuve_ids.len() as i16)
+    .bind(partie.temps_total_ms)
+    .bind(partie.id)
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
+/// Étoiles et prime d'une étape du Tour qui se termine (feature 020, R3), dans
+/// la transaction de la partie. La meilleure note est gardée ; la prime est
+/// versée une fois par étoile, par sa clé.
+async fn cloturer_etape(
+    conn: &mut PgConnection,
+    partie: &mut PartieRow,
+    regles: &ReglesJeu,
+) -> Result<(), sqlx::Error> {
+    let Some(pays_id) = partie.pays_id else {
+        return Ok(());
+    };
+    let comptees: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM jeu.reponse WHERE partie_id = $1 AND issue <> 'injouable'",
+    )
+    .bind(partie.id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let etoiles = crate::services::jeu_tour::etoiles(i64::from(partie.bonnes), comptees);
+
+    sqlx::query(
+        "INSERT INTO jeu.etape_tour (utilisateur_id, pays_id, etoiles, tentatives, premiere_reussite_at)
+         VALUES ($1, $2, $3, 1, CASE WHEN $3 >= 1 THEN NOW() END)
+         ON CONFLICT (utilisateur_id, pays_id) DO UPDATE
+            SET etoiles = GREATEST(jeu.etape_tour.etoiles, EXCLUDED.etoiles),
+                tentatives = jeu.etape_tour.tentatives + 1,
+                premiere_reussite_at = COALESCE(jeu.etape_tour.premiere_reussite_at,
+                                                EXCLUDED.premiere_reussite_at),
+                updated_at = NOW()",
+    )
+    .bind(partie.utilisateur_id)
+    .bind(pays_id)
+    .bind(etoiles)
+    .execute(&mut *conn)
+    .await?;
+
+    let mut prime = 0;
+    for k in 1..=etoiles {
+        if crediter(
+            &mut *conn,
+            partie.utilisateur_id,
+            i32::from(regles.prime_etoile_tour),
+            "tour",
+            partie.id,
+            None,
+            &format!("tour:{}:{pays_id}:{k}", partie.utilisateur_id),
+        )
+        .await?
+        {
+            prime += i32::from(regles.prime_etoile_tour);
+        }
+    }
+    if prime > 0 {
+        partie.score_gagne += prime;
+        sqlx::query("UPDATE jeu.partie SET score_gagne = $2 WHERE id = $1")
+            .bind(partie.id)
+            .bind(partie.score_gagne)
+            .execute(&mut *conn)
+            .await?;
+    }
+    Ok(())
 }
 
 /// Prime d'achèvement et série de jours d'une partie de défi qui se termine.
@@ -973,6 +1102,33 @@ pub async fn apres_fin_de_partie(pool: &PgPool, partie: &PartieRow) {
         &format!("jeu:premiere:{}", partie.utilisateur_id),
     )
     .await;
+
+    // Tour d'Afrique (feature 020, R9) : première réussite d'un pays. La clé
+    // ne s'écrit qu'une fois par pays ; les badges comptent ces actions.
+    if partie.cadre == "etape" {
+        if let Some(pays_id) = partie.pays_id {
+            let reussi: bool = sqlx::query_scalar(
+                "SELECT EXISTS(SELECT 1 FROM jeu.etape_tour
+                                WHERE utilisateur_id = $1 AND pays_id = $2 AND etoiles >= 1)",
+            )
+            .bind(partie.utilisateur_id)
+            .bind(pays_id)
+            .fetch_one(pool)
+            .await
+            .unwrap_or(false);
+            if reussi {
+                engagement::attribuer(
+                    pool,
+                    partie.utilisateur_id,
+                    "jeu_tour_pays_reussi",
+                    Some("pays"),
+                    Some(pays_id),
+                    &format!("tour:reussi:{}:{pays_id}", partie.utilisateur_id),
+                )
+                .await;
+            }
+        }
+    }
 
     let Some(defi_id) = partie.defi_id else {
         return;

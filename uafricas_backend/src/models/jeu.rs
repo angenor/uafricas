@@ -39,6 +39,16 @@ pub struct ReglesJeu {
     pub prime_concours_participation: i16,
     /// Trois montants décroissants : 1ʳᵉ, 2ᵉ et 3ᵉ place d'un concours.
     pub prime_concours_podium: Vec<i16>,
+    /// Prime par étoile nouvelle d'une étape du Tour d'Afrique (feature 020).
+    #[serde(default = "prime_etoile_par_defaut")]
+    pub prime_etoile_tour: i16,
+    /// Départ du Tour d'un membre sans pays africain (feature 020, R5).
+    #[serde(default)]
+    pub pays_depart_tour_id: Option<Uuid>,
+}
+
+fn prime_etoile_par_defaut() -> i16 {
+    5
 }
 
 pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_semaine, taille_duel, \
@@ -46,7 +56,7 @@ pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_
      prime_defi_semaine, prime_duel_victoire, prime_duel_nul, delai_duel_h, delai_direct_min, \
      grace_direct_s, pause_revelation_s, duels_comptes_par_paire_jour, \
      duels_comptes_par_membre_jour, joueurs_par_pays, majoration_ordre_paires_s, \
-     prime_concours_participation, prime_concours_podium";
+     prime_concours_participation, prime_concours_podium, prime_etoile_tour, pays_depart_tour_id";
 
 impl ReglesJeu {
     /// Score d'une bonne réponse selon le niveau de difficulté (1 à 3).
@@ -222,10 +232,16 @@ pub struct PartieRow {
     pub score_gagne: i32,
     pub temps_total_ms: i32,
     pub created_at: DateTime<Utc>,
+    /// Le pays d'une partie filtrée, et celui d'une étape du Tour (feature 020).
+    pub pays_id: Option<Uuid>,
+    /// « Pose le pays » : zone et indice (feature 020).
+    pub zone: Option<String>,
+    pub indice: Option<String>,
 }
 
 pub const PARTIE_COLONNES: &str = "id, utilisateur_id, module_code, cadre, defi_id, duel_id, \
-     epreuve_ids, rang_courant, presentee_at, etat, bonnes, score_gagne, temps_total_ms, created_at";
+     epreuve_ids, rang_courant, presentee_at, etat, bonnes, score_gagne, temps_total_ms, created_at, \
+     pays_id, zone, indice";
 
 #[derive(Debug, Deserialize)]
 pub struct CreerPartieRequest {
@@ -274,6 +290,10 @@ pub struct PartieResponse {
     pub temps_epreuve_s: i16,
     pub bonnes: i16,
     pub score_gagne: i32,
+    /// Temps de réponse cumulé, mesuré par le serveur : celui que compare le
+    /// record de « Pose le pays » (feature 020). Les pauses entre deux
+    /// questions n'y sont pas.
+    pub temps_total_ms: i32,
     /// Renseignés seulement quand la partie est terminée ou close (le bilan).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub score_total: Option<i32>,
@@ -283,6 +303,12 @@ pub struct PartieResponse {
     /// score. Bilan seulement.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rang_saison: Option<i64>,
+    /// Bilan d'une série « Pose le pays » terminée (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pose: Option<crate::models::jeu_tour::BilanPose>,
+    /// Bilan d'une étape du Tour d'Afrique terminée (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub etape: Option<crate::models::jeu_tour::BilanEtape>,
 }
 
 /// Réponse de `POST /parties/{id}/suivante`.

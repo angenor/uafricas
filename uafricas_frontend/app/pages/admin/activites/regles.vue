@@ -9,11 +9,20 @@
  */
 import type { ApiResponse } from '~/types/admin'
 import { messageErreurAdminJeu } from '~/composables/useAdminJeu'
+import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
-// Les primes du podium d'un concours sont un tableau de trois montants (feature 014).
-type Regles = Record<string, number | number[]>
+// Les primes du podium d'un concours sont un tableau de trois montants (feature 014) ;
+// le pays de départ du Tour d'Afrique est un uuid, ou null (feature 020).
+type Regles = Record<string, number | number[] | string | null>
+
+/** Un pays de la carte d'Afrique, tel que `GET /api/pays` le sert. */
+interface PaysCarte {
+  id: string
+  nom: string
+  code_iso2: string | null
+}
 
 const { adminFetch } = useAdmin()
 
@@ -22,6 +31,21 @@ const chargement = ref(true)
 const enCours = ref(false)
 const erreur = ref('')
 const message = ref('')
+
+// Les 55 pays de la carte, pour le pays de départ par défaut du Tour.
+const paysCarte = ref<PaysCarte[]>([])
+const chargerPaysCarte = async () => {
+  try {
+    const tous = (await adminFetch<ApiResponse<PaysCarte[]>>('/api/pays')).data ?? []
+    const carte = new Set(PAYS_AFRICAINS_ISO2)
+    paysCarte.value = tous
+      .filter(p => p.code_iso2 && carte.has(p.code_iso2.toLowerCase()))
+      .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  }
+  catch {
+    // Sans la liste, le select garde la valeur en place ; l'enregistrement reste possible.
+  }
+}
 
 /** Les champs, groupés, avec leurs bornes (celles des CHECK de `jeu.regles`). */
 const GROUPES: Array<{ titre: string, champs: Array<{ cle: string, libelle: string, min: number, max?: number, unite?: string }> }> = [
@@ -52,6 +76,9 @@ const GROUPES: Array<{ titre: string, champs: Array<{ cle: string, libelle: stri
   ] },
   { titre: 'Championship', champs: [
     { cle: 'joueurs_par_pays', libelle: 'Meilleurs joueurs comptés par pays', min: 1, max: 100 },
+  ] },
+  { titre: 'Tour d\'Afrique', champs: [
+    { cle: 'prime_etoile_tour', libelle: 'Prime par étoile', min: 0, max: 100 },
   ] },
 ]
 
@@ -86,7 +113,10 @@ const enregistrer = async () => {
   }
 }
 
-onMounted(charger)
+onMounted(() => {
+  charger()
+  chargerPaysCarte()
+})
 </script>
 
 <template>
@@ -131,6 +161,13 @@ onMounted(charger)
                 :max="champ.max"
                 required
               >
+            </label>
+            <label v-if="groupe.titre === 'Tour d\'Afrique'" class="flex flex-col">
+              <span class="label-text mb-1 font-medium">Pays de départ par défaut</span>
+              <select v-model="regles.pays_depart_tour_id" class="select select-bordered select-sm w-full">
+                <option :value="null">Aucun (inchangé)</option>
+                <option v-for="p in paysCarte" :key="p.id" :value="p.id">{{ p.nom }}</option>
+              </select>
             </label>
           </div>
         </div>

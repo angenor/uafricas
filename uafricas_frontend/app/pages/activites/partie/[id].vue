@@ -21,6 +21,7 @@ import {
   type PresentationAPI,
   type ReponseJoueur,
 } from '~/composables/useJeu'
+import type { HumeurGriot } from '~/components/jeu/ludique/Griot.vue'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
@@ -30,6 +31,8 @@ const route = useRoute()
 const id = computed(() => String(route.params.id))
 
 const { obtenirPartie, suivante, repondre, declarerInjouable, creerPartie, listerModules } = useJeu()
+const { lancerEtape } = useTourAfrique()
+const { sonActif, basculerSon, jouer } = useSonsJeu()
 
 const partie = ref<PartieAPI | null>(null)
 const presentation = ref<PresentationAPI | null>(null)
@@ -42,6 +45,43 @@ const erreur = ref('')
 const repriseSignalee = ref(false)
 
 const termine = computed(() => partie.value != null && partie.value.etat !== 'en_cours')
+
+// ── Habillage d'une étape du Tour d'Afrique (feature 020, US3) ─────────────
+// Le griot et les sons n'accompagnent QUE le cadre `etape` : le déroulé des
+// autres cadres reste celui de la feature 013.
+const estEtape = computed(() => partie.value?.cadre === 'etape')
+const humeurGriot = ref<HumeurGriot>('accueil')
+const phraseGriot = ref<string | null>(null)
+/** Bonnes réponses d'affilée, pour l'humeur « série ». */
+const serieBonnes = ref(0)
+
+const reinitialiserGriot = () => {
+  humeurGriot.value = 'accueil'
+  phraseGriot.value = 'En route ! Répondez juste pour gagner vos étoiles sur ce pays.'
+  serieBonnes.value = 0
+}
+
+// Nouvelle épreuve : la bulle de la correction précédente se tait, l'humeur reste.
+watch(presentation, (p) => {
+  if (p && estEtape.value && p.rang > 1) phraseGriot.value = null
+})
+
+watch(correction, (c) => {
+  if (!c || !estEtape.value) return
+  if (c.issue === 'bonne') {
+    serieBonnes.value++
+    const serie = serieBonnes.value >= 3
+    humeurGriot.value = serie ? 'serie' : 'bravo'
+    phraseGriot.value = (serie ? `${serieBonnes.value} bonnes réponses d'affilée !` : 'Bravo, c\'est juste !')
+    jouer(serie ? 'serie' : 'juste')
+  }
+  else if (c.issue === 'mauvaise' || c.issue === 'sans_reponse') {
+    serieBonnes.value = 0
+    humeurGriot.value = 'oups'
+    phraseGriot.value = (c.issue === 'sans_reponse' ? 'Le temps a filé… La suivante sera la bonne.' : 'Pas cette fois. On continue !')
+    jouer('faux')
+  }
+})
 
 // Le fil d'Ariane affiche le LIBELLÉ du module, la partie n'en porte que le code.
 // Chargé à part et sans attente : un échec laisse simplement le code affiché.
@@ -132,14 +172,34 @@ const rejouer = async () => {
   }
 }
 
+/** « Rejouer l'étape » : une nouvelle partie sur le même pays. */
+const rejouerEtape = async () => {
+  const paysId = partie.value?.etape?.pays_id
+  if (!paysId) return
+  erreur.value = ''
+  try {
+    const nouvelle = await lancerEtape(paysId)
+    if (nouvelle) await navigateTo(`/activites/partie/${nouvelle.id}`)
+  }
+  catch (e) {
+    erreur.value = messageErreurJeu(e, 'L\'étape n\'a pas pu être relancée.')
+  }
+}
+
 const initialiser = async () => {
   chargement.value = true
   erreur.value = ''
   partie.value = null
   presentation.value = null
   correction.value = null
+  reinitialiserGriot()
   try {
     partie.value = await obtenirPartie(id.value)
+    // Une série « Pose le pays » a sa propre page.
+    if (partie.value?.cadre === 'pose') {
+      await navigateTo('/activites/pose-le-pays', { replace: true })
+      return
+    }
     if (partie.value?.etat === 'en_cours') await avancer()
   }
   catch (e) {
@@ -170,6 +230,7 @@ watch(id, initialiser)
         :segments="[
           { libelle: 'Activités', vers: '/activites' },
           ...(partie?.module && libelleModule ? [{ libelle: libelleModule, vers: `/activites/${partie.module}` }] : []),
+          ...(partie?.cadre === 'etape' ? [{ libelle: 'Le Tour d\'Afrique', vers: '/activites/tour-afrique' }] : []),
           { libelle: 'Partie' },
         ]"
       />
@@ -190,20 +251,41 @@ watch(id, initialiser)
           {{ erreur }}
         </p>
 
-        <JeuBilanPartie v-if="partie && termine" :partie="partie" @rejouer="rejouer" />
+        <JeuBilanPartie
+          v-if="partie && termine"
+          :partie="partie"
+          @rejouer="rejouer"
+          @rejouer-etape="rejouerEtape"
+        />
 
         <template v-else-if="presentation?.epreuve">
           <header class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-[14px]/[1.4] font-bold text-af-encre">
               Épreuve {{ presentation.rang }} sur {{ presentation.sur }}
             </p>
-            <AfricansEtiquette v-if="partie?.cadre === 'entrainement'">
+            <div v-if="estEtape" class="flex items-center gap-2">
+              <AfricansEtiquette ton="vert">
+                Étape{{ partie?.etape?.nom ? ` : ${partie.etape.nom}` : '' }}
+              </AfricansEtiquette>
+              <button
+                type="button"
+                class="grid size-9 place-items-center rounded-full border border-af-bordure text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
+                :aria-label="sonActif ? 'Couper le son' : 'Activer le son'"
+                :aria-pressed="!sonActif"
+                @click="basculerSon"
+              >
+                <font-awesome-icon :icon="sonActif ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'" />
+              </button>
+            </div>
+            <AfricansEtiquette v-else-if="partie?.cadre === 'entrainement'">
               Entraînement, sans score
             </AfricansEtiquette>
             <AfricansEtiquette v-else-if="partie?.cadre === 'defi'" ton="vert">
               Défi
             </AfricansEtiquette>
           </header>
+
+          <JeuLudiqueGriot v-if="estEtape" :humeur="humeurGriot" :phrase="phraseGriot" :taille="72" />
 
           <p v-if="repriseSignalee" class="text-[13px]/[1.4] text-af-atone">
             L'épreuve précédente est restée sans réponse : elle a été comptée ainsi.

@@ -106,7 +106,7 @@ async fn charger_partie_verrouillee(
     .ok_or_else(|| ApiErreur::NonTrouve("Partie introuvable".into()))
 }
 
-fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
+pub(crate) fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
     PartieResponse {
         id: partie.id,
         cadre: partie.cadre.clone(),
@@ -119,9 +119,12 @@ fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
         temps_epreuve_s: regles.temps_epreuve_s,
         bonnes: partie.bonnes,
         score_gagne: partie.score_gagne,
+        temps_total_ms: partie.temps_total_ms,
         score_total: None,
         reponses: None,
         rang_saison: None,
+        pose: None,
+        etape: None,
     }
 }
 
@@ -283,6 +286,14 @@ pub async fn obtenir_partie(
             .await?
             .unwrap_or(0),
         );
+        // Feature 020 : bilan propre à « Pose le pays » et au Tour.
+        if partie.etat == "terminee" {
+            match partie.cadre.as_str() {
+                "pose" => reponse.pose = Some(crate::handlers::jeu_tour::bilan_pose(pool.get_ref(), &partie).await?),
+                "etape" => reponse.etape = crate::handlers::jeu_tour::bilan_etape(pool.get_ref(), &partie).await?,
+                _ => {}
+            }
+        }
         if let Some(saison) = saison_courante(pool.get_ref()).await? {
             reponse.rang_saison =
                 position_du_membre(pool.get_ref(), saison.id, None, utilisateur_id)

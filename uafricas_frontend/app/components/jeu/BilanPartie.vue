@@ -1,5 +1,56 @@
 <template>
-  <section class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center">
+  <!-- Étape du Tour d'Afrique (feature 020) : l'écran de fin ludique. -->
+  <JeuLudiqueEcranFin
+    v-if="partie.cadre === 'etape' && partie.etape"
+    :titre="partie.etape.etoiles > 0 ? `Étape réussie : ${partie.etape.nom}` : `Étape à retenter : ${partie.etape.nom}`"
+    :score="partie.score_gagne"
+    :etoiles="partie.etape.etoiles"
+    :phrase="phraseEtape"
+  >
+    <p class="text-[14px]/[1.5] text-af-corps">
+      {{ partie.bonnes }} bonne{{ partie.bonnes > 1 ? 's' : '' }} réponse{{ partie.bonnes > 1 ? 's' : '' }} sur {{ partie.nombre_epreuves }}.
+      Meilleure note gardée :
+      <strong class="text-af-encre">{{ partie.etape.meilleures_etoiles }} étoile{{ partie.etape.meilleures_etoiles > 1 ? 's' : '' }}</strong>.
+    </p>
+    <p v-if="partie.etape.prime > 0" class="text-[14px]/[1.5] font-semibold text-af-vert">
+      Prime d'étoiles nouvelles : +{{ partie.etape.prime }} au score de jeu (comprise ci-dessus).
+    </p>
+    <p
+      v-if="partie.etape.pays_ouverts.length"
+      class="max-w-md rounded-[14px] bg-af-chocolat/10 px-4 py-2 text-[14px]/[1.5] font-semibold text-af-chocolat"
+    >
+      <font-awesome-icon icon="fa-solid fa-route" class="mr-1.5" />
+      Nouveau{{ partie.etape.pays_ouverts.length > 1 ? 'x' : '' }} pays ouvert{{ partie.etape.pays_ouverts.length > 1 ? 's' : '' }} :
+      {{ partie.etape.pays_ouverts.map(nomPays).join(', ') }}
+    </p>
+    <ol
+      v-if="partie.reponses?.length"
+      class="flex flex-wrap justify-center gap-2"
+      aria-label="Détail des réponses"
+    >
+      <li
+        v-for="reponse in partie.reponses"
+        :key="reponse.rang"
+        class="grid size-8 place-items-center rounded-full text-[13px] font-bold"
+        :class="classesIssue[reponse.issue]"
+        :title="libellesIssue[reponse.issue]"
+      >
+        {{ reponse.rang }}
+        <span class="sr-only">: {{ libellesIssue[reponse.issue] }}</span>
+      </li>
+    </ol>
+
+    <template #actions>
+      <AfricansBouton icone="fa-solid fa-rotate-right" @click="$emit('rejouerEtape')">
+        Rejouer l'étape
+      </AfricansBouton>
+      <AfricansBouton variante="secondaire" icone="fa-solid fa-map" :vers="lienPlateau">
+        Retour au plateau
+      </AfricansBouton>
+    </template>
+  </JeuLudiqueEcranFin>
+
+  <section v-else class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center">
     <font-awesome-icon icon="fa-solid fa-trophy" class="text-4xl text-af-chocolat" />
     <h2 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">
       <template v-if="partie.cadre === 'defi'">Défi terminé</template>
@@ -90,9 +141,38 @@
 
 <script setup lang="ts">
 import type { IssueReponse, PartieAPI } from '~/composables/useJeu'
+import { NOMS_PAYS_FR } from '~/utils/carteAfrique'
 
-defineProps<{ partie: PartieAPI }>()
-defineEmits<{ rejouer: [] }>()
+const props = defineProps<{ partie: PartieAPI }>()
+defineEmits<{ rejouer: [], rejouerEtape: [] }>()
+
+// `NOMS_PAYS_FR` est écrit sans accents (clés de recherche) : le nom affiché
+// vient d'abord du navigateur, qui connaît « Guinée » et « Guinée-Bissau ».
+const nomsRegions = import.meta.client && typeof Intl.DisplayNames === 'function'
+  ? new Intl.DisplayNames(['fr'], { type: 'region' })
+  : null
+const nomPays = (iso: string) => {
+  try {
+    const nom = nomsRegions?.of(iso.toUpperCase())
+    if (nom && nom !== iso.toUpperCase()) return nom
+  }
+  catch { /* code inconnu : repli ci-dessous */ }
+  return NOMS_PAYS_FR[iso.toLowerCase()] ?? iso.toUpperCase()
+}
+
+/** Le plateau, avec les pays que l'étape vient d'ouvrir pour les faire pulser. */
+const lienPlateau = computed(() => {
+  const ouverts = props.partie.etape?.pays_ouverts ?? []
+  return ouverts.length ? `/activites/tour-afrique?ouverts=${ouverts.join(',')}` : '/activites/tour-afrique'
+})
+
+const phraseEtape = computed(() => {
+  const e = props.partie.etape
+  if (!e) return null
+  if (e.etoiles === 0) return `${e.nom} vous résiste encore. Une autre tentative ?`
+  if (e.etoiles === 3) return `Trois étoiles ! ${e.nom} n'a plus de secret pour vous.`
+  return 'Belle étape ! Rejouez pour viser les trois étoiles.'
+})
 
 const classesIssue: Record<IssueReponse, string> = {
   bonne: 'bg-af-vert text-white',

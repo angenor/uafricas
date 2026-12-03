@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Le griot célèbre votre série">
+  <title>Le griot célèbre votre série</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <!-- Boubou -->
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#A54A1C"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#E9A23B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#E9A23B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 110 Q26 96 28 72" stroke="#A54A1C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="28" cy="68" r="7" fill="#8B5A3C"/>
+  <path d="M116 110 Q134 96 132 72" stroke="#A54A1C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="132" cy="68" r="7" fill="#8B5A3C"/>
+  <!-- Tête -->
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#6E4429"/>
+  <circle cx="80" cy="62" r="24" fill="#8B5A3C"/>
+  <circle cx="57" cy="64" r="5" fill="#6E4429"/>
+  <circle cx="103" cy="64" r="5" fill="#6E4429"/>
+  <!-- Bonnet -->
+  <path d="M56 52 Q58 30 80 30 Q102 30 104 52 Z" fill="#228B22"/>
+  <path d="M57 48 h46" stroke="#E9A23B" stroke-width="3"/>
+  <!-- Visage -->
+  <path d="M65 55 q6 -3 12 0 M83 55 q6 -3 12 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <path d="M68 71 q12 14 24 0 Z" fill="#2B1A10"/><path d="M72 74 q8 5 16 0" fill="#c0392b"/>
+  <path d="M22 35 L24.7 41.3 L31 44 L24.7 46.7 L22 53 L19.3 46.7 L13 44 L19.3 41.3 Z" fill="#E9A23B"/><path d="M140 31 L142.7 37.3 L149 40 L142.7 42.7 L140 49 L137.3 42.7 L131 40 L137.3 37.3 Z" fill="#E9A23B"/><path d="M80 4 L83.0 11.0 L90 14 L83.0 17.0 L80 24 L77.0 17.0 L70 14 L77.0 11.0 Z" fill="#E9A23B"/><path d="M118 12 L119.8 16.2 L124 18 L119.8 19.8 L118 24 L116.2 19.8 L112 18 L116.2 16.2 Z" fill="#228B22"/><path d="M42 14 L43.8 18.2 L48 20 L43.8 21.8 L42 26 L40.2 21.8 L36 20 L40.2 18.2 Z" fill="#228B22"/>
+</svg>
