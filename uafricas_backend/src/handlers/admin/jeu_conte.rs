@@ -196,7 +196,7 @@ async fn charger(conn: &mut PgConnection, id: Uuid) -> Result<ConteAdmin, ApiErr
           WHERE (ep.type_source = 'conte' AND ep.source_id = $1)
              OR ep.id IN (SELECT ce.epreuve_id FROM jeu.conte_epreuve ce WHERE ce.conte_id = $1)
           ORDER BY ep.origine, ep.forme NULLS LAST, ep.created_at",
-        serv = crate::services::jeu::SERVABLE_SQL
+        serv = crate::services::jeu::SERVABLE_CONTE_SQL
     ))
     .bind(id)
     .fetch_all(&mut *conn)

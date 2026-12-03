@@ -27,7 +27,7 @@ use uuid::Uuid;
 
 use crate::errors::ApiErreur;
 use crate::models::jeu_conte::*;
-use crate::services::jeu::{self as moteur, SERVABLE_SQL};
+use crate::services::jeu::{self as moteur, SERVABLE_CONTE_SQL};
 use crate::services::jeu_conte_relecture::{derniere_approbation, exiger_servable};
 use crate::services::jeu_tour;
 use crate::services::jeu_visite::{distance, zone_du_pays, SEUIL_INDICE_RENFORCE, SEUIL_PASSER};
@@ -240,7 +240,7 @@ async fn scenes_franchies(conn: &mut PgConnection, lecture_id: Uuid) -> Result<H
 /// servables, sans doublon, `QUIZ_MAX` au plus (R2).
 pub async fn serie_quiz(conn: &mut PgConnection, conte_id: Uuid) -> Result<Vec<Uuid>, sqlx::Error> {
     let derivees: Vec<Uuid> = sqlx::query_scalar(&format!(
-        "SELECT e.id {SERVABLE_SQL}
+        "SELECT e.id {SERVABLE_CONTE_SQL}
             AND e.type_source = 'conte' AND e.source_id = $1
           ORDER BY array_position(ARRAY['conte_ordre_scenes', 'conte_paires_personnages',
                                         'conte_morale', 'conte_peuple_carte']::text[], e.forme::text),
@@ -250,7 +250,7 @@ pub async fn serie_quiz(conn: &mut PgConnection, conte_id: Uuid) -> Result<Vec<U
     .fetch_all(&mut *conn)
     .await?;
     let liees: Vec<Uuid> = sqlx::query_scalar(&format!(
-        "SELECT e.id {SERVABLE_SQL}
+        "SELECT e.id {SERVABLE_CONTE_SQL}
             AND e.id IN (SELECT ce.epreuve_id FROM jeu.conte_epreuve ce WHERE ce.conte_id = $1)
           ORDER BY (SELECT ce.ordre FROM jeu.conte_epreuve ce WHERE ce.conte_id = $1 AND ce.epreuve_id = e.id)"
     ))

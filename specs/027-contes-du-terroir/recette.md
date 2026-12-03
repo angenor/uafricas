@@ -60,6 +60,10 @@ Comptes de test locaux : `test-admin@test.com` (auteur, administrateur) et `mart
 | 35 | Retrait « source » | OK | Voix supprimée du disque, adresses effacées, mention dans le carnet |
 | 36 | Primes réglables | OK | Après fusion de la 024 : `prime_conte` et `prime_etoile_conte` lues et écrites par `/api/admin/jeu/regles` (40/12 relus en base, 1001 refusé en 400, autres colonnes inchangées), groupe « Contes du terroir » visible sur `/admin/activites/regles` |
 
+## Corrigé après la recette
+
+- **Questions des contes tirées hors des contes** (vu le 2026-12-03 sur le dossier principal : « Quiz par thème : Contes du terroir », « Quelle leçon le conte « Unanana… » transmet-il ? » sans l'avoir lu). Les épreuves du module `contes` passaient par `SERVABLE_SQL`, donc par les parties par thème, les défis, les duels, le Grand Quiz et le Vrai ou fake. Elles sont désormais réservées au quiz de fin de conte (`SERVABLE_CONTE_SQL`, sur le modèle du Pays mystère). Vérifié (`contes_reserves.py`) : module absent de `GET /api/jeu/modules`, partie par thème refusée (409), quiz de fin de conte toujours composé de 4 questions, aucun défi existant ne contient de question de conte.
+
 ## Non vérifié, à reprendre
 
 - Voix (scénarios 15 et 16) : à jouer dans un environnement où ffmpeg est présent.

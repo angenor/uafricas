@@ -31,40 +31,54 @@ use crate::models::jeu::{
 };
 use crate::services::engagement;
 
+/// Le tronc commun des trois définitions qui suivent : une seule source pour la
+/// règle « jouable, module ouvert, source publiée et inchangée ».
+macro_rules! servable_commun {
+    () => {
+        "
+    FROM jeu.epreuve e
+    JOIN jeu.module m ON m.code = e.module_code
+    LEFT JOIN jeu.v_source s
+           ON s.type_source = e.type_source AND s.source_id = e.source_id
+   WHERE e.etat = 'jouable'
+     AND m.ouvert
+     AND (e.type_source IS NULL
+          OR (COALESCE(s.visible, FALSE)
+              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))"
+    };
+}
+
 /// La SEULE définition d'une épreuve servable : jouable, dans un module ouvert,
 /// et dont la source éventuelle est encore publiée et, pour une épreuve
 /// dérivée, inchangée depuis la dérivation (FR-011, FR-012). La jointure externe
 /// sur `v_source` fait qu'une source supprimée (aucune ligne) donne
 /// `visible` NULL, donc non servable.
 ///
+/// Les épreuves du Pays mystère et celles des Contes du terroir en sont
+/// exclues : chacune a son propre tirage ([`SERVABLE_MYSTERE_SQL`],
+/// [`SERVABLE_CONTE_SQL`]).
+///
 /// S'emploie après un `SELECT …`, et se complète par des `AND …`.
-pub const SERVABLE_SQL: &str = "
-    FROM jeu.epreuve e
-    JOIN jeu.module m ON m.code = e.module_code
-    LEFT JOIN jeu.v_source s
-           ON s.type_source = e.type_source AND s.source_id = e.source_id
-   WHERE e.etat = 'jouable'
-     AND m.ouvert
+pub const SERVABLE_SQL: &str = concat!(
+    servable_commun!(),
+    "
      AND e.forme IS DISTINCT FROM 'mystere'
-     AND (e.type_source IS NULL
-          OR (COALESCE(s.visible, FALSE)
-              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))";
+     AND e.module_code <> 'contes'"
+);
 
 /// Les épreuves du Pays mystère (feature 021) : servables selon les MÊMES
 /// règles que [`SERVABLE_SQL`], mais tenues hors de tout autre tirage. Leur
 /// énoncé ne nomme pas le pays : servies dans une partie ordinaire, sans
 /// essais ni indices, elles seraient injouables.
-pub const SERVABLE_MYSTERE_SQL: &str = "
-    FROM jeu.epreuve e
-    JOIN jeu.module m ON m.code = e.module_code
-    LEFT JOIN jeu.v_source s
-           ON s.type_source = e.type_source AND s.source_id = e.source_id
-   WHERE e.etat = 'jouable'
-     AND m.ouvert
-     AND e.forme = 'mystere'
-     AND (e.type_source IS NULL
-          OR (COALESCE(s.visible, FALSE)
-              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))";
+pub const SERVABLE_MYSTERE_SQL: &str = concat!(servable_commun!(), "
+     AND e.forme = 'mystere'");
+
+/// Les épreuves des Contes du terroir (feature 027) : servables selon les MÊMES
+/// règles, mais réservées au quiz de fin de conte. Elles portent sur un récit
+/// (ordre des scènes, morale, personnages) : tirées dans une partie libre, un
+/// défi ou un duel, elles interrogeraient sur un conte que le joueur n'a pas lu.
+pub const SERVABLE_CONTE_SQL: &str = concat!(servable_commun!(), "
+     AND e.forme IS DISTINCT FROM 'mystere'");
 
 /// Tirage VARIÉ parmi les servables restreintes par `filtre` (une suite de
 /// `AND …` sur `e`). Un `ORDER BY random()` nu enchaînait quatre drapeaux, ou
