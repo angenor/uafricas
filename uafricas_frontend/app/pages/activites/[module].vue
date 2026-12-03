@@ -174,7 +174,7 @@ const accepterEntrainement = async () => {
             </JeuBoutonJeu>
           </template>
           <template #scene>
-            <span class="mx-auto grid size-40 place-items-center rounded-full bg-white/10 ring-8 ring-white/10 sm:size-48" aria-hidden="true">
+            <span class="mx-auto grid size-40 place-items-center rounded-full bg-white/10 ring-2 ring-white/10 sm:size-48" aria-hidden="true">
               <span class="grid size-28 place-items-center rounded-full text-[52px] sm:size-36 sm:text-[64px]" :class="{ vert: 'bg-af-vert text-white', chocolat: 'bg-af-chocolat text-white', orange: 'bg-af-orange text-af-encre', encre: 'bg-af-indigo text-white' }[TONS_MODULES[moduleJeu.code] ?? 'chocolat']">
                 <font-awesome-icon :icon="`fa-solid fa-${moduleJeu.icone || 'gamepad'}`" />
               </span>
@@ -197,7 +197,7 @@ const accepterEntrainement = async () => {
         </p>
 
         <section v-if="autresModules.length" class="flex flex-col gap-4" aria-labelledby="titre-autres-quiz">
-          <h2 id="titre-autres-quiz" class="text-[20px]/[1.3] font-extrabold text-af-encre">Les autres quiz</h2>
+          <h2 id="titre-autres-quiz" class="text-[20px]/[1.3] font-bold text-af-encre">Les autres quiz</h2>
           <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
             <JeuTuileActivite
               v-for="m in autresModules"

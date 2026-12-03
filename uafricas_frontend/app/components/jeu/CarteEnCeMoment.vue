@@ -9,7 +9,7 @@
   -->
   <NuxtLink
     :to="vue.vers"
-    class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition hover:-translate-y-0.5 hover:border-af-chocolat/40 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
+    class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition hover:border-af-chocolat/40 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none"
   >
     <div class="relative h-32 shrink-0 overflow-hidden" :class="vue.fond">
       <!-- Deux images face à face pour un affrontement, une seule sinon. -->
@@ -22,24 +22,24 @@
       <div class="absolute inset-0 bg-black/45" aria-hidden="true" />
       <span
         v-if="vue.images.length > 1"
-        class="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-af-orange text-[11px] font-black text-af-encre ring-4 ring-af-surface"
+        class="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-af-orange text-[11px] font-bold text-af-encre ring-2 ring-af-surface"
         aria-hidden="true"
       >VS</span>
-      <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-[0.04em] uppercase" :class="vue.enDirect ? 'bg-af-live text-white' : 'bg-white/90 text-af-encre'">
-        <span v-if="vue.enDirect" class="size-1.5 animate-pulse rounded-full bg-white" aria-hidden="true" />
+      <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-[0.04em] uppercase" :class="vue.enDirect ? 'bg-af-live text-white' : 'bg-white/90 text-af-encre'">
+        <span v-if="vue.enDirect" class="size-1.5 rounded-full bg-white" aria-hidden="true" />
         <font-awesome-icon v-else :icon="vue.icone" class="text-af-chocolat" />
         {{ vue.type }}
       </span>
     </div>
     <div class="flex flex-1 flex-col gap-1 p-4">
-      <span class="line-clamp-2 text-[15.5px]/[1.3] font-extrabold text-af-encre">{{ vue.titre }}</span>
+      <span class="line-clamp-2 text-[15.5px]/[1.3] font-bold text-af-encre">{{ vue.titre }}</span>
       <span class="line-clamp-1 text-[13px] text-af-corps">{{ vue.sousTitre }}</span>
       <span class="mt-auto flex items-center justify-between gap-2 pt-3">
         <span class="inline-flex items-center gap-1.5 text-[12.5px] font-bold" :class="vue.enDirect ? 'text-af-live' : 'text-af-atone'">
           <font-awesome-icon icon="fa-solid fa-hourglass-half" />
           {{ vue.temps }}
         </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3.5 py-1.5 text-[12.5px] font-extrabold text-white transition group-hover:brightness-110">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3.5 py-1.5 text-[12.5px] font-bold text-white transition group-hover:brightness-110">
           {{ vue.cta }} <font-awesome-icon icon="fa-solid fa-arrow-right" />
         </span>
       </span>

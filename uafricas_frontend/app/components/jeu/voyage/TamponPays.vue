@@ -6,7 +6,7 @@
     dans le bilan d'étape et le passeport.
   -->
   <span
-    class="inline-grid shrink-0 rotate-[-10deg] place-items-center rounded-full border-dashed text-center font-extrabold uppercase select-none"
+    class="inline-grid shrink-0 rotate-[-10deg] place-items-center rounded-full border-dashed text-center font-bold uppercase select-none"
     :class="[
       grand ? 'size-32 border-4 p-3 text-[13px]/[1.1]' : 'size-14 border-2 p-1 text-[8px]/[1.05]',
       couleur,

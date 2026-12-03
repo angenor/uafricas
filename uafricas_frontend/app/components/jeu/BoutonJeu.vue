@@ -30,7 +30,7 @@ const VARIANTES = {
 }
 
 const classes = computed(() => [
-  'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-extrabold transition hover:brightness-105 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none',
+  'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold transition hover:brightness-105 active:translate-y-[3px] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat motion-reduce:transition-none',
   VARIANTES[props.variante],
 ])
 </script>

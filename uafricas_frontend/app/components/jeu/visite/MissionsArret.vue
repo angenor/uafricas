@@ -6,7 +6,7 @@
   -->
   <section class="flex flex-col gap-3" aria-labelledby="titre-missions">
     <div class="flex items-center justify-between gap-3">
-      <h3 id="titre-missions" class="text-[14px] font-extrabold tracking-[0.06em] text-af-atone uppercase">
+      <h3 id="titre-missions" class="text-[14px] font-bold tracking-[0.06em] text-af-atone uppercase">
         À retrouver · {{ trouves }}/{{ arret.points.length }}
       </h3>
       <span v-if="arret.essais_manques > 0 && restants > 0" class="text-[13px] text-af-atone tabular-nums">

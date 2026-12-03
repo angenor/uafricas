@@ -124,13 +124,13 @@ onMounted(charger)
             </span>
             <span class="flex min-w-0 flex-col">
               <span class="text-[12px] font-bold tracking-[0.08em] text-af-chocolat uppercase">Championne</span>
-              <span class="truncate text-[20px]/[1.2] font-extrabold text-af-encre">{{ page.champion.libelle }}</span>
+              <span class="truncate text-[20px]/[1.2] font-bold text-af-encre">{{ page.champion.libelle }}</span>
             </span>
           </div>
         </section>
 
         <section v-if="page.classement.length" class="flex flex-col gap-4" aria-labelledby="titre-pretendantes">
-          <h2 id="titre-pretendantes" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+          <h2 id="titre-pretendantes" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
             <font-awesome-icon :icon="page.carte ? 'fa-solid fa-hourglass-half' : 'fa-solid fa-trophy'" class="text-af-orange" />
             {{ page.carte ? 'Elles attendent leur tour' : 'Le classement' }}
             <span class="rounded-full bg-af-bordure px-2.5 py-0.5 text-[13px] font-bold tabular-nums text-af-corps">{{ page.classement.length }}</span>
@@ -141,10 +141,10 @@ onMounted(charger)
                 <img :src="urlMedia(l.vignette_url) ?? ''" :alt="l.libelle" loading="lazy" class="aspect-square w-full rounded-lg object-cover">
                 <span
                   v-if="rangsParlants"
-                  class="absolute top-1.5 left-1.5 grid size-7 place-items-center rounded-full text-[12.5px] font-extrabold shadow-md ring-2 ring-white"
+                  class="absolute top-1.5 left-1.5 grid size-7 place-items-center rounded-full text-[12.5px] font-bold shadow-md ring-2 ring-white"
                   :class="MEDAILLES[i] ?? 'bg-af-encre/80 text-white'"
                 >{{ i + 1 }}</span>
-                <span v-if="l.serie > 0" class="absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 rounded-full bg-af-or px-2 py-0.5 text-[11px] font-extrabold text-[#3a2200]">
+                <span v-if="l.serie > 0" class="absolute right-1.5 bottom-1.5 inline-flex items-center gap-1 rounded-full bg-af-or px-2 py-0.5 text-[11px] font-bold text-[#3a2200]">
                   <font-awesome-icon icon="fa-solid fa-crown" /> {{ l.serie }}
                 </span>
               </span>
@@ -157,7 +157,7 @@ onMounted(charger)
         </section>
 
         <section v-if="manchesCloses" class="flex flex-col gap-4" aria-labelledby="titre-manches">
-          <h2 id="titre-manches" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+          <h2 id="titre-manches" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-clock-rotate-left" class="text-af-orange" />
             Les manches
           </h2>
@@ -167,14 +167,14 @@ onMounted(charger)
               :key="h.numero"
               class="grid grid-cols-[auto_1fr_auto_1fr] items-center gap-2 rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[13.5px]/[1.3] sm:gap-3 sm:px-4"
             >
-              <span class="grid size-8 place-items-center rounded-full bg-af-bordure text-[12px] font-extrabold tabular-nums text-af-corps" :aria-label="`Manche ${h.numero}`">{{ h.numero }}</span>
-              <span class="truncate text-right" :class="h.issue === 'tenant' ? 'font-extrabold text-af-encre' : 'text-af-atone'">
+              <span class="grid size-8 place-items-center rounded-full bg-af-bordure text-[12px] font-bold tabular-nums text-af-corps" :aria-label="`Manche ${h.numero}`">{{ h.numero }}</span>
+              <span class="truncate text-right" :class="h.issue === 'tenant' ? 'font-bold text-af-encre' : 'text-af-atone'">
                 <font-awesome-icon v-if="h.issue === 'tenant'" icon="fa-solid fa-crown" class="mr-1 text-af-or" />{{ h.tenant }}
               </span>
-              <span class="rounded-full px-2.5 py-1 text-center text-[12.5px] font-extrabold tabular-nums" :class="ISSUES_NEUTRES[h.issue!] ? 'bg-af-bordure text-af-corps' : 'bg-af-orange/15 text-af-chocolat'">
+              <span class="rounded-full px-2.5 py-1 text-center text-[12.5px] font-bold tabular-nums" :class="ISSUES_NEUTRES[h.issue!] ? 'bg-af-bordure text-af-corps' : 'bg-af-orange/15 text-af-chocolat'">
                 {{ ISSUES_NEUTRES[h.issue!] ?? `${h.voix_tenant} – ${h.voix_challenger}` }}
               </span>
-              <span class="truncate" :class="h.issue === 'challenger' ? 'font-extrabold text-af-encre' : 'text-af-atone'">
+              <span class="truncate" :class="h.issue === 'challenger' ? 'font-bold text-af-encre' : 'text-af-atone'">
                 {{ h.challenger }}<font-awesome-icon v-if="h.issue === 'challenger'" icon="fa-solid fa-crown" class="ml-1 text-af-or" />
               </span>
             </li>

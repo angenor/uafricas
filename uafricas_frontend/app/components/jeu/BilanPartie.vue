@@ -22,7 +22,7 @@
 
     <!-- Souvenirs déballés : un par étoile nouvelle (R1, R2). -->
     <section v-if="partie.etape.souvenirs_gagnes?.length" class="flex w-full max-w-md flex-col gap-2" aria-labelledby="titre-souvenirs">
-      <h3 id="titre-souvenirs" class="text-[15px] font-extrabold text-af-encre">
+      <h3 id="titre-souvenirs" class="text-[15px] font-bold text-af-encre">
         Vous rapportez {{ partie.etape.souvenirs_gagnes.length }} souvenir{{ partie.etape.souvenirs_gagnes.length > 1 ? 's' : '' }}
       </h3>
       <ul class="flex flex-wrap justify-center gap-3" role="list">
@@ -32,8 +32,8 @@
           class="flex w-28 flex-col items-center gap-1.5 text-center motion-safe:animate-[griot-entree_0.4s_ease-out_both]"
           :style="{ animationDelay: `${i * 0.25}s` }"
         >
-          <img :src="s.image_url" :alt="s.alternative" class="size-24 rounded-lg object-cover shadow-md ring-4 ring-af-or/60">
-          <span class="text-[13px] font-extrabold text-af-encre">{{ s.nom }}</span>
+          <img :src="s.image_url" :alt="s.alternative" class="size-24 rounded-lg object-cover shadow-md ring-2 ring-af-or/60">
+          <span class="text-[13px] font-bold text-af-encre">{{ s.nom }}</span>
           <span class="text-[10.5px]/[1.3] text-af-atone">{{ s.credit }}</span>
         </li>
       </ul>

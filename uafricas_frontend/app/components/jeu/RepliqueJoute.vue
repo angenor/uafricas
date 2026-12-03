@@ -4,7 +4,7 @@
     class="flex flex-col gap-2 rounded-lg border-2 p-3.5"
     :class="[
       replique.camp === 'a' ? 'border-af-chocolat/40 bg-af-chocolat/[0.06]' : 'border-af-vert/40 bg-af-vert/[0.06]',
-      choisie ? 'ring-4 ring-af-or/60' : '',
+      choisie ? 'ring-2 ring-af-or/60' : '',
     ]"
   >
     <header class="flex items-center gap-2 text-[12px]/[1.4]">
@@ -23,13 +23,13 @@
       <button
         v-if="votable"
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-extrabold text-af-chocolat transition active:translate-y-0.5 disabled:opacity-60"
+        class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12.5px] font-bold text-af-chocolat transition active:translate-y-0.5 disabled:opacity-60"
         :disabled="envoi"
         @click="$emit('voter', replique.id)"
       >
         <font-awesome-icon icon="fa-solid fa-heart" /> La meilleure
       </button>
-      <span v-else-if="choisie" class="inline-flex items-center gap-1 font-extrabold text-af-chocolat"><font-awesome-icon icon="fa-solid fa-heart" /> Votre vote</span>
+      <span v-else-if="choisie" class="inline-flex items-center gap-1 font-bold text-af-chocolat"><font-awesome-icon icon="fa-solid fa-heart" /> Votre vote</span>
       <button v-if="signalable" type="button" class="ml-auto text-af-atone hover:text-af-live" @click="$emit('signaler', replique.id)">
         Signaler
       </button>

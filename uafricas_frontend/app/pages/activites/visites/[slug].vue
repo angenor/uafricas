@@ -381,7 +381,7 @@ const rejouer = async () => {
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2">
             <p class="text-[12px] font-bold tracking-[0.12em] text-af-chocolat uppercase">Visite guidée · {{ visite.site.nom }}</p>
-            <h1 class="text-[30px]/[1.1] font-extrabold text-balance text-af-encre sm:text-[38px]/[1.05]">{{ visite.titre }}</h1>
+            <h1 class="text-[30px]/[1.1] font-bold text-balance text-af-encre sm:text-[38px]/[1.05]">{{ visite.titre }}</h1>
             <p v-if="visite.accroche" class="text-[16px]/[1.5] text-af-corps">{{ visite.accroche }}</p>
           </div>
           <JeuLudiqueGriot humeur="accueil" :phrase="visite.introduction" :taille="72" />
@@ -393,7 +393,7 @@ const rejouer = async () => {
           <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              class="h-14 rounded-lg bg-af-chocolat px-8 text-[17px] font-extrabold text-white transition hover:brightness-110 active:translate-y-px disabled:opacity-60"
+              class="h-14 rounded-lg bg-af-chocolat px-8 text-[17px] font-bold text-white transition hover:brightness-110 active:translate-y-px disabled:opacity-60"
               :disabled="envoi"
               @click="commencer"
             >
@@ -414,7 +414,7 @@ const rejouer = async () => {
           <p class="text-[13px] font-bold tracking-[0.06em] text-af-atone uppercase">
             Arrêt {{ arret.ordre }} sur {{ etat!.arrets.length }} · <span class="text-af-chocolat">{{ visite.site.nom }}</span>
           </p>
-          <h2 class="text-[24px]/[1.15] font-extrabold text-af-encre">{{ arret.titre }}</h2>
+          <h2 class="text-[24px]/[1.15] font-bold text-af-encre">{{ arret.titre }}</h2>
           <div class="h-[52svh] min-h-72">
             <JeuVisiteVueArret :arret="arret" :verrouille="envoi" @viser="viser" />
           </div>
@@ -499,7 +499,7 @@ const rejouer = async () => {
         </p>
         <button
           type="button"
-          class="h-14 w-full shrink-0 rounded-lg text-[17px] font-extrabold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed md:w-80"
+          class="h-14 w-full shrink-0 rounded-lg text-[17px] font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed md:w-80"
           :class="actionArret.active ? 'border-[#7a3510] bg-af-chocolat text-white hover:brightness-110' : 'border-af-bordure bg-af-bordure/70 text-af-atone'"
           :disabled="!actionArret.active || envoi"
           @click="actionArret.faire()"

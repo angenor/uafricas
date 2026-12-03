@@ -9,24 +9,24 @@
     <div class="absolute inset-0 -z-10 bg-black/25" aria-hidden="true" />
 
     <div class="flex min-w-0 flex-col items-center gap-2 text-center">
-      <span class="rounded-full ring-4 ring-white">
+      <span class="rounded-full ring-2 ring-white">
         <AfricansAvatar :nom="moi.nom" :src="moi.photo" :taille="68" />
       </span>
-      <span class="text-[15px] font-extrabold">Vous</span>
+      <span class="text-[15px] font-bold">Vous</span>
       <span class="text-[12px] opacity-75">{{ sousTitreMoi }}</span>
     </div>
 
     <div class="flex flex-col items-center gap-1">
-      <span class="text-[34px]/[1] font-extrabold text-af-or [text-shadow:0_3px_0_rgb(0_0_0/0.4)]">VS</span>
+      <span class="text-[34px]/[1] font-bold text-af-or [text-shadow:0_3px_0_rgb(0_0_0/0.4)]">VS</span>
       <span class="text-center text-[10.5px] font-bold tracking-[0.08em] uppercase opacity-80">{{ statut }}</span>
     </div>
 
     <div class="flex min-w-0 flex-col items-center gap-2 text-center">
-      <span v-if="duel?.adversaire" class="rounded-full ring-4 ring-white">
+      <span v-if="duel?.adversaire" class="rounded-full ring-2 ring-white">
         <AfricansAvatar :nom="nomAdversaire" :src="urlMedia(duel.adversaire.photoUrl) ?? undefined" :taille="68" />
       </span>
-      <span v-else class="grid size-[68px] place-items-center rounded-full border-4 border-dashed border-white/70 bg-white/10 text-[28px] font-extrabold" aria-hidden="true">?</span>
-      <span class="max-w-full truncate text-[15px] font-extrabold">{{ duel ? nomAdversaire : 'Un ami' }}</span>
+      <span v-else class="grid size-[68px] place-items-center rounded-full border-4 border-dashed border-white/70 bg-white/10 text-[28px] font-bold" aria-hidden="true">?</span>
+      <span class="max-w-full truncate text-[15px] font-bold">{{ duel ? nomAdversaire : 'Un ami' }}</span>
       <span class="text-[12px] opacity-75">{{ duel ? duel.module_libelle : '48 h pour répondre' }}</span>
     </div>
 
@@ -34,7 +34,7 @@
       <button
         v-if="duel && action"
         type="button"
-        class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition active:translate-y-0.5 disabled:opacity-60"
+        class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5 disabled:opacity-60"
         :disabled="occupe"
         @click="$emit('ouvrir', duel)"
       >
@@ -43,7 +43,7 @@
       <button
         v-else
         type="button"
-        class="inline-flex items-center gap-2 rounded-full bg-[#2fbf4a] px-5 py-2.5 text-[14px] font-extrabold text-[#062b0f] transition active:translate-y-0.5"
+        class="inline-flex items-center gap-2 rounded-full bg-[#2fbf4a] px-5 py-2.5 text-[14px] font-bold text-[#062b0f] transition active:translate-y-0.5"
         @click="$emit('defier')"
       >
         <font-awesome-icon icon="fa-solid fa-hand-fist" /> Défier un ami
@@ -51,7 +51,7 @@
       <NuxtLink
         v-if="total > 0"
         to="/activites/duels"
-        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition active:translate-y-0.5"
+        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
       >
         Tous mes duels ({{ total }})
       </NuxtLink>

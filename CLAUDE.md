@@ -61,6 +61,7 @@ Schemas bounded-context : `shared`, `iam`, `marketplace`, `exchange`, `innovatio
 Conventions BDD: UUID v4 PKs, soft deletion (`deleted_at`), TIMESTAMPTZ, snake_case français, enums PostgreSQL, full-text search (TSVECTOR + GIN).
 
 ## Conventions
+- **Avant tout travail d'interface** (page, composant, CSS du frontend public) : invoquer la skill **`africans-interface`**, le dire à l'utilisateur en une ligne, et lancer son audit (`bash .claude/skills/africans-interface/audit-cliches.sh`) avant de conclure.
 - **Design des activités** : appliquer `DESIGN.md` (direction « Carnet de route », classes `af-carnet` / `af-carnet-texte`) à toute création visuelle sous `pages/activites/**` et `components/jeu/**`. Ni dégradé décoratif, ni flou, ni ombre « 3D », deux rayons.
 - **Langue** : code, commentaires, variables, UI en **français** avec accents (é, è, ê, à, ç, ù) obligatoires.
 - **Nommage fichiers/dossiers** : PAS d'accents ni de caractères spéciaux (encodage SSH/Docker en prod). Uniquement `[a-z0-9_-]`.

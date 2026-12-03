@@ -12,7 +12,7 @@
       <p class="text-[14px]/[1.5] text-af-corps">Même série pour vous deux. Le meilleur gagne.</p>
 
       <div>
-        <p class="mb-2.5 text-[14px]/[1.4] font-extrabold text-af-encre">Votre adversaire</p>
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">Votre adversaire</p>
         <div v-if="chargement" class="grid grid-cols-4 gap-3">
           <span v-for="n in 4" :key="n" class="mx-auto size-16 animate-pulse rounded-full bg-af-bordure" />
         </div>
@@ -33,7 +33,7 @@
             >
               <span
                 class="relative rounded-full transition"
-                :class="adversaireId === ami.utilisateur.id ? 'scale-105 ring-4 ring-af-orange ring-offset-2' : 'opacity-80 group-hover:opacity-100'"
+                :class="adversaireId === ami.utilisateur.id ? 'scale-105 ring-2 ring-af-orange ring-offset-1' : 'opacity-80 group-hover:opacity-100'"
               >
                 <AfricansAvatar
                   :nom="`${ami.utilisateur.prenom} ${ami.utilisateur.nom}`"
@@ -57,7 +57,7 @@
       </div>
 
       <div v-if="modulesJouables.length > 1">
-        <p class="mb-2.5 text-[14px]/[1.4] font-extrabold text-af-encre">Le thème</p>
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">Le thème</p>
         <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Thème du duel">
           <button
             v-for="m in modulesJouables"

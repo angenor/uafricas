@@ -31,7 +31,7 @@
     >
       <button
         type="button"
-        class="grid size-16 shrink-0 place-items-center rounded-full bg-af-orange text-[22px] text-af-encre transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        class="grid size-16 shrink-0 place-items-center rounded-full bg-af-orange text-[22px] text-af-encre transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         :aria-label="enLecture ? 'Mettre l\'extrait en pause' : 'Écouter l\'extrait'"
         @click="basculerLecture"
       >
@@ -76,7 +76,7 @@
     </p>
 
     <!-- `sansEnonce` : un habitant du Tour le pose dans sa bulle (feature 025). -->
-    <h2 v-if="!sansEnonce" class="text-[21px]/[1.25] font-extrabold text-balance text-af-encre sm:text-[24px]/[1.25]">
+    <h2 v-if="!sansEnonce" class="text-[21px]/[1.25] font-bold text-balance text-af-encre sm:text-[24px]/[1.25]">
       {{ epreuve.enonce }}
     </h2>
 

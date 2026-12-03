@@ -125,7 +125,7 @@ const jouer = async (module: string) => {
                 class="w-full rotate-[-4deg] rounded-lg border-4 border-white"
               >
               <span
-                class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[26px] font-extrabold text-[#3a2200] ring-4 ring-white"
+                class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[26px] font-bold text-[#3a2200] ring-2 ring-white"
                 aria-hidden="true"
               >×{{ detail.journee.multiplicateur }}</span>
             </div>
@@ -135,13 +135,13 @@ const jouer = async (module: string) => {
         <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
         <section class="flex flex-col gap-4" aria-labelledby="titre-jouer-pays">
-          <h2 id="titre-jouer-pays" class="text-[20px]/[1.3] font-extrabold text-af-encre">Jouer sur le {{ detail.journee.pays }}</h2>
+          <h2 id="titre-jouer-pays" class="text-[20px]/[1.3] font-bold text-af-encre">Jouer sur le {{ detail.journee.pays }}</h2>
           <div v-if="detail.modules.length" class="grid gap-4 sm:grid-cols-2">
             <button
               v-for="m in detail.modules"
               :key="m.code"
               type="button"
-              class="group relative flex flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface text-left transition hover:-translate-y-1 active:translate-y-1 disabled:opacity-60 motion-reduce:transition-none"
+              class="group relative flex flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface text-left transition active:translate-y-1 disabled:opacity-60 motion-reduce:transition-none"
               :disabled="lancement !== null"
               @click="jouer(m.code)"
             >
@@ -149,11 +149,11 @@ const jouer = async (module: string) => {
               <span class="absolute top-7 left-5 grid size-14 place-items-center rounded-lg border-4 border-af-surface bg-af-surface text-[22px] text-af-chocolat shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6" aria-hidden="true">
                 <font-awesome-icon :icon="`fa-solid fa-${m.icone || 'gamepad'}`" />
               </span>
-              <span v-if="detail.phase === 'aujourdhui'" class="absolute top-3 right-3 rounded-full bg-af-or px-2.5 py-0.5 text-[12px] font-extrabold text-[#3a2200]">×{{ detail.journee.multiplicateur }}</span>
+              <span v-if="detail.phase === 'aujourdhui'" class="absolute top-3 right-3 rounded-full bg-af-or px-2.5 py-0.5 text-[12px] font-bold text-[#3a2200]">×{{ detail.journee.multiplicateur }}</span>
               <span class="flex flex-1 flex-col gap-1 px-5 pt-9 pb-5">
-                <span class="text-[18px]/[1.2] font-extrabold text-af-encre">{{ m.libelle }}</span>
+                <span class="text-[18px]/[1.2] font-bold text-af-encre">{{ m.libelle }}</span>
                 <span class="text-[13.5px] text-af-corps">{{ m.epreuves }} épreuves sur ce pays</span>
-                <span class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-af-chocolat transition group-hover:translate-x-0.5">
+                <span class="mt-2 inline-flex items-center gap-1.5 text-[13px] font-bold text-af-chocolat transition group-hover:translate-x-0.5">
                   {{ lancement === m.code ? 'Préparation…' : 'Jouer' }} <font-awesome-icon icon="fa-solid fa-arrow-right" />
                 </span>
               </span>

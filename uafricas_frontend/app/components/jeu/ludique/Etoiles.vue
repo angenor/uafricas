@@ -45,7 +45,7 @@ const libelle = computed(() =>
       icon="fa-solid fa-star"
       :class="[
         props.taille === 'grande' ? 'text-[34px]' : 'text-[14px]',
-        k <= allumees ? 'text-amber-400 motion-safe:animate-[etoile-allumee_0.4s_ease-out]' : 'text-af-bordure',
+        k <= allumees ? 'text-af-or motion-safe:animate-[etoile-allumee_0.4s_ease-out]' : 'text-af-bordure',
       ]"
     />
   </span>

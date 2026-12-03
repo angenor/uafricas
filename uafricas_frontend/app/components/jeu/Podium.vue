@@ -16,28 +16,28 @@
           v-if="place.image"
           :src="place.image"
           :alt="place.alternative ?? ''"
-          class="rounded-full object-cover ring-4"
+          class="rounded-full object-cover ring-2"
           :class="[place.rang === 1 ? 'size-20 sm:size-24' : 'size-16 sm:size-20', MEDAILLES[place.rang]!.anneau, place.drapeau ? 'bg-af-surface object-contain p-2' : '']"
           @error="masquer"
         >
         <span
           v-else
-          class="grid place-items-center rounded-full bg-af-surface font-extrabold text-af-chocolat ring-4"
+          class="grid place-items-center rounded-full bg-af-surface font-bold text-af-chocolat ring-2"
           :class="[place.rang === 1 ? 'size-20 text-[26px] sm:size-24' : 'size-16 text-[20px] sm:size-20', MEDAILLES[place.rang]!.anneau]"
           aria-hidden="true"
         >{{ initiales(place.nom) }}</span>
         <span
-          class="absolute -bottom-2 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full text-[14px] font-extrabold shadow-md ring-2 ring-af-surface"
+          class="absolute -bottom-2 left-1/2 grid size-8 -translate-x-1/2 place-items-center rounded-full text-[14px] font-bold shadow-md ring-2 ring-af-surface"
           :class="MEDAILLES[place.rang]!.pastille"
           aria-hidden="true"
         >{{ place.rang }}</span>
       </span>
-      <span class="mt-1 w-full truncate text-[13.5px] font-extrabold text-af-encre sm:text-[15px]" :class="place.moi ? 'text-af-chocolat' : ''">
+      <span class="mt-1 w-full truncate text-[13.5px] font-bold text-af-encre sm:text-[15px]" :class="place.moi ? 'text-af-chocolat' : ''">
         {{ place.nom }}<template v-if="place.moi"> ({{ libelleMoi }})</template>
       </span>
       <span class="text-[12px] font-bold tabular-nums text-af-atone">{{ place.detail ?? `${place.score} pts` }}</span>
       <span
-        class="flex w-full items-start justify-center rounded-t-lg pt-2 text-[22px] font-extrabold text-white/90 shadow-[inset_0_4px_0_rgb(255_255_255/0.25)]"
+        class="flex w-full items-start justify-center rounded-t-lg pt-2 text-[22px] font-bold text-white/90 shadow-[inset_0_4px_0_rgb(255_255_255/0.25)]"
         :class="[MEDAILLES[place.rang]!.marche, place.rang === 1 ? 'h-24' : place.rang === 2 ? 'h-16' : 'h-12']"
         aria-hidden="true"
       >

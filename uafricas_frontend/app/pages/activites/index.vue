@@ -303,7 +303,7 @@ onMounted(async () => {
            colonne ; elle défile quand elles ne tiennent pas toutes. -->
       <section v-if="enCeMoment.length" class="flex flex-col gap-4" aria-labelledby="titre-en-ce-moment">
         <h2 id="titre-en-ce-moment" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
-          <span class="size-2.5 animate-pulse rounded-full bg-af-live" aria-hidden="true" />
+          <span class="size-2.5 rounded-full bg-af-live" aria-hidden="true" />
           En ce moment
           <span class="text-[14px] font-normal text-af-atone">· {{ enCeMoment.length }}</span>
         </h2>
@@ -346,7 +346,7 @@ onMounted(async () => {
           >
             <template v-if="compteursTour" #meta>
               {{ compteursTour.reussis }} pays sur {{ compteursTour.total || 55 }} ·
-              <font-awesome-icon icon="fa-solid fa-star" class="text-amber-400" /> {{ compteursTour.etoiles }}
+              <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" /> {{ compteursTour.etoiles }}
             </template>
           </JeuTuileActivite>
           <JeuTuileActivite

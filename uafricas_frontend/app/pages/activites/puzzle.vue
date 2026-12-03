@@ -401,7 +401,7 @@ onMounted(async () => {
 
         <template v-else-if="zones.length">
           <section class="flex flex-col gap-3">
-            <h2 class="text-[18px]/[1.3] font-extrabold text-af-encre">La région à reconstituer</h2>
+            <h2 class="text-[18px]/[1.3] font-bold text-af-encre">La région à reconstituer</h2>
             <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
               <button
                 v-for="z in zones"
@@ -457,11 +457,11 @@ onMounted(async () => {
           <div class="mx-2 h-3 min-w-0 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" :aria-valuenow="posees.length" :aria-valuemax="total" aria-label="Pièces posées">
             <div class="h-full rounded-full bg-[#5fa86b] transition-[width] duration-300" :style="{ width: `${total ? (posees.length / total) * 100 : 0}%` }" />
           </div>
-          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums">{{ posees.length }}/{{ total }}</span>
-          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums" aria-label="Temps écoulé">
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-bold tabular-nums">{{ posees.length }}/{{ total }}</span>
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-bold tabular-nums" aria-label="Temps écoulé">
             <font-awesome-icon icon="fa-solid fa-stopwatch" class="text-af-or" /> {{ formaterTemps(chronoMs) }}
           </span>
-          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold tabular-nums" :class="erreurs ? 'text-[#ff8a80]' : ''" aria-label="Erreurs">
+          <span class="rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-bold tabular-nums" :class="erreurs ? 'text-[#ff8a80]' : ''" aria-label="Erreurs">
             <font-awesome-icon icon="fa-solid fa-xmark" /> {{ erreurs }}
           </span>
           <button
@@ -514,7 +514,7 @@ onMounted(async () => {
                   class="flex size-16 items-center justify-center rounded-lg border-2 p-1.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-or sm:size-[4.5rem]"
                   :class="selection === iso
                     ? '-translate-y-2 border-af-or bg-af-or/20'
-                    : 'border-white/15 bg-white/5 hover:-translate-y-1 hover:border-white/40'"
+                    : 'border-white/15 bg-white/5 hover:border-white/40'"
                   :aria-label="`Pièce ${numeroPiece(iso)} sur ${total}`"
                   :aria-pressed="selection === iso"
                   @click="choisirPiece(iso)"

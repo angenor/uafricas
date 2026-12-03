@@ -153,13 +153,13 @@ watch(connecte, charger)
         <NuxtLink to="/activites" class="grid size-10 place-items-center rounded-full bg-white/10 text-white/80 hover:bg-white/20" aria-label="Quitter le voyage">
           <font-awesome-icon icon="fa-solid fa-xmark" />
         </NuxtLink>
-        <h1 class="mr-auto ml-1 min-w-0 truncate text-[16px] font-extrabold sm:text-[20px]">Le Tour d'Afrique</h1>
+        <h1 class="mr-auto ml-1 min-w-0 truncate text-[16px] font-bold sm:text-[20px]">Le Tour d'Afrique</h1>
         <template v-if="plateau">
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold" :aria-label="`${plateau.compteurs.reussis} pays tamponnés sur ${plateau.compteurs.total || 55}`">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-bold" :aria-label="`${plateau.compteurs.reussis} pays tamponnés sur ${plateau.compteurs.total || 55}`">
             <font-awesome-icon icon="fa-solid fa-passport" class="text-af-or" />
             {{ plateau.compteurs.reussis }}/{{ plateau.compteurs.total || 55 }}
           </span>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-extrabold" :aria-label="`${plateau.compteurs.etoiles} étoiles`">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-[13px] font-bold" :aria-label="`${plateau.compteurs.etoiles} étoiles`">
             <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" />
             {{ plateau.compteurs.etoiles }}
           </span>
@@ -210,7 +210,7 @@ watch(connecte, charger)
             aria-hidden="true"
           >
           <div class="min-w-0 flex-1 rounded-lg bg-white p-3.5 text-af-encre shadow-md sm:p-4" aria-live="polite">
-            <p class="text-[15px]/[1.35] font-extrabold sm:text-[16px]">{{ phraseGriot }}</p>
+            <p class="text-[15px]/[1.35] font-bold sm:text-[16px]">{{ phraseGriot }}</p>
 
             <div v-if="selection" class="mt-3 flex flex-wrap items-center gap-3">
               <img

@@ -23,7 +23,7 @@
       <div v-for="cote in cotes" :key="cote.photo.participation_id" class="flex min-w-0 flex-col gap-1.5">
         <div
           class="overflow-hidden rounded-lg"
-          :class="match.mon_vote === cote.photo.participation_id ? 'ring-3 ring-af-orange ring-offset-2 ring-offset-af-surface' : ''"
+          :class="match.mon_vote === cote.photo.participation_id ? 'ring-3 ring-af-orange ring-offset-1 ring-offset-af-surface' : ''"
         >
           <JeuMediaParticipation
             :ref="(el) => { lecteurs[cote.cle] = el as { pause: () => void } | null }"
@@ -56,7 +56,7 @@
         :key="cote.photo.participation_id"
         type="button"
         class="group relative aspect-[3/4] overflow-hidden rounded-lg bg-af-bordure text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
-        :class="match.mon_vote === cote.photo.participation_id ? 'ring-3 ring-af-orange ring-offset-2 ring-offset-af-surface' : ''"
+        :class="match.mon_vote === cote.photo.participation_id ? 'ring-3 ring-af-orange ring-offset-1 ring-offset-af-surface' : ''"
         :disabled="envoi || !!match.mon_vote || termine"
         :aria-label="`Voter pour ${cote.photo.legende || 'cette photo'}`"
         @click="voterPour(cote.photo.participation_id)"

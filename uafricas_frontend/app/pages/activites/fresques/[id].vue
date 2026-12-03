@@ -216,7 +216,7 @@ const debutDans = computed(() => restant(fresque.value?.fresque.debut_at))
 
     <template #rail>
       <section v-if="fresque" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles">
-        <h2 id="titre-regles" class="flex items-center gap-2 text-[15px] font-extrabold text-af-encre">
+        <h2 id="titre-regles" class="flex items-center gap-2 text-[15px] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-palette" class="text-af-orange" /> Les règles
         </h2>
         <ul class="flex flex-col gap-2.5 text-[13px]/[1.4] text-af-corps">
@@ -262,7 +262,7 @@ const debutDans = computed(() => restant(fresque.value?.fresque.debut_at))
                 <!-- Aperçu : la case choisie prend déjà la couleur du pinceau. -->
                 <span
                   v-if="selection"
-                  class="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_black,0_0_12px_rgb(255_255_255/0.6)] motion-safe:animate-pulse"
+                  class="pointer-events-none absolute border-2 border-white shadow-[0_0_0_1px_black]"
                   :style="{ left: `${selection.x * zoom - 2}px`, top: `${selection.y * zoom - 2}px`, width: `${zoom + 4}px`, height: `${zoom + 4}px`, backgroundColor: PALETTE_FRESQUE[couleur] }"
                   aria-hidden="true"
                 />
@@ -289,7 +289,7 @@ const debutDans = computed(() => restant(fresque.value?.fresque.debut_at))
                 :aria-checked="couleur === i"
                 :aria-label="NOMS_COULEURS[i]"
                 class="mx-auto aspect-square w-full max-w-10 rounded-full ring-2 transition motion-reduce:transition-none"
-                :class="couleur === i ? 'scale-115 ring-white ring-offset-2 ring-offset-[#2a2933]' : 'ring-white/15 hover:scale-105'"
+                :class="couleur === i ? 'scale-115 ring-white ring-offset-1 ring-offset-[#2a2933]' : 'ring-white/15'"
                 :style="{ backgroundColor: hex }"
                 @click="couleur = i"
               />

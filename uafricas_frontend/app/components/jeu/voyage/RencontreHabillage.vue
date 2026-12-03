@@ -30,7 +30,7 @@
           :key="habitant.rang"
           :src="habitant.illustration_url"
           :alt="habitant.alternative"
-          class="size-20 rounded-full bg-af-surface object-contain p-1 shadow-md ring-4 ring-af-orange/40 motion-safe:animate-[griot-entree_0.35s_ease-out] sm:size-24"
+          class="size-20 rounded-full bg-af-surface object-contain p-1 shadow-md ring-2 ring-af-orange/40 motion-safe:animate-[griot-entree_0.35s_ease-out] sm:size-24"
         >
         <!-- Le souvenir emballé, tendu après une bonne réponse. -->
         <Transition
@@ -39,15 +39,15 @@
         >
           <span
             v-if="cadeau"
-            class="absolute -top-2 -right-3 grid size-11 place-items-center rounded-lg bg-af-or text-[20px] shadow-md ring-4 ring-af-surface motion-safe:animate-[griot-entree_300ms_ease-out]"
+            class="absolute -top-2 -right-3 grid size-11 place-items-center rounded-lg bg-af-or text-[20px] text-af-encre shadow-sm ring-2 ring-af-surface motion-safe:animate-[griot-entree_300ms_ease-out]"
             role="img"
             aria-label="Un souvenir emballé : il s'ouvrira à la fin de l'étape"
-          >🎁</span>
+          ><font-awesome-icon icon="fa-solid fa-gift" /></span>
         </Transition>
       </span>
       <div class="relative mb-2 min-w-0 flex-1 rounded-lg rounded-bl-sm bg-af-surface px-4 py-3 shadow-md">
         <p class="text-[12px] font-bold tracking-[0.06em] text-af-chocolat uppercase">{{ habitant.nom }}</p>
-        <p class="text-[18px]/[1.3] font-extrabold text-balance text-af-encre sm:text-[21px]/[1.3]">{{ enonce }}</p>
+        <p class="text-[18px]/[1.3] font-bold text-balance text-af-encre sm:text-[21px]/[1.3]">{{ enonce }}</p>
       </div>
     </div>
 

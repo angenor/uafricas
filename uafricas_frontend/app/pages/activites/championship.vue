@@ -274,7 +274,7 @@ watch(page, () => { if (!chargement.value) chargerListe() })
             >
             <span
               v-if="monPays.rang"
-              class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[22px] font-extrabold text-[#3a2200] ring-4 ring-white"
+              class="absolute -right-3 -bottom-4 grid size-20 rotate-12 place-items-center rounded-full bg-af-or text-[22px] font-bold text-[#3a2200] ring-2 ring-white"
               :aria-label="`${monPays.nom} : ${ordinal(monPays.rang)}`"
             >{{ ordinal(monPays.rang) }}</span>
           </div>
@@ -397,7 +397,7 @@ watch(page, () => { if (!chargement.value) chargerListe() })
           <ol class="divide-y divide-af-bordure">
             <li v-for="ligne in pays" :key="ligne.pays_id" class="flex items-center gap-4 px-5 py-3">
               <span
-                class="grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-extrabold tabular-nums"
+                class="grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-bold tabular-nums"
                 :class="ligne.rang === 1 ? 'bg-af-or text-[#3a2200]' : ligne.rang === 2 ? 'bg-[#c9ced6] text-af-encre' : ligne.rang === 3 ? 'bg-[#d08a54] text-white' : 'text-af-atone'"
               >{{ ligne.rang ?? '–' }}</span>
               <img
@@ -463,13 +463,13 @@ watch(page, () => { if (!chargement.value) chargerListe() })
         <div class="flex items-center gap-3">
           <img v-if="monPays.iso2" :src="drapeau(monPays.iso2)!" alt="" class="h-9 w-14 rounded border border-af-bordure object-cover">
           <div class="min-w-0">
-            <p class="truncate text-[15px] font-extrabold text-af-encre">{{ monPays.nom }}</p>
+            <p class="truncate text-[15px] font-bold text-af-encre">{{ monPays.nom }}</p>
             <p class="text-[12.5px] text-af-atone">
               {{ monPays.rang ? `${ordinal(monPays.rang)} sur ${paysEnTete.length}` : 'Pas encore classé' }}
               · {{ monPays.joueurs }} joueur{{ monPays.joueurs > 1 ? 's' : '' }}
             </p>
           </div>
-          <span class="ml-auto text-[18px] font-extrabold tabular-nums text-af-chocolat">{{ monPays.score }}</span>
+          <span class="ml-auto text-[18px] font-bold tabular-nums text-af-chocolat">{{ monPays.score }}</span>
         </div>
         <JeuBoutonJeu variante="contour" icone="fa-solid fa-earth-africa" @click="vue = 'carte'">Voir la carte</JeuBoutonJeu>
       </section>
@@ -494,10 +494,10 @@ watch(page, () => { if (!chargement.value) chargerListe() })
           <div class="flex items-center gap-3">
             <img v-if="monPays.iso2" :src="drapeau(monPays.iso2)!" alt="" class="h-9 w-14 rounded border border-af-bordure object-cover">
             <div class="min-w-0">
-              <p class="truncate text-[15px] font-extrabold text-af-encre">{{ monPays.nom }}</p>
+              <p class="truncate text-[15px] font-bold text-af-encre">{{ monPays.nom }}</p>
               <p class="text-[12.5px] text-af-atone">{{ monPays.rang ? `${ordinal(monPays.rang)} sur ${paysEnTete.length}` : 'Pas encore classé' }}</p>
             </div>
-            <span class="ml-auto text-[18px] font-extrabold tabular-nums text-af-chocolat">{{ monPays.score }}</span>
+            <span class="ml-auto text-[18px] font-bold tabular-nums text-af-chocolat">{{ monPays.score }}</span>
           </div>
           <JeuBoutonJeu variante="contour" icone="fa-solid fa-location-dot" @click="monPays.iso2 && choisirPays(monPays.iso2.toLowerCase())">
             Voir sa fiche

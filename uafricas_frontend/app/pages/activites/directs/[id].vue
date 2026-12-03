@@ -138,8 +138,8 @@ const dateDebut = computed(() => detail.value
     </template>
 
     <template #rail>
-      <section class="flex flex-col gap-3 rounded-[16px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-match">
-        <h2 id="titre-regles-match" class="flex items-center gap-2 text-[15px] font-extrabold text-af-encre">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-match">
+        <h2 id="titre-regles-match" class="flex items-center gap-2 text-[15px] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-flag-checkered" class="text-af-orange" /> Les règles
         </h2>
         <ul class="flex flex-col gap-2.5 text-[13px]/[1.4] text-af-corps">
@@ -153,7 +153,7 @@ const dateDebut = computed(() => detail.value
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
-      <div v-if="chargement" class="h-80 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
       <JeuEtatVide v-else-if="!detail || !etat" titre="Ce match a quitté le stade." :texte="erreur || 'Il est introuvable.'">
         <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Autres jeux</JeuBoutonJeu>
       </JeuEtatVide>
@@ -172,20 +172,20 @@ const dateDebut = computed(() => detail.value
               <div
                 v-for="c in camps"
                 :key="c.camp"
-                class="flex flex-col items-center gap-2 rounded-[18px] px-3 py-5 text-center"
+                class="flex flex-col items-center gap-2 rounded-lg px-3 py-5 text-center"
                 :class="c.gagne ? 'bg-af-or/20 ring-2 ring-af-or' : c.moi ? 'bg-white/15 ring-2 ring-white/60' : 'bg-white/10'"
               >
                 <span class="relative">
-                  <img v-if="c.drapeau" :src="c.drapeau" alt="" class="h-16 w-24 rounded-lg object-cover shadow-lg ring-2 ring-white/80">
-                  <span v-if="c.gagne" class="absolute -top-4 left-1/2 -translate-x-1/2 text-[22px] text-af-or drop-shadow" aria-label="Vainqueur"><font-awesome-icon icon="fa-solid fa-crown" /></span>
+                  <img v-if="c.drapeau" :src="c.drapeau" alt="" class="h-16 w-24 rounded-lg object-cover shadow-md ring-2 ring-white/80">
+                  <span v-if="c.gagne" class="absolute -top-4 left-1/2 -translate-x-1/2 text-[22px] text-af-or" aria-label="Vainqueur"><font-awesome-icon icon="fa-solid fa-crown" /></span>
                 </span>
-                <span class="w-full truncate text-[16px] font-extrabold">{{ c.nom }}</span>
-                <span class="text-[30px]/[1] font-extrabold tabular-nums">{{ c.camp === 'a' ? etat.points_a : etat.points_b }}<span class="ml-1 text-[13px] font-bold text-white/60">pts</span></span>
+                <span class="w-full truncate text-[16px] font-bold">{{ c.nom }}</span>
+                <span class="text-[30px]/[1] font-bold tabular-nums">{{ c.camp === 'a' ? etat.points_a : etat.points_b }}<span class="ml-1 text-[13px] font-bold text-white/60">pts</span></span>
                 <span v-if="c.moi" class="rounded-full bg-white/20 px-2.5 py-0.5 text-[11.5px] font-bold">votre camp</span>
               </div>
               <span
-                class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-[#14131C] text-[16px] font-extrabold"
-                :class="enJeu ? 'bg-af-live text-white motion-safe:animate-pulse' : 'bg-af-orange text-af-encre'"
+                class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-[#14131C] text-[16px] font-bold"
+                :class="enJeu ? 'bg-af-live text-white' : 'bg-af-orange text-af-encre'"
                 aria-hidden="true"
               >VS</span>
             </div>
@@ -199,7 +199,7 @@ const dateDebut = computed(() => detail.value
           :createur-b="detail.match.createur_b"
         />
 
-        <section class="rounded-[22px] border-2 border-af-encre/10 bg-af-surface p-4 shadow-[0_6px_0_rgb(0_0_0/0.08)] sm:p-5" aria-label="Le score">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-4 sm:p-5" aria-label="Le score">
           <JeuBarreScoreDirect
             :match="detail.match"
             :etat="etat"

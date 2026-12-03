@@ -49,7 +49,7 @@
       <span
         v-if="rate"
         :key="rate.n"
-        class="pointer-events-none absolute size-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-af-orange motion-safe:animate-ping"
+        class="pointer-events-none absolute size-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-af-orange motion-safe:"
         :style="{ left: `${rate.u * 100}%`, top: `${rate.v * 100}%`, scale: `${1 / zoom}` }"
       />
 

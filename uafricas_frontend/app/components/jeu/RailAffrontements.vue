@@ -11,7 +11,7 @@
     </h2>
     <ol class="flex flex-col gap-3" role="list">
       <li v-for="(a, i) in astuces" :key="a" class="flex gap-3 text-[13px]/[1.45] text-af-corps">
-        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[12px] font-extrabold text-af-chocolat">{{ i + 1 }}</span>
+        <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[12px] font-bold text-af-chocolat">{{ i + 1 }}</span>
         {{ a }}
       </li>
     </ol>
@@ -26,7 +26,7 @@
             <font-awesome-icon :icon="j.icone" />
           </span>
           <span class="flex min-w-0 flex-col">
-            <span class="text-[14px] font-extrabold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
+            <span class="text-[14px] font-bold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
             <span class="truncate text-[12px] text-af-atone">{{ j.texte }}</span>
           </span>
         </NuxtLink>

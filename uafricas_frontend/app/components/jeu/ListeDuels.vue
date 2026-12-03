@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col gap-6">
     <section v-for="groupe in groupes" :key="groupe.cle" v-show="groupe.duels.length > 0 || groupe.toujours">
-      <h3 class="mb-3 flex items-center gap-2 text-[17px]/[1.4] font-extrabold text-af-encre">
+      <h3 class="mb-3 flex items-center gap-2 text-[17px]/[1.4] font-bold text-af-encre">
         <font-awesome-icon :icon="groupe.icone" :class="groupe.couleur" />
         {{ groupe.titre }}
         <span class="rounded-full bg-af-bordure/60 px-2 py-0.5 text-[12px] font-bold text-af-atone">{{ groupe.duels.length }}</span>
@@ -20,7 +20,7 @@
             :taille="44"
           />
           <NuxtLink :to="`/activites/duels/${duel.id}`" class="min-w-0 flex-1">
-            <span class="block truncate text-[15px]/[1.4] font-extrabold text-af-encre hover:text-af-chocolat">
+            <span class="block truncate text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat">
               {{ nomAdversaire(duel) }}
             </span>
             <span class="block truncate text-[13px]/[1.4] text-af-atone">
@@ -52,11 +52,11 @@
             {{ duel.ma_partie ? 'Reprendre' : 'Jouer' }}
           </JeuBoutonJeu>
           <template v-else-if="groupe.cle === 'termines'">
-            <span v-if="duel.ma_partie && duel.sa_partie" class="text-[15px] font-extrabold tabular-nums text-af-encre" :aria-label="`${duel.ma_partie.bonnes} bonnes contre ${duel.sa_partie.bonnes}`">
+            <span v-if="duel.ma_partie && duel.sa_partie" class="text-[15px] font-bold tabular-nums text-af-encre" :aria-label="`${duel.ma_partie.bonnes} bonnes contre ${duel.sa_partie.bonnes}`">
               {{ duel.ma_partie.bonnes }} – {{ duel.sa_partie.bonnes }}
             </span>
             <span
-              class="rounded-full px-3 py-1 text-[12.5px] font-extrabold"
+              class="rounded-full px-3 py-1 text-[12.5px] font-bold"
               :class="duel.vainqueur_id === moiId ? 'bg-af-vert/12 text-af-vert' : duel.vainqueur_id ? 'bg-af-live/10 text-af-live' : 'bg-af-bordure/60 text-af-atone'"
             >
               {{ resultatDuel(duel, moiId) }}

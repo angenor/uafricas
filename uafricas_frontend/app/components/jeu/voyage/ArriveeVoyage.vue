@@ -55,9 +55,9 @@
 
     <div class="relative z-10 mt-auto flex flex-col gap-4 px-4 pb-6 sm:px-8 sm:pb-10">
       <div class="flex flex-col gap-1">
-        <p class="text-[20px]/[1.2] font-extrabold text-af-or sm:text-[26px]/[1.2]">« {{ decor.salut.texte }} »</p>
+        <p class="text-[20px]/[1.2] font-bold text-af-or sm:text-[26px]/[1.2]">« {{ decor.salut.texte }} »</p>
         <p v-if="decor.salut.traduction" class="text-[14px] text-white/80">{{ decor.salut.traduction }}</p>
-        <h2 class="mt-1 text-[38px]/[1] font-extrabold sm:text-[52px]/[1]">{{ decor.nom }}</h2>
+        <h2 class="mt-1 text-[38px]/[1] font-bold sm:text-[52px]/[1]">{{ decor.nom }}</h2>
       </div>
 
       <div class="flex flex-wrap items-end gap-4">
@@ -68,7 +68,7 @@
         </ul>
         <p v-if="decor.souvenirs_a_gagner" class="flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1.5 text-[13px] font-bold">
           <template v-if="restants > 0">
-            <span aria-hidden="true">{{ '🎁'.repeat(restants) }}</span>
+            <font-awesome-icon icon="fa-solid fa-gift" class="text-af-or" aria-hidden="true" />
             {{ restants }} souvenir{{ restants > 1 ? 's' : '' }} à gagner
           </template>
           <template v-else>

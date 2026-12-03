@@ -180,7 +180,7 @@ const statsEnTete = computed(() => {
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
-      <div v-if="chargement" class="h-72 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
 
       <JeuEtatVide v-else-if="!duel" titre="Ce duel a quitté l'arène." :texte="erreur || 'Il est introuvable.'">
         <JeuBoutonJeu icone="fa-solid fa-hand-fist" vers="/activites/duels">Mes duels</JeuBoutonJeu>
@@ -223,18 +223,18 @@ const statsEnTete = computed(() => {
               <div
                 v-for="c in cotes"
                 :key="c.cle"
-                class="flex flex-col items-center gap-2 rounded-[18px] px-3 py-5 text-center"
+                class="flex flex-col items-center gap-2 rounded-lg px-3 py-5 text-center"
                 :class="c.gagne ? 'bg-af-or/20 ring-2 ring-af-or' : 'bg-white/10'"
               >
-                <span class="relative rounded-full bg-af-surface ring-4 ring-white/80">
+                <span class="relative rounded-full bg-af-surface ring-2 ring-white/80">
                   <AfricansAvatar :nom="c.nom" :src="c.photo ?? undefined" :taille="72" />
-                  <span v-if="c.gagne" class="absolute -top-3 left-1/2 -translate-x-1/2 text-[22px] text-af-or drop-shadow" aria-label="Vainqueur">
+                  <span v-if="c.gagne" class="absolute -top-3 left-1/2 -translate-x-1/2 text-[22px] text-af-or" aria-label="Vainqueur">
                     <font-awesome-icon icon="fa-solid fa-crown" />
                   </span>
                 </span>
-                <span class="w-full truncate text-[15px] font-extrabold">{{ c.libelle }}</span>
+                <span class="w-full truncate text-[15px] font-bold">{{ c.libelle }}</span>
                 <template v-if="termine">
-                  <span v-if="c.partie" class="text-[34px]/[1] font-extrabold tabular-nums">{{ c.partie.bonnes }}<span class="text-[16px] text-white/60">/{{ duel.nombre_epreuves }}</span></span>
+                  <span v-if="c.partie" class="text-[34px]/[1] font-bold tabular-nums">{{ c.partie.bonnes }}<span class="text-[16px] text-white/60">/{{ duel.nombre_epreuves }}</span></span>
                   <span v-if="c.partie" class="text-[12.5px] font-semibold text-white/75"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mr-1" />{{ duree(c.partie.temps_total_ms) }}</span>
                   <span v-else class="text-[13px] text-white/70">n'a pas joué à temps</span>
                 </template>
@@ -243,14 +243,14 @@ const statsEnTete = computed(() => {
                   <template v-else>{{ duel.etat === 'propose' ? (duel.je_propose ? 'doit accepter' : 'vous défie') : '?' }}</template>
                 </span>
               </div>
-              <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-[#14131C] bg-af-orange text-[16px] font-extrabold text-af-encre" aria-hidden="true">VS</span>
+              <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-[#14131C] bg-af-orange text-[16px] font-bold text-af-encre" aria-hidden="true">VS</span>
             </div>
           </template>
         </JeuEnTeteJeu>
 
         <p
           v-if="!duel.compte"
-          class="flex items-center gap-2.5 rounded-[14px] border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.5] text-af-corps"
+          class="flex items-center gap-2.5 rounded-lg border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.5] text-af-corps"
         >
           <span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-handshake" /></span>
           Duel amical : le plafond de duels comptés du jour est atteint, celui-ci ne rapporte rien.

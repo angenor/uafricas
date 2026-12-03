@@ -16,7 +16,7 @@
         class="transition-[stroke-dashoffset] duration-200 ease-linear"
       />
     </svg>
-    <span class="relative text-[17px] font-extrabold tabular-nums text-white">{{ secondes }}</span>
+    <span class="relative text-[17px] font-bold tabular-nums text-white">{{ secondes }}</span>
   </div>
 
   <div

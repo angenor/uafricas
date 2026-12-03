@@ -8,7 +8,7 @@
   -->
   <div class="flex flex-col gap-3">
     <p class="flex flex-wrap items-baseline justify-between gap-2 text-[14px] text-af-corps">
-      <span class="font-extrabold text-af-encre">
+      <span class="font-bold text-af-encre">
         <font-awesome-icon icon="fa-solid fa-fire" class="text-af-orange" />
         {{ serie > 0 ? `${serie} défi${serie > 1 ? 's' : ''} du jour d'affilée` : 'Allumez votre première flamme' }}
       </span>

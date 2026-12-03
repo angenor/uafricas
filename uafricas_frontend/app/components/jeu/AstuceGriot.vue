@@ -18,10 +18,10 @@
         role="status"
       >
         <img src="/images/jeu/griot/accueil.svg" alt="" class="w-14 shrink-0" aria-hidden="true">
-        <p class="flex-1 text-[15px]/[1.35] font-extrabold text-af-encre">{{ texte }}</p>
+        <p class="flex-1 text-[15px]/[1.35] font-bold text-af-encre">{{ texte }}</p>
         <button
           type="button"
-          class="shrink-0 rounded-full bg-af-orange px-3.5 py-2 text-[13px] font-extrabold text-af-encre active:translate-y-0.5"
+          class="shrink-0 rounded-full bg-af-orange px-3.5 py-2 text-[13px] font-bold text-af-encre active:translate-y-0.5"
           @click="fermer"
         >
           Compris

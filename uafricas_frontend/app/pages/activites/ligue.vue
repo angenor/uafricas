@@ -356,8 +356,8 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
             <li
               v-for="d in DIVISIONS"
               :key="d.rang"
-              class="flex items-center gap-3 rounded-xl px-3 py-1.5 text-[13.5px] font-bold transition"
-              :class="ligue?.division.rang === d.rang ? 'scale-[1.04] bg-af-orange text-af-encre shadow-lg' : (ligue && d.rang < ligue.division.rang) ? 'bg-white/20 text-white' : 'bg-white/8 text-white/60'"
+              class="flex items-center gap-3 rounded-lg px-3 py-1.5 text-[13.5px] font-bold transition"
+              :class="ligue?.division.rang === d.rang ? ' bg-af-orange text-af-encre shadow-md' : (ligue && d.rang < ligue.division.rang) ? 'bg-white/20 text-white' : 'bg-white/8 text-white/60'"
               :style="{ marginLeft: `${(5 - d.rang) * 6}%` }"
               :aria-current="ligue?.division.rang === d.rang ? 'step' : undefined"
             >
@@ -408,20 +408,20 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
 
       <ol v-else class="flex flex-col gap-1.5" aria-label="Classement de la ligue">
         <template v-for="(m, i) in ligue.membres" :key="m.utilisateur_id">
-          <li v-if="frontiere(i)" class="mt-2 flex items-center gap-2 px-1 text-[12px] font-extrabold tracking-[0.08em] uppercase first:mt-0" :class="COULEURS_ZONE[m.zone]">
+          <li v-if="frontiere(i)" class="mt-2 flex items-center gap-2 px-1 text-[12px] font-bold tracking-[0.08em] uppercase first:mt-0" :class="COULEURS_ZONE[m.zone]">
             <font-awesome-icon :icon="ICONES_ZONE[m.zone]" /> {{ frontiere(i) }}
           </li>
           <li
-            class="flex items-center gap-3 rounded-[14px] border px-3 py-2 sm:px-4"
+            class="flex items-center gap-3 rounded-lg border px-3 py-2 sm:px-4"
             :class="[m.moi ? 'border-af-orange bg-af-surface shadow-[inset_4px_0_0_var(--color-af-orange)]' : 'border-af-bordure bg-af-surface', CLASSES_LIGNE[m.zone]]"
           >
-            <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-extrabold tabular-nums" :class="MEDAILLES[m.rang] ?? 'bg-af-bordure text-af-corps'">{{ m.rang }}</span>
+            <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold tabular-nums" :class="MEDAILLES[m.rang] ?? 'bg-af-bordure text-af-corps'">{{ m.rang }}</span>
             <AfricansAvatar :nom="m.nom" :taille="32" />
             <span class="min-w-0 flex-1">
               <span class="block truncate text-[14px]/[1.4] font-bold text-af-encre">{{ m.moi ? 'Vous' : m.nom }}</span>
               <span v-if="m.pays" class="text-[12px]/[1.4] text-af-atone">{{ m.pays }}</span>
             </span>
-            <span class="text-[15px] font-extrabold tabular-nums text-af-chocolat">{{ m.score }}</span>
+            <span class="text-[15px] font-bold tabular-nums text-af-chocolat">{{ m.score }}</span>
             <font-awesome-icon v-if="m.zone !== 'maintien'" :icon="ICONES_ZONE[m.zone]" class="w-3 text-[12px]" :class="COULEURS_ZONE[m.zone]" :aria-label="LIBELLES_ZONE[m.zone]" />
           </li>
         </template>
@@ -545,7 +545,7 @@ const lignesDetail = computed(() => detail.value?.[periodeDetail.value].lignes ?
                       <h3 class="mb-2 text-[13px] font-semibold uppercase tracking-wide text-af-atone">Vainqueurs des semaines passées</h3>
                       <ul class="flex flex-col gap-1.5">
                         <li v-for="v in detail.vainqueurs" :key="v.semaine" class="flex items-center gap-2 text-[14px]/[1.4] text-af-corps">
-                          <font-awesome-icon icon="fa-solid fa-trophy" class="text-amber-500" />
+                          <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" />
                           <span class="min-w-0 flex-1 truncate"><span class="font-semibold text-af-encre">{{ v.nom }}</span> · semaine du {{ formaterSemaine(v.semaine) }}</span>
                           <span class="tabular-nums text-af-chocolat">{{ v.score }}</span>
                         </li>

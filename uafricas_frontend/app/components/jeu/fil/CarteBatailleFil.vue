@@ -36,7 +36,7 @@
         :key="cote.cle"
         type="button"
         class="group relative overflow-hidden bg-af-bordure text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:cursor-default"
-        :class="[arene ? 'aspect-[4/5] rounded-lg' : 'aspect-[3/4] rounded-lg', etat.mon_vote === cote.photo.photo_id ? 'ring-3 ring-af-orange ring-offset-2 ring-offset-af-surface' : '']"
+        :class="[arene ? 'aspect-[4/5] rounded-lg' : 'aspect-[3/4] rounded-lg', etat.mon_vote === cote.photo.photo_id ? 'ring-3 ring-af-orange ring-offset-1 ring-offset-af-surface' : '']"
         :disabled="envoi || !!etat.mon_vote || termine"
         :aria-label="`Voter pour ${cote.photo.libelle}`"
         @click="voterPour(cote.photo.photo_id)"
@@ -46,7 +46,7 @@
           :alt="cote.photo.libelle"
           loading="lazy"
           class="size-full object-cover transition duration-300"
-          :class="!etat.mon_vote && !termine ? 'group-hover:scale-[1.03]' : ''"
+          :class="!etat.mon_vote && !termine ? '' : ''"
         >
         <span class="absolute inset-x-0 bottom-0 bg-black/70 p-2.5">
           <span class="block font-bold text-white" :class="arene ? 'text-[16px]/[1.3]' : 'text-[13px]/[1.3]'">{{ cote.photo.libelle }}</span>
@@ -57,7 +57,7 @@
         </span>
         <span
           v-if="arene && !etat.mon_vote && !termine && !etat.resultat"
-          class="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12.5px] font-extrabold text-af-encre shadow-md transition group-hover:bg-af-orange group-hover:text-white motion-reduce:transition-none"
+          class="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[12.5px] font-bold text-af-encre shadow-md transition group-hover:bg-af-orange group-hover:text-white motion-reduce:transition-none"
           aria-hidden="true"
         ><font-awesome-icon icon="fa-solid fa-heart" /> Celle-ci</span>
         <span
@@ -72,7 +72,7 @@
       </button>
       <span
         class="pointer-events-none absolute left-1/2 top-[45%] grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-af-surface bg-af-chocolat font-bold text-white"
-        :class="arene ? 'size-14 border-4 text-[17px] font-extrabold' : 'size-10 border-[3px] text-[13px]'"
+        :class="arene ? 'size-14 border-4 text-[17px] font-bold' : 'size-10 border-[3px] text-[13px]'"
       >VS</span>
     </div>
 

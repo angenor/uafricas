@@ -1,6 +1,6 @@
 <template>
   <form class="flex flex-col gap-4 rounded-lg border-2 border-af-encre/10 bg-af-surface p-5" @submit.prevent="envoyer">
-    <h3 class="text-[19px]/[1.3] font-extrabold text-af-encre">{{ remplace ? `Remplacer ma ${nomMedia}` : `Déposer ma ${nomMedia}` }}</h3>
+    <h3 class="text-[19px]/[1.3] font-bold text-af-encre">{{ remplace ? `Remplacer ma ${nomMedia}` : `Déposer ma ${nomMedia}` }}</h3>
 
     <!-- Vidéo (spec 015) -->
     <div v-if="estVideo" class="flex flex-col gap-2">

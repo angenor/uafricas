@@ -143,14 +143,14 @@ onMounted(async () => {
           <template v-if="resultats.moi" #scene>
             <div class="mx-auto flex flex-col items-center gap-1 rounded-lg bg-black/50 px-8 py-6 text-center">
               <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Votre résultat</span>
-              <span class="text-[56px]/[1] font-extrabold tabular-nums">{{ resultats.moi.bonnes }}<span class="text-[24px] text-white/60">/{{ resultats.defi.nombre_epreuves }}</span></span>
+              <span class="text-[56px]/[1] font-bold tabular-nums">{{ resultats.moi.bonnes }}<span class="text-[24px] text-white/60">/{{ resultats.defi.nombre_epreuves }}</span></span>
               <span class="text-[14px] font-semibold text-white/80"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mr-1" />{{ duree(resultats.moi.temps_total_ms) }}</span>
             </div>
           </template>
         </JeuEnTeteJeu>
 
         <section class="flex flex-col gap-5" aria-labelledby="titre-classement">
-          <h2 id="titre-classement" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+          <h2 id="titre-classement" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> Classement
           </h2>
 
@@ -171,7 +171,7 @@ onMounted(async () => {
               class="flex items-center gap-3 rounded-lg border bg-af-surface px-3 py-2.5 sm:px-4"
               :class="ligne.utilisateur_id === resultats.moi?.utilisateur_id ? 'border-af-orange shadow-[inset_4px_0_0_var(--color-af-orange)]' : 'border-af-bordure'"
             >
-              <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-extrabold tabular-nums" :class="MEDAILLES[ligne.rang] ?? 'bg-af-bordure text-af-corps'">{{ ligne.rang }}</span>
+              <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold tabular-nums" :class="MEDAILLES[ligne.rang] ?? 'bg-af-bordure text-af-corps'">{{ ligne.rang }}</span>
               <AfricansAvatar :nom="`${ligne.prenom} ${ligne.nom}`" :src="urlMedia(ligne.photo_url) ?? undefined" :taille="36" />
               <NuxtLink :to="`/profil/${ligne.utilisateur_id}`" class="min-w-0 flex-1 truncate text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat">
                 {{ ligne.prenom }} {{ ligne.nom }}<template v-if="ligne.utilisateur_id === resultats.moi?.utilisateur_id"> (vous)</template>

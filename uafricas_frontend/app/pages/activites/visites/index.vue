@@ -97,7 +97,7 @@ const choisirRegion = (code: string | null) => {
                 :aria-label="`${v.site.nom} : ${v.mes_etoiles != null ? `${v.mes_etoiles} étoile${v.mes_etoiles > 1 ? 's' : ''}` : 'pas encore visitée'}`"
               >
                 <span
-                  class="relative grid size-16 place-items-center overflow-hidden rounded-full border-[3px] border-dashed transition group-hover:scale-105"
+                  class="relative grid size-16 place-items-center overflow-hidden rounded-full border-[3px] border-dashed transition"
                   :class="v.mes_etoiles != null ? 'rotate-[-8deg] border-af-chocolat' : 'border-af-bordure'"
                 >
                   <img
@@ -111,7 +111,7 @@ const choisirRegion = (code: string | null) => {
                   <font-awesome-icon v-if="v.mes_etoiles == null" icon="fa-solid fa-lock" class="absolute text-[14px] text-af-atone" />
                 </span>
                 <span class="line-clamp-1 text-[11px] font-semibold text-af-corps">{{ v.pays.nom }}</span>
-                <span v-if="v.mes_etoiles != null" class="flex gap-px text-[9px] text-amber-400" aria-hidden="true">
+                <span v-if="v.mes_etoiles != null" class="flex gap-px text-[9px] text-af-or" aria-hidden="true">
                   <font-awesome-icon v-for="k in 3" :key="k" icon="fa-solid fa-star" :class="k <= v.mes_etoiles ? '' : 'opacity-25'" />
                 </span>
               </NuxtLink>
@@ -119,7 +119,7 @@ const choisirRegion = (code: string | null) => {
           </ul>
           <p class="border-t border-af-bordure pt-2 text-[13px] text-af-corps">
             <template v-if="tamponnees.length">
-              {{ tamponnees.length }} tampon{{ tamponnees.length > 1 ? 's' : '' }} · <font-awesome-icon icon="fa-solid fa-star" class="text-amber-400" /> {{ etoilesCarnet }} étoile{{ etoilesCarnet > 1 ? 's' : '' }}
+              {{ tamponnees.length }} tampon{{ tamponnees.length > 1 ? 's' : '' }} · <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" /> {{ etoilesCarnet }} étoile{{ etoilesCarnet > 1 ? 's' : '' }}
             </template>
             <template v-else>Terminez une visite pour poser votre premier tampon.</template>
           </p>
@@ -134,7 +134,7 @@ const choisirRegion = (code: string | null) => {
         <h2 id="titre-mode-emploi" class="text-[15px]/[1.4] font-bold text-af-encre">Comment ça marche</h2>
         <ol class="flex flex-col gap-3" role="list">
           <li v-for="(etape, i) in MODE_EMPLOI" :key="etape.titre" class="flex gap-3">
-            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[13px] font-extrabold text-af-chocolat">{{ i + 1 }}</span>
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[13px] font-bold text-af-chocolat">{{ i + 1 }}</span>
             <span class="flex flex-col">
               <span class="text-[13.5px] font-bold text-af-encre">{{ etape.titre }}</span>
               <span class="text-[12.5px]/[1.45] text-af-corps">{{ etape.texte }}</span>
@@ -150,7 +150,7 @@ const choisirRegion = (code: string | null) => {
       <section class="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_280px]">
         <header class="flex flex-col gap-3">
           <p class="text-[12px] font-bold tracking-[0.12em] text-af-chocolat uppercase">Activités · Nouveau</p>
-          <h1 class="text-[30px]/[1.1] font-extrabold text-balance text-af-encre sm:text-[36px]/[1.1]">Visites guidées</h1>
+          <h1 class="text-[30px]/[1.1] font-bold text-balance text-af-encre sm:text-[36px]/[1.1]">Visites guidées</h1>
           <p class="max-w-xl text-[16px]/[1.55] text-af-corps">
             Le griot vous fait visiter un site d'Afrique, arrêt par arrêt. Regardez autour de vous, retrouvez les détails qu'il vous indique, répondez à ses questions : chaque visite terminée tamponne votre carnet de voyage.
           </p>
@@ -219,20 +219,20 @@ const choisirRegion = (code: string | null) => {
           <li v-for="v in visibles" :key="v.id">
             <NuxtLink
               :to="`/activites/visites/${v.slug}`"
-              class="group flex h-full flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:-translate-y-0.5 hover:border-af-chocolat/60 hover:shadow-md motion-reduce:hover:translate-y-0"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat/60 hover:shadow-md motion-reduce:hover:translate-y-0"
             >
               <div class="relative aspect-[4/3] overflow-hidden bg-af-encre">
                 <img
                   v-if="v.vignette_url"
                   :src="urlMedia(v.vignette_url) ?? ''"
                   alt=""
-                  class="size-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
+                  class="size-full object-cover transition duration-500 motion-safe:"
                   loading="lazy"
                 >
                 <span class="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-bold text-af-encre">{{ v.pays.nom }}</span>
                 <span
                   v-if="v.mes_etoiles != null"
-                  class="absolute top-3 right-3 inline-flex items-center gap-0.5 rounded-full bg-black/60 px-2.5 py-1 text-[12px] text-amber-300"
+                  class="absolute top-3 right-3 inline-flex items-center gap-0.5 rounded-full bg-black/60 px-2.5 py-1 text-[12px] text-af-or"
                   :aria-label="`${v.mes_etoiles} étoile${v.mes_etoiles > 1 ? 's' : ''} obtenue${v.mes_etoiles > 1 ? 's' : ''}`"
                 >
                   <font-awesome-icon v-for="k in 3" :key="k" icon="fa-solid fa-star" :class="k <= v.mes_etoiles ? '' : 'opacity-30'" />

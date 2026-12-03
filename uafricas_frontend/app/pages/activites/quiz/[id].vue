@@ -155,8 +155,8 @@ const dateDebut = computed(() => etat.value
     </template>
 
     <template #rail>
-      <section class="flex flex-col gap-3 rounded-[16px] border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-quiz">
-        <h2 id="titre-regles-quiz" class="flex items-center gap-2 text-[15px] font-extrabold text-af-encre">
+      <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-regles-quiz">
+        <h2 id="titre-regles-quiz" class="flex items-center gap-2 text-[15px] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-bolt" class="text-af-orange" /> Les règles
         </h2>
         <ul class="flex flex-col gap-2.5 text-[13px]/[1.4] text-af-corps">
@@ -170,7 +170,7 @@ const dateDebut = computed(() => etat.value
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
-      <div v-if="chargement" class="h-80 animate-pulse rounded-[22px] bg-af-bordure" />
+      <div v-if="chargement" class="h-80 animate-pulse rounded-lg bg-af-bordure" />
       <JeuEtatVide v-else-if="!etat" titre="Ce quiz s'est envolé." :texte="erreur || 'Il est introuvable.'">
         <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Autres jeux</JeuBoutonJeu>
       </JeuEtatVide>
@@ -184,7 +184,7 @@ const dateDebut = computed(() => etat.value
           :stats="statsEnTete"
         >
           <template v-if="etat.phase === 'attente' || (etat.phase === 'question' && etat.numero === 1 && !etat.moi?.inscrit)" #action>
-            <span v-if="etat.moi?.inscrit" class="inline-flex items-center gap-2 rounded-full bg-[#2fbf4a] px-4 py-2 text-[14px] font-extrabold text-[#062b0f]">
+            <span v-if="etat.moi?.inscrit" class="inline-flex items-center gap-2 rounded-full bg-[#2fbf4a] px-4 py-2 text-[14px] font-bold text-[#062b0f]">
               <font-awesome-icon icon="fa-solid fa-check" /> Inscrit : restez sur cette page
             </span>
             <JeuBoutonJeu v-else icone="fa-solid fa-bolt" :desactive="envoi" @click="participer">
@@ -192,18 +192,18 @@ const dateDebut = computed(() => etat.value
             </JeuBoutonJeu>
           </template>
           <template #scene>
-            <div class="mx-auto flex flex-col items-center gap-1 rounded-[20px] bg-white/10 px-8 py-6 text-center backdrop-blur-sm">
+            <div class="mx-auto flex flex-col items-center gap-1 rounded-lg bg-white/10 px-8 py-6 text-center">
               <template v-if="etat.phase === 'attente'">
                 <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Coup d'envoi dans</span>
-                <span class="text-[48px]/[1] font-extrabold tabular-nums">{{ formatChrono(restant(etat.debut_at)) }}</span>
+                <span class="text-[48px]/[1] font-bold tabular-nums">{{ formatChrono(restant(etat.debut_at)) }}</span>
               </template>
               <template v-else-if="enJeu">
                 <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Question</span>
-                <span class="text-[56px]/[1] font-extrabold tabular-nums">{{ etat.numero }}<span class="text-[24px] text-white/60">/{{ etat.nombre_questions }}</span></span>
+                <span class="text-[56px]/[1] font-bold tabular-nums">{{ etat.numero }}<span class="text-[24px] text-white/60">/{{ etat.nombre_questions }}</span></span>
               </template>
               <template v-else>
                 <font-awesome-icon icon="fa-solid fa-trophy" class="text-[44px] text-af-or" />
-                <span class="mt-1 text-[15px] font-extrabold">{{ etat.phase === 'annule' ? 'Annulé' : 'Terminé' }}</span>
+                <span class="mt-1 text-[15px] font-bold">{{ etat.phase === 'annule' ? 'Annulé' : 'Terminé' }}</span>
               </template>
             </div>
           </template>
@@ -230,7 +230,7 @@ const dateDebut = computed(() => etat.value
         </template>
         <p
           v-if="messageMoi"
-          class="self-center rounded-full px-4 py-2 text-center text-[14px]/[1.4] font-extrabold"
+          class="self-center rounded-full px-4 py-2 text-center text-[14px]/[1.4] font-bold"
           :class="etat.moi?.elimine_a ? 'bg-af-live/10 text-af-live' : 'bg-af-vert/10 text-af-vert'"
           role="status"
         >
@@ -240,21 +240,21 @@ const dateDebut = computed(() => etat.value
 
         <!-- Fin. -->
         <section v-if="etat.phase === 'termine' && etat.resultat" class="flex flex-col gap-5" aria-labelledby="titre-champions-quiz">
-          <h2 id="titre-champions-quiz" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+          <h2 id="titre-champions-quiz" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-crown" class="text-af-or" />
             {{ etat.resultat.vainqueurs.length > 1 ? 'Les champions' : etat.resultat.vainqueurs.length ? 'Le champion' : 'Aucun vainqueur' }}
           </h2>
           <ul v-if="etat.resultat.vainqueurs.length" class="flex flex-wrap gap-2.5">
-            <li v-for="v in etat.resultat.vainqueurs" :key="v.nom" class="inline-flex items-center gap-2 rounded-full bg-af-or/25 py-1.5 pr-4 pl-1.5 text-[14.5px] font-extrabold text-af-encre ring-2 ring-af-or">
+            <li v-for="v in etat.resultat.vainqueurs" :key="v.nom" class="inline-flex items-center gap-2 rounded-full bg-af-or/25 py-1.5 pr-4 pl-1.5 text-[14.5px] font-bold text-af-encre ring-2 ring-af-or">
               <span class="grid size-8 place-items-center rounded-full bg-af-or text-[#3a2200]"><font-awesome-icon icon="fa-solid fa-crown" /></span>
               {{ v.nom }}<span v-if="v.pays" class="font-semibold text-af-corps">· {{ v.pays }}</span>
             </li>
           </ul>
           <template v-if="etat.resultat.pays.length">
-            <h3 class="text-[16px] font-extrabold text-af-encre">Les pays</h3>
+            <h3 class="text-[16px] font-bold text-af-encre">Les pays</h3>
             <ol class="flex flex-col gap-2" role="list">
-              <li v-for="(p, i) in etat.resultat.pays" :key="p.pays" class="flex items-center gap-3 rounded-[14px] border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.4]">
-                <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-extrabold tabular-nums" :class="MEDAILLES[i] ?? 'bg-af-bordure text-af-corps'">{{ i + 1 }}</span>
+              <li v-for="(p, i) in etat.resultat.pays" :key="p.pays" class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.4]">
+                <span class="grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-bold tabular-nums" :class="MEDAILLES[i] ?? 'bg-af-bordure text-af-corps'">{{ i + 1 }}</span>
                 <span class="min-w-0 flex-1 truncate font-bold text-af-encre">{{ p.pays }}</span>
                 <span class="shrink-0 text-af-corps"><strong class="text-af-encre">{{ p.survivants }}</strong> en lice · <strong class="text-af-encre">{{ p.bonnes }}</strong> bonnes</span>
               </li>
@@ -265,10 +265,10 @@ const dateDebut = computed(() => etat.value
 
         <!-- Les survivants par pays, pendant le quiz. -->
         <section v-if="enJeu && etat.survivants_par_pays.length" class="flex flex-col gap-2.5" aria-labelledby="titre-survivants">
-          <h2 id="titre-survivants" class="text-[15px] font-extrabold text-af-encre">Encore en lice, par pays</h2>
+          <h2 id="titre-survivants" class="text-[15px] font-bold text-af-encre">Encore en lice, par pays</h2>
           <ul class="flex flex-wrap gap-2">
             <li v-for="p in etat.survivants_par_pays" :key="p.pays" class="inline-flex items-center gap-1.5 rounded-full border border-af-bordure bg-af-surface px-3 py-1 text-[13px]/[1.4] font-semibold text-af-corps">
-              {{ p.pays }} <span class="rounded-full bg-af-orange px-2 text-[12px] font-extrabold tabular-nums text-af-encre">{{ p.survivants }}</span>
+              {{ p.pays }} <span class="rounded-full bg-af-orange px-2 text-[12px] font-bold tabular-nums text-af-encre">{{ p.survivants }}</span>
             </li>
           </ul>
         </section>

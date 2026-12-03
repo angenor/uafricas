@@ -26,13 +26,13 @@
           v-if="image"
           :src="image"
           alt=""
-          class="absolute inset-0 size-full object-cover transition duration-700 motion-safe:group-hover:scale-105"
+          class="absolute inset-0 size-full object-cover transition duration-700 motion-safe:"
           loading="lazy"
         >
         <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
         <span
           v-if="badge"
-          class="absolute top-4 left-4 rounded-full bg-af-orange px-3 py-1 text-[11px] font-extrabold tracking-[0.08em] text-af-encre uppercase shadow"
+          class="absolute top-4 left-4 rounded-full bg-af-orange px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-af-encre uppercase shadow"
         >{{ badge }}</span>
         <span
           class="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-black/50 text-[16px] text-white ring-1 ring-white/30"
@@ -41,7 +41,7 @@
           <font-awesome-icon :icon="icone" />
         </span>
         <div class="relative flex flex-col gap-2 p-5">
-          <span class="text-[22px]/[1.15] font-extrabold text-white" :class="vedette ? 'sm:text-[28px]/[1.1]' : ''">{{ titre }}</span>
+          <span class="text-[22px]/[1.15] font-bold text-white" :class="vedette ? 'sm:text-[28px]/[1.1]' : ''">{{ titre }}</span>
           <span class="max-w-lg text-[14px]/[1.45] text-white/85">{{ texte }}</span>
           <div v-if="progression != null" class="mt-1 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/20" aria-hidden="true">
             <div class="h-full rounded-full bg-af-orange" :style="{ width: `${Math.round(progression * 100)}%` }" />
@@ -50,7 +50,7 @@
             <span v-if="$slots.meta || meta" class="rounded-full bg-black/50 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/20">
               <slot name="meta">{{ meta }}</slot>
             </span>
-            <span class="ml-auto inline-flex items-center gap-2 rounded-full bg-af-orange px-4 py-2 text-[13px] font-extrabold text-af-encre transition group-hover:brightness-110">
+            <span class="ml-auto inline-flex items-center gap-2 rounded-full bg-af-orange px-4 py-2 text-[13px] font-bold text-af-encre transition group-hover:brightness-110">
               {{ cta }} <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition group-hover:translate-x-0.5" />
             </span>
           </span>
@@ -63,24 +63,24 @@
       <div class="relative h-20 shrink-0" :class="FONDS[ton]" aria-hidden="true">
         <span
           v-if="badge"
-          class="absolute top-3 right-3 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-[0.06em] text-af-encre uppercase"
+          class="absolute top-3 right-3 rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.06em] text-af-encre uppercase"
         >{{ badge }}</span>
       </div>
       <span
-        class="absolute top-10 left-5 grid size-16 place-items-center rounded-lg border-4 border-af-surface bg-af-surface text-[26px] shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110"
+        class="absolute top-10 left-5 grid size-16 place-items-center rounded-lg border-4 border-af-surface bg-af-surface text-[26px] shadow-md motion-safe:transition motion-safe:group-hover:-rotate-6 motion-safe:"
         :class="ICONES[ton]"
         aria-hidden="true"
       >
         <font-awesome-icon :icon="icone" />
       </span>
       <div class="flex flex-1 flex-col gap-1.5 px-5 pt-10 pb-5">
-        <span class="text-[18px]/[1.2] font-extrabold text-af-encre">{{ titre }}</span>
+        <span class="text-[18px]/[1.2] font-bold text-af-encre">{{ titre }}</span>
         <span class="text-[13.5px]/[1.45] text-af-corps">{{ texte }}</span>
         <span class="mt-auto flex items-center gap-2 pt-3">
           <span v-if="$slots.meta || meta" class="min-w-0 truncate text-[12.5px] font-semibold text-af-atone">
             <slot name="meta">{{ meta }}</slot>
           </span>
-          <span class="ml-auto inline-flex shrink-0 items-center gap-1.5 text-[13px] font-extrabold transition group-hover:translate-x-0.5" :class="ICONES[ton]">
+          <span class="ml-auto inline-flex shrink-0 items-center gap-1.5 text-[13px] font-bold transition group-hover:translate-x-0.5" :class="ICONES[ton]">
             {{ cta }} <font-awesome-icon icon="fa-solid fa-arrow-right" />
           </span>
         </span>
@@ -97,13 +97,13 @@
           />
           <span class="absolute inset-[5px] rounded-full bg-af-surface" />
           <span
-            class="relative grid size-[72px] place-items-center rounded-full text-[28px] motion-safe:transition motion-safe:group-hover:scale-110"
+            class="relative grid size-[72px] place-items-center rounded-full text-[28px] motion-safe:transition motion-safe:"
             :class="MEDAILLES[ton]"
           >
             <font-awesome-icon :icon="icone" />
           </span>
         </span>
-        <span class="mt-1 text-[17px]/[1.2] font-extrabold text-af-encre">{{ titre }}</span>
+        <span class="mt-1 text-[17px]/[1.2] font-bold text-af-encre">{{ titre }}</span>
         <span class="text-[13px]/[1.45] text-af-corps">{{ texte }}</span>
         <span v-if="$slots.meta || meta" class="mt-auto rounded-full px-3 py-1 text-[12px] font-bold" :class="PASTILLES[ton]">
           <slot name="meta">{{ meta }}</slot>
@@ -139,10 +139,10 @@ const props = withDefaults(defineProps<{
 const anneau = computed(() => props.attenue ? 0 : (props.progression ?? 1))
 
 const CADRES = {
-  affiche: 'shadow-sm hover:-translate-y-1 hover:shadow-md motion-reduce:hover:translate-y-0',
+  affiche: 'shadow-sm hover:shadow-md motion-reduce:hover:translate-y-0',
   // L'ombre « de jouet » : un bord plein sous la carte, qui s'écrase au clic.
-  boite: 'border-2 border-af-encre/10 bg-af-surface hover:-translate-y-1 active:translate-y-1 motion-reduce:hover:translate-y-0',
-  medaille: 'border border-af-bordure bg-af-surface hover:-translate-y-0.5 hover:border-af-chocolat/50 hover:shadow-md motion-reduce:hover:translate-y-0',
+  boite: 'border-2 border-af-encre/10 bg-af-surface active:translate-y-1 motion-reduce:hover:translate-y-0',
+  medaille: 'border border-af-bordure bg-af-surface hover:border-af-chocolat/50 hover:shadow-md motion-reduce:hover:translate-y-0',
 }
 
 const FONDS: Record<Ton, string> = {

@@ -184,14 +184,14 @@ const ETOILE = cheminEtoile(1.9)
                 : p.etat === 'reussi'
                   ? 'border-af-vert/40 bg-af-vert/10 text-af-vert hover:border-af-vert'
                   : 'border-af-chocolat/40 bg-af-chocolat/10 text-af-chocolat hover:border-af-chocolat',
-              nouveaux.has(p.iso.toLowerCase()) ? 'motion-safe:animate-pulse' : '',
+              nouveaux.has(p.iso.toLowerCase()) ? 'ring-1 ring-af-chocolat ring-offset-1' : '',
             ]"
             :aria-pressed="selection === p.iso.toLowerCase()"
             @click="emit('choisir', p)"
           >
             <font-awesome-icon v-if="p.iso.toLowerCase() === depart" icon="fa-solid fa-flag" class="text-[11px]" />
             {{ p.nom }}
-            <span v-if="p.etat === 'reussi'" class="inline-flex items-center gap-0.5 text-amber-500">
+            <span v-if="p.etat === 'reussi'" class="inline-flex items-center gap-0.5 text-af-or">
               <font-awesome-icon icon="fa-solid fa-star" class="text-[10px]" />{{ p.etoiles }}
             </span>
             <span class="sr-only">: {{ p.etat === 'reussi' ? `réussi, ${p.etoiles} étoile${p.etoiles > 1 ? 's' : ''} sur 3` : 'à jouer' }}</span>

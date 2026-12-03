@@ -146,15 +146,15 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 pt-12 pb-6 sm:px-8">
             <div v-for="c in (['a', 'b'] as const)" :key="c" class="flex flex-col items-center gap-2 text-center" :class="c === 'b' ? 'order-3' : 'order-1'">
               <span
-                class="grid size-16 place-items-center rounded-lg border-[3px] border-white text-[26px] font-extrabold sm:size-20 sm:text-[32px]"
+                class="grid size-16 place-items-center rounded-lg border-[3px] border-white text-[26px] font-bold sm:size-20 sm:text-[32px]"
                 :class="c === 'a' ? 'bg-af-chocolat' : 'bg-af-vert'"
                 aria-hidden="true"
               >{{ peuple(c).charAt(0) }}</span>
-              <span class="text-[17px]/[1.2] font-extrabold sm:text-[20px]">{{ peuple(c) }}</span>
-              <span v-if="joute.mon_camp === c" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-af-encre">Votre camp</span>
+              <span class="text-[17px]/[1.2] font-bold sm:text-[20px]">{{ peuple(c) }}</span>
+              <span v-if="joute.mon_camp === c" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-af-encre">Votre camp</span>
             </div>
             <div class="order-2 flex flex-col items-center">
-              <span class="text-[44px]/[1] font-extrabold tabular-nums sm:text-[56px]/[1]">{{ joute.score.a }} – {{ joute.score.b }}</span>
+              <span class="text-[44px]/[1] font-bold tabular-nums sm:text-[56px]/[1]">{{ joute.score.a }} – {{ joute.score.b }}</span>
               <span class="mt-1 text-[11px] font-bold tracking-[0.08em] uppercase opacity-80">
                 <template v-if="joute.close">Terminée</template>
                 <template v-else-if="mancheOuverte">Manche {{ mancheOuverte.numero }} · {{ tempsRestant(mancheOuverte.echeance_at) }}</template>
@@ -162,7 +162,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
               </span>
             </div>
           </div>
-          <p v-if="joute.close" class="bg-black/25 px-4 py-2.5 text-center text-[15px] font-extrabold">
+          <p v-if="joute.close" class="bg-black/25 px-4 py-2.5 text-center text-[15px] font-bold">
             <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" />
             {{ joute.vainqueur ? `Victoire des ${peuple(joute.vainqueur)} !` : 'Match nul : l\'alliance tient bon.' }}
           </p>
@@ -173,17 +173,17 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
 
         <!-- Choisir son camp : deux gros boutons à ses couleurs, avant d'écrire. -->
         <section v-if="mancheOuverte && manchePeutRecevoir(mancheOuverte) && userStore.accessToken && !joute.mon_camp" class="flex flex-col gap-2" aria-labelledby="titre-camp">
-          <h2 id="titre-camp" class="text-[17px] font-extrabold text-af-encre">Dans quel camp êtes-vous ?</h2>
+          <h2 id="titre-camp" class="text-[17px] font-bold text-af-encre">Dans quel camp êtes-vous ?</h2>
           <div class="grid grid-cols-2 gap-3">
             <button
               v-for="c in (['a', 'b'] as const)"
               :key="c"
               type="button"
-              class="rounded-lg px-4 py-4 text-[16px] font-extrabold text-white transition active:translate-y-1"
+              class="rounded-lg px-4 py-4 text-[16px] font-bold text-white transition active:translate-y-1"
               :class="[
                 c === 'a' ? 'bg-af-chocolat' : 'bg-af-vert',
                 campChoisi && campChoisi !== c ? 'opacity-45' : '',
-                campChoisi === c ? 'ring-4 ring-af-or ring-offset-2' : '',
+                campChoisi === c ? 'ring-2 ring-af-or ring-offset-1' : '',
               ]"
               :aria-pressed="campChoisi === c"
               @click="campChoisi = c"
@@ -199,7 +199,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
           <section v-if="m.etat === 'ouverte'" class="flex flex-col gap-4 rounded-lg border-2 border-af-orange/50 bg-af-surface p-4 sm:p-5" :aria-label="`Manche ${m.numero}`">
             <div class="flex items-center gap-3">
               <img src="/images/jeu/griot/accueil.svg" alt="" class="w-14 shrink-0" aria-hidden="true">
-              <p class="relative flex-1 rounded-lg bg-af-fond px-4 py-3 text-[17px]/[1.35] font-extrabold text-af-encre">
+              <p class="relative flex-1 rounded-lg bg-af-fond px-4 py-3 text-[17px]/[1.35] font-bold text-af-encre">
                 {{ m.defi }}
               </p>
             </div>
@@ -256,7 +256,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
 
           <details v-else class="group rounded-lg border border-af-bordure bg-af-surface px-4 py-3">
             <summary class="flex cursor-pointer list-none items-center gap-3 text-[14px]">
-              <span class="grid size-8 place-items-center rounded-full text-[13px] font-extrabold" :class="m.etat === 'a_venir' ? 'bg-af-bordure/60 text-af-atone' : 'bg-af-or/30 text-af-chocolat'">{{ m.numero }}</span>
+              <span class="grid size-8 place-items-center rounded-full text-[13px] font-bold" :class="m.etat === 'a_venir' ? 'bg-af-bordure/60 text-af-atone' : 'bg-af-or/30 text-af-chocolat'">{{ m.numero }}</span>
               <span class="flex-1 font-bold text-af-encre">Manche {{ m.numero }}</span>
               <span class="text-[12.5px] text-af-atone">
                 <template v-if="m.etat === 'a_venir'"><font-awesome-icon icon="fa-solid fa-lock" /> {{ date(m.ouverte_at) }}</template>
@@ -294,7 +294,7 @@ const date = (iso: string) => new Date(iso).toLocaleString('fr-FR', { weekday: '
     <AfricansModale v-model="reglesOuvertes" titre="Les règles du ton" icone="fa-solid fa-feather">
       <ul class="flex flex-col gap-2.5 text-[14.5px]/[1.5] text-af-corps" role="list">
         <li v-for="(r, i) in REGLES_ALLIANCE" :key="r" class="flex gap-3">
-          <span class="grid size-6 shrink-0 place-items-center rounded-full bg-af-orange text-[12px] font-extrabold text-af-encre">{{ i + 1 }}</span>
+          <span class="grid size-6 shrink-0 place-items-center rounded-full bg-af-orange text-[12px] font-bold text-af-encre">{{ i + 1 }}</span>
           {{ r }}
         </li>
       </ul>

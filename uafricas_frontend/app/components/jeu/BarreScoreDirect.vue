@@ -13,7 +13,7 @@
           class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px]/[1] font-bold uppercase tracking-wide"
           :class="etiquette.classe"
         >
-          <span v-if="enJeu" class="size-2 animate-pulse rounded-full bg-current" aria-hidden="true" />
+          <span v-if="enJeu" class="size-2 rounded-full bg-current" aria-hidden="true" />
           {{ etiquette.texte }}
         </span>
       </p>
@@ -51,7 +51,7 @@
       <button
         type="button"
         :disabled="envoi"
-        class="min-h-11 rounded-full bg-af-chocolat px-3 text-[14px]/[1.2] font-extrabold text-white shadow-[0_4px_0_#6e2f10] transition hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#6e2f10] disabled:opacity-60 motion-reduce:transition-none"
+        class="min-h-11 rounded bg-af-chocolat px-3 text-[14px]/[1.2] font-bold text-af-surface transition-colors duration-150 ease-out hover:bg-af-tampon disabled:opacity-60 motion-reduce:transition-none"
         @click="$emit('voter', 'a')"
       >
         Soutenir {{ match.pays_a.nom }}
@@ -59,7 +59,7 @@
       <button
         type="button"
         :disabled="envoi"
-        class="min-h-11 rounded-full bg-af-vert px-3 text-[14px]/[1.2] font-extrabold text-white shadow-[0_4px_0_#145214] transition hover:brightness-110 active:translate-y-[3px] active:shadow-[0_1px_0_#145214] disabled:opacity-60 motion-reduce:transition-none"
+        class="min-h-11 rounded bg-af-vert px-3 text-[14px]/[1.2] font-bold text-af-surface transition-colors duration-150 ease-out hover:brightness-95 disabled:opacity-60 motion-reduce:transition-none"
         @click="$emit('voter', 'b')"
       >
         Soutenir {{ match.pays_b.nom }}

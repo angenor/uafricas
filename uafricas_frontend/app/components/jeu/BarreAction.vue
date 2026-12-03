@@ -29,7 +29,7 @@
               draggable="false"
             >
             <div class="min-w-0 flex-1">
-              <p class="flex items-center gap-2 text-[19px]/[1.2] font-extrabold" :class="ton.texte">
+              <p class="flex items-center gap-2 text-[19px]/[1.2] font-bold" :class="ton.texte">
                 <font-awesome-icon :icon="ton.icone" />
                 {{ ton.titre }}
               </p>
@@ -37,7 +37,7 @@
             </div>
             <span
               v-if="correction.score_gagne > 0"
-              class="shrink-0 rounded-full bg-af-vert px-3 py-1 text-[15px] font-extrabold tabular-nums text-white"
+              class="shrink-0 rounded-full bg-af-vert px-3 py-1 text-[15px] font-bold tabular-nums text-white"
             >+{{ correction.score_gagne }}</span>
           </div>
 
@@ -100,7 +100,7 @@
         <button
           ref="bouton"
           type="button"
-          class="h-14 w-full rounded-lg text-[17px] font-extrabold tracking-[0.01em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed sm:w-64"
+          class="h-14 w-full rounded-lg text-[17px] font-bold tracking-[0.01em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat active:translate-y-px disabled:cursor-not-allowed sm:w-64"
           :class="classesBouton"
           :disabled="envoi || (!correction && !pret)"
           @click="correction ? $emit('continuer') : $emit('valider')"

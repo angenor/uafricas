@@ -13,7 +13,7 @@
       >
         <!-- Médaille pour le podium, rang simple ensuite. -->
         <span
-          class="grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-extrabold tabular-nums"
+          class="grid size-8 shrink-0 place-items-center rounded-full text-[14px] font-bold tabular-nums"
           :class="MEDAILLES[ligne.rang] ?? 'text-af-atone'"
         >{{ ligne.rang }}</span>
 

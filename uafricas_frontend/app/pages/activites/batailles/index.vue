@@ -86,12 +86,12 @@ onMounted(async () => {
               class="relative m-0 aspect-[4/5] overflow-hidden rounded-lg border-[3px] border-white"
             >
               <img :src="urlMedia(photo.vignette_url) ?? ''" :alt="photo.libelle" class="size-full object-cover">
-              <span v-if="i === 0" class="absolute top-2 left-2 rounded-full bg-af-or px-2 py-0.5 text-[11px] font-extrabold text-[#3a2200]">
+              <span v-if="i === 0" class="absolute top-2 left-2 rounded-full bg-af-or px-2 py-0.5 text-[11px] font-bold text-[#3a2200]">
                 <font-awesome-icon icon="fa-solid fa-crown" /> tenant · {{ photo.serie }} manche{{ photo.serie > 1 ? 's' : '' }}
               </span>
               <figcaption class="absolute inset-x-0 bottom-0 bg-black/70 p-2 text-[12.5px] font-bold">{{ photo.libelle }}</figcaption>
             </figure>
-            <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-white bg-af-orange text-[17px] font-extrabold text-af-encre" aria-hidden="true">VS</span>
+            <span class="absolute top-1/2 left-1/2 grid size-13 -translate-1/2 place-items-center rounded-full border-4 border-white bg-af-orange text-[17px] font-bold text-af-encre" aria-hidden="true">VS</span>
           </NuxtLink>
         </template>
       </JeuEnTeteJeu>
@@ -99,8 +99,8 @@ onMounted(async () => {
       <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
       <section class="flex flex-col gap-4" aria-labelledby="titre-en-jeu">
-        <h2 id="titre-en-jeu" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
-          <span v-if="enCours.length" class="size-2.5 animate-pulse rounded-full bg-af-live" aria-hidden="true" />
+        <h2 id="titre-en-jeu" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
+          <span v-if="enCours.length" class="size-2.5 rounded-full bg-af-live" aria-hidden="true" />
           En jeu maintenant
         </h2>
         <div v-if="chargement" class="grid gap-4 sm:grid-cols-2">
@@ -118,21 +118,21 @@ onMounted(async () => {
           <li v-for="b in enCours" :key="b.id">
             <NuxtLink
               :to="`/activites/batailles/${b.id}`"
-              class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition hover:-translate-y-1 active:translate-y-1 motion-reduce:transition-none"
+              class="group flex h-full flex-col overflow-hidden rounded-lg border-2 border-af-encre/10 bg-af-surface transition active:translate-y-1 motion-reduce:transition-none"
             >
               <div class="relative grid h-40 grid-cols-2 gap-0.5 bg-af-encre">
                 <img v-for="(v, i) in b.vignettes.slice(0, 2)" :key="i" :src="urlMedia(v) ?? ''" alt="" loading="lazy" class="size-full object-cover" :class="b.vignettes.length === 1 ? 'col-span-2' : ''">
-                <span v-if="b.vignettes.length > 1" class="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-af-orange text-[12px] font-extrabold text-af-encre ring-4 ring-af-surface" aria-hidden="true">VS</span>
-                <span v-if="b.manche_numero" class="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-af-encre uppercase">Manche {{ b.manche_numero }}</span>
+                <span v-if="b.vignettes.length > 1" class="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-af-orange text-[12px] font-bold text-af-encre ring-2 ring-af-surface" aria-hidden="true">VS</span>
+                <span v-if="b.manche_numero" class="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-af-encre uppercase">Manche {{ b.manche_numero }}</span>
               </div>
               <div class="flex flex-1 flex-col gap-1 p-4">
-                <span class="text-[17px]/[1.25] font-extrabold text-af-encre">{{ b.titre }}</span>
+                <span class="text-[17px]/[1.25] font-bold text-af-encre">{{ b.titre }}</span>
                 <span class="text-[13.5px]/[1.45] text-af-corps">{{ b.question }}</span>
                 <span class="mt-auto flex items-center justify-between gap-2 pt-3">
                   <span class="text-[12.5px] font-semibold text-af-atone">
                     {{ b.photos }} photos<template v-if="b.projet_servi"> · {{ libelleProjet(b.projet_servi) }}</template>
                   </span>
-                  <span class="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-af-chocolat transition group-hover:translate-x-0.5">Voter <font-awesome-icon icon="fa-solid fa-arrow-right" /></span>
+                  <span class="inline-flex items-center gap-1.5 text-[13px] font-bold text-af-chocolat transition group-hover:translate-x-0.5">Voter <font-awesome-icon icon="fa-solid fa-arrow-right" /></span>
                 </span>
               </div>
             </NuxtLink>
@@ -141,7 +141,7 @@ onMounted(async () => {
       </section>
 
       <section v-if="terminees.length" id="champions" class="flex scroll-mt-24 flex-col gap-4" aria-labelledby="titre-champions">
-        <h2 id="titre-champions" class="flex items-center gap-2 text-[20px]/[1.3] font-extrabold text-af-encre">
+        <h2 id="titre-champions" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" />
           Hall des champions
         </h2>
@@ -163,7 +163,7 @@ onMounted(async () => {
                 </span>
               </span>
               <span class="flex min-w-0 flex-col">
-                <span class="truncate text-[15px] font-extrabold text-af-encre">
+                <span class="truncate text-[15px] font-bold text-af-encre">
                   {{ champions.find(c => c.id === b.id)?.champion?.libelle ?? b.titre }}
                 </span>
                 <span class="truncate text-[12.5px] text-af-atone">

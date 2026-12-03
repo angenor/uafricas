@@ -346,7 +346,7 @@ onMounted(charger)
         <NuxtLink v-for="j in AUTRES_JEUX_CARTE" :key="j.vers" :to="j.vers" class="group flex items-center gap-3 rounded-lg p-1.5 transition hover:bg-af-fond">
           <span class="grid size-10 shrink-0 place-items-center rounded-lg text-white" :class="j.fond" aria-hidden="true"><font-awesome-icon :icon="j.icone" /></span>
           <span class="flex min-w-0 flex-col">
-            <span class="text-[14px] font-extrabold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
+            <span class="text-[14px] font-bold text-af-encre group-hover:text-af-chocolat">{{ j.titre }}</span>
             <span class="truncate text-[12px] text-af-atone">{{ j.texte }}</span>
           </span>
         </NuxtLink>
@@ -381,7 +381,7 @@ onMounted(charger)
 
         <template v-else-if="catalogue">
           <section class="flex flex-col gap-3">
-            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-extrabold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">1</span> La zone</h2>
+            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-bold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">1</span> La zone</h2>
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <button
                 v-for="z in catalogue.zones"
@@ -401,7 +401,7 @@ onMounted(charger)
           </section>
 
           <section class="flex flex-col gap-3">
-            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-extrabold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">2</span> L'indice</h2>
+            <h2 class="flex items-center gap-2 text-[18px]/[1.3] font-bold text-af-encre"><span class="grid size-7 place-items-center rounded-full bg-af-orange text-[13px] text-af-encre">2</span> L'indice</h2>
             <div class="grid gap-3 sm:grid-cols-2">
               <button
                 v-for="(info, code) in LIBELLES_INDICE"
@@ -479,7 +479,7 @@ onMounted(charger)
                 alt="Le drapeau à situer"
                 class="h-10 w-auto rounded border border-af-bordure"
               >
-              <p class="text-[17px]/[1.3] font-extrabold text-af-encre sm:text-[19px]/[1.3]" aria-live="polite">
+              <p class="text-[17px]/[1.3] font-bold text-af-encre sm:text-[19px]/[1.3]" aria-live="polite">
                 {{ correction && phraseGriot ? phraseGriot : consigneCourte }}
               </p>
             </div>

@@ -15,16 +15,16 @@
 
     <header class="flex items-start justify-between gap-3">
       <div class="min-w-0">
-        <p class="flex items-center gap-1.5 text-[12px] font-extrabold tracking-[0.12em] uppercase opacity-90">
+        <p class="flex items-center gap-1.5 text-[12px] font-bold tracking-[0.12em] uppercase opacity-90">
           <font-awesome-icon :icon="jour ? 'fa-solid fa-bolt' : 'fa-solid fa-calendar-days'" />
           {{ jour ? 'Défi du jour' : 'Défi de la semaine' }}
         </p>
-        <h3 class="mt-1 text-[22px]/[1.1] font-extrabold text-balance">
+        <h3 class="mt-1 text-[22px]/[1.1] font-bold text-balance">
           {{ defi.titre || (jour ? 'La série du jour' : 'Le grand défi de la semaine') }}
         </h3>
       </div>
       <div class="flex min-w-[88px] shrink-0 flex-col items-center rounded-lg bg-black/25 px-3 py-2">
-        <span class="text-[22px]/[1] font-extrabold tabular-nums">{{ reste }}</span>
+        <span class="text-[22px]/[1] font-bold tabular-nums">{{ reste }}</span>
         <span class="mt-0.5 text-[10px] tracking-[0.08em] uppercase opacity-80">restant</span>
       </div>
     </header>
@@ -35,7 +35,7 @@
       <li
         v-for="k in defi.nombre_epreuves"
         :key="k"
-        class="grid place-items-center rounded-full text-[11px] font-extrabold"
+        class="grid place-items-center rounded-full text-[11px] font-bold"
         :class="[
           defi.nombre_epreuves > 8 ? 'size-5' : 'size-7',
           k <= bonnes ? 'bg-[#2fbf4a]' : etat === 'termine' ? 'bg-af-live/80' : 'border-2 border-dashed border-white/50',
@@ -74,7 +74,7 @@
       <NuxtLink
         v-if="etat === 'termine'"
         :to="`/activites/defis/${defi.id}`"
-        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition active:translate-y-0.5"
+        class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-bold text-af-encre transition active:translate-y-0.5"
       >
         <font-awesome-icon icon="fa-solid fa-ranking-star" /> Classement
       </NuxtLink>
@@ -82,7 +82,7 @@
         v-else
         type="button"
         :disabled="occupe"
-        class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-extrabold transition active:translate-y-0.5 disabled:opacity-60"
+        class="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold transition active:translate-y-0.5 disabled:opacity-60"
         :class="etat === 'en_cours'
           ? 'bg-white text-af-encre'
           : 'bg-af-orange text-af-encre'"

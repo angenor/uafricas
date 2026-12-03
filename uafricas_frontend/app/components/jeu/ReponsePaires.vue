@@ -126,7 +126,7 @@ const valider = () => {
 defineExpose({ valider, pret: computed(() => nbLiens.value >= props.gauche.length) })
 
 // Une couleur par paire, attribuée par l'ordre d'affichage de la gauche.
-const PALETTE = ['bg-amber-500', 'bg-sky-500', 'bg-emerald-500', 'bg-rose-500', 'bg-violet-500']
+const PALETTE = ['bg-af-or', 'bg-af-indigo', 'bg-af-vert', 'bg-af-chocolat', 'bg-af-atone']
 const couleurPaire = (cleGauche: number) =>
   PALETTE[props.gauche.findIndex(g => g.cle === cleGauche) % PALETTE.length]
 

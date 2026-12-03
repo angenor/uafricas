@@ -13,7 +13,7 @@
 
     <template v-else-if="tirage && 'id' in tirage">
       <div class="flex items-center justify-between gap-3">
-        <p class="text-[19px]/[1.3] font-extrabold text-af-encre">Laquelle préférez-vous ?</p>
+        <p class="text-[19px]/[1.3] font-bold text-af-encre">Laquelle préférez-vous ?</p>
         <p class="rounded-full bg-af-bordure/50 px-3 py-1 text-[12.5px] font-bold tabular-nums text-af-corps">
           {{ tirage.votes_exprimes }} vote{{ tirage.votes_exprimes > 1 ? 's' : '' }}<template v-if="tirage.votes_max"> sur {{ tirage.votes_max }}</template>
         </p>
@@ -22,14 +22,14 @@
       <!-- Face-à-face : la pastille VS entre les deux, comme « Qui l'emporte ? ». -->
       <div class="relative grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5">
         <span
-          class="absolute top-[42%] left-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-af-fond bg-af-orange text-[17px] font-extrabold text-af-encre shadow-md sm:grid"
+          class="absolute top-[42%] left-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-af-fond bg-af-orange text-[17px] font-bold text-af-encre shadow-md sm:grid"
           aria-hidden="true"
         >VS</span>
         <article
           v-for="cote in COTES"
           :key="tirage[cote].id"
-          class="flex flex-col overflow-hidden rounded-lg border-2 bg-af-surface transition motion-safe:hover:-translate-y-1"
-          :class="choisi === cote ? 'border-af-orange ring-4 ring-af-or/50' : 'border-af-encre/10 hover:border-af-orange/60'"
+          class="flex flex-col overflow-hidden rounded-lg border-2 bg-af-surface transition motion-safe:"
+          :class="choisi === cote ? 'border-af-orange ring-2 ring-af-or/50' : 'border-af-encre/10 hover:border-af-orange/60'"
         >
           <!-- Vidéo : image d'aperçu tant qu'elle n'est pas lancée, puis lecteur natif.
                Cadre entier (object-contain) : verticale ou horizontale, rien n'est recadré. -->

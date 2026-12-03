@@ -10,7 +10,7 @@
       <p class="pb-1 text-[13px]/[1.4] text-af-atone">jour{{ serie.jours > 1 ? 's' : '' }} d'affilée · record {{ serie.meilleure }}</p>
     </div>
     <p class="flex items-center gap-1.5 text-[13px]/[1.4] text-af-corps">
-      <font-awesome-icon v-for="i in 2" :key="i" icon="fa-solid fa-snowflake" :class="i <= serie.gels ? 'text-sky-500' : 'text-af-bordure'" />
+      <font-awesome-icon v-for="i in 2" :key="i" icon="fa-solid fa-snowflake" :class="i <= serie.gels ? 'text-af-indigo' : 'text-af-bordure'" />
       <span>{{ serie.gels }} gel{{ serie.gels > 1 ? 's' : '' }} en réserve</span>
     </p>
     <p class="text-[12px]/[1.5] text-af-atone">

@@ -26,7 +26,7 @@
 
     <div class="relative mx-auto flex min-h-[300px] max-w-af-conteneur flex-col justify-center gap-4 px-6 py-10 sm:min-h-[340px]">
       <p class="text-[12px] font-bold tracking-[0.14em] text-af-orange uppercase">55 pays · un seul terrain de jeu</p>
-      <h1 class="text-[38px]/[1.05] font-extrabold text-white sm:text-[52px]/[1.05]">Activités</h1>
+      <h1 class="text-[38px]/[1.05] font-bold text-white sm:text-[52px]/[1.05]">Activités</h1>
       <p class="max-w-md text-[16px]/[1.5] text-white/90">Jouez, apprenez, faites gagner votre pays.</p>
 
       <ul v-if="pastilles.length" class="flex flex-wrap gap-2" role="list">
@@ -43,7 +43,7 @@
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <NuxtLink
           :to="cta.vers"
-          class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-extrabold text-af-encre transition hover:brightness-110 active:translate-y-0.5"
+          class="inline-flex items-center gap-2 rounded-full bg-af-orange px-5 py-2.5 text-[14px] font-bold text-af-encre transition hover:brightness-110 active:translate-y-0.5"
         >
           <font-awesome-icon icon="fa-solid fa-play" />
           {{ cta.libelle }}
@@ -93,8 +93,8 @@ const pastilles = computed(() => {
   const serie = Math.max(props.tableau?.serie.jours ?? 0, props.serieDefis ?? 0)
   if (serie > 0) liste.push({ icone: 'fa-solid fa-fire', texte: `${serie} jour${serie > 1 ? 's' : ''} de suite`, couleur: 'text-af-orange' })
   const ligue = props.tableau?.ligue
-  if (ligue) liste.push({ icone: 'fa-solid fa-shield-halved', texte: `Ligue ${ligue.division.libelle} · ${ligue.rang}ᵉ sur ${ligue.effectif}`, couleur: 'text-sky-300' })
-  if (props.tour && props.tour.etoiles > 0) liste.push({ icone: 'fa-solid fa-star', texte: `${props.tour.etoiles} étoile${props.tour.etoiles > 1 ? 's' : ''} au Tour`, couleur: 'text-amber-300' })
+  if (ligue) liste.push({ icone: 'fa-solid fa-shield-halved', texte: `Ligue ${ligue.division.libelle} · ${ligue.rang}ᵉ sur ${ligue.effectif}`, couleur: 'text-af-surface' })
+  if (props.tour && props.tour.etoiles > 0) liste.push({ icone: 'fa-solid fa-star', texte: `${props.tour.etoiles} étoile${props.tour.etoiles > 1 ? 's' : ''} au Tour`, couleur: 'text-af-or' })
   return liste
 })
 </script>

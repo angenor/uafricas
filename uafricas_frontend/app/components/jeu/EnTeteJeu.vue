@@ -17,12 +17,12 @@
 
     <div class="flex min-w-0 flex-col justify-center gap-3.5">
       <p v-if="surTitre" class="text-[12px] font-bold tracking-[0.14em] text-af-orange uppercase">{{ surTitre }}</p>
-      <h1 class="text-[32px]/[1.05] font-extrabold text-balance sm:text-[40px]/[1.05]">{{ titre }}</h1>
+      <h1 class="text-[32px]/[1.05] font-bold text-balance sm:text-[40px]/[1.05]">{{ titre }}</h1>
       <p v-if="accroche" class="max-w-xl text-[15px]/[1.5] text-white/90">{{ accroche }}</p>
 
       <ol v-if="regles.length" class="flex flex-wrap gap-2" aria-label="Règles">
         <li v-for="(r, i) in regles" :key="r" class="inline-flex items-center gap-2 rounded-full bg-white/12 px-3 py-1.5 text-[12.5px] font-semibold">
-          <span class="grid size-5 place-items-center rounded-full bg-af-orange text-[11px] font-extrabold text-af-encre" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="grid size-5 place-items-center rounded-full bg-af-orange text-[11px] font-bold text-af-encre" aria-hidden="true">{{ i + 1 }}</span>
           {{ r }}
         </li>
       </ol>
@@ -30,7 +30,7 @@
       <dl v-if="stats.length" class="flex flex-wrap gap-2.5">
         <div v-for="st in stats" :key="st.libelle" class="flex flex-col rounded-lg bg-white/12 px-3.5 py-2">
           <dt class="order-2 text-[10.5px] tracking-[0.06em] uppercase opacity-75">{{ st.libelle }}</dt>
-          <dd class="order-1 text-[20px]/[1.15] font-extrabold tabular-nums">{{ st.valeur }}</dd>
+          <dd class="order-1 text-[20px]/[1.15] font-bold tabular-nums">{{ st.valeur }}</dd>
         </div>
       </dl>
 
