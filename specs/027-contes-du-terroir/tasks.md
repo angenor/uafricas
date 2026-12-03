@@ -290,11 +290,11 @@
 
 **Independent Test** : quickstart 21.
 
-- [ ] T059 [US4] Dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `GET /api/jeu/contes/carnet` : par conte terminé, `MAX(etoiles)`, `MIN(terminee_at)`, morale, peuple, vignette, `retire` et `retire_source` (`motif_retrait = 'source'`). Il inclut les contes retirés depuis (FR-040). Déclarer `/contes/carnet` **avant** `/contes/{slug}`.
+- [X] T059 [US4] Dans `B/src/services/jeu_conte.rs` et `B/src/handlers/jeu_conte.rs`, ajouter `GET /api/jeu/contes/carnet` : par conte terminé, `MAX(etoiles)`, `MIN(terminee_at)`, morale, peuple, vignette, `retire` et `retire_source` (`motif_retrait = 'source'`). Il inclut les contes retirés depuis (FR-040). Déclarer `/contes/carnet` **avant** `/contes/{slug}`.
 - [X] T060 (Fait en avance dans `veillee` : la requête ouvre aussi le conte au membre qui l'a terminé.) [US4] Dans `veillee` (T034), ouvrir aussi le conte au membre connecté qui l'a terminé, même modifié depuis et donc non servable, tant qu'il n'est pas retiré.
 - [X] T061 (Fait en avance : `VariantesConte` est déjà monté dans le bilan et la fin de veillée.) [P] [US4] Créer `F/components/jeu/conte/VariantesConte.vue` : liste des variantes (peuple, ce qui change, source) et `CarteAfriqueValeurs` qui met en évidence les pays du conte et de ses variantes, avec une légende. L'utiliser dans `BilanConte` et à la fin de la veillée, à la place de la liste simple.
-- [ ] T062 [P] [US4] Créer `F/components/jeu/conte/CarnetContes.vue` : entrées dessinées dans le style « Carnet de route », mention « retiré à la demande de la source », lien vers la veillée, état vide rédigé. L'intégrer dans `F/pages/mon-compte/activites.vue` à côté du carnet des visites s'il existe.
-- [ ] T063 [US4] Jouer le scénario 21 du [quickstart](quickstart.md).
+- [X] T062 (Fait. Le carnet est monté dans `mon-compte/activites.vue` ; les arrondis `rounded-[10px]` de la page, relevés par l'audit, ramenés à `rounded-lg`. L'étoile vide `farStar` ajoutée au plugin FontAwesome.) [P] [US4] Créer `F/components/jeu/conte/CarnetContes.vue` : entrées dessinées dans le style « Carnet de route », mention « retiré à la demande de la source », lien vers la veillée, état vide rédigé. L'intégrer dans `F/pages/mon-compte/activites.vue` à côté du carnet des visites s'il existe.
+- [X] T063 (Fait : carnet par l'API, avec une lecture temporaire sur un conte retiré « source » pour la mention, puis supprimée ; carnet et carte des variantes vus au navigateur.) [US4] Jouer le scénario 21 du [quickstart](quickstart.md).
 
 ---
 

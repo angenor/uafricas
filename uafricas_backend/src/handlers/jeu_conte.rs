@@ -208,3 +208,10 @@ pub async fn signaler(
     jeu_conte::signaler(&mut conn, chemin.into_inner(), utilisateur_id, corps.motif.trim(), corps.texte.as_deref()).await?;
     Ok(ok(serde_json::json!({ "signale": true })))
 }
+
+/// GET /api/jeu/contes/carnet
+pub async fn carnet(req: HttpRequest, pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = garde_joueur(pool.get_ref(), &req).await?;
+    let mut conn = pool.acquire().await?;
+    Ok(ok(jeu_conte::carnet(&mut conn, utilisateur_id).await?))
+}

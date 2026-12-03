@@ -1215,3 +1215,31 @@ pub async fn signaler(
     }
     Ok(())
 }
+
+// ─── Carnet (FR-030, US4) ────────────────────────────────────────────────────
+
+/// Le carnet du membre : un conte par entrée, sa meilleure note et la date de
+/// sa première lecture complète. Rien n'est stocké : tout se lit dans les
+/// lectures terminées.
+pub async fn carnet(conn: &mut PgConnection, utilisateur_id: Uuid) -> Result<CarnetContes, ApiErreur> {
+    let entrees = sqlx::query_as::<_, EntreeCarnet>(
+        "SELECT c.id AS conte_id, c.slug, c.titre, c.vignette_url, c.peuple, c.morale,
+                MIN(l.terminee_at) AS premiere_completion,
+                COALESCE(MAX(l.etoiles), 0)::smallint AS meilleures_etoiles,
+                (c.etat = 'retire') AS retire,
+                (c.etat = 'retire' AND c.motif_retrait = 'source') AS retire_source
+           FROM jeu.lecture_conte l
+           JOIN jeu.conte c ON c.id = l.conte_id AND c.deleted_at IS NULL
+          WHERE l.utilisateur_id = $1 AND l.etat = 'terminee'
+          GROUP BY c.id
+          ORDER BY MIN(l.terminee_at) DESC",
+    )
+    .bind(utilisateur_id)
+    .fetch_all(&mut *conn)
+    .await?;
+    let contes_disponibles: i64 =
+        sqlx::query_scalar("SELECT COUNT(*) FROM jeu.conte c WHERE c.deleted_at IS NULL AND jeu.conte_servable(c.id)")
+            .fetch_one(&mut *conn)
+            .await?;
+    Ok(CarnetContes { entrees, contes_disponibles })
+}

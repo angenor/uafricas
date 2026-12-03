@@ -853,6 +853,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/contes/lectures/{lid}/scenes/{scene}/franchir", web::post().to(jeu_conte::franchir))
                     .route("/contes/lectures/{lid}/details/{did}/passer", web::post().to(jeu_conte::passer))
                     .route("/contes/lectures/{lid}/terminer", web::post().to(jeu_conte::terminer))
+                    .route("/contes/carnet", web::get().to(jeu_conte::carnet))
                     .route("/contes/{id}/lectures", web::post().to(jeu_conte::commencer))
                     .route("/contes/{id}/signaler", web::post().to(jeu_conte::signaler))
                     .route("/contes/{slug}/veillee", web::get().to(jeu_conte::veillee))

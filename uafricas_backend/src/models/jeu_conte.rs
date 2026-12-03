@@ -473,3 +473,27 @@ pub struct PageVeillee {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fin: Option<FinConte>,
 }
+
+/// Une entrée du carnet de contes : un conte terminé au moins une fois
+/// (FR-030). Elle se déduit des lectures ; un conte retiré y reste, avec sa
+/// mention (FR-040).
+#[derive(Debug, Serialize, FromRow)]
+pub struct EntreeCarnet {
+    pub conte_id: Uuid,
+    pub slug: String,
+    pub titre: String,
+    pub vignette_url: Option<String>,
+    pub peuple: Option<String>,
+    pub morale: Option<String>,
+    pub premiere_completion: DateTime<Utc>,
+    pub meilleures_etoiles: i16,
+    pub retire: bool,
+    pub retire_source: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct CarnetContes {
+    pub entrees: Vec<EntreeCarnet>,
+    /// Contes servables aujourd'hui, pour situer le carnet (« 2 sur 5 »).
+    pub contes_disponibles: i64,
+}

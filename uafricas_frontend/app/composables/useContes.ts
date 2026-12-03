@@ -213,6 +213,24 @@ export interface PageVeilleeAPI {
   fin?: FinConteAPI
 }
 
+export interface EntreeCarnetAPI {
+  conte_id: string
+  slug: string
+  titre: string
+  vignette_url: string | null
+  peuple: string | null
+  morale: string | null
+  premiere_completion: string
+  meilleures_etoiles: number
+  retire: boolean
+  retire_source: boolean
+}
+
+export interface CarnetContesAPI {
+  entrees: EntreeCarnetAPI[]
+  contes_disponibles: number
+}
+
 export interface FiltresContes {
   pays?: string | null
   region?: string | null
@@ -300,6 +318,7 @@ export const useContes = () => {
     franchir: (lid: string, scene: string) =>
       poster<EtatLectureAPI>(`/contes/lectures/${lid}/scenes/${scene}/franchir`),
     terminer: (lid: string) => poster<BilanConteAPI>(`/contes/lectures/${lid}/terminer`),
+    carnet: () => appel<CarnetContesAPI>('/contes/carnet'),
     signaler: (conteId: string, motif: string, texte: string) =>
       poster<{ signale: boolean }>(`/contes/${conteId}/signaler`, { motif, texte }),
   }
