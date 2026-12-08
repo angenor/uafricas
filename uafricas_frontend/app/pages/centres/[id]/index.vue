@@ -75,8 +75,8 @@ const googleMapsUrl = computed(() =>
 
 useHead(() => ({
   title: centre.value
-    ? `${centre.value.nom} : Afroculture · AfricanS`
-    : 'Centre culturel : Afroculture · AfricanS',
+    ? `${centre.value.nom} : Africa-culture · AfricanS`
+    : 'Centre culturel : Africa-culture · AfricanS',
   meta: [
     {
       name: 'description',
@@ -122,7 +122,7 @@ function soumettreInscription() {
       <AfricansFilAriane
         :segments="[
           { libelle: 'Africarise', vers: '/codi-moi' },
-          { libelle: 'Afroculture', vers: '/centres' },
+          { libelle: 'Africa-culture', vers: '/centres' },
           { libelle: centre?.nom ?? 'Centre' },
         ]"
       />

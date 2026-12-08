@@ -5,7 +5,7 @@ import { MODULES_AFRICANS, type SousModuleAfricans } from './navigation-modules'
  *
  * La maquette dessine onze entrées plates. Six d'entre elles sont en réalité
  * des UNIVERS contenant des applications, Africarise contient Afrolang,
- * Codimoi, Afripulse, Afroculture, etc. La maquette ne pouvait pas le montrer :
+ * Codimoi, Afripulse, Africa-culture, etc. La maquette ne pouvait pas le montrer :
  * un cadre statique ne rend pas un déroulé. C'est la barre supérieure du site
  * qui porte cette arborescence depuis toujours, et c'est d'elle que les
  * sous-entrées sont tirées, jamais recopiées.

@@ -2,8 +2,10 @@
   <!-- Panneau du rail droit. UN composant pour les neuf contenus relevés :
        Filtres, Statistiques, Tendances, Créateurs à suivre, Communautés,
        Mes ami(e)s, Posts populaires, Langues populaires, Partager cet avis. -->
-  <section class="rounded-[10px] border border-af-bordure bg-white">
-    <header v-if="titre" class="flex items-center gap-3 px-5 pt-5 pb-4">
+  <!-- `enLigneSousXl` : sous 1280 px le panneau perd cadre et en-tête pour
+       devenir une simple rangée de champs (zone `filtres` du gabarit). -->
+  <section :class="enLigneSousXl ? 'xl:rounded-[10px] xl:border xl:border-af-bordure xl:bg-white' : 'rounded-[10px] border border-af-bordure bg-white'">
+    <header v-if="titre" class="flex items-center gap-3 px-5 pt-5 pb-4" :class="enLigneSousXl && 'max-xl:hidden'">
       <font-awesome-icon v-if="icone" :icon="icone" class="size-6 text-af-chocolat" />
       <h2 class="text-[17px]/[1.4] font-bold">{{ titre }}</h2>
       <button
@@ -15,7 +17,7 @@
         {{ actionLibelle }}
       </button>
     </header>
-    <div class="px-5 pb-5" :class="!titre && 'pt-5'">
+    <div :class="[enLigneSousXl ? 'xl:px-5 xl:pb-5' : 'px-5 pb-5', !titre && (enLigneSousXl ? 'xl:pt-5' : 'pt-5')]">
       <slot />
     </div>
   </section>
@@ -27,6 +29,9 @@ defineProps<{
   icone?: string
   /** Lien discret à droite du titre, ex. « Réinitialiser ». */
   actionLibelle?: string
+  /** Sans cadre ni en-tête sous 1280 px. Le contenu doit alors porter
+      lui-même l'action (ex. « Réinitialiser »), l'en-tête étant masqué. */
+  enLigneSousXl?: boolean
 }>()
 
 defineEmits<{ action: [] }>()

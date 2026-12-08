@@ -392,7 +392,7 @@ const actifs = [
     source: '2000 × 1055 → 2000 px',
   },
   {
-    nom: 'Bandeau : Afroculture',
+    nom: 'Bandeau : Africa-culture',
     fichier: '/images/africans/heros/hero-afroculture.jpg',
     source: '3569 × 2000 → 2400 px',
   },

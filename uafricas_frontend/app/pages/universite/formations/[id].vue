@@ -80,7 +80,6 @@
               {{ formation.formateur.prenom }} {{ formation.formateur.nom }}
             </p>
             <p class="text-[14px]/[1.4] text-af-vert">Responsable de la formation</p>
-            <p class="text-[12px]/[1.4] text-af-atone">{{ formation.formateur.email }}</p>
           </div>
         </div>
         <!-- Deux cartes « Intervenant à confirmer » occupaient cette place.

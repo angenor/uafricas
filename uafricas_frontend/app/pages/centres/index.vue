@@ -2,7 +2,7 @@
 import type { CentreCulturelAPI } from '~/composables/useCentresCulturels'
 
 /**
- * Afroculture : premier écran porté sur le gabarit de la refonte.
+ * Africa-culture : premier écran porté sur le gabarit de la refonte.
  *
  * La logique de données est celle d'avant, inchangée : même endpoint, même
  * mapping d'URL d'image, même répartition international / local. Seule la
@@ -23,7 +23,7 @@ interface ApiResponse<T> {
 }
 
 useHead({
-  title: 'Afroculture : centres culturels africains et afro-descendants · AfricanS',
+  title: 'Africa-culture : centres culturels africains et afro-descendants · AfricanS',
   meta: [
     {
       name: 'description',
@@ -56,7 +56,7 @@ const erreur = computed(() => fetchError.value?.message ?? null)
 
 const recherche = ref('')
 
-// Modale « C'est quoi Afroculture ? ». Le lien du bandeau existait depuis le
+// Modale « C'est quoi Africa-culture ? ». Le lien du bandeau existait depuis le
 // lot 3 sans rien derrière : il s'affichait, et cliquer ne faisait rien.
 const decouverteOuverte = ref(false)
 
@@ -92,16 +92,16 @@ const totalProgrammations = computed(() =>
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Afroculture"
+        titre="Africa-culture"
         image="/images/africans/heros/hero-afroculture.jpg"
-        aide="C'est quoi Afroculture ?"
+        aide="C'est quoi Africa-culture ?"
         @aide="decouverteOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Afroculture' }]"
+        :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Africa-culture' }]"
       />
     </template>
 

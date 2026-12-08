@@ -13,7 +13,7 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
  * palette de marque, qui teintaient les photos en `mix-blend-overlay`.
  *
  * Le fil d'Ariane annonçait « AfricaCulture » : le module s'appelle
- * **Afroculture** depuis la refonte, et son univers est Africarise.
+ * **Africa-culture** depuis la refonte, et son univers est Africarise.
  *
  * Cartes horizontales, et non une grille de trois : la colonne principale fait
  * 739 px, trois colonnes y donneraient 220 px chacune, assez pour l'image,
@@ -21,7 +21,7 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
  */
 definePageMeta({ layout: false })
 
-/** Les trois autres portes d'entrée du carrefour Afroculture. */
+/** Les trois autres portes d'entrée du carrefour Africa-culture. */
 const AUTRES_ENTREES = [
   { libelle: 'Expertise de la diaspora', to: '/experts', icone: 'fa-solid fa-user-tie' },
   { libelle: 'Opportunités en Afrique', to: '/opportunite-afrique', icone: 'fa-solid fa-earth-africa' },
@@ -52,7 +52,7 @@ useHead({
       <AfricansFilAriane
         :segments="[
           { libelle: 'Africarise', vers: '/codi-moi' },
-          { libelle: 'Afroculture', vers: '/africa-culture' },
+          { libelle: 'Africa-culture', vers: '/africa-culture' },
           { libelle: 'Promotion des Valeurs' }]"
       >
         <template #centre>
@@ -89,7 +89,7 @@ useHead({
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Aussi dans Afroculture" icone="fa-solid fa-masks-theater">
+      <AfricansPanneau titre="Aussi dans Africa-culture" icone="fa-solid fa-masks-theater">
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_ENTREES" :key="lien.to">
             <NuxtLink

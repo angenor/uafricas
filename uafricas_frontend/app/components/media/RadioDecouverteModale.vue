@@ -59,7 +59,7 @@
 /**
  * « C'est quoi Africans Radio ? » : reprend mot pour mot le contenu de
  * `MediaRadioPresentationModal`, redécoupé en trois écrans pour entrer dans le
- * composant partagé, comme Afripulse, Codimoi, Vidafrica et Afroculture.
+ * composant partagé, comme Afripulse, Codimoi, Vidafrica et Africa-culture.
  *
  * L'ancienne modale déroulait tout d'un bloc et se refermait sur « J'ai
  * compris » ; celle-ci avance par pastilles, et la mascotte accueille au

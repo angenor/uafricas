@@ -2,9 +2,9 @@
 import { africaCulturePageData } from '~/mocks/africa-culture'
 
 /**
- * Afroculture : porté sur le gabarit de la refonte.
+ * Africa-culture : porté sur le gabarit de la refonte.
  *
- * La modale « C'est quoi Afroculture ? » vivait en ligne dans la page : 100
+ * La modale « C'est quoi Africa-culture ? » vivait en ligne dans la page : 100
  * lignes de balisage qui refaisaient, en moins bien, ce que
  * `AfricansModaleDecouverte` fait déjà pour Afripulse et Codimoi. Le texte est
  * repris mot pour mot dans `AfricaCultureDecouverteModale`.
@@ -12,7 +12,7 @@ import { africaCulturePageData } from '~/mocks/africa-culture'
 definePageMeta({ layout: false })
 
 useHead({
-  title: 'Afroculture | AfricanS',
+  title: 'Africa-culture | AfricanS',
   meta: [
     { name: 'description', content: 'Découvrez la richesse culturelle africaine et les opportunités de la diaspora' },
   ],
@@ -25,16 +25,16 @@ const presentationOuverte = ref(false)
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Afroculture"
+        titre="Africa-culture"
         sous-titre="Richesse culturelle africaine"
         image="/images/africans/heros/hero-afroculture.jpg"
-        aide="C'est quoi Afroculture ?"
+        aide="C'est quoi Africa-culture ?"
         @aide="presentationOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Afroculture' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Africa-culture' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
             Quatre portes d'entrée vers les cultures du continent

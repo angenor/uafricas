@@ -17,7 +17,7 @@
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Afroculture', vers: '/centres' },
+          { libelle: 'Africa-culture', vers: '/centres' },
           { libelle: centreNom || 'Centre', vers: `/centres/${centreId}` },
           { libelle: programmation?.titre ?? 'Programmation' }]"
       />

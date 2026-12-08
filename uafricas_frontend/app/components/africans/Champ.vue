@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col gap-2">
+  <div class="flex flex-col gap-2" :class="libelleDiscret && 'max-xl:gap-0'">
     <!-- Libellé en italique au-dessus du champ : c'est le seul emploi de
          l'italique dans la maquette, avec l'horodatage des publications. -->
-    <label :for="id" class="text-[14px]/[1.4] text-af-atone italic">
+    <label :for="id" class="text-[14px]/[1.4] text-af-atone italic" :class="libelleDiscret && 'max-xl:sr-only'">
       {{ libelle }}
       <!-- L'astérisque est la SEULE marque du caractère obligatoire : sans
            elle, `required` ne se voit qu'au moment du refus de l'envoi. -->
@@ -78,6 +78,9 @@ withDefaults(defineProps<{
   maxlength?: number
   /** Hauteur du `textarea`, en lignes. */
   lignes?: number
+  /** Libellé masqué visuellement sous 1280 px (barre de filtres compacte) :
+      la première option du menu doit alors dire seule ce qu'il filtre. */
+  libelleDiscret?: boolean
 }>(), { type: 'text', lignes: 4 })
 
 defineEmits<{ 'update:modelValue': [string] }>()

@@ -30,6 +30,10 @@ const props = withDefaults(defineProps<{
    *  avant absolutisation de l'URL, et fait donc autorité sur l'inspection
    *  du lien côté client. */
   sourceMedia?: string | null
+  /** Mode « fond » : la vidéo couvre tout son cadre, comme un `object-cover`,
+   *  sans aucune interface du service d'origine. Réservé aux vues qui pilotent
+   *  elles-mêmes la lecture (vedette plein écran). */
+  couverture?: boolean
 }>(), {
   type: 'video',
   lectureAuto: false,
@@ -40,6 +44,7 @@ const props = withDefaults(defineProps<{
   volume: 0.8,
   titre: null,
   sourceMedia: null,
+  couverture: false,
 })
 
 const emit = defineEmits<{
@@ -69,6 +74,12 @@ const srcIframe = computed(() => {
     rel: '0',
     modestbranding: '1',
     playsinline: '1',
+    // Autorise le pilotage par `postMessage` (lecture, pause, son) : sans lui,
+    // nos propres commandes resteraient sans effet sur l'iframe.
+    enablejsapi: '1',
+    iv_load_policy: '3',
+    cc_load_policy: '0',
+    disablekb: props.controles ? '0' : '1',
   })
   // Le bouclage YouTube exige que la playlist reprenne l'identifiant de la vidéo.
   if (props.boucle) {
@@ -82,7 +93,27 @@ const srcIframe = computed(() => {
 // Exposé au parent : la vedette plein écran et la barre de lecture persistante
 // commandent le lecteur sans le posséder.
 
+const iframe = ref<HTMLIFrameElement | null>(null)
+
+/** Commande l'iframe YouTube par son API `postMessage` (`enablejsapi=1`). */
+const commanderIframe = (func: 'playVideo' | 'pauseVideo' | 'mute' | 'unMute') => {
+  iframe.value?.contentWindow?.postMessage(
+    JSON.stringify({ event: 'command', func, args: [] }),
+    '*',
+  )
+}
+
+/** L'iframe a chargé : le poster peut s'effacer derrière la vidéo. */
+const iframePrete = ref(false)
+const surIframeChargee = () => {
+  // `load` précède la première image de près d'une seconde, et YouTube pose
+  // ensuite titre et commandes quelques secondes par-dessus la vidéo : le
+  // poster tient l'écran jusqu'à ce que cette interface se soit effacée.
+  setTimeout(() => { iframePrete.value = true }, props.couverture ? 3200 : 900)
+}
+
 const lire = async () => {
+  if (estYoutube.value) return commanderIframe('playVideo')
   if (!element.value) return
   try {
     await element.value.play()
@@ -92,7 +123,10 @@ const lire = async () => {
   }
 }
 
-const pause = () => element.value?.pause()
+const pause = () => {
+  if (estYoutube.value) return commanderIframe('pauseVideo')
+  element.value?.pause()
+}
 
 const seek = (positionMs: number) => {
   if (element.value) element.value.currentTime = positionMs / 1000
@@ -105,8 +139,11 @@ watch(() => props.volume, (v) => {
 })
 
 watch(() => props.sonCoupe, (coupe) => {
+  if (estYoutube.value) return commanderIframe(coupe ? 'mute' : 'unMute')
   if (element.value) element.value.muted = coupe
 })
+
+watch(() => props.url, () => { iframePrete.value = false })
 
 watch(() => props.url, () => {
   // Changer de source relance la lecture si elle était demandée.
@@ -126,15 +163,47 @@ const surTempsEcoule = () => {
 </script>
 
 <template>
+  <!-- Mode fond : l'iframe 16:9 est agrandie jusqu'à couvrir le cadre, quelle
+       qu'en soit la proportion (l'équivalent d'un `object-cover`, qu'une iframe
+       ne connaît pas). `cqw`/`cqh` se rapportent au cadre, d'où le
+       `container-type: size`. L'agrandissement de 18 % rogne les bords, où
+       YouTube pose son titre, son logo et ses sous-titres automatiques. Les clics ne l'atteignent pas : l'interface de
+       YouTube resterait sinon accessible par-dessus nos commandes. -->
+  <div
+    v-if="estYoutube && couverture"
+    class="relative w-full h-full overflow-hidden bg-black"
+    style="container-type: size"
+  >
+    <iframe
+      ref="iframe"
+      :src="srcIframe"
+      :title="titre ?? 'Lecteur vidéo'"
+      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[1.18] border-0 pointer-events-none"
+      style="width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw)"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      tabindex="-1"
+      @load="surIframeChargee"
+    />
+    <!-- Le poster tient l'écran pendant le chargement, puis s'efface. -->
+    <img
+      v-if="poster"
+      :src="poster"
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 pointer-events-none"
+      :class="iframePrete ? 'opacity-0' : 'opacity-100'"
+    >
+  </div>
+
   <!-- Média tiers reconnu : lecteur du service d'origine -->
   <iframe
-    v-if="estYoutube"
+    v-else-if="estYoutube"
+    ref="iframe"
     :src="srcIframe"
     :title="titre ?? 'Lecteur vidéo'"
     class="w-full h-full border-0"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
-    loading="lazy"
+    :loading="lectureAuto ? 'eager' : 'lazy'"
   />
 
   <!-- Fichier hébergé par la plateforme : lecteur natif -->

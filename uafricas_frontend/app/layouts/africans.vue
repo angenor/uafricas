@@ -16,8 +16,18 @@
     <div class="mx-auto w-full max-w-af-conteneur flex-1 px-6">
       <slot name="fil-ariane" />
 
-      <div class="af-grille py-8">
+      <div class="af-grille py-8" :class="{ 'af-grille--filtres': $slots.filtres }">
         <AfricansNavLaterale class="af-zone-nav" />
+        <!-- Filtres et recherche : une zone à part du rail. Le rail s'empile
+             SOUS le contenu en dessous de 1280 px — des filtres qui y vivraient
+             se retrouveraient après toute la liste qu'ils filtrent. Ici ils
+             passent au-dessus du contenu, puis rejoignent la tête du rail
+             quand celui-ci devient une vraie colonne latérale. Les panneaux
+             posés là prennent `en-ligne-sous-xl` : une barre compacte sous la
+             recherche plutôt qu'un panneau de 300 px de haut. -->
+        <div v-if="$slots.filtres" class="af-zone-filtres flex min-w-0 flex-col gap-3 xl:gap-6">
+          <slot name="filtres" />
+        </div>
         <main class="af-zone-principale min-w-0"><slot /></main>
         <aside v-if="$slots.rail" class="af-zone-rail min-w-0">
           <div class="flex flex-col gap-6"><slot name="rail" /></div>
@@ -69,6 +79,17 @@ const estConnecte = computed(() => userStore.isAuthenticated)
 .af-zone-nav { grid-area: nav; }
 .af-zone-principale { grid-area: principale; }
 .af-zone-rail { grid-area: rail; }
+.af-zone-filtres { grid-area: filtres; }
+
+/* Variante servie seulement quand la page fournit des filtres : une zone vide
+   déclarée en permanence coûterait une gouttière de 2,5 rem à toutes les autres. */
+.af-grille--filtres {
+  grid-template-areas:
+    'nav'
+    'filtres'
+    'principale'
+    'rail';
+}
 
 /* Le rail n'apparaît qu'à partir de 1024 px : en dessous, ses panneaux sont
    secondaires (filtres, statistiques) et écraseraient la colonne principale. */
@@ -79,6 +100,12 @@ const estConnecte = computed(() => userStore.isAuthenticated)
       'nav rail';
     grid-template-columns: var(--spacing-af-colonne) minmax(0, 1fr);
     align-content: start;
+  }
+  .af-grille--filtres {
+    grid-template-areas:
+      'nav filtres'
+      'nav principale'
+      'nav rail';
   }
 
   /* La navigation reste à l'écran pendant que la colonne principale défile.
@@ -104,6 +131,17 @@ const estConnecte = computed(() => userStore.isAuthenticated)
       var(--spacing-af-colonne)
       minmax(0, 1fr)
       var(--spacing-af-colonne);
+  }
+
+  /* Les filtres coiffent le rail ; la colonne principale couvre les deux
+     lignes. `auto 1fr` cale la première ligne sur la hauteur des filtres, et la
+     gouttière verticale reprend celle qui sépare les panneaux du rail. */
+  .af-grille--filtres {
+    grid-template-areas:
+      'nav principale filtres'
+      'nav principale rail';
+    grid-template-rows: auto 1fr;
+    row-gap: 1.5rem;
   }
 
   /* Le rail ne colle QU'À PARTIR DE 1280 px, là où il est une vraie colonne

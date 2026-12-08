@@ -187,6 +187,28 @@ onMounted(async () => {
       />
     </div>
 
+    <!-- Zone `filtres` du gabarit, pas le rail : sous 1280 px le rail passe
+         sous la grille, et les filtres arrivaient après les territoires filtrés. -->
+    <template #filtres>
+      <AfricansRecherche v-model="searchTerm" placeholder="Territoire, région, pays…" />
+
+      <!-- La maquette montre aussi un filtre « Langues » : `listerFiches` n'a
+           pas de paramètre correspondant, et le poser ici ne filtrerait rien.
+           Il est omis plutôt que rendu inerte. -->
+      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" en-ligne-sous-xl @action="resetFilters">
+        <div class="flex flex-wrap items-center gap-3">
+          <AfricansChamp v-model="selectedRegion" libelle="Régions" type="select" libelle-discret class="max-xl:w-48 xl:w-full">
+            <option value="">Toutes les régions</option>
+            <option v-for="region in regions" :key="region" :value="region">{{ region }}</option>
+          </AfricansChamp>
+          <!-- En barre compacte, l'en-tête du panneau et son action sont masqués. -->
+          <button type="button" class="text-[12px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70 xl:hidden" @click="resetFilters">
+            Réinitialiser
+          </button>
+        </div>
+      </AfricansPanneau>
+    </template>
+
     <template #rail>
       <!-- Territoire cliqué sur la carte. Il vivait SOUS la carte, laquelle
            occupe 70 % de la hauteur d'écran : la fiche naissait hors champ, et
@@ -224,18 +246,6 @@ onMounted(async () => {
           </Transition>
         </AfricansPanneau>
       </div>
-
-      <AfricansRecherche v-model="searchTerm" placeholder="Territoire, région, pays…" />
-
-      <!-- La maquette montre aussi un filtre « Langues » : `listerFiches` n'a
-           pas de paramètre correspondant, et le poser ici ne filtrerait rien.
-           Il est omis plutôt que rendu inerte. -->
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="resetFilters">
-        <AfricansChamp v-model="selectedRegion" libelle="Régions" type="select">
-          <option value="">Toutes les régions</option>
-          <option v-for="region in regions" :key="region" :value="region">{{ region }}</option>
-        </AfricansChamp>
-      </AfricansPanneau>
 
       <AfricansPanneau v-if="viewMode === 'carte'" titre="Légende" icone="fa-solid fa-map-pin">
         <ul class="flex flex-col gap-2">

@@ -1,7 +1,7 @@
 <template>
   <AfricansModaleDecouverte
     :model-value="modelValue"
-    titre="Afroculture"
+    titre="Africa-culture"
     sous-titre="Les centres culturels africains et afro-descendants"
     icone="fa-solid fa-masks-theater"
     :nombre-etapes="3"
@@ -62,11 +62,11 @@
 
 <script setup lang="ts">
 /**
- * « C'est quoi Afroculture ? »
+ * « C'est quoi Africa-culture ? »
  *
  * Cette modale N'EXISTAIT PAS : le bandeau de `/centres` affichait le lien
  * depuis le lot 3, sans aucun gestionnaire derrière, cliquer ne faisait rien.
- * Le contenu est repris de la description que porte le cadre Afroculture du
+ * Le contenu est repris de la description que porte le cadre Africa-culture du
  * Figma, seul endroit où elle était écrite.
  */
 defineProps<{ modelValue: boolean }>()

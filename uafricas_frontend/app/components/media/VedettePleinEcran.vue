@@ -8,6 +8,7 @@
  * sections (SC-002).
  */
 import type { ProgrammeVedette } from '~/composables/useTelevision'
+import { youtubeEmbedUrl } from '~/utils/media'
 
 const props = defineProps<{
   programme: ProgrammeVedette | null
@@ -29,14 +30,17 @@ const basculerLecture = () => {
 }
 
 /**
- * Un média tiers est joué dans une iframe, que nous ne pilotons pas : proposer
- * nos propres commandes tromperait le visiteur, elles resteraient sans effet.
- *
- * Dans ce cas : et dans ce cas seulement, les contrôles natifs du lecteur
- * d'origine sont affichés. Les masquer AUSSI priverait le visiteur de tout
- * moyen de rétablir le son, que la lecture automatique impose de couper (FR-003).
+ * Nos commandes ne sont proposées que pour un lecteur que nous pilotons : un
+ * fichier hébergé (balise native) ou une vidéo YouTube (API `postMessage`,
+ * l'iframe étant jouée en fond, sans son interface). Pour toute autre source,
+ * les contrôles natifs restent affichés : les masquer priverait le visiteur de
+ * tout moyen de rétablir le son, que la lecture automatique impose de couper
+ * (FR-003).
  */
-const commandesDisponibles = computed(() => props.programme?.sourceMedia === 'hebergee')
+const estYoutube = computed(() => youtubeEmbedUrl(props.programme?.videoUrl) !== null)
+const commandesDisponibles = computed(() =>
+  props.programme?.sourceMedia === 'hebergee' || estYoutube.value,
+)
 
 /** Voir `SectionChaine.vue` : la page de détail arrive au lot suivant. */
 const PAGES_DETAIL_DISPONIBLES = false
@@ -71,6 +75,7 @@ const lienDetail = computed(() =>
         boucle
         :son-coupe="sonCoupe"
         :controles="!commandesDisponibles"
+        :couverture="estYoutube"
       />
       <div v-else-if="chargement" class="w-full h-full flex items-center justify-center">
         <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-af-orange" />
@@ -83,39 +88,51 @@ const lienDetail = computed(() =>
       </div>
     </div>
 
-    <!-- Voile de lisibilité : le texte doit rester lisible sur toute image. -->
+    <!-- Voiles de lisibilité. Le texte est posé en bas à gauche : un dégradé
+         latéral l'assoit sans assombrir toute l'image, le dégradé bas fond la
+         vedette dans la barre de filtres, le léger voile haut adoucit la jonction
+         avec la barre supérieure. -->
+    <template v-if="programme">
+      <div class="absolute inset-0 bg-linear-to-r from-black/85 via-black/35 to-transparent pointer-events-none" />
+      <div class="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black via-black/60 to-transparent pointer-events-none" />
+      <div class="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-black/60 to-transparent pointer-events-none" />
+    </template>
+
+    <!-- Identité du contenu. Le bas est réservé à la barre de filtres : le bloc
+         s'arrête au-dessus d'elle. -->
     <div
       v-if="programme"
-      class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-black via-black/70 to-transparent pointer-events-none"
-    />
-
-    <!-- Identité du contenu -->
-    <div v-if="programme" class="absolute bottom-24 left-6 sm:left-10 right-6 max-w-2xl text-white">
-      <div class="flex flex-wrap items-center gap-3 mb-3">
-        <span v-if="programme.chaineNom" class="text-sm uppercase tracking-wide text-af-orange font-semibold">
-          {{ programme.chaineNom }}
-        </span>
+      class="vedette-identite absolute bottom-40 sm:bottom-36 left-4 sm:left-10 lg:left-14 right-4 max-w-xl text-white"
+    >
+      <div class="flex flex-wrap items-center gap-2 mb-3">
         <span
           v-if="!programme.estRepli"
-          class="rounded-full px-3 py-0.5 text-xs bg-af-orange/20 border border-af-orange text-af-orange uppercase"
+          class="inline-flex items-center gap-1.5 rounded-sm bg-af-orange px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white"
         >
+          <font-awesome-icon :icon="['fas', 'star']" class="text-[9px]" />
           À la une
         </span>
-        <span v-if="programme.themePhare" class="text-xs text-white/80">{{ programme.themePhare }}</span>
+        <span v-if="programme.chaineNom" class="text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
+          {{ programme.chaineNom }}
+        </span>
+        <template v-if="programme.themePhare">
+          <span class="h-1 w-1 rounded-full bg-white/50" aria-hidden="true" />
+          <span class="text-xs text-white/70">{{ programme.themePhare }}</span>
+        </template>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold uppercase leading-tight mb-3">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight mb-2 line-clamp-2 drop-shadow-lg">
         {{ programme.title }}
       </h1>
-      <p v-if="programme.description" class="text-white/90 text-sm sm:text-base line-clamp-3 mb-5">
+      <p v-if="programme.description" class="text-white/80 text-sm leading-relaxed line-clamp-2 mb-5 max-w-lg">
         {{ programme.description }}
       </p>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
         <button
           v-if="commandesDisponibles"
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-white text-black font-semibold px-6 py-2.5 hover:bg-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+          class="inline-flex items-center gap-2 rounded-md bg-white text-black text-sm font-semibold px-5 py-2.5 hover:bg-white/85 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
           :aria-label="enPause ? 'Reprendre la lecture' : 'Mettre en pause'"
           @click="basculerLecture"
         >
@@ -123,21 +140,10 @@ const lienDetail = computed(() =>
           {{ enPause ? 'Reprendre' : 'Pause' }}
         </button>
 
-        <button
-          v-if="commandesDisponibles"
-          type="button"
-          class="inline-flex items-center justify-center h-11 w-11 rounded-full bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-          :aria-label="sonCoupe ? 'Rétablir le son' : 'Couper le son'"
-          :aria-pressed="sonCoupe"
-          @click="basculerSon"
-        >
-          <font-awesome-icon :icon="['fas', sonCoupe ? 'volume-xmark' : 'volume-high']" />
-        </button>
-
         <NuxtLink
           v-if="lienDetail"
           :to="lienDetail"
-          class="inline-flex items-center gap-2 rounded-full border border-af-orange bg-af-orange/10 text-af-orange px-5 py-2.5 hover:bg-af-orange/20 transition-colors"
+          class="inline-flex items-center gap-2 rounded-md bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-5 py-2.5 hover:bg-white/30 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'circle-info']" />
           En savoir plus
@@ -145,20 +151,41 @@ const lienDetail = computed(() =>
       </div>
     </div>
 
+    <!-- Son : à droite, à hauteur du bloc d'identité, comme sur les vitrines
+         de catalogue. Isolé des boutons d'action, il ne se confond pas avec eux. -->
+    <button
+      v-if="programme && commandesDisponibles"
+      type="button"
+      class="absolute bottom-40 sm:bottom-36 right-4 sm:right-10 lg:right-14 inline-flex items-center justify-center h-10 w-10 rounded-full bg-black/30 backdrop-blur-sm text-white ring-1 ring-white/50 hover:bg-white/15 hover:ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+      :aria-label="sonCoupe ? 'Rétablir le son' : 'Couper le son'"
+      :aria-pressed="!sonCoupe"
+      @click="basculerSon"
+    >
+      <font-awesome-icon :icon="['fas', sonCoupe ? 'volume-xmark' : 'volume-high']" class="text-sm" />
+    </button>
+
     <!-- Bas de vedette : la barre de filtres a remplacé le repère de défilement
          animé (SC-002). Elle signale tout aussi bien qu'il y a du contenu sous
          le pli, et donne en plus une prise pour y entrer. -->
-    <div class="absolute inset-x-0 bottom-0">
+    <div class="absolute inset-x-0 bottom-0 pb-5">
       <slot name="filtres" />
     </div>
   </section>
 </template>
 
 <style scoped>
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* Entrée douce du bloc d'identité, une fois la vedette affichée. */
+.vedette-identite {
+  animation: vedette-entree 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.2s;
+}
+
+@keyframes vedette-entree {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vedette-identite { animation: none; }
 }
 </style>

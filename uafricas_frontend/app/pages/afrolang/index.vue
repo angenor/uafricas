@@ -735,11 +735,10 @@ onMounted(async () => {
       </div>
     </div>
 
-    <template #rail>
+    <!-- Zone `filtres` du gabarit, pas le rail : sous 1280 px le rail passe
+         sous la liste, et les filtres arrivaient après les salles filtrées. -->
+    <template #filtres>
       <AfricansRecherche v-model="filtres.recherche" placeholder="Salle, langue…" />
-
-      <!-- Point d'entrée des activités ludiques du module (feature 013). -->
-      <JeuPanneauActivites module="afrolang" />
 
       <AfrolangSalleFiltresPanneau
         v-model="filtres"
@@ -749,6 +748,11 @@ onMounted(async () => {
         :resultats="total"
         @reset="resetFilters"
       />
+    </template>
+
+    <template #rail>
+      <!-- Point d'entrée des activités ludiques du module (feature 013). -->
+      <JeuPanneauActivites module="afrolang" />
 
       <!-- Les trois compteurs de la maquette (salles créées, participations,
            modérateurs suivis) n'ont pas d'équivalent servi par l'API : ceux-ci

@@ -107,3 +107,7 @@ export const urlMedia = (chemin: string | null | undefined): string | null => {
   const base = useRuntimeConfig().public.apiBaseUrl as string
   return `${base}${chemin}`
 }
+
+/** Familles d'entrée du catalogue Télé, une page dédiée chacune
+ *  (`/medias/tele/<famille>`). */
+export type FamilleTele = 'international' | 'thematiques' | 'territoires' | 'direct'

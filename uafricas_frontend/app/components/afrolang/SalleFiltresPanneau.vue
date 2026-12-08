@@ -1,22 +1,24 @@
 <template>
-  <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="$emit('reset')">
-    <div class="flex flex-col gap-5">
-      <AfricansChamp v-model="langue" libelle="Langues" type="select">
+  <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" en-ligne-sous-xl @action="$emit('reset')">
+    <!-- Sous 1280 px : une rangée compacte sous la recherche. Au-delà : la
+         colonne du panneau de rail. -->
+    <div class="flex flex-wrap items-center gap-2 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5">
+      <AfricansChamp v-model="langue" libelle="Langues" type="select" libelle-discret class="max-xl:w-48">
         <option value="">Toutes les langues</option>
         <option v-for="l in langues" :key="l" :value="l">{{ l }}</option>
       </AfricansChamp>
 
-      <div v-if="pays.length" class="flex flex-col gap-2">
-        <p id="af-zone-territoire" class="text-[14px]/[1.4] text-af-atone italic">Territoires d'origine</p>
+      <div v-if="pays.length" class="max-xl:contents xl:flex xl:flex-col xl:gap-2">
+        <p id="af-zone-territoire" class="text-[14px]/[1.4] text-af-atone italic max-xl:sr-only">Territoires d'origine</p>
 
         <!-- La zone n'est pas qu'un filtre du menu déroulant : elle filtre
              aussi la liste des salles. Rendue en radiogroup : c'est un choix
              exclusif, et les flèches doivent passer d'une option à l'autre. -->
-        <div role="radiogroup" aria-labelledby="af-zone-territoire" class="flex flex-wrap gap-2">
+        <div role="radiogroup" aria-labelledby="af-zone-territoire" class="flex flex-wrap gap-2 max-xl:gap-1">
           <label
             v-for="option in ZONES_TERRITOIRE"
             :key="option.valeur"
-            class="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-[12px]/[1.4] transition"
+            class="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-[12px]/[1.4] transition max-xl:h-11"
             :class="zone === option.valeur
               ? 'border-af-chocolat bg-af-chocolat/15 font-bold text-af-chocolat'
               : 'border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
@@ -26,7 +28,7 @@
           </label>
         </div>
 
-        <AfricansChamp v-model="paysId" libelle="Territoire" type="select">
+        <AfricansChamp v-model="paysId" libelle="Territoire" type="select" libelle-discret class="max-xl:w-48">
           <option value="">Tous les territoires</option>
           <option v-for="p in territoiresDisponibles" :key="p.id" :value="p.id">{{ p.nom }}</option>
         </AfricansChamp>
@@ -35,8 +37,12 @@
       <!-- Aucun bouton « Appliquer », contrairement à la maquette : les filtres
            s'appliquent à la sélection. Un bouton laisserait croire qu'un choix
            non validé n'a pas pris, alors que la liste a déjà changé. -->
-      <p class="text-[12px]/[1.4] text-af-atone">
+      <p class="flex items-center gap-3 text-[12px]/[1.4] text-af-atone max-xl:ml-auto">
         {{ resultats }} salle{{ resultats > 1 ? 's' : '' }} sur {{ total }}
+        <!-- L'en-tête du panneau, et son « Réinitialiser », sont masqués en barre compacte. -->
+        <button type="button" class="font-bold text-af-chocolat transition hover:opacity-70 xl:hidden" @click="$emit('reset')">
+          Réinitialiser
+        </button>
       </p>
     </div>
   </AfricansPanneau>
