@@ -7,12 +7,11 @@
     <div class="mx-auto flex max-w-af-conteneur flex-col items-center gap-10 px-6 lg:flex-row lg:gap-16">
       <div class="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
         <h2 class="text-[28px]/[1.4] font-bold text-af-chocolat sm:text-[36px]/[1.4] lg:text-[40px]/[1.4]">
-          Connaissez-vous l'histoire de l'Afrique ?
+          {{ $t('accueil.histoire.titre') }}
         </h2>
 
         <p class="max-w-2xl text-[16px]/[1.4] text-af-corps sm:text-[20px]/[1.4]">
-          Découvrez toute la richesse culturelle de l'Afrique, les territoires, cultures,
-          les ethnies, les contes et histoires ainsi que le lien entre chaque culture.
+          {{ $t('accueil.histoire.texte') }}
         </p>
 
         <ul class="flex flex-wrap justify-center gap-x-8 gap-y-3 lg:justify-start">
@@ -22,12 +21,12 @@
             class="flex items-center gap-2 text-[16px]/[1.4] font-bold text-af-encre"
           >
             <font-awesome-icon icon="fa-solid fa-seedling" class="text-af-vert" />
-            {{ volet }}
+            {{ $t(`accueil.histoire.volets.${volet}`) }}
           </li>
         </ul>
 
         <AfricansBouton variante="vert" vers="/africa-culture" icone="fa-solid fa-arrow-right" class="mt-2">
-          Découvrir
+          {{ $t('coquille.cartes.decouvrir') }}
         </AfricansBouton>
       </div>
 
@@ -45,5 +44,6 @@
 </template>
 
 <script setup lang="ts">
-const VOLETS = ['Histoires', 'Ethnies', 'Coutumes', 'Alliances']
+// Suffixes de clé `accueil.histoire.volets.*`.
+const VOLETS = ['histoires', 'ethnies', 'coutumes', 'alliances']
 </script>

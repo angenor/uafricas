@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   useOpportuniteAfrique,
-  formatDate,
   type FichePaysDetailAPI,
   type ContributeurAPI,
   type TypeObjetContribution,
@@ -41,6 +40,8 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -78,6 +79,10 @@ const { data: ficheChargee } = await useAsyncData(
   () => obtenirFiche(idFiche),
 )
 const pays = ref<FichePaysDetailAPI | null>(ficheChargee.value)
+// Nom de territoire AFFICHÉ dans la langue courante (code ISO2 de la fiche) ;
+// `pays.nom` reste la donnée (valeurs envoyées à l'API, comparaisons).
+const nomTerritoire = useNomTerritoire()
+const nomAffiche = computed(() => (pays.value ? nomTerritoire(pays.value.nom, pays.value.code) : ''))
 
 // ── SEO / Open Graph ───────────────────────────────────────────────────────
 
@@ -90,13 +95,13 @@ const imageOg = computed(() => {
 })
 const descriptionOg = computed(() =>
   pays.value
-    ? `Découvrez ${pays.value.nom} : capitale ${pays.value.capitale}, population ${pays.value.population}, culture, langues et opportunités sur AfricanS.`
-    : 'Opportunités en Afrique | AfricanS',
+    ? t('opportunite.fiche.meta_description', { nom: nomAffiche.value, capitale: pays.value.capitale ?? '', population: pays.value.population ?? '' })
+    : t('opportunite.fiche.meta_description_defaut'),
 )
 
 useHead(() => {
   if (!pays.value) return {}
-  const titre = `${pays.value.nom} : Afripulse | AfricanS`
+  const titre = t('opportunite.fiche.titre_page', { nom: nomAffiche.value })
   return {
     title: titre,
     meta: [
@@ -120,12 +125,12 @@ const CHAMPS = computed(() => {
   const p = pays.value
   if (!p) return []
   return [
-    { icone: 'fa-solid fa-building', libelle: 'Capitale', valeur: p.capitale },
-    { icone: 'fa-solid fa-boxes-stacked', libelle: 'Superficie', valeur: p.superficie },
-    { icone: 'fa-solid fa-location-dot', libelle: 'Région', valeur: p.region },
-    { icone: 'fa-solid fa-users', libelle: 'Population', valeur: p.population },
-    { icone: 'fa-solid fa-coins', libelle: 'Monnaie', valeur: p.monnaie },
-    { icone: 'fa-solid fa-flag', libelle: 'Devise', valeur: p.devise }].filter(c => Boolean(c.valeur))
+    { icone: 'fa-solid fa-building', libelle: t('opportunite.fiche.capitale'), valeur: p.capitale },
+    { icone: 'fa-solid fa-boxes-stacked', libelle: t('opportunite.sections.superficie_km2'), valeur: p.superficie },
+    { icone: 'fa-solid fa-location-dot', libelle: t('opportunite.fiche.region'), valeur: cleRegion(p.region) ? t(cleRegion(p.region)) : p.region },
+    { icone: 'fa-solid fa-users', libelle: t('opportunite.sections.population'), valeur: p.population },
+    { icone: 'fa-solid fa-coins', libelle: t('opportunite.sections.monnaie'), valeur: p.monnaie },
+    { icone: 'fa-solid fa-flag', libelle: t('opportunite.fiche.devise'), valeur: p.devise }].filter(c => Boolean(c.valeur))
 })
 
 /**
@@ -137,17 +142,17 @@ const SYMBOLES = computed(() => {
   const p = pays.value
   if (!p) return []
   return [
-    { cle: 'devise', libelle: 'Devise nationale', texte: p.devise, image: null, italique: true },
+    { cle: 'devise', libelle: t('opportunite.fiche.devise_nationale'), texte: p.devise, image: null, italique: true },
     {
       cle: 'drapeau',
-      libelle: 'Drapeau',
+      libelle: t('opportunite.fiche.drapeau'),
       texte: p.drapeau_description,
       image: p.drapeau_url ? resoudreUrlImage(p.drapeau_url) : null,
       hauteur: 'h-12',
     },
     {
       cle: 'armoiries',
-      libelle: 'Armoiries',
+      libelle: t('opportunite.fiche.armoiries'),
       texte: p.embleme_description,
       image: p.embleme_url ? resoudreUrlImage(p.embleme_url) : null,
       hauteur: 'h-20',
@@ -156,13 +161,13 @@ const SYMBOLES = computed(() => {
     // une ligne pour ne pas faire deux entrées d'un seul symbole.
     {
       cle: 'hymne',
-      libelle: 'Hymne national',
+      libelle: t('opportunite.sections.hymne_national'),
       texte: [p.hymne_national, p.hymne_description].filter(Boolean).join(' - ') || null,
       image: null,
     },
-    { cle: 'fleur', libelle: 'Fleur nationale', texte: [p.fleur_nationale, p.fleur_description].filter(Boolean).join(' - ') || null, image: null },
-    { cle: 'animal', libelle: 'Animal national', texte: [p.animal_national, p.animal_description].filter(Boolean).join(' - ') || null, image: null },
-    { cle: 'oiseau', libelle: 'Oiseau national', texte: [p.oiseau_national, p.oiseau_description].filter(Boolean).join(' - ') || null, image: null }].filter(sym => sym.texte || sym.image)
+    { cle: 'fleur', libelle: t('opportunite.fiche.fleur_nationale'), texte: [p.fleur_nationale, p.fleur_description].filter(Boolean).join(' - ') || null, image: null },
+    { cle: 'animal', libelle: t('opportunite.fiche.animal_national'), texte: [p.animal_national, p.animal_description].filter(Boolean).join(' - ') || null, image: null },
+    { cle: 'oiseau', libelle: t('opportunite.fiche.oiseau_national'), texte: [p.oiseau_national, p.oiseau_description].filter(Boolean).join(' - ') || null, image: null }].filter(sym => sym.texte || sym.image)
 })
 
 // ── Recherche du rail : elle renvoie à la liste des territoires ────────────
@@ -241,7 +246,7 @@ const handlePartageSubmit = async (legende: string) => {
   partageModalRef.value?.setLoading(true)
   const res = await partagerFiche(pays.value.id, legende || undefined)
   if (res) partageModalRef.value?.setSuccess()
-  else partageModalRef.value?.setError('Erreur lors du partage. Veuillez réessayer.')
+  else partageModalRef.value?.setError(t('opportunite.fiche.erreur_partage'))
 }
 
 type SubmitLegacy = {
@@ -293,7 +298,7 @@ const handleContributionSubmit = async (data: SubmitLegacy | SubmitAfripulse) =>
     contributeurs.value = await listerContributeurs(pays.value.id)
   }
   else {
-    contributionModalRef.value?.setError('Erreur lors de la soumission de votre contribution. Veuillez réessayer.')
+    contributionModalRef.value?.setError(t('opportunite.fiche.erreur_contribution'))
   }
 }
 
@@ -307,13 +312,13 @@ onMounted(async () => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="pays?.nom ?? 'Territoire'"
+        :titre="nomAffiche || t('commun.general.territoire')"
         :sous-titre="pays?.slogan ?? undefined"
         :image="pays?.image_couverture ? resoudreUrlImage(pays.image_couverture) : null"
       >
         <template v-if="pays?.region" #action>
           <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ pays.region }}
+            {{ cleRegion(pays.region) ? t(cleRegion(pays.region)) : pays.region }}
           </span>
         </template>
       </AfricansBandeauModule>
@@ -324,24 +329,24 @@ onMounted(async () => {
         :segments="[
           { libelle: 'Africarise', vers: '/africa-culture' },
           { libelle: 'Afripulse', vers: '/opportunite-afrique' },
-          { libelle: pays?.nom ?? 'Territoire' }]"
+          { libelle: nomAffiche || t('commun.general.territoire') }]"
       />
     </template>
 
     <div v-if="!pays" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Territoire introuvable</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('opportunite.fiche.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-        Cette fiche n'existe pas ou n'est plus publiée.
+        {{ t('opportunite.fiche.introuvable_texte') }}
       </p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/opportunite-afrique">
-        Retour aux territoires
+        {{ t('opportunite.fiche.retour_territoires') }}
       </AfricansBouton>
     </div>
 
     <div v-else class="flex flex-col gap-5">
       <!-- Informations générales : champs à gauche, visuel à droite. -->
-      <AfricansAccordeon titre="Informations générales" icone="fa-solid fa-circle-info" fond="blanc" par-defaut-ouvert>
+      <AfricansAccordeon :titre="t('opportunite.fiche.infos_generales')" icone="fa-solid fa-circle-info" fond="blanc" par-defaut-ouvert>
         <div class="grid gap-6 md:grid-cols-2 md:items-center">
           <dl class="flex flex-col gap-5">
             <div v-for="champ in CHAMPS" :key="champ.libelle" class="flex items-start gap-3">
@@ -360,12 +365,12 @@ onMounted(async () => {
           <OpportuniteAfriqueCarteTerritoire
             v-if="pays.code"
             :code="pays.code"
-            :nom="pays.nom"
+            :nom="nomAffiche"
           />
           <img
             v-else-if="pays.image_couverture"
             :src="resoudreUrlImage(pays.image_couverture)"
-            :alt="pays.nom"
+            :alt="nomAffiche"
             class="w-full rounded-[10px] object-cover"
           />
         </div>
@@ -374,13 +379,13 @@ onMounted(async () => {
       <!-- Cultures et langues -->
       <AfricansAccordeon
         v-if="pays.langues?.length || pays.ethnies?.length"
-        titre="Cultures et langues"
+        :titre="t('opportunite.fiche.cultures_langues')"
         icone="fa-solid fa-earth-africa"
       >
         <div class="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
           <div class="flex flex-col gap-8">
           <div v-if="pays.langues?.length" class="flex flex-col gap-3">
-            <h4 class="text-[17px]/[1.4] font-bold text-af-encre">Langues parlées</h4>
+            <h4 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('opportunite.fiche.langues_parlees') }}</h4>
             <ol class="grid gap-x-8 gap-y-1 sm:grid-cols-2">
               <li
                 v-for="(langue, i) in pays.langues"
@@ -393,7 +398,7 @@ onMounted(async () => {
           </div>
 
           <div v-if="pays.ethnies?.length" class="flex flex-col gap-3">
-            <h4 class="text-[17px]/[1.4] font-bold text-af-encre">Principaux groupes ethniques</h4>
+            <h4 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('opportunite.fiche.groupes_ethniques') }}</h4>
             <ol class="grid gap-x-8 gap-y-1 sm:grid-cols-2">
               <li
                 v-for="(ethnie, i) in pays.ethnies"
@@ -457,28 +462,28 @@ onMounted(async () => {
 
     <template #rail>
       <form @submit.prevent="lancerRecherche">
-        <AfricansRecherche v-model="rechercheTerritoire" placeholder="Territoire, région, pays…" />
+        <AfricansRecherche v-model="rechercheTerritoire" :placeholder="t('opportunite.liste.recherche_placeholder')" />
       </form>
 
       <template v-if="pays">
-        <AfricansPanneau titre="Statistiques" icone="fa-solid fa-sliders">
+        <AfricansPanneau :titre="t('opportunite.liste.statistiques')" icone="fa-solid fa-sliders">
           <dl class="flex flex-col">
             <div class="flex items-baseline justify-between gap-4 pb-3">
-              <dt class="text-[14px]/[1.4] font-bold">Contributions</dt>
+              <dt class="text-[14px]/[1.4] font-bold">{{ t('opportunite.liste.stat_contributions') }}</dt>
               <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ pays.nombre_contributions }}</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-              <dt class="text-[14px]/[1.4] font-bold">J'aime</dt>
+              <dt class="text-[14px]/[1.4] font-bold">{{ t('commun.actions.aimer') }}</dt>
               <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ pays.nombre_likes }}</dd>
             </div>
             <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure pt-3">
-              <dt class="text-[14px]/[1.4] font-bold">Dernière mise à jour</dt>
-              <dd class="text-[14px]/[1.4] text-af-corps">{{ formatDate(pays.updated_at) }}</dd>
+              <dt class="text-[14px]/[1.4] font-bold">{{ t('opportunite.fiche.derniere_maj') }}</dt>
+              <dd class="text-[14px]/[1.4] text-af-corps">{{ formaterDate(pays.updated_at) }}</dd>
             </div>
           </dl>
         </AfricansPanneau>
 
-        <AfricansPanneau v-if="SYMBOLES.length" titre="Symboles nationaux" icone="fa-solid fa-star">
+        <AfricansPanneau v-if="SYMBOLES.length" :titre="t('opportunite.fiche.symboles_nationaux')" icone="fa-solid fa-star">
           <ul class="flex flex-col gap-5">
             <li v-for="sym in SYMBOLES" :key="sym.cle" class="flex flex-col gap-2">
               <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ sym.libelle }}</p>
@@ -490,7 +495,7 @@ onMounted(async () => {
               <img
                 v-if="sym.image"
                 :src="sym.image"
-                :alt="`${sym.libelle} - ${pays.nom}`"
+                :alt="`${sym.libelle} - ${nomAffiche}`"
                 class="w-auto self-start"
                 :class="sym.hauteur"
               />
@@ -506,7 +511,7 @@ onMounted(async () => {
           </ul>
         </AfricansPanneau>
 
-        <AfricansPanneau titre="Cette fiche vous plaît ?" icone="fa-solid fa-thumbs-up">
+        <AfricansPanneau :titre="t('opportunite.fiche.vous_plait')" icone="fa-solid fa-thumbs-up">
           <div class="flex items-center gap-3">
             <button
               type="button"
@@ -535,12 +540,12 @@ onMounted(async () => {
           </div>
         </AfricansPanneau>
 
-        <AfricansPanneau titre="Cadeaux" icone="fa-solid fa-gift">
+        <AfricansPanneau :titre="t('opportunite.fiche.cadeaux')" icone="fa-solid fa-gift">
           <div class="flex flex-col gap-4">
             <EngagementOffrirCadeauBouton
               type-objet="fiche_pays"
               :objet-id="pays.id"
-              :destinataire="pays.nom"
+              :destinataire="nomAffiche"
               @offert="cadeauxRef?.rafraichir()"
             />
             <EngagementCadeauxRecus ref="cadeauxRef" type-objet="fiche_pays" :objet-id="pays.id" />
@@ -549,16 +554,16 @@ onMounted(async () => {
 
         <OpportuniteAfriqueContributeursSection :contributeurs="contributeurs" />
 
-        <AfricansPanneau titre="Actions" icone="fa-solid fa-pen-to-square">
+        <AfricansPanneau :titre="t('opportunite.fiche.actions')" icone="fa-solid fa-pen-to-square">
           <div class="flex flex-col gap-3">
             <AfricansBouton icone="fa-solid fa-pen-to-square" @click="proposerModification">
-              Proposer une modification
+              {{ t('opportunite.fiche.proposer_modification') }}
             </AfricansBouton>
             <AfricansBouton variante="secondaire" icone="fa-solid fa-share-nodes" @click="ouvrirPartage">
-              Partager
+              {{ t('commun.actions.partager') }}
             </AfricansBouton>
             <AfricansBouton variante="secondaire" icone="fa-solid fa-arrow-left" vers="/opportunite-afrique">
-              Retour aux territoires
+              {{ t('opportunite.fiche.retour_territoires') }}
             </AfricansBouton>
           </div>
         </AfricansPanneau>
@@ -569,7 +574,7 @@ onMounted(async () => {
       ref="contributionModalRef"
       :is-open="showContributionModal"
       :fiche-id="pays?.id || ''"
-      :pays-nom="pays?.nom || ''"
+      :pays-nom="nomAffiche"
       :afripulse-context="afripulseContext"
       :legacy-context="legacyFieldContext"
       @close="fermerContributionModal"
@@ -579,7 +584,7 @@ onMounted(async () => {
     <OpportuniteAfriquePartagerFicheModal
       ref="partageModalRef"
       :is-open="showPartageModal"
-      :pays-nom="pays?.nom || ''"
+      :pays-nom="nomAffiche"
       :fiche-id="pays?.id"
       :est-connecte="userStore.isAuthenticated"
       @close="showPartageModal = false"

@@ -2,6 +2,7 @@
 import {
   useExperts,
   CATEGORIES_EXPERTISE as categories,
+  cleCategorieExpertise,
   type ExpertAPI,
 } from '~/composables/useExperts'
 
@@ -20,15 +21,23 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Diapertise : Le répertoire des expertises africaines | AfricanS',
+  title: () => t('experts.index.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Trouvez les meilleurs experts africains et afro-descendants dans tous les domaines',
+      content: () => t('experts.index.description_page'),
     },
   ],
 })
+
+/** Libellé affiché d'un domaine : la valeur reste celle envoyée à l'API. */
+const libelleCategorie = (c: string) => {
+  const cle = cleCategorieExpertise(c)
+  return cle ? t(cle) : c
+}
 
 const { listerExperts, listerSpecialites, chargement } = useExperts()
 
@@ -55,9 +64,9 @@ const filtreSurMesureOuvert = ref(false)
 const decouverteOuverte = ref(false)
 
 const TRIS = [
-  { id: 'recent' as const, libelle: 'Les plus récents' },
-  { id: 'experience' as const, libelle: 'Les plus expérimentés' },
-  { id: 'rating' as const, libelle: 'Les mieux notés' }]
+  { id: 'recent' as const, libelle: 'experts.index.tri.recent' },
+  { id: 'experience' as const, libelle: 'experts.index.tri.experience' },
+  { id: 'rating' as const, libelle: 'experts.index.tri.rating' }]
 
 // ─── Chargement (pagination côté serveur) ─────────────────────────────────
 
@@ -162,9 +171,9 @@ onMounted(async () => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Diapertise"
-        sous-titre="Le répertoire des expertises africaines et afrodescendantes"
+        :sous-titre="t('experts.commun.sous_titre')"
         image="/images/apporter-expertise.png"
-        aide="C'est quoi Diapertise ?"
+        :aide="t('experts.commun.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -173,7 +182,7 @@ onMounted(async () => {
       <AfricansFilAriane :segments="[{ libelle: 'Diapertise' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-user-plus" vers="/devenir-expert">
-            Faire connaître mon expertise
+            {{ t('experts.index.faire_connaitre') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -184,7 +193,7 @@ onMounted(async () => {
            le watch des filtres : une frappe par requête serait de trop). -->
       <form class="flex flex-wrap gap-3" @submit.prevent="handleSearch">
         <label class="relative min-w-0 flex-1">
-          <span class="sr-only">Rechercher un(e) expert(e)</span>
+          <span class="sr-only">{{ t('experts.index.rechercher_expert') }}</span>
           <font-awesome-icon
             icon="fa-solid fa-magnifying-glass"
             class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -192,13 +201,13 @@ onMounted(async () => {
           <input
             v-model="searchTerm"
             type="search"
-            placeholder="Nom, domaine, mot-clé…"
+            :placeholder="t('experts.index.recherche_placeholder')"
             class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
-        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">Rechercher</AfricansBouton>
+        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">{{ t('commun.actions.rechercher') }}</AfricansBouton>
         <AfricansBouton variante="secondaire" icone="fa-solid fa-wand-magic-sparkles" @click="filtreSurMesureOuvert = true">
-          Sur mesure
+          {{ t('experts.index.sur_mesure') }}
         </AfricansBouton>
       </form>
 
@@ -213,21 +222,21 @@ onMounted(async () => {
           :aria-pressed="categorySelected === category"
           @click="categorySelected = category"
         >
-          {{ category }}
+          {{ libelleCategorie(category) }}
         </button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-[14px]/[1.4] text-af-atone">
-          {{ totalExperts }} expert{{ totalExperts > 1 ? 's' : '' }}
+          {{ t('experts.index.total', totalExperts) }}
         </p>
         <label class="flex items-center gap-2">
-          <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
+          <span class="text-[14px]/[1.4] text-af-corps">{{ t('experts.index.trier_par') }}</span>
           <select
             v-model="sortOrder"
             class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
-            <option v-for="tri in TRIS" :key="tri.id" :value="tri.id">{{ tri.libelle }}</option>
+            <option v-for="tri in TRIS" :key="tri.id" :value="tri.id">{{ t(tri.libelle) }}</option>
           </select>
         </label>
       </div>
@@ -251,7 +260,7 @@ onMounted(async () => {
             type="button"
             :disabled="currentPage === 1"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page précédente"
+            :aria-label="t('experts.index.page_precedente')"
             @click="currentPage--"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -271,7 +280,7 @@ onMounted(async () => {
             type="button"
             :disabled="currentPage === totalPages"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page suivante"
+            :aria-label="t('experts.index.page_suivante')"
             @click="currentPage++"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -281,12 +290,12 @@ onMounted(async () => {
 
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun(e) expert(e) trouvé(e)</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('experts.index.aucun_titre') }}</p>
         <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
-          Essayez de modifier vos critères de recherche ou explorez d'autres domaines d'expertise.
+          {{ t('experts.index.aucun_texte') }}
         </p>
         <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="resetFilters">
-          Réinitialiser les filtres
+          {{ t('experts.commun.reinitialiser_filtres') }}
         </AfricansBouton>
       </div>
     </div>

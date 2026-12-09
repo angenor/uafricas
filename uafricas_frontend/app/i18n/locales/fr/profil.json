@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Expert",
+    "biblio": "Bibliothèque humaine"
+  },
+  "champ": {
+    "non_renseigne": "Non renseigné"
+  },
+  "partager": {
+    "titre": "Partager ce profil",
+    "succes": "Ce profil apparaît désormais sur la page Publications.",
+    "texte": "Vous partagez le profil de {nom} sur le mur communautaire."
+  },
+  "signaler": {
+    "titre": "Signaler ce profil",
+    "texte": "Vous signalez le profil de {nom} à l'équipe de modération.",
+    "motifs": {
+      "faux_profil": "Faux profil",
+      "arnaque": "Arnaque / escroquerie",
+      "usurpation": "Usurpation d'identité",
+      "harcelement": "Harcèlement",
+      "contenu_abusif": "Contenu abusif ou inapproprié",
+      "autre": "Autre"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Annuaire des membres | AfricanS",
+    "description_page": "Découvrez tous les membres inscrits sur la plateforme AfricanS.",
+    "titre": "Communauté",
+    "sous_titre": "Experts, bibliothèques humaines et passionnés du développement durable africain",
+    "types": {
+      "tous": "Tous les membres",
+      "experts": "Experts",
+      "biblio": "Bibliothèques humaines"
+    },
+    "membres_inscrits": "aucun membre inscrit | {n} membre inscrit | {n} membres inscrits",
+    "mon_profil": "Mon profil",
+    "afficher_plus": "Afficher plus de membres",
+    "tout_vu": "Vous avez vu le membre. | Vous avez vu le membre. | Vous avez vu les {n} membres.",
+    "affiches_sur": "aucun membre affiché sur {total}. | {n} membre affiché sur {total}. | {n} membres affichés sur {total}.",
+    "vide_aucun": "Aucun membre inscrit pour le moment",
+    "vide_filtre": "Aucun membre ne correspond à vos critères",
+    "recherche_placeholder": "Nom, fonction, ville…",
+    "filtres": "Filtres",
+    "statistiques": "Statistiques",
+    "stat_membres": "Membres",
+    "stat_affiches": "Affichés"
+  },
+  "fiche": {
+    "erreur_partage": "Erreur lors du partage. Veuillez réessayer.",
+    "deja_signale": "Vous aviez déjà signalé ce profil.",
+    "signalement_pris": "Merci, votre signalement a été pris en compte.",
+    "erreur_signalement": "Erreur lors du signalement. Veuillez réessayer.",
+    "onglets": {
+      "apropos": "À propos",
+      "expertise": "Expertise"
+    },
+    "titre_page_defaut": "Profil | AfricanS",
+    "profil": "Profil",
+    "modifier_mon_profil": "Modifier mon profil",
+    "introuvable": "Profil introuvable",
+    "introuvable_texte": "Ce profil n'existe pas ou n'est pas visible publiquement.",
+    "retour_annuaire": "Retour à l'annuaire",
+    "membre_depuis": "Membre depuis {date}",
+    "bio_vide_moi": "Vous n'avez pas encore renseigné de biographie.",
+    "bio_vide": "Aucune biographie disponible.",
+    "completer": "Compléter mon profil",
+    "domaines_expertise": "Domaines d'expertise",
+    "profil_expert": "Profil expert",
+    "domaine": "Domaine",
+    "experience": "Expérience",
+    "annees": "{n} an | {n} an | {n} ans",
+    "biographie": "Biographie",
+    "situation_pro": "Situation professionnelle",
+    "portfolio": "Portfolio",
+    "apercu_moi": "Voici votre fiche telle que les autres membres la voient.",
+    "entrer_contact": "Entrer en contact",
+    "envoyer_message": "Envoyer un message",
+    "proposer_rdv": "Proposer un rendez-vous",
+    "connexion_pour_echanger": "Connectez-vous pour échanger avec ce membre.",
+    "amis_requis": "Vous devez être ami(e)s pour envoyer un message.",
+    "actions": "Actions",
+    "profil_signale": "Profil signalé"
+  },
+  "compte": {
+    "erreur_chargement": "Erreur lors du chargement du profil",
+    "erreur_reseau": "Erreur réseau",
+    "erreur_modification": "Erreur lors de la modification du profil",
+    "profil_modifie": "Profil modifié avec succès",
+    "erreur_photo": "Erreur lors de l'envoi de la photo",
+    "photo_modifiee": "Photo mise à jour avec succès",
+    "erreur_mot_de_passe": "Erreur lors du changement de mot de passe",
+    "mot_de_passe_modifie": "Mot de passe modifié avec succès"
+  }
+}

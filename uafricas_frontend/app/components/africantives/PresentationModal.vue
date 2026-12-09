@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Africantives</h2>
-              <p class="text-white/90 text-sm">Donner de la force aux initiatives qui font avancer l'Afrique</p>
+              <p class="text-white/90 text-sm">{{ t('africantives.presentation.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,15 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- L'accroche -->
-          <p class="text-gray-700 leading-relaxed">
-            Partout, des Africains, des afrodescendants et des membres de la diaspora lancent des
-            projets qui font avancer le continent, mais beaucoup manquent de visibilité.
-            <strong class="text-gray-900">Africantives</strong> met en lumière ces initiatives :
-            chacun peut <strong class="text-gray-900">publier la sienne</strong>, la présenter en
-            détail et la rendre visible auprès de toute la communauté.
-          </p>
+          <i18n-t scope="global" keypath="africantives.presentation.accroche" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque><strong class="text-gray-900">Africantives</strong></template>
+            <template #publier><strong class="text-gray-900">{{ t('africantives.presentation.accroche_publier') }}</strong></template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez y faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('africantives.presentation.titre_fonctionnalites') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -67,7 +64,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('africantives.presentation.titre_outils') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -85,12 +82,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('africantives.presentation.titre_objectif') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Valoriser l'engagement citoyen et associatif, soutenir les projets porteurs
-              d'emplois et de valeur ajoutée, et renforcer la solidarité et la coopération entre
-              les peuples africains et afrodescendants.
+              {{ t('africantives.presentation.objectif') }}
             </p>
           </div>
         </div>
@@ -102,7 +97,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('africantives.presentation.compris') }}
           </button>
         </div>
       </div>
@@ -114,35 +109,37 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
-const fonctionnalites = [
+const { t } = useI18n()
+
+const fonctionnalites = computed(() => [
   {
     icone: 'lightbulb',
-    titre: 'Publier une initiative',
-    texte: 'Présentez votre projet : description détaillée, domaine, territoire, liens et coordonnées de contact, avec une image de couverture.',
+    titre: t('africantives.presentation.fonctionnalites.publier_titre'),
+    texte: t('africantives.presentation.fonctionnalites.publier_texte'),
   },
   {
     icone: 'magnifying-glass',
-    titre: 'Explorer les initiatives',
-    texte: 'Parcourez et filtrez les initiatives par domaine d\'activité et par territoire, ou lancez une recherche.',
+    titre: t('africantives.presentation.fonctionnalites.explorer_titre'),
+    texte: t('africantives.presentation.fonctionnalites.explorer_texte'),
   },
   {
     icone: 'file-lines',
-    titre: 'Consulter une fiche',
-    texte: 'Chaque initiative dispose d\'une fiche détaillée : description, porteur, liens et coordonnées pour le joindre.',
+    titre: t('africantives.presentation.fonctionnalites.fiche_titre'),
+    texte: t('africantives.presentation.fonctionnalites.fiche_texte'),
   },
   {
     icone: 'bullhorn',
-    titre: 'Gagner en visibilité',
-    texte: 'Votre initiative rejoint un annuaire public, consultable par toute la communauté.',
+    titre: t('africantives.presentation.fonctionnalites.visibilite_titre'),
+    texte: t('africantives.presentation.fonctionnalites.visibilite_texte'),
   },
-]
+])
 
-const outils = [
-  'Fiches projets détaillées',
-  'Recherche & filtres (domaine, territoire)',
-  'Image de couverture',
-  'Coordonnées & liens du porteur',
-]
+const outils = computed(() => [
+  t('africantives.presentation.outils.fiches'),
+  t('africantives.presentation.outils.recherche'),
+  t('africantives.presentation.outils.image'),
+  t('africantives.presentation.outils.coordonnees'),
+])
 </script>
 
 <style scoped>

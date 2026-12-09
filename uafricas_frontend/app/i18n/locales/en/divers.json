@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Learning & knowledge | AfricanS",
+    "accroche": "Learn, pass on, meet"
+  },
+  "actions": {
+    "titre_page": "Actions | AfricanS",
+    "meta_description": "Discover our initiatives for Africa",
+    "titre": "Actions",
+    "sous_titre": "Initiatives for Africa",
+    "accroche": "Four areas of commitment",
+    "bientot": "Coming soon",
+    "cartes": {
+      "c1": {
+        "titre": "Culture and development",
+        "description": "Showcase and promote Africa's cultural wealth as a driver of development."
+      },
+      "c2": {
+        "titre": "Environment and climate",
+        "description": "Implement sustainable solutions to preserve Africa's environment."
+      },
+      "c3": {
+        "titre": "Education and training",
+        "description": "Build capacity through access to quality education for all."
+      },
+      "c4": {
+        "titre": "Integration and the African market",
+        "description": "Foster economic cooperation and market unity across the continent."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Diaspora expertise",
+      "opportunites": "Opportunities in Africa",
+      "sabbatiques": "Sabbatical exchanges"
+    },
+    "titre_page": "Promoting African Values | AfricanS",
+    "meta_description": "Discover African and Afro-descendant values through ForAfrica, Afrocult and Afromarket",
+    "titre": "Promoting Values",
+    "sous_titre": "African and Afro-descendant values",
+    "accroche": "Three ways to keep our heritage alive",
+    "aussi": "Also in Africa-culture",
+    "cartes": {
+      "c1": "A forum on African and Afro-descendant values to promote our cultural heritage.",
+      "c2": "Explore the richness of African and Afro-descendant culture through our cultural programmes.",
+      "c3": "Discover crafts, cuisine and authentic products from the African continent."
+    }
+  }
+}

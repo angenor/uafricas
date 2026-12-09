@@ -2,22 +2,22 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Financer un projet"
-        sous-titre="Découvrez des projets innovants et contribuez au développement durable du continent africain"
+        :titre="t('projets.financer.titre')"
+        :sous-titre="t('projets.hero.sous_titre')"
         image="/images/finance_projet_banire.png"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Financer un projet' }]">
+      <AfricansFilAriane :segments="[{ libelle: t('projets.financer.titre') }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            {{ total }} projet{{ total > 1 ? 's' : '' }}
+            {{ t('projets.financer.compteur', total) }}
           </p>
         </template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-paper-plane" vers="/soumettre-projet">
-            Soumettre mon projet
+            {{ t('projets.financer.soumettre_mon_projet') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -26,7 +26,7 @@
     <div class="flex flex-col gap-6">
       <form class="flex flex-wrap gap-3" @submit.prevent="handleSearch">
         <label class="relative min-w-0 flex-1">
-          <span class="sr-only">Rechercher un projet</span>
+          <span class="sr-only">{{ t('projets.recherche.libelle') }}</span>
           <font-awesome-icon
             icon="fa-solid fa-magnifying-glass"
             class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -34,11 +34,11 @@
           <input
             v-model="filtres.recherche"
             type="search"
-            placeholder="Titre, porteur, mot-clé…"
+            :placeholder="t('projets.recherche.placeholder')"
             class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
-        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">Rechercher</AfricansBouton>
+        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">{{ t('commun.actions.rechercher') }}</AfricansBouton>
       </form>
 
       <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
@@ -55,7 +55,7 @@
             type="button"
             :disabled="currentPage === 1"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page précédente"
+            :aria-label="t('projets.pagination.precedente')"
             @click="currentPage--"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -75,7 +75,7 @@
             type="button"
             :disabled="currentPage === totalPages"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page suivante"
+            :aria-label="t('projets.pagination.suivante')"
             @click="currentPage++"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -88,12 +88,12 @@
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-folder-open" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ statistics.total > 0 ? 'Aucun projet ne correspond à vos critères' : 'Aucun projet publié pour le moment' }}
+          {{ statistics.total > 0 ? t('projets.financer.vide_filtre_titre') : t('projets.financer.vide_titre') }}
         </p>
         <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
           {{ statistics.total > 0
-            ? 'Essayez de modifier vos critères de recherche ou explorez d’autres filtres.'
-            : 'Soyez le premier à soumettre le vôtre.' }}
+            ? t('projets.financer.vide_filtre_texte')
+            : t('projets.financer.vide_texte') }}
         </p>
         <AfricansBouton
           v-if="statistics.total > 0"
@@ -102,38 +102,38 @@
           icone="fa-solid fa-rotate-left"
           @click="resetFilters"
         >
-          Réinitialiser les filtres
+          {{ t('projets.filtres.reinitialiser_filtres') }}
         </AfricansBouton>
         <AfricansBouton v-else class="mt-6" icone="fa-solid fa-paper-plane" vers="/soumettre-projet">
-          Soumettre mon projet
+          {{ t('projets.financer.soumettre_mon_projet') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="resetFilters">
+      <AfricansPanneau :titre="t('projets.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="resetFilters">
         <div class="flex flex-col gap-4">
-          <AfricansChamp v-model="filtres.pays" libelle="Territoire" type="select">
-            <option v-for="pays in PAYS_PROJETS" :key="pays.value" :value="pays.value">{{ pays.label }}</option>
+          <AfricansChamp v-model="filtres.pays" :libelle="t('commun.general.territoire')" type="select">
+            <option v-for="pays in paysProjetsTries" :key="pays.value" :value="pays.value">{{ pays.cle ? t(pays.cle) : nomTerritoire(pays.value) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="filtres.budgetMax" libelle="Budget maximum" type="select">
-            <option v-for="budget in BUDGETS" :key="budget.value" :value="budget.value">{{ budget.label }}</option>
+          <AfricansChamp v-model="filtres.budgetMax" :libelle="t('projets.filtres.budget_max')" type="select">
+            <option v-for="budget in BUDGETS" :key="budget.value" :value="budget.value">{{ t(budget.cle) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="filtres.duree" libelle="Durée du projet" type="select">
-            <option v-for="duree in DUREES" :key="duree.value" :value="duree.value">{{ duree.label }}</option>
+          <AfricansChamp v-model="filtres.duree" :libelle="t('projets.filtres.duree')" type="select">
+            <option v-for="duree in DUREES" :key="duree.value" :value="duree.value">{{ t(duree.cle) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="filtres.sortBy" libelle="Trier par" type="select">
-            <option v-for="option in OPTIONS_TRI" :key="option.value" :value="option.value">{{ option.label }}</option>
+          <AfricansChamp v-model="filtres.sortBy" :libelle="t('projets.filtres.trier_par')" type="select">
+            <option v-for="option in OPTIONS_TRI" :key="option.value" :value="option.value">{{ t(option.cle) }}</option>
           </AfricansChamp>
         </div>
       </AfricansPanneau>
 
       <!-- Les quatre compteurs du bandeau d'origine. Ils viennent de l'API,
            pas d'une constante : à zéro, ils disent qu'il n'y a rien en base. -->
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('projets.statistiques.titre')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div
             v-for="(stat, i) in statistiquesAffichees"
@@ -145,18 +145,18 @@
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ stat.valeur }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure pt-3">
-            <dt class="text-[14px]/[1.4] font-bold">Résultats filtrés</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('projets.statistiques.resultats_filtres') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-vert">{{ total }}</dd>
           </div>
         </dl>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Vous avez un projet ?" icone="fa-solid fa-lightbulb">
+      <AfricansPanneau :titre="t('projets.financer.rail_titre')" icone="fa-solid fa-lightbulb">
         <p class="mb-4 text-[14px]/[1.4] text-af-corps">
-          Soumettez-le et bénéficiez du soutien de notre communauté d'investisseurs et de partenaires africains.
+          {{ t('projets.financer.rail_texte') }}
         </p>
         <AfricansBouton pleine-largeur icone="fa-solid fa-paper-plane" vers="/soumettre-projet">
-          Soumettre mon projet
+          {{ t('projets.financer.soumettre_mon_projet') }}
         </AfricansBouton>
       </AfricansPanneau>
     </template>
@@ -195,12 +195,19 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom (options génériques en tête) ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysProjetsTries = computed(() => [...PAYS_PROJETS.filter(p => p.cle), ...PAYS_PROJETS.filter(p => !p.cle).sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeTerritoires.value))])
+
 useHead({
-  title: 'Financer un projet | AfricanS',
+  title: () => t('projets.financer.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez des projets de développement innovants en Afrique et contribuez à leur financement.',
+      content: () => t('projets.financer.meta_description'),
     },
   ],
 })
@@ -233,10 +240,10 @@ const statistics = ref<ProjetStatistiquesAPI>({
 
 /** Les quatre compteurs du bandeau d'origine, tels que l'API les renvoie. */
 const statistiquesAffichees = computed(() => [
-  { libelle: 'Projets', valeur: statistics.value.total },
-  { libelle: 'Validés', valeur: statistics.value.valides },
-  { libelle: 'En cours', valeur: statistics.value.en_cours },
-  { libelle: 'Terminés', valeur: statistics.value.termines },
+  { libelle: t('projets.statistiques.projets'), valeur: statistics.value.total },
+  { libelle: t('projets.statistiques.valides'), valeur: statistics.value.valides },
+  { libelle: t('projets.statistiques.en_cours'), valeur: statistics.value.en_cours },
+  { libelle: t('projets.statistiques.termines'), valeur: statistics.value.termines },
 ])
 
 // Visible pages pour la pagination

@@ -11,7 +11,7 @@
         :key="type.value"
         :value="type.value"
       >
-        {{ type.label }}
+        {{ t(type.cle) }}
       </option>
     </select>
 
@@ -22,11 +22,11 @@
       @change="emitUpdate"
     >
       <option
-        v-for="pays in PAYS_AFRICAINS"
+        v-for="pays in paysTries"
         :key="pays.value"
         :value="pays.value"
       >
-        {{ pays.label }}
+        {{ pays.value ? nomTerritoire(pays.value) : t('sabbatique.tous_territoires') }}
       </option>
     </select>
 
@@ -41,7 +41,7 @@
         :key="domaine.value"
         :value="domaine.value"
       >
-        {{ domaine.label }}
+        {{ t(domaine.cle) }}
       </option>
     </select>
 
@@ -50,7 +50,7 @@
       <input
         v-model="localFiltres.recherche"
         type="text"
-        placeholder="Rechercher..."
+        :placeholder="t('commun.formulaire.recherche_placeholder')"
         class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-af-bordure focus:border-af-vert focus:outline-hidden"
         @input="emitUpdate"
       />
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import {
   TYPES_PROGRAMME,
   PAYS_AFRICAINS,
@@ -74,6 +74,15 @@ import {
 const props = defineProps<{
   modelValue: SabbatiqueFiltres
 }>()
+
+const { t } = useI18n()
+const nomTerritoire = useNomTerritoire()
+const { localeIntl } = useFormatLocale()
+/** « Tous » en tête, puis les territoires triés sur leur nom affiché. */
+const paysTries = computed(() => [
+  PAYS_AFRICAINS[0]!,
+  ...PAYS_AFRICAINS.slice(1).sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeIntl.value)),
+])
 
 const emit = defineEmits<{
   (e: 'update:modelValue', filtres: SabbatiqueFiltres): void

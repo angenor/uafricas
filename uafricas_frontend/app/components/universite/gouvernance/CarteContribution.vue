@@ -23,8 +23,8 @@ defineProps<{
 
 defineEmits<{ agrandirImage: [string[]] }>()
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
+const { formaterDate } = useFormatLocale()
+const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: 'short', year: 'numeric' })
 </script>
 
 <template>

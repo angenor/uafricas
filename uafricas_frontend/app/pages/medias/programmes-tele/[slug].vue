@@ -16,6 +16,7 @@ const slug = route.params.slug as string
 
 const { obtenirProgrammeParSlug } = useTelevision()
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
 
 const { data: detail, pending: chargement } = await useAsyncData(
   `episode-tele-${slug}`,
@@ -48,9 +49,9 @@ const lienChaine = computed(() =>
 )
 
 const filAriane = computed(() => [
-  { libelle: 'Médias', vers: '/medias' },
-  { libelle: 'Télévision', vers: '/medias/tele' },
-  { libelle: programme.value?.title || 'Émission' },
+  { libelle: t('media.nav.medias'), vers: '/medias' },
+  { libelle: t('media.nav.television'), vers: '/medias/tele' },
+  { libelle: programme.value?.title || t('media.page_episode.emission') },
 ])
 
 // ── SEO / Open Graph (aperçu lors du partage sur les réseaux sociaux) ──
@@ -58,12 +59,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/medias/programmes-tele/${slug}`
 const imageOg = computed(() => programme.value?.banner || '')
 const descriptionOg = computed(() =>
-  (programme.value?.description || `Émission ${programme.value?.title ?? ''}`).slice(0, 200),
+  (programme.value?.description || t('media.page_episode.description_defaut_tele', { titre: programme.value?.title ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!programme.value) return {}
-  const titre = `${programme.value.title}, Télévision | UAfricas`
+  const titre = t('media.page_emission.meta_titre', { titre: programme.value.title, famille: t('media.nav.television') })
   return {
     title: titre,
     meta: [
@@ -98,12 +99,12 @@ useHead(() => {
          le serveur renvoie 404 dans les deux cas, la page dit la même chose. -->
     <div v-else-if="!programme" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'tv']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-encre mb-2">Émission introuvable</h1>
+      <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('media.page_episode.introuvable') }}</h1>
       <p class="text-af-corps mb-4">
-        Cette émission n’existe pas, ou elle a été retirée de l’antenne.
+        {{ t('media.page_episode.introuvable_texte') }}
       </p>
       <NuxtLink to="/medias/tele" class="font-bold text-af-chocolat hover:underline">
-        &#8592; Retour à la télévision
+        &#8592; {{ t('media.page_chaine.retour') }}
       </NuxtLink>
     </div>
 
@@ -135,7 +136,7 @@ useHead(() => {
           </NuxtLink>
           <h1 class="font-oswald text-3xl sm:text-4xl font-bold text-af-encre mb-2">
             <span v-if="programme.numeroEpisode" class="text-af-corps font-normal">
-              Épisode {{ programme.numeroEpisode }}, 
+              {{ t('media.page_episode.episode_numero', { n: programme.numeroEpisode }) }}, 
             </span>
             {{ programme.title }}
           </h1>
@@ -171,7 +172,7 @@ useHead(() => {
             @click="propositionOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </button>
 
           <!-- Signaler ce contenu (US7, FR-049) -->
@@ -199,11 +200,11 @@ useHead(() => {
 
         <dl v-if="programme.animator || programme.producer" class="text-sm text-af-corps space-y-1 mb-10">
           <div v-if="programme.animator" class="flex gap-2">
-            <dt class="font-semibold text-af-corps">Animation :</dt>
+            <dt class="font-semibold text-af-corps">{{ t('media.page_episode.animation') }}</dt>
             <dd>{{ programme.animator }}</dd>
           </div>
           <div v-if="programme.producer" class="flex gap-2">
-            <dt class="font-semibold text-af-corps">Production :</dt>
+            <dt class="font-semibold text-af-corps">{{ t('media.page_episode.production') }}</dt>
             <dd>{{ programme.producer }}</dd>
           </div>
         </dl>
@@ -231,14 +232,16 @@ useHead(() => {
         <section v-if="voisins.length" class="mt-10">
           <div class="flex items-baseline justify-between gap-4 mb-4">
             <h2 class="font-oswald text-xl font-bold text-af-encre">
-              Autres épisodes
+              {{ t('media.page_episode.autres_episodes') }}
             </h2>
             <NuxtLink
               v-if="lienProgramme"
               :to="lienProgramme"
               class="text-af-chocolat text-sm hover:underline"
             >
-              Voir le programme
+              {{ t('media.page_episode.voir_programme') }}
+
+
             </NuxtLink>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

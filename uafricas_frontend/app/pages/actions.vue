@@ -14,10 +14,12 @@ import { actionCards } from '~/mocks/actions'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Actions | AfricanS',
+  title: () => t('divers.actions.titre_page'),
   meta: [
-    { name: 'description', content: "Découvrez nos initiatives pour l'Afrique" }],
+    { name: 'description', content: () => t('divers.actions.meta_description') }],
 })
 
 const LienNuxt = resolveComponent('NuxtLink')
@@ -27,15 +29,15 @@ const LienNuxt = resolveComponent('NuxtLink')
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Actions"
-        sous-titre="Initiatives pour l'Afrique"
+        :titre="t('divers.actions.titre')"
+        :sous-titre="t('divers.actions.sous_titre')"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Actions' }]">
+      <AfricansFilAriane :segments="[{ libelle: t('divers.actions.titre') }]">
         <template #centre>
-          <p class="text-base font-bold text-af-encre">Quatre axes d'engagement</p>
+          <p class="text-base font-bold text-af-encre">{{ t('divers.actions.accroche') }}</p>
         </template>
       </AfricansFilAriane>
     </template>
@@ -68,17 +70,17 @@ const LienNuxt = resolveComponent('NuxtLink')
         </span>
 
         <div class="relative flex h-full flex-col justify-end gap-2 p-6 text-white">
-          <h2 class="text-[24px]/[1.3] font-bold">{{ card.title }}</h2>
-          <p class="text-[14px]/[1.5] text-white/90">{{ card.description }}</p>
+          <h2 class="text-[24px]/[1.3] font-bold">{{ t(`divers.actions.cartes.c${card.id}.titre`) }}</h2>
+          <p class="text-[14px]/[1.5] text-white/90">{{ t(`divers.actions.cartes.c${card.id}.description`) }}</p>
 
           <span v-if="card.link" class="mt-1 flex items-center gap-2 text-[14px]/[1.4] font-bold">
-            En savoir plus
+            {{ t('commun.actions.en_savoir_plus') }}
             <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition-transform group-hover:translate-x-1" />
           </span>
           <!-- Dit ce qui est, plutôt que de simuler un lien : le thème est
                annoncé, le module n'existe pas encore. -->
           <span v-else class="mt-1 w-fit rounded bg-white/20 px-3 py-1 text-[12px]/[1.4] font-bold">
-            Bientôt disponible
+            {{ t('divers.actions.bientot') }}
           </span>
         </div>
       </component>

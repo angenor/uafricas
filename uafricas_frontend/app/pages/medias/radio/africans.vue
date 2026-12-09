@@ -14,12 +14,14 @@
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Radios Africans | AfricanS',
+  title: () => t('media.page_radio_africans.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Écoutez Radio Africans : les stations produites par la plateforme, station par station, avec leurs émissions.',
+      content: () => t('media.page_radio_africans.meta_description'),
     }],
 })
 </script>
@@ -27,11 +29,12 @@ useHead({
 <template>
   <MediaVitrineStationsRadio
     origine="africans"
-    titre="Radios Africans"
-    accroche="Les stations produites par Africans, station par station, avec leurs émissions."
+    :titre="t('media.page_radio_africans.titre')"
+    :accroche="t('media.page_radio_africans.accroche')"
     image="/images/banners/radio-africans.avif"
     segment="Africans"
-    vide-titre="Aucune station Africans n’est encore publiée"
-    vide-texte="Les stations produites par Africans apparaîtront ici."
+    :vide-titre="t('media.page_radio_africans.vide_titre')"
+    :vide-texte="t('media.page_radio_africans.vide_texte')"
+
   />
 </template>

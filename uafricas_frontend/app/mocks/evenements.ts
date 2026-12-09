@@ -340,31 +340,6 @@ export const searchEvenements = (term: string): Evenement[] => {
   )
 }
 
-export const formatDate = (date: Date): string => {
-  return date.toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
-
-export const formatDateShort = (date: Date): string => {
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  })
-}
-
-export const getHeure = (date: Date): string => {
-  return date.toLocaleTimeString('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false
-  })
-}
-
 export const getStats = () => {
   const now = new Date()
   return {

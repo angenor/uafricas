@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import World from '@svg-maps/world'
+import { nomTerritoireLocalise } from '~/utils/carteAfrique'
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 import {
   useEvenements,
@@ -28,12 +29,19 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+
 useHead({
-  title: 'Africalive : Événements & ateliers | AfricanS',
+  title: () => t('evenements.liste.titre_page'),
   meta: [
     {
       name: 'description',
-      content: "Webinaires, conférences, forums et ateliers de l'Afrique et de ses diasporas.",
+      content: () => t('evenements.liste.meta_description'),
     }],
 })
 
@@ -53,9 +61,9 @@ const evenements = ref<EvenementAPI[]>([])
 
 /** Zones proposées. « Tout » d'abord : c'est le choix le plus large. */
 const ZONES = [
-  { valeur: 'tout' as const, libelle: 'Mondial' },
-  { valeur: 'afrique' as const, libelle: 'Afrique' },
-  { valeur: 'hors_afrique' as const, libelle: 'Hors Afrique' }]
+  { valeur: 'tout' as const, libelle: 'evenements.zones.mondial' },
+  { valeur: 'afrique' as const, libelle: 'evenements.zones.afrique' },
+  { valeur: 'hors_afrique' as const, libelle: 'evenements.zones.hors_afrique' }]
 
 const chargerEvenements = async () => {
   const filtres: EvenementFiltres = {
@@ -206,20 +214,20 @@ const handleMapClick = (location: { id: string }) => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africalive"
-        sous-titre="Webinaires, conférences, forums et ateliers"
+        :sous-titre="t('evenements.liste.sous_titre')"
         image="/images/even1.png"
-        aide="C'est quoi Africalive ?"
+        :aide="t('evenements.forum.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Africalive', vers: '/evenements' }, { libelle: 'Événements' }]"
+        :segments="[{ libelle: 'Africalive', vers: '/evenements' }, { libelle: t('evenements.forums.fil_evenements') }]"
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-calendar-plus" @click="showModal = true">
-            Proposer un événement
+            {{ t('evenements.filtres.proposer') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -230,8 +238,8 @@ const handleMapClick = (location: { id: string }) => {
       <div v-if="filtreZone === 'afrique'" class="flex gap-2">
         <button
           v-for="mode in [
-            { valeur: 'grille' as const, libelle: 'Grille', icone: 'fa-solid fa-table-cells-large' },
-            { valeur: 'carte' as const, libelle: 'Carte', icone: 'fa-solid fa-earth-africa' }]"
+            { valeur: 'grille' as const, libelle: 'evenements.liste.grille', icone: 'fa-solid fa-table-cells-large' },
+            { valeur: 'carte' as const, libelle: 'evenements.liste.carte', icone: 'fa-solid fa-earth-africa' }]"
           :key="mode.valeur"
           type="button"
           class="flex items-center gap-2 rounded-full px-4 py-2 text-[14px]/[1.4] font-bold transition"
@@ -240,7 +248,7 @@ const handleMapClick = (location: { id: string }) => {
           @click="viewMode = mode.valeur"
         >
           <font-awesome-icon :icon="mode.icone" />
-          {{ mode.libelle }}
+          {{ t(mode.libelle) }}
         </button>
       </div>
 
@@ -250,10 +258,10 @@ const handleMapClick = (location: { id: string }) => {
 
       <div v-else-if="erreur" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Erreur de chargement</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('evenements.liste.erreur_chargement') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
         <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="chargerEvenements">
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </AfricansBouton>
       </div>
 
@@ -268,12 +276,12 @@ const handleMapClick = (location: { id: string }) => {
 
       <div v-else-if="viewMode === 'grille'" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun événement trouvé</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('evenements.liste.aucun') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          Essayez de modifier vos filtres, ou proposez un nouvel événement.
+          {{ t('evenements.liste.aucun_aide') }}
         </p>
         <AfricansBouton class="mt-6" icone="fa-solid fa-calendar-plus" @click="showModal = true">
-          Proposer un événement
+          {{ t('evenements.filtres.proposer') }}
         </AfricansBouton>
       </div>
 
@@ -309,10 +317,9 @@ const handleMapClick = (location: { id: string }) => {
               class="pointer-events-none absolute z-50 -translate-y-1/2 rounded-lg bg-black/85 px-3 py-2 text-[12px]/[1.4] whitespace-nowrap text-white"
               :style="{ left: `${mousePos.x + 15}px`, top: `${mousePos.y - 10}px` }"
             >
-              <span class="font-bold">{{ NOMS_PAYS_FR[hoveredCountry.id] || hoveredCountry.name }}</span>
+              <span class="font-bold">{{ nomTerritoireLocalise(hoveredCountry.id, localeTerritoires, NOMS_PAYS_FR[hoveredCountry.id] || hoveredCountry.name) }}</span>
               <span v-if="evenementsParPays[hoveredCountry.id]?.length" class="block opacity-70">
-                {{ evenementsParPays[hoveredCountry.id]!.length }}
-                événement{{ evenementsParPays[hoveredCountry.id]!.length > 1 ? 's' : '' }}
+                {{ t('evenements.liste.nb_evenements', evenementsParPays[hoveredCountry.id]!.length) }}
               </span>
             </div>
           </div>
@@ -321,14 +328,14 @@ const handleMapClick = (location: { id: string }) => {
           <ul class="flex flex-wrap gap-4 px-3 pt-2 pb-3">
             <li
               v-for="etat in [
-                { couleur: '#228B22', libelle: 'Événements disponibles' },
-                { couleur: '#FFD700', libelle: 'Sélectionné' },
-                { couleur: '#e5e7eb', libelle: 'Aucun événement' }]"
+                { couleur: '#228B22', libelle: 'evenements.liste.legende.disponibles' },
+                { couleur: '#FFD700', libelle: 'evenements.liste.legende.selectionne' },
+                { couleur: '#e5e7eb', libelle: 'evenements.liste.legende.aucun' }]"
               :key="etat.libelle"
               class="flex items-center gap-2 text-[12px]/[1.4] text-af-corps"
             >
               <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: etat.couleur }" />
-              {{ etat.libelle }}
+              {{ t(etat.libelle) }}
             </li>
           </ul>
         </div>
@@ -337,16 +344,15 @@ const handleMapClick = (location: { id: string }) => {
         <div v-if="selectedPays" class="flex flex-col gap-4">
           <div class="flex items-center justify-between gap-4">
             <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">
-              {{ NOMS_PAYS_FR[selectedPays] || selectedPays }}
+              {{ nomTerritoireLocalise(selectedPays, localeTerritoires, NOMS_PAYS_FR[selectedPays] || selectedPays) }}
               <span class="text-[14px]/[1.4] font-normal text-af-atone">
-                {{ evenementsPaysSelectionne.length }}
-                événement{{ evenementsPaysSelectionne.length > 1 ? 's' : '' }}
+                {{ t('evenements.liste.nb_evenements', evenementsPaysSelectionne.length) }}
               </span>
             </h2>
             <button
               type="button"
               class="grid size-8 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-              aria-label="Fermer"
+              :aria-label="t('commun.actions.fermer')"
               @click="selectedPays = null"
             >
               <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -364,7 +370,7 @@ const handleMapClick = (location: { id: string }) => {
 
         <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-hand-pointer" class="mr-2 text-af-atone-2" />
-          Cliquez sur un territoire mis en évidence pour voir ses événements.
+          {{ t('evenements.liste.cliquez_territoire') }}
         </p>
       </div>
     </div>
@@ -372,10 +378,10 @@ const handleMapClick = (location: { id: string }) => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="africalive" />
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders">
+      <AfricansPanneau :titre="t('evenements.liste.filtres')" icone="fa-solid fa-sliders">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Année</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('evenements.liste.annee') }}</p>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="annee in ANNEES"
@@ -392,19 +398,19 @@ const handleMapClick = (location: { id: string }) => {
           </div>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Format</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('evenements.detail.format') }}</span>
             <select
               v-model="filtreType"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="type in TYPES_EVENEMENT" :key="type.value" :value="type.value">
-                {{ type.label }}
+                {{ t(type.cle) }}
               </option>
             </select>
           </label>
 
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Zone</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('evenements.liste.zone') }}</p>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="zone in ZONES"
@@ -415,7 +421,7 @@ const handleMapClick = (location: { id: string }) => {
                 :aria-pressed="filtreZone === zone.valeur"
                 @click="filtreZone = zone.valeur"
               >
-                {{ zone.libelle }}
+                {{ t(zone.libelle) }}
               </button>
             </div>
           </div>
@@ -424,13 +430,13 @@ const handleMapClick = (location: { id: string }) => {
                rien à proposer en « Hors Afrique ». En « Tout » elle reste
                offerte, non filtrante par elle-même. -->
           <label v-if="filtreZone !== 'hors_afrique'" class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="filtrePays"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
-              <option value="">Tous les territoires</option>
-              <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">{{ pays }}</option>
+              <option value="">{{ t('evenements.filtres.tous_territoires') }}</option>
+              <option v-for="pays in paysAfricainsTries" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
             </select>
           </label>
         </div>

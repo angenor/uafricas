@@ -4,7 +4,7 @@
     <div v-if="chargement" class="flex min-h-screen items-center justify-center">
       <div class="text-center text-white">
         <font-awesome-icon icon="fa-solid fa-spinner" class="mb-4 inline-block animate-spin text-5xl text-custom-green" />
-        <p class="text-gray-300">Connexion au direct…</p>
+        <p class="text-gray-300">{{ t('evenements.direct.page.connexion') }}</p>
       </div>
     </div>
 
@@ -12,7 +12,7 @@
     <div v-else-if="erreur" class="flex min-h-screen items-center justify-center p-6">
       <div class="max-w-md rounded-2xl bg-gray-800 p-8 text-center text-white">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mb-4 text-4xl text-amber-400" />
-        <h3 class="mb-2 text-lg font-semibold">Accès au direct impossible</h3>
+        <h3 class="mb-2 text-lg font-semibold">{{ t('evenements.direct.page.acces_impossible') }}</h3>
         <p class="mb-6 text-sm text-gray-400">{{ erreur }}</p>
         <div class="flex flex-col items-center gap-3">
           <a
@@ -23,14 +23,14 @@
             class="inline-flex items-center gap-2 rounded-lg bg-custom-green px-5 py-2.5 font-semibold text-white transition hover:brightness-110"
           >
             <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" />
-            Rejoindre via le lien externe
+            {{ t('evenements.direct.salle.lien_externe') }}
           </a>
           <NuxtLink
             :to="`/evenements/${evenementId}`"
             class="inline-flex items-center gap-2 text-sm text-gray-300 hover:text-white"
           >
             <font-awesome-icon icon="fa-solid fa-arrow-left" />
-            Retour à l'événement
+            {{ t('evenements.direct.salle.revenir') }}
           </NuxtLink>
         </div>
       </div>
@@ -61,6 +61,7 @@ import { useUserStore } from '~/stores/user'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const evenementId = route.params.id as string
@@ -77,7 +78,7 @@ const lienEnLigne = ref<string | null>(null)
 const titre = ref<string | null>(null)
 
 const monIdentite = computed(() => userStore.user?.id ?? '')
-const nom = computed(() => userStore.fullName || 'Invité')
+const nom = computed(() => userStore.fullName || t('evenements.direct.chat.invite'))
 
 onMounted(async () => {
   if (!userStore.accessToken) {
@@ -116,5 +117,5 @@ const quitter = async (): Promise<void> => {
   router.push(`/evenements/${evenementId}`)
 }
 
-useHead({ title: computed(() => (titre.value ? `Direct · ${titre.value}` : 'Direct | AfricanS')) })
+useHead({ title: computed(() => (titre.value ? t('evenements.direct.page.titre_page', { titre: titre.value }) : t('evenements.direct.page.titre_page_defaut'))) })
 </script>

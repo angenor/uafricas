@@ -2,6 +2,7 @@
 import {
   useExperts,
   CATEGORIES_EXPERTISE,
+  cleCategorieExpertise,
   TERRITOIRES_EXPERTS,
   PROFILS_PROFESSIONNELS,
 } from '~/composables/useExperts'
@@ -23,6 +24,7 @@ const emit = defineEmits<{
 }>()
 
 const { listerExperts } = useExperts()
+const { t } = useI18n()
 
 // ──────────────────────────────────────────────────────────────
 // Configuration des étapes de la timeline
@@ -31,7 +33,17 @@ const { listerExperts } = useExperts()
 interface Option {
   value: string
   label: string
+  /** Clé i18n du libellé ; absente pour une donnée brute (territoire, domaine inconnu). */
+  cle?: string | null
+  /** Option de territoire : le libellé (nom fr) est localisé à l'affichage. */
+  territoire?: boolean
 }
+
+const nomTerritoire = useNomTerritoire()
+const { localeIntl } = useFormatLocale()
+
+/** Libellé affiché d'une option : traduit si elle porte une clé, nom localisé pour un territoire, sinon brut. */
+const libelleOption = (o: Option) => (o.cle ? t(o.cle) : o.territoire ? nomTerritoire(o.label) : o.label)
 
 interface Etape {
   cle: keyof FiltreSurMesure
@@ -48,37 +60,38 @@ interface Etape {
 const etapes: Etape[] = [
   {
     cle: 'domaine',
-    titre: 'Domaine d\'expertise',
-    sousTitre: 'Dans quel domaine cherchez-vous un(e) expert(e) ?',
+    titre: 'experts.sur_mesure.domaine.titre',
+    sousTitre: 'experts.sur_mesure.domaine.sous_titre',
     type: 'options',
     options: [
-      { value: '', label: 'Peu importe' }, ...CATEGORIES_EXPERTISE.filter((c) => c !== 'Tout').map((c) => ({ value: c, label: c }))],
+      { value: '', label: 'Peu importe', cle: 'experts.commun.peu_importe' }, ...CATEGORIES_EXPERTISE.filter((c) => c !== 'Tout').map((c) => ({ value: c, label: c, cle: cleCategorieExpertise(c) }))],
   },
   {
     cle: 'pays',
-    titre: 'Territoire',
-    sousTitre: 'Sur quel territoire souhaitez-vous trouver cet(te) expert(e) ?',
+    titre: 'commun.general.territoire',
+    sousTitre: 'experts.sur_mesure.territoire.sous_titre',
     type: 'options',
     recherchable: true,
     options: [
-      { value: '', label: 'Peu importe' }, ...TERRITOIRES_EXPERTS.map((p) => ({ value: p, label: p }))],
+      { value: '', label: 'Peu importe', cle: 'experts.commun.peu_importe' }, ...TERRITOIRES_EXPERTS.map((p) => ({ value: p, label: p, territoire: true }))],
   },
   {
     cle: 'situation',
-    titre: 'Situation professionnelle',
-    sousTitre: 'Quelle disponibilité recherchez-vous ?',
+    titre: 'experts.commun.situation_professionnelle',
+    sousTitre: 'experts.sur_mesure.situation.sous_titre',
     type: 'options',
     options: PROFILS_PROFESSIONNELS.map((p) => ({
       value: p.id === 'tous' ? '' : p.id,
       label: p.id === 'tous' ? 'Peu importe' : p.label,
+      cle: p.id === 'tous' ? 'experts.commun.peu_importe' : p.cle,
     })),
   },
   {
     cle: 'recherche',
-    titre: 'Mot-clé (facultatif)',
-    sousTitre: 'Une compétence précise, un nom, un secteur…',
+    titre: 'experts.sur_mesure.recherche.titre',
+    sousTitre: 'experts.sur_mesure.recherche.sous_titre',
     type: 'texte',
-    placeholder: 'Ex : énergie solaire, droit des affaires…',
+    placeholder: 'experts.sur_mesure.recherche.placeholder',
     optionnel: true,
   },
 ]
@@ -118,10 +131,16 @@ const normaliser = (s: string) =>
 
 // Options visibles pour l'étape active (filtrées si recherchable)
 const optionsVisibles = (etape: Etape): Option[] => {
-  const opts = etape.options ?? []
+  let opts = etape.options ?? []
+  // Territoires : triés sur leur nom affiché (« Peu importe » reste en tête).
+  if (opts.some(o => o.territoire)) {
+    opts = [...opts].sort((a, b) =>
+      a.territoire && b.territoire ? libelleOption(a).localeCompare(libelleOption(b), localeIntl.value) : a.territoire ? 1 : b.territoire ? -1 : 0)
+  }
   if (!etape.recherchable || !rechercheOption.value.trim()) return opts
   const q = normaliser(rechercheOption.value.trim())
-  return opts.filter((o) => o.value === '' || normaliser(o.label).includes(q))
+  // Recherche sur le nom affiché ET sur le nom fr d'origine.
+  return opts.filter((o) => o.value === '' || normaliser(libelleOption(o)).includes(q) || normaliser(o.label).includes(q))
 }
 
 watch(
@@ -194,9 +213,9 @@ const appliquer = () => {
 // Libellé lisible de la valeur choisie pour une étape donnée
 const libelleChoix = (etape: Etape): string => {
   const valeur = selections.value[etape.cle]
-  if (etape.type === 'texte') return valeur || 'Aucun'
+  if (etape.type === 'texte') return valeur || t('experts.sur_mesure.aucun')
   const opt = etape.options?.find((o) => o.value === valeur)
-  return opt?.label ?? 'Peu importe'
+  return opt ? libelleOption(opt) : t('experts.commun.peu_importe')
 }
 
 // Au moins un critère réellement sélectionné
@@ -217,8 +236,8 @@ onBeforeUnmount(() => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Trouver un(e) expert(e) sur mesure"
-    sous-titre="Affinez vos critères étape par étape pour identifier le profil idéal"
+    :titre="t('experts.sur_mesure.titre')"
+    :sous-titre="t('experts.sur_mesure.sous_titre')"
     icone="fa-solid fa-wand-magic-sparkles"
     @update:model-value="!$event && fermer()"
   >
@@ -229,9 +248,9 @@ onBeforeUnmount(() => {
       <p class="inline-flex w-fit items-center gap-2 rounded-full bg-af-chocolat/10 px-4 py-1.5 text-[14px]/[1.4] text-af-corps">
         <font-awesome-icon v-if="chargementCompte" icon="fa-solid fa-spinner" class="animate-spin text-af-chocolat" />
         <template v-else>
-          <strong class="font-bold text-af-chocolat">{{ nombreCorrespondances ?? '-' }}</strong>
-          expert{{ (nombreCorrespondances ?? 0) > 1 ? 's' : '' }}
-          correspond{{ (nombreCorrespondances ?? 0) > 1 ? 'ent' : '' }} à vos critères
+          <i18n-t scope="global" keypath="experts.sur_mesure.compteur" tag="span" :plural="nombreCorrespondances ?? 0">
+            <template #nombre><strong class="font-bold text-af-chocolat">{{ nombreCorrespondances ?? '-' }}</strong></template>
+          </i18n-t>
         </template>
       </p>
 
@@ -282,19 +301,19 @@ onBeforeUnmount(() => {
                     @click="editerEtape(index)"
                   >
                     <div>
-                      <p class="text-xs font-medium text-af-atone-2 uppercase tracking-wider">{{ etape.titre }}</p>
+                      <p class="text-xs font-medium text-af-atone-2 uppercase tracking-wider">{{ t(etape.titre) }}</p>
                       <p class="text-sm font-semibold text-af-encre">{{ libelleChoix(etape) }}</p>
                     </div>
                     <span class="text-xs text-af-chocolat font-medium opacity-0 group-hover/edit:opacity-100 transition">
-                      Modifier
+                      {{ t('commun.actions.modifier') }}
                     </span>
                   </button>
                 </div>
 
                 <!-- Étape active -->
                 <div v-else class="pt-0.5">
-                  <h4 class="text-base font-bold text-af-encre">{{ etape.titre }}</h4>
-                  <p class="text-sm text-af-atone mb-3">{{ etape.sousTitre }}</p>
+                  <h4 class="text-base font-bold text-af-encre">{{ t(etape.titre) }}</h4>
+                  <p class="text-sm text-af-atone mb-3">{{ t(etape.sousTitre) }}</p>
 
                   <!-- Choix par options -->
                   <div v-if="etape.type === 'options'">
@@ -303,7 +322,7 @@ onBeforeUnmount(() => {
                       <input
                         v-model="rechercheOption"
                         type="search"
-                        placeholder="Rechercher un territoire…"
+                        :placeholder="t('experts.sur_mesure.rechercher_territoire')"
                         class="w-full pl-10 pr-4 py-2.5 bg-af-fond border border-af-bordure rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-af-chocolat focus:border-transparent transition"
                       />
                       <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-af-atone-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -325,10 +344,10 @@ onBeforeUnmount(() => {
                           : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat hover:bg-af-fond'"
                         @click="choisirOption(etape, opt.value)"
                       >
-                        {{ opt.label }}
+                        {{ libelleOption(opt) }}
                       </button>
                       <p v-if="optionsVisibles(etape).length === 0" class="text-sm text-af-atone-2 py-2">
-                        Aucun territoire ne correspond à « {{ rechercheOption }} ».
+                        {{ t('experts.sur_mesure.aucun_territoire', { terme: rechercheOption }) }}
                       </p>
                     </div>
                   </div>
@@ -338,7 +357,7 @@ onBeforeUnmount(() => {
                     <input
                       v-model="selections[etape.cle]"
                       type="text"
-                      :placeholder="etape.placeholder"
+                      :placeholder="etape.placeholder ? t(etape.placeholder) : undefined"
                       class="w-full px-4 py-3 bg-af-fond border border-af-bordure rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-af-chocolat focus:border-transparent transition"
                       @keyup.enter="avancer"
                     />
@@ -348,7 +367,7 @@ onBeforeUnmount(() => {
                         class="px-5 py-2 rounded-lg text-sm font-semibold bg-af-degrade text-white hover:shadow-lg transition cursor-pointer"
                         @click="avancer"
                       >
-                        {{ selections[etape.cle] ? 'Valider' : 'Passer' }}
+                        {{ selections[etape.cle] ? t('commun.actions.valider') : t('experts.sur_mesure.passer') }}
                       </button>
                     </div>
                   </div>
@@ -365,14 +384,14 @@ onBeforeUnmount(() => {
         class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="reinitialiser"
       >
-        Réinitialiser les critères
+        {{ t('experts.sur_mesure.reinitialiser_criteres') }}
       </button>
       <AfricansBouton
         :desactive="chargementCompte"
         icone="fa-solid fa-arrow-right"
         @click="appliquer"
       >
-        {{ aDesCriteres ? `Voir ${nombreCorrespondances ?? ''} résultat${(nombreCorrespondances ?? 0) > 1 ? 's' : ''}` : 'Voir tous les experts' }}
+        {{ aDesCriteres ? t('experts.sur_mesure.voir_resultats', { n: nombreCorrespondances ?? '' }, nombreCorrespondances ?? 0) : t('experts.sur_mesure.voir_tous') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

@@ -31,11 +31,18 @@ const props = defineProps<{
 }>()
 
 const { listerSections, listerPays, listerGenres, chargement } = useStationsRadio()
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const libelle = useLibelleMedia()
 // Référentiel de FILTRE (US3) : seulement ce qui est réellement déclaré.
 const { listerThematiquesDisponibles } = useMediaSupport()
 
 const sections = ref<StationSection[]>([])
 const paysDisponibles = ref<string[]>([])
+const paysDisponiblesTries = computed(() => [...paysDisponibles.value].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 const genresDisponibles = ref<string[]>([])
 
 const propositionOuverte = ref(false)
@@ -51,9 +58,9 @@ const thematiquesDisponibles = ref<{ id: string, nom: string, nombre_supports: n
 const TYPES_PROGRAMME = ['Tous les types', 'Nationales', 'Local', 'International']
 
 /** Les deux autres applications de l'univers Africamood. */
-const AUTRES_MEDIAS = [
-  { libelle: 'Télévision africaine', to: '/medias/tele', icone: 'fa-solid fa-tv' },
-  { libelle: 'Vidafrica', to: '/vidafrica', icone: 'fa-solid fa-video' }]
+const AUTRES_MEDIAS = computed(() => [
+  { libelle: t('media.autres_medias.tele'), to: '/medias/tele', icone: 'fa-solid fa-tv' },
+  { libelle: 'Vidafrica', to: '/vidafrica', icone: 'fa-solid fa-video' }])
 
 const typeSelectionne = ref('Tous les types')
 const paysSelectionne = ref('Tous les territoires')
@@ -121,17 +128,17 @@ onMounted(async () => {
       <AfricansFilAriane
         :segments="[
           { libelle: 'Africamood', vers: '/medias' },
-          { libelle: 'Radios', vers: '/medias/radios' },
+          { libelle: t('media.nav.radios'), vers: '/medias/radios' },
           { libelle: segment }]"
       >
         <template #centre>
           <p v-if="totalStations > 0" class="text-base font-bold text-af-encre">
-            {{ totalStations }} station{{ totalStations > 1 ? 's' : '' }}
+            {{ t('media.stations', totalStations) }}
           </p>
         </template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="propositionOuverte = true">
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -159,7 +166,7 @@ onMounted(async () => {
 
         <div v-if="encoreDesStations" class="flex justify-center">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-arrow-down" @click="chargerSections(page + 1)">
-            Voir plus de stations
+            {{ t('media.vitrine_stations_radio.voir_plus') }}
           </AfricansBouton>
         </div>
       </template>
@@ -170,10 +177,10 @@ onMounted(async () => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-radio" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ filtresActifs ? 'Aucune station ne correspond à ces filtres' : videTitre }}
+          {{ filtresActifs ? t('media.vitrine_stations_radio.aucune_filtre') : videTitre }}
         </p>
         <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
-          {{ filtresActifs ? 'Essayez d’élargir votre recherche.' : videTexte }}
+          {{ filtresActifs ? t('media.vitrine_stations_radio.elargir') : videTexte }}
         </p>
         <AfricansBouton
           v-if="filtresActifs"
@@ -182,45 +189,46 @@ onMounted(async () => {
           icone="fa-solid fa-rotate-left"
           @click="reinitialiserFiltres"
         >
-          Réinitialiser les filtres
+          {{ t('media.vitrine_stations_radio.reinitialiser_filtres') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiserFiltres">
+      <AfricansPanneau :titre="t('media.vitrine_stations_radio.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiserFiltres">
         <div class="flex flex-col gap-4">
-          <AfricansChamp v-model="typeSelectionne" libelle="Type de programme" type="select">
-            <option v-for="t in TYPES_PROGRAMME" :key="t" :value="t">{{ t }}</option>
+          <AfricansChamp v-model="typeSelectionne" :libelle="t('media.vitrine_stations_radio.type_programme')" type="select">
+            <option v-for="typ in TYPES_PROGRAMME" :key="typ" :value="typ">{{ typ === 'Tous les types' ? t('media.vitrine_stations_radio.tous_types') : libelle('type_station', typ) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="paysSelectionne" libelle="Territoire" type="select">
-            <option value="Tous les territoires">Tous les territoires</option>
-            <option v-for="p in paysDisponibles" :key="p" :value="p">{{ p }}</option>
+          <AfricansChamp v-model="paysSelectionne" :libelle="t('commun.general.territoire')" type="select">
+            <option value="Tous les territoires">{{ t('media.media_filters.tous_territoires') }}</option>
+            <option v-for="p in paysDisponiblesTries" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="genreSelectionne" libelle="Genre" type="select">
-            <option value="Tous les genres">Tous les genres</option>
+          <AfricansChamp v-model="genreSelectionne" :libelle="t('media.media_filters.genre')" type="select">
+            <option value="Tous les genres">{{ t('media.media_filters.tous_genres') }}</option>
             <option v-for="g in genresDisponibles" :key="g" :value="g">{{ g }}</option>
           </AfricansChamp>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Contribuer" icone="fa-solid fa-plus">
+      <AfricansPanneau :titre="t('media.vitrine_stations_radio.contribuer')" icone="fa-solid fa-plus">
         <div class="flex flex-col gap-3">
           <p class="text-[14px]/[1.4] text-af-corps">
-            Toute proposition part en attente de validation.
+            {{ t('media.vitrine_stations_radio.attente_validation') }}
           </p>
           <AfricansBouton pleine-largeur icone="fa-solid fa-plus" @click="propositionOuverte = true">
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </AfricansBouton>
           <AfricansBouton pleine-largeur variante="secondaire" icone="fa-solid fa-shield-halved" @click="reglesOuvertes = true">
-            Règles de contenu
+            {{ t('media.nav.regles_contenu') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Aussi dans Africamood" icone="fa-solid fa-photo-film">
+      <AfricansPanneau :titre="t('media.autres_medias.titre')" icone="fa-solid fa-photo-film">
+
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_MEDIAS" :key="lien.to">
             <NuxtLink

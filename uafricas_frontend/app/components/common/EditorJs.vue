@@ -26,7 +26,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   id: 'editorjs',
-  placeholder: 'Commencez à écrire votre contenu...',
   tools: () => ['header', 'list', 'paragraph', 'quote', 'code', 'delimiter', 'embed', 'table', 'link', 'marker', 'inlineCode', 'underline'],
   readOnly: false,
   autofocus: false,
@@ -45,6 +44,8 @@ const emit = defineEmits<{
 // à chaque frappe (ce qui ferait sauter le curseur / perdre le focus).
 let majInterne = false
 
+const { t } = useI18n()
+
 const {
   isReady,
   isLoading,
@@ -55,7 +56,8 @@ const {
   toggleReadOnly
 } = useEditorJs({
   holderId: props.id,
-  placeholder: props.placeholder,
+  // Repli traduit : une valeur par défaut de `withDefaults` serait figée.
+  placeholder: props.placeholder ?? t('coquille.editeur.placeholder'),
   data: props.modelValue,
   tools: props.tools,
   readOnly: props.readOnly,

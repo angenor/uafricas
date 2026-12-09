@@ -18,6 +18,7 @@ definePageMeta({
 
 const { obtenirArbreComplet, creerPersonne, creerLien, modifierPersonne, supprimerPersonne } = useArbreGenealogique()
 const { calculerLayout, calculerIncompletude, compterBranchesIncompletes } = useLayoutArbre()
+const { t } = useI18n()
 
 // ─── État arbre ──────────────────────────────────────────────────────
 
@@ -103,7 +104,7 @@ const charger = async () => {
       }
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || 'Erreur lors du chargement de l\'arbre'
+    erreur.value = e?.data?.error || t('arbre.visualisation.erreur_chargement')
   } finally {
     chargement.value = false
   }
@@ -249,7 +250,7 @@ const surPersonneAjoutee = async (form: CreerPersonneForm, typeLien: TypeLien) =
     // 1. Créer la personne
     const reponseCreation = await creerPersonne(form)
     if (!reponseCreation.success || !reponseCreation.data) {
-      erreurMutation.value = reponseCreation.error || 'Erreur lors de la création'
+      erreurMutation.value = reponseCreation.error || t('arbre.visualisation.erreur_creation')
       return
     }
 
@@ -289,11 +290,11 @@ const surPersonneAjoutee = async (form: CreerPersonneForm, typeLien: TypeLien) =
       // Mapper les erreurs backend
       const errBackend = reponseLien.error || ''
       if (errBackend.includes('circulaire') || errBackend.includes('cycle')) {
-        erreurMutation.value = 'Ce lien créerait un cycle dans l\'arbre (une personne ne peut pas être son propre ancêtre)'
+        erreurMutation.value = t('arbre.assistant.erreurs.boucle')
       } else if (errBackend.includes('existe déjà')) {
-        erreurMutation.value = 'Un lien de ce type existe déjà entre ces deux personnes'
+        erreurMutation.value = t('arbre.assistant.erreurs.lien_existant')
       } else {
-        erreurMutation.value = errBackend || 'Erreur lors de la création du lien'
+        erreurMutation.value = errBackend || t('arbre.assistant.erreurs.creation_lien')
       }
       return
     }
@@ -310,7 +311,7 @@ const surPersonneAjoutee = async (form: CreerPersonneForm, typeLien: TypeLien) =
       selectedId.value = nouveauRattachementId
     }
   } catch (e: any) {
-    erreurMutation.value = e?.data?.error || 'Connexion perdue. Veuillez réessayer.'
+    erreurMutation.value = e?.data?.error || t('arbre.assistant.erreurs.connexion')
   } finally {
     mutationEnCours.value = false
   }
@@ -351,7 +352,7 @@ const surPersonneModifiee = async (form: CreerPersonneForm) => {
   try {
     const reponse = await modifierPersonne(personneCourante.value.personne_id, form)
     if (!reponse.success) {
-      erreurMutation.value = reponse.error || 'Erreur lors de la modification'
+      erreurMutation.value = reponse.error || t('arbre.visualisation.erreur_modification')
       return
     }
 
@@ -362,7 +363,7 @@ const surPersonneModifiee = async (form: CreerPersonneForm) => {
     const noeudMaj = graphe.value.get(personneCourante.value.id)
     if (noeudMaj) personneCourante.value = noeudMaj
   } catch (e: any) {
-    erreurMutation.value = e?.data?.error || 'Connexion perdue. Veuillez réessayer.'
+    erreurMutation.value = e?.data?.error || t('arbre.assistant.erreurs.connexion')
   } finally {
     mutationEnCours.value = false
   }
@@ -377,7 +378,7 @@ const surPersonneSupprimee = async () => {
   try {
     const reponse = await supprimerPersonne(personneCourante.value.personne_id)
     if (!reponse.success) {
-      erreurMutation.value = reponse.error || 'Erreur lors de la suppression'
+      erreurMutation.value = reponse.error || t('arbre.visualisation.erreur_suppression')
       return
     }
 
@@ -392,7 +393,7 @@ const surPersonneSupprimee = async () => {
 
     await rechargerArbre()
   } catch (e: any) {
-    erreurMutation.value = e?.data?.error || 'Connexion perdue. Veuillez réessayer.'
+    erreurMutation.value = e?.data?.error || t('arbre.assistant.erreurs.connexion')
   } finally {
     mutationEnCours.value = false
   }
@@ -435,7 +436,7 @@ onMounted(charger)
     <div v-if="chargement" class="flex flex-1 items-center justify-center">
       <div class="text-center">
         <div class="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-stone-200 border-t-[var(--color-custom-chocolat)]" />
-        <p class="text-stone-500">Chargement de l'arbre...</p>
+        <p class="text-stone-500">{{ t('arbre.visualisation.chargement') }}</p>
       </div>
     </div>
 
@@ -447,7 +448,7 @@ onMounted(charger)
           class="rounded-lg bg-[var(--color-custom-chocolat)] px-6 py-2 text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
           @click="reessayer"
         >
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </button>
       </div>
     </div>
@@ -458,14 +459,14 @@ onMounted(charger)
         <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-stone-100">
           <font-awesome-icon :icon="['fas', 'tree']" class="text-3xl text-stone-400" />
         </div>
-        <h2 class="mb-2 text-xl font-semibold text-stone-700">Votre arbre est vide</h2>
-        <p class="mb-6 text-stone-500">Laissez-vous guider par l'assistant pour le construire pas à pas.</p>
+        <h2 class="mb-2 text-xl font-semibold text-stone-700">{{ t('arbre.index.arbre_vide') }}</h2>
+        <p class="mb-6 text-stone-500">{{ t('arbre.visualisation.vide_texte') }}</p>
         <button
           class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-custom-green)] px-6 py-2.5 font-semibold text-white transition-opacity hover:opacity-90"
           @click="assistantOuvert = true"
         >
           <font-awesome-icon :icon="['fas', 'seedling']" />
-          Construire mon arbre avec l'assistant
+          {{ t('arbre.visualisation.construire_assistant') }}
         </button>
       </div>
     </div>
@@ -537,7 +538,7 @@ onMounted(charger)
       @click="assistantOuvert = true"
     >
       <font-awesome-icon :icon="['fas', 'seedling']" />
-      Assistant
+      {{ t('arbre.visualisation.assistant') }}
     </button>
   </div>
 </template>

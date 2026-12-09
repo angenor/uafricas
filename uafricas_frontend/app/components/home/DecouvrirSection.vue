@@ -3,10 +3,10 @@
     <div class="mx-auto max-w-af-conteneur px-6">
       <header class="flex flex-col items-center gap-3 text-center">
         <h2 class="text-[28px]/[1.4] font-bold text-af-chocolat sm:text-[36px]/[1.4] lg:text-[40px]/[1.4]">
-          Découvrir AfricanS
+          {{ $t('coquille.barre.decouvrir') }}
         </h2>
         <p class="max-w-3xl text-[16px]/[1.4] text-af-corps sm:text-[20px]/[1.4]">
-          Apprenez-en plus sur notre organisation, notre mission et comment nous rejoindre.
+          {{ $t('accueil.decouvrir.intro') }}
         </p>
       </header>
 
@@ -22,9 +22,9 @@
             class="mb-2 size-8 text-af-chocolat transition group-hover:scale-110"
           />
           <h3 class="text-[16px]/[1.4] font-bold text-af-encre transition group-hover:text-af-chocolat">
-            {{ item.titre }}
+            {{ $t(item.titre) }}
           </h3>
-          <p class="text-[12px]/[1.4] text-af-corps">{{ item.description }}</p>
+          <p class="text-[12px]/[1.4] text-af-corps">{{ $t(item.description) }}</p>
         </NuxtLink>
       </div>
     </div>
@@ -32,35 +32,36 @@
 </template>
 
 <script setup lang="ts">
+// `titre` et `description` sont des CLÉS de traduction.
 const ITEMS = [
   {
     icone: 'fa-solid fa-rocket',
-    titre: 'Notre mission',
-    description: 'Promouvoir les valeurs africaines et afro-descendantes pour un développement durable.',
+    titre: 'accueil.decouvrir.mission.titre',
+    description: 'accueil.decouvrir.mission.description',
     vers: '/a-propos/mission',
   },
   {
     icone: 'fa-solid fa-landmark',
-    titre: 'Gouvernance',
-    description: "Engager les citoyens africains dans l'amélioration de la gouvernance politique et sociale.",
+    titre: 'accueil.decouvrir.gouvernance.titre',
+    description: 'accueil.decouvrir.gouvernance.description',
     vers: '/universite/gouvernance',
   },
   {
     icone: 'fa-solid fa-handshake',
-    titre: 'Nos partenaires',
-    description: 'Découvrez les organisations qui soutiennent notre mission panafricaine.',
+    titre: 'accueil.decouvrir.partenaires.titre',
+    description: 'accueil.decouvrir.partenaires.description',
     vers: '/a-propos/partenaires',
   },
   {
     icone: 'fa-solid fa-circle-info',
-    titre: 'FAQ',
-    description: 'Retrouvez les réponses aux questions les plus fréquemment posées.',
+    titre: 'accueil.decouvrir.faq.titre',
+    description: 'accueil.decouvrir.faq.description',
     vers: '/a-propos/faq',
   },
   {
     icone: 'fa-solid fa-envelope',
-    titre: 'Nous contacter',
-    description: 'Pour toute question, suggestion ou proposition de collaboration.',
+    titre: 'accueil.decouvrir.contact.titre',
+    description: 'accueil.decouvrir.contact.description',
     vers: '/a-propos/contact',
   },
 ]

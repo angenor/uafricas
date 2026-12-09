@@ -38,6 +38,7 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{ 'update:modelValue': [string[]] }>()
+const { t } = useI18n()
 
 const { listerReferentielsEdition } = useMediaSupport()
 
@@ -91,12 +92,12 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
   <div>
     <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
       <p :class="sombre ? 'text-sm text-gray-300' : 'text-sm text-af-corps'">
-        {{ unique ? 'Thématique de la chaîne' : 'Thématiques' }}
+        {{ unique ? t('media.selecteur_thematiques.thematique_chaine') : t('media.nav.thematiques') }}
         <span v-if="requis" class="text-af-live">*</span>
         <span class="text-af-atone">
           {{ unique
-            ? (modelValue.length ? '1 sélectionnée' : 'aucune')
-            : `${modelValue.length} sélectionnée${modelValue.length > 1 ? 's' : ''}` }}
+            ? (modelValue.length ? t('media.selecteur_thematiques.une_selectionnee') : t('media.selecteur_thematiques.aucune'))
+            : t('media.selecteur_thematiques.selectionnees', modelValue.length) }}
         </span>
       </p>
       <button
@@ -106,14 +107,14 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
         :class="sombre ? 'text-gray-400 hover:text-white' : 'text-af-atone hover:text-af-encre'"
         @click="viderSelection"
       >
-        Tout décocher
+        {{ t('media.barre_filtres_support.tout_decocher') }}
       </button>
     </div>
 
     <input
       v-model="recherche"
       type="search"
-      placeholder="Filtrer les thématiques…"
+      :placeholder="t('media.selecteur_thematiques.filtrer')"
       :disabled="disabled"
       class="w-full rounded-lg px-3 py-2 text-sm mb-3 border outline-none transition-colors disabled:opacity-50"
       :class="sombre
@@ -147,14 +148,15 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
         v-if="!filtrees.length"
         :class="sombre ? 'text-sm text-af-atone' : 'text-sm text-af-atone'"
       >
-        Aucune thématique ne correspond à cette recherche.
+        {{ t('media.selecteur_thematiques.aucune_recherche') }}
       </p>
     </div>
 
     <p v-if="enDefaut" class="text-xs text-af-live mt-2">
       {{ unique
-        ? 'Une chaîne thématique doit désigner sa thématique.'
-        : 'Un support publié doit porter au moins une thématique.' }}
+        ? t('media.selecteur_thematiques.requis_unique')
+        : t('media.selecteur_thematiques.requis') }}
+
     </p>
   </div>
 </template>

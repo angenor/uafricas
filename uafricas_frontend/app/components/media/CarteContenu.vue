@@ -24,6 +24,7 @@ withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{ lire: [] }>()
+const { t } = useI18n()
 </script>
 
 <template>
@@ -36,7 +37,7 @@ const emit = defineEmits<{ lire: [] }>()
       type="button"
       class="relative w-full aspect-video rounded-lg overflow-hidden bg-af-fond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
       :class="enLecture ? 'ring-2 ring-af-chocolat' : ''"
-      :aria-label="`Lire ${titre}`"
+      :aria-label="t('media.carte_contenu.lire', { titre })"
       @click="emit('lire')"
     >
       <img
@@ -64,7 +65,8 @@ const emit = defineEmits<{ lire: [] }>()
         v-if="aLaUne"
         class="absolute top-2 left-2 rounded bg-af-chocolat text-white text-[10px] font-bold px-1.5 py-0.5 uppercase"
       >
-        À la une
+        {{ t('media.vedette_plein_ecran.a_la_une') }}
+
       </span>
     </button>
 

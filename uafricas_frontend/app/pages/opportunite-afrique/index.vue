@@ -17,11 +17,18 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+// Nom de territoire affiché dans la langue courante (code ISO2 de la fiche).
+const nomTerritoire = useNomTerritoire()
+
 useHead({
-  title: 'Afripulse - Opportunités en Afrique | AfricanS',
+  title: () => t('opportunite.liste.titre_page'),
   meta: [
-    { name: 'description', content: 'Decouvrez les fiches territoires africains et leurs opportunites economiques, culturelles et sociales.' }],
+    { name: 'description', content: () => t('opportunite.liste.meta_description') }],
 })
+
+/** Libellé traduit d'une région (valeur brute si inconnue). */
+const libRegion = (region: string) => (cleRegion(region) ? t(cleRegion(region)) : region)
 
 const { chargement, listerFiches, listerRegions } = useOpportuniteAfrique()
 
@@ -107,7 +114,7 @@ onMounted(async () => {
       <AfricansBandeauModule
         titre="Afripulse"
         image="/images/africans/heros/hero-afripulse.jpg"
-        aide="C'est quoi Afripulse ?"
+        :aide="t('opportunite.liste.aide')"
         @aide="presentationOuverte = true"
       />
     </template>
@@ -116,16 +123,16 @@ onMounted(async () => {
       <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Afripulse' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            Explorez les territoires africains et leurs richesses
+            {{ t('opportunite.liste.accroche') }}
           </p>
         </template>
         <template #action>
           <AfricansBascule
             v-model="viewMode"
-            libelle="Mode d'affichage des territoires"
+            :libelle="t('opportunite.liste.mode_affichage')"
             :options="[
-              { valeur: 'grille', libelle: 'Grille', icone: 'fa-solid fa-table-cells-large' },
-              { valeur: 'carte', libelle: 'Carte', icone: 'fa-solid fa-earth-africa' }]"
+              { valeur: 'grille', libelle: t('opportunite.liste.grille'), icone: 'fa-solid fa-table-cells-large' },
+              { valeur: 'carte', libelle: t('opportunite.liste.carte'), icone: 'fa-solid fa-earth-africa' }]"
           />
         </template>
       </AfricansFilAriane>
@@ -148,8 +155,8 @@ onMounted(async () => {
           <AfricansCarteTerritoire
             v-for="pays in paysList"
             :key="pays.id"
-            :nom="pays.nom"
-            :region="pays.region"
+            :nom="nomTerritoire(pays.nom, pays.code)"
+            :region="libRegion(pays.region)"
             :devise="pays.slogan || undefined"
             :capitale="pays.capitale || undefined"
             :population="pays.population || undefined"
@@ -165,7 +172,7 @@ onMounted(async () => {
         <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">
-            {{ aucunFiltreActif ? 'Aucun territoire publié pour le moment' : 'Aucun territoire ne correspond à vos critères' }}
+            {{ aucunFiltreActif ? t('opportunite.liste.aucun_territoire') : t('opportunite.liste.aucune_correspondance') }}
           </p>
           <AfricansBouton
             v-if="!aucunFiltreActif"
@@ -174,7 +181,7 @@ onMounted(async () => {
             icone="fa-solid fa-rotate-right"
             @click="resetFilters"
           >
-            Réinitialiser les filtres
+            {{ t('opportunite.liste.reinitialiser_filtres') }}
           </AfricansBouton>
         </div>
       </template>
@@ -190,20 +197,20 @@ onMounted(async () => {
     <!-- Zone `filtres` du gabarit, pas le rail : sous 1280 px le rail passe
          sous la grille, et les filtres arrivaient après les territoires filtrés. -->
     <template #filtres>
-      <AfricansRecherche v-model="searchTerm" placeholder="Territoire, région, pays…" />
+      <AfricansRecherche v-model="searchTerm" :placeholder="t('opportunite.liste.recherche_placeholder')" />
 
       <!-- La maquette montre aussi un filtre « Langues » : `listerFiches` n'a
            pas de paramètre correspondant, et le poser ici ne filtrerait rien.
            Il est omis plutôt que rendu inerte. -->
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" en-ligne-sous-xl @action="resetFilters">
+      <AfricansPanneau :titre="t('opportunite.liste.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" en-ligne-sous-xl @action="resetFilters">
         <div class="flex flex-wrap items-center gap-3">
-          <AfricansChamp v-model="selectedRegion" libelle="Régions" type="select" libelle-discret class="max-xl:w-48 xl:w-full">
-            <option value="">Toutes les régions</option>
-            <option v-for="region in regions" :key="region" :value="region">{{ region }}</option>
+          <AfricansChamp v-model="selectedRegion" :libelle="t('opportunite.liste.regions')" type="select" libelle-discret class="max-xl:w-48 xl:w-full">
+            <option value="">{{ t('opportunite.liste.toutes_regions') }}</option>
+            <option v-for="region in regions" :key="region" :value="region">{{ libRegion(region) }}</option>
           </AfricansChamp>
           <!-- En barre compacte, l'en-tête du panneau et son action sont masqués. -->
           <button type="button" class="text-[12px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70 xl:hidden" @click="resetFilters">
-            Réinitialiser
+            {{ t('commun.actions.reinitialiser') }}
           </button>
         </div>
       </AfricansPanneau>
@@ -217,12 +224,12 @@ onMounted(async () => {
            Le rail ne devient une vraie colonne latérale qu'à partir de 1280 px ;
            en dessous il s'empile, d'où le `scrollIntoView` ci-dessous. -->
       <div v-if="viewMode === 'carte'" ref="ficheCarteRef" class="scroll-mt-24">
-        <AfricansPanneau titre="Territoire sélectionné" icone="fa-solid fa-map-pin">
+        <AfricansPanneau :titre="t('opportunite.liste.territoire_selectionne')" icone="fa-solid fa-map-pin">
           <Transition name="af-glisser" mode="out-in">
             <div v-if="selectedMapPays" :key="selectedMapPays.id" class="flex flex-col gap-3">
               <AfricansCarteTerritoire
-                :nom="selectedMapPays.nom"
-                :region="selectedMapPays.region"
+                :nom="nomTerritoire(selectedMapPays.nom, selectedMapPays.code)"
+                :region="libRegion(selectedMapPays.region)"
                 :devise="selectedMapPays.slogan || undefined"
                 :capitale="selectedMapPays.capitale || undefined"
                 :population="selectedMapPays.population || undefined"
@@ -235,43 +242,42 @@ onMounted(async () => {
                 icone="fa-solid fa-arrow-right"
                 @click="navigateToDetail(selectedMapPays.id)"
               >
-                Voir la fiche territoire
+                {{ t('opportunite.liste.voir_fiche') }}
               </AfricansBouton>
             </div>
 
             <p v-else class="text-[14px]/[1.4] text-af-atone">
-              Cliquez sur un territoire coloré pour en afficher la fiche. Les territoires en gris
-              n'ont pas encore de fiche publiée.
+              {{ t('opportunite.liste.aide_carte') }}
             </p>
           </Transition>
         </AfricansPanneau>
       </div>
 
-      <AfricansPanneau v-if="viewMode === 'carte'" titre="Légende" icone="fa-solid fa-map-pin">
+      <AfricansPanneau v-if="viewMode === 'carte'" :titre="t('opportunite.liste.legende')" icone="fa-solid fa-map-pin">
         <ul class="flex flex-col gap-2">
           <li v-for="region in regionsAffichees" :key="region" class="flex items-center gap-2 text-[12px]/[1.4]">
             <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: COULEURS_REGION[region] }" />
-            {{ region }}
+            {{ libRegion(region) }}
           </li>
           <li class="flex items-center gap-2 text-[12px]/[1.4]">
             <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: COULEUR_SELECTION }" />
-            Sélectionné
+            {{ t('opportunite.liste.selectionne') }}
           </li>
           <li class="flex items-center gap-2 text-[12px]/[1.4]">
             <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: COULEUR_SANS_FICHE }" />
-            Fiche non disponible
+            {{ t('opportunite.liste.fiche_non_disponible') }}
           </li>
         </ul>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('opportunite.liste.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">
-            <dt class="text-[14px]/[1.4] font-bold">Territoires</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('opportunite.liste.stat_territoires') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ totalPays }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Contributions</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('opportunite.liste.stat_contributions') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">
               {{ paysList.reduce((n, p) => n + (Number(p.nombre_contributions) || 0), 0) }}
             </dd>

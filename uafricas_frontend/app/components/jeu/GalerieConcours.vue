@@ -1,13 +1,13 @@
 <template>
   <div>
     <p v-if="!elements.length" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-      Aucune photo publiée pour l'instant.
+      {{ t('jeu.galerie.aucune') }}
     </p>
     <ul v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" role="list">
       <li v-for="p in elements" :key="p.id">
         <figure class="overflow-hidden rounded-[10px] border border-af-bordure bg-af-surface">
           <div class="relative">
-            <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? 'Photo du concours'" class="aspect-square w-full object-cover" loading="lazy">
+            <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? t('jeu.galerie.photo_alt')" class="aspect-square w-full object-cover" loading="lazy">
             <!-- Mode classé (après les résultats) : rang sur la photo. -->
             <span
               v-if="classee(p) && p.rang && !p.sous_seuil"
@@ -23,7 +23,7 @@
             <template v-if="classee(p)">
               <span class="text-[12px]/[1.3] font-bold text-af-corps">{{ p.auteur.prenom }} {{ p.auteur.nom }}</span>
               <span v-if="p.taux != null" class="text-[12px]/[1.3] text-af-atone">
-                {{ p.sous_seuil ? 'Hors classement' : `${p.taux} % de duels gagnés` }} · {{ p.duels }} duel{{ (p.duels ?? 0) > 1 ? 's' : '' }}
+                {{ p.sous_seuil ? t('jeu.galerie.hors_classement') : t('jeu.mes_participations.taux', { taux: p.taux }) }} · {{ t('jeu.galerie.duels', p.duels ?? 0) }}
               </span>
             </template>
           </figcaption>
@@ -48,6 +48,7 @@ defineProps<{
   concoursId?: string
 }>()
 
+const { t } = useI18n()
 const userStore = useUserStore()
 const connecte = computed(() => !!userStore.accessToken)
 

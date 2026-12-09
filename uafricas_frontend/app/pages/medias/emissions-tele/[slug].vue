@@ -15,13 +15,14 @@ definePageMeta({ layout: false })
  *
  * Tailwind v4 pur : page publique, aucune classe daisyUI (principe VI).
  */
-import { LIBELLES_CADENCE } from '~/composables/useMediaEmissions'
 
 const route = useRoute()
 const slug = route.params.slug as string
 
 const { obtenirEmission } = useMediaEmissions()
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
 
 const { data: emission, pending: chargement } = await useAsyncData(
   `emission-tele-${slug}`,
@@ -36,9 +37,9 @@ const lienChaine = computed(() =>
 )
 
 const filAriane = computed(() => [
-  { libelle: 'Médias', vers: '/medias' },
-  { libelle: 'Télévision', vers: '/medias/tele' },
-  { libelle: emission.value?.titre || 'Programme' },
+  { libelle: t('media.nav.medias'), vers: '/medias' },
+  { libelle: t('media.nav.television'), vers: '/medias/tele' },
+  { libelle: emission.value?.titre || t('media.bandeau_diffusion.programme') },
 ])
 
 // ── SEO / Open Graph ──────────────────────────────────────────────
@@ -46,12 +47,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/medias/emissions-tele/${slug}`
 const imageOg = computed(() => emission.value?.image_couverture_url || '')
 const descriptionOg = computed(() =>
-  (emission.value?.description || `Programme ${emission.value?.titre ?? ''}`).slice(0, 200),
+  (emission.value?.description || t('media.page_emission.description_defaut', { titre: emission.value?.titre ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!emission.value) return {}
-  const titre = `${emission.value.titre}, Télévision | UAfricas`
+  const titre = t('media.page_emission.meta_titre', { titre: emission.value.titre, famille: t('media.nav.television') })
   return {
     title: titre,
     meta: [
@@ -87,12 +88,12 @@ useHead(() => {
       class="flex flex-col items-center justify-center py-24 px-4 text-center"
     >
       <font-awesome-icon :icon="['fas', 'tv']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-encre mb-2">Programme introuvable</h1>
+      <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('media.page_emission.introuvable') }}</h1>
       <p class="text-af-corps mb-4">
-        Ce programme n'existe pas, ou n'est pas publié.
+        {{ t('media.page_emission.introuvable_texte') }}
       </p>
       <NuxtLink to="/medias/tele" class="font-bold text-af-chocolat hover:underline">
-        &#8592; Retour à la télévision
+        &#8592; {{ t('media.page_chaine.retour') }}
       </NuxtLink>
     </div>
 
@@ -124,11 +125,11 @@ useHead(() => {
               {{ emission.support?.nom }}
             </NuxtLink>
             <span v-else-if="emission.support">{{ emission.support.nom }}</span>
-            <span>· {{ emission.nombre_episodes }} vidéo{{ emission.nombre_episodes > 1 ? 's' : '' }}</span>
+            <span>· {{ t('media.videos', emission.nombre_episodes) }}</span>
             <!-- La périodicité n'est PLUS masquée quand elle vaut « ponctuelle » :
                  « Non périodique » est une information sur le rythme, pas une
                  absence d'information (FR-044, US5-3). -->
-            <span>· {{ LIBELLES_CADENCE[emission.cadence] || emission.cadence }}</span>
+            <span>· {{ libelle('cadence', emission.cadence) }}</span>
             <span v-if="emission.theme_phare">· {{ emission.theme_phare.nom }}</span>
           </p>
           <CommonTexteRepliable
@@ -163,7 +164,7 @@ useHead(() => {
       -->
       <div class="mb-4">
         <p class="text-xs uppercase tracking-wide text-af-atone mb-2">
-          Réactions au programme
+          {{ t('media.page_emission.reactions') }}
         </p>
         <MediaReactionsBar
           type-media="emission_tele"
@@ -195,7 +196,8 @@ useHead(() => {
            Un programme sans aucun épisode publié RESTE consultable (FR-033) et
            le dit explicitement : il renvoyait un 404 avant la feature 010. -->
       <p v-if="!emission.nombre_episodes" class="mb-12 text-sm text-af-atone">
-        Aucune vidéo n'est encore publiée pour ce programme.
+        {{ t('media.page_emission.vide_videos') }}
+
       </p>
       <div v-else class="mb-12">
         <MediaListeEpisodes

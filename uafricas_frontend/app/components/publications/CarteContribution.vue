@@ -14,11 +14,11 @@
              l'autre ferait circuler le préjugé tout seul. -->
         <div v-if="contribution.type === 'factcheck' && contribution.factcheck" class="grid gap-3 sm:grid-cols-2">
           <div class="rounded border-l-4 border-af-live bg-af-live/[0.06] px-3 py-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-live">Préjugé</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-live">{{ $t('publications.contribution.prejuge') }}</p>
             <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.factcheck.prejuge.titre }}</p>
           </div>
           <div class="rounded border-l-4 border-af-vert bg-af-vert/[0.06] px-3 py-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-vert">Réalité</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-vert">{{ $t('publications.contribution.realite') }}</p>
             <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.factcheck.contrePrejuge.titre }}</p>
           </div>
         </div>
@@ -29,9 +29,9 @@
         >
           <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-lightbulb" />
-            Objectif
+            {{ $t('publications.contribution.objectif') }}
           </p>
-          <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.proposition.objectif }}</p>
+          <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.proposition.objectifCle ? t(contribution.proposition.objectifCle) : contribution.proposition.objectif }}</p>
         </div>
 
         <div
@@ -40,17 +40,17 @@
         >
           <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-live">
             <font-awesome-icon icon="fa-solid fa-tag" />
-            {{ contribution.problematique.categorie }}
+            {{ contribution.problematique.categorieCle ? t(contribution.problematique.categorieCle) : contribution.problematique.categorie }}
           </p>
           <p v-if="contribution.problematique.urgence" class="mt-1 text-[14px]/[1.4] text-af-corps">
-            Urgence : {{ contribution.problematique.urgence }}
+            {{ $t('publications.contribution.urgence', { valeur: contribution.problematique.urgence }) }}
           </p>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <AfricansEtiquette v-if="contribution.verified" ton="vert">Vérifié</AfricansEtiquette>
+          <AfricansEtiquette v-if="contribution.verified" ton="vert">{{ $t('commun.etats.verifie') }}</AfricansEtiquette>
           <AfricansEtiquette v-if="contribution.problematique?.gravite">
-            Gravité : {{ contribution.problematique.gravite }}
+            {{ $t('publications.contribution.gravite', { valeur: contribution.problematique.gravite }) }}
           </AfricansEtiquette>
         </div>
       </div>
@@ -61,15 +61,15 @@
     <template #actions>
       <span class="flex items-center gap-2 text-af-atone">
         <font-awesome-icon icon="fa-solid fa-eye" />
-        {{ contribution.stats.vues }}
+        {{ formaterNombreCompact(contribution.stats.vues) }}
       </span>
       <span class="flex items-center gap-2 text-af-atone">
         <font-awesome-icon icon="fa-solid fa-thumbs-up" />
-        {{ contribution.stats.likes }}
+        {{ formaterNombreCompact(contribution.stats.likes) }}
       </span>
       <span class="flex items-center gap-2 text-af-atone">
         <font-awesome-icon icon="fa-solid fa-comment" />
-        {{ contribution.stats.commentaires }}
+        {{ formaterNombreCompact(contribution.stats.commentaires) }}
       </span>
       <NuxtLink
         :to="STYLES[contribution.type].vers"
@@ -91,6 +91,8 @@ import type { ContributionCitoyenne } from '~/types/gouvernance'
  * les compteurs sont affichés sans être actionnables.
  */
 const props = defineProps<{ contribution: ContributionCitoyenne }>()
+const { t } = useI18n()
+const { formaterDate, formaterNombreCompact } = useFormatLocale()
 
 const STYLES: Record<string, { label: string, vers: string }> = {
   factcheck: { label: 'FactCheck', vers: '/universite/gouvernance/factcheck' },
@@ -99,7 +101,7 @@ const STYLES: Record<string, { label: string, vers: string }> = {
 }
 
 const auteur = computed(() => ({
-  nom: `${props.contribution.auteur.prenom} ${props.contribution.auteur.nom}`.trim() || 'Anonyme',
+  nom: `${props.contribution.auteur.prenom} ${props.contribution.auteur.nom}`.trim() || t('publications.anonyme'),
   lieu: props.contribution.localisation?.pays || undefined,
 }))
 
@@ -107,6 +109,6 @@ const quand = computed(() => {
   const d = props.contribution.dateCreation instanceof Date
     ? props.contribution.dateCreation
     : new Date(props.contribution.dateCreation)
-  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+  return formaterDate(d, { day: 'numeric', month: 'short', year: 'numeric' })
 })
 </script>

@@ -24,12 +24,14 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Annuaire des membres | AfricanS',
+  title: () => t('profil.annuaire.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez tous les membres inscrits sur la plateforme AfricanS.',
+      content: () => t('profil.annuaire.description_page'),
     },
   ],
 })
@@ -65,10 +67,10 @@ const rechercheActive = ref('')
 const typeActif = ref('')
 const parPage = 12
 
-const typesMembres = [
-  { value: '', label: 'Tous les membres', icone: 'fa-solid fa-users' },
-  { value: 'expert', label: 'Experts', icone: 'fa-solid fa-briefcase' },
-  { value: 'biblio', label: 'Bibliothèques humaines', icone: 'fa-solid fa-book-open' }]
+const typesMembres = computed(() => [
+  { value: '', label: t('profil.annuaire.types.tous'), icone: 'fa-solid fa-users' },
+  { value: 'expert', label: t('profil.annuaire.types.experts'), icone: 'fa-solid fa-briefcase' },
+  { value: 'biblio', label: t('profil.annuaire.types.biblio'), icone: 'fa-solid fa-book-open' }])
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
 
@@ -202,21 +204,21 @@ onMounted(() => charger())
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Communauté"
-        sous-titre="Experts, bibliothèques humaines et passionnés du développement durable africain"
+        :titre="$t('profil.annuaire.titre')"
+        :sous-titre="$t('profil.annuaire.sous_titre')"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Communauté' }]">
+      <AfricansFilAriane :segments="[{ libelle: $t('profil.annuaire.titre') }]">
         <template #centre>
           <p v-if="total > 0" class="text-base font-bold text-af-encre">
-            {{ total }} membre{{ total > 1 ? 's' : '' }} inscrit{{ total > 1 ? 's' : '' }}
+            {{ $t('profil.annuaire.membres_inscrits', total) }}
           </p>
         </template>
         <template #action>
           <AfricansBouton v-if="estConnecte" variante="secondaire" icone="fa-solid fa-user-pen" vers="/mon-compte/profil">
-            Mon profil
+            {{ $t('profil.annuaire.mon_profil') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -250,8 +252,8 @@ onMounted(() => charger())
             </NuxtLink>
 
             <div v-if="membre.estExpert || membre.estBiblio" class="mt-3 flex flex-wrap justify-center gap-2">
-              <AfricansEtiquette v-if="membre.estExpert" ton="vert">Expert</AfricansEtiquette>
-              <AfricansEtiquette v-if="membre.estBiblio">Bibliothèque humaine</AfricansEtiquette>
+              <AfricansEtiquette v-if="membre.estExpert" ton="vert">{{ $t('profil.badges.expert') }}</AfricansEtiquette>
+              <AfricansEtiquette v-if="membre.estBiblio">{{ $t('profil.badges.biblio') }}</AfricansEtiquette>
             </div>
 
             <p
@@ -295,18 +297,18 @@ onMounted(() => charger())
             icone="fa-solid fa-arrow-down"
             @click="chargerSuite"
           >
-            Afficher plus de membres
+            {{ $t('profil.annuaire.afficher_plus') }}
           </AfricansBouton>
         </div>
 
         <p v-else-if="membres.length > parPage" class="text-center text-[14px]/[1.4] text-af-atone">
-          Vous avez vu les {{ total }} membres.
+          {{ $t('profil.annuaire.tout_vu', total) }}
         </p>
 
         <!-- Politesse envers les lecteurs d'écran : la liste s'allonge sans
              qu'aucun élément ne reçoive le focus, rien ne le signalerait. -->
         <p class="sr-only" role="status" aria-live="polite">
-          {{ membres.length }} membre{{ membres.length > 1 ? 's' : '' }} affiché{{ membres.length > 1 ? 's' : '' }} sur {{ total }}.
+          {{ $t('profil.annuaire.affiches_sur', { n: membres.length, total }, membres.length) }}
         </p>
       </template>
 
@@ -315,7 +317,7 @@ onMounted(() => charger())
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-users-slash" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ aucunFiltreActif ? 'Aucun membre inscrit pour le moment' : 'Aucun membre ne correspond à vos critères' }}
+          {{ aucunFiltreActif ? $t('profil.annuaire.vide_aucun') : $t('profil.annuaire.vide_filtre') }}
         </p>
         <AfricansBouton
           v-if="!aucunFiltreActif"
@@ -324,15 +326,15 @@ onMounted(() => charger())
           icone="fa-solid fa-rotate-left"
           @click="reinitialiser"
         >
-          Réinitialiser
+          {{ $t('commun.actions.reinitialiser') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansRecherche v-model="recherche" placeholder="Nom, fonction, ville…" />
+      <AfricansRecherche v-model="recherche" :placeholder="$t('profil.annuaire.recherche_placeholder')" />
 
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
+      <AfricansPanneau :titre="$t('profil.annuaire.filtres')" icone="fa-solid fa-sliders" :action-libelle="$t('commun.actions.reinitialiser')" @action="reinitialiser">
         <ul class="flex flex-col gap-1">
           <li v-for="t in typesMembres" :key="t.value">
             <button
@@ -351,14 +353,14 @@ onMounted(() => charger())
         </ul>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="$t('profil.annuaire.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">
-            <dt class="text-[14px]/[1.4] font-bold">Membres</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('profil.annuaire.stat_membres') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ total }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure pt-3">
-            <dt class="text-[14px]/[1.4] font-bold">Affichés</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('profil.annuaire.stat_affiches') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ membres.length }}</dd>
           </div>
         </dl>

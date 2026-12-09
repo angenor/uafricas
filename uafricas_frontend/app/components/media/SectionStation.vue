@@ -21,6 +21,7 @@ import type { StationSection } from '~/composables/useStationsRadio'
 const props = defineProps<{ section: StationSection }>()
 
 const { lire, estContenuCourant, enLecture } = useLecteurMedia()
+const { t } = useI18n()
 
 const lienStation = computed(() =>
   props.section.station.slug ? `/medias/stations/${props.section.station.slug}` : null,
@@ -43,7 +44,7 @@ const lireDirect = () => {
   lire({
     id: `direct-${props.section.station.id}`,
     type: 'station_radio',
-    titre: `${props.section.station.name}, en direct`,
+    titre: t('media.section_station.titre_direct', { nom: props.section.station.name }),
     support: props.section.station.name,
     supportSlug: props.section.station.slug,
     url: props.section.station.streamUrl,
@@ -111,7 +112,7 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
 
       <div class="flex shrink-0 items-center gap-3">
         <span class="hidden text-xs text-af-atone sm:block">
-          {{ section.totalEmissions }} programme{{ section.totalEmissions > 1 ? 's' : '' }}
+          {{ t('media.programmes', section.totalEmissions) }}
         </span>
 
         <!-- Le direct, offert au même rang que la page de la station (FR-016) -->
@@ -125,7 +126,7 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
           @click="lireDirect"
         >
           <font-awesome-icon :icon="['fas', directEnCours ? 'volume-high' : 'play']" />
-          <span class="hidden sm:inline">{{ directEnCours ? 'En direct' : 'Écouter le direct' }}</span>
+          <span class="hidden sm:inline">{{ directEnCours ? t('commun.etats.en_direct') : t('media.section_station.ecouter_direct') }}</span>
         </button>
       </div>
     </header>
@@ -168,7 +169,7 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
       />
     </div>
     <p v-else class="mt-6 px-1 text-sm text-af-atone">
-      Cette station n'a pas encore annoncé de programme.
+      {{ t('media.section_station.aucun_programme') }}
     </p>
 
     <!-- Jamais de disparition silencieuse (FR-008). -->
@@ -177,7 +178,7 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
       :to="lienStation"
       class="mt-4 inline-flex items-center gap-2 px-1 text-sm font-medium text-af-chocolat underline underline-offset-2 transition-colors hover:opacity-70"
     >
-      Voir les {{ section.totalEmissions }} programmes
+      {{ t('media.section_chaine.voir_tous_programmes', { n: section.totalEmissions }) }}
       <font-awesome-icon :icon="['fas', 'arrow-right']" class="h-3 w-3" />
     </NuxtLink>
 
@@ -206,7 +207,7 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
         @click="ouvrirSiConnecte(() => showIdee = true)"
       >
         <font-awesome-icon :icon="['fas', 'lightbulb']" />
-        Proposer une idée
+        {{ t('media.actions.proposer_idee') }}
       </button>
       <button
         type="button"
@@ -214,7 +215,8 @@ const ouvrirSiConnecte = (ouvrir: () => void) => {
         @click="ouvrirSiConnecte(() => showAnimation = true)"
       >
         <font-awesome-icon :icon="['fas', 'microphone']" />
-        Demander à animer
+        {{ t('media.actions.demander_animer') }}
+
       </button>
       <MediaSignalerBouton
         type-media="station_radio"

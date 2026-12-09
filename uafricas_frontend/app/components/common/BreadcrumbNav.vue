@@ -1,5 +1,5 @@
 <template>
-  <nav class="flex" aria-label="Fil d'Ariane">
+  <nav class="flex" :aria-label="t('coquille.fil_ariane.aria')">
     <ol role="list" class="flex items-center space-x-2">
       <!-- Home -->
       <li>
@@ -20,7 +20,7 @@
                 clip-rule="evenodd"
               />
             </svg>
-            <span class="sr-only">Accueil</span>
+            <span class="sr-only">{{ t('commun.general.accueil') }}</span>
           </NuxtLink>
         </div>
       </li>
@@ -76,56 +76,58 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const route = useRoute()
+const { t } = useI18n()
 
 // Configuration des labels de routes
+// Valeurs = CLÉS de traduction, traduites dans `breadcrumbItems`.
 const routeLabels: Record<string, string> = {
-  'home': 'Accueil',
-  'about': 'À propos',
-  'login': 'Connexion',
-  'register': 'Inscription',
-  'dashboard': 'Tableau de bord',
-  'projets': 'Projets',
-  'universite': 'Université',
-  'inuda': 'INUDA',
-  'facultes': 'Facultés',
-  'formations': 'Formations',
-  'mon-espace': 'Mon Espace',
-  'gouvernance': 'Gouvernance',
-  'factcheck': 'FactCheck',
-  'badhabits': 'BadGoodhabits',
-  'bad-good-habits': 'BadGoodHabits',
-  'ideaforces': 'IdeaForces',
-  'bibliotheques': 'Bibliothèques',
-  'actions': 'Actions',
-  'medias': 'Médias',
-  'radios': 'Radios',
-  'radio': 'Radio',
-  'africans': 'Africans',
-  'nationales': 'Nationales',
-  'tele': 'Télévision',
-  'africa-culture': 'AfricaCulture',
-  'echanges-sabbatiques': 'Échanges Sabbatiques',
-  'opportunite-afrique': 'Opportunités en Afrique',
-  'africain-afro-americain': 'Afrocult',
-  'site': 'Centre Culturel',
-  'programmation': 'Programmation',
-  'centres': 'Centres culturels',
-  'programmations': 'Programmation',
-  'experts': 'Experts',
-  'marche-africain': 'Marché Africain',
-  'financer-projet': 'Financer un Projet',
-  'soumettre-projet': 'Soumettre un Projet',
-  'evenements': 'Événements',
-  'forums': 'Forums',
-  'codi-moi': 'Codi-Moi',
-  'liste': 'Liste',
-  'promotion-valeur': 'Promotion des Valeurs',
-  'devenir-partenaire': 'Devenir Partenaire',
-  'a-propos': 'À propos',
-  'mission': 'Notre Mission',
-  'partenaires': 'Nos Partenaires',
-  'faq': 'FAQ',
-  'contact': 'Contact'
+  'home': 'coquille.fil_ariane.home',
+  'about': 'coquille.fil_ariane.about',
+  'login': 'coquille.fil_ariane.login',
+  'register': 'coquille.fil_ariane.register',
+  'dashboard': 'coquille.fil_ariane.dashboard',
+  'projets': 'coquille.fil_ariane.projets',
+  'universite': 'coquille.fil_ariane.universite',
+  'inuda': 'coquille.fil_ariane.inuda',
+  'facultes': 'coquille.fil_ariane.facultes',
+  'formations': 'coquille.fil_ariane.formations',
+  'mon-espace': 'coquille.fil_ariane.mon_espace',
+  'gouvernance': 'coquille.fil_ariane.gouvernance',
+  'factcheck': 'coquille.fil_ariane.factcheck',
+  'badhabits': 'coquille.fil_ariane.badhabits',
+  'bad-good-habits': 'coquille.fil_ariane.bad_good_habits',
+  'ideaforces': 'coquille.fil_ariane.ideaforces',
+  'bibliotheques': 'coquille.fil_ariane.bibliotheques',
+  'actions': 'coquille.fil_ariane.actions',
+  'medias': 'coquille.fil_ariane.medias',
+  'radios': 'coquille.fil_ariane.radios',
+  'radio': 'coquille.fil_ariane.radio',
+  'africans': 'coquille.fil_ariane.africans',
+  'nationales': 'coquille.fil_ariane.nationales',
+  'tele': 'coquille.fil_ariane.tele',
+  'africa-culture': 'coquille.fil_ariane.africa_culture',
+  'echanges-sabbatiques': 'coquille.fil_ariane.echanges_sabbatiques',
+  'opportunite-afrique': 'coquille.fil_ariane.opportunite_afrique',
+  'africain-afro-americain': 'coquille.fil_ariane.africain_afro_americain',
+  'site': 'coquille.fil_ariane.site',
+  'programmation': 'coquille.fil_ariane.programmation',
+  'centres': 'coquille.fil_ariane.centres',
+  'programmations': 'coquille.fil_ariane.programmations',
+  'experts': 'coquille.fil_ariane.experts',
+  'marche-africain': 'coquille.fil_ariane.marche_africain',
+  'financer-projet': 'coquille.fil_ariane.financer_projet',
+  'soumettre-projet': 'coquille.fil_ariane.soumettre_projet',
+  'evenements': 'coquille.fil_ariane.evenements',
+  'forums': 'coquille.fil_ariane.forums',
+  'codi-moi': 'coquille.fil_ariane.codi_moi',
+  'liste': 'coquille.fil_ariane.liste',
+  'promotion-valeur': 'coquille.fil_ariane.promotion_valeur',
+  'devenir-partenaire': 'coquille.fil_ariane.devenir_partenaire',
+  'a-propos': 'coquille.fil_ariane.a_propos',
+  'mission': 'coquille.fil_ariane.mission',
+  'partenaires': 'coquille.fil_ariane.partenaires',
+  'faq': 'coquille.fil_ariane.faq',
+  'contact': 'coquille.fil_ariane.contact'
 }
 
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => {
@@ -145,7 +147,7 @@ const breadcrumbItems = computed<BreadcrumbItem[]>(() => {
     currentPath += `/${segment}`
 
     // Déterminer le label
-    let label = routeLabels[segment] || segment
+    let label = routeLabels[segment] ? t(routeLabels[segment]) : segment
 
     // Cas spéciaux pour les paramètres dynamiques
     if (route.params.id && index === pathArray.length - 1) {

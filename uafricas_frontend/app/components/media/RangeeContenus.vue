@@ -21,6 +21,8 @@ defineProps<{
   messageVide?: string
 }>()
 
+const { t } = useI18n()
+
 const cadre = ref<HTMLElement | null>(null)
 const piste = ref<HTMLElement | null>(null)
 const peutReculer = ref(false)
@@ -121,7 +123,7 @@ onBeforeUnmount(() => observateur?.disconnect())
       type="button"
       :style="styleFleche"
       class="absolute left-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-lg ring-1 ring-af-bordure transition hover:scale-105 hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
-      aria-label="Contenus précédents"
+      :aria-label="t('media.rangee_contenus.precedents')"
       @click="defiler(-1)"
     >
       <font-awesome-icon :icon="['fas', 'chevron-left']" />
@@ -149,7 +151,8 @@ onBeforeUnmount(() => observateur?.disconnect())
       type="button"
       :style="styleFleche"
       class="absolute right-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-lg ring-1 ring-af-bordure transition hover:scale-105 hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
-      aria-label="Contenus suivants"
+      :aria-label="t('media.rangee_contenus.suivants')"
+
       @click="defiler(1)"
     >
       <font-awesome-icon :icon="['fas', 'chevron-right']" />

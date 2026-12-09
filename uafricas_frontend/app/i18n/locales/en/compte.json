@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "My account" },
+  "navigation": { "titre": "My account", "aria": "My account pages" },
+  "profil": {
+    "titre_page": "My profile - AfricanS",
+    "voir_profil_public": "View my public profile",
+    "changer_photo": "Change my photo",
+    "changer_photo_profil": "Change my profile photo",
+    "membre_depuis": "Member since {date}",
+    "gerer_supports": "Manage my media outlets ({n})",
+    "proposer": "Propose",
+    "informations": { "titre": "Personal information" },
+    "localisation": { "titre": "Location and preferences" },
+    "champs": {
+      "prenom": "First name",
+      "nom": "Last name",
+      "email": "Email",
+      "telephone": "Phone",
+      "genre": "Gender",
+      "date_naissance": "Date of birth",
+      "fonction": "Occupation",
+      "biographie": "Biography",
+      "ville": "City",
+      "localite": "Area / Neighbourhood",
+      "langue_preferee": "Preferred language"
+    },
+    "placeholders": {
+      "fonction": "e.g. Developer, Teacher…",
+      "biographie": "Tell us about yourself…",
+      "ville": "e.g. Abidjan, Dakar…",
+      "localite": "e.g. Cocody, Plateau…"
+    },
+    "genres": { "homme": "Male", "femme": "Female", "non_precise": "Not specified" },
+    "langues": { "fr": "French", "en": "English", "pt": "Portuguese", "ar": "Arabic", "sw": "Swahili" },
+    "etats": { "actif": "Active", "bloque": "Blocked" },
+    "africonnect": {
+      "trouvable": "Discoverable profile",
+      "visible": "Your profile is visible for matching",
+      "masque": "Your profile is hidden",
+      "actif": "Active",
+      "inactif": "Inactive",
+      "parcours": "My background",
+      "entrees": "no background entries | {n} background entry | {n} background entries",
+      "gerer": "Manage in Africonnect"
+    },
+    "securite": {
+      "titre": "Account security",
+      "informations": "Account information",
+      "email_verifie": "Email verified",
+      "date_inscription": "Sign-up date",
+      "derniere_connexion": "Last login",
+      "jamais": "Never",
+      "etat_compte": "Account status",
+      "changer_mdp": "Change password",
+      "mdp_actuel": "Current password",
+      "mdp_nouveau": "New password",
+      "mdp_confirmer": "Confirm password"
+    },
+    "demandes": {
+      "soumettre": "Submit a request",
+      "soumettre_nouvelle": "Submit a new request",
+      "en_attente": "Awaiting approval",
+      "validee": "Request approved",
+      "rejetee": "Request rejected",
+      "refusee": "Request declined",
+      "soumis_le": "Submitted on {date}",
+      "motif_rejet": "Reason for rejection",
+      "motif_refus": "Reason for decline"
+    },
+    "bibliotheque": {
+      "titre": "Human Library",
+      "aucune": "You have not yet submitted a request to join the Human Library.",
+      "fonction_declaree": "Stated occupation",
+      "specialites": "Specialities"
+    },
+    "expertise": {
+      "titre": "My expertise",
+      "aucune": "You have not yet submitted a request to become an expert.",
+      "apporter": "Share my expertise",
+      "voir_fiche": "View my expert profile",
+      "domaine": "Field",
+      "annees_experience": "Years of experience"
+    },
+    "echanges": {
+      "titre": "My exchange projects",
+      "intro": "Manage the applications you receive and select the final candidate for each project."
+    },
+    "evenements": {
+      "titre": "My events",
+      "intro": "Manage your events: edit, delete, view registrations and start your live broadcasts."
+    },
+    "supports": {
+      "titre": "My media outlets",
+      "invitations": "Invitations",
+      "intro": "The channels and stations you own: build their programme schedule, review the ideas and hosting requests you receive, and manage your team."
+    },
+    "menu": {
+      "aria": "My account sections",
+      "groupes": { "compte": "My account", "demandes": "My requests", "anime": "What I run" },
+      "informations": "Information",
+      "localisation": "Location",
+      "securite": "Security",
+      "bibliotheque": "Library",
+      "expertise": "Expertise",
+      "africonnect": "Africonnect",
+      "mes_supports": "My media outlets",
+      "mes_evenements": "My events",
+      "mes_echanges": "My exchanges",
+      "mes_points": "My points"
+    }
+  },
+  "contributions": {
+    "titre_page": "My contributions | AfricanS",
+    "titre": "My contributions",
+    "sous_titre": "Track the status of your proposals on Afripulse territory profiles",
+    "voir_territoires": "View territories",
+    "decouvrir_territoires": "Discover territories",
+    "decompte": "{n} contributions | {n} contribution | {n} contributions",
+    "decompte_filtre": "{n} contributions (filtered) | {n} contribution (filtered) | {n} contributions (filtered)",
+    "vide": "No contributions yet",
+    "vide_filtre": "No matching contributions",
+    "vide_aide": "Enrich a territory profile: recipe, site, notable figure, practical know-how…",
+    "soumise_le": "Submitted on {date}",
+    "traitee_le": "Processed on {date}",
+    "motif": "Reason:",
+    "filtres": "Filters",
+    "etat": "Status",
+    "type": "Type",
+    "tous_etats": "All statuses",
+    "tous_types": "All types",
+    "comment_titre": "How it works",
+    "comment_texte": "Each proposal is reviewed by an administrator before publication. An {obsolete} contribution was overtaken by another edit to the same item: propose it again from the profile.",
+    "comment_obsolete": "obsolete",
+    "etats": {
+      "approuvee": "Approved",
+      "refusee": "Rejected",
+      "obsolete": "Obsolete",
+      "obsolete_retiree": "Obsolete / withdrawn"
+    },
+    "types_objet": {
+      "fiche_pays": "New territory profile",
+      "site_touristique": "Tourist site",
+      "secteur_developpement": "Opportunity sector",
+      "personnalite_connue": "Notable figure",
+      "savoir_pratique": "Practical know-how",
+      "recommandation_visiteur": "Recommendation",
+      "photo_visiteur": "Photo",
+      "recette_culinaire": "Recipe"
+    },
+    "types_contribution": { "ajout": "Addition", "modification": "Edit", "suppression": "Deletion" }
+  },
+  "recommandations": {
+    "titre_page": "Guide recommendations | AfricanS",
+    "fil": "Recommendations",
+    "titre": "My guide recommendations",
+    "intro": "You have been recommended to guide some Afrolang rooms. Accept or decline each proposal.",
+    "vide": "No recommendations to show.",
+    "filtres": { "acceptees": "Accepted", "refusees": "Declined", "retirees": "Withdrawn" }
+  }
+}

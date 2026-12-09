@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { type ExpertAPI, PROFILS_PROFESSIONNELS } from '~/composables/useExperts'
 
+const { t } = useI18n()
+
 /**
  * Carte d'expert, portée sur les jetons de la refonte.
  *
@@ -28,7 +30,7 @@ const photo = computed(() => urlMedia(props.expert.photoURL))
 const initiales = computed(() =>
   `${props.expert.prenom?.[0] ?? ''}${props.expert.nom?.[0] ?? ''}`.toUpperCase())
 
-const domaine = computed(() => props.expert.expertiseInfo?.domaine || 'Expert')
+const domaine = computed(() => props.expert.expertiseInfo?.domaine || t('experts.carte.expert_defaut'))
 const experience = computed(() => props.expert.expertiseInfo?.nbAnneesExperience ?? 0)
 
 /** Note : affichée UNIQUEMENT si quelqu'un a réellement noté. */
@@ -41,8 +43,9 @@ const note = computed(() => {
 /** Situations déclarées, en libellés lisibles. */
 const situations = computed(() =>
   (props.expert.situationProfessionnelle ?? [])
-    .map(id => PROFILS_PROFESSIONNELS.find(p => p.id === id)?.label)
-    .filter((l): l is string => Boolean(l) && l !== 'Tous les profils'))
+    .map(id => PROFILS_PROFESSIONNELS.find(p => p.id === id))
+    .filter(p => p && p.id !== 'tous')
+    .map(p => t(p!.cle)))
 
 const lieu = computed(() =>
   [props.expert.ville, props.expert.pays].filter(Boolean).join(', '))
@@ -54,7 +57,7 @@ const lieu = computed(() =>
       <img
         v-if="photo"
         :src="photo"
-        :alt="`Photo de ${nomComplet}`"
+        :alt="t('experts.carte.photo_de', { nom: nomComplet })"
         class="size-full object-cover transition duration-300 group-hover:scale-105"
       />
       <span v-else class="grid size-full place-items-center text-4xl font-bold text-af-chocolat/40">
@@ -79,7 +82,7 @@ const lieu = computed(() =>
     <div class="flex flex-1 flex-col gap-3 p-4">
       <div class="flex flex-wrap gap-2">
         <AfricansEtiquette v-if="experience > 0" ton="vert">
-          {{ experience }} an{{ experience > 1 ? 's' : '' }} d'expérience
+          {{ t('experts.commun.annees_experience', experience) }}
         </AfricansEtiquette>
         <AfricansEtiquette v-if="note">
           ★ {{ note.valeur }} ({{ note.nombre }})
@@ -92,13 +95,13 @@ const lieu = computed(() =>
       </p>
 
       <div class="mt-auto flex gap-3 pt-1">
-        <AfricansBouton class="flex-1" :vers="`/profil/${expert.id}`">Voir le profil</AfricansBouton>
+        <AfricansBouton class="flex-1" :vers="`/profil/${expert.id}`">{{ t('experts.commun.voir_profil') }}</AfricansBouton>
         <button
           v-if="expert.email"
           type="button"
           class="grid size-11 shrink-0 place-items-center rounded-lg border border-af-bordure text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
-          title="Contacter"
-          aria-label="Contacter"
+          :title="t('experts.commun.contacter')"
+          :aria-label="t('experts.commun.contacter')"
           @click="$emit('contact', expert)"
         >
           <font-awesome-icon icon="fa-solid fa-envelope" />

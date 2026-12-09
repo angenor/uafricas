@@ -9,6 +9,7 @@
 import { ref, onMounted } from 'vue'
 import { useEngagement, type MesBadges } from '~/composables/useEngagement'
 
+const { t } = useI18n()
 const { obtenirMesBadges } = useEngagement()
 
 const badges = ref<MesBadges | null>(null)
@@ -33,10 +34,10 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
 
 <template>
   <section class="space-y-6">
-    <h2 class="font-oswald text-xl font-bold text-gray-900">Mes badges</h2>
+    <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.badges.titre') }}</h2>
 
     <p v-if="chargement" class="py-8 text-center text-sm text-gray-400">
-      <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> Chargement…
+      <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> {{ t('commun.etats.chargement') }}
     </p>
 
     <template v-else-if="badges">
@@ -44,14 +45,14 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
       <div class="space-y-3">
         <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-700">
           <font-awesome-icon icon="fa-solid fa-trophy" class="text-custom-chocolat" />
-          Obtenus
+          {{ t('engagement.badges.obtenus') }}
           <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-normal text-gray-600">
             {{ badges.obtenus.length }}
           </span>
         </h3>
 
         <p v-if="badges.obtenus.length === 0" class="text-sm text-gray-400">
-          Aucun badge pour l'instant. Les conditions à remplir sont juste en dessous.
+          {{ t('engagement.badges.aucun') }}
         </p>
 
         <ul v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,7 +69,7 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
                 v-if="b.origine === 'manuel'"
                 class="mt-1 inline-block rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium text-gray-500"
               >
-                Distinction remise par l'équipe
+                {{ t('engagement.badges.distinction_manuelle') }}
               </span>
             </EngagementBadgeSucces>
           </li>
@@ -79,7 +80,7 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
       <div v-if="badges.a_debloquer.length > 0" class="space-y-3">
         <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-700">
           <font-awesome-icon icon="fa-solid fa-lock-open" class="text-gray-400" />
-          À débloquer
+          {{ t('engagement.badges.a_debloquer') }}
           <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-normal text-gray-600">
             {{ badges.a_debloquer.length }}
           </span>

@@ -2,8 +2,8 @@
   <AfricansModale
     :model-value="modelValue"
     ton="vert"
-    titre="Nouvelle publication"
-    sous-titre="Partager une valeur africaine"
+    :titre="t('codimoi.publier.titre')"
+    :sous-titre="t('codimoi.publier.sous_titre')"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <form id="af-form-codimoi" class="flex flex-col gap-5" @submit.prevent="soumettre">
@@ -11,38 +11,38 @@
            c'est elle qui décide du libellé du champ suivant et de l'existence
            de la couleur de fond. La choisir après serait la choisir trop tard. -->
       <div class="grid gap-4 sm:grid-cols-3">
-        <AfricansChamp v-model="formulaire.categorie" libelle="Catégorie" type="select">
-          <option value="">Sélectionnez…</option>
-          <option v-for="c in CATEGORIES" :key="c.value" :value="c.value">{{ c.label }}</option>
+        <AfricansChamp v-model="formulaire.categorie" :libelle="t('codimoi.page.categorie')" type="select">
+          <option value="">{{ t('codimoi.publier.selectionnez') }}</option>
+          <option v-for="c in CATEGORIES" :key="c.value" :value="c.value">{{ t(c.cle) }}</option>
         </AfricansChamp>
 
-        <AfricansChamp v-model="formulaire.pays" libelle="Territoire" type="select">
-          <option value="">Sélectionnez…</option>
-          <option v-for="p in PAYS_AFRICAINS" :key="p" :value="p">{{ p }}</option>
+        <AfricansChamp v-model="formulaire.pays" :libelle="t('commun.general.territoire')" type="select">
+          <option value="">{{ t('codimoi.publier.selectionnez') }}</option>
+          <option v-for="p in paysAfricainsTries" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
         </AfricansChamp>
 
-        <AfricansChamp v-model="formulaire.groupeEthnique" libelle="Groupe ethnique" type="select">
-          <option value="">Aucun</option>
+        <AfricansChamp v-model="formulaire.groupeEthnique" :libelle="t('codimoi.publier.groupe_ethnique')" type="select">
+          <option value="">{{ t('codimoi.publier.aucun') }}</option>
           <option v-for="g in GROUPES_ETHNIQUES" :key="g" :value="g">{{ g }}</option>
         </AfricansChamp>
       </div>
 
       <AfricansChamp
         v-model="formulaire.contenu"
-        :libelle="citationOuProverbe ? 'Proverbe / Citation' : 'Titre du contenu'"
+        :libelle="citationOuProverbe ? t('codimoi.publier.proverbe_citation') : t('codimoi.publier.titre_contenu')"
         type="textarea"
-        :placeholder="citationOuProverbe ? 'Saisissez le proverbe ou la citation…' : 'Titre de votre publication…'"
+        :placeholder="citationOuProverbe ? t('codimoi.publier.proverbe_placeholder') : t('codimoi.publier.titre_placeholder')"
       />
 
       <AfricansChamp
         v-if="formulaire.categorie === 'citation'"
         v-model="formulaire.nomAuteur"
-        libelle="Auteur de la citation"
-        placeholder="Ex : Nelson Mandela"
+        :libelle="t('codimoi.publier.auteur_citation')"
+        :placeholder="t('codimoi.publier.auteur_placeholder')"
       />
 
       <div v-if="citationOuProverbe" class="flex flex-col gap-2">
-        <p class="text-[14px]/[1.4] text-af-atone italic">Couleur de fond</p>
+        <p class="text-[14px]/[1.4] text-af-atone italic">{{ t('codimoi.publier.couleur_fond') }}</p>
         <div class="flex flex-wrap gap-2">
           <button
             v-for="couleur in COULEURS_FOND"
@@ -53,7 +53,7 @@
               ? 'border-af-encre scale-110'
               : 'border-transparent hover:scale-105'"
             :style="{ backgroundColor: couleur }"
-            :aria-label="`Couleur ${couleur}`"
+            :aria-label="t('codimoi.publier.couleur', { couleur })"
             :aria-pressed="formulaire.couleurFond === couleur"
             @click="formulaire.couleurFond = couleur"
           />
@@ -62,16 +62,16 @@
 
       <AfricansChamp
         v-model="formulaire.explication"
-        libelle="Explication / Contexte"
+        :libelle="t('codimoi.publier.explication')"
         type="textarea"
-        placeholder="Expliquez le sens ou le contexte de cette valeur…"
+        :placeholder="t('codimoi.publier.explication_placeholder')"
       />
 
       <AfricansChamp
         v-model="formulaire.hashtagsRaw"
-        libelle="Hashtags"
-        placeholder="sagesse, proverbe, afrique"
-        aide="Séparés par des virgules."
+        :libelle="t('codimoi.publier.hashtags')"
+        :placeholder="t('codimoi.publier.hashtags_placeholder')"
+        :aide="t('codimoi.publier.hashtags_aide')"
       />
 
       <p v-if="erreurLocale" class="text-[12px]/[1.4] text-af-live">{{ erreurLocale }}</p>
@@ -83,7 +83,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="$emit('update:modelValue', false)"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -92,7 +92,7 @@
         :tourne="enCours"
         :icone="enCours ? 'fa-solid fa-spinner' : undefined"
       >
-        {{ enCours ? 'Publication…' : 'Publier' }}
+        {{ enCours ? t('codimoi.publier.publication_en_cours') : t('commun.actions.publier') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -129,6 +129,13 @@ const props = defineProps<{
   contenuInitial?: string
 }>()
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+
 const emit = defineEmits<{
   'update:modelValue': [boolean]
   publier: [BrouillonCodimoi & { hashtags: string[] }]
@@ -163,7 +170,7 @@ const citationOuProverbe = computed(() =>
 function soumettre() {
   const f = formulaire.value
   if (!f.categorie || !f.contenu.trim() || !f.pays) {
-    erreurLocale.value = 'Catégorie, contenu et territoire sont obligatoires.'
+    erreurLocale.value = t('codimoi.publier.erreur_obligatoires')
     return
   }
   erreurLocale.value = null

@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "All categories",
+    "agriculture": "Agriculture",
+    "informatique": "IT",
+    "immobilier": "Real estate",
+    "voitures": "Cars",
+    "electronique": "Electronics",
+    "formation": "Training"
+  },
+  "types": {
+    "vente": "Sale",
+    "troc": "Barter",
+    "don": "Donation",
+    "association": "Association",
+    "opportunite": "Opportunity",
+    "opportunite_investissement": "Investment opportunity"
+  },
+  "devises": {
+    "xof": "CFA franc",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "US dollar"
+  },
+  "conditions": {
+    "neuf": "New",
+    "occasion": "Used",
+    "reconditionne": "Refurbished",
+    "non_applicable": "Not applicable"
+  },
+  "prix": {
+    "gratuit": "Free"
+  },
+  "erreurs": {
+    "chargement_annonces": "Could not load listings",
+    "reseau": "Network error",
+    "annonce_introuvable": "Listing not found",
+    "creation_impossible": "Could not create",
+    "publication": "Could not publish",
+    "envoi_impossible": "Could not send",
+    "contact_auteur": "Could not contact the author",
+    "chargement_impossible": "Could not load",
+    "chargement_mes_annonces": "Could not load your listings",
+    "modification_impossible": "Could not update",
+    "modification": "Could not save changes",
+    "action_impossible": "Action not possible",
+    "conclure": "Could not mark as completed",
+    "suppression_impossible": "Could not delete",
+    "supprimer": "Could not delete",
+    "retirer_photo": "Could not remove the photo",
+    "ajouter_favori": "Could not add to favourites",
+    "retirer_favori": "Could not remove from favourites",
+    "chargement_favoris": "Could not load favourites"
+  },
+  "carte": {
+    "quantite_min": "Min. {n} units"
+  },
+  "fil": {
+    "publie": "Posted {quand}",
+    "bandeau": "{type} on Afromarket",
+    "voir_annonce": "View listing",
+    "un_membre": "A member",
+    "action": "posted a listing",
+    "sans_contrepartie": "No payment involved"
+  },
+  "favori": {
+    "retirer": "Remove from favourites",
+    "ajouter": "Add to favourites",
+    "en_favori": "In favourites"
+  },
+  "filtres": {
+    "titre": "Filters",
+    "type_echange": "Exchange type",
+    "fourchette_prix_fcfa": "Price range (FCFA)",
+    "min": "Min",
+    "max": "Max",
+    "trier_par": "Sort by",
+    "tri_recent": "Most recent",
+    "tri_prix_asc": "Price: low to high",
+    "tri_prix_desc": "Price: high to low",
+    "reinitialiser": "Reset filters"
+  },
+  "hero": {
+    "titre_debut": "African",
+    "titre_fin": "Market",
+    "sous_titre": "Discover treasures from all over Africa. Buy, sell, exchange.",
+    "recherche_placeholder": "Search listings...",
+    "publier": "Post a listing",
+    "annonces": "Listings"
+  },
+  "decouverte": {
+    "sous_titre": "The marketplace of Africa and its diasporas"
+  },
+  "presentation": {
+    "titre": "African Market",
+    "sous_titre": "The collaborative marketplace of Africa and its diaspora",
+    "intro_nom": "The African Market",
+    "intro": "{nom} is an online marketplace where Africa, its diaspora and communities of African descent {actions}. By connecting producers, SMEs and buyers directly, it drives trade within the continent and with the rest of the world, and showcases our products, know-how and brands.",
+    "intro_actions": "buy, sell, exchange and help each other",
+    "ce_que_vous_pouvez_faire": "What you can do there",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Sell products and services",
+        "texte": "Showcase what you make or offer, and reach the whole community."
+      },
+      "echanger": {
+        "titre": "Exchange and barter",
+        "texte": "Swap goods between members, without necessarily using money."
+      },
+      "donner": {
+        "titre": "Give and receive",
+        "texte": "Offer goods or resources, or find the helping hand you need."
+      },
+      "opportunites": {
+        "titre": "Seize opportunities",
+        "texte": "Spot deals and build partnerships across the continent."
+      }
+    },
+    "outils_titre": "Tools at your disposal",
+    "outils": {
+      "marche_dedie": "Dedicated marketplace",
+      "catalogue": "Detailed product catalogue",
+      "messagerie": "Built-in messaging"
+    },
+    "objectif_titre": "Our goal",
+    "objectif_texte": "Grow trade between Africa and its diaspora, promote the continent's know-how, and support local SMEs and entrepreneurs.",
+    "compris": "Got it"
+  },
+  "form": {
+    "type_annonce": "Listing type",
+    "titre_placeholder": "E.g. Mountain bike in good condition",
+    "description_placeholder": "Describe the item, its condition, any useful details…",
+    "categorie": "Category",
+    "choisir_categorie": "Choose a category",
+    "etat_article": "Item condition",
+    "secteur": "Business sector",
+    "facultatif": "optional",
+    "aucun_secteur": "No sector",
+    "secteur_autre": "Other (specify)…",
+    "preciser_secteur": "Specify the sector",
+    "secteur_placeholder": "E.g. Mining, Tourism…",
+    "prix": "Price",
+    "devise": "Currency",
+    "prix_negociable": "Price negotiable",
+    "ville": "City",
+    "ville_placeholder": "E.g. Dakar",
+    "adresse_facultative": "Address (optional)",
+    "adresse_placeholder": "Neighbourhood, landmark…",
+    "quantite": "Quantity available",
+    "territoires_cibles": "Target territories",
+    "afrique": "Africa",
+    "hors_afrique": "Outside Africa",
+    "tout_deselectionner": "Deselect all",
+    "toute_afrique": "All of Africa",
+    "tout_hors_afrique": "All outside Africa",
+    "photos_actuelles": "Current photos",
+    "principale": "Main",
+    "ajouter_photos": "Add photos",
+    "photos": "Photos",
+    "photos_aide": "(JPEG/PNG/WebP, max 3 MB, {n} in total)",
+    "apercu": "preview",
+    "publiez_en_tant_que": "You are posting as",
+    "nom_propre": "An individual",
+    "nom_propre_aide": "Contact shared on request",
+    "entreprise": "A company",
+    "entreprise_aide": "Contact details shown publicly",
+    "nom_entreprise": "Company name",
+    "nom_entreprise_placeholder": "E.g. Sahel Distribution Ltd",
+    "telephone": "Phone",
+    "email": "Email",
+    "email_placeholder": "contact{'@'}company.com",
+    "adresse": "Address",
+    "adresse_entreprise_placeholder": "Company address",
+    "site_web": "Website or social media page",
+    "etapes": {
+      "annonce": "Listing",
+      "prix_lieu": "Price & location",
+      "photos": "Photos",
+      "vous": "You"
+    },
+    "erreurs": {
+      "format": "File type not allowed: {nom} (JPEG, PNG or WebP only).",
+      "taille": "Photo too large: {nom} (max 3 MB).",
+      "max_photos": "Maximum {n} photos per listing.",
+      "retirer_photo": "Could not remove the photo.",
+      "titre_court": "The title must be at least 3 characters long.",
+      "description_courte": "The description must be at least 10 characters long.",
+      "categorie": "Please choose a category.",
+      "prix": "A price above 0 is required for a sale.",
+      "photo_requise": "At least one photo is required.",
+      "nom_entreprise": "The company name is required.",
+      "lien": "The link must start with http:// or https://.",
+      "generique": "Something went wrong."
+    }
+  },
+  "pagination": "Page {page} / {total}",
+  "modale_sous_titre": "Sale, barter, donation or investment opportunity",
+  "etats": {
+    "publiee": "Published",
+    "conclue": "Completed",
+    "suspendue": "Suspended",
+    "expiree": "Expired",
+    "brouillon": "Draft",
+    "en_attente": "Pending",
+    "supprimee": "Deleted"
+  },
+  "favoris": {
+    "titre": "My favourites",
+    "sous_titre": "The Afromarket listings you have saved.",
+    "vide_titre": "No favourites",
+    "vide_texte": "Browse the market and add listings to your favourites.",
+    "explorer": "Explore the market",
+    "titre_page": "My favourites - African Market - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "My listings",
+    "sous_titre": "Manage your listings: edit, mark as completed or delete.",
+    "vide_titre": "No listings",
+    "vide_texte": "Post your first listing on the African Market.",
+    "marquer_conclue": "Mark as completed",
+    "modifier_titre": "Edit listing",
+    "titre_page": "My listings - African Market - AfricanS",
+    "confirmer_conclure": "Mark this listing as completed? It will no longer be publicly visible.",
+    "confirmer_supprimer": "Permanently delete this listing?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Pan-African marketplace | AfricanS",
+    "meta_description": "Listings for sale, barter and donation across Africa: agriculture, IT, real estate and more.",
+    "tri_recentes": "Most recent",
+    "sous_titre": "Buy, sell, exchange and help each other across the continent",
+    "aide": "What is Afromarket?",
+    "rechercher": "Search listings",
+    "recherche_placeholder": "Product, service, keyword…",
+    "annonces_mot": "listing | listing | listings",
+    "filtres_actifs": "no filters | {n} filter | {n} filters",
+    "erreur_chargement": "Could not load listings",
+    "page_precedente": "Previous page",
+    "page_suivante": "Next page",
+    "vide_titre": "No listings found",
+    "vide_texte": "Try changing your filters, or post the first listing.",
+    "fourchette_prix": "Price range",
+    "mon_espace": "My space"
+  },
+  "detail": {
+    "annonce": "Listing",
+    "introuvable": "Listing not found",
+    "introuvable_texte": "It may have been removed by its author.",
+    "retour": "Back to listings",
+    "publie_le": "Posted on {date}",
+    "quantite_min": "Minimum quantity: {n} units",
+    "coordonnees": "Advertiser contact details",
+    "site_web": "Website / social media",
+    "annonceur": "Advertiser",
+    "actions": "Actions",
+    "votre_annonce": "This is your listing.",
+    "gerer": "Manage my listings",
+    "contacter_auteur": "Contact the author",
+    "connexion_requise": "Sign in to contact the author of this listing.",
+    "contacter_annonceur": "Contact the advertiser",
+    "votre_message": "Your message",
+    "message_placeholder": "Hello, I am interested in your listing…",
+    "non_specifie": "Not specified",
+    "message_requis": "Please write a message.",
+    "erreur_contact": "Could not contact the author.",
+    "titre_page": "{titre} - African Market - AfricanS",
+    "badges": {
+      "telephone": "Phone",
+      "telephone_valide": "Phone number verified by OTP",
+      "telephone_invalide": "Phone number not verified",
+      "identite": "Identity",
+      "identite_valide": "ID document verified",
+      "identite_invalide": "ID document not verified",
+      "compte": "Account approved",
+      "compte_valide": "Account approved by the administrators",
+      "compte_invalide": "Account not approved by the administrators"
+    }
+  }
+}

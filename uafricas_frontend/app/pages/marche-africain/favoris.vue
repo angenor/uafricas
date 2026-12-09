@@ -4,8 +4,8 @@
       <!-- L'image était hotlinkée sur Unsplash ; celle du module existait
            déjà dans le dépôt. -->
       <AfricansBandeauModule
-        titre="Mes favoris"
-        sous-titre="Les annonces d'Afromarket que vous avez sauvegardées."
+        :titre="$t('marche.favoris.titre')"
+        :sous-titre="$t('marche.favoris.sous_titre')"
         image="/images/marche-afrique.png"
       />
     </template>
@@ -15,12 +15,12 @@
         :segments="[
           { libelle: 'Opafrica', vers: '/marche-africain' },
           { libelle: 'Afromarket', vers: '/marche-africain' },
-          { libelle: 'Mes favoris' },
+          { libelle: $t('marche.favoris.titre') },
         ]"
       >
         <template #action>
           <AfricansBouton vers="/marche-africain/mes-annonces" variante="secondaire" icone="fa-solid fa-sliders">
-            Mes annonces
+            {{ $t('marche.mes_annonces.titre') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -31,19 +31,19 @@
       <!-- Chargement -->
       <div v-if="chargement" class="text-center py-16">
         <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-vert border-t-transparent mx-auto mb-4"></div>
-        <p class="text-af-atone">Chargement…</p>
+        <p class="text-af-atone">{{ $t('commun.etats.chargement') }}</p>
       </div>
 
       <!-- Vide -->
       <div v-else-if="annonces.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-xs">
         <font-awesome-icon :icon="['far', 'heart']" class="w-16 h-16 text-af-atone-2 mx-auto mb-4" />
-        <h3 class="text-lg font-semibold text-af-corps mb-2">Aucun favori</h3>
-        <p class="text-af-atone mb-4">Parcourez le marché et ajoutez des annonces à vos favoris.</p>
+        <h3 class="text-lg font-semibold text-af-corps mb-2">{{ $t('marche.favoris.vide_titre') }}</h3>
+        <p class="text-af-atone mb-4">{{ $t('marche.favoris.vide_texte') }}</p>
         <NuxtLink
           to="/marche-africain"
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-af-vert text-white font-medium hover:bg-af-vert transition-colors"
         >
-          Explorer le marché
+          {{ $t('marche.favoris.explorer') }}
         </NuxtLink>
       </div>
 
@@ -66,7 +66,7 @@
         >
           <font-awesome-icon :icon="['fas', 'chevron-left']" class="w-4 h-4" />
         </button>
-        <span class="px-4 py-2 text-sm text-af-corps">Page {{ page }} / {{ totalPages }}</span>
+        <span class="px-4 py-2 text-sm text-af-corps">{{ $t('marche.pagination', { page, total: totalPages }) }}</span>
         <button
           :disabled="page === totalPages"
           class="p-2 rounded-lg border border-af-bordure text-af-corps hover:bg-af-fond disabled:opacity-50"
@@ -85,7 +85,9 @@ import { useMarcheAfricain, type AnnonceAPI } from '~/composables/useMarcheAfric
 
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Mes favoris - Marché Africain - AfricanS' })
+const { t } = useI18n()
+
+useHead({ title: () => t('marche.favoris.titre_page') })
 
 const { chargement, listerFavoris } = useMarcheAfricain()
 

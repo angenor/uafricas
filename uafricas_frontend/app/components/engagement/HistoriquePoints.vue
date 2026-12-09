@@ -26,6 +26,8 @@ const props = defineProps<{
   categories: CategorieVentilation[]
 }>()
 
+const { t } = useI18n()
+const { formaterDate: formaterDateLocale, formaterNombre } = useFormatLocale()
 const { listerMonJournal } = useEngagement()
 
 const mouvements = ref<MouvementPoints[]>([])
@@ -83,9 +85,9 @@ const auMoinsUnFiltre = computed(
 )
 
 const formaterDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+  formaterDateLocale(iso, { day: '2-digit', month: 'short', year: 'numeric' })
 
-const signe = (n: number) => (n > 0 ? `+${n}` : `${n}`)
+const signe = (n: number) => (n > 0 ? `+${formaterNombre(n)}` : formaterNombre(n))
 
 /**
  * Mention d'écrêtage (R14). `plafond_atteint` couvre deux situations très
@@ -94,25 +96,25 @@ const signe = (n: number) => (n > 0 ? `+${n}` : `${n}`)
  */
 /**
  * Familles de contenus telles qu'elles sont écrites sur le mouvement, rendues
- * lisibles. Une famille absente de cette table s'affiche brute plutôt que de
+ * lisibles (clés de traduction). Une famille absente de cette table s'affiche brute plutôt que de
  * disparaître : mieux vaut un `type_objet` technique qu'une ligne muette.
  */
 const LIBELLE_FAMILLE: Record<string, string> = {
-  codimoi: 'Codi-moi',
-  factcheck: 'Vérification de faits',
-  biblio_humaine: 'Bibliothèque humaine',
-  video: 'Vidéo Vidafrica',
-  fiche_pays: 'Fiche territoire',
-  profil: 'Profil',
-  chaine_tv: 'Chaîne TV',
-  station_radio: 'Station radio',
-  emission_tele: 'Programme TV',
-  emission_radio: 'Programme radio',
-  episode_tele: 'Épisode TV',
-  episode_radio: 'Épisode radio',
-  personnalite_connue: 'Personnalité',
-  recette_culinaire: 'Recette culinaire',
-  cadeau: 'Cadeau virtuel',
+  codimoi: 'engagement.familles.codimoi',
+  factcheck: 'engagement.familles.factcheck',
+  biblio_humaine: 'engagement.familles.biblio_humaine',
+  video: 'engagement.familles.video',
+  fiche_pays: 'engagement.familles.fiche_pays',
+  profil: 'engagement.familles.profil',
+  chaine_tv: 'engagement.familles.chaine_tv',
+  station_radio: 'engagement.familles.station_radio',
+  emission_tele: 'engagement.familles.emission_tele',
+  emission_radio: 'engagement.familles.emission_radio',
+  episode_tele: 'engagement.familles.episode_tele',
+  episode_radio: 'engagement.familles.episode_radio',
+  personnalite_connue: 'engagement.familles.personnalite_connue',
+  recette_culinaire: 'engagement.familles.recette_culinaire',
+  cadeau: 'engagement.familles.cadeau',
 }
 
 const ICONE_FAMILLE: Record<string, string> = {
@@ -153,26 +155,26 @@ const lienContenu = (m: MouvementPoints): string | undefined => {
 const mentionPlafond = (m: MouvementPoints): string | null => {
   if (!m.plafond_atteint) return null
   return m.points > 0
-    ? `écrêté à ${m.points} point${m.points > 1 ? 's' : ''} (plafond du jour)`
-    : 'plafond atteint, aucun point crédité'
+    ? t('engagement.historique.ecrete', { nb: formaterNombre(m.points) }, m.points)
+    : t('engagement.historique.plafond_atteint')
 }
 
 </script>
 
 <template>
   <section class="space-y-4">
-    <h2 class="font-oswald text-xl font-bold text-gray-900">Historique de mes points</h2>
+    <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.historique.titre') }}</h2>
 
     <!-- Filtres -->
     <div class="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-100 bg-white p-4">
       <label class="flex min-w-40 flex-1 flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Catégorie</span>
+        <span class="text-xs font-medium text-gray-500">{{ t('engagement.historique.categorie') }}</span>
         <select
           v-model="filtreCategorie"
           class="rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-custom-green focus:outline-none"
           @change="appliquerFiltres"
         >
-          <option value="">Toutes les catégories</option>
+          <option value="">{{ t('engagement.historique.toutes_categories') }}</option>
           <option v-for="c in props.categories" :key="c.code || 'autres'" :value="c.code || ''">
             {{ c.libelle }}
           </option>
@@ -180,7 +182,7 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
       </label>
 
       <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Du</span>
+        <span class="text-xs font-medium text-gray-500">{{ t('engagement.historique.du') }}</span>
         <input
           v-model="filtreDepuis"
           type="date"
@@ -190,7 +192,7 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
       </label>
 
       <label class="flex flex-col gap-1">
-        <span class="text-xs font-medium text-gray-500">Au</span>
+        <span class="text-xs font-medium text-gray-500">{{ t('engagement.historique.au') }}</span>
         <input
           v-model="filtreJusquA"
           type="date"
@@ -205,20 +207,20 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
         class="rounded-lg px-3 py-2 text-sm text-gray-500 transition hover:bg-gray-50 hover:text-gray-800"
         @click="reinitialiser"
       >
-        <font-awesome-icon icon="fa-solid fa-xmark" /> Réinitialiser
+        <font-awesome-icon icon="fa-solid fa-xmark" /> {{ t('commun.actions.reinitialiser') }}
       </button>
     </div>
 
     <!-- Liste -->
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
       <p v-if="chargement" class="px-5 py-10 text-center text-sm text-gray-400">
-        <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> Chargement…
+        <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> {{ t('commun.etats.chargement') }}
       </p>
 
       <p v-else-if="mouvements.length === 0" class="px-5 py-10 text-center text-sm text-gray-400">
         {{ auMoinsUnFiltre
-          ? 'Aucun mouvement ne correspond à ces filtres.'
-          : 'Aucun mouvement pour l\'instant.' }}
+          ? t('engagement.historique.aucun_filtre')
+          : t('engagement.historique.aucun') }}
       </p>
 
       <ul v-else class="divide-y divide-gray-50">
@@ -247,7 +249,7 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
                 :class="lienContenu(m) ? 'transition hover:bg-gray-200 hover:text-gray-900' : ''"
               >
                 <font-awesome-icon :icon="`fa-solid fa-${ICONE_FAMILLE[m.type_objet] || 'circle-nodes'}`" />
-                {{ LIBELLE_FAMILLE[m.type_objet] || m.type_objet }}
+                {{ LIBELLE_FAMILLE[m.type_objet] ? t(LIBELLE_FAMILLE[m.type_objet]!) : m.type_objet }}
               </component>
               <span
                 v-if="m.categorie_libelle"
@@ -266,9 +268,9 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
               :class="m.points > 0 ? 'text-custom-green' : m.points < 0 ? 'text-red-600' : 'text-gray-400'"
             >{{ signe(m.points) }}</span>
             <span v-if="m.reputation_delta !== 0" class="block text-[11px] text-custom-chocolat">
-              réputation {{ signe(m.reputation_delta) }}
+              {{ t('engagement.historique.reputation', { valeur: signe(m.reputation_delta) }) }}
             </span>
-            <span class="block text-[11px] text-gray-400">solde {{ m.solde_apres }}</span>
+            <span class="block text-[11px] text-gray-400">{{ t('engagement.historique.solde', { n: formaterNombre(m.solde_apres) }) }}</span>
           </div>
         </li>
       </ul>
@@ -283,16 +285,16 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
           :disabled="page <= 1"
           @click="changerPage(page - 1)"
         >
-          <font-awesome-icon icon="fa-solid fa-chevron-left" /> Précédent
+          <font-awesome-icon icon="fa-solid fa-chevron-left" /> {{ t('commun.actions.precedent') }}
         </button>
-        <span class="text-xs text-gray-400">Page {{ page }} / {{ totalPages }} - {{ total }} mouvement{{ total > 1 ? 's' : '' }}</span>
+        <span class="text-xs text-gray-400">{{ t('engagement.historique.pagination', { page, pages: totalPages, nb: formaterNombre(total) }, total) }}</span>
         <button
           type="button"
           class="text-sm text-gray-500 transition hover:text-gray-900 disabled:opacity-40"
           :disabled="page >= totalPages"
           @click="changerPage(page + 1)"
         >
-          Suivant <font-awesome-icon icon="fa-solid fa-chevron-right" />
+          {{ t('commun.actions.suivant') }} <font-awesome-icon icon="fa-solid fa-chevron-right" />
         </button>
       </div>
     </div>

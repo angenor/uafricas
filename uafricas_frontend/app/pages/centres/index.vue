@@ -22,12 +22,14 @@ interface ApiResponse<T> {
   error: string | null
 }
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Africa-culture : centres culturels africains et afro-descendants · AfricanS',
+  title: () => t('centres.liste.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les centres culturels africains et afro-descendants à travers le monde. Événements, programmations et activités culturelles.',
+      content: () => t('centres.liste.meta_description'),
     },
   ],
 })
@@ -39,7 +41,7 @@ const { data: centresData, status, error: fetchError, refresh } = await useAsync
       `${apiBase}/api/centres-culturels`,
     )
     if (!reponse.success || !reponse.data) {
-      throw createError({ message: reponse.error || 'Erreur lors du chargement des centres culturels' })
+      throw createError({ message: reponse.error || t('centres.erreurs.chargement_centres') })
     }
     return reponse.data.map(c => ({
       ...c,
@@ -94,7 +96,7 @@ const totalProgrammations = computed(() =>
       <AfricansBandeauModule
         titre="Africa-culture"
         image="/images/africans/heros/hero-afroculture.jpg"
-        aide="C'est quoi Africa-culture ?"
+        :aide="t('centres.liste.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -107,9 +109,7 @@ const totalProgrammations = computed(() =>
 
     <div class="flex flex-col gap-8">
       <p class="max-w-3xl text-[14px]/[1.4] text-af-corps">
-        Les centres culturels africains et afro-descendants (CCAD) mettent en avant les valeurs et
-        les bonnes pratiques communes aux peuples issus ou descendant d'Afrique. Ils accueillent
-        expositions, spectacles et rencontres interculturelles, en Afrique comme en dehors.
+        {{ t('centres.liste.intro') }}
       </p>
 
       <!-- Chargement : squelettes aux dimensions réelles des cartes, pour que la
@@ -130,11 +130,11 @@ const totalProgrammations = computed(() =>
       <div v-else-if="erreur" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6">
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
-          Les centres culturels n'ont pas pu être chargés
+          {{ t('centres.liste.erreur_chargement') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
         <AfricansBouton class="mt-5" icone="fa-solid fa-rotate-right" @click="refresh()">
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </AfricansBouton>
       </div>
 
@@ -162,7 +162,7 @@ const totalProgrammations = computed(() =>
         <section v-if="centresLocaux.length" class="flex flex-col gap-5">
           <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-location-dot" class="size-6" />
-            Centres culturels locaux
+            {{ t('centres.familles.locaux') }}
             <AfricansEtiquette class="ml-1">{{ centresLocaux.length }}</AfricansEtiquette>
           </h2>
           <div class="grid gap-5 sm:grid-cols-2">
@@ -184,7 +184,7 @@ const totalProgrammations = computed(() =>
         <div v-if="!centresFiltres.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-masks-theater" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">
-            {{ recherche ? 'Aucun centre ne correspond à votre recherche' : 'Aucun centre culturel pour le moment' }}
+            {{ recherche ? t('centres.liste.aucune_correspondance') : t('centres.liste.aucun_centre') }}
           </p>
           <AfricansBouton
             v-if="recherche"
@@ -192,7 +192,7 @@ const totalProgrammations = computed(() =>
             class="mt-5"
             @click="recherche = ''"
           >
-            Effacer la recherche
+            {{ t('centres.liste.effacer_recherche') }}
           </AfricansBouton>
         </div>
       </template>
@@ -201,20 +201,20 @@ const totalProgrammations = computed(() =>
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="afroculture" />
-      <AfricansRecherche v-model="recherche" placeholder="Centre, ville…" />
+      <AfricansRecherche v-model="recherche" :placeholder="t('centres.liste.recherche_placeholder')" />
 
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('centres.liste.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Centres</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('centres.liste.stat_centres') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ centres.length }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Internationaux</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('centres.liste.stat_internationaux') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ centresInternationaux.length }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Programmations</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('centres.liste.stat_programmations') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ totalProgrammations }}</dd>
           </div>
         </dl>

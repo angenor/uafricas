@@ -7,6 +7,7 @@ const route = useRoute()
 const config = useRuntimeConfig()
 const slug = route.params.slug as string
 const userStore = useUserStore()
+const { t } = useI18n()
 
 // En SSR, utiliser l'URL interne du backend (Docker) si configuree, sinon l'URL publique
 // En client, utiliser l'URL publique (relative ou absolue selon l'env)
@@ -42,9 +43,9 @@ useSeoMeta({
   title: () => {
     if (estActif.value) {
       const a = avis.value as AvisPublicDetail
-      return `Recherche : ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''} | AfricanS`
+      return t('amis.public.seo_titre', { nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}` })
     }
-    return 'Avis de recherche | AfricanS'
+    return t('amis.public.seo_titre_defaut')
   },
   description: () => {
     if (estActif.value) {
@@ -53,23 +54,23 @@ useSeoMeta({
       if (a.ville) parties.push(a.ville)
       if (a.pays) parties.push(a.pays.nom)
       if (a.ecole) parties.push(a.ecole)
-      return `Aidez ${a.auteur_anonyme} a retrouver ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}${parties.length ? ' (' + parties.join(', ') + ')' : ''}. Partagez cet avis de recherche.`
+      return t('amis.public.seo_description', { auteur: a.auteur_pseudonyme ?? t('amis.anonyme'), nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}`, lieux: parties.length ? ' (' + parties.join(', ') + ')' : '' })
     }
-    return 'Avis de recherche sur AfricanS, Retrouver des amis perdus de vue.'
+    return t('amis.public.seo_description_defaut')
   },
   ogTitle: () => {
     if (estActif.value) {
       const a = avis.value as AvisPublicDetail
-      return `Recherche : ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}`
+      return t('amis.carte_fil.titre_recherche', { nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}` })
     }
-    return 'Avis de recherche | AfricanS'
+    return t('amis.public.seo_titre_defaut')
   },
   ogDescription: () => {
     if (estActif.value) {
       const a = avis.value as AvisPublicDetail
-      return `Aidez a retrouver ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''} sur AfricanS.`
+      return t('amis.public.og_description', { nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}` })
     }
-    return 'Retrouvez des amis perdus de vue sur AfricanS.'
+    return t('amis.public.og_description_defaut')
   },
   ogType: 'article',
   ogUrl: () => `https://www.africans-world.org/retrouve-amis/public/${slug}`,
@@ -78,16 +79,16 @@ useSeoMeta({
   twitterTitle: () => {
     if (estActif.value) {
       const a = avis.value as AvisPublicDetail
-      return `Recherche : ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}`
+      return t('amis.carte_fil.titre_recherche', { nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}` })
     }
-    return 'Avis de recherche | AfricanS'
+    return t('amis.public.seo_titre_defaut')
   },
   twitterDescription: () => {
     if (estActif.value) {
       const a = avis.value as AvisPublicDetail
-      return `Aidez a retrouver ${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''} sur AfricanS.`
+      return t('amis.public.og_description', { nom: `${a.nom_recherche}${a.prenom_recherche ? ' ' + a.prenom_recherche : ''}` })
     }
-    return 'Retrouvez des amis perdus de vue sur AfricanS.'
+    return t('amis.public.og_description_defaut')
   },
   twitterImage: () => ogImageUrl.value,
 })
@@ -109,8 +110,8 @@ useHead({
       <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
            existait déjà. -->
       <AfricansBandeauModule
-        titre="Avis de recherche"
-        sous-titre="Aidez à retrouver une personne perdue de vue."
+        :titre="t('amis.page_publique.avis_de_recherche')"
+        :sous-titre="t('amis.public.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -120,7 +121,7 @@ useHead({
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Avis de recherche' },
+          { libelle: t('amis.page_publique.avis_de_recherche') },
         ]"
       />
     </template>
@@ -134,17 +135,17 @@ useHead({
           <font-awesome-icon :icon="['fas', 'circle-xmark']" class="text-4xl text-af-atone-2" />
         </div>
         <h2 class="text-xl font-semibold text-af-corps mb-2">
-          Avis non disponible
+          {{ t('amis.erreurs.avis_non_disponible') }}
         </h2>
         <p class="text-af-atone-2 text-sm mb-8">
-          Cet avis de recherche n'existe pas ou n'est plus disponible.
+          {{ t('amis.public.non_disponible_texte') }}
         </p>
         <NuxtLink
           to="/retrouve-amis"
           class="inline-flex items-center gap-2 rounded-lg bg-af-chocolat px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" />
-          Retour a Retrouv'Amis
+          {{ t('amis.public.retour') }}
         </NuxtLink>
       </div>
 
@@ -168,17 +169,17 @@ useHead({
           {{ (avis as AvisPublicEtat).message }}
         </h2>
         <p v-if="(avis as AvisPublicEtat).etat === 'cloture'" class="text-af-atone-2 text-sm mb-8">
-          L'auteur de cet avis a retrouve la personne qu'il recherchait.
+          {{ t('amis.public.cloture_texte') }}
         </p>
         <p v-else class="text-af-atone-2 text-sm mb-8">
-          Un examen de cet avis est en cours. Veuillez reessayer plus tard.
+          {{ t('amis.public.examen_texte') }}
         </p>
         <NuxtLink
           to="/retrouve-amis"
           class="inline-flex items-center gap-2 rounded-lg bg-af-chocolat px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" />
-          Retour a Retrouv'Amis
+          {{ t('amis.public.retour') }}
         </NuxtLink>
       </div>
 
@@ -201,17 +202,17 @@ useHead({
             <font-awesome-icon :icon="['fas', 'user-lock']" class="text-xl text-af-chocolat" />
           </div>
           <p class="text-lg font-semibold text-af-encre mb-1">
-            Vous connaissez cette personne ?
+            {{ t('amis.public.connaissez') }}
           </p>
           <p class="text-af-atone text-sm mb-6 max-w-md mx-auto">
-            Connectez-vous pour contacter l'auteur de cet avis et l'aider à retrouver la personne recherchée.
+            {{ t('amis.public.connectez_vous') }}
           </p>
           <NuxtLink
             :to="`/login?redirect=${encodeURIComponent(`/retrouve-amis/public/${slug}`)}`"
             class="inline-flex items-center gap-2 rounded-lg bg-af-chocolat px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-90 hover:shadow-md"
           >
             <font-awesome-icon :icon="['fas', 'right-to-bracket']" />
-            Se connecter pour répondre
+            {{ t('amis.public.se_connecter_repondre') }}
           </NuxtLink>
         </div>
 
@@ -230,10 +231,13 @@ useHead({
           class="mt-6 flex flex-wrap items-center justify-center gap-2 rounded-[10px] border border-af-bordure bg-af-fond px-5 py-4 text-[14px]/[1.4] text-af-corps"
         >
           <font-awesome-icon icon="fa-solid fa-handshake" class="text-af-chocolat" />
-          Vous êtes l'auteur de cet avis. Les réponses vous parviennent dans
-          <NuxtLink to="/retrouve-amis/correspondances" class="font-bold text-af-chocolat underline">
-            vos correspondances
-          </NuxtLink>.
+          <i18n-t keypath="amis.public.vous_auteur" scope="global">
+            <template #lien>
+              <NuxtLink to="/retrouve-amis/correspondances" class="font-bold text-af-chocolat underline">
+                {{ t('amis.public.vos_correspondances') }}
+              </NuxtLink>
+            </template>
+          </i18n-t>
         </p>
 
         <RetrouveAmisBoutonsPartage

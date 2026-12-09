@@ -38,7 +38,7 @@
         </span>
         <span v-else class="text-emerald-600 flex items-center gap-1">
           <font-awesome-icon :icon="['fas', 'circle']" class="w-1.5 h-1.5" />
-          Connecté
+          {{ $t('afrolang.participant.connecte') }}
         </span>
       </div>
     </div>
@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { getInitiales, formatDuree, type ParticipantAPI } from '~/composables/useAfrolang'
+import { getInitiales, type ParticipantAPI } from '~/composables/useAfrolang'
 
 const props = defineProps<{
   participant: ParticipantAPI
@@ -54,13 +54,25 @@ const props = defineProps<{
 
 const initiales = computed(() => getInitiales(props.participant.nom, props.participant.prenom))
 
-const dureeFormatee = computed(() => formatDuree(props.participant.duree_secondes))
+const { t } = useI18n()
+
+/** Durée lisible : « 1 h 05 min », « 1 h », « 12 min ». */
+const formaterDureeSession = (secondes: number | null): string => {
+  if (!secondes || secondes <= 0) return t('afrolang.duree.minutes', { m: 0 })
+  const h = Math.floor(secondes / 3600)
+  const m = Math.floor((secondes % 3600) / 60)
+  if (h > 0 && m > 0) return t('afrolang.duree.heures_minutes', { h, m })
+  if (h > 0) return t('afrolang.duree.heures', { h })
+  return t('afrolang.duree.minutes', { m })
+}
+
+const dureeFormatee = computed(() => formaterDureeSession(props.participant.duree_secondes))
 
 const roleLabel = computed(() => {
   switch (props.participant.role_session) {
-    case 'moderateur': return 'Modérateur'
-    case 'participant': return 'Participant'
-    case 'observateur': return 'Observateur'
+    case 'moderateur': return t('afrolang.participant.roles.moderateur')
+    case 'participant': return t('afrolang.participant.roles.participant')
+    case 'observateur': return t('afrolang.participant.roles.observateur')
     default: return props.participant.role_session
   }
 })

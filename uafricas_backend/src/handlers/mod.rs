@@ -24,6 +24,7 @@ pub mod fiches_pays;
 pub mod element_social;
 pub mod fiche_pays_social;
 pub mod gouvernance;
+pub mod i18n;
 pub mod jeu;
 pub mod jeu_classement;
 pub mod jeu_concours;

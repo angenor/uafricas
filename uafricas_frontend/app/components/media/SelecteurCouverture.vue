@@ -38,6 +38,7 @@ const emit = defineEmits<{
 }>()
 
 const { listerReferentielsEdition } = useMediaSupport()
+const { t } = useI18n()
 
 const catalogue = ref<TerritoirePublic[]>(props.options ?? [])
 const recherche = ref('')
@@ -53,10 +54,20 @@ watch(() => props.options, (valeur) => {
   if (valeur) catalogue.value = valeur
 })
 
+// Nom affiché dans la langue courante (inchangé en français, donc au back-office) ;
+// tri sur ce nom, recherche sur le nom affiché ET le nom d'origine. La valeur reste l'id.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const catalogueLocalise = computed(() => {
+  const liste = catalogue.value.map(t => ({ ...t, nomAffiche: nomTerritoire(t.nom) }))
+  return localeTerritoires.value.toLowerCase().startsWith('fr')
+    ? liste
+    : liste.sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value))
+})
 const filtres = computed(() => {
   const q = recherche.value.trim().toLowerCase()
-  if (!q) return catalogue.value
-  return catalogue.value.filter(t => t.nom.toLowerCase().includes(q))
+  if (!q) return catalogueLocalise.value
+  return catalogueLocalise.value.filter(t => t.nom.toLowerCase().includes(q) || t.nomAffiche.toLowerCase().includes(q))
 })
 
 const estSelectionne = (id: string) => props.territoires.includes(id)
@@ -90,7 +101,7 @@ const enDefaut = computed(
 <template>
   <div>
     <p :class="sombre ? 'text-sm text-gray-300 mb-2' : 'text-sm text-af-corps mb-2'">
-      Couverture territoriale
+      {{ t('media.selecteur_couverture.titre') }}
       <span v-if="requis" class="text-af-live">*</span>
     </p>
 
@@ -106,10 +117,10 @@ const enDefaut = computed(
         @click="basculerContinentale(true)"
       >
         <span class="block font-semibold" :class="sombre ? 'text-white' : 'text-af-encre'">
-          Toute l'Afrique
+          {{ t('media.couverture.toute_afrique') }}
         </span>
         <span class="block text-xs mt-0.5" :class="sombre ? 'text-gray-400' : 'text-af-atone'">
-          Le support remonte sur chaque territoire, quel que soit le filtre.
+          {{ t('media.selecteur_couverture.continentale_aide') }}
         </span>
       </button>
 
@@ -123,10 +134,10 @@ const enDefaut = computed(
         @click="basculerContinentale(false)"
       >
         <span class="block font-semibold" :class="sombre ? 'text-white' : 'text-af-encre'">
-          Territoires choisis
+          {{ t('media.selecteur_couverture.choisis') }}
         </span>
         <span class="block text-xs mt-0.5" :class="sombre ? 'text-gray-400' : 'text-af-atone'">
-          {{ territoires.length }} territoire{{ territoires.length > 1 ? 's' : '' }} sélectionné{{ territoires.length > 1 ? 's' : '' }}.
+          {{ t('media.selecteur_couverture.selectionnes', territoires.length) }}
         </span>
       </button>
     </div>
@@ -135,7 +146,7 @@ const enDefaut = computed(
       <input
         v-model="recherche"
         type="search"
-        placeholder="Filtrer les territoires…"
+        :placeholder="t('media.selecteur_couverture.filtrer')"
         :disabled="disabled"
         class="w-full rounded-lg px-3 py-2 text-sm mb-3 border outline-none transition-colors disabled:opacity-50"
         :class="sombre
@@ -162,19 +173,20 @@ const enDefaut = computed(
               : 'bg-af-surface border-af-bordure text-af-corps hover:border-af-chocolat')"
           @click="basculerTerritoire(territoire.id)"
         >
-          {{ territoire.nom }}
+          {{ territoire.nomAffiche }}
         </button>
 
         <p
           v-if="!filtres.length"
           :class="sombre ? 'text-sm text-af-atone' : 'text-sm text-af-atone'"
         >
-          Aucun territoire ne correspond à cette recherche.
+          {{ t('media.selecteur_couverture.aucun_recherche') }}
         </p>
       </div>
 
       <p v-if="enDefaut" class="text-xs text-af-live mt-2">
-        Un support publié doit déclarer au moins un territoire, ou couvrir toute l'Afrique.
+        {{ t('media.selecteur_couverture.requis') }}
+
       </p>
     </div>
   </div>

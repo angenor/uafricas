@@ -11,9 +11,11 @@ import type { TerritoireDecompte } from '~/composables/useMediaSupport'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Télés par territoire | AfricanS',
-  meta: [{ name: 'description', content: 'Les télés africaines par territoire couvert.' }],
+  title: () => t('media.page_tele_territoires.meta_titre'),
+  meta: [{ name: 'description', content: () => t('media.page_tele_territoires.meta_description') }],
 })
 
 const { listerTerritoiresDisponibles } = useMediaSupport()
@@ -39,9 +41,9 @@ onMounted(async () => {
     <template #bandeau>
       <MediaEnteteFamilleTele
         famille="territoires"
-        :titre="territoireChoisi ? territoireChoisi.nom : 'Territoires'"
+        :titre="territoireChoisi ? territoireChoisi.nom : t('media.nav.territoires')"
         icone="fa-solid fa-earth-africa"
-        description="Les chaînes selon le territoire qu’elles couvrent. Les chaînes continentales apparaissent sous chaque territoire."
+        :description="t('media.page_tele_territoires.description')"
         :nombre="total"
       >
         <MediaChoixFamilleTele
@@ -49,26 +51,26 @@ onMounted(async () => {
           v-model:selection="selection"
           :items="territoires"
           unique
-          libelle-tous="Tous les territoires"
+          :libelle-tous="t('media.page_tele_territoires.tous')"
         />
         <p v-if="continentales" class="mt-3 text-[12px]/[1.5] text-white/60">
           <font-awesome-icon icon="fa-solid fa-circle-info" class="mr-1" />
-          {{ continentales }} chaîne{{ continentales > 1 ? 's' : '' }} continentale{{ continentales > 1 ? 's' : '' }},
-          non comptée{{ continentales > 1 ? 's' : '' }} ci-dessus, s’ajoute{{ continentales > 1 ? 'nt' : '' }} à chaque territoire.
+          {{ t('media.page_tele_territoires.continentales', continentales) }}
         </p>
       </MediaEnteteFamilleTele>
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Télé', vers: '/medias/tele' }, { libelle: 'Territoires' }]"
+        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: t('media.nav.tele'), vers: '/medias/tele' }, { libelle: t('media.nav.territoires') }]"
       />
     </template>
 
     <MediaCatalogueChainesTele
       :filtres="filtres"
-      message-vide="Aucune chaîne ne couvre ce territoire"
-      conseil-vide="Essayez un autre territoire."
+      :message-vide="t('media.page_tele_territoires.vide')"
+      :conseil-vide="t('media.page_tele_territoires.vide_conseil')"
+
       @total="total = $event"
     />
   </NuxtLayout>

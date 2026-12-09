@@ -13,7 +13,6 @@
 import {
   useMediaProposition,
   ROLES_PARTIE_PRENANTE,
-  LIBELLES_TYPE_OBJET,
   type TypeObjetPropose,
   type DonneesProposition,
   type ThemePhareAPI,
@@ -41,6 +40,8 @@ const { listerReferentielsEdition } = useMediaSupport()
 const { listerChaines } = useTelevision()
 const { listerStations } = useStationsRadio()
 const userStore = useUserStore()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
 
 const typeObjet = ref<TypeObjetPropose>(props.typesOfferts[0] ?? 'chaine_tv')
 const justification = ref('')
@@ -211,54 +212,54 @@ const fermer = () => {
  * ne sert qu'à donner un message immédiat, jamais de garantie.
  */
 const valider = (): string | null => {
-  if (!donnees.value.nom?.trim()) return 'Le nom est requis.'
+  if (!donnees.value.nom?.trim()) return t('media.proposer_media.err_nom')
   if (!justification.value.trim()) {
-    return 'Expliquez en quelques mots pourquoi vous proposez ce contenu.'
+    return t('media.proposer_media.err_justification')
   }
   if (estSupport.value) {
     // Portée (09v). Le territoire n'est plus demandé pour un contenu : il
     // n'était écrit nulle part, une émission tenant son territoire de son
     // support.
     if (estThematique.value) {
-      if (!donnees.value.thematique_id) return 'Choisissez la thématique de la chaîne.'
+      if (!donnees.value.thematique_id) return t('media.proposer_media.err_thematique')
     }
     else if (
       !donnees.value.couverture_continentale
       && !(donnees.value.territoires?.length)
     ) {
-      return 'Choisissez un ou plusieurs territoires, ou « Tous les territoires ».'
+      return t('media.proposer_media.err_territoires')
     }
     if (!donnees.value.role_partie_prenante) {
-      return 'Indiquez à quel titre vous proposez ce média.'
+      return t('media.proposer_media.err_role')
     }
     if (
       donnees.value.role_partie_prenante === 'autre'
       && !donnees.value.role_partie_prenante_autre?.trim()
     ) {
-      return 'Précisez le rôle choisi au titre de « Autre ».'
+      return t('media.proposer_media.err_role_autre')
     }
   }
   if (rattachementRequis.value && !parentSelection.value) {
     return estVideo.value
-      ? 'Choisissez la chaîne à laquelle rattacher cette émission.'
-      : 'Choisissez la station à laquelle rattacher cette émission.'
+      ? t('media.proposer_media.err_chaine')
+      : t('media.proposer_media.err_station')
   }
   if (estContenu.value) {
     if (!themeSelection.value) {
-      return 'Choisissez un thème phare.'
+      return t('media.proposer_media.err_theme')
     }
     if (themeSelection.value === AUTRE && !donnees.value.theme_phare_autre?.trim()) {
-      return 'Précisez le thème phare choisi au titre de « Autre ».'
+      return t('media.proposer_media.err_theme_autre')
     }
   }
   return null
 }
 
-const ETAPES = [
-  { titre: 'Le contenu' },
-  { titre: 'Fichiers & source' },
-  { titre: 'Contacts & envoi' },
-] as const
+const ETAPES = computed(() => [
+  { titre: t('media.proposer_media.etape_contenu') },
+  { titre: t('media.proposer_media.etape_fichiers') },
+  { titre: t('media.proposer_media.etape_envoi') },
+])
 const etapeCourante = ref(0)
 
 /**
@@ -267,7 +268,7 @@ const etapeCourante = ref(0)
  * un message rendu sur une étape invisible est un message perdu.
  */
 const etapeDeLErreur = (message: string): number =>
-  message.startsWith('Expliquez') ? 2 : 0
+  message === t('media.proposer_media.err_justification') ? 2 : 0
 
 const suivant = () => {
   const probleme = valider()
@@ -277,7 +278,7 @@ const suivant = () => {
     return
   }
   erreur.value = ''
-  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.length - 1)
+  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.value.length - 1)
 }
 
 const soumettreFormulaire = async () => {
@@ -312,7 +313,7 @@ const soumettreFormulaire = async () => {
     setTimeout(() => emit('close'), 2200)
   }
   else {
-    erreur.value = erreurApi.value || 'Erreur lors de l’envoi. Veuillez réessayer.'
+    erreur.value = erreurApi.value || t('media.commentaires.erreur_envoi')
   }
 }
 
@@ -321,8 +322,8 @@ const soumettreFormulaire = async () => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Proposer un contenu"
-    sous-titre="Examiné par un administrateur avant publication"
+    :titre="t('media.page_tele.proposer_contenu')"
+    :sous-titre="t('media.proposer_media.sous_titre')"
     icone="fa-solid fa-paper-plane"
     taille="large"
     @update:model-value="fermer()"
@@ -332,21 +333,19 @@ const soumettreFormulaire = async () => {
       <span class="grid size-14 place-items-center rounded-full bg-af-vert/10">
         <font-awesome-icon icon="fa-solid fa-check" class="text-2xl text-af-vert" />
       </span>
-      <p class="text-base font-bold text-af-encre">Proposition envoyée !</p>
+      <p class="text-base font-bold text-af-encre">{{ t('media.proposer_media.succes') }}</p>
       <p class="max-w-sm text-[14px]/[1.6] text-af-corps">
-        Elle sera examinée par un administrateur avant publication. Vous pouvez en
-        suivre l'avancement depuis
-        <NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">
-          vos propositions
-        </NuxtLink>.
+        <i18n-t keypath="media.proposer_media.succes_texte" scope="global">
+          <template #lien><NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">{{ t('media.proposition_support.vos_propositions') }}</NuxtLink></template>
+        </i18n-t>
       </p>
     </div>
 
     <!-- Invitation à se connecter -->
     <div v-else-if="!userStore.accessToken" class="flex flex-col items-center gap-3 py-8 text-center">
       <font-awesome-icon icon="fa-solid fa-lock" class="text-3xl text-af-atone-2" />
-      <p class="text-[14px]/[1.4] text-af-corps">Proposer un contenu demande un compte.</p>
-      <AfricansBouton vers="/login" variante="secondaire">Se connecter</AfricansBouton>
+      <p class="text-[14px]/[1.4] text-af-corps">{{ t('media.proposer_media.compte_requis') }}</p>
+      <AfricansBouton vers="/login" variante="secondaire">{{ t('commun.actions.se_connecter') }}</AfricansBouton>
     </div>
 
     <template v-else>
@@ -357,31 +356,30 @@ const soumettreFormulaire = async () => {
         <p class="flex gap-3 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[14px]/[1.6] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-1 shrink-0 text-af-chocolat" />
           <span>
-            Votre proposition est examinée par un administrateur avant toute publication.
-            Elle n'apparaîtra sur le site qu'une fois validée.
+            {{ t('media.proposer_media.info') }}
           </span>
         </p>
 
         <!-- ─── Étape 1 : identité du contenu ─── -->
         <template v-if="etapeCourante === 0">
-          <AfricansChamp v-model="typeObjet" libelle="Que proposez-vous ?" type="select" obligatoire>
-            <option v-for="t in typesOfferts" :key="t" :value="t">{{ LIBELLES_TYPE_OBJET[t] }}</option>
+          <AfricansChamp v-model="typeObjet" :libelle="t('media.proposer_media.que_proposez')" type="select" obligatoire>
+            <option v-for="typ in typesOfferts" :key="typ" :value="typ">{{ libelle('type_objet', typ) }}</option>
           </AfricansChamp>
 
           <AfricansChamp
             v-model="donnees.nom"
-            libelle="Nom"
+            :libelle="t('media.proposer_media.nom')"
             :maxlength="350"
-            placeholder="Nom de la chaîne, de la station ou de l'émission"
+            :placeholder="t('media.proposer_media.nom_placeholder')"
             obligatoire
           />
 
           <AfricansChamp
             v-model="donnees.description"
-            libelle="Description"
+            :libelle="t('commun.general.description')"
             type="textarea"
             :lignes="3"
-            placeholder="Présentez le contenu en quelques phrases…"
+            :placeholder="t('media.proposer_media.description_placeholder')"
           />
 
           <!-- Portée du support (09v). Deux natures exclusives, et le
@@ -394,7 +392,7 @@ const soumettreFormulaire = async () => {
                nulle part — une émission tient son territoire de son support. -->
           <div v-if="estSupport" class="flex flex-col gap-3">
             <p class="text-[14px]/[1.4] text-af-corps">
-              Portée de la {{ typeObjet === 'chaine_tv' ? 'chaîne' : 'station' }}
+              {{ typeObjet === 'chaine_tv' ? t('media.proposer_media.portee_chaine') : t('media.proposer_media.portee_station') }}
               <span class="text-af-live">*</span>
             </p>
 
@@ -407,9 +405,9 @@ const soumettreFormulaire = async () => {
                   : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
                 @click="estThematique = false"
               >
-                <span class="block text-[14px]/[1.4] font-bold text-af-encre">Territoriale</span>
+                <span class="block text-[14px]/[1.4] font-bold text-af-encre">{{ t('media.proposer_media.territoriale') }}</span>
                 <span class="mt-0.5 block text-[12px]/[1.4] text-af-atone">
-                  Un ou plusieurs territoires, ou toute l'Afrique.
+                  {{ t('media.proposer_media.territoriale_aide') }}
                 </span>
               </button>
 
@@ -421,9 +419,9 @@ const soumettreFormulaire = async () => {
                   : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
                 @click="estThematique = true"
               >
-                <span class="block text-[14px]/[1.4] font-bold text-af-encre">Thématique</span>
+                <span class="block text-[14px]/[1.4] font-bold text-af-encre">{{ t('media.proposer_media.thematique') }}</span>
                 <span class="mt-0.5 block text-[12px]/[1.4] text-af-atone">
-                  Une seule thématique, sur tous les territoires.
+                  {{ t('media.proposer_media.thematique_aide') }}
                 </span>
               </button>
             </div>
@@ -441,16 +439,15 @@ const soumettreFormulaire = async () => {
             <template v-else>
               <AfricansChamp
                 v-model="donnees.thematique_id"
-                libelle="Thématique de la chaîne"
+                :libelle="t('media.selecteur_thematiques.thematique_chaine')"
                 type="select"
                 obligatoire
               >
-                <option value="">Choisir une thématique…</option>
-                <option v-for="t in thematiquesSupport" :key="t.id" :value="t.id">{{ t.nom }}</option>
+                <option value="">{{ t('media.proposer_media.choisir_thematique') }}</option>
+                <option v-for="th in thematiquesSupport" :key="th.id" :value="th.id">{{ th.nom }}</option>
               </AfricansChamp>
               <p class="text-[12px]/[1.4] text-af-atone">
-                Aucun territoire à indiquer : une chaîne thématique concerne d'office
-                tous les territoires.
+                {{ t('media.proposer_media.thematique_info') }}
               </p>
             </template>
           </div>
@@ -459,19 +456,19 @@ const soumettreFormulaire = async () => {
           <div v-if="estSupport" class="flex flex-col gap-2">
             <AfricansChamp
               v-model="donnees.role_partie_prenante"
-              libelle="À quel titre proposez-vous ce média ?"
+              :libelle="t('media.proposer_media.a_quel_titre')"
               type="select"
               obligatoire
             >
-              <option value="">Choisir…</option>
+              <option value="">{{ t('media.proposer_media.choisir') }}</option>
               <option v-for="r in ROLES_PARTIE_PRENANTE" :key="r.valeur" :value="r.valeur">
-                {{ r.libelle }}
+                {{ libelle('role_partie_prenante', r.valeur) }}
               </option>
             </AfricansChamp>
             <AfricansChamp
               v-if="donnees.role_partie_prenante === 'autre'"
               v-model="donnees.role_partie_prenante_autre"
-              libelle="Précisez votre rôle"
+              :libelle="t('media.proposer_media.precisez_role')"
               :maxlength="200"
               obligatoire
             />
@@ -483,32 +480,31 @@ const soumettreFormulaire = async () => {
           <div v-if="rattachementRequis">
             <AfricansChamp
               v-model="parentSelection"
-              :libelle="estVideo ? 'Chaîne de rattachement' : 'Station de rattachement'"
+              :libelle="estVideo ? t('media.proposer_media.chaine_rattachement') : t('media.proposer_media.station_rattachement')"
               type="select"
               obligatoire
             >
-              <option value="">{{ estVideo ? 'Choisir une chaîne…' : 'Choisir une station…' }}</option>
+              <option value="">{{ estVideo ? t('media.proposer_media.choisir_chaine') : t('media.proposer_media.choisir_station') }}</option>
               <option v-for="parent in supportsParents" :key="parent.id" :value="parent.id">
                 {{ parent.nom }}
               </option>
             </AfricansChamp>
             <p v-if="supportsParents.length === 0" class="mt-1.5 text-[12px] text-af-atone">
-              Aucune {{ estVideo ? 'chaîne' : 'station' }} publiée pour l'instant.
-              Proposez-en une d'abord, ou attendez sa validation.
+              {{ estVideo ? t('media.proposer_media.aucune_chaine') : t('media.proposer_media.aucune_station') }}
             </p>
           </div>
 
           <!-- Thème phare (contenus) : FR-030 -->
           <div v-if="estContenu" class="flex flex-col gap-2">
-            <AfricansChamp v-model="themeSelection" libelle="Thème phare" type="select" obligatoire>
-              <option value="">Choisir un thème…</option>
+            <AfricansChamp v-model="themeSelection" :libelle="t('media.proposer_media.theme_phare')" type="select" obligatoire>
+              <option value="">{{ t('media.proposer_media.choisir_theme') }}</option>
               <option v-for="theme in themes" :key="theme.id" :value="theme.id">{{ theme.nom }}</option>
-              <option :value="AUTRE">Autre (à préciser)</option>
+              <option :value="AUTRE">{{ t('media.proposer_media.autre_preciser') }}</option>
             </AfricansChamp>
             <AfricansChamp
               v-if="themeSelection === AUTRE"
               v-model="donnees.theme_phare_autre"
-              libelle="Précisez le thème phare"
+              :libelle="t('media.proposer_media.precisez_theme')"
               :maxlength="200"
               obligatoire
             />
@@ -520,7 +516,7 @@ const soumettreFormulaire = async () => {
           <!-- Média : fichier OU lien, jamais les deux (FR-056) -->
           <div class="flex flex-col gap-2">
             <p class="text-[14px]/[1.4] text-af-atone italic">
-              {{ estVideo ? 'Vidéo' : estContenu ? 'Audio' : 'Flux de diffusion' }}
+              {{ estVideo ? t('commun.general.video') : estContenu ? t('media.proposer_media.audio') : t('media.proposer_media.flux') }}
             </p>
             <input
               v-if="estContenu"
@@ -534,15 +530,15 @@ const soumettreFormulaire = async () => {
               type="url"
               :disabled="!!fichierMedia"
               class="h-11 w-full rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
-              placeholder="…ou collez un lien (YouTube, flux en ligne…)"
+              :placeholder="t('media.proposer_media.lien_placeholder')"
             >
             <p v-if="fichierMedia" class="text-[12px] text-af-atone">
-              Fichier choisi : {{ fichierMedia.name }}, le champ de lien est désactivé.
+              {{ t('media.proposer_media.fichier_choisi', { nom: fichierMedia.name }) }}
             </p>
           </div>
 
           <div class="flex flex-col gap-2">
-            <p class="text-[14px]/[1.4] text-af-atone italic">Image de couverture</p>
+            <p class="text-[14px]/[1.4] text-af-atone italic">{{ t('media.proposer_media.image_couverture') }}</p>
             <input
               type="file"
               accept="image/*"
@@ -556,15 +552,15 @@ const soumettreFormulaire = async () => {
           <div class="grid gap-5 sm:grid-cols-2">
             <AfricansChamp
               v-model="donnees.source_declaree"
-              libelle="Source du média"
+              :libelle="t('media.proposer_media.source')"
               :maxlength="300"
-              placeholder="D'où provient ce contenu ?"
+              :placeholder="t('media.proposer_media.source_placeholder')"
             />
             <AfricansChamp
               v-model="donnees.auteur_declare"
-              libelle="Auteur du contenu"
+              :libelle="t('media.proposer_media.auteur')"
               :maxlength="300"
-              placeholder="Qui l'a réalisé ?"
+              :placeholder="t('media.proposer_media.auteur_placeholder')"
             />
           </div>
         </template>
@@ -576,30 +572,28 @@ const soumettreFormulaire = async () => {
                son support qui la porte. -->
           <div v-if="estSupport" class="flex flex-col gap-4 rounded-lg border border-af-bordure p-4">
             <div>
-              <p class="text-[14px]/[1.4] font-bold text-af-encre">Contacts de votre média</p>
+              <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('media.proposer_media.contacts_titre') }}</p>
               <p class="mt-0.5 text-[12px]/[1.6] text-af-atone">
-                Facultatif. Ces coordonnées seront affichées sur la page publique de votre
-                {{ typeObjet === 'chaine_tv' ? 'chaîne' : 'station' }} une fois la proposition
-                validée : n'y mettez que ce que vous acceptez de rendre public.
+                {{ typeObjet === 'chaine_tv' ? t('media.proposer_media.contacts_aide_chaine') : t('media.proposer_media.contacts_aide_station') }}
               </p>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
-              <AfricansChamp v-model="donnees.contact_email" libelle="E-mail" type="email" :maxlength="320" placeholder="contact@votremedia.tv" />
-              <AfricansChamp v-model="donnees.contact_telephone" libelle="Téléphone" type="tel" :maxlength="50" placeholder="+225 01 02 03 04 05" />
+              <AfricansChamp v-model="donnees.contact_email" :libelle="t('media.bloc_contacts.email')" type="email" :maxlength="320" placeholder="contact@votremedia.tv" />
+              <AfricansChamp v-model="donnees.contact_telephone" :libelle="t('media.bloc_contacts.telephone')" type="tel" :maxlength="50" placeholder="+225 01 02 03 04 05" />
               <AfricansChamp v-model="donnees.contact_whatsapp" libelle="WhatsApp" type="tel" :maxlength="50" placeholder="+225 01 02 03 04 05" />
-              <AfricansChamp v-model="donnees.contact_site_web" libelle="Site web" :maxlength="500" placeholder="www.votremedia.tv" />
+              <AfricansChamp v-model="donnees.contact_site_web" :libelle="t('media.bloc_contacts.site_web')" :maxlength="500" placeholder="www.votremedia.tv" />
             </div>
 
-            <AfricansChamp v-model="donnees.contact_adresse" libelle="Adresse" :maxlength="300" placeholder="Siège, quartier, ville" />
+            <AfricansChamp v-model="donnees.contact_adresse" :libelle="t('media.bloc_contacts.adresse')" :maxlength="300" :placeholder="t('media.proposer_media.adresse_placeholder')" />
           </div>
 
           <AfricansChamp
             v-model="justification"
-            libelle="Pourquoi proposez-vous ce contenu ?"
+            :libelle="t('media.proposer_media.pourquoi')"
             type="textarea"
             :lignes="3"
-            placeholder="Ce mot accompagne votre proposition auprès de l'administrateur."
+            :placeholder="t('media.proposer_media.pourquoi_placeholder')"
             obligatoire
           />
         </template>
@@ -617,7 +611,7 @@ const soumettreFormulaire = async () => {
         :disabled="chargement"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         v-if="etapeCourante > 0"
@@ -625,14 +619,14 @@ const soumettreFormulaire = async () => {
         icone="fa-solid fa-arrow-left"
         @click="etapeCourante -= 1"
       >
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
       <AfricansBouton
         v-if="etapeCourante < ETAPES.length - 1"
         icone="fa-solid fa-arrow-right"
         @click="suivant"
       >
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -642,7 +636,8 @@ const soumettreFormulaire = async () => {
         :tourne="chargement"
         :icone="chargement ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        Soumettre
+        {{ t('media.proposer_media.soumettre') }}
+
       </AfricansBouton>
     </template>
   </AfricansModale>

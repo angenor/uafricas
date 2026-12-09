@@ -30,6 +30,9 @@ const emit = defineEmits<{
   voir: [id: string]
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const nomComplet = computed(() => {
   const parties = [props.avis.prenom_recherche, props.avis.nom_recherche].filter(Boolean)
   return parties.join(' ')
@@ -38,26 +41,22 @@ const nomComplet = computed(() => {
 const periodeLabel = computed(() => {
   const { periode_debut, periode_fin } = props.avis
   if (periode_debut && periode_fin) return `${periode_debut} - ${periode_fin}`
-  if (periode_debut) return `Depuis ${periode_debut}`
-  if (periode_fin) return `Jusqu'en ${periode_fin}`
+  if (periode_debut) return t('amis.periode.depuis', { annee: periode_debut })
+  if (periode_fin) return t('amis.periode.jusqu_en', { annee: periode_fin })
   return null
 })
 
 const etatConfig = computed(() => {
   const configs: Record<string, { label: string; classes: string }> = {
-    actif: { label: 'Actif', classes: 'bg-af-vert/10 text-af-vert' },
-    cloture: { label: 'Cloture', classes: 'bg-af-fond text-af-atone' },
-    suspendu: { label: 'Suspendu', classes: 'bg-af-live/10 text-af-live' },
+    actif: { label: 'amis.etats_avis.actif', classes: 'bg-af-vert/10 text-af-vert' },
+    cloture: { label: 'amis.etats_avis.cloture', classes: 'bg-af-fond text-af-atone' },
+    suspendu: { label: 'amis.etats_avis.suspendu', classes: 'bg-af-live/10 text-af-live' },
   }
   return configs[props.avis.etat] ?? configs.actif
 })
 
 const dateCreation = computed(() => {
-  return new Date(props.avis.created_at).toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+  return formaterDate(props.avis.created_at)
 })
 
 const estActif = computed(() => props.avis.etat === 'actif')
@@ -90,7 +89,7 @@ function onCloturer(event: Event) {
         class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full"
         :class="etatConfig.classes"
       >
-        {{ etatConfig.label }}
+        {{ t(etatConfig.label) }}
       </span>
     </div>
 
@@ -118,7 +117,7 @@ function onCloturer(event: Event) {
     <div class="flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <span class="text-xs font-semibold text-af-chocolat bg-af-chocolat/10 rounded-full px-2.5 py-1">
-          {{ avis.nb_correspondances }} correspondance{{ avis.nb_correspondances > 1 ? 's' : '' }}
+          {{ t('amis.compteurs.correspondances', avis.nb_correspondances) }}
         </span>
         <span class="text-xs text-af-atone-2">{{ dateCreation }}</span>
       </div>
@@ -128,13 +127,13 @@ function onCloturer(event: Event) {
           class="text-af-chocolat hover:bg-af-chocolat/10 rounded-lg px-3 py-1 text-sm transition-colors"
           @click="onModifier"
         >
-          Modifier
+          {{ t('commun.actions.modifier') }}
         </button>
         <button
           class="text-af-live hover:bg-af-live/5 rounded-lg px-3 py-1 text-sm transition-colors"
           @click="onCloturer"
         >
-          Cloturer
+          {{ t('amis.actions.cloturer') }}
         </button>
       </div>
     </div>

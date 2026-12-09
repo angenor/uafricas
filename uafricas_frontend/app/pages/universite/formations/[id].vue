@@ -2,7 +2,7 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="formation?.titre ?? 'Formation'"
+        :titre="formation?.titre ?? t('universite.formation.type_defaut')"
         :sous-titre="formation ? getTypeLabel(formation.type) : undefined"
         :image="formation?.couverture_url || '/images/education.png'"
       >
@@ -18,8 +18,8 @@
       <AfricansFilAriane
         :segments="[
           { libelle: 'Muniversa', vers: '/universite' },
-          { libelle: 'Formations', vers: '/universite/formations' },
-          { libelle: formation?.titre ?? 'Formation' },
+          { libelle: t('universite.accueil.sections.formations_titre'), vers: '/universite/formations' },
+          { libelle: formation?.titre ?? t('universite.formation.type_defaut') },
         ]"
       />
     </template>
@@ -30,12 +30,12 @@
 
     <div v-else-if="!formation" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-graduation-cap" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Formation introuvable</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.detail.introuvable_titre') }}</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
-        Cette formation n'existe pas ou n'est plus proposée.
+        {{ t('universite.detail.introuvable_texte') }}
       </p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/universite/formations">
-        Retour aux formations
+        {{ t('universite.detail.retour') }}
       </AfricansBouton>
     </div>
 
@@ -43,16 +43,16 @@
          739 px, un menu vertical à gauche du contenu lui prenait un quart de
          sa largeur pour trois entrées. -->
     <div v-else class="flex flex-col gap-6">
-      <AfricansAccordeon titre="Objectif" icone="fa-solid fa-bullseye" par-defaut-ouvert>
+      <AfricansAccordeon :titre="t('universite.detail.objectif')" icone="fa-solid fa-bullseye" par-defaut-ouvert>
         <p v-if="formation.objectif" class="text-[14px]/[1.6] whitespace-pre-line text-af-corps">
           {{ formation.objectif }}
         </p>
         <p v-else class="text-[14px]/[1.4] text-af-atone italic">
-          Les objectifs de cette formation seront précisés prochainement.
+          {{ t('universite.detail.objectif_vide') }}
         </p>
       </AfricansAccordeon>
 
-      <AfricansAccordeon titre="Présentation" icone="fa-solid fa-circle-info" par-defaut-ouvert>
+      <AfricansAccordeon :titre="t('universite.detail.presentation')" icone="fa-solid fa-circle-info" par-defaut-ouvert>
         <p class="text-[14px]/[1.6] whitespace-pre-line text-af-corps">
           {{ formation.presentation || formation.description }}
         </p>
@@ -62,13 +62,13 @@
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 size-4 shrink-0 text-af-vert" />
           <div class="min-w-0">
-            <p class="text-[14px]/[1.4] font-bold text-af-encre">Prérequis</p>
+            <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('universite.detail.prerequis') }}</p>
             <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ formation.prerequis }}</p>
           </div>
         </div>
       </AfricansAccordeon>
 
-      <AfricansAccordeon titre="Intervenants" icone="fa-solid fa-chalkboard-user">
+      <AfricansAccordeon :titre="t('universite.detail.intervenants')" icone="fa-solid fa-chalkboard-user">
         <div class="flex items-start gap-4">
           <AfricansAvatar
             :nom="`${formation.formateur.prenom} ${formation.formateur.nom}`"
@@ -79,14 +79,14 @@
             <p class="text-[14px]/[1.4] font-bold text-af-encre">
               {{ formation.formateur.prenom }} {{ formation.formateur.nom }}
             </p>
-            <p class="text-[14px]/[1.4] text-af-vert">Responsable de la formation</p>
+            <p class="text-[14px]/[1.4] text-af-vert">{{ t('universite.detail.responsable') }}</p>
           </div>
         </div>
         <!-- Deux cartes « Intervenant à confirmer » occupaient cette place.
              Elles annonçaient deux personnes de plus que rien ne garantit :
              une phrase dit la même chose sans dessiner de fantômes. -->
         <p class="mt-4 text-[14px]/[1.4] text-af-atone">
-          D'autres intervenants pourront être annoncés d'ici au démarrage.
+          {{ t('universite.detail.autres_intervenants') }}
         </p>
       </AfricansAccordeon>
 
@@ -99,7 +99,7 @@
 
     <template #rail>
       <template v-if="formation">
-        <AfricansPanneau ref="inscriptionCard" titre="Inscription" icone="fa-solid fa-user-plus">
+        <AfricansPanneau ref="inscriptionCard" :titre="t('universite.detail.inscription')" icone="fa-solid fa-user-plus">
           <dl class="flex flex-col">
             <div
               v-for="(ligne, i) in ficheTechnique"
@@ -120,7 +120,7 @@
             class="mt-3 flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70"
           >
             <font-awesome-icon icon="fa-solid fa-link" />
-            Accès en ligne
+            {{ t('universite.detail.acces_en_ligne') }}
           </a>
 
           <div
@@ -128,7 +128,7 @@
             class="mt-5 flex items-center justify-center gap-2 rounded-lg bg-af-vert/10 px-4 py-3 text-[14px]/[1.4] font-bold text-af-vert"
           >
             <font-awesome-icon icon="fa-solid fa-circle-check" />
-            Vous êtes inscrit(e)
+            {{ t('universite.detail.inscrit') }}
           </div>
           <AfricansBouton
             v-else
@@ -152,17 +152,16 @@
 import {
   useFormations,
   type FormationDetailAPI,
-  getTypeLabel,
   getTypeGradient,
-  getStatutLabel,
   getStatutBadgeClass,
-  getActionLabel,
   peutSInscrire,
-  formatDateFormation,
-  mapperFormatFrontend,
+  useLibellesFormation,
 } from '~/composables/useFormations'
 
 definePageMeta({ layout: false })
+
+const { t } = useI18n()
+const { getTypeLabel, getStatutLabel, getActionLabel, formatDateFormation, mapperFormatFrontend } = useLibellesFormation()
 
 const route = useRoute()
 const { chargement, obtenirFormation, inscrireFormation } = useFormations()
@@ -182,15 +181,15 @@ const ficheTechnique = computed(() => {
   const f = formation.value
   if (!f) return []
   return [
-    { libelle: 'Début', valeur: formatDateFormation(f.date_heure_debut), accent: '' },
-    ...(f.date_heure_fin ? [{ libelle: 'Fin', valeur: formatDateFormation(f.date_heure_fin), accent: '' }] : []),
-    { libelle: 'Langue', valeur: f.langue, accent: '' },
-    { libelle: 'Format', valeur: mapperFormatFrontend(f.format), accent: '' },
-    ...(f.pays ? [{ libelle: 'Territoire', valeur: f.pays, accent: '' }] : []),
-    ...(f.ville ? [{ libelle: 'Ville', valeur: f.ville, accent: '' }] : []),
-    ...(f.nombre_places ? [{ libelle: 'Places', valeur: `${f.nombre_inscrits}/${f.nombre_places}`, accent: '' }] : []),
-    { libelle: 'Certifiante', valeur: f.est_certifiante ? 'Oui' : 'Non', accent: f.est_certifiante ? 'text-af-vert' : 'text-af-atone' },
-    { libelle: 'Évaluation finale', valeur: f.a_evaluation ? 'Oui' : 'Non', accent: f.a_evaluation ? 'text-af-vert' : 'text-af-atone' },
+    { libelle: t('universite.formation.debut'), valeur: formatDateFormation(f.date_heure_debut), accent: '' },
+    ...(f.date_heure_fin ? [{ libelle: t('universite.detail.fin'), valeur: formatDateFormation(f.date_heure_fin), accent: '' }] : []),
+    { libelle: t('commun.general.langue'), valeur: f.langue, accent: '' },
+    { libelle: t('universite.detail.format'), valeur: mapperFormatFrontend(f.format), accent: '' },
+    ...(f.pays ? [{ libelle: t('commun.general.territoire'), valeur: f.pays, accent: '' }] : []),
+    ...(f.ville ? [{ libelle: t('universite.detail.ville'), valeur: f.ville, accent: '' }] : []),
+    ...(f.nombre_places ? [{ libelle: t('universite.formation.places'), valeur: `${f.nombre_inscrits}/${f.nombre_places}`, accent: '' }] : []),
+    { libelle: t('universite.detail.certifiante'), valeur: f.est_certifiante ? t('commun.general.oui') : t('commun.general.non'), accent: f.est_certifiante ? 'text-af-vert' : 'text-af-atone' },
+    { libelle: t('universite.detail.evaluation_finale'), valeur: f.a_evaluation ? t('commun.general.oui') : t('commun.general.non'), accent: f.a_evaluation ? 'text-af-vert' : 'text-af-atone' },
   ]
 })
 
@@ -215,7 +214,7 @@ const sInscrire = async () => {
   } else {
     // Un `alert()` bloque la page et sort du gabarit : le message vit
     // désormais à côté du bouton qui l'a produit.
-    erreurInscription.value = "Erreur lors de l'inscription. Vérifiez que vous êtes connecté."
+    erreurInscription.value = t('universite.formations.inscription_erreur')
   }
 }
 

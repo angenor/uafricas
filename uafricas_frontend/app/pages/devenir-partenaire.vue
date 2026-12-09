@@ -11,16 +11,16 @@
         <!-- Badge -->
         <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-2 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'handshake']" class="w-4 h-4" />
-          Rejoignez notre réseau
+          {{ t('projets.partenaire.hero.badge') }}
         </div>
 
         <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-4xl font-bold transition-opacity duration-300 group-hover:opacity-0">
-            Devenir Partenaire
+            {{ t('projets.partenaire.hero.titre') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Rejoignez le réseau AfricanS et contribuez au développement durable du continent africain en devenant partenaire de notre plateforme.
+            {{ t('projets.partenaire.hero.sous_titre') }}
           </p>
         </div>
       </div>
@@ -45,11 +45,13 @@
       <div class="bg-white rounded-md shadow-lg border-t-8 border-custom-green max-w-3xl mx-auto">
         <div class="px-6 md:px-10 py-8">
           <h1 class="text-2xl font-bold text-custom-chocolat mb-2">
-            Demande de partenariat
+            {{ t('projets.partenaire.form.titre') }}
           </h1>
           <p class="text-gray-500 text-sm mb-8">
-            Remplissez ce formulaire pour soumettre votre demande de partenariat avec AfricanS.
-            Les champs marqués d'un <span class="text-red-500">*</span> sont obligatoires.
+            {{ t('projets.partenaire.form.intro') }}
+            <i18n-t scope="global" keypath="projets.partenaire.form.champs_obligatoires" tag="span">
+              <template #etoile><span class="text-red-500">*</span></template>
+            </i18n-t>
           </p>
 
           <!-- Message de succès -->
@@ -58,7 +60,7 @@
             class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm mb-6 flex items-center gap-2"
           >
             <font-awesome-icon :icon="['fas', 'circle-check']" />
-            Votre demande de partenariat a été soumise avec succès ! Elle sera examinée par notre équipe.
+            {{ t('projets.partenaire.form.succes') }}
           </div>
 
           <!-- Message d'erreur -->
@@ -77,7 +79,7 @@
             <fieldset>
               <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <font-awesome-icon :icon="['fas', 'handshake']" class="text-custom-green" />
-                Type de partenariat
+                {{ t('projets.partenaire.form.type_partenariat') }}
               </legend>
 
               <!-- Radio cards -->
@@ -98,8 +100,8 @@
                     class="mt-1 accent-custom-green"
                   />
                   <div>
-                    <div class="font-medium text-gray-800">{{ type.label }}</div>
-                    <div class="text-sm text-gray-500">{{ type.description }}</div>
+                    <div class="font-medium text-gray-800">{{ t(`${type.cle}.label`) }}</div>
+                    <div class="text-sm text-gray-500">{{ t(`${type.cle}.description`) }}</div>
                   </div>
                 </label>
               </div>
@@ -107,14 +109,14 @@
               <!-- Motivation -->
               <div>
                 <label for="description-partenariat" class="block text-sm font-medium text-gray-700 mb-1">
-                  Motivation / Description du partenariat <span class="text-red-500">*</span>
+                  {{ t('projets.partenaire.form.motivation') }} <span class="text-red-500">*</span>
                 </label>
                 <textarea
                   id="description-partenariat"
                   v-model="form.descriptionPartenariat"
                   rows="4"
                   class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  placeholder="Décrivez votre motivation et ce que vous souhaitez apporter en tant que partenaire..."
+                  :placeholder="t('projets.partenaire.form.motivation_placeholder')"
                 />
               </div>
             </fieldset>
@@ -125,40 +127,40 @@
             <fieldset class="border-t pt-6">
               <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <font-awesome-icon :icon="['fas', 'building']" class="text-custom-green" />
-                Informations de l'organisation
+                {{ t('projets.partenaire.form.infos_organisation') }}
               </legend>
 
               <!-- Dénomination -->
               <div class="mb-4">
                 <label for="denomination" class="block text-sm font-medium text-gray-700 mb-1">
-                  Nom de l'organisation <span class="text-red-500">*</span>
+                  {{ t('projets.partenaire.form.nom_organisation') }} <span class="text-red-500">*</span>
                 </label>
                 <input
                   id="denomination"
                   v-model="form.denomination"
                   type="text"
                   class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                  placeholder="Ex: ONG Développement Durable Afrique"
+                  :placeholder="t('projets.soumettre.champs.nom_organisation_placeholder')"
                 />
               </div>
 
               <!-- Type d'organisation -->
               <div class="mb-4">
                 <label for="type-organisation" class="block text-sm font-medium text-gray-700 mb-1">
-                  Type d'organisation <span class="text-red-500">*</span>
+                  {{ t('projets.partenaire.form.type_organisation') }} <span class="text-red-500">*</span>
                 </label>
                 <select
                   id="type-organisation"
                   v-model="form.typeOrganisation"
                   class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden"
                 >
-                  <option value="" disabled>Choisir un type</option>
+                  <option value="" disabled>{{ t('projets.partenaire.form.choisir_type') }}</option>
                   <option
                     v-for="type in TYPES_ORGANISATION"
                     :key="type.value"
                     :value="type.value"
                   >
-                    {{ type.label }}
+                    {{ t(type.cle) }}
                   </option>
                 </select>
               </div>
@@ -166,28 +168,28 @@
               <!-- Description de l'organisation -->
               <div class="mb-4">
                 <label for="description-organisation" class="block text-sm font-medium text-gray-700 mb-1">
-                  Description de l'organisation
+                  {{ t('projets.soumettre.champs.description_organisation') }}
                 </label>
                 <textarea
                   id="description-organisation"
                   v-model="form.descriptionOrganisation"
                   rows="3"
                   class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  placeholder="Présentez brièvement votre organisation, ses missions et ses réalisations..."
+                  :placeholder="t('projets.partenaire.form.description_organisation_placeholder')"
                 />
               </div>
 
               <!-- Numéro de registre -->
               <div>
                 <label for="numero-registre" class="block text-sm font-medium text-gray-700 mb-1">
-                  Numéro de registre de commerce
+                  {{ t('projets.partenaire.form.numero_registre') }}
                 </label>
                 <input
                   id="numero-registre"
                   v-model="form.numeroRegistre"
                   type="text"
                   class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                  placeholder="Ex: RCCM-CI-ABJ-2024-B-12345"
+                  :placeholder="t('projets.partenaire.form.numero_registre_placeholder')"
                 />
               </div>
             </fieldset>
@@ -198,53 +200,53 @@
             <fieldset class="border-t pt-6">
               <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <font-awesome-icon :icon="['fas', 'earth-africa']" class="text-custom-green" />
-                Localisation
+                {{ t('projets.partenaire.form.localisation') }}
               </legend>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label for="pays" class="block text-sm font-medium text-gray-700 mb-1">
-                    Territoire
+                    {{ t('commun.general.territoire') }}
                   </label>
                   <select
                     id="pays"
                     v-model="form.pays"
                     class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden"
                   >
-                    <option value="" disabled>Choisir un territoire</option>
+                    <option value="" disabled>{{ t('projets.soumettre.champs.choisir_territoire') }}</option>
                     <option
-                      v-for="pays in PAYS_PARTENARIAT"
+                      v-for="pays in paysPartenariatTries"
                       :key="pays.value"
                       :value="pays.value"
                     >
-                      {{ pays.label }}
+                      {{ nomTerritoire(pays.value) }}
                     </option>
                   </select>
                 </div>
                 <div>
                   <label for="ville" class="block text-sm font-medium text-gray-700 mb-1">
-                    Ville
+                    {{ t('projets.soumettre.champs.ville') }}
                   </label>
                   <input
                     id="ville"
                     v-model="form.ville"
                     type="text"
                     class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                    placeholder="Ex: Abidjan"
+                    :placeholder="t('projets.partenaire.form.ville_placeholder')"
                   />
                 </div>
               </div>
 
               <div>
                 <label for="adresse" class="block text-sm font-medium text-gray-700 mb-1">
-                  Adresse complète
+                  {{ t('projets.partenaire.form.adresse') }}
                 </label>
                 <textarea
                   id="adresse"
                   v-model="form.adresse"
                   rows="2"
                   class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  placeholder="Ex: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage"
+                  :placeholder="t('projets.partenaire.form.adresse_placeholder')"
                 />
               </div>
             </fieldset>
@@ -255,13 +257,13 @@
             <fieldset class="border-t pt-6">
               <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <font-awesome-icon :icon="['fas', 'address-book']" class="text-custom-green" />
-                Contact
+                {{ t('commun.general.contact') }}
               </legend>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                    Email de l'organisation
+                    {{ t('projets.partenaire.form.email') }}
                   </label>
                   <input
                     id="email"
@@ -273,7 +275,7 @@
                 </div>
                 <div>
                   <label for="telephone" class="block text-sm font-medium text-gray-700 mb-1">
-                    Téléphone
+                    {{ t('projets.soumettre.champs.telephone') }}
                   </label>
                   <input
                     id="telephone"
@@ -287,7 +289,7 @@
 
               <div>
                 <label for="site-web" class="block text-sm font-medium text-gray-700 mb-1">
-                  Site web
+                  {{ t('projets.soumettre.champs.site_web') }}
                 </label>
                 <input
                   id="site-web"
@@ -305,14 +307,14 @@
             <fieldset class="border-t pt-6">
               <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
                 <font-awesome-icon :icon="['fas', 'image']" class="text-custom-green" />
-                Documents
+                {{ t('projets.partenaire.form.documents') }}
               </legend>
 
               <!-- Logo -->
               <div class="mb-4">
                 <div class="p-3 bg-custom-green/20 border border-custom-green rounded-md">
                   <label for="logo" class="block text-sm font-medium text-custom-green mb-1">
-                    Logo de l'organisation (5 Mo max)
+                    {{ t('projets.partenaire.form.logo') }}
                   </label>
                   <input
                     id="logo"
@@ -327,12 +329,13 @@
                 <div v-if="logoPreview" class="mt-3 relative inline-block">
                   <img
                     :src="logoPreview"
-                    alt="Aperçu du logo"
+                    :alt="t('projets.partenaire.form.logo_apercu')"
                     class="w-32 h-32 object-contain rounded-lg border border-gray-200 bg-white p-2"
                   />
                   <button
                     type="button"
                     class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 transition-colors"
+                    :aria-label="t('projets.partenaire.form.retirer_logo')"
                     @click="supprimerLogo"
                   >
                     <font-awesome-icon :icon="['fas', 'times']" />
@@ -344,7 +347,7 @@
               <div>
                 <div class="p-3 bg-custom-chocolat/10 border border-custom-chocolat/30 rounded-md">
                   <label for="document-legal" class="block text-sm font-medium text-custom-chocolat mb-1">
-                    Document légal : PDF (10 Mo max)
+                    {{ t('projets.partenaire.form.document_legal') }}
                   </label>
                   <input
                     id="document-legal"
@@ -362,6 +365,7 @@
                   <button
                     type="button"
                     class="ml-2 text-red-400 hover:text-red-600 transition-colors"
+                    :aria-label="t('projets.partenaire.form.retirer_document')"
                     @click="supprimerDocumentLegal"
                   >
                     <font-awesome-icon :icon="['fas', 'times']" class="w-3 h-3" />
@@ -378,7 +382,7 @@
                 to="/"
                 class="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors text-center"
               >
-                Annuler
+                {{ t('commun.actions.annuler') }}
               </NuxtLink>
               <button
                 type="submit"
@@ -390,7 +394,7 @@
                   :icon="['fas', 'spinner']"
                   class="animate-spin"
                 />
-                {{ loading ? 'Soumission en cours...' : 'Soumettre la demande' }}
+                {{ loading ? t('projets.soumettre.soumission_en_cours') : t('projets.partenaire.form.soumettre') }}
               </button>
             </div>
           </form>
@@ -409,12 +413,19 @@ import {
 } from '~/composables/usePartenariat'
 import { useUserStore } from '~/stores/user'
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom (options génériques en tête) ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysPartenariatTries = computed(() => [...PAYS_PARTENARIAT].sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeTerritoires.value)))
+
 useHead({
-  title: 'Devenir Partenaire - AfricanS',
+  title: () => t('projets.partenaire.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Devenez partenaire de AfricanS et contribuez au développement durable du continent africain.',
+      content: () => t('projets.partenaire.meta_description'),
     },
   ],
 })
@@ -479,7 +490,7 @@ const handleLogoChange = (event: Event) => {
   const file = target.files[0]
 
   if (file.size > 5 * 1024 * 1024) {
-    erreurMessage.value = 'Le logo ne doit pas dépasser 5 Mo.'
+    erreurMessage.value = t('projets.partenaire.erreurs.logo_trop_lourd')
     target.value = ''
     return
   }
@@ -508,7 +519,7 @@ const handleDocumentLegalChange = (event: Event) => {
   const file = target.files[0]
 
   if (file.size > 10 * 1024 * 1024) {
-    erreurMessage.value = 'Le document ne doit pas dépasser 10 Mo.'
+    erreurMessage.value = t('projets.partenaire.erreurs.document_trop_lourd')
     target.value = ''
     return
   }
@@ -574,10 +585,10 @@ const handleSubmit = async () => {
       resetForm()
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      erreurMessage.value = 'Une erreur est survenue lors de la soumission de votre demande.'
+      erreurMessage.value = t('projets.partenaire.erreurs.soumission_demande')
     }
   } catch (e: any) {
-    erreurMessage.value = e?.message || 'Une erreur est survenue lors de la soumission.'
+    erreurMessage.value = e?.message || t('projets.soumettre.erreurs.soumission')
   }
 }
 </script>

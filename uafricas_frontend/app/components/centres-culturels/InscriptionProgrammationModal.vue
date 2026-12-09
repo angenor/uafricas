@@ -14,6 +14,7 @@ const emit = defineEmits<{
   (e: 'submit', payload: InscriptionProgPayload): void
 }>()
 
+const { t } = useI18n()
 const { listerPays } = useCentresCulturels()
 
 const form = reactive<InscriptionProgPayload>({
@@ -40,11 +41,11 @@ watch(() => props.isOpen, async (ouvert) => {
 const soumettre = () => {
   erreurLocale.value = null
   if (!form.nom.trim() || !form.prenom.trim()) {
-    erreurLocale.value = 'Le nom et le prénom sont requis.'
+    erreurLocale.value = t('centres.inscription.erreur_nom_prenom')
     return
   }
   if (!form.pays.trim() || !form.lieu_residence.trim() || !form.titre.trim()) {
-    erreurLocale.value = 'Veuillez renseigner le pays, le lieu de résidence et le titre.'
+    erreurLocale.value = t('centres.inscription.erreur_champs')
     return
   }
   emit('submit', {
@@ -60,33 +61,33 @@ const soumettre = () => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="S'inscrire à la programmation"
+    :titre="t('centres.inscription.titre')"
     :sous-titre="titreProgrammation"
     icone="fa-solid fa-user-plus"
     @update:model-value="emit('close')"
   >
     <form id="form-inscription-prog" class="flex flex-col gap-5" @submit.prevent="soumettre">
       <div class="grid gap-5 sm:grid-cols-2">
-        <AfricansChamp v-model="form.nom" libelle="Nom" obligatoire />
-        <AfricansChamp v-model="form.prenom" libelle="Prénom" obligatoire />
+        <AfricansChamp v-model="form.nom" :libelle="t('centres.inscription.nom')" obligatoire />
+        <AfricansChamp v-model="form.prenom" :libelle="t('centres.inscription.prenom')" obligatoire />
       </div>
 
-      <AfricansChamp v-model="form.pays" libelle="Pays" type="select" obligatoire>
-        <option value="" disabled>Sélectionnez un pays</option>
+      <AfricansChamp v-model="form.pays" :libelle="t('commun.general.territoire')" type="select" obligatoire>
+        <option value="" disabled>{{ t('centres.inscription.selectionnez_territoire') }}</option>
         <option v-for="p in pays" :key="p.id" :value="p.nom">{{ p.nom }}</option>
       </AfricansChamp>
 
       <AfricansChamp
         v-model="form.lieu_residence"
-        libelle="Lieu de résidence"
-        placeholder="Ville, quartier…"
+        :libelle="t('centres.inscription.lieu_residence')"
+        :placeholder="t('centres.inscription.lieu_residence_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="form.titre"
-        libelle="Titre"
-        placeholder="Fonction, profession, titre…"
+        :libelle="t('commun.general.titre')"
+        :placeholder="t('centres.inscription.titre_placeholder')"
         obligatoire
       />
 
@@ -101,7 +102,7 @@ const soumettre = () => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -110,7 +111,7 @@ const soumettre = () => {
         :tourne="loading"
         :icone="loading ? 'fa-solid fa-spinner' : 'fa-solid fa-user-plus'"
       >
-        Confirmer l'inscription
+        {{ t('centres.inscription.confirmer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

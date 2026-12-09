@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Online events for Africa and its diasporas",
+    "intro": "{marque} is your 100% online events space bringing together Africa, its diasporas and people of African descent. Webinars, conferences, forums or workshops: we meet around the continent's major challenges to {accent}.",
+    "intro_accent": "exchange ideas, learn from one another and build concrete solutions together",
+    "ce_que_vous_pouvez": "What you can do there",
+    "outils_titre": "The tools at your disposal",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "To foster a genuine pan-African dialogue: sharing knowledge and good practices, and sparking new partnerships and cooperation across the continent and its diaspora.",
+    "fonctions": {
+      "organiser_titre": "Organise your events",
+      "organiser_texte": "Webinars, conferences, forums or collaborative workshops: launch and host your event in a few clicks.",
+      "participer_titre": "Take part live",
+      "participer_texte": "Register online, speak during sessions and ask your questions in real time.",
+      "revoir_titre": "Watch again anytime",
+      "revoir_texte": "Once the event is over, its replay remains available whenever you like."
+    }
+  },
+  "outils": {
+    "visioconference": "Video conferencing",
+    "streaming": "Live streaming",
+    "chat": "Interactive chat",
+    "inscriptions": "Registration management"
+  },
+  "format": {
+    "tous": "All types",
+    "en_ligne": "Online",
+    "presentiel": "In person",
+    "hybride": "Hybrid"
+  },
+  "thematiques": {
+    "developpement_durable": "Sustainable development",
+    "environnement_climat": "Environment & Climate",
+    "entrepreneuriat": "Entrepreneurship",
+    "education_formation": "Education & Training",
+    "sante_bien_etre": "Health & Wellbeing",
+    "agriculture": "Agriculture & Agri-food",
+    "technologie_numerique": "Technology & Digital",
+    "culture_arts": "Culture & Arts",
+    "gouvernance": "Governance & Civil society",
+    "energie": "Energy",
+    "economie_finance": "Economy & Finance",
+    "genre_inclusion": "Gender & Inclusion",
+    "jeunesse_leadership": "Youth & Leadership",
+    "tourisme_patrimoine": "Tourism & Heritage",
+    "sport": "Sport",
+    "autre": "Other"
+  },
+  "filtres": {
+    "tous_territoires": "All territories",
+    "proposer": "Propose an event"
+  },
+  "zones": {
+    "mondial": "Worldwide",
+    "afrique": "Africa",
+    "hors_afrique": "Outside Africa"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Mute microphone",
+      "activer_micro": "Unmute microphone",
+      "couper_camera": "Turn off camera",
+      "activer_camera": "Turn on camera",
+      "arreter_ecran": "Stop sharing screen",
+      "partager_ecran": "Share screen",
+      "baisser_main": "Lower hand",
+      "lever_main": "Raise hand",
+      "cloturer_direct": "End the live stream",
+      "cloturer": "End",
+      "quitter_direct": "Leave the live stream"
+    },
+    "moderation": {
+      "titre": "Moderation",
+      "demandes": "Requests to speak",
+      "aucune_demande": "No requests yet.",
+      "promouvoir": "Promote",
+      "participants": "Participants",
+      "aucun_participant": "No other participants.",
+      "retrograder_titre": "Demote to viewer",
+      "retrograder": "Demote",
+      "retirer_titre": "Remove from the live stream"
+    },
+    "roles": {
+      "intervenant": "Speaker",
+      "spectateur": "Viewer",
+      "organisateur": "Organiser"
+    },
+    "envoyer_reaction": "Send reaction {emoji}",
+    "chat": {
+      "titre": "Live chat",
+      "fermer": "Close chat",
+      "aucun_message": "No messages yet. Start the conversation!",
+      "placeholder": "Your message…",
+      "invite": "Guest"
+    },
+    "salle": {
+      "direct": "Live",
+      "badge_direct": "LIVE",
+      "reconnexion": "Reconnecting…",
+      "connexion_impossible": "Unable to join the live stream",
+      "service_indisponible": "The streaming service is temporarily unavailable. Please try again in a moment.",
+      "lien_externe": "Join via the external link",
+      "revenir": "Back to the event",
+      "vous": " (you)",
+      "activez_camera": "Turn on your camera to start broadcasting.",
+      "attente_organisateur": "Waiting for the organiser to start broadcasting…"
+    },
+    "page": {
+      "connexion": "Joining the live stream…",
+      "acces_impossible": "Unable to access the live stream",
+      "titre_page": "Live · {titre}",
+      "titre_page_defaut": "Live | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Your pan-African virtual events",
+    "compris": "Got it"
+  },
+  "partage": {
+    "texte_defaut": "Discover “{titre}” on AfricanS",
+    "email": "Email",
+    "titre": "Share this event",
+    "plus": "More…",
+    "lien_copie": "Link copied!",
+    "copie": "Copied!",
+    "partager_sur": "Share on {reseau}",
+    "plus_options": "More sharing options"
+  },
+  "modal": {
+    "etape_sur": "Step {n} of {total}: {titre}",
+    "etapes_aria": "Proposal steps",
+    "etapes": {
+      "evenement": "The event",
+      "quand_ou": "When and where",
+      "organisateur": "The organiser"
+    },
+    "titre_label": "Title *",
+    "titre_placeholder": "Event title",
+    "description_label": "Description *",
+    "description_placeholder": "Describe your event…",
+    "thematique_label": "Theme *",
+    "choisir_thematique": "Choose a theme",
+    "couverture": "Cover image",
+    "facultative": "Optional",
+    "type_label": "Type *",
+    "choisir_type": "Choose a type",
+    "territoire_label": "Territory *",
+    "choisir_territoire": "Choose a territory",
+    "ville_label": "City *",
+    "ville": "City",
+    "debut_label": "Start *",
+    "fin_label": "End *",
+    "adresse": "Exact address",
+    "adresse_placeholder": "Street, district, building…",
+    "lien_connexion": "Joining link",
+    "nombre_places": "Number of places",
+    "places_placeholder": "Leave empty if unlimited",
+    "vous_publiez": "You are publishing *",
+    "nom_organisation_label": "Organisation name *",
+    "nom_organisation_placeholder": "Name of the organising body",
+    "courriel_contact": "Contact email",
+    "courriel_placeholder": "contact{'@'}example.org",
+    "telephone": "Phone",
+    "site_web": "Website",
+    "site_web_placeholder": "https://www.example.org",
+    "soumettre": "Submit",
+    "erreurs": {
+      "titre": "A title is required.",
+      "description": "A description is required.",
+      "thematique": "Choose a theme.",
+      "type": "Choose an event type.",
+      "territoire": "Choose a territory.",
+      "ville": "A city is required.",
+      "date_debut": "A start date is required.",
+      "date_fin": "An end date is required.",
+      "fin_apres_debut": "The end must be after the start.",
+      "nom_organisation": "The organisation name is required."
+    }
+  },
+  "organisateur": {
+    "personnel": "In my own name",
+    "personnel_aide": "You are the organiser",
+    "organisation": "On behalf of an organisation",
+    "organisation_aide": "The organisation's name will be displayed"
+  },
+  "mes": {
+    "vide": "You haven't proposed any events yet.",
+    "inscrits_suffixe": "registered | registered | registered",
+    "demarrer_direct": "Start the live stream",
+    "inscrits": "Attendees",
+    "aucun_inscrit": "No one has registered yet.",
+    "modifier_titre": "Edit event",
+    "lien_participation": "Online joining link",
+    "lien_enregistrement": "Video recording link (YouTube)",
+    "lien_enregistrement_aide": "Shown as an embedded player on the page once the event is over.",
+    "date_debut_label": "Start date & time *",
+    "date_fin_label": "End date & time",
+    "nombre_total_places": "Total number of places",
+    "vide_illimite": "Empty if unlimited",
+    "contact_organisateur": "Organiser contact",
+    "email": "Email",
+    "apercu": "Preview",
+    "conserver_image": "Leave empty to keep the current image.",
+    "supprimer_titre": "Delete this event?",
+    "supprimer_texte": "“{titre}” will be permanently removed. This action cannot be undone.",
+    "modification_echouee": "The update failed. Please check the fields."
+  },
+  "etats": {
+    "annule": "Cancelled",
+    "termine": "Ended"
+  },
+  "forum": {
+    "titre_page": "Forum: Events & meetups | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang and Africalive: the platform's three meeting spaces.",
+    "espaces": {
+      "codimoi": "Codify and pass on African knowledge: education, health, agriculture.",
+      "afrolang": "Discover African languages and cultures through our language programme.",
+      "evenements_titre": "Events & workshops",
+      "evenements": "Join the community's cultural events, workshops and meetups."
+    },
+    "titre": "Forum",
+    "sous_titre": "Events & meetups",
+    "aide": "What is Africalive?",
+    "voir_evenements": "See events",
+    "decouvrir": "Discover"
+  },
+  "forums": {
+    "non_trouvee": "Post not found",
+    "retour": "Back to forums",
+    "fil_evenements": "Events",
+    "fil_forums": "Forums",
+    "detail": "Details",
+    "titre_page_detail": "Forum details | AfricanS",
+    "hero_description": "Let's preserve the best of our cultures",
+    "faire_publication": "Create a post",
+    "aucune_publication": "No posts found",
+    "soyez_premier": "Be the first to share your knowledge!",
+    "titre_page": "Forums - Codifying values | AfricanS"
+  },
+  "detail": {
+    "evenement": "Event",
+    "introuvable": "Event not found",
+    "introuvable_aide": "It may have been cancelled or removed.",
+    "participants_connectes": "no participants online | {n} participant online | {n} participants online",
+    "rejoindre_mon_direct": "Join my live stream",
+    "rejoindre_direct": "Join the live stream",
+    "connectez_rejoindre": "Log in to join",
+    "inscrivez_rejoindre": "Register to join the live stream",
+    "capacite_atteinte": "Capacity reached, please try again later",
+    "direct_pas_ouvert": "The live stream hasn't opened yet.",
+    "ouvrir_direct": "Open the live stream",
+    "direct_termine": "This event's live stream has ended.",
+    "infos_pratiques": "Practical information",
+    "horaire": "Time",
+    "format": "Format",
+    "adresse": "Address",
+    "lien_participation": "Joining link",
+    "rediffusion": "Replay",
+    "rediffusion_iframe": "Event replay",
+    "voir_rediffusion": "Watch the replay",
+    "retour_evenements": "Back to events",
+    "inscription": "Registration",
+    "sur_places": "of {n} place | of {n} place | of {n} places",
+    "inscription_confirmee": "Registration confirmed",
+    "s_inscrire": "Register for this event",
+    "connectez_inscrire": "Log in to register.",
+    "au_nom_de": "On behalf of {nom}",
+    "nom_propre": "Published in a personal capacity",
+    "og_defaut": "Pan-African events & workshops | AfricanS",
+    "og_rejoignez": "Join “{titre}” on AfricanS.",
+    "og_rejoignez_lieu": "Join “{titre}” in {lieu} on AfricanS.",
+    "titre_page_defaut": "Event | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Upcoming",
+    "en_cours": "Ongoing"
+  },
+  "liste": {
+    "titre_page": "Africalive: Events & workshops | AfricanS",
+    "meta_description": "Webinars, conferences, forums and workshops from Africa and its diasporas.",
+    "sous_titre": "Webinars, conferences, forums and workshops",
+    "grille": "Grid",
+    "carte": "Map",
+    "erreur_chargement": "Loading error",
+    "aucun": "No events found",
+    "aucun_aide": "Try changing your filters, or propose a new event.",
+    "nb_evenements": "{n} events | {n} event | {n} events",
+    "legende": {
+      "disponibles": "Events available",
+      "selectionne": "Selected",
+      "aucun": "No events"
+    },
+    "cliquez_territoire": "Click a highlighted territory to see its events.",
+    "filtres": "Filters",
+    "annee": "Year",
+    "zone": "Area"
+  }
+}

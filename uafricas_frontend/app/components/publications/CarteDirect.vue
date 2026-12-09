@@ -3,9 +3,9 @@
     :auteur="auteur"
     :titre="salle.titre"
     :texte="salle.description || undefined"
-    categorie="En direct"
+    :categorie="$t('commun.etats.en_direct')"
     :actions="[]"
-    quand="En direct"
+    :quand="$t('commun.etats.en_direct')"
   >
     <template #media>
       <NuxtLink :to="`/afrolang/session/${salle.id}`" class="group relative block aspect-video overflow-hidden bg-af-bordure">
@@ -22,7 +22,7 @@
              décompte de spectateurs, et en afficher un serait inventé. -->
         <span class="absolute top-3 left-3 flex items-center gap-2 rounded bg-af-live px-2 py-1 text-[12px]/[1.4] font-bold text-white">
           <span class="size-2 animate-pulse rounded-full bg-white" />
-          Live
+          {{ $t('publications.direct.live') }}
         </span>
         <span
           v-if="salle.langue_cible"
@@ -31,7 +31,7 @@
 
         <span class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-black/65 px-3 py-2 text-[12px]/[1.4] text-white">
           <font-awesome-icon icon="fa-solid fa-video" />
-          {{ salle.sessions_en_cours }} session{{ salle.sessions_en_cours > 1 ? 's' : '' }} ouverte{{ salle.sessions_en_cours > 1 ? 's' : '' }}
+          {{ $t('publications.direct.sessions_ouvertes', salle.sessions_en_cours) }}
         </span>
       </NuxtLink>
     </template>
@@ -43,7 +43,7 @@
           icone="fa-solid fa-video"
           :vers="`/afrolang/session/${salle.id}`"
         >
-          Suivre le live
+          {{ $t('publications.direct.suivre') }}
         </AfricansBouton>
       </div>
     </template>
@@ -62,6 +62,7 @@ import type { SalleAPI } from '~/composables/useAfrolang'
  * ouvertes et non des spectateurs, que rien ne compte à ce niveau.
  */
 const props = defineProps<{ salle: SalleAPI }>()
+const { t } = useI18n()
 
 /** Les administrateurs de la salle en tiennent lieu d'auteur ; sans eux, la
  *  carte n'affiche pas d'en-tête plutôt que d'inventer quelqu'un. */
@@ -71,7 +72,7 @@ const auteur = computed(() => {
   return {
     nom: `${admin.prenom} ${admin.nom}`.trim(),
     photo: admin.photo_url,
-    action: 'anime une salle en direct',
+    action: t('publications.direct.action'),
   }
 })
 </script>

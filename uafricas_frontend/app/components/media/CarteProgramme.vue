@@ -35,7 +35,6 @@ const LienNuxt = resolveComponent('NuxtLink')
  */
 import type { TvEmission } from '~/composables/useTelevision'
 import type { EmissionRadio } from '~/composables/useStationsRadio'
-import { LIBELLES_CADENCE } from '~/composables/useMediaEmissions'
 
 /** Forme minimale commune aux deux familles, la carte n'a besoin de rien d'autre. */
 type ProgrammeCarte = Pick<TvEmission | EmissionRadio, 'id' | 'slug' | 'titre' | 'description'> & {
@@ -60,6 +59,9 @@ const props = withDefaults(defineProps<{
  * Un programme sans slug n'a pas de page : la carte reste inerte plutôt que de
  * pointer vers une adresse tronquée.
  */
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+
 const lien = computed(() => {
   if (!props.programme.slug) return null
   const famille = props.typeSupport === 'station_radio' ? 'emissions-radio' : 'emissions-tele'
@@ -81,9 +83,10 @@ const iconeRepli = computed<[string, string]>(() =>
 const reperes = computed(() => {
   const liste: string[] = []
   const nombre = props.programme.nombreEpisodes ?? 0
-  if (nombre > 0) liste.push(`${nombre} épisode${nombre > 1 ? 's' : ''}`)
+  if (nombre > 0) liste.push(t('media.episodes', nombre))
   const cadence = props.programme.cadence
-  if (cadence && cadence !== 'ponctuelle') liste.push(LIBELLES_CADENCE[cadence] ?? cadence)
+  if (cadence && cadence !== 'ponctuelle') liste.push(libelle('cadence', cadence))
+
   return liste
 })
 </script>

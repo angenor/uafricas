@@ -24,7 +24,7 @@
             class="inline-flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-sm font-bold text-white"
           >
             <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3.5 h-3.5" />
-            Vérifié
+            {{ t('commun.etats.verifie') }}
           </span>
           <span
             v-if="site.nombre_avis > 0 && site.note_moyenne !== null"
@@ -50,14 +50,14 @@
           v-if="localisation || site.gestionnaire || aGps || site.site_web_url"
           class="rounded-[10px] border border-af-bordure bg-white p-6"
         >
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Informations pratiques</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.infos_pratiques') }}</h2>
           <div class="space-y-3 text-sm">
             <div v-if="localisation" class="flex items-start gap-3">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="w-4 h-4" />
               </span>
               <div>
-                <p class="text-xs text-af-atone">Localisation</p>
+                <p class="text-xs text-af-atone">{{ t('opportunite.site.localisation') }}</p>
                 <p class="font-medium text-af-encre">{{ localisation }}</p>
               </div>
             </div>
@@ -66,7 +66,7 @@
                 <font-awesome-icon :icon="['fas', 'user']" class="w-4 h-4" />
               </span>
               <div>
-                <p class="text-xs text-af-atone">Gestionnaire</p>
+                <p class="text-xs text-af-atone">{{ t('opportunite.site.gestionnaire') }}</p>
                 <p class="font-medium text-af-encre">{{ site.gestionnaire }}</p>
               </div>
             </div>
@@ -75,7 +75,7 @@
                 <font-awesome-icon :icon="['fas', 'map-pin']" class="w-4 h-4" />
               </span>
               <div>
-                <p class="text-xs text-af-atone">Coordonnées GPS</p>
+                <p class="text-xs text-af-atone">{{ t('opportunite.site.gps') }}</p>
                 <p class="font-medium text-af-encre">{{ site.latitude!.toFixed(4) }}, {{ site.longitude!.toFixed(4) }}</p>
               </div>
             </div>
@@ -89,13 +89,13 @@
             class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-af-chocolat px-4 py-2.5 text-sm font-medium text-white transition hover:bg-af-chocolat/90"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="w-3.5 h-3.5" />
-            Visiter le site web
+            {{ t('opportunite.detail.visiter_site') }}
           </a>
         </section>
 
         <!-- Contacts -->
         <section v-if="aContact" class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Contacts</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.detail.contacts') }}</h2>
           <div class="space-y-3 text-sm">
             <a v-if="site.contact_telephone" :href="`tel:${site.contact_telephone}`" class="flex items-center gap-3 text-af-corps hover:text-af-vert">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-af-vert/10 text-af-vert">
@@ -120,9 +120,9 @@
 
         <!-- Constitution légale -->
         <section v-if="aConstitution" class="rounded-[10px] border border-af-bordure bg-white p-6 text-sm text-af-corps">
-          <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-af-atone">Constitution légale</h2>
-          <p v-if="site.constitution_statut_juridique">Statut : {{ site.constitution_statut_juridique }}</p>
-          <p v-if="site.constitution_numero">N° : {{ site.constitution_numero }}</p>
+          <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.constitution') }}</h2>
+          <p v-if="site.constitution_statut_juridique">{{ t('opportunite.site.statut', { statut: site.constitution_statut_juridique }) }}</p>
+          <p v-if="site.constitution_numero">{{ t('opportunite.site.numero', { numero: site.constitution_numero }) }}</p>
           <a
             v-if="site.constitution_document_url"
             :href="resoudreUrlImage(site.constitution_document_url)"
@@ -131,13 +131,13 @@
             class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-af-chocolat hover:underline"
           >
             <font-awesome-icon :icon="['fas', 'file-lines']" class="w-3.5 h-3.5" />
-            Voir le document
+            {{ t('opportunite.site.voir_document') }}
           </a>
         </section>
 
         <!-- Réactions & partage -->
         <section class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Ce lieu vous plaît ?</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.vous_plait') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="site_touristique"
             :objet-id="site.id"
@@ -153,7 +153,7 @@
             @click="showPartage = true"
           >
             <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4" />
-            Partager
+            {{ t('commun.actions.partager') }}
           </button>
         </section>
 
@@ -164,7 +164,7 @@
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
           >
             <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-3.5 h-3.5" />
-            Retour au territoire
+            {{ t('opportunite.detail.retour_territoire') }}
           </NuxtLink>
           <div class="mt-3 flex justify-center">
             <OpportuniteAfriqueContributionSignalerBouton
@@ -187,10 +187,10 @@
 
     <div v-else-if="!site" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'location-dot']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-corps mb-2">Site introuvable</h1>
-      <p class="text-af-atone mb-4">Ce site touristique n'existe pas ou a été retiré.</p>
+      <h1 class="text-2xl font-bold text-af-corps mb-2">{{ t('opportunite.site.introuvable') }}</h1>
+      <p class="text-af-atone mb-4">{{ t('opportunite.site.introuvable_texte') }}</p>
       <NuxtLink :to="`/opportunite-afrique/${ficheId}`" class="text-af-chocolat hover:underline">
-        &#8592; Retour au territoire
+        &#8592; {{ t('opportunite.detail.retour_territoire') }}
       </NuxtLink>
     </div>
 
@@ -203,7 +203,7 @@
           class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
-          <span>Contribution suspendue : en cours de vérification par la modération.</span>
+          <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Galerie -->
@@ -214,7 +214,7 @@
               v-if="galerie.length > 1"
               type="button"
               class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/45 p-2 text-white hover:bg-black/65"
-              aria-label="Image précédente"
+              :aria-label="t('opportunite.detail.image_precedente')"
               @click="naviguer(-1)"
             >
               <font-awesome-icon :icon="['fas', 'chevron-left']" class="w-4 h-4" />
@@ -223,7 +223,7 @@
               v-if="galerie.length > 1"
               type="button"
               class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/45 p-2 text-white hover:bg-black/65"
-              aria-label="Image suivante"
+              :aria-label="t('opportunite.detail.image_suivante')"
               @click="naviguer(1)"
             >
               <font-awesome-icon :icon="['fas', 'chevron-right']" class="w-4 h-4" />
@@ -257,7 +257,7 @@
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'circle-info']" class="w-4 h-4" />
             </span>
-            À propos de ce lieu
+            {{ t('opportunite.site.a_propos') }}
           </h2>
           <div class="space-y-3 leading-relaxed text-af-corps">
             <p v-if="site.info_pertinente">{{ site.info_pertinente }}</p>
@@ -275,7 +275,7 @@
       <OpportuniteAfriquePartagerElementModal
         :is-open="showPartage"
         :titre="site.nom"
-        type-label="le site"
+        :type-label="t('opportunite.site.type_label')"
         type-objet="site_touristique"
         :objet-id="site.id"
         :est-connecte="userStore.isAuthenticated"
@@ -288,9 +288,10 @@
 <script setup lang="ts">
 
 definePageMeta({ layout: false })
-import { useOpportuniteAfrique, LIBELLES_SOUS_TYPE, type SiteTouristiqueAPI } from '~/composables/useOpportuniteAfrique'
+import { useOpportuniteAfrique, cleSousType, type SiteTouristiqueAPI } from '~/composables/useOpportuniteAfrique'
 import { useUserStore } from '~/stores/user'
 
+const { t } = useI18n()
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -320,7 +321,7 @@ const naviguer = (delta: number) => {
 }
 
 const libelleSousType = computed(() =>
-  site.value?.sous_type ? LIBELLES_SOUS_TYPE[site.value.sous_type] : null,
+  site.value?.sous_type ? t(cleSousType(site.value.sous_type)) : null,
 )
 const aContact = computed(() =>
   !!(site.value?.contact_telephone || site.value?.contact_courriel || site.value?.contact_adresse),
@@ -341,9 +342,9 @@ onMounted(() => window.addEventListener('keydown', onCle))
 onBeforeUnmount(() => window.removeEventListener('keydown', onCle))
 
 const filAriane = computed(() => [
-  { libelle: 'Opportunités en Afrique', vers: '/opportunite-afrique' },
-  { libelle: 'Territoire', vers: `/opportunite-afrique/${ficheId}` },
-  { libelle: site.value?.nom || 'Site' },
+  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
+  { libelle: site.value?.nom || t('opportunite.site.site') },
 ])
 
 // ── SEO / Open Graph (aperçu lors du partage sur les réseaux sociaux) ──
@@ -351,12 +352,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/opportunite-afrique/${ficheId}/sites/${siteId}`
 const imageOg = computed(() => (galerie.value.length ? resoudreUrlImage(galerie.value[0]!) : ''))
 const descriptionOg = computed(() =>
-  (site.value?.info_pertinente || site.value?.description || `Site touristique ${site.value?.nom ?? ''}`).slice(0, 200),
+  (site.value?.info_pertinente || site.value?.description || t('opportunite.site.og_description', { nom: site.value?.nom ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!site.value) return {}
-  const titre = `${site.value.nom} : Site touristique | AfricanS`
+  const titre = t('opportunite.site.titre_page', { nom: site.value.nom })
   return {
     title: titre,
     meta: [

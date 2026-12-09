@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} cadeau | {n} cadeau | {n} cadeaux"
+  },
+  "erreurs": {
+    "chargement_compte": "Impossible de charger votre compte d'engagement.",
+    "chargement_page": "Impossible de charger votre engagement pour le moment."
+  },
+  "page": {
+    "titre": "Mon engagement",
+    "titre_page": "Mon engagement | AfricanS",
+    "fil_compte": "Mon compte",
+    "sous_titre": "Vos points, votre statut, l'origine de vos points et l'historique complet de vos gains.",
+    "vide_titre": "Vous n'avez pas encore de points",
+    "vide_detail": "Voici tout ce qui rapporte des points sur la plateforme. Dès votre première action validée, votre solde, votre statut et votre historique apparaîtront ici.",
+    "a_partir_de": "(à partir de {n})",
+    "autres": "Autres"
+  },
+  "paiement_simule": {
+    "titre": "Paiement simulé, phase de test",
+    "texte": "Aucun montant n'est réellement prélevé et aucune somme n'est réellement versée.",
+    "purge": "Les points obtenus par cadeau pendant cette phase seront {retires} à la mise en service du paiement réel, ainsi que les cagnottes correspondantes.",
+    "retires": "retirés"
+  },
+  "cagnotte": {
+    "titre": "Ma cagnotte",
+    "montant_cumule": "Montant cumulé",
+    "part_explication": "Part des cadeaux « soutien financier » qui vous revient.",
+    "versement_indisponible": "Le versement n'est pas encore disponible.",
+    "versement_explication": "Votre cagnotte s'accumule et sera versable dès la mise en service des paiements réels.",
+    "part_simulee": "Dont {montant} issus de paiements simulés (phase de test). Ce montant, et les points correspondants, seront retirés à la mise en service du paiement réel."
+  },
+  "badge_statut": {
+    "titre": "Statut : {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Obtenu le {date}"
+  },
+  "badges": {
+    "titre": "Mes badges",
+    "obtenus": "Obtenus",
+    "a_debloquer": "À débloquer",
+    "aucun": "Aucun badge pour l'instant. Les conditions à remplir sont juste en dessous.",
+    "distinction_manuelle": "Distinction remise par l'équipe"
+  },
+  "cadeaux_recus": {
+    "titre": "Cadeaux reçus",
+    "a_offert": "a offert {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Mes points",
+    "ce_mois": "{n} ce mois-ci",
+    "prochain_palier": "Prochain palier :",
+    "encore": "encore {n} pts",
+    "voir_tout": "Voir tout mon engagement",
+    "voir_tout_detail": "L'origine de vos points, vos badges et votre historique complet"
+  },
+  "resume": {
+    "solde": "Solde de points",
+    "points_ce_mois": "{nb} point ce mois-ci | {nb} point ce mois-ci | {nb} points ce mois-ci",
+    "mon_statut": "Mon statut",
+    "derniere_activite": "Dernière activité le {date}",
+    "reputation": "Réputation",
+    "score_confiance": "Score de confiance",
+    "prochain_statut": "Prochain statut :",
+    "points_avant": "{nb} point avant {statut} | {nb} point avant {statut} | {nb} points avant {statut}",
+    "seuils": "{de} pts → {a} pts",
+    "statut_max": "Statut maximal atteint",
+    "statut_max_detail": "Vous avez atteint le statut le plus élevé du barème. Vos points continuent de s'accumuler."
+  },
+  "ventilation": {
+    "titre": "D'où viennent mes points",
+    "total_gagne": "{n} point gagné au total | {n} point gagné au total | {n} points gagnés au total",
+    "solde_courant": "solde courant :",
+    "ecart": "Votre {solde} ({valeur_solde}) diffère du total {gagne} ({valeur_gagne}). C'est normal : un solde ne peut jamais descendre en dessous de zéro, les malus au-delà de cette limite ne sont donc pas reportés.",
+    "ecart_solde": "solde courant",
+    "ecart_gagne": "gagné",
+    "mouvements": "{n} mouvement | {n} mouvement | {n} mouvements"
+  },
+  "historique": {
+    "titre": "Historique de mes points",
+    "categorie": "Catégorie",
+    "toutes_categories": "Toutes les catégories",
+    "du": "Du",
+    "au": "Au",
+    "aucun_filtre": "Aucun mouvement ne correspond à ces filtres.",
+    "aucun": "Aucun mouvement pour l'instant.",
+    "ecrete": "écrêté à {nb} point (plafond du jour) | écrêté à {nb} point (plafond du jour) | écrêté à {nb} points (plafond du jour)",
+    "plafond_atteint": "plafond atteint, aucun point crédité",
+    "reputation": "réputation {valeur}",
+    "solde": "solde {n}",
+    "pagination": "Page {page} / {pages} - {nb} mouvement | Page {page} / {pages} - {nb} mouvement | Page {page} / {pages} - {nb} mouvements"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Vérification de faits",
+    "biblio_humaine": "Bibliothèque humaine",
+    "video": "Vidéo Vidafrica",
+    "fiche_pays": "Fiche territoire",
+    "profil": "Profil",
+    "chaine_tv": "Chaîne TV",
+    "station_radio": "Station radio",
+    "emission_tele": "Programme TV",
+    "emission_radio": "Programme radio",
+    "episode_tele": "Épisode TV",
+    "episode_radio": "Épisode radio",
+    "personnalite_connue": "Personnalité",
+    "recette_culinaire": "Recette culinaire",
+    "cadeau": "Cadeau virtuel"
+  },
+  "mes_cadeaux": {
+    "titre": "Cadeaux",
+    "recus": "Reçus",
+    "offerts": "Offerts",
+    "aucun_recu": "Vous n'avez pas encore reçu de cadeau.",
+    "aucun_offert": "Vous n'avez pas encore offert de cadeau.",
+    "de": "de {nom}",
+    "a": "à {nom}",
+    "en_points": "cadeau en points",
+    "simule": "simulé",
+    "simule_titre": "Paiement simulé : sera retiré à la mise en service du paiement réel"
+  },
+  "offrir": {
+    "bouton": "Offrir un cadeau",
+    "titre": "Offrir un cadeau",
+    "pour": "Pour {nom}",
+    "chargement_catalogue": "Chargement du catalogue…",
+    "erreur_catalogue": "Le catalogue des cadeaux est momentanément indisponible.",
+    "connexion_requise": "Connectez-vous pour offrir un cadeau.",
+    "erreur_envoi": "L'envoi n'a pas pu être préparé.",
+    "erreur_confirmation": "La confirmation du paiement a échoué.",
+    "choisir_cadeau": "Choisissez un cadeau",
+    "plus_pts": "+{nb} pt | +{nb} pt | +{nb} pts",
+    "plus_points": "+{nb} point | +{nb} point | +{nb} points",
+    "comment": "Comment souhaitez-vous l'offrir ?",
+    "mode_soutien": "Soutien financier",
+    "mode_soutien_detail": "{beneficiaire} vont à la cagnotte du bénéficiaire, {plateforme} à la plateforme. Il reçoit aussi {points}.",
+    "mode_points": "Cadeau en points",
+    "mode_points_detail": "Le bénéficiaire reçoit {points}, sans part financière : la totalité revient à la plateforme.",
+    "message_libelle": "Un mot pour l'accompagner",
+    "message_placeholder": "Merci pour ce contenu !",
+    "recap_cadeau": "Cadeau",
+    "recap_beneficiaire": "Bénéficiaire",
+    "recap_montant": "Montant",
+    "recap_part_beneficiaire": "Part du bénéficiaire",
+    "recap_part_plateforme": "Part de la plateforme",
+    "recap_points": "Points offerts",
+    "reference": "Référence : {reference}",
+    "choisir_issue": "Choisissez l'issue du paiement simulé :",
+    "succes_titre": "Cadeau envoyé !",
+    "succes_points": "{nom} a reçu votre {cadeau} et {points}.",
+    "succes_sans_points": "{nom} a reçu votre {cadeau}. L'attribution de points par cadeau est actuellement suspendue.",
+    "echec_titre": "Paiement non abouti",
+    "echec_detail": "Aucun montant n'a été prélevé, aucun point n'a été attribué. Vous pouvez recommencer quand vous le souhaitez.",
+    "simuler_echec": "Simuler un échec",
+    "confirmer_paiement": "Confirmer le paiement"
+  }
+}

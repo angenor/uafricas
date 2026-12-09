@@ -8,7 +8,7 @@
         class="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
       />
       <div class="absolute top-0 right-0 bg-custom-chocolat text-white text-xs px-2 py-1 rounded-bl-md">
-        {{ evenement.type }}
+        {{ libelleFormat(evenement.type) }}
       </div>
       <!-- Partage réseaux sociaux -->
       <div class="absolute top-2 left-2">
@@ -30,7 +30,7 @@
         v-if="evenement.thematique"
         class="inline-block bg-custom-green/10 text-custom-green text-xs font-medium px-2 py-1 rounded-full mb-2"
       >
-        {{ evenement.thematique }}
+        {{ libelleThematique(evenement.thematique) }}
       </span>
       <p class="text-sm text-gray-600 mb-3 line-clamp-2">
         {{ evenement.description }}
@@ -39,19 +39,19 @@
       <!-- Lieu -->
       <div class="flex items-center text-sm text-gray-500 mb-2">
         <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-2 text-custom-green" />
-        <span>{{ evenement.pays }}, {{ evenement.ville }}</span>
+        <span>{{ nomTerritoire(evenement.pays) }}, {{ evenement.ville }}</span>
       </div>
 
       <!-- Date -->
       <div class="flex items-center text-sm text-gray-500 mb-2">
         <font-awesome-icon icon="fa-regular fa-calendar" class="mr-2 text-custom-green" />
-        <span>{{ formatDateShort(evenement.date_heure_debut) }}</span>
+        <span>{{ formaterDate(evenement.date_heure_debut) }}</span>
       </div>
 
       <!-- Horaire -->
       <div class="flex items-center text-sm text-gray-500 mb-4">
         <font-awesome-icon icon="fa-regular fa-clock" class="mr-2 text-custom-green" />
-        <span>{{ getHeure(evenement.date_heure_debut) }} - {{ getHeure(evenement.date_heure_fin) }}</span>
+        <span>{{ formaterHeure(evenement.date_heure_debut) }} - {{ formaterHeure(evenement.date_heure_fin) }}</span>
       </div>
 
       <!-- Footer: Organisateur + Bouton -->
@@ -68,7 +68,7 @@
         </div>
         <NuxtLink :to="`/evenements/${evenement.id}`">
           <button class="text-white text-sm whitespace-nowrap rounded-full bg-custom-green px-3 py-1 hover:scale-105 transition-all">
-            Détails
+            {{ t('commun.general.details') }}
             <font-awesome-icon icon="fa-solid fa-arrow-right" class="ml-1" />
           </button>
         </NuxtLink>
@@ -78,11 +78,18 @@
 </template>
 
 <script setup lang="ts">
-import { formatDateShort, getHeure, type EvenementAPI } from '~/composables/useEvenements'
+import { useLibellesEvenement, type EvenementAPI } from '~/composables/useEvenements'
 
 defineProps<{
   evenement: EvenementAPI
 }>()
+
+const { t } = useI18n()
+const { formaterDate, formaterHeure } = useFormatLocale()
+const { libelleFormat, libelleThematique } = useLibellesEvenement()
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>
 
 <style scoped>

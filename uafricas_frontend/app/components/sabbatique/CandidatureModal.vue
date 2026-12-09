@@ -1,7 +1,7 @@
 <template>
   <AfricansModale
     :model-value="open"
-    titre="Je candidate à ce programme"
+    :titre="t('sabbatique.candidature_modale.titre')"
     icone="fa-solid fa-paper-plane"
     taille="large"
     @update:model-value="emit('close')"
@@ -11,17 +11,16 @@
            donc énoncée AVANT le premier champ, jamais en pied. -->
       <p class="flex gap-3 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[14px]/[1.6] text-af-corps">
         <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-1 shrink-0 text-af-chocolat" />
-        <span>
-          Condition : vous devez être <strong class="font-bold">en emploi</strong> ou
-          <strong class="font-bold">retraité(e)</strong>. Les personnes sans emploi ne sont
-          pas éligibles.
-        </span>
+        <i18n-t scope="global" keypath="sabbatique.candidature_modale.condition" tag="span">
+          <template #en_emploi><strong class="font-bold">{{ t('sabbatique.candidature_modale.condition_en_emploi') }}</strong></template>
+          <template #retraite><strong class="font-bold">{{ t('sabbatique.candidature_modale.condition_retraite') }}</strong></template>
+        </i18n-t>
       </p>
 
       <!-- Statut d'emploi -->
       <fieldset>
         <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">
-          Votre situation <span class="not-italic text-af-live">*</span>
+          {{ t('sabbatique.candidature_modale.situation') }} <span class="not-italic text-af-live">*</span>
         </legend>
         <div class="flex gap-3">
           <label v-for="statut in STATUTS_EMPLOI" :key="statut.value" class="flex-1 cursor-pointer">
@@ -32,7 +31,7 @@
                 ? 'border-af-vert bg-af-vert/10 text-af-vert'
                 : 'border-af-bordure text-af-atone hover:border-af-chocolat'"
             >
-              {{ statut.label }}
+              {{ t(statut.cle) }}
             </span>
           </label>
         </div>
@@ -40,22 +39,22 @@
 
       <AfricansChamp
         v-model="form.nomEtatCivil"
-        libelle="Nom et prénoms à l'état civil"
-        placeholder="Ex: Aminata Diallo"
+        :libelle="t('sabbatique.candidature_modale.nom_etat_civil')"
+        :placeholder="t('sabbatique.candidature_modale.nom_etat_civil_placeholder')"
         obligatoire
       />
 
       <div class="grid gap-5 md:grid-cols-2">
         <AfricansChamp
           v-model="form.fonctionActuelle"
-          libelle="Fonction actuelle"
-          placeholder="Ex: Ingénieure agronome"
+          :libelle="t('sabbatique.candidature_modale.fonction')"
+          :placeholder="t('sabbatique.candidature_modale.fonction_placeholder')"
           obligatoire
         />
         <AfricansChamp
           v-model="form.lieuResidence"
-          libelle="Lieu de résidence ou de fonction"
-          placeholder="Ex: Dakar, Sénégal"
+          :libelle="t('sabbatique.candidature_modale.lieu')"
+          :placeholder="t('sabbatique.candidature_modale.lieu_placeholder')"
           obligatoire
         />
       </div>
@@ -63,7 +62,7 @@
       <!-- Adéquation au profil -->
       <fieldset>
         <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">
-          Répondez-vous entièrement au profil et à la spécialisation requis par le projet ?
+          {{ t('sabbatique.candidature_modale.repond_profil_question') }}
           <span class="not-italic text-af-live">*</span>
         </legend>
         <div class="flex gap-3">
@@ -75,7 +74,7 @@
                 ? 'border-af-vert bg-af-vert/10 text-af-vert'
                 : 'border-af-bordure text-af-atone hover:border-af-chocolat'"
             >
-              Oui, entièrement
+              {{ t('sabbatique.candidature_modale.oui_entierement') }}
             </span>
           </label>
           <label class="flex-1 cursor-pointer">
@@ -86,7 +85,7 @@
                 ? 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat'
                 : 'border-af-bordure text-af-atone hover:border-af-chocolat'"
             >
-              Partiellement
+              {{ t('sabbatique.candidature_modale.partiellement') }}
             </span>
           </label>
         </div>
@@ -95,12 +94,12 @@
       <!-- Justificatif : l'UN des deux suffit, le cadre le dit. -->
       <div class="flex flex-col gap-4 rounded-lg border border-af-vert/30 bg-af-vert/5 p-4">
         <p class="text-[14px]/[1.4] font-bold text-af-vert">
-          Justificatif <span class="text-af-live">*</span>
-          <span class="font-normal text-af-atone">(CV ou lien vers votre compte expertise)</span>
+          {{ t('sabbatique.candidature_modale.justificatif') }} <span class="text-af-live">*</span>
+          <span class="font-normal text-af-atone">{{ t('sabbatique.candidature_modale.justificatif_aide') }}</span>
         </p>
 
         <div class="flex flex-col gap-2">
-          <label for="cand-cv" class="text-[12px]/[1.4] text-af-corps">CV (PDF)</label>
+          <label for="cand-cv" class="text-[12px]/[1.4] text-af-corps">{{ t('sabbatique.candidature_modale.cv_pdf') }}</label>
           <input
             id="cand-cv"
             type="file"
@@ -112,7 +111,7 @@
 
         <AfricansChamp
           v-model="form.lienExpertise"
-          libelle="Ou lien vers votre compte expertise"
+          :libelle="t('sabbatique.candidature_modale.lien_expertise')"
           type="url"
           placeholder="https://africans-world.org/profil/…"
         />
@@ -120,10 +119,10 @@
 
       <AfricansChamp
         v-model="form.lettreMotivation"
-        libelle="Lettre de motivation"
+        :libelle="t('sabbatique.candidature_modale.lettre')"
         type="textarea"
         :lignes="4"
-        placeholder="Présentez votre motivation pour ce programme…"
+        :placeholder="t('sabbatique.candidature_modale.lettre_placeholder')"
         obligatoire
       />
 
@@ -142,7 +141,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -151,7 +150,7 @@
         :tourne="loading"
         :icone="loading ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        {{ loading ? 'Envoi en cours…' : 'Envoyer ma candidature' }}
+        {{ loading ? t('commun.etats.envoi') : t('sabbatique.candidature_modale.envoyer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -177,6 +176,7 @@ const emit = defineEmits<{
   (e: 'success'): void
 }>()
 
+const { t } = useI18n()
 const { candidater } = useSabbatiques()
 const { obtenirMaCandidature } = useExperts()
 const userStore = useUserStore()
@@ -247,7 +247,7 @@ const soumettre = async () => {
   if (ok) {
     emit('success')
   } else {
-    erreur.value = 'Impossible d\'envoyer votre candidature. Vérifiez les champs et réessayez.'
+    erreur.value = t('sabbatique.candidature_modale.erreur')
   }
 }
 </script>

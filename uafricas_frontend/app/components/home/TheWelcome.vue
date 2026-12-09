@@ -16,12 +16,12 @@
       <!-- Cette page PRÉSENTE la plateforme ; le bouton y fait entrer. Le fil
            d'actualité est la racine : c'est là que la plateforme démarre. -->
       <AfricansBouton vers="/" icone="fa-solid fa-arrow-right">
-        Entrer dans la communauté
+        {{ $t('accueil.bienvenue.entrer') }}
       </AfricansBouton>
 
       <h1 class="text-[32px]/[1.4] font-bold text-white sm:text-[40px]/[1.4] lg:text-[48px]/[1.4]">
-        Africains, afrodescendants,<br />
-        Nation et développement soutenable
+        {{ $t('accueil.bienvenue.titre_1') }}<br />
+        {{ $t('accueil.bienvenue.titre_2') }}
         <span class="mt-1 block text-[40px]/[1.2] text-af-chocolat sm:text-[56px]/[1.2] lg:text-[64px]/[1.2]">
           AFRICANS
         </span>
@@ -30,7 +30,7 @@
 
     <a
       href="#histoire"
-      aria-label="Défiler vers la suite"
+      :aria-label="$t('accueil.bienvenue.defiler')"
       class="absolute bottom-8 left-1/2 grid size-12 -translate-x-1/2 animate-bounce place-items-center rounded-full bg-white/80 text-af-chocolat transition hover:bg-white"
     >
       <font-awesome-icon icon="fa-solid fa-arrow-down" class="text-xl" />

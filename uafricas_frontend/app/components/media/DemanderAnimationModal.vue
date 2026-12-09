@@ -39,9 +39,10 @@ const experience = ref('')
 const justification = ref('')
 const erreur = ref('')
 const succes = ref(false)
+const { t } = useI18n()
 
 const libelleSupport = computed(() =>
-  props.typeSupport === 'chaine_tv' ? 'cette chaîne' : 'cette station',
+  props.typeSupport === 'chaine_tv' ? t('media.demander_animation.cette_chaine') : t('media.demander_animation.cette_station'),
 )
 
 /** Les quatre champs sont obligatoires : la décision engage la gestion du support. */
@@ -70,7 +71,7 @@ const fermer = () => {
 
 const soumettreFormulaire = async () => {
   if (!formulaireComplet.value) {
-    erreur.value = 'Tous les champs marqués d’un astérisque sont requis.'
+    erreur.value = t('media.demander_animation.requis')
     return
   }
   erreur.value = ''
@@ -94,7 +95,7 @@ const soumettreFormulaire = async () => {
   }
   else {
     // Le message du serveur est repris tel quel : il porte les motifs métier.
-    erreur.value = erreurApi.value || 'Erreur lors de l’envoi. Veuillez réessayer.'
+    erreur.value = erreurApi.value || t('media.commentaires.erreur_envoi')
   }
 }
 </script>
@@ -102,8 +103,8 @@ const soumettreFormulaire = async () => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Demander à animer un programme"
-    :sous-titre="`Sur ${nomSupport}`"
+    :titre="t('media.demander_animation.titre')"
+    :sous-titre="t('media.demander_animation.sous_titre', { nom: nomSupport })"
     icone="fa-solid fa-microphone"
     @update:model-value="fermer()"
   >
@@ -112,22 +113,21 @@ const soumettreFormulaire = async () => {
       <span class="grid size-14 place-items-center rounded-full bg-af-vert/10">
         <font-awesome-icon icon="fa-solid fa-microphone" class="text-2xl text-af-vert" />
       </span>
-      <p class="text-base font-bold text-af-encre">Demande envoyée !</p>
+      <p class="text-base font-bold text-af-encre">{{ t('media.demander_animation.succes') }}</p>
       <p class="max-w-sm text-[14px]/[1.6] text-af-corps">
-        Elle est <span class="font-bold">en attente de décision</span> de l'équipe de
-        {{ nomSupport }}. Rien n'est publié tant que la décision n'est pas prise.
-        Suivez son avancement depuis
-        <NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">
-          vos propositions
-        </NuxtLink>.
+        <i18n-t keypath="media.proposition_support.succes_texte" scope="global">
+          <template #attente><span class="font-bold">{{ t('media.proposition_support.en_attente_decision') }}</span></template>
+          <template #nom>{{ nomSupport }}</template>
+          <template #lien><NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">{{ t('media.proposition_support.vos_propositions') }}</NuxtLink></template>
+        </i18n-t>
       </p>
     </div>
 
     <!-- Invitation à se connecter -->
     <div v-else-if="!userStore.accessToken" class="flex flex-col items-center gap-3 py-8 text-center">
       <font-awesome-icon icon="fa-solid fa-lock" class="text-3xl text-af-atone-2" />
-      <p class="text-[14px]/[1.4] text-af-corps">Demander à animer un programme demande un compte.</p>
-      <AfricansBouton vers="/login" variante="secondaire">Se connecter</AfricansBouton>
+      <p class="text-[14px]/[1.4] text-af-corps">{{ t('media.demander_animation.compte_requis') }}</p>
+      <AfricansBouton vers="/login" variante="secondaire">{{ t('commun.actions.se_connecter') }}</AfricansBouton>
     </div>
 
     <form v-else id="form-animation-media" class="flex flex-col gap-5" @submit.prevent="soumettreFormulaire">
@@ -135,48 +135,46 @@ const soumettreFormulaire = async () => {
       <div class="flex gap-3 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3.5 text-[14px]/[1.6] text-af-encre">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="mt-0.5 shrink-0 text-af-live" />
         <div>
-          <p class="font-bold">Cette demande engage plus qu'une émission.</p>
-          <p class="mt-1">
-            Si elle est acceptée, vous devenez
-            <span class="font-bold">co-détenteur de {{ nomSupport }}</span> : vous pourrez
-            gérer les contenus de {{ libelleSupport }} et sa grille de programmes, au même
-            titre que son équipe actuelle.
-          </p>
+          <p class="font-bold">{{ t('media.demander_animation.avertissement_titre') }}</p>
+          <i18n-t keypath="media.demander_animation.avertissement" tag="p" scope="global" class="mt-1">
+            <template #codetenteur><span class="font-bold">{{ t('media.demander_animation.codetenteur', { nom: nomSupport }) }}</span></template>
+            <template #support>{{ libelleSupport }}</template>
+          </i18n-t>
         </div>
       </div>
 
       <AfricansChamp
         v-model="nomProgramme"
-        libelle="Nom du programme souhaité"
+        :libelle="t('media.demander_animation.champ_nom')"
         :maxlength="350"
-        placeholder="Ex. : Paroles d'artisans"
+        :placeholder="t('media.demander_animation.champ_nom_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="presentation"
-        libelle="Présentation du projet"
+        :libelle="t('media.demander_animation.champ_presentation')"
         type="textarea"
         :lignes="5"
-        placeholder="Format, durée, rythme de diffusion, public visé, ton éditorial…"
+        :placeholder="t('media.demander_animation.champ_presentation_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="experience"
-        libelle="Votre expérience et votre rôle"
+        :libelle="t('media.demander_animation.champ_experience')"
         type="textarea"
         :lignes="4"
-        placeholder="Qui êtes-vous ? Quelle expérience d'animation ou de production avez-vous ?"
+        :placeholder="t('media.demander_animation.champ_experience_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="justification"
-        libelle="Pourquoi cette demande ?"
+        :libelle="t('media.demander_animation.champ_justification')"
         type="textarea"
         :lignes="3"
-        placeholder="Ce mot accompagne votre demande auprès de l'équipe du support."
+        :placeholder="t('media.demander_animation.champ_justification_placeholder')"
         obligatoire
       />
 
@@ -192,7 +190,7 @@ const soumettreFormulaire = async () => {
         :disabled="chargement"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -201,7 +199,8 @@ const soumettreFormulaire = async () => {
         :tourne="chargement"
         :icone="chargement ? 'fa-solid fa-spinner' : 'fa-solid fa-microphone'"
       >
-        Envoyer la demande
+        {{ t('media.demander_animation.envoyer') }}
+
       </AfricansBouton>
     </template>
   </AfricansModale>

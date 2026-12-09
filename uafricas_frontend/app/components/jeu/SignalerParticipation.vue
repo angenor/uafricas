@@ -3,16 +3,16 @@
     <button
       type="button"
       class="inline-flex items-center gap-1 text-[12px]/[1.3] text-af-atone hover:text-af-live focus-visible:outline-2 focus-visible:outline-af-chocolat"
-      :aria-label="fait ? 'Photo signalée' : 'Signaler cette photo'"
+      :aria-label="fait ? t('jeu.signaler_participation.photo_signalee') : t('jeu.signaler_participation.titre')"
       :disabled="fait"
       @click.stop="ouvert = true"
     >
       <font-awesome-icon icon="fa-solid fa-flag" />
-      {{ fait ? 'Signalée' : 'Signaler' }}
+      {{ fait ? t('jeu.signaler_participation.signalee') : t('commun.actions.signaler') }}
     </button>
     <AfricansModaleSignalement
       :is-open="ouvert"
-      titre="Signaler cette photo"
+      :titre="t('jeu.signaler_participation.titre')"
       :motifs="MOTIFS"
       @close="ouvert = false"
       @submit="envoyer"
@@ -30,13 +30,10 @@ import { messageErreurJeu } from '~/composables/useJeu'
  */
 const props = defineProps<{ concoursId: string, participationId: string }>()
 
-const MOTIFS = [
-  { value: 'inapproprie', label: 'Contenu choquant ou inapproprié' },
-  { value: 'mineur', label: 'Montre un mineur reconnaissable' },
-  { value: 'hors_sujet', label: 'Hors sujet' },
-  { value: 'plagiat', label: 'Photo qui n\'est pas de son auteur' },
-  { value: 'autre', label: 'Autre raison' },
-]
+const { t } = useI18n()
+
+const CODES_MOTIF = ['inapproprie', 'mineur', 'hors_sujet', 'plagiat', 'autre'] as const
+const MOTIFS = computed(() => CODES_MOTIF.map(value => ({ value, label: t(`jeu.signaler_participation.motifs.${value}`) })))
 
 const { signaler } = useConcours()
 const ouvert = ref(false)
@@ -45,7 +42,11 @@ const erreur = ref('')
 
 const envoyer = async ({ motif, description }: { motif: string, description: string }) => {
   erreur.value = ''
-  const libelle = MOTIFS.find(m => m.value === motif)?.label ?? motif
+  // Le motif part en texte dans le signalement relu par l'équipe : toujours en
+  // français, quelle que soit la langue affichée.
+  const libelle = (CODES_MOTIF as readonly string[]).includes(motif)
+    ? t(`jeu.signaler_participation.motifs.${motif}`, {}, { locale: 'fr' })
+    : motif
   try {
     await signaler(props.concoursId, props.participationId, description ? `${libelle} : ${description}` : libelle)
     fait.value = true
@@ -53,7 +54,7 @@ const envoyer = async ({ motif, description }: { motif: string, description: str
   }
   catch (e) {
     ouvert.value = false
-    erreur.value = messageErreurJeu(e, 'Le signalement n\'a pas pu être envoyé.')
+    erreur.value = messageErreurJeu(e, t('jeu.signalement.echec'))
   }
 }
 </script>

@@ -129,6 +129,7 @@ export const useBibliothequeHumaine = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { t } = useI18n({ useScope: 'global' })
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -162,13 +163,13 @@ export const useBibliothequeHumaine = () => {
       const reponse = await $fetch<ApiResponse<BiblioHumaineListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des bibliotheques humaines')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.chargement_biblios'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerBiblios:', e)
       return null
@@ -192,13 +193,13 @@ export const useBibliothequeHumaine = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Bibliotheque humaine non trouvee')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.biblio_introuvable'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirBiblio:', e)
       return null
@@ -230,7 +231,7 @@ export const useBibliothequeHumaine = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'inscription')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.inscription'))
       }
 
       // Synchroniser avec le store mock pour le suivi de statut (US4)
@@ -259,7 +260,7 @@ export const useBibliothequeHumaine = () => {
     catch (e: any) {
       // Si le backend n'est pas disponible, simuler en mode mock
       if (!userStore.user) {
-        const message = 'Authentification requise'
+        const message = t('bibliotheque.erreurs.authentification')
         erreur.value = message
         return null
       }
@@ -321,7 +322,7 @@ export const useBibliothequeHumaine = () => {
     }
     catch (e: any) {
       if (e?.status === 404) return null
-      erreur.value = e?.data?.error ?? e?.message ?? 'Erreur réseau'
+      erreur.value = e?.data?.error ?? e?.message ?? t('bibliotheque.erreurs.reseau')
       return null
     }
     finally {
@@ -339,7 +340,7 @@ export const useBibliothequeHumaine = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des specialites')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.chargement_specialites'))
       }
 
       return reponse.data
@@ -368,11 +369,11 @@ export const useBibliothequeHumaine = () => {
           body: { type_reaction: typeReaction },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('bibliotheque.erreurs.generique'))
       return reponse.data
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur réseau'
+      erreur.value = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       console.error('Erreur reagirBiblio:', e)
       return null
     }
@@ -406,11 +407,11 @@ export const useBibliothequeHumaine = () => {
           body: { contenu },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('bibliotheque.erreurs.generique'))
       return reponse.data
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur réseau'
+      erreur.value = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       console.error('Erreur ajouterCommentaireBiblio:', e)
       return null
     }
@@ -429,7 +430,7 @@ export const useBibliothequeHumaine = () => {
       return reponse.success
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur réseau'
+      erreur.value = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       console.error('Erreur supprimerCommentaireBiblio:', e)
       return false
     }
@@ -449,11 +450,11 @@ export const useBibliothequeHumaine = () => {
           body: { message: message ?? null },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('bibliotheque.erreurs.generique'))
       return reponse.data
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur réseau'
+      erreur.value = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       console.error('Erreur recommanderBiblio:', e)
       return null
     }
@@ -466,11 +467,11 @@ export const useBibliothequeHumaine = () => {
         `${apiBase}/api/bibliotheques-humaines/${id}/recommandation`,
         { method: 'DELETE', headers: authHeaders() },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('bibliotheque.erreurs.generique'))
       return reponse.data
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur réseau'
+      erreur.value = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       console.error('Erreur retirerRecommandationBiblio:', e)
       return null
     }

@@ -58,6 +58,7 @@ export const useProfil = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { t } = useI18n()
 
   const profil = ref<Profil | null>(null)
   const loading = ref(false)
@@ -81,14 +82,14 @@ export const useProfil = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement du profil')
+        throw new Error(reponse.error || t('profil.compte.erreur_chargement'))
       }
 
       profil.value = reponse.data
       return reponse.data
     }
     catch (e: any) {
-      error.value = e?.data?.error || e?.message || 'Erreur reseau'
+      error.value = e?.data?.error || e?.message || t('profil.compte.erreur_reseau')
       throw e
     }
     finally {
@@ -113,7 +114,7 @@ export const useProfil = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la modification du profil')
+        throw new Error(reponse.error || t('profil.compte.erreur_modification'))
       }
 
       profil.value = reponse.data
@@ -125,11 +126,11 @@ export const useProfil = () => {
         userStore.user.photo_url = reponse.data.photo_url
       }
 
-      success.value = 'Profil modifie avec succes'
+      success.value = t('profil.compte.profil_modifie')
       return reponse.data
     }
     catch (e: any) {
-      error.value = e?.data?.error || e?.message || 'Erreur reseau'
+      error.value = e?.data?.error || e?.message || t('profil.compte.erreur_reseau')
       throw e
     }
     finally {
@@ -157,7 +158,7 @@ export const useProfil = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'upload de la photo')
+        throw new Error(reponse.error || t('profil.compte.erreur_photo'))
       }
 
       // Mettre a jour la photo dans le profil et le store
@@ -168,11 +169,11 @@ export const useProfil = () => {
         userStore.user.photo_url = reponse.data.photo_url
       }
 
-      success.value = 'Photo mise a jour avec succes'
+      success.value = t('profil.compte.photo_modifiee')
       return reponse.data.photo_url
     }
     catch (e: any) {
-      error.value = e?.data?.error || e?.message || 'Erreur reseau'
+      error.value = e?.data?.error || e?.message || t('profil.compte.erreur_reseau')
       throw e
     }
     finally {
@@ -197,14 +198,14 @@ export const useProfil = () => {
       )
 
       if (!reponse.success) {
-        throw new Error(reponse.error || 'Erreur lors du changement de mot de passe')
+        throw new Error(reponse.error || t('profil.compte.erreur_mot_de_passe'))
       }
 
-      success.value = reponse.data?.message || 'Mot de passe modifie avec succes'
+      success.value = reponse.data?.message || t('profil.compte.mot_de_passe_modifie')
       return true
     }
     catch (e: any) {
-      error.value = e?.data?.error || e?.message || 'Erreur reseau'
+      error.value = e?.data?.error || e?.message || t('profil.compte.erreur_reseau')
       throw e
     }
     finally {

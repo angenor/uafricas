@@ -12,6 +12,7 @@ const emit = defineEmits<{
   'resultat-selectionne': [rattachementId: string]
 }>()
 
+const { t } = useI18n()
 const { rechercherLocal } = useRechercheArbre()
 const { rechercherPublique } = useDecouvertes()
 
@@ -94,7 +95,7 @@ const fermer = () => {
           ]"
           @click="modePublic = false"
         >
-          Mon arbre
+          {{ t('arbre.mon_arbre') }}
         </button>
         <button
           :class="[
@@ -103,7 +104,7 @@ const fermer = () => {
           ]"
           @click="modePublic = true"
         >
-          Tous
+          {{ t('commun.general.tous') }}
         </button>
       </div>
 
@@ -111,7 +112,7 @@ const fermer = () => {
       <input
         v-model="terme"
         type="text"
-        placeholder="Rechercher..."
+        :placeholder="t('commun.formulaire.recherche_placeholder')"
         class="w-32 border-none bg-transparent text-sm text-stone-800 placeholder-stone-400 outline-none focus:w-48 transition-all max-sm:w-24"
         @focus="ouvert = resultats.length > 0"
         @blur="setTimeout(fermer, 200)"
@@ -147,7 +148,7 @@ const fermer = () => {
             r.source === 'mon_arbre' ? 'bg-stone-100 text-stone-600' : 'bg-[var(--color-custom-green)]/10 text-[var(--color-custom-green)]',
           ]"
         >
-          {{ r.source === 'mon_arbre' ? 'Votre arbre' : 'Autre arbre' }}
+          {{ r.source === 'mon_arbre' ? t('arbre.votre_arbre') : t('arbre.autre_arbre') }}
         </span>
       </button>
     </div>
@@ -157,7 +158,7 @@ const fermer = () => {
       v-if="ouvert && resultats.length === 0 && terme.length >= 2 && !chargement"
       class="absolute left-0 top-full z-50 mt-1 w-80 rounded-xl border border-stone-200 bg-white p-4 text-center text-sm text-stone-500 shadow-lg"
     >
-      Aucun résultat pour « {{ terme }} »
+      {{ t('commun.etats.aucun_resultat_pour', { terme }) }}
     </div>
   </div>
 </template>

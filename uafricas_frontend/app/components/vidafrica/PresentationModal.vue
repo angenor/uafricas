@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="$t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Vidafrica</h2>
-              <p class="text-white/90 text-sm">Vos vidéos, dans toutes nos langues</p>
+              <p class="text-white/90 text-sm">{{ $t('vidafrica.presentation.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,19 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            <strong class="text-gray-900">Vidafrica</strong> met à l'honneur la musique, les clips
-            et les films africains, et surtout les langues dans lesquelles ils sont créés. Grâce au
-            sous-titrage et à la traduction <strong class="text-gray-900">faits à plusieurs</strong>,
-            ces œuvres deviennent accessibles à tous et notre patrimoine artistique voyage bien
-            au-delà de ses frontières.
-          </p>
+          <i18n-t scope="global" keypath="vidafrica.decouverte.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque>
+              <strong class="text-gray-900">Vidafrica</strong>
+            </template>
+            <template #a_plusieurs>
+              <strong class="text-gray-900">{{ $t('vidafrica.decouverte.intro_a_plusieurs') }}</strong>
+            </template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ $t('vidafrica.decouverte.que_faire') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -57,8 +58,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ $t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ $t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -67,7 +68,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ $t('vidafrica.decouverte.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -76,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ $t(outil) }}
               </span>
             </div>
           </div>
@@ -85,11 +86,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ $t('vidafrica.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Faire rayonner les langues africaines, renforcer la compréhension entre les cultures
-              et promouvoir les œuvres audiovisuelles du continent et de sa diaspora.
+              {{ $t('vidafrica.decouverte.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ $t('vidafrica.presentation.compris') }}
           </button>
         </div>
       </div>
@@ -116,25 +116,25 @@ defineEmits<{ close: [] }>()
 const fonctionnalites = [
   {
     icone: 'language',
-    titre: 'Traduire & sous-titrer',
-    texte: 'Sous-titrez ensemble chansons, films et documentaires pour les rendre accessibles dans d\'autres langues.',
+    titre: 'vidafrica.decouverte.fonctions.traduire.titre',
+    texte: 'vidafrica.decouverte.fonctions.traduire.texte',
   },
   {
     icone: 'play',
-    titre: 'Découvrir des œuvres',
-    texte: 'Explorez des vidéos en langues africaines et afrodescendantes, sous-titrées mot à mot.',
+    titre: 'vidafrica.decouverte.fonctions.decouvrir.titre',
+    texte: 'vidafrica.decouverte.fonctions.decouvrir.texte',
   },
   {
     icone: 'thumbs-up',
-    titre: 'Aimer & partager',
-    texte: 'Réagissez aux vidéos et partagez vos coups de cœur avec votre communauté.',
+    titre: 'vidafrica.decouverte.fonctions.aimer.titre',
+    texte: 'vidafrica.decouverte.fonctions.aimer.texte',
   },
 ]
 
 const outils = [
-  'Lecteur vidéo intégré',
-  'Sous-titrage collaboratif',
-  'Réactions & partage',
+  'vidafrica.decouverte.outils.lecteur',
+  'vidafrica.decouverte.outils.sous_titrage',
+  'vidafrica.decouverte.outils.reactions',
 ]
 </script>
 

@@ -37,6 +37,8 @@ const emit = defineEmits<{
 
 const { listerMessagesSession, envoyerMessageSession } = useAfrolang()
 const userStore = useUserStore()
+const { t } = useI18n()
+const { formaterHeure } = useFormatLocale()
 
 const messages = ref<MessageSessionAPI[]>([])
 const nouveauMessage = ref('')
@@ -63,16 +65,11 @@ const initiales = (auteur: MessageSessionAPI): string => {
 }
 
 const nomAuteur = (m: MessageSessionAPI): string =>
-  [m.auteur_prenom, m.auteur_nom].filter(Boolean).join(' ') || 'Participant'
+  [m.auteur_prenom, m.auteur_nom].filter(Boolean).join(' ') || t('afrolang.participant.roles.participant')
 
 const estMoi = (auteurId: string): boolean => userStore.user?.id === auteurId
 
-const heure = (iso: string): string => {
-  const d = new Date(iso)
-  return Number.isNaN(d.getTime())
-    ? ''
-    : d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-}
+const heure = (iso: string): string => formaterHeure(iso)
 
 /** Vrai quand le flux est (quasi) en bas, tolérance de 60 px. */
 const estEnBas = (): boolean => {
@@ -157,7 +154,7 @@ const envoyer = async () => {
   envoyerEnCours.value = false
 
   if (!message) {
-    erreurEnvoi.value = 'Envoi impossible, vérifiez votre connexion et réessayez.'
+    erreurEnvoi.value = t('afrolang.seance.chat.envoi_impossible')
     return
   }
 
@@ -239,12 +236,12 @@ onBeforeUnmount(() => {
     <header class="flex items-center justify-between border-b border-gray-700 px-4 py-2">
       <span class="flex items-center gap-2 text-sm font-semibold">
         <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4 text-sky-400" />
-        Commentaires
+        {{ $t('commun.general.commentaires') }}
       </span>
       <button
         type="button"
         class="text-gray-400 transition-colors hover:text-white"
-        aria-label="Fermer les commentaires"
+        :aria-label="$t('afrolang.seance.chat.fermer')"
         @click="emit('fermer')"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" class="h-4 w-4" />
@@ -258,10 +255,10 @@ onBeforeUnmount(() => {
         @scroll="surDefilement"
       >
         <p v-if="chargementHistorique" class="text-center text-sm text-gray-400">
-          Chargement des commentaires...
+          {{ $t('afrolang.seance.chat.chargement') }}
         </p>
         <p v-else-if="messages.length === 0" class="text-center text-sm text-gray-400">
-          Aucun commentaire : lancez la discussion.
+          {{ $t('afrolang.seance.chat.aucun') }}
         </p>
 
         <div
@@ -311,7 +308,7 @@ onBeforeUnmount(() => {
         @click="colleEnBas = true; defiler(true)"
       >
         <font-awesome-icon :icon="['fas', 'arrow-down']" class="h-3 w-3" />
-        {{ nouveauxEnBas }} nouveau{{ nouveauxEnBas > 1 ? 'x' : '' }} message{{ nouveauxEnBas > 1 ? 's' : '' }}
+        {{ $t('afrolang.seance.chat.nouveaux', nouveauxEnBas) }}
       </button>
     </div>
 
@@ -323,7 +320,7 @@ onBeforeUnmount(() => {
           v-model="nouveauMessage"
           rows="1"
           maxlength="4000"
-          placeholder="Écrire un commentaire..."
+          :placeholder="$t('afrolang.seance.chat.placeholder')"
           class="max-h-32 flex-1 resize-none rounded-xl border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-500 focus:border-sky-500 focus:outline-none"
           @keydown.enter.exact.prevent="envoyer"
         />
@@ -331,8 +328,8 @@ onBeforeUnmount(() => {
           type="submit"
           :disabled="envoyerEnCours || !nouveauMessage.trim()"
           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-600 text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label="Envoyer le commentaire"
-          title="Envoyer (Entrée) : Maj+Entrée pour aller à la ligne"
+          :aria-label="$t('afrolang.seance.chat.envoyer')"
+          :title="$t('afrolang.seance.chat.envoyer_aide')"
         >
           <font-awesome-icon
             :icon="['fas', envoyerEnCours ? 'spinner' : 'paper-plane']"

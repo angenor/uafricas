@@ -2,14 +2,14 @@
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Recommandations' }]"
+        :segments="[{ libelle: t('compte.fil.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('compte.recommandations.fil') }]"
       />
     </template>
 
     <div class="flex flex-col gap-6">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mes recommandations d'accompagnateur</h1>
-        <p class="mt-1 text-[14px]/[1.5] text-af-corps">Vous avez été recommandé(e) pour accompagner certaines salles Afrolang. Acceptez ou refusez chaque proposition.</p>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('compte.recommandations.titre') }}</h1>
+        <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('compte.recommandations.intro') }}</p>
       </header>
       <!-- Filtres -->
       <div class="bg-white rounded-2xl shadow-sm border border-af-bordure p-4 mb-6 flex flex-wrap gap-2">
@@ -21,18 +21,18 @@
                   ? 'bg-af-chocolat text-white border-af-chocolat'
                   : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat hover:text-af-chocolat'"
                 @click="statutFiltre = f.code; page = 1; recharger()">
-          {{ f.libelle }}
+          {{ t(f.cle) }}
         </button>
       </div>
 
       <!-- Liste -->
       <div v-if="chargement" class="text-center py-12 text-sm text-af-atone">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-2xl text-af-chocolat mb-3" />
-        <p>Chargement…</p>
+        <p>{{ t('commun.etats.chargement') }}</p>
       </div>
       <div v-else-if="recommandations.length === 0" class="text-center py-12 text-sm text-af-atone bg-white rounded-2xl border border-af-bordure">
         <font-awesome-icon icon="fa-regular fa-envelope-open" class="text-4xl text-af-atone-2 mb-3" />
-        <p>Aucune recommandation à afficher.</p>
+        <p>{{ t('compte.recommandations.vide') }}</p>
       </div>
       <div v-else>
         <AfrolangAccompagnateurRecommandationBanner
@@ -48,14 +48,14 @@
                 :disabled="page <= 1"
                 class="px-3 py-1.5 text-xs rounded-md border border-af-bordure disabled:opacity-40 hover:bg-af-fond"
                 @click="page = Math.max(1, page - 1); recharger()">
-          Précédent
+          {{ t('commun.actions.precedent') }}
         </button>
-        <span class="text-xs text-af-corps">Page {{ page }} / {{ totalPages }}</span>
+        <span class="text-xs text-af-corps">{{ t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
         <button type="button"
                 :disabled="page >= totalPages"
                 class="px-3 py-1.5 text-xs rounded-md border border-af-bordure disabled:opacity-40 hover:bg-af-fond"
                 @click="page = Math.min(totalPages, page + 1); recharger()">
-          Suivant
+          {{ t('commun.actions.suivant') }}
         </button>
       </div>
 
@@ -80,7 +80,8 @@ import {
 import type { StatutAccompagnateur } from '~/composables/useAfrolangRessources'
 
 definePageMeta({ layout: false, middleware: 'auth' })
-useHead({ title: 'Recommandations accompagnateur | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('compte.recommandations.titre_page') })
 
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -91,12 +92,13 @@ const page = ref(1)
 const totalPages = ref(1)
 const statutFiltre = ref<StatutAccompagnateur | null>(null)
 
-const filtres: { code: StatutAccompagnateur | null; libelle: string }[] = [
-  { code: null, libelle: 'Toutes' },
-  { code: 'en_attente', libelle: 'En attente' },
-  { code: 'acceptee', libelle: 'Acceptées' },
-  { code: 'refusee', libelle: 'Refusées' },
-  { code: 'retiree', libelle: 'Retirées' },
+/** `cle` : clé de traduction du libellé, traduite à l'affichage. */
+const filtres: { code: StatutAccompagnateur | null; cle: string }[] = [
+  { code: null, cle: 'commun.general.toutes' },
+  { code: 'en_attente', cle: 'commun.etats.en_attente' },
+  { code: 'acceptee', cle: 'compte.recommandations.filtres.acceptees' },
+  { code: 'refusee', cle: 'compte.recommandations.filtres.refusees' },
+  { code: 'retiree', cle: 'compte.recommandations.filtres.retirees' },
 ]
 
 const recharger = async () => {

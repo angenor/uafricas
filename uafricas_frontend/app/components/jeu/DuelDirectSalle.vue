@@ -3,11 +3,11 @@
     <!-- Bandeau : manche, scores, présence de l'adversaire -->
     <div class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface px-5 py-3">
       <span class="text-[14px]/[1.4] font-bold text-af-encre">
-        <template v-if="etat && etat.rang > 0">Manche {{ etat.rang }} sur {{ etat.sur }}</template>
-        <template v-else>Salle du duel</template>
+        <template v-if="etat && etat.rang > 0">{{ t('jeu.duel_direct.manche', { rang: etat.rang, sur: etat.sur }) }}</template>
+        <template v-else>{{ t('jeu.duel_direct.salle') }}</template>
       </span>
       <span class="ml-auto text-[15px]/[1.4] font-bold tabular-nums text-af-encre">
-        Vous {{ etat?.mes_bonnes ?? 0 }} – {{ etat?.ses_bonnes ?? 0 }} {{ adversaireNom }}
+        {{ t('jeu.duel_direct.vous') }} {{ etat?.mes_bonnes ?? 0 }} – {{ etat?.ses_bonnes ?? 0 }} {{ adversaireNom }}
       </span>
     </div>
 
@@ -17,7 +17,7 @@
       role="status"
     >
       <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
-      {{ adversaireNom }} semble déconnecté. S'il ne revient pas à temps, vous gagnez par forfait.
+      {{ t('jeu.duel_direct.deconnecte', { nom: adversaireNom }) }}
     </p>
 
     <!-- Attente : l'autre n'est pas encore là, ou compte à rebours du départ -->
@@ -26,13 +26,13 @@
       class="rounded-[10px] border border-af-bordure bg-af-surface p-10 text-center"
     >
       <template v-if="departDans != null">
-        <p class="text-[14px]/[1.4] text-af-atone">Départ dans</p>
+        <p class="text-[14px]/[1.4] text-af-atone">{{ t('jeu.duel_direct.depart_dans') }}</p>
         <p class="mt-2 text-[56px]/[1] font-bold tabular-nums text-af-chocolat">{{ departDans }}</p>
       </template>
       <template v-else>
         <font-awesome-icon icon="fa-solid fa-hourglass-half" class="text-3xl text-af-chocolat" />
-        <p class="mt-4 text-[16px]/[1.5] text-af-encre">En attente de {{ adversaireNom }}…</p>
-        <p class="mt-1 text-[14px]/[1.5] text-af-atone">Le duel commence dès que vous êtes là tous les deux.</p>
+        <p class="mt-4 text-[16px]/[1.5] text-af-encre">{{ t('jeu.duel_direct.attente_de', { nom: adversaireNom }) }}</p>
+        <p class="mt-1 text-[14px]/[1.5] text-af-atone">{{ t('jeu.duel_direct.commence') }}</p>
       </template>
     </div>
 
@@ -59,11 +59,11 @@
       />
 
       <p v-if="etat.phase === 'question' && aRepondu" class="text-center text-[14px]/[1.5] text-af-corps">
-        <template v-if="etat.adversaire_a_repondu">Vous avez répondu tous les deux : correction…</template>
-        <template v-else>Réponse envoyée. En attente de {{ adversaireNom }}…</template>
+        <template v-if="etat.adversaire_a_repondu">{{ t('jeu.duel_direct.tous_deux') }}</template>
+        <template v-else>{{ t('jeu.duel_direct.reponse_envoyee', { nom: adversaireNom }) }}</template>
       </p>
       <p v-else-if="etat.phase === 'question' && etat.adversaire_a_repondu" class="text-center text-[14px]/[1.5] text-af-chocolat">
-        {{ adversaireNom }} a déjà répondu.
+        {{ t('jeu.duel_direct.deja_repondu', { nom: adversaireNom }) }}
       </p>
 
       <section
@@ -72,14 +72,14 @@
         aria-live="polite"
       >
         <p class="text-[15px]/[1.5] text-af-encre">
-          Vous : <strong :class="reponseJuste(etat.correction, etat.correction.ma_reponse) ? 'text-af-vert' : 'text-af-live'">
+          {{ t('jeu.duel_direct.vous') }} : <strong :class="reponseJuste(etat.correction, etat.correction.ma_reponse) ? 'text-af-vert' : 'text-af-live'">
             {{ libelle(etat.correction, etat.correction.ma_reponse) }}</strong>
           · {{ adversaireNom }} : <strong :class="reponseJuste(etat.correction, etat.correction.sa_reponse) ? 'text-af-vert' : 'text-af-live'">
             {{ libelle(etat.correction, etat.correction.sa_reponse) }}</strong>
         </p>
         <p v-if="etat.correction.explication" class="mt-2 text-[14px]/[1.6] text-af-corps">{{ etat.correction.explication }}</p>
         <p v-if="suivanteDans != null" class="mt-3 text-[13px]/[1.4] text-af-atone">
-          {{ etat.rang >= etat.sur ? 'Résultat' : 'Manche suivante' }} dans {{ suivanteDans }} s
+          {{ etat.rang >= etat.sur ? t('jeu.duel_direct.resultat_dans', { n: suivanteDans }) : t('jeu.duel_direct.suivante_dans', { n: suivanteDans }) }}
         </p>
       </section>
     </template>
@@ -111,6 +111,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ termine: [] }>()
+const { t } = useI18n()
 
 const { etatDirect, repondreDirect, signal, dernierSignal, duelDirectEnCours } = useDuels()
 
@@ -147,9 +148,9 @@ const suivanteDans = computed(() => secondesAvant(etat.value?.prochaine_at))
 
 /** Une réponse en clair : la proposition choisie, ou juste/faux pour les autres types. */
 const libelle = (solution: SolutionAPI, reponse: ReponseJoueur | null | undefined) => {
-  if (!reponse || Object.keys(reponse).length === 0) return 'pas de réponse'
+  if (!reponse || Object.keys(reponse).length === 0) return t('jeu.duel_direct.pas_de_reponse')
   if (reponse.cle != null) return etat.value?.epreuve?.propositions.find(p => p.cle === reponse.cle)?.texte ?? '—'
-  return reponseJuste(solution, reponse) ? 'juste' : 'faux'
+  return reponseJuste(solution, reponse) ? t('jeu.duel_direct.juste') : t('jeu.duel_direct.faux')
 }
 
 /** Ordre et paires n'ont pas de clé unique : `ma_reponse` dit qu'on a répondu. */
@@ -172,7 +173,7 @@ const relire = async () => {
     programmer(e)
   }
   catch (err) {
-    erreur.value = messageErreurJeu(err, 'La salle ne répond pas : nouvel essai dans un instant.')
+    erreur.value = messageErreurJeu(err, t('jeu.duel_direct.salle_muette'))
   }
 }
 
@@ -198,7 +199,7 @@ const repondre = async (reponse: number | ReponseJoueur) => {
   }
   catch (err) {
     choixEnVol.value = null
-    erreur.value = messageErreurJeu(err, 'Votre réponse n\'a pas pu être envoyée.')
+    erreur.value = messageErreurJeu(err, t('jeu.duel_direct.echec_reponse'))
     await relire()
   }
   finally {

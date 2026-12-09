@@ -13,18 +13,19 @@
  */
 import {
   useMediaDetention,
-  LIBELLES_ROLE_DETENTEUR,
-  DESCRIPTIONS_ROLE_DETENTEUR,
   type DetenteurAPI,
 } from '~/composables/useMediaDetention'
 import type { EmissionAPI } from '~/composables/useMediaEmissions'
-import { CADENCES_ORDONNEES, LIBELLES_CADENCE } from '~/composables/useMediaEmissions'
-import { LIBELLES_NIVEAU_ALERTE, type AlerteCadence } from '~/composables/useMediaProgrammation'
+import { CADENCES_ORDONNEES } from '~/composables/useMediaEmissions'
+import type { AlerteCadence } from '~/composables/useMediaProgrammation'
 import { porteurProgramme } from '~/composables/useMediaEquipe'
 
 const { mesSupports, chargement, erreur } = useMediaDetention()
 const { listerEmissionsDetenteur, creerEmission } = useMediaEmissions()
 const { mesAlertesCadence } = useMediaProgrammation()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+const { formaterDate } = useFormatLocale()
 const {
   listerReferentielsEdition, obtenirThematiques, definirThematiques,
   obtenirCouverture, definirCouverture, erreur: erreurFiche,
@@ -162,14 +163,14 @@ const ouvrirCreationProgramme = (detenteur: DetenteurAPI) => {
  */
 const creerProgramme = async () => {
   if (!creationPour.value) return
-  if (!nouveauProgramme.titre.trim()) { creationErreur.value = 'Le titre est obligatoire.'; return }
+  if (!nouveauProgramme.titre.trim()) { creationErreur.value = t('media.mes_supports.err_titre'); return }
   const detenteur = creationPour.value
   const cree = await creerEmission(detenteur.type_support, detenteur.support_id, {
     titre: nouveauProgramme.titre.trim(),
     cadence: nouveauProgramme.cadence,
     description: nouveauProgramme.description.trim(),
   })
-  if (!cree) { creationErreur.value = 'Création impossible.'; return }
+  if (!cree) { creationErreur.value = t('media.mes_supports.err_creation'); return }
   creationPour.value = null
   await chargerEmissions(detenteur, true)
 }
@@ -209,12 +210,8 @@ const alertesDuSupport = (supportId: string) =>
   alertes.value.filter(a => a.support.id === supportId)
 
 const dateCourte = (iso: string | null) =>
-  iso ? new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' }).format(new Date(iso)) : '-' 
+  iso ? formaterDate(iso, { day: 'numeric', month: 'short' }) : '-' 
 
-const LIBELLES_TYPE_SUPPORT: Record<DetenteurAPI['type_support'], string> = {
-  chaine_tv: 'Chaîne de télévision',
-  station_radio: 'Station de radio',
-}
 
 const iconeType = (type: DetenteurAPI['type_support']): [string, string] =>
   type === 'chaine_tv' ? ['fas', 'tv'] : ['fas', 'radio']
@@ -228,8 +225,7 @@ const lienPublic = (detenteur: DetenteurAPI): string | null => {
 }
 
 const dateFormatee = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(iso))
+  formaterDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 </script>
 
 <template>
@@ -244,24 +240,22 @@ const dateFormatee = (iso: string) =>
 
     <div v-else-if="supports.length === 0" class="text-center py-16">
       <font-awesome-icon :icon="['fas', 'tv']" class="w-12 h-12 text-af-corps mb-4" />
-      <p class="text-af-atone-2 mb-1">Vous ne détenez aucun support pour l’instant.</p>
+      <p class="text-af-atone-2 mb-1">{{ t('media.mes_supports.vide') }}</p>
       <p class="text-sm text-af-corps max-w-md mx-auto">
-        On devient détenteur en faisant valider une proposition de chaîne ou de
-        station : vous en êtes alors le propriétaire, ou en acceptant
-        l’invitation d’un propriétaire.
+        {{ t('media.mes_supports.vide_aide') }}
       </p>
       <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
         <NuxtLink
           to="/mon-compte/propositions-medias"
           class="rounded-full bg-af-chocolat px-5 py-2 font-medium text-af-encre transition-colors hover:bg-af-chocolat/90"
         >
-          Mes propositions de médias
+          {{ t('media.page_propositions.titre') }}
         </NuxtLink>
         <NuxtLink
           to="/mon-compte/invitations-medias"
           class="rounded-full border border-af-bordure bg-white px-5 py-2 font-medium text-af-corps transition-colors hover:bg-af-fond"
         >
-          Mes invitations
+          {{ t('media.mes_supports.mes_invitations') }}
         </NuxtLink>
       </div>
     </div>
@@ -270,7 +264,7 @@ const dateFormatee = (iso: string) =>
          doit se voir avant d'ouvrir un panneau (FR-024). -->
     <div v-if="!chargement && alertes.length" class="mb-6 space-y-2">
       <h2 class="font-oswald text-lg font-bold text-af-encre">
-        Échéances de vos programmes
+        {{ t('media.mes_supports.echeances') }}
       </h2>
       <ul class="space-y-2">
         <li
@@ -284,22 +278,22 @@ const dateFormatee = (iso: string) =>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <span class="font-semibold">{{ alerte.emission.titre }}</span>
             <span class="text-xs uppercase tracking-wide">
-              {{ LIBELLES_NIVEAU_ALERTE[alerte.niveau] }}
+              {{ libelle('niveau_alerte', alerte.niveau) }}
             </span>
           </div>
           <p class="text-xs mt-1 opacity-80">
-            {{ alerte.support.nom }} · cadence {{ LIBELLES_CADENCE[alerte.cadence] || alerte.cadence }}
+            {{ alerte.support.nom }} · {{ t('media.grille.cadence', { cadence: libelle('cadence', alerte.cadence) }) }}
             <template v-if="alerte.prochaine_echeance">
-              · attendu le {{ dateCourte(alerte.prochaine_echeance) }}
+              · {{ t('media.mes_supports.attendu_le', { date: dateCourte(alerte.prochaine_echeance) }) }}
             </template>
           </p>
           <!-- Le détenteur a fait sa part : c'est la file de modération qui n'a
                pas suivi. L'alerte ne doit pas l'accuser. -->
           <p v-if="alerte.episodes_en_attente" class="text-xs mt-1">
-            {{ alerte.episodes_en_attente }} épisode(s) déjà soumis, en attente de validation.
+            {{ t('media.mes_supports.deja_soumis', alerte.episodes_en_attente) }}
           </p>
           <p v-else-if="alerte.niveau === 'aucun_episode'" class="text-xs mt-1">
-            Ce programme n'a aucun épisode publié : ses créneaux n'annoncent rien.
+            {{ t('media.mes_supports.aucun_episode') }}
           </p>
         </li>
       </ul>
@@ -320,7 +314,7 @@ const dateFormatee = (iso: string) =>
               <img
                 v-if="detenteur.support_image"
                 :src="detenteur.support_image"
-                :alt="detenteur.support_nom || 'Support'"
+                :alt="detenteur.support_nom || t('media.mes_supports.support')"
                 class="h-full w-full object-cover"
               >
               <font-awesome-icon v-else :icon="iconeType(detenteur.type_support)" class="w-6 h-6 text-af-corps" />
@@ -328,21 +322,21 @@ const dateFormatee = (iso: string) =>
 
             <div class="min-w-0 flex-1">
               <h2 class="font-semibold text-af-encre truncate">
-                {{ detenteur.support_nom || 'Support sans nom' }}
+                {{ detenteur.support_nom || t('media.mes_supports.sans_nom') }}
               </h2>
               <div class="mt-1.5 flex flex-wrap items-center gap-2">
                 <span class="rounded-full bg-af-fond px-3 py-1 text-xs font-medium text-af-corps">
-                  {{ LIBELLES_TYPE_SUPPORT[detenteur.type_support] }}
+                  {{ libelle('type_objet', detenteur.type_support) }}
                 </span>
                 <span
                   class="rounded-full bg-af-chocolat/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-af-chocolat"
-                  :title="DESCRIPTIONS_ROLE_DETENTEUR[detenteur.role]"
+                  :title="libelle('role_detenteur_description', detenteur.role)"
                 >
-                  {{ LIBELLES_ROLE_DETENTEUR[detenteur.role] }}
+                  {{ libelle('role_detenteur', detenteur.role) }}
                 </span>
               </div>
               <p class="mt-2 text-xs text-af-corps">
-                Détenteur depuis le {{ dateFormatee(detenteur.designe_at) }}
+                {{ t('media.mes_supports.depuis', { date: dateFormatee(detenteur.designe_at) }) }}
               </p>
             </div>
           </div>
@@ -354,7 +348,7 @@ const dateFormatee = (iso: string) =>
               class="inline-flex items-center gap-2 rounded-full border border-af-bordure bg-white px-4 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond"
             >
               <font-awesome-icon :icon="['fas', 'eye']" class="w-3.5 h-3.5" />
-              Voir la page publique
+              {{ t('media.mes_supports.page_publique') }}
             </NuxtLink>
 
             <button
@@ -367,7 +361,7 @@ const dateFormatee = (iso: string) =>
               @click="basculerGestion(detenteur)"
             >
               <font-awesome-icon :icon="['fas', 'sliders']" class="w-3.5 h-3.5" />
-              {{ gestionOuverte === detenteur.id ? 'Fermer la gestion' : 'Gérer' }}
+              {{ gestionOuverte === detenteur.id ? t('media.mes_supports.fermer_gestion') : t('media.section_chaine.gerer') }}
             </button>
           </div>
         </div>
@@ -378,13 +372,13 @@ const dateFormatee = (iso: string) =>
           <!-- Programmes et épisodes : le cœur de ce que gère un détenteur -->
           <section>
             <div class="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-              <h3 class="font-oswald text-lg font-bold text-af-encre">Programmes</h3>
+              <h3 class="font-oswald text-lg font-bold text-af-encre">{{ t('media.mes_supports.programmes') }}</h3>
               <button
                 type="button"
                 class="rounded-full bg-af-chocolat px-4 py-1.5 text-sm font-medium text-af-encre transition-colors hover:bg-af-chocolat/90"
                 @click="ouvrirCreationProgramme(detenteur)"
               >
-                + Nouveau programme
+                + {{ t('media.mes_supports.nouveau_programme') }}
               </button>
             </div>
 
@@ -392,8 +386,7 @@ const dateFormatee = (iso: string) =>
               v-if="(emissionsParSupport[detenteur.support_id] ?? []).length === 0"
               class="text-sm text-af-atone"
             >
-              Aucun programme pour l'instant. Un programme se déclare sans fichier :
-              ses épisodes viendront ensuite.
+              {{ t('media.mes_supports.aucun_programme') }}
             </p>
 
             <ul v-else class="space-y-3">
@@ -406,13 +399,13 @@ const dateFormatee = (iso: string) =>
                   <div class="min-w-0">
                     <p class="font-semibold text-af-encre truncate">{{ emission.titre }}</p>
                     <p class="text-xs text-af-atone mt-0.5">
-                      {{ emission.nombre_episodes }} épisode(s) publié(s)
-                      · {{ LIBELLES_CADENCE[emission.cadence] || emission.cadence }}
+                      {{ t('media.grille.episodes_publies', emission.nombre_episodes) }}
+                      · {{ libelle('cadence', emission.cadence) }}
                       <span v-if="emission.episodes_en_attente" class="text-af-chocolat">
-                        · {{ emission.episodes_en_attente }} en attente
+                        · {{ t('media.mes_supports.en_attente', { n: emission.episodes_en_attente }) }}
                       </span>
                       <span v-if="emission.episodes_rejetes" class="text-af-live">
-                        · {{ emission.episodes_rejetes }} refusé(s)
+                        · {{ t('media.mes_supports.refuses', emission.episodes_rejetes) }}
                       </span>
                     </p>
                   </div>
@@ -421,7 +414,7 @@ const dateFormatee = (iso: string) =>
                     class="rounded-full border border-af-bordure px-4 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond"
                     @click="basculerEpisodes(emission.id)"
                   >
-                    {{ episodesOuverts === emission.id ? 'Masquer les épisodes' : 'Gérer les épisodes' }}
+                    {{ episodesOuverts === emission.id ? t('media.mes_supports.masquer_episodes') : t('media.mes_supports.gerer_episodes') }}
                   </button>
                 </div>
 
@@ -442,7 +435,7 @@ const dateFormatee = (iso: string) =>
                       :type-porteur="porteurProgramme(detenteur.type_support)"
                       :porteur-id="emission.id"
                       base="membre"
-                      :titre="`Équipe de « ${emission.titre} »`"
+                      :titre="t('media.mes_supports.equipe_de', { titre: emission.titre })"
                     />
                   </div>
                 </div>
@@ -451,7 +444,7 @@ const dateFormatee = (iso: string) =>
           </section>
 
           <section>
-            <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">Grille de programmation</h3>
+            <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">{{ t('media.grille.titre') }}</h3>
             <!-- Les programmes du support, chargés à l'ouverture du panneau :
                  c'est la seule source du sélecteur, sans laquelle aucun créneau
                  n'est créable. Le créneau vise un PROGRAMME ; l'épisode diffusé
@@ -466,7 +459,7 @@ const dateFormatee = (iso: string) =>
               v-if="emissionsProgrammables(detenteur.support_id).length === 0"
               class="mt-2 text-sm text-af-atone"
             >
-              Ce support n'a encore aucun programme : créez-en un avant de bâtir sa grille.
+              {{ t('media.mes_supports.grille_sans_programme') }}
             </p>
           </section>
 
@@ -474,8 +467,8 @@ const dateFormatee = (iso: string) =>
           <section v-if="ficheParSupport[detenteur.support_id]">
             <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">
               {{ ficheParSupport[detenteur.support_id]!.estThematique
-                ? 'Thématique du support'
-                : 'Thématiques &amp; couverture' }}
+                ? t('media.mes_supports.thematique_support')
+                : t('media.mes_supports.thematiques_couverture') }}
             </h3>
             <div class="space-y-5 rounded-lg border border-af-bordure bg-white p-4">
               <MediaSelecteurThematiques
@@ -495,13 +488,12 @@ const dateFormatee = (iso: string) =>
                 @update:territoires="ficheParSupport[detenteur.support_id]!.territoires = $event"
               />
               <p v-else class="text-sm text-af-atone">
-                Support thématique : il couvre d'office tous les territoires,
-                il n'y a pas de couverture à saisir.
+                {{ t('media.mes_supports.support_thematique') }}
               </p>
 
               <p v-if="erreurFiche" class="text-sm text-af-live">{{ erreurFiche }}</p>
               <p v-if="ficheEnregistree === detenteur.support_id" class="text-sm text-af-vert">
-                Fiche enregistrée.
+                {{ t('media.mes_supports.fiche_enregistree') }}
               </p>
 
               <div class="flex justify-end">
@@ -511,7 +503,7 @@ const dateFormatee = (iso: string) =>
                   class="rounded-full bg-af-chocolat px-5 py-2 text-sm font-medium text-af-encre transition-colors hover:bg-af-chocolat/90 disabled:opacity-50"
                   @click="enregistrerFiche(detenteur)"
                 >
-                  Enregistrer la fiche
+                  {{ t('media.mes_supports.enregistrer_fiche') }}
                 </button>
               </div>
             </div>
@@ -519,11 +511,10 @@ const dateFormatee = (iso: string) =>
 
           <section>
             <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">
-              Demandes reçues
+              {{ t('media.mes_supports.demandes') }}
             </h3>
             <p class="mb-3 text-sm text-af-atone-2">
-              Les idées de contenu déposées par les visiteurs et les demandes
-              d'animation adressées à ce support.
+              {{ t('media.mes_supports.demandes_aide') }}
             </p>
             <MediaDemandesEngagementSupport
               :type-support="detenteur.type_support"
@@ -540,7 +531,7 @@ const dateFormatee = (iso: string) =>
               :type-porteur="detenteur.type_support"
               :porteur-id="detenteur.support_id"
               base="membre"
-              titre="Équipe éditoriale"
+              :titre="t('media.equipe_media.titre')"
             />
           </section>
 
@@ -549,10 +540,9 @@ const dateFormatee = (iso: string) =>
                « équipe » sans rapport dans la même page étaient une invitation
                à se tromper de formulaire. -->
           <section>
-            <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">Gestion des accès</h3>
+            <h3 class="font-oswald text-lg font-bold text-af-encre mb-3">{{ t('media.mes_supports.acces') }}</h3>
             <p class="mb-3 text-sm text-af-atone-2">
-              Qui peut administrer ce support : co-détenteurs et programmateurs.
-              Sans effet sur l'équipe éditoriale publiée ci-dessus.
+              {{ t('media.mes_supports.acces_aide') }}
             </p>
             <MediaGestionCoDetenteurs
               :type-support="detenteur.type_support"
@@ -571,10 +561,9 @@ const dateFormatee = (iso: string) =>
       @click.self="creationPour = null"
     >
       <div class="w-full max-w-md rounded-xl bg-white p-6">
-        <h3 class="font-oswald text-xl font-bold text-af-encre mb-1">Nouveau programme</h3>
+        <h3 class="font-oswald text-xl font-bold text-af-encre mb-1">{{ t('media.mes_supports.nouveau_programme') }}</h3>
         <p class="text-sm text-af-atone mb-4">
-          Sur {{ creationPour.support_nom }}. Le programme est créé en brouillon ;
-          il devient public dès qu'un de ses épisodes est validé.
+          {{ t('media.mes_supports.creation_aide', { nom: creationPour.support_nom }) }}
         </p>
 
         <p v-if="creationErreur" class="mb-4 rounded-lg bg-af-live/5 border border-af-live/30 px-4 py-2 text-sm text-af-live">
@@ -583,16 +572,16 @@ const dateFormatee = (iso: string) =>
 
         <div class="space-y-3">
           <div>
-            <label class="block text-sm text-af-corps mb-1">Titre *</label>
+            <label class="block text-sm text-af-corps mb-1">{{ t('commun.general.titre') }} *</label>
             <input
               v-model="nouveauProgramme.titre"
               type="text"
               class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none focus:border-af-encre"
-              placeholder="Ex : Le Grand Débat"
+              :placeholder="t('media.mes_supports.titre_placeholder')"
             >
           </div>
           <div>
-            <label class="block text-sm text-af-corps mb-1">Périodicité</label>
+            <label class="block text-sm text-af-corps mb-1">{{ t('media.mes_supports.periodicite') }}</label>
             <!-- Les quatre valeurs et leurs libellés viennent de la table
                  partagée : le public, l'espace membre et le back-office lisent
                  le même mot pour la même valeur (010, FR-041). -->
@@ -601,15 +590,15 @@ const dateFormatee = (iso: string) =>
               class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none focus:border-af-encre"
             >
               <option v-for="c in CADENCES_ORDONNEES" :key="c" :value="c">
-                {{ LIBELLES_CADENCE[c] }}
+                {{ libelle('cadence', c) }}
               </option>
             </select>
             <p class="text-xs text-af-atone mt-1">
-              Elle sert à vous alerter d'une échéance sans épisode, pas à décider de la diffusion.
+              {{ t('media.mes_supports.periodicite_aide') }}
             </p>
           </div>
           <div>
-            <label class="block text-sm text-af-corps mb-1">Description</label>
+            <label class="block text-sm text-af-corps mb-1">{{ t('commun.general.description') }}</label>
             <textarea
               v-model="nouveauProgramme.description"
               rows="3"
@@ -620,14 +609,15 @@ const dateFormatee = (iso: string) =>
 
         <div class="mt-6 flex justify-end gap-3">
           <button type="button" class="text-sm text-af-atone hover:text-af-encre" @click="creationPour = null">
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
           <button
             type="button"
             class="rounded-full bg-af-chocolat px-5 py-2 text-sm font-medium text-af-encre hover:bg-af-chocolat/90"
             @click="creerProgramme"
           >
-            Créer le programme
+            {{ t('media.mes_supports.creer_programme') }}
+
           </button>
         </div>
       </div>

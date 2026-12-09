@@ -1,17 +1,17 @@
 <template>
   <aside
     class="flex flex-col w-80 bg-white border-l border-gray-200 text-gray-900 shadow-lg"
-    aria-label="Panneau de modération de session"
+    :aria-label="$t('afrolang.seance.moderation.panneau_aria')"
   >
     <header class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
       <div class="flex items-center gap-2">
         <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-4 h-4 text-custom-chocolat" />
-        <h2 class="font-semibold text-sm">Modération de session</h2>
+        <h2 class="font-semibold text-sm">{{ $t('afrolang.seance.moderation.titre') }}</h2>
       </div>
       <button
         type="button"
         class="inline-flex items-center justify-center w-7 h-7 rounded text-gray-500 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 transition"
-        aria-label="Fermer le panneau"
+        :aria-label="$t('afrolang.seance.moderation.fermer')"
         @click="$emit('fermer')"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" class="w-3 h-3" />
@@ -19,28 +19,28 @@
     </header>
 
     <div class="px-4 py-2 text-xs text-gray-600 bg-amber-50 border-b border-amber-100">
-      <p>
-        Vous êtes
-        <span class="font-semibold">{{ libelleNiveau(monNiveauModerateurSession) }}</span>
-        pour cette session.
-      </p>
+      <i18n-t scope="global" keypath="afrolang.seance.moderation.vous_etes" tag="p">
+        <template #niveau>
+          <span class="font-semibold">{{ libelleNiveau(monNiveauModerateurSession) }}</span>
+        </template>
+      </i18n-t>
     </div>
 
     <section class="flex-1 overflow-y-auto">
       <!-- Micros : coupure appliquée par le SFU, pas par le client visé. -->
       <div class="flex items-center justify-between px-4 py-2">
         <h3 class="text-xs uppercase tracking-wide text-gray-500 font-semibold">
-          Micros
+          {{ $t('afrolang.seance.moderation.micros') }}
         </h3>
         <button
           type="button"
           class="text-xs px-2 py-1 rounded bg-red-600 text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-300 transition disabled:opacity-50"
           :disabled="coupureGlobaleEnCours"
-          title="Coupe le micro de tous les participants, modérateurs exceptés"
+          :title="$t('afrolang.seance.moderation.tout_couper_titre')"
           @click="couperTout"
         >
           <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 mr-1" />
-          Tout couper
+          {{ $t('afrolang.seance.moderation.tout_couper') }}
         </button>
       </div>
 
@@ -62,36 +62,36 @@
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-gray-400">{{ $t('afrolang.salle_privee_carte.vous') }}</p>
           </div>
           <span
             v-if="p.isMuted"
             class="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 font-medium shrink-0"
           >
-            Micro coupé
+            {{ $t('afrolang.seance.moderation.micro_coupe') }}
           </span>
           <button
             v-else-if="peutCouperMicro(p)"
             type="button"
             class="text-xs px-2 py-1 rounded border border-red-200 text-red-700 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200 transition shrink-0 disabled:opacity-50"
             :disabled="microEnCours.has(p.identity)"
-            :title="`Couper le micro de ${p.name || 'ce participant'}`"
+            :title="$t('afrolang.seance.moderation.couper_micro_de', { nom: p.name || $t('afrolang.seance.moderation.ce_participant') })"
             @click="couperMicro(p)"
           >
             <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 mr-1" />
-            Couper
+            {{ $t('afrolang.seance.moderation.couper') }}
           </button>
           <span
             v-else
             class="text-[11px] px-2 py-0.5 rounded-full bg-gray-50 text-gray-400 font-medium shrink-0"
-            :title="p.isLocal ? 'Utilisez votre bouton micro' : 'Rang insuffisant'"
+            :title="p.isLocal ? $t('afrolang.seance.moderation.utiliser_bouton_micro') : $t('afrolang.seance.moderation.rang_insuffisant')"
           >-</span>
         </li>
       </ul>
 
       <!-- Co-modérateurs : nommer un participant, révoquer une nomination. -->
       <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
-        Modérateurs de session
+        {{ $t('afrolang.seance.moderation.moderateurs_session') }}
       </h3>
 
       <div v-if="erreurModeration" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700">
@@ -124,10 +124,10 @@
             type="button"
             class="text-xs px-2 py-1 rounded border border-gray-300 text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition shrink-0 disabled:opacity-50"
             :disabled="moderationEnCours.has(m.utilisateur_id)"
-            title="Retirer la modération accordée en séance"
+            :title="$t('afrolang.seance.moderation.retirer_titre')"
             @click="revoquerModerateur(m.utilisateur_id)"
           >
-            Retirer
+            {{ $t('commun.actions.retirer') }}
           </button>
         </li>
 
@@ -141,23 +141,23 @@
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-gray-400">{{ $t('afrolang.salle_privee_carte.vous') }}</p>
           </div>
           <button
             type="button"
             class="text-xs px-2 py-1 rounded bg-custom-chocolat text-white hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-300 transition shrink-0 disabled:opacity-50"
             :disabled="moderationEnCours.has(p.identity)"
-            :title="`Nommer ${p.name || 'ce participant'} modérateur de la session`"
+            :title="$t('afrolang.seance.moderation.nommer_titre', { nom: p.name || $t('afrolang.seance.moderation.ce_participant') })"
             @click="nommerModerateur(p)"
           >
             <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-3 h-3 mr-1" />
-            Nommer
+            {{ $t('afrolang.seance.moderation.nommer') }}
           </button>
         </li>
       </ul>
 
       <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
-        Permissions tableau blanc
+        {{ $t('afrolang.seance.moderation.permissions_tableau') }}
       </h3>
 
       <div v-if="erreurAffichee" class="mx-4 mb-2 px-3 py-2 text-xs rounded bg-red-50 border border-red-200 text-red-700">
@@ -165,7 +165,7 @@
       </div>
 
       <p class="px-4 pb-2 text-[11px] text-gray-500">
-        Les modérateurs écrivent d'office : seuls les autres participants sont listés ici.
+        {{ $t('afrolang.seance.moderation.permissions_aide') }}
       </p>
 
       <ul class="divide-y divide-gray-100">
@@ -179,7 +179,7 @@
           </div>
           <div class="flex-1 min-w-0">
             <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-            <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+            <p v-if="p.isLocal" class="text-[11px] text-gray-400">{{ $t('afrolang.salle_privee_carte.vous') }}</p>
           </div>
           <label class="inline-flex items-center cursor-pointer">
             <input
@@ -202,7 +202,7 @@
         </li>
 
         <li v-if="!participantsToggleables.length" class="px-4 py-6 text-center text-xs text-gray-400">
-          Aucun participant à autoriser.
+          {{ $t('afrolang.seance.moderation.aucun_a_autoriser') }}
         </li>
       </ul>
 
@@ -210,7 +210,7 @@
            visible uniquement pour admin_plateforme | admin_salle ET session publique. -->
       <template v-if="peutSpotlight && estSessionPublique">
         <h3 class="px-4 py-2 mt-4 text-xs uppercase tracking-wide text-gray-500 font-semibold border-t border-gray-100">
-          Mise en évidence
+          {{ $t('afrolang.seance.moderation.mise_en_evidence') }}
         </h3>
 
         <div
@@ -234,7 +234,7 @@
             :disabled="spotlightEnCours"
             @click="desactiverSpotlight"
           >
-            Désactiver
+            {{ $t('afrolang.seance.moderation.desactiver') }}
           </button>
         </div>
 
@@ -249,7 +249,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <p class="text-sm font-medium truncate">{{ p.name || p.identity }}</p>
-              <p v-if="p.isLocal" class="text-[11px] text-gray-400">Vous</p>
+              <p v-if="p.isLocal" class="text-[11px] text-gray-400">{{ $t('afrolang.salle_privee_carte.vous') }}</p>
             </div>
             <button
               v-if="!estEnVedette(p.identity)"
@@ -259,13 +259,13 @@
               @click="activerSpotlight(p)"
             >
               <font-awesome-icon :icon="['fas', 'star']" class="w-3 h-3 mr-1" />
-              Mettre en évidence
+              {{ $t('afrolang.seance.moderation.mettre_en_evidence') }}
             </button>
             <span
               v-else
               class="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium"
             >
-              En vedette
+              {{ $t('afrolang.seance.grille.en_vedette') }}
             </span>
           </li>
         </ul>
@@ -304,6 +304,7 @@ const {
   couperMicroParticipant,
   couperTousLesMicros,
 } = useAfrolang()
+const { t } = useI18n()
 
 // ── Micros (coupure autoritaire par le serveur LiveKit) ──────────────────
 
@@ -346,11 +347,11 @@ async function couperMicro(p: RoomParticipant): Promise<void> {
     const res = await couperMicroParticipant(props.sessionId, p.identity)
     if ('erreur' in res) {
       erreurMicro.value = res.erreur === 'interdit'
-        ? 'Rang insuffisant pour couper ce micro.'
-        : 'Échec de la coupure.'
+        ? t('afrolang.seance.moderation.erreurs.rang_insuffisant_micro')
+        : t('afrolang.seance.moderation.erreurs.echec_coupure')
     }
     else if (!res.coupe) {
-      infoMicro.value = `${p.name || 'Ce participant'} n'avait pas de micro ouvert.`
+      infoMicro.value = t('afrolang.seance.moderation.pas_de_micro_ouvert', { nom: p.name || t('afrolang.seance.moderation.ce_participant_majuscule') })
     }
   }
   finally {
@@ -370,13 +371,13 @@ async function couperTout(): Promise<void> {
     const res = await couperTousLesMicros(props.sessionId)
     if ('erreur' in res) {
       erreurMicro.value = res.erreur === 'interdit'
-        ? 'Modérateur de session requis.'
-        : 'Échec de la coupure générale.'
+        ? t('afrolang.seance.moderation.erreurs.moderateur_requis')
+        : t('afrolang.seance.moderation.erreurs.echec_coupure_generale')
     }
     else {
       infoMicro.value = res.coupes === 0
-        ? 'Aucun micro n\'était ouvert.'
-        : `${res.coupes} micro${res.coupes > 1 ? 's' : ''} coupé${res.coupes > 1 ? 's' : ''}.`
+        ? t('afrolang.seance.moderation.aucun_micro_ouvert')
+        : t('afrolang.seance.moderation.micros_coupes', res.coupes)
     }
   }
   finally {
@@ -401,7 +402,7 @@ async function nommerModerateur(p: RoomParticipant): Promise<void> {
   moderationEnCours.value = new Set([...moderationEnCours.value, p.identity])
   try {
     const ok = await transfererModerationSession(props.sessionId, p.identity)
-    if (!ok) erreurModeration.value = 'Échec de la nomination.'
+    if (!ok) erreurModeration.value = t('afrolang.seance.moderation.erreurs.echec_nomination')
     await listerPermissionsTableauBlanc(props.sessionId)
   }
   finally {
@@ -418,10 +419,10 @@ async function revoquerModerateur(utilisateurId: string): Promise<void> {
     const res = await retirerModerateurSession(props.sessionId, utilisateurId)
     if (typeof res === 'object' && 'erreur' in res) {
       erreurModeration.value = res.erreur === 'irrevocable'
-        ? 'Ce rôle vient de la salle : il ne peut pas être retiré depuis la séance.'
+        ? t('afrolang.seance.moderation.erreurs.irrevocable')
         : res.erreur === 'interdit'
-          ? 'Modérateur de session requis.'
-          : 'Échec du retrait.'
+          ? t('afrolang.seance.moderation.erreurs.moderateur_requis')
+          : t('afrolang.seance.moderation.erreurs.echec_retrait')
     }
     await listerPermissionsTableauBlanc(props.sessionId)
   }
@@ -475,10 +476,10 @@ async function desactiverSpotlight(): Promise<void> {
 
 function libelleErreurSpotlight(code: string): string {
   switch (code) {
-    case 'interdit': return 'Capacité réservée aux admins.'
-    case 'session_privee': return 'Spotlight indisponible en session privée.'
-    case 'absent': return 'Le participant n\'est plus dans la session.'
-    default: return 'Échec de l\'opération.'
+    case 'interdit': return t('afrolang.seance.moderation.erreurs.reserve_admins')
+    case 'session_privee': return t('afrolang.seance.moderation.erreurs.spotlight_prive')
+    case 'absent': return t('afrolang.seance.moderation.erreurs.participant_absent')
+    default: return t('afrolang.seance.moderation.erreurs.echec_operation')
   }
 }
 
@@ -498,13 +499,13 @@ function initiales(nom: string | null | undefined): string {
 
 function libelleNiveau(n: NiveauModerateur | null | undefined): string {
   switch (n) {
-    case 'admin_plateforme': return 'Admin plateforme'
-    case 'admin_salle': return 'Admin salle'
-    case 'moderateur_attitre': return 'Modérateur attitré'
-    case 'createur_salle_privee': return 'Créateur de salle'
-    case 'demarreur': return 'Démarreur'
-    case 'promu_session': return 'Nommé en séance'
-    default: return 'Non modérateur'
+    case 'admin_plateforme': return t('afrolang.seance.moderation.niveaux.admin_plateforme')
+    case 'admin_salle': return t('afrolang.seance.moderation.niveaux.admin_salle')
+    case 'moderateur_attitre': return t('afrolang.seance.moderation.niveaux.moderateur_attitre')
+    case 'createur_salle_privee': return t('afrolang.seance.moderation.niveaux.createur_salle_privee')
+    case 'demarreur': return t('afrolang.seance.moderation.niveaux.demarreur')
+    case 'promu_session': return t('afrolang.seance.moderation.niveaux.promu_session')
+    default: return t('afrolang.seance.moderation.niveaux.aucun')
   }
 }
 
@@ -529,16 +530,16 @@ async function basculer(p: RoomParticipant): Promise<void> {
       const res = await retirerPermissionTableauBlanc(props.sessionId, p.identity)
       if (typeof res === 'object' && 'erreur' in res) {
         erreurAffichee.value = res.erreur === 'conflit'
-          ? 'Cette permission ne peut pas être retirée à un modérateur.'
-          : 'Erreur lors du retrait.'
+          ? t('afrolang.seance.moderation.erreurs.permission_moderateur')
+          : t('afrolang.erreurs.retrait')
       }
     }
     else {
       const res = await accorderPermissionTableauBlanc(props.sessionId, p.identity)
       if (typeof res === 'object' && 'erreur' in res) {
         erreurAffichee.value = res.erreur === 'conflit'
-          ? 'L\'utilisateur est déjà modérateur de session.'
-          : 'Erreur lors de l\'attribution.'
+          ? t('afrolang.seance.moderation.erreurs.deja_moderateur')
+          : t('afrolang.seance.moderation.erreurs.attribution')
       }
     }
   }

@@ -7,6 +7,7 @@ import type { AppelEntrant } from '~/composables/useAppels'
 const props = defineProps<{ appel: AppelEntrant }>()
 const emit = defineEmits<{ (e: 'accepter'): void, (e: 'refuser'): void }>()
 
+const { t } = useI18n()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -85,7 +86,7 @@ onBeforeUnmount(() => {
         <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
       </span>
       <font-awesome-icon :icon="appel.video ? 'fa-solid fa-video' : 'fa-solid fa-phone'" class="text-xs" />
-      <p class="text-xs font-semibold tracking-wide uppercase">Appel entrant</p>
+      <p class="text-xs font-semibold tracking-wide uppercase">{{ t('social.appel.entrant') }}</p>
       <img src="/logos/logo_uafracas.png" alt="AfricanS" class="h-5 w-auto ml-auto bg-white/90 rounded px-1 py-0.5">
     </div>
 
@@ -106,31 +107,31 @@ onBeforeUnmount(() => {
 
       <p class="mt-3 font-semibold text-gray-800">{{ nomComplet }}</p>
       <p v-if="appelant.fonction" class="text-xs text-gray-500 truncate max-w-full">{{ appelant.fonction }}</p>
-      <p class="text-xs text-gray-400 mt-0.5">{{ appel.video ? 'vous appelle en visio…' : 'vous appelle…' }}</p>
+      <p class="text-xs text-gray-400 mt-0.5">{{ appel.video ? t('social.appel.vous_appelle_visio') : t('social.appel.vous_appelle') }}</p>
 
       <!-- Actions -->
       <div class="mt-4 flex items-center justify-center gap-6">
         <button
           type="button"
           class="flex flex-col items-center gap-1 group"
-          aria-label="Refuser l'appel"
+          :aria-label="t('social.appel.refuser_aria')"
           @click="emit('refuser')"
         >
           <span class="w-12 h-12 rounded-full bg-red-600 group-hover:bg-red-700 text-white flex items-center justify-center shadow transition">
             <font-awesome-icon icon="fa-solid fa-phone-slash" />
           </span>
-          <span class="text-[11px] text-gray-500">Refuser</span>
+          <span class="text-[11px] text-gray-500">{{ t('social.amis.refuser') }}</span>
         </button>
         <button
           type="button"
           class="flex flex-col items-center gap-1 group"
-          aria-label="Accepter l'appel"
+          :aria-label="t('social.appel.accepter_aria')"
           @click="emit('accepter')"
         >
           <span class="w-12 h-12 rounded-full bg-custom-green group-hover:brightness-110 text-white flex items-center justify-center shadow transition animate-bounce">
             <font-awesome-icon icon="fa-solid fa-phone" />
           </span>
-          <span class="text-[11px] text-gray-500">Accepter</span>
+          <span class="text-[11px] text-gray-500">{{ t('social.amis.accepter') }}</span>
         </button>
       </div>
     </div>

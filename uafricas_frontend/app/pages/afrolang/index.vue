@@ -22,12 +22,14 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Salles Afrolang - AfricanS',
+  title: () => t('afrolang.accueil.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les salles Afrolang : visioconférence dédiée à l\'apprentissage des langues africaines. Wolof, Swahili, Lingala et bien plus.',
+      content: () => t('afrolang.accueil.meta_description'),
     },
   ],
 })
@@ -136,7 +138,7 @@ const entrerDansSalle = async (salleId: string) => {
     await navigateTo(`/afrolang/session/${salleId}`)
   }
   catch (e: unknown) {
-    const message = e instanceof Error ? e.message : 'Navigation impossible'
+    const message = e instanceof Error ? e.message : t('afrolang.accueil.navigation_impossible')
     erreurEntrer.value = message
     console.error('Erreur entrerDansSalle:', e)
   }
@@ -224,7 +226,7 @@ const soumettreCreationSallePrivee = async (payload: { titre: string, descriptio
   })
 
   if (!resultat) {
-    createModalRef.value?.setError('Échec de la création, veuillez réessayer.')
+    createModalRef.value?.setError(t('afrolang.page_session.echec_creation'))
     return
   }
   if ('erreur' in resultat && resultat.erreur === 'salle_privee_unicite') {
@@ -267,15 +269,15 @@ const soumettreCodeAcces = async (code: string) => {
   const resultat = await verifierCodeAcces(joinModalSallePriveeId.value, code)
 
   if (!resultat) {
-    joinModalRef.value?.setError('Erreur réseau, veuillez réessayer.')
+    joinModalRef.value?.setError(t('afrolang.accueil.erreur_reseau'))
     return
   }
   if ('erreur' in resultat && resultat.erreur === 'code_incorrect') {
-    joinModalRef.value?.setError('Code incorrect.')
+    joinModalRef.value?.setError(t('afrolang.accueil.code_incorrect'))
     return
   }
   if ('erreur' in resultat && resultat.erreur === 'rate_limit') {
-    joinModalRef.value?.setError('Trop de tentatives, réessayez dans quelques minutes.')
+    joinModalRef.value?.setError(t('afrolang.accueil.trop_tentatives'))
     return
   }
 
@@ -299,7 +301,7 @@ const ouvrirMaSallePrivee = async (sallePriveeId: string) => {
   const resultat = await verifierCodeAcces(sallePriveeId, '')
   if (!resultat || 'erreur' in resultat) {
     sallePriveeEnCours.value = null
-    erreurSallePrivee.value = 'Impossible d\'ouvrir votre salle privée.'
+    erreurSallePrivee.value = t('afrolang.accueil.ouverture_impossible')
     return
   }
   memoriserAccesJeton(sallePriveeId, resultat.acces_jeton, resultat.expires_at)
@@ -317,28 +319,28 @@ const soumettreNouveauCode = async () => {
   erreurModifCode.value = null
   const code = nouveauCode.value.trim()
   if (!/^[A-Za-z0-9!@#$%&*?-]{4,16}$/.test(code)) {
-    erreurModifCode.value = 'Format invalide (4 à 16 caractères, lettres/chiffres/!@#$%&*?-).'
+    erreurModifCode.value = t('afrolang.accueil.format_code_invalide', { caracteres: '!@#$%&*?-' })
     return
   }
   modifCodeEnCours.value = true
   const ok = await modifierCodeAcces(modifCodeSallePriveeId.value, code)
   modifCodeEnCours.value = false
   if (!ok) {
-    erreurModifCode.value = 'Échec de la modification.'
+    erreurModifCode.value = t('afrolang.accueil.echec_modification')
     return
   }
   modifCodeModalOpen.value = false
 }
 
 const confirmerArchivage = async (sallePriveeId: string) => {
-  if (!confirm('Supprimer définitivement cette salle privée ? La session en cours sera terminée.')) {
+  if (!confirm(t('afrolang.accueil.confirmer_suppression_privee'))) {
     return
   }
   sallePriveeEnCours.value = sallePriveeId
   const ok = await archiverSallePriveeParAuteur(sallePriveeId)
   sallePriveeEnCours.value = null
   if (!ok) {
-    erreurSallePrivee.value = 'Échec de la suppression.'
+    erreurSallePrivee.value = t('afrolang.accueil.echec_suppression')
     return
   }
   if (expandedSalleId.value) {
@@ -443,7 +445,7 @@ const metriqueDe = (salle: SalleAPI) => {
   if (!n) return undefined
   return {
     icone: 'fa-solid fa-user-shield',
-    texte: `${surDeux(n)} modérateur${n > 1 ? 's' : ''}`,
+    texte: t('afrolang.accueil.moderateurs', { n: surDeux(n) }, n),
   }
 }
 
@@ -483,7 +485,7 @@ onMounted(async () => {
       <AfricansBandeauModule
         titre="Afrolang"
         image="/images/africans/heros/hero-afrolang.jpg"
-        aide="C'est quoi Afrolang ?"
+        :aide="$t('afrolang.accueil.aide')"
         @aide="presentationOuverte = true"
       />
     </template>
@@ -495,7 +497,7 @@ onMounted(async () => {
                une salle publique naît d'une proposition soumise à validation.
                Le libellé dit ce qui va réellement se passer. -->
           <AfricansBouton icone="fa-solid fa-lightbulb" @click="ouvrirProposition">
-            Proposer une salle
+            {{ $t('afrolang.accueil.proposer') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -503,9 +505,7 @@ onMounted(async () => {
 
     <div class="flex flex-col gap-8">
       <p class="max-w-3xl text-[14px]/[1.4] text-af-corps">
-        Apprenez une langue africaine ou afro-descendante à distance, et rencontrez celles et ceux
-        qui la pratiquent. Chaque salle est un espace de visioconférence ouvert&nbsp;; les cours
-        privés y sont protégés par un code remis par leur auteur.
+        {{ $t('afrolang.accueil.intro') }}
       </p>
 
       <!-- Erreurs d'action : au-dessus de la liste, parce qu'elles répondent à
@@ -519,7 +519,7 @@ onMounted(async () => {
         <button
           type="button"
           class="text-af-atone transition hover:text-af-encre"
-          aria-label="Masquer le message"
+          :aria-label="$t('afrolang.accueil.masquer_message')"
           @click="erreurEntrer = null; erreurSallePrivee = null"
         >
           <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -561,7 +561,7 @@ onMounted(async () => {
                 class="flex items-center gap-2 rounded border border-af-live/30 bg-af-live/[0.05] px-2 py-1.5 text-[12px]/[1.4] text-af-corps"
               >
                 <font-awesome-icon icon="fa-solid fa-ban" class="text-af-live" />
-                Salle fermée par l'administration
+                {{ $t('afrolang.accueil.salle_fermee_admin') }}
               </p>
 
               <p
@@ -576,7 +576,7 @@ onMounted(async () => {
                   :taille="24"
                 />
                 <span>
-                  {{ salle.administrateurs.length }} administrateur{{ salle.administrateurs.length > 1 ? 's' : '' }}
+                  {{ $t('afrolang.accueil.administrateurs', salle.administrateurs.length) }}
                 </span>
               </p>
 
@@ -588,7 +588,7 @@ onMounted(async () => {
                     @click="ouvrirInfos(salle)"
                   >
                     <font-awesome-icon icon="fa-solid fa-circle-info" />
-                    Détails de la salle
+                    {{ $t('afrolang.accueil.details_salle') }}
                   </button>
 
                   <button
@@ -599,7 +599,7 @@ onMounted(async () => {
                     @click="togglePrivees(salle.id)"
                   >
                     <font-awesome-icon icon="fa-solid fa-door-open" />
-                    Canal privé ({{ salle.nombre_salles_privees }})
+                    {{ $t('afrolang.salle_carte.canal_prive', { n: salle.nombre_salles_privees }) }}
                     <font-awesome-icon :icon="expandedSalleId === salle.id ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'" />
                   </button>
                 </div>
@@ -616,15 +616,14 @@ onMounted(async () => {
               >
                 <div v-if="loadingPrivees" class="flex items-center justify-center gap-3 py-8 text-[14px]/[1.4] text-af-corps">
                   <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-af-chocolat" />
-                  Chargement des cours privés…
+                  {{ $t('afrolang.accueil.chargement_cours_prives') }}
                 </div>
 
                 <template v-else>
                   <header class="mb-4 flex flex-wrap items-center gap-4">
                     <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold">
                       <font-awesome-icon icon="fa-solid fa-door-open" class="size-6 text-af-chocolat" />
-                      {{ (sallesPriveesCache[salle.id]?.length ?? 0) }}
-                      cours privé{{ (sallesPriveesCache[salle.id]?.length ?? 0) > 1 ? 's' : '' }}
+                      {{ $t('afrolang.salle_infos.cours_prives', sallesPriveesCache[salle.id]?.length ?? 0) }}
                       {{ salle.titre }}
                     </h3>
 
@@ -638,7 +637,7 @@ onMounted(async () => {
                       :desactive="sallePriveeEnCours === (maSallePriveeIciId || 'creation')"
                       @click="maSallePriveeIciId ? ouvrirMaSallePrivee(maSallePriveeIciId) : ouvrirCreationModal(salle.id)"
                     >
-                      {{ maSallePriveeIciId ? 'Ouvrir ma salle privée' : 'Créer ma salle privée' }}
+                      {{ maSallePriveeIciId ? $t('afrolang.salle_privee_carte.ouvrir') : $t('afrolang.salle_privee_creer.titre') }}
                     </AfricansBouton>
                   </header>
 
@@ -663,7 +662,7 @@ onMounted(async () => {
                   </div>
 
                   <p v-else class="py-6 text-center text-[14px]/[1.4] text-af-atone">
-                    Aucun cours privé dans cette salle.
+                    {{ $t('afrolang.accueil.aucun_cours_prive') }}
                   </p>
                 </template>
               </section>
@@ -673,12 +672,12 @@ onMounted(async () => {
 
         <!-- Pagination : la grille est paginée CÔTÉ SERVEUR, le compteur du
              rail porte donc sur l'ensemble, pas sur la page affichée. -->
-        <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" aria-label="Pagination des salles">
+        <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" :aria-label="$t('afrolang.accueil.pagination')">
           <button
             type="button"
             class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="currentPage === 1"
-            aria-label="Page précédente"
+            :aria-label="$t('afrolang.accueil.page_precedente')"
             @click="goToPage(currentPage - 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -704,7 +703,7 @@ onMounted(async () => {
             type="button"
             class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="currentPage === totalPages"
-            aria-label="Page suivante"
+            :aria-label="$t('afrolang.accueil.page_suivante')"
             @click="goToPage(currentPage + 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -717,12 +716,12 @@ onMounted(async () => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-door-open" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ aucunFiltreActif ? 'Aucune salle pour le moment' : 'Aucune salle ne correspond à vos critères' }}
+          {{ aucunFiltreActif ? $t('afrolang.accueil.vide_titre') : $t('afrolang.accueil.vide_filtre_titre') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
           {{ aucunFiltreActif
-            ? 'Proposez la première salle pour la langue que vous souhaitez faire vivre.'
-            : 'Essayez une autre langue, un autre territoire, ou repartez de zéro.' }}
+            ? $t('afrolang.accueil.vide_texte')
+            : $t('afrolang.accueil.vide_filtre_texte') }}
         </p>
         <AfricansBouton
           class="mt-5"
@@ -730,7 +729,7 @@ onMounted(async () => {
           :icone="aucunFiltreActif ? 'fa-solid fa-lightbulb' : 'fa-solid fa-rotate-right'"
           @click="aucunFiltreActif ? ouvrirProposition() : resetFilters()"
         >
-          {{ aucunFiltreActif ? 'Proposer une salle' : 'Réinitialiser les filtres' }}
+          {{ aucunFiltreActif ? $t('afrolang.accueil.proposer') : $t('afrolang.accueil.reinitialiser_filtres') }}
         </AfricansBouton>
       </div>
     </div>
@@ -738,7 +737,7 @@ onMounted(async () => {
     <!-- Zone `filtres` du gabarit, pas le rail : sous 1280 px le rail passe
          sous la liste, et les filtres arrivaient après les salles filtrées. -->
     <template #filtres>
-      <AfricansRecherche v-model="filtres.recherche" placeholder="Salle, langue…" />
+      <AfricansRecherche v-model="filtres.recherche" :placeholder="$t('afrolang.accueil.recherche_placeholder')" />
 
       <AfrolangSalleFiltresPanneau
         v-model="filtres"
@@ -757,22 +756,22 @@ onMounted(async () => {
       <!-- Les trois compteurs de la maquette (salles créées, participations,
            modérateurs suivis) n'ont pas d'équivalent servi par l'API : ceux-ci
            sont ceux que `/afrolang/stats` renvoie réellement. -->
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="$t('afrolang.filtres.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Salles</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('afrolang.stats.salles') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ surDeux(stats.total_salles) }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Cours privés</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('afrolang.accueil.stats_cours_prives') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ surDeux(stats.total_salles_privees) }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Sessions en cours</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('afrolang.accueil.stats_sessions_en_cours') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ surDeux(stats.sessions_en_cours) }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Participants</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ $t('afrolang.stats.participants') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ surDeux(stats.total_participants_uniques) }}</dd>
           </div>
         </dl>
@@ -808,13 +807,13 @@ onMounted(async () => {
       @submit="soumettreCodeAcces"
     />
 
-    <AfricansModale v-model="modifCodeModalOpen" titre="Modifier le code secret" icone="fa-solid fa-key">
+    <AfricansModale v-model="modifCodeModalOpen" :titre="$t('afrolang.salle_privee_carte.modifier_code')" icone="fa-solid fa-key">
       <form id="af-form-code" class="flex flex-col gap-2" @submit.prevent="soumettreNouveauCode">
         <AfricansChamp
           v-model="nouveauCode"
-          libelle="Nouveau code secret"
-          placeholder="nouveauCode!"
-          aide="4 à 16 caractères (lettres, chiffres ou !@#$%&*?-)."
+          :libelle="$t('afrolang.accueil.nouveau_code')"
+          :placeholder="$t('afrolang.accueil.nouveau_code_placeholder')"
+          :aide="$t('afrolang.accueil.nouveau_code_aide', { caracteres: '!@#$%&*?-' })"
         />
         <p v-if="erreurModifCode" class="text-[12px]/[1.4] text-af-live">{{ erreurModifCode }}</p>
       </form>
@@ -824,7 +823,7 @@ onMounted(async () => {
           class="text-base font-bold text-af-corps transition hover:opacity-70"
           @click="modifCodeModalOpen = false"
         >
-          Annuler
+          {{ $t('commun.actions.annuler') }}
         </button>
         <AfricansBouton
           type="submit"
@@ -833,7 +832,7 @@ onMounted(async () => {
           :tourne="modifCodeEnCours"
           :icone="modifCodeEnCours ? 'fa-solid fa-spinner' : undefined"
         >
-          {{ modifCodeEnCours ? 'Enregistrement…' : 'Enregistrer' }}
+          {{ modifCodeEnCours ? $t('commun.etats.enregistrement') : $t('commun.actions.enregistrer') }}
         </AfricansBouton>
       </template>
     </AfricansModale>
@@ -849,17 +848,17 @@ onMounted(async () => {
         <div class="flex items-start gap-3">
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-1 text-af-vert" />
           <div class="flex-1">
-            <p class="text-[14px]/[1.4] font-bold">Salle privée créée</p>
+            <p class="text-[14px]/[1.4] font-bold">{{ $t('afrolang.accueil.privee_creee') }}</p>
             <p class="mt-1 text-[14px]/[1.4] text-af-corps">
-              Code secret :
+              {{ $t('afrolang.page_session.code_secret') }}
               <code class="rounded bg-af-bordure px-1.5 py-0.5 font-mono">{{ toastCreation.code }}</code>
             </p>
-            <p class="mt-1 text-[12px]/[1.4] text-af-atone">Notez-le, il ne sera plus jamais affiché.</p>
+            <p class="mt-1 text-[12px]/[1.4] text-af-atone">{{ $t('afrolang.page_session.notez_le') }}</p>
           </div>
           <button
             type="button"
             class="text-af-atone transition hover:text-af-encre"
-            aria-label="Fermer"
+            :aria-label="$t('commun.actions.fermer')"
             @click="toastCreation = null"
           >
             <font-awesome-icon icon="fa-solid fa-xmark" />

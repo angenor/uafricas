@@ -3,6 +3,7 @@ import { useOpportuniteAfrique } from '~/composables/useOpportuniteAfrique'
 import {
   SOUS_TYPES_PAR_CATEGORIE,
   LIBELLES_SOUS_TYPE,
+  cleSousType,
   type SiteTouristiqueAPI,
   type SectionAfripulse,
   type TypeObjetContribution,
@@ -30,6 +31,7 @@ type OpenContributionPayload = {
 
 const emit = defineEmits<{
   (e: 'open-contribution', payload: OpenContributionPayload): void
+  (e: 'require-login'): void
 }>()
 
 const { listerSitesTouristiques } = useOpportuniteAfrique()
@@ -47,8 +49,10 @@ const filtrePrive = ref<SousTypeSite | ''>('')
 const filtreVillePrive = ref('')
 const filtreVillagePrive = ref('')
 
-const optionsEmblematiques = SOUS_TYPES_PAR_CATEGORIE.emblematique.map(v => ({ value: v, label: LIBELLES_SOUS_TYPE[v] }))
-const optionsPrives = SOUS_TYPES_PAR_CATEGORIE.prive.map(v => ({ value: v, label: LIBELLES_SOUS_TYPE[v] }))
+const { t } = useI18n()
+
+const optionsEmblematiques = SOUS_TYPES_PAR_CATEGORIE.emblematique.map(v => ({ value: v, label: LIBELLES_SOUS_TYPE[v], cle: cleSousType(v) }))
+const optionsPrives = SOUS_TYPES_PAR_CATEGORIE.prive.map(v => ({ value: v, label: LIBELLES_SOUS_TYPE[v], cle: cleSousType(v) }))
 
 // Listes distinctes (triées) de villes / villages présentes dans chaque famille
 const valeursDistinctes = (sites: SiteTouristiqueAPI[], champ: 'ville' | 'village') => {
@@ -164,7 +168,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
 
 <template>
   <AfricansAccordeon
-    titre="Sites touristiques"
+    :titre="t('opportunite.sites.titre')"
     icone="fa-solid fa-map-pin"
     :model-value="!replie"
     @update:model-value="replie = !$event"
@@ -175,7 +179,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
           <div class="mb-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h3 class="text-[17px]/[1.4] font-bold text-af-encre">
-              Sites emblématiques
+              {{ t('opportunite.sites.emblematiques') }}
             </h3>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -183,15 +187,15 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
                 v-model="filtreEmblematique"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Tous les types</option>
-                <option v-for="o in optionsEmblematiques" :key="o.value" :value="o.value">{{ o.label }}</option>
+                <option value="">{{ t('opportunite.sites.tous_types') }}</option>
+                <option v-for="o in optionsEmblematiques" :key="o.value" :value="o.value">{{ t(o.cle) }}</option>
               </select>
               <select
                 v-if="villesEmblematiques.length"
                 v-model="filtreVilleEmblematique"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Toutes les villes</option>
+                <option value="">{{ t('opportunite.sites.toutes_villes') }}</option>
                 <option v-for="v in villesEmblematiques" :key="v" :value="v">{{ v }}</option>
               </select>
               <select
@@ -199,13 +203,13 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
                 v-model="filtreVillageEmblematique"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Tous les villages</option>
+                <option value="">{{ t('opportunite.sites.tous_villages') }}</option>
                 <option v-for="v in villagesEmblematiques" :key="v" :value="v">{{ v }}</option>
               </select>
 
               <AfricansBoutonIcone
                 class="ml-auto"
-                libelle="Proposer un site emblématique"
+                :libelle="t('opportunite.sites.proposer_emblematique')"
                 icone="fa-solid fa-plus"
                 @click="proposerSite('sites_emblematiques')"
               />
@@ -221,7 +225,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
             class="rounded-[10px] border border-af-bordure bg-white py-10 text-center"
           >
             <p class="text-[14px]/[1.4] text-af-corps">
-              {{ filtreEmblematique ? 'Aucun site pour ce type.' : 'Aucun site pour l\'instant.' }}
+              {{ filtreEmblematique ? t('opportunite.sites.aucun_type') : t('opportunite.sites.aucun') }}
             </p>
           </div>
 
@@ -250,7 +254,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
           <div class="mb-6 flex flex-col gap-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <h3 class="text-[17px]/[1.4] font-bold text-af-encre">
-              Sites privés
+              {{ t('opportunite.sites.prives') }}
             </h3>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -258,15 +262,15 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
                 v-model="filtrePrive"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Tous les types</option>
-                <option v-for="o in optionsPrives" :key="o.value" :value="o.value">{{ o.label }}</option>
+                <option value="">{{ t('opportunite.sites.tous_types') }}</option>
+                <option v-for="o in optionsPrives" :key="o.value" :value="o.value">{{ t(o.cle) }}</option>
               </select>
               <select
                 v-if="villesPrives.length"
                 v-model="filtreVillePrive"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Toutes les villes</option>
+                <option value="">{{ t('opportunite.sites.toutes_villes') }}</option>
                 <option v-for="v in villesPrives" :key="v" :value="v">{{ v }}</option>
               </select>
               <select
@@ -274,13 +278,13 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
                 v-model="filtreVillagePrive"
                 class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
-                <option value="">Tous les villages</option>
+                <option value="">{{ t('opportunite.sites.tous_villages') }}</option>
                 <option v-for="v in villagesPrives" :key="v" :value="v">{{ v }}</option>
               </select>
 
               <AfricansBoutonIcone
                 class="ml-auto"
-                libelle="Proposer un site privé"
+                :libelle="t('opportunite.sites.proposer_prive')"
                 icone="fa-solid fa-plus"
                 @click="proposerSite('sites_prives')"
               />
@@ -296,7 +300,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
             class="rounded-[10px] border border-af-bordure bg-white py-10 text-center"
           >
             <p class="text-[14px]/[1.4] text-af-corps">
-              {{ filtrePrive ? 'Aucun site pour ce type.' : 'Aucun site pour l\'instant.' }}
+              {{ filtrePrive ? t('opportunite.sites.aucun_type') : t('opportunite.sites.aucun') }}
             </p>
           </div>
 

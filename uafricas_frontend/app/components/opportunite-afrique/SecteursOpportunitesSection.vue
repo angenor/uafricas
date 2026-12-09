@@ -27,8 +27,10 @@ type OpenContributionPayload = {
 
 const emit = defineEmits<{
   (e: 'open-contribution', payload: OpenContributionPayload): void
+  (e: 'require-login'): void
 }>()
 
+const { t } = useI18n()
 const { listerSecteursOpportunites, resoudreUrlImage } = useOpportuniteAfrique()
 
 const secteurs = ref<SecteurOpportuniteAPI[]>([])
@@ -105,7 +107,7 @@ const proposerSecteur = () => {
 
 <template>
   <AfricansAccordeon
-    titre="Secteurs d'opportunités"
+    :titre="t('opportunite.secteurs.titre')"
     icone="fa-solid fa-briefcase"
     :model-value="!replie"
     @update:model-value="replie = !$event"
@@ -114,14 +116,14 @@ const proposerSecteur = () => {
       <div v-show="!replie">
         <div class="mb-6 flex flex-wrap items-center gap-3">
           <template v-if="localitesDisponibles.length">
-            <label for="filtre-localite-secteur" class="sr-only">Filtrer par localité</label>
+            <label for="filtre-localite-secteur" class="sr-only">{{ t('opportunite.secteurs.filtrer_localite') }}</label>
             <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-atone" />
             <select
               id="filtre-localite-secteur"
               v-model="localiteSelectionnee"
               class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
-              <option value="">Toutes les localités</option>
+              <option value="">{{ t('opportunite.secteurs.toutes_localites') }}</option>
               <option v-for="localite in localitesDisponibles" :key="localite" :value="localite">{{ localite }}</option>
             </select>
             <button
@@ -130,13 +132,13 @@ const proposerSecteur = () => {
               class="text-[14px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70 cursor-pointer"
               @click="localiteSelectionnee = ''"
             >
-              Réinitialiser
+              {{ t('commun.actions.reinitialiser') }}
             </button>
           </template>
 
           <AfricansBoutonIcone
             class="ml-auto"
-            libelle="Proposer un secteur"
+            :libelle="t('opportunite.secteurs.proposer')"
             icone="fa-solid fa-plus"
             @click="proposerSecteur"
           />
@@ -151,7 +153,7 @@ const proposerSecteur = () => {
         v-else-if="secteurs.length === 0"
         class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
       >
-        <p class="text-[14px]/[1.4] text-af-corps">Aucun secteur pour l'instant.</p>
+        <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.secteurs.aucun') }}</p>
       </div>
 
       <template v-else>
@@ -164,7 +166,7 @@ const proposerSecteur = () => {
           v-if="secteursFiltres.length === 0"
           class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
         >
-          <p class="text-[14px]/[1.4] text-af-corps">Aucun secteur pour cette localité.</p>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.secteurs.aucun_localite') }}</p>
         </div>
 
         <ul v-else class="space-y-4">
@@ -208,7 +210,7 @@ const proposerSecteur = () => {
             class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
           >
             <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-            <span>Contribution suspendue : en cours de vérification par la modération.</span>
+            <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-af-bordure">
@@ -218,7 +220,7 @@ const proposerSecteur = () => {
               @click="ouvrirDetail(secteur)"
             >
               <font-awesome-icon :icon="['fas', 'circle-info']" class="w-3.5 h-3.5" />
-              Détails
+              {{ t('commun.general.details') }}
             </button>
             <template v-if="!secteur.suspendu">
               <button
@@ -229,7 +231,7 @@ const proposerSecteur = () => {
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
-                Modifier
+                {{ t('commun.actions.modifier') }}
               </button>
               <button
                 type="button"
@@ -239,7 +241,7 @@ const proposerSecteur = () => {
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
-                Supprimer
+                {{ t('commun.actions.supprimer') }}
               </button>
             </template>
             <OpportuniteAfriqueContributionSignalerBouton

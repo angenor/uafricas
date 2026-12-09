@@ -56,7 +56,7 @@ const onPartage = () => {
         @click="reagir('like')"
       >
         <font-awesome-icon icon="thumbs-up" />
-        J'aime
+        {{ $t('commun.actions.aimer') }}
         <span>{{ nombreLikes }}</span>
       </button>
 
@@ -71,7 +71,7 @@ const onPartage = () => {
         @click="reagir('dislike')"
       >
         <font-awesome-icon icon="thumbs-down" />
-        Je n'aime pas
+        {{ $t('vidafrica.reactions.je_n_aime_pas') }}
         <span>{{ nombreDislikes }}</span>
       </button>
 
@@ -83,15 +83,16 @@ const onPartage = () => {
         @click="showPartage = true"
       >
         <font-awesome-icon icon="share-nodes" />
-        Partager
+        {{ $t('commun.actions.partager') }}
         <span>{{ nombrePartages }}</span>
       </button>
     </div>
 
-    <p v-if="!peutInteragir" class="mt-2 text-xs text-gray-400">
-      <NuxtLink to="/login" class="text-custom-chocolat hover:underline">Connectez-vous</NuxtLink>
-      pour aimer ou partager cette vidéo.
-    </p>
+    <i18n-t scope="global" v-if="!peutInteragir" keypath="vidafrica.reactions.connexion_requise" tag="p" class="mt-2 text-xs text-gray-400">
+      <template #lien>
+        <NuxtLink to="/login" class="text-custom-chocolat hover:underline">{{ $t('vidafrica.reactions.connectez_vous') }}</NuxtLink>
+      </template>
+    </i18n-t>
 
     <!-- Modale de partage -->
     <VidafricaPartagerModal v-model="showPartage" :video="video" @partage="onPartage" />

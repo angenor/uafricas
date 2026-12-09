@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Sabbafrica</h2>
-              <p class="text-white/90 text-sm">Offrir un peu de son temps au développement de l'Afrique</p>
+              <p class="text-white/90 text-sm">{{ t('sabbatique.presentation.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,17 +34,15 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- L'accroche -->
-          <p class="text-af-corps leading-relaxed">
-            Vous avez des compétences et un peu de temps, un congé, une pause sabbatique, quelques
-            heures ? <strong class="text-af-encre">Sabbafrica</strong> vous permet de les mettre
-            <strong class="text-af-encre">au service d'organisations africaines</strong>, que vous
-            soyez sur le continent ou dans la diaspora. Un échange concret, utile et humain.
-          </p>
+          <i18n-t scope="global" keypath="sabbatique.presentation.accroche" tag="p" class="text-af-corps leading-relaxed">
+            <template #marque><strong class="text-af-encre">Sabbafrica</strong></template>
+            <template #service><strong class="text-af-encre">{{ t('sabbatique.presentation.accroche_service') }}</strong></template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('sabbatique.presentation.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -56,8 +54,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-af-encre text-sm">{{ item.titre }}</p>
-                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-af-encre text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -66,7 +64,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('sabbatique.presentation.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -75,7 +73,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat/5 text-af-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-af-vert" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -84,12 +82,10 @@
           <div class="rounded-2xl bg-af-vert/5 border border-af-vert/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-af-vert mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('sabbatique.presentation.objectif_titre') }}
             </h3>
             <p class="text-af-corps text-sm leading-relaxed">
-              Renforcer les organisations locales : ONG, institutions, entreprises, collectivités, 
-              partager les compétences et les bonnes pratiques, et tisser des réseaux de coopération
-              durables.
+              {{ t('sabbatique.presentation.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -101,7 +97,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('sabbatique.presentation.compris') }}
           </button>
         </div>
       </div>
@@ -113,35 +109,37 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
 const fonctionnalites = [
   {
     icone: 'bullhorn',
-    titre: 'Publier un besoin',
-    texte: 'Les organisations font connaître leurs missions et leurs besoins d\'expertise.',
+    titre: 'sabbatique.presentation.fonctionnalites.publier_titre',
+    texte: 'sabbatique.presentation.fonctionnalites.publier_texte',
   },
   {
     icone: 'clipboard-list',
-    titre: 'Organiser la mission',
-    texte: 'Précisez la durée, les dates et les conditions de prise en charge de l\'intervention.',
+    titre: 'sabbatique.presentation.fonctionnalites.organiser_titre',
+    texte: 'sabbatique.presentation.fonctionnalites.organiser_texte',
   },
   {
     icone: 'paper-plane',
-    titre: 'Candidater à une mission',
-    texte: 'Répondez à un besoin en déposant votre candidature et votre CV.',
+    titre: 'sabbatique.presentation.fonctionnalites.candidater_titre',
+    texte: 'sabbatique.presentation.fonctionnalites.candidater_texte',
   },
   {
     icone: 'user-check',
-    titre: 'Trouver le bon profil',
-    texte: 'Consultez les candidatures reçues et retenez l\'expert le plus adapté.',
+    titre: 'sabbatique.presentation.fonctionnalites.trouver_titre',
+    texte: 'sabbatique.presentation.fonctionnalites.trouver_texte',
   },
 ]
 
 const outils = [
-  'Mise en relation par mission',
-  'Carte interactive de l\'Afrique',
-  'Recherche et filtres',
-  'Candidature avec CV',
-  'Fiche programme en PDF',
+  'sabbatique.presentation.outils.mise_en_relation',
+  'sabbatique.presentation.outils.carte',
+  'sabbatique.presentation.outils.recherche',
+  'sabbatique.presentation.outils.candidature_cv',
+  'sabbatique.presentation.outils.fiche_pdf',
 ]
 </script>
 

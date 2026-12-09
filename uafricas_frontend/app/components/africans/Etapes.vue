@@ -31,7 +31,7 @@
             i > courante ? 'cursor-default' : '',
           ]"
           :aria-current="i === courante ? 'step' : undefined"
-          :aria-label="`Étape ${i + 1} : ${etape.titre}`"
+          :aria-label="$t('coquille.etapes.aria', { n: i + 1, titre: etape.titre })"
           :title="etape.titre"
           :disabled="i > courante"
           @click="i < courante && emit('aller', i)"
@@ -73,7 +73,7 @@
     </ol>
 
     <p class="mt-2 text-[12px]/[1.4] text-af-atone">
-      Étape {{ courante + 1 }} sur {{ etapes.length }}
+      {{ $t('coquille.etapes.position', { n: courante + 1, total: etapes.length }) }}
     </p>
   </div>
 </template>

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useUserStore } from '~/stores/user'
-import { formatDate } from '~/composables/useOpportuniteAfrique'
 
 /**
  * Mes contributions : portée sur le gabarit de la refonte.
@@ -19,7 +18,10 @@ import { formatDate } from '~/composables/useOpportuniteAfrique'
  */
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Mes contributions | AfricanS' })
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
+useHead({ title: () => t('compte.contributions.titre_page') })
 
 interface MaContribution {
   id: string
@@ -105,56 +107,62 @@ onMounted(charger)
 // ─── Libellés ─────────────────────────────────────────────────────────────
 
 const ETATS = [
-  { valeur: 'en_attente', libelle: 'En attente', icone: 'fa-solid fa-clock', ton: 'bg-af-chocolat/10 text-af-chocolat' },
-  { valeur: 'approuvee', libelle: 'Approuvée', icone: 'fa-solid fa-circle-check', ton: 'bg-af-vert/10 text-af-vert' },
-  { valeur: 'refusee', libelle: 'Refusée', icone: 'fa-solid fa-circle-xmark', ton: 'bg-af-live/10 text-af-live' },
-  { valeur: 'rejetee', libelle: 'Refusée', icone: 'fa-solid fa-circle-xmark', ton: 'bg-af-live/10 text-af-live' },
-  { valeur: 'obsolete', libelle: 'Obsolète', icone: 'fa-solid fa-ban', ton: 'bg-af-fond text-af-atone' }]
-const etat = (e: string) => ETATS.find(x => x.valeur === e)
-  ?? { valeur: e, libelle: e, icone: 'fa-solid fa-circle', ton: 'bg-af-fond text-af-corps' }
+  { valeur: 'en_attente', cle: 'commun.etats.en_attente', icone: 'fa-solid fa-clock', ton: 'bg-af-chocolat/10 text-af-chocolat' },
+  { valeur: 'approuvee', cle: 'compte.contributions.etats.approuvee', icone: 'fa-solid fa-circle-check', ton: 'bg-af-vert/10 text-af-vert' },
+  { valeur: 'refusee', cle: 'compte.contributions.etats.refusee', icone: 'fa-solid fa-circle-xmark', ton: 'bg-af-live/10 text-af-live' },
+  { valeur: 'rejetee', cle: 'compte.contributions.etats.refusee', icone: 'fa-solid fa-circle-xmark', ton: 'bg-af-live/10 text-af-live' },
+  { valeur: 'obsolete', cle: 'compte.contributions.etats.obsolete', icone: 'fa-solid fa-ban', ton: 'bg-af-fond text-af-atone' }]
+/** La constante porte la CLÉ ; le libellé est traduit ici, à l'affichage. */
+const etat = (e: string) => {
+  const trouve = ETATS.find(x => x.valeur === e)
+  return trouve
+    ? { valeur: trouve.valeur, libelle: t(trouve.cle), icone: trouve.icone, ton: trouve.ton }
+    : { valeur: e, libelle: e, icone: 'fa-solid fa-circle', ton: 'bg-af-fond text-af-corps' }
+}
 
 /** Les huit `type_objet_contribution` de l'enum SQL, aucun ne doit tomber
- *  en repli sur sa valeur brute, comme le faisait `recette_culinaire`. */
+ *  en repli sur sa valeur brute, comme le faisait `recette_culinaire`.
+ *  Valeur = clé de traduction sous `compte.contributions.types_objet`. */
 const TYPES_OBJET: Record<string, string> = {
-  fiche_pays: 'Nouvelle fiche territoire',
-  site_touristique: 'Site touristique',
-  secteur_developpement: 'Secteur d\'opportunité',
-  personnalite_connue: 'Personnalité connue',
-  savoir_pratique: 'Savoir pratique',
-  recommandation_visiteur: 'Recommandation',
-  photo_visiteur: 'Photo',
-  recette_culinaire: 'Recette culinaire',
+  fiche_pays: 'compte.contributions.types_objet.fiche_pays',
+  site_touristique: 'compte.contributions.types_objet.site_touristique',
+  secteur_developpement: 'compte.contributions.types_objet.secteur_developpement',
+  personnalite_connue: 'compte.contributions.types_objet.personnalite_connue',
+  savoir_pratique: 'compte.contributions.types_objet.savoir_pratique',
+  recommandation_visiteur: 'compte.contributions.types_objet.recommandation_visiteur',
+  photo_visiteur: 'compte.contributions.types_objet.photo_visiteur',
+  recette_culinaire: 'compte.contributions.types_objet.recette_culinaire',
 }
-const libelleTypeObjet = (t: string) => TYPES_OBJET[t] ?? t
+const libelleTypeObjet = (type: string) => (TYPES_OBJET[type] ? t(TYPES_OBJET[type]) : type)
 
 /** L'enum SQL dit « modification » ; le code interne disait « edition ». Les
  *  deux graphies circulent, les deux sont traduites. */
 const TYPES_CONTRIBUTION: Record<string, string> = {
-  ajout: 'Ajout',
-  edition: 'Modification',
-  modification: 'Modification',
-  suppression: 'Suppression',
+  ajout: 'compte.contributions.types_contribution.ajout',
+  edition: 'compte.contributions.types_contribution.modification',
+  modification: 'compte.contributions.types_contribution.modification',
+  suppression: 'compte.contributions.types_contribution.suppression',
 }
-const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
+const libelleTypeContribution = (type: string) => (TYPES_CONTRIBUTION[type] ? t(TYPES_CONTRIBUTION[type]) : type)
 </script>
 
 <template>
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Mes contributions"
-        sous-titre="Suivez l'état de vos propositions sur les fiches territoire Afripulse"
+        :titre="t('compte.contributions.titre')"
+        :sous-titre="t('compte.contributions.sous_titre')"
         image="/images/africans/heros/hero-afripulse.jpg"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Mes contributions' }]"
+        :segments="[{ libelle: t('compte.fil.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('compte.contributions.titre') }]"
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-earth-africa" vers="/opportunite-afrique">
-            Voir les territoires
+            {{ t('compte.contributions.voir_territoires') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -162,9 +170,9 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
 
     <div class="flex flex-col gap-5">
       <p v-if="!chargement" class="text-[14px]/[1.4] text-af-atone">
-        <span class="font-bold text-af-encre">{{ total }}</span>
-        contribution{{ total > 1 ? 's' : '' }}
-        <span v-if="filtreActif">(filtré{{ total > 1 ? 'es' : 'e' }})</span>
+        <i18n-t scope="global" :keypath="filtreActif ? 'compte.contributions.decompte_filtre' : 'compte.contributions.decompte'" :plural="total" tag="span">
+          <template #n><span class="font-bold text-af-encre">{{ total }}</span></template>
+        </i18n-t>
       </p>
 
       <div v-if="chargement" class="flex flex-col gap-4">
@@ -174,13 +182,13 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
       <div v-else-if="!contributions.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-clipboard-list" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ filtreActif ? 'Aucune contribution ne correspond' : 'Aucune contribution pour le moment' }}
+          {{ filtreActif ? t('compte.contributions.vide_filtre') : t('compte.contributions.vide') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          Enrichissez une fiche territoire : recette, site, personnalité, savoir pratique…
+          {{ t('compte.contributions.vide_aide') }}
         </p>
         <AfricansBouton class="mt-6" icone="fa-solid fa-earth-africa" vers="/opportunite-afrique">
-          Découvrir les territoires
+          {{ t('compte.contributions.decouvrir_territoires') }}
         </AfricansBouton>
       </div>
 
@@ -216,13 +224,13 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
                   <font-awesome-icon icon="fa-solid fa-location-dot" />
                   {{ c.pays_nom }}
                 </NuxtLink>
-                <span v-else>Nouvelle fiche territoire</span>
+                <span v-else>{{ t('compte.contributions.types_objet.fiche_pays') }}</span>
               </p>
             </div>
 
             <p class="shrink-0 text-right text-[12px]/[1.4] text-af-atone">
-              Soumise le {{ formatDate(c.created_at) }}
-              <span v-if="c.traite_at" class="block">Traitée le {{ formatDate(c.traite_at) }}</span>
+              {{ t('compte.contributions.soumise_le', { date: formaterDate(c.created_at) }) }}
+              <span v-if="c.traite_at" class="block">{{ t('compte.contributions.traitee_le', { date: formaterDate(c.traite_at) }) }}</span>
             </p>
           </div>
 
@@ -230,60 +238,58 @@ const libelleTypeContribution = (t: string) => TYPES_CONTRIBUTION[t] ?? t
             v-if="c.note_moderation"
             class="rounded-[10px] border border-af-live/30 bg-af-live/5 p-3 text-[12px]/[1.4] text-af-live"
           >
-            <span class="font-bold">Motif :</span> {{ c.note_moderation }}
+            <span class="font-bold">{{ t('compte.contributions.motif') }}</span> {{ c.note_moderation }}
           </p>
         </article>
 
         <nav v-if="totalPages > 1" class="flex items-center justify-center gap-3">
           <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="allerPage(page - 1)">
-            Précédent
+            {{ t('commun.actions.precedent') }}
           </AfricansBouton>
           <span class="text-[14px]/[1.4] text-af-corps">{{ page }} / {{ totalPages }}</span>
           <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="allerPage(page + 1)">
-            Suivant
+            {{ t('commun.actions.suivant') }}
           </AfricansBouton>
         </nav>
       </template>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
+      <AfricansPanneau :titre="t('compte.contributions.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiser">
         <div class="flex flex-col gap-5">
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">État</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('compte.contributions.etat') }}</span>
             <select
               v-model="filtres.etat"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               @change="rafraichir"
             >
-              <option value="">Tous les états</option>
-              <option value="en_attente">En attente</option>
-              <option value="approuvee">Approuvée</option>
-              <option value="refusee">Refusée</option>
-              <option value="obsolete">Obsolète / retirée</option>
+              <option value="">{{ t('compte.contributions.tous_etats') }}</option>
+              <option value="en_attente">{{ t('commun.etats.en_attente') }}</option>
+              <option value="approuvee">{{ t('compte.contributions.etats.approuvee') }}</option>
+              <option value="refusee">{{ t('compte.contributions.etats.refusee') }}</option>
+              <option value="obsolete">{{ t('compte.contributions.etats.obsolete_retiree') }}</option>
             </select>
           </label>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Type</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('compte.contributions.type') }}</span>
             <select
               v-model="filtres.type_objet"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               @change="rafraichir"
             >
-              <option value="">Tous les types</option>
-              <option v-for="(libelle, cle) in TYPES_OBJET" :key="cle" :value="cle">{{ libelle }}</option>
+              <option value="">{{ t('compte.contributions.tous_types') }}</option>
+              <option v-for="(cleTraduction, cle) in TYPES_OBJET" :key="cle" :value="cle">{{ t(cleTraduction) }}</option>
             </select>
           </label>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Comment ça marche" icone="fa-solid fa-circle-info">
-        <p class="text-[14px]/[1.4] text-af-corps">
-          Chaque proposition est examinée par un administrateur avant publication. Une contribution
-          <strong class="font-bold text-af-encre">obsolète</strong> a été devancée par une autre
-          modification du même élément : reproposez-la depuis la fiche.
-        </p>
+      <AfricansPanneau :titre="t('compte.contributions.comment_titre')" icone="fa-solid fa-circle-info">
+        <i18n-t scope="global" keypath="compte.contributions.comment_texte" tag="p" class="text-[14px]/[1.4] text-af-corps">
+          <template #obsolete><strong class="font-bold text-af-encre">{{ t('compte.contributions.comment_obsolete') }}</strong></template>
+        </i18n-t>
       </AfricansPanneau>
 
       <ComptePanneauNavigation />

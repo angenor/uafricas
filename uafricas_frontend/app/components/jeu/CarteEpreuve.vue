@@ -21,7 +21,7 @@
         class="w-full"
         @error="mediaEnErreur = true"
       >
-        Votre navigateur ne lit pas cet extrait sonore.
+        {{ $t('jeu.carte_epreuve.audio_non_supporte') }}
       </audio>
 
       <p
@@ -29,13 +29,13 @@
         class="mt-3 flex flex-wrap items-center gap-3 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-encre"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
-        <span class="flex-1">Ce média ne se charge pas.</span>
+        <span class="flex-1">{{ $t('jeu.carte_epreuve.media_erreur') }}</span>
         <button
           type="button"
           class="font-bold text-af-chocolat underline-offset-2 hover:underline"
           @click="$emit('injouable')"
         >
-          Passer cette épreuve
+          {{ $t('jeu.carte_epreuve.passer') }}
         </button>
       </p>
     </div>

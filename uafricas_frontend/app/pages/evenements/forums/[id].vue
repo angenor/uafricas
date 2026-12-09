@@ -20,10 +20,10 @@
         <font-awesome-icon icon="fa-solid fa-comment-slash" />
       </div>
       <h3 class="text-xl font-semibold text-gray-500">
-        Publication non trouvée
+        {{ t('evenements.forums.non_trouvee') }}
       </h3>
       <NuxtLink to="/evenements/forums" class="mt-4 inline-block text-custom-green hover:underline">
-        Retour aux forums
+        {{ t('evenements.forums.retour') }}
       </NuxtLink>
     </div>
   </div>
@@ -44,14 +44,16 @@ const forumId = route.params.id as string
 const forum = ref<Forum | undefined>(undefined)
 const forumComments = ref<ForumComment[]>([])
 
+const { t } = useI18n()
+
 const breadcrumbs = computed(() => [
-  { label: 'Événements', to: '/evenements' },
-  { label: 'Forums', to: '/evenements/forums' },
-  { label: forum.value?.type || 'Détail', to: undefined }
+  { label: t('evenements.forums.fil_evenements'), to: '/evenements' },
+  { label: t('evenements.forums.fil_forums'), to: '/evenements/forums' },
+  { label: forum.value?.type || t('evenements.forums.detail'), to: undefined }
 ])
 
 useHead({
-  title: 'Détail Forum | AfricanS'
+  title: () => t('evenements.forums.titre_page_detail')
 })
 
 const handleAddComment = (data: { forumId: string; content: string }) => {

@@ -36,9 +36,11 @@ const props = withDefaults(defineProps<{
    */
   estConnecte?: boolean
 }>(), {
-  succesTexte: 'Votre partage apparaît désormais sur la page Publications.',
   estConnecte: true,
 })
+const { t } = useI18n()
+// Repli traduit : une valeur par défaut de `withDefaults` serait figée en français.
+const texteSucces = computed(() => props.succesTexte ?? t('coquille.partage.succes_texte'))
 
 const emit = defineEmits<{
   (e: 'close'): void
@@ -99,7 +101,7 @@ const copierLien = async () => {
     setTimeout(() => { lienCopie.value = false }, 2000)
   }
   catch {
-    erreur.value = 'Impossible de copier le lien.'
+    erreur.value = t('coquille.partage.copie_impossible')
   }
 }
 
@@ -111,7 +113,7 @@ const fermer = () => {
 const soumettre = () => {
   if (enCours.value) return
   if (legende.value.length > MAX) {
-    erreur.value = `La légende ne doit pas dépasser ${MAX} caractères.`
+    erreur.value = t('coquille.partage.legende_trop_longue', { max: MAX })
     return
   }
   erreur.value = ''
@@ -135,8 +137,8 @@ defineExpose({
   >
     <div v-if="succes" class="flex flex-col items-center gap-3 py-8 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-4xl text-af-vert" />
-      <p class="text-[16px]/[1.4] font-bold text-af-encre">C'est partagé</p>
-      <p class="max-w-sm text-[14px]/[1.4] text-af-corps">{{ succesTexte }}</p>
+      <p class="text-[16px]/[1.4] font-bold text-af-encre">{{ t('coquille.partage.succes_titre') }}</p>
+      <p class="max-w-sm text-[14px]/[1.4] text-af-corps">{{ texteSucces }}</p>
     </div>
 
     <div v-else class="flex flex-col gap-5">
@@ -146,7 +148,7 @@ defineExpose({
       <!-- Réseaux externes. Absents quand aucun texte de partage n'est fourni :
            une modale qui ne partage que sur le mur n'a rien à y mettre. -->
       <div v-if="reseaux.length" class="flex flex-col gap-3">
-        <span class="text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Partager ailleurs</span>
+        <span class="text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ t('coquille.partage.ailleurs') }}</span>
         <div class="flex flex-wrap gap-2">
           <button
             v-for="r in reseaux"
@@ -166,20 +168,23 @@ defineExpose({
             @click="copierLien"
           >
             <font-awesome-icon :icon="lienCopie ? 'fa-solid fa-check' : 'fa-solid fa-link'" />
-            {{ lienCopie ? 'Lien copié' : 'Copier le lien' }}
+            {{ lienCopie ? t('commun.etats.lien_copie') : t('commun.actions.copier_lien') }}
           </button>
         </div>
       </div>
 
       <!-- Invitation à se connecter, à la place de la légende. -->
       <p v-if="!estConnecte" class="text-center text-[14px]/[1.4] text-af-corps">
-        <NuxtLink to="/login" class="font-bold text-af-chocolat hover:underline">Connectez-vous</NuxtLink>
-        pour partager aussi ce contenu sur le mur communautaire.
+        <i18n-t scope="global" keypath="coquille.partage.connexion_mur" tag="span">
+          <template #lien>
+            <NuxtLink to="/login" class="font-bold text-af-chocolat hover:underline">{{ t('coquille.partage.connectez_vous') }}</NuxtLink>
+          </template>
+        </i18n-t>
       </p>
 
       <div v-else class="flex flex-col gap-2">
         <label for="legende-partage" class="text-[14px]/[1.4] text-af-atone italic">
-          Légende (facultative)
+          {{ t('coquille.partage.legende') }}
         </label>
         <textarea
           id="legende-partage"
@@ -187,7 +192,7 @@ defineExpose({
           rows="4"
           :maxlength="MAX"
           :disabled="enCours"
-          placeholder="Ajoutez un mot pour accompagner ce partage…"
+          :placeholder="t('coquille.partage.legende_placeholder')"
           class="rounded-md border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
         />
         <div class="flex items-start justify-between gap-3">
@@ -207,7 +212,7 @@ defineExpose({
         class="text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         :desactive="enCours"
@@ -215,7 +220,7 @@ defineExpose({
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-share-nodes'"
         @click="soumettre"
       >
-        {{ enCours ? 'Partage en cours…' : 'Partager' }}
+        {{ enCours ? t('coquille.partage.en_cours') : t('commun.actions.partager') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

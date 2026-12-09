@@ -18,6 +18,7 @@ const props = defineProps<{
 const emit = defineEmits<{ (e: 'close'): void, (e: 'partage'): void }>()
 
 const { partager, estConnecte } = useMediaSocial()
+const { t } = useI18n()
 
 const coquille = ref<{
   setLoading: (v: boolean) => void
@@ -42,7 +43,7 @@ const soumettre = async (legende: string) => {
     coquille.value?.setSuccess()
     emit('partage')
   } else {
-    coquille.value?.setError('Erreur lors du partage. Veuillez réessayer.')
+    coquille.value?.setError(t('media.partager.erreur'))
   }
 }
 </script>
@@ -51,8 +52,8 @@ const soumettre = async (legende: string) => {
   <AfricansModalePartage
     ref="coquille"
     :is-open="isOpen"
-    titre="Partager ce contenu"
-    :texte-partage="`Découvrez ${titre} sur AfricanS`"
+    :titre="t('media.partager.titre')"
+    :texte-partage="t('media.partager.texte', { titre })"
     :type-objet="typeMedia"
     :objet-id="mediaId"
     :url="urlDetail"
@@ -60,6 +61,9 @@ const soumettre = async (legende: string) => {
     @close="$emit('close')"
     @submit="soumettre"
   >
-    Vous partagez <strong class="font-bold text-af-encre">{{ titre }}</strong>.
+    <i18n-t keypath="media.partager.vous_partagez" scope="global">
+      <template #titre><strong class="font-bold text-af-encre">{{ titre }}</strong></template>
+    </i18n-t>
+
   </AfricansModalePartage>
 </template>

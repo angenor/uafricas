@@ -13,6 +13,7 @@ import { estRefusEntrainement, messageErreurJeu, type ModuleJeuAPI } from '~/com
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
 const route = useRoute()
 const code = computed(() => String(route.params.module))
 
@@ -36,14 +37,14 @@ const defier = () => {
   proposition.value = true
 }
 
-useHead(() => ({ title: `${moduleJeu.value?.libelle ?? 'Activités'} | Activités | AfricanS` }))
+useHead(() => ({ title: t('jeu.titre_page', { titre: moduleJeu.value?.libelle ?? t('jeu.activites') }) }))
 
 onMounted(async () => {
   try {
     moduleJeu.value = (await listerModules()).find(m => m.code === code.value) ?? null
   }
   catch {
-    erreur.value = 'Impossible de charger ce module pour le moment.'
+    erreur.value = t('jeu.module_page.echec_chargement')
   }
   finally {
     chargement.value = false
@@ -66,7 +67,7 @@ const lancer = async (entrainement = false) => {
       entrainementPropose.value = true
     }
     else {
-      erreur.value = messageErreurJeu(e, 'La partie n\'a pas pu être lancée.')
+      erreur.value = messageErreurJeu(e, t('jeu.module_page.echec_lancement'))
     }
   }
   finally {
@@ -84,7 +85,7 @@ const accepterEntrainement = async () => {
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: moduleJeu?.libelle ?? '…' }]"
+        :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: moduleJeu?.libelle ?? '…' }]"
       />
     </template>
 
@@ -95,12 +96,12 @@ const accepterEntrainement = async () => {
         v-else-if="!moduleJeu"
         class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center"
       >
-        <h1 class="text-[20px]/[1.4] font-bold text-af-encre">Ce module n'est pas ouvert au jeu</h1>
+        <h1 class="text-[20px]/[1.4] font-bold text-af-encre">{{ t('jeu.module_page.ferme_titre') }}</h1>
         <p class="mt-2 text-[14px]/[1.5] text-af-corps">
-          {{ erreur || 'Il n\'existe pas, ou ses activités sont fermées pour le moment.' }}
+          {{ erreur || t('jeu.module_page.ferme_texte') }}
         </p>
         <AfricansBouton class="mt-6" variante="secondaire" vers="/activites">
-          Voir les activités
+          {{ t('jeu.module_page.voir_activites') }}
         </AfricansBouton>
       </section>
 
@@ -114,11 +115,10 @@ const accepterEntrainement = async () => {
               <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ moduleJeu.libelle }}</h1>
               <p class="mt-1 text-[14px]/[1.5] text-af-corps">
                 <template v-if="moduleJeu.disponible">
-                  {{ moduleJeu.epreuves_jouables }} épreuve{{ moduleJeu.epreuves_jouables > 1 ? 's' : '' }}
-                  à jouer. Une partie en enchaîne dix, chacune en temps limité.
+                  {{ t('jeu.module_page.a_jouer', moduleJeu.epreuves_jouables) }}
                 </template>
                 <template v-else>
-                  Les épreuves de ce module arrivent bientôt.
+                  {{ t('jeu.panneau_activites.bientot') }}
                 </template>
               </p>
             </div>
@@ -139,7 +139,7 @@ const accepterEntrainement = async () => {
               :desactive="!moduleJeu.disponible || lancement"
               @click="lancer()"
             >
-              {{ lancement ? 'Préparation…' : 'Jouer une partie' }}
+              {{ lancement ? t('jeu.module_page.preparation') : t('jeu.module_page.jouer_partie') }}
             </AfricansBouton>
             <AfricansBouton
               variante="secondaire"
@@ -147,31 +147,31 @@ const accepterEntrainement = async () => {
               :desactive="!moduleJeu.disponible"
               @click="defier"
             >
-              Défier un ami
+              {{ t('jeu.proposer_duel.titre') }}
             </AfricansBouton>
             <NuxtLink
               :to="moduleJeu.route"
               class="text-[14px]/[1.4] font-bold text-af-chocolat underline-offset-2 hover:underline"
             >
-              Retour à {{ moduleJeu.libelle }}
+              {{ t('jeu.module_page.retour_a', { module: moduleJeu.libelle }) }}
             </NuxtLink>
           </div>
         </section>
 
         <section class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Comment ça marche</h2>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.module_page.comment') }}</h2>
           <ul class="mt-3 flex flex-col gap-2 text-[14px]/[1.5] text-af-corps">
             <li class="flex gap-3">
               <font-awesome-icon icon="fa-solid fa-stopwatch" class="mt-1 text-af-chocolat" />
-              Chaque épreuve est en temps limité. Le temps écoulé compte comme une absence de réponse.
+              {{ t('jeu.module_page.regle_temps') }}
             </li>
             <li class="flex gap-3">
               <font-awesome-icon icon="fa-solid fa-lightbulb" class="mt-1 text-af-chocolat" />
-              Après chaque réponse, vous voyez la bonne réponse et son explication.
+              {{ t('jeu.module_page.regle_correction') }}
             </li>
             <li class="flex gap-3">
               <font-awesome-icon icon="fa-solid fa-star" class="mt-1 text-af-chocolat" />
-              Une épreuve ne rapporte du score que la première fois que vous y répondez.
+              {{ t('jeu.module_page.regle_score') }}
             </li>
           </ul>
         </section>
@@ -182,29 +182,28 @@ const accepterEntrainement = async () => {
     <JeuProposerDuelModal
       v-model="proposition"
       :module-initial="code"
-      @propose="d => { messageDuel = 'Défi envoyé.'; navigateTo(`/activites/duels/${d.id}`) }"
+      @propose="d => { messageDuel = t('jeu.mes_duels.envoye'); navigateTo(`/activites/duels/${d.id}`) }"
     />
 
     <AfricansModale
       v-model="entrainementPropose"
-      titre="Vous avez tout joué"
+      :titre="t('jeu.module_page.tout_joue')"
       icone="fa-solid fa-trophy"
     >
-      <p class="text-[15px]/[1.6] text-af-corps">
-        Vous avez déjà répondu à toutes les épreuves de ce module. Vous pouvez lancer une partie
-        d'<strong>entraînement</strong> : elle reprend des épreuves déjà vues et
-        <strong>ne rapporte aucun score</strong>.
-      </p>
+      <i18n-t scope="global" keypath="jeu.module_page.entrainement_texte" tag="p" class="text-[15px]/[1.6] text-af-corps">
+        <template #entrainement><strong>{{ t('jeu.module_page.entrainement') }}</strong></template>
+        <template #aucun_score><strong>{{ t('jeu.module_page.aucun_score') }}</strong></template>
+      </i18n-t>
       <template #actions>
         <button
           type="button"
           class="text-base font-bold text-af-chocolat transition hover:opacity-70"
           @click="entrainementPropose = false"
         >
-          Plus tard
+          {{ t('jeu.module_page.plus_tard') }}
         </button>
         <AfricansBouton icone="fa-solid fa-play" @click="accepterEntrainement">
-          S'entraîner
+          {{ t('jeu.module_page.s_entrainer') }}
         </AfricansBouton>
       </template>
     </AfricansModale>

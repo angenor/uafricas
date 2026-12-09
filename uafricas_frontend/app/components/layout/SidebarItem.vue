@@ -9,9 +9,9 @@
       :class="active ? 'bg-white/25' : 'bg-transparent'"
     >
       <font-awesome-icon v-if="item.icon" :icon="item.icon" class="text-2xl" />
-      <img v-else-if="item.iconImg" class="w-8 h-8" :src="item.iconImg" :alt="item.label" />
+      <img v-else-if="item.iconImg" class="w-8 h-8" :src="item.iconImg" :alt="$t(item.label)" />
     </div>
-    <div class="text-[10px] mt-1 font-medium leading-tight">{{ item.label }}</div>
+    <div class="text-[10px] mt-1 font-medium leading-tight">{{ $t(item.label) }}</div>
   </div>
 </template>
 
@@ -21,6 +21,7 @@ defineProps<{
     id: string
     icon?: string
     iconImg?: string
+    /** Clé de traduction du libellé. */
     label: string
   }
   active: boolean

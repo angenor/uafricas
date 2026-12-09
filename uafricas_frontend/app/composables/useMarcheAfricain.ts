@@ -280,63 +280,84 @@ export interface FiltresAnnonce {
 
 // ── Constantes ────────────────────────────────────────────────
 
+// `label` porte une CLÉ i18n (jamais de t() au niveau module) : la traduire à
+// l'affichage avec `t(cat.label)`.
 export const CATEGORIES: { key: Categorie | 'Tout'; label: string }[] = [
-  { key: 'Tout', label: 'Toutes les catégories' },
-  { key: 'annonce-agriculture', label: 'Agriculture' },
-  { key: 'annonce-informatique', label: 'Informatique' },
-  { key: 'annonce-immobilier', label: 'Immobilier' },
-  { key: 'annonce-voitures', label: 'Voitures' },
-  { key: 'annonce-electronique', label: 'Électronique' },
-  { key: 'annonce-formation', label: 'Formation' },
+  { key: 'Tout', label: 'marche.categories.tout' },
+  { key: 'annonce-agriculture', label: 'marche.categories.agriculture' },
+  { key: 'annonce-informatique', label: 'marche.categories.informatique' },
+  { key: 'annonce-immobilier', label: 'marche.categories.immobilier' },
+  { key: 'annonce-voitures', label: 'marche.categories.voitures' },
+  { key: 'annonce-electronique', label: 'marche.categories.electronique' },
+  { key: 'annonce-formation', label: 'marche.categories.formation' },
 ]
 
 export const TYPES_ECHANGE: { value: TypeEchange; label: string; color: string }[] = [
-  { value: 'Vente', label: 'Vente', color: 'bg-white/90 text-gray-700' },
-  { value: 'Troc', label: 'Troc', color: 'bg-purple-100/90 text-purple-700' },
-  { value: 'Don', label: 'Don', color: 'bg-blue-100/90 text-blue-700' },
-  { value: "Opportunité d'investissement", label: "Opportunité d'investissement", color: 'bg-amber-100/90 text-amber-700' },
+  { value: 'Vente', label: 'marche.types.vente', color: 'bg-white/90 text-gray-700' },
+  { value: 'Troc', label: 'marche.types.troc', color: 'bg-purple-100/90 text-purple-700' },
+  { value: 'Don', label: 'marche.types.don', color: 'bg-blue-100/90 text-blue-700' },
+  { value: "Opportunité d'investissement", label: 'marche.types.opportunite_investissement', color: 'bg-amber-100/90 text-amber-700' },
 ]
 
 export const DEVISES: { value: Devise; label: string; symbol: string }[] = [
-  { value: 'XOF', label: 'Franc CFA', symbol: 'FCFA' },
-  { value: 'EUR', label: 'Euro', symbol: '€' },
-  { value: 'NGN', label: 'Naira', symbol: '₦' },
-  { value: 'USD', label: 'Dollar US', symbol: '$' },
+  { value: 'XOF', label: 'marche.devises.xof', symbol: 'FCFA' },
+  { value: 'EUR', label: 'marche.devises.eur', symbol: '€' },
+  { value: 'NGN', label: 'marche.devises.ngn', symbol: '₦' },
+  { value: 'USD', label: 'marche.devises.usd', symbol: '$' },
 ]
+
+/**
+ * Libellés renvoyés par l'API (`mapper_type_operation`, `mapper_condition`,
+ * models/annonce.rs) → clé i18n. Une valeur inconnue s'affiche telle quelle.
+ */
+const CLES_TYPE_ECHANGE: Record<string, string> = {
+  Vente: 'marche.types.vente',
+  Troc: 'marche.types.troc',
+  Don: 'marche.types.don',
+  Association: 'marche.types.association',
+  'Opportunité': 'marche.types.opportunite',
+  "Opportunité d'investissement": 'marche.types.opportunite_investissement',
+}
+
+const CLES_CONDITION: Record<string, string> = {
+  Neuf: 'marche.conditions.neuf',
+  Occasion: 'marche.conditions.occasion',
+  'Reconditionné': 'marche.conditions.reconditionne',
+  'Non applicable': 'marche.conditions.non_applicable',
+}
+
+/**
+ * Libellés traduits du marché, à appeler dans `setup`.
+ */
+export function useLibellesMarche() {
+  const { t } = useI18n()
+  const { localeIntl } = useFormatLocale()
+  const libelleTypeEchange = (type: string): string => {
+    const cle = CLES_TYPE_ECHANGE[type]
+    return cle ? t(cle) : type
+  }
+  const libelleCondition = (condition: string): string => {
+    const cle = CLES_CONDITION[condition]
+    return cle ? t(cle) : condition
+  }
+  const prixLocal = (prix: number, devise: string): string =>
+    formatPrix(prix, devise, localeIntl.value, t('marche.prix.gratuit'))
+  return { libelleTypeEchange, libelleCondition, prixLocal }
+}
 
 // ── Utilitaires de formatage ──────────────────────────────────
 
-/** Formater une date (string ISO) en francais long */
-export function formatDate(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Formater une date (string ISO) en francais court */
-export function formatDateCourte(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
-
-/** Formater le prix avec devise */
-export function formatPrix(prix: number, devise: string): string {
-  if (prix === 0) return 'Gratuit'
+/** Formater le prix avec devise (la devise d'origine est gardée, seule la mise en forme suit la locale) */
+export function formatPrix(prix: number, devise: string, locale = 'fr-FR', gratuit = 'Gratuit'): string {
+  if (prix === 0) return gratuit
 
   const deviseInfo = DEVISES.find(d => d.value === devise)
   const symbol = deviseInfo?.symbol || devise
 
   if (devise === 'XOF' || devise === 'NGN') {
-    return `${prix.toLocaleString('fr-FR')} ${symbol}`
+    return `${prix.toLocaleString(locale)} ${symbol}`
   }
-  return `${symbol}${prix.toLocaleString('fr-FR')}`
+  return `${symbol}${prix.toLocaleString(locale)}`
 }
 
 /** Obtenir la couleur CSS du type d'echange */
@@ -374,6 +395,7 @@ export const useMarcheAfricain = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { t } = useI18n()
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -443,7 +465,7 @@ export const useMarcheAfricain = () => {
       const reponse = await $fetch<ApiResponse<AnnonceListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des annonces')
+        throw new Error(reponse.error || t('marche.erreurs.chargement_annonces'))
       }
 
       // Mapper les URLs relatives des medias en absolues
@@ -454,7 +476,7 @@ export const useMarcheAfricain = () => {
 
       return reponse.data
     } catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('marche.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerAnnonces:', e)
       return null
@@ -473,7 +495,7 @@ export const useMarcheAfricain = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Annonce non trouvée')
+        throw new Error(reponse.error || t('marche.erreurs.annonce_introuvable'))
       }
 
       const data = reponse.data
@@ -486,7 +508,7 @@ export const useMarcheAfricain = () => {
 
       return data
     } catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('marche.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirAnnonce:', e)
       return null
@@ -546,10 +568,10 @@ export const useMarcheAfricain = () => {
         headers: authHeaders(),
         body: construireFormData(form),
       })
-      if (!r.success || !r.data) throw new Error(r.error || 'Création impossible')
+      if (!r.success || !r.data) throw new Error(r.error || t('marche.erreurs.creation_impossible'))
       return r.data
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Erreur lors de la publication')
+      erreur.value = messageErreur(e, t('marche.erreurs.publication'))
       return null
     } finally {
       chargement.value = false
@@ -574,10 +596,10 @@ export const useMarcheAfricain = () => {
           body: { message },
         },
       )
-      if (!r.success || !r.data) throw new Error(r.error || 'Envoi impossible')
+      if (!r.success || !r.data) throw new Error(r.error || t('marche.erreurs.envoi_impossible'))
       return r.data
     } catch (e: any) {
-      erreur.value = messageErreur(e, "Impossible de contacter l'auteur")
+      erreur.value = messageErreur(e, t('marche.erreurs.contact_auteur'))
       return null
     } finally {
       chargement.value = false
@@ -599,14 +621,14 @@ export const useMarcheAfricain = () => {
       if (params.etat) qs.set('etat', params.etat)
       const url = `${apiBase}/api/annonces/mes-annonces${qs.toString() ? `?${qs}` : ''}`
       const r = await $fetch<ApiResponse<MesAnnoncesListeAPI>>(url, { headers: authHeaders() })
-      if (!r.success || !r.data) throw new Error(r.error || 'Chargement impossible')
+      if (!r.success || !r.data) throw new Error(r.error || t('marche.erreurs.chargement_impossible'))
       r.data.annonces = r.data.annonces.map(a => ({
         ...a,
         photo_url: a.photo_url ? mapperUrl(a.photo_url, apiBase) : null,
       }))
       return r.data
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Erreur lors du chargement de vos annonces')
+      erreur.value = messageErreur(e, t('marche.erreurs.chargement_mes_annonces'))
       return null
     } finally {
       chargement.value = false
@@ -626,10 +648,10 @@ export const useMarcheAfricain = () => {
         headers: authHeaders(),
         body: construireFormData(form),
       })
-      if (!r.success || !r.data) throw new Error(r.error || 'Modification impossible')
+      if (!r.success || !r.data) throw new Error(r.error || t('marche.erreurs.modification_impossible'))
       return r.data
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Erreur lors de la modification')
+      erreur.value = messageErreur(e, t('marche.erreurs.modification'))
       return null
     } finally {
       chargement.value = false
@@ -644,10 +666,10 @@ export const useMarcheAfricain = () => {
         method: 'PATCH',
         headers: authHeaders(),
       })
-      if (!r.success) throw new Error(r.error || 'Action impossible')
+      if (!r.success) throw new Error(r.error || t('marche.erreurs.action_impossible'))
       return true
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Impossible de marquer conclue')
+      erreur.value = messageErreur(e, t('marche.erreurs.conclure'))
       return false
     }
   }
@@ -660,10 +682,10 @@ export const useMarcheAfricain = () => {
         method: 'DELETE',
         headers: authHeaders(),
       })
-      if (!r.success) throw new Error(r.error || 'Suppression impossible')
+      if (!r.success) throw new Error(r.error || t('marche.erreurs.suppression_impossible'))
       return true
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Impossible de supprimer')
+      erreur.value = messageErreur(e, t('marche.erreurs.supprimer'))
       return false
     }
   }
@@ -676,10 +698,10 @@ export const useMarcheAfricain = () => {
         `${apiBase}/api/annonces/${id}/medias/${mediaId}`,
         { method: 'DELETE', headers: authHeaders() },
       )
-      if (!r.success) throw new Error(r.error || 'Suppression impossible')
+      if (!r.success) throw new Error(r.error || t('marche.erreurs.suppression_impossible'))
       return true
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Impossible de retirer la photo')
+      erreur.value = messageErreur(e, t('marche.erreurs.retirer_photo'))
       return false
     }
   }
@@ -696,7 +718,7 @@ export const useMarcheAfricain = () => {
       })
       return !!r.success
     } catch (e: any) {
-      erreur.value = messageErreur(e, "Impossible d'ajouter aux favoris")
+      erreur.value = messageErreur(e, t('marche.erreurs.ajouter_favori'))
       return false
     }
   }
@@ -711,7 +733,7 @@ export const useMarcheAfricain = () => {
       })
       return !!r.success
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Impossible de retirer des favoris')
+      erreur.value = messageErreur(e, t('marche.erreurs.retirer_favori'))
       return false
     }
   }
@@ -728,14 +750,14 @@ export const useMarcheAfricain = () => {
       if (params.par_page) qs.set('par_page', String(params.par_page))
       const url = `${apiBase}/api/annonces/favoris${qs.toString() ? `?${qs}` : ''}`
       const r = await $fetch<ApiResponse<AnnonceListeAPI>>(url, { headers: authHeaders() })
-      if (!r.success || !r.data) throw new Error(r.error || 'Chargement impossible')
+      if (!r.success || !r.data) throw new Error(r.error || t('marche.erreurs.chargement_impossible'))
       r.data.annonces = r.data.annonces.map(a => ({
         ...a,
         photo_url: a.photo_url ? mapperUrl(a.photo_url, apiBase) : null,
       }))
       return r.data
     } catch (e: any) {
-      erreur.value = messageErreur(e, 'Erreur lors du chargement des favoris')
+      erreur.value = messageErreur(e, t('marche.erreurs.chargement_favoris'))
       return null
     } finally {
       chargement.value = false

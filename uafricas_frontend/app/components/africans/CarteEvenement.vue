@@ -6,7 +6,7 @@
 
     <div class="flex flex-1 flex-col gap-2 p-4">
       <h3 class="text-[14px]/[1.4] font-bold">{{ titre }}</h3>
-      <p v-if="type" class="text-[12px]/[1.4] text-af-corps">Type : {{ type }}</p>
+      <p v-if="type" class="text-[12px]/[1.4] text-af-corps">{{ t('coquille.carte_evenement.type', { type }) }}</p>
 
       <p v-if="lieu" class="flex items-start gap-2 text-[12px]/[1.4] font-bold text-af-corps">
         <font-awesome-icon icon="fa-solid fa-location-dot" class="mt-0.5 shrink-0 text-af-chocolat" />
@@ -28,7 +28,7 @@
         :to="vers"
         class="mt-auto flex items-center gap-2 pt-2 text-[16px]/[1.4] font-bold text-af-chocolat transition hover:gap-3"
       >
-        Découvrir
+        {{ t('coquille.cartes.decouvrir') }}
         <font-awesome-icon icon="fa-solid fa-arrow-right" />
       </NuxtLink>
     </div>
@@ -36,6 +36,8 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
+
 defineProps<{
   titre: string
   type?: string

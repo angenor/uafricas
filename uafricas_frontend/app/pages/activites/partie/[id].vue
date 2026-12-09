@@ -24,7 +24,8 @@ import {
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Partie | Activités | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('jeu.titre_page', { titre: t('jeu.partie.partie') }) })
 
 const route = useRoute()
 const id = computed(() => String(route.params.id))
@@ -76,7 +77,7 @@ const avancer = async () => {
     presentation.value = res
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Impossible de charger l\'épreuve suivante.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.echec_suivante'))
   }
   finally {
     envoi.value = false
@@ -97,7 +98,7 @@ const envoyer = async (reponse: ReponseJoueur | number | null) => {
   }
   catch (e) {
     choix.value = null
-    erreur.value = messageErreurJeu(e, 'Votre réponse n\'a pas pu être enregistrée.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.echec_reponse'))
   }
   finally {
     envoi.value = false
@@ -111,7 +112,7 @@ const passerInjouable = async () => {
     correction.value = await declarerInjouable(id.value, presentation.value.rang)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
   }
   finally {
     envoi.value = false
@@ -128,7 +129,7 @@ const rejouer = async () => {
   catch (e) {
     // Plus d'épreuve neuve : c'est la page du module qui annonce l'entraînement.
     if (estRefusEntrainement(e)) await navigateTo(`/activites/${module}`)
-    else erreur.value = messageErreurJeu(e, 'La partie n\'a pas pu être lancée.')
+    else erreur.value = messageErreurJeu(e, t('jeu.module_page.echec_lancement'))
   }
 }
 
@@ -143,7 +144,7 @@ const initialiser = async () => {
     if (partie.value?.etat === 'en_cours') await avancer()
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Cette partie est introuvable.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.introuvable'))
   }
   finally {
     chargement.value = false
@@ -168,9 +169,9 @@ watch(id, initialiser)
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Activités', vers: '/activites' },
+          { libelle: t('jeu.activites'), vers: '/activites' },
           ...(partie?.module && libelleModule ? [{ libelle: libelleModule, vers: `/activites/${partie.module}` }] : []),
-          { libelle: 'Partie' },
+          { libelle: t('jeu.partie.partie') },
         ]"
       />
     </template>
@@ -195,18 +196,18 @@ watch(id, initialiser)
         <template v-else-if="presentation?.epreuve">
           <header class="flex flex-wrap items-center justify-between gap-3">
             <p class="text-[14px]/[1.4] font-bold text-af-encre">
-              Épreuve {{ presentation.rang }} sur {{ presentation.sur }}
+              {{ t('jeu.partie.epreuve_sur', { rang: presentation.rang, sur: presentation.sur }) }}
             </p>
             <AfricansEtiquette v-if="partie?.cadre === 'entrainement'">
-              Entraînement, sans score
+              {{ t('jeu.partie.entrainement') }}
             </AfricansEtiquette>
             <AfricansEtiquette v-else-if="partie?.cadre === 'defi'" ton="vert">
-              Défi
+              {{ t('jeu.resultats_defi.defi') }}
             </AfricansEtiquette>
           </header>
 
           <p v-if="repriseSignalee" class="text-[13px]/[1.4] text-af-atone">
-            L'épreuve précédente est restée sans réponse : elle a été comptée ainsi.
+            {{ t('jeu.partie.reprise') }}
           </p>
 
           <JeuMinuteur
@@ -237,7 +238,7 @@ watch(id, initialiser)
                 :desactive="envoi"
                 @click="avancer"
               >
-                {{ derniere ? 'Voir le bilan' : 'Épreuve suivante' }}
+                {{ derniere ? t('jeu.partie.voir_bilan') : t('jeu.partie.suivante') }}
               </AfricansBouton>
             </div>
           </template>

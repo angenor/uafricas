@@ -6,6 +6,7 @@ const props = defineProps<{ membre: MembreLightAPI }>()
 const emit = defineEmits<{ (e: 'fermer'): void, (e: 'propose'): void }>()
 
 const { proposer } = useRendezVous()
+const { t } = useI18n()
 
 const DUREES = [15, 30, 45, 60] as const
 
@@ -33,16 +34,16 @@ const sujetValide = computed(() => {
 const soumettre = async () => {
   erreur.value = ''
   if (!sujetValide.value) {
-    erreur.value = 'Le sujet est obligatoire (150 caractères maximum).'
+    erreur.value = t('social.rdv.erreur_sujet')
     return
   }
   if (!dateHeure.value) {
-    erreur.value = 'Veuillez choisir une date et une heure.'
+    erreur.value = t('social.rdv.erreur_date_requise')
     return
   }
   const iso = new Date(dateHeure.value).toISOString()
   if (new Date(iso).getTime() <= Date.now()) {
-    erreur.value = 'La date du rendez-vous doit être dans le futur.'
+    erreur.value = t('social.rdv.erreur_date_future')
     return
   }
 
@@ -61,7 +62,7 @@ const soumettre = async () => {
     emit('fermer')
   }
   catch (e) {
-    erreur.value = e instanceof Error ? e.message : 'Une erreur est survenue.'
+    erreur.value = e instanceof Error ? e.message : t('commun.etats.erreur_generique')
   }
   finally {
     envoiEnCours.value = false
@@ -74,8 +75,8 @@ const soumettre = async () => {
        vrai, et c'est la fermeture de la coque qui remonte `fermer`. -->
   <AfricansModale
     :model-value="true"
-    titre="Proposer un rendez-vous"
-    :sous-titre="`Avec ${nomComplet}`"
+    :titre="t('social.rdv.proposer_titre')"
+    :sous-titre="t('social.rdv.avec', { nom: nomComplet })"
     icone="fa-solid fa-video"
     @update:model-value="emit('fermer')"
   >
@@ -83,8 +84,8 @@ const soumettre = async () => {
       <div>
         <AfricansChamp
           v-model="sujet"
-          libelle="Sujet"
-          placeholder="Ex. : Mentorat carrière"
+          :libelle="t('social.rdv.sujet')"
+          :placeholder="t('social.rdv.sujet_placeholder')"
           :maxlength="150"
           obligatoire
         />
@@ -93,10 +94,10 @@ const soumettre = async () => {
 
       <AfricansChamp
         v-model="description"
-        libelle="Description"
+        :libelle="t('commun.general.description')"
         type="textarea"
-        placeholder="Détails, objectifs, contexte…"
-        aide="Facultatif"
+        :placeholder="t('social.rdv.description_placeholder')"
+        :aide="t('commun.formulaire.facultatif')"
       />
 
       <!-- `datetime-local` n'est pas un type d'AfricansChamp, qui n'émet que
@@ -104,7 +105,7 @@ const soumettre = async () => {
            aux mêmes jetons. -->
       <div>
         <label class="mb-2 block text-base font-bold text-af-encre" for="rdv-date">
-          Date et heure <span class="text-af-live">*</span>
+          {{ t('social.rdv.date_heure') }} <span class="text-af-live">*</span>
         </label>
         <input
           id="rdv-date"
@@ -116,7 +117,7 @@ const soumettre = async () => {
       </div>
 
       <div>
-        <span class="mb-2 block text-base font-bold text-af-encre">Durée</span>
+        <span class="mb-2 block text-base font-bold text-af-encre">{{ t('social.rdv.duree') }}</span>
         <div class="grid grid-cols-4 gap-2">
           <button
             v-for="d in DUREES"
@@ -128,7 +129,7 @@ const soumettre = async () => {
               : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
             @click="dureeMinutes = d"
           >
-            {{ d }} min
+            {{ t('commun.temps.minutes', { n: d }) }}
           </button>
         </div>
       </div>
@@ -144,7 +145,7 @@ const soumettre = async () => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('fermer')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -153,7 +154,7 @@ const soumettre = async () => {
         :tourne="envoiEnCours"
         icone="fa-solid fa-video"
       >
-        Proposer
+        {{ t('social.rdv.proposer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

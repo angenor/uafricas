@@ -7,18 +7,18 @@
     >
       <div class="flex items-center gap-2 text-sm font-medium">
         <font-awesome-icon :icon="['fas', etatInfo.icone]" class="w-4 h-4" />
-        {{ etatInfo.label }}
+        {{ libelleEtat }}
       </div>
       <span v-if="session.etat === 'en_cours'" class="flex items-center gap-1 text-xs animate-pulse">
         <font-awesome-icon :icon="['fas', 'circle']" class="w-2 h-2 text-red-500" />
-        LIVE
+        {{ $t('afrolang.session_carte.live') }}
       </span>
     </div>
 
     <!-- Contenu -->
     <div class="p-4">
       <h4 class="font-semibold text-gray-900 mb-2">
-        {{ session.titre || 'Session sans titre' }}
+        {{ session.titre || $t('afrolang.session_carte.sans_titre') }}
       </h4>
 
       <!-- Infos -->
@@ -33,11 +33,11 @@
         </div>
         <div v-if="session.max_participants" class="flex items-center gap-2">
           <font-awesome-icon :icon="['fas', 'users']" class="w-4 h-4 text-gray-400" />
-          <span>Max {{ session.max_participants }} participants</span>
+          <span>{{ $t('afrolang.session_carte.max_participants', { n: session.max_participants }) }}</span>
         </div>
         <div v-if="session.nombre_participants_pic" class="flex items-center gap-2">
           <font-awesome-icon :icon="['fas', 'chart-line']" class="w-4 h-4 text-gray-400" />
-          <span>Pic : {{ session.nombre_participants_pic }} participants</span>
+          <span>{{ $t('afrolang.session_carte.pic_participants', { n: session.nombre_participants_pic }) }}</span>
         </div>
       </div>
 
@@ -54,20 +54,38 @@
 </template>
 
 <script setup lang="ts">
-import { getEtatInfo, formatDuree, formatDateHeure, type SessionAPI } from '~/composables/useAfrolang'
+import { getEtatInfo, type SessionAPI } from '~/composables/useAfrolang'
 
 const props = defineProps<{
   session: SessionAPI
 }>()
 
+const { t, te } = useI18n()
+const { formaterDateHeure } = useFormatLocale()
+
 const etatInfo = computed(() => getEtatInfo(props.session.etat))
+/** Libellé traduit de l'état (getEtatInfo reste la source des couleurs/icônes). */
+const libelleEtat = computed(() => {
+  const cle = `afrolang.session_carte.etats.${props.session.etat}`
+  return te(cle) ? t(cle) : etatInfo.value.label
+})
 
 const dateFormatee = computed(() => {
   if (!props.session.date_debut_prevue) return ''
-  return formatDateHeure(props.session.date_debut_prevue)
+  return formaterDateHeure(props.session.date_debut_prevue)
 })
 
-const dureeFormatee = computed(() => formatDuree(props.session.duree_secondes))
+/** Durée lisible : « 1 h 05 min », « 1 h », « 12 min ». */
+const formaterDureeSession = (secondes: number | null): string => {
+  if (!secondes || secondes <= 0) return t('afrolang.duree.minutes', { m: 0 })
+  const h = Math.floor(secondes / 3600)
+  const m = Math.floor((secondes % 3600) / 60)
+  if (h > 0 && m > 0) return t('afrolang.duree.heures_minutes', { h, m })
+  if (h > 0) return t('afrolang.duree.heures', { h })
+  return t('afrolang.duree.minutes', { m })
+}
+
+const dureeFormatee = computed(() => formaterDureeSession(props.session.duree_secondes))
 
 const headerClass = computed(() => {
   switch (props.session.etat) {
@@ -89,9 +107,9 @@ const actionClass = computed(() => {
 
 const actionLabel = computed(() => {
   switch (props.session.etat) {
-    case 'en_cours': return 'Rejoindre la session'
-    case 'planifiee': return 'Voir les détails'
-    default: return 'Voir le résumé'
+    case 'en_cours': return t('afrolang.session_carte.rejoindre')
+    case 'planifiee': return t('afrolang.session_carte.voir_details')
+    default: return t('afrolang.session_carte.voir_resume')
   }
 })
 </script>

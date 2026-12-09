@@ -13,12 +13,14 @@ import type { ContributionCitoyenne } from '~/types/gouvernance'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Novagouv : Gouvernance citoyenne | AfricanS',
+  title: () => t('universite.gouvernance.index.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: "Engager les citoyens africains et afro-descendants ainsi que la diaspora dans l'amélioration de la gouvernance politique, sociale et économique de l'Afrique.",
+      content: () => t('universite.gouvernance.index.meta_description'),
     }],
 })
 
@@ -28,25 +30,25 @@ const chargement = ref(true)
 const stats = ref({ total: 0, factcheck: 0, badhabits: 0, ideaforces: 0, totalLikes: 0 })
 const dernieresContributions = ref<ContributionCitoyenne[]>([])
 
-/** Les trois espaces citoyens. Le compteur est celui du même espace. */
+/** Les trois espaces citoyens. Le compteur est celui du même espace. `description` porte une CLÉ de traduction. */
 const ESPACES = [
   {
     titre: 'Factcheck',
-    description: 'Vérification des faits et lutte contre la désinformation.',
+    description: 'universite.gouvernance.index.espaces.factcheck',
     icone: 'fa-solid fa-scale-balanced',
     vers: '/universite/gouvernance/factcheck',
     cle: 'factcheck' as const,
   },
   {
     titre: 'Ideaforces',
-    description: "Propositions d'idées et forces positives pour l'Afrique.",
+    description: 'universite.gouvernance.index.espaces.ideaforces',
     icone: 'fa-solid fa-lightbulb',
     vers: '/universite/gouvernance/ideaforces',
     cle: 'ideaforces' as const,
   },
   {
     titre: 'BadGoodhabits',
-    description: 'Signalement des mauvaises pratiques et des habitudes néfastes.',
+    description: 'universite.gouvernance.index.espaces.badhabits',
     icone: 'fa-solid fa-triangle-exclamation',
     vers: '/universite/gouvernance/bad-good-habits',
     cle: 'badhabits' as const,
@@ -74,7 +76,7 @@ onMounted(async () => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Novagouv"
-        sous-titre="Contribuez à l'amélioration de notre société"
+        :sous-titre="t('universite.gouvernance.index.sous_titre')"
         image="/images/bonne_gouvernance.png"
       />
     </template>
@@ -88,10 +90,9 @@ onMounted(async () => {
     <div class="flex flex-col gap-8">
       <section class="flex flex-col gap-5">
         <div class="flex flex-col gap-2">
-          <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">Les trois espaces citoyens</h2>
+          <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ t('universite.gouvernance.index.espaces_titre') }}</h2>
           <p class="text-[14px]/[1.4] text-af-corps">
-            Engager les citoyens africains et afro-descendants ainsi que la diaspora dans
-            l'amélioration de la gouvernance politique, sociale et économique de l'Afrique.
+            {{ t('universite.gouvernance.index.meta_description') }}
           </p>
         </div>
 
@@ -104,9 +105,9 @@ onMounted(async () => {
           >
             <font-awesome-icon :icon="espace.icone" class="size-8 text-af-chocolat transition group-hover:scale-110" />
             <h3 class="text-[17px]/[1.4] font-bold text-af-encre">{{ espace.titre }}</h3>
-            <p class="text-[14px]/[1.4] text-af-corps">{{ espace.description }}</p>
+            <p class="text-[14px]/[1.4] text-af-corps">{{ t(espace.description) }}</p>
             <span class="mt-auto flex items-center gap-2 pt-2 text-[14px]/[1.4] font-bold text-af-chocolat">
-              Explorer
+              {{ t('universite.gouvernance.index.explorer') }}
               <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition group-hover:translate-x-1" />
             </span>
           </NuxtLink>
@@ -114,7 +115,7 @@ onMounted(async () => {
       </section>
 
       <section class="flex flex-col gap-5">
-        <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">Dernières contributions</h2>
+        <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ t('universite.gouvernance.index.dernieres') }}</h2>
 
         <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
           <div v-for="n in 4" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
@@ -130,16 +131,16 @@ onMounted(async () => {
 
         <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-comments" class="text-4xl text-af-atone-2" />
-          <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune contribution pour le moment</p>
+          <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.index.aucune') }}</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-            Les contributions des trois espaces apparaîtront ici dès leur publication.
+            {{ t('universite.gouvernance.index.vide') }}
           </p>
         </div>
       </section>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Contributions" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('universite.gouvernance.index.contributions')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div
             v-for="(espace, i) in ESPACES"

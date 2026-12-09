@@ -13,17 +13,17 @@
         <font-awesome-icon icon="fa-solid fa-arrow-right" class="text-af-atone" />
         <span class="font-bold" :class="juste(i) ? 'text-af-vert' : 'text-af-encre'">{{ texteDroite(solution.solution[i]!) }}</span>
         <span v-if="!juste(i) && jouee?.paires?.[i]" class="text-[13px] text-af-live">
-          (vous : {{ texteDroite(jouee.paires[i]!) }})
+          {{ t('jeu.reponse_paires.vous', { texte: texteDroite(jouee.paires[i]!) }) }}
         </span>
       </li>
     </ul>
 
     <template v-else>
       <p class="text-[13px]/[1.4] text-af-atone">
-        Touchez un élément à gauche, puis son correspondant à droite. Touchez une paire pour la défaire.
+        {{ t('jeu.reponse_paires.consigne') }}
       </p>
       <div class="grid grid-cols-2 gap-3">
-        <ul class="flex flex-col gap-2" role="list" aria-label="Éléments à associer">
+        <ul class="flex flex-col gap-2" role="list" :aria-label="t('jeu.reponse_paires.elements')">
           <li v-for="g in gauche" :key="g.cle">
             <button
               type="button"
@@ -38,7 +38,7 @@
             </button>
           </li>
         </ul>
-        <ul class="flex flex-col gap-2" role="list" aria-label="Correspondants">
+        <ul class="flex flex-col gap-2" role="list" :aria-label="t('jeu.reponse_paires.correspondants')">
           <li v-for="d in droite" :key="d.cle">
             <button
               type="button"
@@ -54,9 +54,9 @@
         </ul>
       </div>
       <div class="flex items-center justify-between gap-3">
-        <p class="text-[13px]/[1.4] text-af-corps">{{ nbLiens }} / {{ gauche.length }} paires</p>
+        <p class="text-[13px]/[1.4] text-af-corps">{{ t('jeu.reponse_paires.compte', { n: nbLiens, total: gauche.length }) }}</p>
         <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee || nbLiens < gauche.length" @click="valider">
-          Valider les paires
+          {{ t('jeu.reponse_paires.valider') }}
         </AfricansBouton>
       </div>
     </template>
@@ -80,6 +80,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ repondre: [reponse: ReponseJoueur] }>()
+const { t } = useI18n()
 
 /** clé de gauche → clé de droite */
 const liens = ref<Record<number, number>>({})

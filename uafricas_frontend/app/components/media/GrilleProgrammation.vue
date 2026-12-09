@@ -44,6 +44,9 @@ const {
   supprimerCreneau,
 } = useMediaProgrammation()
 
+const { t } = useI18n()
+const lib = useLibelleMedia()
+
 const creneaux = ref<CreneauAPI[]>([])
 
 /** Le détenteur voit aussi les créneaux qui n'annoncent rien : ce sont
@@ -72,9 +75,9 @@ const fuseauMajoritaire = computed(() => {
 
 /** Sept colonnes indexées comme `EXTRACT(DOW)` : 0 = dimanche. */
 const colonnes = computed(() =>
-  JOURS_SEMAINE.map((libelle, jour) => ({
+  CODES_JOURS_SEMAINE.map((code, jour) => ({
     jour,
-    libelle,
+    libelle: lib('jour_semaine', code),
     creneaux: creneaux.value
       .filter(c => c.recurrence === 'quotidien' || c.jour_semaine === jour)
       .sort((a, b) => a.heure_debut.localeCompare(b.heure_debut)),
@@ -87,13 +90,10 @@ const emissionDe = (creneau: CreneauAPI): EmissionProgrammable | undefined =>
   props.emissions.find(e => e.id === creneau.emission_id)
 
 const nomEmission = (creneau: CreneauAPI) =>
-  creneau.emission?.titre ?? emissionDe(creneau)?.titre ?? 'Programme inconnu'
+  creneau.emission?.titre ?? emissionDe(creneau)?.titre ?? t('media.grille.programme_inconnu')
 
-const LIBELLES_CADENCE_COURTE: Record<string, string> = {
-  quotidienne: 'Quotidien',
-  hebdomadaire: 'Hebdo',
-  ponctuelle: 'Ponctuel',
-}
+/** Libellé court d'une cadence (clé `media.cadence_courte.*`), valeur brute en repli. */
+const cadenceCourte = (cadence: string) => lib('cadence_courte', cadence)
 
 // ---------------------------------------------------------------------------
 // Formulaire (création et édition partagent le même panneau)
@@ -177,7 +177,7 @@ const soumettre = async () => {
 }
 
 const supprimer = async (creneau: CreneauAPI) => {
-  if (!confirm(`Supprimer le créneau de ${creneau.heure_debut.slice(0, 5)} ?`)) return
+  if (!confirm(t('media.grille.confirmer_suppression', { heure: creneau.heure_debut.slice(0, 5) }))) return
   if (!await supprimerCreneau(creneau.id)) return
   fermerPanneau()
   await charger()
@@ -194,12 +194,10 @@ const dateLisible = (iso: string) => {
   <section class="text-af-encre">
     <header class="flex flex-wrap items-center justify-between gap-4 mb-5">
       <div>
-        <h2 class="text-xl sm:text-2xl font-bold">Grille de programmation</h2>
-        <p class="text-sm text-af-corps">
-          Horaires indiqués en
-          <span class="text-af-chocolat">{{ fuseauMajoritaire }}</span>
-          sauf mention contraire.
-        </p>
+        <h2 class="text-xl sm:text-2xl font-bold">{{ t('media.grille.titre') }}</h2>
+        <i18n-t keypath="media.grille.fuseau" tag="p" scope="global" class="text-sm text-af-corps">
+          <template #fuseau><span class="text-af-chocolat">{{ fuseauMajoritaire }}</span></template>
+        </i18n-t>
       </div>
       <button
         v-if="modifiable"
@@ -208,7 +206,7 @@ const dateLisible = (iso: string) => {
         @click="ouvrirCreation()"
       >
         <font-awesome-icon :icon="['fas', 'plus']" />
-        Ajouter un créneau
+        {{ t('media.grille.ajouter') }}
       </button>
     </header>
 
@@ -231,14 +229,14 @@ const dateLisible = (iso: string) => {
       class="rounded-xl border border-af-bordure bg-af-fond px-6 py-12 text-center"
     >
       <font-awesome-icon :icon="['fas', 'calendar']" class="text-3xl text-af-atone-2 mb-3" />
-      <p class="text-af-corps">Aucun créneau programmé.</p>
+      <p class="text-af-corps">{{ t('media.grille.vide') }}</p>
       <button
         v-if="modifiable"
         type="button"
         class="mt-4 text-sm text-af-chocolat hover:underline"
         @click="ouvrirCreation()"
       >
-        Créer le premier créneau
+        {{ t('media.grille.creer_premier') }}
       </button>
     </div>
 
@@ -258,7 +256,7 @@ const dateLisible = (iso: string) => {
             v-if="modifiable"
             type="button"
             class="text-af-atone hover:text-af-chocolat transition-colors"
-            :title="`Ajouter un créneau le ${colonne.libelle.toLowerCase()}`"
+            :title="t('media.grille.ajouter_jour', { jour: colonne.libelle.toLowerCase() })"
             @click="ouvrirCreation(colonne.jour)"
           >
             <font-awesome-icon :icon="['fas', 'plus']" />
@@ -266,7 +264,7 @@ const dateLisible = (iso: string) => {
         </div>
 
         <p v-if="!colonne.creneaux.length" class="text-xs text-af-atone-2 py-2">
-          Aucun créneau.
+          {{ t('media.grille.aucun') }}
         </p>
 
         <ul v-else class="space-y-2">
@@ -307,19 +305,19 @@ const dateLisible = (iso: string) => {
                 v-if="creneau.recurrence === 'quotidien'"
                 class="rounded-full bg-af-fond text-af-corps text-[10px] px-2 py-0.5 uppercase tracking-wide"
               >
-                Quotidien
+                {{ t('media.cadence_courte.quotidienne') }}
               </span>
               <span
                 v-if="emissionDe(creneau)?.nombre_episodes !== undefined"
                 class="rounded-full bg-af-fond text-af-corps text-[10px] px-2 py-0.5"
               >
-                {{ emissionDe(creneau)!.nombre_episodes }} ép.
+                {{ t('media.grille.ep_court', { n: emissionDe(creneau)!.nombre_episodes }) }}
               </span>
               <span
                 v-if="emissionDe(creneau)?.cadence"
                 class="rounded-full bg-af-fond text-af-corps text-[10px] px-2 py-0.5"
               >
-                {{ LIBELLES_CADENCE_COURTE[emissionDe(creneau)!.cadence!] || emissionDe(creneau)!.cadence }}
+                {{ cadenceCourte(emissionDe(creneau)!.cadence!) }}
               </span>
               <!-- Le fuseau n'apparaît que s'il s'écarte de celui de l'en-tête. -->
               <span
@@ -332,7 +330,7 @@ const dateLisible = (iso: string) => {
 
             <p v-if="creneau.emission_indisponible" class="mt-1.5 text-[11px] text-af-live leading-snug">
               <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mr-1" />
-              {{ creneau.alerte || 'Programme indisponible : ce créneau n’annonce rien.' }}
+              {{ creneau.alerte || t('media.grille.indisponible') }}
             </p>
           </li>
         </ul>
@@ -348,12 +346,12 @@ const dateLisible = (iso: string) => {
       <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-af-bordure bg-af-fond p-6">
         <div class="flex items-start justify-between gap-4 mb-5">
           <h3 class="text-lg font-bold text-af-encre">
-            {{ creneauEdite ? 'Modifier le créneau' : 'Nouveau créneau' }}
+            {{ creneauEdite ? t('media.grille.modifier_titre') : t('media.grille.nouveau_titre') }}
           </h3>
           <button
             type="button"
             class="text-af-atone hover:opacity-70 transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="fermerPanneau"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" />
@@ -369,53 +367,53 @@ const dateLisible = (iso: string) => {
 
         <form class="space-y-4" @submit.prevent="soumettre">
           <div>
-            <label class="block text-sm text-af-corps mb-1.5" for="creneau-emission">Programme</label>
+            <label class="block text-sm text-af-corps mb-1.5" for="creneau-emission">{{ t('media.bandeau_diffusion.programme') }}</label>
             <select
               id="creneau-emission"
               v-model="formulaire.emission_id"
               required
               class="w-full rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm focus:border-af-chocolat focus:outline-none"
             >
-              <option value="" disabled>Choisir un programme…</option>
+              <option value="" disabled>{{ t('media.grille.choisir_programme') }}</option>
               <option v-for="emission in emissions" :key="emission.id" :value="emission.id">
                 {{ emission.titre }}
               </option>
             </select>
             <p v-if="emissionChoisie" class="text-xs text-af-atone mt-1.5">
-              {{ emissionChoisie.nombre_episodes ?? 0 }} épisode(s) publié(s)
+              {{ t('media.grille.episodes_publies', emissionChoisie.nombre_episodes ?? 0) }}
               <template v-if="emissionChoisie.cadence">
-                · cadence {{ LIBELLES_CADENCE_COURTE[emissionChoisie.cadence] || emissionChoisie.cadence }}
+                · {{ t('media.grille.cadence', { cadence: cadenceCourte(emissionChoisie.cadence) }) }}
               </template>
             </p>
             <p v-if="emissionChoisie && !emissionChoisie.nombre_episodes" class="text-xs text-af-chocolat mt-1">
-              Sans épisode publié, ce créneau n’annoncera rien au public.
+              {{ t('media.grille.sans_episode') }}
             </p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm text-af-corps mb-1.5" for="creneau-recurrence">Récurrence</label>
+              <label class="block text-sm text-af-corps mb-1.5" for="creneau-recurrence">{{ t('media.grille.recurrence') }}</label>
               <select
                 id="creneau-recurrence"
                 v-model="formulaire.recurrence"
                 class="w-full rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm focus:border-af-chocolat focus:outline-none"
               >
-                <option value="hebdomadaire">Chaque semaine</option>
-                <option value="quotidien">Tous les jours</option>
+                <option value="hebdomadaire">{{ t('media.grille.chaque_semaine') }}</option>
+                <option value="quotidien">{{ t('media.grille.tous_les_jours') }}</option>
               </select>
             </div>
 
             <!-- Un créneau quotidien ne porte pas de jour : le champ disparaît
                  et la valeur part à `null` (CHECK ck_creneau_jour_coherent). -->
             <div v-if="formulaire.recurrence === 'hebdomadaire'">
-              <label class="block text-sm text-af-corps mb-1.5" for="creneau-jour">Jour</label>
+              <label class="block text-sm text-af-corps mb-1.5" for="creneau-jour">{{ t('media.grille.jour') }}</label>
               <select
                 id="creneau-jour"
                 v-model.number="formulaire.jour_semaine"
                 class="w-full rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm focus:border-af-chocolat focus:outline-none"
               >
-                <option v-for="(libelle, index) in JOURS_SEMAINE" :key="libelle" :value="index">
-                  {{ libelle }}
+                <option v-for="(code, index) in CODES_JOURS_SEMAINE" :key="code" :value="index">
+                  {{ lib('jour_semaine', code) }}
                 </option>
               </select>
             </div>
@@ -423,7 +421,7 @@ const dateLisible = (iso: string) => {
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm text-af-corps mb-1.5" for="creneau-heure">Heure de début</label>
+              <label class="block text-sm text-af-corps mb-1.5" for="creneau-heure">{{ t('media.grille.heure_debut') }}</label>
               <input
                 id="creneau-heure"
                 v-model="formulaire.heure_debut"
@@ -433,7 +431,7 @@ const dateLisible = (iso: string) => {
               >
             </div>
             <div>
-              <label class="block text-sm text-af-corps mb-1.5" for="creneau-duree">Durée (minutes)</label>
+              <label class="block text-sm text-af-corps mb-1.5" for="creneau-duree">{{ t('media.grille.duree') }}</label>
               <input
                 id="creneau-duree"
                 v-model.number="formulaire.duree_minutes"
@@ -447,7 +445,7 @@ const dateLisible = (iso: string) => {
           </div>
 
           <div>
-            <label class="block text-sm text-af-corps mb-1.5" for="creneau-fuseau">Fuseau horaire</label>
+            <label class="block text-sm text-af-corps mb-1.5" for="creneau-fuseau">{{ t('media.grille.fuseau_horaire') }}</label>
             <select
               id="creneau-fuseau"
               v-model="formulaire.fuseau"
@@ -463,7 +461,7 @@ const dateLisible = (iso: string) => {
                qui décide quel épisode passe quand. -->
           <div>
             <label class="block text-sm text-af-corps mb-1.5" for="creneau-date-effet">
-              Date d’effet de la rotation
+              {{ t('media.grille.date_effet') }}
             </label>
             <input
               id="creneau-date-effet"
@@ -472,16 +470,14 @@ const dateLisible = (iso: string) => {
               class="w-full rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm focus:border-af-chocolat focus:outline-none"
             >
             <p class="text-xs text-af-atone mt-1.5">
-              Le premier épisode du programme passe à cette date ; les suivants suivent
-              l’ordre des épisodes, puis la série recommence.
+              {{ t('media.grille.date_effet_aide') }}
             </p>
           </div>
 
           <p class="text-xs text-af-atone">
-            Fin prévue à
-            <span class="text-af-corps">
-              {{ heureFin(formulaire.heure_debut, formulaire.duree_minutes) }}
-            </span>.
+            <i18n-t keypath="media.grille.fin_prevue" scope="global">
+              <template #heure><span class="text-af-corps">{{ heureFin(formulaire.heure_debut, formulaire.duree_minutes) }}</span></template>
+            </i18n-t>
           </p>
 
           <!-- Aperçu renvoyé par le serveur après enregistrement : la rotation
@@ -491,17 +487,17 @@ const dateLisible = (iso: string) => {
             class="rounded-lg border border-af-chocolat/40 bg-af-chocolat/5 px-4 py-3"
           >
             <p class="text-xs uppercase tracking-wide text-af-chocolat mb-1">
-              Prochaine occurrence
+              {{ t('media.grille.prochaine') }}
             </p>
             <p class="text-sm text-af-encre">
               <span v-if="apercuEpisode.numero_episode" class="text-af-corps">
-                Épisode {{ apercuEpisode.numero_episode }}, 
+                {{ t('media.page_episode.episode_numero', { n: apercuEpisode.numero_episode }) }}, 
               </span>
               {{ apercuEpisode.titre }}
             </p>
             <p v-if="creneauEdite" class="text-xs text-af-corps mt-1">
-              Rotation calée sur le {{ dateLisible(creneauEdite.date_effet) }}
-              <template v-if="creneauEdite.est_rediffusion"> · rediffusion</template>
+              {{ t('media.grille.rotation', { date: dateLisible(creneauEdite.date_effet) }) }}
+              <template v-if="creneauEdite.est_rediffusion"> · {{ t('media.grille.rediffusion') }}</template>
             </p>
           </div>
 
@@ -513,7 +509,7 @@ const dateLisible = (iso: string) => {
               @click="supprimer(creneauEdite)"
             >
               <font-awesome-icon :icon="['fas', 'trash']" />
-              Supprimer
+              {{ t('commun.actions.supprimer') }}
             </button>
             <span v-else />
 
@@ -523,7 +519,7 @@ const dateLisible = (iso: string) => {
                 class="rounded-full border border-af-bordure text-af-corps px-4 py-2 text-sm hover:bg-af-fond transition-colors"
                 @click="fermerPanneau"
               >
-                {{ apercuEpisode ? 'Fermer' : 'Annuler' }}
+                {{ apercuEpisode ? t('commun.actions.fermer') : t('commun.actions.annuler') }}
               </button>
               <button
                 type="submit"
@@ -534,7 +530,8 @@ const dateLisible = (iso: string) => {
                   v-if="enregistrement"
                   class="animate-spin rounded-full h-4 w-4 border-b-2 border-af-encre"
                 />
-                {{ creneauEdite ? 'Enregistrer' : 'Ajouter' }}
+                {{ creneauEdite ? t('commun.actions.enregistrer') : t('commun.actions.ajouter') }}
+
               </button>
             </div>
           </div>

@@ -1,6 +1,6 @@
 <template>
-  <AfricansPanneau titre="Mon compte" icone="fa-solid fa-gear">
-    <nav aria-label="Pages de mon compte" class="flex flex-col gap-1">
+  <AfricansPanneau :titre="t('compte.navigation.titre')" icone="fa-solid fa-gear">
+    <nav :aria-label="t('compte.navigation.aria')" class="flex flex-col gap-1">
       <NuxtLink
         v-for="entree in NAV_COMPTE"
         :key="entree.vers"
@@ -12,7 +12,7 @@
         :aria-current="route.path === entree.vers ? 'page' : undefined"
       >
         <font-awesome-icon :icon="entree.icone" class="w-4 shrink-0 text-center" />
-        <span class="min-w-0 truncate">{{ entree.libelle }}</span>
+        <span class="min-w-0 truncate">{{ t(entree.cle) }}</span>
       </NuxtLink>
     </nav>
   </AfricansPanneau>
@@ -29,4 +29,5 @@
 import { NAV_COMPTE } from '~/utils/navigation-compte'
 
 const route = useRoute()
+const { t } = useI18n()
 </script>

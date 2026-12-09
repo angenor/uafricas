@@ -18,10 +18,12 @@
  * qu'est AfricanS à qui ne le sait pas, mais à une adresse propre, atteignable
  * depuis « Découvrir » dans la navigation et depuis le pied de page.
  */
+const { t } = useI18n()
+
 useHead({
-  title: 'Découvrir AfricanS',
+  title: () => t('coquille.barre.decouvrir'),
   meta: [
-    { name: 'description', content: "AfricanS, Africains, afrodescendants, Nation et développement soutenable. Découvrez l'écosystème d'applications panafricain." }
+    { name: 'description', content: () => t('accueil.decouvrir.meta_description') }
   ]
 })
 </script>

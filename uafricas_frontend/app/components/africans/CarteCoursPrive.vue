@@ -8,7 +8,7 @@
         class="flex shrink-0 items-center gap-1.5 text-[12px]/[1.4] font-bold text-af-live"
       >
         <span class="size-2 rounded-full bg-af-live" />
-        En direct
+        {{ $t('commun.etats.en_direct') }}
       </span>
 
       <!-- Le cadenas n'est pas décoratif : il dit que l'entrée exige un code,
@@ -16,15 +16,15 @@
       <font-awesome-icon
         icon="fa-solid fa-lock"
         class="mt-0.5 shrink-0 text-af-atone"
-        title="Protégée par un code secret"
+        :title="$t('coquille.cours_prive.protegee')"
       />
     </div>
 
     <p v-if="description" class="line-clamp-2 text-[12px]/[1.4] text-af-corps">{{ description }}</p>
 
     <p class="flex items-center gap-2 text-[12px]/[1.4] text-af-atone">
-      <AfricansAvatar :nom="auteurNom || 'Auteur inconnu'" :taille="24" />
-      <span class="truncate">{{ estAuteur ? 'Vous' : (auteurNom || 'Auteur inconnu') }}</span>
+      <AfricansAvatar :nom="auteurNom || $t('coquille.cours_prive.auteur_inconnu')" :taille="24" />
+      <span class="truncate">{{ estAuteur ? $t('coquille.africanites.vous') : (auteurNom || $t('coquille.cours_prive.auteur_inconnu')) }}</span>
     </p>
 
     <div class="mt-auto flex flex-col gap-2 pt-2">
@@ -36,7 +36,7 @@
         :icone="chargement ? 'fa-solid fa-spinner' : (estAuteur ? 'fa-solid fa-door-open' : 'fa-solid fa-key')"
         @click="$emit(estAuteur ? 'ouvrir' : 'rejoindre')"
       >
-        {{ chargement ? 'Connexion…' : (estAuteur ? 'Ouvrir ma salle' : 'Rejoindre') }}
+        {{ chargement ? $t('coquille.cours_prive.connexion') : (estAuteur ? $t('coquille.cours_prive.ouvrir_salle') : $t('commun.actions.rejoindre')) }}
       </AfricansBouton>
 
       <!-- Les deux actions d'auteur sont destructrices ou sensibles : elles
@@ -48,7 +48,7 @@
           @click="$emit('modifier-code')"
         >
           <font-awesome-icon icon="fa-solid fa-key" />
-          Modifier le code
+          {{ $t('coquille.cours_prive.modifier_code') }}
         </button>
         <button
           type="button"
@@ -56,7 +56,7 @@
           @click="$emit('archiver')"
         >
           <font-awesome-icon icon="fa-solid fa-trash" />
-          Supprimer
+          {{ $t('commun.actions.supprimer') }}
         </button>
       </div>
     </div>

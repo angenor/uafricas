@@ -5,10 +5,10 @@
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-6 text-center select-none">
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-4xl font-bold transition-opacity duration-300 group-hover:opacity-0">
-            Mon Espace INUDA
+            {{ t('universite.mon_espace.titre') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Suivez votre parcours de formation
+            {{ t('universite.mon_espace.sous_titre') }}
           </p>
         </div>
       </div>
@@ -21,11 +21,11 @@
         <CommonBreadcrumbNav :custom-breadcrumbs="breadcrumbs" class="mb-4" />
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-xl font-bold">Mes inscriptions</h2>
-            <p class="text-gray-600">Gérez vos formations et suivez votre progression</p>
+            <h2 class="text-xl font-bold">{{ t('universite.mon_espace.mes_inscriptions') }}</h2>
+            <p class="text-gray-600">{{ t('universite.mon_espace.gerer') }}</p>
           </div>
           <NuxtLink to="/universite" class="text-purple-600 hover:text-purple-800">
-            ← Retour à l'INUDA
+            ← {{ t('universite.mon_espace.retour') }}
           </NuxtLink>
         </div>
       </div>
@@ -34,19 +34,19 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div class="bg-white rounded-lg shadow-md p-6 text-center">
           <div class="text-3xl font-bold text-blue-600">{{ stats.total }}</div>
-          <div class="text-gray-600 text-sm">Formations suivies</div>
+          <div class="text-gray-600 text-sm">{{ t('universite.mon_espace.stats.suivies') }}</div>
         </div>
         <div class="bg-white rounded-lg shadow-md p-6 text-center">
           <div class="text-3xl font-bold text-yellow-600">{{ stats.enCours }}</div>
-          <div class="text-gray-600 text-sm">En cours</div>
+          <div class="text-gray-600 text-sm">{{ t('universite.mon_espace.statuts.en_cours') }}</div>
         </div>
         <div class="bg-white rounded-lg shadow-md p-6 text-center">
           <div class="text-3xl font-bold text-green-600">{{ stats.terminees }}</div>
-          <div class="text-gray-600 text-sm">Terminées</div>
+          <div class="text-gray-600 text-sm">{{ t('universite.mon_espace.stats.terminees') }}</div>
         </div>
         <div class="bg-white rounded-lg shadow-md p-6 text-center">
           <div class="text-3xl font-bold text-purple-600">{{ stats.certificats }}</div>
-          <div class="text-gray-600 text-sm">Certificats</div>
+          <div class="text-gray-600 text-sm">{{ t('universite.faculte.programmes.certificats') }}</div>
         </div>
       </div>
 
@@ -57,9 +57,9 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
           <div>
-            <h3 class="text-yellow-800 font-medium">Mode démonstration</h3>
+            <h3 class="text-yellow-800 font-medium">{{ t('universite.mon_espace.demo_titre') }}</h3>
             <p class="text-yellow-700 text-sm mt-1">
-              Cette page affiche des données de démonstration. Connectez-vous pour voir vos vraies inscriptions et suivre votre progression.
+              {{ t('universite.mon_espace.demo_texte') }}
             </p>
           </div>
         </div>
@@ -73,21 +73,21 @@
                                class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm" />
             <input v-model="recherche"
                    type="text"
-                   placeholder="Rechercher une formation..."
+                   :placeholder="t('universite.mon_espace.recherche_placeholder')"
                    class="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
           </div>
           <select v-model="filtreStatut" class="px-3 py-2 text-sm border border-gray-300 rounded-md">
-            <option value="">Tous les statuts</option>
-            <option value="en_cours">En cours</option>
-            <option value="terminee">Terminée</option>
-            <option value="non_commencee">Non commencée</option>
+            <option value="">{{ t('universite.mon_espace.tous_statuts') }}</option>
+            <option value="en_cours">{{ t('universite.mon_espace.statuts.en_cours') }}</option>
+            <option value="terminee">{{ t('universite.mon_espace.statuts.terminee') }}</option>
+            <option value="non_commencee">{{ t('universite.mon_espace.statuts.non_commencee') }}</option>
           </select>
           <select v-model="filtreType" class="px-3 py-2 text-sm border border-gray-300 rounded-md">
-            <option value="">Tous les types</option>
+            <option value="">{{ t('universite.facultes.tous_types') }}</option>
             <option value="mooc">MOOC</option>
             <option value="clom">CLOM</option>
-            <option value="atelier">Atelier</option>
-            <option value="concertation">Concertation</option>
+            <option value="atelier">{{ t('universite.formation.types.atelier') }}</option>
+            <option value="concertation">{{ t('universite.formation.types.concertation') }}</option>
           </select>
         </div>
       </div>
@@ -115,7 +115,7 @@
                 <!-- Progression -->
                 <div class="mb-4">
                   <div class="flex items-center justify-between text-sm mb-1">
-                    <span class="text-gray-600">Progression</span>
+                    <span class="text-gray-600">{{ t('universite.mon_espace.progression') }}</span>
                     <span class="font-medium">{{ inscription.progression }}%</span>
                   </div>
                   <div class="w-full bg-gray-200 rounded-full h-2">
@@ -130,13 +130,13 @@
                     <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                     </svg>
-                    Inscrit le {{ formatDate(inscription.dateInscription) }}
+                    {{ t('universite.mon_espace.inscrit_le', { date: formatDate(inscription.dateInscription) }) }}
                   </span>
                   <span class="flex items-center">
                     <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    {{ inscription.formation.dureeEstimee }}h estimées
+                    {{ t('universite.mon_espace.heures_estimees', { n: inscription.formation.dureeEstimee }) }}
                   </span>
                 </div>
               </div>
@@ -145,14 +145,14 @@
               <div class="ml-4 flex flex-col gap-2">
                 <button v-if="inscription.statut !== 'terminee'"
                         class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition text-sm">
-                  Continuer
+                  {{ t('commun.actions.continuer') }}
                 </button>
                 <button v-if="inscription.statut === 'terminee' && inscription.formation.certificationDisponible"
                         class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition text-sm">
-                  Certificat
+                  {{ t('universite.mon_espace.certificat') }}
                 </button>
                 <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition text-sm">
-                  Détails
+                  {{ t('commun.general.details') }}
                 </button>
               </div>
             </div>
@@ -165,10 +165,10 @@
         <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
         </svg>
-        <p class="mt-4 text-gray-600">Aucune inscription trouvée</p>
+        <p class="mt-4 text-gray-600">{{ t('universite.mon_espace.aucune') }}</p>
         <NuxtLink to="/universite/formations"
                   class="mt-4 inline-block px-6 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition">
-          Découvrir les formations
+          {{ t('universite.mon_espace.decouvrir') }}
         </NuxtLink>
       </div>
     </div>
@@ -176,15 +176,18 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 useHead({
-  title: 'Mon Espace - INUDA'
+  title: () => t('universite.mon_espace.meta_titre')
 })
 
-const breadcrumbs = [
-  { label: 'Université', to: '/universite' },
+const breadcrumbs = computed(() => [
+  { label: t('universite.mon_espace.fil_universite'), to: '/universite' },
   { label: 'INUDA', to: '/universite' },
-  { label: 'Mon Espace', to: undefined }
-]
+  { label: t('universite.mon_espace.fil_mon_espace'), to: undefined }
+])
 
 interface InscriptionMock {
   id: string
@@ -283,8 +286,8 @@ const inscriptionsFiltrees = computed(() => {
 })
 
 const getTypeLabel = (type: string) => {
-  const labels: Record<string, string> = { mooc: 'MOOC', clom: 'CLOM', atelier: 'Atelier', concertation: 'Concertation' }
-  return labels[type] || type.toUpperCase()
+  const cles = ['mooc', 'clom', 'atelier', 'concertation']
+  return cles.includes(type) ? t(`universite.formation.types.${type}`) : type.toUpperCase()
 }
 
 const getTypeClasses = (type: string) => {
@@ -298,12 +301,8 @@ const getTypeClasses = (type: string) => {
 }
 
 const getStatutLabel = (statut: string) => {
-  const labels: Record<string, string> = {
-    non_commencee: 'Non commencée',
-    en_cours: 'En cours',
-    terminee: 'Terminée'
-  }
-  return labels[statut] || statut
+  const cles = ['non_commencee', 'en_cours', 'terminee']
+  return cles.includes(statut) ? t(`universite.mon_espace.statuts.${statut}`) : statut
 }
 
 const getStatutClasses = (statut: string) => {
@@ -316,6 +315,6 @@ const getStatutClasses = (statut: string) => {
 }
 
 const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
+  return formaterDate(date, { day: 'numeric', month: 'short', year: 'numeric' })
 }
 </script>

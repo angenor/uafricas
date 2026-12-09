@@ -21,11 +21,13 @@ import { MODULES_AFRICANS } from '~/utils/navigation-modules'
 definePageMeta({ layout: false })
 
 const univers = MODULES_AFRICANS.find(m => m.id === 'mindshiftlab')
+const { t } = useI18n()
+const description = computed(() => (univers ? t(`${univers.cle}.description`) : undefined))
 
 useHead({
-  title: 'Mindshiftlab : Formation & savoir | AfricanS',
+  title: () => t('divers.mindshiftlab.titre_page'),
   meta: [
-    { name: 'description', content: univers?.description }],
+    { name: 'description', content: description }],
 })
 </script>
 
@@ -34,7 +36,7 @@ useHead({
     <template #bandeau>
       <AfricansBandeauModule
         titre="Mindshiftlab"
-        :sous-titre="univers?.description"
+        :sous-titre="description"
         :image="univers?.image"
       />
     </template>
@@ -42,7 +44,7 @@ useHead({
     <template #fil-ariane>
       <AfricansFilAriane :segments="[{ libelle: 'Mindshiftlab' }]">
         <template #centre>
-          <p class="text-base font-bold text-af-encre">Se former, transmettre, se rencontrer</p>
+          <p class="text-base font-bold text-af-encre">{{ t('divers.mindshiftlab.accroche') }}</p>
         </template>
       </AfricansFilAriane>
     </template>
@@ -59,12 +61,12 @@ useHead({
         </span>
 
         <h2 class="text-[24px]/[1.3] font-bold text-af-encre transition group-hover:text-af-chocolat">
-          {{ app.label }}
+          {{ t(`${app.cle}.label`) }}
         </h2>
-        <p class="text-[14px]/[1.5] text-af-corps">{{ app.description }}</p>
+        <p class="text-[14px]/[1.5] text-af-corps">{{ t(`${app.cle}.description`) }}</p>
 
         <span class="mt-auto flex items-center gap-2 pt-3 text-[14px]/[1.4] font-bold text-af-chocolat">
-          Découvrir
+          {{ t('coquille.cartes.decouvrir') }}
           <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition-transform group-hover:translate-x-1" />
         </span>
       </NuxtLink>

@@ -40,6 +40,9 @@ const CLASSES: Record<string, { fond: string, texte: string, anneau: string }> =
   gray: { fond: 'bg-gray-100', texte: 'text-gray-600', anneau: 'ring-gray-200' },
 }
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const VERROUILLE = { fond: 'bg-gray-50', texte: 'text-gray-400', anneau: 'ring-gray-200' }
 
 const classes = computed(() =>
@@ -54,7 +57,7 @@ const dimensions = computed(() =>
 
 const dateFormatee = computed(() =>
   props.obtenuAt
-    ? new Date(props.obtenuAt).toLocaleDateString('fr-FR', {
+    ? formaterDate(props.obtenuAt, {
         day: '2-digit', month: 'long', year: 'numeric',
       })
     : null,
@@ -82,7 +85,7 @@ const dateFormatee = computed(() =>
         {{ description }}
       </p>
       <p v-if="obtenu && dateFormatee" class="mt-1 text-[11px] text-gray-400">
-        Obtenu le {{ dateFormatee }}
+        {{ t('engagement.badge_succes.obtenu_le', { date: dateFormatee }) }}
       </p>
       <slot />
     </div>

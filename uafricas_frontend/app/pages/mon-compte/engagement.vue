@@ -19,7 +19,10 @@ import {
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Mon engagement | AfricanS' })
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+
+useHead({ title: () => t('engagement.page.titre_page') })
 
 const { obtenirMonCompte, obtenirMesCategories, obtenirActionsRecompensees } = useEngagement()
 
@@ -40,7 +43,7 @@ onMounted(async () => {
     ventilation.value = v
     actions.value = await obtenirActionsRecompensees().catch(() => [])
   } catch {
-    erreur.value = 'Impossible de charger votre engagement pour le moment.'
+    erreur.value = t('engagement.erreurs.chargement_page')
   } finally {
     chargement.value = false
   }
@@ -61,7 +64,7 @@ const baremeParCategorie = computed(() => {
     const cle = a.categorie_code || 'autres'
     if (!groupes.has(cle)) {
       groupes.set(cle, {
-        libelle: a.categorie_libelle || 'Autres',
+        libelle: a.categorie_libelle || t('engagement.page.autres'),
         icone: a.categorie_icone,
         actions: [],
       })
@@ -76,15 +79,15 @@ const baremeParCategorie = computed(() => {
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Mon engagement' }]"
+        :segments="[{ libelle: t('engagement.page.fil_compte'), vers: '/mon-compte/profil' }, { libelle: t('engagement.page.titre') }]"
       />
     </template>
 
     <div class="flex flex-col gap-6">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mon engagement</h1>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('engagement.page.titre') }}</h1>
         <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-          Vos points, votre statut, l'origine de vos points et l'historique complet de vos gains.
+          {{ t('engagement.page.sous_titre') }}
         </p>
       </header>
 
@@ -108,11 +111,10 @@ const baremeParCategorie = computed(() => {
           <div class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
             <font-awesome-icon icon="fa-solid fa-seedling" class="text-4xl text-af-vert" />
             <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">
-              Vous n'avez pas encore de points
+              {{ t('engagement.page.vide_titre') }}
             </h2>
             <p class="mx-auto mt-2 max-w-xl text-[14px]/[1.5] text-af-corps">
-              Voici tout ce qui rapporte des points sur la plateforme. Dès votre première action
-              validée, votre solde, votre statut et votre historique apparaîtront ici.
+              {{ t('engagement.page.vide_detail') }}
             </p>
           </div>
 
@@ -135,10 +137,10 @@ const baremeParCategorie = computed(() => {
                   <span class="text-af-corps">
                     {{ a.libelle }}
                     <span v-if="a.seuil_declencheur" class="text-af-atone">
-                      (à partir de {{ a.seuil_declencheur }})
+                      {{ t('engagement.page.a_partir_de', { n: a.seuil_declencheur }) }}
                     </span>
                   </span>
-                  <span class="shrink-0 font-bold text-af-vert">+{{ a.points }}</span>
+                  <span class="shrink-0 font-bold text-af-vert">+{{ formaterNombre(a.points) }}</span>
                 </li>
               </ul>
             </li>

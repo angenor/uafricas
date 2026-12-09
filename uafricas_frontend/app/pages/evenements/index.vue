@@ -12,33 +12,36 @@
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Forum : Événements & rencontres | AfricanS',
+  title: () => t('evenements.forum.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Codi-Moi, Afrolang et Africalive : les trois espaces de rencontre de la plateforme.',
+      content: () => t('evenements.forum.meta_description'),
     }],
 })
 
 const decouverteOuverte = ref(false)
 
+// `description` (et le titre non-marque) : clés i18n traduites à l'affichage
 const ESPACES = [
   {
     titre: 'Codi-Moi',
-    description: 'Codifier et transmettre les savoirs africains, éducation, santé, agriculture.',
+    description: 'evenements.forum.espaces.codimoi',
     image: '/images/africans/heros/hero-codimoi.jpg',
     vers: '/codi-moi',
   },
   {
     titre: 'Afrolang',
-    description: 'Découvrez les langues et cultures africaines à travers notre programme linguistique.',
+    description: 'evenements.forum.espaces.afrolang',
     image: '/images/africans/heros/hero-afrolang.jpg',
     vers: '/afrolang',
   },
   {
-    titre: 'Événements & ateliers',
-    description: 'Participez aux événements culturels, ateliers et rencontres de la communauté.',
+    titre: 'evenements.forum.espaces.evenements_titre',
+    description: 'evenements.forum.espaces.evenements',
     image: '/images/even1.png',
     vers: '/evenements/liste',
   }]
@@ -48,19 +51,19 @@ const ESPACES = [
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Forum"
-        sous-titre="Événements & rencontres"
+        :titre="t('evenements.forum.titre')"
+        :sous-titre="t('evenements.forum.sous_titre')"
         image="/images/even1.png"
-        aide="C'est quoi Africalive ?"
+        :aide="t('evenements.forum.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Forum' }]">
+      <AfricansFilAriane :segments="[{ libelle: t('evenements.forum.titre') }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-calendar-days" vers="/evenements/liste">
-            Voir les événements
+            {{ t('evenements.forum.voir_evenements') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -81,10 +84,10 @@ const ESPACES = [
           />
         </div>
         <div class="flex flex-1 flex-col gap-2 p-4">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ espace.titre }}</h2>
-          <p class="text-[14px]/[1.4] text-af-corps">{{ espace.description }}</p>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ espace.titre.startsWith('evenements.') ? t(espace.titre) : espace.titre }}</h2>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ t(espace.description) }}</p>
           <span class="mt-auto flex items-center gap-2 pt-2 text-[14px]/[1.4] font-bold text-af-chocolat">
-            Découvrir
+            {{ t('evenements.forum.decouvrir') }}
             <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition group-hover:translate-x-1" />
           </span>
         </div>

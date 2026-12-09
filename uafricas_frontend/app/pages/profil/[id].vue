@@ -18,6 +18,8 @@ const { obtenirEtatRelation } = useAmis()
 const { demanderOuverture } = useMessagerie()
 const { obtenirBadgesPublics } = useEngagement()
 const userStore = useUserStore()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 // Badges obtenus, affichés publiquement à côté du badge de statut (FR-014).
 // Aucun solde ni journal n'est exposé ici : le détail chiffré reste privé.
@@ -90,10 +92,10 @@ const soumettrePartage = async (legende: string) => {
   try {
     const res = await partagerProfil(id, legende || undefined)
     if (res) modalPartageRef.value?.setSuccess()
-    else modalPartageRef.value?.setError('Erreur lors du partage. Veuillez réessayer.')
+    else modalPartageRef.value?.setError(t('profil.fiche.erreur_partage'))
   }
   catch (e: any) {
-    modalPartageRef.value?.setError(e?.message || 'Erreur lors du partage.')
+    modalPartageRef.value?.setError(e?.message || t('profil.fiche.erreur_partage'))
   }
 }
 
@@ -105,16 +107,16 @@ const soumettreSignalement = async (payload: { motif: string, description: strin
     if (etat) {
       profilSignale.value = true
       const message = etat.deja_signale
-        ? 'Vous aviez déjà signalé ce profil.'
-        : 'Merci, votre signalement a été pris en compte.'
+        ? t('profil.fiche.deja_signale')
+        : t('profil.fiche.signalement_pris')
       modalSignalementRef.value?.setSuccess(message)
     }
     else {
-      modalSignalementRef.value?.setError('Erreur lors du signalement. Veuillez réessayer.')
+      modalSignalementRef.value?.setError(t('profil.fiche.erreur_signalement'))
     }
   }
   catch (e: any) {
-    modalSignalementRef.value?.setError(e?.message || 'Erreur lors du signalement.')
+    modalSignalementRef.value?.setError(e?.message || t('profil.fiche.erreur_signalement'))
   }
 }
 
@@ -178,10 +180,10 @@ const cadeauxRef = ref<{ rafraichir: () => void } | null>(null)
 
 const onglets = computed(() => {
   const items: Array<{ id: 'apropos' | 'biblio' | 'expert', label: string, icon: string }> = [
-    { id: 'apropos', label: 'À propos', icon: 'fa-solid fa-user' },
+    { id: 'apropos', label: t('profil.fiche.onglets.apropos'), icon: 'fa-solid fa-user' },
   ]
-  if (estBiblio.value) items.push({ id: 'biblio', label: 'Bibliothèque Humaine', icon: 'fa-solid fa-book-open' })
-  if (estExpert.value) items.push({ id: 'expert', label: 'Expertise', icon: 'fa-solid fa-briefcase' })
+  if (estBiblio.value) items.push({ id: 'biblio', label: t('profil.badges.biblio'), icon: 'fa-solid fa-book-open' })
+  if (estExpert.value) items.push({ id: 'expert', label: t('profil.fiche.onglets.expertise'), icon: 'fa-solid fa-briefcase' })
   return items
 })
 
@@ -189,7 +191,7 @@ useHead({
   title: computed(() =>
     profil.value
       ? `${profil.value.prenom} ${profil.value.nom} | AfricanS`
-      : 'Profil | AfricanS',
+      : t('profil.fiche.titre_page_defaut'),
   ),
 })
 
@@ -201,7 +203,7 @@ const photoComplete = computed(() => {
 
 const dateInscriptionFormatee = computed(() => {
   if (!profil.value?.dateInscription) return ''
-  return new Date(profil.value.dateInscription).toLocaleDateString('fr-FR', {
+  return formaterDate(profil.value.dateInscription, {
     month: 'long',
     year: 'numeric',
   })
@@ -246,7 +248,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="profil ? `${profil.prenom} ${profil.nom}` : 'Profil'"
+        :titre="profil ? `${profil.prenom} ${profil.nom}` : $t('profil.fiche.profil')"
         :sous-titre="profil?.fonction || undefined"
       />
     </template>
@@ -254,12 +256,12 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Communauté', vers: '/profil' },
-          { libelle: profil ? `${profil.prenom} ${profil.nom}` : 'Profil' }]"
+          { libelle: $t('profil.annuaire.titre'), vers: '/profil' },
+          { libelle: profil ? `${profil.prenom} ${profil.nom}` : $t('profil.fiche.profil') }]"
       >
         <template v-if="estMoi" #action>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-user-pen" vers="/mon-compte/profil">
-            Modifier mon profil
+            {{ $t('profil.fiche.modifier_mon_profil') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -272,12 +274,12 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
 
     <div v-else-if="!profil" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Profil introuvable</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ $t('profil.fiche.introuvable') }}</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
-        Ce profil n'existe pas ou n'est pas visible publiquement.
+        {{ $t('profil.fiche.introuvable_texte') }}
       </p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-users" vers="/profil">
-        Retour à l'annuaire
+        {{ $t('profil.fiche.retour_annuaire') }}
       </AfricansBouton>
     </div>
 
@@ -296,8 +298,8 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
           </p>
 
           <div v-if="estBiblio || estExpert" class="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
-            <AfricansEtiquette v-if="estExpert" ton="vert">Expert</AfricansEtiquette>
-            <AfricansEtiquette v-if="estBiblio">Bibliothèque humaine</AfricansEtiquette>
+            <AfricansEtiquette v-if="estExpert" ton="vert">{{ $t('profil.badges.expert') }}</AfricansEtiquette>
+            <AfricansEtiquette v-if="estBiblio">{{ $t('profil.badges.biblio') }}</AfricansEtiquette>
           </div>
 
           <!--
@@ -325,7 +327,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             </span>
             <span v-if="dateInscriptionFormatee" class="flex items-center gap-1.5 text-af-atone">
               <font-awesome-icon icon="fa-solid fa-calendar" />
-              Membre depuis {{ dateInscriptionFormatee }}
+              {{ $t('profil.fiche.membre_depuis', { date: dateInscriptionFormatee }) }}
             </span>
           </div>
         </div>
@@ -343,7 +345,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
         <div class="p-6">
           <!-- À propos -->
           <div v-if="ongletActif === 'apropos'" class="flex flex-col gap-3">
-            <h2 class="text-[17px]/[1.4] font-bold">À propos</h2>
+            <h2 class="text-[17px]/[1.4] font-bold">{{ $t('profil.fiche.onglets.apropos') }}</h2>
             <p
               v-if="membre?.biographie || biblio?.biographie || expert?.expertiseInfo.biographie"
               class="text-[14px]/[1.6] whitespace-pre-line text-af-corps"
@@ -351,7 +353,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
               {{ membre?.biographie || biblio?.biographie || expert?.expertiseInfo.biographie }}
             </p>
             <p v-else class="text-[14px]/[1.4] text-af-atone">
-              {{ estMoi ? "Vous n'avez pas encore renseigné de biographie." : 'Aucune biographie disponible.' }}
+              {{ estMoi ? $t('profil.fiche.bio_vide_moi') : $t('profil.fiche.bio_vide') }}
             </p>
             <AfricansBouton
               v-if="estMoi && !membre?.biographie"
@@ -360,7 +362,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
               icone="fa-solid fa-pen"
               vers="/mon-compte/profil"
             >
-              Compléter mon profil
+              {{ $t('profil.fiche.completer') }}
             </AfricansBouton>
           </div>
 
@@ -368,13 +370,13 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
           <div v-else-if="ongletActif === 'biblio' && biblio" class="flex flex-col gap-5">
             <h2 class="flex items-center gap-2 text-[17px]/[1.4] font-bold">
               <font-awesome-icon icon="fa-solid fa-book-open" class="text-af-chocolat" />
-              Bibliothèque humaine
+              {{ $t('profil.badges.biblio') }}
             </h2>
             <p class="text-[14px]/[1.6] whitespace-pre-line text-af-corps">{{ biblio.biographie }}</p>
 
             <div v-if="biblio.specialites.length > 0">
               <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">
-                Domaines d'expertise
+                {{ $t('profil.fiche.domaines_expertise') }}
               </h3>
               <div class="flex flex-wrap gap-2">
                 <AfricansEtiquette v-for="s in biblio.specialites" :key="s">{{ s }}</AfricansEtiquette>
@@ -388,17 +390,17 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
           <div v-else-if="ongletActif === 'expert' && expert" class="flex flex-col gap-5">
             <h2 class="flex items-center gap-2 text-[17px]/[1.4] font-bold">
               <font-awesome-icon icon="fa-solid fa-briefcase" class="text-af-vert" />
-              Profil expert
+              {{ $t('profil.fiche.profil_expert') }}
             </h2>
 
             <div class="grid gap-4 sm:grid-cols-3">
               <div class="rounded-[10px] bg-af-fond p-4">
-                <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Domaine</p>
+                <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.domaine') }}</p>
                 <p class="text-[14px]/[1.4] font-bold">{{ expert.expertiseInfo.domaine }}</p>
               </div>
               <div class="rounded-[10px] bg-af-fond p-4">
-                <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Expérience</p>
-                <p class="text-[14px]/[1.4] font-bold">{{ expert.expertiseInfo.nbAnneesExperience }} ans</p>
+                <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.experience') }}</p>
+                <p class="text-[14px]/[1.4] font-bold">{{ $t('profil.fiche.annees', expert.expertiseInfo.nbAnneesExperience) }}</p>
               </div>
               <ExpertsNotationExpert
                 :utilisateur-id="expert.id"
@@ -411,13 +413,13 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             </div>
 
             <div>
-              <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Biographie</h3>
+              <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.biographie') }}</h3>
               <p class="text-[14px]/[1.6] whitespace-pre-line text-af-corps">{{ expert.expertiseInfo.biographie }}</p>
             </div>
 
             <div v-if="expert.situationProfessionnelle.length > 0">
               <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">
-                Situation professionnelle
+                {{ $t('profil.fiche.situation_pro') }}
               </h3>
               <div class="flex flex-wrap gap-2">
                 <AfricansEtiquette v-for="s in expert.situationProfessionnelle" :key="s">{{ s }}</AfricansEtiquette>
@@ -425,7 +427,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             </div>
 
             <div v-if="expert.expertiseInfo.portfolio">
-              <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">Portfolio</h3>
+              <h3 class="mb-2 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.portfolio') }}</h3>
               <a
                 :href="expert.expertiseInfo.portfolio"
                 target="_blank"
@@ -445,16 +447,16 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
       <template v-if="profil">
       <!-- Sur son propre profil, ce panneau ne propose rien : il est remplacé
            par le raccourci d'édition, seule action qui ait un sens ici. -->
-      <AfricansPanneau v-if="estMoi" titre="Mon profil" icone="fa-solid fa-user">
+      <AfricansPanneau v-if="estMoi" :titre="$t('profil.annuaire.mon_profil')" icone="fa-solid fa-user">
         <p class="mb-4 text-[14px]/[1.4] text-af-corps">
-          Voici votre fiche telle que les autres membres la voient.
+          {{ $t('profil.fiche.apercu_moi') }}
         </p>
         <AfricansBouton pleine-largeur icone="fa-solid fa-user-pen" vers="/mon-compte/profil">
-          Modifier mon profil
+          {{ $t('profil.fiche.modifier_mon_profil') }}
         </AfricansBouton>
       </AfricansPanneau>
 
-      <AfricansPanneau v-else titre="Entrer en contact" icone="fa-solid fa-comments">
+      <AfricansPanneau v-else :titre="$t('profil.fiche.entrer_contact')" icone="fa-solid fa-comments">
         <div class="flex flex-col gap-3">
           <div v-if="peutAfficherAmitie" class="flex justify-center">
             <SocialBoutonAmitie :utilisateur-id="id" :etat="etatRelation" @update="(e: EtatRelation) => etatRelation = e" />
@@ -466,7 +468,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             :desactive="!peutEnvoyerMessage"
             @click="ouvrirMessagerie"
           >
-            Envoyer un message
+            {{ $t('profil.fiche.envoyer_message') }}
           </AfricansBouton>
 
           <AfricansBouton
@@ -476,24 +478,24 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             icone="fa-solid fa-video"
             @click="afficherModalRdv = true"
           >
-            Proposer un rendez-vous
+            {{ $t('profil.fiche.proposer_rdv') }}
           </AfricansBouton>
 
           <!-- Les deux mentions répondent à deux situations distinctes, que
                l'ancienne condition confondait. -->
           <p v-if="estVisiteurAnonyme" class="text-[12px]/[1.4] text-af-atone">
-            Connectez-vous pour échanger avec ce membre.
+            {{ $t('profil.fiche.connexion_pour_echanger') }}
           </p>
           <p v-else-if="!peutEnvoyerMessage" class="text-[12px]/[1.4] text-af-atone">
-            Vous devez être ami(e)s pour envoyer un message.
+            {{ $t('profil.fiche.amis_requis') }}
           </p>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="peutNoter" titre="Actions" icone="fa-solid fa-ellipsis">
+      <AfricansPanneau v-if="peutNoter" :titre="$t('profil.fiche.actions')" icone="fa-solid fa-ellipsis">
         <div class="flex flex-col gap-3">
           <AfricansBouton pleine-largeur variante="secondaire" icone="fa-solid fa-share-nodes" @click="afficherModalPartage = true">
-            Partager ce profil
+            {{ $t('profil.partager.titre') }}
           </AfricansBouton>
           <EngagementOffrirCadeauBouton
             type-objet="profil"
@@ -512,7 +514,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             @click="afficherModalSignalement = true"
           >
             <font-awesome-icon icon="fa-solid fa-flag" />
-            {{ profilSignale ? 'Profil signalé' : 'Signaler ce profil' }}
+            {{ profilSignale ? $t('profil.fiche.profil_signale') : $t('profil.signaler.titre') }}
           </button>
         </div>
       </AfricansPanneau>

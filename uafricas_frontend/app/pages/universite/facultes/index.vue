@@ -17,7 +17,9 @@ import { useFacultes, type Faculte } from '~/composables/useFacultes'
  */
 definePageMeta({ layout: false })
 
-useHead({ title: 'Facultés partenaires | Muniversa' })
+const { t } = useI18n()
+
+useHead({ title: () => t('universite.facultes.meta_titre') })
 
 const { listerFacultes, loading, erreur } = useFacultes()
 
@@ -31,9 +33,9 @@ const typeEcole = ref('')
 const seulementOuvertes = ref(false)
 
 const AUTRES_INUDA = [
-  { libelle: 'Formations', to: '/universite/formations', icone: 'fa-solid fa-graduation-cap' },
-  { libelle: 'Mon espace', to: '/universite/mon-espace', icone: 'fa-solid fa-user-graduate' },
-  { libelle: 'Africalive', to: '/evenements/liste', icone: 'fa-solid fa-calendar-days' },
+  { libelle: 'universite.accueil.sections.formations_titre', to: '/universite/formations', icone: 'fa-solid fa-graduation-cap' },
+  { libelle: 'universite.formations.mon_espace', to: '/universite/mon-espace', icone: 'fa-solid fa-user-graduate' },
+  { libelle: 'universite.formations.africalive', to: '/evenements/liste', icone: 'fa-solid fa-calendar-days' },
 ]
 
 const faculteSelectionnee = ref<Faculte | null>(null)
@@ -86,8 +88,8 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Nos facultés partenaires"
-        sous-titre="Les facultés qui collaborent avec Muniversa pour votre réussite académique"
+:titre="t('universite.facultes.titre')"
+        :sous-titre="t('universite.facultes.sous_titre')"
         image="/images/education.png"
       />
     </template>
@@ -97,12 +99,12 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
         :segments="[
           { libelle: 'Mindshiftlab', vers: '/mindshiftlab' },
           { libelle: 'Muniversa', vers: '/universite' },
-          { libelle: 'Facultés' },
+          { libelle: t('universite.accueil.sections.facultes_titre') },
         ]"
       >
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            {{ total }} faculté{{ total > 1 ? 's' : '' }}
+            {{ t('universite.facultes.compteur', total) }}
           </p>
         </template>
       </AfricansFilAriane>
@@ -115,7 +117,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
         <span class="min-w-0 flex-1">{{ erreur }}</span>
-        <button type="button" class="shrink-0 font-bold underline" @click="charger">Réessayer</button>
+        <button type="button" class="shrink-0 font-bold underline" @click="charger">{{ t('commun.actions.reessayer') }}</button>
       </div>
 
       <div v-if="loading" class="grid gap-5 sm:grid-cols-2">
@@ -145,7 +147,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
               v-if="faculte.accepteNouveauxInscrits"
               class="absolute top-3 right-3 rounded bg-af-vert px-3 py-1 text-[12px]/[1.4] font-bold text-white"
             >
-              Inscriptions ouvertes
+              {{ t('universite.formation.statuts.inscriptions_ouvertes') }}
             </span>
           </div>
 
@@ -171,14 +173,14 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
 
             <div class="mt-auto flex flex-wrap items-center gap-3 pt-2">
               <AfricansBouton variante="secondaire" icone="fa-solid fa-circle-info" @click="voirDetail(faculte)">
-                En savoir plus
+                {{ t('commun.actions.en_savoir_plus') }}
               </AfricansBouton>
               <AfricansBouton
                 :desactive="!faculte.accepteNouveauxInscrits"
                 icone="fa-solid fa-paper-plane"
                 @click="faculteSelectionnee = faculte"
               >
-                {{ faculte.accepteNouveauxInscrits ? 'Manifester mon intérêt' : 'Inscriptions fermées' }}
+                {{ faculte.accepteNouveauxInscrits ? t('universite.faculte.manifester_interet') : t('universite.facultes.inscriptions_fermees') }}
               </AfricansBouton>
             </div>
           </div>
@@ -190,7 +192,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-building-columns" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ aucunFiltreActif ? 'Aucune faculté partenaire pour le moment' : 'Aucune faculté ne correspond à vos critères' }}
+          {{ aucunFiltreActif ? t('universite.facultes.aucune') : t('universite.facultes.aucune_critere') }}
         </p>
         <AfricansBouton
           v-if="!aucunFiltreActif"
@@ -199,35 +201,35 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
           icone="fa-solid fa-rotate-left"
           @click="reinitialiser"
         >
-          Réinitialiser les filtres
+          {{ t('universite.filtres.reinitialiser') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansRecherche v-model="recherche" placeholder="Nom, acronyme, domaine…" />
+      <AfricansRecherche v-model="recherche" :placeholder="t('universite.facultes.recherche_placeholder')" />
 
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
+      <AfricansPanneau :titre="t('universite.formations.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiser">
         <div class="flex flex-col gap-4">
-          <AfricansChamp v-model="domaineSelectionne" libelle="Domaine d'études" type="select">
-            <option value="">Tous les domaines</option>
+          <AfricansChamp v-model="domaineSelectionne" :libelle="t('universite.facultes.domaine')" type="select">
+            <option value="">{{ t('universite.facultes.tous_domaines') }}</option>
             <option v-for="d in domaines" :key="d" :value="d">{{ d }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="typeEcole" libelle="Type d'établissement" type="select">
-            <option value="">Tous les types</option>
-            <option value="publique">Public</option>
-            <option value="privee">Privé</option>
+          <AfricansChamp v-model="typeEcole" :libelle="t('universite.facultes.type_etablissement')" type="select">
+            <option value="">{{ t('universite.facultes.tous_types') }}</option>
+            <option value="publique">{{ t('universite.facultes.public') }}</option>
+            <option value="privee">{{ t('universite.facultes.prive') }}</option>
           </AfricansChamp>
 
           <label class="flex items-center gap-3 text-[14px]/[1.4] text-af-corps">
             <input v-model="seulementOuvertes" type="checkbox" class="size-4 accent-af-chocolat" />
-            Inscriptions ouvertes uniquement
+            {{ t('universite.facultes.ouvertes_uniquement') }}
           </label>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Aussi dans Muniversa" icone="fa-solid fa-graduation-cap">
+      <AfricansPanneau :titre="t('universite.formations.aussi')" icone="fa-solid fa-graduation-cap">
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_INUDA" :key="lien.to">
             <NuxtLink
@@ -235,7 +237,7 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
               class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:bg-af-chocolat/[0.07] hover:text-af-chocolat"
             >
               <font-awesome-icon :icon="lien.icone" class="size-5 shrink-0" />
-              {{ lien.libelle }}
+              {{ t(lien.libelle) }}
             </NuxtLink>
           </li>
         </ul>
@@ -244,23 +246,21 @@ const voirDetail = (faculte: Faculte) => navigateTo(`/universite/facultes/${facu
 
     <AfricansModale
       :model-value="faculteSelectionnee !== null"
-      titre="Manifester mon intérêt"
+:titre="t('universite.faculte.manifester_interet')"
       icone="fa-solid fa-paper-plane"
       @update:model-value="faculteSelectionnee = null"
     >
-      <p v-if="faculteSelectionnee" class="text-[14px]/[1.5] text-af-corps">
-        Vous manifestez votre intérêt pour
-        <strong class="font-bold text-af-encre">{{ faculteSelectionnee.titre }}</strong>.
-      </p>
+      <i18n-t scope="global" v-if="faculteSelectionnee" keypath="universite.facultes.interet_pour" tag="p" class="text-[14px]/[1.5] text-af-corps">
+        <template #titre><strong class="font-bold text-af-encre">{{ faculteSelectionnee.titre }}</strong></template>
+      </i18n-t>
       <!-- Dit ce qui est : aucun endpoint ne reçoit encore cette manifestation.
            Un formulaire qui n'envoie rien serait pire qu'une annonce franche. -->
       <p class="mt-3 text-[14px]/[1.4] text-af-atone">
-        La candidature en ligne n'est pas encore ouverte. En attendant, contactez directement
-        l'établissement partenaire.
+        {{ t('universite.facultes.candidature_fermee') }}
       </p>
 
       <template #actions>
-        <AfricansBouton @click="faculteSelectionnee = null">J'ai compris</AfricansBouton>
+        <AfricansBouton @click="faculteSelectionnee = null">{{ t('universite.presentation.compris') }}</AfricansBouton>
       </template>
     </AfricansModale>
   </NuxtLayout>

@@ -26,12 +26,15 @@ defineProps<{
   enTete?: boolean
 }>()
 
-const familles: { cle: FamilleTele, libelle: string, icone: string }[] = [
+const { t } = useI18n()
+
+// Les deux premiers libellés sont des marques : jamais traduits.
+const familles = computed<{ cle: FamilleTele, libelle: string, icone: string }[]>(() => [
   { cle: 'international', libelle: 'Africans Télé International', icone: 'fa-solid fa-globe' },
   { cle: 'thematiques', libelle: 'Africans Thématique', icone: 'fa-solid fa-tags' },
-  { cle: 'territoires', libelle: 'Territoires', icone: 'fa-solid fa-earth-africa' },
-  { cle: 'direct', libelle: 'En direct', icone: '' },
-]
+  { cle: 'territoires', libelle: t('media.nav.territoires'), icone: 'fa-solid fa-earth-africa' },
+  { cle: 'direct', libelle: t('commun.etats.en_direct'), icone: '' },
+])
 
 const classePastille = (actif: boolean) => [
   'inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors',
@@ -47,7 +50,8 @@ const classePastille = (actif: boolean) => [
        un élément de la page, non comme un voile posé sur la vidéo. Défilement
        horizontal sous `sm` : la barre tient sur une ligne et ne mange pas la
        vedette sur les petits écrans. -->
-  <nav aria-label="Parcourir les chaînes" :class="enTete ? '' : 'max-w-6xl mx-auto px-4'">
+  <nav :aria-label="t('media.barre_filtres_tele.aria')"
+ :class="enTete ? '' : 'max-w-6xl mx-auto px-4'">
     <div
       class="flex flex-nowrap sm:flex-wrap items-center justify-start gap-2 sm:gap-3 overflow-x-auto rounded-2xl bg-linear-to-r from-black/85 via-af-chocolat/45 to-black/85 ring-1 ring-af-orange/35 backdrop-blur-md shadow-lg shadow-black/50 px-3 py-2.5"
       :class="enTete ? 'w-fit max-w-full' : 'sm:justify-center'"

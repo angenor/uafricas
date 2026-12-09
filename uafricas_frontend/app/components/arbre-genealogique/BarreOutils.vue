@@ -15,11 +15,13 @@ const emit = defineEmits<{
   'recherche-selectionne': [rattachementId: string]
 }>()
 
-const modes: { valeur: ModeVue; label: string; icone: string }[] = [
-  { valeur: 'complet', label: 'Vue complète', icone: 'sitemap' },
-  { valeur: 'ascendant', label: 'Ancêtres', icone: 'arrow-up' },
-  { valeur: 'descendant', label: 'Descendants', icone: 'arrow-down' },
-]
+const { t } = useI18n()
+
+const modes = computed<{ valeur: ModeVue; label: string; icone: string }[]>(() => [
+  { valeur: 'complet', label: t('arbre.modes.complet'), icone: 'sitemap' },
+  { valeur: 'ascendant', label: t('arbre.modes.ascendant'), icone: 'arrow-up' },
+  { valeur: 'descendant', label: t('arbre.modes.descendant'), icone: 'arrow-down' },
+])
 </script>
 
 <template>
@@ -51,7 +53,7 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
         <span class="flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 text-[10px] text-white">
           {{ nbBranchesIncompletes }}
         </span>
-        <span>branche{{ nbBranchesIncompletes > 1 ? 's' : '' }} à compléter</span>
+        <span>{{ t('arbre.barre_outils.branches_a_completer', nbBranchesIncompletes) }}</span>
       </div>
     </div>
 
@@ -70,7 +72,7 @@ const modes: { valeur: ModeVue; label: string; icone: string }[] = [
         @click="emit('reset-view')"
       >
         <font-awesome-icon :icon="['fas', 'compress-arrows-alt']" class="text-xs" />
-        <span class="max-sm:hidden">Réinitialiser</span>
+        <span class="max-sm:hidden">{{ t('commun.actions.reinitialiser') }}</span>
       </button>
     </div>
   </div>

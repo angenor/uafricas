@@ -7,7 +7,7 @@
     <div v-show="etapeCourante === 0" class="flex flex-col gap-6">
       <!-- Type d'opération -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2">Type d'annonce *</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.type_annonce') }} *</label>
         <div class="grid grid-cols-2 gap-3">
           <button
             v-for="t in typesEchange"
@@ -19,60 +19,60 @@
               : 'border-af-bordure text-af-corps hover:border-af-chocolat'"
             @click="form.typeEchange = t.value"
           >
-            {{ t.label }}
+            {{ $t(t.label) }}
           </button>
         </div>
       </div>
 
       <!-- Titre -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2" for="titre">Titre *</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2" for="titre">{{ $t('commun.general.titre') }} *</label>
         <input
           id="titre"
           v-model="form.titre"
           type="text"
           maxlength="350"
           class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
-          placeholder="Ex. : Vélo tout-terrain en bon état"
+          :placeholder="$t('marche.form.titre_placeholder')"
         />
       </div>
 
       <!-- Description -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2" for="description">Description *</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2" for="description">{{ $t('commun.general.description') }} *</label>
         <textarea
           id="description"
           v-model="form.description"
           rows="4"
           class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
-          placeholder="Décrivez l'article, son état, les détails utiles…"
+          :placeholder="$t('marche.form.description_placeholder')"
         ></textarea>
       </div>
 
       <!-- Catégorie + Condition -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="categorie">Catégorie *</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="categorie">{{ $t('marche.form.categorie') }} *</label>
           <select
             id="categorie"
             v-model="form.categorieId"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
           >
-            <option value="" disabled>Choisir une catégorie</option>
+            <option value="" disabled>{{ $t('marche.form.choisir_categorie') }}</option>
             <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.nom }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="condition">État de l'article</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="condition">{{ $t('marche.form.etat_article') }}</label>
           <select
             id="condition"
             v-model="form.conditionArticle"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
           >
-            <option value="non_applicable">Non applicable</option>
-            <option value="neuf">Neuf</option>
-            <option value="occasion">Occasion</option>
-            <option value="reconditionne">Reconditionné</option>
+            <option value="non_applicable">{{ $t('marche.conditions.non_applicable') }}</option>
+            <option value="neuf">{{ $t('marche.conditions.neuf') }}</option>
+            <option value="occasion">{{ $t('marche.conditions.occasion') }}</option>
+            <option value="reconditionne">{{ $t('marche.conditions.reconditionne') }}</option>
           </select>
         </div>
       </div>
@@ -81,27 +81,27 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-semibold text-af-corps mb-2" for="secteur">
-            Secteur d'activité <span class="text-af-atone-2 font-normal">(facultatif)</span>
+            {{ $t('marche.form.secteur') }} <span class="text-af-atone-2 font-normal">({{ $t('marche.form.facultatif') }})</span>
           </label>
           <select
             id="secteur"
             v-model="form.secteurId"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
           >
-            <option value="">Aucun secteur</option>
+            <option value="">{{ $t('marche.form.aucun_secteur') }}</option>
             <option v-for="s in secteurs" :key="s.id" :value="s.id">{{ s.nom }}</option>
-            <option value="autre">Autre (préciser)…</option>
+            <option value="autre">{{ $t('marche.form.secteur_autre') }}</option>
           </select>
         </div>
         <div v-if="form.secteurId === 'autre'">
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="secteur-autre">Préciser le secteur</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="secteur-autre">{{ $t('marche.form.preciser_secteur') }}</label>
           <input
             id="secteur-autre"
             v-model="form.secteurAutre"
             type="text"
             maxlength="200"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
-            placeholder="Ex. : Mines, Tourisme…"
+            :placeholder="$t('marche.form.secteur_placeholder')"
           />
         </div>
       </div>
@@ -111,7 +111,7 @@
       <!-- Prix (vente uniquement) -->
       <div v-if="form.typeEchange === 'Vente'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-1">
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="prix">Prix *</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="prix">{{ $t('marche.form.prix') }} *</label>
           <input
             id="prix"
             v-model.number="form.prix"
@@ -123,19 +123,19 @@
           />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="devise">Devise</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="devise">{{ $t('marche.form.devise') }}</label>
           <select
             id="devise"
             v-model="form.devise"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
           >
-            <option v-for="d in devises" :key="d.value" :value="d.value">{{ d.label }} ({{ d.symbol }})</option>
+            <option v-for="d in devises" :key="d.value" :value="d.value">{{ $t(d.label) }} ({{ d.symbol }})</option>
           </select>
         </div>
         <div class="flex items-end">
           <label class="inline-flex items-center gap-2 text-sm text-af-corps pb-2.5 cursor-pointer">
             <input v-model="form.prixNegociable" type="checkbox" class="rounded border-af-bordure text-af-vert focus:ring-af-vert" />
-            Prix négociable
+            {{ $t('marche.form.prix_negociable') }}
           </label>
         </div>
       </div>
@@ -143,29 +143,29 @@
       <!-- Localisation + quantité -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="ville">Ville</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="ville">{{ $t('marche.form.ville') }}</label>
           <input
             id="ville"
             v-model="form.ville"
             type="text"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
-            placeholder="Ex. : Dakar"
+            :placeholder="$t('marche.form.ville_placeholder')"
           />
         </div>
         <div class="md:col-span-2">
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="adresse">Adresse (facultative)</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="adresse">{{ $t('marche.form.adresse_facultative') }}</label>
           <input
             id="adresse"
             v-model="form.adresse"
             type="text"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
-            placeholder="Quartier, point de repère…"
+            :placeholder="$t('marche.form.adresse_placeholder')"
           />
         </div>
       </div>
 
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2" for="quantite">Quantité disponible</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2" for="quantite">{{ $t('marche.form.quantite') }}</label>
         <input
           id="quantite"
           v-model.number="form.quantite"
@@ -177,18 +177,18 @@
 
       <!-- Territoires ciblés -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2">Territoires ciblés</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.territoires_cibles') }}</label>
         <div class="space-y-3 max-h-72 overflow-y-auto p-3 border border-af-bordure rounded-lg">
           <!-- Bloc Afrique -->
           <div>
             <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-semibold uppercase tracking-wide text-af-vert">Afrique</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-af-vert">{{ $t('marche.form.afrique') }}</p>
               <button
                 type="button"
                 class="text-xs font-medium text-af-vert hover:underline"
                 @click="basculerTousAfrique"
               >
-                {{ toutAfriqueSelectionne ? 'Tout désélectionner' : "Toute l'Afrique" }}
+                {{ toutAfriqueSelectionne ? $t('marche.form.tout_deselectionner') : $t('marche.form.toute_afrique') }}
               </button>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -201,20 +201,20 @@
                   : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
               >
                 <input type="checkbox" class="hidden" :value="terr.id" v-model="form.paysIds" />
-                {{ terr.nom }}
+                {{ terr.nomAffiche }}
               </label>
             </div>
           </div>
           <!-- Bloc hors Afrique -->
           <div class="pt-2 border-t border-af-bordure">
             <div class="flex items-center justify-between mb-2">
-              <p class="text-xs font-semibold uppercase tracking-wide text-af-atone">Hors Afrique</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-af-atone">{{ $t('marche.form.hors_afrique') }}</p>
               <button
                 type="button"
                 class="text-xs font-medium text-af-vert hover:underline"
                 @click="basculerTousHorsAfrique"
               >
-                {{ toutHorsAfriqueSelectionne ? 'Tout désélectionner' : 'Tout Hors Afrique' }}
+                {{ toutHorsAfriqueSelectionne ? $t('marche.form.tout_deselectionner') : $t('marche.form.tout_hors_afrique') }}
               </button>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -227,7 +227,7 @@
                   : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
               >
                 <input type="checkbox" class="hidden" :value="terr.id" v-model="form.paysIds" />
-                {{ terr.nom }}
+                {{ terr.nomAffiche }}
               </label>
             </div>
           </div>
@@ -238,11 +238,11 @@
     <div v-show="etapeCourante === 2" class="flex flex-col gap-6">
       <!-- Photos existantes (mode édition) -->
       <div v-if="mode === 'edition' && photosExistantes.length > 0">
-        <label class="block text-sm font-semibold text-af-corps mb-2">Photos actuelles</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.photos_actuelles') }}</label>
         <div class="flex flex-wrap gap-3">
           <div v-for="media in photosExistantes" :key="media.id" class="relative w-24 h-24 rounded-lg overflow-hidden border border-af-bordure">
             <img :src="media.media_url" :alt="form.titre" class="w-full h-full object-cover" />
-            <span v-if="media.est_principale" class="absolute bottom-0 inset-x-0 bg-af-vert/90 text-white text-[10px] text-center py-0.5">Principale</span>
+            <span v-if="media.est_principale" class="absolute bottom-0 inset-x-0 bg-af-vert/90 text-white text-[10px] text-center py-0.5">{{ $t('marche.form.principale') }}</span>
             <button
               type="button"
               class="absolute top-1 right-1 w-6 h-6 bg-af-live/90 text-white rounded-full flex items-center justify-center text-xs hover:bg-af-live"
@@ -257,8 +257,8 @@
       <!-- Ajout de photos -->
       <div>
         <label class="block text-sm font-semibold text-af-corps mb-2">
-          {{ mode === 'edition' ? 'Ajouter des photos' : 'Photos *' }}
-          <span class="font-normal text-af-atone-2">(JPEG/PNG/WebP, max 3 Mo, {{ MAX_PHOTOS }} au total)</span>
+          {{ mode === 'edition' ? $t('marche.form.ajouter_photos') : $t('marche.form.photos') + ' *' }}
+          <span class="font-normal text-af-atone-2">{{ $t('marche.form.photos_aide', { n: MAX_PHOTOS }) }}</span>
         </label>
         <input
           ref="inputFichier"
@@ -270,7 +270,7 @@
         />
         <div v-if="apercus.length > 0" class="flex flex-wrap gap-3 mt-3">
           <div v-for="(ap, i) in apercus" :key="i" class="relative w-24 h-24 rounded-lg overflow-hidden border border-af-bordure">
-            <img :src="ap" alt="aperçu" class="w-full h-full object-cover" />
+            <img :src="ap" :alt="$t('marche.form.apercu')" class="w-full h-full object-cover" />
             <button
               type="button"
               class="absolute top-1 right-1 w-6 h-6 bg-af-live/90 text-white rounded-full flex items-center justify-center text-xs hover:bg-af-live"
@@ -286,7 +286,7 @@
     <div v-show="etapeCourante === 3" class="flex flex-col gap-6">
       <!-- Type d'annonceur -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2">Vous publiez en tant que</label>
+        <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.publiez_en_tant_que') }}</label>
         <div class="grid grid-cols-2 gap-3">
           <label
             class="flex items-start gap-2 p-3 rounded-lg border cursor-pointer transition-all"
@@ -296,8 +296,8 @@
           >
             <input type="radio" value="particulier" v-model="form.typeAnnonceur" class="mt-0.5 accent-af-vert" />
             <span>
-              <span class="block text-sm font-medium text-af-encre">En mon nom propre</span>
-              <span class="block text-xs text-af-atone">Contact révélé sur demande</span>
+              <span class="block text-sm font-medium text-af-encre">{{ $t('marche.form.nom_propre') }}</span>
+              <span class="block text-xs text-af-atone">{{ $t('marche.form.nom_propre_aide') }}</span>
             </span>
           </label>
           <label
@@ -308,8 +308,8 @@
           >
             <input type="radio" value="entreprise" v-model="form.typeAnnonceur" class="mt-0.5 accent-af-vert" />
             <span>
-              <span class="block text-sm font-medium text-af-encre">Au nom d'une entreprise</span>
-              <span class="block text-xs text-af-atone">Coordonnées affichées publiquement</span>
+              <span class="block text-sm font-medium text-af-encre">{{ $t('marche.form.entreprise') }}</span>
+              <span class="block text-xs text-af-atone">{{ $t('marche.form.entreprise_aide') }}</span>
             </span>
           </label>
         </div>
@@ -318,18 +318,18 @@
       <!-- Coordonnées de l'entreprise (affichées publiquement) -->
       <div v-if="form.typeAnnonceur === 'entreprise'" class="space-y-3 p-4 rounded-lg border border-af-bordure bg-af-fond">
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-1">Nom de l'entreprise <span class="text-af-live">*</span></label>
+          <label class="block text-sm font-semibold text-af-corps mb-1">{{ $t('marche.form.nom_entreprise') }} <span class="text-af-live">*</span></label>
           <input
             v-model="form.nomEntreprise"
             type="text"
             maxlength="200"
-            placeholder="Ex : Sahel Distribution SARL"
+            :placeholder="$t('marche.form.nom_entreprise_placeholder')"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
           />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-sm font-semibold text-af-corps mb-1">Téléphone</label>
+            <label class="block text-sm font-semibold text-af-corps mb-1">{{ $t('marche.form.telephone') }}</label>
             <input
               v-model="form.contactTelephone"
               type="tel"
@@ -339,23 +339,23 @@
             />
           </div>
           <div>
-            <label class="block text-sm font-semibold text-af-corps mb-1">E-mail</label>
+            <label class="block text-sm font-semibold text-af-corps mb-1">{{ $t('marche.form.email') }}</label>
             <input
               v-model="form.contactEmail"
               type="email"
               maxlength="255"
-              placeholder="contact@entreprise.com"
+              :placeholder="$t('marche.form.email_placeholder')"
               class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
             />
           </div>
         </div>
         <div>
-          <label class="block text-sm font-semibold text-af-corps mb-1">Adresse</label>
+          <label class="block text-sm font-semibold text-af-corps mb-1">{{ $t('marche.form.adresse') }}</label>
           <input
             v-model="form.contactAdresse"
             type="text"
             maxlength="300"
-            placeholder="Adresse de l'entreprise"
+            :placeholder="$t('marche.form.adresse_entreprise_placeholder')"
             class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert"
           />
         </div>
@@ -363,7 +363,7 @@
 
       <!-- Site web ou page réseau social (facultatif) -->
       <div>
-        <label class="block text-sm font-semibold text-af-corps mb-2">Site web ou page réseau social <span class="text-af-atone-2 font-normal">(facultatif)</span></label>
+        <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.site_web') }} <span class="text-af-atone-2 font-normal">({{ $t('marche.form.facultatif') }})</span></label>
         <input
           v-model="form.siteWebUrl"
           type="url"
@@ -386,7 +386,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="$emit('cancel')"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
 
       <AfricansBouton
@@ -396,7 +396,7 @@
         class="ml-auto"
         @click="etapeCourante -= 1"
       >
-        Précédent
+        {{ $t('commun.actions.precedent') }}
       </AfricansBouton>
 
       <AfricansBouton
@@ -405,7 +405,7 @@
         :class="etapeCourante === 0 && 'ml-auto'"
         @click="suivant"
       >
-        Suivant
+        {{ $t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -414,7 +414,7 @@
         :tourne="enCours"
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        {{ mode === 'edition' ? 'Enregistrer' : 'Publier' }}
+        {{ mode === 'edition' ? $t('commun.actions.enregistrer') : $t('commun.actions.publier') }}
       </AfricansBouton>
     </div>
   </form>
@@ -449,6 +449,8 @@ const emit = defineEmits<{
   (e: 'cancel'): void
 }>()
 
+const { t } = useI18n()
+
 const MAX_PHOTOS = 5
 const TAILLE_MAX = 3 * 1024 * 1024
 const TYPES_MIME = ['image/jpeg', 'image/png', 'image/webp']
@@ -462,8 +464,14 @@ const { listerCategories, listerSecteurs, listerTerritoires, creerAnnonce, modif
 const categories = ref<CategorieAnnonceAPI[]>([])
 const secteurs = ref<SecteurAnnonceAPI[]>([])
 const territoires = ref<PaysAPI[]>([])
-const territoiresAfrique = computed(() => territoires.value.filter(t => t.continent === 'Afrique'))
-const territoiresHorsAfrique = computed(() => territoires.value.filter(t => t.continent !== 'Afrique'))
+// Nom affiché localisé (code ISO2 du référentiel), tri sur ce nom ; la valeur reste l'id.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const territoiresLocalises = computed(() => territoires.value
+  .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom, p.code_iso2) }))
+  .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value)))
+const territoiresAfrique = computed(() => territoiresLocalises.value.filter(t => t.continent === 'Afrique'))
+const territoiresHorsAfrique = computed(() => territoiresLocalises.value.filter(t => t.continent !== 'Afrique'))
 
 // Sélection rapide des territoires (un seul clic par bloc)
 const toutAfriqueSelectionne = computed(
@@ -531,15 +539,15 @@ const onFichiersSelectionnes = (e: Event) => {
   const fichiers = Array.from(cible.files ?? [])
   for (const f of fichiers) {
     if (!TYPES_MIME.includes(f.type)) {
-      erreurForm.value = `Format non autorisé : ${f.name} (JPEG, PNG ou WebP uniquement).`
+      erreurForm.value = t('marche.form.erreurs.format', { nom: f.name })
       continue
     }
     if (f.size > TAILLE_MAX) {
-      erreurForm.value = `Photo trop volumineuse : ${f.name} (max 3 Mo).`
+      erreurForm.value = t('marche.form.erreurs.taille', { nom: f.name })
       continue
     }
     if (totalPhotos.value >= MAX_PHOTOS) {
-      erreurForm.value = `Maximum ${MAX_PHOTOS} photos par annonce.`
+      erreurForm.value = t('marche.form.erreurs.max_photos', { n: MAX_PHOTOS })
       break
     }
     nouvellesPhotos.value.push(f)
@@ -560,16 +568,16 @@ const retirerPhotoExistante = async (mediaId: string) => {
   if (ok) {
     photosExistantes.value = photosExistantes.value.filter(m => m.id !== mediaId)
   } else {
-    erreurForm.value = erreur.value || 'Impossible de retirer la photo.'
+    erreurForm.value = erreur.value || t('marche.form.erreurs.retirer_photo')
   }
 }
 
-const ETAPES = [
-  { titre: "L'annonce" },
-  { titre: 'Prix & lieu' },
-  { titre: 'Photos' },
-  { titre: 'Vous' },
-] as const
+const ETAPES = computed(() => [
+  { titre: t('marche.form.etapes.annonce') },
+  { titre: t('marche.form.etapes.prix_lieu') },
+  { titre: t('marche.form.etapes.photos') },
+  { titre: t('marche.form.etapes.vous') },
+])
 const etapeCourante = ref(0)
 
 /**
@@ -580,27 +588,27 @@ const etapeCourante = ref(0)
 const manqueEtape = (i: number): string | null => {
   switch (i) {
     case 0:
-      if (form.titre.trim().length < 3) return 'Le titre doit contenir au moins 3 caractères.'
-      if (form.description.trim().length < 10) return 'La description doit contenir au moins 10 caractères.'
-      if (!form.categorieId) return 'Veuillez choisir une catégorie.'
+      if (form.titre.trim().length < 3) return t('marche.form.erreurs.titre_court')
+      if (form.description.trim().length < 10) return t('marche.form.erreurs.description_courte')
+      if (!form.categorieId) return t('marche.form.erreurs.categorie')
       return null
     case 1:
       if (form.typeEchange === 'Vente' && (!form.prix || form.prix <= 0)) {
-        return 'Un prix supérieur à 0 est requis pour une vente.'
+        return t('marche.form.erreurs.prix')
       }
       return null
     case 2:
       // En édition, les photos déjà en ligne suffisent.
       if (props.mode === 'creation' && nouvellesPhotos.value.length === 0) {
-        return 'Au moins une photo est requise.'
+        return t('marche.form.erreurs.photo_requise')
       }
       return null
     case 3:
       if (form.typeAnnonceur === 'entreprise' && !form.nomEntreprise?.trim()) {
-        return "Le nom de l'entreprise est requis."
+        return t('marche.form.erreurs.nom_entreprise')
       }
       if (form.siteWebUrl?.trim() && !/^https?:\/\//i.test(form.siteWebUrl.trim())) {
-        return 'Le lien doit commencer par http:// ou https://.'
+        return t('marche.form.erreurs.lien')
       }
       return null
     default:
@@ -615,11 +623,11 @@ const suivant = () => {
     return
   }
   erreurForm.value = null
-  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.length - 1)
+  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.value.length - 1)
 }
 
 const valider = (): boolean => {
-  for (let i = 0; i < ETAPES.length; i++) {
+  for (let i = 0; i < ETAPES.value.length; i++) {
     const manque = manqueEtape(i)
     if (manque) {
       erreurForm.value = manque
@@ -642,7 +650,7 @@ const soumettre = async () => {
     if (detail) {
       emit('success', detail)
     } else {
-      erreurForm.value = erreur.value || "Une erreur s'est produite."
+      erreurForm.value = erreur.value || t('marche.form.erreurs.generique')
     }
   } finally {
     enCours.value = false

@@ -22,17 +22,20 @@ import { promotionValeurCards } from '~/mocks/promotion-valeur'
 definePageMeta({ layout: false })
 
 /** Les trois autres portes d'entrée du carrefour Africa-culture. */
+const { t } = useI18n()
+
+// `libelle` = clé de traduction.
 const AUTRES_ENTREES = [
-  { libelle: 'Expertise de la diaspora', to: '/experts', icone: 'fa-solid fa-user-tie' },
-  { libelle: 'Opportunités en Afrique', to: '/opportunite-afrique', icone: 'fa-solid fa-earth-africa' },
-  { libelle: 'Échanges sabbatiques', to: '/echanges-sabbatiques', icone: 'fa-solid fa-right-left' }]
+  { libelle: 'divers.promotion.autres.experts', to: '/experts', icone: 'fa-solid fa-user-tie' },
+  { libelle: 'divers.promotion.autres.opportunites', to: '/opportunite-afrique', icone: 'fa-solid fa-earth-africa' },
+  { libelle: 'divers.promotion.autres.sabbatiques', to: '/echanges-sabbatiques', icone: 'fa-solid fa-right-left' }]
 
 useHead({
-  title: 'Promotion des Valeurs Africaines | AfricanS',
+  title: () => t('divers.promotion.titre_page'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les valeurs africaines et afro-descendantes à travers ForAfrica, Afrocult et Afromarket',
+      content: () => t('divers.promotion.meta_description'),
     },
   ],
 })
@@ -42,8 +45,8 @@ useHead({
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Promotion des Valeurs"
-        sous-titre="Valeurs africaines et afro-descendantes"
+        :titre="t('divers.promotion.titre')"
+        :sous-titre="t('divers.promotion.sous_titre')"
         image="/images/centre-culturel.jpg"
       />
     </template>
@@ -53,10 +56,10 @@ useHead({
         :segments="[
           { libelle: 'Africarise', vers: '/codi-moi' },
           { libelle: 'Africa-culture', vers: '/africa-culture' },
-          { libelle: 'Promotion des Valeurs' }]"
+          { libelle: t('divers.promotion.titre') }]"
       >
         <template #centre>
-          <p class="text-base font-bold text-af-encre">Trois façons de faire vivre notre héritage</p>
+          <p class="text-base font-bold text-af-encre">{{ t('divers.promotion.accroche') }}</p>
         </template>
       </AfricansFilAriane>
     </template>
@@ -80,16 +83,16 @@ useHead({
           <h2 class="text-[24px]/[1.3] font-bold text-af-encre transition group-hover:text-af-chocolat">
             {{ card.title }}
           </h2>
-          <p class="text-[14px]/[1.5] text-af-corps">{{ card.description }}</p>
+          <p class="text-[14px]/[1.5] text-af-corps">{{ t(`divers.promotion.cartes.c${card.id}`) }}</p>
           <AfricansBouton class="mt-auto" icone="fa-solid fa-arrow-right" :vers="card.link">
-            {{ card.buttonText }}
+            {{ t('coquille.cartes.decouvrir') }}
           </AfricansBouton>
         </div>
       </article>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Aussi dans Africa-culture" icone="fa-solid fa-masks-theater">
+      <AfricansPanneau :titre="t('divers.promotion.aussi')" icone="fa-solid fa-masks-theater">
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_ENTREES" :key="lien.to">
             <NuxtLink
@@ -97,7 +100,7 @@ useHead({
               class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:bg-af-chocolat/[0.07] hover:text-af-chocolat"
             >
               <font-awesome-icon :icon="lien.icone" class="size-5 shrink-0" />
-              {{ lien.libelle }}
+              {{ t(lien.libelle) }}
             </NuxtLink>
           </li>
         </ul>

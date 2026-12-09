@@ -15,7 +15,8 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), { compact: false })
 
 const motifTooltip = computed(() => props.desactivation?.motif ?? '')
-const tooltipFallback = "Désactivée par l'administration"
+const { t } = useI18n()
+const tooltipFallback = computed(() => t('afrolang.salle_desactivee.libelle'))
 </script>
 
 <template>
@@ -25,6 +26,6 @@ const tooltipFallback = "Désactivée par l'administration"
     :title="motifTooltip || tooltipFallback"
   >
     <font-awesome-icon :icon="['fas', 'ban']" class="h-3 w-3" />
-    <span v-if="!compact">Désactivée par l'administration</span>
+    <span v-if="!compact">{{ $t('afrolang.salle_desactivee.libelle') }}</span>
   </span>
 </template>

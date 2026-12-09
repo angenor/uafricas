@@ -3,8 +3,8 @@
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africantives"
-        sous-titre="Valoriser une initiative mettant en avant l'Afrique, les afrodescendants ou la diaspora africaine"
-        aide="C'est quoi Africantives ?"
+        :sous-titre="t('africantives.liste.sous_titre')"
+        :aide="t('africantives.liste.aide')"
         @aide="presentationOuverte = true"
       />
     </template>
@@ -13,12 +13,12 @@
       <AfricansFilAriane :segments="[{ libelle: 'Africantives' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            {{ totalAfricantives }} initiative{{ totalAfricantives > 1 ? 's' : '' }}
+            {{ t('africantives.liste.total', totalAfricantives) }}
           </p>
         </template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
-            Publier une initiative
+            {{ t('africantives.liste.publier') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -29,7 +29,7 @@
            (300 ms) par le watch : le bouton reste pour qui n'attend pas. -->
       <form class="flex flex-wrap gap-3" @submit.prevent="handleSearch">
         <label class="relative min-w-0 flex-1">
-          <span class="sr-only">Rechercher une initiative</span>
+          <span class="sr-only">{{ t('africantives.liste.recherche_libelle') }}</span>
           <font-awesome-icon
             icon="fa-solid fa-magnifying-glass"
             class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -37,11 +37,11 @@
           <input
             v-model="filtres.recherche"
             type="search"
-            placeholder="Titre, mot-clé…"
+            :placeholder="t('africantives.liste.recherche_placeholder')"
             class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
-        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">Rechercher</AfricansBouton>
+        <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">{{ t('commun.actions.rechercher') }}</AfricansBouton>
       </form>
 
       <div ref="zoneListe" class="scroll-mt-24">
@@ -51,21 +51,21 @@
 
         <div v-else-if="erreur" class="rounded-[10px] border border-af-live/30 bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-4xl text-af-live" />
-          <p class="mt-4 text-[16px]/[1.4] font-bold">Erreur de chargement</p>
+          <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('africantives.liste.erreur_titre') }}</p>
           <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
           <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-right" @click="chargerAfricantives">
-            Réessayer
+            {{ t('commun.actions.reessayer') }}
           </AfricansBouton>
         </div>
 
         <div v-else-if="africantives.length === 0" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-4xl text-af-atone-2" />
-          <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune initiative trouvée</p>
+          <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('africantives.liste.vide_titre') }}</p>
           <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
-            Essayez de modifier vos critères de recherche, ou publiez la vôtre.
+            {{ t('africantives.liste.vide_texte') }}
           </p>
           <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="resetFilters">
-            Réinitialiser les filtres
+            {{ t('africantives.liste.reinitialiser_filtres') }}
           </AfricansBouton>
         </div>
 
@@ -83,7 +83,7 @@
               type="button"
               :disabled="currentPage === 1"
               class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-              aria-label="Page précédente"
+              :aria-label="t('africantives.liste.page_precedente')"
               @click="goToPage(currentPage - 1)"
             >
               <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -105,7 +105,7 @@
               type="button"
               :disabled="currentPage === totalPages"
               class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-              aria-label="Page suivante"
+              :aria-label="t('africantives.liste.page_suivante')"
               @click="goToPage(currentPage + 1)"
             >
               <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -118,38 +118,38 @@
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="africantives" />
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="resetFilters">
+      <AfricansPanneau :titre="t('africantives.liste.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="resetFilters">
         <div class="flex flex-col gap-4">
           <!-- Le domaine tenait vingt PASTILLES au-dessus de la grille, soit
                cinq lignes qui écrasaient les résultats. Un référentiel de
                cette taille se choisit dans une liste, pas en balayant une
                barre : il rejoint les deux autres filtres, dans le seul endroit
                de la page qui en porte. -->
-          <AfricansChamp v-model="filtres.domaine" libelle="Domaine" type="select">
+          <AfricansChamp v-model="filtres.domaine" :libelle="t('africantives.liste.domaine')" type="select">
             <option v-for="dom in domainesFiltre" :key="dom.value" :value="dom.value">
-              {{ dom.label }}
+              {{ t(dom.cle) }}
             </option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="filtres.pays" libelle="Territoire" type="select">
-            <option value="">Tous les territoires</option>
-            <option v-for="p in paysAfricains" :key="p" :value="p">{{ p }}</option>
+          <AfricansChamp v-model="filtres.pays" :libelle="t('commun.general.territoire')" type="select">
+            <option value="">{{ t('africantives.liste.tous_territoires') }}</option>
+            <option v-for="p in paysAfricains" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="filtres.tri" libelle="Trier par" type="select">
-            <option value="recent">Plus récent</option>
-            <option value="ancien">Plus ancien</option>
-            <option value="titre">Titre (A-Z)</option>
+          <AfricansChamp v-model="filtres.tri" :libelle="t('africantives.liste.trier_par')" type="select">
+            <option value="recent">{{ t('africantives.liste.tri_recent') }}</option>
+            <option value="ancien">{{ t('africantives.liste.tri_ancien') }}</option>
+            <option value="titre">{{ t('africantives.liste.tri_titre') }}</option>
           </AfricansChamp>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Publier" icone="fa-solid fa-lightbulb">
+      <AfricansPanneau :titre="t('africantives.liste.panneau_publier')" icone="fa-solid fa-lightbulb">
         <p class="mb-4 text-[14px]/[1.4] text-af-corps">
-          Vous portez une initiative qui met en avant l'Afrique, les afrodescendants ou la diaspora ? Faites-la connaître.
+          {{ t('africantives.liste.panneau_publier_texte') }}
         </p>
         <AfricansBouton pleine-largeur icone="fa-solid fa-plus" @click="handlePublish">
-          Publier une initiative
+          {{ t('africantives.liste.publier') }}
         </AfricansBouton>
       </AfricansPanneau>
     </template>
@@ -191,12 +191,18 @@ import { PAYS_AFRICAINS } from '~/composables/useAfricantives'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+
 useHead({
-  title: 'Africantives - Initiatives Africaines - AfricanS',
+  title: () => t('africantives.liste.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les initiatives africaines qui transforment le continent. Agriculture, technologie, éducation, santé et plus encore.',
+      content: computed(() => t('africantives.liste.meta_description')),
     },
   ],
 })
@@ -229,7 +235,7 @@ const filtres = ref({
 
 // Domaines pour les pastilles de filtre
 const domainesFiltre = DOMAINES_AFRICANTIVES
-const paysAfricains = PAYS_AFRICAINS
+const paysAfricains = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 // Debounce timer pour la recherche
 let rechercheTimer: ReturnType<typeof setTimeout> | null = null
@@ -365,7 +371,7 @@ const handleSubmitInitiative = async (data: {
     // Recharger la liste pour afficher la nouvelle initiative
     await chargerAfricantives()
   } else {
-    publishModalRef.value?.setError(erreur.value || 'Une erreur est survenue lors de la publication.')
+    publishModalRef.value?.setError(erreur.value || t('africantives.liste.erreur_publication'))
   }
 }
 

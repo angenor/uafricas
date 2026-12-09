@@ -6,16 +6,16 @@
     <div v-else-if="tirage && 'termine' in tirage" class="rounded-[10px] border border-af-bordure bg-af-surface p-6 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-3xl text-af-vert" />
       <p class="mt-3 text-[17px]/[1.4] font-bold text-af-encre">
-        {{ tirage.raison === 'plafond' ? 'Vous avez donné tous vos votes.' : 'Vous avez départagé toutes les paires.' }}
+        {{ tirage.raison === 'plafond' ? t('jeu.confrontation.plafond') : t('jeu.confrontation.toutes_vues') }}
       </p>
-      <p class="mt-1 text-[14px]/[1.5] text-af-corps">Merci ! Revenez à la clôture du vote pour découvrir le podium.</p>
+      <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('jeu.confrontation.merci') }}</p>
     </div>
 
     <template v-else-if="tirage && 'id' in tirage">
       <div class="flex items-center justify-between gap-3">
-        <p class="text-[16px]/[1.4] font-bold text-af-encre">Quelle photo préférez-vous ?</p>
+        <p class="text-[16px]/[1.4] font-bold text-af-encre">{{ t('jeu.confrontation.question') }}</p>
         <p class="text-[13px]/[1.4] text-af-atone">
-          {{ tirage.votes_exprimes }} vote{{ tirage.votes_exprimes > 1 ? 's' : '' }}<template v-if="tirage.votes_max"> sur {{ tirage.votes_max }}</template>
+          {{ t('jeu.confrontation.votes', tirage.votes_exprimes) }}<template v-if="tirage.votes_max"> {{ t('jeu.confrontation.sur', { max: tirage.votes_max }) }}</template>
         </p>
       </div>
 
@@ -27,14 +27,14 @@
           class="group flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:opacity-60"
           :class="choisi === cote ? 'border-af-chocolat' : 'border-af-bordure hover:border-af-chocolat'"
           :disabled="envoi"
-          :aria-label="`Choisir la photo de ${cote === 'gauche' ? 'gauche' : 'droite'}${tirage[cote].legende ? ' : ' + tirage[cote].legende : ''}`"
+          :aria-label="t(cote === 'gauche' ? 'jeu.confrontation.choisir_gauche' : 'jeu.confrontation.choisir_droite') + (tirage[cote].legende ? ' : ' + tirage[cote].legende : '')"
           @click="choisir(cote)"
         >
           <img :src="urlMedia(tirage[cote].media_url) ?? undefined" alt="" class="aspect-[4/3] w-full bg-af-fond object-contain">
           <span class="flex items-center gap-2 p-3 text-[14px]/[1.4] text-af-encre">
-            <span class="flex-1">{{ tirage[cote].legende || 'Sans légende' }}</span>
+            <span class="flex-1">{{ tirage[cote].legende || t('jeu.confrontation.sans_legende') }}</span>
             <span class="rounded-full bg-af-chocolat/10 px-3 py-1 text-[13px] font-bold text-af-chocolat group-hover:bg-af-chocolat group-hover:text-white">
-              Je préfère
+              {{ t('jeu.confrontation.je_prefere') }}
             </span>
           </span>
         </button>
@@ -43,7 +43,7 @@
         <JeuSignalerParticipation :key="`g-${tirage.gauche.id}`" :concours-id="concoursId" :participation-id="tirage.gauche.id" />
         <JeuSignalerParticipation :key="`d-${tirage.droite.id}`" :concours-id="concoursId" :participation-id="tirage.droite.id" />
       </div>
-      <p class="hidden text-center text-[12px]/[1.4] text-af-atone sm:block">Au clavier : ← pour la photo de gauche, → pour celle de droite.</p>
+      <p class="hidden text-center text-[12px]/[1.4] text-af-atone sm:block">{{ t('jeu.confrontation.clavier') }}</p>
     </template>
 
     <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
@@ -62,6 +62,7 @@ import type { TirageAPI } from '~/composables/useConcours'
  */
 const props = defineProps<{ concoursId: string }>()
 
+const { t } = useI18n()
 const { confrontation, voter } = useConcours()
 
 const tirage = ref<TirageAPI | null>(null)
@@ -75,7 +76,7 @@ const charger = async () => {
     tirage.value = await confrontation(props.concoursId)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Le vote n\'a pas pu être chargé.')
+    erreur.value = messageErreurJeu(e, t('jeu.confrontation.echec_chargement'))
   }
   finally {
     chargement.value = false
@@ -91,7 +92,7 @@ const choisir = async (cote: 'gauche' | 'droite') => {
     tirage.value = await voter(props.concoursId, tirage.value.id, cote)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Votre vote n\'a pas pu être enregistré.')
+    erreur.value = messageErreurJeu(e, t('jeu.confrontation.echec_vote'))
   }
   finally {
     envoi.value = false

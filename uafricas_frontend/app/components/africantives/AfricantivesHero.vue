@@ -12,7 +12,7 @@
           African<span class="text-yellow-300">tives</span>
         </h1>
         <p class="absolute inset-0 flex items-center justify-center text-sm md:text-base text-orange-100 max-w-2xl mx-auto px-2 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          Découvrez les initiatives africaines qui transforment le continent. Partagez la vôtre !
+          {{ t('africantives.hero.accroche') }}
         </p>
       </div>
 
@@ -53,7 +53,7 @@
                   class="w-full px-4 py-2.5 text-left text-gray-700 hover:bg-orange-50 hover:text-orange-700 transition-colors flex items-center justify-between"
                   :class="{ 'bg-orange-50 text-orange-700': modelDomaine === dom.value }"
                 >
-                  <span>{{ dom.label }}</span>
+                  <span>{{ t(dom.cle) }}</span>
                   <font-awesome-icon
                     v-if="modelDomaine === dom.value"
                     :icon="['fas', 'check']"
@@ -75,7 +75,7 @@
               :value="modelRecherche"
               @input="$emit('update:modelRecherche', ($event.target as HTMLInputElement).value)"
               @keyup.enter="$emit('search')"
-              placeholder="Rechercher une initiative..."
+              :placeholder="t('africantives.hero.recherche_placeholder')"
               class="w-full pl-11 pr-4 py-3 rounded-xl border-0 focus:ring-2 focus:ring-orange-500 bg-gray-50 placeholder-gray-400"
             />
           </div>
@@ -86,7 +86,7 @@
             class="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-custom-chocolat to-amber-700 text-white font-semibold rounded-xl hover:from-custom-chocolat/90 hover:to-amber-800 transition-all shadow-lg hover:shadow-xl"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            <span class="whitespace-nowrap">Publier une initiative</span>
+            <span class="whitespace-nowrap">{{ t('africantives.liste.publier') }}</span>
           </button>
         </div>
       </div>
@@ -95,7 +95,7 @@
       <div class="mt-10 flex flex-wrap justify-center gap-8 text-center">
         <div class="text-white">
           <div class="text-3xl font-bold">{{ totalAfricantives }}</div>
-          <div class="text-orange-200 text-sm">Initiatives</div>
+          <div class="text-orange-200 text-sm">{{ t('africantives.hero.initiatives') }}</div>
         </div>
       </div>
     </div>
@@ -119,12 +119,13 @@ const emit = defineEmits<{
   'publish': []
 }>()
 
+const { t } = useI18n()
 const showDomaines = ref(false)
 const domaines = DOMAINES_AFRICANTIVES
 
 const selectedDomaineLabel = computed(() => {
   const dom = domaines.find(d => d.value === props.modelDomaine)
-  return dom?.label || 'Tous les domaines'
+  return dom ? t(dom.cle) : t('africantives.domaines.tous')
 })
 
 const selectDomaine = (value: string) => {

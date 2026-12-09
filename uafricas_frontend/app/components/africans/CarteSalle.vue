@@ -14,7 +14,7 @@
       <div class="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-black/65 px-3 py-2 text-[12px]/[1.4] text-white">
         <span class="flex items-center gap-2">
           <span class="size-2 rounded-full" :class="enDirect ? 'bg-af-live' : 'bg-white'" />
-          {{ enDirect ? 'Live en cours' : 'Non démarrée' }}
+          {{ enDirect ? t('coquille.carte_salle.live_en_cours') : t('coquille.carte_salle.non_demarree') }}
         </span>
         <span v-if="metrique" class="ml-auto flex items-center gap-2">
           <font-awesome-icon :icon="metrique.icone" />
@@ -84,11 +84,12 @@ const props = withDefaults(defineProps<{
 }>(), { enDirect: false })
 
 defineEmits<{ agir: [] }>()
+const { t } = useI18n()
 
 const libelleAction = computed(() => {
-  if (props.desactivee) return 'Salle fermée'
-  if (props.chargement) return 'Connexion…'
-  return props.enDirect ? 'Suivre le live' : 'Démarrer'
+  if (props.desactivee) return t('coquille.carte_salle.fermee')
+  if (props.chargement) return t('coquille.cours_prive.connexion')
+  return props.enDirect ? t('coquille.carte_salle.suivre_live') : t('coquille.carte_salle.demarrer')
 })
 
 const iconeAction = computed(() => {

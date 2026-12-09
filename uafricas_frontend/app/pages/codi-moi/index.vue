@@ -20,8 +20,15 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+
 useHead({
-  title: 'Codimoi - Codification des valeurs | AfricanS',
+  title: () => t('codimoi.page.titre_page'),
 })
 
 const { erreur: apiErreur, listerPosts, creerPost, reagir, listerCommentaires, creerCommentaire } = useCodiMoi()
@@ -61,12 +68,12 @@ const chargerAmis = async () => {
 const ventilation = computed(() => {
   const p = posts.value
   return [
-    { libelle: 'Proverbes & adages', valeur: p.filter(x => x.type === 'proverbe_adage').length },
-    { libelle: 'Citations', valeur: p.filter(x => x.type === 'citation').length },
-    { libelle: 'Ressources historiques', valeur: p.filter(x => x.type === 'ressource_historique').length },
-    { libelle: 'Bonnes pratiques', valeur: p.filter(x => x.type === 'bonne_pratique').length },
+    { libelle: t('codimoi.stats.proverbes'), valeur: p.filter(x => x.type === 'proverbe_adage').length },
+    { libelle: t('codimoi.stats.citations'), valeur: p.filter(x => x.type === 'citation').length },
+    { libelle: t('codimoi.stats.ressources'), valeur: p.filter(x => x.type === 'ressource_historique').length },
+    { libelle: t('codimoi.stats.bonnes_pratiques'), valeur: p.filter(x => x.type === 'bonne_pratique').length },
     // Garde contre les valeurs manquantes/non numériques (constat #14 : total NaN)
-    { libelle: 'Likes', valeur: p.reduce((s, x) => s + (Number(x.nombre_likes) || 0), 0) }]
+    { libelle: t('codimoi.stats.likes'), valeur: p.reduce((s, x) => s + (Number(x.nombre_likes) || 0), 0) }]
 })
 
 // Posts populaires triés par likes
@@ -165,7 +172,7 @@ const handleModalComment = async (contenu: string) => {
     if (selectedPost.value) selectedPost.value.nombre_commentaires++
   }
   else {
-    showNotification(apiErreur.value || 'Erreur lors de la publication du commentaire')
+    showNotification(apiErreur.value || t('codimoi.toast.erreur_commentaire'))
   }
 }
 
@@ -189,7 +196,7 @@ const copierLien = (postId: string) => {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/codi-moi/${postId}`)
   }
-  showNotification('Lien copié dans le presse-papiers.')
+  showNotification(t('codimoi.toast.lien_copie'))
 }
 
 const showNotification = (message: string) => {
@@ -221,11 +228,11 @@ const publier = async (brouillon: BrouillonCodimoi & { hashtags: string[] }) => 
   // un échec jetterait la saisie avec elle.
   if (nouveauPost) {
     publierOuvert.value = false
-    showNotification('Publication créée.')
+    showNotification(t('codimoi.toast.publication_creee'))
     await chargerPosts()
   }
   else {
-    showNotification(apiErreur.value || 'Erreur lors de la création')
+    showNotification(apiErreur.value || t('codimoi.toast.erreur_creation'))
   }
 }
 
@@ -279,7 +286,7 @@ onMounted(async () => {
       <AfricansBandeauModule
         titre="Codimoi"
         image="/images/africans/heros/hero-codimoi.jpg"
-        aide="C'est quoi Codimoi ?"
+        :aide="t('codimoi.page.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -288,7 +295,7 @@ onMounted(async () => {
       <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Codimoi' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirPublication">
-            Nouvelle publication
+            {{ t('codimoi.page.nouvelle_publication') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -300,13 +307,13 @@ onMounted(async () => {
            porte, et le filtrer côté client ne toucherait que la page
            courante : il est donc omis plutôt que faussement proposé. -->
       <div class="flex flex-wrap items-end gap-4">
-        <AfricansChamp v-model="searchPays" libelle="Territoire" type="select" class="min-w-52 flex-1">
-          <option value="">Tous les territoires</option>
-          <option v-for="p in PAYS_AFRICAINS" :key="p" :value="p">{{ p }}</option>
+        <AfricansChamp v-model="searchPays" :libelle="t('commun.general.territoire')" type="select" class="min-w-52 flex-1">
+          <option value="">{{ t('codimoi.page.tous_territoires') }}</option>
+          <option v-for="p in paysAfricainsTries" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
         </AfricansChamp>
 
-        <AfricansChamp v-model="activeCategory" libelle="Catégorie" type="select" class="min-w-52 flex-1">
-          <option v-for="c in CATEGORIES_POST" :key="c.value" :value="c.value">{{ c.label }}</option>
+        <AfricansChamp v-model="activeCategory" :libelle="t('codimoi.page.categorie')" type="select" class="min-w-52 flex-1">
+          <option v-for="c in CATEGORIES_POST" :key="c.value" :value="c.value">{{ t(c.cle) }}</option>
         </AfricansChamp>
 
         <button
@@ -316,14 +323,14 @@ onMounted(async () => {
           @click="resetFilters"
         >
           <font-awesome-icon icon="fa-solid fa-xmark" />
-          Effacer les filtres
+          {{ t('codimoi.page.effacer_filtres') }}
         </button>
       </div>
 
       <h2 class="flex flex-wrap items-baseline gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
-        Publications
+        {{ t('codimoi.page.publications') }}
         <span v-if="hasActiveFilters" class="text-[14px]/[1.4] font-normal text-af-atone">
-          {{ totalPosts }} résultat{{ totalPosts > 1 ? 's' : '' }}
+          {{ t('commun.compteurs.resultats', totalPosts) }}
         </span>
       </h2>
 
@@ -350,11 +357,11 @@ onMounted(async () => {
       >
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
-          Les publications n'ont pas pu être chargées
+          {{ t('codimoi.page.erreur_chargement') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ pageErreur }}</p>
         <AfricansBouton class="mt-5" icone="fa-solid fa-rotate-right" @click="chargerPosts()">
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </AfricansBouton>
       </div>
 
@@ -379,7 +386,7 @@ onMounted(async () => {
             :icone="loadingMore ? 'fa-solid fa-spinner' : 'fa-solid fa-arrow-down'"
             @click="loadMore"
           >
-            {{ loadingMore ? 'Chargement…' : 'Voir plus de publications' }}
+            {{ loadingMore ? t('commun.etats.chargement') : t('codimoi.page.voir_plus') }}
           </AfricansBouton>
         </div>
       </template>
@@ -389,7 +396,7 @@ onMounted(async () => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-file-circle-xmark" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ hasActiveFilters ? 'Aucune publication ne correspond à vos critères' : 'Aucune publication pour le moment' }}
+          {{ hasActiveFilters ? t('codimoi.page.aucune_correspondance') : t('codimoi.page.aucune_publication') }}
         </p>
         <AfricansBouton
           class="mt-5"
@@ -397,21 +404,21 @@ onMounted(async () => {
           :icone="hasActiveFilters ? 'fa-solid fa-rotate-right' : 'fa-solid fa-plus'"
           @click="hasActiveFilters ? resetFilters() : ouvrirPublication()"
         >
-          {{ hasActiveFilters ? 'Effacer les filtres' : 'Publier la première valeur' }}
+          {{ hasActiveFilters ? t('codimoi.page.effacer_filtres') : t('codimoi.page.publier_premiere') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansRecherche v-model="searchKeywords" placeholder="Proverbe, récit, mot-clé…" />
+      <AfricansRecherche v-model="searchKeywords" :placeholder="t('codimoi.page.recherche_placeholder')" />
 
       <!-- Point d'entrée des activités ludiques du module (feature 013). -->
       <JeuPanneauActivites module="codimoi" />
 
-      <AfricansPanneau titre="Statistiques Codimoi" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('codimoi.rail.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">
-            <dt class="text-[14px]/[1.4] font-bold">Publications totales</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('codimoi.rail.publications_totales') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ totalPosts }}</dd>
           </div>
           <div
@@ -424,11 +431,11 @@ onMounted(async () => {
           </div>
         </dl>
         <p class="mt-3 text-[12px]/[1.4] text-af-atone">
-          Ventilation calculée sur les {{ posts.length }} publications affichées.
+          {{ t('codimoi.rail.ventilation_note', { n: posts.length }) }}
         </p>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Mes ami(e)s" icone="fa-solid fa-users">
+      <AfricansPanneau :titre="t('codimoi.rail.mes_amis')" icone="fa-solid fa-users">
         <ul v-if="amis.length" class="flex flex-col">
           <li
             v-for="ami in amis"
@@ -442,7 +449,7 @@ onMounted(async () => {
             <button
               type="button"
               class="grid size-8 shrink-0 place-items-center rounded-full bg-af-chocolat/15 text-af-chocolat transition hover:bg-af-chocolat hover:text-white"
-              :aria-label="`Envoyer un message à ${ami.prenom} ${ami.nom}`"
+              :aria-label="t('codimoi.rail.envoyer_message', { nom: `${ami.prenom} ${ami.nom}` })"
               @click="demanderOuverture(ami)"
             >
               <font-awesome-icon icon="fa-solid fa-paper-plane" class="text-xs" />
@@ -450,11 +457,11 @@ onMounted(async () => {
           </li>
         </ul>
         <p v-else class="text-[14px]/[1.4] text-af-atone">
-          {{ userStore.isAuthenticated ? 'Aucun ami pour le moment.' : 'Connectez-vous pour retrouver vos ami(e)s.' }}
+          {{ userStore.isAuthenticated ? t('codimoi.rail.aucun_ami') : t('codimoi.rail.connectez_vous_amis') }}
         </p>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Posts populaires" icone="fa-solid fa-fire">
+      <AfricansPanneau :titre="t('codimoi.rail.posts_populaires')" icone="fa-solid fa-fire">
         <ul v-if="popularPosts.length" class="flex flex-col gap-3">
           <li v-for="post in popularPosts" :key="post.id">
             <button
@@ -473,7 +480,7 @@ onMounted(async () => {
             </button>
           </li>
         </ul>
-        <p v-else class="text-[14px]/[1.4] text-af-atone">Aucun post populaire.</p>
+        <p v-else class="text-[14px]/[1.4] text-af-atone">{{ t('codimoi.rail.aucun_post_populaire') }}</p>
       </AfricansPanneau>
     </template>
 

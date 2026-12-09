@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Échanges culturels",
+      "afrolang": "Langues africaines",
+      "africalive": "Événements en direct",
+      "africa_culture": "Culture afro",
+      "afromarket": "Marché africain",
+      "afripulse": "Opportunités",
+      "sabbafrica": "Échanges sabbatiques",
+      "librafrica": "Bibliothèque numérique",
+      "mindshiftlab": "Formation & savoir",
+      "novagouv": "Gouvernance",
+      "africamood": "Médias africains",
+      "africantives": "Innovations africaines",
+      "africonnect": "Retrouvez vos proches",
+      "rootstree": "Arbre généalogique",
+      "diapertise": "Réseau d'experts"
+    },
+    "surtitre": "Écosystème digital",
+    "titre": "Nos applications",
+    "intro": "Explorez notre écosystème d'applications pour connecter, développer et valoriser l'Afrique."
+  },
+  "decouvrir": {
+    "intro": "Apprenez-en plus sur notre organisation, notre mission et comment nous rejoindre.",
+    "mission": {
+      "titre": "Notre mission",
+      "description": "Promouvoir les valeurs africaines et afro-descendantes pour un développement durable."
+    },
+    "gouvernance": {
+      "titre": "Gouvernance",
+      "description": "Engager les citoyens africains dans l'amélioration de la gouvernance politique et sociale."
+    },
+    "partenaires": {
+      "titre": "Nos partenaires",
+      "description": "Découvrez les organisations qui soutiennent notre mission panafricaine."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Retrouvez les réponses aux questions les plus fréquemment posées."
+    },
+    "contact": {
+      "titre": "Nous contacter",
+      "description": "Pour toute question, suggestion ou proposition de collaboration."
+    },
+    "meta_description": "AfricanS, Africains, afrodescendants, Nation et développement soutenable. Découvrez l'écosystème d'applications panafricain."
+  },
+  "histoire": {
+    "titre": "Connaissez-vous l'histoire de l'Afrique ?",
+    "texte": "Découvrez toute la richesse culturelle de l'Afrique, les territoires, cultures, les ethnies, les contes et histoires ainsi que le lien entre chaque culture.",
+    "volets": {
+      "histoires": "Histoires",
+      "ethnies": "Ethnies",
+      "coutumes": "Coutumes",
+      "alliances": "Alliances"
+    }
+  },
+  "expert": {
+    "titre": "Mobiliser une expertise",
+    "texte": "Vous êtes ressortissant africain ou africain d'origine ? Retrouvez des milliers d'experts prêts à s'engager pour l'Afrique et pour vous.",
+    "bouton": "Trouver des experts",
+    "illustration_alt": "Domaines d'expertise : agriculture, informatique, mécanique, élevage et bien d'autres"
+  },
+  "bienvenue": {
+    "entrer": "Entrer dans la communauté",
+    "titre_1": "Africains, afrodescendants,",
+    "titre_2": "Nation et développement soutenable",
+    "defiler": "Défiler vers la suite"
+  },
+  "fil": {
+    "titre_page": "Publications de la Communauté | AfricanS",
+    "filtres": {
+      "titre": "Filtres",
+      "tous": "Toutes",
+      "territoires": "Territoires partagés",
+      "decouvertes": "Découvertes partagées",
+      "profils": "Profils partagés",
+      "videos": "Vidéos partagées",
+      "medias": "Radio & télé",
+      "avis": "Avis de recherche"
+    },
+    "anonyme": "Anonyme",
+    "un_membre": "Un membre",
+    "lien_avis_copie": "Lien de l'avis copié.",
+    "lien_copie": "Lien copié dans le presse-papiers.",
+    "erreur_publications": "Impossible de charger les publications",
+    "erreur_creation": "Erreur lors de la création",
+    "publication_creee": "Publication créée.",
+    "erreur_commentaire": "Erreur lors de la publication du commentaire",
+    "partage": {
+      "territoire": {
+        "action": "a partagé un territoire"
+      },
+      "profil": {
+        "action": "a partagé un profil",
+        "badge": "Profil"
+      },
+      "contribution": {
+        "action": "a partagé une publication",
+        "badge": "Publication"
+      },
+      "video": {
+        "action": "a partagé une vidéo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "a partagé un secteur d'opportunité",
+          "badge": "Secteur"
+        },
+        "recette": {
+          "action": "a partagé une recette",
+          "badge": "Recette"
+        },
+        "site": {
+          "action": "a partagé un site touristique",
+          "badge": "Site"
+        },
+        "personnalite": {
+          "action": "a partagé une personnalité",
+          "badge": "Personnalité"
+        },
+        "decouverte": {
+          "action": "a partagé une découverte",
+          "badge": "Découverte"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "a partagé une chaîne de télévision",
+          "badge": "Chaîne"
+        },
+        "station_radio": {
+          "action": "a partagé une station de radio",
+          "badge": "Station"
+        },
+        "emission_tele": {
+          "action": "a partagé un programme de télévision",
+          "badge": "Programme TV"
+        },
+        "emission_radio": {
+          "action": "a partagé un programme de radio",
+          "badge": "Programme radio"
+        },
+        "episode_tele": {
+          "action": "a partagé un épisode de télévision",
+          "badge": "Épisode TV"
+        },
+        "episode_radio": {
+          "action": "a partagé un épisode de radio",
+          "badge": "Épisode radio"
+        },
+        "media": {
+          "action": "a partagé un média",
+          "badge": "Média"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Pour vous",
+      "tendances": "Tendances"
+    },
+    "resultats": "{n} résultat | {n} résultat | {n} résultats",
+    "sur_publications": "sur {total} publications",
+    "erreur_titre": "Le fil n'a pas pu être chargé",
+    "vide": {
+      "aucun_resultat": "Aucun résultat pour ces critères",
+      "titre": "Le fil est encore vide",
+      "essayer": "Essayez une autre catégorie, un autre territoire, ou repartez de zéro.",
+      "texte": "Les publications des modules de la plateforme apparaîtront ici."
+    },
+    "reinitialiser_filtres": "Réinitialiser les filtres",
+    "mot_cle": "Mot-clé…",
+    "publications": "{n} publication | {n} publication | {n} publications",
+    "comptes_sur": "Comptés sur les {total} publications chargées.",
+    "tous_territoires": "Tous les territoires",
+    "membres": "Membres à découvrir",
+    "expertise_validee": "Expertise validée"
+  }
+}

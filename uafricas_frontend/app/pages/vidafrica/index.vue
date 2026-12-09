@@ -12,14 +12,20 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t, te } = useI18n()
+
 useHead({
-  title: 'Vidafrica : vidéos sous-titrées en langues africaines | AfricanS',
+  title: () => t('vidafrica.accueil.titre_page'),
   meta: [
     {
       name: 'description',
-      content: "Vidafrica met à l'honneur la musique, les clips et les films africains, et surtout les langues dans lesquelles ils sont créés.",
+      content: () => t('vidafrica.accueil.description'),
     }],
 })
+
+/** Libellé de langue : traduction connue, sinon celui servi par l'API. */
+const libelleLangue = (l: { code: string, label: string }): string =>
+  te(`vidafrica.langues.${l.code}`) ? t(`vidafrica.langues.${l.code}`) : l.label
 
 const { listerVideos, chargerLanguesDisponibles, reagirVideo } = useVidafrica()
 const { redirigerVersConnexion } = useAuth()
@@ -147,9 +153,9 @@ onMounted(async () => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Vidafrica"
-        sous-titre="Vidafrica met à l'honneur la musique, les clips et les films africains, et surtout les langues dans lesquelles ils sont créés."
+        :sous-titre="$t('vidafrica.accueil.description')"
         image="/images/africans/heros/hero-vidafrica.jpg"
-        aide="C'est quoi Vidafrica ?"
+        :aide="$t('vidafrica.accueil.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -160,7 +166,7 @@ onMounted(async () => {
           <!-- La maquette dit « Partager du contenu ». Ce que le bouton ouvre
                est une PROPOSITION, soumise à modération avant publication. -->
           <AfricansBouton icone="fa-solid fa-plus" @click="proposer">
-            Proposer une vidéo
+            {{ $t('vidafrica.proposer.titre') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -168,7 +174,7 @@ onMounted(async () => {
 
     <div class="flex flex-col gap-6">
       <h2 v-if="!chargement" class="text-[20px]/[1.4] font-bold text-af-chocolat">
-        {{ total }} vidéo{{ total > 1 ? 's' : '' }}
+        {{ $t('vidafrica.accueil.total', { n: total }, total) }}
       </h2>
 
       <!-- Chargement : squelettes à l'anatomie d'une carte du fil. -->
@@ -195,12 +201,12 @@ onMounted(async () => {
           />
         </div>
 
-        <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" aria-label="Pagination des vidéos">
+        <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" :aria-label="$t('vidafrica.accueil.pagination')">
           <button
             type="button"
             class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="page === 1"
-            aria-label="Page précédente"
+            :aria-label="$t('commun.actions.precedent')"
             @click="allerPage(page - 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -224,7 +230,7 @@ onMounted(async () => {
             type="button"
             class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="page === totalPages"
-            aria-label="Page suivante"
+            :aria-label="$t('commun.actions.suivant')"
             @click="allerPage(page + 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -237,7 +243,7 @@ onMounted(async () => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-video-slash" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ aucunFiltreActif ? 'Aucune vidéo pour le moment' : 'Aucune vidéo ne correspond à votre recherche' }}
+          {{ aucunFiltreActif ? $t('vidafrica.accueil.vide') : $t('vidafrica.accueil.vide_recherche') }}
         </p>
         <AfricansBouton
           class="mt-5"
@@ -245,7 +251,7 @@ onMounted(async () => {
           :icone="aucunFiltreActif ? 'fa-solid fa-plus' : 'fa-solid fa-rotate-right'"
           @click="aucunFiltreActif ? proposer() : reinitialiser()"
         >
-          {{ aucunFiltreActif ? 'Proposer une vidéo' : 'Réinitialiser' }}
+          {{ aucunFiltreActif ? $t('vidafrica.proposer.titre') : $t('commun.actions.reinitialiser') }}
         </AfricansBouton>
       </div>
     </div>
@@ -253,15 +259,15 @@ onMounted(async () => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="vidafrica" />
-      <AfricansRecherche v-model="recherche" placeholder="Titre, artiste, film…" />
+      <AfricansRecherche v-model="recherche" :placeholder="$t('vidafrica.accueil.recherche_placeholder')" />
 
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
-        <AfricansChamp v-model="langueSelectionnee" libelle="Langues" type="select">
-          <option value="">Toutes les langues</option>
+      <AfricansPanneau :titre="$t('vidafrica.accueil.filtres')" icone="fa-solid fa-sliders" :action-libelle="$t('commun.actions.reinitialiser')" @action="reinitialiser">
+        <AfricansChamp v-model="langueSelectionnee" :libelle="$t('vidafrica.accueil.langues')" type="select">
+          <option value="">{{ $t('vidafrica.accueil.toutes_langues') }}</option>
           <!-- Le décompte vient du serveur et porte sur tout le fonds, pas sur
                la page courante : il reste juste quand on tourne les pages. -->
           <option v-for="l in languesFiltre" :key="l.code" :value="l.code">
-            {{ l.label }} ({{ l.nombreVideos }})
+            {{ libelleLangue(l) }} ({{ l.nombreVideos }})
           </option>
         </AfricansChamp>
       </AfricansPanneau>

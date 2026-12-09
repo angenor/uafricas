@@ -10,6 +10,7 @@ const props = defineProps<{ salle: SalleAppelAPI }>()
 const { finAppel, appelRepondu, raccrocher } = useAppels()
 const { demanderOuverture, conversations, listerConversations } = useMessagerie()
 const config = useRuntimeConfig()
+const { t } = useI18n()
 
 // Fenêtre flottante déplaçable + redimensionnable (position/taille persistées).
 const {
@@ -25,7 +26,7 @@ const {
 
 type Etat = 'attente' | 'connexion' | 'connecte' | 'parti' | 'echec' | 'refuse' | 'annule'
 const etat = ref<Etat>('attente')
-const messageEtat = ref('Connexion en cours…')
+const messageEtat = ref(t('social.salle.connexion'))
 const microActif = ref(true)
 // Appel vidéo : caméra active d'emblée ; appel « normal » : caméra coupée par
 // défaut (activable en cours d'appel via le bouton dédié).
@@ -72,18 +73,18 @@ const gererAppel = (call: MediaConnection) => {
   appelEnCours = call
   if (etat.value !== 'connecte') {
     etat.value = 'connexion'
-    messageEtat.value = 'Connexion en cours…'
+    messageEtat.value = t('social.salle.connexion')
   }
   call.on('stream', afficherFluxDistant)
   call.on('close', () => {
     if (estConnecte.value) {
       etat.value = 'parti'
-      messageEtat.value = `${autre.value.prenom} a quitté l'appel.`
+      messageEtat.value = t('social.appel.a_quitte', { prenom: autre.value.prenom })
     }
   })
   call.on('error', () => {
     etat.value = 'echec'
-    messageEtat.value = 'La connexion vidéo a échoué.'
+    messageEtat.value = t('social.salle.echec_video')
   })
 }
 
@@ -97,7 +98,7 @@ const demarrer = async () => {
   }
   catch {
     etat.value = 'echec'
-    messageEtat.value = "Impossible d'accéder à la caméra ou au micro. Vérifiez les autorisations du navigateur."
+    messageEtat.value = t('social.salle.acces_media_impossible')
     return
   }
 
@@ -116,8 +117,8 @@ const demarrer = async () => {
 
   if (etat.value === 'attente') {
     messageEtat.value = appelRepondu.value
-      ? 'Connexion en cours…'
-      : `Appel de ${autre.value.prenom}…`
+      ? t('social.salle.connexion')
+      : t('social.appel.appel_de', { prenom: autre.value.prenom })
   }
 
   peer.on('open', () => {
@@ -145,13 +146,13 @@ const demarrer = async () => {
     // 'peer-unavailable' : l'autre n'est pas encore présent → on continue d'attendre.
     if ((err as { type?: string })?.type === 'peer-unavailable') return
     etat.value = 'echec'
-    messageEtat.value = 'La connexion a échoué (réseau incompatible).'
+    messageEtat.value = t('social.salle.echec_reseau')
   })
 }
 
 // Le distant a accepté : on bascule le message d'attente vers la connexion.
 watch(appelRepondu, (v) => {
-  if (v && etat.value === 'attente') messageEtat.value = 'Connexion en cours…'
+  if (v && etat.value === 'attente') messageEtat.value = t('social.salle.connexion')
 })
 
 // Fin signalée par le serveur (refus / annulation) avant connexion.
@@ -160,8 +161,8 @@ watch(finAppel, (raison) => {
   arreterRelance()
   etat.value = raison
   messageEtat.value = raison === 'refuse'
-    ? `${autre.value.prenom} a refusé l'appel.`
-    : `${autre.value.prenom} n'est plus disponible.`
+    ? t('social.appel.a_refuse', { prenom: autre.value.prenom })
+    : t('social.appel.plus_disponible', { prenom: autre.value.prenom })
 })
 
 const basculerMicro = () => {
@@ -305,7 +306,7 @@ onBeforeUnmount(() => {
     <header
       class="flex items-center justify-between px-4 py-3 text-white/90 shrink-0 touch-none select-none"
       :class="deplace ? 'cursor-grabbing' : 'cursor-grab'"
-      title="Glissez pour déplacer la fenêtre"
+      :title="t('social.appel.glisser_deplacer')"
       @pointerdown="demarrerDeplacement"
       @pointermove="surDeplacement"
       @pointerup="finDeplacement"
@@ -317,21 +318,21 @@ onBeforeUnmount(() => {
           <font-awesome-icon :icon="salle.video ? 'fa-solid fa-video' : 'fa-solid fa-phone'" class="text-sm" />
         </span>
         <div class="min-w-0">
-          <p class="font-semibold truncate">Appel · {{ nomComplet }}</p>
-          <p class="text-xs text-white/60 truncate">{{ salle.video ? 'Visioconférence directe' : 'Appel audio' }}</p>
+          <p class="font-semibold truncate">{{ t('social.appel.titre', { nom: nomComplet }) }}</p>
+          <p class="text-xs text-white/60 truncate">{{ salle.video ? t('social.appel.visio_directe') : t('social.appel.audio') }}</p>
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button
           type="button"
           class="p-2 hover:bg-white/10 rounded-lg transition"
-          :aria-label="plein ? 'Quitter le plein écran' : 'Plein écran'"
-          :title="plein ? 'Quitter le plein écran' : 'Plein écran'"
+          :aria-label="plein ? t('social.appel.quitter_plein_ecran') : t('social.appel.plein_ecran')"
+          :title="plein ? t('social.appel.quitter_plein_ecran') : t('social.appel.plein_ecran')"
           @click="basculerPleinEcran"
         >
           <font-awesome-icon :icon="plein ? 'fa-solid fa-compress' : 'fa-solid fa-expand'" class="text-lg" />
         </button>
-        <button type="button" class="p-2 hover:bg-white/10 rounded-lg transition" aria-label="Fermer" @click="quitter">
+        <button type="button" class="p-2 hover:bg-white/10 rounded-lg transition" :aria-label="t('commun.actions.fermer')" @click="quitter">
           <font-awesome-icon icon="fa-solid fa-xmark" class="text-xl" />
         </button>
       </div>
@@ -397,7 +398,7 @@ onBeforeUnmount(() => {
           @click="ouvrirMessagerie"
         >
           <font-awesome-icon icon="fa-solid fa-comments" />
-          Envoyer un message
+          {{ t('social.appel.envoyer_message') }}
         </button>
       </div>
 
@@ -412,7 +413,7 @@ onBeforeUnmount(() => {
         </div>
         <div v-if="partageEcran" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-custom-green/90 text-white text-[10px] font-semibold flex items-center gap-1">
           <font-awesome-icon icon="fa-solid fa-display" />
-          Votre écran
+          {{ t('social.appel.votre_ecran') }}
         </div>
       </div>
 
@@ -433,7 +434,7 @@ onBeforeUnmount(() => {
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
         :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
-        :aria-label="microActif ? 'Couper le micro' : 'Activer le micro'"
+        :aria-label="microActif ? t('social.salle.couper_micro') : t('social.salle.activer_micro')"
         @click="basculerMicro"
       >
         <font-awesome-icon :icon="microActif ? 'fa-solid fa-microphone' : 'fa-solid fa-microphone-slash'" />
@@ -442,7 +443,7 @@ onBeforeUnmount(() => {
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
         :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
-        :aria-label="cameraActive ? 'Couper la caméra' : 'Activer la caméra'"
+        :aria-label="cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
         @click="basculerCamera"
       >
         <font-awesome-icon :icon="cameraActive ? 'fa-solid fa-video' : 'fa-solid fa-video-slash'" />
@@ -451,8 +452,8 @@ onBeforeUnmount(() => {
         type="button"
         class="relative w-12 h-12 rounded-full flex items-center justify-center transition"
         :class="chatOuvert ? 'bg-custom-chocolat text-white' : 'bg-white/15 text-white hover:bg-white/25'"
-        :aria-label="chatOuvert ? 'Fermer la discussion' : 'Ouvrir la discussion'"
-        :title="chatOuvert ? 'Fermer la discussion' : 'Discuter avec ' + autre.prenom"
+        :aria-label="chatOuvert ? t('social.appel.fermer_discussion') : t('social.appel.ouvrir_discussion')"
+        :title="chatOuvert ? t('social.appel.fermer_discussion') : t('social.appel.discuter_avec', { prenom: autre.prenom })"
         @click="chatOuvert = !chatOuvert"
       >
         <font-awesome-icon icon="fa-solid fa-comments" />
@@ -466,8 +467,8 @@ onBeforeUnmount(() => {
         class="w-12 h-12 rounded-full flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed"
         :class="partageEcran ? 'bg-custom-green text-white' : 'bg-white/15 text-white hover:bg-white/25'"
         :disabled="!estConnecte"
-        :aria-label="partageEcran ? 'Arrêter le partage d’écran' : 'Partager mon écran'"
-        :title="!estConnecte ? 'Disponible une fois la connexion établie' : (partageEcran ? 'Arrêter le partage' : 'Partager mon écran')"
+        :aria-label="partageEcran ? t('social.appel.arreter_partage_ecran') : t('social.appel.partager_ecran')"
+        :title="!estConnecte ? t('social.appel.dispo_apres_connexion') : (partageEcran ? t('social.appel.arreter_partage') : t('social.appel.partager_ecran'))"
         @click="basculerPartageEcran"
       >
         <font-awesome-icon icon="fa-solid fa-display" />
@@ -475,7 +476,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="w-14 h-12 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition"
-        aria-label="Raccrocher"
+        :aria-label="t('social.appel.raccrocher')"
         @click="quitter"
       >
         <font-awesome-icon icon="fa-solid fa-phone-slash" />
@@ -486,7 +487,7 @@ onBeforeUnmount(() => {
     <div
       v-show="!plein"
       class="absolute bottom-0 right-0 w-5 h-5 flex items-end justify-end p-0.5 cursor-nwse-resize touch-none z-10 text-white/40 hover:text-white"
-      title="Glissez pour redimensionner"
+      :title="t('social.appel.glisser_redimensionner')"
       @pointerdown="demarrerRedimensionnement"
       @pointermove="surRedimensionnement"
       @pointerup="finRedimensionnement"

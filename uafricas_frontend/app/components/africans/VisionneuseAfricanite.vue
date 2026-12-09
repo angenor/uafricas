@@ -11,7 +11,7 @@
         class="fixed inset-0 z-100 flex flex-col bg-black/95 font-af"
         role="dialog"
         aria-modal="true"
-        :aria-label="`Africanités de ${groupeCourant.prenom} ${groupeCourant.nom}`"
+        :aria-label="t('coquille.visionneuse.aria', { nom: `${groupeCourant.prenom} ${groupeCourant.nom}` })"
       >
         <!-- Barres de progression : une par africanité de l'auteur courant.
              Elles disent où l'on en est ET combien il en reste, un compteur
@@ -37,7 +37,7 @@
           />
           <div class="min-w-0 flex-1">
             <p class="truncate text-[14px]/[1.4] font-bold text-white">
-              {{ groupeCourant.est_moi ? 'Vous' : `${groupeCourant.prenom} ${groupeCourant.nom}` }}
+              {{ groupeCourant.est_moi ? t('coquille.africanites.vous') : `${groupeCourant.prenom} ${groupeCourant.nom}` }}
             </p>
             <p class="text-[12px]/[1.4] text-white/70">{{ quand }}</p>
           </div>
@@ -49,13 +49,13 @@
             class="flex items-center gap-2 text-[12px]/[1.4] text-white/70"
           >
             <font-awesome-icon icon="fa-solid fa-eye" />
-            {{ africaniteCourante.nombre_vues }}
+            {{ formaterNombreCompact(africaniteCourante.nombre_vues) }}
           </span>
 
           <button
             type="button"
             class="grid size-9 place-items-center rounded-full text-white transition hover:bg-white/15"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="fermer"
           >
             <font-awesome-icon icon="fa-solid fa-xmark" class="text-xl" />
@@ -97,13 +97,13 @@
           <button
             type="button"
             class="absolute inset-y-0 left-0 w-1/3 cursor-default focus:outline-none"
-            aria-label="Précédent"
+            :aria-label="t('commun.actions.precedent')"
             @click="precedent"
           />
           <button
             type="button"
             class="absolute inset-y-0 right-0 w-2/3 cursor-default focus:outline-none"
-            aria-label="Suivant"
+            :aria-label="t('commun.actions.suivant')"
             @click="suivant"
           />
         </div>
@@ -140,6 +140,8 @@ const props = defineProps<{
 const emit = defineEmits<{ 'update:modelValue': [boolean], vue: [africaniteId: string] }>()
 
 const { resoudreMedia } = useAfricanite()
+const { t } = useI18n()
+const { formaterNombreCompact } = useFormatLocale()
 
 /** Durée d'affichage d'une forme fixe, en millisecondes. */
 const DUREE_MS = 5000
@@ -158,8 +160,8 @@ const quand = computed(() => {
   if (!a) return ''
   const ms = Date.now() - new Date(a.created_at).getTime()
   const heures = Math.floor(ms / 3_600_000)
-  if (heures < 1) return `il y a ${Math.max(1, Math.floor(ms / 60_000))} min`
-  return `il y a ${heures} h`
+  if (heures < 1) return t('coquille.visionneuse.il_y_a_minutes', { n: Math.max(1, Math.floor(ms / 60_000)) })
+  return t('commun.temps.il_y_a_heures', { n: heures })
 })
 
 function arreterMinuteur() {

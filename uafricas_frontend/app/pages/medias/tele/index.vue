@@ -15,13 +15,14 @@ import type { ProgrammeVedette } from '~/composables/useTelevision'
 definePageMeta({ layout: false })
 
 const { obtenirVedette, chargement } = useTelevision()
+const { t } = useI18n()
 
 useHead({
-  title: 'Télévision Africaine | AfricanS',
+  title: () => t('media.page_tele.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Regardez les télés africaines : un programme à la une plein écran, puis une section par chaîne avec ses contenus.',
+      content: () => t('media.page_tele.meta_description'),
     },
   ],
 })
@@ -54,10 +55,10 @@ onMounted(async () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Télé' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: t('media.nav.tele') }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="propositionOuverte = true">
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -65,9 +66,9 @@ onMounted(async () => {
 
     <div class="flex flex-col gap-10">
       <div>
-        <h2 class="text-[24px]/[1.3] font-bold text-af-encre">Nos télés africaines</h2>
+        <h2 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('media.page_tele.titre') }}</h2>
         <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-          Une rangée par chaîne : ses programmes se parcourent à l'horizontale, comme un catalogue.
+          {{ t('media.page_tele.sous_titre') }}
         </p>
       </div>
 
@@ -76,10 +77,11 @@ onMounted(async () => {
            explique et ce qui encadre. -->
       <div class="flex flex-wrap gap-3">
         <AfricansBouton variante="secondaire" icone="fa-solid fa-circle-question" @click="presentationOuverte = true">
-          C'est quoi Africans Télé ?
+          {{ t('media.page_tele.c_est_quoi') }}
         </AfricansBouton>
         <AfricansBouton variante="secondaire" icone="fa-solid fa-shield-halved" @click="reglesOuvertes = true">
-          Règles de contenu
+          {{ t('media.nav.regles_contenu') }}
+
         </AfricansBouton>
       </div>
 

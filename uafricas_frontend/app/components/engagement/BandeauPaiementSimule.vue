@@ -11,6 +11,8 @@
  * l'avance est la seule façon que cette purge ne soit pas ressentie comme une
  * sanction arbitraire.
  */
+const { t } = useI18n()
+
 withDefaults(defineProps<{
   /** `false` masque entièrement le bandeau (paiement réel branché). */
   simule?: boolean
@@ -34,13 +36,13 @@ withDefaults(defineProps<{
       class="mt-0.5 shrink-0 text-amber-600"
     />
     <div :class="compact ? 'text-[11px] leading-relaxed' : 'text-xs leading-relaxed'">
-      <p class="font-semibold">Paiement simulé, phase de test</p>
+      <p class="font-semibold">{{ t('engagement.paiement_simule.titre') }}</p>
       <p class="mt-0.5">
-        Aucun montant n'est réellement prélevé et aucune somme n'est réellement versée.
+        {{ t('engagement.paiement_simule.texte') }}
         <template v-if="!compact">
-          Les points obtenus par cadeau pendant cette phase seront
-          <strong>retirés</strong> à la mise en service du paiement réel, ainsi que les
-          cagnottes correspondantes.
+          <i18n-t scope="global" keypath="engagement.paiement_simule.purge" tag="span">
+            <template #retires><strong>{{ t('engagement.paiement_simule.retires') }}</strong></template>
+          </i18n-t>
         </template>
       </p>
     </div>

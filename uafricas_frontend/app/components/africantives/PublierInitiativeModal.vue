@@ -6,6 +6,7 @@ interface Props {
 }
 
 const props = defineProps<Props>()
+const { t } = useI18n()
 
 const emit = defineEmits<{
   (e: 'close'): void
@@ -52,17 +53,20 @@ const form = reactive({
 })
 
 const domaines = DOMAINES_AFRICANTIVES.filter(d => d.value !== '')
-const pays = PAYS_AFRICAINS
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const pays = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const isFormValid = computed(() => {
   return form.titre.trim().length >= 5 && form.description.trim().length >= 20
 })
 
-const ETAPES = [
-  { titre: "L'initiative" },
-  { titre: 'Domaine, lieu & liens' },
-  { titre: 'Contacts & image' },
-] as const
+const ETAPES = computed(() => [
+  { titre: t('africantives.publier.etape_initiative') },
+  { titre: t('africantives.publier.etape_domaine') },
+  { titre: t('africantives.publier.etape_contacts') },
+])
 const etapeCourante = ref(0)
 
 function suivant() {
@@ -70,11 +74,11 @@ function suivant() {
   // reste l'autorité, l'étape ne fait que dire où l'erreur se corrige.
   if (etapeCourante.value === 0 && !isFormValid.value) {
     form.error = true
-    form.errorMessage = 'Le titre (5 caractères minimum) et la description (20 minimum) sont requis.'
+    form.errorMessage = t('africantives.publier.erreurs.etape1')
     return
   }
   form.error = false
-  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.length - 1)
+  etapeCourante.value = Math.min(etapeCourante.value + 1, ETAPES.value.length - 1)
 }
 
 const resetForm = () => {
@@ -109,14 +113,14 @@ const handleFileChange = (event: Event) => {
     // Verifier la taille (max 5 Mo)
     if (file.size > 5 * 1024 * 1024) {
       form.error = true
-      form.errorMessage = 'L\'image ne doit pas dépasser 5 Mo.'
+      form.errorMessage = t('africantives.publier.erreurs.image_taille')
       return
     }
 
     // Verifier le type
     if (!file.type.startsWith('image/')) {
       form.error = true
-      form.errorMessage = 'Veuillez sélectionner un fichier image valide.'
+      form.errorMessage = t('africantives.publier.erreurs.image_type')
       return
     }
 
@@ -144,31 +148,31 @@ const handleSubmit = async () => {
 
   if (!form.titre.trim()) {
     form.error = true
-    form.errorMessage = 'Le titre est requis.'
+    form.errorMessage = t('africantives.publier.erreurs.titre_requis')
     return
   }
 
   if (form.titre.trim().length < 5) {
     form.error = true
-    form.errorMessage = 'Le titre doit contenir au moins 5 caractères.'
+    form.errorMessage = t('africantives.publier.erreurs.titre_court')
     return
   }
 
   if (!form.description.trim()) {
     form.error = true
-    form.errorMessage = 'La description est requise.'
+    form.errorMessage = t('africantives.publier.erreurs.description_requise')
     return
   }
 
   if (form.description.trim().length < 20) {
     form.error = true
-    form.errorMessage = 'La description doit contenir au moins 20 caractères.'
+    form.errorMessage = t('africantives.publier.erreurs.description_courte')
     return
   }
 
   if (form.domaine === 'Autre' && !form.domaine_autre.trim()) {
     form.error = true
-    form.errorMessage = 'Veuillez préciser le domaine d\'activité.'
+    form.errorMessage = t('africantives.publier.erreurs.domaine_autre')
     return
   }
 
@@ -215,8 +219,8 @@ watch(() => props.isOpen, (isOpen) => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Publier une initiative"
-    sous-titre="Partagez votre initiative africaine avec la communauté"
+    :titre="t('africantives.publier.titre')"
+    :sous-titre="t('africantives.publier.sous_titre')"
     icone="fa-solid fa-lightbulb"
     taille="large"
     @update:model-value="emit('close')"
@@ -229,7 +233,7 @@ watch(() => props.isOpen, (isOpen) => {
         class="flex items-center gap-3 rounded-lg border border-af-vert/20 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] font-bold text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-check" />
-        Initiative publiée avec succès !
+        {{ t('africantives.publier.succes') }}
       </p>
 
       <p
@@ -245,62 +249,62 @@ watch(() => props.isOpen, (isOpen) => {
         <div>
           <AfricansChamp
             v-model="form.titre"
-            libelle="Titre de l'initiative"
+            :libelle="t('africantives.publier.champ_titre')"
             :maxlength="350"
-            placeholder="Ex: Plateforme de micro-crédit pour les agricultrices"
+            :placeholder="t('africantives.publier.champ_titre_placeholder')"
             obligatoire
           />
-          <p class="mt-1 text-[12px] text-af-atone-2">{{ form.titre.length }}/350 caractères (minimum 5)</p>
+          <p class="mt-1 text-[12px] text-af-atone-2">{{ t('africantives.publier.compteur_titre', { n: form.titre.length }) }}</p>
         </div>
 
         <div>
           <AfricansChamp
             v-model="form.description"
-            libelle="Description"
+            :libelle="t('commun.general.description')"
             type="textarea"
             :lignes="5"
-            placeholder="Décrivez votre initiative en détail : objectifs, impact, bénéficiaires…"
+            :placeholder="t('africantives.publier.champ_description_placeholder')"
             obligatoire
           />
-          <p class="mt-1 text-[12px] text-af-atone-2">{{ form.description.length }} caractères (minimum 20)</p>
+          <p class="mt-1 text-[12px] text-af-atone-2">{{ t('africantives.publier.compteur_description', { n: form.description.length }) }}</p>
         </div>
       </template>
 
       <!-- ─── Étape 2 : domaine, localisation et liens ─── -->
       <template v-else-if="etapeCourante === 1">
-        <AfricansChamp v-model="form.domaine" libelle="Domaine d'activité" type="select">
-          <option value="">Sélectionnez un domaine (optionnel)</option>
-          <option v-for="dom in domaines" :key="dom.value" :value="dom.value">{{ dom.label }}</option>
+        <AfricansChamp v-model="form.domaine" :libelle="t('africantives.publier.champ_domaine')" type="select">
+          <option value="">{{ t('africantives.publier.domaine_optionnel') }}</option>
+          <option v-for="dom in domaines" :key="dom.value" :value="dom.value">{{ t(dom.cle) }}</option>
         </AfricansChamp>
 
         <AfricansChamp
           v-if="form.domaine === 'Autre'"
           v-model="form.domaine_autre"
-          libelle="Précisez le domaine"
+          :libelle="t('africantives.publier.champ_domaine_autre')"
           :maxlength="200"
-          placeholder="Ex: Diplomatie panafricaine"
+          :placeholder="t('africantives.publier.champ_domaine_autre_placeholder')"
           obligatoire
         />
 
         <div class="grid gap-5 md:grid-cols-2">
-          <AfricansChamp v-model="form.pays" libelle="Territoire" type="select">
-            <option value="">Sélectionnez un territoire</option>
-            <option v-for="p in pays" :key="p" :value="p">{{ p }}</option>
+          <AfricansChamp v-model="form.pays" :libelle="t('commun.general.territoire')" type="select">
+            <option value="">{{ t('africantives.publier.territoire_choisir') }}</option>
+            <option v-for="p in pays" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
           </AfricansChamp>
-          <AfricansChamp v-model="form.ville" libelle="Ville" :maxlength="200" placeholder="Ex: Dakar" />
+          <AfricansChamp v-model="form.ville" :libelle="t('africantives.publier.champ_ville')" :maxlength="200" :placeholder="t('africantives.publier.champ_ville_placeholder')" />
         </div>
 
         <div class="grid gap-5 md:grid-cols-2">
           <AfricansChamp
             v-model="form.site_web_url"
-            libelle="Site web"
+            :libelle="t('africantives.publier.champ_site_web')"
             type="url"
             :maxlength="500"
             placeholder="https://exemple.org"
           />
           <AfricansChamp
             v-model="form.lien_reseau_social"
-            libelle="Lien réseau social"
+            :libelle="t('africantives.publier.champ_reseau_social')"
             type="url"
             :maxlength="500"
             placeholder="https://facebook.com/…"
@@ -312,38 +316,38 @@ watch(() => props.isOpen, (isOpen) => {
       <template v-else>
         <div class="flex flex-col gap-4">
           <div>
-            <p class="text-[14px]/[1.4] font-bold text-af-encre">Contacts de l'initiateur</p>
-            <p class="text-[12px] text-af-atone">Jusqu'à deux contacts (facultatif).</p>
+            <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('africantives.publier.contacts') }}</p>
+            <p class="text-[12px] text-af-atone">{{ t('africantives.publier.contacts_aide') }}</p>
           </div>
 
           <div class="flex flex-col gap-3 rounded-lg border border-af-bordure p-3">
-            <p class="text-[14px]/[1.4] font-bold text-af-corps">Contact 1</p>
+            <p class="text-[14px]/[1.4] font-bold text-af-corps">{{ t('africantives.publier.contact_n', { n: 1 }) }}</p>
             <div class="grid gap-3 md:grid-cols-2">
-              <AfricansChamp v-model="form.contact1_courriel" libelle="Courriel" type="email" :maxlength="255" />
-              <AfricansChamp v-model="form.contact1_telephone" libelle="Téléphone" type="tel" :maxlength="50" />
+              <AfricansChamp v-model="form.contact1_courriel" :libelle="t('africantives.publier.courriel')" type="email" :maxlength="255" />
+              <AfricansChamp v-model="form.contact1_telephone" :libelle="t('africantives.publier.telephone')" type="tel" :maxlength="50" />
             </div>
-            <AfricansChamp v-model="form.contact1_adresse" libelle="Adresse géographique" :maxlength="350" />
+            <AfricansChamp v-model="form.contact1_adresse" :libelle="t('africantives.publier.adresse')" :maxlength="350" />
           </div>
 
           <div class="flex flex-col gap-3 rounded-lg border border-af-bordure p-3">
-            <p class="text-[14px]/[1.4] font-bold text-af-corps">Contact 2</p>
+            <p class="text-[14px]/[1.4] font-bold text-af-corps">{{ t('africantives.publier.contact_n', { n: 2 }) }}</p>
             <div class="grid gap-3 md:grid-cols-2">
-              <AfricansChamp v-model="form.contact2_courriel" libelle="Courriel" type="email" :maxlength="255" />
-              <AfricansChamp v-model="form.contact2_telephone" libelle="Téléphone" type="tel" :maxlength="50" />
+              <AfricansChamp v-model="form.contact2_courriel" :libelle="t('africantives.publier.courriel')" type="email" :maxlength="255" />
+              <AfricansChamp v-model="form.contact2_telephone" :libelle="t('africantives.publier.telephone')" type="tel" :maxlength="50" />
             </div>
-            <AfricansChamp v-model="form.contact2_adresse" libelle="Adresse géographique" :maxlength="350" />
+            <AfricansChamp v-model="form.contact2_adresse" :libelle="t('africantives.publier.adresse')" :maxlength="350" />
           </div>
         </div>
 
         <div class="flex flex-col gap-3">
-          <p class="text-[14px]/[1.4] font-bold text-af-encre">Image de couverture</p>
+          <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('africantives.publier.image') }}</p>
 
           <div v-if="form.couverturePreview" class="relative">
             <img :src="form.couverturePreview" alt="" class="h-48 w-full rounded-lg border border-af-bordure object-cover" />
             <button
               type="button"
               class="absolute top-2 right-2 grid size-8 place-items-center rounded-full bg-af-live text-white transition hover:opacity-90"
-              aria-label="Retirer l'image"
+              :aria-label="t('africantives.publier.retirer_image')"
               @click="removeImage"
             >
               <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -352,8 +356,8 @@ watch(() => props.isOpen, (isOpen) => {
 
           <div v-else class="rounded-lg border-2 border-dashed border-af-bordure p-6 text-center transition hover:border-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-cloud-arrow-up" class="mb-3 text-3xl text-af-atone-2" />
-            <p class="text-[14px]/[1.4] text-af-corps">Cliquez pour ajouter une image</p>
-            <p class="mb-3 text-[12px] text-af-atone-2">JPG, PNG, WebP · 5 Mo maximum</p>
+            <p class="text-[14px]/[1.4] text-af-corps">{{ t('africantives.publier.ajouter_image') }}</p>
+            <p class="mb-3 text-[12px] text-af-atone-2">{{ t('africantives.publier.formats_image') }}</p>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -371,7 +375,7 @@ watch(() => props.isOpen, (isOpen) => {
         class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         v-if="etapeCourante > 0"
@@ -379,14 +383,14 @@ watch(() => props.isOpen, (isOpen) => {
         icone="fa-solid fa-arrow-left"
         @click="etapeCourante -= 1"
       >
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
       <AfricansBouton
         v-if="etapeCourante < ETAPES.length - 1"
         icone="fa-solid fa-arrow-right"
         @click="suivant"
       >
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -396,7 +400,7 @@ watch(() => props.isOpen, (isOpen) => {
         :tourne="form.loading"
         :icone="form.loading ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        {{ form.loading ? 'Publication en cours…' : "Publier l'initiative" }}
+        {{ form.loading ? t('africantives.publier.en_cours') : t('africantives.publier.soumettre') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

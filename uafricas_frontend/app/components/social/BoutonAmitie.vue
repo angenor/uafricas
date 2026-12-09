@@ -25,6 +25,7 @@ const emit = defineEmits<{
 const userStore = useUserStore()
 const route = useRoute()
 const { envoyerDemande, debloquer, codeErreur } = useAmis()
+const { t } = useI18n()
 
 // État local synchronisé avec la prop (mise à jour optimiste après action)
 const etatLocal = ref<EtatRelation>(props.etat)
@@ -44,12 +45,12 @@ const classesTaille = computed(() =>
 
 const messageErreur = (code: number | null): string => {
   switch (code) {
-    case 409: return 'Vous êtes déjà en relation avec ce membre.'
-    case 429: return 'Limite de demandes atteinte, réessayez plus tard.'
-    case 403: return 'Action impossible avec ce membre.'
+    case 409: return t('social.bouton_amitie.erreurs.deja_relation')
+    case 429: return t('social.bouton_amitie.erreurs.limite')
+    case 403: return t('social.bouton_amitie.erreurs.interdit')
     case 400:
-    case 422: return 'Ce membre n\'est pas disponible.'
-    default: return 'Une erreur est survenue.'
+    case 422: return t('social.bouton_amitie.erreurs.indisponible')
+    default: return t('commun.etats.erreur_generique')
   }
 }
 
@@ -103,7 +104,7 @@ const debloquerMembre = async () => {
       @click="demander"
     >
       <font-awesome-icon :icon="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-user-plus'" :class="{ 'animate-spin': enCours }" />
-      Demander en ami
+      {{ t('social.bouton_amitie.demander') }}
     </button>
 
     <!-- Demande envoyée : en attente -->
@@ -113,7 +114,7 @@ const debloquerMembre = async () => {
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-clock" />
-      Demande envoyée
+      {{ t('social.bouton_amitie.demande_envoyee') }}
     </span>
 
     <!-- Demande reçue : inviter à répondre -->
@@ -124,7 +125,7 @@ const debloquerMembre = async () => {
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-check" />
-      Répondre
+      {{ t('commun.actions.repondre') }}
     </NuxtLink>
 
     <!-- Déjà amis -->
@@ -134,7 +135,7 @@ const debloquerMembre = async () => {
       :class="classesTaille"
     >
       <font-awesome-icon icon="fa-solid fa-user-check" />
-      Amis
+      {{ t('social.bouton_amitie.amis') }}
     </span>
 
     <!-- Membre bloqué par l'utilisateur courant : permettre le déblocage (US4, FR-013) -->
@@ -147,7 +148,7 @@ const debloquerMembre = async () => {
       @click="debloquerMembre"
     >
       <font-awesome-icon :icon="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-ban'" :class="{ 'animate-spin': enCours }" />
-      Débloquer
+      {{ t('social.amis.debloquer') }}
     </button>
 
     <p v-if="message" class="text-xs text-red-600 mt-1.5">{{ message }}</p>

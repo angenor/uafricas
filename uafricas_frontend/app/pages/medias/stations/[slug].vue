@@ -6,13 +6,14 @@ definePageMeta({ layout: false })
  * émissions et ses interactions. Pendant exact de la page des chaînes.
  */
 import { useStationsRadio, type EmissionRadio, type ProgrammeRadio } from '~/composables/useStationsRadio'
-import { LIBELLES_CADENCE } from '~/composables/useMediaEmissions'
 
 const route = useRoute()
 const slug = route.params.slug as string
 
 const { obtenirStationParSlug } = useStationsRadio()
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
 
 const { data: detail, pending: chargement } = await useAsyncData(
   `station-${slug}`,
@@ -39,9 +40,9 @@ const nombreCommentaires = ref(0)
 const cadeauxRef = ref<{ rafraichir: () => void } | null>(null)
 
 const filAriane = computed(() => [
-  { libelle: 'Médias', vers: '/medias' },
-  { libelle: 'Radio', vers: '/medias/radios' },
-  { libelle: station.value?.name || 'Station' },
+  { libelle: t('media.nav.medias'), vers: '/medias' },
+  { libelle: t('media.nav.radio'), vers: '/medias/radios' },
+  { libelle: station.value?.name || t('media.page_station.station') },
 ])
 
 // ── SEO / Open Graph ──
@@ -49,12 +50,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/medias/stations/${slug}`
 const imageOg = computed(() => station.value?.cover || '')
 const descriptionOg = computed(() =>
-  (station.value?.description || `Station de radio ${station.value?.name ?? ''}`).slice(0, 200),
+  (station.value?.description || t('media.page_station.description_defaut', { nom: station.value?.name ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!station.value) return {}
-  const titre = `${station.value.name}, Station de radio | UAfricas`
+  const titre = t('media.page_station.meta_titre', { nom: station.value.name })
   return {
     title: titre,
     meta: [
@@ -83,7 +84,7 @@ const ecouterDirect = () => {
   lire({
     id: `direct-${station.value.id}`,
     type: 'station_radio',
-    titre: `${station.value.name} : en direct`,
+    titre: t('media.section_station.titre_direct', { nom: station.value.name }),
     support: station.value.name,
     supportSlug: station.value.slug,
     url: station.value.streamUrl,
@@ -123,12 +124,12 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
     <!-- Un contenu retiré est indiscernable d'un contenu inexistant (FR-028). -->
     <div v-else-if="!station" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'radio']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-encre mb-2">Station introuvable</h1>
+      <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('media.page_station.introuvable') }}</h1>
       <p class="text-af-corps mb-4">
-        Cette station n’existe pas, ou elle a été retirée de l’antenne.
+        {{ t('media.page_station.introuvable_texte') }}
       </p>
       <NuxtLink to="/medias/radios" class="font-bold text-af-chocolat hover:underline">
-        &#8592; Retour à la radio
+        &#8592; {{ t('media.page_station.retour') }}
       </NuxtLink>
     </div>
 
@@ -160,7 +161,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
               @click="ecouterDirect"
             >
               <font-awesome-icon :icon="['fas', directEnCours ? 'volume-high' : 'play']" />
-              {{ directEnCours ? 'En direct' : 'Écouter le direct' }}
+              {{ directEnCours ? t('commun.etats.en_direct') : t('media.section_station.ecouter_direct') }}
             </button>
           </div>
         </header>
@@ -185,7 +186,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
             @click="propositionOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </button>
 
           <!-- Contacter l'équipe du support (US6, FR-046) -->
@@ -195,7 +196,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
             @click="contactOuvert = true"
           >
             <font-awesome-icon :icon="['fas', 'envelope']" class="w-4 h-4" />
-            Contacter
+            {{ t('media.actions.contacter') }}
           </button>
 
           <!-- Signaler ce support (US7, FR-049) -->
@@ -250,12 +251,12 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
              qui ne se lisent pas de la même façon sont deux pages à maintenir
              deux fois. -->
         <section v-if="programmes.length" class="mb-12">
-          <h2 class="font-oswald text-xl font-bold text-af-encre mb-4">Ses programmes</h2>
+          <h2 class="font-oswald text-xl font-bold text-af-encre mb-4">{{ t('media.page_chaine.ses_programmes') }}</h2>
 
           <article v-for="emission in programmes" :key="emission.id" class="mb-8 last:mb-0">
             <!-- Périodicité D'ABORD, et jamais masquée (FR-044, US5-3). -->
             <p class="mb-1 text-xs uppercase tracking-wide text-af-chocolat">
-              {{ LIBELLES_CADENCE[emission.cadence] || emission.cadence }}
+              {{ libelle('cadence', emission.cadence) }}
             </p>
 
             <div class="flex items-baseline justify-between gap-4 mb-2">
@@ -268,7 +269,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
               </NuxtLink>
               <h3 v-else class="font-semibold text-af-encre truncate">{{ emission.titre }}</h3>
               <span class="text-xs text-af-corps shrink-0">
-                {{ emission.nombreEpisodes }} enregistrement{{ emission.nombreEpisodes > 1 ? 's' : '' }}
+                {{ t('media.enregistrements', emission.nombreEpisodes) }}
               </span>
             </div>
 
@@ -309,7 +310,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
               />
             </div>
             <p v-else class="text-sm text-af-atone">
-              Aucun enregistrement publié pour l'instant.
+              {{ t('media.page_station.aucun_enregistrement') }}
             </p>
 
             <NuxtLink
@@ -317,7 +318,8 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
               :to="lienEmission(emission)!"
               class="inline-block mt-3 text-sm text-af-chocolat hover:underline"
             >
-              Voir les {{ emission.nombreEpisodes }} enregistrements
+              {{ t('media.page_station.voir_tous', { n: emission.nombreEpisodes }) }}
+
             </NuxtLink>
           </article>
         </section>

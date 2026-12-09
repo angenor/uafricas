@@ -23,6 +23,8 @@ const {
 } = useBibliothequeHumaine()
 
 const userStore = useUserStore()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -32,7 +34,7 @@ const photo = (url: string | null) => {
 }
 
 const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  formaterDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 
 const initiales = (prenom: string, nom: string) =>
   `${prenom[0] ?? ''}${nom[0] ?? ''}`.toUpperCase()
@@ -143,7 +145,7 @@ onMounted(() => {
         @click="reagir('like')"
       >
         <font-awesome-icon icon="fa-solid fa-thumbs-up" />
-        J'aime
+        {{ t('commun.actions.aimer') }}
         <span class="tabular-nums">{{ nombreLikes }}</span>
       </button>
 
@@ -157,7 +159,7 @@ onMounted(() => {
         @click="reagir('dislike')"
       >
         <font-awesome-icon icon="fa-solid fa-thumbs-down" />
-        Je n'aime pas
+        {{ t('bibliotheque.interactions.ne_pas_aimer') }}
         <span class="tabular-nums">{{ nombreDislikes }}</span>
       </button>
 
@@ -169,7 +171,7 @@ onMounted(() => {
         @click="ouvrirRecommandation"
       >
         <font-awesome-icon icon="fa-solid fa-award" />
-        Recommander
+        {{ t('bibliotheque.interactions.recommander') }}
         <span class="tabular-nums">{{ nombreRecommandations }}</span>
       </button>
       <button
@@ -180,20 +182,20 @@ onMounted(() => {
         @click="retirerRecommandation"
       >
         <font-awesome-icon icon="fa-solid fa-award" />
-        Recommandé
+        {{ t('bibliotheque.interactions.recommande') }}
         <span class="tabular-nums">{{ nombreRecommandations }}</span>
       </button>
     </div>
 
     <p v-if="!peutInteragir" class="text-xs text-gray-400 -mt-4">
-      Connectez-vous pour aimer, commenter ou recommander cette bibliothèque humaine.
+      {{ t('bibliotheque.interactions.connexion') }}
     </p>
 
     <!-- Recommandations (témoignages) -->
     <div v-if="recommandations.length > 0">
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
         <font-awesome-icon icon="fa-solid fa-award" class="text-custom-chocolat" />
-        Recommandations ({{ recommandations.length }})
+        {{ t('bibliotheque.interactions.recommandations', { n: recommandations.length }) }}
       </h3>
       <div class="space-y-3">
         <div
@@ -234,7 +236,7 @@ onMounted(() => {
     <div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
         <font-awesome-icon icon="fa-solid fa-comment" class="text-custom-chocolat" />
-        Commentaires ({{ commentaires.length }})
+        {{ t('bibliotheque.interactions.commentaires', { n: commentaires.length }) }}
       </h3>
 
       <!-- Formulaire -->
@@ -243,7 +245,7 @@ onMounted(() => {
           v-model="nouveauCommentaire"
           rows="3"
           maxlength="2000"
-          placeholder="Partagez votre expérience avec cette bibliothèque humaine…"
+          :placeholder="t('bibliotheque.interactions.commentaire_placeholder')"
           class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
         ></textarea>
         <div class="flex items-center justify-between mt-2">
@@ -255,7 +257,7 @@ onMounted(() => {
             @click="envoyerCommentaire"
           >
             <font-awesome-icon :icon="commentaireEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'" :class="{ 'animate-spin': commentaireEnCours }" />
-            Publier
+            {{ t('commun.actions.publier') }}
           </button>
         </div>
       </div>
@@ -293,7 +295,7 @@ onMounted(() => {
                 v-if="c.auteurId === userStore.user?.id"
                 type="button"
                 class="text-xs text-gray-300 hover:text-red-500 transition"
-                title="Supprimer"
+                :title="t('commun.actions.supprimer')"
                 @click="supprimerCommentaire(c.id)"
               >
                 <font-awesome-icon icon="fa-solid fa-trash" />
@@ -304,7 +306,7 @@ onMounted(() => {
           </div>
         </div>
       </div>
-      <p v-else class="text-sm text-gray-400">Aucun commentaire pour le moment.</p>
+      <p v-else class="text-sm text-gray-400">{{ t('bibliotheque.interactions.aucun_commentaire') }}</p>
     </div>
 
     <!-- Modale de recommandation -->
@@ -326,16 +328,16 @@ onMounted(() => {
           <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
             <h3 class="text-lg font-semibold text-gray-800 flex items-center gap-2 mb-1">
               <font-awesome-icon icon="fa-solid fa-award" class="text-custom-chocolat" />
-              Recommander {{ biblio.prenom }} {{ biblio.nom }}
+              {{ t('bibliotheque.interactions.recommander_nom', { nom: `${biblio.prenom} ${biblio.nom}` }) }}
             </h3>
             <p class="text-sm text-gray-500 mb-4">
-              Ajoutez un témoignage (facultatif) pour appuyer votre recommandation.
+              {{ t('bibliotheque.interactions.temoignage_aide') }}
             </p>
             <textarea
               v-model="messageReco"
               rows="4"
               maxlength="1000"
-              placeholder="Ex. : Une rencontre marquante, des conseils précieux…"
+              :placeholder="t('bibliotheque.interactions.temoignage_placeholder')"
               class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
             ></textarea>
             <span class="text-xs text-gray-400">{{ messageReco.length }}/1000</span>
@@ -345,7 +347,7 @@ onMounted(() => {
                 class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700"
                 @click="afficherModalReco = false"
               >
-                Annuler
+                {{ t('commun.actions.annuler') }}
               </button>
               <button
                 type="button"
@@ -354,7 +356,7 @@ onMounted(() => {
                 @click="soumettreRecommandation"
               >
                 <font-awesome-icon :icon="recoEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-check'" :class="{ 'animate-spin': recoEnCours }" />
-                Recommander
+                {{ t('bibliotheque.interactions.recommander') }}
               </button>
             </div>
           </div>

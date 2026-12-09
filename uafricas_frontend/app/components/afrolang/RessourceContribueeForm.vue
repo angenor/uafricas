@@ -25,6 +25,8 @@ const {
   erreur,
 } = useAfrolangRessources()
 
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
 const ongletActif = ref<TypeRessourceContribuee>('document')
 const titre = ref('')
 const description = ref('')
@@ -57,8 +59,8 @@ watch(
 )
 
 const titreValide = computed(() => {
-  const t = titre.value.trim()
-  return t.length >= 1 && t.length <= 120
+  const valeur = titre.value.trim()
+  return valeur.length >= 1 && valeur.length <= 120
 })
 
 const motifLongueur = computed(() => motifRecommandation.value.trim().length)
@@ -85,7 +87,7 @@ const onFichierChange = (e: Event) => {
   if (fichier.value) {
     const taille = fichier.value.size
     if (taille > 20 * 1024 * 1024) {
-      erreurLocale.value = 'Le fichier dépasse 20 Mo.'
+      erreurLocale.value = t('afrolang.ressource_form.fichier_trop_gros')
       fichier.value = null
       target.value = ''
     }
@@ -152,10 +154,10 @@ const soumettre = async () => {
 }
 
 const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }[] = [
-  { code: 'document', libelle: 'Document', icone: 'fa-solid fa-file-lines' },
-  { code: 'video_youtube', libelle: 'Vidéo', icone: 'fa-brands fa-youtube' },
-  { code: 'lien_web', libelle: 'Lien', icone: 'fa-solid fa-link' },
-  { code: 'accompagnateur', libelle: 'Accompagnateur', icone: 'fa-solid fa-user-graduate' },
+  { code: 'document', libelle: 'afrolang.ressources.types.document', icone: 'fa-solid fa-file-lines' },
+  { code: 'video_youtube', libelle: 'afrolang.ressources.types.video', icone: 'fa-brands fa-youtube' },
+  { code: 'lien_web', libelle: 'afrolang.ressources.types.lien', icone: 'fa-solid fa-link' },
+  { code: 'accompagnateur', libelle: 'afrolang.ressources.types.accompagnateur', icone: 'fa-solid fa-user-graduate' },
 ]
 </script>
 
@@ -172,8 +174,8 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
         <div class="w-full max-w-2xl bg-white rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
           <!-- Header -->
           <header class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-            <h2 class="text-lg font-semibold text-gray-900">Contribuer une ressource</h2>
-            <button type="button" class="text-gray-400 hover:text-gray-700 p-1.5 rounded-md hover:bg-gray-100" @click="emit('fermer')">
+            <h2 class="text-lg font-semibold text-gray-900">{{ $t('afrolang.ressource_form.titre') }}</h2>
+            <button type="button" class="text-gray-400 hover:text-gray-700 p-1.5 rounded-md hover:bg-gray-100" :aria-label="$t('commun.actions.fermer')" @click="emit('fermer')">
               <font-awesome-icon icon="fa-solid fa-xmark" />
             </button>
           </header>
@@ -189,7 +191,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
                       : 'text-gray-600 hover:text-gray-900 border-b-2 border-transparent'"
                     @click="ongletActif = o.code">
               <font-awesome-icon :icon="o.icone" class="text-sm" />
-              <span class="hidden sm:inline">{{ o.libelle }}</span>
+              <span class="hidden sm:inline">{{ $t(o.libelle) }}</span>
             </button>
           </nav>
 
@@ -197,7 +199,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
           <form class="flex-1 overflow-y-auto px-5 py-4 space-y-4" @submit.prevent="soumettre">
             <!-- Titre (commun) -->
             <div>
-              <label class="block text-xs font-medium text-gray-700 mb-1">Titre <span class="text-red-500">*</span></label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('commun.general.titre') }} <span class="text-red-500">*</span></label>
               <input v-model="titre"
                      type="text"
                      maxlength="120"
@@ -208,7 +210,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
 
             <!-- Description (commun, optionnel) -->
             <div>
-              <label class="block text-xs font-medium text-gray-700 mb-1">Description (optionnelle)</label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.description') }}</label>
               <textarea v-model="description"
                         rows="2"
                         maxlength="500"
@@ -218,53 +220,53 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
 
             <!-- Variant : document -->
             <div v-if="ongletActif === 'document'">
-              <label class="block text-xs font-medium text-gray-700 mb-1">Fichier (PDF, DOC, DOCX, ODT, max 20 Mo) <span class="text-red-500">*</span></label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.fichier') }} <span class="text-red-500">*</span></label>
               <input type="file"
                      accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"
                      class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90 file:cursor-pointer"
                      @change="onFichierChange">
-              <p v-if="fichier" class="text-xs text-gray-500 mt-1">{{ fichier.name }} ({{ (fichier.size / (1024 * 1024)).toFixed(2) }} Mo)</p>
+              <p v-if="fichier" class="text-xs text-gray-500 mt-1">{{ fichier.name }} ({{ $t('afrolang.ressources.taille.mo', { n: formaterNombre(fichier.size / (1024 * 1024), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }) }})</p>
             </div>
 
             <!-- Variant : video_youtube -->
             <div v-else-if="ongletActif === 'video_youtube'">
-              <label class="block text-xs font-medium text-gray-700 mb-1">URL YouTube <span class="text-red-500">*</span></label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.url_youtube') }} <span class="text-red-500">*</span></label>
               <input v-model="videoUrl"
                      type="url"
                      placeholder="https://www.youtube.com/watch?v=..."
                      class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat focus:border-transparent">
-              <p v-if="videoUrl && !REGEX_YT.test(videoUrl)" class="text-xs text-red-600 mt-1">URL YouTube invalide</p>
+              <p v-if="videoUrl && !REGEX_YT.test(videoUrl)" class="text-xs text-red-600 mt-1">{{ $t('afrolang.ressource_form.url_youtube_invalide') }}</p>
             </div>
 
             <!-- Variant : lien_web -->
             <div v-else-if="ongletActif === 'lien_web'">
-              <label class="block text-xs font-medium text-gray-700 mb-1">URL HTTPS <span class="text-red-500">*</span></label>
+              <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.url_https') }} <span class="text-red-500">*</span></label>
               <input v-model="lienUrl"
                      type="url"
                      placeholder="https://..."
                      maxlength="1000"
                      class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat focus:border-transparent">
-              <p v-if="lienUrl && !lienUrl.startsWith('https://')" class="text-xs text-red-600 mt-1">L'URL doit commencer par https://</p>
+              <p v-if="lienUrl && !lienUrl.startsWith('https://')" class="text-xs text-red-600 mt-1">{{ $t('afrolang.ressource_form.url_https_invalide') }}</p>
             </div>
 
             <!-- Variant : accompagnateur -->
             <div v-else-if="ongletActif === 'accompagnateur'" class="space-y-3">
               <div>
-                <label class="block text-xs font-medium text-gray-700 mb-1">ID membre recommandé (UUID) <span class="text-red-500">*</span></label>
+                <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.membre_id') }} <span class="text-red-500">*</span></label>
                 <input v-model="membreRecommandeId"
                        type="text"
                        maxlength="36"
                        placeholder="00000000-0000-0000-0000-000000000000"
                        class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm font-mono focus:outline-none focus:ring-2 focus:ring-custom-chocolat focus:border-transparent">
-                <p class="text-xs text-gray-400 mt-1">Recherche utilisateur, à brancher dans une version ultérieure.</p>
+                <p class="text-xs text-gray-400 mt-1">{{ $t('afrolang.ressource_form.membre_recherche_a_venir') }}</p>
               </div>
               <div>
-                <label class="block text-xs font-medium text-gray-700 mb-1">Motif de recommandation (≥ 20 caractères) <span class="text-red-500">*</span></label>
+                <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.motif') }} <span class="text-red-500">*</span></label>
                 <textarea v-model="motifRecommandation"
                           rows="3"
                           maxlength="2000"
                           class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat focus:border-transparent" />
-                <p class="text-xs mt-1" :class="motifLongueur < 20 ? 'text-red-600' : 'text-gray-400'">{{ motifLongueur }}/2000 (min 20)</p>
+                <p class="text-xs mt-1" :class="motifLongueur < 20 ? 'text-red-600' : 'text-gray-400'">{{ $t('afrolang.ressource_form.motif_compteur', { n: motifLongueur }) }}</p>
               </div>
             </div>
 
@@ -277,7 +279,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
           <!-- Footer -->
           <footer class="flex justify-end gap-2 px-5 py-3 border-t border-gray-100 bg-gray-50">
             <button type="button" class="px-4 py-2 text-sm text-gray-700 hover:text-gray-900 rounded-md hover:bg-white" @click="emit('fermer')">
-              Annuler
+              {{ $t('commun.actions.annuler') }}
             </button>
             <button type="button"
                     :disabled="!peutSoumettre"
@@ -286,8 +288,8 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
                       ? 'bg-custom-chocolat hover:bg-custom-chocolat/90'
                       : 'bg-gray-300 cursor-not-allowed'"
                     @click="soumettre">
-              <span v-if="chargement"><font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin mr-1" />Envoi…</span>
-              <span v-else>Contribuer</span>
+              <span v-if="chargement"><font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin mr-1" />{{ $t('commun.etats.envoi') }}</span>
+              <span v-else>{{ $t('afrolang.ressource_form.contribuer') }}</span>
             </button>
           </footer>
         </div>

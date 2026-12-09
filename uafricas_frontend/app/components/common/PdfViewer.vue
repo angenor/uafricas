@@ -12,7 +12,7 @@
         <div class="bg-white rounded-xl overflow-hidden shadow-2xl h-full flex flex-col">
           <!-- Header -->
           <div class="bg-gradient-to-r from-custom-chocolat to-amber-800 py-3 px-4 flex items-center justify-between">
-            <h2 class="text-white font-bold">Visualisation du document</h2>
+            <h2 class="text-white font-bold">{{ $t('coquille.pdf.titre') }}</h2>
             <div class="flex space-x-2">
               <button
                 v-if="acces === 'Téléchargeable'"
@@ -22,7 +22,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                Télécharger
+                {{ $t('commun.actions.telecharger') }}
               </button>
               <button
                 @click="$emit('close')"
@@ -53,16 +53,16 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
               </svg>
-              Page précédente
+              {{ $t('coquille.pdf.page_precedente') }}
             </button>
             <div class="text-gray-600">
-              Page <span class="font-bold">{{ currentPage }}</span> / <span>{{ totalPages }}</span>
+              {{ $t('coquille.pdf.page') }} <span class="font-bold">{{ currentPage }}</span> / <span>{{ totalPages }}</span>
             </div>
             <button
               class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors flex items-center"
               @click="nextPage"
             >
-              Page suivante
+              {{ $t('coquille.pdf.page_suivante') }}
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>

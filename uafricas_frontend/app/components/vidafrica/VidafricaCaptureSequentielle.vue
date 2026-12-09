@@ -32,6 +32,8 @@ const emit = defineEmits<{
 }>()
 
 const { creerSegment } = useVidafricaContribution()
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
 
 // ── État ────────────────────────────────────────────────────
 // curseurMs = début du prochain segment (= fin du dernier validé) → contiguïté.
@@ -71,7 +73,7 @@ const capturer = () => {
   if (!props.pisteEditable || !props.pisteId || finMs.value !== null) return
   const pos = props.lecteur?.positionMs() ?? 0
   if (pos <= curseurMs.value) {
-    emit('erreur', 'Laissez la vidéo avancer un peu avant de couper le sous-titre.')
+    emit('erreur', t('vidafrica.capture.avancer_avant_couper'))
     return
   }
   ouvrirSaisie(pos)
@@ -104,7 +106,7 @@ const validerDirect = async () => {
     props.lecteur?.seek(fin, true)
   } catch (e: any) {
     // Curseur et texte préservés pour réessayer sans rien perdre.
-    emit('erreur', e?.data?.error || e?.message || 'Échec de l\'enregistrement, réessayez.')
+    emit('erreur', e?.data?.error || e?.message || t('vidafrica.capture.echec_enregistrement'))
   } finally {
     enregistrement.value = false
   }
@@ -179,19 +181,19 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <!-- Repère d'intervalle -->
     <div class="flex items-center justify-between gap-2 mb-2.5">
       <span class="flex items-center gap-2 text-xs font-bold text-custom-chocolat font-['Oswald'] uppercase tracking-wide">
-        <font-awesome-icon icon="wand-magic-sparkles" /> Au fil de la lecture
+        <font-awesome-icon icon="wand-magic-sparkles" /> {{ $t('vidafrica.capture.titre') }}
       </span>
       <span class="font-mono text-xs text-gray-500 tabular-nums">
         {{ formaterTimestamp(curseurMs) }}
         <span class="text-gray-400">→</span>
         {{ finMs !== null ? formaterTimestamp(finMs) : '…' }}
-        <span v-if="dureeSegment > 0" class="text-gray-400">({{ (dureeSegment / 1000).toFixed(1) }}s)</span>
+        <span v-if="dureeSegment > 0" class="text-gray-400">({{ $t('vidafrica.capture.secondes', { n: formaterNombre(dureeSegment / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }})</span>
       </span>
     </div>
 
     <!-- Piste non prête -->
     <p v-if="!pisteId || !pisteEditable" class="text-sm text-gray-500 py-1">
-      Sélectionnez ou créez une piste éditable ci-dessous pour démarrer le sous-titrage direct.
+      {{ $t('vidafrica.capture.piste_requise') }}
     </p>
 
     <!-- Phase LECTURE / PAUSE : un seul bouton primaire selon l'état réel -->
@@ -202,7 +204,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-semibold shadow-sm hover:bg-custom-chocolat/90 transition-colors"
         @click="capturerFin"
       >
-        <font-awesome-icon icon="scissors" /> Sous-titrer jusqu'à la fin
+        <font-awesome-icon icon="scissors" /> {{ $t('vidafrica.capture.jusqu_a_la_fin') }}
       </button>
       <template v-else>
         <button
@@ -210,29 +212,30 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-semibold shadow-sm hover:bg-custom-chocolat/90 transition-colors"
           @click="capturer"
         >
-          <font-awesome-icon icon="scissors" /> Sous-titrer ici
+          <font-awesome-icon icon="scissors" /> {{ $t('vidafrica.capture.ici') }}
         </button>
         <button
           v-else
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-semibold shadow-sm hover:bg-custom-chocolat/90 transition-colors"
           @click="jouer"
         >
-          <font-awesome-icon icon="play" /> Lire
+          <font-awesome-icon icon="play" /> {{ $t('commun.actions.lire') }}
         </button>
       </template>
 
       <button
         class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
-        title="Replacer la lecture au dernier repère"
+        :title="$t('vidafrica.capture.reecouter_titre')"
         @click="reecouter"
       >
-        <font-awesome-icon icon="rotate-left" /> Réécouter
+        <font-awesome-icon icon="rotate-left" /> {{ $t('vidafrica.capture.reecouter') }}
       </button>
 
-      <span class="text-xs text-gray-400 ml-auto hidden sm:block">
-        <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Espace</kbd>
-        pour couper
-      </span>
+      <i18n-t scope="global" keypath="vidafrica.capture.raccourci_couper" tag="span" class="text-xs text-gray-400 ml-auto hidden sm:block">
+        <template #espace>
+          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.marquage.espace') }}</kbd>
+        </template>
+      </i18n-t>
     </div>
 
     <!-- Phase SAISIE : la vidéo est en pause pile sur la coupe -->
@@ -241,7 +244,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         ref="champRef"
         v-model="texte"
         rows="2"
-        placeholder="Tapez le sous-titre du passage écoulé…"
+        :placeholder="$t('vidafrica.capture.saisie_placeholder')"
         class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat resize-none"
         @keydown.enter.exact.prevent="validerDirect"
       />
@@ -252,27 +255,29 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           @click="validerDirect"
         >
           <font-awesome-icon :icon="enregistrement ? 'spinner' : 'check'" :spin="enregistrement" />
-          Valider &amp; continuer
+          {{ $t('vidafrica.capture.valider_continuer') }}
         </button>
         <button
           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
-          title="Aucun dialogue ici : avancer sans créer de sous-titre"
+          :title="$t('vidafrica.capture.passer_titre')"
           @click="passerBlanc"
         >
-          <font-awesome-icon icon="forward" /> Passer (blanc)
+          <font-awesome-icon icon="forward" /> {{ $t('vidafrica.capture.passer') }}
         </button>
         <button
           class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-gray-500 text-sm font-medium hover:bg-gray-100 transition-colors"
           @click="annulerCapture"
         >
-          Annuler
+          {{ $t('commun.actions.annuler') }}
         </button>
-        <span class="text-xs text-gray-400 ml-auto hidden sm:block">
-          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Entrée</kbd>
-          valider ·
-          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">Échap</kbd>
-          annuler
-        </span>
+        <i18n-t scope="global" keypath="vidafrica.capture.raccourcis_saisie" tag="span" class="text-xs text-gray-400 ml-auto hidden sm:block">
+          <template #entree>
+            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.capture.touche_entree') }}</kbd>
+          </template>
+          <template #echap>
+            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.capture.touche_echap') }}</kbd>
+          </template>
+        </i18n-t>
       </div>
     </div>
   </div>

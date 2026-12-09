@@ -6,6 +6,7 @@ definePageMeta({ layout: false })
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 const { basculerTrouvable, listerParcours, ajouterParcours, modifierParcours, supprimerParcours, tableauDeBord, chargement, erreur } = useRetrouvAmis()
+const { t } = useI18n()
 
 const estTrouvable = ref(false)
 const parcours = ref<ParcoursTrouvable[]>([])
@@ -41,12 +42,12 @@ const onBasculerTrouvable = async () => {
   if (res) {
     estTrouvable.value = res.est_trouvable
     if (res.correspondances_trouvees > 0) {
-      messageSucces.value = `Profil active ! ${res.correspondances_trouvees} correspondance(s) potentielle(s) trouvee(s).`
+      messageSucces.value = t('amis.mon_profil.active_correspondances', res.correspondances_trouvees)
     }
     else {
       messageSucces.value = res.est_trouvable
-        ? 'Votre profil est maintenant visible.'
-        : 'Votre profil est maintenant masque.'
+        ? t('amis.mon_profil.maintenant_visible')
+        : t('amis.mon_profil.maintenant_masque')
     }
     setTimeout(() => { messageSucces.value = '' }, 4000)
   }
@@ -56,7 +57,7 @@ const onBasculerTrouvable = async () => {
 const onAjouterParcours = async (data: any) => {
   const res = await ajouterParcours(data)
   if (res) {
-    messageSucces.value = 'Parcours ajoute avec succes.'
+    messageSucces.value = t('amis.mon_profil.parcours_ajoute')
     setTimeout(() => { messageSucces.value = '' }, 3000)
     const liste = await listerParcours()
     if (liste) parcours.value = liste
@@ -67,7 +68,7 @@ const onAjouterParcours = async (data: any) => {
 const onModifierParcours = async (id: string, data: any) => {
   const res = await modifierParcours(id, data)
   if (res) {
-    messageSucces.value = 'Parcours modifie avec succes.'
+    messageSucces.value = t('amis.mon_profil.parcours_modifie')
     setTimeout(() => { messageSucces.value = '' }, 3000)
     const liste = await listerParcours()
     if (liste) parcours.value = liste
@@ -76,12 +77,12 @@ const onModifierParcours = async (id: string, data: any) => {
 
 // Supprimer un parcours
 const onSupprimerParcours = async (id: string) => {
-  const confirmer = window.confirm('Etes-vous sur de vouloir supprimer ce parcours ?')
+  const confirmer = window.confirm(t('amis.mon_profil.confirmer_suppression'))
   if (!confirmer) return
 
   const res = await supprimerParcours(id)
   if (res) {
-    messageSucces.value = 'Parcours supprime.'
+    messageSucces.value = t('amis.mon_profil.parcours_supprime')
     setTimeout(() => { messageSucces.value = '' }, 3000)
     parcours.value = parcours.value.filter(p => p.id !== id)
   }
@@ -100,8 +101,8 @@ onMounted(() => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Mon profil Africonnect"
-        sous-titre="Gérez votre visibilité et renseignez votre parcours pour être retrouvé par vos proches."
+        :titre="t('amis.mon_profil.titre')"
+        :sous-titre="t('amis.mon_profil.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -111,7 +112,7 @@ onMounted(() => {
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Mon profil' },
+          { libelle: t('amis.nav.mon_profil') },
         ]"
       />
     </template>
@@ -135,7 +136,7 @@ onMounted(() => {
 
       <div v-if="chargementPage" class="flex flex-col items-center gap-4 py-24">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-3xl text-af-chocolat" />
-        <p class="text-[14px]/[1.4] text-af-atone">Chargement du profil…</p>
+        <p class="text-[14px]/[1.4] text-af-atone">{{ t('amis.mon_profil.chargement') }}</p>
       </div>
 
       <RetrouveAmisProfilTrouvableForm

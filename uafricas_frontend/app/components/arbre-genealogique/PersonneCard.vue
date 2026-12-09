@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Personne } from '~/mocks/arbre-genealogique'
-import { formaterDate, getInitiales } from '~/mocks/arbre-genealogique'
+import { getInitiales } from '~/mocks/arbre-genealogique'
 
 interface Props {
   personne: Personne
@@ -8,6 +8,7 @@ interface Props {
 
 const props = defineProps<Props>()
 const emit = defineEmits<{ click: [id: string] }>()
+const { t } = useI18n()
 
 const nomComplet = computed(() => {
   if (props.personne.prenoms) return `${props.personne.prenoms} ${props.personne.nom}`
@@ -23,8 +24,8 @@ const anneesVie = computed(() => {
   const n = props.personne.naissance?.annee
   const d = props.personne.deces?.annee
   if (n && d) return `${n} – ${d}`
-  if (n) return `né(e) en ${n}`
-  if (d) return `décédé(e) en ${d}`
+  if (n) return t('arbre.personne.ne_en', { annee: n })
+  if (d) return t('arbre.personne.decede_en', { annee: d })
   return null
 })
 </script>

@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -25,8 +25,8 @@
               <font-awesome-icon :icon="['fas', 'users']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Bibliothèques Humaines</h2>
-              <p class="text-white/90 text-sm">Rencontrer celles et ceux qui portent la mémoire du continent</p>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">{{ t('bibliotheque.accueil.humaine.titre') }}</h2>
+              <p class="text-white/90 text-sm">{{ t('bibliotheque.humaine.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,19 +34,19 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            En Afrique, on dit qu'un vieillard qui meurt est une bibliothèque qui brûle.
-            <strong class="text-gray-900">HumanTech</strong> relie celles et ceux qui détiennent
-            un savoir : aînés, griots, experts, témoins de l'histoire, à celles et ceux qui
-            veulent apprendre. Ici, on ne prête pas des livres&nbsp;: on
-            <strong class="text-gray-900">écoute des personnes</strong>, on recueille leurs
-            expériences de vie et on garde vivante la mémoire du continent et de ses diasporas.
-          </p>
+          <i18n-t scope="global" keypath="bibliotheque.decouverte.humantech.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque>
+              <strong class="text-gray-900">HumanTech</strong>
+            </template>
+            <template #ecoute>
+              <strong class="text-gray-900">{{ t('bibliotheque.decouverte.humantech.ecoute') }}</strong>
+            </template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('bibliotheque.decouverte.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -58,8 +58,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -68,7 +68,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('bibliotheque.decouverte.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -77,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -86,12 +86,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('bibliotheque.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Préserver le patrimoine immatériel vivant de l'Afrique, transmettre directement les
-              savoirs et les expériences, et donner toute leur place à celles et ceux qui portent
-              ces mémoires.
+              {{ t('bibliotheque.decouverte.humantech.objectif') }}
             </p>
           </div>
         </div>
@@ -103,7 +101,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('bibliotheque.decouverte.compris') }}
           </button>
         </div>
       </div>
@@ -115,33 +113,36 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Titres, textes et outils : CLÉS i18n traduites à l'affichage.
 const fonctionnalites = [
   {
     icone: 'user-tie',
-    titre: 'Devenir bibliothèque humaine',
-    texte: 'Créez votre profil et présentez les domaines et expériences que vous souhaitez transmettre.',
+    titre: 'bibliotheque.decouverte.humantech.fonctionnalites.devenir_titre',
+    texte: 'bibliotheque.decouverte.humantech.fonctionnalites.devenir_texte',
   },
   {
     icone: 'id-card',
-    titre: 'Consulter les profils',
-    texte: 'Parcourez les biographies, les spécialités et les domaines de nos personnes ressources.',
+    titre: 'bibliotheque.decouverte.humantech.fonctionnalites.profils_titre',
+    texte: 'bibliotheque.decouverte.humantech.fonctionnalites.profils_texte',
   },
   {
     icone: 'magnifying-glass',
-    titre: 'Rechercher une personne ressource',
-    texte: 'Trouvez la bonne personne grâce à la recherche et aux filtres par spécialité.',
+    titre: 'bibliotheque.decouverte.humantech.fonctionnalites.rechercher_titre',
+    texte: 'bibliotheque.decouverte.humantech.fonctionnalites.rechercher_texte',
   },
   {
     icone: 'comments',
-    titre: 'Réagir & recommander',
-    texte: 'Aimez, commentez et recommandez les personnes ressources dont le savoir vous a marqué.',
+    titre: 'bibliotheque.decouverte.humantech.fonctionnalites.reagir_titre',
+    texte: 'bibliotheque.decouverte.humantech.fonctionnalites.reagir_texte',
   },
 ]
 
 const outils = [
-  'Répertoire de personnes ressources',
-  'Recherche par spécialité',
-  'Réactions & recommandations',
+  'bibliotheque.decouverte.humantech.outils.repertoire',
+  'bibliotheque.decouverte.humantech.outils.recherche',
+  'bibliotheque.decouverte.humantech.outils.reactions',
 ]
 </script>
 

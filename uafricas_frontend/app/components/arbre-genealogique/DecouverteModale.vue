@@ -2,7 +2,7 @@
   <AfricansModaleDecouverte
     :model-value="modelValue"
     titre="Rootstree"
-    sous-titre="Construire, préserver et transmettre votre héritage familial"
+    :sous-titre="t('arbre.decouverte.sous_titre')"
     icone="fa-solid fa-sitemap"
     :nombre-etapes="3"
     @update:model-value="$emit('update:modelValue', $event)"
@@ -10,16 +10,15 @@
     <template #default="{ etape }">
       <div class="min-h-[240px]">
         <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          L'histoire de nos familles se perd parfois avec le temps, les distances et les migrations.
-          <strong class="font-bold text-af-encre">Rootstree</strong> vous aide à reconstituer votre
-          arbre généalogique africain ou afrodescendant, à
-          <strong class="font-bold text-af-encre">préserver la mémoire des vôtres</strong> et à
-          transmettre votre héritage aux générations futures, ensemble, en famille.
+          <i18n-t scope="global" keypath="arbre.decouverte.intro" tag="span">
+            <template #marque><strong class="font-bold text-af-encre">Rootstree</strong></template>
+            <template #memoire><strong class="font-bold text-af-encre">{{ t('arbre.decouverte.intro_memoire') }}</strong></template>
+          </i18n-t>
         </p>
 
         <div v-else-if="etape === 1" class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Ce que vous pouvez faire</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('arbre.decouverte.ce_que_vous_pouvez') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <div
                 v-for="item in FONCTIONNALITES"
@@ -36,7 +35,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Les outils à votre disposition</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('arbre.decouverte.outils') }}</h3>
             <div class="flex flex-wrap gap-2">
               <AfricansEtiquette v-for="outil in OUTILS" :key="outil">{{ outil }}</AfricansEtiquette>
             </div>
@@ -46,11 +45,10 @@
         <div v-else class="flex flex-col gap-3">
           <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold text-af-vert">
             <font-awesome-icon icon="fa-solid fa-seedling" class="size-6" />
-            Notre objectif
+            {{ t('arbre.decouverte.objectif_titre') }}
           </h3>
           <p class="text-[14px]/[1.4] text-af-corps">
-            Préserver la mémoire des familles africaines et afrodescendantes, reconnecter les lignées
-            dispersées par l'histoire et les migrations, et renforcer les liens entre les générations.
+            {{ t('arbre.decouverte.objectif') }}
           </p>
         </div>
       </div>
@@ -68,10 +66,12 @@
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
-const FONCTIONNALITES = [
-  { icone: 'fa-solid fa-sitemap', titre: 'Construisez votre arbre', texte: 'Bâtissez votre arbre généalogique en famille et reliez les générations, main dans la main.' },
-  { icone: 'fa-solid fa-image', titre: 'Ajoutez des photos', texte: 'Donnez un visage aux vôtres en attachant une photo à chaque membre de l\'arbre.' },
-  { icone: 'fa-solid fa-user-check', titre: 'Retrouvez vos correspondances', texte: 'Découvrez d\'autres membres dont l\'arbre recoupe le vôtre et confirmez ensemble vos correspondances.' }]
+const { t } = useI18n()
 
-const OUTILS = ['Arbre interactif', 'Photos', 'Validation collaborative']
+const FONCTIONNALITES = computed(() => [
+  { icone: 'fa-solid fa-sitemap', titre: t('arbre.decouverte.fonctions.construire_titre'), texte: t('arbre.decouverte.fonctions.construire_texte') },
+  { icone: 'fa-solid fa-image', titre: t('arbre.decouverte.fonctions.photos_titre'), texte: t('arbre.decouverte.fonctions.photos_texte') },
+  { icone: 'fa-solid fa-user-check', titre: t('arbre.decouverte.fonctions.correspondances_titre'), texte: t('arbre.decouverte.fonctions.correspondances_texte') }])
+
+const OUTILS = computed(() => [t('arbre.decouverte.outils_liste.interactif'), t('arbre.decouverte.outils_liste.photos'), t('arbre.decouverte.outils_liste.validation')])
 </script>

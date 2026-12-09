@@ -32,10 +32,11 @@
       <div class="flex items-center justify-between p-4 border-b border-gray-200">
         <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
           <font-awesome-icon :icon="['fas', 'filter']" class="w-5 h-5 text-custom-green" />
-          Filtres
+          {{ t('projets.filtres.titre') }}
         </h3>
         <button
           class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+          :aria-label="t('commun.actions.fermer')"
           @click="$emit('close')"
         >
           <font-awesome-icon :icon="['fas', 'times']" class="w-5 h-5" />
@@ -48,7 +49,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
             <font-awesome-icon :icon="['fas', 'globe-africa']" class="w-4 h-4 mr-2 text-gray-400" />
-            Territoire
+            {{ t('commun.general.territoire') }}
           </label>
           <select
             v-model="localFiltres.pays"
@@ -56,7 +57,7 @@
             @change="emitChange"
           >
             <option v-for="pays in paysAfricains" :key="pays.value" :value="pays.value">
-              {{ pays.label }}
+              {{ pays.cle ? t(pays.cle) : nomTerritoire(pays.value) }}
             </option>
           </select>
         </div>
@@ -65,7 +66,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
             <font-awesome-icon :icon="['fas', 'coins']" class="w-4 h-4 mr-2 text-gray-400" />
-            Budget maximum
+            {{ t('projets.filtres.budget_max') }}
           </label>
           <select
             v-model="localFiltres.budgetMax"
@@ -73,7 +74,7 @@
             @change="emitChange"
           >
             <option v-for="budget in budgets" :key="budget.value" :value="budget.value">
-              {{ budget.label }}
+              {{ t(budget.cle) }}
             </option>
           </select>
         </div>
@@ -82,7 +83,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
             <font-awesome-icon :icon="['fas', 'clock']" class="w-4 h-4 mr-2 text-gray-400" />
-            Durée du projet
+            {{ t('projets.filtres.duree') }}
           </label>
           <select
             v-model="localFiltres.duree"
@@ -90,7 +91,7 @@
             @change="emitChange"
           >
             <option v-for="duree in durees" :key="duree.value" :value="duree.value">
-              {{ duree.label }}
+              {{ t(duree.cle) }}
             </option>
           </select>
         </div>
@@ -99,7 +100,7 @@
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
             <font-awesome-icon :icon="['fas', 'sort']" class="w-4 h-4 mr-2 text-gray-400" />
-            Trier par
+            {{ t('projets.filtres.trier_par') }}
           </label>
           <select
             v-model="localFiltres.sortBy"
@@ -107,7 +108,7 @@
             @change="emitChange"
           >
             <option v-for="option in sortOptions" :key="option.value" :value="option.value">
-              {{ option.label }}
+              {{ t(option.cle) }}
             </option>
           </select>
         </div>
@@ -116,11 +117,11 @@
         <div class="pt-4 border-t border-gray-200">
           <div class="space-y-3">
             <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-              <span class="text-sm text-gray-600">Total projets</span>
+              <span class="text-sm text-gray-600">{{ t('projets.statistiques.total_projets') }}</span>
               <span class="font-bold text-gray-900">{{ totalProjets }}</span>
             </div>
             <div class="flex justify-between items-center p-3 bg-emerald-50 rounded-lg">
-              <span class="text-sm text-emerald-700">Résultats</span>
+              <span class="text-sm text-emerald-700">{{ t('projets.statistiques.resultats') }}</span>
               <span class="font-bold text-emerald-600">{{ filteredCount }}</span>
             </div>
           </div>
@@ -132,13 +133,13 @@
             class="w-full p-3 bg-gradient-to-r from-custom-green to-emerald-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
             @click="$emit('close')"
           >
-            Appliquer les filtres
+            {{ t('projets.filtres.appliquer') }}
           </button>
           <button
             class="w-full p-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-all"
             @click="resetAndClose"
           >
-            Réinitialiser
+            {{ t('commun.actions.reinitialiser') }}
           </button>
         </div>
       </div>
@@ -149,7 +150,12 @@
 <script setup lang="ts">
 import { PAYS_PROJETS, BUDGETS, DUREES, OPTIONS_TRI, type FiltresProjetPage } from '~/composables/useProjets'
 
-const paysAfricains = PAYS_PROJETS
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom (options génériques en tête) ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricains = computed(() => [...PAYS_PROJETS.filter(p => p.cle), ...PAYS_PROJETS.filter(p => !p.cle).sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeTerritoires.value))])
 const budgets = BUDGETS
 const durees = DUREES
 const sortOptions = OPTIONS_TRI

@@ -14,9 +14,11 @@ const props = withDefaults(defineProps<{
   conseilVide?: string
 }>(), {
   filtres: () => ({}),
-  messageVide: 'Aucune chaîne n’est encore publiée',
-  conseilVide: 'Revenez bientôt : les chaînes arrivent.',
+  messageVide: undefined,
+  conseilVide: undefined,
 })
+
+const { t } = useI18n()
 
 const emit = defineEmits<{ total: [valeur: number] }>()
 
@@ -50,8 +52,8 @@ watch(estVisible, (visible) => {
     </div>
 
     <div v-else-if="charge && !sections.length" class="text-center py-16">
-      <p class="text-[16px]/[1.4] font-bold text-af-encre">{{ messageVide }}</p>
-      <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ conseilVide }}</p>
+      <p class="text-[16px]/[1.4] font-bold text-af-encre">{{ messageVide ?? t('media.catalogue_chaines_tele.vide') }}</p>
+      <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ conseilVide ?? t('media.catalogue_chaines_tele.vide_conseil') }}</p>
       <slot name="vide" />
     </div>
 
@@ -63,7 +65,8 @@ watch(estVisible, (visible) => {
         class="rounded-lg border border-af-bordure px-6 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
         @click="suivante"
       >
-        Voir plus de chaînes
+        {{ t('media.catalogue_chaines_tele.voir_plus') }}
+
       </button>
     </div>
   </div>

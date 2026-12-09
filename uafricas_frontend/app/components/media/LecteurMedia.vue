@@ -53,6 +53,8 @@ const emit = defineEmits<{
   erreur: [message: string]
 }>()
 
+const { t } = useI18n()
+
 const element = ref<HTMLMediaElement | null>(null)
 
 const urlEmbed = computed(() => youtubeEmbedUrl(props.url))
@@ -177,7 +179,7 @@ const surTempsEcoule = () => {
     <iframe
       ref="iframe"
       :src="srcIframe"
-      :title="titre ?? 'Lecteur vidéo'"
+      :title="titre ?? t('media.lecteur.lecteur_video')"
       class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[1.18] border-0 pointer-events-none"
       style="width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw)"
       allow="autoplay; encrypted-media; picture-in-picture"
@@ -199,7 +201,7 @@ const surTempsEcoule = () => {
     v-else-if="estYoutube"
     ref="iframe"
     :src="srcIframe"
-    :title="titre ?? 'Lecteur vidéo'"
+    :title="titre ?? t('media.lecteur.lecteur_video')"
     class="w-full h-full border-0"
     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
     allowfullscreen
@@ -220,7 +222,7 @@ const surTempsEcoule = () => {
     class="w-full h-full object-cover"
     @timeupdate="surTempsEcoule"
     @ended="emit('fin')"
-    @error="emit('erreur', 'La lecture de cette vidéo a échoué.')"
+    @error="emit('erreur', t('media.lecteur.erreur_video'))"
   />
 
   <audio
@@ -234,7 +236,7 @@ const surTempsEcoule = () => {
     class="w-full"
     @timeupdate="surTempsEcoule"
     @ended="emit('fin')"
-    @error="emit('erreur', 'La lecture de ce contenu a échoué.')"
+    @error="emit('erreur', t('media.lecteur.erreur_contenu'))"
   />
 
   <!-- Repli : source non lisible ici. Mieux vaut le dire que d'afficher un
@@ -245,7 +247,7 @@ const surTempsEcoule = () => {
   >
     <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="text-2xl text-af-orange" />
     <p class="text-sm">
-      {{ url ? 'Ce contenu est hébergé sur un service que nous ne savons pas lire ici.' : 'Aucun média n’est associé à ce contenu.' }}
+      {{ url ? t('media.lecteur.service_illisible') : t('media.lecteur.aucun_media') }}
     </p>
     <a
       v-if="url"
@@ -254,7 +256,8 @@ const surTempsEcoule = () => {
       rel="noopener noreferrer"
       class="text-sm font-semibold text-af-orange hover:text-af-orange underline underline-offset-4"
     >
-      Ouvrir la source
+      {{ t('media.lecteur.ouvrir_source') }}
+
     </a>
   </div>
 </template>

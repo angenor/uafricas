@@ -18,6 +18,8 @@ defineProps<{
 
 defineEmits<{ (e: 'close'): void, (e: 'submit', legende: string): void }>()
 
+const { t } = useI18n()
+
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: () => void } | null>(null)
 defineExpose({
   setLoading: (v: boolean) => coquille.value?.setLoading(v),
@@ -31,13 +33,17 @@ defineExpose({
     ref="coquille"
     :is-open="isOpen"
     :est-connecte="estConnecte !== false"
-    titre="Partager ce territoire"
-    :texte-partage="`Découvrez ${paysNom} sur AfricanS`"
+    :titre="t('opportunite.partage.titre_fiche')"
+    :texte-partage="t('opportunite.partage.texte', { nom: paysNom })"
     type-objet="fiche_pays"
     :objet-id="ficheId"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous partagez la fiche de <strong class="font-bold text-af-encre">{{ paysNom }}</strong>.
+    <i18n-t scope="global" keypath="opportunite.partage.vous_partagez_fiche" tag="span">
+      <template #nom>
+        <strong class="font-bold text-af-encre">{{ paysNom }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModalePartage>
 </template>

@@ -16,11 +16,18 @@ import { mediaCards } from '~/mocks/medias'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Africamood : Radios & Télés africaines | AfricanS',
+  title: () => t('media.page_medias.meta_titre'),
   meta: [
-    { name: 'description', content: 'Explorez notre collection de radios et télés africaines' }],
+    { name: 'description', content: () => t('media.page_medias.sous_titre') }],
 })
+
+/** Textes des deux cartes du mock, traduits ici (le mock reste la source des liens et images). */
+const CLES_CARTES: Record<number, string> = { 1: 'tele', 2: 'radio' }
+const texteCarte = (id: number, champ: 'titre' | 'description' | 'badge') =>
+  CLES_CARTES[id] ? t(`media.page_medias.cartes.${CLES_CARTES[id]}.${champ}`) : ''
 </script>
 
 <template>
@@ -28,7 +35,7 @@ useHead({
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africamood"
-        sous-titre="Explorez notre collection de radios et télés africaines"
+        :sous-titre="t('media.page_medias.sous_titre')"
         image="/images/banners/radio-home.jpg"
       />
     </template>
@@ -36,7 +43,7 @@ useHead({
     <template #fil-ariane>
       <AfricansFilAriane :segments="[{ libelle: 'Africamood' }]">
         <template #centre>
-          <p class="text-base font-bold text-af-encre">Deux antennes, un continent</p>
+          <p class="text-base font-bold text-af-encre">{{ t('media.page_medias.slogan') }}</p>
         </template>
       </AfricansFilAriane>
     </template>
@@ -59,17 +66,18 @@ useHead({
             class="absolute top-4 right-4 rounded px-3 py-1 text-[12px]/[1.4] font-bold text-white"
             :class="card.badgeColor === 'green' ? 'bg-af-vert' : 'bg-af-chocolat'"
           >
-            {{ card.badge }}
+            {{ texteCarte(card.id, 'badge') || card.badge }}
           </span>
         </div>
 
         <div class="flex flex-1 flex-col gap-2 p-5">
           <h2 class="text-[24px]/[1.3] font-bold text-af-encre transition group-hover:text-af-chocolat">
-            {{ card.title }}
+            {{ texteCarte(card.id, 'titre') || card.title }}
           </h2>
-          <p class="text-[14px]/[1.5] text-af-corps">{{ card.description }}</p>
+          <p class="text-[14px]/[1.5] text-af-corps">{{ texteCarte(card.id, 'description') || card.description }}</p>
           <span class="mt-auto flex items-center gap-2 pt-3 text-[14px]/[1.4] font-bold text-af-chocolat">
-            Explorer
+            {{ t('media.page_medias.explorer') }}
+
             <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition-transform group-hover:translate-x-1" />
           </span>
         </div>

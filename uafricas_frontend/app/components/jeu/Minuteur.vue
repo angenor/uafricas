@@ -2,7 +2,7 @@
   <div
     class="flex items-center gap-3"
     role="timer"
-    :aria-label="`${secondes} seconde${secondes > 1 ? 's' : ''} restante${secondes > 1 ? 's' : ''}`"
+    :aria-label="t('jeu.minuteur.restantes', secondes)"
   >
     <div class="h-2 flex-1 overflow-hidden rounded-full bg-af-bordure">
       <div
@@ -14,7 +14,7 @@
     <span
       class="w-10 shrink-0 text-right text-[14px]/[1.4] font-bold tabular-nums"
       :class="urgent ? 'text-af-live' : 'text-af-encre'"
-    >{{ secondes }} s</span>
+    >{{ t('jeu.minuteur.secondes', { n: secondes }) }}</span>
   </div>
 </template>
 
@@ -39,6 +39,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ expire: [] }>()
+const { t } = useI18n()
 
 const restantMs = ref(0)
 let minuterie: ReturnType<typeof setInterval> | null = null

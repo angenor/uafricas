@@ -28,6 +28,7 @@ type OpenContributionPayload = {
 
 const emit = defineEmits<{
   (e: 'open-contribution', payload: OpenContributionPayload): void
+  (e: 'require-login'): void
 }>()
 
 const { listerPersonnalites, resoudreUrlImage } = useOpportuniteAfrique()
@@ -39,21 +40,24 @@ const domaineFiltre = ref<DomainePersonnalite | 'tous'>('tous')
 // Pagination locale (grille jusqu'à 4 colonnes → 8 par page)
 const { page, totalPages, pageItems: personnalitesPage } = usePaginationLocale(personnalites, 8)
 
-const domaines: { value: DomainePersonnalite | 'tous', label: string }[] = [
-  { value: 'tous', label: 'Tous' },
-  { value: 'politique', label: 'Politique' },
-  { value: 'artiste_musicien', label: 'Artiste musicien' },
-  { value: 'artiste_autre', label: 'Artiste (autre)' },
-  { value: 'sportif', label: 'Sportif' },
-  { value: 'entrepreneur', label: 'Entrepreneur' },
-  { value: 'scientifique', label: 'Scientifique' },
-  { value: 'militaire_historique', label: 'Militaire / Historique' },
-  { value: 'autre', label: 'Autre' },
+const { t } = useI18n()
+
+// `cle` : clé i18n, traduite à l'affichage.
+const domaines: { value: DomainePersonnalite | 'tous', cle: string }[] = [
+  { value: 'tous', cle: 'commun.general.tous' },
+  { value: 'politique', cle: 'opportunite.domaines.politique' },
+  { value: 'artiste_musicien', cle: 'opportunite.domaines.artiste_musicien' },
+  { value: 'artiste_autre', cle: 'opportunite.domaines.artiste_autre' },
+  { value: 'sportif', cle: 'opportunite.domaines.sportif' },
+  { value: 'entrepreneur', cle: 'opportunite.domaines.entrepreneur' },
+  { value: 'scientifique', cle: 'opportunite.domaines.scientifique' },
+  { value: 'militaire_historique', cle: 'opportunite.domaines.militaire_historique' },
+  { value: 'autre', cle: 'opportunite.domaines.autre' },
 ]
 
 const labelDomaine = (d: DomainePersonnalite): string => {
   const found = domaines.find(x => x.value === d)
-  return found ? found.label : d
+  return found ? t(found.cle) : d
 }
 
 const getInitiales = (nom: string): string => {
@@ -115,7 +119,7 @@ const proposerPersonnalite = () => {
 
 <template>
   <AfricansAccordeon
-    titre="Personnalités connues"
+    :titre="t('opportunite.personnalites.titre')"
     icone="fa-solid fa-user-tie"
     :model-value="!replie"
     @update:model-value="replie = !$event"
@@ -135,12 +139,12 @@ const proposerPersonnalite = () => {
             : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="domaineFiltre = d.value"
         >
-          {{ d.label }}
+          {{ t(d.cle) }}
         </button>
 
         <AfricansBoutonIcone
           class="ml-auto"
-          libelle="Proposer une personnalité"
+          :libelle="t('opportunite.personnalites.proposer')"
           icone="fa-solid fa-plus"
           @click="proposerPersonnalite"
         />
@@ -154,7 +158,7 @@ const proposerPersonnalite = () => {
         v-else-if="personnalites.length === 0"
         class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
       >
-        <p class="text-[14px]/[1.4] text-af-corps">Aucune personnalité pour l'instant.</p>
+        <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.personnalites.aucune') }}</p>
       </div>
 
       <div
@@ -169,7 +173,7 @@ const proposerPersonnalite = () => {
           <button
             type="button"
             class="aspect-square bg-gray-100 relative overflow-hidden cursor-pointer group"
-            :aria-label="`Voir la fiche de ${p.nom_complet}`"
+            :aria-label="t('opportunite.personnalites.voir_fiche', { nom: p.nom_complet })"
             @click="ouvrirDetail(p)"
           >
             <img
@@ -213,7 +217,7 @@ const proposerPersonnalite = () => {
               rel="noopener noreferrer"
               class="mt-3 inline-block text-[12px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70"
             >
-              En savoir plus
+              {{ t('commun.actions.en_savoir_plus') }}
             </a>
             <!-- Bandeau de suspension (>10 signalements) -->
             <div
@@ -221,7 +225,7 @@ const proposerPersonnalite = () => {
               class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
             >
               <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-              <span>Contribution suspendue : en cours de vérification.</span>
+              <span>{{ t('opportunite.signalement.suspendue') }}</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-af-bordure">
@@ -231,7 +235,7 @@ const proposerPersonnalite = () => {
                 @click="ouvrirDetail(p)"
               >
                 <font-awesome-icon :icon="['fas', 'circle-info']" class="w-3.5 h-3.5" />
-                Détails
+                {{ t('commun.general.details') }}
               </button>
               <template v-if="!p.suspendu">
                 <button
@@ -242,7 +246,7 @@ const proposerPersonnalite = () => {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
-                  Modifier
+                  {{ t('commun.actions.modifier') }}
                 </button>
                 <button
                   type="button"
@@ -252,7 +256,7 @@ const proposerPersonnalite = () => {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
-                  Supprimer
+                  {{ t('commun.actions.supprimer') }}
                 </button>
               </template>
               <OpportuniteAfriqueContributionSignalerBouton

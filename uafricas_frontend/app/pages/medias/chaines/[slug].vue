@@ -7,13 +7,15 @@ definePageMeta({ layout: false })
  * nom de la chaîne et non celui de la page de liste (FR-026).
  */
 import { useTelevision, type TvEmission } from '~/composables/useTelevision'
-import { LIBELLES_CADENCE } from '~/composables/useMediaEmissions'
 
 const route = useRoute()
 const slug = route.params.slug as string
 
 const { obtenirChaineParSlug } = useTelevision()
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+const libelleCouverture = useLibelleCouverture()
 
 const { data: detail, pending: chargement } = await useAsyncData(
   `chaine-${slug}`,
@@ -44,9 +46,9 @@ const nombreCommentaires = ref(0)
 const cadeauxRef = ref<{ rafraichir: () => void } | null>(null)
 
 const filAriane = computed(() => [
-  { libelle: 'Médias', vers: '/medias' },
-  { libelle: 'Télévision', vers: '/medias/tele' },
-  { libelle: chaine.value?.name || 'Chaîne' },
+  { libelle: t('media.nav.medias'), vers: '/medias' },
+  { libelle: t('media.nav.television'), vers: '/medias/tele' },
+  { libelle: chaine.value?.name || t('media.page_chaine.chaine') },
 ])
 
 // ── SEO / Open Graph ──
@@ -54,12 +56,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/medias/chaines/${slug}`
 const imageOg = computed(() => chaine.value?.cover || '')
 const descriptionOg = computed(() =>
-  (chaine.value?.description || `Chaîne de télévision ${chaine.value?.name ?? ''}`).slice(0, 200),
+  (chaine.value?.description || t('media.page_chaine.description_defaut', { nom: chaine.value?.name ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!chaine.value) return {}
-  const titre = `${chaine.value.name}, Chaîne de télévision | UAfricas`
+  const titre = t('media.page_chaine.meta_titre', { nom: chaine.value.name })
   return {
     title: titre,
     meta: [
@@ -93,12 +95,12 @@ useHead(() => {
     <!-- Un contenu retiré est indiscernable d'un contenu inexistant (FR-028). -->
     <div v-else-if="!chaine" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'tv']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-encre mb-2">Chaîne introuvable</h1>
+      <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('media.page_chaine.introuvable') }}</h1>
       <p class="text-af-corps mb-4">
-        Cette chaîne n’existe pas, ou elle a été retirée de l’antenne.
+        {{ t('media.page_chaine.introuvable_texte') }}
       </p>
       <NuxtLink to="/medias/tele" class="font-bold text-af-chocolat hover:underline">
-        &#8592; Retour à la télévision
+        &#8592; {{ t('media.page_chaine.retour') }}
       </NuxtLink>
     </div>
 
@@ -120,12 +122,12 @@ useHead(() => {
                 v-if="chaine.isLive"
                 class="rounded-full bg-af-live text-white text-xs font-bold px-2.5 py-0.5 uppercase"
               >
-                En direct
+                {{ t('commun.etats.en_direct') }}
               </span>
             </div>
             <p class="text-af-corps text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
               <span v-if="chaine.category">{{ chaine.category }}</span>
-              <span v-if="chaine.country">· {{ chaine.country }}</span>
+              <span v-if="libelleCouverture(chaine.couverture)">· {{ libelleCouverture(chaine.couverture) }}</span>
               <span v-if="chaine.language">· {{ chaine.language }}</span>
             </p>
           </div>
@@ -151,7 +153,7 @@ useHead(() => {
             @click="propositionOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </button>
 
           <!-- Contacter l'équipe du support (US6, FR-046) -->
@@ -161,7 +163,7 @@ useHead(() => {
             @click="contactOuvert = true"
           >
             <font-awesome-icon :icon="['fas', 'envelope']" class="w-4 h-4" />
-            Contacter
+            {{ t('media.actions.contacter') }}
           </button>
 
           <!-- Signaler ce support (US7, FR-049) -->
@@ -216,7 +218,7 @@ useHead(() => {
              (US1 §3). Une chaîne se lit désormais par ses séries, pas par une
              mosaïque de vidéos sans lien entre elles. -->
         <section v-if="programmes.length" class="mb-12">
-          <h2 class="font-oswald text-xl font-bold text-af-encre mb-4">Ses programmes</h2>
+          <h2 class="font-oswald text-xl font-bold text-af-encre mb-4">{{ t('media.page_chaine.ses_programmes') }}</h2>
 
           <article
             v-for="emission in programmes"
@@ -227,7 +229,7 @@ useHead(() => {
                  une information sur le rythme, pas une absence d'information
                  (FR-044, US5-3). -->
             <p class="mb-1 text-xs uppercase tracking-wide text-af-chocolat">
-              {{ LIBELLES_CADENCE[emission.cadence] || emission.cadence }}
+              {{ libelle('cadence', emission.cadence) }}
             </p>
 
             <div class="flex items-baseline justify-between gap-4 mb-2">
@@ -240,7 +242,7 @@ useHead(() => {
               </NuxtLink>
               <h3 v-else class="font-semibold text-af-encre truncate">{{ emission.titre }}</h3>
               <span class="text-xs text-af-corps shrink-0">
-                {{ emission.nombreEpisodes }} vidéo{{ emission.nombreEpisodes > 1 ? 's' : '' }}
+                {{ t('media.videos', emission.nombreEpisodes) }}
               </span>
             </div>
 
@@ -291,7 +293,7 @@ useHead(() => {
             </div>
 
             <p v-if="!emission.episodes.length" class="text-sm text-af-atone">
-              Aucune vidéo publiée pour l'instant.
+              {{ t('media.page_chaine.aucune_video') }}
             </p>
 
             <!-- Au-delà de l'aperçu, la page du programme prend le relais :
@@ -301,7 +303,8 @@ useHead(() => {
               :to="lienEmission(emission)!"
               class="inline-block mt-3 text-sm font-bold text-af-chocolat hover:underline"
             >
-              Voir les {{ emission.nombreEpisodes }} épisodes
+              {{ t('media.voir_tous_episodes', { n: emission.nombreEpisodes }) }}
+
             </NuxtLink>
           </article>
         </section>

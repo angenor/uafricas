@@ -1,5 +1,5 @@
 <template>
-  <AfricansPanneau :titre="fiche?.nom ?? 'Pays'" icone="fa-solid fa-earth-africa">
+  <AfricansPanneau :titre="fiche?.nom ?? t('jeu.fiche_pays.pays')" icone="fa-solid fa-earth-africa">
     <div v-if="chargement" class="h-32 animate-pulse rounded-lg bg-af-bordure" />
 
     <div v-else-if="fiche" class="flex flex-col gap-4">
@@ -12,15 +12,15 @@
         >
         <dl class="grid flex-1 grid-cols-3 gap-2 text-center">
           <div>
-            <dt class="text-[12px]/[1.4] text-af-atone">Rang</dt>
+            <dt class="text-[12px]/[1.4] text-af-atone">{{ t('jeu.fiche_pays.rang') }}</dt>
             <dd class="text-[18px]/[1.3] font-bold text-af-chocolat">{{ fiche.rang ?? '–' }}</dd>
           </div>
           <div>
-            <dt class="text-[12px]/[1.4] text-af-atone">Score</dt>
-            <dd class="text-[18px]/[1.3] font-bold text-af-encre">{{ fiche.score }}</dd>
+            <dt class="text-[12px]/[1.4] text-af-atone">{{ t('jeu.fiche_pays.score') }}</dt>
+            <dd class="text-[18px]/[1.3] font-bold text-af-encre">{{ formaterNombre(fiche.score) }}</dd>
           </div>
           <div>
-            <dt class="text-[12px]/[1.4] text-af-atone">Joueurs</dt>
+            <dt class="text-[12px]/[1.4] text-af-atone">{{ t('jeu.fiche_pays.joueurs') }}</dt>
             <dd class="text-[18px]/[1.3] font-bold text-af-encre">{{ fiche.joueurs }}</dd>
           </div>
         </dl>
@@ -28,7 +28,7 @@
 
       <!-- Un pays sans joueur n'est ni masqué ni en erreur : il appelle le premier. -->
       <p v-if="fiche.joueurs === 0" class="text-[14px]/[1.5] text-af-corps">
-        Aucun joueur encore pour ce pays : soyez le premier à le faire monter.
+        {{ t('jeu.fiche_pays.aucun_joueur') }}
       </p>
       <ol v-else class="flex flex-col gap-2">
         <li v-for="j in fiche.meilleurs" :key="j.utilisateur_id" class="flex items-center gap-2 text-[14px]/[1.4]">
@@ -36,15 +36,15 @@
           <NuxtLink :to="`/profil/${j.utilisateur_id}`" class="min-w-0 flex-1 truncate text-af-encre hover:text-af-chocolat">
             {{ j.prenom }} {{ j.nom }}
           </NuxtLink>
-          <span class="font-bold tabular-nums text-af-encre">{{ j.score }}</span>
+          <span class="font-bold tabular-nums text-af-encre">{{ formaterNombre(j.score) }}</span>
         </li>
       </ol>
 
       <!-- Jouer sur ce pays : une partie dont toutes les épreuves portent sur lui -->
       <div class="flex flex-col gap-2 border-t border-af-bordure pt-4">
-        <p class="text-[14px]/[1.4] font-bold text-af-encre">Jouer sur ce pays</p>
+        <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.fiche_pays.jouer_sur') }}</p>
         <p v-if="!fiche.modules.some(m => m.disponible)" class="text-[13px]/[1.5] text-af-atone">
-          Pas encore assez d'épreuves sur ce pays pour une partie entière.
+          {{ t('jeu.fiche_pays.pas_assez') }}
         </p>
         <AfricansBouton
           v-for="m in fiche.modules.filter(x => x.disponible)"
@@ -55,7 +55,7 @@
           :desactive="lancement"
           @click="$emit('jouer', { module: m.code, paysId: fiche.pays_id })"
         >
-          {{ m.libelle }} · {{ m.epreuves_jouables }} épreuves
+          {{ m.libelle }} · {{ t('jeu.carte_module.epreuves', m.epreuves_jouables) }}
         </AfricansBouton>
         <p v-if="erreur" class="text-[13px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
       </div>
@@ -75,6 +75,8 @@ const props = defineProps<{
 
 defineEmits<{ jouer: [{ module: string, paysId: string }] }>()
 
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
 const { fichePays } = useChampionship()
 const fiche = ref<FichePaysJeuAPI | null>(null)
 const chargement = ref(false)

@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Publié par",
+    "explication_proverbe": "Explication du proverbe",
+    "explication_citation": "Explication de la citation",
+    "bonne_pratique": "Bonne pratique",
+    "histoire": "Histoire",
+    "il_y_a_minutes": "il y a {n} min"
+  },
+  "commentaires": {
+    "placeholder": "Partagez votre réflexion...",
+    "respect": "Soyez respectueux dans vos échanges",
+    "jaime_compte": "J'aime ({n})",
+    "vide_titre": "Aucun commentaire pour le moment.",
+    "vide_texte": "Soyez le premier à partager votre opinion !"
+  },
+  "filtres": {
+    "titre": "Menu de navigation",
+    "sous_titre": "Filtrez et organisez vos contenus",
+    "rapides": "Filtres rapides",
+    "avancee": "Recherche avancée",
+    "territoire": "Territoire :",
+    "territoire_choisir": "Choisir un territoire",
+    "ethnie": "Groupe ethnique :",
+    "ethnie_choisir": "Choisir une ethnie",
+    "categorie": "Catégorie :",
+    "appliquer": "Appliquer les filtres",
+    "mes_publications": "Mes publications",
+    "bonnes_pratiques": "Bonnes pratiques",
+    "citations": "Citations",
+    "proverbes_adages": "Proverbes/Adages",
+    "histoire": "Histoire"
+  },
+  "types": {
+    "tous": "Tous les types",
+    "proverbes": "Proverbes",
+    "citations": "Citations",
+    "bonnes_pratiques": "Bonnes pratiques",
+    "histoires": "Histoires"
+  }
+}

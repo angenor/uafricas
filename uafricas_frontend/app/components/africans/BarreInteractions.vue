@@ -9,7 +9,7 @@
       @click="$emit('jaime')"
     >
       <font-awesome-icon icon="fa-solid fa-thumbs-up" />
-      {{ likes === undefined ? "J'aime" : `${formater(likes)} ${accord(likes, "Like")}` }}
+      {{ likes === undefined ? $t('commun.actions.aimer') : $t('coquille.interactions.likes', { nb: formater(likes) }, likes) }}
     </button>
 
     <button
@@ -19,7 +19,7 @@
       @click="$emit('commenter')"
     >
       <font-awesome-icon icon="fa-solid fa-comment" />
-      {{ commentaires === undefined ? 'Commenter' : `${formater(commentaires)} ${accord(commentaires, 'Commentaire')}` }}
+      {{ commentaires === undefined ? $t('commun.actions.commenter') : $t('coquille.interactions.commentaires', { nb: formater(commentaires) }, commentaires) }}
     </button>
 
     <button
@@ -29,7 +29,7 @@
       @click="$emit('partager')"
     >
       <font-awesome-icon icon="fa-solid fa-share-nodes" />
-      {{ partages === undefined ? 'Partager' : `${formater(partages)} ${accord(partages, 'Partage')}` }}
+      {{ partages === undefined ? $t('commun.actions.partager') : $t('coquille.interactions.partages', { nb: formater(partages) }, partages) }}
     </button>
 
     <!-- Actions propres à l'appelant : je n'aime pas, vues, cadeau… La maquette
@@ -79,9 +79,6 @@ defineEmits<{ jaime: [], commenter: [], partager: [] }>()
  * s'incrémenter d'une unité à la fois.
  */
 /** « 1 Likes » se lisait sur toute carte à un seul j'aime. */
-function accord(n: number, mot: string): string {
-  return n > 1 ? `${mot}s` : mot
-}
 
 function formater(n: number): string {
   if (n < 1000) return String(n)

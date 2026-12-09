@@ -15,6 +15,7 @@ const props = defineProps<{
 }>()
 
 const { incrementerPartage } = useRetrouvAmis()
+const { t } = useI18n()
 const compteur = ref(props.compteurPartages)
 const copieLienOk = ref(false)
 
@@ -24,7 +25,7 @@ const nomComplet = computed(() => {
     ? `${props.nomRecherche} ${props.prenomRecherche}`
     : props.nomRecherche
 })
-const textePartage = computed(() => `Aidez a retrouver ${nomComplet.value} sur AfricanS`)
+const textePartage = computed(() => t('amis.partage.texte', { nom: nomComplet.value }))
 
 // URLs de partage par reseau
 const urlWhatsApp = computed(() =>
@@ -134,10 +135,10 @@ const reseaux = computed<OptionReseau[]>(() => [
       <div class="flex items-center justify-between mb-5">
         <h2 class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-af-atone-2">
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-af-chocolat" />
-          Partager cet avis
+          {{ t('amis.partage.titre') }}
         </h2>
         <span class="rounded-full bg-af-chocolat/5 px-3 py-1 text-xs font-semibold text-af-chocolat ring-1 ring-af-chocolat/30">
-          {{ compteur }} partage{{ compteur !== 1 ? 's' : '' }}
+          {{ t('commun.compteurs.partages', compteur) }}
         </span>
       </div>
 
@@ -149,7 +150,7 @@ const reseaux = computed<OptionReseau[]>(() => [
           type="button"
           class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
           :class="reseau.couleur"
-          :title="`Partager sur ${reseau.nom}`"
+          :title="t('amis.partage.sur', { reseau: reseau.nom })"
           @click="partager(reseau)"
         >
           <font-awesome-icon :icon="reseau.icon" />
@@ -166,7 +167,7 @@ const reseaux = computed<OptionReseau[]>(() => [
           @click="copierLien"
         >
           <font-awesome-icon :icon="copieLienOk ? ['fas', 'check'] : ['fas', 'link']" />
-          <span class="hidden sm:inline">{{ copieLienOk ? 'Copie !' : 'Copier le lien' }}</span>
+          <span class="hidden sm:inline">{{ copieLienOk ? t('amis.partage.copie') : t('commun.actions.copier_lien') }}</span>
         </button>
       </div>
     </div>

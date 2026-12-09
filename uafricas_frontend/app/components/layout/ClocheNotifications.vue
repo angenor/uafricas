@@ -5,6 +5,7 @@ import { iconeNotification, couleurNotification } from '~/mocks/notifications'
 
 const { nbNonLues, compteurNonLues, listerNotifications, marquerLue, toutMarquerLu } = useNotifications()
 
+const { t } = useI18n()
 const ouvert = ref(false)
 const notifications = ref<any[]>([])
 const chargement = ref(false)
@@ -38,11 +39,11 @@ const surToutLire = async () => {
 const dateRelative = (date: string): string => {
   const diff = Date.now() - new Date(date).getTime()
   const minutes = Math.floor(diff / 60000)
-  if (minutes < 60) return `il y a ${minutes}min`
+  if (minutes < 60) return t('coquille.visionneuse.il_y_a_minutes', { n: minutes })
   const heures = Math.floor(minutes / 60)
-  if (heures < 24) return `il y a ${heures}h`
+  if (heures < 24) return t('commun.temps.il_y_a_heures', { n: heures })
   const jours = Math.floor(heures / 24)
-  return `il y a ${jours}j`
+  return t('commun.temps.il_y_a_jours', { n: jours })
 }
 
 onMounted(compteurNonLues)
@@ -71,22 +72,22 @@ onMounted(compteurNonLues)
     >
       <!-- En-tête -->
       <div class="flex items-center justify-between border-b border-stone-100 px-4 py-3">
-        <h3 class="text-sm font-bold text-stone-800">Notifications</h3>
+        <h3 class="text-sm font-bold text-stone-800">{{ t('coquille.notifications.titre') }}</h3>
         <button
           v-if="nbNonLues > 0"
           class="text-xs text-[var(--color-custom-chocolat)] hover:underline"
           @click="surToutLire"
         >
-          Tout marquer comme lu
+          {{ t('coquille.notifications.tout_lu') }}
         </button>
       </div>
 
       <!-- Liste -->
       <div class="max-h-80 overflow-y-auto">
-        <div v-if="chargement" class="p-4 text-center text-sm text-stone-400">Chargement...</div>
+        <div v-if="chargement" class="p-4 text-center text-sm text-stone-400">{{ t('commun.etats.chargement') }}</div>
         <div v-else-if="notifications.length === 0" class="p-6 text-center">
           <font-awesome-icon :icon="['fas', 'bell']" class="mb-2 text-2xl text-stone-300" />
-          <p class="text-sm text-stone-400">Aucune notification</p>
+          <p class="text-sm text-stone-400">{{ t('coquille.notifications.aucune') }}</p>
         </div>
         <button
           v-for="notif in notifications.slice(0, 20)"
@@ -103,7 +104,7 @@ onMounted(compteurNonLues)
           />
           <div class="min-w-0 flex-1">
             <p :class="['text-sm', notif.lu ? 'text-stone-600' : 'font-semibold text-stone-800']">
-              {{ notif.message }}
+              {{ notif.message_cle ? t(notif.message_cle) : notif.message }}
             </p>
             <p class="text-xs text-stone-400">{{ dateRelative(notif.created_at) }}</p>
           </div>
@@ -118,7 +119,7 @@ onMounted(compteurNonLues)
           class="block text-center text-xs text-[var(--color-custom-chocolat)] hover:underline"
           @click="ouvert = false"
         >
-          Voir toutes les notifications
+          {{ t('coquille.notifications.voir_toutes') }}
         </NuxtLink>
       </div>
     </div>

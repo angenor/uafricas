@@ -8,12 +8,12 @@
       <font-awesome-icon :icon="ton.icone" />
       {{ ton.titre }}
       <span v-if="correction.score_gagne > 0" class="ml-auto text-af-vert">
-        +{{ correction.score_gagne }}
+        +{{ formaterNombre(correction.score_gagne) }}
       </span>
     </p>
 
     <p v-if="correction.bon_pays && correction.issue !== 'bonne'" class="mt-3 text-[15px]/[1.5] text-af-encre">
-      Le pays attendu : <strong>{{ correction.bon_pays.nom }}</strong>
+      {{ t('jeu.correction.pays_attendu') }} <strong>{{ correction.bon_pays.nom }}</strong>
     </p>
 
     <p v-if="correction.explication" class="mt-3 text-[15px]/[1.6] text-af-corps">
@@ -28,7 +28,7 @@
         class="inline-flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat underline-offset-2 hover:underline"
       >
         <font-awesome-icon icon="fa-solid fa-book-open" />
-        Voir le contenu d'origine
+        {{ t('jeu.correction.voir_origine') }}
       </NuxtLink>
       <JeuSignalerEpreuve
         v-if="correction.signalable"
@@ -43,33 +43,35 @@
 import type { CorrectionAPI } from '~/composables/useJeu'
 
 const props = defineProps<{ correction: CorrectionAPI }>()
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
 
 const ton = computed(() => {
   switch (props.correction.issue) {
     case 'bonne':
       return {
-        titre: 'Bonne réponse',
+        titre: t('jeu.correction.bonne'),
         icone: 'fa-solid fa-circle-check',
         texte: 'text-af-vert',
         bordure: 'border-af-vert/40 bg-af-vert/5',
       }
     case 'mauvaise':
       return {
-        titre: 'Mauvaise réponse',
+        titre: t('jeu.correction.mauvaise'),
         icone: 'fa-solid fa-circle-xmark',
         texte: 'text-af-live',
         bordure: 'border-af-live/30 bg-af-live/5',
       }
     case 'injouable':
       return {
-        titre: 'Épreuve passée, elle ne compte pas',
+        titre: t('jeu.correction.injouable'),
         icone: 'fa-solid fa-circle-exclamation',
         texte: 'text-af-corps',
         bordure: 'border-af-bordure bg-af-surface',
       }
     default:
       return {
-        titre: 'Temps écoulé',
+        titre: t('jeu.correction.temps_ecoule'),
         icone: 'fa-solid fa-hourglass-half',
         texte: 'text-af-corps',
         bordure: 'border-af-bordure bg-af-surface',

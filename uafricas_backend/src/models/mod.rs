@@ -51,3 +51,4 @@ pub mod media_emission;
 pub mod media_episode;
 pub mod media_equipe;
 pub mod media_support;
+pub mod i18n;

@@ -21,6 +21,8 @@ const props = withDefaults(defineProps<{
 
 /** Rien de déclaré : le bloc entier disparaît plutôt que d'afficher deux titres
  * vides sur la fiche d'un support ancien. */
+const { t } = useI18n()
+
 const aQuelqueChose = computed(() =>
   props.thematiques.length > 0
   || props.couverture?.couverture_continentale
@@ -41,7 +43,7 @@ const lignesEditoriales = computed(() => props.thematiques.filter(t => t.est_lig
 <template>
   <div v-if="aQuelqueChose" class="mb-10 space-y-5">
     <div v-if="genres.length">
-      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">Thématiques</p>
+      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">{{ t('media.nav.thematiques') }}</p>
       <ul class="flex flex-wrap gap-2">
         <li
           v-for="theme in genres"
@@ -55,7 +57,7 @@ const lignesEditoriales = computed(() => props.thematiques.filter(t => t.est_lig
 
     <!-- Réservées aux chaînes de la plateforme : le bloc n'existe pas ailleurs. -->
     <div v-if="lignesEditoriales.length">
-      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">Lignes éditoriales</p>
+      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">{{ t('media.bloc_identite_support.lignes_editoriales') }}</p>
       <ul class="flex flex-wrap gap-2">
         <li
           v-for="ligne in lignesEditoriales"
@@ -68,10 +70,11 @@ const lignesEditoriales = computed(() => props.thematiques.filter(t => t.est_lig
     </div>
 
     <div v-if="couverture">
-      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">Couverture</p>
+      <p class="text-xs uppercase tracking-wide text-af-atone mb-2">{{ t('media.bloc_identite_support.couverture') }}</p>
       <p v-if="couverture.couverture_continentale" class="inline-flex items-center gap-2 text-sm text-af-chocolat">
         <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4" />
-        Toute l'Afrique
+        {{ t('media.couverture.toute_afrique') }}
+
       </p>
       <ul v-else-if="couverture.territoires.length" class="flex flex-wrap gap-2">
         <li

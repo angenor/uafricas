@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { AvisPublicResume, PaginationInfo, PaysInfo, TypeRelationRecherche } from '~/composables/useRetrouvAmis'
 import { TYPES_RELATION } from '~/composables/useRetrouvAmis'
-import { NOMS_PAYS_FR, PALIERS_CHALEUR, normaliserNomPays } from '~/utils/carteAfrique'
+import { NOMS_PAYS_FR, PALIERS_CHALEUR, normaliserNomPays, nomTerritoireLocalise } from '~/utils/carteAfrique'
 
 /**
  * Africonnect : avis de recherche, porté sur le gabarit de la refonte.
@@ -16,12 +16,15 @@ import { NOMS_PAYS_FR, PALIERS_CHALEUR, normaliserNomPays } from '~/utils/carteA
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
+
 useHead({
-  title: 'Africonnect : retrouver une personne perdue de vue | AfricanS',
-  meta: [
+  title: () => t('amis.accueil.seo_titre'),
+  meta: () => [
     {
       name: 'description',
-      content: 'Retrouvez vos amis, proches et connaissances perdus de vue grâce à la communauté panafricaine.',
+      content: t('amis.accueil.sous_titre'),
     }],
 })
 
@@ -96,7 +99,7 @@ const partagerAvis = async (avis: AvisPublicResume) => {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/retrouve-amis/public/${avis.slug}`)
   }
-  messageCopie.value = 'Lien de l\'avis copié.'
+  messageCopie.value = t('amis.accueil.lien_copie')
   setTimeout(() => { messageCopie.value = null }, 2500)
 
   // Le compteur serveur est incrémenté ET reporté localement : recharger la
@@ -133,28 +136,29 @@ const onActiverTrouvable = async () => {
   }
 }
 
+// Clés de traduction (`titre`, `description`, `libelle`), traduites à l'affichage.
 const ETAPES = [
   {
     icone: 'fa-solid fa-pen-to-square',
-    titre: 'Déposez un avis',
-    description: 'Décrivez la personne que vous recherchez : nom, lieu de dernière rencontre, époque, détails physiques ou anecdotes.',
+    titre: 'amis.accueil.etape1_titre',
+    description: 'amis.accueil.etape1_texte',
   },
   {
     icone: 'fa-solid fa-magnifying-glass',
-    titre: 'Le système compare',
-    description: 'Notre algorithme croise votre avis avec les profils et autres avis de recherche pour identifier des correspondances potentielles.',
+    titre: 'amis.accueil.etape2_titre',
+    description: 'amis.accueil.etape2_texte',
   },
   {
     icone: 'fa-solid fa-handshake',
-    titre: 'Acceptez le contact',
-    description: 'Quand une correspondance est trouvée, les deux parties doivent accepter avant que les coordonnées ne soient partagées.',
+    titre: 'amis.accueil.etape3_titre',
+    description: 'amis.accueil.etape3_texte',
   }]
 
 const LIENS_ESPACE = [
-  { to: '/retrouve-amis/mon-profil', libelle: 'Mon profil', icone: 'fa-solid fa-user-shield' },
-  { to: '/retrouve-amis/nouveau', libelle: 'Nouvel avis', icone: 'fa-solid fa-plus' },
-  { to: '/retrouve-amis/mes-recherches', libelle: 'Mes recherches', icone: 'fa-solid fa-magnifying-glass' },
-  { to: '/retrouve-amis/correspondances', libelle: 'Correspondances', icone: 'fa-solid fa-handshake' }]
+  { to: '/retrouve-amis/mon-profil', libelle: 'amis.nav.mon_profil', icone: 'fa-solid fa-user-shield' },
+  { to: '/retrouve-amis/nouveau', libelle: 'amis.nav.nouvel_avis', icone: 'fa-solid fa-plus' },
+  { to: '/retrouve-amis/mes-recherches', libelle: 'amis.nav.mes_recherches', icone: 'fa-solid fa-magnifying-glass' },
+  { to: '/retrouve-amis/correspondances', libelle: 'amis.nav.correspondances', icone: 'fa-solid fa-handshake' }]
 
 // ── Mode carte : répartition géographique des avis ────────
 const chargementCarte = ref(false)
@@ -167,6 +171,15 @@ const isoParNomNorm = ref<Record<string, string>>({})
 const paysIdParIso = ref<Record<string, string>>({})
 /** Référentiel complet, trié : alimente le filtre « Territoire » du rail. */
 const paysReferentiel = ref<{ id: string, nom: string }[]>([])
+/** Affichage seul : nom dans la langue courante (la valeur envoyée reste l'id). */
+const paysReferentielAffiche = computed(() =>
+  paysReferentiel.value
+    .map((p) => {
+      const iso = isoParPaysId.value[p.id]
+      return { id: p.id, nom: iso ? nomTerritoireLocalise(iso, localeIntl.value, p.nom) : p.nom }
+    })
+    .sort((a, b) => a.nom.localeCompare(b.nom, localeIntl.value)),
+)
 
 /** Résout le code ISO2 (minuscule) d'un pays d'avis via son id puis son nom. */
 const resoudreIso = (pays?: PaysInfo): string | null => {
@@ -239,7 +252,9 @@ const avisPaysSelectionne = ref<AvisPublicResume[]>([])
 const chargementPaysSel = ref(false)
 
 const nomPaysSelectionne = computed(() =>
-  paysSelectionneIso.value ? (NOMS_PAYS_FR[paysSelectionneIso.value] ?? paysSelectionneIso.value) : '',
+  paysSelectionneIso.value
+    ? nomTerritoireLocalise(paysSelectionneIso.value, localeIntl.value, NOMS_PAYS_FR[paysSelectionneIso.value] ?? paysSelectionneIso.value)
+    : '',
 )
 
 const panneauPaysRef = ref<HTMLElement | null>(null)
@@ -299,9 +314,9 @@ onMounted(() => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africonnect"
-        sous-titre="Retrouvez vos amis, proches et connaissances perdus de vue grâce à la communauté panafricaine."
+        :sous-titre="t('amis.accueil.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
-        aide="C'est quoi Africonnect ?"
+        :aide="t('amis.accueil.aide')"
         @aide="presentationOuverte = true"
       />
     </template>
@@ -313,7 +328,7 @@ onMounted(() => {
             icone="fa-solid fa-plus"
             :vers="estConnecte ? '/retrouve-amis/nouveau' : '/login'"
           >
-            {{ estConnecte ? 'Créer un avis' : 'Se connecter pour créer un avis' }}
+            {{ estConnecte ? t('amis.accueil.creer_avis') : t('amis.accueil.connecter_creer') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -322,7 +337,7 @@ onMounted(() => {
     <div class="flex flex-col gap-6">
       <!-- Replié par défaut : c'est une explication, pas le contenu. En v-show,
            donc toujours atteignable par la recherche du navigateur. -->
-      <AfricansAccordeon titre="Comment ça marche ?" icone="fa-solid fa-circle-info">
+      <AfricansAccordeon :titre="t('amis.accueil.comment_ca_marche')" icone="fa-solid fa-circle-info">
         <ol class="grid gap-5 sm:grid-cols-3">
           <li v-for="(etape, index) in ETAPES" :key="etape.titre" class="flex gap-3">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-chocolat text-[12px]/[1.4] font-bold text-white">
@@ -331,9 +346,9 @@ onMounted(() => {
             <div>
               <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold">
                 <font-awesome-icon :icon="etape.icone" class="text-af-chocolat" />
-                {{ etape.titre }}
+                {{ t(etape.titre) }}
               </p>
-              <p class="mt-1 text-[12px]/[1.4] text-af-corps">{{ etape.description }}</p>
+              <p class="mt-1 text-[12px]/[1.4] text-af-corps">{{ t(etape.description) }}</p>
             </div>
           </li>
         </ol>
@@ -341,21 +356,22 @@ onMounted(() => {
 
       <div class="flex flex-wrap items-center gap-4">
         <p v-if="pagination && viewMode === 'liste'" class="text-[14px]/[1.4] text-af-corps">
-          <strong class="font-bold">{{ pagination.total }}</strong> avis de recherche
-          <template v-if="filtresActifs">correspondant à vos critères</template>
+          <i18n-t :keypath="filtresActifs ? 'amis.accueil.total_filtre' : 'amis.accueil.total'" :plural="pagination.total" scope="global">
+            <template #n><strong class="font-bold">{{ pagination.total }}</strong></template>
+          </i18n-t>
         </p>
         <p v-else-if="viewMode === 'carte'" class="flex items-center gap-2 text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-chocolat" />
-          Cliquez sur un territoire pour voir les avis qui y sont rattachés.
+          {{ t('amis.accueil.cliquez_territoire') }}
         </p>
 
         <AfricansBascule
           v-model="viewMode"
           class="ml-auto"
-          libelle="Mode d'affichage des avis"
+          :libelle="t('amis.accueil.mode_affichage')"
           :options="[
-            { valeur: 'liste', libelle: 'Liste', icone: 'fa-solid fa-list-check' },
-            { valeur: 'carte', libelle: 'Carte', icone: 'fa-solid fa-earth-africa' }]"
+            { valeur: 'liste', libelle: t('amis.accueil.liste'), icone: 'fa-solid fa-list-check' },
+            { valeur: 'carte', libelle: t('amis.accueil.carte'), icone: 'fa-solid fa-earth-africa' }]"
         />
       </div>
 
@@ -363,7 +379,7 @@ onMounted(() => {
       <template v-if="viewMode === 'carte'">
         <div v-if="chargementCarte" class="flex flex-col items-center gap-3 py-20">
           <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-2xl text-af-chocolat" />
-          <p class="text-[14px]/[1.4] text-af-corps">Chargement de la carte…</p>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ t('amis.accueil.chargement_carte') }}</p>
         </div>
 
         <template v-else>
@@ -382,7 +398,7 @@ onMounted(() => {
               <button
                 type="button"
                 class="ml-auto text-af-atone transition hover:text-af-encre"
-                aria-label="Fermer la sélection"
+                :aria-label="t('amis.accueil.fermer_selection')"
                 @click="paysSelectionneIso = null"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -394,7 +410,7 @@ onMounted(() => {
             </div>
 
             <p v-else-if="!avisPaysSelectionne.length" class="text-[14px]/[1.4] text-af-atone">
-              Aucun avis de recherche pour ce territoire.
+              {{ t('amis.accueil.aucun_territoire') }}
             </p>
 
             <div v-else class="flex flex-col gap-6">
@@ -435,13 +451,13 @@ onMounted(() => {
           <nav
             v-if="pagination && pagination.pages > 1"
             class="flex items-center justify-center gap-2"
-            aria-label="Pagination des avis"
+            :aria-label="t('amis.accueil.pagination')"
           >
             <button
               type="button"
               class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
               :disabled="pageActuelle <= 1"
-              aria-label="Page précédente"
+              :aria-label="t('amis.accueil.page_precedente')"
               @click="chargerAvisPublics(pageActuelle - 1)"
             >
               <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -466,7 +482,7 @@ onMounted(() => {
               type="button"
               class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
               :disabled="pageActuelle >= pagination.pages"
-              aria-label="Page suivante"
+              :aria-label="t('amis.accueil.page_suivante')"
               @click="chargerAvisPublics(pageActuelle + 1)"
             >
               <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -482,12 +498,12 @@ onMounted(() => {
             class="text-4xl text-af-atone-2"
           />
           <p class="mt-4 text-[16px]/[1.4] font-bold">
-            {{ filtresActifs ? 'Aucun résultat pour ces critères' : 'Aucun avis de recherche pour le moment' }}
+            {{ filtresActifs ? t('amis.accueil.vide_filtre_titre') : t('amis.accueil.vide_titre') }}
           </p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">
             {{ filtresActifs
-              ? 'Essayez d\'autres critères, ou repartez de zéro.'
-              : 'Soyez le premier à publier un avis et aidez à réunir des proches séparés.' }}
+              ? t('amis.accueil.vide_filtre_texte')
+              : t('amis.accueil.vide_texte') }}
           </p>
           <AfricansBouton
             v-if="filtresActifs"
@@ -496,7 +512,7 @@ onMounted(() => {
             icone="fa-solid fa-rotate-left"
             @click="reinitialiserFiltres"
           >
-            Réinitialiser les filtres
+            {{ t('amis.accueil.reinitialiser_filtres') }}
           </AfricansBouton>
           <AfricansBouton
             v-else
@@ -504,7 +520,7 @@ onMounted(() => {
             icone="fa-solid fa-plus"
             :vers="estConnecte ? '/retrouve-amis/nouveau' : '/login'"
           >
-            {{ estConnecte ? 'Créer le premier avis' : 'Se connecter pour créer un avis' }}
+            {{ estConnecte ? t('amis.accueil.creer_premier') : t('amis.accueil.connecter_creer') }}
           </AfricansBouton>
         </div>
       </template>
@@ -513,31 +529,31 @@ onMounted(() => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="africonnect" />
-      <AfricansRecherche v-model="filtreRecherche" placeholder="Nom, lieu, école…" />
+      <AfricansRecherche v-model="filtreRecherche" :placeholder="t('amis.accueil.recherche_placeholder')" />
 
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiserFiltres">
+      <AfricansPanneau :titre="t('amis.accueil.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiserFiltres">
         <div class="flex flex-col gap-5">
-          <AfricansChamp v-model="filtreRelation" libelle="Relation" type="select">
-            <option value="">Toutes les relations</option>
-            <option v-for="t in TYPES_RELATION" :key="t.value" :value="t.value">{{ t.label }}</option>
+          <AfricansChamp v-model="filtreRelation" :libelle="t('amis.criteres.relation')" type="select">
+            <option value="">{{ t('amis.accueil.toutes_relations') }}</option>
+            <option v-for="r in TYPES_RELATION" :key="r.value" :value="r.value">{{ t(r.label) }}</option>
           </AfricansChamp>
 
           <!-- La maquette scinde les territoires en « Afrique / Hors Afrique ».
                `rechercherAvisPublics` n'a pas de paramètre de zone, contrairement
                à Afrolang : la scission serait une illusion, le référentiel est
                donc servi d'une seule liste. -->
-          <AfricansChamp v-model="filtrePaysId" libelle="Territoire" type="select">
-            <option value="">Tous les territoires</option>
-            <option v-for="p in paysReferentiel" :key="p.id" :value="p.id">{{ p.nom }}</option>
+          <AfricansChamp v-model="filtrePaysId" :libelle="t('commun.general.territoire')" type="select">
+            <option value="">{{ t('amis.rechercher.tous_territoires') }}</option>
+            <option v-for="p in paysReferentielAffiche" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="estConnecte" titre="Votre visibilité" icone="fa-solid fa-user-shield">
+      <AfricansPanneau v-if="estConnecte" :titre="t('amis.accueil.visibilite')" icone="fa-solid fa-user-shield">
         <p class="text-[14px]/[1.4] text-af-corps">
           {{ estTrouvable
-            ? 'Vous êtes trouvable : les avis de recherche peuvent vous être rapprochés.'
-            : 'Vous n\'êtes pas trouvable. Aucun avis ne peut vous être rapproché.' }}
+            ? t('amis.accueil.trouvable_oui')
+            : t('amis.accueil.trouvable_non') }}
         </p>
         <AfricansBouton
           class="mt-4"
@@ -548,11 +564,11 @@ onMounted(() => {
           :icone="chargementTrouvable ? 'fa-solid fa-spinner' : (estTrouvable ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye')"
           @click="onActiverTrouvable"
         >
-          {{ estTrouvable ? 'Ne plus être trouvable' : 'Devenir trouvable' }}
+          {{ estTrouvable ? t('amis.accueil.ne_plus_trouvable') : t('amis.accueil.devenir_trouvable') }}
         </AfricansBouton>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="estConnecte" titre="Mon espace" icone="fa-solid fa-folder-open">
+      <AfricansPanneau v-if="estConnecte" :titre="t('amis.accueil.mon_espace')" icone="fa-solid fa-folder-open">
         <ul class="flex flex-col">
           <li v-for="lien in LIENS_ESPACE" :key="lien.to" class="border-t border-af-bordure first:border-t-0">
             <NuxtLink
@@ -560,7 +576,7 @@ onMounted(() => {
               class="flex items-center gap-3 py-3 text-[14px]/[1.4] font-bold transition hover:text-af-chocolat"
             >
               <font-awesome-icon :icon="lien.icone" class="text-af-chocolat" />
-              {{ lien.libelle }}
+              {{ t(lien.libelle) }}
             </NuxtLink>
           </li>
         </ul>
@@ -568,24 +584,24 @@ onMounted(() => {
 
       <!-- La maquette compte aussi les avis LUS : aucune donnée serveur ne
            tient cette grandeur, elle n'est donc pas affichée. -->
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('amis.accueil.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">
-            <dt class="text-[14px]/[1.4] font-bold">Avis publiés</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('amis.accueil.avis_publies') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ pagination?.total ?? 0 }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] text-af-corps">Partages (page affichée)</dt>
+            <dt class="text-[14px]/[1.4] text-af-corps">{{ t('amis.accueil.partages_page') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold">{{ partagesCumules }}</dd>
           </div>
         </dl>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="viewMode === 'carte'" titre="Légende" icone="fa-solid fa-map-pin">
+      <AfricansPanneau v-if="viewMode === 'carte'" :titre="t('amis.accueil.legende')" icone="fa-solid fa-map-pin">
         <ul class="flex flex-col gap-2">
           <li v-for="palier in PALIERS_CHALEUR" :key="palier.libelle" class="flex items-center gap-2 text-[12px]/[1.4]">
             <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: palier.couleur }" />
-            {{ palier.libelle }}
+            {{ t(palier.cle) }}
           </li>
         </ul>
       </AfricansPanneau>

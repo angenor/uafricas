@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import World from '@svg-maps/world'
+import { nomTerritoireLocalise } from '~/utils/carteAfrique'
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
 import {
   useSabbatiques,
@@ -24,12 +25,14 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Sabbafrica : Échanges sabbatiques | AfricanS',
+  title: () => t('sabbatique.liste.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: "Partagez votre expertise auprès d'organisations africaines, le temps d'une mission.",
+      content: () => t('sabbatique.liste.meta_description'),
     }],
 })
 
@@ -50,19 +53,26 @@ const filtres = ref<SabbatiqueFiltres>({
 })
 
 const ZONES = [
-  { valeur: 'tout' as const, libelle: 'Mondial' },
-  { valeur: 'afrique' as const, libelle: 'Afrique' },
-  { valeur: 'hors_afrique' as const, libelle: 'Hors Afrique' }]
+  { valeur: 'tout' as const, libelle: 'sabbatique.liste.zones.tout' },
+  { valeur: 'afrique' as const, libelle: 'sabbatique.liste.zones.afrique' },
+  { valeur: 'hors_afrique' as const, libelle: 'sabbatique.liste.zones.hors_afrique' }]
 type ZoneTerritoire = (typeof ZONES)[number]['valeur']
 const zoneTerritoire = ref<ZoneTerritoire>('tout')
 
 /** En zone « Tout », les deux listes fusionnent sous une seule entrée vide. */
+const nomTerritoire = useNomTerritoire()
+const { localeIntl } = useFormatLocale()
 const territoiresDisponibles = computed(() => {
-  if (zoneTerritoire.value === 'afrique') return PAYS_AFRICAINS
-  if (zoneTerritoire.value === 'hors_afrique') return PAYS_HORS_AFRIQUE
-  const tous = [...PAYS_AFRICAINS.slice(1), ...PAYS_HORS_AFRIQUE.slice(1)]
-    .sort((a, b) => a.label.localeCompare(b.label, 'fr'))
-  return [{ value: '', label: 'Tous les territoires' }, ...tous]
+  const source = zoneTerritoire.value === 'afrique'
+    ? PAYS_AFRICAINS.slice(1)
+    : zoneTerritoire.value === 'hors_afrique'
+      ? PAYS_HORS_AFRIQUE.slice(1)
+      : [...PAYS_AFRICAINS.slice(1), ...PAYS_HORS_AFRIQUE.slice(1)]
+  // Libellé = nom localisé, tri sur ce libellé ; la valeur reste le nom fr.
+  const tous = source
+    .map(p => ({ value: p.value, label: nomTerritoire(p.value) }))
+    .sort((a, b) => a.label.localeCompare(b.label, localeIntl.value))
+  return [{ value: '', label: '' }, ...tous]
 })
 
 const filtresActifs = computed(() =>
@@ -229,9 +239,9 @@ const handleMapClick = (location: { id: string }) => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Sabbafrica"
-        sous-titre="Offrir un peu de son temps au développement de l'Afrique"
+        :sous-titre="t('sabbatique.presentation.sous_titre')"
         image="/images/alliance-afrique.jpg"
-        aide="C'est quoi Sabbafrica ?"
+        :aide="t('sabbatique.presentation.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -240,7 +250,7 @@ const handleMapClick = (location: { id: string }) => {
       <AfricansFilAriane :segments="[{ libelle: 'Sabbafrica' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" vers="/echanges-sabbatiques/proposer?type=interafricain">
-            Proposer un échange
+            {{ t('sabbatique.liste.proposer_echange') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -250,8 +260,8 @@ const handleMapClick = (location: { id: string }) => {
       <div class="flex gap-2">
         <button
           v-for="mode in [
-            { valeur: 'carte' as const, libelle: 'Carte', icone: 'fa-solid fa-earth-africa' },
-            { valeur: 'grille' as const, libelle: 'Grille', icone: 'fa-solid fa-table-cells-large' }]"
+            { valeur: 'carte' as const, libelle: 'sabbatique.liste.mode_carte', icone: 'fa-solid fa-earth-africa' },
+            { valeur: 'grille' as const, libelle: 'sabbatique.liste.mode_grille', icone: 'fa-solid fa-table-cells-large' }]"
           :key="mode.valeur"
           type="button"
           class="flex items-center gap-2 rounded-full px-4 py-2 text-[14px]/[1.4] font-bold transition"
@@ -260,7 +270,7 @@ const handleMapClick = (location: { id: string }) => {
           @click="viewMode = mode.valeur"
         >
           <font-awesome-icon :icon="mode.icone" />
-          {{ mode.libelle }}
+          {{ t(mode.libelle) }}
         </button>
       </div>
 
@@ -280,9 +290,9 @@ const handleMapClick = (location: { id: string }) => {
 
         <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-plane" class="text-4xl text-af-atone-2" />
-          <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun programme trouvé</p>
+          <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('sabbatique.liste.aucun_programme_titre') }}</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-            {{ filtresActifs ? 'Essayez de modifier vos filtres.' : 'Les programmes proposés apparaîtront ici.' }}
+            {{ filtresActifs ? t('sabbatique.liste.aucun_programme_filtres') : t('sabbatique.liste.aucun_programme_vide') }}
           </p>
           <AfricansBouton
             v-if="filtresActifs"
@@ -291,7 +301,7 @@ const handleMapClick = (location: { id: string }) => {
             icone="fa-solid fa-rotate-left"
             @click="reinitialiserFiltres"
           >
-            Réinitialiser les filtres
+            {{ t('sabbatique.liste.reinitialiser_filtres') }}
           </AfricansBouton>
         </div>
       </template>
@@ -328,10 +338,9 @@ const handleMapClick = (location: { id: string }) => {
               class="pointer-events-none absolute z-50 -translate-y-1/2 rounded-lg bg-black/85 px-3 py-2 text-[12px]/[1.4] whitespace-nowrap text-white"
               :style="{ left: `${mousePos.x + 15}px`, top: `${mousePos.y - 10}px` }"
             >
-              <span class="font-bold">{{ NOMS_PAYS_FR[hoveredCountry.id] || hoveredCountry.name }}</span>
+              <span class="font-bold">{{ nomTerritoireLocalise(hoveredCountry.id, localeIntl, NOMS_PAYS_FR[hoveredCountry.id] || hoveredCountry.name) }}</span>
               <span v-if="programmesParPays[hoveredCountry.id]?.length" class="block opacity-70">
-                {{ programmesParPays[hoveredCountry.id]!.length }}
-                programme{{ programmesParPays[hoveredCountry.id]!.length > 1 ? 's' : '' }}
+                {{ t('sabbatique.liste.nb_programmes', programmesParPays[hoveredCountry.id]!.length) }}
               </span>
             </div>
           </div>
@@ -339,14 +348,14 @@ const handleMapClick = (location: { id: string }) => {
           <ul class="flex flex-wrap gap-4 px-3 pt-2 pb-3">
             <li
               v-for="etat in [
-                { couleur: '#228B22', libelle: 'Programmes disponibles' },
-                { couleur: '#FFD700', libelle: 'Sélectionné' },
-                { couleur: '#e5e7eb', libelle: 'Aucun programme' }]"
+                { couleur: '#228B22', libelle: 'sabbatique.liste.legende.disponibles' },
+                { couleur: '#FFD700', libelle: 'sabbatique.liste.legende.selectionne' },
+                { couleur: '#e5e7eb', libelle: 'sabbatique.liste.legende.aucun' }]"
               :key="etat.libelle"
               class="flex items-center gap-2 text-[12px]/[1.4] text-af-corps"
             >
               <span class="size-3 shrink-0 rounded-full" :style="{ backgroundColor: etat.couleur }" />
-              {{ etat.libelle }}
+              {{ t(etat.libelle) }}
             </li>
           </ul>
         </div>
@@ -354,16 +363,15 @@ const handleMapClick = (location: { id: string }) => {
         <div v-if="selectedPays" ref="panneauPaysRef" class="flex flex-col gap-4 scroll-mt-af-barre">
           <div class="flex items-center justify-between gap-4">
             <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">
-              {{ NOMS_PAYS_FR[selectedPays] || selectedPays }}
+              {{ nomTerritoireLocalise(selectedPays, localeIntl, NOMS_PAYS_FR[selectedPays] || selectedPays) }}
               <span class="text-[14px]/[1.4] font-normal text-af-atone">
-                {{ programmesPaysSelectionne.length }}
-                programme{{ programmesPaysSelectionne.length > 1 ? 's' : '' }}
+                {{ t('sabbatique.liste.nb_programmes', programmesPaysSelectionne.length) }}
               </span>
             </h2>
             <button
               type="button"
               class="grid size-8 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-              aria-label="Fermer"
+              :aria-label="t('commun.actions.fermer')"
               @click="selectedPays = null"
             >
               <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -381,7 +389,7 @@ const handleMapClick = (location: { id: string }) => {
 
         <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-hand-pointer" class="mr-2 text-af-atone-2" />
-          Cliquez sur un territoire mis en évidence pour voir ses programmes.
+          {{ t('sabbatique.liste.carte_aide') }}
         </p>
       </template>
     </div>
@@ -389,10 +397,10 @@ const handleMapClick = (location: { id: string }) => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="sabbafrica" />
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiserFiltres">
+      <AfricansPanneau :titre="t('sabbatique.liste.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiserFiltres">
         <div class="flex flex-col gap-5">
           <label class="relative block">
-            <span class="sr-only">Rechercher un programme</span>
+            <span class="sr-only">{{ t('sabbatique.liste.rechercher_programme') }}</span>
             <font-awesome-icon
               icon="fa-solid fa-magnifying-glass"
               class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-af-atone-2"
@@ -400,14 +408,14 @@ const handleMapClick = (location: { id: string }) => {
             <input
               v-model="filtres.recherche"
               type="search"
-              placeholder="Rechercher…"
+              :placeholder="t('commun.formulaire.recherche_placeholder')"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               @input="onSearchInput"
             />
           </label>
 
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Type de programme</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('sabbatique.liste.type_programme') }}</p>
             <label
               v-for="type in TYPES_PROGRAMME"
               :key="type.value"
@@ -419,12 +427,12 @@ const handleMapClick = (location: { id: string }) => {
                 :value="type.value"
                 class="size-4 accent-af-chocolat"
               />
-              {{ type.label }}
+              {{ t(type.cle) }}
             </label>
           </div>
 
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Zone</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('sabbatique.liste.zone') }}</p>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="zone in ZONES"
@@ -435,48 +443,51 @@ const handleMapClick = (location: { id: string }) => {
                 :aria-pressed="zoneTerritoire === zone.valeur"
                 @click="zoneTerritoire = zone.valeur"
               >
-                {{ zone.libelle }}
+                {{ t(zone.libelle) }}
               </button>
             </div>
           </div>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="filtres.pays"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="pays in territoiresDisponibles" :key="pays.value" :value="pays.value">
-                {{ pays.label }}
+                {{ pays.value ? pays.label : t('sabbatique.tous_territoires') }}
               </option>
             </select>
           </label>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Domaine</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('sabbatique.liste.domaine') }}</span>
             <select
               v-model="filtres.domaine"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="domaine in DOMAINES" :key="domaine.value" :value="domaine.value">
-                {{ domaine.label }}
+                {{ t(domaine.cle) }}
               </option>
             </select>
           </label>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Proposer" icone="fa-solid fa-plane">
+      <AfricansPanneau :titre="t('sabbatique.liste.proposer')" icone="fa-solid fa-plane">
         <div class="flex flex-col gap-3">
           <p class="text-[14px]/[1.4] text-af-atone">
-            <span class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ total }}</span>
-            programme{{ total > 1 ? 's' : '' }} publié{{ total > 1 ? 's' : '' }}
+            <i18n-t scope="global" keypath="sabbatique.liste.programmes_publies" :plural="total" tag="span">
+              <template #n>
+                <span class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ total }}</span>
+              </template>
+            </i18n-t>
           </p>
           <AfricansBouton icone="fa-solid fa-plus" vers="/echanges-sabbatiques/proposer?type=interafricain">
-            Échange interafricain
+            {{ t('sabbatique.liste.echange_interafricain') }}
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" vers="/echanges-sabbatiques/proposer?type=hors_afrique">
-            Échange hors Afrique
+            {{ t('sabbatique.liste.echange_hors_afrique') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>

@@ -10,6 +10,8 @@
 import { onMounted, ref } from 'vue'
 import { useCadeaux, formaterMontant, type MonCadeau } from '~/composables/useCadeaux'
 
+const { t } = useI18n()
+const { formaterDate: formaterDateLocale, formaterNombre, localeIntl } = useFormatLocale()
 const { listerMesCadeaux } = useCadeaux()
 
 type Sens = 'recus' | 'offerts'
@@ -22,20 +24,20 @@ const chargement = ref(true)
 const TAILLE = 10
 
 const LIBELLE_FAMILLE: Record<string, string> = {
-  codimoi: 'Codi-moi',
-  factcheck: 'Vérification de faits',
-  biblio_humaine: 'Bibliothèque humaine',
-  video: 'Vidéo Vidafrica',
-  fiche_pays: 'Fiche territoire',
-  profil: 'Profil',
-  chaine_tv: 'Chaîne TV',
-  station_radio: 'Station radio',
-  emission_tele: 'Programme TV',
-  emission_radio: 'Programme radio',
-  episode_tele: 'Épisode TV',
-  episode_radio: 'Épisode radio',
-  personnalite_connue: 'Personnalité',
-  recette_culinaire: 'Recette culinaire',
+  codimoi: 'engagement.familles.codimoi',
+  factcheck: 'engagement.familles.factcheck',
+  biblio_humaine: 'engagement.familles.biblio_humaine',
+  video: 'engagement.familles.video',
+  fiche_pays: 'engagement.familles.fiche_pays',
+  profil: 'engagement.familles.profil',
+  chaine_tv: 'engagement.familles.chaine_tv',
+  station_radio: 'engagement.familles.station_radio',
+  emission_tele: 'engagement.familles.emission_tele',
+  emission_radio: 'engagement.familles.emission_radio',
+  episode_tele: 'engagement.familles.episode_tele',
+  episode_radio: 'engagement.familles.episode_radio',
+  personnalite_connue: 'engagement.familles.personnalite_connue',
+  recette_culinaire: 'engagement.familles.recette_culinaire',
 }
 
 const charger = async (p = 1) => {
@@ -62,13 +64,13 @@ const changerSens = (s: Sens) => {
 onMounted(() => charger(1))
 
 const formaterDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+  formaterDateLocale(iso, { day: '2-digit', month: 'short', year: 'numeric' })
 </script>
 
 <template>
   <section class="space-y-3">
     <header class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="font-oswald text-xl font-bold text-gray-900">Cadeaux</h2>
+      <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.mes_cadeaux.titre') }}</h2>
       <div class="inline-flex rounded-lg border border-gray-200 p-0.5 text-xs">
         <button
           type="button"
@@ -76,7 +78,7 @@ const formaterDate = (iso: string) =>
           :class="sens === 'recus' ? 'bg-custom-green text-white' : 'text-gray-600 hover:bg-gray-100'"
           @click="changerSens('recus')"
         >
-          Reçus
+          {{ t('engagement.mes_cadeaux.recus') }}
         </button>
         <button
           type="button"
@@ -84,7 +86,7 @@ const formaterDate = (iso: string) =>
           :class="sens === 'offerts' ? 'bg-custom-green text-white' : 'text-gray-600 hover:bg-gray-100'"
           @click="changerSens('offerts')"
         >
-          Offerts
+          {{ t('engagement.mes_cadeaux.offerts') }}
         </button>
       </div>
     </header>
@@ -92,13 +94,13 @@ const formaterDate = (iso: string) =>
     <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
       <p v-if="chargement" class="px-5 py-8 text-center text-sm text-gray-400">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" />
-        Chargement…
+        {{ t('commun.etats.chargement') }}
       </p>
 
       <p v-else-if="cadeaux.length === 0" class="px-5 py-8 text-center text-sm text-gray-400">
         {{ sens === 'recus'
-          ? 'Vous n\'avez pas encore reçu de cadeau.'
-          : 'Vous n\'avez pas encore offert de cadeau.' }}
+          ? t('engagement.mes_cadeaux.aucun_recu')
+          : t('engagement.mes_cadeaux.aucun_offert') }}
       </p>
 
       <ul v-else class="divide-y divide-gray-50">
@@ -115,30 +117,35 @@ const formaterDate = (iso: string) =>
             <div class="min-w-0">
               <p class="truncate text-sm font-medium text-gray-800">
                 {{ c.cadeau.libelle }}
-                <span class="font-normal text-gray-500">
-                  {{ sens === 'recus' ? 'de' : 'à' }}
-                  <NuxtLink
-                    :to="`/profil/${c.contrepartie.id}`"
-                    class="transition hover:text-custom-chocolat"
-                  >{{ c.contrepartie.nom_affiche }}</NuxtLink>
-                </span>
+                <i18n-t scope="global"
+                  :keypath="sens === 'recus' ? 'engagement.mes_cadeaux.de' : 'engagement.mes_cadeaux.a'"
+                  tag="span"
+                  class="font-normal text-gray-500"
+                >
+                  <template #nom>
+                    <NuxtLink
+                      :to="`/profil/${c.contrepartie.id}`"
+                      class="transition hover:text-custom-chocolat"
+                    >{{ c.contrepartie.nom_affiche }}</NuxtLink>
+                  </template>
+                </i18n-t>
               </p>
               <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <span class="text-gray-400">{{ formaterDate(c.created_at) }}</span>
                 <span class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
-                  {{ c.titre_cible || LIBELLE_FAMILLE[c.type_objet] || c.type_objet }}
+                  {{ c.titre_cible || (LIBELLE_FAMILLE[c.type_objet] ? t(LIBELLE_FAMILLE[c.type_objet]!) : c.type_objet) }}
                 </span>
                 <span
                   v-if="c.mode === 'points'"
                   class="rounded-full bg-sky-50 px-2 py-0.5 text-sky-700"
-                >cadeau en points</span>
+                >{{ t('engagement.mes_cadeaux.en_points') }}</span>
                 <!-- Le membre doit pouvoir distinguer, ligne à ligne, ce que la
                      purge de fin de phase de test lui retirera. -->
                 <span
                   v-if="c.simule"
                   class="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700"
-                  title="Paiement simulé : sera retiré à la mise en service du paiement réel"
-                >simulé</span>
+                  :title="t('engagement.mes_cadeaux.simule_titre')"
+                >{{ t('engagement.mes_cadeaux.simule') }}</span>
               </div>
               <em v-if="c.message" class="mt-1 block truncate text-xs text-gray-500">
                 « {{ c.message }} »
@@ -147,11 +154,11 @@ const formaterDate = (iso: string) =>
           </div>
 
           <div class="shrink-0 pl-2 text-right">
-            <span class="font-oswald text-base font-bold text-custom-green">+{{ c.points }}</span>
+            <span class="font-oswald text-base font-bold text-custom-green">+{{ formaterNombre(c.points) }}</span>
             <span
               v-if="c.montant !== null"
               class="block text-[11px] text-gray-400"
-            >{{ formaterMontant(c.montant) }}</span>
+            >{{ formaterMontant(c.montant, undefined, localeIntl) }}</span>
           </div>
         </li>
       </ul>
@@ -166,10 +173,10 @@ const formaterDate = (iso: string) =>
           :disabled="page <= 1"
           @click="charger(page - 1)"
         >
-          <font-awesome-icon icon="fa-solid fa-chevron-left" /> Précédent
+          <font-awesome-icon icon="fa-solid fa-chevron-left" /> {{ t('commun.actions.precedent') }}
         </button>
         <span class="text-xs text-gray-400">
-          Page {{ page }} sur {{ Math.max(1, Math.ceil(total / TAILLE)) }}
+          {{ t('commun.compteurs.page_sur', { page, total: Math.max(1, Math.ceil(total / TAILLE)) }) }}
         </span>
         <button
           type="button"
@@ -177,7 +184,7 @@ const formaterDate = (iso: string) =>
           :disabled="page >= Math.ceil(total / TAILLE)"
           @click="charger(page + 1)"
         >
-          Suivant <font-awesome-icon icon="fa-solid fa-chevron-right" />
+          {{ t('commun.actions.suivant') }} <font-awesome-icon icon="fa-solid fa-chevron-right" />
         </button>
       </div>
     </div>

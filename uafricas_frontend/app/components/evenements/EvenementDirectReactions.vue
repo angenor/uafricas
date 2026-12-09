@@ -10,7 +10,7 @@
         type="button"
         :disabled="!connected"
         class="flex h-9 w-9 items-center justify-center rounded-full text-xl transition hover:bg-gray-600 disabled:opacity-40"
-        :aria-label="`Envoyer la réaction ${emoji}`"
+        :aria-label="t('evenements.direct.envoyer_reaction', { emoji })"
         @click="envoyer(emoji)"
       >
         {{ emoji }}
@@ -47,6 +47,8 @@ const props = defineProps<{
   nom: string
   connected: boolean
 }>()
+
+const { t } = useI18n()
 
 const EMOJIS = ['👏', '❤️', '😂', '🎉', '🔥', '👍'] as const
 

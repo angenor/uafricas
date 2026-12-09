@@ -25,7 +25,7 @@
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé {{ meta.article }}</span>
+            <span class="text-gray-500"> {{ $t('publications.partage.a_partage', { objet: $t(meta.article) }) }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -37,7 +37,7 @@
           :class="meta.badge"
         >
           <font-awesome-icon :icon="meta.icone" class="text-[10px]" />
-          {{ meta.label }}
+          {{ $t(meta.label) }}
         </span>
       </div>
 
@@ -83,9 +83,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
-          <span class="text-xs text-gray-500">{{ meta.legende_pied }}</span>
+          <span class="text-xs text-gray-500">{{ $t(meta.legende_pied) }}</span>
           <span class="flex items-center gap-1.5 text-xs font-semibold group-hover:gap-2.5 transition-all" :class="meta.lien">
-            Découvrir
+            {{ $t('publications.partage.decouvrir') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>
@@ -102,6 +102,8 @@ const props = defineProps<{
 }>()
 
 const { resoudreUrlImage } = useOpportuniteAfrique()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 interface MetaType {
   label: string
@@ -121,35 +123,35 @@ interface MetaType {
 
 const METAS: Record<TypeObjetElement, MetaType> = {
   secteur_developpement: {
-    label: 'Secteur', article: "un secteur d'opportunité", segment: 'secteurs',
+    label: 'publications.element.secteur.label', article: 'publications.element.secteur.article', segment: 'secteurs',
     icone: ['fas', 'briefcase'], bande: 'bg-linear-to-r from-custom-green to-emerald-600',
     badge: 'bg-green-100 text-custom-green', ring: 'ring-custom-green/20',
     avatar: 'bg-linear-to-br from-custom-green to-emerald-600', fond: 'bg-linear-to-br from-custom-green to-emerald-700',
-    legende: 'border-custom-green/40', legende_pied: "Secteur d'opportunité",
+    legende: 'border-custom-green/40', legende_pied: 'publications.element.secteur.pied',
     hoverBorder: 'hover:border-custom-green/40', lien: 'text-custom-green',
   },
   recette_culinaire: {
-    label: 'Recette', article: 'une recette', segment: 'recettes',
+    label: 'publications.element.recette.label', article: 'publications.element.recette.article', segment: 'recettes',
     icone: ['fas', 'utensils'], bande: 'bg-linear-to-r from-amber-500 to-orange-600',
     badge: 'bg-amber-100 text-amber-700', ring: 'ring-amber-500/20',
     avatar: 'bg-linear-to-br from-amber-500 to-orange-600', fond: 'bg-linear-to-br from-amber-500 to-orange-700',
-    legende: 'border-amber-500/40', legende_pied: 'Recette culinaire',
+    legende: 'border-amber-500/40', legende_pied: 'publications.element.recette.pied',
     hoverBorder: 'hover:border-amber-500/40', lien: 'text-amber-700',
   },
   site_touristique: {
-    label: 'Site', article: 'un site touristique', segment: 'sites',
+    label: 'publications.element.site.label', article: 'publications.element.site.article', segment: 'sites',
     icone: ['fas', 'location-dot'], bande: 'bg-linear-to-r from-custom-chocolat to-amber-700',
     badge: 'bg-amber-100 text-custom-chocolat', ring: 'ring-custom-chocolat/20',
     avatar: 'bg-linear-to-br from-custom-chocolat to-amber-700', fond: 'bg-linear-to-br from-custom-chocolat to-amber-800',
-    legende: 'border-custom-chocolat/40', legende_pied: 'Site touristique',
+    legende: 'border-custom-chocolat/40', legende_pied: 'publications.element.site.pied',
     hoverBorder: 'hover:border-custom-chocolat/40', lien: 'text-custom-chocolat',
   },
   personnalite_connue: {
-    label: 'Personnalité', article: 'une personnalité', segment: 'personnalites',
+    label: 'publications.element.personnalite.label', article: 'publications.element.personnalite.article', segment: 'personnalites',
     icone: ['fas', 'user'], bande: 'bg-linear-to-r from-purple-600 to-fuchsia-600',
     badge: 'bg-purple-100 text-purple-700', ring: 'ring-purple-500/20',
     avatar: 'bg-linear-to-br from-purple-600 to-fuchsia-600', fond: 'bg-linear-to-br from-purple-600 to-fuchsia-700',
-    legende: 'border-purple-500/40', legende_pied: 'Personnalité connue',
+    legende: 'border-purple-500/40', legende_pied: 'publications.element.personnalite.pied',
     hoverBorder: 'hover:border-purple-500/40', lien: 'text-purple-700',
   },
 }
@@ -163,7 +165,7 @@ const photoAuteur = computed(() => resoudreUrlImage(props.partage.auteur.photo_u
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initiales = computed(() => {
@@ -172,8 +174,6 @@ const initiales = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-    new Date(props.partage.created_at),
-  ),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>

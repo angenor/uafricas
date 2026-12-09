@@ -6,13 +6,18 @@ definePageMeta({ layout: false })
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 const { rechercherAvisPublics, chargement, erreur } = useRetrouvAmis()
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
 
 // SEO
 useSeoMeta({
-  title: 'Rechercher un avis de recherche | AfricanS',
-  description: 'Parcourez les avis de recherche publics sur AfricanS. Aidez les gens a retrouver des amis perdus de vue en Afrique et dans le monde.',
-  ogTitle: 'Rechercher un avis de recherche | AfricanS',
-  ogDescription: 'Parcourez les avis de recherche publics et aidez a retrouver des amis perdus de vue.',
+  title: () => t('amis.rechercher.seo_titre'),
+  description: () => t('amis.rechercher.seo_description'),
+  ogTitle: () => t('amis.rechercher.seo_titre'),
+  ogDescription: () => t('amis.rechercher.og_description'),
   ogType: 'website',
   ogUrl: 'https://www.africans-world.org/retrouve-amis/rechercher',
 })
@@ -27,6 +32,9 @@ const ecole = ref('')
 const tri = ref<'created_at' | 'compteur_partages'>('created_at')
 const ordre = ref<'asc' | 'desc'>('desc')
 const paysListe = ref<PaysInfo[]>([])
+const paysListeTries = computed(() => paysListe.value
+  .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom) }))
+  .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value)))
 
 // ── Charger la liste des pays ───────────────────────────
 const chargerPays = async () => {
@@ -114,8 +122,8 @@ chargerAvis()
       <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
            existait déjà. -->
       <AfricansBandeauModule
-        titre="Rechercher un avis"
-        sous-titre="Parcourez les avis publics et aidez des personnes à retrouver leurs amis perdus de vue."
+        :titre="t('amis.rechercher.titre')"
+        :sous-titre="t('amis.rechercher.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -125,7 +133,7 @@ chargerAvis()
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Rechercher' },
+          { libelle: t('commun.actions.rechercher') },
         ]"
       />
     </template>
@@ -143,7 +151,7 @@ chargerAvis()
             <input
               v-model="recherche"
               type="text"
-              placeholder="Rechercher par nom, prenom, ecole, ville..."
+              :placeholder="t('amis.rechercher.placeholder')"
               class="w-full pl-9 pr-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
             />
           </div>
@@ -153,7 +161,7 @@ chargerAvis()
             <!-- Pays -->
             <div>
               <label for="filtre-pays" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                Territoire
+                {{ t('commun.general.territoire') }}
               </label>
               <select
                 id="filtre-pays"
@@ -161,10 +169,10 @@ chargerAvis()
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-white"
               >
                 <option value="">
-                  Tous les territoires
+                  {{ t('amis.rechercher.tous_territoires') }}
                 </option>
-                <option v-for="p in paysListe" :key="p.id" :value="p.id">
-                  {{ p.nom }}
+                <option v-for="p in paysListeTries" :key="p.id" :value="p.id">
+                  {{ p.nomAffiche }}
                 </option>
               </select>
             </div>
@@ -172,13 +180,13 @@ chargerAvis()
             <!-- Ville -->
             <div>
               <label for="filtre-ville" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                Ville
+                {{ t('amis.criteres.ville') }}
               </label>
               <input
                 id="filtre-ville"
                 v-model="ville"
                 type="text"
-                placeholder="Ville..."
+                :placeholder="t('amis.rechercher.ville_placeholder')"
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
               />
             </div>
@@ -186,13 +194,13 @@ chargerAvis()
             <!-- Ecole -->
             <div>
               <label for="filtre-ecole" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                École
+                {{ t('amis.criteres.ecole') }}
               </label>
               <input
                 id="filtre-ecole"
                 v-model="ecole"
                 type="text"
-                placeholder="École..."
+                :placeholder="t('amis.rechercher.ecole_placeholder')"
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
               />
             </div>
@@ -200,7 +208,7 @@ chargerAvis()
             <!-- Tri -->
             <div>
               <label for="filtre-tri" class="block text-xs text-af-atone uppercase tracking-wide font-medium mb-1">
-                Trier par
+                {{ t('amis.rechercher.trier_par') }}
               </label>
               <select
                 id="filtre-tri"
@@ -208,10 +216,10 @@ chargerAvis()
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-white"
               >
                 <option value="created_at">
-                  Plus recents
+                  {{ t('amis.rechercher.plus_recents') }}
                 </option>
                 <option value="compteur_partages">
-                  Plus partages
+                  {{ t('amis.rechercher.plus_partages') }}
                 </option>
               </select>
             </div>
@@ -226,7 +234,7 @@ chargerAvis()
             >
               <font-awesome-icon v-if="chargement" :icon="['fas', 'spinner']" class="animate-spin" />
               <font-awesome-icon v-else :icon="['fas', 'magnifying-glass']" />
-              Rechercher
+              {{ t('commun.actions.rechercher') }}
             </button>
             <button
               v-if="aFiltresActifs"
@@ -234,7 +242,7 @@ chargerAvis()
               class="px-4 py-2 text-sm text-af-corps hover:text-af-encre transition-colors"
               @click="reinitialiser"
             >
-              Réinitialiser
+              {{ t('commun.actions.reinitialiser') }}
             </button>
           </div>
         </form>
@@ -243,7 +251,7 @@ chargerAvis()
       <!-- Resultats -->
       <div v-if="chargement" class="text-center py-12">
         <font-awesome-icon :icon="['fas', 'spinner']" class="animate-spin text-2xl text-af-chocolat" />
-        <p class="text-af-atone mt-3 text-sm">Chargement des avis...</p>
+        <p class="text-af-atone mt-3 text-sm">{{ t('amis.rechercher.chargement') }}</p>
       </div>
 
       <div v-else-if="erreur" class="bg-af-live/5 border border-af-live/30 rounded-lg p-6 text-center">
@@ -256,10 +264,10 @@ chargerAvis()
           <font-awesome-icon :icon="['fas', 'magnifying-glass']" class="text-xl" />
         </div>
         <h2 class="text-lg font-semibold text-af-corps mb-2">
-          Aucun avis ne correspond
+          {{ t('amis.rechercher.aucun') }}
         </h2>
         <p class="text-af-atone text-sm">
-          Essayez de modifier vos criteres de recherche ou de reinitialiser les filtres.
+          {{ t('amis.rechercher.aucun_texte') }}
         </p>
       </div>
 
@@ -267,7 +275,7 @@ chargerAvis()
         <!-- Compteur resultats -->
         <div class="flex items-center justify-between mb-4">
           <p class="text-sm text-af-atone">
-            {{ pagination.total }} avis{{ pagination.total !== 1 ? '' : '' }} trouve{{ pagination.total !== 1 ? 's' : '' }}
+            {{ t('amis.rechercher.trouves', pagination.total) }}
           </p>
         </div>
 
@@ -289,6 +297,7 @@ chargerAvis()
               ? 'border-af-bordure text-af-atone-2 cursor-not-allowed'
               : 'border-af-bordure text-af-corps hover:bg-af-fond'"
             :disabled="pagination.page === 1"
+            :aria-label="t('commun.actions.precedent')"
             @click="allerPage(pagination.page - 1)"
           >
             <font-awesome-icon :icon="['fas', 'chevron-left']" />
@@ -314,6 +323,7 @@ chargerAvis()
               ? 'border-af-bordure text-af-atone-2 cursor-not-allowed'
               : 'border-af-bordure text-af-corps hover:bg-af-fond'"
             :disabled="pagination.page === pagination.pages"
+            :aria-label="t('commun.actions.suivant')"
             @click="allerPage(pagination.page + 1)"
           >
             <font-awesome-icon :icon="['fas', 'chevron-right']" />

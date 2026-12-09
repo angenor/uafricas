@@ -121,17 +121,19 @@ export interface NoteExpertAPI {
 export interface ObjectifOption {
   value: string
   label: string
+  /** Clé i18n du libellé (feature 015) : `t(cle)` à l'affichage, `label` reste le repli français. */
+  cle: string
 }
 
 /** Objectifs actuels proposés au candidat (valeur DB ↔ libellé affiché) */
 export const OBJECTIFS_EXPERTISE: ObjectifOption[] = [
-  { value: 'reseautage', label: 'Réseautage' },
-  { value: 'consultance', label: 'Consultance' },
-  { value: 'recherche_emploi', label: 'Recherche d\'emploi' },
-  { value: 'offre_services_court_terme', label: 'Offre de services court terme' },
-  { value: 'travail_vacances', label: 'Travail de vacances (Sabbafrica)' },
-  { value: 'volontariat', label: 'Volontariat' },
-  { value: 'benevolat', label: 'Bénévolat' },
+  { value: 'reseautage', label: 'Réseautage', cle: 'experts.objectifs.reseautage' },
+  { value: 'consultance', label: 'Consultance', cle: 'experts.objectifs.consultance' },
+  { value: 'recherche_emploi', label: 'Recherche d\'emploi', cle: 'experts.objectifs.recherche_emploi' },
+  { value: 'offre_services_court_terme', label: 'Offre de services court terme', cle: 'experts.objectifs.offre_services_court_terme' },
+  { value: 'travail_vacances', label: 'Travail de vacances (Sabbafrica)', cle: 'experts.objectifs.travail_vacances' },
+  { value: 'volontariat', label: 'Volontariat', cle: 'experts.objectifs.volontariat' },
+  { value: 'benevolat', label: 'Bénévolat', cle: 'experts.objectifs.benevolat' },
 ]
 
 // ──────────────────────────────────────────────────────────────
@@ -150,20 +152,41 @@ export const CATEGORIES_EXPERTISE: string[] = [
   'Finance',
 ]
 
+/**
+ * Clé i18n du libellé d'un domaine d'expertise (feature 015). La VALEUR
+ * (« Agriculture », « Tout »…) reste celle envoyée à l'API ; seul le libellé
+ * affiché passe par `t(cleCategorieExpertise(c))`. Un domaine inconnu
+ * (saisie « autre ») renvoie `null` : l'afficher tel quel.
+ */
+const CLES_CATEGORIES: Record<string, string> = {
+  Tout: 'experts.categories.tout',
+  Agriculture: 'experts.categories.agriculture',
+  Informatique: 'experts.categories.informatique',
+  'Électronique': 'experts.categories.electronique',
+  Immobilier: 'experts.categories.immobilier',
+  'Mécanique': 'experts.categories.mecanique',
+  'Santé': 'experts.categories.sante',
+  'Éducation': 'experts.categories.education',
+  Finance: 'experts.categories.finance',
+}
+export const cleCategorieExpertise = (categorie: string): string | null => CLES_CATEGORIES[categorie] ?? null
+
 export interface ProfilProfessionnel {
   id: string
   label: string
+  /** Clé i18n du libellé (feature 015) : `t(cle)` à l'affichage. */
+  cle: string
   icon: string
   color: string
 }
 
 export const PROFILS_PROFESSIONNELS: ProfilProfessionnel[] = [
-  { id: 'tous', label: 'Tous les profils', icon: 'fas fa-users', color: 'gray' },
-  { id: 'recherche_emploi', label: 'En recherche d\'emploi', icon: 'fas fa-search', color: 'red' },
-  { id: 'en_emploi', label: 'En Emploi', icon: 'fas fa-briefcase', color: 'green' },
-  { id: 'consultance', label: 'Consultant', icon: 'fas fa-user-tie', color: 'blue' },
-  { id: 'volontariat_expertise', label: 'Volontariat (partage d\'expertise)', icon: 'fas fa-heart', color: 'purple' },
-  { id: 'recherche_nouvelles_opportunites', label: 'En Emploi mais recherche de nouvelles opportunités', icon: 'fas fa-exchange-alt', color: 'orange' },
+  { id: 'tous', label: 'Tous les profils', cle: 'experts.profils.tous', icon: 'fas fa-users', color: 'gray' },
+  { id: 'recherche_emploi', label: 'En recherche d\'emploi', cle: 'experts.profils.recherche_emploi', icon: 'fas fa-search', color: 'red' },
+  { id: 'en_emploi', label: 'En Emploi', cle: 'experts.profils.en_emploi', icon: 'fas fa-briefcase', color: 'green' },
+  { id: 'consultance', label: 'Consultant', cle: 'experts.profils.consultance', icon: 'fas fa-user-tie', color: 'blue' },
+  { id: 'volontariat_expertise', label: 'Volontariat (partage d\'expertise)', cle: 'experts.profils.volontariat_expertise', icon: 'fas fa-heart', color: 'purple' },
+  { id: 'recherche_nouvelles_opportunites', label: 'En Emploi mais recherche de nouvelles opportunités', cle: 'experts.profils.recherche_nouvelles_opportunites', icon: 'fas fa-exchange-alt', color: 'orange' },
 ]
 
 export interface PaysOption {

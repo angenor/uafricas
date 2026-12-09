@@ -14,6 +14,9 @@ const props = defineProps<{
   ventilation: VentilationPoints | null
 }>()
 
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+
 /** Jetons de couleur (issus de la base) → classes Tailwind. */
 const CLASSES: Record<string, { fond: string, texte: string, barre: string }> = {
   green: { fond: 'bg-custom-green/10', texte: 'text-custom-green', barre: 'bg-custom-green' },
@@ -55,16 +58,14 @@ const ecart = computed(() => {
 <template>
   <section v-if="ventilation && categoriesAlimentees.length > 0" class="space-y-4">
     <header class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="font-oswald text-xl font-bold text-gray-900">D'où viennent mes points</h2>
+      <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.ventilation.titre') }}</h2>
       <div class="text-right text-xs text-gray-500">
+        <i18n-t scope="global" keypath="engagement.ventilation.total_gagne" :plural="ventilation.total_gagne" tag="p">
+          <template #n><span class="font-semibold text-gray-800">{{ formaterNombre(ventilation.total_gagne) }}</span></template>
+        </i18n-t>
         <p>
-          <span class="font-semibold text-gray-800">{{ ventilation.total_gagne }}</span>
-          point{{ Math.abs(ventilation.total_gagne) > 1 ? 's' : '' }} gagné{{ Math.abs(ventilation.total_gagne) > 1 ? 's' : '' }}
-          au total
-        </p>
-        <p>
-          solde courant :
-          <span class="font-semibold text-custom-green">{{ ventilation.solde_points }}</span>
+          {{ t('engagement.ventilation.solde_courant') }}
+          <span class="font-semibold text-custom-green">{{ formaterNombre(ventilation.solde_points) }}</span>
         </p>
       </div>
     </header>
@@ -79,9 +80,12 @@ const ecart = computed(() => {
       class="rounded-xl bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-800"
     >
       <font-awesome-icon icon="fa-solid fa-circle-info" class="mr-1" />
-      Votre <strong>solde courant</strong> ({{ ventilation.solde_points }}) diffère du total
-      <strong>gagné</strong> ({{ ventilation.total_gagne }}). C'est normal : un solde ne peut jamais
-      descendre en dessous de zéro, les malus au-delà de cette limite ne sont donc pas reportés.
+      <i18n-t scope="global" keypath="engagement.ventilation.ecart" tag="span">
+        <template #solde><strong>{{ t('engagement.ventilation.ecart_solde') }}</strong></template>
+        <template #gagne><strong>{{ t('engagement.ventilation.ecart_gagne') }}</strong></template>
+        <template #valeur_solde>{{ formaterNombre(ventilation.solde_points) }}</template>
+        <template #valeur_gagne>{{ formaterNombre(ventilation.total_gagne) }}</template>
+      </i18n-t>
     </p>
 
     <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -102,11 +106,11 @@ const ecart = computed(() => {
             <div class="flex items-baseline justify-between gap-2">
               <p class="truncate text-sm font-semibold text-gray-800">{{ cat.libelle }}</p>
               <p class="shrink-0 font-oswald text-lg font-bold" :class="classes(cat.couleur).texte">
-                {{ cat.points > 0 ? '+' : '' }}{{ cat.points }}
+                {{ cat.points > 0 ? '+' : '' }}{{ formaterNombre(cat.points) }}
               </p>
             </div>
             <p class="text-xs text-gray-400">
-              {{ cat.nombre_mouvements }} mouvement{{ cat.nombre_mouvements > 1 ? 's' : '' }}
+              {{ t('engagement.ventilation.mouvements', cat.nombre_mouvements) }}
             </p>
             <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
               <div

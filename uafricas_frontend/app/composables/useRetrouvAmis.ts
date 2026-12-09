@@ -344,43 +344,45 @@ export interface NotificationFiltres {
 // ──────────────────────────────────────────────────────────────
 // Constantes
 // ──────────────────────────────────────────────────────────────
+// i18n : `label` porte la CLÉ de traduction (module `amis`), traduite à l'affichage par `t(x.label)`.
+// Exception : RESEAUX_SOCIAUX (noms de marques, non traduits).
 
 export const ETATS_AVIS: { value: EtatAvis | ''; label: string }[] = [
-  { value: '', label: 'Tous les etats' },
-  { value: 'actif', label: 'Actif' },
-  { value: 'cloture', label: 'Cloture' },
-  { value: 'suspendu', label: 'Suspendu' },
+  { value: '', label: 'amis.etats_avis.tous' },
+  { value: 'actif', label: 'amis.etats_avis.actif' },
+  { value: 'cloture', label: 'amis.etats_avis.cloture' },
+  { value: 'suspendu', label: 'amis.etats_avis.suspendu' },
 ]
 
 export const ETATS_CORRESPONDANCE: { value: EtatCorrespondance; label: string; couleur: string }[] = [
-  { value: 'en_attente', label: 'En attente', couleur: 'bg-yellow-100 text-yellow-800' },
-  { value: 'acceptee_a', label: 'Acceptee (vous)', couleur: 'bg-blue-100 text-blue-800' },
-  { value: 'acceptee_b', label: 'Acceptee (autre)', couleur: 'bg-blue-100 text-blue-800' },
-  { value: 'mutuelle', label: 'Mutuelle', couleur: 'bg-green-100 text-green-800' },
-  { value: 'declinee', label: 'Declinee', couleur: 'bg-red-100 text-red-800' },
-  { value: 'archivee', label: 'Archivee', couleur: 'bg-gray-100 text-gray-800' },
+  { value: 'en_attente', label: 'amis.etats_correspondance.en_attente', couleur: 'bg-yellow-100 text-yellow-800' },
+  { value: 'acceptee_a', label: 'amis.etats_correspondance.acceptee_a', couleur: 'bg-blue-100 text-blue-800' },
+  { value: 'acceptee_b', label: 'amis.etats_correspondance.acceptee_b', couleur: 'bg-blue-100 text-blue-800' },
+  { value: 'mutuelle', label: 'amis.etats_correspondance.mutuelle', couleur: 'bg-green-100 text-green-800' },
+  { value: 'declinee', label: 'amis.etats_correspondance.declinee', couleur: 'bg-red-100 text-red-800' },
+  { value: 'archivee', label: 'amis.etats_correspondance.archivee', couleur: 'bg-gray-100 text-gray-800' },
 ]
 
 export const MOTIFS_SIGNALEMENT: { value: MotifSignalement; label: string }[] = [
-  { value: 'contenu_abusif', label: 'Contenu abusif' },
-  { value: 'usurpation_identite', label: 'Usurpation d\'identite' },
-  { value: 'harcelement', label: 'Harcelement' },
-  { value: 'autre', label: 'Autre' },
+  { value: 'contenu_abusif', label: 'amis.motifs.contenu_abusif' },
+  { value: 'usurpation_identite', label: 'amis.motifs.usurpation_identite' },
+  { value: 'harcelement', label: 'amis.motifs.harcelement' },
+  { value: 'autre', label: 'amis.motifs.autre' },
 ]
 
 export const TYPES_PARCOURS: { value: TypeParcours; label: string; icon: string }[] = [
-  { value: 'ecole', label: 'Ecole / Etablissement', icon: 'fa-solid fa-school' },
-  { value: 'ville_residence', label: 'Ville de residence', icon: 'fa-solid fa-city' },
+  { value: 'ecole', label: 'amis.parcours.ecole', icon: 'fa-solid fa-school' },
+  { value: 'ville_residence', label: 'amis.parcours.ville_residence', icon: 'fa-solid fa-city' },
 ]
 
 export const TYPES_RELATION: { value: TypeRelationRecherche; label: string }[] = [
-  { value: 'amis_enfance', label: 'Amis d\'enfance' },
-  { value: 'amis_ecole', label: 'Amis d\'école / université' },
-  { value: 'collegue', label: 'Collègue' },
-  { value: 'connaissance', label: 'Connaissance' },
-  { value: 'frere_soeur', label: 'Frère / Sœur' },
-  { value: 'parent', label: 'Parent' },
-  { value: 'autre', label: 'Autre' },
+  { value: 'amis_enfance', label: 'amis.relations.amis_enfance' },
+  { value: 'amis_ecole', label: 'amis.relations.amis_ecole' },
+  { value: 'collegue', label: 'amis.relations.collegue' },
+  { value: 'connaissance', label: 'amis.relations.connaissance' },
+  { value: 'frere_soeur', label: 'amis.relations.frere_soeur' },
+  { value: 'parent', label: 'amis.relations.parent' },
+  { value: 'autre', label: 'amis.relations.autre' },
 ]
 
 export const RESEAUX_SOCIAUX = [
@@ -395,41 +397,13 @@ export const RESEAUX_SOCIAUX = [
 ] as const
 
 export const GENRES_PERSONNE: { value: GenrePersonne; label: string }[] = [
-  { value: 'homme', label: 'Homme' },
-  { value: 'femme', label: 'Femme' },
+  { value: 'homme', label: 'amis.genres.homme' },
+  { value: 'femme', label: 'amis.genres.femme' },
 ]
 
 // ──────────────────────────────────────────────────────────────
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
-
-/** Formater une date ISO en francais long (ex: "15 janvier 2025") */
-export const formatDate = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Formater une date ISO en relatif (ex: "Il y a 3 j") */
-export const formatDateRelative = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  const now = new Date()
-  const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
-
-  if (diffInMinutes < 1) return 'A l\'instant'
-  if (diffInMinutes < 60) return `Il y a ${diffInMinutes} min`
-  if (diffInMinutes < 1440) return `Il y a ${Math.floor(diffInMinutes / 60)} h`
-  if (diffInMinutes < 10080) return `Il y a ${Math.floor(diffInMinutes / 1440)} j`
-
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
-  })
-}
 
 /** Obtenir le label d'un etat d'avis */
 export const getEtatAvisLabel = (etat: EtatAvis): string => {
@@ -456,6 +430,7 @@ export const formatPeriode = (debut?: number, fin?: number): string => {
 // ──────────────────────────────────────────────────────────────
 
 export const useRetrouvAmis = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -506,13 +481,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la creation de l\'avis')
+        throw new Error(reponse.error || t('amis.erreurs.creation_avis'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la creation de l\'avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.creation_avis')
       erreur.value = message
       console.error('Erreur creerAvis:', e)
       return null
@@ -543,13 +518,13 @@ export const useRetrouvAmis = () => {
       const reponse = await fetchAvecAuth<ApiResponse<AvisListeAPI>>(url, {})
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des avis')
+        throw new Error(reponse.error || t('amis.erreurs.chargement_avis_liste'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement des avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_avis_liste')
       erreur.value = message
       console.error('Erreur listerAvis:', e)
       return null
@@ -572,13 +547,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Avis non trouve')
+        throw new Error(reponse.error || t('amis.erreurs.avis_non_trouve'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement de l\'avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_avis')
       erreur.value = message
       console.error('Erreur detailAvis:', e)
       return null
@@ -605,13 +580,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la modification de l\'avis')
+        throw new Error(reponse.error || t('amis.erreurs.modification_avis'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la modification de l\'avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.modification_avis')
       erreur.value = message
       console.error('Erreur modifierAvis:', e)
       return null
@@ -635,13 +610,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la cloture de l\'avis')
+        throw new Error(reponse.error || t('amis.erreurs.cloture_avis'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la cloture de l\'avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.cloture_avis')
       erreur.value = message
       console.error('Erreur cloturerAvis:', e)
       return null
@@ -665,13 +640,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la suppression de l\'avis')
+        throw new Error(reponse.error || t('amis.erreurs.suppression_avis'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la suppression de l\'avis'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.suppression_avis')
       erreur.value = message
       console.error('Erreur supprimerAvis:', e)
       return null
@@ -703,13 +678,13 @@ export const useRetrouvAmis = () => {
       const reponse = await fetchAvecAuth<ApiResponse<CorrespondanceListeAPI>>(url, {})
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des correspondances')
+        throw new Error(reponse.error || t('amis.erreurs.chargement_correspondances'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement des correspondances'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_correspondances')
       erreur.value = message
       console.error('Erreur listerCorrespondances:', e)
       return null
@@ -732,13 +707,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Correspondance non trouvee')
+        throw new Error(reponse.error || t('amis.erreurs.correspondance_non_trouvee'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement de la correspondance'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_correspondance')
       erreur.value = message
       console.error('Erreur detailCorrespondance:', e)
       return null
@@ -765,13 +740,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'acceptation de la correspondance')
+        throw new Error(reponse.error || t('amis.erreurs.acceptation'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de l\'acceptation de la correspondance'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.acceptation')
       erreur.value = message
       console.error('Erreur accepterCorrespondance:', e)
       return null
@@ -795,13 +770,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du refus de la correspondance')
+        throw new Error(reponse.error || t('amis.erreurs.refus'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du refus de la correspondance'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.refus')
       erreur.value = message
       console.error('Erreur refuserCorrespondance:', e)
       return null
@@ -830,13 +805,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du signalement')
+        throw new Error(reponse.error || t('amis.erreurs.signalement'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du signalement'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.signalement')
       erreur.value = message
       console.error('Erreur signalerAvis:', e)
       return null
@@ -867,13 +842,13 @@ export const useRetrouvAmis = () => {
       const reponse = await fetchAvecAuth<ApiResponse<NotificationListeAPI>>(url, {})
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des notifications')
+        throw new Error(reponse.error || t('amis.erreurs.chargement_notifications'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement des notifications'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_notifications')
       erreur.value = message
       console.error('Erreur listerNotifications:', e)
       return null
@@ -896,13 +871,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success) {
-        throw new Error(reponse.error || 'Erreur lors du marquage de la notification')
+        throw new Error(reponse.error || t('amis.erreurs.marquage_notification'))
       }
 
       return true
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du marquage de la notification'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.marquage_notification')
       erreur.value = message
       console.error('Erreur marquerLu:', e)
       return false
@@ -922,13 +897,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du marquage des notifications')
+        throw new Error(reponse.error || t('amis.erreurs.marquage_notifications'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du marquage des notifications'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.marquage_notifications')
       erreur.value = message
       console.error('Erreur toutMarquerLu:', e)
       return null
@@ -950,13 +925,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement du tableau de bord')
+        throw new Error(reponse.error || t('amis.erreurs.chargement_tableau_bord'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement du tableau de bord'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_tableau_bord')
       erreur.value = message
       console.error('Erreur tableauDeBord:', e)
       return null
@@ -985,13 +960,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la modification du statut trouvable')
+        throw new Error(reponse.error || t('amis.erreurs.modification_trouvable'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la modification du statut trouvable'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.modification_trouvable')
       erreur.value = message
       console.error('Erreur basculerTrouvable:', e)
       return null
@@ -1014,13 +989,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des parcours')
+        throw new Error(reponse.error || t('amis.erreurs.chargement_parcours'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du chargement des parcours'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.chargement_parcours')
       erreur.value = message
       console.error('Erreur listerParcours:', e)
       return null
@@ -1047,13 +1022,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'ajout du parcours')
+        throw new Error(reponse.error || t('amis.erreurs.ajout_parcours'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de l\'ajout du parcours'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.ajout_parcours')
       erreur.value = message
       console.error('Erreur ajouterParcours:', e)
       return null
@@ -1080,13 +1055,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success) {
-        throw new Error(reponse.error || 'Erreur lors de la modification du parcours')
+        throw new Error(reponse.error || t('amis.erreurs.modification_parcours'))
       }
 
       return true
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la modification du parcours'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.modification_parcours')
       erreur.value = message
       console.error('Erreur modifierParcours:', e)
       return false
@@ -1110,13 +1085,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success) {
-        throw new Error(reponse.error || 'Erreur lors de la suppression du parcours')
+        throw new Error(reponse.error || t('amis.erreurs.suppression_parcours'))
       }
 
       return true
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la suppression du parcours'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.suppression_parcours')
       erreur.value = message
       console.error('Erreur supprimerParcours:', e)
       return false
@@ -1143,13 +1118,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Avis non disponible')
+        throw new Error(reponse.error || t('amis.erreurs.avis_non_disponible'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Avis non disponible'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.avis_non_disponible')
       erreur.value = message
       console.error('Erreur detailAvisPublic:', e)
       return null
@@ -1178,13 +1153,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du signalement')
+        throw new Error(reponse.error || t('amis.erreurs.signalement'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du signalement'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.signalement')
       erreur.value = message
       console.error('Erreur signalerAvisPublic:', e)
       return null
@@ -1211,13 +1186,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la demande de retrait')
+        throw new Error(reponse.error || t('amis.erreurs.demande_retrait'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la demande de retrait'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.demande_retrait')
       erreur.value = message
       console.error('Erreur demanderRetrait:', e)
       return null
@@ -1246,13 +1221,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'envoi de la reponse')
+        throw new Error(reponse.error || t('amis.erreurs.envoi_reponse'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de l\'envoi de la reponse'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.envoi_reponse')
       erreur.value = message
       console.error('Erreur repondreAvisPublic:', e)
       return null
@@ -1277,13 +1252,13 @@ export const useRetrouvAmis = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du partage')
+        throw new Error(reponse.error || t('amis.erreurs.partage'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors du partage'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.partage')
       erreur.value = message
       console.error('Erreur incrementerPartage:', e)
       return null
@@ -1317,13 +1292,13 @@ export const useRetrouvAmis = () => {
       const reponse = await $fetch<ApiResponse<ListeAvisPublicsResponse>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la recherche')
+        throw new Error(reponse.error || t('amis.erreurs.recherche'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur lors de la recherche'
+      const message = e?.data?.error || e?.message || t('amis.erreurs.recherche')
       erreur.value = message
       console.error('Erreur rechercherAvisPublics:', e)
       return null

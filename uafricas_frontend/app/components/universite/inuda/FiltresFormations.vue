@@ -1,10 +1,10 @@
 <template>
   <div class="bg-white rounded-lg shadow-md p-6">
-    <h3 class="text-lg font-bold mb-4">Filtrer les formations</h3>
+    <h3 class="text-lg font-bold mb-4">{{ t('universite.filtres.titre') }}</h3>
 
     <!-- Type de formation -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-gray-700 mb-2">Type de formation</h4>
+      <h4 class="text-sm font-medium text-gray-700 mb-2">{{ t('universite.filtres.type') }}</h4>
       <div class="space-y-2">
         <label v-for="type in typesFormation" :key="type.value" class="flex items-center">
           <input type="checkbox"
@@ -18,7 +18,7 @@
 
     <!-- Statut -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-gray-700 mb-2">Statut</h4>
+      <h4 class="text-sm font-medium text-gray-700 mb-2">{{ t('universite.filtres.statut') }}</h4>
       <div class="space-y-2">
         <label v-for="statut in statutsFormation" :key="statut.value" class="flex items-center">
           <input type="checkbox"
@@ -33,13 +33,15 @@
     <!-- Bouton reinitialiser -->
     <button @click="reinitialiser"
             class="w-full py-2 text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50 transition">
-      Réinitialiser les filtres
+      {{ t('universite.filtres.reinitialiser') }}
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
-import { TYPES_FORMATION, STATUTS_FORMATION } from '~/composables/useFormations'
+import { useLibellesFormation } from '~/composables/useFormations'
+
+const { t } = useI18n()
 
 interface Filtres {
   types: string[]
@@ -57,8 +59,7 @@ const filtres = reactive<Filtres>({
   gratuit: null
 })
 
-const typesFormation = TYPES_FORMATION
-const statutsFormation = STATUTS_FORMATION
+const { typesFormation, statutsFormation } = useLibellesFormation()
 
 const reinitialiser = () => {
   filtres.types = []

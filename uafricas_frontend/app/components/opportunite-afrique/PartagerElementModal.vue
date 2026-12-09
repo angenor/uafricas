@@ -15,6 +15,7 @@ const props = defineProps<{
 
 defineEmits<{ (e: 'close'): void }>()
 
+const { t } = useI18n()
 const { partagerElement } = useOpportuniteAfrique()
 
 const coquille = ref<{
@@ -35,7 +36,7 @@ const soumettre = async (legende: string) => {
   coquille.value?.setLoading(true)
   const res = await partagerElement(props.typeObjet, props.objetId, legende || undefined)
   if (res) coquille.value?.setSuccess()
-  else coquille.value?.setError('Erreur lors du partage. Veuillez réessayer.')
+  else coquille.value?.setError(t('opportunite.fiche.erreur_partage'))
 }
 </script>
 
@@ -44,13 +45,17 @@ const soumettre = async (legende: string) => {
     ref="coquille"
     :is-open="isOpen"
     :est-connecte="estConnecte !== false"
-    :titre="`Partager ${typeLabel}`"
-    :texte-partage="`Découvrez ${titre} sur AfricanS`"
+    :titre="t('opportunite.partage.titre_element', { type: typeLabel })"
+    :texte-partage="t('opportunite.partage.texte', { nom: titre })"
     :type-objet="typeObjet"
     :objet-id="objetId"
     @close="$emit('close')"
     @submit="soumettre"
   >
-    Vous partagez <strong class="font-bold text-af-encre">{{ titre }}</strong>.
+    <i18n-t scope="global" keypath="opportunite.partage.vous_partagez" tag="span">
+      <template #nom>
+        <strong class="font-bold text-af-encre">{{ titre }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModalePartage>
 </template>

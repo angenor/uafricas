@@ -6,16 +6,16 @@
         <!-- Logo -->
         <div class="flex flex-col items-center md:items-start">
           <NuxtLink to="/">
-            <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo_uafracas.png" alt="AfricanS Logo" />
+            <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo_uafracas.png" :alt="t('coquille.pied.logo_alt')" />
           </NuxtLink>
           <p class="mt-3 text-sm text-gray-500 text-center md:text-left max-w-xs">
-            Afrique, une Nation pour le développement durable.
+            {{ t('coquille.pied.slogan') }}
           </p>
         </div>
 
         <!-- Liens rapides -->
         <div>
-          <h3 class="text-custom-chocolat font-semibold text-lg mb-4 font-display">Liens rapides</h3>
+          <h3 class="text-custom-chocolat font-semibold text-lg mb-4 font-display">{{ t('coquille.pied.liens_rapides') }}</h3>
           <ul class="space-y-2.5">
             <li v-for="lien in liensRapides" :key="lien.to">
               <NuxtLink
@@ -23,7 +23,7 @@
                 class="text-sm text-gray-600 hover:text-custom-green transition-colors flex items-center gap-2"
               >
                 <font-awesome-icon :icon="lien.icone" class="w-3.5 h-3.5 text-custom-chocolat/60" />
-                {{ lien.label }}
+                {{ t(lien.label) }}
               </NuxtLink>
             </li>
           </ul>
@@ -31,7 +31,7 @@
 
         <!-- Contact -->
         <div>
-          <h3 class="text-custom-chocolat font-semibold text-lg mb-4 font-display">Contact</h3>
+          <h3 class="text-custom-chocolat font-semibold text-lg mb-4 font-display">{{ t('commun.general.contact') }}</h3>
           <div class="space-y-3 mb-6">
             <a href="mailto:uafricas@gmail.com" class="flex items-center gap-2.5 text-sm text-gray-600 hover:text-custom-green transition-colors">
               <font-awesome-icon icon="fa-solid fa-envelope" class="w-4 h-4 text-custom-chocolat/60" />
@@ -53,7 +53,7 @@
               target="_blank"
               rel="noopener noreferrer"
               :title="reseau.nom"
-              :aria-label="`AfricanS sur ${reseau.nom}`"
+              :aria-label="t('coquille.pied.reseau', { reseau: reseau.nom })"
               class="w-9 h-9 rounded-full flex items-center justify-center text-white transition-opacity hover:opacity-80"
               :class="reseau.bg"
             >
@@ -66,25 +66,27 @@
 
     <!-- Copyright -->
     <div class="text-center text-white bg-custom-chocolat py-2 text-sm">
-      &copy; Copyright {{ anneeCourante }}
+      &copy; {{ t('coquille.pied.copyright', { annee: anneeCourante }) }}
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
 // Année de copyright dynamique (constat #13 de l'audit)
+const { t } = useI18n()
 const anneeCourante = new Date().getFullYear()
 
+// `label` = clé de traduction, traduite à l'affichage.
 const liensRapides = [
   // La page de présentation n'est plus la racine : sans ce lien, elle ne serait
   // atteignable qu'en tapant son adresse.
-  { label: 'Découvrir AfricanS', to: '/decouvrir', icone: 'fa-solid fa-earth-africa' },
-  { label: 'Notre Mission', to: '/a-propos/mission', icone: 'fa-solid fa-rocket' },
-  { label: 'Gouvernance', to: '/universite/gouvernance', icone: 'fa-solid fa-landmark' },
-  { label: 'Nos Partenaires', to: '/a-propos/partenaires', icone: 'fa-solid fa-handshake' },
-  { label: 'FAQ', to: '/a-propos/faq', icone: 'fa-solid fa-circle-info' },
-  { label: 'Contactez-nous', to: '/a-propos/contact', icone: 'fa-solid fa-envelope' },
-  { label: 'Devenir Partenaire', to: '/devenir-partenaire', icone: 'fa-solid fa-user-plus' },
+  { label: 'coquille.barre.decouvrir', to: '/decouvrir', icone: 'fa-solid fa-earth-africa' },
+  { label: 'coquille.pied.mission', to: '/a-propos/mission', icone: 'fa-solid fa-rocket' },
+  { label: 'coquille.pied.gouvernance', to: '/universite/gouvernance', icone: 'fa-solid fa-landmark' },
+  { label: 'coquille.pied.partenaires', to: '/a-propos/partenaires', icone: 'fa-solid fa-handshake' },
+  { label: 'coquille.pied.faq', to: '/a-propos/faq', icone: 'fa-solid fa-circle-info' },
+  { label: 'coquille.pied.contact', to: '/a-propos/contact', icone: 'fa-solid fa-envelope' },
+  { label: 'coquille.pied.devenir_partenaire', to: '/devenir-partenaire', icone: 'fa-solid fa-user-plus' },
 ]
 
 /**

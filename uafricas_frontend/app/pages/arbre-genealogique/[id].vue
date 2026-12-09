@@ -3,17 +3,17 @@
     <template #bandeau>
       <AfricansBandeauModule
         titre="Rootstree"
-        :sous-titre="detail ? nomComplet : 'Fiche d\'une personne de votre arbre'"
+        :sous-titre="detail ? nomComplet : t('arbre.fiche.sous_titre')"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Rootstree', vers: '/arbre-genealogique' }, { libelle: detail ? nomComplet : 'Fiche' }]"
+        :segments="[{ libelle: 'Rootstree', vers: '/arbre-genealogique' }, { libelle: detail ? nomComplet : t('arbre.fiche.fiche') }]"
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-diagram-project" vers="/arbre-genealogique/visualisation">
-            Voir mon arbre
+            {{ t('arbre.assistant.voir_mon_arbre') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -25,12 +25,12 @@
 
     <div v-else-if="erreur404" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Personne introuvable</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('arbre.fiche.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-        Cette fiche n'existe pas ou ne fait pas partie de votre arbre.
+        {{ t('arbre.fiche.introuvable_texte') }}
       </p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/arbre-genealogique">
-        Retour à l'arbre
+        {{ t('arbre.fiche.retour_arbre') }}
       </AfricansBouton>
     </div>
 
@@ -61,7 +61,7 @@
 
         <dl v-if="!modeEdition" class="grid gap-4 sm:grid-cols-2">
           <div v-if="detail.personne.naissance">
-            <dt class="text-[12px]/[1.4] text-af-atone">Naissance</dt>
+            <dt class="text-[12px]/[1.4] text-af-atone">{{ t('arbre.fiche.naissance') }}</dt>
             <dd class="text-[14px]/[1.4] text-af-encre">
               {{ dateNaissance }}
               <span v-if="detail.personne.naissance_lieu" class="text-af-atone">
@@ -70,7 +70,7 @@
             </dd>
           </div>
           <div v-if="detail.personne.deces">
-            <dt class="text-[12px]/[1.4] text-af-atone">Décès</dt>
+            <dt class="text-[12px]/[1.4] text-af-atone">{{ t('arbre.fiche.deces') }}</dt>
             <dd class="text-[14px]/[1.4] text-af-encre">
               {{ dateDeces }}
               <span v-if="detail.personne.deces_lieu" class="text-af-atone">
@@ -99,26 +99,26 @@
         class="flex flex-col gap-3 rounded-[10px] border border-af-live/30 bg-af-live/5 p-5"
       >
         <p class="text-[14px]/[1.4] font-bold text-af-live">
-          Confirmer la suppression de {{ nomComplet }} ?
+          {{ t('arbre.fiche.confirmer_suppression', { nom: nomComplet }) }}
         </p>
         <p class="text-[12px]/[1.4] text-af-corps">
-          Cette action supprimera la personne de votre arbre et tous ses liens familiaux associés.
+          {{ t('arbre.fiche.suppression_texte') }}
         </p>
         <div class="flex flex-wrap gap-3">
           <AfricansBouton
             :desactive="suppression"
             :tourne="suppression"
             icone="fa-solid fa-trash"
-            @click="supprimer"
+            @click="confirmerEtSupprimer"
           >
-            {{ suppression ? 'Suppression…' : 'Supprimer définitivement' }}
+            {{ suppression ? t('arbre.fiche.suppression_en_cours') : t('arbre.fiche.supprimer_definitivement') }}
           </AfricansBouton>
           <button
             type="button"
             class="text-base font-bold text-af-corps transition hover:opacity-70"
             @click="confirmerSuppression = false"
           >
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
         </div>
       </div>
@@ -152,7 +152,7 @@
               class="shrink-0 text-[12px]/[1.4] font-bold text-af-corps transition hover:text-af-live"
               @click="supprimerUnLien(lien.lien_id)"
             >
-              Retirer
+              {{ t('commun.actions.retirer') }}
             </button>
           </li>
         </ul>
@@ -162,13 +162,13 @@
       <!-- Ajout d'un lien -->
       <div class="rounded-[10px] border border-af-bordure bg-white p-6">
         <div v-if="!afficherFormLien" class="flex flex-wrap items-center justify-between gap-3">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Ajouter un lien familial</h2>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('arbre.fiche.ajouter_lien') }}</h2>
           <AfricansBouton icone="fa-solid fa-plus" @click="afficherFormLien = true">
-            Ajouter
+            {{ t('commun.actions.ajouter') }}
           </AfricansBouton>
         </div>
         <div v-else class="flex flex-col gap-4">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Nouveau lien familial</h2>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('arbre.fiche.nouveau_lien') }}</h2>
           <LienFamilialForm
             ref="refFormLien"
             :rattachement-source-id="detail.rattachement_id"
@@ -181,24 +181,24 @@
     </div>
 
     <template #rail>
-      <AfricansPanneau v-if="detail && !modeEdition" titre="Cette fiche" icone="fa-solid fa-user">
+      <AfricansPanneau v-if="detail && !modeEdition" :titre="t('arbre.fiche.cette_fiche')" icone="fa-solid fa-user">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-pen-to-square" pleine-largeur @click="modeEdition = true">
-            Modifier
+            {{ t('commun.actions.modifier') }}
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-trash" pleine-largeur @click="confirmerSuppression = true">
-            Supprimer
+            {{ t('commun.actions.supprimer') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Mon arbre" icone="fa-solid fa-sitemap">
+      <AfricansPanneau :titre="t('arbre.mon_arbre')" icone="fa-solid fa-sitemap">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-diagram-project" pleine-largeur vers="/arbre-genealogique/visualisation">
-            Visualisation
+            {{ t('arbre.fiche.visualisation') }}
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-arrow-left" pleine-largeur vers="/arbre-genealogique">
-            Toutes les personnes
+            {{ t('arbre.fiche.toutes_personnes') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
@@ -210,11 +210,18 @@
 definePageMeta({ middleware: 'auth', layout: false })
 
 import type { PersonneDetail, LienResume, TypeLien } from '~/mocks/arbre-genealogique'
-import { formaterDate } from '~/mocks/arbre-genealogique'
+import { formaterDate as formaterDatePartielle } from '~/mocks/arbre-genealogique'
 import { useArbreGenealogique } from '~/composables/useArbreGenealogique'
 
 const route = useRoute()
 const router = useRouter()
+const { t } = useI18n()
+
+/** Date partielle (jj/mm/aaaa) ; « Inconnue » du mock remplacé par sa traduction. */
+const formaterDate = (d?: Parameters<typeof formaterDatePartielle>[0]) => {
+  const texte = formaterDatePartielle(d)
+  return texte === 'Inconnue' ? t('arbre.date_inconnue') : texte
+}
 const { obtenirPersonne, modifierPersonne, supprimerPersonne, creerLien, supprimerLien } = useArbreGenealogique()
 
 // ─── État ─────────────────────────────────────────────────────────────────
@@ -272,22 +279,17 @@ const dateDeces = computed(() =>
 
 function libelleGenre(genre?: string) {
   const map: Record<string, string> = {
-    masculin: 'Masculin',
-    feminin: 'Féminin',
-    autre: 'Autre',
-    non_precise: 'Non précisé',
+    masculin: 'arbre.genre.masculin',
+    feminin: 'arbre.genre.feminin',
+    autre: 'arbre.genre.autre',
+    non_precise: 'arbre.genre.non_precise',
   }
-  return genre ? map[genre] ?? genre : null
+  if (!genre) return null
+  return map[genre] ? t(map[genre]) : genre
 }
 
 function libelleLien(type: TypeLien) {
-  const map: Record<TypeLien, string> = {
-    pere: 'Père',
-    mere: 'Mère',
-    parent: 'Parent',
-    conjoint: 'Conjoint(e)',
-  }
-  return map[type]
+  return t(`arbre.lien.${type}`)
 }
 
 // ─── Édition ──────────────────────────────────────────────────────────────
@@ -350,7 +352,7 @@ async function soumettreLien(form: any) {
       refFormLien.value?.afficherErreur(res.error)
     }
   } catch (e: any) {
-    const msg = e?.data?.error ?? 'Erreur lors de la création du lien'
+    const msg = e?.data?.error ?? t('arbre.assistant.erreurs.creation_lien')
     refFormLien.value?.afficherErreur(msg)
   } finally {
     creationLien.value = false
@@ -377,26 +379,26 @@ const groupesLiens = computed(() => {
   return [
     {
       cle: 'parents',
-      titre: 'Parents',
+      titre: t('arbre.fiche.parents'),
       icone: 'fa-solid fa-users',
       liens: d.parents,
-      vide: 'Aucun parent enregistré',
+      vide: t('arbre.fiche.aucun_parent'),
       libelle: (lien: any) => libelleLien(lien.type_lien as TypeLien),
     },
     {
       cle: 'enfants',
-      titre: 'Enfants',
+      titre: t('arbre.fiche.enfants'),
       icone: 'fa-solid fa-user-plus',
       liens: d.enfants,
-      vide: 'Aucun enfant enregistré',
-      libelle: () => 'Enfant',
+      vide: t('arbre.fiche.aucun_enfant'),
+      libelle: () => t('arbre.fiche.enfant'),
     },
     {
       cle: 'conjoints',
-      titre: 'Conjoints',
+      titre: t('arbre.fiche.conjoints'),
       icone: 'fa-solid fa-heart',
       liens: d.conjoints,
-      vide: 'Aucun conjoint enregistré',
+      vide: t('arbre.fiche.aucun_conjoint'),
       libelle: (lien: any) => libelleLien(lien.type_lien as TypeLien),
     }]
 })

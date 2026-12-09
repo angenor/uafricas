@@ -62,17 +62,19 @@ export interface DemandePartenariatBody {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const TYPES_PARTENARIAT: { value: string; label: string; description: string }[] = [
-  { value: 'Sponsor', label: 'Sponsor', description: 'Soutien financier aux programmes et activités de la plateforme' },
-  { value: 'Contributeur', label: 'Contributeur', description: 'Contribution en ressources, compétences ou services' },
-  { value: 'Associé', label: 'Associé', description: 'Collaboration stratégique sur des projets communs' },
+// `cle` : préfixe i18n (`<cle>.label`, `<cle>.description`) traduit à
+// l'affichage ; `label`/`description` restent le texte français de référence.
+export const TYPES_PARTENARIAT: { value: string; label: string; description: string; cle: string }[] = [
+  { value: 'Sponsor', label: 'Sponsor', description: 'Soutien financier aux programmes et activités de la plateforme', cle: 'projets.partenaire.types_partenariat.sponsor' },
+  { value: 'Contributeur', label: 'Contributeur', description: 'Contribution en ressources, compétences ou services', cle: 'projets.partenaire.types_partenariat.contributeur' },
+  { value: 'Associé', label: 'Associé', description: 'Collaboration stratégique sur des projets communs', cle: 'projets.partenaire.types_partenariat.associe' },
 ]
 
-export const TYPES_ORGANISATION: { value: string; label: string }[] = [
-  { value: 'ONG', label: 'ONG' },
-  { value: 'Entreprise', label: 'Entreprise' },
-  { value: 'Association', label: 'Association' },
-  { value: 'Coopérative', label: 'Coopérative' },
+export const TYPES_ORGANISATION: { value: string; label: string; cle: string }[] = [
+  { value: 'ONG', label: 'ONG', cle: 'projets.partenaire.types_organisation.ong' },
+  { value: 'Entreprise', label: 'Entreprise', cle: 'projets.partenaire.types_organisation.entreprise' },
+  { value: 'Association', label: 'Association', cle: 'projets.partenaire.types_organisation.association' },
+  { value: 'Coopérative', label: 'Coopérative', cle: 'projets.partenaire.types_organisation.cooperative' },
 ]
 
 export const PAYS_PARTENARIAT: { value: string; label: string }[] = [

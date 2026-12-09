@@ -7,6 +7,7 @@ definePageMeta({ layout: false })
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 const { creerAvis } = useRetrouvAmis()
+const { t } = useI18n()
 
 const chargement = ref(false)
 const succes = ref(false)
@@ -42,7 +43,7 @@ const onSoumettre = async (formData: FormData) => {
       succes.value = true
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Une erreur est survenue lors de la soumission.'
+    erreur.value = e?.data?.error || e?.message || t('amis.nouveau.erreur_soumission')
   } finally {
     chargement.value = false
   }
@@ -126,8 +127,8 @@ onMounted(() => {
            pouvait disparaître ou changer sans préavis. Le hero local du module
            existait déjà, il est simplement repris. -->
       <AfricansBandeauModule
-        titre="Nouvel avis de recherche"
-        sous-titre="Décrivez la personne que vous recherchez pour lancer la mise en relation."
+        :titre="t('amis.nouveau.titre')"
+        :sous-titre="t('amis.nouveau.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -137,7 +138,7 @@ onMounted(() => {
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Nouvel avis' },
+          { libelle: t('amis.nav.nouvel_avis') },
         ]"
       />
     </template>
@@ -157,21 +158,22 @@ onMounted(() => {
           <font-awesome-icon icon="fa-solid fa-check" class="text-3xl" />
         </div>
         <h2 ref="titreSuccesRef" class="mb-2 text-[20px]/[1.4] font-bold text-af-encre">
-          Avis de recherche publié !
+          {{ t('amis.nouveau.publie') }}
         </h2>
         <p class="text-[14px]/[1.6] text-af-corps">
-          Votre avis est maintenant visible par tous les visiteurs.
+          {{ t('amis.nouveau.visible') }}
         </p>
         <p
           v-if="correspondancesTrouvees > 0"
           ref="messageCorrespondancesRef"
           class="mt-2 text-[14px]/[1.4] font-bold text-af-vert"
         >
-          <span class="compteur-correspondances">{{ correspondancesTrouvees }}</span>
-          correspondance(s) potentielle(s) trouvée(s) !
+          <i18n-t keypath="amis.nouveau.correspondances_trouvees" :plural="correspondancesTrouvees" scope="global">
+            <template #n><span class="compteur-correspondances">{{ correspondancesTrouvees }}</span></template>
+          </i18n-t>
         </p>
         <p v-else class="mt-2 text-[14px]/[1.4] text-af-atone">
-          Nous vous notifierons dès qu'une correspondance sera trouvée.
+          {{ t('amis.nouveau.notifierons') }}
         </p>
 
         <div ref="boutonsSuccesRef" class="mt-6 flex flex-wrap justify-center gap-3">
@@ -180,10 +182,10 @@ onMounted(() => {
             :vers="`/retrouve-amis/public/${slugCree}`"
             icone="fa-solid fa-eye"
           >
-            Voir votre avis tel que publié
+            {{ t('amis.nouveau.voir_avis') }}
           </AfricansBouton>
           <AfricansBouton vers="/retrouve-amis/mes-recherches" variante="secondaire">
-            Mes recherches
+            {{ t('amis.nav.mes_recherches') }}
           </AfricansBouton>
         </div>
       </div>

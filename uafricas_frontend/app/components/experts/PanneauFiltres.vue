@@ -1,9 +1,9 @@
 <template>
-  <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="$emit('reset')">
+  <AfricansPanneau :titre="t('experts.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="$emit('reset')">
     <div class="flex flex-col gap-5">
       <!-- Zone géographique -->
       <div class="flex flex-col gap-2">
-        <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Zone</p>
+        <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('experts.filtres.zone_titre') }}</p>
         <div class="flex flex-wrap gap-2">
           <button
             v-for="z in ZONES"
@@ -14,38 +14,38 @@
             :aria-pressed="zone === z.valeur"
             @click="zone = z.valeur"
           >
-            {{ z.libelle }}
+            {{ t(z.libelle) }}
           </button>
         </div>
       </div>
 
       <!-- Territoire : la liste dépend de la zone -->
       <label class="flex flex-col gap-2">
-        <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
+        <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
         <select
           v-model="selectedCountry"
           class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
         >
           <option value="">{{ libelleTousTerritoires }}</option>
-          <option v-for="t in territoires" :key="t" :value="t">{{ t }}</option>
+          <option v-for="terr in territoires" :key="terr" :value="terr">{{ nomTerritoire(terr) }}</option>
         </select>
       </label>
 
       <!-- Spécialités : celles réellement déclarées, jamais une liste inventée. -->
       <label v-if="specialites.length" class="flex flex-col gap-2">
-        <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Spécialité</span>
+        <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('experts.commun.specialite') }}</span>
         <select
           v-model="selectedSpecialty"
           class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
         >
-          <option value="">Toutes les spécialités</option>
+          <option value="">{{ t('experts.commun.toutes_specialites') }}</option>
           <option v-for="s in specialites" :key="s" :value="s">{{ s }}</option>
         </select>
       </label>
 
       <!-- Situation professionnelle -->
       <div class="flex flex-col gap-2">
-        <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Situation</p>
+        <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('experts.filtres.situation') }}</p>
         <div class="flex flex-col">
           <button
             v-for="profil in PROFILS"
@@ -56,7 +56,7 @@
             @click="$emit('filtrerProfil', profil.id)"
           >
             <font-awesome-icon :icon="ICONES[profil.id] ?? 'fa-solid fa-user'" class="w-4 shrink-0" />
-            <span class="min-w-0 flex-1">{{ profil.label }}</span>
+            <span class="min-w-0 flex-1">{{ t(profil.cle) }}</span>
           </button>
         </div>
       </div>
@@ -86,14 +86,15 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ filtrerProfil: [string], reset: [] }>()
+const { t } = useI18n()
 
 const selectedCountry = defineModel<string>('selectedCountry', { default: '' })
 const selectedSpecialty = defineModel<string>('selectedSpecialty', { default: '' })
 
 const ZONES = [
-  { valeur: 'tout' as const, libelle: 'Mondial' },
-  { valeur: 'afrique' as const, libelle: 'Afrique' },
-  { valeur: 'hors_afrique' as const, libelle: 'Hors Afrique' },
+  { valeur: 'tout' as const, libelle: 'experts.filtres.zone.tout' },
+  { valeur: 'afrique' as const, libelle: 'experts.filtres.zone.afrique' },
+  { valeur: 'hors_afrique' as const, libelle: 'experts.filtres.zone.hors_afrique' },
 ]
 type ZoneTerritoire = (typeof ZONES)[number]['valeur']
 
@@ -113,17 +114,20 @@ const ICONES: Record<string, string> = {
 const estActif = (id: string) =>
   id === 'tous' ? !props.selectedProfile || props.selectedProfile === 'tous' : props.selectedProfile === id
 
-/** Territoires proposés selon la zone, triés alphabétiquement (fr). */
+const nomTerritoire = useNomTerritoire()
+const { localeIntl } = useFormatLocale()
+
+/** Territoires proposés selon la zone, triés sur leur nom AFFICHÉ (la valeur reste le nom fr). */
 const territoires = computed(() => {
   const source = zone.value === 'tout'
     ? [...PAYS_AFRIQUE, ...PAYS_HORS_AFRIQUE]
     : zone.value === 'afrique' ? PAYS_AFRIQUE : PAYS_HORS_AFRIQUE
-  return source.slice().sort((a, b) => a.localeCompare(b, 'fr'))
+  return source.slice().sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeIntl.value))
 })
 
 const libelleTousTerritoires = computed(() => {
-  if (zone.value === 'tout') return 'Tous les territoires'
-  return zone.value === 'afrique' ? 'Tous les territoires d\'Afrique' : 'Tous les territoires hors Afrique'
+  if (zone.value === 'tout') return t('experts.commun.tous_territoires')
+  return zone.value === 'afrique' ? t('experts.filtres.tous_territoires_afrique') : t('experts.filtres.tous_territoires_hors_afrique')
 })
 
 // Changer de zone réinitialise le territoire choisi (listes disjointes).

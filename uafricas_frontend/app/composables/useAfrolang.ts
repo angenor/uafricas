@@ -562,25 +562,13 @@ export const formatDuree = (secondes: number | null): string => {
   return `${minutes}min`
 }
 
-/** Formater une date ISO en francais court */
+/** Formater une date ISO en francais court — utilisée par le back-office, reste en fr. */
 export const formatDate = (dateStr: string): string => {
   const date = new Date(dateStr)
   return date.toLocaleDateString('fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  })
-}
-
-/** Formater une date ISO en format complet avec heure */
-export const formatDateHeure = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
   })
 }
 
@@ -629,6 +617,7 @@ const recupererAccesJeton = (
 // ──────────────────────────────────────────────────────────────
 
 export const useAfrolang = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -704,13 +693,13 @@ export const useAfrolang = () => {
       const reponse = await $fetch<ApiResponse<GroupeEthniqueListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des groupes ethniques')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement_groupes'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur listerGroupesEthniques:', e)
       return null
@@ -745,7 +734,7 @@ export const useAfrolang = () => {
       const reponse = await $fetch<ApiResponse<SalleListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des salles')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement_salles'))
       }
 
       for (const salle of reponse.data.salles) {
@@ -755,7 +744,7 @@ export const useAfrolang = () => {
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur listerSalles:', e)
       return null
@@ -776,7 +765,7 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Salle non trouvee')
+        throw new Error(reponse.error || t('afrolang.erreurs.salle_introuvable'))
       }
 
       reponse.data.image_couverture_url = resoudreUrl(reponse.data.image_couverture_url)
@@ -787,7 +776,7 @@ export const useAfrolang = () => {
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur obtenirSalle:', e)
       return null
@@ -813,13 +802,13 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des salles privées')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement_salles_privees'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur réseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur listerSallesPriveesParSallePublique:', e)
       return []
@@ -841,13 +830,13 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Salle privee non trouvee')
+        throw new Error(reponse.error || t('afrolang.erreurs.salle_privee_introuvable'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur obtenirSallePrivee:', e)
       return null
@@ -884,7 +873,7 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la création de la salle privée')
+        throw new Error(reponse.error || t('afrolang.erreurs.creation_salle_privee'))
       }
 
       return reponse.data
@@ -899,13 +888,13 @@ export const useAfrolang = () => {
         }
       }
       if (anyErr.status === 409) {
-        erreur.value = anyErr.data?.error || anyErr.data?.message || 'Salle privée déjà existante'
+        erreur.value = anyErr.data?.error || anyErr.data?.message || t('afrolang.erreurs.salle_privee_existante')
         return {
           erreur: 'salle_privee_unicite',
           salle_privee_existante_id: anyErr.data?.data?.salle_privee_existante_id,
         }
       }
-      const message = extraireMessage(e, 'Erreur réseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur creerSallePrivee:', e)
       return null
@@ -934,7 +923,7 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la vérification du code')
+        throw new Error(reponse.error || t('afrolang.erreurs.verification_code'))
       }
 
       return reponse.data
@@ -942,14 +931,14 @@ export const useAfrolang = () => {
     catch (e: unknown) {
       const anyErr = e as { status?: number }
       if (anyErr.status === 403) {
-        erreur.value = 'Code incorrect'
+        erreur.value = t('afrolang.erreurs.code_incorrect')
         return { erreur: 'code_incorrect' }
       }
       if (anyErr.status === 429) {
-        erreur.value = 'Trop de tentatives, veuillez patienter quelques minutes'
+        erreur.value = t('afrolang.erreurs.trop_tentatives')
         return { erreur: 'rate_limit' }
       }
-      const message = extraireMessage(e, 'Erreur réseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur verifierCodeAcces:', e)
       return null
@@ -982,7 +971,7 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du démarrage de la session')
+        throw new Error(reponse.error || t('afrolang.erreurs.demarrage_session'))
       }
 
       return reponse.data
@@ -990,10 +979,10 @@ export const useAfrolang = () => {
     catch (e: unknown) {
       const anyErr = e as { status?: number }
       if (anyErr.status === 410) {
-        erreur.value = 'Cette salle privée a été archivée'
+        erreur.value = t('afrolang.erreurs.salle_privee_archivee')
         return { erreur: 'archivee' }
       }
-      const message = extraireMessage(e, 'Erreur réseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur demarrerOuRejoindreSallePrivee:', e)
       return null
@@ -1024,13 +1013,13 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du démarrage du livestream')
+        throw new Error(reponse.error || t('afrolang.erreurs.demarrage_livestream'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur réseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur demarrerOuRejoindreSallePublique:', e)
       return null
@@ -1057,7 +1046,7 @@ export const useAfrolang = () => {
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de la modification du code')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.modification_code'))
       console.error('Erreur modifierCodeAcces:', e)
       return false
     }
@@ -1081,7 +1070,7 @@ export const useAfrolang = () => {
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de l\'archivage')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.archivage'))
       console.error('Erreur archiverSallePriveeParAuteur:', e)
       return false
     }
@@ -1103,7 +1092,7 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Session non trouvee')
+        throw new Error(reponse.error || t('afrolang.erreurs.session_introuvable'))
       }
 
       if (reponse.data.moderateur?.photo_url) {
@@ -1118,7 +1107,7 @@ export const useAfrolang = () => {
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur obtenirSession:', e)
       return null
@@ -1153,13 +1142,13 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la creation de la session')
+        throw new Error(reponse.error || t('afrolang.erreurs.creation_session'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur creerSession:', e)
       return null
@@ -1193,12 +1182,12 @@ export const useAfrolang = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la création de la session')
+        throw new Error(reponse.error || t('afrolang.erreurs.creation_session'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       console.error('Erreur creerSessionSallePublique:', e)
       return null
     }
@@ -1224,12 +1213,12 @@ export const useAfrolang = () => {
         { headers: authHeaders() },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       console.error('Erreur listerSessionsSallePublique:', e)
       return null
     }
@@ -1242,11 +1231,11 @@ export const useAfrolang = () => {
         `${apiBase}/api/afrolang/sessions/${sessionId}/demarrer`,
         { method: 'PUT', headers: authHeaders() },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur reseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return false
     }
   }
@@ -1258,11 +1247,11 @@ export const useAfrolang = () => {
         `${apiBase}/api/afrolang/sessions/${sessionId}/terminer`,
         { method: 'PUT', headers: authHeaders() },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur reseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return false
     }
   }
@@ -1281,11 +1270,11 @@ export const useAfrolang = () => {
           body,
         },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur reseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return false
     }
   }
@@ -1297,11 +1286,11 @@ export const useAfrolang = () => {
         `${apiBase}/api/afrolang/sessions/${sessionId}/quitter`,
         { method: 'POST', headers: authHeaders() },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur reseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return false
     }
   }
@@ -1358,13 +1347,13 @@ export const useAfrolang = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la generation du token')
+        throw new Error(reponse.error || t('afrolang.erreurs.generation_jeton'))
       }
 
       return reponse.data
     }
     catch (e: unknown) {
-      const message = extraireMessage(e, 'Erreur reseau')
+      const message = extraireMessage(e, t('afrolang.erreurs.reseau'))
       erreur.value = message
       console.error('Erreur genererTokenSession:', e)
       return null
@@ -1501,11 +1490,11 @@ export const useAfrolang = () => {
           body: { destinataire_id: destinataireId },
         },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       console.error('Erreur transfererModerationSession:', e)
       return false
     }
@@ -1529,7 +1518,7 @@ export const useAfrolang = () => {
       const code = obj.status ?? obj.statusCode
       if (code === 403) return { erreur: 'interdit' }
       if (code === 409) return { erreur: 'irrevocable' }
-      erreur.value = extraireMessage(e, 'Impossible de retirer la modération.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.retirer_moderation'))
       console.error('Erreur retirerModerateurSession:', e)
       return { erreur: 'autre' }
     }
@@ -1558,7 +1547,7 @@ export const useAfrolang = () => {
       const obj = e as { status?: number; statusCode?: number }
       const code = obj.status ?? obj.statusCode
       if (code === 403) return { erreur: 'interdit' }
-      erreur.value = extraireMessage(e, 'Impossible de couper ce micro.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.couper_micro'))
       console.error('Erreur couperMicroParticipant:', e)
       return { erreur: 'autre' }
     }
@@ -1580,7 +1569,7 @@ export const useAfrolang = () => {
       const obj = e as { status?: number; statusCode?: number }
       const code = obj.status ?? obj.statusCode
       if (code === 403) return { erreur: 'interdit' }
-      erreur.value = extraireMessage(e, 'Impossible de couper les micros.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.couper_micros'))
       console.error('Erreur couperTousLesMicros:', e)
       return { erreur: 'autre' }
     }
@@ -1595,14 +1584,14 @@ export const useAfrolang = () => {
         `${apiBase}/api/afrolang/salles/${salleId}/ressources`,
         { headers: authHeaders() },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return reponse.data.map(r => ({
         ...r,
         fichier_url: resoudreUrl(r.fichier_url ?? null),
       }))
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors du chargement')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.chargement'))
       console.error('Erreur listerRessources:', e)
       return []
     }
@@ -1629,11 +1618,11 @@ export const useAfrolang = () => {
           body: form,
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de l\'envoi')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.envoi'))
       console.error('Erreur uploaderRessourceFichier:', e)
       return null
     }
@@ -1655,11 +1644,11 @@ export const useAfrolang = () => {
           body: { titre, lien_url: url, description },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de la soumission')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.soumission'))
       console.error('Erreur soumettreLienExterne:', e)
       return null
     }
@@ -1675,7 +1664,7 @@ export const useAfrolang = () => {
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de la suppression')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.suppression'))
       console.error('Erreur supprimerRessource:', e)
       return false
     }
@@ -1696,11 +1685,11 @@ export const useAfrolang = () => {
         `${apiBase}/api/afrolang/sessions/${sessionId}/messages${qs ? `?${qs}` : ''}`,
         { headers: authHeaders() },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors du chargement')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.chargement'))
       console.error('Erreur listerMessagesSession:', e)
       return []
     }
@@ -1720,11 +1709,11 @@ export const useAfrolang = () => {
           body: { contenu },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Erreur')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('afrolang.erreurs.generique'))
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de l\'envoi')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.envoi'))
       console.error('Erreur envoyerMessageSession:', e)
       return null
     }
@@ -1744,19 +1733,19 @@ export const useAfrolang = () => {
         { method: 'POST', headers: authHeaders(), body: payload },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la soumission')
+        throw new Error(reponse.error || t('afrolang.erreurs.soumission'))
       }
       return reponse.data
     }
     catch (e: unknown) {
       const status = (e as { status?: number; statusCode?: number })?.statusCode
         ?? (e as { status?: number })?.status
-      let message = extraireMessage(e, 'Erreur lors de la soumission')
+      let message = extraireMessage(e, t('afrolang.erreurs.soumission'))
       if (status === 409) {
-        message = extraireMessage(e, 'Conflit : une salle ou une proposition existe déjà pour ce groupe ethnique.')
+        message = extraireMessage(e, t('afrolang.erreurs.conflit_proposition'))
       }
       else if (status === 429) {
-        message = extraireMessage(e, 'Trop de propositions rejetées récemment. Réessayez dans quelques jours.')
+        message = extraireMessage(e, t('afrolang.erreurs.trop_rejets'))
       }
       erreur.value = message
       console.error('Erreur proposerSalle:', e)
@@ -1784,12 +1773,12 @@ export const useAfrolang = () => {
         headers: authHeaders(),
       })
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors du chargement')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.chargement'))
       console.error('Erreur listerMesPropositions:', e)
       return null
     }
@@ -1808,16 +1797,16 @@ export const useAfrolang = () => {
         { method: 'PATCH', headers: authHeaders() },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du retrait')
+        throw new Error(reponse.error || t('afrolang.erreurs.retrait'))
       }
       return reponse.data
     }
     catch (e: unknown) {
       const status = (e as { status?: number; statusCode?: number })?.statusCode
         ?? (e as { status?: number })?.status
-      let message = extraireMessage(e, 'Erreur lors du retrait')
+      let message = extraireMessage(e, t('afrolang.erreurs.retrait'))
       if (status === 409) {
-        message = extraireMessage(e, 'Cette proposition a déjà été décidée et ne peut plus être retirée.')
+        message = extraireMessage(e, t('afrolang.erreurs.proposition_decidee'))
       }
       erreur.value = message
       console.error('Erreur retirerProposition:', e)
@@ -1852,7 +1841,7 @@ export const useAfrolang = () => {
       return null
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Impossible de charger les permissions du tableau blanc.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.charger_permissions_tableau'))
       return null
     }
     finally {
@@ -1888,7 +1877,7 @@ export const useAfrolang = () => {
       const obj = e as { status?: number; statusCode?: number }
       const code = obj.status ?? obj.statusCode
       if (code === 409) return { erreur: 'conflit' }
-      erreur.value = extraireMessage(e, 'Impossible d\'accorder la permission.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.accorder_permission'))
       return { erreur: 'autre' }
     }
     finally {
@@ -1917,7 +1906,7 @@ export const useAfrolang = () => {
       const obj = e as { status?: number; statusCode?: number }
       const code = obj.status ?? obj.statusCode
       if (code === 409) return { erreur: 'conflit' }
-      erreur.value = extraireMessage(e, 'Impossible de retirer la permission.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.retirer_permission'))
       return { erreur: 'autre' }
     }
     finally {
@@ -1946,7 +1935,7 @@ export const useAfrolang = () => {
         spotlightActif.value = reponse.data
         return reponse.data
       }
-      erreur.value = reponse.error ?? 'Échec mise en évidence.'
+      erreur.value = reponse.error ?? t('afrolang.erreurs.echec_mise_en_evidence')
       return { erreur: 'autre' }
     }
     catch (e: unknown) {
@@ -1955,7 +1944,7 @@ export const useAfrolang = () => {
       if (code === 403) return { erreur: 'interdit' }
       if (code === 404) return { erreur: 'absent' }
       if (code === 422) return { erreur: 'session_privee' }
-      erreur.value = extraireMessage(e, 'Impossible de mettre en évidence.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.mettre_en_evidence'))
       return { erreur: 'autre' }
     }
     finally {
@@ -1982,7 +1971,7 @@ export const useAfrolang = () => {
       const code = obj.status ?? obj.statusCode
       if (code === 403) return { erreur: 'interdit' }
       if (code === 422) return { erreur: 'session_privee' }
-      erreur.value = extraireMessage(e, 'Impossible de retirer la mise en évidence.')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.retirer_mise_en_evidence'))
       return { erreur: 'autre' }
     }
     finally {

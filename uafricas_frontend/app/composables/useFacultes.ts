@@ -158,6 +158,8 @@ function mapDetailAPIToFaculte(api: FaculteDetailAPI): Faculte {
 export function useFacultes() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
+  // Appelé depuis `setup` uniquement (pages facultés) : messages de repli traduits.
+  const { t } = useI18n()
 
   const loading = ref(false)
   const erreur = ref<string | null>(null)
@@ -190,9 +192,9 @@ export function useFacultes() {
           totalPages: response.data.totalPages,
         }
       }
-      throw new Error('Erreur lors du chargement des facultés')
+      throw new Error(t('universite.facultes.erreur_liste'))
     } catch (e: any) {
-      erreur.value = e.message || 'Erreur lors du chargement des facultés'
+      erreur.value = e.message || t('universite.facultes.erreur_liste')
       throw e
     } finally {
       loading.value = false
@@ -211,9 +213,9 @@ export function useFacultes() {
       if (response.success && response.data) {
         return mapDetailAPIToFaculte(response.data)
       }
-      throw new Error('Faculté non trouvée')
+      throw new Error(t('universite.facultes.erreur_introuvable'))
     } catch (e: any) {
-      erreur.value = e.message || 'Erreur lors du chargement de la faculté'
+      erreur.value = e.message || t('universite.facultes.erreur_detail')
       throw e
     } finally {
       loading.value = false

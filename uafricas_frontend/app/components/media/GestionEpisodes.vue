@@ -15,7 +15,6 @@
  * où daisyUI est proscrit (principe VI).
  */
 import type { EpisodeAPI } from '~/composables/useMediaEmissions'
-import { LIBELLES_ETAT_EPISODE } from '~/composables/useMediaEmissions'
 
 const props = withDefaults(defineProps<{
   emissionId: string
@@ -37,6 +36,8 @@ const emit = defineEmits<{ change: [] }>()
 
 const membre = useMediaEmissions()
 const administration = useAdminMediaEmissions()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
 
 const episodes = ref<EpisodeAPI[]>([])
 const chargement = ref(false)
@@ -44,7 +45,7 @@ const erreur = ref<string | null>(null)
 const succes = ref<string | null>(null)
 
 const libelleMedia = computed(() =>
-  props.typeSupport === 'station_radio' ? 'Fichier ou lien audio' : 'Fichier ou lien vidéo',
+  props.typeSupport === 'station_radio' ? t('media.gestion_episodes.media_audio') : t('media.gestion_episodes.media_video'),
 )
 
 const annoncer = (message: string) => {
@@ -61,7 +62,7 @@ const charger = async () => {
       : await membre.listerEpisodesDetenteur(props.emissionId)
   }
   catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur de chargement'
+    erreur.value = e?.data?.error || e?.message || t('commun.etats.erreur_chargement')
   }
   finally {
     chargement.value = false
@@ -112,9 +113,9 @@ const ouvrirEdition = (episode: EpisodeAPI) => {
 
 const enregistrer = async () => {
   erreur.value = null
-  if (!formulaire.titre.trim()) { erreur.value = "Le titre de l'épisode est obligatoire."; return }
+  if (!formulaire.titre.trim()) { erreur.value = t('media.gestion_episodes.err_titre'); return }
   if (!enEdition.value && !formulaire.media_url.trim()) {
-    erreur.value = 'Un épisode ne peut pas être créé sans son média.'
+    erreur.value = t('media.gestion_episodes.err_media')
     return
   }
 
@@ -133,23 +134,23 @@ const enregistrer = async () => {
         ? !!(await administration.modifierEpisode(enEdition.value.id, corps as any))
         : await membre.modifierEpisode(enEdition.value.id, corps)
       if (!ok && !props.admin) { erreur.value = membre.erreur.value; return }
-      annoncer('Épisode mis à jour.')
+      annoncer(t('media.gestion_episodes.mis_a_jour'))
     }
     else {
       const cree = props.admin
         ? await administration.creerEpisode(props.emissionId, corps as any)
         : await membre.creerEpisode(props.emissionId, corps)
-      if (!cree) { erreur.value = membre.erreur.value || 'Création impossible'; return }
+      if (!cree) { erreur.value = membre.erreur.value || t('media.gestion_episodes.err_creation'); return }
       annoncer(props.admin
-        ? 'Épisode publié.'
-        : 'Épisode soumis : il sera visible du public après validation.')
+        ? t('media.gestion_episodes.publie')
+        : t('media.gestion_episodes.soumis'))
     }
     showFormulaire.value = false
     await charger()
     emit('change')
   }
   catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('commun.etats.erreur_generique')
   }
 }
 
@@ -162,12 +163,12 @@ const executerSuppression = async () => {
     if (props.admin) await administration.supprimerEpisode(cibleSuppression.value.id)
     else await membre.supprimerEpisode(cibleSuppression.value.id)
     cibleSuppression.value = null
-    annoncer('Épisode supprimé.')
+    annoncer(t('media.gestion_episodes.supprime'))
     await charger()
     emit('change')
   }
   catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Suppression impossible'
+    erreur.value = e?.data?.error || e?.message || t('media.gestion_episodes.err_suppression')
     cibleSuppression.value = null
   }
 }
@@ -195,7 +196,7 @@ const deplacer = async (index: number, delta: number) => {
     emit('change')
   }
   catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Réordonnancement refusé'
+    erreur.value = e?.data?.error || e?.message || t('media.gestion_episodes.err_ordre')
     await charger()
   }
 }
@@ -209,7 +210,7 @@ const basculerALaUne = async (episode: EpisodeAPI) => {
     emit('change')
   }
   catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Opération refusée'
+    erreur.value = e?.data?.error || e?.message || t('media.gestion_episodes.err_operation')
   }
 }
 
@@ -229,7 +230,7 @@ const champClasses = computed(() => props.sombre
   <section>
     <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
       <h3 class="font-oswald text-lg font-bold" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
-        Épisodes
+        {{ t('media.liste_episodes.titre') }}
         <span v-if="emissionTitre" :class="sombre ? 'text-af-atone font-normal' : 'text-af-corps font-normal'">
           {{ emissionTitre }}
         </span>
@@ -242,7 +243,7 @@ const champClasses = computed(() => props.sombre
           : 'bg-gray-900 text-af-encre hover:bg-gray-700'"
         @click="ouvrirAjout"
       >
-        + Ajouter un épisode
+        + {{ t('media.gestion_episodes.ajouter') }}
       </button>
     </div>
 
@@ -251,8 +252,7 @@ const champClasses = computed(() => props.sombre
       class="text-xs mb-4"
       :class="sombre ? 'text-af-atone' : 'text-af-atone'"
     >
-      Tout épisode que vous versez part en validation. Un refus vous parvient avec son motif,
-      et l'épisode reste modifiable pour être resoumis.
+      {{ t('media.gestion_episodes.info_validation') }}
     </p>
 
     <div v-if="erreur" class="rounded-lg border border-af-live/30 bg-af-live/10 text-af-live text-sm px-4 py-3 mb-4">
@@ -263,7 +263,7 @@ const champClasses = computed(() => props.sombre
     </div>
 
     <div v-if="chargement" class="py-8 text-center" :class="sombre ? 'text-af-atone' : 'text-af-corps'">
-      Chargement…
+      {{ t('commun.etats.chargement') }}
     </div>
 
     <p
@@ -271,7 +271,7 @@ const champClasses = computed(() => props.sombre
       class="py-8 text-center text-sm"
       :class="sombre ? 'text-af-atone' : 'text-af-corps'"
     >
-      Ce programme n'a pas encore d'épisode.
+      {{ t('media.gestion_episodes.vide') }}
     </p>
 
     <ul v-else class="space-y-2">
@@ -288,7 +288,7 @@ const champClasses = computed(() => props.sombre
             :disabled="index === 0"
             class="w-7 h-6 rounded text-xs border disabled:opacity-30"
             :class="sombre ? 'border-white/15 text-af-corps hover:border-af-chocolat' : 'border-af-bordure text-af-atone-2 hover:border-af-encre'"
-            title="Monter"
+            :title="t('media.gestion_episodes.monter')"
             @click="deplacer(index, -1)"
           >
             ▲
@@ -298,7 +298,7 @@ const champClasses = computed(() => props.sombre
             :disabled="index === episodes.length - 1"
             class="w-7 h-6 rounded text-xs border disabled:opacity-30"
             :class="sombre ? 'border-white/15 text-af-corps hover:border-af-chocolat' : 'border-af-bordure text-af-atone-2 hover:border-af-encre'"
-            title="Descendre"
+            :title="t('media.gestion_equipe.descendre')"
             @click="deplacer(index, 1)"
           >
             ▼
@@ -314,15 +314,15 @@ const champClasses = computed(() => props.sombre
           </p>
           <p class="text-xs mt-1 flex flex-wrap items-center gap-2">
             <span class="rounded-full border px-2 py-0.5" :class="badgeEtat(episode.etat)">
-              {{ LIBELLES_ETAT_EPISODE[episode.etat] || episode.etat }}
+              {{ libelle('etat_episode', episode.etat) }}
             </span>
             <span v-if="episode.a_la_une" class="rounded-full border border-af-chocolat/30 bg-af-chocolat/15 text-af-chocolat px-2 py-0.5">
-              À la une
+              {{ t('media.vedette_plein_ecran.a_la_une') }}
             </span>
             <span v-if="episode.duree_minutes" :class="sombre ? 'text-af-atone' : 'text-af-atone'">
-              {{ episode.duree_minutes }} min
+              {{ t('commun.temps.minutes', { n: episode.duree_minutes }) }}
             </span>
-            <span v-if="!episode.media_url" class="text-af-live">Média manquant</span>
+            <span v-if="!episode.media_url" class="text-af-live">{{ t('media.gestion_episodes.media_manquant') }}</span>
           </p>
 
           <!-- Le motif fait tout l'intérêt du rejet : sans lui, rien à corriger -->
@@ -330,7 +330,7 @@ const champClasses = computed(() => props.sombre
             v-if="episode.etat === 'rejete' && episode.motif_rejet"
             class="text-xs mt-2 rounded border border-af-live/30 bg-af-live/10 text-af-live px-3 py-2"
           >
-            Motif du refus : {{ episode.motif_rejet }}
+            {{ t('media.gestion_episodes.motif_refus', { motif: episode.motif_rejet }) }}
           </p>
         </div>
 
@@ -341,7 +341,7 @@ const champClasses = computed(() => props.sombre
             :class="sombre ? 'text-af-corps hover:text-af-chocolat' : 'text-af-atone hover:text-af-encre'"
             @click="ouvrirEdition(episode)"
           >
-            Modifier
+            {{ t('commun.actions.modifier') }}
           </button>
           <button
             v-if="episode.etat === 'publie'"
@@ -350,14 +350,14 @@ const champClasses = computed(() => props.sombre
             :class="sombre ? 'text-af-corps hover:text-af-chocolat' : 'text-af-atone hover:text-af-encre'"
             @click="basculerALaUne(episode)"
           >
-            {{ episode.a_la_une ? 'Retirer de la une' : 'Mettre à la une' }}
+            {{ episode.a_la_une ? t('media.gestion_episodes.retirer_une') : t('media.gestion_episodes.mettre_une') }}
           </button>
           <button
             type="button"
             class="text-xs underline text-af-live hover:text-af-live"
             @click="cibleSuppression = episode"
           >
-            Supprimer
+            {{ t('commun.actions.supprimer') }}
           </button>
         </div>
       </li>
@@ -370,7 +370,7 @@ const champClasses = computed(() => props.sombre
         :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-white'"
       >
         <h4 class="font-oswald text-xl font-bold mb-4" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
-          {{ enEdition ? 'Modifier l’épisode' : 'Nouvel épisode' }}
+          {{ enEdition ? t('media.gestion_episodes.modifier_titre') : t('media.gestion_episodes.nouveau_titre') }}
         </h4>
 
         <div v-if="erreur" class="rounded-lg border border-af-live/30 bg-af-live/10 text-af-live text-sm px-4 py-3 mb-4">
@@ -379,36 +379,36 @@ const champClasses = computed(() => props.sombre
 
         <div class="space-y-3">
           <div>
-            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">Titre *</label>
-            <input v-model="formulaire.titre" type="text" :class="champClasses" placeholder="Titre de l’épisode">
+            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ t('commun.general.titre') }} *</label>
+            <input v-model="formulaire.titre" type="text" :class="champClasses" :placeholder="t('media.gestion_episodes.titre_placeholder')">
           </div>
 
           <div>
             <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ libelleMedia }} *</label>
             <input v-model="formulaire.media_url" type="text" :class="champClasses" placeholder="https://…">
             <p v-if="enEdition?.etat === 'publie'" class="text-xs mt-1 text-af-chocolat">
-              Remplacer le média d’un épisode publié le renvoie en validation.
+              {{ t('media.gestion_episodes.remplacer_media') }}
             </p>
           </div>
 
           <div>
-            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">Image de couverture</label>
+            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ t('media.proposer_media.image_couverture') }}</label>
             <input v-model="formulaire.image_couverture_url" type="text" :class="champClasses" placeholder="https://…">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">N° d’épisode</label>
+              <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ t('media.gestion_episodes.numero') }}</label>
               <input v-model.number="formulaire.numero_episode" type="number" min="1" :class="champClasses">
             </div>
             <div>
-              <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">Durée (min)</label>
+              <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ t('media.gestion_episodes.duree') }}</label>
               <input v-model.number="formulaire.duree_minutes" type="number" min="1" :class="champClasses">
             </div>
           </div>
 
           <div>
-            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">Description</label>
+            <label class="block text-sm mb-1" :class="sombre ? 'text-af-corps' : 'text-af-corps'">{{ t('commun.general.description') }}</label>
             <textarea v-model="formulaire.description" rows="3" :class="champClasses" />
           </div>
         </div>
@@ -420,7 +420,7 @@ const champClasses = computed(() => props.sombre
             :class="sombre ? 'text-af-corps hover:opacity-70' : 'text-af-atone hover:text-af-encre'"
             @click="showFormulaire = false"
           >
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
           <button
             type="button"
@@ -428,7 +428,7 @@ const champClasses = computed(() => props.sombre
             :class="sombre ? 'bg-af-chocolat text-white hover:bg-af-chocolat' : 'bg-gray-900 text-af-encre hover:bg-gray-700'"
             @click="enregistrer"
           >
-            {{ enEdition ? 'Enregistrer' : (admin ? 'Publier' : 'Soumettre') }}
+            {{ enEdition ? t('commun.actions.enregistrer') : (admin ? t('commun.actions.publier') : t('media.proposer_media.soumettre')) }}
           </button>
         </div>
       </div>
@@ -438,10 +438,10 @@ const champClasses = computed(() => props.sombre
     <div v-if="cibleSuppression" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" @click.self="cibleSuppression = null">
       <div class="w-full max-w-md rounded-xl p-6" :class="sombre ? 'bg-af-fond border border-af-bordure' : 'bg-white'">
         <h4 class="font-bold text-lg mb-2" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
-          Supprimer « {{ cibleSuppression.titre }} » ?
+          {{ t('media.gestion_episodes.confirmer_suppression', { titre: cibleSuppression.titre }) }}
         </h4>
         <p class="text-sm mb-6" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">
-          L’épisode quitte la rotation et l’espace public. Ses réactions et commentaires sont conservés.
+          {{ t('media.gestion_episodes.suppression_info') }}
         </p>
         <div class="flex justify-end gap-3">
           <button
@@ -450,10 +450,11 @@ const champClasses = computed(() => props.sombre
             :class="sombre ? 'text-af-corps hover:opacity-70' : 'text-af-atone hover:text-af-encre'"
             @click="cibleSuppression = null"
           >
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
           <button type="button" class="rounded-full bg-af-live text-white px-5 py-2 text-sm font-semibold hover:bg-af-live" @click="executerSuppression">
-            Supprimer
+            {{ t('commun.actions.supprimer') }}
+
           </button>
         </div>
       </div>

@@ -17,12 +17,18 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+
 useHead({
-  title: 'Ideaforces : Gouvernance citoyenne | AfricanS',
+  title: () => t('universite.gouvernance.ideaforces.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: "Partager des idées et des orientations sur les enjeux de développement du continent.",
+      content: () => t('universite.gouvernance.ideaforces.meta_description'),
     }],
 })
 
@@ -49,7 +55,7 @@ const modalPartageRef = ref<{ setLoading: (v: boolean) => void, setError: (m: st
 // ─── Filtres ──────────────────────────────────────────────────────────────
 
 const paysDisponibles = computed(() =>
-  Array.from(new Set(contributions.value.map(c => c.localisation.pays))).sort())
+  Array.from(new Set(contributions.value.map(c => c.localisation.pays))).sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const contributionsFiltrees = computed(() => contributions.value.filter((c) => {
   if (recherche.value) {
@@ -90,7 +96,7 @@ async function soumettrePartage(legende: string) {
     modalPartageRef.value?.setSuccess()
   }
   catch (e) {
-    modalPartageRef.value?.setError(e instanceof Error ? e.message : 'Erreur lors du partage.')
+    modalPartageRef.value?.setError(e instanceof Error ? e.message : t('universite.gouvernance.erreurs.partage'))
   }
 }
 
@@ -105,7 +111,7 @@ async function chargerContributions() {
     cibler(liste.map(c => c.id))
   }
   catch (err) {
-    erreurChargement.value = err instanceof Error ? err.message : 'Erreur lors du chargement'
+    erreurChargement.value = err instanceof Error ? err.message : t('universite.gouvernance.erreurs.chargement')
   }
   finally {
     chargement.value = false
@@ -125,8 +131,8 @@ onMounted(chargerContributions)
     <template #bandeau>
       <AfricansBandeauModule
         titre="Ideaforces"
-        sous-titre="Partager des idées et des orientations sur les enjeux de développement"
-        aide="C'est quoi Ideaforces ?"
+        :sous-titre="t('universite.gouvernance.ideaforces.sous_titre')"
+        :aide="t('universite.gouvernance.ideaforces.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -139,7 +145,7 @@ onMounted(chargerContributions)
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirModalPublication">
-            Proposer une idée
+            {{ t('universite.gouvernance.ideaforces.proposer') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -147,9 +153,10 @@ onMounted(chargerContributions)
 
     <div class="flex flex-col gap-5">
       <p class="text-[14px]/[1.4] text-af-atone">
-        <span class="font-bold text-af-encre">{{ contributionsFiltrees.length }}</span>
-        résultat{{ contributionsFiltrees.length > 1 ? 's' : '' }}
-        <span v-if="filtreActif">(filtré{{ contributionsFiltrees.length > 1 ? 's' : '' }})</span>
+        <i18n-t scope="global" keypath="universite.gouvernance.liste.resultats" :plural="contributionsFiltrees.length" tag="span">
+          <template #n><span class="font-bold text-af-encre">{{ contributionsFiltrees.length }}</span></template>
+        </i18n-t>
+        <span v-if="filtreActif"> {{ t('universite.gouvernance.liste.filtres', contributionsFiltrees.length) }}</span>
       </p>
 
       <p v-if="erreurChargement" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
@@ -163,9 +170,9 @@ onMounted(chargerContributions)
 
       <div v-else-if="!contributionsFiltrees.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune idée trouvée</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.ideaforces.aucune') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          {{ filtreActif ? 'Essayez de modifier vos filtres de recherche.' : 'Les propositions publiées apparaîtront ici.' }}
+          {{ filtreActif ? t('universite.gouvernance.liste.modifier_filtres') : t('universite.gouvernance.ideaforces.vide') }}
         </p>
       </div>
 
@@ -182,10 +189,10 @@ onMounted(chargerContributions)
           <div v-if="contribution.proposition" class="rounded-[10px] border border-af-bordure bg-af-fond p-4">
             <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-chocolat uppercase">
               <font-awesome-icon icon="fa-solid fa-rocket" />
-              Objectif
+              {{ t('universite.gouvernance.ideaforces.objectif') }}
             </p>
             <p class="mt-2 line-clamp-2 text-[14px]/[1.4] text-af-encre">
-              {{ contribution.proposition.objectif }}
+              {{ contribution.proposition.objectifCle ? t(contribution.proposition.objectifCle) : contribution.proposition.objectif }}
             </p>
 
             <div v-if="contribution.proposition.beneficiaires?.length" class="mt-3 flex flex-wrap gap-2">
@@ -198,20 +205,20 @@ onMounted(chargerContributions)
           <template #pied>
             <span class="flex items-center gap-1.5 px-2.5 py-1">
               <font-awesome-icon icon="fa-solid fa-heart" />
-              {{ contribution.stats.likes }} like{{ contribution.stats.likes > 1 ? 's' : '' }}
+              {{ t('universite.gouvernance.compteurs.likes', contribution.stats.likes) }}
             </span>
             <span class="flex items-center gap-1.5 px-2.5 py-1">
               <font-awesome-icon icon="fa-solid fa-hand-fist" />
-              {{ contribution.stats.soutiens || 0 }} soutien{{ (contribution.stats.soutiens || 0) > 1 ? 's' : '' }}
+              {{ t('universite.gouvernance.compteurs.soutiens', contribution.stats.soutiens || 0) }}
             </span>
             <button
               type="button"
-              title="Partager sur le mur /publications"
+              :title="t('universite.gouvernance.partage.titre_mur')"
               class="flex items-center gap-1.5 rounded-full px-2.5 py-1 transition hover:bg-af-fond hover:text-af-vert"
               @click.stop="ouvrirPartage(contribution)"
             >
               <font-awesome-icon icon="fa-solid fa-share-nodes" />
-              <span class="hidden sm:inline">Partager sur le mur</span>
+              <span class="hidden sm:inline">{{ t('universite.gouvernance.partage.partager_mur') }}</span>
             </button>
           </template>
         </UniversiteGouvernanceCarteContribution>
@@ -221,10 +228,10 @@ onMounted(chargerContributions)
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="ideaforces" />
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
+      <AfricansPanneau :titre="t('universite.gouvernance.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiser">
         <div class="flex flex-col gap-5">
           <label class="relative block">
-            <span class="sr-only">Rechercher</span>
+            <span class="sr-only">{{ t('commun.actions.rechercher') }}</span>
             <font-awesome-icon
               icon="fa-solid fa-magnifying-glass"
               class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-af-atone-2"
@@ -232,19 +239,19 @@ onMounted(chargerContributions)
             <input
               v-model="recherche"
               type="search"
-              placeholder="Rechercher…"
+              :placeholder="t('commun.formulaire.recherche_placeholder')"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="paysSelectionne"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
-              <option value="">Tous les territoires</option>
-              <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ pays }}</option>
+              <option value="">{{ t('universite.gouvernance.filtres.tous_territoires') }}</option>
+              <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
             </select>
           </label>
         </div>

@@ -5,6 +5,9 @@ const props = defineProps<{
   partage: PartageProfilAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -18,7 +21,7 @@ const photoProfil = computed(() => resoudreUrl(props.partage.profil.photo_url))
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initialesAuteur = computed(() => {
@@ -37,8 +40,7 @@ const localisation = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(props.partage.created_at)),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>
 
@@ -67,7 +69,7 @@ const dateFormatee = computed(() =>
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé un profil</span>
+            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_profil') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -76,7 +78,7 @@ const dateFormatee = computed(() =>
         </div>
         <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'user']" class="text-[10px]" />
-          Profil
+          {{ $t('publications.partage.badge_profil') }}
         </span>
       </div>
 
@@ -116,13 +118,13 @@ const dateFormatee = computed(() =>
                 v-if="partage.profil.est_expert"
                 class="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full"
               >
-                <font-awesome-icon :icon="['fas', 'briefcase']" class="text-[10px]" /> Expert
+                <font-awesome-icon :icon="['fas', 'briefcase']" class="text-[10px]" /> {{ $t('profil.badges.expert') }}
               </span>
               <span
                 v-if="partage.profil.est_biblio"
                 class="inline-flex items-center gap-1 px-2 py-0.5 bg-custom-chocolat/10 text-custom-chocolat text-xs font-semibold rounded-full"
               >
-                <font-awesome-icon :icon="['fas', 'book-open']" class="text-[10px]" /> Bibliothèque
+                <font-awesome-icon :icon="['fas', 'book-open']" class="text-[10px]" /> {{ $t('publications.partage.badge_biblio') }}
               </span>
               <span v-if="localisation" class="text-xs text-gray-500 flex items-center gap-1">
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="text-custom-chocolat" />

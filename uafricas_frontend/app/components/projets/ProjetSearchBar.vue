@@ -8,13 +8,14 @@
       <input
         v-model="searchQuery"
         type="text"
-        placeholder="Rechercher un projet..."
+        :placeholder="t('projets.recherche.placeholder_court')"
         class="w-full pl-12 pr-4 py-3 bg-white border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent transition-all shadow-xs"
         @input="onInput"
       />
       <button
         v-if="searchQuery"
         class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+        :aria-label="t('commun.actions.effacer')"
         @click="clearSearch"
       >
         <font-awesome-icon :icon="['fas', 'times']" class="w-4 h-4" />
@@ -24,6 +25,8 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n()
+
 const searchQuery = defineModel<string>({ default: '' })
 
 const emit = defineEmits<{

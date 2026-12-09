@@ -17,9 +17,9 @@
       <span class="block truncate text-[17px]/[1.4] font-bold text-af-encre">{{ module.libelle }}</span>
       <span class="block text-[14px]/[1.4] text-af-atone">
         <template v-if="module.disponible">
-          {{ module.epreuves_jouables }} épreuve{{ module.epreuves_jouables > 1 ? 's' : '' }}
+          {{ $t('jeu.carte_module.epreuves', module.epreuves_jouables) }}
         </template>
-        <template v-else>Bientôt disponible</template>
+        <template v-else>{{ $t('jeu.carte_module.bientot') }}</template>
       </span>
     </span>
     <font-awesome-icon

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useUserStore } from '~/stores/user'
+import { CLES_TYPE_DOCUMENT } from '~/composables/useBibliotheque'
 
 /**
  * Dépôt d'un document dans Librafrica, en TROIS ÉTAPES.
@@ -33,21 +34,31 @@ const emit = defineEmits<{
   'soumettre': [{ formulaire: FormulaireDocument, image: File | null, fichier: File | null }]
 }>()
 
+const { t } = useI18n()
+
+// Valeurs envoyées à l'API inchangées ; `libelle` est une CLÉ i18n traduite à l'affichage.
 const TYPES = ['Roman', 'Livre', 'Thèse', 'Mémoire', 'Rapport', 'Autre']
 const ACCES = [
-  { valeur: 'Lecture', libelle: 'Lecture seule' },
-  { valeur: 'Téléchargeable', libelle: 'Téléchargeable' },
+  { valeur: 'Lecture', libelle: 'bibliotheque.numerique.lecture_seule' },
+  { valeur: 'Téléchargeable', libelle: 'bibliotheque.numerique.telechargeable' },
 ]
 const RAPPORTS = ['Auteur', 'Co-auteur', 'Aucun']
+const CLES_RAPPORT: Record<string, string> = {
+  'Auteur': 'bibliotheque.rapports.auteur',
+  'Co-auteur': 'bibliotheque.rapports.co_auteur',
+  'Aucun': 'bibliotheque.rapports.aucun',
+}
+const libelleType = (v: string) => (CLES_TYPE_DOCUMENT[v] ? t(CLES_TYPE_DOCUMENT[v]!) : v)
+const libelleRapport = (v: string) => (CLES_RAPPORT[v] ? t(CLES_RAPPORT[v]!) : v)
 
 const ETAPES = [
-  { titre: 'Le document', icone: 'fa-solid fa-file-lines' },
-  { titre: 'Le classement', icone: 'fa-solid fa-tags' },
-  { titre: 'L\'auteur', icone: 'fa-solid fa-user-pen' },
+  { titre: 'bibliotheque.depot.etapes.document', icone: 'fa-solid fa-file-lines' },
+  { titre: 'bibliotheque.depot.etapes.classement', icone: 'fa-solid fa-tags' },
+  { titre: 'bibliotheque.depot.etapes.auteur', icone: 'fa-solid fa-user-pen' },
 ] as const
 
 const userStore = useUserStore()
-const utilisateurNom = computed(() => userStore.fullName || userStore.displayName || 'Utilisateur')
+const utilisateurNom = computed(() => userStore.fullName || userStore.displayName || t('bibliotheque.depot.utilisateur'))
 
 const vide = (): FormulaireDocument => ({
   titre: '',
@@ -72,22 +83,23 @@ const surFichier = (e: Event) => { fichier.value = (e.target as HTMLInputElement
 /**
  * Ce qui manque à l'étape courante, énoncé plutôt que signalé par un champ
  * rouge : la modale est étroite, et un liseré ne dit pas ce qu'il attend.
+ * Renvoie une CLÉ i18n (traduite à l'affichage, suit donc la langue).
  */
 const manqueEtape = (i: number): string | null => {
   const f = formulaire.value
   if (i === 0) {
-    if (!f.titre.trim()) return 'Le titre du document est nécessaire.'
-    if (!f.description.trim()) return 'La description est nécessaire.'
-    if (!fichier.value) return 'Le document PDF est nécessaire.'
+    if (!f.titre.trim()) return 'bibliotheque.depot.manques.titre'
+    if (!f.description.trim()) return 'bibliotheque.depot.manques.description'
+    if (!fichier.value) return 'bibliotheque.depot.manques.pdf'
   }
   if (i === 1) {
-    if (!f.type) return 'Choisissez un type de document.'
-    if (!f.acces) return 'Choisissez un type d\'accès.'
-    if (!f.datePublication) return 'La date de publication est nécessaire.'
+    if (!f.type) return 'bibliotheque.depot.manques.type'
+    if (!f.acces) return 'bibliotheque.depot.manques.acces'
+    if (!f.datePublication) return 'bibliotheque.depot.manques.date'
   }
   if (i === 2) {
-    if (!f.auteurBiblio.trim()) return 'Les informations sur l\'auteur sont nécessaires.'
-    if (!f.consent) return 'Vous devez accepter la diffusion de cette publication.'
+    if (!f.auteurBiblio.trim()) return 'bibliotheque.depot.manques.auteur'
+    if (!f.consent) return 'bibliotheque.depot.manques.consentement'
   }
   return null
 }
@@ -149,15 +161,15 @@ watch(() => props.modelValue, (ouvert) => {
 <template>
   <AfricansModale
     :model-value="modelValue"
-    titre="Déposer un document"
-    :sous-titre="`Étape ${etape + 1} sur ${ETAPES.length} : ${ETAPES[etape]!.titre}`"
+    :titre="t('bibliotheque.depot.titre')"
+    :sous-titre="t('bibliotheque.depot.sous_titre', { n: etape + 1, total: ETAPES.length, etape: t(ETAPES[etape]!.titre) })"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <div class="flex flex-col gap-5">
       <!-- Fil des étapes. Les pastilles sont des boutons, mais on ne saute en
            avant que par des étapes déjà complètes : autrement le fil
            laisserait croire qu'on peut ignorer un champ nécessaire. -->
-      <nav class="flex gap-2" aria-label="Étapes du dépôt">
+      <nav class="flex gap-2" :aria-label="t('bibliotheque.depot.etapes_aria')">
         <button
           v-for="(e, i) in ETAPES"
           :key="e.titre"
@@ -177,20 +189,20 @@ watch(() => props.modelValue, (ouvert) => {
             <template v-else>{{ i + 1 }}</template>
           </span>
           <span class="min-w-0 truncate text-[12px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-corps'">
-            {{ e.titre }}
+            {{ t(e.titre) }}
           </span>
         </button>
       </nav>
 
       <!-- ─── 1. Le document ─── -->
       <template v-if="etape === 0">
-        <AfricansChamp v-model="formulaire.titre" libelle="Titre du document *" placeholder="Saisissez le titre" />
+        <AfricansChamp v-model="formulaire.titre" :libelle="t('bibliotheque.depot.champs.titre')" :placeholder="t('bibliotheque.depot.champs.titre_placeholder')" />
 
         <AfricansChamp
           v-model="formulaire.description"
-          libelle="Description *"
+          :libelle="t('bibliotheque.depot.champs.description')"
           type="textarea"
-          placeholder="Décrivez le contenu du document"
+          :placeholder="t('bibliotheque.depot.champs.description_placeholder')"
         />
 
         <div class="grid gap-4 sm:grid-cols-2">
@@ -199,15 +211,15 @@ watch(() => props.modelValue, (ouvert) => {
             :class="fichier ? 'border-af-vert' : 'border-af-bordure'"
           >
             <font-awesome-icon icon="fa-solid fa-file-pdf" class="text-2xl" :class="fichier ? 'text-af-vert' : 'text-af-chocolat'" />
-            <span class="text-[14px]/[1.4] font-bold">Document PDF *</span>
-            <span class="w-full truncate text-[12px]/[1.4] text-af-atone">{{ fichier ? fichier.name : 'Cliquez pour téléverser' }}</span>
+            <span class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.depot.champs.pdf') }}</span>
+            <span class="w-full truncate text-[12px]/[1.4] text-af-atone">{{ fichier ? fichier.name : t('bibliotheque.depot.champs.televerser') }}</span>
             <input type="file" class="sr-only" accept=".pdf" @change="surFichier" />
           </label>
 
           <label class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-image" class="text-2xl text-af-chocolat" />
-            <span class="text-[14px]/[1.4] font-bold">Image de couverture</span>
-            <span class="w-full truncate text-[12px]/[1.4] text-af-atone">{{ image ? image.name : 'Facultative' }}</span>
+            <span class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.depot.champs.couverture') }}</span>
+            <span class="w-full truncate text-[12px]/[1.4] text-af-atone">{{ image ? image.name : t('bibliotheque.depot.champs.facultative') }}</span>
             <input type="file" class="sr-only" accept="image/*" @change="surImage" />
           </label>
         </div>
@@ -215,18 +227,18 @@ watch(() => props.modelValue, (ouvert) => {
 
       <!-- ─── 2. Le classement ─── -->
       <template v-else-if="etape === 1">
-        <AfricansChamp v-model="formulaire.type" libelle="Type de document *" type="select">
-          <option value="">Sélectionnez un type</option>
-          <option v-for="t in TYPES" :key="t" :value="t">{{ t }}</option>
+        <AfricansChamp v-model="formulaire.type" :libelle="t('bibliotheque.depot.champs.type')" type="select">
+          <option value="">{{ t('bibliotheque.depot.champs.type_choisir') }}</option>
+          <option v-for="ty in TYPES" :key="ty" :value="ty">{{ libelleType(ty) }}</option>
         </AfricansChamp>
 
-        <AfricansChamp v-model="formulaire.acces" libelle="Accès *" type="select">
-          <option value="">Sélectionnez un type d'accès</option>
-          <option v-for="a in ACCES" :key="a.valeur" :value="a.valeur">{{ a.libelle }}</option>
+        <AfricansChamp v-model="formulaire.acces" :libelle="t('bibliotheque.depot.champs.acces')" type="select">
+          <option value="">{{ t('bibliotheque.depot.champs.acces_choisir') }}</option>
+          <option v-for="a in ACCES" :key="a.valeur" :value="a.valeur">{{ t(a.libelle) }}</option>
         </AfricansChamp>
 
         <label class="flex flex-col gap-2">
-          <span class="text-[14px]/[1.4] text-af-atone italic">Date de publication *</span>
+          <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('bibliotheque.depot.champs.date') }}</span>
           <input
             v-model="formulaire.datePublication"
             type="date"
@@ -239,28 +251,29 @@ watch(() => props.modelValue, (ouvert) => {
       <template v-else>
         <AfricansChamp
           v-model="formulaire.auteurBiblio"
-          libelle="Informations sur l'auteur *"
+          :libelle="t('bibliotheque.depot.champs.auteur')"
           type="textarea"
-          placeholder="Biographie et informations sur l'auteur"
+          :placeholder="t('bibliotheque.depot.champs.auteur_placeholder')"
         />
 
-        <AfricansChamp v-model="formulaire.rapport" libelle="Votre rapport avec le document" type="select">
-          <option value="">Sélectionnez votre rapport</option>
-          <option v-for="r in RAPPORTS" :key="r" :value="r">{{ r }}</option>
+        <AfricansChamp v-model="formulaire.rapport" :libelle="t('bibliotheque.depot.champs.rapport')" type="select">
+          <option value="">{{ t('bibliotheque.depot.champs.rapport_choisir') }}</option>
+          <option v-for="r in RAPPORTS" :key="r" :value="r">{{ libelleRapport(r) }}</option>
         </AfricansChamp>
 
         <label class="flex cursor-pointer items-start gap-3 text-[14px]/[1.4] text-af-corps">
           <input v-model="formulaire.consent" type="checkbox" class="mt-1 size-4 accent-af-chocolat" />
-          <span>
-            Moi <strong class="font-bold text-af-encre">{{ utilisateurNom }}</strong>, j'accepte la
-            diffusion de cette publication.
-          </span>
+          <i18n-t scope="global" keypath="bibliotheque.depot.champs.consentement" tag="span">
+            <template #nom>
+              <strong class="font-bold text-af-encre">{{ utilisateurNom }}</strong>
+            </template>
+          </i18n-t>
         </label>
       </template>
 
       <p v-if="erreurLocale || erreur" role="alert" class="flex items-start gap-2 text-[12px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-0.5 shrink-0" />
-        {{ erreurLocale || erreur }}
+        {{ erreurLocale ? t(erreurLocale) : erreur }}
       </p>
     </div>
 
@@ -271,10 +284,10 @@ watch(() => props.modelValue, (ouvert) => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="$emit('update:modelValue', false)"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton v-else variante="secondaire" icone="fa-solid fa-arrow-left" @click="precedent">
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
 
       <AfricansBouton
@@ -282,7 +295,7 @@ watch(() => props.modelValue, (ouvert) => {
         icone="fa-solid fa-arrow-right"
         @click="suivant"
       >
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -291,7 +304,7 @@ watch(() => props.modelValue, (ouvert) => {
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
         @click="soumettre"
       >
-        {{ enCours ? 'Envoi en cours…' : 'Déposer' }}
+        {{ enCours ? t('bibliotheque.depot.envoi_en_cours') : t('bibliotheque.depot.deposer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

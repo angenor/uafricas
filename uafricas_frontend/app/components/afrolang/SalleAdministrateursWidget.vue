@@ -22,7 +22,7 @@ const isCompact = computed(() => props.taille === 'sm')
         ★
       </span>
       <span :class="[isCompact ? 'text-xs' : 'text-sm', 'font-semibold uppercase tracking-wide text-custom-chocolat']">
-        Administrateurs de la salle
+        {{ $t('afrolang.administrateurs.titre') }}
       </span>
       <span :class="[isCompact ? 'text-xs' : 'text-xs', 'text-gray-500']">
         ({{ administrateurs.length }})
@@ -34,7 +34,7 @@ const isCompact = computed(() => props.taille === 'sm')
         v-for="a in visibles"
         :key="a.utilisateur_id"
         class="inline-flex items-center gap-2 rounded-full bg-white border border-custom-chocolat/20 px-2.5 py-1 shadow-sm"
-        :title="`${a.prenom} ${a.nom} : administrateur de salle`"
+        :title="$t('afrolang.administrateurs.infobulle', { nom: `${a.prenom} ${a.nom}` })"
       >
         <img
           v-if="a.photo_url"

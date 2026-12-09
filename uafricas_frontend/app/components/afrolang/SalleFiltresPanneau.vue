@@ -1,15 +1,15 @@
 <template>
-  <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" en-ligne-sous-xl @action="$emit('reset')">
+  <AfricansPanneau :titre="$t('afrolang.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="$t('commun.actions.reinitialiser')" en-ligne-sous-xl @action="$emit('reset')">
     <!-- Sous 1280 px : une rangée compacte sous la recherche. Au-delà : la
          colonne du panneau de rail. -->
     <div class="flex flex-wrap items-center gap-2 xl:flex-col xl:flex-nowrap xl:items-stretch xl:gap-5">
-      <AfricansChamp v-model="langue" libelle="Langues" type="select" libelle-discret class="max-xl:w-48">
-        <option value="">Toutes les langues</option>
+      <AfricansChamp v-model="langue" :libelle="$t('afrolang.filtres.langues')" type="select" libelle-discret class="max-xl:w-48">
+        <option value="">{{ $t('afrolang.filtres.toutes_langues') }}</option>
         <option v-for="l in langues" :key="l" :value="l">{{ l }}</option>
       </AfricansChamp>
 
       <div v-if="pays.length" class="max-xl:contents xl:flex xl:flex-col xl:gap-2">
-        <p id="af-zone-territoire" class="text-[14px]/[1.4] text-af-atone italic max-xl:sr-only">Territoires d'origine</p>
+        <p id="af-zone-territoire" class="text-[14px]/[1.4] text-af-atone italic max-xl:sr-only">{{ $t('afrolang.filtres.territoires_origine') }}</p>
 
         <!-- La zone n'est pas qu'un filtre du menu déroulant : elle filtre
              aussi la liste des salles. Rendue en radiogroup : c'est un choix
@@ -24,13 +24,13 @@
               : 'border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
           >
             <input v-model="zone" type="radio" :value="option.valeur" class="sr-only" />
-            {{ option.libelle }}
+            {{ $t(option.libelle) }}
           </label>
         </div>
 
-        <AfricansChamp v-model="paysId" libelle="Territoire" type="select" libelle-discret class="max-xl:w-48">
-          <option value="">Tous les territoires</option>
-          <option v-for="p in territoiresDisponibles" :key="p.id" :value="p.id">{{ p.nom }}</option>
+        <AfricansChamp v-model="paysId" :libelle="$t('commun.general.territoire')" type="select" libelle-discret class="max-xl:w-48">
+          <option value="">{{ $t('afrolang.filtres.tous_territoires') }}</option>
+          <option v-for="p in territoiresDisponibles" :key="p.id" :value="p.id">{{ p.nomAffiche }}</option>
         </AfricansChamp>
       </div>
 
@@ -38,10 +38,10 @@
            s'appliquent à la sélection. Un bouton laisserait croire qu'un choix
            non validé n'a pas pris, alors que la liste a déjà changé. -->
       <p class="flex items-center gap-3 text-[12px]/[1.4] text-af-atone max-xl:ml-auto">
-        {{ resultats }} salle{{ resultats > 1 ? 's' : '' }} sur {{ total }}
+        {{ $t('afrolang.filtres.resultats', { n: resultats, total }, resultats) }}
         <!-- L'en-tête du panneau, et son « Réinitialiser », sont masqués en barre compacte. -->
         <button type="button" class="font-bold text-af-chocolat transition hover:opacity-70 xl:hidden" @click="$emit('reset')">
-          Réinitialiser
+          {{ $t('commun.actions.reinitialiser') }}
         </button>
       </p>
     </div>
@@ -72,9 +72,9 @@ const emit = defineEmits<{
 }>()
 
 const ZONES_TERRITOIRE = [
-  { valeur: 'tout' as const, libelle: 'Mondial' },
-  { valeur: 'afrique' as const, libelle: 'Afrique' },
-  { valeur: 'hors_afrique' as const, libelle: 'Hors Afrique' }]
+  { valeur: 'tout' as const, libelle: 'afrolang.filtres.zones.tout' },
+  { valeur: 'afrique' as const, libelle: 'afrolang.filtres.zones.afrique' },
+  { valeur: 'hors_afrique' as const, libelle: 'afrolang.filtres.zones.hors_afrique' }]
 
 function maj(champs: Partial<SalleFiltres>) {
   emit('update:modelValue', { ...props.modelValue, ...champs })
@@ -102,8 +102,15 @@ const PAYS_AFRICAINS_SET = new Set<string>(PAYS_AFRICAINS_ISO2)
 const estAfricain = (p: PaysOrigineLight): boolean =>
   !!p.code_iso2 && PAYS_AFRICAINS_SET.has(p.code_iso2.toLowerCase())
 
+// Nom affiché localisé (code ISO2 du référentiel), tri sur ce nom ; la valeur reste l'id.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
 const territoiresDisponibles = computed(() => {
-  if (zone.value === 'tout') return props.pays
-  return props.pays.filter(p => (zone.value === 'afrique' ? estAfricain(p) : !estAfricain(p)))
+  const source = zone.value === 'tout'
+    ? props.pays
+    : props.pays.filter(p => (zone.value === 'afrique' ? estAfricain(p) : !estAfricain(p)))
+  return source
+    .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom, p.code_iso2) }))
+    .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value))
 })
 </script>

@@ -12,6 +12,8 @@ const emit = defineEmits<{
   'ajout-parent-demande': [nodeId: string]
 }>()
 
+const { t } = useI18n()
+
 const nomComplet = computed(() => {
   return props.data.prenoms
     ? `${props.data.prenoms} ${props.data.nom}`
@@ -27,7 +29,7 @@ const anneesVie = computed(() => {
   const n = props.data.naissance?.annee
   const d = props.data.deces?.annee
   if (n && d) return `${n} – ${d}`
-  if (n) return `n. ${n}`
+  if (n) return t('arbre.personne.ne_abrege', { annee: n })
   return ''
 })
 
@@ -59,7 +61,7 @@ const surClicBadge = (e: MouseEvent) => {
     <button
       v-if="data.incompletude?.estIncomplet"
       class="absolute right-7 top-0 z-20 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[11px] font-bold leading-none text-white shadow ring-2 ring-white transition-transform hover:scale-110"
-      :title="data.incompletude.messageManquant || 'Parents manquants'"
+      :title="t(data.incompletude.messageManquant || 'arbre.incompletude.parents_manquants')"
       @click="surClicBadge"
     >
       +
@@ -98,7 +100,7 @@ const surClicBadge = (e: MouseEvent) => {
       <span
         v-if="estDecede"
         class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-stone-700 text-[9px] text-white shadow ring-2 ring-white"
-        title="Personne décédée"
+        :title="t('arbre.formulaire.personne_decedee')"
       >
         ✝
       </span>

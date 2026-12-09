@@ -29,7 +29,7 @@
         class="absolute top-3 left-3 rounded-full px-3 py-1.5 text-xs font-bold"
         :class="classeTypeEchange(annonce.type_echange)"
       >
-        {{ annonce.type_echange }}
+        {{ libelleTypeEchange(annonce.type_echange) }}
       </span>
 
       <MarcheFavoriBouton
@@ -45,7 +45,7 @@
         v-if="annonce.quantite && annonce.quantite > 1"
         class="absolute bottom-3 left-3 rounded-full border border-af-bordure bg-white px-2 py-1 text-xs font-bold text-af-corps"
       >
-        Min. {{ annonce.quantite }} unités
+        {{ t('marche.carte.quantite_min', { n: annonce.quantite }) }}
       </span>
 
       <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -55,7 +55,7 @@
     <div class="flex flex-1 flex-col p-4">
       <div class="flex items-center gap-1.5 text-[14px]/[1.4] text-af-atone">
         <font-awesome-icon icon="fa-solid fa-location-dot" class="shrink-0 text-af-vert" />
-        <span>{{ annonce.pays }}</span>
+        <span>{{ nomTerritoire(annonce.pays) }}</span>
         <template v-if="annonce.ville">
           <span class="text-af-bordure">•</span>
           <span>{{ annonce.ville }}</span>
@@ -85,7 +85,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formatPrix, formatDateCourte, classeTypeEchange, type AnnonceAPI } from '~/composables/useMarcheAfricain'
+import { classeTypeEchange, useLibellesMarche, type AnnonceAPI } from '~/composables/useMarcheAfricain'
 
 const props = withDefaults(
   defineProps<{
@@ -95,7 +95,13 @@ const props = withDefaults(
   { estFavori: false },
 )
 
-const prixFormate = computed(() => formatPrix(props.annonce.prix, props.annonce.devise))
-const dateFormatee = computed(() => formatDateCourte(props.annonce.created_at))
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+const { libelleTypeEchange, prixLocal } = useLibellesMarche()
 
+const prixFormate = computed(() => prixLocal(props.annonce.prix, props.annonce.devise))
+const dateFormatee = computed(() => formaterDate(props.annonce.created_at, { day: 'numeric', month: 'short', year: 'numeric' }))
+
+
+const nomTerritoire = useNomTerritoire()
 </script>

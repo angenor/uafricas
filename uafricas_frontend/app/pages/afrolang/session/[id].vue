@@ -18,11 +18,11 @@
         <button
           type="button"
           class="px-4 h-12 rounded-full bg-custom-chocolat hover:bg-custom-chocolat/90 text-white font-medium text-sm flex items-center gap-2 transition-all"
-          title="Créer une salle privée à partir de cette salle publique"
+          :title="$t('afrolang.page_session.creer_privee_titre')"
           @click="createModalOpen = true"
         >
           <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-          <span class="hidden sm:inline">Créer ma salle privée</span>
+          <span class="hidden sm:inline">{{ $t('afrolang.salle_privee_creer.titre') }}</span>
         </button>
       </template>
     </AfrolangRoom>
@@ -45,14 +45,14 @@
         <div class="flex items-start gap-3">
           <font-awesome-icon :icon="['fas', 'circle-check']" class="w-5 h-5 mt-0.5 shrink-0" />
           <div class="flex-1 min-w-0">
-            <p class="font-semibold text-sm">Salle privée créée !</p>
+            <p class="font-semibold text-sm">{{ $t('afrolang.page_session.privee_creee') }}</p>
             <p class="text-xs text-green-100 mt-1">
-              Code secret :
+              {{ $t('afrolang.page_session.code_secret') }}
               <code class="bg-green-700/50 px-1.5 py-0.5 rounded font-mono">{{ toastCreation.code }}</code>
             </p>
-            <p class="text-xs text-green-100 mt-1">Notez-le, il ne sera plus jamais affiché.</p>
+            <p class="text-xs text-green-100 mt-1">{{ $t('afrolang.page_session.notez_le') }}</p>
           </div>
-          <button type="button" class="text-white/80 hover:text-white" @click="toastCreation = null">
+          <button type="button" class="text-white/80 hover:text-white" :aria-label="$t('commun.actions.fermer')" @click="toastCreation = null">
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-4 h-4" />
           </button>
         </div>
@@ -65,7 +65,7 @@
     <div v-if="loading" class="min-h-screen flex flex-col items-center justify-center p-4">
       <div class="text-center mb-6">
         <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4" />
-        <p class="text-gray-500">Connexion au livestream...</p>
+        <p class="text-gray-500">{{ $t('afrolang.page_session.connexion') }}</p>
       </div>
       <!-- Feature 001-ressources-fermeture-session : panneau des ressources contribuées
            pré-affiché pendant la phase d'attente. -->
@@ -77,14 +77,14 @@
     <div v-else-if="erreur" class="min-h-screen flex items-center justify-center px-4">
       <div class="text-center max-w-md">
         <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-red-300 mx-auto mb-4" />
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Livestream indisponible</h1>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">{{ $t('afrolang.page_session.indisponible') }}</h1>
         <p class="text-gray-500 mb-6">{{ erreur }}</p>
         <NuxtLink
           to="/afrolang"
           class="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 text-white font-medium rounded-xl hover:bg-blue-600 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
-          Retour aux salles
+          {{ $t('afrolang.page_session.retour_salles') }}
         </NuxtLink>
       </div>
     </div>
@@ -134,7 +134,8 @@ const createModalOpen = ref(false)
 const toastCreation = ref<{ code: string } | null>(null)
 let codeSecretEnAttente = ''
 
-useHead({ title: 'Livestream Afrolang - AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('afrolang.page_session.titre_page') })
 
 const handleQuitterVisio = async () => {
   if (session.value) {
@@ -163,7 +164,7 @@ const soumettreCreationSallePrivee = async (payload: { titre: string; descriptio
   })
 
   if (!resultat) {
-    createModalRef.value?.setError('Échec de la création, veuillez réessayer.')
+    createModalRef.value?.setError(t('afrolang.page_session.echec_creation'))
     return
   }
   if ('erreur' in resultat && resultat.erreur === 'salle_privee_unicite') {
@@ -193,14 +194,14 @@ onMounted(async () => {
 
   const resultat = await demarrerOuRejoindreSallePublique(salleId.value)
   if (!resultat) {
-    erreur.value = 'Impossible de démarrer ou rejoindre le livestream.'
+    erreur.value = t('afrolang.page_session.impossible_demarrer')
     loading.value = false
     return
   }
 
   const detail = await obtenirSession(resultat.session_id)
   if (!detail) {
-    erreur.value = 'Session introuvable après démarrage.'
+    erreur.value = t('afrolang.page_privee.session_introuvable')
     loading.value = false
     return
   }

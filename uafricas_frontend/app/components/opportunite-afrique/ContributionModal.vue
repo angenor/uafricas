@@ -3,6 +3,7 @@ import {
   SECTIONS_FICHE_PAYS,
   SOUS_TYPES_PAR_CATEGORIE,
   LIBELLES_SOUS_TYPE,
+  cleSousType,
   type TypeObjetContribution,
   type SectionAfripulse,
   type DomainePersonnalite,
@@ -69,6 +70,8 @@ const emit = defineEmits<{
   (e: 'submit', data: SubmitLegacy | SubmitAfripulse): void
 }>()
 
+const { t } = useI18n()
+
 const contexteAfripulse = ref<AfripulseContext | null>(props.afripulseContext)
 const contexteLegacy = ref<LegacyFieldContext | null>(props.legacyContext)
 const estModeAfripulse = computed(() => contexteAfripulse.value !== null)
@@ -87,6 +90,7 @@ const sousTypesDisponibles = computed(() =>
   SOUS_TYPES_PAR_CATEGORIE[familleSite.value].map(value => ({
     value,
     label: LIBELLES_SOUS_TYPE[value],
+    cle: cleSousType(value),
   })),
 )
 
@@ -142,54 +146,56 @@ const formAfripulse = reactive({
   etapes_preparation: [] as string[],
 })
 
-const domaines: { value: DomainePersonnalite, label: string }[] = [
-  { value: 'politique', label: 'Politique' },
-  { value: 'artiste_musicien', label: 'Artiste musicien' },
-  { value: 'artiste_autre', label: 'Artiste (autre)' },
-  { value: 'sportif', label: 'Sportif' },
-  { value: 'entrepreneur', label: 'Entrepreneur' },
-  { value: 'scientifique', label: 'Scientifique' },
-  { value: 'militaire_historique', label: 'Militaire / Historique' },
-  { value: 'autre', label: 'Autre' },
+// `cle` : clé i18n, traduite à l'affichage.
+const domaines: { value: DomainePersonnalite, cle: string }[] = [
+  { value: 'politique', cle: 'opportunite.domaines.politique' },
+  { value: 'artiste_musicien', cle: 'opportunite.domaines.artiste_musicien' },
+  { value: 'artiste_autre', cle: 'opportunite.domaines.artiste_autre' },
+  { value: 'sportif', cle: 'opportunite.domaines.sportif' },
+  { value: 'entrepreneur', cle: 'opportunite.domaines.entrepreneur' },
+  { value: 'scientifique', cle: 'opportunite.domaines.scientifique' },
+  { value: 'militaire_historique', cle: 'opportunite.domaines.militaire_historique' },
+  { value: 'autre', cle: 'opportunite.domaines.autre' },
 ]
 
-const categoriesSavoir: { value: CategorieSavoir, label: string }[] = [
-  { value: 'langue_argot', label: 'Langue et argot' },
-  { value: 'coutumes', label: 'Coutumes' },
-  { value: 'etiquette', label: 'Étiquette' },
-  { value: 'securite', label: 'Sécurité' },
-  { value: 'sante', label: 'Santé' },
-  { value: 'transports', label: 'Transports' },
-  { value: 'autre', label: 'Autre' },
+const categoriesSavoir: { value: CategorieSavoir, cle: string }[] = [
+  { value: 'langue_argot', cle: 'opportunite.savoirs.langue_argot' },
+  { value: 'coutumes', cle: 'opportunite.savoirs.coutumes' },
+  { value: 'etiquette', cle: 'opportunite.savoirs.etiquette' },
+  { value: 'securite', cle: 'opportunite.savoirs.securite' },
+  { value: 'sante', cle: 'opportunite.savoirs.sante' },
+  { value: 'transports', cle: 'opportunite.savoirs.transports' },
+  { value: 'autre', cle: 'opportunite.savoirs.autre' },
 ]
 
 const sections = SECTIONS_FICHE_PAYS
 
 const titreModal = computed(() => {
-  if (estChampCible.value) return `Contribuer : ${contexteLegacy.value!.label}`
-  if (!estModeAfripulse.value) return 'Proposer une contribution'
+  if (estChampCible.value) return t('opportunite.contribution.titre_champ', { champ: contexteLegacy.value!.label })
+  if (!estModeAfripulse.value) return t('opportunite.contribution.titre_generique')
   const ctx = contexteAfripulse.value!
+  // Clés i18n de la cible, traduites ci-dessous.
   const cibles: Record<TypeObjetContribution, string> = {
-    fiche_pays: 'la fiche territoire',
-    site_touristique: 'un site touristique',
-    secteur_developpement: 'un secteur d\'opportunité',
-    personnalite_connue: 'une personnalité',
-    savoir_pratique: 'un savoir pratique',
-    recommandation_visiteur: 'une recommandation',
-    photo_visiteur: 'une photo',
-    recette_culinaire: 'une recette culinaire',
+    fiche_pays: 'opportunite.contribution.cibles.fiche_pays',
+    site_touristique: 'opportunite.contribution.cibles.site_touristique',
+    secteur_developpement: 'opportunite.contribution.cibles.secteur_developpement',
+    personnalite_connue: 'opportunite.contribution.cibles.personnalite_connue',
+    savoir_pratique: 'opportunite.contribution.cibles.savoir_pratique',
+    recommandation_visiteur: 'opportunite.contribution.cibles.recommandation_visiteur',
+    photo_visiteur: 'opportunite.contribution.cibles.photo_visiteur',
+    recette_culinaire: 'opportunite.contribution.cibles.recette_culinaire',
   }
-  const cible = cibles[ctx.type_objet_contribution] ?? 'un élément'
-  if (ctx.type_contribution === 'edition') return `Modifier ${cible}`
-  if (ctx.type_contribution === 'suppression') return `Supprimer ${cible}`
-  return `Proposer ${cible}`
+  const cible = t(cibles[ctx.type_objet_contribution] ?? 'opportunite.contribution.cibles.element')
+  if (ctx.type_contribution === 'edition') return t('opportunite.contribution.titre_modifier', { cible })
+  if (ctx.type_contribution === 'suppression') return t('opportunite.contribution.titre_supprimer', { cible })
+  return t('opportunite.contribution.titre_proposer', { cible })
 })
 
 const labelBouton = computed(() => {
-  if (form.loading) return 'Envoi...'
-  if (estSuppression.value) return 'Proposer la suppression'
-  if (estChampCible.value || typeAction.value === 'edition') return 'Proposer la modification'
-  return 'Soumettre'
+  if (form.loading) return t('commun.etats.envoi')
+  if (estSuppression.value) return t('opportunite.contribution.btn_suppression')
+  if (estChampCible.value || typeAction.value === 'edition') return t('opportunite.contribution.btn_modification')
+  return t('opportunite.contribution.btn_soumettre')
 })
 
 const resetForm = () => {
@@ -396,7 +402,7 @@ const handleSubmit = () => {
       payload = construirePayloadAfripulse()
       if (!payload) {
         form.error = true
-        form.errorMessage = 'Veuillez remplir les champs obligatoires.'
+        form.errorMessage = t('opportunite.contribution.erreur_obligatoires')
         return
       }
     }
@@ -415,12 +421,12 @@ const handleSubmit = () => {
 
   if (!form.section) {
     form.error = true
-    form.errorMessage = 'Veuillez sélectionner une section.'
+    form.errorMessage = t('opportunite.contribution.erreur_section')
     return
   }
   if (form.nouvelle_valeur.trim().length < 3) {
     form.error = true
-    form.errorMessage = 'La valeur proposée doit contenir au moins 3 caractères.'
+    form.errorMessage = t('opportunite.contribution.erreur_longueur')
     return
   }
   form.loading = true
@@ -501,7 +507,7 @@ watch(() => props.legacyContext, (ctx) => {
             v-if="form.submitted"
             class="rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-4 text-[14px]/[1.4] text-af-vert"
           >
-            Contribution soumise avec succès ! Elle sera examinée par un administrateur.
+            {{ t('opportunite.contribution.succes') }}
           </div>
 
           <div
@@ -516,19 +522,20 @@ watch(() => props.legacyContext, (ctx) => {
               v-if="estSuppression"
               class="rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/5 p-4 text-[14px]/[1.4] text-af-chocolat"
             >
-              <p class="font-medium mb-1">Proposer la suppression de cet élément</p>
-              <p v-if="contexteAfripulse.libelle">
-                Élément concerné : <strong>« {{ contexteAfripulse.libelle }} »</strong>.
-              </p>
+              <p class="font-medium mb-1">{{ t('opportunite.contribution.suppr_titre') }}</p>
+              <i18n-t scope="global" v-if="contexteAfripulse.libelle" keypath="opportunite.contribution.suppr_element" tag="p">
+                <template #element>
+                  <strong>« {{ contexteAfripulse.libelle }} »</strong>
+                </template>
+              </i18n-t>
               <p class="mt-2">
-                Aucune suppression ne sera effectuée immédiatement. Votre proposition sera
-                examinée par un administrateur avant d'être appliquée.
+                {{ t('opportunite.contribution.suppr_texte') }}
               </p>
             </div>
 
             <template v-else-if="contexteAfripulse.type_objet_contribution === 'site_touristique'">
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Nom du site *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.nom_site') }}</label>
                 <input
                   v-model="formAfripulse.nom"
                   type="text"
@@ -537,31 +544,31 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Type de site *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.type_site') }}</label>
                 <select
                   v-model="formAfripulse.sous_type"
                   required
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
-                  <option value="">Sélectionnez un type</option>
+                  <option value="">{{ t('opportunite.contribution.selectionnez_type') }}</option>
                   <option v-for="st in sousTypesDisponibles" :key="st.value" :value="st.value">
-                    {{ st.label }}
+                    {{ t(st.cle) }}
                   </option>
                 </select>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Gestionnaire *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.gestionnaire') }}</label>
                 <input
                   v-model="formAfripulse.gestionnaire"
                   type="text"
                   required
-                  placeholder="Nom du gestionnaire / propriétaire"
+                  :placeholder="t('opportunite.contribution.ph_gestionnaire')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Ville *</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.ville') }}</label>
                   <input
                     v-model="formAfripulse.ville"
                     type="text"
@@ -570,7 +577,7 @@ watch(() => props.legacyContext, (ctx) => {
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Village (optionnel)</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.village') }}</label>
                   <input
                     v-model="formAfripulse.village"
                     type="text"
@@ -580,7 +587,7 @@ watch(() => props.legacyContext, (ctx) => {
               </div>
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Latitude (GPS) *</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.latitude') }}</label>
                   <input
                     v-model="formAfripulse.latitude"
                     type="number"
@@ -591,7 +598,7 @@ watch(() => props.legacyContext, (ctx) => {
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Longitude (GPS) *</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.longitude') }}</label>
                   <input
                     v-model="formAfripulse.longitude"
                     type="number"
@@ -603,17 +610,17 @@ watch(() => props.legacyContext, (ctx) => {
                 </div>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Information pertinente *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.info_pertinente') }}</label>
                 <textarea
                   v-model="formAfripulse.info_pertinente"
                   rows="3"
                   required
-                  placeholder="Accès, horaires, particularités utiles au visiteur…"
+                  :placeholder="t('opportunite.contribution.ph_info')"
                   class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Description (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.description_opt') }}</label>
                 <textarea
                   v-model="formAfripulse.description"
                   rows="3"
@@ -624,25 +631,25 @@ watch(() => props.legacyContext, (ctx) => {
               <!-- Contacts : requis (au moins un) pour un site privé (FR-006) -->
               <fieldset class="rounded-[10px] border border-af-bordure p-4">
                 <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">
-                  Contacts {{ estSitePrive ? '(au moins un requis)' : '(optionnel)' }}
+                  {{ estSitePrive ? t('opportunite.contribution.contacts_requis') : t('opportunite.contribution.contacts_opt') }}
                 </legend>
                 <div class="space-y-3">
                   <input
                     v-model="formAfripulse.contact_telephone"
                     type="tel"
-                    placeholder="Téléphone"
+                    :placeholder="t('opportunite.contribution.telephone')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_courriel"
                     type="email"
-                    placeholder="Courriel"
+                    :placeholder="t('opportunite.contribution.courriel')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_adresse"
                     type="text"
-                    placeholder="Adresse"
+                    :placeholder="t('opportunite.contribution.adresse')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
@@ -650,42 +657,42 @@ watch(() => props.legacyContext, (ctx) => {
 
               <!-- Lien officiel du site web (facultatif) -->
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Site web (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.site_web_opt') }}</label>
                 <input
                   v-model="formAfripulse.site_web_url"
                   type="url"
                   inputmode="url"
-                  placeholder="https://exemple.com"
+                  :placeholder="t('opportunite.contribution.ph_site_web')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
-                <p class="mt-1 text-[12px]/[1.4] text-af-atone">Doit commencer par http:// ou https://</p>
+                <p class="mt-1 text-[12px]/[1.4] text-af-atone">{{ t('opportunite.contribution.url_aide') }}</p>
               </div>
 
               <OpportuniteAfriqueMultiImageUploadField
                 v-model="formAfripulse.images"
                 :max="5"
-                label="Images du site (5 max) : la 1re sert de couverture"
+                :label="t('opportunite.contribution.images_site')"
               />
 
               <!-- Constitution légale (facultatif : US4) -->
               <fieldset class="rounded-[10px] border border-af-bordure p-4">
-                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Constitution légale (optionnel)</legend>
+                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.constitution_opt') }}</legend>
                 <div class="space-y-3">
                   <input
                     v-model="formAfripulse.constitution_statut_juridique"
                     type="text"
-                    placeholder="Statut juridique (ex. SARL)"
+                    :placeholder="t('opportunite.contribution.ph_statut')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.constitution_numero"
                     type="text"
-                    placeholder="Numéro d'enregistrement"
+                    :placeholder="t('opportunite.contribution.ph_numero')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <OpportuniteAfriqueImageUploadField
                     v-model="formAfripulse.constitution_document_url"
-                    label="Document de constitution (optionnel)"
+                    :label="t('opportunite.contribution.document_constitution')"
                   />
                 </div>
               </fieldset>
@@ -693,7 +700,7 @@ watch(() => props.legacyContext, (ctx) => {
 
             <template v-else-if="contexteAfripulse.type_objet_contribution === 'secteur_developpement'">
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Nom du secteur *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.nom_secteur') }}</label>
                 <input
                   v-model="formAfripulse.nom"
                   type="text"
@@ -702,7 +709,7 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Description *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.description_req') }}</label>
                 <textarea
                   v-model="formAfripulse.description"
                   rows="4"
@@ -711,71 +718,71 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Localité (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.localite_opt') }}</label>
                 <input
                   v-model="formAfripulse.localite"
                   type="text"
-                  placeholder="Ville, région ou zone concernée"
+                  :placeholder="t('opportunite.contribution.ph_localite')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <!-- Contacts (optionnels) -->
               <fieldset class="rounded-[10px] border border-af-bordure p-4">
-                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Contacts (optionnel)</legend>
+                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.contacts_opt') }}</legend>
                 <div class="space-y-3">
                   <input
                     v-model="formAfripulse.contact_telephone"
                     type="tel"
-                    placeholder="Téléphone"
+                    :placeholder="t('opportunite.contribution.telephone')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_courriel"
                     type="email"
-                    placeholder="Courriel"
+                    :placeholder="t('opportunite.contribution.courriel')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                   <input
                     v-model="formAfripulse.contact_adresse"
                     type="text"
-                    placeholder="Adresse"
+                    :placeholder="t('opportunite.contribution.adresse')"
                     class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                   />
                 </div>
               </fieldset>
 
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Références (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.references_opt') }}</label>
                 <textarea
                   v-model="formAfripulse.references_utiles"
                   rows="2"
-                  placeholder="Sources, rapports, organismes de référence…"
+                  :placeholder="t('opportunite.contribution.ph_references')"
                   class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Site web (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.site_web_opt') }}</label>
                 <input
                   v-model="formAfripulse.site_web_url"
                   type="url"
                   inputmode="url"
-                  placeholder="https://exemple.com"
+                  :placeholder="t('opportunite.contribution.ph_site_web')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
-                <p class="mt-1 text-[12px]/[1.4] text-af-atone">Doit commencer par http:// ou https://</p>
+                <p class="mt-1 text-[12px]/[1.4] text-af-atone">{{ t('opportunite.contribution.url_aide') }}</p>
               </div>
 
               <OpportuniteAfriqueImageUploadField
                 v-model="formAfripulse.image_url"
-                label="Image illustrative (optionnel)"
+                :label="t('opportunite.contribution.image_illustrative')"
               />
             </template>
 
             <template v-else-if="contexteAfripulse.type_objet_contribution === 'personnalite_connue'">
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Nom complet *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.nom_complet') }}</label>
                 <input
                   v-model="formAfripulse.nom_complet"
                   type="text"
@@ -784,16 +791,16 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Domaine *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.domaine') }}</label>
                 <select
                   v-model="formAfripulse.domaine"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
-                  <option v-for="d in domaines" :key="d.value" :value="d.value">{{ d.label }}</option>
+                  <option v-for="d in domaines" :key="d.value" :value="d.value">{{ t(d.cle) }}</option>
                 </select>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Biographie courte *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.biographie') }}</label>
                 <textarea
                   v-model="formAfripulse.biographie_courte"
                   rows="3"
@@ -803,7 +810,7 @@ watch(() => props.legacyContext, (ctx) => {
               </div>
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Année de naissance</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.annee_naissance') }}</label>
                   <input
                     v-model="formAfripulse.annee_naissance"
                     type="number"
@@ -811,7 +818,7 @@ watch(() => props.legacyContext, (ctx) => {
                   />
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Année de décès</label>
+                  <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.annee_deces') }}</label>
                   <input
                     v-model="formAfripulse.annee_deces"
                     type="number"
@@ -821,10 +828,10 @@ watch(() => props.legacyContext, (ctx) => {
               </div>
               <OpportuniteAfriqueImageUploadField
                 v-model="formAfripulse.portrait_url"
-                label="Portrait (optionnel)"
+                :label="t('opportunite.contribution.portrait_opt')"
               />
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Lien de référence (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.lien_reference_opt') }}</label>
                 <input
                   v-model="formAfripulse.lien_reference"
                   type="url"
@@ -835,7 +842,7 @@ watch(() => props.legacyContext, (ctx) => {
 
             <template v-else-if="contexteAfripulse.type_objet_contribution === 'savoir_pratique'">
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Titre *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.titre_req') }}</label>
                 <input
                   v-model="formAfripulse.titre"
                   type="text"
@@ -844,16 +851,16 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Catégorie *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.categorie_req') }}</label>
                 <select
                   v-model="formAfripulse.categorie"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
-                  <option v-for="c in categoriesSavoir" :key="c.value" :value="c.value">{{ c.label }}</option>
+                  <option v-for="c in categoriesSavoir" :key="c.value" :value="c.value">{{ t(c.cle) }}</option>
                 </select>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Explication *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.explication_req') }}</label>
                 <textarea
                   v-model="formAfripulse.explication"
                   rows="4"
@@ -862,7 +869,7 @@ watch(() => props.legacyContext, (ctx) => {
                 />
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Exemple (optionnel)</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.exemple_opt') }}</label>
                 <textarea
                   v-model="formAfripulse.exemple"
                   rows="2"
@@ -873,46 +880,46 @@ watch(() => props.legacyContext, (ctx) => {
 
             <template v-else-if="contexteAfripulse.type_objet_contribution === 'recette_culinaire'">
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Titre de la recette *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.titre_recette') }}</label>
                 <input
                   v-model="formAfripulse.titre"
                   type="text"
                   required
-                  placeholder="Ex. : Thiéboudienne, Mafé, Ndolé…"
+                  :placeholder="t('opportunite.contribution.ph_recette')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Zone (ville) de consommation</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.zone_consommation') }}</label>
                 <input
                   v-model="formAfripulse.territoires_consommation"
                   type="text"
-                  placeholder="Ex. : Dakar, Bamako, Abidjan…"
+                  :placeholder="t('opportunite.contribution.ph_zone')"
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Petite histoire ou présentation</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.histoire') }}</label>
                 <textarea
                   v-model="formAfripulse.histoire"
                   rows="3"
-                  placeholder="Origine, occasion, anecdotes…"
+                  :placeholder="t('opportunite.contribution.ph_histoire')"
                   class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
 
               <!-- Ingrédients nécessaires -->
               <fieldset class="rounded-[10px] border border-af-bordure p-4">
-                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Ingrédients nécessaires</legend>
+                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.ingredients') }}</legend>
                 <div class="space-y-2">
                   <div v-for="(ing, i) in formAfripulse.ingredients" :key="i" class="flex gap-2 items-center">
                     <span class="text-xs text-af-atone-2 w-5 shrink-0">{{ i + 1 }}.</span>
                     <input
                       v-model="formAfripulse.ingredients[i]"
                       type="text"
-                      placeholder="Ex. : 500 g de riz brisé"
+                      :placeholder="t('opportunite.contribution.ph_ingredient')"
                       class="flex-1 rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                     />
                     <button
@@ -928,21 +935,21 @@ watch(() => props.legacyContext, (ctx) => {
                     class="mt-1 px-3 py-1.5 text-xs font-medium text-custom-chocolat border border-custom-chocolat/40 rounded-md hover:bg-custom-chocolat/5 cursor-pointer"
                     @click="formAfripulse.ingredients.push('')"
                   >
-                    + Ajouter un ingrédient
+                    {{ t('opportunite.contribution.ajouter_ingredient') }}
                   </button>
                 </div>
               </fieldset>
 
               <!-- Mode de préparation (étapes 1 à 10) -->
               <fieldset class="rounded-[10px] border border-af-bordure p-4">
-                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">Mode de préparation (étapes 1 à 10)</legend>
+                <legend class="px-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.preparation') }}</legend>
                 <div class="space-y-2">
                   <div v-for="(etape, i) in formAfripulse.etapes_preparation" :key="i" class="flex gap-2 items-start">
                     <span class="text-xs font-semibold text-custom-chocolat w-6 shrink-0 mt-2.5">{{ i + 1 }}</span>
                     <textarea
                       v-model="formAfripulse.etapes_preparation[i]"
                       rows="2"
-                      placeholder="Décrivez cette étape…"
+                      :placeholder="t('opportunite.contribution.ph_etape')"
                       class="flex-1 resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                     />
                     <button
@@ -959,16 +966,16 @@ watch(() => props.legacyContext, (ctx) => {
                     class="mt-1 px-3 py-1.5 text-xs font-medium text-custom-chocolat border border-custom-chocolat/40 rounded-md hover:bg-custom-chocolat/5 cursor-pointer"
                     @click="formAfripulse.etapes_preparation.push('')"
                   >
-                    + Ajouter une étape
+                    {{ t('opportunite.contribution.ajouter_etape') }}
                   </button>
-                  <p v-else class="text-[12px]/[1.4] text-af-atone">Maximum 10 étapes atteint.</p>
+                  <p v-else class="text-[12px]/[1.4] text-af-atone">{{ t('opportunite.contribution.max_etapes') }}</p>
                 </div>
               </fieldset>
 
               <OpportuniteAfriqueMultiImageUploadField
                 v-model="formAfripulse.images"
                 :max="5"
-                label="Images illustratives (5 max)"
+                :label="t('opportunite.contribution.images_illustratives')"
               />
             </template>
           </template>
@@ -977,8 +984,11 @@ watch(() => props.legacyContext, (ctx) => {
             <!-- Champ ciblé : section pré-déterminée, on ne montre que la valeur à proposer -->
             <template v-if="estChampCible && contexteLegacy">
               <div class="bg-af-chocolat/5 border border-af-chocolat/20 text-af-corps rounded-md p-3 text-sm">
-                Vous proposez une mise à jour de <strong>« {{ contexteLegacy.label }} »</strong>.
-                Votre contribution sera examinée par un administrateur avant publication.
+                <i18n-t scope="global" keypath="opportunite.contribution.maj_champ" tag="span">
+                  <template #champ>
+                    <strong>« {{ contexteLegacy.label }} »</strong>
+                  </template>
+                </i18n-t>
               </div>
               <div>
                 <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ contexteLegacy.label }} *</label>
@@ -986,7 +996,7 @@ watch(() => props.legacyContext, (ctx) => {
                   v-model="form.nouvelle_valeur"
                   rows="5"
                   required
-                  placeholder="Saisissez l'information…"
+                  :placeholder="t('opportunite.contribution.ph_information')"
                   class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 />
               </div>
@@ -995,35 +1005,35 @@ watch(() => props.legacyContext, (ctx) => {
             <!-- Mode générique : sélection libre de la section -->
             <template v-else>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Section concernée *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.section_concernee') }}</label>
                 <select
                   v-model="form.section"
                   required
                   class="w-full rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
                 >
-                  <option value="">Sélectionnez une section</option>
-                  <option v-for="s in sections" :key="s.value" :value="s.value">{{ s.label }}</option>
+                  <option value="">{{ t('opportunite.contribution.selectionnez_section') }}</option>
+                  <option v-for="s in sections" :key="s.value" :value="s.value">{{ t(s.cle) }}</option>
                 </select>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Type *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.type_req') }}</label>
                 <div class="flex flex-wrap gap-4">
                   <label class="flex items-center gap-2">
                     <input v-model="form.type_contribution" type="radio" value="modification" />
-                    <span class="text-sm">Modification</span>
+                    <span class="text-sm">{{ t('opportunite.contribution.type_modification') }}</span>
                   </label>
                   <label class="flex items-center gap-2">
                     <input v-model="form.type_contribution" type="radio" value="ajout" />
-                    <span class="text-sm">Ajout</span>
+                    <span class="text-sm">{{ t('opportunite.contribution.type_ajout') }}</span>
                   </label>
                   <label class="flex items-center gap-2">
                     <input v-model="form.type_contribution" type="radio" value="suppression" />
-                    <span class="text-sm">Suppression</span>
+                    <span class="text-sm">{{ t('opportunite.contribution.type_suppression') }}</span>
                   </label>
                 </div>
               </div>
               <div>
-                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">Nouvelle valeur *</label>
+                <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">{{ t('opportunite.contribution.nouvelle_valeur') }}</label>
                 <textarea
                   v-model="form.nouvelle_valeur"
                   rows="4"
@@ -1036,13 +1046,13 @@ watch(() => props.legacyContext, (ctx) => {
 
           <div>
             <label class="mb-1.5 block text-[14px]/[1.4] font-bold text-af-encre">
-              {{ contexteAfripulse?.type_objet_contribution === 'recette_culinaire' ? 'Lien (optionnel)' : 'Justification (optionnel)' }}
+              {{ contexteAfripulse?.type_objet_contribution === 'recette_culinaire' ? t('opportunite.contribution.lien_opt') : t('opportunite.contribution.justification_opt') }}
             </label>
             <textarea
               v-model="form.justification"
               rows="2"
               class="w-full resize-y rounded-[10px] border border-af-bordure bg-white px-3 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
-              :placeholder="contexteAfripulse?.type_objet_contribution === 'recette_culinaire' ? 'Lien vers la recette complète, une vidéo, la source…' : 'Source, contexte, raison...'"
+              :placeholder="contexteAfripulse?.type_objet_contribution === 'recette_culinaire' ? t('opportunite.contribution.ph_lien_recette') : t('opportunite.contribution.ph_justification')"
             />
           </div>
     </form>
@@ -1053,7 +1063,7 @@ watch(() => props.legacyContext, (ctx) => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <!-- Bouton brut et non AfricansBouton : la variante destructrice
            (proposition de SUPPRESSION) n'existe pas dans les trois variantes

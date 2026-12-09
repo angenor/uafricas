@@ -3,8 +3,8 @@
        s'affiche s'il n'y a aucun concours ouvert : pas de bloc vide. -->
   <section v-if="concours.length && !compact" class="flex flex-col gap-4">
     <div class="flex items-end justify-between gap-3">
-      <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Concours en cours</h2>
-      <NuxtLink to="/activites/concours" class="text-[14px] font-bold text-af-chocolat hover:underline">Tous les concours</NuxtLink>
+      <h2 class="text-[20px]/[1.4] font-bold text-af-encre">{{ $t('jeu.concours_en_cours.titre') }}</h2>
+      <NuxtLink to="/activites/concours" class="text-[14px] font-bold text-af-chocolat hover:underline">{{ $t('jeu.concours_en_cours.tous') }}</NuxtLink>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <JeuCarteConcours v-for="c in concours.slice(0, 4)" :key="c.id" :concours="c" />
@@ -15,7 +15,7 @@
     <li v-for="c in concours.slice(0, 2)" :key="c.id">
       <NuxtLink :to="`/activites/concours/${c.id}`" class="flex items-start gap-2 text-[14px]/[1.45] text-af-encre hover:text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-images" class="mt-1 text-af-chocolat" />
-        <span><strong>{{ c.titre }}</strong> · {{ c.phase === 'appel' ? 'déposez votre photo' : 'votez' }}</span>
+        <span><strong>{{ c.titre }}</strong> · {{ c.phase === 'appel' ? $t('jeu.concours_en_cours.deposez') : $t('jeu.concours_en_cours.votez') }}</span>
       </NuxtLink>
     </li>
   </ul>

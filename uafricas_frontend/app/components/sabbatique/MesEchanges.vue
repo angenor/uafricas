@@ -9,14 +9,14 @@
     <div v-else-if="!mesProgrammes.length" class="text-center py-10">
       <font-awesome-icon icon="fa-solid fa-paper-plane" class="text-4xl text-af-atone-2 mb-3" />
       <p class="text-af-atone text-sm mb-4">
-        Vous n'avez pas encore proposé de projet d'échange sabbatique.
+        {{ t('sabbatique.mes_echanges.vide') }}
       </p>
       <NuxtLink
         to="/echanges-sabbatiques/proposer"
         class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
       >
         <font-awesome-icon icon="fa-solid fa-plus" />
-        Proposer un projet
+        {{ t('sabbatique.mes_echanges.proposer') }}
       </NuxtLink>
     </div>
 
@@ -44,12 +44,12 @@
             </span>
             <span class="text-af-atone-2">·</span>
             <span class="text-af-corps">
-              {{ prog.nombre_candidatures }} candidature{{ prog.nombre_candidatures > 1 ? 's' : '' }}
+              {{ t('sabbatique.mes_echanges.nb_candidatures', prog.nombre_candidatures) }}
             </span>
           </div>
           <p v-if="prog.candidat_retenu" class="text-sm text-af-vert mt-1 flex items-center gap-1">
             <font-awesome-icon icon="fa-solid fa-award" />
-            Candidat retenu :
+            {{ t('sabbatique.detail.candidat_retenu') }}
             {{ prog.candidat_retenu.prenom ? `${prog.candidat_retenu.prenom} ` : '' }}{{ prog.candidat_retenu.nom }}
           </p>
         </div>
@@ -62,7 +62,7 @@
           @click="basculerCandidatures(prog.id)"
         >
           <font-awesome-icon :icon="programmeOuvert === prog.id ? 'fa-solid fa-chevron-up' : 'fa-solid fa-users'" class="mr-1" />
-          {{ programmeOuvert === prog.id ? 'Masquer' : 'Gérer les candidatures' }}
+          {{ programmeOuvert === prog.id ? t('commun.actions.masquer') : t('sabbatique.mes_echanges.gerer') }}
         </button>
       </div>
 
@@ -73,7 +73,7 @@
         </div>
 
         <p v-else-if="!candidatures.length" class="text-af-atone text-sm text-center py-6">
-          Aucune candidature pour ce programme.
+          {{ t('sabbatique.candidatures.aucune') }}
         </p>
 
         <div
@@ -106,15 +106,15 @@
                   class="px-2 py-0.5 rounded-full"
                   :class="c.repond_profil ? 'bg-af-vert/10 text-af-vert' : 'bg-af-chocolat/10 text-af-chocolat'"
                 >
-                  {{ c.repond_profil ? 'Répond au profil' : 'Profil partiel' }}
+                  {{ c.repond_profil ? t('sabbatique.candidatures.repond_profil') : t('sabbatique.candidatures.profil_partiel') }}
                 </span>
               </div>
               <div class="flex flex-wrap gap-3 mt-1.5 text-sm">
                 <a v-if="c.cv_url" :href="c.cv_url" target="_blank" class="text-af-vert hover:underline">
-                  <font-awesome-icon icon="fa-solid fa-file-pdf" class="mr-1" />CV
+                  <font-awesome-icon icon="fa-solid fa-file-pdf" class="mr-1" />{{ t('sabbatique.candidatures.cv') }}
                 </a>
                 <a v-if="c.lien_expertise" :href="c.lien_expertise" target="_blank" class="text-af-vert hover:underline">
-                  <font-awesome-icon icon="fa-solid fa-link" class="mr-1" />Compte expertise
+                  <font-awesome-icon icon="fa-solid fa-link" class="mr-1" />{{ t('sabbatique.candidatures.compte_expertise') }}
                 </a>
               </div>
               <p v-if="c.lettre_motivation" class="text-xs text-af-corps mt-1.5 italic">
@@ -123,7 +123,7 @@
             </div>
             <div class="shrink-0">
               <span v-if="c.est_retenu" class="inline-flex items-center gap-1 text-af-vert font-medium text-sm">
-                <font-awesome-icon icon="fa-solid fa-award" /> Retenu
+                <font-awesome-icon icon="fa-solid fa-award" /> {{ t('sabbatique.candidatures.retenu') }}
               </span>
               <button
                 v-else
@@ -131,7 +131,7 @@
                 :disabled="selectionEnCours"
                 @click="retenir(prog.id, c.id)"
               >
-                Retenir
+                {{ t('sabbatique.candidatures.retenir') }}
               </button>
             </div>
           </div>
@@ -149,6 +149,7 @@ import {
   type CandidatureAPI,
 } from '~/composables/useSabbatiques'
 
+const { t } = useI18n()
 const { listerMesProgrammes, listerCandidatures, selectionnerCandidat } = useSabbatiques()
 
 const mesProgrammes = ref<SabbatiqueAPI[]>([])
@@ -160,14 +161,14 @@ const selectionEnCours = ref(false)
 
 const statutLabel = (statut: string): string => {
   const labels: Record<string, string> = {
-    ouvert: 'Ouvert',
-    en_cours: 'En cours',
-    termine: 'Terminé',
-    en_attente: 'En attente',
-    annule: 'Annulé',
-    suspendu: 'Suspendu',
+    ouvert: 'sabbatique.statuts.ouvert',
+    en_cours: 'sabbatique.statuts.en_cours',
+    termine: 'sabbatique.statuts.termine',
+    en_attente: 'commun.etats.en_attente',
+    annule: 'sabbatique.statuts.annule',
+    suspendu: 'commun.etats.suspendu',
   }
-  return labels[statut] || statut
+  return labels[statut] ? t(labels[statut]) : statut
 }
 
 const statutClasses = (statut: string): string => {

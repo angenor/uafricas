@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Codimoi</h2>
-              <p class="text-white/90 text-sm">La mémoire numérique de l'Afrique et de ses diasporas</p>
+              <p class="text-white/90 text-sm">{{ t('codimoi.decouverte.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,19 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            L'histoire, les traditions et les savoirs de l'Afrique et des peuples afro-descendants
-            risquent parfois de se perdre au fil du temps. <strong class="text-gray-900">Codimoi</strong>
-            est une mémoire collective en ligne où chacun peut <strong class="text-gray-900">documenter,
-            conserver et partager</strong> récits, proverbes, traditions et savoirs, pour que rien
-            de précieux ne disparaisse.
-          </p>
+          <i18n-t scope="global" keypath="codimoi.decouverte.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque>
+              <strong class="text-gray-900">Codimoi</strong>
+            </template>
+            <template #actions>
+              <strong class="text-gray-900">{{ t('codimoi.decouverte.intro_actions') }}</strong>
+            </template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('codimoi.decouverte.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -57,8 +58,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -67,7 +68,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('codimoi.decouverte.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -76,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -85,12 +86,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('codimoi.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Préserver et transmettre la mémoire africaine, diffuser les connaissances historiques
-              et renforcer, de génération en génération, le sentiment d'appartenance et de continuité
-              entre l'Afrique et ses diasporas.
+              {{ t('codimoi.decouverte.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -102,7 +101,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('codimoi.decouverte.compris') }}
           </button>
         </div>
       </div>
@@ -114,28 +113,31 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Clés i18n, traduites à l'affichage.
 const fonctionnalites = [
   {
     icone: 'pen-to-square',
-    titre: 'Partagez vos récits',
-    texte: 'Publiez des récits historiques, conservez des témoignages et documentez traditions et pratiques.',
+    titre: 'codimoi.decouverte.recits_titre',
+    texte: 'codimoi.decouverte.recits_texte',
   },
   {
     icone: 'masks-theater',
-    titre: 'Patrimoine immatériel',
-    texte: 'Proverbes, adages, citations et savoirs ancestraux valorisés et transmis.',
+    titre: 'codimoi.decouverte.patrimoine_titre',
+    texte: 'codimoi.decouverte.patrimoine_texte',
   },
   {
     icone: 'book-open',
-    titre: 'Bibliothèque mémorielle',
-    texte: 'Une mémoire collective ouverte à tous, classée par thèmes et facile à parcourir.',
+    titre: 'codimoi.decouverte.bibliotheque_titre',
+    texte: 'codimoi.decouverte.bibliotheque_texte',
   },
 ]
 
 const outils = [
-  'Bibliothèque numérique',
-  'Recherche avancée',
-  'Classement thématique',
+  'codimoi.decouverte.outil_bibliotheque',
+  'codimoi.decouverte.outil_recherche',
+  'codimoi.decouverte.outil_classement',
 ]
 </script>
 

@@ -17,6 +17,8 @@ defineProps<{
   /** Nombre de chaînes remontées par la sélection courante. */
   nombre?: number | null
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -46,8 +48,10 @@ defineProps<{
           <p class="mt-2 text-[14px]/[1.6] text-white/75">{{ description }}</p>
         </div>
         <p v-if="nombre !== null && nombre !== undefined" class="text-[13px]/[1.4] text-white/70">
-          <span class="text-lg font-bold text-white">{{ nombre }}</span>
-          chaîne{{ nombre > 1 ? 's' : '' }}
+          <i18n-t keypath="media.entete_famille_tele.nombre_chaines" :plural="nombre" scope="global">
+            <template #n><span class="text-lg font-bold text-white">{{ nombre }}</span></template>
+          </i18n-t>
+
         </p>
       </div>
 

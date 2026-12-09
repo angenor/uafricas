@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useUserStore } from '~/stores/user'
-import type { BiblioHumaineAPI, SpecialiteAPI, DemandeBiblioHumaine } from '~/composables/useBibliothequeHumaine'
+import type { BiblioHumaineAPI, SpecialiteAPI, MaDemandeAPI } from '~/composables/useBibliothequeHumaine'
 
 /**
  * Humantech : porté sur le gabarit de la refonte.
@@ -23,10 +23,13 @@ import type { BiblioHumaineAPI, SpecialiteAPI, DemandeBiblioHumaine } from '~/co
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDateCourte } = useFormatLocale()
+
 useHead({
-  title: 'Humantech : Bibliothèques humaines | AfricanS',
+  title: () => t('bibliotheque.humaine.titre_page'),
   meta: [
-    { name: 'description', content: 'Découvrez les personnes-livres et partagez des histoires vivantes.' }],
+    { name: 'description', content: () => t('bibliotheque.humaine.meta_description') }],
 })
 
 const userStore = useUserStore()
@@ -36,11 +39,21 @@ const {
   listerBiblios,
   inscrireBiblioHumaine,
   listerSpecialites,
-  obtenirMaDemande,
 } = useBibliothequeHumaine()
+// Instance distincte : son `chargement`/`erreur` ne doit pas interférer avec
+// ceux de la liste et de l'inscription.
+const { obtenirMaDemande } = useBibliothequeHumaine()
 
-const maDemande = computed<DemandeBiblioHumaine | null>(
-  () => userStore.user ? obtenirMaDemande(userStore.user.id) : null,
+// La demande est chargée (appel authentifié, donc côté client) au montage et
+// à chaque changement d'utilisateur connecté ; le computed ne fait que la lire.
+const demandeChargee = ref<MaDemandeAPI | null>(null)
+const chargerMaDemande = async () => {
+  demandeChargee.value = userStore.user ? await obtenirMaDemande() : null
+}
+watch(() => userStore.user?.id, () => { chargerMaDemande() })
+
+const maDemande = computed<MaDemandeAPI | null>(
+  () => userStore.user ? demandeChargee.value : null,
 )
 
 // ─── État ─────────────────────────────────────────────────────────────────
@@ -128,7 +141,7 @@ const changerPage = (page: number) => {
 }
 
 onMounted(async () => {
-  await Promise.all([chargerDonnees(), chargerSpecialites()])
+  await Promise.all([chargerDonnees(), chargerSpecialites(), chargerMaDemande()])
 })
 
 // ─── Inscription ──────────────────────────────────────────────────────────
@@ -155,9 +168,10 @@ const soumettreInscription = async () => {
     formInscription.biographie = ''
     formInscription.specialites = []
     chargerDonnees()
+    chargerMaDemande()
   }
   else {
-    inscriptionErreur.value = erreur.value || 'Erreur lors de l\'inscription.'
+    inscriptionErreur.value = erreur.value || t('bibliotheque.humaine.inscription.erreur')
   }
 }
 
@@ -166,7 +180,7 @@ const soumettreInscription = async () => {
 const initiales = (b: BiblioHumaineAPI) =>
   `${b.prenom?.[0] ?? ''}${b.nom?.[0] ?? ''}`.toUpperCase()
 
-const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
+const dateFr = (d: string) => formaterDateCourte(d)
 </script>
 
 <template>
@@ -174,9 +188,9 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
     <template #bandeau>
       <AfricansBandeauModule
         titre="Humantech"
-        sous-titre="Rencontrer celles et ceux qui portent la mémoire du continent"
+        :sous-titre="t('bibliotheque.humaine.sous_titre')"
         image="/images/biblio.png"
-        aide="C'est quoi Humantech ?"
+        :aide="t('bibliotheque.humaine.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -185,7 +199,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
       <AfricansFilAriane :segments="[{ libelle: 'Humantech' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-user-plus" @click="modaleInscription = true">
-            Devenir bibliothèque humaine
+            {{ t('bibliotheque.humaine.devenir') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -200,9 +214,9 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
         >
           <font-awesome-icon icon="fa-solid fa-clock" class="mt-0.5 shrink-0 text-af-chocolat" />
           <div>
-            <p class="text-[14px]/[1.4] font-bold">Votre demande est en cours d'examen</p>
+            <p class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.humaine.statut.en_attente_titre') }}</p>
             <p class="mt-1 text-[12px]/[1.4] text-af-corps">
-              Soumise le {{ dateFr(maDemande.dateSubmission) }}, un administrateur la traitera prochainement.
+              {{ t('bibliotheque.humaine.statut.en_attente_texte', { date: dateFr(maDemande.createdAt) }) }}
             </p>
           </div>
         </div>
@@ -213,9 +227,9 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 shrink-0 text-af-vert" />
           <div>
-            <p class="text-[14px]/[1.4] font-bold">Vous êtes une bibliothèque humaine</p>
+            <p class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.humaine.statut.valide_titre') }}</p>
             <p class="mt-1 text-[12px]/[1.4] text-af-corps">
-              Votre inscription a été validée. Votre profil est visible dans la liste ci-dessous.
+              {{ t('bibliotheque.humaine.statut.valide_texte') }}
             </p>
           </div>
         </div>
@@ -226,19 +240,19 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
         >
           <font-awesome-icon icon="fa-solid fa-circle-xmark" class="mt-0.5 shrink-0 text-af-live" />
           <div>
-            <p class="text-[14px]/[1.4] font-bold">Votre demande n'a pas été retenue</p>
+            <p class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.humaine.statut.rejete_titre') }}</p>
             <p v-if="maDemande.commentaireAdmin" class="mt-1 text-[12px]/[1.4] text-af-corps italic">
               « {{ maDemande.commentaireAdmin }} »
             </p>
             <p class="mt-1 text-[12px]/[1.4] text-af-corps">
-              Vous pouvez soumettre une nouvelle candidature.
+              {{ t('bibliotheque.humaine.statut.rejete_texte') }}
             </p>
           </div>
         </div>
       </template>
 
       <label class="relative block">
-        <span class="sr-only">Rechercher une personne ressource</span>
+        <span class="sr-only">{{ t('bibliotheque.humaine.rechercher_sr') }}</span>
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
           class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -246,7 +260,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
         <input
           v-model="searchQuery"
           type="search"
-          placeholder="Nom, spécialité, mot-clé…"
+          :placeholder="t('bibliotheque.humaine.recherche_placeholder')"
           class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
@@ -261,7 +275,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
           :aria-pressed="selectedFilter === type"
           @click="selectedFilter = type"
         >
-          {{ type }}
+          {{ type === 'Tous' ? t('commun.general.tous') : type }}
         </button>
       </div>
 
@@ -318,7 +332,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
             </p>
 
             <span class="mt-auto flex items-center gap-2 pt-1 text-[14px]/[1.4] font-bold text-af-chocolat">
-              Voir le profil
+              {{ t('bibliotheque.humaine.voir_profil') }}
               <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition group-hover:translate-x-1" />
             </span>
           </NuxtLink>
@@ -341,9 +355,9 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
 
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-chalkboard-user" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune bibliothèque humaine trouvée</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('bibliotheque.humaine.aucune') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          Essayez un autre mot-clé ou une autre spécialité.
+          {{ t('bibliotheque.humaine.aucune_aide') }}
         </p>
       </div>
     </div>
@@ -351,14 +365,13 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="humantech" />
-      <AfricansPanneau titre="Transmettre" icone="fa-solid fa-chalkboard-user">
+      <AfricansPanneau :titre="t('bibliotheque.humaine.transmettre_titre')" icone="fa-solid fa-chalkboard-user">
         <div class="flex flex-col gap-3">
           <p class="text-[14px]/[1.4] text-af-corps">
-            Aîné, griot, expert, témoin de l'histoire : présentez ce que vous souhaitez transmettre
-            et rejoignez le répertoire des personnes ressources.
+            {{ t('bibliotheque.humaine.transmettre_texte') }}
           </p>
           <AfricansBouton icone="fa-solid fa-user-plus" @click="modaleInscription = true">
-            Devenir bibliothèque humaine
+            {{ t('bibliotheque.humaine.devenir') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
@@ -367,49 +380,49 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
     <!-- Inscription -->
     <AfricansModale
       v-model="modaleInscription"
-      titre="Devenir bibliothèque humaine"
-      sous-titre="Votre candidature sera examinée par un administrateur."
+      :titre="t('bibliotheque.humaine.devenir')"
+      :sous-titre="t('bibliotheque.humaine.inscription.sous_titre')"
     >
       <!-- Un visiteur ne peut pas candidater : on le lui dit, sans lui montrer
            un formulaire qu'il ne pourrait pas soumettre. -->
       <div v-if="!userStore.user" class="flex flex-col items-center gap-4 py-6 text-center">
         <font-awesome-icon icon="fa-solid fa-right-to-bracket" class="text-3xl text-af-chocolat" />
         <p class="text-[14px]/[1.4] text-af-corps">
-          Connectez-vous pour proposer votre candidature.
+          {{ t('bibliotheque.humaine.inscription.connexion') }}
         </p>
-        <AfricansBouton vers="/login?redirect=/bibliotheque/humaine">Se connecter</AfricansBouton>
+        <AfricansBouton vers="/login?redirect=/bibliotheque/humaine">{{ t('commun.actions.se_connecter') }}</AfricansBouton>
       </div>
 
       <form v-else class="flex flex-col gap-5" @submit.prevent="soumettreInscription">
         <AfricansChamp
           v-model="formInscription.fonction"
-          libelle="Fonction / Métier"
-          placeholder="Ex. : griot et conteur, anthropologue, professeur…"
+          :libelle="t('bibliotheque.humaine.inscription.fonction')"
+          :placeholder="t('bibliotheque.humaine.inscription.fonction_placeholder')"
           obligatoire
         />
 
         <label class="flex flex-col gap-2">
-          <span class="text-[14px]/[1.4] font-bold">Territoire d'origine</span>
+          <span class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.humaine.inscription.territoire') }}</span>
           <select
             v-model="formInscription.pays"
             class="h-11 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
-            <option value="">Sélectionner un territoire</option>
+            <option value="">{{ t('bibliotheque.humaine.inscription.territoire_choisir') }}</option>
             <option v-for="p in PAYS" :key="p" :value="p">{{ p }}</option>
           </select>
         </label>
 
         <AfricansChamp
           v-model="formInscription.biographie"
-          libelle="Biographie"
+          :libelle="t('bibliotheque.humaine.inscription.biographie')"
           type="textarea"
-          placeholder="Décrivez votre parcours, vos connaissances et ce que vous souhaitez partager…"
-          :aide="`${formInscription.biographie.length} / ${BIO_MIN} caractères minimum`"
+          :placeholder="t('bibliotheque.humaine.inscription.biographie_placeholder')"
+          :aide="t('bibliotheque.humaine.inscription.biographie_aide', { n: formInscription.biographie.length, min: BIO_MIN })"
           obligatoire
         />
 
         <div class="flex flex-col gap-2">
-          <p class="text-[14px]/[1.4] font-bold">Spécialités <span class="text-af-live">*</span></p>
+          <p class="text-[14px]/[1.4] font-bold">{{ t('bibliotheque.humaine.inscription.specialites') }} <span class="text-af-live">*</span></p>
           <div class="flex max-h-48 flex-col overflow-y-auto rounded-[10px] border border-af-bordure p-2">
             <label
               v-for="spec in specialitesDisponibles"
@@ -439,7 +452,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
           class="text-base font-bold text-af-corps transition hover:opacity-70"
           @click="modaleInscription = false"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
         <AfricansBouton
           :desactive="!formulaireValide || inscriptionEnCours"
@@ -447,7 +460,7 @@ const dateFr = (d: string) => new Date(d).toLocaleDateString('fr-FR')
           :icone="inscriptionEnCours ? 'fa-solid fa-spinner' : undefined"
           @click="soumettreInscription"
         >
-          {{ inscriptionEnCours ? 'Inscription en cours…' : 'Valider mon inscription' }}
+          {{ inscriptionEnCours ? t('bibliotheque.humaine.inscription.en_cours') : t('bibliotheque.humaine.inscription.valider') }}
         </AfricansBouton>
       </template>
     </AfricansModale>

@@ -6,8 +6,8 @@
       class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-700 text-white transition-all hover:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
       :class="ouvert ? 'ring-2 ring-amber-400' : ''"
       :disabled="!connected"
-      title="Envoyer une réaction"
-      aria-label="Envoyer une réaction"
+      :title="$t('afrolang.seance.reactions.envoyer')"
+      :aria-label="$t('afrolang.seance.reactions.envoyer')"
       :aria-expanded="ouvert"
       @click="ouvert = !ouvert"
     >
@@ -33,8 +33,8 @@
           :key="emoji"
           type="button"
           class="flex h-10 w-10 items-center justify-center rounded-full text-2xl transition-transform hover:scale-125 hover:bg-gray-700 active:scale-110"
-          :title="`Réagir avec ${emoji}`"
-          :aria-label="`Réagir avec ${emoji}`"
+          :title="$t('afrolang.seance.reactions.reagir_avec', { emoji })"
+          :aria-label="$t('afrolang.seance.reactions.reagir_avec', { emoji })"
           @click="envoyer(emoji)"
         >
           {{ emoji }}

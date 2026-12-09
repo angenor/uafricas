@@ -1,7 +1,7 @@
 <template>
   <div>
     <p v-if="lignes.length === 0" class="px-5 py-8 text-center text-[14px]/[1.5] text-af-corps">
-      <slot name="vide">Personne n'a encore de score ici.</slot>
+      <slot name="vide">{{ $t('jeu.tableau_classement.vide') }}</slot>
     </p>
 
     <ol v-else class="divide-y divide-af-bordure">
@@ -29,7 +29,7 @@
             class="block truncate text-[15px]/[1.4] font-bold text-af-encre hover:text-af-chocolat"
           >
             {{ ligne.prenom }} {{ ligne.nom }}
-            <span v-if="ligne.utilisateur_id === moiId" class="font-normal text-af-chocolat">(vous)</span>
+            <span v-if="ligne.utilisateur_id === moiId" class="font-normal text-af-chocolat">{{ $t('jeu.tableau_classement.vous') }}</span>
           </NuxtLink>
           <p class="truncate text-[13px]/[1.4] text-af-atone">
             <template v-if="ligne.pays">{{ ligne.pays }}</template>
@@ -38,7 +38,7 @@
           </p>
         </div>
 
-        <span class="shrink-0 text-[16px]/[1.4] font-bold tabular-nums text-af-encre">{{ ligne.score }}</span>
+        <span class="shrink-0 text-[16px]/[1.4] font-bold tabular-nums text-af-encre">{{ formaterNombre(ligne.score) }}</span>
       </li>
     </ol>
   </div>
@@ -56,4 +56,5 @@ defineProps<{
   /** Identifiant du membre connecté : sa ligne est mise en évidence. */
   moiId?: string | null
 }>()
+const { formaterNombre } = useFormatLocale()
 </script>

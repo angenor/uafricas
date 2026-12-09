@@ -1,13 +1,13 @@
 <template>
   <AfricansModale
     :model-value="open"
-    titre="Proposer une idée force"
-    sous-titre="Partager une orientation pour le développement"
+    :titre="t('universite.gouvernance.modale_ideaforces.titre')"
+    :sous-titre="t('universite.gouvernance.modale_ideaforces.sous_titre')"
     icone="fa-solid fa-lightbulb"
     taille="large"
     @update:model-value="fermer()"
   >
-    <AfricansEtapes :etapes="ETAPES" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
+    <AfricansEtapes :etapes="etapesAffichees" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
 
     <form id="form-idea-force" class="flex flex-col gap-5" @submit.prevent="soumettre">
       <p
@@ -22,24 +22,24 @@
       <template v-if="etapeCourante === 0">
         <AfricansChamp
           v-model="form.titre"
-          libelle="Titre de la proposition"
+          :libelle="t('universite.gouvernance.modale_ideaforces.titre_proposition')"
           :maxlength="350"
-          placeholder="Formulez votre idée en une phrase claire…"
+          :placeholder="t('universite.gouvernance.modale_ideaforces.titre_placeholder')"
           obligatoire
         />
 
         <div class="grid gap-5 md:grid-cols-2">
           <AfricansChamp
             v-model="form.categorie_proposition"
-            libelle="Catégorie"
+            :libelle="t('universite.gouvernance.modale_ideaforces.categorie')"
             type="select"
             obligatoire
           >
-            <option v-for="c in categories" :key="c.value" :value="c.value">{{ c.label }}</option>
+            <option v-for="c in categories" :key="c.value" :value="c.value">{{ t(c.label) }}</option>
           </AfricansChamp>
 
           <fieldset>
-            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">Urgence</legend>
+            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale_ideaforces.urgence') }}</legend>
             <div class="flex gap-2">
               <button
                 v-for="u in urgences"
@@ -50,7 +50,7 @@
                 @click="form.urgence = u.value"
               >
                 <font-awesome-icon :icon="u.icon" class="mr-1" />
-                {{ u.label }}
+                {{ t(u.label) }}
               </button>
             </div>
           </fieldset>
@@ -59,25 +59,25 @@
         <AfricansChamp
           v-if="form.categorie_proposition === 'autre'"
           v-model="form.categorie_proposition_detail"
-          libelle="Précisez la catégorie"
+          :libelle="t('universite.gouvernance.modale_ideaforces.preciser_categorie')"
           :maxlength="200"
         />
 
         <AfricansChamp
           v-model="form.description_generale"
-          libelle="Description générale"
+          :libelle="t('universite.gouvernance.modale_ideaforces.description_generale')"
           type="textarea"
           :lignes="3"
-          placeholder="Présentez brièvement votre proposition…"
+          :placeholder="t('universite.gouvernance.modale_ideaforces.description_placeholder')"
           obligatoire
         />
 
         <AfricansChamp
           v-model="form.details_proposition"
-          libelle="Détails de la proposition"
+          :libelle="t('universite.gouvernance.modale_ideaforces.details')"
           type="textarea"
           :lignes="5"
-          placeholder="Développez votre idée en détail : objectifs, modalités, bénéficiaires…"
+          :placeholder="t('universite.gouvernance.modale_ideaforces.details_placeholder')"
           obligatoire
         />
       </template>
@@ -87,33 +87,33 @@
         <div class="grid gap-5 md:grid-cols-2">
           <AfricansChamp
             v-model="form.plan_implementation"
-            libelle="Plan d'implémentation"
+            :libelle="t('universite.gouvernance.modale_ideaforces.plan')"
             type="textarea"
             :lignes="3"
-            placeholder="Étapes concrètes pour mettre en œuvre l'idée…"
+            :placeholder="t('universite.gouvernance.modale_ideaforces.plan_placeholder')"
           />
           <AfricansChamp
             v-model="form.ressources_necessaires"
-            libelle="Ressources nécessaires"
+            :libelle="t('universite.gouvernance.modale_ideaforces.ressources')"
             type="textarea"
             :lignes="3"
-            placeholder="Moyens humains, financiers, matériels…"
+            :placeholder="t('universite.gouvernance.modale_ideaforces.ressources_placeholder')"
           />
         </div>
 
         <AfricansChamp
           v-model="form.impact_attendu"
-          libelle="Impact attendu"
+          :libelle="t('universite.gouvernance.modale_ideaforces.impact')"
           type="textarea"
           :lignes="3"
-          placeholder="Effets positifs attendus à court et long terme…"
+          :placeholder="t('universite.gouvernance.modale_ideaforces.impact_placeholder')"
         />
 
         <div>
           <div class="mb-2 flex items-center justify-between gap-4">
             <span class="text-[14px]/[1.4] text-af-atone italic">
-              Modalités opérationnelles concrètes proposées
-              <span class="text-af-atone-2">(10 étapes maximum)</span>
+              {{ t('universite.gouvernance.modale_ideaforces.modalites') }}
+              <span class="text-af-atone-2">{{ t('universite.gouvernance.modale_ideaforces.modalites_max') }}</span>
             </span>
             <button
               v-if="modalites.length < 10"
@@ -122,11 +122,11 @@
               @click="ajouterModalite"
             >
               <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
-              Ajouter une étape
+              {{ t('universite.gouvernance.modale_ideaforces.ajouter_etape') }}
             </button>
           </div>
           <p v-if="modalites.length === 0" class="text-[12px] text-af-atone-2 italic">
-            Aucune étape. Décrivez les étapes concrètes de mise en œuvre (facultatif).
+            {{ t('universite.gouvernance.modale_ideaforces.aucune_etape') }}
           </p>
           <div v-for="(_, idx) in modalites" :key="idx" class="mb-2 flex items-center gap-2">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[12px] font-bold text-af-chocolat">
@@ -136,13 +136,13 @@
               v-model="modalites[idx]"
               type="text"
               maxlength="500"
-              :placeholder="`Étape ${idx + 1}…`"
+              :placeholder="t('universite.gouvernance.modale_ideaforces.etape_placeholder', { n: idx + 1 })"
               class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             />
             <button
               type="button"
               class="grid size-10 shrink-0 place-items-center rounded-md border border-af-bordure text-af-atone transition hover:border-af-live hover:text-af-live"
-              :aria-label="`Retirer l'étape ${idx + 1}`"
+              :aria-label="t('universite.gouvernance.modale_ideaforces.retirer_etape', { n: idx + 1 })"
               @click="retirerModalite(idx)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[12px]" />
@@ -154,27 +154,27 @@
       <!-- ─── Étape 3 : localisation & médias ─── -->
       <template v-else>
         <div class="flex flex-col gap-4 rounded-lg bg-af-fond p-4">
-          <p class="text-[14px]/[1.4] font-bold text-af-encre">Localisation</p>
+          <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('universite.gouvernance.modale.localisation') }}</p>
 
-          <AfricansChamp v-model="form.pays_id" libelle="Territoire" type="select" obligatoire>
-            <option value="" disabled>Sélectionnez un territoire</option>
+          <AfricansChamp v-model="form.pays_id" :libelle="t('commun.general.territoire')" type="select" obligatoire>
+            <option value="" disabled>{{ t('universite.gouvernance.modale.selectionner_territoire') }}</option>
             <option v-for="p in paysListe" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
 
           <div class="grid gap-4 md:grid-cols-2">
-            <AfricansChamp v-model="form.region" libelle="Région" :maxlength="250" aide="Facultatif" />
+            <AfricansChamp v-model="form.region" :libelle="t('universite.gouvernance.modale.region')" :maxlength="250" :aide="t('commun.formulaire.facultatif')" />
             <AfricansChamp
               v-model="form.ville_quartier_zone"
-              libelle="Ville / Quartier / Zone"
+              :libelle="t('universite.gouvernance.modale.ville')"
               :maxlength="350"
-              aide="Facultatif"
+              :aide="t('commun.formulaire.facultatif')"
             />
           </div>
         </div>
 
         <div>
           <div class="mb-2 flex items-center justify-between gap-4">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Médias (URLs facultatives)</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale.medias') }}</span>
             <button
               v-if="mediasUrls.length < 5"
               type="button"
@@ -182,11 +182,11 @@
               @click="ajouterMedia"
             >
               <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
-              Ajouter une URL
+              {{ t('universite.gouvernance.modale.ajouter_url') }}
             </button>
           </div>
           <p v-if="mediasUrls.length === 0" class="text-[12px] text-af-atone-2 italic">
-            Aucun média. Ajoutez des URLs d'images, vidéos ou documents si nécessaire.
+            {{ t('universite.gouvernance.modale.aucun_media') }}
           </p>
           <div v-for="(_, idx) in mediasUrls" :key="idx" class="mb-2 flex gap-2">
             <input
@@ -198,7 +198,7 @@
             <button
               type="button"
               class="grid size-10 shrink-0 place-items-center rounded-md border border-af-bordure text-af-atone transition hover:border-af-live hover:text-af-live"
-              :aria-label="`Retirer l'URL ${idx + 1}`"
+              :aria-label="t('universite.gouvernance.modale.retirer_url', { n: idx + 1 })"
               @click="retirerMedia(idx)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[12px]" />
@@ -208,7 +208,7 @@
 
         <p class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[12px]/[1.6] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 shrink-0 text-af-chocolat" />
-          Votre proposition sera publiée immédiatement et visible par toute la communauté.
+          {{ t('universite.gouvernance.modale_ideaforces.publication_immediate') }}
         </p>
       </template>
     </form>
@@ -219,7 +219,7 @@
         class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         v-if="etapeCourante > 0"
@@ -227,10 +227,10 @@
         icone="fa-solid fa-arrow-left"
         @click="precedent"
       >
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
       <AfricansBouton v-if="!derniereEtape" icone="fa-solid fa-arrow-right" @click="suivant">
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -239,7 +239,7 @@
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
         @click="soumettre"
       >
-        {{ enCours ? 'Publication…' : 'Publier' }}
+        {{ enCours ? t('universite.gouvernance.modale.publication_en_cours') : t('commun.actions.publier') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -258,6 +258,7 @@ const emit = defineEmits<{
   created: [id: string]
 }>()
 
+const { t } = useI18n()
 const { creerIdeaForce, getPays } = useGouvernance()
 
 const form = reactive<CreerIdeaForcePayload>({
@@ -281,40 +282,43 @@ const paysListe = ref<PaysPublic[]>([])
 const enCours = ref(false)
 const erreurMessage = ref<string | null>(null)
 
+// `label` = CLÉ de traduction, traduite à l'affichage (idem `urgences`, `ETAPES`).
 const categories = [
-  { value: 'amelioration_gouvernance' as const, label: 'Amélioration de la gouvernance' },
-  { value: 'education_formation' as const, label: 'Éducation et formation' },
-  { value: 'sante_publique' as const, label: 'Santé publique' },
-  { value: 'emploi_jeunes' as const, label: 'Emploi des jeunes' },
-  { value: 'environnement' as const, label: 'Environnement' },
-  { value: 'transport' as const, label: 'Transport' },
-  { value: 'union_africains' as const, label: 'Union des africains' },
-  { value: 'infrastructures' as const, label: 'Infrastructures' },
-  { value: 'retour_cerveaux' as const, label: 'Retour des cerveaux' },
-  { value: 'union_diaspora' as const, label: 'Union de la diaspora' },
-  { value: 'lutte_corruption' as const, label: 'Lutte contre la corruption' },
-  { value: 'urbanisation_durable' as const, label: 'Urbanisation durable' },
-  { value: 'acces_energie' as const, label: "Accès à l'énergie" },
-  { value: 'autre' as const, label: 'Autre' },
+  { value: 'amelioration_gouvernance' as const, label: 'universite.gouvernance.modale_ideaforces.categories.amelioration_gouvernance' },
+  { value: 'education_formation' as const, label: 'universite.gouvernance.modale_ideaforces.categories.education_formation' },
+  { value: 'sante_publique' as const, label: 'universite.gouvernance.modale_ideaforces.categories.sante_publique' },
+  { value: 'emploi_jeunes' as const, label: 'universite.gouvernance.modale_ideaforces.categories.emploi_jeunes' },
+  { value: 'environnement' as const, label: 'universite.gouvernance.modale_ideaforces.categories.environnement' },
+  { value: 'transport' as const, label: 'universite.gouvernance.modale_ideaforces.categories.transport' },
+  { value: 'union_africains' as const, label: 'universite.gouvernance.modale_ideaforces.categories.union_africains' },
+  { value: 'infrastructures' as const, label: 'universite.gouvernance.modale_ideaforces.categories.infrastructures' },
+  { value: 'retour_cerveaux' as const, label: 'universite.gouvernance.modale_ideaforces.categories.retour_cerveaux' },
+  { value: 'union_diaspora' as const, label: 'universite.gouvernance.modale_ideaforces.categories.union_diaspora' },
+  { value: 'lutte_corruption' as const, label: 'universite.gouvernance.modale_ideaforces.categories.lutte_corruption' },
+  { value: 'urbanisation_durable' as const, label: 'universite.gouvernance.modale_ideaforces.categories.urbanisation_durable' },
+  { value: 'acces_energie' as const, label: 'universite.gouvernance.modale_ideaforces.categories.acces_energie' },
+  { value: 'autre' as const, label: 'universite.gouvernance.modale_ideaforces.categories.autre' },
 ]
 
 const urgences = [
-  { value: 'faible' as const, label: 'Faible', icon: 'fa-solid fa-circle-info', activeClass: 'bg-af-vert/10 text-af-vert border-af-vert' },
-  { value: 'elevee' as const, label: 'Élevée', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'bg-af-chocolat/10 text-af-chocolat border-af-chocolat' },
-  { value: 'critique' as const, label: 'Critique', icon: 'fa-solid fa-fire', activeClass: 'bg-af-live/10 text-af-live border-af-live' },
+  { value: 'faible' as const, label: 'universite.gouvernance.modale_ideaforces.urgences.faible', icon: 'fa-solid fa-circle-info', activeClass: 'bg-af-vert/10 text-af-vert border-af-vert' },
+  { value: 'elevee' as const, label: 'universite.gouvernance.modale_ideaforces.urgences.elevee', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'bg-af-chocolat/10 text-af-chocolat border-af-chocolat' },
+  { value: 'critique' as const, label: 'universite.gouvernance.modale_ideaforces.urgences.critique', icon: 'fa-solid fa-fire', activeClass: 'bg-af-live/10 text-af-live border-af-live' },
 ]
 
 const ETAPES = [
-  { titre: "L'idée" },
-  { titre: 'Mise en œuvre' },
-  { titre: 'Localisation & médias' },
+  { titre: 'universite.gouvernance.modale_ideaforces.etapes.idee' },
+  { titre: 'universite.gouvernance.modale_ideaforces.etapes.mise_en_oeuvre' },
+  { titre: 'universite.gouvernance.modale_ideaforces.etapes.localisation' },
 ] as const
+const etapesAffichees = computed(() => ETAPES.map(e => ({ titre: t(e.titre) })))
 
 const etapeCourante = ref(0)
 const derniereEtape = computed(() => etapeCourante.value === ETAPES.length - 1)
 
 /**
- * À quelle étape se corrige un message d'erreur donné. Les champs
+ * À quelle étape se corrige une erreur donnée (sa CLÉ de traduction : seule
+ * celle du territoire contient « territoire »). Les champs
  * obligatoires vivent tous à l'étape 1, sauf le territoire, à l'étape 3.
  */
 function etapeDeLErreur(message: string): number {
@@ -326,7 +330,7 @@ function suivant() {
   // Seule l'étape 1 est bloquante en avant : c'est la seule qui porte des
   // champs obligatoires en amont du territoire.
   if (etapeCourante.value === 0 && erreur && etapeDeLErreur(erreur) === 0) {
-    erreurMessage.value = erreur
+    erreurMessage.value = t(erreur)
     return
   }
   erreurMessage.value = null
@@ -338,13 +342,13 @@ function precedent() {
   etapeCourante.value = Math.max(etapeCourante.value - 1, 0)
 }
 
-/** Retourne un message d'erreur si le formulaire est invalide, sinon null. */
+/** Retourne la CLÉ du message d'erreur si le formulaire est invalide, sinon null. */
 function premiereErreurValidation(): string | null {
-  if (form.titre.trim().length < 5) return 'Le titre doit contenir au moins 5 caractères.'
-  if (form.description_generale.trim().length < 10) return 'La description générale doit contenir au moins 10 caractères.'
-  if (form.details_proposition.trim().length < 10) return 'Les détails de la proposition doivent contenir au moins 10 caractères.'
-  if (!form.categorie_proposition) return 'Veuillez sélectionner une catégorie.'
-  if (!form.pays_id) return 'Veuillez sélectionner un territoire.'
+  if (form.titre.trim().length < 5) return 'universite.gouvernance.modale_ideaforces.erreurs.titre'
+  if (form.description_generale.trim().length < 10) return 'universite.gouvernance.modale_ideaforces.erreurs.description'
+  if (form.details_proposition.trim().length < 10) return 'universite.gouvernance.modale_ideaforces.erreurs.details'
+  if (!form.categorie_proposition) return 'universite.gouvernance.modale_ideaforces.erreurs.categorie'
+  if (!form.pays_id) return 'universite.gouvernance.modale.erreurs.territoire'
   return null
 }
 
@@ -392,7 +396,7 @@ async function soumettre() {
   if (enCours.value) return
   const erreur = premiereErreurValidation()
   if (erreur) {
-    erreurMessage.value = erreur
+    erreurMessage.value = t(erreur)
     etapeCourante.value = etapeDeLErreur(erreur)
     return
   }
@@ -426,7 +430,7 @@ async function soumettre() {
     emit('created', id)
     reinitialiser()
   } catch (err) {
-    erreurMessage.value = err instanceof Error ? err.message : 'Erreur lors de la publication'
+    erreurMessage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.erreur_publication')
   } finally {
     enCours.value = false
   }
@@ -439,7 +443,7 @@ watch(() => props.open, async (v) => {
     try {
       paysListe.value = await getPays()
     } catch (err) {
-      erreurMessage.value = err instanceof Error ? err.message : 'Erreur chargement territoires'
+      erreurMessage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.erreur_territoires')
     }
   }
 })

@@ -35,6 +35,8 @@ export interface Prejudice {
 
 export interface ContributionProblematique {
   categorie: string
+  /** Clé i18n du libellé (slug connu) : à traduire à l'affichage, `categorie` en repli. */
+  categorieCle?: string
   gravite?: 'faible' | 'moyenne' | 'grave' | 'critique'
   urgence?: string
 }
@@ -99,6 +101,8 @@ export interface ContributionCitoyenne {
   images?: string[]
   proposition?: {
     objectif: string
+    /** Clé i18n du libellé (slug connu) : à traduire à l'affichage, `objectif` en repli. */
+    objectifCle?: string
     moyens: string[]
     beneficiaires: string[]
     impact: string

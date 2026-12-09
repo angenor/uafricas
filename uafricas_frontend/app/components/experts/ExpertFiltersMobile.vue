@@ -9,7 +9,7 @@
     <!-- Sidebar Header -->
     <div class="p-6 border-b border-gray-200">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-bold text-gray-900">Filtres</h2>
+        <h2 class="text-xl font-bold text-gray-900">{{ t('experts.filtres.titre') }}</h2>
         <button class="p-2 rounded-lg hover:bg-gray-100 transition-colors" @click="$emit('close')">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -26,7 +26,7 @@
     <!-- Profile Filters Mobile -->
     <div class="p-6 border-b border-gray-200">
       <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
-        Situation Professionnelle
+        {{ t('experts.commun.situation_professionnelle') }}
       </h3>
       <div class="space-y-2">
         <button
@@ -45,7 +45,7 @@
           @click="$emit('filterProfile', profile.id)"
         >
           <i :class="profile.icon" class="w-4 h-4" />
-          <span class="flex-1 text-left">{{ profile.label }}</span>
+          <span class="flex-1 text-left">{{ t(profile.cle) }}</span>
           <span
             v-if="selectedProfile === profile.id || (profile.id === 'tous' && !selectedProfile)"
             class="w-2 h-2 bg-white rounded-full"
@@ -56,7 +56,7 @@
 
     <!-- Filtre Territoire Mobile -->
     <div class="p-6 border-b border-gray-200">
-      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">Territoire</h3>
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">{{ t('commun.general.territoire') }}</h3>
 
       <!-- Choix de la zone (radio) -->
       <div class="grid grid-cols-3 gap-2 mb-3">
@@ -76,7 +76,7 @@
             :value="option.value"
             class="sr-only"
           >
-          {{ option.label }}
+          {{ t(option.label) }}
         </label>
       </div>
 
@@ -89,14 +89,14 @@
           {{ libelleTousTerritoires }}
         </option>
         <option v-for="territoire in territoires" :key="territoire" :value="territoire">
-          {{ territoire }}
+          {{ nomTerritoire(territoire) }}
         </option>
       </select>
     </div>
 
     <!-- Filtre Spécialité Mobile -->
     <div class="p-6 border-b border-gray-200">
-      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">Spécialité</h3>
+      <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">{{ t('experts.commun.specialite') }}</h3>
 
       <!-- Menu déroulant des spécialités -->
       <select
@@ -104,7 +104,7 @@
         class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
       >
         <option value="">
-          Toutes les spécialités
+          {{ t('experts.commun.toutes_specialites') }}
         </option>
         <option v-for="specialite in specialites" :key="specialite" :value="specialite">
           {{ specialite }}
@@ -126,7 +126,7 @@
             d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
           />
         </svg>
-        Réinitialiser les filtres
+        {{ t('experts.commun.reinitialiser_filtres') }}
       </button>
     </div>
   </div>
@@ -152,6 +152,8 @@ defineEmits<{
   reset: []
 }>()
 
+const { t } = useI18n()
+
 /** Territoire sélectionné (synchronisé avec la page via v-model). */
 const selectedCountry = defineModel<string>('selectedCountry', { default: '' })
 
@@ -163,29 +165,32 @@ const selectedSpecialty = defineModel<string>('selectedSpecialty', { default: ''
  * contenu du menu déroulant des territoires ET filtre la liste des experts.
  */
 const zones = [
-  { value: 'tout' as const, label: 'Mondial' },
-  { value: 'afrique' as const, label: 'Afrique' },
-  { value: 'hors_afrique' as const, label: 'Hors Afrique' },
+  { value: 'tout' as const, label: 'experts.filtres.zone.tout' },
+  { value: 'afrique' as const, label: 'experts.filtres.zone.afrique' },
+  { value: 'hors_afrique' as const, label: 'experts.filtres.zone.hors_afrique' },
 ]
 type ZoneTerritoire = (typeof zones)[number]['value']
 
 const zone = defineModel<ZoneTerritoire>('zone', { default: 'tout' })
 
-/** Territoires proposés selon la zone, triés alphabétiquement (fr). */
+const nomTerritoire = useNomTerritoire()
+const { localeIntl } = useFormatLocale()
+
+/** Territoires proposés selon la zone, triés sur leur nom AFFICHÉ (la valeur reste le nom fr). */
 const territoires = computed(() => {
   // En zone « Tout » aucun filtrage : les deux listes sont proposées.
   const source = zone.value === 'tout'
     ? [...PAYS_AFRIQUE, ...PAYS_HORS_AFRIQUE]
     : zone.value === 'afrique' ? PAYS_AFRIQUE : PAYS_HORS_AFRIQUE
-  return source.slice().sort((a, b) => a.localeCompare(b, 'fr'))
+  return source.slice().sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeIntl.value))
 })
 
 /** Libellé de l'option « aucun territoire choisi », dépendant de la zone. */
 const libelleTousTerritoires = computed(() => {
-  if (zone.value === 'tout') return 'Tous les territoires'
+  if (zone.value === 'tout') return t('experts.commun.tous_territoires')
   return zone.value === 'afrique'
-    ? 'Tous les territoires d\'Afrique'
-    : 'Tous les territoires hors Afrique'
+    ? t('experts.filtres.tous_territoires_afrique')
+    : t('experts.filtres.tous_territoires_hors_afrique')
 })
 
 // Changer de zone réinitialise le territoire choisi (contenus disjoints).

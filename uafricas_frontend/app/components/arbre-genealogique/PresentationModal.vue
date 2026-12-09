@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Rootstree</h2>
-              <p class="text-white/90 text-sm">Construire, préserver et transmettre votre héritage familial</p>
+              <p class="text-white/90 text-sm">{{ t('arbre.decouverte.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -35,17 +35,16 @@
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
           <p class="text-gray-700 leading-relaxed">
-            L'histoire de nos familles se perd parfois avec le temps, les distances et les migrations.
-            <strong class="text-gray-900">Rootstree</strong> vous aide à reconstituer votre arbre
-            généalogique africain ou afrodescendant, à <strong class="text-gray-900">préserver la
-            mémoire des vôtres</strong> et à transmettre votre héritage aux générations futures, 
-            ensemble, en famille.
+            <i18n-t scope="global" keypath="arbre.decouverte.intro" tag="span">
+              <template #marque><strong class="text-gray-900">Rootstree</strong></template>
+              <template #memoire><strong class="text-gray-900">{{ t('arbre.decouverte.intro_memoire') }}</strong></template>
+            </i18n-t>
           </p>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('arbre.decouverte.ce_que_vous_pouvez_y') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -67,7 +66,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('arbre.decouverte.outils') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -85,11 +84,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('arbre.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Préserver la mémoire des familles africaines et afrodescendantes, reconnecter les lignées
-              dispersées par l'histoire et les migrations, et renforcer les liens entre les générations.
+              {{ t('arbre.decouverte.objectif') }}
             </p>
           </div>
         </div>
@@ -101,7 +99,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('arbre.decouverte.compris') }}
           </button>
         </div>
       </div>
@@ -113,29 +111,31 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
-const fonctionnalites = [
+const { t } = useI18n()
+
+const fonctionnalites = computed(() => [
   {
     icone: 'sitemap',
-    titre: 'Construisez votre arbre',
-    texte: 'Bâtissez votre arbre généalogique en famille et reliez les générations, main dans la main.',
+    titre: t('arbre.decouverte.fonctions.construire_titre'),
+    texte: t('arbre.decouverte.fonctions.construire_texte'),
   },
   {
     icone: 'image',
-    titre: 'Ajoutez des photos',
-    texte: 'Donnez un visage aux vôtres en attachant une photo à chaque membre de l\'arbre.',
+    titre: t('arbre.decouverte.fonctions.photos_titre'),
+    texte: t('arbre.decouverte.fonctions.photos_texte'),
   },
   {
     icone: 'user-check',
-    titre: 'Retrouvez vos correspondances',
-    texte: 'Découvrez d\'autres membres dont l\'arbre recoupe le vôtre et confirmez ensemble vos correspondances.',
+    titre: t('arbre.decouverte.fonctions.correspondances_titre'),
+    texte: t('arbre.decouverte.fonctions.correspondances_texte'),
   },
-]
+])
 
-const outils = [
-  'Arbre interactif',
-  'Photos',
-  'Validation collaborative',
-]
+const outils = computed(() => [
+  t('arbre.decouverte.outils_liste.interactif'),
+  t('arbre.decouverte.outils_liste.photos'),
+  t('arbre.decouverte.outils_liste.validation'),
+])
 </script>
 
 <style scoped>

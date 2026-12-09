@@ -17,7 +17,7 @@
         <template #badges>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3 py-1 text-sm font-bold text-white">
             <font-awesome-icon :icon="['fas', 'utensils']" class="w-3.5 h-3.5" />
-            Recette culinaire
+            {{ t('opportunite.recette.badge') }}
           </span>
         </template>
         <template #sous-titre-icon>
@@ -32,14 +32,14 @@
       <template v-if="recette">
         <!-- Repères -->
         <section class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">En bref</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.detail.en_bref') }}</h2>
           <dl class="space-y-3 text-sm">
             <div v-if="recette.territoires_consommation" class="flex items-start gap-3">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="w-4 h-4" />
               </span>
               <div>
-                <dt class="text-xs text-af-atone">Territoires de consommation</dt>
+                <dt class="text-xs text-af-atone">{{ t('opportunite.recette.territoires') }}</dt>
                 <dd class="font-medium text-af-encre">{{ recette.territoires_consommation }}</dd>
               </div>
             </div>
@@ -48,7 +48,7 @@
                 <font-awesome-icon :icon="['fas', 'basket-shopping']" class="w-4 h-4" />
               </span>
               <div>
-                <dt class="text-xs text-af-atone">Ingrédients</dt>
+                <dt class="text-xs text-af-atone">{{ t('opportunite.recette.ingredients') }}</dt>
                 <dd class="font-medium text-af-encre">{{ recette.ingredients.length }}</dd>
               </div>
             </div>
@@ -57,7 +57,7 @@
                 <font-awesome-icon :icon="['fas', 'list-ol']" class="w-4 h-4" />
               </span>
               <div>
-                <dt class="text-xs text-af-atone">Étapes</dt>
+                <dt class="text-xs text-af-atone">{{ t('opportunite.recette.etapes') }}</dt>
                 <dd class="font-medium text-af-encre">{{ recette.etapes_preparation.length }}</dd>
               </div>
             </div>
@@ -66,7 +66,7 @@
 
         <!-- Réactions & partage -->
         <section class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Cette recette vous met en appétit ?</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.recette.appetit') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="recette_culinaire"
             :objet-id="recette.id"
@@ -82,7 +82,7 @@
             @click="showPartage = true"
           >
             <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4" />
-            Partager
+            {{ t('commun.actions.partager') }}
           </button>
           <!--
             `RecetteCulinaireAPI` n'expose pas son `cree_par` : le masquage
@@ -114,7 +114,7 @@
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
           >
             <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-3.5 h-3.5" />
-            Retour au territoire
+            {{ t('opportunite.detail.retour_territoire') }}
           </NuxtLink>
           <div class="mt-3 flex justify-center">
             <OpportuniteAfriqueContributionSignalerBouton
@@ -139,10 +139,10 @@
     <!-- Introuvable -->
     <div v-else-if="!recette" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'utensils']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-corps mb-2">Recette introuvable</h1>
-      <p class="text-af-atone mb-4">Cette recette n'existe pas ou a été retirée.</p>
+      <h1 class="text-2xl font-bold text-af-corps mb-2">{{ t('opportunite.recette.introuvable') }}</h1>
+      <p class="text-af-atone mb-4">{{ t('opportunite.recette.introuvable_texte') }}</p>
       <NuxtLink :to="`/opportunite-afrique/${ficheId}`" class="text-af-chocolat hover:underline">
-        &#8592; Retour au territoire
+        &#8592; {{ t('opportunite.detail.retour_territoire') }}
       </NuxtLink>
     </div>
 
@@ -156,7 +156,7 @@
           class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
-          <span>Contribution suspendue : en cours de vérification par la modération.</span>
+          <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Galerie -->
@@ -167,6 +167,7 @@
             <template v-if="images.length > 1">
               <button
                 type="button"
+                :aria-label="t('opportunite.detail.image_precedente')"
                 class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-white"
                 @click="precedente"
               >
@@ -174,6 +175,7 @@
               </button>
               <button
                 type="button"
+                :aria-label="t('opportunite.detail.image_suivante')"
                 class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-af-corps shadow hover:bg-white"
                 @click="suivante"
               >
@@ -197,7 +199,7 @@
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book-open']" class="w-4 h-4" />
             </span>
-            Histoire &amp; origines
+            {{ t('opportunite.recette.histoire') }}
           </h2>
           <p class="leading-relaxed text-af-corps">{{ recette.histoire }}</p>
         </section>
@@ -211,7 +213,7 @@
             <div v-if="recette.ingredients && recette.ingredients.length">
               <h2 class="mb-3 flex items-center gap-2 text-base font-semibold text-af-encre">
                 <font-awesome-icon :icon="['fas', 'basket-shopping']" class="w-4 h-4 text-af-chocolat" />
-                Ingrédients
+                {{ t('opportunite.recette.ingredients') }}
               </h2>
               <ul class="list-inside list-disc space-y-1.5 text-sm text-af-corps">
                 <li v-for="(ing, i) in recette.ingredients" :key="i">{{ ing }}</li>
@@ -221,7 +223,7 @@
             <div v-if="recette.etapes_preparation && recette.etapes_preparation.length">
               <h2 class="mb-3 flex items-center gap-2 text-base font-semibold text-af-encre">
                 <font-awesome-icon :icon="['fas', 'list-ol']" class="w-4 h-4 text-af-chocolat" />
-                Mode de préparation
+                {{ t('opportunite.recette.preparation') }}
               </h2>
               <ol class="space-y-2.5 text-sm text-af-corps">
                 <li v-for="(etape, i) in recette.etapes_preparation" :key="i" class="flex gap-2">
@@ -238,7 +240,7 @@
       <OpportuniteAfriquePartagerElementModal
         :is-open="showPartage"
         :titre="recette.titre"
-        type-label="la recette"
+        :type-label="t('opportunite.recette.type_label')"
         type-objet="recette_culinaire"
         :objet-id="recette.id"
         :est-connecte="userStore.isAuthenticated"
@@ -254,6 +256,7 @@ definePageMeta({ layout: false })
 import { useOpportuniteAfrique, type RecetteCulinaireAPI } from '~/composables/useOpportuniteAfrique'
 import { useUserStore } from '~/stores/user'
 
+const { t } = useI18n()
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -296,9 +299,9 @@ onMounted(() => window.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 const filAriane = computed(() => [
-  { libelle: 'Opportunités en Afrique', vers: '/opportunite-afrique' },
-  { libelle: 'Territoire', vers: `/opportunite-afrique/${ficheId}` },
-  { libelle: recette.value?.titre || 'Recette' },
+  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
+  { libelle: recette.value?.titre || t('opportunite.recette.recette') },
 ])
 
 // ── SEO / Open Graph (aperçu lors du partage sur les réseaux sociaux) ──
@@ -306,12 +309,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/opportunite-afrique/${ficheId}/recettes/${recetteId}`
 const imageOg = computed(() => (images.value.length ? resoudreUrlImage(images.value[0]!) : ''))
 const descriptionOg = computed(() =>
-  (recette.value?.histoire || `Recette ${recette.value?.titre ?? ''}`).slice(0, 200),
+  (recette.value?.histoire || t('opportunite.recette.og_description', { titre: recette.value?.titre ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!recette.value) return {}
-  const titre = `${recette.value.titre}, Recette | AfricanS`
+  const titre = t('opportunite.recette.titre_page', { titre: recette.value.titre })
   return {
     title: titre,
     meta: [

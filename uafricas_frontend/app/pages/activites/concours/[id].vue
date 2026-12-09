@@ -22,6 +22,8 @@ import { libelleModulePlateforme } from '~/utils/modulesPlateforme'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const route = useRoute()
 const id = computed(() => String(route.params.id))
 const userStore = useUserStore()
@@ -36,16 +38,18 @@ const relire = async () => {
     concours.value = await obtenir(id.value)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Le concours n\'a pas pu être relu.')
+    erreur.value = messageErreurJeu(e, t('jeu.concours_page.echec_relecture'))
   }
 }
 const photos = ref<Array<ParticipationAnonymeAPI | ParticipationClasseeAPI>>([])
 const remplacee = ref<MaParticipationAPI | null>(null)
 
 useSeoMeta({
-  title: () => concours.value ? `${concours.value.titre} | Concours | AfricanS` : 'Concours | AfricanS',
+  title: () => concours.value
+    ? t('jeu.concours_page.titre_page', { titre: concours.value.titre })
+    : t('jeu.concours_page.titre_page_defaut'),
   description: () => concours.value?.theme ?? '',
-  ogTitle: () => concours.value?.titre ?? 'Concours AfricanS',
+  ogTitle: () => concours.value?.titre ?? t('jeu.concours_page.og_defaut'),
   ogDescription: () => concours.value?.theme ?? '',
   ogImage: () => urlMedia(concours.value?.image_url ?? null) ?? undefined,
 })
@@ -88,7 +92,7 @@ const remplacable = (p: MaParticipationAPI) =>
 const phase = computed(() => concours.value?.phase)
 
 const dateLongue = (iso: string) =>
-  new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+  formaterDate(iso, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
 
 const classeEtat = (etat: MaParticipationAPI['etat']) => ({
   en_attente: 'bg-af-orange/15 text-af-chocolat',
@@ -99,14 +103,14 @@ const classeEtat = (etat: MaParticipationAPI['etat']) => ({
 }[etat])
 
 const retirerMaPhoto = async (p: MaParticipationAPI) => {
-  if (!confirm('Retirer votre photo de ce concours ?')) return
+  if (!confirm(t('jeu.concours_page.confirmer_retrait'))) return
   erreur.value = ''
   try {
     await retirer(id.value, p.id)
     await recharger()
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
   }
 }
 
@@ -123,36 +127,37 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Activités', vers: '/activites' },
-          { libelle: 'Concours', vers: '/activites/concours' },
-          { libelle: concours?.titre ?? 'Concours' },
+          { libelle: t('jeu.activites'), vers: '/activites' },
+          { libelle: t('jeu.concours_liste.titre'), vers: '/activites/concours' },
+          { libelle: concours?.titre ?? t('jeu.concours_liste.titre') },
         ]"
       />
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
       <p v-if="error || !concours" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-af-corps">
-        Ce concours est introuvable.
+        {{ t('jeu.concours_page.introuvable') }}
       </p>
 
       <template v-else>
         <header class="flex flex-col gap-3">
           <p class="text-[13px]/[1.3] font-bold uppercase tracking-wide text-af-atone">
-            Bataille de photos<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
+            {{ t('jeu.carte_concours.bataille') }}<template v-if="concours.rattachement"> · {{ libelleModulePlateforme(concours.rattachement) }}</template>
           </p>
           <h1 class="text-[26px]/[1.25] font-bold text-af-encre">{{ concours.titre }}</h1>
           <p class="max-w-3xl text-[16px]/[1.6] text-af-corps">{{ concours.theme }}</p>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]/[1.4] text-af-corps">
-            <AfricansEtiquette :ton="phase === 'vote' ? 'vert' : 'gris'">{{ LIBELLES_PHASE_PUBLIQUE[concours.phase] }}</AfricansEtiquette>
-            <span v-if="phase === 'appel'">Dépôts jusqu'au {{ dateLongue(concours.vote_debut) }}</span>
-            <span v-else-if="phase === 'vote'">Vote jusqu'au {{ dateLongue(concours.vote_fin) }}</span>
-            <span>{{ concours.participations_publiees }} photo{{ concours.participations_publiees > 1 ? 's' : '' }} publiée{{ concours.participations_publiees > 1 ? 's' : '' }}</span>
+            <AfricansEtiquette :ton="phase === 'vote' ? 'vert' : 'gris'">{{ t(LIBELLES_PHASE_PUBLIQUE[concours.phase]) }}</AfricansEtiquette>
+            <span v-if="phase === 'appel'">{{ t('jeu.concours_page.depots_jusqu', { date: dateLongue(concours.vote_debut) }) }}</span>
+            <span v-else-if="phase === 'vote'">{{ t('jeu.concours_page.vote_jusqu', { date: dateLongue(concours.vote_fin) }) }}</span>
+            <span>{{ t('jeu.concours_page.photos_publiees', concours.participations_publiees) }}</span>
           </div>
         </header>
 
         <p v-if="phase === 'annule'" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-4 text-[15px]/[1.5] text-af-encre">
-          Ce concours est annulé<template v-if="concours.motif_annulation"> : {{ concours.motif_annulation }}</template>.
-          Les photos publiées ont reçu leur récompense de participation.
+          <template v-if="concours.motif_annulation">{{ t('jeu.concours_page.annule_motif', { motif: concours.motif_annulation }) }}</template>
+          <template v-else>{{ t('jeu.concours_page.annule') }}</template>
+          {{ t('jeu.concours_page.recompense') }}
         </p>
 
         <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
@@ -166,17 +171,17 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
                 :key="p.id"
                 class="flex gap-4 rounded-[10px] border border-af-bordure bg-af-surface p-4"
               >
-                <img :src="urlMedia(p.media_url) ?? undefined" alt="Ma photo" class="size-24 shrink-0 rounded-lg object-cover">
+                <img :src="urlMedia(p.media_url) ?? undefined" :alt="t('jeu.concours_page.ma_photo')" class="size-24 shrink-0 rounded-lg object-cover">
                 <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <span class="w-fit rounded-full px-2.5 py-0.5 text-[12px] font-bold" :class="classeEtat(p.etat)">{{ LIBELLES_MA_PARTICIPATION[p.etat] }}</span>
+                  <span class="w-fit rounded-full px-2.5 py-0.5 text-[12px] font-bold" :class="classeEtat(p.etat)">{{ t(LIBELLES_MA_PARTICIPATION[p.etat]) }}</span>
                   <p v-if="p.legende" class="text-[14px]/[1.4] text-af-encre">{{ p.legende }}</p>
-                  <p v-if="p.motif_rejet" class="text-[13px]/[1.4] text-af-live">Motif : {{ p.motif_rejet }}</p>
+                  <p v-if="p.motif_rejet" class="text-[13px]/[1.4] text-af-live">{{ t('jeu.concours_page.motif', { motif: p.motif_rejet }) }}</p>
                   <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-bold">
                     <button v-if="remplacable(p)" type="button" class="text-af-chocolat hover:underline" @click="remplacee = p">
-                      <font-awesome-icon icon="fa-solid fa-pen" class="mr-1" />Remplacer
+                      <font-awesome-icon icon="fa-solid fa-pen" class="mr-1" />{{ t('jeu.concours_page.remplacer') }}
                     </button>
                     <button type="button" class="text-af-corps hover:underline" @click="retirerMaPhoto(p)">
-                      <font-awesome-icon icon="fa-solid fa-trash" class="mr-1" />Retirer
+                      <font-awesome-icon icon="fa-solid fa-trash" class="mr-1" />{{ t('commun.actions.retirer') }}
                     </button>
                   </div>
                 </div>
@@ -195,16 +200,16 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
                 :concours-id="concours.id"
                 @depose="apresDepot"
               />
-              <p v-else-if="!mesActives.length" class="text-[14px]/[1.5] text-af-corps">Vous ne pouvez plus déposer de photo dans ce concours.</p>
+              <p v-else-if="!mesActives.length" class="text-[14px]/[1.5] text-af-corps">{{ t('jeu.concours_page.plus_de_depot') }}</p>
             </template>
             <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-              <p class="text-[15px]/[1.5] text-af-encre">Connectez-vous pour déposer votre photo.</p>
-              <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter</AfricansBouton>
+              <p class="text-[15px]/[1.5] text-af-encre">{{ t('jeu.concours_page.connexion_depot') }}</p>
+              <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">{{ t('commun.actions.se_connecter') }}</AfricansBouton>
             </div>
           </div>
 
           <div class="flex flex-col gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-            <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Règlement</h2>
+            <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.concours_page.reglement') }}</h2>
             <p class="whitespace-pre-line text-[14px]/[1.6] text-af-corps">{{ concours.reglement }}</p>
             <JeuReglesVote />
           </div>
@@ -214,8 +219,8 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
         <section v-else-if="phase === 'vote'" class="flex flex-col gap-4">
           <JeuConfrontation v-if="moi" :concours-id="concours.id" />
           <div v-else class="flex flex-col items-start gap-3 rounded-[10px] border border-af-bordure bg-af-surface p-5">
-            <p class="text-[15px]/[1.5] text-af-encre">Le vote est ouvert : connectez-vous pour départager les photos.</p>
-            <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">Se connecter pour voter</AfricansBouton>
+            <p class="text-[15px]/[1.5] text-af-encre">{{ t('jeu.concours_page.connexion_vote') }}</p>
+            <AfricansBouton icone="fa-solid fa-right-to-bracket" @click="versConnexion">{{ t('jeu.concours_page.se_connecter_voter') }}</AfricansBouton>
           </div>
           <JeuReglesVote />
         </section>
@@ -225,10 +230,10 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
 
         <section class="flex flex-col gap-3">
           <h2 class="text-[18px]/[1.4] font-bold text-af-encre">
-            {{ phase === 'resultats' ? 'Classement' : 'Les photos' }}
+            {{ phase === 'resultats' ? t('jeu.concours_page.classement') : t('jeu.concours_page.les_photos') }}
           </h2>
           <p v-if="phase === 'appel' || phase === 'vote'" class="text-[13px]/[1.4] text-af-atone">
-            Les auteurs restent anonymes et l'ordre change à chaque visite jusqu'aux résultats.
+            {{ t('jeu.concours_page.anonymes') }}
           </p>
           <JeuGalerieConcours :elements="photos" :concours-id="phase === 'appel' || phase === 'vote' ? concours.id : undefined" />
         </section>
