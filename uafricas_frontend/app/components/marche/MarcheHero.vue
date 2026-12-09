@@ -9,10 +9,10 @@
       <!-- Titre ↔ sous-titre en crossfade au survol -->
       <div class="relative flex items-center justify-center min-h-10 md:min-h-12 mb-8 select-none">
         <h1 class="absolute inset-0 flex items-center justify-center text-2xl md:text-4xl font-bold text-white transition-opacity duration-300 group-hover:opacity-0">
-          Marché <span class="text-white">&nbsp;Africain</span>
+          {{ $t('marche.hero.titre_debut') }} <span class="text-white">&nbsp;{{ $t('marche.hero.titre_fin') }}</span>
         </h1>
         <p class="absolute inset-0 flex items-center justify-center text-sm md:text-base text-white/90 max-w-2xl mx-auto px-2 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          Découvrez des trésors à travers toute l'Afrique. Achetez, vendez, échangez.
+          {{ $t('marche.hero.sous_titre') }}
         </p>
       </div>
 
@@ -53,7 +53,7 @@
                   class="w-full px-4 py-2.5 text-left text-af-corps hover:bg-af-vert/5 hover:text-af-vert transition-colors flex items-center justify-between"
                   :class="{ 'bg-af-vert/5 text-af-vert': modelCategorie === cat.key }"
                 >
-                  <span>{{ cat.label }}</span>
+                  <span>{{ $t(cat.label) }}</span>
                   <font-awesome-icon
                     v-if="modelCategorie === cat.key"
                     :icon="['fas', 'check']"
@@ -75,7 +75,7 @@
               :value="modelRecherche"
               @input="$emit('update:modelRecherche', ($event.target as HTMLInputElement).value)"
               @keyup.enter="$emit('search')"
-              placeholder="Rechercher une annonce..."
+              :placeholder="$t('marche.hero.recherche_placeholder')"
               class="w-full pl-11 pr-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-af-vert bg-af-fond placeholder-af-atone-2"
             />
           </div>
@@ -86,7 +86,7 @@
             class="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-af-chocolat to-af-chocolat/50 text-white font-semibold rounded-lg hover:from-af-chocolat hover:to-af-chocolat transition-all shadow-lg hover:shadow-xl"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            <span class="whitespace-nowrap">Publier une annonce</span>
+            <span class="whitespace-nowrap">{{ $t('marche.hero.publier') }}</span>
           </button>
         </div>
       </div>
@@ -95,7 +95,7 @@
       <div class="mt-10 flex flex-wrap justify-center gap-8 text-center">
         <div class="text-white">
           <div class="text-3xl font-bold">{{ totalAnnonces }}</div>
-          <div class="text-white/80 text-sm">Annonces</div>
+          <div class="text-white/80 text-sm">{{ $t('marche.hero.annonces') }}</div>
         </div>
       </div>
     </div>
@@ -119,12 +119,13 @@ const emit = defineEmits<{
   'publish': []
 }>()
 
+const { t } = useI18n()
 const showCategories = ref(false)
 const categories = CATEGORIES
 
 const selectedCategoryLabel = computed(() => {
   const cat = categories.find(c => c.key === props.modelCategorie)
-  return cat?.label || 'Toutes les catégories'
+  return t(cat?.label || 'marche.categories.tout')
 })
 
 const selectCategory = (key: Categorie | 'Tout') => {

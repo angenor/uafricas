@@ -2,16 +2,16 @@
   <div class="relative flex flex-col h-full bg-white rounded-lg overflow-hidden">
     <div class="flex items-center gap-2 p-2 bg-gray-100 border-b border-gray-200">
       <font-awesome-icon :icon="['fas', 'chalkboard-user']" class="w-4 h-4 text-custom-chocolat" />
-      <span class="font-semibold text-sm text-gray-800">Tableau blanc</span>
+      <span class="font-semibold text-sm text-gray-800">{{ $t('afrolang.seance.controles.tableau_blanc') }}</span>
       <div class="flex-1" />
       <button
         type="button"
         class="inline-flex items-center gap-1 px-2 py-1 rounded text-xs text-gray-600 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 transition"
-        title="Recadrer pour voir tout le contenu"
+        :title="$t('afrolang.seance.tableau.recadrer_titre')"
         @click="recadrer"
       >
         <font-awesome-icon :icon="['fas', 'expand']" class="w-3 h-3" />
-        Recadrer
+        {{ $t('afrolang.seance.tableau.recadrer') }}
       </button>
       <button
         v-if="estModerateur"
@@ -20,12 +20,12 @@
         @click="effacerTout"
       >
         <font-awesome-icon :icon="['fas', 'trash']" class="w-3 h-3" />
-        Effacer tout
+        {{ $t('afrolang.seance.tableau.effacer_tout') }}
       </button>
       <button
         type="button"
         class="inline-flex items-center justify-center w-6 h-6 rounded text-gray-600 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-300 transition"
-        aria-label="Fermer le tableau blanc"
+        :aria-label="$t('afrolang.seance.tableau.fermer')"
         @click="$emit('fermer')"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" class="w-3 h-3" />
@@ -47,7 +47,7 @@
         aria-live="polite"
       >
         <font-awesome-icon :icon="['fas', 'eye']" class="w-3 h-3" />
-        Lecture seule
+        {{ $t('afrolang.seance.tableau.lecture_seule') }}
       </div>
     </div>
 
@@ -88,6 +88,7 @@ defineEmits<{
 }>()
 
 const { obtenirTableauBlanc, sauvegarderTableauBlanc, effacerTableauBlanc } = useAfrolang()
+const { t } = useI18n()
 
 const whiteboardFrame = ref<HTMLIFrameElement | null>(null)
 const whiteboardContainer = ref<HTMLElement | null>(null)
@@ -180,7 +181,7 @@ async function handleIframeMessage(event: MessageEvent): Promise<void> {
     }
 
     case 'excalidraw-image-rejected': {
-      afficherToast('Image refusée : formats acceptés JPEG/PNG, taille max 2 Mo.')
+      afficherToast(t('afrolang.seance.tableau.image_refusee'))
       break
     }
 

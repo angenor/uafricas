@@ -15,11 +15,11 @@
               {{ post.auteur.prenom }} {{ post.auteur.nom }}
             </h3>
             <div class="flex items-center space-x-2 text-sm text-gray-500">
-              <span>{{ formatDateRelative(post.created_at) }}</span>
+              <span>{{ formaterRelatif(post.created_at) }}</span>
               <span>•</span>
               <span class="flex items-center">
                 <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
-                {{ post.pays || 'Non spécifié' }}
+                {{ post.pays ? nomTerritoire(post.pays) : t('codimoi.carte.non_specifie') }}
               </span>
               <template v-if="post.groupe_ethnique">
                 <span>•</span>
@@ -32,7 +32,7 @@
           class="px-3 py-1 rounded-full text-xs font-medium"
           :class="getCategoryStyle(post.type as CategoriePost)"
         >
-          {{ getCategoryLabel(post.type as CategoriePost) }}
+          {{ getCategoryLabel(post.type as CategoriePost, t) }}
         </span>
       </div>
     </div>
@@ -88,7 +88,7 @@
             class="font-semibold bg-white/40 px-2 rounded-t-md inline-flex underline"
             :class="post.image_arriere_plan_url ? 'text-white' : 'text-gray-800'"
           >
-            Explication :
+            {{ t('codimoi.carte.explication_deux_points') }}
           </h4>
           <p
             :class="post.image_arriere_plan_url ? 'text-gray-100' : 'text-gray-700'"
@@ -145,6 +145,7 @@
             class="flex items-center space-x-2 text-gray-600 hover:text-green-500 transition-colors"
           >
             <font-awesome-icon icon="fa-solid fa-share" />
+            <span class="sr-only">{{ t('commun.actions.partager') }}</span>
           </button>
           <!-- La carte entière est cliquable : sans `@click.stop`, ouvrir la
                modale de cadeau ouvrirait aussi le post. -->
@@ -166,7 +167,6 @@
 
 <script setup lang="ts">
 import {
-  formatDateRelative,
   getCategoryStyle,
   getCategoryLabel,
   type CodiMoiPostAPI,
@@ -177,6 +177,9 @@ defineProps<{
   post: CodiMoiPostAPI
 }>()
 
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
+
 const emit = defineEmits<{
   click: []
   like: []
@@ -184,4 +187,7 @@ const emit = defineEmits<{
   comment: []
   share: []
 }>()
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>

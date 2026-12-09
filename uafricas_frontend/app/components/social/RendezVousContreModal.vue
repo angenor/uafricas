@@ -6,6 +6,7 @@ const props = defineProps<{ rdv: RendezVousAPI }>()
 const emit = defineEmits<{ (e: 'fermer'): void, (e: 'contre'): void }>()
 
 const { contreProposer } = useRendezVous()
+const { t } = useI18n()
 
 const DUREES = [15, 30, 45, 60] as const
 
@@ -27,14 +28,14 @@ const minDateHeure = computed(() => {
 const soumettre = async () => {
   erreur.value = ''
   if (!dateHeure.value) {
-    erreur.value = 'Veuillez choisir une date et une heure.'
+    erreur.value = t('social.rdv.erreur_date_requise')
     return
   }
   const iso = new Date(dateHeure.value).toISOString()
   // Le `min` du champ est une aide de saisie, pas une garantie : il se
   // contourne au clavier.
   if (new Date(iso).getTime() <= Date.now()) {
-    erreur.value = 'La date du rendez-vous doit être dans le futur.'
+    erreur.value = t('social.rdv.erreur_date_future')
     return
   }
 
@@ -45,7 +46,7 @@ const soumettre = async () => {
     emit('fermer')
   }
   catch (e) {
-    erreur.value = e instanceof Error ? e.message : 'Une erreur est survenue.'
+    erreur.value = e instanceof Error ? e.message : t('commun.etats.erreur_generique')
   }
   finally {
     envoiEnCours.value = false
@@ -56,17 +57,17 @@ const soumettre = async () => {
 <template>
   <AfricansModale
     :model-value="true"
-    titre="Proposer un autre créneau"
+    :titre="t('social.rdv.contre_titre')"
     icone="fa-solid fa-calendar-days"
     @update:model-value="!$event && emit('fermer')"
   >
     <form class="flex flex-col gap-5" @submit.prevent="soumettre">
       <p class="text-[14px]/[1.5] text-af-corps">
-        Rendez-vous : <strong class="font-bold text-af-encre">{{ rdv.sujet }}</strong>
+        {{ t('social.rdv.rendez_vous_libelle') }} <strong class="font-bold text-af-encre">{{ rdv.sujet }}</strong>
       </p>
 
       <label class="flex flex-col gap-2">
-        <span class="text-[14px]/[1.4] text-af-atone italic">Nouvelle date et heure *</span>
+        <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('social.rdv.nouvelle_date') }}</span>
         <input
           v-model="dateHeure"
           type="datetime-local"
@@ -76,7 +77,7 @@ const soumettre = async () => {
       </label>
 
       <div class="flex flex-col gap-2">
-        <span class="text-[14px]/[1.4] text-af-atone italic">Durée</span>
+        <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('social.rdv.duree') }}</span>
         <div class="grid grid-cols-4 gap-2">
           <button
             v-for="d in DUREES"
@@ -88,7 +89,7 @@ const soumettre = async () => {
               : 'border-af-bordure text-af-corps hover:border-af-chocolat'"
             @click="dureeMinutes = d"
           >
-            {{ d }} min
+            {{ t('commun.temps.minutes', { n: d }) }}
           </button>
         </div>
       </div>
@@ -105,7 +106,7 @@ const soumettre = async () => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('fermer')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         :desactive="envoiEnCours"
@@ -113,7 +114,7 @@ const soumettre = async () => {
         :icone="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
         @click="soumettre"
       >
-        Envoyer
+        {{ t('commun.actions.envoyer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

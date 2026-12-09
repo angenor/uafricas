@@ -18,6 +18,8 @@ const props = withDefaults(defineProps<{
   sombre?: boolean
 }>(), { compact: false, sombre: false })
 
+const { t } = useI18n()
+const { formaterDate: formaterDateLocale } = useFormatLocale()
 const { obtenirCadeauxContenu } = useCadeaux()
 const cadeaux = ref<CadeauxContenu | null>(null)
 const chargement = ref(true)
@@ -41,7 +43,7 @@ onMounted(charger)
 defineExpose({ rafraichir: charger })
 
 const formaterDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+  formaterDateLocale(iso, { day: '2-digit', month: 'short', year: 'numeric' })
 </script>
 
 <template>
@@ -51,10 +53,10 @@ const formaterDate = (iso: string) =>
     <header class="flex flex-wrap items-baseline justify-between gap-2">
       <h3 class="font-oswald text-base font-bold" :class="sombre ? 'text-white' : 'text-gray-900'">
         <font-awesome-icon icon="fa-solid fa-gift" class="mr-1.5 text-custom-chocolat" />
-        Cadeaux reçus
+        {{ t('engagement.cadeaux_recus.titre') }}
       </h3>
       <span class="text-xs" :class="sombre ? 'text-gray-400' : 'text-gray-500'">
-        {{ cadeaux.total }} cadeau{{ cadeaux.total > 1 ? 'x' : '' }}
+        {{ t('engagement.commun.cadeaux', cadeaux.total) }}
       </span>
     </header>
 
@@ -94,7 +96,7 @@ const formaterDate = (iso: string) =>
             class="font-medium transition hover:text-custom-chocolat"
             :class="sombre ? 'text-gray-100' : 'text-gray-800'"
           >{{ d.offreur.nom_affiche }}</NuxtLink>
-          a offert {{ d.cadeau.libelle.toLowerCase() }}
+          {{ t('engagement.cadeaux_recus.a_offert', { cadeau: d.cadeau.libelle.toLowerCase() }) }}
           <span class="text-gray-400">· {{ formaterDate(d.created_at) }}</span>
           <em v-if="d.message" class="mt-0.5 block truncate text-gray-500">« {{ d.message }} »</em>
         </span>

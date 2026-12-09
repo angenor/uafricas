@@ -27,7 +27,7 @@
               :to="menuTo"
               class="inline-flex items-center gap-1.5 self-start text-white text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm px-3 py-1.5 rounded-full transition-colors"
             >
-              Découvrir
+              {{ $t('coquille.cartes.decouvrir') }}
               <font-awesome-icon icon="fa-solid fa-arrow-right" class="text-[9px]" />
             </NuxtLink>
           </div>

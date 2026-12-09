@@ -34,6 +34,9 @@ const emit = defineEmits<{
   signaler: [avisId: string, motif: MotifSignalement, description: string]
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 // Etat du formulaire d'acceptation
 const afficherAcceptation = ref(false)
 const coordonnees = reactive<CoordonneesChoix>({
@@ -47,50 +50,50 @@ const afficherSignalement = ref(false)
 const motifSignalement = ref<MotifSignalement>('contenu_abusif')
 const descriptionSignalement = ref('')
 
-// Labels des criteres de score
+// Labels des criteres de score (clés de traduction)
 const labelsCriteres: Record<string, string> = {
-  nom: 'Nom',
-  ecole: 'École',
-  ville: 'Ville',
-  pays: 'Territoire',
-  periode: 'Période',
-  source: 'Source',
-  type_reponse: 'Type de réponse',
-  type_relation: 'Relation',
-  localite: 'Localité',
-  localite_rencontre: 'Localité',
-  ecole_rencontre: 'École',
-  ville_rencontre: 'Ville',
-  description: 'Description',
-  description_physique: 'Physique',
-  surnom: 'Surnom',
-  genre: 'Genre',
-  genre_recherche: 'Genre',
-  comment_connu: 'Comment connu',
-  prenom: 'Prénom',
-  nom_recherche: 'Nom recherché',
+  nom: 'amis.criteres.nom',
+  ecole: 'amis.criteres.ecole',
+  ville: 'amis.criteres.ville',
+  pays: 'commun.general.territoire',
+  periode: 'amis.criteres.periode',
+  source: 'amis.criteres.source',
+  type_reponse: 'amis.criteres.type_reponse',
+  type_relation: 'amis.criteres.relation',
+  localite: 'amis.criteres.localite',
+  localite_rencontre: 'amis.criteres.localite',
+  ecole_rencontre: 'amis.criteres.ecole',
+  ville_rencontre: 'amis.criteres.ville',
+  description: 'commun.general.description',
+  description_physique: 'amis.criteres.physique',
+  surnom: 'amis.criteres.surnom',
+  genre: 'amis.criteres.genre',
+  genre_recherche: 'amis.criteres.genre',
+  comment_connu: 'amis.criteres.comment_connu',
+  prenom: 'amis.criteres.prenom',
+  nom_recherche: 'amis.criteres.nom_recherche',
 }
 
 /** Convertit une cle snake_case en label lisible */
 const labelCritere = (cle: string): string => {
-  if (labelsCriteres[cle]) return labelsCriteres[cle]
+  if (labelsCriteres[cle]) return t(labelsCriteres[cle])
   return cle.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
 }
 
 /** Labels lisibles pour les valeurs textuelles du score */
 const labelsValeurs: Record<string, string> = {
-  reponse_publique: 'Réponse publique',
-  je_suis_cette_personne: 'Je suis cette personne',
-  je_la_connais: 'Je la connais',
-  jai_des_informations: 'J\'ai des informations',
-  avis: 'Avis',
-  profil: 'Profil',
+  reponse_publique: 'amis.criteres.v_reponse_publique',
+  je_suis_cette_personne: 'amis.reponse.types.je_suis_label',
+  je_la_connais: 'amis.reponse.types.je_la_connais_label',
+  jai_des_informations: 'amis.reponse.types.informations_label',
+  avis: 'amis.criteres.v_avis',
+  profil: 'amis.criteres.v_profil',
 }
 
 /** Convertit une valeur snake_case en label lisible */
 const labelValeur = (val: string | number): string => {
   if (typeof val === 'number') return `${val}%`
-  if (labelsValeurs[val]) return labelsValeurs[val]
+  if (labelsValeurs[val]) return t(labelsValeurs[val])
   return val.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
 }
 
@@ -117,22 +120,23 @@ const etatClasses = computed(() => {
 
 const etatLabel = computed(() => {
   const labels: Record<string, string> = {
-    en_attente: 'En attente',
-    acceptee_a: 'Acceptée (vous)',
-    acceptee_b: 'Acceptée (autre partie)',
-    mutuelle: 'Contact mutuel',
-    declinee: 'Déclinée',
-    archivee: 'Archivée',
+    en_attente: 'amis.etats_correspondance.en_attente',
+    acceptee_a: 'amis.etats_correspondance.acceptee_a',
+    acceptee_b: 'amis.detail.acceptee_autre_partie',
+    mutuelle: 'amis.detail.contact_mutuel',
+    declinee: 'amis.etats_correspondance.declinee',
+    archivee: 'amis.etats_correspondance.archivee',
   }
-  return labels[props.correspondance.etat] || props.correspondance.etat
+  const cle = labels[props.correspondance.etat]
+  return cle ? t(cle) : props.correspondance.etat
 })
 
-// Timeline des etats
+// Timeline des etats (`label` = clé de traduction)
 const etatsTimeline: { etat: EtatCorrespondance; label: string }[] = [
-  { etat: 'en_attente', label: 'Création' },
-  { etat: 'acceptee_a', label: 'Acceptation A' },
-  { etat: 'acceptee_b', label: 'Acceptation B' },
-  { etat: 'mutuelle', label: 'Contact mutuel' },
+  { etat: 'en_attente', label: 'amis.detail.etape_creation' },
+  { etat: 'acceptee_a', label: 'amis.detail.etape_acceptation_a' },
+  { etat: 'acceptee_b', label: 'amis.detail.etape_acceptation_b' },
+  { etat: 'mutuelle', label: 'amis.detail.contact_mutuel' },
 ]
 
 const indexEtatActuel = computed(() => {
@@ -168,11 +172,6 @@ const onSignaler = () => {
   emit('signaler', props.correspondance.avis_id, motifSignalement.value, descriptionSignalement.value)
   afficherSignalement.value = false
   descriptionSignalement.value = ''
-}
-
-// Formater une date
-const formaterDate = (iso: string): string => {
-  return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // Le message de reponse est ecrit par la cible (le repondeur).
@@ -213,7 +212,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 ? 'bg-af-chocolat/5 text-af-chocolat'
                 : 'bg-af-vert/10 text-af-vert'"
             >
-              {{ correspondance.type_cible === 'avis' ? 'Via avis' : 'Via profil' }}
+              {{ correspondance.type_cible === 'avis' ? t('amis.detail.via_avis') : t('amis.detail.via_profil') }}
             </span>
             <span
               class="text-xs px-2 py-0.5 rounded-full font-medium"
@@ -221,11 +220,11 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 ? 'bg-af-chocolat/10 text-af-chocolat'
                 : 'bg-af-fond text-af-corps'"
             >
-              {{ correspondance.mon_role === 'auteur' ? 'Vous êtes l\'auteur' : 'Vous êtes la cible' }}
+              {{ correspondance.mon_role === 'auteur' ? t('amis.detail.vous_auteur') : t('amis.detail.vous_cible') }}
             </span>
           </div>
           <p class="text-sm text-af-atone">
-            Correspondance créée le {{ formaterDate(correspondance.created_at) }}
+            {{ t('amis.detail.creee_le', { date: formaterDate(correspondance.created_at) }) }}
           </p>
         </div>
       </div>
@@ -236,7 +235,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <section>
         <h3 class="text-lg font-semibold text-af-encre mb-4">
           <font-awesome-icon :icon="['fas', 'chart-bar']" class="mr-2 text-af-chocolat" />
-          Détail du score
+          {{ t('amis.detail.detail_score') }}
         </h3>
         <div class="space-y-3">
           <div
@@ -272,7 +271,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <section v-if="correspondance.message_reponse">
         <h3 class="text-lg font-semibold text-af-encre mb-4">
           <font-awesome-icon :icon="['fas', estMessageRecu ? 'comment-dots' : 'paper-plane']" class="mr-2 text-af-chocolat" />
-          {{ estMessageRecu ? 'Message reçu' : 'Votre message envoyé' }}
+          {{ estMessageRecu ? t('amis.detail.message_recu') : t('amis.detail.message_envoye') }}
         </h3>
         <div
           class="border rounded-lg p-5"
@@ -294,7 +293,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <section>
         <h3 class="text-lg font-semibold text-af-encre mb-4">
           <font-awesome-icon :icon="['fas', 'timeline']" class="mr-2 text-af-chocolat" />
-          Progression
+          {{ t('amis.detail.progression') }}
         </h3>
         <div v-if="correspondance.etat === 'declinee' || correspondance.etat === 'archivee'" class="flex items-center gap-3 p-4 rounded-lg bg-af-fond border border-af-bordure">
           <font-awesome-icon
@@ -303,7 +302,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
             :class="correspondance.etat === 'declinee' ? 'text-af-live' : 'text-af-atone-2'"
           />
           <span class="text-sm text-af-corps">
-            Cette correspondance a été {{ correspondance.etat === 'declinee' ? 'déclinée' : 'archivée' }}.
+            {{ correspondance.etat === 'declinee' ? t('amis.detail.a_ete_declinee') : t('amis.detail.a_ete_archivee') }}
           </span>
         </div>
         <div v-else class="flex items-center gap-0">
@@ -327,7 +326,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="text-xs mt-2 text-center max-w-20"
                 :class="idx <= indexEtatActuel ? 'text-af-chocolat font-medium' : 'text-af-atone-2'"
               >
-                {{ etape.label }}
+                {{ t(etape.label) }}
               </span>
             </div>
             <!-- Ligne entre les points -->
@@ -344,7 +343,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <section v-if="correspondance.resume_anonymise.ville || correspondance.resume_anonymise.periode || correspondance.resume_anonymise.criteres_communs?.length">
         <h3 class="text-lg font-semibold text-af-encre mb-4">
           <font-awesome-icon :icon="['fas', 'user-secret']" class="mr-2 text-af-chocolat" />
-          Résumé anonymisé
+          {{ t('amis.detail.resume_anonymise') }}
         </h3>
         <div class="bg-af-fond rounded-lg p-4 space-y-2">
           <p v-if="correspondance.resume_anonymise.ville" class="text-sm text-af-corps">
@@ -371,7 +370,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <section v-if="correspondance.etat === 'mutuelle' && correspondance.coordonnees_partagees">
         <h3 class="text-lg font-semibold text-af-vert mb-4">
           <font-awesome-icon :icon="['fas', 'address-book']" class="mr-2" />
-          Coordonnées partagées
+          {{ t('amis.detail.coordonnees_partagees') }}
         </h3>
         <div class="bg-af-vert/5 border border-af-vert/30 rounded-lg p-5 space-y-3">
           <a
@@ -396,7 +395,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
             class="flex items-center gap-3 group"
           >
             <font-awesome-icon :icon="['fas', 'comment-dots']" class="text-af-vert w-5" />
-            <span class="text-sm text-af-encre group-hover:text-af-vert group-hover:underline">Contacter via la messagerie interne</span>
+            <span class="text-sm text-af-encre group-hover:text-af-vert group-hover:underline">{{ t('amis.detail.contacter_messagerie') }}</span>
           </NuxtLink>
         </div>
       </section>
@@ -409,21 +408,21 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
             @click="afficherAcceptation = true"
           >
             <font-awesome-icon :icon="['fas', 'handshake']" class="mr-2" />
-            Accepter
+            {{ t('amis.detail.accepter') }}
           </button>
           <button
             class="px-6 py-2.5 bg-white text-af-live font-medium rounded-lg border border-af-live/30 hover:bg-af-live/5 transition-colors cursor-pointer"
             @click="onRefuser"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="mr-2" />
-            Refuser
+            {{ t('amis.detail.refuser') }}
           </button>
         </div>
 
         <!-- Formulaire d'acceptation inline -->
         <div v-else class="bg-af-vert/5 border border-af-vert/30 rounded-lg p-5">
           <h4 class="text-sm font-semibold text-af-vert mb-3">
-            Choisissez les coordonnées à partager :
+            {{ t('amis.detail.choisir_coordonnees') }}
           </h4>
           <div class="space-y-2 mb-4">
             <label class="flex items-center gap-3 cursor-pointer">
@@ -433,7 +432,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="w-4 h-4 accent-af-vert"
               />
               <font-awesome-icon :icon="['fas', 'envelope']" class="text-af-vert w-4" />
-              <span class="text-sm text-af-corps">Adresse e-mail</span>
+              <span class="text-sm text-af-corps">{{ t('amis.detail.email') }}</span>
             </label>
             <label class="flex items-center gap-3 cursor-pointer">
               <input
@@ -442,7 +441,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="w-4 h-4 accent-af-vert"
               />
               <font-awesome-icon :icon="['fas', 'phone']" class="text-af-vert w-4" />
-              <span class="text-sm text-af-corps">Téléphone</span>
+              <span class="text-sm text-af-corps">{{ t('amis.detail.telephone') }}</span>
             </label>
             <label class="flex items-center gap-3 cursor-pointer">
               <input
@@ -451,11 +450,11 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="w-4 h-4 accent-af-vert"
               />
               <font-awesome-icon :icon="['fas', 'comment-dots']" class="text-af-vert w-4" />
-              <span class="text-sm text-af-corps">Messagerie interne</span>
+              <span class="text-sm text-af-corps">{{ t('amis.detail.messagerie') }}</span>
             </label>
           </div>
           <p v-if="!coordonneesValides" class="text-xs text-af-live mb-3">
-            Veuillez sélectionner au moins une coordonnée.
+            {{ t('amis.detail.au_moins_une') }}
           </p>
           <div class="flex items-center gap-3">
             <button
@@ -463,13 +462,13 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
               :disabled="!coordonneesValides"
               @click="onAccepter"
             >
-              Confirmer l'acceptation
+              {{ t('amis.detail.confirmer_acceptation') }}
             </button>
             <button
               class="px-5 py-2 text-sm text-af-corps hover:text-af-encre transition-colors cursor-pointer"
               @click="afficherAcceptation = false"
             >
-              Annuler
+              {{ t('commun.actions.annuler') }}
             </button>
           </div>
         </div>
@@ -482,10 +481,10 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
         :class="estExpiree ? 'text-af-live' : 'text-af-atone-2'"
       >
         <font-awesome-icon :icon="['fas', 'clock']" class="w-4 mr-2" />
-        <span v-if="estExpiree">Expirée le {{ formaterDate(correspondance.expire_at) }}</span>
+        <span v-if="estExpiree">{{ t('amis.detail.expiree_le', { date: formaterDate(correspondance.expire_at) }) }}</span>
         <span v-else>
-          Expire le {{ formaterDate(correspondance.expire_at) }}
-          <span class="text-af-atone-2">(dans {{ joursAvantExpiration }} jour{{ joursAvantExpiration && joursAvantExpiration > 1 ? 's' : '' }})</span>
+          {{ t('amis.correspondance_carte.expire_le', { date: formaterDate(correspondance.expire_at) }) }}
+          <span class="text-af-atone-2">{{ t('amis.detail.dans_jours', joursAvantExpiration ?? 0) }}</span>
         </span>
       </div>
 
@@ -497,24 +496,24 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
           @click="afficherSignalement = true"
         >
           <font-awesome-icon :icon="['fas', 'flag']" class="mr-1" />
-          Signaler cet avis
+          {{ t('amis.retrait.signaler') }}
         </button>
 
         <div v-else class="bg-af-live/5 border border-af-live/30 rounded-lg p-5 mt-2">
-          <h4 class="text-sm font-semibold text-af-live mb-3">Signaler cet avis</h4>
+          <h4 class="text-sm font-semibold text-af-live mb-3">{{ t('amis.retrait.signaler') }}</h4>
           <div class="space-y-3">
             <select
               v-model="motifSignalement"
               class="w-full px-3 py-2 bg-white border border-af-live/30 rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
             >
               <option v-for="m in MOTIFS_SIGNALEMENT" :key="m.value" :value="m.value">
-                {{ m.label }}
+                {{ t(m.label) }}
               </option>
             </select>
             <textarea
               v-model="descriptionSignalement"
               rows="3"
-              placeholder="Description optionnelle..."
+              :placeholder="t('amis.detail.description_optionnelle')"
               class="w-full px-3 py-2 bg-white border border-af-live/30 rounded-lg text-sm text-af-corps resize-none focus:outline-none focus:ring-2 focus:ring-af-live focus:border-af-live"
             />
             <div class="flex items-center gap-3">
@@ -522,13 +521,13 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                 class="px-4 py-2 bg-af-live text-white text-sm font-medium rounded-lg hover:opacity-90 transition-colors cursor-pointer"
                 @click="onSignaler"
               >
-                Envoyer le signalement
+                {{ t('amis.retrait.envoyer_signalement') }}
               </button>
               <button
                 class="px-4 py-2 text-sm text-af-corps hover:text-af-encre transition-colors cursor-pointer"
                 @click="afficherSignalement = false"
               >
-                Annuler
+                {{ t('commun.actions.annuler') }}
               </button>
             </div>
           </div>

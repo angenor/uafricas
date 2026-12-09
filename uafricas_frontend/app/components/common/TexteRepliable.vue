@@ -117,7 +117,7 @@ const classeBouton = computed(() =>
       :class="classeBouton"
       @click="deplie = !deplie"
     >
-      {{ deplie ? 'voir moins' : 'voir plus' }}
+      {{ deplie ? $t('coquille.texte_repliable.voir_moins') : $t('coquille.texte_repliable.voir_plus') }}
     </button>
   </div>
 </template>

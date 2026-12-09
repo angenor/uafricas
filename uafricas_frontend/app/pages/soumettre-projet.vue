@@ -2,8 +2,8 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Soumettre un projet"
-        sous-titre="Présentez votre projet de développement et bénéficiez du soutien de notre communauté d'investisseurs et de partenaires africains"
+        :titre="t('projets.soumettre.titre')"
+        :sous-titre="t('projets.soumettre.sous_titre')"
         image="/images/finance_projet_banire.png"
       />
     </template>
@@ -11,13 +11,13 @@
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Financer un projet', vers: '/financer-projet' },
-          { libelle: 'Soumettre un projet' },
+          { libelle: t('projets.financer.titre'), vers: '/financer-projet' },
+          { libelle: t('projets.soumettre.titre') },
         ]"
       >
         <template #centre>
           <p v-if="!succes" class="text-base font-bold text-af-encre">
-            Étape {{ etape + 1 }} sur {{ ETAPES.length }}
+            {{ t('projets.soumettre.etape_sur', { n: etape + 1, total: ETAPES.length }) }}
           </p>
         </template>
       </AfricansFilAriane>
@@ -29,16 +29,16 @@
          remplir de nouveau. -->
     <div v-if="succes" class="rounded-[10px] border border-af-vert/30 bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-5xl text-af-vert" />
-      <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">Projet soumis</h1>
+      <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">{{ t('projets.soumettre.succes_titre') }}</h1>
       <p class="mx-auto mt-2 max-w-lg text-[14px]/[1.5] text-af-corps">
-        Il sera examiné par notre équipe avant publication. Vous serez prévenu de la décision.
+        {{ t('projets.soumettre.succes_texte') }}
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         <AfricansBouton icone="fa-solid fa-magnifying-glass" vers="/financer-projet">
-          Voir les projets
+          {{ t('projets.soumettre.voir_projets') }}
         </AfricansBouton>
         <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="recommencer">
-          Soumettre un autre projet
+          {{ t('projets.soumettre.soumettre_autre') }}
         </AfricansBouton>
       </div>
     </div>
@@ -49,10 +49,10 @@
            étapes plus haut ne doit pas obliger à ressortir de celles qu'on a
            déjà remplies. Elles restent bloquées tant que l'étape 1 n'est pas
            valide, puisque c'est la seule qui porte des champs obligatoires. -->
-      <nav class="flex flex-wrap gap-2" aria-label="Étapes du formulaire">
+      <nav class="flex flex-wrap gap-2" :aria-label="t('projets.soumettre.etapes_aria')">
         <button
           v-for="(e, i) in ETAPES"
-          :key="e.titre"
+          :key="e.cle"
           type="button"
           class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
           :class="i === etape
@@ -75,9 +75,9 @@
           </span>
           <span class="min-w-0">
             <span class="block truncate text-[14px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-encre'">
-              {{ e.titre }}
+              {{ t(`projets.soumettre.etapes.${e.cle}.titre`) }}
             </span>
-            <span class="block truncate text-[12px]/[1.3] text-af-atone">{{ e.obligatoire ? 'Obligatoire' : 'Facultatif' }}</span>
+            <span class="block truncate text-[12px]/[1.3] text-af-atone">{{ e.obligatoire ? t('commun.formulaire.obligatoire') : t('commun.formulaire.facultatif') }}</span>
           </span>
         </button>
       </nav>
@@ -91,19 +91,19 @@
       >
         <font-awesome-icon icon="fa-solid fa-clock-rotate-left" class="shrink-0 text-af-vert" />
         <span class="min-w-0 flex-1">
-          Votre saisie précédente a été retrouvée. L'image de couverture, elle, est à choisir de nouveau.
+          {{ t('projets.soumettre.brouillon_retrouve') }}
         </span>
         <button
           type="button"
           class="shrink-0 text-[14px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70"
           @click="abandonnerBrouillon"
         >
-          Repartir de zéro
+          {{ t('projets.soumettre.repartir_zero') }}
         </button>
         <button
           type="button"
           class="grid size-6 shrink-0 place-items-center text-af-atone transition hover:text-af-encre"
-          aria-label="Masquer ce message"
+          :aria-label="t('projets.soumettre.masquer_message')"
           @click="brouillonRestaure = false"
         >
           <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -122,40 +122,40 @@
         <!-- ─── 1. Le projet ─── -->
         <template v-if="etape === 0">
           <header>
-            <h2 class="text-[17px]/[1.4] font-bold">Le projet</h2>
+            <h2 class="text-[17px]/[1.4] font-bold">{{ t('projets.soumettre.etapes.projet.titre') }}</h2>
             <p class="mt-1 text-[14px]/[1.4] text-af-corps">
-              Les trois champs de cette étape sont les seuls exigés. Tout le reste peut être complété plus tard.
+              {{ t('projets.soumettre.etape_projet_aide') }}
             </p>
           </header>
 
           <AfricansChamp
             v-model="form.titre"
-            libelle="Titre du projet *"
-            placeholder="Ex : construction d'un centre de formation numérique"
+            :libelle="t('projets.soumettre.champs.titre')"
+            :placeholder="t('projets.soumettre.champs.titre_placeholder')"
           />
 
           <AfricansChamp
             v-model="form.description"
-            libelle="Description du projet *"
+            :libelle="t('projets.soumettre.champs.description')"
             type="textarea"
-            placeholder="Contexte, besoins identifiés, approche proposée…"
+            :placeholder="t('projets.soumettre.champs.description_placeholder')"
           />
 
           <div class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Objectifs du projet *</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.soumettre.champs.objectifs') }}</span>
             <div v-for="(_, index) in objectifs" :key="index" class="flex items-center gap-2">
               <span class="w-6 shrink-0 text-right text-[14px]/[1.4] text-af-atone">{{ index + 1 }}.</span>
               <input
                 v-model="objectifs[index]"
                 type="text"
-                :placeholder="`Objectif ${index + 1}`"
+                :placeholder="t('projets.soumettre.champs.objectif_n', { n: index + 1 })"
                 class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
               />
               <button
                 v-if="objectifs.length > 1"
                 type="button"
                 class="grid size-9 shrink-0 place-items-center rounded-md text-af-atone transition hover:text-af-live"
-                :aria-label="`Retirer l'objectif ${index + 1}`"
+                :aria-label="t('projets.soumettre.champs.retirer_objectif', { n: index + 1 })"
                 @click="supprimerObjectif(index)"
               >
                 <font-awesome-icon icon="fa-solid fa-trash" />
@@ -167,18 +167,18 @@
               @click="ajouterObjectif"
             >
               <font-awesome-icon icon="fa-solid fa-plus" />
-              Ajouter un objectif
+              {{ t('projets.soumettre.champs.ajouter_objectif') }}
             </button>
           </div>
 
           <div class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Image de couverture</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.soumettre.champs.couverture') }}</span>
             <div v-if="couverturePreview" class="relative w-fit">
-              <img :src="couverturePreview" alt="Aperçu de la couverture" class="h-32 w-48 rounded-[10px] border border-af-bordure object-cover" />
+              <img :src="couverturePreview" :alt="t('projets.soumettre.champs.couverture_apercu')" class="h-32 w-48 rounded-[10px] border border-af-bordure object-cover" />
               <button
                 type="button"
                 class="absolute -top-2 -right-2 grid size-6 place-items-center rounded-full bg-af-live text-xs text-white transition hover:opacity-80"
-                aria-label="Retirer l'image"
+                :aria-label="t('projets.soumettre.champs.retirer_image')"
                 @click="supprimerCouverture"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" />
@@ -191,43 +191,43 @@
               class="text-[14px]/[1.4] text-af-corps file:mr-4 file:rounded-md file:border-0 file:bg-af-chocolat file:px-4 file:py-2 file:text-[14px]/[1.4] file:font-bold file:text-white hover:file:opacity-90"
               @change="handleCouvertureChange"
             />
-            <p class="text-[12px]/[1.4] text-af-atone">5 Mo maximum.</p>
+            <p class="text-[12px]/[1.4] text-af-atone">{{ t('projets.soumettre.champs.couverture_taille') }}</p>
           </div>
         </template>
 
         <!-- ─── 2. Le porteur ─── -->
         <template v-else-if="etape === 1">
           <header>
-            <h2 class="text-[17px]/[1.4] font-bold">Le porteur</h2>
+            <h2 class="text-[17px]/[1.4] font-bold">{{ t('projets.soumettre.etapes.porteur.titre') }}</h2>
             <p class="mt-1 text-[14px]/[1.4] text-af-corps">
-              Qui porte le projet, où, et comment vous joindre.
+              {{ t('projets.soumettre.etape_porteur_aide') }}
             </p>
           </header>
 
-          <AfricansChamp v-model="form.nomOrganisation" libelle="Nom de l'organisation" placeholder="Ex : ONG Développement Durable Afrique" />
-          <AfricansChamp v-model="form.descriptionOrganisation" libelle="Description de l'organisation" type="textarea" placeholder="Présentez brièvement votre organisation…" />
-          <AfricansChamp v-model="form.siteWeb" libelle="Site web" type="url" placeholder="https://www.exemple.org" />
+          <AfricansChamp v-model="form.nomOrganisation" :libelle="t('projets.soumettre.champs.nom_organisation')" :placeholder="t('projets.soumettre.champs.nom_organisation_placeholder')" />
+          <AfricansChamp v-model="form.descriptionOrganisation" :libelle="t('projets.soumettre.champs.description_organisation')" type="textarea" :placeholder="t('projets.soumettre.champs.description_organisation_placeholder')" />
+          <AfricansChamp v-model="form.siteWeb" :libelle="t('projets.soumettre.champs.site_web')" type="url" placeholder="https://www.exemple.org" />
 
           <div class="grid gap-5 sm:grid-cols-2">
-            <AfricansChamp v-model="form.pays" libelle="Territoire" type="select">
-              <option value="">Choisir un territoire</option>
-              <option v-for="pays in paysOptions" :key="pays.value" :value="pays.value">{{ pays.label }}</option>
+            <AfricansChamp v-model="form.pays" :libelle="t('commun.general.territoire')" type="select">
+              <option value="">{{ t('projets.soumettre.champs.choisir_territoire') }}</option>
+              <option v-for="pays in paysOptions" :key="pays.value" :value="pays.value">{{ nomTerritoire(pays.value) }}</option>
             </AfricansChamp>
-            <AfricansChamp v-model="form.ville" libelle="Ville" placeholder="Ex : Dakar" />
+            <AfricansChamp v-model="form.ville" :libelle="t('projets.soumettre.champs.ville')" :placeholder="t('projets.soumettre.champs.ville_placeholder')" />
           </div>
 
           <div class="grid gap-5 sm:grid-cols-2">
-            <AfricansChamp v-model="form.contactEmail" libelle="Courriel de contact" type="email" placeholder="contact@exemple.org" />
-            <AfricansChamp v-model="form.contactTelephone" libelle="Téléphone" type="tel" placeholder="+221 77 000 00 00" />
+            <AfricansChamp v-model="form.contactEmail" :libelle="t('projets.soumettre.champs.courriel')" type="email" :placeholder="t('projets.soumettre.champs.courriel_placeholder')" />
+            <AfricansChamp v-model="form.contactTelephone" :libelle="t('projets.soumettre.champs.telephone')" type="tel" placeholder="+221 77 000 00 00" />
           </div>
         </template>
 
         <!-- ─── 3. Budget et calendrier ─── -->
         <template v-else-if="etape === 2">
           <header>
-            <h2 class="text-[17px]/[1.4] font-bold">Budget et calendrier</h2>
+            <h2 class="text-[17px]/[1.4] font-bold">{{ t('projets.soumettre.etapes.budget.titre') }}</h2>
             <p class="mt-1 text-[14px]/[1.4] text-af-corps">
-              Ce que le projet coûte, et quand il se déroule.
+              {{ t('projets.soumettre.etape_budget_aide') }}
             </p>
           </header>
 
@@ -236,34 +236,34 @@
                  des chaînes, et le coût comme la durée partent à l'API en
                  nombres. `12` deviendrait `"12"`, refusé à la désérialisation. -->
             <label class="flex flex-col gap-2">
-              <span class="text-[14px]/[1.4] text-af-atone italic">Coût total estimé</span>
+              <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.soumettre.champs.cout_total') }}</span>
               <input
                 v-model.number="form.coutTotal"
                 type="number"
                 min="0"
                 step="1000"
-                placeholder="Ex : 5000000"
+                :placeholder="t('projets.soumettre.champs.cout_total_placeholder')"
                 class="h-11 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
               />
             </label>
 
-            <AfricansChamp v-model="form.devise" libelle="Devise" type="select">
-              <option v-for="devise in DEVISES_FORM" :key="devise.value" :value="devise.value">{{ devise.label }}</option>
+            <AfricansChamp v-model="form.devise" :libelle="t('projets.soumettre.champs.devise')" type="select">
+              <option v-for="devise in DEVISES_FORM" :key="devise.value" :value="devise.value">{{ t(devise.cle) }}</option>
             </AfricansChamp>
 
             <label class="flex flex-col gap-2">
-              <span class="text-[14px]/[1.4] text-af-atone italic">Durée du projet</span>
+              <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.filtres.duree') }}</span>
               <select
                 v-model="form.dureeMois"
                 class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
               >
-                <option :value="null">Choisir une durée</option>
-                <option v-for="duree in DUREES_MOIS_FORM" :key="duree.value" :value="duree.value">{{ duree.label }}</option>
+                <option :value="null">{{ t('projets.soumettre.champs.choisir_duree') }}</option>
+                <option v-for="duree in DUREES_MOIS_FORM" :key="duree.value" :value="duree.value">{{ t(duree.cle, duree.value) }}</option>
               </select>
             </label>
 
             <label class="flex flex-col gap-2">
-              <span class="text-[14px]/[1.4] text-af-atone italic">Date de début souhaitée</span>
+              <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.soumettre.champs.date_debut') }}</span>
               <input
                 v-model="form.dateDebutSouhaitee"
                 type="date"
@@ -276,24 +276,24 @@
         <!-- ─── 4. Le détail ─── -->
         <template v-else>
           <header>
-            <h2 class="text-[17px]/[1.4] font-bold">Le détail</h2>
+            <h2 class="text-[17px]/[1.4] font-bold">{{ t('projets.soumettre.etapes.detail.titre') }}</h2>
             <p class="mt-1 text-[14px]/[1.4] text-af-corps">
-              Ce que vous en attendez, comment vous comptez y arriver, et ce qui pourrait l'en empêcher.
+              {{ t('projets.soumettre.etape_detail_aide') }}
             </p>
           </header>
 
-          <AfricansChamp v-model="form.resultatsAttendus" libelle="Résultats attendus" type="textarea" placeholder="Quels changements concrets ce projet produira-t-il ?" />
-          <AfricansChamp v-model="form.activitesProgrammees" libelle="Activités programmées" type="textarea" placeholder="Les grandes activités prévues." />
-          <AfricansChamp v-model="form.echeanciers" libelle="Échéanciers" type="textarea" placeholder="Les jalons et leurs dates." />
-          <AfricansChamp v-model="form.contributionAutonomisation" libelle="Contribution à l'autonomisation" type="textarea" placeholder="En quoi le projet rend-il les bénéficiaires plus autonomes ?" />
-          <AfricansChamp v-model="form.difficultesRisques" libelle="Difficultés et risques" type="textarea" placeholder="Ce qui pourrait compromettre le projet, et comment vous l'anticipez." />
+          <AfricansChamp v-model="form.resultatsAttendus" :libelle="t('projets.soumettre.champs.resultats')" type="textarea" :placeholder="t('projets.soumettre.champs.resultats_placeholder')" />
+          <AfricansChamp v-model="form.activitesProgrammees" :libelle="t('projets.soumettre.champs.activites')" type="textarea" :placeholder="t('projets.soumettre.champs.activites_placeholder')" />
+          <AfricansChamp v-model="form.echeanciers" :libelle="t('projets.soumettre.champs.echeanciers')" type="textarea" :placeholder="t('projets.soumettre.champs.echeanciers_placeholder')" />
+          <AfricansChamp v-model="form.contributionAutonomisation" :libelle="t('projets.soumettre.champs.autonomisation')" type="textarea" :placeholder="t('projets.soumettre.champs.autonomisation_placeholder')" />
+          <AfricansChamp v-model="form.difficultesRisques" :libelle="t('projets.soumettre.champs.risques')" type="textarea" :placeholder="t('projets.soumettre.champs.risques_placeholder')" />
         </template>
       </section>
 
       <!-- ═══ Navigation ═══ -->
       <div class="flex flex-wrap items-center gap-3">
         <AfricansBouton v-if="etape > 0" variante="secondaire" icone="fa-solid fa-arrow-left" @click="precedent">
-          Précédent
+          {{ t('commun.actions.precedent') }}
         </AfricansBouton>
 
         <AfricansBouton
@@ -302,7 +302,7 @@
           :desactive="etape === 0 && !etapeUnValide"
           @click="suivant"
         >
-          Suivant
+          {{ t('commun.actions.suivant') }}
         </AfricansBouton>
 
         <!-- Sortie anticipée. Quinze des dix-huit champs sont facultatifs :
@@ -316,7 +316,7 @@
           :tourne="loading"
           @click="surSoumission"
         >
-          Soumettre maintenant
+          {{ t('projets.soumettre.soumettre_maintenant') }}
         </AfricansBouton>
 
         <AfricansBouton
@@ -326,19 +326,19 @@
           :desactive="!isFormValid || loading"
           :tourne="loading"
         >
-          {{ loading ? 'Soumission en cours…' : 'Soumettre le projet' }}
+          {{ loading ? t('projets.soumettre.soumission_en_cours') : t('projets.soumettre.soumettre_projet') }}
         </AfricansBouton>
 
         <AfricansBouton class="ml-auto" variante="secondaire" vers="/financer-projet">
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </AfricansBouton>
       </div>
     </form>
 
     <template v-if="!succes" #rail>
-      <AfricansPanneau titre="Progression" icone="fa-solid fa-list-check">
+      <AfricansPanneau :titre="t('projets.soumettre.progression')" icone="fa-solid fa-list-check">
         <ol class="flex flex-col gap-1">
-          <li v-for="(e, i) in ETAPES" :key="e.titre">
+          <li v-for="(e, i) in ETAPES" :key="e.cle">
             <button
               type="button"
               class="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
@@ -354,27 +354,27 @@
                 <template v-else>{{ i + 1 }}</template>
               </span>
               <span class="min-w-0">
-                <span class="block text-[14px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-encre'">{{ e.titre }}</span>
-                <span class="block text-[12px]/[1.4] text-af-atone">{{ e.resume }}</span>
+                <span class="block text-[14px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-encre'">{{ t(`projets.soumettre.etapes.${e.cle}.titre`) }}</span>
+                <span class="block text-[12px]/[1.4] text-af-atone">{{ t(`projets.soumettre.etapes.${e.cle}.resume`) }}</span>
               </span>
             </button>
           </li>
         </ol>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Bon à savoir" icone="fa-solid fa-circle-info">
+      <AfricansPanneau :titre="t('projets.soumettre.bon_a_savoir.titre')" icone="fa-solid fa-circle-info">
         <ul class="flex flex-col gap-3 text-[14px]/[1.5] text-af-corps">
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-asterisk" class="mt-1 size-3 shrink-0 text-af-chocolat" />
-            Seuls le titre, la description et un objectif sont exigés. Vous pouvez envoyer dès qu'ils sont remplis.
+            {{ t('projets.soumettre.bon_a_savoir.exiges') }}
           </li>
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-eye" class="mt-1 size-3 shrink-0 text-af-chocolat" />
-            Votre projet est examiné par l'équipe avant d'être publié.
+            {{ t('projets.soumettre.bon_a_savoir.examen') }}
           </li>
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-floppy-disk" class="mt-1 size-3 shrink-0 text-af-vert" />
-            Votre saisie est conservée sur cet appareil si vous quittez la page. L'image de couverture fait exception.
+            {{ t('projets.soumettre.bon_a_savoir.brouillon') }}
           </li>
         </ul>
       </AfricansPanneau>
@@ -410,12 +410,14 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Soumettre un projet | AfricanS',
+  title: () => t('projets.soumettre.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Soumettez votre projet de développement africain et bénéficiez du soutien de notre communauté.',
+      content: () => t('projets.soumettre.meta_description'),
     },
   ],
 })
@@ -433,11 +435,12 @@ onMounted(() => {
 })
 
 // ─── Étapes ───────────────────────────────────────────────────────────────
+// Titre et résumé : `projets.soumettre.etapes.<cle>.{titre,resume}`, traduits à l'affichage.
 const ETAPES = [
-  { titre: 'Le projet', resume: 'Titre, description, objectifs, image', obligatoire: true },
-  { titre: 'Le porteur', resume: 'Organisation, lieu, contact', obligatoire: false },
-  { titre: 'Budget et calendrier', resume: 'Coût, devise, durée, date', obligatoire: false },
-  { titre: 'Le détail', resume: 'Résultats, activités, risques', obligatoire: false },
+  { cle: 'projet', obligatoire: true },
+  { cle: 'porteur', obligatoire: false },
+  { cle: 'budget', obligatoire: false },
+  { cle: 'detail', obligatoire: false },
 ] as const
 
 const etape = ref(0)
@@ -461,7 +464,10 @@ const suivant = () => allerA(etape.value + 1)
 const precedent = () => allerA(etape.value - 1)
 
 // Options pays (sans l'option "Tous les pays")
-const paysOptions = PAYS_PROJETS.filter(p => p.value !== '')
+// Territoires : nom affiché localisé, tri sur ce nom (options génériques en tête) ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysOptions = computed(() => PAYS_PROJETS.filter(p => p.value !== '').sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeTerritoires.value)))
 
 // Form state
 /**
@@ -523,7 +529,7 @@ const handleCouvertureChange = (event: Event) => {
 
   // Vérifier la taille (5 Mo max)
   if (file.size > 5 * 1024 * 1024) {
-    erreurMessage.value = 'L\'image ne doit pas dépasser 5 Mo.'
+    erreurMessage.value = t('projets.soumettre.erreurs.image_trop_lourde')
     target.value = ''
     return
   }
@@ -739,10 +745,10 @@ const surSoumission = async () => {
       etape.value = 0
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      erreurMessage.value = 'Une erreur est survenue lors de la soumission du projet.'
+      erreurMessage.value = t('projets.soumettre.erreurs.soumission_projet')
     }
   } catch (e: any) {
-    erreurMessage.value = e?.message || 'Une erreur est survenue lors de la soumission.'
+    erreurMessage.value = e?.message || t('projets.soumettre.erreurs.soumission')
   }
 }
 </script>

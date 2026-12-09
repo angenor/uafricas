@@ -14,7 +14,10 @@ const emit = defineEmits<{
   (e: 'existante', sallePriveeId?: string): void
 }>()
 
+const { t } = useI18n()
 const CODE_PATTERN = /^[A-Za-z0-9!@#$%&*?-]{4,16}$/
+/** Caractères spéciaux admis dans le code, passés en paramètre (réservés dans vue-i18n). */
+const CARACTERES_SPECIAUX = '!@#$%&*?-'
 
 const form = reactive({
   titre: '',
@@ -50,17 +53,17 @@ const handleSubmit = () => {
   const titre = form.titre.trim()
   if (titre.length < 5 || titre.length > 350) {
     form.error = true
-    form.errorMessage = 'Le titre doit contenir entre 5 et 350 caractères.'
+    form.errorMessage = t('afrolang.salle_privee_creer.erreur_titre')
     return
   }
   if (form.description.length > 1000) {
     form.error = true
-    form.errorMessage = 'La description ne peut dépasser 1000 caractères.'
+    form.errorMessage = t('afrolang.salle_privee_creer.erreur_description')
     return
   }
   if (!CODE_PATTERN.test(form.code_acces)) {
     form.error = true
-    form.errorMessage = 'Le code secret doit contenir 4 à 16 caractères (lettres, chiffres ou !@#$%&*?-).'
+    form.errorMessage = t('afrolang.salle_privee_creer.erreur_code', { caracteres: CARACTERES_SPECIAUX })
     return
   }
 
@@ -91,7 +94,7 @@ defineExpose({
   setExistante: (sallePriveeId?: string) => {
     form.loading = false
     form.error = true
-    form.errorMessage = 'Vous avez déjà une salle privée pour cette salle publique.'
+    form.errorMessage = t('afrolang.salle_privee_creer.erreur_existante')
     emit('existante', sallePriveeId)
   },
 })
@@ -109,8 +112,8 @@ watch(
        écran (`AfrolangRoom`, z-10000), qu'elle doit recouvrir. -->
   <AfricansModale
     :model-value="isOpen"
-    titre="Créer ma salle privée"
-    sous-titre="Un espace à votre initiative, accessible par un code secret."
+    :titre="$t('afrolang.salle_privee_creer.titre')"
+    :sous-titre="$t('afrolang.salle_privee_creer.sous_titre')"
     icone="fa-solid fa-lock"
     ton="chocolat"
     couche="session"
@@ -122,7 +125,7 @@ watch(
         class="flex items-center gap-3 rounded-lg border border-af-vert/20 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] font-bold text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-check" />
-        Salle privée créée avec succès !
+        {{ $t('afrolang.salle_privee_creer.succes') }}
       </p>
 
       <p
@@ -135,38 +138,39 @@ watch(
 
       <AfricansChamp
         v-model="form.titre"
-        libelle="Titre de la salle"
+        :libelle="$t('afrolang.salle_privee_creer.titre_libelle')"
         :maxlength="350"
-        placeholder="Ex : Mon cercle Wolof du soir"
-        aide="Entre 5 et 350 caractères."
+        :placeholder="$t('afrolang.salle_privee_creer.titre_placeholder')"
+        :aide="$t('afrolang.salle_privee_creer.titre_aide')"
         obligatoire
       />
 
       <div>
         <AfricansChamp
           v-model="form.code_acces"
-          libelle="Code secret"
+          :libelle="$t('afrolang.salle_privee_creer.code_libelle')"
           icone="fa-solid fa-lock"
           :maxlength="16"
           placeholder="wolof2026"
           autocomplete="off"
           obligatoire
         />
-        <p class="mt-2 text-[12px]/[1.4] text-af-atone">
-          4 à 16 caractères (lettres, chiffres ou <code>!@#$%&amp;*?-</code>).
-          Notez-le soigneusement : il n'est plus jamais affiché.
-        </p>
+        <i18n-t scope="global" keypath="afrolang.salle_privee_creer.code_aide" tag="p" class="mt-2 text-[12px]/[1.4] text-af-atone">
+          <template #caracteres>
+            <code>{{ CARACTERES_SPECIAUX }}</code>
+          </template>
+        </i18n-t>
       </div>
 
       <div>
         <AfricansChamp
           v-model="form.description"
-          libelle="Description"
+          :libelle="$t('commun.general.description')"
           type="textarea"
           :lignes="3"
           :maxlength="1000"
-          placeholder="À qui s'adresse cette salle, quand se retrouve-t-on…"
-          aide="Facultative"
+          :placeholder="$t('afrolang.salle_privee_creer.description_placeholder')"
+          :aide="$t('commun.formulaire.facultatif')"
         />
         <p class="mt-1 text-right text-[12px] text-af-atone-2">{{ form.description.length }} / 1000</p>
       </div>
@@ -178,7 +182,7 @@ watch(
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -187,7 +191,7 @@ watch(
         :tourne="form.loading"
         :icone="form.loading ? 'fa-solid fa-spinner' : 'fa-solid fa-lock'"
       >
-        {{ form.loading ? 'Création…' : 'Créer la salle privée' }}
+        {{ form.loading ? $t('afrolang.salle_privee_creer.creation') : $t('afrolang.salle_privee_creer.creer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

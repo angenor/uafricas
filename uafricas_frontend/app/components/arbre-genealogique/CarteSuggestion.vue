@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formaterScore, couleurScore, libelleStatut } from '~/mocks/matching'
+import { formaterScore, couleurScore } from '~/mocks/matching'
 import type { SuggestionCorrespondance } from '~/mocks/matching'
 
 const props = defineProps<{
@@ -12,18 +12,20 @@ const emit = defineEmits<{
   rejeter: [id: string]
 }>()
 
+const { t } = useI18n()
+
 const scorePercent = computed(() => Math.round(props.suggestion.score * 100))
 const scoreCouleur = computed(() => couleurScore(props.suggestion.score))
 
 const criteresResume = computed(() => {
   const d = props.suggestion.details_score
   const criteres = []
-  if (d.nom >= 0.8) criteres.push('Nom identique')
-  else if (d.nom >= 0.5) criteres.push('Nom similaire')
-  if (d.lieu >= 0.8) criteres.push('Même lieu')
-  else if (d.lieu >= 0.5) criteres.push('Lieu proche')
-  if (d.date >= 0.8) criteres.push('Dates compatibles')
-  if (d.genre >= 1.0) criteres.push('Même genre')
+  if (d.nom >= 0.8) criteres.push(t('arbre.suggestion.criteres.nom_identique'))
+  else if (d.nom >= 0.5) criteres.push(t('arbre.suggestion.criteres.nom_similaire'))
+  if (d.lieu >= 0.8) criteres.push(t('arbre.suggestion.criteres.meme_lieu'))
+  else if (d.lieu >= 0.5) criteres.push(t('arbre.suggestion.criteres.lieu_proche'))
+  if (d.date >= 0.8) criteres.push(t('arbre.suggestion.criteres.dates_compatibles'))
+  if (d.genre >= 1.0) criteres.push(t('arbre.suggestion.criteres.meme_genre'))
   return criteres
 })
 
@@ -55,7 +57,7 @@ const peutAgir = computed(() => {
           'bg-stone-100 text-stone-600'
         ]"
       >
-        {{ libelleStatut(suggestion.statut) }}
+        {{ t(`arbre.suggestion.statuts.${suggestion.statut}`) }}
       </span>
     </div>
 
@@ -63,7 +65,7 @@ const peutAgir = computed(() => {
     <div class="mb-3 flex items-center gap-3">
       <!-- Ma personne -->
       <div class="flex-1 rounded-lg bg-stone-50 p-2.5">
-        <p class="text-xs font-semibold text-stone-400">Mon arbre</p>
+        <p class="text-xs font-semibold text-stone-400">{{ t('arbre.mon_arbre') }}</p>
         <p class="text-sm font-bold text-stone-800">
           {{ suggestion.ma_personne.prenoms }} {{ suggestion.ma_personne.nom }}
         </p>
@@ -82,7 +84,7 @@ const peutAgir = computed(() => {
 
       <!-- Personne matchée -->
       <div class="flex-1 rounded-lg bg-[var(--color-custom-green)]/5 p-2.5">
-        <p class="text-xs font-semibold text-[var(--color-custom-green)]">Autre arbre</p>
+        <p class="text-xs font-semibold text-[var(--color-custom-green)]">{{ t('arbre.autre_arbre') }}</p>
         <p class="text-sm font-bold text-stone-800">
           {{ suggestion.personne_matchee.prenoms }} {{ suggestion.personne_matchee.nom }}
         </p>
@@ -110,19 +112,19 @@ const peutAgir = computed(() => {
         class="flex-1 rounded-lg bg-[var(--color-custom-green)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-custom-green)]/90"
         @click="emit('confirmer', suggestion.id)"
       >
-        Confirmer
+        {{ t('commun.actions.confirmer') }}
       </button>
       <button
         class="flex-1 rounded-lg border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
         @click="emit('rejeter', suggestion.id)"
       >
-        Rejeter
+        {{ t('arbre.suggestion.rejeter') }}
       </button>
     </div>
 
     <!-- Message en attente -->
     <p v-else-if="suggestion.statut === 'confirmee_de_mon_cote'" class="text-center text-xs text-amber-600">
-      En attente de confirmation de l'autre membre
+      {{ t('arbre.suggestion.attente_autre') }}
     </p>
   </div>
 </template>

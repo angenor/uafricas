@@ -61,7 +61,12 @@ export const useAppels = () => {
   const finAppel = useState<FinAppel | null>('appel:fin', () => null)
   /** Le destinataire a rejoint : met à jour le statut côté appelant. */
   const appelRepondu = useState<boolean>('appel:repondu', () => false)
-  /** Dernière erreur (ex. capacité, relation rompue). */
+  /**
+   * Dernière erreur (ex. capacité, relation rompue). Soit le message brut du
+   * serveur (français), soit une CLÉ i18n `social.appel.erreurs.*` pour les
+   * messages composés ici — ce composable est aussi appelé depuis un plugin,
+   * donc sans `t()` : l'affichage traduit la clé (`te(e) ? t(e) : e`).
+   */
   const erreurAppel = useState<string | null>('appel:erreur', () => null)
 
   const authHeaders = (): Record<string, string> => {
@@ -96,7 +101,7 @@ export const useAppels = () => {
     erreurAppel.value = null
     // Un seul appel à la fois.
     if (appelActif.value || appelEntrant.value) {
-      erreurAppel.value = 'Un appel est déjà en cours.'
+      erreurAppel.value = 'social.appel.erreurs.deja_en_cours'
       return false
     }
     try {
@@ -113,7 +118,7 @@ export const useAppels = () => {
     }
     catch (e) {
       const data = (e as { data?: { error?: string } })?.data
-      erreurAppel.value = data?.error || "Impossible de joindre ce membre pour le moment"
+      erreurAppel.value = data?.error || 'social.appel.erreurs.injoignable'
       return false
     }
   }
@@ -139,7 +144,7 @@ export const useAppels = () => {
     }
     catch {
       // L'appel a expiré ou l'appelant a raccroché entre-temps.
-      erreurAppel.value = "Cet appel n'est plus disponible."
+      erreurAppel.value = 'social.appel.erreurs.plus_disponible'
     }
   }
 

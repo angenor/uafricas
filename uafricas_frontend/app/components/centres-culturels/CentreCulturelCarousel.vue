@@ -5,6 +5,8 @@ import 'vue3-carousel/dist/carousel.css'
 defineProps<{
   images: string[]
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -20,7 +22,7 @@ defineProps<{
       <img
         class="bg-white rounded-xl h-80 md:h-96 w-full object-cover"
         :src="image"
-        alt="Culture africaine"
+        :alt="t('centres.carousel.alt')"
       />
     </Slide>
 

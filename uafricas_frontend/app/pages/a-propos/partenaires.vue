@@ -9,15 +9,15 @@
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
         <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'handshake']" class="w-4 h-4" />
-          Ensemble pour l'Afrique
+          {{ t('apropos.partenaires.badge') }}
         </div>
         <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-2xl md:text-4xl font-bold font-display transition-opacity duration-300 group-hover:opacity-0">
-            Nos Partenaires
+            {{ t('coquille.pied.partenaires') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Découvrez les organisations qui soutiennent notre mission panafricaine de développement durable.
+            {{ t('apropos.partenaires.intro') }}
           </p>
         </div>
       </div>
@@ -40,12 +40,10 @@
     <section class="max-w-7xl mx-auto px-4 md:px-8 py-12">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <h2 class="text-custom-chocolat text-2xl sm:text-3xl font-display mb-4">
-          <span class="font-bold">U</span>n réseau de partenaires engagés
+          <span class="font-bold">{{ titreReseau.charAt(0) }}</span>{{ titreReseau.slice(1) }}
         </h2>
         <p class="text-gray-600 leading-relaxed">
-          AfricanS collabore avec des organisations internationales, des entreprises et des institutions
-          partageant notre vision d'une Afrique unie et prospère. Nos partenaires contribuent activement
-          au développement culturel, économique et scientifique du continent.
+          {{ t('apropos.partenaires.texte') }}
         </p>
       </div>
 
@@ -65,13 +63,13 @@
 
       <!-- CTA -->
       <div class="text-center mt-12">
-        <p class="text-gray-600 mb-4">Vous souhaitez rejoindre notre réseau de partenaires ?</p>
+        <p class="text-gray-600 mb-4">{{ t('apropos.partenaires.rejoindre') }}</p>
         <NuxtLink
           to="/devenir-partenaire"
           class="inline-flex items-center gap-2 px-6 py-3 bg-custom-green text-white rounded-full hover:bg-custom-green/90 transition-colors shadow-md"
         >
           <font-awesome-icon :icon="['fas', 'handshake']" />
-          Devenir partenaire
+          {{ t('coquille.lateral.engager.liens.devenir_partenaire.label') }}
         </NuxtLink>
       </div>
     </section>
@@ -81,10 +79,14 @@
 <script setup lang="ts">
 import { partenaires } from '~/mocks/homepage'
 
+const { t } = useI18n()
+// Première lettre mise en gras par le gabarit, quelle que soit la langue.
+const titreReseau = computed(() => t('apropos.partenaires.reseau_titre'))
+
 useHead({
-  title: 'Nos Partenaires - AfricanS',
+  title: () => t('apropos.partenaires.titre_page'),
   meta: [
-    { name: 'description', content: 'Découvrez les partenaires de AfricanS qui soutiennent le développement durable en Afrique.' }
+    { name: 'description', content: () => t('apropos.partenaires.meta_description') }
   ]
 })
 </script>

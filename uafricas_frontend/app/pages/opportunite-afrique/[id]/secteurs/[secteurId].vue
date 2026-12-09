@@ -17,7 +17,7 @@
         <template #badges>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-sm font-bold text-white">
             <font-awesome-icon :icon="['fas', 'briefcase']" class="w-3.5 h-3.5" />
-            Secteur d'opportunité
+            {{ t('opportunite.secteur.badge') }}
           </span>
         </template>
         <template #sous-titre-icon>
@@ -35,7 +35,7 @@
           v-if="aContact"
           class="rounded-[10px] border border-af-bordure bg-white p-6"
         >
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Contacts</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.detail.contacts') }}</h2>
           <div class="space-y-3 text-sm">
             <a v-if="secteur.contact_telephone" :href="`tel:${secteur.contact_telephone}`" class="flex items-center gap-3 text-af-corps hover:text-af-vert">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-af-vert/10 text-af-vert">
@@ -64,13 +64,13 @@
             class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-af-chocolat px-4 py-2.5 text-sm font-medium text-white transition hover:bg-af-chocolat/90"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="w-3.5 h-3.5" />
-            Visiter le site web
+            {{ t('opportunite.detail.visiter_site') }}
           </a>
         </section>
 
         <!-- Réactions & partage -->
         <section class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Ce secteur vous intéresse ?</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.secteur.interesse') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="secteur_developpement"
             :objet-id="secteur.id"
@@ -86,7 +86,7 @@
             @click="showPartage = true"
           >
             <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4" />
-            Partager
+            {{ t('commun.actions.partager') }}
           </button>
         </section>
 
@@ -97,7 +97,7 @@
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
           >
             <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-3.5 h-3.5" />
-            Retour au territoire
+            {{ t('opportunite.detail.retour_territoire') }}
           </NuxtLink>
           <div class="mt-3 flex justify-center">
             <OpportuniteAfriqueContributionSignalerBouton
@@ -120,10 +120,10 @@
 
     <div v-else-if="!secteur" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'briefcase']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-corps mb-2">Secteur introuvable</h1>
-      <p class="text-af-atone mb-4">Ce secteur d'opportunité n'existe pas ou a été retiré.</p>
+      <h1 class="text-2xl font-bold text-af-corps mb-2">{{ t('opportunite.secteur.introuvable') }}</h1>
+      <p class="text-af-atone mb-4">{{ t('opportunite.secteur.introuvable_texte') }}</p>
       <NuxtLink :to="`/opportunite-afrique/${ficheId}`" class="text-af-vert hover:underline">
-        &#8592; Retour au territoire
+        &#8592; {{ t('opportunite.detail.retour_territoire') }}
       </NuxtLink>
     </div>
 
@@ -136,7 +136,7 @@
           class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
-          <span>Contribution suspendue : en cours de vérification par la modération.</span>
+          <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Description -->
@@ -145,7 +145,7 @@
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-vert/10 text-af-vert">
               <font-awesome-icon :icon="['fas', 'circle-info']" class="w-4 h-4" />
             </span>
-            Présentation du secteur
+            {{ t('opportunite.secteur.presentation') }}
           </h2>
           <p class="whitespace-pre-line leading-relaxed text-af-corps">{{ secteur.description }}</p>
         </section>
@@ -156,7 +156,7 @@
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book']" class="w-4 h-4" />
             </span>
-            Références utiles
+            {{ t('opportunite.secteur.references') }}
           </h2>
           <p class="whitespace-pre-line leading-relaxed text-af-corps">{{ secteur.references_utiles }}</p>
         </section>
@@ -166,7 +166,7 @@
       <OpportuniteAfriquePartagerElementModal
         :is-open="showPartage"
         :titre="secteur.nom"
-        type-label="le secteur"
+        :type-label="t('opportunite.secteur.type_label')"
         type-objet="secteur_developpement"
         :objet-id="secteur.id"
         :est-connecte="userStore.isAuthenticated"
@@ -182,6 +182,7 @@ definePageMeta({ layout: false })
 import { useOpportuniteAfrique, type SecteurOpportuniteAPI } from '~/composables/useOpportuniteAfrique'
 import { useUserStore } from '~/stores/user'
 
+const { t } = useI18n()
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -203,9 +204,9 @@ const aContact = computed(() =>
 )
 
 const filAriane = computed(() => [
-  { libelle: 'Opportunités en Afrique', vers: '/opportunite-afrique' },
-  { libelle: 'Territoire', vers: `/opportunite-afrique/${ficheId}` },
-  { libelle: secteur.value?.nom || 'Secteur' },
+  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
+  { libelle: secteur.value?.nom || t('opportunite.secteur.secteur') },
 ])
 
 // ── SEO / Open Graph (aperçu lors du partage sur les réseaux sociaux) ──
@@ -213,12 +214,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/opportunite-afrique/${ficheId}/secteurs/${secteurId}`
 const imageOg = computed(() => (secteur.value?.image_url ? resoudreUrlImage(secteur.value.image_url) : ''))
 const descriptionOg = computed(() =>
-  (secteur.value?.description || `Secteur d'opportunité ${secteur.value?.nom ?? ''}`).slice(0, 200),
+  (secteur.value?.description || t('opportunite.secteur.og_description', { nom: secteur.value?.nom ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!secteur.value) return {}
-  const titre = `${secteur.value.nom}, Secteur d'opportunité | AfricanS`
+  const titre = t('opportunite.secteur.titre_page', { nom: secteur.value.nom })
   return {
     title: titre,
     meta: [

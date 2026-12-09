@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Challenge complete",
+    "duel_joue": "Your duel game is done",
+    "interrompue": "Game interrupted",
+    "terminee": "Game over",
+    "prime_defi": "The score earned includes the challenge completion bonus.",
+    "duel_rien": "In a duel, answers earn nothing: the duel's result is what counts.",
+    "entrainement": "This was a practice game: it earns no score.",
+    "bonnes_reponses": "Correct answers",
+    "score_gagne": "Score earned",
+    "rang_championship": "You are {rang} in the Championship.",
+    "suffixe_premier": "st",
+    "detail_reponses": "Answer breakdown",
+    "classement_defi": "See the challenge ranking",
+    "retour_activites": "Back to activities",
+    "retour_module": "Back to the module",
+    "voir_duel": "See the duel",
+    "mes_duels": "My duels",
+    "rejouer": "Play again",
+    "issue": {
+      "bonne": "correct answer",
+      "mauvaise": "wrong answer",
+      "sans_reponse": "no answer",
+      "injouable": "question skipped"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Photo battle",
+    "photos": "no photos | {n} photo | {n} photos",
+    "dans_jours": "in {n} days",
+    "dans_heures": "in {n}h",
+    "echeance_appel": "Submissions until voting opens, {delai}",
+    "echeance_vote": "Results {delai}",
+    "jury_delibere": "The jury is deliberating",
+    "resultats_publies": "Results published",
+    "annule": "Contest cancelled"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Call for entries",
+      "vote": "Voting open",
+      "deliberation": "Jury deliberation",
+      "resultats": "Results",
+      "annule": "Cancelled"
+    },
+    "participation": {
+      "en_attente": "Awaiting review",
+      "publiee": "Published",
+      "rejetee": "Declined",
+      "retiree": "Withdrawn",
+      "suspendue": "Suspended after reports"
+    }
+  },
+  "defi": {
+    "du_jour": "Daily challenge",
+    "de_la_semaine": "Weekly challenge"
+  },
+  "carte_defi": {
+    "epreuves_reste": "{n} questions · ends in {reste}",
+    "termine": "Done: {resultat}, +{score} score.",
+    "meme_serie": "The same set for everyone, one attempt only.",
+    "reprendre": "Resume",
+    "relever": "Take the challenge",
+    "voir_classement": "See the ranking"
+  },
+  "duree": {
+    "terminee": "ended",
+    "jours_heures": "{j}d {h}h",
+    "heures_minutes": "{h}h {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "st",
+      "un": "st",
+      "deux": "nd",
+      "trois": "rd",
+      "autre": "th"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Your browser cannot play this audio clip.",
+    "media_erreur": "This media won't load.",
+    "passer": "Skip this question"
+  },
+  "carte_module": {
+    "epreuves": "no questions | {n} question | {n} questions",
+    "bientot": "Coming soon"
+  },
+  "championship": {
+    "bulle_vide": "No players yet · click to view",
+    "bulle": "{rang} · score {score} · {joueurs}",
+    "joueurs": "no players | {nb} player | {nb} players",
+    "onglet_membres": "All members",
+    "onglet_pays": "Territories",
+    "echec_classement": "This ranking cannot be loaded right now.",
+    "echec_championship": "The Championship cannot be loaded right now.",
+    "titre": "Pan-African Championship",
+    "periode": "from {debut} to {fin}",
+    "terminee": "(ended)",
+    "en_cours": "(ongoing)",
+    "aucune_saison": "No season for now",
+    "aucune_saison_texte": "You can play: your score adds to your total. It will count for the Championship as soon as the next season opens.",
+    "archive": "No season is running: this ranking is an archive.",
+    "sans_pays": "Your profile has no territory: you appear in the all-members ranking, but you are not playing for any territory.",
+    "affichage": "View",
+    "carte": "Map",
+    "choisissez_pays": "Choose a territory to see its rank, its best players, and play on it.",
+    "score_pays": "A territory's score is that of its best players: a small territory can beat a large one.",
+    "aucun_joueur": "No players yet",
+    "votre_position": "Your position",
+    "personne": "Nobody has scored this season yet. Play a game to open the ranking.",
+    "pages": "Ranking pages",
+    "legende": "Legend"
+  },
+  "concours_en_cours": {
+    "titre": "Ongoing contests",
+    "tous": "All contests",
+    "deposez": "submit your photo",
+    "votez": "vote"
+  },
+  "titre_page": "{titre} | Activities | AfricanS",
+  "activites": "Activities",
+  "concours_liste": {
+    "titre": "Contests",
+    "echec": "The contests could not be loaded.",
+    "intro": "Submit your photo, then judge the others two by two, without knowing who took them. The community's votes decide the podium.",
+    "en_cours": "Ongoing",
+    "aucun": "No contests open right now. Come back soon!",
+    "termines": "Finished"
+  },
+  "concours_page": {
+    "echec_relecture": "The contest could not be reloaded.",
+    "titre_page": "{titre} | Contests | AfricanS",
+    "titre_page_defaut": "Contests | AfricanS",
+    "og_defaut": "AfricanS contest",
+    "confirmer_retrait": "Withdraw your photo from this contest?",
+    "introuvable": "This contest cannot be found.",
+    "depots_jusqu": "Submissions until {date}",
+    "vote_jusqu": "Voting until {date}",
+    "photos_publiees": "no photos published | {n} photo published | {n} photos published",
+    "annule_motif": "This contest has been cancelled: {motif}.",
+    "annule": "This contest has been cancelled.",
+    "recompense": "Published photos have received their participation reward.",
+    "ma_photo": "My photo",
+    "motif": "Reason: {motif}",
+    "remplacer": "Replace",
+    "plus_de_depot": "You can no longer submit a photo to this contest.",
+    "connexion_depot": "Log in to submit your photo.",
+    "reglement": "Rules",
+    "connexion_vote": "Voting is open: log in to judge the photos.",
+    "se_connecter_voter": "Log in to vote",
+    "classement": "Ranking",
+    "les_photos": "The photos",
+    "anonymes": "Authors stay anonymous and the order changes on every visit until the results."
+  },
+  "confrontation": {
+    "plafond": "You have cast all your votes.",
+    "toutes_vues": "You have judged every pair.",
+    "merci": "Thank you! Come back when voting closes to see the podium.",
+    "question": "Which photo do you prefer?",
+    "votes": "0 votes | {n} vote | {n} votes",
+    "sur": "out of {max}",
+    "choisir_gauche": "Choose the left photo",
+    "choisir_droite": "Choose the right photo",
+    "sans_legende": "No caption",
+    "je_prefere": "I prefer this",
+    "clavier": "Keyboard: ← for the left photo, → for the right one.",
+    "echec_chargement": "The vote could not be loaded.",
+    "echec_vote": "Your vote could not be saved."
+  },
+  "correction": {
+    "pays_attendu": "Expected territory:",
+    "voir_origine": "See the original content",
+    "bonne": "Correct answer",
+    "mauvaise": "Wrong answer",
+    "injouable": "Question skipped, it does not count",
+    "temps_ecoule": "Time's up"
+  },
+  "decouverte": {
+    "titre": "What are Activities?",
+    "sous_titre": "Play, learn, help your territory win",
+    "intro": "{activites} turn what the platform publishes (proverbs, fact-checked misconceptions, territory profiles, languages) into {epreuves}: a question, a few options, an explanation. You play them against the clock, alone, every day or against a friend.",
+    "activites": "Activities",
+    "epreuves": "questions",
+    "rapporte_titre": "What you earn",
+    "rapporte": "Every correct answer earns {score}, which counts for you and for your territory in the Championship. Your achievements earn you reputation and distinctions shown on your profile.",
+    "score_jeu": "game score",
+    "pas_engagement": "The game does not give engagement points and does not change your member status: those come from likes, shares and gifts received.",
+    "facons": {
+      "partie": {
+        "titre": "A game",
+        "texte": "Ten questions from one module, against the clock."
+      },
+      "defis": {
+        "titre": "Challenges",
+        "texte": "The daily and the weekly challenge: the same set for everyone, one attempt only."
+      },
+      "duels": {
+        "titre": "Duels",
+        "texte": "Challenge a friend, asynchronously or live, on the same set."
+      },
+      "championship": {
+        "titre": "The Championship",
+        "texte": "Your score lifts your territory up the map of Africa, season after season."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Replace my photo",
+    "deposer_titre": "Submit my photo",
+    "photo_formats": "Photo (JPEG, PNG or WebP)",
+    "apercu_alt": "Preview of the selected photo",
+    "choisissez": "Choose a photo you took yourself",
+    "legende": "Caption",
+    "legende_placeholder": "My grandmother's dish, in Kumasi",
+    "relecture": "Your photo will be reviewed by the team before it is published. You will be notified of the decision.",
+    "envoyer_relecture": "Send for review",
+    "deposer": "Submit",
+    "echec": "Your photo could not be sent."
+  },
+  "duel_direct": {
+    "manche": "Round {rang} of {sur}",
+    "salle": "Duel room",
+    "vous": "You",
+    "deconnecte": "{nom} seems to be disconnected. If they don't come back in time, you win by forfeit.",
+    "depart_dans": "Starting in",
+    "attente_de": "Waiting for {nom}…",
+    "commence": "The duel starts as soon as you are both here.",
+    "tous_deux": "You have both answered: correcting…",
+    "reponse_envoyee": "Answer sent. Waiting for {nom}…",
+    "deja_repondu": "{nom} has already answered.",
+    "resultat_dans": "Result in {n}s",
+    "suivante_dans": "Next round in {n}s",
+    "pas_de_reponse": "no answer",
+    "juste": "correct",
+    "faux": "wrong",
+    "salle_muette": "The room isn't responding: retrying in a moment.",
+    "echec_reponse": "Your answer could not be sent."
+  },
+  "duel_page": {
+    "votre_adversaire": "Your opponent",
+    "titre_page": "Duel against {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Live duel: waiting for {nom}. They have a few minutes to accept.",
+      "direct_defie": "{nom} is challenging you live.",
+      "attente_reponse": "Waiting for {nom}'s reply.",
+      "defie": "{nom} is challenging you.",
+      "joue": "You have played. The result will come in once {nom} has played, or at the deadline.",
+      "a_vous": "Your turn."
+    },
+    "introuvable": "This duel cannot be found.",
+    "duel": "Duel",
+    "duel_contre": "Duel against {nom}",
+    "en_direct": "Live",
+    "amical": "Friendly duel: today's number of counted duels has been reached, this one earns nothing.",
+    "annuler_defi": "Cancel the challenge",
+    "transformer": "Switch to an asynchronous duel",
+    "reprendre_partie": "Resume my game",
+    "jouer_partie": "Play my game",
+    "en_duree": "in {duree}",
+    "pas_joue": "Did not play in time.",
+    "gain": "This duel earns you {gain} score."
+  },
+  "fiche_pays": {
+    "pays": "Territory",
+    "rang": "Rank",
+    "score": "Score",
+    "joueurs": "Players",
+    "aucun_joueur": "No players yet for this territory: be the first to lift it up.",
+    "jouer_sur": "Play on this territory",
+    "pas_assez": "Not enough questions on this territory yet for a full game."
+  },
+  "galerie": {
+    "aucune": "No photos published yet.",
+    "photo_alt": "Contest photo",
+    "hors_classement": "Unranked",
+    "duels": "0 head-to-heads | {n} head-to-head | {n} head-to-heads"
+  },
+  "hub": {
+    "titre_page": "Activities | AfricanS",
+    "echec_chargement": "Activities cannot be loaded right now.",
+    "sous_titre": "Play, learn, help your territory win",
+    "serie_jours": "0-day streak | {n}-day streak | {n}-day streak",
+    "duels_amis": "Duels with friends",
+    "duels_attente": "{duels} waiting for you. | {duels} is waiting for you. | {duels} are waiting for you.",
+    "duels": "0 duels | {n} duel | {n} duels",
+    "duels_accroche": "The same set, each whenever they like: the best one wins.",
+    "tout_classement": "Full ranking",
+    "personne_saison": "Nobody has scored this season yet. Be the first.",
+    "vous_etes": "You are {rang} with a score of {score}.",
+    "choisissez_module": "Choose a module",
+    "une_partie": "A game is a series of timed questions. Every correct answer earns game score.",
+    "bientot": "Activities are opening soon.",
+    "envoye_amical": "Challenge sent, as a friendly duel (daily limit reached)."
+  },
+  "invitation_duel": {
+    "titre": "Live duel",
+    "vous_defie": "{nom} is challenging you right now on the same question.",
+    "plus_acceptable": "This duel can no longer be accepted."
+  },
+  "duel": {
+    "refuser": "Decline",
+    "accepter": "Accept",
+    "membre": "Member",
+    "resultat": {
+      "nul": "Draw",
+      "sans_vainqueur": "No winner",
+      "gagne_forfait": "Won by forfeit",
+      "victoire": "Victory",
+      "perdu_forfait": "Lost by forfeit",
+      "defaite": "Defeat",
+      "refuse": "Declined",
+      "annule": "Cancelled",
+      "expire": "Expired"
+    }
+  },
+  "liste_duels": {
+    "amical": "friendly, no gain",
+    "en_direct": "live",
+    "rejoindre_salle": "Join the room",
+    "reprendre": "Resume",
+    "jouer": "Play",
+    "attente_reponse": "Awaiting reply",
+    "attente_jeu": "Waiting for their game",
+    "groupes": {
+      "a_repondre": "You've been challenged",
+      "a_jouer": "Your turn",
+      "en_attente": "Pending",
+      "termines": "Finished"
+    },
+    "aucun_termine": "No finished duels yet.",
+    "plus_que": "{duree} left"
+  },
+  "mes_activites": {
+    "titre_page": "My activities | AfricanS",
+    "cadre": {
+      "libre": "Game",
+      "entrainement": "Practice",
+      "defi": "Challenge",
+      "duel": "Duel"
+    },
+    "origine": {
+      "parties": "Games",
+      "defis": "Challenges",
+      "duels": "Duels"
+    },
+    "tous_modules": "All modules",
+    "echec": "Your activities cannot be loaded right now.",
+    "echec_historique": "Could not load the history.",
+    "mon_compte": "My account",
+    "titre": "My activities",
+    "intro": "Your game score, your place in the Championship and your game history.",
+    "echec_court": "Could not load your activities.",
+    "voir_championship": "See the Championship",
+    "mes_distinctions": "My distinctions",
+    "distinctions": "Distinctions",
+    "distinctions_texte": "They earn no points: they show what you have achieved in the game, on your profile.",
+    "pas_joue": "You haven't played yet",
+    "pas_joue_texte": "A game takes a few minutes. Every correct answer earns score and lifts your territory.",
+    "par_module": "By module",
+    "aucun_module": "No module score yet.",
+    "par_origine": "By source",
+    "primes": "Challenge and duel bonuses are not tied to any module.",
+    "historique": "History",
+    "interrompue": "interrupted",
+    "pages": "History pages"
+  },
+  "mes_duels": {
+    "echec": "Could not load your duels.",
+    "envoye": "Challenge sent.",
+    "envoye_amical": "Challenge sent. You have reached today's number of counted duels: this one will be friendly, with no gain.",
+    "quotas": "{n} counted duels today out of {plafond}; beyond that, duels are friendly. | {n} counted duel today out of {plafond}; beyond that, duels are friendly. | {n} counted duels today out of {plafond}; beyond that, duels are friendly."
+  },
+  "mes_participations": {
+    "titre": "My contest photos",
+    "motif": "reason: {motif}",
+    "place": "place",
+    "taux": "{taux}% of head-to-heads won"
+  },
+  "minuteur": {
+    "restantes": "0 seconds left | {n} second left | {n} seconds left",
+    "secondes": "{n}s"
+  },
+  "module_page": {
+    "echec_chargement": "This module cannot be loaded right now.",
+    "echec_lancement": "The game could not be started.",
+    "ferme_titre": "This module is not open for play",
+    "ferme_texte": "It doesn't exist, or its activities are closed for now.",
+    "voir_activites": "See activities",
+    "a_jouer": "No questions to play. A game strings ten together, each against the clock. | {n} question to play. A game strings ten together, each against the clock. | {n} questions to play. A game strings ten together, each against the clock.",
+    "preparation": "Getting ready…",
+    "jouer_partie": "Play a game",
+    "retour_a": "Back to {module}",
+    "comment": "How it works",
+    "regle_temps": "Each question is timed. Running out of time counts as no answer.",
+    "regle_correction": "After each answer, you see the correct answer and its explanation.",
+    "regle_score": "A question only earns score the first time you answer it.",
+    "tout_joue": "You've played everything",
+    "entrainement_texte": "You have already answered every question in this module. You can start a {entrainement} game: it reuses questions you've seen and {aucun_score}.",
+    "entrainement": "practice",
+    "aucun_score": "earns no score",
+    "plus_tard": "Later",
+    "s_entrainer": "Practise"
+  },
+  "panneau_activites": {
+    "titre": "Activities",
+    "testez": "Test your knowledge: no questions are waiting for you. | Test your knowledge: {n} question is waiting for you. | Test your knowledge: {n} questions are waiting for you.",
+    "bientot": "Questions for this module are coming soon.",
+    "jouer": "Play"
+  },
+  "panneau_concours": {
+    "titre": "Contests"
+  },
+  "partie": {
+    "partie": "Game",
+    "echec_suivante": "Could not load the next question.",
+    "echec_reponse": "Your answer could not be saved.",
+    "introuvable": "This game cannot be found.",
+    "epreuve_sur": "Question {rang} of {sur}",
+    "entrainement": "Practice, no score",
+    "reprise": "The previous question was left unanswered: it has been counted as such.",
+    "voir_bilan": "See the summary",
+    "suivante": "Next question"
+  },
+  "podium": {
+    "titre": "Podium",
+    "alt_photo": "Photo ranked {rang}",
+    "jury": "Chosen by the jury",
+    "taux": "{taux}% of {duels} head-to-heads won"
+  },
+  "proposer_duel": {
+    "titre": "Challenge a friend",
+    "intro": "You play the same set, each whenever you like. The result comes in once you have both played.",
+    "qui": "Who do you want to challenge?",
+    "chargement_amis": "Loading your friends…",
+    "aucun_ami": "You can only challenge a friend, and you don't have any yet.",
+    "trouver_membres": "Find members",
+    "ami_a_defier": "Friend to challenge",
+    "module": "Which module?",
+    "comment": "How?",
+    "lancer": "Send the challenge",
+    "modes": {
+      "differe": {
+        "titre": "Asynchronous",
+        "detail": "each plays whenever they like, within 48 hours."
+      },
+      "direct": {
+        "titre": "Live",
+        "detail": "at the same time, on the same question. Your friend has a few minutes to accept."
+      }
+    },
+    "echec": "The challenge could not be sent."
+  },
+  "regles_vote": {
+    "titre": "How is the ranking decided?",
+    "paires": "Each voter sees two photos at a time, without their author, and picks the one they prefer. Never their own, never the same pair twice.",
+    "classement": "The ranking follows the share of head-to-heads each photo wins. A photo shown too rarely is ranked after the others, off the podium.",
+    "exclus": "Votes that don't count: those from an account created after voting opened, an account with an unverified email address or a suspended account, and any vote cast less than one second after the pair appears.",
+    "decompte": "No tally is visible before closing: neither yours nor anyone else's."
+  },
+  "reponse_carte": {
+    "ou_liste": "Or choose from the list",
+    "selectionnez": "Select a territory",
+    "vous_avez_designe": "you picked",
+    "votre_choix": "Your choice:",
+    "touchez": "Tap a territory on the map.",
+    "bulle_attendu": "The expected territory",
+    "bulle_close": "Question closed",
+    "bulle_toucher": "Tap to select"
+  },
+  "reponse_ordre": {
+    "consigne": "Drag the items, or use the arrows on each row.",
+    "monter": "Move {texte} up",
+    "descendre": "Move {texte} down",
+    "valider": "Confirm this order"
+  },
+  "reponse_paires": {
+    "vous": "(you: {texte})",
+    "consigne": "Tap an item on the left, then its match on the right. Tap a pair to undo it.",
+    "elements": "Items to match",
+    "correspondants": "Matches",
+    "compte": "{n} / {total} pairs",
+    "valider": "Confirm the pairs"
+  },
+  "resultats_defi": {
+    "defi": "Challenge",
+    "titre_jour": "Challenge of {jour}",
+    "titre_semaine": "Challenge for the week of {jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "The challenge could not be started.",
+    "introuvable": "This challenge cannot be found.",
+    "participants": "no participants | {nb} participant | {nb} participants",
+    "se_termine": "ends in {duree}",
+    "votre_resultat": "Your result: {resultat} in {duree}, out of {n} participants. | Your result: {resultat} in {duree}, out of {n} participant. | Your result: {resultat} in {duree}, out of {n} participants.",
+    "classement": "Challenge ranking",
+    "personne": "Nobody has completed this challenge yet."
+  },
+  "resume_joueur": {
+    "score_total": "Total score",
+    "saison": "Season",
+    "rang_saison": "Season rank",
+    "jours_suite": "Day streak",
+    "vous_jouez_pour": "You play for {pays}.",
+    "gain_fige": "What you have already won stays with the territory you had at the time.",
+    "aucun_pays": "Your profile has no territory: you are not playing for any territory in the Championship.",
+    "completer_profil": "Complete my profile",
+    "aucune_saison": "No season is running: your score adds to your total, without a ranking."
+  },
+  "signaler_epreuve": {
+    "titre": "Report this question",
+    "signalee": "Question reported",
+    "merci": "Thank you. The team will review this question.",
+    "motifs": {
+      "reponse_erronee": "The answer given as correct is wrong",
+      "enonce_ambigu": "The question is ambiguous or poorly worded",
+      "contenu_deplace": "The content is inappropriate",
+      "autre": "Other"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Photo reported",
+    "titre": "Report this photo",
+    "signalee": "Reported",
+    "motifs": {
+      "inapproprie": "Shocking or inappropriate content",
+      "mineur": "Shows an identifiable minor",
+      "hors_sujet": "Off topic",
+      "plagiat": "Photo not taken by its author",
+      "autre": "Other reason"
+    }
+  },
+  "signalement": {
+    "echec": "The report could not be sent."
+  },
+  "tableau_classement": {
+    "vide": "Nobody has a score here yet.",
+    "vous": "(you)"
+  }
+}

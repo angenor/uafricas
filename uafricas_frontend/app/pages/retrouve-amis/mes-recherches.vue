@@ -4,6 +4,8 @@ definePageMeta({ layout: false })
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 const { listerAvis, cloturerAvis, supprimerAvis } = useRetrouvAmis()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const avisListe = ref<any[]>([])
 const chargement = ref(false)
@@ -12,11 +14,12 @@ const page = ref(1)
 const parPage = ref(9)
 const total = ref(0)
 
+// `libelle` = clé de traduction
 const optionsEtat = [
-  { valeur: 'tous', libelle: 'Tous les etats' },
-  { valeur: 'actif', libelle: 'Actifs' },
-  { valeur: 'cloture', libelle: 'Clotures' },
-  { valeur: 'suspendu', libelle: 'Suspendus' },
+  { valeur: 'tous', libelle: 'amis.etats_avis.tous' },
+  { valeur: 'actif', libelle: 'amis.mes_recherches.actifs' },
+  { valeur: 'cloture', libelle: 'amis.mes_recherches.clotures' },
+  { valeur: 'suspendu', libelle: 'amis.mes_recherches.suspendus' },
 ]
 
 const totalPages = computed(() => Math.ceil(total.value / parPage.value))
@@ -119,16 +122,26 @@ const badgeCouleur = (etat: string): string => {
 
 const labelRelation = (type: string | null, autre: string | null): string | null => {
   if (!type) return null
+  if (type === 'autre') return autre ? t('amis.formulaire.autre_precision', { precision: autre }) : t('amis.relations.autre')
   const map: Record<string, string> = {
-    amis_enfance: 'Amis d\'enfance',
-    amis_ecole: 'Amis d\'ecole',
-    collegue: 'Collegue',
-    connaissance: 'Connaissance',
-    frere_soeur: 'Frere / Soeur',
-    parent: 'Parent',
-    autre: autre ? `Autre : ${autre}` : 'Autre',
+    amis_enfance: 'amis.relations.amis_enfance',
+    amis_ecole: 'amis.relations.amis_ecole',
+    collegue: 'amis.relations.collegue',
+    connaissance: 'amis.relations.connaissance',
+    frere_soeur: 'amis.relations.frere_soeur',
+    parent: 'amis.relations.parent',
   }
-  return map[type] ?? type
+  return map[type] ? t(map[type]) : type
+}
+
+/** Libellé traduit de l'état d'un avis (valeur brute si inconnue). */
+const libelleEtat = (etat: string): string => {
+  const map: Record<string, string> = {
+    actif: 'amis.etats_avis.actif',
+    cloture: 'amis.etats_avis.cloture',
+    suspendu: 'amis.etats_avis.suspendu',
+  }
+  return map[etat] ? t(map[etat]) : etat
 }
 
 onMounted(() => {
@@ -146,8 +159,8 @@ onMounted(() => {
       <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
            existait déjà. -->
       <AfricansBandeauModule
-        titre="Mes recherches"
-        sous-titre="Suivez l'état de vos avis de recherche et gérez-les facilement."
+        :titre="t('amis.nav.mes_recherches')"
+        :sous-titre="t('amis.mes_recherches.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -157,12 +170,12 @@ onMounted(() => {
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Mes recherches' },
+          { libelle: t('amis.nav.mes_recherches') },
         ]"
       >
         <template #action>
           <AfricansBouton vers="/retrouve-amis/nouveau" icone="fa-solid fa-plus">
-            Nouvel avis
+            {{ t('amis.nav.nouvel_avis') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -173,7 +186,7 @@ onMounted(() => {
         <div class="bg-white rounded-lg shadow-sm border border-af-bordure p-3 mb-6">
           <div class="flex items-center gap-3">
             <label for="filtre-etat" class="text-sm font-medium text-af-corps shrink-0">
-              Etat :
+              {{ t('amis.mes_recherches.etat') }}
             </label>
             <select
               id="filtre-etat"
@@ -182,7 +195,7 @@ onMounted(() => {
               @change="onFiltrerEtat(($event.target as HTMLSelectElement).value)"
             >
               <option v-for="opt in optionsEtat" :key="opt.valeur" :value="opt.valeur">
-                {{ opt.libelle }}
+                {{ t(opt.libelle) }}
               </option>
             </select>
           </div>
@@ -199,17 +212,17 @@ onMounted(() => {
             <font-awesome-icon :icon="['fas', 'users-slash']" class="text-3xl" />
           </div>
           <h3 class="text-xl font-semibold text-af-corps mb-2">
-            Vous n'avez pas encore d'avis de recherche
+            {{ t('amis.mes_recherches.vide_titre') }}
           </h3>
           <p class="text-af-atone mb-6">
-            Commencez par deposer un avis pour retrouver un proche perdu de vue.
+            {{ t('amis.mes_recherches.vide_texte') }}
           </p>
           <NuxtLink
             to="/retrouve-amis/nouveau"
             class="inline-flex items-center gap-2 px-6 py-3 bg-af-chocolat text-white font-semibold rounded-lg hover:opacity-90 transition-colors"
           >
             <font-awesome-icon :icon="['fas', 'plus']" />
-            Creer un avis de recherche
+            {{ t('amis.hero.creer_avis') }}
           </NuxtLink>
         </div>
 
@@ -231,7 +244,7 @@ onMounted(() => {
                 >
                 <div v-else class="w-full h-full flex flex-col items-center justify-center text-af-atone-2">
                   <font-awesome-icon :icon="['fas', 'user']" class="text-5xl mb-2" />
-                  <span class="text-xs text-af-atone-2">Photo non disponible</span>
+                  <span class="text-xs text-af-atone-2">{{ t('amis.photo_indisponible') }}</span>
                 </div>
               </div>
 
@@ -244,7 +257,7 @@ onMounted(() => {
                     class="shrink-0 ml-2 px-2.5 py-0.5 text-xs font-medium rounded-full capitalize"
                     :class="badgeCouleur(avis.etat)"
                   >
-                    {{ avis.etat }}
+                    {{ libelleEtat(avis.etat) }}
                   </span>
                 </div>
 
@@ -257,7 +270,7 @@ onMounted(() => {
                 <!-- Genre -->
                 <p v-if="avis.genre_recherche" class="text-sm text-af-atone mb-1">
                   <font-awesome-icon :icon="['fas', 'user']" class="mr-1" />
-                  {{ avis.genre_recherche === 'homme' ? 'Homme' : 'Femme' }}
+                  {{ avis.genre_recherche === 'homme' ? t('amis.genres.homme') : t('amis.genres.femme') }}
                 </p>
 
                 <!-- Lieu -->
@@ -285,7 +298,7 @@ onMounted(() => {
                     target="_blank"
                   >
                     <font-awesome-icon :icon="['fas', 'globe']" class="mr-1" />
-                    Avis public
+                    {{ t('amis.mes_recherches.avis_public') }}
                     <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="ml-1" />
                   </NuxtLink>
                 </div>
@@ -293,40 +306,40 @@ onMounted(() => {
                 <!-- Date -->
                 <p class="text-xs text-af-atone-2 mb-3">
                   <font-awesome-icon :icon="['fas', 'clock']" class="mr-1" />
-                  {{ new Date(avis.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) }}
+                  {{ formaterDate(avis.created_at) }}
                 </p>
 
                 <!-- Boutons d'action -->
                 <div class="flex items-center gap-1.5 pt-3 border-t border-af-bordure">
                   <button
                     class="flex-1 px-3 py-2 text-xs font-medium text-af-chocolat bg-af-chocolat/5 rounded-lg hover:bg-af-chocolat/10 transition-colors cursor-pointer text-center"
-                    title="Voir l'avis public"
+                    :title="t('amis.mes_recherches.voir_avis_public')"
                     @click="onVoir(avis.slug)"
                   >
                     <font-awesome-icon :icon="['fas', 'eye']" class="mr-1" />
-                    Voir
+                    {{ t('commun.actions.voir') }}
                   </button>
                   <button
                     v-if="avis.etat === 'actif'"
                     class="flex-1 px-3 py-2 text-xs font-medium text-af-chocolat bg-af-chocolat/5 rounded-lg hover:bg-af-chocolat/10 transition-colors cursor-pointer text-center"
-                    title="Modifier l'avis"
+                    :title="t('amis.mes_recherches.modifier_avis')"
                     @click="onModifier(avis.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'pen']" class="mr-1" />
-                    Modifier
+                    {{ t('commun.actions.modifier') }}
                   </button>
                   <button
                     v-if="avis.etat === 'actif'"
                     class="flex-1 px-3 py-2 text-xs font-medium text-af-chocolat bg-af-chocolat/5 rounded-lg hover:bg-af-chocolat/10 transition-colors cursor-pointer text-center"
-                    title="Cloturer l'avis"
+                    :title="t('amis.mes_recherches.cloturer_avis')"
                     @click="onDemanderCloture(avis.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'circle-xmark']" class="mr-1" />
-                    Cloturer
+                    {{ t('amis.actions.cloturer') }}
                   </button>
                   <button
                     class="px-2.5 py-2 text-xs font-medium text-af-live bg-af-live/5 rounded-lg hover:bg-af-live/10 transition-colors cursor-pointer"
-                    title="Supprimer definitivement"
+                    :title="t('amis.mes_recherches.supprimer_definitivement')"
                     @click="onDemanderSuppression(avis.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'trash']" />
@@ -342,6 +355,7 @@ onMounted(() => {
               class="px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer"
               :class="page === 1 ? 'text-af-atone-2 cursor-not-allowed' : 'text-af-corps hover:bg-af-fond'"
               :disabled="page === 1"
+              :aria-label="t('commun.actions.precedent')"
               @click="onChangerPage(page - 1)"
             >
               <font-awesome-icon :icon="['fas', 'chevron-left']" />
@@ -359,6 +373,7 @@ onMounted(() => {
               class="px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer"
               :class="page === totalPages ? 'text-af-atone-2 cursor-not-allowed' : 'text-af-corps hover:bg-af-fond'"
               :disabled="page === totalPages"
+              :aria-label="t('commun.actions.suivant')"
               @click="onChangerPage(page + 1)"
             >
               <font-awesome-icon :icon="['fas', 'chevron-right']" />
@@ -369,14 +384,13 @@ onMounted(() => {
 
     <AfricansModale
       :model-value="confirmationCloture"
-      titre="Confirmer la clôture"
+      :titre="t('amis.mes_recherches.confirmer_cloture')"
       icone="fa-solid fa-circle-xmark"
       ton="chocolat"
       @update:model-value="onAnnulerCloture"
     >
       <p class="text-[14px]/[1.6] text-af-corps">
-        Cet avis ne sera plus proposé aux visiteurs ni rapproché de nouveaux profils.
-        Il reste consultable depuis cette page.
+        {{ t('amis.mes_recherches.cloture_texte') }}
       </p>
 
       <template #actions>
@@ -385,24 +399,24 @@ onMounted(() => {
           class="text-base font-bold text-af-corps transition hover:opacity-70"
           @click="onAnnulerCloture"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
         <AfricansBouton icone="fa-solid fa-circle-xmark" @click="onConfirmerCloture">
-          Oui, clôturer
+          {{ t('amis.mes_recherches.oui_cloturer') }}
         </AfricansBouton>
       </template>
     </AfricansModale>
 
     <AfricansModale
       :model-value="confirmationSuppression"
-      titre="Supprimer cet avis"
+      :titre="t('amis.mes_recherches.supprimer_titre')"
       icone="fa-solid fa-triangle-exclamation"
       ton="chocolat"
       @update:model-value="onAnnulerSuppression"
     >
       <p class="text-[14px]/[1.6] text-af-corps">
-        Êtes-vous sûr de vouloir supprimer définitivement cet avis de recherche ?
-        <strong class="font-bold text-af-live">Cette action est irréversible.</strong>
+        {{ t('amis.mes_recherches.supprimer_texte') }}
+        <strong class="font-bold text-af-live">{{ t('amis.mes_recherches.irreversible') }}</strong>
       </p>
 
       <template #actions>
@@ -411,7 +425,7 @@ onMounted(() => {
           class="text-base font-bold text-af-corps transition hover:opacity-70"
           @click="onAnnulerSuppression"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
         <!-- Bouton brut : la variante destructrice n'existe pas parmi les
              trois variantes d'AfricansBouton, et la couleur porte le sens. -->
@@ -421,7 +435,7 @@ onMounted(() => {
           @click="onConfirmerSuppression"
         >
           <font-awesome-icon icon="fa-solid fa-trash" />
-          Oui, supprimer
+          {{ t('amis.mes_recherches.oui_supprimer') }}
         </button>
       </template>
     </AfricansModale>

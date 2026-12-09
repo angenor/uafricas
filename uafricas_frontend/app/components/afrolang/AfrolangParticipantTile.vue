@@ -63,14 +63,14 @@
           </span>
           <span v-if="isScreenShare" class="text-xs text-emerald-300 flex items-center gap-1">
             <font-awesome-icon :icon="['fas', 'display']" class="w-3 h-3" />
-            Partage d'écran
+            {{ $t('afrolang.seance.tuile.partage_ecran') }}
           </span>
-          <span v-else-if="participant.isLocal" class="text-xs text-blue-300">(vous)</span>
+          <span v-else-if="participant.isLocal" class="text-xs text-blue-300">{{ $t('afrolang.seance.vous_parentheses') }}</span>
           <span
             v-if="participant.isModerator"
             class="bg-blue-500/80 text-white text-[10px] px-1.5 py-0.5 rounded-full font-medium shrink-0"
           >
-            Mod
+            {{ $t('afrolang.seance.tuile.mod') }}
           </span>
         </div>
 

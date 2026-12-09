@@ -148,8 +148,10 @@ export type FamilleCadeau = typeof FAMILLES_CADEAU[number]
  * Formate un montant entier dans sa devise. **Unique point de formatage
  * monétaire de l'application** : c'est volontaire.
  */
-export const formaterMontant = (montant: number, devise = 'XOF'): string => {
-  const nombre = new Intl.NumberFormat('fr-FR').format(montant)
+export const formaterMontant = (montant: number, devise = 'XOF', locale = 'fr-FR'): string => {
+  // `locale` : `localeIntl.value` de `useFormatLocale()` côté public ; l'admin
+  // garde le défaut français.
+  const nombre = new Intl.NumberFormat(locale).format(montant)
   // `XOF` s'affiche « FCFA » en Afrique de l'Ouest ; `Intl` le rendrait
   // « F CFA » ou « XOF » selon le moteur, ce qui varierait d'un navigateur à
   // l'autre pour la devise la plus courante de la plateforme.

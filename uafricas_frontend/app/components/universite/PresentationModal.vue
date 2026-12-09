@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Mindshiftlab</h2>
-              <p class="text-white/90 text-sm">L'université numérique au service du développement de l'Afrique</p>
+              <p class="text-white/90 text-sm">{{ t('universite.presentation.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,15 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            <strong class="text-gray-900">Mindshiftlab</strong> est une université en ligne panafricaine
-            qui met la formation <strong class="text-gray-900">à la portée de tous</strong>. Elle
-            diffuse à grande échelle des cours, des programmes et des ateliers pensés pour les grands
-            défis du continent, afin de renforcer les compétences des citoyens, des professionnels et
-            des organisations : et d'ouvrir de meilleures perspectives d'emploi et de réussite.
-          </p>
+          <i18n-t scope="global" keypath="universite.presentation.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #nom><strong class="text-gray-900">Mindshiftlab</strong></template>
+            <template #portee><strong class="text-gray-900">{{ t('universite.presentation.portee') }}</strong></template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('universite.presentation.que_faire') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -57,8 +54,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -67,7 +64,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('universite.presentation.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -76,7 +73,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -85,11 +82,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('universite.presentation.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Développer massivement les compétences en Afrique, améliorer l'employabilité et la
-              performance, et renforcer les capacités des organisations africaines.
+              {{ t('universite.presentation.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -101,7 +97,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('universite.presentation.compris') }}
           </button>
         </div>
       </div>
@@ -113,23 +109,26 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Clés de traduction (libellés traduits à l'affichage)
 const fonctionnalites = [
   {
     icone: 'graduation-cap',
-    titre: 'Vous former en ligne',
-    texte: 'Cours structurés en chapitres et leçons, à votre rythme, avec suivi de progression.',
+    titre: 'universite.presentation.fonctionnalites.former_titre',
+    texte: 'universite.presentation.fonctionnalites.former_texte',
   },
   {
     icone: 'rocket',
-    titre: 'Monter en compétences',
-    texte: 'Gouvernance, innovation, IA, entrepreneuriat, développement économique et social.',
+    titre: 'universite.presentation.fonctionnalites.competences_titre',
+    texte: 'universite.presentation.fonctionnalites.competences_texte',
   },
 ]
 
 const outils = [
-  'Plateforme d\'e-learning',
-  'Inscription aux formations',
-  'Suivi de progression',
+  'universite.presentation.outils.elearning',
+  'universite.presentation.outils.inscription',
+  'universite.presentation.outils.suivi',
 ]
 </script>
 

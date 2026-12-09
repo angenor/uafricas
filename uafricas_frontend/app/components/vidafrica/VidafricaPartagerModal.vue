@@ -16,6 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const { partagerVideo } = useVidafrica()
+const { t } = useI18n()
 
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: () => void } | null>(null)
 
@@ -28,11 +29,11 @@ const soumettre = async (legende: string) => {
       emit('partage', resultat)
     }
     else {
-      coquille.value?.setError('Le partage a échoué.')
+      coquille.value?.setError(t('vidafrica.partage.echec'))
     }
   }
   catch (e: any) {
-    coquille.value?.setError(e?.data?.error || e?.message || 'Erreur lors du partage.')
+    coquille.value?.setError(e?.data?.error || e?.message || t('vidafrica.partage.erreur'))
   }
 }
 </script>
@@ -41,14 +42,18 @@ const soumettre = async (legende: string) => {
   <AfricansModalePartage
     ref="coquille"
     :is-open="modelValue"
-    titre="Partager cette vidéo"
-    :texte-partage="`Découvrez ${video.titre} sur AfricanS`"
+    :titre="$t('vidafrica.partage.titre')"
+    :texte-partage="$t('vidafrica.partage.texte_partage', { titre: video.titre })"
     type-objet="video"
     :objet-id="video.id"
     :url="`/vidafrica/${video.slug}`"
     @close="emit('update:modelValue', false)"
     @submit="soumettre"
   >
-    Vous partagez <strong class="font-bold text-af-encre">{{ video.titre }}</strong>.
+    <i18n-t scope="global" keypath="vidafrica.partage.vous_partagez" tag="span">
+      <template #titre>
+        <strong class="font-bold text-af-encre">{{ video.titre }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModalePartage>
 </template>

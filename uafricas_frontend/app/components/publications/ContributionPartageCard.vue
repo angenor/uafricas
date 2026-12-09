@@ -5,6 +5,9 @@ const props = defineProps<{
   partage: PartageContributionAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -64,7 +67,7 @@ const photoAuteur = computed(() => resoudreUrl(props.partage.auteur.photo_url))
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initialesAuteur = computed(() => {
@@ -73,8 +76,7 @@ const initialesAuteur = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(props.partage.created_at)),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>
 
@@ -103,7 +105,7 @@ const dateFormatee = computed(() =>
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé une publication</span>
+            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_publication') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />

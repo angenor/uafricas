@@ -31,6 +31,7 @@ const userStore = useUserStore()
 const { peutContribuerRessource } = useAfrolang()
 const { listerRessourcesContribuees, supprimerRessource, chargement, erreur } = useAfrolangRessources()
 
+const { t } = useI18n()
 const ressources = ref<RessourceContribueeAPI[]>([])
 const totalPages = ref(1)
 const page = ref(1)
@@ -53,9 +54,9 @@ const peutContribuer = computed(() => {
 })
 
 const motifBlocage = computed(() => {
-  if (!userStore.accessToken) return 'Connectez-vous pour contribuer.'
-  if (props.salle?.desactivee_admin) return 'Salle gelée par administration, contribution suspendue.'
-  if (props.aAccesSalleSiPrivee === false) return 'Accès à la salle privée requis.'
+  if (!userStore.accessToken) return t('afrolang.ressources.panneau.connexion_requise')
+  if (props.salle?.desactivee_admin) return t('afrolang.ressources.panneau.salle_gelee')
+  if (props.aAccesSalleSiPrivee === false) return t('afrolang.ressources.panneau.acces_prive_requis')
   return null
 })
 
@@ -81,12 +82,13 @@ const onSupprime = async (id: string) => {
   if (ok) recharger()
 }
 
+/** `libelle` est une clé de traduction, traduite à l'affichage. */
 const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = [
-  { code: null, libelle: 'Tous' },
-  { code: 'document', libelle: 'Documents' },
-  { code: 'video_youtube', libelle: 'Vidéos' },
-  { code: 'lien_web', libelle: 'Liens' },
-  { code: 'accompagnateur', libelle: 'Accompagnateurs' },
+  { code: null, libelle: 'commun.general.tous' },
+  { code: 'document', libelle: 'afrolang.ressources.filtres.documents' },
+  { code: 'video_youtube', libelle: 'afrolang.ressources.filtres.videos' },
+  { code: 'lien_web', libelle: 'afrolang.ressources.filtres.liens' },
+  { code: 'accompagnateur', libelle: 'afrolang.ressources.filtres.accompagnateurs' },
 ]
 </script>
 
@@ -96,16 +98,16 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
       <div>
         <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
           <font-awesome-icon icon="fa-solid fa-users" class="text-custom-chocolat" />
-          Ressources pertinentes pour apprendre la langue ajoutées par la communauté.
+          {{ $t('afrolang.ressources.panneau.titre') }}
         </h3>
-        <p class="text-xs text-gray-600 mt-1">Dictionnaire, alphabet, vocabulaire, phonétique, cours, vidéos, etc.</p>
+        <p class="text-xs text-gray-600 mt-1">{{ $t('afrolang.ressources.panneau.sous_titre') }}</p>
       </div>
       <button v-if="peutContribuer"
               type="button"
               class="inline-flex items-center gap-2 px-3 py-2 bg-custom-chocolat text-white text-sm rounded-md hover:bg-custom-chocolat/90 transition-colors shrink-0"
               @click="formOuvert = true">
         <font-awesome-icon icon="fa-solid fa-plus" class="text-xs" />
-        <span class="hidden sm:inline">Ajouter une ressource</span>
+        <span class="hidden sm:inline">{{ $t('afrolang.ressources.panneau.ajouter') }}</span>
       </button>
       <div v-else-if="motifBlocage"
            class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 max-w-xs">
@@ -123,18 +125,18 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
                 ? 'bg-custom-chocolat text-white border-custom-chocolat'
                 : 'bg-white text-gray-700 border-gray-200 hover:border-custom-chocolat hover:text-custom-chocolat'"
               @click="typeFiltre = t.code; page = 1">
-        {{ t.libelle }}
+        {{ $t(t.libelle) }}
       </button>
     </div>
 
     <!-- Liste -->
     <div v-if="chargement && ressources.length === 0" class="text-center py-8 text-sm text-gray-500">
       <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-2xl text-custom-chocolat mb-2" />
-      <p>Chargement…</p>
+      <p>{{ $t('commun.etats.chargement') }}</p>
     </div>
     <div v-else-if="ressources.length === 0" class="text-center py-8 text-sm text-gray-500">
       <font-awesome-icon icon="fa-regular fa-folder-open" class="text-3xl text-gray-300 mb-2" />
-      <p>Aucune ressource contribuée pour le moment.</p>
+      <p>{{ $t('afrolang.ressources.panneau.aucune') }}</p>
     </div>
     <ul v-else class="flex flex-col gap-3">
       <li v-for="r in ressources" :key="r.id">
@@ -151,14 +153,14 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
               :disabled="page <= 1"
               class="px-3 py-1 text-xs rounded-md border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
               @click="page = Math.max(1, page - 1)">
-        Précédent
+        {{ $t('commun.actions.precedent') }}
       </button>
-      <span class="text-xs text-gray-600">Page {{ page }} / {{ totalPages }}</span>
+      <span class="text-xs text-gray-600">{{ $t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
       <button type="button"
               :disabled="page >= totalPages"
               class="px-3 py-1 text-xs rounded-md border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
               @click="page = Math.min(totalPages, page + 1)">
-        Suivant
+        {{ $t('commun.actions.suivant') }}
       </button>
     </div>
 

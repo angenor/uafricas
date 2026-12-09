@@ -19,21 +19,21 @@
     <div v-if="loading" class="min-h-screen flex items-center justify-center">
       <div class="text-center">
         <div class="animate-spin rounded-full h-12 w-12 border-4 border-amber-500 border-t-transparent mx-auto mb-4" />
-        <p class="text-gray-500">Connexion à la salle privée...</p>
+        <p class="text-gray-500">{{ $t('afrolang.page_privee.connexion') }}</p>
       </div>
     </div>
 
     <div v-else-if="erreur" class="min-h-screen flex items-center justify-center px-4">
       <div class="text-center max-w-md">
         <font-awesome-icon :icon="['fas', 'circle-exclamation']" class="w-20 h-20 text-red-300 mx-auto mb-4" />
-        <h1 class="text-2xl font-bold text-gray-800 mb-2">Salle privée indisponible</h1>
+        <h1 class="text-2xl font-bold text-gray-800 mb-2">{{ $t('afrolang.page_privee.indisponible') }}</h1>
         <p class="text-gray-500 mb-6">{{ erreur }}</p>
         <NuxtLink
           to="/afrolang"
           class="inline-flex items-center gap-2 px-6 py-3 bg-amber-500 text-white font-medium rounded-xl hover:bg-amber-600 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
-          Retour aux salles
+          {{ $t('afrolang.page_session.retour_salles') }}
         </NuxtLink>
       </div>
     </div>
@@ -72,7 +72,8 @@ const salleParenteId = ref<string | null>(null)
 const salleParenteNom = ref<string | null>(null)
 const sallePriveeTitre = ref<string | null>(null)
 
-useHead({ title: 'Salle privée Afrolang - AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('afrolang.page_privee.titre_page') })
 
 const handleQuitterVisio = async () => {
   if (session.value) {
@@ -98,28 +99,28 @@ onMounted(async () => {
 
   const jeton = recupererAccesJeton(sallePriveeId.value)
   if (!jeton) {
-    erreur.value = 'Accès non autorisé : veuillez saisir le code secret depuis la liste des salles privées.'
+    erreur.value = t('afrolang.page_privee.acces_non_autorise')
     loading.value = false
     return
   }
 
   const resultat = await demarrerOuRejoindreSallePrivee(sallePriveeId.value, jeton.jeton)
   if (!resultat) {
-    erreur.value = 'Impossible de rejoindre la salle privée.'
+    erreur.value = t('afrolang.page_privee.impossible_rejoindre')
     loading.value = false
     return
   }
   if ('erreur' in resultat) {
     erreur.value = resultat.erreur === 'archivee'
-      ? 'Cette salle privée a été archivée.'
-      : 'Erreur lors de la connexion.'
+      ? t('afrolang.page_privee.archivee')
+      : t('afrolang.page_privee.erreur_connexion')
     loading.value = false
     return
   }
 
   const detail = await obtenirSession(resultat.session_id)
   if (!detail) {
-    erreur.value = 'Session introuvable après démarrage.'
+    erreur.value = t('afrolang.page_privee.session_introuvable')
     loading.value = false
     return
   }

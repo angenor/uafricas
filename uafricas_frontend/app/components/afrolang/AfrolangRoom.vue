@@ -10,7 +10,7 @@
         <div class="flex items-center gap-3 min-w-0">
           <div class="min-w-0 flex flex-col leading-tight">
             <h2 class="text-base sm:text-lg font-bold truncate">
-              {{ salleNom || session.titre || 'Session Afrolang' }}
+              {{ salleNom || session.titre || $t('afrolang.seance.salle.titre_defaut') }}
             </h2>
             <span
               v-if="sousTitre"
@@ -22,7 +22,7 @@
             class="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-medium flex items-center gap-1 animate-pulse shrink-0"
           >
             <font-awesome-icon :icon="['fas', 'circle']" class="w-1.5 h-1.5" />
-            EN DIRECT
+            {{ $t('afrolang.seance.salle.en_direct') }}
           </span>
         </div>
         <div class="flex items-center gap-3 shrink-0">
@@ -30,6 +30,7 @@
           <button
             class="p-2 rounded-lg hover:bg-gray-700 transition-colors"
             :class="sidebarOuverte ? 'bg-gray-700 text-blue-400' : 'text-gray-400'"
+            :aria-label="$t('afrolang.seance.salle.participants_aria')"
             @click="sidebarOuverte = !sidebarOuverte"
           >
             <font-awesome-icon :icon="['fas', 'users']" class="w-4 h-4" />
@@ -38,23 +39,23 @@
             v-if="monNiveauModerateurSession"
             class="px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
             :class="moderationPanelOuvert ? 'bg-amber-500 text-white' : 'bg-gray-700/60 text-amber-300'"
-            aria-label="Ouvrir le panneau de modération"
-            title="Permissions tableau blanc & mise en évidence"
+            :aria-label="$t('afrolang.seance.salle.moderation_aria')"
+            :title="$t('afrolang.seance.salle.moderation_titre')"
             @click="moderationPanelOuvert = !moderationPanelOuvert"
           >
             <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-4 h-4" />
-            <span class="hidden sm:inline">Modération</span>
+            <span class="hidden sm:inline">{{ $t('afrolang.seance.salle.moderation') }}</span>
           </button>
           <!-- Fermeture pour abus (admin plateforme OU admin de salle), FR-019 -->
           <button
             v-if="peutFermerPourAbus"
             class="px-3 py-2 rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2 text-sm font-medium bg-red-700/70 text-red-50"
-            aria-label="Fermer la session pour abus et désactiver la salle"
-            title="Fermer pour abus (désactive la salle)"
+            :aria-label="$t('afrolang.seance.salle.fermer_abus_aria')"
+            :title="$t('afrolang.seance.salle.fermer_abus_titre')"
             @click="fermetureModaleOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'ban']" class="w-4 h-4" />
-            <span class="hidden sm:inline">Fermer la salle</span>
+            <span class="hidden sm:inline">{{ $t('afrolang.seance.salle.fermer_salle') }}</span>
           </button>
           <!-- Signalement communautaire de la salle, visible aux membres ordinaires
                (ceux qui n'ont pas le pouvoir admin de « Fermer la salle »). -->
@@ -65,8 +66,8 @@
             :class="aSignaleSession
               ? 'bg-gray-700/40 text-gray-400 cursor-default'
               : 'bg-gray-700/60 text-orange-300 hover:bg-orange-600 hover:text-white'"
-            :aria-label="aSignaleSession ? 'Vous avez déjà signalé cette salle' : 'Signaler cette salle'"
-            :title="aSignaleSession ? 'Vous avez déjà signalé cette salle' : 'Signaler un abus dans cette salle'"
+            :aria-label="aSignaleSession ? $t('afrolang.seance.salle.deja_signale') : $t('afrolang.signalement.titre')"
+            :title="aSignaleSession ? $t('afrolang.seance.salle.deja_signale') : $t('afrolang.seance.salle.signaler_titre')"
             @click="signalementModaleOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'flag']" class="w-4 h-4" />
@@ -76,12 +77,12 @@
           <button
             class="relative px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
             :class="chatOuvert ? 'bg-sky-500 text-white' : 'bg-gray-700/60 text-sky-300'"
-            aria-label="Ouvrir l'espace commentaires"
-            title="Commenter en direct avec les participants"
+            :aria-label="$t('afrolang.seance.salle.commentaires_aria')"
+            :title="$t('afrolang.seance.salle.commentaires_titre')"
             @click="chatOuvert = !chatOuvert"
           >
             <font-awesome-icon :icon="['fas', 'comments']" class="w-4 h-4" />
-            <span class="hidden sm:inline">Commentaires</span>
+            <span class="hidden sm:inline">{{ $t('commun.general.commentaires') }}</span>
             <span
               v-if="chatNonLus > 0 && !chatOuvert"
               class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center"
@@ -93,12 +94,12 @@
           <button
             class="px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
             :class="ressourcesOuvertes ? 'bg-emerald-500 text-white' : 'bg-gray-700/60 text-emerald-300'"
-            aria-label="Ouvrir le panneau des ressources contribuées"
-            title="Partager un document, une vidéo YouTube, un lien ou recommander un accompagnateur"
+            :aria-label="$t('afrolang.seance.salle.ressources_aria')"
+            :title="$t('afrolang.seance.salle.ressources_titre')"
             @click="ressourcesOuvertes = !ressourcesOuvertes"
           >
             <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4" />
-            <span class="hidden sm:inline">Ressources</span>
+            <span class="hidden sm:inline">{{ $t('afrolang.salle_ressources.titre') }}</span>
           </button>
         </div>
       </div>
@@ -109,18 +110,18 @@
         class="bg-amber-500/20 border-b border-amber-500/40 px-4 py-2 text-center text-amber-300 text-sm flex items-center justify-center gap-2"
       >
         <font-awesome-icon :icon="['fas', 'spinner']" class="w-4 h-4 animate-spin" />
-        Reconnexion en cours...
+        {{ $t('afrolang.seance.salle.reconnexion') }}
       </div>
       <div
         v-if="connectionState === 'disconnected' && wasConnected"
         class="bg-red-500/20 border-b border-red-500/40 px-4 py-3 text-center"
       >
-        <p class="text-red-300 text-sm mb-2">Connexion perdue</p>
+        <p class="text-red-300 text-sm mb-2">{{ $t('afrolang.seance.salle.connexion_perdue') }}</p>
         <button
           class="px-4 py-1.5 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition-colors"
           @click="$emit('quitter')"
         >
-          Revenir à la salle
+          {{ $t('afrolang.seance.salle.revenir') }}
         </button>
       </div>
 
@@ -138,7 +139,7 @@
           v-if="tableauBlancOuvert && session.tableau_blanc_actif"
           class="w-1.5 shrink-0 cursor-col-resize bg-gray-700 hover:bg-blue-500/70 transition-colors touch-none"
           :class="{ 'bg-blue-500/70': redimensionneTableauBlanc }"
-          title="Glisser pour redimensionner le tableau blanc"
+          :title="$t('afrolang.seance.salle.redimensionner')"
           @pointerdown="demarrerRedimTableauBlanc"
           @pointermove="surRedimTableauBlanc"
           @pointerup="finRedimTableauBlanc"
@@ -189,11 +190,11 @@
           <div class="flex items-center justify-between px-4 py-2 bg-white border-b border-gray-200 sticky top-0">
             <span class="font-semibold text-sm flex items-center gap-2">
               <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4 text-emerald-600" />
-              Ressources contribuées
+              {{ $t('afrolang.seance.salle.ressources_contribuees') }}
             </span>
             <button
               class="text-gray-500 hover:text-gray-800"
-              aria-label="Fermer"
+              :aria-label="$t('commun.actions.fermer')"
               @click="ressourcesOuvertes = false"
             >
               <font-awesome-icon :icon="['fas', 'xmark']" class="w-4 h-4" />
@@ -252,11 +253,11 @@
           role="status"
         >
           <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-4 h-4 text-amber-400" />
-          <span>Un modérateur a coupé votre micro. Vous pouvez le réactiver.</span>
+          <span>{{ $t('afrolang.seance.salle.micro_coupe') }}</span>
           <button
             type="button"
             class="text-amber-300/70 hover:text-white"
-            aria-label="Fermer"
+            :aria-label="$t('commun.actions.fermer')"
             @click="bandeauMicroCoupe = false"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-3.5 h-3.5" />
@@ -286,7 +287,7 @@
     <AfrolangSignalerSessionModal
       ref="signalementModalRef"
       :is-open="signalementModaleOuverte"
-      :libelle="salleNom || session.titre || 'cette salle'"
+      :libelle="salleNom || session.titre || $t('afrolang.seance.salle.cette_salle')"
       @close="signalementModaleOuverte = false"
       @submit="soumettreSignalement"
     />
@@ -380,14 +381,14 @@ const soumettreSignalement = async (payload: { motif: string, description: strin
   signalementModalRef.value?.setLoading(true)
   const etat = await signalerSession(props.session.id, payload)
   if (!etat) {
-    signalementModalRef.value?.setError('Une erreur est survenue. Veuillez réessayer.')
+    signalementModalRef.value?.setError(t('commun.etats.erreur_generique'))
     return
   }
   aSignaleSession.value = true
   signalementModalRef.value?.setSuccess(
     etat.deja_signale
-      ? 'Vous aviez déjà signalé cette salle.'
-      : 'Merci, votre signalement a été pris en compte.',
+      ? t('afrolang.seance.salle.signalement_deja')
+      : t('afrolang.seance.salle.signalement_merci'),
   )
 }
 
@@ -410,6 +411,7 @@ const {
   reinitialiserEtatModeration,
   signalerSession,
 } = useAfrolang()
+const { t } = useI18n()
 let detacherListenerModeration: (() => void) | null = null
 
 /** Vrai dès que le niveau modérateur autoritaire (serveur) a été chargé au moins

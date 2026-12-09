@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Not recurring",
+    "quotidienne": "Daily",
+    "hebdomadaire": "Weekly",
+    "mensuelle": "Monthly"
+  },
+  "cadence_aide": {
+    "ponctuelle": "No recurrence declared: no schedule alerts.",
+    "quotidienne": "One episode expected every day, alert 6 hours before the deadline.",
+    "hebdomadaire": "One episode expected every week, alert 48 hours before the deadline.",
+    "mensuelle": "One episode expected every month, alert 7 days before the deadline."
+  },
+  "etat_episode": {
+    "brouillon": "Draft",
+    "en_attente": "Pending review",
+    "publie": "Published",
+    "rejete": "Rejected",
+    "suspendu": "Suspended",
+    "supprime": "Deleted"
+  },
+  "role_detenteur": {
+    "proprietaire": "Owner",
+    "co_detenteur": "Co-owner",
+    "programmateur": "Scheduler"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Full rights, including inviting and removing other owners.",
+    "co_detenteur": "Edit the profile, manage content and set the schedule.",
+    "programmateur": "Set the programme schedule only."
+  },
+  "statut_invitation": {
+    "en_attente": "Awaiting response",
+    "acceptee": "Accepted",
+    "refusee": "Declined",
+    "expiree": "Expired"
+  },
+  "niveau_alerte": {
+    "approche": "Deadline approaching",
+    "depassee": "Deadline missed",
+    "aucun_episode": "No published episode"
+  },
+  "jour_semaine": {
+    "dimanche": "Sunday",
+    "lundi": "Monday",
+    "mardi": "Tuesday",
+    "mercredi": "Wednesday",
+    "jeudi": "Thursday",
+    "vendredi": "Friday",
+    "samedi": "Saturday"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "TV channel",
+    "radio": "Radio",
+    "journaliste": "Journalist",
+    "communicateur": "Communicator",
+    "createur_contenu": "Content creator",
+    "influenceur": "Influencer",
+    "realisateur": "Director",
+    "producteur": "Producer",
+    "autre": "Other"
+  },
+  "type_objet": {
+    "chaine_tv": "TV channel",
+    "station_radio": "Radio station",
+    "emission_tele": "TV show",
+    "emission_radio": "Radio show",
+    "episode_tele": "TV episode",
+    "episode_radio": "Radio episode",
+    "animation_programme": "Hosting request",
+    "idee_contenu": "Content idea"
+  },
+  "statut_proposition": {
+    "en_attente": "Pending review",
+    "validee": "Approved and published",
+    "rejetee": "Rejected",
+    "retiree": "Withdrawn"
+  },
+  "motif_signalement": {
+    "violence": "Incitement to violence",
+    "racisme": "Racism or xenophobia",
+    "discrimination": "Discrimination",
+    "mauvaise_gouvernance": "Glorifying bad governance",
+    "corruption": "Glorifying corruption",
+    "droits_auteur": "Broadcast without permission (copyright)",
+    "autre": "Other"
+  },
+  "type_media_article": {
+    "chaine_tv": "a TV channel",
+    "station_radio": "a radio station",
+    "emission_tele": "a TV show",
+    "emission_radio": "a radio show",
+    "episode_tele": "a TV episode",
+    "episode_radio": "a radio episode"
+  },
+  "type_station": {
+    "Nationales": "National",
+    "Local": "Local",
+    "International": "International"
+  },
+  "couverture": {
+    "toute_afrique": "All of Africa",
+    "territoires": "no territories | {n} territory | {n} territories"
+  },
+  "nav": {
+    "tele": "TV",
+    "radio": "Radio",
+    "international": "International",
+    "thematiques": "Themes",
+    "territoires": "Territories",
+    "regles_contenu": "Content guidelines",
+    "radios": "Radio",
+    "medias": "Media",
+    "television": "Television",
+    "mon_compte": "My account"
+  },
+  "page_tele": {
+    "meta_titre": "African television | AfricanS",
+    "meta_description": "Watch African TV: a featured show in full screen, then one section per channel with its content.",
+    "proposer_contenu": "Submit content",
+    "titre": "Our African TV channels",
+    "sous_titre": "One row per channel: browse its shows horizontally, like a catalogue.",
+    "c_est_quoi": "What is Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Channels produced by Africans, by editorial line.",
+    "description": "Channels produced by Africans. Pick one or more editorial lines to narrow down.",
+    "toutes_lignes": "All lines",
+    "vide": "No Africans channel carries these editorial lines",
+    "vide_conseil": "Try other ones, or all lines."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Live | Africans Télé",
+    "meta_description": "African TV channels on air right now.",
+    "description": "Channels on air right now, based on their programme schedule.",
+    "vide": "No channel is on air right now",
+    "vide_conseil": "Come back later, or browse all channels.",
+    "toutes_chaines": "All channels"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "African TV by theme: culture, sport, news…",
+    "description": "All channels, whatever their origin, grouped by theme. Pick one or more.",
+    "toutes": "All themes",
+    "vide": "No channel declares these themes",
+    "vide_conseil": "Try other ones, or all themes."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "TV by territory | AfricanS",
+    "meta_description": "African TV channels by territory covered.",
+    "description": "Channels by the territory they cover. Continent-wide channels appear under every territory.",
+    "tous": "All territories",
+    "continentales": "no continent-wide channel | {n} continent-wide channel, not counted above, is added to every territory. | {n} continent-wide channels, not counted above, are added to every territory.",
+    "vide": "No channel covers this territory",
+    "vide_conseil": "Try another territory."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: African radio & TV | AfricanS",
+    "sous_titre": "Explore our collection of African radio stations and TV channels",
+    "slogan": "Two airwaves, one continent",
+    "explorer": "Explore",
+    "cartes": {
+      "tele": {
+        "titre": "African Television",
+        "description": "Discover African TV channels live. News, entertainment and culture just a click away.",
+        "badge": "TV"
+      },
+      "radio": {
+        "titre": "African Radio",
+        "description": "Listen to the best African radio stations online. Music, news and varied shows around the clock.",
+        "badge": "Radio"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Resume playback",
+    "mettre_en_pause": "Pause",
+    "reprendre": "Resume",
+    "pause": "Pause",
+    "retablir_son": "Unmute",
+    "couper_son": "Mute",
+    "lecteur_video": "Video player",
+    "lecteur_audio": "Audio player",
+    "erreur_video": "This video could not be played.",
+    "erreur_contenu": "This content could not be played.",
+    "service_illisible": "This content is hosted on a service we cannot play here.",
+    "aucun_media": "No media is attached to this content.",
+    "ouvrir_source": "Open the source",
+    "lecture_impossible": "playback failed",
+    "position": "Playback position",
+    "volume": "Volume",
+    "fermer": "Close the player"
+  },
+  "vedette_plein_ecran": {
+    "vide": "No show is on air yet",
+    "vide_conseil": "Content will appear here as soon as it is published.",
+    "a_la_une": "Featured"
+  },
+  "barre_filtres_tele": {
+    "aria": "Browse channels"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "{n} channels | {n} channel | {n} channels"
+  },
+  "choix_famille_tele": {
+    "tout": "All"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "No channel has been published yet",
+    "vide_conseil": "Check back soon: channels are on their way.",
+    "voir_plus": "Show more channels"
+  },
+  "episodes": "no episodes | {n} episode | {n} episodes",
+  "programmes": "no shows | {n} show | {n} shows",
+  "actions": {
+    "proposer_idee": "Suggest an idea",
+    "demander_animer": "Ask to host",
+    "contacter": "Contact"
+  },
+  "section_chaine": {
+    "programmes": "no shows | {n} show | {n} shows",
+    "vous_etes_role": "You are {role} of this channel",
+    "gerer_ma_chaine": "Manage my channel",
+    "gerer": "Manage",
+    "explorer_chaine": "Explore the channel",
+    "voir_tous_programmes": "See all {n} shows",
+    "aucun_programme": "This channel has not announced any show yet.",
+    "a_propos": "About the channel"
+  },
+  "rangee_contenus": {
+    "precedents": "Previous items",
+    "suivants": "Next items"
+  },
+  "carte_contenu": {
+    "lire": "Play {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Show",
+    "en_ce_moment": "On now",
+    "rediffusion": "Rerun",
+    "a_suivre": "Up next",
+    "a_heure": "at {heure}"
+  },
+  "media_filters": {
+    "type": "Type",
+    "genre": "Genre",
+    "par_type": "Filter by show type",
+    "par_territoire": "Filter by territory",
+    "tous_territoires": "All territories",
+    "par_genre": "Filter by genre",
+    "tous_genres": "All genres"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "What you can do here",
+    "outils": "Tools at your disposal",
+    "objectif": "Our goal",
+    "objectif_texte": "Showcase African identities, cultures and successes, inform and explain the big issues, and raise awareness of development and cooperation initiatives across the continent.",
+    "compris": "Got it"
+  },
+  "presentation_tele": {
+    "sous_titre": "Watching Africa on screen",
+    "intro": "Africa tells its own story on screen. {marque} brings together African TV channels and shows, from documentaries to debates, from columns to magazines, to watch and spread culture, development, innovation and {unite}.",
+    "unite": "the unity of the continent",
+    "regarder_titre": "Watch shows",
+    "regarder_texte": "Themed shows, debates, documentaries and columns to watch anytime.",
+    "explorer_titre": "Explore African TV",
+    "explorer_texte": "Browse channels by territory and category, and follow each channel's featured show.",
+    "outil_streaming": "Video streaming",
+    "outil_grille": "Programme schedule",
+    "outil_une": "Featured show",
+    "outil_filtres": "Filters by territory & category"
+  },
+  "stations": "no stations | {n} station | {n} stations",
+  "autres_medias": {
+    "titre": "Also on Africamood",
+    "tele": "African television"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: African radio stations | AfricanS",
+    "meta_description": "Discover the best African radio stations. Listen live to international and national African radio.",
+    "sous_titre": "Listen to Africa live",
+    "c_est_quoi": "What is Africans Radio?",
+    "slogan": "Two families of stations",
+    "explorer_compte": "Explore, {compte}",
+    "passerelle_titre": "Your gateway to African sounds",
+    "passerelle_texte": "Dive into Africa's musical and cultural diversity through our radio stations. From traditional rhythms to the latest Afrobeats hits, discover the continent's rich soundscape.",
+    "statistiques": "Statistics",
+    "total": "Total",
+    "categories": {
+      "africans": {
+        "titre": "Africans Radio",
+        "description": "Discover the best international African radio stations broadcasting music and cultural shows.",
+        "badge": "International"
+      },
+      "nationales": {
+        "titre": "National Radio",
+        "description": "Listen to the national radio stations of each African territory, with local shows and regional news.",
+        "badge": "Local"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "National Radio | AfricanS",
+    "meta_description": "Listen to African national radio from each territory, station by station, with their shows.",
+    "titre": "National Radio",
+    "accroche": "Stations from African territories, station by station, with their shows.",
+    "segment": "National",
+    "vide_titre": "No national station has been published yet",
+    "vide_texte": "Territory stations will appear here."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Africans Radio | AfricanS",
+    "meta_description": "Listen to Africans Radio: stations produced by the platform, station by station, with their shows.",
+    "titre": "Africans Radio",
+    "accroche": "Stations produced by Africans, station by station, with their shows.",
+    "vide_titre": "No Africans station has been published yet",
+    "vide_texte": "Stations produced by Africans will appear here."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Show more stations",
+    "aucune_filtre": "No station matches these filters",
+    "elargir": "Try broadening your search.",
+    "reinitialiser_filtres": "Reset filters",
+    "filtres": "Filters",
+    "type_programme": "Show type",
+    "tous_types": "All types",
+    "contribuer": "Contribute",
+    "attente_validation": "Every submission is reviewed before publication."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, live",
+    "ecouter_direct": "Listen live",
+    "aucun_programme": "This station has not announced any show yet."
+  },
+  "presentation_radio": {
+    "sous_titre": "Listen to African radio live",
+    "intro": "Africa has a thousand voices, a thousand languages and a thousand stories. {marque} brings together the continent's radio stations, national, local and international, to listen to live from a simple player, in our languages and our music, {diaspora}.",
+    "diaspora": "to bring Africa and its diaspora closer",
+    "objectif_texte": "Spread African languages and cultures, foster civic and pan-African dialogue, and share useful news and knowledge with everyone, over the airwaves, everywhere.",
+    "ecouter_titre": "Listen to radio",
+    "ecouter_texte": "National, local and international stations to listen to live from a simple audio player.",
+    "explorer_titre": "Explore by territory and genre",
+    "explorer_texte": "Filter stations by territory and music genre to find your African airwaves.",
+    "outil_direct": "Live listening",
+    "outil_streaming": "Audio streaming",
+    "outil_filtres": "Filters by territory & genre"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Clear all"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Editorial lines",
+    "couverture": "Coverage"
+  },
+  "bloc_contacts": {
+    "telephone": "Phone",
+    "email": "Email",
+    "site_web": "Website",
+    "adresse": "Address",
+    "contacter": "Contact {nom}",
+    "ce_media": "this outlet"
+  },
+  "equipe_media": {
+    "titre": "Editorial team",
+    "voir_moins": "show less",
+    "voir_plus": "show more ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Episodes",
+    "au_total": "{n} in total",
+    "vide": "This show has no published episode yet.",
+    "voir_plus": "Show more episodes"
+  },
+  "videos": "no videos | {n} video | {n} videos",
+  "voir_tous_episodes": "See all {n} episodes",
+  "page_chaine": {
+    "chaine": "Channel",
+    "description_defaut": "TV channel {nom}",
+    "meta_titre": "{nom}, TV channel | UAfricas",
+    "introuvable": "Channel not found",
+    "introuvable_texte": "This channel does not exist, or it has been taken off the air.",
+    "retour": "Back to television",
+    "ses_programmes": "Its shows",
+    "aucune_video": "No video published yet."
+  },
+  "enregistrements": "no recordings | {n} recording | {n} recordings",
+  "page_station": {
+    "station": "Station",
+    "description_defaut": "Radio station {nom}",
+    "meta_titre": "{nom}, Radio station | UAfricas",
+    "introuvable": "Station not found",
+    "introuvable_texte": "This station does not exist, or it has been taken off the air.",
+    "retour": "Back to radio",
+    "aucun_enregistrement": "No recording published yet.",
+    "voir_tous": "See all {n} recordings"
+  },
+  "page_emission": {
+    "description_defaut": "Show {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Show not found",
+    "introuvable_texte": "This show does not exist, or is not published.",
+    "reactions": "Reactions to the show",
+    "vide_videos": "No video has been published for this show yet.",
+    "vide_enregistrements": "No recording has been published for this show yet."
+  },
+  "page_episode": {
+    "emission": "Episode",
+    "description_defaut_tele": "Episode {titre}",
+    "description_defaut_radio": "Radio episode {titre}",
+    "introuvable": "Episode not found",
+    "introuvable_texte": "This episode does not exist, or it has been taken off the air.",
+    "episode_numero": "Episode {n}",
+    "autres_episodes": "Other episodes",
+    "voir_programme": "See the show",
+    "en_ecoute": "Now playing",
+    "animation": "Hosted by:",
+    "production": "Produced by:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Dislike"
+  },
+  "commentaires": {
+    "vide_erreur": "Your comment is empty.",
+    "trop_long": "Comments must not exceed {max} characters.",
+    "erreur_envoi": "Sending failed. Please try again.",
+    "membre": "Member",
+    "placeholder": "Share your thoughts on this content…",
+    "connexion": "{lien} to leave a comment.",
+    "connectez_vous": "Log in",
+    "aucun": "No comments yet: be the first to react.",
+    "afficher_plus": "Show more comments"
+  },
+  "partager": {
+    "erreur": "Sharing failed. Please try again.",
+    "titre": "Share this content",
+    "texte": "Discover {titre} on AfricanS",
+    "vous_partagez": "You are sharing {titre}."
+  },
+  "signaler": {
+    "titre": "Report this content",
+    "vous_signalez": "You are reporting {titre} to the moderation team.",
+    "seuil_atteint": "Thank you. This content has reached the report threshold: it has just been taken off the air and will be reviewed by an administrator.",
+    "deja_signale": "You had already reported this content. Your report remains on record.",
+    "enregistre": "Thank you, your report has been recorded. It will be reviewed by an administrator.",
+    "signale": "Reported"
+  },
+  "regles": {
+    "sous_titre": "What has no place on our airwaves",
+    "intro": "Africans TV and Radio are open to every voice on the continent. That openness comes with one requirement: {exigence}.",
+    "exigence": "no content may harm individuals, peoples or good governance",
+    "interdits": "Prohibited content",
+    "attendons": "What we expect",
+    "signaler_titre": "Report content",
+    "signaler_texte": "Any logged-in member can report content, once per item. Beyond a certain number of distinct reports, the content is {retrait} while an administrator reviews it: they can then restore it or delete it permanently.",
+    "retrait": "automatically taken off the air",
+    "violence_titre": "Violence",
+    "violence_detail": "Glorifying, inciting or trivialising violence in any form.",
+    "racisme_titre": "Racism",
+    "racisme_detail": "Racist or xenophobic remarks, or stirring up hatred between peoples.",
+    "discrimination_titre": "Discrimination",
+    "discrimination_detail": "Discriminatory content based on gender, origin, religion or disability.",
+    "gouvernance_titre": "Bad governance",
+    "gouvernance_detail": "Promoting practices that go against the public interest and the rule of law.",
+    "corruption_titre": "Corruption",
+    "corruption_detail": "Promoting, justifying or trivialising corruption.",
+    "diffusion_titre": "Unauthorised broadcasting",
+    "diffusion_detail": "Rebroadcasting a work without holding the rights.",
+    "attente_sources": "Identifiable sources",
+    "attente_respect": "Respect for people",
+    "attente_verifiable": "Verifiable statements",
+    "attente_droits": "Broadcasting rights held",
+    "attente_ton": "A constructive tone"
+  },
+  "contacter_support": {
+    "titre": "Contact “{nom}”",
+    "sous_titre": "Your message opens a private conversation with the outlet's team.",
+    "envoye": "Message sent",
+    "envoye_texte": "The conversation is open: continue the exchange in your inbox.",
+    "ouvrir_messagerie": "Open messages",
+    "connexion_requise": "You must be logged in to send a message.",
+    "votre_message": "Your message",
+    "placeholder": "Describe your project, request or collaboration proposal…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Channel theme",
+    "une_selectionnee": "1 selected",
+    "aucune": "none",
+    "selectionnees": "{n} selected | {n} selected | {n} selected",
+    "filtrer": "Filter themes…",
+    "aucune_recherche": "No theme matches this search.",
+    "requis_unique": "A themed channel must specify its theme.",
+    "requis": "A published outlet must have at least one theme."
+  },
+  "selecteur_couverture": {
+    "titre": "Territorial coverage",
+    "continentale_aide": "The outlet appears under every territory, whatever the filter.",
+    "choisis": "Selected territories",
+    "selectionnes": "{n} territories selected. | {n} territory selected. | {n} territories selected.",
+    "filtrer": "Filter territories…",
+    "aucun_recherche": "No territory matches this search.",
+    "requis": "A published outlet must declare at least one territory, or cover all of Africa."
+  },
+  "proposition_support": {
+    "succes_texte": "It is {attente} by the {nom} team. Nothing is published until a decision is made. Track its progress from {lien}.",
+    "en_attente_decision": "awaiting a decision",
+    "vos_propositions": "your submissions"
+  },
+  "proposer_idee": {
+    "la_chaine": "the channel",
+    "la_station": "the station",
+    "requis": "Title, description and justification are required.",
+    "titre": "Suggest a content idea",
+    "sous_titre": "To the {nom} team",
+    "succes": "Idea sent!",
+    "compte_requis": "You need an account to suggest an idea.",
+    "info": "Your idea goes to the {nom} team, who alone decide whether to keep it. A kept idea does not create any content automatically: it feeds the editorial thinking of {support}.",
+    "champ_titre": "Idea title",
+    "champ_titre_placeholder": "E.g.: A column on simple local innovations",
+    "champ_description": "Detailed description",
+    "champ_description_placeholder": "Describe the topic, the intended format, the target audience…",
+    "champ_justification": "Why this idea?",
+    "champ_justification_placeholder": "This note goes with your idea to the editorial team.",
+    "envoyer": "Send idea"
+  },
+  "demander_animation": {
+    "cette_chaine": "this channel",
+    "cette_station": "this station",
+    "requis": "All fields marked with an asterisk are required.",
+    "titre": "Ask to host a show",
+    "sous_titre": "On {nom}",
+    "succes": "Request sent!",
+    "compte_requis": "You need an account to ask to host a show.",
+    "avertissement_titre": "This request involves more than a single show.",
+    "avertissement": "If accepted, you become {codetenteur}: you will be able to manage the content of {support} and its programme schedule, just like its current team.",
+    "codetenteur": "co-owner of {nom}",
+    "champ_nom": "Proposed show name",
+    "champ_nom_placeholder": "E.g.: Voices of artisans",
+    "champ_presentation": "Project overview",
+    "champ_presentation_placeholder": "Format, length, broadcast frequency, target audience, editorial tone…",
+    "champ_experience": "Your experience and role",
+    "champ_experience_placeholder": "Who are you? What hosting or production experience do you have?",
+    "champ_justification": "Why this request?",
+    "champ_justification_placeholder": "This note goes with your request to the outlet's team.",
+    "envoyer": "Send request"
+  },
+  "proposer_media": {
+    "err_nom": "A name is required.",
+    "err_justification": "Explain in a few words why you are submitting this content.",
+    "err_thematique": "Choose the channel's theme.",
+    "err_territoires": "Choose one or more territories, or “All territories”.",
+    "err_role": "Say in what capacity you are submitting this outlet.",
+    "err_role_autre": "Specify the role chosen under “Other”.",
+    "err_chaine": "Choose the channel this show belongs to.",
+    "err_station": "Choose the station this show belongs to.",
+    "err_theme": "Choose a main theme.",
+    "err_theme_autre": "Specify the main theme chosen under “Other”.",
+    "etape_contenu": "Content",
+    "etape_fichiers": "Files & source",
+    "etape_envoi": "Contacts & submission",
+    "sous_titre": "Reviewed by an administrator before publication",
+    "succes": "Submission sent!",
+    "succes_texte": "It will be reviewed by an administrator before publication. You can track its progress from {lien}.",
+    "compte_requis": "You need an account to submit content.",
+    "info": "Your submission is reviewed by an administrator before publication. It will only appear on the site once approved.",
+    "que_proposez": "What are you submitting?",
+    "nom": "Name",
+    "nom_placeholder": "Name of the channel, station or show",
+    "description_placeholder": "Describe the content in a few sentences…",
+    "portee_chaine": "Channel scope",
+    "portee_station": "Station scope",
+    "territoriale": "Territorial",
+    "territoriale_aide": "One or more territories, or all of Africa.",
+    "thematique": "Themed",
+    "thematique_aide": "A single theme, across all territories.",
+    "choisir_thematique": "Choose a theme…",
+    "thematique_info": "No territory to specify: a themed channel automatically covers all territories.",
+    "a_quel_titre": "In what capacity are you submitting this outlet?",
+    "choisir": "Choose…",
+    "precisez_role": "Specify your role",
+    "chaine_rattachement": "Parent channel",
+    "station_rattachement": "Parent station",
+    "choisir_chaine": "Choose a channel…",
+    "choisir_station": "Choose a station…",
+    "aucune_chaine": "No channel published yet. Submit one first, or wait for its approval.",
+    "aucune_station": "No station published yet. Submit one first, or wait for its approval.",
+    "theme_phare": "Main theme",
+    "choisir_theme": "Choose a theme…",
+    "autre_preciser": "Other (please specify)",
+    "precisez_theme": "Specify the main theme",
+    "audio": "Audio",
+    "flux": "Broadcast stream",
+    "lien_placeholder": "…or paste a link (YouTube, online stream…)",
+    "fichier_choisi": "File selected: {nom}, the link field is disabled.",
+    "image_couverture": "Cover image",
+    "source": "Media source",
+    "source_placeholder": "Where does this content come from?",
+    "auteur": "Content author",
+    "auteur_placeholder": "Who made it?",
+    "contacts_titre": "Your outlet's contacts",
+    "contacts_aide_chaine": "Optional. These details will be shown on your channel's public page once the submission is approved: only include what you are happy to make public.",
+    "contacts_aide_station": "Optional. These details will be shown on your station's public page once the submission is approved: only include what you are happy to make public.",
+    "adresse_placeholder": "Head office, district, city",
+    "pourquoi": "Why are you submitting this content?",
+    "pourquoi_placeholder": "This note goes with your submission to the administrator.",
+    "soumettre": "Submit"
+  },
+  "page_propositions": {
+    "fil": "Media submissions",
+    "titre": "My media submissions",
+    "sous_titre": "Track the review of your channel, station and show submissions.",
+    "meta_titre": "My media submissions | UAfricas",
+    "vide": "You have not submitted any media yet.",
+    "vide_conseil": "The “Submit content” button is on the Radio and TV pages.",
+    "proposee_le": "submitted on {date}",
+    "motif_refus": "Reason for rejection:",
+    "publiee": "Published on the site.",
+    "commentaire_admin": "Administrator's comment: {commentaire}",
+    "retirer": "Withdraw this submission"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Untitled request",
+    "chargement": "Loading requests…",
+    "vide": "No pending requests. Content ideas and hosting requests submitted by visitors will appear here.",
+    "proposee_par": "Submitted by {nom}",
+    "accepter_info": "Accepting this request will add {nom} to the outlet's team: they will then be able to schedule slots.",
+    "accepter": "Accept",
+    "refuser": "Decline",
+    "proprietaire_seul": "Only the outlet's owner decides on these requests.",
+    "motif_refus": "Reason for declining",
+    "minimum": "(at least {n} characters)",
+    "motif_placeholder": "Explain your decision to the author…",
+    "confirmer_refus": "Confirm decline"
+  },
+  "co_detenteurs": {
+    "utilisateur": "User",
+    "invitation_envoyee": "Invitation sent to {email}.",
+    "invitation_enregistree": "Invitation saved for {email}: it will be offered as soon as this person signs up.",
+    "confirmer_retrait": "Remove {nom} from this outlet's owners?",
+    "titre": "Outlet owners",
+    "sous_titre": "People allowed to manage this channel or station.",
+    "vous": "(you)",
+    "retirer": "Remove {nom}",
+    "aucun": "No active owner for this outlet.",
+    "inviter_personne": "Invite someone",
+    "email_placeholder": "address{'@'}example.org",
+    "inviter": "Invite",
+    "anciens": "Former owners",
+    "retire_le": "Removed on {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Linked account",
+    "enregistree": "Team saved, {n} people. | Team saved, {n} person. | Team saved, {n} people.",
+    "videe": "Team cleared.",
+    "aide": "The people who make this content. Name and role are required; territory and contact are optional.",
+    "ajouter": "Add a person",
+    "vide": "No one declared. The “team” section will not appear on public pages.",
+    "position": "{n}{suffixe} position",
+    "remonter": "Move up",
+    "descendre": "Move down",
+    "retirer": "Remove this person",
+    "nom": "Last name",
+    "prenom": "First name",
+    "fonction": "Role",
+    "fonction_placeholder": "Head of programming",
+    "territoire_placeholder": "Senegal",
+    "contact": "Work contact",
+    "contact_placeholder": "newsroom{'@'}example.org",
+    "compte": "UAfricas account:",
+    "rattache": "linked",
+    "non_rattache": "not linked",
+    "fermer": "close",
+    "rechercher": "search",
+    "detacher": "unlink",
+    "recherche_placeholder": "Last name, first name or email",
+    "chercher": "Search",
+    "recherche_en_cours": "Searching…",
+    "aucun_compte": "No account found. That's fine: a profile without an account is perfectly valid.",
+    "incomplet": "Each person needs at least a name and a role.",
+    "enregistrer": "Save team",
+    "annuler": "Discard my changes",
+    "suffixe_ordinal": {
+      "zero": "th",
+      "one": "st",
+      "two": "nd",
+      "few": "rd",
+      "many": "th",
+      "other": "th"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Audio file or link",
+    "media_video": "Video file or link",
+    "err_titre": "The episode title is required.",
+    "err_media": "An episode cannot be created without its media.",
+    "mis_a_jour": "Episode updated.",
+    "err_creation": "Could not create",
+    "publie": "Episode published.",
+    "soumis": "Episode submitted: it will be visible to the public once approved.",
+    "supprime": "Episode deleted.",
+    "err_suppression": "Could not delete",
+    "err_ordre": "Reordering refused",
+    "err_operation": "Operation refused",
+    "ajouter": "Add an episode",
+    "info_validation": "Every episode you upload goes through review. If rejected, you will get the reason, and the episode stays editable so you can resubmit it.",
+    "vide": "This show has no episodes yet.",
+    "monter": "Move up",
+    "media_manquant": "Media missing",
+    "motif_refus": "Reason for rejection: {motif}",
+    "retirer_une": "Remove from featured",
+    "mettre_une": "Feature",
+    "modifier_titre": "Edit episode",
+    "nouveau_titre": "New episode",
+    "titre_placeholder": "Episode title",
+    "remplacer_media": "Replacing the media of a published episode sends it back for review.",
+    "numero": "Episode no.",
+    "duree": "Length (min)",
+    "confirmer_suppression": "Delete “{titre}”?",
+    "suppression_info": "The episode leaves the rotation and public view. Its reactions and comments are kept."
+  },
+  "cadence_courte": {
+    "quotidienne": "Daily",
+    "hebdomadaire": "Weekly",
+    "ponctuelle": "One-off",
+    "mensuelle": "Monthly"
+  },
+  "grille": {
+    "programme_inconnu": "Unknown show",
+    "confirmer_suppression": "Delete the {heure} slot?",
+    "titre": "Programme schedule",
+    "fuseau": "Times shown in {fuseau} unless stated otherwise.",
+    "ajouter": "Add a slot",
+    "vide": "No slot scheduled.",
+    "creer_premier": "Create the first slot",
+    "ajouter_jour": "Add a slot on {jour}",
+    "aucun": "No slot.",
+    "ep_court": "{n} ep.",
+    "indisponible": "Show unavailable: this slot announces nothing.",
+    "modifier_titre": "Edit slot",
+    "nouveau_titre": "New slot",
+    "choisir_programme": "Choose a show…",
+    "episodes_publies": "no published episodes | {n} published episode | {n} published episodes",
+    "cadence": "{cadence} schedule",
+    "sans_episode": "Without a published episode, this slot will announce nothing to the public.",
+    "recurrence": "Recurrence",
+    "chaque_semaine": "Every week",
+    "tous_les_jours": "Every day",
+    "jour": "Day",
+    "heure_debut": "Start time",
+    "duree": "Length (minutes)",
+    "fuseau_horaire": "Time zone",
+    "date_effet": "Rotation start date",
+    "date_effet_aide": "The show's first episode airs on this date; the next ones follow the episode order, then the series starts over.",
+    "fin_prevue": "Scheduled to end at {heure}.",
+    "prochaine": "Next airing",
+    "rotation": "Rotation anchored on {date}",
+    "rediffusion": "rerun"
+  },
+  "mes_supports": {
+    "err_titre": "A title is required.",
+    "err_creation": "Could not create.",
+    "vide": "You do not own any outlet yet.",
+    "vide_aide": "You become an owner by getting a channel or station submission approved (you are then its owner), or by accepting an invitation from an owner.",
+    "mes_invitations": "My invitations",
+    "echeances": "Your shows' deadlines",
+    "attendu_le": "due {date}",
+    "deja_soumis": "no episodes submitted | {n} episode already submitted, awaiting review. | {n} episodes already submitted, awaiting review.",
+    "aucun_episode": "This show has no published episode: its slots announce nothing.",
+    "support": "Outlet",
+    "sans_nom": "Unnamed outlet",
+    "depuis": "Owner since {date}",
+    "page_publique": "View public page",
+    "fermer_gestion": "Close management",
+    "programmes": "Shows",
+    "nouveau_programme": "New show",
+    "aucun_programme": "No shows yet. A show is declared without a file: its episodes come later.",
+    "en_attente": "{n} pending",
+    "refuses": "none rejected | {n} rejected | {n} rejected",
+    "masquer_episodes": "Hide episodes",
+    "gerer_episodes": "Manage episodes",
+    "equipe_de": "Team of “{titre}”",
+    "grille_sans_programme": "This outlet has no shows yet: create one before building its schedule.",
+    "thematique_support": "Outlet theme",
+    "thematiques_couverture": "Themes & coverage",
+    "support_thematique": "Themed outlet: it automatically covers all territories, so there is no coverage to enter.",
+    "fiche_enregistree": "Profile saved.",
+    "enregistrer_fiche": "Save profile",
+    "demandes": "Requests received",
+    "demandes_aide": "Content ideas submitted by visitors and hosting requests sent to this outlet.",
+    "acces": "Access management",
+    "acces_aide": "Who can manage this outlet: co-owners and schedulers. No effect on the editorial team published above.",
+    "creation_aide": "On {nom}. The show is created as a draft; it becomes public as soon as one of its episodes is approved.",
+    "titre_placeholder": "E.g.: The Big Debate",
+    "periodicite": "Frequency",
+    "periodicite_aide": "It is used to alert you to a deadline without an episode, not to decide on broadcasting.",
+    "creer_programme": "Create show"
+  },
+  "page_mes_supports": {
+    "titre": "My media outlets",
+    "sous_titre": "The channels and stations you own: their programme schedule, the requests received and the people who work with you.",
+    "meta_titre": "My media outlets | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Media invitations",
+    "titre": "My media invitations",
+    "sous_titre": "Invitations you have received to co-own a channel or station.",
+    "meta_titre": "My media invitations | UAfricas",
+    "acceptee": "Invitation accepted.",
+    "voir_supports": "View my outlets",
+    "vide": "No invitations received.",
+    "vide_aide": "A channel or station owner can invite you to join their team.",
+    "invitation_du": "invited on {date}",
+    "propose_role": "{invitant} is offering you the role of {role}.",
+    "expiree": "This invitation expired on {date}; it can no longer be answered.",
+    "repondre_avant": "Reply by {date}",
+    "retrouver": "Find this outlet in “My outlets”",
+    "un_detenteur": "An owner of the outlet"
+  }
+}

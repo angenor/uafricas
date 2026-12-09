@@ -2,7 +2,9 @@
 
 export interface CultureCard {
   id: number
+  /** Clé i18n (traduite à l'affichage par `t()`). */
   title: string
+  /** Clé i18n (traduite à l'affichage par `t()`). */
   description: string
   image: string
   link: string
@@ -27,32 +29,32 @@ export const africaCulturePageData: AfricaCulturePageData = {
   cards: [
     {
       id: 1,
-      title: 'Promotion des Valeurs Africaines',
-      description: 'Valorisation du patrimoine culturel africain et afro-descendant',
+      title: 'culture.cartes.promotion.titre',
+      description: 'culture.cartes.promotion.description',
       image: '/images/centre-culturel.jpg',
       link: '/promotion-valeur',
       borderColor: 'green',
     },
     {
       id: 2,
-      title: 'Expertise de la Diaspora',
-      description: 'Mise en valeur des compétences et talents de la diaspora africaine',
+      title: 'culture.cartes.expertise.titre',
+      description: 'culture.cartes.expertise.description',
       image: '/images/diaspora1.jpg',
       link: '/experts',
       borderColor: 'chocolat',
     },
     {
       id: 3,
-      title: 'Opportunités en Afrique',
-      description: "Fiches d'informations détaillées sur les opportunités africaines",
+      title: 'culture.cartes.opportunites.titre',
+      description: 'culture.cartes.opportunites.description',
       image: '/images/fiche-opportunite.jpg',
       link: '/opportunite-afrique',
       borderColor: 'green',
     },
     {
       id: 4,
-      title: 'Échanges Sabbatiques',
-      description: "Programme d'échanges d'expériences et de formation continue",
+      title: 'culture.cartes.sabbatiques.titre',
+      description: 'culture.cartes.sabbatiques.description',
       image: '/images/sabbatique.jpg',
       link: '/echanges-sabbatiques',
       borderColor: 'chocolat',

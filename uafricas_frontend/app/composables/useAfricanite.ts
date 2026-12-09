@@ -51,6 +51,7 @@ export function useAfricanite() {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { t } = useI18n()
 
   const authHeaders = (): Record<string, string> =>
     userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {}
@@ -80,7 +81,7 @@ export function useAfricanite() {
       return reponse.data ?? []
     }
     catch (e: unknown) {
-      erreur.value = e instanceof Error ? e.message : 'Erreur réseau'
+      erreur.value = e instanceof Error ? e.message : t('publications.africanite.erreur_reseau')
       console.error('Erreur listerAfricanites:', e)
       return []
     }
@@ -104,7 +105,7 @@ export function useAfricanite() {
       return true
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Publication impossible'
+      erreur.value = e?.data?.error || e?.message || t('publications.africanite.publication_impossible')
       return false
     }
   }
@@ -131,7 +132,7 @@ export function useAfricanite() {
       return true
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Publication impossible'
+      erreur.value = e?.data?.error || e?.message || t('publications.africanite.publication_impossible')
       return false
     }
   }

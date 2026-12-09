@@ -23,6 +23,7 @@ const props = withDefaults(
 const emit = defineEmits<{ (e: 'suspendu'): void }>()
 
 const { signaler } = useMediaSocial()
+const { t } = useI18n()
 const { redirigerVersConnexion } = useAuth()
 const userStore = useUserStore()
 
@@ -49,7 +50,7 @@ const soumettre = async (payload: { motif: string, description: string }) => {
   try {
     const etat = await signaler(props.typeMedia, props.mediaId, payload)
     if (!etat) {
-      modalRef.value?.setError('Une erreur est survenue. Veuillez réessayer.')
+      modalRef.value?.setError(t('commun.etats.erreur_generique'))
       return
     }
     aSignale.value = true
@@ -61,13 +62,13 @@ const soumettre = async (payload: { motif: string, description: string }) => {
     // communautaire lisible par celui qui l'exerce.
     modalRef.value?.setSuccess(
       etat.suspendu
-        ? 'Merci. Ce contenu a atteint le seuil de signalements : il vient d\'être retiré de l\'antenne et sera examiné par un administrateur.'
+        ? t('media.signaler.seuil_atteint')
         : etat.deja_signale
-          ? 'Vous aviez déjà signalé ce contenu. Votre signalement reste enregistré.'
-          : 'Merci, votre signalement a été enregistré. Il sera examiné par un administrateur.',
+          ? t('media.signaler.deja_signale')
+          : t('media.signaler.enregistre'),
     )
   } catch {
-    modalRef.value?.setError('Une erreur est survenue. Veuillez réessayer.')
+    modalRef.value?.setError(t('commun.etats.erreur_generique'))
   }
 }
 </script>
@@ -84,7 +85,8 @@ const soumettre = async (payload: { motif: string, description: string }) => {
     @click="ouvrir"
   >
     <font-awesome-icon :icon="['fas', 'flag']" />
-    {{ aSignale ? 'Signalé' : 'Signaler' }}
+    {{ aSignale ? t('media.signaler.signale') : t('commun.actions.signaler') }}
+
   </button>
 
   <button
@@ -98,7 +100,8 @@ const soumettre = async (payload: { motif: string, description: string }) => {
     @click="ouvrir"
   >
     <font-awesome-icon :icon="['fas', 'flag']" class="w-3.5 h-3.5" />
-    {{ aSignale ? 'Signalé' : 'Signaler' }}
+    {{ aSignale ? t('media.signaler.signale') : t('commun.actions.signaler') }}
+
   </button>
 
   <MediaSignalerModal

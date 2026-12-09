@@ -9,7 +9,7 @@
         <!-- Info auteur -->
         <div class="absolute font-normal top-1 left-1 rounded-full flex items-center text-sm bg-white/30 px-2">
           <div class="mr-2">
-            Publié par
+            {{ t('forums.carte.publie_par') }}
             <span class="underline">{{ forum.user.prenom }} {{ forum.user.nom }}</span>
           </div>
           <img
@@ -24,12 +24,12 @@
         <!-- Likes -->
         <div class="absolute text-xl bottom-2 left-2 px-3 bg-white/50 border border-white rounded-full text-custom-green">
           <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 hover:scale-125 active:scale-95 transition-all cursor-pointer" />
-          {{ forum.likes }}
+          {{ formaterNombreCompact(forum.likes) }}
         </div>
 
         <!-- Vues -->
         <div class="absolute text-sm font-normal bottom-1 right-1 px-2 bg-white/50 border border-white rounded-full text-custom-green">
-          <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />{{ forum.vues }}
+          <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />{{ formaterNombreCompact(forum.vues) }}
         </div>
 
         <!-- Date -->
@@ -48,7 +48,7 @@
             alt=""
           />
           <div class="relative z-10 font-bold justify-center px-2 rounded-t-md bg-white/70 inline-flex mt-2 ml-2">
-            Explication du {{ forum.type.toLowerCase() }}
+            {{ forum.type === 'Proverbe' ? t('forums.carte.explication_proverbe') : t('forums.carte.explication_citation') }}
           </div>
           <div class="relative z-10 bg-white/70 p-2 rounded-b-md rounded-tr-md ml-2">
             {{ forum.type === 'Proverbe' ? forum.proverbe.explication : forum.citation.explication }}
@@ -84,7 +84,7 @@
         <!-- Info auteur -->
         <div class="font-bold absolute left-2 top-2 rounded-full flex items-center text-sm bg-custom-green/30 text-white px-2">
           <div class="mr-2">
-            Publié par
+            {{ t('forums.carte.publie_par') }}
             <span class="underline">{{ forum.user.prenom }} {{ forum.user.nom }}</span>
           </div>
           <img
@@ -101,18 +101,18 @@
         <!-- Likes -->
         <div class="absolute text-xl bottom-2 left-2 px-3 bg-white/50 border border-white rounded-full text-custom-green">
           <font-awesome-icon icon="fa-solid fa-heart" class="mr-2 hover:scale-125 active:scale-95 transition-all cursor-pointer" />
-          {{ forum.likes }}
+          {{ formaterNombreCompact(forum.likes) }}
         </div>
 
         <!-- Vues -->
         <div class="absolute text-sm font-normal bottom-1 right-1 px-2 bg-white/50 border border-white rounded-full text-custom-green">
-          <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />{{ forum.vues }}
+          <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />{{ formaterNombreCompact(forum.vues) }}
         </div>
       </div>
 
       <div class="bg-white p-3 rounded-b-xl border">
         <div class="font-bold text-center underline mb-2">
-          {{ forum.bonne_pratique.description ? 'Bonne pratique' : 'Histoire' }}
+          {{ forum.bonne_pratique.description ? t('forums.carte.bonne_pratique') : t('forums.carte.histoire') }}
         </div>
         <div>
           {{ forum.bonne_pratique.description || forum.histoire.description }}
@@ -136,7 +136,7 @@
 </template>
 
 <script setup lang="ts">
-import { formatDate, type Forum, type ForumComment } from '~/mocks/forums'
+import type { Forum, ForumComment } from '~/mocks/forums'
 
 defineProps<{
   forum: Forum
@@ -146,4 +146,23 @@ defineProps<{
 const emit = defineEmits<{
   addComment: [data: { forumId: string; content: string }]
 }>()
+
+const { t } = useI18n()
+const { formaterDate, formaterNombreCompact } = useFormatLocale()
+
+/** Ancienneté à la minute près, puis date courte (année si différente). */
+const formatDate = (date: Date): string => {
+  const now = new Date()
+  const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
+
+  if (diffInMinutes < 1) return t('commun.temps.a_l_instant')
+  if (diffInMinutes < 60) return t('forums.carte.il_y_a_minutes', { n: diffInMinutes })
+  if (diffInMinutes < 1440) return t('commun.temps.il_y_a_heures', { n: Math.floor(diffInMinutes / 60) })
+
+  return formaterDate(date, {
+    day: 'numeric',
+    month: 'short',
+    year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+  })
+}
 </script>

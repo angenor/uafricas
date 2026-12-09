@@ -3,13 +3,13 @@
     <!-- En-tête -->
     <header class="flex items-center justify-between gap-3 border-b border-gray-700 bg-gray-800 px-4 py-2">
       <div class="flex min-w-0 items-center gap-3">
-        <h2 class="truncate text-base font-bold sm:text-lg">{{ titre || 'Direct' }}</h2>
+        <h2 class="truncate text-base font-bold sm:text-lg">{{ titre || t('evenements.direct.salle.direct') }}</h2>
         <span
           v-if="connectionState === 'connected'"
           class="flex shrink-0 animate-pulse items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-medium text-white"
         >
           <font-awesome-icon :icon="['fas', 'circle']" class="h-1.5 w-1.5" />
-          EN DIRECT
+          {{ t('evenements.direct.salle.badge_direct') }}
         </span>
         <span class="shrink-0 text-xs text-gray-400">
           <font-awesome-icon :icon="['fas', 'users']" class="mr-1 h-3 w-3" />{{ nombrePresents }}
@@ -43,16 +43,16 @@
       class="flex items-center justify-center gap-2 border-b border-amber-500/40 bg-amber-500/20 px-4 py-2 text-center text-sm text-amber-300"
     >
       <font-awesome-icon :icon="['fas', 'spinner']" class="h-4 w-4 animate-spin" />
-      Reconnexion en cours…
+      {{ t('evenements.direct.salle.reconnexion') }}
     </div>
 
     <!-- Repli en cas d'échec de connexion (FR-023) -->
     <div v-if="erreurConnexion" class="flex flex-1 items-center justify-center p-6">
       <div class="max-w-md rounded-2xl bg-gray-800 p-8 text-center">
         <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mb-4 text-4xl text-amber-400" />
-        <h3 class="mb-2 text-lg font-semibold">Connexion au direct impossible</h3>
+        <h3 class="mb-2 text-lg font-semibold">{{ t('evenements.direct.salle.connexion_impossible') }}</h3>
         <p class="mb-6 text-sm text-gray-400">
-          Le service de diffusion est momentanément indisponible. Réessayez dans un instant.
+          {{ t('evenements.direct.salle.service_indisponible') }}
         </p>
         <div class="flex flex-col items-center gap-3">
           <button
@@ -61,7 +61,7 @@
             @click="reessayer"
           >
             <font-awesome-icon :icon="['fas', 'rotate-right']" />
-            Réessayer
+            {{ t('commun.actions.reessayer') }}
           </button>
           <a
             v-if="lienEnLigne"
@@ -71,10 +71,10 @@
             class="inline-flex items-center gap-2 text-sm text-blue-300 hover:underline"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" />
-            Rejoindre via le lien externe
+            {{ t('evenements.direct.salle.lien_externe') }}
           </a>
           <button type="button" class="text-sm text-gray-400 hover:text-white" @click="emit('quitter')">
-            Revenir à l'événement
+            {{ t('evenements.direct.salle.revenir') }}
           </button>
         </div>
       </div>
@@ -104,7 +104,7 @@
             />
             <span class="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-black/60 px-2 py-0.5 text-xs">
               <font-awesome-icon v-if="p.isMuted" :icon="['fas', 'microphone-slash']" class="h-3 w-3 text-red-400" />
-              {{ p.name }}{{ p.isLocal ? ' (vous)' : '' }}
+              {{ p.name }}{{ p.isLocal ? t('evenements.direct.salle.vous') : '' }}
             </span>
           </div>
         </div>
@@ -112,7 +112,7 @@
         <div v-else class="text-center text-gray-400">
           <font-awesome-icon :icon="['fas', 'video']" class="mb-3 text-5xl opacity-40" />
           <p class="text-sm">
-            {{ estDiffuseur ? 'Activez votre caméra pour démarrer la diffusion.' : "En attente de la diffusion de l'organisateur…" }}
+            {{ estDiffuseur ? t('evenements.direct.salle.activez_camera') : t('evenements.direct.salle.attente_organisateur') }}
           </p>
         </div>
 
@@ -208,6 +208,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ quitter: [] }>()
+const { t } = useI18n()
 
 const { leverMain, promouvoir, retrograder, retirer, cloturerDirect } = useEvenements()
 
@@ -320,7 +321,7 @@ const majDemande = (payload: { utilisateur_id?: string, nom?: string, levee?: bo
   if (!payload?.utilisateur_id) return
   const sans = demandes.value.filter(d => d.utilisateur_id !== payload.utilisateur_id)
   if (payload.levee) {
-    demandes.value = [...sans, { utilisateur_id: payload.utilisateur_id, nom: payload.nom || 'Invité', main_levee_at: new Date().toISOString() }]
+    demandes.value = [...sans, { utilisateur_id: payload.utilisateur_id, nom: payload.nom || t('evenements.direct.chat.invite'), main_levee_at: new Date().toISOString() }]
   }
   else {
     demandes.value = sans

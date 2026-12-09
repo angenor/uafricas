@@ -170,6 +170,15 @@ const sidebarSections: SidebarSection[] = [
       { label: 'Spécialités Biblio', faIcon: 'book-open', route: '/admin/specialites' },
     ],
   },
+  // ─── Internationalisation de l'interface publique (feature 015) ───
+  {
+    label: 'Traductions',
+    faIcon: 'language',
+    children: [
+      { label: 'Langues', faIcon: 'globe', route: '/admin/traductions/langues' },
+      { label: 'Clés à traduire', faIcon: 'key', route: '/admin/traductions/cles' },
+    ],
+  },
   // ─── Domaines métier (alignés sur la navigation publique) ───
   {
     label: 'Marché Africain',

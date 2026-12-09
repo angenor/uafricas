@@ -12,12 +12,14 @@
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Radios Nationales | AfricanS',
+  title: () => t('media.page_radio_nationales.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Écoutez les radios nationales africaines de chaque territoire, station par station, avec leurs émissions.',
+      content: () => t('media.page_radio_nationales.meta_description'),
     }],
 })
 </script>
@@ -25,11 +27,12 @@ useHead({
 <template>
   <MediaVitrineStationsRadio
     origine="territoire"
-    titre="Radios Nationales"
-    accroche="Les stations des territoires africains, station par station, avec leurs émissions."
+    :titre="t('media.page_radio_nationales.titre')"
+    :accroche="t('media.page_radio_nationales.accroche')"
     image="/images/banners/radio-national.jpg"
-    segment="Nationales"
-    vide-titre="Aucune station nationale n’est encore publiée"
-    vide-texte="Les stations des territoires apparaîtront ici."
+    :segment="t('media.page_radio_nationales.segment')"
+    :vide-titre="t('media.page_radio_nationales.vide_titre')"
+    :vide-texte="t('media.page_radio_nationales.vide_texte')"
+
   />
 </template>

@@ -7,9 +7,11 @@ import type { ThematiqueDecompte } from '~/composables/useMediaSupport'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
   title: 'Africans Thématique | AfricanS',
-  meta: [{ name: 'description', content: 'Les télés africaines par thématique : culture, sport, information…' }],
+  meta: [{ name: 'description', content: () => t('media.page_tele_thematiques.meta_description') }],
 })
 
 const { listerThematiquesDisponibles } = useMediaSupport()
@@ -32,28 +34,29 @@ onMounted(async () => {
         famille="thematiques"
         titre="Africans Thématique"
         icone="fa-solid fa-tags"
-        description="Toutes les chaînes, quelle que soit leur origine, rangées par thématique. Choisissez-en une ou plusieurs."
+        :description="t('media.page_tele_thematiques.description')"
         :nombre="total"
       >
         <MediaChoixFamilleTele
           v-if="genres.length"
           v-model:selection="selection"
           :items="genres"
-          libelle-tous="Toutes les thématiques"
+          :libelle-tous="t('media.page_tele_thematiques.toutes')"
         />
       </MediaEnteteFamilleTele>
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Télé', vers: '/medias/tele' }, { libelle: 'Thématiques' }]"
+        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: t('media.nav.tele'), vers: '/medias/tele' }, { libelle: t('media.nav.thematiques') }]"
       />
     </template>
 
     <MediaCatalogueChainesTele
       :filtres="filtres"
-      message-vide="Aucune chaîne ne déclare ces thématiques"
-      conseil-vide="Essayez d’en choisir d’autres, ou toutes les thématiques."
+      :message-vide="t('media.page_tele_thematiques.vide')"
+      :conseil-vide="t('media.page_tele_thematiques.vide_conseil')"
+
       @total="total = $event"
     />
   </NuxtLayout>

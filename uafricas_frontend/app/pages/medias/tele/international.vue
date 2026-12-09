@@ -10,9 +10,11 @@ import type { ThematiqueDecompte } from '~/composables/useMediaSupport'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
   title: 'Africans Télé International | AfricanS',
-  meta: [{ name: 'description', content: 'Les chaînes produites par Africans, par ligne éditoriale.' }],
+  meta: [{ name: 'description', content: () => t('media.page_tele_international.meta_description') }],
 })
 
 const { listerThematiquesDisponibles } = useMediaSupport()
@@ -35,28 +37,29 @@ onMounted(async () => {
         famille="international"
         titre="Africans Télé International"
         icone="fa-solid fa-globe"
-        description="Les chaînes produites par Africans. Choisissez une ou plusieurs lignes éditoriales pour affiner."
+        :description="t('media.page_tele_international.description')"
         :nombre="total"
       >
         <MediaChoixFamilleTele
           v-if="lignes.length"
           v-model:selection="selection"
           :items="lignes"
-          libelle-tous="Toutes les lignes"
+          :libelle-tous="t('media.page_tele_international.toutes_lignes')"
         />
       </MediaEnteteFamilleTele>
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Télé', vers: '/medias/tele' }, { libelle: 'International' }]"
+        :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: t('media.nav.tele'), vers: '/medias/tele' }, { libelle: t('media.nav.international') }]"
       />
     </template>
 
     <MediaCatalogueChainesTele
       :filtres="filtres"
-      message-vide="Aucune chaîne Africans ne porte ces lignes éditoriales"
-      conseil-vide="Essayez d’en choisir d’autres, ou toutes les lignes."
+      :message-vide="t('media.page_tele_international.vide')"
+      :conseil-vide="t('media.page_tele_international.vide_conseil')"
+
       @total="total = $event"
     />
   </NuxtLayout>

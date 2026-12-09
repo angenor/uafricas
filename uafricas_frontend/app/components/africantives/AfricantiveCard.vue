@@ -37,7 +37,7 @@
       <!-- Localisation -->
       <div class="flex items-center text-sm text-af-atone mb-2">
         <font-awesome-icon :icon="['fas', 'location-dot']" class="w-3 h-3 mr-1.5 text-af-vert" />
-        <span>{{ africantive.pays || 'Afrique' }}</span>
+        <span>{{ africantive.pays ? nomTerritoire(africantive.pays) : t('africantives.carte.afrique') }}</span>
         <span v-if="africantive.ville" class="text-af-bordure mx-1">&bull;</span>
         <span v-if="africantive.ville" class="text-af-atone-2">{{ africantive.ville }}</span>
       </div>
@@ -71,15 +71,21 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { formatDateCourte, type AfricantiveAPI } from '~/composables/useAfricantives'
+import type { AfricantiveAPI } from '~/composables/useAfricantives'
 
 const props = defineProps<{
   africantive: AfricantiveAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const dateFormatee = computed(() => {
-  return formatDateCourte(props.africantive.created_at)
+  return formaterDate(props.africantive.created_at, { day: 'numeric', month: 'short', year: 'numeric' })
 })
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>
 
 <style scoped>

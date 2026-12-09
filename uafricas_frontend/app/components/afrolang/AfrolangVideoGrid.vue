@@ -62,14 +62,14 @@
               class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold tracking-wide"
             >
               <font-awesome-icon :icon="['fas', 'microphone']" class="w-3 h-3" />
-              En train de parler
+              {{ $t('afrolang.seance.grille.en_train_de_parler') }}
             </span>
             <span
               v-else
               class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-custom-chocolat text-white text-[11px] font-semibold tracking-wide"
             >
               <font-awesome-icon :icon="['fas', 'star']" class="w-3 h-3" />
-              En vedette
+              {{ $t('afrolang.seance.grille.en_vedette') }}
             </span>
           </AfrolangParticipantTile>
         </div>
@@ -97,7 +97,7 @@
     >
       <div class="text-center">
         <font-awesome-icon :icon="['fas', 'video']" class="w-12 h-12 text-gray-600 mb-3" />
-        <p class="text-lg">En attente de participants...</p>
+        <p class="text-lg">{{ $t('afrolang.seance.grille.attente') }}</p>
       </div>
     </div>
   </div>

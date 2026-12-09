@@ -11,13 +11,13 @@
     :etiquettes="etiquettes"
     :images="photo ? [photo] : undefined"
     :actions="['partager']"
-    :quand="`Publié ${dateRelative}`"
+    :quand="t('marche.fil.publie', { quand: dateRelative })"
     @partager="$emit('partager')"
   >
     <template #bandeau>
       <p class="flex items-center gap-2 px-4 py-2 text-[13px]/[1.4] font-bold text-white" :class="tonBandeau">
         <font-awesome-icon icon="fa-solid fa-store" />
-        {{ annonce.type_echange }} sur Afromarket
+        {{ t('marche.fil.bandeau', { type: libelleTypeEchange(annonce.type_echange) }) }}
       </p>
     </template>
 
@@ -27,23 +27,27 @@
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
         <font-awesome-icon icon="fa-solid fa-circle-info" />
-        Voir l'annonce
+        {{ t('marche.fil.voir_annonce') }}
       </NuxtLink>
     </template>
   </AfricansCartePublication>
 </template>
 
 <script setup lang="ts">
-import { formatPrix, type AnnonceAPI } from '~/composables/useMarcheAfricain'
+import { useLibellesMarche, type AnnonceAPI } from '~/composables/useMarcheAfricain'
 
 const props = defineProps<{ annonce: AnnonceAPI }>()
 defineEmits<{ partager: [] }>()
 
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
+const { libelleTypeEchange, prixLocal } = useLibellesMarche()
+
 const photo = computed(() => urlMedia(props.annonce.photo_url))
 
 const auteur = computed(() => ({
-  nom: `${props.annonce.user.prenom ?? ''} ${props.annonce.user.nom ?? ''}`.trim() || 'Un membre',
-  action: 'a publié une annonce',
+  nom: `${props.annonce.user.prenom ?? ''} ${props.annonce.user.nom ?? ''}`.trim() || t('marche.fil.un_membre'),
+  action: t('marche.fil.action'),
 }))
 
 /**
@@ -51,12 +55,13 @@ const auteur = computed(() => ({
  * annonce. Un don ou un troc n'en a pas, la mention le dit plutôt que
  * d'afficher « 0 ».
  */
+const nomTerritoire = useNomTerritoire()
 const etiquettes = computed(() => [
   props.annonce.type_echange === 'Vente' || props.annonce.type_echange === "Opportunité d'investissement"
-    ? formatPrix(props.annonce.prix, props.annonce.devise)
-    : 'Sans contrepartie financière',
+    ? prixLocal(props.annonce.prix, props.annonce.devise)
+    : t('marche.fil.sans_contrepartie'),
   props.annonce.categorie,
-  [props.annonce.ville, props.annonce.pays].filter(Boolean).join(', ') || null,
+  [props.annonce.ville, props.annonce.pays ? nomTerritoire(props.annonce.pays) : null].filter(Boolean).join(', ') || null,
 ].filter(Boolean) as string[])
 
 // Plein pour ce qui engage de l'argent, vert pour le reste : la même règle
@@ -66,5 +71,5 @@ const tonBandeau = computed(() =>
     ? 'bg-af-vert'
     : 'bg-af-degrade')
 
-const dateRelative = computed(() => dateRelativeDepuis(props.annonce.created_at))
+const dateRelative = computed(() => formaterRelatif(props.annonce.created_at))
 </script>

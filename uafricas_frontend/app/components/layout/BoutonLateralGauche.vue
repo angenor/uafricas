@@ -10,7 +10,7 @@
         @click="toggleSidebar"
         :class="state.show ? 'ml-6 w-12 h-12' : 'ml-20 w-14 h-14 rotate-180'"
         class="rounded-full hover:text-indigo-800 bg-gray-500/40 -mt-4 cursor-pointer transition-all duration-300 flex items-center justify-center"
-        :aria-label="state.show ? 'Fermer le menu latéral' : 'Ouvrir le menu latéral'"
+        :aria-label="state.show ? t('coquille.lateral.fermer') : t('coquille.lateral.ouvrir')"
       >
         <font-awesome-icon
           :icon="state.show ? 'fa-solid fa-minus' : 'fa-solid fa-angle-left'"
@@ -30,8 +30,8 @@
       <!-- Soumettre un projet (lien direct) -->
       <NuxtLink to="/soumettre-projet" @click="state.pointer = null">
         <div class="text-white mt-6 whitespace-normal cursor-pointer hover:scale-110 transition-transform text-center">
-          <img class="w-10 h-10 mx-auto" src="/icons/soumettre.png" alt="Soumettre un projet" />
-          <div class="text-xs mt-1 px-1 leading-tight">SOUMETTRE UN PROJET</div>
+          <img class="w-10 h-10 mx-auto" src="/icons/soumettre.png" :alt="t('coquille.lateral.soumettre_alt')" />
+          <div class="text-xs mt-1 px-1 leading-tight">{{ t('coquille.lateral.soumettre') }}</div>
         </div>
       </NuxtLink>
     </div>
@@ -58,13 +58,13 @@
           <img
             v-if="item.image"
             :src="item.image"
-            :alt="item.label"
+            :alt="t(item.label)"
             class="absolute inset-0 w-full h-full object-cover opacity-30"
           />
           <div class="absolute inset-0 bg-black/10" />
           <div class="relative p-3.5 z-10">
-            <p class="text-white font-bold text-sm drop-shadow-sm">{{ item.label }}</p>
-            <p class="text-white/80 text-[11px] mt-0.5 leading-snug">{{ item.description }}</p>
+            <p class="text-white font-bold text-sm drop-shadow-sm">{{ t(item.label) }}</p>
+            <p class="text-white/80 text-[11px] mt-0.5 leading-snug">{{ t(item.description) }}</p>
           </div>
         </div>
 
@@ -82,9 +82,9 @@
             </div>
             <div class="min-w-0">
               <p class="text-sm font-medium text-gray-800 group-hover:text-custom-green transition-colors duration-150">
-                {{ link.label }}
+                {{ t(link.label) }}
               </p>
-              <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">{{ link.description }}</p>
+              <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">{{ t(link.description) }}</p>
             </div>
           </NuxtLink>
         </div>
@@ -95,6 +95,7 @@
 
 <script setup lang="ts">
 const route = useRoute()
+const { t } = useI18n()
 const isMobile = ref(false)
 
 const isHomeRoute = computed(() =>
@@ -217,60 +218,61 @@ interface MenuItem {
   links: MenuLink[]
 }
 
+/** `label` et `description` sont des CLÉS de traduction, traduites à l'affichage. */
 const menuItems: MenuItem[] = [
   {
     id: 'attout',
     icon: 'fa-solid fa-table-cells-large',
-    label: 'APPLIS',
-    description: 'Toutes les applications de la plateforme AfricanS',
+    label: 'coquille.lateral.attout.label',
+    description: 'coquille.lateral.attout.description',
     popupTop: '11rem',
     gradient: 'bg-linear-to-br from-amber-700 to-orange-900',
     image: '/images/danse-afrique.jpg',
     links: [
-      { label: 'Codimoi', to: '/codi-moi', description: 'Contes et récits traditionnels', icon: 'fa-solid fa-book-open' },
-      { label: 'Afrolang', to: '/afrolang', description: 'Apprenez les langues du continent', icon: 'fa-solid fa-language' },
-      { label: 'Africalive', to: '/evenements/liste', description: 'Événements et rencontres en direct', icon: 'fa-solid fa-calendar-days' },
-      { label: 'Africa-culture', to: '/centres', description: 'Échanges culturels Afrique-diaspora', icon: 'fa-solid fa-earth-africa' },
-      { label: 'Afromarket', to: '/marche-africain', description: 'Place de marché panafricaine', icon: 'fa-solid fa-store' },
-      { label: 'Diapertise', to: '/experts', description: 'Experts et consultants de la diaspora', icon: 'fa-solid fa-user-tie' },
-      { label: 'Afripulse', to: '/opportunite-afrique', description: 'Offres d\'emploi et opportunités', icon: 'fa-solid fa-briefcase' },
-      { label: 'Sabbafrica', to: '/echanges-sabbatiques', description: 'Programmes d\'échanges sabbatiques', icon: 'fa-solid fa-plane' },
-      { label: 'Librafrica', to: '/bibliotheque/numerique', description: 'Ressources numériques et technologies', icon: 'fa-solid fa-display' },
-      { label: 'Mindshiftlab', to: '/mindshiftlab', description: 'Se former et développer de nouvelles compétences', icon: 'fa-solid fa-graduation-cap' },
-      { label: 'Novagouv', to: '/universite/gouvernance', description: 'Gouvernance transparente et responsable', icon: 'fa-solid fa-scale-balanced' },
-      { label: 'Africamood', to: '/medias', description: 'Médias et actualités du continent', icon: 'fa-solid fa-tv' },
-      { label: 'Africantives', to: '/africantives', description: 'Innovations et startups africaines', icon: 'fa-solid fa-rocket' },
-      { label: 'Africonnect', to: '/retrouve-amis', description: 'Retrouvez vos proches perdus de vue', icon: 'fa-solid fa-users' },
-      { label: 'Rootstree', to: '/arbre-genealogique', description: 'Explorez votre arbre généalogique', icon: 'fa-solid fa-tree' },
+      { label: 'coquille.lateral.attout.liens.codi_moi.label', to: '/codi-moi', description: 'coquille.lateral.attout.liens.codi_moi.description', icon: 'fa-solid fa-book-open' },
+      { label: 'coquille.lateral.attout.liens.afrolang.label', to: '/afrolang', description: 'coquille.lateral.attout.liens.afrolang.description', icon: 'fa-solid fa-language' },
+      { label: 'coquille.lateral.attout.liens.liste.label', to: '/evenements/liste', description: 'coquille.lateral.attout.liens.liste.description', icon: 'fa-solid fa-calendar-days' },
+      { label: 'coquille.lateral.attout.liens.centres.label', to: '/centres', description: 'coquille.lateral.attout.liens.centres.description', icon: 'fa-solid fa-earth-africa' },
+      { label: 'coquille.lateral.attout.liens.marche_africain.label', to: '/marche-africain', description: 'coquille.lateral.attout.liens.marche_africain.description', icon: 'fa-solid fa-store' },
+      { label: 'coquille.lateral.attout.liens.experts.label', to: '/experts', description: 'coquille.lateral.attout.liens.experts.description', icon: 'fa-solid fa-user-tie' },
+      { label: 'coquille.lateral.attout.liens.opportunite_afrique.label', to: '/opportunite-afrique', description: 'coquille.lateral.attout.liens.opportunite_afrique.description', icon: 'fa-solid fa-briefcase' },
+      { label: 'coquille.lateral.attout.liens.echanges_sabbatiques.label', to: '/echanges-sabbatiques', description: 'coquille.lateral.attout.liens.echanges_sabbatiques.description', icon: 'fa-solid fa-plane' },
+      { label: 'coquille.lateral.attout.liens.numerique.label', to: '/bibliotheque/numerique', description: 'coquille.lateral.attout.liens.numerique.description', icon: 'fa-solid fa-display' },
+      { label: 'coquille.lateral.attout.liens.mindshiftlab.label', to: '/mindshiftlab', description: 'coquille.lateral.attout.liens.mindshiftlab.description', icon: 'fa-solid fa-graduation-cap' },
+      { label: 'coquille.lateral.attout.liens.gouvernance.label', to: '/universite/gouvernance', description: 'coquille.lateral.attout.liens.gouvernance.description', icon: 'fa-solid fa-scale-balanced' },
+      { label: 'coquille.lateral.attout.liens.medias.label', to: '/medias', description: 'coquille.lateral.attout.liens.medias.description', icon: 'fa-solid fa-tv' },
+      { label: 'coquille.lateral.attout.liens.africantives.label', to: '/africantives', description: 'coquille.lateral.attout.liens.africantives.description', icon: 'fa-solid fa-rocket' },
+      { label: 'coquille.lateral.attout.liens.retrouve_amis.label', to: '/retrouve-amis', description: 'coquille.lateral.attout.liens.retrouve_amis.description', icon: 'fa-solid fa-users' },
+      { label: 'coquille.lateral.attout.liens.arbre_genealogique.label', to: '/arbre-genealogique', description: 'coquille.lateral.attout.liens.arbre_genealogique.description', icon: 'fa-solid fa-tree' },
     ],
   },
   {
     id: 'engager',
     iconImg: '/icons/engage.png',
-    label: "JE M'ENGAGE",
-    description: 'Agissez concrètement pour le développement du continent',
+    label: 'coquille.lateral.engager.label',
+    description: 'coquille.lateral.engager.description',
     popupTop: '15.5rem',
     gradient: 'bg-linear-to-br from-teal-600 to-cyan-800',
     image: '/images/fiche-opportunite.jpg',
     links: [
-      { label: 'Apporter mon expertise', to: '/devenir-expert', description: 'Partagez vos compétences avec le continent', icon: 'fa-solid fa-hand-holding-heart' },
-      { label: 'Financer un projet', to: '/financer-projet', description: 'Soutenez des initiatives prometteuses', icon: 'fa-solid fa-coins' },
-      { label: 'Partager une innovation', to: '/partager-innovation', description: 'Faites connaître vos idées novatrices', icon: 'fa-solid fa-lightbulb' },
-      { label: 'Devenir partenaire', to: '/devenir-partenaire', description: 'Rejoignez notre réseau de partenaires', icon: 'fa-solid fa-handshake' },
+      { label: 'coquille.lateral.engager.liens.devenir_expert.label', to: '/devenir-expert', description: 'coquille.lateral.engager.liens.devenir_expert.description', icon: 'fa-solid fa-hand-holding-heart' },
+      { label: 'coquille.lateral.engager.liens.financer_projet.label', to: '/financer-projet', description: 'coquille.lateral.engager.liens.financer_projet.description', icon: 'fa-solid fa-coins' },
+      { label: 'coquille.lateral.engager.liens.partager_innovation.label', to: '/partager-innovation', description: 'coquille.lateral.engager.liens.partager_innovation.description', icon: 'fa-solid fa-lightbulb' },
+      { label: 'coquille.lateral.engager.liens.devenir_partenaire.label', to: '/devenir-partenaire', description: 'coquille.lateral.engager.liens.devenir_partenaire.description', icon: 'fa-solid fa-handshake' },
     ],
   },
   {
     id: 'reseautage',
     iconImg: '/icons/innovation.png',
-    label: 'RÉSEAUTAGE',
-    description: 'Connectez-vous avec des talents et opportunités',
+    label: 'coquille.lateral.reseautage.label',
+    description: 'coquille.lateral.reseautage.description',
     popupTop: '21rem',
     gradient: 'bg-linear-to-br from-violet-700 to-purple-900',
     image: '/images/education.png',
     links: [
-      { label: 'Retrouver un profil', to: '/retrouver-profil', description: 'Recherchez parmi les membres', icon: 'fa-solid fa-magnifying-glass' },
-      { label: 'Mobiliser une expertise', to: '/experts', description: 'Trouvez l\'expert qu\'il vous faut', icon: 'fa-solid fa-users' },
-      { label: 'Opportunités', to: '/marche-africain', description: 'Découvrez les offres disponibles', icon: 'fa-solid fa-briefcase' },
+      { label: 'coquille.lateral.reseautage.liens.retrouver_profil.label', to: '/retrouver-profil', description: 'coquille.lateral.reseautage.liens.retrouver_profil.description', icon: 'fa-solid fa-magnifying-glass' },
+      { label: 'coquille.lateral.reseautage.liens.experts.label', to: '/experts', description: 'coquille.lateral.reseautage.liens.experts.description', icon: 'fa-solid fa-users' },
+      { label: 'coquille.lateral.reseautage.liens.marche_africain.label', to: '/marche-africain', description: 'coquille.lateral.reseautage.liens.marche_africain.description', icon: 'fa-solid fa-briefcase' },
     ],
   },
 ]

@@ -21,19 +21,26 @@ import { useStationsRadio } from '~/composables/useStationsRadio'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Africans Radio : Radios africaines | AfricanS',
+  title: () => t('media.page_radios.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: 'Découvrez les meilleures stations de radio africaines. Écoutez en direct les radios africaines internationales et nationales.',
+      content: () => t('media.page_radios.meta_description'),
     }],
 })
 
 /** Les deux autres applications de l'univers Africamood. */
-const AUTRES_MEDIAS = [
-  { libelle: 'Télévision africaine', to: '/medias/tele', icone: 'fa-solid fa-tv' },
-  { libelle: 'Vidafrica', to: '/vidafrica', icone: 'fa-solid fa-video' }]
+const AUTRES_MEDIAS = computed(() => [
+  { libelle: t('media.autres_medias.tele'), to: '/medias/tele', icone: 'fa-solid fa-tv' },
+  { libelle: 'Vidafrica', to: '/vidafrica', icone: 'fa-solid fa-video' }])
+
+/** Textes des cartes du mock, traduits ici (le mock reste la source des liens et images). */
+const CLES_CATEGORIES: Record<number, string> = { 1: 'africans', 2: 'nationales' }
+const texteCategorie = (id: number, champ: 'titre' | 'description' | 'badge') =>
+  CLES_CATEGORIES[id] ? t(`media.page_radios.categories.${CLES_CATEGORIES[id]}.${champ}`) : ''
 
 const presentationOuverte = ref(false)
 
@@ -53,7 +60,7 @@ const totalStations = computed(() => {
 
 const libelleCompte = (n: number | null) => {
   if (n === null) return '…'
-  return `${n} station${n > 1 ? 's' : ''}`
+  return t('media.stations', n)
 }
 
 onMounted(async () => {
@@ -72,17 +79,17 @@ onMounted(async () => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africans Radio"
-        sous-titre="Écoutez l'Afrique en direct"
+        :sous-titre="t('media.page_radios.sous_titre')"
         image="/images/banners/radio-home.jpg"
-        aide="C'est quoi Africans Radio ?"
+        :aide="t('media.page_radios.c_est_quoi')"
         @aide="presentationOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: 'Radios' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'Africamood', vers: '/medias' }, { libelle: t('media.nav.radios') }]">
         <template #centre>
-          <p class="text-base font-bold text-af-encre">Deux familles de stations</p>
+          <p class="text-base font-bold text-af-encre">{{ t('media.page_radios.slogan') }}</p>
         </template>
       </AfricansFilAriane>
     </template>
@@ -107,14 +114,14 @@ onMounted(async () => {
             class="absolute top-4 right-4 rounded px-3 py-1 text-[12px]/[1.4] font-bold text-white"
             :class="category.badgeColor === 'green' ? 'bg-af-vert' : 'bg-af-chocolat'"
           >
-            {{ category.badge }}
+            {{ texteCategorie(category.id, 'badge') || category.badge }}
           </span>
 
           <div class="relative flex h-full flex-col justify-end gap-2 p-6 text-white">
-            <h2 class="text-[24px]/[1.3] font-bold">{{ category.title }}</h2>
-            <p class="line-clamp-2 text-[14px]/[1.5] text-white/90">{{ category.description }}</p>
+            <h2 class="text-[24px]/[1.3] font-bold">{{ texteCategorie(category.id, 'titre') || category.title }}</h2>
+            <p class="line-clamp-2 text-[14px]/[1.5] text-white/90">{{ texteCategorie(category.id, 'description') || category.description }}</p>
             <span class="mt-1 flex items-center gap-2 text-[14px]/[1.4] font-bold">
-              Explorer, {{ libelleCompte(comptes[category.link] ?? null) }}
+              {{ t('media.page_radios.explorer_compte', { compte: libelleCompte(comptes[category.link] ?? null) }) }}
               <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition-transform group-hover:translate-x-1" />
             </span>
           </div>
@@ -123,10 +130,9 @@ onMounted(async () => {
 
       <!-- Texte d'accueil : il présente le module, il n'avance aucun chiffre. -->
       <section class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
-        <h2 class="text-[24px]/[1.3] font-bold text-af-encre">Votre passerelle vers les sons africains</h2>
+        <h2 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('media.page_radios.passerelle_titre') }}</h2>
         <p class="mx-auto mt-3 max-w-2xl text-[14px]/[1.6] text-af-corps">
-          Plongez dans la diversité musicale et culturelle de l'Afrique à travers nos stations de radio.
-          Des rythmes traditionnels aux hits afrobeats les plus récents, découvrez la richesse sonore du continent.
+          {{ t('media.page_radios.passerelle_texte') }}
         </p>
       </section>
     </div>
@@ -134,7 +140,7 @@ onMounted(async () => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="africans_radio" />
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('media.page_radios.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div
             v-for="(category, i) in radioCategories"
@@ -142,19 +148,20 @@ onMounted(async () => {
             class="flex items-baseline justify-between gap-4 py-3"
             :class="i > 0 && 'border-t border-af-bordure'"
           >
-            <dt class="text-[14px]/[1.4] font-bold">{{ category.title }}</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ texteCategorie(category.id, 'titre') || category.title }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">
               {{ comptes[category.link] ?? '…' }}
             </dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure pt-3">
-            <dt class="text-[14px]/[1.4] font-bold">Total</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('media.page_radios.total') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ totalStations ?? '…' }}</dd>
           </div>
         </dl>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Aussi dans Africamood" icone="fa-solid fa-photo-film">
+      <AfricansPanneau :titre="t('media.autres_medias.titre')" icone="fa-solid fa-photo-film">
+
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_MEDIAS" :key="lien.to">
             <NuxtLink

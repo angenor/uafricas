@@ -12,7 +12,7 @@
           <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
           </svg>
-          Vérifié
+          {{ $t('commun.etats.verifie') }}
         </span>
       </div>
     </div>
@@ -64,19 +64,19 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
             </svg>
-            {{ contribution.stats.vues }}
+            {{ formaterNombreCompact(contribution.stats.vues) }}
           </span>
           <span class="flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
             </svg>
-            {{ contribution.stats.likes }}
+            {{ formaterNombreCompact(contribution.stats.likes) }}
           </span>
           <span class="flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
             </svg>
-            {{ contribution.stats.commentaires }}
+            {{ formaterNombreCompact(contribution.stats.commentaires) }}
           </span>
         </div>
         <!-- `contribution.type` est transmis tel quel : seul `factcheck` figure
@@ -92,7 +92,7 @@
           />
         </span>
         <span class="text-blue-600 font-medium hover:text-blue-800">
-          Voir plus →
+          {{ $t('commun.actions.voir_plus') }} →
         </span>
       </div>
     </div>
@@ -124,13 +124,12 @@ const getTypeClasses = (type: string) => {
   return classes[type] || 'bg-gray-100 text-gray-800'
 }
 
-const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  }).format(new Date(date))
-}
+const { formaterDate, formaterNombreCompact } = useFormatLocale()
+const formatDate = (date: Date) => formaterDate(date, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric'
+})
 </script>
 
 <style scoped>

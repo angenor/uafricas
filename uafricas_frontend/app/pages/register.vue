@@ -10,8 +10,10 @@ definePageMeta({
   layout: 'auth',
 })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Inscription - AfricanS',
+  title: () => t('auth.inscription.titre_page'),
 })
 
 const router = useRouter()
@@ -46,12 +48,12 @@ const handleRegister = async () => {
   validationError.value = null
 
   if (form.mot_de_passe.length < LONGUEUR_MINIMALE) {
-    validationError.value = `Le mot de passe doit contenir au moins ${LONGUEUR_MINIMALE} caractères`
+    validationError.value = t('auth.inscription.mdp_trop_court', { n: LONGUEUR_MINIMALE })
     return
   }
 
   if (form.mot_de_passe !== form.confirmation_mot_de_passe) {
-    validationError.value = 'Les mots de passe ne correspondent pas'
+    validationError.value = t('auth.inscription.mdp_differents')
     return
   }
 
@@ -66,23 +68,23 @@ const handleRegister = async () => {
 </script>
 
 <template>
-  <AfricansCadreAuth titre="Créer un compte" sous-titre="Rejoignez la communauté AfricanS">
+  <AfricansCadreAuth :titre="t('auth.inscription.titre')" :sous-titre="t('auth.inscription.sous_titre')">
     <form class="flex flex-col gap-5" @submit.prevent="handleRegister">
       <div class="grid gap-5 sm:grid-cols-2">
         <AfricansChamp
           v-model="form.prenom"
-          libelle="Prénom"
+          :libelle="t('auth.champs.prenom')"
           icone="fa-solid fa-user"
-          placeholder="Votre prénom"
+          :placeholder="t('auth.champs.prenom_placeholder')"
           autocomplete="given-name"
           obligatoire
           :desactive="loading"
         />
         <AfricansChamp
           v-model="form.nom"
-          libelle="Nom"
+          :libelle="t('auth.champs.nom')"
           icone="fa-solid fa-user"
-          placeholder="Votre nom"
+          :placeholder="t('auth.champs.nom_placeholder')"
           autocomplete="family-name"
           obligatoire
           :desactive="loading"
@@ -91,22 +93,22 @@ const handleRegister = async () => {
 
       <AfricansChamp
         v-model="form.email"
-        libelle="Email"
+        :libelle="t('auth.champs.email')"
         type="email"
         icone="fa-solid fa-envelope"
-        placeholder="votre@email.com"
+        :placeholder="t('auth.champs.email_placeholder')"
         autocomplete="email"
-        aide="Un lien de vérification y sera envoyé : le compte reste inactif tant qu'il n'est pas ouvert."
+        :aide="t('auth.inscription.email_aide')"
         obligatoire
         :desactive="loading"
       />
 
       <AfricansChamp
         v-model="form.mot_de_passe"
-        libelle="Mot de passe"
+        :libelle="t('auth.champs.mot_de_passe')"
         type="password"
         icone="fa-solid fa-lock"
-        :placeholder="`Minimum ${LONGUEUR_MINIMALE} caractères`"
+        :placeholder="t('auth.inscription.mdp_placeholder', { n: LONGUEUR_MINIMALE })"
         autocomplete="new-password"
         obligatoire
         :desactive="loading"
@@ -114,10 +116,10 @@ const handleRegister = async () => {
 
       <AfricansChamp
         v-model="form.confirmation_mot_de_passe"
-        libelle="Confirmer le mot de passe"
+        :libelle="t('auth.inscription.confirmer_mdp')"
         type="password"
         icone="fa-solid fa-lock"
-        placeholder="Retapez votre mot de passe"
+        :placeholder="t('auth.inscription.confirmer_mdp_placeholder')"
         autocomplete="new-password"
         obligatoire
         :desactive="loading"
@@ -132,7 +134,7 @@ const handleRegister = async () => {
         class="-mt-2 flex items-center gap-2 text-[12px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
-        Les deux mots de passe ne correspondent pas.
+        {{ t('auth.inscription.mdp_differents_aide') }}
       </p>
 
       <div
@@ -151,14 +153,14 @@ const handleRegister = async () => {
         :tourne="loading"
         :icone="loading ? 'fa-solid fa-spinner' : undefined"
       >
-        {{ loading ? 'Création en cours…' : 'Créer mon compte' }}
+        {{ loading ? t('auth.inscription.en_cours') : t('auth.inscription.creer') }}
       </AfricansBouton>
     </form>
 
     <p class="text-center text-[14px]/[1.4] text-af-corps">
-      Déjà un compte ?
+      {{ t('auth.inscription.deja_compte') }}
       <NuxtLink to="/login" class="font-bold text-af-chocolat hover:opacity-70">
-        Se connecter
+        {{ t('commun.actions.se_connecter') }}
       </NuxtLink>
     </p>
   </AfricansCadreAuth>

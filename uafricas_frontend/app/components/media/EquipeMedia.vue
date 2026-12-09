@@ -31,11 +31,16 @@ const props = withDefaults(defineProps<{
   compact?: boolean
 }>(), {
   membres: () => [],
-  titre: 'Équipe éditoriale',
+  titre: undefined,
   seuil: 0,
   sombre: false,
   compact: false,
 })
+
+const { t } = useI18n()
+
+/** Titre affiché : le libellé par défaut est traduit ; `''` masque le titre. */
+const titreAffiche = computed(() => props.titre ?? t('media.equipe_media.titre'))
 
 const deplie = ref(false)
 
@@ -74,14 +79,14 @@ const lienContact = (contact: string): string | null => {
 <template>
   <section v-if="membresOrdonnes.length" :class="compact ? '' : 'mt-6'">
     <h3
-      v-if="titre"
+      v-if="titreAffiche"
       class="mb-3 font-oswald uppercase tracking-wide"
       :class="[
         compact ? 'text-xs' : 'text-sm',
         sombre ? 'text-af-corps' : 'text-af-atone',
       ]"
     >
-      {{ titre }}
+      {{ titreAffiche }}
     </h3>
 
     <ul
@@ -145,7 +150,8 @@ const lienContact = (contact: string): string | null => {
       :class="sombre ? 'text-af-chocolat hover:opacity-70' : 'text-af-chocolat hover:text-af-vert'"
       @click="deplie = !deplie"
     >
-      {{ deplie ? 'voir moins' : `voir plus (${restants})` }}
+      {{ deplie ? t('media.equipe_media.voir_moins') : t('media.equipe_media.voir_plus', { n: restants }) }}
+
     </button>
   </section>
 </template>

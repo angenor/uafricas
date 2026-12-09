@@ -105,8 +105,11 @@ export interface FiltresProjetPage {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const PAYS_PROJETS: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les territoires' },
+// Libellés : les noms de territoire restent ceux de la base (valeur envoyée
+// à l'API) ; seules les options génériques portent une clé i18n (`cle`),
+// traduite à l'affichage par le composant (jamais de t() au niveau module).
+export const PAYS_PROJETS: { value: string; label: string; cle?: string }[] = [
+  { value: '', label: 'Tous les territoires', cle: 'projets.filtres.tous_territoires' },
   { value: 'Afrique du Sud', label: 'Afrique du Sud' },
   { value: 'Algérie', label: 'Algérie' },
   { value: 'Bénin', label: 'Bénin' },
@@ -138,36 +141,37 @@ export const PAYS_PROJETS: { value: string; label: string }[] = [
   { value: 'Tunisie', label: 'Tunisie' },
 ]
 
-export const BUDGETS: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les budgets' },
-  { value: '1000000', label: 'Moins de 1 million XOF' },
-  { value: '5000000', label: 'Moins de 5 millions XOF' },
-  { value: '10000000', label: 'Moins de 10 millions XOF' },
-  { value: '50000000', label: 'Moins de 50 millions XOF' },
-  { value: '100000000', label: 'Moins de 100 millions XOF' },
+export const BUDGETS: { value: string; cle: string }[] = [
+  { value: '', cle: 'projets.filtres.budgets.tous' },
+  { value: '1000000', cle: 'projets.filtres.budgets.moins_1m' },
+  { value: '5000000', cle: 'projets.filtres.budgets.moins_5m' },
+  { value: '10000000', cle: 'projets.filtres.budgets.moins_10m' },
+  { value: '50000000', cle: 'projets.filtres.budgets.moins_50m' },
+  { value: '100000000', cle: 'projets.filtres.budgets.moins_100m' },
 ]
 
-export const DUREES: { value: string; label: string }[] = [
-  { value: '', label: 'Toutes les durées' },
-  { value: 'court', label: 'Court terme (< 6 mois)' },
-  { value: 'moyen', label: 'Moyen terme (6-24 mois)' },
-  { value: 'long', label: 'Long terme (> 24 mois)' },
+export const DUREES: { value: string; cle: string }[] = [
+  { value: '', cle: 'projets.filtres.durees.toutes' },
+  { value: 'court', cle: 'projets.filtres.durees.court' },
+  { value: 'moyen', cle: 'projets.filtres.durees.moyen' },
+  { value: 'long', cle: 'projets.filtres.durees.long' },
 ]
 
-export const OPTIONS_TRI: { value: string; label: string }[] = [
-  { value: 'recent', label: 'Plus récents' },
-  { value: 'titre', label: 'Alphabétique (A-Z)' },
-  { value: 'cout_asc', label: 'Budget croissant' },
-  { value: 'cout_desc', label: 'Budget décroissant' },
+export const OPTIONS_TRI: { value: string; cle: string }[] = [
+  { value: 'recent', cle: 'projets.filtres.tri.recent' },
+  { value: 'titre', cle: 'projets.filtres.tri.titre' },
+  { value: 'cout_asc', cle: 'projets.filtres.tri.cout_asc' },
+  { value: 'cout_desc', cle: 'projets.filtres.tri.cout_desc' },
 ]
 
-export const STATUTS_LABELS: Record<StatutProjet, { label: string; color: string }> = {
-  valide: { label: 'Validé', color: 'bg-green-100 text-green-800' },
-  en_cours: { label: 'En cours', color: 'bg-blue-100 text-blue-800' },
-  termine: { label: 'Terminé', color: 'bg-gray-100 text-gray-800' },
-  soumis: { label: 'Soumis', color: 'bg-yellow-100 text-yellow-800' },
-  brouillon: { label: 'Brouillon', color: 'bg-orange-100 text-orange-800' },
-  rejete: { label: 'Rejeté', color: 'bg-red-100 text-red-800' },
+// `cle` : clé i18n du libellé, traduite à l'affichage.
+export const STATUTS_LABELS: Record<StatutProjet, { cle: string; color: string }> = {
+  valide: { cle: 'projets.statuts.valide', color: 'bg-green-100 text-green-800' },
+  en_cours: { cle: 'projets.statuts.en_cours', color: 'bg-blue-100 text-blue-800' },
+  termine: { cle: 'projets.statuts.termine', color: 'bg-gray-100 text-gray-800' },
+  soumis: { cle: 'projets.statuts.soumis', color: 'bg-yellow-100 text-yellow-800' },
+  brouillon: { cle: 'projets.statuts.brouillon', color: 'bg-orange-100 text-orange-800' },
+  rejete: { cle: 'projets.statuts.rejete', color: 'bg-red-100 text-red-800' },
 }
 
 export const DEVISES_LABELS: Record<DeviseProjet, string> = {
@@ -177,41 +181,51 @@ export const DEVISES_LABELS: Record<DeviseProjet, string> = {
   USD: 'USD ($)',
 }
 
-export const DEVISES_FORM: { value: string; label: string }[] = [
-  { value: 'XOF', label: 'XOF (FCFA Ouest)' },
-  { value: 'XAF', label: 'XAF (FCFA Centre)' },
-  { value: 'EUR', label: 'EUR (€)' },
-  { value: 'USD', label: 'USD ($)' },
+export const DEVISES_FORM: { value: string; cle: string }[] = [
+  { value: 'XOF', cle: 'projets.devises.xof' },
+  { value: 'XAF', cle: 'projets.devises.xaf' },
+  { value: 'EUR', cle: 'projets.devises.eur' },
+  { value: 'USD', cle: 'projets.devises.usd' },
 ]
 
-export const DUREES_MOIS_FORM: { value: number; label: string }[] = [
-  { value: 1, label: '1 mois' },
-  { value: 3, label: '3 mois' },
-  { value: 6, label: '6 mois' },
-  { value: 12, label: '12 mois' },
-  { value: 18, label: '18 mois' },
-  { value: 24, label: '24 mois' },
-  { value: 36, label: '36 mois' },
-  { value: 48, label: '48 mois' },
-  { value: 60, label: '60 mois (5 ans)' },
+// Libellé : `t('projets.soumettre.duree_mois', value)` (60 → variante « 5 ans »).
+export const DUREES_MOIS_FORM: { value: number; cle: string }[] = [
+  { value: 1, cle: 'projets.soumettre.duree_mois' },
+  { value: 3, cle: 'projets.soumettre.duree_mois' },
+  { value: 6, cle: 'projets.soumettre.duree_mois' },
+  { value: 12, cle: 'projets.soumettre.duree_mois' },
+  { value: 18, cle: 'projets.soumettre.duree_mois' },
+  { value: 24, cle: 'projets.soumettre.duree_mois' },
+  { value: 36, cle: 'projets.soumettre.duree_mois' },
+  { value: 48, cle: 'projets.soumettre.duree_mois' },
+  { value: 60, cle: 'projets.soumettre.duree_mois_5ans' },
 ]
 
 // ──────────────────────────────────────────────────────────────
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
 
-/** Formater un montant avec sa devise */
-export const formatCurrency = (amount: number | null, devise: string = 'XOF'): string => {
-  if (amount === null || amount === undefined) return 'Non spécifié'
+/**
+ * Formater un montant avec sa devise (la devise d'origine est conservée,
+ * seule la mise en forme suit la locale). `locale` et `nonSpecifie` sont
+ * fournis par le composant (`localeIntl`, `t(...)`) ; défauts français.
+ */
+export const formatCurrency = (
+  amount: number | null,
+  devise: string = 'XOF',
+  locale: string = 'fr-FR',
+  nonSpecifie: string = 'Non spécifié',
+): string => {
+  if (amount === null || amount === undefined) return nonSpecifie
   const symbols: Record<string, string> = { XOF: 'FCFA', XAF: 'FCFA', EUR: '€', USD: '$' }
-  return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 })
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
     .format(amount) + ' ' + (symbols[devise] || devise)
 }
 
-/** Formater une date ISO en francais */
-export const formatDate = (dateStr: string): string => {
+/** Formater une date ISO (`locale` fournie par le composant, défaut français) */
+export const formatDate = (dateStr: string, locale: string = 'fr-FR'): string => {
   const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
+  return date.toLocaleDateString(locale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -220,7 +234,7 @@ export const formatDate = (dateStr: string): string => {
 
 /** Obtenir les infos d'un statut (label + couleur) */
 export const getStatutInfo = (statut: StatutProjet) => {
-  return STATUTS_LABELS[statut] || { label: statut, color: 'bg-gray-100 text-gray-800' }
+  return STATUTS_LABELS[statut] || { cle: '', color: 'bg-gray-100 text-gray-800' }
 }
 
 /** Obtenir les initiales d'un nom et prenom */

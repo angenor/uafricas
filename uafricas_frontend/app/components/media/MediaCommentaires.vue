@@ -23,6 +23,8 @@ const emit = defineEmits<{
 }>()
 
 const { listerCommentaires, commenter, supprimerCommentaire, estConnecte } = useMediaSocial()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const MAX = 2000
 const commentaires = ref<CommentaireMediaAPI[]>([])
@@ -63,11 +65,11 @@ const envoyer = async () => {
   }
   const contenu = nouveau.value.trim()
   if (!contenu) {
-    erreur.value = 'Votre commentaire est vide.'
+    erreur.value = t('media.commentaires.vide_erreur')
     return
   }
   if (contenu.length > MAX) {
-    erreur.value = `Le commentaire ne doit pas dépasser ${MAX} caractères.`
+    erreur.value = t('media.commentaires.trop_long', { max: MAX })
     return
   }
 
@@ -82,11 +84,11 @@ const envoyer = async () => {
       nouveau.value = ''
     }
     else {
-      erreur.value = 'Erreur lors de l’envoi. Veuillez réessayer.'
+      erreur.value = t('media.commentaires.erreur_envoi')
     }
   }
   catch {
-    erreur.value = 'Erreur lors de l’envoi. Veuillez réessayer.'
+    erreur.value = t('media.commentaires.erreur_envoi')
   }
   envoiEnCours.value = false
 }
@@ -102,7 +104,7 @@ const supprimer = async (commentaire: CommentaireMediaAPI) => {
 }
 
 const nomAuteur = (c: CommentaireMediaAPI) =>
-  `${c.auteur.prenom ?? ''} ${c.auteur.nom ?? ''}`.trim() || 'Membre'
+  `${c.auteur.prenom ?? ''} ${c.auteur.nom ?? ''}`.trim() || t('media.commentaires.membre')
 
 const initiales = (c: CommentaireMediaAPI) =>
   ((c.auteur.prenom ?? '').charAt(0) + (c.auteur.nom ?? '').charAt(0)).toUpperCase() || '?'
@@ -116,8 +118,7 @@ const photo = (c: CommentaireMediaAPI) => {
 }
 
 const dateFormatee = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(iso))
+  formaterDate(iso, { day: 'numeric', month: 'short', year: 'numeric' })
 
 // Recharge si le parent change de contenu sans démonter le composant.
 watch(() => [props.typeMedia, props.mediaId], () => charger(1))
@@ -127,7 +128,7 @@ onMounted(() => charger(1))
 <template>
   <section :class="sombre ? 'text-af-encre' : 'text-af-encre'">
     <h3 class="font-oswald text-lg font-bold mb-4">
-      Commentaires
+      {{ t('commun.general.commentaires') }}
       <span :class="sombre ? 'text-af-encre/60' : 'text-af-corps'" class="font-normal">({{ total }})</span>
     </h3>
 
@@ -137,7 +138,7 @@ onMounted(() => charger(1))
         v-model="nouveau"
         rows="3"
         :maxlength="MAX"
-        placeholder="Partagez votre avis sur ce contenu…"
+        :placeholder="t('media.commentaires.placeholder')"
         class="w-full px-3.5 py-2.5 rounded-lg text-sm resize-none focus:ring-2 focus:ring-af-vert focus:border-transparent"
         :class="sombre
           ? 'bg-af-fond border border-af-bordure text-af-encre placeholder-white/40'
@@ -159,15 +160,16 @@ onMounted(() => charger(1))
           >
             <font-awesome-icon v-if="envoiEnCours" :icon="['fas', 'spinner']" class="w-4 h-4 animate-spin" />
             <font-awesome-icon v-else :icon="['fas', 'paper-plane']" class="w-4 h-4" />
-            Publier
+            {{ t('commun.actions.publier') }}
           </button>
         </div>
       </div>
     </div>
 
     <p v-else class="mb-6 text-sm" :class="sombre ? 'text-af-encre/70' : 'text-af-atone'">
-      <NuxtLink to="/login" class="text-af-vert font-medium hover:underline">Connectez-vous</NuxtLink>
-      pour laisser un commentaire.
+      <i18n-t keypath="media.commentaires.connexion" scope="global">
+        <template #lien><NuxtLink to="/login" class="text-af-vert font-medium hover:underline">{{ t('media.commentaires.connectez_vous') }}</NuxtLink></template>
+      </i18n-t>
     </p>
 
     <!-- Liste -->
@@ -176,7 +178,7 @@ onMounted(() => charger(1))
       class="text-sm py-6 text-center"
       :class="sombre ? 'text-af-encre/60' : 'text-af-atone'"
     >
-      Aucun commentaire pour l’instant : soyez le premier à réagir.
+      {{ t('media.commentaires.aucun') }}
     </p>
 
     <ul v-else class="space-y-4">
@@ -213,7 +215,7 @@ onMounted(() => charger(1))
               class="ml-auto text-xs text-af-live hover:underline cursor-pointer"
               @click="supprimer(commentaire)"
             >
-              Supprimer
+              {{ t('commun.actions.supprimer') }}
             </button>
           </div>
           <p class="text-sm mt-1 whitespace-pre-line" :class="sombre ? 'text-af-encre/85' : 'text-af-corps'">
@@ -233,7 +235,8 @@ onMounted(() => charger(1))
       :disabled="chargement"
       @click="chargerSuite"
     >
-      {{ chargement ? 'Chargement…' : 'Afficher plus de commentaires' }}
+      {{ chargement ? t('commun.etats.chargement') : t('media.commentaires.afficher_plus') }}
+
     </button>
   </section>
 </template>

@@ -230,6 +230,14 @@
 -- `jeu` (types de réponse, concours, confrontations). Suppose 37_jeu.sql.
 \ir schemas/38_jeu_concours.sql
 
+-- Internationalisation du front-office (feature 015) : langues, catalogue
+-- des clés et traductions (schéma `shared`). Les clés/valeurs sont semées par
+-- 39b_i18n_seed.sql (généré).
+\ir schemas/39_i18n.sql
+-- Catalogue des clés du bundle front (fr = valeur_source, en = traduction),
+-- GÉNÉRÉ par `pnpm i18n:seed` (uafricas_frontend) ; idempotent.
+\ir schemas/39b_i18n_seed.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

@@ -7,7 +7,8 @@ import { messageErreurJeu } from '~/composables/useJeu'
 import type { ConcoursPublicAPI } from '~/composables/useConcours'
 
 definePageMeta({ layout: false })
-useHead({ title: 'Concours | Activités | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('jeu.titre_page', { titre: t('jeu.concours_liste.titre') }) })
 
 const { lister } = useConcours()
 
@@ -26,7 +27,7 @@ onMounted(async () => {
     termines.value = b?.elements ?? []
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Les concours n\'ont pas pu être chargés.')
+    erreur.value = messageErreurJeu(e, t('jeu.concours_liste.echec'))
   }
   finally {
     chargement.value = false
@@ -37,15 +38,14 @@ onMounted(async () => {
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Concours' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: t('jeu.concours_liste.titre') }]" />
     </template>
 
     <div class="flex flex-col gap-8 pb-24">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Concours</h1>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('jeu.concours_liste.titre') }}</h1>
         <p class="mt-1 max-w-2xl text-[15px]/[1.6] text-af-corps">
-          Déposez votre photo, puis départagez celles des autres, deux par deux et sans savoir qui les a prises.
-          Ce sont les votes de la communauté qui désignent le podium.
+          {{ t('jeu.concours_liste.intro') }}
         </p>
       </header>
 
@@ -56,9 +56,9 @@ onMounted(async () => {
 
       <template v-else>
         <section class="flex flex-col gap-4">
-          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">En cours</h2>
+          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">{{ t('jeu.concours_liste.en_cours') }}</h2>
           <p v-if="!enCours.length" class="rounded-[10px] border border-af-bordure bg-af-surface px-5 py-8 text-center text-[15px]/[1.5] text-af-corps">
-            Aucun concours ouvert pour l'instant. Revenez bientôt !
+            {{ t('jeu.concours_liste.aucun') }}
           </p>
           <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <JeuCarteConcours v-for="c in enCours" :key="c.id" :concours="c" />
@@ -66,7 +66,7 @@ onMounted(async () => {
         </section>
 
         <section v-if="termines.length" class="flex flex-col gap-4">
-          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">Terminés</h2>
+          <h2 class="text-[18px]/[1.4] font-bold text-af-encre">{{ t('jeu.concours_liste.termines') }}</h2>
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <JeuCarteConcours v-for="c in termines" :key="c.id" :concours="c" />
           </div>

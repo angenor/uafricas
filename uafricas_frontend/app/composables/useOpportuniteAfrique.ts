@@ -497,30 +497,30 @@ export interface ErreurLimiteAtteinte {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-/** Sections modifiables d'une fiche pays */
+/** Sections modifiables d'une fiche pays (`label` : français, compat ; `cle` : i18n, à traduire par `t()`). */
 export const SECTIONS_FICHE_PAYS = [
-  { value: 'population', label: 'Population' },
-  { value: 'superficie_km2', label: 'Superficie' },
-  { value: 'biographie', label: 'Biographie' },
-  { value: 'contexte', label: 'Contexte general' },
-  { value: 'contexte_historique', label: 'Contexte historique' },
-  { value: 'slogan', label: 'Slogan' },
-  { value: 'hymne_national', label: 'Hymne national' },
-  { value: 'langue_officielle', label: 'Langue officielle' },
-  { value: 'langues_populaires', label: 'Langues populaires' },
-  { value: 'monnaie', label: 'Monnaie' },
-  { value: 'fuseau_horaire', label: 'Fuseau horaire' },
-  { value: 'voyage_langue_internationale', label: 'Langue internationale' },
-  { value: 'voyage_langue_locale', label: 'Langue locale la plus utilisée' },
-  { value: 'voyage_infos_visa', label: 'Informations visa' },
-  { value: 'voyage_infos_sanitaires', label: 'Informations sanitaires' },
-  { value: 'voyage_meteo', label: 'Météo' },
-  { value: 'voyage_prises_electriques', label: 'Prises électriques' },
-  { value: 'voyage_contacts_tourisme', label: 'Contacts officiels du tourisme' },
-  { value: 'voyage_recommandations_securite', label: 'Recommandations sécurité' },
-  { value: 'groupe_ethnique', label: 'Groupe ethnique' },
-  { value: 'site_touristique', label: 'Site touristique' },
-  { value: 'secteur_developpement', label: 'Secteur de developpement' },
+  { value: 'population', label: 'Population', cle: 'opportunite.sections.population' },
+  { value: 'superficie_km2', label: 'Superficie', cle: 'opportunite.sections.superficie_km2' },
+  { value: 'biographie', label: 'Biographie', cle: 'opportunite.sections.biographie' },
+  { value: 'contexte', label: 'Contexte general', cle: 'opportunite.sections.contexte' },
+  { value: 'contexte_historique', label: 'Contexte historique', cle: 'opportunite.sections.contexte_historique' },
+  { value: 'slogan', label: 'Slogan', cle: 'opportunite.sections.slogan' },
+  { value: 'hymne_national', label: 'Hymne national', cle: 'opportunite.sections.hymne_national' },
+  { value: 'langue_officielle', label: 'Langue officielle', cle: 'opportunite.sections.langue_officielle' },
+  { value: 'langues_populaires', label: 'Langues populaires', cle: 'opportunite.sections.langues_populaires' },
+  { value: 'monnaie', label: 'Monnaie', cle: 'opportunite.sections.monnaie' },
+  { value: 'fuseau_horaire', label: 'Fuseau horaire', cle: 'opportunite.sections.fuseau_horaire' },
+  { value: 'voyage_langue_internationale', label: 'Langue internationale', cle: 'opportunite.sections.voyage_langue_internationale' },
+  { value: 'voyage_langue_locale', label: 'Langue locale la plus utilisée', cle: 'opportunite.sections.voyage_langue_locale' },
+  { value: 'voyage_infos_visa', label: 'Informations visa', cle: 'opportunite.sections.voyage_infos_visa' },
+  { value: 'voyage_infos_sanitaires', label: 'Informations sanitaires', cle: 'opportunite.sections.voyage_infos_sanitaires' },
+  { value: 'voyage_meteo', label: 'Météo', cle: 'opportunite.sections.voyage_meteo' },
+  { value: 'voyage_prises_electriques', label: 'Prises électriques', cle: 'opportunite.sections.voyage_prises_electriques' },
+  { value: 'voyage_contacts_tourisme', label: 'Contacts officiels du tourisme', cle: 'opportunite.sections.voyage_contacts_tourisme' },
+  { value: 'voyage_recommandations_securite', label: 'Recommandations sécurité', cle: 'opportunite.sections.voyage_recommandations_securite' },
+  { value: 'groupe_ethnique', label: 'Groupe ethnique', cle: 'opportunite.sections.groupe_ethnique' },
+  { value: 'site_touristique', label: 'Site touristique', cle: 'opportunite.sections.site_touristique' },
+  { value: 'secteur_developpement', label: 'Secteur de developpement', cle: 'opportunite.sections.secteur_developpement' },
 ] as const
 
 /** Libellés français des sous-types de site (affichage UI) */
@@ -548,6 +548,9 @@ export const LIBELLES_SOUS_TYPE: Record<SousTypeSite, string> = {
   discotheque: 'Discothèque',
   bar_maquis: 'Bar / Maquis',
 }
+
+/** Clé i18n du libellé d'un sous-type de site : `t(cleSousType(st))`. */
+export const cleSousType = (sousType: SousTypeSite | string): string => `opportunite.sous_types.${sousType}`
 
 /** Sous-types autorisés par famille (cohérence famille↔sous-type, FR-003) */
 export const SOUS_TYPES_PAR_CATEGORIE: Record<CategorieSiteTouristique, SousTypeSite[]> = {
@@ -639,31 +642,12 @@ export const preparerImageContribution = async (fichier: File): Promise<File> =>
   return new File([blob], nom, { type: mime })
 }
 
-/** Formater une date ISO en francais long (ex: "15 janvier 2025") */
-export const formatDate = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-/** Formater une date ISO en francais court (ex: "15 janv. 2025") */
-export const formatDateShort = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-}
-
 // ──────────────────────────────────────────────────────────────
 // Composable
 // ──────────────────────────────────────────────────────────────
 
 export const useOpportuniteAfrique = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -698,13 +682,13 @@ export const useOpportuniteAfrique = () => {
       const reponse = await $fetch<ApiResponse<FichePaysListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des fiches pays')
+        throw new Error(reponse.error || t('opportunite.erreurs.chargement_fiches'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerFiches:', e)
       return null
@@ -727,13 +711,13 @@ export const useOpportuniteAfrique = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Fiche pays non trouvee')
+        throw new Error(reponse.error || t('opportunite.erreurs.fiche_introuvable'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirFiche:', e)
       return null
@@ -790,12 +774,12 @@ export const useOpportuniteAfrique = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la soumission')
+        throw new Error(reponse.error || t('opportunite.erreurs.soumission'))
       }
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       erreur.value = message
       console.error('Erreur soumettreContribution:', e)
       return null
@@ -887,13 +871,13 @@ export const useOpportuniteAfrique = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Soumission impossible')
+        throw new Error(reponse.error || t('opportunite.erreurs.soumission_impossible'))
       }
       return reponse.data
     }
     catch (e: any) {
       const status = e?.response?.status ?? e?.statusCode
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       if (status === 429) {
         erreur.value = `Quota dépassé : ${message}`
       } else {
@@ -1097,13 +1081,13 @@ export const useOpportuniteAfrique = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Création impossible')
+        throw new Error(reponse.error || t('opportunite.erreurs.creation_impossible'))
       }
       return reponse.data
     }
     catch (e: any) {
       const status = e?.response?.status ?? e?.statusCode
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       if (status === 409) {
         erreur.value = `Cette fiche pays existe déjà : ${message}`
       } else if (status === 422) {
@@ -1234,12 +1218,12 @@ export const useOpportuniteAfrique = () => {
           body: formData,
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Upload impossible')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('opportunite.erreurs.upload_impossible'))
       return reponse.data
     }
     catch (e: any) {
       const status = e?.response?.status ?? e?.statusCode
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       if (status === 413) erreur.value = `Photo trop volumineuse : ${message}`
       else if (status === 429) erreur.value = `Quota dépassé : ${message}`
       else erreur.value = message
@@ -1265,13 +1249,13 @@ export const useOpportuniteAfrique = () => {
         },
       )
       if (!reponse.success || !reponse.data?.url) {
-        throw new Error(reponse.error || 'Upload impossible')
+        throw new Error(reponse.error || t('opportunite.erreurs.upload_impossible'))
       }
       return reponse.data.url
     }
     catch (e: any) {
       const status = e?.response?.status ?? e?.statusCode
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       if (status === 413) erreur.value = `Image trop volumineuse : ${message}`
       else erreur.value = message
       console.error('Erreur uploaderImageContribution:', e)
@@ -1321,11 +1305,11 @@ export const useOpportuniteAfrique = () => {
           body: { note, commentaire },
         },
       )
-      if (!reponse.success || !reponse.data) throw new Error(reponse.error || 'Soumission impossible')
+      if (!reponse.success || !reponse.data) throw new Error(reponse.error || t('opportunite.erreurs.soumission_impossible'))
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('opportunite.erreurs.reseau')
       erreur.value = message
       console.error('Erreur soumettreAvisSite:', e)
       return null

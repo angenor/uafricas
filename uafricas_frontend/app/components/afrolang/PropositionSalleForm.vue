@@ -21,51 +21,51 @@
 
     <AfricansChamp
       v-model="form.titre"
-      libelle="Titre"
+      :libelle="$t('commun.general.titre')"
       :maxlength="350"
-      placeholder="Ex. Apprenons le wolof ensemble"
+      :placeholder="$t('afrolang.proposition_form.titre_placeholder')"
       obligatoire
     />
 
     <div class="grid gap-5 md:grid-cols-2">
       <AfricansChamp
         v-model="form.langue_cible"
-        libelle="Langue cible"
+        :libelle="$t('afrolang.salle_infos.langue_cible')"
         :maxlength="100"
-        placeholder="Ex. Wolof"
+        :placeholder="$t('afrolang.proposition_form.langue_placeholder')"
         obligatoire
       />
       <AfricansChamp
         v-model="form.langue_code"
-        libelle="Code de langue"
+        :libelle="$t('afrolang.proposition_form.code_langue')"
         :maxlength="40"
-        placeholder="Ex. wo"
-        aide="Facultatif"
+        :placeholder="$t('afrolang.proposition_form.code_placeholder')"
+        :aide="$t('commun.formulaire.facultatif')"
       />
     </div>
 
     <div class="flex flex-col gap-3">
       <AfricansChamp
         v-model="groupeSelection"
-        libelle="Groupe ethnique"
+        :libelle="$t('afrolang.salle_infos.groupe_ethnique')"
         type="select"
-        aide="Liste non exhaustive : si votre groupe n'y figure pas, choisissez « Autre » et indiquez son nom."
+        :aide="$t('afrolang.proposition_form.groupe_aide')"
         obligatoire
       >
-        <option value="" disabled>Sélectionner un groupe ethnique</option>
+        <option value="" disabled>{{ $t('afrolang.proposition_form.groupe_selectionner') }}</option>
         <option v-for="g in groupesDisponibles" :key="g.id" :value="g.id">
           {{ g.nom }}<span v-if="g.pays_nom"> · {{ g.pays_nom }}</span>
         </option>
-        <option :value="AUTRE">Autre (préciser)…</option>
+        <option :value="AUTRE">{{ $t('afrolang.proposition_form.groupe_autre') }}</option>
       </AfricansChamp>
 
       <!-- Champ libre quand « Autre » est retenu -->
       <AfricansChamp
         v-if="groupeSelection === AUTRE"
         v-model="form.groupe_ethnique_libre"
-        libelle="Nom du groupe ethnique"
+        :libelle="$t('afrolang.proposition_form.groupe_libre')"
         :maxlength="250"
-        placeholder="Ex. Bassa, Sérère, Créole haïtien…"
+        :placeholder="$t('afrolang.proposition_form.groupe_libre_placeholder')"
         obligatoire
       />
     </div>
@@ -76,22 +76,22 @@
          pas. -->
     <div class="flex flex-col gap-2">
       <p class="text-[14px]/[1.4] text-af-atone italic">
-        Territoire d'origine <span class="not-italic text-af-live">*</span>
+        {{ $t('afrolang.filtres.territoire_origine') }} <span class="not-italic text-af-live">*</span>
       </p>
 
       <input
         v-model="rechercheTerritoire"
         type="text"
         class="h-11 w-full rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
-        placeholder="Rechercher un territoire…"
+        :placeholder="$t('afrolang.proposition_form.territoire_recherche')"
       >
 
       <div class="flex max-h-64 flex-col gap-4 overflow-y-auto rounded-md border border-af-bordure bg-af-fond p-3">
         <p v-if="!territoires.length" class="text-[14px]/[1.4] text-af-atone">
-          Chargement des territoires…
+          {{ $t('afrolang.proposition_form.territoires_chargement') }}
         </p>
         <p v-else-if="!territoiresParContinent.length" class="text-[14px]/[1.4] text-af-atone">
-          Aucun territoire ne correspond à votre recherche.
+          {{ $t('afrolang.proposition_form.territoires_aucun') }}
         </p>
         <fieldset v-for="bloc in territoiresParContinent" v-else :key="bloc.continent">
           <legend class="mb-2 text-[12px] font-bold text-af-atone uppercase">
@@ -109,39 +109,38 @@
                 :value="p.id"
                 class="size-4 rounded border-af-bordure accent-af-chocolat"
               >
-              <span>{{ p.nom }}</span>
+              <span>{{ p.nomAffiche }}</span>
             </label>
           </div>
         </fieldset>
       </div>
 
       <p class="text-[12px]/[1.4] text-af-atone">
-        Sélectionnez au moins un territoire où la langue cible est parlée, y compris
-        hors d'Afrique (diaspora, créoles, langues afro-descendantes).
-        {{ form.pays_origine_ids.length }} sélectionné(s).
+        {{ $t('afrolang.proposition_form.territoires_aide') }}
+        {{ $t('afrolang.proposition_form.territoires_selectionnes', { n: form.pays_origine_ids.length }, form.pays_origine_ids.length) }}
       </p>
     </div>
 
     <AfricansChamp
       v-model="form.description"
-      libelle="Description"
+      :libelle="$t('commun.general.description')"
       type="textarea"
       :lignes="3"
-      placeholder="Présentez brièvement la salle envisagée…"
+      :placeholder="$t('afrolang.proposition_form.description_placeholder')"
       obligatoire
     />
 
     <AfricansChamp
       v-model="form.justification"
-      libelle="Justification"
+      :libelle="$t('afrolang.proposition_form.justification')"
       type="textarea"
       :lignes="3"
-      placeholder="Pourquoi cette salle serait utile ? Quel public ?"
+      :placeholder="$t('afrolang.proposition_form.justification_placeholder')"
       obligatoire
     />
 
     <p class="text-[12px]/[1.4] text-af-atone">
-      Votre proposition sera examinée par un administrateur de la plateforme.
+      {{ $t('afrolang.proposition_form.examen') }}
     </p>
   </form>
 </template>
@@ -171,6 +170,7 @@ const emit = defineEmits<{
 }>()
 
 const { proposerSalle } = useAfrolang()
+const { t } = useI18n()
 
 /** Valeur sentinelle du sélecteur de groupe pour l'option « Autre ». */
 const AUTRE = '__autre__'
@@ -195,16 +195,24 @@ const form = reactive({
 // ── Territoires groupés par continent (Afrique en tête, ordre fourni par l'API) ──
 const rechercheTerritoire = ref('')
 
+// Nom de territoire affiché dans la langue courante (code ISO2 du référentiel).
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+
 const territoiresParContinent = computed(() => {
   const filtre = rechercheTerritoire.value.trim().toLowerCase()
-  const groupes = new Map<string, TerritoireAPI[]>()
-  for (const t of props.territoires) {
-    if (filtre && !t.nom.toLowerCase().includes(filtre)) continue
-    const cle = t.continent || 'Autres'
+  const groupes = new Map<string, (TerritoireAPI & { nomAffiche: string })[]>()
+  for (const territoire of props.territoires) {
+    const nomAffiche = nomTerritoire(territoire.nom, territoire.code_iso2)
+    if (filtre && !territoire.nom.toLowerCase().includes(filtre) && !nomAffiche.toLowerCase().includes(filtre)) continue
+    const cle = territoire.continent || t('afrolang.proposition_form.continent_autres')
     if (!groupes.has(cle)) groupes.set(cle, [])
-    groupes.get(cle)!.push(t)
+    groupes.get(cle)!.push({ ...territoire, nomAffiche })
   }
-  return Array.from(groupes, ([continent, territoires]) => ({ continent, territoires }))
+  return Array.from(groupes, ([continent, territoires]) => ({
+    continent,
+    territoires: territoires.sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value)),
+  }))
 })
 
 const groupeValide = computed(() =>
@@ -255,12 +263,12 @@ const soumettre = async () => {
     }
     const proposition = await proposerSalle(payload)
     if (proposition) {
-      messageSucces.value = 'Proposition soumise avec succès. Un administrateur vous répondra prochainement.'
+      messageSucces.value = t('afrolang.proposition_form.succes')
       emit('soumis', proposition)
       reinitialiser()
     }
     else {
-      messageErreur.value = 'La soumission a échoué. Vérifiez les champs et réessayez.'
+      messageErreur.value = t('afrolang.proposition_form.echec')
     }
   }
   finally {

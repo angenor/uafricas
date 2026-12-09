@@ -12,7 +12,7 @@
           @input="emit('update:searchKeywords', ($event.target as HTMLInputElement).value)"
           type="text"
           class="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all"
-          placeholder="Rechercher un proverbe, une citation, un auteur..."
+          :placeholder="t('codimoi.filtres.recherche_placeholder')"
         />
       </div>
 
@@ -22,8 +22,8 @@
         @change="emit('update:searchPays', ($event.target as HTMLSelectElement).value)"
         class="px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all sm:w-44 bg-white"
       >
-        <option value="">Tous les territoires</option>
-        <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">{{ pays }}</option>
+        <option value="">{{ t('codimoi.page.tous_territoires') }}</option>
+        <option v-for="pays in paysAfricainsTries" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
       </select>
 
       <!-- Catégories en pills compactes -->
@@ -40,7 +40,7 @@
           "
         >
           <font-awesome-icon :icon="category.icon" class="mr-1" />
-          {{ category.label }}
+          {{ t(category.cle) }}
         </button>
       </div>
     </div>
@@ -55,6 +55,13 @@ defineProps<{
   searchKeywords: string
   searchPays: string
 }>()
+
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const emit = defineEmits<{
   'update:activeCategory': [value: string]

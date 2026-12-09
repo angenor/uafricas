@@ -12,6 +12,15 @@ const emit = defineEmits<{
   submit: [programmation: Partial<Programmation>]
 }>()
 
+const { t } = useI18n()
+
+// Libellés des types (le mock garde ses libellés français, la clé les remplace à l'affichage).
+const CLES_TYPE: Record<string, string> = {
+  '': 'centres.creer_programmation.selectionner_type',
+  'presentiel': 'centres.modes.presentiel',
+  'en-ligne': 'centres.modes.en_ligne',
+}
+
 const form = reactive({
   titre: '',
   adress: '',
@@ -24,7 +33,7 @@ const form = reactive({
 
 const handleSubmit = () => {
   if (!form.titre || !form.adress || !form.type || !form.dateDebut || !form.dateFin) {
-    alert('Veuillez remplir tous les champs obligatoires')
+    alert(t('centres.creer_programmation.erreur_obligatoires'))
     return
   }
 
@@ -64,7 +73,7 @@ const handleSubmit = () => {
         data-aos-duration="300"
       >
         <h3 class="text-xl font-bold text-gray-800 mb-4">
-          Ajouter une programmation
+          {{ t('centres.creer_programmation.titre') }}
         </h3>
 
         <div class="space-y-3">
@@ -74,7 +83,7 @@ const handleSubmit = () => {
               type="text"
               required
               class="w-full px-3 py-2 border-2 rounded-md border-custom-green/70 focus:border-custom-green focus:outline-hidden"
-              placeholder="Titre de la programmation *"
+              :placeholder="t('centres.creer_programmation.titre_placeholder')"
             />
           </div>
 
@@ -84,13 +93,13 @@ const handleSubmit = () => {
               type="text"
               required
               class="w-full px-3 py-2 border-2 rounded-md border-custom-green/70 focus:border-custom-green focus:outline-hidden"
-              placeholder="Adresse *"
+              :placeholder="t('centres.creer_programmation.adresse_placeholder')"
             />
           </div>
 
           <div class="p-3 bg-custom-green/20 rounded-md border border-custom-green">
             <div class="text-custom-green italic text-sm mb-2">
-              URL de l'image de couverture (optionnel)
+              {{ t('centres.creer_programmation.url_couverture') }}
             </div>
             <input
               v-model="form.couvertureUrl"
@@ -101,20 +110,20 @@ const handleSubmit = () => {
           </div>
 
           <div class="flex items-center gap-3">
-            <label for="type" class="text-gray-700">Type:</label>
+            <label for="type" class="text-gray-700">{{ t('centres.creer_programmation.type') }}</label>
             <select
               id="type"
               v-model="form.type"
               class="flex-1 px-3 py-2 rounded-xl cursor-pointer bg-white border border-custom-chocolat text-custom-chocolat"
             >
               <option v-for="type in TYPES_PROGRAMMATION" :key="type.value" :value="type.value">
-                {{ type.label }}
+                {{ CLES_TYPE[type.value] ? t(CLES_TYPE[type.value]!) : type.label }}
               </option>
             </select>
           </div>
 
           <div>
-            <label class="text-sm text-gray-600">Date et heure de début *</label>
+            <label class="text-sm text-gray-600">{{ t('centres.creer_programmation.date_debut') }}</label>
             <input
               v-model="form.dateDebut"
               type="datetime-local"
@@ -124,7 +133,7 @@ const handleSubmit = () => {
           </div>
 
           <div>
-            <label class="text-sm text-gray-600">Date et heure de fin *</label>
+            <label class="text-sm text-gray-600">{{ t('centres.creer_programmation.date_fin') }}</label>
             <input
               v-model="form.dateFin"
               type="datetime-local"
@@ -138,7 +147,7 @@ const handleSubmit = () => {
               v-model="form.description"
               rows="3"
               class="w-full px-3 py-2 border-2 rounded-md border-custom-chocolat focus:outline-hidden"
-              placeholder="Description"
+              :placeholder="t('commun.general.description')"
             ></textarea>
           </div>
         </div>
@@ -148,13 +157,13 @@ const handleSubmit = () => {
             @click="emit('close')"
             class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
           >
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
           <button
             @click="handleSubmit"
             class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
           >
-            Soumettre
+            {{ t('centres.creer_programmation.soumettre') }}
           </button>
         </div>
       </div>

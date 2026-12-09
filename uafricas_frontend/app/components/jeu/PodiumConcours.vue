@@ -1,6 +1,6 @@
 <template>
   <section v-if="podium.length" class="flex flex-col gap-4">
-    <h2 class="text-[18px]/[1.4] font-bold text-af-encre">Podium</h2>
+    <h2 class="text-[18px]/[1.4] font-bold text-af-encre">{{ t('jeu.podium.titre') }}</h2>
     <ol class="grid gap-4 sm:grid-cols-3" role="list">
       <li
         v-for="(p, i) in podium"
@@ -9,10 +9,10 @@
         :class="[ORDRE[i], p.rang === 1 ? 'border-af-orange' : 'border-af-bordure', MARCHE[p.rang ?? 3]]"
       >
         <div class="relative">
-          <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? `Photo classée ${p.rang}`" class="aspect-[4/3] w-full object-cover">
+          <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? t('jeu.podium.alt_photo', { rang: p.rang })" class="aspect-[4/3] w-full object-cover">
           <span class="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-af-surface/95 px-3 py-1 text-[13px] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-medal" :class="couleurMedaille(p.rang)" />
-            {{ p.rang }}<sup>{{ p.rang === 1 ? 're' : 'e' }}</sup>
+            {{ p.rang }}<sup>{{ suffixeRang(p.rang) }}</sup>
           </span>
         </div>
         <div class="flex flex-col gap-1 p-4">
@@ -22,7 +22,7 @@
           </p>
           <p v-if="p.legende" class="text-[14px]/[1.4] text-af-corps">« {{ p.legende }} »</p>
           <p class="text-[13px]/[1.4] text-af-atone">
-            <template v-if="p.place_jury">Choisie par le jury · </template>{{ p.taux }} % des duels gagnés sur {{ p.duels }}
+            <template v-if="p.place_jury">{{ t('jeu.podium.jury') }} · </template>{{ t('jeu.podium.taux', { taux: p.taux, duels: p.duels }) }}
           </p>
         </div>
       </li>
@@ -39,6 +39,8 @@ import type { ParticipationClasseeAPI } from '~/composables/useConcours'
  * (FR-045). Les ex aequo partagent un rang : il peut y avoir deux « 1re ».
  */
 const props = defineProps<{ elements: ParticipationClasseeAPI[] }>()
+const { t } = useI18n()
+const suffixeRang = useSuffixeRang()
 
 const podium = computed(() =>
   props.elements.filter(p => p.rang != null && p.rang <= 3 && (!p.sous_seuil || p.place_jury)).slice(0, 3))

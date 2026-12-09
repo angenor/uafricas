@@ -20,6 +20,8 @@ const props = withDefaults(defineProps<{
   variant: 'full',
 })
 
+const { t } = useI18n()
+
 // Origine résolue côté client ; repli sur le domaine de production pour le SSR
 const origine = ref('https://www.africans-world.org')
 const supporteWebShare = ref(false)
@@ -27,7 +29,7 @@ const copieLienOk = ref(false)
 const menuOuvert = ref(false)
 
 const urlPage = computed(() => `${origine.value}${props.path}`)
-const textePartage = computed(() => props.texte || `Découvrez « ${props.titre} » sur AfricanS`)
+const textePartage = computed(() => props.texte || t('evenements.partage.texte_defaut', { titre: props.titre }))
 
 // URLs de partage par réseau
 const urlWhatsApp = computed(() =>
@@ -60,7 +62,7 @@ const reseaux = computed<OptionReseau[]>(() => [
   { nom: 'X / Twitter', url: urlTwitter.value, icon: ['fab', 'twitter'], couleur: 'bg-black hover:bg-gray-800', reseau: 'x' },
   { nom: 'LinkedIn', url: urlLinkedIn.value, icon: ['fab', 'linkedin'], couleur: 'bg-[#0A66C2] hover:bg-[#084e96]', reseau: 'linkedin' },
   { nom: 'Telegram', url: urlTelegram.value, icon: ['fab', 'telegram'], couleur: 'bg-[#229ED9] hover:bg-[#1b7fae]', reseau: 'telegram' },
-  { nom: 'E-mail', url: urlEmail.value, icon: ['fas', 'envelope'], couleur: 'bg-gray-600 hover:bg-gray-700', reseau: 'email' },
+  { nom: t('evenements.partage.email'), url: urlEmail.value, icon: ['fas', 'envelope'], couleur: 'bg-gray-600 hover:bg-gray-700', reseau: 'email' },
 ])
 
 const { tracerPartage } = usePartageExterne()
@@ -120,8 +122,8 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
     <button
       type="button"
       class="flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow-sm ring-1 ring-gray-200 hover:text-custom-green hover:ring-custom-green/40 transition-all active:scale-95 cursor-pointer"
-      title="Partager cet événement"
-      aria-label="Partager cet événement"
+      :title="t('evenements.partage.titre')"
+      :aria-label="t('evenements.partage.titre')"
       @click.stop.prevent="menuOuvert = !menuOuvert"
     >
       <font-awesome-icon :icon="['fas', 'share-nodes']" />
@@ -151,7 +153,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           @click="partageNatif"
         >
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 text-center" />
-          Plus…
+          {{ t('evenements.partage.plus') }}
         </button>
 
         <button
@@ -161,7 +163,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           @click="copierLien"
         >
           <font-awesome-icon :icon="copieLienOk ? ['fas', 'check'] : ['fas', 'link']" class="w-4 text-center" />
-          {{ copieLienOk ? 'Lien copié !' : 'Copier le lien' }}
+          {{ copieLienOk ? t('evenements.partage.lien_copie') : t('commun.actions.copier_lien') }}
         </button>
       </div>
     </Transition>
@@ -172,7 +174,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
     <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200/60">
       <h2 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400">
         <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-custom-green" />
-        Partager cet événement
+        {{ t('evenements.partage.titre') }}
       </h2>
 
       <div class="flex flex-wrap gap-2.5">
@@ -182,7 +184,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           type="button"
           class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
           :class="reseau.couleur"
-          :title="`Partager sur ${reseau.nom}`"
+          :title="t('evenements.partage.partager_sur', { reseau: reseau.nom })"
           @click="partagerReseau(reseau)"
         >
           <font-awesome-icon :icon="reseau.icon" />
@@ -193,11 +195,11 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           v-if="supporteWebShare"
           type="button"
           class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white bg-custom-chocolat hover:bg-custom-chocolat/90 shadow-sm transition-all active:scale-95 cursor-pointer"
-          title="Plus d'options de partage"
+          :title="t('evenements.partage.plus_options')"
           @click="partageNatif"
         >
           <font-awesome-icon :icon="['fas', 'share-nodes']" />
-          <span class="hidden sm:inline">Plus…</span>
+          <span class="hidden sm:inline">{{ t('evenements.partage.plus') }}</span>
         </button>
 
         <button
@@ -209,7 +211,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           @click="copierLien"
         >
           <font-awesome-icon :icon="copieLienOk ? ['fas', 'check'] : ['fas', 'link']" />
-          <span class="hidden sm:inline">{{ copieLienOk ? 'Copié !' : 'Copier le lien' }}</span>
+          <span class="hidden sm:inline">{{ copieLienOk ? t('evenements.partage.copie') : t('commun.actions.copier_lien') }}</span>
         </button>
       </div>
     </div>

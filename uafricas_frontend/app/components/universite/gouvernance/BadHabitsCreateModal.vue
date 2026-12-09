@@ -3,14 +3,14 @@
     :model-value="open"
     :titre="estBonne ? 'Goodhabits' : 'Badhabits'"
     :sous-titre="estBonne
-      ? 'Valoriser une action exemplaire de gouvernance'
-      : 'Dénoncer un problème de gouvernance'"
+      ? t('universite.gouvernance.modale_badhabits.sous_titre_bonne')
+      : t('universite.gouvernance.modale_badhabits.sous_titre_mauvaise')"
     :icone="estBonne ? 'fa-solid fa-thumbs-up' : 'fa-solid fa-triangle-exclamation'"
     :ton="estBonne ? 'vert' : 'chocolat'"
     taille="large"
     @update:model-value="fermer()"
   >
-    <AfricansEtapes :etapes="ETAPES" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
+    <AfricansEtapes :etapes="etapesAffichees" :courante="etapeCourante" class="mb-6" @aller="etapeCourante = $event" />
 
     <form id="form-habits" class="flex flex-col gap-5" @submit.prevent="soumettre">
       <p
@@ -48,22 +48,22 @@
 
         <AfricansChamp
           v-model="form.titre"
-          libelle="Titre"
+          :libelle="t('commun.general.titre')"
           :maxlength="350"
           :placeholder="estBonne
-            ? 'Résumez la bonne pratique en une phrase…'
-            : 'Résumez la mauvaise pratique en une phrase…'"
+            ? t('universite.gouvernance.modale_badhabits.titre_placeholder_bonne')
+            : t('universite.gouvernance.modale_badhabits.titre_placeholder_mauvaise')"
           obligatoire
         />
 
         <div class="grid gap-5 md:grid-cols-2">
-          <AfricansChamp v-model="form.categorie_probleme" libelle="Catégorie" type="select" obligatoire>
-            <option v-for="c in categoriesActives" :key="c.value" :value="c.value">{{ c.label }}</option>
+          <AfricansChamp v-model="form.categorie_probleme" :libelle="t('universite.gouvernance.modale_ideaforces.categorie')" type="select" obligatoire>
+            <option v-for="c in categoriesActives" :key="c.value" :value="c.value">{{ t(c.label) }}</option>
           </AfricansChamp>
 
           <fieldset>
             <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">
-              {{ estBonne ? 'Impact' : 'Gravité' }}
+              {{ estBonne ? t('universite.gouvernance.badhabits.impact') : t('universite.gouvernance.badhabits.gravite') }}
             </legend>
             <div class="flex gap-2">
               <button
@@ -75,7 +75,7 @@
                 @click="changerNiveau(n.value)"
               >
                 <font-awesome-icon :icon="n.icon" class="mr-1" />
-                {{ n.label }}
+                {{ t(n.label) }}
               </button>
             </div>
           </fieldset>
@@ -84,18 +84,18 @@
         <AfricansChamp
           v-if="form.categorie_probleme === 'autre'"
           v-model="form.categorie_probleme_detail"
-          libelle="Précisez la catégorie"
+          :libelle="t('universite.gouvernance.modale_ideaforces.preciser_categorie')"
           :maxlength="200"
         />
 
         <AfricansChamp
           v-model="form.description_generale"
-          libelle="Description générale"
+          :libelle="t('universite.gouvernance.modale_ideaforces.description_generale')"
           type="textarea"
           :lignes="3"
           :placeholder="estBonne
-            ? 'Décrivez brièvement cette bonne pratique…'
-            : 'Décrivez brièvement la problématique…'"
+            ? t('universite.gouvernance.modale_badhabits.description_placeholder_bonne')
+            : t('universite.gouvernance.modale_badhabits.description_placeholder_mauvaise')"
           obligatoire
         />
       </template>
@@ -106,10 +106,10 @@
         <AfricansChamp
           v-if="!estBonne"
           v-model="form.details_problematique"
-          libelle="Détails de la problématique"
+          :libelle="t('universite.gouvernance.modale_badhabits.details')"
           type="textarea"
           :lignes="5"
-          placeholder="Expliquez en détail le problème, son contexte, ses conséquences…"
+          :placeholder="t('universite.gouvernance.modale_badhabits.details_placeholder')"
           obligatoire
         />
 
@@ -117,8 +117,8 @@
         <div v-else>
           <div class="mb-2 flex items-center justify-between gap-4">
             <span class="text-[14px]/[1.4] text-af-atone italic">
-              Modalités pratiques de reproductibilité <span class="not-italic text-af-live">*</span>
-              <span class="text-af-atone-2">(10 modalités maximum)</span>
+              {{ t('universite.gouvernance.modale_badhabits.modalites') }} <span class="not-italic text-af-live">*</span>
+              <span class="text-af-atone-2">{{ t('universite.gouvernance.modale_badhabits.modalites_max') }}</span>
             </span>
             <button
               v-if="modalitesReproductibilite.length < 10"
@@ -127,15 +127,14 @@
               @click="ajouterModalite"
             >
               <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
-              Ajouter une modalité
+              {{ t('universite.gouvernance.modale_badhabits.ajouter_modalite') }}
             </button>
           </div>
           <p class="mb-2 text-[12px] text-af-atone">
-            Décrivez les modalités pratiques pour reproduire cette bonne pratique : étapes,
-            conditions, moyens…
+            {{ t('universite.gouvernance.modale_badhabits.modalites_aide') }}
           </p>
           <p v-if="modalitesReproductibilite.length === 0" class="text-[12px] text-af-atone-2 italic">
-            Aucune modalité. Ajoutez au moins une modalité concrète.
+            {{ t('universite.gouvernance.modale_badhabits.aucune_modalite') }}
           </p>
           <div v-for="(_, idx) in modalitesReproductibilite" :key="idx" class="mb-2 flex items-center gap-2">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-vert/10 text-[12px] font-bold text-af-vert">
@@ -145,13 +144,13 @@
               v-model="modalitesReproductibilite[idx]"
               type="text"
               maxlength="500"
-              :placeholder="`Modalité ${idx + 1}…`"
+              :placeholder="t('universite.gouvernance.modale_badhabits.modalite_placeholder', { n: idx + 1 })"
               class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             >
             <button
               type="button"
               class="grid size-10 shrink-0 place-items-center rounded-md border border-af-bordure text-af-atone transition hover:border-af-live hover:text-af-live"
-              :aria-label="`Retirer la modalité ${idx + 1}`"
+              :aria-label="t('universite.gouvernance.modale_badhabits.retirer_modalite', { n: idx + 1 })"
               @click="retirerModalite(idx)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[12px]" />
@@ -161,28 +160,28 @@
 
         <AfricansChamp
           v-model="form.preuves_temoignages"
-          :libelle="estBonne ? 'Témoignages / Preuves' : 'Témoignages'"
+          :libelle="estBonne ? t('universite.gouvernance.modale_badhabits.temoignages_preuves') : t('universite.gouvernance.modale_badhabits.temoignages')"
           type="textarea"
           :lignes="3"
           :placeholder="estBonne
-            ? 'Témoignages, chiffres, médias…'
-            : 'Témoignages de personnes affectées ou ayant constaté les faits…'"
+            ? t('universite.gouvernance.modale_badhabits.temoignages_placeholder_bonne')
+            : t('universite.gouvernance.modale_badhabits.temoignages_placeholder_mauvaise')"
         />
 
         <AfricansChamp
           v-if="estBonne"
           v-model="form.solutions_proposees"
-          libelle="Reproductibilité / Transposition"
+          :libelle="t('universite.gouvernance.modale_badhabits.reproductibilite')"
           type="textarea"
           :lignes="3"
-          placeholder="Comment d'autres communautés peuvent reproduire cette action ?"
+          :placeholder="t('universite.gouvernance.modale_badhabits.reproductibilite_placeholder')"
         />
 
         <!-- Mauvaise pratique : solutions proposées (10 maximum) -->
         <div v-if="!estBonne">
           <div class="mb-2 flex items-center justify-between gap-4">
             <span class="text-[14px]/[1.4] text-af-atone italic">
-              Solutions proposées <span class="text-af-atone-2">(10 propositions maximum)</span>
+              {{ t('universite.gouvernance.modale_badhabits.solutions') }} <span class="text-af-atone-2">{{ t('universite.gouvernance.modale_badhabits.solutions_max') }}</span>
             </span>
             <button
               v-if="solutions.length < 10"
@@ -191,11 +190,11 @@
               @click="ajouterSolution"
             >
               <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
-              Ajouter une proposition
+              {{ t('universite.gouvernance.modale_badhabits.ajouter_solution') }}
             </button>
           </div>
           <p v-if="solutions.length === 0" class="text-[12px] text-af-atone-2 italic">
-            Aucune proposition. Suggérez des solutions concrètes (facultatif).
+            {{ t('universite.gouvernance.modale_badhabits.aucune_solution') }}
           </p>
           <div v-for="(_, idx) in solutions" :key="idx" class="mb-2 flex items-center gap-2">
             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-chocolat/10 text-[12px] font-bold text-af-chocolat">
@@ -205,13 +204,13 @@
               v-model="solutions[idx]"
               type="text"
               maxlength="500"
-              :placeholder="`Proposition ${idx + 1}…`"
+              :placeholder="t('universite.gouvernance.modale_badhabits.solution_placeholder', { n: idx + 1 })"
               class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
             >
             <button
               type="button"
               class="grid size-10 shrink-0 place-items-center rounded-md border border-af-bordure text-af-atone transition hover:border-af-live hover:text-af-live"
-              :aria-label="`Retirer la proposition ${idx + 1}`"
+              :aria-label="t('universite.gouvernance.modale_badhabits.retirer_solution', { n: idx + 1 })"
               @click="retirerSolution(idx)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[12px]" />
@@ -223,7 +222,7 @@
       <!-- ─── Étape 3 : preuves et localisation ─── -->
       <template v-else-if="etapeCourante === 2">
         <div>
-          <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">Preuves (images ou PDF)</p>
+          <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale_badhabits.preuves') }}</p>
           <div class="flex flex-wrap items-center gap-3">
             <div
               v-for="(preuve, idx) in preuvesFichiers"
@@ -249,7 +248,7 @@
               <button
                 type="button"
                 class="absolute top-0.5 right-0.5 grid size-5 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
-                :aria-label="`Retirer la preuve ${idx + 1}`"
+                :aria-label="t('universite.gouvernance.modale_badhabits.retirer_preuve', { n: idx + 1 })"
                 @click="retirerPhoto(idx)"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" class="text-[10px]" />
@@ -264,7 +263,7 @@
                 :icon="photoEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paperclip'"
                 :class="photoEnCours && 'animate-spin'"
               />
-              <span>Ajouter</span>
+              <span>{{ t('commun.actions.ajouter') }}</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -275,32 +274,32 @@
               >
             </label>
           </div>
-          <p class="mt-1 text-[12px] text-af-atone-2">Jusqu'à 5 fichiers (images JPEG, PNG, WebP ou PDF).</p>
+          <p class="mt-1 text-[12px] text-af-atone-2">{{ t('universite.gouvernance.modale_badhabits.preuves_aide') }}</p>
           <p v-if="erreurPhoto" class="mt-1 text-[12px] text-af-live">{{ erreurPhoto }}</p>
         </div>
 
         <div class="flex flex-col gap-4 rounded-lg bg-af-fond p-4">
-          <p class="text-[14px]/[1.4] font-bold text-af-encre">Localisation</p>
+          <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('universite.gouvernance.modale.localisation') }}</p>
 
-          <AfricansChamp v-model="form.pays_id" libelle="Territoire" type="select" obligatoire>
-            <option value="" disabled>Sélectionnez un territoire</option>
+          <AfricansChamp v-model="form.pays_id" :libelle="t('commun.general.territoire')" type="select" obligatoire>
+            <option value="" disabled>{{ t('universite.gouvernance.modale.selectionner_territoire') }}</option>
             <option v-for="p in paysListe" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
 
           <div class="grid gap-4 md:grid-cols-2">
-            <AfricansChamp v-model="form.region" libelle="Région" :maxlength="250" aide="Facultatif" />
+            <AfricansChamp v-model="form.region" :libelle="t('universite.gouvernance.modale.region')" :maxlength="250" :aide="t('commun.formulaire.facultatif')" />
             <AfricansChamp
               v-model="form.ville_quartier_zone"
-              libelle="Ville / Quartier / Zone"
+              :libelle="t('universite.gouvernance.modale.ville')"
               :maxlength="350"
-              aide="Facultatif"
+              :aide="t('commun.formulaire.facultatif')"
             />
           </div>
         </div>
 
         <div>
           <div class="mb-2 flex items-center justify-between gap-4">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Médias (URLs facultatives)</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale.medias') }}</span>
             <button
               v-if="mediasUrls.length < 5"
               type="button"
@@ -309,11 +308,11 @@
               @click="ajouterMedia"
             >
               <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
-              Ajouter une URL
+              {{ t('universite.gouvernance.modale.ajouter_url') }}
             </button>
           </div>
           <p v-if="mediasUrls.length === 0" class="text-[12px] text-af-atone-2 italic">
-            Aucun média. Ajoutez des URLs d'images ou vidéos si nécessaire.
+            {{ t('universite.gouvernance.modale_badhabits.aucun_media') }}
           </p>
           <div v-for="(_, idx) in mediasUrls" :key="idx" class="mb-2 flex gap-2">
             <input
@@ -325,7 +324,7 @@
             <button
               type="button"
               class="grid size-10 shrink-0 place-items-center rounded-md border border-af-bordure text-af-atone transition hover:border-af-live hover:text-af-live"
-              :aria-label="`Retirer l'URL ${idx + 1}`"
+              :aria-label="t('universite.gouvernance.modale.retirer_url', { n: idx + 1 })"
               @click="retirerMedia(idx)"
             >
               <font-awesome-icon icon="fa-solid fa-trash" class="text-[12px]" />
@@ -343,17 +342,16 @@
         >
           <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-live">
             <font-awesome-icon icon="fa-solid fa-id-card" />
-            Vos informations d'identité <span>*</span>
+            {{ t('universite.gouvernance.modale_badhabits.identite') }} <span>*</span>
           </p>
           <p class="text-[12px]/[1.6] text-af-corps">
-            Un signalement ne peut pas être anonyme : vous devez partager votre identité
-            réelle et vos coordonnées.
+            {{ t('universite.gouvernance.modale_badhabits.identite_aide') }}
           </p>
           <div class="grid gap-3 md:grid-cols-2">
-            <AfricansChamp v-model="form.identite_nom" libelle="Nom (état civil)" :maxlength="150" obligatoire />
-            <AfricansChamp v-model="form.identite_prenom" libelle="Prénom (état civil)" :maxlength="150" obligatoire />
-            <AfricansChamp v-model="form.identite_courriel" libelle="Courriel" type="email" :maxlength="255" obligatoire />
-            <AfricansChamp v-model="form.identite_contact" libelle="Contact (téléphone)" :maxlength="50" obligatoire />
+            <AfricansChamp v-model="form.identite_nom" :libelle="t('universite.gouvernance.modale_badhabits.nom')" :maxlength="150" obligatoire />
+            <AfricansChamp v-model="form.identite_prenom" :libelle="t('universite.gouvernance.modale_badhabits.prenom')" :maxlength="150" obligatoire />
+            <AfricansChamp v-model="form.identite_courriel" :libelle="t('universite.gouvernance.modale_badhabits.courriel')" type="email" :maxlength="255" obligatoire />
+            <AfricansChamp v-model="form.identite_contact" :libelle="t('universite.gouvernance.modale_badhabits.telephone')" :maxlength="50" obligatoire />
           </div>
         </div>
 
@@ -372,8 +370,8 @@
             <font-awesome-icon v-if="form.publication_anonyme" icon="fa-solid fa-check" class="text-[12px] text-white" />
           </span>
           <span>
-            <span class="block text-[14px]/[1.4] font-bold">Publier de manière anonyme</span>
-            <span class="block text-[12px] opacity-75">Votre nom ne sera pas affiché publiquement</span>
+            <span class="block text-[14px]/[1.4] font-bold">{{ t('universite.gouvernance.modale_badhabits.anonyme') }}</span>
+            <span class="block text-[12px] opacity-75">{{ t('universite.gouvernance.modale_badhabits.anonyme_aide') }}</span>
           </span>
         </label>
 
@@ -389,8 +387,8 @@
             :class="estBonne ? 'text-af-vert' : 'text-af-chocolat'"
           />
           {{ estBonne
-            ? 'Votre félicitation sera publiée immédiatement. Restez factuel et inspirant.'
-            : 'Votre signalement sera publié immédiatement. Restez factuel et respectueux.' }}
+            ? t('universite.gouvernance.modale_badhabits.publication_bonne')
+            : t('universite.gouvernance.modale_badhabits.publication_mauvaise') }}
         </p>
       </template>
     </form>
@@ -401,7 +399,7 @@
         class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         v-if="etapeCourante > 0"
@@ -409,14 +407,14 @@
         icone="fa-solid fa-arrow-left"
         @click="etapeCourante -= 1"
       >
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
       <AfricansBouton
         v-if="etapeCourante < ETAPES.length - 1"
         icone="fa-solid fa-arrow-right"
         @click="suivant"
       >
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -426,7 +424,7 @@
         :tourne="enCours"
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        {{ enCours ? 'Publication…' : 'Publier' }}
+        {{ enCours ? t('universite.gouvernance.modale.publication_en_cours') : t('commun.actions.publier') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -449,6 +447,7 @@ const emit = defineEmits<{
   created: [id: string]
 }>()
 
+const { t } = useI18n()
 const { creerBadHabit, getPays, uploaderPreuve } = useGouvernance()
 const userStore = useUserStore()
 
@@ -537,7 +536,7 @@ async function onPhotosSelectionnees(evt: Event) {
       preuvesFichiers.value.push({ url, type: preuveType })
     }
   } catch (err) {
-    erreurPhoto.value = err instanceof Error ? err.message : 'Téléversement impossible'
+    erreurPhoto.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.televersement_impossible')
   } finally {
     photoEnCours.value = false
     input.value = ''
@@ -548,40 +547,41 @@ function retirerPhoto(idx: number) {
   preuvesFichiers.value.splice(idx, 1)
 }
 
+// `label` = CLÉ de traduction, traduite à l'affichage (idem `gravites`, `impacts`, `ETAPES`).
 const categoriesMauvaise = [
-  { value: 'corruption' as const, label: 'Corruption' },
-  { value: 'service_public_defaillant' as const, label: 'Service public défaillant' },
-  { value: 'infrastructure_degradee' as const, label: 'Infrastructure dégradée' },
-  { value: 'acces_services_limite' as const, label: 'Accès aux services limité' },
-  { value: 'insalubrite' as const, label: 'Insalubrité' },
-  { value: 'probleme_securite' as const, label: 'Problème de sécurité' },
-  { value: 'autre' as const, label: 'Autre' },
+  { value: 'corruption' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.corruption' },
+  { value: 'service_public_defaillant' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.service_public_defaillant' },
+  { value: 'infrastructure_degradee' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.infrastructure_degradee' },
+  { value: 'acces_services_limite' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.acces_services_limite' },
+  { value: 'insalubrite' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.insalubrite' },
+  { value: 'probleme_securite' as const, label: 'universite.gouvernance.modale_badhabits.categories_mauvaise.probleme_securite' },
+  { value: 'autre' as const, label: 'universite.gouvernance.modale_ideaforces.categories.autre' },
 ]
 
 const categoriesBonne = [
-  { value: 'civisme' as const, label: 'Civisme' },
-  { value: 'service_public_exemplaire' as const, label: 'Service public exemplaire' },
-  { value: 'solidarite' as const, label: 'Solidarité' },
-  { value: 'innovation_sociale' as const, label: 'Innovation sociale' },
-  { value: 'initiative_citoyenne' as const, label: 'Initiative citoyenne' },
-  { value: 'leadership_exemplaire' as const, label: 'Leadership exemplaire' },
-  { value: 'transparence' as const, label: 'Transparence' },
-  { value: 'environnement' as const, label: 'Environnement' },
-  { value: 'education' as const, label: 'Éducation' },
-  { value: 'sante' as const, label: 'Santé' },
-  { value: 'autre' as const, label: 'Autre' },
+  { value: 'civisme' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.civisme' },
+  { value: 'service_public_exemplaire' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.service_public_exemplaire' },
+  { value: 'solidarite' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.solidarite' },
+  { value: 'innovation_sociale' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.innovation_sociale' },
+  { value: 'initiative_citoyenne' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.initiative_citoyenne' },
+  { value: 'leadership_exemplaire' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.leadership_exemplaire' },
+  { value: 'transparence' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.transparence' },
+  { value: 'environnement' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.environnement' },
+  { value: 'education' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.education' },
+  { value: 'sante' as const, label: 'universite.gouvernance.modale_badhabits.categories_bonne.sante' },
+  { value: 'autre' as const, label: 'universite.gouvernance.modale_ideaforces.categories.autre' },
 ]
 
 const gravites = [
-  { value: 'faible' as const, label: 'Faible', icon: 'fa-solid fa-circle-info', activeClass: 'border-af-atone bg-af-fond text-af-corps' },
-  { value: 'elevee' as const, label: 'Élevée', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
-  { value: 'critique' as const, label: 'Critique', icon: 'fa-solid fa-skull', activeClass: 'border-af-live bg-af-live/10 text-af-live' },
+  { value: 'faible' as const, label: 'universite.gouvernance.modale_ideaforces.urgences.faible', icon: 'fa-solid fa-circle-info', activeClass: 'border-af-atone bg-af-fond text-af-corps' },
+  { value: 'elevee' as const, label: 'universite.gouvernance.modale_ideaforces.urgences.elevee', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
+  { value: 'critique' as const, label: 'universite.gouvernance.niveaux.gravite.critique', icon: 'fa-solid fa-skull', activeClass: 'border-af-live bg-af-live/10 text-af-live' },
 ]
 
 const impacts = [
-  { value: 'faible' as const, label: 'Modeste', icon: 'fa-solid fa-seedling', activeClass: 'border-af-vert/50 bg-af-vert/5 text-af-vert' },
-  { value: 'fort' as const, label: 'Fort', icon: 'fa-solid fa-leaf', activeClass: 'border-af-vert bg-af-vert/10 text-af-vert' },
-  { value: 'exemplaire' as const, label: 'Exemplaire', icon: 'fa-solid fa-star', activeClass: 'border-af-vert bg-af-vert text-white' },
+  { value: 'faible' as const, label: 'universite.gouvernance.niveaux.impact.faible', icon: 'fa-solid fa-seedling', activeClass: 'border-af-vert/50 bg-af-vert/5 text-af-vert' },
+  { value: 'fort' as const, label: 'universite.gouvernance.niveaux.impact.fort', icon: 'fa-solid fa-leaf', activeClass: 'border-af-vert bg-af-vert/10 text-af-vert' },
+  { value: 'exemplaire' as const, label: 'universite.gouvernance.niveaux.impact.exemplaire', icon: 'fa-solid fa-star', activeClass: 'border-af-vert bg-af-vert text-white' },
 ]
 
 const categoriesActives = computed(() => estBonne.value ? categoriesBonne : categoriesMauvaise)
@@ -617,11 +617,12 @@ function changerMode(mode: TypePratique) {
 const courrielValide = (c?: string) => !!c && c.includes('@') && c.includes('.')
 
 const ETAPES = [
-  { titre: 'La pratique' },
-  { titre: 'Le détail' },
-  { titre: 'Preuves & lieu' },
-  { titre: 'Vous & publication' },
+  { titre: 'universite.gouvernance.modale_badhabits.etapes.pratique' },
+  { titre: 'universite.gouvernance.modale_badhabits.etapes.detail' },
+  { titre: 'universite.gouvernance.modale_badhabits.etapes.preuves' },
+  { titre: 'universite.gouvernance.modale_badhabits.etapes.publication' },
 ] as const
+const etapesAffichees = computed(() => ETAPES.map(e => ({ titre: t(e.titre) })))
 const etapeCourante = ref(0)
 
 /**
@@ -632,31 +633,31 @@ const etapeCourante = ref(0)
 function manqueEtape(i: number): string | null {
   switch (i) {
     case 0:
-      if (form.titre.trim().length < 5) return 'Le titre doit contenir au moins 5 caractères.'
-      if (!form.categorie_probleme) return 'Choisissez une catégorie.'
+      if (form.titre.trim().length < 5) return t('universite.gouvernance.modale_ideaforces.erreurs.titre')
+      if (!form.categorie_probleme) return t('universite.gouvernance.modale_ideaforces.erreurs.categorie')
       if (form.description_generale.trim().length < 10) {
-        return 'La description générale doit contenir au moins 10 caractères.'
+        return t('universite.gouvernance.modale_ideaforces.erreurs.description')
       }
       return null
     case 1:
       if (estBonne.value) {
         return modalitesValides.value.length > 0
           ? null
-          : 'Ajoutez au moins une modalité de reproductibilité.'
+          : t('universite.gouvernance.modale_badhabits.erreurs.modalite')
       }
       return form.details_problematique.trim().length >= 10
         ? null
-        : 'Les détails de la problématique doivent contenir au moins 10 caractères.'
+        : t('universite.gouvernance.modale_badhabits.erreurs.details')
     case 2:
-      return form.pays_id ? null : 'Sélectionnez un territoire.'
+      return form.pays_id ? null : t('universite.gouvernance.modale.erreurs.territoire')
     case 3:
       // Une bonne pratique peut être anonyme ; un signalement, jamais.
       if (estBonne.value) return null
       if (!form.identite_nom?.trim() || !form.identite_prenom?.trim()) {
-        return 'Vos nom et prénom à l\'état civil sont requis pour un signalement.'
+        return t('universite.gouvernance.modale_badhabits.erreurs.identite')
       }
-      if (!courrielValide(form.identite_courriel?.trim())) return 'Indiquez un courriel valide.'
-      if (!form.identite_contact?.trim()) return 'Indiquez un contact téléphonique.'
+      if (!courrielValide(form.identite_courriel?.trim())) return t('universite.gouvernance.modale_badhabits.erreurs.courriel')
+      if (!form.identite_contact?.trim()) return t('universite.gouvernance.modale_badhabits.erreurs.telephone')
       return null
     default:
       return null
@@ -778,7 +779,7 @@ async function soumettre() {
     emit('created', id)
     reinitialiser()
   } catch (err) {
-    erreurMessage.value = err instanceof Error ? err.message : 'Erreur lors de la publication'
+    erreurMessage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.erreur_publication')
   } finally {
     enCours.value = false
   }
@@ -795,7 +796,7 @@ watch(() => props.open, async (v) => {
     try {
       paysListe.value = await getPays()
     } catch (err) {
-      erreurMessage.value = err instanceof Error ? err.message : 'Erreur chargement territoires'
+      erreurMessage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.erreur_territoires')
     }
   }
 })

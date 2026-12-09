@@ -294,7 +294,7 @@ onUnmounted(() => {
     >
       <button
         class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded hover:bg-white/10 transition-colors"
-        :title="enLectureLocale ? 'Pause' : 'Lecture'"
+        :title="enLectureLocale ? $t('vidafrica.lecteur.pause') : $t('vidafrica.lecteur.lecture')"
         @click="togglePlay(); blurCible($event)"
       >
         <font-awesome-icon :icon="enLectureLocale ? 'pause' : 'play'" />
@@ -310,7 +310,7 @@ onUnmounted(() => {
         step="100"
         class="flex-1 h-1.5 accent-custom-chocolat cursor-pointer disabled:cursor-default"
         :disabled="!dureeReelle"
-        aria-label="Barre de progression de la vidéo"
+        :aria-label="$t('vidafrica.lecteur.progression')"
         @input="onScrub"
         @pointerdown="scrubbing = true"
         @pointerup="finScrub"
@@ -322,7 +322,7 @@ onUnmounted(() => {
 
       <button
         class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded hover:bg-white/10 transition-colors"
-        :title="muet ? 'Réactiver le son' : 'Couper le son'"
+        :title="muet ? $t('vidafrica.lecteur.reactiver_son') : $t('vidafrica.lecteur.couper_son')"
         @click="toggleMuet"
       >
         <font-awesome-icon :icon="muet ? 'volume-xmark' : 'volume-high'" />
@@ -330,7 +330,7 @@ onUnmounted(() => {
 
       <button
         class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded hover:bg-white/10 transition-colors"
-        :title="plein ? 'Quitter le plein écran' : 'Plein écran'"
+        :title="plein ? $t('vidafrica.lecteur.quitter_plein_ecran') : $t('vidafrica.lecteur.plein_ecran')"
         @click="toggleFullscreen"
       >
         <font-awesome-icon :icon="plein ? 'compress' : 'expand'" />

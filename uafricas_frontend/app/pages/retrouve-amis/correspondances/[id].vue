@@ -7,6 +7,7 @@ const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 const route = useRoute()
 const { detailCorrespondance, accepterCorrespondance, refuserCorrespondance, signalerAvis, chargement, erreur } = useRetrouvAmis()
+const { t } = useI18n()
 
 const correspondance = ref<CorrespondanceDetail | null>(null)
 const erreurPage = ref<'not_found' | 'forbidden' | null>(null)
@@ -41,7 +42,7 @@ const charger = async () => {
 const onAccepter = async (id: string, coordonnees: CoordonneesChoix) => {
   const res = await accepterCorrespondance(id, coordonnees)
   if (res) {
-    messageSucces.value = 'Correspondance acceptée avec succès !'
+    messageSucces.value = t('amis.correspondance_page.acceptee')
     setTimeout(() => { messageSucces.value = '' }, 4000)
     await charger()
   }
@@ -50,7 +51,7 @@ const onAccepter = async (id: string, coordonnees: CoordonneesChoix) => {
 // Refuser la correspondance
 const onRefuser = async (id: string) => {
   const confirmer = window.confirm(
-    'Êtes-vous sûr de vouloir refuser cette correspondance ? Cette action est irréversible.'
+    t('amis.correspondance_page.confirmer_refus')
   )
   if (!confirmer) return
 
@@ -64,7 +65,7 @@ const onRefuser = async (id: string) => {
 const onSignaler = async (avisId: string, motif: MotifSignalement, description: string) => {
   const res = await signalerAvis(avisId, { motif, description: description || undefined })
   if (res) {
-    messageSucces.value = 'Signalement envoyé. Merci pour votre contribution.'
+    messageSucces.value = t('amis.correspondance_page.signalement_envoye')
     setTimeout(() => { messageSucces.value = '' }, 4000)
   }
 }
@@ -84,8 +85,8 @@ onMounted(() => {
       <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
            existait déjà. -->
       <AfricansBandeauModule
-        titre="Correspondance"
-        sous-titre="Examinez les détails et décidez d'accepter ou de refuser le contact."
+        :titre="t('amis.correspondance_page.titre')"
+        :sous-titre="t('amis.correspondance_page.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -95,7 +96,7 @@ onMounted(() => {
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Correspondance' },
+          { libelle: t('amis.correspondance_page.titre') },
         ]"
       />
     </template>
@@ -107,7 +108,7 @@ onMounted(() => {
         @click="navigateTo('/retrouve-amis/correspondances')"
       >
         <font-awesome-icon :icon="['fas', 'arrow-left']" />
-        Retour aux correspondances
+        {{ t('amis.correspondance_page.retour') }}
       </button>
 
       <!-- Message succes -->
@@ -131,7 +132,7 @@ onMounted(() => {
       <!-- Chargement -->
       <div v-if="chargement && !correspondance" class="flex flex-col items-center justify-center py-24">
         <div class="w-12 h-12 border-4 border-af-chocolat/20 border-t-amber-700 rounded-full animate-spin mb-4" />
-        <p class="text-af-atone text-sm">Chargement de la correspondance...</p>
+        <p class="text-af-atone text-sm">{{ t('amis.correspondance_page.chargement') }}</p>
       </div>
 
       <!-- Non trouvee -->
@@ -140,15 +141,15 @@ onMounted(() => {
         class="text-center py-24 bg-white rounded-2xl border border-af-bordure"
       >
         <font-awesome-icon :icon="['fas', 'circle-question']" class="text-5xl text-af-atone-2 mb-4" />
-        <p class="text-af-corps text-lg mb-2">Correspondance introuvable</p>
+        <p class="text-af-corps text-lg mb-2">{{ t('amis.erreurs.correspondance_non_trouvee') }}</p>
         <p class="text-af-atone-2 text-sm mb-6">
-          Cette correspondance n'existe pas ou vous n'avez pas les droits pour y accéder.
+          {{ t('amis.correspondance_page.introuvable_texte') }}
         </p>
         <button
           class="px-6 py-2.5 bg-af-chocolat text-white font-medium rounded-lg hover:opacity-90 transition-colors cursor-pointer"
           @click="navigateTo('/retrouve-amis/correspondances')"
         >
-          Retour aux correspondances
+          {{ t('amis.correspondance_page.retour') }}
         </button>
       </div>
 

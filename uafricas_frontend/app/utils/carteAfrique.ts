@@ -20,6 +20,104 @@ export const NOMS_PAYS_FR: Record<string, string> = {
   ug: 'Ouganda', zm: 'Zambie', zw: 'Zimbabwe', eh: 'Sahara occidental',
 }
 
+/** Cache des `Intl.DisplayNames` par locale (leur construction n'est pas gratuite). */
+const displayNamesParLocale = new Map<string, Intl.DisplayNames | null>()
+
+/**
+ * Nom d'un territoire dans la langue courante, à partir de son code ISO2.
+ * En français (ou si `Intl.DisplayNames` est indisponible), renvoie le nom
+ * français (`nomFr`, sinon `NOMS_PAYS_FR`). Affichage UNIQUEMENT : ne jamais
+ * s'en servir comme valeur envoyée à l'API ni comme clé de jointure.
+ * `locale` : `useFormatLocale().localeIntl.value` (ex. `en-GB`).
+ */
+export const nomTerritoireLocalise = (code: string, locale: string, nomFr?: string): string => {
+  const repli = nomFr ?? NOMS_PAYS_FR[code.toLowerCase()] ?? code.toUpperCase()
+  if (!locale || locale.toLowerCase().startsWith('fr')) return repli
+  if (!displayNamesParLocale.has(locale)) {
+    try {
+      displayNamesParLocale.set(locale, new Intl.DisplayNames([locale], { type: 'region' }))
+    }
+    catch {
+      displayNamesParLocale.set(locale, null)
+    }
+  }
+  const dn = displayNamesParLocale.get(locale)
+  try {
+    return dn?.of(code.toUpperCase()) ?? repli
+  }
+  catch {
+    return repli
+  }
+}
+
+/**
+ * Alias français usuels (forme normalisée par `normaliserNomPays`) → ISO2,
+ * pour les libellés que ni `NOMS_PAYS_FR` ni `Intl.DisplayNames('fr')` ne
+ * donnent sous cette forme.
+ */
+const ALIAS_NOMS_FR: Record<string, string> = {
+  rdc: 'cd', rdcongo: 'cd', republiquedemocratiqueducongo: 'cd', congokinshasa: 'cd',
+  congobrazzaville: 'cg', republiqueducongo: 'cg',
+  capvert: 'cv', caboverde: 'cv',
+  swaziland: 'sz', eswatini: 'sz',
+  saotomeetprincipe: 'st', saotome: 'st',
+  centrafrique: 'cf', republiquecentrafricaine: 'cf',
+  cotedivoire: 'ci',
+  guineeequatoriale: 'gq',
+  ilemaurice: 'mu',
+  birmanie: 'mm', myanmar: 'mm',
+  republiquetcheque: 'cz', tchequie: 'cz',
+  vatican: 'va', saintsiege: 'va',
+  palestine: 'ps',
+  micronesie: 'fm',
+  saintkittsetnevis: 'kn',
+  macedoinedunord: 'mk', macedoine: 'mk',
+  kosovo: 'xk',
+  vietnam: 'vn',
+  timororiental: 'tl',
+  etatsunis: 'us', usa: 'us',
+  royaumeuni: 'gb',
+  emiratsarabesunis: 'ae',
+  elsalvador: 'sv', salvador: 'sv',
+  kirghizistan: 'kg', kirghizstan: 'kg',
+}
+
+/** Index inverse « nom français normalisé → ISO2 », construit au premier appel. */
+let indexNomsFr: Map<string, string> | null = null
+
+function construireIndexNomsFr(): Map<string, string> {
+  const index = new Map<string, string>()
+  // 1. Tous les territoires connus d'`Intl` en français (couvre le hors-Afrique).
+  try {
+    const dn = new Intl.DisplayNames(['fr'], { type: 'region' })
+    const A = 'A'.charCodeAt(0)
+    for (let i = 0; i < 26; i++) {
+      for (let j = 0; j < 26; j++) {
+        const code = String.fromCharCode(A + i, A + j)
+        let nom: string | undefined
+        try { nom = dn.of(code) } catch { nom = undefined }
+        if (nom && nom !== code) index.set(normaliserNomPays(nom), code.toLowerCase())
+      }
+    }
+  }
+  catch { /* Intl.DisplayNames indisponible : référentiel local seul */ }
+  // 2. Référentiel local et alias : prioritaires sur `Intl`.
+  for (const [code, nom] of Object.entries(NOMS_PAYS_FR)) index.set(normaliserNomPays(nom), code)
+  for (const [alias, code] of Object.entries(ALIAS_NOMS_FR)) index.set(alias, code)
+  return index
+}
+
+/**
+ * Code ISO2 (minuscule) d'un territoire à partir de son nom français, sans
+ * tenir compte de la casse, des accents ni de la ponctuation (« Côte d'Ivoire »,
+ * « cote divoire », « RD Congo », « RDC »…). `undefined` si non reconnu.
+ */
+export const isoDepuisNomFr = (nom: string): string | undefined => {
+  if (!nom) return undefined
+  if (!indexNomsFr) indexNomsFr = construireIndexNomsFr()
+  return indexNomsFr.get(normaliserNomPays(nom))
+}
+
 /** ViewBox calé au plus près du continent (bbox réelle ~404,350 233×261 + marge mini). */
 export const AFRICA_VIEWBOX = '401 347 239 267'
 
@@ -54,12 +152,13 @@ export const normaliserNomPays = (nom: string): string =>
  * pire que pas de légende. Ordonnée du plus dense au plus vide : c'est ce
  * qui permet à `couleurChaleurAvis` de prendre le PREMIER palier atteint.
  */
+// `libelle` : français (compatibilité) ; `cle` : clé i18n, à afficher par `t(palier.cle)`.
 export const PALIERS_CHALEUR = [
-  { min: 10, couleur: '#b45309', libelle: '10 avis et plus' },
-  { min: 6, couleur: '#d97706', libelle: '6 à 9 avis' },
-  { min: 3, couleur: '#f59e0b', libelle: '3 à 5 avis' },
-  { min: 1, couleur: '#fbbf24', libelle: '1 à 2 avis' },
-  { min: 0, couleur: '#e5e7eb', libelle: 'Aucun avis' }]
+  { min: 10, couleur: '#b45309', libelle: '10 avis et plus', cle: 'opportunite.carte_afrique.chaleur.dix_plus' },
+  { min: 6, couleur: '#d97706', libelle: '6 à 9 avis', cle: 'opportunite.carte_afrique.chaleur.six_neuf' },
+  { min: 3, couleur: '#f59e0b', libelle: '3 à 5 avis', cle: 'opportunite.carte_afrique.chaleur.trois_cinq' },
+  { min: 1, couleur: '#fbbf24', libelle: '1 à 2 avis', cle: 'opportunite.carte_afrique.chaleur.un_deux' },
+  { min: 0, couleur: '#e5e7eb', libelle: 'Aucun avis', cle: 'opportunite.carte_afrique.chaleur.aucun' }]
 
 /** Couleur d'un territoire selon son nombre d'avis. */
 export const couleurChaleurAvis = (compte: number): string =>
@@ -71,11 +170,12 @@ export const couleurChaleurAvis = (compte: number): string =>
  * Même logique que `PALIERS_CHALEUR` : partagée par la carte et sa légende, et
  * ordonnée pour que le PREMIER palier atteint l'emporte.
  */
+// `libelle` : français (compatibilité) ; `cle` : clé i18n, à afficher par `t(palier.cle)`.
 export const PALIERS_RANG = [
-  { max: 3, couleur: '#7c2d12', libelle: 'Podium' },
-  { max: 10, couleur: '#A54A1C', libelle: 'Rangs 4 à 10' },
-  { max: 25, couleur: '#ea8a4f', libelle: 'Rangs 11 à 25' },
-  { max: Infinity, couleur: '#f6c7a4', libelle: 'Au-delà' }]
+  { max: 3, couleur: '#7c2d12', libelle: 'Podium', cle: 'opportunite.carte_afrique.rang.podium' },
+  { max: 10, couleur: '#A54A1C', libelle: 'Rangs 4 à 10', cle: 'opportunite.carte_afrique.rang.quatre_dix' },
+  { max: 25, couleur: '#ea8a4f', libelle: 'Rangs 11 à 25', cle: 'opportunite.carte_afrique.rang.onze_vingt_cinq' },
+  { max: Infinity, couleur: '#f6c7a4', libelle: 'Au-delà', cle: 'opportunite.carte_afrique.rang.au_dela' }]
 
 export const COULEUR_SANS_JOUEUR = '#e5e7eb'
 

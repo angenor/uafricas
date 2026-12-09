@@ -1,14 +1,14 @@
 <template>
   <AfricansModale
     :model-value="show"
-    titre="Proposer un événement"
-    :sous-titre="`Étape ${etape + 1} sur ${ETAPES.length} : ${ETAPES[etape]!.titre}`"
+    :titre="t('evenements.filtres.proposer')"
+    :sous-titre="t('evenements.modal.etape_sur', { n: etape + 1, total: ETAPES.length, titre: t(ETAPES[etape]!.titre) })"
     icone="fa-solid fa-calendar-day"
     @update:model-value="!$event && emit('close')"
   >
     <div class="flex flex-col gap-5">
       <!-- Fil des étapes -->
-      <nav class="flex gap-2" aria-label="Étapes de la proposition">
+      <nav class="flex gap-2" :aria-label="t('evenements.modal.etapes_aria')">
         <button
           v-for="(e, i) in ETAPES"
           :key="e.titre"
@@ -26,7 +26,7 @@
             <template v-else>{{ i + 1 }}</template>
           </span>
           <span class="min-w-0 truncate text-[12px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-corps'">
-            {{ e.titre }}
+            {{ t(e.titre) }}
           </span>
         </button>
       </nav>
@@ -37,33 +37,33 @@
            se réinitialiser, et son contenu ne survit pas toujours à un
            remontage. -->
       <div v-show="etape === 0" class="flex flex-col gap-5">
-        <AfricansChamp v-model="form.titre" libelle="Titre *" placeholder="Titre de l'événement" />
+        <AfricansChamp v-model="form.titre" :libelle="t('evenements.modal.titre_label')" :placeholder="t('evenements.modal.titre_placeholder')" />
 
         <div class="flex flex-col gap-2">
-          <span class="text-[14px]/[1.4] text-af-atone italic">Description *</span>
+          <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.modal.description_label') }}</span>
           <CommonEditorJs
             v-if="show"
             id="evenement-description-editor"
             ref="editorRef"
             v-model="form.descriptionData"
-            placeholder="Décrivez votre événement…"
+            :placeholder="t('evenements.modal.description_placeholder')"
             :tools="['header', 'list', 'paragraph', 'quote', 'delimiter', 'marker', 'underline']"
             min-height="200px"
           />
         </div>
 
-        <AfricansChamp v-model="form.thematique" libelle="Thématique *" type="select">
-          <option value="">Choisir une thématique</option>
-          <option v-for="t in THEMATIQUES_EVENEMENT" :key="t" :value="t">{{ t }}</option>
+        <AfricansChamp v-model="form.thematique" :libelle="t('evenements.modal.thematique_label')" type="select">
+          <option value="">{{ t('evenements.modal.choisir_thematique') }}</option>
+          <option v-for="th in THEMATIQUES_EVENEMENT" :key="th" :value="th">{{ libelleThematique(th) }}</option>
         </AfricansChamp>
 
         <!-- L'astérisque de ce libellé était MENSONGER : `isFormValid` n'a
              jamais exigé de couverture. Le champ reste facultatif, il le dit. -->
         <label class="flex cursor-pointer flex-col items-center gap-2 rounded-[10px] border-2 border-dashed border-af-bordure p-4 text-center transition hover:border-af-chocolat">
           <font-awesome-icon icon="fa-solid fa-image" class="text-2xl text-af-chocolat" />
-          <span class="text-[14px]/[1.4] font-bold">Image de couverture</span>
+          <span class="text-[14px]/[1.4] font-bold">{{ t('evenements.modal.couverture') }}</span>
           <span class="w-full truncate text-[12px]/[1.4] text-af-atone">
-            {{ form.couverture_file ? form.couverture_file.name : 'Facultative' }}
+            {{ form.couverture_file ? form.couverture_file.name : t('evenements.modal.facultative') }}
           </span>
           <input type="file" class="sr-only" accept="image/*" @change="handleFileChange" />
         </label>
@@ -72,24 +72,24 @@
       <!-- ─── 2. Quand et où ─── -->
       <div v-show="etape === 1" class="flex flex-col gap-5">
         <div class="grid gap-4 sm:grid-cols-2">
-          <AfricansChamp v-model="form.type" libelle="Type *" type="select">
-            <option value="">Choisir un type</option>
-            <option value="En ligne">En ligne</option>
-            <option value="En présentiel">En présentiel</option>
-            <option value="Hybride">Hybride</option>
+          <AfricansChamp v-model="form.type" :libelle="t('evenements.modal.type_label')" type="select">
+            <option value="">{{ t('evenements.modal.choisir_type') }}</option>
+            <option value="En ligne">{{ t('evenements.format.en_ligne') }}</option>
+            <option value="En présentiel">{{ t('evenements.format.presentiel') }}</option>
+            <option value="Hybride">{{ t('evenements.format.hybride') }}</option>
           </AfricansChamp>
 
-          <AfricansChamp v-model="form.pays" libelle="Territoire *" type="select">
-            <option value="">Choisir un territoire</option>
-            <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">{{ pays }}</option>
+          <AfricansChamp v-model="form.pays" :libelle="t('evenements.modal.territoire_label')" type="select">
+            <option value="">{{ t('evenements.modal.choisir_territoire') }}</option>
+            <option v-for="pays in paysAfricainsTries" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
           </AfricansChamp>
         </div>
 
-        <AfricansChamp v-model="form.ville" libelle="Ville *" placeholder="Ville" />
+        <AfricansChamp v-model="form.ville" :libelle="t('evenements.modal.ville_label')" :placeholder="t('evenements.modal.ville')" />
 
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Début *</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.modal.debut_label') }}</span>
             <input
               v-model="form.date_heure_debut"
               type="datetime-local"
@@ -97,7 +97,7 @@
             />
           </label>
           <label class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Fin *</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.modal.fin_label') }}</span>
             <input
               v-model="form.date_heure_fin"
               type="datetime-local"
@@ -112,24 +112,24 @@
         <AfricansChamp
           v-if="afficheAdresse"
           v-model="form.adresse"
-          libelle="Adresse précise"
-          placeholder="Rue, quartier, bâtiment…"
+          :libelle="t('evenements.modal.adresse')"
+          :placeholder="t('evenements.modal.adresse_placeholder')"
         />
         <AfricansChamp
           v-if="afficheLien"
           v-model="form.lien_en_ligne"
-          libelle="Lien de connexion"
+          :libelle="t('evenements.modal.lien_connexion')"
           type="url"
           placeholder="https://…"
         />
 
         <label class="flex flex-col gap-2">
-          <span class="text-[14px]/[1.4] text-af-atone italic">Nombre de places</span>
+          <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.modal.nombre_places') }}</span>
           <input
             v-model.number="form.nombre_places"
             type="number"
             min="1"
-            placeholder="Laisser vide si illimité"
+            :placeholder="t('evenements.modal.places_placeholder')"
             class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
           />
         </label>
@@ -138,7 +138,7 @@
       <!-- ─── 3. L'organisateur ─── -->
       <div v-show="etape === 2" class="flex flex-col gap-5">
         <div class="flex flex-col gap-2">
-          <span class="text-[14px]/[1.4] text-af-atone italic">Vous publiez *</span>
+          <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('evenements.modal.vous_publiez') }}</span>
           <div class="grid gap-3 sm:grid-cols-2">
             <label
               v-for="choix in ORGANISATEURS"
@@ -150,8 +150,8 @@
             >
               <input v-model="form.type_organisateur" type="radio" :value="choix.valeur" class="mt-1 accent-af-chocolat" />
               <span class="min-w-0">
-                <span class="block text-[14px]/[1.4] font-bold text-af-encre">{{ choix.libelle }}</span>
-                <span class="block text-[12px]/[1.4] text-af-atone">{{ choix.aide }}</span>
+                <span class="block text-[14px]/[1.4] font-bold text-af-encre">{{ t(choix.libelle) }}</span>
+                <span class="block text-[12px]/[1.4] text-af-atone">{{ t(choix.aide) }}</span>
               </span>
             </label>
           </div>
@@ -160,16 +160,16 @@
         <AfricansChamp
           v-if="form.type_organisateur === 'organisation'"
           v-model="form.contact_nom"
-          libelle="Nom de l'organisation *"
-          placeholder="Nom de la structure organisatrice"
+          :libelle="t('evenements.modal.nom_organisation_label')"
+          :placeholder="t('evenements.modal.nom_organisation_placeholder')"
         />
 
         <div class="grid gap-4 sm:grid-cols-2">
-          <AfricansChamp v-model="form.contact_email" libelle="Courriel de contact" type="email" placeholder="contact@exemple.org" />
-          <AfricansChamp v-model="form.contact_telephone" libelle="Téléphone" type="tel" placeholder="+225 07 00 00 00 00" />
+          <AfricansChamp v-model="form.contact_email" :libelle="t('evenements.modal.courriel_contact')" type="email" :placeholder="t('evenements.modal.courriel_placeholder')" />
+          <AfricansChamp v-model="form.contact_telephone" :libelle="t('evenements.modal.telephone')" type="tel" placeholder="+225 07 00 00 00 00" />
         </div>
 
-        <AfricansChamp v-model="form.contact_site_web" libelle="Site web" type="url" placeholder="https://www.exemple.org" />
+        <AfricansChamp v-model="form.contact_site_web" :libelle="t('evenements.modal.site_web')" type="url" :placeholder="t('evenements.modal.site_web_placeholder')" />
       </div>
 
       <p v-if="messageEtape" role="alert" class="flex items-start gap-2 text-[12px]/[1.4] text-af-live">
@@ -185,24 +185,24 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton v-else variante="secondaire" icone="fa-solid fa-arrow-left" @click="precedent">
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
 
       <AfricansBouton v-if="etape < ETAPES.length - 1" icone="fa-solid fa-arrow-right" @click="suivant">
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton v-else icone="fa-solid fa-paper-plane" @click="handleSubmit">
-        Soumettre
+        {{ t('evenements.modal.soumettre') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
 </template>
 
 <script setup lang="ts">
-import { PAYS_AFRICAINS, THEMATIQUES_EVENEMENT } from '~/composables/useEvenements'
+import { PAYS_AFRICAINS, THEMATIQUES_EVENEMENT, useLibellesEvenement } from '~/composables/useEvenements'
 import { editorJsToHtml, type EditorJsData } from '~/composables/useEditorJs'
 
 defineProps<{
@@ -231,6 +231,14 @@ const emit = defineEmits<{
     couverture_file: File | null
   }]
 }>()
+
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+const { libelleThematique } = useLibellesEvenement()
 
 const editorRef = ref<{ save: () => Promise<EditorJsData | null>; clear: () => Promise<void> } | null>(null)
 
@@ -274,14 +282,14 @@ const dateFinValide = computed(() => {
 })
 
 const ETAPES = [
-  { titre: 'L\'événement', icone: 'fa-solid fa-calendar-day' },
-  { titre: 'Quand et où', icone: 'fa-solid fa-location-dot' },
-  { titre: 'L\'organisateur', icone: 'fa-solid fa-user-tie' },
+  { titre: 'evenements.modal.etapes.evenement', icone: 'fa-solid fa-calendar-day' },
+  { titre: 'evenements.modal.etapes.quand_ou', icone: 'fa-solid fa-location-dot' },
+  { titre: 'evenements.modal.etapes.organisateur', icone: 'fa-solid fa-user-tie' },
 ] as const
 
 const ORGANISATEURS = [
-  { valeur: 'personnel' as const, libelle: 'En mon nom propre', aide: "Vous êtes l'organisateur·rice" },
-  { valeur: 'organisation' as const, libelle: "Au nom d'une organisation", aide: 'Le nom de la structure sera affiché' },
+  { valeur: 'personnel' as const, libelle: 'evenements.organisateur.personnel', aide: 'evenements.organisateur.personnel_aide' },
+  { valeur: 'organisation' as const, libelle: 'evenements.organisateur.organisation', aide: 'evenements.organisateur.organisation_aide' },
 ]
 
 const etape = ref(0)
@@ -295,20 +303,20 @@ const messageEtape = ref<string | null>(null)
  */
 const manqueEtape = (i: number): string | null => {
   if (i === 0) {
-    if (!form.titre.trim()) return 'Le titre est nécessaire.'
-    if (!hasDescription.value) return 'La description est nécessaire.'
-    if (!form.thematique) return 'Choisissez une thématique.'
+    if (!form.titre.trim()) return t('evenements.modal.erreurs.titre')
+    if (!hasDescription.value) return t('evenements.modal.erreurs.description')
+    if (!form.thematique) return t('evenements.modal.erreurs.thematique')
   }
   if (i === 1) {
-    if (!form.type) return 'Choisissez un type d\'événement.'
-    if (!form.pays) return 'Choisissez un territoire.'
-    if (!form.ville.trim()) return 'La ville est nécessaire.'
-    if (!form.date_heure_debut) return 'La date de début est nécessaire.'
-    if (!form.date_heure_fin) return 'La date de fin est nécessaire.'
-    if (!dateFinValide.value) return 'La fin doit être postérieure au début.'
+    if (!form.type) return t('evenements.modal.erreurs.type')
+    if (!form.pays) return t('evenements.modal.erreurs.territoire')
+    if (!form.ville.trim()) return t('evenements.modal.erreurs.ville')
+    if (!form.date_heure_debut) return t('evenements.modal.erreurs.date_debut')
+    if (!form.date_heure_fin) return t('evenements.modal.erreurs.date_fin')
+    if (!dateFinValide.value) return t('evenements.modal.erreurs.fin_apres_debut')
   }
   if (i === 2) {
-    if (!contactValide.value) return 'Le nom de l\'organisation est nécessaire.'
+    if (!contactValide.value) return t('evenements.modal.erreurs.nom_organisation')
   }
   return null
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { documentTypes as typesBase } from '~/mocks/bibliotheques'
-import type { LivreAPI } from '~/composables/useBibliotheque'
+import { CLES_TYPE_DOCUMENT, type LivreAPI } from '~/composables/useBibliotheque'
 
 /**
  * Librafrica : porté sur le gabarit de la refonte.
@@ -19,10 +19,13 @@ import type { LivreAPI } from '~/composables/useBibliotheque'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 useHead({
-  title: 'Librafrica : Bibliothèque numérique | AfricanS',
+  title: () => t('bibliotheque.numerique.titre_page'),
   meta: [
-    { name: 'description', content: "Accédez à des milliers de livres et documents africains." }],
+    { name: 'description', content: () => t('bibliotheque.numerique.meta_description') }],
 })
 
 const { chargement, erreur, listerLivres, creerLivre } = useBibliotheque()
@@ -79,7 +82,7 @@ async function deposer(charge: { formulaire: any, image: File | null, fichier: F
     modaleDepot.value = false
   }
   else {
-    erreurSoumission.value = erreur.value || 'Erreur lors de la création du document.'
+    erreurSoumission.value = erreur.value || t('bibliotheque.numerique.erreur_creation')
   }
 
   isSubmitting.value = false
@@ -89,7 +92,14 @@ async function deposer(charge: { formulaire: any, image: File | null, fichier: F
 
 function formatDate(dateString: string | null) {
   if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
+  return formaterDate(dateString, { month: 'long', year: 'numeric' })
+}
+
+/** Libellé affiché d'un type (la valeur 'Tous' est la sentinelle « pas de filtre »). */
+function libelleType(type: string) {
+  if (type === 'Tous') return t('commun.general.tous')
+  const cle = CLES_TYPE_DOCUMENT[type]
+  return cle ? t(cle) : type
 }
 </script>
 
@@ -98,9 +108,9 @@ function formatDate(dateString: string | null) {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Librafrica"
-        sous-titre="Toute la connaissance sur l'Afrique, à portée de clic"
+        :sous-titre="t('bibliotheque.numerique.sous_titre')"
         image="/images/biblio.png"
-        aide="C'est quoi Librafrica ?"
+        :aide="t('bibliotheque.numerique.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -109,7 +119,7 @@ function formatDate(dateString: string | null) {
       <AfricansFilAriane :segments="[{ libelle: 'Librafrica' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="modaleDepot = true">
-            Déposer un document
+            {{ t('bibliotheque.numerique.deposer') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -117,7 +127,7 @@ function formatDate(dateString: string | null) {
 
     <div class="flex flex-col gap-6">
       <label class="relative block">
-        <span class="sr-only">Rechercher un document</span>
+        <span class="sr-only">{{ t('bibliotheque.numerique.rechercher_sr') }}</span>
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
           class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -125,7 +135,7 @@ function formatDate(dateString: string | null) {
         <input
           v-model="searchQuery"
           type="search"
-          placeholder="Titre, auteur, mot-clé…"
+          :placeholder="t('bibliotheque.numerique.recherche_placeholder')"
           class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
@@ -140,7 +150,7 @@ function formatDate(dateString: string | null) {
           :aria-pressed="selectedType === type"
           @click="selectedType = type"
         >
-          {{ type }}
+          {{ libelleType(type) }}
         </button>
       </div>
 
@@ -177,7 +187,7 @@ function formatDate(dateString: string | null) {
             </span>
 
             <span class="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/80 to-transparent p-4 text-[14px]/[1.4] font-bold text-white opacity-0 transition group-hover:opacity-100">
-              Cliquer pour consulter
+              {{ t('bibliotheque.numerique.cliquer_consulter') }}
             </span>
           </button>
 
@@ -188,7 +198,7 @@ function formatDate(dateString: string | null) {
               {{ formatDate(document.date_publication) }}
             </p>
             <AfricansEtiquette class="mt-auto self-start" :ton="document.acces === 'Lecture' ? 'gris' : 'vert'">
-              {{ document.acces === 'Lecture' ? 'Lecture seule' : 'Téléchargeable' }}
+              {{ document.acces === 'Lecture' ? t('bibliotheque.numerique.lecture_seule') : t('bibliotheque.numerique.telechargeable') }}
             </AfricansEtiquette>
           </div>
         </article>
@@ -196,9 +206,9 @@ function formatDate(dateString: string | null) {
 
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-file-lines" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun document trouvé</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('bibliotheque.numerique.aucun_document') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          Essayez un autre mot-clé ou un autre type de document.
+          {{ t('bibliotheque.numerique.aucun_document_aide') }}
         </p>
       </div>
     </div>
@@ -206,14 +216,13 @@ function formatDate(dateString: string | null) {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="numetech" />
-      <AfricansPanneau titre="Contribuer" icone="fa-solid fa-file-lines">
+      <AfricansPanneau :titre="t('bibliotheque.numerique.contribuer_titre')" icone="fa-solid fa-file-lines">
         <div class="flex flex-col gap-3">
           <p class="text-[14px]/[1.4] text-af-corps">
-            Mémoire, thèse, rapport, étude ou publication : déposez vos travaux pour les rendre
-            accessibles au plus grand nombre.
+            {{ t('bibliotheque.numerique.contribuer_texte') }}
           </p>
           <AfricansBouton icone="fa-solid fa-plus" @click="modaleDepot = true">
-            Déposer un document
+            {{ t('bibliotheque.numerique.deposer') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>

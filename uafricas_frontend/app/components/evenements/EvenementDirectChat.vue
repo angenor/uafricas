@@ -5,12 +5,12 @@
     <div class="flex items-center justify-between border-b border-gray-700 px-4 py-2">
       <span class="flex items-center gap-2 text-sm font-semibold text-gray-100">
         <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4 text-custom-green" />
-        Chat en direct
+        {{ t('evenements.direct.chat.titre') }}
       </span>
       <button
         type="button"
         class="text-gray-400 hover:text-white"
-        aria-label="Fermer le chat"
+        :aria-label="t('evenements.direct.chat.fermer')"
         @click="emit('fermer')"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" class="h-4 w-4" />
@@ -19,7 +19,7 @@
 
     <div ref="filRef" class="flex-1 space-y-2 overflow-y-auto px-4 py-3">
       <p v-if="messages.length === 0" class="text-center text-xs text-gray-500">
-        Aucun message pour le moment. Lancez la conversation !
+        {{ t('evenements.direct.chat.aucun_message') }}
       </p>
       <div v-for="m in messages" :key="m.id" class="text-sm">
         <span class="font-semibold" :class="m.mien ? 'text-custom-green' : 'text-blue-300'">{{ m.nom }}</span>
@@ -33,14 +33,14 @@
         v-model="texte"
         type="text"
         maxlength="500"
-        placeholder="Votre message…"
+        :placeholder="t('evenements.direct.chat.placeholder')"
         class="min-w-0 flex-1 rounded-full bg-gray-700 px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-green"
       />
       <button
         type="submit"
         :disabled="!texte.trim()"
         class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-custom-green text-white transition hover:brightness-110 disabled:opacity-40"
-        aria-label="Envoyer"
+        :aria-label="t('commun.actions.envoyer')"
       >
         <font-awesome-icon :icon="['fas', 'paper-plane']" class="h-4 w-4" />
       </button>
@@ -66,6 +66,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ fermer: [] }>()
+const { t } = useI18n()
 
 const messages = ref<ChatMessage[]>([])
 const texte = ref('')
@@ -113,7 +114,7 @@ const onData = (payload: Uint8Array, participant?: RemoteParticipant): void => {
       type?: string, message?: string, identite?: string, nom?: string
     }
     if (data?.type !== 'chat' || typeof data.message !== 'string') return
-    ajouter(data.nom || 'Invité', data.message, data.identite || '', false)
+    ajouter(data.nom || t('evenements.direct.chat.invite'), data.message, data.identite || '', false)
   }
   catch {
     /* trame ignorée */

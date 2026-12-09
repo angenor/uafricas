@@ -2,14 +2,14 @@
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Propositions médias' }]"
+        :segments="[{ libelle: t('media.nav.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('media.page_propositions.fil') }]"
       />
     </template>
 
     <div class="flex flex-col gap-6">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mes propositions de médias</h1>
-        <p class="mt-1 text-[14px]/[1.5] text-af-corps">Suivez l’examen de vos propositions de chaînes, stations et émissions.</p>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('media.page_propositions.titre') }}</h1>
+        <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('media.page_propositions.sous_titre') }}</p>
       </header>
       <!-- Filtre -->
       <div class="flex flex-wrap gap-2 mb-6">
@@ -21,7 +21,7 @@
             : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="filtreStatut = ''"
         >
-          Toutes
+          {{ t('commun.general.toutes') }}
         </button>
         <button
           v-for="(libelle, statut) in LIBELLES_STATUT"
@@ -33,7 +33,7 @@
             : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="filtreStatut = statut"
         >
-          {{ libelle }}
+          {{ lib('statut_proposition', statut) || libelle }}
         </button>
       </div>
 
@@ -43,9 +43,9 @@
 
       <div v-else-if="propositions.length === 0" class="text-center py-16">
         <font-awesome-icon :icon="['fas', 'inbox']" class="w-12 h-12 text-af-atone-2 mb-4" />
-        <p class="text-af-corps mb-1">Vous n’avez encore proposé aucun média.</p>
+        <p class="text-af-corps mb-1">{{ t('media.page_propositions.vide') }}</p>
         <p class="text-sm text-af-atone-2">
-          Le bouton « Proposer un contenu » figure sur les pages Radio et Télé.
+          {{ t('media.page_propositions.vide_conseil') }}
         </p>
       </div>
 
@@ -58,18 +58,18 @@
           <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
             <div class="min-w-0">
               <h2 class="font-semibold text-af-encre">
-                {{ proposition.donnees.nom || LIBELLES_TYPE_OBJET[proposition.type_objet] }}
+                {{ proposition.donnees.nom || lib('type_objet', proposition.type_objet) }}
               </h2>
               <p class="text-xs text-af-atone-2 mt-0.5">
-                {{ LIBELLES_TYPE_OBJET[proposition.type_objet] }} ·
-                proposée le {{ dateFormatee(proposition.created_at) }}
+                {{ lib('type_objet', proposition.type_objet) }} ·
+                {{ t('media.page_propositions.proposee_le', { date: dateFormatee(proposition.created_at) }) }}
               </p>
             </div>
             <span
               class="shrink-0 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide"
               :class="STYLES_STATUT[proposition.statut]"
             >
-              {{ LIBELLES_STATUT[proposition.statut] }}
+              {{ lib('statut_proposition', proposition.statut) }}
             </span>
           </div>
 
@@ -82,7 +82,7 @@
             v-if="proposition.statut === 'rejetee' && proposition.commentaire_decision"
             class="rounded-lg bg-af-live/5 border border-af-live/30 px-4 py-3 text-sm text-af-live mb-3"
           >
-            <span class="font-semibold">Motif du refus :</span>
+            <span class="font-semibold">{{ t('media.page_propositions.motif_refus') }}</span>
             {{ proposition.commentaire_decision }}
           </div>
 
@@ -90,9 +90,9 @@
             v-else-if="proposition.statut === 'validee'"
             class="rounded-lg bg-af-vert/5 border border-af-vert/30 px-4 py-3 text-sm text-af-vert mb-3"
           >
-            Publiée sur le site.
+            {{ t('media.page_propositions.publiee') }}
             <span v-if="proposition.commentaire_decision">
-              Commentaire de l’administrateur : {{ proposition.commentaire_decision }}
+              {{ t('media.page_propositions.commentaire_admin', { commentaire: proposition.commentaire_decision }) }}
             </span>
           </div>
 
@@ -103,7 +103,7 @@
             class="text-sm text-af-live hover:underline cursor-pointer"
             @click="retirerProposition(proposition)"
           >
-            Retirer cette proposition
+            {{ t('media.page_propositions.retirer') }}
           </button>
         </li>
       </ul>
@@ -134,7 +134,6 @@
  */
 import {
   useMediaProposition,
-  LIBELLES_TYPE_OBJET,
   LIBELLES_STATUT,
   type PropositionMediaAPI,
   type StatutProposition,
@@ -142,7 +141,11 @@ import {
 
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Mes propositions de médias | UAfricas' })
+const { t } = useI18n()
+const lib = useLibelleMedia()
+const { formaterDate } = useFormatLocale()
+
+useHead({ title: () => t('media.page_propositions.meta_titre') })
 
 const { mesPropositions, retirer, chargement } = useMediaProposition()
 
@@ -178,7 +181,7 @@ const retirerProposition = async (proposition: PropositionMediaAPI) => {
 }
 
 const dateFormatee = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(iso))
+  formaterDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
+
 
 </script>

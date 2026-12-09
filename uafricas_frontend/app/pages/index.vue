@@ -39,8 +39,15 @@ import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const { formaterDate } = useFormatLocale()
+
 useHead({
-  title: 'Publications de la Communauté | AfricanS',
+  title: () => t('accueil.fil.titre_page'),
 })
 
 type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert'
@@ -153,22 +160,24 @@ type Publication = PublicationAfrolangDirect | PublicationCodimoi | PublicationG
  * disparu : dans la refonte le type est dit par le badge de la carte, et dix
  * jeux de dégradés ne disaient rien de plus que dix libellés.
  */
+// `label` : clé de traduction pour les libellés descriptifs, nom de marque sinon
+// (traduit à l'affichage par `libelleFiltre`).
 const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
-  { value: 'tous', label: 'Toutes', icone: 'fa-solid fa-layer-group' },
+  { value: 'tous', label: 'accueil.fil.filtres.tous', icone: 'fa-solid fa-layer-group' },
   { value: 'codimoi', label: 'Codimoi', icone: 'fa-solid fa-quote-left' },
   { value: 'factcheck', label: 'FactCheck', icone: 'fa-solid fa-magnifying-glass' },
   { value: 'ideaforces', label: 'IdeaForces', icone: 'fa-solid fa-lightbulb' },
   { value: 'badhabits', label: 'BadGoodhabits', icone: 'fa-solid fa-triangle-exclamation' },
-  { value: 'territoire_partage', label: 'Territoires partagés', icone: 'fa-solid fa-earth-africa' },
-  { value: 'element_partage', label: 'Découvertes partagées', icone: 'fa-solid fa-share-nodes' },
-  { value: 'profil_partage', label: 'Profils partagés', icone: 'fa-solid fa-user' },
-  { value: 'video_partage', label: 'Vidéos partagées', icone: 'fa-solid fa-video' },
-  { value: 'media_partage', label: 'Radio & télé', icone: 'fa-solid fa-tv' },
-  { value: 'avis_recherche', label: 'Avis de recherche', icone: 'fa-solid fa-users' },
+  { value: 'territoire_partage', label: 'accueil.fil.filtres.territoires', icone: 'fa-solid fa-earth-africa' },
+  { value: 'element_partage', label: 'accueil.fil.filtres.decouvertes', icone: 'fa-solid fa-share-nodes' },
+  { value: 'profil_partage', label: 'accueil.fil.filtres.profils', icone: 'fa-solid fa-user' },
+  { value: 'video_partage', label: 'accueil.fil.filtres.videos', icone: 'fa-solid fa-video' },
+  { value: 'media_partage', label: 'accueil.fil.filtres.medias', icone: 'fa-solid fa-tv' },
+  { value: 'avis_recherche', label: 'accueil.fil.filtres.avis', icone: 'fa-solid fa-users' },
   { value: 'annonce', label: 'Afromarket', icone: 'fa-solid fa-store' },
   { value: 'sabbatique', label: 'Sabbafrica', icone: 'fa-solid fa-plane' },
   { value: 'expert', label: 'Diapertise', icone: 'fa-solid fa-user-tie' },
-  { value: 'afrolang_direct', label: 'En direct', icone: 'fa-solid fa-video' }]
+  { value: 'afrolang_direct', label: 'commun.etats.en_direct', icone: 'fa-solid fa-video' }]
 
 /**
  * Onglets de la maquette. « Pour vous » garde l'ordre du fil : le plus récent
@@ -300,7 +309,7 @@ const paysDisponibles = computed(() => {
     const pays_ = paysPub(p)
     if (pays_) pays.add(pays_)
   }
-  return Array.from(pays).sort()
+  return Array.from(pays).sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value))
 })
 
 const hasFiltresActifs = computed(() =>
@@ -429,7 +438,7 @@ const tendancesAffichees = computed(() =>
 // Helpers données
 function titreCodimoi(post: CodiMoiPostAPI): string {
   if (isQuoteType(post.type)) {
-    return getCategoryLabel(post.type as CategoriePost)
+    return getCategoryLabel(post.type as CategoriePost, t)
   }
   return post.contenu.length > 80 ? post.contenu.slice(0, 80) + '…' : post.contenu
 }
@@ -442,11 +451,11 @@ function nomAuteur(pub: Publication): string {
   // L'anonymat est une GARANTIE du module, pas une donnée manquante : quand
   // l'auteur l'a choisi, le serveur ne transmet même pas de pseudonyme.
   if (pub.source === 'avis_recherche') {
-    return pub.data.auteur_anonyme ? 'Anonyme' : (pub.data.auteur_pseudonyme || 'Un membre')
+    return pub.data.auteur_anonyme ? t('accueil.fil.anonyme') : (pub.data.auteur_pseudonyme || t('accueil.fil.un_membre'))
   }
   if (pub.source === 'annonce' || pub.source === 'sabbatique') {
     const u = pub.data.user
-    return `${u.prenom ?? ''} ${u.nom ?? ''}`.trim() || 'Un membre'
+    return `${u.prenom ?? ''} ${u.nom ?? ''}`.trim() || t('accueil.fil.un_membre')
   }
   if (pub.source === 'expert') return `${pub.data.prenom} ${pub.data.nom}`.trim()
   if (pub.source === 'afrolang_direct') {
@@ -455,11 +464,11 @@ function nomAuteur(pub: Publication): string {
   }
   if (pub.source === 'codimoi') {
     const { prenom, nom } = pub.data.auteur
-    return `${prenom ?? ''} ${nom}`.trim() || 'Anonyme'
+    return `${prenom ?? ''} ${nom}`.trim() || t('accueil.fil.anonyme')
   }
   if (pub.source === 'territoire_partage' || pub.source === 'element_partage' || pub.source === 'profil_partage' || pub.source === 'contribution_partage' || pub.source === 'video_partage' || pub.source === 'media_partage') {
     const { prenom, nom } = pub.data.auteur
-    return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+    return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('accueil.fil.anonyme')
   }
   return `${pub.data.auteur.prenom} ${pub.data.auteur.nom}`
 }
@@ -478,11 +487,11 @@ function paysPub(pub: Publication): string | null {
 }
 
 function formatDate(date: Date): string {
-  return new Intl.DateTimeFormat('fr-FR', {
+  return formaterDate(date, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(date)
+  })
 }
 
 /**
@@ -494,7 +503,7 @@ const partagerAvisFil = async (avis: AvisPublicResume) => {
   if (import.meta.client && navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/retrouve-amis/public/${avis.slug}`)
   }
-  notifier("Lien de l'avis copié.")
+  notifier(t('accueil.fil.lien_avis_copie'))
 
   const res = await incrementerPartage(avis.slug)
   if (!res) return
@@ -514,7 +523,7 @@ const copierLien = (chemin: string) => {
   if (import.meta.client && navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}${chemin}`)
   }
-  notifier('Lien copié dans le presse-papiers.')
+  notifier(t('accueil.fil.lien_copie'))
 }
 
 const chargerTout = async () => {
@@ -727,7 +736,7 @@ const chargerTout = async () => {
   publications.value = items
 
   if (items.length === 0 && resCodimoi.status === 'rejected' && resGouv.status === 'rejected') {
-    erreurChargement.value = 'Impossible de charger les publications'
+    erreurChargement.value = t('accueil.fil.erreur_publications')
   }
 
   loading.value = false
@@ -779,12 +788,12 @@ const publierDepuisLeFil = async (donnees: BrouillonCodimoi & { hashtags: string
   // La modale ne se referme QUE si la publication a abouti : la refermer sur
   // un échec jetterait la saisie avec elle.
   if (!nouveau) {
-    notifier(erreurCodimoi.value || 'Erreur lors de la création')
+    notifier(erreurCodimoi.value || t('accueil.fil.erreur_creation'))
     return
   }
   publierOuvert.value = false
   brouillon.value = ''
-  notifier('Publication créée.')
+  notifier(t('accueil.fil.publication_creee'))
   await chargerTout()
 }
 
@@ -793,7 +802,7 @@ const partagerCodimoi = (post: CodiMoiPostAPI) => {
   if (import.meta.client && navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/codi-moi/${post.id}`)
   }
-  notifier('Lien copié dans le presse-papiers.')
+  notifier(t('accueil.fil.lien_copie'))
 }
 
 // Actions Codimoi (modale)
@@ -850,7 +859,7 @@ const commenterModalCodimoi = async (contenu: string) => {
     }
   }
   else {
-    notifier(erreurCodimoi.value || 'Erreur lors de la publication du commentaire')
+    notifier(erreurCodimoi.value || t('accueil.fil.erreur_commentaire'))
   }
 }
 
@@ -858,7 +867,7 @@ const partagerModalCodimoi = () => {
   if (!selectedPost.value) return
   if (import.meta.client && navigator.clipboard) {
     navigator.clipboard.writeText(`${window.location.origin}/codi-moi/${selectedPost.value.id}`)
-    notifier('Lien copié dans le presse-papiers !')
+    notifier(t('accueil.fil.lien_copie'))
   }
 }
 
@@ -880,21 +889,22 @@ const resoudreUrl = (url: string | null | undefined): string | null => {
 
 /** Vocabulaire des découvertes Afripulse : « a partagé une recette » ne se dit
  *  pas comme « a partagé un secteur d'opportunité ». */
-const METAS_ELEMENT: Record<string, { article: string, badge: string, segment: string, icone: string }> = {
-  secteur_developpement: { article: "un secteur d'opportunité", badge: 'Secteur', segment: 'secteurs', icone: 'fa-solid fa-briefcase' },
-  recette_culinaire: { article: 'une recette', badge: 'Recette', segment: 'recettes', icone: 'fa-solid fa-utensils' },
-  site_touristique: { article: 'un site touristique', badge: 'Site', segment: 'sites', icone: 'fa-solid fa-location-dot' },
-  personnalite_connue: { article: 'une personnalité', badge: 'Personnalité', segment: 'personnalites', icone: 'fa-solid fa-user' },
+// `cle` : préfixe de traduction (`.action` = « a partagé … », `.badge`).
+const METAS_ELEMENT: Record<string, { cle: string, segment: string, icone: string }> = {
+  secteur_developpement: { cle: 'accueil.fil.partage.elements.secteur', segment: 'secteurs', icone: 'fa-solid fa-briefcase' },
+  recette_culinaire: { cle: 'accueil.fil.partage.elements.recette', segment: 'recettes', icone: 'fa-solid fa-utensils' },
+  site_touristique: { cle: 'accueil.fil.partage.elements.site', segment: 'sites', icone: 'fa-solid fa-location-dot' },
+  personnalite_connue: { cle: 'accueil.fil.partage.elements.personnalite', segment: 'personnalites', icone: 'fa-solid fa-user' },
 }
 
 /** Même principe pour les six types de médias radio et télé. */
-const METAS_MEDIA: Record<string, { article: string, badge: string, icone: string }> = {
-  chaine_tv: { article: 'une chaîne de télévision', badge: 'Chaîne', icone: 'fa-solid fa-tv' },
-  station_radio: { article: 'une station de radio', badge: 'Station', icone: 'fa-solid fa-radio' },
-  emission_tele: { article: 'un programme de télévision', badge: 'Programme TV', icone: 'fa-solid fa-layer-group' },
-  emission_radio: { article: 'un programme de radio', badge: 'Programme radio', icone: 'fa-solid fa-layer-group' },
-  episode_tele: { article: 'un épisode de télévision', badge: 'Épisode TV', icone: 'fa-solid fa-tv' },
-  episode_radio: { article: 'un épisode de radio', badge: 'Épisode radio', icone: 'fa-solid fa-microphone' },
+const METAS_MEDIA: Record<string, { cle: string, icone: string }> = {
+  chaine_tv: { cle: 'accueil.fil.partage.medias.chaine_tv', icone: 'fa-solid fa-tv' },
+  station_radio: { cle: 'accueil.fil.partage.medias.station_radio', icone: 'fa-solid fa-radio' },
+  emission_tele: { cle: 'accueil.fil.partage.medias.emission_tele', icone: 'fa-solid fa-layer-group' },
+  emission_radio: { cle: 'accueil.fil.partage.medias.emission_radio', icone: 'fa-solid fa-layer-group' },
+  episode_tele: { cle: 'accueil.fil.partage.medias.episode_tele', icone: 'fa-solid fa-tv' },
+  episode_radio: { cle: 'accueil.fil.partage.medias.episode_radio', icone: 'fa-solid fa-microphone' },
 }
 
 const LABELS_CONTRIBUTION: Record<string, { label: string, path: string }> = {
@@ -915,14 +925,14 @@ function partageEn(pub: Publication) {
   if (pub.source === 'territoire_partage') {
     const f = pub.data.fiche
     return {
-      auteur: { ...auteurBase, action: 'a partagé un territoire' },
-      categorie: 'Territoire',
+      auteur: { ...auteurBase, action: t('accueil.fil.partage.territoire.action') },
+      categorie: t('commun.general.territoire'),
       legende: pub.data.legende,
       quand,
       apercu: {
         titre: f.nom,
         sousTitre: f.slogan ?? undefined,
-        meta: [f.region, f.capitale ? `Capitale : ${f.capitale}` : null].filter(Boolean) as string[],
+        meta: [f.region, f.capitale ? `${t('coquille.recherche.capitale')} ${f.capitale}` : null].filter(Boolean) as string[],
         image: resoudreUrl(f.image_couverture),
         icone: 'fa-solid fa-earth-africa',
         vers: `/opportunite-afrique/${f.id}`,
@@ -932,10 +942,10 @@ function partageEn(pub: Publication) {
 
   if (pub.source === 'element_partage') {
     const e = pub.data.element
-    const meta = METAS_ELEMENT[e.type_objet] ?? { article: 'une découverte', badge: 'Découverte', segment: 'secteurs', icone: 'fa-solid fa-share-nodes' }
+    const meta = METAS_ELEMENT[e.type_objet] ?? { cle: 'accueil.fil.partage.elements.decouverte', segment: 'secteurs', icone: 'fa-solid fa-share-nodes' }
     return {
-      auteur: { ...auteurBase, action: `a partagé ${meta.article}` },
-      categorie: meta.badge,
+      auteur: { ...auteurBase, action: t(`${meta.cle}.action`) },
+      categorie: t(`${meta.cle}.badge`),
       legende: pub.data.legende,
       quand,
       apercu: {
@@ -951,8 +961,8 @@ function partageEn(pub: Publication) {
   if (pub.source === 'profil_partage') {
     const p = pub.data.profil
     return {
-      auteur: { ...auteurBase, action: 'a partagé un profil' },
-      categorie: 'Profil',
+      auteur: { ...auteurBase, action: t('accueil.fil.partage.profil.action') },
+      categorie: t('accueil.fil.partage.profil.badge'),
       legende: pub.data.legende,
       quand,
       apercu: {
@@ -968,9 +978,9 @@ function partageEn(pub: Publication) {
 
   if (pub.source === 'contribution_partage') {
     const c = pub.data.contribution
-    const meta = LABELS_CONTRIBUTION[c.type_contribution] ?? { label: 'Publication', path: '/universite/gouvernance' }
+    const meta = LABELS_CONTRIBUTION[c.type_contribution] ?? { label: t('accueil.fil.partage.contribution.badge'), path: '/universite/gouvernance' }
     return {
-      auteur: { ...auteurBase, action: 'a partagé une publication' },
+      auteur: { ...auteurBase, action: t('accueil.fil.partage.contribution.action') },
       categorie: meta.label,
       legende: pub.data.legende,
       quand,
@@ -988,8 +998,8 @@ function partageEn(pub: Publication) {
   if (pub.source === 'video_partage') {
     const v = pub.data.video
     return {
-      auteur: { ...auteurBase, action: 'a partagé une vidéo' },
-      categorie: 'Vidéo',
+      auteur: { ...auteurBase, action: t('accueil.fil.partage.video.action') },
+      categorie: t('commun.general.video'),
       legende: pub.data.legende,
       quand,
       apercu: {
@@ -1004,10 +1014,10 @@ function partageEn(pub: Publication) {
 
   if (pub.source === 'media_partage') {
     const m = pub.data.media
-    const meta = METAS_MEDIA[m.type_media] ?? { article: 'un média', badge: 'Média', icone: 'fa-solid fa-tv' }
+    const meta = METAS_MEDIA[m.type_media] ?? { cle: 'accueil.fil.partage.medias.media', icone: 'fa-solid fa-tv' }
     return {
-      auteur: { ...auteurBase, action: `a partagé ${meta.article}` },
-      categorie: meta.badge,
+      auteur: { ...auteurBase, action: t(`${meta.cle}.action`) },
+      categorie: t(`${meta.cle}.badge`),
       legende: pub.data.legende,
       quand,
       // `url` est calculée côté serveur et peut manquer : on retombe alors sur
@@ -1063,14 +1073,15 @@ onMounted(async () => {
       <AfricansOnglets
         v-model="ongletActif"
         :onglets="[
-          { valeur: 'pour-vous', libelle: 'Pour vous' },
-          { valeur: 'tendances', libelle: 'Tendances' }]"
+          { valeur: 'pour-vous', libelle: t('accueil.fil.onglets.pour_vous') },
+          { valeur: 'tendances', libelle: t('accueil.fil.onglets.tendances') }]"
       />
 
       <p class="text-[14px]/[1.4] text-af-corps">
-        <strong class="font-bold">{{ publicationsFiltrees.length }}</strong>
-        résultat{{ publicationsFiltrees.length > 1 ? 's' : '' }}
-        <template v-if="hasFiltresActifs">sur {{ publications.length }} publications</template>
+        <i18n-t scope="global" keypath="accueil.fil.resultats" :plural="publicationsFiltrees.length" tag="span">
+          <template #nb><strong class="font-bold">{{ publicationsFiltrees.length }}</strong></template>
+        </i18n-t>
+        <template v-if="hasFiltresActifs"> {{ t('accueil.fil.sur_publications', { total: publications.length }) }}</template>
       </p>
 
       <!-- Chargement : squelettes à l'anatomie d'une carte du fil. -->
@@ -1093,11 +1104,11 @@ onMounted(async () => {
       <div v-else-if="erreurChargement" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6">
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
-          Le fil n'a pas pu être chargé
+          {{ t('accueil.fil.erreur_titre') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreurChargement }}</p>
         <AfricansBouton class="mt-5" icone="fa-solid fa-rotate-right" @click="chargerTout">
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </AfricansBouton>
       </div>
 
@@ -1163,12 +1174,12 @@ onMounted(async () => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-layer-group" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ hasFiltresActifs ? 'Aucun résultat pour ces critères' : 'Le fil est encore vide' }}
+          {{ hasFiltresActifs ? t('accueil.fil.vide.aucun_resultat') : t('accueil.fil.vide.titre') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
           {{ hasFiltresActifs
-            ? 'Essayez une autre catégorie, un autre territoire, ou repartez de zéro.'
-            : 'Les publications des modules de la plateforme apparaîtront ici.' }}
+            ? t('accueil.fil.vide.essayer')
+            : t('accueil.fil.vide.texte') }}
         </p>
         <AfricansBouton
           v-if="hasFiltresActifs"
@@ -1177,13 +1188,13 @@ onMounted(async () => {
           icone="fa-solid fa-rotate-left"
           @click="reinitialiser"
         >
-          Réinitialiser les filtres
+          {{ t('accueil.fil.reinitialiser_filtres') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansRecherche v-model="recherche" placeholder="Mot-clé…" />
+      <AfricansRecherche v-model="recherche" :placeholder="t('accueil.fil.mot_cle')" />
 
       <!-- Mots-dièse du fil chargé. La maquette affiche « 48,57k Posts » ;
            aucun endpoint ne compte les tags sur tout le fonds, ceux-ci sont
@@ -1191,7 +1202,7 @@ onMounted(async () => {
       <!-- Mots-dièse du fil chargé. La maquette affiche « 48,57k Posts » ;
            aucun endpoint ne compte les tags sur tout le fonds, ceux-ci sont
            donc comptés sur ce qui est à l'écran, et le panneau le dit. -->
-      <AfricansPanneau v-if="hashtagsTendance.length" titre="Tendances" icone="fa-solid fa-arrow-trend-up">
+      <AfricansPanneau v-if="hashtagsTendance.length" :titre="t('accueil.fil.onglets.tendances')" icone="fa-solid fa-arrow-trend-up">
         <ul class="flex flex-col">
           <li
             v-for="(entree, i) in tendancesAffichees"
@@ -1206,7 +1217,7 @@ onMounted(async () => {
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-[17px]/[1.4] font-bold">#{{ entree.tag }}</span>
                 <span class="text-[14px]/[1.4] text-af-atone">
-                  {{ entree.total }} publication{{ entree.total > 1 ? 's' : '' }}
+                  {{ t('accueil.fil.publications', entree.total) }}
                 </span>
               </span>
               <!-- La flamme marque le mot-dièse le plus repris du fil, et lui
@@ -1225,7 +1236,7 @@ onMounted(async () => {
           class="mt-3 flex items-center gap-2 text-[16px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70"
           @click="tendancesDepliees = !tendancesDepliees"
         >
-          {{ tendancesDepliees ? 'Voir moins' : 'Voir plus' }}
+          {{ tendancesDepliees ? t('commun.actions.voir_moins') : t('commun.actions.voir_plus') }}
           <font-awesome-icon
             icon="fa-solid fa-chevron-right"
             class="transition-transform"
@@ -1234,14 +1245,14 @@ onMounted(async () => {
         </button>
 
         <p class="mt-3 text-[12px]/[1.4] text-af-atone">
-          Comptés sur les {{ publications.length }} publications chargées.
+          {{ t('accueil.fil.comptes_sur', { total: publications.length }) }}
         </p>
       </AfricansPanneau>
 
       <AfricansPanneau
-        titre="Filtres"
+        :titre="t('accueil.fil.filtres.titre')"
         icone="fa-solid fa-sliders"
-        :action-libelle="hasFiltresActifs ? 'Réinitialiser' : undefined"
+        :action-libelle="hasFiltresActifs ? t('commun.actions.reinitialiser') : undefined"
         @action="reinitialiser"
       >
         <ul class="flex flex-col gap-1">
@@ -1256,7 +1267,7 @@ onMounted(async () => {
               @click="activeFilter = filtre.value"
             >
               <font-awesome-icon :icon="filtre.icone" class="shrink-0" />
-              <span class="min-w-0 flex-1 truncate">{{ filtre.label }}</span>
+              <span class="min-w-0 flex-1 truncate">{{ filtre.label.includes('.') ? t(filtre.label) : filtre.label }}</span>
               <!-- Le compteur porte sur le fil CHARGÉ, pas sur le fonds : les
                    huit sources sont interrogées à 30 éléments chacune. -->
               <span class="shrink-0 text-[12px]/[1.4] text-af-atone">{{ compteurs[filtre.value] }}</span>
@@ -1264,9 +1275,9 @@ onMounted(async () => {
           </li>
         </ul>
 
-        <AfricansChamp v-model="paysSelectionne" libelle="Territoire" type="select" class="mt-5">
-          <option value="">Tous les territoires</option>
-          <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ pays }}</option>
+        <AfricansChamp v-model="paysSelectionne" :libelle="t('commun.general.territoire')" type="select" class="mt-5">
+          <option value="">{{ t('accueil.fil.tous_territoires') }}</option>
+          <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
         </AfricansChamp>
       </AfricansPanneau>
 
@@ -1274,7 +1285,7 @@ onMounted(async () => {
            promettre « suivre » afficherait un bouton qui ne mène nulle part.
            Les membres, eux, sont réels, et la pastille verte dit une
            expertise VALIDÉE, pas une popularité. -->
-      <AfricansPanneau v-if="membresDecouverte.length" titre="Membres à découvrir" icone="fa-solid fa-users">
+      <AfricansPanneau v-if="membresDecouverte.length" :titre="t('accueil.fil.membres')" icone="fa-solid fa-users">
         <ul class="flex flex-col">
           <li
             v-for="membre in membresDecouverte"
@@ -1299,7 +1310,7 @@ onMounted(async () => {
                     v-if="membre.estExpert"
                     icon="fa-solid fa-certificate"
                     class="shrink-0 text-af-chocolat"
-                    title="Expertise validée"
+                    :title="t('accueil.fil.expertise_validee')"
                   />
                 </span>
                 <span v-if="membre.fonction" class="block truncate text-[14px]/[1.4] text-af-atone">

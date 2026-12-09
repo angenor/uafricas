@@ -12,6 +12,7 @@ const emit = defineEmits<{
 
 const { proposerVideo } = useVidafricaContribution()
 const { listerLangues } = useAfrolang()
+const { t } = useI18n()
 
 const titre = ref('')
 const description = ref('')
@@ -51,18 +52,22 @@ watch(
 )
 
 // Territoires encore disponibles dans le sélecteur (non déjà ajoutés).
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur envoyée reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
 const territoiresDisponibles = computed(() =>
-  PAYS_AFRICAINS.filter(p => !territoires.value.includes(p)),
+  PAYS_AFRICAINS.filter(p => !territoires.value.includes(p))
+    .sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)),
 )
 
 const ajouterTerritoire = () => {
-  const t = territoireAAjouter.value
-  if (t && !territoires.value.includes(t)) territoires.value.push(t)
+  const choix = territoireAAjouter.value
+  if (choix && !territoires.value.includes(choix)) territoires.value.push(choix)
   territoireAAjouter.value = ''
 }
 
-const retirerTerritoire = (t: string) => {
-  territoires.value = territoires.value.filter(x => x !== t)
+const retirerTerritoire = (territoire: string) => {
+  territoires.value = territoires.value.filter(x => x !== territoire)
 }
 
 const reinitialiser = () => {
@@ -98,12 +103,12 @@ const onVideoChange = (e: Event) => {
   }
   const ext = f.name.split('.').pop()?.toLowerCase() || ''
   if (!['mp4', 'webm'].includes(ext)) {
-    erreur.value = 'Format vidéo invalide. Formats acceptés : MP4, WebM.'
+    erreur.value = t('vidafrica.proposer.erreurs.format_video')
     input.value = ''
     return
   }
   if (f.size > MAX_VIDEO) {
-    erreur.value = 'Le fichier vidéo dépasse la limite de 500 Mo.'
+    erreur.value = t('vidafrica.proposer.erreurs.taille_video')
     input.value = ''
     return
   }
@@ -120,12 +125,12 @@ const onVignetteChange = (e: Event) => {
   }
   const ext = f.name.split('.').pop()?.toLowerCase() || ''
   if (!['jpg', 'jpeg', 'png', 'webp'].includes(ext)) {
-    erreur.value = 'Format vignette invalide. Formats acceptés : JPG, PNG, WebP.'
+    erreur.value = t('vidafrica.proposer.erreurs.format_vignette')
     input.value = ''
     return
   }
   if (f.size > MAX_VIGNETTE) {
-    erreur.value = 'La vignette dépasse la limite de 5 Mo.'
+    erreur.value = t('vidafrica.proposer.erreurs.taille_vignette')
     input.value = ''
     return
   }
@@ -135,19 +140,19 @@ const onVignetteChange = (e: Event) => {
 const soumettre = async () => {
   erreur.value = ''
   if (!titre.value.trim()) {
-    erreur.value = 'Le titre est requis.'
+    erreur.value = t('vidafrica.proposer.erreurs.titre_requis')
     return
   }
   if (!fichierVideo.value) {
-    erreur.value = 'Le fichier vidéo est requis.'
+    erreur.value = t('vidafrica.proposer.erreurs.video_requise')
     return
   }
   if (langueChoisie.value === AUTRE_LANGUE && !langueAutre.value.trim()) {
-    erreur.value = 'Veuillez préciser la langue initiale de la vidéo.'
+    erreur.value = t('vidafrica.proposer.erreurs.langue_requise')
     return
   }
   if (!dechargeAcceptee.value) {
-    erreur.value = 'Vous devez accepter la mention de décharge de droits.'
+    erreur.value = t('vidafrica.proposer.erreurs.decharge_requise')
     return
   }
 
@@ -156,7 +161,7 @@ const soumettre = async () => {
     const formData = new FormData()
     formData.append('titre', titre.value.trim())
     if (description.value.trim()) formData.append('description', description.value.trim())
-    territoires.value.forEach(t => formData.append('territoires', t))
+    territoires.value.forEach(territoire => formData.append('territoires', territoire))
     if (auteurReel.value.trim()) formData.append('auteur_reel', auteurReel.value.trim())
     if (langueOriginale.value) formData.append('langue_originale', langueOriginale.value)
     formData.append('decharge_droits', 'true')
@@ -169,7 +174,7 @@ const soumettre = async () => {
       emit('soumis', { id: resultat.id, slug: resultat.slug, titre: resultat.titre })
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur lors de l\'envoi de la vidéo.'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.proposer.erreurs.envoi')
   } finally {
     chargement.value = false
   }
@@ -191,9 +196,10 @@ const soumettre = async () => {
       <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
         <!-- En-tête -->
         <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-bold text-gray-900 font-['Oswald']">Proposer une vidéo</h2>
+          <h2 class="text-lg font-bold text-gray-900 font-['Oswald']">{{ $t('vidafrica.proposer.titre') }}</h2>
           <button
             class="text-gray-400 hover:text-gray-600 transition-colors"
+            :aria-label="$t('commun.actions.fermer')"
             :disabled="chargement"
             @click="fermer"
           >
@@ -208,15 +214,15 @@ const soumettre = async () => {
             <div class="mx-auto w-14 h-14 rounded-full bg-custom-green/10 flex items-center justify-center mb-4">
               <font-awesome-icon icon="check" class="text-2xl text-custom-green" />
             </div>
-            <p class="text-lg font-semibold text-gray-900">Vidéo envoyée !</p>
+            <p class="text-lg font-semibold text-gray-900">{{ $t('vidafrica.proposer.succes_titre') }}</p>
             <p class="text-sm text-gray-500 mt-2">
-              Votre vidéo a été soumise et sera publiée après validation par un administrateur.
+              {{ $t('vidafrica.proposer.succes_texte') }}
             </p>
             <button
               class="mt-5 px-5 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 transition-colors"
               @click="fermer"
             >
-              Fermer
+              {{ $t('commun.actions.fermer') }}
             </button>
           </div>
 
@@ -227,44 +233,44 @@ const soumettre = async () => {
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Titre <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('commun.general.titre') }} <span class="text-red-500">*</span></label>
               <input
                 v-model="titre"
                 type="text"
                 maxlength="300"
-                placeholder="Titre de la vidéo"
+                :placeholder="$t('vidafrica.proposer.titre_placeholder')"
                 class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('commun.general.description') }}</label>
               <textarea
                 v-model="description"
                 rows="3"
-                placeholder="Décrivez brièvement la vidéo (optionnel)"
+                :placeholder="$t('vidafrica.proposer.description_placeholder')"
                 class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               />
             </div>
 
             <!-- Territoires -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Territoires</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.territoires') }}</label>
               <select
                 v-model="territoireAAjouter"
                 class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
                 @change="ajouterTerritoire"
               >
-                <option value="">Ajouter un territoire…</option>
-                <option v-for="p in territoiresDisponibles" :key="p" :value="p">{{ p }}</option>
+                <option value="">{{ $t('vidafrica.proposer.ajouter_territoire') }}</option>
+                <option v-for="p in territoiresDisponibles" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
               </select>
               <div v-if="territoires.length" class="flex flex-wrap gap-2 mt-2">
                 <span
                   v-for="t in territoires" :key="t"
                   class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full bg-custom-chocolat/10 text-custom-chocolat text-xs font-medium"
                 >
-                  {{ t }}
-                  <button type="button" class="hover:text-red-600" @click="retirerTerritoire(t)">
+                  {{ nomTerritoire(t) }}
+                  <button type="button" class="hover:text-red-600" :aria-label="$t('commun.actions.retirer')" @click="retirerTerritoire(t)">
                     <font-awesome-icon icon="xmark" />
                   </button>
                 </span>
@@ -273,34 +279,34 @@ const soumettre = async () => {
 
             <!-- Langue initiale de la vidéo -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Langue initiale de la vidéo</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.langue_initiale') }}</label>
               <select
                 v-model="langueChoisie"
                 class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
-                <option value="">Sélectionner la langue…</option>
+                <option value="">{{ $t('vidafrica.proposer.selectionner_langue') }}</option>
                 <option v-for="l in languesAfrolang" :key="l" :value="l">{{ l }}</option>
-                <option :value="AUTRE_LANGUE">Autre (préciser)…</option>
+                <option :value="AUTRE_LANGUE">{{ $t('vidafrica.proposer.autre_langue') }}</option>
               </select>
               <input
                 v-if="langueChoisie === AUTRE_LANGUE"
                 v-model="langueAutre"
                 type="text"
                 maxlength="80"
-                placeholder="Précisez la langue de la vidéo"
+                :placeholder="$t('vidafrica.proposer.preciser_langue')"
                 class="mt-2 w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
-              <p class="text-xs text-gray-400 mt-1">Langue parlée ou chantée dans la vidéo.</p>
+              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.langue_aide') }}</p>
             </div>
 
             <!-- Auteur réel -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Auteur réel</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.auteur_reel') }}</label>
               <input
                 v-model="auteurReel"
                 type="text"
                 maxlength="300"
-                placeholder="Nom de l'auteur réel de la chanson (le cas échéant)"
+                :placeholder="$t('vidafrica.proposer.auteur_reel_placeholder')"
                 class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
@@ -313,31 +319,31 @@ const soumettre = async () => {
                 class="mt-0.5 h-4 w-4 rounded border-gray-300 text-custom-chocolat focus:ring-custom-chocolat/40"
               >
               <span class="text-sm text-amber-900">
-                Je ne suis pas l'auteur de cette chanson et ne revendique aucun droit à ce sujet.
+                {{ $t('vidafrica.proposer.decharge') }}
                 <span class="text-red-500">*</span>
               </span>
             </label>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Fichier vidéo <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.fichier_video') }} <span class="text-red-500">*</span></label>
               <input
                 type="file"
                 accept=".mp4,.webm"
                 class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
                 @change="onVideoChange"
               >
-              <p class="text-xs text-gray-400 mt-1">MP4 ou WebM, 500 Mo maximum.</p>
+              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.fichier_video_aide') }}</p>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Vignette</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.vignette') }}</label>
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,.webp"
                 class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
                 @change="onVignetteChange"
               >
-              <p class="text-xs text-gray-400 mt-1">JPG, PNG ou WebP, 5 Mo maximum (optionnel).</p>
+              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.vignette_aide') }}</p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2">
@@ -347,7 +353,7 @@ const soumettre = async () => {
                 :disabled="chargement"
                 @click="fermer"
               >
-                Annuler
+                {{ $t('commun.actions.annuler') }}
               </button>
               <button
                 type="submit"
@@ -355,7 +361,7 @@ const soumettre = async () => {
                 :disabled="chargement"
               >
                 <span v-if="chargement" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
-                {{ chargement ? 'Envoi…' : 'Envoyer' }}
+                {{ chargement ? $t('commun.etats.envoi') : $t('commun.actions.envoyer') }}
               </button>
             </div>
           </form>

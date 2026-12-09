@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { AvisPublicResume } from '~/composables/useRetrouvAmis'
-import { TYPES_RELATION, formatDate } from '~/composables/useRetrouvAmis'
+import { TYPES_RELATION } from '~/composables/useRetrouvAmis'
 
 const props = defineProps<{
   avis: AvisPublicResume
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -17,7 +19,8 @@ const photoComplete = computed(() => {
 
 const labelRelation = computed(() => {
   if (!props.avis.type_relation) return null
-  return TYPES_RELATION.find(t => t.value === props.avis.type_relation)?.label ?? props.avis.type_relation
+  const relation = TYPES_RELATION.find(r => r.value === props.avis.type_relation)
+  return relation ? t(relation.label) : props.avis.type_relation
 })
 
 const lieuRencontre = computed(() => {
@@ -26,8 +29,8 @@ const lieuRencontre = computed(() => {
 })
 
 const auteurDisplay = computed(() => {
-  if (props.avis.auteur_anonyme) return 'Anonyme'
-  return props.avis.auteur_pseudonyme ?? 'Anonyme'
+  if (props.avis.auteur_anonyme) return t('amis.anonyme')
+  return props.avis.auteur_pseudonyme ?? t('amis.anonyme')
 })
 </script>
 
@@ -42,7 +45,7 @@ const auteurDisplay = computed(() => {
       class="absolute top-3 left-3 z-20 flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-xs font-bold text-white shadow-lg"
     >
       <font-awesome-icon :icon="['fas', 'heart']" />
-      Retrouve(e) !
+      {{ t('amis.carte_public.retrouve') }}
     </div>
 
     <!-- Zone visuelle : photo ou avatar stylise -->
@@ -50,7 +53,7 @@ const auteurDisplay = computed(() => {
       <img
         v-if="photoComplete"
         :src="photoComplete"
-        :alt="`Photo de ${props.avis.nom_recherche}`"
+        :alt="t('amis.photo_de', { nom: props.avis.nom_recherche })"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         :class="{ 'grayscale opacity-60': props.avis.etat === 'cloture' }"
       >
@@ -61,7 +64,7 @@ const auteurDisplay = computed(() => {
           <div class="h-16 w-16 rounded-full bg-af-atone-2/50" />
           <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 h-10 w-24 rounded-t-full bg-af-atone-2/50" />
         </div>
-        <span class="mt-6 text-xs font-semibold uppercase tracking-wider text-af-atone/80">Photo non disponible</span>
+        <span class="mt-6 text-xs font-semibold uppercase tracking-wider text-af-atone/80">{{ t('amis.photo_indisponible') }}</span>
       </div>
       <!-- Degrade bas pour lisibilite -->
       <div class="absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/50 to-transparent" />
@@ -90,7 +93,7 @@ const auteurDisplay = computed(() => {
           class="inline-flex items-center gap-1 rounded-full bg-af-fond px-2.5 py-1 text-xs font-medium text-af-corps"
         >
           <font-awesome-icon :icon="['fas', props.avis.genre_recherche === 'homme' ? 'mars' : 'venus']" class="text-[10px]" />
-          {{ props.avis.genre_recherche === 'homme' ? 'Homme' : 'Femme' }}
+          {{ props.avis.genre_recherche === 'homme' ? t('amis.genres.homme') : t('amis.genres.femme') }}
         </span>
       </div>
 
@@ -132,7 +135,7 @@ const auteurDisplay = computed(() => {
             <font-awesome-icon :icon="['fas', 'share-nodes']" />
             {{ props.avis.compteur_partages }}
           </span>
-          <span>{{ formatDate(props.avis.created_at) }}</span>
+          <span>{{ formaterDate(props.avis.created_at) }}</span>
         </div>
       </div>
     </div>

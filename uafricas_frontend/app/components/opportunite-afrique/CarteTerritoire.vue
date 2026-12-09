@@ -21,6 +21,8 @@ const props = defineProps<{
   nom: string
 }>()
 
+const { t } = useI18n()
+
 const trace = computed(() => {
   if (!props.code) return null
   const cible = props.code.toLowerCase()
@@ -36,7 +38,7 @@ const viewBox = computed(() => (trace.value ? cadrageTerritoire(trace.value.path
       :viewBox="viewBox"
       class="w-full max-w-[320px]"
       role="img"
-      :aria-label="`Carte du territoire : ${nom}`"
+      :aria-label="t('opportunite.carte_territoire.aria', { nom })"
       xmlns="http://www.w3.org/2000/svg"
     >
       <!-- `pathLength="1"` normalise la longueur du tracé : l'animation part

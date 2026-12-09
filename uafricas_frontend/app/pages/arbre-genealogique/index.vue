@@ -22,7 +22,9 @@ import AssistantAjoutPersonne from '~/components/arbre-genealogique/AssistantAjo
  */
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Rootstree : Mon arbre généalogique | AfricanS' })
+const { t } = useI18n()
+
+useHead({ title: () => t('arbre.index.titre_page') })
 
 const { listerPersonnes, creerPersonne } = useArbreGenealogique()
 const { listerDecouvertes } = useDecouvertes()
@@ -136,7 +138,7 @@ const infoPagination = computed(() => {
   if (!liste.value) return ''
   const debut = (page.value - 1) * parPage + 1
   const fin = Math.min(page.value * parPage, liste.value.total)
-  return `${debut}–${fin} sur ${liste.value.total}`
+  return t('arbre.index.pagination', { debut, fin, total: liste.value.total })
 })
 </script>
 
@@ -145,8 +147,8 @@ const infoPagination = computed(() => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Rootstree"
-        sous-titre="Construire, préserver et transmettre votre héritage familial"
-        aide="C'est quoi Rootstree ?"
+        :sous-titre="t('arbre.decouverte.sous_titre')"
+        :aide="t('arbre.index.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -155,7 +157,7 @@ const infoPagination = computed(() => {
       <AfricansFilAriane :segments="[{ libelle: 'Rootstree' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="modeAjout = 'wizard'">
-            Ajouter une personne
+            {{ t('arbre.index.ajouter_personne') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -163,14 +165,14 @@ const infoPagination = computed(() => {
 
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">Mon arbre</h2>
+        <h2 class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ t('arbre.mon_arbre') }}</h2>
         <p v-if="liste && liste.total > 0" class="text-[14px]/[1.4] text-af-atone">
-          {{ liste.total }} personne{{ liste.total > 1 ? 's' : '' }} enregistrée{{ liste.total > 1 ? 's' : '' }}
+          {{ t('arbre.index.personnes_enregistrees', liste.total) }}
         </p>
       </div>
 
       <label class="relative block">
-        <span class="sr-only">Rechercher une personne</span>
+        <span class="sr-only">{{ t('arbre.index.rechercher_personne') }}</span>
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
           class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -178,7 +180,7 @@ const infoPagination = computed(() => {
         <input
           v-model="recherche"
           type="search"
-          placeholder="Rechercher par nom ou prénom…"
+          :placeholder="t('arbre.index.rechercher_placeholder')"
           class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
@@ -202,11 +204,11 @@ const infoPagination = computed(() => {
           <p class="text-[14px]/[1.4] text-af-atone">{{ infoPagination }}</p>
           <div class="flex items-center gap-3">
             <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="page--">
-              Précédent
+              {{ t('commun.actions.precedent') }}
             </AfricansBouton>
             <span class="text-[14px]/[1.4] text-af-corps">{{ page }} / {{ totalPages }}</span>
             <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="page++">
-              Suivant
+              {{ t('commun.actions.suivant') }}
             </AfricansBouton>
           </div>
         </div>
@@ -215,16 +217,16 @@ const infoPagination = computed(() => {
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-users" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ recherche ? 'Aucune personne trouvée' : 'Votre arbre est vide' }}
+          {{ recherche ? t('arbre.lien_form.aucune_personne') : t('arbre.index.arbre_vide') }}
         </p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
           {{ recherche
-            ? `Aucun résultat pour « ${recherche} »`
-            : 'Ajoutez votre première personne pour commencer à construire votre arbre généalogique.'
+            ? t('commun.etats.aucun_resultat_pour', { terme: recherche })
+            : t('arbre.index.arbre_vide_texte')
           }}
         </p>
         <AfricansBouton v-if="!recherche" class="mt-6" icone="fa-solid fa-plus" @click="modeAjout = 'wizard'">
-          Ajouter ma première personne
+          {{ t('arbre.index.ajouter_premiere') }}
         </AfricansBouton>
       </div>
     </div>
@@ -232,16 +234,16 @@ const infoPagination = computed(() => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="rootstree" />
-      <AfricansPanneau titre="Mon espace" icone="fa-solid fa-sitemap">
+      <AfricansPanneau :titre="t('arbre.index.mon_espace')" icone="fa-solid fa-sitemap">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-diagram-project" vers="/arbre-genealogique/visualisation">
-            Voir mon arbre
+            {{ t('arbre.assistant.voir_mon_arbre') }}
           </AfricansBouton>
 
           <!-- Le compteur porte les découvertes EN ATTENTE et EN COURS : ce sont
                celles qui appellent une action, pas l'historique. -->
           <AfricansBouton variante="secondaire" icone="fa-solid fa-user-check" vers="/arbre-genealogique/decouvertes">
-            Découvertes<span v-if="nbDecouvertes > 0"> ({{ nbDecouvertes }})</span>
+            {{ t('arbre.index.decouvertes') }}<span v-if="nbDecouvertes > 0"> ({{ nbDecouvertes }})</span>
           </AfricansBouton>
         </div>
       </AfricansPanneau>
@@ -258,7 +260,7 @@ const infoPagination = computed(() => {
 
     <AfricansModale
       :model-value="modeAjout === 'classique'"
-      titre="Nouvelle personne"
+      :titre="t('arbre.index.nouvelle_personne')"
       @update:model-value="modeAjout = null"
     >
       <PersonneForm

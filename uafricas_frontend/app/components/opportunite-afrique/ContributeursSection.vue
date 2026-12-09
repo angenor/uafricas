@@ -12,18 +12,18 @@ const getInitiales = (prenom: string, nom: string): string => {
   return `${prenom.charAt(0)}${nom.charAt(0)}`.toUpperCase()
 }
 
-/** Formattage relatif type « il y a 2 jours » */
+const { t } = useI18n()
+const { formaterRelatifLong } = useFormatLocale()
+
+/** Formattage relatif type « il y a 2 jours » (suit la langue courante) */
 const formatDateRelative = (iso: string | null): string => {
   if (!iso) return ''
   const date = new Date(iso)
   const diff = Date.now() - date.getTime()
   const jours = Math.floor(diff / (1000 * 60 * 60 * 24))
-  if (jours === 0) return 'aujourd\'hui'
-  if (jours === 1) return 'hier'
-  if (jours < 7) return `il y a ${jours} jours`
-  if (jours < 30) return `il y a ${Math.floor(jours / 7)} semaine${jours >= 14 ? 's' : ''}`
-  if (jours < 365) return `il y a ${Math.floor(jours / 30)} mois`
-  return `il y a ${Math.floor(jours / 365)} an${jours >= 730 ? 's' : ''}`
+  if (jours === 0) return t('commun.temps.aujourd_hui')
+  if (jours === 1) return t('commun.temps.hier')
+  return formaterRelatifLong(iso)
 }
 </script>
 
@@ -33,15 +33,15 @@ const formatDateRelative = (iso: string | null): string => {
       <svg class="w-5 h-5 mr-2 text-custom-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
       </svg>
-      Contributeurs
+      {{ t('opportunite.contributeurs.titre') }}
     </h3>
 
     <div v-if="contributeurs.length === 0" class="text-gray-500 text-sm text-center py-3">
       <svg class="w-8 h-8 text-gray-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
       </svg>
-      Aucun contributeur pour le moment.<br />
-      Soyez le premier a contribuer !
+      {{ t('opportunite.contributeurs.aucun') }}<br />
+      {{ t('opportunite.contributeurs.premier') }}
     </div>
 
     <div v-else class="space-y-3">
@@ -68,7 +68,7 @@ const formatDateRelative = (iso: string | null): string => {
           <div
             v-else
             class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 border-2 border-gray-300"
-            title="Compte retire"
+            :title="t('opportunite.contributeurs.compte_retire')"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
@@ -82,14 +82,14 @@ const formatDateRelative = (iso: string | null): string => {
             :class="{ italic: c.utilisateur_id === null }"
           >
             <template v-if="c.utilisateur_id === null">
-              Contributeur retire
+              {{ t('opportunite.contributeurs.contributeur_retire') }}
             </template>
             <template v-else>
               {{ c.prenom }} {{ c.nom }}
             </template>
           </p>
           <p class="text-xs text-gray-500">
-            {{ c.nombre_contributions }} contribution{{ c.nombre_contributions > 1 ? 's' : '' }} validee{{ c.nombre_contributions > 1 ? 's' : '' }}
+            {{ t('opportunite.contributeurs.validees', c.nombre_contributions) }}
             <span v-if="c.date_derniere_contribution" class="text-gray-400">
               · {{ formatDateRelative(c.date_derniere_contribution) }}
             </span>

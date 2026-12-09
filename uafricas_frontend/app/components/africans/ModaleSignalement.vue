@@ -21,6 +21,7 @@ const emit = defineEmits<{
   (e: 'submit', payload: { motif: string, description: string }): void
 }>()
 
+const { t } = useI18n()
 const MAX = 1000
 
 const motif = ref('')
@@ -52,7 +53,7 @@ const soumettre = () => {
   // Le motif est la seule chose exigée : c'est lui qui oriente la modération,
   // la description ne fait que l'éclairer.
   if (!motif.value) {
-    erreur.value = 'Veuillez sélectionner un motif.'
+    erreur.value = t('coquille.signalement.motif_requis')
     return
   }
   erreur.value = ''
@@ -89,7 +90,7 @@ defineExpose({
       <p class="text-[14px]/[1.5] text-af-corps"><slot /></p>
 
       <fieldset class="flex flex-col gap-2">
-        <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">Motif du signalement *</legend>
+        <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('coquille.signalement.motif') }} *</legend>
         <label
           v-for="m in motifs"
           :key="m.value"
@@ -103,7 +104,7 @@ defineExpose({
 
       <div class="flex flex-col gap-2">
         <label for="description-signalement" class="text-[14px]/[1.4] text-af-atone italic">
-          Précisions (facultatives)
+          {{ t('coquille.signalement.precisions') }}
         </label>
         <textarea
           id="description-signalement"
@@ -111,7 +112,7 @@ defineExpose({
           rows="4"
           :maxlength="MAX"
           :disabled="enCours"
-          placeholder="Ce qui vous a alerté, et où le constater."
+          :placeholder="t('coquille.signalement.precisions_placeholder')"
           class="rounded-md border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
         />
         <div class="flex items-start justify-between gap-3">
@@ -131,7 +132,7 @@ defineExpose({
         class="text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <!-- Bouton rouge : signaler engage, et la couleur le dit. -->
       <button
@@ -141,7 +142,7 @@ defineExpose({
         @click="soumettre"
       >
         <font-awesome-icon :icon="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-flag'" :class="enCours && 'animate-spin'" />
-        {{ enCours ? 'Envoi…' : 'Signaler' }}
+        {{ enCours ? t('commun.etats.envoi') : t('commun.actions.signaler') }}
       </button>
     </template>
   </AfricansModale>

@@ -4,6 +4,8 @@ import type { CentreCulturelAPI } from '~/composables/useCentresCulturels'
 defineProps<{
   centre: CentreCulturelAPI
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -51,7 +53,7 @@ defineProps<{
       <span
         class="mt-3 inline-flex items-center gap-1.5 text-white/90 text-sm font-medium opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
       >
-        Découvrir
+        {{ t('centres.carte.decouvrir') }}
         <font-awesome-icon :icon="['fas', 'arrow-right']" />
       </span>
     </div>

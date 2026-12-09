@@ -42,22 +42,24 @@ const emit = defineEmits<{
   (e: 'require-login'): void
 }>()
 
-/** Champs « infos pratiques » du bloc : chaque clé est une colonne fiche_pays */
+const { t } = useI18n()
+
+/** Champs « infos pratiques » du bloc : chaque clé est une colonne fiche_pays (`cle` : clé i18n du libellé) */
 const champsVoyage = [
-  { section: 'voyage_langue_internationale', label: 'Langue internationale' },
-  { section: 'voyage_langue_locale', label: 'Langue locale la plus utilisée' },
-  { section: 'voyage_infos_visa', label: 'Informations visa' },
-  { section: 'voyage_infos_sanitaires', label: 'Informations sanitaires' },
-  { section: 'voyage_meteo', label: 'Météo' },
-  { section: 'voyage_prises_electriques', label: 'Prises électriques' },
-  { section: 'voyage_contacts_tourisme', label: 'Contacts officiels du tourisme' },
-  { section: 'voyage_recommandations_securite', label: 'Recommandations sécurité (liens officiels)' },
+  { section: 'voyage_langue_internationale', cle: 'opportunite.sections.voyage_langue_internationale' },
+  { section: 'voyage_langue_locale', cle: 'opportunite.sections.voyage_langue_locale' },
+  { section: 'voyage_infos_visa', cle: 'opportunite.sections.voyage_infos_visa' },
+  { section: 'voyage_infos_sanitaires', cle: 'opportunite.sections.voyage_infos_sanitaires' },
+  { section: 'voyage_meteo', cle: 'opportunite.sections.voyage_meteo' },
+  { section: 'voyage_prises_electriques', cle: 'opportunite.sections.voyage_prises_electriques' },
+  { section: 'voyage_contacts_tourisme', cle: 'opportunite.sections.voyage_contacts_tourisme' },
+  { section: 'voyage_recommandations_securite', cle: 'opportunite.voyage.recommandations_liens' },
 ] as const
 
 const infosVoyage = computed(() =>
   champsVoyage.map(c => ({
     section: c.section,
-    label: c.label,
+    label: t(c.cle),
     valeur: (props.fiche?.[c.section as keyof FichePaysDetailAPI] as string | null | undefined) ?? null,
   })),
 )
@@ -76,14 +78,15 @@ const savoirs = ref<SavoirPratiqueAPI[]>([])
 const chargement = ref(true)
 const categorieOuverte = ref<CategorieSavoir | null>(null)
 
-const categories: { value: CategorieSavoir, label: string }[] = [
-  { value: 'langue_argot', label: 'Langue et argot' },
-  { value: 'coutumes', label: 'Coutumes' },
-  { value: 'etiquette', label: 'Étiquette' },
-  { value: 'securite', label: 'Sécurité' },
-  { value: 'sante', label: 'Santé' },
-  { value: 'transports', label: 'Transports' },
-  { value: 'autre', label: 'Autre' },
+// `cle` : clé i18n, traduite à l'affichage.
+const categories: { value: CategorieSavoir, cle: string }[] = [
+  { value: 'langue_argot', cle: 'opportunite.savoirs.langue_argot' },
+  { value: 'coutumes', cle: 'opportunite.savoirs.coutumes' },
+  { value: 'etiquette', cle: 'opportunite.savoirs.etiquette' },
+  { value: 'securite', cle: 'opportunite.savoirs.securite' },
+  { value: 'sante', cle: 'opportunite.savoirs.sante' },
+  { value: 'transports', cle: 'opportunite.savoirs.transports' },
+  { value: 'autre', cle: 'opportunite.savoirs.autre' },
 ]
 
 const savoirsParCategorie = computed(() => {
@@ -139,21 +142,21 @@ const proposerSavoir = () => {
 
 <template>
   <AfricansAccordeon
-    titre="À savoir avant de voyager"
+    :titre="t('opportunite.voyage.titre')"
     icone="fa-solid fa-plane"
     :model-value="!replie"
     @update:model-value="replie = !$event"
   >
       <div v-show="!replie">
       <div class="mb-4 flex justify-end">
-        <AfricansBoutonIcone libelle="Proposer un savoir" icone="fa-solid fa-plus" @click="proposerSavoir" />
+        <AfricansBoutonIcone :libelle="t('opportunite.voyage.proposer_savoir')" icone="fa-solid fa-plus" @click="proposerSavoir" />
       </div>
 
       <!-- Bloc « Infos pratiques » : champs structurés contribuables par tous -->
       <div class="bg-white rounded-lg shadow-sm p-5 mb-6">
-        <h3 class="text-[17px]/[1.4] font-bold text-af-encre mb-1">Infos pratiques</h3>
+        <h3 class="text-[17px]/[1.4] font-bold text-af-encre mb-1">{{ t('opportunite.voyage.infos_pratiques') }}</h3>
         <p class="text-sm text-gray-500 mb-5">
-          L'essentiel à connaître avant de partir. Chaque information peut être proposée ou corrigée par la communauté (validation par un administrateur).
+          {{ t('opportunite.voyage.infos_pratiques_texte') }}
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
           <div
@@ -171,14 +174,14 @@ const proposerSavoir = () => {
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                 </svg>
-                {{ info.valeur ? 'Modifier' : 'Contribuer' }}
+                {{ info.valeur ? t('commun.actions.modifier') : t('opportunite.voyage.contribuer') }}
               </button>
             </div>
             <p v-if="info.valeur" class="mt-1 text-sm text-gray-800 leading-relaxed whitespace-pre-line">
               {{ info.valeur }}
             </p>
             <p v-else class="mt-1 text-sm italic text-gray-400">
-              Non renseigné : proposez cette information.
+              {{ t('opportunite.voyage.non_renseigne') }}
             </p>
           </div>
         </div>
@@ -192,7 +195,7 @@ const proposerSavoir = () => {
         v-else-if="savoirs.length === 0"
         class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
       >
-        <p class="text-[14px]/[1.4] text-af-corps">Aucun savoir pratique pour l'instant.</p>
+        <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.voyage.aucun_savoir') }}</p>
       </div>
 
       <div v-else class="space-y-3">
@@ -208,7 +211,7 @@ const proposerSavoir = () => {
             @click="basculerCategorie(cat.value)"
           >
             <span class="text-[17px]/[1.4] font-bold text-af-encre">
-              {{ cat.label }}
+              {{ t(cat.cle) }}
               <span class="ml-2 text-sm font-normal text-gray-500">
                 ({{ savoirsParCategorie[cat.value]!.length }})
               </span>
@@ -247,7 +250,7 @@ const proposerSavoir = () => {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
-                  Modifier
+                  {{ t('commun.actions.modifier') }}
                 </button>
                 <button
                   type="button"
@@ -257,7 +260,7 @@ const proposerSavoir = () => {
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
-                  Supprimer
+                  {{ t('commun.actions.supprimer') }}
                 </button>
               </div>
             </article>

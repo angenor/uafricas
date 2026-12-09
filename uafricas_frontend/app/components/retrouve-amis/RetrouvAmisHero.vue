@@ -4,11 +4,10 @@
       <!-- Contenu texte -->
       <div class="flex-1 text-center md:text-left">
         <h1 class="font-display text-4xl md:text-5xl text-af-chocolat font-bold mb-4">
-          Retrouvez vos amis d'antan
+          {{ t('amis.hero.titre') }}
         </h1>
         <p class="text-lg text-af-corps mb-8 max-w-xl mx-auto md:mx-0">
-          La diaspora africaine se reconnecte. Retrouvez vos amis d'école, vos voisins
-          d'enfance, vos compagnons de route.
+          {{ t('amis.hero.texte') }}
         </p>
 
         <!-- CTAs utilisateur connecté -->
@@ -18,7 +17,7 @@
             class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-lg transition-colors"
           >
             <font-awesome-icon :icon="['fas', 'search']" class="mr-2" />
-            Créer un avis de recherche
+            {{ t('amis.hero.creer_avis') }}
           </button>
           <button
             v-if="!estTrouvable"
@@ -26,7 +25,7 @@
             class="border-2 border-af-vert text-af-vert hover:bg-af-vert/10 rounded-lg px-6 py-3 font-semibold transition-colors"
           >
             <font-awesome-icon :icon="['fas', 'users']" class="mr-2" />
-            Activer mon profil trouvable
+            {{ t('amis.hero.activer_trouvable') }}
           </button>
         </div>
 
@@ -36,7 +35,7 @@
             to="/login"
             class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-lg transition-colors inline-block"
           >
-            Se connecter pour commencer
+            {{ t('amis.hero.connecter_commencer') }}
           </NuxtLink>
         </div>
       </div>
@@ -108,4 +107,6 @@ defineEmits<{
   'creer-avis': []
   'activer-trouvable': []
 }>()
+
+const { t } = useI18n()
 </script>

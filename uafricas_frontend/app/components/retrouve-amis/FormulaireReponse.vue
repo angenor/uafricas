@@ -9,8 +9,9 @@ const props = defineProps<{
 const userStore = useUserStore()
 const router = useRouter()
 const { repondreAvisPublic, chargement, erreur } = useRetrouvAmis()
+const { t } = useI18n()
 
-// ── Etat local ────────────────────────────────────────────
+// ── Etat local (`label`/`description` des types = clés de traduction) ────────────────────────────────────────────
 const formulaireOuvert = ref(false)
 const typeReponse = ref<TypeReponsePublique>('je_la_connais')
 const message = ref('')
@@ -20,18 +21,18 @@ const reponseEnvoyee = ref(false)
 const typesReponse: { value: TypeReponsePublique; label: string; description: string }[] = [
   {
     value: 'je_suis_cette_personne',
-    label: 'Je suis cette personne',
-    description: 'Vous pensez etre la personne recherchee dans cet avis.',
+    label: 'amis.reponse.types.je_suis_label',
+    description: 'amis.reponse.types.je_suis_description',
   },
   {
     value: 'je_la_connais',
-    label: 'Je la connais',
-    description: 'Vous connaissez ou avez connu la personne recherchee.',
+    label: 'amis.reponse.types.je_la_connais_label',
+    description: 'amis.reponse.types.je_la_connais_description',
   },
   {
     value: 'jai_des_informations',
-    label: 'J\'ai des informations',
-    description: 'Vous avez des informations qui pourraient aider.',
+    label: 'amis.reponse.types.informations_label',
+    description: 'amis.reponse.types.informations_description',
   },
 ]
 
@@ -81,7 +82,7 @@ const fermer = () => {
       <div>
         <p class="text-af-vert text-sm font-medium">{{ messageSucces }}</p>
         <p class="text-af-vert text-xs mt-1">
-          Une correspondance a été créée. L'auteur de l'avis pourra vous contacter.
+          {{ t('amis.reponse.succes') }}
         </p>
       </div>
     </div>
@@ -103,7 +104,7 @@ const fermer = () => {
         @click="ouvrirFormulaire"
       >
         <font-awesome-icon :icon="['fas', 'paper-plane']" />
-        Repondre a cet avis
+        {{ t('amis.reponse.bouton') }}
       </button>
     </div>
 
@@ -114,9 +115,9 @@ const fermer = () => {
     >
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-semibold text-af-encre">
-          Repondre a cet avis de recherche
+          {{ t('amis.reponse.titre') }}
         </h3>
-        <button type="button" class="text-af-atone-2 hover:text-af-corps" @click="fermer">
+        <button type="button" class="text-af-atone-2 hover:text-af-corps" :aria-label="t('commun.actions.fermer')" @click="fermer">
           <font-awesome-icon :icon="['fas', 'xmark']" class="text-xl" />
         </button>
       </div>
@@ -124,14 +125,14 @@ const fermer = () => {
       <div class="bg-af-chocolat/5 border border-af-chocolat/20 rounded-lg p-3">
         <p class="text-af-chocolat text-sm">
           <font-awesome-icon :icon="['fas', 'circle-info']" class="mr-1" />
-          Votre réponse créera une correspondance avec l'auteur de l'avis. Il sera notifié et pourra entrer en contact avec vous.
+          {{ t('amis.reponse.info') }}
         </p>
       </div>
 
       <!-- Type de reponse -->
       <div>
         <label class="block text-sm font-medium text-af-corps mb-2">
-          Votre relation avec la personne recherchée <span class="text-af-live">*</span>
+          {{ t('amis.reponse.relation') }} <span class="text-af-live">*</span>
         </label>
         <div class="space-y-2">
           <label
@@ -149,8 +150,8 @@ const fermer = () => {
               class="mt-0.5 accent-af-chocolat"
             />
             <div>
-              <span class="text-sm font-medium text-af-encre">{{ type.label }}</span>
-              <p class="text-xs text-af-atone mt-0.5">{{ type.description }}</p>
+              <span class="text-sm font-medium text-af-encre">{{ t(type.label) }}</span>
+              <p class="text-xs text-af-atone mt-0.5">{{ t(type.description) }}</p>
             </div>
           </label>
         </div>
@@ -159,14 +160,14 @@ const fermer = () => {
       <!-- Message -->
       <div>
         <label for="message-reponse" class="block text-sm font-medium text-af-corps mb-1">
-          Votre message <span class="text-af-live">*</span>
+          {{ t('amis.reponse.message') }} <span class="text-af-live">*</span>
         </label>
         <textarea
           id="message-reponse"
           v-model="message"
           rows="4"
           class="w-full rounded-lg border border-af-bordure px-4 py-3 text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors resize-none"
-          placeholder="Decrivez comment vous connaissez cette personne, les details qui pourraient aider a l'identifier..."
+          :placeholder="t('amis.reponse.message_placeholder')"
         />
       </div>
 
@@ -177,7 +178,7 @@ const fermer = () => {
           class="px-4 py-2 text-sm text-af-corps hover:text-af-encre transition-colors"
           @click="fermer"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
         <button
           type="button"
@@ -187,7 +188,7 @@ const fermer = () => {
         >
           <font-awesome-icon v-if="chargement" :icon="['fas', 'spinner']" class="animate-spin" />
           <font-awesome-icon v-else :icon="['fas', 'paper-plane']" />
-          Envoyer ma réponse
+          {{ t('amis.reponse.envoyer') }}
         </button>
       </div>
     </div>

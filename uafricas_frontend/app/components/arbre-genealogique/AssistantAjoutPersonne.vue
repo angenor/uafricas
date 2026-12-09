@@ -31,6 +31,8 @@ const emit = defineEmits<{
   'formulaire-classique': []
 }>()
 
+const { t } = useI18n()
+
 // ─── État du wizard ──────────────────────────────────────────────────────
 
 const NOMBRE_ETAPES = 7
@@ -48,18 +50,18 @@ const optionsTypeLien = computed(() => {
 
   if (props.typeAction === 'parent') {
     return [
-      { valeur: 'pere' as TypeLienWizard, label: 'Père', icone: 'user' },
-      { valeur: 'mere' as TypeLienWizard, label: 'Mère', icone: 'user' },
-      { valeur: 'parent' as TypeLienWizard, label: 'Parent (non précisé)', icone: 'users' },
+      { valeur: 'pere' as TypeLienWizard, label: t('arbre.lien.pere'), icone: 'user' },
+      { valeur: 'mere' as TypeLienWizard, label: t('arbre.lien.mere'), icone: 'user' },
+      { valeur: 'parent' as TypeLienWizard, label: t('arbre.lien.parent_non_precise'), icone: 'users' },
     ]
   }
 
   if (props.typeAction === 'enfant') {
     // Le typeLien décrit le rôle de la personne courante envers le nouvel enfant
     return [
-      { valeur: 'pere' as TypeLienWizard, label: `${nomPersonneLiee.value} est son père`, icone: 'user' },
-      { valeur: 'mere' as TypeLienWizard, label: `${nomPersonneLiee.value} est sa mère`, icone: 'user' },
-      { valeur: 'parent' as TypeLienWizard, label: `${nomPersonneLiee.value} est son parent`, icone: 'users' },
+      { valeur: 'pere' as TypeLienWizard, label: t('arbre.wizard.est_son_pere', { nom: nomPersonneLiee.value }), icone: 'user' },
+      { valeur: 'mere' as TypeLienWizard, label: t('arbre.wizard.est_sa_mere', { nom: nomPersonneLiee.value }), icone: 'user' },
+      { valeur: 'parent' as TypeLienWizard, label: t('arbre.wizard.est_son_parent', { nom: nomPersonneLiee.value }), icone: 'users' },
     ]
   }
 
@@ -120,45 +122,45 @@ function obtenirTexteAccroche(etape: number): string {
     case 1:
       if (aContexte) {
         if (props.typeAction === 'parent') {
-          return `Ajoutons un parent à ${nomPersonneLiee.value}`
+          return t('arbre.wizard.accroche.ajout_parent', { nom: nomPersonneLiee.value })
         }
         if (props.typeAction === 'enfant') {
-          return `Ajoutons un enfant à ${nomPersonneLiee.value}`
+          return t('arbre.wizard.accroche.ajout_enfant', { nom: nomPersonneLiee.value })
         }
         if (props.typeAction === 'conjoint') {
-          return `Qui est le/la conjoint(e) de ${nomPersonneLiee.value} ?`
+          return t('arbre.assistant.questions.ctx_conjoint', { nom: nomPersonneLiee.value })
         }
       }
-      return 'Comment s\u2019appelle ce membre de votre famille ?'
+      return t('arbre.wizard.accroche.nom')
     case 2:
       return nom
-        ? `Magnifique ! Et quel est le prénom de ${nom} ?`
-        : 'Et quel est son prénom ?'
+        ? t('arbre.wizard.accroche.prenom_nom', { nom })
+        : t('arbre.wizard.accroche.prenom')
     case 3:
       return nom
-        ? `Pour mieux connaître ${nom}\u2026`
-        : 'Pour mieux le/la connaître\u2026'
+        ? t('arbre.wizard.accroche.genre_nom', { nom })
+        : t('arbre.wizard.accroche.genre')
     case 4:
       return nom
-        ? `${nom} est-il/elle toujours parmi nous ?`
-        : 'Cette personne est-elle toujours parmi nous ?'
+        ? t('arbre.wizard.accroche.vivant_nom', { nom })
+        : t('arbre.wizard.accroche.vivant')
     case 5:
       if (estDecede) {
         return nom
-          ? `Savez-vous quand ${nom} a vu le jour ?`
-          : 'Savez-vous quand cette personne a vu le jour ?'
+          ? t('arbre.wizard.accroche.naissance_decede_nom', { nom })
+          : t('arbre.wizard.accroche.naissance_decede')
       }
       return nom
-        ? `Savez-vous quand ${nom} est né(e) ?`
-        : 'Savez-vous quand cette personne est née ?'
+        ? t('arbre.wizard.accroche.naissance_nom', { nom })
+        : t('arbre.wizard.accroche.naissance')
     case 6:
       return nom
-        ? `Et où ${nom} a-t-il/elle vu le jour ?`
-        : 'Et où a-t-il/elle vu le jour ?'
+        ? t('arbre.wizard.accroche.lieu_nom', { nom })
+        : t('arbre.wizard.accroche.lieu')
     case 7:
       return nom
-        ? `Voici le portrait de ${nom} !`
-        : 'Voici le récapitulatif !'
+        ? t('arbre.wizard.accroche.recap_nom', { nom })
+        : t('arbre.wizard.accroche.recap')
     default:
       return ''
   }
@@ -166,11 +168,11 @@ function obtenirTexteAccroche(etape: number): string {
 
 function obtenirTexteTransition(etape: number): string {
   if (formulaire.est_decede && etape > 4) {
-    const transitions = ['Merci pour ce souvenir', 'Honorons sa mémoire', 'Continuons\u2026']
-    return transitions[(etape - 5) % transitions.length] ?? 'Continuons\u2026'
+    const transitions = ['merci_souvenir', 'honorons', 'continuons']
+    return t(`arbre.wizard.transitions.${transitions[(etape - 5) % transitions.length] ?? 'continuons'}`)
   }
-  const transitions = ['Parfait !', 'Très bien !', 'Continuons\u2026', 'Presque terminé !', 'Encore un peu\u2026', 'C\u2019est bientôt fini !']
-  return transitions[(etape - 2) % transitions.length] ?? 'Continuons\u2026'
+  const transitions = ['parfait', 'tres_bien', 'continuons', 'presque', 'encore_un_peu', 'bientot_fini']
+  return t(`arbre.wizard.transitions.${transitions[(etape - 2) % transitions.length] ?? 'continuons'}`)
 }
 
 // Icônes par étape
@@ -195,7 +197,7 @@ function validerEtape(): boolean {
 
   if (etapeCourante.value === 1) {
     if (!formulaire.nom.trim()) {
-      erreurChamp.value = 'Le nom est obligatoire'
+      erreurChamp.value = t('arbre.formulaire.nom_obligatoire')
       return false
     }
   }
@@ -203,7 +205,7 @@ function validerEtape(): boolean {
   if (etapeCourante.value === 5 && formulaire.naissanceAnnee) {
     const annee = parseInt(formulaire.naissanceAnnee)
     if (isNaN(annee) || annee < 1 || annee > new Date().getFullYear()) {
-      erreurChamp.value = 'Année invalide'
+      erreurChamp.value = t('arbre.formulaire.annee_invalide_courte')
       return false
     }
   }
@@ -435,22 +437,24 @@ onBeforeUnmount(() => {
 const lignesRecapitulatif = computed(() => {
   const lignes: { label: string; valeur: string; etape: number }[] = []
 
-  lignes.push({ label: 'Nom', valeur: formulaire.nom || '-', etape: 1 })
-  lignes.push({ label: 'Prénoms', valeur: formulaire.prenoms || 'Non renseigné', etape: 2 })
+  const nonRenseigne = t('arbre.wizard.non_renseigne')
+  lignes.push({ label: t('arbre.formulaire.nom'), valeur: formulaire.nom || '-', etape: 1 })
+  lignes.push({ label: t('arbre.formulaire.prenoms_label'), valeur: formulaire.prenoms || nonRenseigne, etape: 2 })
 
   const genreLibelle: Record<string, string> = {
-    masculin: 'Masculin',
-    feminin: 'Féminin',
-    autre: 'Autre',
-    non_precise: 'Non précisé',
+    masculin: 'arbre.genre.masculin',
+    feminin: 'arbre.genre.feminin',
+    autre: 'arbre.genre.autre',
+    non_precise: 'arbre.genre.non_precise',
   }
-  lignes.push({ label: 'Genre', valeur: formulaire.genre ? (genreLibelle[formulaire.genre] ?? 'Non renseigné') : 'Non renseigné', etape: 3 })
+  const cleGenre = formulaire.genre ? genreLibelle[formulaire.genre] : undefined
+  lignes.push({ label: t('arbre.formulaire.genre'), valeur: cleGenre ? t(cleGenre) : nonRenseigne, etape: 3 })
 
-  lignes.push({ label: 'Statut', valeur: formulaire.est_decede ? 'Décédé(e)' : 'En vie', etape: 4 })
+  lignes.push({ label: t('arbre.formulaire.statut'), valeur: formulaire.est_decede ? t('arbre.formulaire.decede') : t('arbre.formulaire.en_vie'), etape: 4 })
 
-  lignes.push({ label: 'Année de naissance', valeur: formulaire.naissanceAnnee || 'Non renseignée', etape: 5 })
+  lignes.push({ label: t('arbre.formulaire.annee_naissance'), valeur: formulaire.naissanceAnnee || t('arbre.wizard.non_renseignee'), etape: 5 })
 
-  lignes.push({ label: 'Lieu de naissance', valeur: formulaire.naissance_lieu || 'Non renseigné', etape: 6 })
+  lignes.push({ label: t('arbre.formulaire.lieu_naissance'), valeur: formulaire.naissance_lieu || nonRenseigne, etape: 6 })
 
   return lignes
 })
@@ -495,6 +499,7 @@ const lignesRecapitulatif = computed(() => {
       <!-- Bouton fermer -->
       <button
         class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+        :aria-label="t('commun.actions.fermer')"
         @click="emit('annuler')"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" />
@@ -524,9 +529,9 @@ const lignesRecapitulatif = computed(() => {
               />
             </svg>
           </div>
-          <h2 class="mb-2 text-xl font-bold text-stone-800">Personne ajoutée !</h2>
+          <h2 class="mb-2 text-xl font-bold text-stone-800">{{ t('arbre.wizard.personne_ajoutee') }}</h2>
           <p class="text-stone-500">
-            {{ nomAffiche }} a été ajouté(e) à votre arbre généalogique.
+            {{ t('arbre.wizard.ajoute_a_arbre', { nom: nomAffiche }) }}
           </p>
         </div>
 
@@ -544,8 +549,8 @@ const lignesRecapitulatif = computed(() => {
               {{ obtenirTexteAccroche(etapeCourante) }}
             </h2>
             <p class="mt-1 text-xs text-stone-400">
-              Étape {{ Math.min(etapeCourante, 6) }} / 6
-              <span v-if="etapeCourante <= 6 && !etapeEstObligatoire(etapeCourante)" class="ml-1">(optionnel)</span>
+              {{ t('arbre.wizard.etape', { n: Math.min(etapeCourante, 6), total: 6 }) }}
+              <span v-if="etapeCourante <= 6 && !etapeEstObligatoire(etapeCourante)" class="ml-1">{{ t('arbre.wizard.optionnel') }}</span>
               <span v-if="etapeEstObligatoire(etapeCourante)" class="ml-1 text-red-400">*</span>
             </p>
           </div>
@@ -554,7 +559,7 @@ const lignesRecapitulatif = computed(() => {
           <div v-if="etapeCourante === 1" class="space-y-4">
             <!-- Sélecteur type de lien (mode contextuel) -->
             <div v-if="aChoixTypeLien" class="space-y-2">
-              <p class="text-center text-sm font-medium text-stone-500">Quel lien ?</p>
+              <p class="text-center text-sm font-medium text-stone-500">{{ t('arbre.wizard.quel_lien') }}</p>
               <div class="flex flex-wrap justify-center gap-2">
                 <button
                   v-for="option in optionsTypeLien"
@@ -574,7 +579,7 @@ const lignesRecapitulatif = computed(() => {
             <input
               v-model="formulaire.nom"
               type="text"
-              placeholder="Nom de famille"
+              :placeholder="t('arbre.formulaire.nom_famille')"
               autofocus
               class="w-full rounded-xl border px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
               :class="erreurChamp ? 'border-red-400' : 'border-stone-300'"
@@ -588,7 +593,7 @@ const lignesRecapitulatif = computed(() => {
             <input
               v-model="formulaire.prenoms"
               type="text"
-              placeholder="Prénoms (optionnel)"
+              :placeholder="t('arbre.formulaire.prenoms_optionnel')"
               autofocus
               class="w-full rounded-xl border border-stone-300 px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
               @keyup.enter="allerSuivant"
@@ -599,10 +604,10 @@ const lignesRecapitulatif = computed(() => {
           <div v-if="etapeCourante === 3" class="space-y-3">
             <button
               v-for="option in [
-                { valeur: 'masculin', label: 'Masculin' },
-                { valeur: 'feminin', label: 'Féminin' },
-                { valeur: 'autre', label: 'Autre' },
-                { valeur: 'non_precise', label: 'Ne souhaite pas préciser' },
+                { valeur: 'masculin', label: t('arbre.genre.masculin') },
+                { valeur: 'feminin', label: t('arbre.genre.feminin') },
+                { valeur: 'autre', label: t('arbre.genre.autre') },
+                { valeur: 'non_precise', label: t('arbre.genre.ne_souhaite_pas') },
               ]"
               :key="option.valeur"
               type="button"
@@ -620,8 +625,8 @@ const lignesRecapitulatif = computed(() => {
           <div v-if="etapeCourante === 4" class="space-y-3">
             <button
               v-for="option in [
-                { valeur: false, label: 'En vie', icone: 'heart' },
-                { valeur: true, label: 'Décédé(e)', icone: 'dove' },
+                { valeur: false, label: t('arbre.formulaire.en_vie'), icone: 'heart' },
+                { valeur: true, label: t('arbre.formulaire.decede'), icone: 'dove' },
               ]"
               :key="String(option.valeur)"
               type="button"
@@ -641,7 +646,7 @@ const lignesRecapitulatif = computed(() => {
             <input
               v-model="formulaire.naissanceAnnee"
               type="number"
-              placeholder="ex : 1920"
+              :placeholder="t('arbre.formulaire.annee_exemple')"
               min="1"
               :max="new Date().getFullYear()"
               autofocus
@@ -657,7 +662,7 @@ const lignesRecapitulatif = computed(() => {
             <input
               v-model="formulaire.naissance_lieu"
               type="text"
-              placeholder="ex : Dakar, Sénégal"
+              :placeholder="t('arbre.formulaire.lieu_exemple')"
               autofocus
               class="w-full rounded-xl border border-stone-300 px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
               @keyup.enter="allerSuivant"
@@ -680,7 +685,7 @@ const lignesRecapitulatif = computed(() => {
                     class="text-xs text-[var(--color-custom-chocolat)] underline hover:no-underline"
                     @click="allerAEtape(ligne.etape)"
                   >
-                    Modifier
+                    {{ t('commun.actions.modifier') }}
                   </button>
                 </div>
               </div>
@@ -694,7 +699,7 @@ const lignesRecapitulatif = computed(() => {
                 class="ml-2 font-semibold underline"
                 @click="soumettre"
               >
-                Réessayer
+                {{ t('commun.actions.reessayer') }}
               </button>
             </div>
           </div>
@@ -709,7 +714,7 @@ const lignesRecapitulatif = computed(() => {
               @click="allerPrecedent"
             >
               <font-awesome-icon :icon="['fas', 'chevron-left']" class="text-xs" />
-              Retour
+              {{ t('commun.actions.retour') }}
             </button>
 
             <div class="flex-1" />
@@ -721,7 +726,7 @@ const lignesRecapitulatif = computed(() => {
               class="text-sm text-stone-400 transition-colors hover:text-stone-600"
               @click="passerEtape"
             >
-              Passer
+              {{ t('arbre.wizard.passer') }}
             </button>
 
             <!-- Bouton Suivant / Valider -->
@@ -731,7 +736,7 @@ const lignesRecapitulatif = computed(() => {
               class="flex items-center gap-2 rounded-xl bg-[var(--color-custom-chocolat)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               @click="allerSuivant"
             >
-              Suivant
+              {{ t('commun.actions.suivant') }}
               <font-awesome-icon :icon="['fas', 'chevron-right']" class="text-xs" />
             </button>
 
@@ -744,20 +749,20 @@ const lignesRecapitulatif = computed(() => {
             >
               <font-awesome-icon v-if="loading" :icon="['fas', 'spinner']" class="animate-spin" />
               <font-awesome-icon v-else :icon="['fas', 'check']" />
-              {{ loading ? 'Enregistrement…' : 'Valider' }}
+              {{ loading ? t('commun.etats.enregistrement') : t('commun.actions.valider') }}
             </button>
           </div>
 
           <!-- Lien formulaire classique -->
           <div class="mt-6 text-center">
             <p class="text-xs text-stone-400">
-              Vous préférez un formulaire classique ?
+              {{ t('arbre.wizard.prefere_classique') }}
               <button
                 type="button"
                 class="text-[var(--color-custom-gray)] underline transition-colors hover:no-underline"
                 @click="emit('formulaire-classique')"
               >
-                Formulaire rapide
+                {{ t('arbre.wizard.formulaire_rapide') }}
               </button>
             </p>
           </div>

@@ -101,21 +101,23 @@ const labelDe = (form: CreerPersonneForm): string => {
   return prenom ? `${prenom} ${form.nom}`.trim() : form.nom
 }
 
-const mapperErreurLien = (err?: string | null): string => {
+// L'erreur reçue vient de l'API (en français) : on la reconnaît, puis on rend un message traduit.
+const mapperErreurLien = (t: (cle: string) => string, err?: string | null): string => {
   const e = err || ''
   if (e.includes('circulaire') || e.includes('cycle')) {
-    return 'Ce lien créerait une boucle dans l’arbre (une personne ne peut pas être son propre ancêtre).'
+    return t('arbre.assistant.erreurs.boucle')
   }
   if (e.includes('existe déjà')) {
-    return 'Un lien de ce type existe déjà entre ces deux personnes.'
+    return t('arbre.assistant.erreurs.lien_existant')
   }
-  return e || 'Erreur lors de la création du lien.'
+  return e || t('arbre.assistant.erreurs.creation_lien')
 }
 
 // ─── Composable ──────────────────────────────────────────────────────────
 
 export const useAssistantArbre = (options: OptionsAssistant = {}) => {
   const { creerPersonne, creerLien, supprimerPersonne } = useArbreGenealogique()
+  const { t } = useI18n()
 
   // État exposé
   const messages = ref<MessageChat[]>([])
@@ -136,7 +138,7 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
 
   let moiRattId: string | null = null
   let moiGenre: Genre | undefined
-  let moiLabel = 'vous'
+  let moiLabel = t('arbre.assistant.vous')
 
   let pereFait = false
   let mereFait = false
@@ -159,12 +161,12 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
 
   const phaseLabel = computed(() => {
     switch (phase.value) {
-      case 'moi': return 'Vous'
-      case 'parents': return 'Vos parents'
-      case 'ascendants': return 'Vos ancêtres'
-      case 'enfants': return 'Vos enfants'
-      case 'descendants': return 'Vos petits-enfants'
-      case 'fin': return 'Terminé'
+      case 'moi': return t('arbre.assistant.phases.moi')
+      case 'parents': return t('arbre.assistant.phases.parents')
+      case 'ascendants': return t('arbre.assistant.phases.ascendants')
+      case 'enfants': return t('arbre.assistant.phases.enfants')
+      case 'descendants': return t('arbre.assistant.phases.descendants')
+      case 'fin': return t('arbre.assistant.phases.fin')
       default: return ''
     }
   })
@@ -197,8 +199,8 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
   const definirQuestion = (
     cle: CleQuestion,
     texte: string,
-    ouiLabel = 'Oui',
-    nonLabel = 'Non',
+    ouiLabel = t('commun.general.oui'),
+    nonLabel = t('commun.general.non'),
   ) => {
     pousserBot(texte, 'circle-info')
     promptActif.value = { type: 'question', cle, texte, ouiLabel, nonLabel }
@@ -212,10 +214,10 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
       cle: 'ctx_menu',
       texte,
       options: [
-        { valeur: 'parent', label: 'Un parent', icone: 'arrow-up' },
-        { valeur: 'enfant', label: 'Un enfant', icone: 'arrow-down' },
-        { valeur: 'conjoint', label: 'Un(e) conjoint(e)', icone: 'heart' },
-        { valeur: 'fin', label: 'Non, c’est tout', icone: 'check' },
+        { valeur: 'parent', label: t('arbre.assistant.menu.parent'), icone: 'arrow-up' },
+        { valeur: 'enfant', label: t('arbre.assistant.menu.enfant'), icone: 'arrow-down' },
+        { valeur: 'conjoint', label: t('arbre.assistant.menu.conjoint'), icone: 'heart' },
+        { valeur: 'fin', label: t('arbre.assistant.menu.fin'), icone: 'check' },
       ],
     }
     promptSeq.value++
@@ -224,14 +226,14 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
   const definirIdle = () => {
     flux = 'idle'
     promptActif.value = null
-    pousserBot('Très bien. Cliquez sur une personne de l’arbre pour l’enrichir.', 'hand-pointer')
+    pousserBot(t('arbre.assistant.idle'), 'hand-pointer')
     promptSeq.value++
   }
 
   const definirFin = () => {
     phase.value = 'fin'
     termine.value = true
-    const texte = 'Bravo, votre arbre prend forme ! 🌳 Vous pouvez maintenant l’enrichir librement en cliquant directement sur les personnes de l’arbre.'
+    const texte = t('arbre.assistant.fin')
     pousserBot(texte, 'circle-check')
     promptActif.value = { type: 'fin', cle: 'fin', texte }
     promptSeq.value++
@@ -243,19 +245,19 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     // 1. Moi
     if (!moiRattId) {
       phase.value = 'moi'
-      definirSaisie('moi', 'Bonjour ! Construisons votre arbre ensemble. Pour commencer, parlez-nous de vous : quel est votre nom ?')
+      definirSaisie('moi', t('arbre.assistant.questions.moi'))
       return
     }
 
     // 2. Parents directs
     if (!pereFait) {
       phase.value = 'parents'
-      definirSaisie('pere', `Qui est le père de ${moiLabel} ?`, { genrePreset: 'masculin', permetPasser: true })
+      definirSaisie('pere', t('arbre.assistant.questions.pere', { nom: moiLabel }), { genrePreset: 'masculin', permetPasser: true })
       return
     }
     if (!mereFait) {
       phase.value = 'parents'
-      definirSaisie('mere', `Et qui est la mère de ${moiLabel} ?`, { genrePreset: 'feminin', permetPasser: true })
+      definirSaisie('mere', t('arbre.assistant.questions.mere', { nom: moiLabel }), { genrePreset: 'feminin', permetPasser: true })
       return
     }
 
@@ -263,15 +265,15 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     if (ascCourant) {
       phase.value = 'ascendants'
       if (ascSousEtape === 'gate') {
-        definirQuestion('asc_gate', `Souhaitez-vous renseigner les parents de ${ascCourant.label} ?`, 'Oui', 'Non, passer')
+        definirQuestion('asc_gate', t('arbre.assistant.questions.asc_gate', { nom: ascCourant.label }), t('commun.general.oui'), t('arbre.assistant.non_passer'))
         return
       }
       if (ascSousEtape === 'pere') {
-        definirSaisie('gp_pere', `Qui est le père de ${ascCourant.label} ?`, { genrePreset: 'masculin', permetPasser: true })
+        definirSaisie('gp_pere', t('arbre.assistant.questions.gp_pere', { nom: ascCourant.label }), { genrePreset: 'masculin', permetPasser: true })
         return
       }
       if (ascSousEtape === 'mere') {
-        definirSaisie('gp_mere', `Et la mère de ${ascCourant.label} ?`, { genrePreset: 'feminin', permetPasser: true })
+        definirSaisie('gp_mere', t('arbre.assistant.questions.gp_mere', { nom: ascCourant.label }), { genrePreset: 'feminin', permetPasser: true })
         return
       }
     }
@@ -286,15 +288,15 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     if (enfantsSousEtape !== 'fini') {
       phase.value = 'enfants'
       if (enfantsSousEtape === 'gate') {
-        definirQuestion('enfants_gate', `Avez-vous des enfants, ${moiLabel} ?`)
+        definirQuestion('enfants_gate', t('arbre.assistant.questions.enfants_gate', { nom: moiLabel }))
         return
       }
       if (enfantsSousEtape === 'saisie') {
-        definirSaisie('enfant', nbEnfants === 0 ? 'Parlez-nous de votre premier enfant.' : 'Parlez-nous de cet enfant.')
+        definirSaisie('enfant', nbEnfants === 0 ? t('arbre.assistant.questions.premier_enfant') : t('arbre.assistant.questions.cet_enfant'))
         return
       }
       if (enfantsSousEtape === 'encore') {
-        definirQuestion('enfants_encore', 'Avez-vous un autre enfant ?')
+        definirQuestion('enfants_encore', t('arbre.assistant.questions.enfants_encore'))
         return
       }
     }
@@ -303,15 +305,15 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     if (descCourant) {
       phase.value = 'descendants'
       if (descSousEtape === 'gate') {
-        definirQuestion('desc_gate', `Est-ce que ${descCourant.label} a des enfants ?`)
+        definirQuestion('desc_gate', t('arbre.assistant.questions.desc_gate', { nom: descCourant.label }))
         return
       }
       if (descSousEtape === 'saisie') {
-        definirSaisie('petit_enfant', `Parlez-nous d’un enfant de ${descCourant.label}.`)
+        definirSaisie('petit_enfant', t('arbre.assistant.questions.enfant_de', { nom: descCourant.label }))
         return
       }
       if (descSousEtape === 'encore') {
-        definirQuestion('desc_encore', `${descCourant.label} a-t-il/elle un autre enfant ?`)
+        definirQuestion('desc_encore', t('arbre.assistant.questions.desc_encore', { nom: descCourant.label }))
         return
       }
     }
@@ -330,10 +332,10 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
 
   const libelleAction = (a: ActionContexte): string => {
     switch (a) {
-      case 'parent': return 'Ajouter un parent'
-      case 'enfant': return 'Ajouter un enfant'
-      case 'conjoint': return 'Ajouter un(e) conjoint(e)'
-      case 'fin': return 'Non, c’est tout'
+      case 'parent': return t('arbre.assistant.actions.parent')
+      case 'enfant': return t('arbre.assistant.actions.enfant')
+      case 'conjoint': return t('arbre.assistant.actions.conjoint')
+      case 'fin': return t('arbre.assistant.menu.fin')
     }
   }
 
@@ -347,7 +349,7 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     flux = 'contexte'
     cibleCtx = cible
     erreur.value = null
-    definirMenu(`Que souhaitez-vous ajouter à ${cible.label} ?`)
+    definirMenu(t('arbre.assistant.questions.ctx_menu', { nom: cible.label }))
   }
 
   const terminerContexte = () => {
@@ -368,13 +370,13 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     erreur.value = null
     switch (action) {
       case 'parent':
-        definirSaisie('ctx_parent', `Qui est le parent de ${cibleCtx.label} ?`)
+        definirSaisie('ctx_parent', t('arbre.assistant.questions.ctx_parent', { nom: cibleCtx.label }))
         break
       case 'enfant':
-        definirSaisie('ctx_enfant', `Parlez-nous d’un enfant de ${cibleCtx.label}.`)
+        definirSaisie('ctx_enfant', t('arbre.assistant.questions.enfant_de', { nom: cibleCtx.label }))
         break
       case 'conjoint':
-        definirSaisie('ctx_conjoint', `Qui est le/la conjoint(e) de ${cibleCtx.label} ?`)
+        definirSaisie('ctx_conjoint', t('arbre.assistant.questions.ctx_conjoint', { nom: cibleCtx.label }))
         break
       case 'fin':
         terminerContexte()
@@ -390,12 +392,12 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     try {
       const rep = await creerPersonne(form)
       if (!rep.success || !rep.data) {
-        erreur.value = rep.error || 'Erreur lors de la création de la personne.'
+        erreur.value = rep.error || t('arbre.assistant.erreurs.creation_personne')
         return null
       }
       return { rattId: rep.data.rattachement_id, personneId: rep.data.personne.id }
     } catch (e: any) {
-      erreur.value = e?.data?.error || 'Connexion perdue. Veuillez réessayer.'
+      erreur.value = e?.data?.error || t('arbre.assistant.erreurs.connexion')
       return null
     }
   }
@@ -408,12 +410,12 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
         type_lien: type,
       })
       if (!rep.success) {
-        erreur.value = mapperErreurLien(rep.error)
+        erreur.value = mapperErreurLien(t, rep.error)
         return false
       }
       return true
     } catch (e: any) {
-      erreur.value = e?.data?.error || 'Connexion perdue. Veuillez réessayer.'
+      erreur.value = e?.data?.error || t('arbre.assistant.erreurs.connexion')
       return false
     }
   }
@@ -488,13 +490,13 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     }
 
     pousserUser(labelDe(form))
-    pousserBot(`${labelDe(form)} a rejoint l’arbre.`, 'circle-check')
+    pousserBot(t('arbre.assistant.a_rejoint', { nom: labelDe(form) }), 'circle-check')
     options.onArbreModifie?.()
     enCours.value = false
 
     // En mode contextuel, on repropose le menu pour la même personne ; sinon onboarding.
     if (cle === 'ctx_parent' || cle === 'ctx_enfant' || cle === 'ctx_conjoint') {
-      definirMenu(`Souhaitez-vous ajouter autre chose à ${cibleCtx?.label ?? 'cette personne'} ?`)
+      definirMenu(t('arbre.assistant.questions.ctx_encore', { nom: cibleCtx?.label ?? t('arbre.assistant.cette_personne') }))
     } else {
       avancer()
     }
@@ -505,7 +507,7 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     if (enCours.value || !promptActif.value || promptActif.value.type !== 'saisie') return
     if (!promptActif.value.permetPasser) return
     const cle = promptActif.value.cle
-    pousserUser('Je ne sais pas')
+    pousserUser(t('arbre.assistant.je_ne_sais_pas'))
     erreur.value = null
 
     switch (cle) {
@@ -553,7 +555,7 @@ export const useAssistantArbre = (options: OptionsAssistant = {}) => {
     phase.value = 'moi'
     moiRattId = null
     moiGenre = undefined
-    moiLabel = 'vous'
+    moiLabel = t('arbre.assistant.vous')
     pereFait = false
     mereFait = false
     fileAscendants.value = []

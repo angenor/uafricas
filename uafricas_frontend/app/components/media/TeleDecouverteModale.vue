@@ -2,7 +2,7 @@
   <AfricansModaleDecouverte
     :model-value="modelValue"
     titre="Africans Télé"
-    sous-titre="Regarder l'Afrique en images"
+    :sous-titre="t('media.presentation_tele.sous_titre')"
     icone="fa-solid fa-tv"
     :nombre-etapes="3"
     @update:model-value="$emit('update:modelValue', $event)"
@@ -11,13 +11,14 @@
       <!-- Hauteur plancher : sans elle, la modale change de taille d'un écran
            à l'autre et le bouton « Suivant » se dérobe sous le curseur. -->
       <div class="min-h-[240px]">
-        <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          L'Afrique se raconte et se filme. <strong class="font-bold text-af-encre">Africans Télé</strong> rassemble les télés et les programmes africains, du documentaire au débat, de la chronique au magazine, pour regarder et faire rayonner la culture, le développement, l'innovation et <strong class="font-bold text-af-encre">l'unité du continent</strong>.
-        </p>
+        <i18n-t v-if="etape === 0" keypath="media.presentation_tele.intro" tag="p" scope="global" class="text-[14px]/[1.4] text-af-corps">
+          <template #marque><strong class="font-bold text-af-encre">Africans Télé</strong></template>
+          <template #unite><strong class="font-bold text-af-encre">{{ t('media.presentation_tele.unite') }}</strong></template>
+        </i18n-t>
 
         <div v-else-if="etape === 1" class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Ce que vous pouvez y faire</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('media.presentation.ce_que_vous_pouvez') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <div
                 v-for="item in FONCTIONNALITES"
@@ -34,7 +35,7 @@
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Les outils à votre disposition</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('media.presentation.outils') }}</h3>
             <div class="flex flex-wrap gap-2">
               <AfricansEtiquette v-for="outil in OUTILS" :key="outil">{{ outil }}</AfricansEtiquette>
             </div>
@@ -44,10 +45,11 @@
         <div v-else class="flex flex-col gap-3">
           <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold text-af-vert">
             <font-awesome-icon icon="fa-solid fa-seedling" class="size-6" />
-            Notre objectif
+            {{ t('media.presentation.objectif') }}
           </h3>
           <p class="text-[14px]/[1.4] text-af-corps">
-            Valoriser les identités, les cultures et les réussites africaines, informer et vulgariser les grands enjeux, et faire connaître les initiatives de développement et de coopération à travers tout le continent.
+            {{ t('media.presentation.objectif_texte') }}
+
           </p>
         </div>
       </div>
@@ -67,21 +69,23 @@
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
-const FONCTIONNALITES = [
+const { t } = useI18n()
+
+const FONCTIONNALITES = computed(() => [
   {
     icone: 'fa-solid fa-tv',
-    titre: 'Regarder les programmes',
-    texte: 'Émissions thématiques, débats, documentaires et chroniques à regarder à tout moment.',
+    titre: t('media.presentation_tele.regarder_titre'),
+    texte: t('media.presentation_tele.regarder_texte'),
   },
   {
     icone: 'fa-solid fa-magnifying-glass',
-    titre: 'Explorer les télés africaines',
-    texte: 'Parcourez les télés par territoire et par catégorie, et suivez le programme à la une de chaque chaîne.',
-  }]
+    titre: t('media.presentation_tele.explorer_titre'),
+    texte: t('media.presentation_tele.explorer_texte'),
+  }])
 
-const OUTILS = [
-  'Streaming vidéo',
-  'Grille des programmes',
-  'Programme à la une',
-  'Filtres par territoire & catégorie']
+const OUTILS = computed(() => [
+  t('media.presentation_tele.outil_streaming'),
+  t('media.presentation_tele.outil_grille'),
+  t('media.presentation_tele.outil_une'),
+  t('media.presentation_tele.outil_filtres')])
 </script>

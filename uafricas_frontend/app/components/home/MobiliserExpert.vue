@@ -12,14 +12,13 @@
     <div class="mx-auto flex max-w-af-conteneur flex-col items-center gap-10 px-6 lg:flex-row lg:gap-16">
       <div class="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
         <h2 class="text-[28px]/[1.4] font-bold text-af-chocolat sm:text-[36px]/[1.4] lg:text-[40px]/[1.4]">
-          Mobiliser une expertise
+          {{ $t('accueil.expert.titre') }}
         </h2>
         <p class="max-w-xl text-[16px]/[1.4] text-af-corps sm:text-[20px]/[1.4]">
-          Vous êtes ressortissant africain ou africain d'origine ? Retrouvez des milliers
-          d'experts prêts à s'engager pour l'Afrique et pour vous.
+          {{ $t('accueil.expert.texte') }}
         </p>
         <AfricansBouton variante="vert" vers="/experts" icone="fa-solid fa-arrow-right">
-          Trouver des experts
+          {{ $t('accueil.expert.bouton') }}
         </AfricansBouton>
       </div>
 
@@ -28,7 +27,7 @@
            deux fois la même chose. -->
       <img
         src="/images/africans/illustrations/mobiliser-expertise.svg"
-        alt="Domaines d'expertise : agriculture, informatique, mécanique, élevage et bien d'autres"
+        :alt="$t('accueil.expert.illustration_alt')"
         class="w-full max-w-xl shrink-0 lg:w-[650px]"
         loading="lazy"
       />

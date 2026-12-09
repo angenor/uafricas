@@ -56,6 +56,20 @@ export interface LivreFormData {
   consent: boolean
 }
 
+/**
+ * Clés i18n des types de document (la VALEUR reste celle envoyée à l'API,
+ * seul le libellé passe par `t()` à l'affichage).
+ */
+export const CLES_TYPE_DOCUMENT: Record<string, string> = {
+  'Livre': 'bibliotheque.types_document.livre',
+  'Article de revue': 'bibliotheque.types_document.article_revue',
+  'Rapport': 'bibliotheque.types_document.rapport',
+  'Roman': 'bibliotheque.types_document.roman',
+  'Thèse': 'bibliotheque.types_document.these',
+  'Mémoire': 'bibliotheque.types_document.memoire',
+  'Autre': 'bibliotheque.types_document.autre',
+}
+
 /** Mapper l'acces DB vers l'affichage frontend */
 function mapperAccesFrontend(accesDb: string): string {
   switch (accesDb) {
@@ -97,6 +111,7 @@ function mapperUrlsLivre(livre: LivreAPI, apiBase: string): LivreAPI {
 export const useBibliotheque = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
+  const { t } = useI18n({ useScope: 'global' })
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -121,7 +136,7 @@ export const useBibliotheque = () => {
       const reponse = await $fetch<ApiResponse<LivreListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des livres')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.chargement_livres'))
       }
 
       reponse.data.livres = reponse.data.livres.map(livre => mapperUrlsLivre(livre, apiBase))
@@ -129,7 +144,7 @@ export const useBibliotheque = () => {
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerLivres:', e)
       return null
@@ -152,13 +167,13 @@ export const useBibliotheque = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Livre non trouve')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.livre_introuvable'))
       }
 
       return mapperUrlsLivre(reponse.data, apiBase)
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirLivre:', e)
       return null
@@ -204,13 +219,13 @@ export const useBibliotheque = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la creation du livre')
+        throw new Error(reponse.error || t('bibliotheque.erreurs.creation_livre'))
       }
 
       return mapperUrlsLivre(reponse.data, apiBase)
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur creerLivre:', e)
       return null
@@ -236,7 +251,7 @@ export const useBibliotheque = () => {
       return reponse.success
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('bibliotheque.erreurs.reseau')
       erreur.value = message
       console.error('Erreur supprimerLivre:', e)
       return false

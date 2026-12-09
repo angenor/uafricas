@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { formaterDate, formeVide, getLibelleLien } from '~/mocks/arbre-genealogique'
+import { formaterDate as formaterDatePartielle, formeVide, getLibelleLien } from '~/mocks/arbre-genealogique'
 import type { ModePanneau, ContexteAjout, CreerPersonneForm, TypeLien } from '~/mocks/arbre-genealogique'
 import type { NoeudArbre } from '~/composables/useLayoutArbre'
 import PersonneForm from '~/components/arbre-genealogique/PersonneForm.vue'
@@ -23,6 +23,14 @@ const emit = defineEmits<{
   'retour-fiche': []
 }>()
 
+const { t } = useI18n()
+
+/** Date partielle (jj/mm/aaaa) ; « Inconnue » du mock remplacé par sa traduction. */
+const formaterDate = (d?: Parameters<typeof formaterDatePartielle>[0]) => {
+  const texte = formaterDatePartielle(d)
+  return texte === 'Inconnue' ? t('arbre.date_inconnue') : texte
+}
+
 // ─── Computed ────────────────────────────────────────────────────────
 
 const nomComplet = computed(() => {
@@ -38,12 +46,13 @@ const initiales = computed(() => {
 
 const genreLabel = computed(() => {
   const labels: Record<string, string> = {
-    masculin: 'Homme',
-    feminin: 'Femme',
-    autre: 'Autre',
-    non_precise: 'Non précisé',
+    masculin: 'arbre.genre.homme',
+    feminin: 'arbre.genre.femme',
+    autre: 'arbre.genre.autre',
+    non_precise: 'arbre.genre.non_precise',
   }
-  return labels[props.personne.genre] || props.personne.genre
+  const cle = labels[props.personne.genre]
+  return cle ? t(cle) : props.personne.genre
 })
 
 const fondInitiales = computed(() => {
@@ -59,14 +68,14 @@ const nbLiensTotal = computed(() => {
 const titreMode = computed(() => {
   if (props.mode === 'ajout' && props.contexteAjout) {
     const labels: Record<string, string> = {
-      parent: 'Ajouter un parent de',
-      enfant: 'Ajouter un enfant de',
-      conjoint: 'Ajouter un(e) conjoint(e) de',
+      parent: 'arbre.panneau.ajouter_parent_de',
+      enfant: 'arbre.panneau.ajouter_enfant_de',
+      conjoint: 'arbre.panneau.ajouter_conjoint_de',
     }
-    return `${labels[props.contexteAjout.typeAction]} ${props.contexteAjout.personneSourceNom}`
+    return t(labels[props.contexteAjout.typeAction] ?? 'arbre.panneau.ajouter_parent_de', { nom: props.contexteAjout.personneSourceNom })
   }
-  if (props.mode === 'modifier') return `Modifier ${nomComplet.value}`
-  return 'Fiche personne'
+  if (props.mode === 'modifier') return t('arbre.panneau.modifier_nom', { nom: nomComplet.value })
+  return t('arbre.panneau.fiche_personne')
 })
 
 // ─── Formulaire ──────────────────────────────────────────────────────
@@ -184,13 +193,13 @@ const surConfirmerSuppression = () => {
         <!-- Stats liens -->
         <div class="mb-4 flex flex-wrap gap-2">
           <div v-if="personne.parents.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
-            {{ personne.parents.length }} parent{{ personne.parents.length > 1 ? 's' : '' }}
+            {{ t('arbre.panneau.nb_parents', personne.parents.length) }}
           </div>
           <div v-if="personne.enfants.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
-            {{ personne.enfants.length }} enfant{{ personne.enfants.length > 1 ? 's' : '' }}
+            {{ t('arbre.panneau.nb_enfants', personne.enfants.length) }}
           </div>
           <div v-if="personne.conjoints.length > 0" class="rounded-lg bg-stone-50 px-3 py-1.5 text-xs text-stone-600">
-            {{ personne.conjoints.length }} conjoint{{ personne.conjoints.length > 1 ? 's' : '' }}
+            {{ t('arbre.panneau.nb_conjoints', personne.conjoints.length) }}
           </div>
         </div>
 
@@ -199,7 +208,7 @@ const surConfirmerSuppression = () => {
           :to="`/arbre-genealogique/${personne.personne_id}`"
           class="mb-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-custom-chocolat)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
         >
-          Voir le détail complet
+          {{ t('arbre.panneau.voir_detail') }}
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
@@ -207,27 +216,27 @@ const surConfirmerSuppression = () => {
 
         <!-- Actions -->
         <div class="space-y-2 border-t border-stone-100 pt-4">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">Actions</p>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">{{ t('arbre.panneau.actions') }}</p>
           <button
             class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
             @click="emit('action-ajouter', 'parent')"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up']" class="w-4 text-stone-400" />
-            Ajouter un parent
+            {{ t('arbre.assistant.actions.parent') }}
           </button>
           <button
             class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
             @click="emit('action-ajouter', 'enfant')"
           >
             <font-awesome-icon :icon="['fas', 'arrow-down']" class="w-4 text-stone-400" />
-            Ajouter un enfant
+            {{ t('arbre.assistant.actions.enfant') }}
           </button>
           <button
             class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
             @click="emit('action-ajouter', 'conjoint')"
           >
             <font-awesome-icon :icon="['fas', 'heart']" class="w-4 text-[var(--color-custom-chocolat)]" />
-            Ajouter un(e) conjoint(e)
+            {{ t('arbre.assistant.actions.conjoint') }}
           </button>
           <div class="my-2 border-t border-stone-100" />
           <button
@@ -235,14 +244,14 @@ const surConfirmerSuppression = () => {
             @click="emit('action-modifier')"
           >
             <font-awesome-icon :icon="['fas', 'pen-to-square']" class="w-4 text-stone-400" />
-            Modifier
+            {{ t('commun.actions.modifier') }}
           </button>
           <button
             class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition-colors hover:bg-red-50"
             @click="confirmationSuppression = true"
           >
             <font-awesome-icon :icon="['fas', 'trash']" class="w-4" />
-            Supprimer
+            {{ t('commun.actions.supprimer') }}
           </button>
         </div>
 
@@ -251,10 +260,10 @@ const surConfirmerSuppression = () => {
           v-if="confirmationSuppression"
           class="mt-4 rounded-xl border border-red-200 bg-red-50 p-4"
         >
-          <p class="mb-2 text-sm font-semibold text-red-800">Supprimer {{ nomComplet }} ?</p>
+          <p class="mb-2 text-sm font-semibold text-red-800">{{ t('arbre.panneau.supprimer_question', { nom: nomComplet }) }}</p>
           <p class="mb-3 text-xs text-red-600">
-            Cette personne sera retirée de l'arbre.
-            <span v-if="nbLiensTotal > 0">{{ nbLiensTotal }} lien{{ nbLiensTotal > 1 ? 's' : '' }} familial{{ nbLiensTotal > 1 ? 'aux' : '' }} {{ nbLiensTotal > 1 ? 'seront supprimés' : 'sera supprimé' }}.</span>
+            {{ t('arbre.panneau.personne_retiree') }}
+            <span v-if="nbLiensTotal > 0">{{ t('arbre.panneau.liens_supprimes', nbLiensTotal) }}</span>
           </p>
           <div class="flex gap-2">
             <button
@@ -262,13 +271,13 @@ const surConfirmerSuppression = () => {
               :disabled="mutationEnCours"
               @click="surConfirmerSuppression"
             >
-              {{ mutationEnCours ? 'Suppression...' : 'Confirmer' }}
+              {{ mutationEnCours ? t('arbre.panneau.suppression') : t('commun.actions.confirmer') }}
             </button>
             <button
               class="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-stone-50"
               @click="confirmationSuppression = false"
             >
-              Annuler
+              {{ t('commun.actions.annuler') }}
             </button>
           </div>
         </div>
@@ -278,15 +287,15 @@ const surConfirmerSuppression = () => {
       <template v-else-if="mode === 'ajout' && contexteAjout">
         <!-- Sélecteur type de lien -->
         <div class="mb-4">
-          <label class="mb-1 block text-xs font-semibold text-stone-500">Type de lien</label>
+          <label class="mb-1 block text-xs font-semibold text-stone-500">{{ t('arbre.lien_form.type_lien') }}</label>
           <select
             v-model="typeLienChoisi"
             class="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
           >
-            <option value="pere">Père</option>
-            <option value="mere">Mère</option>
-            <option value="parent">Parent (générique)</option>
-            <option v-if="contexteAjout.typeAction === 'conjoint'" value="conjoint">Conjoint(e)</option>
+            <option value="pere">{{ t('arbre.lien.pere') }}</option>
+            <option value="mere">{{ t('arbre.lien.mere') }}</option>
+            <option value="parent">{{ t('arbre.lien.parent_generique') }}</option>
+            <option v-if="contexteAjout.typeAction === 'conjoint'" value="conjoint">{{ t('arbre.lien.conjoint') }}</option>
           </select>
         </div>
 

@@ -2,6 +2,8 @@
 defineProps<{
   total: number
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -12,37 +14,28 @@ defineProps<{
   >
     <div class="flex flex-wrap items-center gap-3">
       <div class="text-custom-chocolat">
-        Centres culturels africain et afro-descendant
+        {{ t('centres.hero.titre') }}
       </div>
       <div class="flex text-base font-normal">
         <div
           class="border rounded-md px-3 py-0.5 text-custom-green border-custom-chocolat"
         >
-          Total: {{ total }}
+          {{ t('centres.hero.total', { n: total }) }}
         </div>
       </div>
     </div>
     <div class="text-base font-normal mt-3 text-gray-700">
-      Les centres culturels africain et afro-descendant (CCAD) sont une
-      innovation d'Africans destinée à mettre en avant les valeurs et les
-      bonnes pratiques communes aux peuples issus ou descendant d'Afrique.
-      Ces centres sont installés sous la coordination d'Africans en
-      considérant l'intérêt et la population cible. Ils peuvent donc être
-      installés aussi dans les territoires d'Afrique que dans les territoires hors
-      d'Afrique. Les centres culturels portent les activités suivantes en
-      ligne ou en présentiel :
+      {{ t('centres.hero.intro') }}
       <ul class="list-disc ml-10 mt-2">
-        <li>Rayonnement de la culture africaine et afro-descendante</li>
-        <li>Réseautage intra-territoires, ethniques, etc.</li>
-        <li>Valorisation des alliances inter-ethniques</li>
-        <li>Promotion d'artistes mettant en avant les traditions cibles</li>
+        <li>{{ t('centres.hero.activite_rayonnement') }}</li>
+        <li>{{ t('centres.hero.activite_reseautage') }}</li>
+        <li>{{ t('centres.hero.activite_alliances') }}</li>
+        <li>{{ t('centres.hero.activite_artistes') }}</li>
         <li>
-          Renforcement des capacités des enfants ou des adultes sur les
-          langues africaines ou afro-descendantes
+          {{ t('centres.hero.activite_langues') }}
         </li>
         <li>
-          Promotion des bonnes pratiques d'origine africaines sur les enjeux
-          globaux (environnement, gouvernance, éducation, etc.).
+          {{ t('centres.hero.activite_pratiques') }}
         </li>
       </ul>
     </div>

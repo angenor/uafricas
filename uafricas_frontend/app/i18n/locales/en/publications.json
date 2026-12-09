@@ -1,0 +1,87 @@
+{
+  "anonyme": "Anonymous",
+  "africanite": {
+    "erreur_reseau": "Network error",
+    "publication_impossible": "Unable to publish"
+  },
+  "composeur": {
+    "label": "Share something",
+    "placeholder": "Share something today…"
+  },
+  "contribution": {
+    "prejuge": "Prejudice",
+    "realite": "Reality",
+    "objectif": "Goal",
+    "urgence": "Urgency: {valeur}",
+    "gravite": "Severity: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "no open session | {n} open session | {n} open sessions",
+    "suivre": "Watch live",
+    "action": "is hosting a live room"
+  },
+  "partage": {
+    "a_partage": "shared {objet}",
+    "a_partage_publication": "shared a post",
+    "a_partage_profil": "shared a profile",
+    "a_partage_territoire": "shared a territory",
+    "a_partage_video": "shared a video",
+    "decouvrir": "Discover",
+    "badge_profil": "Profile",
+    "badge_biblio": "Library"
+  },
+  "element": {
+    "secteur": {
+      "label": "Sector",
+      "article": "an opportunity sector",
+      "pied": "Opportunity sector"
+    },
+    "recette": {
+      "label": "Recipe",
+      "article": "a recipe",
+      "pied": "Recipe"
+    },
+    "site": {
+      "label": "Site",
+      "article": "a tourist site",
+      "pied": "Tourist site"
+    },
+    "personnalite": {
+      "label": "Personality",
+      "article": "a personality",
+      "pied": "Notable personality"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "shared a TV channel",
+      "badge": "Channel"
+    },
+    "station_radio": {
+      "verbe": "shared a radio station",
+      "badge": "Station"
+    },
+    "emission_tele": {
+      "verbe": "shared a TV show",
+      "badge": "TV show"
+    },
+    "emission_radio": {
+      "verbe": "shared a radio show",
+      "badge": "Radio show"
+    },
+    "episode_tele": {
+      "verbe": "shared a TV episode",
+      "badge": "TV episode"
+    },
+    "episode_radio": {
+      "verbe": "shared a radio episode",
+      "badge": "Radio episode"
+    }
+  },
+  "territoire": {
+    "capitale": "Capital:",
+    "decouvrir": "Discover the territory",
+    "voir_fiche": "View profile"
+  }
+}

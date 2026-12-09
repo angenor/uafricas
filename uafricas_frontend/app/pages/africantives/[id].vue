@@ -2,8 +2,8 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="initiative?.titre ?? 'Initiative'"
-        :sous-titre="initiative ? [initiative.pays, initiative.ville].filter(Boolean).join(' · ') : undefined"
+        :titre="initiative?.titre ?? t('africantives.detail.initiative')"
+        :sous-titre="initiative ? [nomTerritoire(initiative.pays), initiative.ville].filter(Boolean).join(' · ') : undefined"
         :image="initiative?.image_couverture_url ?? null"
       >
         <template v-if="initiative?.domaine" #action>
@@ -18,7 +18,7 @@
       <AfricansFilAriane
         :segments="[
           { libelle: 'Africantives', vers: '/africantives' },
-          { libelle: initiative?.titre ?? 'Initiative' },
+          { libelle: initiative?.titre ?? t('africantives.detail.initiative') },
         ]"
       />
     </template>
@@ -30,7 +30,7 @@
     >
       <div class="text-center">
         <div class="animate-spin rounded-full h-12 w-12 text-3xl text-af-chocolat mx-auto mb-4"></div>
-        <p class="text-af-atone">Chargement...</p>
+        <p class="text-af-atone">{{ t('commun.etats.chargement') }}</p>
       </div>
     </div>
 
@@ -44,14 +44,14 @@
           :icon="['fas', 'circle-exclamation']"
           class="w-20 h-20 text-af-atone-2 mx-auto mb-4"
         />
-        <h1 class="text-2xl font-bold text-af-encre mb-2">Initiative introuvable</h1>
-        <p class="text-af-atone mb-6">Cette initiative n'existe pas ou a été supprimée.</p>
+        <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('africantives.detail.introuvable_titre') }}</h1>
+        <p class="text-af-atone mb-6">{{ t('africantives.detail.introuvable_texte') }}</p>
         <NuxtLink
           to="/africantives"
           class="inline-flex items-center gap-2 px-6 py-3 bg-af-degrade text-white font-bold rounded-lg hover:opacity-90 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
-          Retour aux initiatives
+          {{ t('africantives.detail.retour_initiatives') }}
         </NuxtLink>
       </div>
     </div>
@@ -70,12 +70,12 @@
             <div class="flex flex-wrap items-center gap-4 text-sm text-af-atone mb-4">
               <div class="flex items-center gap-1.5">
                 <font-awesome-icon :icon="['fas', 'location-dot']" class="w-4 h-4 text-af-vert" />
-                <span>{{ initiative.pays || 'Afrique' }}</span>
+                <span>{{ initiative.pays ? nomTerritoire(initiative.pays) : t('africantives.carte.afrique') }}</span>
                 <span v-if="initiative.ville"> - {{ initiative.ville }}</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <font-awesome-icon :icon="['fas', 'calendar-days']" class="w-4 h-4 text-af-atone-2" />
-                <span>Publié le {{ dateFormatee }}</span>
+                <span>{{ t('africantives.detail.publie_le', { date: dateFormatee }) }}</span>
               </div>
               <div v-if="initiative.domaine" class="flex items-center gap-1.5">
                 <font-awesome-icon :icon="['fas', 'layer-group']" class="w-4 h-4 text-af-atone-2" />
@@ -104,7 +104,7 @@
           <div class="p-6 md:p-8 border-b border-af-bordure">
             <h2 class="text-lg font-semibold text-af-encre mb-4 flex items-center gap-2">
               <font-awesome-icon :icon="['fas', 'align-left']" class="w-4 h-4 text-af-chocolat" />
-              Description de l'initiative
+              {{ t('africantives.detail.description') }}
             </h2>
             <p class="text-af-corps leading-relaxed whitespace-pre-line">
               {{ initiative.description }}
@@ -115,7 +115,7 @@
           <div class="p-6 md:p-8 border-b border-af-bordure">
             <h2 class="text-lg font-semibold text-af-encre mb-4 flex items-center gap-2">
               <font-awesome-icon :icon="['fas', 'user']" class="w-4 h-4 text-af-chocolat" />
-              Porteur de l'initiative
+              {{ t('africantives.detail.porteur') }}
             </h2>
 
             <div class="flex items-center gap-4">
@@ -146,7 +146,7 @@
           >
             <h2 class="text-lg font-semibold text-af-encre mb-4 flex items-center gap-2">
               <font-awesome-icon :icon="['fas', 'link']" class="w-4 h-4 text-af-chocolat" />
-              Liens
+              {{ t('africantives.detail.liens') }}
             </h2>
             <div class="flex flex-wrap gap-3">
               <a
@@ -157,7 +157,7 @@
                 class="inline-flex items-center gap-2 px-4 py-2 bg-af-fond text-af-corps rounded-lg hover:bg-af-bordure transition-colors text-sm"
               >
                 <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 text-af-vert" />
-                Site web
+                {{ t('africantives.detail.site_web') }}
                 <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="w-3 h-3 text-af-atone-2" />
               </a>
               <a
@@ -168,7 +168,7 @@
                 class="inline-flex items-center gap-2 px-4 py-2 bg-af-fond text-af-corps rounded-lg hover:bg-af-bordure transition-colors text-sm"
               >
                 <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4 text-af-vert" />
-                Réseau social
+                {{ t('africantives.detail.reseau_social') }}
                 <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="w-3 h-3 text-af-atone-2" />
               </a>
             </div>
@@ -181,7 +181,7 @@
           >
             <h2 class="text-lg font-semibold text-af-encre mb-4 flex items-center gap-2">
               <font-awesome-icon :icon="['fas', 'address-book']" class="w-4 h-4 text-af-chocolat" />
-              Contacts de l'initiateur
+              {{ t('africantives.detail.contacts') }}
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div
@@ -189,7 +189,7 @@
                 :key="idx"
                 class="bg-af-fond rounded-xl p-4 space-y-2"
               >
-                <p class="text-sm font-medium text-af-atone">Contact {{ idx + 1 }}</p>
+                <p class="text-sm font-medium text-af-atone">{{ t('africantives.detail.contact_n', { n: idx + 1 }) }}</p>
                 <a
                   v-if="contact.courriel"
                   :href="`mailto:${contact.courriel}`"
@@ -232,7 +232,7 @@
                   :icon="contactEnvoye ? ['fas', 'check-circle'] : ['fas', 'envelope']"
                   class="w-5 h-5"
                 />
-                {{ contactEnvoye ? 'Demande de contact envoyée' : 'Contacter le porteur' }}
+                {{ contactEnvoye ? t('africantives.detail.contact_envoye') : t('africantives.detail.contacter') }}
               </button>
             </div>
 
@@ -245,14 +245,14 @@
                 class="w-8 h-8 text-af-chocolat mx-auto mb-3"
               />
               <p class="text-af-chocolat font-medium mb-4">
-                Connectez-vous pour contacter le porteur de l'initiative
+                {{ t('africantives.detail.connexion_texte') }}
               </p>
               <NuxtLink
                 to="/login"
                 class="inline-flex items-center gap-2 px-6 py-3 bg-af-chocolat text-white font-medium rounded-xl hover:bg-af-chocolat/90 transition-colors"
               >
                 <font-awesome-icon :icon="['fas', 'right-to-bracket']" class="w-4 h-4" />
-                Se connecter
+                {{ t('commun.actions.se_connecter') }}
               </NuxtLink>
             </div>
           </div>
@@ -265,7 +265,7 @@
             class="inline-flex items-center gap-2 text-af-corps hover:text-af-chocolat transition-colors"
           >
             <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-4 h-4" />
-            Retour à la liste des initiatives
+            {{ t('africantives.detail.retour_liste') }}
           </NuxtLink>
         </div>
       </div>
@@ -280,10 +280,12 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   useAfricantives,
-  formatDate,
   type AfricantiveDetailAPI,
 } from '~/composables/useAfricantives'
 import { useUserStore } from '~/stores/user'
+
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const route = useRoute()
 const userStore = useUserStore()
@@ -299,12 +301,12 @@ const isAuthenticated = computed(() => userStore.isAuthenticated)
 
 const breadcrumbs = computed(() => [
   { label: 'Africantives', to: '/africantives' },
-  { label: initiative.value?.titre || 'Détail', to: undefined },
+  { label: initiative.value?.titre || t('africantives.detail.detail'), to: undefined },
 ])
 
 const dateFormatee = computed(() => {
   if (!initiative.value) return ''
-  return formatDate(initiative.value.created_at)
+  return formaterDate(initiative.value.created_at)
 })
 
 // Contacts de l'initiateur (filtrer ceux entierement vides)
@@ -322,7 +324,7 @@ const aContacts = computed(() => contacts.value.length > 0)
 // Methods
 const contacterPorteur = () => {
   contactEnvoye.value = true
-  alert('Votre demande de contact a été envoyée au porteur de l\'initiative !')
+  alert(t('africantives.detail.alerte_contact'))
 }
 
 // Lifecycle
@@ -332,8 +334,9 @@ onMounted(async () => {
   initiative.value = resultat
 
   if (initiative.value) {
+    const titreInitiative = initiative.value.titre
     useHead({
-      title: `${initiative.value.titre} - Africantives - AfricanS`,
+      title: () => t('africantives.detail.meta_titre', { titre: titreInitiative }),
       meta: [
         {
           name: 'description',
@@ -345,4 +348,7 @@ onMounted(async () => {
 
   loading.value = false
 })
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>

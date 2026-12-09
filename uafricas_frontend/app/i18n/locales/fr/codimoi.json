@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Codification des valeurs | AfricanS",
+    "aide": "C'est quoi Codimoi ?",
+    "nouvelle_publication": "Nouvelle publication",
+    "categorie": "Catégorie",
+    "tous_territoires": "Tous les territoires",
+    "effacer_filtres": "Effacer les filtres",
+    "publications": "Publications",
+    "erreur_chargement": "Les publications n'ont pas pu être chargées",
+    "voir_plus": "Voir plus de publications",
+    "aucune_correspondance": "Aucune publication ne correspond à vos critères",
+    "aucune_publication": "Aucune publication pour le moment",
+    "publier_premiere": "Publier la première valeur",
+    "recherche_placeholder": "Proverbe, récit, mot-clé…"
+  },
+  "rail": {
+    "statistiques": "Statistiques Codimoi",
+    "publications_totales": "Publications totales",
+    "ventilation_note": "Ventilation calculée sur les {n} publications affichées.",
+    "mes_amis": "Mes ami(e)s",
+    "envoyer_message": "Envoyer un message à {nom}",
+    "aucun_ami": "Aucun ami pour le moment.",
+    "connectez_vous_amis": "Connectez-vous pour retrouver vos ami(e)s.",
+    "posts_populaires": "Posts populaires",
+    "aucun_post_populaire": "Aucun post populaire."
+  },
+  "sidebar": {
+    "aucun_ami": "Aucun ami pour le moment",
+    "aucun_post_populaire": "Aucun post populaire",
+    "total_likes": "Total likes",
+    "total_vues": "Total vues"
+  },
+  "stats": {
+    "proverbes": "Proverbes & adages",
+    "citations": "Citations",
+    "ressources": "Ressources historiques",
+    "bonnes_pratiques": "Bonnes pratiques",
+    "likes": "Likes"
+  },
+  "toast": {
+    "erreur_commentaire": "Erreur lors de la publication du commentaire",
+    "lien_copie": "Lien copié dans le presse-papiers.",
+    "publication_creee": "Publication créée.",
+    "erreur_creation": "Erreur lors de la création"
+  },
+  "filtres": {
+    "tout": "Tout",
+    "proverbe_adage": "Proverbes & Adages",
+    "citation": "Citations",
+    "ressource_historique": "Histoire",
+    "bonne_pratique": "Bonnes pratiques",
+    "recherche_placeholder": "Rechercher un proverbe, une citation, un auteur..."
+  },
+  "categories": {
+    "proverbe_adage": "Proverbe/Adage",
+    "citation": "Citation",
+    "ressource_historique": "Histoire",
+    "bonne_pratique": "Bonne pratique"
+  },
+  "erreurs": {
+    "chargement_posts": "Erreur lors du chargement des posts",
+    "post_introuvable": "Post non trouvé",
+    "creation_post": "Erreur lors de la création du post",
+    "reaction": "Erreur lors de la réaction",
+    "chargement_commentaires": "Erreur lors du chargement des commentaires",
+    "creation_commentaire": "Erreur lors de la création du commentaire",
+    "reseau": "Erreur réseau"
+  },
+  "publier": {
+    "titre": "Nouvelle publication",
+    "sous_titre": "Partager une valeur africaine",
+    "selectionnez": "Sélectionnez…",
+    "groupe_ethnique": "Groupe ethnique",
+    "aucun": "Aucun",
+    "proverbe_citation": "Proverbe / Citation",
+    "titre_contenu": "Titre du contenu",
+    "proverbe_placeholder": "Saisissez le proverbe ou la citation…",
+    "titre_placeholder": "Titre de votre publication…",
+    "auteur_citation": "Auteur de la citation",
+    "auteur_placeholder": "Ex : Nelson Mandela",
+    "couleur_fond": "Couleur de fond",
+    "couleur": "Couleur {couleur}",
+    "explication": "Explication / Contexte",
+    "explication_placeholder": "Expliquez le sens ou le contexte de cette valeur…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "sagesse, proverbe, afrique",
+    "hashtags_aide": "Séparés par des virgules.",
+    "publication_en_cours": "Publication…",
+    "erreur_obligatoires": "Catégorie, contenu et territoire sont obligatoires."
+  },
+  "carte": {
+    "explication": "Explication",
+    "explication_deux_points": "Explication :",
+    "non_specifie": "Non spécifié"
+  },
+  "modale": {
+    "vues_non_comptees": "(vues non comptées)",
+    "commentaires": "Commentaires ({n})",
+    "commentaire_placeholder": "Partagez votre réflexion...",
+    "aucun_commentaire": "Aucun commentaire pour le moment.",
+    "premier_commentaire": "Soyez le premier à commenter !"
+  },
+  "decouverte": {
+    "titre": "C'est quoi Codimoi ?",
+    "sous_titre": "La mémoire numérique de l'Afrique et de ses diasporas",
+    "intro": "L'histoire, les traditions et les savoirs de l'Afrique et des peuples afro-descendants risquent parfois de se perdre au fil du temps. {marque} est une mémoire collective en ligne où chacun peut {actions} récits, proverbes, traditions et savoirs, pour que rien de précieux ne disparaisse.",
+    "intro_actions": "documenter, conserver et partager",
+    "ce_que_vous_pouvez": "Ce que vous pouvez y faire",
+    "recits_titre": "Partagez vos récits",
+    "recits_texte": "Publiez des récits historiques, conservez des témoignages et documentez traditions et pratiques.",
+    "patrimoine_titre": "Patrimoine immatériel",
+    "patrimoine_texte": "Proverbes, adages, citations et savoirs ancestraux valorisés et transmis.",
+    "bibliotheque_titre": "Bibliothèque mémorielle",
+    "bibliotheque_texte": "Une mémoire collective ouverte à tous, classée par thèmes et facile à parcourir.",
+    "outils_titre": "Les outils à votre disposition",
+    "outil_bibliotheque": "Bibliothèque numérique",
+    "outil_recherche": "Recherche avancée",
+    "outil_classement": "Classement thématique",
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Préserver et transmettre la mémoire africaine, diffuser les connaissances historiques et renforcer, de génération en génération, le sentiment d'appartenance et de continuité entre l'Afrique et ses diasporas.",
+    "compris": "J'ai compris"
+  }
+}

@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<{
   taille: 'md',
 })
 
+const { t } = useI18n()
 const { obtenirNiveau } = useEngagement()
 const niveauLocal = ref<NiveauInfo | null>(props.niveau)
 
@@ -67,7 +68,7 @@ const icone = computed(() => `fa-solid fa-${niveauLocal.value?.badge_icone || 'u
     v-if="niveauLocal"
     class="inline-flex items-center font-semibold rounded-full ring-1"
     :class="[classesCouleur, classesTaille]"
-    :title="`Statut : ${niveauLocal.libelle}`"
+    :title="t('engagement.badge_statut.titre', { libelle: niveauLocal.libelle })"
   >
     <font-awesome-icon :icon="icone" />
     {{ niveauLocal.libelle }}

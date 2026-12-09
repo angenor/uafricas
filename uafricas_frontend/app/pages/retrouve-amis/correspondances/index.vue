@@ -6,6 +6,7 @@ definePageMeta({ layout: false })
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 const { listerCorrespondances, listerNotifications, toutMarquerLu, chargement } = useRetrouvAmis()
+const { t } = useI18n()
 
 // Donnees reactives
 const correspondances = ref<Correspondance[]>([])
@@ -18,15 +19,15 @@ const filtreAvisId = ref('')
 const tri = ref<'score' | 'date'>('score')
 const messageSucces = ref('')
 
-// Options de filtre etat
+// Options de filtre etat (`label` = clé de traduction)
 const optionsEtat: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les états' },
-  { value: 'en_attente', label: 'En attente' },
-  { value: 'acceptee_a', label: 'Acceptee (vous)' },
-  { value: 'acceptee_b', label: 'Acceptee (autre)' },
-  { value: 'mutuelle', label: 'Mutuelle' },
-  { value: 'declinee', label: 'Declinee' },
-  { value: 'archivee', label: 'Archivee' },
+  { value: '', label: 'amis.etats_avis.tous' },
+  { value: 'en_attente', label: 'amis.etats_correspondance.en_attente' },
+  { value: 'acceptee_a', label: 'amis.etats_correspondance.acceptee_a' },
+  { value: 'acceptee_b', label: 'amis.etats_correspondance.acceptee_b' },
+  { value: 'mutuelle', label: 'amis.etats_correspondance.mutuelle' },
+  { value: 'declinee', label: 'amis.etats_correspondance.declinee' },
+  { value: 'archivee', label: 'amis.etats_correspondance.archivee' },
 ]
 
 // Nombre total de pages
@@ -68,7 +69,7 @@ const onToutMarquerLu = async () => {
   const res = await toutMarquerLu()
   if (res) {
     nonLues.value = 0
-    messageSucces.value = `${res.mises_a_jour} notification(s) marquee(s) comme lue(s)`
+    messageSucces.value = t('amis.correspondances.marquees_lues', res.mises_a_jour)
     setTimeout(() => { messageSucces.value = '' }, 3000)
   }
 }
@@ -115,8 +116,8 @@ onUnmounted(() => {
       <!-- L'image était hotlinkée sur Unsplash ; le hero local du module
            existait déjà. -->
       <AfricansBandeauModule
-        titre="Correspondances"
-        sous-titre="Consultez et gérez les profils qui correspondent à vos avis de recherche."
+        :titre="t('amis.nav.correspondances')"
+        :sous-titre="t('amis.correspondances.sous_titre')"
         image="/images/africans/heros/hero-africonnect.jpg"
       />
     </template>
@@ -126,7 +127,7 @@ onUnmounted(() => {
         :segments="[
           { libelle: 'Opafrica', vers: '/retrouve-amis' },
           { libelle: 'Africonnect', vers: '/retrouve-amis' },
-          { libelle: 'Correspondances' },
+          { libelle: t('amis.nav.correspondances') },
         ]"
       />
     </template>
@@ -139,7 +140,7 @@ onUnmounted(() => {
             v-if="nonLues > 0"
             class="inline-flex items-center justify-center min-w-6 h-6 px-2 bg-af-live/50 text-white text-xs font-bold rounded-full"
           >
-            {{ nonLues }} non lue(s)
+            {{ t('amis.correspondances.non_lues', nonLues) }}
           </span>
         </div>
         <button
@@ -149,7 +150,7 @@ onUnmounted(() => {
           @click="onToutMarquerLu"
         >
           <font-awesome-icon :icon="['fas', 'check-double']" class="mr-2" />
-          Tout marquer comme lu
+          {{ t('amis.correspondances.tout_marquer_lu') }}
         </button>
       </div>
 
@@ -168,19 +169,19 @@ onUnmounted(() => {
           class="px-4 py-2.5 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
         >
           <option v-for="opt in optionsEtat" :key="opt.value" :value="opt.value">
-            {{ opt.label }}
+            {{ t(opt.label) }}
           </option>
         </select>
 
         <input
           v-model="filtreAvisId"
           type="text"
-          placeholder="Filtrer par ID d'avis..."
+          :placeholder="t('amis.correspondances.filtrer_id')"
           class="px-4 py-2.5 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
         />
 
         <div class="flex items-center gap-2 ml-auto">
-          <span class="text-sm text-af-atone">Trier par :</span>
+          <span class="text-sm text-af-atone">{{ t('amis.correspondances.trier_par') }}</span>
           <button
             class="px-3 py-2 text-sm rounded-lg border transition-colors cursor-pointer"
             :class="tri === 'score'
@@ -188,7 +189,7 @@ onUnmounted(() => {
               : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat'"
             @click="tri = 'score'"
           >
-            Score
+            {{ t('amis.correspondances.score') }}
           </button>
           <button
             class="px-3 py-2 text-sm rounded-lg border transition-colors cursor-pointer"
@@ -197,7 +198,7 @@ onUnmounted(() => {
               : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat'"
             @click="tri = 'date'"
           >
-            Date
+            {{ t('commun.general.date') }}
           </button>
         </div>
       </div>
@@ -225,9 +226,9 @@ onUnmounted(() => {
         class="text-center py-20 bg-white rounded-2xl border border-af-bordure"
       >
         <font-awesome-icon :icon="['fas', 'users-slash']" class="text-4xl text-af-atone-2 mb-4" />
-        <p class="text-af-atone text-lg mb-2">Aucune correspondance trouvee</p>
+        <p class="text-af-atone text-lg mb-2">{{ t('amis.correspondances.aucune') }}</p>
         <p class="text-af-atone-2 text-sm">
-          Les correspondances apparaitront ici lorsque le systeme identifiera des profils compatibles avec vos avis de recherche.
+          {{ t('amis.correspondances.aucune_texte') }}
         </p>
       </div>
 
@@ -239,6 +240,7 @@ onUnmounted(() => {
         <button
           class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-white text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           :disabled="page <= 1"
+          :aria-label="t('commun.actions.precedent')"
           @click="allerPage(page - 1)"
         >
           <font-awesome-icon :icon="['fas', 'chevron-left']" />
@@ -264,6 +266,7 @@ onUnmounted(() => {
         <button
           class="px-3 py-2 text-sm rounded-lg border border-af-bordure bg-white text-af-corps hover:bg-af-fond transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           :disabled="page >= totalPages"
+          :aria-label="t('commun.actions.suivant')"
           @click="allerPage(page + 1)"
         >
           <font-awesome-icon :icon="['fas', 'chevron-right']" />

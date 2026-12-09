@@ -24,6 +24,8 @@ const props = defineProps<{
 }>()
 
 const { listerPropositionsSupport, deciderProposition, erreur } = useMediaDetention()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const demandes = ref<PropositionMediaAPI[]>([])
 const chargement = ref(false)
@@ -48,17 +50,17 @@ const charger = async () => {
 onMounted(charger)
 
 const auteur = (d: PropositionMediaAPI) =>
-  `${d.auteur_prenom ?? ''} ${d.auteur_nom ?? ''}`.trim() || 'Membre'
+  `${d.auteur_prenom ?? ''} ${d.auteur_nom ?? ''}`.trim() || t('media.commentaires.membre')
 
 const titre = (d: PropositionMediaAPI) => {
   const donnees = d.donnees as Record<string, unknown>
   return (donnees.titre as string)
     || (donnees.motivation as string)
-    || 'Demande sans titre'
+    || t('media.demandes_engagement.sans_titre')
 }
 
 const dateFormatee = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  formaterDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 
 const accepter = async (d: PropositionMediaAPI) => {
   if (traitement.value) return
@@ -89,12 +91,11 @@ const refuser = async (d: PropositionMediaAPI) => {
     </p>
 
     <p v-if="chargement" class="py-6 text-center text-sm text-af-atone">
-      Chargement des demandes…
+      {{ t('media.demandes_engagement.chargement') }}
     </p>
 
     <p v-else-if="demandes.length === 0" class="py-6 text-center text-sm text-af-atone">
-      Aucune demande en attente. Les idées de contenu et les demandes d'animation
-      déposées par les visiteurs apparaîtront ici.
+      {{ t('media.demandes_engagement.vide') }}
     </p>
 
     <ul v-else class="space-y-4">
@@ -114,14 +115,14 @@ const refuser = async (d: PropositionMediaAPI) => {
               :icon="['fas', demande.type_objet === 'animation_programme' ? 'microphone' : 'lightbulb']"
               class="w-3 h-3"
             />
-            {{ demande.type_objet === 'animation_programme' ? 'Demande d\'animation' : 'Idée de contenu' }}
+            {{ demande.type_objet === 'animation_programme' ? t('media.type_objet.animation_programme') : t('media.type_objet.idee_contenu') }}
           </span>
           <span class="text-xs text-af-atone">{{ dateFormatee(demande.created_at) }}</span>
         </div>
 
         <h4 class="mt-3 font-semibold text-af-encre">{{ titre(demande) }}</h4>
         <p class="mt-1 text-sm text-af-corps">{{ demande.justification }}</p>
-        <p class="mt-2 text-xs text-af-atone">Proposée par {{ auteur(demande) }}</p>
+        <p class="mt-2 text-xs text-af-atone">{{ t('media.demandes_engagement.proposee_par', { nom: auteur(demande) }) }}</p>
 
         <!-- Dire ce que l'acceptation engage : ajouter un co-détenteur n'est pas
              un simple accusé de réception, il ouvre la grille à un tiers. -->
@@ -129,8 +130,7 @@ const refuser = async (d: PropositionMediaAPI) => {
           v-if="demande.type_objet === 'animation_programme' && peutDecider"
           class="mt-3 rounded-lg bg-af-chocolat/5 px-3 py-2 text-xs text-af-chocolat"
         >
-          Accepter cette demande ajoutera {{ auteur(demande) }} à l'équipe du
-          support : elle ou il pourra alors programmer des créneaux.
+          {{ t('media.demandes_engagement.accepter_info', { nom: auteur(demande) }) }}
         </p>
 
         <div v-if="peutDecider" class="mt-4 flex flex-wrap gap-2">
@@ -141,7 +141,7 @@ const refuser = async (d: PropositionMediaAPI) => {
             @click="accepter(demande)"
           >
             <font-awesome-icon :icon="['fas', 'check']" class="w-3.5 h-3.5" />
-            Accepter
+            {{ t('media.demandes_engagement.accepter') }}
           </button>
           <button
             type="button"
@@ -150,23 +150,23 @@ const refuser = async (d: PropositionMediaAPI) => {
             @click="refusOuvert = refusOuvert === demande.id ? null : demande.id"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-3.5 h-3.5" />
-            Refuser
+            {{ t('media.demandes_engagement.refuser') }}
           </button>
         </div>
 
         <p v-else class="mt-4 text-xs text-af-atone">
-          Seul le propriétaire du support décide de ces demandes.
+          {{ t('media.demandes_engagement.proprietaire_seul') }}
         </p>
 
         <div v-if="refusOuvert === demande.id" class="mt-3">
           <label class="mb-1 block text-sm font-medium text-af-corps">
-            Motif du refus
-            <span class="font-normal text-af-corps">(10 caractères minimum)</span>
+            {{ t('media.demandes_engagement.motif_refus') }}
+            <span class="font-normal text-af-corps">{{ t('media.demandes_engagement.minimum', { n: 10 }) }}</span>
           </label>
           <textarea
             v-model="motifs[demande.id]"
             rows="2"
-            placeholder="Expliquez votre décision à l'auteur…"
+            :placeholder="t('media.demandes_engagement.motif_placeholder')"
             class="w-full resize-none rounded-lg border border-af-bordure px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-af-chocolat"
           ></textarea>
           <button
@@ -175,7 +175,8 @@ const refuser = async (d: PropositionMediaAPI) => {
             class="mt-2 cursor-pointer rounded-full bg-gray-800 px-4 py-1.5 text-sm font-semibold text-af-encre transition-colors hover:bg-gray-900 disabled:cursor-default disabled:opacity-50"
             @click="refuser(demande)"
           >
-            Confirmer le refus
+            {{ t('media.demandes_engagement.confirmer_refus') }}
+
           </button>
         </div>
       </li>

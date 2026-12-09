@@ -91,12 +91,13 @@ export interface CreerCodiMoiPayload {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const CATEGORIES_POST: { value: CategoriePost | ''; label: string; icon: string }[] = [
-  { value: '', label: 'Tout', icon: 'fa-solid fa-globe' },
-  { value: 'proverbe_adage', label: 'Proverbes & Adages', icon: 'fa-solid fa-quote-left' },
-  { value: 'citation', label: 'Citations', icon: 'fa-solid fa-quote-right' },
-  { value: 'ressource_historique', label: 'Histoire', icon: 'fa-solid fa-landmark' },
-  { value: 'bonne_pratique', label: 'Bonnes pratiques', icon: 'fa-solid fa-lightbulb' },
+/** `cle` : clé i18n du libellé, traduite à l'affichage par `t(c.cle)`. */
+export const CATEGORIES_POST: { value: CategoriePost | ''; cle: string; icon: string }[] = [
+  { value: '', cle: 'codimoi.filtres.tout', icon: 'fa-solid fa-globe' },
+  { value: 'proverbe_adage', cle: 'codimoi.filtres.proverbe_adage', icon: 'fa-solid fa-quote-left' },
+  { value: 'citation', cle: 'codimoi.filtres.citation', icon: 'fa-solid fa-quote-right' },
+  { value: 'ressource_historique', cle: 'codimoi.filtres.ressource_historique', icon: 'fa-solid fa-landmark' },
+  { value: 'bonne_pratique', cle: 'codimoi.filtres.bonne_pratique', icon: 'fa-solid fa-lightbulb' },
 ]
 
 export const COULEURS_FOND = [
@@ -120,23 +121,6 @@ export const GROUPES_ETHNIQUES = [
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
 
-export const formatDateRelative = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  const now = new Date()
-  const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
-
-  if (diffInMinutes < 1) return 'À l\'instant'
-  if (diffInMinutes < 60) return `Il y a ${diffInMinutes} min`
-  if (diffInMinutes < 1440) return `Il y a ${Math.floor(diffInMinutes / 60)} h`
-  if (diffInMinutes < 10080) return `Il y a ${Math.floor(diffInMinutes / 1440)} j`
-
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
-  })
-}
-
 export const getCategoryStyle = (categorie: CategoriePost): string => {
   const styles: Record<CategoriePost, string> = {
     proverbe_adage: 'bg-purple-100 text-purple-800',
@@ -147,7 +131,19 @@ export const getCategoryStyle = (categorie: CategoriePost): string => {
   return styles[categorie] || 'bg-gray-100 text-gray-800'
 }
 
-export const getCategoryLabel = (categorie: CategoriePost): string => {
+/** Clé i18n du libellé (singulier) d'une catégorie : `t(cleCategorie(c))`. */
+export const cleCategorie = (categorie: CategoriePost | string): string =>
+  ['proverbe_adage', 'citation', 'ressource_historique', 'bonne_pratique'].includes(categorie)
+    ? `codimoi.categories.${categorie}`
+    : ''
+
+/**
+ * Libellé d'une catégorie. Avec `t`, il suit la langue courante ; sans, il
+ * reste en français (compatibilité des appelants hors lot, ex. `pages/index.vue`).
+ */
+export const getCategoryLabel = (categorie: CategoriePost, t?: (cle: string) => string): string => {
+  const cle = cleCategorie(categorie)
+  if (t && cle) return t(cle)
   const labels: Record<CategoriePost, string> = {
     proverbe_adage: 'Proverbe/Adage',
     citation: 'Citation',
@@ -162,6 +158,7 @@ export const getCategoryLabel = (categorie: CategoriePost): string => {
 // ──────────────────────────────────────────────────────────────
 
 export const useCodiMoi = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -200,13 +197,13 @@ export const useCodiMoi = () => {
       })
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des posts')
+        throw new Error(reponse.error || t('codimoi.erreurs.chargement_posts'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerPosts:', e)
       return null
@@ -230,13 +227,13 @@ export const useCodiMoi = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Post non trouve')
+        throw new Error(reponse.error || t('codimoi.erreurs.post_introuvable'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirPost:', e)
       return null
@@ -264,13 +261,13 @@ export const useCodiMoi = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la creation du post')
+        throw new Error(reponse.error || t('codimoi.erreurs.creation_post'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur creerPost:', e)
       return null
@@ -297,13 +294,13 @@ export const useCodiMoi = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la reaction')
+        throw new Error(reponse.error || t('codimoi.erreurs.reaction'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur reagir:', e)
       return null
@@ -322,13 +319,13 @@ export const useCodiMoi = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des commentaires')
+        throw new Error(reponse.error || t('codimoi.erreurs.chargement_commentaires'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerCommentaires:', e)
       return null
@@ -352,13 +349,13 @@ export const useCodiMoi = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la creation du commentaire')
+        throw new Error(reponse.error || t('codimoi.erreurs.creation_commentaire'))
       }
 
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('codimoi.erreurs.reseau')
       erreur.value = message
       console.error('Erreur creerCommentaire:', e)
       return null

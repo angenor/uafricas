@@ -35,6 +35,14 @@ export const useAuth = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  // `useAuth` sert aussi dans des middlewares et plugins, où `useI18n()` est
+  // interdit : on passe par le `$t` global (globalInjection), capté ici tant
+  // que le contexte Nuxt existe (il ne survit pas à un `await`).
+  const nuxtApp = useNuxtApp()
+  const t = (cle: string): string => {
+    const tGlobal = (nuxtApp.vueApp.config.globalProperties as { $t?: (c: string) => string }).$t
+    return tGlobal ? tGlobal(cle) : cle
+  }
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -53,14 +61,14 @@ export const useAuth = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de l\'inscription')
+        throw new Error(reponse.error || t('auth.erreurs.inscription'))
       }
 
       // Retourner l'email pour la page de confirmation
       return reponse.data.email
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('auth.erreurs.reseau')
       error.value = message
       throw e
     }
@@ -84,7 +92,7 @@ export const useAuth = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la verification')
+        throw new Error(reponse.error || t('auth.erreurs.verification'))
       }
 
       const { utilisateur, access_token, refresh_token } = reponse.data
@@ -92,7 +100,7 @@ export const useAuth = () => {
       return utilisateur
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Token invalide ou expire'
+      const message = e?.data?.error || e?.message || t('auth.erreurs.token_invalide')
       error.value = message
       throw e
     }
@@ -116,13 +124,13 @@ export const useAuth = () => {
       )
 
       if (!reponse.success) {
-        throw new Error(reponse.error || 'Erreur lors du renvoi')
+        throw new Error(reponse.error || t('auth.erreurs.renvoi'))
       }
 
-      return reponse.data?.message || 'Email envoye'
+      return reponse.data?.message || t('auth.erreurs.email_envoye')
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('auth.erreurs.reseau')
       error.value = message
       throw e
     }
@@ -146,7 +154,7 @@ export const useAuth = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur de connexion')
+        throw new Error(reponse.error || t('auth.erreurs.connexion'))
       }
 
       const { utilisateur, access_token, refresh_token } = reponse.data
@@ -154,7 +162,7 @@ export const useAuth = () => {
       return utilisateur
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur de connexion'
+      const message = e?.data?.error || e?.message || t('auth.erreurs.connexion')
       error.value = message
       throw e
     }
@@ -221,7 +229,7 @@ export const useAuth = () => {
 
   // ── Google login (placeholder) ─────────────────────
   const loginWithGoogle = async () => {
-    error.value = 'La connexion Google n\'est pas encore disponible'
+    error.value = t('auth.erreurs.google_indisponible')
     throw new Error(error.value)
   }
 

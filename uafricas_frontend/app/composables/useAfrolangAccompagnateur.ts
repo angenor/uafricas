@@ -53,6 +53,7 @@ function extraireMessage(e: unknown, fallback: string): string {
 }
 
 export const useAfrolangAccompagnateur = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -89,12 +90,12 @@ export const useAfrolangAccompagnateur = () => {
         headers: authHeaders(),
       })
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -131,13 +132,13 @@ export const useAfrolangAccompagnateur = () => {
         { method: 'POST', headers: authHeaders() },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || "Erreur lors de l'acceptation")
+        throw new Error(reponse.error || t('afrolang.erreurs.acceptation'))
       }
       mesRecommandationsEnAttente.value = Math.max(0, mesRecommandationsEnAttente.value - 1)
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -161,13 +162,13 @@ export const useAfrolangAccompagnateur = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du refus')
+        throw new Error(reponse.error || t('afrolang.erreurs.refus'))
       }
       mesRecommandationsEnAttente.value = Math.max(0, mesRecommandationsEnAttente.value - 1)
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -184,12 +185,12 @@ export const useAfrolangAccompagnateur = () => {
         { method: 'POST', headers: authHeaders() },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du retrait')
+        throw new Error(reponse.error || t('afrolang.erreurs.retrait'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {

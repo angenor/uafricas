@@ -19,8 +19,10 @@ const props = withDefaults(defineProps<{
   libelleTous?: string
 }>(), {
   unique: false,
-  libelleTous: 'Tout',
+  libelleTous: undefined,
 })
+
+const { t } = useI18n()
 
 const emit = defineEmits<{ 'update:selection': [valeur: string[]] }>()
 
@@ -54,7 +56,8 @@ const classeChoix = (actif: boolean, vide = false) => [
       :aria-pressed="selection.length === 0"
       @click="emit('update:selection', [])"
     >
-      {{ libelleTous }}
+      {{ libelleTous ?? t('media.choix_famille_tele.tout') }}
+
     </button>
     <button
       v-for="item in items"

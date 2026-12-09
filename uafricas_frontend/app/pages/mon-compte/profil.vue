@@ -2,16 +2,16 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Mon compte"
+        :titre="t('compte.fil.mon_compte')"
         :sous-titre="profil ? profil.email : undefined"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Mon compte' }]">
+      <AfricansFilAriane :segments="[{ libelle: t('compte.fil.mon_compte') }]">
         <template v-if="profil" #action>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-eye" :vers="`/profil/${profil.id}`">
-            Voir mon profil public
+            {{ t('compte.profil.voir_profil_public') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -35,10 +35,10 @@
           <AfricansAvatar :nom="nomComplet" :src="photoComplete" :taille="112" />
           <label
             class="absolute right-0 bottom-0 grid size-9 cursor-pointer place-items-center rounded-full bg-af-vert text-white opacity-0 shadow-md transition group-hover:opacity-100 focus-within:opacity-100"
-            title="Changer ma photo"
+            :title="t('compte.profil.changer_photo')"
           >
             <font-awesome-icon icon="fa-solid fa-image" class="text-xs" />
-            <span class="sr-only">Changer ma photo de profil</span>
+            <span class="sr-only">{{ t('compte.profil.changer_photo_profil') }}</span>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -63,7 +63,7 @@
             <AfricansEtiquette v-for="role in profil.roles" :key="role">{{ role }}</AfricansEtiquette>
             <span class="flex items-center gap-1.5 text-[12px]/[1.4] text-af-atone">
               <font-awesome-icon icon="fa-solid fa-calendar" />
-              Membre depuis {{ dateInscription }}
+              {{ t('compte.profil.membre_depuis', { date: dateInscription }) }}
             </span>
           </div>
 
@@ -72,7 +72,7 @@
                s'affiche pour qui ne détient aucun support. -->
           <div v-if="nombreSupports > 0" class="mt-4 flex justify-center sm:justify-start">
             <AfricansBouton variante="secondaire" icone="fa-solid fa-tv" @click="allerAuxSupports">
-              Gérer mes supports médias ({{ nombreSupports }})
+              {{ t('compte.profil.gerer_supports', { n: nombreSupports }) }}
             </AfricansBouton>
           </div>
         </div>
@@ -123,28 +123,28 @@
             <!-- ─── Onglet Informations ─── -->
             <div v-if="ongletActif === 'informations'" class="space-y-6">
               <div class="flex items-center justify-between mb-2">
-                <h2 class="text-lg font-semibold text-af-encre">Informations personnelles</h2>
+                <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.informations.titre') }}</h2>
                 <button
                   v-if="!modeEdition"
                   class="flex items-center gap-2 px-4 py-2 text-sm text-af-chocolat hover:bg-af-chocolat/5 rounded-lg transition-colors"
                   @click="activerEdition"
                 >
                   <font-awesome-icon icon="fa-solid fa-pen-to-square" />
-                  Modifier
+                  {{ t('commun.actions.modifier') }}
                 </button>
               </div>
 
               <!-- Mode Lecture -->
               <div v-if="!modeEdition" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ProfilChampLecture label="Prénom" :valeur="profil.prenom" icon="fa-solid fa-user" />
-                <ProfilChampLecture label="Nom" :valeur="profil.nom" icon="fa-solid fa-user" />
-                <ProfilChampLecture label="Email" :valeur="profil.email" icon="fa-solid fa-envelope" />
-                <ProfilChampLecture label="Téléphone" :valeur="profil.telephone" icon="fa-solid fa-phone" />
-                <ProfilChampLecture label="Genre" :valeur="genreLabel" icon="fa-solid fa-user" />
-                <ProfilChampLecture label="Date de naissance" :valeur="dateNaissanceFormatee" icon="fa-solid fa-calendar" />
-                <ProfilChampLecture label="Fonction" :valeur="profil.fonction" icon="fa-solid fa-briefcase" />
+                <ProfilChampLecture :label="t('compte.profil.champs.prenom')" :valeur="profil.prenom" icon="fa-solid fa-user" />
+                <ProfilChampLecture :label="t('compte.profil.champs.nom')" :valeur="profil.nom" icon="fa-solid fa-user" />
+                <ProfilChampLecture :label="t('compte.profil.champs.email')" :valeur="profil.email" icon="fa-solid fa-envelope" />
+                <ProfilChampLecture :label="t('compte.profil.champs.telephone')" :valeur="profil.telephone" icon="fa-solid fa-phone" />
+                <ProfilChampLecture :label="t('compte.profil.champs.genre')" :valeur="genreLabel" icon="fa-solid fa-user" />
+                <ProfilChampLecture :label="t('compte.profil.champs.date_naissance')" :valeur="dateNaissanceFormatee" icon="fa-solid fa-calendar" />
+                <ProfilChampLecture :label="t('compte.profil.champs.fonction')" :valeur="profil.fonction" icon="fa-solid fa-briefcase" />
                 <div class="md:col-span-2">
-                  <ProfilChampLecture label="Biographie" :valeur="profil.biographie" icon="fa-solid fa-align-left" />
+                  <ProfilChampLecture :label="t('compte.profil.champs.biographie')" :valeur="profil.biographie" icon="fa-solid fa-align-left" />
                 </div>
               </div>
 
@@ -152,7 +152,7 @@
               <form v-else @submit.prevent="sauvegarderProfil" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Prénom</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.prenom') }}</label>
                     <input
                       v-model="formulaire.prenom"
                       type="text"
@@ -160,7 +160,7 @@
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Nom</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.nom') }}</label>
                     <input
                       v-model="formulaire.nom"
                       type="text"
@@ -168,7 +168,7 @@
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Téléphone</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.telephone') }}</label>
                     <input
                       v-model="formulaire.telephone"
                       type="tel"
@@ -177,18 +177,18 @@
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Genre</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.genre') }}</label>
                     <select
                       v-model="formulaire.genre"
                       class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
                     >
-                      <option value="non_precise">Non précisé</option>
-                      <option value="homme">Homme</option>
-                      <option value="femme">Femme</option>
+                      <option value="non_precise">{{ t('compte.profil.genres.non_precise') }}</option>
+                      <option value="homme">{{ t('compte.profil.genres.homme') }}</option>
+                      <option value="femme">{{ t('compte.profil.genres.femme') }}</option>
                     </select>
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Date de naissance</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.date_naissance') }}</label>
                     <input
                       v-model="formulaire.date_naissance"
                       type="date"
@@ -196,21 +196,21 @@
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Fonction</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.fonction') }}</label>
                     <input
                       v-model="formulaire.fonction"
                       type="text"
-                      placeholder="Ex: Developpeur, Enseignant..."
+                      :placeholder="t('compte.profil.placeholders.fonction')"
                       class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
                     />
                   </div>
                 </div>
                 <div class="space-y-2">
-                  <label class="text-sm font-medium text-af-corps block">Biographie</label>
+                  <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.biographie') }}</label>
                   <textarea
                     v-model="formulaire.biographie"
                     rows="4"
-                    placeholder="Parlez de vous..."
+                    :placeholder="t('compte.profil.placeholders.biographie')"
                     class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white resize-none"
                   ></textarea>
                 </div>
@@ -222,7 +222,7 @@
                     class="px-5 py-2.5 text-sm text-af-corps hover:bg-af-fond rounded-lg transition-colors"
                     @click="annulerEdition"
                   >
-                    Annuler
+                    {{ t('commun.actions.annuler') }}
                   </button>
                   <button
                     type="submit"
@@ -233,7 +233,7 @@
                       :icon="profilComposable.loading.value ? 'fa-solid fa-spinner' : 'fa-solid fa-floppy-disk'"
                       :class="{ 'animate-spin': profilComposable.loading.value }"
                     />
-                    Enregistrer
+                    {{ t('commun.actions.enregistrer') }}
                   </button>
                 </div>
               </form>
@@ -242,56 +242,56 @@
             <!-- ─── Onglet Localisation ─── -->
             <div v-if="ongletActif === 'localisation'" class="space-y-6">
               <div class="flex items-center justify-between mb-2">
-                <h2 class="text-lg font-semibold text-af-encre">Localisation et préférences</h2>
+                <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.localisation.titre') }}</h2>
                 <button
                   v-if="!modeEditionLocalisation"
                   class="flex items-center gap-2 px-4 py-2 text-sm text-af-chocolat hover:bg-af-chocolat/5 rounded-lg transition-colors"
                   @click="activerEditionLocalisation"
                 >
                   <font-awesome-icon icon="fa-solid fa-pen-to-square" />
-                  Modifier
+                  {{ t('commun.actions.modifier') }}
                 </button>
               </div>
 
               <!-- Mode Lecture -->
               <div v-if="!modeEditionLocalisation" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <ProfilChampLecture label="Ville" :valeur="profil.ville" icon="fa-solid fa-location-dot" />
-                <ProfilChampLecture label="Localite / Quartier" :valeur="profil.localite" icon="fa-solid fa-map-pin" />
-                <ProfilChampLecture label="Langue preferee" :valeur="langueLabel" icon="fa-solid fa-language" />
+                <ProfilChampLecture :label="t('compte.profil.champs.ville')" :valeur="profil.ville" icon="fa-solid fa-location-dot" />
+                <ProfilChampLecture :label="t('compte.profil.champs.localite')" :valeur="profil.localite" icon="fa-solid fa-map-pin" />
+                <ProfilChampLecture :label="t('compte.profil.champs.langue_preferee')" :valeur="langueLabel" icon="fa-solid fa-language" />
               </div>
 
               <!-- Mode Edition -->
               <form v-else @submit.prevent="sauvegarderLocalisation" class="space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Ville</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.ville') }}</label>
                     <input
                       v-model="formulaireLocalisation.ville"
                       type="text"
-                      placeholder="Ex: Abidjan, Dakar..."
+                      :placeholder="t('compte.profil.placeholders.ville')"
                       class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Localite / Quartier</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.localite') }}</label>
                     <input
                       v-model="formulaireLocalisation.localite"
                       type="text"
-                      placeholder="Ex: Cocody, Plateau..."
+                      :placeholder="t('compte.profil.placeholders.localite')"
                       class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
                     />
                   </div>
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Langue preferee</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.langue_preferee') }}</label>
                     <select
                       v-model="formulaireLocalisation.langue_preferee"
                       class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
                     >
-                      <option value="fr">Francais</option>
-                      <option value="en">Anglais</option>
-                      <option value="pt">Portugais</option>
-                      <option value="ar">Arabe</option>
-                      <option value="sw">Swahili</option>
+                      <option value="fr">{{ t('compte.profil.langues.fr') }}</option>
+                      <option value="en">{{ t('compte.profil.langues.en') }}</option>
+                      <option value="pt">{{ t('compte.profil.langues.pt') }}</option>
+                      <option value="ar">{{ t('compte.profil.langues.ar') }}</option>
+                      <option value="sw">{{ t('compte.profil.langues.sw') }}</option>
                     </select>
                   </div>
                 </div>
@@ -302,7 +302,7 @@
                     class="px-5 py-2.5 text-sm text-af-corps hover:bg-af-fond rounded-lg transition-colors"
                     @click="modeEditionLocalisation = false"
                   >
-                    Annuler
+                    {{ t('commun.actions.annuler') }}
                   </button>
                   <button
                     type="submit"
@@ -313,7 +313,7 @@
                       :icon="profilComposable.loading.value ? 'fa-solid fa-spinner' : 'fa-solid fa-floppy-disk'"
                       :class="{ 'animate-spin': profilComposable.loading.value }"
                     />
-                    Enregistrer
+                    {{ t('commun.actions.enregistrer') }}
                   </button>
                 </div>
               </form>
@@ -334,9 +334,9 @@
                       <font-awesome-icon icon="fa-solid fa-eye" class="text-sm" />
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-af-encre">Profil trouvable</p>
+                      <p class="text-sm font-medium text-af-encre">{{ t('compte.profil.africonnect.trouvable') }}</p>
                       <p class="text-xs text-af-atone">
-                        {{ profil.est_trouvable ? 'Votre profil est visible pour le matching' : 'Votre profil est masque' }}
+                        {{ profil.est_trouvable ? t('compte.profil.africonnect.visible') : t('compte.profil.africonnect.masque') }}
                       </p>
                     </div>
                   </div>
@@ -344,7 +344,7 @@
                     class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium"
                     :class="profil.est_trouvable ? 'bg-af-vert/10 text-af-vert' : 'bg-af-fond text-af-atone'"
                   >
-                    {{ profil.est_trouvable ? 'Actif' : 'Inactif' }}
+                    {{ profil.est_trouvable ? t('compte.profil.africonnect.actif') : t('compte.profil.africonnect.inactif') }}
                   </span>
                 </div>
               </div>
@@ -356,8 +356,8 @@
                     <font-awesome-icon icon="fa-solid fa-route" class="text-sm" />
                   </div>
                   <div>
-                    <h3 class="text-sm font-semibold text-af-encre">Mon parcours</h3>
-                    <p class="text-xs text-af-atone">{{ parcoursRetrouvAmis.length }} entree(s) de parcours</p>
+                    <h3 class="text-sm font-semibold text-af-encre">{{ t('compte.profil.africonnect.parcours') }}</h3>
+                    <p class="text-xs text-af-atone">{{ t('compte.profil.africonnect.entrees', parcoursRetrouvAmis.length) }}</p>
                   </div>
                 </div>
 
@@ -385,27 +385,27 @@
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm text-af-chocolat hover:bg-af-chocolat/5 rounded-lg transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-arrow-right" class="text-xs" />
-                  Gérer dans Africonnect
+                  {{ t('compte.profil.africonnect.gerer') }}
                 </NuxtLink>
               </div>
             </div>
 
             <!-- ─── Onglet Sécurité ─── -->
             <div v-if="ongletActif === 'securite'" class="space-y-6">
-              <h2 class="text-lg font-semibold text-af-encre mb-2">Sécurité du compte</h2>
+              <h2 class="text-lg font-semibold text-af-encre mb-2">{{ t('compte.profil.securite.titre') }}</h2>
 
               <!-- Infos compte -->
               <div class="bg-af-fond rounded-lg p-5 space-y-4">
-                <h3 class="text-sm font-semibold text-af-corps uppercase tracking-wide">Informations du compte</h3>
+                <h3 class="text-sm font-semibold text-af-corps uppercase tracking-wide">{{ t('compte.profil.securite.informations') }}</h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-af-vert/10 text-af-vert flex items-center justify-center">
                       <font-awesome-icon icon="fa-solid fa-envelope" class="text-sm" />
                     </div>
                     <div>
-                      <p class="text-xs text-af-atone">Email vérifié</p>
+                      <p class="text-xs text-af-atone">{{ t('compte.profil.securite.email_verifie') }}</p>
                       <p class="text-sm font-medium" :class="profil.email_verifie ? 'text-af-vert' : 'text-af-live'">
-                        {{ profil.email_verifie ? 'Oui' : 'Non' }}
+                        {{ profil.email_verifie ? t('commun.general.oui') : t('commun.general.non') }}
                       </p>
                     </div>
                   </div>
@@ -414,7 +414,7 @@
                       <font-awesome-icon icon="fa-solid fa-calendar" class="text-sm" />
                     </div>
                     <div>
-                      <p class="text-xs text-af-atone">Date d'inscription</p>
+                      <p class="text-xs text-af-atone">{{ t('compte.profil.securite.date_inscription') }}</p>
                       <p class="text-sm font-medium text-af-corps">{{ dateInscriptionComplete }}</p>
                     </div>
                   </div>
@@ -423,7 +423,7 @@
                       <font-awesome-icon icon="fa-solid fa-clock-rotate-left" class="text-sm" />
                     </div>
                     <div>
-                      <p class="text-xs text-af-atone">Derniere connexion</p>
+                      <p class="text-xs text-af-atone">{{ t('compte.profil.securite.derniere_connexion') }}</p>
                       <p class="text-sm font-medium text-af-corps">{{ derniereConnexionFormatee }}</p>
                     </div>
                   </div>
@@ -434,7 +434,7 @@
                       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-sm" />
                     </div>
                     <div>
-                      <p class="text-xs text-af-atone">Etat du compte</p>
+                      <p class="text-xs text-af-atone">{{ t('compte.profil.securite.etat_compte') }}</p>
                       <p class="text-sm font-medium" :class="profil.etat === 'actif' ? 'text-af-vert' : 'text-af-chocolat'">
                         {{ etatLabel }}
                       </p>
@@ -449,12 +449,12 @@
                   <div class="w-9 h-9 rounded-lg bg-af-live/10 text-af-live flex items-center justify-center">
                     <font-awesome-icon icon="fa-solid fa-lock" class="text-sm" />
                   </div>
-                  <h3 class="text-sm font-semibold text-af-encre">Changer le mot de passe</h3>
+                  <h3 class="text-sm font-semibold text-af-encre">{{ t('compte.profil.securite.changer_mdp') }}</h3>
                 </div>
 
                 <form @submit.prevent="handleChangerMotDePasse" class="space-y-4">
                   <div class="space-y-2">
-                    <label class="text-sm font-medium text-af-corps block">Mot de passe actuel</label>
+                    <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_actuel') }}</label>
                     <input
                       v-model="formulaireMdp.ancien_mot_de_passe"
                       type="password"
@@ -464,7 +464,7 @@
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-2">
-                      <label class="text-sm font-medium text-af-corps block">Nouveau mot de passe</label>
+                      <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_nouveau') }}</label>
                       <input
                         v-model="formulaireMdp.nouveau_mot_de_passe"
                         type="password"
@@ -474,7 +474,7 @@
                       />
                     </div>
                     <div class="space-y-2">
-                      <label class="text-sm font-medium text-af-corps block">Confirmer le mot de passe</label>
+                      <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.securite.mdp_confirmer') }}</label>
                       <input
                         v-model="formulaireMdp.confirmation_mot_de_passe"
                         type="password"
@@ -494,7 +494,7 @@
                         :icon="profilComposable.loading.value ? 'fa-solid fa-spinner' : 'fa-solid fa-lock'"
                         :class="{ 'animate-spin': profilComposable.loading.value }"
                       />
-                      Changer le mot de passe
+                      {{ t('compte.profil.securite.changer_mdp') }}
                     </button>
                   </div>
                 </form>
@@ -503,7 +503,7 @@
 
             <!-- ─── Onglet Bibliothèque Humaine ─── -->
             <div v-if="ongletActif === 'bibliotheque-humaine'" class="space-y-6">
-              <h2 class="text-lg font-semibold text-af-encre">Bibliothèque Humaine</h2>
+              <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.bibliotheque.titre') }}</h2>
 
               <div v-if="chargementDemande" class="flex justify-center py-8">
                 <font-awesome-icon icon="fa-solid fa-spinner" class="text-2xl text-af-chocolat animate-spin" />
@@ -511,13 +511,13 @@
 
               <div v-else-if="!maDemande" class="text-center py-10">
                 <font-awesome-icon icon="fa-solid fa-book-open" class="text-4xl text-af-atone-2 mb-3" />
-                <p class="text-af-atone text-sm mb-4">Vous n'avez pas encore soumis de demande pour rejoindre la Bibliothèque Humaine.</p>
+                <p class="text-af-atone text-sm mb-4">{{ t('compte.profil.bibliotheque.aucune') }}</p>
                 <NuxtLink
                   to="/bibliotheque/humaine"
                   class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
-                  Soumettre une demande
+                  {{ t('compte.profil.demandes.soumettre') }}
                 </NuxtLink>
               </div>
 
@@ -550,20 +550,20 @@
                       }"
                     >
                       {{
-                        maDemande.statut === 'en_attente' ? 'En attente de validation'
-                        : maDemande.statut === 'valide' ? 'Demande validée'
-                        : 'Demande rejetée'
+                        maDemande.statut === 'en_attente' ? t('compte.profil.demandes.en_attente')
+                        : maDemande.statut === 'valide' ? t('compte.profil.demandes.validee')
+                        : t('compte.profil.demandes.rejetee')
                       }}
                     </p>
                     <p class="text-xs text-af-atone mt-0.5">
-                      Soumis le {{ new Date(maDemande.createdAt).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }) }}
+                      {{ t('compte.profil.demandes.soumis_le', { date: formaterDate(maDemande.createdAt, { day: '2-digit', month: 'long', year: 'numeric' }) }) }}
                     </p>
                   </div>
                 </div>
 
                 <!-- Commentaire admin si rejeté -->
                 <div v-if="maDemande.statut === 'rejete' && maDemande.commentaireAdmin" class="p-4 bg-af-live/5 border border-af-live/30 rounded-lg">
-                  <p class="text-xs font-semibold text-af-live uppercase tracking-wide mb-1">Motif du rejet</p>
+                  <p class="text-xs font-semibold text-af-live uppercase tracking-wide mb-1">{{ t('compte.profil.demandes.motif_rejet') }}</p>
                   <p class="text-sm text-af-live">{{ maDemande.commentaireAdmin }}</p>
                 </div>
 
@@ -574,22 +574,22 @@
                     class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-right" />
-                    Soumettre une nouvelle demande
+                    {{ t('compte.profil.demandes.soumettre_nouvelle') }}
                   </NuxtLink>
                 </div>
 
                 <!-- Résumé -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">Fonction déclarée</p>
+                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">{{ t('compte.profil.bibliotheque.fonction_declaree') }}</p>
                     <p class="text-sm text-af-corps">{{ maDemande.fonction }}</p>
                   </div>
                   <div v-if="maDemande.pays">
-                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">Territoire</p>
+                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">{{ t('commun.general.territoire') }}</p>
                     <p class="text-sm text-af-corps">{{ maDemande.pays }}</p>
                   </div>
                   <div v-if="maDemande.specialites.length > 0" class="md:col-span-2">
-                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">Spécialités</p>
+                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">{{ t('compte.profil.bibliotheque.specialites') }}</p>
                     <div class="flex flex-wrap gap-1">
                       <span
                         v-for="s in maDemande.specialites"
@@ -604,7 +604,7 @@
 
             <!-- ─── Onglet Expertise ─── -->
             <div v-if="ongletActif === 'expertise'" class="space-y-6">
-              <h2 class="text-lg font-semibold text-af-encre">Mon expertise</h2>
+              <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.expertise.titre') }}</h2>
 
               <div v-if="chargementExpertise" class="flex justify-center py-8">
                 <font-awesome-icon icon="fa-solid fa-spinner" class="text-2xl text-af-chocolat animate-spin" />
@@ -612,13 +612,13 @@
 
               <div v-else-if="!maCandidatureExpert" class="text-center py-10">
                 <font-awesome-icon icon="fa-solid fa-user-tie" class="text-4xl text-af-atone-2 mb-3" />
-                <p class="text-af-atone text-sm mb-4">Vous n'avez pas encore soumis de demande pour devenir expert.</p>
+                <p class="text-af-atone text-sm mb-4">{{ t('compte.profil.expertise.aucune') }}</p>
                 <NuxtLink
                   to="/devenir-expert"
                   class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
-                  Apporter mon expertise
+                  {{ t('compte.profil.expertise.apporter') }}
                 </NuxtLink>
               </div>
 
@@ -651,20 +651,20 @@
                       }"
                     >
                       {{
-                        maCandidatureExpert.statut === 'en_attente' ? 'En attente de validation'
-                        : maCandidatureExpert.statut === 'valide' ? 'Demande validée'
-                        : 'Demande refusée'
+                        maCandidatureExpert.statut === 'en_attente' ? t('compte.profil.demandes.en_attente')
+                        : maCandidatureExpert.statut === 'valide' ? t('compte.profil.demandes.validee')
+                        : t('compte.profil.demandes.refusee')
                       }}
                     </p>
                     <p class="text-xs text-af-atone mt-0.5">
-                      Soumis le {{ new Date(maCandidatureExpert.createdAt).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }) }}
+                      {{ t('compte.profil.demandes.soumis_le', { date: formaterDate(maCandidatureExpert.createdAt, { day: '2-digit', month: 'long', year: 'numeric' }) }) }}
                     </p>
                   </div>
                 </div>
 
                 <!-- Commentaire admin si refusé -->
                 <div v-if="maCandidatureExpert.statut === 'refuse' && maCandidatureExpert.commentaireAdmin" class="p-4 bg-af-live/5 border border-af-live/30 rounded-lg">
-                  <p class="text-xs font-semibold text-af-live uppercase tracking-wide mb-1">Motif du refus</p>
+                  <p class="text-xs font-semibold text-af-live uppercase tracking-wide mb-1">{{ t('compte.profil.demandes.motif_refus') }}</p>
                   <p class="text-sm text-af-live">{{ maCandidatureExpert.commentaireAdmin }}</p>
                 </div>
 
@@ -675,7 +675,7 @@
                     class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-left" />
-                    Soumettre une nouvelle demande
+                    {{ t('compte.profil.demandes.soumettre_nouvelle') }}
                   </NuxtLink>
                 </div>
 
@@ -686,18 +686,18 @@
                     class="inline-flex items-center gap-2 px-5 py-2.5 text-sm border border-af-vert text-af-vert font-medium rounded-lg hover:bg-af-vert/5 transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" />
-                    Voir ma fiche d'expert
+                    {{ t('compte.profil.expertise.voir_fiche') }}
                   </NuxtLink>
                 </div>
 
                 <!-- Résumé -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   <div>
-                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">Domaine</p>
+                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">{{ t('compte.profil.expertise.domaine') }}</p>
                     <p class="text-sm text-af-corps">{{ maCandidatureExpert.domaine }}</p>
                   </div>
                   <div>
-                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">Années d'expérience</p>
+                    <p class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-1">{{ t('compte.profil.expertise.annees_experience') }}</p>
                     <p class="text-sm text-af-corps">{{ maCandidatureExpert.nbAnneesExperience }}</p>
                   </div>
                 </div>
@@ -707,17 +707,17 @@
             <!-- ─── Onglet Mes échanges sabbatiques ─── -->
             <div v-if="ongletActif === 'mes-echanges'" class="space-y-6">
               <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-af-encre">Mes projets d'échange</h2>
+                <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.echanges.titre') }}</h2>
                 <NuxtLink
                   to="/echanges-sabbatiques/proposer"
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
-                  <span class="hidden sm:inline">Proposer</span>
+                  <span class="hidden sm:inline">{{ t('compte.profil.proposer') }}</span>
                 </NuxtLink>
               </div>
               <p class="text-sm text-af-atone -mt-3">
-                Gérez les candidatures reçues et sélectionnez le candidat final pour chaque projet.
+                {{ t('compte.profil.echanges.intro') }}
               </p>
               <SabbatiqueMesEchanges />
             </div>
@@ -725,17 +725,17 @@
             <!-- ─── Onglet Mes événements ─── -->
             <div v-if="ongletActif === 'mes-evenements'" class="space-y-6">
               <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-af-encre">Mes événements</h2>
+                <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.evenements.titre') }}</h2>
                 <NuxtLink
                   to="/evenements/liste"
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
-                  <span class="hidden sm:inline">Proposer</span>
+                  <span class="hidden sm:inline">{{ t('compte.profil.proposer') }}</span>
                 </NuxtLink>
               </div>
               <p class="text-sm text-af-atone -mt-3">
-                Gérez vos événements : modifiez, supprimez, consultez les inscrits et démarrez vos diffusions en direct.
+                {{ t('compte.profil.evenements.intro') }}
               </p>
               <EvenementsMesEvenements />
             </div>
@@ -748,19 +748,17 @@
             <!-- ─── Onglet Mes supports médias ─── -->
             <div v-if="ongletActif === 'mes-supports'" class="space-y-6">
               <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold text-af-encre">Mes supports médias</h2>
+                <h2 class="text-lg font-semibold text-af-encre">{{ t('compte.profil.supports.titre') }}</h2>
                 <NuxtLink
                   to="/mon-compte/invitations-medias"
                   class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert/90 transition-all"
                 >
                   <font-awesome-icon icon="fa-solid fa-envelope" />
-                  <span class="hidden sm:inline">Invitations</span>
+                  <span class="hidden sm:inline">{{ t('compte.profil.supports.invitations') }}</span>
                 </NuxtLink>
               </div>
               <p class="text-sm text-af-atone -mt-3">
-                Les chaînes et stations que vous détenez : bâtissez leur grille de
-                programmation, arbitrez les idées et demandes d'animation reçues,
-                et gérez votre équipe.
+                {{ t('compte.profil.supports.intro') }}
               </p>
               <MediaMesSupports />
             </div>
@@ -772,11 +770,11 @@
            parcourent pas, on les balaie. Le regroupement dit aussi *pourquoi*
            on chercherait chaque section : réglages du compte, statut d'une
            candidature, ou ce qu'on anime sur la plateforme. -->
-      <AfricansPanneau titre="Mon compte" icone="fa-solid fa-gear">
-        <nav aria-label="Sections de mon compte" class="flex flex-col gap-5">
+      <AfricansPanneau :titre="t('compte.fil.mon_compte')" icone="fa-solid fa-gear">
+        <nav :aria-label="t('compte.profil.menu.aria')" class="flex flex-col gap-5">
           <div v-for="groupe in GROUPES_ONGLETS" :key="groupe.titre">
             <p class="px-3 pb-1.5 text-[12px]/[1.4] font-bold tracking-wider text-af-atone-2 uppercase">
-              {{ groupe.titre }}
+              {{ t(groupe.titre) }}
             </p>
             <button
               v-for="tab in groupe.onglets"
@@ -790,7 +788,7 @@
               @click="selectionnerOnglet(tab.id)"
             >
               <font-awesome-icon :icon="tab.icon" class="w-4 shrink-0 text-center" />
-              <span class="min-w-0 truncate">{{ tab.label }}</span>
+              <span class="min-w-0 truncate">{{ t(tab.label) }}</span>
               <!-- Combien de supports on détient, lisible sans ouvrir la section -->
               <span
                 v-if="tab.id === 'mes-supports' && nombreSupports > 0"
@@ -811,8 +809,11 @@ import type { Profil, ModifierProfilForm } from '~/composables/useProfil'
 import type { MaDemandeAPI } from '~/composables/useBibliothequeHumaine'
 import type { MaCandidatureAPI } from '~/composables/useExperts'
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 useHead({
-  title: 'Mon profil - AfricanS',
+  title: () => t('compte.profil.titre_page'),
 })
 
 definePageMeta({ layout: false })
@@ -877,30 +878,31 @@ const allerAuxSupports = () => {
 // Groupées : dix entrées d'affilée ne se parcourent pas, on les balaie. Le
 // regroupement dit aussi *pourquoi* on chercherait chaque section, réglages du
 // compte, statut d'une candidature, ou ce qu'on anime sur la plateforme.
+/** `label` et `titre` portent des CLÉS de traduction, traduites à l'affichage. */
 interface OngletProfil { id: string, label: string, icon: string }
 
 const GROUPES_ONGLETS: { titre: string, onglets: OngletProfil[] }[] = [
   {
-    titre: 'Mon compte',
+    titre: 'compte.profil.menu.groupes.compte',
     onglets: [
-      { id: 'informations', label: 'Informations', icon: 'fa-solid fa-user' },
-      { id: 'localisation', label: 'Localisation', icon: 'fa-solid fa-location-dot' },
-      { id: 'securite', label: 'Sécurité', icon: 'fa-solid fa-lock' }],
+      { id: 'informations', label: 'compte.profil.menu.informations', icon: 'fa-solid fa-user' },
+      { id: 'localisation', label: 'compte.profil.menu.localisation', icon: 'fa-solid fa-location-dot' },
+      { id: 'securite', label: 'compte.profil.menu.securite', icon: 'fa-solid fa-lock' }],
   },
   {
-    titre: 'Mes demandes',
+    titre: 'compte.profil.menu.groupes.demandes',
     onglets: [
-      { id: 'bibliotheque-humaine', label: 'Bibliothèque', icon: 'fa-solid fa-book-open' },
-      { id: 'expertise', label: 'Expertise', icon: 'fa-solid fa-user-tie' },
-      { id: 'retrouve-amis', label: 'Africonnect', icon: 'fa-solid fa-users' }],
+      { id: 'bibliotheque-humaine', label: 'compte.profil.menu.bibliotheque', icon: 'fa-solid fa-book-open' },
+      { id: 'expertise', label: 'compte.profil.menu.expertise', icon: 'fa-solid fa-user-tie' },
+      { id: 'retrouve-amis', label: 'compte.profil.menu.africonnect', icon: 'fa-solid fa-users' }],
   },
   {
-    titre: 'Ce que j’anime',
+    titre: 'compte.profil.menu.groupes.anime',
     onglets: [
-      { id: 'mes-supports', label: 'Mes supports médias', icon: 'fa-solid fa-tv' },
-      { id: 'mes-evenements', label: 'Mes événements', icon: 'fa-solid fa-calendar-day' },
-      { id: 'mes-echanges', label: 'Mes échanges', icon: 'fa-solid fa-right-left' },
-      { id: 'mes-points', label: 'Mes points', icon: 'fa-solid fa-medal' },
+      { id: 'mes-supports', label: 'compte.profil.menu.mes_supports', icon: 'fa-solid fa-tv' },
+      { id: 'mes-evenements', label: 'compte.profil.menu.mes_evenements', icon: 'fa-solid fa-calendar-day' },
+      { id: 'mes-echanges', label: 'compte.profil.menu.mes_echanges', icon: 'fa-solid fa-right-left' },
+      { id: 'mes-points', label: 'compte.profil.menu.mes_points', icon: 'fa-solid fa-medal' },
     ],
   },
 ]
@@ -952,12 +954,13 @@ const photoComplete = computed(() => {
 
 const etatLabel = computed(() => {
   const etats: Record<string, string> = {
-    actif: 'Actif',
-    en_attente: 'En attente',
-    bloque: 'Bloque',
-    suspendu: 'Suspendu',
+    actif: 'compte.profil.etats.actif',
+    en_attente: 'commun.etats.en_attente',
+    bloque: 'compte.profil.etats.bloque',
+    suspendu: 'commun.etats.suspendu',
   }
-  return etats[profil.value?.etat || ''] || profil.value?.etat || ''
+  const cle = etats[profil.value?.etat || '']
+  return cle ? t(cle) : profil.value?.etat || ''
 })
 
 const badgeEtatClasses = computed(() => {
@@ -980,33 +983,29 @@ const pointEtatClasses = computed(() => {
 
 const genreLabel = computed(() => {
   const genres: Record<string, string> = {
-    homme: 'Homme',
-    femme: 'Femme',
-    non_precise: 'Non précisé',
+    homme: 'compte.profil.genres.homme',
+    femme: 'compte.profil.genres.femme',
+    non_precise: 'compte.profil.genres.non_precise',
   }
-  return genres[profil.value?.genre || ''] || profil.value?.genre || 'Non précisé'
+  const cle = genres[profil.value?.genre || '']
+  return cle ? t(cle) : profil.value?.genre || t('compte.profil.genres.non_precise')
 })
 
 const langueLabel = computed(() => {
-  const langues: Record<string, string> = {
-    fr: 'Francais',
-    en: 'Anglais',
-    pt: 'Portugais',
-    ar: 'Arabe',
-    sw: 'Swahili',
-  }
-  return langues[profil.value?.langue_preferee || ''] || profil.value?.langue_preferee || 'Francais'
+  const langues = ['fr', 'en', 'pt', 'ar', 'sw']
+  const code = profil.value?.langue_preferee || ''
+  if (langues.includes(code)) return t(`compte.profil.langues.${code}`)
+  return code || t('compte.profil.langues.fr')
 })
 
 const dateInscription = computed(() => {
   if (!profil.value?.created_at) return ''
-  const date = new Date(profil.value.created_at)
-  return date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })
+  return formaterDate(profil.value.created_at, { month: 'short', year: 'numeric' })
 })
 
 const dateInscriptionComplete = computed(() => {
   if (!profil.value?.created_at) return ''
-  return new Date(profil.value.created_at).toLocaleDateString('fr-FR', {
+  return formaterDate(profil.value.created_at, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -1015,7 +1014,7 @@ const dateInscriptionComplete = computed(() => {
 
 const dateNaissanceFormatee = computed(() => {
   if (!profil.value?.date_naissance) return null
-  return new Date(profil.value.date_naissance).toLocaleDateString('fr-FR', {
+  return formaterDate(profil.value.date_naissance, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -1023,8 +1022,8 @@ const dateNaissanceFormatee = computed(() => {
 })
 
 const derniereConnexionFormatee = computed(() => {
-  if (!profil.value?.derniere_connexion) return 'Jamais'
-  return new Date(profil.value.derniere_connexion).toLocaleDateString('fr-FR', {
+  if (!profil.value?.derniere_connexion) return t('compte.profil.securite.jamais')
+  return formaterDate(profil.value.derniere_connexion, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

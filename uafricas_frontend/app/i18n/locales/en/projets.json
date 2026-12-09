@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Invest in Africa's future",
+    "titre": "Development Projects",
+    "sous_titre": "Discover innovative projects and help drive sustainable development across the African continent"
+  },
+  "carte": {
+    "debut": "Start: {date}",
+    "non_specifie": "Not specified"
+  },
+  "statuts": {
+    "valide": "Approved",
+    "en_cours": "In progress",
+    "termine": "Completed",
+    "soumis": "Submitted",
+    "brouillon": "Draft",
+    "rejete": "Rejected"
+  },
+  "devises": {
+    "xof": "XOF (West African CFA franc)",
+    "xaf": "XAF (Central African CFA franc)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Filters",
+    "appliquer": "Apply filters",
+    "reinitialiser_filtres": "Reset filters",
+    "budget_max": "Maximum budget",
+    "duree": "Project duration",
+    "trier_par": "Sort by",
+    "tous_territoires": "All territories",
+    "budgets": {
+      "tous": "All budgets",
+      "moins_1m": "Under 1 million XOF",
+      "moins_5m": "Under 5 million XOF",
+      "moins_10m": "Under 10 million XOF",
+      "moins_50m": "Under 50 million XOF",
+      "moins_100m": "Under 100 million XOF"
+    },
+    "durees": {
+      "toutes": "Any duration",
+      "court": "Short term (< 6 months)",
+      "moyen": "Medium term (6–24 months)",
+      "long": "Long term (> 24 months)"
+    },
+    "tri": {
+      "recent": "Most recent",
+      "titre": "Alphabetical (A–Z)",
+      "cout_asc": "Budget: low to high",
+      "cout_desc": "Budget: high to low"
+    }
+  },
+  "statistiques": {
+    "titre": "Statistics",
+    "total_projets": "Total projects",
+    "resultats_filtres": "Filtered results",
+    "resultats": "Results",
+    "projets": "Projects",
+    "projets_au_total": "Projects in total",
+    "projets_valides": "Approved projects",
+    "valides": "Approved",
+    "en_cours": "In progress",
+    "termines": "Completed"
+  },
+  "recherche": {
+    "libelle": "Search for a project",
+    "placeholder": "Title, project lead, keyword…",
+    "placeholder_court": "Search for a project..."
+  },
+  "pagination": {
+    "precedente": "Previous page",
+    "suivante": "Next page"
+  },
+  "financer": {
+    "titre": "Fund a project",
+    "meta_titre": "Fund a project | AfricanS",
+    "meta_description": "Discover innovative development projects in Africa and help fund them.",
+    "compteur": "{n} projects | {n} project | {n} projects",
+    "soumettre_mon_projet": "Submit my project",
+    "vide_filtre_titre": "No project matches your criteria",
+    "vide_titre": "No projects published yet",
+    "vide_filtre_texte": "Try changing your search criteria or exploring other filters.",
+    "vide_texte": "Be the first to submit yours.",
+    "rail_titre": "Have a project?",
+    "rail_texte": "Submit it and get support from our community of African investors and partners."
+  },
+  "soumettre": {
+    "titre": "Submit a project",
+    "sous_titre": "Present your development project and get support from our community of African investors and partners",
+    "meta_titre": "Submit a project | AfricanS",
+    "meta_description": "Submit your African development project and get support from our community.",
+    "etape_sur": "Step {n} of {total}",
+    "etapes_aria": "Form steps",
+    "etapes": {
+      "projet": {
+        "titre": "The project",
+        "resume": "Title, description, objectives, image"
+      },
+      "porteur": {
+        "titre": "The project lead",
+        "resume": "Organisation, location, contact"
+      },
+      "budget": {
+        "titre": "Budget and timeline",
+        "resume": "Cost, currency, duration, date"
+      },
+      "detail": {
+        "titre": "The details",
+        "resume": "Outcomes, activities, risks"
+      }
+    },
+    "succes_titre": "Project submitted",
+    "succes_texte": "Our team will review it before publication. You will be notified of the decision.",
+    "voir_projets": "View projects",
+    "soumettre_autre": "Submit another project",
+    "brouillon_retrouve": "Your previous entry has been restored. The cover image, however, needs to be selected again.",
+    "repartir_zero": "Start over",
+    "masquer_message": "Hide this message",
+    "etape_projet_aide": "The three fields in this step are the only required ones. Everything else can be completed later.",
+    "etape_porteur_aide": "Who leads the project, where, and how to reach you.",
+    "etape_budget_aide": "What the project costs and when it takes place.",
+    "etape_detail_aide": "What you expect from it, how you plan to get there, and what could stand in the way.",
+    "champs": {
+      "titre": "Project title *",
+      "titre_placeholder": "E.g. building a digital training centre",
+      "description": "Project description *",
+      "description_placeholder": "Context, identified needs, proposed approach…",
+      "objectifs": "Project objectives *",
+      "objectif_n": "Objective {n}",
+      "retirer_objectif": "Remove objective {n}",
+      "ajouter_objectif": "Add an objective",
+      "couverture": "Cover image",
+      "couverture_apercu": "Cover preview",
+      "retirer_image": "Remove image",
+      "couverture_taille": "5 MB maximum.",
+      "nom_organisation": "Organisation name",
+      "nom_organisation_placeholder": "E.g. Sustainable Development Africa NGO",
+      "description_organisation": "Organisation description",
+      "description_organisation_placeholder": "Briefly introduce your organisation…",
+      "site_web": "Website",
+      "choisir_territoire": "Choose a territory",
+      "ville": "City",
+      "ville_placeholder": "E.g. Dakar",
+      "courriel": "Contact email",
+      "courriel_placeholder": "contact{'@'}example.org",
+      "telephone": "Phone",
+      "cout_total": "Estimated total cost",
+      "cout_total_placeholder": "E.g. 5000000",
+      "devise": "Currency",
+      "choisir_duree": "Choose a duration",
+      "date_debut": "Preferred start date",
+      "resultats": "Expected outcomes",
+      "resultats_placeholder": "What concrete changes will this project bring about?",
+      "activites": "Planned activities",
+      "activites_placeholder": "The main planned activities.",
+      "echeanciers": "Timelines",
+      "echeanciers_placeholder": "Milestones and their dates.",
+      "autonomisation": "Contribution to empowerment",
+      "autonomisation_placeholder": "How does the project make beneficiaries more self-reliant?",
+      "risques": "Challenges and risks",
+      "risques_placeholder": "What could jeopardise the project, and how you plan for it."
+    },
+    "duree_mois": "{n} month | {n} months",
+    "duree_mois_5ans": "{n} months (5 years)",
+    "soumettre_maintenant": "Submit now",
+    "soumission_en_cours": "Submitting…",
+    "soumettre_projet": "Submit the project",
+    "progression": "Progress",
+    "bon_a_savoir": {
+      "titre": "Good to know",
+      "exiges": "Only the title, description and one objective are required. You can submit as soon as they are filled in.",
+      "examen": "Your project is reviewed by the team before it is published.",
+      "brouillon": "Your entry is kept on this device if you leave the page, except for the cover image."
+    },
+    "erreurs": {
+      "image_trop_lourde": "The image must not exceed 5 MB.",
+      "soumission_projet": "An error occurred while submitting the project.",
+      "soumission": "An error occurred while submitting."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Become a Partner - AfricanS",
+    "meta_description": "Become an AfricanS partner and contribute to the sustainable development of the African continent.",
+    "hero": {
+      "badge": "Join our network",
+      "titre": "Become a Partner",
+      "sous_titre": "Join the AfricanS network and contribute to the sustainable development of the African continent by becoming a partner of our platform."
+    },
+    "form": {
+      "titre": "Partnership request",
+      "intro": "Fill in this form to submit your partnership request to AfricanS.",
+      "champs_obligatoires": "Fields marked with {etoile} are required.",
+      "succes": "Your partnership request has been submitted successfully! Our team will review it.",
+      "type_partenariat": "Partnership type",
+      "motivation": "Motivation / Partnership description",
+      "motivation_placeholder": "Describe your motivation and what you would like to bring as a partner...",
+      "infos_organisation": "Organisation details",
+      "nom_organisation": "Organisation name",
+      "type_organisation": "Organisation type",
+      "choisir_type": "Choose a type",
+      "description_organisation_placeholder": "Briefly introduce your organisation, its mission and achievements...",
+      "numero_registre": "Business registration number",
+      "localisation": "Location",
+      "ville_placeholder": "E.g. Abidjan",
+      "adresse": "Full address",
+      "adresse_placeholder": "E.g. Plateau, Rue du Commerce, Alpha Building, 3rd floor",
+      "email": "Organisation email",
+      "documents": "Documents",
+      "logo": "Organisation logo (5 MB max)",
+      "logo_apercu": "Logo preview",
+      "retirer_logo": "Remove logo",
+      "document_legal": "Legal document: PDF (10 MB max)",
+      "retirer_document": "Remove document",
+      "soumettre": "Submit request",
+      "numero_registre_placeholder": "E.g. RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Sponsor",
+        "description": "Financial support for the platform's programmes and activities"
+      },
+      "contributeur": {
+        "label": "Contributor",
+        "description": "Contribution of resources, skills or services"
+      },
+      "associe": {
+        "label": "Associate",
+        "description": "Strategic collaboration on joint projects"
+      }
+    },
+    "types_organisation": {
+      "ong": "NGO",
+      "entreprise": "Company",
+      "association": "Association",
+      "cooperative": "Cooperative"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "The logo must not exceed 5 MB.",
+      "document_trop_lourd": "The document must not exceed 10 MB.",
+      "soumission_demande": "An error occurred while submitting your request."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Corruption",
+      "service_public_defaillant": "Failing public service",
+      "infrastructure_degradee": "Run-down infrastructure",
+      "acces_services_limite": "Limited access to services",
+      "insalubrite": "Poor sanitation",
+      "probleme_securite": "Security",
+      "autre": "Other"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Governance",
+      "education_formation": "Education",
+      "sante_publique": "Health",
+      "emploi_jeunes": "Youth employment",
+      "environnement": "Environment",
+      "transport": "Transport",
+      "union_africains": "Unity of Africans",
+      "infrastructures": "Infrastructure",
+      "retour_cerveaux": "Brain gain",
+      "union_diaspora": "Unity of the diaspora",
+      "lutte_corruption": "Fight against corruption",
+      "urbanisation_durable": "Sustainable urbanisation",
+      "acces_energie": "Access to energy",
+      "autre": "Other"
+    }
+  }
+}

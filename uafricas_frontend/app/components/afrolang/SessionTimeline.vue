@@ -23,7 +23,7 @@
     <!-- Vide -->
     <div v-if="sessions.length === 0" class="text-center py-8 text-gray-500">
       <font-awesome-icon :icon="['fas', 'video']" class="w-8 h-8 text-gray-300 mb-3" />
-      <p>Aucune session pour le moment</p>
+      <p>{{ $t('afrolang.sessions.aucune') }}</p>
     </div>
   </div>
 </template>

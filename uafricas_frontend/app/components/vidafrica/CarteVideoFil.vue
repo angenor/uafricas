@@ -7,7 +7,7 @@
     :likes="video.nombreLikes"
     :partages="video.nombrePartages"
     :actions="['jaime', 'partager']"
-    :quand="`Partagé ${dateRelative}`"
+    :quand="$t('vidafrica.fil.partage_quand', { quand: dateRelative })"
     :jaime="video.maReaction === 'like'"
     @jaime="$emit('jaime')"
     @partager="$emit('partager')"
@@ -68,10 +68,14 @@ const props = defineProps<{ video: VideoAfrica }>()
 
 defineEmits<{ jaime: [], 'jaime-pas': [], partager: [] }>()
 
+const { t, te } = useI18n()
+const { formaterRelatif } = useFormatLocale()
+
 /** Les langues de sous-titrage sont l'information distinctive de Vidafrica :
  *  elles montent en étiquettes, comme sur la maquette. */
 const langues = computed(() =>
-  props.video.languesDisponibles.map(l => LANGUES_LABELS[l] || l),
+  props.video.languesDisponibles.map(l =>
+    te(`vidafrica.langues.${l}`) ? t(`vidafrica.langues.${l}`) : (LANGUES_LABELS[l] || l)),
 )
 
 /** `auteurReel` est un texte libre déclaré à la proposition, pas un compte :
@@ -80,13 +84,6 @@ const auteur = computed(() =>
   props.video.auteurReel ? { nom: props.video.auteurReel } : undefined,
 )
 
-const dateRelative = computed(() => {
-  const ms = Date.now() - new Date(props.video.createdAt).getTime()
-  const heures = Math.floor(ms / 3_600_000)
-  if (heures < 1) return "à l'instant"
-  if (heures < 24) return `il y a ${heures} h`
-  const jours = Math.floor(heures / 24)
-  if (jours < 31) return `il y a ${jours} j`
-  return new Date(props.video.createdAt).toLocaleDateString('fr-FR')
-})
+// Mêmes seuils qu'auparavant (instant / heures / jours / date courte), dans la langue courante.
+const dateRelative = computed(() => formaterRelatif(props.video.createdAt))
 </script>

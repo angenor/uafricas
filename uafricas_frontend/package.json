@@ -7,7 +7,9 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "i18n:verifier": "node scripts/i18n-verifier.mjs",
+    "i18n:seed": "node scripts/i18n-generer-seed.mjs"
   },
   "dependencies": {
     "@editorjs/code": "^2.9.4",
@@ -45,6 +47,7 @@
     "pinia": "^3.0.4",
     "relatives-tree": "^3.2.2",
     "vue": "^3.5.26",
+    "vue-i18n": "^11.4.27",
     "vue-router": "^4.6.4",
     "vue3-carousel": "^0.17.0"
   },

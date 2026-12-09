@@ -27,12 +27,14 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Afromarket : Place de marché panafricaine | AfricanS',
+  title: () => t('marche.index.titre_page'),
   meta: [
     {
       name: 'description',
-      content: "Annonces de vente, troc et dons à travers toute l'Afrique : agriculture, informatique, immobilier et plus.",
+      content: () => t('marche.index.meta_description'),
     }],
 })
 
@@ -60,10 +62,11 @@ const filtres = ref<FiltresAnnonce>({
   tri: 'recent',
 })
 
+// `libelle` = clé i18n, traduite à l'affichage
 const TRIS = [
-  { valeur: 'recent' as const, libelle: 'Les plus récentes' },
-  { valeur: 'price-asc' as const, libelle: 'Prix croissant' },
-  { valeur: 'price-desc' as const, libelle: 'Prix décroissant' }]
+  { valeur: 'recent' as const, libelle: 'marche.index.tri_recentes' },
+  { valeur: 'price-asc' as const, libelle: 'marche.filtres.tri_prix_asc' },
+  { valeur: 'price-desc' as const, libelle: 'marche.filtres.tri_prix_desc' }]
 
 let rechercheTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -198,9 +201,9 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Afromarket"
-        sous-titre="Acheter, vendre, échanger et s'entraider à travers le continent"
+        :sous-titre="t('marche.index.sous_titre')"
         image="/images/marche-afrique.png"
-        aide="C'est quoi Afromarket ?"
+        :aide="t('marche.index.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -209,7 +212,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
       <AfricansFilAriane :segments="[{ libelle: 'Afromarket' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
-            Publier une annonce
+            {{ t('marche.hero.publier') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -217,7 +220,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
 
     <div class="flex flex-col gap-6">
       <label class="relative block">
-        <span class="sr-only">Rechercher une annonce</span>
+        <span class="sr-only">{{ t('marche.index.rechercher') }}</span>
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
           class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -225,7 +228,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
         <input
           v-model="filtres.recherche"
           type="search"
-          placeholder="Produit, service, mot-clé…"
+          :placeholder="t('marche.index.recherche_placeholder')"
           class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
@@ -241,25 +244,25 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           :aria-pressed="filtres.categorie === cat.key"
           @click="filtres.categorie = cat.key as Categorie | 'Tout'"
         >
-          {{ cat.label }}
+          {{ t(cat.label) }}
         </button>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-[14px]/[1.4] text-af-atone">
           <span class="font-bold text-af-encre">{{ totalAnnonces }}</span>
-          annonce{{ totalAnnonces > 1 ? 's' : '' }}
+          {{ t('marche.index.annonces_mot', totalAnnonces) }}
           <span v-if="nombreFiltresActifs > 0">
-            ({{ nombreFiltresActifs }} filtre{{ nombreFiltresActifs > 1 ? 's' : '' }})
+            ({{ t('marche.index.filtres_actifs', nombreFiltresActifs) }})
           </span>
         </p>
         <label class="flex items-center gap-2">
-          <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
+          <span class="text-[14px]/[1.4] text-af-corps">{{ t('marche.filtres.trier_par') }}</span>
           <select
             v-model="filtres.tri"
             class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
-            <option v-for="tri in TRIS" :key="tri.valeur" :value="tri.valeur">{{ tri.libelle }}</option>
+            <option v-for="tri in TRIS" :key="tri.valeur" :value="tri.valeur">{{ t(tri.libelle) }}</option>
           </select>
         </label>
       </div>
@@ -270,10 +273,10 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
 
       <div v-else-if="erreur" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Impossible de charger les annonces</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.index.erreur_chargement') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
         <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="chargerAnnonces">
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </AfricansBouton>
       </div>
 
@@ -287,7 +290,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
             type="button"
             :disabled="currentPage === 1"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page précédente"
+            :aria-label="t('marche.index.page_precedente')"
             @click="goToPage(currentPage - 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -311,7 +314,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
             type="button"
             :disabled="currentPage === totalPages"
             class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
-            aria-label="Page suivante"
+            :aria-label="t('marche.index.page_suivante')"
             @click="goToPage(currentPage + 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-right" />
@@ -321,12 +324,12 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
 
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune annonce trouvée</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.index.vide_titre') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          Essayez de modifier vos filtres, ou publiez la première annonce.
+          {{ t('marche.index.vide_texte') }}
         </p>
         <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="resetFilters">
-          Réinitialiser les filtres
+          {{ t('marche.filtres.reinitialiser') }}
         </AfricansBouton>
       </div>
     </div>
@@ -334,10 +337,10 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     <template #rail>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="afromarket" />
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="resetFilters">
+      <AfricansPanneau :titre="t('marche.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="resetFilters">
         <div class="flex flex-col gap-5">
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Type d'échange</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('marche.filtres.type_echange') }}</p>
             <label
               v-for="type in TYPES_ECHANGE"
               :key="type.value"
@@ -349,18 +352,18 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 :checked="filtres.typesEchange.includes(type.value)"
                 @change="basculerType(type.value)"
               />
-              {{ type.label }}
+              {{ t(type.label) }}
             </label>
           </div>
 
           <div class="flex flex-col gap-2">
-            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Fourchette de prix</p>
+            <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('marche.index.fourchette_prix') }}</p>
             <div class="flex items-center gap-2">
               <input
                 v-model.number="filtres.prixMin"
                 type="number"
                 min="0"
-                placeholder="Min"
+                :placeholder="t('marche.filtres.min')"
                 class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
               <span class="text-af-atone">–</span>
@@ -368,7 +371,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 v-model.number="filtres.prixMax"
                 type="number"
                 min="0"
-                placeholder="Max"
+                :placeholder="t('marche.filtres.max')"
                 class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
             </div>
@@ -376,13 +379,13 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="userStore.isAuthenticated" titre="Mon espace" icone="fa-solid fa-store">
+      <AfricansPanneau v-if="userStore.isAuthenticated" :titre="t('marche.index.mon_espace')" icone="fa-solid fa-store">
         <div class="flex flex-col gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-list" vers="/marche-africain/mes-annonces">
-            Mes annonces
+            {{ t('marche.mes_annonces.titre') }}
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-heart" vers="/marche-africain/favoris">
-            Mes favoris
+            {{ t('marche.favoris.titre') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
@@ -391,8 +394,8 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     <!-- Publication d'une annonce -->
     <AfricansModale
       v-model="showPublishModal"
-      titre="Publier une annonce"
-      sous-titre="Vente, troc, don ou opportunité d'investissement"
+      :titre="t('marche.hero.publier')"
+      :sous-titre="t('marche.modale_sous_titre')"
       icone="fa-solid fa-plus"
       taille="large"
     >

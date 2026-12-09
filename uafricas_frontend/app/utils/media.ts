@@ -6,6 +6,8 @@
  * lien vers un service tiers, qui exige son propre lecteur. Confondre les deux
  * ne produit aucune erreur visible : la balise reste simplement noire et muette.
  */
+import { useI18n } from 'vue-i18n'
+import type { CouverturePublique } from '~/composables/useMediaSupport'
 
 /**
  * Convertit une URL YouTube (watch, youtu.be, shorts, live, embed) en URL d'iframe embed.
@@ -111,3 +113,42 @@ export const urlMedia = (chemin: string | null | undefined): string | null => {
 /** Familles d'entrée du catalogue Télé, une page dédiée chacune
  *  (`/medias/tele/<famille>`). */
 export type FamilleTele = 'international' | 'thematiques' | 'territoires' | 'direct'
+
+/**
+ * Libellés d'enum médias traduits (015-i18n) : clé `media.<famille>.<valeur>`.
+ *
+ * Les tables `LIBELLES_*` des composables restent en français : le back-office
+ * les lit telles quelles et n'est pas traduit. Le front-office passe par ici ;
+ * une valeur sans clé s'affiche brute. À appeler dans `setup`.
+ *
+ * Familles : cadence, cadence_aide, etat_episode, role_detenteur,
+ * role_detenteur_description, statut_invitation, niveau_alerte, jour_semaine,
+ * role_partie_prenante, type_objet, statut_proposition, motif_signalement,
+ * type_media_article, type_station.
+ */
+export function useLibelleMedia() {
+  const { t, te } = useI18n()
+  return (famille: string, valeur: string | null | undefined): string => {
+    if (!valeur) return ''
+    const cle = `media.${famille}.${valeur}`
+    return te(cle) || te(cle, 'fr') ? t(cle) : valeur
+  }
+}
+
+/**
+ * Libellé court de la couverture d'une chaîne, traduit : « Toute l'Afrique »,
+ * le territoire quand il n'y en a qu'un, « N territoires » au-delà. Pendant
+ * traduit de `TvChannel.country` (calculé hors composant, donc en français).
+ * À appeler dans `setup`.
+ */
+export function useLibelleCouverture() {
+  const { t } = useI18n()
+  return (couverture: CouverturePublique | null | undefined): string => {
+    if (!couverture) return ''
+    if (couverture.couverture_continentale) return t('media.couverture.toute_afrique')
+    const noms = couverture.territoires.map(x => x.nom)
+    if (noms.length === 0) return ''
+    if (noms.length === 1) return noms[0]!
+    return t('media.couverture.territoires', noms.length)
+  }
+}

@@ -17,31 +17,33 @@ defineEmits<{
   naviguer: [destination: string]
 }>()
 
-// ── Configuration des cartes statistiques ────────────────────
+const { t } = useI18n()
+
+// ── Configuration des cartes statistiques (`label` = clé de traduction) ────────────────────
 const cartesStats = computed(() => [
   {
-    label: 'Avis actifs',
+    label: 'amis.nav.avis_actifs',
     cle: 'avis_actifs' as const,
     icone: 'search',
     bg: 'bg-af-chocolat/5',
     texteIcone: 'text-af-chocolat',
   },
   {
-    label: 'Avis clotures',
+    label: 'amis.tableau.avis_clotures',
     cle: 'avis_clotures' as const,
     icone: 'circle-check',
     bg: 'bg-af-fond',
     texteIcone: 'text-af-atone',
   },
   {
-    label: 'Correspondances en attente',
+    label: 'amis.tableau.correspondances_attente',
     cle: 'correspondances_en_attente' as const,
     icone: 'clock',
     bg: 'bg-af-chocolat/5',
     texteIcone: 'text-af-chocolat',
   },
   {
-    label: 'Correspondances mutuelles',
+    label: 'amis.tableau.correspondances_mutuelles',
     cle: 'correspondances_mutuelles' as const,
     icone: 'handshake',
     bg: 'bg-af-vert/5',
@@ -50,9 +52,9 @@ const cartesStats = computed(() => [
 ])
 
 const liensRapides = [
-  { label: 'Mes recherches', destination: 'recherches', icone: 'search' },
-  { label: 'Correspondances', destination: 'correspondances', icone: 'handshake' },
-  { label: 'Mon profil', destination: 'profil', icone: 'user' },
+  { label: 'amis.nav.mes_recherches', destination: 'recherches', icone: 'search' },
+  { label: 'amis.nav.correspondances', destination: 'correspondances', icone: 'handshake' },
+  { label: 'amis.nav.mon_profil', destination: 'profil', icone: 'user' },
 ]
 </script>
 
@@ -77,7 +79,7 @@ const liensRapides = [
           {{ donnees[carte.cle] }}
         </p>
         <p class="mt-0.5 text-xs text-af-atone">
-          {{ carte.label }}
+          {{ t(carte.label) }}
         </p>
       </div>
     </div>
@@ -97,7 +99,7 @@ const liensRapides = [
         </div>
         <div>
           <p class="text-sm font-semibold text-af-encre">{{ donnees.notifications_non_lues }}</p>
-          <p class="text-xs text-af-atone">Notifications non lues</p>
+          <p class="text-xs text-af-atone">{{ t('amis.tableau.notifications_non_lues') }}</p>
         </div>
       </div>
 
@@ -114,9 +116,9 @@ const liensRapides = [
         </div>
         <div>
           <p class="text-sm font-semibold text-af-encre">
-            {{ donnees.est_trouvable ? 'Trouvable' : 'Masque' }}
+            {{ donnees.est_trouvable ? t('amis.tableau.trouvable') : t('amis.tableau.masque') }}
           </p>
-          <p class="text-xs text-af-atone">Statut du profil</p>
+          <p class="text-xs text-af-atone">{{ t('amis.tableau.statut_profil') }}</p>
         </div>
       </div>
 
@@ -127,7 +129,7 @@ const liensRapides = [
         </div>
         <div>
           <p class="text-sm font-semibold text-af-encre">{{ donnees.nb_parcours }}</p>
-          <p class="text-xs text-af-atone">Parcours renseignes</p>
+          <p class="text-xs text-af-atone">{{ t('amis.tableau.parcours_renseignes') }}</p>
         </div>
       </div>
     </div>
@@ -142,7 +144,7 @@ const liensRapides = [
         @click="$emit('naviguer', lien.destination)"
       >
         <font-awesome-icon :icon="lien.icone" class="h-3.5 w-3.5" />
-        {{ lien.label }}
+        {{ t(lien.label) }}
       </button>
     </div>
   </div>

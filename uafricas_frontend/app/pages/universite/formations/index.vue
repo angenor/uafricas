@@ -2,8 +2,8 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Formations disponibles"
-        sous-titre="MOOC, CLOM, ateliers et concertations pour développer vos compétences"
+:titre="t('universite.formations.titre')"
+        :sous-titre="t('universite.formations.sous_titre')"
         image="/images/education.png"
       />
     </template>
@@ -13,12 +13,12 @@
         :segments="[
           { libelle: 'Mindshiftlab', vers: '/mindshiftlab' },
           { libelle: 'Muniversa', vers: '/universite' },
-          { libelle: 'Formations' },
+          { libelle: t('universite.accueil.sections.formations_titre') },
         ]"
       >
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            {{ formationsTriees.length }} formation{{ formationsTriees.length > 1 ? 's' : '' }}
+            {{ t('universite.formations.compteur', formationsTriees.length) }}
           </p>
         </template>
       </AfricansFilAriane>
@@ -27,7 +27,7 @@
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <label class="relative min-w-0 flex-1">
-          <span class="sr-only">Rechercher une formation</span>
+          <span class="sr-only">{{ t('universite.formations.rechercher') }}</span>
           <font-awesome-icon
             icon="fa-solid fa-magnifying-glass"
             class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
@@ -35,18 +35,18 @@
           <input
             v-model="recherche"
             type="search"
-            placeholder="Titre, intervenant, mot-clé…"
+            :placeholder="t('universite.formations.recherche_placeholder')"
             class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
         <label class="flex items-center gap-2">
-          <span class="text-[14px]/[1.4] text-af-corps">Trier par</span>
+          <span class="text-[14px]/[1.4] text-af-corps">{{ t('universite.formations.trier_par') }}</span>
           <select
             v-model="triSelectionne"
             class="h-11 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
-            <option value="date">Date</option>
-            <option value="titre">Titre</option>
+            <option value="date">{{ t('commun.general.date') }}</option>
+            <option value="titre">{{ t('commun.general.titre') }}</option>
           </select>
         </label>
       </div>
@@ -57,7 +57,7 @@
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="shrink-0" />
         <span class="min-w-0 flex-1">{{ erreur }}</span>
-        <button type="button" class="shrink-0 font-bold underline" @click="chargerFormations">Réessayer</button>
+        <button type="button" class="shrink-0 font-bold underline" @click="chargerFormations">{{ t('commun.actions.reessayer') }}</button>
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
@@ -95,7 +95,7 @@
       <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-graduation-cap" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
-          {{ formations.length > 0 ? 'Aucune formation ne correspond à vos critères' : 'Aucune formation programmée pour le moment' }}
+          {{ formations.length > 0 ? t('universite.formations.aucune_critere') : t('universite.formations.aucune_programmee') }}
         </p>
         <AfricansBouton
           v-if="formations.length > 0"
@@ -104,17 +104,17 @@
           icone="fa-solid fa-rotate-left"
           @click="reinitialiserFiltres"
         >
-          Réinitialiser les filtres
+          {{ t('universite.filtres.reinitialiser') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiserFiltres">
+      <AfricansPanneau :titre="t('universite.formations.filtres')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiserFiltres">
         <UniversiteInudaFiltresFormations @filtres-changes="appliquerFiltres" />
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Aussi dans Muniversa" icone="fa-solid fa-graduation-cap">
+      <AfricansPanneau :titre="t('universite.formations.aussi')" icone="fa-solid fa-graduation-cap">
         <ul class="flex flex-col gap-1">
           <li v-for="lien in AUTRES_INUDA" :key="lien.to">
             <NuxtLink
@@ -122,7 +122,7 @@
               class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:bg-af-chocolat/[0.07] hover:text-af-chocolat"
             >
               <font-awesome-icon :icon="lien.icone" class="size-5 shrink-0" />
-              {{ lien.libelle }}
+              {{ t(lien.libelle) }}
             </NuxtLink>
           </li>
         </ul>
@@ -132,22 +132,21 @@
     <!-- Confirmation d'inscription -->
     <AfricansModale
       :model-value="formationSelectionnee !== null"
-      titre="S'inscrire à la formation"
+:titre="t('universite.formations.inscription_titre')"
       icone="fa-solid fa-graduation-cap"
       @update:model-value="formationSelectionnee = null"
     >
-      <p v-if="formationSelectionnee" class="text-[14px]/[1.5] text-af-corps">
-        Vous souhaitez vous inscrire à
-        <strong class="font-bold text-af-encre">{{ formationSelectionnee.titre }}</strong>.
-      </p>
+      <i18n-t scope="global" v-if="formationSelectionnee" keypath="universite.formations.inscription_confirmer" tag="p" class="text-[14px]/[1.5] text-af-corps">
+        <template #titre><strong class="font-bold text-af-encre">{{ formationSelectionnee.titre }}</strong></template>
+      </i18n-t>
       <p v-if="messageInscription" class="mt-3 text-[14px]/[1.4]" :class="inscriptionReussie ? 'text-af-vert' : 'text-af-live'">
         {{ messageInscription }}
       </p>
 
       <template #actions>
-        <AfricansBouton variante="secondaire" @click="formationSelectionnee = null">Annuler</AfricansBouton>
+        <AfricansBouton variante="secondaire" @click="formationSelectionnee = null">{{ t('commun.actions.annuler') }}</AfricansBouton>
         <AfricansBouton :desactive="inscriptionEnCours" :tourne="inscriptionEnCours" @click="confirmerInscription">
-          {{ inscriptionEnCours ? 'Inscription…' : 'Confirmer' }}
+          {{ inscriptionEnCours ? t('universite.formations.inscription_en_cours') : t('commun.actions.confirmer') }}
         </AfricansBouton>
       </template>
     </AfricansModale>
@@ -159,13 +158,6 @@ import {
   useFormations,
   type FormationAPI,
   type FormationFiltres,
-  getTypeLabel,
-  getTypeClasses,
-  getStatutLabel,
-  getStatutColor,
-  getActionLabel,
-  peutSInscrire,
-  formatDateCourt,
 } from '~/composables/useFormations'
 
 /**
@@ -183,12 +175,14 @@ definePageMeta({ layout: false })
 
 /** Les autres portes de l'univers, reprises de `MODULES_AFRICANS`. */
 const AUTRES_INUDA = [
-  { libelle: 'Facultés partenaires', to: '/universite/facultes', icone: 'fa-solid fa-building-columns' },
-  { libelle: 'Mon espace', to: '/universite/mon-espace', icone: 'fa-solid fa-user-graduate' },
-  { libelle: 'Africalive', to: '/evenements/liste', icone: 'fa-solid fa-calendar-days' },
+  { libelle: 'universite.accueil.stats.facultes', to: '/universite/facultes', icone: 'fa-solid fa-building-columns' },
+  { libelle: 'universite.formations.mon_espace', to: '/universite/mon-espace', icone: 'fa-solid fa-user-graduate' },
+  { libelle: 'universite.formations.africalive', to: '/evenements/liste', icone: 'fa-solid fa-calendar-days' },
 ]
 
-useHead({ title: 'Formations | Muniversa' })
+const { t } = useI18n()
+
+useHead({ title: () => t('universite.formations.meta_titre') })
 
 const { chargement, erreur, listerFormations, inscrireFormation } = useFormations()
 
@@ -249,11 +243,11 @@ const confirmerInscription = async () => {
 
   if (succes) {
     inscriptionReussie.value = true
-    messageInscription.value = 'Inscription réussie !'
+    messageInscription.value = t('universite.formations.inscription_reussie')
     // Recharger pour mettre a jour le compteur
     await chargerFormations()
   } else {
-    messageInscription.value = 'Erreur lors de l\'inscription. Vérifiez que vous êtes connecté.'
+    messageInscription.value = t('universite.formations.inscription_erreur')
   }
 
   inscriptionEnCours.value = false

@@ -17,6 +17,7 @@ const props = defineProps<{ sessionId: string }>()
 
 const { demandePassation, accepterPassation, finaliserPassation } = useAfrolang()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 const moi = computed(() => userStore.user?.id ?? null)
 const estCible = computed(
@@ -51,8 +52,8 @@ const pourcentageRestant = computed(() =>
 
 const demandeurNom = computed(() => {
   const d = demandePassation.value?.demandeur
-  if (!d) return 'Un modérateur désigné'
-  return `${d.prenom ?? ''} ${d.nom}`.trim() || 'Un modérateur désigné'
+  if (!d) return t('afrolang.seance.passation.moderateur_designe_anonyme')
+  return `${d.prenom ?? ''} ${d.nom}`.trim() || t('afrolang.seance.passation.moderateur_designe_anonyme')
 })
 
 const accepter = async () => {
@@ -116,15 +117,17 @@ onBeforeUnmount(() => {
               <font-awesome-icon :icon="['fas', 'user-shield']" class="w-5 h-5" />
             </div>
             <div class="min-w-0">
-              <p class="font-semibold text-sm">Passation de modération</p>
-              <p class="text-sm text-gray-600 mt-0.5">
-                <span class="font-medium">{{ demandeurNom }}</span>, modérateur désigné,
-                vient d'entrer. Souhaitez-vous lui transmettre la modération ?
-              </p>
-              <p class="text-xs text-gray-400 mt-1">
-                Sans réponse, elle lui sera transmise dans
-                <span class="font-mono font-semibold text-amber-600">{{ minuteur }}</span>.
-              </p>
+              <p class="font-semibold text-sm">{{ $t('afrolang.seance.passation.titre') }}</p>
+              <i18n-t scope="global" keypath="afrolang.seance.passation.question" tag="p" class="text-sm text-gray-600 mt-0.5">
+                <template #nom>
+                  <span class="font-medium">{{ demandeurNom }}</span>
+                </template>
+              </i18n-t>
+              <i18n-t scope="global" keypath="afrolang.seance.passation.sans_reponse" tag="p" class="text-xs text-gray-400 mt-1">
+                <template #minuteur>
+                  <span class="font-mono font-semibold text-amber-600">{{ minuteur }}</span>
+                </template>
+              </i18n-t>
             </div>
           </div>
           <div class="mt-3 flex justify-end">
@@ -135,7 +138,7 @@ onBeforeUnmount(() => {
               @click="accepter"
             >
               <font-awesome-icon :icon="['fas', 'check']" class="w-4 h-4" />
-              Transmettre maintenant
+              {{ $t('afrolang.seance.passation.transmettre') }}
             </button>
           </div>
         </div>
@@ -157,10 +160,11 @@ onBeforeUnmount(() => {
             :icon="['fas', 'hourglass-half']"
             class="w-4 h-4 text-amber-300 animate-pulse shrink-0"
           />
-          <p class="text-sm flex-1">
-            Demande de modération envoyée au démarreur. Promotion automatique dans
-            <span class="font-mono font-semibold text-amber-300">{{ minuteur }}</span>.
-          </p>
+          <i18n-t scope="global" keypath="afrolang.seance.passation.attente" tag="p" class="text-sm flex-1">
+            <template #minuteur>
+              <span class="font-mono font-semibold text-amber-300">{{ minuteur }}</span>
+            </template>
+          </i18n-t>
         </div>
       </div>
     </div>

@@ -165,16 +165,17 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
     <!-- Mot courant (gros) -->
     <div v-if="enCours" class="text-center">
       <p class="text-3xl font-bold text-custom-chocolat">{{ motCourant }}</p>
-      <p class="text-sm text-gray-500 mt-1">
-        Appuyez sur <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-xs font-mono">Espace</kbd>
-        ou cliquez le bouton pour marquer
-      </p>
+      <i18n-t scope="global" keypath="vidafrica.marquage.consigne" tag="p" class="text-sm text-gray-500 mt-1">
+        <template #touche>
+          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-xs font-mono">{{ $t('vidafrica.marquage.espace') }}</kbd>
+        </template>
+      </i18n-t>
     </div>
 
     <!-- Résultat -->
     <div v-if="termine" class="rounded-lg bg-custom-green/10 border border-custom-green/30 px-3 py-2 text-sm text-custom-green flex items-center gap-2">
       <font-awesome-icon icon="check-circle" />
-      <span>Tous les mots ont été marqués !</span>
+      <span>{{ $t('vidafrica.marquage.termine') }}</span>
     </div>
 
     <!-- Actions -->
@@ -185,21 +186,21 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="px-4 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 transition-colors"
           @click="demarrer"
         >
-          <font-awesome-icon icon="play" class="mr-1" /> Démarrer
+          <font-awesome-icon icon="play" class="mr-1" /> {{ $t('vidafrica.marquage.demarrer') }}
         </button>
         <button
           v-if="enCours"
           class="px-5 py-2.5 rounded-lg bg-custom-green text-white text-base font-semibold hover:bg-custom-green/90 transition-colors"
           @click="marquerMot"
         >
-          <font-awesome-icon icon="hand-pointer" class="mr-1" /> Marquer « {{ motCourant }} »
+          <font-awesome-icon icon="hand-pointer" class="mr-1" /> {{ $t('vidafrica.marquage.marquer', { mot: motCourant }) }}
         </button>
         <button
           v-if="termine || enCours"
           class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
           @click="recommencer"
         >
-          <font-awesome-icon icon="redo" class="mr-1" /> Recommencer
+          <font-awesome-icon icon="redo" class="mr-1" /> {{ $t('vidafrica.marquage.recommencer') }}
         </button>
       </div>
       <div class="flex gap-2">
@@ -207,14 +208,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
           @click="emit('annuler')"
         >
-          Annuler
+          {{ $t('commun.actions.annuler') }}
         </button>
         <button
           v-if="termine"
           class="px-4 py-2 rounded-lg bg-custom-green text-white text-sm font-medium hover:bg-custom-green/90 transition-colors"
           @click="valider"
         >
-          <font-awesome-icon icon="check" class="mr-1" /> Enregistrer les timings
+          <font-awesome-icon icon="check" class="mr-1" /> {{ $t('vidafrica.marquage.enregistrer') }}
         </button>
       </div>
     </div>

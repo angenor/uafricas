@@ -4,8 +4,8 @@
       <!-- L'image était hotlinkée sur Unsplash ; celle du module existait
            déjà dans le dépôt. -->
       <AfricansBandeauModule
-        titre="Mes annonces"
-        sous-titre="Gérez vos annonces : modifier, marquer conclue ou supprimer."
+        :titre="$t('marche.mes_annonces.titre')"
+        :sous-titre="$t('marche.mes_annonces.sous_titre')"
         image="/images/marche-afrique.png"
       />
     </template>
@@ -15,12 +15,12 @@
         :segments="[
           { libelle: 'Opafrica', vers: '/marche-africain' },
           { libelle: 'Afromarket', vers: '/marche-africain' },
-          { libelle: 'Mes annonces' },
+          { libelle: $t('marche.mes_annonces.titre') },
         ]"
       >
         <template #action>
           <AfricansBouton vers="/marche-africain" icone="fa-solid fa-plus">
-            Publier une annonce
+            {{ $t('marche.hero.publier') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -31,14 +31,14 @@
       <!-- Chargement -->
       <div v-if="chargement" class="text-center py-16">
         <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-vert border-t-transparent mx-auto mb-4"></div>
-        <p class="text-af-atone">Chargement…</p>
+        <p class="text-af-atone">{{ $t('commun.etats.chargement') }}</p>
       </div>
 
       <!-- Vide -->
       <div v-else-if="annonces.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-xs">
         <font-awesome-icon :icon="['fas', 'box-open']" class="w-16 h-16 text-af-atone-2 mx-auto mb-4" />
-        <h3 class="text-lg font-semibold text-af-corps mb-2">Aucune annonce</h3>
-        <p class="text-af-atone">Publiez votre première annonce sur le Marché Africain.</p>
+        <h3 class="text-lg font-semibold text-af-corps mb-2">{{ $t('marche.mes_annonces.vide_titre') }}</h3>
+        <p class="text-af-atone">{{ $t('marche.mes_annonces.vide_texte') }}</p>
       </div>
 
       <!-- Liste -->
@@ -63,35 +63,35 @@
             </span>
           </div>
           <div class="p-4 flex-1 flex flex-col">
-            <p class="text-xs text-af-atone-2 mb-1">{{ a.type_echange }} · {{ a.categorie }}</p>
+            <p class="text-xs text-af-atone-2 mb-1">{{ libelleTypeEchange(a.type_echange) }} · {{ a.categorie }}</p>
             <h3 class="font-semibold text-af-encre line-clamp-2 mb-2">{{ a.titre }}</h3>
-            <p class="text-af-chocolat font-bold mb-4">{{ formatPrix(a.prix, a.devise) }}</p>
+            <p class="text-af-chocolat font-bold mb-4">{{ prixLocal(a.prix, a.devise) }}</p>
 
             <div class="mt-auto grid grid-cols-2 gap-2">
               <NuxtLink
                 :to="`/marche-africain/${a.id}`"
                 class="rounded-lg border border-af-bordure px-3 py-1.5 text-center text-sm text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
               >
-                Voir
+                {{ $t('commun.actions.voir') }}
               </NuxtLink>
               <button
                 class="rounded-lg border border-af-bordure px-3 py-1.5 text-sm text-af-corps transition hover:border-af-chocolat hover:text-af-chocolat"
                 @click="ouvrirEdition(a.id)"
               >
-                Modifier
+                {{ $t('commun.actions.modifier') }}
               </button>
               <button
                 v-if="a.etat === 'publiee'"
                 class="rounded-lg border border-af-vert/40 px-3 py-1.5 text-sm text-af-vert transition hover:bg-af-vert/5"
                 @click="marquerConclue(a.id)"
               >
-                Marquer conclue
+                {{ $t('marche.mes_annonces.marquer_conclue') }}
               </button>
               <button
                 class="rounded-lg border border-af-live/40 px-3 py-1.5 text-sm text-af-live transition hover:bg-af-live/5"
                 @click="confirmerSuppression(a.id)"
               >
-                Supprimer
+                {{ $t('commun.actions.supprimer') }}
               </button>
             </div>
           </div>
@@ -107,7 +107,7 @@
         >
           <font-awesome-icon :icon="['fas', 'chevron-left']" class="w-4 h-4" />
         </button>
-        <span class="px-4 py-2 text-sm text-af-corps">Page {{ page }} / {{ totalPages }}</span>
+        <span class="px-4 py-2 text-sm text-af-corps">{{ $t('marche.pagination', { page, total: totalPages }) }}</span>
         <button
           :disabled="page === totalPages"
           class="p-2 rounded-lg border border-af-bordure text-af-corps hover:bg-af-fond disabled:opacity-50"
@@ -124,8 +124,8 @@
          défilement de fond), et n'en avait aucun. -->
     <AfricansModale
       :model-value="showEdition"
-      titre="Modifier l'annonce"
-      sous-titre="Vente, troc, don ou opportunité d'investissement"
+      :titre="$t('marche.mes_annonces.modifier_titre')"
+      :sous-titre="$t('marche.modale_sous_titre')"
       icone="fa-solid fa-pen"
       taille="large"
       @update:model-value="showEdition = false"
@@ -145,14 +145,17 @@
 import { ref, computed, onMounted } from 'vue'
 import {
   useMarcheAfricain,
-  formatPrix,
+  useLibellesMarche,
   type MesAnnonceItemAPI,
   type AnnonceDetailAPI,
 } from '~/composables/useMarcheAfricain'
 
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Mes annonces - Marché Africain - AfricanS' })
+const { t } = useI18n()
+const { libelleTypeEchange, prixLocal } = useLibellesMarche()
+
+useHead({ title: () => t('marche.mes_annonces.titre_page') })
 
 const {
   chargement,
@@ -188,15 +191,15 @@ const changerPage = (p: number) => {
 
 const libelleEtat = (etat: string): string => {
   const map: Record<string, string> = {
-    publiee: 'Publiée',
-    conclue: 'Conclue',
-    suspendue: 'Suspendue',
-    expiree: 'Expirée',
-    brouillon: 'Brouillon',
-    en_attente: 'En attente',
-    supprimee: 'Supprimée',
+    publiee: 'marche.etats.publiee',
+    conclue: 'marche.etats.conclue',
+    suspendue: 'marche.etats.suspendue',
+    expiree: 'marche.etats.expiree',
+    brouillon: 'marche.etats.brouillon',
+    en_attente: 'marche.etats.en_attente',
+    supprimee: 'marche.etats.supprimee',
   }
-  return map[etat] || etat
+  return map[etat] ? t(map[etat]) : etat
 }
 
 const badgeEtat = (etat: string): string => {
@@ -223,13 +226,13 @@ const onEditionReussie = async () => {
 }
 
 const marquerConclue = async (id: string) => {
-  if (!confirm('Marquer cette annonce comme conclue ? Elle ne sera plus visible publiquement.')) return
+  if (!confirm(t('marche.mes_annonces.confirmer_conclure'))) return
   const ok = await conclureAnnonce(id)
   if (ok) await charger()
 }
 
 const confirmerSuppression = async (id: string) => {
-  if (!confirm('Supprimer définitivement cette annonce ?')) return
+  if (!confirm(t('marche.mes_annonces.confirmer_supprimer'))) return
   const ok = await supprimerAnnonce(id)
   if (ok) await charger()
 }

@@ -17,14 +17,14 @@
       <!-- Badge statut -->
       <div class="absolute top-4 right-4">
         <span :class="['px-3 py-1 rounded-full text-xs font-medium', statutInfo.color]">
-          {{ statutInfo.label }}
+          {{ statutInfo.cle ? t(statutInfo.cle) : projet.statut }}
         </span>
       </div>
 
       <!-- Badge pays -->
       <div v-if="projet.pays" class="absolute top-4 left-4">
         <span class="bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full text-xs font-medium text-gray-700">
-          {{ projet.pays }}
+          {{ nomTerritoire(projet.pays) }}
         </span>
       </div>
 
@@ -54,7 +54,7 @@
         </div>
         <div v-if="projet.date_debut_souhaitee" class="flex items-center gap-2 text-sm text-gray-600">
           <font-awesome-icon :icon="['fas', 'calendar']" class="w-4 h-4 text-gray-400" />
-          <span>Début: {{ dateDebutFormatee }}</span>
+          <span>{{ t('projets.carte.debut', { date: dateDebutFormatee }) }}</span>
         </div>
       </div>
 
@@ -86,7 +86,7 @@
           class="px-4 py-2 bg-gradient-to-r from-custom-green to-emerald-600 text-white text-sm rounded-lg font-medium hover:shadow-lg transform hover:scale-[1.02] transition-all"
           @click.stop
         >
-          Voir plus
+          {{ t('commun.actions.voir_plus') }}
         </NuxtLink>
       </div>
     </div>
@@ -104,6 +104,9 @@ defineEmits<{
   click: [projet: ProjetAPI]
 }>()
 
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
+
 // Computed pour le statut
 const statutInfo = computed(() => {
   return getStatutInfo(props.projet.statut)
@@ -111,19 +114,22 @@ const statutInfo = computed(() => {
 
 // Computed pour le cout formate
 const coutFormate = computed(() => {
-  return formatCurrency(props.projet.cout_total, props.projet.devise)
+  return formatCurrency(props.projet.cout_total, props.projet.devise, localeIntl.value, t('projets.carte.non_specifie'))
 })
 
 // Computed pour la date de debut formatee
 const dateDebutFormatee = computed(() => {
   if (!props.projet.date_debut_souhaitee) return ''
-  return formatDate(props.projet.date_debut_souhaitee)
+  return formatDate(props.projet.date_debut_souhaitee, localeIntl.value)
 })
 
 // Computed pour les initiales
 const initiales = computed(() => {
   return getInitiales(props.projet.user?.nom, props.projet.user?.prenom)
 })
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>
 
 <style scoped>

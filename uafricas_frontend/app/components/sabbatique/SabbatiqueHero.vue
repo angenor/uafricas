@@ -6,7 +6,7 @@
     <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center select-none">
       <div class="flex items-center justify-center min-h-10 md:min-h-12">
         <h1 class="text-white font-semibold text-2xl md:text-3xl">
-          Programme d'échanges d'expériences (sabbatique)
+          {{ t('sabbatique.hero.titre') }}
         </h1>
       </div>
 
@@ -18,10 +18,10 @@
             class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs md:text-sm font-medium text-white backdrop-blur-sm"
           >
             <font-awesome-icon :icon="['fas', contenu.icon]" />
-            {{ contenu.badge }}
+            {{ t(contenu.badge) }}
           </span>
           <p class="mt-3 text-sm md:text-base text-white/90 max-w-2xl mx-auto">
-            {{ contenu.accroche }}
+            {{ t(contenu.accroche) }}
           </p>
         </div>
       </Transition>
@@ -40,24 +40,23 @@ const props = defineProps<{
 
 const CONTENUS: Record<TypeProgramme | 'defaut', { badge: string; accroche: string; icon: string }> = {
   interafricain: {
-    badge: 'Interafricain',
-    accroche:
-      "Partagez votre expertise d'un pays d'Afrique à un autre et renforcez les compétences du continent.",
+    badge: 'sabbatique.types_programme.interafricain',
+    accroche: 'sabbatique.hero.accroche_interafricain',
     icon: 'earth-africa',
   },
   hors_afrique: {
-    badge: 'Hors Afrique vers Afrique',
-    accroche:
-      "Apportez votre expertise depuis l'international au service du développement en Afrique.",
+    badge: 'sabbatique.types_programme.hors_afrique',
+    accroche: 'sabbatique.hero.accroche_hors_afrique',
     icon: 'plane-arrival',
   },
   defaut: {
     badge: '',
-    accroche:
-      "Mettez votre expérience professionnelle au service du développement durable en Afrique.",
+    accroche: 'sabbatique.hero.accroche_defaut',
     icon: 'earth-africa',
   },
 }
+
+const { t } = useI18n()
 
 const contenu = computed(() => CONTENUS[props.type || 'defaut'])
 </script>

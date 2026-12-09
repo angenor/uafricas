@@ -1,12 +1,12 @@
 <template>
   <section class="rounded-[10px] border border-af-bordure bg-white p-5">
-    <label class="sr-only" :for="id">Partager quelque chose</label>
+    <label class="sr-only" :for="id">{{ $t('publications.composeur.label') }}</label>
     <textarea
       :id="id"
       ref="champ"
       v-model="texte"
       :rows="deplie ? 4 : 2"
-      placeholder="Partager quelque chose aujourd'hui…"
+      :placeholder="$t('publications.composeur.placeholder')"
       class="w-full resize-none border-0 border-b border-af-bordure pb-3 text-[16px]/[1.4] placeholder:text-af-atone focus:border-af-chocolat focus:outline-none"
       @focus="deplie = true"
     />
@@ -19,10 +19,10 @@
         class="text-base font-bold text-af-chocolat transition hover:opacity-70"
         @click="annuler"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
       <AfricansBouton :desactive="!texte.trim()" @click="publier">
-        Publier
+        {{ $t('commun.actions.publier') }}
       </AfricansBouton>
     </div>
   </section>

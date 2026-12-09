@@ -22,6 +22,9 @@ const props = defineProps<{
 }>()
 
 /** Le lien vise l'ÉPISODE ; à défaut, le programme. */
+const { t } = useI18n()
+const { formaterHeure } = useFormatLocale()
+
 const lien = (creneau: CreneauAPI): string | null => {
   if (creneau.episode?.slug) return `/medias/${props.baseLienContenu}/${creneau.episode.slug}`
   if (creneau.emission?.slug) {
@@ -32,7 +35,7 @@ const lien = (creneau: CreneauAPI): string | null => {
 }
 
 const titre = (creneau: CreneauAPI): string =>
-  creneau.episode?.titre ?? creneau.emission?.titre ?? 'Programme'
+  creneau.episode?.titre ?? creneau.emission?.titre ?? t('media.bandeau_diffusion.programme')
 
 /** Nom de la série, affiché seulement s'il ajoute quelque chose au titre. */
 const serie = (creneau: CreneauAPI): string | null =>
@@ -53,7 +56,7 @@ const fuseauxDistincts = computed(() =>
       <span
         class="shrink-0 rounded-full bg-af-live text-white text-[10px] font-bold px-2 py-0.5 uppercase tracking-wide"
       >
-        En ce moment
+        {{ t('media.bandeau_diffusion.en_ce_moment') }}
       </span>
       <div class="min-w-0">
         <span v-if="serie(enCours)" class="block truncate text-af-corps text-[11px] uppercase tracking-wide">
@@ -70,14 +73,14 @@ const fuseauxDistincts = computed(() =>
           {{ titre(enCours) }}
         </span>
         <span class="text-af-corps text-xs">
-          {{ enCours.heure_debut }} – {{ heureFin(enCours.heure_debut, enCours.duree_minutes) }}
+          {{ formaterHeure(enCours.heure_debut) }} – {{ formaterHeure(heureFin(enCours.heure_debut, enCours.duree_minutes)) }}
           <span v-if="fuseauxDistincts"> ({{ enCours.fuseau }})</span>
           <!-- La rotation a bouclé : le public a droit à l'information. -->
           <span
             v-if="enCours.est_rediffusion"
             class="ml-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
           >
-            Rediffusion
+            {{ t('media.bandeau_diffusion.rediffusion') }}
           </span>
         </span>
       </div>
@@ -87,7 +90,7 @@ const fuseauxDistincts = computed(() =>
       <span
         class="shrink-0 rounded-full border border-af-chocolat text-af-chocolat text-[10px] font-bold px-2 py-0.5 uppercase tracking-wide"
       >
-        À suivre
+        {{ t('media.bandeau_diffusion.a_suivre') }}
       </span>
       <div class="min-w-0">
         <span v-if="serie(suivant)" class="block truncate text-af-corps text-[11px] uppercase tracking-wide">
@@ -102,13 +105,14 @@ const fuseauxDistincts = computed(() =>
         </NuxtLink>
         <span v-else class="block truncate text-af-encre text-sm">{{ titre(suivant) }}</span>
         <span class="text-af-corps text-xs">
-          à {{ suivant.heure_debut }}
+          {{ t('media.bandeau_diffusion.a_heure', { heure: formaterHeure(suivant.heure_debut) }) }}
+
           <span v-if="fuseauxDistincts"> ({{ suivant.fuseau }})</span>
           <span
             v-if="suivant.est_rediffusion"
             class="ml-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
           >
-            Rediffusion
+            {{ t('media.bandeau_diffusion.rediffusion') }}
           </span>
         </span>
       </div>

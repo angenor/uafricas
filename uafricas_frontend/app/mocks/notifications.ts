@@ -3,37 +3,11 @@
 // ════════════════════════════════════════════════════════════════════════════
 
 /**
- * Types de notification connus de la cloche.
- *
- * ⚠️ Cette union ne couvre PAS tous les types réellement émis par le backend :
- * les types pointés (`afrolang.*`, `media.*`) retombent volontairement sur le
- * défaut `bell`. Les types listés ici sont ceux qui méritent une icône propre.
+ * Type de notification : chaîne libre (la colonne est un VARCHAR). Les types
+ * connus, avec icône et couleur, sont recensés dans `TYPES_NOTIFICATION` plus
+ * bas ; tout autre type retombe sur la cloche et le libellé générique.
  */
-export type TypeNotification =
-  | 'matching'
-  | 'collaboration'
-  | 'invitation'
-  | 'contact'
-  | 'systeme'
-  | 'evenement_direct_demarre'
-  // Engagement (feature 007) : deux types pointés à qui l'on donne une identité
-  // visuelle, plutôt que de les laisser hériter de la cloche générique.
-  | 'engagement.niveau_atteint'
-  | 'engagement.badge_debloque'
-  // Activités ludiques (feature 013)
-  | 'jeu.duel_propose'
-  | 'jeu.duel_accepte'
-  | 'jeu.duel_refuse'
-  | 'jeu.duel_a_vous'
-  | 'jeu.duel_termine'
-  | 'jeu.signalement_traite'
-  | 'jeu.gains_annules'
-  | 'jeu.participation_acceptee'
-  | 'jeu.participation_rejetee'
-  | 'jeu.participation_suspendue'
-  | 'jeu.concours_resultats'
-  | 'jeu.concours_laureat'
-  | 'jeu.concours_annule'
+export type TypeNotification = string
 
 export interface Notification {
   id: string
@@ -71,56 +45,93 @@ export interface FusionDoublonDto {
   deces_lieu?: string
 }
 
-export const iconeNotification = (type: TypeNotification): string => {
-  const icones: Record<TypeNotification, string> = {
-    matching: 'users',
-    collaboration: 'user-plus',
-    invitation: 'envelope',
-    contact: 'address-book',
-    systeme: 'bell',
-    evenement_direct_demarre: 'video',
-    'engagement.niveau_atteint': 'medal',
-    'engagement.badge_debloque': 'award',
-    'jeu.duel_propose': 'hand-fist',
-    'jeu.duel_accepte': 'hand-fist',
-    'jeu.duel_refuse': 'hand-fist',
-    'jeu.duel_a_vous': 'gamepad',
-    'jeu.duel_termine': 'trophy',
-    'jeu.signalement_traite': 'flag',
-    'jeu.gains_annules': 'circle-exclamation',
-    'jeu.participation_acceptee': 'circle-check',
-    'jeu.participation_rejetee': 'circle-xmark',
-    'jeu.participation_suspendue': 'flag',
-    'jeu.concours_resultats': 'trophy',
-    'jeu.concours_laureat': 'medal',
-    'jeu.concours_annule': 'ban',
-  }
-  return icones[type] || 'bell'
+/**
+ * Les types que le backend sait émettre (`arbre_genealogique.notifications`,
+ * table générique de fait, + les types d'Africonnect), avec leur icône et leur
+ * couleur. Le libellé se lit par `cleTypeNotification` (module i18n `social`).
+ * Un type absent de cette table reste affichable : cloche générique, libellé
+ * « Notification » — jamais le nom technique.
+ */
+export const TYPES_NOTIFICATION: Record<string, { icone: string, couleur: string }> = {
+  'matching': { icone: 'users', couleur: 'text-[var(--color-custom-green)]' },
+  'collaboration': { icone: 'user-plus', couleur: 'text-blue-600' },
+  'invitation': { icone: 'envelope', couleur: 'text-amber-600' },
+  'contact': { icone: 'address-book', couleur: 'text-purple-600' },
+  'systeme': { icone: 'bell', couleur: 'text-stone-500' },
+  'evenement_direct_demarre': { icone: 'video', couleur: 'text-red-600' },
+  'engagement.niveau_atteint': { icone: 'medal', couleur: 'text-amber-600' },
+  'engagement.badge_debloque': { icone: 'award', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'engagement.cadeau_recu': { icone: 'gift', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'jeu.duel_propose': { icone: 'hand-fist', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'jeu.duel_accepte': { icone: 'hand-fist', couleur: 'text-[var(--color-custom-green)]' },
+  'jeu.duel_refuse': { icone: 'hand-fist', couleur: 'text-stone-500' },
+  'jeu.duel_a_vous': { icone: 'gamepad', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'jeu.duel_termine': { icone: 'trophy', couleur: 'text-amber-600' },
+  'jeu.signalement_traite': { icone: 'flag', couleur: 'text-stone-500' },
+  'jeu.gains_annules': { icone: 'circle-exclamation', couleur: 'text-red-600' },
+  'jeu.participation_acceptee': { icone: 'circle-check', couleur: 'text-[var(--color-custom-green)]' },
+  'jeu.participation_rejetee': { icone: 'circle-xmark', couleur: 'text-red-600' },
+  'jeu.participation_suspendue': { icone: 'flag', couleur: 'text-red-600' },
+  'jeu.concours_resultats': { icone: 'trophy', couleur: 'text-amber-600' },
+  'jeu.concours_laureat': { icone: 'medal', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'jeu.concours_annule': { icone: 'ban', couleur: 'text-stone-500' },
+  'media.proposition_validee': { icone: 'tv', couleur: 'text-[var(--color-custom-green)]' },
+  'media.proposition_rejetee': { icone: 'tv', couleur: 'text-red-600' },
+  'media.codetenteur_ajoute': { icone: 'user-plus', couleur: 'text-blue-600' },
+  'media.contenu_suspendu': { icone: 'flag', couleur: 'text-red-600' },
+  'media.episode_valide': { icone: 'circle-check', couleur: 'text-[var(--color-custom-green)]' },
+  'media.episode_rejete': { icone: 'circle-xmark', couleur: 'text-red-600' },
+  'afrolang.proposition_validee': { icone: 'circle-check', couleur: 'text-[var(--color-custom-green)]' },
+  'afrolang.proposition_refusee': { icone: 'circle-xmark', couleur: 'text-red-600' },
+  'afrolang.moderation_reprise': { icone: 'user-shield', couleur: 'text-blue-600' },
+  'afrolang.moderation_demande_passation': { icone: 'user-shield', couleur: 'text-amber-600' },
+  'afrolang.moderation_retiree': { icone: 'user-minus', couleur: 'text-stone-500' },
+  'afrolang.adhesion_demandee': { icone: 'user-plus', couleur: 'text-amber-600' },
+  'afrolang.adhesion_acceptee': { icone: 'user-check', couleur: 'text-[var(--color-custom-green)]' },
+  'afrolang.adhesion_refusee': { icone: 'user-xmark', couleur: 'text-red-600' },
+  'afrolang.adhesion_groupe_complet': { icone: 'users', couleur: 'text-stone-500' },
+  'afrolang.invitation_recue': { icone: 'envelope', couleur: 'text-amber-600' },
+  'afrolang.invitation_refusee': { icone: 'envelope', couleur: 'text-stone-500' },
+  'afrolang.salle_privee_archivee': { icone: 'lock', couleur: 'text-stone-500' },
+  'afrolang.lien_externe_publie': { icone: 'link', couleur: 'text-[var(--color-custom-green)]' },
+  'afrolang.lien_externe_refuse': { icone: 'link', couleur: 'text-red-600' },
+  'afrolang.admin_salle_nomme': { icone: 'user-shield', couleur: 'text-[var(--color-custom-green)]' },
+  'afrolang.admin_salle_revoque': { icone: 'user-shield', couleur: 'text-stone-500' },
+  'afrolang.accompagnateur.recommandation_recue': { icone: 'chalkboard-user', couleur: 'text-amber-600' },
+  'afrolang.accompagnateur.acceptee': { icone: 'chalkboard-user', couleur: 'text-[var(--color-custom-green)]' },
+  'afrolang.accompagnateur.refusee': { icone: 'chalkboard-user', couleur: 'text-red-600' },
+  'afrolang.accompagnateur.retiree': { icone: 'chalkboard-user', couleur: 'text-stone-500' },
+  'afrolang.session.fermee_admin': { icone: 'circle-stop', couleur: 'text-red-600' },
+  'afrolang.salle.desactivee_admin': { icone: 'ban', couleur: 'text-red-600' },
+  'afrolang.salle.reactivee_admin': { icone: 'circle-check', couleur: 'text-[var(--color-custom-green)]' },
+  'rdv_propose': { icone: 'calendar-plus', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'rdv_accepte': { icone: 'calendar-check', couleur: 'text-[var(--color-custom-green)]' },
+  'rdv_refuse': { icone: 'calendar-xmark', couleur: 'text-red-600' },
+  'rdv_contre_propose': { icone: 'calendar-days', couleur: 'text-amber-600' },
+  'rdv_annule': { icone: 'calendar-xmark', couleur: 'text-stone-500' },
+  'afripulse_approuvee': { icone: 'earth-africa', couleur: 'text-[var(--color-custom-green)]' },
+  'afripulse_rejetee': { icone: 'earth-africa', couleur: 'text-red-600' },
+  'afripulse_moderation': { icone: 'earth-africa', couleur: 'text-amber-600' },
+  'afripulse_retrait': { icone: 'earth-africa', couleur: 'text-stone-500' },
+  'nouvelle_correspondance': { icone: 'magnifying-glass', couleur: 'text-[var(--color-custom-green)]' },
+  'reponse_publique': { icone: 'comment', couleur: 'text-blue-600' },
+  'acceptation_contact': { icone: 'user-check', couleur: 'text-[var(--color-custom-green)]' },
+  'coordonnees_partagees': { icone: 'address-book', couleur: 'text-purple-600' },
+  'correspondance_archivee': { icone: 'folder-open', couleur: 'text-stone-500' },
+  'avis_suspendu': { icone: 'flag', couleur: 'text-red-600' },
+  'demande_retrait': { icone: 'flag', couleur: 'text-amber-600' },
 }
 
-export const couleurNotification = (type: TypeNotification): string => {
-  const couleurs: Record<TypeNotification, string> = {
-    matching: 'text-[var(--color-custom-green)]',
-    collaboration: 'text-blue-600',
-    invitation: 'text-amber-600',
-    contact: 'text-purple-600',
-    systeme: 'text-stone-500',
-    evenement_direct_demarre: 'text-red-600',
-    'engagement.niveau_atteint': 'text-amber-600',
-    'engagement.badge_debloque': 'text-[var(--color-custom-chocolat)]',
-    'jeu.duel_propose': 'text-[var(--color-custom-chocolat)]',
-    'jeu.duel_accepte': 'text-[var(--color-custom-green)]',
-    'jeu.duel_refuse': 'text-stone-500',
-    'jeu.duel_a_vous': 'text-[var(--color-custom-chocolat)]',
-    'jeu.duel_termine': 'text-amber-600',
-    'jeu.signalement_traite': 'text-stone-500',
-    'jeu.gains_annules': 'text-red-600',
-    'jeu.participation_acceptee': 'text-[var(--color-custom-green)]',
-    'jeu.participation_rejetee': 'text-red-600',
-    'jeu.participation_suspendue': 'text-red-600',
-    'jeu.concours_resultats': 'text-amber-600',
-    'jeu.concours_laureat': 'text-[var(--color-custom-chocolat)]',
-    'jeu.concours_annule': 'text-stone-500',
-  }
-  return couleurs[type] || 'text-stone-500'
-}
+/** Clé i18n du libellé d'un type. Le point des types pointés (`media.*`,
+ *  `afrolang.accompagnateur.*`…) devient `_` : vue-i18n lirait un point comme
+ *  un niveau d'imbrication. Type inconnu ⇒ libellé générique. */
+export const cleTypeNotification = (type: string): string =>
+  TYPES_NOTIFICATION[type]
+    ? `social.notifications.types.${type.replace(/\./g, '_')}`
+    : 'social.notifications.types.defaut'
+
+export const iconeNotification = (type: string): string =>
+  TYPES_NOTIFICATION[type]?.icone ?? 'bell'
+
+export const couleurNotification = (type: string): string =>
+  TYPES_NOTIFICATION[type]?.couleur ?? 'text-stone-500'

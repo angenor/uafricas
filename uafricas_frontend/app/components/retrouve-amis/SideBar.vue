@@ -3,15 +3,16 @@ const route = useRoute()
 const userStore = useUserStore()
 
 const { tableauDeBord } = useRetrouvAmis()
+const { t } = useI18n()
 
 const stats = ref<{ avis_actifs: number; correspondances_en_attente: number; notifications_non_lues: number } | null>(null)
 
 const liens = [
-  { to: '/retrouve-amis', label: 'Accueil', icon: 'fa-solid fa-house', exact: true },
-  { to: '/retrouve-amis/mon-profil', label: 'Mon profil', icon: 'fa-solid fa-user-shield' },
-  { to: '/retrouve-amis/nouveau', label: 'Nouvel avis', icon: 'fa-solid fa-plus' },
-  { to: '/retrouve-amis/mes-recherches', label: 'Mes recherches', icon: 'fa-solid fa-magnifying-glass' },
-  { to: '/retrouve-amis/correspondances', label: 'Correspondances', icon: 'fa-solid fa-handshake' },
+  { to: '/retrouve-amis', label: 'commun.general.accueil', icon: 'fa-solid fa-house', exact: true },
+  { to: '/retrouve-amis/mon-profil', label: 'amis.nav.mon_profil', icon: 'fa-solid fa-user-shield' },
+  { to: '/retrouve-amis/nouveau', label: 'amis.nav.nouvel_avis', icon: 'fa-solid fa-plus' },
+  { to: '/retrouve-amis/mes-recherches', label: 'amis.nav.mes_recherches', icon: 'fa-solid fa-magnifying-glass' },
+  { to: '/retrouve-amis/correspondances', label: 'amis.nav.correspondances', icon: 'fa-solid fa-handshake' },
 ]
 
 const estActif = (lien: typeof liens[0]) => {
@@ -52,7 +53,7 @@ onMounted(async () => {
           : 'text-af-corps hover:bg-af-fond'"
       >
         <font-awesome-icon :icon="lien.icon" class="w-4 shrink-0 text-center" />
-        <span class="min-w-0 flex-1 truncate">{{ lien.label }}</span>
+        <span class="min-w-0 flex-1 truncate">{{ t(lien.label) }}</span>
         <span
           v-if="badgePour(lien.to) > 0"
           class="grid h-5 min-w-5 shrink-0 place-items-center rounded-full bg-af-live px-1.5 text-[12px] font-bold text-white"
@@ -64,15 +65,15 @@ onMounted(async () => {
 
     <dl v-if="stats" class="mt-4 flex flex-col gap-2 border-t border-af-bordure pt-3 text-[12px]/[1.4]">
       <div class="flex items-center justify-between gap-3">
-        <dt class="text-af-atone">Avis actifs</dt>
+        <dt class="text-af-atone">{{ t('amis.nav.avis_actifs') }}</dt>
         <dd class="font-bold text-af-corps">{{ stats.avis_actifs }}</dd>
       </div>
       <div class="flex items-center justify-between gap-3">
-        <dt class="text-af-atone">Correspondances</dt>
+        <dt class="text-af-atone">{{ t('amis.nav.correspondances') }}</dt>
         <dd class="font-bold text-af-corps">{{ stats.correspondances_en_attente }}</dd>
       </div>
       <div class="flex items-center justify-between gap-3">
-        <dt class="text-af-atone">Notifications</dt>
+        <dt class="text-af-atone">{{ t('amis.nav.notifications') }}</dt>
         <dd class="font-bold text-af-corps">{{ stats.notifications_non_lues }}</dd>
       </div>
     </dl>

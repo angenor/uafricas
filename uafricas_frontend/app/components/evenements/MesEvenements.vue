@@ -8,13 +8,13 @@
     <!-- Vide -->
     <div v-else-if="!mesEvenements.length" class="text-center py-10">
       <font-awesome-icon icon="fa-solid fa-calendar-plus" class="text-4xl text-gray-300 mb-3" />
-      <p class="text-gray-500 text-sm mb-4">Vous n'avez pas encore proposé d'événement.</p>
+      <p class="text-gray-500 text-sm mb-4">{{ t('evenements.mes.vide') }}</p>
       <NuxtLink
         to="/evenements/liste"
         class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-linear-to-r from-custom-chocolat to-custom-green text-white font-medium rounded-xl hover:shadow-lg transition-all"
       >
         <font-awesome-icon icon="fa-solid fa-plus" />
-        Proposer un événement
+        {{ t('evenements.filtres.proposer') }}
       </NuxtLink>
     </div>
 
@@ -54,19 +54,19 @@
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-gray-500">
               <span>
                 <font-awesome-icon icon="fa-regular fa-calendar" class="mr-1" />
-                {{ formatDateShort(ev.date_heure_debut) }} · {{ getHeure(ev.date_heure_debut) }}
+                {{ formaterDate(ev.date_heure_debut) }} · {{ formaterHeure(ev.date_heure_debut) }}
               </span>
               <span>
                 <font-awesome-icon icon="fa-solid fa-tag" class="mr-1" />
-                {{ ev.type }}
+                {{ libelleFormat(ev.type) }}
               </span>
               <span v-if="ev.ville || ev.pays">
                 <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
-                {{ [ev.ville, ev.pays].filter(Boolean).join(', ') }}
+                {{ [ev.ville, nomTerritoire(ev.pays)].filter(Boolean).join(', ') }}
               </span>
               <span>
                 <font-awesome-icon icon="fa-solid fa-users" class="mr-1" />
-                {{ ev.nombre_inscrits }}<span v-if="ev.nombre_places">/{{ ev.nombre_places }}</span> inscrit(s)
+                {{ formaterNombre(ev.nombre_inscrits) }}<span v-if="ev.nombre_places">/{{ formaterNombre(ev.nombre_places) }}</span> {{ t('evenements.mes.inscrits_suffixe', ev.nombre_inscrits) }}
               </span>
             </div>
 
@@ -77,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-600 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <font-awesome-icon icon="fa-solid fa-eye" />
-                Voir
+                {{ t('commun.actions.voir') }}
               </NuxtLink>
 
               <button
@@ -85,7 +85,7 @@
                 @click="ouvrirEdition(ev)"
               >
                 <font-awesome-icon icon="fa-solid fa-pen-to-square" />
-                Modifier
+                {{ t('commun.actions.modifier') }}
               </button>
 
               <!-- Démarrer le direct (en ligne / hybride, publié) -->
@@ -95,7 +95,7 @@
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-red-600 rounded-lg hover:brightness-110 transition-all"
               >
                 <font-awesome-icon icon="fa-solid fa-tower-broadcast" />
-                Démarrer le direct
+                {{ t('evenements.mes.demarrer_direct') }}
               </NuxtLink>
 
               <button
@@ -103,7 +103,7 @@
                 @click="basculerInscrits(ev.id)"
               >
                 <font-awesome-icon icon="fa-solid fa-list-check" />
-                Inscrits
+                {{ t('evenements.mes.inscrits') }}
               </button>
 
               <button
@@ -111,7 +111,7 @@
                 @click="confirmerSuppression(ev)"
               >
                 <font-awesome-icon icon="fa-solid fa-trash" />
-                Supprimer
+                {{ t('commun.actions.supprimer') }}
               </button>
             </div>
           </div>
@@ -123,7 +123,7 @@
             <font-awesome-icon icon="fa-solid fa-spinner" class="text-custom-chocolat animate-spin" />
           </div>
           <div v-else-if="!inscritsCourants.length" class="text-sm text-gray-400 text-center py-2">
-            Aucun inscrit pour le moment.
+            {{ t('evenements.mes.aucun_inscrit') }}
           </div>
           <ul v-else class="space-y-1.5">
             <li
@@ -148,7 +148,7 @@
       >
         <div class="bg-white w-full max-w-2xl rounded-md border-t-8 border-custom-green pt-5 max-h-[90vh] overflow-y-auto">
           <div class="px-6 pb-6">
-            <h2 class="text-xl font-bold text-custom-chocolat mb-4">Modifier l'événement</h2>
+            <h2 class="text-xl font-bold text-custom-chocolat mb-4">{{ t('evenements.mes.modifier_titre') }}</h2>
 
             <div v-if="erreurEdition" class="mb-4 bg-red-50 border border-red-200 text-red-600 px-4 py-2 rounded-lg text-sm">
               {{ erreurEdition }}
@@ -156,45 +156,45 @@
 
             <div class="space-y-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Titre *</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.titre_label') }}</label>
                 <input v-model="formEdit.titre" type="text" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green" />
               </div>
 
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('commun.general.description') }}</label>
                 <textarea v-model="formEdit.description" rows="3" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-none" />
               </div>
 
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Type *</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.type_label') }}</label>
                   <select v-model="formEdit.type" class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden">
-                    <option value="En ligne">En ligne</option>
-                    <option value="En présentiel">En présentiel</option>
-                    <option value="Hybride">Hybride</option>
+                    <option value="En ligne">{{ t('evenements.format.en_ligne') }}</option>
+                    <option value="En présentiel">{{ t('evenements.format.presentiel') }}</option>
+                    <option value="Hybride">{{ t('evenements.format.hybride') }}</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Territoire</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('commun.general.territoire') }}</label>
                   <select v-model="formEdit.pays" class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden">
                     <option value="">-</option>
-                    <option v-for="p in PAYS_AFRICAINS" :key="p" :value="p">{{ p }}</option>
+                    <option v-for="p in paysAfricainsTries" :key="p" :value="p">{{ nomTerritoire(p) }}</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.ville') }}</label>
                 <input v-model="formEdit.ville" type="text" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" />
               </div>
 
               <div v-if="afficheAdresseEdit">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Adresse précise</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.adresse') }}</label>
                 <input v-model="formEdit.adresse" type="text" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" />
               </div>
 
               <div v-if="afficheLienEdit">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Lien de participation en ligne</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.mes.lien_participation') }}</label>
                 <input v-model="formEdit.lien_en_ligne" type="url" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" placeholder="https://…" />
               </div>
 
@@ -202,67 +202,67 @@
               <div class="p-3 bg-red-50 border border-red-200 rounded-md">
                 <label class="flex items-center gap-2 text-sm font-medium text-red-700 mb-1">
                   <font-awesome-icon icon="fa-brands fa-youtube" class="text-red-600" />
-                  Lien de l'enregistrement vidéo (YouTube)
+                  {{ t('evenements.mes.lien_enregistrement') }}
                 </label>
                 <input v-model="formEdit.enregistrement_url" type="url" class="w-full border-2 rounded-md p-2 border-red-200 focus:outline-hidden focus:border-red-400" placeholder="https://www.youtube.com/watch?v=…" />
-                <p class="text-xs text-gray-500 mt-1">Affiché en lecteur intégré sur la page une fois l'événement terminé.</p>
+                <p class="text-xs text-gray-500 mt-1">{{ t('evenements.mes.lien_enregistrement_aide') }}</p>
               </div>
 
               <div class="grid grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Date & heure de début *</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.mes.date_debut_label') }}</label>
                   <input v-model="formEdit.date_heure_debut" type="datetime-local" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" />
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Date & heure de fin</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.mes.date_fin_label') }}</label>
                   <input v-model="formEdit.date_heure_fin" type="datetime-local" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" />
                 </div>
               </div>
 
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Nombre total de places</label>
-                <input v-model.number="formEdit.nombre_places" type="number" min="1" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" placeholder="Vide si illimité" />
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.mes.nombre_total_places') }}</label>
+                <input v-model.number="formEdit.nombre_places" type="number" min="1" class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden" :placeholder="t('evenements.mes.vide_illimite')" />
               </div>
 
               <!-- Organisateur & contact -->
               <div class="p-3 bg-custom-chocolat/5 border border-custom-chocolat/30 rounded-md space-y-3">
-                <p class="text-sm font-semibold text-custom-chocolat">Contact de l'organisateur</p>
+                <p class="text-sm font-semibold text-custom-chocolat">{{ t('evenements.mes.contact_organisateur') }}</p>
                 <div class="flex flex-wrap gap-4">
                   <label class="flex items-center gap-2 cursor-pointer">
                     <input v-model="formEdit.type_organisateur" type="radio" value="personnel" class="accent-custom-chocolat" />
-                    <span class="text-sm text-gray-700">En mon nom propre</span>
+                    <span class="text-sm text-gray-700">{{ t('evenements.organisateur.personnel') }}</span>
                   </label>
                   <label class="flex items-center gap-2 cursor-pointer">
                     <input v-model="formEdit.type_organisateur" type="radio" value="organisation" class="accent-custom-chocolat" />
-                    <span class="text-sm text-gray-700">Au nom d'une organisation</span>
+                    <span class="text-sm text-gray-700">{{ t('evenements.organisateur.organisation') }}</span>
                   </label>
                 </div>
                 <div v-if="formEdit.type_organisateur === 'organisation'">
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Nom de l'organisation *</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.nom_organisation_label') }}</label>
                   <input v-model="formEdit.contact_nom" type="text" class="w-full border-2 rounded-md p-2 border-custom-chocolat/40 focus:outline-hidden focus:border-custom-chocolat" />
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.mes.email') }}</label>
                     <input v-model="formEdit.contact_email" type="email" class="w-full border-2 rounded-md p-2 border-custom-chocolat/40 focus:outline-hidden focus:border-custom-chocolat" />
                   </div>
                   <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.telephone') }}</label>
                     <input v-model="formEdit.contact_telephone" type="tel" class="w-full border-2 rounded-md p-2 border-custom-chocolat/40 focus:outline-hidden focus:border-custom-chocolat" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-sm font-medium text-gray-700 mb-1">Site web</label>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('evenements.modal.site_web') }}</label>
                   <input v-model="formEdit.contact_site_web" type="url" class="w-full border-2 rounded-md p-2 border-custom-chocolat/40 focus:outline-hidden focus:border-custom-chocolat" placeholder="https://…" />
                 </div>
               </div>
 
               <!-- Image de couverture -->
               <div class="p-3 bg-custom-green/20 border border-custom-green rounded-md">
-                <label class="block text-sm font-medium text-custom-green mb-2">Image de couverture</label>
+                <label class="block text-sm font-medium text-custom-green mb-2">{{ t('evenements.modal.couverture') }}</label>
                 <div class="flex items-center gap-3">
                   <div class="w-24 h-16 shrink-0 rounded-md overflow-hidden bg-gray-100">
-                    <img v-if="apercuCouverture" :src="apercuCouverture" alt="Aperçu" class="w-full h-full object-cover" />
+                    <img v-if="apercuCouverture" :src="apercuCouverture" :alt="t('evenements.mes.apercu')" class="w-full h-full object-cover" />
                     <div v-else class="w-full h-full flex items-center justify-center text-gray-300">
                       <font-awesome-icon icon="fa-solid fa-image" />
                     </div>
@@ -274,13 +274,13 @@
                     @change="onFichierCouverture"
                   />
                 </div>
-                <p class="text-xs text-gray-500 mt-2">Laissez vide pour conserver l'image actuelle.</p>
+                <p class="text-xs text-gray-500 mt-2">{{ t('evenements.mes.conserver_image') }}</p>
               </div>
             </div>
 
             <div class="flex justify-end gap-3 mt-6">
               <button class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md transition-colors" @click="fermerEdition">
-                Annuler
+                {{ t('commun.actions.annuler') }}
               </button>
               <button
                 class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-custom-green text-white rounded-md hover:bg-custom-green/90 transition-colors disabled:opacity-50"
@@ -288,7 +288,7 @@
                 @click="enregistrerEdition"
               >
                 <font-awesome-icon :icon="enregistrement ? 'fa-solid fa-spinner' : 'fa-solid fa-floppy-disk'" :class="{ 'animate-spin': enregistrement }" />
-                Enregistrer
+                {{ t('commun.actions.enregistrer') }}
               </button>
             </div>
           </div>
@@ -304,13 +304,13 @@
         @click.self="suppressionCible = null"
       >
         <div class="bg-white w-full max-w-md rounded-xl p-6">
-          <h3 class="text-lg font-bold text-gray-800 mb-2">Supprimer l'événement ?</h3>
+          <h3 class="text-lg font-bold text-gray-800 mb-2">{{ t('evenements.mes.supprimer_titre') }}</h3>
           <p class="text-sm text-gray-500 mb-5">
-            « {{ suppressionCible.titre }} » sera retiré définitivement. Cette action est irréversible.
+            {{ t('evenements.mes.supprimer_texte', { titre: suppressionCible.titre }) }}
           </p>
           <div class="flex justify-end gap-3">
             <button class="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-md" @click="suppressionCible = null">
-              Annuler
+              {{ t('commun.actions.annuler') }}
             </button>
             <button
               class="inline-flex items-center gap-2 px-4 py-2 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 disabled:opacity-50"
@@ -318,7 +318,7 @@
               @click="executerSuppression"
             >
               <font-awesome-icon :icon="suppressionEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-trash'" :class="{ 'animate-spin': suppressionEnCours }" />
-              Supprimer
+              {{ t('commun.actions.supprimer') }}
             </button>
           </div>
         </div>
@@ -329,7 +329,7 @@
 
 <script setup lang="ts">
 import {
-  useEvenements, formatDateShort, getHeure, PAYS_AFRICAINS,
+  useEvenements, useLibellesEvenement, PAYS_AFRICAINS,
   type EvenementDetailAPI, type InscritEvenement, type ModifierMonEvenementPayload,
 } from '~/composables/useEvenements'
 
@@ -337,6 +337,14 @@ const {
   listerMesEvenements, modifierMonEvenement, supprimerMonEvenement,
   changerCouvertureMonEvenement, listerInscritsMonEvenement,
 } = useEvenements()
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
+const { formaterDate, formaterHeure, formaterNombre } = useFormatLocale()
+const { libelleFormat } = useLibellesEvenement()
 
 const mesEvenements = ref<EvenementDetailAPI[]>([])
 const chargementListe = ref(true)
@@ -351,13 +359,13 @@ onMounted(charger)
 // ── Badges d'état ──
 const etatLabel = (etat: string) => {
   const map: Record<string, string> = {
-    brouillon: 'Brouillon',
-    publie: 'Publié',
-    annule: 'Annulé',
-    termine: 'Terminé',
-    suspendu: 'Suspendu',
+    brouillon: 'commun.etats.brouillon',
+    publie: 'commun.etats.publie',
+    annule: 'evenements.etats.annule',
+    termine: 'evenements.etats.termine',
+    suspendu: 'commun.etats.suspendu',
   }
-  return map[etat] || etat
+  return map[etat] ? t(map[etat]) : etat
 }
 const etatClasses = (etat: string) => {
   switch (etat) {
@@ -474,9 +482,9 @@ const fermerEdition = () => {
 
 const enregistrerEdition = async () => {
   if (!editionId.value) return
-  if (!formEdit.titre.trim()) { erreurEdition.value = 'Le titre est requis'; return }
+  if (!formEdit.titre.trim()) { erreurEdition.value = t('evenements.modal.erreurs.titre'); return }
   if (formEdit.type_organisateur === 'organisation' && !formEdit.contact_nom.trim()) {
-    erreurEdition.value = "Le nom de l'organisation est requis"
+    erreurEdition.value = t('evenements.modal.erreurs.nom_organisation')
     return
   }
   enregistrement.value = true
@@ -504,7 +512,7 @@ const enregistrerEdition = async () => {
   const maj = await modifierMonEvenement(editionId.value, payload)
   if (!maj) {
     enregistrement.value = false
-    erreurEdition.value = 'La modification a échoué. Vérifiez les champs.'
+    erreurEdition.value = t('evenements.mes.modification_echouee')
     return
   }
 

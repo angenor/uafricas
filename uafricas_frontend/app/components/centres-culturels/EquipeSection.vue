@@ -5,6 +5,8 @@ defineProps<{
   membres: MembreCentreAPI[]
 }>()
 
+const { t } = useI18n()
+
 function formatNomComplet(membre: MembreCentreAPI): string {
   return membre.prenom ? `${membre.prenom} ${membre.nom}` : membre.nom
 }
@@ -20,7 +22,7 @@ function formatContact(membre: MembreCentreAPI): string {
   <div class="rounded-xl bg-white w-full md:w-1/2 p-4">
     <div class="flex items-center text-gray-600 border-b-2 pb-2">
       <font-awesome-icon class="h-4" :icon="['fas', 'users']" />
-      <div class="text-xl font-extrabold ml-3">Équipe</div>
+      <div class="text-xl font-extrabold ml-3">{{ t('centres.detail.equipe') }}</div>
     </div>
 
     <div class="mt-3 space-y-2">

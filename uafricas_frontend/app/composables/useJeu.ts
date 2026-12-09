@@ -199,6 +199,45 @@ export const dureeRestante = (finAt: string, maintenant: string | number = Date.
   return `${Math.max(1, minutes)} min`
 }
 
+/**
+ * Version traduite de `dureeRestante`, à appeler dans `setup` : même calcul,
+ * unités dans la langue courante. La fonction ci-dessus reste pour
+ * compatibilité (français).
+ */
+export const useDureeRestante = () => {
+  const { t } = useI18n()
+  return (finAt: string, maintenant: string | number = Date.now()): string => {
+    const ms = new Date(finAt).getTime() - new Date(maintenant).getTime()
+    if (ms <= 0) return t('jeu.duree.terminee')
+    const minutes = Math.floor(ms / 60000)
+    const jours = Math.floor(minutes / 1440)
+    const heures = Math.floor((minutes % 1440) / 60)
+    if (jours > 0) return t('jeu.duree.jours_heures', { j: jours, h: heures })
+    if (heures > 0) return t('jeu.duree.heures_minutes', { h: heures, m: String(minutes % 60).padStart(2, '0') })
+    return t('jeu.duree.minutes', { m: Math.max(1, minutes) })
+  }
+}
+
+/**
+ * Suffixe ordinal d'un rang (« 1re », « 2e » / « 1st », « 2nd »), à appeler
+ * dans `setup`. Les catégories couvrent les deux langues livrées ; une langue
+ * ajoutée au back-office traduit les cinq clés `jeu.rang.suffixe.*`.
+ */
+export const useSuffixeRang = () => {
+  const { t } = useI18n()
+  return (n: number | null | undefined): string => {
+    if (n == null) return ''
+    if (n === 1) return t('jeu.rang.suffixe.premier')
+    const d = n % 10
+    const c = n % 100
+    if (c >= 11 && c <= 13) return t('jeu.rang.suffixe.autre')
+    if (d === 1) return t('jeu.rang.suffixe.un')
+    if (d === 2) return t('jeu.rang.suffixe.deux')
+    if (d === 3) return t('jeu.rang.suffixe.trois')
+    return t('jeu.rang.suffixe.autre')
+  }
+}
+
 export interface MonJeuAPI {
   score_total: number
   saison: { id: string, nom: string, score: number, rang: number | null } | null

@@ -15,6 +15,7 @@ const slug = route.params.slug as string
 
 const { obtenirProgrammeRadioParSlug } = useStationsRadio()
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
 
 const { data: detail, pending: chargement } = await useAsyncData(
   `episode-radio-${slug}`,
@@ -48,9 +49,9 @@ const lienStation = computed(() =>
 )
 
 const filAriane = computed(() => [
-  { libelle: 'Médias', vers: '/medias' },
-  { libelle: 'Radio', vers: '/medias/radios' },
-  { libelle: emission.value?.title || 'Émission' },
+  { libelle: t('media.nav.medias'), vers: '/medias' },
+  { libelle: t('media.nav.radio'), vers: '/medias/radios' },
+  { libelle: emission.value?.title || t('media.page_episode.emission') },
 ])
 
 // ── SEO / Open Graph ──
@@ -58,12 +59,12 @@ const requete = useRequestURL()
 const urlCanonique = `${requete.protocol}//${requete.host}/medias/programmes-radio/${slug}`
 const imageOg = computed(() => emission.value?.cover || '')
 const descriptionOg = computed(() =>
-  (emission.value?.description || `Émission radio ${emission.value?.title ?? ''}`).slice(0, 200),
+  (emission.value?.description || t('media.page_episode.description_defaut_radio', { titre: emission.value?.title ?? '' })).slice(0, 200),
 )
 
 useHead(() => {
   if (!emission.value) return {}
-  const titre = `${emission.value.title}, Radio | UAfricas`
+  const titre = t('media.page_emission.meta_titre', { titre: emission.value.title, famille: t('media.nav.radio') })
   return {
     title: titre,
     meta: [
@@ -118,12 +119,12 @@ const enCours = computed(
     <!-- Un contenu retiré est indiscernable d'un contenu inexistant (FR-028). -->
     <div v-else-if="!emission" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'microphone']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-encre mb-2">Émission introuvable</h1>
+      <h1 class="text-2xl font-bold text-af-encre mb-2">{{ t('media.page_episode.introuvable') }}</h1>
       <p class="text-af-corps mb-4">
-        Cette émission n’existe pas, ou elle a été retirée de l’antenne.
+        {{ t('media.page_episode.introuvable_texte') }}
       </p>
       <NuxtLink to="/medias/radios" class="font-bold text-af-chocolat hover:underline">
-        &#8592; Retour à la radio
+        &#8592; {{ t('media.page_station.retour') }}
       </NuxtLink>
     </div>
 
@@ -157,7 +158,7 @@ const enCours = computed(
             </NuxtLink>
             <h1 class="font-oswald text-3xl sm:text-4xl font-bold text-af-encre mb-2">
               <span v-if="emission.numeroEpisode" class="text-af-corps font-normal">
-                Épisode {{ emission.numeroEpisode }}, 
+                {{ t('media.page_episode.episode_numero', { n: emission.numeroEpisode }) }}, 
               </span>
               {{ emission.title }}
             </h1>
@@ -176,7 +177,8 @@ const enCours = computed(
               @click="ecouter"
             >
               <font-awesome-icon :icon="['fas', enCours ? 'volume-high' : 'play']" />
-              {{ enCours ? 'En cours d’écoute' : 'Écouter' }}
+              {{ enCours ? t('media.page_episode.en_ecoute') : t('commun.actions.ecouter') }}
+
             </button>
           </div>
         </header>
@@ -201,7 +203,7 @@ const enCours = computed(
             @click="propositionOuverte = true"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
-            Proposer un contenu
+            {{ t('media.page_tele.proposer_contenu') }}
           </button>
 
           <!-- Signaler ce contenu (US7, FR-049) -->
@@ -229,11 +231,11 @@ const enCours = computed(
 
         <dl v-if="emission.animator || emission.producer" class="text-sm text-af-corps space-y-1 mb-10">
           <div v-if="emission.animator" class="flex gap-2">
-            <dt class="font-semibold text-af-corps">Animation :</dt>
+            <dt class="font-semibold text-af-corps">{{ t('media.page_episode.animation') }}</dt>
             <dd>{{ emission.animator }}</dd>
           </div>
           <div v-if="emission.producer" class="flex gap-2">
-            <dt class="font-semibold text-af-corps">Production :</dt>
+            <dt class="font-semibold text-af-corps">{{ t('media.page_episode.production') }}</dt>
             <dd>{{ emission.producer }}</dd>
           </div>
         </dl>
@@ -261,14 +263,14 @@ const enCours = computed(
         <section v-if="voisins.length" class="mt-10">
           <div class="flex items-baseline justify-between gap-4 mb-4">
             <h2 class="font-oswald text-xl font-bold text-af-encre">
-              Autres épisodes
+              {{ t('media.page_episode.autres_episodes') }}
             </h2>
             <NuxtLink
               v-if="lienProgramme"
               :to="lienProgramme"
               class="text-af-chocolat text-sm hover:underline"
             >
-              Voir le programme
+              {{ t('media.page_episode.voir_programme') }}
             </NuxtLink>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

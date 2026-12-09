@@ -6,6 +6,9 @@ const props = defineProps<{
   partage: PartageVideoAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -20,7 +23,7 @@ const vignette = computed(() => resoudreUrl(props.partage.video.vignette_url))
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initiales = computed(() => {
@@ -29,8 +32,7 @@ const initiales = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(props.partage.created_at)),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>
 
@@ -59,7 +61,7 @@ const dateFormatee = computed(() =>
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé une vidéo</span>
+            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_video') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -68,7 +70,7 @@ const dateFormatee = computed(() =>
         </div>
         <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-[10px]" />
-          Vidéo
+          {{ $t('commun.general.video') }}
         </span>
       </div>
 
@@ -113,7 +115,7 @@ const dateFormatee = computed(() =>
             {{ partage.video.titre }}
           </h3>
           <span class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-purple-600 group-hover:gap-2.5 transition-all">
-            Regarder
+            {{ $t('commun.actions.regarder') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>

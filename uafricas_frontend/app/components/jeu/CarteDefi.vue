@@ -6,11 +6,11 @@
       </span>
       <div class="min-w-0 flex-1">
         <h3 class="text-[17px]/[1.4] font-bold text-af-encre">
-          {{ defi.periodicite === 'jour' ? 'Défi du jour' : 'Défi de la semaine' }}
+          {{ defi.periodicite === 'jour' ? t('jeu.defi.du_jour') : t('jeu.defi.de_la_semaine') }}
         </h3>
         <p v-if="defi.titre" class="truncate text-[14px]/[1.4] text-af-corps">{{ defi.titre }}</p>
         <p class="text-[13px]/[1.4] text-af-atone">
-          {{ defi.nombre_epreuves }} épreuves · se termine dans {{ reste }}
+          {{ t('jeu.carte_defi.epreuves_reste', { n: defi.nombre_epreuves, reste }) }}
         </p>
       </div>
     </header>
@@ -18,11 +18,13 @@
     <!-- Résultat du membre, une fois le défi terminé -->
     <p v-if="etat === 'termine'" class="text-[14px]/[1.5] text-af-corps">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-af-vert" />
-      Terminé : <strong>{{ defi.ma_partie?.bonnes }} / {{ defi.nombre_epreuves }}</strong>,
-      +{{ defi.ma_partie?.score_gagne }} de score.
+      <i18n-t scope="global" keypath="jeu.carte_defi.termine" tag="span">
+        <template #resultat><strong>{{ defi.ma_partie?.bonnes }} / {{ defi.nombre_epreuves }}</strong></template>
+        <template #score>{{ formaterNombre(defi.ma_partie?.score_gagne) }}</template>
+      </i18n-t>
     </p>
     <p v-else class="text-[14px]/[1.5] text-af-corps">
-      La même série pour tous, un seul essai.
+      {{ t('jeu.carte_defi.meme_serie') }}
     </p>
 
     <div class="mt-auto flex flex-wrap items-center gap-3">
@@ -32,17 +34,17 @@
         :desactive="occupe"
         @click="$emit('jouer', defi)"
       >
-        {{ etat === 'en_cours' ? 'Reprendre' : 'Relever le défi' }}
+        {{ etat === 'en_cours' ? t('jeu.carte_defi.reprendre') : t('jeu.carte_defi.relever') }}
       </AfricansBouton>
       <AfricansBouton v-else variante="secondaire" :vers="`/activites/defis/${defi.id}`">
-        Voir le classement
+        {{ t('jeu.carte_defi.voir_classement') }}
       </AfricansBouton>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { dureeRestante, type DefiAPI } from '~/composables/useJeu'
+import { useDureeRestante, type DefiAPI } from '~/composables/useJeu'
 
 const props = defineProps<{
   defi: DefiAPI
@@ -52,6 +54,10 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ jouer: [defi: DefiAPI] }>()
+
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+const dureeRestante = useDureeRestante()
 
 /** `a_jouer`, `en_cours` (commencé, pas fini) ou `termine`. */
 const etat = computed(() => {

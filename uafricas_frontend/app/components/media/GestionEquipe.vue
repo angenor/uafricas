@@ -37,7 +37,7 @@ const props = withDefaults(defineProps<{
   sombre?: boolean
 }>(), {
   base: 'membre',
-  titre: 'Équipe éditoriale',
+  titre: undefined,
   sombre: false,
 })
 
@@ -45,6 +45,12 @@ const emit = defineEmits<{ maj: [nombre: number] }>()
 
 const { chargement, erreur, obtenirEquipe, definirEquipe, listerFonctions } = useMediaEquipe()
 const { listerMembres } = useMembres()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
+
+/** Suffixe ordinal de la position (« 1re », « 2e » / « 1st », « 2nd »), selon les règles ordinales de la langue. */
+const suffixePosition = (rang: number) =>
+  t(`media.gestion_equipe.suffixe_ordinal.${new Intl.PluralRules(localeIntl.value, { type: 'ordinal' }).select(rang)}`)
 
 const membres = ref<MembreEquipeForm[]>([])
 const fonctions = ref<string[]>([])
@@ -57,7 +63,7 @@ const charger = async () => {
   // Le libellé du compte rattaché n'est pas servi par l'API d'équipe : on
   // l'affiche par son identifiant tant que l'utilisateur ne l'a pas re-choisi.
   membres.value.forEach((m, i) => {
-    if (servis[i]?.utilisateur_id) m.compte_libelle = 'Compte rattaché'
+    if (servis[i]?.utilisateur_id) m.compte_libelle = t('media.gestion_equipe.compte_rattache')
   })
 }
 
@@ -118,8 +124,8 @@ const enregistrer = async () => {
   // nouveauté disponible dès la saisie suivante, sans rechargement de page.
   fonctions.value = await listerFonctions()
   confirmation.value = resultat.length
-    ? `Équipe enregistrée, ${resultat.length} personne${resultat.length > 1 ? 's' : ''}.`
-    : 'Équipe vidée.'
+    ? t('media.gestion_equipe.enregistree', resultat.length)
+    : t('media.gestion_equipe.videe')
   emit('maj', resultat.length)
 }
 
@@ -181,11 +187,10 @@ const classeChamp = computed(() =>
     <header class="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h3 class="font-oswald text-base uppercase tracking-wide" :class="sombre ? 'text-af-encre' : 'text-af-encre'">
-          {{ titre }}
+          {{ titre ?? t('media.equipe_media.titre') }}
         </h3>
         <p class="mt-0.5 text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone'">
-          Les personnes qui font ce contenu. Nom et fonction sont obligatoires ;
-          territoire et contact restent facultatifs.
+          {{ t('media.gestion_equipe.aide') }}
         </p>
       </div>
       <button
@@ -194,12 +199,12 @@ const classeChamp = computed(() =>
         @click="ajouter"
       >
         <font-awesome-icon :icon="['fas', 'plus']" class="h-3 w-3" />
-        Ajouter une personne
+        {{ t('media.gestion_equipe.ajouter') }}
       </button>
     </header>
 
     <p v-if="chargement && !membres.length" class="py-4 text-sm" :class="sombre ? 'text-af-corps' : 'text-af-atone'">
-      Chargement…
+      {{ t('commun.etats.chargement') }}
     </p>
 
     <p
@@ -207,7 +212,7 @@ const classeChamp = computed(() =>
       class="rounded-lg border border-dashed px-4 py-6 text-center text-sm"
       :class="sombre ? 'border-white/15 text-af-corps' : 'border-af-bordure text-af-atone'"
     >
-      Aucune personne déclarée. Le bloc « équipe » n'apparaîtra pas sur les pages publiques.
+      {{ t('media.gestion_equipe.vide') }}
     </p>
 
     <ul class="space-y-3">
@@ -219,7 +224,11 @@ const classeChamp = computed(() =>
       >
         <div class="mb-2 flex items-center justify-between gap-2">
           <span class="text-xs font-semibold" :class="sombre ? 'text-af-corps' : 'text-af-atone'">
-            {{ index + 1 }}<sup v-if="index === 0">re</sup><sup v-else>e</sup> position
+            <i18n-t keypath="media.gestion_equipe.position" scope="global">
+              <template #n>{{ index + 1 }}</template>
+              <template #suffixe><sup>{{ suffixePosition(index + 1) }}</sup></template>
+
+            </i18n-t>
           </span>
           <div class="flex items-center gap-1">
             <button
@@ -227,7 +236,7 @@ const classeChamp = computed(() =>
               class="rounded p-1.5 transition-colors disabled:opacity-30"
               :class="sombre ? 'text-af-corps hover:opacity-70' : 'text-af-atone hover:text-af-chocolat'"
               :disabled="index === 0"
-              title="Remonter"
+              :title="t('media.gestion_equipe.remonter')"
               @click="deplacer(index, -1)"
             >
               <font-awesome-icon :icon="['fas', 'arrow-up']" class="h-3 w-3" />
@@ -237,7 +246,7 @@ const classeChamp = computed(() =>
               class="rounded p-1.5 transition-colors disabled:opacity-30"
               :class="sombre ? 'text-af-corps hover:opacity-70' : 'text-af-atone hover:text-af-chocolat'"
               :disabled="index === membres.length - 1"
-              title="Descendre"
+              :title="t('media.gestion_equipe.descendre')"
               @click="deplacer(index, 1)"
             >
               <font-awesome-icon :icon="['fas', 'arrow-down']" class="h-3 w-3" />
@@ -245,7 +254,7 @@ const classeChamp = computed(() =>
             <button
               type="button"
               class="rounded p-1.5 text-af-live transition-colors hover:text-af-live"
-              title="Retirer cette personne"
+              :title="t('media.gestion_equipe.retirer')"
               @click="retirer(index)"
             >
               <font-awesome-icon :icon="['fas', 'trash']" class="h-3 w-3" />
@@ -256,43 +265,44 @@ const classeChamp = computed(() =>
         <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <label class="block">
             <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">
-              Nom <span class="text-af-live">*</span>
+              {{ t('media.gestion_equipe.nom') }} <span class="text-af-live">*</span>
             </span>
             <input v-model="membre.nom" type="text" placeholder="Diallo" :class="classeChamp">
           </label>
 
           <label class="block">
-            <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">Prénom</span>
+            <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">{{ t('media.gestion_equipe.prenom') }}</span>
             <input v-model="membre.prenom" type="text" placeholder="Aminata" :class="classeChamp">
           </label>
 
           <div class="block">
             <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">
-              Fonction <span class="text-af-live">*</span>
+              {{ t('media.gestion_equipe.fonction') }} <span class="text-af-live">*</span>
             </span>
             <!-- Texte libre assisté : toute fonction nouvelle est acceptée et
                  rejoint le référentiel dès l'enregistrement (FR-015). -->
             <CommonChampCombo
               v-model="membre.fonction"
               :suggestions="fonctions"
-              placeholder="Directrice des programmes"
-              aria-label="Fonction"
+              :placeholder="t('media.gestion_equipe.fonction_placeholder')"
+              :aria-label="t('media.gestion_equipe.fonction')"
             />
           </div>
 
           <label class="block">
-            <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">Territoire</span>
-            <input v-model="membre.territoire" type="text" placeholder="Sénégal" :class="classeChamp">
+            <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">{{ t('commun.general.territoire') }}</span>
+            <input v-model="membre.territoire" type="text" :placeholder="t('media.gestion_equipe.territoire_placeholder')"
+ :class="classeChamp">
           </label>
 
           <label class="block sm:col-span-2">
             <span class="mb-1 block text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone-2'">
-              Contact professionnel
+              {{ t('media.gestion_equipe.contact') }}
             </span>
             <input
               v-model="membre.contact"
               type="text"
-              placeholder="redaction@exemple.org"
+              :placeholder="t('media.gestion_equipe.contact_placeholder')"
               :class="classeChamp"
             >
           </label>
@@ -302,18 +312,18 @@ const classeChamp = computed(() =>
              le profil public, et RIEN d'autre, aucun droit n'en découle. -->
         <div class="mt-2 border-t pt-2" :class="sombre ? 'border-af-bordure' : 'border-af-bordure'">
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span :class="sombre ? 'text-af-corps' : 'text-af-atone'">Compte UAfricas :</span>
+            <span :class="sombre ? 'text-af-corps' : 'text-af-atone'">{{ t('media.gestion_equipe.compte') }}</span>
             <span v-if="membre.utilisateur_id" class="font-medium text-af-vert">
-              {{ membre.compte_libelle || 'rattaché' }}
+              {{ membre.compte_libelle || t('media.gestion_equipe.rattache') }}
             </span>
-            <span v-else :class="sombre ? 'text-af-atone' : 'text-af-corps'">non rattaché</span>
+            <span v-else :class="sombre ? 'text-af-atone' : 'text-af-corps'">{{ t('media.gestion_equipe.non_rattache') }}</span>
 
             <button
               type="button"
               class="text-af-chocolat underline underline-offset-2 hover:opacity-80"
               @click="ouvrirRecherche(index)"
             >
-              {{ indexRecherche === index ? 'fermer' : 'rechercher' }}
+              {{ indexRecherche === index ? t('media.gestion_equipe.fermer') : t('media.gestion_equipe.rechercher') }}
             </button>
             <button
               v-if="membre.utilisateur_id"
@@ -321,7 +331,7 @@ const classeChamp = computed(() =>
               class="text-af-live underline underline-offset-2 hover:opacity-80"
               @click="detacher(index)"
             >
-              détacher
+              {{ t('media.gestion_equipe.detacher') }}
             </button>
           </div>
 
@@ -330,7 +340,7 @@ const classeChamp = computed(() =>
               <input
                 v-model="requeteCompte"
                 type="text"
-                placeholder="Nom, prénom ou e-mail"
+                :placeholder="t('media.gestion_equipe.recherche_placeholder')"
                 :class="classeChamp"
                 @keyup.enter="chercherCompte"
               >
@@ -339,11 +349,11 @@ const classeChamp = computed(() =>
                 class="shrink-0 rounded-lg bg-af-chocolat px-3 py-2 text-sm text-af-encre transition-colors hover:opacity-90"
                 @click="chercherCompte"
               >
-                Chercher
+                {{ t('media.gestion_equipe.chercher') }}
               </button>
             </div>
             <p v-if="rechercheEnCours" class="mt-1 text-xs" :class="sombre ? 'text-af-corps' : 'text-af-atone'">
-              Recherche…
+              {{ t('media.gestion_equipe.recherche_en_cours') }}
             </p>
             <ul v-else-if="resultatsCompte.length" class="mt-2 space-y-1">
               <li v-for="compte in resultatsCompte" :key="compte.id">
@@ -365,7 +375,7 @@ const classeChamp = computed(() =>
               class="mt-1 text-xs"
               :class="sombre ? 'text-af-atone' : 'text-af-corps'"
             >
-              Aucun compte trouvé. Ce n'est pas bloquant : une fiche sans compte est parfaitement valide.
+              {{ t('media.gestion_equipe.aucun_compte') }}
             </p>
           </div>
         </div>
@@ -375,7 +385,7 @@ const classeChamp = computed(() =>
     <p v-if="erreur" class="mt-3 text-sm text-af-live">{{ erreur }}</p>
     <p v-if="confirmation" class="mt-3 text-sm text-af-vert">{{ confirmation }}</p>
     <p v-if="lignesIncompletes" class="mt-3 text-sm text-af-chocolat">
-      Chaque personne doit au moins porter un nom et une fonction.
+      {{ t('media.gestion_equipe.incomplet') }}
     </p>
 
     <div class="mt-4 flex items-center gap-3">
@@ -385,7 +395,7 @@ const classeChamp = computed(() =>
         :disabled="enregistrement || lignesIncompletes"
         @click="enregistrer"
       >
-        {{ enregistrement ? 'Enregistrement…' : 'Enregistrer l’équipe' }}
+        {{ enregistrement ? t('commun.etats.enregistrement') : t('media.gestion_equipe.enregistrer') }}
       </button>
       <button
         type="button"
@@ -394,7 +404,8 @@ const classeChamp = computed(() =>
         :disabled="enregistrement"
         @click="charger"
       >
-        Annuler mes modifications
+        {{ t('media.gestion_equipe.annuler') }}
+
       </button>
     </div>
   </section>

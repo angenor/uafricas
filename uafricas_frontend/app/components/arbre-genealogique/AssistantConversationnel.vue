@@ -29,6 +29,7 @@ const {
   demarrerContexte,
   choisirAction,
 } = useAssistantArbre({ onArbreModifie: () => emit('arbre-modifie') })
+const { t } = useI18n()
 
 // Clic sur une personne de l'arbre ⇒ interaction contextuelle dans le chat.
 watch(() => props.cible?.seq, (seq) => {
@@ -73,11 +74,11 @@ watch(promptSeq, () => {
   defilerEnBas()
 })
 
-const options_genre: { valeur: Genre; label: string }[] = [
-  { valeur: 'masculin', label: 'Homme' },
-  { valeur: 'feminin', label: 'Femme' },
-  { valeur: 'autre', label: 'Autre' },
-]
+const options_genre = computed<{ valeur: Genre; label: string }[]>(() => [
+  { valeur: 'masculin', label: t('arbre.genre.homme') },
+  { valeur: 'feminin', label: t('arbre.genre.femme') },
+  { valeur: 'autre', label: t('arbre.genre.autre') },
+])
 
 const anneeMax = new Date().getFullYear()
 
@@ -86,13 +87,13 @@ const valider = () => {
   erreurChamp.value = ''
 
   if (!formulaire.nom.trim()) {
-    erreurChamp.value = 'Le nom est obligatoire.'
+    erreurChamp.value = t('arbre.formulaire.nom_obligatoire')
     return
   }
   if (formulaire.annee) {
     const a = parseInt(formulaire.annee)
     if (isNaN(a) || a < 1 || a > anneeMax) {
-      erreurChamp.value = 'Année de naissance invalide.'
+      erreurChamp.value = t('arbre.formulaire.annee_invalide')
       return
     }
   }
@@ -161,21 +162,21 @@ onMounted(() => {
           <font-awesome-icon :icon="['fas', 'seedling']" class="text-[var(--color-custom-green)]" />
         </div>
         <div>
-          <p class="text-sm font-bold text-stone-800">Assistant arbre</p>
+          <p class="text-sm font-bold text-stone-800">{{ t('arbre.assistant.titre') }}</p>
           <p class="text-xs text-stone-500">{{ phaseLabel }}</p>
         </div>
       </div>
       <div class="flex items-center gap-1">
         <button
           class="flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
-          title="Recommencer"
+          :title="t('arbre.assistant.recommencer')"
           @click="confirmerReset = true"
         >
           <font-awesome-icon :icon="['fas', 'rotate-left']" class="text-sm" />
         </button>
         <button
           class="flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
-          title="Fermer"
+          :title="t('commun.actions.fermer')"
           @click="emit('fermer')"
         >
           <font-awesome-icon :icon="['fas', 'xmark']" />
@@ -185,19 +186,19 @@ onMounted(() => {
 
     <!-- Confirmation reset -->
     <div v-if="confirmerReset" class="border-b border-amber-200 bg-amber-50 px-4 py-3">
-      <p class="mb-2 text-sm text-amber-800">Recommencer la conversation ? Les personnes déjà ajoutées resteront dans l’arbre.</p>
+      <p class="mb-2 text-sm text-amber-800">{{ t('arbre.assistant.confirmer_recommencer') }}</p>
       <div class="flex gap-2">
         <button
           class="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-amber-700"
           @click="relancer"
         >
-          Recommencer
+          {{ t('arbre.assistant.recommencer') }}
         </button>
         <button
           class="rounded-lg border border-stone-300 px-3 py-1.5 text-xs text-stone-600 transition-colors hover:bg-white"
           @click="confirmerReset = false"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
       </div>
     </div>
@@ -232,7 +233,7 @@ onMounted(() => {
         <!-- Indicateur de traitement -->
         <div v-if="enCours" key="__typing" class="flex items-center gap-2 pl-9 text-xs text-stone-400">
           <font-awesome-icon :icon="['fas', 'spinner']" class="animate-spin" />
-          Enregistrement…
+          {{ t('commun.etats.enregistrement') }}
         </div>
       </TransitionGroup>
     </div>
@@ -252,13 +253,13 @@ onMounted(() => {
           <input
             v-model="formulaire.prenoms"
             type="text"
-            placeholder="Prénom(s)"
+            :placeholder="t('arbre.formulaire.prenoms')"
             class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
           />
           <input
             v-model="formulaire.nom"
             type="text"
-            placeholder="Nom *"
+            :placeholder="t('arbre.formulaire.nom_requis')"
             class="rounded-lg border px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
             :class="erreurChamp && !formulaire.nom.trim() ? 'border-red-400' : 'border-stone-300'"
           />
@@ -283,7 +284,7 @@ onMounted(() => {
           <input
             v-model="formulaire.annee"
             type="number"
-            placeholder="Année naiss."
+            :placeholder="t('arbre.formulaire.annee_naiss_courte')"
             min="1"
             :max="anneeMax"
             class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
@@ -291,14 +292,14 @@ onMounted(() => {
           <input
             v-model="formulaire.lieu"
             type="text"
-            placeholder="Lieu naiss."
+            :placeholder="t('arbre.formulaire.lieu_naiss_courte')"
             class="rounded-lg border border-stone-300 px-3 py-2 text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/40"
           />
         </div>
 
         <label class="flex items-center gap-2 text-xs text-stone-500">
           <input v-model="formulaire.est_decede" type="checkbox" class="rounded border-stone-300 text-[var(--color-custom-chocolat)] focus:ring-[var(--color-custom-chocolat)]/40" />
-          Personne décédée
+          {{ t('arbre.formulaire.personne_decedee') }}
         </label>
 
         <p v-if="erreurChamp" class="text-xs text-red-500">{{ erreurChamp }}</p>
@@ -311,7 +312,7 @@ onMounted(() => {
           >
             <font-awesome-icon v-if="enCours" :icon="['fas', 'spinner']" class="animate-spin" />
             <font-awesome-icon v-else :icon="['fas', 'paper-plane']" class="text-xs" />
-            Ajouter
+            {{ t('commun.actions.ajouter') }}
           </button>
           <button
             v-if="promptActif && promptActif.type === 'saisie' && promptActif.permetPasser"
@@ -320,7 +321,7 @@ onMounted(() => {
             class="rounded-lg border border-stone-300 px-3 py-2.5 text-xs text-stone-500 transition-colors hover:bg-stone-50 disabled:opacity-50"
             @click="passer"
           >
-            Je ne sais pas
+            {{ t('arbre.assistant.je_ne_sais_pas') }}
           </button>
         </div>
       </form>
@@ -362,7 +363,7 @@ onMounted(() => {
       <!-- IDLE : invite à cliquer sur l'arbre -->
       <div v-else-if="estIdle" class="text-center text-xs text-stone-400">
         <font-awesome-icon :icon="['fas', 'hand-pointer']" class="mr-1" />
-        Cliquez sur une personne de l'arbre pour l'enrichir.
+        {{ t('arbre.assistant.invite_clic') }}
       </div>
 
       <!-- FIN -->
@@ -372,13 +373,13 @@ onMounted(() => {
           @click="emit('fermer')"
         >
           <font-awesome-icon :icon="['fas', 'tree']" class="text-xs" />
-          Voir mon arbre
+          {{ t('arbre.assistant.voir_mon_arbre') }}
         </button>
         <button
           class="rounded-lg border border-stone-300 px-3 py-2.5 text-xs text-stone-500 transition-colors hover:bg-stone-50"
           @click="confirmerReset = true"
         >
-          Recommencer
+          {{ t('arbre.assistant.recommencer') }}
         </button>
       </div>
       </div>

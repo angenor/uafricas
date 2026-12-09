@@ -47,11 +47,11 @@
       <button
         type="button"
         class="hidden h-11 w-80 shrink-0 items-center gap-3 rounded-lg border border-af-bordure bg-af-fond px-4 text-left transition hover:border-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat lg:flex"
-        aria-label="Rechercher sur AfricanS"
+        :aria-label="t('coquille.barre.rechercher')"
         @click="rechercheOuverte = true"
       >
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="shrink-0 text-af-atone-2" />
-        <span class="min-w-0 flex-1 truncate text-[14px]/[1.4] text-af-atone-2">Rechercher sur AfricanS…</span>
+        <span class="min-w-0 flex-1 truncate text-[14px]/[1.4] text-af-atone-2">{{ t('coquille.barre.rechercher_placeholder') }}</span>
         <kbd class="hidden shrink-0 rounded border border-af-bordure bg-af-surface px-1.5 py-0.5 text-[11px] text-af-atone lg:inline">
           {{ raccourci }}
         </kbd>
@@ -66,13 +66,17 @@
            zone du logo qui cède l'écart : la recherche reste centrée tant qu'il
            y a de la place, et glisse au lieu d'être recouverte. -->
       <div class="flex min-w-fit flex-1 items-center justify-end gap-2 sm:gap-3 md:gap-4">
+        <!-- Langue de l'interface (feature 015-i18n) : globe + code, ~60 px,
+             visible à tous les paliers. Masqué seul s'il n'y a qu'une langue. -->
+        <CommonSelecteurLangue />
+
         <!-- Repli sous 64rem, où le champ disparaît. Hors de la branche
              « connecté » comme le champ lui-même : la racine sert le fil à
              tout le monde, un visiteur doit pouvoir chercher aussi. -->
         <button
           type="button"
           class="grid size-6 shrink-0 place-items-center text-af-chocolat transition hover:opacity-70 lg:hidden"
-          aria-label="Rechercher sur AfricanS"
+          :aria-label="t('coquille.barre.rechercher')"
           @click="rechercheOuverte = true"
         >
           <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-xl" />
@@ -102,7 +106,7 @@
               class="flex items-center gap-2 rounded-full pr-2 transition hover:bg-af-fond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
               :aria-expanded="menuOuvert"
               aria-haspopup="true"
-              aria-label="Mon compte"
+              :aria-label="t('coquille.barre.mon_compte')"
               @click="menuOuvert = !menuOuvert"
             >
               <img
@@ -134,7 +138,7 @@
                 @click="menuOuvert = false"
               >
                 <font-awesome-icon :icon="lien.icone" class="w-4 shrink-0 text-af-atone" />
-                {{ lien.libelle }}
+                {{ t(lien.cle) }}
               </NuxtLink>
 
               <button
@@ -143,7 +147,7 @@
                 @click="seDeconnecter"
               >
                 <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4 shrink-0 text-af-atone" />
-                Se déconnecter
+                {{ t('commun.actions.se_deconnecter') }}
               </button>
             </div>
           </div>
@@ -154,8 +158,8 @@
           <NuxtLink
             to="/decouvrir"
             class="grid size-6 place-items-center text-af-chocolat transition hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-af-chocolat"
-            aria-label="Découvrir AfricanS"
-            title="Découvrir AfricanS"
+            :aria-label="t('coquille.barre.decouvrir')"
+            :title="t('coquille.barre.decouvrir')"
           >
             <font-awesome-icon icon="fa-solid fa-circle-question" class="text-xl" />
           </NuxtLink>
@@ -170,14 +174,14 @@
             class="flex shrink-0 items-center gap-2 text-base font-bold text-af-encre transition hover:text-af-chocolat"
           >
             <font-awesome-icon icon="fa-solid fa-earth-africa" />
-            <span class="hidden sm:inline">Découvrir AfricanS</span>
+            <span class="hidden sm:inline">{{ t('coquille.barre.decouvrir') }}</span>
           </NuxtLink>
 
           <NuxtLink
             to="/login"
             class="shrink-0 whitespace-nowrap rounded-lg bg-af-degrade px-4 py-2 text-sm font-bold text-white transition hover:opacity-90 md:px-6 md:py-2.5 md:text-base"
           >
-            Se Connecter
+            {{ t('commun.actions.se_connecter') }}
           </NuxtLink>
         </template>
       </div>
@@ -193,10 +197,11 @@ import { NAV_COMPTE } from '~/utils/navigation-compte'
 
 const userStore = useUserStore()
 const { logout } = useAuth()
+const { t } = useI18n()
 
 const estConnecte = computed(() => userStore.isAuthenticated)
 // La maquette affiche le nom complet (« Wade Warren »), pas le seul prénom.
-const nomAffiche = computed(() => userStore.fullName || userStore.displayName || 'Mon compte')
+const nomAffiche = computed(() => userStore.fullName || userStore.displayName || t('coquille.barre.mon_compte'))
 // `urlMedia` et non le chemin brut : le backend renvoie du relatif, servi
 // sur SON port. Voir `utils/media.ts`.
 const photo = computed(() => urlMedia(userStore.user?.photo_url))
@@ -227,7 +232,7 @@ const surRaccourciRecherche = (e: KeyboardEvent) => {
 const liensCompte = computed(() => [
   ...NAV_COMPTE.filter(e => e.dansLeMenu),
   ...(userStore.isAdmin
-    ? [{ libelle: 'Administration', vers: '/admin', icone: 'fa-solid fa-shield-halved' }]
+    ? [{ libelle: 'Administration', cle: 'coquille.barre.administration', vers: '/admin', icone: 'fa-solid fa-shield-halved' }]
     : []),
 ])
 

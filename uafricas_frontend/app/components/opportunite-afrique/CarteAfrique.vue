@@ -27,11 +27,11 @@
           :style="{ left: `${souris.x + 15}px`, top: `${souris.y - 10}px` }"
         >
           <template v-if="ficheParCode(survole.id)">
-            <span class="font-bold">{{ NOMS_PAYS_FR[survole.id] || survole.name }}</span>
-            <span class="text-[12px]/[1.4] opacity-70">Cliquer pour voir</span>
+            <span class="font-bold">{{ nomTerritoireLocalise(survole.id, localeIntl, NOMS_PAYS_FR[survole.id] || survole.name) }}</span>
+            <span class="text-[12px]/[1.4] opacity-70">{{ t('opportunite.carte.cliquer_pour_voir') }}</span>
           </template>
           <template v-else>
-            {{ NOMS_PAYS_FR[survole.id] || survole.name }}
+            {{ nomTerritoireLocalise(survole.id, localeIntl, NOMS_PAYS_FR[survole.id] || survole.name) }}
           </template>
         </div>
       </Transition>
@@ -57,6 +57,9 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ selectionner: [fiche: FichePaysAPI] }>()
+
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 
 const PAYS_AFRICAINS = new Set<string>(PAYS_AFRICAINS_ISO2)
 

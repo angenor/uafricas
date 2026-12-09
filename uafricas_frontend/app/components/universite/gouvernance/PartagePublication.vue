@@ -63,7 +63,7 @@ const reseaux = computed<OptionReseau[]>(() => [
     reseau: 'telegram',
   },
   {
-    nom: 'E-mail',
+    nom: t('universite.gouvernance.partage.email'),
     url: `mailto:?subject=${encodeURIComponent(textePartage.value)}&body=${encodeURIComponent(`${textePartage.value} ${urlPartage.value}`)}`,
     icon: ['fas', 'envelope'],
     couleur: 'text-gray-600',
@@ -71,6 +71,7 @@ const reseaux = computed<OptionReseau[]>(() => [
   },
 ])
 
+const { t } = useI18n()
 const { tracerPartage } = usePartageExterne()
 
 function partager(r: OptionReseau) {
@@ -100,11 +101,11 @@ async function copierLien() {
     <button
       type="button"
       class="flex items-center gap-1.5 hover:text-gray-700 transition"
-      :title="'Partager'"
+      :title="t('commun.actions.partager')"
       @click.stop="ouvert = !ouvert"
     >
       <font-awesome-icon :icon="['fas', 'share-nodes']" />
-      <span class="hidden sm:inline">Partager</span>
+      <span class="hidden sm:inline">{{ t('commun.actions.partager') }}</span>
     </button>
 
     <!-- Backdrop pour fermer au clic extérieur -->
@@ -136,7 +137,7 @@ async function copierLien() {
         @click="copierLien"
       >
         <font-awesome-icon :icon="copieOk ? ['fas', 'check'] : ['fas', 'link']" class="w-4" />
-        {{ copieOk ? 'Lien copié !' : 'Copier le lien' }}
+        {{ copieOk ? t('commun.etats.lien_copie') : t('commun.actions.copier_lien') }}
       </button>
     </div>
   </div>

@@ -8,6 +8,12 @@ const slug = route.params.slug as string
 const { chargerVideo, chargerSousTitres } = useVidafrica()
 const userStore = useUserStore()
 const estConnecte = computed(() => userStore.isAuthenticated)
+const { t, te } = useI18n()
+const { formaterDate } = useFormatLocale()
+
+/** Libellé traduit d'une langue de sous-titre, repli sur la table du mock puis le code. */
+const libelleLangue = (code: string): string =>
+  te(`vidafrica.langues.${code}`) ? t(`vidafrica.langues.${code}`) : (LANGUES_LABELS[code] || code)
 
 const video = ref<VideoAfrica | null>(null)
 const sousTitres = ref<SousTitres | null>(null)
@@ -48,7 +54,7 @@ const charger = async () => {
   try {
     video.value = await chargerVideo(slug)
     if (!video.value) {
-      erreur.value = 'Vidéo non trouvée'
+      erreur.value = t('vidafrica.video.introuvable')
       return
     }
     // Charger les sous-titres dans la première langue disponible
@@ -58,7 +64,7 @@ const charger = async () => {
       sousTitres.value = await chargerSousTitres(video.value.id, premiereLangue)
     }
   } catch {
-    erreur.value = 'Erreur lors du chargement de la vidéo'
+    erreur.value = t('vidafrica.video.erreur_chargement')
   } finally {
     chargement.value = false
   }
@@ -86,7 +92,7 @@ onMounted(() => charger())
       <div class="px-4 pt-20 pb-3 flex items-center justify-between gap-4">
         <div class="min-w-0">
           <NuxtLink to="/vidafrica" class="inline-flex items-center gap-1 text-white/75 hover:text-white text-xs transition-colors">
-            <font-awesome-icon icon="arrow-left" /> Catalogue Vidafrica
+            <font-awesome-icon icon="arrow-left" /> {{ $t('vidafrica.video.catalogue') }}
           </NuxtLink>
           <h1 class="text-lg md:text-2xl font-bold font-['Oswald'] leading-tight truncate">
             {{ video?.titre || 'Vidafrica' }}
@@ -104,15 +110,15 @@ onMounted(() => charger())
             @click="showContribution = !showContribution"
           >
             <font-awesome-icon icon="closed-captioning" class="mr-1" />
-            <span class="hidden lg:inline">{{ showContribution ? 'Fermer' : 'Connaissez-vous la langue de cette vidéo ? Proposez un sous-titre' }}</span>
-            <span class="hidden sm:inline lg:hidden">{{ showContribution ? 'Fermer' : 'Proposer un sous-titre' }}</span>
+            <span class="hidden lg:inline">{{ showContribution ? $t('commun.actions.fermer') : $t('vidafrica.video.proposer_sous_titre_long') }}</span>
+            <span class="hidden sm:inline lg:hidden">{{ showContribution ? $t('commun.actions.fermer') : $t('vidafrica.video.proposer_sous_titre') }}</span>
           </button>
           <button
             v-if="estConnecte"
             class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium bg-white/15 text-white hover:bg-white/25 ring-1 ring-white/30 transition-colors"
             @click="showProposer = true"
           >
-            <font-awesome-icon icon="plus" class="mr-1" /><span class="hidden sm:inline">Proposer une vidéo</span>
+            <font-awesome-icon icon="plus" class="mr-1" /><span class="hidden sm:inline">{{ $t('vidafrica.proposer.titre') }}</span>
           </button>
         </div>
       </div>
@@ -127,7 +133,7 @@ onMounted(() => charger())
     <div v-else-if="erreur" class="flex-1 flex flex-col justify-center items-center px-4 py-32 text-center">
       <p class="text-xl text-gray-500">{{ erreur }}</p>
       <NuxtLink to="/vidafrica" class="mt-4 inline-block text-custom-chocolat hover:underline">
-        ← Retour au catalogue
+        ← {{ $t('vidafrica.video.retour_catalogue') }}
       </NuxtLink>
     </div>
 
@@ -139,7 +145,7 @@ onMounted(() => charger())
           <!-- Langues de sous-titrage -->
           <div class="rounded-xl bg-white shadow-sm p-4">
             <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide mb-3">
-              <font-awesome-icon icon="language" class="text-custom-chocolat" /> Sous-titres
+              <font-awesome-icon icon="language" class="text-custom-chocolat" /> {{ $t('vidafrica.video.sous_titres') }}
             </h2>
             <div v-if="video.languesDisponibles.length" class="flex flex-col gap-1.5">
               <button
@@ -150,11 +156,11 @@ onMounted(() => charger())
                   : 'bg-gray-50 text-gray-700 hover:bg-gray-100'"
                 @click="changerLangue(langue)"
               >
-                <span>{{ LANGUES_LABELS[langue] || langue }}</span>
+                <span>{{ libelleLangue(langue) }}</span>
                 <font-awesome-icon v-if="langue === langueActive" icon="check" class="text-xs" />
               </button>
             </div>
-            <p v-else class="text-sm text-gray-400">Aucun sous-titre disponible pour le moment.</p>
+            <p v-else class="text-sm text-gray-400">{{ $t('vidafrica.video.aucun_sous_titre') }}</p>
           </div>
 
           <!-- Réactions -->
@@ -179,7 +185,7 @@ onMounted(() => charger())
           <!-- Infos vidéo -->
           <div class="rounded-xl bg-white shadow-sm p-4">
             <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide mb-3">
-              <font-awesome-icon icon="circle-info" class="text-custom-chocolat" /> Informations
+              <font-awesome-icon icon="circle-info" class="text-custom-chocolat" /> {{ $t('vidafrica.video.informations') }}
             </h2>
 
             <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
@@ -187,7 +193,7 @@ onMounted(() => charger())
                 <font-awesome-icon icon="clock" class="mr-1" />{{ formaterDuree(video.dureeSecondes) }}
               </span>
               <span v-if="video.languesDisponibles.length">
-                <font-awesome-icon icon="language" class="mr-1" />{{ video.languesDisponibles.length }} langue{{ video.languesDisponibles.length > 1 ? 's' : '' }}
+                <font-awesome-icon icon="language" class="mr-1" />{{ $t('vidafrica.video.nombre_langues', { n: video.languesDisponibles.length }, video.languesDisponibles.length) }}
               </span>
             </div>
 
@@ -198,7 +204,7 @@ onMounted(() => charger())
             <dl class="space-y-3 text-sm border-t border-gray-100 pt-3">
               <div v-if="video.territoires.length">
                 <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-1">
-                  <font-awesome-icon icon="location-dot" class="text-gray-400" /> Territoires
+                  <font-awesome-icon icon="location-dot" class="text-gray-400" /> {{ $t('vidafrica.proposer.territoires') }}
                 </dt>
                 <dd class="flex flex-wrap gap-1.5">
                   <span
@@ -210,41 +216,42 @@ onMounted(() => charger())
 
               <div v-if="video.langueOriginale">
                 <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="language" class="text-gray-400" /> Langue de la vidéo
+                  <font-awesome-icon icon="language" class="text-gray-400" /> {{ $t('vidafrica.video.langue_video') }}
                 </dt>
                 <dd class="font-medium text-gray-800">{{ video.langueOriginale }}</dd>
               </div>
 
               <div v-if="video.auteurReel">
                 <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="user" class="text-gray-400" /> Auteur
+                  <font-awesome-icon icon="user" class="text-gray-400" /> {{ $t('vidafrica.video.auteur') }}
                 </dt>
                 <dd class="font-medium text-gray-800">{{ video.auteurReel }}</dd>
               </div>
 
               <div>
                 <dt class="flex items-center gap-1.5 text-gray-500 font-medium mb-0.5">
-                  <font-awesome-icon icon="calendar-days" class="text-gray-400" /> Ajoutée le
+                  <font-awesome-icon icon="calendar-days" class="text-gray-400" /> {{ $t('vidafrica.video.ajoutee_le') }}
                 </dt>
                 <dd class="text-gray-700">
-                  {{ new Date(video.createdAt).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }) }}
+                  {{ formaterDate(video.createdAt) }}
                 </dd>
               </div>
             </dl>
 
             <div class="mt-3 pt-3 border-t border-gray-100 space-y-1">
               <p class="text-xs italic text-gray-400">
-                Le contributeur déclare ne pas être l'auteur de cette œuvre et ne revendiquer aucun droit à ce sujet.
+                {{ $t('vidafrica.video.mention_droits') }}
               </p>
               <p class="text-xs italic text-gray-400">
-                Le sous-titrage réalisé est une courtoisie et n'est aucunement professionnel.
+                {{ $t('vidafrica.video.mention_courtoisie') }}
               </p>
             </div>
 
-            <p v-if="!estConnecte" class="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
-              <NuxtLink to="/login" class="text-custom-chocolat hover:underline">Connectez-vous</NuxtLink>
-              pour proposer une vidéo ou contribuer des sous-titres.
-            </p>
+            <i18n-t scope="global" v-if="!estConnecte" keypath="vidafrica.video.connexion_requise" tag="p" class="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+              <template #lien>
+                <NuxtLink to="/login" class="text-custom-chocolat hover:underline">{{ $t('vidafrica.reactions.connectez_vous') }}</NuxtLink>
+              </template>
+            </i18n-t>
           </div>
         </aside>
 
@@ -261,15 +268,18 @@ onMounted(() => charger())
               @lecture="lectureEnCours = $event"
               @fin="videoTerminee = $event"
             />
-            <p v-else class="text-gray-400 text-sm">Vidéo indisponible.</p>
+            <p v-else class="text-gray-400 text-sm">{{ $t('vidafrica.video.indisponible') }}</p>
           </div>
 
           <!-- Mention auteur -->
           <p v-if="sousTitres?.auteur" class="shrink-0 px-4 pb-3 text-xs text-gray-400 text-center">
             <font-awesome-icon icon="closed-captioning" class="mr-1" />
-            Sous-titres<template v-if="langueActive"> en {{ LANGUES_LABELS[langueActive] || langueActive }}</template>
-            proposés par <span class="font-medium text-gray-200">{{ sousTitres.auteur }}</span>.
-            La plateforme n'est pas responsable de l'exactitude de la traduction.
+            <i18n-t scope="global" :keypath="langueActive ? 'vidafrica.video.mention_auteur_langue' : 'vidafrica.video.mention_auteur'" tag="span">
+              <template #langue>{{ libelleLangue(langueActive) }}</template>
+              <template #auteur>
+                <span class="font-medium text-gray-200">{{ sousTitres.auteur }}</span>
+              </template>
+            </i18n-t>
           </p>
         </main>
 
@@ -277,17 +287,17 @@ onMounted(() => charger())
         <aside class="order-3 lg:min-h-0 relative flex flex-col rounded-xl bg-white shadow-sm overflow-hidden">
           <header class="shrink-0 flex items-center justify-between gap-2 px-4 py-3 border-b border-gray-100">
             <h2 class="flex items-center gap-2 text-sm font-bold text-gray-900 font-['Oswald'] uppercase tracking-wide">
-              <font-awesome-icon icon="closed-captioning" class="text-custom-chocolat" /> Sous-titres enregistrés
+              <font-awesome-icon icon="closed-captioning" class="text-custom-chocolat" /> {{ $t('vidafrica.video.sous_titres_enregistres') }}
             </h2>
             <span
               v-if="langueActive"
               class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium shrink-0"
-            >{{ LANGUES_LABELS[langueActive] || langueActive }}</span>
+            >{{ libelleLangue(langueActive) }}</span>
           </header>
 
           <div class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto p-2">
             <p v-if="!segments.length" class="text-sm text-gray-400 text-center py-8 px-3">
-              Aucun sous-titre enregistré dans cette langue.
+              {{ $t('vidafrica.video.aucun_enregistre') }}
             </p>
             <ul v-else class="space-y-1">
               <li
@@ -323,11 +333,11 @@ onMounted(() => charger())
             >
               <header class="shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-white border-b border-white/15">
                 <span class="flex items-center gap-2 text-sm font-bold font-['Oswald'] uppercase tracking-wide">
-                  <font-awesome-icon icon="closed-captioning" /> Proposer un sous-titre
+                  <font-awesome-icon icon="closed-captioning" /> {{ $t('vidafrica.video.proposer_sous_titre') }}
                 </span>
                 <button
                   class="w-7 h-7 inline-flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/30 transition-colors"
-                  title="Fermer l'atelier"
+                  :title="$t('vidafrica.video.fermer_atelier')"
                   @click="showContribution = false"
                 >
                   <font-awesome-icon icon="xmark" />

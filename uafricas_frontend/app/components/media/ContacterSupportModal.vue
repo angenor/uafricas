@@ -19,6 +19,7 @@ const props = defineProps<{
 const emit = defineEmits<{ close: [], envoye: [conversationId: string] }>()
 
 const { contacter, erreur } = useMediaDetention()
+const { t } = useI18n()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 
@@ -60,8 +61,8 @@ const envoyer = async () => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    :titre="`Contacter « ${nomSupport} »`"
-    sous-titre="Votre message ouvre une conversation privée avec l'équipe du support."
+    :titre="t('media.contacter_support.titre', { nom: nomSupport })"
+    :sous-titre="t('media.contacter_support.sous_titre')"
     icone="fa-solid fa-paper-plane"
     ton="chocolat"
     @update:model-value="fermer()"
@@ -69,12 +70,12 @@ const envoyer = async () => {
     <!-- Succès -->
     <div v-if="conversationId" class="flex flex-col items-center gap-3 py-6 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-4xl text-af-vert" />
-      <p class="text-base font-bold text-af-encre">Message envoyé</p>
+      <p class="text-base font-bold text-af-encre">{{ t('media.contacter_support.envoye') }}</p>
       <p class="text-[14px]/[1.6] text-af-corps">
-        La conversation est ouverte : la suite des échanges se poursuit dans votre messagerie.
+        {{ t('media.contacter_support.envoye_texte') }}
       </p>
       <AfricansBouton vers="/messagerie" icone="fa-solid fa-comments" class="mt-2">
-        Ouvrir la messagerie
+        {{ t('media.contacter_support.ouvrir_messagerie') }}
       </AfricansBouton>
     </div>
 
@@ -84,20 +85,20 @@ const envoyer = async () => {
         v-if="!userStore.accessToken"
         class="rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[14px]/[1.4] text-af-corps"
       >
-        Vous devez être connecté pour envoyer un message.
+        {{ t('media.contacter_support.connexion_requise') }}
         <button type="button" class="font-bold text-af-chocolat underline" @click="redirigerVersConnexion()">
-          Se connecter
+          {{ t('commun.actions.se_connecter') }}
         </button>
       </p>
 
       <div>
         <AfricansChamp
           v-model="message"
-          libelle="Votre message"
+          :libelle="t('media.contacter_support.votre_message')"
           type="textarea"
           :lignes="6"
           :maxlength="MESSAGE_MAX"
-          placeholder="Présentez votre projet, votre demande ou votre proposition de collaboration…"
+          :placeholder="t('media.contacter_support.placeholder')"
         />
         <p class="mt-1 text-right text-[12px] text-af-atone-2">
           {{ message.trim().length }} / {{ MESSAGE_MAX }}
@@ -116,7 +117,7 @@ const envoyer = async () => {
         :disabled="envoi"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         :desactive="!messageValide || envoi || !userStore.accessToken"
@@ -124,7 +125,8 @@ const envoyer = async () => {
         :icone="envoi ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
         @click="envoyer"
       >
-        Envoyer
+        {{ t('commun.actions.envoyer') }}
+
       </AfricansBouton>
     </template>
   </AfricansModale>

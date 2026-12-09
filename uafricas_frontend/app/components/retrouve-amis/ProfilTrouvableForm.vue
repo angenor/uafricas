@@ -27,8 +27,16 @@ const emit = defineEmits<{
   'supprimer-parcours': [id: string]
 }>()
 
+const { t } = useI18n()
+
 // ── Chargement des pays ──────────────────────────────────────
 const listePays = ref<PaysInfo[]>([])
+// Nom de territoire affiché localisé, tri sur ce nom ; la valeur reste l'id.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const listePaysTries = computed(() => listePays.value
+  .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom) }))
+  .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value)))
 
 onMounted(async () => {
   try {
@@ -60,10 +68,10 @@ const formulaire = reactive<DonneesParcours>({
   periode_fin: undefined,
 })
 
-// ── Helpers ──────────────────────────────────────────────────
+// ── Helpers (`label` = clé de traduction) ──────────────────────────────────────────────────
 const typesEntree: { valeur: TypeEntree; label: string }[] = [
-  { valeur: 'ecole', label: 'École / Université' },
-  { valeur: 'ville_residence', label: 'Ville de residence' },
+  { valeur: 'ecole', label: 'amis.profil_trouvable.type_ecole' },
+  { valeur: 'ville_residence', label: 'amis.parcours.ville_residence' },
 ]
 
 const iconeTypeEntree = (type: TypeEntree): string => {
@@ -75,13 +83,14 @@ const iconeTypeEntree = (type: TypeEntree): string => {
 }
 
 const labelTypeEntree = (type: TypeEntree): string => {
-  return typesEntree.find(t => t.valeur === type)?.label ?? type
+  const entree = typesEntree.find(e => e.valeur === type)
+  return entree ? t(entree.label) : type
 }
 
 const formaterPeriode = (debut?: number, fin?: number): string => {
   if (debut && fin) return `${debut} - ${fin}`
-  if (debut) return `Depuis ${debut}`
-  if (fin) return `Jusqu'en ${fin}`
+  if (debut) return t('amis.periode.depuis', { annee: debut })
+  if (fin) return t('amis.periode.jusqu_en', { annee: fin })
   return ''
 }
 
@@ -149,10 +158,9 @@ const soumettre = () => {
     <div class="rounded-lg border border-af-bordure bg-white p-6 shadow-sm">
       <div class="flex items-center justify-between gap-4">
         <div class="flex-1">
-          <h3 class="text-lg font-bold text-af-encre">Profil trouvable</h3>
+          <h3 class="text-lg font-bold text-af-encre">{{ t('amis.profil_trouvable.titre') }}</h3>
           <p class="mt-1 text-sm text-af-atone">
-            Lorsque votre profil est trouvable, d'autres utilisateurs peuvent vous identifier
-            comme correspondance potentielle dans leurs recherches.
+            {{ t('amis.profil_trouvable.explication') }}
           </p>
           <span
             class="mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
@@ -164,7 +172,7 @@ const soumettre = () => {
               class="h-2 w-2 rounded-full"
               :class="estTrouvable ? 'bg-af-vert' : 'bg-af-atone-2'"
             />
-            {{ estTrouvable ? 'Votre profil est visible' : 'Votre profil est masque' }}
+            {{ estTrouvable ? t('amis.profil_trouvable.visible') : t('amis.profil_trouvable.masque') }}
           </span>
         </div>
         <button
@@ -172,6 +180,9 @@ const soumettre = () => {
           class="relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-af-vert focus:ring-offset-2"
           :class="estTrouvable ? 'bg-af-vert' : 'bg-af-bordure'"
           :disabled="chargement"
+          role="switch"
+          :aria-checked="estTrouvable"
+          :aria-label="t('amis.profil_trouvable.titre')"
           @click="emit('basculer-trouvable')"
         >
           <span
@@ -185,7 +196,7 @@ const soumettre = () => {
     <!-- Liste des parcours -->
     <div class="rounded-lg border border-af-bordure bg-white p-6 shadow-sm">
       <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-lg font-bold text-af-encre">Mon parcours</h3>
+        <h3 class="text-lg font-bold text-af-encre">{{ t('amis.profil_trouvable.mon_parcours') }}</h3>
         <button
           v-if="!formulaireOuvert"
           type="button"
@@ -194,7 +205,7 @@ const soumettre = () => {
           @click="ouvrirAjout"
         >
           <font-awesome-icon icon="plus" class="h-3 w-3" />
-          Ajouter
+          {{ t('commun.actions.ajouter') }}
         </button>
       </div>
 
@@ -204,9 +215,9 @@ const soumettre = () => {
         class="rounded-lg border border-dashed border-af-bordure py-10 text-center"
       >
         <font-awesome-icon icon="route" class="mx-auto mb-3 h-8 w-8 text-af-atone-2" />
-        <p class="text-sm text-af-atone">Aucun parcours renseigne.</p>
+        <p class="text-sm text-af-atone">{{ t('amis.profil_trouvable.aucun_parcours') }}</p>
         <p class="mt-1 text-xs text-af-atone-2">
-          Ajoutez vos écoles et villes de résidence pour être retrouvé plus facilement.
+          {{ t('amis.profil_trouvable.aucun_parcours_aide') }}
         </p>
       </div>
 
@@ -231,7 +242,7 @@ const soumettre = () => {
                 </span>
                 <span v-if="item.pays" class="inline-flex items-center gap-1 text-xs text-af-atone">
                   <font-awesome-icon icon="earth-africa" class="h-3 w-3" />
-                  {{ item.pays.nom }}
+                  {{ nomTerritoire(item.pays.nom) }}
                 </span>
                 <span
                   v-if="item.periode_debut || item.periode_fin"
@@ -247,7 +258,7 @@ const soumettre = () => {
             <button
               type="button"
               class="rounded-lg p-2 text-af-atone-2 transition-colors hover:bg-af-chocolat/10 hover:text-af-chocolat"
-              title="Modifier"
+              :title="t('commun.actions.modifier')"
               :disabled="chargement"
               @click="ouvrirEdition(item)"
             >
@@ -256,7 +267,7 @@ const soumettre = () => {
             <button
               type="button"
               class="rounded-lg p-2 text-af-atone-2 transition-colors hover:bg-af-live/5 hover:text-af-live"
-              title="Supprimer"
+              :title="t('commun.actions.supprimer')"
               :disabled="chargement"
               @click="emit('supprimer-parcours', item.id)"
             >
@@ -272,54 +283,54 @@ const soumettre = () => {
         class="mt-4 rounded-lg border border-af-bordure bg-white p-5"
       >
         <h4 class="mb-4 text-sm font-semibold text-af-encre">
-          {{ modeEdition ? 'Modifier le parcours' : 'Ajouter un parcours' }}
+          {{ modeEdition ? t('amis.profil_trouvable.modifier_parcours') : t('amis.profil_trouvable.ajouter_parcours') }}
         </h4>
 
         <div class="space-y-4">
           <div>
-            <label class="mb-1 block text-sm font-medium text-af-corps">Type</label>
+            <label class="mb-1 block text-sm font-medium text-af-corps">{{ t('amis.profil_trouvable.type') }}</label>
             <select
               v-model="formulaire.type_entree"
               class="w-full rounded-lg border border-af-bordure bg-white px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
             >
               <option v-for="type in typesEntree" :key="type.valeur" :value="type.valeur">
-                {{ type.label }}
+                {{ t(type.label) }}
               </option>
             </select>
           </div>
 
           <div>
             <label class="mb-1 block text-sm font-medium text-af-corps">
-              Nom <span class="text-af-live">*</span>
+              {{ t('amis.form.nom') }} <span class="text-af-live">*</span>
             </label>
             <input
               v-model="formulaire.nom"
               type="text"
               maxlength="150"
-              :placeholder="formulaire.type_entree === 'ecole' ? 'Ex : Université Cheikh Anta Diop' : 'Ex : Dakar'"
+              :placeholder="t('amis.form.exemple', { valeur: formulaire.type_entree === 'ecole' ? 'Université Cheikh Anta Diop' : 'Dakar' })"
               class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
             >
           </div>
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label class="mb-1 block text-sm font-medium text-af-corps">Ville</label>
+              <label class="mb-1 block text-sm font-medium text-af-corps">{{ t('amis.page_publique.ville') }}</label>
               <input
                 v-model="formulaire.ville"
                 type="text"
-                placeholder="Ex : Dakar"
+                :placeholder="t('amis.form.exemple', { valeur: 'Dakar' })"
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
               >
             </div>
             <div>
-              <label class="mb-1 block text-sm font-medium text-af-corps">Territoire</label>
+              <label class="mb-1 block text-sm font-medium text-af-corps">{{ t('commun.general.territoire') }}</label>
               <select
                 v-model="formulaire.pays_id"
                 class="w-full rounded-lg border border-af-bordure bg-white px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
               >
-                <option value="">-- Sélectionner un territoire --</option>
-                <option v-for="pays in listePays" :key="pays.id" :value="pays.id">
-                  {{ pays.nom }}
+                <option value="">{{ t('amis.form.selectionner_territoire') }}</option>
+                <option v-for="pays in listePaysTries" :key="pays.id" :value="pays.id">
+                  {{ pays.nomAffiche }}
                 </option>
               </select>
             </div>
@@ -327,24 +338,24 @@ const soumettre = () => {
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label class="mb-1 block text-sm font-medium text-af-corps">Annee de debut</label>
+              <label class="mb-1 block text-sm font-medium text-af-corps">{{ t('amis.form.annee_debut') }}</label>
               <input
                 v-model.number="formulaire.periode_debut"
                 type="number"
                 min="1900"
                 :max="new Date().getFullYear()"
-                placeholder="Ex : 2005"
+                :placeholder="t('amis.form.exemple', { valeur: 2005 })"
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
               >
             </div>
             <div>
-              <label class="mb-1 block text-sm font-medium text-af-corps">Annee de fin</label>
+              <label class="mb-1 block text-sm font-medium text-af-corps">{{ t('amis.form.annee_fin') }}</label>
               <input
                 v-model.number="formulaire.periode_fin"
                 type="number"
                 min="1900"
                 :max="new Date().getFullYear()"
-                placeholder="Ex : 2010"
+                :placeholder="t('amis.form.exemple', { valeur: 2010 })"
                 class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm outline-none transition-shadow focus:ring-2 focus:ring-af-chocolat"
               >
             </div>
@@ -357,7 +368,7 @@ const soumettre = () => {
             class="rounded-lg border border-af-bordure px-4 py-2 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond"
             @click="annuler"
           >
-            Annuler
+            {{ t('commun.actions.annuler') }}
           </button>
           <button
             type="button"
@@ -365,7 +376,7 @@ const soumettre = () => {
             :disabled="!formulaire.nom.trim() || chargement"
             @click="soumettre"
           >
-            {{ modeEdition ? 'Enregistrer' : 'Ajouter' }}
+            {{ modeEdition ? t('commun.actions.enregistrer') : t('commun.actions.ajouter') }}
           </button>
         </div>
       </div>

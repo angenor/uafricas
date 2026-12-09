@@ -2,8 +2,8 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Apporter mon expertise"
-        sous-titre="Complétez votre profil et présentez votre expertise. Votre demande sera examinée par un administrateur avant publication."
+        :titre="t('experts.devenir.titre')"
+        :sous-titre="t('experts.devenir.sous_titre')"
         image="/images/apporter-expertise.png"
       />
     </template>
@@ -13,12 +13,12 @@
         :segments="[
           { libelle: 'Opafrica', vers: '/actions' },
           { libelle: 'Diapertise', vers: '/experts' },
-          { libelle: 'Ma candidature' },
+          { libelle: t('experts.devenir.ma_candidature') },
         ]"
       >
         <template v-if="!chargementInit && !succes && !candidatureActive" #centre>
           <p class="text-base font-bold text-af-encre">
-            Étape {{ etape + 1 }} sur {{ ETAPES.length }}
+            {{ t('experts.devenir.etape_sur', { n: etape + 1, total: ETAPES.length }) }}
           </p>
         </template>
       </AfricansFilAriane>
@@ -31,14 +31,14 @@
     <!-- ═══ Confirmation ═══ -->
     <div v-else-if="succes" class="rounded-[10px] border border-af-vert/30 bg-white p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-circle-check" class="text-5xl text-af-vert" />
-      <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">Demande envoyée</h1>
+      <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">{{ t('experts.devenir.succes.titre') }}</h1>
       <p class="mx-auto mt-2 max-w-lg text-[14px]/[1.5] text-af-corps">
-        Elle sera examinée par un administrateur. Vous serez prévenu de la décision.
+        {{ t('experts.devenir.succes.texte') }}
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <AfricansBouton icone="fa-solid fa-user-tie" vers="/experts">Voir les expertises</AfricansBouton>
+        <AfricansBouton icone="fa-solid fa-user-tie" vers="/experts">{{ t('experts.devenir.voir_expertises') }}</AfricansBouton>
         <AfricansBouton variante="secondaire" icone="fa-solid fa-user" vers="/mon-compte/profil">
-          Mon profil
+          {{ t('experts.devenir.mon_profil') }}
         </AfricansBouton>
       </div>
     </div>
@@ -51,15 +51,15 @@
         :class="candidatureActive.statut === 'valide' ? 'text-af-vert' : 'text-af-chocolat'"
       />
       <h1 class="mt-4 text-[24px]/[1.3] font-bold text-af-encre">
-        {{ candidatureActive.statut === 'valide' ? 'Vous êtes déjà expert' : "Demande en cours d'examen" }}
+        {{ candidatureActive.statut === 'valide' ? t('experts.devenir.active.deja_expert') : t('experts.devenir.active.en_examen') }}
       </h1>
       <p class="mx-auto mt-2 max-w-lg text-[14px]/[1.5] text-af-corps">
         {{ candidatureActive.statut === 'valide'
-          ? 'Votre expertise est publiée dans le répertoire.'
-          : 'Un administrateur doit encore l’examiner. Vous serez prévenu de la décision.' }}
+          ? t('experts.devenir.active.publiee')
+          : t('experts.devenir.active.a_examiner') }}
       </p>
       <AfricansBouton class="mt-6" icone="fa-solid fa-user-tie" vers="/experts">
-        Voir les expertises
+        {{ t('experts.devenir.voir_expertises') }}
       </AfricansBouton>
     </div>
 
@@ -69,15 +69,15 @@
         v-if="candidatureRefusee"
         class="rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4]"
       >
-        <p class="font-bold text-af-live">Votre demande précédente a été refusée.</p>
+        <p class="font-bold text-af-live">{{ t('experts.devenir.refusee.titre') }}</p>
         <p v-if="candidatureRefusee.commentaireAdmin" class="mt-1 text-af-corps">
           {{ candidatureRefusee.commentaireAdmin }}
         </p>
-        <p class="mt-1 text-af-corps">Vous pouvez la corriger et la soumettre à nouveau.</p>
+        <p class="mt-1 text-af-corps">{{ t('experts.devenir.refusee.texte') }}</p>
       </div>
 
       <!-- Fil des étapes -->
-      <nav class="flex flex-wrap gap-2" aria-label="Étapes de la candidature">
+      <nav class="flex flex-wrap gap-2" :aria-label="t('experts.devenir.etapes_aria')">
         <button
           v-for="(e, i) in ETAPES"
           :key="e.titre"
@@ -95,7 +95,7 @@
             <template v-else>{{ i + 1 }}</template>
           </span>
           <span class="min-w-0 truncate text-[14px]/[1.3] font-bold" :class="i === etape ? 'text-af-chocolat' : 'text-af-encre'">
-            {{ e.titre }}
+            {{ t(e.titre) }}
           </span>
         </button>
       </nav>
@@ -113,52 +113,52 @@
         <!-- ─── 1. Mon profil ─── -->
         <template v-if="etape === 0">
           <div class="flex items-center gap-5">
-            <AfricansAvatar :nom="form.fonction || 'Photo'" :src="photoPreview || urlMedia(photoUrlActuelle)" :taille="80" />
+            <AfricansAvatar :nom="form.fonction || t('commun.general.photo')" :src="photoPreview || urlMedia(photoUrlActuelle)" :taille="80" />
             <div class="flex flex-col items-start gap-1">
               <AfricansBouton variante="secondaire" icone="fa-solid fa-image" @click="declencherSelectionPhoto">
-                Changer la photo
+                {{ t('experts.devenir.changer_photo') }}
               </AfricansBouton>
-              <p class="text-[12px]/[1.4] text-af-atone">JPEG ou PNG, format carré recommandé.</p>
+              <p class="text-[12px]/[1.4] text-af-atone">{{ t('experts.devenir.photo_aide') }}</p>
               <input ref="inputPhoto" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onPhotoChange" />
             </div>
           </div>
 
-          <AfricansChamp v-model="form.fonction" libelle="Fonction *" placeholder="Ex : ingénieure logiciel, médecin, agronome…" />
+          <AfricansChamp v-model="form.fonction" :libelle="t('experts.devenir.champs.fonction')" :placeholder="t('experts.devenir.champs.fonction_placeholder')" />
 
-          <AfricansChamp v-model="form.paysId" libelle="Territoire de résidence *" type="select">
-            <option value="">Sélectionner</option>
+          <AfricansChamp v-model="form.paysId" :libelle="t('experts.devenir.champs.territoire')" type="select">
+            <option value="">{{ t('commun.actions.selectionner') }}</option>
             <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
         </template>
 
         <!-- ─── 2. Mon expertise ─── -->
         <template v-else-if="etape === 1">
-          <AfricansChamp v-model="form.domaine" libelle="Domaine d'expertise *" type="select">
-            <option value="">Sélectionner</option>
-            <option v-for="d in domainesDisponibles" :key="d" :value="d">{{ d }}</option>
+          <AfricansChamp v-model="form.domaine" :libelle="t('experts.devenir.champs.domaine')" type="select">
+            <option value="">{{ t('commun.actions.selectionner') }}</option>
+            <option v-for="d in domainesDisponibles" :key="d" :value="d">{{ libelleCategorie(d) }}</option>
           </AfricansChamp>
 
           <AfricansChamp
             v-if="form.domaine === DOMAINE_AUTRE"
             v-model="form.domaineAutre"
-            libelle="Précisez votre domaine *"
-            placeholder="Votre domaine d'expertise"
+            :libelle="t('experts.devenir.champs.domaine_autre')"
+            :placeholder="t('experts.devenir.champs.domaine_autre_placeholder')"
           />
 
           <div class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Spécialités (facultatives)</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.specialites') }}</span>
             <p class="text-[12px]/[1.4] text-af-atone">
-              Sous-domaines ou compétences précises. Quinze au maximum.
+              {{ t('experts.devenir.champs.specialites_aide') }}
             </p>
             <div class="flex gap-2">
               <input
                 v-model="specialiteInput"
                 type="text"
-                placeholder="Ex : développement web, cardiologie…"
+                :placeholder="t('experts.devenir.champs.specialites_placeholder')"
                 class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
                 @keydown.enter.prevent="ajouterSpecialite"
               />
-              <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterSpecialite">Ajouter</AfricansBouton>
+              <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterSpecialite">{{ t('commun.actions.ajouter') }}</AfricansBouton>
             </div>
             <div v-if="form.specialites.length" class="flex flex-wrap gap-2">
               <span
@@ -167,7 +167,7 @@
                 class="inline-flex items-center gap-2 rounded bg-af-fond px-3 py-1 text-[12px]/[1.4] text-af-encre"
               >
                 {{ sp }}
-                <button type="button" :aria-label="`Retirer ${sp}`" class="text-af-atone transition hover:text-af-live" @click="retirerSpecialite(i)">
+                <button type="button" :aria-label="t('experts.devenir.retirer', { nom: sp })" class="text-af-atone transition hover:text-af-live" @click="retirerSpecialite(i)">
                   <font-awesome-icon icon="fa-solid fa-xmark" />
                 </button>
               </span>
@@ -176,17 +176,17 @@
 
           <AfricansChamp
             v-model="form.biographie"
-            libelle="Biographie *"
+            :libelle="t('experts.devenir.champs.biographie')"
             type="textarea"
-            placeholder="Votre parcours, ce que vous savez faire, ce que vous cherchez à transmettre."
-            aide="Entre 10 et 5 000 caractères."
+            :placeholder="t('experts.devenir.champs.biographie_placeholder')"
+            :aide="t('experts.devenir.champs.biographie_aide')"
           />
         </template>
 
         <!-- ─── 3. Mon parcours ─── -->
         <template v-else-if="etape === 2">
           <label class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Années d'expérience *</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.annees') }}</span>
             <!-- Champ natif : `AfricansChamp` n'émet que des chaînes, et l'API
                  attend un entier. `5` partirait en `"5"`. -->
             <input
@@ -198,7 +198,7 @@
           </label>
 
           <fieldset class="flex flex-col gap-2">
-            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">Situation(s) professionnelle(s) *</legend>
+            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.situations') }}</legend>
             <div class="grid gap-2 sm:grid-cols-2">
               <label
                 v-for="s in situationsDisponibles"
@@ -212,13 +212,13 @@
                   :checked="form.situations.includes(s.id)"
                   @change="toggleSituation(s.id)"
                 />
-                {{ s.label }}
+                {{ t(s.cle) }}
               </label>
             </div>
           </fieldset>
 
           <fieldset class="flex flex-col gap-2">
-            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">Objectifs actuels (facultatifs)</legend>
+            <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.objectifs') }}</legend>
             <div class="flex flex-wrap gap-2">
               <button
                 v-for="o in OBJECTIFS_EXPERTISE"
@@ -229,22 +229,22 @@
                 :aria-pressed="form.objectifs.includes(o.value)"
                 @click="toggleObjectif(o.value)"
               >
-                {{ o.label }}
+                {{ t(o.cle) }}
               </button>
             </div>
           </fieldset>
 
           <div class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">Réalisations (facultatives)</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.realisations') }}</span>
             <div class="flex gap-2">
               <input
                 v-model="realisationInput"
                 type="text"
-                placeholder="Une réalisation marquante"
+                :placeholder="t('experts.devenir.champs.realisations_placeholder')"
                 class="h-11 min-w-0 flex-1 rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
                 @keydown.enter.prevent="ajouterRealisation"
               />
-              <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterRealisation">Ajouter</AfricansBouton>
+              <AfricansBouton variante="secondaire" icone="fa-solid fa-plus" @click="ajouterRealisation">{{ t('commun.actions.ajouter') }}</AfricansBouton>
             </div>
             <ul v-if="form.realisations.length" class="flex flex-col gap-1">
               <li
@@ -253,7 +253,7 @@
                 class="flex items-start gap-2 rounded-lg bg-af-fond px-3 py-2 text-[14px]/[1.4] text-af-corps"
               >
                 <span class="min-w-0 flex-1">{{ r }}</span>
-                <button type="button" :aria-label="`Retirer la réalisation ${i + 1}`" class="shrink-0 text-af-atone transition hover:text-af-live" @click="retirerRealisation(i)">
+                <button type="button" :aria-label="t('experts.devenir.retirer_realisation', { n: i + 1 })" class="shrink-0 text-af-atone transition hover:text-af-live" @click="retirerRealisation(i)">
                   <font-awesome-icon icon="fa-solid fa-xmark" />
                 </button>
               </li>
@@ -263,24 +263,24 @@
 
         <!-- ─── 4. Mes références ─── -->
         <template v-else>
-          <AfricansChamp v-model="form.portfolio" libelle="Portfolio / site web (facultatif)" type="url" placeholder="https://…" />
-          <AfricansChamp v-model="form.linkedin" libelle="Profil LinkedIn (facultatif)" type="url" placeholder="https://www.linkedin.com/in/votre-profil" />
+          <AfricansChamp v-model="form.portfolio" :libelle="t('experts.devenir.champs.portfolio')" type="url" placeholder="https://…" />
+          <AfricansChamp v-model="form.linkedin" :libelle="t('experts.devenir.champs.linkedin')" type="url" placeholder="https://www.linkedin.com/in/votre-profil" />
 
           <div class="flex flex-col gap-2">
-            <span class="text-[14px]/[1.4] text-af-atone italic">CV (facultatif, PDF)</span>
+            <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('experts.devenir.champs.cv') }}</span>
             <div class="flex flex-wrap items-center gap-3">
               <AfricansBouton variante="secondaire" icone="fa-solid fa-file-pdf" @click="declencherSelectionCV">
-                Choisir un fichier
+                {{ t('experts.devenir.champs.choisir_fichier') }}
               </AfricansBouton>
               <span class="min-w-0 truncate text-[14px]/[1.4] text-af-atone">
-                {{ cvNom || 'Aucun fichier sélectionné' }}
+                {{ cvNom || t('experts.devenir.champs.aucun_fichier') }}
               </span>
               <button v-if="cvNom" type="button" class="text-[14px]/[1.4] font-bold text-af-live transition hover:opacity-70" @click="retirerCV">
-                Retirer
+                {{ t('commun.actions.retirer') }}
               </button>
             </div>
             <input ref="inputCV" type="file" accept="application/pdf" class="hidden" @change="onCVChange" />
-            <p class="text-[12px]/[1.4] text-af-atone">PDF uniquement, 10 Mo maximum.</p>
+            <p class="text-[12px]/[1.4] text-af-atone">{{ t('experts.devenir.champs.cv_aide') }}</p>
             <p v-if="erreurs.cv" role="alert" class="text-[12px]/[1.4] text-af-live">{{ erreurs.cv }}</p>
           </div>
         </template>
@@ -288,10 +288,10 @@
 
       <div class="flex flex-wrap items-center gap-3">
         <AfricansBouton v-if="etape > 0" variante="secondaire" icone="fa-solid fa-arrow-left" @click="precedent">
-          Précédent
+          {{ t('commun.actions.precedent') }}
         </AfricansBouton>
         <AfricansBouton v-if="etape < ETAPES.length - 1" icone="fa-solid fa-arrow-right" @click="suivant">
-          Suivant
+          {{ t('commun.actions.suivant') }}
         </AfricansBouton>
         <AfricansBouton
           v-else
@@ -300,14 +300,14 @@
           :desactive="soumission"
           :tourne="soumission"
         >
-          {{ soumission ? 'Envoi en cours…' : 'Soumettre ma demande' }}
+          {{ soumission ? t('experts.devenir.envoi_en_cours') : t('experts.devenir.soumettre') }}
         </AfricansBouton>
-        <AfricansBouton class="ml-auto" variante="secondaire" vers="/experts">Annuler</AfricansBouton>
+        <AfricansBouton class="ml-auto" variante="secondaire" vers="/experts">{{ t('commun.actions.annuler') }}</AfricansBouton>
       </div>
     </form>
 
     <template v-if="!chargementInit && !succes && !candidatureActive" #rail>
-      <AfricansPanneau titre="Progression" icone="fa-solid fa-list-check">
+      <AfricansPanneau :titre="t('experts.devenir.progression')" icone="fa-solid fa-list-check">
         <ol class="flex flex-col gap-1">
           <li v-for="(e, i) in ETAPES" :key="e.titre">
             <button
@@ -317,26 +317,26 @@
               @click="allerA(i)"
             >
               <font-awesome-icon :icon="e.icone" class="w-4 shrink-0 text-center" />
-              <span class="min-w-0 flex-1 truncate">{{ e.titre }}</span>
+              <span class="min-w-0 flex-1 truncate">{{ t(e.titre) }}</span>
               <font-awesome-icon v-if="i < etape" icon="fa-solid fa-check" class="shrink-0 text-af-vert" />
             </button>
           </li>
         </ol>
       </AfricansPanneau>
 
-      <AfricansPanneau titre="Bon à savoir" icone="fa-solid fa-circle-info">
+      <AfricansPanneau :titre="t('experts.devenir.bon_a_savoir.titre')" icone="fa-solid fa-circle-info">
         <ul class="flex flex-col gap-3 text-[14px]/[1.5] text-af-corps">
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-eye" class="mt-1 size-3 shrink-0 text-af-chocolat" />
-            Votre demande est examinée par un administrateur avant publication.
+            {{ t('experts.devenir.bon_a_savoir.examen') }}
           </li>
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-user" class="mt-1 size-3 shrink-0 text-af-chocolat" />
-            La fonction, le territoire et la photo mettent aussi à jour votre profil.
+            {{ t('experts.devenir.bon_a_savoir.profil') }}
           </li>
           <li class="flex gap-3">
             <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="mt-1 size-3 shrink-0 text-af-live" />
-            La saisie n'est pas conservée si vous quittez la page.
+            {{ t('experts.devenir.bon_a_savoir.saisie') }}
           </li>
         </ul>
       </AfricansPanneau>
@@ -349,6 +349,7 @@ import {
   CATEGORIES_EXPERTISE,
   PROFILS_PROFESSIONNELS,
   OBJECTIFS_EXPERTISE,
+  cleCategorieExpertise,
   type CandidatureExpertBody,
   type MaCandidatureAPI,
 } from '~/composables/useExperts'
@@ -366,7 +367,15 @@ import {
  */
 definePageMeta({ layout: false })
 
-useHead({ title: 'Apporter mon expertise | AfricanS' })
+const { t } = useI18n()
+
+useHead({ title: () => t('experts.devenir.titre_page') })
+
+/** Libellé affiché d'un domaine : la valeur reste celle envoyée à l'API. */
+const libelleCategorie = (c: string) => {
+  const cle = cleCategorieExpertise(c)
+  return cle ? t(cle) : c
+}
 
 const router = useRouter()
 const { isAuthenticated } = useAuth()
@@ -456,11 +465,11 @@ function onCVChange(event: Event) {
   const fichier = (event.target as HTMLInputElement).files?.[0]
   if (!fichier) return
   if (fichier.type !== 'application/pdf') {
-    erreurs.cv = 'Le CV doit être un fichier PDF.'
+    erreurs.cv = t('experts.devenir.erreurs.cv_pdf')
     return
   }
   if (fichier.size > 10 * 1024 * 1024) {
-    erreurs.cv = 'Le CV ne doit pas dépasser 10 Mo.'
+    erreurs.cv = t('experts.devenir.erreurs.cv_taille')
     return
   }
   delete erreurs.cv
@@ -503,24 +512,24 @@ const erreurs = reactive<Record<string, string>>({})
 function valider(): boolean {
   Object.keys(erreurs).forEach(k => delete erreurs[k])
 
-  if (!form.fonction.trim()) erreurs.fonction = 'Votre fonction est requise.'
-  if (!form.paysId) erreurs.paysId = 'Sélectionnez votre territoire de résidence.'
-  if (!form.domaine) erreurs.domaine = 'Choisissez un domaine d\'expertise.'
+  if (!form.fonction.trim()) erreurs.fonction = t('experts.devenir.erreurs.fonction')
+  if (!form.paysId) erreurs.paysId = t('experts.devenir.erreurs.territoire')
+  if (!form.domaine) erreurs.domaine = t('experts.devenir.erreurs.domaine')
   else if (form.domaine === DOMAINE_AUTRE && !form.domaineAutre.trim()) {
-    erreurs.domaineAutre = 'Précisez votre domaine d\'expertise.'
+    erreurs.domaineAutre = t('experts.devenir.erreurs.domaine_autre')
   }
   else if (form.domaine === DOMAINE_AUTRE && form.domaineAutre.trim().length > 120) {
-    erreurs.domaineAutre = 'La précision ne doit pas dépasser 120 caractères.'
+    erreurs.domaineAutre = t('experts.devenir.erreurs.domaine_autre_longueur')
   }
-  if (form.biographie.trim().length < 10) erreurs.biographie = 'La biographie doit contenir au moins 10 caractères.'
-  else if (form.biographie.trim().length > 5000) erreurs.biographie = 'La biographie ne doit pas dépasser 5000 caractères.'
-  if (form.nbAnnees < 0 || Number.isNaN(form.nbAnnees)) erreurs.nbAnnees = 'Le nombre d\'années doit être positif.'
-  if (form.situations.length === 0) erreurs.situations = 'Sélectionnez au moins une situation professionnelle.'
+  if (form.biographie.trim().length < 10) erreurs.biographie = t('experts.devenir.erreurs.biographie_courte')
+  else if (form.biographie.trim().length > 5000) erreurs.biographie = t('experts.devenir.erreurs.biographie_longue')
+  if (form.nbAnnees < 0 || Number.isNaN(form.nbAnnees)) erreurs.nbAnnees = t('experts.devenir.erreurs.annees')
+  if (form.situations.length === 0) erreurs.situations = t('experts.devenir.erreurs.situations')
   if (form.portfolio.trim() && !/^https?:\/\/.+/.test(form.portfolio.trim())) {
-    erreurs.portfolio = 'Le lien doit commencer par http:// ou https://'
+    erreurs.portfolio = t('experts.devenir.erreurs.portfolio')
   }
   if (form.linkedin.trim() && !/^https?:\/\/(www\.)?linkedin\.com\/.+/i.test(form.linkedin.trim())) {
-    erreurs.linkedin = 'Indiquez une URL LinkedIn valide (https://www.linkedin.com/…).'
+    erreurs.linkedin = t('experts.devenir.erreurs.linkedin')
   }
 
   return Object.keys(erreurs).length === 0
@@ -528,10 +537,10 @@ function valider(): boolean {
 
 // ── Étapes ────────────────────────────────────────────────────────────────
 const ETAPES = [
-  { titre: 'Mon profil', icone: 'fa-solid fa-user', champs: ['fonction', 'paysId'] },
-  { titre: 'Mon expertise', icone: 'fa-solid fa-lightbulb', champs: ['domaine', 'domaineAutre', 'biographie'] },
-  { titre: 'Mon parcours', icone: 'fa-solid fa-briefcase', champs: ['nbAnnees', 'situations'] },
-  { titre: 'Mes références', icone: 'fa-solid fa-link', champs: ['portfolio', 'linkedin', 'cv'] },
+  { titre: 'experts.devenir.etapes.profil', icone: 'fa-solid fa-user', champs: ['fonction', 'paysId'] },
+  { titre: 'experts.devenir.etapes.expertise', icone: 'fa-solid fa-lightbulb', champs: ['domaine', 'domaineAutre', 'biographie'] },
+  { titre: 'experts.devenir.etapes.parcours', icone: 'fa-solid fa-briefcase', champs: ['nbAnnees', 'situations'] },
+  { titre: 'experts.devenir.etapes.references', icone: 'fa-solid fa-link', champs: ['portfolio', 'linkedin', 'cv'] },
 ] as const
 
 const etape = ref(0)
@@ -587,7 +596,7 @@ async function soumettre() {
       messageEtape.value = erreursEtape(premiere)[0] ?? null
       if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    erreurForm.value = 'Veuillez corriger les champs indiqués.'
+    erreurForm.value = t('experts.devenir.erreurs.corriger')
     return
   }
 
@@ -629,14 +638,14 @@ async function soumettre() {
 
     const resultat = await creerCandidature(body)
     if (!resultat) {
-      throw new Error('La demande n\'a pas pu être enregistrée.')
+      throw new Error(t('experts.devenir.erreurs.non_enregistree'))
     }
 
     succes.value = true
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   catch (e: any) {
-    const message = e?.data?.error || e?.message || 'Une erreur est survenue lors de la soumission.'
+    const message = e?.data?.error || e?.message || t('experts.devenir.erreurs.soumission')
     erreurForm.value = message
   }
   finally {

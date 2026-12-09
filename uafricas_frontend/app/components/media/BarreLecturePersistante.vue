@@ -21,6 +21,8 @@ const {
   definirVolume,
 } = useLecteurMedia()
 
+const { t } = useI18n()
+
 const audio = ref<HTMLAudioElement | null>(null)
 const position = ref(0)
 const duree = ref(0)
@@ -93,7 +95,7 @@ onMounted(() => {
     v-if="contenu"
     class="fixed bottom-0 inset-x-0 z-40 bg-neutral-950/95 backdrop-blur-sm border-t border-white/10 text-white"
     role="region"
-    aria-label="Lecteur audio"
+    :aria-label="t('media.lecteur.lecteur_audio')"
   >
     <audio
       ref="audio"
@@ -116,17 +118,17 @@ onMounted(() => {
       <div class="min-w-0 flex-1">
         <p class="text-sm font-semibold truncate">{{ contenu.titre }}</p>
         <p class="text-xs text-white/70 truncate">
-          <span v-if="contenu.estDirect" class="text-red-400 font-semibold">● En direct</span>
+          <span v-if="contenu.estDirect" class="text-red-400 font-semibold">● {{ t('commun.etats.en_direct') }}</span>
           <span v-if="contenu.estDirect && contenu.support"> · </span>
           <span v-if="contenu.support">{{ contenu.support }}</span>
-          <span v-if="enErreur" class="text-red-400"> · lecture impossible</span>
+          <span v-if="enErreur" class="text-red-400"> · {{ t('media.lecteur.lecture_impossible') }}</span>
         </p>
       </div>
 
       <button
         type="button"
         class="h-11 w-11 shrink-0 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-        :aria-label="enLecture ? 'Mettre en pause' : 'Reprendre la lecture'"
+        :aria-label="enLecture ? t('media.lecteur.mettre_en_pause') : t('media.lecteur.reprendre_lecture')"
         @click="basculerLecture()"
       >
         <font-awesome-icon :icon="['fas', enLecture ? 'pause' : 'play']" />
@@ -140,7 +142,7 @@ onMounted(() => {
           :max="duree"
           :value="position"
           class="flex-1 accent-yellow-400 cursor-pointer"
-          aria-label="Position de lecture"
+          :aria-label="t('media.lecteur.position')"
           @input="deplacer"
         >
         <span class="text-[11px] text-white/70 tabular-nums w-9">{{ formaterDuree(duree) }}</span>
@@ -150,7 +152,7 @@ onMounted(() => {
         <button
           type="button"
           class="h-9 w-9 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-          :aria-label="coupe ? 'Rétablir le son' : 'Couper le son'"
+          :aria-label="coupe ? t('media.lecteur.retablir_son') : t('media.lecteur.couper_son')"
           :aria-pressed="coupe"
           @click="basculerSon"
         >
@@ -163,7 +165,7 @@ onMounted(() => {
           step="0.05"
           :value="coupe ? 0 : volume"
           class="w-20 accent-yellow-400 cursor-pointer"
-          aria-label="Volume"
+          :aria-label="t('media.lecteur.volume')"
           @input="definirVolume(Number(($event.target as HTMLInputElement).value))"
         >
       </div>
@@ -171,7 +173,8 @@ onMounted(() => {
       <button
         type="button"
         class="h-9 w-9 shrink-0 rounded-full hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-        aria-label="Fermer le lecteur"
+        :aria-label="t('media.lecteur.fermer')"
+
         @click="arreter"
       >
         <font-awesome-icon :icon="['fas', 'xmark']" />

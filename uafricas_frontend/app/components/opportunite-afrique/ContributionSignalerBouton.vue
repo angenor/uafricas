@@ -15,6 +15,7 @@ const emit = defineEmits<{
   (e: 'suspendu'): void
 }>()
 
+const { t } = useI18n()
 const { signalerContribution } = useOpportuniteAfrique()
 
 const ouvert = ref(false)
@@ -40,15 +41,15 @@ const soumettre = async (payload: { motif: string, description: string }) => {
   modalRef.value?.setLoading(true)
   const etat = await signalerContribution(props.typeObjet, props.objetId, payload)
   if (!etat) {
-    modalRef.value?.setError('Une erreur est survenue. Veuillez réessayer.')
+    modalRef.value?.setError(t('commun.etats.erreur_generique'))
     return
   }
   aSignaleLocal.value = true
   if (etat.suspendu) emit('suspendu')
   modalRef.value?.setSuccess(
     etat.deja_signale
-      ? 'Vous aviez déjà signalé cette contribution.'
-      : 'Merci, votre signalement a été pris en compte.',
+      ? t('opportunite.signalement.deja_signale')
+      : t('opportunite.signalement.merci'),
   )
 }
 </script>
@@ -62,11 +63,11 @@ const soumettre = async (payload: { motif: string, description: string }) => {
       :class="aSignaleLocal
         ? 'text-gray-400 cursor-default'
         : 'text-af-corps transition hover:text-af-live cursor-pointer'"
-      :title="aSignaleLocal ? 'Vous avez déjà signalé cette contribution' : 'Signaler cette contribution'"
+      :title="aSignaleLocal ? t('opportunite.signalement.deja_signale_titre') : t('opportunite.signalement.signaler_contribution')"
       @click="ouvrir"
     >
       <font-awesome-icon :icon="['fas', 'flag']" class="w-3 h-3" />
-      {{ aSignaleLocal ? 'Signalé' : 'Signaler' }}
+      {{ aSignaleLocal ? t('opportunite.signalement.signale') : t('commun.actions.signaler') }}
     </button>
 
     <OpportuniteAfriqueSignalerContributionModal

@@ -12,7 +12,10 @@ import type { ClassementMembresAPI, SaisonAPI } from '~/composables/useChampions
 
 definePageMeta({ layout: false })
 
-useHead({ title: 'Activités | AfricanS' })
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+const suffixeRang = useSuffixeRang()
+useHead({ title: () => t('jeu.hub.titre_page') })
 
 const { listerModules, defisCourants, jouerDefi } = useJeu()
 const { redirigerVersConnexion } = useAuth()
@@ -97,7 +100,7 @@ const relever = async (defi: DefiAPI) => {
     if (res) await navigateTo(`/activites/partie/${res.partie_id}`)
   }
   catch (e) {
-    erreurDefi.value = messageErreurJeu(e, 'Le défi n\'a pas pu être lancé.')
+    erreurDefi.value = messageErreurJeu(e, t('jeu.resultats_defi.echec_lancement'))
     await chargerDefis()
   }
   finally {
@@ -113,7 +116,7 @@ onMounted(async () => {
     modules.value = await listerModules()
   }
   catch {
-    erreur.value = 'Impossible de charger les activités pour le moment.'
+    erreur.value = t('jeu.hub.echec_chargement')
   }
   finally {
     chargement.value = false
@@ -125,28 +128,28 @@ onMounted(async () => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Activités"
-        sous-titre="Jouez, apprenez, faites gagner votre pays"
-        aide="C'est quoi les Activités ?"
+        :titre="t('jeu.activites')"
+        :sous-titre="t('jeu.hub.sous_titre')"
+        :aide="t('jeu.decouverte.titre')"
         @aide="decouverte = true"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites') }]" />
     </template>
 
     <div class="flex flex-col gap-8">
       <!-- Défis : la même série pour tous, un jour ou une semaine -->
       <section v-if="defis && (defis.jour || defis.semaine)">
         <header class="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Les défis</h2>
+          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">{{ t('jeu.decouverte.facons.defis.titre') }}</h2>
           <p
             v-if="defis.serie_jours > 0"
             class="inline-flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat"
           >
             <font-awesome-icon icon="fa-solid fa-fire" />
-            {{ defis.serie_jours }} jour{{ defis.serie_jours > 1 ? 's' : '' }} de suite
+            {{ t('jeu.hub.serie_jours', defis.serie_jours) }}
           </p>
         </header>
 
@@ -179,20 +182,21 @@ onMounted(async () => {
           <font-awesome-icon icon="fa-solid fa-hand-fist" />
         </span>
         <div class="min-w-0 flex-1">
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Duels entre amis</h2>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.hub.duels_amis') }}</h2>
           <p class="text-[14px]/[1.5] text-af-corps">
             <template v-if="duelsEnAttente && (duelsEnAttente.aRepondre + duelsEnAttente.aJouer) > 0">
-              <strong class="text-af-chocolat">
-                {{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer }} duel{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 's' : '' }}
-              </strong>
-              vous attend{{ duelsEnAttente.aRepondre + duelsEnAttente.aJouer > 1 ? 'ent' : '' }}.
+              <i18n-t scope="global" keypath="jeu.hub.duels_attente" tag="span" :plural="duelsEnAttente.aRepondre + duelsEnAttente.aJouer">
+                <template #duels>
+                  <strong class="text-af-chocolat">{{ t('jeu.hub.duels', duelsEnAttente.aRepondre + duelsEnAttente.aJouer) }}</strong>
+                </template>
+              </i18n-t>
             </template>
-            <template v-else>La même série, chacun quand il veut : le meilleur l'emporte.</template>
+            <template v-else>{{ t('jeu.hub.duels_accroche') }}</template>
           </p>
           <p v-if="messageDuel" class="mt-1 text-[14px]/[1.5] text-af-vert">{{ messageDuel }}</p>
         </div>
-        <AfricansBouton v-if="userStore.isAuthenticated" variante="secondaire" vers="/activites/duels">Mes duels</AfricansBouton>
-        <AfricansBouton icone="fa-solid fa-hand-fist" @click="defier">Défier un ami</AfricansBouton>
+        <AfricansBouton v-if="userStore.isAuthenticated" variante="secondaire" vers="/activites/duels">{{ t('jeu.bilan.mes_duels') }}</AfricansBouton>
+        <AfricansBouton icone="fa-solid fa-hand-fist" @click="defier">{{ t('jeu.proposer_duel.titre') }}</AfricansBouton>
       </section>
 
       <!-- Championship : aperçu de la saison en cours -->
@@ -205,31 +209,32 @@ onMounted(async () => {
             to="/activites/championship"
             class="text-[14px]/[1.4] font-bold text-af-chocolat underline-offset-2 hover:underline"
           >
-            Tout le classement
+            {{ t('jeu.hub.tout_classement') }}
           </NuxtLink>
         </header>
         <div class="mt-5 rounded-[10px] border border-af-bordure bg-af-surface">
           <JeuTableauClassement :lignes="apercu?.elements ?? []" :moi-id="userStore.user?.id ?? null">
             <template #vide>
-              Personne n'a encore de score cette saison. Soyez le premier.
+              {{ t('jeu.hub.personne_saison') }}
             </template>
           </JeuTableauClassement>
           <p
             v-if="apercu?.moi && !apercu.elements.some(l => l.utilisateur_id === userStore.user?.id)"
             class="border-t border-af-bordure px-5 py-3 text-[14px]/[1.5] text-af-corps"
           >
-            Vous êtes <strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>e</sup></strong>
-            avec {{ apercu.moi.score }} de score.
+            <i18n-t scope="global" keypath="jeu.hub.vous_etes" tag="span">
+              <template #rang><strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>{{ suffixeRang(apercu.moi.rang) }}</sup></strong></template>
+              <template #score>{{ formaterNombre(apercu.moi.score) }}</template>
+            </i18n-t>
           </p>
         </div>
       </section>
 
       <section>
         <header>
-          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">Choisissez un module</h2>
+          <h2 class="text-[20px]/[1.4] font-bold text-af-encre">{{ t('jeu.hub.choisissez_module') }}</h2>
           <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-            Une partie, c'est une série d'épreuves en temps limité. Chaque bonne réponse rapporte du
-            score de jeu.
+            {{ t('jeu.hub.une_partie') }}
           </p>
         </header>
 
@@ -249,7 +254,7 @@ onMounted(async () => {
           v-else-if="modules.length === 0"
           class="mt-5 rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps"
         >
-          Les activités ouvrent bientôt.
+          {{ t('jeu.hub.bientot') }}
         </p>
 
         <div v-else class="mt-5 grid gap-4 sm:grid-cols-2">
@@ -262,7 +267,7 @@ onMounted(async () => {
 
     <JeuProposerDuelModal
       v-model="proposition"
-      @propose="d => { messageDuel = d.sera_compte ? 'Défi envoyé.' : 'Défi envoyé, en duel amical (plafond du jour atteint).'; chargerDuels() }"
+      @propose="d => { messageDuel = d.sera_compte ? t('jeu.mes_duels.envoye') : t('jeu.hub.envoye_amical'); chargerDuels() }"
     />
   </NuxtLayout>
 </template>

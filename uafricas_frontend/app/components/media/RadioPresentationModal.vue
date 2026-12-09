@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Africans Radio</h2>
-              <p class="text-white/90 text-sm">Écouter les radios africaines en direct</p>
+              <p class="text-white/90 text-sm">{{ t('media.presentation_radio.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,15 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-af-corps leading-relaxed">
-            L'Afrique a mille voix, mille langues et mille histoires.
-            <strong class="text-af-encre">Africans Radio</strong> réunit les stations de radio
-            du continent : nationales, locales et internationales, à écouter en direct depuis
-            un simple lecteur, dans nos langues et nos musiques,
-            <strong class="text-af-encre">pour rapprocher l'Afrique et sa diaspora</strong>.
-          </p>
+          <i18n-t keypath="media.presentation_radio.intro" tag="p" scope="global" class="text-af-corps leading-relaxed">
+            <template #marque><strong class="text-af-encre">Africans Radio</strong></template>
+            <template #diaspora><strong class="text-af-encre">{{ t('media.presentation_radio.diaspora') }}</strong></template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('media.presentation.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -67,7 +64,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('media.presentation.outils') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -85,12 +82,10 @@
           <div class="rounded-2xl bg-af-vert/5 border border-af-vert/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-af-vert mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('media.presentation.objectif') }}
             </h3>
             <p class="text-af-corps text-sm leading-relaxed">
-              Faire rayonner les langues et les cultures africaines, nourrir le dialogue citoyen
-              et panafricain, et diffuser à tous des informations et des savoirs utiles, sur les
-              ondes, partout.
+              {{ t('media.presentation_radio.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -102,7 +97,8 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('media.presentation.compris') }}
+
           </button>
         </div>
       </div>
@@ -114,24 +110,26 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
-const fonctionnalites = [
+const { t } = useI18n()
+
+const fonctionnalites = computed(() => [
   {
     icone: 'radio',
-    titre: 'Écouter les radios',
-    texte: 'Stations nationales, locales et internationales, à écouter en direct depuis un simple lecteur audio.',
+    titre: t('media.presentation_radio.ecouter_titre'),
+    texte: t('media.presentation_radio.ecouter_texte'),
   },
   {
     icone: 'magnifying-glass',
-    titre: 'Explorer par territoire et genre',
-    texte: 'Filtrez les radios par territoire et par genre musical pour retrouver vos ondes africaines.',
+    titre: t('media.presentation_radio.explorer_titre'),
+    texte: t('media.presentation_radio.explorer_texte'),
   },
-]
+])
 
-const outils = [
-  'Écoute en direct',
-  'Streaming audio',
-  'Filtres par territoire & genre',
-]
+const outils = computed(() => [
+  t('media.presentation_radio.outil_direct'),
+  t('media.presentation_radio.outil_streaming'),
+  t('media.presentation_radio.outil_filtres'),
+])
 </script>
 
 <style scoped>

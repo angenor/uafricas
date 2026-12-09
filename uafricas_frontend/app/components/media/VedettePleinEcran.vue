@@ -15,6 +15,8 @@ const props = defineProps<{
   chargement?: boolean
 }>()
 
+const { t } = useI18n()
+
 const sonCoupe = ref(true)
 const enPause = ref(false)
 const lecteur = ref<{ lire: () => void, pause: () => void } | null>(null)
@@ -83,8 +85,8 @@ const lienDetail = computed(() =>
       <!-- État vide explicite : aucun programme publié à mettre en avant. -->
       <div v-else class="w-full h-full flex flex-col items-center justify-center gap-4 px-6 text-center">
         <font-awesome-icon :icon="['fas', 'tv']" class="text-4xl text-white/50" />
-        <p class="text-white/80 text-lg font-semibold">Aucun programme n'est encore diffusé</p>
-        <p class="text-white/60 text-sm">Les contenus apparaîtront ici dès leur publication.</p>
+        <p class="text-white/80 text-lg font-semibold">{{ t('media.vedette_plein_ecran.vide') }}</p>
+        <p class="text-white/60 text-sm">{{ t('media.vedette_plein_ecran.vide_conseil') }}</p>
       </div>
     </div>
 
@@ -110,7 +112,7 @@ const lienDetail = computed(() =>
           class="inline-flex items-center gap-1.5 rounded-sm bg-af-orange px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white"
         >
           <font-awesome-icon :icon="['fas', 'star']" class="text-[9px]" />
-          À la une
+          {{ t('media.vedette_plein_ecran.a_la_une') }}
         </span>
         <span v-if="programme.chaineNom" class="text-xs font-semibold uppercase tracking-[0.18em] text-white/90">
           {{ programme.chaineNom }}
@@ -133,11 +135,11 @@ const lienDetail = computed(() =>
           v-if="commandesDisponibles"
           type="button"
           class="inline-flex items-center gap-2 rounded-md bg-white text-black text-sm font-semibold px-5 py-2.5 hover:bg-white/85 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-          :aria-label="enPause ? 'Reprendre la lecture' : 'Mettre en pause'"
+          :aria-label="enPause ? t('media.lecteur.reprendre_lecture') : t('media.lecteur.mettre_en_pause')"
           @click="basculerLecture"
         >
           <font-awesome-icon :icon="['fas', enPause ? 'play' : 'pause']" />
-          {{ enPause ? 'Reprendre' : 'Pause' }}
+          {{ enPause ? t('media.lecteur.reprendre') : t('media.lecteur.pause') }}
         </button>
 
         <NuxtLink
@@ -146,7 +148,7 @@ const lienDetail = computed(() =>
           class="inline-flex items-center gap-2 rounded-md bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-5 py-2.5 hover:bg-white/30 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'circle-info']" />
-          En savoir plus
+          {{ t('commun.actions.en_savoir_plus') }}
         </NuxtLink>
       </div>
     </div>
@@ -157,7 +159,8 @@ const lienDetail = computed(() =>
       v-if="programme && commandesDisponibles"
       type="button"
       class="absolute bottom-40 sm:bottom-36 right-4 sm:right-10 lg:right-14 inline-flex items-center justify-center h-10 w-10 rounded-full bg-black/30 backdrop-blur-sm text-white ring-1 ring-white/50 hover:bg-white/15 hover:ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
-      :aria-label="sonCoupe ? 'Rétablir le son' : 'Couper le son'"
+      :aria-label="sonCoupe ? t('media.lecteur.retablir_son') : t('media.lecteur.couper_son')"
+
       :aria-pressed="!sonCoupe"
       @click="basculerSon"
     >

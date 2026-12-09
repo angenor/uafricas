@@ -1,27 +1,26 @@
 <template>
   <AfricansModale
     :model-value="modelValue"
-    titre="Défier un ami"
+    :titre="t('jeu.proposer_duel.titre')"
     icone="fa-solid fa-hand-fist"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <form id="form-proposer-duel" class="flex flex-col gap-5" @submit.prevent="envoyer">
       <p class="text-[14px]/[1.5] text-af-corps">
-        Vous jouez la même série, chacun quand il veut. Le résultat tombe quand vous avez joué tous
-        les deux.
+        {{ t('jeu.proposer_duel.intro') }}
       </p>
 
       <!-- Ami -->
       <div>
-        <p class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">Qui défier ?</p>
-        <p v-if="chargement" class="text-[14px]/[1.5] text-af-atone">Chargement de vos ami(e)s…</p>
+        <p class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.qui') }}</p>
+        <p v-if="chargement" class="text-[14px]/[1.5] text-af-atone">{{ t('jeu.proposer_duel.chargement_amis') }}</p>
         <p v-else-if="amis.length === 0" class="text-[14px]/[1.5] text-af-corps">
-          On ne défie qu'un ami ou une amie, et vous n'en avez pas encore.
+          {{ t('jeu.proposer_duel.aucun_ami') }}
           <NuxtLink to="/profil" class="font-bold text-af-chocolat underline-offset-2 hover:underline">
-            Trouver des membres
+            {{ t('jeu.proposer_duel.trouver_membres') }}
           </NuxtLink>
         </p>
-        <ul v-else class="flex max-h-56 flex-col gap-1 overflow-y-auto" role="radiogroup" aria-label="Ami à défier">
+        <ul v-else class="flex max-h-56 flex-col gap-1 overflow-y-auto" role="radiogroup" :aria-label="t('jeu.proposer_duel.ami_a_defier')">
           <li v-for="ami in amis" :key="ami.utilisateur.id">
             <label
               class="flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition"
@@ -44,13 +43,13 @@
       </div>
 
       <!-- Module -->
-      <AfricansChamp v-model="module" libelle="Sur quel module ?" type="select" obligatoire>
+      <AfricansChamp v-model="module" :libelle="t('jeu.proposer_duel.module')" type="select" obligatoire>
         <option v-for="m in modulesJouables" :key="m.code" :value="m.code">{{ m.libelle }}</option>
       </AfricansChamp>
 
       <!-- Mode -->
       <fieldset>
-        <legend class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">Comment ?</legend>
+        <legend class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.comment') }}</legend>
         <div class="flex flex-col gap-2">
           <label
             v-for="option in MODES"
@@ -73,14 +72,14 @@
         class="text-base font-bold text-af-chocolat transition hover:opacity-70"
         @click="$emit('update:modelValue', false)"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         icone="fa-solid fa-hand-fist"
         :desactive="!adversaireId || !module || envoi"
         @click="envoyer"
       >
-        Lancer le défi
+        {{ t('jeu.proposer_duel.lancer') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -104,6 +103,7 @@ const emit = defineEmits<{
   propose: [duel: DuelAPI & { sera_compte: boolean }]
 }>()
 
+const { t } = useI18n()
 const { listerAmis } = useAmis()
 const { listerModules } = useJeu()
 const { proposerDuel } = useDuels()
@@ -116,10 +116,10 @@ const chargement = ref(false)
 const envoi = ref(false)
 const erreur = ref('')
 const mode = ref<'differe' | 'direct'>('differe')
-const MODES = [
-  { valeur: 'differe' as const, titre: 'En différé', detail: 'chacun joue quand il veut, dans les 48 heures.' },
-  { valeur: 'direct' as const, titre: 'En direct', detail: 'au même moment, sur la même épreuve. Votre ami a quelques minutes pour accepter.' },
-]
+const MODES = computed(() => [
+  { valeur: 'differe' as const, titre: t('jeu.proposer_duel.modes.differe.titre'), detail: t('jeu.proposer_duel.modes.differe.detail') },
+  { valeur: 'direct' as const, titre: t('jeu.proposer_duel.modes.direct.titre'), detail: t('jeu.proposer_duel.modes.direct.detail') },
+])
 
 const modulesJouables = computed(() => modules.value.filter(m => m.disponible))
 
@@ -154,7 +154,7 @@ const envoyer = async () => {
     }
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Le défi n\'a pas pu être envoyé.')
+    erreur.value = messageErreurJeu(e, t('jeu.proposer_duel.echec'))
   }
   finally {
     envoi.value = false

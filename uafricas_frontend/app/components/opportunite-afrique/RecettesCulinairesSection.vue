@@ -64,6 +64,8 @@ const recettesFiltrees = computed(() => {
 // Pagination locale (grille 3 colonnes → 9 par page)
 const { page, totalPages, pageItems: recettesPage } = usePaginationLocale(recettesFiltrees, 9)
 
+const { t } = useI18n()
+
 // Navigation vers la page de détail dédiée
 const ouvrirDetail = (recette: RecetteCulinaireAPI) => {
   navigateTo(`/opportunite-afrique/${props.ficheId}/recettes/${recette.id}`)
@@ -107,7 +109,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
 
 <template>
   <AfricansAccordeon
-    titre="Recettes culinaires populaires"
+    :titre="t('opportunite.recettes.titre')"
     icone="fa-solid fa-utensils"
     :model-value="!replie"
     @update:model-value="replie = !$event"
@@ -116,14 +118,14 @@ const proposerRecette = () => ouvrirContribution('ajout')
       <div v-show="!replie">
         <div class="mb-6 flex flex-wrap items-center gap-3">
             <template v-if="zonesDisponibles.length">
-              <label for="filtre-zone-recette" class="sr-only">Filtrer par zone de consommation</label>
+              <label for="filtre-zone-recette" class="sr-only">{{ t('opportunite.recettes.filtrer_zone') }}</label>
             <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-atone" />
             <select
               id="filtre-zone-recette"
               v-model="zoneSelectionnee"
               class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
-              <option value="">Toutes les zones</option>
+              <option value="">{{ t('opportunite.recettes.toutes_zones') }}</option>
               <option v-for="zone in zonesDisponibles" :key="zone" :value="zone">{{ zone }}</option>
             </select>
             <button
@@ -132,13 +134,13 @@ const proposerRecette = () => ouvrirContribution('ajout')
               class="text-[14px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70 cursor-pointer"
               @click="zoneSelectionnee = ''"
             >
-              Réinitialiser
+              {{ t('commun.actions.reinitialiser') }}
             </button>
             </template>
 
             <AfricansBoutonIcone
               class="ml-auto"
-              libelle="Proposer une recette"
+              :libelle="t('opportunite.recettes.proposer')"
               icone="fa-solid fa-plus"
               @click="proposerRecette"
             />
@@ -152,7 +154,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
           v-else-if="recettes.length === 0"
           class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
         >
-          <p class="text-[14px]/[1.4] text-af-corps">Aucune recette pour l'instant.</p>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.recettes.aucune') }}</p>
         </div>
 
         <template v-else>
@@ -163,7 +165,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
             v-if="recettesFiltrees.length === 0"
             class="rounded-[10px] border border-af-bordure bg-white py-12 text-center"
           >
-            <p class="text-[14px]/[1.4] text-af-corps">Aucune recette pour cette zone.</p>
+            <p class="text-[14px]/[1.4] text-af-corps">{{ t('opportunite.recettes.aucune_zone') }}</p>
           </div>
 
           <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -222,13 +224,13 @@ const proposerRecette = () => ouvrirContribution('ajout')
                   v-if="recette.ingredients && recette.ingredients.length"
                   class="rounded-full bg-af-fond px-2 py-0.5 text-[12px]/[1.4] font-bold text-af-corps"
                 >
-                  {{ recette.ingredients.length }} ingrédient{{ recette.ingredients.length > 1 ? 's' : '' }}
+                  {{ t('opportunite.recettes.ingredients', recette.ingredients.length) }}
                 </span>
                 <span
                   v-if="recette.etapes_preparation && recette.etapes_preparation.length"
                   class="px-2 py-0.5 text-[11px] font-medium bg-orange-100 text-orange-800 rounded-full"
                 >
-                  {{ recette.etapes_preparation.length }} étape{{ recette.etapes_preparation.length > 1 ? 's' : '' }}
+                  {{ t('opportunite.recettes.etapes', recette.etapes_preparation.length) }}
                 </span>
               </div>
 
@@ -238,7 +240,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                 class="mt-3 flex items-start gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-3 py-2 text-[12px]/[1.4] text-af-live"
               >
                 <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                <span>Contribution suspendue : en cours de vérification par la modération.</span>
+                <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
               </div>
 
               <!-- Actions -->
@@ -249,7 +251,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                   @click="ouvrirDetail(recette)"
                 >
                   <font-awesome-icon :icon="['fas', 'eye']" class="w-3.5 h-3.5" />
-                  Détails
+                  {{ t('commun.general.details') }}
                 </button>
                 <template v-if="!recette.suspendu">
                   <button
@@ -258,7 +260,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                     @click="ouvrirContribution('edition', recette)"
                   >
                     <font-awesome-icon :icon="['fas', 'pen']" class="w-3 h-3" />
-                    Modifier
+                    {{ t('commun.actions.modifier') }}
                   </button>
                   <button
                     type="button"
@@ -266,7 +268,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
                     @click="ouvrirContribution('suppression', recette)"
                   >
                     <font-awesome-icon :icon="['fas', 'trash']" class="w-3 h-3" />
-                    Supprimer
+                    {{ t('commun.actions.supprimer') }}
                   </button>
                 </template>
                 <OpportuniteAfriqueContributionSignalerBouton

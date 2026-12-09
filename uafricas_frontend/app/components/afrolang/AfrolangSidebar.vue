@@ -4,7 +4,7 @@
     <div class="px-4 py-3 border-b border-gray-700">
       <h3 class="text-sm font-semibold text-white flex items-center gap-2">
         <font-awesome-icon :icon="['fas', 'users']" class="w-4 h-4 text-blue-400" />
-        Participants ({{ participants.length }})
+        {{ $t('afrolang.seance.sidebar.participants', { n: participants.length }) }}
       </h3>
     </div>
 
@@ -37,14 +37,14 @@
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
             <span class="text-sm text-white truncate">{{ participant.name }}</span>
-            <span v-if="participant.isLocal" class="text-[10px] text-blue-400">(vous)</span>
+            <span v-if="participant.isLocal" class="text-[10px] text-blue-400">{{ $t('afrolang.seance.vous_parentheses') }}</span>
           </div>
           <div class="flex items-center gap-1 mt-0.5">
             <span
               v-if="participant.isModerator"
               class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 font-medium"
             >
-              Modérateur
+              {{ $t('afrolang.participant.roles.moderateur') }}
             </span>
           </div>
         </div>
@@ -69,13 +69,13 @@
         v-if="participants.length === 0"
         class="text-center py-8 text-gray-500"
       >
-        <p class="text-sm">Aucun participant</p>
+        <p class="text-sm">{{ $t('afrolang.seance.sidebar.aucun') }}</p>
       </div>
     </div>
 
     <!-- Footer info -->
     <div class="px-4 py-2 border-t border-gray-700 text-xs text-gray-500 text-center">
-      Session {{ sessionId.substring(0, 8) }}...
+      {{ $t('afrolang.seance.sidebar.session', { id: sessionId.substring(0, 8) }) }}
     </div>
   </div>
 </template>

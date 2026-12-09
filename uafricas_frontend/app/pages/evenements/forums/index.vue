@@ -5,10 +5,10 @@
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-6 text-center select-none">
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-4xl font-bold transition-opacity duration-300 group-hover:opacity-0">
-            Forum
+            {{ t('evenements.forum.titre') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Préservons nos cultures les meilleures
+            {{ t('evenements.forums.hero_description') }}
           </p>
         </div>
       </div>
@@ -35,7 +35,7 @@
             @click="showCreateModal = true"
             class="text-custom-green border-2 border-custom-green px-4 py-2 my-2 rounded-md hover:scale-105 active:scale-95 transition-transform"
           >
-            Faire une publication
+            {{ t('evenements.forums.faire_publication') }}
           </button>
         </div>
 
@@ -54,10 +54,10 @@
             <font-awesome-icon icon="fa-solid fa-comments" />
           </div>
           <h3 class="text-xl font-semibold text-gray-500">
-            Aucune publication trouvée
+            {{ t('evenements.forums.aucune_publication') }}
           </h3>
           <p class="text-gray-400 mt-2">
-            Soyez le premier à partager votre savoir !
+            {{ t('evenements.forums.soyez_premier') }}
           </p>
         </div>
       </div>
@@ -76,8 +76,10 @@ import {
   type TypeForum
 } from '~/mocks/forums'
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Forums - Codification des valeurs | AfricanS'
+  title: () => t('evenements.forums.titre_page')
 })
 
 // Mock user

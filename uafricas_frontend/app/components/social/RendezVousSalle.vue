@@ -8,10 +8,11 @@ const emit = defineEmits<{ (e: 'fermer'): void }>()
 const { obtenirSalle } = useRendezVous()
 const { demanderOuverture } = useMessagerie()
 const config = useRuntimeConfig()
+const { t } = useI18n()
 
 type Etat = 'init' | 'attente' | 'connexion' | 'connecte' | 'parti' | 'echec'
 const etat = ref<Etat>('init')
-const messageEtat = ref('Préparation de la salle…')
+const messageEtat = ref(t('social.salle.preparation'))
 const microActif = ref(true)
 const cameraActive = ref(true)
 
@@ -42,16 +43,16 @@ const gererAppel = (call: MediaConnection) => {
   appelEnCours = call
   if (etat.value !== 'connecte') {
     etat.value = 'connexion'
-    messageEtat.value = 'Connexion en cours…'
+    messageEtat.value = t('social.salle.connexion')
   }
   call.on('stream', afficherFluxDistant)
   call.on('close', () => {
     etat.value = 'parti'
-    messageEtat.value = `${props.rdv.autre.prenom} a quitté la visioconférence.`
+    messageEtat.value = t('social.salle.a_quitte', { prenom: props.rdv.autre.prenom })
   })
   call.on('error', () => {
     etat.value = 'echec'
-    messageEtat.value = 'La connexion vidéo a échoué.'
+    messageEtat.value = t('social.salle.echec_video')
   })
 }
 
@@ -62,7 +63,7 @@ const demarrer = async () => {
   }
   catch (e) {
     etat.value = 'echec'
-    messageEtat.value = e instanceof Error ? e.message : 'La salle est indisponible.'
+    messageEtat.value = e instanceof Error ? e.message : t('social.salle.indisponible')
     return
   }
 
@@ -73,7 +74,7 @@ const demarrer = async () => {
   }
   catch {
     etat.value = 'echec'
-    messageEtat.value = "Impossible d'accéder à la caméra ou au micro. Vérifiez les autorisations du navigateur."
+    messageEtat.value = t('social.salle.acces_media_impossible')
     return
   }
 
@@ -91,7 +92,7 @@ const demarrer = async () => {
   peer = new PeerCtor(salle.mon_peer_id, opts)
 
   etat.value = 'attente'
-  messageEtat.value = `En attente que ${props.rdv.autre.prenom} rejoigne…`
+  messageEtat.value = t('social.salle.attente_rejoindre', { prenom: props.rdv.autre.prenom })
 
   peer.on('open', () => {
     // Tout participant répond aux appels entrants.
@@ -118,7 +119,7 @@ const demarrer = async () => {
     // 'peer-unavailable' : l'autre n'est pas encore présent → on continue d'attendre.
     if ((err as { type?: string })?.type === 'peer-unavailable') return
     etat.value = 'echec'
-    messageEtat.value = 'La connexion a échoué (réseau incompatible).'
+    messageEtat.value = t('social.salle.echec_reseau')
   })
 }
 
@@ -158,9 +159,9 @@ onBeforeUnmount(nettoyer)
     <header class="flex items-center justify-between px-4 py-3 text-white/90 shrink-0">
       <div class="min-w-0">
         <p class="font-semibold truncate">{{ rdv.sujet }}</p>
-        <p class="text-xs text-white/60 truncate">Avec {{ nomComplet }}</p>
+        <p class="text-xs text-white/60 truncate">{{ t('social.rdv.avec', { nom: nomComplet }) }}</p>
       </div>
-      <button type="button" class="p-2 hover:bg-white/10 rounded-lg transition" aria-label="Fermer" @click="quitter">
+      <button type="button" class="p-2 hover:bg-white/10 rounded-lg transition" :aria-label="t('commun.actions.fermer')" @click="quitter">
         <font-awesome-icon icon="fa-solid fa-xmark" class="text-xl" />
       </button>
     </header>
@@ -207,7 +208,7 @@ onBeforeUnmount(nettoyer)
           @click="ouvrirMessagerie"
         >
           <font-awesome-icon icon="fa-solid fa-comments" />
-          Ouvrir la messagerie
+          {{ t('social.salle.ouvrir_messagerie') }}
         </button>
       </div>
 
@@ -226,7 +227,7 @@ onBeforeUnmount(nettoyer)
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
         :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
-        :aria-label="microActif ? 'Couper le micro' : 'Activer le micro'"
+        :aria-label="microActif ? t('social.salle.couper_micro') : t('social.salle.activer_micro')"
         @click="basculerMicro"
       >
         <font-awesome-icon :icon="microActif ? 'fa-solid fa-microphone' : 'fa-solid fa-microphone-slash'" />
@@ -235,7 +236,7 @@ onBeforeUnmount(nettoyer)
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
         :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
-        :aria-label="cameraActive ? 'Couper la caméra' : 'Activer la caméra'"
+        :aria-label="cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
         @click="basculerCamera"
       >
         <font-awesome-icon :icon="cameraActive ? 'fa-solid fa-video' : 'fa-solid fa-video-slash'" />
@@ -243,7 +244,7 @@ onBeforeUnmount(nettoyer)
       <button
         type="button"
         class="w-14 h-12 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition"
-        aria-label="Quitter la visioconférence"
+        :aria-label="t('social.salle.quitter_visio')"
         @click="quitter"
       >
         <font-awesome-icon icon="fa-solid fa-phone-slash" />

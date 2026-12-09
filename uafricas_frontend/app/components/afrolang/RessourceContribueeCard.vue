@@ -19,6 +19,8 @@ const emit = defineEmits<{
 }>()
 
 const { resoudreUrl } = useAfrolangRessources()
+const { t } = useI18n()
+const { formaterDate, formaterNombre } = useFormatLocale()
 
 const peutSupprimer = computed(
   () =>
@@ -38,27 +40,26 @@ const iconeType = computed(() => {
 
 const libelleType = computed(() => {
   switch (props.ressource.type) {
-    case 'document': return 'Document'
-    case 'video_youtube': return 'Vidéo'
-    case 'lien_web': return 'Lien'
-    case 'accompagnateur': return 'Accompagnateur'
-    default: return 'Ressource'
+    case 'document': return t('afrolang.ressources.types.document')
+    case 'video_youtube': return t('afrolang.ressources.types.video')
+    case 'lien_web': return t('afrolang.ressources.types.lien')
+    case 'accompagnateur': return t('afrolang.ressources.types.accompagnateur')
+    default: return t('afrolang.ressources.types.ressource')
   }
 })
 
 const fichierUrlAbsolu = computed(() => resoudreUrl(props.ressource.fichier_url))
 
 const tailleFichierFormatee = computed(() => {
-  const t = props.ressource.fichier_taille_octets
-  if (!t) return null
-  if (t < 1024) return `${t} o`
-  if (t < 1024 * 1024) return `${(t / 1024).toFixed(1)} Ko`
-  return `${(t / (1024 * 1024)).toFixed(1)} Mo`
+  const taille = props.ressource.fichier_taille_octets
+  if (!taille) return null
+  if (taille < 1024) return t('afrolang.ressources.taille.octets', { n: taille })
+  if (taille < 1024 * 1024) return t('afrolang.ressources.taille.ko', { n: formaterNombre(taille / 1024, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })
+  return t('afrolang.ressources.taille.mo', { n: formaterNombre(taille / (1024 * 1024), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })
 })
 
 const dateFormatee = computed(() => {
-  const d = new Date(props.ressource.created_at)
-  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+  return formaterDate(props.ressource.created_at, { day: '2-digit', month: 'short', year: 'numeric' })
 })
 
 const embedYoutubeUrl = computed(() =>
@@ -71,16 +72,16 @@ const statutAccompagnateurBadge = computed(() => {
   const a = props.ressource.accompagnateur
   if (!a) return null
   switch (a.statut) {
-    case 'acceptee': return { libelle: 'Accepté', couleurs: 'bg-green-50 text-green-700 border-green-200' }
-    case 'en_attente': return { libelle: 'En attente', couleurs: 'bg-amber-50 text-amber-700 border-amber-200' }
-    case 'refusee': return { libelle: 'Refusé', couleurs: 'bg-red-50 text-red-700 border-red-200' }
-    case 'retiree': return { libelle: 'Retiré', couleurs: 'bg-gray-100 text-gray-700 border-gray-200' }
+    case 'acceptee': return { libelle: t('afrolang.ressources.statuts.acceptee'), couleurs: 'bg-green-50 text-green-700 border-green-200' }
+    case 'en_attente': return { libelle: t('commun.etats.en_attente'), couleurs: 'bg-amber-50 text-amber-700 border-amber-200' }
+    case 'refusee': return { libelle: t('afrolang.ressources.statuts.refusee'), couleurs: 'bg-red-50 text-red-700 border-red-200' }
+    case 'retiree': return { libelle: t('afrolang.ressources.statuts.retiree'), couleurs: 'bg-gray-100 text-gray-700 border-gray-200' }
     default: return null
   }
 })
 
 const onSupprimer = () => {
-  if (confirm(`Supprimer définitivement « ${props.ressource.titre} » ?`)) {
+  if (confirm(t('afrolang.ressources.confirmer_suppression', { titre: props.ressource.titre }))) {
     emit('supprime', props.ressource.id)
   }
 }
@@ -107,7 +108,7 @@ const onSupprimer = () => {
       <button v-if="peutSupprimer"
               type="button"
               class="text-gray-400 hover:text-red-600 transition-colors p-1.5 rounded-md hover:bg-red-50"
-              title="Supprimer"
+              :title="$t('commun.actions.supprimer')"
               @click="onSupprimer">
         <font-awesome-icon icon="fa-solid fa-trash" class="text-sm" />
       </button>
@@ -122,7 +123,7 @@ const onSupprimer = () => {
            rel="noopener"
            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-custom-chocolat text-white text-xs font-medium hover:bg-custom-chocolat/90 transition-colors">
           <font-awesome-icon icon="fa-solid fa-download" class="text-xs" />
-          Télécharger
+          {{ $t('commun.actions.telecharger') }}
         </a>
         <span v-if="tailleFichierFormatee" class="text-xs text-gray-500">{{ tailleFichierFormatee }}</span>
       </div>

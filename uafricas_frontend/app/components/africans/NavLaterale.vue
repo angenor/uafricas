@@ -7,7 +7,7 @@
        tiroir de la barre supérieure porte déjà ces sous-entrées en mobile. -->
   <nav
     class="af-nav flex gap-1 overflow-x-auto scrollbar-none py-2 lg:flex-col lg:overflow-visible lg:py-0"
-    aria-label="Navigation principale"
+    :aria-label="t('coquille.nav.aria_principale')"
   >
     <!-- Un univers et ses applications forment UN bloc : même fond, même
          arrondi, et un filet vertical aligné sur l'icône de l'univers qui
@@ -39,10 +39,10 @@
           :to="entree.vers ?? undefined"
           class="flex flex-1 items-center gap-4 rounded-lg px-4 py-[11px] text-base font-bold whitespace-nowrap"
           :class="!entree.vers && 'cursor-not-allowed'"
-          :title="entree.vers ? undefined : 'Route non encore rattachée'"
+          :title="entree.vers ? undefined : t('coquille.nav.route_non_rattachee')"
         >
           <font-awesome-icon :icon="entree.icone" class="size-6 shrink-0 text-lg" />
-          <span>{{ entree.libelle }}</span>
+          <span>{{ t(entree.cle) }}</span>
         </component>
 
         <!-- Le chevron reste, le survol n'existant ni au toucher ni au
@@ -55,7 +55,7 @@
           :class="estActive(entree) ? 'text-af-chocolat' : 'text-af-atone'"
           :aria-expanded="estDeplie(entree)"
           :aria-controls="`af-sous-nav-${identifiant(entree)}`"
-          :aria-label="`${estDeplie(entree) ? 'Replier' : 'Déplier'} les applications de ${entree.libelle}`"
+          :aria-label="estDeplie(entree) ? t('coquille.nav.replier', { univers: t(entree.cle) }) : t('coquille.nav.deplier', { univers: t(entree.cle) })"
           @click="basculer(entree)"
         >
           <font-awesome-icon
@@ -88,7 +88,7 @@
                 :class="sous.to === cibleLaPlusPrecise
                   ? 'bg-af-chocolat/[0.1] font-bold text-af-chocolat'
                   : 'text-af-corps hover:bg-af-chocolat/[0.07] hover:text-af-chocolat'"
-                :title="sous.description"
+                :title="t(`${sous.cle}.description`)"
               >
                 <!-- Repère posé SUR le filet : l'application courante se lit
                      dans la continuité de l'arborescence. -->
@@ -98,7 +98,7 @@
                   aria-hidden="true"
                 />
                 <font-awesome-icon :icon="sous.icon" class="size-4 shrink-0" />
-                <span class="truncate">{{ sous.label }}</span>
+                <span class="truncate">{{ t(`${sous.cle}.label`) }}</span>
               </NuxtLink>
             </li>
           </ul>
@@ -114,7 +114,7 @@
       icone="fa-solid fa-plus"
       class="mt-4 shrink-0 lg:w-full"
     >
-      Publier
+      {{ t('commun.actions.publier') }}
     </AfricansBouton>
   </nav>
 </template>
@@ -130,6 +130,7 @@ import { NAV_AFRICANS, type EntreeNav } from '~/utils/navigation-africans'
 const LienNuxt = resolveComponent('NuxtLink')
 
 const route = useRoute()
+const { t } = useI18n()
 
 const identifiant = (entree: EntreeNav) => entree.libelle.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 

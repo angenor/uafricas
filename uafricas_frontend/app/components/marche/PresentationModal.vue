@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -25,8 +25,8 @@
               <font-awesome-icon :icon="['fas', 'store']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Marché africain</h2>
-              <p class="text-white/90 text-sm">Le marché collaboratif de l'Afrique et de sa diaspora</p>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">{{ t('marche.presentation.titre') }}</h2>
+              <p class="text-white/90 text-sm">{{ t('marche.presentation.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,32 +34,28 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-af-corps leading-relaxed">
-            Le <strong class="text-af-encre">Marché africain</strong> est une place de marché en
-            ligne où l'Afrique, sa diaspora et les communautés afrodescendantes
-            <strong class="text-af-encre">achètent, vendent, échangent et s'entraident</strong>.
-            En reliant directement les producteurs, les PME et les acheteurs, il fait tourner le
-            commerce à l'intérieur du continent comme avec le reste du monde, et met en lumière
-            les produits, les savoir-faire et les marques de chez nous.
-          </p>
+          <i18n-t scope="global" keypath="marche.presentation.intro" tag="p" class="text-af-corps leading-relaxed">
+            <template #nom><strong class="text-af-encre">{{ t('marche.presentation.intro_nom') }}</strong></template>
+            <template #actions><strong class="text-af-encre">{{ t('marche.presentation.intro_actions') }}</strong></template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('marche.presentation.ce_que_vous_pouvez_faire') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
                 v-for="item in fonctionnalites"
-                :key="item.titre"
+                :key="item.cle"
                 class="flex gap-3 rounded-2xl border border-af-bordure bg-af-fond/60 p-4"
               >
                 <div class="w-10 h-10 rounded-lg bg-af-vert/10 text-af-vert flex items-center justify-center shrink-0">
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-af-encre text-sm">{{ item.titre }}</p>
-                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-af-encre text-sm">{{ t(`marche.presentation.fonctionnalites.${item.cle}.titre`) }}</p>
+                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ t(`marche.presentation.fonctionnalites.${item.cle}.texte`) }}</p>
                 </div>
               </div>
             </div>
@@ -68,7 +64,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('marche.presentation.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -77,7 +73,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat/5 text-af-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-af-vert" />
-                {{ outil }}
+                {{ t(`marche.presentation.outils.${outil}`) }}
               </span>
             </div>
           </div>
@@ -86,11 +82,10 @@
           <div class="rounded-2xl bg-af-vert/5 border border-af-vert/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-af-vert mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('marche.presentation.objectif_titre') }}
             </h3>
             <p class="text-af-corps text-sm leading-relaxed">
-              Faire grandir le commerce entre l'Afrique et sa diaspora, valoriser les savoir-faire
-              du continent, et soutenir les PME et les entrepreneurs locaux.
+              {{ t('marche.presentation.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -102,7 +97,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('marche.presentation.compris') }}
           </button>
         </div>
       </div>
@@ -114,34 +109,18 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Clés sous `marche.presentation.fonctionnalites.<cle>.{titre,texte}`
 const fonctionnalites = [
-  {
-    icone: 'store',
-    titre: 'Vendre produits et services',
-    texte: 'Mettez en avant ce que vous fabriquez ou proposez, et touchez toute la communauté.',
-  },
-  {
-    icone: 'right-left',
-    titre: 'Échanger et troquer',
-    texte: 'Troquez des biens entre membres, sans forcément passer par l\'argent.',
-  },
-  {
-    icone: 'hand-holding-heart',
-    titre: 'Donner et recevoir',
-    texte: 'Offrez des biens ou des ressources, ou trouvez le coup de pouce dont vous avez besoin.',
-  },
-  {
-    icone: 'handshake',
-    titre: 'Saisir des opportunités',
-    texte: 'Repérez des affaires et nouez des partenariats à travers le continent.',
-  },
+  { icone: 'store', cle: 'vendre' },
+  { icone: 'right-left', cle: 'echanger' },
+  { icone: 'hand-holding-heart', cle: 'donner' },
+  { icone: 'handshake', cle: 'opportunites' },
 ]
 
-const outils = [
-  'Marché dédié',
-  'Catalogue produits détaillé',
-  'Messagerie intégrée',
-]
+// Clés sous `marche.presentation.outils.<cle>`
+const outils = ['marche_dedie', 'catalogue', 'messagerie']
 </script>
 
 <style scoped>

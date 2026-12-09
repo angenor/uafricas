@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type FormationAPI, getTypeLabel, formatDateFormation } from '~/composables/useFormations'
+import { type FormationAPI, useLibellesFormation } from '~/composables/useFormations'
 
 /**
  * Muniversa : porté sur le gabarit de la refonte.
@@ -13,12 +13,15 @@ import { type FormationAPI, getTypeLabel, formatDateFormation } from '~/composab
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { getTypeLabel, formatDateFormation } = useLibellesFormation()
+
 useHead({
-  title: 'Muniversa : Institut universitaire pour le développement de l\'Afrique | AfricanS',
+  title: () => t('universite.accueil.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: "Vulgariser des formations de masse sur les enjeux du développement et de la gouvernance en Afrique.",
+      content: () => t('universite.accueil.meta_description'),
     }],
 })
 
@@ -42,18 +45,18 @@ const formationsRecentes = ref<FormationAPI[]>([])
  *  `/universite/gouvernance`. */
 const SECTIONS = [
   {
-    titre: 'Facultés',
-    description: "Découvrez nos facultés partenaires et leurs programmes d'excellence.",
+    titre: 'universite.accueil.sections.facultes_titre',
+    description: 'universite.accueil.sections.facultes_description',
     icone: 'fa-solid fa-building-columns',
     vers: '/universite/facultes',
-    action: 'Explorer les facultés',
+    action: 'universite.accueil.sections.facultes_action',
   },
   {
-    titre: 'Formations',
-    description: 'MOOC, ateliers et concertations pour développer vos compétences.',
+    titre: 'universite.accueil.sections.formations_titre',
+    description: 'universite.accueil.sections.formations_description',
     icone: 'fa-solid fa-book-open',
     vers: '/universite/formations',
-    action: 'Voir les formations',
+    action: 'universite.accueil.voir_formations',
   }]
 
 const chargerDonnees = async () => {
@@ -92,9 +95,9 @@ onMounted(() => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Muniversa"
-        sous-titre="Institut universitaire pour le développement de l'Afrique"
+        :sous-titre="t('universite.decouverte.sous_titre')"
         image="/images/education.png"
-        aide="C'est quoi Muniversa ?"
+:aide="t('universite.accueil.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -103,7 +106,7 @@ onMounted(() => {
       <AfricansFilAriane :segments="[{ libelle: 'Muniversa' }]">
         <template #action>
           <AfricansBouton icone="fa-solid fa-book-open" vers="/universite/formations">
-            Voir les formations
+            {{ t('universite.accueil.voir_formations') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -118,10 +121,10 @@ onMounted(() => {
           class="group flex flex-col gap-2 rounded-[10px] border border-af-bordure bg-white p-6 transition hover:border-af-chocolat"
         >
           <font-awesome-icon :icon="section.icone" class="size-8 text-af-chocolat transition group-hover:scale-110" />
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ section.titre }}</h2>
-          <p class="text-[14px]/[1.4] text-af-corps">{{ section.description }}</p>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t(section.titre) }}</h2>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ t(section.description) }}</p>
           <span class="mt-auto flex items-center gap-2 pt-2 text-[14px]/[1.4] font-bold text-af-chocolat">
-            {{ section.action }}
+            {{ t(section.action) }}
             <font-awesome-icon icon="fa-solid fa-arrow-right" class="transition group-hover:translate-x-1" />
           </span>
         </NuxtLink>
@@ -130,7 +133,7 @@ onMounted(() => {
       <section class="flex flex-col gap-5">
         <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
           <font-awesome-icon icon="fa-solid fa-calendar-days" class="size-6" />
-          Formations à venir
+          {{ t('universite.accueil.a_venir') }}
         </h2>
 
         <!-- Chargement : squelettes aux dimensions réelles des cartes. -->
@@ -176,7 +179,7 @@ onMounted(() => {
                 </span>
                 <span class="flex items-center gap-1.5">
                   <font-awesome-icon icon="fa-solid fa-users" />
-                  {{ formation.nombre_inscrits }} inscrit{{ formation.nombre_inscrits > 1 ? 's' : '' }}
+                  {{ t('universite.accueil.inscrits', formation.nombre_inscrits) }}
                 </span>
               </p>
             </div>
@@ -185,9 +188,9 @@ onMounted(() => {
 
         <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
-          <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune formation à venir pour le moment</p>
+          <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.accueil.aucune_titre') }}</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-            Les prochaines sessions apparaîtront ici dès leur ouverture.
+            {{ t('universite.accueil.aucune_texte') }}
           </p>
         </div>
       </section>
@@ -198,22 +201,22 @@ onMounted(() => {
       <JeuPanneauConcours rattachement="muniversa" />
       <!-- Les quatre compteurs viennent d'un endpoint dédié qui les agrège côté
            serveur : ils portent sur tout le fonds, pas sur ce qui est affiché. -->
-      <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
+      <AfricansPanneau :titre="t('universite.accueil.stats.titre')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">
-            <dt class="text-[14px]/[1.4] font-bold">Facultés partenaires</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('universite.accueil.stats.facultes') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ stats.nombreFacultes }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Formations disponibles</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('universite.accueil.stats.formations') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ stats.nombreFormationsOuvertes }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Apprenants inscrits</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('universite.accueil.stats.apprenants') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ stats.nombreInscritsTotal }}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3">
-            <dt class="text-[14px]/[1.4] font-bold">Territoires représentés</dt>
+            <dt class="text-[14px]/[1.4] font-bold">{{ t('universite.accueil.stats.territoires') }}</dt>
             <dd class="text-[14px]/[1.4] font-bold text-af-chocolat">{{ stats.nombrePays }}</dd>
           </div>
         </dl>

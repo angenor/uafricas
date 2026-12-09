@@ -10,7 +10,10 @@ import type {
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Mes amis | AfricanS' })
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
+useHead({ title: () => t('social.amis.titre_page') })
 
 const {
   listerDemandesRecues,
@@ -47,11 +50,11 @@ const rechercheAmis = ref('')
 const confirmation = ref<{ action: 'retirer' | 'bloquer', membre: MembreLightAPI } | null>(null)
 
 const onglets = computed(() => [
-  { id: 'amis' as const, label: 'Amis', icon: 'fa-solid fa-user-check', badge: amis.value.length },
-  { id: 'recues' as const, label: 'Demandes reçues', icon: 'fa-solid fa-user-clock', badge: demandes.value.length },
-  { id: 'envoyees' as const, label: 'Demandes envoyées', icon: 'fa-solid fa-paper-plane', badge: envoyees.value.length },
-  { id: 'bloques' as const, label: 'Bloqués', icon: 'fa-solid fa-ban', badge: bloques.value.length },
-  { id: 'notifications' as const, label: 'Notifications', icon: 'fa-solid fa-bell', badge: notifications.value.filter(n => !n.lu).length },
+  { id: 'amis' as const, label: t('social.amis.onglets.amis'), icon: 'fa-solid fa-user-check', badge: amis.value.length },
+  { id: 'recues' as const, label: t('social.amis.onglets.recues'), icon: 'fa-solid fa-user-clock', badge: demandes.value.length },
+  { id: 'envoyees' as const, label: t('social.amis.onglets.envoyees'), icon: 'fa-solid fa-paper-plane', badge: envoyees.value.length },
+  { id: 'bloques' as const, label: t('social.amis.onglets.bloques'), icon: 'fa-solid fa-ban', badge: bloques.value.length },
+  { id: 'notifications' as const, label: t('social.amis.onglets.notifications'), icon: 'fa-solid fa-bell', badge: notifications.value.filter(n => !n.lu).length },
 ])
 
 /** L'onglet retenu, nommé dans la barre de contexte : les onglets ayant quitté
@@ -68,13 +71,13 @@ const initiaux = (prenom: string, nom: string): string =>
   `${prenom?.charAt(0)?.toUpperCase() || ''}${nom?.charAt(0)?.toUpperCase() || ''}`
 
 const dateFormatee = (iso: string): string =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  formaterDate(iso)
 
 const libelleNotification = (n: NotificationSocialeAPI): string => {
-  const acteur = n.acteur ? `${n.acteur.prenom} ${n.acteur.nom}` : 'Un membre'
+  const acteur = n.acteur ? `${n.acteur.prenom} ${n.acteur.nom}` : t('social.amis.un_membre')
   return n.type === 'demande_recue'
-    ? `${acteur} vous a envoyé une demande d'amitié.`
-    : `${acteur} a accepté votre demande d'amitié.`
+    ? t('social.amis.notif_demande_recue', { acteur })
+    : t('social.amis.notif_demande_acceptee', { acteur })
 }
 
 // ── Chargement ──
@@ -179,7 +182,7 @@ onMounted(charger)
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Mes ami(e)s' }]"
+        :segments="[{ libelle: t('social.amis.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('social.amis.titre') }]"
       >
         <template #centre>
           <p class="text-base font-bold text-af-encre">{{ ongletCourant.label }}</p>
@@ -189,9 +192,9 @@ onMounted(charger)
 
     <div class="flex flex-col gap-6">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mes ami(e)s</h1>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('social.amis.titre') }}</h1>
         <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-          Gérez vos amitiés, vos demandes et les membres que vous avez bloqués.
+          {{ t('social.amis.intro') }}
         </p>
       </header>
 
@@ -213,7 +216,7 @@ onMounted(charger)
                 <input
                   v-model="rechercheAmis"
                   type="search"
-                  placeholder="Rechercher un ami…"
+                  :placeholder="t('social.amis.rechercher_placeholder')"
                   class="w-full rounded-lg border border-af-bordure pl-9 pr-3 py-2.5 text-sm bg-af-fond focus:bg-white focus:ring-2 focus:ring-af-vert focus:border-transparent transition"
                 />
               </div>
@@ -223,9 +226,9 @@ onMounted(charger)
               <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mx-auto mb-4">
                 <font-awesome-icon icon="fa-solid fa-users" class="text-2xl text-af-atone-2" />
               </div>
-              <p class="text-af-atone text-sm">Vous n'avez pas encore d'amis. Faites-vous des amis depuis l'annuaire !</p>
+              <p class="text-af-atone text-sm">{{ t('social.amis.vide_amis') }}</p>
               <NuxtLink to="/profil" class="inline-block mt-3 text-sm font-semibold text-af-chocolat hover:underline">
-                Parcourir les membres
+                {{ t('social.amis.parcourir_membres') }}
               </NuxtLink>
             </div>
 
@@ -247,7 +250,7 @@ onMounted(charger)
                     {{ a.utilisateur.prenom }} {{ a.utilisateur.nom }}
                   </NuxtLink>
                   <p v-if="a.utilisateur.fonction" class="text-xs text-af-atone truncate">{{ a.utilisateur.fonction }}</p>
-                  <p class="text-xs text-af-atone-2 mt-0.5">Amis depuis le {{ dateFormatee(a.ami_depuis) }}</p>
+                  <p class="text-xs text-af-atone-2 mt-0.5">{{ t('social.amis.amis_depuis', { date: dateFormatee(a.ami_depuis) }) }}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button
@@ -257,7 +260,7 @@ onMounted(charger)
                     @click="demanderConfirmation('retirer', a.utilisateur)"
                   >
                     <font-awesome-icon icon="fa-solid fa-user-xmark" />
-                    Retirer
+                    {{ t('commun.actions.retirer') }}
                   </button>
                   <button
                     type="button"
@@ -266,7 +269,7 @@ onMounted(charger)
                     @click="demanderConfirmation('bloquer', a.utilisateur)"
                   >
                     <font-awesome-icon icon="fa-solid fa-ban" />
-                    Bloquer
+                    {{ t('social.amis.bloquer') }}
                   </button>
                 </div>
               </li>
@@ -279,7 +282,7 @@ onMounted(charger)
               <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mx-auto mb-4">
                 <font-awesome-icon icon="fa-solid fa-inbox" class="text-2xl text-af-atone-2" />
               </div>
-              <p class="text-af-atone text-sm">Aucune demande d'amitié en attente.</p>
+              <p class="text-af-atone text-sm">{{ t('social.amis.vide_recues') }}</p>
             </div>
 
             <ul v-else class="divide-y divide-gray-100">
@@ -310,7 +313,7 @@ onMounted(charger)
                     @click="accepter(d.demande_id)"
                   >
                     <font-awesome-icon icon="fa-solid fa-user-check" />
-                    Accepter
+                    {{ t('social.amis.accepter') }}
                   </button>
                   <button
                     type="button"
@@ -319,7 +322,7 @@ onMounted(charger)
                     @click="refuser(d.demande_id)"
                   >
                     <font-awesome-icon icon="fa-solid fa-user-xmark" />
-                    Refuser
+                    {{ t('social.amis.refuser') }}
                   </button>
                 </div>
               </li>
@@ -332,7 +335,7 @@ onMounted(charger)
               <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mx-auto mb-4">
                 <font-awesome-icon icon="fa-solid fa-paper-plane" class="text-2xl text-af-atone-2" />
               </div>
-              <p class="text-af-atone text-sm">Aucune demande envoyée en attente.</p>
+              <p class="text-af-atone text-sm">{{ t('social.amis.vide_envoyees') }}</p>
             </div>
 
             <ul v-else class="divide-y divide-gray-100">
@@ -353,7 +356,7 @@ onMounted(charger)
                     {{ d.destinataire.prenom }} {{ d.destinataire.nom }}
                   </NuxtLink>
                   <p v-if="d.destinataire.fonction" class="text-xs text-af-atone truncate">{{ d.destinataire.fonction }}</p>
-                  <p class="text-xs text-af-atone-2 mt-0.5">Envoyée le {{ dateFormatee(d.created_at) }}</p>
+                  <p class="text-xs text-af-atone-2 mt-0.5">{{ t('social.amis.envoyee_le', { date: dateFormatee(d.created_at) }) }}</p>
                 </div>
                 <button
                   type="button"
@@ -362,7 +365,7 @@ onMounted(charger)
                   @click="annuler(d.demande_id)"
                 >
                   <font-awesome-icon icon="fa-solid fa-xmark" />
-                  Annuler
+                  {{ t('commun.actions.annuler') }}
                 </button>
               </li>
             </ul>
@@ -374,7 +377,7 @@ onMounted(charger)
               <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mx-auto mb-4">
                 <font-awesome-icon icon="fa-solid fa-ban" class="text-2xl text-af-atone-2" />
               </div>
-              <p class="text-af-atone text-sm">Vous n'avez bloqué aucun membre.</p>
+              <p class="text-af-atone text-sm">{{ t('social.amis.vide_bloques') }}</p>
             </div>
 
             <ul v-else class="divide-y divide-gray-100">
@@ -392,7 +395,7 @@ onMounted(charger)
                 </div>
                 <div class="flex-1 min-w-0">
                   <p class="font-semibold text-af-corps truncate">{{ b.utilisateur.prenom }} {{ b.utilisateur.nom }}</p>
-                  <p class="text-xs text-af-atone-2 mt-0.5">Bloqué le {{ dateFormatee(b.depuis) }}</p>
+                  <p class="text-xs text-af-atone-2 mt-0.5">{{ t('social.amis.bloque_le', { date: dateFormatee(b.depuis) }) }}</p>
                 </div>
                 <button
                   type="button"
@@ -401,7 +404,7 @@ onMounted(charger)
                   @click="debloquerMembre(b.utilisateur.id)"
                 >
                   <font-awesome-icon icon="fa-solid fa-user-check" />
-                  Débloquer
+                  {{ t('social.amis.debloquer') }}
                 </button>
               </li>
             </ul>
@@ -413,7 +416,7 @@ onMounted(charger)
               <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mx-auto mb-4">
                 <font-awesome-icon icon="fa-solid fa-bell" class="text-2xl text-af-atone-2" />
               </div>
-              <p class="text-af-atone text-sm">Aucune notification.</p>
+              <p class="text-af-atone text-sm">{{ t('social.amis.vide_notifications') }}</p>
             </div>
 
             <ul v-else class="divide-y divide-gray-100">
@@ -442,8 +445,8 @@ onMounted(charger)
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Mes relations" icone="fa-solid fa-user-group">
-        <nav class="flex flex-col gap-1" aria-label="Sections de mes ami(e)s">
+      <AfricansPanneau :titre="t('social.amis.mes_relations')" icone="fa-solid fa-user-group">
+        <nav class="flex flex-col gap-1" :aria-label="t('social.amis.sections_aria')">
           <button
             v-for="tab in onglets"
             :key="tab.id"
@@ -484,14 +487,14 @@ onMounted(charger)
             <font-awesome-icon :icon="confirmation.action === 'bloquer' ? 'fa-solid fa-ban' : 'fa-solid fa-user-xmark'" class="text-xl" />
           </div>
           <h3 class="text-center text-lg font-bold text-af-encre">
-            {{ confirmation.action === 'bloquer' ? 'Bloquer ce membre ?' : 'Retirer cet ami ?' }}
+            {{ confirmation.action === 'bloquer' ? t('social.amis.confirmer_bloquer_titre') : t('social.amis.confirmer_retirer_titre') }}
           </h3>
           <p class="text-center text-sm text-af-atone mt-2">
             <template v-if="confirmation.action === 'bloquer'">
-              {{ confirmation.membre.prenom }} {{ confirmation.membre.nom }} ne pourra plus vous contacter ni vous envoyer de demande. Votre amitié et vos demandes en cours seront supprimées.
+              {{ t('social.amis.confirmer_bloquer_texte', { nom: `${confirmation.membre.prenom} ${confirmation.membre.nom}` }) }}
             </template>
             <template v-else>
-              Vous ne serez plus amis avec {{ confirmation.membre.prenom }} {{ confirmation.membre.nom }}. Votre conversation sera conservée mais verrouillée.
+              {{ t('social.amis.confirmer_retirer_texte', { nom: `${confirmation.membre.prenom} ${confirmation.membre.nom}` }) }}
             </template>
           </p>
           <div class="flex gap-3 mt-6">
@@ -500,7 +503,7 @@ onMounted(charger)
               class="flex-1 px-4 py-2.5 text-sm font-semibold text-af-corps bg-af-fond rounded-lg hover:bg-af-bordure transition"
               @click="confirmation = null"
             >
-              Annuler
+              {{ t('commun.actions.annuler') }}
             </button>
             <button
               type="button"
@@ -509,7 +512,7 @@ onMounted(charger)
               :class="confirmation.action === 'bloquer' ? 'bg-af-live hover:opacity-90' : 'bg-af-chocolat hover:shadow-md'"
               @click="confirmerAction"
             >
-              {{ confirmation.action === 'bloquer' ? 'Bloquer' : 'Retirer' }}
+              {{ confirmation.action === 'bloquer' ? t('social.amis.bloquer') : t('commun.actions.retirer') }}
             </button>
           </div>
         </div>

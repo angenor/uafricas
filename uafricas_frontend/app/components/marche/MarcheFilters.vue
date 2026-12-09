@@ -2,12 +2,12 @@
   <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
     <h3 class="font-semibold text-af-encre mb-6 flex items-center gap-2">
       <font-awesome-icon :icon="['fas', 'filter']" class="w-4 h-4 text-af-vert" />
-      Filtres
+      {{ $t('marche.filtres.titre') }}
     </h3>
 
     <!-- Type d'échange -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-af-corps mb-3">Type d'échange</h4>
+      <h4 class="text-sm font-medium text-af-corps mb-3">{{ $t('marche.filtres.type_echange') }}</h4>
       <div class="space-y-2">
         <label
           v-for="type in typesEchange"
@@ -22,7 +22,7 @@
               @change="toggleType(type.value)"
               class="w-4 h-4 text-af-vert border-af-bordure rounded focus:ring-3 focus:ring-af-vert"
             />
-            <span class="text-af-corps group-hover:text-af-encre">{{ type.label }}</span>
+            <span class="text-af-corps group-hover:text-af-encre">{{ $t(type.label) }}</span>
           </div>
           <span class="text-xs text-af-atone-2 bg-af-fond px-2 py-0.5 rounded-full">
             {{ getCountForType(type.value) }}
@@ -36,14 +36,14 @@
 
     <!-- Fourchette de prix -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-af-corps mb-3">Fourchette de prix (FCFA)</h4>
+      <h4 class="text-sm font-medium text-af-corps mb-3">{{ $t('marche.filtres.fourchette_prix_fcfa') }}</h4>
       <div class="flex gap-2">
         <div class="flex-1">
           <input
             type="number"
             :value="modelValue.prixMin ?? ''"
             @input="updatePrixMin"
-            placeholder="Min"
+            :placeholder="$t('marche.filtres.min')"
             min="0"
             class="w-full px-3 py-2 text-sm border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-af-vert"
           />
@@ -54,7 +54,7 @@
             type="number"
             :value="modelValue.prixMax ?? ''"
             @input="updatePrixMax"
-            placeholder="Max"
+            :placeholder="$t('marche.filtres.max')"
             min="0"
             class="w-full px-3 py-2 text-sm border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-af-vert"
           />
@@ -67,15 +67,15 @@
 
     <!-- Tri -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-af-corps mb-3">Trier par</h4>
+      <h4 class="text-sm font-medium text-af-corps mb-3">{{ $t('marche.filtres.trier_par') }}</h4>
       <select
         :value="modelValue.tri"
         @change="updateTri"
         class="w-full px-3 py-2 text-sm border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-af-vert bg-white"
       >
-        <option value="recent">Plus récent</option>
-        <option value="price-asc">Prix croissant</option>
-        <option value="price-desc">Prix décroissant</option>
+        <option value="recent">{{ $t('marche.filtres.tri_recent') }}</option>
+        <option value="price-asc">{{ $t('marche.filtres.tri_prix_asc') }}</option>
+        <option value="price-desc">{{ $t('marche.filtres.tri_prix_desc') }}</option>
       </select>
     </div>
 
@@ -85,7 +85,7 @@
       class="w-full py-2.5 text-sm font-medium text-af-corps bg-af-fond rounded-lg hover:bg-af-bordure transition-colors flex items-center justify-center gap-2"
     >
       <font-awesome-icon :icon="['fas', 'rotate-left']" class="w-3 h-3" />
-      Réinitialiser les filtres
+      {{ $t('marche.filtres.reinitialiser') }}
     </button>
   </div>
 </template>

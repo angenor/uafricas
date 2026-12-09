@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -25,8 +25,8 @@
               <font-awesome-icon :icon="['fas', 'book-open']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Bibliothèque Numérique</h2>
-              <p class="text-white/90 text-sm">Toute la connaissance sur l'Afrique, à portée de clic</p>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">{{ t('bibliotheque.accueil.numerique.titre') }}</h2>
+              <p class="text-white/90 text-sm">{{ t('bibliotheque.numerique.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,19 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            <strong class="text-gray-900">NuMeTech</strong> rassemble les travaux qui font avancer
-            la connaissance sur l'Afrique&nbsp;: mémoires, thèses, études, rapports et publications.
-            L'idée est simple&nbsp;: rendre ces ressources
-            <strong class="text-gray-900">faciles à trouver, à lire et à télécharger</strong>, pour que
-            la recherche africaine et sur l'Afrique profite au plus grand nombre.
-          </p>
+          <i18n-t scope="global" keypath="bibliotheque.decouverte.librafrica.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque>
+              <strong class="text-gray-900">NuMeTech</strong>
+            </template>
+            <template #faciles>
+              <strong class="text-gray-900">{{ t('bibliotheque.decouverte.librafrica.faciles') }}</strong>
+            </template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('bibliotheque.decouverte.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -57,8 +58,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -67,7 +68,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('bibliotheque.decouverte.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -76,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -85,11 +86,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('bibliotheque.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Élargir l'accès à la connaissance, valoriser la recherche africaine et sur l'Afrique,
-              et faire circuler largement les savoirs stratégiques et les travaux de référence.
+              {{ t('bibliotheque.decouverte.librafrica.objectif') }}
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('bibliotheque.decouverte.compris') }}
           </button>
         </div>
       </div>
@@ -113,35 +113,38 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Titres, textes et outils : CLÉS i18n traduites à l'affichage.
 const fonctionnalites = [
   {
     icone: 'file-lines',
-    titre: 'Publier vos travaux',
-    texte: 'Déposez mémoires, thèses, rapports, études et articles avec les informations sur l\'auteur.',
+    titre: 'bibliotheque.decouverte.librafrica.fonctionnalites.publier_titre',
+    texte: 'bibliotheque.decouverte.librafrica.fonctionnalites.publier_texte',
   },
   {
     icone: 'book-open',
-    titre: 'Lire en ligne',
-    texte: 'Consultez les documents directement depuis votre navigateur, sans rien installer.',
+    titre: 'bibliotheque.decouverte.librafrica.fonctionnalites.lire_titre',
+    texte: 'bibliotheque.decouverte.librafrica.fonctionnalites.lire_texte',
   },
   {
     icone: 'magnifying-glass',
-    titre: 'Rechercher facilement',
-    texte: 'Retrouvez la bonne ressource grâce à la recherche par titre et au filtre par type de document.',
+    titre: 'bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_titre',
+    texte: 'bibliotheque.decouverte.librafrica.fonctionnalites.rechercher_texte',
   },
   {
     icone: 'download',
-    titre: 'Télécharger',
-    texte: 'Récupérez les fichiers lorsque l\'auteur l\'autorise.',
+    titre: 'bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_titre',
+    texte: 'bibliotheque.decouverte.librafrica.fonctionnalites.telecharger_texte',
   },
 ]
 
 const outils = [
-  'Bibliothèque numérique',
-  'Moteur de recherche',
-  'Lecture en ligne',
-  'Téléchargement sécurisé',
-  'Gestion documentaire',
+  'bibliotheque.decouverte.librafrica.outils.bibliotheque',
+  'bibliotheque.decouverte.librafrica.outils.moteur',
+  'bibliotheque.decouverte.librafrica.outils.lecture',
+  'bibliotheque.decouverte.librafrica.outils.telechargement',
+  'bibliotheque.decouverte.librafrica.outils.gestion',
 ]
 </script>
 

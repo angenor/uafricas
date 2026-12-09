@@ -15,6 +15,7 @@ const emit = defineEmits<{
 
 // ─── État ─────────────────────────────────────────────────────────────────
 
+const { t } = useI18n()
 const { listerPersonnes } = useArbreGenealogique()
 
 const personnes = ref<PersonneListe['personnes']>([])
@@ -54,23 +55,23 @@ const personnesFiltrees = computed(() => {
   })
 })
 
-const typesLien: { valeur: TypeLien; libelle: string }[] = [
-  { valeur: 'pere', libelle: 'Père' },
-  { valeur: 'mere', libelle: 'Mère' },
-  { valeur: 'parent', libelle: 'Parent (non précisé)' },
-  { valeur: 'conjoint', libelle: 'Conjoint(e)' },
-]
+const typesLien = computed<{ valeur: TypeLien; libelle: string }[]>(() => [
+  { valeur: 'pere', libelle: t('arbre.lien.pere') },
+  { valeur: 'mere', libelle: t('arbre.lien.mere') },
+  { valeur: 'parent', libelle: t('arbre.lien.parent_non_precise') },
+  { valeur: 'conjoint', libelle: t('arbre.lien.conjoint') },
+])
 
 // ─── Soumission ────────────────────────────────────────────────────────────
 
 function soumettre() {
   erreurApi.value = ''
   if (!rattachementCibleId.value) {
-    erreurApi.value = 'Veuillez sélectionner une personne'
+    erreurApi.value = t('arbre.lien_form.selectionner_personne')
     return
   }
   if (!typeLien.value) {
-    erreurApi.value = 'Veuillez choisir un type de lien'
+    erreurApi.value = t('arbre.lien_form.choisir_type')
     return
   }
 
@@ -94,16 +95,16 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
     <!-- Recherche + sélection de la personne cible -->
     <div>
       <label class="block text-sm font-semibold text-stone-700 mb-1">
-        Relier avec <span class="text-red-500">*</span>
+        {{ t('arbre.lien_form.relier_avec') }} <span class="text-red-500">*</span>
       </label>
       <input
         v-model="recherchePersonne"
         type="text"
-        placeholder="Rechercher une personne…"
+        :placeholder="t('arbre.lien_form.rechercher_personne')"
         class="w-full px-3 py-2 border border-stone-300 rounded-lg text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50 mb-2"
       />
       <div v-if="chargementPersonnes" class="text-sm text-stone-400 text-center py-4">
-        Chargement des personnes…
+        {{ t('arbre.lien_form.chargement_personnes') }}
       </div>
       <div
         v-else
@@ -127,7 +128,7 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
           </span>
         </label>
         <div v-if="personnesFiltrees.length === 0" class="text-sm text-stone-400 text-center py-4">
-          Aucune personne trouvée
+          {{ t('arbre.lien_form.aucune_personne') }}
         </div>
       </div>
     </div>
@@ -135,7 +136,7 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
     <!-- Type de lien -->
     <div>
       <label class="block text-sm font-semibold text-stone-700 mb-1">
-        Type de lien <span class="text-red-500">*</span>
+        {{ t('arbre.lien_form.type_lien') }} <span class="text-red-500">*</span>
       </label>
       <div class="grid grid-cols-2 gap-2">
         <label
@@ -159,15 +160,15 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
         :disabled="loading"
         class="flex-1 py-2.5 bg-custom-chocolat text-white font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
       >
-        <span v-if="loading">Création…</span>
-        <span v-else>Créer le lien</span>
+        <span v-if="loading">{{ t('arbre.lien_form.creation') }}</span>
+        <span v-else>{{ t('arbre.lien_form.creer_lien') }}</span>
       </button>
       <button
         type="button"
         class="px-4 py-2.5 border border-stone-300 text-stone-700 font-semibold rounded-lg hover:bg-stone-50 transition-colors"
         @click="emit('annuler')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
     </div>
   </form>

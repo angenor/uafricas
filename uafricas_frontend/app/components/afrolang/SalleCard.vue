@@ -23,7 +23,7 @@
       <div v-if="salle.sessions_en_cours > 0" class="absolute top-3 right-3">
         <span class="bg-red-500 text-white px-2 py-0.5 rounded-full text-[11px] font-medium flex items-center gap-1 animate-pulse">
           <font-awesome-icon :icon="['fas', 'circle']" class="w-1.5 h-1.5" />
-          {{ salle.sessions_en_cours }} en direct
+          {{ $t('afrolang.salle_carte.en_direct', { n: salle.sessions_en_cours }) }}
         </span>
       </div>
 
@@ -45,17 +45,17 @@
     <div class="p-3">
       <!-- Description courte -->
       <p class="text-gray-600 text-xs line-clamp-2 mb-3">
-        {{ salle.description || 'Salle de visioconférence pour l\'apprentissage linguistique' }}
+        {{ salle.description || $t('afrolang.salle_carte.description_defaut') }}
       </p>
 
       <!-- Pays d'origine (feature 001-afrolang-pays-origine) -->
       <div
         v-if="paysAffiches.length > 0"
         class="mb-3"
-        :aria-label="`Territoire d'origine : ${tooltipPays}`"
+        :aria-label="$t('afrolang.salle_carte.territoire_origine_aria', { pays: tooltipPays })"
       >
         <div class="text-[10px] uppercase tracking-wide text-gray-400 mb-1">
-          Territoire d'origine
+          {{ $t('afrolang.filtres.territoire_origine') }}
         </div>
         <div
           v-if="modeCompact"
@@ -66,7 +66,7 @@
             v-for="p in paysAffiches"
             :key="p.id"
             class="text-base leading-none"
-            :title="p.nom"
+            :title="nomTerritoire(p.nom, p.code_iso2)"
           >{{ drapeauEmoji(p.code_iso2) || '·' }}</span>
         </div>
         <div v-else class="flex items-center flex-wrap gap-1">
@@ -76,7 +76,7 @@
             class="inline-flex items-center gap-1 bg-gray-50 border border-gray-200 px-1.5 py-0.5 rounded text-[11px] text-gray-700"
           >
             <span class="leading-none">{{ drapeauEmoji(p.code_iso2) }}</span>
-            <span class="truncate max-w-[8rem]">{{ p.nom }}</span>
+            <span class="truncate max-w-[8rem]">{{ nomTerritoire(p.nom, p.code_iso2) }}</span>
           </span>
         </div>
       </div>
@@ -85,11 +85,11 @@
       <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
         <span class="flex items-center gap-1">
           <font-awesome-icon :icon="['fas', 'door-open']" class="w-3 h-3 text-blue-500" />
-          {{ salle.nombre_salles_privees }} cours
+          {{ $t('afrolang.salle_carte.cours', { n: salle.nombre_salles_privees }) }}
         </span>
         <span class="flex items-center gap-1">
           <font-awesome-icon :icon="['fas', 'video']" class="w-3 h-3 text-gray-400" />
-          {{ salle.sessions_en_cours }} active{{ salle.sessions_en_cours > 1 ? 's' : '' }}
+          {{ $t('afrolang.salle_carte.actives', { n: salle.sessions_en_cours }, salle.sessions_en_cours) }}
         </span>
       </div>
 
@@ -106,7 +106,7 @@
           class="text-xs text-red-700 bg-red-50 border-2 border-red-700/30 rounded-md px-2 py-1.5 flex items-center gap-1.5"
         >
           <font-awesome-icon :icon="['fas', 'ban']" class="w-3 h-3" />
-          <span>Salle désactivée par l'administration</span>
+          <span>{{ $t('afrolang.salle_carte.desactivee') }}</span>
         </div>
         <!-- Bouton principal : démarrer / rejoindre la visioconférence -->
         <button
@@ -125,10 +125,10 @@
             :class="{ 'animate-spin': chargement }"
           />
           <template v-if="chargement">
-            Connexion...
+            {{ $t('afrolang.salle_privee_carte.connexion') }}
           </template>
           <template v-else>
-            {{ salle.sessions_en_cours > 0 ? 'Rejoindre' : 'Démarrer' }}
+            {{ salle.sessions_en_cours > 0 ? $t('commun.actions.rejoindre') : $t('afrolang.salle_infos.demarrer') }}
           </template>
         </button>
 
@@ -141,7 +141,7 @@
           @click="$emit('toggle-privees', salle.id)"
         >
           <font-awesome-icon :icon="['fas', 'door-open']" class="w-3 h-3" />
-          Canal privé ({{ salle.nombre_salles_privees }})
+          {{ $t('afrolang.salle_carte.canal_prive', { n: salle.nombre_salles_privees }) }}
           <font-awesome-icon
             :icon="['fas', expanded ? 'chevron-up' : 'chevron-down']"
             class="w-2.5 h-2.5 ml-auto"
@@ -169,7 +169,8 @@ defineEmits<{
 
 const paysAffiches = computed(() => props.salle.pays_origine ?? [])
 const modeCompact = computed(() => paysAffiches.value.length >= 4)
-const tooltipPays = computed(() => paysAffiches.value.map(p => p.nom).join(', '))
+const nomTerritoire = useNomTerritoire()
+const tooltipPays = computed(() => paysAffiches.value.map(p => nomTerritoire(p.nom, p.code_iso2)).join(', '))
 
 function drapeauEmoji(codeIso2: string | null): string {
   if (!codeIso2 || codeIso2.length !== 2) return ''

@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, i18n, jeu, jeu_classement, jeu_concours, jeu_defi, jeu_duel, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -328,6 +328,17 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/jeu/saisons", web::get().to(admin::jeu::lister_saisons))
                     .route("/jeu/saisons", web::post().to(admin::jeu::creer_saison))
                     .route("/jeu/saisons/{id}", web::put().to(admin::jeu::modifier_saison))
+                    // Traductions de l'interface (feature 015, permission i18n.gerer).
+                    .route("/i18n/langues", web::get().to(admin::i18n::lister_langues))
+                    .route("/i18n/langues", web::post().to(admin::i18n::creer_langue))
+                    .route("/i18n/langues/{code}", web::put().to(admin::i18n::modifier_langue))
+                    .route("/i18n/langues/{code}", web::delete().to(admin::i18n::supprimer_langue))
+                    .route("/i18n/modules", web::get().to(admin::i18n::lister_modules))
+                    .route("/i18n/cles", web::get().to(admin::i18n::lister_cles))
+                    .route("/i18n/cles/{cle}", web::put().to(admin::i18n::modifier_cle))
+                    .route("/i18n/traductions/{langue}", web::put().to(admin::i18n::enregistrer_traductions))
+                    .route("/i18n/export/{langue}", web::get().to(admin::i18n::exporter))
+                    .route("/i18n/import/{langue}", web::post().to(admin::i18n::importer))
                     .route("/jeu/saisons/{id}/clore", web::post().to(admin::jeu::clore_saison))
                     .route("/jeu/joueurs", web::get().to(admin::jeu::lister_joueurs))
                     .route("/jeu/joueurs/{utilisateur_id}/annuler-gains", web::post().to(admin::jeu::annuler_gains))
@@ -660,6 +671,12 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/{id}/reaction", web::post().to(codimoi::reagir))
                     .route("/{id}/commentaires", web::get().to(codimoi::lister_commentaires))
                     .route("/{id}/commentaires", web::post().to(codimoi::creer_commentaire)),
+            )
+            // Internationalisation du front-office (feature 015), sans authentification.
+            .service(
+                web::scope("/i18n")
+                    .route("/langues", web::get().to(i18n::lister_langues))
+                    .route("/messages/{code}", web::get().to(i18n::obtenir_messages)),
             )
             // Routes des activités ludiques (feature 013).
             // Règle d'ordre du scope : tout segment littéral se déclare AVANT le

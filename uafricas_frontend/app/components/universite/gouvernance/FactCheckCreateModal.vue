@@ -1,8 +1,8 @@
 <template>
   <AfricansModale
     :model-value="open"
-    titre="Publier un FactCheck"
-    sous-titre="Vérifier une idée reçue sur l'Afrique"
+    :titre="t('universite.gouvernance.modale_factcheck.titre')"
+    :sous-titre="t('universite.gouvernance.modale_factcheck.sous_titre')"
     icone="fa-solid fa-magnifying-glass-chart"
     taille="large"
     @update:model-value="fermer()"
@@ -23,18 +23,18 @@
         <div>
           <AfricansChamp
             v-model="form.contenu"
-            libelle="Contenu du factcheck"
+            :libelle="t('universite.gouvernance.modale_factcheck.contenu')"
             type="textarea"
             :lignes="5"
-            placeholder="Décrivez l'idée reçue à vérifier et apportez votre analyse factuelle…"
+            :placeholder="t('universite.gouvernance.modale_factcheck.contenu_placeholder')"
             obligatoire
           />
-          <p class="mt-1 text-[12px] text-af-atone">{{ form.contenu.length }} caractères (minimum 10)</p>
+          <p class="mt-1 text-[12px] text-af-atone">{{ t('universite.gouvernance.modale_factcheck.caracteres', { n: form.contenu.length }) }}</p>
         </div>
 
         <fieldset>
           <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">
-            Type <span class="not-italic text-af-live">*</span>
+            {{ t('universite.gouvernance.modale_factcheck.type') }} <span class="not-italic text-af-live">*</span>
           </legend>
           <div class="grid gap-2 sm:grid-cols-3">
             <button
@@ -48,7 +48,7 @@
               @click="form.type_publication = t.value"
             >
               <font-awesome-icon :icon="t.icon" class="mt-0.5" />
-              <span>{{ t.label }}</span>
+              <span>{{ $t(t.label) }}</span>
             </button>
           </div>
         </fieldset>
@@ -61,21 +61,21 @@
         >
           <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-location-dot" />
-            Fait vécu ou observé
+            {{ t('universite.gouvernance.factcheck.type.fait_vecu') }}
           </p>
 
-          <AfricansChamp v-model="form.pays_id" libelle="Territoire" type="select">
-            <option :value="undefined">Sélectionner un territoire</option>
+          <AfricansChamp v-model="form.pays_id" :libelle="t('commun.general.territoire')" type="select">
+            <option :value="undefined">{{ t('universite.gouvernance.modale.selectionner_territoire') }}</option>
             <option v-for="p in pays" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
 
           <p class="flex items-center gap-2 text-[12px] text-af-corps">
             <font-awesome-icon icon="fa-solid fa-calendar-day" />
-            La date enregistrée est celle de la publication.
+            {{ t('universite.gouvernance.modale.date_publication') }}
           </p>
 
           <div>
-            <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">Preuve (photo ou PDF)</p>
+            <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale.preuve') }}</p>
             <div v-if="!preuveUrl" class="flex flex-wrap items-center gap-3">
               <label
                 class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-white px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
@@ -85,7 +85,7 @@
                   :icon="televersementEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paperclip'"
                   :class="televersementEnCours && 'animate-spin'"
                 />
-                {{ televersementEnCours ? 'Téléversement…' : 'Joindre un fichier' }}
+                {{ televersementEnCours ? t('universite.gouvernance.modale.televersement') : t('universite.gouvernance.modale.joindre') }}
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -94,7 +94,7 @@
                   @change="onPreuveSelectionnee"
                 >
               </label>
-              <span class="text-[12px] text-af-atone-2">Sinon, « Pas de preuve » sera affiché.</span>
+              <span class="text-[12px] text-af-atone-2">{{ t('universite.gouvernance.modale_factcheck.sinon_sans_preuve') }}</span>
             </div>
             <div
               v-else
@@ -102,9 +102,9 @@
             >
               <span class="flex min-w-0 items-center gap-2 text-[14px]/[1.4] text-af-vert">
                 <font-awesome-icon :icon="preuveType === 'pdf' ? 'fa-solid fa-file-pdf' : 'fa-solid fa-image'" />
-                <span class="truncate">{{ preuveType === 'pdf' ? 'Document PDF joint' : 'Photo jointe' }}</span>
+                <span class="truncate">{{ preuveType === 'pdf' ? t('universite.gouvernance.modale.pdf_joint') : t('universite.gouvernance.modale.photo_jointe') }}</span>
               </span>
-              <button type="button" class="shrink-0 text-af-live transition hover:opacity-70" aria-label="Retirer la preuve" @click="retirerPreuve">
+              <button type="button" class="shrink-0 text-af-live transition hover:opacity-70" :aria-label="t('universite.gouvernance.modale.retirer_preuve')" @click="retirerPreuve">
                 <font-awesome-icon icon="fa-solid fa-xmark" />
               </button>
             </div>
@@ -116,7 +116,7 @@
       <!-- ─── Étape 2 : l'analyse ─── -->
       <template v-else>
         <fieldset>
-          <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">Verdict</legend>
+          <legend class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale_factcheck.verdict') }}</legend>
           <div class="grid grid-cols-2 gap-2 md:grid-cols-3">
             <button
               v-for="v in verdicts"
@@ -127,7 +127,7 @@
               @click="form.verdict = form.verdict === v.value ? undefined : v.value"
             >
               <font-awesome-icon :icon="v.icon" class="mr-1" />
-              {{ v.label }}
+              {{ t(v.label) }}
             </button>
           </div>
         </fieldset>
@@ -137,37 +137,37 @@
         <div class="grid gap-4 md:grid-cols-2">
           <div class="flex flex-col gap-3 rounded-lg border-l-4 border-af-live bg-af-live/5 p-3">
             <p class="text-[12px] font-bold text-af-live uppercase">
-              <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />Préjugé
+              <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
             </p>
-            <AfricansChamp v-model="form.prejuge_titre" libelle="Titre du préjugé" />
+            <AfricansChamp v-model="form.prejuge_titre" :libelle="t('universite.gouvernance.modale_factcheck.titre_prejuge')" />
             <AfricansChamp
               v-model="form.prejuge_description"
-              libelle="Description"
+              :libelle="t('commun.general.description')"
               type="textarea"
               :lignes="2"
-              aide="Facultatif"
+              :aide="t('commun.formulaire.facultatif')"
             />
           </div>
           <div class="flex flex-col gap-3 rounded-lg border-l-4 border-af-vert bg-af-vert/5 p-3">
             <p class="text-[12px] font-bold text-af-vert uppercase">
-              <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />Réalité
+              <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />{{ t('universite.gouvernance.factcheck.realite') }}
             </p>
-            <AfricansChamp v-model="form.realite_titre" libelle="Titre de la réalité" />
+            <AfricansChamp v-model="form.realite_titre" :libelle="t('universite.gouvernance.modale_factcheck.titre_realite')" />
             <AfricansChamp
               v-model="form.realite_description"
-              libelle="Description"
+              :libelle="t('commun.general.description')"
               type="textarea"
               :lignes="2"
-              aide="Facultatif"
+              :aide="t('commun.formulaire.facultatif')"
             />
           </div>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2">
-          <AfricansChamp v-model="form.source_originale" libelle="Source" type="url" placeholder="https://…" />
+          <AfricansChamp v-model="form.source_originale" :libelle="t('universite.gouvernance.modale_factcheck.source')" type="url" placeholder="https://…" />
 
           <div>
-            <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">Image illustrative</p>
+            <p class="mb-2 text-[14px]/[1.4] text-af-atone italic">{{ t('universite.gouvernance.modale.image') }}</p>
             <div v-if="!imageApercu" class="flex flex-wrap items-center gap-3">
               <label
                 class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-af-bordure bg-white px-4 py-2 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
@@ -177,7 +177,7 @@
                   :icon="imageEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-image'"
                   :class="imageEnCours && 'animate-spin'"
                 />
-                {{ imageEnCours ? 'Téléversement…' : 'Choisir une image' }}
+                {{ imageEnCours ? t('universite.gouvernance.modale.televersement') : t('universite.gouvernance.modale.choisir_image') }}
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
@@ -186,14 +186,14 @@
                   @change="onImageSelectionnee"
                 >
               </label>
-              <span class="text-[12px] text-af-atone-2">Facultatif</span>
+              <span class="text-[12px] text-af-atone-2">{{ t('commun.formulaire.facultatif') }}</span>
             </div>
             <div v-else class="relative">
               <img :src="imageApercu" alt="" class="h-32 w-full rounded-lg border border-af-bordure object-cover">
               <button
                 type="button"
                 class="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
-                aria-label="Retirer l'image"
+                :aria-label="t('universite.gouvernance.modale.retirer_image')"
                 @click="retirerImage"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" class="text-[12px]" />
@@ -205,7 +205,7 @@
 
         <p class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[12px]/[1.6] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 shrink-0 text-af-chocolat" />
-          Votre contribution sera publiée immédiatement et visible par tous les utilisateurs.
+          {{ t('universite.gouvernance.modale.publication_immediate') }}
         </p>
       </template>
     </form>
@@ -216,7 +216,7 @@
         class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         v-if="etapeCourante === 1"
@@ -224,10 +224,10 @@
         icone="fa-solid fa-arrow-left"
         @click="etapeCourante = 0"
       >
-        Précédent
+        {{ t('commun.actions.precedent') }}
       </AfricansBouton>
       <AfricansBouton v-if="etapeCourante === 0" icone="fa-solid fa-arrow-right" @click="suivant">
-        Suivant
+        {{ t('commun.actions.suivant') }}
       </AfricansBouton>
       <AfricansBouton
         v-else
@@ -236,7 +236,7 @@
         :icone="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
         @click="soumettre"
       >
-        {{ enCours ? 'Publication…' : 'Publier' }}
+        {{ enCours ? t('universite.gouvernance.modale.publication_en_cours') : t('commun.actions.publier') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -256,6 +256,7 @@ const emit = defineEmits<{
   created: [id: string]
 }>()
 
+const { t } = useI18n()
 const { creerFactcheck, uploaderPreuve, getPays } = useGouvernance()
 
 const form = reactive<CreerFactcheckPayload>({
@@ -274,11 +275,11 @@ const form = reactive<CreerFactcheckPayload>({
 const enCours = ref(false)
 const erreurMessage = ref<string | null>(null)
 
-// Types de publication
+// Types de publication (`label` = CLÉ de traduction)
 const typesPublication: { value: TypePublicationFactcheck; label: string; icon: string }[] = [
-  { value: 'on_dit', label: 'On dit / entendu quelque part', icon: 'fa-solid fa-comments' },
-  { value: 'adage_legende', label: 'Adage / Légende', icon: 'fa-solid fa-book-open' },
-  { value: 'fait_vecu', label: 'Fait vécu ou observé', icon: 'fa-solid fa-location-dot' },
+  { value: 'on_dit', label: 'universite.gouvernance.modale_factcheck.type_on_dit', icon: 'fa-solid fa-comments' },
+  { value: 'adage_legende', label: 'universite.gouvernance.factcheck.type.adage_legende', icon: 'fa-solid fa-book-open' },
+  { value: 'fait_vecu', label: 'universite.gouvernance.factcheck.type.fait_vecu', icon: 'fa-solid fa-location-dot' },
 ]
 
 // Territoires (chargés à l'ouverture)
@@ -301,7 +302,7 @@ async function onPreuveSelectionnee(evt: Event) {
     preuveUrl.value = url
     preuveType.value = type
   } catch (err) {
-    erreurPreuve.value = err instanceof Error ? err.message : 'Téléversement impossible'
+    erreurPreuve.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.televersement_impossible')
   } finally {
     televersementEnCours.value = false
     input.value = ''
@@ -334,12 +335,12 @@ async function onImageSelectionnee(evt: Event) {
   try {
     const { url, preuveType: type } = await uploaderPreuve(fichier)
     if (type !== 'image') {
-      erreurImage.value = 'Veuillez choisir une image (JPEG, PNG ou WebP).'
+      erreurImage.value = t('universite.gouvernance.modale.image_invalide')
       return
     }
     form.image_couverture_url = url
   } catch (err) {
-    erreurImage.value = err instanceof Error ? err.message : 'Téléversement impossible'
+    erreurImage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.televersement_impossible')
   } finally {
     imageEnCours.value = false
     input.value = ''
@@ -351,27 +352,28 @@ function retirerImage() {
   erreurImage.value = null
 }
 
+// `label` = CLÉ de traduction, traduite à l'affichage.
 const verdicts = [
-  { value: 'vrai' as const, label: 'Vrai', icon: 'fa-solid fa-check', activeClass: 'border-af-vert bg-af-vert/10 text-af-vert' },
-  { value: 'faux' as const, label: 'Faux', icon: 'fa-solid fa-xmark', activeClass: 'border-af-live bg-af-live/10 text-af-live' },
-  { value: 'partiellement_vrai' as const, label: 'Partiellement vrai', icon: 'fa-solid fa-circle-half-stroke', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
-  { value: 'trompeur' as const, label: 'Trompeur', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
-  { value: 'non_verifie' as const, label: 'Non vérifié', icon: 'fa-solid fa-question', activeClass: 'border-af-atone bg-af-fond text-af-corps' },
+  { value: 'vrai' as const, label: 'universite.gouvernance.modale_factcheck.verdicts.vrai', icon: 'fa-solid fa-check', activeClass: 'border-af-vert bg-af-vert/10 text-af-vert' },
+  { value: 'faux' as const, label: 'universite.gouvernance.modale_factcheck.verdicts.faux', icon: 'fa-solid fa-xmark', activeClass: 'border-af-live bg-af-live/10 text-af-live' },
+  { value: 'partiellement_vrai' as const, label: 'universite.gouvernance.modale_factcheck.verdicts.partiellement_vrai', icon: 'fa-solid fa-circle-half-stroke', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
+  { value: 'trompeur' as const, label: 'universite.gouvernance.modale_factcheck.verdicts.trompeur', icon: 'fa-solid fa-triangle-exclamation', activeClass: 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat' },
+  { value: 'non_verifie' as const, label: 'universite.gouvernance.modale_factcheck.verdicts.non_verifie', icon: 'fa-solid fa-question', activeClass: 'border-af-atone bg-af-fond text-af-corps' },
 ]
 
 const estValide = computed(() => form.contenu.trim().length >= 10)
 
-const ETAPES = [
-  { titre: "L'affirmation" },
-  { titre: "L'analyse" },
-] as const
+const ETAPES = computed(() => [
+  { titre: t('universite.gouvernance.modale_factcheck.etapes.affirmation') },
+  { titre: t('universite.gouvernance.modale_factcheck.etapes.analyse') },
+])
 const etapeCourante = ref(0)
 
 function suivant() {
   // Le seul champ obligatoire vit à l'étape 1 : passer à la suite sans lui
   // n'aurait aucun sens, l'analyse porterait sur rien.
   if (!estValide.value) {
-    erreurMessage.value = 'Le contenu du factcheck doit contenir au moins 10 caractères.'
+    erreurMessage.value = t('universite.gouvernance.modale_factcheck.contenu_trop_court')
     return
   }
   erreurMessage.value = null
@@ -428,7 +430,7 @@ async function soumettre() {
     emit('created', id)
     reinitialiser()
   } catch (err) {
-    erreurMessage.value = err instanceof Error ? err.message : 'Erreur lors de la publication'
+    erreurMessage.value = err instanceof Error ? err.message : t('universite.gouvernance.modale.erreur_publication')
   } finally {
     enCours.value = false
   }

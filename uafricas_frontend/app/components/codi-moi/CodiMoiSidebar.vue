@@ -6,7 +6,7 @@
         <div class="bg-orange-100 p-2 rounded-lg mr-3">
           <font-awesome-icon icon="fa-solid fa-users" class="text-orange-600 text-lg" />
         </div>
-        <h3 class="font-bold text-lg text-gray-800">Mes ami(e)s</h3>
+        <h3 class="font-bold text-lg text-gray-800">{{ t('codimoi.rail.mes_amis') }}</h3>
       </div>
       <ul v-if="amis.length" class="divide-y divide-gray-100">
         <li
@@ -34,8 +34,8 @@
           <button
             type="button"
             class="shrink-0 w-8 h-8 flex items-center justify-center text-custom-chocolat bg-custom-chocolat/10 rounded-full hover:bg-custom-chocolat hover:text-white transition-colors"
-            :aria-label="`Envoyer un message à ${ami.prenom} ${ami.nom}`"
-            :title="`Envoyer un message à ${ami.prenom}`"
+            :aria-label="t('codimoi.rail.envoyer_message', { nom: `${ami.prenom} ${ami.nom}` })"
+            :title="t('codimoi.rail.envoyer_message', { nom: ami.prenom })"
             @click="emit('envoyerMessage', ami)"
           >
             <font-awesome-icon icon="fa-solid fa-paper-plane" class="text-xs" />
@@ -43,41 +43,41 @@
         </li>
       </ul>
       <div v-else class="text-center py-4 text-gray-500 text-sm">
-        Aucun ami pour le moment
+        {{ t('codimoi.sidebar.aucun_ami') }}
       </div>
     </div>
 
     <!-- Statistiques -->
     <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 mb-6">
-      <h3 class="font-bold text-lg text-gray-800 mb-4">Statistiques Codi-Moi</h3>
+      <h3 class="font-bold text-lg text-gray-800 mb-4">{{ t('codimoi.rail.statistiques') }}</h3>
       <div class="space-y-3">
         <div class="flex justify-between">
-          <span class="text-gray-600">Publications totales</span>
+          <span class="text-gray-600">{{ t('codimoi.rail.publications_totales') }}</span>
           <span class="font-semibold text-custom-green">{{ stats.totalPosts }}</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-gray-600">Proverbes & Adages</span>
+          <span class="text-gray-600">{{ t('codimoi.stats.proverbes') }}</span>
           <span class="font-semibold">{{ stats.proverbesAdages }}</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-gray-600">Citations</span>
+          <span class="text-gray-600">{{ t('codimoi.stats.citations') }}</span>
           <span class="font-semibold">{{ stats.citations }}</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-gray-600">Ressources historiques</span>
+          <span class="text-gray-600">{{ t('codimoi.stats.ressources') }}</span>
           <span class="font-semibold">{{ stats.ressourcesHistoriques }}</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-gray-600">Bonnes pratiques</span>
+          <span class="text-gray-600">{{ t('codimoi.stats.bonnes_pratiques') }}</span>
           <span class="font-semibold">{{ stats.bonnesPratiques }}</span>
         </div>
         <div class="border-t pt-3 mt-3">
           <div class="flex justify-between">
-            <span class="text-gray-600">Total likes</span>
+            <span class="text-gray-600">{{ t('codimoi.sidebar.total_likes') }}</span>
             <span class="font-semibold text-red-500">{{ stats.totalLikes }}</span>
           </div>
           <div class="flex justify-between mt-2">
-            <span class="text-gray-600">Total vues</span>
+            <span class="text-gray-600">{{ t('codimoi.sidebar.total_vues') }}</span>
             <span class="font-semibold text-blue-500">{{ stats.totalVues }}</span>
           </div>
         </div>
@@ -86,7 +86,7 @@
 
     <!-- Posts populaires -->
     <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6">
-      <h3 class="font-bold text-lg text-gray-800 mb-4">Posts populaires</h3>
+      <h3 class="font-bold text-lg text-gray-800 mb-4">{{ t('codimoi.rail.posts_populaires') }}</h3>
       <div v-if="popularPosts.length" class="space-y-3">
         <div
           v-for="post in popularPosts"
@@ -107,7 +107,7 @@
         </div>
       </div>
       <div v-else class="text-center py-4 text-gray-500 text-sm">
-        Aucun post populaire
+        {{ t('codimoi.sidebar.aucun_post_populaire') }}
       </div>
     </div>
   </div>
@@ -138,6 +138,7 @@ const emit = defineEmits<{
   envoyerMessage: [ami: MembreLightAPI]
 }>()
 
+const { t } = useI18n()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 

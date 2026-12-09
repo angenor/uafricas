@@ -6,13 +6,14 @@ const {
   lister, accepter, refuser, annuler, rafraichir,
 } = useRendezVous()
 const { demanderOuverture } = useMessagerie()
+const { t } = useI18n()
 
-const onglets: { id: FiltreRendezVous, label: string }[] = [
-  { id: 'attente_moi', label: 'À répondre' },
-  { id: 'attente_autre', label: 'En attente' },
-  { id: 'a_venir', label: 'À venir' },
-  { id: 'passes', label: 'Passés' },
-]
+const onglets = computed<{ id: FiltreRendezVous, label: string }[]>(() => [
+  { id: 'attente_moi', label: t('social.rdv.filtres.attente_moi') },
+  { id: 'attente_autre', label: t('social.rdv.filtres.attente_autre') },
+  { id: 'a_venir', label: t('social.rdv.filtres.a_venir') },
+  { id: 'passes', label: t('social.rdv.filtres.passes') },
+])
 
 const messageErreur = ref('')
 const rdvContre = ref<RendezVousAPI | null>(null)
@@ -32,14 +33,14 @@ const executer = async (operation: Promise<unknown>) => {
     await rafraichir()
   }
   catch (e) {
-    messageErreur.value = e instanceof Error ? e.message : 'Action impossible.'
+    messageErreur.value = e instanceof Error ? e.message : t('social.rdv.action_impossible')
   }
 }
 
 const onAccepter = (rdv: RendezVousAPI) => executer(accepter(rdv.id))
 const onRefuser = (rdv: RendezVousAPI) => executer(refuser(rdv.id))
 const onAnnuler = (rdv: RendezVousAPI) => {
-  if (typeof window !== 'undefined' && !window.confirm('Annuler ce rendez-vous ?')) return
+  if (typeof window !== 'undefined' && !window.confirm(t('social.rdv.confirmer_annuler'))) return
   executer(annuler(rdv.id))
 }
 const onMessagerie = (rdv: RendezVousAPI) => demanderOuverture(rdv.autre)
@@ -78,8 +79,8 @@ const onMessagerie = (rdv: RendezVousAPI) => demanderOuverture(rdv.autre)
         <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
           <font-awesome-icon icon="fa-solid fa-video" class="text-2xl text-gray-400" />
         </div>
-        <p class="text-sm font-semibold text-gray-700 mb-1">Aucun rendez-vous</p>
-        <p class="text-xs text-gray-400">Proposez un rendez-vous depuis le profil d'un ami.</p>
+        <p class="text-sm font-semibold text-gray-700 mb-1">{{ t('social.rdv.aucun') }}</p>
+        <p class="text-xs text-gray-400">{{ t('social.rdv.aucun_aide') }}</p>
       </div>
 
       <template v-else>

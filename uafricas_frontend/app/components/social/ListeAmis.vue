@@ -9,6 +9,8 @@ const props = withDefaults(defineProps<{
 defineEmits<{ (e: 'selectionner', amiId: string): void }>()
 
 const { conversations } = useMessagerie()
+const { t } = useI18n()
+const { formaterDate, formaterHeure } = useFormatLocale()
 
 /**
  * Filtrage CÔTÉ CLIENT sur la liste déjà chargée : le serveur ne propose pas de
@@ -37,11 +39,11 @@ const quand = (iso: string): string => {
   const d = new Date(iso)
   const maintenant = new Date()
   const memeJour = d.toDateString() === maintenant.toDateString()
-  if (memeJour) return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+  if (memeJour) return formaterHeure(d)
   if (d.getFullYear() === maintenant.getFullYear()) {
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+    return formaterDate(d, { day: 'numeric', month: 'short' })
   }
-  return d.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })
+  return formaterDate(d, { month: 'short', year: 'numeric' })
 }
 </script>
 
@@ -83,10 +85,10 @@ const quand = (iso: string): string => {
           :class="c.non_lus > 0 ? 'font-bold text-af-encre' : 'text-af-atone'"
         >
           <span v-if="c.verrouillee" class="text-af-atone italic">
-            <font-awesome-icon icon="fa-solid fa-ban" class="mr-1" />Conversation verrouillée
+            <font-awesome-icon icon="fa-solid fa-ban" class="mr-1" />{{ t('social.messagerie.conversation_verrouillee') }}
           </span>
           <template v-else-if="c.dernier_message">{{ c.dernier_message.extrait }}</template>
-          <span v-else class="text-af-atone italic">Aucun message, démarrez la conversation</span>
+          <span v-else class="text-af-atone italic">{{ t('social.messagerie.aucun_message_demarrer') }}</span>
         </p>
       </div>
 
@@ -99,7 +101,7 @@ const quand = (iso: string): string => {
     </li>
 
     <li v-if="!conversationsFiltrees.length && filtre" class="px-4 py-8 text-center text-[12px]/[1.4] text-af-atone">
-      Aucune conversation ne correspond à « {{ filtre }} ».
+      {{ t('social.messagerie.aucune_conversation_pour', { terme: filtre }) }}
     </li>
   </ul>
 </template>

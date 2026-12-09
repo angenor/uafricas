@@ -44,26 +44,26 @@
         </div>
         <div>
           <p class="font-medium text-sm">{{ formation.formateur.prenom }} {{ formation.formateur.nom }}</p>
-          <p class="text-xs text-gray-500">Formateur</p>
+          <p class="text-xs text-gray-500">{{ t('universite.formation.formateur') }}</p>
         </div>
       </div>
 
       <!-- Informations cles -->
       <div class="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <p class="text-xs text-gray-500 mb-1">Début</p>
+          <p class="text-xs text-gray-500 mb-1">{{ t('universite.formation.debut') }}</p>
           <p class="text-sm font-medium">{{ formatDateCourt(formation.date_heure_debut) }}</p>
         </div>
         <div>
-          <p class="text-xs text-gray-500 mb-1">Langue</p>
+          <p class="text-xs text-gray-500 mb-1">{{ t('commun.general.langue') }}</p>
           <p class="text-sm font-medium">{{ formation.langue }}</p>
         </div>
       </div>
 
       <!-- Capacite -->
       <div v-if="formation.nombre_places" class="flex items-center justify-between text-sm mb-4">
-        <span class="text-gray-500">Places</span>
-        <span class="text-gray-600">{{ formation.nombre_inscrits }}/{{ formation.nombre_places }} inscrits</span>
+        <span class="text-gray-500">{{ t('universite.formation.places') }}</span>
+        <span class="text-gray-600">{{ t('universite.formation.inscrits_sur', { inscrits: formation.nombre_inscrits, places: formation.nombre_places }) }}</span>
       </div>
     </div>
 
@@ -84,18 +84,18 @@
 <script setup lang="ts">
 import {
   type FormationAPI,
-  getTypeLabel,
   getTypeClasses,
-  getStatutLabel,
   getStatutColor,
-  getActionLabel,
   peutSInscrire,
-  formatDateCourt,
+  useLibellesFormation,
 } from '~/composables/useFormations'
 
 defineProps<{
   formation: FormationAPI
 }>()
+
+const { t } = useI18n()
+const { getTypeLabel, getStatutLabel, getActionLabel, formatDateCourt } = useLibellesFormation()
 
 defineEmits<{
   (e: 'click', formation: FormationAPI): void

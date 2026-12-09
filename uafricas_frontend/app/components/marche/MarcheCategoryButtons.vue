@@ -9,7 +9,7 @@
         ? 'bg-gradient-to-r from-af-vert to-af-vert text-white shadow-lg shadow-af-vert/30'
         : 'bg-white text-af-corps hover:bg-af-vert/5 hover:text-af-vert border border-af-bordure'"
     >
-      {{ cat.label }}
+      {{ $t(cat.label) }}
     </button>
   </div>
 </template>

@@ -11,10 +11,12 @@ import { africaCulturePageData } from '~/mocks/africa-culture'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Africa-culture | AfricanS',
+  title: () => t('culture.page.titre_page'),
   meta: [
-    { name: 'description', content: 'Découvrez la richesse culturelle africaine et les opportunités de la diaspora' },
+    { name: 'description', content: () => t('culture.page.meta_description') },
   ],
 })
 
@@ -26,9 +28,9 @@ const presentationOuverte = ref(false)
     <template #bandeau>
       <AfricansBandeauModule
         titre="Africa-culture"
-        sous-titre="Richesse culturelle africaine"
+        :sous-titre="t('culture.page.sous_titre')"
         image="/images/africans/heros/hero-afroculture.jpg"
-        aide="C'est quoi Africa-culture ?"
+        :aide="t('culture.page.aide')"
         @aide="presentationOuverte = true"
       />
     </template>
@@ -37,7 +39,7 @@ const presentationOuverte = ref(false)
       <AfricansFilAriane :segments="[{ libelle: 'Africarise', vers: '/codi-moi' }, { libelle: 'Africa-culture' }]">
         <template #centre>
           <p class="text-base font-bold text-af-encre">
-            Quatre portes d'entrée vers les cultures du continent
+            {{ t('culture.page.accroche') }}
           </p>
         </template>
       </AfricansFilAriane>
@@ -65,8 +67,8 @@ const presentationOuverte = ref(false)
             class="border-l-4 pl-4 transition-all duration-300 group-hover:border-l-8"
             :class="card.borderColor === 'green' ? 'border-af-vert' : 'border-af-chocolat'"
           >
-            <h2 class="text-[24px]/[1.3] font-bold text-white">{{ card.title }}</h2>
-            <p class="mt-1 text-[14px]/[1.5] text-white/90">{{ card.description }}</p>
+            <h2 class="text-[24px]/[1.3] font-bold text-white">{{ t(card.title) }}</h2>
+            <p class="mt-1 text-[14px]/[1.5] text-white/90">{{ t(card.description) }}</p>
           </div>
         </div>
       </NuxtLink>

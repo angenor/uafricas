@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} gifts | {n} gift | {n} gifts"
+  },
+  "erreurs": {
+    "chargement_compte": "Unable to load your engagement account.",
+    "chargement_page": "Unable to load your engagement right now."
+  },
+  "page": {
+    "titre": "My engagement",
+    "titre_page": "My engagement | AfricanS",
+    "fil_compte": "My account",
+    "sous_titre": "Your points, your status, where your points come from and the full history of your earnings.",
+    "vide_titre": "You don't have any points yet",
+    "vide_detail": "Here is everything that earns points on the platform. As soon as your first action is validated, your balance, status and history will appear here.",
+    "a_partir_de": "(from {n})",
+    "autres": "Other"
+  },
+  "paiement_simule": {
+    "titre": "Simulated payment, test phase",
+    "texte": "No amount is actually charged and no money is actually paid out.",
+    "purge": "Points earned through gifts during this phase will be {retires} when real payment goes live, along with the corresponding funds.",
+    "retires": "removed"
+  },
+  "cagnotte": {
+    "titre": "My funds",
+    "montant_cumule": "Total amount",
+    "part_explication": "Your share of “financial support” gifts.",
+    "versement_indisponible": "Payouts are not available yet.",
+    "versement_explication": "Your funds keep growing and can be paid out as soon as real payments go live.",
+    "part_simulee": "Including {montant} from simulated payments (test phase). This amount, and the corresponding points, will be removed when real payment goes live."
+  },
+  "badge_statut": {
+    "titre": "Status: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Earned on {date}"
+  },
+  "badges": {
+    "titre": "My badges",
+    "obtenus": "Earned",
+    "a_debloquer": "To unlock",
+    "aucun": "No badges yet. The conditions to meet are just below.",
+    "distinction_manuelle": "Awarded by the team"
+  },
+  "cadeaux_recus": {
+    "titre": "Gifts received",
+    "a_offert": "gave {cadeau}"
+  },
+  "points_panel": {
+    "titre": "My points",
+    "ce_mois": "{n} this month",
+    "prochain_palier": "Next level:",
+    "encore": "{n} pts to go",
+    "voir_tout": "See all my engagement",
+    "voir_tout_detail": "Where your points come from, your badges and your full history"
+  },
+  "resume": {
+    "solde": "Points balance",
+    "points_ce_mois": "{nb} points this month | {nb} point this month | {nb} points this month",
+    "mon_statut": "My status",
+    "derniere_activite": "Last activity on {date}",
+    "reputation": "Reputation",
+    "score_confiance": "Trust score",
+    "prochain_statut": "Next status:",
+    "points_avant": "{nb} points to {statut} | {nb} point to {statut} | {nb} points to {statut}",
+    "seuils": "{de} pts → {a} pts",
+    "statut_max": "Highest status reached",
+    "statut_max_detail": "You have reached the highest status. Your points keep adding up."
+  },
+  "ventilation": {
+    "titre": "Where my points come from",
+    "total_gagne": "{n} points earned in total | {n} point earned in total | {n} points earned in total",
+    "solde_courant": "current balance:",
+    "ecart": "Your {solde} ({valeur_solde}) differs from the total {gagne} ({valeur_gagne}). This is normal: a balance can never go below zero, so penalties beyond that limit are not carried over.",
+    "ecart_solde": "current balance",
+    "ecart_gagne": "earned",
+    "mouvements": "{n} transactions | {n} transaction | {n} transactions"
+  },
+  "historique": {
+    "titre": "My points history",
+    "categorie": "Category",
+    "toutes_categories": "All categories",
+    "du": "From",
+    "au": "To",
+    "aucun_filtre": "No transactions match these filters.",
+    "aucun": "No transactions yet.",
+    "ecrete": "capped at {nb} points (daily limit) | capped at {nb} point (daily limit) | capped at {nb} points (daily limit)",
+    "plafond_atteint": "limit reached, no points credited",
+    "reputation": "reputation {valeur}",
+    "solde": "balance {n}",
+    "pagination": "Page {page} / {pages} - {nb} transactions | Page {page} / {pages} - {nb} transaction | Page {page} / {pages} - {nb} transactions"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Fact-check",
+    "biblio_humaine": "Human library",
+    "video": "Vidafrica video",
+    "fiche_pays": "Territory profile",
+    "profil": "Profile",
+    "chaine_tv": "TV channel",
+    "station_radio": "Radio station",
+    "emission_tele": "TV programme",
+    "emission_radio": "Radio programme",
+    "episode_tele": "TV episode",
+    "episode_radio": "Radio episode",
+    "personnalite_connue": "Public figure",
+    "recette_culinaire": "Recipe",
+    "cadeau": "Virtual gift"
+  },
+  "mes_cadeaux": {
+    "titre": "Gifts",
+    "recus": "Received",
+    "offerts": "Given",
+    "aucun_recu": "You haven't received any gifts yet.",
+    "aucun_offert": "You haven't given any gifts yet.",
+    "de": "from {nom}",
+    "a": "to {nom}",
+    "en_points": "points gift",
+    "simule": "simulated",
+    "simule_titre": "Simulated payment: will be removed when real payment goes live"
+  },
+  "offrir": {
+    "bouton": "Send a gift",
+    "titre": "Send a gift",
+    "pour": "For {nom}",
+    "chargement_catalogue": "Loading catalogue…",
+    "erreur_catalogue": "The gift catalogue is temporarily unavailable.",
+    "connexion_requise": "Sign in to send a gift.",
+    "erreur_envoi": "The gift could not be prepared.",
+    "erreur_confirmation": "Payment confirmation failed.",
+    "choisir_cadeau": "Choose a gift",
+    "plus_pts": "+{nb} pts | +{nb} pt | +{nb} pts",
+    "plus_points": "+{nb} points | +{nb} point | +{nb} points",
+    "comment": "How would you like to give it?",
+    "mode_soutien": "Financial support",
+    "mode_soutien_detail": "{beneficiaire} goes to the recipient's funds, {plateforme} to the platform. They also receive {points}.",
+    "mode_points": "Points gift",
+    "mode_points_detail": "The recipient receives {points}, with no financial share: the full amount goes to the platform.",
+    "message_libelle": "Add a message",
+    "message_placeholder": "Thanks for this content!",
+    "recap_cadeau": "Gift",
+    "recap_beneficiaire": "Recipient",
+    "recap_montant": "Amount",
+    "recap_part_beneficiaire": "Recipient's share",
+    "recap_part_plateforme": "Platform's share",
+    "recap_points": "Points given",
+    "reference": "Reference: {reference}",
+    "choisir_issue": "Choose the outcome of the simulated payment:",
+    "succes_titre": "Gift sent!",
+    "succes_points": "{nom} received your {cadeau} and {points}.",
+    "succes_sans_points": "{nom} received your {cadeau}. Points for gifts are currently suspended.",
+    "echec_titre": "Payment not completed",
+    "echec_detail": "No amount was charged and no points were awarded. You can try again whenever you like.",
+    "simuler_echec": "Simulate a failure",
+    "confirmer_paiement": "Confirm payment"
+  }
+}

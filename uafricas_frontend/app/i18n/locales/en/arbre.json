@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Same person",
+    "pere": "Father of {nom}",
+    "mere": "Mother of {nom}",
+    "enfant": "Child of {nom}",
+    "grand_pere": "Grandfather of {nom}",
+    "grand_mere": "Grandmother of {nom}",
+    "petit_enfant": "Grandchild of {nom}",
+    "arriere_grand_pere": "Great-grandfather of {nom}",
+    "arriere_grand_mere": "Great-grandmother of {nom}",
+    "arriere_petit_enfant": "Great-grandchild of {nom}",
+    "frere": "Brother of {nom}",
+    "soeur": "Sister of {nom}",
+    "oncle": "Uncle of {nom}",
+    "tante": "Aunt of {nom}",
+    "neveu": "Nephew of {nom}",
+    "niece": "Niece of {nom}",
+    "grand_oncle": "Great-uncle of {nom}",
+    "grand_tante": "Great-aunt of {nom}",
+    "petit_neveu": "Great-nephew/niece of {nom}",
+    "cousin": "Cousin of {nom}",
+    "cousine": "Cousin of {nom}",
+    "cousin_degre": "Degree-{degre} cousin of {nom}",
+    "cousine_degre": "Degree-{degre} cousin of {nom}",
+    "ancetre": "Ancestor of {nom} ({n} generations)",
+    "descendant": "Descendant of {nom} ({n} generations)"
+  },
+  "incompletude": {
+    "parents_manquants": "Missing parents",
+    "parent_manquant": "Missing parent",
+    "mere_manquante": "Missing mother",
+    "pere_manquant": "Missing father"
+  },
+  "assistant": {
+    "vous": "you",
+    "cette_personne": "this person",
+    "non_passer": "No, skip",
+    "je_ne_sais_pas": "I don't know",
+    "a_rejoint": "{nom} has joined the tree.",
+    "idle": "All right. Click a person in the tree to add to it.",
+    "fin": "Well done, your tree is taking shape! 🌳 You can now keep enriching it by clicking directly on people in the tree.",
+    "phases": {
+      "moi": "You",
+      "parents": "Your parents",
+      "ascendants": "Your ancestors",
+      "enfants": "Your children",
+      "descendants": "Your grandchildren",
+      "fin": "Done"
+    },
+    "menu": {
+      "parent": "A parent",
+      "enfant": "A child",
+      "conjoint": "A spouse",
+      "fin": "No, that's all"
+    },
+    "actions": {
+      "parent": "Add a parent",
+      "enfant": "Add a child",
+      "conjoint": "Add a spouse"
+    },
+    "questions": {
+      "moi": "Hello! Let's build your tree together. To start, tell us about yourself: what is your name?",
+      "pere": "Who is {nom}'s father?",
+      "mere": "And who is {nom}'s mother?",
+      "asc_gate": "Would you like to add {nom}'s parents?",
+      "gp_pere": "Who is {nom}'s father?",
+      "gp_mere": "And {nom}'s mother?",
+      "enfants_gate": "Do you have children, {nom}?",
+      "premier_enfant": "Tell us about your first child.",
+      "cet_enfant": "Tell us about this child.",
+      "enfants_encore": "Do you have another child?",
+      "desc_gate": "Does {nom} have children?",
+      "enfant_de": "Tell us about a child of {nom}.",
+      "desc_encore": "Does {nom} have another child?",
+      "ctx_menu": "What would you like to add to {nom}?",
+      "ctx_parent": "Who is {nom}'s parent?",
+      "ctx_conjoint": "Who is {nom}'s spouse?",
+      "ctx_encore": "Would you like to add anything else to {nom}?"
+    },
+    "erreurs": {
+      "boucle": "This link would create a loop in the tree (a person cannot be their own ancestor).",
+      "lien_existant": "A link of this type already exists between these two people.",
+      "creation_lien": "Error while creating the link.",
+      "creation_personne": "Error while creating the person.",
+      "connexion": "Connection lost. Please try again."
+    },
+    "titre": "Tree assistant",
+    "recommencer": "Start over",
+    "confirmer_recommencer": "Start the conversation over? People already added will stay in the tree.",
+    "invite_clic": "Click a person in the tree to add to it.",
+    "voir_mon_arbre": "View my tree"
+  },
+  "genre": {
+    "homme": "Male",
+    "femme": "Female",
+    "autre": "Other",
+    "non_precise": "Not specified",
+    "masculin": "Male",
+    "feminin": "Female",
+    "ne_souhaite_pas": "Prefer not to say"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Last name is required.",
+    "annee_invalide": "Invalid year of birth.",
+    "prenoms": "First name(s)",
+    "nom_requis": "Last name *",
+    "annee_naiss_courte": "Birth year",
+    "lieu_naiss_courte": "Birthplace",
+    "personne_decedee": "Deceased",
+    "annee_invalide_courte": "Invalid year",
+    "nom": "Last name",
+    "nom_famille": "Family name",
+    "prenoms_label": "First names",
+    "prenoms_optionnel": "First names (optional)",
+    "genre": "Gender",
+    "annee_naissance": "Year of birth",
+    "annee_exemple": "e.g. 1920",
+    "lieu_naissance": "Place of birth",
+    "lieu_exemple": "e.g. Dakar, Senegal",
+    "statut": "Status",
+    "en_vie": "Living",
+    "decede": "Deceased",
+    "enregistrer_modifications": "Save changes",
+    "ajouter_personne": "Add person"
+  },
+  "lecture_seule": {
+    "bandeau": "{nom}'s tree, read-only"
+  },
+  "permission": {
+    "edition": "Edit",
+    "lecture_seule": "Read-only"
+  },
+  "invitation": {
+    "invite": "{nom} invites you to collaborate",
+    "permission": "Permission: {permission}",
+    "accepter": "Accept",
+    "refuser": "Decline"
+  },
+  "personne": {
+    "ne_en": "born in {annee}",
+    "decede_en": "died in {annee}",
+    "ne_abrege": "b. {annee}"
+  },
+  "modes": {
+    "complet": "Full view",
+    "ascendant": "Ancestors",
+    "descendant": "Descendants"
+  },
+  "barre_outils": {
+    "branches_a_completer": "branch to complete | branch to complete | branches to complete"
+  },
+  "decouverte": {
+    "sous_titre": "Build, preserve and pass on your family heritage",
+    "intro": "Our family histories sometimes fade with time, distance and migration. {marque} helps you rebuild your African or Afro-descendant family tree, {memoire} and pass your heritage on to future generations, together, as a family.",
+    "intro_memoire": "preserve the memory of your loved ones",
+    "ce_que_vous_pouvez": "What you can do",
+    "outils": "Tools at your disposal",
+    "objectif_titre": "Our goal",
+    "objectif": "To preserve the memory of African and Afro-descendant families, reconnect lineages scattered by history and migration, and strengthen the bonds between generations.",
+    "fonctions": {
+      "construire_titre": "Build your tree",
+      "construire_texte": "Build your family tree together and connect the generations, hand in hand.",
+      "photos_titre": "Add photos",
+      "photos_texte": "Put a face to your loved ones by attaching a photo to each member of the tree.",
+      "correspondances_titre": "Find your matches",
+      "correspondances_texte": "Discover other members whose tree overlaps yours and confirm your matches together."
+    },
+    "outils_liste": {
+      "interactif": "Interactive tree",
+      "photos": "Photos",
+      "validation": "Collaborative validation"
+    },
+    "ce_que_vous_pouvez_y": "What you can do here",
+    "compris": "Got it"
+  },
+  "mon_arbre": "My tree",
+  "votre_arbre": "Your tree",
+  "autre_arbre": "Other tree",
+  "suggestion": {
+    "rejeter": "Reject",
+    "attente_autre": "Waiting for the other member to confirm",
+    "criteres": {
+      "nom_identique": "Same name",
+      "nom_similaire": "Similar name",
+      "meme_lieu": "Same place",
+      "lieu_proche": "Nearby place",
+      "dates_compatibles": "Compatible dates",
+      "meme_genre": "Same gender"
+    },
+    "statuts": {
+      "en_attente": "Pending",
+      "confirmee_de_mon_cote": "Confirmed on your side",
+      "confirmee": "Mutually confirmed",
+      "rejetee": "Rejected"
+    }
+  },
+  "lien": {
+    "pere": "Father",
+    "mere": "Mother",
+    "parent": "Parent",
+    "parent_non_precise": "Parent (unspecified)",
+    "conjoint": "Spouse",
+    "parent_generique": "Parent (generic)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Please select a person",
+    "choisir_type": "Please choose a link type",
+    "relier_avec": "Link with",
+    "rechercher_personne": "Search for a person…",
+    "chargement_personnes": "Loading people…",
+    "aucune_personne": "No one found",
+    "type_lien": "Link type",
+    "creation": "Creating…",
+    "creer_lien": "Create link"
+  },
+  "date_inconnue": "Unknown",
+  "panneau": {
+    "ajouter_parent_de": "Add a parent of {nom}",
+    "ajouter_enfant_de": "Add a child of {nom}",
+    "ajouter_conjoint_de": "Add a spouse of {nom}",
+    "modifier_nom": "Edit {nom}",
+    "fiche_personne": "Person profile",
+    "nb_parents": "no parents | {n} parent | {n} parents",
+    "nb_enfants": "no children | {n} child | {n} children",
+    "nb_conjoints": "no spouses | {n} spouse | {n} spouses",
+    "voir_detail": "View full details",
+    "actions": "Actions",
+    "supprimer_question": "Delete {nom}?",
+    "personne_retiree": "This person will be removed from the tree.",
+    "liens_supprimes": "no family links will be deleted. | {n} family link will be deleted. | {n} family links will be deleted.",
+    "suppression": "Deleting..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} is the father",
+    "est_sa_mere": "{nom} is the mother",
+    "est_son_parent": "{nom} is the parent",
+    "non_renseigne": "Not provided",
+    "non_renseignee": "Not provided",
+    "personne_ajoutee": "Person added!",
+    "ajoute_a_arbre": "{nom} has been added to your family tree.",
+    "etape": "Step {n} / {total}",
+    "optionnel": "(optional)",
+    "quel_lien": "Which relationship?",
+    "passer": "Skip",
+    "prefere_classique": "Prefer a standard form?",
+    "formulaire_rapide": "Quick form",
+    "accroche": {
+      "ajout_parent": "Let's add a parent to {nom}",
+      "ajout_enfant": "Let's add a child to {nom}",
+      "nom": "What is this family member's name?",
+      "prenom_nom": "Wonderful! And what is {nom}'s first name?",
+      "prenom": "And what is their first name?",
+      "genre_nom": "To get to know {nom} better…",
+      "genre": "To get to know them better…",
+      "vivant_nom": "Is {nom} still with us?",
+      "vivant": "Is this person still with us?",
+      "naissance_decede_nom": "Do you know when {nom} was born?",
+      "naissance_decede": "Do you know when this person was born?",
+      "naissance_nom": "Do you know when {nom} was born?",
+      "naissance": "Do you know when this person was born?",
+      "lieu_nom": "And where was {nom} born?",
+      "lieu": "And where were they born?",
+      "recap_nom": "Here is {nom}'s portrait!",
+      "recap": "Here is the summary!"
+    },
+    "transitions": {
+      "merci_souvenir": "Thank you for this memory",
+      "honorons": "Let us honour their memory",
+      "continuons": "Let's continue…",
+      "parfait": "Perfect!",
+      "tres_bien": "Great!",
+      "presque": "Almost done!",
+      "encore_un_peu": "Just a little more…",
+      "bientot_fini": "Nearly finished!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: My family tree | AfricanS",
+    "pagination": "{debut}–{fin} of {total}",
+    "aide": "What is Rootstree?",
+    "ajouter_personne": "Add a person",
+    "personnes_enregistrees": "no people saved | {n} person saved | {n} people saved",
+    "rechercher_personne": "Search for a person",
+    "rechercher_placeholder": "Search by last or first name…",
+    "arbre_vide": "Your tree is empty",
+    "arbre_vide_texte": "Add your first person to start building your family tree.",
+    "ajouter_premiere": "Add my first person",
+    "mon_espace": "My space",
+    "decouvertes": "Discoveries",
+    "nouvelle_personne": "New person"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Error while loading discoveries",
+    "erreur_confirmation": "Error while confirming",
+    "erreur_rejet": "Error while rejecting",
+    "titre": "My Discoveries",
+    "description": "Explore the matches detected between your tree and those of other community members.",
+    "vide_titre": "No matches yet",
+    "vide_texte": "Add more people, names and places to your family tree to increase your chances of discovering family connections.",
+    "enrichir": "Enrich my tree",
+    "nouvelles": "New suggestions",
+    "en_attente_autre": "Waiting for the other member",
+    "confirmees": "Confirmed matches",
+    "confirmee": "Confirmed",
+    "voir_dans_arbre": "View in tree"
+  },
+  "fiche": {
+    "sous_titre": "Profile of a person in your tree",
+    "fiche": "Profile",
+    "introuvable": "Person not found",
+    "introuvable_texte": "This profile does not exist or is not part of your tree.",
+    "retour_arbre": "Back to the tree",
+    "naissance": "Birth",
+    "deces": "Death",
+    "confirmer_suppression": "Confirm deletion of {nom}?",
+    "suppression_texte": "This will remove the person from your tree along with all their family links.",
+    "suppression_en_cours": "Deleting…",
+    "supprimer_definitivement": "Delete permanently",
+    "ajouter_lien": "Add a family link",
+    "nouveau_lien": "New family link",
+    "cette_fiche": "This profile",
+    "visualisation": "Visualisation",
+    "toutes_personnes": "All people",
+    "parents": "Parents",
+    "enfants": "Children",
+    "conjoints": "Spouses",
+    "enfant": "Child",
+    "aucun_parent": "No parents recorded",
+    "aucun_enfant": "No children recorded",
+    "aucun_conjoint": "No spouses recorded"
+  },
+  "visualisation": {
+    "erreur_chargement": "Error while loading the tree",
+    "erreur_creation": "Error while creating",
+    "erreur_modification": "Error while saving changes",
+    "erreur_suppression": "Error while deleting",
+    "chargement": "Loading the tree...",
+    "vide_texte": "Let the assistant guide you to build it step by step.",
+    "construire_assistant": "Build my tree with the assistant",
+    "assistant": "Assistant"
+  }
+}

@@ -28,7 +28,7 @@
             class="w-full max-w-2xl bg-white/70 backdrop-blur-xl border border-white/30 rounded-2xl shadow-2xl overflow-hidden"
             role="dialog"
             aria-modal="true"
-            aria-label="Recherche globale"
+            :aria-label="t('coquille.recherche.aria_dialogue')"
           >
             <!-- Barre de recherche -->
             <div class="flex items-center gap-3 px-5 py-4 border-b border-white/20">
@@ -40,10 +40,10 @@
                 ref="champRecherche"
                 v-model="termeRecherche"
                 type="text"
-                placeholder="Rechercher sur AfricanS..."
+                :placeholder="t('coquille.recherche.placeholder')"
                 class="flex-1 bg-transparent text-gray-800 placeholder-gray-400 text-lg outline-none font-body"
                 autocomplete="off"
-                aria-label="Terme de recherche"
+                :aria-label="t('coquille.recherche.aria_terme')"
                 @keydown.down.prevent="naviguerBas"
                 @keydown.up.prevent="naviguerHaut"
                 @keydown.enter.prevent="selectionnerActif"
@@ -63,7 +63,7 @@
                 v-else
                 @click="viderRecherche"
                 class="p-1 text-gray-400 hover:text-gray-600 transition-colors flex-shrink-0"
-                aria-label="Effacer la recherche"
+                :aria-label="t('coquille.recherche.effacer_recherche')"
               >
                 <font-awesome-icon icon="fa-solid fa-xmark" />
               </button>
@@ -75,13 +75,13 @@
               <div v-if="!termeRecherche && recherchesRecentes.length > 0" class="p-4">
                 <div class="flex items-center justify-between mb-3">
                   <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Recherches récentes
+                    {{ t('coquille.recherche.recentes') }}
                   </h3>
                   <button
                     @click="viderRecherchesRecentes"
                     class="text-xs text-gray-400 hover:text-custom-chocolat transition-colors"
                   >
-                    Effacer
+                    {{ t('commun.actions.effacer') }}
                   </button>
                 </div>
                 <div
@@ -102,7 +102,7 @@
               <!-- Acces rapide -->
               <div v-else-if="!termeRecherche" class="p-4">
                 <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
-                  Accès rapide
+                  {{ t('coquille.recherche.acces_rapide') }}
                 </h3>
                 <div class="grid grid-cols-2 gap-2">
                   <NuxtLink
@@ -113,7 +113,7 @@
                     class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-white/50 transition-colors"
                   >
                     <font-awesome-icon :icon="raccourci.icone" class="text-custom-chocolat/60 text-sm w-4" />
-                    <span class="text-sm text-gray-700">{{ raccourci.label }}</span>
+                    <span class="text-sm text-gray-700">{{ t(raccourci.label) }}</span>
                   </NuxtLink>
                 </div>
               </div>
@@ -126,7 +126,7 @@
                   class="mb-1"
                 >
                   <h3 class="px-5 py-2 text-xs font-semibold text-custom-chocolat/70 uppercase tracking-wide">
-                    {{ groupe.categorie }}
+                    {{ t(groupe.categorie) }}
                     <span class="text-gray-400 font-normal">({{ groupe.total || groupe.resultats.length }})</span>
                   </h3>
                   <div
@@ -165,10 +165,12 @@
                   class="text-gray-300 text-3xl mb-3"
                 />
                 <p class="text-gray-500 text-sm">
-                  Aucun résultat pour <strong>"{{ termeRecherche }}"</strong>
+                  <i18n-t scope="global" keypath="coquille.recherche.aucun_resultat" tag="span">
+                    <template #terme><strong>"{{ termeRecherche }}"</strong></template>
+                  </i18n-t>
                 </p>
                 <p class="text-gray-400 text-xs mt-1">
-                  Essayez avec d'autres termes de recherche
+                  {{ t('coquille.recherche.essayer_autres') }}
                 </p>
               </div>
             </div>
@@ -178,19 +180,19 @@
               <div class="flex items-center gap-4 text-xs text-gray-400">
                 <span class="hidden sm:flex items-center gap-1">
                   <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">↑↓</kbd>
-                  naviguer
+                  {{ t('coquille.recherche.naviguer') }}
                 </span>
                 <span class="hidden sm:flex items-center gap-1">
                   <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">↵</kbd>
-                  ouvrir
+                  {{ t('coquille.recherche.ouvrir') }}
                 </span>
                 <span class="flex items-center gap-1">
                   <kbd class="px-1.5 py-0.5 bg-gray-100/50 border border-gray-200/50 rounded text-[10px]">esc</kbd>
-                  fermer
+                  {{ t('coquille.recherche.fermer') }}
                 </span>
               </div>
               <span v-if="termeRecherche && !enChargement" class="text-xs text-gray-400">
-                {{ nombreTotalResultats }} résultat{{ nombreTotalResultats > 1 ? 's' : '' }}
+                {{ t('commun.compteurs.resultats', nombreTotalResultats) }}
               </span>
             </div>
           </div>
@@ -212,6 +214,7 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
+const { t } = useI18n()
 const champRecherche = ref<HTMLInputElement | null>(null)
 
 const {
@@ -253,14 +256,14 @@ onUnmounted(() => {
   }
 })
 
-// Raccourcis rapides
+// Raccourcis rapides (`label` = clé de traduction)
 const raccourcisRapides = [
-  { label: 'Événements', to: '/evenements', icone: 'fa-solid fa-calendar' },
-  { label: 'Marché Africain', to: '/marche-africain', icone: 'fa-solid fa-store' },
-  { label: 'Bibliothèque', to: '/bibliotheque/numerique', icone: 'fa-solid fa-book' },
-  { label: 'Experts', to: '/experts', icone: 'fa-solid fa-users' },
-  { label: 'Projets', to: '/financer-projet', icone: 'fa-solid fa-rocket' },
-  { label: 'Radios', to: '/medias/radios', icone: 'fa-solid fa-radio' },
+  { label: 'coquille.recherche.categories.evenements', to: '/evenements', icone: 'fa-solid fa-calendar' },
+  { label: 'coquille.recherche.categories.marche', to: '/marche-africain', icone: 'fa-solid fa-store' },
+  { label: 'coquille.recherche.categories.bibliotheque', to: '/bibliotheque/numerique', icone: 'fa-solid fa-book' },
+  { label: 'coquille.recherche.categories.experts', to: '/experts', icone: 'fa-solid fa-users' },
+  { label: 'coquille.recherche.categories.projets', to: '/financer-projet', icone: 'fa-solid fa-rocket' },
+  { label: 'coquille.recherche.categories.radios', to: '/medias/radios', icone: 'fa-solid fa-radio' },
 ]
 
 // Navigation clavier

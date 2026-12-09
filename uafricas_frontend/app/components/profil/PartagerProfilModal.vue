@@ -10,6 +10,8 @@ defineProps<{ isOpen: boolean, profilNom: string, profilPrenom: string }>()
 
 defineEmits<{ (e: 'close'): void, (e: 'submit', legende: string): void }>()
 
+const { t } = useI18n()
+
 // Les pages pilotent l'envoi par `ref` : la référence est relayée telle quelle.
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: () => void } | null>(null)
 defineExpose({
@@ -23,13 +25,15 @@ defineExpose({
   <AfricansModalePartage
     ref="coquille"
     :is-open="isOpen"
-    titre="Partager ce profil"
-    succes-texte="Ce profil apparaît désormais sur la page Publications."
+    :titre="t('profil.partager.titre')"
+    :succes-texte="t('profil.partager.succes')"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous partagez le profil de
-    <strong class="font-bold text-af-encre">{{ profilPrenom }} {{ profilNom }}</strong>
-    sur le mur communautaire.
+    <i18n-t scope="global" keypath="profil.partager.texte" tag="span">
+      <template #nom>
+        <strong class="font-bold text-af-encre">{{ profilPrenom }} {{ profilNom }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModalePartage>
 </template>

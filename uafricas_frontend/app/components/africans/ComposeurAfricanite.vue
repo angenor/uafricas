@@ -2,18 +2,18 @@
   <AfricansModale
     :model-value="modelValue"
     ton="vert"
-    titre="Nouvelle africanité"
-    :sous-titre="`Visible de vos ami(e)s pendant ${DUREE_HEURES} heures, puis elle disparaît.`"
+    :titre="t('coquille.composeur.titre')"
+    :sous-titre="t('coquille.composeur.sous_titre', { heures: DUREE_HEURES })"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <div class="flex flex-col gap-5">
       <AfricansBascule
         v-model="forme"
-        libelle="Forme de l'africanité"
+        :libelle="t('coquille.composeur.forme')"
         :options="[
-          { valeur: 'texte', libelle: 'Texte', icone: 'fa-solid fa-quote-left' },
-          { valeur: 'image', libelle: 'Image', icone: 'fa-solid fa-image' },
-          { valeur: 'video', libelle: 'Vidéo', icone: 'fa-solid fa-video' },
+          { valeur: 'texte', libelle: t('coquille.composeur.texte'), icone: 'fa-solid fa-quote-left' },
+          { valeur: 'image', libelle: t('coquille.composeur.image'), icone: 'fa-solid fa-image' },
+          { valeur: 'video', libelle: t('commun.general.video'), icone: 'fa-solid fa-video' },
         ]"
       />
 
@@ -25,20 +25,20 @@
           :style="{ backgroundColor: couleur }"
         >
           <p class="text-[20px]/[1.4] font-bold whitespace-pre-line text-white">
-            {{ texte || 'Votre texte apparaîtra ici' }}
+            {{ texte || t('coquille.composeur.apercu_vide') }}
           </p>
         </div>
 
         <AfricansChamp
           v-model="texte"
-          libelle="Texte"
+          :libelle="t('coquille.composeur.texte')"
           type="textarea"
-          placeholder="Quelques mots…"
-          :aide="`${texte.length} / ${TEXTE_MAX_AFRICANITE} caractères`"
+          :placeholder="t('coquille.composeur.texte_placeholder')"
+          :aide="t('coquille.composeur.caracteres', { n: texte.length, max: TEXTE_MAX_AFRICANITE })"
         />
 
         <div class="flex flex-col gap-2">
-          <p class="text-[14px]/[1.4] text-af-atone italic">Couleur de fond</p>
+          <p class="text-[14px]/[1.4] text-af-atone italic">{{ t('coquille.composeur.couleur_fond') }}</p>
           <div class="flex flex-wrap gap-2">
             <button
               v-for="c in COULEURS_AFRICANITE"
@@ -47,7 +47,7 @@
               class="size-9 rounded-full border-2 transition"
               :class="couleur === c ? 'border-af-encre scale-110' : 'border-transparent hover:scale-105'"
               :style="{ backgroundColor: c }"
-              :aria-label="`Couleur ${c}`"
+              :aria-label="t('coquille.composeur.couleur', { c })"
               :aria-pressed="couleur === c"
               @click="couleur = c"
             />
@@ -65,10 +65,10 @@
             class="text-3xl text-af-chocolat"
           />
           <span class="text-[14px]/[1.4] font-bold">
-            {{ fichier ? fichier.name : `Choisir ${forme === 'image' ? 'une image' : 'une vidéo courte'}` }}
+            {{ fichier ? fichier.name : (forme === 'image' ? t('coquille.composeur.choisir_image') : t('coquille.composeur.choisir_video')) }}
           </span>
           <span v-if="fichier" class="text-[12px]/[1.4] text-af-atone">
-            {{ (fichier.size / (1024 * 1024)).toFixed(1) }} Mo
+            {{ t('coquille.composeur.taille_mo', { taille: formaterNombre(fichier.size / (1024 * 1024), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }}
           </span>
           <input
             type="file"
@@ -81,14 +81,14 @@
         <!-- La borne est dite AVANT l'envoi. Le serveur la fait respecter, mais
              découvrir un refus après avoir téléversé 40 Mo est une perte sèche. -->
         <p v-if="forme === 'video'" class="text-[12px]/[1.4] text-af-atone">
-          Vidéo courte, 15 Mo au maximum. La plateforme ne recompresse rien.
+          {{ t('coquille.composeur.video_aide') }}
         </p>
       </template>
 
       <AfricansChamp
         v-model="legende"
-        libelle="Légende"
-        placeholder="Facultative"
+        :libelle="t('coquille.composeur.legende')"
+        :placeholder="t('coquille.composeur.facultative')"
         icone="fa-solid fa-pen"
       />
 
@@ -104,7 +104,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="$emit('update:modelValue', false)"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         :desactive="enCours || !pretAPublier"
@@ -112,7 +112,7 @@
         :icone="enCours ? 'fa-solid fa-spinner' : undefined"
         @click="publier"
       >
-        {{ enCours ? 'Publication…' : 'Publier' }}
+        {{ enCours ? t('coquille.composeur.publication') : t('commun.actions.publier') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -129,6 +129,8 @@ const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{ 'update:modelValue': [boolean], publiee: [] }>()
 
 const DUREE_HEURES = 24
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
 
 const { publierTexte, publierMedia, erreur } = useAfricanite()
 
@@ -156,7 +158,7 @@ async function publier() {
   erreurLocale.value = null
 
   if (forme.value === 'texte' && texte.value.trim().length > TEXTE_MAX_AFRICANITE) {
-    erreurLocale.value = `Texte trop long (${texte.value.trim().length} caractères, ${TEXTE_MAX_AFRICANITE} au maximum).`
+    erreurLocale.value = t('coquille.composeur.trop_long', { n: texte.value.trim().length, max: TEXTE_MAX_AFRICANITE })
     return
   }
 

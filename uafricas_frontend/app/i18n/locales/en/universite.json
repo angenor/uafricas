@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "University institute for the development of Africa",
+    "intro": "{nom} opens up access to quality higher education for all Africans, wherever they are in the world. The institute brings {formations} on the issues that matter for the continent's development and the strengthening of its governance.",
+    "formations_masse": "mass-scale courses",
+    "vision_titre": "Our vision",
+    "vision_texte": "To become the benchmark for digital education in Africa, building a bridge between the continent's best academic institutions and learners in the diaspora.",
+    "valeurs_titre": "Our values",
+    "valeurs": {
+      "excellence": "Academic excellence",
+      "accessibilite": "Accessibility and inclusion",
+      "innovation": "Teaching innovation",
+      "collaboration": "Pan-African collaboration",
+      "durable": "Sustainable development",
+      "integrite": "Integrity and transparency"
+    },
+    "impact_titre": "Our impact",
+    "impact_texte": "Giving thousands of learners access to quality education, and thereby contributing to skills development and the digital transformation of Africa."
+  },
+  "presentation": {
+    "sous_titre": "The digital university serving Africa's development",
+    "intro": "{nom} is a pan-African online university that makes learning {portee}. It delivers courses, programmes and workshops at scale, designed around the continent's major challenges, to strengthen the skills of citizens, professionals and organisations, and to open up better job and career prospects.",
+    "portee": "accessible to everyone",
+    "que_faire": "What you can do here",
+    "outils_titre": "Tools at your disposal",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "To develop skills across Africa at scale, improve employability and performance, and strengthen the capacity of African organisations.",
+    "compris": "Got it",
+    "fonctionnalites": {
+      "former_titre": "Learn online",
+      "former_texte": "Courses structured into chapters and lessons, at your own pace, with progress tracking.",
+      "competences_titre": "Build your skills",
+      "competences_texte": "Governance, innovation, AI, entrepreneurship, economic and social development."
+    },
+    "outils": {
+      "elearning": "E-learning platform",
+      "inscription": "Course registration",
+      "suivi": "Progress tracking"
+    }
+  },
+  "formation": {
+    "type_defaut": "Course",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Workshop",
+      "concertation": "Consultation",
+      "grand_public": "Courses for the general public"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Registration open",
+      "complet": "Full",
+      "en_cours": "In progress",
+      "termine": "Finished",
+      "annule": "Cancelled",
+      "programme": "Scheduled",
+      "suspendu": "Suspended"
+    },
+    "prochainement": "Coming soon",
+    "formats": {
+      "en_ligne": "Online",
+      "presentiel": "In person",
+      "hybride": "Hybrid"
+    },
+    "formateur": "Trainer",
+    "debut": "Start",
+    "places": "Places",
+    "inscrits_sur": "{inscrits}/{places} registered"
+  },
+  "filtres": {
+    "titre": "Filter courses",
+    "type": "Course type",
+    "statut": "Status",
+    "reinitialiser": "Reset filters"
+  },
+  "faculte": {
+    "ecole_partenaire": "Partner school",
+    "licences": "no bachelor's | {n} bachelor's | {n} bachelor's",
+    "masters": "no master's | {n} master's | {n} master's",
+    "doctorats": "no PhD | {n} PhD | {n} PhDs",
+    "certificats": "no certificate | {n} certificate | {n} certificates",
+    "interesses": "{n} interested | {n} interested | {n} interested",
+    "manifester_interet": "Express my interest",
+    "erreur_chargement": "This faculty cannot be loaded at the moment.",
+    "meta_titre": "Faculty | Muniversa",
+    "libelle": "Faculty",
+    "programmes": {
+      "licences": "Bachelor's degrees",
+      "masters": "Master's degrees",
+      "doctorats": "PhDs",
+      "certificats": "Certificates"
+    },
+    "non_chargee": "This faculty could not be loaded",
+    "introuvable": "Faculty not found",
+    "introuvable_texte": "The faculty you are looking for does not exist or is no longer a partner.",
+    "retour": "Back to faculties",
+    "a_propos": "About",
+    "programmes_proposes": "Programmes offered",
+    "points_forts": "Strengths",
+    "domaines": "Fields of study",
+    "site": "Institution website",
+    "conditions": "Admission requirements",
+    "diplome_minimum": "Minimum qualification",
+    "langues_enseignement": "Languages of instruction",
+    "frais_annuels": "Annual fees",
+    "frais_fourchette": "{min} to {max} FCFA",
+    "bourses": "Scholarships available",
+    "periodes": "Registration periods",
+    "effectifs": "Enrolment",
+    "inscrits_total": "Total enrolled",
+    "cette_annee": "This year",
+    "candidater": "Apply"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Course programme",
+    "chapitres": "no chapters | {n} chapter | {n} chapters",
+    "lecons": "no lessons | {n} lesson | {n} lessons",
+    "vide": "The detailed programme for this course will be available soon.",
+    "ma_progression": "My progress",
+    "progression": "{faites}/{total} lessons · {pct}%",
+    "reserve_titre": "Content reserved for registered learners",
+    "reserve_texte": "Register for free to access the videos, materials and resources for each lesson.",
+    "inscrire_acceder": "Register to access",
+    "chapitre_n": "Chapter {n}.",
+    "document": "Document",
+    "video_lecon": "Lesson video",
+    "telecharger_document": "Download the document",
+    "lecon_terminee": "Lesson completed",
+    "marquer_terminee": "Mark as completed"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: University institute for the development of Africa | AfricanS",
+    "meta_description": "Bringing mass-scale courses on development and governance issues in Africa to everyone.",
+    "sections": {
+      "facultes_titre": "Faculties",
+      "facultes_description": "Discover our partner faculties and their programmes of excellence.",
+      "facultes_action": "Explore the faculties",
+      "formations_titre": "Courses",
+      "formations_description": "MOOCs, workshops and consultations to build your skills."
+    },
+    "voir_formations": "View courses",
+    "aide": "What is Muniversa?",
+    "a_venir": "Upcoming courses",
+    "inscrits": "{n} registered | {n} registered | {n} registered",
+    "aucune_titre": "No upcoming courses at the moment",
+    "aucune_texte": "Upcoming sessions will appear here as soon as they open.",
+    "stats": {
+      "titre": "Statistics",
+      "facultes": "Partner faculties",
+      "formations": "Available courses",
+      "apprenants": "Registered learners",
+      "territoires": "Territories represented"
+    }
+  },
+  "formations": {
+    "titre": "Available courses",
+    "sous_titre": "MOOCs, CLOMs, workshops and consultations to build your skills",
+    "compteur": "no courses | {n} course | {n} courses",
+    "rechercher": "Search for a course",
+    "recherche_placeholder": "Title, speaker, keyword…",
+    "trier_par": "Sort by",
+    "aucune_critere": "No courses match your criteria",
+    "aucune_programmee": "No courses scheduled at the moment",
+    "filtres": "Filters",
+    "aussi": "Also in Muniversa",
+    "mon_espace": "My space",
+    "africalive": "Africalive",
+    "inscription_titre": "Register for the course",
+    "inscription_confirmer": "You would like to register for {titre}.",
+    "inscription_en_cours": "Registering…",
+    "meta_titre": "Courses | Muniversa",
+    "inscription_reussie": "Registration successful!",
+    "inscription_erreur": "Registration failed. Please check that you are signed in."
+  },
+  "detail": {
+    "introuvable_titre": "Course not found",
+    "introuvable_texte": "This course does not exist or is no longer offered.",
+    "retour": "Back to courses",
+    "objectif": "Objective",
+    "objectif_vide": "The objectives of this course will be announced shortly.",
+    "presentation": "Overview",
+    "prerequis": "Prerequisites",
+    "intervenants": "Speakers",
+    "responsable": "Course lead",
+    "autres_intervenants": "More speakers may be announced before the start.",
+    "inscription": "Registration",
+    "acces_en_ligne": "Online access",
+    "inscrit": "You are registered",
+    "fin": "End",
+    "format": "Format",
+    "ville": "City",
+    "certifiante": "Certified",
+    "evaluation_finale": "Final assessment"
+  },
+  "facultes": {
+    "meta_titre": "Partner faculties | Muniversa",
+    "titre": "Our partner faculties",
+    "sous_titre": "The faculties working with Muniversa for your academic success",
+    "compteur": "no faculties | {n} faculty | {n} faculties",
+    "inscriptions_fermees": "Registration closed",
+    "aucune": "No partner faculties at the moment",
+    "aucune_critere": "No faculties match your criteria",
+    "recherche_placeholder": "Name, acronym, field…",
+    "domaine": "Field of study",
+    "tous_domaines": "All fields",
+    "type_etablissement": "Type of institution",
+    "tous_types": "All types",
+    "public": "Public",
+    "prive": "Private",
+    "ouvertes_uniquement": "Open registration only",
+    "interet_pour": "You are expressing interest in {titre}.",
+    "candidature_fermee": "Online applications are not open yet. In the meantime, please contact the partner institution directly.",
+    "erreur_liste": "Error while loading faculties",
+    "erreur_introuvable": "Faculty not found",
+    "erreur_detail": "Error while loading the faculty"
+  },
+  "mon_espace": {
+    "titre": "My INUDA space",
+    "sous_titre": "Track your learning journey",
+    "mes_inscriptions": "My registrations",
+    "gerer": "Manage your courses and track your progress",
+    "retour": "Back to INUDA",
+    "stats": {
+      "suivies": "Courses taken",
+      "terminees": "Completed"
+    },
+    "statuts": {
+      "en_cours": "In progress",
+      "terminee": "Completed",
+      "non_commencee": "Not started"
+    },
+    "demo_titre": "Demo mode",
+    "demo_texte": "This page shows demo data. Sign in to see your actual registrations and track your progress.",
+    "recherche_placeholder": "Search for a course...",
+    "tous_statuts": "All statuses",
+    "progression": "Progress",
+    "inscrit_le": "Registered on {date}",
+    "heures_estimees": "{n} h estimated",
+    "certificat": "Certificate",
+    "aucune": "No registrations found",
+    "decouvrir": "Discover courses",
+    "meta_titre": "My space - INUDA",
+    "fil_universite": "University",
+    "fil_mon_espace": "My space"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "What is BadGoodhabits?",
+      "erreur_chargement": "Could not load contributions",
+      "feliciter": "Praise",
+      "gravite": "Severity",
+      "impact": "Impact",
+      "impact_niveau": "{niveau} impact",
+      "meta_description": "Expose bad practices and praise good actions.",
+      "meta_titre": "BadGoodhabits: Citizen governance | AfricanS",
+      "preuve": "Evidence",
+      "sous_titre": "Exposing bad practices and praising good actions",
+      "vide": "Published contributions will appear here."
+    },
+    "compteurs": {
+      "felicitations": "{n} praise | {n} praise | {n} praises",
+      "likes": "{n} likes | {n} like | {n} likes",
+      "soutiens": "{n} supporters | {n} supporter | {n} supporters"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Build a directory of replicable good practices.",
+            "titre": "Build on initiatives"
+          },
+          "partager": {
+            "texte": "Post contributions on the community wall to spread the word.",
+            "titre": "Share widely"
+          },
+          "signaler": {
+            "texte": "Document bad practices with evidence (photos, PDF documents).",
+            "titre": "Report what harms"
+          },
+          "valoriser": {
+            "texte": "Highlight exemplary and inspiring initiatives.",
+            "titre": "Showcase the best"
+          }
+        },
+        "intro": "Our everyday actions shape tomorrow's Africa. {marque} is a citizen space to {bonnes} and {nuit} the common good, based on verifiable facts — so that together we grow responsibility, transparency and active citizenship.",
+        "intro_bonnes": "highlight good practices",
+        "intro_nuit": "report what harms",
+        "objectif": "Strengthen civic spirit and responsibility, promote transparency and accountability, and spread positive models that inspire as many people as possible.",
+        "outils": {
+          "gravite": "Severity & impact",
+          "partage": "Community sharing",
+          "photos": "Photos & documents (PDF)",
+          "signalements": "Reports with evidence"
+        },
+        "sous_titre": "Expose what harms, praise what inspires"
+      },
+      "commun": {
+        "faire": "What you can do here",
+        "notre_objectif": "Our goal",
+        "outils": "Tools at your disposal"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Structure each analysis in two parts: prejudice and reality.",
+            "titre": "Publish fact-checks"
+          },
+          "reagir": {
+            "texte": "Like the parts, react with emoji and report misleading content.",
+            "titre": "React & report"
+          },
+          "sources": {
+            "texte": "Give the original source and attach evidence (photo or PDF).",
+            "titre": "Trace the sources"
+          },
+          "verifier": {
+            "texte": "Scrutinise articles, images, videos and rumours as a group.",
+            "titre": "Check together"
+          }
+        },
+        "intro": "Online, many preconceptions and false stories circulate about Africa. {marque} is a space where we check {ensemble} the content going around — articles, images, videos, rumours — to separate fact from fiction and tell the story of a {fiable} Africa.",
+        "intro_ensemble": "together",
+        "intro_fiable": "reliable, nuanced and verified",
+        "objectif": "Push back disinformation and clichés about Africa, sharpen everyone's critical thinking and show a fairer picture of the continent.",
+        "outils": {
+          "collaborative": "Collaborative fact-checking",
+          "reactions": "Reactions & reporting",
+          "sources": "Sources & evidence",
+          "volets": "Prejudice / reality parts"
+        },
+        "sous_titre": "Check the facts and stand up for the truth about Africa"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Link your idea to a theme: governance, education, health, environment…",
+            "titre": "Target an issue"
+          },
+          "diffuser": {
+            "texte": "Share the proposals that inspire you on the community wall.",
+            "titre": "Share with the community"
+          },
+          "explorer": {
+            "texte": "Browse and filter the community's ideas by theme and territory.",
+            "titre": "Explore proposals"
+          },
+          "proposer": {
+            "texte": "Publish a structured proposal: goal, practical steps and beneficiaries.",
+            "titre": "Suggest an idea"
+          }
+        },
+        "intro": "Africa is full of ideas and talent. {marque} is a collective intelligence lab: a space that brings together ideas, expertise and experience to imagine, together, {reponses} to the challenges facing the continent, Afro-descendants and the diaspora.",
+        "intro_reponses": "practical answers",
+        "objectif": "Bring out innovative solutions for African development, widen citizen participation in major debates and bring experts, institutions and citizens closer together.",
+        "outils": {
+          "categories": "Theme categories",
+          "partage": "Community sharing",
+          "recherche": "Search & filters",
+          "structurees": "Structured proposals"
+        },
+        "sous_titre": "A collective intelligence lab for Africa"
+      }
+    },
+    "erreurs": {
+      "chargement": "Loading failed",
+      "inconnue": "Unknown error",
+      "partage": "Could not share.",
+      "reaction": "Could not save your reaction",
+      "signalement": "Could not send the report"
+    },
+    "factcheck": {
+      "aide": "What is Factcheck?",
+      "meta_description": "Check together the preconceptions and false information circulating about Africa.",
+      "meta_titre": "Factcheck: Citizen governance | AfricanS",
+      "prejuge": "Prejudice",
+      "preuve_pdf": "Evidence (PDF)",
+      "preuve_photo": "View the evidence (photo)",
+      "publier": "Publish a factcheck",
+      "realite": "Reality",
+      "sans_preuve": "No evidence",
+      "sources": "Sources",
+      "sous_titre": "Checking preconceptions about Africa",
+      "type": {
+        "adage_legende": "Saying / Legend",
+        "fait_vecu": "Lived or observed fact",
+        "on_dit": "Hearsay"
+      },
+      "vide": "Published fact-checks will appear here."
+    },
+    "filtres": {
+      "titre": "Filters",
+      "tous_territoires": "All territories",
+      "verifies_uniquement": "Verified only"
+    },
+    "ideaforces": {
+      "aide": "What is Ideaforces?",
+      "aucune": "No ideas found",
+      "meta_description": "Share ideas and directions on the continent's development challenges.",
+      "meta_titre": "Ideaforces: Citizen governance | AfricanS",
+      "objectif": "Goal",
+      "proposer": "Suggest an idea",
+      "sous_titre": "Sharing ideas and directions on development challenges",
+      "vide": "Published proposals will appear here."
+    },
+    "index": {
+      "aucune": "No contributions yet",
+      "contributions": "Contributions",
+      "dernieres": "Latest contributions",
+      "espaces": {
+        "badhabits": "Reporting bad practices and harmful habits.",
+        "factcheck": "Fact-checking and fighting disinformation.",
+        "ideaforces": "Ideas and positive forces for Africa."
+      },
+      "espaces_titre": "The three citizen spaces",
+      "explorer": "Explore",
+      "meta_description": "Engaging African and Afro-descendant citizens and the diaspora in improving Africa's political, social and economic governance.",
+      "meta_titre": "Novagouv: Citizen governance | AfricanS",
+      "sous_titre": "Help improve our society",
+      "vide": "Contributions from the three spaces will appear here as soon as they are published."
+    },
+    "liste": {
+      "aucun_resultat": "No results found",
+      "filtres": "(filtered) | (filtered) | (filtered)",
+      "modifier_filtres": "Try changing your search filters.",
+      "resultats": "no results | {n} result | {n} results"
+    },
+    "modale": {
+      "ajouter_url": "Add a URL",
+      "aucun_media": "No media. Add URLs of images, videos or documents if needed.",
+      "choisir_image": "Choose an image",
+      "date_publication": "The recorded date is the publication date.",
+      "erreur_publication": "Publishing failed",
+      "erreur_territoires": "Could not load territories",
+      "erreurs": {
+        "territoire": "Please select a territory."
+      },
+      "image": "Illustration image",
+      "image_invalide": "Please choose an image (JPEG, PNG or WebP).",
+      "joindre": "Attach a file",
+      "localisation": "Location",
+      "medias": "Media (optional URLs)",
+      "pdf_joint": "PDF document attached",
+      "photo_jointe": "Photo attached",
+      "preuve": "Evidence (photo or PDF)",
+      "publication_en_cours": "Publishing…",
+      "publication_immediate": "Your contribution will be published immediately and visible to all users.",
+      "region": "Region",
+      "retirer_image": "Remove image",
+      "retirer_preuve": "Remove evidence",
+      "retirer_url": "Remove URL {n}",
+      "selectionner_territoire": "Select a territory",
+      "televersement": "Uploading…",
+      "televersement_impossible": "Upload failed",
+      "ville": "City / Neighbourhood / Area"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Add a step",
+      "ajouter_solution": "Add a proposal",
+      "anonyme": "Publish anonymously",
+      "anonyme_aide": "Your name will not be shown publicly",
+      "aucun_media": "No media. Add URLs of images or videos if needed.",
+      "aucune_modalite": "No steps. Add at least one practical step.",
+      "aucune_solution": "No proposals. Suggest practical solutions (optional).",
+      "categories_bonne": {
+        "civisme": "Civic spirit",
+        "education": "Education",
+        "environnement": "Environment",
+        "initiative_citoyenne": "Citizen initiative",
+        "innovation_sociale": "Social innovation",
+        "leadership_exemplaire": "Exemplary leadership",
+        "sante": "Health",
+        "service_public_exemplaire": "Exemplary public service",
+        "solidarite": "Solidarity",
+        "transparence": "Transparency"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Limited access to services",
+        "corruption": "Corruption",
+        "infrastructure_degradee": "Degraded infrastructure",
+        "insalubrite": "Unsanitary conditions",
+        "probleme_securite": "Security problem",
+        "service_public_defaillant": "Failing public service"
+      },
+      "courriel": "Email",
+      "description_placeholder_bonne": "Briefly describe this good practice…",
+      "description_placeholder_mauvaise": "Briefly describe the problem…",
+      "details": "Problem details",
+      "details_placeholder": "Explain the problem, its context and its consequences in detail…",
+      "erreurs": {
+        "courriel": "Enter a valid email address.",
+        "details": "The problem details must be at least 10 characters long.",
+        "identite": "Your legal first and last names are required for a report.",
+        "modalite": "Add at least one replication step.",
+        "telephone": "Enter a phone contact."
+      },
+      "etapes": {
+        "detail": "Details",
+        "pratique": "The practice",
+        "preuves": "Evidence & place",
+        "publication": "You & publishing"
+      },
+      "identite": "Your identity details",
+      "identite_aide": "A report cannot be anonymous: you must share your real identity and contact details.",
+      "modalite_placeholder": "Step {n}…",
+      "modalites": "Practical steps to replicate",
+      "modalites_aide": "Describe how to replicate this good practice in practice: steps, conditions, resources…",
+      "modalites_max": "(10 steps maximum)",
+      "nom": "Last name (legal)",
+      "prenom": "First name (legal)",
+      "preuves": "Evidence (images or PDF)",
+      "preuves_aide": "Up to 5 files (JPEG, PNG, WebP images or PDF).",
+      "publication_bonne": "Your praise will be published immediately. Keep it factual and inspiring.",
+      "publication_mauvaise": "Your report will be published immediately. Keep it factual and respectful.",
+      "reproductibilite": "Replicability / Transfer",
+      "reproductibilite_placeholder": "How can other communities replicate this action?",
+      "retirer_modalite": "Remove step {n}",
+      "retirer_preuve": "Remove evidence {n}",
+      "retirer_solution": "Remove proposal {n}",
+      "solution_placeholder": "Proposal {n}…",
+      "solutions": "Proposed solutions",
+      "solutions_max": "(10 proposals maximum)",
+      "sous_titre_bonne": "Showcase an exemplary governance action",
+      "sous_titre_mauvaise": "Expose a governance problem",
+      "telephone": "Contact (phone)",
+      "temoignages": "Testimonials",
+      "temoignages_placeholder_bonne": "Testimonials, figures, media…",
+      "temoignages_placeholder_mauvaise": "Testimonials from people affected or who witnessed the facts…",
+      "temoignages_preuves": "Testimonials / Evidence",
+      "titre_placeholder_bonne": "Sum up the good practice in one sentence…",
+      "titre_placeholder_mauvaise": "Sum up the bad practice in one sentence…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} characters (minimum 10)",
+      "contenu": "Factcheck content",
+      "contenu_placeholder": "Describe the preconception to check and give your factual analysis…",
+      "contenu_trop_court": "The factcheck content must be at least 10 characters long.",
+      "etapes": {
+        "affirmation": "The claim",
+        "analyse": "The analysis"
+      },
+      "sinon_sans_preuve": "Otherwise, “No evidence” will be shown.",
+      "source": "Source",
+      "sous_titre": "Check a preconception about Africa",
+      "titre": "Publish a FactCheck",
+      "titre_prejuge": "Prejudice title",
+      "titre_realite": "Reality title",
+      "type": "Type",
+      "type_on_dit": "Hearsay / heard somewhere",
+      "verdict": "Verdict",
+      "verdicts": {
+        "faux": "False",
+        "non_verifie": "Unverified",
+        "partiellement_vrai": "Partly true",
+        "trompeur": "Misleading",
+        "vrai": "True"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Add a step",
+      "aucune_etape": "No steps. Describe the practical implementation steps (optional).",
+      "categorie": "Category",
+      "categories": {
+        "acces_energie": "Access to energy",
+        "amelioration_gouvernance": "Better governance",
+        "autre": "Other",
+        "education_formation": "Education and training",
+        "emploi_jeunes": "Youth employment",
+        "environnement": "Environment",
+        "infrastructures": "Infrastructure",
+        "lutte_corruption": "Fighting corruption",
+        "retour_cerveaux": "Brain gain",
+        "sante_publique": "Public health",
+        "transport": "Transport",
+        "union_africains": "Unity of Africans",
+        "union_diaspora": "Unity of the diaspora",
+        "urbanisation_durable": "Sustainable urbanisation"
+      },
+      "description_generale": "General description",
+      "description_placeholder": "Briefly present your proposal…",
+      "details": "Proposal details",
+      "details_placeholder": "Develop your idea in detail: goals, methods, beneficiaries…",
+      "erreurs": {
+        "categorie": "Please select a category.",
+        "description": "The general description must be at least 10 characters long.",
+        "details": "The proposal details must be at least 10 characters long.",
+        "titre": "The title must be at least 5 characters long."
+      },
+      "etape_placeholder": "Step {n}…",
+      "etapes": {
+        "idee": "The idea",
+        "localisation": "Location & media",
+        "mise_en_oeuvre": "Implementation"
+      },
+      "impact": "Expected impact",
+      "impact_placeholder": "Positive effects expected in the short and long term…",
+      "modalites": "Proposed practical operating steps",
+      "modalites_max": "(10 steps maximum)",
+      "plan": "Implementation plan",
+      "plan_placeholder": "Practical steps to implement the idea…",
+      "preciser_categorie": "Specify the category",
+      "publication_immediate": "Your proposal will be published immediately and visible to the whole community.",
+      "ressources": "Resources needed",
+      "ressources_placeholder": "Human, financial, material resources…",
+      "retirer_etape": "Remove step {n}",
+      "sous_titre": "Share a direction for development",
+      "titre": "Suggest a key idea",
+      "titre_placeholder": "State your idea in one clear sentence…",
+      "titre_proposition": "Proposal title",
+      "urgence": "Urgency",
+      "urgences": {
+        "critique": "Critical",
+        "elevee": "High",
+        "faible": "Low"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Critical",
+        "faible": "Low",
+        "grave": "Serious",
+        "moyenne": "Moderate"
+      },
+      "impact": {
+        "exemplaire": "Exemplary",
+        "faible": "Modest",
+        "fort": "Strong",
+        "moyen": "Moderate"
+      }
+    },
+    "partage": {
+      "email": "Email",
+      "partager_mur": "Share on the wall",
+      "titre_modale": "Share this post",
+      "titre_mur": "Share on the /publications wall",
+      "vous_partagez": "You are sharing {titre} on the community wall."
+    },
+    "reactions": {
+      "coeur": "Love",
+      "jaime_pas": "Dislike",
+      "pouce": "Like",
+      "rire": "Makes me laugh"
+    },
+    "signalement": {
+      "confirmer": "Report this post as inappropriate or misleading?",
+      "deja_signale": "You had already reported this post.",
+      "merci": "Thank you, your report has been recorded.",
+      "signale": "Reported",
+      "suspendue": "Post suspended: it exceeded the report threshold.",
+      "titre_signale": "You reported this post",
+      "titre_signaler": "Report this post"
+    }
+  }
+}

@@ -8,6 +8,9 @@ const props = defineProps<{
   partage: PartageMediaAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -19,13 +22,14 @@ const resoudreUrl = (url: string | null | undefined): string | null => {
 
 // Chaque type a son vocabulaire et son icône : « a partagé une chaîne » ne se
 // dit pas de la même façon que « a partagé une émission de radio ».
+// Les libellés sont des CLÉS de traduction, résolues à l'affichage.
 const HABILLAGE: Record<TypeMedia, { verbe: string; badge: string; icone: string[] }> = {
-  chaine_tv: { verbe: 'a partagé une chaîne de télévision', badge: 'Chaîne', icone: ['fas', 'tv'] },
-  station_radio: { verbe: 'a partagé une station de radio', badge: 'Station', icone: ['fas', 'radio'] },
-  emission_tele: { verbe: 'a partagé un programme de télévision', badge: 'Programme TV', icone: ['fas', 'layer-group'] },
-  emission_radio: { verbe: 'a partagé un programme de radio', badge: 'Programme radio', icone: ['fas', 'layer-group'] },
-  episode_tele: { verbe: 'a partagé un épisode de télévision', badge: 'Épisode TV', icone: ['fas', 'tv'] },
-  episode_radio: { verbe: 'a partagé un épisode de radio', badge: 'Épisode radio', icone: ['fas', 'microphone'] },
+  chaine_tv: { verbe: 'publications.media.chaine_tv.verbe', badge: 'publications.media.chaine_tv.badge', icone: ['fas', 'tv'] },
+  station_radio: { verbe: 'publications.media.station_radio.verbe', badge: 'publications.media.station_radio.badge', icone: ['fas', 'radio'] },
+  emission_tele: { verbe: 'publications.media.emission_tele.verbe', badge: 'publications.media.emission_tele.badge', icone: ['fas', 'layer-group'] },
+  emission_radio: { verbe: 'publications.media.emission_radio.verbe', badge: 'publications.media.emission_radio.badge', icone: ['fas', 'layer-group'] },
+  episode_tele: { verbe: 'publications.media.episode_tele.verbe', badge: 'publications.media.episode_tele.badge', icone: ['fas', 'tv'] },
+  episode_radio: { verbe: 'publications.media.episode_radio.verbe', badge: 'publications.media.episode_radio.badge', icone: ['fas', 'microphone'] },
 }
 
 const habillage = computed(() => HABILLAGE[props.partage.media.type_media])
@@ -38,7 +42,7 @@ const lien = computed(() => props.partage.media.url)
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initiales = computed(() => {
@@ -47,8 +51,7 @@ const initiales = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(props.partage.created_at)),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>
 
@@ -77,7 +80,7 @@ const dateFormatee = computed(() =>
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> {{ habillage.verbe }}</span>
+            <span class="text-gray-500"> {{ $t(habillage.verbe) }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -86,7 +89,7 @@ const dateFormatee = computed(() =>
         </div>
         <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="habillage.icone" class="text-[10px]" />
-          {{ habillage.badge }}
+          {{ $t(habillage.badge) }}
         </span>
       </div>
 
@@ -128,7 +131,7 @@ const dateFormatee = computed(() =>
             {{ partage.media.titre }}
           </h3>
           <span v-if="true" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-custom-chocolat group-hover:gap-2.5 transition-all">
-            Découvrir
+            {{ $t('publications.partage.decouvrir') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>
@@ -163,7 +166,7 @@ const dateFormatee = computed(() =>
             {{ partage.media.titre }}
           </h3>
           <span v-if="false" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-custom-chocolat group-hover:gap-2.5 transition-all">
-            Découvrir
+            {{ $t('publications.partage.decouvrir') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>

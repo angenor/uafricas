@@ -9,15 +9,15 @@
       <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
         <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
           <font-awesome-icon :icon="['fas', 'rocket']" class="w-4 h-4" />
-          Notre engagement
+          {{ t('apropos.mission.badge') }}
         </div>
         <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
           <h1 class="absolute inset-0 flex items-center justify-center text-2xl md:text-4xl font-bold font-display transition-opacity duration-300 group-hover:opacity-0">
-            Notre Mission
+            {{ t('coquille.pied.mission') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Promouvoir les meilleures valeurs africaines et afro-descendantes pour un développement durable du continent.
+            {{ t('apropos.mission.intro') }}
           </p>
         </div>
       </div>
@@ -42,45 +42,13 @@
         <!-- Texte principal -->
         <div class="w-full md:w-8/12">
           <h2 class="text-custom-green text-2xl sm:text-3xl lg:text-4xl font-display mb-6">
-            <span class="font-bold">Q</span>ui sommes-nous ?
+            <span class="font-bold">{{ titreQui.charAt(0) }}</span>{{ titreQui.slice(1) }}
           </h2>
           <div class="text-justify text-sm sm:text-base space-y-4 leading-relaxed text-gray-700">
-            <p>
-              Nous sommes un réseau international qui réunit tous les africain(e)s
-              et afro-descendant(e)s convaincus par les valeurs positives
-              africaines dans les domaines culturel, socio-économique et
-              scientifique. Ce réseau engage les africains à restaurer leur
-              confiance en une histoire africaine, des valeurs culturelles
-              pertinentes et un développement durable africain. Il s'appuie sur la
-              promotion de l'union des populations africaines, l'expertise de la
-              diaspora et des bonnes pratiques et savoir-faire durables du
-              continent.
-            </p>
-            <p>
-              Africans comprend un Bureau international qui est l'équipe dirigeante
-              à l'international. Le réseau comprend également dans chaque territoire un
-              Comité national relais dont la composition du bureau est désignée par
-              vote et reconnue par l'équipe dirigeante d'Africans.
-            </p>
-            <p>
-              Le Bureau international met en place des Centres culturels africains et
-              Afro-descendants dans tous les territoires en vue de valoriser les valeurs
-              culturelles, socio-économiques et scientifiques de l'Afrique. Le Bureau
-              s'appuie sur les Comités nationaux relais pour développer une
-              programmation et faciliter la réalisation des activités liées au (i)
-              programme d'échange sabbatique, (ii) promotion de la ZLECAF, (iii)
-              développement du tourisme durable en Afrique, (iv) à la
-              vulgarisation du Projet « Communautés unies d'Afrique au-delà des
-              frontières territoriales ».
-            </p>
-            <p>
-              Africans s'appuie par ailleurs sur des Groupes de réflexion ad hoc
-              pour faire avancer des sujets d'intérêt africain, notamment : l'union
-              africaine, l'éducation, la santé, l'approche de développement, valeurs
-              culturelles et développement, diaspora et contribution au
-              développement, intelligence artificielle et société, réseaux sociaux
-              et sociétés modernes africaines, etc.
-            </p>
+            <p>{{ t('apropos.mission.qui.p1') }}</p>
+            <p>{{ t('apropos.mission.qui.p2') }}</p>
+            <p>{{ t('apropos.mission.qui.p3') }}</p>
+            <p>{{ t('apropos.mission.qui.p4') }}</p>
           </div>
         </div>
 
@@ -93,7 +61,7 @@
             loading="lazy"
           />
           <p class="font-serif font-semibold mt-3 text-center">{{ responsable.nom }}</p>
-          <p class="text-sm text-gray-600 text-center">{{ responsable.role }}</p>
+          <p class="text-sm text-gray-600 text-center">{{ t('apropos.mission.responsable_role') }}</p>
         </div>
       </div>
     </section>
@@ -102,7 +70,7 @@
     <section class="bg-white py-12">
       <div class="max-w-7xl mx-auto px-4 md:px-8">
         <h2 class="text-custom-chocolat text-2xl sm:text-3xl font-display mb-8 text-center">
-          <span class="font-bold">N</span>os Objectifs
+          <span class="font-bold">{{ titreObjectifs.charAt(0) }}</span>{{ titreObjectifs.slice(1) }}
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <div
@@ -115,7 +83,7 @@
             >
               <font-awesome-icon :icon="objectif.icone" class="w-5 h-5" />
             </div>
-            <p class="text-sm text-gray-700 leading-relaxed">{{ objectif.texte }}</p>
+            <p class="text-sm text-gray-700 leading-relaxed">{{ t(`apropos.mission.objectifs.${objectif.texte}`) }}</p>
           </div>
         </div>
       </div>
@@ -126,39 +94,45 @@
 <script setup lang="ts">
 import { responsable } from '~/mocks/homepage'
 
+const { t } = useI18n()
+// Première lettre mise en gras par le gabarit, quelle que soit la langue.
+const titreQui = computed(() => t('apropos.mission.qui.titre'))
+const titreObjectifs = computed(() => t('apropos.mission.objectifs.titre'))
+
 useHead({
-  title: 'Notre Mission - AfricanS',
+  title: () => t('apropos.mission.titre_page'),
   meta: [
-    { name: 'description', content: 'Découvrez la mission et les objectifs de AfricanS - United Africa for Sustainable Development.' }
+    { name: 'description', content: () => t('apropos.mission.meta_description') }
   ]
 })
 
 useAOS()
 
+// `texte` = suffixe de clé `apropos.mission.objectifs.*`.
 const objectifs = [
   {
     icone: 'fa-solid fa-masks-theater',
-    texte: 'Promouvoir les valeurs culturelles africaines et Afro-descendantes pertinentes'
+    texte: 'o1'
   },
   {
     icone: 'fa-solid fa-users',
-    texte: "Renforcer l'union des populations d'origine africaine"
+    texte: 'o2'
   },
   {
     icone: 'fa-solid fa-plane-arrival',
-    texte: 'Favoriser le retour de la diaspora africaine et leur contribution au développement'
+    texte: 'o3'
   },
   {
     icone: 'fa-solid fa-store',
-    texte: "Soutenir le développement d'un marché africain et promouvoir la ZLECAF"
+    texte: 'o4'
   },
   {
     icone: 'fa-solid fa-graduation-cap',
-    texte: "Promouvoir l'expertise africaine à tous les niveaux"
+    texte: 'o5'
   },
   {
     icone: 'fa-solid fa-earth-africa',
-    texte: "Restaurer l'histoire de l'Afrique et ouvrir la voie à des trajectoires de développement originaux"
+    texte: 'o6'
   }
 ]
 </script>

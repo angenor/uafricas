@@ -24,8 +24,10 @@ import { MODULES_AFRICANS, type SousModuleAfricans } from './navigation-modules'
  */
 
 export interface EntreeNav {
-  /** Libellé exact de la maquette. */
+  /** Libellé exact de la maquette (français, repli). */
   libelle: string
+  /** Clé de traduction du libellé, traduite à l'affichage (feature 015-i18n). */
+  cle: string
   /** Icône FontAwesome (déjà enregistrée dans le plugin). */
   icone: string
   /** Route cible. `null` = aucune route existante identifiée. */
@@ -48,6 +50,7 @@ function universe(id: string, icone: string, libelle?: string): EntreeNav {
   const m = module(id)
   return {
     libelle: libelle ?? m?.label ?? id,
+    cle: m ? `${m.cle}.label` : `coquille.univers.${id}.label`,
     icone,
     vers: m?.to ?? null,
     sousEntrees: m?.items?.length ? m.items : undefined,
@@ -55,7 +58,7 @@ function universe(id: string, icone: string, libelle?: string): EntreeNav {
 }
 
 export const NAV_AFRICANS: EntreeNav[] = [
-  { libelle: "Fil d'actualité", icone: 'fa-solid fa-home', vers: '/' },
+  { libelle: "Fil d'actualité", cle: 'coquille.nav.fil', icone: 'fa-solid fa-home', vers: '/' },
   universe('africarise', 'fa-solid fa-book-open'),
   universe('opafrica', 'fa-solid fa-id-card'),
   universe('novagouv', 'fa-solid fa-circle'),
@@ -64,6 +67,6 @@ export const NAV_AFRICANS: EntreeNav[] = [
   universe('africamood', 'fa-solid fa-photo-film'),
   // Les activités ludiques (feature 013) sont transversales aux univers : elles
   // n'appartiennent à aucun d'eux, d'où une entrée plate et non une application.
-  { libelle: 'Activités', icone: 'fa-solid fa-gamepad', vers: '/activites' },
-  { libelle: 'Communauté', icone: 'fa-solid fa-user', vers: '/profil', aValider: true },
-  { libelle: 'Application African', icone: 'fa-solid fa-star', vers: '/decouvrir' }]
+  { libelle: 'Activités', cle: 'coquille.nav.activites', icone: 'fa-solid fa-gamepad', vers: '/activites' },
+  { libelle: 'Communauté', cle: 'coquille.nav.communaute', icone: 'fa-solid fa-user', vers: '/profil', aValider: true },
+  { libelle: 'Application African', cle: 'coquille.nav.application', icone: 'fa-solid fa-star', vers: '/decouvrir' }]

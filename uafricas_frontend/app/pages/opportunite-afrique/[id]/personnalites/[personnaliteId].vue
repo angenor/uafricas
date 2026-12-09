@@ -53,15 +53,15 @@
 
           <dl class="mt-4 space-y-3 text-sm">
             <div class="flex items-center justify-between border-b border-af-bordure pb-3">
-              <dt class="text-af-atone">Domaine</dt>
+              <dt class="text-af-atone">{{ t('opportunite.personnalite.domaine') }}</dt>
               <dd class="font-medium text-af-encre">{{ labelDomaine(personnalite.domaine) }}</dd>
             </div>
             <div v-if="personnalite.annee_naissance" class="flex items-center justify-between border-b border-af-bordure pb-3">
-              <dt class="text-af-atone">Naissance</dt>
+              <dt class="text-af-atone">{{ t('opportunite.personnalite.naissance') }}</dt>
               <dd class="font-medium text-af-encre">{{ personnalite.annee_naissance }}</dd>
             </div>
             <div v-if="personnalite.annee_deces" class="flex items-center justify-between">
-              <dt class="text-af-atone">Décès</dt>
+              <dt class="text-af-atone">{{ t('opportunite.personnalite.deces') }}</dt>
               <dd class="font-medium text-af-encre">{{ personnalite.annee_deces }}</dd>
             </div>
           </dl>
@@ -69,7 +69,7 @@
 
         <!-- Réactions & partage -->
         <section class="rounded-[10px] border border-af-bordure bg-white p-6">
-          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">Cette personnalité vous inspire ?</h2>
+          <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.personnalite.inspire') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="personnalite_connue"
             :objet-id="personnalite.id"
@@ -85,7 +85,7 @@
             @click="showPartage = true"
           >
             <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4" />
-            Partager
+            {{ t('commun.actions.partager') }}
           </button>
           <div class="mt-3 flex justify-center">
             <EngagementOffrirCadeauBouton
@@ -114,7 +114,7 @@
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
           >
             <font-awesome-icon :icon="['fas', 'arrow-left']" class="w-3.5 h-3.5" />
-            Retour au territoire
+            {{ t('opportunite.detail.retour_territoire') }}
           </NuxtLink>
           <div class="mt-3 flex justify-center">
             <OpportuniteAfriqueContributionSignalerBouton
@@ -137,10 +137,10 @@
 
     <div v-else-if="!personnalite" class="flex flex-col items-center justify-center py-24 px-4 text-center">
       <font-awesome-icon :icon="['fas', 'user']" class="w-14 h-14 text-af-atone-2 mb-4" />
-      <h1 class="text-2xl font-bold text-af-corps mb-2">Personnalité introuvable</h1>
-      <p class="text-af-atone mb-4">Cette personnalité n'existe pas ou a été retirée.</p>
+      <h1 class="text-2xl font-bold text-af-corps mb-2">{{ t('opportunite.personnalite.introuvable') }}</h1>
+      <p class="text-af-atone mb-4">{{ t('opportunite.personnalite.introuvable_texte') }}</p>
       <NuxtLink :to="`/opportunite-afrique/${ficheId}`" class="text-af-chocolat hover:underline">
-        &#8592; Retour au territoire
+        &#8592; {{ t('opportunite.detail.retour_territoire') }}
       </NuxtLink>
     </div>
 
@@ -153,7 +153,7 @@
           class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
-          <span>Contribution suspendue : en cours de vérification par la modération.</span>
+          <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Biographie -->
@@ -162,7 +162,7 @@
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book-open']" class="w-4 h-4" />
             </span>
-            Biographie
+            {{ t('opportunite.sections.biographie') }}
           </h2>
           <p class="whitespace-pre-line leading-relaxed text-af-corps">{{ personnalite.biographie_courte }}</p>
 
@@ -174,7 +174,7 @@
             class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-af-chocolat hover:underline"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="w-3.5 h-3.5" />
-            En savoir plus
+            {{ t('commun.actions.en_savoir_plus') }}
           </a>
         </section>
       </div>
@@ -183,7 +183,7 @@
       <OpportuniteAfriquePartagerElementModal
         :is-open="showPartage"
         :titre="personnalite.nom_complet"
-        type-label="la personnalité"
+        :type-label="t('opportunite.personnalite.type_label')"
         type-objet="personnalite_connue"
         :objet-id="personnalite.id"
         :est-connecte="userStore.isAuthenticated"
@@ -199,6 +199,7 @@ definePageMeta({ layout: false })
 import { useOpportuniteAfrique, type PersonnaliteConnueAPI, type DomainePersonnalite } from '~/composables/useOpportuniteAfrique'
 import { useUserStore } from '~/stores/user'
 
+const { t } = useI18n()
 const route = useRoute()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
@@ -218,23 +219,24 @@ const personnalite = ref<PersonnaliteConnueAPI | null>(persoCharge.value)
 // Rechargé après qu'un cadeau vient d'être offert.
 const cadeauxRef = ref<{ rafraichir: () => void } | null>(null)
 
-const LABELS_DOMAINE: Record<DomainePersonnalite, string> = {
-  politique: 'Politique',
-  artiste_musicien: 'Artiste musicien',
-  artiste_autre: 'Artiste (autre)',
-  sportif: 'Sportif',
-  entrepreneur: 'Entrepreneur',
-  scientifique: 'Scientifique',
-  militaire_historique: 'Militaire / Historique',
-  autre: 'Autre',
+// Clés i18n des domaines, traduites à l'affichage.
+const CLES_DOMAINE: Record<DomainePersonnalite, string> = {
+  politique: 'opportunite.domaines.politique',
+  artiste_musicien: 'opportunite.domaines.artiste_musicien',
+  artiste_autre: 'opportunite.domaines.artiste_autre',
+  sportif: 'opportunite.domaines.sportif',
+  entrepreneur: 'opportunite.domaines.entrepreneur',
+  scientifique: 'opportunite.domaines.scientifique',
+  militaire_historique: 'opportunite.domaines.militaire_historique',
+  autre: 'opportunite.domaines.autre',
 }
-const labelDomaine = (d: DomainePersonnalite): string => LABELS_DOMAINE[d] ?? d
+const labelDomaine = (d: DomainePersonnalite): string => (CLES_DOMAINE[d] ? t(CLES_DOMAINE[d]) : d)
 
 const periodeVie = computed(() => {
   const p = personnalite.value
   if (!p) return null
   if (!p.annee_naissance && !p.annee_deces) return null
-  return `${p.annee_naissance ?? '?'} - ${p.annee_deces ?? 'présent'}`
+  return `${p.annee_naissance ?? '?'} - ${p.annee_deces ?? t('opportunite.personnalite.present')}`
 })
 
 const initiales = computed(() => {
@@ -246,9 +248,9 @@ const initiales = computed(() => {
 })
 
 const filAriane = computed(() => [
-  { libelle: 'Opportunités en Afrique', vers: '/opportunite-afrique' },
-  { libelle: 'Territoire', vers: `/opportunite-afrique/${ficheId}` },
-  { libelle: personnalite.value?.nom_complet || 'Personnalité' },
+  { libelle: t('opportunite.detail.ariane_opportunites'), vers: '/opportunite-afrique' },
+  { libelle: t('commun.general.territoire'), vers: `/opportunite-afrique/${ficheId}` },
+  { libelle: personnalite.value?.nom_complet || t('opportunite.personnalite.personnalite') },
 ])
 
 // ── SEO / Open Graph (aperçu lors du partage sur les réseaux sociaux) ──
@@ -259,7 +261,7 @@ const descriptionOg = computed(() => (personnalite.value?.biographie_courte ?? '
 
 useHead(() => {
   if (!personnalite.value) return {}
-  const titre = `${personnalite.value.nom_complet}, Personnalité | AfricanS`
+  const titre = t('opportunite.personnalite.titre_page', { nom: personnalite.value.nom_complet })
   return {
     title: titre,
     meta: [

@@ -99,3 +99,4 @@ pub async fn admin_me(
     }))
 }
 pub mod media_proposition;
+pub mod i18n;

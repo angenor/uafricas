@@ -6,7 +6,7 @@
     :etiquettes="post.hashtags?.map(h => `#${h}`)"
     :likes="post.nombre_likes"
     :commentaires="post.nombre_commentaires"
-    :quand="formatDateRelative(post.created_at)"
+    :quand="formaterRelatif(post.created_at)"
     :jaime="post.user_reaction === 'like'"
     @jaime="$emit('jaime')"
     @commenter="$emit('commenter')"
@@ -43,7 +43,7 @@
           class="text-[14px]/[1.4] italic"
           :class="post.image_arriere_plan_url ? 'text-white/80' : 'text-af-atone'"
         >
-          Explication
+          {{ t('codimoi.carte.explication') }}
         </p>
         <p
           class="mt-1 text-[14px]/[1.4] whitespace-pre-line"
@@ -85,7 +85,6 @@
 
 <script setup lang="ts">
 import {
-  formatDateRelative,
   getCategoryLabel,
   type CodiMoiPostAPI,
   type CategoriePost,
@@ -103,7 +102,10 @@ defineEmits<{ jaime: [], 'jaime-pas': [], commenter: [], partager: [] }>()
 const citationOuProverbe = computed(() =>
   props.post.type === 'proverbe_adage' || props.post.type === 'citation')
 
-const categorie = computed(() => getCategoryLabel(props.post.type as CategoriePost))
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
+
+const categorie = computed(() => getCategoryLabel(props.post.type as CategoriePost, t))
 
 /**
  * `CodiMoiAuteur` ne porte pas de photo : l'avatar retombe sur les initiales,

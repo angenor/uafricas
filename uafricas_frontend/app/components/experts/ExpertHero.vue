@@ -14,14 +14,14 @@
         <!-- Titre ↔ sous-titre en crossfade au survol -->
         <div class="relative flex items-center justify-center min-h-10 md:min-h-12 select-none">
           <h1 class="absolute inset-0 flex items-center justify-center text-2xl md:text-4xl font-extrabold text-white tracking-tight transition-opacity duration-300 group-hover:opacity-0">
-            Mobiliser une expertise de pointe
+            {{ t('experts.hero.titre') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-sm md:text-base text-white/90 max-w-3xl mx-auto px-2 font-light opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Connectez-vous avec les meilleurs experts africains et afro-descendants
+            {{ t('experts.hero.sous_titre') }}
           </p>
         </div>
         <p class="text-white/70 text-sm md:text-base mt-3 max-w-3xl mx-auto text-center px-4">
-          Valoriser en un seul endroit l'expertise africaine et afro-descendante et encourager les entreprises en Afrique à recourir aux ressources pertinentes sur le continent et au-delà.
+          {{ t('experts.hero.texte') }}
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
@@ -29,11 +29,11 @@
           <button
             type="button"
             class="inline-flex items-center gap-2 rounded-full bg-white/15 hover:bg-white/25 text-white font-medium text-sm px-4 py-2.5 backdrop-blur-xs ring-1 ring-white/25 transition-colors"
-            aria-label="En savoir plus sur Diapertise"
+            :aria-label="t('experts.hero.en_savoir_plus')"
             @click="$emit('presentation')"
           >
             <font-awesome-icon :icon="['fas', 'circle-question']" class="w-4 h-4" />
-            C'est quoi Diapertise&nbsp;?
+            {{ t('experts.commun.aide') }}
           </button>
         </div>
 
@@ -46,7 +46,7 @@
                   v-model="localSearchTerm"
                   type="search"
                   class="w-full px-6 py-4 bg-white rounded-xl text-gray-900 placeholder-gray-500 focus:outline-hidden focus:ring-4 focus:ring-white/20 transition-all"
-                  placeholder="Rechercher un(e) expert(e), une compétence..."
+                  :placeholder="t('experts.hero.recherche_placeholder')"
                 />
                 <svg
                   class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
@@ -67,14 +67,14 @@
                 class="px-6 py-4 bg-white rounded-xl text-gray-900 focus:outline-hidden focus:ring-4 focus:ring-white/20 transition-all cursor-pointer"
               >
                 <option v-for="category in categories" :key="category" :value="category">
-                  {{ category }}
+                  {{ libelleCategorie(category) }}
                 </option>
               </select>
               <button
                 type="submit"
                 class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-semibold hover:shadow-lg transform hover:scale-[1.02] transition-all"
               >
-                Rechercher
+                {{ t('commun.actions.rechercher') }}
               </button>
             </form>
           </div>
@@ -84,15 +84,15 @@
         <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-12">
           <div class="text-center">
             <div class="text-3xl font-bold text-white">{{ totalExperts }}+</div>
-            <div class="text-sm text-white/70">Experts</div>
+            <div class="text-sm text-white/70">{{ t('experts.hero.stat_experts') }}</div>
           </div>
           <div class="text-center border-x border-white/20">
             <div class="text-3xl font-bold text-white">15+</div>
-            <div class="text-sm text-white/70">Domaines</div>
+            <div class="text-sm text-white/70">{{ t('experts.hero.stat_domaines') }}</div>
           </div>
           <div class="text-center">
             <div class="text-3xl font-bold text-white">25+</div>
-            <div class="text-sm text-white/70">Territoires</div>
+            <div class="text-sm text-white/70">{{ t('experts.hero.stat_territoires') }}</div>
           </div>
         </div>
       </div>
@@ -101,6 +101,16 @@
 </template>
 
 <script setup lang="ts">
+import { cleCategorieExpertise } from '~/composables/useExperts'
+
+const { t } = useI18n()
+
+/** Libellé affiché d'un domaine : la valeur reste celle envoyée à l'API. */
+const libelleCategorie = (c: string) => {
+  const cle = cleCategorieExpertise(c)
+  return cle ? t(cle) : c
+}
+
 const props = defineProps<{
   totalExperts: number
   searchTerm: string

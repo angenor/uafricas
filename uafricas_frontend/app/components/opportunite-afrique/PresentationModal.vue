@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Afripulse</h2>
-              <p class="text-white/90 text-sm">Faire rayonner les territoires et les richesses de l'Afrique</p>
+              <p class="text-white/90 text-sm">{{ t('opportunite.decouverte.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -34,18 +34,19 @@
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
-          <p class="text-gray-700 leading-relaxed">
-            L'Afrique regorge de trésors culturels, touristiques, économiques et humains encore trop
-            peu connus. <strong class="text-gray-900">Afripulse</strong> invite chacun à les
-            <strong class="text-gray-900">faire découvrir et à les promouvoir</strong> : mettez en
-            lumière les territoires, les communautés et les opportunités du continent, pour donner à
-            l'Afrique la visibilité qu'elle mérite.
-          </p>
+          <i18n-t scope="global" keypath="opportunite.decouverte.intro" tag="p" class="text-gray-700 leading-relaxed">
+            <template #marque>
+              <strong class="text-gray-900">Afripulse</strong>
+            </template>
+            <template #actions>
+              <strong class="text-gray-900">{{ t('opportunite.decouverte.intro_actions') }}</strong>
+            </template>
+          </i18n-t>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('opportunite.decouverte.ce_que_vous_pouvez') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -57,8 +58,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-gray-900 text-sm">{{ item.titre }}</p>
-                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-gray-900 text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-gray-500 text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -67,7 +68,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-custom-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('opportunite.decouverte.outils_titre') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -76,7 +77,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-custom-chocolat/5 text-custom-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-custom-green" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -85,11 +86,10 @@
           <div class="rounded-2xl bg-custom-green/5 border border-custom-green/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-custom-green mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('opportunite.decouverte.objectif_titre') }}
             </h3>
             <p class="text-gray-700 text-sm leading-relaxed">
-              Développer le tourisme et les opportunités locales, valoriser les patrimoines africains
-              et donner de la visibilité aux territoires du continent et à leurs communautés.
+              {{ t('opportunite.decouverte.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -101,7 +101,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('opportunite.decouverte.compris') }}
           </button>
         </div>
       </div>
@@ -113,34 +113,21 @@
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
+const { t } = useI18n()
+
+// Clés i18n, traduites à l'affichage.
 const fonctionnalites = [
-  {
-    icone: 'location-dot',
-    titre: 'Promotion territoriale',
-    texte: 'Sites emblématiques et destinations à faire découvrir dans chaque territoire africain.',
-  },
-  {
-    icone: 'plane',
-    titre: 'Tourisme collaboratif',
-    texte: 'Sites touristiques et avis de visiteurs partagés par la communauté.',
-  },
-  {
-    icone: 'utensils',
-    titre: "Saveurs d'Afrique",
-    texte: 'Recettes culinaires et leurs procédés, pour voyager aussi par le goût.',
-  },
-  {
-    icone: 'briefcase',
-    titre: 'Opportunités économiques',
-    texte: 'Secteurs porteurs, contacts utiles et références pour explorer les opportunités des territoires.',
-  },
+  { icone: 'location-dot', titre: 'opportunite.decouverte.promotion_titre', texte: 'opportunite.decouverte.promotion_texte' },
+  { icone: 'plane', titre: 'opportunite.decouverte.tourisme_titre', texte: 'opportunite.decouverte.tourisme_texte' },
+  { icone: 'utensils', titre: 'opportunite.decouverte.saveurs_titre', texte: 'opportunite.decouverte.saveurs_texte' },
+  { icone: 'briefcase', titre: 'opportunite.decouverte.economie_titre', texte: 'opportunite.decouverte.economie_texte' },
 ]
 
 const outils = [
-  'Cartographie interactive',
-  'Galeries photos',
-  'Avis & recommandations',
-  'Répertoire territorial',
+  'opportunite.decouverte.outil_cartographie',
+  'opportunite.decouverte.outil_galeries',
+  'opportunite.decouverte.outil_avis',
+  'opportunite.decouverte.outil_repertoire',
 ]
 </script>
 

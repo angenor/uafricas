@@ -100,6 +100,12 @@ export const JOURS_SEMAINE = [
   'Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi',
 ] as const
 
+/** Codes des jours, même index que `JOURS_SEMAINE` : libellé traduit par
+ *  `useLibelleMedia()('jour_semaine', code)` (015-i18n). */
+export const CODES_JOURS_SEMAINE = [
+  'dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi',
+] as const
+
 /** Fuseau par défaut, aligné sur celui de la migration 09n. */
 export const FUSEAU_DEFAUT = 'Africa/Abidjan'
 

@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa Culture: African and Afro-descendant cultural centres · AfricanS",
+    "meta_description": "Discover African and Afro-descendant cultural centres around the world. Events, programmes and cultural activities.",
+    "aide": "What is Africa Culture?",
+    "intro": "African and Afro-descendant cultural centres (CCAD) showcase the values and good practices shared by peoples from or descended from Africa. They host exhibitions, performances and intercultural gatherings, in Africa and beyond.",
+    "erreur_chargement": "Cultural centres could not be loaded",
+    "aucune_correspondance": "No centre matches your search",
+    "aucun_centre": "No cultural centres yet",
+    "effacer_recherche": "Clear search",
+    "recherche_placeholder": "Centre, city…",
+    "statistiques": "Statistics",
+    "stat_centres": "Centres",
+    "stat_internationaux": "International",
+    "stat_programmations": "Programmes"
+  },
+  "familles": {
+    "locaux": "Local cultural centres"
+  },
+  "erreurs": {
+    "chargement_centres": "Error while loading cultural centres",
+    "centre_introuvable": "Cultural centre not found",
+    "programmation_introuvable": "Programme not found",
+    "inscription": "Error while registering",
+    "desinscription": "Error while unregistering",
+    "reseau": "Network error"
+  },
+  "modes": {
+    "presentiel": "In-person exhibition",
+    "en_ligne": "Online",
+    "hybride": "Hybrid"
+  },
+  "decouverte": {
+    "sous_titre": "African and Afro-descendant cultural centres",
+    "intro": "{centres} (CCAD) showcase the values and good practices shared by peoples from or descended from Africa. Set up under AfricanS coordination according to interest and target population, they exist {partout}, and run their activities both online and in person.",
+    "intro_centres": "African and Afro-descendant cultural centres",
+    "intro_partout": "both in Africa and beyond",
+    "ce_qu_un_centre_porte": "What a centre does",
+    "deux_familles": "Two families of centres",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "To spread African and Afro-descendant culture, value alliances between communities, and pass on to the next generations the languages and good practices that come from the continent.",
+    "rayonnement_titre": "Cultural outreach",
+    "rayonnement_texte": "Promote African and Afro-descendant culture wherever the centre is based.",
+    "reseautage_titre": "Networking",
+    "reseautage_texte": "Connect communities across territories and ethnic groups.",
+    "alliances_titre": "Inter-ethnic alliances",
+    "alliances_texte": "Highlight the alliances that bind peoples together, rather than what divides them.",
+    "artistes_titre": "Promoting artists",
+    "artistes_texte": "Showcase artists who carry the traditions the centre focuses on.",
+    "langues_titre": "Passing on languages",
+    "langues_texte": "Build the skills of children and adults in African and Afro-descendant languages.",
+    "pratiques_titre": "Good practices",
+    "pratiques_texte": "Promote practices of African origin on global issues: environment, governance, education."
+  },
+  "notifications": {
+    "titre": "Subscribe to notifications",
+    "prioritaires": "Receive priority notifications",
+    "toutes": "Receive all notifications"
+  },
+  "creer_programmation": {
+    "titre": "Add a programme",
+    "selectionner_type": "Select a type",
+    "erreur_obligatoires": "Please fill in all required fields",
+    "titre_placeholder": "Programme title *",
+    "adresse_placeholder": "Address *",
+    "url_couverture": "Cover image URL (optional)",
+    "type": "Type:",
+    "date_debut": "Start date and time *",
+    "date_fin": "End date and time *",
+    "soumettre": "Submit"
+  },
+  "carousel": {
+    "alt": "African culture"
+  },
+  "carte": {
+    "decouvrir": "Discover"
+  },
+  "hero": {
+    "titre": "African and Afro-descendant cultural centres",
+    "total": "Total: {n}",
+    "intro": "African and Afro-descendant cultural centres (CCAD) are an Africans initiative to showcase the values and good practices shared by peoples from or descended from Africa. These centres are set up under Africans coordination, taking into account interest and target population. They can therefore be located in African territories as well as in territories outside Africa. Cultural centres run the following activities online or in person:",
+    "activite_rayonnement": "Outreach of African and Afro-descendant culture",
+    "activite_reseautage": "Networking within territories, ethnic groups, etc.",
+    "activite_alliances": "Promotion of inter-ethnic alliances",
+    "activite_artistes": "Promotion of artists showcasing the target traditions",
+    "activite_langues": "Building the skills of children or adults in African or Afro-descendant languages",
+    "activite_pratiques": "Promotion of good practices of African origin on global issues (environment, governance, education, etc.)."
+  },
+  "inscription": {
+    "titre": "Register for the programme",
+    "erreur_nom_prenom": "Last name and first name are required.",
+    "erreur_champs": "Please enter the territory, place of residence and title.",
+    "nom": "Last name",
+    "prenom": "First name",
+    "selectionnez_territoire": "Select a territory",
+    "lieu_residence": "Place of residence",
+    "lieu_residence_placeholder": "City, neighbourhood…",
+    "titre_placeholder": "Position, profession, title…",
+    "confirmer": "Confirm registration"
+  },
+  "detail": {
+    "equipe": "Team",
+    "a_venir": "{compte} upcoming event | {compte} upcoming events",
+    "titre_page": "{nom}: Africa Culture · AfricanS",
+    "titre_page_defaut": "Cultural centre: Africa Culture · AfricanS",
+    "meta_description": "{nom}: no scheduled events. | {nom}: {n} scheduled event. | {nom}: {n} scheduled events.",
+    "meta_description_defaut": "African and Afro-descendant cultural centre",
+    "centre_culturel": "Cultural centre",
+    "centre": "Centre",
+    "s_inscrire_centre": "Join this centre",
+    "introuvable": "Centre not found",
+    "retour_liste": "Back to the list",
+    "inscription_fermee": "Registration for the centre is not open yet.",
+    "inscription_fermee_texte": "Your preferences have not been saved. In the meantime, you can register for each programme individually from its page.",
+    "programmation": "Programme",
+    "aucune_programmation": "No programmes yet",
+    "localisation": "Location",
+    "adresse_non_renseignee": "No address provided",
+    "voir_carte": "View on map"
+  },
+  "programmation": {
+    "lieu_non_precise": "Location not specified",
+    "introuvable": "Programme not found",
+    "introuvable_texte": "This programme does not exist or has been removed.",
+    "retour_centre": "Back to the centre",
+    "infos_pratiques": "Practical information",
+    "dates": "Dates",
+    "horaire": "Time",
+    "type": "Type",
+    "lien_participation": "Participation link",
+    "tous_centres": "All centres",
+    "inscription": "Registration",
+    "places_restantes": "{nombre} place left out of {total} | {nombre} place left out of {total} | {nombre} places left out of {total}",
+    "annuler_inscription": "Cancel my registration",
+    "complet": "Full",
+    "connectez_vous": "Log in to register for this programme.",
+    "le_centre": "The centre",
+    "voir_programmation": "See its programme",
+    "inscription_annulee": "Your registration has been cancelled.",
+    "inscription_confirmee": "Registration confirmed. See you soon!",
+    "inscription_impossible": "Registration failed (programme full or error).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Programme – AfricanS",
+    "meta_description_defaut": "Cultural programme details"
+  }
+}

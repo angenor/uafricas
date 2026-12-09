@@ -1,20 +1,19 @@
 <template>
   <AfricansModale
     :model-value="ouvert"
-    titre="Fermer la session pour abus"
-    sous-titre="Cette décision est journalisée et notifiée"
+    :titre="$t('afrolang.seance.fermeture.titre')"
+    :sous-titre="$t('afrolang.seance.fermeture.sous_titre')"
     icone="fa-solid fa-triangle-exclamation"
     @update:model-value="!$event && emit('fermer')"
   >
     <div class="flex flex-col gap-5">
       <p class="text-[14px]/[1.5] text-af-corps">
-        La session est interrompue immédiatement pour tous les participants.
-        Le motif est conservé et transmis à l'équipe de modération.
+        {{ $t('afrolang.seance.fermeture.explication') }}
       </p>
 
       <div class="flex flex-col gap-2">
         <label for="motif-fermeture" class="text-[14px]/[1.4] text-af-atone italic">
-          Motif de la fermeture *
+          {{ $t('afrolang.seance.fermeture.motif') }}
         </label>
         <textarea
           id="motif-fermeture"
@@ -22,13 +21,13 @@
           rows="4"
           maxlength="1000"
           :disabled="enCours"
-          placeholder="Décrivez ce qui justifie la fermeture."
+          :placeholder="$t('afrolang.seance.fermeture.motif_placeholder')"
           class="rounded-md border border-af-bordure bg-white px-4 py-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
         />
         <!-- Le seuil de dix signes est celui du serveur : l'annoncer ici évite
              un aller-retour pour un motif d'un mot. -->
         <p class="text-[12px]/[1.4]" :class="valide || longueur === 0 ? 'text-af-atone' : 'text-af-live'">
-          {{ longueur }} / 1000 · dix signes au minimum
+          {{ $t('afrolang.seance.fermeture.compteur', { n: longueur }) }}
         </p>
       </div>
 
@@ -45,7 +44,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
         @click="emit('fermer')"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
       <button
         type="button"
@@ -54,7 +53,7 @@
         @click="confirmer"
       >
         <font-awesome-icon :icon="enCours ? 'fa-solid fa-spinner' : 'fa-solid fa-ban'" :class="enCours && 'animate-spin'" />
-        {{ enCours ? 'Fermeture…' : 'Fermer la session' }}
+        {{ enCours ? $t('afrolang.seance.fermeture.en_cours') : $t('afrolang.seance.fermeture.fermer') }}
       </button>
     </template>
   </AfricansModale>
@@ -75,6 +74,7 @@ const emit = defineEmits<{
   (e: 'success', payload: { salle_id: string; session_id: string }): void
 }>()
 
+const { t } = useI18n()
 const motif = ref('')
 const enCours = ref(false)
 const erreur = ref<string | null>(null)
@@ -112,12 +112,12 @@ const confirmer = async () => {
       motif.value = ''
     }
     else {
-      erreur.value = response.error ?? 'Erreur inconnue'
+      erreur.value = response.error ?? t('afrolang.erreurs.inconnue')
     }
   }
   catch (e) {
     const anyErr = e as { data?: { error?: string }; message?: string }
-    erreur.value = anyErr?.data?.error ?? anyErr?.message ?? 'Erreur réseau'
+    erreur.value = anyErr?.data?.error ?? anyErr?.message ?? t('afrolang.erreurs.reseau')
   }
   finally {
     enCours.value = false

@@ -23,7 +23,7 @@
 
     <template v-else>
       <p class="text-[13px]/[1.4] text-af-atone">
-        Faites glisser les éléments, ou utilisez les flèches de chaque ligne.
+        {{ t('jeu.reponse_ordre.consigne') }}
       </p>
       <ol class="flex flex-col gap-2" role="list">
         <li
@@ -45,7 +45,7 @@
             type="button"
             class="grid size-9 place-items-center rounded-md text-af-corps hover:bg-af-fond disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-af-chocolat"
             :disabled="verrouillee || i === 0"
-            :aria-label="`Monter ${element.texte}`"
+            :aria-label="t('jeu.reponse_ordre.monter', { texte: element.texte })"
             @click="deplacer(i, i - 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-up" />
@@ -54,7 +54,7 @@
             type="button"
             class="grid size-9 place-items-center rounded-md text-af-corps hover:bg-af-fond disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-af-chocolat"
             :disabled="verrouillee || i === ordre.length - 1"
-            :aria-label="`Descendre ${element.texte}`"
+            :aria-label="t('jeu.reponse_ordre.descendre', { texte: element.texte })"
             @click="deplacer(i, i + 1)"
           >
             <font-awesome-icon icon="fa-solid fa-chevron-down" />
@@ -63,7 +63,7 @@
       </ol>
       <div class="flex justify-end">
         <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee" @click="valider">
-          Valider cet ordre
+          {{ t('jeu.reponse_ordre.valider') }}
         </AfricansBouton>
       </div>
     </template>
@@ -86,6 +86,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ repondre: [reponse: ReponseJoueur] }>()
+const { t } = useI18n()
 
 const ordre = ref<PropositionServieAPI[]>([...props.elements])
 // On surveille les CLÉS, pas le tableau : en duel direct l'état est relu toutes

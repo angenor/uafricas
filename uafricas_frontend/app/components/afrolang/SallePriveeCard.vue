@@ -59,11 +59,11 @@ const handleArchiver = () => {
           class="inline-flex items-center gap-1 text-[11px] text-red-600 font-medium"
         >
           <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
-          En direct
+          {{ $t('commun.etats.en_direct') }}
         </span>
 
         <!-- Cadenas -->
-        <span class="text-amber-500" title="Protégée par un code secret">
+        <span class="text-amber-500" :title="$t('afrolang.salle_privee_carte.protegee')">
           <font-awesome-icon :icon="['fas', 'lock']" class="w-3 h-3" />
         </span>
 
@@ -72,8 +72,8 @@ const handleArchiver = () => {
           <button
             type="button"
             class="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded"
-            aria-label="Modifier le code secret"
-            title="Modifier le code secret"
+            :aria-label="$t('afrolang.salle_privee_carte.modifier_code')"
+            :title="$t('afrolang.salle_privee_carte.modifier_code')"
             @click="handleModifierCode"
           >
             <font-awesome-icon :icon="['fas', 'key']" class="w-3 h-3" />
@@ -81,8 +81,8 @@ const handleArchiver = () => {
           <button
             type="button"
             class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
-            aria-label="Supprimer ma salle privée"
-            title="Supprimer ma salle privée"
+            :aria-label="$t('afrolang.salle_privee_carte.supprimer')"
+            :title="$t('afrolang.salle_privee_carte.supprimer')"
             @click="handleArchiver"
           >
             <font-awesome-icon :icon="['fas', 'trash']" class="w-3 h-3" />
@@ -105,7 +105,7 @@ const handleArchiver = () => {
         {{ initiales }}
       </div>
       <span class="truncate">
-        {{ sallePrivee.est_auteur ? 'Vous' : (sallePrivee.auteur_nom || 'Auteur inconnu') }}
+        {{ sallePrivee.est_auteur ? $t('afrolang.salle_privee_carte.vous') : (sallePrivee.auteur_nom || $t('afrolang.salle_privee_carte.auteur_inconnu')) }}
       </span>
     </div>
 
@@ -125,13 +125,13 @@ const handleArchiver = () => {
         :class="{ 'animate-spin': chargement }"
       />
       <template v-if="chargement">
-        Connexion...
+        {{ $t('afrolang.salle_privee_carte.connexion') }}
       </template>
       <template v-else-if="sallePrivee.est_auteur">
-        Ouvrir ma salle privée
+        {{ $t('afrolang.salle_privee_carte.ouvrir') }}
       </template>
       <template v-else>
-        Rejoindre
+        {{ $t('commun.actions.rejoindre') }}
       </template>
     </button>
   </div>

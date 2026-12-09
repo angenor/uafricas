@@ -2,8 +2,6 @@
 import type { CentreCulturelDetailAPI, ProgrammationAPI } from '~/composables/useCentresCulturels'
 import {
   trierProgrammations,
-  formatDateFrancais,
-  formatHeureFrancais,
   getModeLabel,
 } from '~/composables/useCentresCulturels'
 
@@ -14,6 +12,10 @@ import {
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate, formaterHeure } = useFormatLocale()
+const formatDateLongue = (d: string) =>
+  formaterDate(d, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
 const route = useRoute()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
@@ -35,7 +37,7 @@ const { data: centre, status, error: fetchError } = await useAsyncData(
       `${apiBase}/api/centres-culturels/${id.value}`,
     )
     if (!reponse.success || !reponse.data) {
-      throw createError({ message: reponse.error || 'Centre culturel non trouvé' })
+      throw createError({ message: reponse.error || t('centres.erreurs.centre_introuvable') })
     }
     const toAbsolu = (url: string | null) =>
       url ? (url.startsWith('http') ? url : `${apiBase}${url}`) : null
@@ -66,7 +68,7 @@ const aVenir = computed(() => {
 const libelleAVenir = computed(() => {
   const n = aVenir.value.length
   const compte = String(n).padStart(2, '0')
-  return n === 1 ? `${compte} évènement à venir` : `${compte} évènements à venir`
+  return t('centres.detail.a_venir', { compte }, n)
 })
 
 const googleMapsUrl = computed(() =>
@@ -75,14 +77,14 @@ const googleMapsUrl = computed(() =>
 
 useHead(() => ({
   title: centre.value
-    ? `${centre.value.nom} : Africa-culture · AfricanS`
-    : 'Centre culturel : Africa-culture · AfricanS',
+    ? t('centres.detail.titre_page', { nom: centre.value.nom })
+    : t('centres.detail.titre_page_defaut'),
   meta: [
     {
       name: 'description',
       content: centre.value
-        ? `${centre.value.nom} : ${centre.value.programmations.length} événement(s) programmé(s).`
-        : 'Centre culturel africain et afro-descendant',
+        ? t('centres.detail.meta_description', { nom: centre.value.nom }, centre.value.programmations.length)
+        : t('centres.detail.meta_description_defaut'),
     },
   ],
 }))
@@ -106,13 +108,13 @@ function soumettreInscription() {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="centre?.nom ?? 'Centre culturel'"
+        :titre="centre?.nom ?? t('centres.detail.centre_culturel')"
         :sous-titre="centre ? libelleAVenir : undefined"
         :image="centre?.image_couverture_url"
       >
         <template v-if="centre" #action>
           <AfricansBouton variante="secondaire" @click="modaleInscription = true">
-            S'inscrire à ce Centre
+            {{ t('centres.detail.s_inscrire_centre') }}
           </AfricansBouton>
         </template>
       </AfricansBandeauModule>
@@ -123,7 +125,7 @@ function soumettreInscription() {
         :segments="[
           { libelle: 'Africarise', vers: '/codi-moi' },
           { libelle: 'Africa-culture', vers: '/centres' },
-          { libelle: centre?.nom ?? 'Centre' },
+          { libelle: centre?.nom ?? t('centres.detail.centre') },
         ]"
       />
     </template>
@@ -144,10 +146,10 @@ function soumettreInscription() {
 
       <div v-else-if="erreur && !centre" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-8 text-center">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-4xl text-af-live" />
-        <p class="mt-4 text-[20px]/[1.4] font-bold">Centre introuvable</p>
+        <p class="mt-4 text-[20px]/[1.4] font-bold">{{ t('centres.detail.introuvable') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
         <AfricansBouton variante="secondaire" vers="/centres" class="mt-6" icone="fa-solid fa-arrow-left">
-          Retour à la liste
+          {{ t('centres.detail.retour_liste') }}
         </AfricansBouton>
       </div>
 
@@ -158,16 +160,15 @@ function soumettreInscription() {
 
         <div v-if="inscriptionIndisponible" class="rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/15 p-5">
           <p class="text-[14px]/[1.4] text-af-corps">
-            <strong class="text-af-chocolat">L'inscription au centre n'est pas encore ouverte.</strong>
-            Vos préférences n'ont pas été enregistrées. En attendant, vous pouvez vous inscrire
-            à chaque programmation individuellement depuis sa fiche.
+            <strong class="text-af-chocolat">{{ t('centres.detail.inscription_fermee') }}</strong>
+            {{ t('centres.detail.inscription_fermee_texte') }}
           </p>
         </div>
 
         <section class="flex flex-col gap-5">
           <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-calendar-days" class="size-6" />
-            Programmation
+            {{ t('centres.detail.programmation') }}
             <AfricansEtiquette class="ml-1">{{ programmationsTriees.length }}</AfricansEtiquette>
           </h2>
 
@@ -176,10 +177,10 @@ function soumettreInscription() {
               v-for="p in programmationsTriees"
               :key="p.id"
               :titre="p.titre"
-              :type="getModeLabel(p.mode)"
+              :type="getModeLabel(p.mode, t)"
               :lieu="p.lieu ?? undefined"
-              :date="formatDateFrancais(p.date_heure_debut)"
-              :heure="formatHeureFrancais(p.date_heure_debut)"
+              :date="formatDateLongue(p.date_heure_debut)"
+              :heure="formaterHeure(p.date_heure_debut)"
               :image="p.image_couverture_url"
               :vers="`/centres/${centre.id}/programmations/${p.id}`"
             />
@@ -187,7 +188,7 @@ function soumettreInscription() {
 
           <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
             <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
-            <p class="mt-4 text-[16px]/[1.4] font-bold">Aucune programmation pour le moment</p>
+            <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('centres.detail.aucune_programmation') }}</p>
           </div>
         </section>
       </template>
@@ -195,9 +196,9 @@ function soumettreInscription() {
 
     <template #rail>
       <template v-if="centre">
-        <AfricansPanneau titre="Localisation" icone="fa-solid fa-location-dot">
+        <AfricansPanneau :titre="t('centres.detail.localisation')" icone="fa-solid fa-location-dot">
           <p class="text-[14px]/[1.4] text-af-corps">
-            {{ centre.adresse || centre.ville || 'Adresse non renseignée' }}
+            {{ centre.adresse || centre.ville || t('centres.detail.adresse_non_renseignee') }}
           </p>
           <a
             v-if="googleMapsUrl"
@@ -206,14 +207,14 @@ function soumettreInscription() {
             rel="noopener"
             class="mt-3 inline-flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-chocolat hover:underline"
           >
-            Voir sur la carte
+            {{ t('centres.detail.voir_carte') }}
             <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" />
           </a>
         </AfricansPanneau>
 
         <!-- L'équipe était chargée mais laissée en commentaire dans l'ancienne
              page : la donnée revenait de l'API sans jamais être montrée. -->
-        <AfricansPanneau v-if="centre.membres.length" titre="Équipe" icone="fa-solid fa-users">
+        <AfricansPanneau v-if="centre.membres.length" :titre="t('centres.detail.equipe')" icone="fa-solid fa-users">
           <ul class="flex flex-col gap-4">
             <li v-for="m in centre.membres" :key="m.email" class="flex items-center gap-3">
               <AfricansAvatar :nom="`${m.prenom ?? ''} ${m.nom}`.trim()" :taille="32" />

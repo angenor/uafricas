@@ -16,12 +16,18 @@ import { useUserStore } from '~/stores/user'
  */
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom d'origine.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+
 useHead({
-  title: 'Factcheck : Gouvernance citoyenne | AfricanS',
+  title: () => t('universite.gouvernance.factcheck.meta_titre'),
   meta: [
     {
       name: 'description',
-      content: "Vérifier ensemble les idées reçues et les fausses informations qui circulent sur l'Afrique.",
+      content: () => t('universite.gouvernance.factcheck.meta_description'),
     }],
 })
 
@@ -60,16 +66,16 @@ function ouvrirViewer(images: string[]) {
 /** Libellé et icône du type de publication. */
 function typeBadge(type: TypePublicationFactcheck | undefined): { label: string, icone: string } {
   switch (type) {
-    case 'adage_legende': return { label: 'Adage / Légende', icone: 'fa-solid fa-book-open' }
-    case 'fait_vecu': return { label: 'Fait vécu ou observé', icone: 'fa-solid fa-location-dot' }
-    default: return { label: 'On dit / entendu', icone: 'fa-solid fa-comments' }
+    case 'adage_legende': return { label: t('universite.gouvernance.factcheck.type.adage_legende'), icone: 'fa-solid fa-book-open' }
+    case 'fait_vecu': return { label: t('universite.gouvernance.factcheck.type.fait_vecu'), icone: 'fa-solid fa-location-dot' }
+    default: return { label: t('universite.gouvernance.factcheck.type.on_dit'), icone: 'fa-solid fa-comments' }
   }
 }
 
 // ─── Filtres ──────────────────────────────────────────────────────────────
 
 const paysDisponibles = computed(() =>
-  Array.from(new Set(contributions.value.map(c => c.localisation.pays))).sort())
+  Array.from(new Set(contributions.value.map(c => c.localisation.pays))).sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const contributionsFiltrees = computed(() => contributions.value.filter((c) => {
   if (recherche.value) {
@@ -93,11 +99,12 @@ const reinitialiser = () => {
 
 // ─── Réactions ────────────────────────────────────────────────────────────
 
+// `label` porte la CLÉ de traduction, traduite à l'affichage.
 const REACTIONS: { type: TypeReactionGlobale, icone: string, label: string }[] = [
-  { type: 'coeur', icone: 'fa-solid fa-heart', label: 'Cœur' },
-  { type: 'pouce', icone: 'fa-solid fa-thumbs-up', label: 'J\'aime' },
-  { type: 'rire', icone: 'fa-solid fa-face-laugh-squint', label: 'Ça me fait rire' },
-  { type: 'jaime_pas', icone: 'fa-solid fa-thumbs-down', label: 'Je n\'aime pas' }]
+  { type: 'coeur', icone: 'fa-solid fa-heart', label: 'universite.gouvernance.reactions.coeur' },
+  { type: 'pouce', icone: 'fa-solid fa-thumbs-up', label: 'universite.gouvernance.reactions.pouce' },
+  { type: 'rire', icone: 'fa-solid fa-face-laugh-squint', label: 'universite.gouvernance.reactions.rire' },
+  { type: 'jaime_pas', icone: 'fa-solid fa-thumbs-down', label: 'universite.gouvernance.reactions.jaime_pas' }]
 
 function nombreReaction(c: ContributionCitoyenne, type: TypeReactionGlobale): number {
   const r = c.reactions
@@ -139,7 +146,7 @@ async function reagirGlobal(c: ContributionCitoyenne, type: TypeReactionGlobale)
     appliquerEtat(c.id, await reagir(c.id, 'general', type))
   }
   catch (err) {
-    erreurReaction.value = err instanceof Error ? err.message : 'Erreur lors de la réaction'
+    erreurReaction.value = err instanceof Error ? err.message : t('universite.gouvernance.erreurs.reaction')
   }
 }
 
@@ -150,7 +157,7 @@ async function reagirVolet(c: ContributionCitoyenne, cible: 'prejuge' | 'realite
     appliquerEtat(c.id, await reagir(c.id, cible))
   }
   catch (err) {
-    erreurReaction.value = err instanceof Error ? err.message : 'Erreur lors de la réaction'
+    erreurReaction.value = err instanceof Error ? err.message : t('universite.gouvernance.erreurs.reaction')
   }
 }
 
@@ -159,14 +166,14 @@ async function reagirVolet(c: ContributionCitoyenne, cible: 'prejuge' | 'realite
 async function signalerContribution(c: ContributionCitoyenne) {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
   if (c.aSignale) return
-  if (!confirm('Signaler cette publication comme inappropriée ou trompeuse ?')) return
+  if (!confirm(t('universite.gouvernance.signalement.confirmer'))) return
   erreurReaction.value = null
   try {
     const etat = await signaler(c.id)
     if (etat.suspendu) {
       // Suspendue : elle quitte la liste publique.
       contributions.value = contributions.value.filter(x => x.id !== c.id)
-      messageInfo.value = 'Publication suspendue : elle a dépassé le seuil de signalements.'
+      messageInfo.value = t('universite.gouvernance.signalement.suspendue')
     }
     else {
       const index = contributions.value.findIndex(x => x.id === c.id)
@@ -176,13 +183,13 @@ async function signalerContribution(c: ContributionCitoyenne) {
         contributions.value = copie
       }
       messageInfo.value = etat.dejaSignale
-        ? 'Vous aviez déjà signalé cette publication.'
-        : 'Merci, votre signalement a été pris en compte.'
+        ? t('universite.gouvernance.signalement.deja_signale')
+        : t('universite.gouvernance.signalement.merci')
     }
     setTimeout(() => { messageInfo.value = null }, 4000)
   }
   catch (err) {
-    erreurReaction.value = err instanceof Error ? err.message : 'Erreur lors du signalement'
+    erreurReaction.value = err instanceof Error ? err.message : t('universite.gouvernance.erreurs.signalement')
   }
 }
 
@@ -202,7 +209,7 @@ async function soumettrePartage(legende: string) {
     modalPartageRef.value?.setSuccess()
   }
   catch (e) {
-    modalPartageRef.value?.setError(e instanceof Error ? e.message : 'Erreur lors du partage.')
+    modalPartageRef.value?.setError(e instanceof Error ? e.message : t('universite.gouvernance.erreurs.partage'))
   }
 }
 
@@ -231,7 +238,7 @@ async function chargerContributions() {
   }
   catch (err) {
     if (seq === chargementSeq) {
-      erreurReaction.value = err instanceof Error ? err.message : 'Erreur lors du chargement'
+      erreurReaction.value = err instanceof Error ? err.message : t('universite.gouvernance.erreurs.chargement')
     }
   }
   finally {
@@ -259,8 +266,8 @@ watch(() => userStore.accessToken, (token, ancien) => {
     <template #bandeau>
       <AfricansBandeauModule
         titre="Factcheck"
-        sous-titre="Vérifier des idées reçues sur l'Afrique"
-        aide="C'est quoi Factcheck ?"
+        :sous-titre="t('universite.gouvernance.factcheck.sous_titre')"
+        :aide="t('universite.gouvernance.factcheck.aide')"
         @aide="decouverteOuverte = true"
       />
     </template>
@@ -273,7 +280,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
       >
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="ouvrirModalPublication">
-            Publier un factcheck
+            {{ t('universite.gouvernance.factcheck.publier') }}
           </AfricansBouton>
         </template>
       </AfricansFilAriane>
@@ -281,9 +288,10 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
     <div class="flex flex-col gap-5">
       <p class="text-[14px]/[1.4] text-af-atone">
-        <span class="font-bold text-af-encre">{{ contributionsFiltrees.length }}</span>
-        résultat{{ contributionsFiltrees.length > 1 ? 's' : '' }}
-        <span v-if="filtreActif">(filtré{{ contributionsFiltrees.length > 1 ? 's' : '' }})</span>
+        <i18n-t scope="global" keypath="universite.gouvernance.liste.resultats" :plural="contributionsFiltrees.length" tag="span">
+          <template #n><span class="font-bold text-af-encre">{{ contributionsFiltrees.length }}</span></template>
+        </i18n-t>
+        <span v-if="filtreActif"> {{ t('universite.gouvernance.liste.filtres', contributionsFiltrees.length) }}</span>
       </p>
 
       <p v-if="erreurReaction" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
@@ -302,9 +310,9 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
       <div v-else-if="!contributionsFiltrees.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-4xl text-af-atone-2" />
-        <p class="mt-4 text-[16px]/[1.4] font-bold">Aucun résultat trouvé</p>
+        <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.liste.aucun_resultat') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
-          {{ filtreActif ? 'Essayez de modifier vos filtres de recherche.' : 'Les vérifications publiées apparaîtront ici.' }}
+          {{ filtreActif ? t('universite.gouvernance.liste.modifier_filtres') : t('universite.gouvernance.factcheck.vide') }}
         </p>
       </div>
 
@@ -334,7 +342,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 @click.stop="ouvrirViewer([contribution.preuveUrl!])"
               >
                 <font-awesome-icon icon="fa-solid fa-image" class="mr-1.5" />
-                Voir la preuve (photo)
+                {{ t('universite.gouvernance.factcheck.preuve_photo') }}
               </button>
               <a
                 v-else-if="contribution.preuveUrl"
@@ -345,11 +353,11 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 @click.stop
               >
                 <font-awesome-icon icon="fa-solid fa-file-pdf" class="mr-1.5" />
-                Preuve (PDF)
+                {{ t('universite.gouvernance.factcheck.preuve_pdf') }}
               </a>
               <AfricansEtiquette v-else>
                 <font-awesome-icon icon="fa-solid fa-ban" class="mr-1.5" />
-                Pas de preuve
+                {{ t('universite.gouvernance.factcheck.sans_preuve') }}
               </AfricansEtiquette>
             </template>
           </div>
@@ -358,7 +366,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
           <div v-if="contribution.factcheck" class="grid gap-3 md:grid-cols-2">
             <div class="flex flex-col rounded-[10px] border-l-4 border-af-live bg-af-live/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-live uppercase">
-                <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />Préjugé
+                <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
               </p>
               <p class="mt-1 line-clamp-2 flex-1 text-[14px]/[1.4] text-af-encre">
                 {{ contribution.factcheck.prejuge.titre }}
@@ -376,7 +384,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
             <div class="flex flex-col rounded-[10px] border-l-4 border-af-vert bg-af-vert/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-vert uppercase">
-                <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />Réalité
+                <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />{{ t('universite.gouvernance.factcheck.realite') }}
               </p>
               <p class="mt-1 line-clamp-2 flex-1 text-[14px]/[1.4] text-af-encre">
                 {{ contribution.factcheck.contrePrejuge.titre }}
@@ -397,7 +405,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
           <div v-if="contribution.sources?.length" class="flex flex-wrap items-center gap-2">
             <span class="flex items-center gap-1.5 text-[12px]/[1.4] font-bold text-af-vert uppercase">
               <font-awesome-icon icon="fa-solid fa-link" />
-              Sources
+              {{ t('universite.gouvernance.factcheck.sources') }}
             </span>
             <a
               v-for="(source, index) in contribution.sources"
@@ -418,7 +426,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               v-for="r in REACTIONS"
               :key="r.type"
               type="button"
-              :title="r.label"
+              :title="t(r.label)"
               class="flex items-center gap-1.5 rounded-full px-2.5 py-1 transition hover:bg-af-fond"
               :class="contribution.reactions?.maReaction === r.type && 'bg-af-fond font-bold text-af-chocolat'"
               @click.stop="reagirGlobal(contribution, r.type)"
@@ -429,24 +437,24 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
             <button
               type="button"
-              :title="contribution.aSignale ? 'Vous avez signalé cette publication' : 'Signaler cette publication'"
+              :title="contribution.aSignale ? t('universite.gouvernance.signalement.titre_signale') : t('universite.gouvernance.signalement.titre_signaler')"
               :disabled="contribution.aSignale"
               class="flex items-center gap-1.5 rounded-full px-2.5 py-1 transition"
               :class="contribution.aSignale ? 'font-bold text-af-live' : 'hover:bg-af-fond hover:text-af-live'"
               @click.stop="signalerContribution(contribution)"
             >
               <font-awesome-icon icon="fa-solid fa-flag" />
-              {{ contribution.aSignale ? 'Signalé' : 'Signaler' }}
+              {{ contribution.aSignale ? t('universite.gouvernance.signalement.signale') : t('commun.actions.signaler') }}
             </button>
 
             <button
               type="button"
-              title="Partager sur le mur /publications"
+              :title="t('universite.gouvernance.partage.titre_mur')"
               class="flex items-center gap-1.5 rounded-full px-2.5 py-1 transition hover:bg-af-fond hover:text-af-vert"
               @click.stop="ouvrirPartage(contribution)"
             >
               <font-awesome-icon icon="fa-solid fa-share-nodes" />
-              <span class="hidden sm:inline">Partager sur le mur</span>
+              <span class="hidden sm:inline">{{ t('universite.gouvernance.partage.partager_mur') }}</span>
             </button>
           </template>
         </UniversiteGouvernanceCarteContribution>
@@ -454,10 +462,10 @@ watch(() => userStore.accessToken, (token, ancien) => {
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtres" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
+      <AfricansPanneau :titre="t('universite.gouvernance.filtres.titre')" icone="fa-solid fa-sliders" :action-libelle="t('commun.actions.reinitialiser')" @action="reinitialiser">
         <div class="flex flex-col gap-5">
           <label class="relative block">
-            <span class="sr-only">Rechercher</span>
+            <span class="sr-only">{{ t('commun.actions.rechercher') }}</span>
             <font-awesome-icon
               icon="fa-solid fa-magnifying-glass"
               class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-af-atone-2"
@@ -465,25 +473,25 @@ watch(() => userStore.accessToken, (token, ancien) => {
             <input
               v-model="recherche"
               type="search"
-              placeholder="Rechercher…"
+              :placeholder="t('commun.formulaire.recherche_placeholder')"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 
           <label class="flex flex-col gap-2">
-            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Territoire</span>
+            <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="paysSelectionne"
               class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
-              <option value="">Tous les territoires</option>
-              <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ pays }}</option>
+              <option value="">{{ t('universite.gouvernance.filtres.tous_territoires') }}</option>
+              <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
             </select>
           </label>
 
           <label class="flex cursor-pointer items-center gap-3 text-[14px]/[1.4]">
             <input v-model="seulementVerifies" type="checkbox" class="size-4 accent-af-chocolat" />
-            Vérifiés uniquement
+            {{ t('universite.gouvernance.filtres.verifies_uniquement') }}
           </label>
         </div>
       </AfricansPanneau>

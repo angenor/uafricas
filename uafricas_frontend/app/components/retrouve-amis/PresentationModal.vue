@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -26,7 +26,7 @@
             </div>
             <div>
               <h2 class="text-xl md:text-2xl font-bold leading-tight">Africonnect</h2>
-              <p class="text-white/90 text-sm">Renouer les liens à travers l'Afrique et sa diaspora</p>
+              <p class="text-white/90 text-sm">{{ t('amis.decouverte.sous_titre') }}</p>
             </div>
           </div>
         </div>
@@ -35,16 +35,16 @@
         <div class="overflow-y-auto px-6 py-6 space-y-8">
           <!-- Le pourquoi -->
           <p class="text-af-corps leading-relaxed">
-            La vie, les migrations et le temps nous éloignent parfois de personnes qui comptent.
-            <strong class="text-af-encre">Africonnect</strong> vous aide à
-            <strong class="text-af-encre">retrouver familles, amis et connaissances perdus de vue</strong>,
-            partout en Afrique et dans la diaspora, et à renouer le contact en toute confiance.
+            <i18n-t keypath="amis.decouverte.intro" scope="global">
+              <template #marque><strong class="text-af-encre">Africonnect</strong></template>
+              <template #retrouver><strong class="text-af-encre">{{ t('amis.decouverte.intro_retrouver') }}</strong></template>
+            </i18n-t>
           </p>
 
           <!-- Ce que vous pouvez faire -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Ce que vous pouvez y faire
+              {{ t('amis.decouverte.que_faire') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -56,8 +56,8 @@
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
-                  <p class="font-semibold text-af-encre text-sm">{{ item.titre }}</p>
-                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ item.texte }}</p>
+                  <p class="font-semibold text-af-encre text-sm">{{ t(item.titre) }}</p>
+                  <p class="text-af-atone text-xs mt-0.5 leading-relaxed">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
@@ -66,7 +66,7 @@
           <!-- Les outils -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Les outils à votre disposition
+              {{ t('amis.decouverte.outils') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -75,7 +75,7 @@
                 class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat/5 text-af-chocolat text-xs font-medium px-3 py-1.5"
               >
                 <font-awesome-icon :icon="['fas', 'circle-check']" class="w-3 h-3 text-af-vert" />
-                {{ outil }}
+                {{ t(outil) }}
               </span>
             </div>
           </div>
@@ -84,12 +84,10 @@
           <div class="rounded-2xl bg-af-vert/5 border border-af-vert/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-af-vert mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
-              Notre objectif
+              {{ t('amis.decouverte.objectif') }}
             </h3>
             <p class="text-af-corps text-sm leading-relaxed">
-              Reconnecter familles, amis et connaissances séparés par la distance ou le temps,
-              renforcer le tissu communautaire panafricain et faciliter les retrouvailles à travers
-              le continent et la diaspora.
+              {{ t('amis.decouverte.objectif_texte') }}
             </p>
           </div>
         </div>
@@ -101,7 +99,7 @@
             class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('amis.j_ai_compris') }}
           </button>
         </div>
       </div>
@@ -112,35 +110,38 @@
 <script setup lang="ts">
 defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
+const { t } = useI18n()
+
+// Clés de traduction (module `amis`), traduites à l'affichage.
 
 const fonctionnalites = [
   {
     icone: 'magnifying-glass',
-    titre: 'Recherchez une personne',
-    texte: 'Retrouvez quelqu\'un à partir d\'un nom, d\'un lieu ou d\'une école.',
+    titre: 'amis.decouverte.f_recherche_titre',
+    texte: 'amis.decouverte.f_recherche_texte',
   },
   {
     icone: 'bullhorn',
-    titre: 'Lancez un avis de recherche',
-    texte: 'Décrivez la personne recherchée et mobilisez toute la communauté panafricaine.',
+    titre: 'amis.decouverte.f_avis_titre',
+    texte: 'amis.decouverte.f_avis_texte',
   },
   {
     icone: 'handshake',
-    titre: 'Reconnectez en confiance',
-    texte: 'La mise en relation ne se fait qu\'avec l\'accord des deux personnes concernées.',
+    titre: 'amis.decouverte.f_confiance_titre',
+    texte: 'amis.decouverte.f_confiance_texte',
   },
   {
     icone: 'user-check',
-    titre: 'Validez les correspondances',
-    texte: 'Vérifiez et confirmez les pistes proposées avant tout partage de coordonnées.',
+    titre: 'amis.decouverte.f_valider_titre',
+    texte: 'amis.decouverte.f_valider_texte',
   },
 ]
 
 const outils = [
-  'Moteur de recherche',
-  'Profils membres',
-  'Notifications',
-  'Validation & signalement',
+  'amis.decouverte.o_moteur',
+  'amis.decouverte.o_profils',
+  'amis.decouverte.o_notifications',
+  'amis.decouverte.o_validation',
 ]
 </script>
 

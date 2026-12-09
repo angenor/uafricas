@@ -13,6 +13,11 @@ defineEmits<{
   (e: 'submit', payload: { motif: string, description: string }): void
 }>()
 
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+/** Motifs traduits ; les valeurs envoyées à l'API restent celles de `MOTIFS_SIGNALEMENT_MEDIA`. */
+const motifs = computed(() => MOTIFS_SIGNALEMENT_MEDIA.map(m => ({ value: m.value, label: libelle('motif_signalement', m.value) })))
+
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: (m: string) => void } | null>(null)
 defineExpose({
   setLoading: (v: boolean) => coquille.value?.setLoading(v),
@@ -25,12 +30,14 @@ defineExpose({
   <AfricansModaleSignalement
     ref="coquille"
     :is-open="isOpen"
-    titre="Signaler ce contenu"
-    :motifs="MOTIFS_SIGNALEMENT_MEDIA"
+    :titre="t('media.signaler.titre')"
+    :motifs="motifs"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous signalez <strong class="font-bold text-af-encre">{{ titre }}</strong>
-    à l'équipe de modération.
+    <i18n-t keypath="media.signaler.vous_signalez" scope="global">
+      <template #titre><strong class="font-bold text-af-encre">{{ titre }}</strong></template>
+    </i18n-t>
+
   </AfricansModaleSignalement>
 </template>

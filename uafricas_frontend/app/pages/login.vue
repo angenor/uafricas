@@ -15,8 +15,10 @@ definePageMeta({
   layout: 'auth',
 })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Connexion - AfricanS',
+  title: () => t('auth.connexion.titre_page'),
 })
 
 const router = useRouter()
@@ -54,14 +56,14 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <AfricansCadreAuth titre="Bienvenue" sous-titre="Connectez-vous à votre compte">
+  <AfricansCadreAuth :titre="t('auth.connexion.titre')" :sous-titre="t('auth.connexion.sous_titre')">
     <form class="flex flex-col gap-5" @submit.prevent="handleLogin">
       <AfricansChamp
         v-model="loginForm.email"
-        libelle="Email"
+        :libelle="t('auth.champs.email')"
         type="email"
         icone="fa-solid fa-envelope"
-        placeholder="votre@email.com"
+        :placeholder="t('auth.champs.email_placeholder')"
         autocomplete="email"
         obligatoire
         :desactive="loading"
@@ -69,10 +71,10 @@ const handleLogin = async () => {
 
       <AfricansChamp
         v-model="loginForm.password"
-        libelle="Mot de passe"
+        :libelle="t('auth.champs.mot_de_passe')"
         type="password"
         icone="fa-solid fa-lock"
-        placeholder="Votre mot de passe"
+        :placeholder="t('auth.champs.mot_de_passe_placeholder')"
         autocomplete="current-password"
         obligatoire
         :desactive="loading"
@@ -96,7 +98,7 @@ const handleLogin = async () => {
           :to="{ path: '/verification-email-envoyee', query: { email: loginForm.email } }"
           class="text-[14px]/[1.4] font-bold text-af-chocolat underline underline-offset-4 hover:opacity-70"
         >
-          Renvoyer l'e-mail de vérification
+          {{ t('auth.connexion.renvoyer_verification') }}
         </NuxtLink>
       </div>
 
@@ -107,13 +109,13 @@ const handleLogin = async () => {
         :tourne="loading"
         :icone="loading ? 'fa-solid fa-spinner' : undefined"
       >
-        {{ loading ? 'Connexion en cours…' : 'Se connecter' }}
+        {{ loading ? t('auth.connexion.en_cours') : t('commun.actions.se_connecter') }}
       </AfricansBouton>
     </form>
 
     <div class="flex items-center gap-4">
       <span class="h-px flex-1 bg-af-bordure" />
-      <span class="text-[12px]/[1.4] text-af-atone">Ou continuer avec</span>
+      <span class="text-[12px]/[1.4] text-af-atone">{{ t('auth.connexion.ou_continuer') }}</span>
       <span class="h-px flex-1 bg-af-bordure" />
     </div>
 
@@ -125,13 +127,13 @@ const handleLogin = async () => {
       class="flex h-10 w-full cursor-not-allowed items-center justify-center gap-3 rounded-lg border border-af-bordure bg-white text-base font-bold text-af-atone-2"
     >
       <font-awesome-icon icon="fa-brands fa-google" />
-      Google : bientôt disponible
+      {{ t('auth.connexion.google_bientot') }}
     </button>
 
     <p class="text-center text-[14px]/[1.4] text-af-corps">
-      Pas encore de compte ?
+      {{ t('auth.connexion.pas_de_compte') }}
       <NuxtLink to="/register" class="font-bold text-af-chocolat hover:opacity-70">
-        Créer un compte
+        {{ t('auth.inscription.titre') }}
       </NuxtLink>
     </p>
   </AfricansCadreAuth>

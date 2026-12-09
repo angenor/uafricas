@@ -1,26 +1,25 @@
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Rejoindre la salle privée"
+    :titre="$t('afrolang.salle_privee_rejoindre.titre')"
     :sous-titre="sallePriveeTitre"
     icone="fa-solid fa-lock"
     @update:model-value="!$event && emit('close')"
   >
     <form class="flex flex-col gap-5" @submit.prevent="handleSubmit">
       <p class="text-[14px]/[1.5] text-af-corps">
-        Cette salle est protégée par un code secret, communiqué par la personne
-        qui l'anime.
+        {{ $t('afrolang.salle_privee_rejoindre.explication') }}
       </p>
 
       <div class="flex flex-col gap-2">
-        <label for="code-acces" class="text-[14px]/[1.4] text-af-atone italic">Code secret *</label>
+        <label for="code-acces" class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_privee_rejoindre.code_libelle') }}</label>
         <input
           id="code-acces"
           v-model="codeAcces"
           type="text"
           autocomplete="off"
           :disabled="loading"
-          placeholder="Saisissez le code"
+          :placeholder="$t('afrolang.salle_privee_rejoindre.code_placeholder')"
           class="h-11 rounded-md border bg-white px-4 text-center text-[16px]/[1.4] tracking-widest placeholder:tracking-normal placeholder:text-af-atone-2 focus:outline-none disabled:opacity-50"
           :class="error ? 'border-af-live' : 'border-af-bordure focus:border-af-chocolat'"
         />
@@ -38,7 +37,7 @@
         class="text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
         @click="emit('close')"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         :desactive="loading"
@@ -46,7 +45,7 @@
         :icone="loading ? 'fa-solid fa-spinner' : 'fa-solid fa-right-to-bracket'"
         @click="handleSubmit"
       >
-        {{ loading ? 'Vérification…' : 'Rejoindre' }}
+        {{ loading ? $t('afrolang.salle_privee_rejoindre.verification') : $t('commun.actions.rejoindre') }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -67,6 +66,7 @@ const emit = defineEmits<{
   (e: 'submit', codeAcces: string): void
 }>()
 
+const { t } = useI18n()
 const codeAcces = ref('')
 const loading = ref(false)
 const error = ref(false)
@@ -79,7 +79,7 @@ const handleSubmit = () => {
   const code = codeAcces.value.trim()
   if (!code) {
     error.value = true
-    errorMessage.value = 'Veuillez saisir le code secret.'
+    errorMessage.value = t('afrolang.salle_privee_rejoindre.code_requis')
     return
   }
 

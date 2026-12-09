@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Posted by",
+    "explication_proverbe": "Meaning of the proverb",
+    "explication_citation": "Meaning of the quote",
+    "bonne_pratique": "Good practice",
+    "histoire": "Story",
+    "il_y_a_minutes": "{n} min ago"
+  },
+  "commentaires": {
+    "placeholder": "Share your thoughts...",
+    "respect": "Please be respectful in your exchanges",
+    "jaime_compte": "Like ({n})",
+    "vide_titre": "No comments yet.",
+    "vide_texte": "Be the first to share your opinion!"
+  },
+  "filtres": {
+    "titre": "Navigation menu",
+    "sous_titre": "Filter and organize your content",
+    "rapides": "Quick filters",
+    "avancee": "Advanced search",
+    "territoire": "Territory:",
+    "territoire_choisir": "Choose a territory",
+    "ethnie": "Ethnic group:",
+    "ethnie_choisir": "Choose an ethnic group",
+    "categorie": "Category:",
+    "appliquer": "Apply filters",
+    "mes_publications": "My posts",
+    "bonnes_pratiques": "Good practices",
+    "citations": "Quotes",
+    "proverbes_adages": "Proverbs/Sayings",
+    "histoire": "History"
+  },
+  "types": {
+    "tous": "All types",
+    "proverbes": "Proverbs",
+    "citations": "Quotes",
+    "bonnes_pratiques": "Good practices",
+    "histoires": "Stories"
+  }
+}

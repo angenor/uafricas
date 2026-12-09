@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Investissez dans l'avenir de l'Afrique",
+    "titre": "Projets de Développement",
+    "sous_titre": "Découvrez des projets innovants et contribuez au développement durable du continent africain"
+  },
+  "carte": {
+    "debut": "Début : {date}",
+    "non_specifie": "Non spécifié"
+  },
+  "statuts": {
+    "valide": "Validé",
+    "en_cours": "En cours",
+    "termine": "Terminé",
+    "soumis": "Soumis",
+    "brouillon": "Brouillon",
+    "rejete": "Rejeté"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Ouest)",
+    "xaf": "XAF (FCFA Centre)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Filtres",
+    "appliquer": "Appliquer les filtres",
+    "reinitialiser_filtres": "Réinitialiser les filtres",
+    "budget_max": "Budget maximum",
+    "duree": "Durée du projet",
+    "trier_par": "Trier par",
+    "tous_territoires": "Tous les territoires",
+    "budgets": {
+      "tous": "Tous les budgets",
+      "moins_1m": "Moins de 1 million XOF",
+      "moins_5m": "Moins de 5 millions XOF",
+      "moins_10m": "Moins de 10 millions XOF",
+      "moins_50m": "Moins de 50 millions XOF",
+      "moins_100m": "Moins de 100 millions XOF"
+    },
+    "durees": {
+      "toutes": "Toutes les durées",
+      "court": "Court terme (< 6 mois)",
+      "moyen": "Moyen terme (6-24 mois)",
+      "long": "Long terme (> 24 mois)"
+    },
+    "tri": {
+      "recent": "Plus récents",
+      "titre": "Alphabétique (A-Z)",
+      "cout_asc": "Budget croissant",
+      "cout_desc": "Budget décroissant"
+    }
+  },
+  "statistiques": {
+    "titre": "Statistiques",
+    "total_projets": "Total projets",
+    "resultats_filtres": "Résultats filtrés",
+    "resultats": "Résultats",
+    "projets": "Projets",
+    "projets_au_total": "Projets au total",
+    "projets_valides": "Projets validés",
+    "valides": "Validés",
+    "en_cours": "En cours",
+    "termines": "Terminés"
+  },
+  "recherche": {
+    "libelle": "Rechercher un projet",
+    "placeholder": "Titre, porteur, mot-clé…",
+    "placeholder_court": "Rechercher un projet..."
+  },
+  "pagination": {
+    "precedente": "Page précédente",
+    "suivante": "Page suivante"
+  },
+  "financer": {
+    "titre": "Financer un projet",
+    "meta_titre": "Financer un projet | AfricanS",
+    "meta_description": "Découvrez des projets de développement innovants en Afrique et contribuez à leur financement.",
+    "compteur": "{n} projet | {n} projet | {n} projets",
+    "soumettre_mon_projet": "Soumettre mon projet",
+    "vide_filtre_titre": "Aucun projet ne correspond à vos critères",
+    "vide_titre": "Aucun projet publié pour le moment",
+    "vide_filtre_texte": "Essayez de modifier vos critères de recherche ou explorez d’autres filtres.",
+    "vide_texte": "Soyez le premier à soumettre le vôtre.",
+    "rail_titre": "Vous avez un projet ?",
+    "rail_texte": "Soumettez-le et bénéficiez du soutien de notre communauté d'investisseurs et de partenaires africains."
+  },
+  "soumettre": {
+    "titre": "Soumettre un projet",
+    "sous_titre": "Présentez votre projet de développement et bénéficiez du soutien de notre communauté d'investisseurs et de partenaires africains",
+    "meta_titre": "Soumettre un projet | AfricanS",
+    "meta_description": "Soumettez votre projet de développement africain et bénéficiez du soutien de notre communauté.",
+    "etape_sur": "Étape {n} sur {total}",
+    "etapes_aria": "Étapes du formulaire",
+    "etapes": {
+      "projet": {
+        "titre": "Le projet",
+        "resume": "Titre, description, objectifs, image"
+      },
+      "porteur": {
+        "titre": "Le porteur",
+        "resume": "Organisation, lieu, contact"
+      },
+      "budget": {
+        "titre": "Budget et calendrier",
+        "resume": "Coût, devise, durée, date"
+      },
+      "detail": {
+        "titre": "Le détail",
+        "resume": "Résultats, activités, risques"
+      }
+    },
+    "succes_titre": "Projet soumis",
+    "succes_texte": "Il sera examiné par notre équipe avant publication. Vous serez prévenu de la décision.",
+    "voir_projets": "Voir les projets",
+    "soumettre_autre": "Soumettre un autre projet",
+    "brouillon_retrouve": "Votre saisie précédente a été retrouvée. L'image de couverture, elle, est à choisir de nouveau.",
+    "repartir_zero": "Repartir de zéro",
+    "masquer_message": "Masquer ce message",
+    "etape_projet_aide": "Les trois champs de cette étape sont les seuls exigés. Tout le reste peut être complété plus tard.",
+    "etape_porteur_aide": "Qui porte le projet, où, et comment vous joindre.",
+    "etape_budget_aide": "Ce que le projet coûte, et quand il se déroule.",
+    "etape_detail_aide": "Ce que vous en attendez, comment vous comptez y arriver, et ce qui pourrait l'en empêcher.",
+    "champs": {
+      "titre": "Titre du projet *",
+      "titre_placeholder": "Ex : construction d'un centre de formation numérique",
+      "description": "Description du projet *",
+      "description_placeholder": "Contexte, besoins identifiés, approche proposée…",
+      "objectifs": "Objectifs du projet *",
+      "objectif_n": "Objectif {n}",
+      "retirer_objectif": "Retirer l'objectif {n}",
+      "ajouter_objectif": "Ajouter un objectif",
+      "couverture": "Image de couverture",
+      "couverture_apercu": "Aperçu de la couverture",
+      "retirer_image": "Retirer l'image",
+      "couverture_taille": "5 Mo maximum.",
+      "nom_organisation": "Nom de l'organisation",
+      "nom_organisation_placeholder": "Ex : ONG Développement Durable Afrique",
+      "description_organisation": "Description de l'organisation",
+      "description_organisation_placeholder": "Présentez brièvement votre organisation…",
+      "site_web": "Site web",
+      "choisir_territoire": "Choisir un territoire",
+      "ville": "Ville",
+      "ville_placeholder": "Ex : Dakar",
+      "courriel": "Courriel de contact",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Téléphone",
+      "cout_total": "Coût total estimé",
+      "cout_total_placeholder": "Ex : 5000000",
+      "devise": "Devise",
+      "choisir_duree": "Choisir une durée",
+      "date_debut": "Date de début souhaitée",
+      "resultats": "Résultats attendus",
+      "resultats_placeholder": "Quels changements concrets ce projet produira-t-il ?",
+      "activites": "Activités programmées",
+      "activites_placeholder": "Les grandes activités prévues.",
+      "echeanciers": "Échéanciers",
+      "echeanciers_placeholder": "Les jalons et leurs dates.",
+      "autonomisation": "Contribution à l'autonomisation",
+      "autonomisation_placeholder": "En quoi le projet rend-il les bénéficiaires plus autonomes ?",
+      "risques": "Difficultés et risques",
+      "risques_placeholder": "Ce qui pourrait compromettre le projet, et comment vous l'anticipez."
+    },
+    "duree_mois": "{n} mois | {n} mois",
+    "duree_mois_5ans": "{n} mois (5 ans)",
+    "soumettre_maintenant": "Soumettre maintenant",
+    "soumission_en_cours": "Soumission en cours…",
+    "soumettre_projet": "Soumettre le projet",
+    "progression": "Progression",
+    "bon_a_savoir": {
+      "titre": "Bon à savoir",
+      "exiges": "Seuls le titre, la description et un objectif sont exigés. Vous pouvez envoyer dès qu'ils sont remplis.",
+      "examen": "Votre projet est examiné par l'équipe avant d'être publié.",
+      "brouillon": "Votre saisie est conservée sur cet appareil si vous quittez la page. L'image de couverture fait exception."
+    },
+    "erreurs": {
+      "image_trop_lourde": "L'image ne doit pas dépasser 5 Mo.",
+      "soumission_projet": "Une erreur est survenue lors de la soumission du projet.",
+      "soumission": "Une erreur est survenue lors de la soumission."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Devenir Partenaire - AfricanS",
+    "meta_description": "Devenez partenaire de AfricanS et contribuez au développement durable du continent africain.",
+    "hero": {
+      "badge": "Rejoignez notre réseau",
+      "titre": "Devenir Partenaire",
+      "sous_titre": "Rejoignez le réseau AfricanS et contribuez au développement durable du continent africain en devenant partenaire de notre plateforme."
+    },
+    "form": {
+      "titre": "Demande de partenariat",
+      "intro": "Remplissez ce formulaire pour soumettre votre demande de partenariat avec AfricanS.",
+      "champs_obligatoires": "Les champs marqués d'un {etoile} sont obligatoires.",
+      "succes": "Votre demande de partenariat a été soumise avec succès ! Elle sera examinée par notre équipe.",
+      "type_partenariat": "Type de partenariat",
+      "motivation": "Motivation / Description du partenariat",
+      "motivation_placeholder": "Décrivez votre motivation et ce que vous souhaitez apporter en tant que partenaire...",
+      "infos_organisation": "Informations de l'organisation",
+      "nom_organisation": "Nom de l'organisation",
+      "type_organisation": "Type d'organisation",
+      "choisir_type": "Choisir un type",
+      "description_organisation_placeholder": "Présentez brièvement votre organisation, ses missions et ses réalisations...",
+      "numero_registre": "Numéro de registre de commerce",
+      "localisation": "Localisation",
+      "ville_placeholder": "Ex: Abidjan",
+      "adresse": "Adresse complète",
+      "adresse_placeholder": "Ex: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage",
+      "email": "Email de l'organisation",
+      "documents": "Documents",
+      "logo": "Logo de l'organisation (5 Mo max)",
+      "logo_apercu": "Aperçu du logo",
+      "retirer_logo": "Retirer le logo",
+      "document_legal": "Document légal : PDF (10 Mo max)",
+      "retirer_document": "Retirer le document",
+      "soumettre": "Soumettre la demande",
+      "numero_registre_placeholder": "Ex. : RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Sponsor",
+        "description": "Soutien financier aux programmes et activités de la plateforme"
+      },
+      "contributeur": {
+        "label": "Contributeur",
+        "description": "Contribution en ressources, compétences ou services"
+      },
+      "associe": {
+        "label": "Associé",
+        "description": "Collaboration stratégique sur des projets communs"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Entreprise",
+      "association": "Association",
+      "cooperative": "Coopérative"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Le logo ne doit pas dépasser 5 Mo.",
+      "document_trop_lourd": "Le document ne doit pas dépasser 10 Mo.",
+      "soumission_demande": "Une erreur est survenue lors de la soumission de votre demande."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Corruption",
+      "service_public_defaillant": "Service public défaillant",
+      "infrastructure_degradee": "Infrastructure dégradée",
+      "acces_services_limite": "Accès services limité",
+      "insalubrite": "Insalubrité",
+      "probleme_securite": "Sécurité",
+      "autre": "Autre"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Gouvernance",
+      "education_formation": "Éducation",
+      "sante_publique": "Santé",
+      "emploi_jeunes": "Emploi jeunes",
+      "environnement": "Environnement",
+      "transport": "Transport",
+      "union_africains": "Union des africains",
+      "infrastructures": "Infrastructures",
+      "retour_cerveaux": "Retour des cerveaux",
+      "union_diaspora": "Union de la diaspora",
+      "lutte_corruption": "Lutte contre la corruption",
+      "urbanisation_durable": "Urbanisation durable",
+      "acces_energie": "Accès à l'énergie",
+      "autre": "Autre"
+    }
+  }
+}

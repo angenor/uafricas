@@ -18,6 +18,9 @@ const emit = defineEmits<{ maj: [] }>()
 
 const { chargement, erreur, listerDetenteurs, inviter, retirer } = useMediaDetention()
 const userStore = useUserStore()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+const { formaterDate } = useFormatLocale()
 
 const detenteurs = ref<DetenteurAPI[]>([])
 
@@ -34,7 +37,7 @@ const anciens = computed(() => detenteurs.value.filter(d => !d.actif))
 const peutGerer = computed(() => roleAuMoins(props.monRole, 'proprietaire'))
 
 const nomComplet = (d: DetenteurAPI) =>
-  [d.utilisateur_prenom, d.utilisateur_nom].filter(Boolean).join(' ') || 'Utilisateur'
+  [d.utilisateur_prenom, d.utilisateur_nom].filter(Boolean).join(' ') || t('media.co_detenteurs.utilisateur')
 
 /**
  * On ne propose pas de retirer sa propre ligne : un support sans propriétaire
@@ -63,8 +66,8 @@ const envoyerInvitation = async () => {
   // L'invitation vise une adresse, pas forcément un compte : si personne ne
   // répond à ce courriel sur la plateforme, elle attend son inscription.
   confirmation.value = resultat.destinataire_reconnu
-    ? `Invitation envoyée à ${email.value.trim()}.`
-    : `Invitation enregistrée pour ${email.value.trim()} : elle sera proposée dès l’inscription de cette personne.`
+    ? t('media.co_detenteurs.invitation_envoyee', { email: email.value.trim() })
+    : t('media.co_detenteurs.invitation_enregistree', { email: email.value.trim() })
 
   email.value = ''
   await charger()
@@ -72,7 +75,7 @@ const envoyerInvitation = async () => {
 }
 
 const retirerDetenteur = async (d: DetenteurAPI) => {
-  if (!confirm(`Retirer ${nomComplet(d)} des détenteurs de ce support ?`)) return
+  if (!confirm(t('media.co_detenteurs.confirmer_retrait', { nom: nomComplet(d) }))) return
   confirmation.value = null
   if (!await retirer(props.typeSupport, props.supportId, d.utilisateur_id)) return
   await charger()
@@ -81,16 +84,16 @@ const retirerDetenteur = async (d: DetenteurAPI) => {
 
 const dateCourte = (valeur: string | null) => {
   if (!valeur) return ''
-  return new Date(valeur).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })
+  return formaterDate(valeur, { day: '2-digit', month: 'long', year: 'numeric' })
 }
 </script>
 
 <template>
   <section class="text-af-encre">
     <header class="mb-5">
-      <h2 class="text-xl sm:text-2xl font-bold">Détenteurs du support</h2>
+      <h2 class="text-xl sm:text-2xl font-bold">{{ t('media.co_detenteurs.titre') }}</h2>
       <p class="text-sm text-af-corps">
-        Les personnes autorisées à administrer cette chaîne ou cette station.
+        {{ t('media.co_detenteurs.sous_titre') }}
       </p>
     </header>
 
@@ -139,7 +142,7 @@ const dateCourte = (valeur: string | null) => {
           <div class="min-w-0 flex-1">
             <p class="text-af-encre font-semibold truncate">
               {{ nomComplet(d) }}
-              <span v-if="estMoi(d)" class="text-xs font-normal text-af-atone">(vous)</span>
+              <span v-if="estMoi(d)" class="text-xs font-normal text-af-atone">{{ t('media.co_detenteurs.vous') }}</span>
             </p>
             <p v-if="d.utilisateur_email" class="text-sm text-af-corps truncate">
               {{ d.utilisateur_email }}
@@ -148,16 +151,16 @@ const dateCourte = (valeur: string | null) => {
 
           <span
             class="shrink-0 rounded-full border border-af-chocolat/50 bg-af-chocolat/10 text-af-chocolat text-xs px-3 py-1 cursor-help"
-            :title="DESCRIPTIONS_ROLE_DETENTEUR[d.role]"
+            :title="libelle('role_detenteur_description', d.role)"
           >
-            {{ LIBELLES_ROLE_DETENTEUR[d.role] }}
+            {{ libelle('role_detenteur', d.role) }}
           </span>
 
           <button
             v-if="peutGerer && !estMoi(d)"
             type="button"
             class="shrink-0 text-af-atone hover:text-af-live transition-colors"
-            :title="`Retirer ${nomComplet(d)}`"
+            :title="t('media.co_detenteurs.retirer', { nom: nomComplet(d) })"
             @click="retirerDetenteur(d)"
           >
             <font-awesome-icon :icon="['fas', 'user-minus']" />
@@ -169,7 +172,7 @@ const dateCourte = (valeur: string | null) => {
         v-else
         class="rounded-xl border border-af-bordure bg-af-fond px-6 py-10 text-center text-af-corps"
       >
-        Aucun détenteur actif pour ce support.
+        {{ t('media.co_detenteurs.aucun') }}
       </p>
 
       <!-- Invitation d'un co-détenteur ou d'un programmateur -->
@@ -179,7 +182,7 @@ const dateCourte = (valeur: string | null) => {
         @submit.prevent="envoyerInvitation"
       >
         <h3 class="text-sm font-bold uppercase tracking-wide text-af-corps mb-4">
-          Inviter une personne
+          {{ t('media.co_detenteurs.inviter_personne') }}
         </h3>
 
         <div class="flex flex-col sm:flex-row gap-3">
@@ -187,7 +190,7 @@ const dateCourte = (valeur: string | null) => {
             v-model="email"
             type="email"
             required
-            placeholder="adresse@exemple.org"
+            :placeholder="t('media.co_detenteurs.email_placeholder')"
             class="flex-1 rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
           >
           <!-- Le rôle `proprietaire` est absent : un support n'en a qu'un, et
@@ -196,8 +199,8 @@ const dateCourte = (valeur: string | null) => {
             v-model="roleInvite"
             class="rounded-lg bg-af-fond border border-af-bordure text-af-encre px-3 py-2 text-sm focus:border-af-chocolat focus:outline-none"
           >
-            <option value="co_detenteur">{{ LIBELLES_ROLE_DETENTEUR.co_detenteur }}</option>
-            <option value="programmateur">{{ LIBELLES_ROLE_DETENTEUR.programmateur }}</option>
+            <option value="co_detenteur">{{ libelle('role_detenteur', 'co_detenteur') }}</option>
+            <option value="programmateur">{{ libelle('role_detenteur', 'programmateur') }}</option>
           </select>
           <button
             type="submit"
@@ -209,19 +212,19 @@ const dateCourte = (valeur: string | null) => {
               class="animate-spin rounded-full h-4 w-4 border-b-2 border-af-encre"
             />
             <font-awesome-icon v-else :icon="['fas', 'paper-plane']" />
-            Inviter
+            {{ t('media.co_detenteurs.inviter') }}
           </button>
         </div>
 
         <p class="mt-3 text-xs text-af-atone">
-          {{ DESCRIPTIONS_ROLE_DETENTEUR[roleInvite] }}
+          {{ libelle('role_detenteur_description', roleInvite) }}
         </p>
       </form>
 
       <!-- Historique : jamais effacé, seulement mis en retrait -->
       <div v-if="anciens.length" class="mt-8">
         <h3 class="text-sm font-bold uppercase tracking-wide text-af-atone mb-3">
-          Anciens détenteurs
+          {{ t('media.co_detenteurs.anciens') }}
         </h3>
         <ul class="space-y-2">
           <li
@@ -246,15 +249,16 @@ const dateCourte = (valeur: string | null) => {
             <div class="min-w-0 flex-1">
               <p class="text-af-corps text-sm truncate">{{ nomComplet(d) }}</p>
               <p v-if="d.retire_at" class="text-xs text-af-atone">
-                Retiré le {{ dateCourte(d.retire_at) }}
+                {{ t('media.co_detenteurs.retire_le', { date: dateCourte(d.retire_at) }) }}
+
               </p>
             </div>
 
             <span
               class="shrink-0 rounded-full border border-af-bordure text-af-corps text-xs px-3 py-1 cursor-help"
-              :title="DESCRIPTIONS_ROLE_DETENTEUR[d.role]"
+              :title="libelle('role_detenteur_description', d.role)"
             >
-              {{ LIBELLES_ROLE_DETENTEUR[d.role] }}
+              {{ libelle('role_detenteur', d.role) }}
             </span>
           </li>
         </ul>

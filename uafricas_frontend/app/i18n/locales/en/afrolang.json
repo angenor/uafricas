@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Accept",
+    "confirmer_refus": "Confirm decline",
+    "confirmer_retrait": "Withdraw your consent to be a mentor? You will no longer be shown publicly.",
+    "groupe_ethnique": "Ethnic group: {nom}",
+    "recommande_par": "Recommended by {auteur}:",
+    "refus_explication": "The reason is optional and will {pas_transmis} to the person who recommended you.",
+    "refus_pas_transmis": "not be passed on",
+    "refus_placeholder": "Internal reason (optional, ≤ 500 characters)…",
+    "refus_titre": "Decline this recommendation",
+    "refuser": "Decline",
+    "retirer_consentement": "Withdraw my consent",
+    "salle": "Room “{titre}”",
+    "statuts": {
+      "acceptee": "Accepted: publicly visible",
+      "en_attente": "Awaiting your reply",
+      "refusee": "Declined",
+      "retiree": "Consent withdrawn"
+    }
+  },
+  "accueil": {
+    "administrateurs": "no administrators | {n} administrator | {n} administrators",
+    "aide": "What is Afrolang?",
+    "aucun_cours_prive": "No private classes in this room.",
+    "chargement_cours_prives": "Loading private classes…",
+    "code_incorrect": "Incorrect code.",
+    "confirmer_suppression_privee": "Permanently delete this private room? The current session will end.",
+    "details_salle": "Room details",
+    "echec_modification": "Update failed.",
+    "echec_suppression": "Deletion failed.",
+    "erreur_reseau": "Network error, please try again.",
+    "format_code_invalide": "Invalid format (4 to 16 characters, letters/digits/{caracteres}).",
+    "intro": "Learn an African or Afro-descendant language remotely and meet the people who speak it. Each room is an open video space; private classes are protected by a code given out by their author.",
+    "masquer_message": "Dismiss message",
+    "meta_description": "Discover Afrolang rooms: video conferencing dedicated to learning African languages. Wolof, Swahili, Lingala and many more.",
+    "moderateurs": "{n} moderator | {n} moderator | {n} moderators",
+    "navigation_impossible": "Navigation failed",
+    "nouveau_code": "New secret code",
+    "nouveau_code_aide": "4 to 16 characters (letters, digits or {caracteres}).",
+    "nouveau_code_placeholder": "newCode!",
+    "ouverture_impossible": "Could not open your private room.",
+    "page_precedente": "Previous page",
+    "page_suivante": "Next page",
+    "pagination": "Room pagination",
+    "privee_creee": "Private room created",
+    "proposer": "Propose a room",
+    "recherche_placeholder": "Room, language…",
+    "reinitialiser_filtres": "Reset filters",
+    "salle_fermee_admin": "Room closed by the administrators",
+    "stats_cours_prives": "Private classes",
+    "stats_sessions_en_cours": "Ongoing sessions",
+    "titre_page": "Afrolang rooms - AfricanS",
+    "trop_tentatives": "Too many attempts, try again in a few minutes.",
+    "vide_filtre_texte": "Try another language or territory, or start over.",
+    "vide_filtre_titre": "No rooms match your criteria",
+    "vide_texte": "Propose the first room for the language you want to keep alive.",
+    "vide_titre": "No rooms yet"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: room administrator",
+    "titre": "Room administrators"
+  },
+  "decouverte": {
+    "compris": "Got it",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Take part in live conversation workshops and find a mentor to help you progress.",
+        "titre": "Workshops & mentoring"
+      },
+      "propres_salles": {
+        "texte": "Propose a public room or create a code-protected private room for your group.",
+        "titre": "Your own rooms"
+      },
+      "ressources": {
+        "texte": "Find the alphabet, a dictionary and the documents, videos and links shared in each room.",
+        "titre": "Resources by language"
+      },
+      "salles": {
+        "texte": "Join video rooms by language and territory to practise with native speakers.",
+        "titre": "Live language rooms"
+      }
+    },
+    "intro": "Many African and Afro-descendant languages are slowly disappearing, and younger generations are drifting away from them. {marque} is a collaborative online space that brings together native speakers, learners, teachers, researchers and members of the diaspora to {mission}, together.",
+    "intro_mission": "learn, pass on and save these languages",
+    "objectif_texte": "To safeguard and revive African languages, make learning them accessible to all, and strengthen the cultural bond between Africa and its diaspora.",
+    "objectif_titre": "Our goal",
+    "outils": {
+      "chat": "Live chat",
+      "reactions": "Live reactions",
+      "ressources": "Shared resources",
+      "tableau_blanc": "Interactive whiteboard",
+      "visio": "Video conferencing"
+    },
+    "outils_titre": "The tools at your disposal",
+    "que_faire": "What you can do there",
+    "sous_titre": "Preserve, pass on and revive our languages"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Could not accept",
+    "accorder_permission": "Could not grant the permission.",
+    "ajout_lien": "Could not add the link",
+    "ajout_video": "Could not add the video",
+    "archivage": "Could not archive",
+    "chargement": "Loading failed",
+    "chargement_groupes": "Could not load ethnic groups",
+    "chargement_ressources": "Could not load resources",
+    "chargement_salles": "Could not load rooms",
+    "chargement_salles_privees": "Could not load private rooms",
+    "charger_permissions_tableau": "Could not load whiteboard permissions.",
+    "code_incorrect": "Incorrect code",
+    "conflit_proposition": "Conflict: a room or a proposal already exists for this ethnic group.",
+    "couper_micro": "Could not mute this microphone.",
+    "couper_micros": "Could not mute the microphones.",
+    "creation_salle_privee": "Could not create the private room",
+    "creation_session": "Could not create the session",
+    "demarrage_livestream": "Could not start the livestream",
+    "demarrage_session": "Could not start the session",
+    "echec_mise_en_evidence": "Spotlight failed.",
+    "envoi": "Upload failed",
+    "envoi_document": "Could not upload the document",
+    "generation_jeton": "Could not generate the access token",
+    "generique": "Error",
+    "inconnue": "Unknown error",
+    "mettre_en_evidence": "Could not spotlight this participant.",
+    "modification_code": "Could not change the code",
+    "proposition_decidee": "A decision has already been made on this proposal; it can no longer be withdrawn.",
+    "recommandation": "Could not save the recommendation",
+    "refus": "Could not decline",
+    "reseau": "Network error",
+    "retirer_mise_en_evidence": "Could not remove the spotlight.",
+    "retirer_moderation": "Could not remove moderation rights.",
+    "retirer_permission": "Could not remove the permission.",
+    "retrait": "Withdrawal failed",
+    "salle_introuvable": "Room not found",
+    "salle_privee_archivee": "This private room has been archived",
+    "salle_privee_existante": "This private room already exists",
+    "salle_privee_introuvable": "Private room not found",
+    "session_introuvable": "Session not found",
+    "soumission": "Submission failed",
+    "suppression": "Deletion failed",
+    "trop_rejets": "Too many proposals rejected recently. Please try again in a few days.",
+    "trop_tentatives": "Too many attempts, please wait a few minutes",
+    "verification_code": "Could not verify the code"
+  },
+  "filtres": {
+    "appliquer": "Apply filters",
+    "langues": "Languages",
+    "resultats": "{n} room of {total} | {n} room of {total} | {n} rooms of {total}",
+    "resultats_court": "Results",
+    "resultats_filtres": "Filtered results",
+    "statistiques": "Statistics",
+    "territoire_origine": "Territory of origin",
+    "territoires_origine": "Territories of origin",
+    "titre": "Filters",
+    "total_salles": "Total rooms",
+    "tous_territoires": "All territories",
+    "toutes_langues": "All languages",
+    "zones": {
+      "afrique": "Africa",
+      "hors_afrique": "Outside Africa",
+      "tout": "Worldwide"
+    }
+  },
+  "hero": {
+    "badge": "Learn African languages live",
+    "salles_actives": "Active rooms",
+    "sessions_en_direct": "Live sessions",
+    "sous_titre": "Join video sessions dedicated to learning African languages",
+    "titre": "Afrolang rooms"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Access denied: please enter the secret code from the private rooms list.",
+    "archivee": "This private room has been archived.",
+    "connexion": "Connecting to the private room…",
+    "erreur_connexion": "Connection error.",
+    "impossible_rejoindre": "Could not join the private room.",
+    "indisponible": "Private room unavailable",
+    "session_introuvable": "Session not found after starting.",
+    "titre_page": "Afrolang private room - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Secret code:",
+    "connexion": "Connecting to the livestream…",
+    "creer_privee_titre": "Create a private room from this public room",
+    "echec_creation": "Creation failed, please try again.",
+    "impossible_demarrer": "Could not start or join the livestream.",
+    "indisponible": "Livestream unavailable",
+    "notez_le": "Write it down: it will never be shown again.",
+    "privee_creee": "Private room created!",
+    "retour_salles": "Back to rooms",
+    "titre_page": "Afrolang livestream - AfricanS"
+  },
+  "participant": {
+    "connecte": "Online",
+    "roles": {
+      "moderateur": "Moderator",
+      "observateur": "Observer",
+      "participant": "Participant"
+    }
+  },
+  "proposer": {
+    "aucune": "No proposals yet.",
+    "onglet_mes_propositions": "My proposals",
+    "onglet_soumettre": "Submit",
+    "soumettre": "Submit the proposal",
+    "sous_titre": "For an African language and its ethnic group",
+    "statuts": {
+      "rejetees": "Rejected",
+      "retirees": "Withdrawn",
+      "tous": "All statuses",
+      "validees": "Approved"
+    },
+    "suivi": "Track my submissions",
+    "titre": "Propose an Afrolang room"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Administrator's comment",
+    "confirmer_retrait": "Do you really want to withdraw this proposal?",
+    "decidee_le": "Decided on {date}",
+    "retrait_en_cours": "Withdrawing…",
+    "soumise_le": "Submitted on {date}",
+    "statuts": {
+      "rejetee": "Rejected",
+      "retiree": "Withdrawn",
+      "validee": "Approved"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Language code",
+    "code_placeholder": "E.g. wo",
+    "continent_autres": "Other",
+    "description_placeholder": "Briefly describe the room you have in mind…",
+    "echec": "Submission failed. Check the fields and try again.",
+    "examen": "Your proposal will be reviewed by a platform administrator.",
+    "groupe_aide": "Not an exhaustive list: if your group isn't there, choose “Other” and enter its name.",
+    "groupe_autre": "Other (please specify)…",
+    "groupe_libre": "Name of the ethnic group",
+    "groupe_libre_placeholder": "E.g. Bassa, Serer, Haitian Creole…",
+    "groupe_selectionner": "Select an ethnic group",
+    "justification": "Rationale",
+    "justification_placeholder": "Why would this room be useful? For whom?",
+    "langue_placeholder": "E.g. Wolof",
+    "succes": "Proposal submitted. An administrator will get back to you soon.",
+    "territoire_recherche": "Search for a territory…",
+    "territoires_aide": "Select at least one territory where the target language is spoken, including outside Africa (diaspora, creoles, Afro-descendant languages).",
+    "territoires_aucun": "No territory matches your search.",
+    "territoires_chargement": "Loading territories…",
+    "territoires_selectionnes": "{n} selected | {n} selected | {n} selected",
+    "titre_placeholder": "E.g. Let's learn Wolof together"
+  },
+  "redirection": {
+    "ouverture_livestream": "Opening the livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Contribute",
+    "description": "Description (optional)",
+    "fichier": "File (PDF, DOC, DOCX, ODT, max 20 MB)",
+    "fichier_trop_gros": "The file exceeds 20 MB.",
+    "membre_id": "Recommended member ID (UUID)",
+    "membre_recherche_a_venir": "Member search coming in a later version.",
+    "motif": "Reason for the recommendation (≥ 20 characters)",
+    "motif_compteur": "{n}/2000 (min 20)",
+    "titre": "Contribute a resource",
+    "url_https": "HTTPS URL",
+    "url_https_invalide": "The URL must start with https://",
+    "url_youtube": "YouTube URL",
+    "url_youtube_invalide": "Invalid YouTube URL"
+  },
+  "ressources": {
+    "confirmer_suppression": "Permanently delete “{titre}”?",
+    "filtres": {
+      "accompagnateurs": "Mentors",
+      "documents": "Documents",
+      "liens": "Links",
+      "videos": "Videos"
+    },
+    "panneau": {
+      "acces_prive_requis": "Access to the private room is required.",
+      "ajouter": "Add a resource",
+      "aucune": "No community resources yet.",
+      "connexion_requise": "Sign in to contribute.",
+      "salle_gelee": "Room frozen by the administrators; contributions are suspended.",
+      "sous_titre": "Dictionary, alphabet, vocabulary, phonetics, lessons, videos, etc.",
+      "titre": "Useful resources for learning the language, added by the community."
+    },
+    "statuts": {
+      "acceptee": "Accepted",
+      "refusee": "Declined",
+      "retiree": "Withdrawn"
+    },
+    "taille": {
+      "ko": "{n} KB",
+      "mo": "{n} MB",
+      "octets": "{n} B"
+    },
+    "types": {
+      "accompagnateur": "Mentor",
+      "document": "Document",
+      "lien": "Link",
+      "ressource": "Resource",
+      "video": "Video"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} active | {n} active | {n} active",
+    "canal_prive": "Private channel ({n})",
+    "cours": "{n} classes",
+    "desactivee": "Room disabled by the administrators",
+    "description_defaut": "Video room for language learning",
+    "en_direct": "{n} live",
+    "territoire_origine_aria": "Territory of origin: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Disabled by the administrators"
+  },
+  "salle_infos": {
+    "alphabet": "Alphabet",
+    "code_langue": "Language code",
+    "consulter": "Open",
+    "cours_prives": "no private classes | {n} private class | {n} private classes",
+    "demarrer": "Start",
+    "dictionnaire": "Dictionary",
+    "fermee_admin": "Room closed by the administrators.",
+    "groupe_ethnique": "Ethnic group",
+    "langue_cible": "Target language",
+    "live_en_cours": "Live now",
+    "moderateurs_attitres": "no appointed moderators | {n} appointed moderator | {n} appointed moderators",
+    "non_demarree": "Not started",
+    "salle": "Room",
+    "salle_fermee": "Room closed",
+    "suivre_live": "Watch the live"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Unknown author",
+    "connexion": "Connecting…",
+    "modifier_code": "Change the secret code",
+    "ouvrir": "Open my private room",
+    "protegee": "Protected by a secret code",
+    "supprimer": "Delete my private room",
+    "vous": "You"
+  },
+  "salle_privee_creer": {
+    "code_aide": "4 to 16 characters (letters, digits or {caracteres}). Write it down carefully: it will never be shown again.",
+    "code_libelle": "Secret code",
+    "creation": "Creating…",
+    "creer": "Create the private room",
+    "description_placeholder": "Who is this room for, when do you meet…",
+    "erreur_code": "The secret code must be 4 to 16 characters long (letters, digits or {caracteres}).",
+    "erreur_description": "The description cannot exceed 1,000 characters.",
+    "erreur_existante": "You already have a private room for this public room.",
+    "erreur_titre": "The title must be between 5 and 350 characters.",
+    "sous_titre": "A space you set up, accessible with a secret code.",
+    "succes": "Private room created!",
+    "titre": "Create my private room",
+    "titre_aide": "Between 5 and 350 characters.",
+    "titre_libelle": "Room title",
+    "titre_placeholder": "E.g. My evening Wolof circle"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Secret code *",
+    "code_placeholder": "Enter the code",
+    "code_requis": "Please enter the secret code.",
+    "explication": "This room is protected by a secret code, shared by the person who hosts it.",
+    "titre": "Join the private room",
+    "verification": "Checking…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Added by {nom}",
+    "ajouter_fichier": "+ File",
+    "ajouter_lien": "+ External link",
+    "aucune": "No resources yet.",
+    "confirmer_suppression": "Delete this resource?",
+    "echec_envoi": "Upload failed (format/size/permission)",
+    "echec_soumission": "Submission failed (invalid URL?)",
+    "etats": {
+      "en_attente_validation": "Awaiting approval",
+      "publiee": "Published",
+      "refusee": "Rejected"
+    },
+    "fichier": "File",
+    "fichier_aide": "File (PDF, images, audio, video, max 50 MB)",
+    "lien_validation": "The link will be published once a moderator approves it.",
+    "modale_fichier": "Add a file",
+    "modale_lien": "Submit an external link",
+    "titre": "Resources",
+    "titre_fichier_requis": "Title and file are required",
+    "titre_url_requis": "Title and URL are required"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "No comments yet: start the conversation.",
+      "chargement": "Loading comments…",
+      "envoi_impossible": "Could not send. Check your connection and try again.",
+      "envoyer": "Send comment",
+      "envoyer_aide": "Send (Enter): Shift+Enter for a new line",
+      "fermer": "Close comments",
+      "nouveaux": "no new messages | {n} new message | {n} new messages",
+      "placeholder": "Write a comment…"
+    },
+    "controles": {
+      "activer_camera": "Turn on camera",
+      "activer_micro": "Unmute microphone",
+      "couper_camera": "Turn off camera",
+      "couper_micro": "Mute microphone",
+      "partager_ecran": "Share screen",
+      "tableau_blanc": "Whiteboard"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · at least ten characters",
+      "en_cours": "Closing…",
+      "explication": "The session ends immediately for all participants. The reason is kept and passed on to the moderation team.",
+      "fermer": "Close the session",
+      "motif": "Reason for closing *",
+      "motif_placeholder": "Describe what justifies closing the session.",
+      "sous_titre": "This decision is logged and notified",
+      "titre": "Close the session for abuse"
+    },
+    "grille": {
+      "attente": "Waiting for participants…",
+      "en_train_de_parler": "Speaking",
+      "en_vedette": "Spotlighted"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "No participants to authorise.",
+      "aucun_micro_ouvert": "No microphone was open.",
+      "ce_participant": "this participant",
+      "ce_participant_majuscule": "This participant",
+      "couper": "Mute",
+      "couper_micro_de": "Mute {nom}",
+      "desactiver": "Turn off",
+      "erreurs": {
+        "attribution": "Could not grant.",
+        "deja_moderateur": "This user is already a session moderator.",
+        "echec_coupure": "Could not mute.",
+        "echec_coupure_generale": "Could not mute everyone.",
+        "echec_nomination": "Could not appoint.",
+        "echec_operation": "Operation failed.",
+        "echec_retrait": "Could not remove.",
+        "irrevocable": "This role comes from the room: it cannot be removed during the session.",
+        "moderateur_requis": "Session moderator required.",
+        "participant_absent": "The participant is no longer in the session.",
+        "permission_moderateur": "This permission cannot be removed from a moderator.",
+        "rang_insuffisant_micro": "Your rank is too low to mute this microphone.",
+        "reserve_admins": "Admins only.",
+        "spotlight_prive": "Spotlight is unavailable in private sessions."
+      },
+      "fermer": "Close the panel",
+      "mettre_en_evidence": "Spotlight",
+      "micro_coupe": "Muted",
+      "micros": "Microphones",
+      "micros_coupes": "no microphones muted. | {n} microphone muted. | {n} microphones muted.",
+      "mise_en_evidence": "Spotlight",
+      "moderateurs_session": "Session moderators",
+      "niveaux": {
+        "admin_plateforme": "Platform admin",
+        "admin_salle": "Room admin",
+        "aucun": "Not a moderator",
+        "createur_salle_privee": "Room creator",
+        "demarreur": "Host",
+        "moderateur_attitre": "Appointed moderator",
+        "promu_session": "Appointed during the session"
+      },
+      "nommer": "Appoint",
+      "nommer_titre": "Make {nom} a session moderator",
+      "panneau_aria": "Session moderation panel",
+      "pas_de_micro_ouvert": "{nom} had no open microphone.",
+      "permissions_aide": "Moderators can always write: only other participants are listed here.",
+      "permissions_tableau": "Whiteboard permissions",
+      "rang_insuffisant": "Insufficient rank",
+      "retirer_titre": "Remove moderation rights granted during the session",
+      "titre": "Session moderation",
+      "tout_couper": "Mute all",
+      "tout_couper_titre": "Mutes every participant's microphone, except moderators",
+      "utiliser_bouton_micro": "Use your microphone button",
+      "vous_etes": "You are {niveau} for this session."
+    },
+    "passation": {
+      "attente": "Moderation request sent to the host. Automatic promotion in {minuteur}.",
+      "moderateur_designe_anonyme": "An appointed moderator",
+      "question": "{nom}, an appointed moderator, has just joined. Do you want to hand moderation over to them?",
+      "sans_reponse": "If you don't reply, it will be handed over in {minuteur}.",
+      "titre": "Moderation handover",
+      "transmettre": "Hand over now"
+    },
+    "reactions": {
+      "envoyer": "Send a reaction",
+      "reagir_avec": "React with {emoji}"
+    },
+    "salle": {
+      "cette_salle": "this room",
+      "commentaires_aria": "Open comments",
+      "commentaires_titre": "Comment live with participants",
+      "connexion_perdue": "Connection lost",
+      "deja_signale": "You have already reported this room",
+      "en_direct": "LIVE",
+      "fermer_abus_aria": "Close the session for abuse and disable the room",
+      "fermer_abus_titre": "Close for abuse (disables the room)",
+      "fermer_salle": "Close the room",
+      "micro_coupe": "A moderator muted your microphone. You can unmute it.",
+      "moderation": "Moderation",
+      "moderation_aria": "Open the moderation panel",
+      "moderation_titre": "Whiteboard permissions & spotlight",
+      "participants_aria": "Show participants",
+      "reconnexion": "Reconnecting…",
+      "redimensionner": "Drag to resize the whiteboard",
+      "ressources_aria": "Open the community resources panel",
+      "ressources_contribuees": "Community resources",
+      "ressources_titre": "Share a document, a YouTube video or a link, or recommend a mentor",
+      "revenir": "Back to the room",
+      "signalement_deja": "You had already reported this room.",
+      "signalement_merci": "Thank you, your report has been received.",
+      "signaler_titre": "Report abuse in this room",
+      "titre_defaut": "Afrolang session"
+    },
+    "sidebar": {
+      "aucun": "No participants",
+      "participants": "Participants ({n})",
+      "session": "Session {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Clear all",
+      "fermer": "Close the whiteboard",
+      "image_refusee": "Image rejected: JPEG/PNG only, 2 MB max.",
+      "lecture_seule": "Read-only",
+      "recadrer": "Reframe",
+      "recadrer_titre": "Reframe to see all the content"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Screen share"
+    },
+    "vous_parentheses": "(you)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Cancelled",
+      "en_cours": "Live",
+      "planifiee": "Scheduled",
+      "terminee": "Ended"
+    },
+    "live": "LIVE",
+    "max_participants": "Max {n} participants",
+    "pic_participants": "Peak: {n} participants",
+    "rejoindre": "Join the session",
+    "sans_titre": "Untitled session",
+    "voir_details": "View details",
+    "voir_resume": "View summary"
+  },
+  "sessions": {
+    "aucune": "No sessions yet"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Other",
+      "contenu_inapproprie": "Inappropriate or offensive content",
+      "harcelement": "Harassment or intimidation",
+      "hors_sujet": "Off-topic (unrelated to the language)",
+      "propos_haineux": "Hateful or discriminatory remarks",
+      "spam": "Spam / advertising"
+    },
+    "texte": "You are reporting {libelle} to the moderation team.",
+    "titre": "Report this room"
+  },
+  "stats": {
+    "canal_prive": "Private channel",
+    "participants": "Participants",
+    "salles": "Rooms",
+    "terminees": "Ended"
+  }
+}

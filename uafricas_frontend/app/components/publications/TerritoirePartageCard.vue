@@ -23,7 +23,7 @@
         <div class="min-w-0">
           <p class="text-sm text-gray-900">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> a partagé un territoire</span>
+            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_territoire') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -32,7 +32,7 @@
         </div>
         <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-custom-green/10 text-custom-green rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-[10px]" />
-          Territoire
+          {{ $t('commun.general.territoire') }}
         </span>
       </div>
 
@@ -89,11 +89,11 @@
         <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
           <span v-if="partage.fiche.capitale" class="flex items-center gap-1.5 text-xs text-gray-500">
             <font-awesome-icon :icon="['fas', 'location-dot']" class="text-custom-chocolat" />
-            Capitale : <span class="font-medium text-gray-700">{{ partage.fiche.capitale }}</span>
+            {{ $t('publications.territoire.capitale') }} <span class="font-medium text-gray-700">{{ partage.fiche.capitale }}</span>
           </span>
-          <span v-else class="text-xs text-gray-400">Découvrir le territoire</span>
+          <span v-else class="text-xs text-gray-400">{{ $t('publications.territoire.decouvrir') }}</span>
           <span class="flex items-center gap-1.5 text-xs font-semibold text-custom-green group-hover:gap-2.5 transition-all">
-            Voir la fiche
+            {{ $t('publications.territoire.voir_fiche') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>
@@ -110,6 +110,8 @@ const props = defineProps<{
 }>()
 
 const { resoudreUrlImage } = useOpportuniteAfrique()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const photoAuteur = computed(() => resoudreUrlImage(props.partage.auteur.photo_url))
 const couverture = computed(() => resoudreUrlImage(props.partage.fiche.image_couverture))
@@ -117,7 +119,7 @@ const drapeau = computed(() => resoudreUrlImage(props.partage.fiche.drapeau_url)
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initiales = computed(() => {
@@ -129,10 +131,10 @@ const initiales = computed(() => {
 
 const dateFormatee = computed(() => {
   const d = new Date(props.partage.created_at)
-  return new Intl.DateTimeFormat('fr-FR', {
+  return formaterDate(d, {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(d)
+  })
 })
 </script>

@@ -16,6 +16,8 @@ const emit = defineEmits<{
   (e: 'succes', payload: { id: string, code_iso2: string }): void
 }>()
 
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const { creerFichePays } = useOpportuniteAfrique()
 
 const form = reactive({
@@ -41,11 +43,11 @@ const erreurGlobale = ref<string | null>(null)
 const conflit = ref<{ fiche_pays_id?: string, message: string } | null>(null)
 const horsPerimetre = ref(false)
 
-// Trier alphabétiquement par nom français
+// Trier alphabétiquement par nom dans la langue courante (la valeur envoyée reste le code ISO2)
 const paysOrdonnes = computed(() => {
   return PAYS_AFRICAINS_ISO2
-    .map(code => ({ code, nom: NOMS_PAYS_FR[code] ?? code.toUpperCase() }))
-    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+    .map(code => ({ code, nom: nomTerritoireLocalise(code, localeIntl.value, NOMS_PAYS_FR[code] ?? code.toUpperCase()) }))
+    .sort((a, b) => a.nom.localeCompare(b.nom, localeIntl.value))
 })
 
 const reinitialiser = () => {
@@ -72,11 +74,11 @@ const soumettre = async () => {
   horsPerimetre.value = false
 
   if (!form.code_iso2) {
-    erreurGlobale.value = 'Veuillez sélectionner un territoire.'
+    erreurGlobale.value = t('opportunite.nouvelle_fiche.erreur_territoire')
     return
   }
   if (form.biographie && form.biographie.length > 5000) {
-    erreurGlobale.value = 'La biographie ne doit pas dépasser 5000 caractères.'
+    erreurGlobale.value = t('opportunite.nouvelle_fiche.erreur_biographie')
     return
   }
 
@@ -107,7 +109,7 @@ const soumettre = async () => {
   }
   catch (e: any) {
     const status = e?.response?.status ?? e?.statusCode
-    const message = e?.data?.error || e?.message || 'Erreur inconnue'
+    const message = e?.data?.error || e?.message || t('opportunite.nouvelle_fiche.erreur_inconnue')
     if (status === 409) {
       conflit.value = { fiche_pays_id: e?.data?.fiche_pays_id, message }
     }
@@ -135,10 +137,11 @@ const soumettre = async () => {
         <!-- En-tête -->
         <div class="flex items-center justify-between p-5 border-b border-gray-200">
           <h2 class="text-xl font-bold text-gray-900">
-            Proposer une nouvelle fiche territoire
+            {{ t('opportunite.nouvelle_fiche.titre') }}
           </h2>
           <button
             type="button"
+            :aria-label="t('commun.actions.fermer')"
             class="text-gray-400 hover:text-gray-600 transition-colors"
             @click="fermer"
           >
@@ -150,23 +153,23 @@ const soumettre = async () => {
 
         <!-- Messages d'erreur UX -->
         <div v-if="conflit" class="m-5 p-4 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-800">
-          <p class="font-semibold mb-1">Cette fiche territoire existe déjà</p>
+          <p class="font-semibold mb-1">{{ t('opportunite.nouvelle_fiche.existe_deja') }}</p>
           <p class="mb-2">{{ conflit.message }}</p>
           <NuxtLink
             v-if="conflit.fiche_pays_id"
             :to="`/opportunite-afrique/${conflit.fiche_pays_id}`"
             class="inline-block mt-1 text-custom-chocolat font-medium underline"
           >
-            Voir la fiche existante &rarr;
+            {{ t('opportunite.nouvelle_fiche.voir_existante') }} &rarr;
           </NuxtLink>
           <p class="mt-2 text-xs text-amber-700">
-            Proposez plutôt une modification depuis la page du territoire.
+            {{ t('opportunite.nouvelle_fiche.proposez_modification') }}
           </p>
         </div>
 
         <div v-if="horsPerimetre" class="m-5 p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-800">
-          <p class="font-semibold mb-1">Territoire hors périmètre Afripulse</p>
-          <p>Afripulse couvre uniquement les 54 territoires africains (codes ISO 2).</p>
+          <p class="font-semibold mb-1">{{ t('opportunite.nouvelle_fiche.hors_perimetre') }}</p>
+          <p>{{ t('opportunite.nouvelle_fiche.hors_perimetre_texte') }}</p>
         </div>
 
         <div v-if="erreurGlobale" class="m-5 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-800">
@@ -179,14 +182,14 @@ const soumettre = async () => {
             <!-- Pays -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
-                Territoire <span class="text-red-500">*</span>
+                {{ t('commun.general.territoire') }} <span class="text-red-500">*</span>
               </label>
               <select
                 v-model="form.code_iso2"
                 required
                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               >
-                <option value="">Sélectionnez un territoire africain</option>
+                <option value="">{{ t('opportunite.nouvelle_fiche.selectionnez_territoire') }}</option>
                 <option
                   v-for="p in paysOrdonnes"
                   :key="p.code"
@@ -199,7 +202,7 @@ const soumettre = async () => {
 
             <!-- Slogan -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Slogan</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.slogan') }}</label>
               <input
                 v-model="form.slogan"
                 type="text"
@@ -211,7 +214,7 @@ const soumettre = async () => {
             <!-- Population / Superficie -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Population</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.population') }}</label>
                 <input
                   v-model="form.population"
                   type="number"
@@ -220,7 +223,7 @@ const soumettre = async () => {
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Superficie (km²)</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.nouvelle_fiche.superficie_km2') }}</label>
                 <input
                   v-model="form.superficie_km2"
                   type="number"
@@ -234,7 +237,7 @@ const soumettre = async () => {
             <!-- Monnaie / Fuseau -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Monnaie</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.monnaie') }}</label>
                 <input
                   v-model="form.monnaie"
                   type="text"
@@ -243,7 +246,7 @@ const soumettre = async () => {
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Fuseau horaire</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.fuseau_horaire') }}</label>
                 <input
                   v-model="form.fuseau_horaire"
                   type="text"
@@ -257,7 +260,7 @@ const soumettre = async () => {
             <!-- Langues -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Langue officielle</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.langue_officielle') }}</label>
                 <input
                   v-model="form.langue_officielle"
                   type="text"
@@ -266,7 +269,7 @@ const soumettre = async () => {
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Langues populaires</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.langues_populaires') }}</label>
                 <input
                   v-model="form.langues_populaires"
                   type="text"
@@ -278,7 +281,7 @@ const soumettre = async () => {
 
             <!-- Biographie -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Biographie</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.biographie') }}</label>
               <textarea
                 v-model="form.biographie"
                 rows="4"
@@ -290,7 +293,7 @@ const soumettre = async () => {
 
             <!-- Contexte -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Contexte général</label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.sections.contexte') }}</label>
               <textarea
                 v-model="form.contexte"
                 rows="3"
@@ -302,7 +305,7 @@ const soumettre = async () => {
             <!-- Images -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL drapeau</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.nouvelle_fiche.url_drapeau') }}</label>
                 <input
                   v-model="form.image_drapeau_url"
                   type="url"
@@ -310,7 +313,7 @@ const soumettre = async () => {
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL couverture</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.nouvelle_fiche.url_couverture') }}</label>
                 <input
                   v-model="form.image_couverture_url"
                   type="url"
@@ -318,7 +321,7 @@ const soumettre = async () => {
                 />
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">URL emblème</label>
+                <label class="block text-sm font-medium text-gray-700 mb-1">{{ t('opportunite.nouvelle_fiche.url_embleme') }}</label>
                 <input
                   v-model="form.image_embleme_url"
                   type="url"
@@ -330,13 +333,13 @@ const soumettre = async () => {
             <!-- Justification -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
-                Justification (optionnelle)
+                {{ t('opportunite.nouvelle_fiche.justification') }}
               </label>
               <textarea
                 v-model="form.justification"
                 rows="2"
                 maxlength="1000"
-                placeholder="Expliquez brièvement vos sources…"
+                :placeholder="t('opportunite.nouvelle_fiche.justification_placeholder')"
                 class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-custom-green"
               />
             </div>
@@ -350,14 +353,14 @@ const soumettre = async () => {
               :disabled="chargement"
               @click="fermer"
             >
-              Annuler
+              {{ t('commun.actions.annuler') }}
             </button>
             <button
               type="submit"
               class="px-4 py-2 text-sm font-medium text-white bg-custom-green rounded-md hover:bg-custom-green/90 disabled:opacity-50 disabled:cursor-not-allowed"
               :disabled="chargement || !form.code_iso2"
             >
-              {{ chargement ? 'Envoi…' : 'Soumettre pour modération' }}
+              {{ chargement ? t('commun.etats.envoi') : t('opportunite.nouvelle_fiche.soumettre') }}
             </button>
           </div>
         </form>

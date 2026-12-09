@@ -117,8 +117,8 @@ onMounted(() => {
 <template>
   <AfricansModale
     :model-value="open"
-    titre="Proposer une salle Afrolang"
-    sous-titre="Pour une langue africaine et son groupe ethnique"
+    :titre="$t('afrolang.proposer.titre')"
+    :sous-titre="$t('afrolang.proposer.sous_titre')"
     icone="fa-solid fa-lightbulb"
     taille="large"
     @update:model-value="fermer()"
@@ -134,7 +134,7 @@ onMounted(() => {
         @click="onglet = 'proposer'"
       >
         <font-awesome-icon icon="fa-solid fa-lightbulb" />
-        Soumettre
+        {{ $t('afrolang.proposer.onglet_soumettre') }}
       </button>
       <button
         type="button"
@@ -145,7 +145,7 @@ onMounted(() => {
         @click="onglet = 'mes-propositions'; rechargerListe()"
       >
         <font-awesome-icon icon="fa-solid fa-list" />
-        Mes propositions
+        {{ $t('afrolang.proposer.onglet_mes_propositions') }}
         <span
           v-if="total > 0"
           class="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-af-fond px-1 text-[10px] text-af-corps"
@@ -167,30 +167,30 @@ onMounted(() => {
 
       <section v-else>
         <header class="mb-4 flex items-center justify-between gap-4">
-          <h3 class="text-base font-bold text-af-encre">Suivi de mes soumissions</h3>
+          <h3 class="text-base font-bold text-af-encre">{{ $t('afrolang.proposer.suivi') }}</h3>
           <select
             v-model="filtreStatut"
             class="h-10 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] text-af-corps focus:border-af-chocolat focus:outline-none"
             @change="aller(1)"
           >
-            <option value="">Tous les statuts</option>
-            <option value="en_attente">En attente</option>
-            <option value="validee">Validées</option>
-            <option value="rejetee">Rejetées</option>
-            <option value="retiree">Retirées</option>
+            <option value="">{{ $t('afrolang.proposer.statuts.tous') }}</option>
+            <option value="en_attente">{{ $t('commun.etats.en_attente') }}</option>
+            <option value="validee">{{ $t('afrolang.proposer.statuts.validees') }}</option>
+            <option value="rejetee">{{ $t('afrolang.proposer.statuts.rejetees') }}</option>
+            <option value="retiree">{{ $t('afrolang.proposer.statuts.retirees') }}</option>
           </select>
         </header>
 
         <div v-if="chargementListe" class="flex items-center gap-2 text-[14px]/[1.4] text-af-atone">
           <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" />
-          Chargement…
+          {{ $t('commun.etats.chargement') }}
         </div>
         <div
           v-else-if="!propositions.length"
           class="rounded-lg border border-dashed border-af-bordure bg-af-fond px-6 py-10 text-center"
         >
           <font-awesome-icon icon="fa-solid fa-inbox" class="mb-3 text-3xl text-af-atone-2" />
-          <p class="text-[14px]/[1.4] text-af-corps">Aucune proposition pour le moment.</p>
+          <p class="text-[14px]/[1.4] text-af-corps">{{ $t('afrolang.proposer.aucune') }}</p>
         </div>
         <div v-else class="grid gap-3">
           <AfrolangPropositionSalleCard
@@ -210,7 +210,7 @@ onMounted(() => {
           >
             <font-awesome-icon icon="fa-solid fa-chevron-left" />
           </button>
-          <span class="text-af-corps">Page {{ page }} / {{ totalPages }}</span>
+          <span class="text-af-corps">{{ $t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
           <button
             type="button"
             :disabled="page >= totalPages"
@@ -231,7 +231,7 @@ onMounted(() => {
         class="text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
-        Annuler
+        {{ $t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -240,7 +240,7 @@ onMounted(() => {
         :tourne="envoiEnCours"
         :icone="envoiEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
       >
-        {{ envoiEnCours ? 'Envoi…' : 'Soumettre la proposition' }}
+        {{ envoiEnCours ? $t('commun.etats.envoi') : $t('afrolang.proposer.soumettre') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

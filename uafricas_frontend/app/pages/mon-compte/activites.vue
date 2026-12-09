@@ -13,7 +13,9 @@ import type { MesBadges } from '~/composables/useEngagement'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Mes activités | AfricanS' })
+const { t } = useI18n()
+const { formaterDate, formaterNombre } = useFormatLocale()
+useHead({ title: () => t('jeu.mes_activites.titre_page') })
 
 const { monJeu, mesParties } = useJeu()
 const { obtenirMesBadges } = useEngagement()
@@ -39,23 +41,23 @@ const TAILLE = 15
 const totalPages = computed(() => Math.max(1, Math.ceil((historique.value?.total ?? 0) / TAILLE)))
 
 const LIBELLES_CADRE: Record<PartieHistoriqueAPI['cadre'], string> = {
-  libre: 'Partie',
-  entrainement: 'Entraînement',
-  defi: 'Défi',
-  duel: 'Duel',
+  libre: 'jeu.mes_activites.cadre.libre',
+  entrainement: 'jeu.mes_activites.cadre.entrainement',
+  defi: 'jeu.mes_activites.cadre.defi',
+  duel: 'jeu.mes_activites.cadre.duel',
 }
 
 const origines = computed(() => [
-  { libelle: 'Parties', score: jeu.value?.score_parties ?? 0 },
-  { libelle: 'Défis', score: jeu.value?.score_defis ?? 0 },
-  { libelle: 'Duels', score: jeu.value?.score_duels ?? 0 },
+  { libelle: t('jeu.mes_activites.origine.parties'), score: jeu.value?.score_parties ?? 0 },
+  { libelle: t('jeu.mes_activites.origine.defis'), score: jeu.value?.score_defis ?? 0 },
+  { libelle: t('jeu.mes_activites.origine.duels'), score: jeu.value?.score_duels ?? 0 },
 ])
 
 const libelleModule = (code: string | null) =>
-  code ? (jeu.value?.par_module.find(m => m.code === code)?.libelle ?? code) : 'Tous modules'
+  code ? (jeu.value?.par_module.find(m => m.code === code)?.libelle ?? code) : t('jeu.mes_activites.tous_modules')
 
 const date = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
+  formaterDate(iso, { day: 'numeric', month: 'short', year: 'numeric' })
 
 const chargerHistorique = async () => {
   historique.value = await mesParties(page.value, TAILLE)
@@ -69,7 +71,7 @@ onMounted(async () => {
     badges.value = await obtenirMesBadges().catch(() => null)
   }
   catch {
-    erreur.value = 'Impossible de charger vos activités pour le moment.'
+    erreur.value = t('jeu.mes_activites.echec')
   }
   finally {
     chargement.value = false
@@ -77,7 +79,7 @@ onMounted(async () => {
 })
 
 watch(page, () => {
-  chargerHistorique().catch(() => { erreur.value = 'Impossible de charger l\'historique.' })
+  chargerHistorique().catch(() => { erreur.value = t('jeu.mes_activites.echec_historique') })
 })
 </script>
 
@@ -85,19 +87,19 @@ watch(page, () => {
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Mes activités' }]"
+        :segments="[{ libelle: t('jeu.mes_activites.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('jeu.mes_activites.titre') }]"
       />
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
       <header class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mes activités</h1>
+          <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('jeu.mes_activites.titre') }}</h1>
           <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-            Votre score de jeu, votre place au Championship et l'historique de vos parties.
+            {{ t('jeu.mes_activites.intro') }}
           </p>
         </div>
-        <AfricansBouton icone="fa-solid fa-play" vers="/activites">Jouer</AfricansBouton>
+        <AfricansBouton icone="fa-solid fa-play" vers="/activites">{{ t('jeu.panneau_activites.jouer') }}</AfricansBouton>
       </header>
 
       <div v-if="chargement" class="flex flex-col gap-6">
@@ -109,7 +111,7 @@ watch(page, () => {
         class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
-        {{ erreur || 'Impossible de charger vos activités.' }}
+        {{ erreur || t('jeu.mes_activites.echec_court') }}
       </p>
 
       <template v-else>
@@ -117,10 +119,10 @@ watch(page, () => {
 
         <div class="flex flex-wrap gap-3">
           <AfricansBouton variante="secondaire" icone="fa-solid fa-ranking-star" vers="/activites/championship">
-            Voir le Championship
+            {{ t('jeu.mes_activites.voir_championship') }}
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-medal" vers="/mon-compte/engagement">
-            Mes distinctions
+            {{ t('jeu.mes_activites.mes_distinctions') }}
           </AfricansBouton>
         </div>
 
@@ -132,9 +134,9 @@ watch(page, () => {
           v-if="distinctions.obtenues.length || distinctions.aDebloquer.length"
           class="rounded-[10px] border border-af-bordure bg-af-surface p-6"
         >
-          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Distinctions</h2>
+          <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.distinctions') }}</h2>
           <p class="mt-1 text-[14px]/[1.5] text-af-corps">
-            Elles ne rapportent pas de points : elles montrent ce que vous avez accompli au jeu, sur votre profil.
+            {{ t('jeu.mes_activites.distinctions_texte') }}
           </p>
           <div class="mt-4 flex flex-wrap gap-3">
             <EngagementBadgeSucces
@@ -165,18 +167,18 @@ watch(page, () => {
           class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center"
         >
           <font-awesome-icon icon="fa-solid fa-gamepad" class="text-4xl text-af-chocolat" />
-          <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">Vous n'avez pas encore joué</h2>
+          <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.pas_joue') }}</h2>
           <p class="mt-2 text-[14px]/[1.5] text-af-corps">
-            Une partie dure quelques minutes. Chaque bonne réponse rapporte du score et fait monter votre pays.
+            {{ t('jeu.mes_activites.pas_joue_texte') }}
           </p>
         </section>
 
         <template v-else>
           <section class="grid gap-6 lg:grid-cols-2">
             <div class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
-              <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Par module</h2>
+              <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.par_module') }}</h2>
               <p v-if="jeu.par_module.length === 0" class="mt-3 text-[14px]/[1.5] text-af-atone">
-                Aucun score de module encore.
+                {{ t('jeu.mes_activites.aucun_module') }}
               </p>
               <dl v-else class="mt-3 flex flex-col">
                 <div
@@ -185,13 +187,13 @@ watch(page, () => {
                   class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3 first:border-t-0"
                 >
                   <dt class="text-[14px]/[1.4] text-af-corps">{{ m.libelle }}</dt>
-                  <dd class="text-[14px]/[1.4] font-bold tabular-nums text-af-encre">{{ m.score }}</dd>
+                  <dd class="text-[14px]/[1.4] font-bold tabular-nums text-af-encre">{{ formaterNombre(m.score) }}</dd>
                 </div>
               </dl>
             </div>
 
             <div class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
-              <h2 class="text-[17px]/[1.4] font-bold text-af-encre">Par origine</h2>
+              <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.par_origine') }}</h2>
               <dl class="mt-3 flex flex-col">
                 <div
                   v-for="o in origines"
@@ -199,18 +201,18 @@ watch(page, () => {
                   class="flex items-baseline justify-between gap-4 border-t border-af-bordure py-3 first:border-t-0"
                 >
                   <dt class="text-[14px]/[1.4] text-af-corps">{{ o.libelle }}</dt>
-                  <dd class="text-[14px]/[1.4] font-bold tabular-nums text-af-encre">{{ o.score }}</dd>
+                  <dd class="text-[14px]/[1.4] font-bold tabular-nums text-af-encre">{{ formaterNombre(o.score) }}</dd>
                 </div>
               </dl>
               <p class="mt-2 text-[13px]/[1.5] text-af-atone">
-                Les primes des défis et des duels ne sont rattachées à aucun module.
+                {{ t('jeu.mes_activites.primes') }}
               </p>
             </div>
           </section>
 
           <section class="rounded-[10px] border border-af-bordure bg-af-surface">
             <h2 class="px-5 pt-5 pb-3 text-[17px]/[1.4] font-bold text-af-encre">
-              Historique
+              {{ t('jeu.mes_activites.historique') }}
               <span class="font-normal text-af-atone">({{ historique?.total ?? 0 }})</span>
             </h2>
             <ul class="divide-y divide-af-bordure">
@@ -219,23 +221,23 @@ watch(page, () => {
                   :to="`/activites/partie/${p.id}`"
                   class="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 transition hover:bg-af-chocolat/[0.04]"
                 >
-                  <span class="w-28 shrink-0 text-[14px]/[1.4] font-bold text-af-encre">{{ LIBELLES_CADRE[p.cadre] }}</span>
+                  <span class="w-28 shrink-0 text-[14px]/[1.4] font-bold text-af-encre">{{ t(LIBELLES_CADRE[p.cadre]) }}</span>
                   <span class="min-w-0 flex-1 truncate text-[14px]/[1.4] text-af-corps">
                     {{ libelleModule(p.module_code) }}
-                    <span v-if="p.etat === 'close'" class="text-af-atone">· interrompue</span>
+                    <span v-if="p.etat === 'close'" class="text-af-atone">· {{ t('jeu.mes_activites.interrompue') }}</span>
                   </span>
                   <span class="text-[14px]/[1.4] tabular-nums text-af-corps">{{ p.bonnes }} / {{ p.nombre_epreuves }}</span>
                   <span class="w-12 text-right text-[14px]/[1.4] font-bold tabular-nums" :class="p.score_gagne > 0 ? 'text-af-vert' : 'text-af-atone'">
-                    +{{ p.score_gagne }}
+                    +{{ formaterNombre(p.score_gagne) }}
                   </span>
                   <span class="w-24 text-right text-[13px]/[1.4] text-af-atone">{{ date(p.created_at) }}</span>
                 </NuxtLink>
               </li>
             </ul>
-            <nav v-if="totalPages > 1" class="flex items-center justify-center gap-4 border-t border-af-bordure p-4" aria-label="Pages de l'historique">
-              <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="page -= 1">Précédent</AfricansBouton>
-              <span class="text-[14px]/[1.4] text-af-corps">Page {{ page }} sur {{ totalPages }}</span>
-              <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="page += 1">Suivant</AfricansBouton>
+            <nav v-if="totalPages > 1" class="flex items-center justify-center gap-4 border-t border-af-bordure p-4" :aria-label="t('jeu.mes_activites.pages')">
+              <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="page -= 1">{{ t('commun.actions.precedent') }}</AfricansBouton>
+              <span class="text-[14px]/[1.4] text-af-corps">{{ t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
+              <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="page += 1">{{ t('commun.actions.suivant') }}</AfricansBouton>
             </nav>
           </section>
         </template>

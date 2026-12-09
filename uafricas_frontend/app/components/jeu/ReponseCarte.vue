@@ -14,31 +14,31 @@
     <!-- La liste dit la même chose que la carte, sans pointeur : clavier,
          lecteur d'écran, et micro-États trop petits pour être visés au doigt. -->
     <label class="flex flex-col gap-1.5 text-[14px]/[1.4] font-bold text-af-encre">
-      Ou choisissez dans la liste
+      {{ t('jeu.reponse_carte.ou_liste') }}
       <select
         v-model="choisi"
         :disabled="verrouillee"
         class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[15px] font-normal text-af-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:text-af-atone"
       >
-        <option :value="null" disabled>Sélectionnez un pays</option>
+        <option :value="null" disabled>{{ t('jeu.reponse_carte.selectionnez') }}</option>
         <option v-for="p in paysTries" :key="p.iso" :value="p.iso">{{ p.nom }}</option>
       </select>
     </label>
 
     <p v-if="solution?.bon_pays" class="text-[15px]/[1.5] text-af-encre">
-      Le pays attendu : <strong class="text-af-vert">{{ solution.bon_pays.nom }}</strong>
+      {{ t('jeu.correction.pays_attendu') }} <strong class="text-af-vert">{{ solution.bon_pays.nom }}</strong>
       <template v-if="jouee?.pays && jouee.pays !== solution.bon_pays.iso">
-        · vous avez désigné <strong class="text-af-live">{{ nomPays(jouee.pays) }}</strong>
+        · {{ t('jeu.reponse_carte.vous_avez_designe') }} <strong class="text-af-live">{{ nomPays(jouee.pays) }}</strong>
       </template>
     </p>
 
     <div v-if="!solution" class="flex items-center justify-between gap-3">
       <p class="text-[14px]/[1.4] text-af-corps">
-        <template v-if="choisi">Votre choix : <strong class="text-af-encre">{{ nomPays(choisi) }}</strong></template>
-        <template v-else>Touchez un pays sur la carte.</template>
+        <template v-if="choisi">{{ t('jeu.reponse_carte.votre_choix') }} <strong class="text-af-encre">{{ nomPays(choisi) }}</strong></template>
+        <template v-else>{{ t('jeu.reponse_carte.touchez') }}</template>
       </p>
       <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee || !choisi" @click="valider">
-        Valider
+        {{ t('commun.actions.valider') }}
       </AfricansBouton>
     </div>
   </div>
@@ -46,7 +46,7 @@
 
 <script setup lang="ts">
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
-import { NOMS_PAYS_FR } from '~/utils/carteAfrique'
+import { NOMS_PAYS_FR, nomTerritoireLocalise } from '~/utils/carteAfrique'
 import type { ReponseJoueur, SolutionAPI } from '~/composables/useJeu'
 
 /**
@@ -62,15 +62,17 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{ repondre: [reponse: ReponseJoueur] }>()
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 
 const choisi = ref<string | null>(null)
 
-const nomPays = (iso: string) => NOMS_PAYS_FR[iso] ?? iso.toUpperCase()
+const nomPays = (iso: string) => nomTerritoireLocalise(iso, localeIntl.value, NOMS_PAYS_FR[iso] ?? iso.toUpperCase())
 
 const paysTries = computed(() =>
   PAYS_AFRICAINS_ISO2
     .map(iso => ({ iso, nom: nomPays(iso) }))
-    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr')),
+    .sort((a, b) => a.nom.localeCompare(b.nom, localeIntl.value)),
 )
 
 const designer = (iso: string) => {
@@ -93,7 +95,7 @@ const couleur = (_valeur: number, iso: string) => {
 }
 
 const bulle = (_valeur: number, iso: string) => {
-  if (props.solution?.bon_pays?.iso === iso) return 'Le pays attendu'
-  return props.verrouillee ? 'Épreuve close' : 'Toucher pour désigner'
+  if (props.solution?.bon_pays?.iso === iso) return t('jeu.reponse_carte.bulle_attendu')
+  return props.verrouillee ? t('jeu.reponse_carte.bulle_close') : t('jeu.reponse_carte.bulle_toucher')
 }
 </script>

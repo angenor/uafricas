@@ -9,6 +9,11 @@ const props = defineProps<{
 const emit = defineEmits<{
   'changer-langue': [langue: string]
 }>()
+
+const { t, te } = useI18n()
+/** Libellé traduit d'une langue de sous-titre, repli sur la table du mock puis le code. */
+const libelleLangue = (code: string): string =>
+  te(`vidafrica.langues.${code}`) ? t(`vidafrica.langues.${code}`) : (LANGUES_LABELS[code] || code)
 </script>
 
 <template>
@@ -21,7 +26,7 @@ const emit = defineEmits<{
         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
       @click="emit('changer-langue', langue)"
     >
-      {{ LANGUES_LABELS[langue] || langue }}
+      {{ libelleLangue(langue) }}
     </button>
   </div>
 </template>

@@ -18,6 +18,7 @@ const emit = defineEmits<{
 }>()
 
 const { obtenirContenuFormation, marquerLeconTerminee, annulerLeconTerminee } = useFormations()
+const { t } = useI18n()
 
 const contenu = ref<FormationContenu | null>(null)
 const chargement = ref(true)
@@ -38,10 +39,10 @@ const accessible = computed(() => contenu.value?.accessible ?? false)
 
 const formatDuree = (min: number | null): string => {
   if (!min || min <= 0) return ''
-  if (min < 60) return `${min} min`
+  if (min < 60) return t('commun.temps.minutes', { n: min })
   const h = Math.floor(min / 60)
   const m = min % 60
-  return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, '0')}`
+  return m === 0 ? t('commun.temps.heures', { n: h }) : t('universite.curriculum.duree_h_min', { h, m: String(m).padStart(2, '0') })
 }
 
 const dureeChapitre = (ch: ChapitrePublic): string => {
@@ -77,9 +78,9 @@ const basculerTerminee = async (lecon: LeconPublic) => {
 <template>
   <div class="bg-white rounded-lg shadow-md p-6">
     <div class="flex items-center justify-between mb-4 gap-3">
-      <h2 class="text-2xl font-bold">Programme de la formation</h2>
+      <h2 class="text-2xl font-bold">{{ t('universite.curriculum.titre') }}</h2>
       <span v-if="aDuContenu" class="text-sm text-gray-500 whitespace-nowrap">
-        {{ contenu?.chapitres.length }} chapitre(s) · {{ contenu?.nombre_lecons }} leçon(s)
+        {{ t('universite.curriculum.chapitres', contenu?.chapitres.length ?? 0) }} · {{ t('universite.curriculum.lecons', contenu?.nombre_lecons ?? 0) }}
       </span>
     </div>
 
@@ -90,16 +91,16 @@ const basculerTerminee = async (lecon: LeconPublic) => {
 
     <!-- Vide -->
     <p v-else-if="!aDuContenu" class="text-gray-500 text-sm py-4">
-      Le programme détaillé de cette formation sera bientôt disponible.
+      {{ t('universite.curriculum.vide') }}
     </p>
 
     <template v-else>
       <!-- Barre de progression (inscrit) -->
       <div v-if="contenu?.est_inscrit" class="mb-5">
         <div class="flex items-center justify-between text-sm mb-1">
-          <span class="font-medium text-gray-700">Ma progression</span>
+          <span class="font-medium text-gray-700">{{ t('universite.curriculum.ma_progression') }}</span>
           <span class="text-gray-500">
-            {{ contenu.nombre_lecons_terminees }}/{{ contenu.nombre_lecons }} leçons · {{ Math.round(contenu.progression) }}%
+            {{ t('universite.curriculum.progression', { faites: contenu.nombre_lecons_terminees, total: contenu.nombre_lecons, pct: Math.round(contenu.progression) }) }}
           </span>
         </div>
         <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
@@ -115,11 +116,11 @@ const basculerTerminee = async (lecon: LeconPublic) => {
           <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
         </svg>
         <div class="text-sm text-amber-800">
-          <p class="font-medium">Contenu réservé aux inscrits</p>
-          <p>Inscrivez-vous gratuitement pour accéder aux vidéos, supports et ressources de chaque leçon.</p>
+          <p class="font-medium">{{ t('universite.curriculum.reserve_titre') }}</p>
+          <p>{{ t('universite.curriculum.reserve_texte') }}</p>
           <button class="mt-2 text-amber-900 font-semibold underline underline-offset-2 hover:text-amber-700"
                   @click="emit('require-inscription')">
-            S'inscrire pour accéder →
+            {{ t('universite.curriculum.inscrire_acceder') }} →
           </button>
         </div>
       </div>
@@ -132,10 +133,10 @@ const basculerTerminee = async (lecon: LeconPublic) => {
           <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
             <div class="flex items-center justify-between gap-3">
               <h3 class="font-semibold text-gray-800">
-                <span class="text-custom-green">Chapitre {{ idx + 1 }}.</span> {{ chapitre.titre }}
+                <span class="text-custom-green">{{ t('universite.curriculum.chapitre_n', { n: idx + 1 }) }}</span> {{ chapitre.titre }}
               </h3>
               <span class="text-xs text-gray-500 whitespace-nowrap">
-                {{ chapitre.lecons.length }} leçon(s)<template v-if="dureeChapitre(chapitre)"> · {{ dureeChapitre(chapitre) }}</template>
+                {{ t('universite.curriculum.lecons', chapitre.lecons.length) }}<template v-if="dureeChapitre(chapitre)"> · {{ dureeChapitre(chapitre) }}</template>
               </span>
             </div>
             <p v-if="chapitre.description" class="text-sm text-gray-500 mt-1 whitespace-pre-line">
@@ -171,11 +172,11 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                   <span class="flex items-center gap-2 text-xs text-gray-400 mt-0.5">
                     <span v-if="lecon.a_video" class="inline-flex items-center gap-1">
                       <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/></svg>
-                      Vidéo
+                      {{ t('commun.general.video') }}
                     </span>
                     <span v-if="lecon.a_document" class="inline-flex items-center gap-1">
                       <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
-                      Document
+                      {{ t('universite.curriculum.document') }}
                     </span>
                     <span v-if="formatDuree(lecon.duree_minutes)">{{ formatDuree(lecon.duree_minutes) }}</span>
                   </span>
@@ -195,7 +196,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                 <div v-if="lecon.video_url && youtubeEmbedUrl(lecon.video_url)"
                      class="aspect-video w-full rounded-lg overflow-hidden bg-black">
                   <iframe class="w-full h-full" :src="youtubeEmbedUrl(lecon.video_url)!"
-                          title="Vidéo de la leçon" frameborder="0"
+                          :title="t('universite.curriculum.video_lecon')" frameborder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                           allowfullscreen></iframe>
                 </div>
@@ -212,7 +213,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                 <a v-if="lecon.document_url" :href="lecon.document_url" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:underline">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
-                  Télécharger le document
+                  {{ t('universite.curriculum.telecharger_document') }}
                 </a>
 
                 <!-- Marquer terminée (inscrits uniquement ; le créateur n'a qu'un aperçu) -->
@@ -227,7 +228,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                     </svg>
-                    {{ lecon.terminee ? 'Leçon terminée' : 'Marquer comme terminée' }}
+                    {{ lecon.terminee ? t('universite.curriculum.lecon_terminee') : t('universite.curriculum.marquer_terminee') }}
                   </button>
                 </div>
               </div>

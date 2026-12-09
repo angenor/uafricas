@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<{ (e: 'update:page', value: number): void }>()
 
+const { t } = useI18n()
+
 // Suite « intelligente » de numéros : 1 … (cur-1) cur (cur+1) … total
 const pages = computed<(number | '…')[]>(() => {
   const total = props.totalPages
@@ -39,13 +41,13 @@ const aller = (p: number) => {
   <nav
     v-if="totalPages > 1"
     class="mt-8 flex items-center justify-center gap-1.5"
-    aria-label="Pagination"
+    :aria-label="t('opportunite.pagination.aria')"
   >
     <button
       type="button"
       :disabled="page <= 1"
       class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-default"
-      aria-label="Page précédente"
+      :aria-label="t('opportunite.pagination.precedente')"
       @click="aller(page - 1)"
     >
       <font-awesome-icon :icon="['fas', 'chevron-left']" class="w-3.5 h-3.5" />
@@ -74,7 +76,7 @@ const aller = (p: number) => {
       type="button"
       :disabled="page >= totalPages"
       class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-gray-300 bg-white text-gray-600 hover:bg-gray-50 disabled:opacity-40 disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-default"
-      aria-label="Page suivante"
+      :aria-label="t('opportunite.pagination.suivante')"
       @click="aller(page + 1)"
     >
       <font-awesome-icon :icon="['fas', 'chevron-right']" class="w-3.5 h-3.5" />

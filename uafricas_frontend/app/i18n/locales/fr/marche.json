@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Toutes les catégories",
+    "agriculture": "Agriculture",
+    "informatique": "Informatique",
+    "immobilier": "Immobilier",
+    "voitures": "Voitures",
+    "electronique": "Électronique",
+    "formation": "Formation"
+  },
+  "types": {
+    "vente": "Vente",
+    "troc": "Troc",
+    "don": "Don",
+    "association": "Association",
+    "opportunite": "Opportunité",
+    "opportunite_investissement": "Opportunité d'investissement"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dollar US"
+  },
+  "conditions": {
+    "neuf": "Neuf",
+    "occasion": "Occasion",
+    "reconditionne": "Reconditionné",
+    "non_applicable": "Non applicable"
+  },
+  "prix": {
+    "gratuit": "Gratuit"
+  },
+  "erreurs": {
+    "chargement_annonces": "Erreur lors du chargement des annonces",
+    "reseau": "Erreur réseau",
+    "annonce_introuvable": "Annonce non trouvée",
+    "creation_impossible": "Création impossible",
+    "publication": "Erreur lors de la publication",
+    "envoi_impossible": "Envoi impossible",
+    "contact_auteur": "Impossible de contacter l'auteur",
+    "chargement_impossible": "Chargement impossible",
+    "chargement_mes_annonces": "Erreur lors du chargement de vos annonces",
+    "modification_impossible": "Modification impossible",
+    "modification": "Erreur lors de la modification",
+    "action_impossible": "Action impossible",
+    "conclure": "Impossible de marquer conclue",
+    "suppression_impossible": "Suppression impossible",
+    "supprimer": "Impossible de supprimer",
+    "retirer_photo": "Impossible de retirer la photo",
+    "ajouter_favori": "Impossible d'ajouter aux favoris",
+    "retirer_favori": "Impossible de retirer des favoris",
+    "chargement_favoris": "Erreur lors du chargement des favoris"
+  },
+  "carte": {
+    "quantite_min": "Min. {n} unités"
+  },
+  "fil": {
+    "publie": "Publié {quand}",
+    "bandeau": "{type} sur Afromarket",
+    "voir_annonce": "Voir l'annonce",
+    "un_membre": "Un membre",
+    "action": "a publié une annonce",
+    "sans_contrepartie": "Sans contrepartie financière"
+  },
+  "favori": {
+    "retirer": "Retirer des favoris",
+    "ajouter": "Ajouter aux favoris",
+    "en_favori": "En favori"
+  },
+  "filtres": {
+    "titre": "Filtres",
+    "type_echange": "Type d'échange",
+    "fourchette_prix_fcfa": "Fourchette de prix (FCFA)",
+    "min": "Min",
+    "max": "Max",
+    "trier_par": "Trier par",
+    "tri_recent": "Plus récent",
+    "tri_prix_asc": "Prix croissant",
+    "tri_prix_desc": "Prix décroissant",
+    "reinitialiser": "Réinitialiser les filtres"
+  },
+  "hero": {
+    "titre_debut": "Marché",
+    "titre_fin": "Africain",
+    "sous_titre": "Découvrez des trésors à travers toute l'Afrique. Achetez, vendez, échangez.",
+    "recherche_placeholder": "Rechercher une annonce...",
+    "publier": "Publier une annonce",
+    "annonces": "Annonces"
+  },
+  "decouverte": {
+    "sous_titre": "La place de marché de l'Afrique et de ses diasporas"
+  },
+  "presentation": {
+    "titre": "Marché africain",
+    "sous_titre": "Le marché collaboratif de l'Afrique et de sa diaspora",
+    "intro_nom": "Le Marché africain",
+    "intro": "{nom} est une place de marché en ligne où l'Afrique, sa diaspora et les communautés afrodescendantes {actions}. En reliant directement les producteurs, les PME et les acheteurs, il fait tourner le commerce à l'intérieur du continent comme avec le reste du monde, et met en lumière les produits, les savoir-faire et les marques de chez nous.",
+    "intro_actions": "achètent, vendent, échangent et s'entraident",
+    "ce_que_vous_pouvez_faire": "Ce que vous pouvez y faire",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Vendre produits et services",
+        "texte": "Mettez en avant ce que vous fabriquez ou proposez, et touchez toute la communauté."
+      },
+      "echanger": {
+        "titre": "Échanger et troquer",
+        "texte": "Troquez des biens entre membres, sans forcément passer par l'argent."
+      },
+      "donner": {
+        "titre": "Donner et recevoir",
+        "texte": "Offrez des biens ou des ressources, ou trouvez le coup de pouce dont vous avez besoin."
+      },
+      "opportunites": {
+        "titre": "Saisir des opportunités",
+        "texte": "Repérez des affaires et nouez des partenariats à travers le continent."
+      }
+    },
+    "outils_titre": "Les outils à votre disposition",
+    "outils": {
+      "marche_dedie": "Marché dédié",
+      "catalogue": "Catalogue produits détaillé",
+      "messagerie": "Messagerie intégrée"
+    },
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Faire grandir le commerce entre l'Afrique et sa diaspora, valoriser les savoir-faire du continent, et soutenir les PME et les entrepreneurs locaux.",
+    "compris": "J'ai compris"
+  },
+  "form": {
+    "type_annonce": "Type d'annonce",
+    "titre_placeholder": "Ex. : Vélo tout-terrain en bon état",
+    "description_placeholder": "Décrivez l'article, son état, les détails utiles…",
+    "categorie": "Catégorie",
+    "choisir_categorie": "Choisir une catégorie",
+    "etat_article": "État de l'article",
+    "secteur": "Secteur d'activité",
+    "facultatif": "facultatif",
+    "aucun_secteur": "Aucun secteur",
+    "secteur_autre": "Autre (préciser)…",
+    "preciser_secteur": "Préciser le secteur",
+    "secteur_placeholder": "Ex. : Mines, Tourisme…",
+    "prix": "Prix",
+    "devise": "Devise",
+    "prix_negociable": "Prix négociable",
+    "ville": "Ville",
+    "ville_placeholder": "Ex. : Dakar",
+    "adresse_facultative": "Adresse (facultative)",
+    "adresse_placeholder": "Quartier, point de repère…",
+    "quantite": "Quantité disponible",
+    "territoires_cibles": "Territoires ciblés",
+    "afrique": "Afrique",
+    "hors_afrique": "Hors Afrique",
+    "tout_deselectionner": "Tout désélectionner",
+    "toute_afrique": "Toute l'Afrique",
+    "tout_hors_afrique": "Tout Hors Afrique",
+    "photos_actuelles": "Photos actuelles",
+    "principale": "Principale",
+    "ajouter_photos": "Ajouter des photos",
+    "photos": "Photos",
+    "photos_aide": "(JPEG/PNG/WebP, max 3 Mo, {n} au total)",
+    "apercu": "aperçu",
+    "publiez_en_tant_que": "Vous publiez en tant que",
+    "nom_propre": "En mon nom propre",
+    "nom_propre_aide": "Contact révélé sur demande",
+    "entreprise": "Au nom d'une entreprise",
+    "entreprise_aide": "Coordonnées affichées publiquement",
+    "nom_entreprise": "Nom de l'entreprise",
+    "nom_entreprise_placeholder": "Ex : Sahel Distribution SARL",
+    "telephone": "Téléphone",
+    "email": "E-mail",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adresse",
+    "adresse_entreprise_placeholder": "Adresse de l'entreprise",
+    "site_web": "Site web ou page réseau social",
+    "etapes": {
+      "annonce": "L'annonce",
+      "prix_lieu": "Prix & lieu",
+      "photos": "Photos",
+      "vous": "Vous"
+    },
+    "erreurs": {
+      "format": "Format non autorisé : {nom} (JPEG, PNG ou WebP uniquement).",
+      "taille": "Photo trop volumineuse : {nom} (max 3 Mo).",
+      "max_photos": "Maximum {n} photos par annonce.",
+      "retirer_photo": "Impossible de retirer la photo.",
+      "titre_court": "Le titre doit contenir au moins 3 caractères.",
+      "description_courte": "La description doit contenir au moins 10 caractères.",
+      "categorie": "Veuillez choisir une catégorie.",
+      "prix": "Un prix supérieur à 0 est requis pour une vente.",
+      "photo_requise": "Au moins une photo est requise.",
+      "nom_entreprise": "Le nom de l'entreprise est requis.",
+      "lien": "Le lien doit commencer par http:// ou https://.",
+      "generique": "Une erreur s'est produite."
+    }
+  },
+  "pagination": "Page {page} / {total}",
+  "modale_sous_titre": "Vente, troc, don ou opportunité d'investissement",
+  "etats": {
+    "publiee": "Publiée",
+    "conclue": "Conclue",
+    "suspendue": "Suspendue",
+    "expiree": "Expirée",
+    "brouillon": "Brouillon",
+    "en_attente": "En attente",
+    "supprimee": "Supprimée"
+  },
+  "favoris": {
+    "titre": "Mes favoris",
+    "sous_titre": "Les annonces d'Afromarket que vous avez sauvegardées.",
+    "vide_titre": "Aucun favori",
+    "vide_texte": "Parcourez le marché et ajoutez des annonces à vos favoris.",
+    "explorer": "Explorer le marché",
+    "titre_page": "Mes favoris - Marché Africain - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Mes annonces",
+    "sous_titre": "Gérez vos annonces : modifier, marquer conclue ou supprimer.",
+    "vide_titre": "Aucune annonce",
+    "vide_texte": "Publiez votre première annonce sur le Marché Africain.",
+    "marquer_conclue": "Marquer conclue",
+    "modifier_titre": "Modifier l'annonce",
+    "titre_page": "Mes annonces - Marché Africain - AfricanS",
+    "confirmer_conclure": "Marquer cette annonce comme conclue ? Elle ne sera plus visible publiquement.",
+    "confirmer_supprimer": "Supprimer définitivement cette annonce ?"
+  },
+  "index": {
+    "titre_page": "Afromarket : Place de marché panafricaine | AfricanS",
+    "meta_description": "Annonces de vente, troc et dons à travers toute l'Afrique : agriculture, informatique, immobilier et plus.",
+    "tri_recentes": "Les plus récentes",
+    "sous_titre": "Acheter, vendre, échanger et s'entraider à travers le continent",
+    "aide": "C'est quoi Afromarket ?",
+    "rechercher": "Rechercher une annonce",
+    "recherche_placeholder": "Produit, service, mot-clé…",
+    "annonces_mot": "annonce | annonce | annonces",
+    "filtres_actifs": "aucun filtre | {n} filtre | {n} filtres",
+    "erreur_chargement": "Impossible de charger les annonces",
+    "page_precedente": "Page précédente",
+    "page_suivante": "Page suivante",
+    "vide_titre": "Aucune annonce trouvée",
+    "vide_texte": "Essayez de modifier vos filtres, ou publiez la première annonce.",
+    "fourchette_prix": "Fourchette de prix",
+    "mon_espace": "Mon espace"
+  },
+  "detail": {
+    "annonce": "Annonce",
+    "introuvable": "Annonce introuvable",
+    "introuvable_texte": "Elle a peut-être été retirée par son auteur.",
+    "retour": "Retour aux annonces",
+    "publie_le": "Publié le {date}",
+    "quantite_min": "Quantité minimum : {n} unités",
+    "coordonnees": "Coordonnées de l'annonceur",
+    "site_web": "Site web / réseau social",
+    "annonceur": "Annonceur",
+    "actions": "Actions",
+    "votre_annonce": "Ceci est votre annonce.",
+    "gerer": "Gérer mes annonces",
+    "contacter_auteur": "Contacter l'auteur",
+    "connexion_requise": "Connectez-vous pour contacter l'auteur de cette annonce.",
+    "contacter_annonceur": "Contacter l'annonceur",
+    "votre_message": "Votre message",
+    "message_placeholder": "Bonjour, je suis intéressé(e) par votre annonce…",
+    "non_specifie": "Non spécifié",
+    "message_requis": "Veuillez écrire un message.",
+    "erreur_contact": "Impossible de contacter l'auteur.",
+    "titre_page": "{titre} - Marché Africain - AfricanS",
+    "badges": {
+      "telephone": "Téléphone",
+      "telephone_valide": "Numéro de téléphone validé par OTP",
+      "telephone_invalide": "Numéro de téléphone non validé",
+      "identite": "Identité",
+      "identite_valide": "Pièce d'identité vérifiée",
+      "identite_invalide": "Pièce d'identité non vérifiée",
+      "compte": "Compte validé",
+      "compte_valide": "Compte validé par l'administration",
+      "compte_invalide": "Compte non validé par l'administration"
+    }
+  }
+}
