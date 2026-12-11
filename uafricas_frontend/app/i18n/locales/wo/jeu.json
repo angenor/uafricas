@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Defi bi jeex na",
+    "duel_joue": "Fo nga sa po ci duwel bi",
+    "interrompue": "Po bi dog na",
+    "terminee": "Po bi jeex na",
+    "prime_defi": "Skoor bi nga am boole na ak neexalu mottali defi bi.",
+    "duel_rien": "Ci duwel, tontu yi duñu indi dara : li am solo mooy njeexitalu duwel bi.",
+    "entrainement": "Tàggat la woon : du indi skoor.",
+    "bonnes_reponses": "Tontu yu baax",
+    "score_gagne": "Skoor bi nga am",
+    "rang_championship": "Yow yaa nekk {rang} ci Championship.",
+    "suffixe_premier": "eel",
+    "detail_reponses": "Tontu yi ci lu leer",
+    "classement_defi": "Xoolal tolluwaayu defi bi",
+    "retour_activites": "Dellu ci jëf yi",
+    "retour_module": "Dellu ci modil bi",
+    "voir_duel": "Xoolal duwel bi",
+    "mes_duels": "Samay duwel",
+    "rejouer": "Fowaatal",
+    "issue": {
+      "bonne": "tontu bu baax",
+      "mauvaise": "tontu bu baaxul",
+      "sans_reponse": "amul tontu",
+      "injouable": "nattu bi ñu tëb"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Xareb nataal",
+    "photos": "amul nataal | {n} nataal | {n} nataal",
+    "dans_jours": "ci {n} bés",
+    "dans_heures": "ci {n} h",
+    "echeance_appel": "Yónnee nataal ba wote bi, {delai}",
+    "echeance_vote": "Njeexital yi {delai}",
+    "jury_delibere": "Àttekat yi ñu ngi àtte",
+    "resultats_publies": "Njeexital yi siiwalees nañu",
+    "annule": "Joŋante bi neenal nañu ko"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Woote ngir bokk",
+      "vote": "Wote bi mi ngi dox",
+      "deliberation": "Àtteb àttekat yi",
+      "resultats": "Njeexital",
+      "annule": "Neenal nañu ko"
+    },
+    "participation": {
+      "en_attente": "Ngi xaar ñu seetlu ko",
+      "publiee": "Siiwalees na",
+      "rejetee": "Gàntees na",
+      "retiree": "Dindees na",
+      "suspendue": "Taxawalees na ginnaaw ay yégle"
+    }
+  },
+  "defi": {
+    "du_jour": "Defiu tey",
+    "de_la_semaine": "Defiu ayu-bés bi"
+  },
+  "carte_defi": {
+    "epreuves_reste": "{n} nattu · dina jeex ci {reste}",
+    "termine": "Jeex na : {resultat}, +{score} skoor.",
+    "meme_serie": "Benn toftaloo bi ñépp, benn jéem rekk.",
+    "reprendre": "Wéyal",
+    "relever": "Nanguwal defi bi",
+    "voir_classement": "Xoolal tolluwaay bi"
+  },
+  "duree": {
+    "terminee": "jeex na",
+    "jours_heures": "{j} bés {h} h",
+    "heures_minutes": "{h} h {m}",
+    "minutes": "{m} simili"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "eel",
+      "un": "eel",
+      "deux": "eel",
+      "trois": "eel",
+      "autre": "eel"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Sa nawigatëer mënul a jàng baat bii.",
+    "media_erreur": "Medya bii mënul a yebu.",
+    "passer": "Tëbal nattu bii"
+  },
+  "carte_module": {
+    "epreuves": "amul nattu | {n} nattu | {n} nattu",
+    "bientot": "Dina ñëw ci kanam"
+  },
+  "championship": {
+    "bulle_vide": "Amagul benn fowkat · bësal ngir gis",
+    "bulle": "{rang} · {score} skoor · {joueurs}",
+    "joueurs": "amul fowkat | {nb} fowkat | {nb} fowkat",
+    "onglet_membres": "Cër yépp",
+    "onglet_pays": "Réew yi",
+    "echec_classement": "Mënuñu yeb tolluwaay bii léegi.",
+    "echec_championship": "Mënuñu yeb Championship bi léegi.",
+    "titre": "Championship bu Afrig gépp",
+    "periode": "ca {debut} ba {fin}",
+    "terminee": "(jeex na)",
+    "en_cours": "(mi ngi dox)",
+    "aucune_saison": "Amagul benn sesoŋ",
+    "aucune_saison_texte": "Mën nga fo : sa skoor dina yokku ci sa mbooleem. Dina bokk ci Championship bu sesoŋ bi ci topp ubbikoo.",
+    "archive": "Amul benn sesoŋ buy dox : tolluwaay bii ark la.",
+    "sans_pays": "Sa porofil wonewul benn réew : yaa ngi ci tolluwaayu cër yépp, waaye fowalóo benn réew.",
+    "affichage": "Wone",
+    "carte": "Kaart",
+    "choisissez_pays": "Tànnal benn réew ngir gis toolam, ay fowkatam yu gëna mën, te fo ci moom.",
+    "score_pays": "Skooru benn réew mooy bu ay fowkatam yu gëna mën : réew mu ndaw mën na jiitu réew mu mag.",
+    "aucun_joueur": "Amagul benn fowkat",
+    "votre_position": "Fi nga nekk",
+    "personne": "Kenn amagul skoor ci sesoŋ bii. Fowal benn po ngir ubbi tolluwaay bi.",
+    "pages": "Xëti tolluwaay bi",
+    "legende": "Leeral"
+  },
+  "concours_en_cours": {
+    "titre": "Joŋante yiy dox",
+    "tous": "Joŋante yépp",
+    "deposez": "yónneel sa nataal",
+    "votez": "wotel"
+  },
+  "titre_page": "{titre} | Jëf yi | AfricanS",
+  "activites": "Jëf yi",
+  "concours_liste": {
+    "titre": "Joŋante",
+    "echec": "Joŋante yi mënuñoo yeb.",
+    "intro": "Yónneel sa nataal, te nga tànn ci yu ñeneen ñi, ñaar-ñaar te xamuloo ku leen jël. Woteb mbooloo mi mooy tànn podiyom bi.",
+    "en_cours": "Mi ngi dox",
+    "aucun": "Amagul benn joŋante bu ubbiku. Dellusil ci kanam !",
+    "termines": "Yu jeex"
+  },
+  "concours_page": {
+    "echec_relecture": "Joŋante bi mënuñu koo yebaat.",
+    "titre_page": "{titre} | Joŋante | AfricanS",
+    "titre_page_defaut": "Joŋante | AfricanS",
+    "og_defaut": "Joŋanteb AfricanS",
+    "confirmer_retrait": "Dindi sa nataal ci joŋante bii ?",
+    "introuvable": "Gisuñu joŋante bii.",
+    "depots_jusqu": "Yónnee nataal ba {date}",
+    "vote_jusqu": "Wote ba {date}",
+    "photos_publiees": "amul nataal bu ñu siiwal | {n} nataal lañu siiwal | {n} nataal lañu siiwal",
+    "annule_motif": "Joŋante bii neenal nañu ko : {motif}.",
+    "annule": "Joŋante bii neenal nañu ko.",
+    "recompense": "Nataal yi ñu siiwal jot nañu seen neexalu bokk.",
+    "ma_photo": "Sama nataal",
+    "motif": "Lu tax : {motif}",
+    "remplacer": "Wecciil",
+    "plus_de_depot": "Mënatoo yónnee nataal ci joŋante bii.",
+    "connexion_depot": "Duggal ngir yónnee sa nataal.",
+    "reglement": "Sàrt yi",
+    "connexion_vote": "Wote bi ubbiku na : duggal ngir tànn ci nataal yi.",
+    "se_connecter_voter": "Duggal ngir wote",
+    "classement": "Tolluwaay",
+    "les_photos": "Nataal yi",
+    "anonymes": "Ñi jël nataal yi dañuy nëbbu te toftaloo bi dafay soppiku saa yu nga ñëwee ba njeexital yi."
+  },
+  "confrontation": {
+    "plafond": "Joxe nga say wote yépp.",
+    "toutes_vues": "Tànn nga ci ñaar-ñaar yépp.",
+    "merci": "Jërëjëf ! Dellusil bu wote bi tëjoo ngir gis podiyom bi.",
+    "question": "Ban nataal nga gëna bëgg ?",
+    "votes": "0 wote | {n} wote | {n} wote",
+    "sur": "ci {max}",
+    "choisir_gauche": "Tànnal nataal bi ci càmmooñ",
+    "choisir_droite": "Tànnal nataal bi ci ndijoor",
+    "sans_legende": "Amul leeral",
+    "je_prefere": "Moo ma gëna neex",
+    "clavier": "Ci klawie bi : ← ngir nataal bi ci càmmooñ, → ngir bi ci ndijoor.",
+    "echec_chargement": "Wote bi mënuñu koo yeb.",
+    "echec_vote": "Sa wote mënuñu koo denc."
+  },
+  "correction": {
+    "pays_attendu": "Réew mi ñu doon xaar :",
+    "voir_origine": "Xoolal li mu jóge",
+    "bonne": "Tontu bu baax",
+    "mauvaise": "Tontu bu baaxul",
+    "injouable": "Nattu bi ñu tëb, waññuñu ko",
+    "temps_ecoule": "Waxtu wi jeex na"
+  },
+  "decouverte": {
+    "titre": "Lan mooy Jëf yi ?",
+    "sous_titre": "Fo, jàng, yokk sa réew",
+    "intro": "{activites} yi dañuy soppi li platfoorm bi di siiwal (léeb, xalaat yu ñu seetlu, kayitu réew, làkk) ay {epreuves} : benn laaj, ay tànneef, ak benn leeral. Danuy fo ci waxtu wu am dayo, kenn, bés bu nekk walla ak benn xarit.",
+    "activites": "Jëf",
+    "epreuves": "nattu",
+    "rapporte_titre": "Li muy indi",
+    "rapporte": "Tontu bu baax bu nekk dafay indi {score}, bu bokk ci sa bos ak ci sa réew ci Championship. Li nga def dafay indi teraanga ak ay màndarga yu ñuy gis ci sa porofil.",
+    "score_jeu": "skooru fo",
+    "pas_engagement": "Fo bi du joxe poñu bokk te du soppi sa dayob cër : yooyu dañuy jóge ci Bëgg naa yi, séddoo yi ak may yi nga jot.",
+    "facons": {
+      "partie": {
+        "titre": "Benn po",
+        "texte": "Fukki nattu ci benn modil, ci waxtu wu am dayo."
+      },
+      "defis": {
+        "titre": "Defi yi",
+        "texte": "Defiu tey ak defiu ayu-bés bi : benn toftaloo bi ñépp, benn jéem rekk."
+      },
+      "duels": {
+        "titre": "Duwel yi",
+        "texte": "Defil benn xarit, ci kanam walla ci saa si, ci benn toftaloo bi."
+      },
+      "championship": {
+        "titre": "Championship bi",
+        "texte": "Sa skoor dafay yékkati sa réew, sesoŋ ak sesoŋ, ci kaartu Afrig."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Wecciil sama nataal",
+    "deposer_titre": "Yónneel sama nataal",
+    "photo_formats": "Nataal (JPEG, PNG walla WebP)",
+    "apercu_alt": "Nataal bi nga tànn",
+    "choisissez": "Tànnal benn nataal bu nga jël sa bopp",
+    "legende": "Leeral",
+    "legende_placeholder": "Ceebu sama maam, ca Kumasi",
+    "relecture": "Ekip bi dina seetlu sa nataal balaa ñu koy siiwal. Dinañu la xibaar li ñu tànn.",
+    "envoyer_relecture": "Yónneel ko ñu seetlu ko",
+    "deposer": "Yónneel",
+    "echec": "Sa nataal mënuñu koo yónnee."
+  },
+  "duel_direct": {
+    "manche": "Tuur {rang} ci {sur}",
+    "salle": "Néegu duwel bi",
+    "vous": "Yow",
+    "deconnecte": "{nom} mel na ni dafa génn. Su dellusiwul ci waxtu, yaa daan ndax mu bàyyi.",
+    "depart_dans": "Tàmbali ci",
+    "attente_de": "Ngi xaar {nom}…",
+    "commence": "Duwel bi dina tàmbali bu ñaar ñépp nekkee fi.",
+    "tous_deux": "Ñaar ñépp tontu ngeen : mi ngi seet…",
+    "reponse_envoyee": "Tontu bi yónnee nañu ko. Ngi xaar {nom}…",
+    "deja_repondu": "{nom} tontu na ba noppi.",
+    "resultat_dans": "Njeexital ci {n} s",
+    "suivante_dans": "Tuur bi ci topp ci {n} s",
+    "pas_de_reponse": "amul tontu",
+    "juste": "baax na",
+    "faux": "baaxul",
+    "salle_muette": "Néeg bi tontuwul : dinañu jéemaat ci kanam tuuti.",
+    "echec_reponse": "Sa tontu mënuñu koo yónnee."
+  },
+  "duel_page": {
+    "votre_adversaire": "Sa moroom ci duwel bi",
+    "titre_page": "Duwel ak {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Duwel ci saa si : ngi xaar {nom}. Am na ay simili ngir nangu.",
+      "direct_defie": "{nom} defi na la ci saa si.",
+      "attente_reponse": "Ngi xaar tontub {nom}.",
+      "defie": "{nom} defi na la.",
+      "joue": "Fo nga. Njeexital bi dina ñëw bu {nom} foo, walla bu waxtu wi jeexee.",
+      "a_vous": "Yow la, fowal."
+    },
+    "introuvable": "Gisuñu duwel bii.",
+    "duel": "Duwel",
+    "duel_contre": "Duwel ak {nom}",
+    "en_direct": "Ci saa si",
+    "amical": "Duwelu xaritoo : limu duwel yu ñuy waññ tey mat na, bii du indi dara.",
+    "annuler_defi": "Neenal defi bi",
+    "transformer": "Soppil ko duwel ci kanam",
+    "reprendre_partie": "Wéyal sama po",
+    "jouer_partie": "Fowal sama po",
+    "en_duree": "ci {duree}",
+    "pas_joue": "Fowul ci waxtu.",
+    "gain": "Duwel bii dafa la indi {gain} skoor."
+  },
+  "fiche_pays": {
+    "pays": "Réew",
+    "rang": "Tolluwaay",
+    "score": "Skoor",
+    "joueurs": "Fowkat",
+    "aucun_joueur": "Amagul benn fowkat ci réew mii : nekkal ki jëkk a ko yékkati.",
+    "jouer_sur": "Fowal ci réew mii",
+    "pas_assez": "Amagul nattu yu doy ci réew mii ngir benn po bu mat."
+  },
+  "galerie": {
+    "aucune": "Amagul benn nataal bu ñu siiwal.",
+    "photo_alt": "Nataalu joŋante bi",
+    "hors_classement": "Bokkul ci tolluwaay",
+    "duels": "0 duwel | {n} duwel | {n} duwel"
+  },
+  "hub": {
+    "titre_page": "Jëf yi | AfricanS",
+    "echec_chargement": "Mënuñu yeb jëf yi léegi.",
+    "sous_titre": "Fowal, jàngal, yokkal sa réew",
+    "serie_jours": "0 bés ci topp | {n} bés ci topp | {n} bés ci topp",
+    "duels_amis": "Duwel diggante xarit",
+    "duels_attente": "{duels} mi ngi la xaar. | {duels} mi ngi la xaar. | {duels} ñu ngi la xaar.",
+    "duels": "0 duwel | {n} duwel | {n} duwel",
+    "duels_accroche": "Benn toftaloo bi, ku nekk bu la neexee : ki gëna mën moo dàq.",
+    "tout_classement": "Tolluwaay bépp",
+    "personne_saison": "Kenn amagul skoor ci sesoŋ bii. Nekkal ki jëkk.",
+    "vous_etes": "Yow yaa nekk {rang} ak {score} skoor.",
+    "choisissez_module": "Tànnal benn modil",
+    "une_partie": "Benn po, ay nattu yu toftaloo la ci waxtu wu am dayo. Tontu bu baax bu nekk dafay indi skooru fo.",
+    "bientot": "Jëf yi dinañu ubbiku ci kanam.",
+    "envoye_amical": "Defi bi yónnee nañu ko, ci duwelu xaritoo (dayob tey mat na)."
+  },
+  "invitation_duel": {
+    "titre": "Duwel ci saa si",
+    "vous_defie": "{nom} defi na la, léegi, ci benn nattu bi.",
+    "plus_acceptable": "Duwel bii mënatuñu koo nangu."
+  },
+  "duel": {
+    "refuser": "Gàntal",
+    "accepter": "Nanguwal",
+    "membre": "Cër",
+    "resultat": {
+      "nul": "Ñu yem",
+      "sans_vainqueur": "Amul ku dàq",
+      "gagne_forfait": "Dàq nga ndax mu bàyyi",
+      "victoire": "Ndam",
+      "perdu_forfait": "Yàq nga ndax nga bàyyi",
+      "defaite": "Yàq nga",
+      "refuse": "Gàntees na",
+      "annule": "Neenal nañu ko",
+      "expire": "Jeex na"
+    }
+  },
+  "liste_duels": {
+    "amical": "xaritoo, amul njariñ",
+    "en_direct": "ci saa si",
+    "rejoindre_salle": "Bokkal ci néeg bi",
+    "reprendre": "Wéyal",
+    "jouer": "Fowal",
+    "attente_reponse": "Ngi xaar tontu",
+    "attente_jeu": "Ngi xaar mu fo",
+    "groupes": {
+      "a_repondre": "Ñu defi la",
+      "a_jouer": "Yow la, fowal",
+      "en_attente": "Ngi xaar",
+      "termines": "Yu jeex"
+    },
+    "aucun_termine": "Amagul benn duwel bu jeex.",
+    "plus_que": "des na {duree} rekk"
+  },
+  "mes_activites": {
+    "titre_page": "Samay jëf | AfricanS",
+    "cadre": {
+      "libre": "Po",
+      "entrainement": "Tàggat",
+      "defi": "Defi",
+      "duel": "Duwel"
+    },
+    "origine": {
+      "parties": "Po yi",
+      "defis": "Defi yi",
+      "duels": "Duwel yi"
+    },
+    "tous_modules": "Modil yépp",
+    "echec": "Mënuñu yeb say jëf léegi.",
+    "echec_historique": "Mënuñu yeb sa taariix.",
+    "mon_compte": "Sama kont",
+    "titre": "Samay jëf",
+    "intro": "Sa skooru fo, sa toolu Championship ak taariixu say po.",
+    "echec_court": "Mënuñu yeb say jëf.",
+    "voir_championship": "Xoolal Championship bi",
+    "mes_distinctions": "Samay màndarga",
+    "distinctions": "Màndarga",
+    "distinctions_texte": "Duñu indi poñ : dañuy wone li nga def ci fo bi, ci sa porofil.",
+    "pas_joue": "Fowagoo",
+    "pas_joue_texte": "Benn po dafay yàgg ay simili. Tontu bu baax bu nekk dafay indi skoor te yékkati sa réew.",
+    "par_module": "Ci modil",
+    "aucun_module": "Amagul skooru modil.",
+    "par_origine": "Ci fi mu jóge",
+    "primes": "Neexalu defi yi ak duwel yi bokkuñu ci benn modil.",
+    "historique": "Taariix",
+    "interrompue": "dog na",
+    "pages": "Xëti taariix bi"
+  },
+  "mes_duels": {
+    "echec": "Mënuñu yeb say duwel.",
+    "envoye": "Defi bi yónnee nañu ko.",
+    "envoye_amical": "Defi bi yónnee nañu ko. Limu duwel yu ñuy waññ tey mat na : bii dina nekk xaritoo, amul njariñ.",
+    "quotas": "{n} duwel lañu waññ tey ci {plafond} ; bu ëppee, duwel yi xaritoo lañu. | {n} duwel lañu waññ tey ci {plafond} ; bu ëppee, duwel yi xaritoo lañu. | {n} duwel lañu waññ tey ci {plafond} ; bu ëppee, duwel yi xaritoo lañu."
+  },
+  "mes_participations": {
+    "titre": "Samay nataalu joŋante",
+    "motif": "lu tax : {motif}",
+    "place": "tool",
+    "taux": "{taux} % ci duwel yi mu dàq"
+  },
+  "minuteur": {
+    "restantes": "0 saa des na | {n} saa des na | {n} saa des na",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Mënuñu yeb modil bii léegi.",
+    "echec_lancement": "Po bi mënuñu koo tàmbali.",
+    "ferme_titre": "Modil bii ubbikuwul ci fo",
+    "ferme_texte": "Amul, walla jëfam yi tëju nañu léegi.",
+    "voir_activites": "Xoolal jëf yi",
+    "a_jouer": "Amul benn nattu bu ñuy fo. Benn po dafay toftale fukk, ku nekk ci waxtu wu am dayo. | {n} nattu bu ñuy fo. Benn po dafay toftale fukk, ku nekk ci waxtu wu am dayo. | {n} nattu yu ñuy fo. Benn po dafay toftale fukk, ku nekk ci waxtu wu am dayo.",
+    "preparation": "Mi ngi waajal…",
+    "jouer_partie": "Fowal benn po",
+    "retour_a": "Dellu ci {module}",
+    "comment": "Naka lay doxe",
+    "regle_temps": "Nattu bu nekk am na waxtu wu am dayo. Bu waxtu wi jeexee, dañu koy waññ ni amul tontu.",
+    "regle_correction": "Ginnaaw tontu bu nekk, dinga gis tontu bu baax bi ak leeralam.",
+    "regle_score": "Benn nattu du indi skoor fii yaa ko tontu sa yoon bu jëkk.",
+    "tout_joue": "Fo nga lépp",
+    "entrainement_texte": "Tontu nga ba noppi nattu yépp ci modil bii. Mën nga tàmbali benn po {entrainement} : dafay jël nattu yu nga gis ba noppi te {aucun_score}.",
+    "entrainement": "tàggat",
+    "aucun_score": "du indi benn skoor",
+    "plus_tard": "Ci kanam",
+    "s_entrainer": "Tàggatu"
+  },
+  "panneau_activites": {
+    "titre": "Jëf yi",
+    "testez": "Nattul sa xam-xam : amul benn nattu bu la xaar. | Nattul sa xam-xam : {n} nattu mi ngi la xaar. | Nattul sa xam-xam : {n} nattu ñu ngi la xaar.",
+    "bientot": "Nattu yu modil bii dinañu ñëw ci kanam.",
+    "jouer": "Fowal"
+  },
+  "panneau_concours": {
+    "titre": "Joŋante"
+  },
+  "partie": {
+    "partie": "Po",
+    "echec_suivante": "Mënuñu yeb nattu bi ci topp.",
+    "echec_reponse": "Sa tontu mënuñu koo denc.",
+    "introuvable": "Gisuñu po bii.",
+    "epreuve_sur": "Nattu {rang} ci {sur}",
+    "entrainement": "Tàggat, amul skoor",
+    "reprise": "Nattu bi ci jiitu amul tontu : noonu lañu ko waññe.",
+    "voir_bilan": "Xoolal mbooleem li",
+    "suivante": "Nattu bi ci topp"
+  },
+  "podium": {
+    "titre": "Podiyom",
+    "alt_photo": "Nataal bi nekk {rang}",
+    "jury": "Àttekat yi ñoo ko tànn",
+    "taux": "{taux} % ci duwel yi mu dàq ci {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Defil benn xarit",
+    "intro": "Ngeen fo benn toftaloo bi, ku nekk bu la neexee. Njeexital bi dina ñëw bu ngeen fowee ñaar ñépp.",
+    "qui": "Kan ngay defi ?",
+    "chargement_amis": "Mi ngi yeb say xarit…",
+    "aucun_ami": "Benn xarit rekk lañuy defi, te amagoo benn.",
+    "trouver_membres": "Wutal ay cër",
+    "ami_a_defier": "Xarit bi ngay defi",
+    "module": "Ci ban modil ?",
+    "comment": "Naka ?",
+    "lancer": "Tàmbalil defi bi",
+    "modes": {
+      "differe": {
+        "titre": "Ci kanam",
+        "detail": "ku nekk dafay fo bu ko neexee, ci biir 48 waxtu."
+      },
+      "direct": {
+        "titre": "Ci saa si",
+        "detail": "ci benn waxtu, ci benn nattu bi. Sa xarit am na ay simili ngir nangu."
+      }
+    },
+    "echec": "Defi bi mënuñu koo yónnee."
+  },
+  "regles_vote": {
+    "titre": "Naka lañuy tànne tolluwaay bi ?",
+    "paires": "Ku nekk ci ñiy wote dafay gis ñaari nataal ci benn yoon, te gisul ku leen jël, te mu tànn bi ko gëna neex. Mukk du gis bi mu jël, mukk du gis ñaar yu ñu ko wone ñaari yoon.",
+    "classement": "Tolluwaay bi dafay topp limu duwel yi nataal bu nekk dàq. Nataal bu ñu wonewul lu doy dañu koy def ginnaaw yeneen yi, bokkul ci podiyom bi.",
+    "exclus": "Waññuñu : woteb kont bu ñu sos ginnaaw ubbiku wote bi, bu kont bu imeelam seetluwuñu ko walla kont bu ñu taxawal, walla wote bu ñu def balaa benn saa ginnaaw wone ñaari nataal yi.",
+    "decompte": "Kenn du gis benn lim balaa wote bi tëju : du sa bos, du bu ñeneen ñi."
+  },
+  "reponse_carte": {
+    "ou_liste": "Walla tànnal ci lim bi",
+    "selectionnez": "Tànnal benn réew",
+    "vous_avez_designe": "li nga tànn",
+    "votre_choix": "Li nga tànn :",
+    "touchez": "Laalal benn réew ci kaart bi.",
+    "bulle_attendu": "Réew mi ñu doon xaar",
+    "bulle_close": "Nattu bi tëju na",
+    "bulle_toucher": "Laalal ngir tànn"
+  },
+  "reponse_ordre": {
+    "consigne": "Yóbbu lëf yi, walla jëfandikoo fles yi ci rëdd bu nekk.",
+    "monter": "Yékkatil {texte}",
+    "descendre": "Wàccal {texte}",
+    "valider": "Dëggalal toftaloo bii"
+  },
+  "reponse_paires": {
+    "vous": "(yow : {texte})",
+    "consigne": "Laalal benn lëf ci càmmooñ, te nga laal bi ko méngoo ci ndijoor. Laalal benn ñaar ngir tàqale leen.",
+    "elements": "Lëf yi ñuy boole",
+    "correspondants": "Yi ci méngoo",
+    "compte": "{n} / {total} ñaar",
+    "valider": "Dëggalal ñaar yi"
+  },
+  "resultats_defi": {
+    "defi": "Defi",
+    "titre_jour": "Defiu {jour}",
+    "titre_semaine": "Defiu ayu-bésu {jour}",
+    "duree_min": "{m} simili {s}",
+    "echec_lancement": "Defi bi mënuñu koo tàmbali.",
+    "introuvable": "Gisuñu defi bii.",
+    "participants": "amul ku bokk | {nb} ku bokk | {nb} ñu bokk",
+    "se_termine": "dina jeex ci {duree}",
+    "votre_resultat": "Sa njeexital : {resultat} ci {duree}, ci {n} ku bokk. | Sa njeexital : {resultat} ci {duree}, ci {n} ku bokk. | Sa njeexital : {resultat} ci {duree}, ci {n} ñu bokk.",
+    "classement": "Tolluwaayu defi bi",
+    "personne": "Kenn mottaliwagul defi bii."
+  },
+  "resume_joueur": {
+    "score_total": "Mbooleem skoor",
+    "saison": "Sesoŋ",
+    "rang_saison": "Toolu sesoŋ",
+    "jours_suite": "Bés yu toftaloo",
+    "vous_jouez_pour": "Yaa ngi fowal {pays}.",
+    "gain_fige": "Li nga am ba noppi dafay des ci réew mi nga amoon booba.",
+    "aucun_pays": "Sa porofil wonewul benn réew : fowaloo benn réew ci Championship.",
+    "completer_profil": "Mottalil sama porofil",
+    "aucune_saison": "Amul benn sesoŋ buy dox : sa skoor dafay yokku ci sa mbooleem, amul tolluwaay."
+  },
+  "signaler_epreuve": {
+    "titre": "Yégleel nattu bii",
+    "signalee": "Nattu bi yégle nañu ko",
+    "merci": "Jërëjëf. Ekip bi dina seet nattu bii.",
+    "motifs": {
+      "reponse_erronee": "Tontu bi ñu wax ne baax na dafa baaxul",
+      "enonce_ambigu": "Laaj bi leerul walla bindees na ko bu baaxul",
+      "contenu_deplace": "Li ñu bind jariwul",
+      "autre": "Leneen"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Nataal bi yégle nañu ko",
+    "titre": "Yégleel nataal bii",
+    "signalee": "Yégle nañu ko",
+    "motifs": {
+      "inapproprie": "Li ñu wone dafa ñaaw walla jariwul",
+      "mineur": "Dafa wone xale bu ñu mën a xàmme",
+      "hors_sujet": "Jëmul ci mbir mi",
+      "plagiat": "Nataal bu ki ko yónnee jëlu ko",
+      "autre": "Beneen lu tax"
+    }
+  },
+  "signalement": {
+    "echec": "Yégle gi mënuñu koo yónnee."
+  },
+  "tableau_classement": {
+    "vide": "Kenn amagul skoor fii.",
+    "vous": "(yow)"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab : Ekkitinol & ganndal | AfricanS",
+    "accroche": "Ekkitaade, rokkude, fottude"
+  },
+  "actions": {
+    "titre_page": "Golle | AfricanS",
+    "meta_description": "Anndee golle amen ngam Afirik",
+    "titre": "Golle",
+    "sous_titre": "Golle ngam Afirik",
+    "accroche": "Laabi nay ɗi min tiiɗnii",
+    "bientot": "Ina wara ko ɓooyaani",
+    "cartes": {
+      "c1": {
+        "titre": "Pinal e ɓamtaare",
+        "description": "Teddinde e ɓamtude ngalu pinal Afirik no ɗum woni dognoowo ɓamtaare."
+      },
+      "c2": {
+        "titre": "Taariindi e weeyo",
+        "description": "Waɗde laabi duumiiɗi ngam reende taariindi Afirik."
+      },
+      "c3": {
+        "titre": "Jaŋde e ekkitinol",
+        "description": "Semmbinde mbaawka e heɓde jaŋde moƴƴere ngam kala neɗɗo."
+      },
+      "c4": {
+        "titre": "Kawtal e luumo Afirik",
+        "description": "Ɓamtude wallondiral faggudu e gooto luumooji kontinan oo fof."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Ganndal diaspora",
+      "opportunites": "Kaawe e Afirik",
+      "sabbatiques": "Lontondirde sabbatik"
+    },
+    "titre_page": "Ɓamtugol Kuule Afirik | AfricanS",
+    "meta_description": "Anndee kuule Afirik e jiyaaɓe Afirik e nder ForAfrica, Afrocult e Afromarket",
+    "titre": "Ɓamtugol Kuule",
+    "sous_titre": "Kuule Afirik e jiyaaɓe Afirik",
+    "accroche": "Laabi tati ngam wuurnude ndonu amen",
+    "aussi": "Kadi e Africa-culture",
+    "cartes": {
+      "c1": "Fottaade kuule Afirik e jiyaaɓe Afirik ngam ɓamtude ndonu pinal amen.",
+      "c2": "Ndaaree ngalu pinal Afirik e jiyaaɓe Afirik e nder porogaramji pinal amen.",
+      "c3": "Anndee golle juuɗe, nyaamdu e geɗe goonga kontinan Afirik."
+    }
+  }
+}

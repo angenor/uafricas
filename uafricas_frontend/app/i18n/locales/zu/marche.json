@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Zonke izigaba",
+    "agriculture": "Ezolimo",
+    "informatique": "Ezobuchwepheshe bekhompyutha",
+    "immobilier": "Izakhiwo nomhlaba",
+    "voitures": "Izimoto",
+    "electronique": "Ezogesi nobuchwepheshe",
+    "formation": "Ukuqeqeshwa"
+  },
+  "types": {
+    "vente": "Ukuthengisa",
+    "troc": "Ukushintshana",
+    "don": "Isipho",
+    "association": "Inhlangano",
+    "opportunite": "Ithuba",
+    "opportunite_investissement": "Ithuba lokutshala imali"
+  },
+  "devises": {
+    "xof": "I-Franc CFA",
+    "eur": "I-Euro",
+    "ngn": "I-Naira",
+    "usd": "I-Dollar yase-US"
+  },
+  "conditions": {
+    "neuf": "Okusha",
+    "occasion": "Okusetshenzisiwe",
+    "reconditionne": "Okulungisiwe kabusha",
+    "non_applicable": "Akusebenzi"
+  },
+  "prix": {
+    "gratuit": "Mahhala"
+  },
+  "erreurs": {
+    "chargement_annonces": "Iphutha ekulayisheni izikhangiso",
+    "reseau": "Iphutha lenethiwekhi",
+    "annonce_introuvable": "Isikhangiso asitholakalanga",
+    "creation_impossible": "Akukwazeki ukudala",
+    "publication": "Iphutha ekushicileleni",
+    "envoi_impossible": "Akukwazeki ukuthumela",
+    "contact_auteur": "Akukwazeki ukuxhumana nombhali",
+    "chargement_impossible": "Akukwazeki ukulayisha",
+    "chargement_mes_annonces": "Iphutha ekulayisheni izikhangiso zakho",
+    "modification_impossible": "Akukwazeki ukuhlela",
+    "modification": "Iphutha ekuhleleni",
+    "action_impossible": "Lesi senzo asikwazeki",
+    "conclure": "Akukwazeki ukumaka njengokuphothuliwe",
+    "suppression_impossible": "Akukwazeki ukususa",
+    "supprimer": "Akukwazeki ukususa",
+    "retirer_photo": "Akukwazeki ukususa isithombe",
+    "ajouter_favori": "Akukwazeki ukwengeza kokuthandwayo",
+    "retirer_favori": "Akukwazeki ukususa kokuthandwayo",
+    "chargement_favoris": "Iphutha ekulayisheni okuthandwayo"
+  },
+  "carte": {
+    "quantite_min": "Okungenani amayunithi angu-{n}"
+  },
+  "fil": {
+    "publie": "Kushicilelwe {quand}",
+    "bandeau": "{type} ku-Afromarket",
+    "voir_annonce": "Bona isikhangiso",
+    "un_membre": "Ilungu",
+    "action": "lishicilele isikhangiso",
+    "sans_contrepartie": "Ngaphandle kwenkokhelo yemali"
+  },
+  "favori": {
+    "retirer": "Susa kokuthandwayo",
+    "ajouter": "Engeza kokuthandwayo",
+    "en_favori": "Kokuthandwayo"
+  },
+  "filtres": {
+    "titre": "Izihlungi",
+    "type_echange": "Uhlobo lokushintshana",
+    "fourchette_prix_fcfa": "Ububanzi bentengo (FCFA)",
+    "min": "Okuncane",
+    "max": "Okukhulu",
+    "trier_par": "Hlela ngo",
+    "tri_recent": "Okusha kakhulu",
+    "tri_prix_asc": "Intengo ekhuphukayo",
+    "tri_prix_desc": "Intengo eyehlayo",
+    "reinitialiser": "Setha kabusha izihlungi"
+  },
+  "hero": {
+    "titre_debut": "Imakethe",
+    "titre_fin": "Yase-Afrika",
+    "sous_titre": "Thola amagugu kulo lonke elase-Afrika. Thenga, thengisa, shintshana.",
+    "recherche_placeholder": "Sesha isikhangiso...",
+    "publier": "Shicilela isikhangiso",
+    "annonces": "Izikhangiso"
+  },
+  "decouverte": {
+    "sous_titre": "Imakethe ye-Afrika nabantu bayo abasemazweni angaphandle"
+  },
+  "presentation": {
+    "titre": "Imakethe yase-Afrika",
+    "sous_titre": "Imakethe yokubambisana ye-Afrika nabantu bayo abasemazweni angaphandle",
+    "intro_nom": "Imakethe yase-Afrika",
+    "intro": "{nom} iyimakethe ye-inthanethi lapho i-Afrika, abantu bayo abasemazweni angaphandle kanye nemiphakathi yabadabuka e-Afrika {actions}. Ngokuxhumanisa ngqo abakhiqizi, amabhizinisi amancane namaphakathi kanye nabathengi, ithuthukisa ukuhweba ngaphakathi ezwekazini nomhlaba wonke, futhi igqamisa imikhiqizo, amakhono nemikhiqizo yethu.",
+    "intro_actions": "bathenga, bathengisa, bashintshana futhi basizana",
+    "ce_que_vous_pouvez_faire": "Ongakwenza lapha",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Thengisa imikhiqizo nezinsizakalo",
+        "texte": "Gqamisa lokho okwenzayo noma okunikezayo, ufinyelele kuwo wonke umphakathi."
+      },
+      "echanger": {
+        "titre": "Shintshana",
+        "texte": "Shintshanani ngempahla phakathi kwamalungu, ngaphandle kokusebenzisa imali."
+      },
+      "donner": {
+        "titre": "Nikeza futhi wamukele",
+        "texte": "Nikeza ngempahla noma izinsiza, noma uthole usizo oludingayo."
+      },
+      "opportunites": {
+        "titre": "Bamba amathuba",
+        "texte": "Thola amathuba ebhizinisi futhi wakhe ubambiswano kulo lonke izwekazi."
+      }
+    },
+    "outils_titre": "Amathuluzi atholakalayo",
+    "outils": {
+      "marche_dedie": "Imakethe ezinikele",
+      "catalogue": "Ikhathalogi yemikhiqizo enemininingwane",
+      "messagerie": "Imilayezo ehlanganisiwe"
+    },
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukukhulisa ukuhweba phakathi kwe-Afrika nabantu bayo abasemazweni angaphandle, ukugqamisa amakhono ezwekazi, nokusekela amabhizinisi amancane nosomabhizinisi bendawo.",
+    "compris": "Ngiyaqonda"
+  },
+  "form": {
+    "type_annonce": "Uhlobo lwesikhangiso",
+    "titre_placeholder": "Isib.: Ibhayisikili lasezintabeni elisesimweni esihle",
+    "description_placeholder": "Chaza into, isimo sayo, imininingwane ewusizo…",
+    "categorie": "Isigaba",
+    "choisir_categorie": "Khetha isigaba",
+    "etat_article": "Isimo sento",
+    "secteur": "Umkhakha womsebenzi",
+    "facultatif": "kuyazikhethela",
+    "aucun_secteur": "Awukho umkhakha",
+    "secteur_autre": "Okunye (chaza)…",
+    "preciser_secteur": "Chaza umkhakha",
+    "secteur_placeholder": "Isib.: Ezimayini, Ezokuvakasha…",
+    "prix": "Intengo",
+    "devise": "Uhlobo lwemali",
+    "prix_negociable": "Intengo ingaxoxiswana",
+    "ville": "Idolobha",
+    "ville_placeholder": "Isib.: Dakar",
+    "adresse_facultative": "Ikheli (kuyazikhethela)",
+    "adresse_placeholder": "Isigodi, uphawu lwendawo…",
+    "quantite": "Inani elitholakalayo",
+    "territoires_cibles": "Izindawo okuhloswe zona",
+    "afrique": "I-Afrika",
+    "hors_afrique": "Ngaphandle kwe-Afrika",
+    "tout_deselectionner": "Ungakhethi konke",
+    "toute_afrique": "I-Afrika yonke",
+    "tout_hors_afrique": "Konke okungaphandle kwe-Afrika",
+    "photos_actuelles": "Izithombe zamanje",
+    "principale": "Esiyinhloko",
+    "ajouter_photos": "Engeza izithombe",
+    "photos": "Izithombe",
+    "photos_aide": "(JPEG/PNG/WebP, okuphezulu 3 MB, {n} sezizonke)",
+    "apercu": "ukubuka kuqala",
+    "publiez_en_tant_que": "Ushicilela njenge",
+    "nom_propre": "Egameni lami",
+    "nom_propre_aide": "Imininingwane yokuxhumana iboniswa uma icelwa",
+    "entreprise": "Egameni lenkampani",
+    "entreprise_aide": "Imininingwane yokuxhumana iboniswa obala",
+    "nom_entreprise": "Igama lenkampani",
+    "nom_entreprise_placeholder": "Isib.: Sahel Distribution SARL",
+    "telephone": "Ucingo",
+    "email": "I-imeyili",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Ikheli",
+    "adresse_entreprise_placeholder": "Ikheli lenkampani",
+    "site_web": "Iwebhusayithi noma ikhasi lenkundla yokuxhumana",
+    "etapes": {
+      "annonce": "Isikhangiso",
+      "prix_lieu": "Intengo nendawo",
+      "photos": "Izithombe",
+      "vous": "Wena"
+    },
+    "erreurs": {
+      "format": "Ifomethi ayivunyelwe: {nom} (JPEG, PNG noma WebP kuphela).",
+      "taille": "Isithombe sikhulu kakhulu: {nom} (okuphezulu 3 MB).",
+      "max_photos": "Izithombe ezingu-{n} kuphela ngesikhangiso ngasinye.",
+      "retirer_photo": "Akukwazeki ukususa isithombe.",
+      "titre_court": "Isihloko kufanele sibe nezinhlamvu ezingu-3 okungenani.",
+      "description_courte": "Incazelo kufanele ibe nezinhlamvu ezingu-10 okungenani.",
+      "categorie": "Sicela ukhethe isigaba.",
+      "prix": "Intengo engaphezu kuka-0 iyadingeka ekuthengiseni.",
+      "photo_requise": "Kudingeka isithombe esisodwa okungenani.",
+      "nom_entreprise": "Igama lenkampani liyadingeka.",
+      "lien": "Isixhumanisi kufanele siqale ngo-http:// noma https://.",
+      "generique": "Kube nephutha."
+    }
+  },
+  "pagination": "Ikhasi {page} / {total}",
+  "modale_sous_titre": "Ukuthengisa, ukushintshana, isipho noma ithuba lokutshala imali",
+  "etats": {
+    "publiee": "Kushicilelwe",
+    "conclue": "Kuphothuliwe",
+    "suspendue": "Kumisiwe",
+    "expiree": "Kuphelelwe yisikhathi",
+    "brouillon": "Okusalungiswa",
+    "en_attente": "Kulindile",
+    "supprimee": "Kususiwe"
+  },
+  "favoris": {
+    "titre": "Engikuthandayo",
+    "sous_titre": "Izikhangiso ze-Afromarket ozilondolozile.",
+    "vide_titre": "Akukho okuthandwayo",
+    "vide_texte": "Zulazula emakethe bese wengeza izikhangiso kokuthandwayo.",
+    "explorer": "Hlola imakethe",
+    "titre_page": "Engikuthandayo - Imakethe yase-Afrika - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Izikhangiso zami",
+    "sous_titre": "Phatha izikhangiso zakho: hlela, maka njengokuphothuliwe noma susa.",
+    "vide_titre": "Asikho isikhangiso",
+    "vide_texte": "Shicilela isikhangiso sakho sokuqala eMakethe yase-Afrika.",
+    "marquer_conclue": "Maka njengokuphothuliwe",
+    "modifier_titre": "Hlela isikhangiso",
+    "titre_page": "Izikhangiso zami - Imakethe yase-Afrika - AfricanS",
+    "confirmer_conclure": "Maka lesi sikhangiso njengokuphothuliwe? Ngeke sisabonakala obala.",
+    "confirmer_supprimer": "Susa lesi sikhangiso unomphela?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Imakethe yase-Afrika yonke | AfricanS",
+    "meta_description": "Izikhangiso zokuthengisa, zokushintshana nezezipho kulo lonke elase-Afrika: ezolimo, ezobuchwepheshe bekhompyutha, izakhiwo nokunye.",
+    "tri_recentes": "Okusha kakhulu",
+    "sous_titre": "Thenga, thengisa, shintshana futhi nisizane kulo lonke izwekazi",
+    "aide": "Iyini i-Afromarket?",
+    "rechercher": "Sesha isikhangiso",
+    "recherche_placeholder": "Umkhiqizo, insizakalo, igama elingukhiye…",
+    "annonces_mot": "isikhangiso | isikhangiso | izikhangiso",
+    "filtres_actifs": "asikho isihlungi | isihlungi esingu-{n} | izihlungi ezingu-{n}",
+    "erreur_chargement": "Akukwazeki ukulayisha izikhangiso",
+    "page_precedente": "Ikhasi elidlule",
+    "page_suivante": "Ikhasi elilandelayo",
+    "vide_titre": "Asikho isikhangiso esitholakele",
+    "vide_texte": "Zama ukushintsha izihlungi zakho, noma ushicilele isikhangiso sokuqala.",
+    "fourchette_prix": "Ububanzi bentengo",
+    "mon_espace": "Indawo yami"
+  },
+  "detail": {
+    "annonce": "Isikhangiso",
+    "introuvable": "Isikhangiso asitholakalanga",
+    "introuvable_texte": "Kungenzeka sesisusiwe ngumbhali waso.",
+    "retour": "Emuva ezikhangisweni",
+    "publie_le": "Kushicilelwe ngo-{date}",
+    "quantite_min": "Inani elincane: amayunithi angu-{n}",
+    "coordonnees": "Imininingwane yokuxhumana yomkhangisi",
+    "site_web": "Iwebhusayithi / inkundla yokuxhumana",
+    "annonceur": "Umkhangisi",
+    "actions": "Izenzo",
+    "votre_annonce": "Lesi yisikhangiso sakho.",
+    "gerer": "Phatha izikhangiso zami",
+    "contacter_auteur": "Xhumana nombhali",
+    "connexion_requise": "Ngena ngemvume ukuze uxhumane nombhali walesi sikhangiso.",
+    "contacter_annonceur": "Xhumana nomkhangisi",
+    "votre_message": "Umlayezo wakho",
+    "message_placeholder": "Sawubona, nginesithakazelo esikhangisweni sakho…",
+    "non_specifie": "Akucacisiwe",
+    "message_requis": "Sicela ubhale umlayezo.",
+    "erreur_contact": "Akukwazeki ukuxhumana nombhali.",
+    "titre_page": "{titre} - Imakethe yase-Afrika - AfricanS",
+    "badges": {
+      "telephone": "Ucingo",
+      "telephone_valide": "Inombolo yocingo iqinisekiswe nge-OTP",
+      "telephone_invalide": "Inombolo yocingo ayiqinisekisiwe",
+      "identite": "Ubunikazi",
+      "identite_valide": "Umazisi uqinisekisiwe",
+      "identite_invalide": "Umazisi awuqinisekisiwe",
+      "compte": "I-akhawunti iqinisekisiwe",
+      "compte_valide": "I-akhawunti iqinisekiswe ngabaphathi",
+      "compte_invalide": "I-akhawunti ayiqinisekiswanga ngabaphathi"
+    }
+  }
+}

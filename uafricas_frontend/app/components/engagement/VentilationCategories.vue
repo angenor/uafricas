@@ -59,7 +59,7 @@ const ecart = computed(() => {
   <section v-if="ventilation && categoriesAlimentees.length > 0" class="space-y-4">
     <header class="flex flex-wrap items-baseline justify-between gap-2">
       <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.ventilation.titre') }}</h2>
-      <div class="text-right text-xs text-gray-500">
+      <div class="text-end text-xs text-gray-500">
         <i18n-t scope="global" keypath="engagement.ventilation.total_gagne" :plural="ventilation.total_gagne" tag="p">
           <template #n><span class="font-semibold text-gray-800">{{ formaterNombre(ventilation.total_gagne) }}</span></template>
         </i18n-t>
@@ -79,7 +79,7 @@ const ecart = computed(() => {
       v-if="ecart !== 0"
       class="rounded-xl bg-amber-50 px-4 py-2.5 text-xs leading-relaxed text-amber-800"
     >
-      <font-awesome-icon icon="fa-solid fa-circle-info" class="mr-1" />
+      <font-awesome-icon icon="fa-solid fa-circle-info" class="me-1" />
       <i18n-t scope="global" keypath="engagement.ventilation.ecart" tag="span">
         <template #solde><strong>{{ t('engagement.ventilation.ecart_solde') }}</strong></template>
         <template #gagne><strong>{{ t('engagement.ventilation.ecart_gagne') }}</strong></template>

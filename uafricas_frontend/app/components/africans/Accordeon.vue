@@ -13,7 +13,7 @@
     <h3>
       <button
         type="button"
-        class="flex w-full items-center gap-3 px-5 py-6 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-af-chocolat"
+        class="flex w-full items-center gap-3 px-5 py-6 text-start focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-af-chocolat"
         :aria-expanded="ouvert"
         :aria-controls="id"
         @click="basculer"
@@ -22,7 +22,7 @@
         <span class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ titre }}</span>
         <font-awesome-icon
           icon="fa-solid fa-chevron-down"
-          class="ml-auto size-6 shrink-0 text-af-chocolat transition-transform"
+          class="ms-auto size-6 shrink-0 text-af-chocolat transition-transform"
           :class="ouvert && 'rotate-180'"
         />
       </button>

@@ -321,7 +321,7 @@
                     type="file"
                     accept="image/*"
                     @change="handleLogoChange"
-                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-green file:text-white hover:file:bg-custom-green/90"
+                    class="w-full text-sm text-gray-500 file:me-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-green file:text-white hover:file:bg-custom-green/90"
                   />
                 </div>
 
@@ -354,7 +354,7 @@
                     type="file"
                     accept="application/pdf"
                     @change="handleDocumentLegalChange"
-                    class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90"
+                    class="w-full text-sm text-gray-500 file:me-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90"
                   />
                 </div>
 
@@ -364,7 +364,7 @@
                   <span>{{ documentLegalNom }}</span>
                   <button
                     type="button"
-                    class="ml-2 text-red-400 hover:text-red-600 transition-colors"
+                    class="ms-2 text-red-400 hover:text-red-600 transition-colors"
                     :aria-label="t('projets.partenaire.form.retirer_document')"
                     @click="supprimerDocumentLegal"
                   >

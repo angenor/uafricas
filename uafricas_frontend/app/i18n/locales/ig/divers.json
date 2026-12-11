@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Ọzụzụ na ihe ọmụma | AfricanS",
+    "accroche": "Ịmụta, inyefe, izute"
+  },
+  "actions": {
+    "titre_page": "Omume | AfricanS",
+    "meta_description": "Chọpụta atụmatụ anyị maka Afrịka",
+    "titre": "Omume",
+    "sous_titre": "Atụmatụ maka Afrịka",
+    "accroche": "Ụzọ anọ anyị si etinye aka",
+    "bientot": "Ọ ga-adị n'oge na-adịghị anya",
+    "cartes": {
+      "c1": {
+        "titre": "Omenala na mmepe",
+        "description": "Ịkwalite akụ na ụba omenala Afrịka dịka ihe na-akwalite mmepe."
+      },
+      "c2": {
+        "titre": "Gburugburu ebe obibi na ihu igwe",
+        "description": "Itinye n'ọrụ ngwọta na-adigide maka nchekwa gburugburu ebe obibi Afrịka."
+      },
+      "c3": {
+        "titre": "Agụmakwụkwọ na ọzụzụ",
+        "description": "Ime ka ikike sie ike site n'inye onye ọ bụla agụmakwụkwọ dị mma."
+      },
+      "c4": {
+        "titre": "Njikọ na ahịa Afrịka",
+        "description": "Ịkwalite nkwekọ akụ na ụba na ịdị n'otu nke ahịa n'ofe kọntinent ahụ."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Ọkachamara nke diaspora",
+      "opportunites": "Ohere n'Afrịka",
+      "sabbatiques": "Mgbanwe sabbatical"
+    },
+    "titre_page": "Ịkwalite Ụkpụrụ Afrịka | AfricanS",
+    "meta_description": "Chọpụta ụkpụrụ Afrịka na nke ụmụ Afrịka nọ n'ofesi site na ForAfrica, Afrocult na Afromarket",
+    "titre": "Ịkwalite Ụkpụrụ",
+    "sous_titre": "Ụkpụrụ Afrịka na nke ụmụ Afrịka nọ n'ofesi",
+    "accroche": "Ụzọ atọ isi mee ka ihe nketa anyị dị ndụ",
+    "aussi": "Ihe ọzọ dị na Africa-culture",
+    "cartes": {
+      "c1": "Ọgbakọ ụkpụrụ Afrịka na nke ụmụ Afrịka nọ n'ofesi iji kwalite ihe nketa omenala anyị.",
+      "c2": "Nyochaa akụ na ụba omenala Afrịka na nke ụmụ Afrịka nọ n'ofesi site na mmemme omenala anyị.",
+      "c3": "Chọpụta aka ọrụ, nri na ngwaahịa ezigbo nke kọntinent Afrịka."
+    }
+  }
+}

@@ -126,7 +126,7 @@ const localisation = computed(() =>
           <font-awesome-icon :icon="['fas', 'circle-info']" class="h-3.5 w-3.5" />
           {{ t('commun.general.details') }}<span v-if="site.nombre_avis > 0"> {{ t('opportunite.carte_site.et_avis', { n: site.nombre_avis }) }}</span>
         </button>
-        <span class="ml-auto flex items-center gap-3">
+        <span class="ms-auto flex items-center gap-3">
           <template v-if="!site.suspendu">
             <button type="button" class="inline-flex items-center gap-1 text-af-corps transition hover:text-af-chocolat" @click="emit('edit', site)">
               <font-awesome-icon :icon="['fas', 'pen-to-square']" class="h-3.5 w-3.5" />

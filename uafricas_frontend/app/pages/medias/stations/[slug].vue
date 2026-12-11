@@ -192,7 +192,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
           <!-- Contacter l'équipe du support (US6, FR-046) -->
           <button
             type="button"
-            class="mt-4 sm:ml-3 inline-flex items-center gap-2 rounded-full border border-white/25 text-af-encre px-5 py-2 text-sm font-semibold hover:bg-af-fond transition-colors cursor-pointer"
+            class="mt-4 sm:ms-3 inline-flex items-center gap-2 rounded-full border border-white/25 text-af-encre px-5 py-2 text-sm font-semibold hover:bg-af-fond transition-colors cursor-pointer"
             @click="contactOuvert = true"
           >
             <font-awesome-icon :icon="['fas', 'envelope']" class="w-4 h-4" />
@@ -200,7 +200,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
           </button>
 
           <!-- Signaler ce support (US7, FR-049) -->
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <MediaSignalerBouton
               type-media="station_radio"
               :media-id="station.id"
@@ -208,7 +208,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
               variante="pilule"
             />
           </span>
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <EngagementOffrirCadeauBouton
               type-objet="station_radio"
               :objet-id="station.id"

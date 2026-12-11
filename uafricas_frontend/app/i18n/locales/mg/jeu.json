@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Vita ny fanamby",
+    "duel_joue": "Vita ny lalaonao amin'ny ady tokana",
+    "interrompue": "Lalao tapaka",
+    "terminee": "Vita ny lalao",
+    "prime_defi": "Tafiditra ao amin'ny isa azo ny tambiny noho ny fahavitan'ny fanamby.",
+    "duel_rien": "Amin'ny ady tokana, tsy mitondra na inona na inona ny valiny: ny vokatry ny ady tokana no manan-danja.",
+    "entrainement": "Fanazaran-tena ihany izany: tsy mitondra isa.",
+    "bonnes_reponses": "Valiny marina",
+    "score_gagne": "Isa azo",
+    "rang_championship": "Ianao no laharana {rang} ao amin'ny Championship.",
+    "suffixe_premier": ".",
+    "detail_reponses": "Antsipirian'ny valiny",
+    "classement_defi": "Hijery ny laharan'ny fanamby",
+    "retour_activites": "Hiverina any amin'ny hetsika",
+    "retour_module": "Hiverina any amin'ny sampana",
+    "voir_duel": "Hijery ny ady tokana",
+    "mes_duels": "Ny ady tokako",
+    "rejouer": "Hilalao indray",
+    "issue": {
+      "bonne": "valiny marina",
+      "mauvaise": "valiny diso",
+      "sans_reponse": "tsy nisy valiny",
+      "injouable": "fitsapana nolalovana"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Ady sary",
+    "photos": "Tsy misy sary | Sary {n} | Sary {n}",
+    "dans_jours": "afaka {n} andro",
+    "dans_heures": "afaka {n} ora",
+    "echeance_appel": "Fandefasana hatramin'ny fifidianana, {delai}",
+    "echeance_vote": "Valiny {delai}",
+    "jury_delibere": "Mandinika ny mpitsara",
+    "resultats_publies": "Navoaka ny valiny",
+    "annule": "Fifaninanana nofoanana"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Antso handray anjara",
+      "vote": "Fifidianana an-dalana",
+      "deliberation": "Fandinihan'ny mpitsara",
+      "resultats": "Valiny",
+      "annule": "Nofoanana"
+    },
+    "participation": {
+      "en_attente": "Miandry famakiana",
+      "publiee": "Navoaka",
+      "rejetee": "Nolavina",
+      "retiree": "Nesorina",
+      "suspendue": "Naato taorian'ny fitaterana"
+    }
+  },
+  "defi": {
+    "du_jour": "Fanamby androany",
+    "de_la_semaine": "Fanamby amin'ity herinandro ity"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Fitsapana {n} · mifarana afaka {reste}",
+    "termine": "Vita: {resultat}, +{score} isa.",
+    "meme_serie": "Andian-dalao iray ihany ho an'ny rehetra, indray mandeha ihany no andramana.",
+    "reprendre": "Hanohy",
+    "relever": "Handray ny fanamby",
+    "voir_classement": "Hijery ny laharana"
+  },
+  "duree": {
+    "terminee": "vita",
+    "jours_heures": "{j} andro {h} ora",
+    "heures_minutes": "{h} ora {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": ".",
+      "un": ".",
+      "deux": ".",
+      "trois": ".",
+      "autre": "."
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Tsy mahavaky ity feo ity ny mpitety tranonkalanao.",
+    "media_erreur": "Tsy mety mipoitra ity media ity.",
+    "passer": "Handingana ity fitsapana ity"
+  },
+  "carte_module": {
+    "epreuves": "Tsy misy fitsapana | Fitsapana {n} | Fitsapana {n}",
+    "bientot": "Ho avy tsy ho ela"
+  },
+  "championship": {
+    "bulle_vide": "Tsy mbola misy mpilalao · tsindrio hijerena",
+    "bulle": "{rang} · {score} isa · {joueurs}",
+    "joueurs": "Tsy misy mpilalao | Mpilalao {nb} | Mpilalao {nb}",
+    "onglet_membres": "Mpikambana rehetra",
+    "onglet_pays": "Ireo firenena",
+    "echec_classement": "Tsy afaka mampakatra ity laharana ity amin'izao fotoana izao.",
+    "echec_championship": "Tsy afaka mampakatra ny Championship amin'izao fotoana izao.",
+    "titre": "Championship panafrikanina",
+    "periode": "nanomboka ny {debut} ka hatramin'ny {fin}",
+    "terminee": "(vita)",
+    "en_cours": "(an-dalana)",
+    "aucune_saison": "Tsy mbola misy vanim-potoana",
+    "aucune_saison_texte": "Afaka milalao ianao: ampiana amin'ny totalinao ny isanao. Hisaina ho an'ny Championship izany raha vao misokatra ny vanim-potoana manaraka.",
+    "archive": "Tsy misy vanim-potoana an-dalana: tahiry ity laharana ity.",
+    "sans_pays": "Tsy misy firenena voalaza ao amin'ny mombamomba anao: tafiditra ao amin'ny laharan'ny mpikambana rehetra ianao, saingy tsy milalao ho an'ny firenena ianao.",
+    "affichage": "Fanehoana",
+    "carte": "Sarintany",
+    "choisissez_pays": "Fidio ny firenena iray mba hijerena ny laharany, ireo mpilalao tsara indrindra ao aminy, ary hilalao momba azy.",
+    "score_pays": "Ny isan'ny firenena dia ny an'ireo mpilalao tsara indrindra ao aminy: afaka mialoha firenena lehibe ny firenena kely.",
+    "aucun_joueur": "Tsy mbola misy mpilalao",
+    "votre_position": "Ny toeranao",
+    "personne": "Tsy mbola misy nahazo isa tamin'ity vanim-potoana ity. Milalaova lalao iray hanokafana ny laharana.",
+    "pages": "Pejin'ny laharana",
+    "legende": "Fanazavana"
+  },
+  "concours_en_cours": {
+    "titre": "Fifaninanana an-dalana",
+    "tous": "Fifaninanana rehetra",
+    "deposez": "alefaso ny sarinao",
+    "votez": "mifidiana"
+  },
+  "titre_page": "{titre} | Hetsika | AfricanS",
+  "activites": "Hetsika",
+  "concours_liste": {
+    "titre": "Fifaninanana",
+    "echec": "Tsy afaka nampakatra ireo fifaninanana.",
+    "intro": "Alefaso ny sarinao, avy eo safidio ireo an'ny hafa, roa isaky ny mandeha ary tsy fantatra izay naka azy. Ny fifidianan'ny vondrom-piarahamonina no manendry ny podium.",
+    "en_cours": "An-dalana",
+    "aucun": "Tsy mbola misy fifaninanana misokatra. Miverena tsy ho ela!",
+    "termines": "Vita"
+  },
+  "concours_page": {
+    "echec_relecture": "Tsy afaka namaky indray ny fifaninanana.",
+    "titre_page": "{titre} | Fifaninanana | AfricanS",
+    "titre_page_defaut": "Fifaninanana | AfricanS",
+    "og_defaut": "Fifaninanana AfricanS",
+    "confirmer_retrait": "Hanaisotra ny sarinao amin'ity fifaninanana ity?",
+    "introuvable": "Tsy hita ity fifaninanana ity.",
+    "depots_jusqu": "Fandefasana hatramin'ny {date}",
+    "vote_jusqu": "Fifidianana hatramin'ny {date}",
+    "photos_publiees": "Tsy misy sary navoaka | Sary {n} navoaka | Sary {n} navoaka",
+    "annule_motif": "Nofoanana ity fifaninanana ity: {motif}.",
+    "annule": "Nofoanana ity fifaninanana ity.",
+    "recompense": "Nahazo ny valisoa noho ny fandraisana anjara ireo sary navoaka.",
+    "ma_photo": "Ny sariko",
+    "motif": "Antony: {motif}",
+    "remplacer": "Hanolo",
+    "plus_de_depot": "Tsy afaka mandefa sary intsony amin'ity fifaninanana ity ianao.",
+    "connexion_depot": "Midira mba handefasana ny sarinao.",
+    "reglement": "Fitsipika",
+    "connexion_vote": "Misokatra ny fifidianana: midira mba hifidy ireo sary.",
+    "se_connecter_voter": "Hiditra mba hifidy",
+    "classement": "Laharana",
+    "les_photos": "Ireo sary",
+    "anonymes": "Tsy fantatra ny anaran'ireo mpaka sary ary miova isaky ny fitsidihana ny filaharana mandra-pivoakan'ny valiny."
+  },
+  "confrontation": {
+    "plafond": "Efa nomenao avokoa ny vatom-pifidiananao.",
+    "toutes_vues": "Efa nofidinao avokoa ireo mpivady sary rehetra.",
+    "merci": "Misaotra! Miverena rehefa mikatona ny fifidianana mba hahitana ny podium.",
+    "question": "Iza amin'ireo sary ireo no tianao kokoa?",
+    "votes": "Tsy misy vato | Vato {n} | Vato {n}",
+    "sur": "amin'ny {max}",
+    "choisir_gauche": "Hifidy ny sary eo ankavia",
+    "choisir_droite": "Hifidy ny sary eo ankavanana",
+    "sans_legende": "Tsy misy fanazavana",
+    "je_prefere": "Ity no tiako kokoa",
+    "clavier": "Amin'ny fafana: ← ho an'ny sary eo ankavia, → ho an'ny eo ankavanana.",
+    "echec_chargement": "Tsy afaka nampakatra ny fifidianana.",
+    "echec_vote": "Tsy voatahiry ny vatom-pifidiananao."
+  },
+  "correction": {
+    "pays_attendu": "Ny firenena andrasana:",
+    "voir_origine": "Hijery ny votoaty niaviany",
+    "bonne": "Valiny marina",
+    "mauvaise": "Valiny diso",
+    "injouable": "Fitsapana nolalovana, tsy isaina",
+    "temps_ecoule": "Lany ny fotoana"
+  },
+  "decouverte": {
+    "titre": "Inona no atao hoe Hetsika?",
+    "sous_titre": "Hilalao, hianatra, hampandresy ny firenenao",
+    "intro": "Ny {activites} dia manova izay avoakan'ny sehatra (ohabolana, hevi-diso voamarina, takelaka firenena, fiteny) ho {epreuves}: fanontaniana iray, safidy vitsivitsy, fanazavana iray. Lalaovina ao anatin'ny fotoana voafetra izy ireo, irery, isan'andro na hifanandrina amin'ny namana iray.",
+    "activites": "Hetsika",
+    "epreuves": "fitsapana",
+    "rapporte_titre": "Izay azo avy aminy",
+    "rapporte": "Ny valiny marina tsirairay dia mitondra {score}, izay isaina ho anao sy ho an'ny firenenao ao amin'ny Championship. Ny zava-bitanao dia mahazo laza sy mari-pankasitrahana hita ao amin'ny mombamomba anao.",
+    "score_jeu": "isa amin'ny lalao",
+    "pas_engagement": "Tsy manome isa fandraisana anjara ny lalao ary tsy manova ny satanao amin'ny maha-mpikambana: ireo dia avy amin'ny Tiako, ny fizarana ary ny fanomezana voaray.",
+    "facons": {
+      "partie": {
+        "titre": "Lalao iray",
+        "texte": "Fitsapana folo ao amin'ny sampana iray, ao anatin'ny fotoana voafetra."
+      },
+      "defis": {
+        "titre": "Ireo fanamby",
+        "texte": "Ny fanamby androany sy ny an'ny herinandro: andian-dalao iray ihany ho an'ny rehetra, indray mandeha ihany no andramana."
+      },
+      "duels": {
+        "titre": "Ireo ady tokana",
+        "texte": "Hanohitra namana iray, tara na mivantana, amin'ny andian-dalao iray ihany."
+      },
+      "championship": {
+        "titre": "Ny Championship",
+        "texte": "Ny isanao no mampiakatra ny firenenao, isaky ny vanim-potoana, eo amin'ny sarintanin'i Afrika."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Hanolo ny sariko",
+    "deposer_titre": "Handefa ny sariko",
+    "photo_formats": "Sary (JPEG, PNG na WebP)",
+    "apercu_alt": "Topi-mason'ny sary nofidiana",
+    "choisissez": "Fidio sary nalainao ihany",
+    "legende": "Fanazavana",
+    "legende_placeholder": "Ny sakafon'ny renibeko, tany Kumasi",
+    "relecture": "Hovakian'ny ekipa ny sarinao alohan'ny hamoahana azy. Hampandrenesina ianao momba ny fanapahan-kevitra.",
+    "envoyer_relecture": "Handefa ho vakiana",
+    "deposer": "Handefa",
+    "echec": "Tsy lasa ny sarinao."
+  },
+  "duel_direct": {
+    "manche": "Fihodinana {rang} amin'ny {sur}",
+    "salle": "Efitranon'ny ady tokana",
+    "vous": "Ianao",
+    "deconnecte": "Toa tapaka ny fifandraisan'i {nom}. Raha tsy miverina ara-potoana izy, dia ianao no mandresy noho ny tsy fahatongavany.",
+    "depart_dans": "Fanombohana afaka",
+    "attente_de": "Miandry an'i {nom}…",
+    "commence": "Manomboka ny ady tokana raha vao samy tonga ianareo roa.",
+    "tous_deux": "Samy namaly ianareo roa: fanitsiana…",
+    "reponse_envoyee": "Lasa ny valiny. Miandry an'i {nom}…",
+    "deja_repondu": "Efa namaly i {nom}.",
+    "resultat_dans": "Valiny afaka {n} s",
+    "suivante_dans": "Fihodinana manaraka afaka {n} s",
+    "pas_de_reponse": "tsy nisy valiny",
+    "juste": "marina",
+    "faux": "diso",
+    "salle_muette": "Tsy mamaly ny efitrano: andrana vaovao afaka kelikely.",
+    "echec_reponse": "Tsy lasa ny valinao."
+  },
+  "duel_page": {
+    "votre_adversaire": "Ny mpifanandrina aminao",
+    "titre_page": "Ady tokana amin'i {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Ady tokana mivantana: miandry an'i {nom}. Manana minitra vitsivitsy izy hanekena.",
+      "direct_defie": "Manohitra anao mivantana i {nom}.",
+      "attente_reponse": "Miandry ny valin'i {nom}.",
+      "defie": "Manohitra anao i {nom}.",
+      "joue": "Efa nilalao ianao. Hivoaka ny valiny rehefa nilalao i {nom}, na rehefa tonga ny fe-potoana.",
+      "a_vous": "Anjaranao ny milalao."
+    },
+    "introuvable": "Tsy hita ity ady tokana ity.",
+    "duel": "Ady tokana",
+    "duel_contre": "Ady tokana amin'i {nom}",
+    "en_direct": "Mivantana",
+    "amical": "Ady tokana ara-pinamanana: tratra ny isan'ny ady tokana isaina androany, tsy mitondra na inona na inona ity.",
+    "annuler_defi": "Hanafoana ny fanamby",
+    "transformer": "Hanova ho ady tokana tara",
+    "reprendre_partie": "Hanohy ny lalaoko",
+    "jouer_partie": "Hilalao ny lalaoko",
+    "en_duree": "ao anatin'ny {duree}",
+    "pas_joue": "Tsy nilalao ara-potoana.",
+    "gain": "Mitondra {gain} isa ho anao ity ady tokana ity."
+  },
+  "fiche_pays": {
+    "pays": "Firenena",
+    "rang": "Laharana",
+    "score": "Isa",
+    "joueurs": "Mpilalao",
+    "aucun_joueur": "Tsy mbola misy mpilalao ho an'ity firenena ity: aoka ho ianao no voalohany hampiakatra azy.",
+    "jouer_sur": "Hilalao momba ity firenena ity",
+    "pas_assez": "Mbola tsy ampy ny fitsapana momba ity firenena ity ho an'ny lalao iray manontolo."
+  },
+  "galerie": {
+    "aucune": "Tsy mbola misy sary navoaka.",
+    "photo_alt": "Sarin'ny fifaninanana",
+    "hors_classement": "Ivelan'ny laharana",
+    "duels": "Tsy misy ady | Ady {n} | Ady {n}"
+  },
+  "hub": {
+    "titre_page": "Hetsika | AfricanS",
+    "echec_chargement": "Tsy afaka mampakatra ireo hetsika amin'izao fotoana izao.",
+    "sous_titre": "Milalaova, mianara, ampandreseo ny firenenao",
+    "serie_jours": "Andro 0 nisesy | Andro {n} nisesy | Andro {n} nisesy",
+    "duels_amis": "Ady tokana eo amin'ny namana",
+    "duels_attente": "Miandry anao ny {duels}. | Miandry anao ny {duels}. | Miandry anao ny {duels}.",
+    "duels": "Tsy misy ady tokana | Ady tokana {n} | Ady tokana {n}",
+    "duels_accroche": "Andian-dalao iray ihany, samy milalao amin'izay tiany: ny tsara indrindra no mandresy.",
+    "tout_classement": "Ny laharana manontolo",
+    "personne_saison": "Tsy mbola misy nahazo isa tamin'ity vanim-potoana ity. Aoka ho ianao no voalohany.",
+    "vous_etes": "Ianao no laharana {rang} miaraka amin'ny isa {score}.",
+    "choisissez_module": "Fidio ny sampana iray",
+    "une_partie": "Ny lalao iray dia andian-pitsapana ao anatin'ny fotoana voafetra. Mitondra isa amin'ny lalao ny valiny marina tsirairay.",
+    "bientot": "Hisokatra tsy ho ela ireo hetsika.",
+    "envoye_amical": "Lasa ny fanamby, ho ady tokana ara-pinamanana (tratra ny fetra androany)."
+  },
+  "invitation_duel": {
+    "titre": "Ady tokana mivantana",
+    "vous_defie": "Manohitra anao i {nom}, izao dieny izao, amin'ny fitsapana iray ihany.",
+    "plus_acceptable": "Tsy azo ekena intsony ity ady tokana ity."
+  },
+  "duel": {
+    "refuser": "Handa",
+    "accepter": "Hanaiky",
+    "membre": "Mpikambana",
+    "resultat": {
+      "nul": "Sahala",
+      "sans_vainqueur": "Tsy nisy mpandresy",
+      "gagne_forfait": "Nandresy noho ny tsy fahatongavan'ny mpanohitra",
+      "victoire": "Fandresena",
+      "perdu_forfait": "Resy noho ny tsy fahatongavana",
+      "defaite": "Faharesena",
+      "refuse": "Nolavina",
+      "annule": "Nofoanana",
+      "expire": "Lany andro"
+    }
+  },
+  "liste_duels": {
+    "amical": "ara-pinamanana, tsy misy tombony",
+    "en_direct": "mivantana",
+    "rejoindre_salle": "Hiditra ao amin'ny efitrano",
+    "reprendre": "Hanohy",
+    "jouer": "Hilalao",
+    "attente_reponse": "Miandry valiny",
+    "attente_jeu": "Miandry ny lalaony",
+    "groupes": {
+      "a_repondre": "Misy manohitra anao",
+      "a_jouer": "Anjaranao ny milalao",
+      "en_attente": "Miandry",
+      "termines": "Vita"
+    },
+    "aucun_termine": "Tsy mbola misy ady tokana vita.",
+    "plus_que": "{duree} sisa"
+  },
+  "mes_activites": {
+    "titre_page": "Ny hetsikako | AfricanS",
+    "cadre": {
+      "libre": "Lalao",
+      "entrainement": "Fanazaran-tena",
+      "defi": "Fanamby",
+      "duel": "Ady tokana"
+    },
+    "origine": {
+      "parties": "Lalao",
+      "defis": "Fanamby",
+      "duels": "Ady tokana"
+    },
+    "tous_modules": "Sampana rehetra",
+    "echec": "Tsy afaka mampakatra ny hetsikao amin'izao fotoana izao.",
+    "echec_historique": "Tsy afaka nampakatra ny tantara.",
+    "mon_compte": "Ny kaontiko",
+    "titre": "Ny hetsikako",
+    "intro": "Ny isanao amin'ny lalao, ny toeranao ao amin'ny Championship ary ny tantaran'ny lalaonao.",
+    "echec_court": "Tsy afaka nampakatra ny hetsikao.",
+    "voir_championship": "Hijery ny Championship",
+    "mes_distinctions": "Ny mari-pankasitrahana azoko",
+    "distinctions": "Mari-pankasitrahana",
+    "distinctions_texte": "Tsy mitondra isa izy ireo: asehony ao amin'ny mombamomba anao izay vitanao tamin'ny lalao.",
+    "pas_joue": "Mbola tsy nilalao ianao",
+    "pas_joue_texte": "Minitra vitsivitsy ny faharetan'ny lalao iray. Mitondra isa sy mampiakatra ny firenenao ny valiny marina tsirairay.",
+    "par_module": "Isaky ny sampana",
+    "aucun_module": "Tsy mbola misy isa amin'ny sampana.",
+    "par_origine": "Araka ny niaviany",
+    "primes": "Tsy mifandraika amin'ny sampana ireo tambin'ny fanamby sy ny ady tokana.",
+    "historique": "Tantara",
+    "interrompue": "tapaka",
+    "pages": "Pejin'ny tantara"
+  },
+  "mes_duels": {
+    "echec": "Tsy afaka nampakatra ny ady tokanao.",
+    "envoye": "Lasa ny fanamby.",
+    "envoye_amical": "Lasa ny fanamby. Tratranao ny isan'ny ady tokana isaina androany: ara-pinamanana ity, tsy misy tombony.",
+    "quotas": "Ady tokana {n} no voaisa androany amin'ny {plafond}; mihoatra izany, ara-pinamanana ny ady tokana. | Ady tokana {n} no voaisa androany amin'ny {plafond}; mihoatra izany, ara-pinamanana ny ady tokana. | Ady tokana {n} no voaisa androany amin'ny {plafond}; mihoatra izany, ara-pinamanana ny ady tokana."
+  },
+  "mes_participations": {
+    "titre": "Ny sariko amin'ny fifaninanana",
+    "motif": "antony: {motif}",
+    "place": "toerana",
+    "taux": "{taux}% amin'ny ady no voaresy"
+  },
+  "minuteur": {
+    "restantes": "Segondra 0 sisa | Segondra {n} sisa | Segondra {n} sisa",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Tsy afaka mampakatra ity sampana ity amin'izao fotoana izao.",
+    "echec_lancement": "Tsy afaka natomboka ny lalao.",
+    "ferme_titre": "Tsy misokatra ho an'ny lalao ity sampana ity",
+    "ferme_texte": "Tsy misy izy, na mikatona amin'izao fotoana izao ireo hetsika ao aminy.",
+    "voir_activites": "Hijery ireo hetsika",
+    "a_jouer": "Tsy misy fitsapana holalaovina. Fitsapana folo misesy no ao amin'ny lalao iray, samy ao anatin'ny fotoana voafetra. | Fitsapana {n} holalaovina. Fitsapana folo misesy no ao amin'ny lalao iray, samy ao anatin'ny fotoana voafetra. | Fitsapana {n} holalaovina. Fitsapana folo misesy no ao amin'ny lalao iray, samy ao anatin'ny fotoana voafetra.",
+    "preparation": "Fanomanana…",
+    "jouer_partie": "Hilalao lalao iray",
+    "retour_a": "Hiverina any amin'ny {module}",
+    "comment": "Ahoana no fiasany",
+    "regle_temps": "Ao anatin'ny fotoana voafetra ny fitsapana tsirairay. Raisina ho tsy fisian'ny valiny ny fotoana lany.",
+    "regle_correction": "Isaky ny avy mamaly ianao, dia hitanao ny valiny marina sy ny fanazavana azy.",
+    "regle_score": "Ny fitsapana iray dia tsy mitondra isa raha tsy amin'ny voalohany hamalianao azy.",
+    "tout_joue": "Efa nolalaovinao avokoa",
+    "entrainement_texte": "Efa novalianao avokoa ireo fitsapana rehetra ao amin'ity sampana ity. Afaka manomboka lalao {entrainement} ianao: mamerina fitsapana efa hita izy ary {aucun_score}.",
+    "entrainement": "fanazaran-tena",
+    "aucun_score": "tsy mitondra isa na inona na inona",
+    "plus_tard": "Any aoriana",
+    "s_entrainer": "Hanazatra tena"
+  },
+  "panneau_activites": {
+    "titre": "Hetsika",
+    "testez": "Andramo ny fahalalanao: tsy misy fitsapana miandry anao. | Andramo ny fahalalanao: fitsapana {n} no miandry anao. | Andramo ny fahalalanao: fitsapana {n} no miandry anao.",
+    "bientot": "Ho avy tsy ho ela ireo fitsapana ao amin'ity sampana ity.",
+    "jouer": "Hilalao"
+  },
+  "panneau_concours": {
+    "titre": "Fifaninanana"
+  },
+  "partie": {
+    "partie": "Lalao",
+    "echec_suivante": "Tsy afaka nampakatra ny fitsapana manaraka.",
+    "echec_reponse": "Tsy voatahiry ny valinao.",
+    "introuvable": "Tsy hita ity lalao ity.",
+    "epreuve_sur": "Fitsapana {rang} amin'ny {sur}",
+    "entrainement": "Fanazaran-tena, tsy misy isa",
+    "reprise": "Tsy nisy valiny ny fitsapana teo aloha: noraisina ho toy izany izy.",
+    "voir_bilan": "Hijery ny tatitra",
+    "suivante": "Fitsapana manaraka"
+  },
+  "podium": {
+    "titre": "Podium",
+    "alt_photo": "Sary laharana {rang}",
+    "jury": "Nofidin'ny mpitsara",
+    "taux": "{taux}% amin'ny ady {duels} no voaresy"
+  },
+  "proposer_duel": {
+    "titre": "Hanohitra namana iray",
+    "intro": "Andian-dalao iray ihany no lalaovinareo, samy amin'izay tiany. Mivoaka ny valiny rehefa samy nilalao ianareo roa.",
+    "qui": "Iza no hohitsahina?",
+    "chargement_amis": "Eo am-pakana ny namanao…",
+    "aucun_ami": "Namana ihany no azo hohitsahina, ary mbola tsy manana ianao.",
+    "trouver_membres": "Hitady mpikambana",
+    "ami_a_defier": "Namana hohitsahina",
+    "module": "Amin'ny sampana inona?",
+    "comment": "Ahoana?",
+    "lancer": "Handefa ny fanamby",
+    "modes": {
+      "differe": {
+        "titre": "Tara",
+        "detail": "samy milalao amin'izay tiany, ao anatin'ny 48 ora."
+      },
+      "direct": {
+        "titre": "Mivantana",
+        "detail": "amin'ny fotoana iray ihany, amin'ny fitsapana iray ihany. Manana minitra vitsivitsy ny namanao hanekena."
+      }
+    },
+    "echec": "Tsy lasa ny fanamby."
+  },
+  "regles_vote": {
+    "titre": "Ahoana no anapahana ny laharana?",
+    "paires": "Mahita sary roa indray mandeha ny mpifidy tsirairay, tsy misy ny anaran'ny mpaka sary, ary mifidy izay tiany kokoa. Tsy ny azy mihitsy, tsy mpivady sary iray ihany indroa mihitsy.",
+    "classement": "Arahina araka ny ampahan'ny ady nandresen'ny sary tsirairay ny laharana. Ny sary tsy dia naseho loatra dia apetraka aorian'ny hafa, ivelan'ny podium.",
+    "exclus": "Tsy isaina: ny vato avy amin'ny kaonty noforonina taorian'ny fisokafan'ny fifidianana, kaonty tsy voamarina ny adiresiny na kaonty naato, na koa vato nomena latsaky ny segondra iray taorian'ny fisehoan'ny mpivady sary.",
+    "decompte": "Tsy misy fanisana hita alohan'ny fanakatonana: na ny anao, na ny an'ny hafa."
+  },
+  "reponse_carte": {
+    "ou_liste": "Na fidio ao amin'ny lisitra",
+    "selectionnez": "Fidio ny firenena iray",
+    "vous_avez_designe": "notondroinao",
+    "votre_choix": "Ny safidinao:",
+    "touchez": "Tsindrio ny firenena iray eo amin'ny sarintany.",
+    "bulle_attendu": "Ny firenena andrasana",
+    "bulle_close": "Fitsapana mikatona",
+    "bulle_toucher": "Tsindrio hanondroana"
+  },
+  "reponse_ordre": {
+    "consigne": "Sintony ireo singa, na ampiasao ny zana-tsipika isaky ny andalana.",
+    "monter": "Hampiakatra {texte}",
+    "descendre": "Hampidina {texte}",
+    "valider": "Hanamarina ity filaharana ity"
+  },
+  "reponse_paires": {
+    "vous": "(ianao: {texte})",
+    "consigne": "Tsindrio ny singa iray eo ankavia, avy eo ny mifanandrify aminy eo ankavanana. Tsindrio ny mpivady iray mba hanafoanana azy.",
+    "elements": "Singa hampifanarahina",
+    "correspondants": "Mifanandrify",
+    "compte": "{n} / {total} mpivady",
+    "valider": "Hanamarina ireo mpivady"
+  },
+  "resultats_defi": {
+    "defi": "Fanamby",
+    "titre_jour": "Fanamby ny {jour}",
+    "titre_semaine": "Fanamby amin'ny herinandron'ny {jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "Tsy afaka natomboka ny fanamby.",
+    "introuvable": "Tsy hita ity fanamby ity.",
+    "participants": "Tsy misy mpandray anjara | Mpandray anjara {nb} | Mpandray anjara {nb}",
+    "se_termine": "mifarana afaka {duree}",
+    "votre_resultat": "Ny vokatrao: {resultat} ao anatin'ny {duree}, amin'ny mpandray anjara {n}. | Ny vokatrao: {resultat} ao anatin'ny {duree}, amin'ny mpandray anjara {n}. | Ny vokatrao: {resultat} ao anatin'ny {duree}, amin'ny mpandray anjara {n}.",
+    "classement": "Laharan'ny fanamby",
+    "personne": "Tsy mbola misy nahavita ity fanamby ity."
+  },
+  "resume_joueur": {
+    "score_total": "Isa totaly",
+    "saison": "Vanim-potoana",
+    "rang_saison": "Laharana amin'ny vanim-potoana",
+    "jours_suite": "Andro nisesy",
+    "vous_jouez_pour": "Milalao ho an'i {pays} ianao.",
+    "gain_fige": "Izay efa azonao dia mijanona ho an'ny firenena nisy anao tamin'izany.",
+    "aucun_pays": "Tsy misy firenena voalaza ao amin'ny mombamomba anao: tsy milalao ho an'ny firenena ianao ao amin'ny Championship.",
+    "completer_profil": "Hameno ny mombamomba ahy",
+    "aucune_saison": "Tsy misy vanim-potoana an-dalana: ampiana amin'ny totalinao ny isanao, tsy misy laharana."
+  },
+  "signaler_epreuve": {
+    "titre": "Hitatitra ity fitsapana ity",
+    "signalee": "Fitsapana voatatitra",
+    "merci": "Misaotra. Handinika ity fitsapana ity ny ekipa.",
+    "motifs": {
+      "reponse_erronee": "Diso ny valiny nomena ho marina",
+      "enonce_ambigu": "Manjavozavo na tsy voalaza tsara ny fanontaniana",
+      "contenu_deplace": "Tsy mety ny votoaty",
+      "autre": "Hafa"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Sary voatatitra",
+    "titre": "Hitatitra ity sary ity",
+    "signalee": "Voatatitra",
+    "motifs": {
+      "inapproprie": "Votoaty manafintohina na tsy mety",
+      "mineur": "Mampiseho zaza tsy ampy taona fantatra",
+      "hors_sujet": "Ivelan'ny lohahevitra",
+      "plagiat": "Sary tsy an'ilay nandefa azy",
+      "autre": "Antony hafa"
+    }
+  },
+  "signalement": {
+    "echec": "Tsy lasa ny fitaterana."
+  },
+  "tableau_classement": {
+    "vide": "Tsy mbola misy nahazo isa eto.",
+    "vous": "(ianao)"
+  }
+}

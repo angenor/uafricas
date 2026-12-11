@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Eetannde timmii",
+    "duel_joue": "Fijannde duwel mon fijaama",
+    "interrompue": "Fijannde taƴaama",
+    "terminee": "Fijannde timmii",
+    "prime_defi": "Skoor keɓaaɗo oo ina tawtori njeenaari timminde eetannde.",
+    "duel_rien": "E duwel, jaabawuuji waddataa hay huunde: ko battane duwel tan ɓuri.",
+    "entrainement": "Ɗum ekkitagol tan: waddataa skoor.",
+    "bonnes_reponses": "Jaabawuuji goongaaɗi",
+    "score_gagne": "Skoor keɓaaɗo",
+    "rang_championship": "On ngoni {rang} e Championship.",
+    "suffixe_premier": ".",
+    "detail_reponses": "Humpitooji jaabawuuji",
+    "classement_defi": "Ndaar tolnooje eetannde",
+    "retour_activites": "Rutto e golle fijo",
+    "retour_module": "Rutto e fannu",
+    "voir_duel": "Ndaar duwel",
+    "mes_duels": "Duwelji am",
+    "rejouer": "Fijo kadi",
+    "issue": {
+      "bonne": "jaabawol goongaangol",
+      "mauvaise": "jaabawol fennaangol",
+      "sans_reponse": "alaa jaabawol",
+      "injouable": "naamnal diwaangal"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Hare fotooji",
+    "photos": "alaa foto | foto {n} | fotooji {n}",
+    "dans_jours": "e nder balɗe {n}",
+    "dans_heures": "e nder {n} h",
+    "echeance_appel": "Neldugol haa woote, {delai}",
+    "echeance_vote": "Battane {delai}",
+    "jury_delibere": "Juri ina miijoo",
+    "resultats_publies": "Battane bayyinaama",
+    "annule": "Pooɗondiral firtaama"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Noddaango tawtoreede",
+      "vote": "Woote ina waɗa",
+      "deliberation": "Juri ina miijoo",
+      "resultats": "Battane",
+      "annule": "Firtaama"
+    },
+    "participation": {
+      "en_attente": "Ina fadaa ndaareede",
+      "publiee": "Bayyinaama",
+      "rejetee": "Salaama",
+      "retiree": "Ittaama",
+      "suspendue": "Darnaama sabu habruuji"
+    }
+  },
+  "defi": {
+    "du_jour": "Eetannde hannde",
+    "de_la_semaine": "Eetannde yontere"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Naamne {n} · ina timma e nder {reste}",
+    "termine": "Timmii: {resultat}, +{score} skoor.",
+    "meme_serie": "Naamne gooto e kala neɗɗo, etagol gootol tan.",
+    "reprendre": "Fuɗɗito",
+    "relever": "Jaɓ eetannde",
+    "voir_classement": "Ndaar tolnooje"
+  },
+  "duree": {
+    "terminee": "timmii",
+    "jours_heures": "{j} ñ {h} h",
+    "heures_minutes": "{h} h {m}",
+    "minutes": "{m} mn"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": ".",
+      "un": ".",
+      "deux": ".",
+      "trois": ".",
+      "autre": "."
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Nawigateer mon waawaa heɗitinde ndee taƴre sawtu.",
+    "media_erreur": "Ndee media loowataake.",
+    "passer": "Diw ngal naamnal"
+  },
+  "carte_module": {
+    "epreuves": "alaa naamnal | naamnal {n} | naamne {n}",
+    "bientot": "Ina wara ɓadaade"
+  },
+  "championship": {
+    "bulle_vide": "Alaa fijoowo tawo · ñoƴƴu ngam yiyde",
+    "bulle": "{rang} · {score} skoor · {joueurs}",
+    "joueurs": "alaa fijoowo | fijoowo {nb} | fijooɓe {nb}",
+    "onglet_membres": "Terɓe fof",
+    "onglet_pays": "Leyɗe",
+    "echec_classement": "Waawaaka loowde ɗee tolnooje jooni.",
+    "echec_championship": "Waawaaka loowde Championship jooni.",
+    "titre": "Championship Afirik fof",
+    "periode": "gila {debut} haa {fin}",
+    "terminee": "(timmii)",
+    "en_cours": "(ina waɗa)",
+    "aucune_saison": "Alaa sezoŋ jooni",
+    "aucune_saison_texte": "On mbaawii fijde: skoor mon ina ɓeydoo e ko njogiɗon fof. Ina limee e Championship so sezoŋ garoowo udditaama.",
+    "archive": "Alaa sezoŋ waɗoowo: ɗee tolnooje ko ɓooyɗe.",
+    "sans_pays": "Porfil mon hollirtaa leydi: on ngoni e tolnooje terɓe fof, kono on fijantaa leydi.",
+    "affichage": "Yiyannde",
+    "carte": "Karte",
+    "choisissez_pays": "Suɓee leydi ngam yiyde darnde mum, fijooɓe mum ɓurɓe, e fijande ndi.",
+    "score_pays": "Skoor leydi ko skoor fijooɓe mum ɓurɓe: leydi tokooso ina waawi ɓurde leydi mawndi.",
+    "aucun_joueur": "Alaa fijoowo tawo",
+    "votre_position": "Darnde mon",
+    "personne": "Alaa mo heɓi skoor e oo sezoŋ tawo. Fijee fijannde ngam uddit tolnooje.",
+    "pages": "Hello tolnooje",
+    "legende": "Firo maale"
+  },
+  "concours_en_cours": {
+    "titre": "Pooɗondiraaɗe waɗooje",
+    "tous": "Pooɗondiraaɗe fof",
+    "deposez": "neldu foto mon",
+    "votez": "woote"
+  },
+  "titre_page": "{titre} | Golle fijo | AfricanS",
+  "activites": "Golle fijo",
+  "concours_liste": {
+    "titre": "Pooɗondiraaɗe",
+    "echec": "Pooɗondiraaɗe ɗee loowaaki.",
+    "intro": "Neldee foto mon, ndeen taƴon hakkunde fotooji goɗɗi, ɗiɗi ɗiɗi, tawa on anndaa mo nanngi ɗi. Ko wooteeji renndo ɓee suɓata podiyom.",
+    "en_cours": "Ina waɗa",
+    "aucun": "Alaa pooɗondiral uddiɗngal jooni. Ruttee ɓadaade!",
+    "termines": "Timmuɗe"
+  },
+  "concours_page": {
+    "echec_relecture": "Pooɗondiral ngal loowitaaki.",
+    "titre_page": "{titre} | Pooɗondiral | AfricanS",
+    "titre_page_defaut": "Pooɗondiral | AfricanS",
+    "og_defaut": "Pooɗondiral AfricanS",
+    "confirmer_retrait": "Itta foto mon e ngal pooɗondiral?",
+    "introuvable": "Ngal pooɗondiral tawaaka.",
+    "depots_jusqu": "Neldugol haa {date}",
+    "vote_jusqu": "Woote haa {date}",
+    "photos_publiees": "alaa foto bayyinaande | foto {n} bayyinaama | fotooji {n} bayyinaama",
+    "annule_motif": "Ngal pooɗondiral firtaama: {motif}.",
+    "annule": "Ngal pooɗondiral firtaama.",
+    "recompense": "Fotooji bayyinaaɗi ɗii keɓii njeenaari tawtoreede.",
+    "ma_photo": "Foto am",
+    "motif": "Sabu: {motif}",
+    "remplacer": "Lomtin",
+    "plus_de_depot": "On mbaawaa neldude foto kadi e ngal pooɗondiral.",
+    "connexion_depot": "Naatee ngam neldude foto mon.",
+    "reglement": "Doosɗe",
+    "connexion_vote": "Woote uddiɗaama: naatee ngam taƴde hakkunde fotooji.",
+    "se_connecter_voter": "Naatu ngam woote",
+    "classement": "Tolnooje",
+    "les_photos": "Fotooji",
+    "anonymes": "Jeyɓe fotooji anndaaka, doggol ina waylee e yillaare kala haa battane."
+  },
+  "confrontation": {
+    "plafond": "On okkii wooteeji mon fof.",
+    "toutes_vues": "On taƴii hakkunde ɗiɗi ɗiɗi fof.",
+    "merci": "A jaaraama! Ruttee so woote uddaama ngam yiyde podiyom.",
+    "question": "Foto honde ɓuri welde on?",
+    "votes": "0 woote | woote {n} | wooteeji {n}",
+    "sur": "e {max}",
+    "choisir_gauche": "Suɓo foto nano",
+    "choisir_droite": "Suɓo foto ñaamo",
+    "sans_legende": "Alaa tiitoonde",
+    "je_prefere": "Mi ɓuri yiɗde",
+    "clavier": "E klawiye: ← ngam foto nano, → ngam foto ñaamo.",
+    "echec_chargement": "Woote loowaaki.",
+    "echec_vote": "Woote mon danndaaka."
+  },
+  "correction": {
+    "pays_attendu": "Leydi faddaandi:",
+    "voir_origine": "Ndaar ko iwdi",
+    "bonne": "Jaabawol goongaangol",
+    "mauvaise": "Jaabawol fennaangol",
+    "injouable": "Naamnal diwaangal, limataake",
+    "temps_ecoule": "Waktu gasii"
+  },
+  "decouverte": {
+    "titre": "Ko honɗum woni Golle fijo?",
+    "sous_titre": "Fijde, ekkitaade, ɓamtude leydi mon",
+    "intro": "{activites} ina mbayla ko platform oo bayyinata (balndi, miijooji tabbintinaaɗi, fiisuuji leydi, ɗemɗe) {epreuves} : naamnal, jaabawuuji seeɗa, firo. Ina fijee e waktu keeroowo, gooto, ñalawma kala walla e sehilaajo.",
+    "activites": "Golle fijo",
+    "epreuves": "naamne",
+    "rapporte_titre": "Ko ɗum waddata",
+    "rapporte": "Jaabawol goongaangol kala ina wadda {score}, limoowo ngam mon e leydi mon e Championship. Ko mbaɗɗon ina wadda on teddeengal e maandeeji yiyotooji e porfil mon.",
+    "score_jeu": "skoor fijo",
+    "pas_engagement": "Fijo okkataa keɓe ndimaagu, waylataa ngonka mon terɗo: keɓe ɗee ina iwa e Mi yiɗi, senndule e dokke heɓaaɗe.",
+    "facons": {
+      "partie": {
+        "titre": "Fijannde",
+        "texte": "Naamne sappo e fannu gooto, e waktu keeroowo."
+      },
+      "defis": {
+        "titre": "Eetanɗe",
+        "texte": "Eetannde hannde e eetannde yontere: naamne gooto e kala neɗɗo, etagol gootol tan."
+      },
+      "duels": {
+        "titre": "Duwelji",
+        "texte": "Eetu sehilaajo, e waktu mum walla jonta, e naamne gooto."
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "Skoor mon ina ɓamta leydi mon, sezoŋ e sezoŋ, e karte Afirik."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Lomtin foto am",
+    "deposer_titre": "Neldu foto am",
+    "photo_formats": "Foto (JPEG, PNG walla WebP)",
+    "apercu_alt": "Yiyannde foto suɓaande",
+    "choisissez": "Suɓee foto nde nanngɗon e hoore mon",
+    "legende": "Tiitoonde",
+    "legende_placeholder": "Ñamri maama am debbo, to Kumasi",
+    "relecture": "Foto mon ndaarete goomu oo hade bayyineede. Tintinte on ko taƴaa.",
+    "envoyer_relecture": "Neldu ngam ndaareede",
+    "deposer": "Neldu",
+    "echec": "Foto mon neldaaka."
+  },
+  "duel_direct": {
+    "manche": "Taƴre {rang} e {sur}",
+    "salle": "Suudu duwel",
+    "vous": "On",
+    "deconnecte": "{nom} ina sikkaa yaltii. So o ruttaaki e waktu, on poolan foorfe.",
+    "depart_dans": "Fuɗɗoode e nder",
+    "attente_de": "Ina fadaa {nom}…",
+    "commence": "Duwel ina fuɗɗoo so on ɗiɗo fof ngonii ɗoo.",
+    "tous_deux": "On ɗiɗo fof njaabii: ina feewnitoo…",
+    "reponse_envoyee": "Jaabawol neldaama. Ina fadaa {nom}…",
+    "deja_repondu": "{nom} jaabiima.",
+    "resultat_dans": "Battane e nder {n} s",
+    "suivante_dans": "Taƴre garoore e nder {n} s",
+    "pas_de_reponse": "alaa jaabawol",
+    "juste": "goonga",
+    "faux": "fenaande",
+    "salle_muette": "Suudu ndu jaabaaki: etagol keso e nder seeɗa.",
+    "echec_reponse": "Jaabawol mon neldaaka."
+  },
+  "duel_page": {
+    "votre_adversaire": "Kaɗoowo mon",
+    "titre_page": "Duwel e {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Duwel jonta: ina fadaa {nom}. O jogii hojomaaji seeɗa ngam jaɓde.",
+      "direct_defie": "{nom} ina eeta on jonta.",
+      "attente_reponse": "Ina fadaa jaabawol {nom}.",
+      "defie": "{nom} ina eeta on.",
+      "joue": "On fijii. Battane ina wara so {nom} fijii, walla so waktu gasii.",
+      "a_vous": "Ko on fijata jooni."
+    },
+    "introuvable": "Oo duwel tawaaka.",
+    "duel": "Duwel",
+    "duel_contre": "Duwel e {nom}",
+    "en_direct": "Jonta",
+    "amical": "Duwel sehilaaku: limoore duwelji limteteeji hannde yottaama, oo waddataa hay huunde.",
+    "annuler_defi": "Firtu eetannde",
+    "transformer": "Waylu ka duwel e waktu mum",
+    "reprendre_partie": "Fuɗɗito fijannde am",
+    "jouer_partie": "Fijo fijannde am",
+    "en_duree": "e nder {duree}",
+    "pas_joue": "Fijaani e waktu.",
+    "gain": "Oo duwel ina wadda on {gain} skoor."
+  },
+  "fiche_pays": {
+    "pays": "Leydi",
+    "rang": "Darnde",
+    "score": "Skoor",
+    "joueurs": "Fijooɓe",
+    "aucun_joueur": "Alaa fijoowo tawo e ndee leydi: wonee aranuɓe ɓamtude ndi.",
+    "jouer_sur": "Fijo e ndee leydi",
+    "pas_assez": "Naamne e ndee leydi ina ɗuuɗaani tawo ngam fijannde timmunde."
+  },
+  "galerie": {
+    "aucune": "Alaa foto bayyinaande jooni.",
+    "photo_alt": "Foto pooɗondiral",
+    "hors_classement": "Yaltii tolnooje",
+    "duels": "0 duwel | duwel {n} | duwelji {n}"
+  },
+  "hub": {
+    "titre_page": "Golle fijo | AfricanS",
+    "echec_chargement": "Waawaaka loowde golle fijo jooni.",
+    "sous_titre": "Fijee, ekkitee, ɓamtee leydi mon",
+    "serie_jours": "ñalawma 0 rewindiiɗo | ñalawma {n} rewindiiɗo | balɗe {n} rewindiiɗe",
+    "duels_amis": "Duwelji hakkunde sehilaaɓe",
+    "duels_attente": "{duels} ina fadi on. | {duels} ina fadi on. | {duels} ina fadi on.",
+    "duels": "0 duwel | duwel {n} | duwelji {n}",
+    "duels_accroche": "Naamne gooto, kala neɗɗo e waktu mum: ɓurɗo oo poolan.",
+    "tout_classement": "Tolnooje fof",
+    "personne_saison": "Alaa mo heɓi skoor e oo sezoŋ tawo. Wonee aranuɓe.",
+    "vous_etes": "On ngoni {rang} e {score} skoor.",
+    "choisissez_module": "Suɓo fannu",
+    "une_partie": "Fijannde ko naamne ɗe ɗoftondiri e waktu keeroowo. Jaabawol goongaangol kala ina wadda skoor fijo.",
+    "bientot": "Golle fijo ina uddita ɓadaade.",
+    "envoye_amical": "Eetannde neldaama, e duwel sehilaaku (keerol hannde yottaama)."
+  },
+  "invitation_duel": {
+    "titre": "Duwel jonta",
+    "vous_defie": "{nom} ina eeta on, jooni, e naamnal gootal.",
+    "plus_acceptable": "Oo duwel waawaa jaɓeede kadi."
+  },
+  "duel": {
+    "refuser": "Salo",
+    "accepter": "Jaɓ",
+    "membre": "Terɗo",
+    "resultat": {
+      "nul": "Fotondiral",
+      "sans_vainqueur": "Alaa poolɗo",
+      "gagne_forfait": "Poolaa e foorfe",
+      "victoire": "Poolgol",
+      "perdu_forfait": "Poolaa e foorfe",
+      "defaite": "Poolaagol",
+      "refuse": "Salaama",
+      "annule": "Firtaama",
+      "expire": "Gasii"
+    }
+  },
+  "liste_duels": {
+    "amical": "sehilaaku, alaa ko keɓaa",
+    "en_direct": "jonta",
+    "rejoindre_salle": "Tawto suudu",
+    "reprendre": "Fuɗɗito",
+    "jouer": "Fijo",
+    "attente_reponse": "Ina fadaa jaabawol",
+    "attente_jeu": "Ina fadaa fijo mum",
+    "groupes": {
+      "a_repondre": "Ina eetee on",
+      "a_jouer": "Ko on fijata",
+      "en_attente": "Ina fadaa",
+      "termines": "Timmuɗi"
+    },
+    "aucun_termine": "Alaa duwel timmuɗo jooni.",
+    "plus_que": "ko heddii {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Golle fijo am | AfricanS",
+    "cadre": {
+      "libre": "Fijannde",
+      "entrainement": "Ekkitagol",
+      "defi": "Eetannde",
+      "duel": "Duwel"
+    },
+    "origine": {
+      "parties": "Fijanɗe",
+      "defis": "Eetanɗe",
+      "duels": "Duwelji"
+    },
+    "tous_modules": "Fannuuji fof",
+    "echec": "Waawaaka loowde golle fijo mon jooni.",
+    "echec_historique": "Waawaaka loowde taariki.",
+    "mon_compte": "Konte am",
+    "titre": "Golle fijo am",
+    "intro": "Skoor fijo mon, darnde mon e Championship e taariki fijanɗe mon.",
+    "echec_court": "Waawaaka loowde golle fijo mon.",
+    "voir_championship": "Ndaar Championship",
+    "mes_distinctions": "Maandeeji teddeengal am",
+    "distinctions": "Maandeeji teddeengal",
+    "distinctions_texte": "Ɗi waddataa keɓe: ɗi ina kolla ko mbaɗɗon e fijo, e porfil mon.",
+    "pas_joue": "On fijaani tawo",
+    "pas_joue_texte": "Fijannde ina juuta hojomaaji seeɗa. Jaabawol goongaangol kala ina wadda skoor e ɓamta leydi mon.",
+    "par_module": "E fannu kala",
+    "aucun_module": "Alaa skoor fannu tawo.",
+    "par_origine": "E iwdi kala",
+    "primes": "Njeenaaje eetanɗe e duwelji jowitaaki e fannu.",
+    "historique": "Taariki",
+    "interrompue": "taƴaama",
+    "pages": "Hello taariki"
+  },
+  "mes_duels": {
+    "echec": "Waawaaka loowde duwelji mon.",
+    "envoye": "Eetannde neldaama.",
+    "envoye_amical": "Eetannde neldaama. On njottii limoore duwelji limteteeji hannde: oo wonte sehilaaku, alaa ko keɓaa.",
+    "quotas": "Duwel {n} limaama hannde e {plafond} ; ɓuri ɗum, duwelji ngonata sehilaaku. | Duwel {n} limaama hannde e {plafond} ; ɓuri ɗum, duwelji ngonata sehilaaku. | Duwelji {n} limaama hannde e {plafond} ; ɓuri ɗum, duwelji ngonata sehilaaku."
+  },
+  "mes_participations": {
+    "titre": "Fotooji pooɗondiral am",
+    "motif": "sabu: {motif}",
+    "place": "darnde",
+    "taux": "{taux} % duwelji poolaaɗi"
+  },
+  "minuteur": {
+    "restantes": "0 segoŋ heddiiɗo | segoŋ {n} heddiiɗo | segoŋɗi {n} heddiiɗi",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Waawaaka loowde ngoo fannu jooni.",
+    "echec_lancement": "Fijannde fuɗɗaaki.",
+    "ferme_titre": "Ngoo fannu udditaaki ngam fijo",
+    "ferme_texte": "Ngo woodaa, walla golle fijo mum uddaama jooni.",
+    "voir_activites": "Ndaar golle fijo",
+    "a_jouer": "Alaa naamnal fijeteengal. Fijannde ina rewna naamne sappo, kala e waktu keeroowo. | Naamnal {n} fijeteengal. Fijannde ina rewna naamne sappo, kala e waktu keeroowo. | Naamne {n} fijeteeɗe. Fijannde ina rewna naamne sappo, kala e waktu keeroowo.",
+    "preparation": "Ina hebboo…",
+    "jouer_partie": "Fijo fijannde",
+    "retour_a": "Rutto e {module}",
+    "comment": "No ɗum gollirta",
+    "regle_temps": "Naamnal kala ina e waktu keeroowo. Waktu gasɗo ina limee no alaa jaabawol.",
+    "regle_correction": "Caggal jaabawol kala, on njiyan jaabawol goongaangol e firo mum.",
+    "regle_score": "Naamnal waddataa skoor si wonaa laawol arano ngol njaabotoɗon ngal.",
+    "tout_joue": "On fijii fof",
+    "entrainement_texte": "On njaabii naamne ngoo fannu fof. On mbaawii fuɗɗaade fijannde {entrainement} : ina rutta naamne njiyɗon e {aucun_score}.",
+    "entrainement": "ekkitagol",
+    "aucun_score": "waddataa hay skoor",
+    "plus_tard": "Caggal",
+    "s_entrainer": "Ekkito"
+  },
+  "panneau_activites": {
+    "titre": "Golle fijo",
+    "testez": "Eetee ganndal mon: alaa naamnal fadiingal on. | Eetee ganndal mon: naamnal {n} ina fadi on. | Eetee ganndal mon: naamne {n} ina padi on.",
+    "bientot": "Naamne ngoo fannu ina ngara ɓadaade.",
+    "jouer": "Fijo"
+  },
+  "panneau_concours": {
+    "titre": "Pooɗondiraaɗe"
+  },
+  "partie": {
+    "partie": "Fijannde",
+    "echec_suivante": "Waawaaka loowde naamnal garoowal.",
+    "echec_reponse": "Jaabawol mon danndaaka.",
+    "introuvable": "Ndee fijannde tawaaka.",
+    "epreuve_sur": "Naamnal {rang} e {sur}",
+    "entrainement": "Ekkitagol, alaa skoor",
+    "reprise": "Naamnal ɓennungal ngal jaabaaka: limaama no ɗuum.",
+    "voir_bilan": "Ndaar battane",
+    "suivante": "Naamnal garoowal"
+  },
+  "podium": {
+    "titre": "Podiyom",
+    "alt_photo": "Foto darnde {rang}",
+    "jury": "Suɓaande juri",
+    "taux": "{taux} % duwelji poolaaɗi e {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Eetu sehilaajo",
+    "intro": "On fijan naamne gooto, kala neɗɗo e waktu mum. Battane ina wara so on ɗiɗo fof fijii.",
+    "qui": "Hol mo eetoto?",
+    "chargement_amis": "Ina loowa sehilaaɓe mon…",
+    "aucun_ami": "Eetetaake si wonaa sehilaajo, on njogaa sehilaajo tawo.",
+    "trouver_membres": "Tawu terɓe",
+    "ami_a_defier": "Sehilaajo eeteteeɗo",
+    "module": "E fannu honɗo?",
+    "comment": "No honno?",
+    "lancer": "Fuɗɗo eetannde",
+    "modes": {
+      "differe": {
+        "titre": "E waktu mum",
+        "detail": "kala neɗɗo ina fija e waktu mum, e nder waktuuji 48."
+      },
+      "direct": {
+        "titre": "Jonta",
+        "detail": "e waktu gooto, e naamnal gootal. Sehilaajo mon ina jogii hojomaaji seeɗa ngam jaɓde."
+      }
+    },
+    "echec": "Eetannde neldaaka."
+  },
+  "regles_vote": {
+    "titre": "No tolnooje taƴortee?",
+    "paires": "Wootoowo kala ina yiya fotooji ɗiɗi e waktu gooto, tawa jeyɓe mum anndaaka, o suɓa ndee ɓurnde welde mo. Abada nde mum, abada ɗiɗi gooto laabi ɗiɗi.",
+    "classement": "Tolnooje ina rewa limoore duwelji ɗi foto kala poolii. Foto nde hollaaka no feewi ina tolnee caggal goɗɗi, yaltii podiyom.",
+    "exclus": "Limataake: wooteeji konte tagaaɗo caggal udditgol woote, konte mo adires mum tabbintinaaka walla konte darnaaɗo, walla woote okkaaɗo hade segoŋ gooto caggal yiyngol ɗiɗi ɗii.",
+    "decompte": "Alaa limoore yiyoteende hade uddugol: wonaa nde mon, wonaa nde goɗɓe."
+  },
+  "reponse_carte": {
+    "ou_liste": "Walla suɓo e doggol",
+    "selectionnez": "Suɓo leydi",
+    "vous_avez_designe": "on kolliri",
+    "votre_choix": "Suɓannde mon:",
+    "touchez": "Meemu leydi e karte.",
+    "bulle_attendu": "Leydi faddaandi",
+    "bulle_close": "Naamnal uddaama",
+    "bulle_toucher": "Meemu ngam hollirde"
+  },
+  "reponse_ordre": {
+    "consigne": "Dirtin geɗe ɗee, walla huutoro tummbe dowri kala.",
+    "monter": "Ƴeeŋtin {texte}",
+    "descendre": "Jippin {texte}",
+    "valider": "Jaɓ ndee toggoode"
+  },
+  "reponse_paires": {
+    "vous": "(on: {texte})",
+    "consigne": "Meemu geɗal nano, ndeen fottuɗo mum ñaamo. Meemu ɗiɗi ngam seerndude ɗi.",
+    "elements": "Geɗe fottinteeɗe",
+    "correspondants": "Fottuɗi",
+    "compte": "{n} / {total} ɗiɗi",
+    "valider": "Jaɓ ɗiɗi ɗii"
+  },
+  "resultats_defi": {
+    "defi": "Eetannde",
+    "titre_jour": "Eetannde {jour}",
+    "titre_semaine": "Eetannde yontere {jour}",
+    "duree_min": "{m} mn {s}",
+    "echec_lancement": "Eetannde fuɗɗaaki.",
+    "introuvable": "Ndee eetannde tawaaka.",
+    "participants": "alaa tawtoraaɗo | tawtoraaɗo {nb} | tawtoraaɓe {nb}",
+    "se_termine": "ina timma e nder {duree}",
+    "votre_resultat": "Battane mon: {resultat} e nder {duree}, e tawtoraaɗo {n}. | Battane mon: {resultat} e nder {duree}, e tawtoraaɗo {n}. | Battane mon: {resultat} e nder {duree}, e tawtoraaɓe {n}.",
+    "classement": "Tolnooje eetannde",
+    "personne": "Alaa mo timmini ndee eetannde tawo."
+  },
+  "resume_joueur": {
+    "score_total": "Skoor fof",
+    "saison": "Sezoŋ",
+    "rang_saison": "Darnde sezoŋ",
+    "jours_suite": "Balɗe rewindiiɗe",
+    "vous_jouez_pour": "On ina fijana {pays}.",
+    "gain_fige": "Ko keɓɗon fof ina heddoo e leydi ndi njogonnoɗon ndeen.",
+    "aucun_pays": "Porfil mon hollirtaa leydi: on fijantaa leydi e Championship.",
+    "completer_profil": "Timmin porfil am",
+    "aucune_saison": "Alaa sezoŋ waɗoowo: skoor mon ina ɓeydoo e ko njogiɗon fof, tawa alaa tolnooje."
+  },
+  "signaler_epreuve": {
+    "titre": "Habru ngal naamnal",
+    "signalee": "Naamnal habraama",
+    "merci": "A jaaraama. Goomu oo ndaarete ngal naamnal.",
+    "motifs": {
+      "reponse_erronee": "Jaabawol hollaangol goonga ko fenaande",
+      "enonce_ambigu": "Naamnal ngal laaɓaani walla winndaaka no haanirta",
+      "contenu_deplace": "Ko woni e mum fottaani",
+      "autre": "Goɗɗum"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Foto habraama",
+    "titre": "Habru ndee foto",
+    "signalee": "Habraama",
+    "motifs": {
+      "inapproprie": "Ko jiiɓi walla ko fottaani",
+      "mineur": "Ina hollira cukalel anndireteengel",
+      "hors_sujet": "Yaltii e haala kaa",
+      "plagiat": "Foto nde wonaa jeyɗo mum nanngi",
+      "autre": "Sabu goɗɗo"
+    }
+  },
+  "signalement": {
+    "echec": "Habrugol neldaaka."
+  },
+  "tableau_classement": {
+    "vide": "Alaa mo heɓi skoor ɗoo tawo.",
+    "vous": "(on)"
+  }
+}

@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Institi ya inivɛrsite mpo na bokoli ya Afrika",
+    "intro": "{nom} efungoli nzela ya boteyami ya likolo ya malamu mpo na Bafrika nyonso, esika nyonso bazali na mokili. Institi ezali kopalanganisa {formations} na ntina ya makambo oyo ezali na ntina mpo na bokoli ya kontina mpe bolendisi ya boyangeli na yango.",
+    "formations_masse": "mateya mpo na bato ebele",
+    "vision_titre": "Emoneli na biso",
+    "vision_texte": "Kokoma ndakisa ya boteyami na nzela ya numerique na Afrika, na kotonga ekulu kati na bibongiseli ya malamu ya boteyami ya kontina mpe bayekoli ya diaspora.",
+    "valeurs_titre": "Mitindo na biso",
+    "valeurs": {
+      "excellence": "Boleki malamu na boteyami",
+      "accessibilite": "Nzela efungwami mpo na bato nyonso",
+      "innovation": "Biloko ya sika na boteyami",
+      "collaboration": "Boyokani ya Afrika mobimba",
+      "durable": "Bokoli ya kowumela",
+      "integrite": "Bosembo mpe polele"
+    },
+    "impact_titre": "Bopusi na biso",
+    "impact_texte": "Kopesa nzela na bayekoli nkoto na nkoto mpo na kozwa boteyami ya malamu, mpe na bongo kosalisa na bokoli ya makoki mpe na mbongwana ya numerique ya Afrika."
+  },
+  "presentation": {
+    "sous_titre": "Inivɛrsite ya numerique mpo na bokoli ya Afrika",
+    "intro": "{nom} ezali inivɛrsite ya Afrika mobimba na internet oyo etiaka mateya {portee}. Epalanganisaka na bonene bateya, baprogramɛ mpe ba atelier oyo ebongisami mpo na mikakatano minene ya kontina, mpo na kolendisa makoki ya bana mboka, ya basali mpe ya bibongiseli : mpe kofungola nzela ya malamu ya mosala mpe ya kolonga.",
+    "portee": "na maboko ya bato nyonso",
+    "que_faire": "Oyo bokoki kosala kuna",
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kokolisa makoki na bonene na Afrika, kobongisa makoki ya kozwa mosala mpe ya kosala malamu, mpe kolendisa makoki ya bibongiseli ya Afrika.",
+    "compris": "Nasosoli",
+    "fonctionnalites": {
+      "former_titre": "Koyekola na internet",
+      "former_texte": "Bateya ebongisami na bitapi mpe na mateya, na lombangu na bino, na botaleli ya bokoli na bino.",
+      "competences_titre": "Kokolisa makoki",
+      "competences_texte": "Boyangeli, biloko ya sika, IA, bokeli mombongo, bokoli ya nkita mpe ya bomoi ya bato."
+    },
+    "outils": {
+      "elearning": "Esika ya e-learning",
+      "inscription": "Komikomisa na mateya",
+      "suivi": "Botaleli ya bokoli"
+    }
+  },
+  "formation": {
+    "type_defaut": "Mateya",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Atelier",
+      "concertation": "Bokutani ya lisolo",
+      "grand_public": "Mateya mpo na bato nyonso"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Komikomisa efungwami",
+      "complet": "Etondi",
+      "en_cours": "Ezali kosalema",
+      "termine": "Esili",
+      "annule": "Etikami",
+      "programme": "Ebongisami",
+      "suspendu": "Etelemisami"
+    },
+    "prochainement": "Ekoya noki",
+    "formats": {
+      "en_ligne": "Na internet",
+      "presentiel": "Na nzoto",
+      "hybride": "Ndenge mibale"
+    },
+    "formateur": "Moteyi",
+    "debut": "Ebandeli",
+    "places": "Bisika",
+    "inscrits_sur": "{inscrits}/{places} bamikomisi"
+  },
+  "filtres": {
+    "titre": "Kopona mateya",
+    "type": "Lolenge ya mateya",
+    "statut": "Ezalela",
+    "reinitialiser": "Kolongola maponi"
+  },
+  "faculte": {
+    "ecole_partenaire": "Eteyelo moninga",
+    "licences": "lisansi moko te | lisansi {n} | lisansi {n}",
+    "masters": "masta moko te | masta {n} | masta {n}",
+    "doctorats": "dokotora moko te | dokotora {n} | dokotora {n}",
+    "certificats": "sɛtifika moko te | sɛtifika {n} | sɛtifika {n}",
+    "interesses": "moto {n} alingi | moto {n} alingi | bato {n} balingi",
+    "manifester_interet": "Komonisa mposa na ngai",
+    "erreur_chargement": "Ekoki te kozwa fakilte oyo sikoyo.",
+    "meta_titre": "Fakilte | Muniversa",
+    "libelle": "Fakilte",
+    "programmes": {
+      "licences": "Lisansi",
+      "masters": "Masta",
+      "doctorats": "Dokotora",
+      "certificats": "Sɛtifika"
+    },
+    "non_chargee": "Fakilte oyo ekokaki kozwama te",
+    "introuvable": "Fakilte emonani te",
+    "introuvable_texte": "Fakilte oyo bozali koluka ezali te to ezali lisusu moninga te.",
+    "retour": "Kozonga na bafakilte",
+    "a_propos": "Na ntina na yango",
+    "programmes_proposes": "Baprogramɛ oyo epesami",
+    "points_forts": "Makasi na yango",
+    "domaines": "Bitape ya boyekoli",
+    "site": "Site ya eteyelo",
+    "conditions": "Masengi ya kokota",
+    "diplome_minimum": "Diplome ya moke",
+    "langues_enseignement": "Nkota ya boteyami",
+    "frais_annuels": "Mbongo ya mobu",
+    "frais_fourchette": "{min} kino {max} FCFA",
+    "bourses": "Babourse ekoki kozwama",
+    "periodes": "Ntango ya komikomisa",
+    "effectifs": "Motango ya bayekoli",
+    "inscrits_total": "Bamikomisi nyonso",
+    "cette_annee": "Mobu oyo",
+    "candidater": "Kotinda bosenga"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Programɛ ya mateya",
+    "chapitres": "etapi moko te | etapi {n} | bitapi {n}",
+    "lecons": "liteya moko te | liteya {n} | mateya {n}",
+    "vide": "Programɛ ya mozindo ya mateya oyo ekoya noki.",
+    "ma_progression": "Bokoli na ngai",
+    "progression": "{faites}/{total} mateya · {pct} %",
+    "reserve_titre": "Makambo mpo na bato oyo bamikomisi kaka",
+    "reserve_texte": "Bomikomisa ofele mpo na kozwa bavideo, bisaleli mpe biloko ya liteya moko na moko.",
+    "inscrire_acceder": "Komikomisa mpo na kokota",
+    "chapitre_n": "Etapi {n}.",
+    "document": "Mokanda",
+    "video_lecon": "Video ya liteya",
+    "telecharger_document": "Kokitisa mokanda",
+    "lecon_terminee": "Liteya esili",
+    "marquer_terminee": "Kotia elembo ete esili"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa : Institi ya inivɛrsite mpo na bokoli ya Afrika | AfricanS",
+    "meta_description": "Kopalanganisa mateya mpo na bato ebele na ntina ya makambo ya bokoli mpe ya boyangeli na Afrika.",
+    "sections": {
+      "facultes_titre": "Bafakilte",
+      "facultes_description": "Bomona bafakilte baninga na biso mpe baprogramɛ na bango ya malamu.",
+      "facultes_action": "Kotala bafakilte",
+      "formations_titre": "Mateya",
+      "formations_description": "MOOC, ba atelier mpe bokutani ya lisolo mpo na kokolisa makoki na bino."
+    },
+    "voir_formations": "Komona mateya",
+    "aide": "Muniversa ezali nini ?",
+    "a_venir": "Mateya oyo ekoya",
+    "inscrits": "moto {n} amikomisi | moto {n} amikomisi | bato {n} bamikomisi",
+    "aucune_titre": "Mateya moko te ekoya mpo na sikoyo",
+    "aucune_texte": "Mateya oyo ekoya ekomonana awa soki kaka efungwami.",
+    "stats": {
+      "titre": "Mitango",
+      "facultes": "Bafakilte baninga",
+      "formations": "Mateya oyo ezali",
+      "apprenants": "Bayekoli oyo bamikomisi",
+      "territoires": "Bituka oyo ezali"
+    }
+  },
+  "formations": {
+    "titre": "Mateya oyo ezali",
+    "sous_titre": "MOOC, CLOM, ba atelier mpe bokutani ya lisolo mpo na kokolisa makoki na bino",
+    "compteur": "mateya moko te | mateya {n} | mateya {n}",
+    "rechercher": "Koluka mateya",
+    "recherche_placeholder": "Kombo, moteyi, liloba ya ntina…",
+    "trier_par": "Kotia na molongo na",
+    "aucune_critere": "Mateya moko te ekokani na maponi na bino",
+    "aucune_programmee": "Mateya moko te ebongisami mpo na sikoyo",
+    "filtres": "Maponi",
+    "aussi": "Lisusu na Muniversa",
+    "mon_espace": "Esika na ngai",
+    "africalive": "Africalive",
+    "inscription_titre": "Komikomisa na mateya",
+    "inscription_confirmer": "Bolingi komikomisa na {titre}.",
+    "inscription_en_cours": "Komikomisa…",
+    "meta_titre": "Mateya | Muniversa",
+    "inscription_reussie": "Bomikomisi malamu !",
+    "inscription_erreur": "Libunga na ntango ya komikomisa. Botala soki bokoti na kɔnti na bino."
+  },
+  "detail": {
+    "introuvable_titre": "Mateya emonani te",
+    "introuvable_texte": "Mateya oyo ezali te to epesamaka lisusu te.",
+    "retour": "Kozonga na mateya",
+    "objectif": "Mokano",
+    "objectif_vide": "Mikano ya mateya oyo ekolimbolama noki.",
+    "presentation": "Bolakisi",
+    "prerequis": "Oyo esengeli liboso",
+    "intervenants": "Bateyi",
+    "responsable": "Mokambi ya mateya",
+    "autres_intervenants": "Bateyi mosusu bakoki koyebisama liboso ya ebandeli.",
+    "inscription": "Komikomisa",
+    "acces_en_ligne": "Kokota na internet",
+    "inscrit": "Bomikomisi",
+    "fin": "Nsuka",
+    "format": "Lolenge",
+    "ville": "Engumba",
+    "certifiante": "Epesaka sɛtifika",
+    "evaluation_finale": "Komekama ya nsuka"
+  },
+  "facultes": {
+    "meta_titre": "Bafakilte baninga | Muniversa",
+    "titre": "Bafakilte baninga na biso",
+    "sous_titre": "Bafakilte oyo esalaka elongo na Muniversa mpo na bolongi na bino na boyekoli",
+    "compteur": "fakilte moko te | fakilte {n} | bafakilte {n}",
+    "inscriptions_fermees": "Komikomisa ekangami",
+    "aucune": "Fakilte moninga moko te mpo na sikoyo",
+    "aucune_critere": "Fakilte moko te ekokani na maponi na bino",
+    "recherche_placeholder": "Kombo, sigle, etape…",
+    "domaine": "Etape ya boyekoli",
+    "tous_domaines": "Bitape nyonso",
+    "type_etablissement": "Lolenge ya eteyelo",
+    "tous_types": "Ndenge nyonso",
+    "public": "Ya leta",
+    "prive": "Ya moto ye moko",
+    "ouvertes_uniquement": "Oyo komikomisa efungwami kaka",
+    "interet_pour": "Bozali komonisa mposa na bino mpo na {titre}.",
+    "candidature_fermee": "Kotinda bosenga na internet efungwami naino te. Na ntango oyo, bosolola mbala moko na eteyelo moninga.",
+    "erreur_liste": "Libunga na ntango ya kozwa bafakilte",
+    "erreur_introuvable": "Fakilte emonani te",
+    "erreur_detail": "Libunga na ntango ya kozwa fakilte"
+  },
+  "mon_espace": {
+    "titre": "Esika na ngai INUDA",
+    "sous_titre": "Bolanda nzela na bino ya mateya",
+    "mes_inscriptions": "Bomikomisi na ngai",
+    "gerer": "Bobongisa mateya na bino mpe bolanda bokoli na bino",
+    "retour": "Kozonga na INUDA",
+    "stats": {
+      "suivies": "Mateya oyo bozali kolanda",
+      "terminees": "Esili"
+    },
+    "statuts": {
+      "en_cours": "Ezali kosalema",
+      "terminee": "Esili",
+      "non_commencee": "Ebandi naino te"
+    },
+    "demo_titre": "Ndenge ya komonisa",
+    "demo_texte": "Lokasa oyo ezali komonisa makambo ya ndakisa. Bokota mpo na komona bomikomisi na bino ya solo mpe kolanda bokoli na bino.",
+    "recherche_placeholder": "Koluka mateya...",
+    "tous_statuts": "Bizalela nyonso",
+    "progression": "Bokoli",
+    "inscrit_le": "Amikomisi na {date}",
+    "heures_estimees": "ngonga {n} na motuya",
+    "certificat": "Sɛtifika",
+    "aucune": "Bomikomisi moko te emonani",
+    "decouvrir": "Koyeba mateya",
+    "meta_titre": "Esika na ngai - INUDA",
+    "fil_universite": "Inivɛrsite",
+    "fil_mon_espace": "Esika na ngai"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "BadGoodhabits ezali nini ?",
+      "erreur_chargement": "Ekoki te kozwa masalisi",
+      "feliciter": "Kokumisa",
+      "gravite": "Bozito",
+      "impact": "Bopusi",
+      "impact_niveau": "Bopusi {niveau}",
+      "meta_description": "Kofunda bizaleli ya mabe mpe kokumisa misala ya malamu.",
+      "meta_titre": "BadGoodhabits : Boyangeli ya bana mboka | AfricanS",
+      "preuve": "Elembeteli",
+      "sous_titre": "Kofunda bizaleli ya mabe mpe kokumisa misala ya malamu",
+      "vide": "Masalisi oyo epanzami ekomonana awa."
+    },
+    "compteurs": {
+      "felicitations": "bokumisi {n} | bokumisi {n} | bokumisi {n}",
+      "likes": "like {n} | like {n} | ba like {n}",
+      "soutiens": "lisungi {n} | lisungi {n} | masungi {n}"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Bosala buku ya bizaleli ya malamu oyo ekoki kosalema lisusu.",
+            "titre": "Kobomba misala ya malamu"
+          },
+          "partager": {
+            "texte": "Bopalanganisa masalisi na efelo ya lisanga mpo bato bayeba yango.",
+            "titre": "Kokabola mingi"
+          },
+          "signaler": {
+            "texte": "Bokoma bizaleli ya mabe elongo na bilembeteli (bafoto, mikanda PDF).",
+            "titre": "Kofunda oyo ezali kobebisa"
+          },
+          "valoriser": {
+            "texte": "Bomonisa misala ya ndakisa mpe oyo epesaka makanisi.",
+            "titre": "Kopesa motuya na oyo eleki malamu"
+          }
+        },
+        "intro": "Misala na biso ya mokolo na mokolo ezali kosala Afrika ya lobi ekoya. {marque} ezali esika ya bana mboka mpo na {bonnes} mpe {nuit} na bolamu ya bato nyonso, na nzela ya makambo oyo ekoki kotalelama : mpo na kokolisa elongo bomikumbi, polele mpe bana mboka oyo basalaka.",
+        "intro_bonnes": "komonisa bizaleli ya malamu",
+        "intro_nuit": "kofunda oyo ezali kobebisa",
+        "objectif": "Kolendisa bizaleli ya bana mboka malamu mpe bomikumbi, kotombola polele mpe kopesa biyano, mpe kopalanganisa bandakisa ya malamu oyo epesaka makanisi na bato ebele.",
+        "outils": {
+          "gravite": "Bozito & bopusi",
+          "partage": "Bokaboli na lisanga",
+          "photos": "Bafoto & mikanda (PDF)",
+          "signalements": "Bofundi elongo na bilembeteli"
+        },
+        "sous_titre": "Kofunda oyo ezali kobebisa, kokumisa oyo epesaka makanisi"
+      },
+      "commun": {
+        "faire": "Oyo bokoki kosala kuna",
+        "notre_objectif": "Mokano na biso",
+        "outils": "Bisaleli oyo bozali na yango"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Bobongisa botaleli moko na moko na biteni mibale : likanisi ya mabe mpe solo.",
+            "titre": "Kopanza botaleli"
+          },
+          "reagir": {
+            "texte": "Bolinga biteni, boyanola na emoji mpe bofunda makambo ya lokuta.",
+            "titre": "Koyanola & kofunda"
+          },
+          "sources": {
+            "texte": "Bolakisa esika makambo euti mpe bobakisa elembeteli (foto to PDF).",
+            "titre": "Kozonga na esika euti"
+          },
+          "verifier": {
+            "texte": "Botala malamu mikanda, bilili, bavideo mpe maloba ya nzela, elongo na bato mosusu.",
+            "titre": "Kotalela elongo"
+          }
+        },
+        "intro": "Na internet, makanisi mingi ya kala mpe nsango ya lokuta ezali kotambola na ntina ya Afrika. {marque} ezali esika oyo totalelaka {ensemble} makambo oyo ezali kotambola, mikanda, bilili, bavideo, maloba ya nzela, mpo na kokabola solo na lokuta mpe koyebisa Afrika {fiable}.",
+        "intro_ensemble": "elongo",
+        "intro_fiable": "ya solo, ya bosembo mpe etalelami",
+        "objectif": "Kokitisa nsango ya lokuta mpe makanisi ya mabe na ntina ya Afrika, kolendisa mayele ya kotalela ya moto na moto mpe komonisa elilingi ya sembo ya kontina.",
+        "outils": {
+          "collaborative": "Botaleli elongo",
+          "reactions": "Biyano & bofundi",
+          "sources": "Esika euti & bilembeteli",
+          "volets": "Biteni likanisi ya mabe / solo"
+        },
+        "sous_titre": "Kotalela nsango mpe kobatela solo na ntina ya Afrika"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Bokangisa likanisi na bino na likambo moko : boyangeli, boteyami, bokolongono, zingazinga…",
+            "titre": "Kopona likambo"
+          },
+          "diffuser": {
+            "texte": "Bokabola makanisi oyo esimbi bino na efelo ya lisanga.",
+            "titre": "Kopalanganisa na lisanga"
+          },
+          "explorer": {
+            "texte": "Botala mpe bopona makanisi ya lisanga na likambo mpe na etuka.",
+            "titre": "Kotala makanisi"
+          },
+          "proposer": {
+            "texte": "Bopanza likanisi oyo ebongisami : mokano, ndenge ya kosala mpe bato oyo bakozwa litomba.",
+            "titre": "Kopendekisa likanisi"
+          }
+        },
+        "intro": "Afrika etondi na makanisi mpe na mayele. {marque} ezali esika ya mayele ya bato ebele : esika oyo tosangisaka makanisi, boyebi mpe mayele ya bomoi mpo na kokanisa, elongo, {reponses} na mikakatano ya kontina, ya bana ya Afrika na mikili mosusu mpe ya diaspora.",
+        "intro_reponses": "biyano ya solo",
+        "objectif": "Kobimisa banzela ya sika mpo na bokoli ya Afrika, kofungola nzela mpo bana mboka mingi bazwa esika na makanisi minene mpe kopusanisa bayebi, bibongiseli mpe bana mboka.",
+        "outils": {
+          "categories": "Mabota ya makambo",
+          "partage": "Bokaboli na lisanga",
+          "recherche": "Boluki & maponi",
+          "structurees": "Makanisi ebongisami"
+        },
+        "sous_titre": "Esika ya mayele ya bato ebele mpo na Afrika"
+      }
+    },
+    "erreurs": {
+      "chargement": "Libunga na ntango ya kozwa",
+      "inconnue": "Libunga eyebani te",
+      "partage": "Libunga na ntango ya kokabola.",
+      "reaction": "Libunga na ntango ya koyanola",
+      "signalement": "Libunga na ntango ya kofunda"
+    },
+    "factcheck": {
+      "aide": "Factcheck ezali nini ?",
+      "meta_description": "Kotalela elongo makanisi ya kala mpe nsango ya lokuta oyo ezali kotambola na ntina ya Afrika.",
+      "meta_titre": "Factcheck : Boyangeli ya bana mboka | AfricanS",
+      "prejuge": "Likanisi ya mabe",
+      "preuve_pdf": "Elembeteli (PDF)",
+      "preuve_photo": "Komona elembeteli (foto)",
+      "publier": "Kopanza factcheck",
+      "realite": "Solo",
+      "sans_preuve": "Elembeteli ezali te",
+      "sources": "Bisika euti",
+      "sous_titre": "Kotalela makanisi ya kala na ntina ya Afrika",
+      "type": {
+        "adage_legende": "Lisese / Lisapo",
+        "fait_vecu": "Likambo ya solo oyo emonani",
+        "on_dit": "Bato balobaka / eyokami"
+      },
+      "vide": "Botaleli oyo epanzami ekomonana awa."
+    },
+    "filtres": {
+      "titre": "Maponi",
+      "tous_territoires": "Bituka nyonso",
+      "verifies_uniquement": "Oyo etalelami kaka"
+    },
+    "ideaforces": {
+      "aide": "Ideaforces ezali nini ?",
+      "aucune": "Likanisi moko te emonani",
+      "meta_description": "Kokabola makanisi mpe banzela na ntina ya makambo ya bokoli ya kontina.",
+      "meta_titre": "Ideaforces : Boyangeli ya bana mboka | AfricanS",
+      "objectif": "Mokano",
+      "proposer": "Kopendekisa likanisi",
+      "sous_titre": "Kokabola makanisi mpe banzela na ntina ya makambo ya bokoli",
+      "vide": "Makanisi oyo epanzami ekomonana awa."
+    },
+    "index": {
+      "aucune": "Lisalisi moko te mpo na sikoyo",
+      "contributions": "Masalisi",
+      "dernieres": "Masalisi ya suka",
+      "espaces": {
+        "badhabits": "Bofundi ya bizaleli ya mabe mpe ya mimeseno oyo ebebisaka.",
+        "factcheck": "Botaleli ya makambo mpe etumba na nsango ya lokuta.",
+        "ideaforces": "Makanisi mpe makasi ya malamu mpo na Afrika."
+      },
+      "espaces_titre": "Bisika misato ya bana mboka",
+      "explorer": "Kotala",
+      "meta_description": "Kosangisa bana mboka ya Afrika, bana na yango na mikili mosusu mpe diaspora mpo na kobongisa boyangeli ya politiki, ya bomoi ya bato mpe ya nkita ya Afrika.",
+      "meta_titre": "Novagouv : Boyangeli ya bana mboka | AfricanS",
+      "sous_titre": "Bosalisa mpo na kobongisa bomoi ya mboka na biso",
+      "vide": "Masalisi ya bisika misato ekomonana awa soki kaka epanzami."
+    },
+    "liste": {
+      "aucun_resultat": "Eloko moko te emonani",
+      "filtres": "(eponami) | (eponami) | (eponami)",
+      "modifier_filtres": "Bomeka kobongola maponi na bino ya boluki.",
+      "resultats": "eloko moko te emonani | eloko {n} emonani | biloko {n} emonani"
+    },
+    "modale": {
+      "ajouter_url": "Kobakisa URL",
+      "aucun_media": "Media moko te. Bobakisa ba URL ya bilili, bavideo to mikanda soki esengeli.",
+      "choisir_image": "Kopona elilingi",
+      "date_publication": "Dati oyo ebombami ezali dati ya bopanzi.",
+      "erreur_publication": "Libunga na ntango ya kopanza",
+      "erreur_territoires": "Libunga na ntango ya kozwa bituka",
+      "erreurs": {
+        "territoire": "Bopona etuka moko."
+      },
+      "image": "Elilingi ya ndakisa",
+      "image_invalide": "Bopona elilingi (JPEG, PNG to WebP).",
+      "joindre": "Kobakisa fisye",
+      "localisation": "Esika",
+      "medias": "Ba media (URL ezali na bopusi te)",
+      "pdf_joint": "Mokanda PDF ebakisami",
+      "photo_jointe": "Foto ebakisami",
+      "preuve": "Elembeteli (foto to PDF)",
+      "publication_en_cours": "Kopanza…",
+      "publication_immediate": "Lisalisi na bino ekopanzama mbala moko mpe basaleli nyonso bakomona yango.",
+      "region": "Etuka ya mboka",
+      "retirer_image": "Kolongola elilingi",
+      "retirer_preuve": "Kolongola elembeteli",
+      "retirer_url": "Kolongola URL {n}",
+      "selectionner_territoire": "Kopona etuka",
+      "televersement": "Kotinda fisye…",
+      "televersement_impossible": "Kotinda fisye ekoki te",
+      "ville": "Engumba / Quartier / Zone"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Kobakisa ndenge ya kosala",
+      "ajouter_solution": "Kobakisa likanisi",
+      "anonyme": "Kopanza kozanga kombo",
+      "anonyme_aide": "Kombo na bino ekomonana na bato nyonso te",
+      "aucun_media": "Media moko te. Bobakisa ba URL ya bilili to bavideo soki esengeli.",
+      "aucune_modalite": "Ndenge ya kosala moko te. Bobakisa ata ndenge moko ya solo.",
+      "aucune_solution": "Likanisi moko te. Bopendekisa banzela ya solo (ezali na bopusi te).",
+      "categories_bonne": {
+        "civisme": "Bizaleli malamu ya mwana mboka",
+        "education": "Boteyami",
+        "environnement": "Zingazinga",
+        "initiative_citoyenne": "Mosala ya bana mboka",
+        "innovation_sociale": "Biloko ya sika na bomoi ya bato",
+        "leadership_exemplaire": "Bokambi ya ndakisa",
+        "sante": "Bokolongono",
+        "service_public_exemplaire": "Mosala ya leta ya ndakisa",
+        "solidarite": "Bosalisani",
+        "transparence": "Polele"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Nzela ya kozwa misala ezali moke",
+        "corruption": "Kanyaka",
+        "infrastructure_degradee": "Bitonga ebeba",
+        "insalubrite": "Bosoto",
+        "probleme_securite": "Likama ya libateli",
+        "service_public_defaillant": "Mosala ya leta ezali kosala malamu te"
+      },
+      "courriel": "E-mail",
+      "description_placeholder_bonne": "Bolimbola na mokuse lolenge oyo ya malamu…",
+      "description_placeholder_mauvaise": "Bolimbola na mokuse mokakatano…",
+      "details": "Makambo na mozindo ya mokakatano",
+      "details_placeholder": "Bolimbola malamu mokakatano, esika euti, mbuma na yango…",
+      "erreurs": {
+        "courriel": "Bokoma e-mail ya malamu.",
+        "details": "Makambo na mozindo ya mokakatano esengeli kozala na ata bilembo 10.",
+        "identite": "Kombo na bino ya libota mpe ya mbotama ndenge ezali na mikanda ya leta esengeli mpo na bofundi.",
+        "modalite": "Bobakisa ata ndenge moko ya kosala lisusu.",
+        "telephone": "Bokoma nimero ya telefone."
+      },
+      "etapes": {
+        "detail": "Makambo na mozindo",
+        "pratique": "Lolenge",
+        "preuves": "Bilembeteli & esika",
+        "publication": "Bino & bopanzi"
+      },
+      "identite": "Mayebisi ya bomoto na bino",
+      "identite_aide": "Bofundi ekoki kozala kozanga kombo te : esengeli bokabola bomoto na bino ya solo mpe ndenge ya kokutana na bino.",
+      "modalite_placeholder": "Ndenge {n}…",
+      "modalites": "Ndenge ya solo ya kosala lisusu",
+      "modalites_aide": "Bolimbola ndenge ya solo ya kosala lisusu lolenge oyo ya malamu : banzela, masengi, bisaleli…",
+      "modalites_max": "(ndenge 10 kaka)",
+      "nom": "Kombo ya libota (mikanda ya leta)",
+      "prenom": "Kombo ya mbotama (mikanda ya leta)",
+      "preuves": "Bilembeteli (bilili to PDF)",
+      "preuves_aide": "Kino na bafisye 5 (bilili JPEG, PNG, WebP to PDF).",
+      "publication_bonne": "Bokumisi na bino ekopanzama mbala moko. Botikala na makambo ya solo mpe oyo epesaka makanisi.",
+      "publication_mauvaise": "Bofundi na bino ekopanzama mbala moko. Botikala na makambo ya solo mpe na limemya.",
+      "reproductibilite": "Kosala lisusu / Kotia na esika mosusu",
+      "reproductibilite_placeholder": "Ndenge nini masanga mosusu bakoki kosala lisusu mosala oyo ?",
+      "retirer_modalite": "Kolongola ndenge {n}",
+      "retirer_preuve": "Kolongola elembeteli {n}",
+      "retirer_solution": "Kolongola likanisi {n}",
+      "solution_placeholder": "Likanisi {n}…",
+      "solutions": "Banzela oyo epesami",
+      "solutions_max": "(makanisi 10 kaka)",
+      "sous_titre_bonne": "Kopesa motuya na mosala ya ndakisa ya boyangeli",
+      "sous_titre_mauvaise": "Kofunda mokakatano ya boyangeli",
+      "telephone": "Kokutana (telefone)",
+      "temoignages": "Matatoli",
+      "temoignages_placeholder_bonne": "Matatoli, mitango, ba media…",
+      "temoignages_placeholder_mauvaise": "Matatoli ya bato oyo banyokwami to bamoni makambo…",
+      "temoignages_preuves": "Matatoli / Bilembeteli",
+      "titre_placeholder_bonne": "Bolobela lolenge ya malamu na fraze moko…",
+      "titre_placeholder_mauvaise": "Bolobela lolenge ya mabe na fraze moko…"
+    },
+    "modale_factcheck": {
+      "caracteres": "bilembo {n} (ata 10)",
+      "contenu": "Makambo ya factcheck",
+      "contenu_placeholder": "Bolimbola likanisi ya kala oyo esengeli kotalelama mpe bopesa botaleli na bino na makambo ya solo…",
+      "contenu_trop_court": "Makambo ya factcheck esengeli kozala na ata bilembo 10.",
+      "etapes": {
+        "affirmation": "Liloba oyo elobami",
+        "analyse": "Botaleli"
+      },
+      "sinon_sans_preuve": "Soki te, « Elembeteli ezali te » ekomonisama.",
+      "source": "Esika euti",
+      "sous_titre": "Kotalela likanisi ya kala na ntina ya Afrika",
+      "titre": "Kopanza FactCheck",
+      "titre_prejuge": "Kombo ya likanisi ya mabe",
+      "titre_realite": "Kombo ya solo",
+      "type": "Lolenge",
+      "type_on_dit": "Bato balobaka / eyokami esika moko",
+      "verdict": "Ekateli",
+      "verdicts": {
+        "faux": "Lokuta",
+        "non_verifie": "Etalelami te",
+        "partiellement_vrai": "Solo na ndambo",
+        "trompeur": "Ekosaka",
+        "vrai": "Solo"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Kobakisa etape",
+      "aucune_etape": "Etape moko te. Bolimbola banzela ya solo ya kosala (ezali na bopusi te).",
+      "categorie": "Libota",
+      "categories": {
+        "acces_energie": "Kozwa nguya ya mo",
+        "amelioration_gouvernance": "Kobongisa boyangeli",
+        "autre": "Mosusu",
+        "education_formation": "Boteyami mpe mateya",
+        "emploi_jeunes": "Mosala mpo na bilenge",
+        "environnement": "Zingazinga",
+        "infrastructures": "Bitonga",
+        "lutte_corruption": "Etumba na kanyaka",
+        "retour_cerveaux": "Bozongi ya bato ya mayele",
+        "sante_publique": "Bokolongono ya bato nyonso",
+        "transport": "Bitambwisi",
+        "union_africains": "Bomoko ya Bafrika",
+        "union_diaspora": "Bomoko ya diaspora",
+        "urbanisation_durable": "Botongi ya bingumba ya kowumela"
+      },
+      "description_generale": "Ndimbola ya mobimba",
+      "description_placeholder": "Bolakisa na mokuse likanisi na bino…",
+      "details": "Makambo na mozindo ya likanisi",
+      "details_placeholder": "Bolimbola malamu likanisi na bino : mikano, ndenge ya kosala, bato oyo bakozwa litomba…",
+      "erreurs": {
+        "categorie": "Bopona libota moko.",
+        "description": "Ndimbola ya mobimba esengeli kozala na ata bilembo 10.",
+        "details": "Makambo na mozindo ya likanisi esengeli kozala na ata bilembo 10.",
+        "titre": "Kombo esengeli kozala na ata bilembo 5."
+      },
+      "etape_placeholder": "Etape {n}…",
+      "etapes": {
+        "idee": "Likanisi",
+        "localisation": "Esika & ba media",
+        "mise_en_oeuvre": "Kosala yango"
+      },
+      "impact": "Bopusi oyo ezelami",
+      "impact_placeholder": "Mbuma ya malamu oyo ezelami na ntango mokuse mpe molai…",
+      "modalites": "Ndenge ya solo ya kosala oyo epesami",
+      "modalites_max": "(bitape 10 kaka)",
+      "plan": "Mwango ya kosala",
+      "plan_placeholder": "Bitape ya solo mpo na kosala likanisi…",
+      "preciser_categorie": "Bolimbola libota",
+      "publication_immediate": "Likanisi na bino ekopanzama mbala moko mpe lisanga mobimba ekomona yango.",
+      "ressources": "Biloko oyo esengeli",
+      "ressources_placeholder": "Bato, mbongo, bisaleli…",
+      "retirer_etape": "Kolongola etape {n}",
+      "sous_titre": "Kokabola nzela mpo na bokoli",
+      "titre": "Kopendekisa likanisi ya makasi",
+      "titre_placeholder": "Bokoma likanisi na bino na fraze moko ya polele…",
+      "titre_proposition": "Kombo ya likanisi",
+      "urgence": "Mbangu",
+      "urgences": {
+        "critique": "Ya likama",
+        "elevee": "Makasi",
+        "faible": "Moke"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Ya likama",
+        "faible": "Moke",
+        "grave": "Monene",
+        "moyenne": "Ya katikati"
+      },
+      "impact": {
+        "exemplaire": "Ya ndakisa",
+        "faible": "Moke",
+        "fort": "Makasi",
+        "moyen": "Ya katikati"
+      }
+    },
+    "partage": {
+      "email": "E-mail",
+      "partager_mur": "Kokabola na efelo",
+      "titre_modale": "Kokabola bopanzi oyo",
+      "titre_mur": "Kokabola na efelo /publications",
+      "vous_partagez": "Bozali kokabola {titre} na efelo ya lisanga."
+    },
+    "reactions": {
+      "coeur": "Motema",
+      "jaime_pas": "Nalingi te",
+      "pouce": "Nalingi",
+      "rire": "Ezali kosekisa ngai"
+    },
+    "signalement": {
+      "confirmer": "Kofunda bopanzi oyo lokola ebongi te to ekosaka ?",
+      "deja_signale": "Bosilaki kofunda bopanzi oyo.",
+      "merci": "Matondi, bofundi na bino endimami.",
+      "signale": "Efundami",
+      "suspendue": "Bopanzi etelemisami : eleki motango ya bofundi.",
+      "titre_signale": "Bofundi bopanzi oyo",
+      "titre_signaler": "Kofunda bopanzi oyo"
+    }
+  }
+}

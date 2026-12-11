@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Anndee ngalu pinal Afirik e kaawe diaspora",
+    "sous_titre": "Ngalu pinal Afirik",
+    "aide": "Ko honɗum woni Africa-culture ?",
+    "accroche": "Dammbuuje nay ngam naatde e pinal kontinan"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Ɓamtugol Kuule Afirik",
+      "description": "Teddingol ndonu pinal Afirik e jiyaaɓe Afirik"
+    },
+    "expertise": {
+      "titre": "Ganndal Diaspora",
+      "description": "Hollugol ganndal e mbaawka diaspora Afirik"
+    },
+    "opportunites": {
+      "titre": "Kaawe e Afirik",
+      "description": "Kaayitaaji kabaaru cikkitiiɗi e kaawe Afirik"
+    },
+    "sabbatiques": {
+      "titre": "Lontondirde Sabbatik",
+      "description": "Porogaram lontondirde ŋeñaagu e ekkitinol duumiingol"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Daaŋal hakkunde pinal Afirik e diaspora mayre",
+    "intro": "Pinal Afirik e jiyaaɓe Afirik ina heewi ngalu, kono ina saaktii no yiyetaake no feewi. {marque} ko nokku e enternet jokkondirtoowo renndooji pinal kontinan, jiyaaɓe Afirik e diaspora ngam {mission}.",
+    "intro_mission": "ɓamtude, rokkude e haaldinde pinal amen",
+    "ce_que_vous_pouvez": "Ko on mbaawi waɗde ɗoon",
+    "valeurs_titre": "Ɓamtugol kuule",
+    "valeurs_texte": "Anndee ndonu pinal Afirik e jiyaaɓe Afirik, ko meeɗetee e ko meeɗetaake, e fottaaje, cuuɗi pinal e geɗe wuurnooje ɗum.",
+    "expertise_titre": "Ganndal diaspora",
+    "expertise_texte": "Ndaaree ganndal e mbaawka diaspora Afirik, anndon annduɓe mayre.",
+    "opportunites_titre": "Kaawe e Afirik",
+    "opportunites_texte": "Ndaaree kaayitaaji kabaaru cikkitiiɗi e kaawe, ɗaɗol kala e leydi kala.",
+    "echanges_titre": "Lontondirde Sabbafrica",
+    "echanges_texte": "Hollee maa anndon lontondirde ŋeñaagu e ekkitinol hakkunde diaspora e fedde Afirik.",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Semmbinde ndimaagu Afirik e jiyaaɓe Afirik, e ɓamtude kaaldigal hakkunde pinal e faamondiral hakkunde renndooji amen."
+  }
+}

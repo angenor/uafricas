@@ -8,7 +8,7 @@
       <!-- Bouton toggle -->
       <button
         @click="toggleSidebar"
-        :class="state.show ? 'ml-6 w-12 h-12' : 'ml-20 w-14 h-14 rotate-180'"
+        :class="state.show ? 'ms-6 w-12 h-12' : 'ms-20 w-14 h-14 rotate-180'"
         class="rounded-full hover:text-indigo-800 bg-gray-500/40 -mt-4 cursor-pointer transition-all duration-300 flex items-center justify-center"
         :aria-label="state.show ? t('coquille.lateral.fermer') : t('coquille.lateral.ouvrir')"
       >

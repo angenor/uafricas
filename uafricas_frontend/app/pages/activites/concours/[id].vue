@@ -178,10 +178,10 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
                   <p v-if="p.motif_rejet" class="text-[13px]/[1.4] text-af-live">{{ t('jeu.concours_page.motif', { motif: p.motif_rejet }) }}</p>
                   <div class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-bold">
                     <button v-if="remplacable(p)" type="button" class="text-af-chocolat hover:underline" @click="remplacee = p">
-                      <font-awesome-icon icon="fa-solid fa-pen" class="mr-1" />{{ t('jeu.concours_page.remplacer') }}
+                      <font-awesome-icon icon="fa-solid fa-pen" class="me-1" />{{ t('jeu.concours_page.remplacer') }}
                     </button>
                     <button type="button" class="text-af-corps hover:underline" @click="retirerMaPhoto(p)">
-                      <font-awesome-icon icon="fa-solid fa-trash" class="mr-1" />{{ t('commun.actions.retirer') }}
+                      <font-awesome-icon icon="fa-solid fa-trash" class="me-1" />{{ t('commun.actions.retirer') }}
                     </button>
                   </div>
                 </div>

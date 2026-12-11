@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika · AfricanS",
+    "meta_description": "Thola izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika emhlabeni wonke. Imicimbi, izinhlelo nemisebenzi yamasiko.",
+    "aide": "Yini i-Africa-culture?",
+    "intro": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika (CCAD) ziqhakambisa izimiso nezindlela ezinhle ezifanayo kubantu abavela noma abadabuka e-Afrika. Zisingatha imibukiso, imidlalo nemihlangano yamasiko ahlukene, e-Afrika nangaphandle kwayo.",
+    "erreur_chargement": "Izikhungo zamasiko azikwazanga ukulayishwa",
+    "aucune_correspondance": "Asikho isikhungo esihambisana nokusesha kwakho",
+    "aucun_centre": "Asikho isikhungo samasiko okwamanje",
+    "effacer_recherche": "Sula ukusesha",
+    "recherche_placeholder": "Isikhungo, idolobha…",
+    "statistiques": "Izibalo",
+    "stat_centres": "Izikhungo",
+    "stat_internationaux": "Ezamazwe ngamazwe",
+    "stat_programmations": "Izinhlelo"
+  },
+  "familles": {
+    "locaux": "Izikhungo zamasiko zasendaweni"
+  },
+  "erreurs": {
+    "chargement_centres": "Iphutha ekulayisheni izikhungo zamasiko",
+    "centre_introuvable": "Isikhungo samasiko asitholakalanga",
+    "programmation_introuvable": "Uhlelo alutholakalanga",
+    "inscription": "Iphutha ekubhaliseni",
+    "desinscription": "Iphutha ekukhanseleni ukubhalisa",
+    "reseau": "Iphutha lenethiwekhi"
+  },
+  "modes": {
+    "presentiel": "Umbukiso ngokuba khona mathupha",
+    "en_ligne": "Ku-inthanethi",
+    "hybride": "Okuxubile"
+  },
+  "decouverte": {
+    "sous_titre": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika",
+    "intro": "{centres} (CCAD) ziqhakambisa izimiso nezindlela ezinhle ezifanayo kubantu abavela noma abadabuka e-Afrika. Zisungulwa ngokuxhumaniswa yi-AfricanS ngokuya ngentshisekelo nangabantu okuhloswe ngabo, zikhona {partout}, futhi zenza imisebenzi yazo ku-inthanethi nangokuba khona mathupha.",
+    "intro_centres": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika",
+    "intro_partout": "e-Afrika nangaphandle kwayo",
+    "ce_qu_un_centre_porte": "Lokho isikhungo esikwenzayo",
+    "deux_familles": "Izinhlobo ezimbili zezikhungo",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukusabalalisa amasiko ase-Afrika nawabadabuka e-Afrika, ukuqhakambisa ubumbano phakathi kwemiphakathi, nokudlulisela ezizukulwaneni ezizayo izilimi nezindlela ezinhle ezivela ezwekazini.",
+    "rayonnement_titre": "Ukusabalalisa amasiko",
+    "rayonnement_texte": "Ukwazisa amasiko ase-Afrika nawabadabuka e-Afrika lapho isikhungo sikhona.",
+    "reseautage_titre": "Ukwakha ubudlelwano",
+    "reseautage_texte": "Ukuxhumanisa imiphakathi phakathi kwezindawo naphakathi kwezinhlanga.",
+    "alliances_titre": "Ubumbano phakathi kwezinhlanga",
+    "alliances_texte": "Ukuqhakambisa ubumbano oluhlanganisa abantu, kunalokho okubahlukanisayo.",
+    "artistes_titre": "Ukugqugquzela abaculi nabadwebi",
+    "artistes_texte": "Ukuqhakambisa abaculi nabadwebi abaphethe amasiko isikhungo esigxile kuwo.",
+    "langues_titre": "Ukudlulisela izilimi",
+    "langues_texte": "Ukuqinisa amakhono ezingane nabadala ezilimini zase-Afrika nezabadabuka e-Afrika.",
+    "pratiques_titre": "Izindlela ezinhle",
+    "pratiques_texte": "Ukugqugquzela izindlela ezivela e-Afrika ezindabeni zomhlaba: imvelo, ukubusa, imfundo."
+  },
+  "notifications": {
+    "titre": "Bhalisela izaziso",
+    "prioritaires": "Thola izaziso ezibalulekile",
+    "toutes": "Thola zonke izaziso"
+  },
+  "creer_programmation": {
+    "titre": "Engeza uhlelo",
+    "selectionner_type": "Khetha uhlobo",
+    "erreur_obligatoires": "Sicela ugcwalise zonke izinkambu ezidingekayo",
+    "titre_placeholder": "Isihloko sohlelo *",
+    "adresse_placeholder": "Ikheli *",
+    "url_couverture": "I-URL yesithombe sekhava (kuyazikhethela)",
+    "type": "Uhlobo:",
+    "date_debut": "Usuku nesikhathi sokuqala *",
+    "date_fin": "Usuku nesikhathi sokuphela *",
+    "soumettre": "Thumela"
+  },
+  "carousel": {
+    "alt": "Amasiko ase-Afrika"
+  },
+  "carte": {
+    "decouvrir": "Thola"
+  },
+  "hero": {
+    "titre": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika",
+    "total": "Isamba: {n}",
+    "intro": "Izikhungo zamasiko zase-Afrika nezabadabuka e-Afrika (CCAD) zingumsungulo we-Africans ohloselwe ukuqhakambisa izimiso nezindlela ezinhle ezifanayo kubantu abavela noma abadabuka e-Afrika. Lezi zikhungo zisungulwa ngokuxhumaniswa yi-Africans kucatshangelwa intshisekelo nabantu okuhloswe ngabo. Ngakho-ke zingasungulwa ezindaweni zase-Afrika nasezindaweni ezingaphandle kwe-Afrika. Izikhungo zamasiko zenza le misebenzi elandelayo ku-inthanethi noma ngokuba khona mathupha:",
+    "activite_rayonnement": "Ukusabalalisa amasiko ase-Afrika nawabadabuka e-Afrika",
+    "activite_reseautage": "Ukwakha ubudlelwano ngaphakathi kwezindawo, phakathi kwezinhlanga, njll.",
+    "activite_alliances": "Ukuqhakambisa ubumbano phakathi kwezinhlanga",
+    "activite_artistes": "Ukugqugquzela abaculi nabadwebi abaqhakambisa amasiko okuhloswe ngawo",
+    "activite_langues": "Ukuqinisa amakhono ezingane noma abadala ezilimini zase-Afrika noma zabadabuka e-Afrika",
+    "activite_pratiques": "Ukugqugquzela izindlela ezinhle ezivela e-Afrika ezindabeni zomhlaba (imvelo, ukubusa, imfundo, njll.)."
+  },
+  "inscription": {
+    "titre": "Bhalisela uhlelo",
+    "erreur_nom_prenom": "Isibongo negama kuyadingeka.",
+    "erreur_champs": "Sicela ugcwalise indawo, indawo yokuhlala nesikhundla.",
+    "nom": "Isibongo",
+    "prenom": "Igama",
+    "selectionnez_territoire": "Khetha indawo",
+    "lieu_residence": "Indawo yokuhlala",
+    "lieu_residence_placeholder": "Idolobha, isigodi…",
+    "titre_placeholder": "Umsebenzi, ikhono, isikhundla…",
+    "confirmer": "Qinisekisa ukubhalisa"
+  },
+  "detail": {
+    "equipe": "Ithimba",
+    "a_venir": "{compte} umcimbi ozayo | {compte} imicimbi ezayo",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "Isikhungo samasiko: Africa-culture · AfricanS",
+    "meta_description": "{nom}: awukho umcimbi ohleliwe. | {nom}: {n} umcimbi ohleliwe. | {nom}: {n} imicimbi ehleliwe.",
+    "meta_description_defaut": "Isikhungo samasiko sase-Afrika nesabadabuka e-Afrika",
+    "centre_culturel": "Isikhungo samasiko",
+    "centre": "Isikhungo",
+    "s_inscrire_centre": "Bhalisela lesi Sikhungo",
+    "introuvable": "Isikhungo asitholakalanga",
+    "retour_liste": "Emuva ohlwini",
+    "inscription_fermee": "Ukubhalisela isikhungo akukavulwa.",
+    "inscription_fermee_texte": "Okuthandayo kwakho akulondolozwanga. Okwamanje, ungabhalisela uhlelo ngalunye ngokwehlukana ekhasini lalo.",
+    "programmation": "Izinhlelo",
+    "aucune_programmation": "Alukho uhlelo okwamanje",
+    "localisation": "Indawo",
+    "adresse_non_renseignee": "Ikheli alinikeziwe",
+    "voir_carte": "Bona ebalazweni"
+  },
+  "programmation": {
+    "lieu_non_precise": "Indawo ayichaziwe",
+    "introuvable": "Uhlelo alutholakalanga",
+    "introuvable_texte": "Lolu hlelo alukho noma lususiwe.",
+    "retour_centre": "Emuva esikhungweni",
+    "infos_pratiques": "Imininingwane ewusizo",
+    "dates": "Izinsuku",
+    "horaire": "Isikhathi",
+    "type": "Uhlobo",
+    "lien_participation": "Isixhumanisi sokubamba iqhaza",
+    "tous_centres": "Zonke izikhungo",
+    "inscription": "Ukubhalisa",
+    "places_restantes": "{nombre} indawo esele kwezingu-{total} | {nombre} indawo esele kwezingu-{total} | {nombre} izindawo ezisele kwezingu-{total}",
+    "annuler_inscription": "Khansela ukubhalisa kwami",
+    "complet": "Kugcwele",
+    "connectez_vous": "Ngena ngemvume ukuze ubhalisele lolu hlelo.",
+    "le_centre": "Isikhungo",
+    "voir_programmation": "Bona izinhlelo zaso",
+    "inscription_annulee": "Ukubhalisa kwakho kukhanseliwe.",
+    "inscription_confirmee": "Ukubhalisa kuqinisekisiwe. Sizobonana maduze!",
+    "inscription_impossible": "Ukubhalisa akwenzeki (uhlelo lugcwele noma kube nephutha).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Uhlelo – AfricanS",
+    "meta_description_defaut": "Imininingwane yohlelo lwamasiko"
+  }
+}

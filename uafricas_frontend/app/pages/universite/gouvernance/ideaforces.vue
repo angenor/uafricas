@@ -240,7 +240,7 @@ onMounted(chargerContributions)
               v-model="recherche"
               type="search"
               :placeholder="t('commun.formulaire.recherche_placeholder')"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 

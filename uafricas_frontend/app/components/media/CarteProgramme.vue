@@ -98,7 +98,7 @@ const reperes = computed(() => {
     :is="lien ? LienNuxt : 'div'"
     :to="lien || undefined"
     :role="format === 'rangee' ? 'listitem' : undefined"
-    class="group block text-left"
+    class="group block text-start"
     :class="format === 'rangee'
       ? 'w-[42%] max-w-[340px] sm:w-[30.5%] lg:w-[23%] xl:w-[18.6%] shrink-0 snap-start'
       : 'w-full'"
@@ -144,7 +144,7 @@ const reperes = computed(() => {
           class="pointer-events-none absolute inset-x-3 bottom-2 flex flex-wrap gap-x-2 text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <span v-for="(repere, index) in reperes" :key="repere">
-            <span v-if="index > 0" class="mr-2 text-white/60">·</span>{{ repere }}
+            <span v-if="index > 0" class="me-2 text-white/60">·</span>{{ repere }}
           </span>
         </span>
       </template>

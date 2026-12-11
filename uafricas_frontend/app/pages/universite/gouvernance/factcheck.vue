@@ -330,7 +330,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
           <!-- Type de publication + preuve (fait vécu) -->
           <div v-if="contribution.typePublication" class="flex flex-wrap items-center gap-2">
             <AfricansEtiquette>
-              <font-awesome-icon :icon="typeBadge(contribution.typePublication).icone" class="mr-1.5" />
+              <font-awesome-icon :icon="typeBadge(contribution.typePublication).icone" class="me-1.5" />
               {{ typeBadge(contribution.typePublication).label }}
             </AfricansEtiquette>
 
@@ -341,7 +341,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 class="rounded-full bg-af-vert/10 px-2.5 py-1 text-[12px]/[1.4] font-bold text-af-vert transition hover:bg-af-vert/20"
                 @click.stop="ouvrirViewer([contribution.preuveUrl!])"
               >
-                <font-awesome-icon icon="fa-solid fa-image" class="mr-1.5" />
+                <font-awesome-icon icon="fa-solid fa-image" class="me-1.5" />
                 {{ t('universite.gouvernance.factcheck.preuve_photo') }}
               </button>
               <a
@@ -352,11 +352,11 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 class="rounded-full bg-af-vert/10 px-2.5 py-1 text-[12px]/[1.4] font-bold text-af-vert transition hover:bg-af-vert/20"
                 @click.stop
               >
-                <font-awesome-icon icon="fa-solid fa-file-pdf" class="mr-1.5" />
+                <font-awesome-icon icon="fa-solid fa-file-pdf" class="me-1.5" />
                 {{ t('universite.gouvernance.factcheck.preuve_pdf') }}
               </a>
               <AfricansEtiquette v-else>
-                <font-awesome-icon icon="fa-solid fa-ban" class="mr-1.5" />
+                <font-awesome-icon icon="fa-solid fa-ban" class="me-1.5" />
                 {{ t('universite.gouvernance.factcheck.sans_preuve') }}
               </AfricansEtiquette>
             </template>
@@ -364,9 +364,9 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
           <!-- Les deux volets : préjugé et réalité -->
           <div v-if="contribution.factcheck" class="grid gap-3 md:grid-cols-2">
-            <div class="flex flex-col rounded-[10px] border-l-4 border-af-live bg-af-live/5 p-3">
+            <div class="flex flex-col rounded-[10px] border-s-4 border-af-live bg-af-live/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-live uppercase">
-                <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
+                <font-awesome-icon icon="fa-solid fa-xmark" class="me-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
               </p>
               <p class="mt-1 line-clamp-2 flex-1 text-[14px]/[1.4] text-af-encre">
                 {{ contribution.factcheck.prejuge.titre }}
@@ -377,14 +377,14 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 :class="contribution.aLikePrejuge ? 'bg-af-live text-white' : 'bg-white text-af-live hover:bg-af-live/10'"
                 @click.stop="reagirVolet(contribution, 'prejuge')"
               >
-                <font-awesome-icon icon="fa-solid fa-heart" class="mr-1.5" />
+                <font-awesome-icon icon="fa-solid fa-heart" class="me-1.5" />
                 {{ contribution.factcheck.prejuge.likes || 0 }}
               </button>
             </div>
 
-            <div class="flex flex-col rounded-[10px] border-l-4 border-af-vert bg-af-vert/5 p-3">
+            <div class="flex flex-col rounded-[10px] border-s-4 border-af-vert bg-af-vert/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-vert uppercase">
-                <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />{{ t('universite.gouvernance.factcheck.realite') }}
+                <font-awesome-icon icon="fa-solid fa-check" class="me-1" />{{ t('universite.gouvernance.factcheck.realite') }}
               </p>
               <p class="mt-1 line-clamp-2 flex-1 text-[14px]/[1.4] text-af-encre">
                 {{ contribution.factcheck.contrePrejuge.titre }}
@@ -395,7 +395,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
                 :class="contribution.aLikeRealite ? 'bg-af-vert text-white' : 'bg-white text-af-vert hover:bg-af-vert/10'"
                 @click.stop="reagirVolet(contribution, 'realite')"
               >
-                <font-awesome-icon icon="fa-solid fa-heart" class="mr-1.5" />
+                <font-awesome-icon icon="fa-solid fa-heart" class="me-1.5" />
                 {{ contribution.factcheck.contrePrejuge.likes || 0 }}
               </button>
             </div>
@@ -416,7 +416,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               class="rounded-full bg-af-vert/10 px-2.5 py-1 text-[12px]/[1.4] font-bold text-af-vert transition hover:bg-af-vert/20"
               @click.stop
             >
-              <font-awesome-icon icon="fa-solid fa-circle-check" class="mr-1.5" />
+              <font-awesome-icon icon="fa-solid fa-circle-check" class="me-1.5" />
               {{ source.titre }}
             </a>
           </div>
@@ -474,7 +474,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               v-model="recherche"
               type="search"
               :placeholder="t('commun.formulaire.recherche_placeholder')"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 

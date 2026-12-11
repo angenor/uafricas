@@ -41,7 +41,7 @@
               v-for="t in typesPublication"
               :key="t.value"
               type="button"
-              class="flex items-start gap-2 rounded-lg border-2 px-3 py-2.5 text-left text-[12px] font-bold transition"
+              class="flex items-start gap-2 rounded-lg border-2 px-3 py-2.5 text-start text-[12px] font-bold transition"
               :class="form.type_publication === t.value
                 ? 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat'
                 : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
@@ -126,7 +126,7 @@
               :class="form.verdict === v.value ? v.activeClass : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
               @click="form.verdict = form.verdict === v.value ? undefined : v.value"
             >
-              <font-awesome-icon :icon="v.icon" class="mr-1" />
+              <font-awesome-icon :icon="v.icon" class="me-1" />
               {{ t(v.label) }}
             </button>
           </div>
@@ -135,9 +135,9 @@
         <!-- Les deux volets s'opposent : le rouge et le vert sont ici
              porteurs de sens, pas décoratifs. -->
         <div class="grid gap-4 md:grid-cols-2">
-          <div class="flex flex-col gap-3 rounded-lg border-l-4 border-af-live bg-af-live/5 p-3">
+          <div class="flex flex-col gap-3 rounded-lg border-s-4 border-af-live bg-af-live/5 p-3">
             <p class="text-[12px] font-bold text-af-live uppercase">
-              <font-awesome-icon icon="fa-solid fa-xmark" class="mr-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
+              <font-awesome-icon icon="fa-solid fa-xmark" class="me-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
             </p>
             <AfricansChamp v-model="form.prejuge_titre" :libelle="t('universite.gouvernance.modale_factcheck.titre_prejuge')" />
             <AfricansChamp
@@ -148,9 +148,9 @@
               :aide="t('commun.formulaire.facultatif')"
             />
           </div>
-          <div class="flex flex-col gap-3 rounded-lg border-l-4 border-af-vert bg-af-vert/5 p-3">
+          <div class="flex flex-col gap-3 rounded-lg border-s-4 border-af-vert bg-af-vert/5 p-3">
             <p class="text-[12px] font-bold text-af-vert uppercase">
-              <font-awesome-icon icon="fa-solid fa-check" class="mr-1" />{{ t('universite.gouvernance.factcheck.realite') }}
+              <font-awesome-icon icon="fa-solid fa-check" class="me-1" />{{ t('universite.gouvernance.factcheck.realite') }}
             </p>
             <AfricansChamp v-model="form.realite_titre" :libelle="t('universite.gouvernance.modale_factcheck.titre_realite')" />
             <AfricansChamp
@@ -213,7 +213,7 @@
     <template #actions>
       <button
         type="button"
-        class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
+        class="me-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
         {{ t('commun.actions.annuler') }}

@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Isikhungo samanyuvesi sokuthuthukiswa kwe-Afrika",
+    "intro": "{nom} yenza imfundo ephakeme esezingeni eliphezulu ifinyeleleke kubo bonke abantu base-Afrika, noma ngabe bakuphi emhlabeni. Isikhungo sisabalalisa {formations} ngezindaba ezibalulekile entuthukweni yezwekazi nasekuqiniseni ukubusa kwalo.",
+    "formations_masse": "ukuqeqeshwa kwabantu abaningi",
+    "vision_titre": "Umbono wethu",
+    "vision_texte": "Ukuba yisibonelo semfundo yedijithali e-Afrika, sakhe ibhuloho phakathi kwezikhungo zemfundo ezihamba phambili zezwekazi nabafundi abahlala phesheya.",
+    "valeurs_titre": "Izindinganiso zethu",
+    "valeurs": {
+      "excellence": "Ubuhle bemfundo",
+      "accessibilite": "Ukufinyeleleka nokufakwa kwabo bonke",
+      "innovation": "Ukusungula okusha ekufundiseni",
+      "collaboration": "Ukubambisana kwe-Afrika yonke",
+      "durable": "Intuthuko eqhubekayo",
+      "integrite": "Ubuqotho nokungafihli"
+    },
+    "impact_titre": "Umthelela wethu",
+    "impact_texte": "Ukuvumela izinkulungwane zabafundi ukuthi bathole imfundo esezingeni eliphezulu, futhi ngaleyo ndlela sinikele ekuthuthukisweni kwamakhono nasekuguqulweni kwedijithali kwe-Afrika."
+  },
+  "presentation": {
+    "sous_titre": "Inyuvesi yedijithali esebenzela intuthuko ye-Afrika",
+    "intro": "{nom} yinyuvesi eku-inthanethi ye-Afrika yonke eyenza ukuqeqeshwa {portee}. Isabalalisa ngezinga elikhulu izifundo, izinhlelo nezinkundla zokusebenzela eziklanyelwe izinselelo ezinkulu zezwekazi, ukuze kuqiniswe amakhono ezakhamuzi, ochwepheshe nezinhlangano: futhi kuvulwe amathuba angcono omsebenzi nempumelelo.",
+    "portee": "kufinyeleleke kubo bonke",
+    "que_faire": "Ongakwenza lapha",
+    "outils_titre": "Amathuluzi atholakalayo kuwe",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukuthuthukisa amakhono e-Afrika ngezinga elikhulu, ukwenza ngcono amathuba okuqashwa nokusebenza, nokuqinisa amandla ezinhlangano zase-Afrika.",
+    "compris": "Ngiyaqonda",
+    "fonctionnalites": {
+      "former_titre": "Funda ku-inthanethi",
+      "former_texte": "Izifundo ezihlelwe ngezahluko nangezifundo ezincane, ngejubane lakho, ngokulandelela inqubekela phambili.",
+      "competences_titre": "Khulisa amakhono akho",
+      "competences_texte": "Ukubusa, ukusungula okusha, i-AI, ubuchwepheshe bebhizinisi, intuthuko yezomnotho neyezenhlalakahle."
+    },
+    "outils": {
+      "elearning": "Inkundla ye-e-learning",
+      "inscription": "Ukubhalisela ukuqeqeshwa",
+      "suivi": "Ukulandelela inqubekela phambili"
+    }
+  },
+  "formation": {
+    "type_defaut": "Ukuqeqeshwa",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Iworkshop",
+      "concertation": "Ukubonisana",
+      "grand_public": "Ukuqeqeshwa komphakathi wonke"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Ukubhalisa kuvuliwe",
+      "complet": "Kugcwele",
+      "en_cours": "Kuyaqhubeka",
+      "termine": "Kuphelile",
+      "annule": "Kukhanseliwe",
+      "programme": "Kuhleliwe",
+      "suspendu": "Kumisiwe"
+    },
+    "prochainement": "Kuyeza maduze",
+    "formats": {
+      "en_ligne": "Ku-inthanethi",
+      "presentiel": "Ngokuba khona",
+      "hybride": "Okuxubile"
+    },
+    "formateur": "Umqeqeshi",
+    "debut": "Ukuqala",
+    "places": "Izindawo",
+    "inscrits_sur": "{inscrits}/{places} babhalisile"
+  },
+  "filtres": {
+    "titre": "Hlunga ukuqeqeshwa",
+    "type": "Uhlobo lokuqeqeshwa",
+    "statut": "Isimo",
+    "reinitialiser": "Setha kabusha izihlungi"
+  },
+  "faculte": {
+    "ecole_partenaire": "Isikole esingumlingani",
+    "licences": "ayikho i-degree | i-degree engu-{n} | ama-degree angu-{n}",
+    "masters": "ayikho i-master | i-master engu-{n} | ama-master angu-{n}",
+    "doctorats": "ayikho i-doctorate | i-doctorate engu-{n} | ama-doctorate angu-{n}",
+    "certificats": "asikho isitifiketi | isitifiketi esingu-{n} | izitifiketi ezingu-{n}",
+    "interesses": "{n} unentshisekelo | {n} unentshisekelo | {n} banentshisekelo",
+    "manifester_interet": "Bonisa intshisekelo yami",
+    "erreur_chargement": "Akukwazekanga ukulayisha leli fakhalthi okwamanje.",
+    "meta_titre": "Ifakhalthi | Muniversa",
+    "libelle": "Ifakhalthi",
+    "programmes": {
+      "licences": "Ama-degree",
+      "masters": "Ama-master",
+      "doctorats": "Ama-doctorate",
+      "certificats": "Izitifiketi"
+    },
+    "non_chargee": "Leli fakhalthi alikwazanga ukulayishwa",
+    "introuvable": "Ifakhalthi ayitholakalanga",
+    "introuvable_texte": "Ifakhalthi oyifunayo ayikho noma ayisewona umlingani.",
+    "retour": "Emuva kumafakhalthi",
+    "a_propos": "Mayelana",
+    "programmes_proposes": "Izinhlelo ezinikezwayo",
+    "points_forts": "Amaphuzu aqinile",
+    "domaines": "Imikhakha yezifundo",
+    "site": "Iwebhusayithi yesikhungo",
+    "conditions": "Imibandela yokwamukelwa",
+    "diplome_minimum": "Iziqu ezincane ezidingekayo",
+    "langues_enseignement": "Izilimi zokufundisa",
+    "frais_annuels": "Izimali zonyaka",
+    "frais_fourchette": "{min} kuya ku-{max} FCFA",
+    "bourses": "Imifundaze etholakalayo",
+    "periodes": "Izikhathi zokubhalisa",
+    "effectifs": "Inani labafundi",
+    "inscrits_total": "Bonke ababhalisile",
+    "cette_annee": "Kulo nyaka",
+    "candidater": "Faka isicelo"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Uhlelo lokuqeqeshwa",
+    "chapitres": "asikho isahluko | isahluko esingu-{n} | izahluko ezingu-{n}",
+    "lecons": "asikho isifundo | isifundo esingu-{n} | izifundo ezingu-{n}",
+    "vide": "Uhlelo oluningiliziwe lwalokhu kuqeqeshwa luzotholakala maduze.",
+    "ma_progression": "Inqubekela phambili yami",
+    "progression": "{faites}/{total} izifundo · {pct} %",
+    "reserve_titre": "Okuqukethwe okwababhalisile kuphela",
+    "reserve_texte": "Bhalisa mahhala ukuze uthole amavidiyo, izinsiza nezinsizakusebenza zesifundo ngasinye.",
+    "inscrire_acceder": "Bhalisa ukuze ufinyelele",
+    "chapitre_n": "Isahluko {n}.",
+    "document": "Idokhumenti",
+    "video_lecon": "Ividiyo yesifundo",
+    "telecharger_document": "Landa idokhumenti",
+    "lecon_terminee": "Isifundo siqediwe",
+    "marquer_terminee": "Maka njengokuqediwe"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: Isikhungo samanyuvesi sokuthuthukiswa kwe-Afrika | AfricanS",
+    "meta_description": "Ukusabalalisa ukuqeqeshwa kwabantu abaningi ngezindaba zentuthuko nokubusa e-Afrika.",
+    "sections": {
+      "facultes_titre": "Amafakhalthi",
+      "facultes_description": "Thola amafakhalthi esibambisene nawo nezinhlelo zawo ezihamba phambili.",
+      "facultes_action": "Hlola amafakhalthi",
+      "formations_titre": "Ukuqeqeshwa",
+      "formations_description": "Ama-MOOC, ama-workshop nokubonisana ukuze uthuthukise amakhono akho."
+    },
+    "voir_formations": "Bona ukuqeqeshwa",
+    "aide": "Yini i-Muniversa?",
+    "a_venir": "Ukuqeqeshwa okuzayo",
+    "inscrits": "{n} obhalisile | {n} obhalisile | {n} ababhalisile",
+    "aucune_titre": "Akukho ukuqeqeshwa okuzayo okwamanje",
+    "aucune_texte": "Amaseshini alandelayo azovela lapha uma esevulwa.",
+    "stats": {
+      "titre": "Izibalo",
+      "facultes": "Amafakhalthi esibambisene nawo",
+      "formations": "Ukuqeqeshwa okutholakalayo",
+      "apprenants": "Abafundi ababhalisile",
+      "territoires": "Izindawo ezimelwe"
+    }
+  },
+  "formations": {
+    "titre": "Ukuqeqeshwa okutholakalayo",
+    "sous_titre": "Ama-MOOC, ama-CLOM, ama-workshop nokubonisana ukuze uthuthukise amakhono akho",
+    "compteur": "akukho ukuqeqeshwa | ukuqeqeshwa oku-{n} | ukuqeqeshwa oku-{n}",
+    "rechercher": "Sesha ukuqeqeshwa",
+    "recherche_placeholder": "Isihloko, isikhulumi, igama elisemqoka…",
+    "trier_par": "Hlela nge",
+    "aucune_critere": "Akukho ukuqeqeshwa okuhambisana nalokho okufunayo",
+    "aucune_programmee": "Akukho ukuqeqeshwa okuhleliwe okwamanje",
+    "filtres": "Izihlungi",
+    "aussi": "Okunye ku-Muniversa",
+    "mon_espace": "Isikhala sami",
+    "africalive": "Africalive",
+    "inscription_titre": "Bhalisela ukuqeqeshwa",
+    "inscription_confirmer": "Ufuna ukubhalisela {titre}.",
+    "inscription_en_cours": "Iyabhalisa…",
+    "meta_titre": "Ukuqeqeshwa | Muniversa",
+    "inscription_reussie": "Ukubhalisa kuphumelele!",
+    "inscription_erreur": "Iphutha ekubhaliseni. Qinisekisa ukuthi ungene ngemvume."
+  },
+  "detail": {
+    "introuvable_titre": "Ukuqeqeshwa akutholakalanga",
+    "introuvable_texte": "Lokhu kuqeqeshwa akukho noma akusanikezwa.",
+    "retour": "Emuva ekuqeqeshweni",
+    "objectif": "Inhloso",
+    "objectif_vide": "Izinhloso zalokhu kuqeqeshwa zizochazwa maduze.",
+    "presentation": "Isethulo",
+    "prerequis": "Okudingeka kuqala",
+    "intervenants": "Izikhulumi",
+    "responsable": "Umphathi wokuqeqeshwa",
+    "autres_intervenants": "Ezinye izikhulumi zingamenyezelwa ngaphambi kokuqala.",
+    "inscription": "Ukubhalisa",
+    "acces_en_ligne": "Ukufinyelela ku-inthanethi",
+    "inscrit": "Ubhalisile",
+    "fin": "Ukuphela",
+    "format": "Ifomethi",
+    "ville": "Idolobha",
+    "certifiante": "Kunesitifiketi",
+    "evaluation_finale": "Ukuhlolwa kokugcina"
+  },
+  "facultes": {
+    "meta_titre": "Amafakhalthi esibambisene nawo | Muniversa",
+    "titre": "Amafakhalthi esibambisene nawo",
+    "sous_titre": "Amafakhalthi asebenzisana ne-Muniversa ukuze uphumelele emfundweni",
+    "compteur": "alikho ifakhalthi | ifakhalthi eli-{n} | amafakhalthi angu-{n}",
+    "inscriptions_fermees": "Ukubhalisa kuvaliwe",
+    "aucune": "Alikho ifakhalthi esibambisene nalo okwamanje",
+    "aucune_critere": "Alikho ifakhalthi elihambisana nalokho okufunayo",
+    "recherche_placeholder": "Igama, isifinyezo, umkhakha…",
+    "domaine": "Umkhakha wezifundo",
+    "tous_domaines": "Yonke imikhakha",
+    "type_etablissement": "Uhlobo lwesikhungo",
+    "tous_types": "Zonke izinhlobo",
+    "public": "Okukahulumeni",
+    "prive": "Okuzimele",
+    "ouvertes_uniquement": "Ukubhalisa okuvuliwe kuphela",
+    "interet_pour": "Ubonisa intshisekelo yakho ku-{titre}.",
+    "candidature_fermee": "Ukufaka isicelo ku-inthanethi akukavulwa. Okwamanje, xhumana ngqo nesikhungo esingumlingani.",
+    "erreur_liste": "Iphutha ekulayisheni amafakhalthi",
+    "erreur_introuvable": "Ifakhalthi ayitholakalanga",
+    "erreur_detail": "Iphutha ekulayisheni ifakhalthi"
+  },
+  "mon_espace": {
+    "titre": "Isikhala Sami se-INUDA",
+    "sous_titre": "Landela uhambo lwakho lokuqeqeshwa",
+    "mes_inscriptions": "Ukubhalisa kwami",
+    "gerer": "Phatha ukuqeqeshwa kwakho futhi ulandelele inqubekela phambili yakho",
+    "retour": "Emuva ku-INUDA",
+    "stats": {
+      "suivies": "Ukuqeqeshwa okulandelwayo",
+      "terminees": "Okuqediwe"
+    },
+    "statuts": {
+      "en_cours": "Kuyaqhubeka",
+      "terminee": "Kuqediwe",
+      "non_commencee": "Akukaqalwa"
+    },
+    "demo_titre": "Imodi yokubonisa",
+    "demo_texte": "Leli khasi libonisa imininingwane yokubonisa. Ngena ngemvume ukuze ubone ukubhalisa kwakho kwangempela futhi ulandelele inqubekela phambili yakho.",
+    "recherche_placeholder": "Sesha ukuqeqeshwa...",
+    "tous_statuts": "Zonke izimo",
+    "progression": "Inqubekela phambili",
+    "inscrit_le": "Ubhalise ngo-{date}",
+    "heures_estimees": "{n} h ezilinganisiwe",
+    "certificat": "Isitifiketi",
+    "aucune": "Akukho ukubhalisa okutholakele",
+    "decouvrir": "Thola ukuqeqeshwa",
+    "meta_titre": "Isikhala Sami - INUDA",
+    "fil_universite": "Inyuvesi",
+    "fil_mon_espace": "Isikhala Sami"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Yini i-BadGoodhabits?",
+      "erreur_chargement": "Akukwazekanga ukulayisha iminikelo",
+      "feliciter": "Halalisela",
+      "gravite": "Ubungozi",
+      "impact": "Umthelela",
+      "impact_niveau": "Umthelela {niveau}",
+      "meta_description": "Ukudalula imikhuba emibi nokuhalalisela izenzo ezinhle.",
+      "meta_titre": "BadGoodhabits: Ukubusa kwezakhamuzi | AfricanS",
+      "preuve": "Ubufakazi",
+      "sous_titre": "Ukudalula imikhuba emibi nokuhalalisela izenzo ezinhle",
+      "vide": "Iminikelo eshicilelwe izovela lapha."
+    },
+    "compteurs": {
+      "felicitations": "{n} ukuhalalisela | {n} ukuhalalisela | {n} ukuhalalisela",
+      "likes": "{n} like | {n} like | {n} ama-like",
+      "soutiens": "{n} ukwesekwa | {n} ukwesekwa | {n} ukwesekwa"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Yakha uhla lwemikhuba emihle engaphindwa.",
+            "titre": "Gcina imizamo"
+          },
+          "partager": {
+            "texte": "Sabalalisa iminikelo odongeni lomphakathi ukuze yaziwe.",
+            "titre": "Yabelana kabanzi"
+          },
+          "signaler": {
+            "texte": "Bhala imikhuba emibi nobufakazi (izithombe, amadokhumenti e-PDF).",
+            "titre": "Bika okulimazayo"
+          },
+          "valoriser": {
+            "texte": "Qhakambisa imizamo eyisibonelo nekhuthazayo.",
+            "titre": "Qhakambisa okuhle kakhulu"
+          }
+        },
+        "intro": "Izenzo zethu zansuku zonke zakha i-Afrika yakusasa. {marque} yindawo yezakhamuzi yoku-{bonnes} nokuthi {nuit} inzuzo yomphakathi, ngokusekelwe emaqinisweni angaqinisekiswa: ukuze sikhulise ndawonye umthwalo wemfanelo, ukungafihli nobuzakhamuzi obusebenzayo.",
+        "intro_bonnes": "khanyisa imikhuba emihle",
+        "intro_nuit": "kubikwe okulimaza",
+        "objectif": "Ukuqinisa ubuzakhamuzi nomuzwa womthwalo wemfanelo, ukukhuthaza ukungafihli nokuziphendulela, nokusabalalisa izibonelo ezinhle ezikhuthaza abaningi.",
+        "outils": {
+          "gravite": "Ubungozi nomthelela",
+          "partage": "Ukwabelana nomphakathi",
+          "photos": "Izithombe namadokhumenti (PDF)",
+          "signalements": "Imibiko enobufakazi"
+        },
+        "sous_titre": "Dalula okulimazayo, halalisela okukhuthazayo"
+      },
+      "commun": {
+        "faire": "Ongakwenza lapha",
+        "notre_objectif": "Inhloso yethu",
+        "outils": "Amathuluzi atholakalayo kuwe"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Hlela uhlaziyo ngalunye ngezingxenye ezimbili: ukubandlulula neqiniso.",
+            "titre": "Shicilela ukuqinisekisa"
+          },
+          "reagir": {
+            "texte": "Thanda izingxenye, sabela nge-emoji futhi ubike okuqukethwe okudukisayo.",
+            "titre": "Sabela futhi ubike"
+          },
+          "sources": {
+            "texte": "Khombisa umthombo wokuqala futhi unamathisele ubufakazi (isithombe noma i-PDF).",
+            "titre": "Buyela emithonjeni"
+          },
+          "verifier": {
+            "texte": "Hlolisisa ama-athikili, izithombe, amavidiyo namahemuhemu, ndawonye.",
+            "titre": "Qinisekisa ndawonye"
+          }
+        },
+        "intro": "Ku-inthanethi, kusakazeka imibono eminingi engelona iqiniso nolwazi olungamanga mayelana ne-Afrika. {marque} yindawo lapho siqinisekisa khona {ensemble} okuqukethwe okusakazekayo, ama-athikili, izithombe, amavidiyo, amahemuhemu, ukuze sihlukanise iqiniso namanga futhi sixoxe nge-Afrika {fiable}.",
+        "intro_ensemble": "ndawonye",
+        "intro_fiable": "ethembekile, enemininingwane futhi eqinisekisiwe",
+        "objectif": "Ukunciphisa ulwazi olungamanga nemibono engelona iqiniso nge-Afrika, ukuqinisa ukucabanga okujulile komuntu ngamunye nokubonisa isithombe esiyiqiniso sezwekazi.",
+        "outils": {
+          "collaborative": "Ukuqinisekisa ngokubambisana",
+          "reactions": "Ukusabela nokubika",
+          "sources": "Imithombo nobufakazi",
+          "volets": "Izingxenye zokubandlulula / zeqiniso"
+        },
+        "sous_titre": "Qinisekisa ulwazi futhi uvikele iqiniso nge-Afrika"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Xhumanisa umbono wakho nesihloko: ukubusa, imfundo, impilo, imvelo…",
+            "titre": "Gxila odabeni"
+          },
+          "diffuser": {
+            "texte": "Yabelana ngeziphakamiso ezikukhuthazayo odongeni lomphakathi.",
+            "titre": "Sabalalisa emphakathini"
+          },
+          "explorer": {
+            "texte": "Phequlula futhi uhlunge imibono yomphakathi ngesihloko nangendawo.",
+            "titre": "Hlola iziphakamiso"
+          },
+          "proposer": {
+            "texte": "Shicilela isiphakamiso esihlelekile: inhloso, izindlela ezibambekayo nabazuzayo.",
+            "titre": "Phakamisa umbono"
+          }
+        },
+        "intro": "I-Afrika igcwele imibono namathalente. {marque} yilabhorethri yobuhlakani obuhlanganyelwe: indawo lapho sihlanganisa khona imibono, ubuchwepheshe nolwazi ukuze sicabange, ndawonye, {reponses} ezinseleleni zezwekazi, zabadabuka e-Afrika nezabahlala phesheya.",
+        "intro_reponses": "izimpendulo ezibambekayo",
+        "objectif": "Ukuveza izixazululo ezintsha zentuthuko ye-Afrika, ukwandisa ukubamba iqhaza kwezakhamuzi ezingxoxweni ezinkulu nokusondeza ochwepheshe, izikhungo nezakhamuzi.",
+        "outils": {
+          "categories": "Izigaba zezihloko",
+          "partage": "Ukwabelana nomphakathi",
+          "recherche": "Ukusesha nezihlungi",
+          "structurees": "Iziphakamiso ezihlelekile"
+        },
+        "sous_titre": "Ilabhorethri yobuhlakani obuhlanganyelwe ye-Afrika"
+      }
+    },
+    "erreurs": {
+      "chargement": "Iphutha ekulayisheni",
+      "inconnue": "Iphutha elingaziwa",
+      "partage": "Iphutha ekwabelaneni.",
+      "reaction": "Iphutha ekusabeleni",
+      "signalement": "Iphutha ekubikeni"
+    },
+    "factcheck": {
+      "aide": "Yini i-Factcheck?",
+      "meta_description": "Qinisekisa ndawonye imibono engelona iqiniso nolwazi olungamanga olusakazekayo nge-Afrika.",
+      "meta_titre": "Factcheck: Ukubusa kwezakhamuzi | AfricanS",
+      "prejuge": "Ukubandlulula",
+      "preuve_pdf": "Ubufakazi (PDF)",
+      "preuve_photo": "Bona ubufakazi (isithombe)",
+      "publier": "Shicilela i-factcheck",
+      "realite": "Iqiniso",
+      "sans_preuve": "Abukho ubufakazi",
+      "sources": "Imithombo",
+      "sous_titre": "Qinisekisa imibono engelona iqiniso nge-Afrika",
+      "type": {
+        "adage_legende": "Isaga / Inganekwane",
+        "fait_vecu": "Into eyenzeka noma ebonwe",
+        "on_dit": "Kuthiwa / kuzwakele"
+      },
+      "vide": "Ukuqinisekisa okushicilelwe kuzovela lapha."
+    },
+    "filtres": {
+      "titre": "Izihlungi",
+      "tous_territoires": "Zonke izindawo",
+      "verifies_uniquement": "Okuqinisekisiwe kuphela"
+    },
+    "ideaforces": {
+      "aide": "Yini i-Ideaforces?",
+      "aucune": "Awukho umbono otholakele",
+      "meta_description": "Yabelana ngemibono neziqondiso ngezindaba zentuthuko yezwekazi.",
+      "meta_titre": "Ideaforces: Ukubusa kwezakhamuzi | AfricanS",
+      "objectif": "Inhloso",
+      "proposer": "Phakamisa umbono",
+      "sous_titre": "Yabelana ngemibono neziqondiso ngezindaba zentuthuko",
+      "vide": "Iziphakamiso ezishicilelwe zizovela lapha."
+    },
+    "index": {
+      "aucune": "Awukho umnikelo okwamanje",
+      "contributions": "Iminikelo",
+      "dernieres": "Iminikelo yakamuva",
+      "espaces": {
+        "badhabits": "Ukubika imikhuba emibi nemikhuba eyingozi.",
+        "factcheck": "Ukuqinisekisa amaqiniso nokulwa nolwazi olungamanga.",
+        "ideaforces": "Iziphakamiso zemibono namandla amahle e-Afrika."
+      },
+      "espaces_titre": "Izindawo ezintathu zezakhamuzi",
+      "explorer": "Hlola",
+      "meta_description": "Ukubandakanya izakhamuzi zase-Afrika, abadabuka e-Afrika nabahlala phesheya ekuthuthukiseni ukubusa kwezepolitiki, kwezenhlalakahle nokwezomnotho kwe-Afrika.",
+      "meta_titre": "Novagouv: Ukubusa kwezakhamuzi | AfricanS",
+      "sous_titre": "Nikela ekuthuthukiseni umphakathi wethu",
+      "vide": "Iminikelo yezindawo ezintathu izovela lapha uma isishicilelwe."
+    },
+    "liste": {
+      "aucun_resultat": "Ayikho imiphumela etholakele",
+      "filtres": "(kuhlungiwe) | (kuhlungiwe) | (kuhlungiwe)",
+      "modifier_filtres": "Zama ukushintsha izihlungi zakho zokusesha.",
+      "resultats": "ayikho imiphumela | umphumela ongu-{n} | imiphumela engu-{n}"
+    },
+    "modale": {
+      "ajouter_url": "Engeza i-URL",
+      "aucun_media": "Ayikho imidiya. Engeza ama-URL ezithombe, amavidiyo noma amadokhumenti uma kudingeka.",
+      "choisir_image": "Khetha isithombe",
+      "date_publication": "Usuku olulondoloziwe wusuku lokushicilelwa.",
+      "erreur_publication": "Iphutha ekushicileleni",
+      "erreur_territoires": "Iphutha ekulayisheni izindawo",
+      "erreurs": {
+        "territoire": "Sicela ukhethe indawo."
+      },
+      "image": "Isithombe esichazayo",
+      "image_invalide": "Sicela ukhethe isithombe (JPEG, PNG noma WebP).",
+      "joindre": "Namathisela ifayela",
+      "localisation": "Indawo",
+      "medias": "Imidiya (ama-URL ayazikhethela)",
+      "pdf_joint": "Idokhumenti ye-PDF enamathiselwe",
+      "photo_jointe": "Isithombe esinamathiselwe",
+      "preuve": "Ubufakazi (isithombe noma i-PDF)",
+      "publication_en_cours": "Iyashicilela…",
+      "publication_immediate": "Umnikelo wakho uzoshicilelwa ngokushesha futhi ubonwe yibo bonke abasebenzisi.",
+      "region": "Isifunda",
+      "retirer_image": "Khipha isithombe",
+      "retirer_preuve": "Khipha ubufakazi",
+      "retirer_url": "Khipha i-URL {n}",
+      "selectionner_territoire": "Khetha indawo",
+      "televersement": "Iyalayisha…",
+      "televersement_impossible": "Akukwazeki ukulayisha",
+      "ville": "Idolobha / Isigodi / Indawo"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Engeza indlela",
+      "ajouter_solution": "Engeza isiphakamiso",
+      "anonyme": "Shicilela ngaphandle kokuziveza",
+      "anonyme_aide": "Igama lakho ngeke liboniswe emphakathini",
+      "aucun_media": "Ayikho imidiya. Engeza ama-URL ezithombe noma amavidiyo uma kudingeka.",
+      "aucune_modalite": "Ayikho indlela. Engeza okungenani indlela eyodwa ebambekayo.",
+      "aucune_solution": "Asikho isiphakamiso. Phakamisa izixazululo ezibambekayo (kuyazikhethela).",
+      "categories_bonne": {
+        "civisme": "Ubuzakhamuzi",
+        "education": "Imfundo",
+        "environnement": "Imvelo",
+        "initiative_citoyenne": "Umzamo wezakhamuzi",
+        "innovation_sociale": "Ukusungula okusha kwezenhlalakahle",
+        "leadership_exemplaire": "Ubuholi obuyisibonelo",
+        "sante": "Impilo",
+        "service_public_exemplaire": "Inkonzo yomphakathi eyisibonelo",
+        "solidarite": "Ubumbano",
+        "transparence": "Ukungafihli"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Ukufinyelela okulinganiselwe ezinsizeni",
+        "corruption": "Inkohlakalo",
+        "infrastructure_degradee": "Ingqalasizinda eyonakele",
+        "insalubrite": "Ukungcola",
+        "probleme_securite": "Inkinga yokuphepha",
+        "service_public_defaillant": "Inkonzo yomphakathi ehlulekayo"
+      },
+      "courriel": "I-imeyili",
+      "description_placeholder_bonne": "Chaza ngamafuphi lo mkhuba omuhle…",
+      "description_placeholder_mauvaise": "Chaza ngamafuphi inkinga…",
+      "details": "Imininingwane yenkinga",
+      "details_placeholder": "Chaza ngokuningiliziwe inkinga, isimo sayo, imiphumela yayo…",
+      "erreurs": {
+        "courriel": "Faka i-imeyili evumelekile.",
+        "details": "Imininingwane yenkinga kufanele ibe nezinhlamvu okungenani ezingu-10.",
+        "identite": "Igama lakho nesibongo njengoba kubhalisiwe kuyadingeka embikweni.",
+        "modalite": "Engeza okungenani indlela eyodwa yokuphinda.",
+        "telephone": "Faka inombolo yocingo yokuxhumana."
+      },
+      "etapes": {
+        "detail": "Imininingwane",
+        "pratique": "Umkhuba",
+        "preuves": "Ubufakazi nendawo",
+        "publication": "Wena nokushicilela"
+      },
+      "identite": "Imininingwane yobunikazi bakho",
+      "identite_aide": "Umbiko awukwazi ukuba ngowongaziwa: kufanele wabelane ngobunikazi bakho bangempela nemininingwane yokuxhumana.",
+      "modalite_placeholder": "Indlela {n}…",
+      "modalites": "Izindlela ezibambekayo zokuphinda",
+      "modalites_aide": "Chaza izindlela ezibambekayo zokuphinda lo mkhuba omuhle: izinyathelo, imibandela, izinsiza…",
+      "modalites_max": "(izindlela ezingu-10 ubuningi)",
+      "nom": "Isibongo (njengoba kubhalisiwe)",
+      "prenom": "Igama (njengoba kubhalisiwe)",
+      "preuves": "Ubufakazi (izithombe noma i-PDF)",
+      "preuves_aide": "Kufika kumafayela angu-5 (izithombe ze-JPEG, PNG, WebP noma i-PDF).",
+      "publication_bonne": "Ukuhalalisela kwakho kuzoshicilelwa ngokushesha. Hlala ugxile emaqinisweni futhi ukhuthaze.",
+      "publication_mauvaise": "Umbiko wakho uzoshicilelwa ngokushesha. Hlala ugxile emaqinisweni futhi uhlonipha.",
+      "reproductibilite": "Ukuphindeka / Ukudluliselwa",
+      "reproductibilite_placeholder": "Eminye imiphakathi ingasiphinda kanjani lesi senzo?",
+      "retirer_modalite": "Khipha indlela {n}",
+      "retirer_preuve": "Khipha ubufakazi {n}",
+      "retirer_solution": "Khipha isiphakamiso {n}",
+      "solution_placeholder": "Isiphakamiso {n}…",
+      "solutions": "Izixazululo eziphakanyisiwe",
+      "solutions_max": "(iziphakamiso ezingu-10 ubuningi)",
+      "sous_titre_bonne": "Qhakambisa isenzo sokubusa esiyisibonelo",
+      "sous_titre_mauvaise": "Dalula inkinga yokubusa",
+      "telephone": "Ukuxhumana (ucingo)",
+      "temoignages": "Ubufakazi bofakazi",
+      "temoignages_placeholder_bonne": "Ubufakazi bofakazi, izibalo, imidiya…",
+      "temoignages_placeholder_mauvaise": "Ubufakazi babantu abathintekile noma ababone okwenzekile…",
+      "temoignages_preuves": "Ubufakazi bofakazi / Ubufakazi",
+      "titre_placeholder_bonne": "Fingqa umkhuba omuhle ngomusho owodwa…",
+      "titre_placeholder_mauvaise": "Fingqa umkhuba omubi ngomusho owodwa…"
+    },
+    "modale_factcheck": {
+      "caracteres": "izinhlamvu ezingu-{n} (okungenani ezingu-10)",
+      "contenu": "Okuqukethwe kwe-factcheck",
+      "contenu_placeholder": "Chaza umbono okufanele uqinisekiswe futhi ulethe uhlaziyo lwakho olusekelwe emaqinisweni…",
+      "contenu_trop_court": "Okuqukethwe kwe-factcheck kufanele kube nezinhlamvu okungenani ezingu-10.",
+      "etapes": {
+        "affirmation": "Isitatimende",
+        "analyse": "Uhlaziyo"
+      },
+      "sinon_sans_preuve": "Uma kungenjalo, kuzoboniswa « Abukho ubufakazi ».",
+      "source": "Umthombo",
+      "sous_titre": "Qinisekisa umbono ongelona iqiniso nge-Afrika",
+      "titre": "Shicilela i-FactCheck",
+      "titre_prejuge": "Isihloko sokubandlulula",
+      "titre_realite": "Isihloko seqiniso",
+      "type": "Uhlobo",
+      "type_on_dit": "Kuthiwa / kuzwakele kwenye indawo",
+      "verdict": "Isinqumo",
+      "verdicts": {
+        "faux": "Amanga",
+        "non_verifie": "Akuqinisekisiwe",
+        "partiellement_vrai": "Iqiniso ngokwengxenye",
+        "trompeur": "Kuyadukisa",
+        "vrai": "Iqiniso"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Engeza isinyathelo",
+      "aucune_etape": "Asikho isinyathelo. Chaza izinyathelo ezibambekayo zokusebenzisa (kuyazikhethela).",
+      "categorie": "Isigaba",
+      "categories": {
+        "acces_energie": "Ukufinyelela kugesi namandla",
+        "amelioration_gouvernance": "Ukuthuthukiswa kokubusa",
+        "autre": "Okunye",
+        "education_formation": "Imfundo nokuqeqeshwa",
+        "emploi_jeunes": "Imisebenzi yentsha",
+        "environnement": "Imvelo",
+        "infrastructures": "Ingqalasizinda",
+        "lutte_corruption": "Ukulwa nenkohlakalo",
+        "retour_cerveaux": "Ukubuya kwabanolwazi",
+        "sante_publique": "Impilo yomphakathi",
+        "transport": "Ezokuthutha",
+        "union_africains": "Ubunye babantu base-Afrika",
+        "union_diaspora": "Ubunye babahlala phesheya",
+        "urbanisation_durable": "Ukwakhiwa kwamadolobha okuqhubekayo"
+      },
+      "description_generale": "Incazelo jikelele",
+      "description_placeholder": "Yethula ngamafuphi isiphakamiso sakho…",
+      "details": "Imininingwane yesiphakamiso",
+      "details_placeholder": "Chaza umbono wakho ngokuningiliziwe: izinhloso, izindlela, abazuzayo…",
+      "erreurs": {
+        "categorie": "Sicela ukhethe isigaba.",
+        "description": "Incazelo jikelele kufanele ibe nezinhlamvu okungenani ezingu-10.",
+        "details": "Imininingwane yesiphakamiso kufanele ibe nezinhlamvu okungenani ezingu-10.",
+        "titre": "Isihloko kufanele sibe nezinhlamvu okungenani ezingu-5."
+      },
+      "etape_placeholder": "Isinyathelo {n}…",
+      "etapes": {
+        "idee": "Umbono",
+        "localisation": "Indawo nemidiya",
+        "mise_en_oeuvre": "Ukusetshenziswa"
+      },
+      "impact": "Umthelela olindelekile",
+      "impact_placeholder": "Imiphumela emihle elindelekile esikhathini esifushane neside…",
+      "modalites": "Izindlela zokusebenza ezibambekayo eziphakanyisiwe",
+      "modalites_max": "(izinyathelo ezingu-10 ubuningi)",
+      "plan": "Uhlelo lokusebenzisa",
+      "plan_placeholder": "Izinyathelo ezibambekayo zokusebenzisa umbono…",
+      "preciser_categorie": "Cacisa isigaba",
+      "publication_immediate": "Isiphakamiso sakho sizoshicilelwa ngokushesha futhi sibonwe wumphakathi wonke.",
+      "ressources": "Izinsiza ezidingekayo",
+      "ressources_placeholder": "Abantu, imali, izinto…",
+      "retirer_etape": "Khipha isinyathelo {n}",
+      "sous_titre": "Yabelana ngesiqondiso sentuthuko",
+      "titre": "Phakamisa umbono onamandla",
+      "titre_placeholder": "Beka umbono wakho ngomusho owodwa ocacile…",
+      "titre_proposition": "Isihloko sesiphakamiso",
+      "urgence": "Ukuphuthuma",
+      "urgences": {
+        "critique": "Kubucayi",
+        "elevee": "Kuphezulu",
+        "faible": "Kuphansi"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Kubucayi",
+        "faible": "Kuphansi",
+        "grave": "Kubi kakhulu",
+        "moyenne": "Kumaphakathi"
+      },
+      "impact": {
+        "exemplaire": "Kuyisibonelo",
+        "faible": "Kuncane",
+        "fort": "Kunamandla",
+        "moyen": "Kumaphakathi"
+      }
+    },
+    "partage": {
+      "email": "I-imeyili",
+      "partager_mur": "Yabelana odongeni",
+      "titre_modale": "Yabelana ngalokhu okuthunyelwe",
+      "titre_mur": "Yabelana odongeni /publications",
+      "vous_partagez": "Wabelana nge-{titre} odongeni lomphakathi."
+    },
+    "reactions": {
+      "coeur": "Inhliziyo",
+      "jaime_pas": "Angikuthandi",
+      "pouce": "Ngiyakuthanda",
+      "rire": "Kuyangihlekisa"
+    },
+    "signalement": {
+      "confirmer": "Bika lokhu okuthunyelwe njengokungafanele noma okudukisayo?",
+      "deja_signale": "Wawusukubikile lokhu okuthunyelwe.",
+      "merci": "Siyabonga, umbiko wakho wamukelwe.",
+      "signale": "Kubikiwe",
+      "suspendue": "Okuthunyelwe kumisiwe: kweqe umkhawulo wemibiko.",
+      "titre_signale": "Ukubikile lokhu okuthunyelwe",
+      "titre_signaler": "Bika lokhu okuthunyelwe"
+    }
+  }
+}

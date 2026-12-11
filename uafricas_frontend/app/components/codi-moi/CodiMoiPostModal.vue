@@ -16,7 +16,7 @@
 
           <!-- En-tête -->
           <div class="p-6 border-b border-gray-100">
-            <div class="flex items-start justify-between pr-10">
+            <div class="flex items-start justify-between pe-10">
               <div class="flex items-center space-x-4">
                 <div class="w-14 h-14 rounded-full bg-gradient-to-br from-custom-chocolat to-amber-600 flex items-center justify-center text-white font-bold text-xl">
                   {{ (post.auteur.prenom || post.auteur.nom).charAt(0) }}
@@ -29,7 +29,7 @@
                     <span>{{ formaterRelatif(post.created_at) }}</span>
                     <span>&#8226;</span>
                     <span class="flex items-center">
-                      <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
+                      <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />
                       {{ post.pays ? nomTerritoire(post.pays) : t('codimoi.carte.non_specifie') }}
                     </span>
                     <template v-if="post.groupe_ethnique">
@@ -163,7 +163,7 @@
                 />
               </div>
               <div class="text-sm text-gray-500">
-                <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />
+                <font-awesome-icon icon="fa-solid fa-eye" class="me-1" />
                 {{ t('codimoi.modale.vues_non_comptees') }}
               </div>
             </div>
@@ -197,8 +197,8 @@
                     :disabled="!nouveauCommentaire.trim() || envoiCommentaire"
                     class="px-5 py-2 bg-custom-green text-white rounded-lg text-sm font-medium hover:bg-green-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
-                    <font-awesome-icon v-if="envoiCommentaire" icon="fa-solid fa-spinner" class="animate-spin mr-2" />
-                    <font-awesome-icon v-else icon="fa-solid fa-paper-plane" class="mr-2" />
+                    <font-awesome-icon v-if="envoiCommentaire" icon="fa-solid fa-spinner" class="animate-spin me-2" />
+                    <font-awesome-icon v-else icon="fa-solid fa-paper-plane" class="me-2" />
                     {{ t('commun.actions.publier') }}
                   </button>
                 </div>
@@ -232,7 +232,7 @@
                   <p class="text-gray-700 text-sm">{{ commentaire.contenu }}</p>
                   <div class="flex items-center space-x-4 mt-2">
                     <button class="text-xs text-gray-500 hover:text-custom-green flex items-center">
-                      <font-awesome-icon icon="fa-regular fa-heart" class="mr-1" />
+                      <font-awesome-icon icon="fa-regular fa-heart" class="me-1" />
                       {{ commentaire.nombre_likes }}
                     </button>
                   </div>

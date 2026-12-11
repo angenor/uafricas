@@ -237,6 +237,8 @@
 -- Langues espagnol et portugais (feature 016) : AVANT le seed, dont les
 -- traductions es/pt référencent la langue.
 \ir schemas/39a_i18n_langues_es_pt.sql
+-- Arabe et langues africaines (feature 017) : AVANT le seed, lui aussi.
+\ir schemas/39c_i18n_langues_africaines.sql
 -- Catalogue des clés du bundle front (fr = valeur_source, autres langues = traduction),
 -- GÉNÉRÉ par `pnpm i18n:seed` (uafricas_frontend) ; idempotent.
 \ir schemas/39b_i18n_seed.sql

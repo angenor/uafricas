@@ -153,7 +153,7 @@ const formaterDate = (iso: string) =>
             </div>
           </div>
 
-          <div class="shrink-0 pl-2 text-right">
+          <div class="shrink-0 ps-2 text-end">
             <span class="font-oswald text-base font-bold text-custom-green">+{{ formaterNombre(c.points) }}</span>
             <span
               v-if="c.montant !== null"

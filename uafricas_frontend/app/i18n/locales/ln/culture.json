@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Bomona bozwi ya bonkoko ya Afrika mpe mabaku ya diaspora",
+    "sous_titre": "Bozwi ya bonkoko ya Afrika",
+    "aide": "Africa-culture ezali nini ?",
+    "accroche": "Bikuke minei mpo na kokota na bonkoko ya kontina"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Botomboli ya Mitindo ya Afrika",
+      "description": "Kopesa motuya na libula ya bonkoko ya Afrika mpe ya bana na yango na mikili mosusu"
+    },
+    "expertise": {
+      "titre": "Boyebi ya Diaspora",
+      "description": "Komonisa makoki mpe mayele ya diaspora ya Afrika"
+    },
+    "opportunites": {
+      "titre": "Mabaku na Afrika",
+      "description": "Bafiche ya mayebisi ya mozindo na ntina ya mabaku ya Afrika"
+    },
+    "sabbatiques": {
+      "titre": "Bokabolani ya Sabbatique",
+      "description": "Programɛ ya bokabolani ya mayele mpe ya mateya oyo ekobaka"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Ekulu kati na bonkoko ya Afrika mpe ya diaspora na yango",
+    "intro": "Bonkoko ya Afrika mpe ya bana na yango na mikili mosusu ezali na bozwi monene, kasi mbala mingi epalangani mpe emonanaka mingi te. {marque} ezali esika na internet oyo ekangisi masanga ya bonkoko ya kontina, bana ya Afrika na mikili mosusu mpe diaspora mpo na {mission}.",
+    "intro_mission": "kotombola, koteya mpe kosolola na ntina ya bonkoko na biso",
+    "ce_que_vous_pouvez": "Oyo bokoki kosala kuna",
+    "valeurs_titre": "Botomboli ya mitindo",
+    "valeurs_texte": "Bomona libula ya bonkoko ya Afrika mpe ya bana na yango na mikili mosusu, oyo ekoki kosimbama mpe oyo ekoki kosimbama te, mpe makita, bandako ya bonkoko mpe biloko oyo ebikisaka yango.",
+    "expertise_titre": "Boyebi ya diaspora",
+    "expertise_texte": "Bolukaluka makoki mpe mayele ya diaspora ya Afrika mpe boyeba bayebi na yango.",
+    "opportunites_titre": "Mabaku na Afrika",
+    "opportunites_texte": "Botala bafiche ya mayebisi ya mozindo na ntina ya mabaku, etape na etape mpe etuka na etuka.",
+    "echanges_titre": "Bokabolani Sabbafrica",
+    "echanges_texte": "Bopendekisa to boyeba bokabolani ya mayele mpe ya mateya kati na diaspora mpe bibongiseli ya Afrika.",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kolendisa bomoto ya Afrika mpe ya bana na yango na mikili mosusu, mpe koleisa lisolo kati na bonkoko ndenge na ndenge mpe boyokani kati na masanga na biso."
+  }
+}

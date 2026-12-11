@@ -29,7 +29,7 @@
 
         <span class="absolute inset-0 grid place-items-center">
           <span class="grid size-14 place-items-center rounded-full bg-black/50 text-white transition group-hover:bg-af-chocolat">
-            <font-awesome-icon icon="fa-solid fa-play" class="ml-0.5 text-lg" />
+            <font-awesome-icon icon="fa-solid fa-play" class="ms-0.5 text-lg" />
           </span>
         </span>
 

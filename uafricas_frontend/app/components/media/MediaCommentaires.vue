@@ -212,7 +212,7 @@ onMounted(() => charger(1))
             <button
               v-if="commentaire.est_mien"
               type="button"
-              class="ml-auto text-xs text-af-live hover:underline cursor-pointer"
+              class="ms-auto text-xs text-af-live hover:underline cursor-pointer"
               @click="supprimer(commentaire)"
             >
               {{ t('commun.actions.supprimer') }}

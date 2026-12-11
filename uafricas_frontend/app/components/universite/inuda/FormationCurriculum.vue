@@ -149,7 +149,7 @@ const basculerTerminee = async (lecon: LeconPublic) => {
             <li v-for="(lecon, li) in chapitre.lecons" :key="lecon.id">
               <!-- Ligne de leçon -->
               <button type="button"
-                      class="w-full flex items-center gap-3 px-4 py-3 text-left transition hover:bg-gray-50"
+                      class="w-full flex items-center gap-3 px-4 py-3 text-start transition hover:bg-gray-50"
                       :class="{ 'cursor-default': !lecon.accessible }"
                       @click="basculerLecon(lecon)">
                 <!-- Indicateur -->

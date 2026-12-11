@@ -12,7 +12,7 @@
             <template v-if="p.motif_rejet"> · {{ t('jeu.mes_participations.motif', { motif: p.motif_rejet }) }}</template>
           </p>
         </div>
-        <div class="shrink-0 text-right text-[13px]/[1.4]">
+        <div class="shrink-0 text-end text-[13px]/[1.4]">
           <p v-if="p.rang" class="font-bold text-af-encre">{{ p.rang }}<sup>{{ suffixeRang(p.rang) }}</sup> {{ t('jeu.mes_participations.place') }}</p>
           <p v-if="p.taux != null" class="text-af-atone">{{ t('jeu.mes_participations.taux', { taux: p.taux }) }}</p>
           <p v-if="p.gain" class="font-bold text-af-vert">+{{ formaterNombre(p.gain) }}</p>

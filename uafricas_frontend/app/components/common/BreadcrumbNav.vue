@@ -42,13 +42,13 @@
           <NuxtLink
             v-if="item.to && index < breadcrumbItems.length - 1"
             :to="item.to"
-            class="ml-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors duration-200"
+            class="ms-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors duration-200"
           >
             {{ item.label }}
           </NuxtLink>
           <span
             v-else
-            class="ml-2 text-sm font-medium text-gray-900"
+            class="ms-2 text-sm font-medium text-gray-900"
             :class="{ 'text-custom-green': index === breadcrumbItems.length - 1 }"
           >
             {{ item.label }}

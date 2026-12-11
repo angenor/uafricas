@@ -30,7 +30,7 @@
         </p>
       </div>
 
-      <AfricansEtiquette v-if="categorie" ton="vert" class="ml-auto shrink-0">
+      <AfricansEtiquette v-if="categorie" ton="vert" class="ms-auto shrink-0">
         {{ categorie }}
       </AfricansEtiquette>
     </header>

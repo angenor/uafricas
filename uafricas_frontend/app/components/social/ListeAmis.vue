@@ -85,7 +85,7 @@ const quand = (iso: string): string => {
           :class="c.non_lus > 0 ? 'font-bold text-af-encre' : 'text-af-atone'"
         >
           <span v-if="c.verrouillee" class="text-af-atone italic">
-            <font-awesome-icon icon="fa-solid fa-ban" class="mr-1" />{{ t('social.messagerie.conversation_verrouillee') }}
+            <font-awesome-icon icon="fa-solid fa-ban" class="me-1" />{{ t('social.messagerie.conversation_verrouillee') }}
           </span>
           <template v-else-if="c.dernier_message">{{ c.dernier_message.extrait }}</template>
           <span v-else class="text-af-atone italic">{{ t('social.messagerie.aucun_message_demarrer') }}</span>

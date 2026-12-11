@@ -52,7 +52,7 @@
         </button>
         <button
           type="button"
-          class="ml-auto flex items-center gap-1.5 text-af-live transition hover:opacity-70"
+          class="ms-auto flex items-center gap-1.5 text-af-live transition hover:opacity-70"
           @click="$emit('archiver')"
         >
           <font-awesome-icon icon="fa-solid fa-trash" />

@@ -54,7 +54,7 @@ onMounted(async () => {
           :libelle-tous="t('media.page_tele_territoires.tous')"
         />
         <p v-if="continentales" class="mt-3 text-[12px]/[1.5] text-white/60">
-          <font-awesome-icon icon="fa-solid fa-circle-info" class="mr-1" />
+          <font-awesome-icon icon="fa-solid fa-circle-info" class="me-1" />
           {{ t('media.page_tele_territoires.continentales', continentales) }}
         </p>
       </MediaEnteteFamilleTele>

@@ -22,7 +22,7 @@
             />
             <div class="absolute -top-1 -right-1 bg-green-500 h-4 w-4 rounded-full border-2 border-white"></div>
           </div>
-          <div class="ml-3">
+          <div class="ms-3">
             <div class="font-bold text-gray-800">{{ userName }}</div>
             <div class="text-sm text-gray-500">{{ userEmail }}</div>
           </div>
@@ -60,7 +60,7 @@
       <div v-if="showFilters" class="transform transition-all duration-500 ease-out mb-4">
         <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
           <div class="flex items-center mb-4">
-            <div class="bg-blue-100 p-2 rounded-lg mr-3">
+            <div class="bg-blue-100 p-2 rounded-lg me-3">
               <font-awesome-icon icon="fa-solid fa-tags" class="text-blue-600 text-lg" />
             </div>
             <h3 class="font-bold text-lg text-gray-800">{{ t('forums.filtres.rapides') }}</h3>
@@ -87,7 +87,7 @@
       <div v-if="showAdvancedSearch" class="transform transition-all duration-500 ease-out">
         <div class="bg-white rounded-xl p-6 shadow-md border border-gray-100">
           <div class="flex items-center mb-4">
-            <div class="bg-purple-100 p-2 rounded-lg mr-3">
+            <div class="bg-purple-100 p-2 rounded-lg me-3">
               <font-awesome-icon icon="fa-solid fa-search" class="text-purple-600 text-lg" />
             </div>
             <h3 class="font-bold text-lg text-gray-800">{{ t('forums.filtres.avancee') }}</h3>
@@ -95,7 +95,7 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="space-y-2">
               <label class="block text-sm font-bold text-gray-700">
-                <font-awesome-icon icon="fa-solid fa-flag" class="mr-2 text-custom-green" />{{ t('forums.filtres.territoire') }}
+                <font-awesome-icon icon="fa-solid fa-flag" class="me-2 text-custom-green" />{{ t('forums.filtres.territoire') }}
               </label>
               <select
                 :value="filterCountry"
@@ -108,7 +108,7 @@
             </div>
             <div class="space-y-2">
               <label class="block text-sm font-bold text-gray-700">
-                <font-awesome-icon icon="fa-solid fa-users" class="mr-2 text-custom-green" />{{ t('forums.filtres.ethnie') }}
+                <font-awesome-icon icon="fa-solid fa-users" class="me-2 text-custom-green" />{{ t('forums.filtres.ethnie') }}
               </label>
               <select
                 :value="filterEthnie"
@@ -121,7 +121,7 @@
             </div>
             <div class="space-y-2">
               <label class="block text-sm font-bold text-gray-700">
-                <font-awesome-icon icon="fa-solid fa-tag" class="mr-2 text-custom-green" />{{ t('forums.filtres.categorie') }}
+                <font-awesome-icon icon="fa-solid fa-tag" class="me-2 text-custom-green" />{{ t('forums.filtres.categorie') }}
               </label>
               <select
                 :value="filterCategory"
@@ -137,7 +137,7 @@
               @click="emit('applyFilters')"
               class="bg-gradient-to-r from-custom-green to-green-600 text-white py-3 px-8 rounded-lg hover:from-green-600 hover:to-custom-green transition-all duration-300 transform hover:scale-105 shadow-lg font-medium"
             >
-              <font-awesome-icon icon="fa-solid fa-filter" class="mr-2" />
+              <font-awesome-icon icon="fa-solid fa-filter" class="me-2" />
               {{ t('forums.filtres.appliquer') }}
             </button>
           </div>

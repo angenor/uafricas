@@ -52,7 +52,7 @@ const formaterDate = (iso: string) =>
   <section v-if="!chargement && cadeaux && cadeaux.total > 0" class="space-y-3">
     <header class="flex flex-wrap items-baseline justify-between gap-2">
       <h3 class="font-oswald text-base font-bold" :class="sombre ? 'text-white' : 'text-gray-900'">
-        <font-awesome-icon icon="fa-solid fa-gift" class="mr-1.5 text-custom-chocolat" />
+        <font-awesome-icon icon="fa-solid fa-gift" class="me-1.5 text-custom-chocolat" />
         {{ t('engagement.cadeaux_recus.titre') }}
       </h3>
       <span class="text-xs" :class="sombre ? 'text-gray-400' : 'text-gray-500'">

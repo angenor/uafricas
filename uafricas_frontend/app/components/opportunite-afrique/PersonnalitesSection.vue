@@ -126,7 +126,7 @@ const proposerPersonnalite = () => {
   >
       <div v-show="!replie">
       <!-- Les pastilles de domaine ET l'action tiennent sur la même ligne :
-           `items-center` les aligne sur la même base, `ml-auto` pousse le
+           `items-center` les aligne sur la même base, `ms-auto` pousse le
            bouton à droite. -->
       <div class="mb-8 flex flex-wrap items-center gap-2">
         <button
@@ -143,7 +143,7 @@ const proposerPersonnalite = () => {
         </button>
 
         <AfricansBoutonIcone
-          class="ml-auto"
+          class="ms-auto"
           :libelle="t('opportunite.personnalites.proposer')"
           icone="fa-solid fa-plus"
           @click="proposerPersonnalite"

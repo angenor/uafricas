@@ -45,10 +45,10 @@
           class="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden"
         >
           <button
-            class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+            class="w-full flex items-center justify-between p-5 text-start hover:bg-gray-50 transition-colors"
             @click="toggleItem(index)"
           >
-            <span class="font-semibold text-gray-800 pr-4">{{ t(`apropos.faq.${item}.question`) }}</span>
+            <span class="font-semibold text-gray-800 pe-4">{{ t(`apropos.faq.${item}.question`) }}</span>
             <font-awesome-icon
               :icon="['fas', ouvert === index ? 'chevron-up' : 'chevron-down']"
               class="w-4 h-4 text-custom-green flex-shrink-0 transition-transform"

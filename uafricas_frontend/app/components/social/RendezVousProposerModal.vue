@@ -89,7 +89,7 @@ const soumettre = async () => {
           :maxlength="150"
           obligatoire
         />
-        <p class="mt-1 text-right text-[12px] text-af-atone-2">{{ sujet.length }}/150</p>
+        <p class="mt-1 text-end text-[12px] text-af-atone-2">{{ sujet.length }}/150</p>
       </div>
 
       <AfricansChamp

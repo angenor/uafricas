@@ -10,7 +10,7 @@
           <input type="checkbox"
                  v-model="filtres.types"
                  :value="type.value"
-                 class="mr-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
+                 class="me-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
           <span class="text-sm">{{ type.label }}</span>
         </label>
       </div>
@@ -24,7 +24,7 @@
           <input type="checkbox"
                  v-model="filtres.statuts"
                  :value="statut.value"
-                 class="mr-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
+                 class="me-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
           <span class="text-sm">{{ statut.label }}</span>
         </label>
       </div>

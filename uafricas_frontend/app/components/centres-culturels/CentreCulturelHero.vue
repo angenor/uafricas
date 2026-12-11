@@ -8,7 +8,7 @@ const { t } = useI18n()
 
 <template>
   <div
-    class="text-2xl font-bold p-5 bg-white rounded-r-xl mt-3 border-l-4 border-custom-green"
+    class="text-2xl font-bold p-5 bg-white rounded-e-xl mt-3 border-s-4 border-custom-green"
     data-aos="fade-up"
     data-aos-duration="800"
   >
@@ -26,7 +26,7 @@ const { t } = useI18n()
     </div>
     <div class="text-base font-normal mt-3 text-gray-700">
       {{ t('centres.hero.intro') }}
-      <ul class="list-disc ml-10 mt-2">
+      <ul class="list-disc ms-10 mt-2">
         <li>{{ t('centres.hero.activite_rayonnement') }}</li>
         <li>{{ t('centres.hero.activite_reseautage') }}</li>
         <li>{{ t('centres.hero.activite_alliances') }}</li>

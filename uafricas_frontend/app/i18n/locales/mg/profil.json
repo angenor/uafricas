@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Manam-pahaizana",
+    "biblio": "Tranomboky olombelona"
+  },
+  "champ": {
+    "non_renseigne": "Tsy voafeno"
+  },
+  "partager": {
+    "titre": "Hizara ity mombamomba ity",
+    "succes": "Hiseho eo amin'ny pejy Famoahana ity mombamomba ity manomboka izao.",
+    "texte": "Mizara ny mombamomban'i {nom} eo amin'ny rindrin'ny vondrom-piarahamonina ianao."
+  },
+  "signaler": {
+    "titre": "Hitatitra ity mombamomba ity",
+    "texte": "Mitatitra ny mombamomban'i {nom} amin'ny ekipa mpandrindra ianao.",
+    "motifs": {
+      "faux_profil": "Mombamomba sandoka",
+      "arnaque": "Fisolokiana / hosoka",
+      "usurpation": "Fakana ny maha-izy azy olona hafa",
+      "harcelement": "Fanorisorenana",
+      "contenu_abusif": "Votoaty manitsakitsaka na tsy mety",
+      "autre": "Hafa"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Lisitry ny mpikambana | AfricanS",
+    "description_page": "Fantaro ireo mpikambana rehetra voasoratra ao amin'ny sehatra AfricanS.",
+    "titre": "Vondrom-piarahamonina",
+    "sous_titre": "Manam-pahaizana, tranomboky olombelona ary mpankafy ny fampandrosoana maharitra any Afrika",
+    "types": {
+      "tous": "Mpikambana rehetra",
+      "experts": "Manam-pahaizana",
+      "biblio": "Tranomboky olombelona"
+    },
+    "membres_inscrits": "Tsy misy mpikambana voasoratra | mpikambana voasoratra {n} | mpikambana voasoratra {n}",
+    "mon_profil": "Ny mombamomba ahy",
+    "afficher_plus": "Haneho mpikambana bebe kokoa",
+    "tout_vu": "Hitanao ilay mpikambana. | Hitanao ilay mpikambana. | Hitanao avokoa ireo mpikambana {n}.",
+    "affiches_sur": "Tsy misy mpikambana aseho amin'ny {total}. | mpikambana {n} aseho amin'ny {total}. | mpikambana {n} aseho amin'ny {total}.",
+    "vide_aucun": "Mbola tsy misy mpikambana voasoratra aloha",
+    "vide_filtre": "Tsy misy mpikambana mifanaraka amin'ny fepetranao",
+    "recherche_placeholder": "Anarana, asa, tanàna…",
+    "filtres": "Sivana",
+    "statistiques": "Antontan'isa",
+    "stat_membres": "Mpikambana",
+    "stat_affiches": "Aseho"
+  },
+  "fiche": {
+    "erreur_partage": "Nisy hadisoana tamin'ny fizarana. Azafady, andramo indray.",
+    "deja_signale": "Efa nitatitra ity mombamomba ity ianao.",
+    "signalement_pris": "Misaotra, voaray ny fitatitranao.",
+    "erreur_signalement": "Nisy hadisoana tamin'ny fitatitrana. Azafady, andramo indray.",
+    "onglets": {
+      "apropos": "Momba azy",
+      "expertise": "Fahaizana"
+    },
+    "titre_page_defaut": "Mombamomba | AfricanS",
+    "profil": "Mombamomba",
+    "modifier_mon_profil": "Hanova ny mombamomba ahy",
+    "introuvable": "Tsy hita ny mombamomba",
+    "introuvable_texte": "Tsy misy na tsy hita ampahibemaso ity mombamomba ity.",
+    "retour_annuaire": "Hiverina amin'ny lisitra",
+    "membre_depuis": "Mpikambana nanomboka ny {date}",
+    "bio_vide_moi": "Mbola tsy nameno tantaram-piainana ianao.",
+    "bio_vide": "Tsy misy tantaram-piainana.",
+    "completer": "Hameno ny mombamomba ahy",
+    "domaines_expertise": "Sehatry ny fahaizana",
+    "profil_expert": "Mombamomba manam-pahaizana",
+    "domaine": "Sehatra",
+    "experience": "Traikefa",
+    "annees": "{n} taona | {n} taona | {n} taona",
+    "biographie": "Tantaram-piainana",
+    "situation_pro": "Toe-draharaha matihanina",
+    "portfolio": "Portfolio",
+    "apercu_moi": "Ity ny taratasinao araka ny ahitan'ireo mpikambana hafa azy.",
+    "entrer_contact": "Hifandray",
+    "envoyer_message": "Handefa hafatra",
+    "proposer_rdv": "Hanolotra fotoana hihaonana",
+    "connexion_pour_echanger": "Midira mba hifampiresaka amin'ity mpikambana ity.",
+    "amis_requis": "Tsy maintsy mpinamana ianareo vao afaka mandefa hafatra.",
+    "actions": "Hetsika",
+    "profil_signale": "Mombamomba voatatitra"
+  },
+  "compte": {
+    "erreur_chargement": "Nisy hadisoana tamin'ny fakana ny mombamomba",
+    "erreur_reseau": "Hadisoana amin'ny tambajotra",
+    "erreur_modification": "Nisy hadisoana tamin'ny fanovana ny mombamomba",
+    "profil_modifie": "Voaova soa aman-tsara ny mombamomba",
+    "erreur_photo": "Nisy hadisoana tamin'ny fandefasana ny sary",
+    "photo_modifiee": "Nohavaozina soa aman-tsara ny sary",
+    "erreur_mot_de_passe": "Nisy hadisoana tamin'ny fanovana ny tenimiafina",
+    "mot_de_passe_modifie": "Voaova soa aman-tsara ny tenimiafina"
+  }
+}

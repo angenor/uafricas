@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Fannuuji fof",
+    "agriculture": "Ndemri",
+    "informatique": "Enfoormatik",
+    "immobilier": "Galleeji e leyɗe",
+    "voitures": "Oto",
+    "electronique": "Elektoronik",
+    "formation": "Ekkitinol"
+  },
+  "types": {
+    "vente": "Sooteego",
+    "troc": "Lomboondiral",
+    "don": "Dokkal",
+    "association": "Fedde",
+    "opportunite": "Fuɗɗorde",
+    "opportunite_investissement": "Fuɗɗorde jawdingol"
+  },
+  "devises": {
+    "xof": "Faran CFA",
+    "eur": "Ero",
+    "ngn": "Naira",
+    "usd": "Dolar US"
+  },
+  "conditions": {
+    "neuf": "Keso",
+    "occasion": "Kuutoraaɗo",
+    "reconditionne": "Hesɗitinaaɗo",
+    "non_applicable": "Huutoraaka ɗoo"
+  },
+  "prix": {
+    "gratuit": "Meere"
+  },
+  "erreurs": {
+    "chargement_annonces": "Juumre e loowgol kabaruuji luumo",
+    "reseau": "Juumre reseau",
+    "annonce_introuvable": "Kabaaru luumo tawaaka",
+    "creation_impossible": "Taguugo waawaaki",
+    "publication": "Juumre e bayyingol",
+    "envoi_impossible": "Neldugol waawaaki",
+    "contact_auteur": "Jokkondirde e binnduɗo oo waawaaki",
+    "chargement_impossible": "Loowgol waawaaki",
+    "chargement_mes_annonces": "Juumre e loowgol kabaruuji luumo mon",
+    "modification_impossible": "Waylugol waawaaki",
+    "modification": "Juumre e waylugol",
+    "action_impossible": "Golle ɗee mbaawaaka",
+    "conclure": "Maandinde timmii waawaaki",
+    "suppression_impossible": "Momtugol waawaaki",
+    "supprimer": "Momtude waawaaki",
+    "retirer_photo": "Ittude foto oo waawaaki",
+    "ajouter_favori": "Ɓeydude e ko njiɗmi waawaaki",
+    "retirer_favori": "Ittude e ko njiɗmi waawaaki",
+    "chargement_favoris": "Juumre e loowgol ko njiɗmi"
+  },
+  "carte": {
+    "quantite_min": "Ko ustii : {n}"
+  },
+  "fil": {
+    "publie": "Bayyinaama {quand}",
+    "bandeau": "{type} e Afromarket",
+    "voir_annonce": "Ndaar kabaaru luumo",
+    "un_membre": "Terɗo",
+    "action": "bayyinii kabaaru luumo",
+    "sans_contrepartie": "Alaa njoɓdi kaalis"
+  },
+  "favori": {
+    "retirer": "Ittu e ko njiɗmi",
+    "ajouter": "Ɓeydu e ko njiɗmi",
+    "en_favori": "E ko njiɗmi"
+  },
+  "filtres": {
+    "titre": "Suɓorɗe",
+    "type_echange": "Noone lomboondiral",
+    "fourchette_prix_fcfa": "Hakkunde coggu (FCFA)",
+    "min": "Ko ustii",
+    "max": "Ko ɓuri",
+    "trier_par": "Fawon e",
+    "tri_recent": "Ko ɓuri hesɗude",
+    "tri_prix_asc": "Coggu ina ɓeydoo",
+    "tri_prix_desc": "Coggu ina ustoo",
+    "reinitialiser": "Fuɗɗito suɓorɗe"
+  },
+  "hero": {
+    "titre_debut": "Luumo",
+    "titre_fin": "Afirik",
+    "sous_titre": "Anndee ngaandi Afirik fof. Soodee, njeeyee, lombondiree.",
+    "recherche_placeholder": "Yiylo kabaaru luumo...",
+    "publier": "Bayyin kabaaru luumo",
+    "annonces": "Kabaruuji luumo"
+  },
+  "decouverte": {
+    "sous_titre": "Luumo Afirik e diaspora mum"
+  },
+  "presentation": {
+    "titre": "Luumo Afirik",
+    "sous_titre": "Luumo gollondiral Afirik e diaspora mum",
+    "intro_nom": "Luumo Afirik",
+    "intro": "{nom} ko luumo e enternet to Afirik, diaspora mum e renndooji ɓiɓɓe Afirik {actions}. E jokkondirde no feewi ndemooɓe, mbaylooɓe, kompaañiiji pamari e soodooɓe, ina yiiltina njulaagu nder kontinan ngan e aduna fof, ina ɓanngina kuuje, mbaawka e maandeeji amen.",
+    "intro_actions": "ina sooda, ina yeeya, ina lombondira, ina mballondira",
+    "ce_que_vous_pouvez_faire": "Ko mbaawon waɗde ɗoon",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Yeeyde kuuje e golleeji",
+        "texte": "Ɓanngine ko mbaɗoton maa ko hollirton, njottinon renndo ngo fof."
+      },
+      "echanger": {
+        "titre": "Lombondirde",
+        "texte": "Lombondiree kuuje hakkunde terɓe, tawa naa kaalis tun rewraa."
+      },
+      "donner": {
+        "titre": "Rokkude e heɓde",
+        "texte": "Rokkee kuuje maa jawdi, maa tawee ballal ngal kaajon."
+      },
+      "opportunites": {
+        "titre": "Nanngude fuɗɗorɗe",
+        "texte": "Tawee njulaagu e nanngon kawtal e kontinan ngan fof."
+      }
+    },
+    "outils_titre": "Kuutorɗe ɗe ngoodon",
+    "outils": {
+      "marche_dedie": "Luumo jeyaaɗo",
+      "catalogue": "Katalog kuuje cikkitiiɗo",
+      "messagerie": "Mesaajiiji nder platform"
+    },
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Mawnude njulaagu hakkunde Afirik e diaspora mum, ɓamtude mbaawka kontinan ngan, e wallude kompaañiiji pamari e golloowo hoore mum leydi.",
+    "compris": "Mi faamii"
+  },
+  "form": {
+    "type_annonce": "Noone kabaaru luumo",
+    "titre_placeholder": "Mis. : Welo ladde e ngonka moƴƴo",
+    "description_placeholder": "Sifee kuuje ɗee, ngonka mum, e cikkitte nafooje…",
+    "categorie": "Fannu",
+    "choisir_categorie": "Suɓo fannu",
+    "etat_article": "Ngonka kuuje ɗee",
+    "secteur": "Fannu golle",
+    "facultatif": "suɓaade",
+    "aucun_secteur": "Alaa fannu",
+    "secteur_autre": "Goɗɗum (ɓanngin)…",
+    "preciser_secteur": "Ɓanngin fannu oo",
+    "secteur_placeholder": "Mis. : Ceeŋe, Jahaangal…",
+    "prix": "Coggu",
+    "devise": "Kaalis",
+    "prix_negociable": "Coggu ina waylitoo",
+    "ville": "Wuro",
+    "ville_placeholder": "Mis. : Dakar",
+    "adresse_facultative": "Adires (suɓaade)",
+    "adresse_placeholder": "Kartiye, maande nokku…",
+    "quantite": "Keewal woodngal",
+    "territoires_cibles": "Leyɗe faandaaɗe",
+    "afrique": "Afirik",
+    "hors_afrique": "Yaasi Afirik",
+    "tout_deselectionner": "Ittu suɓaaɗe fof",
+    "toute_afrique": "Afirik fof",
+    "tout_hors_afrique": "Yaasi Afirik fof",
+    "photos_actuelles": "Foto jooni",
+    "principale": "Mawɗo",
+    "ajouter_photos": "Ɓeydu foto",
+    "photos": "Foto",
+    "photos_aide": "(JPEG/PNG/WebP, 3 Mo ko ɓuri, {n} fof)",
+    "apercu": "ndaarol",
+    "publiez_en_tant_que": "Ina mbayyinton no",
+    "nom_propre": "E innde am",
+    "nom_propre_aide": "Jokkondiral hollitirte so ɗaɓɓitaama",
+    "entreprise": "E innde kompaañi",
+    "entreprise_aide": "Jokkondiral hollitirte yimɓe fof",
+    "nom_entreprise": "Innde kompaañi",
+    "nom_entreprise_placeholder": "Mis : Sahel Distribution SARL",
+    "telephone": "Telefon",
+    "email": "Imeel",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adires",
+    "adresse_entreprise_placeholder": "Adires kompaañi",
+    "site_web": "Sit web maa hello reseau sosiyal",
+    "etapes": {
+      "annonce": "Kabaaru luumo",
+      "prix_lieu": "Coggu & nokku",
+      "photos": "Foto",
+      "vous": "Onon"
+    },
+    "erreurs": {
+      "format": "Noone jaɓaaka : {nom} (JPEG, PNG maa WebP tun).",
+      "taille": "Foto oo ina mawni no feewi : {nom} (3 Mo ko ɓuri).",
+      "max_photos": "Foto {n} ko ɓuri e kabaaru luumo kala.",
+      "retirer_photo": "Ittude foto oo waawaaki.",
+      "titre_court": "Tiitoonde ndee ina foti jogaade alkule 3 ko ustii.",
+      "description_courte": "Sifaa oo ina foti jogaade alkule 10 ko ustii.",
+      "categorie": "Suɓee fannu.",
+      "prix": "Coggu ɓurɗo 0 ina waɗi ngam sooteego.",
+      "photo_requise": "Foto gooto ko ustii ina waɗi.",
+      "nom_entreprise": "Innde kompaañi ina waɗi.",
+      "lien": "Jokkol ngol ina foti fuɗɗoraade http:// maa https://.",
+      "generique": "Juumre waɗii."
+    }
+  },
+  "pagination": "Hello {page} / {total}",
+  "modale_sous_titre": "Sooteego, lomboondiral, dokkal maa fuɗɗorde jawdingol",
+  "etats": {
+    "publiee": "Bayyinaama",
+    "conclue": "Timmii",
+    "suspendue": "Darnaama",
+    "expiree": "Waktu mum yawtii",
+    "brouillon": "Ndaadi",
+    "en_attente": "Ina fadaa",
+    "supprimee": "Momtaama"
+  },
+  "favoris": {
+    "titre": "Ko njiɗmi",
+    "sous_titre": "Kabaruuji luumo Afromarket ɗi ndanndon.",
+    "vide_titre": "Alaa ko njiɗmi",
+    "vide_texte": "Njillee luumo oo, ɓeydon kabaruuji luumo e ko njiɗon.",
+    "explorer": "Yiyloo luumo oo",
+    "titre_page": "Ko njiɗmi - Luumo Afirik - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Kabaruuji luumo am",
+    "sous_titre": "Toppitee kabaruuji luumo mon : waylu, maandin timmii maa momtu.",
+    "vide_titre": "Alaa kabaaru luumo",
+    "vide_texte": "Bayyinee kabaaru luumo mon arano e Luumo Afirik.",
+    "marquer_conclue": "Maandin timmii",
+    "modifier_titre": "Waylu kabaaru luumo",
+    "titre_page": "Kabaruuji luumo am - Luumo Afirik - AfricanS",
+    "confirmer_conclure": "Maandinde kabaaru luumo ngoo timmii ? Yimɓe fof ndaarataa ngo kadi.",
+    "confirmer_supprimer": "Momtude kabaaru luumo ngoo haa abada ?"
+  },
+  "index": {
+    "titre_page": "Afromarket : Luumo pan-Afirik | AfricanS",
+    "meta_description": "Kabaruuji sooteego, lomboondiral e dokke e Afirik fof : ndemri, enfoormatik, galleeji e ko ɓeydi.",
+    "tri_recentes": "Ko ɓuri hesɗude",
+    "sous_titre": "Soodde, yeeyde, lombondirde e mballondirde e kontinan ngan fof",
+    "aide": "Ko woni Afromarket ?",
+    "rechercher": "Yiylo kabaaru luumo",
+    "recherche_placeholder": "Kuuje, golle, konngol…",
+    "annonces_mot": "kabaaru luumo | kabaaru luumo | kabaruuji luumo",
+    "filtres_actifs": "alaa suɓorde | suɓorde {n} | suɓorɗe {n}",
+    "erreur_chargement": "Loowde kabaruuji luumo waawaaki",
+    "page_precedente": "Hello ɓaawo",
+    "page_suivante": "Hello yeeso",
+    "vide_titre": "Alaa kabaaru luumo tawaangu",
+    "vide_texte": "Eto waylude suɓorɗe mon, maa bayyinon kabaaru luumo arano.",
+    "fourchette_prix": "Hakkunde coggu",
+    "mon_espace": "Nokku am"
+  },
+  "detail": {
+    "annonce": "Kabaaru luumo",
+    "introuvable": "Kabaaru luumo tawaaka",
+    "introuvable_texte": "Tawa binnduɗo mum ittii ngo.",
+    "retour": "Rutto e kabaruuji luumo",
+    "publie_le": "Bayyinaama ñalnde {date}",
+    "quantite_min": "Keewal ko ustii : {n}",
+    "coordonnees": "Jokkondiral bayyinɗo oo",
+    "site_web": "Sit web / reseau sosiyal",
+    "annonceur": "Bayyinɗo",
+    "actions": "Golleeji",
+    "votre_annonce": "Ɗum ko kabaaru luumo mon.",
+    "gerer": "Toppito kabaruuji luumo am",
+    "contacter_auteur": "Jokkondir e binnduɗo oo",
+    "connexion_requise": "Naatee ngam jokkondirde e binnduɗo kabaaru luumo ngoo.",
+    "contacter_annonceur": "Jokkondir e bayyinɗo oo",
+    "votre_message": "Mesaaj mon",
+    "message_placeholder": "Jam, mi welaa kabaaru luumo mon…",
+    "non_specifie": "Ɓannginaaka",
+    "message_requis": "Mbinndee mesaaj.",
+    "erreur_contact": "Jokkondirde e binnduɗo oo waawaaki.",
+    "titre_page": "{titre} - Luumo Afirik - AfricanS",
+    "badges": {
+      "telephone": "Telefon",
+      "telephone_valide": "Limre telefon tabbintinaama e OTP",
+      "telephone_invalide": "Limre telefon tabbintinaaka",
+      "identite": "Ɓanngal",
+      "identite_valide": "Karte ɓanngal tabbintinaama",
+      "identite_invalide": "Karte ɓanngal tabbintinaaka",
+      "compte": "Konte jaɓaama",
+      "compte_valide": "Konte jaɓaama e laamu platform",
+      "compte_invalide": "Konte jaɓaaka e laamu platform"
+    }
+  }
+}

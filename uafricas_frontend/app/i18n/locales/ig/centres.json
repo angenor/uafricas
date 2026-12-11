@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: ebe omenala ndị Afrịka na ndị sitere n'Afrịka · AfricanS",
+    "meta_description": "Chọpụta ebe omenala ndị Afrịka na ndị sitere n'Afrịka n'ụwa niile. Ihe omume, mmemme na ọrụ omenala.",
+    "aide": "Gịnị bụ Africa-culture?",
+    "intro": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka (CCAD) na-ewelite ụkpụrụ na omume ọma ndị mmadụ si Afrịka ma ọ bụ sitere n'Afrịka nwekọrọ. Ha na-anabata ngosi, ihe nkiri na nzukọ n'etiti omenala, n'Afrịka na na mpụga ya.",
+    "erreur_chargement": "Enweghị ike ibu ebe omenala ndị ahụ",
+    "aucune_correspondance": "Ọ dịghị ebe omenala kwekọrọ n'ihe ị chọrọ",
+    "aucun_centre": "Enweghị ebe omenala ugbu a",
+    "effacer_recherche": "Hichapụ ọchịchọ",
+    "recherche_placeholder": "Ebe omenala, obodo mepere emepe…",
+    "statistiques": "Ọnụọgụ",
+    "stat_centres": "Ebe omenala",
+    "stat_internationaux": "Mba ụwa",
+    "stat_programmations": "Mmemme"
+  },
+  "familles": {
+    "locaux": "Ebe omenala mpaghara"
+  },
+  "erreurs": {
+    "chargement_centres": "Njehie mere mgbe a na-ebu ebe omenala",
+    "centre_introuvable": "Achọtaghị ebe omenala ahụ",
+    "programmation_introuvable": "Achọtaghị mmemme ahụ",
+    "inscription": "Njehie mere mgbe a na-edebanye aha",
+    "desinscription": "Njehie mere mgbe a na-ewepụ aha",
+    "reseau": "Njehie netwọk"
+  },
+  "modes": {
+    "presentiel": "Ngosi n'anya",
+    "en_ligne": "N'ịntanetị",
+    "hybride": "Ngwakọ"
+  },
+  "decouverte": {
+    "sous_titre": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka",
+    "intro": "{centres} (CCAD) na-ewelite ụkpụrụ na omume ọma ndị mmadụ si Afrịka ma ọ bụ sitere n'Afrịka nwekọrọ. E hiwere ha n'okpuru nhazi AfricanS dịka mmasị na ndị a na-elekwasị anya si dị, ha dị {partout}, ha na-emekwa ọrụ ha n'ịntanetị na n'anya.",
+    "intro_centres": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka",
+    "intro_partout": "n'Afrịka na na mpụga ya",
+    "ce_qu_un_centre_porte": "Ihe ebe omenala na-ebu",
+    "deux_familles": "Ụdị ebe omenala abụọ",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ime ka omenala ndị Afrịka na ndị sitere n'Afrịka nwuo, iwelite njikọ dị n'etiti obodo, na ịnyefe ọgbọ na-abịa asụsụ na omume ọma si n'kọntinent ahụ.",
+    "rayonnement_titre": "Ọnụnọ omenala",
+    "rayonnement_texte": "Ime ka a mara omenala ndị Afrịka na ndị sitere n'Afrịka ebe ebe omenala ahụ dị.",
+    "reseautage_titre": "Ijikọ mmadụ",
+    "reseautage_texte": "Ijikọ obodo dị iche iche n'etiti mpaghara na n'etiti agbụrụ.",
+    "alliances_titre": "Njikọ n'etiti agbụrụ",
+    "alliances_texte": "Iwelite njikọ na-ejikọ ndị mmadụ ọnụ, karịa ihe na-ekewa ha.",
+    "artistes_titre": "Ịkwalite ndị nka",
+    "artistes_texte": "Iwelite ndị nka na-ebu omenala ebe omenala ahụ na-elekwasị anya.",
+    "langues_titre": "Ịnyefe asụsụ",
+    "langues_texte": "Ịkwalite ikike ụmụaka na ndị okenye n'asụsụ Afrịka na nke ndị sitere n'Afrịka.",
+    "pratiques_titre": "Omume ọma",
+    "pratiques_texte": "Ịkwalite omume sitere n'Afrịka n'okwu metụtara ụwa niile: gburugburu ebe obibi, ọchịchị, agụmakwụkwọ."
+  },
+  "notifications": {
+    "titre": "Debanye aha maka ọkwa",
+    "prioritaires": "Nata ọkwa ndị kacha mkpa",
+    "toutes": "Nata ọkwa niile"
+  },
+  "creer_programmation": {
+    "titre": "Tinye mmemme",
+    "selectionner_type": "Họrọ ụdị",
+    "erreur_obligatoires": "Biko, dejupụta oghere niile dị mkpa",
+    "titre_placeholder": "Aha mmemme *",
+    "adresse_placeholder": "Adreesị *",
+    "url_couverture": "URL nke foto mkpuchi (Ọ bụghị iwu)",
+    "type": "Ụdị:",
+    "date_debut": "Ụbọchị na oge mmalite *",
+    "date_fin": "Ụbọchị na oge njedebe *",
+    "soumettre": "Ziga"
+  },
+  "carousel": {
+    "alt": "Omenala Afrịka"
+  },
+  "carte": {
+    "decouvrir": "Chọpụta"
+  },
+  "hero": {
+    "titre": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka",
+    "total": "Mkpokọta: {n}",
+    "intro": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka (CCAD) bụ ihe ọhụrụ AfricanS mepụtara iji welite ụkpụrụ na omume ọma ndị mmadụ si Afrịka ma ọ bụ sitere n'Afrịka nwekọrọ. E hiwere ebe ndị a n'okpuru nhazi AfricanS, na-atụle mmasị na ndị a na-elekwasị anya. Ya mere, enwere ike ịhiwe ha ma na mpaghara Afrịka ma na mpaghara dị na mpụga Afrịka. Ebe omenala na-eme ọrụ ndị a n'ịntanetị ma ọ bụ n'anya:",
+    "activite_rayonnement": "Ọnụnọ omenala ndị Afrịka na ndị sitere n'Afrịka",
+    "activite_reseautage": "Ijikọ mmadụ n'ime mpaghara, agbụrụ, wdg.",
+    "activite_alliances": "Iwelite njikọ n'etiti agbụrụ",
+    "activite_artistes": "Ịkwalite ndị nka na-ewelite omenala a na-elekwasị anya",
+    "activite_langues": "Ịkwalite ikike ụmụaka ma ọ bụ ndị okenye n'asụsụ Afrịka ma ọ bụ nke ndị sitere n'Afrịka",
+    "activite_pratiques": "Ịkwalite omume ọma sitere n'Afrịka n'okwu metụtara ụwa niile (gburugburu ebe obibi, ọchịchị, agụmakwụkwọ, wdg.)."
+  },
+  "inscription": {
+    "titre": "Debanye aha maka mmemme a",
+    "erreur_nom_prenom": "Aha nna na aha mbụ dị mkpa.",
+    "erreur_champs": "Biko, tinye mpaghara, ebe obibi na aha ọrụ.",
+    "nom": "Aha nna",
+    "prenom": "Aha mbụ",
+    "selectionnez_territoire": "Họrọ mpaghara",
+    "lieu_residence": "Ebe obibi",
+    "lieu_residence_placeholder": "Obodo mepere emepe, mpaghara obodo…",
+    "titre_placeholder": "Ọrụ, ọrụ aka, aha nsọpụrụ…",
+    "confirmer": "Kwenye ndebanye aha"
+  },
+  "detail": {
+    "equipe": "Otu ndị ọrụ",
+    "a_venir": "ihe omume {compte} na-abịa | ihe omume {compte} na-abịa",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "Ebe omenala: Africa-culture · AfricanS",
+    "meta_description": "{nom}: enweghị ihe omume a haziri. | {nom}: ihe omume {n} a haziri. | {nom}: ihe omume {n} a haziri.",
+    "meta_description_defaut": "Ebe omenala ndị Afrịka na ndị sitere n'Afrịka",
+    "centre_culturel": "Ebe omenala",
+    "centre": "Ebe omenala",
+    "s_inscrire_centre": "Debanye aha n'ebe omenala a",
+    "introuvable": "Achọtaghị ebe omenala ahụ",
+    "retour_liste": "Laghachi na ndepụta",
+    "inscription_fermee": "Ndebanye aha n'ebe omenala a emepebeghị.",
+    "inscription_fermee_texte": "Echekwaghị ihe ị họọrọ. Ka ọ dị ugbu a, ị nwere ike idebanye aha maka mmemme ọ bụla n'otu n'otu site na ibe ya.",
+    "programmation": "Mmemme",
+    "aucune_programmation": "Enweghị mmemme ugbu a",
+    "localisation": "Ọnọdụ ebe",
+    "adresse_non_renseignee": "Etinyeghị adreesị",
+    "voir_carte": "Hụ na maapụ"
+  },
+  "programmation": {
+    "lieu_non_precise": "A kọwaghị ebe",
+    "introuvable": "Achọtaghị mmemme ahụ",
+    "introuvable_texte": "Mmemme a adịghị ma ọ bụ e wepụla ya.",
+    "retour_centre": "Laghachi n'ebe omenala",
+    "infos_pratiques": "Ozi bara uru",
+    "dates": "Ụbọchị",
+    "horaire": "Oge",
+    "type": "Ụdị",
+    "lien_participation": "Njikọ isonye",
+    "tous_centres": "Ebe omenala niile",
+    "inscription": "Ndebanye aha",
+    "places_restantes": "oghere {nombre} fọdụrụ n'ime {total} | oghere {nombre} fọdụrụ n'ime {total} | oghere {nombre} fọdụrụ n'ime {total}",
+    "annuler_inscription": "Kagbuo ndebanye aha m",
+    "complet": "Ọ jupụtala",
+    "connectez_vous": "Banye ka ị debanye aha maka mmemme a.",
+    "le_centre": "Ebe omenala ahụ",
+    "voir_programmation": "Hụ mmemme ya",
+    "inscription_annulee": "A kagbuola ndebanye aha gị.",
+    "inscription_confirmee": "Akwadoro ndebanye aha. Ka ọ dị!",
+    "inscription_impossible": "Enweghị ike idebanye aha (mmemme ejupụtala ma ọ bụ njehie).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Mmemme – AfricanS",
+    "meta_description_defaut": "Nkọwa zuru ezu nke mmemme omenala"
+  }
+}

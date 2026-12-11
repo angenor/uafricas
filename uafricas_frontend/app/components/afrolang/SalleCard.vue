@@ -144,7 +144,7 @@
           {{ $t('afrolang.salle_carte.canal_prive', { n: salle.nombre_salles_privees }) }}
           <font-awesome-icon
             :icon="['fas', expanded ? 'chevron-up' : 'chevron-down']"
-            class="w-2.5 h-2.5 ml-auto"
+            class="w-2.5 h-2.5 ms-auto"
           />
         </button>
       </div>

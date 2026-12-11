@@ -51,7 +51,7 @@
         v-model="localFiltres.recherche"
         type="text"
         :placeholder="t('commun.formulaire.recherche_placeholder')"
-        class="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-af-bordure focus:border-af-vert focus:outline-hidden"
+        class="w-full ps-9 pe-3 py-2 text-sm rounded-lg border border-af-bordure focus:border-af-vert focus:outline-hidden"
         @input="emitUpdate"
       />
       <font-awesome-icon

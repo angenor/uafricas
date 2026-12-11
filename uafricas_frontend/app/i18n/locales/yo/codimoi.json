@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Ìkọsílẹ̀ àwọn ìlànà ìwà | AfricanS",
+    "aide": "Kí ni Codimoi?",
+    "nouvelle_publication": "Àtẹ̀jáde tuntun",
+    "categorie": "Ẹ̀ka",
+    "tous_territoires": "Gbogbo agbègbè",
+    "effacer_filtres": "Pa àwọn àṣẹ́ rẹ́",
+    "publications": "Àwọn àtẹ̀jáde",
+    "erreur_chargement": "A kò lè gbé àwọn àtẹ̀jáde wọlé",
+    "voir_plus": "Wo àwọn àtẹ̀jáde síi",
+    "aucune_correspondance": "Kò sí àtẹ̀jáde tó bá àwọn àṣàyàn yín mu",
+    "aucune_publication": "Kò sí àtẹ̀jáde kankan lọ́wọ́lọ́wọ́",
+    "publier_premiere": "Tẹ ìlànà àkọ́kọ́ jáde",
+    "recherche_placeholder": "Òwe, ìtàn, ọ̀rọ̀ pàtàkì…"
+  },
+  "rail": {
+    "statistiques": "Ìṣirò Codimoi",
+    "publications_totales": "Àpapọ̀ àwọn àtẹ̀jáde",
+    "ventilation_note": "Ìpínsísọ̀rí tí a ṣírò lórí àwọn àtẹ̀jáde {n} tó hàn.",
+    "mes_amis": "Àwọn ọ̀rẹ́ mi",
+    "envoyer_message": "Fi ìfiránṣẹ́ ránṣẹ́ sí {nom}",
+    "aucun_ami": "Kò sí ọ̀rẹ́ kankan lọ́wọ́lọ́wọ́.",
+    "connectez_vous_amis": "Ẹ wọlé láti rí àwọn ọ̀rẹ́ yín.",
+    "posts_populaires": "Àwọn àtẹ̀jáde olókìkí",
+    "aucun_post_populaire": "Kò sí àtẹ̀jáde olókìkí kankan."
+  },
+  "sidebar": {
+    "aucun_ami": "Kò sí ọ̀rẹ́ kankan lọ́wọ́lọ́wọ́",
+    "aucun_post_populaire": "Kò sí àtẹ̀jáde olókìkí kankan",
+    "total_likes": "Àpapọ̀ ìfẹ́ràn",
+    "total_vues": "Àpapọ̀ ìwò"
+  },
+  "stats": {
+    "proverbes": "Òwe & ọ̀rọ̀ àgbà",
+    "citations": "Àwọn ọ̀rọ̀ àyọkà",
+    "ressources": "Àwọn orísun ìtàn",
+    "bonnes_pratiques": "Àwọn ìṣe rere",
+    "likes": "Ìfẹ́ràn"
+  },
+  "toast": {
+    "erreur_commentaire": "Àṣìṣe nígbà tí a ń tẹ ọ̀rọ̀ ìwòye jáde",
+    "lien_copie": "A ti ṣe ẹ̀dà lìǹkì sí àpótí ẹ̀dà.",
+    "publication_creee": "A ti ṣẹ̀dá àtẹ̀jáde.",
+    "erreur_creation": "Àṣìṣe nígbà ìṣẹ̀dá"
+  },
+  "filtres": {
+    "tout": "Gbogbo",
+    "proverbe_adage": "Òwe & Ọ̀rọ̀ àgbà",
+    "citation": "Àwọn ọ̀rọ̀ àyọkà",
+    "ressource_historique": "Ìtàn",
+    "bonne_pratique": "Àwọn ìṣe rere",
+    "recherche_placeholder": "Ẹ wá òwe, ọ̀rọ̀ àyọkà, òǹkọ̀wé..."
+  },
+  "categories": {
+    "proverbe_adage": "Òwe/Ọ̀rọ̀ àgbà",
+    "citation": "Ọ̀rọ̀ àyọkà",
+    "ressource_historique": "Ìtàn",
+    "bonne_pratique": "Ìṣe rere"
+  },
+  "erreurs": {
+    "chargement_posts": "Àṣìṣe nígbà tí a ń gbé àwọn àtẹ̀jáde wọlé",
+    "post_introuvable": "A kò rí àtẹ̀jáde náà",
+    "creation_post": "Àṣìṣe nígbà ìṣẹ̀dá àtẹ̀jáde",
+    "reaction": "Àṣìṣe nígbà ìfèsì",
+    "chargement_commentaires": "Àṣìṣe nígbà tí a ń gbé àwọn ọ̀rọ̀ ìwòye wọlé",
+    "creation_commentaire": "Àṣìṣe nígbà ìṣẹ̀dá ọ̀rọ̀ ìwòye",
+    "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì"
+  },
+  "publier": {
+    "titre": "Àtẹ̀jáde tuntun",
+    "sous_titre": "Pín ìlànà ìwà Áfíríkà kan",
+    "selectionnez": "Ẹ yan…",
+    "groupe_ethnique": "Ẹ̀yà",
+    "aucun": "Kò sí",
+    "proverbe_citation": "Òwe / Ọ̀rọ̀ àyọkà",
+    "titre_contenu": "Àkọlé àkóónú",
+    "proverbe_placeholder": "Ẹ kọ òwe tàbí ọ̀rọ̀ àyọkà náà…",
+    "titre_placeholder": "Àkọlé àtẹ̀jáde yín…",
+    "auteur_citation": "Ẹni tó sọ ọ̀rọ̀ náà",
+    "auteur_placeholder": "Àpẹẹrẹ : Nelson Mandela",
+    "couleur_fond": "Àwọ̀ ẹ̀yìn",
+    "couleur": "Àwọ̀ {couleur}",
+    "explication": "Àlàyé / Àyíká ọ̀rọ̀",
+    "explication_placeholder": "Ẹ ṣàlàyé ìtumọ̀ tàbí àyíká ọ̀rọ̀ ìlànà yìí…",
+    "hashtags": "Hashtag",
+    "hashtags_placeholder": "ọgbọ́n, òwe, áfíríkà",
+    "hashtags_aide": "Ẹ fi kọ́mà yà wọ́n sọ́tọ̀.",
+    "publication_en_cours": "Ń tẹ̀ ẹ́ jáde…",
+    "erreur_obligatoires": "Ẹ̀ka, àkóónú àti agbègbè jẹ́ dandan."
+  },
+  "carte": {
+    "explication": "Àlàyé",
+    "explication_deux_points": "Àlàyé :",
+    "non_specifie": "Kò sí ní pàtó"
+  },
+  "modale": {
+    "vues_non_comptees": "(a kò ka àwọn ìwò)",
+    "commentaires": "Àwọn ọ̀rọ̀ ìwòye ({n})",
+    "commentaire_placeholder": "Ẹ pín èrò yín...",
+    "aucun_commentaire": "Kò sí ọ̀rọ̀ ìwòye kankan lọ́wọ́lọ́wọ́.",
+    "premier_commentaire": "Ẹ jẹ́ ẹni àkọ́kọ́ láti sọ ọ̀rọ̀ ìwòye!"
+  },
+  "decouverte": {
+    "titre": "Kí ni Codimoi?",
+    "sous_titre": "Ìrántí dìjítà ti Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè",
+    "intro": "Ìtàn, àṣà àti ìmọ̀ Áfíríkà àti ti àwọn ènìyàn ìran Áfíríkà máa ń sọnù nígbà mìíràn bí àkókò ti ń lọ. {marque} jẹ́ ìrántí àjùmọ̀ní lórí ayélujára níbi tí ẹnikẹ́ni ti lè {actions} àwọn ìtàn, òwe, àṣà àti ìmọ̀, kí ohun iyebíye kankan má baà pòórá.",
+    "intro_actions": "ṣàkọsílẹ̀, pa mọ́ kí ó sì pín",
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "recits_titre": "Ẹ pín àwọn ìtàn yín",
+    "recits_texte": "Ẹ tẹ àwọn ìtàn ìgbàanì jáde, ẹ pa àwọn ẹ̀rí mọ́, kí ẹ sì ṣàkọsílẹ̀ àwọn àṣà àti ìṣe.",
+    "patrimoine_titre": "Ogún tí a kò lè fọwọ́ kàn",
+    "patrimoine_texte": "Àwọn òwe, ọ̀rọ̀ àgbà, ọ̀rọ̀ àyọkà àti ìmọ̀ àwọn baba ńlá tí a gbé ga tí a sì ń fi lé ìran tó ń bọ̀ lọ́wọ́.",
+    "bibliotheque_titre": "Ilé ìkàwé ìrántí",
+    "bibliotheque_texte": "Ìrántí àjùmọ̀ní tó ṣí sílẹ̀ fún gbogbo ènìyàn, tí a tò ní ìbámu pẹ̀lú àkòrí, tó sì rọrùn láti ṣàwárí.",
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "outil_bibliotheque": "Ilé ìkàwé dìjítà",
+    "outil_recherche": "Ìwádìí tó jinlẹ̀",
+    "outil_classement": "Ìtòlẹ́sẹẹsẹ ní àkòrí",
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif_texte": "Láti pa ìrántí Áfíríkà mọ́ kí a sì fi lé ìran tó ń bọ̀ lọ́wọ́, láti tan ìmọ̀ ìtàn kálẹ̀, àti láti mú kí ìmọ̀lára jíjẹ́ ara kan àti ìtẹ̀síwájú láàrin Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè lágbára síi, láti ìran dé ìran.",
+    "compris": "Ó yé mi"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Benn nit bi",
+    "pere": "Baayu {nom}",
+    "mere": "Yaayu {nom}",
+    "enfant": "Doomu {nom}",
+    "grand_pere": "Maam ju góor ju {nom}",
+    "grand_mere": "Maam ju jigéen ju {nom}",
+    "petit_enfant": "Sëtu {nom}",
+    "arriere_grand_pere": "Maamaat ju góor ju {nom}",
+    "arriere_grand_mere": "Maamaat ju jigéen ju {nom}",
+    "arriere_petit_enfant": "Sëtaatu {nom}",
+    "frere": "Mbokku {nom} bu góor",
+    "soeur": "Mbokku {nom} bu jigéen",
+    "oncle": "Nijaayu {nom}",
+    "tante": "Bàjjenu {nom}",
+    "neveu": "Jarbaatu {nom} bu góor",
+    "niece": "Jarbaatu {nom} bu jigéen",
+    "grand_oncle": "Nijaay bu mag bu {nom}",
+    "grand_tante": "Bàjjen bu mag bu {nom}",
+    "petit_neveu": "Doomu jarbaatu {nom}",
+    "cousin": "Kuseŋu {nom} bu góor",
+    "cousine": "Kuseŋu {nom} bu jigéen",
+    "cousin_degre": "Kuseŋu {nom} bu góor ci {degre}eelu tolluwaay",
+    "cousine_degre": "Kuseŋu {nom} bu jigéen ci {degre}eelu tolluwaay",
+    "ancetre": "Maamu {nom} ({n} maaskaan)",
+    "descendant": "Askanu {nom} ({n} maaskaan)"
+  },
+  "incompletude": {
+    "parents_manquants": "Waajur yi amuñu fi",
+    "parent_manquant": "Benn waajur amul fi",
+    "mere_manquante": "Yaay ji amul fi",
+    "pere_manquant": "Baay bi amul fi"
+  },
+  "assistant": {
+    "vous": "yow",
+    "cette_personne": "nit kii",
+    "non_passer": "Déedéet, tëbal",
+    "je_ne_sais_pas": "Xamuma",
+    "a_rejoint": "{nom} bokk na ci garab gi.",
+    "idle": "Baax na. Bësal ci benn nit ci garab gi ngir yokk ci moom.",
+    "fin": "Ndokklee, sa garab mi ngi am melo ! 🌳 Léegi mën nga ko yokk ni nga ko bëgge, ci bës ci nit ñi ci garab gi.",
+    "phases": {
+      "moi": "Yow",
+      "parents": "Say waajur",
+      "ascendants": "Say maam",
+      "enfants": "Say doom",
+      "descendants": "Say sët",
+      "fin": "Jeex na"
+    },
+    "menu": {
+      "parent": "Benn waajur",
+      "enfant": "Benn doom",
+      "conjoint": "Benn jabar walla benn jëkkër",
+      "fin": "Déedéet, lii rekk la"
+    },
+    "actions": {
+      "parent": "Yokkal benn waajur",
+      "enfant": "Yokkal benn doom",
+      "conjoint": "Yokkal jabar walla jëkkër"
+    },
+    "questions": {
+      "moi": "Salaam aleekum ! Nanu tabax sa garab ànd. Ngir tàmbali, waxal nu ci sa bopp : naka nga tudd ?",
+      "pere": "Kan mooy baayu {nom} ?",
+      "mere": "Te kan mooy yaayu {nom} ?",
+      "asc_gate": "Ndax bëgg nga bind waajuru {nom} ?",
+      "gp_pere": "Kan mooy baayu {nom} ?",
+      "gp_mere": "Te yaayu {nom} ?",
+      "enfants_gate": "Ndax am nga ay doom, {nom} ?",
+      "premier_enfant": "Waxal nu ci sa doom bu jëkk.",
+      "cet_enfant": "Waxal nu ci doom bii.",
+      "enfants_encore": "Ndax am nga beneen doom ?",
+      "desc_gate": "Ndax {nom} am na ay doom ?",
+      "enfant_de": "Waxal nu ci benn doomu {nom}.",
+      "desc_encore": "Ndax {nom} am na beneen doom ?",
+      "ctx_menu": "Lan nga bëgg a yokk ci {nom} ?",
+      "ctx_parent": "Kan mooy waajuru {nom} ?",
+      "ctx_conjoint": "Kan mooy jabar walla jëkkëru {nom} ?",
+      "ctx_encore": "Ndax bëgg nga yokk leneen ci {nom} ?"
+    },
+    "erreurs": {
+      "boucle": "Lëkkalekaay bii dina defar benn wërwëri ci garab gi (benn nit mënul nekk maamu boppam).",
+      "lien_existant": "Lëkkalekaay bu mel ni bii am na ba noppi diggante ñaari nit ñii.",
+      "creation_lien": "Njuumte ci sosu lëkkalekaay bi.",
+      "creation_personne": "Njuumte ci sosu nit ki.",
+      "connexion": "Jokkoo gi dog na. Jéemaatal."
+    },
+    "titre": "Ndimbalu garab",
+    "recommencer": "Tàmbaliwaat",
+    "confirmer_recommencer": "Tàmbaliwaat waxtaan wi ? Nit ñi ñu yokk ba noppi dinañu des ci garab gi.",
+    "invite_clic": "Bësal ci benn nit ci garab gi ngir yokk ci moom.",
+    "voir_mon_arbre": "Xoolal sama garab"
+  },
+  "genre": {
+    "homme": "Góor",
+    "femme": "Jigéen",
+    "autre": "Leneen",
+    "non_precise": "Waxuñu ko",
+    "masculin": "Góor",
+    "feminin": "Jigéen",
+    "ne_souhaite_pas": "Bëgguma ko wax"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Sant bi war na.",
+    "annee_invalide": "Atu juddu bi baaxul.",
+    "prenoms": "Tur",
+    "nom_requis": "Sant *",
+    "annee_naiss_courte": "Atu juddu",
+    "lieu_naiss_courte": "Bérabu juddu",
+    "personne_decedee": "Nit ku dee",
+    "annee_invalide_courte": "At bi baaxul",
+    "nom": "Sant",
+    "nom_famille": "Santu njaboot",
+    "prenoms_label": "Tur",
+    "prenoms_optionnel": "Tur (warul)",
+    "genre": "Góor walla jigéen",
+    "annee_naissance": "Atu juddu",
+    "annee_exemple": "ml. : 1920",
+    "lieu_naissance": "Bérabu juddu",
+    "lieu_exemple": "ml. : Ndakaaru, Senegaal",
+    "statut": "Dayo",
+    "en_vie": "Mi ngi dund",
+    "decede": "Faatu na",
+    "enregistrer_modifications": "Dencal coppite yi",
+    "ajouter_personne": "Yokkal nit ki"
+  },
+  "lecture_seule": {
+    "bandeau": "Garabu {nom}, Jàng rekk"
+  },
+  "permission": {
+    "edition": "Soppi",
+    "lecture_seule": "Jàng rekk"
+  },
+  "invitation": {
+    "invite": "{nom} woo na la ngir nga ànd ak moom",
+    "permission": "Sañ-sañ : {permission}",
+    "accepter": "Nanguwal",
+    "refuser": "Gàntal"
+  },
+  "personne": {
+    "ne_en": "juddu ci {annee}",
+    "decede_en": "faatu ci {annee}",
+    "ne_abrege": "j. {annee}"
+  },
+  "modes": {
+    "complet": "Garab gépp",
+    "ascendant": "Maam yi",
+    "descendant": "Askan wi"
+  },
+  "barre_outils": {
+    "branches_a_completer": "car bu ñu war a mottali | car bu ñu war a mottali | car yu ñu war a mottali"
+  },
+  "decouverte": {
+    "sous_titre": "Tabax, aar te donnale sa ndono njaboot",
+    "intro": "Taariixu sunuy njaboot day yolomtu yenn saa ndax jamono, sore ak tukki. {marque} dina la dimbali nga tabaxaat sa garab askan bu Afrig walla bu doomi Afrig yu bitim réew, nga {memoire} te nga donnale sa ndono maaskaan yi ñuy ñëw, ànd, ci njaboot.",
+    "intro_memoire": "aar fàttalikaayu say mbokk",
+    "ce_que_vous_pouvez": "Li nga mën a def",
+    "outils": "Jumtukaay yi nga am",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif": "Aar fàttalikaayu njabootu Afrig ak yu doomi Afrig yu bitim réew, lëkkaleewaat askan yi taariix ak tukki tasaare, te dëgëral lëkkalekaay yi diggante maaskaan yi.",
+    "fonctions": {
+      "construire_titre": "Tabaxal sa garab",
+      "construire_texte": "Tabaxal sa garab askan ak sa njaboot te lëkkale maaskaan yi, loxo ci loxo.",
+      "photos_titre": "Yokkal ay nataal",
+      "photos_texte": "Joxal say mbokk xar-kanam ci boole benn nataal ak nit ku nekk ci garab gi.",
+      "correspondances_titre": "Gisal say méngoo",
+      "correspondances_texte": "Xamal yeneen cër yu seen garab dajeek sa bos te dëggal ànd say méngoo."
+    },
+    "outils_liste": {
+      "interactif": "Garab bu ñuy jëfandikoo",
+      "photos": "Nataal",
+      "validation": "Dëggal ci mbooloo"
+    },
+    "ce_que_vous_pouvez_y": "Li nga fiy mën a def",
+    "compris": "Dégg naa"
+  },
+  "mon_arbre": "Sama garab",
+  "votre_arbre": "Sa garab",
+  "autre_arbre": "Beneen garab",
+  "suggestion": {
+    "rejeter": "Gàntal",
+    "attente_autre": "Ngi xaar beneen cër bi dëggal ko",
+    "criteres": {
+      "nom_identique": "Benn sant",
+      "nom_similaire": "Sant yu niroo",
+      "meme_lieu": "Benn bérab",
+      "lieu_proche": "Bérab bu jege",
+      "dates_compatibles": "Taariix yu dëppoo",
+      "meme_genre": "Benn xeet (góor/jigéen)"
+    },
+    "statuts": {
+      "en_attente": "Ngi xaar",
+      "confirmee_de_mon_cote": "Dëggal nga ko ci sa wàll",
+      "confirmee": "Ñaar ñépp dëggal nañu ko",
+      "rejetee": "Gàntees na"
+    }
+  },
+  "lien": {
+    "pere": "Baay",
+    "mere": "Yaay",
+    "parent": "Waajur",
+    "parent_non_precise": "Waajur (waxuñu ko)",
+    "conjoint": "Jabar walla jëkkër",
+    "parent_generique": "Waajur (bu yaatu)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Tànnal benn nit",
+    "choisir_type": "Tànnal xeetu lëkkalekaay bi",
+    "relier_avec": "Lëkkale ak",
+    "rechercher_personne": "Seetal benn nit…",
+    "chargement_personnes": "Mi ngi yeb nit ñi…",
+    "aucune_personne": "Gisuñu benn nit",
+    "type_lien": "Xeetu lëkkalekaay",
+    "creation": "Mi ngi sos…",
+    "creer_lien": "Sosal lëkkalekaay bi"
+  },
+  "date_inconnue": "Xamuñu ko",
+  "panneau": {
+    "ajouter_parent_de": "Yokkal benn waajuru {nom}",
+    "ajouter_enfant_de": "Yokkal benn doomu {nom}",
+    "ajouter_conjoint_de": "Yokkal jabar walla jëkkëru {nom}",
+    "modifier_nom": "Soppil {nom}",
+    "fiche_personne": "Kayitu nit ki",
+    "nb_parents": "amul waajur | {n} waajur | {n} waajur",
+    "nb_enfants": "amul doom | {n} doom | {n} doom",
+    "nb_conjoints": "amul jabar walla jëkkër | {n} jabar walla jëkkër | {n} jabar walla jëkkër",
+    "voir_detail": "Xoolal lépp ci lu leer",
+    "actions": "Jëf",
+    "supprimer_question": "Faral {nom} ?",
+    "personne_retiree": "Nit kii dinañu ko dindi ci garab gi.",
+    "liens_supprimes": "duñu far benn lëkkalekaayu njaboot. | {n} lëkkalekaayu njaboot dinañu ko far. | {n} lëkkalekaayu njaboot dinañu leen far.",
+    "suppression": "Mi ngi far..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} mooy baayam",
+    "est_sa_mere": "{nom} mooy yaayam",
+    "est_son_parent": "{nom} mooy waajuram",
+    "non_renseigne": "Binduñu ko",
+    "non_renseignee": "Binduñu ko",
+    "personne_ajoutee": "Nit ki yokku nañu ko !",
+    "ajoute_a_arbre": "{nom} yokku nañu ko ci sa garab askan.",
+    "etape": "Tappa {n} / {total}",
+    "optionnel": "(warul)",
+    "quel_lien": "Ban lëkkalekaay ?",
+    "passer": "Tëbal",
+    "prefere_classique": "Ndax dangay gëna bëgg benn formiléer bu woroo ?",
+    "formulaire_rapide": "Formiléeru gaaw",
+    "accroche": {
+      "ajout_parent": "Nanu yokk benn waajuru {nom}",
+      "ajout_enfant": "Nanu yokk benn doomu {nom}",
+      "nom": "Naka la mbokk mii tudd ?",
+      "prenom_nom": "Rafet na ! Te lan mooy turu {nom} ?",
+      "prenom": "Te lan mooy turam ?",
+      "genre_nom": "Ngir gëna xam {nom}…",
+      "genre": "Ngir gëna ko xam…",
+      "vivant_nom": "Ndax {nom} mi ngi dund ba tey ?",
+      "vivant": "Ndax nit kii mi ngi dund ba tey ?",
+      "naissance_decede_nom": "Ndax xam nga kañ la {nom} juddu ?",
+      "naissance_decede": "Ndax xam nga kañ la nit kii juddu ?",
+      "naissance_nom": "Ndax xam nga kañ la {nom} juddu ?",
+      "naissance": "Ndax xam nga kañ la nit kii juddu ?",
+      "lieu_nom": "Te fan la {nom} juddoo ?",
+      "lieu": "Te fan la juddoo ?",
+      "recap_nom": "Melokaanu {nom} a ngi nii !",
+      "recap": "Mbooleem li nga bind a ngi nii !"
+    },
+    "transitions": {
+      "merci_souvenir": "Jërëjëf ci fàttaliku bii",
+      "honorons": "Nanu teral fàttalikaayam",
+      "continuons": "Nanu wéy…",
+      "parfait": "Mat na sëkk !",
+      "tres_bien": "Baax na lool !",
+      "presque": "Mi ngi bëgg a jeex !",
+      "encore_un_peu": "Tuuti rekk des na…",
+      "bientot_fini": "Dina jeex léegi !"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree : Sama garab askan | AfricanS",
+    "pagination": "{debut}–{fin} ci {total}",
+    "aide": "Lan mooy Rootstree ?",
+    "ajouter_personne": "Yokkal benn nit",
+    "personnes_enregistrees": "amul benn nit bu ñu denc | {n} nit lañu denc | {n} nit lañu denc",
+    "rechercher_personne": "Seetal benn nit",
+    "rechercher_placeholder": "Seetal ci sant walla tur…",
+    "arbre_vide": "Sa garab amul dara",
+    "arbre_vide_texte": "Yokkal sa nit bu jëkk ngir tàmbali tabax sa garab askan.",
+    "ajouter_premiere": "Yokkal sama nit bu jëkk",
+    "mon_espace": "Sama bérab",
+    "decouvertes": "Feeñ yi",
+    "nouvelle_personne": "Nit ku bees"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Njuumte ci yebu feeñ yi",
+    "erreur_confirmation": "Njuumte ci dëggal gi",
+    "erreur_rejet": "Njuumte ci gànt gi",
+    "titre": "Samay Feeñ",
+    "description": "Wërël méngoo yi ñu gis diggante sa garab ak yu yeneen cëri mbooloo mi.",
+    "vide_titre": "Amagul benn méngoo",
+    "vide_texte": "Yokkal ay nit, ay sant ak ay bérab ci sa garab askan ngir yokk sa yoon yu gis lëkkalekaayu njaboot.",
+    "enrichir": "Yokkal ci sama garab",
+    "nouvelles": "Ndigal yu bees",
+    "en_attente_autre": "Ngi xaar beneen cër bi",
+    "confirmees": "Méngoo yu ñu dëggal",
+    "confirmee": "Dëggal nañu ko",
+    "voir_dans_arbre": "Xoolal ko ci garab gi"
+  },
+  "fiche": {
+    "sous_titre": "Kayitu benn nit ci sa garab",
+    "fiche": "Kayit",
+    "introuvable": "Gisuñu nit ki",
+    "introuvable_texte": "Kayit bii amul walla bokkul ci sa garab.",
+    "retour_arbre": "Dellu ci garab gi",
+    "naissance": "Juddu",
+    "deces": "Dee",
+    "confirmer_suppression": "Dëggal ngir far {nom} ?",
+    "suppression_texte": "Jëf jii dina far nit ki ci sa garab ak lëkkalekaayu njaboot yépp yu ko aju.",
+    "suppression_en_cours": "Mi ngi far…",
+    "supprimer_definitivement": "Faral ba fàww",
+    "ajouter_lien": "Yokkal benn lëkkalekaayu njaboot",
+    "nouveau_lien": "Lëkkalekaayu njaboot bu bees",
+    "cette_fiche": "Kayit bii",
+    "visualisation": "Xool",
+    "toutes_personnes": "Nit ñépp",
+    "parents": "Waajur",
+    "enfants": "Doom",
+    "conjoints": "Jabar walla jëkkër",
+    "enfant": "Doom",
+    "aucun_parent": "Amul benn waajur bu ñu denc",
+    "aucun_enfant": "Amul benn doom bu ñu denc",
+    "aucun_conjoint": "Amul benn jabar walla jëkkër bu ñu denc"
+  },
+  "visualisation": {
+    "erreur_chargement": "Njuumte ci yebu garab gi",
+    "erreur_creation": "Njuumte ci sos gi",
+    "erreur_modification": "Njuumte ci soppi gi",
+    "erreur_suppression": "Njuumte ci far gi",
+    "chargement": "Mi ngi yeb garab gi...",
+    "vide_texte": "Bàyyil ndimbal gi mu gindi la ngir tabax ko ndànk-ndànk.",
+    "construire_assistant": "Tabaxal sama garab ak ndimbal gi",
+    "assistant": "Ndimbal"
+  }
+}

@@ -64,7 +64,7 @@ const presentationOuverte = ref(false)
           <!-- Le filet coloré est la seule chose que la carte d'origine
                distinguait entre vert et chocolat : conservé tel quel. -->
           <div
-            class="border-l-4 pl-4 transition-all duration-300 group-hover:border-l-8"
+            class="border-s-4 ps-4 transition-all duration-300 group-hover:border-s-8"
             :class="card.borderColor === 'green' ? 'border-af-vert' : 'border-af-chocolat'"
           >
             <h2 class="text-[24px]/[1.3] font-bold text-white">{{ t(card.title) }}</h2>

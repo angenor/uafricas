@@ -228,7 +228,7 @@ const libelleTypeContribution = (type: string) => (TYPES_CONTRIBUTION[type] ? t(
               </p>
             </div>
 
-            <p class="shrink-0 text-right text-[12px]/[1.4] text-af-atone">
+            <p class="shrink-0 text-end text-[12px]/[1.4] text-af-atone">
               {{ t('compte.contributions.soumise_le', { date: formaterDate(c.created_at) }) }}
               <span v-if="c.traite_at" class="block">{{ t('compte.contributions.traitee_le', { date: formaterDate(c.traite_at) }) }}</span>
             </p>

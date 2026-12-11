@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "An gama ƙalubale",
+    "duel_joue": "An buga wasanku na fafatawa",
+    "interrompue": "An katse wasa",
+    "terminee": "An gama wasa",
+    "prime_defi": "Makin da aka samu ya haɗa da kyautar kammala ƙalubale.",
+    "duel_rien": "A fafatawa, amsoshi ba sa kawo komai: sakamakon fafatawar ne ke da muhimmanci.",
+    "entrainement": "Atisaye ne: ba ya kawo maki.",
+    "bonnes_reponses": "Amsoshi daidai",
+    "score_gagne": "Makin da aka samu",
+    "rang_championship": "Kuna matsayi na {rang} a Championship.",
+    "suffixe_premier": "⁠",
+    "detail_reponses": "Cikakken bayanin amsoshi",
+    "classement_defi": "Duba jerin matsayin ƙalubale",
+    "retour_activites": "Koma ga ayyuka",
+    "retour_module": "Koma ga sashe",
+    "voir_duel": "Duba fafatawa",
+    "mes_duels": "Fafatawata",
+    "rejouer": "Sake bugawa",
+    "issue": {
+      "bonne": "amsa daidai",
+      "mauvaise": "amsa ba daidai ba",
+      "sans_reponse": "babu amsa",
+      "injouable": "an tsallake gwaji"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Fafatawar hotuna",
+    "photos": "babu hoto | hoto {n} | hotuna {n}",
+    "dans_jours": "cikin kwanaki {n}",
+    "dans_heures": "cikin sa'o'i {n}",
+    "echeance_appel": "Ana karɓar hotuna har zuwa zaɓe, {delai}",
+    "echeance_vote": "Sakamako {delai}",
+    "jury_delibere": "Alƙalai suna tattaunawa",
+    "resultats_publies": "An wallafa sakamako",
+    "annule": "An soke gasa"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Kiran shiga",
+      "vote": "Ana zaɓe",
+      "deliberation": "Tattaunawar alƙalai",
+      "resultats": "Sakamako",
+      "annule": "An soke"
+    },
+    "participation": {
+      "en_attente": "Ana jiran dubawa",
+      "publiee": "An wallafa",
+      "rejetee": "An ƙi",
+      "retiree": "An cire",
+      "suspendue": "An dakatar bayan rahotanni"
+    }
+  },
+  "defi": {
+    "du_jour": "Ƙalubalen yau",
+    "de_la_semaine": "Ƙalubalen mako"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Gwaje-gwaje {n} · zai ƙare cikin {reste}",
+    "termine": "An gama: {resultat}, +{score} na maki.",
+    "meme_serie": "Jerin gwaji ɗaya ga kowa, gwadawa sau ɗaya kawai.",
+    "reprendre": "Ci gaba",
+    "relever": "Karɓi ƙalubale",
+    "voir_classement": "Duba jerin matsayi"
+  },
+  "duree": {
+    "terminee": "an gama",
+    "jours_heures": "{j} r {h} s",
+    "heures_minutes": "{h} s {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "⁠",
+      "un": "⁠",
+      "deux": "⁠",
+      "trois": "⁠",
+      "autre": "⁠"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Burauzarku ba ta iya kunna wannan sauti.",
+    "media_erreur": "Wannan fayil ba ya lodawa.",
+    "passer": "Tsallake wannan gwaji"
+  },
+  "carte_module": {
+    "epreuves": "babu gwaji | gwaji {n} | gwaje-gwaje {n}",
+    "bientot": "Nan ba da daɗewa ba"
+  },
+  "championship": {
+    "bulle_vide": "Babu ɗan wasa tukuna · danna don gani",
+    "bulle": "{rang} · maki {score} · {joueurs}",
+    "joueurs": "babu ɗan wasa | ɗan wasa {nb} | ʼyan wasa {nb}",
+    "onglet_membres": "Dukkan membobi",
+    "onglet_pays": "Ƙasashe",
+    "echec_classement": "Ba a iya loda wannan jerin matsayi a yanzu ba.",
+    "echec_championship": "Ba a iya loda Championship a yanzu ba.",
+    "titre": "Championship na Afirka",
+    "periode": "daga {debut} zuwa {fin}",
+    "terminee": "(an gama)",
+    "en_cours": "(ana ci gaba)",
+    "aucune_saison": "Babu kakar wasa a yanzu",
+    "aucune_saison_texte": "Kuna iya yin wasa: makinku yana ƙaruwa a jimillarku. Zai ƙidaya a Championship da zarar an buɗe kakar wasa ta gaba.",
+    "archive": "Babu kakar wasa da ke gudana: wannan jerin matsayi tarihi ne.",
+    "sans_pays": "Bayanan martabarku ba su nuna wata ƙasa ba: kuna cikin jerin matsayin dukkan membobi, amma ba kwa yin wasa domin wata ƙasa.",
+    "affichage": "Nunawa",
+    "carte": "Taswira",
+    "choisissez_pays": "Ku zaɓi ƙasa don ganin matsayinta, mafi kyawun ʼyan wasanta, kuma ku yi wasa a kanta.",
+    "score_pays": "Makin ƙasa na mafi kyawun ʼyan wasanta ne: ƙaramar ƙasa na iya wuce babba.",
+    "aucun_joueur": "Babu ɗan wasa tukuna",
+    "votre_position": "Matsayinku",
+    "personne": "Babu wanda ke da maki a wannan kakar tukuna. Ku buga wasa don buɗe jerin matsayi.",
+    "pages": "Shafukan jerin matsayi",
+    "legende": "Bayanin alamomi"
+  },
+  "concours_en_cours": {
+    "titre": "Gasar da ke gudana",
+    "tous": "Dukkan gasa",
+    "deposez": "aika hotonku",
+    "votez": "ku zaɓa"
+  },
+  "titre_page": "{titre} | Ayyuka | AfricanS",
+  "activites": "Ayyuka",
+  "concours_liste": {
+    "titre": "Gasa",
+    "echec": "Ba a iya loda gasa ba.",
+    "intro": "Ku aika hotonku, sannan ku zaɓi tsakanin hotunan wasu, biyu-biyu ba tare da sanin wanda ya ɗauke su ba. Zaɓen al'umma ne ke nuna waɗanda suka yi nasara.",
+    "en_cours": "Ana gudana",
+    "aucun": "Babu gasar da aka buɗe a yanzu. Ku dawo nan ba da daɗewa ba!",
+    "termines": "An gama"
+  },
+  "concours_page": {
+    "echec_relecture": "Ba a iya sake loda gasar ba.",
+    "titre_page": "{titre} | Gasa | AfricanS",
+    "titre_page_defaut": "Gasa | AfricanS",
+    "og_defaut": "Gasar AfricanS",
+    "confirmer_retrait": "Cire hotonku daga wannan gasa?",
+    "introuvable": "Ba a sami wannan gasa ba.",
+    "depots_jusqu": "Ana karɓar hotuna har zuwa {date}",
+    "vote_jusqu": "Zaɓe har zuwa {date}",
+    "photos_publiees": "babu hoton da aka wallafa | hoto {n} da aka wallafa | hotuna {n} da aka wallafa",
+    "annule_motif": "An soke wannan gasa: {motif}.",
+    "annule": "An soke wannan gasa.",
+    "recompense": "Hotunan da aka wallafa sun sami ladan shiga.",
+    "ma_photo": "Hotona",
+    "motif": "Dalili: {motif}",
+    "remplacer": "Maye gurbi",
+    "plus_de_depot": "Ba za ku iya ƙara aika hoto a wannan gasa ba.",
+    "connexion_depot": "Ku shiga don aika hotonku.",
+    "reglement": "Ƙa'idoji",
+    "connexion_vote": "An buɗe zaɓe: ku shiga don zaɓi tsakanin hotuna.",
+    "se_connecter_voter": "Shiga don zaɓe",
+    "classement": "Jerin matsayi",
+    "les_photos": "Hotunan",
+    "anonymes": "Masu ɗaukar hotunan ba a bayyana su ba, kuma jerin yana canzawa a kowace ziyara har zuwa sakamako."
+  },
+  "confrontation": {
+    "plafond": "Kun ba da dukkan zaɓukanku.",
+    "toutes_vues": "Kun zaɓi tsakanin dukkan nau'i-nau'i.",
+    "merci": "Mun gode! Ku dawo idan an rufe zaɓe don ganin waɗanda suka yi nasara.",
+    "question": "Wane hoto kuka fi so?",
+    "votes": "zaɓe 0 | zaɓe {n} | zaɓuɓɓuka {n}",
+    "sur": "cikin {max}",
+    "choisir_gauche": "Zaɓi hoton hagu",
+    "choisir_droite": "Zaɓi hoton dama",
+    "sans_legende": "Babu taken hoto",
+    "je_prefere": "Na fi so",
+    "clavier": "Da allon rubutu: ← don hoton hagu, → don na dama.",
+    "echec_chargement": "Ba a iya loda zaɓe ba.",
+    "echec_vote": "Ba a iya ajiye zaɓenku ba."
+  },
+  "correction": {
+    "pays_attendu": "Ƙasar da ake tsammani:",
+    "voir_origine": "Duba asalin abun ciki",
+    "bonne": "Amsa daidai",
+    "mauvaise": "Amsa ba daidai ba",
+    "injouable": "An tsallake gwaji, ba ya ƙidaya",
+    "temps_ecoule": "Lokaci ya ƙare"
+  },
+  "decouverte": {
+    "titre": "Menene Ayyuka?",
+    "sous_titre": "Yi wasa, koya, sa ƙasarku ta yi nasara",
+    "intro": "{activites} suna mai da abin da dandalin ke wallafawa (karin magana, ra'ayoyin da aka tabbatar, takardun ƙasa, harsuna) zuwa {epreuves}: tambaya, wasu zaɓuɓɓuka, da bayani. Ana buga su cikin ƙayyadadden lokaci, shi kaɗai, kowace rana ko tare da aboki.",
+    "activites": "Ayyuka",
+    "epreuves": "gwaje-gwaje",
+    "rapporte_titre": "Abin da yake kawowa",
+    "rapporte": "Kowace amsa daidai tana kawo {score}, wanda ke ƙidaya muku da ƙasarku a Championship. Nasarorinku suna ba ku martaba da lambobin girma da ake gani a bayanan martabarku.",
+    "score_jeu": "makin wasa",
+    "pas_engagement": "Wasan ba ya ba da makin himma kuma ba ya canza matsayinku na memba: waɗannan suna fitowa daga Ina so, rabawa da kyaututtukan da aka karɓa.",
+    "facons": {
+      "partie": {
+        "titre": "Wasa ɗaya",
+        "texte": "Gwaje-gwaje goma a wani sashe, cikin ƙayyadadden lokaci."
+      },
+      "defis": {
+        "titre": "Ƙalubale",
+        "texte": "Ƙalubalen yau da na mako: jerin gwaji ɗaya ga kowa, gwadawa sau ɗaya kawai."
+      },
+      "duels": {
+        "titre": "Fafatawa",
+        "texte": "Ku ƙalubalanci aboki, daga baya ko kai tsaye, a kan jerin gwaji ɗaya."
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "Makinku yana ɗaga ƙasarku, kaka bayan kaka, a taswirar Afirka."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Maye gurbin hotona",
+    "deposer_titre": "Aika hotona",
+    "photo_formats": "Hoto (JPEG, PNG ko WebP)",
+    "apercu_alt": "Duba hoton da aka zaɓa",
+    "choisissez": "Ku zaɓi hoton da ku kuka ɗauka",
+    "legende": "Taken hoto",
+    "legende_placeholder": "Abincin kakata, a Kumasi",
+    "relecture": "Ƙungiyar za ta duba hotonku kafin a wallafa shi. Za a sanar da ku hukuncin.",
+    "envoyer_relecture": "Aika don dubawa",
+    "deposer": "Aika",
+    "echec": "Ba a iya aika hotonku ba."
+  },
+  "duel_direct": {
+    "manche": "Zagaye {rang} cikin {sur}",
+    "salle": "Ɗakin fafatawa",
+    "vous": "Ku",
+    "deconnecte": "Da alama haɗin {nom} ya yanke. Idan bai dawo cikin lokaci ba, kun yi nasara ba tare da hamayya ba.",
+    "depart_dans": "Farawa cikin",
+    "attente_de": "Ana jiran {nom}…",
+    "commence": "Fafatawa za ta fara da zarar kun kasance ku biyu.",
+    "tous_deux": "Ku biyu kun amsa: ana gyarawa…",
+    "reponse_envoyee": "An aika amsa. Ana jiran {nom}…",
+    "deja_repondu": "{nom} ya riga ya amsa.",
+    "resultat_dans": "Sakamako cikin daƙiƙa {n}",
+    "suivante_dans": "Zagaye na gaba cikin daƙiƙa {n}",
+    "pas_de_reponse": "babu amsa",
+    "juste": "daidai",
+    "faux": "ba daidai ba",
+    "salle_muette": "Ɗakin ba ya amsawa: za a sake gwadawa nan da ɗan lokaci.",
+    "echec_reponse": "Ba a iya aika amsarku ba."
+  },
+  "duel_page": {
+    "votre_adversaire": "Abokin hamayyarku",
+    "titre_page": "Fafatawa da {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Fafatawa kai tsaye: ana jiran {nom}. Yana da ʼyan mintuna don amincewa.",
+      "direct_defie": "{nom} yana ƙalubalantarku kai tsaye.",
+      "attente_reponse": "Ana jiran amsar {nom}.",
+      "defie": "{nom} yana ƙalubalantarku.",
+      "joue": "Kun buga. Sakamako zai fito idan {nom} ya buga, ko a lokacin ƙarewa.",
+      "a_vous": "Lokacinku ne na bugawa."
+    },
+    "introuvable": "Ba a sami wannan fafatawa ba.",
+    "duel": "Fafatawa",
+    "duel_contre": "Fafatawa da {nom}",
+    "en_direct": "Kai tsaye",
+    "amical": "Fafatawar sada zumunta: an kai adadin fafatawar da ake ƙidayawa a yau, wannan ba ta kawo komai.",
+    "annuler_defi": "Soke ƙalubale",
+    "transformer": "Mayar da ita fafatawa daga baya",
+    "reprendre_partie": "Ci gaba da wasana",
+    "jouer_partie": "Buga wasana",
+    "en_duree": "cikin {duree}",
+    "pas_joue": "Bai buga cikin lokaci ba.",
+    "gain": "Wannan fafatawa tana kawo muku maki {gain}."
+  },
+  "fiche_pays": {
+    "pays": "Ƙasa",
+    "rang": "Matsayi",
+    "score": "Maki",
+    "joueurs": "ʼYan wasa",
+    "aucun_joueur": "Babu ɗan wasa tukuna a wannan ƙasa: ku zama na farko da zai ɗaga ta.",
+    "jouer_sur": "Yi wasa a kan wannan ƙasa",
+    "pas_assez": "Babu isassun gwaje-gwaje a kan wannan ƙasa tukuna don cikakken wasa."
+  },
+  "galerie": {
+    "aucune": "Babu hoton da aka wallafa a yanzu.",
+    "photo_alt": "Hoton gasa",
+    "hors_classement": "Ba a cikin jerin matsayi",
+    "duels": "fafatawa 0 | fafatawa {n} | fafatawa {n}"
+  },
+  "hub": {
+    "titre_page": "Ayyuka | AfricanS",
+    "echec_chargement": "Ba a iya loda ayyuka a yanzu ba.",
+    "sous_titre": "Ku yi wasa, ku koya, ku sa ƙasarku ta yi nasara",
+    "serie_jours": "rana 0 a jere | rana {n} a jere | kwanaki {n} a jere",
+    "duels_amis": "Fafatawa tsakanin abokai",
+    "duels_attente": "{duels} tana jiranku. | {duels} tana jiranku. | {duels} suna jiranku.",
+    "duels": "fafatawa 0 | fafatawa {n} | fafatawa {n}",
+    "duels_accroche": "Jerin gwaji ɗaya, kowa a lokacin da yake so: wanda ya fi kyau ya yi nasara.",
+    "tout_classement": "Dukkan jerin matsayi",
+    "personne_saison": "Babu wanda ke da maki a wannan kakar tukuna. Ku zama na farko.",
+    "vous_etes": "Kuna matsayi na {rang} da maki {score}.",
+    "choisissez_module": "Ku zaɓi sashe",
+    "une_partie": "Wasa ɗaya jerin gwaje-gwaje ne cikin ƙayyadadden lokaci. Kowace amsa daidai tana kawo makin wasa.",
+    "bientot": "Ayyuka za su buɗe nan ba da daɗewa ba.",
+    "envoye_amical": "An aika ƙalubale, a matsayin fafatawar sada zumunta (an kai iyakar yau)."
+  },
+  "invitation_duel": {
+    "titre": "Fafatawa kai tsaye",
+    "vous_defie": "{nom} yana ƙalubalantarku, yanzu, a kan gwaji ɗaya.",
+    "plus_acceptable": "Ba za a iya amincewa da wannan fafatawa ba yanzu."
+  },
+  "duel": {
+    "refuser": "Ƙi",
+    "accepter": "Amince",
+    "membre": "Memba",
+    "resultat": {
+      "nul": "Kunnen doki",
+      "sans_vainqueur": "Babu wanda ya yi nasara",
+      "gagne_forfait": "Nasara ba tare da hamayya ba",
+      "victoire": "Nasara",
+      "perdu_forfait": "Rashin nasara saboda rashin bugawa",
+      "defaite": "Rashin nasara",
+      "refuse": "An ƙi",
+      "annule": "An soke",
+      "expire": "Ya ƙare"
+    }
+  },
+  "liste_duels": {
+    "amical": "na sada zumunta, babu riba",
+    "en_direct": "kai tsaye",
+    "rejoindre_salle": "Shiga ɗakin",
+    "reprendre": "Ci gaba",
+    "jouer": "Buga",
+    "attente_reponse": "Ana jiran amsa",
+    "attente_jeu": "Ana jiran ya buga",
+    "groupes": {
+      "a_repondre": "Ana ƙalubalantarku",
+      "a_jouer": "Lokacinku ne na bugawa",
+      "en_attente": "Ana jira",
+      "termines": "An gama"
+    },
+    "aucun_termine": "Babu fafatawar da aka gama a yanzu.",
+    "plus_que": "saura {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Ayyukana | AfricanS",
+    "cadre": {
+      "libre": "Wasa",
+      "entrainement": "Atisaye",
+      "defi": "Ƙalubale",
+      "duel": "Fafatawa"
+    },
+    "origine": {
+      "parties": "Wasanni",
+      "defis": "Ƙalubale",
+      "duels": "Fafatawa"
+    },
+    "tous_modules": "Dukkan sassa",
+    "echec": "Ba a iya loda ayyukanku a yanzu ba.",
+    "echec_historique": "Ba a iya loda tarihi ba.",
+    "mon_compte": "Asusuna",
+    "titre": "Ayyukana",
+    "intro": "Makin wasanku, matsayinku a Championship da tarihin wasanninku.",
+    "echec_court": "Ba a iya loda ayyukanku ba.",
+    "voir_championship": "Duba Championship",
+    "mes_distinctions": "Lambobin girmana",
+    "distinctions": "Lambobin girma",
+    "distinctions_texte": "Ba sa kawo maki: suna nuna abin da kuka cimma a wasa, a bayanan martabarku.",
+    "pas_joue": "Ba ku taɓa yin wasa ba tukuna",
+    "pas_joue_texte": "Wasa ɗaya yana ɗaukar ʼyan mintuna. Kowace amsa daidai tana kawo maki kuma tana ɗaga ƙasarku.",
+    "par_module": "Ta sashe",
+    "aucun_module": "Babu makin sashe tukuna.",
+    "par_origine": "Ta asali",
+    "primes": "Kyaututtukan ƙalubale da fafatawa ba su da alaƙa da wani sashe.",
+    "historique": "Tarihi",
+    "interrompue": "an katse",
+    "pages": "Shafukan tarihi"
+  },
+  "mes_duels": {
+    "echec": "Ba a iya loda fafatawarku ba.",
+    "envoye": "An aika ƙalubale.",
+    "envoye_amical": "An aika ƙalubale. Kun kai adadin fafatawar da ake ƙidayawa a yau: wannan za ta zama ta sada zumunta, babu riba.",
+    "quotas": "Fafatawa {n} da aka ƙidaya a yau cikin {plafond}; bayan haka, fafatawa ta sada zumunta ce. | Fafatawa {n} da aka ƙidaya a yau cikin {plafond}; bayan haka, fafatawa ta sada zumunta ce. | Fafatawa {n} da aka ƙidaya a yau cikin {plafond}; bayan haka, fafatawa ta sada zumunta ce."
+  },
+  "mes_participations": {
+    "titre": "Hotunana na gasa",
+    "motif": "dalili: {motif}",
+    "place": "matsayi",
+    "taux": "{taux} % na fafatawar da aka yi nasara"
+  },
+  "minuteur": {
+    "restantes": "saura daƙiƙa 0 | saura daƙiƙa {n} | saura daƙiƙa {n}",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Ba a iya loda wannan sashe a yanzu ba.",
+    "echec_lancement": "Ba a iya fara wasan ba.",
+    "ferme_titre": "Wannan sashe ba a buɗe shi don wasa ba",
+    "ferme_texte": "Ba ya wanzu, ko an rufe ayyukansa a yanzu.",
+    "voir_activites": "Duba ayyuka",
+    "a_jouer": "Babu gwajin da za a buga. Wasa ɗaya yana jera goma, kowanne cikin ƙayyadadden lokaci. | Gwaji {n} da za a buga. Wasa ɗaya yana jera goma, kowanne cikin ƙayyadadden lokaci. | Gwaje-gwaje {n} da za a buga. Wasa ɗaya yana jera goma, kowanne cikin ƙayyadadden lokaci.",
+    "preparation": "Ana shiryawa…",
+    "jouer_partie": "Buga wasa",
+    "retour_a": "Koma ga {module}",
+    "comment": "Yadda yake aiki",
+    "regle_temps": "Kowane gwaji yana cikin ƙayyadadden lokaci. Ƙarewar lokaci tana ƙidaya kamar rashin amsa.",
+    "regle_correction": "Bayan kowace amsa, kuna ganin amsar da ta dace da bayaninta.",
+    "regle_score": "Gwaji yana kawo maki ne kawai a karon farko da kuka amsa shi.",
+    "tout_joue": "Kun buga komai",
+    "entrainement_texte": "Kun riga kun amsa dukkan gwaje-gwajen wannan sashe. Kuna iya fara wasan {entrainement}: yana maimaita gwaje-gwajen da aka riga aka gani kuma {aucun_score}.",
+    "entrainement": "atisaye",
+    "aucun_score": "ba ya kawo kowane maki",
+    "plus_tard": "Daga baya",
+    "s_entrainer": "Yi atisaye"
+  },
+  "panneau_activites": {
+    "titre": "Ayyuka",
+    "testez": "Gwada iliminku: babu gwajin da ke jiranku. | Gwada iliminku: gwaji {n} yana jiranku. | Gwada iliminku: gwaje-gwaje {n} suna jiranku.",
+    "bientot": "Gwaje-gwajen wannan sashe suna zuwa nan ba da daɗewa ba.",
+    "jouer": "Buga"
+  },
+  "panneau_concours": {
+    "titre": "Gasa"
+  },
+  "partie": {
+    "partie": "Wasa",
+    "echec_suivante": "Ba a iya loda gwaji na gaba ba.",
+    "echec_reponse": "Ba a iya ajiye amsarku ba.",
+    "introuvable": "Ba a sami wannan wasa ba.",
+    "epreuve_sur": "Gwaji {rang} cikin {sur}",
+    "entrainement": "Atisaye, babu maki",
+    "reprise": "Gwajin da ya gabata ya kasance ba tare da amsa ba: an ƙidaya shi haka.",
+    "voir_bilan": "Duba sakamako",
+    "suivante": "Gwaji na gaba"
+  },
+  "podium": {
+    "titre": "Dakalin nasara",
+    "alt_photo": "Hoton da ya zo na {rang}",
+    "jury": "Alƙalai ne suka zaɓa",
+    "taux": "{taux} % na fafatawar da aka yi nasara cikin {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Ƙalubalanci aboki",
+    "intro": "Kuna buga jerin gwaji ɗaya, kowa a lokacin da yake so. Sakamako yana fitowa idan ku biyu kun buga.",
+    "qui": "Wa za a ƙalubalanta?",
+    "chargement_amis": "Ana lodawa abokanku…",
+    "aucun_ami": "Aboki ko aminiya kawai ake ƙalubalanta, kuma ba ku da su tukuna.",
+    "trouver_membres": "Nemo membobi",
+    "ami_a_defier": "Abokin da za a ƙalubalanta",
+    "module": "A kan wane sashe?",
+    "comment": "Ta yaya?",
+    "lancer": "Fara ƙalubale",
+    "modes": {
+      "differe": {
+        "titre": "Daga baya",
+        "detail": "kowa yana bugawa a lokacin da yake so, cikin sa'o'i 48."
+      },
+      "direct": {
+        "titre": "Kai tsaye",
+        "detail": "a lokaci ɗaya, a kan gwaji ɗaya. Abokinku yana da ʼyan mintuna don amincewa."
+      }
+    },
+    "echec": "Ba a iya aika ƙalubale ba."
+  },
+  "regles_vote": {
+    "titre": "Yaya ake yanke jerin matsayi?",
+    "paires": "Kowane mai zaɓe yana ganin hotuna biyu a lokaci ɗaya, ba tare da masu ɗaukar su ba, kuma yana zaɓar wanda ya fi so. Ba za a taɓa nuna masa nasa ba, ba za a taɓa nuna masa nau'i ɗaya sau biyu ba.",
+    "classement": "Jerin matsayi yana bin yawan fafatawar da kowane hoto ya yi nasara. Hoton da ba a nuna sosai ba yana bayan sauran, ba ya shiga dakalin nasara.",
+    "exclus": "Ba sa ƙidaya: zaɓukan asusun da aka buɗe bayan buɗe zaɓe, na asusun da ba a tabbatar da adireshinsa ba ko na asusun da aka dakatar, ko zaɓen da aka yi ƙasa da daƙiƙa ɗaya bayan nuna hotunan biyu.",
+    "decompte": "Babu ƙididdigar da ake gani kafin rufewa: ba taku ba, ba ta wasu ba."
+  },
+  "reponse_carte": {
+    "ou_liste": "Ko ku zaɓa daga jeri",
+    "selectionnez": "Zaɓi ƙasa",
+    "vous_avez_designe": "kun zaɓi",
+    "votre_choix": "Zaɓinku:",
+    "touchez": "Taɓa ƙasa a kan taswira.",
+    "bulle_attendu": "Ƙasar da ake tsammani",
+    "bulle_close": "An rufe gwaji",
+    "bulle_toucher": "Taɓa don zaɓa"
+  },
+  "reponse_ordre": {
+    "consigne": "Ku ja abubuwan, ko ku yi amfani da kibiyoyin kowane layi.",
+    "monter": "Ɗaga {texte}",
+    "descendre": "Saukar da {texte}",
+    "valider": "Amince da wannan tsari"
+  },
+  "reponse_paires": {
+    "vous": "(ku: {texte})",
+    "consigne": "Taɓa wani abu a hagu, sannan wanda ya dace da shi a dama. Taɓa nau'i don raba shi.",
+    "elements": "Abubuwan da za a haɗa",
+    "correspondants": "Waɗanda suka dace",
+    "compte": "Nau'i {n} / {total}",
+    "valider": "Amince da nau'i-nau'i"
+  },
+  "resultats_defi": {
+    "defi": "Ƙalubale",
+    "titre_jour": "Ƙalubalen {jour}",
+    "titre_semaine": "Ƙalubalen makon {jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "Ba a iya fara ƙalubale ba.",
+    "introuvable": "Ba a sami wannan ƙalubale ba.",
+    "participants": "babu mahalarci | mahalarci {nb} | mahalarta {nb}",
+    "se_termine": "zai ƙare cikin {duree}",
+    "votre_resultat": "Sakamakonku: {resultat} cikin {duree}, a cikin mahalarci {n}. | Sakamakonku: {resultat} cikin {duree}, a cikin mahalarci {n}. | Sakamakonku: {resultat} cikin {duree}, a cikin mahalarta {n}.",
+    "classement": "Jerin matsayin ƙalubale",
+    "personne": "Babu wanda ya gama wannan ƙalubale tukuna."
+  },
+  "resume_joueur": {
+    "score_total": "Jimillar maki",
+    "saison": "Kakar wasa",
+    "rang_saison": "Matsayin kakar wasa",
+    "jours_suite": "Kwanaki a jere",
+    "vous_jouez_pour": "Kuna wasa domin {pays}.",
+    "gain_fige": "Abin da kuka riga kuka samu yana nan ga ƙasar da kuke da ita a lokacin.",
+    "aucun_pays": "Bayanan martabarku ba su nuna wata ƙasa ba: ba kwa yin wasa domin wata ƙasa a Championship.",
+    "completer_profil": "Cika bayanan martabata",
+    "aucune_saison": "Babu kakar wasa da ke gudana: makinku yana ƙaruwa a jimillarku, ba tare da jerin matsayi ba."
+  },
+  "signaler_epreuve": {
+    "titre": "Bayar da rahoton wannan gwaji",
+    "signalee": "An bayar da rahoton gwaji",
+    "merci": "Mun gode. Ƙungiyar za ta duba wannan gwaji.",
+    "motifs": {
+      "reponse_erronee": "Amsar da aka ce daidai ce ba daidai ba ce",
+      "enonce_ambigu": "Tambayar ba ta fito fili ba ko ba a tsara ta da kyau ba",
+      "contenu_deplace": "Abun ciki bai dace ba",
+      "autre": "Wani"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "An bayar da rahoton hoto",
+    "titre": "Bayar da rahoton wannan hoto",
+    "signalee": "An bayar da rahoto",
+    "motifs": {
+      "inapproprie": "Abun ciki mai tayar da hankali ko wanda bai dace ba",
+      "mineur": "Yana nuna ƙaramin yaro da ake iya ganewa",
+      "hors_sujet": "Bai shafi batun ba",
+      "plagiat": "Hoton da ba na mai shi ba ne",
+      "autre": "Wani dalili"
+    }
+  },
+  "signalement": {
+    "echec": "Ba a iya aika rahoto ba."
+  },
+  "tableau_classement": {
+    "vide": "Babu wanda ke da maki a nan tukuna.",
+    "vous": "(ku)"
+  }
+}

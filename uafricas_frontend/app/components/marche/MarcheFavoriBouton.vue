@@ -11,7 +11,7 @@
       :icon="[actif ? 'fas' : 'far', 'heart']"
       :class="actif ? 'text-af-live' : 'text-af-atone-2'"
     />
-    <span v-if="avecLibelle" class="ml-2 text-sm font-medium">
+    <span v-if="avecLibelle" class="ms-2 text-sm font-medium">
       {{ actif ? $t('marche.favori.en_favori') : $t('marche.favori.ajouter') }}
     </span>
   </button>

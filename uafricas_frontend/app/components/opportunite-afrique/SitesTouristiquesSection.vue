@@ -208,7 +208,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               </select>
 
               <AfricansBoutonIcone
-                class="ml-auto"
+                class="ms-auto"
                 :libelle="t('opportunite.sites.proposer_emblematique')"
                 icone="fa-solid fa-plus"
                 @click="proposerSite('sites_emblematiques')"
@@ -283,7 +283,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               </select>
 
               <AfricansBoutonIcone
-                class="ml-auto"
+                class="ms-auto"
                 :libelle="t('opportunite.sites.proposer_prive')"
                 icone="fa-solid fa-plus"
                 @click="proposerSite('sites_prives')"

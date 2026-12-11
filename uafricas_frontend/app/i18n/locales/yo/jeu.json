@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Ìpèníjà ti parí",
+    "duel_joue": "Ẹ ti ṣe eré ìfigagbága yín",
+    "interrompue": "Eré ti dá dúró",
+    "terminee": "Eré ti parí",
+    "prime_defi": "Àmì tí ẹ jèrè ní ẹ̀bùn ìparí ìpèníjà nínú.",
+    "duel_rien": "Nínú ìfigagbága, àwọn ìdáhùn kò mú nǹkan wá: àbájáde ìfigagbága ló ṣe pàtàkì.",
+    "entrainement": "Ìdánrawò ni: kò mú àmì wá.",
+    "bonnes_reponses": "Àwọn ìdáhùn tó tọ̀nà",
+    "score_gagne": "Àmì tí ẹ jèrè",
+    "rang_championship": "Ẹ wà ní ipò {rang} nínú Championship.",
+    "suffixe_premier": ".",
+    "detail_reponses": "Ẹ̀kúnrẹ́rẹ́ àwọn ìdáhùn",
+    "classement_defi": "Wo ìtò ipò ìpèníjà",
+    "retour_activites": "Padà sí àwọn iṣẹ́ ìdárayá",
+    "retour_module": "Padà sí ẹ̀ka",
+    "voir_duel": "Wo ìfigagbága",
+    "mes_duels": "Àwọn ìfigagbága mi",
+    "rejouer": "Tún ṣe é",
+    "issue": {
+      "bonne": "ìdáhùn tó tọ̀nà",
+      "mauvaise": "ìdáhùn tí kò tọ̀nà",
+      "sans_reponse": "kò sí ìdáhùn",
+      "injouable": "ìdánwò tí a fò"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Ìjà fọ́tò",
+    "photos": "kò sí fọ́tò | fọ́tò {n} | fọ́tò {n}",
+    "dans_jours": "ní ọjọ́ {n}",
+    "dans_heures": "ní wákàtí {n}",
+    "echeance_appel": "Ìfisílẹ̀ títí di ìdìbò, {delai}",
+    "echeance_vote": "Àbájáde {delai}",
+    "jury_delibere": "Ìgbìmọ̀ adájọ́ ń jíròrò",
+    "resultats_publies": "A ti tẹ àbájáde jáde",
+    "annule": "A ti fagilé ìdíje"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Ìpè fún ìkópa",
+      "vote": "Ìdìbò ń lọ lọ́wọ́",
+      "deliberation": "Ìjíròrò ìgbìmọ̀ adájọ́",
+      "resultats": "Àwọn àbájáde",
+      "annule": "Ti fagilé"
+    },
+    "participation": {
+      "en_attente": "Ń dúró de àtúnyẹ̀wò",
+      "publiee": "Ti tẹ̀ jáde",
+      "rejetee": "Ti kọ̀ ọ́",
+      "retiree": "Ti yọ ọ́ kúrò",
+      "suspendue": "Ti dá dúró lẹ́yìn ìjábọ̀"
+    }
+  },
+  "defi": {
+    "du_jour": "Ìpèníjà ọjọ́ òní",
+    "de_la_semaine": "Ìpèníjà ọ̀sẹ̀ yìí"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Ìdánwò {n} · yóò parí ní {reste}",
+    "termine": "Ti parí: {resultat}, àmì +{score}.",
+    "meme_serie": "Ọ̀wọ́ kan náà fún gbogbo ènìyàn, ìgbìyànjú kan ṣoṣo.",
+    "reprendre": "Tẹ̀síwájú",
+    "relever": "Gba ìpèníjà",
+    "voir_classement": "Wo ìtò ipò"
+  },
+  "duree": {
+    "terminee": "ti parí",
+    "jours_heures": "ọjọ́ {j} wákàtí {h}",
+    "heures_minutes": "wákàtí {h} ìṣẹ́jú {m}",
+    "minutes": "ìṣẹ́jú {m}"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": ".",
+      "un": ".",
+      "deux": ".",
+      "trois": ".",
+      "autre": "."
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Aṣàwákiri yín kò lè ṣí ohùn yìí.",
+    "media_erreur": "Mídíà yìí kò gbé wọlé.",
+    "passer": "Fo ìdánwò yìí"
+  },
+  "carte_module": {
+    "epreuves": "kò sí ìdánwò | ìdánwò {n} | ìdánwò {n}",
+    "bientot": "Yóò wà láìpẹ́"
+  },
+  "championship": {
+    "bulle_vide": "Kò sí aṣeré kankan síbẹ̀ · tẹ̀ láti wò",
+    "bulle": "{rang} · àmì {score} · {joueurs}",
+    "joueurs": "kò sí aṣeré | aṣeré {nb} | aṣeré {nb}",
+    "onglet_membres": "Gbogbo ọmọ ẹgbẹ́",
+    "onglet_pays": "Àwọn orílẹ̀-èdè",
+    "echec_classement": "Kò ṣeé ṣe láti gbé ìtò ipò yìí wọlé báyìí.",
+    "echec_championship": "Kò ṣeé ṣe láti gbé Championship wọlé báyìí.",
+    "titre": "Championship Áfíríkà-lápapọ̀",
+    "periode": "láti {debut} sí {fin}",
+    "terminee": "(ti parí)",
+    "en_cours": "(ń lọ lọ́wọ́)",
+    "aucune_saison": "Kò sí sáà kankan báyìí",
+    "aucune_saison_texte": "Ẹ lè ṣeré: àmì yín ń kún àpapọ̀ yín. Yóò kà fún Championship ní kété tí sáà tó kàn bá ṣí.",
+    "archive": "Kò sí sáà tó ń lọ lọ́wọ́: ìtò ipò yìí jẹ́ àkọsílẹ̀ àtijọ́.",
+    "sans_pays": "Pírófáìlì yín kò fi orílẹ̀-èdè kankan hàn: ẹ wà nínú ìtò ipò gbogbo ọmọ ẹgbẹ́, ṣùgbọ́n ẹ kò ṣeré fún orílẹ̀-èdè kankan.",
+    "affichage": "Ìfihàn",
+    "carte": "Máàpù",
+    "choisissez_pays": "Ẹ yan orílẹ̀-èdè kan láti wo ipò rẹ̀, àwọn aṣeré rẹ̀ tó dára jù, kí ẹ sì ṣeré lórí rẹ̀.",
+    "score_pays": "Àmì orílẹ̀-èdè kan ni ti àwọn aṣeré rẹ̀ tó dára jù: orílẹ̀-èdè kékeré lè ṣáájú èyí ńlá.",
+    "aucun_joueur": "Kò sí aṣeré kankan síbẹ̀",
+    "votre_position": "Ipò yín",
+    "personne": "Kò sí ẹnìkan tó tíì ní àmì nínú sáà yìí. Ẹ ṣe eré kan láti ṣí ìtò ipò.",
+    "pages": "Àwọn ojú-ìwé ìtò ipò",
+    "legende": "Àlàyé àmì"
+  },
+  "concours_en_cours": {
+    "titre": "Àwọn ìdíje tó ń lọ lọ́wọ́",
+    "tous": "Gbogbo ìdíje",
+    "deposez": "ẹ fi fọ́tò yín sílẹ̀",
+    "votez": "ẹ dìbò"
+  },
+  "titre_page": "{titre} | Àwọn iṣẹ́ ìdárayá | AfricanS",
+  "activites": "Àwọn iṣẹ́ ìdárayá",
+  "concours_liste": {
+    "titre": "Àwọn ìdíje",
+    "echec": "A kò lè gbé àwọn ìdíje wọlé.",
+    "intro": "Ẹ fi fọ́tò yín sílẹ̀, lẹ́yìn náà ẹ ṣèdájọ́ ti àwọn ẹlòmíràn, méjì-méjì láìmọ ẹni tó yà wọ́n. Ìdìbò àwùjọ ló ń yan àwọn olùborí.",
+    "en_cours": "Ń lọ lọ́wọ́",
+    "aucun": "Kò sí ìdíje tó ṣí báyìí. Ẹ padà wá láìpẹ́!",
+    "termines": "Tí ó ti parí"
+  },
+  "concours_page": {
+    "echec_relecture": "A kò lè tún ìdíje náà kà.",
+    "titre_page": "{titre} | Ìdíje | AfricanS",
+    "titre_page_defaut": "Ìdíje | AfricanS",
+    "og_defaut": "Ìdíje AfricanS",
+    "confirmer_retrait": "Yọ fọ́tò yín kúrò nínú ìdíje yìí?",
+    "introuvable": "A kò rí ìdíje yìí.",
+    "depots_jusqu": "Ìfisílẹ̀ títí di {date}",
+    "vote_jusqu": "Ìdìbò títí di {date}",
+    "photos_publiees": "kò sí fọ́tò tí a tẹ̀ jáde | fọ́tò {n} tí a tẹ̀ jáde | fọ́tò {n} tí a tẹ̀ jáde",
+    "annule_motif": "A ti fagilé ìdíje yìí: {motif}.",
+    "annule": "A ti fagilé ìdíje yìí.",
+    "recompense": "Àwọn fọ́tò tí a tẹ̀ jáde ti gba ẹ̀bùn ìkópa wọn.",
+    "ma_photo": "Fọ́tò mi",
+    "motif": "Ìdí: {motif}",
+    "remplacer": "Rọ́pò",
+    "plus_de_depot": "Ẹ kò lè fi fọ́tò sílẹ̀ nínú ìdíje yìí mọ́.",
+    "connexion_depot": "Ẹ wọlé láti fi fọ́tò yín sílẹ̀.",
+    "reglement": "Òfin",
+    "connexion_vote": "Ìdìbò ti ṣí: ẹ wọlé láti ṣèdájọ́ àwọn fọ́tò.",
+    "se_connecter_voter": "Wọlé láti dìbò",
+    "classement": "Ìtò ipò",
+    "les_photos": "Àwọn fọ́tò",
+    "anonymes": "Àwọn tó yà á kò ní orúkọ, ètò ìtẹ̀léra sì ń yí padà ní ìbẹ̀wò kọ̀ọ̀kan títí di àbájáde."
+  },
+  "confrontation": {
+    "plafond": "Ẹ ti lo gbogbo ìbò yín.",
+    "toutes_vues": "Ẹ ti ṣèdájọ́ gbogbo àwọn méjì-méjì.",
+    "merci": "Ẹ ṣé! Ẹ padà wá nígbà tí ìdìbò bá parí láti rí àwọn olùborí.",
+    "question": "Fọ́tò wo lẹ fẹ́ràn jù?",
+    "votes": "ìbò 0 | ìbò {n} | ìbò {n}",
+    "sur": "nínú {max}",
+    "choisir_gauche": "Yan fọ́tò òsì",
+    "choisir_droite": "Yan fọ́tò ọ̀tún",
+    "sans_legende": "Láìsí àkọlé",
+    "je_prefere": "Mo fẹ́ èyí",
+    "clavier": "Pẹ̀lú àtẹ bọ́tìnnì: ← fún fọ́tò òsì, → fún ti ọ̀tún.",
+    "echec_chargement": "A kò lè gbé ìdìbò wọlé.",
+    "echec_vote": "A kò lè fi ìbò yín pamọ́."
+  },
+  "correction": {
+    "pays_attendu": "Orílẹ̀-èdè tí a ń retí:",
+    "voir_origine": "Wo àkóónú àkọ́kọ́",
+    "bonne": "Ìdáhùn tó tọ̀nà",
+    "mauvaise": "Ìdáhùn tí kò tọ̀nà",
+    "injouable": "Ìdánwò tí a fò, kò kà",
+    "temps_ecoule": "Àkókò ti tán"
+  },
+  "decouverte": {
+    "titre": "Kí ni àwọn iṣẹ́ ìdárayá?",
+    "sous_titre": "Ṣeré, kẹ́kọ̀ọ́, mú orílẹ̀-èdè yín borí",
+    "intro": "Àwọn {activites} ń sọ ohun tí pèpéle ń tẹ̀ jáde (òwe, èrò tí a ti ṣàyẹ̀wò, ìwé orílẹ̀-èdè, èdè) di {epreuves}: ìbéèrè kan, àwọn àṣàyàn díẹ̀, àlàyé kan. A ń ṣe wọ́n ní àkókò tó lópin, ní òun nìkan, lójoojúmọ́ tàbí pẹ̀lú ọ̀rẹ́ kan.",
+    "activites": "Iṣẹ́ ìdárayá",
+    "epreuves": "ìdánwò",
+    "rapporte_titre": "Ohun tó ń mú wá",
+    "rapporte": "Ìdáhùn tó tọ̀nà kọ̀ọ̀kan ń mú {score} wá, tó ń kà fún yín àti fún orílẹ̀-èdè yín nínú Championship. Àwọn àṣeyọrí yín ń mú orúkọ rere àti àwọn àmì ìyìn tó hàn lórí pírófáìlì yín wá.",
+    "score_jeu": "àmì eré",
+    "pas_engagement": "Eré kò fún yín ní àmì ìkópa, kò sì yí ipò ọmọ ẹgbẹ́ yín padà: ìwọ̀nyẹn ń wá láti inú Mo fẹ́ràn rẹ̀, ìpín àti ẹ̀bùn tí ẹ gbà.",
+    "facons": {
+      "partie": {
+        "titre": "Eré kan",
+        "texte": "Ìdánwò mẹ́wàá nínú ẹ̀ka kan, ní àkókò tó lópin."
+      },
+      "defis": {
+        "titre": "Àwọn ìpèníjà",
+        "texte": "Ìpèníjà ọjọ́ àti ti ọ̀sẹ̀: ọ̀wọ́ kan náà fún gbogbo ènìyàn, ìgbìyànjú kan ṣoṣo."
+      },
+      "duels": {
+        "titre": "Àwọn ìfigagbága",
+        "texte": "Ẹ pe ọ̀rẹ́ kan níjà, lẹ́yìn-ọ̀-rẹyìn tàbí ní tààrà, lórí ọ̀wọ́ kan náà."
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "Àmì yín ń gbé orílẹ̀-èdè yín ga, sáà lẹ́yìn sáà, lórí máàpù Áfíríkà."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Rọ́pò fọ́tò mi",
+    "deposer_titre": "Fi fọ́tò mi sílẹ̀",
+    "photo_formats": "Fọ́tò (JPEG, PNG tàbí WebP)",
+    "apercu_alt": "Àyẹ̀wò ṣáájú fọ́tò tí a yàn",
+    "choisissez": "Ẹ yan fọ́tò tí ẹ̀yin fúnra yín yà",
+    "legende": "Àkọlé",
+    "legende_placeholder": "Oúnjẹ ìyá àgbà mi, ní Kumasi",
+    "relecture": "Ẹgbẹ́ wa yóò ṣàyẹ̀wò fọ́tò yín kí a tó tẹ̀ ẹ́ jáde. A ó sọ ìpinnu náà fún yín.",
+    "envoyer_relecture": "Fi ránṣẹ́ fún àyẹ̀wò",
+    "deposer": "Fi sílẹ̀",
+    "echec": "A kò lè fi fọ́tò yín ránṣẹ́."
+  },
+  "duel_direct": {
+    "manche": "Ìpele {rang} nínú {sur}",
+    "salle": "Yàrá ìfigagbága",
+    "vous": "Ẹ̀yin",
+    "deconnecte": "Ó dàbí pé {nom} ti jáde lórí ayélujára. Bí kò bá padà ní àkókò, ẹ ó borí nítorí àìsí rẹ̀.",
+    "depart_dans": "Ìbẹ̀rẹ̀ ní",
+    "attente_de": "Ń dúró de {nom}…",
+    "commence": "Ìfigagbága yóò bẹ̀rẹ̀ ní kété tí ẹ̀yin méjèèjì bá wà níbẹ̀.",
+    "tous_deux": "Ẹ̀yin méjèèjì ti dáhùn: àtúnṣe…",
+    "reponse_envoyee": "A ti fi ìdáhùn ránṣẹ́. Ń dúró de {nom}…",
+    "deja_repondu": "{nom} ti dáhùn tẹ́lẹ̀.",
+    "resultat_dans": "Àbájáde ní ìṣẹ́jú-àáyá {n}",
+    "suivante_dans": "Ìpele tó kàn ní ìṣẹ́jú-àáyá {n}",
+    "pas_de_reponse": "kò sí ìdáhùn",
+    "juste": "ó tọ̀nà",
+    "faux": "kò tọ̀nà",
+    "salle_muette": "Yàrá náà kò dáhùn: ìgbìyànjú tuntun láìpẹ́.",
+    "echec_reponse": "A kò lè fi ìdáhùn yín ránṣẹ́."
+  },
+  "duel_page": {
+    "votre_adversaire": "Alátakò yín",
+    "titre_page": "Ìfigagbága pẹ̀lú {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Ìfigagbága ní tààrà: ń dúró de {nom}. Ó ní ìṣẹ́jú díẹ̀ láti gbà á.",
+      "direct_defie": "{nom} ń pè yín níjà ní tààrà.",
+      "attente_reponse": "Ń dúró de ìdáhùn {nom}.",
+      "defie": "{nom} ń pè yín níjà.",
+      "joue": "Ẹ ti ṣeré. Àbájáde yóò jáde nígbà tí {nom} bá ṣeré, tàbí ní àkókò ìparí.",
+      "a_vous": "Ẹ̀yin ló kàn láti ṣeré."
+    },
+    "introuvable": "A kò rí ìfigagbága yìí.",
+    "duel": "Ìfigagbága",
+    "duel_contre": "Ìfigagbága pẹ̀lú {nom}",
+    "en_direct": "Ní tààrà",
+    "amical": "Ìfigagbága ọ̀rẹ́: iye ìfigagbága tí a kà fún òní ti pé, èyí kò mú nǹkan wá.",
+    "annuler_defi": "Fagilé ìpèníjà",
+    "transformer": "Yí i padà sí ìfigagbága lẹ́yìn-ọ̀-rẹyìn",
+    "reprendre_partie": "Tẹ̀síwájú eré mi",
+    "jouer_partie": "Ṣe eré mi",
+    "en_duree": "ní {duree}",
+    "pas_joue": "Kò ṣeré ní àkókò.",
+    "gain": "Ìfigagbága yìí mú àmì {gain} wá fún yín."
+  },
+  "fiche_pays": {
+    "pays": "Orílẹ̀-èdè",
+    "rang": "Ipò",
+    "score": "Àmì",
+    "joueurs": "Àwọn aṣeré",
+    "aucun_joueur": "Kò sí aṣeré kankan fún orílẹ̀-èdè yìí síbẹ̀: ẹ jẹ́ ẹni àkọ́kọ́ láti gbé e ga.",
+    "jouer_sur": "Ṣeré lórí orílẹ̀-èdè yìí",
+    "pas_assez": "Kò tíì sí ìdánwò tó tó lórí orílẹ̀-èdè yìí fún eré kíkún."
+  },
+  "galerie": {
+    "aucune": "Kò sí fọ́tò tí a tẹ̀ jáde báyìí.",
+    "photo_alt": "Fọ́tò ìdíje",
+    "hors_classement": "Kò sí nínú ìtò ipò",
+    "duels": "ìfigagbága 0 | ìfigagbága {n} | ìfigagbága {n}"
+  },
+  "hub": {
+    "titre_page": "Àwọn iṣẹ́ ìdárayá | AfricanS",
+    "echec_chargement": "Kò ṣeé ṣe láti gbé àwọn iṣẹ́ ìdárayá wọlé báyìí.",
+    "sous_titre": "Ẹ ṣeré, ẹ kẹ́kọ̀ọ́, ẹ mú orílẹ̀-èdè yín borí",
+    "serie_jours": "ọjọ́ 0 léraléra | ọjọ́ {n} léraléra | ọjọ́ {n} léraléra",
+    "duels_amis": "Ìfigagbága láàárín ọ̀rẹ́",
+    "duels_attente": "{duels} ń dúró dè yín. | {duels} ń dúró dè yín. | {duels} ń dúró dè yín.",
+    "duels": "ìfigagbága 0 | ìfigagbága {n} | ìfigagbága {n}",
+    "duels_accroche": "Ọ̀wọ́ kan náà, ẹnìkọ̀ọ̀kan nígbà tó bá fẹ́: ẹni tó dára jù ló borí.",
+    "tout_classement": "Gbogbo ìtò ipò",
+    "personne_saison": "Kò sí ẹnìkan tó tíì ní àmì ní sáà yìí. Ẹ jẹ́ ẹni àkọ́kọ́.",
+    "vous_etes": "Ẹ wà ní ipò {rang} pẹ̀lú àmì {score}.",
+    "choisissez_module": "Ẹ yan ẹ̀ka kan",
+    "une_partie": "Eré kan jẹ́ ọ̀wọ́ ìdánwò ní àkókò tó lópin. Ìdáhùn tó tọ̀nà kọ̀ọ̀kan ń mú àmì eré wá.",
+    "bientot": "Àwọn iṣẹ́ ìdárayá yóò ṣí láìpẹ́.",
+    "envoye_amical": "A ti fi ìpèníjà ránṣẹ́, gẹ́gẹ́ bí ìfigagbága ọ̀rẹ́ (òdiwọ̀n ọjọ́ òní ti pé)."
+  },
+  "invitation_duel": {
+    "titre": "Ìfigagbága ní tààrà",
+    "vous_defie": "{nom} ń pè yín níjà, nísinsìnyí, lórí ìdánwò kan náà.",
+    "plus_acceptable": "A kò lè gba ìfigagbága yìí mọ́."
+  },
+  "duel": {
+    "refuser": "Kọ̀",
+    "accepter": "Gbà",
+    "membre": "Ọmọ ẹgbẹ́",
+    "resultat": {
+      "nul": "Ọ̀mì",
+      "sans_vainqueur": "Kò sí olùborí",
+      "gagne_forfait": "Borí nítorí àìsí alátakò",
+      "victoire": "Ìṣẹ́gun",
+      "perdu_forfait": "Pàdánù nítorí àìsí",
+      "defaite": "Ìjákulẹ̀",
+      "refuse": "Ti kọ̀ ọ́",
+      "annule": "Ti fagilé",
+      "expire": "Ti kọjá àkókò"
+    }
+  },
+  "liste_duels": {
+    "amical": "ti ọ̀rẹ́, láìsí èrè",
+    "en_direct": "ní tààrà",
+    "rejoindre_salle": "Darapọ̀ mọ́ yàrá",
+    "reprendre": "Tẹ̀síwájú",
+    "jouer": "Ṣeré",
+    "attente_reponse": "Ń dúró de ìdáhùn",
+    "attente_jeu": "Ń dúró de eré rẹ̀",
+    "groupes": {
+      "a_repondre": "Wọ́n ń pè yín níjà",
+      "a_jouer": "Ẹ̀yin ló kàn",
+      "en_attente": "Ń dúró",
+      "termines": "Tí ó ti parí"
+    },
+    "aucun_termine": "Kò sí ìfigagbága tó ti parí báyìí.",
+    "plus_que": "ó kù {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Àwọn iṣẹ́ ìdárayá mi | AfricanS",
+    "cadre": {
+      "libre": "Eré",
+      "entrainement": "Ìdánrawò",
+      "defi": "Ìpèníjà",
+      "duel": "Ìfigagbága"
+    },
+    "origine": {
+      "parties": "Àwọn eré",
+      "defis": "Àwọn ìpèníjà",
+      "duels": "Àwọn ìfigagbága"
+    },
+    "tous_modules": "Gbogbo ẹ̀ka",
+    "echec": "Kò ṣeé ṣe láti gbé àwọn iṣẹ́ ìdárayá yín wọlé báyìí.",
+    "echec_historique": "Kò ṣeé ṣe láti gbé ìtàn wọlé.",
+    "mon_compte": "Àkọọ́lẹ̀ mi",
+    "titre": "Àwọn iṣẹ́ ìdárayá mi",
+    "intro": "Àmì eré yín, ipò yín nínú Championship àti ìtàn àwọn eré yín.",
+    "echec_court": "Kò ṣeé ṣe láti gbé àwọn iṣẹ́ ìdárayá yín wọlé.",
+    "voir_championship": "Wo Championship",
+    "mes_distinctions": "Àwọn àmì ìyìn mi",
+    "distinctions": "Àwọn àmì ìyìn",
+    "distinctions_texte": "Wọn kò mú àmì wá: wọ́n ń fi ohun tí ẹ ti ṣe àṣeyọrí nínú eré hàn lórí pírófáìlì yín.",
+    "pas_joue": "Ẹ kò tíì ṣeré rí",
+    "pas_joue_texte": "Eré kan máa ń gba ìṣẹ́jú díẹ̀. Ìdáhùn tó tọ̀nà kọ̀ọ̀kan ń mú àmì wá, ó sì ń gbé orílẹ̀-èdè yín ga.",
+    "par_module": "Ní ẹ̀ka kọ̀ọ̀kan",
+    "aucun_module": "Kò sí àmì ẹ̀ka kankan síbẹ̀.",
+    "par_origine": "Ní orísun kọ̀ọ̀kan",
+    "primes": "Àwọn ẹ̀bùn ìpèníjà àti ìfigagbága kò so mọ́ ẹ̀ka kankan.",
+    "historique": "Ìtàn",
+    "interrompue": "ti dá dúró",
+    "pages": "Àwọn ojú-ìwé ìtàn"
+  },
+  "mes_duels": {
+    "echec": "Kò ṣeé ṣe láti gbé àwọn ìfigagbága yín wọlé.",
+    "envoye": "A ti fi ìpèníjà ránṣẹ́.",
+    "envoye_amical": "A ti fi ìpèníjà ránṣẹ́. Ẹ ti dé iye ìfigagbága tí a kà fún òní: èyí yóò jẹ́ ti ọ̀rẹ́, láìsí èrè.",
+    "quotas": "Ìfigagbága {n} tí a kà lónìí nínú {plafond}; lẹ́yìn èyí, ìfigagbága jẹ́ ti ọ̀rẹ́. | Ìfigagbága {n} tí a kà lónìí nínú {plafond}; lẹ́yìn èyí, ìfigagbága jẹ́ ti ọ̀rẹ́. | Ìfigagbága {n} tí a kà lónìí nínú {plafond}; lẹ́yìn èyí, ìfigagbága jẹ́ ti ọ̀rẹ́."
+  },
+  "mes_participations": {
+    "titre": "Àwọn fọ́tò ìdíje mi",
+    "motif": "ìdí: {motif}",
+    "place": "ipò",
+    "taux": "{taux} % ìfigagbága tí a borí"
+  },
+  "minuteur": {
+    "restantes": "ìṣẹ́jú-àáyá 0 ló kù | ìṣẹ́jú-àáyá {n} ló kù | ìṣẹ́jú-àáyá {n} ló kù",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Kò ṣeé ṣe láti gbé ẹ̀ka yìí wọlé báyìí.",
+    "echec_lancement": "A kò lè bẹ̀rẹ̀ eré náà.",
+    "ferme_titre": "Ẹ̀ka yìí kò ṣí fún eré",
+    "ferme_texte": "Kò sí, tàbí àwọn iṣẹ́ ìdárayá rẹ̀ ti tì báyìí.",
+    "voir_activites": "Wo àwọn iṣẹ́ ìdárayá",
+    "a_jouer": "Kò sí ìdánwò láti ṣe. Eré kan ní ìdánwò mẹ́wàá léraléra, ọ̀kọ̀ọ̀kan ní àkókò tó lópin. | Ìdánwò {n} láti ṣe. Eré kan ní ìdánwò mẹ́wàá léraléra, ọ̀kọ̀ọ̀kan ní àkókò tó lópin. | Ìdánwò {n} láti ṣe. Eré kan ní ìdánwò mẹ́wàá léraléra, ọ̀kọ̀ọ̀kan ní àkókò tó lópin.",
+    "preparation": "Ìmúrasílẹ̀…",
+    "jouer_partie": "Ṣe eré kan",
+    "retour_a": "Padà sí {module}",
+    "comment": "Bí ó ṣe ń ṣiṣẹ́",
+    "regle_temps": "Ìdánwò kọ̀ọ̀kan ní àkókò tó lópin. Àkókò tó tán ni a kà sí àìsí ìdáhùn.",
+    "regle_correction": "Lẹ́yìn ìdáhùn kọ̀ọ̀kan, ẹ ó rí ìdáhùn tó tọ̀nà àti àlàyé rẹ̀.",
+    "regle_score": "Ìdánwò kan máa ń mú àmì wá ní ìgbà àkọ́kọ́ tí ẹ bá dáhùn rẹ̀ nìkan.",
+    "tout_joue": "Ẹ ti ṣe gbogbo rẹ̀",
+    "entrainement_texte": "Ẹ ti dáhùn gbogbo ìdánwò ẹ̀ka yìí. Ẹ lè bẹ̀rẹ̀ eré {entrainement}: ó ń tún àwọn ìdánwò tí ẹ ti rí ṣe, ó sì {aucun_score}.",
+    "entrainement": "ìdánrawò",
+    "aucun_score": "kò mú àmì kankan wá",
+    "plus_tard": "Nígbà mìíràn",
+    "s_entrainer": "Ṣe ìdánrawò"
+  },
+  "panneau_activites": {
+    "titre": "Àwọn iṣẹ́ ìdárayá",
+    "testez": "Ẹ dán ìmọ̀ yín wò: kò sí ìdánwò tó ń dúró dè yín. | Ẹ dán ìmọ̀ yín wò: ìdánwò {n} ń dúró dè yín. | Ẹ dán ìmọ̀ yín wò: ìdánwò {n} ń dúró dè yín.",
+    "bientot": "Àwọn ìdánwò ẹ̀ka yìí ń bọ̀ láìpẹ́.",
+    "jouer": "Ṣeré"
+  },
+  "panneau_concours": {
+    "titre": "Àwọn ìdíje"
+  },
+  "partie": {
+    "partie": "Eré",
+    "echec_suivante": "Kò ṣeé ṣe láti gbé ìdánwò tó kàn wọlé.",
+    "echec_reponse": "A kò lè fi ìdáhùn yín pamọ́.",
+    "introuvable": "A kò rí eré yìí.",
+    "epreuve_sur": "Ìdánwò {rang} nínú {sur}",
+    "entrainement": "Ìdánrawò, láìsí àmì",
+    "reprise": "Ìdánwò tó ṣáájú kò ní ìdáhùn: a kà á bẹ́ẹ̀.",
+    "voir_bilan": "Wo àkópọ̀",
+    "suivante": "Ìdánwò tó kàn"
+  },
+  "podium": {
+    "titre": "Pẹpẹ olùborí",
+    "alt_photo": "Fọ́tò tó wà ní ipò {rang}",
+    "jury": "Ìgbìmọ̀ adájọ́ ló yàn án",
+    "taux": "{taux} % ìfigagbága tí a borí nínú {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Pe ọ̀rẹ́ kan níjà",
+    "intro": "Ẹ ń ṣe ọ̀wọ́ kan náà, ẹnìkọ̀ọ̀kan nígbà tó bá fẹ́. Àbájáde yóò jáde nígbà tí ẹ̀yin méjèèjì bá ti ṣeré.",
+    "qui": "Ta ni kí ẹ pè níjà?",
+    "chargement_amis": "Ń gbé àwọn ọ̀rẹ́ yín wọlé…",
+    "aucun_ami": "Ọ̀rẹ́ nìkan la lè pè níjà, ẹ kò sì tíì ní ọ̀rẹ́ kankan.",
+    "trouver_membres": "Wá àwọn ọmọ ẹgbẹ́",
+    "ami_a_defier": "Ọ̀rẹ́ láti pè níjà",
+    "module": "Lórí ẹ̀ka wo?",
+    "comment": "Báwo?",
+    "lancer": "Bẹ̀rẹ̀ ìpèníjà",
+    "modes": {
+      "differe": {
+        "titre": "Lẹ́yìn-ọ̀-rẹyìn",
+        "detail": "ẹnìkọ̀ọ̀kan ń ṣeré nígbà tó bá fẹ́, láàárín wákàtí 48."
+      },
+      "direct": {
+        "titre": "Ní tààrà",
+        "detail": "ní àkókò kan náà, lórí ìdánwò kan náà. Ọ̀rẹ́ yín ní ìṣẹ́jú díẹ̀ láti gbà á."
+      }
+    },
+    "echec": "A kò lè fi ìpèníjà náà ránṣẹ́."
+  },
+  "regles_vote": {
+    "titre": "Báwo ni a ṣe ń pinnu ìtò ipò?",
+    "paires": "Olùdìbò kọ̀ọ̀kan ń rí fọ́tò méjì lẹ́ẹ̀kan náà, láìsí orúkọ ẹni tó yà wọ́n, ó sì ń yan èyí tó fẹ́ràn jù. Kì í ṣe tirẹ̀ láéláé, kì í sì í ṣe àwọn méjì kan náà lẹ́ẹ̀mejì.",
+    "classement": "Ìtò ipò ń tẹ̀lé ìpín ìfigagbága tí fọ́tò kọ̀ọ̀kan borí. Fọ́tò tí a kò fihàn tó ni a ó tò lẹ́yìn àwọn yòókù, kò ní sí lórí pẹpẹ olùborí.",
+    "exclus": "Àwọn tí kò kà: ìbò láti àkọọ́lẹ̀ tí a ṣẹ̀dá lẹ́yìn tí ìdìbò ṣí, láti àkọọ́lẹ̀ tí a kò tíì jẹ́rìísí àdírẹ́sì rẹ̀ tàbí àkọọ́lẹ̀ tí a ti dá dúró, àti ìbò tí a fún kí ìṣẹ́jú-àáyá kan tó kọjá lẹ́yìn tí àwọn méjì náà hàn.",
+    "decompte": "Kò sí ìkàsí tó hàn kí ìdìbò tó parí: ti yín tàbí ti àwọn ẹlòmíràn."
+  },
+  "reponse_carte": {
+    "ou_liste": "Tàbí kí ẹ yàn nínú àkójọ",
+    "selectionnez": "Ẹ yan orílẹ̀-èdè kan",
+    "vous_avez_designe": "ẹ tọ́ka sí",
+    "votre_choix": "Àṣàyàn yín:",
+    "touchez": "Ẹ fọwọ́ kan orílẹ̀-èdè kan lórí máàpù.",
+    "bulle_attendu": "Orílẹ̀-èdè tí a ń retí",
+    "bulle_close": "Ìdánwò ti parí",
+    "bulle_toucher": "Fọwọ́ kàn án láti tọ́ka sí i"
+  },
+  "reponse_ordre": {
+    "consigne": "Ẹ fa àwọn nǹkan náà, tàbí kí ẹ lo àwọn ọfà ìlà kọ̀ọ̀kan.",
+    "monter": "Gbé {texte} sókè",
+    "descendre": "Gbé {texte} sísàlẹ̀",
+    "valider": "Fọwọ́sí ètò ìtẹ̀léra yìí"
+  },
+  "reponse_paires": {
+    "vous": "(ẹ̀yin: {texte})",
+    "consigne": "Ẹ fọwọ́ kan nǹkan kan ní òsì, lẹ́yìn náà èyí tó bá a mu ní ọ̀tún. Ẹ fọwọ́ kan méjì-méjì kan láti tú u ká.",
+    "elements": "Àwọn nǹkan láti so pọ̀",
+    "correspondants": "Àwọn tó báramu",
+    "compte": "{n} / {total} méjì-méjì",
+    "valider": "Fọwọ́sí àwọn méjì-méjì"
+  },
+  "resultats_defi": {
+    "defi": "Ìpèníjà",
+    "titre_jour": "Ìpèníjà ọjọ́ {jour}",
+    "titre_semaine": "Ìpèníjà ọ̀sẹ̀ {jour}",
+    "duree_min": "ìṣẹ́jú {m} ìṣẹ́jú-àáyá {s}",
+    "echec_lancement": "A kò lè bẹ̀rẹ̀ ìpèníjà náà.",
+    "introuvable": "A kò rí ìpèníjà yìí.",
+    "participants": "kò sí olùkópa | olùkópa {nb} | olùkópa {nb}",
+    "se_termine": "yóò parí ní {duree}",
+    "votre_resultat": "Àbájáde yín: {resultat} ní {duree}, nínú olùkópa {n}. | Àbájáde yín: {resultat} ní {duree}, nínú olùkópa {n}. | Àbájáde yín: {resultat} ní {duree}, nínú olùkópa {n}.",
+    "classement": "Ìtò ipò ìpèníjà",
+    "personne": "Kò sí ẹnìkan tó tíì parí ìpèníjà yìí."
+  },
+  "resume_joueur": {
+    "score_total": "Àpapọ̀ àmì",
+    "saison": "Sáà",
+    "rang_saison": "Ipò sáà",
+    "jours_suite": "Ọjọ́ léraléra",
+    "vous_jouez_pour": "Ẹ ń ṣeré fún {pays}.",
+    "gain_fige": "Ohun tí ẹ ti jèrè ṣì wà fún orílẹ̀-èdè tí ẹ ní nígbà náà.",
+    "aucun_pays": "Pírófáìlì yín kò fi orílẹ̀-èdè kankan hàn: ẹ kò ṣeré fún orílẹ̀-èdè kankan nínú Championship.",
+    "completer_profil": "Parí pírófáìlì mi",
+    "aucune_saison": "Kò sí sáà tó ń lọ lọ́wọ́: àmì yín ń kún àpapọ̀ yín, láìsí ìtò ipò."
+  },
+  "signaler_epreuve": {
+    "titre": "Jábọ̀ ìdánwò yìí",
+    "signalee": "A ti jábọ̀ ìdánwò náà",
+    "merci": "Ẹ ṣé. Ẹgbẹ́ wa yóò ṣàyẹ̀wò ìdánwò yìí.",
+    "motifs": {
+      "reponse_erronee": "Ìdáhùn tí a sọ pé ó tọ̀nà kò tọ̀nà",
+      "enonce_ambigu": "Ìbéèrè náà kò ṣe kedere tàbí a kò kọ ọ́ dáadáa",
+      "contenu_deplace": "Àkóónú náà kò yẹ",
+      "autre": "Òmíràn"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "A ti jábọ̀ fọ́tò náà",
+    "titre": "Jábọ̀ fọ́tò yìí",
+    "signalee": "A ti jábọ̀ ọ́",
+    "motifs": {
+      "inapproprie": "Àkóónú tó ń ya ni lẹ́nu tàbí tí kò yẹ",
+      "mineur": "Ó fi ọmọdé tí a lè dá mọ̀ hàn",
+      "hors_sujet": "Kò bá kókó ọ̀rọ̀ mu",
+      "plagiat": "Fọ́tò tí kì í ṣe ti ẹni tó fi sílẹ̀",
+      "autre": "Ìdí mìíràn"
+    }
+  },
+  "signalement": {
+    "echec": "A kò lè fi ìjábọ̀ ránṣẹ́."
+  },
+  "tableau_classement": {
+    "vide": "Kò sí ẹnìkan tó tíì ní àmì níbí.",
+    "vous": "(ẹ̀yin)"
+  }
+}

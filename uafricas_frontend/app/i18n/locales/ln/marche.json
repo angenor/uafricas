@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Biteni nyonso",
+    "agriculture": "Bilanga",
+    "informatique": "Informatiki",
+    "immobilier": "Bandako mpe mabele",
+    "voitures": "Mituka",
+    "electronique": "Bisaleli ya elektroniki",
+    "formation": "Mateya"
+  },
+  "types": {
+    "vente": "Koteka",
+    "troc": "Kosombana biloko",
+    "don": "Likabo",
+    "association": "Lisanga",
+    "opportunite": "Libaku",
+    "opportunite_investissement": "Libaku ya kotia mbongo"
+  },
+  "devises": {
+    "xof": "Falanga CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dolare ya Amerika"
+  },
+  "conditions": {
+    "neuf": "Ya sika",
+    "occasion": "Esalelamaki",
+    "reconditionne": "Ebongisami lisusu",
+    "non_applicable": "Etali te"
+  },
+  "prix": {
+    "gratuit": "Ofele"
+  },
+  "erreurs": {
+    "chargement_annonces": "Libunga na ntango ya koyeisa masakoli",
+    "reseau": "Libunga ya rezo",
+    "annonce_introuvable": "Bosakoli emonani te",
+    "creation_impossible": "Ekoki kosalema te",
+    "publication": "Libunga na ntango ya kopanza",
+    "envoi_impossible": "Ekoki kotindama te",
+    "contact_auteur": "Ekoki kosolola na mokomi te",
+    "chargement_impossible": "Ekoki koya te",
+    "chargement_mes_annonces": "Libunga na ntango ya koyeisa masakoli na bino",
+    "modification_impossible": "Ekoki kobongolama te",
+    "modification": "Libunga na ntango ya kobongola",
+    "action_impossible": "Likambo oyo ekoki kosalema te",
+    "conclure": "Ekoki kotiama lokola esili te",
+    "suppression_impossible": "Ekoki kolongolama te",
+    "supprimer": "Ekoki kolongola te",
+    "retirer_photo": "Ekoki kolongola foto te",
+    "ajouter_favori": "Ekoki kobakisa na oyo bolingi mingi te",
+    "retirer_favori": "Ekoki kolongola na oyo bolingi mingi te",
+    "chargement_favoris": "Libunga na ntango ya koyeisa oyo bolingi mingi"
+  },
+  "carte": {
+    "quantite_min": "Moke {n} biloko"
+  },
+  "fil": {
+    "publie": "Epanzami {quand}",
+    "bandeau": "{type} na Afromarket",
+    "voir_annonce": "Komona bosakoli",
+    "un_membre": "Mosangani moko",
+    "action": "apanzi bosakoli",
+    "sans_contrepartie": "Kozanga kofuta mbongo"
+  },
+  "favori": {
+    "retirer": "Kolongola na oyo nalingi mingi",
+    "ajouter": "Kobakisa na oyo nalingi mingi",
+    "en_favori": "Na oyo nalingi mingi"
+  },
+  "filtres": {
+    "titre": "Bopono",
+    "type_echange": "Lolenge ya mombongo",
+    "fourchette_prix_fcfa": "Ntalo uta na kino (FCFA)",
+    "min": "Moke",
+    "max": "Mingi",
+    "trier_par": "Kobongisa na",
+    "tri_recent": "Ya sika koleka",
+    "tri_prix_asc": "Ntalo emati",
+    "tri_prix_desc": "Ntalo ekiti",
+    "reinitialiser": "Kozongisa bopono"
+  },
+  "hero": {
+    "titre_debut": "Zando",
+    "titre_fin": "ya Afrika",
+    "sous_titre": "Boyeba biloko ya motuya na Afrika mobimba. Bosomba, boteka, bosombana.",
+    "recherche_placeholder": "Koluka bosakoli...",
+    "publier": "Kopanza bosakoli",
+    "annonces": "Masakoli"
+  },
+  "decouverte": {
+    "sous_titre": "Zando ya Afrika mpe ya badiaspora na yango"
+  },
+  "presentation": {
+    "titre": "Zando ya Afrika",
+    "sous_titre": "Zando ya elongo ya Afrika mpe ya diaspora na yango",
+    "intro_nom": "Zando ya Afrika",
+    "intro": "{nom} ezali zando na Internet esika Afrika, diaspora na yango mpe masanga ya bakitani ya Afrika {actions}. Na kokutanisa mbala moko bato ya kobimisa biloko, bakompani mike (PME) mpe basombi, ezali kotambwisa mombongo kati ya kontina mpe na mokili mobimba, mpe ezali komonisa biloko, mayele mpe bamarke ya epai na biso.",
+    "intro_actions": "basombaka, batekaka, basombanaka mpe basalisanaka",
+    "ce_que_vous_pouvez_faire": "Oyo bokoki kosala kuna",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Koteka biloko mpe misala",
+        "texte": "Bomonisa oyo bosalaka to bopesaka, mpe bokoma na lisanga mobimba."
+      },
+      "echanger": {
+        "titre": "Kosombana mpe kobongola biloko",
+        "texte": "Bosombana biloko kati ya basangani, kozanga ntango nyonso kosalela mbongo."
+      },
+      "donner": {
+        "titre": "Kopesa mpe kozwa",
+        "texte": "Bopesa biloko to bozwi, to bozwa lisungi oyo bozali na mposa na yango."
+      },
+      "opportunites": {
+        "titre": "Kozwa mabaku",
+        "texte": "Bomona mombongo mpe bosala boyokani na kontina mobimba."
+      }
+    },
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "outils": {
+      "marche_dedie": "Zando ya sipesiale",
+      "catalogue": "Katalɔgi ya biloko na mozindo",
+      "messagerie": "Esika ya nsango kati"
+    },
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kokolisa mombongo kati ya Afrika mpe diaspora na yango, kotombola mayele ya kontina, mpe kosunga bakompani mike (PME) mpe bato ya mombongo ya esika.",
+    "compris": "Nasosoli"
+  },
+  "form": {
+    "type_annonce": "Lolenge ya bosakoli",
+    "titre_placeholder": "Ndakisa : Velo ya nzela nyonso ezali malamu",
+    "description_placeholder": "Bolimbola eloko, ezalela na yango, makambo ya ntina…",
+    "categorie": "Eteni",
+    "choisir_categorie": "Kopona eteni",
+    "etat_article": "Ezalela ya eloko",
+    "secteur": "Eteni ya mosala",
+    "facultatif": "ezali na bopusi te",
+    "aucun_secteur": "Eteni moko te",
+    "secteur_autre": "Mosusu (bolakisa)…",
+    "preciser_secteur": "Kolakisa eteni",
+    "secteur_placeholder": "Ndakisa : Mabele ya minerale, Mobembo…",
+    "prix": "Ntalo",
+    "devise": "Mbongo",
+    "prix_negociable": "Ntalo ya kosolola",
+    "ville": "Engumba",
+    "ville_placeholder": "Ndakisa : Dakar",
+    "adresse_facultative": "Adrɛsi (ezali na bopusi te)",
+    "adresse_placeholder": "Kartie, elembo ya esika…",
+    "quantite": "Motango oyo ezali",
+    "territoires_cibles": "Bituka oyo etalami",
+    "afrique": "Afrika",
+    "hors_afrique": "Libanda ya Afrika",
+    "tout_deselectionner": "Kolongola bopono nyonso",
+    "toute_afrique": "Afrika mobimba",
+    "tout_hors_afrique": "Libanda ya Afrika nyonso",
+    "photos_actuelles": "Bafoto ya sikoyo",
+    "principale": "Ya liboso",
+    "ajouter_photos": "Kobakisa bafoto",
+    "photos": "Bafoto",
+    "photos_aide": "(JPEG/PNG/WebP, koleka te 3 Mo, {n} nyonso)",
+    "apercu": "botali",
+    "publiez_en_tant_que": "Bozali kopanza lokola",
+    "nom_propre": "Na nkombo na ngai moko",
+    "nom_propre_aide": "Ndenge ya kosolola ekomonisama soki basɛngi",
+    "entreprise": "Na nkombo ya kompani",
+    "entreprise_aide": "Ndenge ya kosolola ekomonana na bato nyonso",
+    "nom_entreprise": "Nkombo ya kompani",
+    "nom_entreprise_placeholder": "Ndakisa : Sahel Distribution SARL",
+    "telephone": "Telefone",
+    "email": "E-mail",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adrɛsi",
+    "adresse_entreprise_placeholder": "Adrɛsi ya kompani",
+    "site_web": "Site web to lokasa ya rezo sosial",
+    "etapes": {
+      "annonce": "Bosakoli",
+      "prix_lieu": "Ntalo & esika",
+      "photos": "Bafoto",
+      "vous": "Bino"
+    },
+    "erreurs": {
+      "format": "Lolenge endimami te : {nom} (kaka JPEG, PNG to WebP).",
+      "taille": "Foto eleki monene : {nom} (koleka te 3 Mo).",
+      "max_photos": "Koleka te bafoto {n} na bosakoli moko.",
+      "retirer_photo": "Ekoki kolongola foto te.",
+      "titre_court": "Moto ya likambo esengeli kozala na makomi 3 to koleka.",
+      "description_courte": "Bolimboli esengeli kozala na makomi 10 to koleka.",
+      "categorie": "Boponi eteni.",
+      "prix": "Ntalo eleki 0 esengeli mpo na koteka.",
+      "photo_requise": "Foto moko to koleka esengeli.",
+      "nom_entreprise": "Nkombo ya kompani esengeli.",
+      "lien": "Lyɛni esengeli kobanda na http:// to https://.",
+      "generique": "Libunga moko esalemi."
+    }
+  },
+  "pagination": "Lokasa {page} / {total}",
+  "modale_sous_titre": "Koteka, kosombana, likabo to libaku ya kotia mbongo",
+  "etats": {
+    "publiee": "Epanzami",
+    "conclue": "Esili",
+    "suspendue": "Etelemisami",
+    "expiree": "Ntango esili",
+    "brouillon": "Ebandeli ya likomi",
+    "en_attente": "Ezali kozela",
+    "supprimee": "Elongolami"
+  },
+  "favoris": {
+    "titre": "Oyo nalingi mingi",
+    "sous_titre": "Masakoli ya Afromarket oyo bobombi.",
+    "vide_titre": "Eloko moko te",
+    "vide_texte": "Botambola na zando mpe bobakisa masakoli na oyo bolingi mingi.",
+    "explorer": "Kotala zando",
+    "titre_page": "Oyo nalingi mingi - Zando ya Afrika - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Masakoli na ngai",
+    "sous_titre": "Bokamba masakoli na bino : kobongola, kotia lokola esili to kolongola.",
+    "vide_titre": "Bosakoli moko te",
+    "vide_texte": "Bopanza bosakoli na bino ya liboso na Zando ya Afrika.",
+    "marquer_conclue": "Kotia lokola esili",
+    "modifier_titre": "Kobongola bosakoli",
+    "titre_page": "Masakoli na ngai - Zando ya Afrika - AfricanS",
+    "confirmer_conclure": "Kotia bosakoli oyo lokola esili ? Ekomonana lisusu na bato nyonso te.",
+    "confirmer_supprimer": "Kolongola bosakoli oyo mpo na libela ?"
+  },
+  "index": {
+    "titre_page": "Afromarket : Zando ya Afrika mobimba | AfricanS",
+    "meta_description": "Masakoli ya koteka, kosombana mpe makabo na Afrika mobimba : bilanga, informatiki, bandako mpe mingi mosusu.",
+    "tri_recentes": "Ya sika koleka",
+    "sous_titre": "Kosomba, koteka, kosombana mpe kosalisana na kontina mobimba",
+    "aide": "Afromarket ezali nini ?",
+    "rechercher": "Koluka bosakoli",
+    "recherche_placeholder": "Eloko, mosala, liloba ya ntina…",
+    "annonces_mot": "bosakoli | bosakoli | masakoli",
+    "filtres_actifs": "bopono moko te | bopono {n} | bopono {n}",
+    "erreur_chargement": "Ekoki koyeisa masakoli te",
+    "page_precedente": "Lokasa oyo eleki",
+    "page_suivante": "Lokasa oyo elandi",
+    "vide_titre": "Bosakoli moko te emonani",
+    "vide_texte": "Bomeka kobongola bopono na bino, to bopanza bosakoli ya liboso.",
+    "fourchette_prix": "Ntalo uta na kino",
+    "mon_espace": "Esika na ngai"
+  },
+  "detail": {
+    "annonce": "Bosakoli",
+    "introuvable": "Bosakoli emonani te",
+    "introuvable_texte": "Mbala mosusu mokomi na yango alongoli yango.",
+    "retour": "Kozonga na masakoli",
+    "publie_le": "Epanzami na {date}",
+    "quantite_min": "Motango moke : biloko {n}",
+    "coordonnees": "Ndenge ya kozwa mosakoli",
+    "site_web": "Site web / rezo sosial",
+    "annonceur": "Mosakoli",
+    "actions": "Misala",
+    "votre_annonce": "Oyo ezali bosakoli na bino.",
+    "gerer": "Kokamba masakoli na ngai",
+    "contacter_auteur": "Kosolola na mokomi",
+    "connexion_requise": "Bokota mpo na kosolola na mokomi ya bosakoli oyo.",
+    "contacter_annonceur": "Kosolola na mosakoli",
+    "votre_message": "Nsango na bino",
+    "message_placeholder": "Mbote, nazali na mposa ya bosakoli na bino…",
+    "non_specifie": "Elobami te",
+    "message_requis": "Bokoma nsango.",
+    "erreur_contact": "Ekoki kosolola na mokomi te.",
+    "titre_page": "{titre} - Zando ya Afrika - AfricanS",
+    "badges": {
+      "telephone": "Telefone",
+      "telephone_valide": "Nimero ya telefone endimami na OTP",
+      "telephone_invalide": "Nimero ya telefone endimami te",
+      "identite": "Bomoto",
+      "identite_valide": "Mokanda ya bomoto etalelami",
+      "identite_invalide": "Mokanda ya bomoto etalelami te",
+      "compte": "Kɔnti endimami",
+      "compte_valide": "Kɔnti endimami na bokambi",
+      "compte_invalide": "Kɔnti endimami na bokambi te"
+    }
+  }
+}

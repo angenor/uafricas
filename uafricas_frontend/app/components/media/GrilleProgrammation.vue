@@ -216,7 +216,7 @@ const dateLisible = (iso: string) => {
       v-if="erreur"
       class="mb-5 rounded-lg border border-af-live bg-af-live/10 text-af-live px-4 py-3 text-sm"
     >
-      <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mr-2" />
+      <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="me-2" />
       {{ erreur }}
     </p>
 
@@ -329,7 +329,7 @@ const dateLisible = (iso: string) => {
             </div>
 
             <p v-if="creneau.emission_indisponible" class="mt-1.5 text-[11px] text-af-live leading-snug">
-              <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mr-1" />
+              <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="me-1" />
               {{ creneau.alerte || t('media.grille.indisponible') }}
             </p>
           </li>

@@ -104,7 +104,7 @@
             id="cand-cv"
             type="file"
             accept=".pdf"
-            class="w-full text-[14px]/[1.4] text-af-corps file:mr-3 file:rounded-md file:border-0 file:bg-af-vert file:px-3 file:py-1.5 file:text-[14px] file:text-white hover:file:opacity-90"
+            class="w-full text-[14px]/[1.4] text-af-corps file:me-3 file:rounded-md file:border-0 file:bg-af-vert file:px-3 file:py-1.5 file:text-[14px] file:text-white hover:file:opacity-90"
             @change="handleCvChange"
           />
         </div>

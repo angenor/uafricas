@@ -131,7 +131,7 @@ const lieuxRencontre = computed(() => {
             </div>
 
             <!-- Identite -->
-            <div class="flex-1 text-center sm:text-left">
+            <div class="flex-1 text-center sm:text-start">
               <h2 class="text-2xl md:text-3xl font-bold text-af-encre mb-1">
                 {{ props.avis.prenom_recherche }}
                 <span class="uppercase">{{ props.avis.nom_recherche }}</span>
@@ -276,7 +276,7 @@ const lieuxRencontre = computed(() => {
             {{ t('amis.page_publique.message_auteur') }}
             <span class="h-px flex-1 bg-af-bordure" />
           </h2>
-          <div class="rounded-lg border-l-4 border-af-chocolat bg-af-chocolat/5 p-5">
+          <div class="rounded-lg border-s-4 border-af-chocolat bg-af-chocolat/5 p-5">
             <p class="text-sm leading-relaxed text-af-corps whitespace-pre-line italic">{{ props.avis.description }}</p>
             <p class="mt-3 text-xs text-af-atone-2">
               {{ auteurDisplay }}
@@ -289,7 +289,7 @@ const lieuxRencontre = computed(() => {
              cherche, et aucun formulaire de réponse ne lui est servi. -->
         <div v-if="peutRepondre" class="rounded-lg bg-linear-to-r from-af-vert/10 to-af-vert/5 p-5 ring-1 ring-af-vert/30 text-center">
           <p class="text-sm font-medium text-af-corps mb-1">
-            <font-awesome-icon :icon="['fas', 'heart']" class="text-af-vert mr-1" />
+            <font-awesome-icon :icon="['fas', 'heart']" class="text-af-vert me-1" />
             {{ t('amis.page_publique.reconnaissez') }}
           </p>
           <p class="text-xs text-af-atone">

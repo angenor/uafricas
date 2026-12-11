@@ -18,7 +18,7 @@
               <span>{{ formaterRelatif(post.created_at) }}</span>
               <span>•</span>
               <span class="flex items-center">
-                <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
+                <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />
                 {{ post.pays ? nomTerritoire(post.pays) : t('codimoi.carte.non_specifie') }}
               </span>
               <template v-if="post.groupe_ethnique">
@@ -92,7 +92,7 @@
           </h4>
           <p
             :class="post.image_arriere_plan_url ? 'text-gray-100' : 'text-gray-700'"
-            class="bg-white/40 px-2 rounded-b-md rounded-tr-md"
+            class="bg-white/40 px-2 rounded-b-md rounded-se-md"
           >
             {{ post.explication }}
           </p>

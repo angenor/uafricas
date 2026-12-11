@@ -24,7 +24,7 @@
           v-for="cote in (['gauche', 'droite'] as const)"
           :key="tirage[cote].id"
           type="button"
-          class="group flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:opacity-60"
+          class="group flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface text-start transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat disabled:opacity-60"
           :class="choisi === cote ? 'border-af-chocolat' : 'border-af-bordure hover:border-af-chocolat'"
           :disabled="envoi"
           :aria-label="t(cote === 'gauche' ? 'jeu.confrontation.choisir_gauche' : 'jeu.confrontation.choisir_droite') + (tirage[cote].legende ? ' : ' + tirage[cote].legende : '')"

@@ -84,7 +84,7 @@ const libelleStatut: Record<string, string> = {
           </template>
         </i18n-t>
       </p>
-      <blockquote class="text-sm text-gray-800 italic border-l-2 border-gray-300 pl-3 py-1">
+      <blockquote class="text-sm text-gray-800 italic border-s-2 border-gray-300 ps-3 py-1">
         « {{ recommandation.motif_recommandation }} »
       </blockquote>
     </div>

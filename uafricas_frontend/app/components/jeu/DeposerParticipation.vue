@@ -14,7 +14,7 @@
           {{ t('jeu.deposer.choisissez') }}
         </span>
       </div>
-      <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[14px] text-af-corps file:mr-3 file:rounded-md file:border-0 file:bg-af-chocolat/10 file:px-3 file:py-2 file:font-bold file:text-af-chocolat" @change="choisir">
+      <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[14px] text-af-corps file:me-3 file:rounded-md file:border-0 file:bg-af-chocolat/10 file:px-3 file:py-2 file:font-bold file:text-af-chocolat" @change="choisir">
     </label>
 
     <label class="flex flex-col gap-1.5">

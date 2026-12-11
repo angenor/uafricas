@@ -66,7 +66,7 @@
       </div>
 
       <!-- Auth desktop, à droite -->
-      <div class="ml-auto flex items-center gap-4">
+      <div class="ms-auto flex items-center gap-4">
         <!-- Entrée de la maquette. Elle vise la RACINE : la plateforme démarre
              sur le fil, `/publications` n'est plus qu'une redirection. -->
         <NuxtLink
@@ -191,7 +191,7 @@
                   <font-awesome-icon icon="fa-solid fa-user-graduate" class="w-4 text-gray-400" />
                   {{ t('coquille.compte.recommandations') }}
                   <span v-if="recommandationsAccompagnateurEnAttente > 0"
-                        class="ml-auto bg-af-chocolat text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                        class="ms-auto bg-af-chocolat text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
                     {{ recommandationsAccompagnateurEnAttente }}
                   </span>
                 </NuxtLink>

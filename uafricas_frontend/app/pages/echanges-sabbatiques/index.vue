@@ -388,7 +388,7 @@ const handleMapClick = (location: { id: string }) => {
         </div>
 
         <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
-          <font-awesome-icon icon="fa-solid fa-hand-pointer" class="mr-2 text-af-atone-2" />
+          <font-awesome-icon icon="fa-solid fa-hand-pointer" class="me-2 text-af-atone-2" />
           {{ t('sabbatique.liste.carte_aide') }}
         </p>
       </template>
@@ -409,7 +409,7 @@ const handleMapClick = (location: { id: string }) => {
               v-model="filtres.recherche"
               type="search"
               :placeholder="t('commun.formulaire.recherche_placeholder')"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               @input="onSearchInput"
             />
           </label>

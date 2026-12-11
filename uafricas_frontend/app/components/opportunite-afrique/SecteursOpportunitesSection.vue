@@ -137,7 +137,7 @@ const proposerSecteur = () => {
           </template>
 
           <AfricansBoutonIcone
-            class="ml-auto"
+            class="ms-auto"
             :libelle="t('opportunite.secteurs.proposer')"
             icone="fa-solid fa-plus"
             @click="proposerSecteur"

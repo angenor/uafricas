@@ -2,7 +2,7 @@
  * Internationalisation du front-office (feature 015-i18n) — plugin universel.
  *
  * Sources des messages, de la plus faible à la plus forte :
- *   1. le BUNDLE `app/i18n/locales/{code}/{module}.json` (fr, en, es, pt), filet
+ *   1. le BUNDLE `app/i18n/locales/{code}/{module}.json` (14 langues), filet
  *      si l'API tombe — le nom de fichier est le 1er segment de la clé. Seul
  *      `fr` (langue de repli, toujours nécessaire) est embarqué d'emblée ; les
  *      autres langues sont des morceaux chargés à la demande, sans quoi chaque
@@ -39,6 +39,16 @@ const LANGUES_REPLI: LanguePublique[] = [
   { code: 'en', libelle_natif: 'English', direction: 'ltr', est_defaut: false },
   { code: 'es', libelle_natif: 'Español', direction: 'ltr', est_defaut: false },
   { code: 'pt', libelle_natif: 'Português', direction: 'ltr', est_defaut: false },
+  { code: 'ar', libelle_natif: 'العربية', direction: 'rtl', est_defaut: false },
+  { code: 'ha', libelle_natif: 'Hausa', direction: 'ltr', est_defaut: false },
+  { code: 'am', libelle_natif: 'አማርኛ', direction: 'ltr', est_defaut: false },
+  { code: 'zu', libelle_natif: 'isiZulu', direction: 'ltr', est_defaut: false },
+  { code: 'yo', libelle_natif: 'Èdè Yorùbá', direction: 'ltr', est_defaut: false },
+  { code: 'mg', libelle_natif: 'Malagasy', direction: 'ltr', est_defaut: false },
+  { code: 'ig', libelle_natif: 'Asụsụ Igbo', direction: 'ltr', est_defaut: false },
+  { code: 'wo', libelle_natif: 'Wolof', direction: 'ltr', est_defaut: false },
+  { code: 'ln', libelle_natif: 'Lingála', direction: 'ltr', est_defaut: false },
+  { code: 'ff', libelle_natif: 'Fulfulde', direction: 'ltr', est_defaut: false },
 ]
 
 // ── Bundle ────────────────────────────────────────────────────────────────

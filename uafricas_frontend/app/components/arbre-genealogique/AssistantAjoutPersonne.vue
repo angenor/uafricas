@@ -550,8 +550,8 @@ const lignesRecapitulatif = computed(() => {
             </h2>
             <p class="mt-1 text-xs text-stone-400">
               {{ t('arbre.wizard.etape', { n: Math.min(etapeCourante, 6), total: 6 }) }}
-              <span v-if="etapeCourante <= 6 && !etapeEstObligatoire(etapeCourante)" class="ml-1">{{ t('arbre.wizard.optionnel') }}</span>
-              <span v-if="etapeEstObligatoire(etapeCourante)" class="ml-1 text-red-400">*</span>
+              <span v-if="etapeCourante <= 6 && !etapeEstObligatoire(etapeCourante)" class="ms-1">{{ t('arbre.wizard.optionnel') }}</span>
+              <span v-if="etapeEstObligatoire(etapeCourante)" class="ms-1 text-red-400">*</span>
             </p>
           </div>
 
@@ -611,7 +611,7 @@ const lignesRecapitulatif = computed(() => {
               ]"
               :key="option.valeur"
               type="button"
-              class="w-full rounded-xl border px-4 py-3 text-left text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
+              class="w-full rounded-xl border px-4 py-3 text-start text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
               :class="formulaire.genre === option.valeur
                 ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold'
                 : 'border-stone-300'"
@@ -630,7 +630,7 @@ const lignesRecapitulatif = computed(() => {
               ]"
               :key="String(option.valeur)"
               type="button"
-              class="flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
+              class="flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
               :class="formulaire.est_decede === option.valeur
                 ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold'
                 : 'border-stone-300'"
@@ -696,7 +696,7 @@ const lignesRecapitulatif = computed(() => {
               {{ erreurReseau }}
               <button
                 type="button"
-                class="ml-2 font-semibold underline"
+                class="ms-2 font-semibold underline"
                 @click="soumettre"
               >
                 {{ t('commun.actions.reessayer') }}

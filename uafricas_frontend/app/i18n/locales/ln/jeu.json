@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Mokakatano esili",
+    "duel_joue": "Lisano na bino ya duel esili",
+    "interrompue": "Lisano ekatami",
+    "terminee": "Lisano esili",
+    "prime_defi": "Motango oyo bozwi ezali na libonza ya kosilisa mokakatano.",
+    "duel_rien": "Na duel, biyano ememaka eloko te: kaka mbano ya duel nde ezali na ntina.",
+    "entrainement": "Ezalaki komibongisa: ememaka motango te.",
+    "bonnes_reponses": "Biyano ya malamu",
+    "score_gagne": "Motango bozwi",
+    "rang_championship": "Bozali na esika {rang} na Championship.",
+    "suffixe_premier": ".",
+    "detail_reponses": "Makambo ya biyano",
+    "classement_defi": "Komona molongo ya mokakatano",
+    "retour_activites": "Kozonga na misala",
+    "retour_module": "Kozonga na eteni",
+    "voir_duel": "Komona duel",
+    "mes_duels": "Ba-duel na ngai",
+    "rejouer": "Kosakana lisusu",
+    "issue": {
+      "bonne": "eyano ya malamu",
+      "mauvaise": "eyano ya mabe",
+      "sans_reponse": "eyano te",
+      "injouable": "motuna eleki"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Bitumba ya bafoto",
+    "photos": "foto moko te | foto {n} | bafoto {n}",
+    "dans_jours": "na mikolo {n}",
+    "dans_heures": "na ngonga {n}",
+    "echeance_appel": "Kotia bafoto tii na votɛ, {delai}",
+    "echeance_vote": "Mbano {delai}",
+    "jury_delibere": "Bazuzi bazali kokata likambo",
+    "resultats_publies": "Mbano epanzami",
+    "annule": "Bowelani ekatami"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Libiangi ya kosangana",
+      "vote": "Votɛ ezali kosalema",
+      "deliberation": "Bazuzi bazali kokata likambo",
+      "resultats": "Mbano",
+      "annule": "Ekatami"
+    },
+    "participation": {
+      "en_attente": "Ezali kozela kotalelama",
+      "publiee": "Epanzami",
+      "rejetee": "Eboyami",
+      "retiree": "Elongolami",
+      "suspendue": "Etelemisami sima ya mafundi"
+    }
+  },
+  "defi": {
+    "du_jour": "Mokakatano ya lelo",
+    "de_la_semaine": "Mokakatano ya poso"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Mituna {n} · ekosila na {reste}",
+    "termine": "Esili: {resultat}, +{score} ya motango.",
+    "meme_serie": "Molongo moko mpo na bato nyonso, komeka mbala moko kaka.",
+    "reprendre": "Kokoba",
+    "relever": "Kondima mokakatano",
+    "voir_classement": "Komona molongo"
+  },
+  "duree": {
+    "terminee": "esili",
+    "jours_heures": "{j} mok. {h} ng.",
+    "heures_minutes": "{h} ng. {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": ".",
+      "un": ".",
+      "deux": ".",
+      "trois": ".",
+      "autre": "."
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Navigateur na bino ekoki te kobeta eteni oyo ya mongongo.",
+    "media_erreur": "Media oyo ekoki koya te.",
+    "passer": "Koleka motuna oyo"
+  },
+  "carte_module": {
+    "epreuves": "motuna moko te | motuna {n} | mituna {n}",
+    "bientot": "Ekoya noki"
+  },
+  "championship": {
+    "bulle_vide": "Mosakani moko te naino · bofina mpo na komona",
+    "bulle": "{rang} · motango {score} · {joueurs}",
+    "joueurs": "mosakani moko te | mosakani {nb} | basakani {nb}",
+    "onglet_membres": "Basangani nyonso",
+    "onglet_pays": "Mikili",
+    "echec_classement": "Tokoki te kolakisa molongo oyo sikawa.",
+    "echec_championship": "Tokoki te kolakisa Championship sikawa.",
+    "titre": "Championship ya Afrika mobimba",
+    "periode": "banda {debut} tii {fin}",
+    "terminee": "(esili)",
+    "en_cours": "(ezali kosalema)",
+    "aucune_saison": "Eleko moko te mpo na sikawa",
+    "aucune_saison_texte": "Bokoki kosakana: motango na bino ekobakisama na motango na bino mobimba. Ekotangama mpo na Championship soki eleko oyo ekoya efungwami.",
+    "archive": "Eleko moko te ezali kosalema: molongo oyo ezali ya kala.",
+    "sans_pays": "Profil na bino elakisi ekolo moko te: bozali na molongo ya basangani nyonso, kasi bozali kosakana mpo na ekolo moko te.",
+    "affichage": "Ndenge ya kolakisa",
+    "carte": "Karti",
+    "choisissez_pays": "Bopona ekolo moko mpo na komona esika na yango, basakani na yango ya malamu, mpe kosakana mpo na yango.",
+    "score_pays": "Motango ya ekolo ezali oyo ya basakani na yango ya malamu: ekolo ya moke ekoki koleka ekolo monene.",
+    "aucun_joueur": "Mosakani moko te naino",
+    "votre_position": "Esika na bino",
+    "personne": "Moto moko te azali naino na motango na eleko oyo. Bosakana lisano moko mpo na kofungola molongo.",
+    "pages": "Nkasa ya molongo",
+    "legende": "Ndimbola ya bilembo"
+  },
+  "concours_en_cours": {
+    "titre": "Bowelani oyo ezali kosalema",
+    "tous": "Bowelani nyonso",
+    "deposez": "botia foto na bino",
+    "votez": "bovota"
+  },
+  "titre_page": "{titre} | Misala | AfricanS",
+  "activites": "Misala",
+  "concours_liste": {
+    "titre": "Bowelani",
+    "echec": "Bowelani ekoki koya te.",
+    "intro": "Botia foto na bino, sima bopona kati na oyo ya basusu, mibale mibale mpe kozanga koyeba nani azwaki yango. Ba-votɛ ya lisanga nde epona baoyo ya liboso.",
+    "en_cours": "Ezali kosalema",
+    "aucun": "Bowelani moko te efungwami mpo na sikawa. Bozonga noki !",
+    "termines": "Esili"
+  },
+  "concours_page": {
+    "echec_relecture": "Bowelani ekoki kotangama lisusu te.",
+    "titre_page": "{titre} | Bowelani | AfricanS",
+    "titre_page_defaut": "Bowelani | AfricanS",
+    "og_defaut": "Bowelani ya AfricanS",
+    "confirmer_retrait": "Kolongola foto na bino na bowelani oyo ?",
+    "introuvable": "Bowelani oyo emonani te.",
+    "depots_jusqu": "Kotia bafoto tii {date}",
+    "vote_jusqu": "Votɛ tii {date}",
+    "photos_publiees": "foto moko te epanzami | foto {n} epanzami | bafoto {n} epanzami",
+    "annule_motif": "Bowelani oyo ekatami: {motif}.",
+    "annule": "Bowelani oyo ekatami.",
+    "recompense": "Bafoto oyo epanzami ezwi libonza na yango ya kosangana.",
+    "ma_photo": "Foto na ngai",
+    "motif": "Ntina: {motif}",
+    "remplacer": "Kobongola",
+    "plus_de_depot": "Bokoki lisusu te kotia foto na bowelani oyo.",
+    "connexion_depot": "Bokota mpo na kotia foto na bino.",
+    "reglement": "Mibeko",
+    "connexion_vote": "Votɛ efungwami: bokota mpo na kopona kati na bafoto.",
+    "se_connecter_voter": "Kokota mpo na kovota",
+    "classement": "Molongo",
+    "les_photos": "Bafoto",
+    "anonymes": "Bankombo ya bato bazwaki bafoto ebombami mpe molongo ebongwanaka na boyei nyonso tii na mbano."
+  },
+  "confrontation": {
+    "plafond": "Bopesi ba-votɛ na bino nyonso.",
+    "toutes_vues": "Bopone kati na mibale nyonso.",
+    "merci": "Matondi ! Bozonga na nsuka ya votɛ mpo na koyeba baoyo ya liboso.",
+    "question": "Foto nini bolingi mingi ?",
+    "votes": "votɛ 0 | votɛ {n} | ba-votɛ {n}",
+    "sur": "na kati ya {max}",
+    "choisir_gauche": "Kopona foto ya loboko ya mwasi",
+    "choisir_droite": "Kopona foto ya loboko ya mobali",
+    "sans_legende": "Ndimbola te",
+    "je_prefere": "Nalingi oyo",
+    "clavier": "Na clavier: ← mpo na foto ya loboko ya mwasi, → mpo na oyo ya loboko ya mobali.",
+    "echec_chargement": "Votɛ ekoki koya te.",
+    "echec_vote": "Votɛ na bino ekoki kobombama te."
+  },
+  "correction": {
+    "pays_attendu": "Ekolo oyo ezalaki kozelama:",
+    "voir_origine": "Komona makambo ya ebandeli",
+    "bonne": "Eyano ya malamu",
+    "mauvaise": "Eyano ya mabe",
+    "injouable": "Motuna eleki, etangami te",
+    "temps_ecoule": "Ntango esili"
+  },
+  "decouverte": {
+    "titre": "Misala ezali nini ?",
+    "sous_titre": "Kosakana, koyekola, kolongisa ekolo na yo",
+    "intro": "{activites} ebongolaka makambo oyo plateforme epanzaka (masese, makanisi ya lokuta oyo etalelami, nkasa ya mikili, nkota) na {epreuves}: motuna moko, maponi mwa moke, ndimbola moko. Tosakanaka yango na ntango ekatami, moto moko, mokolo na mokolo to na moninga.",
+    "activites": "Misala",
+    "epreuves": "mituna",
+    "rapporte_titre": "Oyo ememaka",
+    "rapporte": "Eyano moko na moko ya malamu ememaka {score}, oyo etangamaka mpo na bino mpe mpo na ekolo na bino na Championship. Makambo bosali epesaka bino lokumu mpe bilembo oyo emonanaka na profil na bino.",
+    "score_jeu": "motango ya lisano",
+    "pas_engagement": "Lisano epesaka bapwa ya bosangani te mpe ebongolaka ezalela na bino ya mosangani te: yango euti na Nalingi, makaboli mpe makabo oyo bozwi.",
+    "facons": {
+      "partie": {
+        "titre": "Lisano moko",
+        "texte": "Mituna zomi na eteni moko, na ntango ekatami."
+      },
+      "defis": {
+        "titre": "Mikakatano",
+        "texte": "Mokakatano ya lelo mpe oyo ya poso: molongo moko mpo na bato nyonso, komeka mbala moko kaka."
+      },
+      "duels": {
+        "titre": "Ba-duel",
+        "texte": "Bobenga moninga, na sima to na direct, na molongo moko."
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "Motango na bino emataka ekolo na bino, eleko na eleko, na karti ya Afrika."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Kobongola foto na ngai",
+    "deposer_titre": "Kotia foto na ngai",
+    "photo_formats": "Foto (JPEG, PNG to WebP)",
+    "apercu_alt": "Komona liboso foto eponami",
+    "choisissez": "Bopona foto oyo bino moko bozwaki",
+    "legende": "Ndimbola",
+    "legende_placeholder": "Bilei ya nkoko na ngai ya mwasi, na Kumasi",
+    "relecture": "Ekipe ekotala foto na bino liboso ya kopanza yango. Bokoyebisama mokano.",
+    "envoyer_relecture": "Kotinda mpo na kotalelama",
+    "deposer": "Kotia",
+    "echec": "Foto na bino ekoki kotindama te."
+  },
+  "duel_direct": {
+    "manche": "Eteni {rang} na kati ya {sur}",
+    "salle": "Esika ya duel",
+    "vous": "Bino",
+    "deconnecte": "{nom} amonani lokola abimi. Soki azongi na ntango te, bolongi na forfait.",
+    "depart_dans": "Ebandeli na",
+    "attente_de": "Kozela {nom}…",
+    "commence": "Duel ekobanda soki bino mibale bozali.",
+    "tous_deux": "Bino mibale boyanoli: botaleli…",
+    "reponse_envoyee": "Eyano etindami. Kozela {nom}…",
+    "deja_repondu": "{nom} asili koyanola.",
+    "resultat_dans": "Mbano na {n} s",
+    "suivante_dans": "Eteni oyo elandi na {n} s",
+    "pas_de_reponse": "eyano te",
+    "juste": "malamu",
+    "faux": "mabe",
+    "salle_muette": "Esika eyanoli te: komeka lisusu sima ya mwa ntango.",
+    "echec_reponse": "Eyano na bino ekoki kotindama te."
+  },
+  "duel_page": {
+    "votre_adversaire": "Monguna na bino ya lisano",
+    "titre_page": "Duel na {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Duel na direct: kozela {nom}. Azali na miniti mwa moke mpo na kondima.",
+      "direct_defie": "{nom} abengi bino na duel na direct.",
+      "attente_reponse": "Kozela eyano ya {nom}.",
+      "defie": "{nom} abengi bino na duel.",
+      "joue": "Bosakani. Mbano ekoya soki {nom} asakani, to na ntango ya nsuka.",
+      "a_vous": "Ekoki na bino kosakana."
+    },
+    "introuvable": "Duel oyo emonani te.",
+    "duel": "Duel",
+    "duel_contre": "Duel na {nom}",
+    "en_direct": "Na direct",
+    "amical": "Duel ya boninga: motango ya ba-duel etangami lelo ekoki, oyo ememaka eloko te.",
+    "annuler_defi": "Kotika mokakatano",
+    "transformer": "Kobongola na duel ya sima",
+    "reprendre_partie": "Kokoba lisano na ngai",
+    "jouer_partie": "Kosakana lisano na ngai",
+    "en_duree": "na {duree}",
+    "pas_joue": "Asakanaki na ntango te.",
+    "gain": "Duel oyo ememeli bino motango {gain}."
+  },
+  "fiche_pays": {
+    "pays": "Ekolo",
+    "rang": "Esika",
+    "score": "Motango",
+    "joueurs": "Basakani",
+    "aucun_joueur": "Mosakani moko te naino mpo na ekolo oyo: bozala ya liboso kotombola yango.",
+    "jouer_sur": "Kosakana mpo na ekolo oyo",
+    "pas_assez": "Mituna ekoki naino te na ekolo oyo mpo na lisano mobimba."
+  },
+  "galerie": {
+    "aucune": "Foto moko te epanzami mpo na sikawa.",
+    "photo_alt": "Foto ya bowelani",
+    "hors_classement": "Libanda ya molongo",
+    "duels": "duel 0 | duel {n} | ba-duel {n}"
+  },
+  "hub": {
+    "titre_page": "Misala | AfricanS",
+    "echec_chargement": "Tokoki te kolakisa misala sikawa.",
+    "sous_titre": "Bosakana, boyekola, bolongisa ekolo na bino",
+    "serie_jours": "mokolo 0 na molongo | mokolo {n} na molongo | mikolo {n} na molongo",
+    "duels_amis": "Ba-duel kati na baninga",
+    "duels_attente": "{duels} ezali kozela bino. | {duels} ezali kozela bino. | {duels} ezali kozela bino.",
+    "duels": "duel 0 | duel {n} | ba-duel {n}",
+    "duels_accroche": "Molongo moko, moko na moko ntango alingi: oyo aleki nde alongi.",
+    "tout_classement": "Molongo mobimba",
+    "personne_saison": "Moto moko te azali naino na motango na eleko oyo. Bozala ya liboso.",
+    "vous_etes": "Bozali na esika {rang} na motango {score}.",
+    "choisissez_module": "Bopona eteni moko",
+    "une_partie": "Lisano ezali molongo ya mituna na ntango ekatami. Eyano moko na moko ya malamu ememaka motango ya lisano.",
+    "bientot": "Misala ekofungwama noki.",
+    "envoye_amical": "Mokakatano etindami, lokola duel ya boninga (ndelo ya lelo ekoki)."
+  },
+  "invitation_duel": {
+    "titre": "Duel na direct",
+    "vous_defie": "{nom} abengi bino na duel, sikawa, na motuna moko.",
+    "plus_acceptable": "Duel oyo ekoki lisusu kondimama te."
+  },
+  "duel": {
+    "refuser": "Koboya",
+    "accepter": "Kondima",
+    "membre": "Mosangani",
+    "resultat": {
+      "nul": "Bato mibale bakokani",
+      "sans_vainqueur": "Molongi te",
+      "gagne_forfait": "Alongi na forfait",
+      "victoire": "Elonga",
+      "perdu_forfait": "Abungisi na forfait",
+      "defaite": "Kobungisa",
+      "refuse": "Eboyami",
+      "annule": "Ekatami",
+      "expire": "Esili ntango"
+    }
+  },
+  "liste_duels": {
+    "amical": "ya boninga, kozanga litomba",
+    "en_direct": "na direct",
+    "rejoindre_salle": "Kokota na esika",
+    "reprendre": "Kokoba",
+    "jouer": "Kosakana",
+    "attente_reponse": "Kozela eyano",
+    "attente_jeu": "Kozela ete asakana",
+    "groupes": {
+      "a_repondre": "Babengi bino na duel",
+      "a_jouer": "Ekoki na bino kosakana",
+      "en_attente": "Ezali kozela",
+      "termines": "Esili"
+    },
+    "aucun_termine": "Duel moko te esili mpo na sikawa.",
+    "plus_que": "etikali kaka {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Misala na ngai | AfricanS",
+    "cadre": {
+      "libre": "Lisano",
+      "entrainement": "Komibongisa",
+      "defi": "Mokakatano",
+      "duel": "Duel"
+    },
+    "origine": {
+      "parties": "Masano",
+      "defis": "Mikakatano",
+      "duels": "Ba-duel"
+    },
+    "tous_modules": "Biteni nyonso",
+    "echec": "Tokoki te kolakisa misala na bino sikawa.",
+    "echec_historique": "Tokoki te kolakisa lisolo ya masano.",
+    "mon_compte": "Kɔnti na ngai",
+    "titre": "Misala na ngai",
+    "intro": "Motango na bino ya lisano, esika na bino na Championship mpe lisolo ya masano na bino.",
+    "echec_court": "Tokoki te kolakisa misala na bino.",
+    "voir_championship": "Komona Championship",
+    "mes_distinctions": "Bilembo na ngai ya lokumu",
+    "distinctions": "Bilembo ya lokumu",
+    "distinctions_texte": "Ememaka bapwa te: elakisaka oyo bosali na lisano, na profil na bino.",
+    "pas_joue": "Bosakani naino te",
+    "pas_joue_texte": "Lisano esalaka miniti mwa moke. Eyano moko na moko ya malamu ememaka motango mpe emataka ekolo na bino.",
+    "par_module": "Na eteni",
+    "aucun_module": "Motango ya eteni moko te naino.",
+    "par_origine": "Na esika euti",
+    "primes": "Mabonza ya mikakatano mpe ya ba-duel ekangami na eteni moko te.",
+    "historique": "Lisolo",
+    "interrompue": "ekatami",
+    "pages": "Nkasa ya lisolo"
+  },
+  "mes_duels": {
+    "echec": "Tokoki te kolakisa ba-duel na bino.",
+    "envoye": "Mokakatano etindami.",
+    "envoye_amical": "Mokakatano etindami. Bokomi na motango ya ba-duel etangami lelo: oyo ekozala ya boninga, kozanga litomba.",
+    "quotas": "Duel {n} etangami lelo na kati ya {plafond}; soki eleki, ba-duel ezali ya boninga. | Duel {n} etangami lelo na kati ya {plafond}; soki eleki, ba-duel ezali ya boninga. | Ba-duel {n} etangami lelo na kati ya {plafond}; soki eleki, ba-duel ezali ya boninga."
+  },
+  "mes_participations": {
+    "titre": "Bafoto na ngai ya bowelani",
+    "motif": "ntina: {motif}",
+    "place": "esika",
+    "taux": "{taux} % ya ba-duel elongami"
+  },
+  "minuteur": {
+    "restantes": "sekondi 0 etikali | sekondi {n} etikali | basekondi {n} etikali",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Tokoki te kolakisa eteni oyo sikawa.",
+    "echec_lancement": "Lisano ekoki kobanda te.",
+    "ferme_titre": "Eteni oyo efungwami te mpo na lisano",
+    "ferme_texte": "Ezali te, to misala na yango ekangami mpo na sikawa.",
+    "voir_activites": "Komona misala",
+    "a_jouer": "Motuna moko te ya kosakana. Lisano elandisaka mituna zomi, moko na moko na ntango ekatami. | Motuna {n} ya kosakana. Lisano elandisaka mituna zomi, moko na moko na ntango ekatami. | Mituna {n} ya kosakana. Lisano elandisaka mituna zomi, moko na moko na ntango ekatami.",
+    "preparation": "Ezali kobongisama…",
+    "jouer_partie": "Kosakana lisano",
+    "retour_a": "Kozonga na {module}",
+    "comment": "Ndenge esalaka",
+    "regle_temps": "Motuna moko na moko ezali na ntango ekatami. Ntango oyo esili etangamaka lokola eyano te.",
+    "regle_correction": "Sima ya eyano moko na moko, bokomona eyano ya malamu mpe ndimbola na yango.",
+    "regle_score": "Motuna ememaka motango kaka mbala ya liboso oyo boyanoli yango.",
+    "tout_joue": "Bosakani nyonso",
+    "entrainement_texte": "Bosili koyanola na mituna nyonso ya eteni oyo. Bokoki kobanda lisano ya {entrainement}: ezongisaka mituna oyo bosili komona mpe {aucun_score}.",
+    "entrainement": "komibongisa",
+    "aucun_score": "ememaka motango moko te",
+    "plus_tard": "Na sima",
+    "s_entrainer": "Komibongisa"
+  },
+  "panneau_activites": {
+    "titre": "Misala",
+    "testez": "Bomeka boyebi na bino: motuna moko te ezali kozela bino. | Bomeka boyebi na bino: motuna {n} ezali kozela bino. | Bomeka boyebi na bino: mituna {n} ezali kozela bino.",
+    "bientot": "Mituna ya eteni oyo ekoya noki.",
+    "jouer": "Kosakana"
+  },
+  "panneau_concours": {
+    "titre": "Bowelani"
+  },
+  "partie": {
+    "partie": "Lisano",
+    "echec_suivante": "Tokoki te kolakisa motuna oyo elandi.",
+    "echec_reponse": "Eyano na bino ekoki kobombama te.",
+    "introuvable": "Lisano oyo emonani te.",
+    "epreuve_sur": "Motuna {rang} na kati ya {sur}",
+    "entrainement": "Komibongisa, kozanga motango",
+    "reprise": "Motuna oyo eleki etikalaki na eyano te: etangami bongo.",
+    "voir_bilan": "Komona mbano",
+    "suivante": "Motuna oyo elandi"
+  },
+  "podium": {
+    "titre": "Baoyo ya liboso",
+    "alt_photo": "Foto na esika {rang}",
+    "jury": "Eponami na bazuzi",
+    "taux": "{taux} % ya ba-duel elongami na kati ya {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Kobenga moninga na duel",
+    "intro": "Bosakanaka molongo moko, moko na moko ntango alingi. Mbano ekoya soki bino mibale bosakani.",
+    "qui": "Kobenga nani ?",
+    "chargement_amis": "Baninga na bino bazali koya…",
+    "aucun_ami": "Tobengaka kaka moninga na duel, mpe bozali naino na moninga te.",
+    "trouver_membres": "Koluka basangani",
+    "ami_a_defier": "Moninga ya kobenga",
+    "module": "Na eteni nini ?",
+    "comment": "Ndenge nini ?",
+    "lancer": "Kobanda mokakatano",
+    "modes": {
+      "differe": {
+        "titre": "Na sima",
+        "detail": "moko na moko asakanaka ntango alingi, na kati ya ngonga 48."
+      },
+      "direct": {
+        "titre": "Na direct",
+        "detail": "na ntango moko, na motuna moko. Moninga na bino azali na miniti mwa moke mpo na kondima."
+      }
+    },
+    "echec": "Mokakatano ekoki kotindama te."
+  },
+  "regles_vote": {
+    "titre": "Molongo ezwamaka ndenge nini ?",
+    "paires": "Movoti moko na moko amonaka bafoto mibale na mbala moko, kozanga kombo ya moto azwaki yango, mpe aponaka oyo alingi. Ata mokolo te oyo na ye, ata mokolo te mibale ya ndenge moko mbala mibale.",
+    "classement": "Molongo elandaka motango ya ba-duel oyo foto moko na moko elongi. Foto oyo emonisami mingi te etiamaka sima ya mosusu, libanda ya baoyo ya liboso.",
+    "exclus": "Etangamaka te: ba-votɛ ya kɔnti oyo esalemaki sima ya bofungoli ya votɛ, ya kɔnti oyo adrɛsi na yango etalelami te to ya kɔnti oyo etelemisami, to votɛ oyo epesami liboso ya sekondi moko sima ya komonisa bafoto mibale.",
+    "decompte": "Motango moko te emonanaka liboso ya nsuka: ezala oyo na bino, ezala oyo ya basusu."
+  },
+  "reponse_carte": {
+    "ou_liste": "To bopona na molongo",
+    "selectionnez": "Bopona ekolo",
+    "vous_avez_designe": "bolakisi",
+    "votre_choix": "Eponami na bino:",
+    "touchez": "Bosimba ekolo moko na karti.",
+    "bulle_attendu": "Ekolo oyo ezalaki kozelama",
+    "bulle_close": "Motuna ekangami",
+    "bulle_toucher": "Kosimba mpo na kolakisa"
+  },
+  "reponse_ordre": {
+    "consigne": "Bobenda biloko, to bosalela mikonzo ya molongo moko na moko.",
+    "monter": "Komatisa {texte}",
+    "descendre": "Kokitisa {texte}",
+    "valider": "Kondima molongo oyo"
+  },
+  "reponse_paires": {
+    "vous": "(bino: {texte})",
+    "consigne": "Bosimba eloko moko na loboko ya mwasi, sima oyo ekokani na yango na loboko ya mobali. Bosimba mibale mpo na kokabola yango.",
+    "elements": "Biloko ya kokangisa",
+    "correspondants": "Oyo ekokani",
+    "compte": "{n} / {total} mibale",
+    "valider": "Kondima mibale"
+  },
+  "resultats_defi": {
+    "defi": "Mokakatano",
+    "titre_jour": "Mokakatano ya {jour}",
+    "titre_semaine": "Mokakatano ya poso ya {jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "Mokakatano ekoki kobanda te.",
+    "introuvable": "Mokakatano oyo emonani te.",
+    "participants": "mosangani moko te | mosangani {nb} | basangani {nb}",
+    "se_termine": "ekosila na {duree}",
+    "votre_resultat": "Mbano na bino: {resultat} na {duree}, na kati ya mosangani {n}. | Mbano na bino: {resultat} na {duree}, na kati ya mosangani {n}. | Mbano na bino: {resultat} na {duree}, na kati ya basangani {n}.",
+    "classement": "Molongo ya mokakatano",
+    "personne": "Moto moko te asilisi naino mokakatano oyo."
+  },
+  "resume_joueur": {
+    "score_total": "Motango mobimba",
+    "saison": "Eleko",
+    "rang_saison": "Esika na eleko",
+    "jours_suite": "Mikolo na molongo",
+    "vous_jouez_pour": "Bozali kosakana mpo na {pays}.",
+    "gain_fige": "Oyo bosili kozwa etikalaka na ekolo oyo bozalaki na yango na ntango wana.",
+    "aucun_pays": "Profil na bino elakisi ekolo moko te: bozali kosakana mpo na ekolo moko te na Championship.",
+    "completer_profil": "Kotondisa profil na ngai",
+    "aucune_saison": "Eleko moko te ezali kosalema: motango na bino ekobakisama na motango na bino mobimba, kozanga molongo."
+  },
+  "signaler_epreuve": {
+    "titre": "Kofunda motuna oyo",
+    "signalee": "Motuna efundami",
+    "merci": "Matondi. Ekipe ekotala motuna oyo.",
+    "motifs": {
+      "reponse_erronee": "Eyano oyo epesami lokola ya malamu ezali ya mabe",
+      "enonce_ambigu": "Motuna ezali polele te to ekomami malamu te",
+      "contenu_deplace": "Makambo ebongi te",
+      "autre": "Mosusu"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Foto efundami",
+    "titre": "Kofunda foto oyo",
+    "signalee": "Efundami",
+    "motifs": {
+      "inapproprie": "Makambo ya kobangisa to oyo ebongi te",
+      "mineur": "Elakisi mwana moke oyo akoki koyebana",
+      "hors_sujet": "Libanda ya likambo",
+      "plagiat": "Foto oyo ezali ya moto atindi yango te",
+      "autre": "Ntina mosusu"
+    }
+  },
+  "signalement": {
+    "echec": "Bofundi ekoki kotindama te."
+  },
+  "tableau_classement": {
+    "vide": "Moto moko te azali naino na motango awa.",
+    "vous": "(bino)"
+  }
+}

@@ -196,7 +196,7 @@ defineExpose({
 }
 
 :deep(.cdx-quote__text) {
-  @apply border-l-4 border-primary pl-4 italic;
+  @apply border-s-4 border-primary ps-4 italic;
 }
 
 :deep(.tc-table) {

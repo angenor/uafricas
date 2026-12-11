@@ -48,7 +48,7 @@
         <!-- Filtre par pays -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'globe-africa']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'globe-africa']" class="w-4 h-4 me-2 text-gray-400" />
             {{ t('commun.general.territoire') }}
           </label>
           <select
@@ -65,7 +65,7 @@
         <!-- Filtre par budget -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'coins']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'coins']" class="w-4 h-4 me-2 text-gray-400" />
             {{ t('projets.filtres.budget_max') }}
           </label>
           <select
@@ -82,7 +82,7 @@
         <!-- Filtre par durée -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'clock']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'clock']" class="w-4 h-4 me-2 text-gray-400" />
             {{ t('projets.filtres.duree') }}
           </label>
           <select
@@ -99,7 +99,7 @@
         <!-- Tri -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'sort']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'sort']" class="w-4 h-4 me-2 text-gray-400" />
             {{ t('projets.filtres.trier_par') }}
           </label>
           <select

@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "نشره",
+    "explication_proverbe": "شرح المثل",
+    "explication_citation": "شرح الاقتباس",
+    "bonne_pratique": "ممارسة جيدة",
+    "histoire": "تاريخ",
+    "il_y_a_minutes": "منذ {n} د"
+  },
+  "commentaires": {
+    "placeholder": "شارك أفكارك...",
+    "respect": "التزم الاحترام في نقاشاتك",
+    "jaime_compte": "إعجاب ({n})",
+    "vide_titre": "لا توجد تعليقات حتى الآن.",
+    "vide_texte": "كن أول من يشارك رأيه!"
+  },
+  "filtres": {
+    "titre": "قائمة التنقل",
+    "sous_titre": "صفِّ محتوياتك ونظّمها",
+    "rapides": "تصفية سريعة",
+    "avancee": "بحث متقدم",
+    "territoire": "الإقليم:",
+    "territoire_choisir": "اختر إقليمًا",
+    "ethnie": "المجموعة العرقية:",
+    "ethnie_choisir": "اختر مجموعة عرقية",
+    "categorie": "الفئة:",
+    "appliquer": "تطبيق عوامل التصفية",
+    "mes_publications": "منشوراتي",
+    "bonnes_pratiques": "ممارسات جيدة",
+    "citations": "اقتباسات",
+    "proverbes_adages": "أمثال/حكم",
+    "histoire": "تاريخ"
+  },
+  "types": {
+    "tous": "جميع الأنواع",
+    "proverbes": "أمثال",
+    "citations": "اقتباسات",
+    "bonnes_pratiques": "ممارسات جيدة",
+    "histoires": "قصص"
+  }
+}

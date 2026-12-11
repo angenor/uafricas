@@ -8,7 +8,7 @@
           <NuxtLink to="/">
             <img class="h-24 sm:h-28 lg:h-32" src="/logos/logo_uafracas.png" :alt="t('coquille.pied.logo_alt')" />
           </NuxtLink>
-          <p class="mt-3 text-sm text-gray-500 text-center md:text-left max-w-xs">
+          <p class="mt-3 text-sm text-gray-500 text-center md:text-start max-w-xs">
             {{ t('coquille.pied.slogan') }}
           </p>
         </div>

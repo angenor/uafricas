@@ -37,7 +37,7 @@
       <!-- Aucun bouton « Appliquer », contrairement à la maquette : les filtres
            s'appliquent à la sélection. Un bouton laisserait croire qu'un choix
            non validé n'a pas pris, alors que la liste a déjà changé. -->
-      <p class="flex items-center gap-3 text-[12px]/[1.4] text-af-atone max-xl:ml-auto">
+      <p class="flex items-center gap-3 text-[12px]/[1.4] text-af-atone max-xl:ms-auto">
         {{ $t('afrolang.filtres.resultats', { n: resultats, total }, resultats) }}
         <!-- L'en-tête du panneau, et son « Réinitialiser », sont masqués en barre compacte. -->
         <button type="button" class="font-bold text-af-chocolat transition hover:opacity-70 xl:hidden" @click="$emit('reset')">

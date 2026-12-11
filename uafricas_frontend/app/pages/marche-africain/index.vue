@@ -229,7 +229,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           v-model="filtres.recherche"
           type="search"
           :placeholder="t('marche.index.recherche_placeholder')"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 

@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "جميع الفئات",
+    "agriculture": "الزراعة",
+    "informatique": "المعلوماتية",
+    "immobilier": "العقارات",
+    "voitures": "السيارات",
+    "electronique": "الإلكترونيات",
+    "formation": "التدريب"
+  },
+  "types": {
+    "vente": "بيع",
+    "troc": "مقايضة",
+    "don": "تبرع",
+    "association": "جمعية",
+    "opportunite": "فرصة",
+    "opportunite_investissement": "فرصة استثمارية"
+  },
+  "devises": {
+    "xof": "فرنك CFA",
+    "eur": "يورو",
+    "ngn": "نيرة",
+    "usd": "دولار أمريكي"
+  },
+  "conditions": {
+    "neuf": "جديد",
+    "occasion": "مستعمل",
+    "reconditionne": "مُجدَّد",
+    "non_applicable": "غير منطبق"
+  },
+  "prix": {
+    "gratuit": "مجاني"
+  },
+  "erreurs": {
+    "chargement_annonces": "خطأ أثناء تحميل الإعلانات",
+    "reseau": "خطأ في الشبكة",
+    "annonce_introuvable": "الإعلان غير موجود",
+    "creation_impossible": "تعذّر الإنشاء",
+    "publication": "خطأ أثناء النشر",
+    "envoi_impossible": "تعذّر الإرسال",
+    "contact_auteur": "تعذّر التواصل مع صاحب الإعلان",
+    "chargement_impossible": "تعذّر التحميل",
+    "chargement_mes_annonces": "خطأ أثناء تحميل إعلاناتك",
+    "modification_impossible": "تعذّر التعديل",
+    "modification": "خطأ أثناء التعديل",
+    "action_impossible": "تعذّر تنفيذ الإجراء",
+    "conclure": "تعذّر وضع علامة « منجز »",
+    "suppression_impossible": "تعذّر الحذف",
+    "supprimer": "تعذّر الحذف",
+    "retirer_photo": "تعذّرت إزالة الصورة",
+    "ajouter_favori": "تعذّرت الإضافة إلى المفضلة",
+    "retirer_favori": "تعذّرت الإزالة من المفضلة",
+    "chargement_favoris": "خطأ أثناء تحميل المفضلة"
+  },
+  "carte": {
+    "quantite_min": "الحد الأدنى {n} وحدة"
+  },
+  "fil": {
+    "publie": "نُشر {quand}",
+    "bandeau": "{type} على Afromarket",
+    "voir_annonce": "عرض الإعلان",
+    "un_membre": "عضو",
+    "action": "نشر إعلانًا",
+    "sans_contrepartie": "دون مقابل مالي"
+  },
+  "favori": {
+    "retirer": "إزالة من المفضلة",
+    "ajouter": "إضافة إلى المفضلة",
+    "en_favori": "في المفضلة"
+  },
+  "filtres": {
+    "titre": "عوامل التصفية",
+    "type_echange": "نوع التبادل",
+    "fourchette_prix_fcfa": "نطاق السعر (FCFA)",
+    "min": "الأدنى",
+    "max": "الأقصى",
+    "trier_par": "ترتيب حسب",
+    "tri_recent": "الأحدث",
+    "tri_prix_asc": "السعر تصاعديًا",
+    "tri_prix_desc": "السعر تنازليًا",
+    "reinitialiser": "إعادة تعيين عوامل التصفية"
+  },
+  "hero": {
+    "titre_debut": "السوق",
+    "titre_fin": "الأفريقية",
+    "sous_titre": "اكتشف كنوزًا من كل أنحاء أفريقيا. اشترِ، بِع، تبادل.",
+    "recherche_placeholder": "ابحث عن إعلان...",
+    "publier": "نشر إعلان",
+    "annonces": "الإعلانات"
+  },
+  "decouverte": {
+    "sous_titre": "سوق أفريقيا ومغتربيها"
+  },
+  "presentation": {
+    "titre": "السوق الأفريقية",
+    "sous_titre": "السوق التشاركية لأفريقيا ومغتربيها",
+    "intro_nom": "السوق الأفريقية",
+    "intro": "{nom} سوق إلكترونية يتمكن فيها أفارقة القارة والمغتربون والمجتمعات المنحدرة من أصل أفريقي من أن {actions}. ومن خلال الربط المباشر بين المنتجين والمؤسسات الصغيرة والمتوسطة والمشترين، تُنشّط التجارة داخل القارة ومع بقية العالم، وتُبرز منتجاتنا ومهاراتنا وعلاماتنا التجارية.",
+    "intro_actions": "يشتروا ويبيعوا ويتبادلوا ويتعاونوا",
+    "ce_que_vous_pouvez_faire": "ما يمكنك فعله",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "بيع المنتجات والخدمات",
+        "texte": "اعرض ما تصنعه أو تقدّمه، وتواصل مع المجتمع بأسره."
+      },
+      "echanger": {
+        "titre": "التبادل والمقايضة",
+        "texte": "قايض السلع مع الأعضاء الآخرين دون الحاجة بالضرورة إلى المال."
+      },
+      "donner": {
+        "titre": "العطاء والتلقي",
+        "texte": "قدّم سلعًا أو موارد، أو اعثر على الدعم الذي تحتاجه."
+      },
+      "opportunites": {
+        "titre": "اغتنام الفرص",
+        "texte": "اكتشف صفقات وأقم شراكات في أنحاء القارة."
+      }
+    },
+    "outils_titre": "الأدوات المتاحة لك",
+    "outils": {
+      "marche_dedie": "سوق مخصصة",
+      "catalogue": "كتالوج منتجات مفصّل",
+      "messagerie": "رسائل مدمجة"
+    },
+    "objectif_titre": "هدفنا",
+    "objectif_texte": "تنمية التجارة بين أفريقيا ومغتربيها، وإبراز مهارات القارة، ودعم المؤسسات الصغيرة والمتوسطة ورواد الأعمال المحليين.",
+    "compris": "فهمت"
+  },
+  "form": {
+    "type_annonce": "نوع الإعلان",
+    "titre_placeholder": "مثال: دراجة جبلية في حالة جيدة",
+    "description_placeholder": "صف السلعة وحالتها والتفاصيل المفيدة…",
+    "categorie": "الفئة",
+    "choisir_categorie": "اختر فئة",
+    "etat_article": "حالة السلعة",
+    "secteur": "قطاع النشاط",
+    "facultatif": "اختياري",
+    "aucun_secteur": "لا قطاع",
+    "secteur_autre": "آخر (حدّد)…",
+    "preciser_secteur": "حدّد القطاع",
+    "secteur_placeholder": "مثال: المناجم، السياحة…",
+    "prix": "السعر",
+    "devise": "العملة",
+    "prix_negociable": "السعر قابل للتفاوض",
+    "ville": "المدينة",
+    "ville_placeholder": "مثال: داكار",
+    "adresse_facultative": "العنوان (اختياري)",
+    "adresse_placeholder": "الحي، معلم مميز…",
+    "quantite": "الكمية المتاحة",
+    "territoires_cibles": "الأقاليم المستهدفة",
+    "afrique": "أفريقيا",
+    "hors_afrique": "خارج أفريقيا",
+    "tout_deselectionner": "إلغاء تحديد الكل",
+    "toute_afrique": "كل أفريقيا",
+    "tout_hors_afrique": "كل ما هو خارج أفريقيا",
+    "photos_actuelles": "الصور الحالية",
+    "principale": "الرئيسية",
+    "ajouter_photos": "إضافة صور",
+    "photos": "الصور",
+    "photos_aide": "(JPEG/PNG/WebP، 3 ميغابايت كحد أقصى، {n} إجمالًا)",
+    "apercu": "معاينة",
+    "publiez_en_tant_que": "تنشر بصفتك",
+    "nom_propre": "باسمي الشخصي",
+    "nom_propre_aide": "تُكشف بيانات الاتصال عند الطلب",
+    "entreprise": "باسم شركة",
+    "entreprise_aide": "بيانات الاتصال معروضة للعموم",
+    "nom_entreprise": "اسم الشركة",
+    "nom_entreprise_placeholder": "مثال: Sahel Distribution SARL",
+    "telephone": "الهاتف",
+    "email": "البريد الإلكتروني",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "العنوان",
+    "adresse_entreprise_placeholder": "عنوان الشركة",
+    "site_web": "الموقع الإلكتروني أو صفحة على شبكات التواصل",
+    "etapes": {
+      "annonce": "الإعلان",
+      "prix_lieu": "السعر والمكان",
+      "photos": "الصور",
+      "vous": "أنت"
+    },
+    "erreurs": {
+      "format": "صيغة غير مسموح بها: {nom} (JPEG أو PNG أو WebP فقط).",
+      "taille": "الصورة كبيرة جدًا: {nom} (3 ميغابايت كحد أقصى).",
+      "max_photos": "{n} صور كحد أقصى لكل إعلان.",
+      "retirer_photo": "تعذّرت إزالة الصورة.",
+      "titre_court": "يجب أن يحتوي العنوان على 3 أحرف على الأقل.",
+      "description_courte": "يجب أن يحتوي الوصف على 10 أحرف على الأقل.",
+      "categorie": "يرجى اختيار فئة.",
+      "prix": "يلزم سعر أكبر من 0 لعملية البيع.",
+      "photo_requise": "يلزم إضافة صورة واحدة على الأقل.",
+      "nom_entreprise": "اسم الشركة مطلوب.",
+      "lien": "يجب أن يبدأ الرابط بـ http:// أو https://.",
+      "generique": "حدث خطأ."
+    }
+  },
+  "pagination": "الصفحة {page} / {total}",
+  "modale_sous_titre": "بيع أو مقايضة أو تبرع أو فرصة استثمارية",
+  "etats": {
+    "publiee": "منشور",
+    "conclue": "منجز",
+    "suspendue": "معلّق",
+    "expiree": "منتهي الصلاحية",
+    "brouillon": "مسودة",
+    "en_attente": "قيد الانتظار",
+    "supprimee": "محذوف"
+  },
+  "favoris": {
+    "titre": "مفضلتي",
+    "sous_titre": "إعلانات Afromarket التي حفظتها.",
+    "vide_titre": "لا توجد مفضلة",
+    "vide_texte": "تصفّح السوق وأضف إعلانات إلى مفضلتك.",
+    "explorer": "استكشاف السوق",
+    "titre_page": "مفضلتي - السوق الأفريقية - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "إعلاناتي",
+    "sous_titre": "أدر إعلاناتك: تعديل، أو وضع علامة « منجز »، أو حذف.",
+    "vide_titre": "لا توجد إعلانات",
+    "vide_texte": "انشر إعلانك الأول في السوق الأفريقية.",
+    "marquer_conclue": "وضع علامة « منجز »",
+    "modifier_titre": "تعديل الإعلان",
+    "titre_page": "إعلاناتي - السوق الأفريقية - AfricanS",
+    "confirmer_conclure": "هل تريد وضع علامة « منجز » على هذا الإعلان؟ لن يعود ظاهرًا للعموم.",
+    "confirmer_supprimer": "هل تريد حذف هذا الإعلان نهائيًا؟"
+  },
+  "index": {
+    "titre_page": "Afromarket: سوق أفريقية شاملة | AfricanS",
+    "meta_description": "إعلانات بيع ومقايضة وتبرعات في جميع أنحاء أفريقيا: الزراعة، المعلوماتية، العقارات والمزيد.",
+    "tri_recentes": "الأحدث",
+    "sous_titre": "الشراء والبيع والتبادل والتعاون في أنحاء القارة",
+    "aide": "ما هي Afromarket؟",
+    "rechercher": "البحث عن إعلان",
+    "recherche_placeholder": "منتج، خدمة، كلمة مفتاحية…",
+    "annonces_mot": "إعلان | إعلان | إعلانات",
+    "filtres_actifs": "لا عوامل تصفية | {n} عامل تصفية | {n} عوامل تصفية",
+    "erreur_chargement": "تعذّر تحميل الإعلانات",
+    "page_precedente": "الصفحة السابقة",
+    "page_suivante": "الصفحة التالية",
+    "vide_titre": "لم يُعثر على أي إعلان",
+    "vide_texte": "جرّب تعديل عوامل التصفية، أو انشر الإعلان الأول.",
+    "fourchette_prix": "نطاق السعر",
+    "mon_espace": "مساحتي"
+  },
+  "detail": {
+    "annonce": "إعلان",
+    "introuvable": "الإعلان غير موجود",
+    "introuvable_texte": "ربما سحبه صاحبه.",
+    "retour": "رجوع إلى الإعلانات",
+    "publie_le": "نُشر في {date}",
+    "quantite_min": "الحد الأدنى للكمية: {n} وحدة",
+    "coordonnees": "بيانات اتصال المُعلِن",
+    "site_web": "الموقع الإلكتروني / شبكة التواصل",
+    "annonceur": "المُعلِن",
+    "actions": "الإجراءات",
+    "votre_annonce": "هذا إعلانك.",
+    "gerer": "إدارة إعلاناتي",
+    "contacter_auteur": "التواصل مع صاحب الإعلان",
+    "connexion_requise": "سجّل الدخول للتواصل مع صاحب هذا الإعلان.",
+    "contacter_annonceur": "التواصل مع المُعلِن",
+    "votre_message": "رسالتك",
+    "message_placeholder": "مرحبًا، أنا مهتم بإعلانك…",
+    "non_specifie": "غير محدد",
+    "message_requis": "يرجى كتابة رسالة.",
+    "erreur_contact": "تعذّر التواصل مع صاحب الإعلان.",
+    "titre_page": "{titre} - السوق الأفريقية - AfricanS",
+    "badges": {
+      "telephone": "الهاتف",
+      "telephone_valide": "رقم هاتف مؤكَّد عبر OTP",
+      "telephone_invalide": "رقم هاتف غير مؤكَّد",
+      "identite": "الهوية",
+      "identite_valide": "وثيقة هوية موثّقة",
+      "identite_invalide": "وثيقة هوية غير موثّقة",
+      "compte": "حساب مؤكَّد",
+      "compte_valide": "حساب أكّدته الإدارة",
+      "compte_invalide": "حساب لم تؤكّده الإدارة"
+    }
+  }
+}

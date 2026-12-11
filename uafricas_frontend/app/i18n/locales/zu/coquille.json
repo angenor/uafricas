@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Ukusesha jikelele",
+    "placeholder": "Sesha ku-AfricanS...",
+    "aria_terme": "Igama lokusesha",
+    "effacer_recherche": "Sula ukusesha",
+    "recentes": "Ukusesha kwakamuva",
+    "acces_rapide": "Ukufinyelela okusheshayo",
+    "aucun_resultat": "Ayikho imiphumela ye-{terme}",
+    "essayer_autres": "Zama amanye amagama okusesha",
+    "naviguer": "zulazula",
+    "ouvrir": "vula",
+    "fermer": "vala",
+    "capitale": "Inhloko-dolobha:",
+    "categories": {
+      "evenements": "Imicimbi",
+      "marche": "Imakethe yase-Afrika",
+      "bibliotheque": "Umtapo wolwazi",
+      "experts": "Ochwepheshe",
+      "projets": "Amaphrojekthi",
+      "television": "Ithelevishini",
+      "radios": "Imisakazo",
+      "centres": "Izikhungo Zamasiko",
+      "formations": "Ukuqeqeshwa",
+      "sabbatiques": "Ukushintshana Kwekhefu Lomsebenzi",
+      "opportunites": "Amathuba e-Afrika",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Iphrofayela yami",
+    "engagement": "Ukuzibandakanya kwami",
+    "activites": "Imisebenzi yami",
+    "amis": "Abangane bami",
+    "contributions": "Iminikelo yami",
+    "mes_supports": "Imithombo yami yezindaba",
+    "invitations_medias": "Izimemo zezindaba",
+    "propositions_medias": "Iziphakamiso zezindaba",
+    "recommandations": "Izincomo"
+  },
+  "nav": {
+    "fil": "Okuphakelayo kwezindaba",
+    "activites": "Imisebenzi",
+    "communaute": "Umphakathi",
+    "application": "Uhlelo lokusebenza i-African",
+    "aria_principale": "Ukuzulazula okuyinhloko",
+    "route_non_rattachee": "Umzila ongakaxhunywa",
+    "replier": "Goqa izinhlelo zokusebenza ze-{univers}",
+    "deplier": "Vula izinhlelo zokusebenza ze-{univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Amasiko nobunjalo",
+      "description": "Thola futhi ugubhe ingcebo yamasiko nobunjalo be-Afrika",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Masisindise izilimi zethu"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Masilondoloze amasiko ethu amahle kakhulu"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Masikhuthaze i-Afrika yethu"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Masizicebise lapha nakwezinye izindawo ngamasiko ethu ahlukahlukene"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Amathuba",
+      "description": "Bamba amathuba futhi wenze okubonakalayo ukuze kuthuthuke izwekazi",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Dweba isihlahla sozalo lwakho"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Thola umuntu owalahlekelwa ngaye"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Hlanganisa ubuchwepheshe obuphezulu"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Nikela ngobuchwepheshe bakho ngokuzithandela"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Imakethe ye-Afrika yonke"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Ukubusa",
+      "description": "Khuthaza ukubusa okusobala nokunesibopho e-Afrika",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Qinisekisa imibono ejwayelekile nge-Afrika"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Yabelana ngemibono nezinkomba ngezindaba zentuthuko"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Veza noma ubonge imikhuba"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Ukuqeqeshwa nolwazi",
+      "description": "Ziqeqeshe futhi uthuthukise amakhono amasha ukuze kusizakale izwekazi",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Hlela umcimbi ogqamisa i-Afrika nentuthuko yayo"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Khuluma nomtapo wolwazi ongumuntu"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Vumela ama-Afrika nezikole ukuthi zibone izincwadi zakho"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, ukufundisa ngezindaba ezibaluleke kakhulu"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Izinhlelo namaphrojekthi",
+      "description": "Gqamisa izinhlelo namaphrojekthi aqhuba intuthuko yezwekazi"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Ezindaba",
+      "description": "Landela izindaba zemithombo yezindaba namasiko ezwekazi lase-Afrika",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Umculo wakho namavidiyo akhethekile nge-Afrika eduze kwakho"
+        },
+        "tele": {
+          "label": "Ithelevishini",
+          "description": "Ithelevishini esebenzela ubunye nentuthuko ye-Afrika"
+        },
+        "radio": {
+          "label": "Umsakazo",
+          "description": "Umsakazo osebenzela ubunye nentuthuko ye-Afrika"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Uhlobo: {type}"
+  },
+  "cartes": {
+    "decouvrir": "Thola"
+  },
+  "carte_centre": {
+    "programmations": "Imicimbi ezayo engu-{compte} | Umcimbi ozayo ongu-{compte} | Imicimbi ezayo engu-{compte}"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Wena"
+  },
+  "carte_territoire": {
+    "drapeau": "Ifulegi, {nom}",
+    "contributions": "Umnikelo ongu-{n} | Umnikelo ongu-{n} | Iminikelo engu-{n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Isikrini {i} kwezingu-{total}",
+    "compris": "Ngiyaqonda"
+  },
+  "cours_prive": {
+    "protegee": "Ivikelwe ngekhodi eyimfihlo",
+    "auteur_inconnu": "Umbhali ongaziwa",
+    "connexion": "Iyangena…",
+    "ouvrir_salle": "Vula igumbi lami",
+    "modifier_code": "Hlela ikhodi"
+  },
+  "etapes": {
+    "aria": "Isinyathelo {n}: {titre}",
+    "position": "Isinyathelo {n} kwezingu-{total}"
+  },
+  "interactions": {
+    "likes": "Ukuthandwa okungu-{nb} | Ukuthandwa okungu-{nb} | Ukuthandwa okungu-{nb}",
+    "commentaires": "Amaphawula angu-{nb} | Iphawula elingu-{nb} | Amaphawula angu-{nb}",
+    "partages": "Ukwabelana okungu-{nb} | Ukwabelana okungu-{nb} | Ukwabelana okungu-{nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Bukhoma manje",
+    "non_demarree": "Akukaqali",
+    "fermee": "Igumbi livaliwe",
+    "suivre_live": "Landela bukhoma",
+    "demarrer": "Qala"
+  },
+  "publication": {
+    "compte_verifie": "I-akhawunti eqinisekisiwe"
+  },
+  "signalement": {
+    "motif_requis": "Sicela ukhethe isizathu.",
+    "motif": "Isizathu sokubika",
+    "precisions": "Imininingwane (kuyazikhethela)",
+    "precisions_placeholder": "Yini ekuxwayisile, nokuthi ingabonakala kuphi."
+  },
+  "partage": {
+    "succes_texte": "Okwabelene ngakho manje kuyavela ekhasini Lokuthunyelwe.",
+    "copie_impossible": "Akukwazeki ukukopisha isixhumanisi.",
+    "legende_trop_longue": "Incazelo akumele idlule izinhlamvu ezingu-{max}.",
+    "succes_titre": "Kwabelwene",
+    "ailleurs": "Yabelana kwenye indawo",
+    "connexion_mur": "{lien} ukuze wabelane futhi ngalokhu okuqukethwe odongeni lomphakathi.",
+    "connectez_vous": "Ngena ngemvume",
+    "legende": "Incazelo (kuyazikhethela)",
+    "legende_placeholder": "Engeza amazwi okuhambisana nalokhu kwabelana…",
+    "en_cours": "Iyabelana…"
+  },
+  "composeur": {
+    "titre": "I-africanité entsha",
+    "sous_titre": "Ibonakala kubangane bakho amahora angu-{heures}, bese iyanyamalala.",
+    "forme": "Uhlobo lwe-africanité",
+    "texte": "Umbhalo",
+    "image": "Isithombe",
+    "apercu_vide": "Umbhalo wakho uzovela lapha",
+    "texte_placeholder": "Amazwi ambalwa…",
+    "caracteres": "Izinhlamvu {n} / {max}",
+    "couleur_fond": "Umbala wangemuva",
+    "couleur": "Umbala {c}",
+    "choisir_image": "Khetha isithombe",
+    "choisir_video": "Khetha ividiyo emfushane",
+    "taille_mo": "{taille} MB",
+    "video_aide": "Ividiyo emfushane, u-15 MB okuphezulu. Inkundla ayiphindi icindezele lutho.",
+    "legende": "Incazelo",
+    "facultative": "Kuyazikhethela",
+    "publication": "Iyashicilela…",
+    "trop_long": "Umbhalo mude kakhulu (izinhlamvu ezingu-{n}, okuphezulu ngu-{max})."
+  },
+  "visionneuse": {
+    "aria": "Ama-africanité ka-{nom}",
+    "il_y_a_minutes": "emizuzwini engu-{n} edlule"
+  },
+  "barre": {
+    "rechercher": "Sesha ku-AfricanS",
+    "rechercher_placeholder": "Sesha ku-AfricanS…",
+    "mon_compte": "I-akhawunti yami",
+    "decouvrir": "Thola i-AfricanS",
+    "administration": "Ukuphatha"
+  },
+  "lateral": {
+    "attout": {
+      "label": "IZINHLELO",
+      "description": "Zonke izinhlelo zokusebenza zenkundla ye-AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Izinganekwane nezindaba zendabuko"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Funda izilimi zezwekazi"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Imicimbi nemihlangano ebukhoma"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Ukushintshana kwamasiko phakathi kwe-Afrika ne-diaspora"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Imakethe ye-Afrika yonke"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Ochwepheshe nabeluleki base-diaspora"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Amathuba emisebenzi namanye amathuba"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Izinhlelo zokushintshana kwekhefu lomsebenzi"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Izinsiza zedijithali nobuchwepheshe"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Ziqeqeshe futhi uthuthukise amakhono amasha"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Ukubusa okusobala nokunesibopho"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Imithombo yezindaba nezindaba zezwekazi"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Izinto ezintsha nezinkampani ezisafufusa zase-Afrika"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Thola abathandekayo bakho owalahlekelwa yibo"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Hlola isihlahla sozalo lwakho"
+        }
+      }
+    },
+    "engager": {
+      "label": "NGIYAZIBANDAKANYA",
+      "description": "Yenza okubonakalayo ukuze kuthuthuke izwekazi",
+      "liens": {
+        "devenir_expert": {
+          "label": "Nikela ngobuchwepheshe bami",
+          "description": "Yabelana ngamakhono akho nezwekazi"
+        },
+        "financer_projet": {
+          "label": "Xhasa iphrojekthi",
+          "description": "Sekela izinhlelo ezithembisayo"
+        },
+        "partager_innovation": {
+          "label": "Yabelana ngento entsha",
+          "description": "Yazisa imibono yakho emisha"
+        },
+        "devenir_partenaire": {
+          "label": "Yiba ngumlingani",
+          "description": "Joyina inethiwekhi yethu yabalingani"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "UKUXHUMANA",
+      "description": "Xhumana namathalente namathuba",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Thola iphrofayela",
+          "description": "Sesha phakathi kwamalungu"
+        },
+        "experts": {
+          "label": "Hlanganisa ubuchwepheshe",
+          "description": "Thola uchwepheshe omdingayo"
+        },
+        "marche_africain": {
+          "label": "Amathuba",
+          "description": "Thola okunikezwayo okutholakalayo"
+        }
+      }
+    },
+    "fermer": "Vala imenyu eseceleni",
+    "ouvrir": "Vula imenyu eseceleni",
+    "soumettre_alt": "Thumela iphrojekthi",
+    "soumettre": "THUMELA IPHROJEKTHI"
+  },
+  "pied": {
+    "logo_alt": "Ilogo ye-AfricanS",
+    "slogan": "I-Afrika, iSizwe esisodwa sentuthuko esimeme.",
+    "liens_rapides": "Izixhumanisi ezisheshayo",
+    "reseau": "I-AfricanS ku-{reseau}",
+    "copyright": "Ilungelo lobunikazi {annee}",
+    "mission": "Umsebenzi Wethu",
+    "gouvernance": "Ukubusa",
+    "partenaires": "Abalingani Bethu",
+    "faq": "Imibuzo Evame Ukubuzwa",
+    "contact": "Xhumana nathi",
+    "devenir_partenaire": "Yiba Ngumlingani"
+  },
+  "notifications": {
+    "titre": "Izaziso",
+    "tout_lu": "Maka konke njengokufundiwe",
+    "aucune": "Azikho izaziso",
+    "voir_toutes": "Bona zonke izaziso"
+  },
+  "navbar": {
+    "mes_points": "Amaphuzu ami",
+    "ouvrir_menu": "Vula imenyu",
+    "rechercher_raccourci": "Sesha (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Ekhaya",
+    "about": "Mayelana nathi",
+    "login": "Ngena ngemvume",
+    "register": "Bhalisa",
+    "dashboard": "Ideshibhodi",
+    "projets": "Amaphrojekthi",
+    "universite": "Inyuvesi",
+    "inuda": "INUDA",
+    "facultes": "Amafakhalthi",
+    "formations": "Ukuqeqeshwa",
+    "mon_espace": "Indawo Yami",
+    "gouvernance": "Ukubusa",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Imitapo yolwazi",
+    "actions": "Izenzo",
+    "medias": "Ezindaba",
+    "radios": "Imisakazo",
+    "radio": "Umsakazo",
+    "africans": "Africans",
+    "nationales": "Ezikazwelonke",
+    "tele": "Ithelevishini",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Ukushintshana Kwekhefu Lomsebenzi",
+    "opportunite_afrique": "Amathuba e-Afrika",
+    "africain_afro_americain": "Afrocult",
+    "site": "Isikhungo Samasiko",
+    "programmation": "Uhlelo",
+    "centres": "Izikhungo zamasiko",
+    "programmations": "Uhlelo",
+    "experts": "Ochwepheshe",
+    "marche_africain": "Imakethe yase-Afrika",
+    "financer_projet": "Xhasa Iphrojekthi",
+    "soumettre_projet": "Thumela Iphrojekthi",
+    "evenements": "Imicimbi",
+    "forums": "Izinkundla zezingxoxo",
+    "codi_moi": "Codi-Moi",
+    "liste": "Uhlu",
+    "promotion_valeur": "Ukukhuthazwa Kwezimiso",
+    "devenir_partenaire": "Yiba Ngumlingani",
+    "a_propos": "Mayelana nathi",
+    "mission": "Umsebenzi Wethu",
+    "partenaires": "Abalingani Bethu",
+    "faq": "Imibuzo Evame Ukubuzwa",
+    "contact": "Oxhumana naye",
+    "aria": "Indlela yokuzulazula"
+  },
+  "pdf": {
+    "titre": "Ukubuka idokhumenti",
+    "page_precedente": "Ikhasi elidlule",
+    "page_suivante": "Ikhasi elilandelayo",
+    "page": "Ikhasi"
+  },
+  "texte_repliable": {
+    "voir_moins": "bona okuncane",
+    "voir_plus": "bona okwengeziwe"
+  },
+  "carte_afrique": {
+    "bulle": "Imibono engu-{n} · chofoza ukuze ubone | Imibono engu-{n} · chofoza ukuze ubone",
+    "aucun_avis": "Ayikho imibono"
+  },
+  "editeur": {
+    "placeholder": "Qala ukubhala okuqukethwe kwakho..."
+  }
+}

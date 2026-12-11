@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Nanguwal",
+    "confirmer_refus": "Dëggalal gàntu gi",
+    "confirmer_retrait": "Dindi sa nangu ni ndimbalkat ? Doo feeñ ci kenn ba pare.",
+    "groupe_ethnique": "Xeet : {nom}",
+    "recommande_par": "{auteur} moo la digle :",
+    "refus_explication": "Lu tax gi warul te dañu ko {pas_transmis} ci ki la digle.",
+    "refus_pas_transmis": "yónneewul",
+    "refus_placeholder": "Lu tax ci biir (warul, ≤ 500 araf)…",
+    "refus_titre": "Gàntu ndigle lii",
+    "refuser": "Gàntu",
+    "retirer_consentement": "Dindi sama nangu",
+    "salle": "Néeg « {titre} »",
+    "statuts": {
+      "acceptee": "Nangu nañu ko : mu ngi feeñ ci ñépp",
+      "en_attente": "Ngi xaar sa tontu",
+      "refusee": "Gàntees na",
+      "retiree": "Nangu gi dindi nañu ko"
+    }
+  },
+  "accueil": {
+    "administrateurs": "amul jiitukat | {n} jiitukat | {n} jiitukat",
+    "aide": "Lan mooy Afrolang ?",
+    "aucun_cours_prive": "Amul njàng mu sutura ci néeg bii.",
+    "chargement_cours_prives": "Mi ngi yeb njàng yu sutura yi…",
+    "code_incorrect": "Kood bi baaxul.",
+    "confirmer_suppression_privee": "Far néeg bu sutura bii ba fàww ? Ndaje gi nekk dina jeex.",
+    "details_salle": "Leeralu néeg bi",
+    "echec_modification": "Soppi gi antuwul.",
+    "echec_suppression": "Far gi antuwul.",
+    "erreur_reseau": "Njuumte ci rezo bi, jéemaatal.",
+    "format_code_invalide": "Melo gi baaxul (4 ba 16 araf, araf/limu/{caracteres}).",
+    "intro": "Jàngal ab làkku Afrig walla bu ñi juddoo Afrig fu nga mënti nekk, te ndajeel ak ñi koy wax. Néeg bu nekk ab bërëbu waxtaan ci wideyo bu ubbeeku la ; njàng yu sutura yi, kood bu boroom bi joxe mooy aar.",
+    "masquer_message": "Nëbbal bataaxal bi",
+    "meta_description": "Gisal néegi Afrolang : waxtaan ci wideyo ngir jàng làkki Afrig. Wolof, Swahili, Lingala ak yeneen.",
+    "moderateurs": "{n} saytukat | {n} saytukat | {n} saytukat",
+    "navigation_impossible": "Mënul dem",
+    "nouveau_code": "Kood bu kumpa bu bees",
+    "nouveau_code_aide": "4 ba 16 araf (araf, limu walla {caracteres}).",
+    "nouveau_code_placeholder": "koodBuBees!",
+    "ouverture_impossible": "Mënul ubbi sa néeg bu sutura.",
+    "page_precedente": "Xët wi jiitu",
+    "page_suivante": "Xët wi topp",
+    "pagination": "Xëti néeg yi",
+    "privee_creee": "Néeg bu sutura sos nañu ko",
+    "proposer": "Digalal ab néeg",
+    "recherche_placeholder": "Néeg, làkk…",
+    "reinitialiser_filtres": "Far tànnukaay yi",
+    "salle_fermee_admin": "Jiitu gi tëj na néeg bi",
+    "stats_cours_prives": "Njàng yu sutura",
+    "stats_sessions_en_cours": "Ndaje yi nekk",
+    "titre_page": "Néegi Afrolang - AfricanS",
+    "trop_tentatives": "Jéem nga lu bari, jéemaatal ci ay simili.",
+    "vide_filtre_texte": "Jéemal beneen làkk, beneen réew, walla tàmbaliwaat.",
+    "vide_filtre_titre": "Amul néeg bu dëppoo ak li nga tànn",
+    "vide_texte": "Digalal néeg bu jëkk ngir làkk bi nga bëgg a dundal.",
+    "vide_titre": "Amagul néeg ba leegi"
+  },
+  "administrateurs": {
+    "infobulle": "{nom} : jiitukatu néeg",
+    "titre": "Jiitukati néeg bi"
+  },
+  "decouverte": {
+    "compris": "Dégg naa",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Bokkal ci ndajey waxtaan ci saa si te gis ab ndimbalkat ngir yokku.",
+        "titre": "Ndajey liggéey ak ndimbal"
+      },
+      "propres_salles": {
+        "texte": "Digalal ab néeg bu ubbeeku walla sosal ab néeg bu sutura bu kood di aar ngir sa mbooloo.",
+        "titre": "Say néeg"
+      },
+      "ressources": {
+        "texte": "Gisal abajada bi, ab baatukaay ak kayit yi, wideyo yi ak lëkkalekaay yi ñu séddoo ci néeg bu nekk.",
+        "titre": "Jumtukaay ci làkk bu nekk"
+      },
+      "salles": {
+        "texte": "Bokkal ci néegi waxtaan ci wideyo, làkk ak làkk, réew ak réew, ngir jëfandikoo ko ak ñi ko juddoo.",
+        "titre": "Néegi làkk ci saa si"
+      }
+    },
+    "intro": "Làkki Afrig ak yu ñi juddoo Afrig yu bari ñu ngi réer ndànk-ndànk, te ndaw ñi ñu ngi leen di sore. {marque} ab bërëb la ci internet bu ñuy liggéeyandoo, buy boole ñi ko juddoo, ñiy jàng, jàngalekat yi, gëstukat yi ak diaspora bi ngir {mission}, ñoom ñépp.",
+    "intro_mission": "jàng, jàngale ak musal làkk yooyu",
+    "objectif_texte": "Musal ak dundalaat làkki Afrig, yombal seen njàng ngir ñépp, te dëgëral buum aada bi ci diggante Afrig ak diaspora bi.",
+    "objectif_titre": "Sunu jubluwaay",
+    "outils": {
+      "chat": "Waxtaan ci saa si",
+      "reactions": "Réaksiyoŋ ci saa si",
+      "ressources": "Jumtukaay yu ñu séddoo",
+      "tableau_blanc": "Tablo bu weex",
+      "visio": "Waxtaan ci wideyo"
+    },
+    "outils_titre": "Jumtukaay yi nga am",
+    "que_faire": "Li nga fa mën a def",
+    "sous_titre": "Aar, jàngale ak dundalaat sunu làkk yi"
+  },
+  "duree": {
+    "heures": "{h} waxtu",
+    "heures_minutes": "{h} waxtu {m} simili",
+    "minutes": "{m} simili"
+  },
+  "erreurs": {
+    "acceptation": "Njuumte ci nangu gi",
+    "accorder_permission": "Mënul joxe sañ-sañ bi.",
+    "ajout_lien": "Njuumte ci yokk lëkkalekaay bi",
+    "ajout_video": "Njuumte ci yokk wideyo bi",
+    "archivage": "Njuumte ci denc gi ci archiw",
+    "chargement": "Njuumte ci yeb gi",
+    "chargement_groupes": "Njuumte ci yeb xeet yi",
+    "chargement_ressources": "Njuumte ci yeb jumtukaay yi",
+    "chargement_salles": "Njuumte ci yeb néeg yi",
+    "chargement_salles_privees": "Njuumte ci yeb néeg yu sutura yi",
+    "charger_permissions_tableau": "Mënul yeb sañ-sañi tablo bu weex bi.",
+    "code_incorrect": "Kood bi baaxul",
+    "conflit_proposition": "Juuyoo : am na ba noppi ab néeg walla ab digal ngir xeet bii.",
+    "couper_micro": "Mënul fey mikoro bii.",
+    "couper_micros": "Mënul fey mikoro yi.",
+    "creation_salle_privee": "Njuumte ci sos néeg bu sutura bi",
+    "creation_session": "Njuumte ci sos ndaje gi",
+    "demarrage_livestream": "Njuumte ci tàmbali live bi",
+    "demarrage_session": "Njuumte ci tàmbali ndaje gi",
+    "echec_mise_en_evidence": "Wone gi antuwul.",
+    "envoi": "Njuumte ci yónnee gi",
+    "envoi_document": "Njuumte ci yónnee kayit bi",
+    "generation_jeton": "Njuumte ci sos caabi gi",
+    "generique": "Njuumte",
+    "inconnue": "Njuumte gu ñu xamul",
+    "mettre_en_evidence": "Mënul ko wone.",
+    "modification_code": "Njuumte ci soppi kood bi",
+    "proposition_decidee": "Dogal nañu ci digal bii ba noppi, mënuñu ko dindi.",
+    "recommandation": "Njuumte ci ndigle gi",
+    "refus": "Njuumte ci gàntu gi",
+    "reseau": "Njuumte ci rezo bi",
+    "retirer_mise_en_evidence": "Mënul dindi wone gi.",
+    "retirer_moderation": "Mënul dindi saytu gi.",
+    "retirer_permission": "Mënul dindi sañ-sañ bi.",
+    "retrait": "Njuumte ci dindi gi",
+    "salle_introuvable": "Gisuñu néeg bi",
+    "salle_privee_archivee": "Néeg bu sutura bii dencees na ci archiw",
+    "salle_privee_existante": "Néeg bu sutura bi am na ba noppi",
+    "salle_privee_introuvable": "Gisuñu néeg bu sutura bi",
+    "session_introuvable": "Gisuñu ndaje gi",
+    "soumission": "Njuumte ci yónnee gi",
+    "suppression": "Njuumte ci far gi",
+    "trop_rejets": "Gàntu nañu sa digal yu bari ci jamono jii. Jéemaatal ci ay fan.",
+    "trop_tentatives": "Jéem nga lu bari, muñal ay simili",
+    "verification_code": "Njuumte ci seetlu kood bi"
+  },
+  "filtres": {
+    "appliquer": "Jëfandikool tànnukaay yi",
+    "langues": "Làkk yi",
+    "resultats": "{n} néeg ci {total} | {n} néeg ci {total} | {n} néeg ci {total}",
+    "resultats_court": "Li feeñ",
+    "resultats_filtres": "Li feeñ ci tànn gi",
+    "statistiques": "Limu yi",
+    "territoire_origine": "Réew mu mu bawoo",
+    "territoires_origine": "Réew yi mu bawoo",
+    "titre": "Tànnukaay yi",
+    "total_salles": "Limu néeg yépp",
+    "tous_territoires": "Réew yépp",
+    "toutes_langues": "Làkk yépp",
+    "zones": {
+      "afrique": "Afrig",
+      "hors_afrique": "Biti Afrig",
+      "tout": "Àddina sépp"
+    }
+  },
+  "hero": {
+    "badge": "Jàngal làkki Afrig ci saa si",
+    "salles_actives": "Néeg yiy dox",
+    "sessions_en_direct": "Ndaje yi ci saa si",
+    "sous_titre": "Bokkal ci ndajey waxtaan ci wideyo yu ñu jagleel njàngu làkki Afrig",
+    "titre": "Néegi Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Sañuloo dugg : bindal kood bu kumpa bi ci limu néeg yu sutura yi.",
+    "archivee": "Néeg bu sutura bii dencees na ci archiw.",
+    "connexion": "Mi ngi dugg ci néeg bu sutura bi…",
+    "erreur_connexion": "Njuumte ci dugg gi.",
+    "impossible_rejoindre": "Mënul bokk ci néeg bu sutura bi.",
+    "indisponible": "Néeg bu sutura bi amul",
+    "session_introuvable": "Gisuñu ndaje gi ginnaaw tàmbali gi.",
+    "titre_page": "Néeg bu sutura Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Kood bu kumpa :",
+    "connexion": "Mi ngi dugg ci live bi…",
+    "creer_privee_titre": "Sosal ab néeg bu sutura ci néeg bu ubbeeku bii",
+    "echec_creation": "Sos gi antuwul, jéemaatal.",
+    "impossible_demarrer": "Mënul tàmbali walla bokk ci live bi.",
+    "indisponible": "Live bi amul",
+    "notez_le": "Bindal ko, du feeñaat mukk.",
+    "privee_creee": "Néeg bu sutura sos nañu ko !",
+    "retour_salles": "Dellu ci néeg yi",
+    "titre_page": "Live Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Mu ngi ci biir",
+    "roles": {
+      "moderateur": "Saytukat",
+      "observateur": "Seetaankat",
+      "participant": "Bokkkat"
+    }
+  },
+  "proposer": {
+    "aucune": "Amagul digal ba leegi.",
+    "onglet_mes_propositions": "Samay digal",
+    "onglet_soumettre": "Yónnee",
+    "soumettre": "Yónneel digal bi",
+    "sous_titre": "Ngir ab làkku Afrig ak xeet bi ko wax",
+    "statuts": {
+      "rejetees": "Yi ñu gàntu",
+      "retirees": "Yi ñu dindi",
+      "tous": "Dayo yépp",
+      "validees": "Yi ñu dëggal"
+    },
+    "suivi": "Toppatoo samay yónnee",
+    "titre": "Digalal ab néegu Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Kàddug jiitukat bi",
+    "confirmer_retrait": "Ndax dëgg-dëgg danga bëgg dindi digal bii ?",
+    "decidee_le": "Dogal nañu ko ci {date}",
+    "retrait_en_cours": "Mi ngi dindi…",
+    "soumise_le": "Yónnee nañu ko ci {date}",
+    "statuts": {
+      "rejetee": "Gàntees na",
+      "retiree": "Dindees na",
+      "validee": "Dëggalees na"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Koodu làkk bi",
+    "code_placeholder": "Mel ni wo",
+    "continent_autres": "Yeneen",
+    "description_placeholder": "Wonel ci lu gàtt néeg bi nga xalaat…",
+    "echec": "Yónnee gi antuwul. Xoolal bërëb yi te jéemaatal.",
+    "examen": "Ab jiitukatu platfórm bi dina seetlu sa digal.",
+    "groupe_aide": "Lim bi matul : su sa xeet feeñul, tànnal « Leneen » te bind turam.",
+    "groupe_autre": "Leneen (leeralal)…",
+    "groupe_libre": "Turu xeet bi",
+    "groupe_libre_placeholder": "Mel ni Bassa, Seereer, Kreyol Ayiti…",
+    "groupe_selectionner": "Tànnal ab xeet",
+    "justification": "Lu tax",
+    "justification_placeholder": "Lu tax néeg bii di am njariñ ? Ñan lay jagleel ?",
+    "langue_placeholder": "Mel ni Wolof",
+    "succes": "Digal bi dem na. Ab jiitukat dina la tontu ci lu gaaw.",
+    "territoire_recherche": "Seetal ab réew…",
+    "territoires_aide": "Tànnal lu néew-néew benn réew fu ñuy wax làkk bi, ba ci biti Afrig (diaspora, kreyol, làkki ñi juddoo Afrig).",
+    "territoires_aucun": "Amul réew bu dëppoo ak li ngay seet.",
+    "territoires_chargement": "Mi ngi yeb réew yi…",
+    "territoires_selectionnes": "{n} lu ñu tànn | {n} lu ñu tànn | {n} yu ñu tànn",
+    "titre_placeholder": "Mel ni Nanu jàng wolof ñoom ñépp"
+  },
+  "redirection": {
+    "ouverture_livestream": "Mi ngi ubbi live bi…"
+  },
+  "ressource_form": {
+    "contribuer": "Yokkal sa wàll",
+    "description": "Melokaan (warul)",
+    "fichier": "Fisie (PDF, DOC, DOCX, ODT, 20 Mo lu ëpp)",
+    "fichier_trop_gros": "Fisie bi ëpp na 20 Mo.",
+    "membre_id": "ID cër bi ñu digle (UUID)",
+    "membre_recherche_a_venir": "Seet jëfandikukat, dinañu ko yokk ci beneen sumb.",
+    "motif": "Lu tax ndigle gi (≥ 20 araf)",
+    "motif_compteur": "{n}/2000 (20 lu néew)",
+    "titre": "Yokkal ab jumtukaay",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "URL bi war na tàmbalee ci https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube bi baaxul"
+  },
+  "ressources": {
+    "confirmer_suppression": "Far « {titre} » ba fàww ?",
+    "filtres": {
+      "accompagnateurs": "Ndimbalkat yi",
+      "documents": "Kayit yi",
+      "liens": "Lëkkalekaay yi",
+      "videos": "Wideyo yi"
+    },
+    "panneau": {
+      "acces_prive_requis": "War nga am sañ-sañu dugg ci néeg bu sutura bi.",
+      "ajouter": "Yokkal ab jumtukaay",
+      "aucune": "Amagul jumtukaay bu ñu yokk ba leegi.",
+      "connexion_requise": "Duggal ngir yokk sa wàll.",
+      "salle_gelee": "Jiitu gi taxawal na néeg bi, yokk gi taxawalees na.",
+      "sous_titre": "Baatukaay, abajada, baat yi, waxin, njàng, wideyo, ak yeneen.",
+      "titre": "Jumtukaay yu am njariñ ngir jàng làkk bi, mbooloo mi moo leen yokk."
+    },
+    "statuts": {
+      "acceptee": "Nangu nañu ko",
+      "refusee": "Gàntees na",
+      "retiree": "Dindees na"
+    },
+    "taille": {
+      "ko": "{n} Ko",
+      "mo": "{n} Mo",
+      "octets": "{n} o"
+    },
+    "types": {
+      "accompagnateur": "Ndimbalkat",
+      "document": "Kayit",
+      "lien": "Lëkkalekaay",
+      "ressource": "Jumtukaay",
+      "video": "Wideyo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} buy dox | {n} buy dox | {n} yuy dox",
+    "canal_prive": "Kanaal bu sutura ({n})",
+    "cours": "{n} njàng",
+    "desactivee": "Jiitu gi taxawal na néeg bi",
+    "description_defaut": "Néegu waxtaan ci wideyo ngir jàng làkk",
+    "en_direct": "{n} ci saa si",
+    "territoire_origine_aria": "Réew mu mu bawoo : {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Jiitu gi taxawal na ko"
+  },
+  "salle_infos": {
+    "alphabet": "Abajada",
+    "code_langue": "Koodu làkk bi",
+    "consulter": "Xoolal",
+    "cours_prives": "amul njàng mu sutura | {n} njàng mu sutura | {n} njàng yu sutura",
+    "demarrer": "Tàmbalil",
+    "dictionnaire": "Baatukaay",
+    "fermee_admin": "Jiitu gi tëj na néeg bi.",
+    "groupe_ethnique": "Xeet",
+    "langue_cible": "Làkk bi ñuy jàng",
+    "live_en_cours": "Live mi ngi dox",
+    "moderateurs_attitres": "amul saytukat bu ñu tànn | {n} saytukat bu ñu tànn | {n} saytukat yu ñu tànn",
+    "non_demarree": "Tàmbaliwul",
+    "salle": "Néeg",
+    "salle_fermee": "Néeg bi tëju na",
+    "suivre_live": "Toppal live bi"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Boroom bi xamuñu ko",
+    "connexion": "Mi ngi dugg…",
+    "modifier_code": "Soppil kood bu kumpa bi",
+    "ouvrir": "Ubbil sama néeg bu sutura",
+    "protegee": "Kood bu kumpa moo koy aar",
+    "supprimer": "Faral sama néeg bu sutura",
+    "vous": "Yaw"
+  },
+  "salle_privee_creer": {
+    "code_aide": "4 ba 16 araf (araf, limu walla {caracteres}). Bindal ko bu baax : du feeñaat mukk.",
+    "code_libelle": "Kood bu kumpa",
+    "creation": "Mi ngi sos…",
+    "creer": "Sosal néeg bu sutura bi",
+    "description_placeholder": "Ñan lañu jagleel néeg bii, kañ lañuy daje…",
+    "erreur_code": "Kood bu kumpa bi war na am 4 ba 16 araf (araf, limu walla {caracteres}).",
+    "erreur_description": "Melokaan bi mënul ëpp 1000 araf.",
+    "erreur_existante": "Am nga ba noppi ab néeg bu sutura ngir néeg bu ubbeeku bii.",
+    "erreur_titre": "Tur bi war na am ci diggante 5 ak 350 araf.",
+    "sous_titre": "Ab bërëb boo sos, ñuy dugg ak kood bu kumpa.",
+    "succes": "Néeg bu sutura bi sos nañu ko !",
+    "titre": "Sosal sama néeg bu sutura",
+    "titre_aide": "Ci diggante 5 ak 350 araf.",
+    "titre_libelle": "Turu néeg bi",
+    "titre_placeholder": "Mel ni : Sama mbootaayu wolof bu guddi"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Kood bu kumpa *",
+    "code_placeholder": "Bindal kood bi",
+    "code_requis": "Bindal kood bu kumpa bi.",
+    "explication": "Néeg bii kood bu kumpa moo koy aar, ki koy jiite moo koy joxe.",
+    "titre": "Bokkal ci néeg bu sutura bi",
+    "verification": "Mi ngi seetlu…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "{nom} moo ko yokk",
+    "ajouter_fichier": "+ Fisie",
+    "ajouter_lien": "+ Lëkkalekaay bu biti",
+    "aucune": "Amagul jumtukaay ba leegi.",
+    "confirmer_suppression": "Far jumtukaay bii ?",
+    "echec_envoi": "Yónnee gi antuwul (melo/dayo/sañ-sañ)",
+    "echec_soumission": "Yónnee gi antuwul (URL bi baaxul ?)",
+    "etats": {
+      "en_attente_validation": "Ngi xaar dëggal",
+      "publiee": "Siiwalees na",
+      "refusee": "Gàntees na"
+    },
+    "fichier": "Fisie",
+    "fichier_aide": "Fisie (PDF, nataal, kàddu, wideyo, 50 Mo lu ëpp)",
+    "lien_validation": "Lëkkalekaay bi dina siiwal su ab saytukat dëggalee ko.",
+    "modale_fichier": "Yokkal ab fisie",
+    "modale_lien": "Yónneel ab lëkkalekaay bu biti",
+    "titre": "Jumtukaay yi",
+    "titre_fichier_requis": "Tur ak fisie war nañu",
+    "titre_url_requis": "Tur ak URL war nañu"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Amul kàddu : tàmbalil waxtaan wi.",
+      "chargement": "Mi ngi yeb kàddu yi…",
+      "envoi_impossible": "Mënul yónnee, xoolal sa rezo te jéemaatal.",
+      "envoyer": "Yónneel kàddu gi",
+      "envoyer_aide": "Yónneel (Entrée) : Maj+Entrée ngir dem ci beneen rëdd",
+      "fermer": "Tëjal kàddu yi",
+      "nouveaux": "amul bataaxal bu bees | {n} bataaxal bu bees | {n} bataaxal yu bees",
+      "placeholder": "Bindal ab kàddu…"
+    },
+    "controles": {
+      "activer_camera": "Doxal kamera bi",
+      "activer_micro": "Doxal mikoro bi",
+      "couper_camera": "Feyal kamera bi",
+      "couper_micro": "Feyal mikoro bi",
+      "partager_ecran": "Séddool ekraan bi",
+      "tableau_blanc": "Tablo bu weex"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · fukki araf lu néew",
+      "en_cours": "Mi ngi tëj…",
+      "explication": "Ndaje gi dina taxaw ci saa si ngir bokkkat yépp. Lu tax gi dinañu ko denc te yónnee ko kurélu saytu gi.",
+      "fermer": "Tëjal ndaje gi",
+      "motif": "Lu tax tëj gi *",
+      "motif_placeholder": "Waxal lu tax ñu tëj ko.",
+      "sous_titre": "Dogal bii dinañu ko bind te yégle ko",
+      "titre": "Tëjal ndaje gi ndax jaaxle"
+    },
+    "grille": {
+      "attente": "Ngi xaar bokkkat yi…",
+      "en_train_de_parler": "Mu ngi wax",
+      "en_vedette": "Ci kanam"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Amul bokkkat buñu war a may.",
+      "aucun_micro_ouvert": "Amul mikoro bu ubbeekuwoon.",
+      "ce_participant": "bokkkat bii",
+      "ce_participant_majuscule": "Bokkkat bii",
+      "couper": "Feyal",
+      "couper_micro_de": "Feyal mikoro bu {nom}",
+      "desactiver": "Taxawal",
+      "erreurs": {
+        "attribution": "Njuumte ci joxe gi.",
+        "deja_moderateur": "Jëfandikukat bi saytukatu ndaje la ba noppi.",
+        "echec_coupure": "Fey gi antuwul.",
+        "echec_coupure_generale": "Fey gu mat gi antuwul.",
+        "echec_nomination": "Tànn gi antuwul.",
+        "echec_operation": "Jëf ji antuwul.",
+        "echec_retrait": "Dindi gi antuwul.",
+        "irrevocable": "Liggéey bii ci néeg bi la bawoo : mënuñu ko dindi ci biir ndaje gi.",
+        "moderateur_requis": "War na nekk saytukatu ndaje.",
+        "participant_absent": "Bokkkat bi nekkatul ci ndaje gi.",
+        "permission_moderateur": "Mënuñu dindi sañ-sañ bii ci ab saytukat.",
+        "rang_insuffisant_micro": "Sa dayo doyul ngir fey mikoro bii.",
+        "reserve_admins": "Lii jiitukat yi rekk lañu ko jagleel.",
+        "spotlight_prive": "Spotlight amul ci ndaje bu sutura."
+      },
+      "fermer": "Tëjal palanteer bi",
+      "mettre_en_evidence": "Wonel ko",
+      "micro_coupe": "Mikoro bi fey na",
+      "micros": "Mikoro yi",
+      "micros_coupes": "amul mikoro bu ñu fey. | {n} mikoro lañu fey. | {n} mikoro lañu fey.",
+      "mise_en_evidence": "Wone",
+      "moderateurs_session": "Saytukati ndaje gi",
+      "niveaux": {
+        "admin_plateforme": "Jiitukatu platfórm",
+        "admin_salle": "Jiitukatu néeg",
+        "aucun": "Du saytukat",
+        "createur_salle_privee": "Ki sos néeg bi",
+        "demarreur": "Ki ko tàmbali",
+        "moderateur_attitre": "Saytukat bu ñu tànn",
+        "promu_session": "Tànnees ci ndaje gi"
+      },
+      "nommer": "Tànnal",
+      "nommer_titre": "Tànnal {nom} saytukatu ndaje gi",
+      "panneau_aria": "Palanteeru saytu ndaje gi",
+      "pas_de_micro_ouvert": "{nom} ubbiwoon mikoro.",
+      "permissions_aide": "Saytukat yi mën nañu bind ci saa si : yeneen bokkkat yi rekk ñoo fi feeñ.",
+      "permissions_tableau": "Sañ-sañi tablo bu weex",
+      "rang_insuffisant": "Dayo doyul",
+      "retirer_titre": "Dindi saytu gi ñu joxe ci ndaje gi",
+      "titre": "Saytu ndaje gi",
+      "tout_couper": "Feyal lépp",
+      "tout_couper_titre": "Feyal mikoro bokkkat yépp, saytukat yi ci biti",
+      "utiliser_bouton_micro": "Jëfandikool sa butoŋu mikoro",
+      "vous_etes": "Yaw yaa di {niveau} ci ndaje gii."
+    },
+    "passation": {
+      "attente": "Ñaanu saytu yónnee nañu ko ki tàmbali ndaje gi. Dinañu la yëkkati ci {minuteur}.",
+      "moderateur_designe_anonyme": "Ab saytukat bu ñu tànn",
+      "question": "{nom}, saytukat bu ñu tànn, mi ngi dugg. Ndax bëgg nga ko jox saytu gi ?",
+      "sans_reponse": "Soo tontuwul, dinañu ko ko jox ci {minuteur}.",
+      "titre": "Jox saytu gi",
+      "transmettre": "Joxal ko leegi"
+    },
+    "reactions": {
+      "envoyer": "Yónneel ab réaksiyoŋ",
+      "reagir_avec": "Wonel sa réaksiyoŋ ak {emoji}"
+    },
+    "salle": {
+      "cette_salle": "néeg bii",
+      "commentaires_aria": "Ubbil bërëbu kàddu yi",
+      "commentaires_titre": "Bindal kàddu ci saa si ak bokkkat yi",
+      "connexion_perdue": "Jokkoo gi dagg na",
+      "deja_signale": "Yégle nga néeg bii ba noppi",
+      "en_direct": "CI SAA SI",
+      "fermer_abus_aria": "Tëjal ndaje gi ndax jaaxle te taxawal néeg bi",
+      "fermer_abus_titre": "Tëjal ndax jaaxle (néeg bi dina taxaw)",
+      "fermer_salle": "Tëjal néeg bi",
+      "micro_coupe": "Ab saytukat fey na sa mikoro. Mën nga koy doxalaat.",
+      "moderation": "Saytu",
+      "moderation_aria": "Ubbil palanteeru saytu bi",
+      "moderation_titre": "Sañ-sañi tablo bu weex ak wone",
+      "participants_aria": "Wonel bokkkat yi",
+      "reconnexion": "Mi ngi duggaat…",
+      "redimensionner": "Diral ngir soppi dayob tablo bu weex bi",
+      "ressources_aria": "Ubbil palanteeru jumtukaay yi ñu yokk",
+      "ressources_contribuees": "Jumtukaay yi ñu yokk",
+      "ressources_titre": "Séddool ab kayit, ab wideyo YouTube, ab lëkkalekaay walla diglel ab ndimbalkat",
+      "revenir": "Dellu ci néeg bi",
+      "signalement_deja": "Yégle nga néeg bii ba noppi.",
+      "signalement_merci": "Jërëjëf, jot nañu sa yégle.",
+      "signaler_titre": "Yégleel ab jaaxle ci néeg bii",
+      "titre_defaut": "Ndajeb Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Amul bokkkat",
+      "participants": "Bokkkat yi ({n})",
+      "session": "Ndaje {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Far lépp",
+      "fermer": "Tëjal tablo bu weex bi",
+      "image_refusee": "Nataal bi gàntees na : melo yi ñu nangu JPEG/PNG, 2 Mo lu ëpp.",
+      "lecture_seule": "Jàng rekk",
+      "recadrer": "Defaraat kadar bi",
+      "recadrer_titre": "Defaraat kadar bi ngir gis lépp"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Séddoo ekraan"
+    },
+    "vous_parentheses": "(yaw)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Neenalees na",
+      "en_cours": "Ci saa si",
+      "planifiee": "Waajalees na",
+      "terminee": "Jeex na"
+    },
+    "live": "LIVE",
+    "max_participants": "{n} bokkkat lu ëpp",
+    "pic_participants": "Lu ëpp : {n} bokkkat",
+    "rejoindre": "Bokkal ci ndaje gi",
+    "sans_titre": "Ndaje gu amul tur",
+    "voir_details": "Gis leeral yi",
+    "voir_resume": "Gis tënk bi"
+  },
+  "sessions": {
+    "aucune": "Amagul ndaje ba leegi"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Leneen",
+      "contenu_inapproprie": "Lu jekkul walla luy jaaxal",
+      "harcelement": "Sonal walla tiitlu",
+      "hors_sujet": "Lu dul ci tëriin wi (amul benn lëkkaloo ak làkk bi)",
+      "propos_haineux": "Wax yu mbañeel walla xeexante",
+      "spam": "Spam / piblisite"
+    },
+    "texte": "Yaa ngi yégle {libelle} ci kurélu saytu gi.",
+    "titre": "Yégleel néeg bii"
+  },
+  "stats": {
+    "canal_prive": "Kanaal bu sutura",
+    "participants": "Bokkkat yi",
+    "salles": "Néeg yi",
+    "terminees": "Yi jeex"
+  }
+}

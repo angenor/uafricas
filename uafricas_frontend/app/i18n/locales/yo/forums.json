@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Ẹni tó tẹ̀ ẹ́ jáde",
+    "explication_proverbe": "Àlàyé òwe náà",
+    "explication_citation": "Àlàyé ọ̀rọ̀ àyọkà náà",
+    "bonne_pratique": "Ìṣe rere",
+    "histoire": "Ìtàn",
+    "il_y_a_minutes": "ní ìṣẹ́jú {n} sẹ́yìn"
+  },
+  "commentaires": {
+    "placeholder": "Ẹ pín èrò yín...",
+    "respect": "Ẹ máa bọ̀wọ̀ fúnra yín nínú ìjíròrò",
+    "jaime_compte": "Mo fẹ́ràn rẹ̀ ({n})",
+    "vide_titre": "Kò sí ọ̀rọ̀ ìwòye kankan lọ́wọ́lọ́wọ́.",
+    "vide_texte": "Ẹ jẹ́ ẹni àkọ́kọ́ láti pín èrò yín!"
+  },
+  "filtres": {
+    "titre": "Àkójọ ìtọ́sọ́nà",
+    "sous_titre": "Ẹ ṣẹ́ kí ẹ sì ṣètò àwọn àkóónú yín",
+    "rapides": "Àwọn àṣẹ́ kíákíá",
+    "avancee": "Ìwádìí tó jinlẹ̀",
+    "territoire": "Agbègbè :",
+    "territoire_choisir": "Yan agbègbè kan",
+    "ethnie": "Ẹ̀yà :",
+    "ethnie_choisir": "Yan ẹ̀yà kan",
+    "categorie": "Ẹ̀ka :",
+    "appliquer": "Lo àwọn àṣẹ́",
+    "mes_publications": "Àwọn àtẹ̀jáde mi",
+    "bonnes_pratiques": "Àwọn ìṣe rere",
+    "citations": "Àwọn ọ̀rọ̀ àyọkà",
+    "proverbes_adages": "Òwe/Ọ̀rọ̀ àgbà",
+    "histoire": "Ìtàn"
+  },
+  "types": {
+    "tous": "Gbogbo irú",
+    "proverbes": "Àwọn òwe",
+    "citations": "Àwọn ọ̀rọ̀ àyọkà",
+    "bonnes_pratiques": "Àwọn ìṣe rere",
+    "histoires": "Àwọn ìtàn"
+  }
+}

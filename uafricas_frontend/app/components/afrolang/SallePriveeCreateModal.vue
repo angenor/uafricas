@@ -172,7 +172,7 @@ watch(
           :placeholder="$t('afrolang.salle_privee_creer.description_placeholder')"
           :aide="$t('commun.formulaire.facultatif')"
         />
-        <p class="mt-1 text-right text-[12px] text-af-atone-2">{{ form.description.length }} / 1000</p>
+        <p class="mt-1 text-end text-[12px] text-af-atone-2">{{ form.description.length }} / 1000</p>
       </div>
     </form>
 

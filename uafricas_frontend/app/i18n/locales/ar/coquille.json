@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "بحث شامل",
+    "placeholder": "ابحث في AfricanS...",
+    "aria_terme": "عبارة البحث",
+    "effacer_recherche": "مسح البحث",
+    "recentes": "عمليات البحث الأخيرة",
+    "acces_rapide": "وصول سريع",
+    "aucun_resultat": "لا توجد نتائج لـ {terme}",
+    "essayer_autres": "جرّب عبارات بحث أخرى",
+    "naviguer": "للتنقل",
+    "ouvrir": "للفتح",
+    "fermer": "للإغلاق",
+    "capitale": "العاصمة:",
+    "categories": {
+      "evenements": "الفعاليات",
+      "marche": "السوق الأفريقي",
+      "bibliotheque": "المكتبة",
+      "experts": "الخبراء",
+      "projets": "المشاريع",
+      "television": "التلفزيون",
+      "radios": "الإذاعات",
+      "centres": "المراكز الثقافية",
+      "formations": "الدورات التدريبية",
+      "sabbatiques": "التبادلات التفرغية",
+      "opportunites": "فرص في أفريقيا",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "ملفي الشخصي",
+    "engagement": "تفاعلي",
+    "activites": "أنشطتي",
+    "amis": "أصدقائي",
+    "contributions": "مساهماتي",
+    "mes_supports": "وسائطي الإعلامية",
+    "invitations_medias": "دعوات إعلامية",
+    "propositions_medias": "اقتراحات إعلامية",
+    "recommandations": "التوصيات"
+  },
+  "nav": {
+    "fil": "آخر المستجدات",
+    "activites": "الأنشطة",
+    "communaute": "المجتمع",
+    "application": "تطبيق African",
+    "aria_principale": "التنقل الرئيسي",
+    "route_non_rattachee": "مسار غير مرتبط بعد",
+    "replier": "طيّ تطبيقات {univers}",
+    "deplier": "توسيع تطبيقات {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "الثقافة والهوية",
+      "description": "اكتشف الثراء الثقافي والهوياتي لأفريقيا واحتفِ به",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "لننقذ لغاتنا"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "لنحافظ على أفضل ما في ثقافاتنا"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "لنروّج لأفريقيانا"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "لنغتنِ هنا وفي كل مكان بثقافتنا المتنوعة"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "الفرص",
+      "description": "اغتنام الفرص والعمل الملموس من أجل تنمية القارة",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "رسم شجرة العائلة"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "العثور على شخص انقطع الاتصال به"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "حشد خبرة متقدمة"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "تقديم خبرتك تطوعًا"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "سوق أفريقية شاملة"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "الحوكمة",
+      "description": "تعزيز حوكمة شفافة ومسؤولة في أفريقيا",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "التحقق من الأفكار المسبقة عن أفريقيا"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "مشاركة الأفكار والتوجهات حول قضايا التنمية"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "التنديد بعادات أو الإشادة بها"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "التدريب والمعرفة",
+      "description": "التدرّب واكتساب مهارات جديدة من أجل القارة",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "تنظيم فعالية تُبرز أفريقيا وتنميتها"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "التحدث إلى مكتبة بشرية"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "إتاحة منشوراتك للأفارقة وللمدارس"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa، التثقيف حول القضايا ذات الأولوية"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "المبادرات والمشاريع",
+      "description": "إبراز المبادرات والمشاريع الدافعة لتنمية القارة"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "الإعلام",
+      "description": "متابعة المستجدات الإعلامية والثقافية للقارة الأفريقية",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "موسيقاك وفيديوهات خاصة عن أفريقيا في متناولك"
+        },
+        "tele": {
+          "label": "التلفزيون",
+          "description": "التلفزيون في خدمة وحدة أفريقيا وتنميتها"
+        },
+        "radio": {
+          "label": "الإذاعة",
+          "description": "الإذاعة في خدمة وحدة أفريقيا وتنميتها"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "النوع: {type}"
+  },
+  "cartes": {
+    "decouvrir": "اكتشف"
+  },
+  "carte_centre": {
+    "programmations": "{compte} فعاليات قادمة | {compte} فعالية قادمة | {compte} فعاليات قادمة"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "أنت"
+  },
+  "carte_territoire": {
+    "drapeau": "علم {nom}",
+    "contributions": "{n} مساهمة | {n} مساهمة | {n} مساهمات"
+  },
+  "modale_decouverte": {
+    "ecran": "الشاشة {i} من {total}",
+    "compris": "فهمت"
+  },
+  "cours_prive": {
+    "protegee": "محمية برمز سري",
+    "auteur_inconnu": "مؤلف مجهول",
+    "connexion": "جارٍ الاتصال…",
+    "ouvrir_salle": "فتح قاعتي",
+    "modifier_code": "تعديل الرمز"
+  },
+  "etapes": {
+    "aria": "الخطوة {n}: {titre}",
+    "position": "الخطوة {n} من {total}"
+  },
+  "interactions": {
+    "likes": "{nb} إعجاب | {nb} إعجاب | {nb} إعجابات",
+    "commentaires": "{nb} تعليق | {nb} تعليق | {nb} تعليقات",
+    "partages": "{nb} مشاركة | {nb} مشاركة | {nb} مشاركات"
+  },
+  "carte_salle": {
+    "live_en_cours": "بث مباشر جارٍ",
+    "non_demarree": "لم تبدأ",
+    "fermee": "القاعة مغلقة",
+    "suivre_live": "متابعة البث المباشر",
+    "demarrer": "بدء"
+  },
+  "publication": {
+    "compte_verifie": "حساب موثّق"
+  },
+  "signalement": {
+    "motif_requis": "يرجى اختيار سبب.",
+    "motif": "سبب الإبلاغ",
+    "precisions": "تفاصيل (اختيارية)",
+    "precisions_placeholder": "ما الذي لفت انتباهك، وأين يمكن ملاحظته."
+  },
+  "partage": {
+    "succes_texte": "تظهر مشاركتك الآن في صفحة المنشورات.",
+    "copie_impossible": "تعذّر نسخ الرابط.",
+    "legende_trop_longue": "يجب ألا يتجاوز التعليق المرافق {max} حرفًا.",
+    "succes_titre": "تمت المشاركة",
+    "ailleurs": "المشاركة في مكان آخر",
+    "connexion_mur": "{lien} لمشاركة هذا المحتوى أيضًا على الجدار المجتمعي.",
+    "connectez_vous": "سجّل الدخول",
+    "legende": "تعليق مرافق (اختياري)",
+    "legende_placeholder": "أضف كلمة ترافق هذه المشاركة…",
+    "en_cours": "جارٍ المشاركة…"
+  },
+  "composeur": {
+    "titre": "Africanité جديدة",
+    "sous_titre": "مرئية لأصدقائك لمدة {heures} ساعة، ثم تختفي.",
+    "forme": "شكل الـ Africanité",
+    "texte": "نص",
+    "image": "صورة",
+    "apercu_vide": "سيظهر نصك هنا",
+    "texte_placeholder": "بضع كلمات…",
+    "caracteres": "{n} / {max} حرفًا",
+    "couleur_fond": "لون الخلفية",
+    "couleur": "اللون {c}",
+    "choisir_image": "اختر صورة",
+    "choisir_video": "اختر فيديو قصيرًا",
+    "taille_mo": "{taille} ميغابايت",
+    "video_aide": "فيديو قصير، 15 ميغابايت كحد أقصى. لا تعيد المنصة ضغط أي شيء.",
+    "legende": "تعليق مرافق",
+    "facultative": "اختياري",
+    "publication": "جارٍ النشر…",
+    "trop_long": "النص طويل جدًا ({n} حرفًا، والحد الأقصى {max})."
+  },
+  "visionneuse": {
+    "aria": "Africanités {nom}",
+    "il_y_a_minutes": "منذ {n} د"
+  },
+  "barre": {
+    "rechercher": "ابحث في AfricanS",
+    "rechercher_placeholder": "ابحث في AfricanS…",
+    "mon_compte": "حسابي",
+    "decouvrir": "اكتشف AfricanS",
+    "administration": "الإدارة"
+  },
+  "lateral": {
+    "attout": {
+      "label": "التطبيقات",
+      "description": "جميع تطبيقات منصة AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "حكايات وقصص تقليدية"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "تعلّم لغات القارة"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "فعاليات ولقاءات مباشرة"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "تبادلات ثقافية بين أفريقيا والشتات"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "سوق أفريقية شاملة"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "خبراء ومستشارون من الشتات"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "عروض عمل وفرص"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "برامج تبادل تفرغية"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "موارد رقمية وتقنيات"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "التدرّب واكتساب مهارات جديدة"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "حوكمة شفافة ومسؤولة"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "إعلام ومستجدات القارة"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "ابتكارات وشركات ناشئة أفريقية"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "اعثر على أقاربك الذين انقطع الاتصال بهم"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "استكشف شجرة عائلتك"
+        }
+      }
+    },
+    "engager": {
+      "label": "أشارك",
+      "description": "اعمل بشكل ملموس من أجل تنمية القارة",
+      "liens": {
+        "devenir_expert": {
+          "label": "تقديم خبرتي",
+          "description": "شارك كفاءاتك مع القارة"
+        },
+        "financer_projet": {
+          "label": "تمويل مشروع",
+          "description": "ادعم مبادرات واعدة"
+        },
+        "partager_innovation": {
+          "label": "مشاركة ابتكار",
+          "description": "عرّف بأفكارك المبتكرة"
+        },
+        "devenir_partenaire": {
+          "label": "كن شريكًا",
+          "description": "انضم إلى شبكة شركائنا"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "التواصل المهني",
+      "description": "تواصل مع المواهب والفرص",
+      "liens": {
+        "retrouver_profil": {
+          "label": "العثور على ملف شخصي",
+          "description": "ابحث بين الأعضاء"
+        },
+        "experts": {
+          "label": "حشد خبرة",
+          "description": "اعثر على الخبير الذي تحتاجه"
+        },
+        "marche_africain": {
+          "label": "الفرص",
+          "description": "اكتشف العروض المتاحة"
+        }
+      }
+    },
+    "fermer": "إغلاق القائمة الجانبية",
+    "ouvrir": "فتح القائمة الجانبية",
+    "soumettre_alt": "تقديم مشروع",
+    "soumettre": "تقديم مشروع"
+  },
+  "pied": {
+    "logo_alt": "شعار AfricanS",
+    "slogan": "أفريقيا، أمة واحدة من أجل التنمية المستدامة.",
+    "liens_rapides": "روابط سريعة",
+    "reseau": "AfricanS على {reseau}",
+    "copyright": "حقوق النشر {annee}",
+    "mission": "مهمتنا",
+    "gouvernance": "الحوكمة",
+    "partenaires": "شركاؤنا",
+    "faq": "الأسئلة الشائعة",
+    "contact": "اتصل بنا",
+    "devenir_partenaire": "كن شريكًا"
+  },
+  "notifications": {
+    "titre": "الإشعارات",
+    "tout_lu": "تعليم الكل كمقروء",
+    "aucune": "لا توجد إشعارات",
+    "voir_toutes": "عرض جميع الإشعارات"
+  },
+  "navbar": {
+    "mes_points": "نقاطي",
+    "ouvrir_menu": "فتح القائمة",
+    "rechercher_raccourci": "بحث (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "الرئيسية",
+    "about": "من نحن",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "dashboard": "لوحة التحكم",
+    "projets": "المشاريع",
+    "universite": "الجامعة",
+    "inuda": "INUDA",
+    "facultes": "الكليات",
+    "formations": "الدورات التدريبية",
+    "mon_espace": "مساحتي",
+    "gouvernance": "الحوكمة",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "المكتبات",
+    "actions": "الإجراءات",
+    "medias": "الإعلام",
+    "radios": "الإذاعات",
+    "radio": "الإذاعة",
+    "africans": "Africans",
+    "nationales": "الوطنية",
+    "tele": "التلفزيون",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "التبادلات التفرغية",
+    "opportunite_afrique": "فرص في أفريقيا",
+    "africain_afro_americain": "Afrocult",
+    "site": "المركز الثقافي",
+    "programmation": "البرمجة",
+    "centres": "المراكز الثقافية",
+    "programmations": "البرمجة",
+    "experts": "الخبراء",
+    "marche_africain": "السوق الأفريقي",
+    "financer_projet": "تمويل مشروع",
+    "soumettre_projet": "تقديم مشروع",
+    "evenements": "الفعاليات",
+    "forums": "المنتديات",
+    "codi_moi": "Codi-Moi",
+    "liste": "القائمة",
+    "promotion_valeur": "الترويج للقيم",
+    "devenir_partenaire": "كن شريكًا",
+    "a_propos": "من نحن",
+    "mission": "مهمتنا",
+    "partenaires": "شركاؤنا",
+    "faq": "الأسئلة الشائعة",
+    "contact": "اتصل بنا",
+    "aria": "مسار التنقل"
+  },
+  "pdf": {
+    "titre": "عرض المستند",
+    "page_precedente": "الصفحة السابقة",
+    "page_suivante": "الصفحة التالية",
+    "page": "الصفحة"
+  },
+  "texte_repliable": {
+    "voir_moins": "عرض أقل",
+    "voir_plus": "عرض المزيد"
+  },
+  "carte_afrique": {
+    "bulle": "{n} رأي · انقر للعرض | {n} آراء · انقر للعرض",
+    "aucun_avis": "لا توجد آراء"
+  },
+  "editeur": {
+    "placeholder": "ابدأ بكتابة المحتوى..."
+  }
+}

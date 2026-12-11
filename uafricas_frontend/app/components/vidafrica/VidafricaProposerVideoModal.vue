@@ -267,7 +267,7 @@ const soumettre = async () => {
               <div v-if="territoires.length" class="flex flex-wrap gap-2 mt-2">
                 <span
                   v-for="t in territoires" :key="t"
-                  class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full bg-custom-chocolat/10 text-custom-chocolat text-xs font-medium"
+                  class="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 rounded-full bg-custom-chocolat/10 text-custom-chocolat text-xs font-medium"
                 >
                   {{ nomTerritoire(t) }}
                   <button type="button" class="hover:text-red-600" :aria-label="$t('commun.actions.retirer')" @click="retirerTerritoire(t)">
@@ -329,7 +329,7 @@ const soumettre = async () => {
               <input
                 type="file"
                 accept=".mp4,.webm"
-                class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
+                class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
                 @change="onVideoChange"
               >
               <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.fichier_video_aide') }}</p>
@@ -340,7 +340,7 @@ const soumettre = async () => {
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,.webp"
-                class="block w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
                 @change="onVignetteChange"
               >
               <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.vignette_aide') }}</p>

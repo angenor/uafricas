@@ -1211,7 +1211,7 @@ onMounted(async () => {
           >
             <button
               type="button"
-              class="flex w-full items-center gap-3 py-3 text-left transition hover:text-af-chocolat"
+              class="flex w-full items-center gap-3 py-3 text-start transition hover:text-af-chocolat"
               @click="recherche = entree.tag"
             >
               <span class="min-w-0 flex-1">
@@ -1259,7 +1259,7 @@ onMounted(async () => {
           <li v-for="filtre in FILTRES" :key="filtre.value">
             <button
               type="button"
-              class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[14px]/[1.4] transition"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-[14px]/[1.4] transition"
               :class="activeFilter === filtre.value
                 ? 'bg-af-chocolat/15 font-bold text-af-chocolat'
                 : 'text-af-corps hover:bg-af-chocolat/[0.07]'"

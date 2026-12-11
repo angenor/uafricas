@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "AfricanS ezali nini ?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) ezali lisanga ya mokili mobimba oyo esangisaka bato ya Afrika mpe bakitani ya Afrika mpo na kotombola mibeko ya bonkoko, ya bomoi ya bato, ya nkita mpe ya siansi ya Afrika. Lisanga oyo elingi bokoli ya seko ya kontina na nzela ya bosangani ya bato ya Afrika mpe boyebi ya diaspora."
+    },
+    "q2": {
+      "question": "Ndenge nini nakoki komikomisa na plateforme ?",
+      "reponse": "Bokoki komikomisa na kofina butɔ « Kokota » na molongo ya nzela, sima boponi « Kofungola kɔnti ». Botondisa formilɛ ya bokomisi na makambo na bino. Bakotindela bino e-mail ya botaleli mpo na kofungola kɔnti na bino."
+    },
+    "q3": {
+      "question": "Ndenge nini kokoma moninga-mosali ya AfricanS ?",
+      "reponse": "Mpo na kokoma moninga-mosali, bokende na lokasa « Kokoma moninga-mosali » oyo ezali na menu. Botondisa formilɛ ya bosenga ya boyokani na kolobela ebongiseli na bino, mposa na bino mpe lolenge ya boyokani oyo bolingi. Ekipi na biso ekotalela bosenga na bino."
+    },
+    "q4": {
+      "question": "Programɛ ya bokabolani ya sabbatique ezali nini ?",
+      "reponse": "Programɛ ya bokabolani ya sabbatique epesaka nzela na basangani ya lisanga kosangana na mbongwana ya boyebi kati ya bituka ya Afrika mpe diaspora. Elingi kolendisa bokaboli ya mayele, bopesi ya boyebi mpe kokembisa boyokani kati ya masanga ya Afrika na mokili mobimba."
+    },
+    "q5": {
+      "question": "Ndenge nini koluka moyebi na plateforme ?",
+      "reponse": "Bokende na eteni « Bayebi » longwa na menu ya liboso. Bokoki koluka bayebi na domɛni ya mayele, na etuka to na spesialite. Profil ya moyebi moko na moko elobelaka makoki na ye, mayele na ye mpe bisika oyo asalaka."
+    },
+    "q6": {
+      "question": "Ndenge nini kopesa lisalisi na boyangeli ?",
+      "reponse": "Eteni « Boyangeli » epesi bino nzela ya kosangana na nzela ya bisaleli ebele : FactCheck mpo na kotalela soki nsango ezali solo, IdeaForces mpo na kopendekisa makanisi ya malamu, mpe BadGoodhabits mpo na komonisa mimeseno ya mabe oyo esengeli kobunda na yango. Lisalisi nyonso etalelamaka liboso ya kopanzama."
+    },
+    "q7": {
+      "question": "Plateforme ezali ofele ?",
+      "reponse": "Ee, bokomisi mpe kosalela misala ya moboko ya AfricanS ezali ofele mobimba. Plateforme etelemi na bolingi ya basangani na yango mpe lisungi ya baninga-basali. Misala mosusu ya sipesiale ekoki kopesama na mikolo ekoya."
+    },
+    "q8": {
+      "question": "Ndenge nini kosolola na ekipi ya AfricanS ?",
+      "reponse": "Bokoki kotindela biso e-mail na uafricas{'@'}gmail.com to na nzela ya lokasa na biso ya kosolola. Ekipi na biso ekosala makasi mpo na koyanola na bosenga na bino na ntango mokuse."
+    },
+    "badge": "Lisungi",
+    "titre": "Mituna oyo etunamaka mingi",
+    "intro": "Bomona biyano ya mituna oyo etunamaka mingi mpo na AfricanS.",
+    "pas_trouve": "Bozwi eyano na bino te ?",
+    "contacter_directement": "Bobanga te kosolola na biso mbala moko.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Mituna oyo etunamaka mingi - Bomona biyano ya mituna na bino mpo na AfricanS."
+  },
+  "partenaires": {
+    "badge": "Elongo mpo na Afrika",
+    "intro": "Boyeba bibongiseli oyo esungaka mosala na biso ya bokoli ya seko mpo na Afrika mobimba.",
+    "reseau_titre": "Lisanga ya baninga-basali oyo bamipesi",
+    "texte": "AfricanS esalaka elongo na bibongiseli ya mokili mobimba, bakompani mpe bibongiseli ya Leta oyo bazali na makanisi moko na biso ya Afrika oyo esangani mpe ezali na bozwi. Baninga-basali na biso basalisaka makasi na bokoli ya bonkoko, ya nkita mpe ya siansi ya kontina.",
+    "rejoindre": "Bolingi kokɔta na lisanga ya baninga-basali na biso ?",
+    "titre_page": "Baninga-basali na biso - AfricanS",
+    "meta_description": "Boyeba baninga-basali ya AfricanS oyo basungaka bokoli ya seko na Afrika."
+  },
+  "mission": {
+    "qui": {
+      "p1": "Tozali lisanga ya mokili mobimba oyo esangisaka bato nyonso ya Afrika mpe bakitani ya Afrika oyo bandimi na mibeko ya malamu ya Afrika na makambo ya bonkoko, ya bomoi ya bato, ya nkita mpe ya siansi. Lisanga oyo esalisaka bato ya Afrika bazongisa elikya na bango na lisolo ya Afrika, na mibeko ya bonkoko oyo ezali na ntina mpe na bokoli ya seko ya Afrika. Etelemi na botomboli ya bosangani ya bato ya Afrika, boyebi ya diaspora mpe mimeseno ya malamu mpe mayele ya seko ya kontina.",
+      "p2": "Africans ezali na Biro ya mokili mobimba, oyo ezali ekipi ya bakambi na mokili mobimba. Lisanga ezali mpe na etuka moko na moko na Komite ya ekolo ya bosangisi, oyo bato ya biro na yango baponamaka na vote mpe bandimamaka na ekipi ya bakambi ya Africans.",
+      "p3": "Biro ya mokili mobimba etiaka Bandako ya bonkoko ya Afrika mpe ya bakitani ya Afrika na bituka nyonso mpo na kotombola mibeko ya bonkoko, ya bomoi ya bato, ya nkita mpe ya siansi ya Afrika. Biro etelemi na Bakomite ya ekolo ya bosangisi mpo na kobongisa programɛ mpe kosalisa na kokokisa misala oyo etali (i) programɛ ya bokabolani ya sabbatique, (ii) botomboli ya ZLECAF, (iii) bokoli ya mobembo ya seko na Afrika, (iv) bopanzi ya Projɛ « Masanga ya Afrika oyo esangani koleka ndelo ya bituka ».",
+      "p4": "Africans etelemi lisusu na Bituluku ya bokanisi mpo na kokolisa makambo oyo etali Afrika, na ndakisa : bosangani ya Afrika, boteyi, bokolongono, lolenge ya bokoli, mibeko ya bonkoko mpe bokoli, diaspora mpe lisalisi na bokoli, mayele ya masini (IA) mpe bomoi ya bato, basite ya bosangani na Internet mpe masanga ya sika ya Afrika, mpe bongo na bongo.",
+      "titre": "Biso tozali banani ?"
+    },
+    "badge": "Bomipesi na biso",
+    "intro": "Kotombola mibeko ya malamu koleka ya Afrika mpe ya bakitani ya Afrika mpo na bokoli ya seko ya kontina.",
+    "responsable_role": "Mokambi ya bokambi ya AfricanS",
+    "objectifs": {
+      "titre": "Mikano na biso",
+      "o1": "Kotombola mibeko ya bonkoko ya Afrika mpe ya bakitani ya Afrika oyo ezali na ntina",
+      "o2": "Kolendisa bosangani ya bato oyo bauti na Afrika",
+      "o3": "Kosalisa bozongi ya diaspora ya Afrika mpe lisalisi na bango na bokoli",
+      "o4": "Kosunga bokoli ya zando ya Afrika mpe kotombola ZLECAF",
+      "o5": "Kotombola boyebi ya Afrika na mitindo nyonso",
+      "o6": "Kozongisa lisolo ya Afrika mpe kofungola nzela ya banzela ya sika ya bokoli"
+    },
+    "titre_page": "Mosala na biso - AfricanS",
+    "meta_description": "Boyeba mosala mpe mikano ya AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Tosolola elongo",
+    "intro": "Motuna, likanisi to bosenga ya kosala elongo ? Bobanga te kokomela biso.",
+    "envoyer_message": "Botindela biso nsango",
+    "nom_complet": "Nkombo mobimba",
+    "sujet": "Likambo",
+    "sujet_placeholder": "Likambo ya nsango na bino",
+    "message": "Nsango",
+    "message_placeholder": "Bolimbola bosenga na bino...",
+    "envoyer": "Kotinda nsango",
+    "coordonnees": "Ndenge ya kozwa biso",
+    "telephone": "Telefone",
+    "suivez_nous": "Bolanda biso",
+    "questions_frequentes": "Mituna oyo etunamaka mingi",
+    "consulter_faq": "Botala FAQ na biso mpo na kozwa biyano noki.",
+    "voir_faq": "Komona FAQ",
+    "titre_page": "Kosolola - AfricanS",
+    "meta_description": "Bosolola na ekipi ya AfricanS mpo na motuna nyonso to bosenga ya kosala elongo."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Ukuqeqeshwa nolwazi | AfricanS",
+    "accroche": "Funda, dlulisela ulwazi, hlangana nabanye"
+  },
+  "actions": {
+    "titre_page": "Izenzo | AfricanS",
+    "meta_description": "Thola imizamo yethu yase-Afrika",
+    "titre": "Izenzo",
+    "sous_titre": "Imizamo yase-Afrika",
+    "accroche": "Izinsika ezine zokuzibophezela",
+    "bientot": "Kuyeza maduze",
+    "cartes": {
+      "c1": {
+        "titre": "Amasiko nentuthuko",
+        "description": "Ukuqhakambisa nokukhuthaza ingcebo yamasiko ase-Afrika njengenjini yentuthuko."
+      },
+      "c2": {
+        "titre": "Imvelo nesimo sezulu",
+        "description": "Ukusebenzisa izixazululo eziqhubekayo zokulondoloza imvelo yase-Afrika."
+      },
+      "c3": {
+        "titre": "Imfundo nokuqeqeshwa",
+        "description": "Ukuqinisa amakhono ngokufinyelela emfundweni esezingeni eliphezulu kubo bonke."
+      },
+      "c4": {
+        "titre": "Ukuhlanganiswa nemakethe yase-Afrika",
+        "description": "Ukukhuthaza ukubambisana kwezomnotho nobunye bezimakethe kulo lonke izwekazi."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Ubuchwepheshe babahlala phesheya",
+      "opportunites": "Amathuba e-Afrika",
+      "sabbatiques": "Ukushintshana kwe-sabbatical"
+    },
+    "titre_page": "Ukukhuthaza Izindinganiso Zase-Afrika | AfricanS",
+    "meta_description": "Thola izindinganiso zase-Afrika nezabadabuka e-Afrika nge-ForAfrica, Afrocult ne-Afromarket",
+    "titre": "Ukukhuthaza Izindinganiso",
+    "sous_titre": "Izindinganiso zase-Afrika nezabadabuka e-Afrika",
+    "accroche": "Izindlela ezintathu zokuphilisa ifa lethu",
+    "aussi": "Okunye ku-Africa-culture",
+    "cartes": {
+      "c1": "Inkundla yezindinganiso zase-Afrika nezabadabuka e-Afrika yokukhuthaza ifa lethu lamasiko.",
+      "c2": "Hlola ingcebo yamasiko ase-Afrika nawabadabuka e-Afrika ngezinhlelo zethu zamasiko.",
+      "c3": "Thola ubuciko bezandla, ukudla kwendabuko nemikhiqizo yangempela yezwekazi lase-Afrika."
+    }
+  }
+}

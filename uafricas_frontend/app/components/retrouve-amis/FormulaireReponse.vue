@@ -124,7 +124,7 @@ const fermer = () => {
 
       <div class="bg-af-chocolat/5 border border-af-chocolat/20 rounded-lg p-3">
         <p class="text-af-chocolat text-sm">
-          <font-awesome-icon :icon="['fas', 'circle-info']" class="mr-1" />
+          <font-awesome-icon :icon="['fas', 'circle-info']" class="me-1" />
           {{ t('amis.reponse.info') }}
         </p>
       </div>

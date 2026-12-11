@@ -27,7 +27,7 @@
            Le bandeau dégradé orange→vert qui coiffait cette carte est retiré :
            il n'appartient à aucun jeton de la refonte, et il ne servait que de
            support à un avatar posé à cheval dessus. -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-left">
+      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-start">
         <!-- La photo se change au survol de l'avatar. `focus-within` est
              indispensable : sans lui, le bouton reste invisible pour qui
              navigue au clavier, et donc inatteignable. -->
@@ -374,7 +374,7 @@
                     />
                     <span class="font-medium text-af-corps">{{ p.nom }}</span>
                     <span v-if="p.ville" class="text-af-atone-2">- {{ p.ville }}</span>
-                    <span v-if="p.periode_debut" class="text-af-atone-2 ml-auto text-xs">
+                    <span v-if="p.periode_debut" class="text-af-atone-2 ms-auto text-xs">
                       {{ p.periode_debut }}{{ p.periode_fin ? ` - ${p.periode_fin}` : '' }}
                     </span>
                   </div>
@@ -780,7 +780,7 @@
               v-for="tab in groupe.onglets"
               :key="tab.id"
               type="button"
-              class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px]/[1.4] transition"
+              class="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-start text-[14px]/[1.4] transition"
               :class="ongletActif === tab.id
                 ? 'bg-af-chocolat/15 font-bold text-af-chocolat'
                 : 'text-af-corps hover:bg-af-chocolat/[0.07]'"
@@ -792,7 +792,7 @@
               <!-- Combien de supports on détient, lisible sans ouvrir la section -->
               <span
                 v-if="tab.id === 'mes-supports' && nombreSupports > 0"
-                class="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-af-chocolat px-1.5 text-[11px] font-bold text-white"
+                class="ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-af-chocolat px-1.5 text-[11px] font-bold text-white"
               >
                 {{ nombreSupports }}
               </span>

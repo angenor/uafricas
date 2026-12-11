@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Yiyloo cuuɗi defte amen numerik e cuuɗi defte aadee Afirkankooje",
+    "accroche": "Yiyloo cuuɗi defte amen numerik e cuuɗi defte aadee Afirkankooje",
+    "explorer": "Yiylo →",
+    "numerique": {
+      "alt": "Suudu defte numerik",
+      "badge": "Numerik",
+      "titre": "Suudu Defte Numerik",
+      "texte": "Heɓee ujunaaje defte, binndanɗe e dokimaaji Afirkankooji. Ndonaandi pinal mon ina ɓadii on.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Dokimaaji"
+    },
+    "humaine": {
+      "alt": "Suudu defte aadee",
+      "badge": "Aadee",
+      "titre": "Cuuɗi Defte Aadee",
+      "texte": "Hawree yimɓe-defte, senndoɗon daarooje wuuruɗe. Pinal aadee ina woni e hakkunde ganndal.",
+      "tag_temoignages": "Seedeeji",
+      "tag_partages": "Senndi"
+    },
+    "stats": {
+      "documents": "Dokimaaji Ngoodɗi",
+      "personnes_livres": "Yimɓe-Defte",
+      "territoires": "Leyɗe Ngoodɗe",
+      "contenu": "Loowdi Afirkankoori"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica : Suudu defte numerik | AfricanS",
+    "meta_description": "Heɓee ujunaaje defte e dokimaaji Afirkankooji.",
+    "sous_titre": "Ganndal fof e dow Afirik, ina ɓadii on",
+    "aide": "Ko woni Librafrica ?",
+    "deposer": "Waɗ dokimaa",
+    "rechercher_sr": "Yiylo dokimaa",
+    "recherche_placeholder": "Tiitoonde, binndoowo, konngol yiylorgol…",
+    "cliquer_consulter": "Ñoƴƴu ngam ndaarde",
+    "lecture_seule": "Jangugol tan",
+    "telechargeable": "Ina jippinee",
+    "aucun_document": "Alaa dokimaa tawaa",
+    "aucun_document_aide": "Eto konngol yiylorgol goo maa sifaa dokimaa goo.",
+    "contribuer_titre": "Wallit",
+    "contribuer_texte": "Memuwaar, teese, rapoor, ndaartol maa bayyinal : waɗee golle mon ngam ɓe heewɓe heɓa ɗe.",
+    "erreur_creation": "Juumre waɗii e tagugol dokimaa."
+  },
+  "types_document": {
+    "livre": "Deftere",
+    "article_revue": "Binndanɗe jaaynde",
+    "rapport": "Rapoor",
+    "roman": "Daartol",
+    "these": "Teese",
+    "memoire": "Memuwaar",
+    "autre": "Goo"
+  },
+  "rapports": {
+    "auteur": "Binndoowo",
+    "co_auteur": "Kawtal binndoowo",
+    "aucun": "Alaa"
+  },
+  "depot": {
+    "titre": "Waɗ dokimaa",
+    "sous_titre": "Daawal {n} e {total} : {etape}",
+    "etapes_aria": "Daawe waɗgol",
+    "utilisateur": "Kuutoroowo",
+    "etapes": {
+      "document": "Dokimaa",
+      "classement": "Fawongol",
+      "auteur": "Binndoowo"
+    },
+    "champs": {
+      "titre": "Tiitoonde dokimaa *",
+      "titre_placeholder": "Winndu tiitoonde",
+      "description": "Sifaa *",
+      "description_placeholder": "Sifo ko woni e dokimaa",
+      "pdf": "Dokimaa PDF *",
+      "televerser": "Ñoƴƴu ngam ƴettinde",
+      "couverture": "Foto kuɓtu",
+      "facultative": "Suɓaade",
+      "type": "Sifaa dokimaa *",
+      "type_choisir": "Suɓo sifaa",
+      "acces": "Naatgol *",
+      "acces_choisir": "Suɓo sifaa naatgol",
+      "date": "Ñalnde bayyingol *",
+      "auteur": "Kabaruuji binndoowo *",
+      "auteur_placeholder": "Daartol nguurndam e kabaruuji binndoowo",
+      "rapport": "Jokkondiral mon e dokimaa",
+      "rapport_choisir": "Suɓo jokkondiral mon",
+      "consentement": "Miin {nom}, mi jaɓii yaajnugol bayyinal ngal."
+    },
+    "manques": {
+      "titre": "Tiitoonde dokimaa ina waɗi.",
+      "description": "Sifaa ina waɗi.",
+      "pdf": "Dokimaa PDF ina waɗi.",
+      "type": "Suɓee sifaa dokimaa.",
+      "acces": "Suɓee sifaa naatgol.",
+      "date": "Ñalnde bayyingol ina waɗi.",
+      "auteur": "Kabaruuji binndoowo ina waɗi.",
+      "consentement": "Ina haani on jaɓa yaajnugol bayyinal ngal."
+    },
+    "envoi_en_cours": "Ina nelda…",
+    "deposer": "Waɗ"
+  },
+  "humaine": {
+    "titre_page": "Humantech : Cuuɗi defte aadee | AfricanS",
+    "meta_description": "Anndee yimɓe-defte, senndoɗon daarooje wuuruɗe.",
+    "sous_titre": "Hawrude e ɓe njogii jaŋtol kontinan oo",
+    "aide": "Ko woni Humantech ?",
+    "devenir": "Wonu suudu defte aadee",
+    "statut": {
+      "en_attente_titre": "Ɗaɓɓitannde mon ina ndaaree",
+      "en_attente_texte": "Neldaama {date}, toppitiiɗo maa waɗ nde ko ɓooyaa.",
+      "valide_titre": "On suudu defte aadee",
+      "valide_texte": "Winndito mon jaɓaama. Porfil mon ina yiyoo e limto ɗo ley.",
+      "rejete_titre": "Ɗaɓɓitannde mon jaɓaaka",
+      "rejete_texte": "Mbaawon neldude ɗaɓɓitannde keso."
+    },
+    "rechercher_sr": "Yiylo neɗɗo ganndo",
+    "recherche_placeholder": "Innde, fannu ganndal, konngol yiylorgol…",
+    "voir_profil": "Ndaar porfil",
+    "aucune": "Alaa suudu defte aadee tawaa",
+    "aucune_aide": "Eto konngol yiylorgol goo maa fannu ganndal goo.",
+    "transmettre_titre": "Jannginde",
+    "transmettre_texte": "Mawɗo, gawlo, ganndo, seede daartol : hollee ko njiɗɗon jannginde, tawtoɗon limto yimɓe annduɓe.",
+    "inscription": {
+      "sous_titre": "Toppitiiɗo maa ndaaru ɗaɓɓitannde mon.",
+      "connexion": "Naatee ngam neldude ɗaɓɓitannde mon.",
+      "fonction": "Golle / Ngonka golle",
+      "fonction_placeholder": "Misal : gawlo e taalotooɗo, antoropolog, jannginoowo…",
+      "territoire": "Leydi iwdi",
+      "territoire_choisir": "Suɓo leydi",
+      "biographie": "Daartol nguurndam",
+      "biographie_placeholder": "Sifee laawol mon, ganndal mon e ko njiɗɗon senndude…",
+      "biographie_aide": "{n} / {min} alkule ko famɗi fof",
+      "specialites": "Fannuuji ganndal",
+      "en_cours": "Ina winnda…",
+      "valider": "Jaɓ winndito am",
+      "erreur": "Juumre waɗii e winndito."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Mi yiɗaa",
+    "recommander": "Wasiyo",
+    "recommande": "Wasiyaama",
+    "connexion": "Naatee ngam yiɗde, haalande maa wasiyaade suudu defte aadee nde.",
+    "recommandations": "Wasiyaaji ({n})",
+    "commentaires": "Haalaaji ({n})",
+    "commentaire_placeholder": "Senndee ko njiɗɗon e suudu defte aadee nde…",
+    "aucun_commentaire": "Alaa haalaare tawo.",
+    "recommander_nom": "Wasiyo {nom}",
+    "temoignage_aide": "Ɓeydee seedeeji (suɓaade) ngam semmbinde wasiyaare mon.",
+    "temoignage_placeholder": "Misal : Hawrannde mawnde, wasiyaaji tedduɗi…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Ko mbaawuɗon waɗde ɗoon",
+    "outils_titre": "Kuutorɗe ɗe ngoodanaa on",
+    "objectif_titre": "Faandaare amen",
+    "compris": "Mi faami",
+    "humantech": {
+      "intro": "E Afirik, ina wiee mawɗo maayɗo ko suudu defte sumnde. {marque} ina jokkondira ɓe njogii ganndal : mawɓe, awluɓe, annduɓe, seedeeji daartol, e ɓe njiɗi ekkitaade. Ɗoo, defte ndokketaake : ina {ecoute}, ina rennda pinal nguurndam mum'en, ina hayna jaŋtol kontinan oo e janane mum ina wuuri.",
+      "ecoute": "heɗitoo yimɓe",
+      "objectif": "Reende ndonaandi pinal Afirik wuurndi, jannginde ganndal e pinal tigi, e hokkude ɓe njogii jaŋtol ngol darnde mum'en fof.",
+      "fonctionnalites": {
+        "devenir_titre": "Wonu suudu defte aadee",
+        "devenir_texte": "Taguɗon porfil mon, hollon fannuuji e pinal ɗi njiɗɗon jannginde.",
+        "profils_titre": "Ndaar porfiluuji",
+        "profils_texte": "Ndaaree daaruuji nguurndam, fannuuji ganndal yimɓe amen annduɓe.",
+        "rechercher_titre": "Yiylo neɗɗo ganndo",
+        "rechercher_texte": "Tawee neɗɗo moƴƴo e ballal yiylorgol e suɓe fannu ganndal.",
+        "reagir_titre": "Jaabo & wasiyo",
+        "reagir_texte": "Yiɗee, haalanee, wasiyee yimɓe annduɓe ɓe ganndal mum'en weltini on."
+      },
+      "outils": {
+        "repertoire": "Limto yimɓe annduɓe",
+        "recherche": "Yiylorgol e fannu ganndal",
+        "reactions": "Jaabawuuji & wasiyaaji"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} ina rennda golle yeeseɗinooje ganndal e dow Afirik : memuwaar, teese, ndaartooji, rapooruuji e bayyinaaje. Miijo oo ina weeɓi : waɗde kuutorɗe ɗee {faciles}, ngam njiylaw Afirkankoore e dow Afirik nafa ɓe heewɓe.",
+      "faciles": "ɗe weeɓi tawde, jangude e jippinde",
+      "objectif": "Yaajnude naatgol e ganndal, teddinde njiylaw Afirkankoore e dow Afirik, e yaajnude ganndal tedduɗo e golle seedeeji.",
+      "fonctionnalites": {
+        "publier_titre": "Bayyin golle mon",
+        "publier_texte": "Waɗee memuwaar, teese, rapooruuji, ndaartooji e binndanɗe e kabaruuji binndoowo.",
+        "lire_titre": "Jangu e enternet",
+        "lire_texte": "Ndaaree dokimaaji e nder nawigateer mon, tawa on aafaaki hay huunde.",
+        "rechercher_titre": "Yiylo e weeɓal",
+        "rechercher_texte": "Tawee kuutorgal moƴƴal e ballal yiylorgol e tiitoonde e suɓo sifaa dokimaa.",
+        "telecharger_titre": "Jippin",
+        "telecharger_texte": "Heɓee fiiseeji so binndoowo yamirii."
+      },
+      "outils": {
+        "bibliotheque": "Suudu defte numerik",
+        "moteur": "Masiŋ yiylorgol",
+        "lecture": "Jangugol e enternet",
+        "telechargement": "Jippingol reenaangol",
+        "gestion": "Jiilgol dokimaaji"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Juumre reseau",
+    "chargement_livres": "Juumre waɗii e loowgol defte",
+    "livre_introuvable": "Deftere tawaaka",
+    "creation_livre": "Juumre waɗii e tagugol deftere",
+    "chargement_biblios": "Juumre waɗii e loowgol cuuɗi defte aadee",
+    "biblio_introuvable": "Suudu defte aadee tawaaka",
+    "inscription": "Juumre waɗii e winndito",
+    "authentification": "Naatgol ina waɗi",
+    "chargement_specialites": "Juumre waɗii e loowgol fannuuji ganndal",
+    "generique": "Juumre"
+  }
+}

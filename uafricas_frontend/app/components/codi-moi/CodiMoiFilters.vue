@@ -11,7 +11,7 @@
           :value="searchKeywords"
           @input="emit('update:searchKeywords', ($event.target as HTMLInputElement).value)"
           type="text"
-          class="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all"
+          class="w-full ps-9 pe-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all"
           :placeholder="t('codimoi.filtres.recherche_placeholder')"
         />
       </div>
@@ -27,7 +27,7 @@
       </select>
 
       <!-- Catégories en pills compactes -->
-      <div class="flex flex-wrap gap-1.5 sm:border-l sm:border-gray-200 sm:pl-2">
+      <div class="flex flex-wrap gap-1.5 sm:border-s sm:border-gray-200 sm:ps-2">
         <button
           v-for="category in CATEGORIES_POST"
           :key="category.value"
@@ -39,7 +39,7 @@
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
           "
         >
-          <font-awesome-icon :icon="category.icon" class="mr-1" />
+          <font-awesome-icon :icon="category.icon" class="me-1" />
           {{ t(category.cle) }}
         </button>
       </div>

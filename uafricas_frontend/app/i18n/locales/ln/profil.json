@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Moyebi",
+    "biblio": "Bibliotɛki ya bato"
+  },
+  "champ": {
+    "non_renseigne": "Ekomami te"
+  },
+  "partager": {
+    "titre": "Kokabola profil oyo",
+    "succes": "Profil oyo emonanaka sikoyo na lokasa ya Bopanzi.",
+    "texte": "Bozali kokabola profil ya {nom} na efelo ya lisanga."
+  },
+  "signaler": {
+    "titre": "Kofunda profil oyo",
+    "texte": "Bozali kofunda profil ya {nom} epai ya ekipi ya bokengeli.",
+    "motifs": {
+      "faux_profil": "Profil ya lokuta",
+      "arnaque": "Bokosi / moyibi",
+      "usurpation": "Kozwa bomoto ya moto mosusu",
+      "harcelement": "Konyokola",
+      "contenu_abusif": "Makambo ya mabe to oyo ebongi te",
+      "autre": "Mosusu"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Buku ya basangani | AfricanS",
+    "description_page": "Bomona basangani nyonso oyo bamikomisi na AfricanS.",
+    "titre": "Lisanga",
+    "sous_titre": "Bayebi, bibliotɛki ya bato mpe bato oyo balingaka bokoli ya kowumela ya Afrika",
+    "types": {
+      "tous": "Basangani nyonso",
+      "experts": "Bayebi",
+      "biblio": "Bibliotɛki ya bato"
+    },
+    "membres_inscrits": "mosangani moko te amikomisi | mosangani {n} amikomisi | basangani {n} bamikomisi",
+    "mon_profil": "Profil na ngai",
+    "afficher_plus": "Komonisa basangani mingi",
+    "tout_vu": "Bomoni mosangani. | Bomoni mosangani. | Bomoni basangani {n} nyonso.",
+    "affiches_sur": "mosangani moko te amonisami na {total}. | mosangani {n} amonisami na {total}. | basangani {n} bamonisami na {total}.",
+    "vide_aucun": "Mosangani moko te amikomisi naino",
+    "vide_filtre": "Mosangani moko te akokani na maponi na bino",
+    "recherche_placeholder": "Kombo, mosala, engumba…",
+    "filtres": "Maponi",
+    "statistiques": "Mitango",
+    "stat_membres": "Basangani",
+    "stat_affiches": "Bamonisami"
+  },
+  "fiche": {
+    "erreur_partage": "Libunga na ntango ya kokabola. Bomeka lisusu.",
+    "deja_signale": "Bosilaki kofunda profil oyo.",
+    "signalement_pris": "Matondi, bofundi na bino endimami.",
+    "erreur_signalement": "Libunga na ntango ya kofunda. Bomeka lisusu.",
+    "onglets": {
+      "apropos": "Na ntina na ye",
+      "expertise": "Boyebi"
+    },
+    "titre_page_defaut": "Profil | AfricanS",
+    "profil": "Profil",
+    "modifier_mon_profil": "Kobongola profil na ngai",
+    "introuvable": "Profil emonani te",
+    "introuvable_texte": "Profil oyo ezali te to emonanaka te na miso ya bato nyonso.",
+    "retour_annuaire": "Kozonga na buku ya basangani",
+    "membre_depuis": "Mosangani banda {date}",
+    "bio_vide_moi": "Bokomi naino lisolo ya bomoi na bino te.",
+    "bio_vide": "Lisolo ya bomoi ezali te.",
+    "completer": "Kokokisa profil na ngai",
+    "domaines_expertise": "Bitape ya boyebi",
+    "profil_expert": "Profil ya moyebi",
+    "domaine": "Etape",
+    "experience": "Mayele ya mosala",
+    "annees": "mobu {n} | mobu {n} | mibu {n}",
+    "biographie": "Lisolo ya bomoi",
+    "situation_pro": "Ezalela ya mosala",
+    "portfolio": "Portfolio",
+    "apercu_moi": "Tala fiche na bino ndenge basangani mosusu bamonaka yango.",
+    "entrer_contact": "Kokutana na ye",
+    "envoyer_message": "Kotinda nsango",
+    "proposer_rdv": "Kopendekisa likita",
+    "connexion_pour_echanger": "Bokota mpo na kosolola na mosangani oyo.",
+    "amis_requis": "Esengeli bozala baninga mpo na kotinda nsango.",
+    "actions": "Misala",
+    "profil_signale": "Profil efundami"
+  },
+  "compte": {
+    "erreur_chargement": "Libunga na ntango ya kozwa profil",
+    "erreur_reseau": "Libunga ya rezo",
+    "erreur_modification": "Libunga na ntango ya kobongola profil",
+    "profil_modifie": "Profil ebongolami malamu",
+    "erreur_photo": "Libunga na ntango ya kotinda foto",
+    "photo_modifiee": "Foto ebongolami malamu",
+    "erreur_mot_de_passe": "Libunga na ntango ya kobongola liloba ya sekele",
+    "mot_de_passe_modifie": "Liloba ya sekele ebongolami malamu"
+  }
+}

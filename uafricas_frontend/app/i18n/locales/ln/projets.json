@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Bobakisa mbongo na mikolo ekoya ya Afrika",
+    "titre": "Misala ya bokoli",
+    "sous_titre": "Boyeba misala ya sika mpe bosalisa na bokoli ya seko ya kontina ya Afrika"
+  },
+  "carte": {
+    "debut": "Ebandeli : {date}",
+    "non_specifie": "Elakisami te"
+  },
+  "statuts": {
+    "valide": "Endimami",
+    "en_cours": "Ezali kosalema",
+    "termine": "Esili",
+    "soumis": "Etindami",
+    "brouillon": "Ebandeli ya likomi",
+    "rejete": "Eboyami"
+  },
+  "devises": {
+    "xof": "XOF (FCFA ya Wɛsti)",
+    "xaf": "XAF (FCFA ya Katikati)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Maponi",
+    "appliquer": "Kosalela maponi",
+    "reinitialiser_filtres": "Kozongisa maponi",
+    "budget_max": "Mbongo ya likolo koleka",
+    "duree": "Ntango ya mosala",
+    "trier_par": "Kotandika na",
+    "tous_territoires": "Bituka nyonso",
+    "budgets": {
+      "tous": "Mbongo nyonso",
+      "moins_1m": "Na nse ya milio 1 XOF",
+      "moins_5m": "Na nse ya milio 5 XOF",
+      "moins_10m": "Na nse ya milio 10 XOF",
+      "moins_50m": "Na nse ya milio 50 XOF",
+      "moins_100m": "Na nse ya milio 100 XOF"
+    },
+    "durees": {
+      "toutes": "Ntango nyonso",
+      "court": "Ntango mokuse (< sanza 6)",
+      "moyen": "Ntango ya katikati (sanza 6-24)",
+      "long": "Ntango molai (> sanza 24)"
+    },
+    "tri": {
+      "recent": "Oyo ya sika",
+      "titre": "Na molongo ya alfabe (A-Z)",
+      "cout_asc": "Mbongo ekobata",
+      "cout_desc": "Mbongo ekokita"
+    }
+  },
+  "statistiques": {
+    "titre": "Mitango",
+    "total_projets": "Misala nyonso",
+    "resultats_filtres": "Mbano ya maponi",
+    "resultats": "Mbano",
+    "projets": "Misala",
+    "projets_au_total": "Misala nyonso",
+    "projets_valides": "Misala endimami",
+    "valides": "Endimami",
+    "en_cours": "Ezali kosalema",
+    "termines": "Esili"
+  },
+  "recherche": {
+    "libelle": "Koluka mosala",
+    "placeholder": "Nkombo, mokambi, liloba ya ntina…",
+    "placeholder_court": "Koluka mosala..."
+  },
+  "pagination": {
+    "precedente": "Lokasa oyo eleki",
+    "suivante": "Lokasa oyo elandi"
+  },
+  "financer": {
+    "titre": "Kofuta mosala",
+    "meta_titre": "Kofuta mosala | AfricanS",
+    "meta_description": "Boyeba misala ya sika ya bokoli na Afrika mpe bosalisa na kofuta yango.",
+    "compteur": "mosala {n} | mosala {n} | misala {n}",
+    "soumettre_mon_projet": "Kotinda mosala na ngai",
+    "vide_filtre_titre": "Mosala moko te ekokani na maponi na bino",
+    "vide_titre": "Mosala moko te epanzami mpo na sikoyo",
+    "vide_filtre_texte": "Bomeka kobongola maponi na bino to botala maponi mosusu.",
+    "vide_texte": "Bozala bato ya liboso ya kotinda mosala na bino.",
+    "rail_titre": "Bozali na mosala moko?",
+    "rail_texte": "Botinda yango mpe bozwa lisalisi ya lisanga na biso ya babakisi mbongo mpe ya baninga ya mosala ya Afrika."
+  },
+  "soumettre": {
+    "titre": "Kotinda mosala",
+    "sous_titre": "Bolakisa mosala na bino ya bokoli mpe bozwa lisalisi ya lisanga na biso ya babakisi mbongo mpe ya baninga ya mosala ya Afrika",
+    "meta_titre": "Kotinda mosala | AfricanS",
+    "meta_description": "Botinda mosala na bino ya bokoli ya Afrika mpe bozwa lisalisi ya lisanga na biso.",
+    "etape_sur": "Eteni {n} na {total}",
+    "etapes_aria": "Biteni ya formilɛ",
+    "etapes": {
+      "projet": {
+        "titre": "Mosala",
+        "resume": "Nkombo, ndimbola, mikano, elilingi"
+      },
+      "porteur": {
+        "titre": "Mokambi",
+        "resume": "Ebongiseli, esika, boyokani"
+      },
+      "budget": {
+        "titre": "Mbongo mpe manaka",
+        "resume": "Ntalo, mbongo, ntango, dati"
+      },
+      "detail": {
+        "titre": "Makambo na mozindo",
+        "resume": "Mbano, misala, makama"
+      }
+    },
+    "succes_titre": "Mosala etindami",
+    "succes_texte": "Ekip na biso ekotala yango liboso ya kopanza. Bokoyebisama mokano.",
+    "voir_projets": "Komona misala",
+    "soumettre_autre": "Kotinda mosala mosusu",
+    "brouillon_retrouve": "Makomi na bino ya liboso emonani. Kasi bosengeli kopona lisusu elilingi ya ebandeli.",
+    "repartir_zero": "Kobanda lisusu",
+    "masquer_message": "Kolongola nsango oyo",
+    "etape_projet_aide": "Kaka bisika misato ya eteni oyo nde esengeli. Oyo etikali ekoki kokokisama na nsima.",
+    "etape_porteur_aide": "Nani azali mokambi ya mosala, esika nini, mpe ndenge nini kozwa bino.",
+    "etape_budget_aide": "Ntalo ya mosala, mpe ntango nini ekosalema.",
+    "etape_detail_aide": "Oyo bozali kozela, ndenge bokosala mpo na kokoma, mpe oyo ekoki kopekisa yango.",
+    "champs": {
+      "titre": "Nkombo ya mosala *",
+      "titre_placeholder": "Ndakisa : kotonga ndako ya mateya ya numerique",
+      "description": "Ndimbola ya mosala *",
+      "description_placeholder": "Likambo, bosenga oyo emonani, lolenge ya kosala…",
+      "objectifs": "Mikano ya mosala *",
+      "objectif_n": "Mokano {n}",
+      "retirer_objectif": "Kolongola mokano {n}",
+      "ajouter_objectif": "Kobakisa mokano",
+      "couverture": "Elilingi ya ebandeli",
+      "couverture_apercu": "Kotala elilingi ya ebandeli",
+      "retirer_image": "Kolongola elilingi",
+      "couverture_taille": "5 Mo kaka.",
+      "nom_organisation": "Nkombo ya ebongiseli",
+      "nom_organisation_placeholder": "Ndakisa : ONG Bokoli ya Seko ya Afrika",
+      "description_organisation": "Ndimbola ya ebongiseli",
+      "description_organisation_placeholder": "Bolakisa ebongiseli na bino na mokuse…",
+      "site_web": "Site web",
+      "choisir_territoire": "Kopona etuka",
+      "ville": "Engumba",
+      "ville_placeholder": "Ndakisa : Dakar",
+      "courriel": "E-mail ya boyokani",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Telefone",
+      "cout_total": "Ntalo nyonso oyo ekanisami",
+      "cout_total_placeholder": "Ndakisa : 5000000",
+      "devise": "Lolenge ya mbongo",
+      "choisir_duree": "Kopona ntango",
+      "date_debut": "Dati ya ebandeli oyo bolingi",
+      "resultats": "Mbano oyo ezelami",
+      "resultats_placeholder": "Mbongwana nini ya solo mosala oyo ekobimisa?",
+      "activites": "Misala oyo ebongisami",
+      "activites_placeholder": "Misala minene oyo ekanisami.",
+      "echeanciers": "Manaka ya ntango",
+      "echeanciers_placeholder": "Biteni ya ntina mpe badati na yango.",
+      "autonomisation": "Lisalisi mpo na komikamba",
+      "autonomisation_placeholder": "Ndenge nini mosala ekosalisa bato bazwi lisalisi bamikamba bango moko?",
+      "risques": "Mikakatano mpe makama",
+      "risques_placeholder": "Oyo ekoki kobebisa mosala, mpe ndenge nini bozali komibongisa."
+    },
+    "duree_mois": "sanza {n} | sanza {n}",
+    "duree_mois_5ans": "sanza {n} (mibu 5)",
+    "soumettre_maintenant": "Kotinda sikoyo",
+    "soumission_en_cours": "Ezali kotindama…",
+    "soumettre_projet": "Kotinda mosala",
+    "progression": "Bokoli",
+    "bon_a_savoir": {
+      "titre": "Malamu koyeba",
+      "exiges": "Kaka nkombo, ndimbola mpe mokano moko nde esengeli. Bokoki kotinda soki bokokisi yango.",
+      "examen": "Ekip ekotala mosala na bino liboso ya kopanza yango.",
+      "brouillon": "Makomi na bino ebombami na esaleli oyo soki bobimi na lokasa. Elilingi ya ebandeli ebombamaka te."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Elilingi esengeli koleka 5 Mo te.",
+      "soumission_projet": "Libunga moko esalemi na kotinda mosala.",
+      "soumission": "Libunga moko esalemi na kotinda."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Kokoma moninga ya mosala - AfricanS",
+    "meta_description": "Bokoma moninga ya mosala ya AfricanS mpe bosalisa na bokoli ya seko ya kontina ya Afrika.",
+    "hero": {
+      "badge": "Bosangana na reso na biso",
+      "titre": "Kokoma moninga ya mosala",
+      "sous_titre": "Bosangana na reso ya AfricanS mpe bosalisa na bokoli ya seko ya kontina ya Afrika na kokomaka moninga ya mosala ya plateforme na biso."
+    },
+    "form": {
+      "titre": "Bosenga ya boyokani ya mosala",
+      "intro": "Botondisa formilɛ oyo mpo na kotinda bosenga na bino ya boyokani ya mosala na AfricanS.",
+      "champs_obligatoires": "Bisika oyo ezali na {etoile} esengeli.",
+      "succes": "Bosenga na bino ya boyokani ya mosala etindami malamu! Ekip na biso ekotala yango.",
+      "type_partenariat": "Lolenge ya boyokani",
+      "motivation": "Ntina / Ndimbola ya boyokani",
+      "motivation_placeholder": "Bolimbola ntina na bino mpe oyo bolingi komema lokola moninga ya mosala...",
+      "infos_organisation": "Sango ya ebongiseli",
+      "nom_organisation": "Nkombo ya ebongiseli",
+      "type_organisation": "Lolenge ya ebongiseli",
+      "choisir_type": "Kopona lolenge",
+      "description_organisation_placeholder": "Bolakisa na mokuse ebongiseli na bino, misala na yango mpe oyo esili kosala...",
+      "numero_registre": "Nimero ya buku ya mombongo (RCCM)",
+      "localisation": "Esika",
+      "ville_placeholder": "Ndakisa: Abidjan",
+      "adresse": "Adrɛsi mobimba",
+      "adresse_placeholder": "Ndakisa: Plateau, Rue du Commerce, Immeuble Alpha, etazi ya 3",
+      "email": "E-mail ya ebongiseli",
+      "documents": "Mikanda",
+      "logo": "Logo ya ebongiseli (5 Mo kaka)",
+      "logo_apercu": "Kotala logo",
+      "retirer_logo": "Kolongola logo",
+      "document_legal": "Mokanda ya mibeko : PDF (10 Mo kaka)",
+      "retirer_document": "Kolongola mokanda",
+      "soumettre": "Kotinda bosenga",
+      "numero_registre_placeholder": "Ndakisa : RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Sponsor",
+        "description": "Lisalisi ya mbongo mpo na mabongisi mpe misala ya plateforme"
+      },
+      "contributeur": {
+        "label": "Mosalisi",
+        "description": "Lisalisi na biloko, mayele to misala"
+      },
+      "associe": {
+        "label": "Moninga ya mosala",
+        "description": "Mosala elongo na misala oyo tozali na yango elongo"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Kompanyi",
+      "association": "Lisanga",
+      "cooperative": "Kooperativ"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Logo esengeli koleka 5 Mo te.",
+      "document_trop_lourd": "Mokanda esengeli koleka 10 Mo te.",
+      "soumission_demande": "Libunga moko esalemi na kotinda bosenga na bino."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Kolya mbongo ya bato (corruption)",
+      "service_public_defaillant": "Mosala ya leta ezali malamu te",
+      "infrastructure_degradee": "Bisaleli ya ekolo ebebi",
+      "acces_services_limite": "Kozwa misala ya leta ezali mpasi",
+      "insalubrite": "Bosoto",
+      "probleme_securite": "Bokengi",
+      "autre": "Mosusu"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Boyangeli",
+      "education_formation": "Boteyi",
+      "sante_publique": "Bokolongonu",
+      "emploi_jeunes": "Mosala ya bilenge",
+      "environnement": "Zingazinga",
+      "transport": "Bomemi bato",
+      "union_africains": "Bomoko ya Baafrika",
+      "infrastructures": "Bisaleli ya ekolo",
+      "retour_cerveaux": "Bozongi ya bato ya mayele",
+      "union_diaspora": "Bomoko ya diaspora",
+      "lutte_corruption": "Bitumba na kolya mbongo ya bato",
+      "urbanisation_durable": "Botongi bingumba ya seko",
+      "acces_energie": "Kozwa kurant",
+      "autre": "Mosusu"
+    }
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Ko woni Vidafrica ?",
+    "description": "Vidafrica ina teddina gimi, kilipuuji e filmuuji Afirkankooji, ɓuri fof ɗemɗe ɗe ɓe tagiraa.",
+    "filtres": "Suɓe",
+    "langues": "Ɗemɗe",
+    "pagination": "Hellooji widewooji",
+    "recherche_placeholder": "Tiitoonde, artist, film…",
+    "titre_page": "Vidafrica : widewooji e binndi les e ɗemɗe Afirkankooje {'|'} AfricanS",
+    "total": "alaa widewo | {n} widewo | {n} widewooji",
+    "toutes_langues": "Ɗemɗe fof",
+    "vide": "Alaa widewo tawo",
+    "vide_recherche": "Alaa widewo fotondiri e ko njiylotoɗon"
+  },
+  "capture": {
+    "avancer_avant_couper": "Accee widewo oo yaha seeɗa ado on taƴaa binndi les.",
+    "echec_enregistrement": "Dannditaade waawaaki, eto kadi.",
+    "ici": "Ɓeydu binndi les ɗoo",
+    "jusqu_a_la_fin": "Ɓeydu binndi les haa gasa",
+    "passer": "Diw (meere)",
+    "passer_titre": "Alaa haala ɗoo : yaa yeeso tawa a taguaa binndi les",
+    "piste_requise": "Suɓee maa tagee piist waylotooɗo ɗo ley ngam fuɗɗaade ɓeydude binndi les tigi.",
+    "raccourci_couper": "{espace} ngam taƴde",
+    "raccourcis_saisie": "{entree} jaɓ · {echap} firtu",
+    "reecouter": "Heɗito kadi",
+    "reecouter_titre": "Ruttin dañal haa e maande sakkitiinde",
+    "saisie_placeholder": "Winndu binndi les ko yawti…",
+    "secondes": "{n} s",
+    "titre": "E nder dañal",
+    "touche_echap": "Échap",
+    "touche_entree": "Entrée",
+    "valider_continuer": "Jaɓ & jokku"
+  },
+  "contribuer": {
+    "aide_direct": "Fuɗɗinee widewo oo, accon ɗum yaha, taƴon ngam ɓeydude binndi les e pecce fof, waktuuji ina ƴettee e hoore mum.",
+    "aide_karaoke": "Mood tigi oo ina taga binndi les e fecco fof. Ngam karaoke konngol e konngol, laɓɓinee caggal ɗuum e « Winndugol e jungo ».",
+    "aide_manuel": "Winndee fecco fof e waktu fuɗɗoode/gasgol mum, maandinon caggal ɗuum waktu konngol e konngol.",
+    "ajouter_langue": "Ɓeydu ɗemngal",
+    "astuce": "Wasiyaare : waɗee widewo oo e nokku moƴƴo ñoƴƴon {icone} ngam ƴettude waktu (e milisekond).",
+    "aucun_segment": "Alaa fecco tawo.",
+    "aucune_piste": "On ɓeydaani tawo piist e widewo ngo.",
+    "capturer_position": "Ƴettu nokku widewo oo jooni",
+    "choisir_langue": "Suɓo ɗemngal…",
+    "confirmer_suppression_piste": "Momtu piist binndi les ngoo ?",
+    "confirmer_suppression_segment": "Momtu fecco ngoo ?",
+    "confirmer_suppression_timings": "Momtu waktuuji konngi fecco ngoo ?",
+    "debut_ms": "Fuɗɗoode (ms)",
+    "erreurs": {
+      "chargement": "Juumre loowgol",
+      "chevauchement_autre": "Fecco ngoo ina naata e fecco goo.",
+      "chevauchement_existant": "Fecco ngoo ina naata e fecco gooɗo.",
+      "debut_fin": "Fuɗɗoode ina haani famɗude gasgol",
+      "generique": "Juumre",
+      "rafraichissement": "Juumre hesɗitingol"
+    },
+    "etats": {
+      "en_attente": "Ina fadaa jaɓeede",
+      "masque": "Suuɗaama",
+      "publie": "Bayyinaama"
+    },
+    "fin_ms": "Gasgol (ms)",
+    "intro": "Piist mon maa bayyine caggal nde toppitiiɗo jaɓi ɗum ; so bayyinaama, mbaawon peewnude ɗum sahaa fof : ko mbaylɗon ina jaɓee ɗoon e ɗoon.",
+    "marquer_timings": "Maandin waktuuji",
+    "marquer_titre": "Maandin waktuuji konngol e konngol",
+    "nouveau_segment": "Fecco keso",
+    "pas_de_timings": "Alaa waktuuji konngi, ñoƴƴu e {icone} ngam maandinde ɗi",
+    "piste_gelee": "Piist ngoo {etat} : waylotaake kadi.",
+    "remarquer": "Maandin kadi",
+    "saisie_manuelle": "Winndugol e jungo",
+    "segments": "{n} fecco | {n} fecco | {n} pecce",
+    "segments_de": "Pecce, {langue}",
+    "supprimer_piste": "Momtu piist",
+    "supprimer_timings": "Momtu waktuuji",
+    "texte_placeholder": "Misal : Bisimilla e dokimanteer oo",
+    "texte_segment": "Binndi fecco",
+    "titre": "Ɓeydu binndi les"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Jaaboɗon widewooji, senndon ko weltini on e renndo mon.",
+        "titre": "Yiɗ & senndu"
+      },
+      "decouvrir": {
+        "texte": "Yiyloo widewooji e ɗemɗe Afirkankooje e ɓiɓɓe Afirik, e binndi les konngol e konngol.",
+        "titre": "Anndu golle pinal"
+      },
+      "traduire": {
+        "texte": "Ɓeydee binndi les kawtal e gimi, filmuuji e dokimanteeruuji ngam ɗi keɓee e ɗemɗe goɗɗe.",
+        "titre": "Firo & ɓeydu binndi les"
+      }
+    },
+    "intro": "{marque} ina teddina gimi, kilipuuji e filmuuji Afirkankooji, ɓuri fof ɗemɗe ɗe ɓe tagiraa. E ballal binndi les e firo {a_plusieurs}, golle ɗee ina keɓee e kala neɗɗo, ndonaandi pinal amen ina yaha haa caggal keerol mum.",
+    "intro_a_plusieurs": "ɗe yimɓe keewɓe ngaɗi",
+    "objectif_texte": "Jalbinde ɗemɗe Afirkankooje, semmbinde faamondiral hakkunde pinaaɗe, e yeeyde golle widewo e heɗitagol kontinan oo e janane mum.",
+    "objectif_titre": "Faandaare amen",
+    "outils": {
+      "lecteur": "Dañoowo widewo naatnaaɗo",
+      "reactions": "Jaabawuuji & senndugol",
+      "sous_titrage": "Binndi les kawtal"
+    },
+    "outils_titre": "Kuutorɗe ɗe ngoodanaa on",
+    "que_faire": "Ko mbaawuɗon waɗde ɗoon",
+    "sous_titre": "Golle pinal Afirkankooje, ina keɓee e ɗemɗe amen fof"
+  },
+  "erreurs": {
+    "authentification_requise": "Naatgol ina waɗi"
+  },
+  "fil": {
+    "partage_quand": "Senndaama {quand}"
+  },
+  "langues": {
+    "amharique": "Amharik",
+    "anglais": "Engeleere",
+    "arabe": "Aarabeere",
+    "bambara": "Bambara",
+    "espagnol": "Espaañolnkoore",
+    "francais": "Faransiire",
+    "haoussa": "Hawsaare",
+    "lingala": "Lingala",
+    "mandarin": "Sinuwaare (mandarin)",
+    "peul": "Fulfulde",
+    "portugais": "Portigeere",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Muumnu hito",
+    "lecture": "Dañal",
+    "pause": "Darnu",
+    "plein_ecran": "Ekran timmungo",
+    "progression": "Daago yahdu widewo",
+    "quitter_plein_ecran": "Yaltu ekran timmungo",
+    "reactiver_son": "Ruttin hito"
+  },
+  "marquage": {
+    "consigne": "Ñoƴƴu {touche} maa ñoƴƴu butoŋ oo ngam maandinde",
+    "demarrer": "Fuɗɗo",
+    "enregistrer": "Danndu waktuuji",
+    "espace": "Espace",
+    "marquer": "Maandin « {mot} »",
+    "recommencer": "Fuɗɗito",
+    "termine": "Konngi fof maandinaama !"
+  },
+  "partage": {
+    "echec": "Senndugol ngol waawaaki.",
+    "erreur": "Juumre waɗii e senndugol.",
+    "texte_partage": "Anndee {titre} e AfricanS",
+    "titre": "Senndu widewo ngo",
+    "vous_partagez": "Ina on senndoo {titre}."
+  },
+  "presentation": {
+    "compris": "Mi faami",
+    "sous_titre": "Widewooji mon, e ɗemɗe amen fof"
+  },
+  "proposer": {
+    "ajouter_territoire": "Ɓeydu leydi…",
+    "auteur_reel": "Jom golle tigi",
+    "auteur_reel_placeholder": "Innde jom gimol ngol tigi (so ina woodi)",
+    "autre_langue": "Goo (laɓɓin)…",
+    "decharge": "Wonaa miin woni jom gimol ngol, mi naamnotaaki hay hakke e dow mum.",
+    "description_placeholder": "Sifo widewo oo e kuuɓal (suɓaade)",
+    "erreurs": {
+      "decharge_requise": "Ina haani on jaɓa konngol accugol hakkeeji.",
+      "envoi": "Juumre waɗii e nelgol widewo.",
+      "format_video": "Mbaadi widewo moƴƴaani. Mbaadiiji jaɓaaɗi : MP4, WebM.",
+      "format_vignette": "Mbaadi foto pamaro moƴƴaani. Mbaadiiji jaɓaaɗi : JPG, PNG, WebP.",
+      "langue_requise": "Laɓɓinee ɗemngal adiingal widewo oo.",
+      "taille_video": "Fiise widewo oo ɓurii keerol 500 Mo.",
+      "taille_vignette": "Foto pamaro oo ɓurii keerol 5 Mo.",
+      "titre_requis": "Tiitoonde ina waɗi.",
+      "video_requise": "Fiise widewo ina waɗi."
+    },
+    "fichier_video": "Fiise widewo",
+    "fichier_video_aide": "MP4 maa WebM, 500 Mo ɓurata.",
+    "langue_aide": "Ɗemngal ngal haaliraa maa gimiraa e widewo oo.",
+    "langue_initiale": "Ɗemngal adiingal widewo oo",
+    "preciser_langue": "Laɓɓinee ɗemngal widewo oo",
+    "selectionner_langue": "Suɓo ɗemngal…",
+    "succes_texte": "Widewo mon neldaama, maa bayyine caggal nde toppitiiɗo jaɓi ɗum.",
+    "succes_titre": "Widewo neldaama !",
+    "territoires": "Leyɗe",
+    "titre": "Hollu widewo",
+    "titre_placeholder": "Tiitoonde widewo",
+    "vignette": "Foto pamaro",
+    "vignette_aide": "JPG, PNG maa WebP, 5 Mo ɓurata (suɓaade)."
+  },
+  "reactions": {
+    "connectez_vous": "Naatee",
+    "connexion_requise": "{lien} ngam yiɗde maa senndude widewo ngo.",
+    "je_n_aime_pas": "Mi yiɗaa"
+  },
+  "video": {
+    "ajoutee_le": "Ɓeydaama ñalnde",
+    "aucun_enregistre": "Alaa binndi les danndaaɗi e ɗemngal ngal.",
+    "aucun_sous_titre": "Alaa binndi les ngoodɗi tawo.",
+    "auteur": "Jom golle",
+    "catalogue": "Katalog Vidafrica",
+    "connexion_requise": "{lien} ngam hollude widewo maa ɓeydude binndi les.",
+    "erreur_chargement": "Juumre waɗii e loowgol widewo",
+    "fermer_atelier": "Uddu nokku golle",
+    "indisponible": "Widewo oo heɓotaake.",
+    "informations": "Kabaruuji",
+    "introuvable": "Widewo tawaaka",
+    "langue_video": "Ɗemngal widewo",
+    "mention_auteur": "Binndi les ɗi {auteur} holli. Platfoorm oo jogaaki ɗoftaare e goonga firo oo.",
+    "mention_auteur_langue": "Binndi les e {langue} ɗi {auteur} holli. Platfoorm oo jogaaki ɗoftaare e goonga firo oo.",
+    "mention_courtoisie": "Binndi les ɗi ko ballal tan, wonaa golle porfesiyoŋ.",
+    "mention_droits": "Walliyanke oo ina wiya wonaa kanko woni jom golle ɗee, o naamnotaaki hay hakke e dow mum.",
+    "nombre_langues": "{n} ɗemngal | {n} ɗemngal | {n} ɗemɗe",
+    "proposer_sous_titre": "Hollu binndi les",
+    "proposer_sous_titre_long": "Hiɗon anndi ɗemngal widewo ngo ? Hollee binndi les",
+    "retour_catalogue": "Rutto e katalog",
+    "sous_titres": "Binndi les",
+    "sous_titres_enregistres": "Binndi les danndaaɗi"
+  }
+}

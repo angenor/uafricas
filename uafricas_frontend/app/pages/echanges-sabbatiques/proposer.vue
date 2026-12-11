@@ -66,7 +66,7 @@
                     ? 'border-af-vert bg-af-vert/10 text-af-vert'
                     : 'border-af-bordure text-af-atone hover:border-af-chocolat'"
                 >
-                  <font-awesome-icon :icon="`fa-solid fa-${type.icon}`" class="mr-2" />
+                  <font-awesome-icon :icon="`fa-solid fa-${type.icon}`" class="me-2" />
                   {{ t(type.cle) }}
                 </span>
               </label>
@@ -191,7 +191,7 @@
               id="couverture"
               type="file"
               accept="image/*"
-              class="w-full text-[14px]/[1.4] text-af-corps file:mr-4 file:rounded-md file:border-0 file:bg-af-vert file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-white hover:file:opacity-90"
+              class="w-full text-[14px]/[1.4] text-af-corps file:me-4 file:rounded-md file:border-0 file:bg-af-vert file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-white hover:file:opacity-90"
               @change="handleCouvertureChange"
             />
           </div>
@@ -204,7 +204,7 @@
               id="document"
               type="file"
               accept=".pdf"
-              class="w-full text-[14px]/[1.4] text-af-corps file:mr-4 file:rounded-md file:border-0 file:bg-af-chocolat file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-white hover:file:opacity-90"
+              class="w-full text-[14px]/[1.4] text-af-corps file:me-4 file:rounded-md file:border-0 file:bg-af-chocolat file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-white hover:file:opacity-90"
               @change="handleDocumentChange"
             />
           </div>
@@ -231,7 +231,7 @@
                     ? 'border-af-vert bg-af-vert/10 text-af-vert'
                     : 'border-af-bordure text-af-atone hover:border-af-chocolat'"
                 >
-                  <font-awesome-icon :icon="`fa-solid fa-${org.icon}`" class="mr-2" />
+                  <font-awesome-icon :icon="`fa-solid fa-${org.icon}`" class="me-2" />
                   {{ t(org.cle) }}
                 </span>
               </label>
@@ -269,7 +269,7 @@
             v-if="etapeCourante > 0"
             variante="secondaire"
             icone="fa-solid fa-arrow-left"
-            class="ml-auto"
+            class="ms-auto"
             @click="etapeCourante -= 1"
           >
             {{ t('commun.actions.precedent') }}
@@ -278,7 +278,7 @@
           <AfricansBouton
             v-if="etapeCourante < ETAPES.length - 1"
             icone="fa-solid fa-arrow-right"
-            :class="etapeCourante === 0 && 'ml-auto'"
+            :class="etapeCourante === 0 && 'ms-auto'"
             @click="suivant"
           >
             {{ t('commun.actions.suivant') }}

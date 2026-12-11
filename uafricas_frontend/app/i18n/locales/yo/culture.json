@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Ẹ ṣàwárí ọrọ̀ àṣà Áfíríkà àti àwọn àǹfààní àwọn ọmọ Áfíríkà ní òkè òkun",
+    "sous_titre": "Ọrọ̀ àṣà Áfíríkà",
+    "aide": "Kí ni Africa-culture ?",
+    "accroche": "Ẹnu ọ̀nà mẹ́rin sí àwọn àṣà ilẹ̀ ńlá náà"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Ìgbéga Àwọn Ìwà Áfíríkà",
+      "description": "Ìgbéga ogún àṣà Áfíríkà àti ti àwọn ìran Áfíríkà"
+    },
+    "expertise": {
+      "titre": "Ìmọ̀ Àwọn Ọmọ Áfíríkà ní Òkè Òkun",
+      "description": "Ìṣàfihàn òye àti ẹ̀bùn àwọn ọmọ Áfíríkà ní òkè òkun"
+    },
+    "opportunites": {
+      "titre": "Àwọn Àǹfààní ní Áfíríkà",
+      "description": "Àwọn ìwé àlàyé kíkún lórí àwọn àǹfààní ní Áfíríkà"
+    },
+    "sabbatiques": {
+      "titre": "Pàṣípààrọ̀ Ìsinmi Ẹ̀kọ́",
+      "description": "Ètò pàṣípààrọ̀ ìrírí àti ìdánilẹ́kọ̀ọ́ tí kò dáwọ́ dúró"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Afárá láàrin àwọn àṣà Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun",
+    "intro": "Àwọn àṣà Áfíríkà àti ti àwọn ìran Áfíríkà kún fún ọrọ̀ púpọ̀, ṣùgbọ́n wọ́n sábà máa ń fọ́nká, wọn kò sì hàn dáadáa. {marque} jẹ́ àyè orí ayélujára tó so àwọn àwùjọ àṣà ilẹ̀ ńlá náà, àwọn ìran Áfíríkà àti àwọn ọmọ Áfíríkà ní òkè òkun pọ̀ láti {mission}.",
+    "intro_mission": "gbé àwọn àṣà wa lárugẹ, fi wọ́n léni lọ́wọ́, kí a sì mú wọn bá ara wọn sọ̀rọ̀",
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "valeurs_titre": "Ìgbéga àwọn ìwà",
+    "valeurs_texte": "Ẹ ṣàwárí ogún àṣà Áfíríkà àti ti àwọn ìran Áfíríkà, èyí tí a lè fọwọ́ kàn àti èyí tí a kò lè fọwọ́ kàn, pẹ̀lú àwọn ìpàdé, ilé àṣà àti ọjà tó ń mú un wà láàyè.",
+    "expertise_titre": "Ìmọ̀ àwọn ọmọ Áfíríkà ní òkè òkun",
+    "expertise_texte": "Ẹ ṣàwárí òye àti ẹ̀bùn àwọn ọmọ Áfíríkà ní òkè òkun, kí ẹ sì mọ àwọn amòye wọn.",
+    "opportunites_titre": "Àwọn àǹfààní ní Áfíríkà",
+    "opportunites_texte": "Ẹ wo àwọn ìwé àlàyé kíkún lórí àwọn àǹfààní, ẹ̀ka sí ẹ̀ka àti agbègbè sí agbègbè.",
+    "echanges_titre": "Pàṣípààrọ̀ Sabbafrica",
+    "echanges_texte": "Ẹ dábàá tàbí ẹ ṣàwárí pàṣípààrọ̀ ìrírí àti ìdánilẹ́kọ̀ọ́ láàrin àwọn ọmọ Áfíríkà ní òkè òkun àti àwọn àjọ ní Áfíríkà.",
+    "objectif_titre": "Èrò wa",
+    "objectif_texte": "Láti fún ìdánimọ̀ Áfíríkà àti ti àwọn ìran Áfíríkà lókun, kí a sì mú ìjíròrò láàrin àṣà àti òye ara ẹni pọ̀ síi láàrin àwọn àwùjọ wa."
+  }
+}

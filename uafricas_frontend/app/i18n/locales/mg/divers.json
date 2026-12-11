@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Fiofanana sy fahalalana | AfricanS",
+    "accroche": "Hiofana, hampita, hihaona"
+  },
+  "actions": {
+    "titre_page": "Hetsika | AfricanS",
+    "meta_description": "Fantaro ireo hetsika ataonay ho an'i Afrika",
+    "titre": "Hetsika",
+    "sous_titre": "Hetsika ho an'i Afrika",
+    "accroche": "Lalana efatra hirotsahana",
+    "bientot": "Ho avy tsy ho ela",
+    "cartes": {
+      "c1": {
+        "titre": "Kolontsaina sy fampandrosoana",
+        "description": "Hanome lanja sy hampiroborobo ny haren'ny kolontsaina afrikanina ho fanosehana ny fampandrosoana."
+      },
+      "c2": {
+        "titre": "Tontolo iainana sy toetrandro",
+        "description": "Hampihatra vahaolana maharitra ho fiarovana ny tontolo iainana afrikanina."
+      },
+      "c3": {
+        "titre": "Fanabeazana sy fiofanana",
+        "description": "Hanamafy ny fahaiza-manao amin'ny alalan'ny fanabeazana tsara kalitao ho an'ny rehetra."
+      },
+      "c4": {
+        "titre": "Firaisana sy tsena afrikanina",
+        "description": "Hampiroborobo ny fiaraha-miasa ara-toekarena sy ny firaisan'ny tsena manerana ny kaontinanta."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Fahaizan'ny diaspora",
+      "opportunites": "Fahafahana any Afrika",
+      "sabbatiques": "Fifanakalozana sabbatika"
+    },
+    "titre_page": "Fampiroboroboana ny Soatoavina Afrikanina | AfricanS",
+    "meta_description": "Fantaro ny soatoavina afrikanina sy afro-taranaka amin'ny alalan'ny ForAfrica, Afrocult ary Afromarket",
+    "titre": "Fampiroboroboana ny Soatoavina",
+    "sous_titre": "Soatoavina afrikanina sy afro-taranaka",
+    "accroche": "Fomba telo hamelomana ny lovantsika",
+    "aussi": "Ao amin'ny Africa-culture koa",
+    "cartes": {
+      "c1": "Foroma momba ny soatoavina afrikanina sy afro-taranaka hampiroboroboana ny lova ara-kolontsaintsika.",
+      "c2": "Trandrahano ny haren'ny kolontsaina afrikanina sy afro-taranaka amin'ny alalan'ireo fandaharana ara-kolontsainay.",
+      "c3": "Fantaro ny asa-tanana, ny sakafo ary ny vokatra tena izy avy amin'ny kaontinanta afrikanina."
+    }
+  }
+}

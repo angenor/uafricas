@@ -116,7 +116,7 @@ onMounted(() => {
         v-if="messageSucces"
         class="mb-6 p-4 bg-af-vert/5 border border-af-vert/30 text-af-vert text-sm rounded-lg"
       >
-        <font-awesome-icon :icon="['fas', 'check-circle']" class="mr-2" />
+        <font-awesome-icon :icon="['fas', 'check-circle']" class="me-2" />
         {{ messageSucces }}
       </div>
 
@@ -125,7 +125,7 @@ onMounted(() => {
         v-if="erreur"
         class="mb-6 p-4 bg-af-live/5 border border-af-live/30 text-af-live text-sm rounded-lg"
       >
-        <font-awesome-icon :icon="['fas', 'exclamation-triangle']" class="mr-2" />
+        <font-awesome-icon :icon="['fas', 'exclamation-triangle']" class="me-2" />
         {{ erreur }}
       </div>
 

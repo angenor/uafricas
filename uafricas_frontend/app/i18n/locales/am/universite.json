@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "ለአፍሪካ ልማት የተቋቋመ የዩኒቨርሲቲ ተቋም",
+    "intro": "{nom} የትም ዓለም ላሉ አፍሪካውያን ሁሉ ጥራት ያለው ከፍተኛ ትምህርትን ተደራሽ ያደርጋል። ተቋሙ ለአህጉሩ ልማትና ለአስተዳደሩ መጠናከር ወሳኝ በሆኑ ጉዳዮች ላይ {formations}ን ያሰራጫል።",
+    "formations_masse": "ሰፊ ተደራሽነት ያላቸው ስልጠናዎች",
+    "vision_titre": "ራዕያችን",
+    "vision_texte": "በአህጉሩ ምርጥ የአካዳሚክ ተቋማትና በዳያስፖራው ተማሪዎች መካከል ድልድይ በመፍጠር በአፍሪካ የዲጂታል ትምህርት ማጣቀሻ መሆን።",
+    "valeurs_titre": "እሴቶቻችን",
+    "valeurs": {
+      "excellence": "የአካዳሚክ ልህቀት",
+      "accessibilite": "ተደራሽነት እና አካታችነት",
+      "innovation": "የትምህርት አሰጣጥ ፈጠራ",
+      "collaboration": "የፓን-አፍሪካ ትብብር",
+      "durable": "ዘላቂ ልማት",
+      "integrite": "ታማኝነት እና ግልጽነት"
+    },
+    "impact_titre": "ተጽዕኖአችን",
+    "impact_texte": "በሺዎች የሚቆጠሩ ተማሪዎች ጥራት ያለው ትምህርት እንዲያገኙ በማስቻል ለአፍሪካ የክህሎት ልማትና የዲጂታል ሽግግር አስተዋጽኦ ማድረግ።"
+  },
+  "presentation": {
+    "sous_titre": "ለአፍሪካ ልማት የሚያገለግል የዲጂታል ዩኒቨርሲቲ",
+    "intro": "{nom} ስልጠናን {portee} የሚያደርግ የፓን-አፍሪካ የመስመር ላይ ዩኒቨርሲቲ ነው። የዜጎችን፣ የባለሙያዎችንና የድርጅቶችን ክህሎት ለማጠናከር፣ እንዲሁም የተሻለ የሥራና የስኬት ዕድል ለመክፈት ለአህጉሩ ትልልቅ ፈተናዎች የተዘጋጁ ትምህርቶችን፣ ፕሮግራሞችንና ዎርክሾፖችን በሰፊው ያሰራጫል።",
+    "portee": "ለሁሉም ተደራሽ",
+    "que_faire": "እዚህ ምን ማድረግ ይችላሉ",
+    "outils_titre": "ለእርስዎ የቀረቡ መሳሪያዎች",
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "በአፍሪካ ክህሎትን በስፋት ማዳበር፣ የሥራ ዕድልንና አፈጻጸምን ማሻሻል፣ እንዲሁም የአፍሪካ ድርጅቶችን አቅም ማጠናከር።",
+    "compris": "ገብቶኛል",
+    "fonctionnalites": {
+      "former_titre": "በመስመር ላይ ይሰልጥኑ",
+      "former_texte": "በምዕራፎችና በትምህርቶች የተደራጁ ኮርሶች፣ በራስዎ ፍጥነት፣ ከሂደት ክትትል ጋር።",
+      "competences_titre": "ክህሎትዎን ያሳድጉ",
+      "competences_texte": "አስተዳደር፣ ፈጠራ፣ ሰው ሰራሽ አስተውሎት፣ ሥራ ፈጠራ፣ ኢኮኖሚያዊና ማህበራዊ ልማት።"
+    },
+    "outils": {
+      "elearning": "የኢ-ለርኒንግ መድረክ",
+      "inscription": "ለስልጠናዎች ምዝገባ",
+      "suivi": "የሂደት ክትትል"
+    }
+  },
+  "formation": {
+    "type_defaut": "ስልጠና",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "ዎርክሾፕ",
+      "concertation": "ምክክር",
+      "grand_public": "ለሕዝብ የቀረቡ ስልጠናዎች"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "ምዝገባ ክፍት ነው",
+      "complet": "ሞልቷል",
+      "en_cours": "በሂደት ላይ",
+      "termine": "ተጠናቋል",
+      "annule": "ተሰርዟል",
+      "programme": "የታቀደ",
+      "suspendu": "ታግዷል"
+    },
+    "prochainement": "በቅርቡ",
+    "formats": {
+      "en_ligne": "በመስመር ላይ",
+      "presentiel": "በአካል",
+      "hybride": "ቅይጥ"
+    },
+    "formateur": "አሰልጣኝ",
+    "debut": "መጀመሪያ",
+    "places": "ቦታዎች",
+    "inscrits_sur": "{inscrits}/{places} ተመዝግበዋል"
+  },
+  "filtres": {
+    "titre": "ስልጠናዎችን አጣራ",
+    "type": "የስልጠና ዓይነት",
+    "statut": "ሁኔታ",
+    "reinitialiser": "ማጣሪያዎችን ዳግም አስጀምር"
+  },
+  "faculte": {
+    "ecole_partenaire": "አጋር ትምህርት ቤት",
+    "licences": "ምንም የመጀመሪያ ዲግሪ የለም | {n} የመጀመሪያ ዲግሪ | {n} የመጀመሪያ ዲግሪዎች",
+    "masters": "ምንም ሁለተኛ ዲግሪ የለም | {n} ሁለተኛ ዲግሪ | {n} ሁለተኛ ዲግሪዎች",
+    "doctorats": "ምንም ዶክትሬት የለም | {n} ዶክትሬት | {n} ዶክትሬቶች",
+    "certificats": "ምንም ሰርተፍኬት የለም | {n} ሰርተፍኬት | {n} ሰርተፍኬቶች",
+    "interesses": "{n} ፍላጎት ያለው | {n} ፍላጎት ያለው | {n} ፍላጎት ያላቸው",
+    "manifester_interet": "ፍላጎቴን ግለጽ",
+    "erreur_chargement": "ይህንን ፋኩልቲ ለጊዜው መጫን አልተቻለም።",
+    "meta_titre": "ፋኩልቲ | Muniversa",
+    "libelle": "ፋኩልቲ",
+    "programmes": {
+      "licences": "የመጀመሪያ ዲግሪዎች",
+      "masters": "ሁለተኛ ዲግሪዎች",
+      "doctorats": "ዶክትሬቶች",
+      "certificats": "ሰርተፍኬቶች"
+    },
+    "non_chargee": "ይህ ፋኩልቲ ሊጫን አልቻለም",
+    "introuvable": "ፋኩልቲው አልተገኘም",
+    "introuvable_texte": "የሚፈልጉት ፋኩልቲ የለም ወይም ከእንግዲህ አጋር አይደለም።",
+    "retour": "ወደ ፋኩልቲዎቹ ተመለስ",
+    "a_propos": "ስለ",
+    "programmes_proposes": "የሚሰጡ ፕሮግራሞች",
+    "points_forts": "ጠንካራ ጎኖች",
+    "domaines": "የትምህርት ዘርፎች",
+    "site": "የተቋሙ ድረ-ገጽ",
+    "conditions": "የመግቢያ መስፈርቶች",
+    "diplome_minimum": "ዝቅተኛው የትምህርት ማስረጃ",
+    "langues_enseignement": "የማስተማሪያ ቋንቋዎች",
+    "frais_annuels": "ዓመታዊ ክፍያ",
+    "frais_fourchette": "ከ{min} እስከ {max} FCFA",
+    "bourses": "ሊገኙ የሚችሉ የትምህርት ዕድሎች",
+    "periodes": "የምዝገባ ወቅቶች",
+    "effectifs": "የተማሪዎች ብዛት",
+    "inscrits_total": "ጠቅላላ የተመዘገቡ",
+    "cette_annee": "በዚህ ዓመት",
+    "candidater": "አመልክት"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} ሰዓት {m}",
+    "titre": "የስልጠናው ፕሮግራም",
+    "chapitres": "ምንም ምዕራፍ የለም | {n} ምዕራፍ | {n} ምዕራፎች",
+    "lecons": "ምንም ትምህርት የለም | {n} ትምህርት | {n} ትምህርቶች",
+    "vide": "የዚህ ስልጠና ዝርዝር ፕሮግራም በቅርቡ ይገኛል።",
+    "ma_progression": "የእኔ ሂደት",
+    "progression": "{faites}/{total} ትምህርቶች · {pct} %",
+    "reserve_titre": "ለተመዘገቡ ብቻ የተወሰነ ይዘት",
+    "reserve_texte": "የእያንዳንዱን ትምህርት ቪዲዮዎች፣ መርጃዎችና ግብዓቶች ለማግኘት በነፃ ይመዝገቡ።",
+    "inscrire_acceder": "ለመድረስ ተመዝገብ",
+    "chapitre_n": "ምዕራፍ {n}.",
+    "document": "ሰነድ",
+    "video_lecon": "የትምህርቱ ቪዲዮ",
+    "telecharger_document": "ሰነዱን አውርድ",
+    "lecon_terminee": "ትምህርቱ ተጠናቋል",
+    "marquer_terminee": "እንደተጠናቀቀ ምልክት አድርግ"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: ለአፍሪካ ልማት የተቋቋመ የዩኒቨርሲቲ ተቋም | AfricanS",
+    "meta_description": "በአፍሪካ የልማትና የአስተዳደር ጉዳዮች ላይ ሰፊ ተደራሽነት ያላቸውን ስልጠናዎች ማሰራጨት።",
+    "sections": {
+      "facultes_titre": "ፋኩልቲዎች",
+      "facultes_description": "አጋር ፋኩልቲዎቻችንንና የልህቀት ፕሮግራሞቻቸውን ያግኙ።",
+      "facultes_action": "ፋኩልቲዎችን ዳስስ",
+      "formations_titre": "ስልጠናዎች",
+      "formations_description": "ክህሎትዎን ለማዳበር MOOC፣ ዎርክሾፖችና ምክክሮች።"
+    },
+    "voir_formations": "ስልጠናዎችን ተመልከት",
+    "aide": "Muniversa ምንድን ነው?",
+    "a_venir": "መጪ ስልጠናዎች",
+    "inscrits": "{n} ተመዝጋቢ | {n} ተመዝጋቢ | {n} ተመዝጋቢዎች",
+    "aucune_titre": "ለጊዜው ምንም መጪ ስልጠና የለም",
+    "aucune_texte": "ቀጣዮቹ ክፍለ ጊዜዎች እንደተከፈቱ እዚህ ይታያሉ።",
+    "stats": {
+      "titre": "ስታቲስቲክስ",
+      "facultes": "አጋር ፋኩልቲዎች",
+      "formations": "የሚገኙ ስልጠናዎች",
+      "apprenants": "የተመዘገቡ ተማሪዎች",
+      "territoires": "የተወከሉ ግዛቶች"
+    }
+  },
+  "formations": {
+    "titre": "የሚገኙ ስልጠናዎች",
+    "sous_titre": "ክህሎትዎን ለማዳበር MOOC፣ CLOM፣ ዎርክሾፖችና ምክክሮች",
+    "compteur": "ምንም ስልጠና የለም | {n} ስልጠና | {n} ስልጠናዎች",
+    "rechercher": "ስልጠና ፈልግ",
+    "recherche_placeholder": "ርዕስ፣ አቅራቢ፣ ቁልፍ ቃል…",
+    "trier_par": "ደርድር በ",
+    "aucune_critere": "ከመስፈርቶችዎ ጋር የሚዛመድ ስልጠና የለም",
+    "aucune_programmee": "ለጊዜው ምንም የታቀደ ስልጠና የለም",
+    "filtres": "ማጣሪያዎች",
+    "aussi": "እንዲሁም በMuniversa ውስጥ",
+    "mon_espace": "የእኔ ቦታ",
+    "africalive": "Africalive",
+    "inscription_titre": "ለስልጠናው ተመዝገብ",
+    "inscription_confirmer": "ለ{titre} መመዝገብ ይፈልጋሉ።",
+    "inscription_en_cours": "በመመዝገብ ላይ…",
+    "meta_titre": "ስልጠናዎች | Muniversa",
+    "inscription_reussie": "ምዝገባው ተሳክቷል!",
+    "inscription_erreur": "በምዝገባ ወቅት ስህተት ተፈጥሯል። መግባትዎን ያረጋግጡ።"
+  },
+  "detail": {
+    "introuvable_titre": "ስልጠናው አልተገኘም",
+    "introuvable_texte": "ይህ ስልጠና የለም ወይም ከእንግዲህ አይሰጥም።",
+    "retour": "ወደ ስልጠናዎቹ ተመለስ",
+    "objectif": "ዓላማ",
+    "objectif_vide": "የዚህ ስልጠና ዓላማዎች በቅርቡ ይገለጻሉ።",
+    "presentation": "መግቢያ",
+    "prerequis": "ቅድመ ሁኔታዎች",
+    "intervenants": "አቅራቢዎች",
+    "responsable": "የስልጠናው ኃላፊ",
+    "autres_intervenants": "ስልጠናው ከመጀመሩ በፊት ሌሎች አቅራቢዎች ሊገለጹ ይችላሉ።",
+    "inscription": "ምዝገባ",
+    "acces_en_ligne": "የመስመር ላይ መዳረሻ",
+    "inscrit": "ተመዝግበዋል",
+    "fin": "መጨረሻ",
+    "format": "ቅርጸት",
+    "ville": "ከተማ",
+    "certifiante": "ሰርተፍኬት የሚሰጥ",
+    "evaluation_finale": "የመጨረሻ ምዘና"
+  },
+  "facultes": {
+    "meta_titre": "አጋር ፋኩልቲዎች | Muniversa",
+    "titre": "አጋር ፋኩልቲዎቻችን",
+    "sous_titre": "ለአካዳሚክ ስኬትዎ ከMuniversa ጋር የሚተባበሩ ፋኩልቲዎች",
+    "compteur": "ምንም ፋኩልቲ የለም | {n} ፋኩልቲ | {n} ፋኩልቲዎች",
+    "inscriptions_fermees": "ምዝገባ ተዘግቷል",
+    "aucune": "ለጊዜው ምንም አጋር ፋኩልቲ የለም",
+    "aucune_critere": "ከመስፈርቶችዎ ጋር የሚዛመድ ፋኩልቲ የለም",
+    "recherche_placeholder": "ስም፣ ምህጻረ ቃል፣ ዘርፍ…",
+    "domaine": "የትምህርት ዘርፍ",
+    "tous_domaines": "ሁሉም ዘርፎች",
+    "type_etablissement": "የተቋም ዓይነት",
+    "tous_types": "ሁሉም ዓይነቶች",
+    "public": "የመንግሥት",
+    "prive": "የግል",
+    "ouvertes_uniquement": "ክፍት ምዝገባ ያላቸው ብቻ",
+    "interet_pour": "ለ{titre} ፍላጎትዎን እየገለጹ ነው።",
+    "candidature_fermee": "የመስመር ላይ ማመልከቻ ገና አልተከፈተም። እስከዚያው ድረስ አጋር ተቋሙን በቀጥታ ያነጋግሩ።",
+    "erreur_liste": "ፋኩልቲዎችን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "erreur_introuvable": "ፋኩልቲው አልተገኘም",
+    "erreur_detail": "ፋኩልቲውን በመጫን ወቅት ስህተት ተፈጥሯል"
+  },
+  "mon_espace": {
+    "titre": "የእኔ INUDA ቦታ",
+    "sous_titre": "የስልጠና ጉዞዎን ይከታተሉ",
+    "mes_inscriptions": "ምዝገባዎቼ",
+    "gerer": "ስልጠናዎችዎን ያስተዳድሩ፣ ሂደትዎንም ይከታተሉ",
+    "retour": "ወደ INUDA ተመለስ",
+    "stats": {
+      "suivies": "የተከታተሏቸው ስልጠናዎች",
+      "terminees": "የተጠናቀቁ"
+    },
+    "statuts": {
+      "en_cours": "በሂደት ላይ",
+      "terminee": "ተጠናቋል",
+      "non_commencee": "አልተጀመረም"
+    },
+    "demo_titre": "የማሳያ ሁነታ",
+    "demo_texte": "ይህ ገጽ የማሳያ መረጃዎችን ያሳያል። እውነተኛ ምዝገባዎችዎን ለማየትና ሂደትዎን ለመከታተል እባክዎ ይግቡ።",
+    "recherche_placeholder": "ስልጠና ፈልግ...",
+    "tous_statuts": "ሁሉም ሁኔታዎች",
+    "progression": "ሂደት",
+    "inscrit_le": "በ{date} ተመዝግቧል",
+    "heures_estimees": "የሚገመት {n} ሰዓት",
+    "certificat": "ሰርተፍኬት",
+    "aucune": "ምንም ምዝገባ አልተገኘም",
+    "decouvrir": "ስልጠናዎችን አግኝ",
+    "meta_titre": "የእኔ ቦታ - INUDA",
+    "fil_universite": "ዩኒቨርሲቲ",
+    "fil_mon_espace": "የእኔ ቦታ"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "BadGoodhabits ምንድን ነው?",
+      "erreur_chargement": "አስተዋጽኦዎችን መጫን አልተቻለም",
+      "feliciter": "አመስግን",
+      "gravite": "ክብደት",
+      "impact": "ተጽዕኖ",
+      "impact_niveau": "ተጽዕኖ: {niveau}",
+      "meta_description": "መጥፎ ልማዶችን ማጋለጥና መልካም ተግባራትን ማመስገን።",
+      "meta_titre": "BadGoodhabits: የዜጎች አስተዳደር | AfricanS",
+      "preuve": "ማስረጃ",
+      "sous_titre": "መጥፎ ልማዶችን ያጋልጡ፣ መልካም ተግባራትን ያመስግኑ",
+      "vide": "የታተሙ አስተዋጽኦዎች እዚህ ይታያሉ።"
+    },
+    "compteurs": {
+      "felicitations": "{n} ምስጋና | {n} ምስጋና | {n} ምስጋናዎች",
+      "likes": "{n} መውደድ | {n} መውደድ | {n} መውደዶች",
+      "soutiens": "{n} ድጋፍ | {n} ድጋፍ | {n} ድጋፎች"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "ሊደገሙ የሚችሉ መልካም ተሞክሮዎችን ማህደር ያደራጁ።",
+            "titre": "ተነሳሽነቶችን ሰንዱ"
+          },
+          "partager": {
+            "texte": "አስተዋጽኦዎች እንዲታወቁ በማህበረሰቡ ግድግዳ ላይ ያሰራጩ።",
+            "titre": "በሰፊው ያጋሩ"
+          },
+          "signaler": {
+            "texte": "መጥፎ ልማዶችን ከማስረጃ (ፎቶዎች፣ PDF ሰነዶች) ጋር ይመዝግቡ።",
+            "titre": "የሚጎዳውን ሪፖርት ያድርጉ"
+          },
+          "valoriser": {
+            "texte": "አርአያና አነሳሽ ተነሳሽነቶችን ያጉሉ።",
+            "titre": "ምርጡን ያጉሉ"
+          }
+        },
+        "intro": "የዕለት ተዕለት ድርጊቶቻችን የነገዋን አፍሪካ ይቀርጻሉ። {marque} በተረጋገጡ እውነታዎች ላይ ተመስርቶ {bonnes} እና የጋራ ጥቅምን የሚጎዳውን {nuit} የዜጎች ቦታ ነው፤ በአንድነት ኃላፊነትን፣ ግልጽነትንና ንቁ ዜግነትን ለማዳበር።",
+        "intro_bonnes": "መልካም ተሞክሮዎችን ለማጉላት",
+        "intro_nuit": "ሪፖርት ለማድረግ",
+        "objectif": "የዜግነት ግዴታንና የኃላፊነት ስሜትን ማጠናከር፣ ግልጽነትንና ተጠያቂነትን ማስፋፋት፣ እንዲሁም ብዙዎችን የሚያነሳሱ አዎንታዊ አርአያዎችን ማሰራጨት።",
+        "outils": {
+          "gravite": "ክብደት እና ተጽዕኖ",
+          "partage": "የማህበረሰብ ማጋራት",
+          "photos": "ፎቶዎች እና ሰነዶች (PDF)",
+          "signalements": "በማስረጃ የተደገፉ ሪፖርቶች"
+        },
+        "sous_titre": "የሚጎዳውን ያጋልጡ፣ የሚያነሳሳውን ያመስግኑ"
+      },
+      "commun": {
+        "faire": "እዚህ ምን ማድረግ ይችላሉ",
+        "notre_objectif": "ዓላማችን",
+        "outils": "ለእርስዎ የቀረቡ መሳሪያዎች"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "እያንዳንዱን ትንታኔ በሁለት ክፍሎች ያደራጁ: የተሳሳተ አመለካከት እና እውነታ።",
+            "titre": "ማረጋገጫዎችን ያትሙ"
+          },
+          "reagir": {
+            "texte": "ክፍሎቹን ይውደዱ፣ በስሜት ገላጭ ምስል ምላሽ ይስጡ፣ አሳሳች ይዘቶችንም ሪፖርት ያድርጉ።",
+            "titre": "ምላሽ ይስጡ እና ሪፖርት ያድርጉ"
+          },
+          "sources": {
+            "texte": "የመጀመሪያውን ምንጭ ይጥቀሱ፣ ማስረጃም (ፎቶ ወይም PDF) ያያይዙ።",
+            "titre": "ወደ ምንጮቹ ይመለሱ"
+          },
+          "verifier": {
+            "texte": "ጽሑፎችን፣ ምስሎችን፣ ቪዲዮዎችንና አሉባልታዎችን በጋራ ይመርምሩ።",
+            "titre": "በጋራ ያረጋግጡ"
+          }
+        },
+        "intro": "በኢንተርኔት ላይ ስለ አፍሪካ ብዙ የተሳሳቱ አመለካከቶችና የሐሰት መረጃዎች ይሰራጫሉ። {marque} የሚሰራጩ ይዘቶችን፣ ጽሑፎችን፣ ምስሎችን፣ ቪዲዮዎችንና አሉባልታዎችን {ensemble} የምናረጋግጥበት ቦታ ነው፤ እውነቱን ከሐሰቱ ለመለየትና {fiable} አፍሪካን ለመግለጽ።",
+        "intro_ensemble": "በጋራ",
+        "intro_fiable": "አስተማማኝ፣ ሚዛናዊና የተረጋገጠች",
+        "objectif": "ስለ አፍሪካ የሚሰራጩ የሐሰት መረጃዎችንና የተዛቡ አመለካከቶችን መቀነስ፣ የሁሉንም ሰው የትችት አስተሳሰብ ማጠናከር፣ እንዲሁም የአህጉሩን ይበልጥ ትክክለኛ ገጽታ ማሳየት።",
+        "outils": {
+          "collaborative": "የትብብር ማረጋገጫ",
+          "reactions": "ምላሾች እና ሪፖርት",
+          "sources": "ምንጮች እና ማስረጃዎች",
+          "volets": "የተሳሳተ አመለካከት / እውነታ ክፍሎች"
+        },
+        "sous_titre": "መረጃን ያረጋግጡ፣ ስለ አፍሪካ እውነቱን ይከላከሉ"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "ሃሳብዎን ከአንድ ጭብጥ ጋር ያገናኙ: አስተዳደር፣ ትምህርት፣ ጤና፣ አካባቢ…",
+            "titre": "ጉዳይ ይምረጡ"
+          },
+          "diffuser": {
+            "texte": "የሚያነሳሱዎትን ጥቆማዎች በማህበረሰቡ ግድግዳ ላይ ያጋሩ።",
+            "titre": "ለማህበረሰቡ ያሰራጩ"
+          },
+          "explorer": {
+            "texte": "የማህበረሰቡን ሃሳቦች በጭብጥና በግዛት ይቃኙ፣ ያጣሩም።",
+            "titre": "ጥቆማዎችን ይቃኙ"
+          },
+          "proposer": {
+            "texte": "የተደራጀ ጥቆማ ያትሙ: ዓላማ፣ ተጨባጭ ስልቶችና ተጠቃሚዎች።",
+            "titre": "ሃሳብ ያቅርቡ"
+          }
+        },
+        "intro": "አፍሪካ በሃሳቦችና በተሰጥኦዎች የተሞላች ናት። {marque} የጋራ አስተውሎት ቤተ ሙከራ ነው፤ ለአህጉሩ፣ ለአፍሪካ ዝርያ ላላቸው ሕዝቦችና ለዳያስፖራው ፈተናዎች በጋራ {reponses}ን ለማሰብ ሃሳቦችን፣ ሙያዎችንና ልምዶችን የምናሰባስብበት ቦታ ነው።",
+        "intro_reponses": "ተጨባጭ ምላሾች",
+        "objectif": "ለአፍሪካ ልማት አዳዲስ መፍትሄዎችን ማፍለቅ፣ በትልልቅ ውይይቶች ላይ የዜጎችን ተሳትፎ ማስፋት፣ እንዲሁም ባለሙያዎችን፣ ተቋማትንና ዜጎችን ማቀራረብ።",
+        "outils": {
+          "categories": "የጭብጥ ምድቦች",
+          "partage": "የማህበረሰብ ማጋራት",
+          "recherche": "ፍለጋ እና ማጣሪያዎች",
+          "structurees": "የተደራጁ ጥቆማዎች"
+        },
+        "sous_titre": "ለአፍሪካ የጋራ አስተውሎት ቤተ ሙከራ"
+      }
+    },
+    "erreurs": {
+      "chargement": "በመጫን ወቅት ስህተት ተፈጥሯል",
+      "inconnue": "ያልታወቀ ስህተት",
+      "partage": "በማጋራት ወቅት ስህተት ተፈጥሯል።",
+      "reaction": "ምላሽ በመስጠት ወቅት ስህተት ተፈጥሯል",
+      "signalement": "ሪፖርት በማድረግ ወቅት ስህተት ተፈጥሯል"
+    },
+    "factcheck": {
+      "aide": "Factcheck ምንድን ነው?",
+      "meta_description": "ስለ አፍሪካ የሚሰራጩ የተሳሳቱ አመለካከቶችንና የሐሰት መረጃዎችን በጋራ ማረጋገጥ።",
+      "meta_titre": "Factcheck: የዜጎች አስተዳደር | AfricanS",
+      "prejuge": "የተሳሳተ አመለካከት",
+      "preuve_pdf": "ማስረጃ (PDF)",
+      "preuve_photo": "ማስረጃውን ተመልከት (ፎቶ)",
+      "publier": "Factcheck ለጥፍ",
+      "realite": "እውነታ",
+      "sans_preuve": "ማስረጃ የለም",
+      "sources": "ምንጮች",
+      "sous_titre": "ስለ አፍሪካ የተሳሳቱ አመለካከቶችን ያረጋግጡ",
+      "type": {
+        "adage_legende": "ተረት / አፈ ታሪክ",
+        "fait_vecu": "የተኖረ ወይም የታየ እውነታ",
+        "on_dit": "ይባላል / የተሰማ"
+      },
+      "vide": "የታተሙ ማረጋገጫዎች እዚህ ይታያሉ።"
+    },
+    "filtres": {
+      "titre": "ማጣሪያዎች",
+      "tous_territoires": "ሁሉም ግዛቶች",
+      "verifies_uniquement": "የተረጋገጡ ብቻ"
+    },
+    "ideaforces": {
+      "aide": "Ideaforces ምንድን ነው?",
+      "aucune": "ምንም ሃሳብ አልተገኘም",
+      "meta_description": "በአህጉሩ የልማት ጉዳዮች ላይ ሃሳቦችንና አቅጣጫዎችን ማጋራት።",
+      "meta_titre": "Ideaforces: የዜጎች አስተዳደር | AfricanS",
+      "objectif": "ዓላማ",
+      "proposer": "ሃሳብ አቅርብ",
+      "sous_titre": "በልማት ጉዳዮች ላይ ሃሳቦችንና አቅጣጫዎችን ያጋሩ",
+      "vide": "የታተሙ ጥቆማዎች እዚህ ይታያሉ።"
+    },
+    "index": {
+      "aucune": "እስካሁን ምንም አስተዋጽኦ የለም",
+      "contributions": "አስተዋጽኦዎች",
+      "dernieres": "የቅርብ ጊዜ አስተዋጽኦዎች",
+      "espaces": {
+        "badhabits": "መጥፎ ልማዶችንና ጎጂ ባህሪያትን ሪፖርት ማድረግ።",
+        "factcheck": "እውነታዎችን ማረጋገጥና የሐሰት መረጃን መዋጋት።",
+        "ideaforces": "ለአፍሪካ የሃሳብ ጥቆማዎችና አዎንታዊ ኃይሎች።"
+      },
+      "espaces_titre": "ሦስቱ የዜጎች ቦታዎች",
+      "explorer": "ዳስስ",
+      "meta_description": "አፍሪካውያንን፣ የአፍሪካ ዝርያ ያላቸውን ዜጎችና ዳያስፖራውን በአፍሪካ የፖለቲካ፣ የማህበራዊና የኢኮኖሚ አስተዳደር መሻሻል ውስጥ ማሳተፍ።",
+      "meta_titre": "Novagouv: የዜጎች አስተዳደር | AfricanS",
+      "sous_titre": "ለማህበረሰባችን መሻሻል አስተዋጽኦ ያድርጉ",
+      "vide": "የሦስቱ ቦታዎች አስተዋጽኦዎች እንደታተሙ እዚህ ይታያሉ።"
+    },
+    "liste": {
+      "aucun_resultat": "ምንም ውጤት አልተገኘም",
+      "filtres": "(የተጣራ) | (የተጣራ) | (የተጣሩ)",
+      "modifier_filtres": "የፍለጋ ማጣሪያዎችዎን ለመቀየር ይሞክሩ።",
+      "resultats": "ምንም ውጤት የለም | {n} ውጤት | {n} ውጤቶች"
+    },
+    "modale": {
+      "ajouter_url": "URL አክል",
+      "aucun_media": "ምንም ሚዲያ የለም። አስፈላጊ ከሆነ የምስሎች፣ የቪዲዮዎች ወይም የሰነዶች URL ያክሉ።",
+      "choisir_image": "ምስል ምረጥ",
+      "date_publication": "የሚመዘገበው ቀን የህትመቱ ቀን ነው።",
+      "erreur_publication": "በመለጠፍ ወቅት ስህተት ተፈጥሯል",
+      "erreur_territoires": "ግዛቶችን በመጫን ወቅት ስህተት",
+      "erreurs": {
+        "territoire": "እባክዎ ግዛት ይምረጡ።"
+      },
+      "image": "ገላጭ ምስል",
+      "image_invalide": "እባክዎ ምስል ይምረጡ (JPEG፣ PNG ወይም WebP)።",
+      "joindre": "ፋይል አያይዝ",
+      "localisation": "አካባቢ",
+      "medias": "ሚዲያ (አማራጭ URLዎች)",
+      "pdf_joint": "የተያያዘ PDF ሰነድ",
+      "photo_jointe": "የተያያዘ ፎቶ",
+      "preuve": "ማስረጃ (ፎቶ ወይም PDF)",
+      "publication_en_cours": "በመለጠፍ ላይ…",
+      "publication_immediate": "አስተዋጽኦዎ ወዲያውኑ ይታተማል፣ ለሁሉም ተጠቃሚዎችም ይታያል።",
+      "region": "ክልል",
+      "retirer_image": "ምስሉን አስወግድ",
+      "retirer_preuve": "ማስረጃውን አስወግድ",
+      "retirer_url": "URL {n}ን አስወግድ",
+      "selectionner_territoire": "ግዛት ምረጥ",
+      "televersement": "በመስቀል ላይ…",
+      "televersement_impossible": "መስቀል አልተቻለም",
+      "ville": "ከተማ / ሰፈር / አካባቢ"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "ስልት አክል",
+      "ajouter_solution": "ጥቆማ አክል",
+      "anonyme": "በስም-አልባ ለጥፍ",
+      "anonyme_aide": "ስምዎ ለሕዝብ አይታይም",
+      "aucun_media": "ምንም ሚዲያ የለም። አስፈላጊ ከሆነ የምስሎች ወይም የቪዲዮዎች URL ያክሉ።",
+      "aucune_modalite": "ምንም ስልት የለም። ቢያንስ አንድ ተጨባጭ ስልት ያክሉ።",
+      "aucune_solution": "ምንም ጥቆማ የለም። ተጨባጭ መፍትሄዎችን ይጠቁሙ (አማራጭ)።",
+      "categories_bonne": {
+        "civisme": "የዜግነት ግዴታ",
+        "education": "ትምህርት",
+        "environnement": "አካባቢ",
+        "initiative_citoyenne": "የዜጎች ተነሳሽነት",
+        "innovation_sociale": "ማህበራዊ ፈጠራ",
+        "leadership_exemplaire": "አርአያ የሆነ አመራር",
+        "sante": "ጤና",
+        "service_public_exemplaire": "አርአያ የሆነ የሕዝብ አገልግሎት",
+        "solidarite": "መተባበር",
+        "transparence": "ግልጽነት"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "ውስን የአገልግሎት ተደራሽነት",
+        "corruption": "ሙስና",
+        "infrastructure_degradee": "የተበላሸ መሠረተ ልማት",
+        "insalubrite": "የንጽሕና ጉድለት",
+        "probleme_securite": "የደህንነት ችግር",
+        "service_public_defaillant": "ደካማ የሕዝብ አገልግሎት"
+      },
+      "courriel": "ኢሜይል",
+      "description_placeholder_bonne": "ይህንን መልካም ተሞክሮ በአጭሩ ይግለጹ…",
+      "description_placeholder_mauvaise": "ችግሩን በአጭሩ ይግለጹ…",
+      "details": "የችግሩ ዝርዝሮች",
+      "details_placeholder": "ችግሩን፣ ዐውዱንና መዘዞቹን በዝርዝር ያብራሩ…",
+      "erreurs": {
+        "courriel": "ትክክለኛ ኢሜይል ያስገቡ።",
+        "details": "የችግሩ ዝርዝሮች ቢያንስ 10 ቁምፊዎች ሊኖራቸው ይገባል።",
+        "identite": "ሪፖርት ለማድረግ በሕጋዊ መታወቂያዎ ላይ ያለው ስምና የአባት ስም ያስፈልጋል።",
+        "modalite": "ቢያንስ አንድ የመደገም ስልት ያክሉ።",
+        "telephone": "የስልክ አድራሻ ያስገቡ።"
+      },
+      "etapes": {
+        "detail": "ዝርዝሩ",
+        "pratique": "ተሞክሮው",
+        "preuves": "ማስረጃዎች እና ቦታ",
+        "publication": "እርስዎ እና ህትመት"
+      },
+      "identite": "የማንነት መረጃዎ",
+      "identite_aide": "ሪፖርት ስም-አልባ ሊሆን አይችልም: እውነተኛ ማንነትዎንና አድራሻዎን ማጋራት አለብዎት።",
+      "modalite_placeholder": "ስልት {n}…",
+      "modalites": "ለመደገም የሚያስችሉ ተግባራዊ ስልቶች",
+      "modalites_aide": "ይህንን መልካም ተሞክሮ ለመድገም የሚያስችሉ ተግባራዊ ስልቶችን ይግለጹ: ደረጃዎች፣ ሁኔታዎች፣ ግብዓቶች…",
+      "modalites_max": "(ቢበዛ 10 ስልቶች)",
+      "nom": "የአባት ስም (በሕጋዊ መታወቂያ)",
+      "prenom": "የመጀመሪያ ስም (በሕጋዊ መታወቂያ)",
+      "preuves": "ማስረጃዎች (ምስሎች ወይም PDF)",
+      "preuves_aide": "እስከ 5 ፋይሎች (JPEG፣ PNG፣ WebP ምስሎች ወይም PDF)።",
+      "publication_bonne": "ምስጋናዎ ወዲያውኑ ይታተማል። በእውነታ ላይ የተመሠረቱና አነሳሽ ይሁኑ።",
+      "publication_mauvaise": "ሪፖርትዎ ወዲያውኑ ይታተማል። በእውነታ ላይ የተመሠረቱና ጨዋ ይሁኑ።",
+      "reproductibilite": "መደገም / ማሸጋገር",
+      "reproductibilite_placeholder": "ሌሎች ማህበረሰቦች ይህንን ተግባር እንዴት ሊደግሙት ይችላሉ?",
+      "retirer_modalite": "ስልት {n}ን አስወግድ",
+      "retirer_preuve": "ማስረጃ {n}ን አስወግድ",
+      "retirer_solution": "ጥቆማ {n}ን አስወግድ",
+      "solution_placeholder": "ጥቆማ {n}…",
+      "solutions": "የቀረቡ መፍትሄዎች",
+      "solutions_max": "(ቢበዛ 10 ጥቆማዎች)",
+      "sous_titre_bonne": "አርአያ የሆነ የአስተዳደር ተግባርን ያጉሉ",
+      "sous_titre_mauvaise": "የአስተዳደር ችግርን ያጋልጡ",
+      "telephone": "አድራሻ (ስልክ)",
+      "temoignages": "ምስክርነቶች",
+      "temoignages_placeholder_bonne": "ምስክርነቶች፣ አሃዞች፣ ሚዲያ…",
+      "temoignages_placeholder_mauvaise": "የተጎዱ ወይም ድርጊቱን የተመለከቱ ሰዎች ምስክርነቶች…",
+      "temoignages_preuves": "ምስክርነቶች / ማስረጃዎች",
+      "titre_placeholder_bonne": "መልካሙን ተሞክሮ በአንድ ዓረፍተ ነገር ያጠቃልሉ…",
+      "titre_placeholder_mauvaise": "መጥፎውን ልማድ በአንድ ዓረፍተ ነገር ያጠቃልሉ…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} ቁምፊዎች (ቢያንስ 10)",
+      "contenu": "የFactcheck ይዘት",
+      "contenu_placeholder": "የሚረጋገጠውን የተሳሳተ አመለካከት ይግለጹ፣ በእውነታ ላይ የተመሠረተ ትንታኔዎንም ያቅርቡ…",
+      "contenu_trop_court": "የFactcheck ይዘቱ ቢያንስ 10 ቁምፊዎች ሊኖሩት ይገባል።",
+      "etapes": {
+        "affirmation": "አባባሉ",
+        "analyse": "ትንታኔው"
+      },
+      "sinon_sans_preuve": "አለበለዚያ « ማስረጃ የለም » ይታያል።",
+      "source": "ምንጭ",
+      "sous_titre": "ስለ አፍሪካ የተሳሳተ አመለካከትን ያረጋግጡ",
+      "titre": "FactCheck ለጥፍ",
+      "titre_prejuge": "የተሳሳተው አመለካከት ርዕስ",
+      "titre_realite": "የእውነታው ርዕስ",
+      "type": "ዓይነት",
+      "type_on_dit": "ይባላል / ከአንድ ቦታ የተሰማ",
+      "verdict": "ብያኔ",
+      "verdicts": {
+        "faux": "ሐሰት",
+        "non_verifie": "ያልተረጋገጠ",
+        "partiellement_vrai": "በከፊል እውነት",
+        "trompeur": "አሳሳች",
+        "vrai": "እውነት"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "ደረጃ አክል",
+      "aucune_etape": "ምንም ደረጃ የለም። ተጨባጭ የትግበራ ደረጃዎችን ይግለጹ (አማራጭ)።",
+      "categorie": "ምድብ",
+      "categories": {
+        "acces_energie": "የኃይል ተደራሽነት",
+        "amelioration_gouvernance": "የአስተዳደር መሻሻል",
+        "autre": "ሌላ",
+        "education_formation": "ትምህርት እና ስልጠና",
+        "emploi_jeunes": "የወጣቶች የሥራ ዕድል",
+        "environnement": "አካባቢ",
+        "infrastructures": "መሠረተ ልማቶች",
+        "lutte_corruption": "ሙስናን መዋጋት",
+        "retour_cerveaux": "የምሁራን መመለስ",
+        "sante_publique": "የሕዝብ ጤና",
+        "transport": "ትራንስፖርት",
+        "union_africains": "የአፍሪካውያን አንድነት",
+        "union_diaspora": "የዳያስፖራው አንድነት",
+        "urbanisation_durable": "ዘላቂ የከተሞች ልማት"
+      },
+      "description_generale": "አጠቃላይ መግለጫ",
+      "description_placeholder": "ጥቆማዎን በአጭሩ ያቅርቡ…",
+      "details": "የጥቆማው ዝርዝሮች",
+      "details_placeholder": "ሃሳብዎን በዝርዝር ያብራሩ: ዓላማዎች፣ ስልቶች፣ ተጠቃሚዎች…",
+      "erreurs": {
+        "categorie": "እባክዎ ምድብ ይምረጡ።",
+        "description": "አጠቃላይ መግለጫው ቢያንስ 10 ቁምፊዎች ሊኖሩት ይገባል።",
+        "details": "የጥቆማው ዝርዝሮች ቢያንስ 10 ቁምፊዎች ሊኖራቸው ይገባል።",
+        "titre": "ርዕሱ ቢያንስ 5 ቁምፊዎች ሊኖሩት ይገባል።"
+      },
+      "etape_placeholder": "ደረጃ {n}…",
+      "etapes": {
+        "idee": "ሃሳቡ",
+        "localisation": "አካባቢ እና ሚዲያ",
+        "mise_en_oeuvre": "ትግበራ"
+      },
+      "impact": "የሚጠበቀው ተጽዕኖ",
+      "impact_placeholder": "በአጭርና በረጅም ጊዜ የሚጠበቁ አዎንታዊ ውጤቶች…",
+      "modalites": "የቀረቡ ተጨባጭ የአፈጻጸም ስልቶች",
+      "modalites_max": "(ቢበዛ 10 ደረጃዎች)",
+      "plan": "የትግበራ ዕቅድ",
+      "plan_placeholder": "ሃሳቡን ለመተግበር ተጨባጭ ደረጃዎች…",
+      "preciser_categorie": "ምድቡን ይግለጹ",
+      "publication_immediate": "ጥቆማዎ ወዲያውኑ ይታተማል፣ ለመላው ማህበረሰብም ይታያል።",
+      "ressources": "የሚያስፈልጉ ግብዓቶች",
+      "ressources_placeholder": "የሰው፣ የገንዘብና የቁሳቁስ ግብዓቶች…",
+      "retirer_etape": "ደረጃ {n}ን አስወግድ",
+      "sous_titre": "ለልማት የሚሆን አቅጣጫ ያጋሩ",
+      "titre": "ቁልፍ ሃሳብ አቅርብ",
+      "titre_placeholder": "ሃሳብዎን በአንድ ግልጽ ዓረፍተ ነገር ይግለጹ…",
+      "titre_proposition": "የጥቆማው ርዕስ",
+      "urgence": "አጣዳፊነት",
+      "urgences": {
+        "critique": "እጅግ አሳሳቢ",
+        "elevee": "ከፍተኛ",
+        "faible": "ዝቅተኛ"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "እጅግ አሳሳቢ",
+        "faible": "ዝቅተኛ",
+        "grave": "ከባድ",
+        "moyenne": "መካከለኛ"
+      },
+      "impact": {
+        "exemplaire": "አርአያ የሆነ",
+        "faible": "መጠነኛ",
+        "fort": "ጠንካራ",
+        "moyen": "መካከለኛ"
+      }
+    },
+    "partage": {
+      "email": "ኢሜይል",
+      "partager_mur": "በግድግዳው ላይ አጋራ",
+      "titre_modale": "ይህንን ልጥፍ አጋራ",
+      "titre_mur": "በ/publications ግድግዳ ላይ አጋራ",
+      "vous_partagez": "{titre}ን በማህበረሰቡ ግድግዳ ላይ እያጋሩ ነው።"
+    },
+    "reactions": {
+      "coeur": "ልብ",
+      "jaime_pas": "አልወደድኩትም",
+      "pouce": "ወድጄዋለሁ",
+      "rire": "አሳቀኝ"
+    },
+    "signalement": {
+      "confirmer": "ይህንን ልጥፍ ተገቢ ያልሆነ ወይም አሳሳች ብለው ሪፖርት ያደርጋሉ?",
+      "deja_signale": "ይህንን ልጥፍ ቀደም ሲል ሪፖርት አድርገዋል።",
+      "merci": "እናመሰግናለን፣ ሪፖርትዎ ተመዝግቧል።",
+      "signale": "ሪፖርት ተደርጓል",
+      "suspendue": "ልጥፉ ታግዷል: የሪፖርቶችን ገደብ አልፏል።",
+      "titre_signale": "ይህንን ልጥፍ ሪፖርት አድርገዋል",
+      "titre_signaler": "ይህንን ልጥፍ ሪፖርት አድርግ"
+    }
+  }
+}

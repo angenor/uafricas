@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Ụlọ akwụkwọ mahadum maka mmepe Afrịka",
+    "intro": "{nom} na-eme ka onye Afrịka ọ bụla, n'ebe ọ bụla ọ nọ n'ụwa, nweta agụmakwụkwọ mahadum dị mma. Ụlọ akwụkwọ a na-agbasa {formations} banyere ihe ndị dị mkpa maka mmepe kọntinent a na ime ka ọchịchị ya sie ike.",
+    "formations_masse": "ọzụzụ maka ọtụtụ mmadụ",
+    "vision_titre": "Ọhụụ anyị",
+    "vision_texte": "Ịbụ ihe nlereanya nke agụmakwụkwọ dijitalụ n'Afrịka, site n'iwu àkwà mmiri n'etiti ụlọ akwụkwọ kacha mma na kọntinent a na ndị na-amụ ihe nọ na diaspora.",
+    "valeurs_titre": "Ụkpụrụ anyị",
+    "valeurs": {
+      "excellence": "Ịdị mma n'agụmakwụkwọ",
+      "accessibilite": "Ịdị mfe inweta na nsonye onye ọ bụla",
+      "innovation": "Ihe ọhụrụ n'usoro nkuzi",
+      "collaboration": "Mmekọ n'ofe Afrịka",
+      "durable": "Mmepe na-adigide",
+      "integrite": "Iguzosi ike n'eziokwu na nghọta"
+    },
+    "impact_titre": "Mmetụta anyị",
+    "impact_texte": "Ime ka ọtụtụ puku ndị na-amụ ihe nweta agụmakwụkwọ dị mma, ma si otu a nyere aka n'ịzụlite nka na mgbanwe dijitalụ nke Afrịka."
+  },
+  "presentation": {
+    "sous_titre": "Mahadum dijitalụ na-arụ ọrụ maka mmepe Afrịka",
+    "intro": "{nom} bụ mahadum n'ịntanetị n'ofe Afrịka nke na-eme ka ọzụzụ dị {portee}. Ọ na-agbasa n'ọtụtụ ebe klaasị, mmemme na nnọkọ ọmụmụ e mere maka nnukwu ịma aka nke kọntinent a, iji mee ka nka ụmụ amaala, ndị ọkachamara na òtù sie ike: ma meghee ohere ọrụ na ihe ịga nke ọma ka mma.",
+    "portee": "nye onye ọ bụla",
+    "que_faire": "Ihe ị nwere ike ime ebe a",
+    "outils_titre": "Ngwaọrụ dịịrị gị",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ịzụlite nka n'Afrịka n'ọtụtụ, ime ka ndị mmadụ nwee ike ịrụ ọrụ ka mma, na ime ka ikike òtù Afrịka sie ike.",
+    "compris": "Aghọtala m",
+    "fonctionnalites": {
+      "former_titre": "Mụta n'ịntanetị",
+      "former_texte": "Klaasị a haziri n'isiakwụkwọ na nkuzi, dịka ike gị si dị, nwee nsochi ọganihu.",
+      "competences_titre": "Bulie nka gị elu",
+      "competences_texte": "Ọchịchị, ihe ọhụrụ, AI, azụmahịa, mmepe akụ na ụba na mmekọrịta ọha."
+    },
+    "outils": {
+      "elearning": "Nyiwe e-learning",
+      "inscription": "Ndebanye aha n'ọzụzụ",
+      "suivi": "Nsochi ọganihu"
+    }
+  },
+  "formation": {
+    "type_defaut": "Ọzụzụ",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Nnọkọ ọmụmụ",
+      "concertation": "Mkparịta ụka",
+      "grand_public": "Ọzụzụ maka ọha"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Ndebanye aha mepere emepe",
+      "complet": "Ọ jupụtala",
+      "en_cours": "Na-aga",
+      "termine": "Ọ gwụla",
+      "annule": "A kagbuola",
+      "programme": "E mere atụmatụ ya",
+      "suspendu": "A kwụsịrị ya"
+    },
+    "prochainement": "N'oge na-adịghị anya",
+    "formats": {
+      "en_ligne": "N'ịntanetị",
+      "presentiel": "Ihu na ihu",
+      "hybride": "Ngwakọta"
+    },
+    "formateur": "Onye nkuzi",
+    "debut": "Mmalite",
+    "places": "Oghere",
+    "inscrits_sur": "{inscrits}/{places} debanyere aha"
+  },
+  "filtres": {
+    "titre": "Họchaa ọzụzụ",
+    "type": "Ụdị ọzụzụ",
+    "statut": "Ọnọdụ",
+    "reinitialiser": "Malite nhọcha ọzọ"
+  },
+  "faculte": {
+    "ecole_partenaire": "Ụlọ akwụkwọ mmekọ",
+    "licences": "enweghị asambodo mahadum mbụ | asambodo mahadum mbụ {n} | asambodo mahadum mbụ {n}",
+    "masters": "enweghị master | master {n} | master {n}",
+    "doctorats": "enweghị doctorate | doctorate {n} | doctorate {n}",
+    "certificats": "enweghị asambodo | asambodo {n} | asambodo {n}",
+    "interesses": "onye {n} nwere mmasị | onye {n} nwere mmasị | ndị {n} nwere mmasị",
+    "manifester_interet": "Gosi mmasị m",
+    "erreur_chargement": "Enweghị ike ibu ngalaba mahadum a ugbu a.",
+    "meta_titre": "Ngalaba mahadum | Muniversa",
+    "libelle": "Ngalaba mahadum",
+    "programmes": {
+      "licences": "Asambodo mahadum mbụ",
+      "masters": "Master",
+      "doctorats": "Doctorate",
+      "certificats": "Asambodo"
+    },
+    "non_chargee": "Enweghị ike ibu ngalaba mahadum a",
+    "introuvable": "Ahụghị ngalaba mahadum",
+    "introuvable_texte": "Ngalaba mahadum ị na-achọ adịghị ma ọ bụ ọ bụghịzi onye mmekọ.",
+    "retour": "Laghachi na ngalaba mahadum",
+    "a_propos": "Banyere",
+    "programmes_proposes": "Mmemme a na-enye",
+    "points_forts": "Ihe ndị kacha mma",
+    "domaines": "Ngalaba ọmụmụ",
+    "site": "Webụsaịtị ụlọ akwụkwọ",
+    "conditions": "Ihe a chọrọ maka nnabata",
+    "diplome_minimum": "Asambodo kacha ala",
+    "langues_enseignement": "Asụsụ nkuzi",
+    "frais_annuels": "Ụgwọ afọ",
+    "frais_fourchette": "{min} ruo {max} FCFA",
+    "bourses": "Enwere ike inweta sikọlaashịpụ",
+    "periodes": "Oge ndebanye aha",
+    "effectifs": "Ọnụ ọgụgụ ụmụ akwụkwọ",
+    "inscrits_total": "Ndị debanyere aha niile",
+    "cette_annee": "Afọ a",
+    "candidater": "Tinye akwụkwọ"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Usoro ọzụzụ",
+    "chapitres": "enweghị isiakwụkwọ | isiakwụkwọ {n} | isiakwụkwọ {n}",
+    "lecons": "enweghị nkuzi | nkuzi {n} | nkuzi {n}",
+    "vide": "Usoro zuru ezu nke ọzụzụ a ga-adị n'oge na-adịghị anya.",
+    "ma_progression": "Ọganihu m",
+    "progression": "nkuzi {faites}/{total} · {pct} %",
+    "reserve_titre": "Ọdịnaya dịịrị naanị ndị debanyere aha",
+    "reserve_texte": "Debanye aha n'efu iji nweta vidiyo, akwụkwọ na ihe enyemaka nke nkuzi ọ bụla.",
+    "inscrire_acceder": "Debanye aha iji nweta ya",
+    "chapitre_n": "Isiakwụkwọ {n}.",
+    "document": "Akwụkwọ",
+    "video_lecon": "Vidiyo nkuzi",
+    "telecharger_document": "Budata akwụkwọ",
+    "lecon_terminee": "Nkuzi agwụla",
+    "marquer_terminee": "Kaa akara na ọ gwụla"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: Ụlọ akwụkwọ mahadum maka mmepe Afrịka | AfricanS",
+    "meta_description": "Ịgbasa ọzụzụ maka ọtụtụ mmadụ banyere ihe ndị dị mkpa maka mmepe na ọchịchị n'Afrịka.",
+    "sections": {
+      "facultes_titre": "Ngalaba mahadum",
+      "facultes_description": "Chọpụta ngalaba mahadum mmekọ anyị na mmemme ha dị elu.",
+      "facultes_action": "Nyochaa ngalaba mahadum",
+      "formations_titre": "Ọzụzụ",
+      "formations_description": "MOOC, nnọkọ ọmụmụ na mkparịta ụka iji zụlite nka gị."
+    },
+    "voir_formations": "Hụ ọzụzụ",
+    "aide": "Gịnị bụ Muniversa?",
+    "a_venir": "Ọzụzụ na-abịa",
+    "inscrits": "onye {n} debanyere aha | onye {n} debanyere aha | ndị {n} debanyere aha",
+    "aucune_titre": "Enweghị ọzụzụ na-abịa ugbu a",
+    "aucune_texte": "Nnọkọ ndị na-esote ga-apụta ebe a ozugbo e meghere ha.",
+    "stats": {
+      "titre": "Ọnụ ọgụgụ",
+      "facultes": "Ngalaba mahadum mmekọ",
+      "formations": "Ọzụzụ dịnụ",
+      "apprenants": "Ndị na-amụ ihe debanyere aha",
+      "territoires": "Mpaghara nọchitere anya"
+    }
+  },
+  "formations": {
+    "titre": "Ọzụzụ dịnụ",
+    "sous_titre": "MOOC, CLOM, nnọkọ ọmụmụ na mkparịta ụka iji zụlite nka gị",
+    "compteur": "enweghị ọzụzụ | ọzụzụ {n} | ọzụzụ {n}",
+    "rechercher": "Chọọ ọzụzụ",
+    "recherche_placeholder": "Isiokwu, onye nkuzi, okwu isi…",
+    "trier_par": "Hazie site na",
+    "aucune_critere": "Enweghị ọzụzụ dabara n'ihe ị chọrọ",
+    "aucune_programmee": "Enweghị ọzụzụ e mere atụmatụ ya ugbu a",
+    "filtres": "Nhọcha",
+    "aussi": "Ihe ọzọ dị na Muniversa",
+    "mon_espace": "Ohere m",
+    "africalive": "Africalive",
+    "inscription_titre": "Debanye aha n'ọzụzụ",
+    "inscription_confirmer": "Ị chọrọ idebanye aha na {titre}.",
+    "inscription_en_cours": "Ọ na-edebanye aha…",
+    "meta_titre": "Ọzụzụ | Muniversa",
+    "inscription_reussie": "Ndebanye aha gara nke ọma!",
+    "inscription_erreur": "Njehie mgbe a na-edebanye aha. Biko, lelee na ị banyela."
+  },
+  "detail": {
+    "introuvable_titre": "Ahụghị ọzụzụ",
+    "introuvable_texte": "Ọzụzụ a adịghị ma ọ bụ a naghị enyezi ya.",
+    "retour": "Laghachi na ọzụzụ",
+    "objectif": "Ebumnuche",
+    "objectif_vide": "A ga-akọwa ebumnuche ọzụzụ a n'oge na-adịghị anya.",
+    "presentation": "Ngosi",
+    "prerequis": "Ihe a chọrọ tupu",
+    "intervenants": "Ndị nkuzi",
+    "responsable": "Onye na-ahụ maka ọzụzụ",
+    "autres_intervenants": "Enwere ike ikwupụta ndị nkuzi ndị ọzọ tupu mmalite.",
+    "inscription": "Ndebanye aha",
+    "acces_en_ligne": "Nnweta n'ịntanetị",
+    "inscrit": "Ị debanyela aha",
+    "fin": "Njedebe",
+    "format": "Ụdị",
+    "ville": "Obodo",
+    "certifiante": "Na-enye asambodo",
+    "evaluation_finale": "Nnwale ikpeazụ"
+  },
+  "facultes": {
+    "meta_titre": "Ngalaba mahadum mmekọ | Muniversa",
+    "titre": "Ngalaba mahadum mmekọ anyị",
+    "sous_titre": "Ngalaba mahadum na-arụkọ ọrụ na Muniversa maka ihe ịga nke ọma gị n'agụmakwụkwọ",
+    "compteur": "enweghị ngalaba mahadum | ngalaba mahadum {n} | ngalaba mahadum {n}",
+    "inscriptions_fermees": "Ndebanye aha emechiela",
+    "aucune": "Enweghị ngalaba mahadum mmekọ ugbu a",
+    "aucune_critere": "Enweghị ngalaba mahadum dabara n'ihe ị chọrọ",
+    "recherche_placeholder": "Aha, mkpụrụ aha, ngalaba…",
+    "domaine": "Ngalaba ọmụmụ",
+    "tous_domaines": "Ngalaba niile",
+    "type_etablissement": "Ụdị ụlọ akwụkwọ",
+    "tous_types": "Ụdị niile",
+    "public": "Nke ọha",
+    "prive": "Nke onwe",
+    "ouvertes_uniquement": "Naanị ndebanye aha mepere emepe",
+    "interet_pour": "Ị na-egosi mmasị gị na {titre}.",
+    "candidature_fermee": "Ntinye akwụkwọ n'ịntanetị emepebeghị. Ka ọ dị ugbu a, biko kpọtụrụ ụlọ akwụkwọ mmekọ ahụ ozugbo.",
+    "erreur_liste": "Njehie mgbe a na-ebu ngalaba mahadum",
+    "erreur_introuvable": "Ahụghị ngalaba mahadum",
+    "erreur_detail": "Njehie mgbe a na-ebu ngalaba mahadum"
+  },
+  "mon_espace": {
+    "titre": "Ohere INUDA m",
+    "sous_titre": "Soro njem ọzụzụ gị",
+    "mes_inscriptions": "Ndebanye aha m",
+    "gerer": "Jikwaa ọzụzụ gị ma soro ọganihu gị",
+    "retour": "Laghachi na INUDA",
+    "stats": {
+      "suivies": "Ọzụzụ ị na-eso",
+      "terminees": "Ndị gwụrụ"
+    },
+    "statuts": {
+      "en_cours": "Na-aga",
+      "terminee": "Ọ gwụla",
+      "non_commencee": "Amalitebeghị"
+    },
+    "demo_titre": "Ọnọdụ ngosi",
+    "demo_texte": "Peeji a na-egosi data ngosi. Biko, banye ka ị hụ ezigbo ndebanye aha gị ma soro ọganihu gị.",
+    "recherche_placeholder": "Chọọ ọzụzụ…",
+    "tous_statuts": "Ọnọdụ niile",
+    "progression": "Ọganihu",
+    "inscrit_le": "Debanyere aha na {date}",
+    "heures_estimees": "ihe dịka {n} h",
+    "certificat": "Asambodo",
+    "aucune": "Ahụghị ndebanye aha ọ bụla",
+    "decouvrir": "Chọpụta ọzụzụ",
+    "meta_titre": "Ohere m - INUDA",
+    "fil_universite": "Mahadum",
+    "fil_mon_espace": "Ohere m"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Gịnị bụ BadGoodhabits?",
+      "erreur_chargement": "Enweghị ike ibu onyinye ndị ahụ",
+      "feliciter": "Kelee",
+      "gravite": "Ịdị njọ",
+      "impact": "Mmetụta",
+      "impact_niveau": "Mmetụta {niveau}",
+      "meta_description": "Ịkọ omume ọjọọ na ịkele ezi omume.",
+      "meta_titre": "BadGoodhabits: Ọchịchị ụmụ amaala | AfricanS",
+      "preuve": "Ihe akaebe",
+      "sous_titre": "Kọọ omume ọjọọ ma kelee ezi omume",
+      "vide": "Onyinye e bipụtara ga-apụta ebe a."
+    },
+    "compteurs": {
+      "felicitations": "ekele {n} | ekele {n} | ekele {n}",
+      "likes": "like {n} | like {n} | like {n}",
+      "soutiens": "nkwado {n} | nkwado {n} | nkwado {n}"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Mepụta ndepụta ezi omume ndị ọzọ nwere ike iṅomi.",
+            "titre": "Chekwaa atụmatụ ndị ahụ"
+          },
+          "partager": {
+            "texte": "Gbasaa onyinye ndị ahụ na mgbidi obodo ka a mata ha.",
+            "titre": "Kesaa ebe niile"
+          },
+          "signaler": {
+            "texte": "Dekọọ omume ọjọọ na ihe akaebe (foto, akwụkwọ PDF).",
+            "titre": "Kọọ ihe na-emebi"
+          },
+          "valoriser": {
+            "texte": "Gosipụta atụmatụ ndị bụ ezigbo ihe nlereanya na-akpali mmụọ.",
+            "titre": "Kwalite ihe kacha mma"
+          }
+        },
+        "intro": "Omume anyị kwa ụbọchị na-akpụzi Afrịka nke echi. {marque} bụ ohere ụmụ amaala iji {bonnes} ma {nuit} ọdịmma ọha, dabere n'eziokwu a pụrụ inyocha: ka anyị zụlite ọnụ ọrụ ọma, nghọta na ịbụ nwa amaala na-arụsi ọrụ ike.",
+        "intro_bonnes": "gosipụta ezi omume",
+        "intro_nuit": "kọọ ihe na-emebi",
+        "objectif": "Ime ka ịhụ obodo n'anya na ọrụ onwe onye sie ike, ịkwalite nghọta na ịza ajụjụ, na ịgbasa ihe nlereanya ọma na-akpali ọtụtụ mmadụ.",
+        "outils": {
+          "gravite": "Ịdị njọ na mmetụta",
+          "partage": "Nkesa n'obodo",
+          "photos": "Foto na akwụkwọ (PDF)",
+          "signalements": "Akụkọ nwere ihe akaebe"
+        },
+        "sous_titre": "Kọọ ihe na-emebi, kelee ihe na-akpali mmụọ"
+      },
+      "commun": {
+        "faire": "Ihe ị nwere ike ime ebe a",
+        "notre_objectif": "Ebumnuche anyị",
+        "outils": "Ngwaọrụ dịịrị gị"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Hazie nyocha ọ bụla n'akụkụ abụọ: echiche ajọ na eziokwu.",
+            "titre": "Bipụta nyocha"
+          },
+          "reagir": {
+            "texte": "Hụ akụkụ ndị ahụ n'anya, meghachi site na emoji ma kọọ ọdịnaya na-aghọgbu.",
+            "titre": "Meghachi ma kọọ"
+          },
+          "sources": {
+            "texte": "Kọwaa ebe o si bịa ma tinye ihe akaebe (foto ma ọ bụ PDF).",
+            "titre": "Laghachi n'isi iyi"
+          },
+          "verifier": {
+            "texte": "Nyochaa akụkọ, foto, vidiyo na asịrị, ọnụ.",
+            "titre": "Nyochaa ọnụ"
+          }
+        },
+        "intro": "N'ịntanetị, ọtụtụ echiche ajọ na ozi ụgha na-agbasa banyere Afrịka. {marque} bụ ohere ebe anyị na-enyocha {ensemble} ọdịnaya na-agbasa, akụkọ, foto, vidiyo, asịrị, iji mata eziokwu na ụgha ma kọọ akụkọ Afrịka {fiable}.",
+        "intro_ensemble": "ọnụ",
+        "intro_fiable": "a pụrụ ịtụkwasị obi, nke doro anya ma enyochara",
+        "objectif": "Ibelata ozi ụgha na echiche ajọ banyere Afrịka, ime ka onye ọ bụla nwee uche nyocha, na igosi ezigbo onyonyo kọntinent ahụ.",
+        "outils": {
+          "collaborative": "Nyocha ọnụ",
+          "reactions": "Mmeghachi omume na akụkọ",
+          "sources": "Isi iyi na ihe akaebe",
+          "volets": "Akụkụ echiche ajọ / eziokwu"
+        },
+        "sous_titre": "Nyochaa ozi ma chebe eziokwu banyere Afrịka"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Jikọọ echiche gị na isiokwu: ọchịchị, agụmakwụkwọ, ahụike, gburugburu ebe obibi…",
+            "titre": "Lekwasị anya n'ihe dị mkpa"
+          },
+          "diffuser": {
+            "texte": "Kesaa aro ndị na-akpali gị na mgbidi obodo.",
+            "titre": "Gbasaa ya n'obodo"
+          },
+          "explorer": {
+            "texte": "Chọgharịa ma họchaa echiche obodo site n'isiokwu na mpaghara.",
+            "titre": "Nyochaa aro ndị ahụ"
+          },
+          "proposer": {
+            "texte": "Bipụta aro a haziri nke ọma: ebumnuche, ụzọ e si eme ya na ndị ga-erite uru.",
+            "titre": "Tụọ aro echiche"
+          }
+        },
+        "intro": "Afrịka jupụtara n'echiche na nka. {marque} bụ ụlọ nyocha nke amamihe ọnụ: ohere ebe anyị na-achịkọta echiche, ọkachamara na ahụmahụ iji chepụta, ọnụ, {reponses} maka ịma aka nke kọntinent a, ụmụ Afrịka nọ n'ofesi na diaspora.",
+        "intro_reponses": "azịza doro anya",
+        "objectif": "Ime ka ngwọta ọhụrụ pụta maka mmepe Afrịka, ime ka ụmụ amaala sonye n'ọtụtụ nnukwu mkparịta ụka, na iweta ndị ọkachamara, ụlọ ọrụ na ụmụ amaala nso.",
+        "outils": {
+          "categories": "Otu isiokwu",
+          "partage": "Nkesa n'obodo",
+          "recherche": "Ọchụchọ na nhọcha",
+          "structurees": "Aro a haziri nke ọma"
+        },
+        "sous_titre": "Ụlọ nyocha nke amamihe ọnụ maka Afrịka"
+      }
+    },
+    "erreurs": {
+      "chargement": "Njehie mgbe a na-ebu",
+      "inconnue": "Njehie amaghị",
+      "partage": "Njehie mgbe a na-ekesa.",
+      "reaction": "Njehie mgbe a na-emeghachi",
+      "signalement": "Njehie mgbe a na-akọ"
+    },
+    "factcheck": {
+      "aide": "Gịnị bụ Factcheck?",
+      "meta_description": "Nyochaa ọnụ echiche ajọ na ozi ụgha na-agbasa banyere Afrịka.",
+      "meta_titre": "Factcheck: Ọchịchị ụmụ amaala | AfricanS",
+      "prejuge": "Echiche ajọ",
+      "preuve_pdf": "Ihe akaebe (PDF)",
+      "preuve_photo": "Hụ ihe akaebe (foto)",
+      "publier": "Bipụta factcheck",
+      "realite": "Eziokwu",
+      "sans_preuve": "Enweghị ihe akaebe",
+      "sources": "Isi iyi",
+      "sous_titre": "Nyochaa echiche ajọ banyere Afrịka",
+      "type": {
+        "adage_legende": "Ilu / Akụkọ ifo",
+        "fait_vecu": "Ihe e biri ma ọ bụ hụrụ anya",
+        "on_dit": "A na-ekwu / a nụrụ"
+      },
+      "vide": "Nyocha e bipụtara ga-apụta ebe a."
+    },
+    "filtres": {
+      "titre": "Nhọcha",
+      "tous_territoires": "Mpaghara niile",
+      "verifies_uniquement": "Naanị ndị akwadoro"
+    },
+    "ideaforces": {
+      "aide": "Gịnị bụ Ideaforces?",
+      "aucune": "Ahụghị echiche ọ bụla",
+      "meta_description": "Ịkesa echiche na ntụziaka banyere ihe dị mkpa maka mmepe kọntinent a.",
+      "meta_titre": "Ideaforces: Ọchịchị ụmụ amaala | AfricanS",
+      "objectif": "Ebumnuche",
+      "proposer": "Tụọ aro echiche",
+      "sous_titre": "Kesaa echiche na ntụziaka banyere ihe dị mkpa maka mmepe",
+      "vide": "Aro e bipụtara ga-apụta ebe a."
+    },
+    "index": {
+      "aucune": "Enweghị onyinye ugbu a",
+      "contributions": "Onyinye",
+      "dernieres": "Onyinye ndị ikpeazụ",
+      "espaces": {
+        "badhabits": "Ịkọ omume ọjọọ na àgwà na-emebi ihe.",
+        "factcheck": "Nyocha eziokwu na ọgụ megide ozi ụgha.",
+        "ideaforces": "Aro echiche na ike ọma maka Afrịka."
+      },
+      "espaces_titre": "Ohere ụmụ amaala atọ",
+      "explorer": "Nyochaa",
+      "meta_description": "Ime ka ụmụ amaala Afrịka, ụmụ Afrịka nọ n'ofesi na diaspora sonye n'ime ka ọchịchị ndọrọ ndọrọ ọchịchị, mmekọrịta ọha na akụ na ụba nke Afrịka ka mma.",
+      "meta_titre": "Novagouv: Ọchịchị ụmụ amaala | AfricanS",
+      "sous_titre": "Nyere aka mee ka ọha anyị ka mma",
+      "vide": "Onyinye nke ohere atọ ahụ ga-apụta ebe a ozugbo e bipụtara ha."
+    },
+    "liste": {
+      "aucun_resultat": "Ahụghị nsonaazụ ọ bụla",
+      "filtres": "(a họchara) | (a họchara) | (a họchara)",
+      "modifier_filtres": "Nwaa ịgbanwe nhọcha ọchụchọ gị.",
+      "resultats": "enweghị nsonaazụ | nsonaazụ {n} | nsonaazụ {n}"
+    },
+    "modale": {
+      "ajouter_url": "Tinye URL",
+      "aucun_media": "Enweghị midia. Tinye URL foto, vidiyo ma ọ bụ akwụkwọ ma ọ dị mkpa.",
+      "choisir_image": "Họrọ foto",
+      "date_publication": "Ụbọchị e dekọrọ bụ ụbọchị mbipụta.",
+      "erreur_publication": "Njehie mgbe a na-ebipụta",
+      "erreur_territoires": "Njehie mgbe a na-ebu mpaghara",
+      "erreurs": {
+        "territoire": "Biko, họrọ mpaghara."
+      },
+      "image": "Foto ngosi",
+      "image_invalide": "Biko, họrọ foto (JPEG, PNG ma ọ bụ WebP).",
+      "joindre": "Tinye faịlụ",
+      "localisation": "Ebe ọ dị",
+      "medias": "Midia (URL ndị na-abụghị iwu)",
+      "pdf_joint": "Akwụkwọ PDF etinyere",
+      "photo_jointe": "Foto etinyere",
+      "preuve": "Ihe akaebe (foto ma ọ bụ PDF)",
+      "publication_en_cours": "Ọ na-ebipụta…",
+      "publication_immediate": "A ga-ebipụta onyinye gị ozugbo, ndị ọrụ niile ga-ahụkwa ya.",
+      "region": "Mpaghara obodo",
+      "retirer_image": "Wepụ foto",
+      "retirer_preuve": "Wepụ ihe akaebe",
+      "retirer_url": "Wepụ URL {n}",
+      "selectionner_territoire": "Họrọ mpaghara",
+      "televersement": "Ọ na-ebugo…",
+      "televersement_impossible": "Enweghị ike ibugo",
+      "ville": "Obodo / Agbata obi / Ebe"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Tinye usoro",
+      "ajouter_solution": "Tinye aro",
+      "anonyme": "Bipụta n'enweghị aha",
+      "anonyme_aide": "A gaghị egosi aha gị n'ihu ọha",
+      "aucun_media": "Enweghị midia. Tinye URL foto ma ọ bụ vidiyo ma ọ dị mkpa.",
+      "aucune_modalite": "Enweghị usoro. Tinye opekata mpe otu usoro doro anya.",
+      "aucune_solution": "Enweghị aro. Tụọ aro ngwọta doro anya (ọ bụghị iwu).",
+      "categories_bonne": {
+        "civisme": "Ịhụ obodo n'anya",
+        "education": "Agụmakwụkwọ",
+        "environnement": "Gburugburu ebe obibi",
+        "initiative_citoyenne": "Atụmatụ ụmụ amaala",
+        "innovation_sociale": "Ihe ọhụrụ n'ọha",
+        "leadership_exemplaire": "Ndu nlereanya",
+        "sante": "Ahụike",
+        "service_public_exemplaire": "Ọrụ ọha nlereanya",
+        "solidarite": "Ịdị n'otu",
+        "transparence": "Nghọta"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Nnweta ọrụ dị ntakịrị",
+        "corruption": "Nrụrụ aka",
+        "infrastructure_degradee": "Akụrụngwa mebiri emebi",
+        "insalubrite": "Unyi",
+        "probleme_securite": "Nsogbu nchekwa",
+        "service_public_defaillant": "Ọrụ ọha na-adịghị arụ nke ọma"
+      },
+      "courriel": "Email",
+      "description_placeholder_bonne": "Kọwaa nkenke ezi omume a…",
+      "description_placeholder_mauvaise": "Kọwaa nkenke nsogbu ahụ…",
+      "details": "Nkọwa zuru ezu nke nsogbu ahụ",
+      "details_placeholder": "Kọwaa nsogbu ahụ nke ọma, ọnọdụ ya, ihe ọ kpatara…",
+      "erreurs": {
+        "courriel": "Biko, tinye email ziri ezi.",
+        "details": "Nkọwa nsogbu ahụ ga-enwe opekata mpe mkpụrụedemede 10.",
+        "identite": "Ọ dị mkpa ka i tinye aha gị na aha nna gị dịka ọ dị n'akwụkwọ gọọmentị maka akụkọ.",
+        "modalite": "Tinye opekata mpe otu usoro iṅomi ya.",
+        "telephone": "Biko, tinye nọmba ekwentị."
+      },
+      "etapes": {
+        "detail": "Nkọwa",
+        "pratique": "Omume ahụ",
+        "preuves": "Ihe akaebe na ebe",
+        "publication": "Gị na mbipụta"
+      },
+      "identite": "Ozi njirimara gị",
+      "identite_aide": "Akụkọ enweghị ike ịbụ n'enweghị aha: ị ga-ekesa ezigbo njirimara gị na kọntaktị gị.",
+      "modalite_placeholder": "Usoro {n}…",
+      "modalites": "Usoro iji ṅomie ya",
+      "modalites_aide": "Kọwaa usoro iji ṅomie ezi omume a: nzọụkwụ, ọnọdụ, ihe a chọrọ…",
+      "modalites_max": "(kacha usoro 10)",
+      "nom": "Aha nna (akwụkwọ gọọmentị)",
+      "prenom": "Aha mbụ (akwụkwọ gọọmentị)",
+      "preuves": "Ihe akaebe (foto ma ọ bụ PDF)",
+      "preuves_aide": "Ruo faịlụ 5 (foto JPEG, PNG, WebP ma ọ bụ PDF).",
+      "publication_bonne": "A ga-ebipụta ekele gị ozugbo. Kwuo eziokwu ma kpalie mmụọ.",
+      "publication_mauvaise": "A ga-ebipụta akụkọ gị ozugbo. Kwuo eziokwu ma sọpụrụ mmadụ.",
+      "reproductibilite": "Iṅomi / Ibuga ebe ọzọ",
+      "reproductibilite_placeholder": "Kedu ka obodo ndị ọzọ ga-esi ṅomie omume a?",
+      "retirer_modalite": "Wepụ usoro {n}",
+      "retirer_preuve": "Wepụ ihe akaebe {n}",
+      "retirer_solution": "Wepụ aro {n}",
+      "solution_placeholder": "Aro {n}…",
+      "solutions": "Ngwọta a tụrụ aro",
+      "solutions_max": "(kacha aro 10)",
+      "sous_titre_bonne": "Kwalite omume ọchịchị nlereanya",
+      "sous_titre_mauvaise": "Kọọ nsogbu ọchịchị",
+      "telephone": "Kọntaktị (ekwentị)",
+      "temoignages": "Akaebe",
+      "temoignages_placeholder_bonne": "Akaebe, ọnụọgụ, midia…",
+      "temoignages_placeholder_mauvaise": "Akaebe ndị ihe ahụ metụtara ma ọ bụ ndị hụrụ ya anya…",
+      "temoignages_preuves": "Akaebe / Ihe akaebe",
+      "titre_placeholder_bonne": "Chịkọta ezi omume ahụ n'otu ahịrịokwu…",
+      "titre_placeholder_mauvaise": "Chịkọta omume ọjọọ ahụ n'otu ahịrịokwu…"
+    },
+    "modale_factcheck": {
+      "caracteres": "mkpụrụedemede {n} (opekata mpe 10)",
+      "contenu": "Ọdịnaya factcheck",
+      "contenu_placeholder": "Kọwaa echiche ajọ a ga-enyocha ma weta nyocha gị dabere n'eziokwu…",
+      "contenu_trop_court": "Ọdịnaya factcheck ga-enwe opekata mpe mkpụrụedemede 10.",
+      "etapes": {
+        "affirmation": "Okwu ahụ",
+        "analyse": "Nyocha"
+      },
+      "sinon_sans_preuve": "Ma ọ bụghị ya, a ga-egosi “Enweghị ihe akaebe”.",
+      "source": "Isi iyi",
+      "sous_titre": "Nyochaa echiche ajọ banyere Afrịka",
+      "titre": "Bipụta FactCheck",
+      "titre_prejuge": "Isiokwu echiche ajọ",
+      "titre_realite": "Isiokwu eziokwu",
+      "type": "Ụdị",
+      "type_on_dit": "A na-ekwu / a nụrụ ya ebe ọ bụla",
+      "verdict": "Mkpebi",
+      "verdicts": {
+        "faux": "Ụgha",
+        "non_verifie": "Enyochabeghị",
+        "partiellement_vrai": "Eziokwu n'akụkụ",
+        "trompeur": "Na-aghọgbu",
+        "vrai": "Eziokwu"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Tinye nzọụkwụ",
+      "aucune_etape": "Enweghị nzọụkwụ. Kọwaa nzọụkwụ doro anya iji mezuo ya (ọ bụghị iwu).",
+      "categorie": "Ụdị",
+      "categories": {
+        "acces_energie": "Nnweta ike ọkụ",
+        "amelioration_gouvernance": "Ime ka ọchịchị ka mma",
+        "autre": "Ihe ọzọ",
+        "education_formation": "Agụmakwụkwọ na ọzụzụ",
+        "emploi_jeunes": "Ọrụ maka ndị ntorobịa",
+        "environnement": "Gburugburu ebe obibi",
+        "infrastructures": "Akụrụngwa",
+        "lutte_corruption": "Ọgụ megide nrụrụ aka",
+        "retour_cerveaux": "Nlaghachi ndị gụrụ akwụkwọ",
+        "sante_publique": "Ahụike ọha",
+        "transport": "Njem",
+        "union_africains": "Ịdị n'otu ndị Afrịka",
+        "union_diaspora": "Ịdị n'otu diaspora",
+        "urbanisation_durable": "Mmepe obodo mepere emepe na-adigide"
+      },
+      "description_generale": "Nkọwa n'ozuzu",
+      "description_placeholder": "Kọwaa nkenke aro gị…",
+      "details": "Nkọwa zuru ezu nke aro ahụ",
+      "details_placeholder": "Kọwaa echiche gị nke ọma: ebumnuche, usoro, ndị ga-erite uru…",
+      "erreurs": {
+        "categorie": "Biko, họrọ ụdị.",
+        "description": "Nkọwa n'ozuzu ga-enwe opekata mpe mkpụrụedemede 10.",
+        "details": "Nkọwa aro ahụ ga-enwe opekata mpe mkpụrụedemede 10.",
+        "titre": "Isiokwu ga-enwe opekata mpe mkpụrụedemede 5."
+      },
+      "etape_placeholder": "Nzọụkwụ {n}…",
+      "etapes": {
+        "idee": "Echiche ahụ",
+        "localisation": "Ebe ọ dị na midia",
+        "mise_en_oeuvre": "Mmezu"
+      },
+      "impact": "Mmetụta a na-atụ anya ya",
+      "impact_placeholder": "Uru a na-atụ anya ya n'oge dị nso na n'oge dị anya…",
+      "modalites": "Usoro ọrụ doro anya a tụrụ aro",
+      "modalites_max": "(kacha nzọụkwụ 10)",
+      "plan": "Atụmatụ mmezu",
+      "plan_placeholder": "Nzọụkwụ doro anya iji mezuo echiche ahụ…",
+      "preciser_categorie": "Kọwaa ụdị ahụ",
+      "publication_immediate": "A ga-ebipụta aro gị ozugbo, obodo niile ga-ahụkwa ya.",
+      "ressources": "Ihe a chọrọ",
+      "ressources_placeholder": "Ndị mmadụ, ego, ngwa…",
+      "retirer_etape": "Wepụ nzọụkwụ {n}",
+      "sous_titre": "Kesaa ntụziaka maka mmepe",
+      "titre": "Tụọ aro echiche siri ike",
+      "titre_placeholder": "Dee echiche gị n'otu ahịrịokwu doro anya…",
+      "titre_proposition": "Isiokwu aro",
+      "urgence": "Ngwa ngwa",
+      "urgences": {
+        "critique": "Dị oke mkpa",
+        "elevee": "Dị elu",
+        "faible": "Dị ala"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Dị oke mkpa",
+        "faible": "Dị ala",
+        "grave": "Dị njọ",
+        "moyenne": "Nọ n'etiti"
+      },
+      "impact": {
+        "exemplaire": "Nlereanya",
+        "faible": "Dị obere",
+        "fort": "Dị ike",
+        "moyen": "Nọ n'etiti"
+      }
+    },
+    "partage": {
+      "email": "Email",
+      "partager_mur": "Kesaa na mgbidi",
+      "titre_modale": "Kesaa mbipụta a",
+      "titre_mur": "Kesaa na mgbidi /publications",
+      "vous_partagez": "Ị na-ekesa {titre} na mgbidi obodo."
+    },
+    "reactions": {
+      "coeur": "Obi",
+      "jaime_pas": "Ọ masịghị m",
+      "pouce": "Ọ masịrị m",
+      "rire": "Ọ na-eme m ọchị"
+    },
+    "signalement": {
+      "confirmer": "Kọọ mbipụta a dịka ihe na-ekwesịghị ekwesị ma ọ bụ na-aghọgbu?",
+      "deja_signale": "Ị kọọlarị mbipụta a.",
+      "merci": "Daalụ, anabatala akụkọ gị.",
+      "signale": "A kọọla ya",
+      "suspendue": "A kwụsịrị mbipụta a: ọ gafeela ọnụ ọgụgụ akụkọ a kwadoro.",
+      "titre_signale": "Ị kọọla mbipụta a",
+      "titre_signaler": "Kọọ mbipụta a"
+    }
+  }
+}

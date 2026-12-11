@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "الفعاليات الإلكترونية لأفريقيا ومغتربيها",
+    "intro": "{marque} هي مساحتك للفعاليات الإلكترونية بالكامل لجمع أفريقيا ومغتربيها والمنحدرين من أصل أفريقي. ندوات إلكترونية ومؤتمرات ومنتديات وورش عمل: نلتقي حول القضايا الكبرى للقارة من أجل {accent}.",
+    "intro_accent": "تبادل الأفكار والتعلّم من بعضنا البعض وبناء حلول ملموسة معًا",
+    "ce_que_vous_pouvez": "ما يمكنك فعله",
+    "outils_titre": "الأدوات المتاحة لك",
+    "objectif_titre": "هدفنا",
+    "objectif_texte": "إحياء حوار أفريقي شامل حقيقي: نشر المعارف والممارسات الجيدة، وإطلاق شراكات وأشكال تعاون جديدة في أنحاء القارة ومهجرها.",
+    "fonctions": {
+      "organiser_titre": "تنظيم فعالياتك",
+      "organiser_texte": "ندوات إلكترونية أو مؤتمرات أو منتديات أو ورش عمل تشاركية: أطلق فعاليتك وأدِرها ببضع نقرات.",
+      "participer_titre": "المشاركة مباشرة",
+      "participer_texte": "سجّل عبر الإنترنت، وتدخّل خلال الجلسات واطرح أسئلتك في الوقت الفعلي.",
+      "revoir_titre": "المشاهدة في أي وقت",
+      "revoir_texte": "بعد انتهاء الفعالية، تبقى إعادة بثها متاحة متى شئت."
+    }
+  },
+  "outils": {
+    "visioconference": "مؤتمرات الفيديو",
+    "streaming": "البث المباشر",
+    "chat": "دردشة تفاعلية",
+    "inscriptions": "إدارة التسجيلات"
+  },
+  "format": {
+    "tous": "جميع الأنواع",
+    "en_ligne": "عبر الإنترنت",
+    "presentiel": "حضوري",
+    "hybride": "هجين"
+  },
+  "thematiques": {
+    "developpement_durable": "التنمية المستدامة",
+    "environnement_climat": "البيئة والمناخ",
+    "entrepreneuriat": "ريادة الأعمال",
+    "education_formation": "التعليم والتدريب",
+    "sante_bien_etre": "الصحة والرفاه",
+    "agriculture": "الزراعة والصناعات الغذائية",
+    "technologie_numerique": "التكنولوجيا والرقمنة",
+    "culture_arts": "الثقافة والفنون",
+    "gouvernance": "الحوكمة والمجتمع المدني",
+    "energie": "الطاقة",
+    "economie_finance": "الاقتصاد والمالية",
+    "genre_inclusion": "النوع الاجتماعي والإدماج",
+    "jeunesse_leadership": "الشباب والقيادة",
+    "tourisme_patrimoine": "السياحة والتراث",
+    "sport": "الرياضة",
+    "autre": "آخر"
+  },
+  "filtres": {
+    "tous_territoires": "جميع الأقاليم",
+    "proposer": "اقتراح فعالية"
+  },
+  "zones": {
+    "mondial": "عالمي",
+    "afrique": "أفريقيا",
+    "hors_afrique": "خارج أفريقيا"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "كتم الميكروفون",
+      "activer_micro": "تشغيل الميكروفون",
+      "couper_camera": "إيقاف الكاميرا",
+      "activer_camera": "تشغيل الكاميرا",
+      "arreter_ecran": "إيقاف مشاركة الشاشة",
+      "partager_ecran": "مشاركة الشاشة",
+      "baisser_main": "إنزال اليد",
+      "lever_main": "رفع اليد",
+      "cloturer_direct": "إنهاء البث المباشر",
+      "cloturer": "إنهاء",
+      "quitter_direct": "مغادرة البث المباشر"
+    },
+    "moderation": {
+      "titre": "الإشراف",
+      "demandes": "طلبات الكلمة",
+      "aucune_demande": "لا توجد طلبات حاليًا.",
+      "promouvoir": "ترقية",
+      "participants": "المشاركون",
+      "aucun_participant": "لا يوجد مشاركون آخرون.",
+      "retrograder_titre": "إعادته إلى مشاهد",
+      "retrograder": "إعادة إلى مشاهد",
+      "retirer_titre": "إخراج من البث المباشر"
+    },
+    "roles": {
+      "intervenant": "متحدث",
+      "spectateur": "مشاهد",
+      "organisateur": "منظِّم"
+    },
+    "envoyer_reaction": "إرسال التفاعل {emoji}",
+    "chat": {
+      "titre": "دردشة مباشرة",
+      "fermer": "إغلاق الدردشة",
+      "aucun_message": "لا توجد رسائل حاليًا. ابدأ المحادثة!",
+      "placeholder": "رسالتك…",
+      "invite": "ضيف"
+    },
+    "salle": {
+      "direct": "مباشر",
+      "badge_direct": "مباشر",
+      "reconnexion": "جارٍ إعادة الاتصال…",
+      "connexion_impossible": "تعذّر الاتصال بالبث المباشر",
+      "service_indisponible": "خدمة البث غير متاحة مؤقتًا. أعد المحاولة بعد لحظات.",
+      "lien_externe": "الانضمام عبر الرابط الخارجي",
+      "revenir": "العودة إلى الفعالية",
+      "vous": " (أنت)",
+      "activez_camera": "شغّل الكاميرا لبدء البث.",
+      "attente_organisateur": "في انتظار بث المنظِّم…"
+    },
+    "page": {
+      "connexion": "جارٍ الاتصال بالبث المباشر…",
+      "acces_impossible": "تعذّر الوصول إلى البث المباشر",
+      "titre_page": "مباشر · {titre}",
+      "titre_page_defaut": "مباشر | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "فعالياتك الافتراضية الأفريقية الشاملة",
+    "compris": "فهمت"
+  },
+  "partage": {
+    "texte_defaut": "اكتشف « {titre} » على AfricanS",
+    "email": "البريد الإلكتروني",
+    "titre": "مشاركة هذه الفعالية",
+    "plus": "المزيد…",
+    "lien_copie": "تم نسخ الرابط!",
+    "copie": "تم النسخ!",
+    "partager_sur": "مشاركة على {reseau}",
+    "plus_options": "مزيد من خيارات المشاركة"
+  },
+  "modal": {
+    "etape_sur": "الخطوة {n} من {total}: {titre}",
+    "etapes_aria": "خطوات الاقتراح",
+    "etapes": {
+      "evenement": "الفعالية",
+      "quand_ou": "متى وأين",
+      "organisateur": "المنظِّم"
+    },
+    "titre_label": "العنوان *",
+    "titre_placeholder": "عنوان الفعالية",
+    "description_label": "الوصف *",
+    "description_placeholder": "صف فعاليتك…",
+    "thematique_label": "الموضوع *",
+    "choisir_thematique": "اختر موضوعًا",
+    "couverture": "صورة الغلاف",
+    "facultative": "اختيارية",
+    "type_label": "النوع *",
+    "choisir_type": "اختر نوعًا",
+    "territoire_label": "الإقليم *",
+    "choisir_territoire": "اختر إقليمًا",
+    "ville_label": "المدينة *",
+    "ville": "المدينة",
+    "debut_label": "البداية *",
+    "fin_label": "النهاية *",
+    "adresse": "العنوان الدقيق",
+    "adresse_placeholder": "الشارع، الحي، المبنى…",
+    "lien_connexion": "رابط الاتصال",
+    "nombre_places": "عدد المقاعد",
+    "places_placeholder": "اتركه فارغًا إن كان غير محدود",
+    "vous_publiez": "تنشر *",
+    "nom_organisation_label": "اسم المؤسسة *",
+    "nom_organisation_placeholder": "اسم الجهة المنظِّمة",
+    "courriel_contact": "البريد الإلكتروني للتواصل",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "الهاتف",
+    "site_web": "الموقع الإلكتروني",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "إرسال",
+    "erreurs": {
+      "titre": "العنوان مطلوب.",
+      "description": "الوصف مطلوب.",
+      "thematique": "اختر موضوعًا.",
+      "type": "اختر نوع الفعالية.",
+      "territoire": "اختر إقليمًا.",
+      "ville": "المدينة مطلوبة.",
+      "date_debut": "تاريخ البداية مطلوب.",
+      "date_fin": "تاريخ النهاية مطلوب.",
+      "fin_apres_debut": "يجب أن تكون النهاية بعد البداية.",
+      "nom_organisation": "اسم المؤسسة مطلوب."
+    }
+  },
+  "organisateur": {
+    "personnel": "باسمي الشخصي",
+    "personnel_aide": "أنت المنظِّم",
+    "organisation": "باسم مؤسسة",
+    "organisation_aide": "سيُعرض اسم الجهة"
+  },
+  "mes": {
+    "vide": "لم تقترح بعد أي فعالية.",
+    "inscrits_suffixe": "مسجَّل | مسجَّل | مسجَّلين",
+    "demarrer_direct": "بدء البث المباشر",
+    "inscrits": "المسجَّلون",
+    "aucun_inscrit": "لا يوجد مسجَّلون حاليًا.",
+    "modifier_titre": "تعديل الفعالية",
+    "lien_participation": "رابط المشاركة عبر الإنترنت",
+    "lien_enregistrement": "رابط تسجيل الفيديو (YouTube)",
+    "lien_enregistrement_aide": "يُعرض في مشغّل مدمج على الصفحة بعد انتهاء الفعالية.",
+    "date_debut_label": "تاريخ ووقت البداية *",
+    "date_fin_label": "تاريخ ووقت النهاية",
+    "nombre_total_places": "العدد الإجمالي للمقاعد",
+    "vide_illimite": "فارغ إن كان غير محدود",
+    "contact_organisateur": "بيانات اتصال المنظِّم",
+    "email": "البريد الإلكتروني",
+    "apercu": "معاينة",
+    "conserver_image": "اتركه فارغًا للاحتفاظ بالصورة الحالية.",
+    "supprimer_titre": "حذف الفعالية؟",
+    "supprimer_texte": "ستُحذف « {titre} » نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+    "modification_echouee": "فشل التعديل. تحقق من الحقول."
+  },
+  "etats": {
+    "annule": "ملغاة",
+    "termine": "منتهية"
+  },
+  "forum": {
+    "titre_page": "المنتدى: الفعاليات واللقاءات | AfricanS",
+    "meta_description": "Codi-Moi وAfrolang وAfricalive: فضاءات اللقاء الثلاثة في المنصة.",
+    "espaces": {
+      "codimoi": "تدوين المعارف الأفريقية ونقلها: التعليم، الصحة، الزراعة.",
+      "afrolang": "اكتشف اللغات والثقافات الأفريقية عبر برنامجنا اللغوي.",
+      "evenements_titre": "الفعاليات وورش العمل",
+      "evenements": "شارك في الفعاليات الثقافية وورش العمل ولقاءات المجتمع."
+    },
+    "titre": "المنتدى",
+    "sous_titre": "الفعاليات واللقاءات",
+    "aide": "ما هي Africalive؟",
+    "voir_evenements": "عرض الفعاليات",
+    "decouvrir": "اكتشاف"
+  },
+  "forums": {
+    "non_trouvee": "المنشور غير موجود",
+    "retour": "رجوع إلى المنتديات",
+    "fil_evenements": "الفعاليات",
+    "fil_forums": "المنتديات",
+    "detail": "التفاصيل",
+    "titre_page_detail": "تفاصيل المنتدى | AfricanS",
+    "hero_description": "لنحافظ على أفضل ثقافاتنا",
+    "faire_publication": "إنشاء منشور",
+    "aucune_publication": "لم يُعثر على أي منشور",
+    "soyez_premier": "كن أول من يشارك معرفته!",
+    "titre_page": "المنتديات - تدوين القيم | AfricanS"
+  },
+  "detail": {
+    "evenement": "فعالية",
+    "introuvable": "الفعالية غير موجودة",
+    "introuvable_aide": "ربما أُلغيت أو سُحبت.",
+    "participants_connectes": "لا مشاركين متصلين | {n} مشارك متصل | {n} مشاركين متصلين",
+    "rejoindre_mon_direct": "الانضمام إلى بثي المباشر",
+    "rejoindre_direct": "الانضمام إلى البث المباشر",
+    "connectez_rejoindre": "سجّل الدخول للانضمام",
+    "inscrivez_rejoindre": "سجّل في الفعالية للانضمام إلى البث المباشر",
+    "capacite_atteinte": "اكتمل العدد، أعد المحاولة لاحقًا",
+    "direct_pas_ouvert": "البث المباشر لم يُفتح بعد.",
+    "ouvrir_direct": "فتح البث المباشر",
+    "direct_termine": "انتهى البث المباشر لهذه الفعالية.",
+    "infos_pratiques": "معلومات عملية",
+    "horaire": "التوقيت",
+    "format": "الصيغة",
+    "adresse": "العنوان",
+    "lien_participation": "رابط المشاركة",
+    "rediffusion": "إعادة البث",
+    "rediffusion_iframe": "إعادة بث الفعالية",
+    "voir_rediffusion": "مشاهدة إعادة البث",
+    "retour_evenements": "رجوع إلى الفعاليات",
+    "inscription": "التسجيل",
+    "sur_places": "من أصل {n} مقعد | من أصل {n} مقعد | من أصل {n} مقاعد",
+    "inscription_confirmee": "تم تأكيد التسجيل",
+    "s_inscrire": "التسجيل في هذه الفعالية",
+    "connectez_inscrire": "سجّل الدخول لتتمكن من التسجيل.",
+    "au_nom_de": "باسم {nom}",
+    "nom_propre": "منشور باسم شخصي",
+    "og_defaut": "فعاليات وورش عمل أفريقية شاملة | AfricanS",
+    "og_rejoignez": "انضم إلى « {titre} » على AfricanS.",
+    "og_rejoignez_lieu": "انضم إلى « {titre} » في {lieu} على AfricanS.",
+    "titre_page_defaut": "فعالية | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "قادمة",
+    "en_cours": "جارية"
+  },
+  "liste": {
+    "titre_page": "Africalive: الفعاليات وورش العمل | AfricanS",
+    "meta_description": "ندوات إلكترونية ومؤتمرات ومنتديات وورش عمل لأفريقيا ومغتربيها.",
+    "sous_titre": "ندوات إلكترونية، مؤتمرات، منتديات وورش عمل",
+    "grille": "شبكة",
+    "carte": "خريطة",
+    "erreur_chargement": "خطأ في التحميل",
+    "aucun": "لم يُعثر على أي فعالية",
+    "aucun_aide": "جرّب تعديل عوامل التصفية، أو اقترح فعالية جديدة.",
+    "nb_evenements": "{n} فعالية | {n} فعالية | {n} فعاليات",
+    "legende": {
+      "disponibles": "فعاليات متاحة",
+      "selectionne": "محدَّد",
+      "aucun": "لا فعاليات"
+    },
+    "cliquez_territoire": "انقر على إقليم مُبرَز لعرض فعالياته.",
+    "filtres": "عوامل التصفية",
+    "annee": "السنة",
+    "zone": "المنطقة"
+  }
+}

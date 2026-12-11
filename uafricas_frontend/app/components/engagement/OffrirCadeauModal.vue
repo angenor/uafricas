@@ -261,7 +261,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
               :placeholder="t('engagement.offrir.message_placeholder')"
               :aide="t('commun.formulaire.facultatif')"
             />
-            <p class="mt-1 text-right text-[11px] text-af-atone-2">
+            <p class="mt-1 text-end text-[11px] text-af-atone-2">
               {{ message.length }} / {{ MESSAGE_MAX }}
             </p>
           </div>

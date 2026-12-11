@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Koluka na esika nyonso",
+    "placeholder": "Koluka na AfricanS...",
+    "aria_terme": "Liloba ya koluka",
+    "effacer_recherche": "Kolongola bolukiluki",
+    "recentes": "Bolukiluki ya sika",
+    "acces_rapide": "Kokota noki",
+    "aucun_resultat": "Eloko moko te emonani mpo na {terme}",
+    "essayer_autres": "Bomeka na maloba mosusu",
+    "naviguer": "kotambola",
+    "ouvrir": "kofungola",
+    "fermer": "kokanga",
+    "capitale": "Mboka-mokonzi :",
+    "categories": {
+      "evenements": "Makita",
+      "marche": "Zando ya Afrika",
+      "bibliotheque": "Bibliotɛki",
+      "experts": "Bayebi",
+      "projets": "Misala",
+      "television": "Televizio",
+      "radios": "Baradio",
+      "centres": "Bisika ya bonkoko",
+      "formations": "Mateya",
+      "sabbatiques": "Bosangani ya sabatiki",
+      "opportunites": "Mabaku na Afrika",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Profil na ngai",
+    "engagement": "Bomipesi na ngai",
+    "activites": "Misala na ngai",
+    "amis": "Baninga na ngai",
+    "contributions": "Masalisi na ngai",
+    "mes_supports": "Bisaleli na ngai ya media",
+    "invitations_medias": "Mabyangi ya media",
+    "propositions_medias": "Bopendekisi ya media",
+    "recommandations": "Matatoli"
+  },
+  "nav": {
+    "fil": "Makambo ya sika",
+    "activites": "Misala",
+    "communaute": "Lisanga",
+    "application": "Application ya African",
+    "aria_principale": "Botamboli ya liboso",
+    "route_non_rattachee": "Nzela oyo ekangami naino te",
+    "replier": "Kokanga ba-application ya {univers}",
+    "deplier": "Kofungola ba-application ya {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Bonkoko & bomoto",
+      "description": "Boyeba mpe bosepela na bomengo ya bonkoko mpe ya bomoto ya Afrika",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Tobikisa nkota na biso"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Tobatela bonkoko na biso oyo eleki malamu"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Tokumisa Afrika na biso"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Tomikolisa awa mpe bisika mosusu na bonkoko na biso ya mitindo ndenge na ndenge"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Mabaku",
+      "description": "Kozwa mabaku mpe kosala solo mpo na bokoli ya kontina",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Kosala nzete ya libota na yo"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Kozwa lisusu moto oyo obungisaki"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Kobenga mayele ya likolo"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Kopesa mayele na yo na bolingi mpe ofele"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Zando ya Afrika mobimba"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Boyangeli",
+      "description": "Kotombola boyangeli ya polele mpe ya bokebi na Afrika",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Kotalela makanisi ya lokuta na ntina na Afrika"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Kokabola makanisi mpe banzela na makambo ya bokoli"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Kofunda to kosanzola mimeseno"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Mateya & boyebi",
+      "description": "Koyekola mpe kokolisa mayele ya sika mpo na kontina",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Kobongisa likita oyo ekumisi Afrika mpe bokoli na yango"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Kosolola na bibliotɛki ya moto"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Kopesa Baafrika mpe biteyelo nzela ya kotanga mikanda na bino"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, koteya makambo ya ntina mingi"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Mabongisi & misala",
+      "description": "Kopesa motuya na mabongisi mpe misala oyo ekolisaka kontina"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Media",
+      "description": "Kolanda makambo ya sika ya media mpe ya bonkoko ya kontina ya Afrika",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Miziki na bino mpe bavideo ya kokamwa na ntina na Afrika pene na bino"
+        },
+        "tele": {
+          "label": "Televizio",
+          "description": "Televizio na mosala ya bomoko mpe bokoli ya Afrika"
+        },
+        "radio": {
+          "label": "Radio",
+          "description": "Radio na mosala ya bomoko mpe bokoli ya Afrika"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Lolenge : {type}"
+  },
+  "cartes": {
+    "decouvrir": "Koyeba"
+  },
+  "carte_centre": {
+    "programmations": "makita {compte} ekoya | likita {compte} ekoya | makita {compte} ekoya"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Bino"
+  },
+  "carte_territoire": {
+    "drapeau": "Bendele, {nom}",
+    "contributions": "Lisalisi {n} | Lisalisi {n} | Masalisi {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Ekrani {i} na {total}",
+    "compris": "Nasosoli"
+  },
+  "cours_prive": {
+    "protegee": "Ebatelami na code ya sekele",
+    "auteur_inconnu": "Mokomi ayebani te",
+    "connexion": "Ezali kokota…",
+    "ouvrir_salle": "Kofungola salle na ngai",
+    "modifier_code": "Kobongola code"
+  },
+  "etapes": {
+    "aria": "Eteni {n} : {titre}",
+    "position": "Eteni {n} na {total}"
+  },
+  "interactions": {
+    "likes": "Nalingi {nb} | Nalingi {nb} | Nalingi {nb}",
+    "commentaires": "Likanisi {nb} | Likanisi {nb} | Makanisi {nb}",
+    "partages": "Bokaboli {nb} | Bokaboli {nb} | Bokaboli {nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Live ezali kosalema",
+    "non_demarree": "Ebandi naino te",
+    "fermee": "Salle ekangami",
+    "suivre_live": "Kolanda live",
+    "demarrer": "Kobanda"
+  },
+  "publication": {
+    "compte_verifie": "Kɔnti etalelami"
+  },
+  "signalement": {
+    "motif_requis": "Bopona ntina moko.",
+    "motif": "Ntina ya kofunda",
+    "precisions": "Makambo mosusu (ezali na bopusi te)",
+    "precisions_placeholder": "Nini ebangisi bino, mpe esika nini ya komona yango."
+  },
+  "partage": {
+    "succes_texte": "Bokaboli na bino emonani sikoyo na lokasa ya Mapanzi.",
+    "copie_impossible": "Ekoki te kokopia lien.",
+    "legende_trop_longue": "Ndimbola esengeli koleka bilembo {max} te.",
+    "succes_titre": "Ekabolami",
+    "ailleurs": "Kokabola esika mosusu",
+    "connexion_mur": "{lien} mpo na kokabola mpe likambo oyo na efelo ya lisanga.",
+    "connectez_vous": "Bokota",
+    "legende": "Ndimbola (ezali na bopusi te)",
+    "legende_placeholder": "Bobakisa liloba moko mpo na kolanda bokaboli oyo…",
+    "en_cours": "Ezali kokabolama…"
+  },
+  "composeur": {
+    "titre": "Africanité ya sika",
+    "sous_titre": "Baninga na bino bakomona yango ngonga {heures}, na nsima ekolimwa.",
+    "forme": "Lolenge ya africanité",
+    "texte": "Makomi",
+    "image": "Elilingi",
+    "apercu_vide": "Makomi na bino ekomonana awa",
+    "texte_placeholder": "Maloba moke…",
+    "caracteres": "{n} / {max} bilembo",
+    "couleur_fond": "Langi ya nse",
+    "couleur": "Langi {c}",
+    "choisir_image": "Kopona elilingi",
+    "choisir_video": "Kopona video mokuse",
+    "taille_mo": "{taille} Mo",
+    "video_aide": "Video mokuse, 15 Mo kaka. Plateforme ekokitisa eloko moko te.",
+    "legende": "Ndimbola",
+    "facultative": "Ezali na bopusi te",
+    "publication": "Ezali kopanzama…",
+    "trop_long": "Makomi milai mingi (bilembo {n}, {max} kaka)."
+  },
+  "visionneuse": {
+    "aria": "Africanités ya {nom}",
+    "il_y_a_minutes": "eleki miniti {n}"
+  },
+  "barre": {
+    "rechercher": "Koluka na AfricanS",
+    "rechercher_placeholder": "Koluka na AfricanS…",
+    "mon_compte": "Kɔnti na ngai",
+    "decouvrir": "Koyeba AfricanS",
+    "administration": "Boyangeli ya site"
+  },
+  "lateral": {
+    "attout": {
+      "label": "APPS",
+      "description": "Ba-application nyonso ya plateforme AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Masapo mpe masolo ya bonkoko"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Boyekola nkota ya kontina"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Makita mpe makutani na direct"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Bosangani ya bonkoko Afrika-diaspora"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Zando ya Afrika mobimba"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Bayebi mpe bapesi toli ya diaspora"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Misala mpe mabaku"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Mabongisi ya bosangani ya sabatiki"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Biloko ya numerique mpe tekinoloji"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Koyekola mpe kokolisa mayele ya sika"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Boyangeli ya polele mpe ya bokebi"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Media mpe makambo ya sika ya kontina"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Makambo ya sika mpe ba-startup ya Afrika"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Bozwa lisusu bato na bino oyo bobungisaki"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Botala nzete ya libota na bino"
+        }
+      }
+    },
+    "engager": {
+      "label": "NAMIPESI",
+      "description": "Bosala solo mpo na bokoli ya kontina",
+      "liens": {
+        "devenir_expert": {
+          "label": "Kopesa mayele na ngai",
+          "description": "Bokabola mayele na bino na kontina"
+        },
+        "financer_projet": {
+          "label": "Kofuta mosala",
+          "description": "Bosalisa mabongisi oyo ezali na elikya"
+        },
+        "partager_innovation": {
+          "label": "Kokabola likambo ya sika",
+          "description": "Boyebisa makanisi na bino ya sika"
+        },
+        "devenir_partenaire": {
+          "label": "Kokoma moninga ya mosala",
+          "description": "Bosangana na reso ya baninga na biso ya mosala"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "RESO",
+      "description": "Bosangana na bato ya mayele mpe na mabaku",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Koluka profil",
+          "description": "Boluka kati na basangani"
+        },
+        "experts": {
+          "label": "Kobenga moyebi",
+          "description": "Bozwa moyebi oyo bosengeli na ye"
+        },
+        "marche_africain": {
+          "label": "Mabaku",
+          "description": "Botala makambo oyo ezali"
+        }
+      }
+    },
+    "fermer": "Kokanga menu ya ngambo",
+    "ouvrir": "Kofungola menu ya ngambo",
+    "soumettre_alt": "Kotinda mosala",
+    "soumettre": "KOTINDA MOSALA"
+  },
+  "pied": {
+    "logo_alt": "Logo ya AfricanS",
+    "slogan": "Afrika, Ekolo moko mpo na bokoli ya seko.",
+    "liens_rapides": "Ba-lien ya noki",
+    "reseau": "AfricanS na {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "Mokano na biso",
+    "gouvernance": "Boyangeli",
+    "partenaires": "Baninga na biso ya mosala",
+    "faq": "FAQ",
+    "contact": "Bokutana na biso",
+    "devenir_partenaire": "Kokoma moninga ya mosala"
+  },
+  "notifications": {
+    "titre": "Mayebisi",
+    "tout_lu": "Kolakisa nyonso etangami",
+    "aucune": "Liyebisi moko te",
+    "voir_toutes": "Komona mayebisi nyonso"
+  },
+  "navbar": {
+    "mes_points": "Bapwa na ngai",
+    "ouvrir_menu": "Kofungola menu",
+    "rechercher_raccourci": "Koluka (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Ebandeli",
+    "about": "Na ntina na biso",
+    "login": "Kokota",
+    "register": "Komikomisa",
+    "dashboard": "Etando ya bokambi",
+    "projets": "Misala",
+    "universite": "Iniversite",
+    "inuda": "INUDA",
+    "facultes": "Bafakilite",
+    "formations": "Mateya",
+    "mon_espace": "Esika na ngai",
+    "gouvernance": "Boyangeli",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Babibliotɛki",
+    "actions": "Misala",
+    "medias": "Media",
+    "radios": "Baradio",
+    "radio": "Radio",
+    "africans": "Africans",
+    "nationales": "Ya bikolo",
+    "tele": "Televizio",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Bosangani ya sabatiki",
+    "opportunite_afrique": "Mabaku na Afrika",
+    "africain_afro_americain": "Afrocult",
+    "site": "Esika ya bonkoko",
+    "programmation": "Manaka",
+    "centres": "Bisika ya bonkoko",
+    "programmations": "Manaka",
+    "experts": "Bayebi",
+    "marche_africain": "Zando ya Afrika",
+    "financer_projet": "Kofuta mosala",
+    "soumettre_projet": "Kotinda mosala",
+    "evenements": "Makita",
+    "forums": "Bisika ya masolo",
+    "codi_moi": "Codi-Moi",
+    "liste": "Lisiti",
+    "promotion_valeur": "Bokumisi ya mitindo malamu",
+    "devenir_partenaire": "Kokoma moninga ya mosala",
+    "a_propos": "Na ntina na biso",
+    "mission": "Mokano na biso",
+    "partenaires": "Baninga na biso ya mosala",
+    "faq": "FAQ",
+    "contact": "Boyokani",
+    "aria": "Nzela ya botamboli"
+  },
+  "pdf": {
+    "titre": "Kotala mokanda",
+    "page_precedente": "Lokasa oyo eleki",
+    "page_suivante": "Lokasa oyo elandi",
+    "page": "Lokasa"
+  },
+  "texte_repliable": {
+    "voir_moins": "komona moke",
+    "voir_plus": "komona mingi"
+  },
+  "carte_afrique": {
+    "bulle": "makanisi {n} · bofina mpo na komona | makanisi {n} · bofina mpo na komona",
+    "aucun_avis": "Likanisi moko te"
+  },
+  "editeur": {
+    "placeholder": "Bobanda kokoma likambo na bino..."
+  }
+}

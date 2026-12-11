@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "አጠቃላይ ፍለጋ",
+    "placeholder": "በAfricanS ላይ ፈልግ...",
+    "aria_terme": "የፍለጋ ቃል",
+    "effacer_recherche": "ፍለጋውን አጽዳ",
+    "recentes": "የቅርብ ጊዜ ፍለጋዎች",
+    "acces_rapide": "ፈጣን መዳረሻ",
+    "aucun_resultat": "ለ{terme} ምንም ውጤት የለም",
+    "essayer_autres": "በሌሎች የፍለጋ ቃላት ይሞክሩ",
+    "naviguer": "ለማሰስ",
+    "ouvrir": "ለመክፈት",
+    "fermer": "ለመዝጋት",
+    "capitale": "ዋና ከተማ:",
+    "categories": {
+      "evenements": "ዝግጅቶች",
+      "marche": "የአፍሪካ ገበያ",
+      "bibliotheque": "ቤተ መጻሕፍት",
+      "experts": "ባለሙያዎች",
+      "projets": "ፕሮጀክቶች",
+      "television": "ቴሌቪዥን",
+      "radios": "ሬዲዮዎች",
+      "centres": "የባህል ማዕከላት",
+      "formations": "ስልጠናዎች",
+      "sabbatiques": "የሰንበት ዓመት ልውውጦች",
+      "opportunites": "የአፍሪካ ዕድሎች",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "መገለጫዬ",
+    "engagement": "ተሳትፎዬ",
+    "activites": "እንቅስቃሴዎቼ",
+    "amis": "ጓደኞቼ",
+    "contributions": "አስተዋጽኦዎቼ",
+    "mes_supports": "የሚዲያ ጣቢያዎቼ",
+    "invitations_medias": "የሚዲያ ግብዣዎች",
+    "propositions_medias": "የሚዲያ ጥቆማዎች",
+    "recommandations": "ምክሮች"
+  },
+  "nav": {
+    "fil": "የዜና ምግብ",
+    "activites": "እንቅስቃሴዎች",
+    "communaute": "ማህበረሰብ",
+    "application": "የAfrican መተግበሪያ",
+    "aria_principale": "ዋና አሰሳ",
+    "route_non_rattachee": "ገና ያልተያያዘ መስመር",
+    "replier": "የ{univers} መተግበሪያዎችን ሰብስብ",
+    "deplier": "የ{univers} መተግበሪያዎችን ዘርጋ"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "ባህል እና ማንነት",
+      "description": "የአፍሪካን የባህል እና የማንነት ብልጽግና ያግኙ እና ያክብሩ",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "ቋንቋዎቻችንን እናድን"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "ምርጥ ባህሎቻችንን እንጠብቅ"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "አፍሪካችንን እናስተዋውቅ"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "እዚህም ሆነ በሌላ ቦታ በተለያየው ባህላችን እንበልጽግ"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "ዕድሎች",
+      "description": "ዕድሎችን ይጠቀሙ እና ለአህጉሩ ልማት በተጨባጭ ይንቀሳቀሱ",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "የቤተሰብ ሐረግዎን ይሳሉ"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "የጠፋብዎትን ሰው ያግኙ"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "ከፍተኛ ሙያዊ ብቃትን ያንቀሳቅሱ"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "ሙያዎን በበጎ ፈቃደኝነት ያበርክቱ"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "የፓን-አፍሪካ የገበያ ቦታ"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "አስተዳደር",
+      "description": "በአፍሪካ ግልጽ እና ተጠያቂ አስተዳደርን ማስፋፋት",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "ስለ አፍሪካ ያሉ የተሳሳቱ አመለካከቶችን ያረጋግጡ"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "በልማት ጉዳዮች ላይ ሀሳቦችን እና አቅጣጫዎችን ያጋሩ"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "ልማዶችን ያጋልጡ ወይም ያመስግኑ"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "ስልጠና እና እውቀት",
+      "description": "ለአህጉሩ ይሰልጥኑ እና አዳዲስ ክህሎቶችን ያዳብሩ",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "አፍሪካን እና ልማቷን የሚያጎላ ዝግጅት ያዘጋጁ"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "ከሰው ቤተ መጻሕፍት ጋር ይነጋገሩ"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "አፍሪካውያን እና ትምህርት ቤቶች ሥራዎችዎን እንዲያነቡ ያስችሉ"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa፣ በቅድሚያ ጉዳዮች ላይ ማስተማር"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "ተነሳሽነቶች እና ፕሮጀክቶች",
+      "description": "ለአህጉሩ ልማት ተስፋ ሰጪ የሆኑ ተነሳሽነቶችን እና ፕሮጀክቶችን ማጉላት"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "ሚዲያ",
+      "description": "የአፍሪካ አህጉርን የሚዲያ እና የባህል ዜናዎች ይከታተሉ",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "ሙዚቃዎ እና ስለ አፍሪካ ልዩ ቪዲዮዎች በእጅዎ"
+        },
+        "tele": {
+          "label": "ቴሌቪዥን",
+          "description": "ለአፍሪካ አንድነት እና ልማት የሚያገለግል ቴሌቪዥን"
+        },
+        "radio": {
+          "label": "ሬዲዮ",
+          "description": "ለአፍሪካ አንድነት እና ልማት የሚያገለግል ሬዲዮ"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "ዓይነት: {type}"
+  },
+  "cartes": {
+    "decouvrir": "ያግኙ"
+  },
+  "carte_centre": {
+    "programmations": "{compte} መጪ ዝግጅቶች | {compte} መጪ ዝግጅት | {compte} መጪ ዝግጅቶች"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "እርስዎ"
+  },
+  "carte_territoire": {
+    "drapeau": "ሰንደቅ ዓላማ፣ {nom}",
+    "contributions": "{n} አስተዋጽኦ | {n} አስተዋጽኦ | {n} አስተዋጽኦዎች"
+  },
+  "modale_decouverte": {
+    "ecran": "ገጽ {i} ከ{total}",
+    "compris": "ገብቶኛል"
+  },
+  "cours_prive": {
+    "protegee": "በሚስጥር ኮድ የተጠበቀ",
+    "auteur_inconnu": "ያልታወቀ ደራሲ",
+    "connexion": "በመገናኘት ላይ…",
+    "ouvrir_salle": "ክፍሌን ክፈት",
+    "modifier_code": "ኮዱን አርትዕ"
+  },
+  "etapes": {
+    "aria": "ደረጃ {n}: {titre}",
+    "position": "ደረጃ {n} ከ{total}"
+  },
+  "interactions": {
+    "likes": "{nb} ወድጄዋለሁ | {nb} ወድጄዋለሁ | {nb} ወድጄዋለሁ",
+    "commentaires": "{nb} አስተያየት | {nb} አስተያየት | {nb} አስተያየቶች",
+    "partages": "{nb} ማጋራት | {nb} ማጋራት | {nb} ማጋራቶች"
+  },
+  "carte_salle": {
+    "live_en_cours": "በቀጥታ እየተላለፈ ነው",
+    "non_demarree": "አልተጀመረም",
+    "fermee": "ክፍሉ ተዘግቷል",
+    "suivre_live": "ቀጥታውን ተከታተል",
+    "demarrer": "ጀምር"
+  },
+  "publication": {
+    "compte_verifie": "የተረጋገጠ መለያ"
+  },
+  "signalement": {
+    "motif_requis": "እባክዎ ምክንያት ይምረጡ።",
+    "motif": "የሪፖርቱ ምክንያት",
+    "precisions": "ዝርዝሮች (አማራጭ)",
+    "precisions_placeholder": "ያሳሰበዎት ነገር እና የት እንደሚታይ።"
+  },
+  "partage": {
+    "succes_texte": "ያጋሩት ነገር አሁን በልጥፎች ገጽ ላይ ይታያል።",
+    "copie_impossible": "ሊንኩን መቅዳት አልተቻለም።",
+    "legende_trop_longue": "መግለጫ ጽሑፉ ከ{max} ቁምፊዎች መብለጥ የለበትም።",
+    "succes_titre": "ተጋርቷል",
+    "ailleurs": "በሌላ ቦታ አጋራ",
+    "connexion_mur": "ይህን ይዘት በማህበረሰቡ ግድግዳ ላይም ለማጋራት {lien}።",
+    "connectez_vous": "ይግቡ",
+    "legende": "መግለጫ ጽሑፍ (አማራጭ)",
+    "legende_placeholder": "ይህን ማጋራት የሚያጅብ ቃል ያክሉ…",
+    "en_cours": "በማጋራት ላይ…"
+  },
+  "composeur": {
+    "titre": "አዲስ Africanité",
+    "sous_titre": "ለጓደኞችዎ ለ{heures} ሰዓታት ይታያል፣ ከዚያም ይጠፋል።",
+    "forme": "የAfricanité ቅርጽ",
+    "texte": "ጽሑፍ",
+    "image": "ምስል",
+    "apercu_vide": "ጽሑፍዎ እዚህ ይታያል",
+    "texte_placeholder": "ጥቂት ቃላት…",
+    "caracteres": "{n} / {max} ቁምፊዎች",
+    "couleur_fond": "የዳራ ቀለም",
+    "couleur": "ቀለም {c}",
+    "choisir_image": "ምስል ይምረጡ",
+    "choisir_video": "አጭር ቪዲዮ ይምረጡ",
+    "taille_mo": "{taille} MB",
+    "video_aide": "አጭር ቪዲዮ፣ ቢበዛ 15 MB። መድረኩ ምንም ነገር ዳግም አይጨምቅም።",
+    "legende": "መግለጫ ጽሑፍ",
+    "facultative": "አማራጭ",
+    "publication": "በመለጠፍ ላይ…",
+    "trop_long": "ጽሑፉ በጣም ረጅም ነው ({n} ቁምፊዎች፣ ቢበዛ {max})።"
+  },
+  "visionneuse": {
+    "aria": "የ{nom} Africanités",
+    "il_y_a_minutes": "ከ{n} ደቂቃ በፊት"
+  },
+  "barre": {
+    "rechercher": "በAfricanS ላይ ፈልግ",
+    "rechercher_placeholder": "በAfricanS ላይ ፈልግ…",
+    "mon_compte": "መለያዬ",
+    "decouvrir": "AfricanSን ያግኙ",
+    "administration": "አስተዳደር"
+  },
+  "lateral": {
+    "attout": {
+      "label": "መተግበሪያዎች",
+      "description": "የAfricanS መድረክ ሁሉም መተግበሪያዎች",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "ባህላዊ ተረቶች እና ትረካዎች"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "የአህጉሩን ቋንቋዎች ይማሩ"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "በቀጥታ የሚካሄዱ ዝግጅቶች እና ስብሰባዎች"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "የአፍሪካ-ዳያስፖራ የባህል ልውውጦች"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "የፓን-አፍሪካ የገበያ ቦታ"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "የዳያስፖራ ባለሙያዎች እና አማካሪዎች"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "የሥራ ማስታወቂያዎች እና ዕድሎች"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "የሰንበት ዓመት ልውውጥ ፕሮግራሞች"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "ዲጂታል ሀብቶች እና ቴክኖሎጂዎች"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "ይሰልጥኑ እና አዳዲስ ክህሎቶችን ያዳብሩ"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "ግልጽ እና ተጠያቂ አስተዳደር"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "የአህጉሩ ሚዲያዎች እና ዜናዎች"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "የአፍሪካ ፈጠራዎች እና ጀማሪ ኩባንያዎች"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "የጠፉብዎትን ወዳጆች ያግኙ"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "የቤተሰብ ሐረግዎን ይቃኙ"
+        }
+      }
+    },
+    "engager": {
+      "label": "እሳተፋለሁ",
+      "description": "ለአህጉሩ ልማት በተጨባጭ ይንቀሳቀሱ",
+      "liens": {
+        "devenir_expert": {
+          "label": "ሙያዬን አበርክት",
+          "description": "ክህሎቶችዎን ለአህጉሩ ያጋሩ"
+        },
+        "financer_projet": {
+          "label": "ፕሮጀክት ደግፍ",
+          "description": "ተስፋ ሰጪ ተነሳሽነቶችን ይደግፉ"
+        },
+        "partager_innovation": {
+          "label": "ፈጠራ አጋራ",
+          "description": "አዳዲስ ሀሳቦችዎን ያስተዋውቁ"
+        },
+        "devenir_partenaire": {
+          "label": "አጋር ሁን",
+          "description": "የአጋሮቻችንን አውታረ መረብ ይቀላቀሉ"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "ትስስር",
+      "description": "ከተሰጥኦዎች እና ዕድሎች ጋር ይገናኙ",
+      "liens": {
+        "retrouver_profil": {
+          "label": "መገለጫ ፈልግ",
+          "description": "ከአባላት መካከል ይፈልጉ"
+        },
+        "experts": {
+          "label": "ሙያዊ ብቃትን አንቀሳቅስ",
+          "description": "የሚያስፈልግዎትን ባለሙያ ያግኙ"
+        },
+        "marche_africain": {
+          "label": "ዕድሎች",
+          "description": "ያሉትን ቅናሾች ያግኙ"
+        }
+      }
+    },
+    "fermer": "የጎን ምናሌውን ዝጋ",
+    "ouvrir": "የጎን ምናሌውን ክፈት",
+    "soumettre_alt": "ፕሮጀክት አስገባ",
+    "soumettre": "ፕሮጀክት አስገባ"
+  },
+  "pied": {
+    "logo_alt": "የAfricanS አርማ",
+    "slogan": "አፍሪካ፣ ለዘላቂ ልማት አንድ ሀገር።",
+    "liens_rapides": "ፈጣን ሊንኮች",
+    "reseau": "AfricanS በ{reseau}",
+    "copyright": "የቅጂ መብት {annee}",
+    "mission": "ተልዕኳችን",
+    "gouvernance": "አስተዳደር",
+    "partenaires": "አጋሮቻችን",
+    "faq": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+    "contact": "ያግኙን",
+    "devenir_partenaire": "አጋር ይሁኑ"
+  },
+  "notifications": {
+    "titre": "ማሳወቂያዎች",
+    "tout_lu": "ሁሉንም እንደተነበበ ምልክት አድርግ",
+    "aucune": "ምንም ማሳወቂያ የለም",
+    "voir_toutes": "ሁሉንም ማሳወቂያዎች አሳይ"
+  },
+  "navbar": {
+    "mes_points": "ነጥቦቼ",
+    "ouvrir_menu": "ምናሌውን ክፈት",
+    "rechercher_raccourci": "ፈልግ (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "መነሻ",
+    "about": "ስለ እኛ",
+    "login": "መግቢያ",
+    "register": "ምዝገባ",
+    "dashboard": "ዳሽቦርድ",
+    "projets": "ፕሮጀክቶች",
+    "universite": "ዩኒቨርሲቲ",
+    "inuda": "INUDA",
+    "facultes": "ፋኩልቲዎች",
+    "formations": "ስልጠናዎች",
+    "mon_espace": "የእኔ ቦታ",
+    "gouvernance": "አስተዳደር",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "ቤተ መጻሕፍት",
+    "actions": "ተግባራት",
+    "medias": "ሚዲያዎች",
+    "radios": "ሬዲዮዎች",
+    "radio": "ሬዲዮ",
+    "africans": "Africans",
+    "nationales": "ብሔራዊ",
+    "tele": "ቴሌቪዥን",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "የሰንበት ዓመት ልውውጦች",
+    "opportunite_afrique": "በአፍሪካ ያሉ ዕድሎች",
+    "africain_afro_americain": "Afrocult",
+    "site": "የባህል ማዕከል",
+    "programmation": "መርሐ ግብር",
+    "centres": "የባህል ማዕከላት",
+    "programmations": "መርሐ ግብር",
+    "experts": "ባለሙያዎች",
+    "marche_africain": "የአፍሪካ ገበያ",
+    "financer_projet": "ፕሮጀክት ደግፍ",
+    "soumettre_projet": "ፕሮጀክት አስገባ",
+    "evenements": "ዝግጅቶች",
+    "forums": "መድረኮች",
+    "codi_moi": "Codi-Moi",
+    "liste": "ዝርዝር",
+    "promotion_valeur": "የእሴቶች ማስተዋወቅ",
+    "devenir_partenaire": "አጋር ይሁኑ",
+    "a_propos": "ስለ እኛ",
+    "mission": "ተልዕኳችን",
+    "partenaires": "አጋሮቻችን",
+    "faq": "ተደጋግመው የሚጠየቁ ጥያቄዎች",
+    "contact": "አድራሻ",
+    "aria": "የአሰሳ ዱካ"
+  },
+  "pdf": {
+    "titre": "የሰነድ እይታ",
+    "page_precedente": "ቀዳሚ ገጽ",
+    "page_suivante": "ቀጣይ ገጽ",
+    "page": "ገጽ"
+  },
+  "texte_repliable": {
+    "voir_moins": "ያነሰ አሳይ",
+    "voir_plus": "ተጨማሪ አሳይ"
+  },
+  "carte_afrique": {
+    "bulle": "{n} አስተያየት · ለማየት ይጫኑ | {n} አስተያየቶች · ለማየት ይጫኑ",
+    "aucun_avis": "ምንም አስተያየት የለም"
+  },
+  "editeur": {
+    "placeholder": "ይዘትዎን መጻፍ ይጀምሩ..."
+  }
+}

@@ -61,7 +61,7 @@
         </p>
 
         <AfricansEtiquette v-if="annonce.quantite && annonce.quantite > 1" class="self-start">
-          <font-awesome-icon icon="fa-solid fa-boxes-stacked" class="mr-1.5" />
+          <font-awesome-icon icon="fa-solid fa-boxes-stacked" class="me-1.5" />
           {{ t('marche.detail.quantite_min', { n: annonce.quantite }) }}
         </AfricansEtiquette>
       </div>

@@ -10,7 +10,7 @@
     />
 
     <div class="mx-auto flex max-w-af-conteneur flex-col items-center gap-10 px-6 lg:flex-row lg:gap-16">
-      <div class="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
+      <div class="flex flex-col items-center gap-5 text-center lg:items-start lg:text-start">
         <h2 class="text-[28px]/[1.4] font-bold text-af-chocolat sm:text-[36px]/[1.4] lg:text-[40px]/[1.4]">
           {{ $t('accueil.expert.titre') }}
         </h2>

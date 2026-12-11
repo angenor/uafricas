@@ -466,7 +466,7 @@ onMounted(async () => {
           <li v-for="post in popularPosts" :key="post.id">
             <button
               type="button"
-              class="w-full rounded-[10px] border border-af-bordure p-3 text-left transition hover:bg-af-chocolat/[0.07]"
+              class="w-full rounded-[10px] border border-af-bordure p-3 text-start transition hover:bg-af-chocolat/[0.07]"
               @click="openPostDetail(post.id)"
             >
               <p class="line-clamp-2 text-[14px]/[1.4]">{{ post.contenu }}</p>

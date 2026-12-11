@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "ما هو Vidafrica؟",
+    "description": "يحتفي Vidafrica بالموسيقى والكليبات والأفلام الأفريقية، وقبل كل شيء باللغات التي أُبدعت بها.",
+    "filtres": "عوامل التصفية",
+    "langues": "اللغات",
+    "pagination": "ترقيم صفحات الفيديوهات",
+    "recherche_placeholder": "العنوان، الفنان، الفيلم…",
+    "titre_page": "Vidafrica: فيديوهات بترجمة مصاحبة باللغات الأفريقية {'|'} AfricanS",
+    "total": "لا توجد فيديوهات | {n} فيديو | {n} فيديوهات",
+    "toutes_langues": "جميع اللغات",
+    "vide": "لا توجد فيديوهات حاليًا",
+    "vide_recherche": "لا يوجد فيديو يطابق بحثك"
+  },
+  "capture": {
+    "avancer_avant_couper": "دع الفيديو يتقدم قليلًا قبل قطع الترجمة المصاحبة.",
+    "echec_enregistrement": "فشل الحفظ، أعد المحاولة.",
+    "ici": "ترجمة من هنا",
+    "jusqu_a_la_fin": "ترجمة حتى النهاية",
+    "passer": "تخطٍّ (فراغ)",
+    "passer_titre": "لا يوجد حوار هنا: التقدم دون إنشاء ترجمة مصاحبة",
+    "piste_requise": "اختر أو أنشئ مسارًا قابلًا للتعديل أدناه لبدء الترجمة المباشرة.",
+    "raccourci_couper": "{espace} للقطع",
+    "raccourcis_saisie": "{entree} تأكيد · {echap} إلغاء",
+    "reecouter": "إعادة الاستماع",
+    "reecouter_titre": "إرجاع التشغيل إلى آخر علامة",
+    "saisie_placeholder": "اكتب الترجمة المصاحبة للمقطع المنقضي…",
+    "secondes": "{n} ث",
+    "titre": "أثناء التشغيل",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "تأكيد ومتابعة"
+  },
+  "contribuer": {
+    "aide_direct": "شغّل الفيديو، ودعه يعمل ثم اقطع لترجمة كل مقطع، إذ تُلتقط الأوقات تلقائيًا.",
+    "aide_karaoke": "ينشئ الوضع المباشر ترجمات مصاحبة على مستوى المقطع. للحصول على تأثير الكاريوكي كلمة بكلمة، دقّقها بعد ذلك عبر « الإدخال اليدوي ».",
+    "aide_manuel": "أدخل كل مقطع مع وقتَي بدايته ونهايته، ثم حدّد التوقيت كلمة بكلمة.",
+    "ajouter_langue": "إضافة لغة",
+    "astuce": "نصيحة: ضع الفيديو في الموضع المناسب ثم انقر على {icone} لالتقاط الوقت (بالميلي ثانية).",
+    "aucun_segment": "لا توجد مقاطع حاليًا.",
+    "aucune_piste": "لم تساهم بعد بأي مسار لهذا الفيديو.",
+    "capturer_position": "التقاط الموضع الحالي للفيديو",
+    "choisir_langue": "اختر لغة…",
+    "confirmer_suppression_piste": "حذف مسار الترجمة المصاحبة هذا؟",
+    "confirmer_suppression_segment": "حذف هذا المقطع؟",
+    "confirmer_suppression_timings": "حذف توقيتات الكلمات لهذا المقطع؟",
+    "debut_ms": "البداية (ms)",
+    "erreurs": {
+      "chargement": "خطأ في التحميل",
+      "chevauchement_autre": "يتداخل هذا المقطع مع مقطع آخر.",
+      "chevauchement_existant": "يتداخل هذا المقطع مع مقطع موجود.",
+      "debut_fin": "يجب أن تكون البداية أصغر من النهاية",
+      "generique": "خطأ",
+      "rafraichissement": "خطأ في التحديث"
+    },
+    "etats": {
+      "en_attente": "قيد انتظار التأكيد",
+      "masque": "مخفي",
+      "publie": "منشور"
+    },
+    "fin_ms": "النهاية (ms)",
+    "intro": "سيُنشر مسارك بعد تأكيده من أحد المشرفين؛ وبعد نشره يمكنك دائمًا تصحيحه: تُطبَّق تعديلاتك فورًا.",
+    "marquer_timings": "تحديد التوقيتات",
+    "marquer_titre": "تحديد التوقيتات كلمة بكلمة",
+    "nouveau_segment": "مقطع جديد",
+    "pas_de_timings": "لا توجد توقيتات للكلمات، انقر على {icone} لتحديدها",
+    "piste_gelee": "هذا المسار {etat}: لم يعد قابلًا للتعديل.",
+    "remarquer": "إعادة التحديد",
+    "saisie_manuelle": "الإدخال اليدوي",
+    "segments": "{n} مقطع | {n} مقطع | {n} مقاطع",
+    "segments_de": "المقاطع، {langue}",
+    "supprimer_piste": "حذف المسار",
+    "supprimer_timings": "حذف التوقيتات",
+    "texte_placeholder": "مثال: مرحبًا بكم في هذا الفيلم الوثائقي",
+    "texte_segment": "نص المقطع",
+    "titre": "المساهمة بترجمات مصاحبة"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "تفاعل مع الفيديوهات وشارك ما أعجبك مع مجتمعك.",
+        "titre": "إعجاب ومشاركة"
+      },
+      "decouvrir": {
+        "texte": "استكشف فيديوهات باللغات الأفريقية ولغات المنحدرين من أصول أفريقية، مترجمة كلمة بكلمة.",
+        "titre": "اكتشاف الأعمال"
+      },
+      "traduire": {
+        "texte": "ترجموا معًا الأغاني والأفلام والوثائقيات لإتاحتها بلغات أخرى.",
+        "titre": "الترجمة والترجمة المصاحبة"
+      }
+    },
+    "intro": "يحتفي {marque} بالموسيقى والكليبات والأفلام الأفريقية، وقبل كل شيء باللغات التي أُبدعت بها. بفضل الترجمة المصاحبة والترجمة {a_plusieurs}، تصبح هذه الأعمال في متناول الجميع ويسافر تراثنا الفني إلى ما وراء حدوده بكثير.",
+    "intro_a_plusieurs": "المُنجزتين جماعيًا",
+    "objectif_texte": "نشر إشعاع اللغات الأفريقية، وتعزيز التفاهم بين الثقافات، والترويج للأعمال السمعية البصرية للقارة ومهجرها.",
+    "objectif_titre": "هدفنا",
+    "outils": {
+      "lecteur": "مشغّل فيديو مدمج",
+      "reactions": "التفاعلات والمشاركة",
+      "sous_titrage": "ترجمة مصاحبة تشاركية"
+    },
+    "outils_titre": "الأدوات المتاحة لك",
+    "que_faire": "ما يمكنك فعله هنا",
+    "sous_titre": "الأعمال الأفريقية، متاحة بجميع لغاتنا"
+  },
+  "erreurs": {
+    "authentification_requise": "المصادقة مطلوبة"
+  },
+  "fil": {
+    "partage_quand": "تمت المشاركة {quand}"
+  },
+  "langues": {
+    "amharique": "الأمهرية",
+    "anglais": "الإنجليزية",
+    "arabe": "العربية",
+    "bambara": "البامبارية",
+    "espagnol": "الإسبانية",
+    "francais": "الفرنسية",
+    "haoussa": "الهوسا",
+    "lingala": "اللينغالا",
+    "mandarin": "الماندرين",
+    "peul": "الفولانية",
+    "portugais": "البرتغالية",
+    "swahili": "السواحيلية",
+    "wolof": "الولوف",
+    "yoruba": "اليوروبا",
+    "zoulou": "الزولو"
+  },
+  "lecteur": {
+    "couper_son": "كتم الصوت",
+    "lecture": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "plein_ecran": "ملء الشاشة",
+    "progression": "شريط تقدم الفيديو",
+    "quitter_plein_ecran": "الخروج من ملء الشاشة",
+    "reactiver_son": "إعادة تشغيل الصوت"
+  },
+  "marquage": {
+    "consigne": "اضغط على {touche} أو انقر على الزر للتحديد",
+    "demarrer": "بدء",
+    "enregistrer": "حفظ التوقيتات",
+    "espace": "Space",
+    "marquer": "تحديد « {mot} »",
+    "recommencer": "البدء من جديد",
+    "termine": "تم تحديد جميع الكلمات!"
+  },
+  "partage": {
+    "echec": "فشلت المشاركة.",
+    "erreur": "خطأ أثناء المشاركة.",
+    "texte_partage": "اكتشف {titre} على AfricanS",
+    "titre": "مشاركة هذا الفيديو",
+    "vous_partagez": "أنت تشارك {titre}."
+  },
+  "presentation": {
+    "compris": "فهمت",
+    "sous_titre": "فيديوهاتك، بجميع لغاتنا"
+  },
+  "proposer": {
+    "ajouter_territoire": "إضافة إقليم…",
+    "auteur_reel": "المؤلف الحقيقي",
+    "auteur_reel_placeholder": "اسم المؤلف الحقيقي للأغنية (إن وُجد)",
+    "autre_langue": "أخرى (حدّد)…",
+    "decharge": "لست مؤلف هذه الأغنية ولا أطالب بأي حق بشأنها.",
+    "description_placeholder": "صف الفيديو باختصار (اختياري)",
+    "erreurs": {
+      "decharge_requise": "يجب أن توافق على إخلاء المسؤولية عن الحقوق.",
+      "envoi": "خطأ أثناء إرسال الفيديو.",
+      "format_video": "صيغة فيديو غير صالحة. الصيغ المقبولة: MP4، WebM.",
+      "format_vignette": "صيغة صورة مصغرة غير صالحة. الصيغ المقبولة: JPG، PNG، WebP.",
+      "langue_requise": "يرجى تحديد اللغة الأصلية للفيديو.",
+      "taille_video": "يتجاوز ملف الفيديو الحد الأقصى البالغ 500 ميغابايت.",
+      "taille_vignette": "تتجاوز الصورة المصغرة الحد الأقصى البالغ 5 ميغابايت.",
+      "titre_requis": "العنوان مطلوب.",
+      "video_requise": "ملف الفيديو مطلوب."
+    },
+    "fichier_video": "ملف الفيديو",
+    "fichier_video_aide": "MP4 أو WebM، 500 ميغابايت كحد أقصى.",
+    "langue_aide": "اللغة المنطوقة أو المغنّاة في الفيديو.",
+    "langue_initiale": "اللغة الأصلية للفيديو",
+    "preciser_langue": "حدّد لغة الفيديو",
+    "selectionner_langue": "اختر اللغة…",
+    "succes_texte": "تم تقديم الفيديو الخاص بك وسيُنشر بعد تأكيده من أحد المشرفين.",
+    "succes_titre": "تم إرسال الفيديو!",
+    "territoires": "الأقاليم",
+    "titre": "اقتراح فيديو",
+    "titre_placeholder": "عنوان الفيديو",
+    "vignette": "الصورة المصغرة",
+    "vignette_aide": "JPG أو PNG أو WebP، 5 ميغابايت كحد أقصى (اختياري)."
+  },
+  "reactions": {
+    "connectez_vous": "سجّل الدخول",
+    "connexion_requise": "{lien} للإعجاب بهذا الفيديو أو مشاركته.",
+    "je_n_aime_pas": "عدم إعجاب"
+  },
+  "video": {
+    "ajoutee_le": "أُضيف في",
+    "aucun_enregistre": "لا توجد ترجمة مصاحبة محفوظة بهذه اللغة.",
+    "aucun_sous_titre": "لا توجد ترجمة مصاحبة متاحة حاليًا.",
+    "auteur": "المؤلف",
+    "catalogue": "كتالوج Vidafrica",
+    "connexion_requise": "{lien} لاقتراح فيديو أو المساهمة بترجمات مصاحبة.",
+    "erreur_chargement": "خطأ أثناء تحميل الفيديو",
+    "fermer_atelier": "إغلاق الورشة",
+    "indisponible": "الفيديو غير متاح.",
+    "informations": "معلومات",
+    "introuvable": "الفيديو غير موجود",
+    "langue_video": "لغة الفيديو",
+    "mention_auteur": "ترجمات مصاحبة مقترحة من {auteur}. المنصة غير مسؤولة عن دقة الترجمة.",
+    "mention_auteur_langue": "ترجمات مصاحبة بـ{langue} مقترحة من {auteur}. المنصة غير مسؤولة عن دقة الترجمة.",
+    "mention_courtoisie": "الترجمة المصاحبة المنجزة مجاملة وليست احترافية بأي حال.",
+    "mention_droits": "يُقرّ المساهم بأنه ليس مؤلف هذا العمل ولا يطالب بأي حق بشأنه.",
+    "nombre_langues": "{n} لغة | {n} لغة | {n} لغات",
+    "proposer_sous_titre": "اقتراح ترجمة مصاحبة",
+    "proposer_sous_titre_long": "هل تعرف لغة هذا الفيديو؟ اقترح ترجمة مصاحبة",
+    "retour_catalogue": "العودة إلى الكتالوج",
+    "sous_titres": "الترجمات المصاحبة",
+    "sous_titres_enregistres": "الترجمات المصاحبة المحفوظة"
+  }
+}

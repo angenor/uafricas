@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Otu onye ahụ",
+    "pere": "Nna {nom}",
+    "mere": "Nne {nom}",
+    "enfant": "Nwa {nom}",
+    "grand_pere": "Nna nna {nom}",
+    "grand_mere": "Nne nne {nom}",
+    "petit_enfant": "Nwa nwa {nom}",
+    "arriere_grand_pere": "Nna nna nna {nom}",
+    "arriere_grand_mere": "Nne nne nne {nom}",
+    "arriere_petit_enfant": "Nwa nwa nwa {nom}",
+    "frere": "Nwanne nwoke {nom}",
+    "soeur": "Nwanne nwaanyị {nom}",
+    "oncle": "Nwanne nwoke nke nne ma ọ bụ nna {nom}",
+    "tante": "Nwanne nwaanyị nke nne ma ọ bụ nna {nom}",
+    "neveu": "Nwa nwoke nke nwanne {nom}",
+    "niece": "Nwa nwaanyị nke nwanne {nom}",
+    "grand_oncle": "Nwanne nwoke nke nna nna ma ọ bụ nne nne {nom}",
+    "grand_tante": "Nwanne nwaanyị nke nna nna ma ọ bụ nne nne {nom}",
+    "petit_neveu": "Nwa nwa nke nwanne {nom}",
+    "cousin": "Nwanne nwoke n'ikwu {nom}",
+    "cousine": "Nwanne nwaanyị n'ikwu {nom}",
+    "cousin_degre": "Nwanne nwoke n'ikwu {nom} n'ọkwa nke {degre}",
+    "cousine_degre": "Nwanne nwaanyị n'ikwu {nom} n'ọkwa nke {degre}",
+    "ancetre": "Nna nna ochie {nom} (ọgbọ {n})",
+    "descendant": "Onye sitere n'agbụrụ {nom} (ọgbọ {n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Ndị mụrụ efuola",
+    "parent_manquant": "Otu onye mụrụ efuola",
+    "mere_manquante": "Nne efuola",
+    "pere_manquant": "Nna efuola"
+  },
+  "assistant": {
+    "vous": "gị",
+    "cette_personne": "onye a",
+    "non_passer": "Mba, gafee",
+    "je_ne_sais_pas": "Amaghị m",
+    "a_rejoint": "{nom} abanyela n’osisi ahụ.",
+    "idle": "Ọ dị mma. Pịa otu onye n’osisi ahụ ka ị tinyekwuo ozi.",
+    "fin": "Ị mere nke ọma, osisi gị na-eto! 🌳 Ugbu a, ị nwere ike ịtinyekwu ozi n’efu site n’ịpị ndị mmadụ n’osisi ahụ.",
+    "phases": {
+      "moi": "Gị",
+      "parents": "Ndị mụrụ gị",
+      "ascendants": "Nna nna ochie gị",
+      "enfants": "Ụmụ gị",
+      "descendants": "Ụmụ ụmụ gị",
+      "fin": "Emechala"
+    },
+    "menu": {
+      "parent": "Otu onye mụrụ",
+      "enfant": "Otu nwa",
+      "conjoint": "Di ma ọ bụ nwunye",
+      "fin": "Mba, ọ zuola"
+    },
+    "actions": {
+      "parent": "Tinye onye mụrụ",
+      "enfant": "Tinye nwa",
+      "conjoint": "Tinye di ma ọ bụ nwunye"
+    },
+    "questions": {
+      "moi": "Ndewo! Ka anyị wuo osisi gị ọnụ. Iji malite, gwa anyị maka onwe gị: gịnị bụ aha gị?",
+      "pere": "Onye bụ nna {nom}?",
+      "mere": "Onye bụkwa nne {nom}?",
+      "asc_gate": "Ị chọrọ itinye ndị mụrụ {nom}?",
+      "gp_pere": "Onye bụ nna {nom}?",
+      "gp_mere": "Nne {nom} kwanụ?",
+      "enfants_gate": "Ị nwere ụmụ, {nom}?",
+      "premier_enfant": "Gwa anyị maka nwa mbụ gị.",
+      "cet_enfant": "Gwa anyị maka nwa a.",
+      "enfants_encore": "Ị nwere nwa ọzọ?",
+      "desc_gate": "{nom} ọ nwere ụmụ?",
+      "enfant_de": "Gwa anyị maka otu nwa {nom}.",
+      "desc_encore": "{nom} ọ nwere nwa ọzọ?",
+      "ctx_menu": "Gịnị ka ị chọrọ ịtinye n’ebe {nom} nọ?",
+      "ctx_parent": "Onye bụ onye mụrụ {nom}?",
+      "ctx_conjoint": "Onye bụ di ma ọ bụ nwunye {nom}?",
+      "ctx_encore": "Ị chọrọ ịtinye ihe ọzọ n’ebe {nom} nọ?"
+    },
+    "erreurs": {
+      "boucle": "Njikọ a ga-eme ka osisi ahụ gbaa gburugburu (mmadụ enweghị ike ịbụ nna nna ochie nke onwe ya).",
+      "lien_existant": "Njikọ ụdị a dịlarị n’etiti mmadụ abụọ a.",
+      "creation_lien": "Njehie mgbe a na-emepụta njikọ ahụ.",
+      "creation_personne": "Njehie mgbe a na-emepụta onye ahụ.",
+      "connexion": "Njikọ efuola. Biko, nwaa ọzọ."
+    },
+    "titre": "Onye inyeaka osisi",
+    "recommencer": "Malite ọzọ",
+    "confirmer_recommencer": "Malite mkparịta ụka ahụ ọzọ? Ndị e tinyelarị ga-anọgide n’osisi ahụ.",
+    "invite_clic": "Pịa otu onye n'osisi ahụ ka ị tinyekwuo ozi.",
+    "voir_mon_arbre": "Hụ osisi m"
+  },
+  "genre": {
+    "homme": "Nwoke",
+    "femme": "Nwaanyị",
+    "autre": "Ọzọ",
+    "non_precise": "Akọwaghị",
+    "masculin": "Nwoke",
+    "feminin": "Nwaanyị",
+    "ne_souhaite_pas": "Achọghị m ikwu"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Aha nna dị mkpa.",
+    "annee_invalide": "Afọ ọmụmụ ezighi ezi.",
+    "prenoms": "Aha mbụ",
+    "nom_requis": "Aha nna *",
+    "annee_naiss_courte": "Afọ ọmụmụ",
+    "lieu_naiss_courte": "Ebe ọmụmụ",
+    "personne_decedee": "Onye nwụrụ anwụ",
+    "annee_invalide_courte": "Afọ ezighi ezi",
+    "nom": "Aha nna",
+    "nom_famille": "Aha ezinụlọ",
+    "prenoms_label": "Aha mbụ",
+    "prenoms_optionnel": "Aha mbụ (ọ bụghị iwu)",
+    "genre": "Okike",
+    "annee_naissance": "Afọ ọmụmụ",
+    "annee_exemple": "dịka: 1920",
+    "lieu_naissance": "Ebe ọmụmụ",
+    "lieu_exemple": "dịka: Dakar, Senegal",
+    "statut": "Ọnọdụ",
+    "en_vie": "Ọ dị ndụ",
+    "decede": "Ọ nwụrụ anwụ",
+    "enregistrer_modifications": "Chekwaa mgbanwe",
+    "ajouter_personne": "Tinye onye ahụ"
+  },
+  "lecture_seule": {
+    "bandeau": "Osisi {nom}, Ọgụgụ naanị"
+  },
+  "permission": {
+    "edition": "Ndezi",
+    "lecture_seule": "Ọgụgụ naanị"
+  },
+  "invitation": {
+    "invite": "{nom} na-akpọ gị ka unu rụkọọ ọrụ",
+    "permission": "Ikike: {permission}",
+    "accepter": "Nabata",
+    "refuser": "Jụ"
+  },
+  "personne": {
+    "ne_en": "a mụrụ ya na {annee}",
+    "decede_en": "ọ nwụrụ na {annee}",
+    "ne_abrege": "m. {annee}"
+  },
+  "modes": {
+    "complet": "Ọhụhụ zuru ezu",
+    "ascendant": "Nna nna ochie",
+    "descendant": "Ụmụ ụmụ"
+  },
+  "barre_outils": {
+    "branches_a_completer": "alaka a ga-emezu | alaka a ga-emezu | alaka a ga-emezu"
+  },
+  "decouverte": {
+    "sous_titre": "Wuo, chekwaa ma nyefee ihe nketa ezinụlọ gị",
+    "intro": "Akụkọ ezinụlọ anyị na-efu mgbe ụfọdụ n'ihi oge, anya na mbata na ọpụpụ. {marque} na-enyere gị aka iwughachi osisi ezinụlọ gị nke Afrịka ma ọ bụ nke ndị sitere n'Afrịka, {memoire} ma nyefee ihe nketa gị nye ọgbọ ndị na-abịa, ọnụ, dịka ezinụlọ.",
+    "intro_memoire": "ichekwa ncheta ndị nke gị",
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime",
+    "outils": "Ngwaọrụ dịịrị gị",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif": "Ichekwa ncheta ezinụlọ ndị Afrịka na ndị sitere n'Afrịka, ijikọghachi agbụrụ ndị akụkọ ihe mere eme na mbata na ọpụpụ kewara, na ime ka njikọ dị n'etiti ọgbọ sie ike.",
+    "fonctions": {
+      "construire_titre": "Wuo osisi gị",
+      "construire_texte": "Wuo osisi ezinụlọ gị ọnụ dịka ezinụlọ ma jikọọ ọgbọ dị iche iche, aka n'aka.",
+      "photos_titre": "Tinye foto",
+      "photos_texte": "Nye ndị nke gị ihu site n'itinye foto n'ebe onye ọ bụla nọ n'osisi ahụ.",
+      "correspondances_titre": "Chọta ndị unu yitere",
+      "correspondances_texte": "Mata ndị otu ọzọ osisi ha na nke gị yitere ma kwenye ọnụ na unu yitere."
+    },
+    "outils_liste": {
+      "interactif": "Osisi mmekọrịta",
+      "photos": "Foto",
+      "validation": "Nkwado ọnụ"
+    },
+    "ce_que_vous_pouvez_y": "Ihe ị nwere ike ime ebe a",
+    "compris": "Aghọtala m"
+  },
+  "mon_arbre": "Osisi m",
+  "votre_arbre": "Osisi gị",
+  "autre_arbre": "Osisi ọzọ",
+  "suggestion": {
+    "rejeter": "Jụ",
+    "attente_autre": "Na-eche nkwenye nke onye otu nke ọzọ",
+    "criteres": {
+      "nom_identique": "Otu aha ahụ",
+      "nom_similaire": "Aha yitere",
+      "meme_lieu": "Otu ebe ahụ",
+      "lieu_proche": "Ebe dị nso",
+      "dates_compatibles": "Ụbọchị kwekọrọ",
+      "meme_genre": "Otu okike ahụ"
+    },
+    "statuts": {
+      "en_attente": "Na-eche",
+      "confirmee_de_mon_cote": "I kwenyela n'akụkụ gị",
+      "confirmee": "Unu abụọ kwenyere",
+      "rejetee": "A jụrụ ya"
+    }
+  },
+  "lien": {
+    "pere": "Nna",
+    "mere": "Nne",
+    "parent": "Onye mụrụ",
+    "parent_non_precise": "Onye mụrụ (akọwaghị)",
+    "conjoint": "Di ma ọ bụ nwunye",
+    "parent_generique": "Onye mụrụ (n'ozuzu)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Biko, họrọ otu onye",
+    "choisir_type": "Biko, họrọ ụdị njikọ",
+    "relier_avec": "Jikọọ na",
+    "rechercher_personne": "Chọọ otu onye…",
+    "chargement_personnes": "Ọ na-ebu ndị mmadụ…",
+    "aucune_personne": "Ahụghị onye ọ bụla",
+    "type_lien": "Ụdị njikọ",
+    "creation": "Ọ na-emepụta…",
+    "creer_lien": "Mepụta njikọ"
+  },
+  "date_inconnue": "Amaghị",
+  "panneau": {
+    "ajouter_parent_de": "Tinye onye mụrụ {nom}",
+    "ajouter_enfant_de": "Tinye nwa {nom}",
+    "ajouter_conjoint_de": "Tinye di ma ọ bụ nwunye {nom}",
+    "modifier_nom": "Dezie {nom}",
+    "fiche_personne": "Peeji onye ahụ",
+    "nb_parents": "enweghị onye mụrụ | {n} onye mụrụ | ndị mụrụ {n}",
+    "nb_enfants": "enweghị nwa | nwa {n} | ụmụ {n}",
+    "nb_conjoints": "enweghị di ma ọ bụ nwunye | di ma ọ bụ nwunye {n} | di ma ọ bụ nwunye {n}",
+    "voir_detail": "Hụ nkọwa zuru ezu",
+    "actions": "Omume",
+    "supprimer_question": "Hichapụ {nom}?",
+    "personne_retiree": "A ga-ewepụ onye a n'osisi ahụ.",
+    "liens_supprimes": "a gaghị ehichapụ njikọ ezinụlọ ọ bụla. | a ga-ehichapụ njikọ ezinụlọ {n}. | a ga-ehichapụ njikọ ezinụlọ {n}.",
+    "suppression": "Ọ na-ehichapụ..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} bụ nna ya",
+    "est_sa_mere": "{nom} bụ nne ya",
+    "est_son_parent": "{nom} bụ onye mụrụ ya",
+    "non_renseigne": "Edeghị ya",
+    "non_renseignee": "Edeghị ya",
+    "personne_ajoutee": "E tinyela onye ahụ!",
+    "ajoute_a_arbre": "E tinyela {nom} n'osisi ezinụlọ gị.",
+    "etape": "Nzọụkwụ {n} / {total}",
+    "optionnel": "(ọ bụghị iwu)",
+    "quel_lien": "Kedu njikọ?",
+    "passer": "Gafee",
+    "prefere_classique": "Ọ ka mma gị fọm nkịtị?",
+    "formulaire_rapide": "Fọm ngwa ngwa",
+    "accroche": {
+      "ajout_parent": "Ka anyị tinye onye mụrụ {nom}",
+      "ajout_enfant": "Ka anyị tinye nwa {nom}",
+      "nom": "Gịnị bụ aha onye ezinụlọ gị a?",
+      "prenom_nom": "Ọ mara mma! Gịnị bụ aha mbụ {nom}?",
+      "prenom": "Gịnị bụkwa aha mbụ ya?",
+      "genre_nom": "Ka anyị mara {nom} nke ọma…",
+      "genre": "Ka anyị mara ya nke ọma…",
+      "vivant_nom": "{nom} ọ ka nọ n’etiti anyị?",
+      "vivant": "Onye a ọ ka nọ n’etiti anyị?",
+      "naissance_decede_nom": "Ị maara mgbe a mụrụ {nom}?",
+      "naissance_decede": "Ị maara mgbe a mụrụ onye a?",
+      "naissance_nom": "Ị maara mgbe a mụrụ {nom}?",
+      "naissance": "Ị maara mgbe a mụrụ onye a?",
+      "lieu_nom": "Ebee ka a mụrụ {nom}?",
+      "lieu": "Ebee ka a mụrụ ya?",
+      "recap_nom": "Nke a bụ ihe osise {nom}!",
+      "recap": "Nke a bụ nchịkọta!"
+    },
+    "transitions": {
+      "merci_souvenir": "Daalụ maka ncheta a",
+      "honorons": "Ka anyị sọpụrụ ncheta ya",
+      "continuons": "Ka anyị gaa n'ihu…",
+      "parfait": "Ọ zuru oke!",
+      "tres_bien": "Ọ dị mma nke ukwuu!",
+      "presque": "Ọ fọrọ ntakịrị!",
+      "encore_un_peu": "Ntakịrị ọzọ…",
+      "bientot_fini": "Ọ fọrọ obere ka o mechaa!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Osisi ezinụlọ m | AfricanS",
+    "pagination": "{debut}–{fin} n'ime {total}",
+    "aide": "Gịnị bụ Rootstree?",
+    "ajouter_personne": "Tinye otu onye",
+    "personnes_enregistrees": "enweghị onye e dekọrọ | onye {n} e dekọrọ | mmadụ {n} e dekọrọ",
+    "rechercher_personne": "Chọọ otu onye",
+    "rechercher_placeholder": "Chọọ site n'aha nna ma ọ bụ aha mbụ…",
+    "arbre_vide": "Osisi gị tọgbọ chakoo",
+    "arbre_vide_texte": "Tinye onye mbụ gị ka ị malite iwu osisi ezinụlọ gị.",
+    "ajouter_premiere": "Tinye onye mbụ m",
+    "mon_espace": "Ohere m",
+    "decouvertes": "Nchọpụta",
+    "nouvelle_personne": "Onye ọhụrụ"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Njehie mgbe a na-ebu nchọpụta",
+    "erreur_confirmation": "Njehie mgbe a na-ekwenye",
+    "erreur_rejet": "Njehie mgbe a na-ajụ",
+    "titre": "Nchọpụta m",
+    "description": "Nyochaa ihe yitere a chọpụtara n'etiti osisi gị na nke ndị otu ọzọ nke obodo.",
+    "vide_titre": "Enweghị ihe yitere ugbu a",
+    "vide_texte": "Tinyekwuo ndị mmadụ, aha na ebe n'osisi ezinụlọ gị iji mụbaa ohere ịchọpụta njikọ ezinụlọ.",
+    "enrichir": "Tinyekwuo ozi n'osisi m",
+    "nouvelles": "Aro ọhụrụ",
+    "en_attente_autre": "Na-eche onye otu nke ọzọ",
+    "confirmees": "Ihe yitere e kwenyere",
+    "confirmee": "E kwenyela",
+    "voir_dans_arbre": "Hụ n'osisi ahụ"
+  },
+  "fiche": {
+    "sous_titre": "Peeji otu onye nọ n'osisi gị",
+    "fiche": "Peeji",
+    "introuvable": "Ahụghị onye ahụ",
+    "introuvable_texte": "Peeji a adịghị ma ọ bụ na ọ bụghị akụkụ osisi gị.",
+    "retour_arbre": "Laghachi n'osisi",
+    "naissance": "Ọmụmụ",
+    "deces": "Ọnwụ",
+    "confirmer_suppression": "Kwenye ihichapụ {nom}?",
+    "suppression_texte": "Omume a ga-ehichapụ onye ahụ n'osisi gị na njikọ ezinụlọ ya niile.",
+    "suppression_en_cours": "Ọ na-ehichapụ…",
+    "supprimer_definitivement": "Hichapụ kpamkpam",
+    "ajouter_lien": "Tinye njikọ ezinụlọ",
+    "nouveau_lien": "Njikọ ezinụlọ ọhụrụ",
+    "cette_fiche": "Peeji a",
+    "visualisation": "Ọhụhụ",
+    "toutes_personnes": "Ndị mmadụ niile",
+    "parents": "Ndị mụrụ",
+    "enfants": "Ụmụ",
+    "conjoints": "Di na nwunye",
+    "enfant": "Nwa",
+    "aucun_parent": "Enweghị onye mụrụ e dekọrọ",
+    "aucun_enfant": "Enweghị nwa e dekọrọ",
+    "aucun_conjoint": "Enweghị di ma ọ bụ nwunye e dekọrọ"
+  },
+  "visualisation": {
+    "erreur_chargement": "Njehie mgbe a na-ebu osisi ahụ",
+    "erreur_creation": "Njehie mgbe a na-emepụta",
+    "erreur_modification": "Njehie mgbe a na-edezi",
+    "erreur_suppression": "Njehie mgbe a na-ehichapụ",
+    "chargement": "Ọ na-ebu osisi ahụ...",
+    "vide_texte": "Kwe ka onye inyeaka duzie gị iwu ya nzọụkwụ na nzọụkwụ.",
+    "construire_assistant": "Wuo osisi m site n'onye inyeaka",
+    "assistant": "Onye inyeaka"
+  }
+}

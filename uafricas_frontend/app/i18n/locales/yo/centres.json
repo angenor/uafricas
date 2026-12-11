@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture : àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà · AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà káàkiri àgbáyé. Àwọn ìṣẹ̀lẹ̀, ètò àti iṣẹ́ àṣà.",
+    "aide": "Kí ni Africa-culture ?",
+    "intro": "Àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà (CCAD) ń gbé àwọn ìlànà àti ìṣe rere tí àwọn ènìyàn tó ti Áfíríkà wá tàbí tó jẹ́ ìran Áfíríkà jọ ní lárugẹ. Wọ́n ń gba àwọn àfihàn, eré àti ìpàdé láàárín àṣà, ní Áfíríkà àti lẹ́yìn rẹ̀.",
+    "erreur_chargement": "A kò lè gbé àwọn ibùdó àṣà wọlé",
+    "aucune_correspondance": "Kò sí ibùdó tó bá ìwádìí yín mu",
+    "aucun_centre": "Kò sí ibùdó àṣà kankan lọ́wọ́lọ́wọ́",
+    "effacer_recherche": "Pa ìwádìí rẹ́",
+    "recherche_placeholder": "Ibùdó, ìlú…",
+    "statistiques": "Ìṣirò",
+    "stat_centres": "Àwọn ibùdó",
+    "stat_internationaux": "Ti àgbáyé",
+    "stat_programmations": "Àwọn ètò"
+  },
+  "familles": {
+    "locaux": "Àwọn ibùdó àṣà ìbílẹ̀"
+  },
+  "erreurs": {
+    "chargement_centres": "Àṣìṣe nígbà gbígbé àwọn ibùdó àṣà wọlé",
+    "centre_introuvable": "A kò rí ibùdó àṣà náà",
+    "programmation_introuvable": "A kò rí ètò náà",
+    "inscription": "Àṣìṣe nígbà ìforúkọsílẹ̀",
+    "desinscription": "Àṣìṣe nígbà yíyọ orúkọ kúrò",
+    "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì"
+  },
+  "modes": {
+    "presentiel": "Àfihàn ní ojúkojú",
+    "en_ligne": "Lórí ayélujára",
+    "hybride": "Àdàpọ̀"
+  },
+  "decouverte": {
+    "sous_titre": "Àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà",
+    "intro": "Àwọn {centres} (CCAD) ń gbé àwọn ìlànà àti ìṣe rere tí àwọn ènìyàn tó ti Áfíríkà wá tàbí tó jẹ́ ìran Áfíríkà jọ ní lárugẹ. A dá wọn sílẹ̀ lábẹ́ ìṣàkóso AfricanS gẹ́gẹ́ bí ìfẹ́ àti àwọn ènìyàn tí a fojú sí, wọ́n wà {partout}, wọ́n sì ń ṣe iṣẹ́ wọn lórí ayélujára àti ní ojúkojú.",
+    "intro_centres": "ibùdó àṣà Áfíríkà àti ìran Áfíríkà",
+    "intro_partout": "ní Áfíríkà àti lẹ́yìn rẹ̀",
+    "ce_qu_un_centre_porte": "Ohun tí ibùdó kan ń ṣe",
+    "deux_familles": "Ìdílé méjì ti àwọn ibùdó",
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif_texte": "Láti mú àṣà Áfíríkà àti ìran Áfíríkà tàn kálẹ̀, láti gbé àjọṣepọ̀ láàárín àwọn àwùjọ ga, àti láti fi àwọn èdè àti ìṣe rere tó ti ilẹ̀ ńlá náà wá lé àwọn ìran tó ń bọ̀ lọ́wọ́.",
+    "rayonnement_titre": "Ìtànkálẹ̀ àṣà",
+    "rayonnement_texte": "Láti jẹ́ kí wọ́n mọ àṣà Áfíríkà àti ìran Áfíríkà níbi tí ibùdó náà wà.",
+    "reseautage_titre": "Ìbáṣepọ̀",
+    "reseautage_texte": "Láti so àwọn àwùjọ pọ̀ láàárín àwọn agbègbè àti láàárín àwọn ẹ̀yà.",
+    "alliances_titre": "Àjọṣepọ̀ láàárín ẹ̀yà",
+    "alliances_texte": "Láti gbé àwọn àjọṣepọ̀ tó so àwọn ènìyàn pọ̀ ga, dípò ohun tó yà wọ́n sọ́tọ̀.",
+    "artistes_titre": "Ìgbélárugẹ àwọn òṣèré",
+    "artistes_texte": "Láti gbé àwọn òṣèré tó ń gbé àwọn àṣà tí ibùdó náà fojú sí lárugẹ.",
+    "langues_titre": "Ìfikọ́ni èdè",
+    "langues_texte": "Láti mú agbára àwọn ọmọdé àti àgbàlagbà lágbára síi nínú àwọn èdè Áfíríkà àti ìran Áfíríkà.",
+    "pratiques_titre": "Àwọn ìṣe rere",
+    "pratiques_texte": "Láti gbé àwọn ìṣe tó ti Áfíríkà wá lárugẹ lórí àwọn ọ̀ràn àgbáyé : àyíká, ìṣèjọba, ẹ̀kọ́."
+  },
+  "notifications": {
+    "titre": "Forúkọsílẹ̀ fún àwọn ìfitónilétí",
+    "prioritaires": "Gba àwọn ìfitónilétí pàtàkì",
+    "toutes": "Gba gbogbo ìfitónilétí"
+  },
+  "creer_programmation": {
+    "titre": "Fi ètò kan kún",
+    "selectionner_type": "Yan irú kan",
+    "erreur_obligatoires": "Ẹ jọ̀wọ́ ẹ kún gbogbo àwọn àyè tó jẹ́ dandan",
+    "titre_placeholder": "Àkọlé ètò náà *",
+    "adresse_placeholder": "Àdírẹ́sì *",
+    "url_couverture": "URL àwòrán èèpo (Àṣàyàn)",
+    "type": "Irú :",
+    "date_debut": "Ọjọ́ àti àkókò ìbẹ̀rẹ̀ *",
+    "date_fin": "Ọjọ́ àti àkókò ìparí *",
+    "soumettre": "Fi ránṣẹ́"
+  },
+  "carousel": {
+    "alt": "Àṣà Áfíríkà"
+  },
+  "carte": {
+    "decouvrir": "Ṣàwárí"
+  },
+  "hero": {
+    "titre": "Àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà",
+    "total": "Àpapọ̀ : {n}",
+    "intro": "Àwọn ibùdó àṣà Áfíríkà àti ìran Áfíríkà (CCAD) jẹ́ ìṣẹ̀dá tuntun ti Africans láti gbé àwọn ìlànà àti ìṣe rere tí àwọn ènìyàn tó ti Áfíríkà wá tàbí tó jẹ́ ìran Áfíríkà jọ ní lárugẹ. A dá àwọn ibùdó wọ̀nyí sílẹ̀ lábẹ́ ìṣàkóso Africans ní ìbámu pẹ̀lú ìfẹ́ àti àwọn ènìyàn tí a fojú sí. Nítorí náà, a lè dá wọn sílẹ̀ ní àwọn agbègbè Áfíríkà àti ní àwọn agbègbè lẹ́yìn Áfíríkà. Àwọn ibùdó àṣà ń ṣe àwọn iṣẹ́ wọ̀nyí lórí ayélujára tàbí ní ojúkojú :",
+    "activite_rayonnement": "Ìtànkálẹ̀ àṣà Áfíríkà àti ìran Áfíríkà",
+    "activite_reseautage": "Ìbáṣepọ̀ láàárín agbègbè, ẹ̀yà, abbl.",
+    "activite_alliances": "Ìgbéga àwọn àjọṣepọ̀ láàárín ẹ̀yà",
+    "activite_artistes": "Ìgbélárugẹ àwọn òṣèré tó ń gbé àwọn àṣà tí a fojú sí ga",
+    "activite_langues": "Ìmúlágbára àwọn ọmọdé tàbí àgbàlagbà nínú àwọn èdè Áfíríkà tàbí ìran Áfíríkà",
+    "activite_pratiques": "Ìgbélárugẹ àwọn ìṣe rere tó ti Áfíríkà wá lórí àwọn ọ̀ràn àgbáyé (àyíká, ìṣèjọba, ẹ̀kọ́, abbl.)."
+  },
+  "inscription": {
+    "titre": "Forúkọsílẹ̀ fún ètò náà",
+    "erreur_nom_prenom": "Orúkọ ìdílé àti orúkọ àkọ́kọ́ jẹ́ dandan.",
+    "erreur_champs": "Ẹ jọ̀wọ́ ẹ kọ agbègbè, ibùgbé àti oyè yín.",
+    "nom": "Orúkọ ìdílé",
+    "prenom": "Orúkọ àkọ́kọ́",
+    "selectionnez_territoire": "Ẹ yan agbègbè kan",
+    "lieu_residence": "Ibùgbé",
+    "lieu_residence_placeholder": "Ìlú, àdúgbò…",
+    "titre_placeholder": "Iṣẹ́, iṣẹ́ ọwọ́, oyè…",
+    "confirmer": "Jẹ́rìísí ìforúkọsílẹ̀"
+  },
+  "detail": {
+    "equipe": "Ẹgbẹ́ iṣẹ́",
+    "a_venir": "Ìṣẹ̀lẹ̀ {compte} tó ń bọ̀ | Àwọn ìṣẹ̀lẹ̀ {compte} tó ń bọ̀",
+    "titre_page": "{nom} : Africa-culture · AfricanS",
+    "titre_page_defaut": "Ibùdó àṣà : Africa-culture · AfricanS",
+    "meta_description": "{nom} : kò sí ìṣẹ̀lẹ̀ tí a ṣètò. | {nom} : ìṣẹ̀lẹ̀ {n} tí a ṣètò. | {nom} : àwọn ìṣẹ̀lẹ̀ {n} tí a ṣètò.",
+    "meta_description_defaut": "Ibùdó àṣà Áfíríkà àti ìran Áfíríkà",
+    "centre_culturel": "Ibùdó àṣà",
+    "centre": "Ibùdó",
+    "s_inscrire_centre": "Forúkọsílẹ̀ sí ibùdó yìí",
+    "introuvable": "A kò rí ibùdó náà",
+    "retour_liste": "Padà sí àkójọ",
+    "inscription_fermee": "Ìforúkọsílẹ̀ sí ibùdó náà kò tíì ṣí.",
+    "inscription_fermee_texte": "A kò fipamọ́ àwọn àṣàyàn yín. Ní báyìí ná, ẹ lè forúkọsílẹ̀ fún ètò kọ̀ọ̀kan láti ojú-ìwé rẹ̀.",
+    "programmation": "Ètò",
+    "aucune_programmation": "Kò sí ètò kankan lọ́wọ́lọ́wọ́",
+    "localisation": "Ibi tí ó wà",
+    "adresse_non_renseignee": "A kò kọ àdírẹ́sì",
+    "voir_carte": "Wò ó lórí máàpù"
+  },
+  "programmation": {
+    "lieu_non_precise": "A kò sọ ibi",
+    "introuvable": "A kò rí ètò náà",
+    "introuvable_texte": "Ètò yìí kò sí tàbí a ti yọ ọ́ kúrò.",
+    "retour_centre": "Padà sí ibùdó",
+    "infos_pratiques": "Ìsọfúnni tó wúlò",
+    "dates": "Àwọn ọjọ́",
+    "horaire": "Àkókò",
+    "type": "Irú",
+    "lien_participation": "Lìǹkì ìkópa",
+    "tous_centres": "Gbogbo ibùdó",
+    "inscription": "Ìforúkọsílẹ̀",
+    "places_restantes": "Àyè {nombre} ló kù nínú {total} | Àyè {nombre} ló kù nínú {total} | Àwọn àyè {nombre} ló kù nínú {total}",
+    "annuler_inscription": "Fagilé ìforúkọsílẹ̀ mi",
+    "complet": "Ó ti kún",
+    "connectez_vous": "Ẹ wọlé láti forúkọsílẹ̀ fún ètò yìí.",
+    "le_centre": "Ibùdó náà",
+    "voir_programmation": "Wo àwọn ètò rẹ̀",
+    "inscription_annulee": "A ti fagilé ìforúkọsílẹ̀ yín.",
+    "inscription_confirmee": "A ti jẹ́rìísí ìforúkọsílẹ̀. Ó dìgbà !",
+    "inscription_impossible": "Ìforúkọsílẹ̀ kò ṣeé ṣe (ètò ti kún tàbí àṣìṣe kan).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Ètò – AfricanS",
+    "meta_description_defaut": "Àlàyé nípa ètò àṣà náà"
+  }
+}

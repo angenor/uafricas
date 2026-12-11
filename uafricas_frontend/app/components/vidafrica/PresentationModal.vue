@@ -98,7 +98,7 @@
         <div class="shrink-0 border-t border-gray-100 px-6 py-4 bg-gray-50/50">
           <button
             type="button"
-            class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
+            class="w-full sm:w-auto sm:ms-auto sm:block px-6 py-2.5 rounded-full bg-custom-chocolat text-white font-semibold text-sm hover:bg-custom-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
             {{ $t('vidafrica.presentation.compris') }}

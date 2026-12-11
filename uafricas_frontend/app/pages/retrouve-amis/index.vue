@@ -367,7 +367,7 @@ onMounted(() => {
 
         <AfricansBascule
           v-model="viewMode"
-          class="ml-auto"
+          class="ms-auto"
           :libelle="t('amis.accueil.mode_affichage')"
           :options="[
             { valeur: 'liste', libelle: t('amis.accueil.liste'), icone: 'fa-solid fa-list-check' },
@@ -397,7 +397,7 @@ onMounted(() => {
               {{ nomPaysSelectionne }}
               <button
                 type="button"
-                class="ml-auto text-af-atone transition hover:text-af-encre"
+                class="ms-auto text-af-atone transition hover:text-af-encre"
                 :aria-label="t('amis.accueil.fermer_selection')"
                 @click="paysSelectionneIso = null"
               >

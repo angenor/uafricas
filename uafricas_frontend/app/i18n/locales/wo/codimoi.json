@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Bind sunu worma yi | AfricanS",
+    "aide": "Lan mooy Codimoi ?",
+    "nouvelle_publication": "Siiwal bu bees",
+    "categorie": "Wàll",
+    "tous_territoires": "Réew yépp",
+    "effacer_filtres": "Far tànn yi",
+    "publications": "Siiwal yi",
+    "erreur_chargement": "Mënunu yeb siiwal yi",
+    "voir_plus": "Gis yeneen siiwal",
+    "aucune_correspondance": "Amul benn siiwal bu dëppoo ak li nga seet",
+    "aucune_publication": "Amagul benn siiwal",
+    "publier_premiere": "Siiwalal worma bu jëkk bi",
+    "recherche_placeholder": "Léeb, nettali, baat bu am solo…"
+  },
+  "rail": {
+    "statistiques": "Limu Codimoi",
+    "publications_totales": "Siiwal yépp",
+    "ventilation_note": "Séddaleem gi ñu ngi ko waññee ci {n} siiwal yi feeñ.",
+    "mes_amis": "Samay xarit",
+    "envoyer_message": "Yónneel bataaxal {nom}",
+    "aucun_ami": "Amagul benn xarit.",
+    "connectez_vous_amis": "Duggal ngir gis say xarit.",
+    "posts_populaires": "Siiwal yi gëna siiw",
+    "aucun_post_populaire": "Amul siiwal bu siiw."
+  },
+  "sidebar": {
+    "aucun_ami": "Amagul benn xarit",
+    "aucun_post_populaire": "Amul siiwal bu siiw",
+    "total_likes": "Bëgg naa yépp",
+    "total_vues": "Xool yépp"
+  },
+  "stats": {
+    "proverbes": "Léeb ak wax yu mag",
+    "citations": "Kàddu yu siiw",
+    "ressources": "Taariix yi",
+    "bonnes_pratiques": "Jëf yu baax",
+    "likes": "Bëgg naa"
+  },
+  "toast": {
+    "erreur_commentaire": "Njuumte am na ci siiwal kàddu gi",
+    "lien_copie": "Lëkkalekaay bi duppees na.",
+    "publication_creee": "Siiwal bi sosu na.",
+    "erreur_creation": "Njuumte am na ci sos bi"
+  },
+  "filtres": {
+    "tout": "Lépp",
+    "proverbe_adage": "Léeb ak Wax yu mag",
+    "citation": "Kàddu yu siiw",
+    "ressource_historique": "Taariix",
+    "bonne_pratique": "Jëf yu baax",
+    "recherche_placeholder": "Seetal léeb, kàddu gu siiw, ku ko wax..."
+  },
+  "categories": {
+    "proverbe_adage": "Léeb/Wax yu mag",
+    "citation": "Kàddu gu siiw",
+    "ressource_historique": "Taariix",
+    "bonne_pratique": "Jëf ju baax"
+  },
+  "erreurs": {
+    "chargement_posts": "Njuumte am na ci yeb siiwal yi",
+    "post_introuvable": "Gisuñu siiwal bi",
+    "creation_post": "Njuumte am na ci sos siiwal bi",
+    "reaction": "Njuumte am na ci tontu bi",
+    "chargement_commentaires": "Njuumte am na ci yeb kàddu yi",
+    "creation_commentaire": "Njuumte am na ci bind kàddu gi",
+    "reseau": "Njuumte ci rezo bi"
+  },
+  "publier": {
+    "titre": "Siiwal bu bees",
+    "sous_titre": "Séddool benn worma bu Afrig",
+    "selectionnez": "Tànnal…",
+    "groupe_ethnique": "Xeet",
+    "aucun": "Dara",
+    "proverbe_citation": "Léeb / Kàddu gu siiw",
+    "titre_contenu": "Tur wi",
+    "proverbe_placeholder": "Bindal léeb bi walla kàddu gu siiw gi…",
+    "titre_placeholder": "Turu sa siiwal…",
+    "auteur_citation": "Ku wax kàddu gi",
+    "auteur_placeholder": "Misaal : Nelson Mandela",
+    "couleur_fond": "Kulóoru suuf si",
+    "couleur": "Kulóor {couleur}",
+    "explication": "Firi / Li ko wër",
+    "explication_placeholder": "Firil li worma bii tekki walla li ko wër…",
+    "hashtags": "Hashtag yi",
+    "hashtags_placeholder": "xam-xam, léeb, afrig",
+    "hashtags_aide": "Xàjjale leen ak ay virgil.",
+    "publication_en_cours": "Mi ngi siiwal…",
+    "erreur_obligatoires": "Wàll bi, li nga bind ak réew mi war nañu."
+  },
+  "carte": {
+    "explication": "Firi",
+    "explication_deux_points": "Firi :",
+    "non_specifie": "Waxuñu ko"
+  },
+  "modale": {
+    "vues_non_comptees": "(xool yi waññiwuñu leen)",
+    "commentaires": "Kàddu yi ({n})",
+    "commentaire_placeholder": "Séddool sa xalaat...",
+    "aucun_commentaire": "Amagul kàddu.",
+    "premier_commentaire": "Nekkal ki jëkk a bind kàddu !"
+  },
+  "decouverte": {
+    "titre": "Lan mooy Codimoi ?",
+    "sous_titre": "Fattalikaay bu dijitaal bu Afrig ak ay doomam yu tasaaroo",
+    "intro": "Taariixu Afrig, aada ak xam-xamu askan yi ak seeni sët ci bitim-réew, mën nañoo réer ci jamono yi. {marque} ab fattalikaayu mbooloo la ci internet, foo xam ne ku nekk mën na fa {actions} nettali, léeb, aada ak xam-xam, ngir lu am solo bañ a réer.",
+    "intro_actions": "bind, denc te séddoo",
+    "ce_que_vous_pouvez": "Li nga fa mën a def",
+    "recits_titre": "Séddool say nettali",
+    "recits_texte": "Siiwalal nettali yu taariix, dencal seede yi te bindal aada ak jëfi cosaan.",
+    "patrimoine_titre": "Ndono ju dul yëf",
+    "patrimoine_texte": "Léeb, wax yu mag, kàddu yu siiw ak xam-xamu maam yi, ñu yokk seen njariñ te jottali leen.",
+    "bibliotheque_titre": "Dencukaay téere bu fattaliku",
+    "bibliotheque_texte": "Fattalikaayu mbooloo bu ubbeeku ci ñépp, ñu ko defar ci ay xeetu waxtaan, te yomb a wër.",
+    "outils_titre": "Jumtukaay yi nga am",
+    "outil_bibliotheque": "Dencukaay téere bu dijitaal",
+    "outil_recherche": "Seet bu xóot",
+    "outil_classement": "Defar ci xeetu waxtaan",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Aar ak jottali fattalikaayu Afrig, siiwal xam-xamu taariix te dëgëral, ci ab maas ba ca ka ca topp, yëgu bokk ak lëkkaloo diggante Afrig ak ay doomam yu tasaaroo.",
+    "compris": "Dégg naa"
+  }
+}

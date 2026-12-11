@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "ፈተናው ተጠናቋል",
+    "duel_joue": "የግጥሚያ ጨዋታዎ ተጫውቷል",
+    "interrompue": "ጨዋታው ተቋርጧል",
+    "terminee": "ጨዋታው ተጠናቋል",
+    "prime_defi": "ያገኙት ውጤት የፈተናውን የማጠናቀቂያ ጉርሻ ያካትታል።",
+    "duel_rien": "በግጥሚያ ውስጥ መልሶች ምንም አያስገኙም፦ ዋናው የግጥሚያው ውጤት ነው።",
+    "entrainement": "ይህ ልምምድ ነበር፦ ምንም ውጤት አያስገኝም።",
+    "bonnes_reponses": "ትክክለኛ መልሶች",
+    "score_gagne": "ያገኙት ውጤት",
+    "rang_championship": "በChampionship ውስጥ {rang} ደረጃ ላይ ነዎት።",
+    "suffixe_premier": "ኛ",
+    "detail_reponses": "የመልሶቹ ዝርዝር",
+    "classement_defi": "የፈተናውን የደረጃ ሰንጠረዥ አሳይ",
+    "retour_activites": "ወደ እንቅስቃሴዎች ተመለስ",
+    "retour_module": "ወደ ሞጁሉ ተመለስ",
+    "voir_duel": "ግጥሚያውን አሳይ",
+    "mes_duels": "ግጥሚያዎቼ",
+    "rejouer": "እንደገና ተጫወት",
+    "issue": {
+      "bonne": "ትክክለኛ መልስ",
+      "mauvaise": "የተሳሳተ መልስ",
+      "sans_reponse": "መልስ የለም",
+      "injouable": "የታለፈ ጥያቄ"
+    }
+  },
+  "carte_concours": {
+    "bataille": "የፎቶዎች ፍልሚያ",
+    "photos": "ምንም ፎቶ የለም | {n} ፎቶ | {n} ፎቶዎች",
+    "dans_jours": "በ{n} ቀናት ውስጥ",
+    "dans_heures": "በ{n} ሰዓት ውስጥ",
+    "echeance_appel": "ድምጽ መስጠት እስኪጀመር ድረስ ማስገባት ይቻላል፣ {delai}",
+    "echeance_vote": "ውጤቶች {delai}",
+    "jury_delibere": "ዳኞቹ እየመከሩ ነው",
+    "resultats_publies": "ውጤቶቹ ታትመዋል",
+    "annule": "ውድድሩ ተሰርዟል"
+  },
+  "concours": {
+    "phase": {
+      "appel": "የተሳትፎ ጥሪ",
+      "vote": "ድምጽ መስጠት በሂደት ላይ",
+      "deliberation": "የዳኞች ምክክር",
+      "resultats": "ውጤቶች",
+      "annule": "ተሰርዟል"
+    },
+    "participation": {
+      "en_attente": "ግምገማን በመጠባበቅ ላይ",
+      "publiee": "ታትሟል",
+      "rejetee": "ተቀባይነት አላገኘም",
+      "retiree": "ተወግዷል",
+      "suspendue": "ከሪፖርቶች በኋላ ታግዷል"
+    }
+  },
+  "defi": {
+    "du_jour": "የዕለቱ ፈተና",
+    "de_la_semaine": "የሳምንቱ ፈተና"
+  },
+  "carte_defi": {
+    "epreuves_reste": "{n} ጥያቄዎች · በ{reste} ውስጥ ያበቃል",
+    "termine": "ተጠናቋል፦ {resultat}፣ +{score} ውጤት።",
+    "meme_serie": "ለሁሉም ተመሳሳይ ተከታታይ፣ አንድ ሙከራ ብቻ።",
+    "reprendre": "ቀጥል",
+    "relever": "ፈተናውን ተቀበል",
+    "voir_classement": "የደረጃ ሰንጠረዡን አሳይ"
+  },
+  "duree": {
+    "terminee": "ተጠናቋል",
+    "jours_heures": "{j} ቀን {h} ሰዓት",
+    "heures_minutes": "{h} ሰዓት {m}",
+    "minutes": "{m} ደቂቃ"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "ኛ",
+      "un": "ኛ",
+      "deux": "ኛ",
+      "trois": "ኛ",
+      "autre": "ኛ"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "አሳሽዎ ይህን የድምጽ ቅንጭብ ማጫወት አይችልም።",
+    "media_erreur": "ይህ ሚዲያ አይጫንም።",
+    "passer": "ይህን ጥያቄ እለፍ"
+  },
+  "carte_module": {
+    "epreuves": "ምንም ጥያቄ የለም | {n} ጥያቄ | {n} ጥያቄዎች",
+    "bientot": "በቅርቡ ይገኛል"
+  },
+  "championship": {
+    "bulle_vide": "እስካሁን ምንም ተጫዋች የለም · ለማየት ጠቅ ያድርጉ",
+    "bulle": "{rang} · {score} ውጤት · {joueurs}",
+    "joueurs": "ምንም ተጫዋች የለም | {nb} ተጫዋች | {nb} ተጫዋቾች",
+    "onglet_membres": "ሁሉም አባላት",
+    "onglet_pays": "ሀገሮች",
+    "echec_classement": "ይህን የደረጃ ሰንጠረዥ ለጊዜው መጫን አልተቻለም።",
+    "echec_championship": "Championshipን ለጊዜው መጫን አልተቻለም።",
+    "titre": "የፓን-አፍሪካ Championship",
+    "periode": "ከ{debut} እስከ {fin}",
+    "terminee": "(ተጠናቋል)",
+    "en_cours": "(በሂደት ላይ)",
+    "aucune_saison": "ለጊዜው ምንም የውድድር ዘመን የለም",
+    "aucune_saison_texte": "መጫወት ይችላሉ፦ ውጤትዎ በጠቅላላ ድምርዎ ላይ ይጨመራል። የሚቀጥለው የውድድር ዘመን እንደተከፈተ ለChampionship ይቆጠራል።",
+    "archive": "ምንም የውድድር ዘመን በሂደት ላይ አይደለም፦ ይህ የደረጃ ሰንጠረዥ ማህደር ነው።",
+    "sans_pays": "መገለጫዎ ምንም ሀገር አይገልጽም፦ በሁሉም አባላት የደረጃ ሰንጠረዥ ውስጥ ይገኛሉ፣ ነገር ግን ለየትኛውም ሀገር አይጫወቱም።",
+    "affichage": "ማሳያ",
+    "carte": "ካርታ",
+    "choisissez_pays": "ደረጃውን፣ ምርጥ ተጫዋቾቹን ለማየት እና ስለ እሱ ለመጫወት ሀገር ይምረጡ።",
+    "score_pays": "የአንድ ሀገር ውጤት የምርጥ ተጫዋቾቹ ውጤት ነው፦ ትንሽ ሀገር ትልቁን ሊቀድም ይችላል።",
+    "aucun_joueur": "እስካሁን ምንም ተጫዋች የለም",
+    "votre_position": "የእርስዎ ደረጃ",
+    "personne": "በዚህ የውድድር ዘመን እስካሁን ማንም ውጤት የለውም። የደረጃ ሰንጠረዡን ለመክፈት አንድ ጨዋታ ይጫወቱ።",
+    "pages": "የደረጃ ሰንጠረዡ ገጾች",
+    "legende": "መግለጫ"
+  },
+  "concours_en_cours": {
+    "titre": "በሂደት ላይ ያሉ ውድድሮች",
+    "tous": "ሁሉም ውድድሮች",
+    "deposez": "ፎቶዎን ያስገቡ",
+    "votez": "ድምጽ ይስጡ"
+  },
+  "titre_page": "{titre} | እንቅስቃሴዎች | AfricanS",
+  "activites": "እንቅስቃሴዎች",
+  "concours_liste": {
+    "titre": "ውድድሮች",
+    "echec": "ውድድሮቹን መጫን አልተቻለም።",
+    "intro": "ፎቶዎን ያስገቡ፣ ከዚያም የሌሎችን ፎቶዎች ሁለት በሁለት፣ ማን እንዳነሳቸው ሳያውቁ ይዳኙ። አሸናፊዎቹን የሚወስነው የማህበረሰቡ ድምጽ ነው።",
+    "en_cours": "በሂደት ላይ",
+    "aucun": "ለጊዜው ክፍት የሆነ ውድድር የለም። በቅርቡ ይመለሱ!",
+    "termines": "የተጠናቀቁ"
+  },
+  "concours_page": {
+    "echec_relecture": "ውድድሩን እንደገና መጫን አልተቻለም።",
+    "titre_page": "{titre} | ውድድር | AfricanS",
+    "titre_page_defaut": "ውድድር | AfricanS",
+    "og_defaut": "የAfricanS ውድድር",
+    "confirmer_retrait": "ፎቶዎን ከዚህ ውድድር ያስወግዱ?",
+    "introuvable": "ይህ ውድድር አልተገኘም።",
+    "depots_jusqu": "እስከ {date} ድረስ ማስገባት ይቻላል",
+    "vote_jusqu": "እስከ {date} ድረስ ድምጽ መስጠት ይቻላል",
+    "photos_publiees": "ምንም የታተመ ፎቶ የለም | {n} የታተመ ፎቶ | {n} የታተሙ ፎቶዎች",
+    "annule_motif": "ይህ ውድድር ተሰርዟል፦ {motif}።",
+    "annule": "ይህ ውድድር ተሰርዟል።",
+    "recompense": "የታተሙት ፎቶዎች የተሳትፎ ሽልማታቸውን አግኝተዋል።",
+    "ma_photo": "ፎቶዬ",
+    "motif": "ምክንያት: {motif}",
+    "remplacer": "ተካ",
+    "plus_de_depot": "በዚህ ውድድር ውስጥ ከእንግዲህ ፎቶ ማስገባት አይችሉም።",
+    "connexion_depot": "ፎቶዎን ለማስገባት እባክዎ ይግቡ።",
+    "reglement": "ደንቦች",
+    "connexion_vote": "ድምጽ መስጠት ተከፍቷል፦ ፎቶዎቹን ለመዳኘት እባክዎ ይግቡ።",
+    "se_connecter_voter": "ድምጽ ለመስጠት ግባ",
+    "classement": "የደረጃ ሰንጠረዥ",
+    "les_photos": "ፎቶዎቹ",
+    "anonymes": "ፎቶ አንሺዎቹ ማንነታቸው ተሰውሮ ይቆያል፣ እና ውጤቶቹ እስኪወጡ ድረስ ቅደም ተከተሉ በእያንዳንዱ ጉብኝት ይቀየራል።"
+  },
+  "confrontation": {
+    "plafond": "ሁሉንም ድምጾችዎን ሰጥተዋል።",
+    "toutes_vues": "ሁሉንም ጥንዶች ዳኝተዋል።",
+    "merci": "እናመሰግናለን! አሸናፊዎቹን ለማወቅ ድምጽ መስጠቱ ሲዘጋ ይመለሱ።",
+    "question": "የትኛውን ፎቶ ይመርጣሉ?",
+    "votes": "0 ድምጽ | {n} ድምጽ | {n} ድምጾች",
+    "sur": "ከ{max}",
+    "choisir_gauche": "የግራውን ፎቶ ምረጥ",
+    "choisir_droite": "የቀኙን ፎቶ ምረጥ",
+    "sans_legende": "መግለጫ የለውም",
+    "je_prefere": "ይህን እመርጣለሁ",
+    "clavier": "በቁልፍ ሰሌዳ፦ ← ለግራው ፎቶ፣ → ለቀኙ።",
+    "echec_chargement": "ድምጽ መስጫውን መጫን አልተቻለም።",
+    "echec_vote": "ድምጽዎን መመዝገብ አልተቻለም።"
+  },
+  "correction": {
+    "pays_attendu": "የሚጠበቀው ሀገር:",
+    "voir_origine": "የመጀመሪያውን ይዘት አሳይ",
+    "bonne": "ትክክለኛ መልስ",
+    "mauvaise": "የተሳሳተ መልስ",
+    "injouable": "የታለፈ ጥያቄ፣ አይቆጠርም",
+    "temps_ecoule": "ጊዜው አልቋል"
+  },
+  "decouverte": {
+    "titre": "እንቅስቃሴዎች ምንድን ናቸው?",
+    "sous_titre": "ይጫወቱ፣ ይማሩ፣ ሀገርዎን ያሸንፉ",
+    "intro": "{activites} መድረኩ የሚያትማቸውን (ምሳሌያዊ አነጋገሮች፣ የተረጋገጡ የተሳሳቱ አመለካከቶች፣ የሀገር መረጃዎች፣ ቋንቋዎች) ወደ {epreuves} ይቀይራሉ፦ አንድ ጥያቄ፣ ጥቂት አማራጮች፣ አንድ ማብራሪያ። በተወሰነ ጊዜ፣ ብቻዎን፣ በየቀኑ ወይም ከጓደኛ ጋር ይጫወቷቸዋል።",
+    "activites": "እንቅስቃሴዎች",
+    "epreuves": "ጥያቄዎች",
+    "rapporte_titre": "የሚያስገኘው",
+    "rapporte": "እያንዳንዱ ትክክለኛ መልስ {score} ያስገኛል፣ ይህም ለእርስዎ እና በChampionship ውስጥ ለሀገርዎ ይቆጠራል። ስኬቶችዎ በመገለጫዎ ላይ የሚታዩ መልካም ስም እና ሽልማቶችን ያስገኙልዎታል።",
+    "score_jeu": "የጨዋታ ውጤት",
+    "pas_engagement": "ጨዋታው የተሳትፎ ነጥቦችን አይሰጥም እና የአባልነት ማዕረግዎን አይቀይርም፦ እነዚያ የሚገኙት ከወድጄዋለሁ፣ ከማጋራቶች እና ከተቀበሏቸው ስጦታዎች ነው።",
+    "facons": {
+      "partie": {
+        "titre": "አንድ ጨዋታ",
+        "texte": "በአንድ ሞጁል ውስጥ አሥር ጥያቄዎች፣ በተወሰነ ጊዜ።"
+      },
+      "defis": {
+        "titre": "ፈተናዎቹ",
+        "texte": "የዕለቱ እና የሳምንቱ ፈተና፦ ለሁሉም ተመሳሳይ ተከታታይ፣ አንድ ሙከራ ብቻ።"
+      },
+      "duels": {
+        "titre": "ግጥሚያዎቹ",
+        "texte": "በተመሳሳይ ተከታታይ ላይ ጓደኛዎን በዘገየ ወይም በቀጥታ ይግጠሙ።"
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "ውጤትዎ ሀገርዎን ከውድድር ዘመን ወደ ውድድር ዘመን በአፍሪካ ካርታ ላይ ከፍ ያደርጋል።"
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "ፎቶዬን ተካ",
+    "deposer_titre": "ፎቶዬን አስገባ",
+    "photo_formats": "ፎቶ (JPEG፣ PNG ወይም WebP)",
+    "apercu_alt": "የተመረጠው ፎቶ ቅድመ እይታ",
+    "choisissez": "እርስዎ ያነሱትን ፎቶ ይምረጡ",
+    "legende": "መግለጫ",
+    "legende_placeholder": "የአያቴ ምግብ፣ በኩማሲ",
+    "relecture": "ፎቶዎ ከመታተሙ በፊት በቡድኑ ይገመገማል። ውሳኔው ይነገርዎታል።",
+    "envoyer_relecture": "ለግምገማ ላክ",
+    "deposer": "አስገባ",
+    "echec": "ፎቶዎን መላክ አልተቻለም።"
+  },
+  "duel_direct": {
+    "manche": "ዙር {rang} ከ{sur}",
+    "salle": "የግጥሚያው ክፍል",
+    "vous": "እርስዎ",
+    "deconnecte": "{nom} ግንኙነቱ የተቋረጠ ይመስላል። በጊዜ ካልተመለሰ በፎርፌ ያሸንፋሉ።",
+    "depart_dans": "ለመጀመር የቀረው",
+    "attente_de": "{nom}ን በመጠባበቅ ላይ…",
+    "commence": "ሁለታችሁም እንደተገኛችሁ ግጥሚያው ይጀምራል።",
+    "tous_deux": "ሁለታችሁም መልሳችኋል፦ በማረም ላይ…",
+    "reponse_envoyee": "መልሱ ተልኳል። {nom}ን በመጠባበቅ ላይ…",
+    "deja_repondu": "{nom} አስቀድሞ መልሷል።",
+    "resultat_dans": "ውጤቱ በ{n} ሰከንድ ውስጥ",
+    "suivante_dans": "ቀጣዩ ዙር በ{n} ሰከንድ ውስጥ",
+    "pas_de_reponse": "መልስ የለም",
+    "juste": "ትክክል",
+    "faux": "ስህተት",
+    "salle_muette": "ክፍሉ ምላሽ አይሰጥም፦ በቅጽበት እንደገና ይሞከራል።",
+    "echec_reponse": "መልስዎን መላክ አልተቻለም።"
+  },
+  "duel_page": {
+    "votre_adversaire": "ተጋጣሚዎ",
+    "titre_page": "ከ{nom} ጋር ግጥሚያ | AfricanS",
+    "statut": {
+      "direct_attente": "የቀጥታ ግጥሚያ፦ {nom}ን በመጠባበቅ ላይ። ለመቀበል ጥቂት ደቂቃዎች አሉት።",
+      "direct_defie": "{nom} በቀጥታ ግጥሚያ ይጋብዝዎታል።",
+      "attente_reponse": "የ{nom}ን መልስ በመጠባበቅ ላይ።",
+      "defie": "{nom} ግጥሚያ ይጋብዝዎታል።",
+      "joue": "ተጫውተዋል። ውጤቱ {nom} ሲጫወት ወይም የጊዜ ገደቡ ሲያበቃ ይወጣል።",
+      "a_vous": "የእርስዎ ተራ ነው።"
+    },
+    "introuvable": "ይህ ግጥሚያ አልተገኘም።",
+    "duel": "ግጥሚያ",
+    "duel_contre": "ከ{nom} ጋር ግጥሚያ",
+    "en_direct": "በቀጥታ",
+    "amical": "የወዳጅነት ግጥሚያ፦ የዕለቱ የሚቆጠሩ ግጥሚያዎች ብዛት ተሟልቷል፣ ይህኛው ምንም አያስገኝም።",
+    "annuler_defi": "ፈተናውን ሰርዝ",
+    "transformer": "ወደ ዘገየ ግጥሚያ ቀይር",
+    "reprendre_partie": "ጨዋታዬን ቀጥል",
+    "jouer_partie": "ጨዋታዬን ተጫወት",
+    "en_duree": "በ{duree}",
+    "pas_joue": "በጊዜው አልተጫወተም።",
+    "gain": "ይህ ግጥሚያ {gain} ውጤት ያስገኝልዎታል።"
+  },
+  "fiche_pays": {
+    "pays": "ሀገር",
+    "rang": "ደረጃ",
+    "score": "ውጤት",
+    "joueurs": "ተጫዋቾች",
+    "aucun_joueur": "ለዚህ ሀገር እስካሁን ምንም ተጫዋች የለም፦ ከፍ እንዲል የሚያደርጉት የመጀመሪያው ይሁኑ።",
+    "jouer_sur": "ስለዚህ ሀገር ተጫወት",
+    "pas_assez": "ለሙሉ ጨዋታ ስለዚህ ሀገር በቂ ጥያቄዎች ገና የሉም።"
+  },
+  "galerie": {
+    "aucune": "ለጊዜው ምንም የታተመ ፎቶ የለም።",
+    "photo_alt": "የውድድሩ ፎቶ",
+    "hors_classement": "ከደረጃ ውጭ",
+    "duels": "0 ግጥሚያ | {n} ግጥሚያ | {n} ግጥሚያዎች"
+  },
+  "hub": {
+    "titre_page": "እንቅስቃሴዎች | AfricanS",
+    "echec_chargement": "እንቅስቃሴዎቹን ለጊዜው መጫን አልተቻለም።",
+    "sous_titre": "ይጫወቱ፣ ይማሩ፣ ሀገርዎን ያሸንፉ",
+    "serie_jours": "0 ተከታታይ ቀን | {n} ተከታታይ ቀን | {n} ተከታታይ ቀናት",
+    "duels_amis": "በጓደኞች መካከል ግጥሚያዎች",
+    "duels_attente": "{duels} እየጠበቀዎት ነው። | {duels} እየጠበቀዎት ነው። | {duels} እየጠበቁዎት ነው።",
+    "duels": "0 ግጥሚያ | {n} ግጥሚያ | {n} ግጥሚያዎች",
+    "duels_accroche": "ተመሳሳይ ተከታታይ፣ እያንዳንዱ በፈለገው ጊዜ፦ ምርጡ ያሸንፋል።",
+    "tout_classement": "ሙሉውን የደረጃ ሰንጠረዥ",
+    "personne_saison": "በዚህ የውድድር ዘመን እስካሁን ማንም ውጤት የለውም። የመጀመሪያው ይሁኑ።",
+    "vous_etes": "በ{score} ውጤት {rang} ደረጃ ላይ ነዎት።",
+    "choisissez_module": "ሞጁል ይምረጡ",
+    "une_partie": "አንድ ጨዋታ በተወሰነ ጊዜ የሚመለሱ ተከታታይ ጥያቄዎች ነው። እያንዳንዱ ትክክለኛ መልስ የጨዋታ ውጤት ያስገኛል።",
+    "bientot": "እንቅስቃሴዎቹ በቅርቡ ይከፈታሉ።",
+    "envoye_amical": "ፈተናው በወዳጅነት ግጥሚያ ተልኳል (የዕለቱ ገደብ ተሟልቷል)።"
+  },
+  "invitation_duel": {
+    "titre": "የቀጥታ ግጥሚያ",
+    "vous_defie": "{nom} አሁን በተመሳሳይ ጥያቄ ላይ ግጥሚያ ይጋብዝዎታል።",
+    "plus_acceptable": "ይህ ግጥሚያ ከእንግዲህ ሊቀበሉት አይችሉም።"
+  },
+  "duel": {
+    "refuser": "አትቀበል",
+    "accepter": "ተቀበል",
+    "membre": "አባል",
+    "resultat": {
+      "nul": "አቻ",
+      "sans_vainqueur": "አሸናፊ የለም",
+      "gagne_forfait": "በፎርፌ አሸንፏል",
+      "victoire": "ድል",
+      "perdu_forfait": "በፎርፌ ተሸንፏል",
+      "defaite": "ሽንፈት",
+      "refuse": "ተቀባይነት አላገኘም",
+      "annule": "ተሰርዟል",
+      "expire": "ጊዜው አልፎበታል"
+    }
+  },
+  "liste_duels": {
+    "amical": "የወዳጅነት፣ ያለ ትርፍ",
+    "en_direct": "በቀጥታ",
+    "rejoindre_salle": "ክፍሉን ተቀላቀል",
+    "reprendre": "ቀጥል",
+    "jouer": "ተጫወት",
+    "attente_reponse": "መልስን በመጠባበቅ ላይ",
+    "attente_jeu": "የእሱን ጨዋታ በመጠባበቅ ላይ",
+    "groupes": {
+      "a_repondre": "ግጥሚያ ተጋብዘዋል",
+      "a_jouer": "የእርስዎ ተራ ነው",
+      "en_attente": "በመጠባበቅ ላይ",
+      "termines": "የተጠናቀቁ"
+    },
+    "aucun_termine": "ለጊዜው የተጠናቀቀ ግጥሚያ የለም።",
+    "plus_que": "{duree} ብቻ ቀርቷል"
+  },
+  "mes_activites": {
+    "titre_page": "እንቅስቃሴዎቼ | AfricanS",
+    "cadre": {
+      "libre": "ጨዋታ",
+      "entrainement": "ልምምድ",
+      "defi": "ፈተና",
+      "duel": "ግጥሚያ"
+    },
+    "origine": {
+      "parties": "ጨዋታዎች",
+      "defis": "ፈተናዎች",
+      "duels": "ግጥሚያዎች"
+    },
+    "tous_modules": "ሁሉም ሞጁሎች",
+    "echec": "እንቅስቃሴዎችዎን ለጊዜው መጫን አልተቻለም።",
+    "echec_historique": "ታሪኩን መጫን አልተቻለም።",
+    "mon_compte": "መለያዬ",
+    "titre": "እንቅስቃሴዎቼ",
+    "intro": "የጨዋታ ውጤትዎ፣ በChampionship ውስጥ ያለዎት ደረጃ እና የጨዋታዎችዎ ታሪክ።",
+    "echec_court": "እንቅስቃሴዎችዎን መጫን አልተቻለም።",
+    "voir_championship": "Championshipን አሳይ",
+    "mes_distinctions": "ሽልማቶቼ",
+    "distinctions": "ሽልማቶች",
+    "distinctions_texte": "ነጥቦችን አያስገኙም፦ በጨዋታው ያከናወኑትን በመገለጫዎ ላይ ያሳያሉ።",
+    "pas_joue": "እስካሁን አልተጫወቱም",
+    "pas_joue_texte": "አንድ ጨዋታ ጥቂት ደቂቃዎች ይወስዳል። እያንዳንዱ ትክክለኛ መልስ ውጤት ያስገኛል እና ሀገርዎን ከፍ ያደርጋል።",
+    "par_module": "በሞጁል",
+    "aucun_module": "እስካሁን ምንም የሞጁል ውጤት የለም።",
+    "par_origine": "በምንጭ",
+    "primes": "የፈተናዎች እና የግጥሚያዎች ጉርሻዎች ከየትኛውም ሞጁል ጋር አልተያያዙም።",
+    "historique": "ታሪክ",
+    "interrompue": "ተቋርጧል",
+    "pages": "የታሪኩ ገጾች"
+  },
+  "mes_duels": {
+    "echec": "ግጥሚያዎችዎን መጫን አልተቻለም።",
+    "envoye": "ፈተናው ተልኳል።",
+    "envoye_amical": "ፈተናው ተልኳል። የዕለቱን የሚቆጠሩ ግጥሚያዎች ብዛት አሟልተዋል፦ ይህኛው ያለ ትርፍ የወዳጅነት ግጥሚያ ይሆናል።",
+    "quotas": "ዛሬ ከ{plafond} ውስጥ {n} ግጥሚያ ተቆጥሯል፤ ከዚያ በላይ ያሉ ግጥሚያዎች የወዳጅነት ናቸው። | ዛሬ ከ{plafond} ውስጥ {n} ግጥሚያ ተቆጥሯል፤ ከዚያ በላይ ያሉ ግጥሚያዎች የወዳጅነት ናቸው። | ዛሬ ከ{plafond} ውስጥ {n} ግጥሚያዎች ተቆጥረዋል፤ ከዚያ በላይ ያሉ ግጥሚያዎች የወዳጅነት ናቸው።"
+  },
+  "mes_participations": {
+    "titre": "የውድድር ፎቶዎቼ",
+    "motif": "ምክንያት: {motif}",
+    "place": "ደረጃ",
+    "taux": "{taux} % ያሸነፋቸው ግጥሚያዎች"
+  },
+  "minuteur": {
+    "restantes": "0 ሰከንድ ቀርቷል | {n} ሰከንድ ቀርቷል | {n} ሰከንዶች ቀርተዋል",
+    "secondes": "{n} ሰ"
+  },
+  "module_page": {
+    "echec_chargement": "ይህን ሞጁል ለጊዜው መጫን አልተቻለም።",
+    "echec_lancement": "ጨዋታውን መጀመር አልተቻለም።",
+    "ferme_titre": "ይህ ሞጁል ለጨዋታ ክፍት አይደለም",
+    "ferme_texte": "አይገኝም፣ ወይም እንቅስቃሴዎቹ ለጊዜው ተዘግተዋል።",
+    "voir_activites": "እንቅስቃሴዎቹን አሳይ",
+    "a_jouer": "የሚጫወቱት ጥያቄ የለም። አንድ ጨዋታ አሥር ጥያቄዎችን ያከታትላል፣ እያንዳንዳቸውም በተወሰነ ጊዜ። | የሚጫወቱት {n} ጥያቄ። አንድ ጨዋታ አሥር ጥያቄዎችን ያከታትላል፣ እያንዳንዳቸውም በተወሰነ ጊዜ። | የሚጫወቱት {n} ጥያቄዎች። አንድ ጨዋታ አሥር ጥያቄዎችን ያከታትላል፣ እያንዳንዳቸውም በተወሰነ ጊዜ።",
+    "preparation": "በማዘጋጀት ላይ…",
+    "jouer_partie": "ጨዋታ ተጫወት",
+    "retour_a": "ወደ {module} ተመለስ",
+    "comment": "እንዴት ይሠራል",
+    "regle_temps": "እያንዳንዱ ጥያቄ በተወሰነ ጊዜ ነው። ጊዜው ካለቀ እንዳልተመለሰ ይቆጠራል።",
+    "regle_correction": "ከእያንዳንዱ መልስ በኋላ ትክክለኛውን መልስ እና ማብራሪያውን ያያሉ።",
+    "regle_score": "አንድ ጥያቄ ውጤት የሚያስገኘው ለመጀመሪያ ጊዜ ሲመልሱት ብቻ ነው።",
+    "tout_joue": "ሁሉንም ተጫውተዋል",
+    "entrainement_texte": "የዚህን ሞጁል ጥያቄዎች በሙሉ አስቀድመው መልሰዋል። የ{entrainement} ጨዋታ መጀመር ይችላሉ፦ ቀድሞ የታዩ ጥያቄዎችን ይደግማል እና {aucun_score}።",
+    "entrainement": "ልምምድ",
+    "aucun_score": "ምንም ውጤት አያስገኝም",
+    "plus_tard": "በኋላ",
+    "s_entrainer": "ተለማመድ"
+  },
+  "panneau_activites": {
+    "titre": "እንቅስቃሴዎች",
+    "testez": "ዕውቀትዎን ይፈትሹ፦ የሚጠብቅዎት ጥያቄ የለም። | ዕውቀትዎን ይፈትሹ፦ {n} ጥያቄ ይጠብቅዎታል። | ዕውቀትዎን ይፈትሹ፦ {n} ጥያቄዎች ይጠብቁዎታል።",
+    "bientot": "የዚህ ሞጁል ጥያቄዎች በቅርቡ ይመጣሉ።",
+    "jouer": "ተጫወት"
+  },
+  "panneau_concours": {
+    "titre": "ውድድሮች"
+  },
+  "partie": {
+    "partie": "ጨዋታ",
+    "echec_suivante": "ቀጣዩን ጥያቄ መጫን አልተቻለም።",
+    "echec_reponse": "መልስዎን መመዝገብ አልተቻለም።",
+    "introuvable": "ይህ ጨዋታ አልተገኘም።",
+    "epreuve_sur": "ጥያቄ {rang} ከ{sur}",
+    "entrainement": "ልምምድ፣ ያለ ውጤት",
+    "reprise": "ያለፈው ጥያቄ ሳይመለስ ቀርቷል፦ እንደዚያው ተቆጥሯል።",
+    "voir_bilan": "ማጠቃለያውን አሳይ",
+    "suivante": "ቀጣይ ጥያቄ"
+  },
+  "podium": {
+    "titre": "የአሸናፊዎች መድረክ",
+    "alt_photo": "{rang} ደረጃ የያዘ ፎቶ",
+    "jury": "በዳኞች የተመረጠ",
+    "taux": "ከ{duels} ግጥሚያዎች {taux} % ያሸነፈ"
+  },
+  "proposer_duel": {
+    "titre": "ጓደኛን ግጠም",
+    "intro": "ተመሳሳይ ተከታታይ ትጫወታላችሁ፣ እያንዳንዱ በፈለገው ጊዜ። ውጤቱ ሁለታችሁም ስትጫወቱ ይወጣል።",
+    "qui": "ማንን ይግጠሙ?",
+    "chargement_amis": "ጓደኞችዎን በመጫን ላይ…",
+    "aucun_ami": "ግጥሚያ የሚጋበዘው ጓደኛ ብቻ ነው፣ እና እስካሁን ጓደኛ የለዎትም።",
+    "trouver_membres": "አባላትን ፈልግ",
+    "ami_a_defier": "የሚገጥሙት ጓደኛ",
+    "module": "በየትኛው ሞጁል?",
+    "comment": "እንዴት?",
+    "lancer": "ፈተናውን ጀምር",
+    "modes": {
+      "differe": {
+        "titre": "በዘገየ",
+        "detail": "እያንዳንዱ በ48 ሰዓት ውስጥ በፈለገው ጊዜ ይጫወታል።"
+      },
+      "direct": {
+        "titre": "በቀጥታ",
+        "detail": "በአንድ ጊዜ፣ በተመሳሳይ ጥያቄ። ጓደኛዎ ለመቀበል ጥቂት ደቂቃዎች አሉት።"
+      }
+    },
+    "echec": "ፈተናውን መላክ አልተቻለም።"
+  },
+  "regles_vote": {
+    "titre": "የደረጃ ሰንጠረዡ እንዴት ይወሰናል?",
+    "paires": "እያንዳንዱ ድምጽ ሰጪ ሁለት ፎቶዎችን በአንድ ጊዜ፣ ያለ ባለቤታቸው ያያል፣ እና የሚመርጠውን ይመርጣል። የራሱን በጭራሽ፣ ተመሳሳይ ጥንድን ሁለት ጊዜ በጭራሽ።",
+    "classement": "የደረጃ ሰንጠረዡ እያንዳንዱ ፎቶ ባሸነፋቸው ግጥሚያዎች ድርሻ ይወሰናል። በጣም ጥቂት ጊዜ የቀረበ ፎቶ ከሌሎቹ በኋላ፣ ከአሸናፊዎች መድረክ ውጭ ይመደባል።",
+    "exclus": "የማይቆጠሩ፦ ድምጽ መስጠቱ ከተከፈተ በኋላ የተፈጠረ መለያ፣ አድራሻው ያልተረጋገጠ መለያ ወይም የታገደ መለያ ድምጾች፣ እንዲሁም ጥንዱ ከታየ ከአንድ ሰከንድ ባነሰ ጊዜ ውስጥ የተሰጠ ድምጽ።",
+    "decompte": "ድምጽ መስጠቱ ከመዘጋቱ በፊት ምንም ቆጠራ አይታይም፦ የእርስዎም ሆነ የሌሎች።"
+  },
+  "reponse_carte": {
+    "ou_liste": "ወይም ከዝርዝሩ ይምረጡ",
+    "selectionnez": "ሀገር ይምረጡ",
+    "vous_avez_designe": "የመረጡት",
+    "votre_choix": "ምርጫዎ:",
+    "touchez": "በካርታው ላይ አንድ ሀገር ይንኩ።",
+    "bulle_attendu": "የሚጠበቀው ሀገር",
+    "bulle_close": "ጥያቄው ተዘግቷል",
+    "bulle_toucher": "ለመምረጥ ይንኩ"
+  },
+  "reponse_ordre": {
+    "consigne": "አካላቱን ይጎትቱ፣ ወይም የእያንዳንዱን መስመር ቀስቶች ይጠቀሙ።",
+    "monter": "{texte}ን ወደ ላይ አንቀሳቅስ",
+    "descendre": "{texte}ን ወደ ታች አንቀሳቅስ",
+    "valider": "ይህን ቅደም ተከተል አረጋግጥ"
+  },
+  "reponse_paires": {
+    "vous": "(እርስዎ: {texte})",
+    "consigne": "በግራ በኩል አንድ አካል፣ ከዚያም በቀኝ በኩል ተዛማጁን ይንኩ። ጥንድን ለመበተን ይንኩት።",
+    "elements": "የሚጣመሩ አካላት",
+    "correspondants": "ተዛማጆች",
+    "compte": "{n} / {total} ጥንዶች",
+    "valider": "ጥንዶቹን አረጋግጥ"
+  },
+  "resultats_defi": {
+    "defi": "ፈተና",
+    "titre_jour": "የ{jour} ፈተና",
+    "titre_semaine": "የ{jour} ሳምንት ፈተና",
+    "duree_min": "{m} ደቂቃ {s}",
+    "echec_lancement": "ፈተናውን መጀመር አልተቻለም።",
+    "introuvable": "ይህ ፈተና አልተገኘም።",
+    "participants": "ምንም ተሳታፊ የለም | {nb} ተሳታፊ | {nb} ተሳታፊዎች",
+    "se_termine": "በ{duree} ውስጥ ያበቃል",
+    "votre_resultat": "ውጤትዎ፦ {resultat} በ{duree}፣ ከ{n} ተሳታፊ። | ውጤትዎ፦ {resultat} በ{duree}፣ ከ{n} ተሳታፊ። | ውጤትዎ፦ {resultat} በ{duree}፣ ከ{n} ተሳታፊዎች።",
+    "classement": "የፈተናው የደረጃ ሰንጠረዥ",
+    "personne": "እስካሁን ማንም ይህን ፈተና አላጠናቀቀም።"
+  },
+  "resume_joueur": {
+    "score_total": "ጠቅላላ ውጤት",
+    "saison": "የውድድር ዘመን",
+    "rang_saison": "የውድድር ዘመን ደረጃ",
+    "jours_suite": "ተከታታይ ቀናት",
+    "vous_jouez_pour": "የሚጫወቱት ለ{pays} ነው።",
+    "gain_fige": "አስቀድመው ያገኙት በዚያን ጊዜ ለነበረዎት ሀገር ይቆያል።",
+    "aucun_pays": "መገለጫዎ ምንም ሀገር አይገልጽም፦ በChampionship ውስጥ ለየትኛውም ሀገር አይጫወቱም።",
+    "completer_profil": "መገለጫዬን አሟላ",
+    "aucune_saison": "ምንም የውድድር ዘመን በሂደት ላይ አይደለም፦ ውጤትዎ ያለ ደረጃ በጠቅላላ ድምርዎ ላይ ይጨመራል።"
+  },
+  "signaler_epreuve": {
+    "titre": "ይህን ጥያቄ ሪፖርት አድርግ",
+    "signalee": "ጥያቄው ሪፖርት ተደርጓል",
+    "merci": "እናመሰግናለን። ቡድኑ ይህን ጥያቄ ይመረምራል።",
+    "motifs": {
+      "reponse_erronee": "ትክክል ተብሎ የተሰጠው መልስ ስህተት ነው",
+      "enonce_ambigu": "ጥያቄው አሻሚ ወይም በደንብ ያልተቀረጸ ነው",
+      "contenu_deplace": "ይዘቱ ተገቢ አይደለም",
+      "autre": "ሌላ"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "ፎቶው ሪፖርት ተደርጓል",
+    "titre": "ይህን ፎቶ ሪፖርት አድርግ",
+    "signalee": "ሪፖርት ተደርጓል",
+    "motifs": {
+      "inapproprie": "አስደንጋጭ ወይም ተገቢ ያልሆነ ይዘት",
+      "mineur": "ሊለይ የሚችል ልጅን ያሳያል",
+      "hors_sujet": "ከርዕሱ ውጭ",
+      "plagiat": "የባለቤቱ ያልሆነ ፎቶ",
+      "autre": "ሌላ ምክንያት"
+    }
+  },
+  "signalement": {
+    "echec": "ሪፖርቱን መላክ አልተቻለም።"
+  },
+  "tableau_classement": {
+    "vide": "እዚህ እስካሁን ማንም ውጤት የለውም።",
+    "vous": "(እርስዎ)"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab : Mateya & boyebi | AfricanS",
+    "accroche": "Koyekola, koteya, kokutana"
+  },
+  "actions": {
+    "titre_page": "Misala | AfricanS",
+    "meta_description": "Bomona misala na biso mpo na Afrika",
+    "titre": "Misala",
+    "sous_titre": "Misala mpo na Afrika",
+    "accroche": "Banzela minei ya bomipesi",
+    "bientot": "Ekoya noki",
+    "cartes": {
+      "c1": {
+        "titre": "Bonkoko mpe bokoli",
+        "description": "Kopesa motuya mpe kotombola bozwi ya bonkoko ya Afrika lokola nguya ya bokoli."
+      },
+      "c2": {
+        "titre": "Zingazinga mpe klima",
+        "description": "Kotia na misala banzela ya kowumela mpo na kobatela zingazinga ya Afrika."
+      },
+      "c3": {
+        "titre": "Boteyami mpe mateya",
+        "description": "Kolendisa makoki na nzela ya boteyami ya malamu mpo na bato nyonso."
+      },
+      "c4": {
+        "titre": "Bosangani mpe zando ya Afrika",
+        "description": "Kolendisa boyokani ya nkita mpe bomoko ya bazando na kontina mobimba."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Boyebi ya diaspora",
+      "opportunites": "Mabaku na Afrika",
+      "sabbatiques": "Bokabolani ya sabbatique"
+    },
+    "titre_page": "Botomboli ya Mitindo ya Afrika | AfricanS",
+    "meta_description": "Bomona mitindo ya Afrika mpe ya bana ya Afrika na mikili mosusu na nzela ya ForAfrica, Afrocult mpe Afromarket",
+    "titre": "Botomboli ya Mitindo",
+    "sous_titre": "Mitindo ya Afrika mpe ya bana ya Afrika na mikili mosusu",
+    "accroche": "Banzela misato mpo na kobikisa libula na biso",
+    "aussi": "Lisusu na Africa-culture",
+    "cartes": {
+      "c1": "Forum ya mitindo ya Afrika mpe ya bana ya Afrika na mikili mosusu mpo na kotombola libula ya bonkoko na biso.",
+      "c2": "Bolukaluka bozwi ya bonkoko ya Afrika mpe ya bana na yango na mikili mosusu na nzela ya mibeko na biso ya bonkoko.",
+      "c3": "Bomona misala ya maboko, bilei mpe biloko ya solo ya kontina ya Afrika."
+    }
+  }
+}

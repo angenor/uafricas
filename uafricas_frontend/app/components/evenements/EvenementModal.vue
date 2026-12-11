@@ -13,7 +13,7 @@
           v-for="(e, i) in ETAPES"
           :key="e.titre"
           type="button"
-          class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-left transition"
+          class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-start transition"
           :class="i === etape ? 'border-af-chocolat bg-af-chocolat/[0.07]' : 'border-af-bordure hover:border-af-chocolat'"
           :aria-current="i === etape ? 'step' : undefined"
           @click="allerA(i)"

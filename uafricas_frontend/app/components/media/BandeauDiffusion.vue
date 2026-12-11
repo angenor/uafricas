@@ -78,7 +78,7 @@ const fuseauxDistincts = computed(() =>
           <!-- La rotation a bouclé : le public a droit à l'information. -->
           <span
             v-if="enCours.est_rediffusion"
-            class="ml-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
+            class="ms-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
           >
             {{ t('media.bandeau_diffusion.rediffusion') }}
           </span>
@@ -110,7 +110,7 @@ const fuseauxDistincts = computed(() =>
           <span v-if="fuseauxDistincts"> ({{ suivant.fuseau }})</span>
           <span
             v-if="suivant.est_rediffusion"
-            class="ml-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
+            class="ms-1.5 rounded-full border border-af-bordure text-af-corps text-[10px] px-1.5 py-0.5 uppercase tracking-wide"
           >
             {{ t('media.bandeau_diffusion.rediffusion') }}
           </span>

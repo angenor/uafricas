@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Ẹ dókòwò sí ọjọ́ iwájú Áfíríkà",
+    "titre": "Àwọn iṣẹ́ àkànṣe ìdàgbàsókè",
+    "sous_titre": "Ẹ ṣàwárí àwọn iṣẹ́ àkànṣe tuntun kí ẹ sì kópa nínú ìdàgbàsókè alágbero ilẹ̀ ńlá Áfíríkà"
+  },
+  "carte": {
+    "debut": "Ìbẹ̀rẹ̀ : {date}",
+    "non_specifie": "Kò sí ní pàtó"
+  },
+  "statuts": {
+    "valide": "Ti fọwọ́sí",
+    "en_cours": "Ń lọ lọ́wọ́",
+    "termine": "Ti parí",
+    "soumis": "Ti fi sílẹ̀",
+    "brouillon": "Àkọsílẹ̀ àkọ́kọ́",
+    "rejete": "Ti kọ̀ ọ́ sílẹ̀"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Ìwọ̀-oòrùn)",
+    "xaf": "XAF (FCFA Àárín)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Àwọn àṣẹ́",
+    "appliquer": "Lo àwọn àṣẹ́",
+    "reinitialiser_filtres": "Tún àwọn àṣẹ́ ṣe látìbẹ̀rẹ̀",
+    "budget_max": "Ìnáwó tó ga jùlọ",
+    "duree": "Àkókò iṣẹ́ àkànṣe",
+    "trier_par": "Tò ní ìbámu pẹ̀lú",
+    "tous_territoires": "Gbogbo agbègbè",
+    "budgets": {
+      "tous": "Gbogbo ìnáwó",
+      "moins_1m": "Kò tó mílíọ̀nù 1 XOF",
+      "moins_5m": "Kò tó mílíọ̀nù 5 XOF",
+      "moins_10m": "Kò tó mílíọ̀nù 10 XOF",
+      "moins_50m": "Kò tó mílíọ̀nù 50 XOF",
+      "moins_100m": "Kò tó mílíọ̀nù 100 XOF"
+    },
+    "durees": {
+      "toutes": "Gbogbo àkókò",
+      "court": "Àkókò kúkúrú (< oṣù 6)",
+      "moyen": "Àkókò àárín (oṣù 6-24)",
+      "long": "Àkókò gígùn (> oṣù 24)"
+    },
+    "tri": {
+      "recent": "Àwọn tuntun jùlọ",
+      "titre": "Ní ìtẹ̀léra álífábẹ́ẹ̀tì (A-Z)",
+      "cout_asc": "Ìnáwó láti kékeré",
+      "cout_desc": "Ìnáwó láti ńlá"
+    }
+  },
+  "statistiques": {
+    "titre": "Ìṣirò",
+    "total_projets": "Àpapọ̀ iṣẹ́ àkànṣe",
+    "resultats_filtres": "Àwọn àbájáde tí a ṣẹ́",
+    "resultats": "Àwọn àbájáde",
+    "projets": "Àwọn iṣẹ́ àkànṣe",
+    "projets_au_total": "Iṣẹ́ àkànṣe lápapọ̀",
+    "projets_valides": "Àwọn iṣẹ́ àkànṣe tí a fọwọ́sí",
+    "valides": "Ti fọwọ́sí",
+    "en_cours": "Ń lọ lọ́wọ́",
+    "termines": "Ti parí"
+  },
+  "recherche": {
+    "libelle": "Wá iṣẹ́ àkànṣe kan",
+    "placeholder": "Àkọlé, olùdarí, ọ̀rọ̀ pàtàkì…",
+    "placeholder_court": "Ẹ wá iṣẹ́ àkànṣe kan..."
+  },
+  "pagination": {
+    "precedente": "Ojú-ìwé tó ṣáájú",
+    "suivante": "Ojú-ìwé tó kàn"
+  },
+  "financer": {
+    "titre": "Ṣe ìnáwó fún iṣẹ́ àkànṣe",
+    "meta_titre": "Ṣe ìnáwó fún iṣẹ́ àkànṣe | AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn iṣẹ́ àkànṣe ìdàgbàsókè tuntun ní Áfíríkà kí ẹ sì kópa nínú ìnáwó wọn.",
+    "compteur": "iṣẹ́ àkànṣe {n} | iṣẹ́ àkànṣe {n} | iṣẹ́ àkànṣe {n}",
+    "soumettre_mon_projet": "Fi iṣẹ́ àkànṣe mi sílẹ̀",
+    "vide_filtre_titre": "Kò sí iṣẹ́ àkànṣe tó bá àwọn àṣàyàn yín mu",
+    "vide_titre": "Kò sí iṣẹ́ àkànṣe tí a tẹ̀ jáde lọ́wọ́lọ́wọ́",
+    "vide_filtre_texte": "Ẹ gbìyànjú láti yí àwọn àṣàyàn ìwádìí yín padà tàbí ẹ lo àwọn àṣẹ́ mìíràn.",
+    "vide_texte": "Ẹ jẹ́ ẹni àkọ́kọ́ láti fi tiyín sílẹ̀.",
+    "rail_titre": "Ṣé ẹ ní iṣẹ́ àkànṣe kan?",
+    "rail_texte": "Ẹ fi sílẹ̀ kí ẹ sì jàǹfààní àtìlẹ́yìn àwùjọ àwọn olùdókòwò àti alábàáṣiṣẹ́pọ̀ ọmọ Áfíríkà wa."
+  },
+  "soumettre": {
+    "titre": "Fi iṣẹ́ àkànṣe sílẹ̀",
+    "sous_titre": "Ẹ ṣàfihàn iṣẹ́ àkànṣe ìdàgbàsókè yín kí ẹ sì jàǹfààní àtìlẹ́yìn àwùjọ àwọn olùdókòwò àti alábàáṣiṣẹ́pọ̀ ọmọ Áfíríkà wa",
+    "meta_titre": "Fi iṣẹ́ àkànṣe sílẹ̀ | AfricanS",
+    "meta_description": "Ẹ fi iṣẹ́ àkànṣe ìdàgbàsókè Áfíríkà yín sílẹ̀ kí ẹ sì jàǹfààní àtìlẹ́yìn àwùjọ wa.",
+    "etape_sur": "Ìgbésẹ̀ {n} nínú {total}",
+    "etapes_aria": "Àwọn ìgbésẹ̀ fọ́ọ̀mù",
+    "etapes": {
+      "projet": {
+        "titre": "Iṣẹ́ àkànṣe náà",
+        "resume": "Àkọlé, àpèjúwe, àfojúsùn, àwòrán"
+      },
+      "porteur": {
+        "titre": "Olùdarí rẹ̀",
+        "resume": "Àjọ, ibùdó, olùbásọ̀rọ̀"
+      },
+      "budget": {
+        "titre": "Ìnáwó àti kàlẹ́ńdà",
+        "resume": "Iye owó, owó ilẹ̀, àkókò, ọjọ́"
+      },
+      "detail": {
+        "titre": "Àlàyé kíkún",
+        "resume": "Àbájáde, iṣẹ́ ṣíṣe, ewu"
+      }
+    },
+    "succes_titre": "A ti fi iṣẹ́ àkànṣe sílẹ̀",
+    "succes_texte": "Ẹgbẹ́ wa yóò ṣàyẹ̀wò rẹ̀ kí a tó tẹ̀ ẹ́ jáde. A ó fi ìpinnu náà tó yín létí.",
+    "voir_projets": "Wo àwọn iṣẹ́ àkànṣe",
+    "soumettre_autre": "Fi iṣẹ́ àkànṣe mìíràn sílẹ̀",
+    "brouillon_retrouve": "A ti rí ohun tí ẹ kọ tẹ́lẹ̀. Ṣùgbọ́n ẹ gbọ́dọ̀ yan àwòrán ìbòjú náà lẹ́ẹ̀kan sí i.",
+    "repartir_zero": "Bẹ̀rẹ̀ látìbẹ̀rẹ̀",
+    "masquer_message": "Fi ìfiránṣẹ́ yìí pamọ́",
+    "etape_projet_aide": "Àwọn àyè mẹ́ta ìgbésẹ̀ yìí nìkan ni dandan. Gbogbo ìyókù lè kún lẹ́yìn náà.",
+    "etape_porteur_aide": "Ẹni tó ń darí iṣẹ́ àkànṣe náà, ibo ni, àti bí a ṣe lè kàn sí yín.",
+    "etape_budget_aide": "Iye tí iṣẹ́ àkànṣe náà ń ná, àti ìgbà tí yóò wáyé.",
+    "etape_detail_aide": "Ohun tí ẹ ń retí, bí ẹ ṣe fẹ́ ṣe é, àti ohun tó lè dí i lọ́wọ́.",
+    "champs": {
+      "titre": "Àkọlé iṣẹ́ àkànṣe *",
+      "titre_placeholder": "Àpẹẹrẹ : kíkọ́ ibùdó ìdánilẹ́kọ̀ọ́ dìjítà",
+      "description": "Àpèjúwe iṣẹ́ àkànṣe *",
+      "description_placeholder": "Àyíká ọ̀rọ̀, àwọn àìní tí a dá mọ̀, ọ̀nà tí a dábàá…",
+      "objectifs": "Àwọn àfojúsùn iṣẹ́ àkànṣe *",
+      "objectif_n": "Àfojúsùn {n}",
+      "retirer_objectif": "Yọ àfojúsùn {n} kúrò",
+      "ajouter_objectif": "Fi àfojúsùn kún",
+      "couverture": "Àwòrán ìbòjú",
+      "couverture_apercu": "Àwòtẹ́lẹ̀ ìbòjú",
+      "retirer_image": "Yọ àwòrán kúrò",
+      "couverture_taille": "5 MB ní pọ̀jùlọ.",
+      "nom_organisation": "Orúkọ àjọ",
+      "nom_organisation_placeholder": "Àpẹẹrẹ : ONG Développement Durable Afrique",
+      "description_organisation": "Àpèjúwe àjọ",
+      "description_organisation_placeholder": "Ẹ ṣàfihàn àjọ yín ní ṣókí…",
+      "site_web": "Wẹ́ẹ̀bù sáìtì",
+      "choisir_territoire": "Yan agbègbè kan",
+      "ville": "Ìlú",
+      "ville_placeholder": "Àpẹẹrẹ : Dakar",
+      "courriel": "Ímeèlì olùbásọ̀rọ̀",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Fóònù",
+      "cout_total": "Àpapọ̀ iye owó tí a fojú díwọ̀n",
+      "cout_total_placeholder": "Àpẹẹrẹ : 5000000",
+      "devise": "Owó ilẹ̀",
+      "choisir_duree": "Yan àkókò kan",
+      "date_debut": "Ọjọ́ ìbẹ̀rẹ̀ tí ẹ fẹ́",
+      "resultats": "Àwọn àbájáde tí a ń retí",
+      "resultats_placeholder": "Àwọn àyípadà gidi wo ni iṣẹ́ àkànṣe yìí yóò mú wá?",
+      "activites": "Àwọn iṣẹ́ tí a ṣètò",
+      "activites_placeholder": "Àwọn iṣẹ́ pàtàkì tí a ti gbèrò.",
+      "echeanciers": "Àwọn ìṣètò àkókò",
+      "echeanciers_placeholder": "Àwọn ìpele àti ọjọ́ wọn.",
+      "autonomisation": "Ìdásí sí ìdáńilágbára",
+      "autonomisation_placeholder": "Báwo ni iṣẹ́ àkànṣe náà ṣe ń mú kí àwọn aláǹfààní dúró lórí ẹsẹ̀ ara wọn síi?",
+      "risques": "Ìṣòro àti ewu",
+      "risques_placeholder": "Ohun tó lè ba iṣẹ́ àkànṣe náà jẹ́, àti bí ẹ ṣe ń múra sílẹ̀ fún un."
+    },
+    "duree_mois": "oṣù {n} | oṣù {n}",
+    "duree_mois_5ans": "oṣù {n} (ọdún 5)",
+    "soumettre_maintenant": "Fi sílẹ̀ báyìí",
+    "soumission_en_cours": "Ń fi sílẹ̀…",
+    "soumettre_projet": "Fi iṣẹ́ àkànṣe sílẹ̀",
+    "progression": "Ìlọsíwájú",
+    "bon_a_savoir": {
+      "titre": "Ó dára láti mọ̀",
+      "exiges": "Àkọlé, àpèjúwe àti àfojúsùn kan nìkan ni dandan. Ẹ lè fi ránṣẹ́ ní kété tí wọ́n bá kún.",
+      "examen": "Ẹgbẹ́ wa máa ń ṣàyẹ̀wò iṣẹ́ àkànṣe yín kí a tó tẹ̀ ẹ́ jáde.",
+      "brouillon": "Ohun tí ẹ kọ ni a ó pa mọ́ sórí ẹ̀rọ yìí bí ẹ bá kúrò ní ojú-ìwé náà. Àyàfi àwòrán ìbòjú."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Àwòrán kò gbọ́dọ̀ ju 5 MB lọ.",
+      "soumission_projet": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń fi iṣẹ́ àkànṣe náà sílẹ̀.",
+      "soumission": "Àṣìṣe kan ṣẹlẹ̀ nígbà ìfisílẹ̀."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Di alábàáṣiṣẹ́pọ̀ - AfricanS",
+    "meta_description": "Ẹ di alábàáṣiṣẹ́pọ̀ AfricanS kí ẹ sì kópa nínú ìdàgbàsókè alágbero ilẹ̀ ńlá Áfíríkà.",
+    "hero": {
+      "badge": "Ẹ darapọ̀ mọ́ nẹ́tíwọ̀ọ̀kì wa",
+      "titre": "Di alábàáṣiṣẹ́pọ̀",
+      "sous_titre": "Ẹ darapọ̀ mọ́ nẹ́tíwọ̀ọ̀kì AfricanS kí ẹ sì kópa nínú ìdàgbàsókè alágbero ilẹ̀ ńlá Áfíríkà nípa dídi alábàáṣiṣẹ́pọ̀ pẹpẹ wa."
+    },
+    "form": {
+      "titre": "Ìbéèrè àjọṣepọ̀",
+      "intro": "Ẹ kún fọ́ọ̀mù yìí láti fi ìbéèrè àjọṣepọ̀ yín pẹ̀lú AfricanS sílẹ̀.",
+      "champs_obligatoires": "Àwọn àyè tí a sàmì sí pẹ̀lú {etoile} jẹ́ dandan.",
+      "succes": "A ti fi ìbéèrè àjọṣepọ̀ yín sílẹ̀ ní àṣeyọrí! Ẹgbẹ́ wa yóò ṣàyẹ̀wò rẹ̀.",
+      "type_partenariat": "Irú àjọṣepọ̀",
+      "motivation": "Ìdí / Àpèjúwe àjọṣepọ̀",
+      "motivation_placeholder": "Ẹ ṣàpèjúwe ìdí yín àti ohun tí ẹ fẹ́ mú wá gẹ́gẹ́ bí alábàáṣiṣẹ́pọ̀...",
+      "infos_organisation": "Ìwífún nípa àjọ",
+      "nom_organisation": "Orúkọ àjọ",
+      "type_organisation": "Irú àjọ",
+      "choisir_type": "Yan irú kan",
+      "description_organisation_placeholder": "Ẹ ṣàfihàn àjọ yín ní ṣókí, àwọn iṣẹ́ rẹ̀ àti àwọn àṣeyọrí rẹ̀...",
+      "numero_registre": "Nọ́mbà ìforúkọsílẹ̀ iṣẹ́ ajé",
+      "localisation": "Ibùdó",
+      "ville_placeholder": "Àpẹẹrẹ: Abidjan",
+      "adresse": "Àdírẹ́sì kíkún",
+      "adresse_placeholder": "Àpẹẹrẹ: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage",
+      "email": "Ímeèlì àjọ",
+      "documents": "Àwọn ìwé",
+      "logo": "Àmì ìdánimọ̀ àjọ (5 MB ní pọ̀jùlọ)",
+      "logo_apercu": "Àwòtẹ́lẹ̀ àmì ìdánimọ̀",
+      "retirer_logo": "Yọ àmì ìdánimọ̀ kúrò",
+      "document_legal": "Ìwé òfin : PDF (10 MB ní pọ̀jùlọ)",
+      "retirer_document": "Yọ ìwé kúrò",
+      "soumettre": "Fi ìbéèrè sílẹ̀",
+      "numero_registre_placeholder": "Àpẹẹrẹ : RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Onígbọ̀wọ́",
+        "description": "Àtìlẹ́yìn owó fún àwọn ètò àti iṣẹ́ pẹpẹ náà"
+      },
+      "contributeur": {
+        "label": "Olùdásí",
+        "description": "Ìdásí nípa ohun èlò, òye tàbí iṣẹ́"
+      },
+      "associe": {
+        "label": "Alájọṣepọ̀",
+        "description": "Ìfọwọ́sowọ́pọ̀ ìlànà lórí àwọn iṣẹ́ àkànṣe àjùmọ̀ṣe"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Ilé iṣẹ́",
+      "association": "Ẹgbẹ́",
+      "cooperative": "Ẹgbẹ́ alájùmọ̀ṣe"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Àmì ìdánimọ̀ kò gbọ́dọ̀ ju 5 MB lọ.",
+      "document_trop_lourd": "Ìwé kò gbọ́dọ̀ ju 10 MB lọ.",
+      "soumission_demande": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń fi ìbéèrè yín sílẹ̀."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Ìwà ìbàjẹ́",
+      "service_public_defaillant": "Iṣẹ́ ìjọba tí kò ṣiṣẹ́ dáadáa",
+      "infrastructure_degradee": "Ohun amáyédẹrùn tó ti bàjẹ́",
+      "acces_services_limite": "Ààlà nínú ìráàyè sí iṣẹ́",
+      "insalubrite": "Àìmọ́tótó",
+      "probleme_securite": "Ààbò",
+      "autre": "Òmíràn"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Ìṣèjọba",
+      "education_formation": "Ẹ̀kọ́",
+      "sante_publique": "Ìlera",
+      "emploi_jeunes": "Iṣẹ́ fún ọ̀dọ́",
+      "environnement": "Àyíká",
+      "transport": "Ìrìnnà",
+      "union_africains": "Ìṣọ̀kan àwọn ọmọ Áfíríkà",
+      "infrastructures": "Ohun amáyédẹrùn",
+      "retour_cerveaux": "Ìpadàbọ̀ àwọn ọ̀mọ̀wé",
+      "union_diaspora": "Ìṣọ̀kan àwọn ọmọ Áfíríkà ní òkèèrè",
+      "lutte_corruption": "Ìgbógunti ìwà ìbàjẹ́",
+      "urbanisation_durable": "Ìdàgbàsókè ìlú alágbero",
+      "acces_energie": "Ìráàyè sí agbára iná",
+      "autre": "Òmíràn"
+    }
+  }
+}

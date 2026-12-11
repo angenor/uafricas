@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Duk rukunoni",
+    "agriculture": "Noma",
+    "informatique": "Kwamfuta",
+    "immobilier": "Gidaje da filaye",
+    "voitures": "Motoci",
+    "electronique": "Kayan lantarki",
+    "formation": "Horo"
+  },
+  "types": {
+    "vente": "Sayarwa",
+    "troc": "Musaya",
+    "don": "Kyauta",
+    "association": "Ƙungiya",
+    "opportunite": "Dama",
+    "opportunite_investissement": "Damar zuba jari"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dalar Amurka"
+  },
+  "conditions": {
+    "neuf": "Sabo",
+    "occasion": "Tokunbo",
+    "reconditionne": "An gyara",
+    "non_applicable": "Bai shafa ba"
+  },
+  "prix": {
+    "gratuit": "Kyauta"
+  },
+  "erreurs": {
+    "chargement_annonces": "Kuskure wajen loda talloli",
+    "reseau": "Kuskuren intanet",
+    "annonce_introuvable": "Ba a sami tallan ba",
+    "creation_impossible": "Ba za a iya ƙirƙira ba",
+    "publication": "Kuskure wajen wallafawa",
+    "envoi_impossible": "Ba za a iya aikawa ba",
+    "contact_auteur": "Ba za a iya tuntuɓar marubucin ba",
+    "chargement_impossible": "Ba za a iya lodawa ba",
+    "chargement_mes_annonces": "Kuskure wajen loda tallolinku",
+    "modification_impossible": "Ba za a iya gyarawa ba",
+    "modification": "Kuskure wajen gyarawa",
+    "action_impossible": "Ba za a iya yin wannan aiki ba",
+    "conclure": "Ba za a iya alamta an kammala ba",
+    "suppression_impossible": "Ba za a iya sharewa ba",
+    "supprimer": "Ba za a iya sharewa ba",
+    "retirer_photo": "Ba za a iya cire hoton ba",
+    "ajouter_favori": "Ba za a iya ƙarawa cikin waɗanda aka fi so ba",
+    "retirer_favori": "Ba za a iya cirewa daga waɗanda aka fi so ba",
+    "chargement_favoris": "Kuskure wajen loda waɗanda aka fi so"
+  },
+  "carte": {
+    "quantite_min": "Ƙalla guda {n}"
+  },
+  "fil": {
+    "publie": "An wallafa {quand}",
+    "bandeau": "{type} a Afromarket",
+    "voir_annonce": "Duba tallan",
+    "un_membre": "Wani memba",
+    "action": "ya wallafa talla",
+    "sans_contrepartie": "Ba tare da biyan kuɗi ba"
+  },
+  "favori": {
+    "retirer": "Cire daga waɗanda aka fi so",
+    "ajouter": "Ƙara cikin waɗanda aka fi so",
+    "en_favori": "Cikin waɗanda aka fi so"
+  },
+  "filtres": {
+    "titre": "Matattara",
+    "type_echange": "Irin musaya",
+    "fourchette_prix_fcfa": "Iyakar farashi (FCFA)",
+    "min": "Ƙanƙanta",
+    "max": "Mafi yawa",
+    "trier_par": "Jera ta",
+    "tri_recent": "Mafi sabo",
+    "tri_prix_asc": "Farashi daga ƙasa zuwa sama",
+    "tri_prix_desc": "Farashi daga sama zuwa ƙasa",
+    "reinitialiser": "Sake saita matattara"
+  },
+  "hero": {
+    "titre_debut": "Kasuwar",
+    "titre_fin": "Afirka",
+    "sous_titre": "Ku gano dukiyoyi a duk faɗin Afirka. Ku saya, ku sayar, ku yi musaya.",
+    "recherche_placeholder": "Bincika talla...",
+    "publier": "Wallafa talla",
+    "annonces": "Talloli"
+  },
+  "decouverte": {
+    "sous_titre": "Kasuwar Afirka da 'yan Afirka mazauna ƙasashen waje"
+  },
+  "presentation": {
+    "titre": "Kasuwar Afirka",
+    "sous_titre": "Kasuwar haɗin gwiwa ta Afirka da 'yan Afirka mazauna ƙasashen waje",
+    "intro_nom": "Kasuwar Afirka",
+    "intro": "{nom} kasuwa ce ta intanet inda Afirka, 'yan Afirka mazauna ƙasashen waje da al'ummomin zuriyar Afirka {actions}. Ta hanyar haɗa masu samarwa, ƙananan kamfanoni da masu saye kai tsaye, tana bunƙasa kasuwanci a cikin nahiyar da kuma sauran duniya, tare da haskaka kayayyaki, fasahohi da alamomin kasuwancinmu.",
+    "intro_actions": "suke saya, sayarwa, musaya da taimakon juna",
+    "ce_que_vous_pouvez_faire": "Abin da za ku iya yi a nan",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Sayar da kayayyaki da ayyuka",
+        "texte": "Ku nuna abin da kuke ƙerawa ko bayarwa, ku isa ga dukkan al'umma."
+      },
+      "echanger": {
+        "titre": "Musaya da cinikin kaya",
+        "texte": "Ku yi musayar kaya tsakanin membobi, ba lallai sai da kuɗi ba."
+      },
+      "donner": {
+        "titre": "Bayarwa da karɓa",
+        "texte": "Ku ba da kaya ko albarkatu, ko ku sami taimakon da kuke buƙata."
+      },
+      "opportunites": {
+        "titre": "Kama damammaki",
+        "texte": "Ku gano harkokin kasuwanci ku ƙulla haɗin gwiwa a duk faɗin nahiyar."
+      }
+    },
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "outils": {
+      "marche_dedie": "Kasuwa ta musamman",
+      "catalogue": "Cikakken kundin kayayyaki",
+      "messagerie": "Saƙonni a ciki"
+    },
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Bunƙasa kasuwanci tsakanin Afirka da 'yan Afirka mazauna ƙasashen waje, daraja fasahohin nahiyar, da tallafa wa ƙananan kamfanoni da 'yan kasuwa na gida.",
+    "compris": "Na fahimta"
+  },
+  "form": {
+    "type_annonce": "Irin talla",
+    "titre_placeholder": "Misali: Keken tsauni mai kyau",
+    "description_placeholder": "Ku bayyana kayan, yanayinsa, bayanai masu amfani…",
+    "categorie": "Rukuni",
+    "choisir_categorie": "Zaɓi rukuni",
+    "etat_article": "Yanayin kayan",
+    "secteur": "Fannin aiki",
+    "facultatif": "na zaɓi",
+    "aucun_secteur": "Babu fanni",
+    "secteur_autre": "Wani (bayyana)…",
+    "preciser_secteur": "Bayyana fannin",
+    "secteur_placeholder": "Misali: Hakar ma'adinai, Yawon buɗe ido…",
+    "prix": "Farashi",
+    "devise": "Kuɗi",
+    "prix_negociable": "Ana iya ciniki",
+    "ville": "Gari",
+    "ville_placeholder": "Misali: Dakar",
+    "adresse_facultative": "Adireshi (na zaɓi)",
+    "adresse_placeholder": "Unguwa, wurin alama…",
+    "quantite": "Yawan da ake da shi",
+    "territoires_cibles": "Yankunan da aka nufa",
+    "afrique": "Afirka",
+    "hors_afrique": "Wajen Afirka",
+    "tout_deselectionner": "Cire zaɓin duka",
+    "toute_afrique": "Duk Afirka",
+    "tout_hors_afrique": "Duk Wajen Afirka",
+    "photos_actuelles": "Hotunan yanzu",
+    "principale": "Babba",
+    "ajouter_photos": "Ƙara hotuna",
+    "photos": "Hotuna",
+    "photos_aide": "(JPEG/PNG/WebP, iyaka 3 Mo, {n} gaba ɗaya)",
+    "apercu": "samfoti",
+    "publiez_en_tant_que": "Kuna wallafawa a matsayin",
+    "nom_propre": "Da sunana",
+    "nom_propre_aide": "Za a bayyana bayanan tuntuɓa idan an nema",
+    "entreprise": "Da sunan kamfani",
+    "entreprise_aide": "Za a nuna bayanan tuntuɓa a fili",
+    "nom_entreprise": "Sunan kamfani",
+    "nom_entreprise_placeholder": "Misali: Sahel Distribution SARL",
+    "telephone": "Waya",
+    "email": "Imel",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adireshi",
+    "adresse_entreprise_placeholder": "Adireshin kamfani",
+    "site_web": "Gidan yanar gizo ko shafin sada zumunta",
+    "etapes": {
+      "annonce": "Tallan",
+      "prix_lieu": "Farashi & wuri",
+      "photos": "Hotuna",
+      "vous": "Ku"
+    },
+    "erreurs": {
+      "format": "Ba a yarda da tsarin ba: {nom} (JPEG, PNG ko WebP kawai).",
+      "taille": "Hoton ya yi girma sosai: {nom} (iyaka 3 Mo).",
+      "max_photos": "Iyaka hotuna {n} a kowane talla.",
+      "retirer_photo": "Ba za a iya cire hoton ba.",
+      "titre_court": "Take dole ya ƙunshi aƙalla haruffa 3.",
+      "description_courte": "Bayani dole ya ƙunshi aƙalla haruffa 10.",
+      "categorie": "Don Allah ku zaɓi rukuni.",
+      "prix": "Ana buƙatar farashi sama da 0 don sayarwa.",
+      "photo_requise": "Ana buƙatar aƙalla hoto ɗaya.",
+      "nom_entreprise": "Ana buƙatar sunan kamfani.",
+      "lien": "Mahaɗin dole ya fara da http:// ko https://.",
+      "generique": "An sami kuskure."
+    }
+  },
+  "pagination": "Shafi {page} / {total}",
+  "modale_sous_titre": "Sayarwa, musaya, kyauta ko damar zuba jari",
+  "etats": {
+    "publiee": "An wallafa",
+    "conclue": "An kammala",
+    "suspendue": "An dakatar",
+    "expiree": "Ya ƙare",
+    "brouillon": "Daftari",
+    "en_attente": "Ana jira",
+    "supprimee": "An share"
+  },
+  "favoris": {
+    "titre": "Waɗanda na fi so",
+    "sous_titre": "Tallolin Afromarket da kuka ajiye.",
+    "vide_titre": "Babu abin da aka fi so",
+    "vide_texte": "Ku zagaya kasuwa ku ƙara talloli cikin waɗanda kuka fi so.",
+    "explorer": "Zagaya kasuwa",
+    "titre_page": "Waɗanda na fi so - Kasuwar Afirka - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Tallolina",
+    "sous_titre": "Ku sarrafa tallolinku: gyara, alamta an kammala ko share.",
+    "vide_titre": "Babu talla",
+    "vide_texte": "Ku wallafa tallanku na farko a Kasuwar Afirka.",
+    "marquer_conclue": "Alamta an kammala",
+    "modifier_titre": "Gyara tallan",
+    "titre_page": "Tallolina - Kasuwar Afirka - AfricanS",
+    "confirmer_conclure": "Alamta wannan talla an kammala? Ba za a ƙara ganinta a fili ba.",
+    "confirmer_supprimer": "Share wannan talla gaba ɗaya?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Kasuwar dukkan Afirka | AfricanS",
+    "meta_description": "Tallolin sayarwa, musaya da kyauta a duk faɗin Afirka: noma, kwamfuta, gidaje da filaye da sauransu.",
+    "tri_recentes": "Mafi sabo",
+    "sous_titre": "Saya, sayarwa, musaya da taimakon juna a duk faɗin nahiyar",
+    "aide": "Menene Afromarket?",
+    "rechercher": "Bincika talla",
+    "recherche_placeholder": "Kaya, aiki, kalmar bincike…",
+    "annonces_mot": "talla | talla | talloli",
+    "filtres_actifs": "babu matattara | matattara {n} | matattara {n}",
+    "erreur_chargement": "Ba za a iya loda talloli ba",
+    "page_precedente": "Shafin baya",
+    "page_suivante": "Shafi na gaba",
+    "vide_titre": "Ba a sami talla ba",
+    "vide_texte": "Ku gwada gyara matattararku, ko ku wallafa talla ta farko.",
+    "fourchette_prix": "Iyakar farashi",
+    "mon_espace": "Wurina"
+  },
+  "detail": {
+    "annonce": "Talla",
+    "introuvable": "Ba a sami tallan ba",
+    "introuvable_texte": "Wataƙila marubucinta ya cire ta.",
+    "retour": "Koma ga talloli",
+    "publie_le": "An wallafa ranar {date}",
+    "quantite_min": "Ƙaramin yawa: guda {n}",
+    "coordonnees": "Bayanan tuntuɓar mai talla",
+    "site_web": "Gidan yanar gizo / shafin sada zumunta",
+    "annonceur": "Mai talla",
+    "actions": "Ayyuka",
+    "votre_annonce": "Wannan tallanku ce.",
+    "gerer": "Sarrafa tallolina",
+    "contacter_auteur": "Tuntuɓi marubucin",
+    "connexion_requise": "Ku shiga don tuntuɓar marubucin wannan talla.",
+    "contacter_annonceur": "Tuntuɓi mai talla",
+    "votre_message": "Saƙonku",
+    "message_placeholder": "Sannu, ina sha'awar tallanku…",
+    "non_specifie": "Ba a bayyana ba",
+    "message_requis": "Don Allah ku rubuta saƙo.",
+    "erreur_contact": "Ba za a iya tuntuɓar marubucin ba.",
+    "titre_page": "{titre} - Kasuwar Afirka - AfricanS",
+    "badges": {
+      "telephone": "Waya",
+      "telephone_valide": "An tabbatar da lambar waya ta OTP",
+      "telephone_invalide": "Ba a tabbatar da lambar waya ba",
+      "identite": "Shaidar zama",
+      "identite_valide": "An tabbatar da katin shaida",
+      "identite_invalide": "Ba a tabbatar da katin shaida ba",
+      "compte": "An amince da asusu",
+      "compte_valide": "Hukuma ta amince da asusun",
+      "compte_invalide": "Hukuma ba ta amince da asusun ba"
+    }
+  }
+}

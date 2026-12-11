@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Wërngal sunuy dencukaay téere yu nimerig ak yu nit ñi ci Afrig",
+    "accroche": "Wërngal sunuy dencukaay téere yu nimerig ak yu nit ñi ci Afrig",
+    "explorer": "Wërngal →",
+    "numerique": {
+      "alt": "Dencukaay téere bu nimerig",
+      "badge": "Nimerig",
+      "titre": "Dencukaay Téere bu Nimerig",
+      "texte": "Jotal ay junniy téere, ay mbind ak ay kayit yu Afrig. Sa ndono ci aada nekk ci sa loxo.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Kayit"
+    },
+    "humaine": {
+      "alt": "Dencukaay téere bu nit",
+      "badge": "Nit",
+      "titre": "Dencukaay Téere yu Nit",
+      "texte": "Gisal ay nit-téere te séddoo ay léebu dund. Jaar-jaaru nit ñi mooy xolu xam-xam.",
+      "tag_temoignages": "Seede",
+      "tag_partages": "Séddoo"
+    },
+    "stats": {
+      "documents": "Kayit yi am",
+      "personnes_livres": "Nit-téere",
+      "territoires": "Réew yi nekk",
+      "contenu": "Lu jóge Afrig"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica : Dencukaay téere bu nimerig | AfricanS",
+    "meta_description": "Jotal ay junniy téere ak kayit yu Afrig.",
+    "sous_titre": "Xam-xam yépp ci mbiri Afrig, ci sa loxo",
+    "aide": "Lan mooy Librafrica ?",
+    "deposer": "Yebal benn kayit",
+    "rechercher_sr": "Seetal benn kayit",
+    "recherche_placeholder": "Tur, bindkat, baat bu am solo…",
+    "cliquer_consulter": "Bësal ngir xool",
+    "lecture_seule": "Jàng rekk",
+    "telechargeable": "Mën nañu ko yebbi",
+    "aucun_document": "Gisuñu benn kayit",
+    "aucun_document_aide": "Jéemal beneen baat walla beneen xeetu kayit.",
+    "contribuer_titre": "Indil sa wàll",
+    "contribuer_texte": "Memwaar, tees, rapoor, gëstu walla siiwal : yebal say liggéey ngir ñu bare mën leen a jot.",
+    "erreur_creation": "Njuumte am na bi ñuy sos kayit bi."
+  },
+  "types_document": {
+    "livre": "Téere",
+    "article_revue": "Mbind ci revi",
+    "rapport": "Rapoor",
+    "roman": "Roomaa",
+    "these": "Tees",
+    "memoire": "Memwaar",
+    "autre": "Leneen"
+  },
+  "rapports": {
+    "auteur": "Bindkat",
+    "co_auteur": "Bindaale",
+    "aucun": "Dara"
+  },
+  "depot": {
+    "titre": "Yebal benn kayit",
+    "sous_titre": "Tappa {n} ci {total} : {etape}",
+    "etapes_aria": "Tappay yebal gi",
+    "utilisateur": "Jëfandikukat",
+    "etapes": {
+      "document": "Kayit bi",
+      "classement": "Xeet wi",
+      "auteur": "Bindkat bi"
+    },
+    "champs": {
+      "titre": "Turu kayit bi *",
+      "titre_placeholder": "Bindal tur wi",
+      "description": "Melokaan *",
+      "description_placeholder": "Melokaanal li nekk ci kayit bi",
+      "pdf": "Kayit PDF *",
+      "televerser": "Bësal ngir yebal",
+      "couverture": "Nataalu kaw",
+      "facultative": "Warul",
+      "type": "Xeetu kayit *",
+      "type_choisir": "Tànnal benn xeet",
+      "acces": "Jot *",
+      "acces_choisir": "Tànnal ni ñu koy jote",
+      "date": "Taariixu siiwal *",
+      "auteur": "Xibaar ci bindkat bi *",
+      "auteur_placeholder": "Jaar-jaar ak xibaar ci bindkat bi",
+      "rapport": "Sa diggante ak kayit bi",
+      "rapport_choisir": "Tànnal sa diggante",
+      "consentement": "Man {nom}, nangu naa ñu siiwal siiwal bii."
+    },
+    "manques": {
+      "titre": "Turu kayit bi war na.",
+      "description": "Melokaan bi war na.",
+      "pdf": "Kayit PDF bi war na.",
+      "type": "Tànnal benn xeetu kayit.",
+      "acces": "Tànnal ni ñu koy jote.",
+      "date": "Taariixu siiwal bi war na.",
+      "auteur": "Xibaar ci bindkat bi war nañu.",
+      "consentement": "War nga nangu ñu siiwal siiwal bii."
+    },
+    "envoi_en_cours": "Mi ngi yónnee…",
+    "deposer": "Yebal"
+  },
+  "humaine": {
+    "titre_page": "Humantech : Dencukaay téere yu nit | AfricanS",
+    "meta_description": "Xamal nit-téere yi te séddoo ay léebu dund.",
+    "sous_titre": "Gise ak ñi yor fàttalikaayu kontinaa bi",
+    "aide": "Lan mooy Humantech ?",
+    "devenir": "Nekk dencukaay téere bu nit",
+    "statut": {
+      "en_attente_titre": "Sa ñaan ñu ngi koy seetlu",
+      "en_attente_texte": "Yónnee nga ko ci {date}, benn njiit dina ko seetlu ci kanam.",
+      "valide_titre": "Dencukaay téere bu nit nga",
+      "valide_texte": "Sa bindu dëggal nañu ko. Sa porofil mi ngi feeñ ci lim bi ci suuf.",
+      "rejete_titre": "Sa ñaan tànnuñu ko",
+      "rejete_texte": "Mën nga yónnee beneen ñaan."
+    },
+    "rechercher_sr": "Seetal benn nit ku am xam-xam",
+    "recherche_placeholder": "Tur, xeetu xam-xam, baat bu am solo…",
+    "voir_profil": "Xoolal porofil bi",
+    "aucune": "Gisuñu benn dencukaay téere bu nit",
+    "aucune_aide": "Jéemal beneen baat walla beneen xeetu xam-xam.",
+    "transmettre_titre": "Jàllale",
+    "transmettre_texte": "Mag, gewel, boroom xam-xam, seedeb taariix : wonel li nga bëgg a jàllale te bokk ci limu nit ñi am xam-xam.",
+    "inscription": {
+      "sous_titre": "Benn njiit dina seetlu sa ñaan.",
+      "connexion": "Duggal ngir yónnee sa ñaan.",
+      "fonction": "Liggéey / Mecc",
+      "fonction_placeholder": "Mel ni : gewel ak léebkat, antoropolog, jàngalekat…",
+      "territoire": "Réew bi nga jóge",
+      "territoire_choisir": "Tànnal benn réew",
+      "biographie": "Jaar-jaar",
+      "biographie_placeholder": "Wonel sa yoon, sa xam-xam ak li nga bëgg a séddoo…",
+      "biographie_aide": "{n} / {min} araf lu mu néew-néew",
+      "specialites": "Xeeti xam-xam",
+      "en_cours": "Mi ngi bindu…",
+      "valider": "Dëggalal sama bindu",
+      "erreur": "Njuumte am na ci bindu bi."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Bëggu ma ko",
+    "recommander": "Digal",
+    "recommande": "Digal nga ko",
+    "connexion": "Duggal ngir bëgg, bind kàddu walla digal dencukaay téere bu nit bii.",
+    "recommandations": "Digal ({n})",
+    "commentaires": "Kàddu ({n})",
+    "commentaire_placeholder": "Séddool sa jaar-jaar ak dencukaay téere bu nit bii…",
+    "aucun_commentaire": "Amagul benn kàddu.",
+    "recommander_nom": "Digal {nom}",
+    "temoignage_aide": "Yokkal benn seede (warul) ngir dëgëral sa digal.",
+    "temoignage_placeholder": "Mel ni : Gise gu am solo, ay digal yu am njariñ…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Li nga fiy mën a def",
+    "outils_titre": "Jumtukaay yi nga am",
+    "objectif_titre": "Sunu jubluwaay",
+    "compris": "Dégg naa",
+    "humantech": {
+      "intro": "Ci Afrig, dañu wax ne mag mu dee, dencukaay téere bu lakk la. {marque} dafay lëkkale ñi am xam-xam : mag ñi, gewel yi, boroom xam-xam yi, seedeb taariix yi, ak ñi bëgg a jàng. Fii, du téere lañuy abal : dañuy {ecoute}, dajale seeni jaar-jaar ci dund te sàmm fàttalikaayu kontinaa bi ak doomam yu nekk bitim-réew.",
+      "ecoute": "déglu nit ñi",
+      "objectif": "Sàmm ndonoy Afrig gu dund te dul lu ñuy laal, jàllale xam-xam ak jaar-jaar ci saa si, te jox ñi yor fàttalikaay yooyu seen palaas yépp.",
+      "fonctionnalites": {
+        "devenir_titre": "Nekk dencukaay téere bu nit",
+        "devenir_texte": "Sosal sa porofil te wone wàll ak jaar-jaar yi nga bëgg a jàllale.",
+        "profils_titre": "Xool porofil yi",
+        "profils_texte": "Wërngal jaar-jaar yi, xeeti xam-xam yi ak wàlli sunuy nit ñu am xam-xam.",
+        "rechercher_titre": "Seet nit ku am xam-xam",
+        "rechercher_texte": "Gisal nit ki la soxla ak seet gi ak tànn yi ci xeetu xam-xam.",
+        "reagir_titre": "Tontu & digal",
+        "reagir_texte": "Bëggal, bindal kàddu te digal nit ñi am xam-xam te seen xam-xam laal la."
+      },
+      "outils": {
+        "repertoire": "Limu nit ñi am xam-xam",
+        "recherche": "Seet ci xeetu xam-xam",
+        "reactions": "Tontu & digal"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} dafay dajale liggéey yiy yokk xam-xam ci mbiri Afrig : memwaar, tees, gëstu, rapoor ak siiwal. Xalaat bi yomb na : def ndefar yooyu {faciles}, ngir gëstu gu Afrig ak ci mbiri Afrig jariñ ñu bare.",
+      "faciles": "yu yomb a gis, a jàng ak a yebbi",
+      "objectif": "Yaatal jot ci xam-xam, wone gëstu gu Afrig ak ci mbiri Afrig, te wàllaate xam-xam yu am solo ak liggéey yu mag.",
+      "fonctionnalites": {
+        "publier_titre": "Siiwalal say liggéey",
+        "publier_texte": "Yebal memwaar, tees, rapoor, gëstu ak mbind ak xibaar ci bindkat bi.",
+        "lire_titre": "Jàng ci internet",
+        "lire_texte": "Xoolal kayit yi ci sa nawigaatëer, te dooti istale dara.",
+        "rechercher_titre": "Seet ci yoon wu yomb",
+        "rechercher_texte": "Gisal ndefar gi la soxla ak seet ci tur ak tànn ci xeetu kayit.",
+        "telecharger_titre": "Yebbi",
+        "telecharger_texte": "Jotal fiise yi bu bindkat bi nangoo."
+      },
+      "outils": {
+        "bibliotheque": "Dencukaay téere bu nimerig",
+        "moteur": "Masinu seet",
+        "lecture": "Jàng ci internet",
+        "telechargement": "Yebbi gu wóor",
+        "gestion": "Saytu kayit"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Njuumte ci rezo bi",
+    "chargement_livres": "Njuumte am na bi ñuy yeb téere yi",
+    "livre_introuvable": "Gisuñu téere bi",
+    "creation_livre": "Njuumte am na bi ñuy sos téere bi",
+    "chargement_biblios": "Njuumte am na bi ñuy yeb dencukaay téere yu nit yi",
+    "biblio_introuvable": "Gisuñu dencukaay téere bu nit bi",
+    "inscription": "Njuumte am na ci bindu bi",
+    "authentification": "War nga dugg",
+    "chargement_specialites": "Njuumte am na bi ñuy yeb xeeti xam-xam yi",
+    "generique": "Njuumte"
+  }
+}

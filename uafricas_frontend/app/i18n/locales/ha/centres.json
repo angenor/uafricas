@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: cibiyoyin al'adun Afirka da na zuriyar Afirka · AfricanS",
+    "meta_description": "Ku gano cibiyoyin al'adun Afirka da na zuriyar Afirka a faɗin duniya. Taruka, shirye-shirye da ayyukan al'adu.",
+    "aide": "Mene ne Africa-culture?",
+    "intro": "Cibiyoyin al'adun Afirka da na zuriyar Afirka (CCAD) suna ɗaukaka ɗabi'u da kyawawan halaye da al'ummomin da suka fito daga Afirka ko zuriyarta suka tarayya a kai. Suna karɓar baje-kolin, wasanni da tarukan haɗa al'adu, a Afirka da ma wajenta.",
+    "erreur_chargement": "Ba a iya lodawar cibiyoyin al'adu ba",
+    "aucune_correspondance": "Babu cibiyar da ta dace da bincikenku",
+    "aucun_centre": "Babu cibiyar al'adu a yanzu",
+    "effacer_recherche": "Goge bincike",
+    "recherche_placeholder": "Cibiya, birni…",
+    "statistiques": "Ƙididdiga",
+    "stat_centres": "Cibiyoyi",
+    "stat_internationaux": "Na ƙasa da ƙasa",
+    "stat_programmations": "Shirye-shirye"
+  },
+  "familles": {
+    "locaux": "Cibiyoyin al'adu na gida"
+  },
+  "erreurs": {
+    "chargement_centres": "Kuskure yayin lodawar cibiyoyin al'adu",
+    "centre_introuvable": "Ba a sami cibiyar al'adu ba",
+    "programmation_introuvable": "Ba a sami shirin ba",
+    "inscription": "Kuskure yayin rajista",
+    "desinscription": "Kuskure yayin soke rajista",
+    "reseau": "Kuskuren hanyar sadarwa"
+  },
+  "modes": {
+    "presentiel": "Baje-koli a zahiri",
+    "en_ligne": "Ta intanet",
+    "hybride": "Gauraye"
+  },
+  "decouverte": {
+    "sous_titre": "Cibiyoyin al'adun Afirka da na zuriyar Afirka",
+    "intro": "{centres} (CCAD) suna ɗaukaka ɗabi'u da kyawawan halaye da al'ummomin da suka fito daga Afirka ko zuriyarta suka tarayya a kai. Ana kafa su ƙarƙashin jagorancin AfricanS bisa amfani da kuma jama'ar da aka nufa, suna nan {partout}, kuma suna gudanar da ayyukansu ta intanet da kuma a zahiri.",
+    "intro_centres": "Cibiyoyin al'adun Afirka da na zuriyar Afirka",
+    "intro_partout": "a Afirka da ma wajenta",
+    "ce_qu_un_centre_porte": "Abin da cibiya take gudanarwa",
+    "deux_familles": "Iri biyu na cibiyoyi",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Haskaka al'adun Afirka da na zuriyarta, ɗaukaka ƙawance tsakanin al'ummomi, da isar wa zuriya masu zuwa harsuna da kyawawan halaye da suka fito daga nahiyar.",
+    "rayonnement_titre": "Haskaka al'adu",
+    "rayonnement_texte": "Sanar da al'adun Afirka da na zuriyarta a inda cibiyar take.",
+    "reseautage_titre": "Ƙulla alaƙa",
+    "reseautage_texte": "Haɗa al'ummomi tsakanin yankuna da tsakanin ƙabilu.",
+    "alliances_titre": "Ƙawance tsakanin ƙabilu",
+    "alliances_texte": "Ɗaukaka ƙawancen da ke haɗa al'ummomi, maimakon abin da ke raba su.",
+    "artistes_titre": "Tallata masu fasaha",
+    "artistes_texte": "Ɗaukaka masu fasahar da ke riƙe da al'adun da cibiyar ta nufa.",
+    "langues_titre": "Isar da harsuna",
+    "langues_texte": "Ƙarfafa ƙwarewar yara da manya a harsunan Afirka da na zuriyarta.",
+    "pratiques_titre": "Kyawawan halaye",
+    "pratiques_texte": "Tallata hanyoyin da suka samo asali daga Afirka kan manyan ƙalubalen duniya: muhalli, shugabanci, ilimi."
+  },
+  "notifications": {
+    "titre": "Yi rajista don sanarwa",
+    "prioritaires": "Karɓi sanarwa masu muhimmanci",
+    "toutes": "Karɓi duk sanarwa"
+  },
+  "creer_programmation": {
+    "titre": "Ƙara shiri",
+    "selectionner_type": "Zaɓi nau'i",
+    "erreur_obligatoires": "Don Allah ku cika duk filayen tilas",
+    "titre_placeholder": "Taken shirin *",
+    "adresse_placeholder": "Adireshi *",
+    "url_couverture": "URL na hoton bango (na zaɓi)",
+    "type": "Nau'i:",
+    "date_debut": "Kwanan wata da sa'ar farawa *",
+    "date_fin": "Kwanan wata da sa'ar ƙarewa *",
+    "soumettre": "Aika"
+  },
+  "carousel": {
+    "alt": "Al'adun Afirka"
+  },
+  "carte": {
+    "decouvrir": "Gano"
+  },
+  "hero": {
+    "titre": "Cibiyoyin al'adun Afirka da na zuriyar Afirka",
+    "total": "Jimla: {n}",
+    "intro": "Cibiyoyin al'adun Afirka da na zuriyar Afirka (CCAD) sabuwar dabara ce ta Africans don ɗaukaka ɗabi'u da kyawawan halaye da al'ummomin da suka fito daga Afirka ko zuriyarta suka tarayya a kai. Ana kafa waɗannan cibiyoyi ƙarƙashin jagorancin Africans bisa amfani da kuma jama'ar da aka nufa. Don haka ana iya kafa su a yankunan Afirka da ma yankunan wajen Afirka. Cibiyoyin al'adu suna gudanar da ayyuka masu zuwa ta intanet ko a zahiri:",
+    "activite_rayonnement": "Haskaka al'adun Afirka da na zuriyarta",
+    "activite_reseautage": "Ƙulla alaƙa a cikin yankuna, ƙabilu, da sauransu.",
+    "activite_alliances": "Ɗaukaka ƙawance tsakanin ƙabilu",
+    "activite_artistes": "Tallata masu fasahar da ke ɗaukaka al'adun da aka nufa",
+    "activite_langues": "Ƙarfafa ƙwarewar yara ko manya a harsunan Afirka ko na zuriyarta",
+    "activite_pratiques": "Tallata kyawawan halaye da suka samo asali daga Afirka kan manyan ƙalubalen duniya (muhalli, shugabanci, ilimi, da sauransu)."
+  },
+  "inscription": {
+    "titre": "Yi rajista a shirin",
+    "erreur_nom_prenom": "Ana buƙatar suna da sunan farko.",
+    "erreur_champs": "Don Allah ku shigar da yanki, wurin zama da muƙami.",
+    "nom": "Suna",
+    "prenom": "Sunan farko",
+    "selectionnez_territoire": "Zaɓi yanki",
+    "lieu_residence": "Wurin zama",
+    "lieu_residence_placeholder": "Birni, unguwa…",
+    "titre_placeholder": "Muƙami, sana'a, laƙabi…",
+    "confirmer": "Tabbatar da rajista"
+  },
+  "detail": {
+    "equipe": "Ƙungiya",
+    "a_venir": "taro {compte} mai zuwa | taruka {compte} masu zuwa",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "Cibiyar al'adu: Africa-culture · AfricanS",
+    "meta_description": "{nom}: babu taron da aka shirya. | {nom}: taro {n} da aka shirya. | {nom}: taruka {n} da aka shirya.",
+    "meta_description_defaut": "Cibiyar al'adun Afirka da na zuriyar Afirka",
+    "centre_culturel": "Cibiyar al'adu",
+    "centre": "Cibiya",
+    "s_inscrire_centre": "Yi rajista a wannan cibiya",
+    "introuvable": "Ba a sami cibiyar ba",
+    "retour_liste": "Koma baya zuwa jeri",
+    "inscription_fermee": "Ba a buɗe rajista a cibiyar ba tukuna.",
+    "inscription_fermee_texte": "Ba a ajiye zaɓuɓɓukanku ba. Kafin nan, kuna iya yin rajista a kowane shiri ɗaya bayan ɗaya daga shafinsa.",
+    "programmation": "Shirye-shirye",
+    "aucune_programmation": "Babu shiri a yanzu",
+    "localisation": "Wuri",
+    "adresse_non_renseignee": "Ba a shigar da adireshi ba",
+    "voir_carte": "Duba a taswira"
+  },
+  "programmation": {
+    "lieu_non_precise": "Ba a fayyace wuri ba",
+    "introuvable": "Ba a sami shirin ba",
+    "introuvable_texte": "Wannan shiri babu shi ko an cire shi.",
+    "retour_centre": "Koma baya zuwa cibiya",
+    "infos_pratiques": "Bayanai masu amfani",
+    "dates": "Kwanakin wata",
+    "horaire": "Lokaci",
+    "type": "Nau'i",
+    "lien_participation": "Mahaɗin shiga",
+    "tous_centres": "Duk cibiyoyi",
+    "inscription": "Rajista",
+    "places_restantes": "Gurbi {nombre} ya rage cikin {total} | Gurbi {nombre} ya rage cikin {total} | Gurabe {nombre} sun rage cikin {total}",
+    "annuler_inscription": "Soke rajistata",
+    "complet": "Ya cika",
+    "connectez_vous": "Ku shiga don yin rajista a wannan shiri.",
+    "le_centre": "Cibiyar",
+    "voir_programmation": "Duba shirye-shiryenta",
+    "inscription_annulee": "An soke rajistarku.",
+    "inscription_confirmee": "An tabbatar da rajista. Sai an jima!",
+    "inscription_impossible": "Ba a iya rajista ba (shirin ya cika ko an sami kuskure).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Shiri – AfricanS",
+    "meta_description_defaut": "Cikakken bayani game da shirin al'adu"
+  }
+}

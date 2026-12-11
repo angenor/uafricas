@@ -1,0 +1,87 @@
+{
+  "anonyme": "Amaghị aha",
+  "africanite": {
+    "erreur_reseau": "Njehie netwọk",
+    "publication_impossible": "Enweghị ike ibipụta"
+  },
+  "composeur": {
+    "label": "Kesaa ihe",
+    "placeholder": "Kesaa ihe taa…"
+  },
+  "contribution": {
+    "prejuge": "Echiche ajọ",
+    "realite": "Eziokwu",
+    "objectif": "Ebumnuche",
+    "urgence": "Ngwa ngwa: {valeur}",
+    "gravite": "Ịdị njọ: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "enweghị nnọkọ mepere emepe | nnọkọ {n} mepere emepe | nnọkọ {n} mepere emepe",
+    "suivre": "Soro live",
+    "action": "na-edu ime ụlọ na ndụ"
+  },
+  "partage": {
+    "a_partage": "kesara {objet}",
+    "a_partage_publication": "kesara otu mbipụta",
+    "a_partage_profil": "kesara otu profaịlụ",
+    "a_partage_territoire": "kesara otu mpaghara",
+    "a_partage_video": "kesara otu vidiyo",
+    "decouvrir": "Chọpụta",
+    "badge_profil": "Profaịlụ",
+    "badge_biblio": "Ọbá akwụkwọ"
+  },
+  "element": {
+    "secteur": {
+      "label": "Ngalaba",
+      "article": "otu ngalaba ohere",
+      "pied": "Ngalaba ohere"
+    },
+    "recette": {
+      "label": "Usoro nri",
+      "article": "otu usoro nri",
+      "pied": "Usoro isi nri"
+    },
+    "site": {
+      "label": "Ebe",
+      "article": "otu ebe nleta ndị njem",
+      "pied": "Ebe nleta ndị njem"
+    },
+    "personnalite": {
+      "label": "Onye ama ama",
+      "article": "otu onye ama ama",
+      "pied": "Onye a ma ama"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "kesara otu ọwa telivishọn",
+      "badge": "Ọwa"
+    },
+    "station_radio": {
+      "verbe": "kesara otu ọdụ redio",
+      "badge": "Ọdụ"
+    },
+    "emission_tele": {
+      "verbe": "kesara otu mmemme telivishọn",
+      "badge": "Mmemme TV"
+    },
+    "emission_radio": {
+      "verbe": "kesara otu mmemme redio",
+      "badge": "Mmemme redio"
+    },
+    "episode_tele": {
+      "verbe": "kesara otu akụkụ telivishọn",
+      "badge": "Akụkụ TV"
+    },
+    "episode_radio": {
+      "verbe": "kesara otu akụkụ redio",
+      "badge": "Akụkụ redio"
+    }
+  },
+  "territoire": {
+    "capitale": "Isi obodo:",
+    "decouvrir": "Chọpụta mpaghara ahụ",
+    "voir_fiche": "Lelee akwụkwọ ozi"
+  }
+}

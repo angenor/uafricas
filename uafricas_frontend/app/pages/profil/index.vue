@@ -339,7 +339,7 @@ onMounted(() => charger())
           <li v-for="t in typesMembres" :key="t.value">
             <button
               type="button"
-              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px]/[1.4] font-bold transition"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-[14px]/[1.4] font-bold transition"
               :class="typeActif === t.value
                 ? 'bg-af-chocolat/15 text-af-chocolat'
                 : 'text-af-corps hover:bg-af-chocolat/[0.07]'"

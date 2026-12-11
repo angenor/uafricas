@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Bincike na gaba ɗaya",
+    "placeholder": "Bincika a AfricanS...",
+    "aria_terme": "Kalmar bincike",
+    "effacer_recherche": "Goge binciken",
+    "recentes": "Bincike na baya-bayan nan",
+    "acces_rapide": "Shiga cikin gaggawa",
+    "aucun_resultat": "Babu sakamako don {terme}",
+    "essayer_autres": "Ku gwada da wasu kalmomin bincike",
+    "naviguer": "kewaya",
+    "ouvrir": "buɗe",
+    "fermer": "rufe",
+    "capitale": "Babban birni:",
+    "categories": {
+      "evenements": "Taruka",
+      "marche": "Kasuwar Afirka",
+      "bibliotheque": "Ɗakin karatu",
+      "experts": "Ƙwararru",
+      "projets": "Ayyuka",
+      "television": "Talabijin",
+      "radios": "Rediyo",
+      "centres": "Cibiyoyin Al'adu",
+      "formations": "Horarwa",
+      "sabbatiques": "Musayar Hutun Aiki",
+      "opportunites": "Damammaki a Afirka",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Bayanan martabata",
+    "engagement": "Himmata",
+    "activites": "Ayyukana",
+    "amis": "Abokaina",
+    "contributions": "Gudummawata",
+    "mes_supports": "Kafofin yaɗa labaraina",
+    "invitations_medias": "Gayyatar kafofin yaɗa labarai",
+    "propositions_medias": "Shawarwarin kafofin yaɗa labarai",
+    "recommandations": "Shawarwari"
+  },
+  "nav": {
+    "fil": "Jerin labarai",
+    "activites": "Ayyuka",
+    "communaute": "Al'umma",
+    "application": "Manhajar African",
+    "aria_principale": "Babban kewayawa",
+    "route_non_rattachee": "Hanyar da ba a haɗa ba tukuna",
+    "replier": "Naɗe manhajojin {univers}",
+    "deplier": "Buɗe manhajojin {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Al'adu da asali",
+      "description": "Ku gano ku kuma yi murnar wadatar al'adu da asalin Afirka",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Mu ceci harsunanmu"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Mu kiyaye mafi kyawun al'adunmu"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Mu ɗaukaka Afirkarmu"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Mu wadata kanmu a nan da can da al'adunmu daban-daban"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Damammaki",
+      "description": "Kama damammaki da ɗaukar mataki na zahiri don ci gaban nahiyar",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Zana bishiyar zuriyarku"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Nemo mutumin da aka daɗe ba a gani ba"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Tara ƙwarewa ta musamman"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Ba da ƙwarewarku a matsayin ɗan sa-kai"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Kasuwar Afirka baki ɗaya"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Shugabanci",
+      "description": "Ɗaukaka shugabanci na gaskiya da riƙon amana a Afirka",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Tantance ra'ayoyin da aka saba da su game da Afirka"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Raba ra'ayoyi da shawarwari kan batutuwan ci gaba"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Fallasa ko yaba wasu ɗabi'u"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Horo da ilimi",
+      "description": "Samun horo da haɓaka sababbin ƙwarewa don nahiyar",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Shirya taron da ke ɗaukaka Afirka da ci gabanta"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Yi magana da ɗakin karatu na ɗan adam"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Ba 'yan Afirka da makarantu damar karanta wallafe-wallafenku"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, ilmantarwa kan muhimman batutuwa"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Shirye-shirye da ayyuka",
+      "description": "Daraja shirye-shirye da ayyukan da ke kawo ci gaban nahiyar"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Kafofin yaɗa labarai",
+      "description": "Bibiyar labaran kafofin yaɗa labarai da al'adu na nahiyar Afirka",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Waƙoƙinku da bidiyoyi na musamman game da Afirka a hannunku"
+        },
+        "tele": {
+          "label": "Talabijin",
+          "description": "Talabijin a hidimar haɗin kai da ci gaban Afirka"
+        },
+        "radio": {
+          "label": "Rediyo",
+          "description": "Rediyo a hidimar haɗin kai da ci gaban Afirka"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Nau'i: {type}"
+  },
+  "cartes": {
+    "decouvrir": "Gano"
+  },
+  "carte_centre": {
+    "programmations": "taruka {compte} masu zuwa | taro {compte} mai zuwa | taruka {compte} masu zuwa"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Ku"
+  },
+  "carte_territoire": {
+    "drapeau": "Tuta, {nom}",
+    "contributions": "Gudummawa {n} | Gudummawa {n} | Gudummawa {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Allo {i} cikin {total}",
+    "compris": "Na fahimta"
+  },
+  "cours_prive": {
+    "protegee": "An kare shi da lambar sirri",
+    "auteur_inconnu": "Ba a san marubuci ba",
+    "connexion": "Ana shiga…",
+    "ouvrir_salle": "Buɗe ɗakina",
+    "modifier_code": "Gyara lambar"
+  },
+  "etapes": {
+    "aria": "Mataki {n}: {titre}",
+    "position": "Mataki {n} cikin {total}"
+  },
+  "interactions": {
+    "likes": "Ina so {nb} | Ina so {nb} | Ina so {nb}",
+    "commentaires": "Sharhi {nb} | Sharhi {nb} | Sharhi {nb}",
+    "partages": "Rabawa {nb} | Rabawa {nb} | Rabawa {nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Ana kai tsaye",
+    "non_demarree": "Ba a fara ba",
+    "fermee": "An rufe ɗakin",
+    "suivre_live": "Kalla kai tsaye",
+    "demarrer": "Fara"
+  },
+  "publication": {
+    "compte_verifie": "Asusun da aka tabbatar"
+  },
+  "signalement": {
+    "motif_requis": "Don Allah ku zaɓi dalili.",
+    "motif": "Dalilin rahoton",
+    "precisions": "Ƙarin bayani (na zaɓi)",
+    "precisions_placeholder": "Abin da ya ja hankalinku, da inda za a gan shi."
+  },
+  "partage": {
+    "succes_texte": "Rabawarku yanzu tana bayyana a shafin Wallafe-wallafe.",
+    "copie_impossible": "Ba a iya kwafin mahaɗin ba.",
+    "legende_trop_longue": "Kada bayanin ya wuce haruffa {max}.",
+    "succes_titre": "An raba",
+    "ailleurs": "Raba a wani wuri",
+    "connexion_mur": "{lien} don raba wannan abu a bangon al'umma ma.",
+    "connectez_vous": "Ku shiga",
+    "legende": "Bayani (na zaɓi)",
+    "legende_placeholder": "Ƙara wata kalma tare da wannan rabawa…",
+    "en_cours": "Ana rabawa…"
+  },
+  "composeur": {
+    "titre": "Sabuwar Africanité",
+    "sous_titre": "Abokanku za su gani na tsawon sa'o'i {heures}, sannan ta ɓace.",
+    "forme": "Siffar Africanité",
+    "texte": "Rubutu",
+    "image": "Hoto",
+    "apercu_vide": "Rubutunku zai bayyana a nan",
+    "texte_placeholder": "'Yan kalmomi…",
+    "caracteres": "{n} / {max} haruffa",
+    "couleur_fond": "Launin bango",
+    "couleur": "Launi {c}",
+    "choisir_image": "Zaɓi hoto",
+    "choisir_video": "Zaɓi gajeren bidiyo",
+    "taille_mo": "{taille} MB",
+    "video_aide": "Gajeren bidiyo, mafi yawa 15 MB. Dandalin ba ya sake matsa komai.",
+    "legende": "Bayani",
+    "facultative": "Na zaɓi",
+    "publication": "Ana wallafawa…",
+    "trop_long": "Rubutu ya yi tsawo (haruffa {n}, mafi yawa {max})."
+  },
+  "visionneuse": {
+    "aria": "Africanités na {nom}",
+    "il_y_a_minutes": "minti {n} da suka wuce"
+  },
+  "barre": {
+    "rechercher": "Bincika a AfricanS",
+    "rechercher_placeholder": "Bincika a AfricanS…",
+    "mon_compte": "Asusuna",
+    "decouvrir": "Gano AfricanS",
+    "administration": "Gudanarwa"
+  },
+  "lateral": {
+    "attout": {
+      "label": "MANHAJOJI",
+      "description": "Duk manhajojin dandalin AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Tatsuniyoyi da labaran gargajiya"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ku koyi harsunan nahiyar"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Taruka da haɗuwa kai tsaye"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Musayar al'adu tsakanin Afirka da 'yan ƙasashen waje"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Kasuwar Afirka baki ɗaya"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Ƙwararru da masu ba da shawara na 'yan ƙasashen waje"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Guraben aiki da damammaki"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Shirye-shiryen musayar hutun aiki"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Kayan aikin intanet da fasaha"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Samun horo da haɓaka sababbin ƙwarewa"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Shugabanci na gaskiya da riƙon amana"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Kafofin yaɗa labarai da labaran nahiyar"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Ƙirƙire-ƙirƙire da sababbin kamfanonin Afirka"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Nemo 'yan uwanku da kuka daɗe ba ku gani ba"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Bincika bishiyar zuriyarku"
+        }
+      }
+    },
+    "engager": {
+      "label": "NA SHIGA AIKI",
+      "description": "Ku ɗauki mataki na zahiri don ci gaban nahiyar",
+      "liens": {
+        "devenir_expert": {
+          "label": "Ba da ƙwarewata",
+          "description": "Ku raba ƙwarewarku da nahiyar"
+        },
+        "financer_projet": {
+          "label": "Ɗauki nauyin aiki",
+          "description": "Ku tallafa wa shirye-shirye masu alƙawari"
+        },
+        "partager_innovation": {
+          "label": "Raba wata ƙirƙira",
+          "description": "Ku sanar da sababbin ra'ayoyinku"
+        },
+        "devenir_partenaire": {
+          "label": "Zama abokin hulɗa",
+          "description": "Ku shiga cibiyar abokan hulɗarmu"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "SADARWA",
+      "description": "Ku haɗu da masu hazaka da damammaki",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Nemo bayanan martaba",
+          "description": "Bincika cikin membobi"
+        },
+        "experts": {
+          "label": "Tara ƙwarewa",
+          "description": "Nemo ƙwararren da kuke buƙata"
+        },
+        "marche_africain": {
+          "label": "Damammaki",
+          "description": "Ku gano tayin da ake da su"
+        }
+      }
+    },
+    "fermer": "Rufe menu na gefe",
+    "ouvrir": "Buɗe menu na gefe",
+    "soumettre_alt": "Gabatar da aiki",
+    "soumettre": "GABATAR DA AIKI"
+  },
+  "pied": {
+    "logo_alt": "Tambarin AfricanS",
+    "slogan": "Afirka, Al'umma ɗaya don ci gaba mai ɗorewa.",
+    "liens_rapides": "Mahaɗai na gaggawa",
+    "reseau": "AfricanS a {reseau}",
+    "copyright": "Haƙƙin mallaka {annee}",
+    "mission": "Manufarmu",
+    "gouvernance": "Shugabanci",
+    "partenaires": "Abokan Hulɗarmu",
+    "faq": "FAQ",
+    "contact": "Tuntuɓe mu",
+    "devenir_partenaire": "Zama Abokin Hulɗa"
+  },
+  "notifications": {
+    "titre": "Sanarwa",
+    "tout_lu": "Alamta duka an karanta",
+    "aucune": "Babu sanarwa",
+    "voir_toutes": "Duba duk sanarwa"
+  },
+  "navbar": {
+    "mes_points": "Makina",
+    "ouvrir_menu": "Buɗe menu",
+    "rechercher_raccourci": "Bincika (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Shafin farko",
+    "about": "Game da mu",
+    "login": "Shiga",
+    "register": "Rajista",
+    "dashboard": "Allon bayanai",
+    "projets": "Ayyuka",
+    "universite": "Jami'a",
+    "inuda": "INUDA",
+    "facultes": "Tsangayoyi",
+    "formations": "Horarwa",
+    "mon_espace": "Wurina",
+    "gouvernance": "Shugabanci",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Ɗakunan karatu",
+    "actions": "Ayyuka",
+    "medias": "Kafofin yaɗa labarai",
+    "radios": "Rediyo",
+    "radio": "Rediyo",
+    "africans": "Africans",
+    "nationales": "Na ƙasa",
+    "tele": "Talabijin",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Musayar Hutun Aiki",
+    "opportunite_afrique": "Damammaki a Afirka",
+    "africain_afro_americain": "Afrocult",
+    "site": "Cibiyar Al'adu",
+    "programmation": "Jadawalin shirye-shirye",
+    "centres": "Cibiyoyin al'adu",
+    "programmations": "Jadawalin shirye-shirye",
+    "experts": "Ƙwararru",
+    "marche_africain": "Kasuwar Afirka",
+    "financer_projet": "Ɗauki Nauyin Aiki",
+    "soumettre_projet": "Gabatar da Aiki",
+    "evenements": "Taruka",
+    "forums": "Dandalin tattaunawa",
+    "codi_moi": "Codi-Moi",
+    "liste": "Jeri",
+    "promotion_valeur": "Ɗaukaka Ɗabi'u",
+    "devenir_partenaire": "Zama Abokin Hulɗa",
+    "a_propos": "Game da mu",
+    "mission": "Manufarmu",
+    "partenaires": "Abokan Hulɗarmu",
+    "faq": "FAQ",
+    "contact": "Tuntuɓa",
+    "aria": "Hanyar kewayawa"
+  },
+  "pdf": {
+    "titre": "Duban takarda",
+    "page_precedente": "Shafin baya",
+    "page_suivante": "Shafi na gaba",
+    "page": "Shafi"
+  },
+  "texte_repliable": {
+    "voir_moins": "duba kaɗan",
+    "voir_plus": "duba ƙari"
+  },
+  "carte_afrique": {
+    "bulle": "ra'ayi {n} · danna don gani | ra'ayoyi {n} · danna don gani",
+    "aucun_avis": "Babu ra'ayi"
+  },
+  "editeur": {
+    "placeholder": "Fara rubuta abin da kuke son wallafawa..."
+  }
+}

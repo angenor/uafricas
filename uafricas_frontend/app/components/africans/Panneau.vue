@@ -11,7 +11,7 @@
       <button
         v-if="actionLibelle"
         type="button"
-        class="ml-auto text-sm font-bold text-af-chocolat transition hover:opacity-70"
+        class="ms-auto text-sm font-bold text-af-chocolat transition hover:opacity-70"
         @click="$emit('action')"
       >
         {{ actionLibelle }}

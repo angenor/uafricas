@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ilé ìkàwé oní-nọ́ńbà àti ti ènìyàn ti Áfíríkà",
+    "accroche": "Ẹ ṣàwárí àwọn ilé ìkàwé oní-nọ́ńbà àti ti ènìyàn ti Áfíríkà",
+    "explorer": "Ṣàwárí →",
+    "numerique": {
+      "alt": "Ilé ìkàwé oní-nọ́ńbà",
+      "badge": "Oní-nọ́ńbà",
+      "titre": "Ilé Ìkàwé Oní-nọ́ńbà",
+      "texte": "Ẹ ka ẹgbẹẹgbẹ̀rún ìwé, àpilẹ̀kọ àti ìwé àkọsílẹ̀ ti Áfíríkà. Ogún àṣà yín wà ní ìkan-ìka yín.",
+      "tag_ebooks": "Ìwé oní-nọ́ńbà",
+      "tag_documents": "Àwọn ìwé àkọsílẹ̀"
+    },
+    "humaine": {
+      "alt": "Ilé ìkàwé ti ènìyàn",
+      "badge": "Ti ènìyàn",
+      "titre": "Àwọn Ilé Ìkàwé Ti Ènìyàn",
+      "texte": "Ẹ pàdé àwọn ènìyàn-ìwé, kí ẹ sì pín àwọn ìtàn alààyè. Ìrírí ènìyàn ní ọkàn ìmọ̀.",
+      "tag_temoignages": "Àwọn ẹ̀rí",
+      "tag_partages": "Àwọn ìpínpín"
+    },
+    "stats": {
+      "documents": "Àwọn Ìwé Àkọsílẹ̀ Tó Wà",
+      "personnes_livres": "Àwọn Ènìyàn-Ìwé",
+      "territoires": "Àwọn Agbègbè Tó Wà Níbẹ̀",
+      "contenu": "Àkóónú Áfíríkà"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica : Ilé ìkàwé oní-nọ́ńbà | AfricanS",
+    "meta_description": "Ẹ ka ẹgbẹẹgbẹ̀rún ìwé àti ìwé àkọsílẹ̀ ti Áfíríkà.",
+    "sous_titre": "Gbogbo ìmọ̀ nípa Áfíríkà, ní ìkan-ìka yín",
+    "aide": "Kí ni Librafrica ?",
+    "deposer": "Fi ìwé àkọsílẹ̀ kan sílẹ̀",
+    "rechercher_sr": "Wá ìwé àkọsílẹ̀ kan",
+    "recherche_placeholder": "Àkọlé, òǹkọ̀wé, ọ̀rọ̀ pàtàkì…",
+    "cliquer_consulter": "Tẹ̀ ẹ́ láti wò ó",
+    "lecture_seule": "Kíkà nìkan",
+    "telechargeable": "Ó ṣeé gbà sílẹ̀",
+    "aucun_document": "A kò rí ìwé àkọsílẹ̀ kankan",
+    "aucun_document_aide": "Ẹ gbìyànjú ọ̀rọ̀ pàtàkì mìíràn tàbí irú ìwé àkọsílẹ̀ mìíràn.",
+    "contribuer_titre": "Ṣe ìdásí",
+    "contribuer_texte": "Àròkọ, ìwé ìwádìí ọ̀mọ̀wé, ìjábọ̀ iṣẹ́, ìwádìí tàbí àtẹ̀jáde : ẹ fi àwọn iṣẹ́ yín sílẹ̀ kí ọ̀pọ̀lọpọ̀ ènìyàn lè rí wọn.",
+    "erreur_creation": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé àkọsílẹ̀ náà."
+  },
+  "types_document": {
+    "livre": "Ìwé",
+    "article_revue": "Àpilẹ̀kọ ìwé ìròyìn ẹ̀kọ́",
+    "rapport": "Ìròyìn iṣẹ́",
+    "roman": "Ìwé ìtàn àròsọ",
+    "these": "Ìwé ìwádìí ọ̀mọ̀wé",
+    "memoire": "Àròkọ ìparí ẹ̀kọ́",
+    "autre": "Òmíràn"
+  },
+  "rapports": {
+    "auteur": "Òǹkọ̀wé",
+    "co_auteur": "Alájọkọ̀wé",
+    "aucun": "Kò sí"
+  },
+  "depot": {
+    "titre": "Fi ìwé àkọsílẹ̀ kan sílẹ̀",
+    "sous_titre": "Ìgbésẹ̀ {n} nínú {total} : {etape}",
+    "etapes_aria": "Àwọn ìgbésẹ̀ ìfisílẹ̀",
+    "utilisateur": "Olùlò",
+    "etapes": {
+      "document": "Ìwé àkọsílẹ̀ náà",
+      "classement": "Ìpínsísọ̀rí",
+      "auteur": "Òǹkọ̀wé náà"
+    },
+    "champs": {
+      "titre": "Àkọlé ìwé àkọsílẹ̀ *",
+      "titre_placeholder": "Ẹ kọ àkọlé náà",
+      "description": "Àpèjúwe *",
+      "description_placeholder": "Ẹ ṣàpèjúwe àkóónú ìwé àkọsílẹ̀ náà",
+      "pdf": "Ìwé àkọsílẹ̀ PDF *",
+      "televerser": "Tẹ̀ ẹ́ láti gbé e sókè",
+      "couverture": "Àwòrán èèpo ìwé",
+      "facultative": "Àṣàyàn",
+      "type": "Irú ìwé àkọsílẹ̀ *",
+      "type_choisir": "Ẹ yan irú kan",
+      "acces": "Ìwọlé *",
+      "acces_choisir": "Ẹ yan irú ìwọlé kan",
+      "date": "Ọjọ́ àtẹ̀jáde *",
+      "auteur": "Ìsọfúnni nípa òǹkọ̀wé *",
+      "auteur_placeholder": "Ìtàn ìgbésí ayé àti ìsọfúnni nípa òǹkọ̀wé",
+      "rapport": "Ìbáṣepọ̀ yín pẹ̀lú ìwé àkọsílẹ̀ náà",
+      "rapport_choisir": "Ẹ yan ìbáṣepọ̀ yín",
+      "consentement": "Èmi {nom}, mo gbà kí a tan àtẹ̀jáde yìí kálẹ̀."
+    },
+    "manques": {
+      "titre": "Àkọlé ìwé àkọsílẹ̀ jẹ́ dandan.",
+      "description": "Àpèjúwe jẹ́ dandan.",
+      "pdf": "Ìwé àkọsílẹ̀ PDF jẹ́ dandan.",
+      "type": "Ẹ yan irú ìwé àkọsílẹ̀ kan.",
+      "acces": "Ẹ yan irú ìwọlé kan.",
+      "date": "Ọjọ́ àtẹ̀jáde jẹ́ dandan.",
+      "auteur": "Ìsọfúnni nípa òǹkọ̀wé jẹ́ dandan.",
+      "consentement": "Ẹ gbọ́dọ̀ gbà kí a tan àtẹ̀jáde yìí kálẹ̀."
+    },
+    "envoi_en_cours": "Ń fi ránṣẹ́…",
+    "deposer": "Fi sílẹ̀"
+  },
+  "humaine": {
+    "titre_page": "Humantech : Àwọn ilé ìkàwé ti ènìyàn | AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ènìyàn-ìwé, kí ẹ sì pín àwọn ìtàn alààyè.",
+    "sous_titre": "Ẹ pàdé àwọn tí ó gbé ìrántí ilẹ̀ ńlá náà",
+    "aide": "Kí ni Humantech ?",
+    "devenir": "Di ilé ìkàwé ti ènìyàn",
+    "statut": {
+      "en_attente_titre": "Ìbéèrè yín ń lọ lọ́wọ́ ìṣàyẹ̀wò",
+      "en_attente_texte": "A fi ránṣẹ́ ní {date}, alábòójútó kan yóò bójú tó o láìpẹ́.",
+      "valide_titre": "Ẹ jẹ́ ilé ìkàwé ti ènìyàn",
+      "valide_texte": "A ti fọwọ́sí ìforúkọsílẹ̀ yín. Pírófáìlì yín hàn nínú àkójọ ìsàlẹ̀ yìí.",
+      "rejete_titre": "A kò gba ìbéèrè yín",
+      "rejete_texte": "Ẹ lè fi ìbéèrè tuntun ránṣẹ́."
+    },
+    "rechercher_sr": "Wá ènìyàn olùmọ̀ kan",
+    "recherche_placeholder": "Orúkọ, àkànṣe ìmọ̀, ọ̀rọ̀ pàtàkì…",
+    "voir_profil": "Wo pírófáìlì",
+    "aucune": "A kò rí ilé ìkàwé ti ènìyàn kankan",
+    "aucune_aide": "Ẹ gbìyànjú ọ̀rọ̀ pàtàkì mìíràn tàbí àkànṣe ìmọ̀ mìíràn.",
+    "transmettre_titre": "Fi kọ́ni",
+    "transmettre_texte": "Àgbà, akéwì, amòye, ẹlẹ́rìí ìtàn : ẹ ṣàlàyé ohun tí ẹ fẹ́ fi kọ́ni, kí ẹ sì darapọ̀ mọ́ àkójọ àwọn ènìyàn olùmọ̀.",
+    "inscription": {
+      "sous_titre": "Alábòójútó kan yóò ṣàyẹ̀wò ìbéèrè yín.",
+      "connexion": "Ẹ wọlé láti fi ìbéèrè yín ránṣẹ́.",
+      "fonction": "Iṣẹ́ / Iṣẹ́ ọwọ́",
+      "fonction_placeholder": "Àpẹẹrẹ : akéwì àti apìtàn, onímọ̀ nípa ènìyàn, olùkọ́…",
+      "territoire": "Agbègbè ìbílẹ̀",
+      "territoire_choisir": "Yan agbègbè kan",
+      "biographie": "Ìtàn ìgbésí ayé",
+      "biographie_placeholder": "Ẹ ṣàpèjúwe ìrìnàjò yín, ìmọ̀ yín àti ohun tí ẹ fẹ́ pín…",
+      "biographie_aide": "{n} / {min} àmì-ọ̀rọ̀ ó kéré tán",
+      "specialites": "Àwọn àkànṣe ìmọ̀",
+      "en_cours": "Ìforúkọsílẹ̀ ń lọ lọ́wọ́…",
+      "valider": "Fọwọ́sí ìforúkọsílẹ̀ mi",
+      "erreur": "Àṣìṣe nígbà ìforúkọsílẹ̀."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Mi ò fẹ́ràn rẹ̀",
+    "recommander": "Dámọ̀ràn",
+    "recommande": "A ti dámọ̀ràn",
+    "connexion": "Ẹ wọlé láti fẹ́ràn, sọ ọ̀rọ̀ ìwòye tàbí dámọ̀ràn ilé ìkàwé ti ènìyàn yìí.",
+    "recommandations": "Àwọn ìdámọ̀ràn ({n})",
+    "commentaires": "Àwọn ọ̀rọ̀ ìwòye ({n})",
+    "commentaire_placeholder": "Ẹ pín ìrírí yín pẹ̀lú ilé ìkàwé ti ènìyàn yìí…",
+    "aucun_commentaire": "Kò sí ọ̀rọ̀ ìwòye kankan lọ́wọ́lọ́wọ́.",
+    "recommander_nom": "Dámọ̀ràn {nom}",
+    "temoignage_aide": "Ẹ fi ẹ̀rí kan kún un (Àṣàyàn) láti ti ìdámọ̀ràn yín lẹ́yìn.",
+    "temoignage_placeholder": "Àpẹẹrẹ : Ìpàdé mánigbàgbé kan, àwọn ìmọ̀ràn iyebíye…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbí",
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "objectif_titre": "Àfojúsùn wa",
+    "compris": "Ó yé mi",
+    "humantech": {
+      "intro": "Ní Áfíríkà, a máa ń sọ pé arúgbó tó kú dà bí ilé ìkàwé tó jóná. {marque} so àwọn tó ní ìmọ̀ pọ̀ : àwọn àgbà, akéwì, amòye, ẹlẹ́rìí ìtàn, mọ́ àwọn tó fẹ́ kọ́ ẹ̀kọ́. Níbí, a kì í yá ìwé : a {ecoute}, a ń kó ìrírí ayé wọn jọ, a sì ń pa ìrántí ilẹ̀ ńlá náà àti àwọn ọmọ rẹ̀ ní òkèèrè mọ́ láàyè.",
+      "ecoute": "ń gbọ́ ọ̀rọ̀ àwọn ènìyàn",
+      "objectif": "Láti dáàbò bo ogún àìfojúrí alààyè ti Áfíríkà, láti fi ìmọ̀ àti ìrírí kọ́ni ní tààrà, àti láti fún àwọn tó gbé ìrántí wọ̀nyí ní ipò tó yẹ wọ́n.",
+      "fonctionnalites": {
+        "devenir_titre": "Di ilé ìkàwé ti ènìyàn",
+        "devenir_texte": "Ẹ ṣẹ̀dá pírófáìlì yín, kí ẹ sì ṣàlàyé àwọn ẹ̀ka àti ìrírí tí ẹ fẹ́ fi kọ́ni.",
+        "profils_titre": "Wo àwọn pírófáìlì",
+        "profils_texte": "Ẹ ka ìtàn ìgbésí ayé, àwọn àkànṣe ìmọ̀ àti àwọn ẹ̀ka ti àwọn ènìyàn olùmọ̀ wa.",
+        "rechercher_titre": "Wá ènìyàn olùmọ̀ kan",
+        "rechercher_texte": "Ẹ rí ẹni tó tọ́ nípa ìwádìí àti àwọn àṣẹ́ gẹ́gẹ́ bí àkànṣe ìmọ̀.",
+        "reagir_titre": "Fèsì & dámọ̀ràn",
+        "reagir_texte": "Ẹ fẹ́ràn, sọ ọ̀rọ̀ ìwòye, kí ẹ sì dámọ̀ràn àwọn ènìyàn olùmọ̀ tí ìmọ̀ wọn wú yín lórí."
+      },
+      "outils": {
+        "repertoire": "Àkójọ àwọn ènìyàn olùmọ̀",
+        "recherche": "Ìwádìí gẹ́gẹ́ bí àkànṣe ìmọ̀",
+        "reactions": "Àwọn ìfèsì & ìdámọ̀ràn"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} kó àwọn iṣẹ́ tó ń mú ìmọ̀ nípa Áfíríkà tẹ̀síwájú jọ : àròkọ, ìwé ìwádìí ọ̀mọ̀wé, ìwádìí, ìròyìn iṣẹ́ àti àtẹ̀jáde. Èrò náà rọrùn : láti jẹ́ kí àwọn ohun èlò wọ̀nyí {faciles}, kí ìwádìí ọmọ Áfíríkà àti nípa Áfíríkà lè ṣe ọ̀pọ̀lọpọ̀ ènìyàn láǹfààní.",
+      "faciles": "rọrùn láti rí, láti kà àti láti gbà sílẹ̀",
+      "objectif": "Láti mú ọ̀nà sí ìmọ̀ gbòòrò síi, láti gbé ìwádìí ọmọ Áfíríkà àti nípa Áfíríkà ga, àti láti jẹ́ kí àwọn ìmọ̀ pàtàkì àti àwọn iṣẹ́ àwòkọ́ṣe tàn kálẹ̀.",
+      "fonctionnalites": {
+        "publier_titre": "Tẹ àwọn iṣẹ́ yín jáde",
+        "publier_texte": "Ẹ fi àròkọ, ìwé ìwádìí ọ̀mọ̀wé, ìròyìn iṣẹ́, ìwádìí àti àpilẹ̀kọ sílẹ̀ pẹ̀lú ìsọfúnni nípa òǹkọ̀wé.",
+        "lire_titre": "Kà á lórí ayélujára",
+        "lire_texte": "Ẹ wo àwọn ìwé àkọsílẹ̀ ní tààrà láti inú ẹ̀rọ aṣàwákiri yín, láìsí ohun kankan láti fi sórí ẹ̀rọ.",
+        "rechercher_titre": "Wá ní ìrọ̀rùn",
+        "rechercher_texte": "Ẹ rí ohun èlò tó tọ́ nípa ìwádìí gẹ́gẹ́ bí àkọlé àti àṣẹ́ gẹ́gẹ́ bí irú ìwé àkọsílẹ̀.",
+        "telecharger_titre": "Gbà sílẹ̀",
+        "telecharger_texte": "Ẹ gba àwọn fáìlì sílẹ̀ nígbà tí òǹkọ̀wé bá gbà."
+      },
+      "outils": {
+        "bibliotheque": "Ilé ìkàwé oní-nọ́ńbà",
+        "moteur": "Ẹ̀rọ ìwádìí",
+        "lecture": "Kíkà lórí ayélujára",
+        "telechargement": "Ìgbàsílẹ̀ aláàbò",
+        "gestion": "Ìṣàkóso ìwé àkọsílẹ̀"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
+    "chargement_livres": "Àṣìṣe nígbà gbígbé àwọn ìwé wọlé",
+    "livre_introuvable": "A kò rí ìwé náà",
+    "creation_livre": "Àṣìṣe nígbà ṣíṣẹ̀dá ìwé náà",
+    "chargement_biblios": "Àṣìṣe nígbà gbígbé àwọn ilé ìkàwé ti ènìyàn wọlé",
+    "biblio_introuvable": "A kò rí ilé ìkàwé ti ènìyàn náà",
+    "inscription": "Àṣìṣe nígbà ìforúkọsílẹ̀",
+    "authentification": "Ìjẹ́rìísí ìdánimọ̀ jẹ́ dandan",
+    "chargement_specialites": "Àṣìṣe nígbà gbígbé àwọn àkànṣe ìmọ̀ wọlé",
+    "generique": "Àṣìṣe"
+  }
+}

@@ -109,7 +109,7 @@ onMounted(() => charger())
               : 'bg-white/15 text-white hover:bg-white/25 ring-1 ring-white/30'"
             @click="showContribution = !showContribution"
           >
-            <font-awesome-icon icon="closed-captioning" class="mr-1" />
+            <font-awesome-icon icon="closed-captioning" class="me-1" />
             <span class="hidden lg:inline">{{ showContribution ? $t('commun.actions.fermer') : $t('vidafrica.video.proposer_sous_titre_long') }}</span>
             <span class="hidden sm:inline lg:hidden">{{ showContribution ? $t('commun.actions.fermer') : $t('vidafrica.video.proposer_sous_titre') }}</span>
           </button>
@@ -118,7 +118,7 @@ onMounted(() => charger())
             class="px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium bg-white/15 text-white hover:bg-white/25 ring-1 ring-white/30 transition-colors"
             @click="showProposer = true"
           >
-            <font-awesome-icon icon="plus" class="mr-1" /><span class="hidden sm:inline">{{ $t('vidafrica.proposer.titre') }}</span>
+            <font-awesome-icon icon="plus" class="me-1" /><span class="hidden sm:inline">{{ $t('vidafrica.proposer.titre') }}</span>
           </button>
         </div>
       </div>
@@ -150,7 +150,7 @@ onMounted(() => charger())
             <div v-if="video.languesDisponibles.length" class="flex flex-col gap-1.5">
               <button
                 v-for="langue in video.languesDisponibles" :key="langue"
-                class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all text-left"
+                class="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-all text-start"
                 :class="langue === langueActive
                   ? 'bg-custom-chocolat text-white shadow-sm'
                   : 'bg-gray-50 text-gray-700 hover:bg-gray-100'"
@@ -190,10 +190,10 @@ onMounted(() => charger())
 
             <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
               <span v-if="video.dureeSecondes">
-                <font-awesome-icon icon="clock" class="mr-1" />{{ formaterDuree(video.dureeSecondes) }}
+                <font-awesome-icon icon="clock" class="me-1" />{{ formaterDuree(video.dureeSecondes) }}
               </span>
               <span v-if="video.languesDisponibles.length">
-                <font-awesome-icon icon="language" class="mr-1" />{{ $t('vidafrica.video.nombre_langues', { n: video.languesDisponibles.length }, video.languesDisponibles.length) }}
+                <font-awesome-icon icon="language" class="me-1" />{{ $t('vidafrica.video.nombre_langues', { n: video.languesDisponibles.length }, video.languesDisponibles.length) }}
               </span>
             </div>
 
@@ -273,7 +273,7 @@ onMounted(() => charger())
 
           <!-- Mention auteur -->
           <p v-if="sousTitres?.auteur" class="shrink-0 px-4 pb-3 text-xs text-gray-400 text-center">
-            <font-awesome-icon icon="closed-captioning" class="mr-1" />
+            <font-awesome-icon icon="closed-captioning" class="me-1" />
             <i18n-t scope="global" :keypath="langueActive ? 'vidafrica.video.mention_auteur_langue' : 'vidafrica.video.mention_auteur'" tag="span">
               <template #langue>{{ libelleLangue(langueActive) }}</template>
               <template #auteur>

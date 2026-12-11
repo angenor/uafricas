@@ -1,0 +1,87 @@
+{
+  "anonyme": "Moto oyo ayebani te",
+  "africanite": {
+    "erreur_reseau": "Libunga ya rezo",
+    "publication_impossible": "Kopanza ekoki te"
+  },
+  "composeur": {
+    "label": "Kokabola eloko",
+    "placeholder": "Bokabola eloko lelo…"
+  },
+  "contribution": {
+    "prejuge": "Likanisi ya mabe",
+    "realite": "Solo",
+    "objectif": "Mokano",
+    "urgence": "Mbangu : {valeur}",
+    "gravite": "Bozito : {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "sesio moko te efungwami | sesio {n} efungwami | basesio {n} efungwami",
+    "suivre": "Kolanda live",
+    "action": "azali kokamba ndako na direct"
+  },
+  "partage": {
+    "a_partage": "akaboli {objet}",
+    "a_partage_publication": "akaboli bopanzi moko",
+    "a_partage_profil": "akaboli profil moko",
+    "a_partage_territoire": "akaboli etuka moko",
+    "a_partage_video": "akaboli video moko",
+    "decouvrir": "Koyeba",
+    "badge_profil": "Profil",
+    "badge_biblio": "Bibliotɛki"
+  },
+  "element": {
+    "secteur": {
+      "label": "Etape ya mosala",
+      "article": "etape moko ya mabaku",
+      "pied": "Etape ya mabaku"
+    },
+    "recette": {
+      "label": "Lolenge ya kolamba",
+      "article": "lolenge moko ya kolamba",
+      "pied": "Lolenge ya kolamba bilei"
+    },
+    "site": {
+      "label": "Esika",
+      "article": "esika moko ya botamboli",
+      "pied": "Esika ya botamboli"
+    },
+    "personnalite": {
+      "label": "Moto ya lokumu",
+      "article": "moto moko ya lokumu",
+      "pied": "Moto ya lokumu oyo ayebani"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "akaboli shene moko ya televizio",
+      "badge": "Shene"
+    },
+    "station_radio": {
+      "verbe": "akaboli radio moko",
+      "badge": "Radio"
+    },
+    "emission_tele": {
+      "verbe": "akaboli emisio moko ya televizio",
+      "badge": "Emisio TV"
+    },
+    "emission_radio": {
+      "verbe": "akaboli emisio moko ya radio",
+      "badge": "Emisio radio"
+    },
+    "episode_tele": {
+      "verbe": "akaboli eteni moko ya televizio",
+      "badge": "Eteni TV"
+    },
+    "episode_radio": {
+      "verbe": "akaboli eteni moko ya radio",
+      "badge": "Eteni radio"
+    }
+  },
+  "territoire": {
+    "capitale": "Mboka-mokonzi :",
+    "decouvrir": "Koyeba etuka",
+    "voir_fiche": "Komona fiche"
+  }
+}

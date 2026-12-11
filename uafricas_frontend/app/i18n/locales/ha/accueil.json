@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Musayar al'adu",
+      "afrolang": "Harsunan Afirka",
+      "africalive": "Taruka kai tsaye",
+      "africa_culture": "Al'adun Afirka",
+      "afromarket": "Kasuwar Afirka",
+      "afripulse": "Damammaki",
+      "sabbafrica": "Musayar hutun aiki",
+      "librafrica": "Ɗakin karatu na intanet",
+      "mindshiftlab": "Horo da ilimi",
+      "novagouv": "Shugabanci",
+      "africamood": "Kafofin yaɗa labarai na Afirka",
+      "africantives": "Ƙirƙire-ƙirƙiren Afirka",
+      "africonnect": "Nemo ʼyan uwanku",
+      "rootstree": "Bishiyar zuri'a",
+      "diapertise": "Hanyar sadarwar ƙwararru"
+    },
+    "surtitre": "Tsarin manhajoji na zamani",
+    "titre": "Manhajojinmu",
+    "intro": "Ku binciki tsarin manhajojinmu domin haɗa, bunƙasa da ɗaukaka Afirka."
+  },
+  "decouvrir": {
+    "intro": "Ku ƙara sani game da ƙungiyarmu, manufarmu da yadda za ku haɗu da mu.",
+    "mission": {
+      "titre": "Manufarmu",
+      "description": "Inganta ɗabi'un Afirkawa da zuriyar Afirka domin ci gaba mai ɗorewa."
+    },
+    "gouvernance": {
+      "titre": "Shugabanci",
+      "description": "Sanya ʼyan ƙasashen Afirka cikin inganta shugabancin siyasa da na zamantakewa."
+    },
+    "partenaires": {
+      "titre": "Abokan hulɗarmu",
+      "description": "Ku gano ƙungiyoyin da ke goyon bayan manufarmu ta haɗin kan Afirka."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Ku sami amsoshin tambayoyin da aka fi yawan yi."
+    },
+    "contact": {
+      "titre": "Tuntuɓe mu",
+      "description": "Don kowace tambaya, shawara ko neman haɗin gwiwa."
+    },
+    "meta_description": "AfricanS, Afirkawa, zuriyar Afirka, Al'umma da ci gaba mai ɗorewa. Ku gano tsarin manhajoji na haɗin kan Afirka."
+  },
+  "histoire": {
+    "titre": "Kun san tarihin Afirka?",
+    "texte": "Ku gano dukkan arzikin al'adun Afirka, yankuna, al'adu, ƙabilu, tatsuniyoyi da labarai, da kuma alaƙar da ke tsakanin kowace al'ada.",
+    "volets": {
+      "histoires": "Labarai",
+      "ethnies": "Ƙabilu",
+      "coutumes": "Al'adu",
+      "alliances": "Ƙawance"
+    }
+  },
+  "expert": {
+    "titre": "Samun ƙwarewa",
+    "texte": "Ku ʼyan Afirka ne ko kuna da asalin Afirka? Ku sami dubban ƙwararru da ke shirye su yi aiki domin Afirka da kuma ku.",
+    "bouton": "Nemo ƙwararru",
+    "illustration_alt": "Fannonin ƙwarewa: noma, kwamfuta, injiniyanci, kiwo da sauransu"
+  },
+  "bienvenue": {
+    "entrer": "Shiga cikin al'umma",
+    "titre_1": "Afirkawa, zuriyar Afirka,",
+    "titre_2": "Al'umma da ci gaba mai ɗorewa",
+    "defiler": "Gungura zuwa ƙasa"
+  },
+  "fil": {
+    "titre_page": "Wallafe-wallafen al'umma | AfricanS",
+    "filtres": {
+      "titre": "Matattara",
+      "tous": "Duka",
+      "territoires": "Yankunan da aka raba",
+      "decouvertes": "Abubuwan da aka gano aka raba",
+      "profils": "Bayanan martaba da aka raba",
+      "videos": "Bidiyoyin da aka raba",
+      "medias": "Rediyo da talabijin",
+      "avis": "Sanarwar nema"
+    },
+    "anonyme": "Ba a san sunansa ba",
+    "un_membre": "Wani memba",
+    "lien_avis_copie": "An kwafi mahaɗin sanarwar.",
+    "lien_copie": "An kwafi mahaɗi.",
+    "erreur_publications": "Ba a iya loda wallafe-wallafe ba",
+    "erreur_creation": "Kuskure wajen ƙirƙira",
+    "publication_creee": "An ƙirƙiri wallafa.",
+    "erreur_commentaire": "Kuskure wajen wallafa sharhi",
+    "partage": {
+      "territoire": {
+        "action": "ya raba wani yanki"
+      },
+      "profil": {
+        "action": "ya raba bayanan martaba",
+        "badge": "Bayanan martaba"
+      },
+      "contribution": {
+        "action": "ya raba wata wallafa",
+        "badge": "Wallafa"
+      },
+      "video": {
+        "action": "ya raba wani bidiyo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "ya raba wani fannin dama",
+          "badge": "Fanni"
+        },
+        "recette": {
+          "action": "ya raba wani girki",
+          "badge": "Girki"
+        },
+        "site": {
+          "action": "ya raba wani wurin yawon buɗe ido",
+          "badge": "Wuri"
+        },
+        "personnalite": {
+          "action": "ya raba wani fitaccen mutum",
+          "badge": "Fitaccen mutum"
+        },
+        "decouverte": {
+          "action": "ya raba wani abin da aka gano",
+          "badge": "Abin da aka gano"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "ya raba wata tashar talabijin",
+          "badge": "Tasha"
+        },
+        "station_radio": {
+          "action": "ya raba wata tashar rediyo",
+          "badge": "Tashar rediyo"
+        },
+        "emission_tele": {
+          "action": "ya raba wani shirin talabijin",
+          "badge": "Shirin talabijin"
+        },
+        "emission_radio": {
+          "action": "ya raba wani shirin rediyo",
+          "badge": "Shirin rediyo"
+        },
+        "episode_tele": {
+          "action": "ya raba wani kashin talabijin",
+          "badge": "Kashin talabijin"
+        },
+        "episode_radio": {
+          "action": "ya raba wani kashin rediyo",
+          "badge": "Kashin rediyo"
+        },
+        "media": {
+          "action": "ya raba wata kafar yaɗa labarai",
+          "badge": "Kafar yaɗa labarai"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Domin ku",
+      "tendances": "Abubuwan da ke tashe"
+    },
+    "resultats": "Sakamako {n} | Sakamako {n} | Sakamako {n}",
+    "sur_publications": "cikin wallafe-wallafe {total}",
+    "erreur_titre": "Ba a iya loda jerin labarai ba",
+    "vide": {
+      "aucun_resultat": "Babu sakamako ga waɗannan sharuɗɗa",
+      "titre": "Jerin labarai har yanzu babu komai",
+      "essayer": "Ku gwada wani rukuni, wani yanki, ko ku sake farawa daga farko.",
+      "texte": "Wallafe-wallafen sassan dandalin za su bayyana a nan."
+    },
+    "reinitialiser_filtres": "Sake saita matattara",
+    "mot_cle": "Kalmar bincike…",
+    "publications": "Wallafa {n} | Wallafa {n} | Wallafe-wallafe {n}",
+    "comptes_sur": "An ƙidaya cikin wallafe-wallafe {total} da aka loda.",
+    "tous_territoires": "Dukkan yankuna",
+    "membres": "Membobin da za ku gano",
+    "expertise_validee": "An amince da ƙwarewa"
+  }
+}

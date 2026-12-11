@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Lan mooy Vidafrica ?",
+    "description": "Vidafrica dafay teral misig, klip ak filmi Afrig, rawatina làkk yi ñu leen sos.",
+    "filtres": "Tànn",
+    "langues": "Làkk",
+    "pagination": "Xëti wideyo yi",
+    "recherche_placeholder": "Tur, artist, film…",
+    "titre_page": "Vidafrica : wideyo yu am mbind ci suuf ci làkki Afrig {'|'} AfricanS",
+    "total": "amul benn wideyo | {n} wideyo | {n} wideyo",
+    "toutes_langues": "Làkk yépp",
+    "vide": "Amagul benn wideyo",
+    "vide_recherche": "Amul benn wideyo bu dëppoo ak li ngay seet"
+  },
+  "capture": {
+    "avancer_avant_couper": "Bàyyil wideyo bi mu dem tuuti balaa ngay dagg mbind ci suuf bi.",
+    "echec_enregistrement": "Dencuñu ko, jéemaatal.",
+    "ici": "Bindal mbind ci suuf fii",
+    "jusqu_a_la_fin": "Bindal mbind ci suuf ba ci mujj",
+    "passer": "Wéy (dara)",
+    "passer_titre": "Amul waxtaan fii : wéy te bindul mbind ci suuf",
+    "piste_requise": "Tànnal walla sosal benn yoonu mbind ci suuf bu ñu mën a soppi ci suuf ngir tàmbali bind ci saa si.",
+    "raccourci_couper": "{espace} ngir dagg",
+    "raccourcis_saisie": "{entree} dëggal · {echap} neenal",
+    "reecouter": "Dégluwaat",
+    "reecouter_titre": "Delloo jàng gi ci màndarga mu mujj mi",
+    "saisie_placeholder": "Bindal mbind ci suuf ci li mujj a jaar…",
+    "secondes": "{n} s",
+    "titre": "Ci diiru jàng gi",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Dëggalal & wéy"
+  },
+  "contribuer": {
+    "aide_direct": "Tàmbalil wideyo bi, bàyyi ko mu dox, te nga dagg ngir bind mbind ci suuf ci bépp pàcc ; waxtu yi dañuy jàpp seen bopp.",
+    "aide_karaoke": "Anam bu saa si bi dafay sos mbind ci suuf ci pàcc pàcc. Ngir karaoke baat ak baat, defaral ko ginnaaw ci « Bind ak loxo ».",
+    "aide_manuel": "Bindal bépp pàcc ak waxtuy tàmbali ak jeexital, te nga màndargaal waxtu yi baat ak baat.",
+    "ajouter_langue": "Yokkal benn làkk",
+    "astuce": "Pexe : teg wideyo bi fu mu war, te bës {icone} ngir jàpp waxtu wi (ci milisegond).",
+    "aucun_segment": "Amagul benn pàcc.",
+    "aucune_piste": "Indiloo benn yoonu mbind ci suuf ci wideyo bii.",
+    "capturer_position": "Jàpp fi wideyo bi tollu leegi",
+    "choisir_langue": "Tànnal benn làkk…",
+    "confirmer_suppression_piste": "Far yoonu mbind ci suuf bii ?",
+    "confirmer_suppression_segment": "Far pàcc bii ?",
+    "confirmer_suppression_timings": "Far waxtuy baat yi ci pàcc bii ?",
+    "debut_ms": "Tàmbali (ms)",
+    "erreurs": {
+      "chargement": "Njuumte ci yeb gi",
+      "chevauchement_autre": "Pàcc bii dafa dugg ci beneen pàcc.",
+      "chevauchement_existant": "Pàcc bii dafa dugg ci pàcc bu fi nekkoon.",
+      "debut_fin": "Tàmbali bi war na jiitu jeexital bi",
+      "generique": "Njuumte",
+      "rafraichissement": "Njuumte ci yeesal gi"
+    },
+    "etats": {
+      "en_attente": "Ngi xaar dëggal",
+      "masque": "Nëbbees na",
+      "publie": "Siiwalees na"
+    },
+    "fin_ms": "Jeexital (ms)",
+    "intro": "Sa yoonu mbind ci suuf dinañu ko siiwal ginnaaw bu benn njiit dëggalee ko ; bu ñu ko siiwalee, mën nga ko defar saa yu nekk : say coppite dañuy jëfe ci saa si.",
+    "marquer_timings": "Màndargaal waxtu yi",
+    "marquer_titre": "Màndargaal waxtu yi baat ak baat",
+    "nouveau_segment": "Pàcc bu bees",
+    "pas_de_timings": "Amul waxtuy baat, bësal ci {icone} ngir màndargaal leen",
+    "piste_gelee": "Yoon wii dañu ko {etat} : mënatuñu ko soppi.",
+    "remarquer": "Màndargaalaat",
+    "saisie_manuelle": "Bind ak loxo",
+    "segments": "{n} pàcc | {n} pàcc | {n} pàcc",
+    "segments_de": "Pàcc yi, {langue}",
+    "supprimer_piste": "Far yoon wi",
+    "supprimer_timings": "Far waxtu yi",
+    "texte_placeholder": "Mel ni : Dalal ak jàmm ci dokimantaar bii",
+    "texte_segment": "Mbindu pàcc bi",
+    "titre": "Indil mbind ci suuf"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Tontul ci wideyo yi te séddoo yi nga gëna bëgg ak sa mbooloo.",
+        "titre": "Bëgg & séddoo"
+      },
+      "decouvrir": {
+        "texte": "Wërngal wideyo ci làkki Afrig ak askanu Afrig, ak mbind ci suuf baat ak baat.",
+        "titre": "Gis ay liggéey"
+      },
+      "traduire": {
+        "texte": "Bindal ñoom ñépp mbind ci suuf ci woy, film ak dokimantaar ngir ñu mën leen a dégg ci yeneen làkk.",
+        "titre": "Tekki & bind mbind ci suuf"
+      }
+    },
+    "intro": "{marque} dafay teral misig, klip ak filmi Afrig, rawatina làkk yi ñu leen sos. Ndax mbind ci suuf ak tekki yu ñu {a_plusieurs}, liggéey yooyu ñépp mën nañu leen a jot, te sunu ndono ci aada dafay tukki ba ëpp ay dig.",
+    "intro_a_plusieurs": "def ñu bare",
+    "objectif_texte": "Fésal làkki Afrig, dëgëral déggoo diggante aada yi te yëkkati liggéeyu wideyo ak kanaal yu kontinaa bi ak doomam yu nekk bitim-réew.",
+    "objectif_titre": "Sunu jubluwaay",
+    "outils": {
+      "lecteur": "Jàngukaay wideyo bu nekk ci biir",
+      "reactions": "Tontu & séddoo",
+      "sous_titrage": "Mbind ci suuf ci ànd"
+    },
+    "outils_titre": "Jumtukaay yi nga am",
+    "que_faire": "Li nga fiy mën a def",
+    "sous_titre": "Liggéeyi Afrig, ci sunuy làkk yépp"
+  },
+  "erreurs": {
+    "authentification_requise": "War nga dugg"
+  },
+  "fil": {
+    "partage_quand": "Séddoo nañu ko {quand}"
+  },
+  "langues": {
+    "amharique": "Amharik",
+    "anglais": "Àngale",
+    "arabe": "Araab",
+    "bambara": "Bambara",
+    "espagnol": "Español",
+    "francais": "Faraañse",
+    "haoussa": "Hawsa",
+    "lingala": "Lingala",
+    "mandarin": "Mandaree",
+    "peul": "Pulaar",
+    "portugais": "Purtugees",
+    "swahili": "Suwahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Sulu"
+  },
+  "lecteur": {
+    "couper_son": "Fey baat bi",
+    "lecture": "Dox",
+    "pause": "Taxawal",
+    "plein_ecran": "Ekaraŋ bu mat",
+    "progression": "Rëddu doxinu wideyo bi",
+    "quitter_plein_ecran": "Génn ekaraŋ bu mat",
+    "reactiver_son": "Taalaat baat bi"
+  },
+  "marquage": {
+    "consigne": "Bësal {touche} walla bës butoŋ bi ngir màndargaal",
+    "demarrer": "Tàmbalil",
+    "enregistrer": "Dencal waxtu yi",
+    "espace": "Espaas",
+    "marquer": "Màndargaal « {mot} »",
+    "recommencer": "Tàmbaliwaat",
+    "termine": "Baat yépp màndargaal nañu leen !"
+  },
+  "partage": {
+    "echec": "Séddoo gi antuwul.",
+    "erreur": "Njuumte am na ci séddoo gi.",
+    "texte_partage": "Xoolal {titre} ci AfricanS",
+    "titre": "Séddool wideyo bii",
+    "vous_partagez": "Yaa ngi séddoo {titre}."
+  },
+  "presentation": {
+    "compris": "Dégg naa",
+    "sous_titre": "Say wideyo, ci sunuy làkk yépp"
+  },
+  "proposer": {
+    "ajouter_territoire": "Yokkal benn réew…",
+    "auteur_reel": "Bindkat bu dëgg",
+    "auteur_reel_placeholder": "Turu ki sos woy wi ci dëgg (su soxlaa)",
+    "autre_langue": "Leneen (leeralal)…",
+    "decharge": "Duma ki sos woy wii te duma ci laaj benn sañ-sañ.",
+    "description_placeholder": "Melokaanal wideyo bi ci lu gàtt (warul)",
+    "erreurs": {
+      "decharge_requise": "War nga nangu kàddug sañ-sañ gi.",
+      "envoi": "Njuumte am na bi ñuy yónnee wideyo bi.",
+      "format_video": "Xeetu wideyo bi baaxul. Xeet yi ñu nangu : MP4, WebM.",
+      "format_vignette": "Xeetu nataal bu ndaw bi baaxul. Xeet yi ñu nangu : JPG, PNG, WebP.",
+      "langue_requise": "Leeralal làkk bi wideyo bi tàmbalee.",
+      "taille_video": "Fiise wideyo bi ëpp na 500 Mo.",
+      "taille_vignette": "Nataal bu ndaw bi ëpp na 5 Mo.",
+      "titre_requis": "Tur wi war na.",
+      "video_requise": "Fiise wideyo bi war na."
+    },
+    "fichier_video": "Fiise wideyo",
+    "fichier_video_aide": "MP4 walla WebM, 500 Mo lu ëpp.",
+    "langue_aide": "Làkk bi ñuy wax walla woye ci wideyo bi.",
+    "langue_initiale": "Làkku cosaanu wideyo bi",
+    "preciser_langue": "Leeralal làkku wideyo bi",
+    "selectionner_langue": "Tànnal làkk bi…",
+    "succes_texte": "Yónnee nga sa wideyo, dinañu ko siiwal ginnaaw bu benn njiit dëggalee ko.",
+    "succes_titre": "Yónnee nañu wideyo bi !",
+    "territoires": "Réew",
+    "titre": "Digalal benn wideyo",
+    "titre_placeholder": "Turu wideyo bi",
+    "vignette": "Nataal bu ndaw",
+    "vignette_aide": "JPG, PNG walla WebP, 5 Mo lu ëpp (warul)."
+  },
+  "reactions": {
+    "connectez_vous": "Duggal",
+    "connexion_requise": "{lien} ngir bëgg walla séddoo wideyo bii.",
+    "je_n_aime_pas": "Bëggu ma ko"
+  },
+  "video": {
+    "ajoutee_le": "Yokk nañu ko ci",
+    "aucun_enregistre": "Amul benn mbind ci suuf bu ñu denc ci làkk bii.",
+    "aucun_sous_titre": "Amagul benn mbind ci suuf.",
+    "auteur": "Bindkat",
+    "catalogue": "Katalogu Vidafrica",
+    "connexion_requise": "{lien} ngir digal benn wideyo walla indi mbind ci suuf.",
+    "erreur_chargement": "Njuumte am na bi ñuy yeb wideyo bi",
+    "fermer_atelier": "Tëjal liggéeyukaay bi",
+    "indisponible": "Wideyo bi nekkul.",
+    "informations": "Xibaar",
+    "introuvable": "Gisuñu wideyo bi",
+    "langue_video": "Làkku wideyo bi",
+    "mention_auteur": "Mbind ci suuf yi, {auteur} moo leen digal. Platfòrm bi du ci dëggu tekki bi.",
+    "mention_auteur_langue": "Mbind ci suuf yu {langue} yi, {auteur} moo leen digal. Platfòrm bi du ci dëggu tekki bi.",
+    "mention_courtoisie": "Mbind ci suuf bi ñu def, ndimbal la te du liggéeyu boroom mecc.",
+    "mention_droits": "Ki indi wàll gi dafa wax ne du moo sos liggéey bii te du ci laaj benn sañ-sañ.",
+    "nombre_langues": "{n} làkk | {n} làkk | {n} làkk",
+    "proposer_sous_titre": "Digalal benn mbind ci suuf",
+    "proposer_sous_titre_long": "Ndax xam nga làkku wideyo bii ? Digalal benn mbind ci suuf",
+    "retour_catalogue": "Dellu ci katalog bi",
+    "sous_titres": "Mbind ci suuf",
+    "sous_titres_enregistres": "Mbind ci suuf yi ñu denc"
+  }
+}

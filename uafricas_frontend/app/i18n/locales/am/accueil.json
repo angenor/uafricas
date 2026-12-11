@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "የባህል ልውውጦች",
+      "afrolang": "የአፍሪካ ቋንቋዎች",
+      "africalive": "በቀጥታ የሚተላለፉ ዝግጅቶች",
+      "africa_culture": "የአፍሪካ ባህል",
+      "afromarket": "የአፍሪካ ገበያ",
+      "afripulse": "ዕድሎች",
+      "sabbafrica": "የሰንበት ዓመት ልውውጦች",
+      "librafrica": "ዲጂታል ቤተ መጻሕፍት",
+      "mindshiftlab": "ስልጠና እና ዕውቀት",
+      "novagouv": "አስተዳደር",
+      "africamood": "የአፍሪካ ሚዲያዎች",
+      "africantives": "የአፍሪካ ፈጠራዎች",
+      "africonnect": "ዘመዶችዎን ያግኙ",
+      "rootstree": "የቤተሰብ ዛፍ",
+      "diapertise": "የባለሙያዎች መረብ"
+    },
+    "surtitre": "ዲጂታል ሥነ-ምህዳር",
+    "titre": "መተግበሪያዎቻችን",
+    "intro": "አፍሪካን ለማገናኘት፣ ለማልማት እና ለማጉላት የመተግበሪያዎቻችንን ሥነ-ምህዳር ያስሱ።"
+  },
+  "decouvrir": {
+    "intro": "ስለ ድርጅታችን፣ ስለ ተልዕኳችን እና እኛን እንዴት መቀላቀል እንደሚችሉ የበለጠ ይወቁ።",
+    "mission": {
+      "titre": "ተልዕኳችን",
+      "description": "ለዘላቂ ልማት የአፍሪካውያንን እና የአፍሪካ ዝርያ ያላቸውን ሰዎች እሴቶች ማስተዋወቅ።"
+    },
+    "gouvernance": {
+      "titre": "አስተዳደር",
+      "description": "አፍሪካውያን ዜጎችን በፖለቲካዊ እና ማህበራዊ አስተዳደር መሻሻል ውስጥ ማሳተፍ።"
+    },
+    "partenaires": {
+      "titre": "አጋሮቻችን",
+      "description": "የፓን-አፍሪካዊ ተልዕኳችንን የሚደግፉ ድርጅቶችን ይወቁ።"
+    },
+    "faq": {
+      "titre": "ተደጋጋሚ ጥያቄዎች",
+      "description": "በብዛት ለሚጠየቁ ጥያቄዎች መልሶችን ያግኙ።"
+    },
+    "contact": {
+      "titre": "ያግኙን",
+      "description": "ለማንኛውም ጥያቄ፣ አስተያየት ወይም የትብብር ሀሳብ።"
+    },
+    "meta_description": "AfricanS፣ አፍሪካውያን፣ የአፍሪካ ዝርያ ያላቸው ሰዎች፣ ብሔር እና ዘላቂ ልማት። የፓን-አፍሪካዊ መተግበሪያዎች ሥነ-ምህዳርን ያስሱ።"
+  },
+  "histoire": {
+    "titre": "የአፍሪካን ታሪክ ያውቃሉ?",
+    "texte": "የአፍሪካን የባህል ሀብት በሙሉ ያግኙ፦ ግዛቶችን፣ ባህሎችን፣ ብሔረሰቦችን፣ ተረቶችን እና ታሪኮችን እንዲሁም በእያንዳንዱ ባህል መካከል ያለውን ትስስር።",
+    "volets": {
+      "histoires": "ታሪኮች",
+      "ethnies": "ብሔረሰቦች",
+      "coutumes": "ልማዶች",
+      "alliances": "ትስስሮች"
+    }
+  },
+  "expert": {
+    "titre": "ባለሙያነትን ማሰባሰብ",
+    "texte": "የአፍሪካ ዜጋ ወይም የአፍሪካ ዝርያ ያለዎት ነዎት? ለአፍሪካ እና ለእርስዎ ለመሥራት ዝግጁ የሆኑ በሺዎች የሚቆጠሩ ባለሙያዎችን ያግኙ።",
+    "bouton": "ባለሙያዎችን ፈልግ",
+    "illustration_alt": "የሙያ መስኮች፦ ግብርና፣ ኢንፎርማቲክስ፣ መካኒክ፣ የእንስሳት እርባታ እና ሌሎችም"
+  },
+  "bienvenue": {
+    "entrer": "ወደ ማህበረሰቡ ግባ",
+    "titre_1": "አፍሪካውያን፣ የአፍሪካ ዝርያ ያላቸው፣",
+    "titre_2": "ብሔር እና ዘላቂ ልማት",
+    "defiler": "ወደ ታች ይሸብልሉ"
+  },
+  "fil": {
+    "titre_page": "የማህበረሰቡ ልጥፎች | AfricanS",
+    "filtres": {
+      "titre": "ማጣሪያዎች",
+      "tous": "ሁሉም",
+      "territoires": "የተጋሩ ግዛቶች",
+      "decouvertes": "የተጋሩ ግኝቶች",
+      "profils": "የተጋሩ መገለጫዎች",
+      "videos": "የተጋሩ ቪዲዮዎች",
+      "medias": "ሬዲዮ እና ቴሌቪዥን",
+      "avis": "የፍለጋ ማስታወቂያዎች"
+    },
+    "anonyme": "ስም-አልባ",
+    "un_membre": "አንድ አባል",
+    "lien_avis_copie": "የማስታወቂያው ሊንክ ተቀድቷል።",
+    "lien_copie": "ሊንኩ ወደ ቅንጥብ ሰሌዳ ተቀድቷል።",
+    "erreur_publications": "ልጥፎቹን መጫን አልተቻለም",
+    "erreur_creation": "በመፍጠር ላይ ስህተት ተፈጥሯል",
+    "publication_creee": "ልጥፉ ተፈጥሯል።",
+    "erreur_commentaire": "አስተያየቱን በመለጠፍ ላይ ስህተት ተፈጥሯል",
+    "partage": {
+      "territoire": {
+        "action": "ግዛት አጋርቷል"
+      },
+      "profil": {
+        "action": "መገለጫ አጋርቷል",
+        "badge": "መገለጫ"
+      },
+      "contribution": {
+        "action": "ልጥፍ አጋርቷል",
+        "badge": "ልጥፍ"
+      },
+      "video": {
+        "action": "ቪዲዮ አጋርቷል"
+      },
+      "elements": {
+        "secteur": {
+          "action": "የዕድል ዘርፍ አጋርቷል",
+          "badge": "ዘርፍ"
+        },
+        "recette": {
+          "action": "የምግብ አዘገጃጀት አጋርቷል",
+          "badge": "የምግብ አዘገጃጀት"
+        },
+        "site": {
+          "action": "የቱሪስት መስህብ አጋርቷል",
+          "badge": "መስህብ"
+        },
+        "personnalite": {
+          "action": "ታዋቂ ሰው አጋርቷል",
+          "badge": "ታዋቂ ሰው"
+        },
+        "decouverte": {
+          "action": "ግኝት አጋርቷል",
+          "badge": "ግኝት"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "የቴሌቪዥን ቻናል አጋርቷል",
+          "badge": "ቻናል"
+        },
+        "station_radio": {
+          "action": "የሬዲዮ ጣቢያ አጋርቷል",
+          "badge": "ጣቢያ"
+        },
+        "emission_tele": {
+          "action": "የቴሌቪዥን ፕሮግራም አጋርቷል",
+          "badge": "የቴሌቪዥን ፕሮግራም"
+        },
+        "emission_radio": {
+          "action": "የሬዲዮ ፕሮግራም አጋርቷል",
+          "badge": "የሬዲዮ ፕሮግራም"
+        },
+        "episode_tele": {
+          "action": "የቴሌቪዥን ክፍል አጋርቷል",
+          "badge": "የቴሌቪዥን ክፍል"
+        },
+        "episode_radio": {
+          "action": "የሬዲዮ ክፍል አጋርቷል",
+          "badge": "የሬዲዮ ክፍል"
+        },
+        "media": {
+          "action": "ሚዲያ አጋርቷል",
+          "badge": "ሚዲያ"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "ለእርስዎ",
+      "tendances": "በመታየት ላይ ያሉ"
+    },
+    "resultats": "{n} ውጤት | {n} ውጤት | {n} ውጤቶች",
+    "sur_publications": "ከ{total} ልጥፎች ውስጥ",
+    "erreur_titre": "የዜና ምግቡን መጫን አልተቻለም",
+    "vide": {
+      "aucun_resultat": "ለእነዚህ መስፈርቶች ምንም ውጤት የለም",
+      "titre": "የዜና ምግቡ ገና ባዶ ነው",
+      "essayer": "ሌላ ምድብ ወይም ሌላ ግዛት ይሞክሩ፣ ወይም ከመጀመሪያው ይጀምሩ።",
+      "texte": "የመድረኩ ሞጁሎች ልጥፎች እዚህ ይታያሉ።"
+    },
+    "reinitialiser_filtres": "ማጣሪያዎችን ዳግም አስጀምር",
+    "mot_cle": "ቁልፍ ቃል…",
+    "publications": "{n} ልጥፍ | {n} ልጥፍ | {n} ልጥፎች",
+    "comptes_sur": "ከተጫኑት {total} ልጥፎች ላይ የተቆጠሩ።",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "membres": "የሚተዋወቋቸው አባላት",
+    "expertise_validee": "የጸደቀ ባለሙያነት"
+  }
+}

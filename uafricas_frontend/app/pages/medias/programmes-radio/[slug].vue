@@ -207,7 +207,7 @@ const enCours = computed(
           </button>
 
           <!-- Signaler ce contenu (US7, FR-049) -->
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <MediaSignalerBouton
               type-media="episode_radio"
               :media-id="emission.id"
@@ -215,7 +215,7 @@ const enCours = computed(
               variante="pilule"
             />
           </span>
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <EngagementOffrirCadeauBouton
               type-objet="episode_radio"
               :objet-id="emission.id"

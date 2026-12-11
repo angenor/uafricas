@@ -283,3 +283,11 @@ Bugs préexistants repérés (hors i18n, NON corrigés, à proposer séparément
 - **Seed** : `pnpm i18n:seed` sème toute langue du bundle autre que `fr` (plus de liste figée). Toujours `ON CONFLICT DO NOTHING`.
 - **Chargement** : seul `fr` est embarqué d'emblée dans le plugin ; `en`, `es`, `pt` sont des imports dynamiques (`import.meta.glob` non eager) chargés par `chargerBundle` avant la création de l'instance (serveur et client, pour une hydratation identique) et lors d'un changement de langue. Sans cela, chaque langue ajoutée au bundle alourdissait le JS de toutes les pages d'environ 400 Ko.
 - **Formats** : `useFormatLocale` embarque les locales date-fns `es` et `pt`.
+
+## Annexe — arabe et langues africaines (017, branche `017-i18n-langues-africaines`)
+
+- **Langues** : migration `39c_i18n_langues_africaines.sql` — `ar` (arabe standard moderne, `rtl`), `ha` (haoussa), `am` (amharique), `zu` (zoulou), `yo` (yorouba), `mg` (malgache), `ig` (igbo), `wo` (wolof), `ln` (lingala), `ff` (fulfulde **du Niger** ; le code court s'impose car les dossiers n'admettent pas `ff-NE`, `Intl` reçoit `ff-Latn-NE`). Incluse avant `39b`.
+- **Traductions** : un glossaire par langue puis 5 lots de modules, rédigés sans relecture native, publiés directement (la plateforme n'est pas encore annoncée) ; corrections au back-office.
+- **Droite-à-gauche** : `<html dir="rtl">` en arabe ; 530 classes physiques de 220 fichiers publics converties en classes logiques (`ms-/me-/ps-/pe-`, `text-start/end`, `rounded-s/e/ss/se/es/ee`, `border-s/e`), rendu LTR identique. Les positions absolues `left-/right-` ne sont PAS converties (un `left-1/2 -translate-x-1/2` deviendrait décentré en RTL).
+- **Écritures** : Noto Sans Arabic et Noto Sans Ethiopic en polices de secours de `--font-af`, `--font-display`, `--font-body` ; téléchargées seulement si la page contient ces écritures (`unicode-range` de Google Fonts).
+- **Nombres** : l'arabe garde les chiffres latins (`ar-u-nu-latn`).

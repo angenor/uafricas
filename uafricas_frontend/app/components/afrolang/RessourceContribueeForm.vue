@@ -223,7 +223,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
               <label class="block text-xs font-medium text-gray-700 mb-1">{{ $t('afrolang.ressource_form.fichier') }} <span class="text-red-500">*</span></label>
               <input type="file"
                      accept=".pdf,.doc,.docx,.odt,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text"
-                     class="block w-full text-sm text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90 file:cursor-pointer"
+                     class="block w-full text-sm text-gray-700 file:me-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90 file:cursor-pointer"
                      @change="onFichierChange">
               <p v-if="fichier" class="text-xs text-gray-500 mt-1">{{ fichier.name }} ({{ $t('afrolang.ressources.taille.mo', { n: formaterNombre(fichier.size / (1024 * 1024), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }) }})</p>
             </div>
@@ -288,7 +288,7 @@ const onglets: { code: TypeRessourceContribuee; libelle: string; icone: string }
                       ? 'bg-custom-chocolat hover:bg-custom-chocolat/90'
                       : 'bg-gray-300 cursor-not-allowed'"
                     @click="soumettre">
-              <span v-if="chargement"><font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin mr-1" />{{ $t('commun.etats.envoi') }}</span>
+              <span v-if="chargement"><font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin me-1" />{{ $t('commun.etats.envoi') }}</span>
               <span v-else>{{ $t('afrolang.ressource_form.contribuer') }}</span>
             </button>
           </footer>

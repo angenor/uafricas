@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "ሁሉም ምድቦች",
+    "agriculture": "ግብርና",
+    "informatique": "ኮምፒውተር እና አይቲ",
+    "immobilier": "ሪል እስቴት",
+    "voitures": "መኪናዎች",
+    "electronique": "ኤሌክትሮኒክስ",
+    "formation": "ስልጠና"
+  },
+  "types": {
+    "vente": "ሽያጭ",
+    "troc": "ልውውጥ",
+    "don": "ስጦታ",
+    "association": "ማህበር",
+    "opportunite": "ዕድል",
+    "opportunite_investissement": "የኢንቨስትመንት ዕድል"
+  },
+  "devises": {
+    "xof": "CFA ፍራንክ",
+    "eur": "ዩሮ",
+    "ngn": "ናይራ",
+    "usd": "የአሜሪካ ዶላር"
+  },
+  "conditions": {
+    "neuf": "አዲስ",
+    "occasion": "ያገለገለ",
+    "reconditionne": "የታደሰ",
+    "non_applicable": "አይመለከትም"
+  },
+  "prix": {
+    "gratuit": "ነፃ"
+  },
+  "erreurs": {
+    "chargement_annonces": "ማስታወቂያዎችን በመጫን ላይ ስህተት ተፈጥሯል",
+    "reseau": "የአውታረ መረብ ስህተት",
+    "annonce_introuvable": "ማስታወቂያው አልተገኘም",
+    "creation_impossible": "መፍጠር አልተቻለም",
+    "publication": "በመለጠፍ ላይ ስህተት ተፈጥሯል",
+    "envoi_impossible": "መላክ አልተቻለም",
+    "contact_auteur": "ጸሐፊውን ማግኘት አልተቻለም",
+    "chargement_impossible": "መጫን አልተቻለም",
+    "chargement_mes_annonces": "ማስታወቂያዎችዎን በመጫን ላይ ስህተት ተፈጥሯል",
+    "modification_impossible": "ማስተካከል አልተቻለም",
+    "modification": "በማስተካከል ላይ ስህተት ተፈጥሯል",
+    "action_impossible": "እርምጃውን መውሰድ አልተቻለም",
+    "conclure": "እንደተጠናቀቀ ምልክት ማድረግ አልተቻለም",
+    "suppression_impossible": "መሰረዝ አልተቻለም",
+    "supprimer": "መሰረዝ አልተቻለም",
+    "retirer_photo": "ፎቶውን ማስወገድ አልተቻለም",
+    "ajouter_favori": "ወደ ተወዳጆች ማከል አልተቻለም",
+    "retirer_favori": "ከተወዳጆች ማስወገድ አልተቻለም",
+    "chargement_favoris": "ተወዳጆችን በመጫን ላይ ስህተት ተፈጥሯል"
+  },
+  "carte": {
+    "quantite_min": "ቢያንስ {n} ብዛት"
+  },
+  "fil": {
+    "publie": "{quand} ታትሟል",
+    "bandeau": "{type} በAfromarket ላይ",
+    "voir_annonce": "ማስታወቂያውን አሳይ",
+    "un_membre": "አንድ አባል",
+    "action": "ማስታወቂያ ለጥፏል",
+    "sans_contrepartie": "ያለ ገንዘብ ክፍያ"
+  },
+  "favori": {
+    "retirer": "ከተወዳጆች አስወግድ",
+    "ajouter": "ወደ ተወዳጆች አክል",
+    "en_favori": "በተወዳጆች ውስጥ"
+  },
+  "filtres": {
+    "titre": "ማጣሪያዎች",
+    "type_echange": "የልውውጥ ዓይነት",
+    "fourchette_prix_fcfa": "የዋጋ ክልል (FCFA)",
+    "min": "ዝቅተኛ",
+    "max": "ከፍተኛ",
+    "trier_par": "ደርድር በ",
+    "tri_recent": "በጣም የቅርብ ጊዜ",
+    "tri_prix_asc": "ዋጋ ከዝቅተኛ ወደ ከፍተኛ",
+    "tri_prix_desc": "ዋጋ ከከፍተኛ ወደ ዝቅተኛ",
+    "reinitialiser": "ማጣሪያዎችን ዳግም አስጀምር"
+  },
+  "hero": {
+    "titre_debut": "የአፍሪካ",
+    "titre_fin": "ገበያ",
+    "sous_titre": "በመላው አፍሪካ ያሉ ውድ ነገሮችን ያግኙ። ይግዙ፣ ይሽጡ፣ ይለዋወጡ።",
+    "recherche_placeholder": "ማስታወቂያ ፈልግ...",
+    "publier": "ማስታወቂያ ለጥፍ",
+    "annonces": "ማስታወቂያዎች"
+  },
+  "decouverte": {
+    "sous_titre": "የአፍሪካ እና የዳያስፖራዋ የገበያ ቦታ"
+  },
+  "presentation": {
+    "titre": "የአፍሪካ ገበያ",
+    "sous_titre": "የአፍሪካ እና የዳያስፖራዋ የትብብር ገበያ",
+    "intro_nom": "የአፍሪካ ገበያ",
+    "intro": "{nom} አፍሪካ፣ ዳያስፖራዋ እና የአፍሪካ ዝርያ ያላቸው ማህበረሰቦች {actions} የኦንላይን የገበያ ቦታ ነው። አምራቾችን፣ አነስተኛና መካከለኛ ኢንተርፕራይዞችን እና ገዢዎችን በቀጥታ በማገናኘት በአህጉሪቱ ውስጥም ሆነ ከተቀረው ዓለም ጋር ንግድን ያንቀሳቅሳል፤ የእኛን ምርቶች፣ ክህሎቶች እና ብራንዶችም ያጎላል።",
+    "intro_actions": "የሚገዙበት፣ የሚሸጡበት፣ የሚለዋወጡበት እና የሚረዳዱበት",
+    "ce_que_vous_pouvez_faire": "እዚህ ማድረግ የሚችሉት",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "ምርቶችን እና አገልግሎቶችን ይሽጡ",
+        "texte": "የሚያመርቱትን ወይም የሚያቀርቡትን ያሳዩ፣ እና መላውን ማህበረሰብ ይድረሱ።"
+      },
+      "echanger": {
+        "titre": "ይለዋወጡ",
+        "texte": "የግድ ገንዘብ ሳይጠቀሙ በአባላት መካከል ዕቃዎችን ይለዋወጡ።"
+      },
+      "donner": {
+        "titre": "ይስጡ እና ይቀበሉ",
+        "texte": "ዕቃዎችን ወይም ሀብቶችን ይስጡ፣ ወይም የሚፈልጉትን ድጋፍ ያግኙ።"
+      },
+      "opportunites": {
+        "titre": "ዕድሎችን ይጠቀሙ",
+        "texte": "በመላው አህጉር የንግድ ዕድሎችን ያግኙ እና አጋርነቶችን ይመሥርቱ።"
+      }
+    },
+    "outils_titre": "በእጅዎ ያሉ መሣሪያዎች",
+    "outils": {
+      "marche_dedie": "የተለየ ገበያ",
+      "catalogue": "ዝርዝር የምርት ካታሎግ",
+      "messagerie": "የተቀናጀ የመልዕክት አገልግሎት"
+    },
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "በአፍሪካ እና በዳያስፖራዋ መካከል ያለውን ንግድ ማሳደግ፣ የአህጉሪቱን ክህሎቶች ማጉላት፣ እና አነስተኛና መካከለኛ ኢንተርፕራይዞችን እና የአካባቢ ሥራ ፈጣሪዎችን መደገፍ።",
+    "compris": "ገብቶኛል"
+  },
+  "form": {
+    "type_annonce": "የማስታወቂያ ዓይነት",
+    "titre_placeholder": "ለምሳሌ: በጥሩ ሁኔታ ላይ ያለ የተራራ ብስክሌት",
+    "description_placeholder": "ዕቃውን፣ ሁኔታውን እና ጠቃሚ ዝርዝሮችን ይግለጹ…",
+    "categorie": "ምድብ",
+    "choisir_categorie": "ምድብ ይምረጡ",
+    "etat_article": "የዕቃው ሁኔታ",
+    "secteur": "የሥራ ዘርፍ",
+    "facultatif": "አማራጭ",
+    "aucun_secteur": "ምንም ዘርፍ የለም",
+    "secteur_autre": "ሌላ (ይግለጹ)…",
+    "preciser_secteur": "ዘርፉን ይግለጹ",
+    "secteur_placeholder": "ለምሳሌ: ማዕድን፣ ቱሪዝም…",
+    "prix": "ዋጋ",
+    "devise": "ምንዛሪ",
+    "prix_negociable": "ዋጋው ለድርድር ክፍት ነው",
+    "ville": "ከተማ",
+    "ville_placeholder": "ለምሳሌ: ዳካር",
+    "adresse_facultative": "አድራሻ (አማራጭ)",
+    "adresse_placeholder": "ሰፈር፣ መለያ ምልክት…",
+    "quantite": "ያለው ብዛት",
+    "territoires_cibles": "የታለሙ ግዛቶች",
+    "afrique": "አፍሪካ",
+    "hors_afrique": "ከአፍሪካ ውጭ",
+    "tout_deselectionner": "ሁሉንም አትምረጥ",
+    "toute_afrique": "መላው አፍሪካ",
+    "tout_hors_afrique": "ሁሉም ከአፍሪካ ውጭ",
+    "photos_actuelles": "የአሁኑ ፎቶዎች",
+    "principale": "ዋና",
+    "ajouter_photos": "ፎቶዎችን አክል",
+    "photos": "ፎቶዎች",
+    "photos_aide": "(JPEG/PNG/WebP፣ ቢበዛ 3 MB፣ በአጠቃላይ {n})",
+    "apercu": "ቅድመ እይታ",
+    "publiez_en_tant_que": "የሚለጥፉት እንደ",
+    "nom_propre": "በራሴ ስም",
+    "nom_propre_aide": "አድራሻው በጥያቄ ይገለጻል",
+    "entreprise": "በኩባንያ ስም",
+    "entreprise_aide": "አድራሻው ለሕዝብ ይታያል",
+    "nom_entreprise": "የኩባንያው ስም",
+    "nom_entreprise_placeholder": "ለምሳሌ: Sahel Distribution SARL",
+    "telephone": "ስልክ",
+    "email": "ኢሜይል",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "አድራሻ",
+    "adresse_entreprise_placeholder": "የኩባንያው አድራሻ",
+    "site_web": "ድረ-ገጽ ወይም የማህበራዊ ሚዲያ ገጽ",
+    "etapes": {
+      "annonce": "ማስታወቂያው",
+      "prix_lieu": "ዋጋ እና ቦታ",
+      "photos": "ፎቶዎች",
+      "vous": "እርስዎ"
+    },
+    "erreurs": {
+      "format": "ያልተፈቀደ ቅርጸት: {nom} (JPEG፣ PNG ወይም WebP ብቻ)።",
+      "taille": "ፎቶው በጣም ትልቅ ነው: {nom} (ቢበዛ 3 MB)።",
+      "max_photos": "በአንድ ማስታወቂያ ቢበዛ {n} ፎቶዎች።",
+      "retirer_photo": "ፎቶውን ማስወገድ አልተቻለም።",
+      "titre_court": "ርዕሱ ቢያንስ 3 ቁምፊዎች ሊኖሩት ይገባል።",
+      "description_courte": "መግለጫው ቢያንስ 10 ቁምፊዎች ሊኖሩት ይገባል።",
+      "categorie": "እባክዎ ምድብ ይምረጡ።",
+      "prix": "ለሽያጭ ከ0 በላይ የሆነ ዋጋ ያስፈልጋል።",
+      "photo_requise": "ቢያንስ አንድ ፎቶ ያስፈልጋል።",
+      "nom_entreprise": "የኩባንያው ስም ያስፈልጋል።",
+      "lien": "ሊንኩ በhttp:// ወይም በhttps:// መጀመር አለበት።",
+      "generique": "ስህተት ተፈጥሯል።"
+    }
+  },
+  "pagination": "ገጽ {page} / {total}",
+  "modale_sous_titre": "ሽያጭ፣ ልውውጥ፣ ስጦታ ወይም የኢንቨስትመንት ዕድል",
+  "etats": {
+    "publiee": "ታትሟል",
+    "conclue": "ተጠናቋል",
+    "suspendue": "ታግዷል",
+    "expiree": "ጊዜው አልፏል",
+    "brouillon": "ረቂቅ",
+    "en_attente": "በመጠባበቅ ላይ",
+    "supprimee": "ተሰርዟል"
+  },
+  "favoris": {
+    "titre": "ተወዳጆቼ",
+    "sous_titre": "ያስቀመጧቸው የAfromarket ማስታወቂያዎች።",
+    "vide_titre": "ምንም ተወዳጅ የለም",
+    "vide_texte": "ገበያውን ያስሱ እና ማስታወቂያዎችን ወደ ተወዳጆችዎ ያክሉ።",
+    "explorer": "ገበያውን አስስ",
+    "titre_page": "ተወዳጆቼ - የአፍሪካ ገበያ - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "ማስታወቂያዎቼ",
+    "sous_titre": "ማስታወቂያዎችዎን ያስተዳድሩ፦ ያርትዑ፣ እንደተጠናቀቀ ምልክት ያድርጉ ወይም ይሰርዙ።",
+    "vide_titre": "ምንም ማስታወቂያ የለም",
+    "vide_texte": "የመጀመሪያ ማስታወቂያዎን በአፍሪካ ገበያ ላይ ይለጥፉ።",
+    "marquer_conclue": "እንደተጠናቀቀ ምልክት አድርግ",
+    "modifier_titre": "ማስታወቂያውን አርትዕ",
+    "titre_page": "ማስታወቂያዎቼ - የአፍሪካ ገበያ - AfricanS",
+    "confirmer_conclure": "ይህ ማስታወቂያ እንደተጠናቀቀ ምልክት ይደረግበት? ከዚያ በኋላ ለሕዝብ አይታይም።",
+    "confirmer_supprimer": "ይህ ማስታወቂያ ሙሉ በሙሉ ይሰረዝ?"
+  },
+  "index": {
+    "titre_page": "Afromarket: የፓን-አፍሪካ የገበያ ቦታ | AfricanS",
+    "meta_description": "በመላው አፍሪካ የሽያጭ፣ የልውውጥ እና የስጦታ ማስታወቂያዎች፦ ግብርና፣ ኮምፒውተር፣ ሪል እስቴት እና ሌሎችም።",
+    "tri_recentes": "በጣም የቅርብ ጊዜዎቹ",
+    "sous_titre": "በመላው አህጉር ይግዙ፣ ይሽጡ፣ ይለዋወጡ እና ይረዳዱ",
+    "aide": "Afromarket ምንድን ነው?",
+    "rechercher": "ማስታወቂያ ፈልግ",
+    "recherche_placeholder": "ምርት፣ አገልግሎት፣ ቁልፍ ቃል…",
+    "annonces_mot": "ማስታወቂያ | ማስታወቂያ | ማስታወቂያዎች",
+    "filtres_actifs": "ምንም ማጣሪያ የለም | {n} ማጣሪያ | {n} ማጣሪያዎች",
+    "erreur_chargement": "ማስታወቂያዎችን መጫን አልተቻለም",
+    "page_precedente": "ቀዳሚ ገጽ",
+    "page_suivante": "ቀጣይ ገጽ",
+    "vide_titre": "ምንም ማስታወቂያ አልተገኘም",
+    "vide_texte": "ማጣሪያዎችዎን ለመቀየር ይሞክሩ፣ ወይም የመጀመሪያውን ማስታወቂያ ይለጥፉ።",
+    "fourchette_prix": "የዋጋ ክልል",
+    "mon_espace": "የእኔ ቦታ"
+  },
+  "detail": {
+    "annonce": "ማስታወቂያ",
+    "introuvable": "ማስታወቂያው አልተገኘም",
+    "introuvable_texte": "በጸሐፊው ተወግዶ ሊሆን ይችላል።",
+    "retour": "ወደ ማስታወቂያዎች ተመለስ",
+    "publie_le": "{date} ታትሟል",
+    "quantite_min": "ዝቅተኛ ብዛት: {n}",
+    "coordonnees": "የአስተዋዋቂው አድራሻ",
+    "site_web": "ድረ-ገጽ / ማህበራዊ ሚዲያ",
+    "annonceur": "አስተዋዋቂ",
+    "actions": "እርምጃዎች",
+    "votre_annonce": "ይህ የእርስዎ ማስታወቂያ ነው።",
+    "gerer": "ማስታወቂያዎቼን አስተዳድር",
+    "contacter_auteur": "ጸሐፊውን አግኝ",
+    "connexion_requise": "የዚህን ማስታወቂያ ጸሐፊ ለማግኘት እባክዎ ይግቡ።",
+    "contacter_annonceur": "አስተዋዋቂውን አግኝ",
+    "votre_message": "መልዕክትዎ",
+    "message_placeholder": "ሰላም፣ ማስታወቂያዎ ላይ ፍላጎት አለኝ…",
+    "non_specifie": "አልተገለጸም",
+    "message_requis": "እባክዎ መልዕክት ይጻፉ።",
+    "erreur_contact": "ጸሐፊውን ማግኘት አልተቻለም።",
+    "titre_page": "{titre} - የአፍሪካ ገበያ - AfricanS",
+    "badges": {
+      "telephone": "ስልክ",
+      "telephone_valide": "ስልክ ቁጥሩ በOTP ተረጋግጧል",
+      "telephone_invalide": "ስልክ ቁጥሩ አልተረጋገጠም",
+      "identite": "ማንነት",
+      "identite_valide": "የመታወቂያ ሰነዱ ተረጋግጧል",
+      "identite_invalide": "የመታወቂያ ሰነዱ አልተረጋገጠም",
+      "compte": "የተረጋገጠ መለያ",
+      "compte_valide": "መለያው በአስተዳደሩ ተረጋግጧል",
+      "compte_invalide": "መለያው በአስተዳደሩ አልተረጋገጠም"
+    }
+  }
+}

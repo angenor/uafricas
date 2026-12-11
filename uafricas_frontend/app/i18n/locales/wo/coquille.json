@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Seet ci lépp",
+    "placeholder": "Seetal ci AfricanS...",
+    "aria_terme": "Baat bi ngay seet",
+    "effacer_recherche": "Far seet bi",
+    "recentes": "Seet yu mujj yi",
+    "acces_rapide": "Jot gu gaaw",
+    "aucun_resultat": "Amul dara ci {terme}",
+    "essayer_autres": "Jéemal ak yeneen baat",
+    "naviguer": "wër",
+    "ouvrir": "ubbi",
+    "fermer": "tëj",
+    "capitale": "Péey :",
+    "categories": {
+      "evenements": "Xew-xew yi",
+      "marche": "Marse Afrig",
+      "bibliotheque": "Dencukaay téere",
+      "experts": "Boroom xam-xam yi",
+      "projets": "Porose yi",
+      "television": "Tele",
+      "radios": "Rajo yi",
+      "centres": "Béreb yu aada",
+      "formations": "Tàggat yi",
+      "sabbatiques": "Weccoo yu sabbatik",
+      "opportunites": "Ay jot ci Afrig",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Sama porofil",
+    "engagement": "Sama bokk",
+    "activites": "Samay jëf",
+    "amis": "Samay xarit",
+    "contributions": "Samay wàll",
+    "mes_supports": "Samay medya",
+    "invitations_medias": "Woote yu medya",
+    "propositions_medias": "Digal yu medya",
+    "recommandations": "Digle yi"
+  },
+  "nav": {
+    "fil": "Xibaar yi",
+    "activites": "Jëf yi",
+    "communaute": "Mbooloo",
+    "application": "Aplikaasiyoŋ African",
+    "aria_principale": "Wëru bu njëkk",
+    "route_non_rattachee": "Yoon wii lëkkaloogul ak dara ba leegi",
+    "replier": "Lempal aplikaasiyoŋi {univers}",
+    "deplier": "Tàllal aplikaasiyoŋi {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Aada ak boppu",
+      "description": "Gisal te màggal barewaayu aada ak boppu Afrig",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Nanu musal sunuy làkk"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Nanu aar sunuy aada yi gëna baax"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Nanu siiwal sunu Afrig"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Nanu woomle fii ak feneen ci sunu aada yu bare"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Ay jot",
+      "description": "Jàpp jot yi te jëf ci lu wóor ngir yokkute kontinaa bi",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Rëdd garabu askanam"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Gisaat ku nga réer"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Jëfandikoo xam-xam bu kawe"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Jox sa xam-xam ci liggéey bu ñu dul fey"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Marse bu Afrig gépp"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Njiiteef",
+      "description": "Siiwal njiiteef ju leer te am kilifteef ci Afrig",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Seetlu xalaat yu ñu jàpp ci Afrig"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Séddoo xalaat ak yoon ci mbiri yokkute"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Yégle walla sant ay jikko"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Tàggat ak xam-xam",
+      "description": "Tàggatu te yokk ay mën-mën yu bees ngir kontinaa bi",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Waajal ab xew-xew buy màggal Afrig ak yokkuteem"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Waxtaan ak ab dencukaay téere bu nit"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "May Afrigeen yi ak lekool yi ñu xool say siiwal"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, jàngale ci mbir yi gëna am solo"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Ay jëf ak porose",
+      "description": "Màggal jëf ak porose yiy yokk kontinaa bi"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Medya",
+      "description": "Topp xibaari medya ak aada yu kontinaa Afrig",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Sa misig ak ay wideyo yu taxaw ci Afrig, ci sa loxo"
+        },
+        "tele": {
+          "label": "Tele",
+          "description": "Tele buy liggéeyal booloo ak yokkuteg Afrig"
+        },
+        "radio": {
+          "label": "Rajo",
+          "description": "Rajo buy liggéeyal booloo ak yokkuteg Afrig"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Xeet : {type}"
+  },
+  "cartes": {
+    "decouvrir": "Gisal"
+  },
+  "carte_centre": {
+    "programmations": "{compte} xew-xew yu ñëwagul | {compte} xew-xew bu ñëwagul | {compte} xew-xew yu ñëwagul"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Yaw"
+  },
+  "carte_territoire": {
+    "drapeau": "Raaya, {nom}",
+    "contributions": "{n} wàll | {n} wàll | {n} wàll"
+  },
+  "modale_decouverte": {
+    "ecran": "Ekraŋ {i} ci {total}",
+    "compris": "Dégg naa"
+  },
+  "cours_prive": {
+    "protegee": "Ab kood bu kumpa moo koy aar",
+    "auteur_inconnu": "Bindkat bi xameesu ko",
+    "connexion": "Mi ngi dugg…",
+    "ouvrir_salle": "Ubbil sama néeg",
+    "modifier_code": "Soppil kood bi"
+  },
+  "etapes": {
+    "aria": "Tappaat {n} : {titre}",
+    "position": "Tappaat {n} ci {total}"
+  },
+  "interactions": {
+    "likes": "{nb} Bëgg naa | {nb} Bëgg naa | {nb} Bëgg naa",
+    "commentaires": "{nb} kàddu | {nb} kàddu | {nb} kàddu",
+    "partages": "{nb} séddoo | {nb} séddoo | {nb} séddoo"
+  },
+  "carte_salle": {
+    "live_en_cours": "Ci saa si leegi",
+    "non_demarree": "Tàmbaliguñu",
+    "fermee": "Néeg bi tëju na",
+    "suivre_live": "Toppal ci saa si",
+    "demarrer": "Tàmbalil"
+  },
+  "publication": {
+    "compte_verifie": "Kont bu ñu seetlu"
+  },
+  "signalement": {
+    "motif_requis": "Tànnal ab sabab.",
+    "motif": "Sababu yégle bi",
+    "precisions": "Leeral (warul)",
+    "precisions_placeholder": "Lu la ci xiir, ak fan lañu ko mën a gise."
+  },
+  "partage": {
+    "succes_texte": "Sa séddoo dina feeñ leegi ci xëtu Siiwal yi.",
+    "copie_impossible": "Mënunu duppi lëkkalekaay bi.",
+    "legende_trop_longue": "Leeral bi warul a ëpp {max} araf.",
+    "succes_titre": "Séddoo nga ko",
+    "ailleurs": "Séddool ci feneen",
+    "connexion_mur": "{lien} ngir séddoo it lii ci miiru mbooloo mi.",
+    "connectez_vous": "Duggal",
+    "legende": "Leeral (warul)",
+    "legende_placeholder": "Yokkal ab baat ngir àndal séddoo bi…",
+    "en_cours": "Mi ngi séddoo…"
+  },
+  "composeur": {
+    "titre": "Africanité bu bees",
+    "sous_titre": "Say xarit dinañu ko gis diirub {heures} waxtu, ba noppi mu far.",
+    "forme": "Melokaanu africanité bi",
+    "texte": "Mbind",
+    "image": "Nataal",
+    "apercu_vide": "Sa mbind dina feeñ fii",
+    "texte_placeholder": "Ay baat…",
+    "caracteres": "{n} / {max} araf",
+    "couleur_fond": "Kulóoru suuf si",
+    "couleur": "Kulóor {c}",
+    "choisir_image": "Tànnal ab nataal",
+    "choisir_video": "Tànnal wideyo bu gàtt",
+    "taille_mo": "{taille} Mo",
+    "video_aide": "Wideyo bu gàtt, 15 Mo lu ëpp. Platefoorm bi du ko wàññi.",
+    "legende": "Leeral",
+    "facultative": "Warul",
+    "publication": "Mi ngi siiwal…",
+    "trop_long": "Mbind mi dafa gudd lool ({n} araf, {max} lu ëpp)."
+  },
+  "visionneuse": {
+    "aria": "Africanité yu {nom}",
+    "il_y_a_minutes": "Am na {n} simili"
+  },
+  "barre": {
+    "rechercher": "Seetal ci AfricanS",
+    "rechercher_placeholder": "Seetal ci AfricanS…",
+    "mon_compte": "Sama kont",
+    "decouvrir": "Gisal AfricanS",
+    "administration": "Jiiteef"
+  },
+  "lateral": {
+    "attout": {
+      "label": "APLIKAASIYOŊ",
+      "description": "Aplikaasiyoŋ yépp yu platefoorm AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Léeb ak nettali yu cosaan"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Jàngal làkki kontinaa bi"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Xew-xew ak ndaje ci saa si"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Weccoo aada diggante Afrig ak ñi nekk bitim-réew"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Marse bu Afrig gépp"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Boroom xam-xam ak konsiltaŋ yu nekk bitim-réew"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Liggéey ak ay jot"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Porogaraami weccoo yu sabbatik"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Jumtukaay yu dijitaal ak teknolosi"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Tàggatu te yokk ay mën-mën yu bees"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Njiiteef ju leer te am kilifteef"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Medya ak xibaari kontinaa bi"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Ay xeltu ak startup yu Afrig"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Gisaatal say mbokk yoo réer"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Wërël sa garabu askan"
+        }
+      }
+    },
+    "engager": {
+      "label": "MAA NGI JËF",
+      "description": "Jëfal ci lu wóor ngir yokkute kontinaa bi",
+      "liens": {
+        "devenir_expert": {
+          "label": "Indi sama xam-xam",
+          "description": "Séddool say mën-mën ak kontinaa bi"
+        },
+        "financer_projet": {
+          "label": "Fexeel porose",
+          "description": "Jàppalel ay jëf yu am yaakaar"
+        },
+        "partager_innovation": {
+          "label": "Séddool ab xeltu",
+          "description": "Xamleel say xalaat yu bees"
+        },
+        "devenir_partenaire": {
+          "label": "Nekk àndandoo",
+          "description": "Bokkal ci sunu rezo àndandoo"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "REZO",
+      "description": "Jokkool ak ay boroom mën-mën ak ay jot",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Gisaat ab porofil",
+          "description": "Seetal ci biir cër yi"
+        },
+        "experts": {
+          "label": "Jëfandikoo xam-xam",
+          "description": "Gisal boroom xam-xam bi nga soxla"
+        },
+        "marche_africain": {
+          "label": "Ay jot",
+          "description": "Gisal li am"
+        }
+      }
+    },
+    "fermer": "Tëjal menu bu wet bi",
+    "ouvrir": "Ubbil menu bu wet bi",
+    "soumettre_alt": "Yónneel ab porose",
+    "soumettre": "YÓNNEEL AB POROSE"
+  },
+  "pied": {
+    "logo_alt": "Logo AfricanS",
+    "slogan": "Afrig, benn Nasiyoŋ ngir yokkute bu yàgg.",
+    "liens_rapides": "Lëkkalekaay yu gaaw",
+    "reseau": "AfricanS ci {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "Sunu Liggéey",
+    "gouvernance": "Njiiteef",
+    "partenaires": "Sunuy Àndandoo",
+    "faq": "FAQ",
+    "contact": "Jokkool ak nun",
+    "devenir_partenaire": "Nekk Àndandoo"
+  },
+  "notifications": {
+    "titre": "Xibaar yi",
+    "tout_lu": "Rëddal lépp ni lu ñu jàng",
+    "aucune": "Amul benn xibaar",
+    "voir_toutes": "Gis xibaar yépp"
+  },
+  "navbar": {
+    "mes_points": "Samay poñ",
+    "ouvrir_menu": "Ubbil menu bi",
+    "rechercher_raccourci": "Seetal (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Dalal",
+    "about": "Ci sunu mbir",
+    "login": "Dugg",
+    "register": "Binduwaal",
+    "dashboard": "Taabalu jiiteef",
+    "projets": "Porose yi",
+    "universite": "Iniwersite",
+    "inuda": "INUDA",
+    "facultes": "Fakilte yi",
+    "formations": "Tàggat yi",
+    "mon_espace": "Sama Béreb",
+    "gouvernance": "Njiiteef",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Dencukaay téere yi",
+    "actions": "Jëf yi",
+    "medias": "Medya",
+    "radios": "Rajo yi",
+    "radio": "Rajo",
+    "africans": "Africans",
+    "nationales": "Yu réew",
+    "tele": "Tele",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Weccoo yu Sabbatik",
+    "opportunite_afrique": "Ay jot ci Afrig",
+    "africain_afro_americain": "Afrocult",
+    "site": "Béreb bu Aada",
+    "programmation": "Porogaraam",
+    "centres": "Béreb yu aada",
+    "programmations": "Porogaraam",
+    "experts": "Boroom xam-xam yi",
+    "marche_africain": "Marse Afrig",
+    "financer_projet": "Fexeel ab Porose",
+    "soumettre_projet": "Yónneel ab Porose",
+    "evenements": "Xew-xew yi",
+    "forums": "Forom yi",
+    "codi_moi": "Codi-Moi",
+    "liste": "Lim",
+    "promotion_valeur": "Màggal Worma yi",
+    "devenir_partenaire": "Nekk Àndandoo",
+    "a_propos": "Ci sunu mbir",
+    "mission": "Sunu Liggéey",
+    "partenaires": "Sunuy Àndandoo",
+    "faq": "FAQ",
+    "contact": "Jokkoo",
+    "aria": "Yoon wi nga jaar"
+  },
+  "pdf": {
+    "titre": "Xool këyit bi",
+    "page_precedente": "Xët wi jiitu",
+    "page_suivante": "Xët wi topp",
+    "page": "Xët"
+  },
+  "texte_repliable": {
+    "voir_moins": "gis lu gëna tuuti",
+    "voir_plus": "gis yeneen"
+  },
+  "carte_afrique": {
+    "bulle": "{n} xalaat · bësal ngir gis | {n} xalaat · bësal ngir gis",
+    "aucun_avis": "Amul benn xalaat"
+  },
+  "editeur": {
+    "placeholder": "Tàmbalil a bind sa mbind..."
+  }
+}

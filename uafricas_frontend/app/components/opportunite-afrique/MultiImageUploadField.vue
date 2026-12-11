@@ -113,7 +113,7 @@ const definirCouverture = (index: number) => {
           </button>
           <button
             type="button"
-            class="ml-auto px-1.5 py-0.5 rounded bg-white/90 text-red-600 text-[10px] font-medium hover:bg-white"
+            class="ms-auto px-1.5 py-0.5 rounded bg-white/90 text-red-600 text-[10px] font-medium hover:bg-white"
             @click="retirer(i)"
           >
             {{ t('commun.actions.retirer') }}

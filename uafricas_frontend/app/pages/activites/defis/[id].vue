@@ -161,7 +161,7 @@ onMounted(async () => {
               </NuxtLink>
               <span class="shrink-0 text-[14px]/[1.4] tabular-nums text-af-corps">
                 <strong class="text-af-encre">{{ ligne.bonnes }}</strong> / {{ resultats.defi.nombre_epreuves }}
-                <span class="ml-2 text-af-atone">{{ duree(ligne.temps_total_ms) }}</span>
+                <span class="ms-2 text-af-atone">{{ duree(ligne.temps_total_ms) }}</span>
               </span>
             </li>
           </ol>

@@ -100,7 +100,7 @@ const envoyer = async () => {
           :maxlength="MESSAGE_MAX"
           :placeholder="t('media.contacter_support.placeholder')"
         />
-        <p class="mt-1 text-right text-[12px] text-af-atone-2">
+        <p class="mt-1 text-end text-[12px] text-af-atone-2">
           {{ message.trim().length }} / {{ MESSAGE_MAX }}
         </p>
       </div>

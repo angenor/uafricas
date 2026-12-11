@@ -285,8 +285,8 @@ onBeforeUnmount(() => {
           <div
             class="max-w-[80%] rounded-2xl px-3 py-2 text-sm"
             :class="estMoi(message.auteur_id)
-              ? 'bg-sky-600 text-white rounded-br-sm'
-              : 'bg-gray-700 text-gray-100 rounded-bl-sm'"
+              ? 'bg-sky-600 text-white rounded-ee-sm'
+              : 'bg-gray-700 text-gray-100 rounded-es-sm'"
           >
             <p
               v-if="!estMoi(message.auteur_id)"
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
               {{ nomAuteur(message) }}
             </p>
             <p class="wrap-break-word whitespace-pre-wrap">{{ message.contenu }}</p>
-            <p class="mt-0.5 text-right text-[10px] opacity-60">{{ heure(message.created_at) }}</p>
+            <p class="mt-0.5 text-end text-[10px] opacity-60">{{ heure(message.created_at) }}</p>
           </div>
         </div>
       </div>

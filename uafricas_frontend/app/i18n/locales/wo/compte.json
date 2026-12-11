@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Sama kont" },
+  "navigation": { "titre": "Sama kont", "aria": "Xët yu sama kont" },
+  "profil": {
+    "titre_page": "Sama porofil - AfricanS",
+    "voir_profil_public": "Xoolal sama porofil bu kenn mën a gis",
+    "changer_photo": "Soppil sama nataal",
+    "changer_photo_profil": "Soppil nataalu sama porofil",
+    "membre_depuis": "Cër la ca {date}",
+    "gerer_supports": "Saytul samay medya ({n})",
+    "proposer": "Digalal",
+    "informations": { "titre": "Xibaar yu ma moom" },
+    "localisation": { "titre": "Fi ma nekk ak li ma bëgg" },
+    "champs": {
+      "prenom": "Tur",
+      "nom": "Sant",
+      "email": "Imeel",
+      "telephone": "Telefon",
+      "genre": "Góor walla jigéen",
+      "date_naissance": "Taariixu juddu",
+      "fonction": "Liggéey",
+      "biographie": "Sama taariix",
+      "ville": "Dëkk",
+      "localite": "Gox / Kartiye",
+      "langue_preferee": "Làkk bi ma gëna bëgg"
+    },
+    "placeholders": {
+      "fonction": "Ml. : Defarkatu prograam, Jàngalekat…",
+      "biographie": "Waxal ci sa bopp…",
+      "ville": "Ml. : Abidjan, Ndakaaru…",
+      "localite": "Ml. : Cocody, Plateau…"
+    },
+    "genres": { "homme": "Góor", "femme": "Jigéen", "non_precise": "Waxuñu ko" },
+    "langues": { "fr": "Faranse", "en": "Àngale", "pt": "Portigee", "ar": "Araab", "sw": "Swahili" },
+    "etats": { "actif": "Mi ngi dox", "bloque": "Tëjees na" },
+    "africonnect": {
+      "trouvable": "Porofil bu ñu mën a gis",
+      "visible": "Sa porofil mën nañu ko gis ngir méngale",
+      "masque": "Sa porofil nëbbees na",
+      "actif": "Mi ngi dox",
+      "inactif": "Doxul",
+      "parcours": "Sama yoon",
+      "entrees": "amul benn yoon | {n} yoon | {n} yoon",
+      "gerer": "Saytul ko ci Africonnect"
+    },
+    "securite": {
+      "titre": "Kaaraange kont bi",
+      "informations": "Xibaaru kont bi",
+      "email_verifie": "Imeel bi seetlu nañu ko",
+      "date_inscription": "Taariixu bindu",
+      "derniere_connexion": "Dugg gu mujj",
+      "jamais": "Mukk",
+      "etat_compte": "Dayob kont bi",
+      "changer_mdp": "Soppil baatu jàll bi",
+      "mdp_actuel": "Baatu jàll bi fi nekk",
+      "mdp_nouveau": "Baatu jàll bu bees",
+      "mdp_confirmer": "Dëggalal baatu jàll bi"
+    },
+    "demandes": {
+      "soumettre": "Yónneel benn ñaan",
+      "soumettre_nouvelle": "Yónneel ñaan gu bees",
+      "en_attente": "Ngi xaar ñu dëggal ko",
+      "validee": "Ñaan gi dëggal nañu ko",
+      "rejetee": "Ñaan gi gàntees na",
+      "refusee": "Ñaan gi gàntees na",
+      "soumis_le": "Yónnee nañu ko {date}",
+      "motif_rejet": "Lu tax ñu gànt ko",
+      "motif_refus": "Lu tax ñu gànt ko"
+    },
+    "bibliotheque": {
+      "titre": "Dencukaay téere bu Nit",
+      "aucune": "Yónneegoo benn ñaan ngir bokk ci Dencukaay téere bu Nit.",
+      "fonction_declaree": "Liggéey bi nga wax",
+      "specialites": "Xam-xam yu leer"
+    },
+    "expertise": {
+      "titre": "Sama xam-xam",
+      "aucune": "Yónneegoo benn ñaan ngir nekk boroom xam-xam.",
+      "apporter": "Indil sama xam-xam",
+      "voir_fiche": "Xoolal sama kayitu boroom xam-xam",
+      "domaine": "Wàll",
+      "annees_experience": "Ati mbaax"
+    },
+    "echanges": {
+      "titre": "Samay porojeu weccoo",
+      "intro": "Saytul ñaan yi nga jot te tànn ki mujj ci benn porojeu bu nekk."
+    },
+    "evenements": {
+      "titre": "Samay xew-xew",
+      "intro": "Saytul say xew-xew : soppil leen, far leen, xool ñi bindu te tàmbali say wone ci saa si."
+    },
+    "supports": {
+      "titre": "Samay medya",
+      "invitations": "Woote",
+      "intro": "Kanaal yi ak rajo yi nga moom : tabaxal seen porogaraam, àtte xalaat yi ak ñaanu animasioŋ yi nga jot, te saytu sa ekip."
+    },
+    "menu": {
+      "aria": "Wàllu sama kont",
+      "groupes": { "compte": "Sama kont", "demandes": "Samay ñaan", "anime": "Li may jiite" },
+      "informations": "Xibaar",
+      "localisation": "Fi ma nekk",
+      "securite": "Kaaraange",
+      "bibliotheque": "Dencukaay téere",
+      "expertise": "Xam-xam",
+      "africonnect": "Africonnect",
+      "mes_supports": "Samay medya",
+      "mes_evenements": "Samay xew-xew",
+      "mes_echanges": "Samay weccoo",
+      "mes_points": "Samay poñ"
+    }
+  },
+  "contributions": {
+    "titre_page": "Samay wàll | AfricanS",
+    "titre": "Samay wàll",
+    "sous_titre": "Topptoyal dayob say ndigal ci kayitu réew yu Afripulse",
+    "voir_territoires": "Xoolal réew yi",
+    "decouvrir_territoires": "Xamal réew yi",
+    "decompte": "{n} wàll | {n} wàll | {n} wàll",
+    "decompte_filtre": "{n} wàll (tànnees) | {n} wàll (tànnees) | {n} wàll (tànnees)",
+    "vide": "Amagul benn wàll",
+    "vide_filtre": "Amul benn wàll bu dëppoo",
+    "vide_aide": "Yokkal benn kayitu réew : togg, bérab, nit ku siiw, xam-xam bu jëfandikoo…",
+    "soumise_le": "Yónnee nañu ko {date}",
+    "traitee_le": "Saytu nañu ko {date}",
+    "motif": "Lu tax :",
+    "filtres": "Tànn",
+    "etat": "Dayo",
+    "type": "Xeet",
+    "tous_etats": "Dayo yépp",
+    "tous_types": "Xeet yépp",
+    "comment_titre": "Naka lay doxe",
+    "comment_texte": "Benn ndawu ndiiwaan dina seet ndigal gu nekk balaa ñu koy siiwal. Benn wàll {obsolete} beneen soppi ci benn lëf bi moo ko jiitu : digalaatal ko ci kayit bi.",
+    "comment_obsolete": "bu weesu",
+    "etats": {
+      "approuvee": "Nangu nañu ko",
+      "refusee": "Gàntees na",
+      "obsolete": "Weesu na",
+      "obsolete_retiree": "Weesu na / Dindees na"
+    },
+    "types_objet": {
+      "fiche_pays": "Kayitu réew bu bees",
+      "site_touristique": "Bérab bu ñuy seetsi",
+      "secteur_developpement": "Wàllu yoon",
+      "personnalite_connue": "Nit ku siiw",
+      "savoir_pratique": "Xam-xam bu jëfandikoo",
+      "recommandation_visiteur": "Ndigal",
+      "photo_visiteur": "Nataal",
+      "recette_culinaire": "Togg"
+    },
+    "types_contribution": { "ajout": "Yokk", "modification": "Soppi", "suppression": "Far" }
+  },
+  "recommandations": {
+    "titre_page": "Ndigalu andandookat | AfricanS",
+    "fil": "Ndigal",
+    "titre": "Samay ndigalu andandookat",
+    "intro": "Digal nañu la ngir nga ànd ak yenn néegu Afrolang. Nanguwal walla gàntal ndigal gu nekk.",
+    "vide": "Amul benn ndigal bu ñu wone.",
+    "filtres": { "acceptees": "Nangu nañu ko", "refusees": "Gàntees na", "retirees": "Dindees na" }
+  }
+}

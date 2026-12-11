@@ -169,7 +169,7 @@ function soumettreInscription() {
           <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-calendar-days" class="size-6" />
             {{ t('centres.detail.programmation') }}
-            <AfricansEtiquette class="ml-1">{{ programmationsTriees.length }}</AfricansEtiquette>
+            <AfricansEtiquette class="ms-1">{{ programmationsTriees.length }}</AfricansEtiquette>
           </h2>
 
           <div v-if="programmationsTriees.length" class="grid gap-5 sm:grid-cols-2">

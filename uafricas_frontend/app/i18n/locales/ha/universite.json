@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Cibiyar jami'a don ci gaban Afirka",
+    "intro": "{nom} yana sauƙaƙa samun ingantaccen ilimin jami'a ga dukan 'yan Afirka, a duk inda suke a duniya. Cibiyar tana yaɗa {formations} kan muhimman batutuwa don ci gaban nahiyar da ƙarfafa shugabancinta.",
+    "formations_masse": "horo na jama'a masu yawa",
+    "vision_titre": "Hangenmu",
+    "vision_texte": "Zama abin koyi a ilimin intanet a Afirka, ta hanyar gina gada tsakanin mafi kyawun cibiyoyin ilimi na nahiyar da ɗaliban 'yan ƙasashen waje.",
+    "valeurs_titre": "Ɗabi'unmu",
+    "valeurs": {
+      "excellence": "Ƙwarewar ilimi",
+      "accessibilite": "Samuwa ga kowa da haɗa kowa",
+      "innovation": "Sabbin dabarun koyarwa",
+      "collaboration": "Haɗin gwiwar Afirka baki ɗaya",
+      "durable": "Ci gaba mai ɗorewa",
+      "integrite": "Gaskiya da bayyana komai"
+    },
+    "impact_titre": "Tasirinmu",
+    "impact_texte": "Ba dubban ɗalibai damar samun ingantaccen ilimi, don haka a ba da gudummawa ga bunƙasa ƙwarewa da sauyin fasahar zamani a Afirka."
+  },
+  "presentation": {
+    "sous_titre": "Jami'ar intanet don hidimar ci gaban Afirka",
+    "intro": "{nom} jami'a ce ta intanet ta Afirka baki ɗaya da ke sanya horo {portee}. Tana yaɗa darussa, shirye-shirye da tarukan bita a babban mataki, waɗanda aka tsara don manyan ƙalubalen nahiyar, don ƙarfafa ƙwarewar 'yan ƙasa, ƙwararru da ƙungiyoyi: da kuma buɗe ingantattun damarmakin aiki da nasara.",
+    "portee": "a hannun kowa",
+    "que_faire": "Abin da za ku iya yi a nan",
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Bunƙasa ƙwarewa sosai a Afirka, inganta damar samun aiki da nagarta, da ƙarfafa iyawar ƙungiyoyin Afirka.",
+    "compris": "Na fahimta",
+    "fonctionnalites": {
+      "former_titre": "Ku yi horo a intanet",
+      "former_texte": "Darussa da aka tsara cikin babi da darasi, bisa saurinku, tare da bin diddigin ci gaba.",
+      "competences_titre": "Ƙara ƙwarewa",
+      "competences_texte": "Shugabanci, ƙirƙira, AI, kasuwanci, ci gaban tattalin arziki da zamantakewa."
+    },
+    "outils": {
+      "elearning": "Dandalin koyo ta intanet",
+      "inscription": "Rajista a horo",
+      "suivi": "Bin diddigin ci gaba"
+    }
+  },
+  "formation": {
+    "type_defaut": "Horo",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Taron bita",
+      "concertation": "Shawarwari",
+      "grand_public": "Horo ga jama'a"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Rajista a buɗe",
+      "complet": "Ya cika",
+      "en_cours": "Yana gudana",
+      "termine": "An gama",
+      "annule": "An soke",
+      "programme": "An tsara",
+      "suspendu": "An dakatar"
+    },
+    "prochainement": "Nan ba da jimawa ba",
+    "formats": {
+      "en_ligne": "A intanet",
+      "presentiel": "Ido da ido",
+      "hybride": "Gauraye"
+    },
+    "formateur": "Mai horarwa",
+    "debut": "Farawa",
+    "places": "Gurabe",
+    "inscrits_sur": "{inscrits}/{places} sun yi rajista"
+  },
+  "filtres": {
+    "titre": "Tace horo",
+    "type": "Nau'in horo",
+    "statut": "Matsayi",
+    "reinitialiser": "Sake saita matattara"
+  },
+  "faculte": {
+    "ecole_partenaire": "Makarantar abokin hulɗa",
+    "licences": "babu digiri na farko | digiri na farko {n} | digiri na farko {n}",
+    "masters": "babu digiri na biyu | digiri na biyu {n} | digiri na biyu {n}",
+    "doctorats": "babu digirin digirgir | digirin digirgir {n} | digirin digirgir {n}",
+    "certificats": "babu takardar shaida | takardar shaida {n} | takardun shaida {n}",
+    "interesses": "mai sha'awa {n} | mai sha'awa {n} | masu sha'awa {n}",
+    "manifester_interet": "Nuna sha'awata",
+    "erreur_chargement": "Ba a iya loda wannan tsangaya a yanzu ba.",
+    "meta_titre": "Tsangaya | Muniversa",
+    "libelle": "Tsangaya",
+    "programmes": {
+      "licences": "Digiri na farko",
+      "masters": "Digiri na biyu",
+      "doctorats": "Digirin digirgir",
+      "certificats": "Takardun shaida"
+    },
+    "non_chargee": "Ba a iya loda wannan tsangaya ba",
+    "introuvable": "Ba a sami tsangayar ba",
+    "introuvable_texte": "Tsangayar da kuke nema babu ita ko ba abokiyar hulɗa ba ce kuma.",
+    "retour": "Koma tsangayoyi",
+    "a_propos": "Game da",
+    "programmes_proposes": "Shirye-shiryen da ake bayarwa",
+    "points_forts": "Abubuwan ƙarfi",
+    "domaines": "Fannonin karatu",
+    "site": "Shafin intanet na cibiyar",
+    "conditions": "Sharuɗɗan shiga",
+    "diplome_minimum": "Mafi ƙarancin takardar shaida",
+    "langues_enseignement": "Harsunan koyarwa",
+    "frais_annuels": "Kuɗin shekara",
+    "frais_fourchette": "{min} zuwa {max} FCFA",
+    "bourses": "Akwai yiwuwar tallafin karatu",
+    "periodes": "Lokutan rajista",
+    "effectifs": "Yawan ɗalibai",
+    "inscrits_total": "Jimillar masu rajista",
+    "cette_annee": "Wannan shekara",
+    "candidater": "Nema"
+  },
+  "curriculum": {
+    "duree_h_min": "awa {h} minti {m}",
+    "titre": "Tsarin horon",
+    "chapitres": "babu babi | babi {n} | babi {n}",
+    "lecons": "babu darasi | darasi {n} | darussa {n}",
+    "vide": "Cikakken tsarin wannan horon zai samu nan ba da jimawa ba.",
+    "ma_progression": "Ci gabana",
+    "progression": "darussa {faites}/{total} · {pct} %",
+    "reserve_titre": "Abun ciki na masu rajista kaɗai",
+    "reserve_texte": "Ku yi rajista kyauta don samun bidiyoyi, kayan koyarwa da kayan koyo na kowane darasi.",
+    "inscrire_acceder": "Yi rajista don shiga",
+    "chapitre_n": "Babi na {n}.",
+    "document": "Takarda",
+    "video_lecon": "Bidiyon darasin",
+    "telecharger_document": "Sauke takardar",
+    "lecon_terminee": "An gama darasin",
+    "marquer_terminee": "Alamta a matsayin an gama"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: Cibiyar jami'a don ci gaban Afirka | AfricanS",
+    "meta_description": "Yaɗa horo ga jama'a masu yawa kan batutuwan ci gaba da shugabanci a Afirka.",
+    "sections": {
+      "facultes_titre": "Tsangayoyi",
+      "facultes_description": "Ku gano tsangayoyin abokan hulɗarmu da shirye-shiryensu na ƙwarai.",
+      "facultes_action": "Binciki tsangayoyi",
+      "formations_titre": "Horo",
+      "formations_description": "MOOC, tarukan bita da shawarwari don bunƙasa ƙwarewarku."
+    },
+    "voir_formations": "Duba horo",
+    "aide": "Mene ne Muniversa?",
+    "a_venir": "Horo masu zuwa",
+    "inscrits": "mai rajista {n} | mai rajista {n} | masu rajista {n}",
+    "aucune_titre": "Babu horo mai zuwa a yanzu",
+    "aucune_texte": "Zamomi na gaba za su bayyana a nan da zarar an buɗe su.",
+    "stats": {
+      "titre": "Ƙididdiga",
+      "facultes": "Tsangayoyin abokan hulɗa",
+      "formations": "Horo da ake da su",
+      "apprenants": "Ɗaliban da suka yi rajista",
+      "territoires": "Yankunan da aka wakilta"
+    }
+  },
+  "formations": {
+    "titre": "Horo da ake da su",
+    "sous_titre": "MOOC, CLOM, tarukan bita da shawarwari don bunƙasa ƙwarewarku",
+    "compteur": "babu horo | horo {n} | horo {n}",
+    "rechercher": "Bincika horo",
+    "recherche_placeholder": "Take, mai jawabi, kalmar maɓalli…",
+    "trier_par": "Jera ta",
+    "aucune_critere": "Babu horon da ya dace da sharuɗɗanku",
+    "aucune_programmee": "Babu horon da aka tsara a yanzu",
+    "filtres": "Matattara",
+    "aussi": "Har ila yau a Muniversa",
+    "mon_espace": "Wurina",
+    "africalive": "Africalive",
+    "inscription_titre": "Yi rajista a horon",
+    "inscription_confirmer": "Kuna son yin rajista a {titre}.",
+    "inscription_en_cours": "Ana rajista…",
+    "meta_titre": "Horo | Muniversa",
+    "inscription_reussie": "Rajista ta yi nasara!",
+    "inscription_erreur": "Kuskure yayin rajista. Ku tabbatar kun shiga."
+  },
+  "detail": {
+    "introuvable_titre": "Ba a sami horon ba",
+    "introuvable_texte": "Wannan horon babu shi ko ba a bayar da shi kuma.",
+    "retour": "Koma horo",
+    "objectif": "Manufa",
+    "objectif_vide": "Za a bayyana manufofin wannan horon nan ba da jimawa ba.",
+    "presentation": "Gabatarwa",
+    "prerequis": "Abubuwan da ake buƙata kafin",
+    "intervenants": "Masu jawabi",
+    "responsable": "Shugaban horon",
+    "autres_intervenants": "Za a iya sanar da wasu masu jawabi kafin farawa.",
+    "inscription": "Rajista",
+    "acces_en_ligne": "Shiga ta intanet",
+    "inscrit": "Kun yi rajista",
+    "fin": "Ƙarshe",
+    "format": "Tsari",
+    "ville": "Birni",
+    "certifiante": "Tana ba da takardar shaida",
+    "evaluation_finale": "Jarrabawar ƙarshe"
+  },
+  "facultes": {
+    "meta_titre": "Tsangayoyin abokan hulɗa | Muniversa",
+    "titre": "Tsangayoyin abokan hulɗarmu",
+    "sous_titre": "Tsangayoyin da ke aiki tare da Muniversa don nasararku a karatu",
+    "compteur": "babu tsangaya | tsangaya {n} | tsangayoyi {n}",
+    "inscriptions_fermees": "An rufe rajista",
+    "aucune": "Babu tsangayar abokin hulɗa a yanzu",
+    "aucune_critere": "Babu tsangayar da ta dace da sharuɗɗanku",
+    "recherche_placeholder": "Suna, gajeren suna, fanni…",
+    "domaine": "Fannin karatu",
+    "tous_domaines": "Duk fannoni",
+    "type_etablissement": "Nau'in cibiya",
+    "tous_types": "Duk nau'o'i",
+    "public": "Ta gwamnati",
+    "prive": "Ta kai",
+    "ouvertes_uniquement": "Rajista a buɗe kaɗai",
+    "interet_pour": "Kuna nuna sha'awarku ga {titre}.",
+    "candidature_fermee": "Ba a buɗe neman shiga ta intanet ba tukuna. Kafin nan, ku tuntuɓi cibiyar abokin hulɗa kai tsaye.",
+    "erreur_liste": "Kuskure yayin loda tsangayoyi",
+    "erreur_introuvable": "Ba a sami tsangayar ba",
+    "erreur_detail": "Kuskure yayin loda tsangayar"
+  },
+  "mon_espace": {
+    "titre": "Wurina na INUDA",
+    "sous_titre": "Ku bi diddigin tafiyarku ta horo",
+    "mes_inscriptions": "Rajistocina",
+    "gerer": "Ku sarrafa horonku kuma ku bi diddigin ci gabanku",
+    "retour": "Koma INUDA",
+    "stats": {
+      "suivies": "Horon da ake bi",
+      "terminees": "An gama"
+    },
+    "statuts": {
+      "en_cours": "Yana gudana",
+      "terminee": "An gama",
+      "non_commencee": "Ba a fara ba"
+    },
+    "demo_titre": "Yanayin nunawa",
+    "demo_texte": "Wannan shafi yana nuna bayanan misali. Ku shiga don ganin ainihin rajistocinku da bin diddigin ci gabanku.",
+    "recherche_placeholder": "Bincika horo...",
+    "tous_statuts": "Duk matsayi",
+    "progression": "Ci gaba",
+    "inscrit_le": "An yi rajista ranar {date}",
+    "heures_estimees": "kimanin awa {n}",
+    "certificat": "Takardar shaida",
+    "aucune": "Ba a sami rajista ba",
+    "decouvrir": "Gano horo",
+    "meta_titre": "Wurina - INUDA",
+    "fil_universite": "Jami'a",
+    "fil_mon_espace": "Wurina"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Mene ne BadGoodhabits?",
+      "erreur_chargement": "Ba a iya loda gudummawa ba",
+      "feliciter": "Taya murna",
+      "gravite": "Tsanani",
+      "impact": "Tasiri",
+      "impact_niveau": "Tasiri {niveau}",
+      "meta_description": "Fallasa munanan ɗabi'u da taya murna kan ayyuka nagari.",
+      "meta_titre": "BadGoodhabits: Shugabancin 'yan ƙasa | AfricanS",
+      "preuve": "Shaida",
+      "sous_titre": "Fallasa munanan ɗabi'u da taya murna kan ayyuka nagari",
+      "vide": "Gudummawar da aka wallafa za su bayyana a nan."
+    },
+    "compteurs": {
+      "felicitations": "taya murna {n} | taya murna {n} | taya murna {n}",
+      "likes": "ina so {n} | ina so {n} | ina so {n}",
+      "soutiens": "goyon baya {n} | goyon baya {n} | goyon baya {n}"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Ku gina tarin kyawawan ɗabi'u da za a iya maimaitawa.",
+            "titre": "Adana shirye-shirye"
+          },
+          "partager": {
+            "texte": "Ku yaɗa gudummawa a bangon al'umma don a san su.",
+            "titre": "Raba sosai"
+          },
+          "signaler": {
+            "texte": "Ku rubuta munanan ɗabi'u tare da shaida (hotuna, takardun PDF).",
+            "titre": "Bayar da rahoton abin da ke cutarwa"
+          },
+          "valoriser": {
+            "texte": "Ku haskaka shirye-shirye abin koyi masu ƙarfafa gwiwa.",
+            "titre": "Daraja mafi kyau"
+          }
+        },
+        "intro": "Ayyukanmu na yau da kullum suna gina Afirka ta gobe. {marque} wuri ne na 'yan ƙasa don {bonnes} da {nuit} ga amfanin jama'a, bisa hujjoji da za a iya tabbatarwa: don mu raya tare ɗaukar nauyi, bayyana komai da shigar 'yan ƙasa cikin al'amura.",
+        "intro_bonnes": "haskaka kyawawan ɗabi'u",
+        "intro_nuit": "bayar da rahoton abin da ke cutarwa",
+        "objectif": "Ƙarfafa kishin ƙasa da sanin nauyi, inganta bayyana komai da ba da lissafi, da yaɗa misalai nagari da ke ƙarfafa mutane da yawa.",
+        "outils": {
+          "gravite": "Tsanani & tasiri",
+          "partage": "Rabawa ga al'umma",
+          "photos": "Hotuna & takardu (PDF)",
+          "signalements": "Rahotanni tare da shaida"
+        },
+        "sous_titre": "Fallasa abin da ke cutarwa, taya murna kan abin da ke ƙarfafawa"
+      },
+      "commun": {
+        "faire": "Abin da za ku iya yi a nan",
+        "notre_objectif": "Manufarmu",
+        "outils": "Kayan aikin da ke hannunku"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Ku tsara kowane bincike kashi biyu: son zuciya da gaskiya.",
+            "titre": "Wallafa tantancewa"
+          },
+          "reagir": {
+            "texte": "Ku nuna ina so ga kashi-kashi, ku mayar da martani da emoji kuma ku bayar da rahoton abun ciki na yaudara.",
+            "titre": "Mayar da martani & bayar da rahoto"
+          },
+          "sources": {
+            "texte": "Ku nuna asalin tushe kuma ku haɗa shaida (hoto ko PDF).",
+            "titre": "Komawa tushe"
+          },
+          "verifier": {
+            "texte": "Ku tantance labarai, hotuna, bidiyoyi da jita-jita, tare da wasu.",
+            "titre": "Tantancewa tare"
+          }
+        },
+        "intro": "A intanet, ra'ayoyi marasa tushe da labaran ƙarya da yawa suna yawo game da Afirka. {marque} wuri ne inda ake tantance abubuwan da ke yawo {ensemble}, labarai, hotuna, bidiyoyi, jita-jita, don bambance gaskiya da ƙarya da kuma ba da labarin Afirka {fiable}.",
+        "intro_ensemble": "tare",
+        "intro_fiable": "amintacciya, mai daidaito kuma tabbatacciya",
+        "objectif": "Rage yaɗuwar labaran ƙarya da ra'ayoyin wariya game da Afirka, ƙarfafa tunani mai zurfi na kowa da nuna hoton nahiyar da ya fi dacewa.",
+        "outils": {
+          "collaborative": "Tantancewa tare",
+          "reactions": "Martani & rahoto",
+          "sources": "Tushe & shaida",
+          "volets": "Kashi son zuciya / gaskiya"
+        },
+        "sous_titre": "Tantance labarai da kare gaskiya game da Afirka"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Ku haɗa ra'ayinku da wani maudu'i: shugabanci, ilimi, lafiya, muhalli…",
+            "titre": "Mai da hankali kan wani batu"
+          },
+          "diffuser": {
+            "texte": "Ku raba shawarwarin da suka ƙarfafa ku a bangon al'umma.",
+            "titre": "Yaɗa wa al'umma"
+          },
+          "explorer": {
+            "texte": "Ku duba kuma ku tace ra'ayoyin al'umma ta maudu'i da yanki.",
+            "titre": "Binciki shawarwari"
+          },
+          "proposer": {
+            "texte": "Ku wallafa shawara mai tsari: manufa, hanyoyin aiwatarwa da masu amfana.",
+            "titre": "Gabatar da ra'ayi"
+          }
+        },
+        "intro": "Afirka tana cike da ra'ayoyi da baiwa. {marque} ɗakin gwaji ne na hikimar jama'a: wuri inda ake haɗa ra'ayoyi, ƙwarewa da gogewa don tunanin, tare, {reponses} ga ƙalubalen nahiyar, zuriyar Afirka da 'yan ƙasashen waje.",
+        "intro_reponses": "amsoshi na zahiri",
+        "objectif": "Fito da sabbin mafita don ci gaban Afirka, faɗaɗa shigar 'yan ƙasa cikin manyan tattaunawa da kusantar da ƙwararru, cibiyoyi da 'yan ƙasa.",
+        "outils": {
+          "categories": "Rukunan maudu'i",
+          "partage": "Rabawa ga al'umma",
+          "recherche": "Bincike & matattara",
+          "structurees": "Shawarwari masu tsari"
+        },
+        "sous_titre": "Ɗakin gwaji na hikimar jama'a don Afirka"
+      }
+    },
+    "erreurs": {
+      "chargement": "Kuskure yayin lodawa",
+      "inconnue": "Kuskuren da ba a sani ba",
+      "partage": "Kuskure yayin rabawa.",
+      "reaction": "Kuskure yayin mayar da martani",
+      "signalement": "Kuskure yayin bayar da rahoto"
+    },
+    "factcheck": {
+      "aide": "Mene ne Factcheck?",
+      "meta_description": "Tantance tare ra'ayoyi marasa tushe da labaran ƙarya da ke yawo game da Afirka.",
+      "meta_titre": "Factcheck: Shugabancin 'yan ƙasa | AfricanS",
+      "prejuge": "Son zuciya",
+      "preuve_pdf": "Shaida (PDF)",
+      "preuve_photo": "Duba shaida (hoto)",
+      "publier": "Wallafa factcheck",
+      "realite": "Gaskiya",
+      "sans_preuve": "Babu shaida",
+      "sources": "Tushe",
+      "sous_titre": "Tantance ra'ayoyi marasa tushe game da Afirka",
+      "type": {
+        "adage_legende": "Karin magana / Tatsuniya",
+        "fait_vecu": "Abin da aka gani ko aka fuskanta",
+        "on_dit": "Ana cewa / an ji"
+      },
+      "vide": "Tantancewar da aka wallafa za su bayyana a nan."
+    },
+    "filtres": {
+      "titre": "Matattara",
+      "tous_territoires": "Duk yankuna",
+      "verifies_uniquement": "Waɗanda aka tabbatar kaɗai"
+    },
+    "ideaforces": {
+      "aide": "Mene ne Ideaforces?",
+      "aucune": "Ba a sami ra'ayi ba",
+      "meta_description": "Raba ra'ayoyi da hanyoyi kan batutuwan ci gaban nahiyar.",
+      "meta_titre": "Ideaforces: Shugabancin 'yan ƙasa | AfricanS",
+      "objectif": "Manufa",
+      "proposer": "Gabatar da ra'ayi",
+      "sous_titre": "Raba ra'ayoyi da hanyoyi kan batutuwan ci gaba",
+      "vide": "Shawarwarin da aka wallafa za su bayyana a nan."
+    },
+    "index": {
+      "aucune": "Babu gudummawa a yanzu",
+      "contributions": "Gudummawa",
+      "dernieres": "Sabbin gudummawa",
+      "espaces": {
+        "badhabits": "Bayar da rahoton munanan ɗabi'u da halaye masu cutarwa.",
+        "factcheck": "Tantance hujjoji da yaƙi da labaran ƙarya.",
+        "ideaforces": "Gabatar da ra'ayoyi da ƙarfi nagari don Afirka."
+      },
+      "espaces_titre": "Wurare uku na 'yan ƙasa",
+      "explorer": "Binciki",
+      "meta_description": "Shigar da 'yan Afirka, zuriyar Afirka da 'yan ƙasashen waje cikin inganta shugabancin siyasa, zamantakewa da tattalin arzikin Afirka.",
+      "meta_titre": "Novagouv: Shugabancin 'yan ƙasa | AfricanS",
+      "sous_titre": "Ku ba da gudummawa wajen inganta al'ummarmu",
+      "vide": "Gudummawar wurare ukun za su bayyana a nan da zarar an wallafa su."
+    },
+    "liste": {
+      "aucun_resultat": "Ba a sami sakamako ba",
+      "filtres": "(an tace) | (an tace) | (an tace)",
+      "modifier_filtres": "Ku gwada gyara matattarar bincikenku.",
+      "resultats": "babu sakamako | sakamako {n} | sakamako {n}"
+    },
+    "modale": {
+      "ajouter_url": "Ƙara URL",
+      "aucun_media": "Babu kafafen yaɗa labarai. Ku ƙara URL na hotuna, bidiyoyi ko takardu idan ya cancanta.",
+      "choisir_image": "Zaɓi hoto",
+      "date_publication": "Kwanan watan da aka ajiye shi ne na wallafawa.",
+      "erreur_publication": "Kuskure yayin wallafawa",
+      "erreur_territoires": "Kuskure yayin loda yankuna",
+      "erreurs": {
+        "territoire": "Ku zaɓi yanki."
+      },
+      "image": "Hoton misali",
+      "image_invalide": "Ku zaɓi hoto (JPEG, PNG ko WebP).",
+      "joindre": "Haɗa fayil",
+      "localisation": "Wuri",
+      "medias": "Kafafen yaɗa labarai (URL na zaɓi)",
+      "pdf_joint": "Takardar PDF da aka haɗa",
+      "photo_jointe": "Hoton da aka haɗa",
+      "preuve": "Shaida (hoto ko PDF)",
+      "publication_en_cours": "Ana wallafawa…",
+      "publication_immediate": "Za a wallafa gudummawarku nan take kuma duk masu amfani za su gan ta.",
+      "region": "Yanki na ƙasa",
+      "retirer_image": "Cire hoton",
+      "retirer_preuve": "Cire shaidar",
+      "retirer_url": "Cire URL {n}",
+      "selectionner_territoire": "Zaɓi yanki",
+      "televersement": "Ana ɗorawa…",
+      "televersement_impossible": "Ba a iya ɗorawa ba",
+      "ville": "Birni / Unguwa / Yanki"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Ƙara hanya",
+      "ajouter_solution": "Ƙara shawara",
+      "anonyme": "Wallafa ba tare da suna ba",
+      "anonyme_aide": "Ba za a nuna sunanku a bainar jama'a ba",
+      "aucun_media": "Babu kafafen yaɗa labarai. Ku ƙara URL na hotuna ko bidiyoyi idan ya cancanta.",
+      "aucune_modalite": "Babu hanya. Ku ƙara aƙalla hanya ɗaya ta zahiri.",
+      "aucune_solution": "Babu shawara. Ku ba da shawarar mafita na zahiri (na zaɓi).",
+      "categories_bonne": {
+        "civisme": "Kishin ƙasa",
+        "education": "Ilimi",
+        "environnement": "Muhalli",
+        "initiative_citoyenne": "Shirin 'yan ƙasa",
+        "innovation_sociale": "Ƙirƙirar zamantakewa",
+        "leadership_exemplaire": "Shugabanci abin koyi",
+        "sante": "Lafiya",
+        "service_public_exemplaire": "Hidimar gwamnati abin koyi",
+        "solidarite": "Haɗin kai",
+        "transparence": "Bayyana komai"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Ƙarancin samun hidimomi",
+        "corruption": "Cin hanci da rashawa",
+        "infrastructure_degradee": "Lalacewar ababen more rayuwa",
+        "insalubrite": "Rashin tsafta",
+        "probleme_securite": "Matsalar tsaro",
+        "service_public_defaillant": "Gazawar hidimar gwamnati"
+      },
+      "courriel": "Imel",
+      "description_placeholder_bonne": "Ku bayyana wannan kyakkyawar ɗabi'a a taƙaice…",
+      "description_placeholder_mauvaise": "Ku bayyana matsalar a taƙaice…",
+      "details": "Cikakken bayanin matsalar",
+      "details_placeholder": "Ku bayyana matsalar dalla-dalla, yanayinta, sakamakonta…",
+      "erreurs": {
+        "courriel": "Ku shigar da imel mai inganci.",
+        "details": "Dole cikakken bayanin matsalar ya ƙunshi aƙalla haruffa 10.",
+        "identite": "Ana buƙatar sunanku da sunan farko na hukuma don bayar da rahoto.",
+        "modalite": "Ku ƙara aƙalla hanya ɗaya ta maimaitawa.",
+        "telephone": "Ku shigar da lambar waya."
+      },
+      "etapes": {
+        "detail": "Cikakken bayani",
+        "pratique": "Ɗabi'ar",
+        "preuves": "Shaida & wuri",
+        "publication": "Ku & wallafawa"
+      },
+      "identite": "Bayanan shaidarku",
+      "identite_aide": "Ba za a iya bayar da rahoto ba tare da suna ba: dole ku raba ainihin shaidarku da bayanan tuntuɓarku.",
+      "modalite_placeholder": "Hanya {n}…",
+      "modalites": "Hanyoyin aiki na maimaitawa",
+      "modalites_aide": "Ku bayyana hanyoyin aiki don maimaita wannan kyakkyawar ɗabi'a: matakai, sharuɗɗa, kayan aiki…",
+      "modalites_max": "(iyaka hanyoyi 10)",
+      "nom": "Suna (na hukuma)",
+      "prenom": "Sunan farko (na hukuma)",
+      "preuves": "Shaida (hotuna ko PDF)",
+      "preuves_aide": "Har zuwa fayiloli 5 (hotunan JPEG, PNG, WebP ko PDF).",
+      "publication_bonne": "Za a wallafa taya murnarku nan take. Ku tsaya kan hujjoji kuma ku ƙarfafa gwiwa.",
+      "publication_mauvaise": "Za a wallafa rahotonku nan take. Ku tsaya kan hujjoji kuma ku nuna ladabi.",
+      "reproductibilite": "Maimaitawa / Kwaikwayo",
+      "reproductibilite_placeholder": "Ta yaya sauran al'ummomi za su iya maimaita wannan aikin?",
+      "retirer_modalite": "Cire hanya {n}",
+      "retirer_preuve": "Cire shaida {n}",
+      "retirer_solution": "Cire shawara {n}",
+      "solution_placeholder": "Shawara {n}…",
+      "solutions": "Mafitar da aka gabatar",
+      "solutions_max": "(iyaka shawarwari 10)",
+      "sous_titre_bonne": "Daraja aikin shugabanci abin koyi",
+      "sous_titre_mauvaise": "Fallasa matsalar shugabanci",
+      "telephone": "Tuntuɓa (waya)",
+      "temoignages": "Shaidu",
+      "temoignages_placeholder_bonne": "Shaidu, alƙaluma, kafafen yaɗa labarai…",
+      "temoignages_placeholder_mauvaise": "Shaidun mutanen da abin ya shafa ko waɗanda suka ga abin…",
+      "temoignages_preuves": "Shaidu / Hujjoji",
+      "titre_placeholder_bonne": "Ku taƙaita kyakkyawar ɗabi'ar cikin jimla ɗaya…",
+      "titre_placeholder_mauvaise": "Ku taƙaita mummunar ɗabi'ar cikin jimla ɗaya…"
+    },
+    "modale_factcheck": {
+      "caracteres": "haruffa {n} (aƙalla 10)",
+      "contenu": "Abun cikin factcheck",
+      "contenu_placeholder": "Ku bayyana ra'ayin da ba shi da tushe da za a tantance kuma ku kawo bincikenku bisa hujjoji…",
+      "contenu_trop_court": "Dole abun cikin factcheck ya ƙunshi aƙalla haruffa 10.",
+      "etapes": {
+        "affirmation": "Iƙirarin",
+        "analyse": "Binciken"
+      },
+      "sinon_sans_preuve": "In ba haka ba, za a nuna \"Babu shaida\".",
+      "source": "Tushe",
+      "sous_titre": "Tantance ra'ayi marar tushe game da Afirka",
+      "titre": "Wallafa FactCheck",
+      "titre_prejuge": "Taken son zuciyar",
+      "titre_realite": "Taken gaskiyar",
+      "type": "Nau'i",
+      "type_on_dit": "Ana cewa / an ji wani wuri",
+      "verdict": "Hukunci",
+      "verdicts": {
+        "faux": "Ƙarya",
+        "non_verifie": "Ba a tabbatar ba",
+        "partiellement_vrai": "Gaskiya ne a wani ɓangare",
+        "trompeur": "Na yaudara",
+        "vrai": "Gaskiya"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Ƙara mataki",
+      "aucune_etape": "Babu mataki. Ku bayyana matakan aiwatarwa na zahiri (na zaɓi).",
+      "categorie": "Rukuni",
+      "categories": {
+        "acces_energie": "Samun makamashi",
+        "amelioration_gouvernance": "Inganta shugabanci",
+        "autre": "Wani dabam",
+        "education_formation": "Ilimi da horo",
+        "emploi_jeunes": "Aikin yi ga matasa",
+        "environnement": "Muhalli",
+        "infrastructures": "Ababen more rayuwa",
+        "lutte_corruption": "Yaƙi da cin hanci",
+        "retour_cerveaux": "Dawowar masana gida",
+        "sante_publique": "Lafiyar jama'a",
+        "transport": "Sufuri",
+        "union_africains": "Haɗin kan 'yan Afirka",
+        "union_diaspora": "Haɗin kan 'yan ƙasashen waje",
+        "urbanisation_durable": "Gina birane mai ɗorewa"
+      },
+      "description_generale": "Bayani gaba ɗaya",
+      "description_placeholder": "Ku gabatar da shawararku a taƙaice…",
+      "details": "Cikakken bayanin shawarar",
+      "details_placeholder": "Ku faɗaɗa ra'ayinku dalla-dalla: manufofi, hanyoyi, masu amfana…",
+      "erreurs": {
+        "categorie": "Ku zaɓi rukuni.",
+        "description": "Dole bayani gaba ɗaya ya ƙunshi aƙalla haruffa 10.",
+        "details": "Dole cikakken bayanin shawarar ya ƙunshi aƙalla haruffa 10.",
+        "titre": "Dole take ya ƙunshi aƙalla haruffa 5."
+      },
+      "etape_placeholder": "Mataki {n}…",
+      "etapes": {
+        "idee": "Ra'ayin",
+        "localisation": "Wuri & kafafen yaɗa labarai",
+        "mise_en_oeuvre": "Aiwatarwa"
+      },
+      "impact": "Tasirin da ake sa rai",
+      "impact_placeholder": "Sakamako nagari da ake sa rai a ɗan lokaci da dogon lokaci…",
+      "modalites": "Hanyoyin aiwatarwa na zahiri da aka gabatar",
+      "modalites_max": "(iyaka matakai 10)",
+      "plan": "Shirin aiwatarwa",
+      "plan_placeholder": "Matakai na zahiri don aiwatar da ra'ayin…",
+      "preciser_categorie": "Ku bayyana rukunin",
+      "publication_immediate": "Za a wallafa shawararku nan take kuma dukan al'umma za su gan ta.",
+      "ressources": "Albarkatun da ake buƙata",
+      "ressources_placeholder": "Ma'aikata, kuɗi, kayan aiki…",
+      "retirer_etape": "Cire mataki {n}",
+      "sous_titre": "Raba hanya don ci gaba",
+      "titre": "Gabatar da babban ra'ayi",
+      "titre_placeholder": "Ku tsara ra'ayinku cikin jimla ɗaya bayyananniya…",
+      "titre_proposition": "Taken shawarar",
+      "urgence": "Gaggawa",
+      "urgences": {
+        "critique": "Mai tsanani ƙwarai",
+        "elevee": "Babba",
+        "faible": "Ƙarami"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Mai tsanani ƙwarai",
+        "faible": "Ƙarami",
+        "grave": "Mai tsanani",
+        "moyenne": "Matsakaici"
+      },
+      "impact": {
+        "exemplaire": "Abin koyi",
+        "faible": "Ɗan kaɗan",
+        "fort": "Mai ƙarfi",
+        "moyen": "Matsakaici"
+      }
+    },
+    "partage": {
+      "email": "Imel",
+      "partager_mur": "Raba a bango",
+      "titre_modale": "Raba wannan wallafa",
+      "titre_mur": "Raba a bangon /publications",
+      "vous_partagez": "Kuna raba {titre} a bangon al'umma."
+    },
+    "reactions": {
+      "coeur": "Zuciya",
+      "jaime_pas": "Ba na so",
+      "pouce": "Ina so",
+      "rire": "Ya ba ni dariya"
+    },
+    "signalement": {
+      "confirmer": "Bayar da rahoton wannan wallafa a matsayin wadda ba ta dace ba ko ta yaudara?",
+      "deja_signale": "Kun riga kun bayar da rahoton wannan wallafa.",
+      "merci": "Mun gode, an karɓi rahotonku.",
+      "signale": "An bayar da rahoto",
+      "suspendue": "An dakatar da wallafa: ta wuce iyakar rahotanni.",
+      "titre_signale": "Kun bayar da rahoton wannan wallafa",
+      "titre_signaler": "Bayar da rahoton wannan wallafa"
+    }
+  }
+}

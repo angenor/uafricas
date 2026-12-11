@@ -55,7 +55,7 @@
         </span>
         <AfricansBouton
           v-if="etatDirect.peut_rejoindre"
-          class="ml-auto"
+          class="ms-auto"
           icone="fa-solid fa-video"
           @click="rejoindreLeDirect"
         >
@@ -63,16 +63,16 @@
         </AfricansBouton>
         <AfricansBouton
           v-else-if="!isAuthenticated"
-          class="ml-auto"
+          class="ms-auto"
           icone="fa-solid fa-right-to-bracket"
           :vers="`/login?redirect=/evenements/${evenementId}`"
         >
           {{ t('evenements.detail.connectez_rejoindre') }}
         </AfricansBouton>
-        <span v-else-if="!etatDirect.est_inscrit" class="ml-auto text-[14px]/[1.4] font-bold text-af-live">
+        <span v-else-if="!etatDirect.est_inscrit" class="ms-auto text-[14px]/[1.4] font-bold text-af-live">
           {{ t('evenements.detail.inscrivez_rejoindre') }}
         </span>
-        <span v-else class="ml-auto text-[14px]/[1.4] font-bold text-af-live">
+        <span v-else class="ms-auto text-[14px]/[1.4] font-bold text-af-live">
           {{ t('evenements.detail.capacite_atteinte') }}
         </span>
       </div>
@@ -82,7 +82,7 @@
         class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/5 p-5"
       >
         <span class="text-[14px]/[1.4] text-af-corps">{{ t('evenements.detail.direct_pas_ouvert') }}</span>
-        <AfricansBouton class="ml-auto" icone="fa-solid fa-video" @click="rejoindreLeDirect">
+        <AfricansBouton class="ms-auto" icone="fa-solid fa-video" @click="rejoindreLeDirect">
           {{ t('evenements.detail.ouvrir_direct') }}
         </AfricansBouton>
       </div>

@@ -16,7 +16,7 @@
           <span class="size-2 rounded-full" :class="enDirect ? 'bg-af-live' : 'bg-white'" />
           {{ enDirect ? t('coquille.carte_salle.live_en_cours') : t('coquille.carte_salle.non_demarree') }}
         </span>
-        <span v-if="metrique" class="ml-auto flex items-center gap-2">
+        <span v-if="metrique" class="ms-auto flex items-center gap-2">
           <font-awesome-icon :icon="metrique.icone" />
           {{ metrique.texte }}
         </span>

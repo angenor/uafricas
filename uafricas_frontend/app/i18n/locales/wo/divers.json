@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab : Tàggat ak xam-xam | AfricanS",
+    "accroche": "Tàggatu, jàngale, ndajeel"
+  },
+  "actions": {
+    "titre_page": "Jëf yi | AfricanS",
+    "meta_description": "Gisal sunu jëf yi ngir Afrig",
+    "titre": "Jëf yi",
+    "sous_titre": "Jëf yi ngir Afrig",
+    "accroche": "Ñeenti yoonu liggéey",
+    "bientot": "Dina am ci kanam",
+    "cartes": {
+      "c1": {
+        "titre": "Aada ak yokkute",
+        "description": "Yëkkati alalu aada Afrig ni masin mu yokkute."
+      },
+      "c2": {
+        "titre": "Wër-wër ak klimaa",
+        "description": "Def ay pexe yu yàgg ngir aar wër-wëru Afrig."
+      },
+      "c3": {
+        "titre": "Njàng ak tàggat",
+        "description": "Dëgëral mën-mën yi ci njàng mu baax ngir ñépp."
+      },
+      "c4": {
+        "titre": "Bennoo ak marseb Afrig",
+        "description": "Yombal jàppalante ci koom-koom ak bennoo marse yi ci kontinaa bi yépp."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Xam-xamu diaspora bi",
+      "opportunites": "Cëslaay yi ci Afrig",
+      "sabbatiques": "Weccante sabbatique"
+    },
+    "titre_page": "Yëkkati Jikko Afrig | AfricanS",
+    "meta_description": "Gisal jikko Afrig ak yu ñi juddoo Afrig ci ForAfrica, Afrocult ak Afromarket",
+    "titre": "Yëkkati Jikko yi",
+    "sous_titre": "Jikko Afrig ak yu ñi juddoo Afrig",
+    "accroche": "Ñetti yoon ngir dundal sunu ndono",
+    "aussi": "Itam ci Africa-culture",
+    "cartes": {
+      "c1": "Forumu jikko Afrig ak yu ñi juddoo Afrig ngir yëkkati sunu ndono aada.",
+      "c2": "Xoolal alalu aada Afrig ak yu ñi juddoo Afrig ci sunu porogaraamu aada yi.",
+      "c3": "Gisal liggéeyu loxo, toggin ak njaay yu wóor yu kontinaa Afrig."
+    }
+  }
+}

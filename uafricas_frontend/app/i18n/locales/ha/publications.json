@@ -1,0 +1,87 @@
+{
+  "anonyme": "Ba a san suna ba",
+  "africanite": {
+    "erreur_reseau": "Kuskuren intanet",
+    "publication_impossible": "Ba a iya wallafa ba"
+  },
+  "composeur": {
+    "label": "Raba wani abu",
+    "placeholder": "Raba wani abu a yau…"
+  },
+  "contribution": {
+    "prejuge": "Son zuciya",
+    "realite": "Gaskiya",
+    "objectif": "Manufa",
+    "urgence": "Gaggawa: {valeur}",
+    "gravite": "Tsanani: {valeur}"
+  },
+  "direct": {
+    "live": "Kai tsaye",
+    "sessions_ouvertes": "babu zama a buɗe | zama {n} a buɗe | zamomi {n} a buɗe",
+    "suivre": "Kalli kai tsaye",
+    "action": "yana jagorantar ɗaki kai tsaye"
+  },
+  "partage": {
+    "a_partage": "ya raba {objet}",
+    "a_partage_publication": "ya raba wallafa",
+    "a_partage_profil": "ya raba bayanan martaba",
+    "a_partage_territoire": "ya raba yanki",
+    "a_partage_video": "ya raba bidiyo",
+    "decouvrir": "Gano",
+    "badge_profil": "Bayanan martaba",
+    "badge_biblio": "Ɗakin karatu"
+  },
+  "element": {
+    "secteur": {
+      "label": "Fanni",
+      "article": "fannin dama",
+      "pied": "Fannin dama"
+    },
+    "recette": {
+      "label": "Girke-girke",
+      "article": "girke-girke",
+      "pied": "Girke-girken abinci"
+    },
+    "site": {
+      "label": "Wuri",
+      "article": "wurin yawon buɗe ido",
+      "pied": "Wurin yawon buɗe ido"
+    },
+    "personnalite": {
+      "label": "Fitaccen mutum",
+      "article": "fitaccen mutum",
+      "pied": "Sanannen mutum"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "ya raba tashar talabijin",
+      "badge": "Tasha"
+    },
+    "station_radio": {
+      "verbe": "ya raba tashar rediyo",
+      "badge": "Tashar rediyo"
+    },
+    "emission_tele": {
+      "verbe": "ya raba shirin talabijin",
+      "badge": "Shirin TV"
+    },
+    "emission_radio": {
+      "verbe": "ya raba shirin rediyo",
+      "badge": "Shirin rediyo"
+    },
+    "episode_tele": {
+      "verbe": "ya raba kashin shirin talabijin",
+      "badge": "Kashin TV"
+    },
+    "episode_radio": {
+      "verbe": "ya raba kashin shirin rediyo",
+      "badge": "Kashin rediyo"
+    }
+  },
+  "territoire": {
+    "capitale": "Babban birni:",
+    "decouvrir": "Gano yankin",
+    "voir_fiche": "Duba takardar bayani"
+  }
+}

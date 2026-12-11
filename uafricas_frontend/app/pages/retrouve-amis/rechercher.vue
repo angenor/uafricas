@@ -152,7 +152,7 @@ chargerAvis()
               v-model="recherche"
               type="text"
               :placeholder="t('amis.rechercher.placeholder')"
-              class="w-full pl-9 pr-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
+              class="w-full ps-9 pe-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre placeholder:text-af-atone-2 focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors"
             />
           </div>
 

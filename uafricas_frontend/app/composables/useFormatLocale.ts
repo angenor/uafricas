@@ -20,10 +20,12 @@ export type DateEntree = Date | string | number | null | undefined
  * Étiquette `Intl` d'une langue de l'interface. `fr` → `fr-FR` (rendu
  * identique à l'existant), `en` → `en-GB` (jour/mois/année, usage dominant
  * sur le continent), `pt` → `pt-PT` (norme européenne/africaine, comme les
- * textes ; `pt` seul vaut `pt-BR` pour `Intl`) ; toute autre langue passe
+ * textes ; `pt` seul vaut `pt-BR` pour `Intl`), `ar` → chiffres latins (les
+ * nombres de l'interface restent lisibles d'un bout à l'autre du continent),
+ * `ff` → `ff-Latn-NE` (fulfulde du Niger, cf. 39c) ; toute autre langue passe
  * telle quelle à `Intl`.
  */
-const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', pt: 'pt-PT' }
+const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', pt: 'pt-PT', ar: 'ar-u-nu-latn', ff: 'ff-Latn-NE' }
 /** Locales date-fns embarquées ; les autres langues n'en ont pas (`undefined`). */
 const LOCALES_DATE_FNS: Record<string, Locale> = { fr, en: enGB, es, pt }
 

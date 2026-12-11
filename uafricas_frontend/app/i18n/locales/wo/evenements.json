@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Xew-xew yu Afrig ak doomam yi dëkk bitim-réew ci internet",
+    "intro": "{marque} mooy sa barabu xew-xew yu 100 % ci internet ngir dajale Afrig, doomam yi dëkk bitim-réew ak ñi bokk ci askanam. Webineer, ndaje, foorom walla atelie : danuy daje ci mbir yu mag yu kontinaa bi ngir {accent}.",
+    "intro_accent": "weccoo xalaat, jàngante te tabax ànd ay saafara yu wér",
+    "ce_que_vous_pouvez": "Li nga fiy mën a def",
+    "outils_titre": "Jumtukaay yi nga am",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Dundal ab waxtaan bu dëggu ci Afrig bépp : siiwal xam-xam ak jëf yu baax, te sosal ay àndandoo ak ay liggéeyandoo yu bees ci kontinaa bi ak doomam yi dëkk bitim-réew.",
+    "fonctions": {
+      "organiser_titre": "Defar say xew-xew",
+      "organiser_texte": "Webineer, ndaje, foorom walla atelie yu ñuy ànd : tàmbalil te jiite sa xew-xew ci ay bës yu néew.",
+      "participer_titre": "Bokk ci saa si",
+      "participer_texte": "Binduwaal ci internet, wax ci ndaje yi te laaj say laaj ci saa si.",
+      "revoir_titre": "Xoolaat ko saa su nekk",
+      "revoir_texte": "Bu xew-xew bi jeexee, dinga mën a xoolaat ko saa yu la neexee."
+    }
+  },
+  "outils": {
+    "visioconference": "Wideyo-ndaje",
+    "streaming": "Streaming ci saa si",
+    "chat": "Waxtaan ci bind",
+    "inscriptions": "Saytu binduwaal yi"
+  },
+  "format": {
+    "tous": "Xeet yépp",
+    "en_ligne": "Ci internet",
+    "presentiel": "Ci barab bi",
+    "hybride": "Ñaari anam"
+  },
+  "thematiques": {
+    "developpement_durable": "Yokkute bu sax",
+    "environnement_climat": "Wàlli-dund & Jamono",
+    "entrepreneuriat": "Sosu liggéey",
+    "education_formation": "Njàng & Tàggat",
+    "sante_bien_etre": "Wér-gi-yaram & Jàmm",
+    "agriculture": "Mbay & Ñam",
+    "technologie_numerique": "Teknolosi & Nimerik",
+    "culture_arts": "Aada & Aar",
+    "gouvernance": "Doxalinu réew & Askan",
+    "energie": "Kuuraŋ",
+    "economie_finance": "Koom-koom & Xaalis",
+    "genre_inclusion": "Góor ak jigéen & Boole",
+    "jeunesse_leadership": "Ndaw ñi & Jiite",
+    "tourisme_patrimoine": "Tuurism & Ndono",
+    "sport": "Espoor",
+    "autre": "Yeneen"
+  },
+  "filtres": {
+    "tous_territoires": "Réew yépp",
+    "proposer": "Digalal xew-xew"
+  },
+  "zones": {
+    "mondial": "Àddina bépp",
+    "afrique": "Afrig",
+    "hors_afrique": "Bitimu Afrig"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Fayal mikoro bi",
+      "activer_micro": "Taalal mikoro bi",
+      "couper_camera": "Fayal kamera bi",
+      "activer_camera": "Taalal kamera bi",
+      "arreter_ecran": "Taxawal séddoo ekraŋ bi",
+      "partager_ecran": "Séddool ekraŋ bi",
+      "baisser_main": "Wàccal loxo bi",
+      "lever_main": "Yékkatil loxo",
+      "cloturer_direct": "Tëjal saa si bi",
+      "cloturer": "Tëjal",
+      "quitter_direct": "Génnal ci saa si bi"
+    },
+    "moderation": {
+      "titre": "Saytu",
+      "demandes": "Ñaan wax",
+      "aucune_demande": "Amagul ñaan léegi.",
+      "promouvoir": "Yékkati",
+      "participants": "Ñi bokk",
+      "aucun_participant": "Amul keneen ku bokk.",
+      "retrograder_titre": "Wàcce ko ci seetaankat",
+      "retrograder": "Wàcce",
+      "retirer_titre": "Génne ko ci saa si bi"
+    },
+    "roles": {
+      "intervenant": "Kiy wax",
+      "spectateur": "Seetaankat",
+      "organisateur": "Kiy defar"
+    },
+    "envoyer_reaction": "Yónneel {emoji}",
+    "chat": {
+      "titre": "Waxtaan ci saa si",
+      "fermer": "Tëjal waxtaan bi",
+      "aucun_message": "Amagul bataaxal léegi. Tàmbalil waxtaan bi !",
+      "placeholder": "Sa bataaxal…",
+      "invite": "Gan"
+    },
+    "salle": {
+      "direct": "Ci saa si",
+      "badge_direct": "CI SAA SI",
+      "reconnexion": "Mi ngi jokkoowaat…",
+      "connexion_impossible": "Mënuñu jokkoo ak saa si bi",
+      "service_indisponible": "Liggéeyu siiwal bi nekkul fi léegi. Jéemaatal ci kanam.",
+      "lien_externe": "Bokkal jaare ko ci lëkkalekaay bu biti bi",
+      "revenir": "Dellu ci xew-xew bi",
+      "vous": " (yaw)",
+      "activez_camera": "Taalal sa kamera ngir tàmbali siiwal bi.",
+      "attente_organisateur": "Ngi xaar ba kiy defar tàmbali siiwal bi…"
+    },
+    "page": {
+      "connexion": "Mi ngi jokkoo ak saa si bi…",
+      "acces_impossible": "Mënuñu dugg ci saa si bi",
+      "titre_page": "Ci saa si · {titre}",
+      "titre_page_defaut": "Ci saa si | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Say xew-xew yu Afrig bépp ci internet",
+    "compris": "Dégg naa"
+  },
+  "partage": {
+    "texte_defaut": "Xamal « {titre} » ci AfricanS",
+    "email": "Imeel",
+    "titre": "Séddool xew-xew bii",
+    "plus": "Yeneen…",
+    "lien_copie": "Duppi nañu lëkkalekaay bi !",
+    "copie": "Duppi nañu ko !",
+    "partager_sur": "Séddool ci {reseau}",
+    "plus_options": "Yeneen anam yu séddoo"
+  },
+  "modal": {
+    "etape_sur": "Pàcc {n} ci {total} : {titre}",
+    "etapes_aria": "Pàcci ndigal bi",
+    "etapes": {
+      "evenement": "Xew-xew bi",
+      "quand_ou": "Kañ ak fan",
+      "organisateur": "Kiy defar"
+    },
+    "titre_label": "Tur *",
+    "titre_placeholder": "Turu xew-xew bi",
+    "description_label": "Melokaan *",
+    "description_placeholder": "Waxal sa xew-xew…",
+    "thematique_label": "Mbir *",
+    "choisir_thematique": "Tànnal mbir",
+    "couverture": "Nataal bu kaw",
+    "facultative": "Warul",
+    "type_label": "Xeet *",
+    "choisir_type": "Tànnal xeet",
+    "territoire_label": "Réew *",
+    "choisir_territoire": "Tànnal réew",
+    "ville_label": "Dëkk *",
+    "ville": "Dëkk",
+    "debut_label": "Tàmbali *",
+    "fin_label": "Jeex *",
+    "adresse": "Adrees bu leer",
+    "adresse_placeholder": "Mbedd, gox, taax…",
+    "lien_connexion": "Lëkkalekaayu dugg",
+    "nombre_places": "Limu barab yi",
+    "places_placeholder": "Bàyyil ko neen su amul dig",
+    "vous_publiez": "Yaa ngi siiwal *",
+    "nom_organisation_label": "Turu mbootaay bi *",
+    "nom_organisation_placeholder": "Turu kurél giy defar",
+    "courriel_contact": "Imeelu jokkoo",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Telefon",
+    "site_web": "Sit web",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Yónneel",
+    "erreurs": {
+      "titre": "Tur bi war na.",
+      "description": "Melokaan bi war na.",
+      "thematique": "Tànnal mbir.",
+      "type": "Tànnal xeetu xew-xew.",
+      "territoire": "Tànnal réew.",
+      "ville": "Dëkk bi war na.",
+      "date_debut": "Taariixu tàmbali bi war na.",
+      "date_fin": "Taariixu jeex bi war na.",
+      "fin_apres_debut": "Jeex bi war na topp tàmbali bi.",
+      "nom_organisation": "Turu mbootaay bi war na."
+    }
+  },
+  "organisateur": {
+    "personnel": "Ci sama tur",
+    "personnel_aide": "Yaw yaay defar",
+    "organisation": "Ci turu mbootaay",
+    "organisation_aide": "Dinañu wone turu kurél gi"
+  },
+  "mes": {
+    "vide": "Digalaguloo xew-xew.",
+    "inscrits_suffixe": "binduwaalkat | binduwaalkat | binduwaalkat",
+    "demarrer_direct": "Tàmbalil saa si bi",
+    "inscrits": "Ñi binduwaal",
+    "aucun_inscrit": "Amagul kenn ku binduwaal léegi.",
+    "modifier_titre": "Soppil xew-xew bi",
+    "lien_participation": "Lëkkalekaayu bokk ci internet",
+    "lien_enregistrement": "Lëkkalekaayu wideyo bu ñu denc (YouTube)",
+    "lien_enregistrement_aide": "Dinañu ko wone ci xët wi bu xew-xew bi jeexee.",
+    "date_debut_label": "Taariix & waxtuy tàmbali *",
+    "date_fin_label": "Taariix & waxtuy jeex",
+    "nombre_total_places": "Limu barab yépp",
+    "vide_illimite": "Neen su amul dig",
+    "contact_organisateur": "Jokkoou kiy defar",
+    "email": "Imeel",
+    "apercu": "Wone",
+    "conserver_image": "Bàyyil ko neen ngir denc nataal bi am.",
+    "supprimer_titre": "Faral xew-xew bi ?",
+    "supprimer_texte": "« {titre} » dinañu ko far ba fàww. Lii mënuñu koo dellu.",
+    "modification_echouee": "Coppite gi antuwul. Seetal barab yi."
+  },
+  "etats": {
+    "annule": "Neenal nañu ko",
+    "termine": "Jeex na"
+  },
+  "forum": {
+    "titre_page": "Foorom : Xew-xew & ndaje | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang ak Africalive : ñetti barabu ndaje yu platfoorm bi.",
+    "espaces": {
+      "codimoi": "Bind te jottali xam-xamu Afrig, njàng, wér-gi-yaram, mbay.",
+      "afrolang": "Xamal làkk ak aada yu Afrig jaare ko ci sunu porogaraamu làkk.",
+      "evenements_titre": "Xew-xew & atelie",
+      "evenements": "Bokkal ci xew-xewu aada, atelie ak ndajey mbooloo mi."
+    },
+    "titre": "Foorom",
+    "sous_titre": "Xew-xew & ndaje",
+    "aide": "Lan mooy Africalive ?",
+    "voir_evenements": "Gis xew-xew yi",
+    "decouvrir": "Xamal"
+  },
+  "forums": {
+    "non_trouvee": "Gisuñu siiwal bi",
+    "retour": "Dellu ci foorom yi",
+    "fil_evenements": "Xew-xew",
+    "fil_forums": "Foorom",
+    "detail": "Leeral",
+    "titre_page_detail": "Leeralu foorom | AfricanS",
+    "hero_description": "Nanu denc sunu aada yu gëna baax",
+    "faire_publication": "Siiwalal",
+    "aucune_publication": "Gisuñu benn siiwal",
+    "soyez_premier": "Nekkal ki njëkk a séddoo sa xam-xam !",
+    "titre_page": "Foorom - Bind céru aada | AfricanS"
+  },
+  "detail": {
+    "evenement": "Xew-xew",
+    "introuvable": "Gisuñu xew-xew bi",
+    "introuvable_aide": "Xëy na dañu ko neenal walla dindi ko.",
+    "participants_connectes": "amul kenn ku dugg | {n} ku dugg | {n} ñu dugg",
+    "rejoindre_mon_direct": "Bokkal ci sama saa si",
+    "rejoindre_direct": "Bokkal ci saa si bi",
+    "connectez_rejoindre": "Duggal ngir bokk",
+    "inscrivez_rejoindre": "Binduwaal ngir bokk ci saa si bi",
+    "capacite_atteinte": "Barab yi fees nañu, jéemaatal ci kanam",
+    "direct_pas_ouvert": "Saa si bi ubbeegul.",
+    "ouvrir_direct": "Ubbil saa si bi",
+    "direct_termine": "Saa si bu xew-xew bii jeex na.",
+    "infos_pratiques": "Xibaar yu am njariñ",
+    "horaire": "Waxtu",
+    "format": "Anam",
+    "adresse": "Adrees",
+    "lien_participation": "Lëkkalekaayu bokk",
+    "rediffusion": "Siiwalaat",
+    "rediffusion_iframe": "Siiwalaatu xew-xew bi",
+    "voir_rediffusion": "Xoolal siiwalaat bi",
+    "retour_evenements": "Dellu ci xew-xew yi",
+    "inscription": "Binduwaal",
+    "sur_places": "ci {n} barab | ci {n} barab | ci {n} barab",
+    "inscription_confirmee": "Binduwaal gi dëggalees na",
+    "s_inscrire": "Binduwaal ci xew-xew bii",
+    "connectez_inscrire": "Duggal ngir binduwaal.",
+    "au_nom_de": "Ci turu {nom}",
+    "nom_propre": "Siiwal na ko ci turam",
+    "og_defaut": "Xew-xew & atelie yu Afrig bépp | AfricanS",
+    "og_rejoignez": "Bokkal ci « {titre} » ci AfricanS.",
+    "og_rejoignez_lieu": "Bokkal ci « {titre} » ca {lieu} ci AfricanS.",
+    "titre_page_defaut": "Xew-xew | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Ñëwagul",
+    "en_cours": "Mi ngi dox"
+  },
+  "liste": {
+    "titre_page": "Africalive : Xew-xew & atelie | AfricanS",
+    "meta_description": "Webineer, ndaje, foorom ak atelie yu Afrig ak doomam yi dëkk bitim-réew.",
+    "sous_titre": "Webineer, ndaje, foorom ak atelie",
+    "grille": "Laf",
+    "carte": "Kaart",
+    "erreur_chargement": "Njuumte ci yeb gi",
+    "aucun": "Gisuñu benn xew-xew",
+    "aucun_aide": "Jéemal a soppi say tànn, walla digalal xew-xew bu bees.",
+    "nb_evenements": "{n} xew-xew | {n} xew-xew | {n} xew-xew",
+    "legende": {
+      "disponibles": "Xew-xew yi am",
+      "selectionne": "Tànnees na",
+      "aucun": "Amul xew-xew"
+    },
+    "cliquez_territoire": "Bësal ci réew mu leer ngir gis ay xew-xewam.",
+    "filtres": "Tànn",
+    "annee": "At",
+    "zone": "Barab"
+  }
+}

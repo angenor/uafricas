@@ -41,7 +41,10 @@
      Oswald est condensé et les mêmes titres n'occuperaient plus les mêmes
      largeurs. Oswald + Open Sans (`--font-display` / `--font-body`) restent en
      service sur les écrans non encore portés et disparaîtront avec eux. */
-  --font-af: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Noto Sans Arabic / Ethiopic : glyphes absents d'Inter, Oswald et Open Sans
+     (arabe, amharique). Servies par Google Fonts avec `unicode-range` : elles ne
+     sont téléchargées que si une page affiche ces écritures. */
+  --font-af: "Inter", "Noto Sans Arabic", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
 
   /* Gabarit mesuré dans Figma (artboard 1920). */
   --spacing-af-conteneur: 1443px;
@@ -58,8 +61,8 @@
   --font-sans: ui-sans-serif, system-ui;
   --font-serif: ui-serif, Georgia;
   --font-mono: ui-monospace, SFMono-Regular;
-  --font-display: "Oswald";
-  --font-body: "Open Sans";
+  --font-display: "Oswald", "Noto Sans Arabic", "Noto Sans Ethiopic";
+  --font-body: "Open Sans", "Noto Sans Arabic", "Noto Sans Ethiopic";
   --font-cursive: cursive;
 
   /* ===== Spacing custom ===== */

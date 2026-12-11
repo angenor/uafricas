@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Ụdị niile",
+    "agriculture": "Ọrụ ugbo",
+    "informatique": "Kọmputa",
+    "immobilier": "Ụlọ na ala",
+    "voitures": "Ụgbọala",
+    "electronique": "Ngwa eletrọnịkị",
+    "formation": "Ọzụzụ"
+  },
+  "types": {
+    "vente": "Ire ahịa",
+    "troc": "Mgbanwe ngwa",
+    "don": "Onyinye",
+    "association": "Mmekọ",
+    "opportunite": "Ohere",
+    "opportunite_investissement": "Ohere itinye ego"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dollar US"
+  },
+  "conditions": {
+    "neuf": "Ọhụrụ",
+    "occasion": "E jirila ya",
+    "reconditionne": "E meziri ya",
+    "non_applicable": "Ọ metụtaghị"
+  },
+  "prix": {
+    "gratuit": "N'efu"
+  },
+  "erreurs": {
+    "chargement_annonces": "Njehie mgbe a na-ebu mkpọsa",
+    "reseau": "Njehie netwọk",
+    "annonce_introuvable": "A hụghị mkpọsa ahụ",
+    "creation_impossible": "Enweghị ike imepụta ya",
+    "publication": "Njehie mgbe a na-ebipụta",
+    "envoi_impossible": "Enweghị ike iziga ya",
+    "contact_auteur": "Enweghị ike ịkpọtụrụ onye dere ya",
+    "chargement_impossible": "Enweghị ike ibu ya",
+    "chargement_mes_annonces": "Njehie mgbe a na-ebu mkpọsa gị",
+    "modification_impossible": "Enweghị ike idezi ya",
+    "modification": "Njehie mgbe a na-edezi",
+    "action_impossible": "Enweghị ike ime ihe a",
+    "conclure": "Enweghị ike ịka ya akara dịka nke emechiri",
+    "suppression_impossible": "Enweghị ike ihichapụ ya",
+    "supprimer": "Enweghị ike ihichapụ",
+    "retirer_photo": "Enweghị ike iwepụ foto ahụ",
+    "ajouter_favori": "Enweghị ike itinye ya na ndị ọkacha mmasị",
+    "retirer_favori": "Enweghị ike iwepụ ya na ndị ọkacha mmasị",
+    "chargement_favoris": "Njehie mgbe a na-ebu ndị ọkacha mmasị"
+  },
+  "carte": {
+    "quantite_min": "Opekata mpe {n}"
+  },
+  "fil": {
+    "publie": "E bipụtara ya {quand}",
+    "bandeau": "{type} na Afromarket",
+    "voir_annonce": "Hụ mkpọsa",
+    "un_membre": "Otu onye otu",
+    "action": "bipụtara mkpọsa",
+    "sans_contrepartie": "Na-enweghị ịkwụ ụgwọ ego"
+  },
+  "favori": {
+    "retirer": "Wepụ na ndị ọkacha mmasị",
+    "ajouter": "Tinye na ndị ọkacha mmasị",
+    "en_favori": "Ọkacha mmasị"
+  },
+  "filtres": {
+    "titre": "Nhọcha",
+    "type_echange": "Ụdị mgbanwe",
+    "fourchette_prix_fcfa": "Oke ọnụahịa (FCFA)",
+    "min": "Opekata",
+    "max": "Kachasị",
+    "trier_par": "Hazie site na",
+    "tri_recent": "Nke kachasị ọhụrụ",
+    "tri_prix_asc": "Ọnụahịa na-arịgo",
+    "tri_prix_desc": "Ọnụahịa na-agbada",
+    "reinitialiser": "Malitegharịa nhọcha"
+  },
+  "hero": {
+    "titre_debut": "Ahịa",
+    "titre_fin": "Afrịka",
+    "sous_titre": "Chọpụta akụ dị oke ọnụahịa n'Afrịka niile. Zụọ, ree, gbanwee.",
+    "recherche_placeholder": "Chọọ mkpọsa…",
+    "publier": "Bipụta mkpọsa",
+    "annonces": "Mkpọsa"
+  },
+  "decouverte": {
+    "sous_titre": "Ebe ahịa nke Afrịka na ndị ya nọ na mba ofesi"
+  },
+  "presentation": {
+    "titre": "Ahịa Afrịka",
+    "sous_titre": "Ahịa mmekọ nke Afrịka na ndị ya nọ na mba ofesi",
+    "intro_nom": "Ahịa Afrịka",
+    "intro": "{nom} bụ ebe ahịa n'ịntanetị ebe Afrịka, ndị ya nọ na mba ofesi na obodo ndị sitere n'Afrịka {actions}. Site n'ijikọ ndị na-emepụta ihe, obere ụlọ ọrụ na ndị na-azụ ahịa ozugbo, ọ na-eme ka azụmahịa gaa n'ihu n'ime kọntinent na n'ụwa niile, ma na-egosipụta ngwaahịa, nka na akara azụmahịa nke anyị.",
+    "intro_actions": "na-azụ, na-ere, na-agbanwe ma na-enyerịta onwe ha aka",
+    "ce_que_vous_pouvez_faire": "Ihe ị nwere ike ime ebe a",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Ree ngwaahịa na ọrụ",
+        "texte": "Gosipụta ihe ị na-emepụta ma ọ bụ ihe ị na-enye, ma ruo obodo niile."
+      },
+      "echanger": {
+        "titre": "Gbanwee ngwa",
+        "texte": "Gbanweerịta ngwa n'etiti ndị otu, na-ejighị ego mee ya."
+      },
+      "donner": {
+        "titre": "Nye ma nata",
+        "texte": "Nye ngwa ma ọ bụ akụrụngwa, ma ọ bụ chọta enyemaka ị chọrọ."
+      },
+      "opportunites": {
+        "titre": "Jide ohere",
+        "texte": "Chọpụta azụmahịa ma mee mmekọ n'Afrịka niile."
+      }
+    },
+    "outils_titre": "Ngwa dị n'aka gị",
+    "outils": {
+      "marche_dedie": "Ahịa pụrụ iche",
+      "catalogue": "Katalọgụ ngwaahịa zuru ezu",
+      "messagerie": "Ozi n'ime nyiwe"
+    },
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ime ka azụmahịa n'etiti Afrịka na ndị ya nọ na mba ofesi too, kwalite nka nke kọntinent, ma kwado obere ụlọ ọrụ na ndị ọchụnta ego obodo.",
+    "compris": "Aghọtara m"
+  },
+  "form": {
+    "type_annonce": "Ụdị mkpọsa",
+    "titre_placeholder": "Ọmụmaatụ: Igwe ọ dị mma",
+    "description_placeholder": "Kọwaa ihe ahụ, ọnọdụ ya, nkọwa ndị bara uru…",
+    "categorie": "Ụdị",
+    "choisir_categorie": "Họrọ ụdị",
+    "etat_article": "Ọnọdụ ihe ahụ",
+    "secteur": "Ngalaba ọrụ",
+    "facultatif": "ọ bụghị iwu",
+    "aucun_secteur": "Enweghị ngalaba",
+    "secteur_autre": "Ọzọ (kọwaa)…",
+    "preciser_secteur": "Kọwaa ngalaba ahụ",
+    "secteur_placeholder": "Ọmụmaatụ: Ngwuputa, Njem nleta…",
+    "prix": "Ọnụahịa",
+    "devise": "Ego",
+    "prix_negociable": "Ọnụahịa a na-azụ",
+    "ville": "Obodo mepere emepe",
+    "ville_placeholder": "Ọmụmaatụ: Dakar",
+    "adresse_facultative": "Adreesị (ọ bụghị iwu)",
+    "adresse_placeholder": "Agbata obi, ihe nrịbama…",
+    "quantite": "Ọnụọgụ dịnụ",
+    "territoires_cibles": "Mpaghara a na-elekwasị anya",
+    "afrique": "Afrịka",
+    "hors_afrique": "Na-abụghị Afrịka",
+    "tout_deselectionner": "Wepụ nhọrọ niile",
+    "toute_afrique": "Afrịka niile",
+    "tout_hors_afrique": "Ebe niile na-abụghị Afrịka",
+    "photos_actuelles": "Foto ndị dị ugbu a",
+    "principale": "Isi",
+    "ajouter_photos": "Tinye foto",
+    "photos": "Foto",
+    "photos_aide": "(JPEG/PNG/WebP, kachasị 3 MB, {n} n'ozuzu)",
+    "apercu": "nlele",
+    "publiez_en_tant_que": "Ị na-ebipụta dịka",
+    "nom_propre": "N'aha nke m",
+    "nom_propre_aide": "A na-ekpughe kọntaktị mgbe a rịọrọ",
+    "entreprise": "N'aha ụlọ ọrụ",
+    "entreprise_aide": "A na-egosi kọntaktị n'ihu ọha",
+    "nom_entreprise": "Aha ụlọ ọrụ",
+    "nom_entreprise_placeholder": "Ọmụmaatụ: Sahel Distribution SARL",
+    "telephone": "Ekwentị",
+    "email": "Email",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adreesị",
+    "adresse_entreprise_placeholder": "Adreesị ụlọ ọrụ",
+    "site_web": "Websaịtị ma ọ bụ peeji netwọk mgbasa ozi",
+    "etapes": {
+      "annonce": "Mkpọsa",
+      "prix_lieu": "Ọnụahịa & ebe",
+      "photos": "Foto",
+      "vous": "Gị"
+    },
+    "erreurs": {
+      "format": "Ụdị faịlụ anaghị anabata: {nom} (naanị JPEG, PNG ma ọ bụ WebP).",
+      "taille": "Foto buru oke ibu: {nom} (kachasị 3 MB).",
+      "max_photos": "Kachasị foto {n} maka mkpọsa ọ bụla.",
+      "retirer_photo": "Enweghị ike iwepụ foto ahụ.",
+      "titre_court": "Aha ga-enwerịrị opekata mpe mkpụrụedemede 3.",
+      "description_courte": "Nkọwa ga-enwerịrị opekata mpe mkpụrụedemede 10.",
+      "categorie": "Biko, họrọ ụdị.",
+      "prix": "Ọnụahịa karịrị 0 dị mkpa maka ire ahịa.",
+      "photo_requise": "Opekata mpe otu foto dị mkpa.",
+      "nom_entreprise": "Aha ụlọ ọrụ dị mkpa.",
+      "lien": "Njikọ ga-amalite na http:// ma ọ bụ https://.",
+      "generique": "Njehie mere."
+    }
+  },
+  "pagination": "Peeji {page} / {total}",
+  "modale_sous_titre": "Ire ahịa, mgbanwe ngwa, onyinye ma ọ bụ ohere itinye ego",
+  "etats": {
+    "publiee": "E bipụtala",
+    "conclue": "Emechiela",
+    "suspendue": "A kwụsịrị ya",
+    "expiree": "Oge ya agafeela",
+    "brouillon": "Ndepụta mbụ",
+    "en_attente": "Na-eche",
+    "supprimee": "E hichapụla"
+  },
+  "favoris": {
+    "titre": "Ndị ọkacha mmasị m",
+    "sous_titre": "Mkpọsa Afromarket ị chekwara.",
+    "vide_titre": "Enweghị ọkacha mmasị",
+    "vide_texte": "Gagharịa n'ahịa ma tinye mkpọsa na ndị ọkacha mmasị gị.",
+    "explorer": "Nyochaa ahịa",
+    "titre_page": "Ndị ọkacha mmasị m - Ahịa Afrịka - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Mkpọsa m",
+    "sous_titre": "Jikwaa mkpọsa gị: dezie, kaa akara emechiela ma ọ bụ hichapụ.",
+    "vide_titre": "Enweghị mkpọsa",
+    "vide_texte": "Bipụta mkpọsa mbụ gị na Ahịa Afrịka.",
+    "marquer_conclue": "Kaa akara emechiela",
+    "modifier_titre": "Dezie mkpọsa",
+    "titre_page": "Mkpọsa m - Ahịa Afrịka - AfricanS",
+    "confirmer_conclure": "Kaa mkpọsa a akara emechiela? A gaghị ahụzi ya n'ihu ọha.",
+    "confirmer_supprimer": "Hichapụ mkpọsa a kpamkpam?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Ebe ahịa Afrịka niile | AfricanS",
+    "meta_description": "Mkpọsa maka ire ahịa, mgbanwe ngwa na onyinye n'Afrịka niile: ọrụ ugbo, kọmputa, ụlọ na ala na ndị ọzọ.",
+    "tri_recentes": "Nke kachasị ọhụrụ",
+    "sous_titre": "Zụọ, ree, gbanwee ma nyerịta onwe gị aka n'Afrịka niile",
+    "aide": "Gịnị bụ Afromarket?",
+    "rechercher": "Chọọ mkpọsa",
+    "recherche_placeholder": "Ngwaahịa, ọrụ, okwu isi…",
+    "annonces_mot": "mkpọsa | mkpọsa | mkpọsa",
+    "filtres_actifs": "enweghị nhọcha | nhọcha {n} | nhọcha {n}",
+    "erreur_chargement": "Enweghị ike ibu mkpọsa",
+    "page_precedente": "Peeji gara aga",
+    "page_suivante": "Peeji na-esote",
+    "vide_titre": "A hụghị mkpọsa ọ bụla",
+    "vide_texte": "Nwaa ịgbanwe nhọcha gị, ma ọ bụ bipụta mkpọsa mbụ.",
+    "fourchette_prix": "Oke ọnụahịa",
+    "mon_espace": "Ohere m"
+  },
+  "detail": {
+    "annonce": "Mkpọsa",
+    "introuvable": "A hụghị mkpọsa ahụ",
+    "introuvable_texte": "Ikekwe onye dere ya ewepụla ya.",
+    "retour": "Laghachi na mkpọsa",
+    "publie_le": "E bipụtara ya na {date}",
+    "quantite_min": "Opekata mpe ọnụọgụ: {n}",
+    "coordonnees": "Kọntaktị onye mkpọsa",
+    "site_web": "Websaịtị / netwọk mgbasa ozi",
+    "annonceur": "Onye mkpọsa",
+    "actions": "Omume",
+    "votre_annonce": "Nke a bụ mkpọsa gị.",
+    "gerer": "Jikwaa mkpọsa m",
+    "contacter_auteur": "Kpọtụrụ onye dere ya",
+    "connexion_requise": "Banye iji kpọtụrụ onye dere mkpọsa a.",
+    "contacter_annonceur": "Kpọtụrụ onye mkpọsa",
+    "votre_message": "Ozi gị",
+    "message_placeholder": "Ndewo, mkpọsa gị masịrị m…",
+    "non_specifie": "A kọwaghị ya",
+    "message_requis": "Biko, dee ozi.",
+    "erreur_contact": "Enweghị ike ịkpọtụrụ onye dere ya.",
+    "titre_page": "{titre} - Ahịa Afrịka - AfricanS",
+    "badges": {
+      "telephone": "Ekwentị",
+      "telephone_valide": "E kwadoro nọmba ekwentị site na OTP",
+      "telephone_invalide": "A kwadoghị nọmba ekwentị",
+      "identite": "Njirimara",
+      "identite_valide": "Akwadoro akwụkwọ njirimara",
+      "identite_invalide": "A kwadoghị akwụkwọ njirimara",
+      "compte": "Akaụntụ akwadoro",
+      "compte_valide": "Ndị nchịkwa kwadoro akaụntụ a",
+      "compte_invalide": "Ndị nchịkwa akwadobeghị akaụntụ a"
+    }
+  }
+}

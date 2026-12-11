@@ -94,7 +94,7 @@
         <div class="shrink-0 border-t border-af-bordure px-6 py-4 bg-af-fond/50">
           <button
             type="button"
-            class="w-full sm:w-auto sm:ml-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
+            class="w-full sm:w-auto sm:ms-auto sm:block px-6 py-2.5 rounded-full bg-af-chocolat text-white font-semibold text-sm hover:bg-af-chocolat/90 transition-colors"
             @click="$emit('close')"
           >
             {{ t('sabbatique.presentation.compris') }}

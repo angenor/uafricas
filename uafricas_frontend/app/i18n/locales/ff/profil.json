@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Ganndo",
+    "biblio": "Suudu defte neɗɗo"
+  },
+  "champ": {
+    "non_renseigne": "Winndaaka"
+  },
+  "partager": {
+    "titre": "Senndu ndee porfil",
+    "succes": "Ndee porfil ina yiyee jooni e hello Bayyinaaje.",
+    "texte": "Ina on sennda porfil {nom} e mahol renndo."
+  },
+  "signaler": {
+    "titre": "Habru ndee porfil",
+    "texte": "Ina on habra porfil {nom} e kawtal ndeenoowal.",
+    "motifs": {
+      "faux_profil": "Porfil fewnde",
+      "arnaque": "Juutngol / njanfa",
+      "usurpation": "Nanndingol e neɗɗo goɗɗo",
+      "harcelement": "Tampingol",
+      "contenu_abusif": "Ko moƴƴaa maa ko haanaani",
+      "autre": "Goɗɗum"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Doggol terɓe | AfricanS",
+    "description_page": "Anndee terɓe fof windiiɓe e AfricanS.",
+    "titre": "Renndo",
+    "sous_titre": "Annduɓe, suudu defte neɓɓe e yiɗɓe ɓamtaare duumiinde Afirik",
+    "types": {
+      "tous": "Terɓe fof",
+      "experts": "Annduɓe",
+      "biblio": "Suudu defte neɓɓe"
+    },
+    "membres_inscrits": "alaa terɗo windiiɗo | {n} terɗo windiiɗo | {n} terɓe windiiɓe",
+    "mon_profil": "Porfil am",
+    "afficher_plus": "Hollu terɓe ɓeydiiɓe",
+    "tout_vu": "On ndaarii terɗo oo. | On ndaarii terɗo oo. | On ndaarii terɓe {n} ɓee.",
+    "affiches_sur": "alaa terɗo hollaaɗo e {total}. | {n} terɗo hollaama e {total}. | {n} terɓe hollaama e {total}.",
+    "vide_aucun": "Alaa terɗo windiiɗo tawo",
+    "vide_filtre": "Alaa terɗo jaaɓɗo e ko on suɓii",
+    "recherche_placeholder": "Innde, golle, wuro…",
+    "filtres": "Suɓooji",
+    "statistiques": "Limte",
+    "stat_membres": "Terɓe",
+    "stat_affiches": "Hollaaɓe"
+  },
+  "fiche": {
+    "erreur_partage": "Juumre e senndugol. Eto kadi.",
+    "deja_signale": "On habrii ndee porfil gilla.",
+    "signalement_pris": "A jaaraama, habrugol mon jaɓaama.",
+    "erreur_signalement": "Juumre e habrugol. Eto kadi.",
+    "onglets": {
+      "apropos": "Faandu",
+      "expertise": "Ganndal"
+    },
+    "titre_page_defaut": "Porfil | AfricanS",
+    "profil": "Porfil",
+    "modifier_mon_profil": "Waylu porfil am",
+    "introuvable": "Porfil tawaaka",
+    "introuvable_texte": "Ndee porfil woodaani maa yiyetaake e yimɓe fof.",
+    "retour_annuaire": "Rutto e doggol",
+    "membre_depuis": "Terɗo gilla {date}",
+    "bio_vide_moi": "On winndaani tawo taariha mon.",
+    "bio_vide": "Alaa taariha.",
+    "completer": "Timmin porfil am",
+    "domaines_expertise": "Ɗaɗɗe ganndal",
+    "profil_expert": "Porfil ganndo",
+    "domaine": "Ɗaɗol",
+    "experience": "Ŋeñaagu",
+    "annees": "{n} hitaande | {n} hitaande | {n} duuɓi",
+    "biographie": "Taariha",
+    "situation_pro": "Ngonka golle",
+    "portfolio": "Portfolio",
+    "apercu_moi": "Ɗum woni porfil mon no terɓe woɗɓe ndaarata nde.",
+    "entrer_contact": "Jokkondir",
+    "envoyer_message": "Neldu mesaaj",
+    "proposer_rdv": "Hollu fottaangal",
+    "connexion_pour_echanger": "Naatee ngam haaldude e oo terɗo.",
+    "amis_requis": "Ina foti on ngonda sehilaaɓe ngam neldude mesaaj.",
+    "actions": "Golle",
+    "profil_signale": "Porfil habraama"
+  },
+  "compte": {
+    "erreur_chargement": "Juumre e loowgol porfil",
+    "erreur_reseau": "Juumre ceŋogol",
+    "erreur_modification": "Juumre e waylugol porfil",
+    "profil_modifie": "Porfil waylaama no moƴƴiri",
+    "erreur_photo": "Juumre e neldugol foto",
+    "photo_modifiee": "Foto hesɗitinaama no moƴƴiri",
+    "erreur_mot_de_passe": "Juumre e waylugol konngol sirru",
+    "mot_de_passe_modifie": "Konngol sirru waylaama no moƴƴiri"
+  }
+}

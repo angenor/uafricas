@@ -12,7 +12,7 @@
           {{ t('evenements.direct.salle.badge_direct') }}
         </span>
         <span class="shrink-0 text-xs text-gray-400">
-          <font-awesome-icon :icon="['fas', 'users']" class="mr-1 h-3 w-3" />{{ nombrePresents }}
+          <font-awesome-icon :icon="['fas', 'users']" class="me-1 h-3 w-3" />{{ nombrePresents }}
         </span>
       </div>
       <div class="flex shrink-0 items-center gap-2">

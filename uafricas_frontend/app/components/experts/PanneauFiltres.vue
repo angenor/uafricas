@@ -51,7 +51,7 @@
             v-for="profil in PROFILS"
             :key="profil.id"
             type="button"
-            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
+            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-start text-[14px]/[1.4] transition hover:bg-af-fond"
             :class="estActif(profil.id) ? 'font-bold text-af-chocolat' : 'text-af-corps'"
             @click="$emit('filtrerProfil', profil.id)"
           >

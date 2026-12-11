@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Ukubhalwa kwezimiso | AfricanS",
+    "aide": "Yini i-Codimoi?",
+    "nouvelle_publication": "Okuthunyelwe okusha",
+    "categorie": "Isigaba",
+    "tous_territoires": "Zonke izindawo",
+    "effacer_filtres": "Sula izihlungi",
+    "publications": "Okuthunyelwe",
+    "erreur_chargement": "Okuthunyelwe akukwazanga ukulayishwa",
+    "voir_plus": "Bona okuthunyelwe okwengeziwe",
+    "aucune_correspondance": "Akukho okuthunyelwe okuhambisana nokukhetha kwakho",
+    "aucune_publication": "Akukho okuthunyelwe okwamanje",
+    "publier_premiere": "Shicilela isimiso sokuqala",
+    "recherche_placeholder": "Isaga, indaba, igama elingukhiye…"
+  },
+  "rail": {
+    "statistiques": "Izibalo ze-Codimoi",
+    "publications_totales": "Inani lokuthunyelwe",
+    "ventilation_note": "Ukuhlukaniswa kubalwe kokuthunyelwe okungu-{n} okuboniswayo.",
+    "mes_amis": "Abangane bami",
+    "envoyer_message": "Thumela umlayezo ku-{nom}",
+    "aucun_ami": "Awukabi nabangane okwamanje.",
+    "connectez_vous_amis": "Ngena ngemvume ukuze uthole abangane bakho.",
+    "posts_populaires": "Okuthunyelwe okudumile",
+    "aucun_post_populaire": "Akukho okuthunyelwe okudumile."
+  },
+  "sidebar": {
+    "aucun_ami": "Awukabi nabangane okwamanje",
+    "aucun_post_populaire": "Akukho okuthunyelwe okudumile",
+    "total_likes": "Inani lokuthandwa",
+    "total_vues": "Inani lokubukwa"
+  },
+  "stats": {
+    "proverbes": "Izaga nezisho",
+    "citations": "Izicaphuno",
+    "ressources": "Izinsiza zomlando",
+    "bonnes_pratiques": "Imikhuba emihle",
+    "likes": "Ukuthandwa"
+  },
+  "toast": {
+    "erreur_commentaire": "Iphutha ekushicileleni iphawula",
+    "lien_copie": "Isixhumanisi sikopishelwe ebhodini lokunamathisela.",
+    "publication_creee": "Okuthunyelwe kudaliwe.",
+    "erreur_creation": "Iphutha ekudaleni"
+  },
+  "filtres": {
+    "tout": "Konke",
+    "proverbe_adage": "Izaga nezisho",
+    "citation": "Izicaphuno",
+    "ressource_historique": "Umlando",
+    "bonne_pratique": "Imikhuba emihle",
+    "recherche_placeholder": "Sesha isaga, isicaphuno, umbhali..."
+  },
+  "categories": {
+    "proverbe_adage": "Isaga/Isisho",
+    "citation": "Isicaphuno",
+    "ressource_historique": "Umlando",
+    "bonne_pratique": "Umkhuba omuhle"
+  },
+  "erreurs": {
+    "chargement_posts": "Iphutha ekulayisheni okuthunyelwe",
+    "post_introuvable": "Okuthunyelwe akutholakalanga",
+    "creation_post": "Iphutha ekudaleni okuthunyelwe",
+    "reaction": "Iphutha ekusabeleni",
+    "chargement_commentaires": "Iphutha ekulayisheni amaphawula",
+    "creation_commentaire": "Iphutha ekudaleni iphawula",
+    "reseau": "Iphutha lenethiwekhi"
+  },
+  "publier": {
+    "titre": "Okuthunyelwe okusha",
+    "sous_titre": "Yabelana ngesimiso sase-Afrika",
+    "selectionnez": "Khetha…",
+    "groupe_ethnique": "Iqembu lobuzwe",
+    "aucun": "Lutho",
+    "proverbe_citation": "Isaga / Isicaphuno",
+    "titre_contenu": "Isihloko sokuqukethwe",
+    "proverbe_placeholder": "Faka isaga noma isicaphuno…",
+    "titre_placeholder": "Isihloko sokuthunyelwe kwakho…",
+    "auteur_citation": "Umbhali wesicaphuno",
+    "auteur_placeholder": "Isib.: Nelson Mandela",
+    "couleur_fond": "Umbala wangemuva",
+    "couleur": "Umbala {couleur}",
+    "explication": "Incazelo / Umongo",
+    "explication_placeholder": "Chaza incazelo noma umongo walesi simiso…",
+    "hashtags": "Ama-hashtag",
+    "hashtags_placeholder": "ukuhlakanipha, isaga, i-afrika",
+    "hashtags_aide": "Ahlukaniswe ngokhefana.",
+    "publication_en_cours": "Iyashicilela…",
+    "erreur_obligatoires": "Isigaba, okuqukethwe nendawo kuyadingeka."
+  },
+  "carte": {
+    "explication": "Incazelo",
+    "explication_deux_points": "Incazelo:",
+    "non_specifie": "Akuchaziwe"
+  },
+  "modale": {
+    "vues_non_comptees": "(ukubukwa akubalwanga)",
+    "commentaires": "Amaphawula ({n})",
+    "commentaire_placeholder": "Yabelana ngemicabango yakho...",
+    "aucun_commentaire": "Awekho amaphawula okwamanje.",
+    "premier_commentaire": "Yiba ngowokuqala ukuphawula!"
+  },
+  "decouverte": {
+    "titre": "Yini i-Codimoi?",
+    "sous_titre": "Inkumbulo yedijithali ye-Afrika nabantu bayo abasemazweni angaphandle",
+    "intro": "Umlando, amasiko nolwazi lwe-Afrika nabantu bohlanga lwase-Afrika kwesinye isikhathi kungalahleka ngokuhamba kwesikhathi. {marque} iyinkumbulo yomphakathi eku-inthanethi lapho wonke umuntu angakwazi {actions} izindaba, izaga, amasiko nolwazi, ukuze kungabikho lutho oluyigugu olunyamalalayo.",
+    "intro_actions": "ukubhala, ukulondoloza nokwabelana",
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "recits_titre": "Yabelana ngezindaba zakho",
+    "recits_texte": "Shicilela izindaba zomlando, ulondoloze ubufakazi futhi ubhale amasiko nemikhuba.",
+    "patrimoine_titre": "Ifa elingabambeki",
+    "patrimoine_texte": "Izaga, izisho, izicaphuno nolwazi lwabokhokho kuyaziswa futhi kudluliselwe.",
+    "bibliotheque_titre": "Umtapo wolwazi wenkumbulo",
+    "bibliotheque_texte": "Inkumbulo yomphakathi evulekele wonke umuntu, ehlelwe ngezihloko futhi elula ukuyiphequlula.",
+    "outils_titre": "Amathuluzi otholakala kuwe",
+    "outil_bibliotheque": "Umtapo wolwazi wedijithali",
+    "outil_recherche": "Ukusesha okuthuthukisiwe",
+    "outil_classement": "Ukuhlela ngezihloko",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukulondoloza nokudlulisela inkumbulo yase-Afrika, ukusabalalisa ulwazi lomlando nokuqinisa, kusuka esizukulwaneni kuya kwesinye, umuzwa wokuba ngowakhona nokuqhubeka phakathi kwe-Afrika nabantu bayo abasemazweni angaphandle.",
+    "compris": "Ngiyaqonda"
+  }
+}

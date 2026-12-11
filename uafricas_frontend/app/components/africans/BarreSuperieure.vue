@@ -46,7 +46,7 @@
            nom affiché à droite s'allonge. -->
       <button
         type="button"
-        class="hidden h-11 w-80 shrink-0 items-center gap-3 rounded-lg border border-af-bordure bg-af-fond px-4 text-left transition hover:border-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat lg:flex"
+        class="hidden h-11 w-80 shrink-0 items-center gap-3 rounded-lg border border-af-bordure bg-af-fond px-4 text-start transition hover:border-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat lg:flex"
         :aria-label="t('coquille.barre.rechercher')"
         @click="rechercheOuverte = true"
       >
@@ -103,7 +103,7 @@
                  qu'en devinant qu'une photo est cliquable. -->
             <button
               type="button"
-              class="flex items-center gap-2 rounded-full pr-2 transition hover:bg-af-fond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+              class="flex items-center gap-2 rounded-full pe-2 transition hover:bg-af-fond focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
               :aria-expanded="menuOuvert"
               aria-haspopup="true"
               :aria-label="t('coquille.barre.mon_compte')"
@@ -143,7 +143,7 @@
 
               <button
                 type="button"
-                class="flex w-full items-center gap-3 border-t border-af-bordure px-4 py-2.5 text-left text-[14px]/[1.4] text-af-corps transition hover:bg-af-fond hover:text-af-live"
+                class="flex w-full items-center gap-3 border-t border-af-bordure px-4 py-2.5 text-start text-[14px]/[1.4] text-af-corps transition hover:bg-af-fond hover:text-af-live"
                 @click="seDeconnecter"
               >
                 <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4 shrink-0 text-af-atone" />

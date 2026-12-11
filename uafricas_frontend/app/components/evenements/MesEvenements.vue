@@ -53,19 +53,19 @@
             </div>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-gray-500">
               <span>
-                <font-awesome-icon icon="fa-regular fa-calendar" class="mr-1" />
+                <font-awesome-icon icon="fa-regular fa-calendar" class="me-1" />
                 {{ formaterDate(ev.date_heure_debut) }} · {{ formaterHeure(ev.date_heure_debut) }}
               </span>
               <span>
-                <font-awesome-icon icon="fa-solid fa-tag" class="mr-1" />
+                <font-awesome-icon icon="fa-solid fa-tag" class="me-1" />
                 {{ libelleFormat(ev.type) }}
               </span>
               <span v-if="ev.ville || ev.pays">
-                <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
+                <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />
                 {{ [ev.ville, nomTerritoire(ev.pays)].filter(Boolean).join(', ') }}
               </span>
               <span>
-                <font-awesome-icon icon="fa-solid fa-users" class="mr-1" />
+                <font-awesome-icon icon="fa-solid fa-users" class="me-1" />
                 {{ formaterNombre(ev.nombre_inscrits) }}<span v-if="ev.nombre_places">/{{ formaterNombre(ev.nombre_places) }}</span> {{ t('evenements.mes.inscrits_suffixe', ev.nombre_inscrits) }}
               </span>
             </div>
@@ -107,7 +107,7 @@
               </button>
 
               <button
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors ml-auto"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 border border-red-200 rounded-lg hover:bg-red-50 transition-colors ms-auto"
                 @click="confirmerSuppression(ev)"
               >
                 <font-awesome-icon icon="fa-solid fa-trash" />
@@ -270,7 +270,7 @@
                   <input
                     type="file"
                     accept="image/*"
-                    class="flex-1 text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-green file:text-white hover:file:bg-custom-green/90"
+                    class="flex-1 text-sm text-gray-500 file:me-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-green file:text-white hover:file:bg-custom-green/90"
                     @change="onFichierCouverture"
                   />
                 </div>

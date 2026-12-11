@@ -61,7 +61,7 @@
             : 'bg-af-chocolat text-white hover:bg-af-chocolat/90'"
           @click="basculerCandidatures(prog.id)"
         >
-          <font-awesome-icon :icon="programmeOuvert === prog.id ? 'fa-solid fa-chevron-up' : 'fa-solid fa-users'" class="mr-1" />
+          <font-awesome-icon :icon="programmeOuvert === prog.id ? 'fa-solid fa-chevron-up' : 'fa-solid fa-users'" class="me-1" />
           {{ programmeOuvert === prog.id ? t('commun.actions.masquer') : t('sabbatique.mes_echanges.gerer') }}
         </button>
       </div>
@@ -111,10 +111,10 @@
               </div>
               <div class="flex flex-wrap gap-3 mt-1.5 text-sm">
                 <a v-if="c.cv_url" :href="c.cv_url" target="_blank" class="text-af-vert hover:underline">
-                  <font-awesome-icon icon="fa-solid fa-file-pdf" class="mr-1" />{{ t('sabbatique.candidatures.cv') }}
+                  <font-awesome-icon icon="fa-solid fa-file-pdf" class="me-1" />{{ t('sabbatique.candidatures.cv') }}
                 </a>
                 <a v-if="c.lien_expertise" :href="c.lien_expertise" target="_blank" class="text-af-vert hover:underline">
-                  <font-awesome-icon icon="fa-solid fa-link" class="mr-1" />{{ t('sabbatique.candidatures.compte_expertise') }}
+                  <font-awesome-icon icon="fa-solid fa-link" class="me-1" />{{ t('sabbatique.candidatures.compte_expertise') }}
                 </a>
               </div>
               <p v-if="c.lettre_motivation" class="text-xs text-af-corps mt-1.5 italic">
