@@ -32,7 +32,7 @@ const libelleLangue = (code: string): string =>
       <!-- Icône lecture (indique qu'il s'agit d'une vidéo) -->
       <div class="absolute inset-0 flex items-center justify-center">
         <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
-          <font-awesome-icon icon="play" class="text-white text-lg ml-0.5" />
+          <font-awesome-icon icon="play" class="text-white text-lg ms-0.5" />
         </span>
       </div>
 

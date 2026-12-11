@@ -609,7 +609,7 @@ const labelClass = 'mb-2 block text-[14px]/[1.4] text-af-atone italic'
         </label>
 
         <!-- Choix des reseaux sociaux -->
-        <div v-if="formulaire.rencontre_reseaux_sociaux" ref="reseauxSociauxRef" class="ml-8 grid grid-cols-2 gap-2">
+        <div v-if="formulaire.rencontre_reseaux_sociaux" ref="reseauxSociauxRef" class="ms-8 grid grid-cols-2 gap-2">
           <label
             v-for="reseau in RESEAUX_SOCIAUX"
             :key="reseau.value"
@@ -745,7 +745,7 @@ const labelClass = 'mb-2 block text-[14px]/[1.4] text-af-atone italic'
       </div>
 
       <div class="rounded-lg bg-af-chocolat/5 border border-af-chocolat/20 px-4 py-3 text-sm text-af-corps">
-        <font-awesome-icon :icon="['fas', 'info-circle']" class="mr-2" />
+        <font-awesome-icon :icon="['fas', 'info-circle']" class="me-2" />
         {{ t('amis.formulaire.publication_immediate') }}
         <span v-if="formulaire.partage_coordonnees">
           {{ t('amis.formulaire.coordonnees_mutuelles') }}
@@ -791,7 +791,7 @@ const labelClass = 'mb-2 block text-[14px]/[1.4] text-af-atone italic'
         :disabled="chargementSoumission"
         @click="soumettre"
       >
-        <font-awesome-icon v-if="chargementSoumission" :icon="['fas', 'spinner']" class="mr-2 animate-spin" />
+        <font-awesome-icon v-if="chargementSoumission" :icon="['fas', 'spinner']" class="me-2 animate-spin" />
         {{ props.mode === 'modification' ? t('commun.actions.enregistrer') : t('amis.formulaire.publier_avis') }}
       </button>
     </div>

@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Makita na Internet ya Afrika mpe ya badiaspora na yango",
+    "intro": "{marque} ezali esika na bino ya makita 100 % na Internet mpo na kosangisa Afrika, badiaspora na yango mpe bakitani na yango. Bawebinere, makita ya maloba, bafɔrɔmu to bateyelo : tokutanaka mpo na makambo minene ya kontina mpo na {accent}.",
+    "intro_accent": "kokabola makanisi, koyekola epai ya bamosusu mpe kotonga elongo biyano ya solo",
+    "ce_que_vous_pouvez": "Oyo bokoki kosala kuna",
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kobimisa lisolo ya solo ya Afrika mobimba : kopanza boyebi mpe mimeseno ya malamu, mpe kobotisa boyokani mpe bosangani ya sika na kontina mobimba mpe diaspora na yango.",
+    "fonctions": {
+      "organiser_titre": "Kobongisa makita na bino",
+      "organiser_texte": "Bawebinere, makita ya maloba, bafɔrɔmu to bateyelo ya elongo : bobanda mpe bokamba likita na bino na mwa bofini.",
+      "participer_titre": "Kosangana na direct",
+      "participer_texte": "Bomikomisa na Internet, bolobela na ntango ya makita mpe botuna mituna na bino na ntango yango kaka.",
+      "revoir_titre": "Komona lisusu na ntango nyonso",
+      "revoir_texte": "Soki likita esili, bolakisi na yango ya mbala ya mibale etikalaka mpo na bino na ntango nyonso bolingi."
+    }
+  },
+  "outils": {
+    "visioconference": "Bosololi na video",
+    "streaming": "Bolakisi na direct",
+    "chat": "Bosololi na makomi",
+    "inscriptions": "Bokambi ya bokomisi"
+  },
+  "format": {
+    "tous": "Mitindo nyonso",
+    "en_ligne": "Na Internet",
+    "presentiel": "Na miso na miso",
+    "hybride": "Mibale elongo"
+  },
+  "thematiques": {
+    "developpement_durable": "Bokoli ya seko",
+    "environnement_climat": "Zingazinga & Klima",
+    "entrepreneuriat": "Bosali mombongo",
+    "education_formation": "Boteyi & Mateya",
+    "sante_bien_etre": "Bokolongono & Bomoi malamu",
+    "agriculture": "Bilanga & Biloko ya kolya",
+    "technologie_numerique": "Teknoloji & Numerike",
+    "culture_arts": "Bonkoko & Mayele ya kokela",
+    "gouvernance": "Boyangeli & Bato ya mboka",
+    "energie": "Nguya ya kongenga",
+    "economie_finance": "Nkita & Mbongo",
+    "genre_inclusion": "Mibali na basi & Bosangisi bato nyonso",
+    "jeunesse_leadership": "Bilenge & Bokambi",
+    "tourisme_patrimoine": "Mobembo & Libula",
+    "sport": "Lisano ya nzoto",
+    "autre": "Mosusu"
+  },
+  "filtres": {
+    "tous_territoires": "Bituka nyonso",
+    "proposer": "Kopendekisa likita"
+  },
+  "zones": {
+    "mondial": "Mokili mobimba",
+    "afrique": "Afrika",
+    "hors_afrique": "Libanda ya Afrika"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Kokanga mikro",
+      "activer_micro": "Kofungola mikro",
+      "couper_camera": "Kokanga kamera",
+      "activer_camera": "Kofungola kamera",
+      "arreter_ecran": "Kotelemisa bokaboli ya ekran",
+      "partager_ecran": "Kokabola ekran",
+      "baisser_main": "Kokitisa loboko",
+      "lever_main": "Kotombola loboko",
+      "cloturer_direct": "Kosilisa direct",
+      "cloturer": "Kosilisa",
+      "quitter_direct": "Kobima na direct"
+    },
+    "moderation": {
+      "titre": "Bokambi",
+      "demandes": "Masɛngi ya koloba",
+      "aucune_demande": "Lisɛngi moko te mpo na sikoyo.",
+      "promouvoir": "Kotombola",
+      "participants": "Basangani",
+      "aucun_participant": "Mosangani mosusu te.",
+      "retrograder_titre": "Kozongisa lokola motali",
+      "retrograder": "Kozongisa",
+      "retirer_titre": "Kolongola na direct"
+    },
+    "roles": {
+      "intervenant": "Molobi",
+      "spectateur": "Motali",
+      "organisateur": "Mobongisi"
+    },
+    "envoyer_reaction": "Kotinda bolakisi {emoji}",
+    "chat": {
+      "titre": "Bosololi na direct",
+      "fermer": "Kokanga bosololi",
+      "aucun_message": "Nsango moko te mpo na sikoyo. Bobanda lisolo !",
+      "placeholder": "Nsango na bino…",
+      "invite": "Mobyangami"
+    },
+    "salle": {
+      "direct": "Direct",
+      "badge_direct": "NA DIRECT",
+      "reconnexion": "Ezali kokangana lisusu…",
+      "connexion_impossible": "Ekoki kokangana na direct te",
+      "service_indisponible": "Mosala ya bolakisi ezali te mpo na sikoyo. Bomeka lisusu mwa sima.",
+      "lien_externe": "Kokota na lyɛni ya libanda",
+      "revenir": "Kozonga na likita",
+      "vous": " (bino)",
+      "activez_camera": "Bofungola kamera na bino mpo na kobanda bolakisi.",
+      "attente_organisateur": "Ezali kozela bolakisi ya mobongisi…"
+    },
+    "page": {
+      "connexion": "Ezali kokangana na direct…",
+      "acces_impossible": "Ekoki kokota na direct te",
+      "titre_page": "Direct · {titre}",
+      "titre_page_defaut": "Direct | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Makita na bino na Internet mpo na Afrika mobimba",
+    "compris": "Nasosoli"
+  },
+  "partage": {
+    "texte_defaut": "Boyeba « {titre} » na AfricanS",
+    "email": "E-mail",
+    "titre": "Kokabola likita oyo",
+    "plus": "Mingi…",
+    "lien_copie": "Lyɛni ekopiami !",
+    "copie": "Ekopiami !",
+    "partager_sur": "Kokabola na {reseau}",
+    "plus_options": "Banzela mosusu ya kokabola"
+  },
+  "modal": {
+    "etape_sur": "Eteni {n} na {total} : {titre}",
+    "etapes_aria": "Biteni ya bopendekisi",
+    "etapes": {
+      "evenement": "Likita",
+      "quand_ou": "Ntango nini mpe wapi",
+      "organisateur": "Mobongisi"
+    },
+    "titre_label": "Moto ya likambo *",
+    "titre_placeholder": "Moto ya likambo ya likita",
+    "description_label": "Bolimboli *",
+    "description_placeholder": "Bolimbola likita na bino…",
+    "thematique_label": "Moto ya likambo *",
+    "choisir_thematique": "Kopona moto ya likambo",
+    "couverture": "Elilingi ya liboso",
+    "facultative": "Ezali na bopusi te",
+    "type_label": "Lolenge *",
+    "choisir_type": "Kopona lolenge",
+    "territoire_label": "Etuka *",
+    "choisir_territoire": "Kopona etuka",
+    "ville_label": "Engumba *",
+    "ville": "Engumba",
+    "debut_label": "Ebandeli *",
+    "fin_label": "Nsuka *",
+    "adresse": "Adrɛsi ya sikisiki",
+    "adresse_placeholder": "Balabala, kartie, ndako…",
+    "lien_connexion": "Lyɛni ya kokangana",
+    "nombre_places": "Motango ya bisika",
+    "places_placeholder": "Botika mpamba soki ndelo ezali te",
+    "vous_publiez": "Bozali kopanza *",
+    "nom_organisation_label": "Nkombo ya ebongiseli *",
+    "nom_organisation_placeholder": "Nkombo ya ebongiseli oyo ebongisi",
+    "courriel_contact": "E-mail ya kosolola",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Telefone",
+    "site_web": "Site web",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Kotinda",
+    "erreurs": {
+      "titre": "Moto ya likambo esengeli.",
+      "description": "Bolimboli esengeli.",
+      "thematique": "Boponi moto ya likambo.",
+      "type": "Boponi lolenge ya likita.",
+      "territoire": "Boponi etuka.",
+      "ville": "Engumba esengeli.",
+      "date_debut": "Dati ya ebandeli esengeli.",
+      "date_fin": "Dati ya nsuka esengeli.",
+      "fin_apres_debut": "Nsuka esengeli kozala sima ya ebandeli.",
+      "nom_organisation": "Nkombo ya ebongiseli esengeli."
+    }
+  },
+  "organisateur": {
+    "personnel": "Na nkombo na ngai moko",
+    "personnel_aide": "Bino nde mobongisi",
+    "organisation": "Na nkombo ya ebongiseli",
+    "organisation_aide": "Nkombo ya ebongiseli ekomonisama"
+  },
+  "mes": {
+    "vide": "Bopendekisi naino likita moko te.",
+    "inscrits_suffixe": "mokomisami | mokomisami | bakomisami",
+    "demarrer_direct": "Kobanda direct",
+    "inscrits": "Bakomisami",
+    "aucun_inscrit": "Mokomisami moko te mpo na sikoyo.",
+    "modifier_titre": "Kobongola likita",
+    "lien_participation": "Lyɛni ya kosangana na Internet",
+    "lien_enregistrement": "Lyɛni ya video oyo ebombami (YouTube)",
+    "lien_enregistrement_aide": "Ekomonisama na motangi kati ya lokasa soki likita esili.",
+    "date_debut_label": "Dati & ngonga ya ebandeli *",
+    "date_fin_label": "Dati & ngonga ya nsuka",
+    "nombre_total_places": "Motango mobimba ya bisika",
+    "vide_illimite": "Mpamba soki ndelo ezali te",
+    "contact_organisateur": "Ndenge ya kozwa mobongisi",
+    "email": "E-mail",
+    "apercu": "Botali",
+    "conserver_image": "Botika mpamba mpo na kobatela elilingi ya sikoyo.",
+    "supprimer_titre": "Kolongola likita ?",
+    "supprimer_texte": "« {titre} » ekolongolama mpo na libela. Likambo oyo ekoki kozonga sima te.",
+    "modification_echouee": "Bobongoli ekoki kosalema te. Botala bisika ya kotondisa."
+  },
+  "etats": {
+    "annule": "Etikami",
+    "termine": "Esili"
+  },
+  "forum": {
+    "titre_page": "Forum : Makita & bokutani | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang mpe Africalive : bisika misato ya bokutani na plateforme.",
+    "espaces": {
+      "codimoi": "Kokoma mpe koleka boyebi ya Afrika, boteyi, bokolongono, bilanga.",
+      "afrolang": "Boyeba nkota mpe bonkoko ya Afrika na nzela ya programɛ na biso ya nkota.",
+      "evenements_titre": "Makita & bateyelo",
+      "evenements": "Bosangana na makita ya bonkoko, bateyelo mpe bokutani ya lisanga."
+    },
+    "titre": "Forum",
+    "sous_titre": "Makita & bokutani",
+    "aide": "Africalive ezali nini ?",
+    "voir_evenements": "Komona makita",
+    "decouvrir": "Koyeba"
+  },
+  "forums": {
+    "non_trouvee": "Bopanzi emonani te",
+    "retour": "Kozonga na bafɔrɔmu",
+    "fil_evenements": "Makita",
+    "fil_forums": "Bafɔrɔmu",
+    "detail": "Makambo na mozindo",
+    "titre_page_detail": "Makambo ya Forum | AfricanS",
+    "hero_description": "Tobatela bonkoko na biso ya malamu koleka",
+    "faire_publication": "Kosala bopanzi",
+    "aucune_publication": "Bopanzi moko te emonani",
+    "soyez_premier": "Bozala ya liboso kokabola boyebi na bino !",
+    "titre_page": "Bafɔrɔmu - Bokomi ya mibeko ya bonkoko | AfricanS"
+  },
+  "detail": {
+    "evenement": "Likita",
+    "introuvable": "Likita emonani te",
+    "introuvable_aide": "Mbala mosusu etikami to elongolami.",
+    "participants_connectes": "mosangani moko te akangani | mosangani {n} akangani | basangani {n} bakangani",
+    "rejoindre_mon_direct": "Kokota na direct na ngai",
+    "rejoindre_direct": "Kokota na direct",
+    "connectez_rejoindre": "Bokota mpo na kosangana",
+    "inscrivez_rejoindre": "Bomikomisa mpo na kokota na direct",
+    "capacite_atteinte": "Bisika etondi, bomeka lisusu sima",
+    "direct_pas_ouvert": "Direct efungwami naino te.",
+    "ouvrir_direct": "Kofungola direct",
+    "direct_termine": "Direct ya likita oyo esili.",
+    "infos_pratiques": "Makambo ya kosalela",
+    "horaire": "Ngonga",
+    "format": "Lolenge",
+    "adresse": "Adrɛsi",
+    "lien_participation": "Lyɛni ya kosangana",
+    "rediffusion": "Bolakisi lisusu",
+    "rediffusion_iframe": "Bolakisi lisusu ya likita",
+    "voir_rediffusion": "Komona bolakisi lisusu",
+    "retour_evenements": "Kozonga na makita",
+    "inscription": "Bokomisi",
+    "sur_places": "na esika {n} | na esika {n} | na bisika {n}",
+    "inscription_confirmee": "Bokomisi endimami",
+    "s_inscrire": "Komikomisa na likita oyo",
+    "connectez_inscrire": "Bokota mpo na komikomisa.",
+    "au_nom_de": "Na nkombo ya {nom}",
+    "nom_propre": "Epanzami na nkombo ya moto moko",
+    "og_defaut": "Makita & bateyelo ya Afrika mobimba | AfricanS",
+    "og_rejoignez": "Bosangana na « {titre} » na AfricanS.",
+    "og_rejoignez_lieu": "Bosangana na « {titre} » na {lieu} na AfricanS.",
+    "titre_page_defaut": "Likita | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Ekoya",
+    "en_cours": "Ezali kosalema"
+  },
+  "liste": {
+    "titre_page": "Africalive : Makita & bateyelo | AfricanS",
+    "meta_description": "Bawebinere, makita ya maloba, bafɔrɔmu mpe bateyelo ya Afrika mpe ya badiaspora na yango.",
+    "sous_titre": "Bawebinere, makita ya maloba, bafɔrɔmu mpe bateyelo",
+    "grille": "Molongo",
+    "carte": "Karti",
+    "erreur_chargement": "Libunga na ntango ya koyeisa",
+    "aucun": "Likita moko te emonani",
+    "aucun_aide": "Bomeka kobongola bopono na bino, to bopendekisa likita ya sika.",
+    "nb_evenements": "likita {n} | likita {n} | makita {n}",
+    "legende": {
+      "disponibles": "Makita oyo ezali",
+      "selectionne": "Eponami",
+      "aucun": "Likita moko te"
+    },
+    "cliquez_territoire": "Bofina etuka oyo emonisami mpo na komona makita na yango.",
+    "filtres": "Bopono",
+    "annee": "Mobu",
+    "zone": "Esika"
+  }
+}

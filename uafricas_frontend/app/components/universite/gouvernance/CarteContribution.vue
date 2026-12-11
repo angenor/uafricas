@@ -76,7 +76,7 @@ const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: '
         <slot name="pied" />
 
         <UniversiteGouvernancePartagePublication
-          class="ml-auto px-2.5 py-1"
+          class="ms-auto px-2.5 py-1"
           :path="chemin"
           :type-objet="typeObjet"
           :id="contribution.id"

@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "Ẹ̀bùn {n} | Ẹ̀bùn {n} | Àwọn ẹ̀bùn {n}"
+  },
+  "erreurs": {
+    "chargement_compte": "A kò lè gbé àkọọ́lẹ̀ ìkópa yín wọlé.",
+    "chargement_page": "A kò lè gbé ìkópa yín wọlé lọ́wọ́lọ́wọ́."
+  },
+  "page": {
+    "titre": "Ìkópa mi",
+    "titre_page": "Ìkópa mi | AfricanS",
+    "fil_compte": "Àkọọ́lẹ̀ mi",
+    "sous_titre": "Àwọn àmì yín, ipò yín, orísun àwọn àmì yín àti ìtàn kíkún gbogbo èrè yín.",
+    "vide_titre": "Ẹ kò tíì ní àmì kankan",
+    "vide_detail": "Èyí ni gbogbo ohun tó ń mú àmì wá lórí pẹpẹ náà. Láti ìgbésẹ̀ àkọ́kọ́ yín tí a bá fọwọ́sí, iye àmì yín, ipò yín àti ìtàn yín yóò hàn níbí.",
+    "a_partir_de": "(láti {n})",
+    "autres": "Àwọn mìíràn"
+  },
+  "paiement_simule": {
+    "titre": "Ìsanwó àfarawé, ìpele ìdánwò",
+    "texte": "A kò gba owó kankan ní tòótọ́, a kò sì san owó kankan ní tòótọ́.",
+    "purge": "Àwọn àmì tí a rí gbà nípa ẹ̀bùn ní ìpele yìí ni a ó {retires} nígbà tí ìsanwó gidi bá bẹ̀rẹ̀, pẹ̀lú àwọn àpò owó tó bá wọn mu.",
+    "retires": "yọ kúrò"
+  },
+  "cagnotte": {
+    "titre": "Àpò owó mi",
+    "montant_cumule": "Àpapọ̀ owó",
+    "part_explication": "Ìpín àwọn ẹ̀bùn « àtìlẹ́yìn owó » tó jẹ́ tiyín.",
+    "versement_indisponible": "Sísan owó jáde kò tíì sí.",
+    "versement_explication": "Àpò owó yín ń pọ̀ síi, a ó sì lè san án jáde ní kété tí ìsanwó gidi bá bẹ̀rẹ̀.",
+    "part_simulee": "Nínú èyí, {montant} wá láti ìsanwó àfarawé (ìpele ìdánwò). A ó yọ owó yìí àti àwọn àmì tó bá a mu kúrò nígbà tí ìsanwó gidi bá bẹ̀rẹ̀."
+  },
+  "badge_statut": {
+    "titre": "Ipò : {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "A rí i gbà ní {date}"
+  },
+  "badges": {
+    "titre": "Àwọn àmì ẹ̀yẹ mi",
+    "obtenus": "Tí a ti rí gbà",
+    "a_debloquer": "Láti ṣí sílẹ̀",
+    "aucun": "Kò sí àmì ẹ̀yẹ kankan lọ́wọ́lọ́wọ́. Àwọn ohun tí ẹ gbọ́dọ̀ ṣe wà ní ìsàlẹ̀ yìí.",
+    "distinction_manuelle": "Ìyẹ́sí tí ẹgbẹ́ iṣẹ́ fúnni"
+  },
+  "cadeaux_recus": {
+    "titre": "Àwọn ẹ̀bùn tí a gbà",
+    "a_offert": "fúnni ní {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Àwọn àmì mi",
+    "ce_mois": "{n} ní oṣù yìí",
+    "prochain_palier": "Ìpele tó kàn :",
+    "encore": "ó ku àmì {n}",
+    "voir_tout": "Wo gbogbo ìkópa mi",
+    "voir_tout_detail": "Orísun àwọn àmì yín, àwọn àmì ẹ̀yẹ yín àti ìtàn kíkún yín"
+  },
+  "resume": {
+    "solde": "Iye àmì tó wà",
+    "points_ce_mois": "Àmì {nb} ní oṣù yìí | Àmì {nb} ní oṣù yìí | Àwọn àmì {nb} ní oṣù yìí",
+    "mon_statut": "Ipò mi",
+    "derniere_activite": "Ìṣe tó kẹ́yìn ní {date}",
+    "reputation": "Orúkọ rere",
+    "score_confiance": "Ìdíwọ̀n ìgbẹ́kẹ̀lé",
+    "prochain_statut": "Ipò tó kàn :",
+    "points_avant": "Àmì {nb} kí ẹ tó dé {statut} | Àmì {nb} kí ẹ tó dé {statut} | Àwọn àmì {nb} kí ẹ tó dé {statut}",
+    "seuils": "{de} àmì → {a} àmì",
+    "statut_max": "Ẹ ti dé ipò tó ga jù lọ",
+    "statut_max_detail": "Ẹ ti dé ipò tó ga jù lọ nínú ìwọ̀n náà. Àwọn àmì yín ṣì ń pọ̀ síi."
+  },
+  "ventilation": {
+    "titre": "Ibo ni àwọn àmì mi ti wá",
+    "total_gagne": "Àmì {n} tí a jèrè lápapọ̀ | Àmì {n} tí a jèrè lápapọ̀ | Àwọn àmì {n} tí a jèrè lápapọ̀",
+    "solde_courant": "iye tó wà lọ́wọ́lọ́wọ́ :",
+    "ecart": "{solde} yín ({valeur_solde}) yàtọ̀ sí àpapọ̀ {gagne} ({valeur_gagne}). Kò burú : iye àmì kò lè lọ sísàlẹ̀ òdo láé, nítorí náà a kò ka àwọn ìyọkúrò tó kọjá ààlà yìí.",
+    "ecart_solde": "iye tó wà lọ́wọ́lọ́wọ́",
+    "ecart_gagne": "tí a jèrè",
+    "mouvements": "Ìyípadà {n} | Ìyípadà {n} | Àwọn ìyípadà {n}"
+  },
+  "historique": {
+    "titre": "Ìtàn àwọn àmì mi",
+    "categorie": "Ẹ̀ka",
+    "toutes_categories": "Gbogbo ẹ̀ka",
+    "du": "Láti",
+    "au": "Títí dé",
+    "aucun_filtre": "Kò sí ìyípadà tó bá àwọn àṣẹ́ wọ̀nyí mu.",
+    "aucun": "Kò sí ìyípadà kankan lọ́wọ́lọ́wọ́.",
+    "ecrete": "a dín in kù sí àmì {nb} (ààlà ọjọ́) | a dín in kù sí àmì {nb} (ààlà ọjọ́) | a dín in kù sí àwọn àmì {nb} (ààlà ọjọ́)",
+    "plafond_atteint": "ààlà ti kún, kò sí àmì tí a fi kún",
+    "reputation": "orúkọ rere {valeur}",
+    "solde": "iye {n}",
+    "pagination": "Ojú-ìwé {page} / {pages} - ìyípadà {nb} | Ojú-ìwé {page} / {pages} - ìyípadà {nb} | Ojú-ìwé {page} / {pages} - àwọn ìyípadà {nb}"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Ìṣàyẹ̀wò òtítọ́",
+    "biblio_humaine": "Ilé ìkàwé ti ènìyàn",
+    "video": "Fídíò Vidafrica",
+    "fiche_pays": "Ìwé àlàyé agbègbè",
+    "profil": "Pírófáìlì",
+    "chaine_tv": "Ìkànnì TV",
+    "station_radio": "Ilé iṣẹ́ rédíò",
+    "emission_tele": "Ètò TV",
+    "emission_radio": "Ètò rédíò",
+    "episode_tele": "Apá TV",
+    "episode_radio": "Apá rédíò",
+    "personnalite_connue": "Ènìyàn olókìkí",
+    "recette_culinaire": "Ìlànà oúnjẹ",
+    "cadeau": "Ẹ̀bùn orí ayélujára"
+  },
+  "mes_cadeaux": {
+    "titre": "Àwọn ẹ̀bùn",
+    "recus": "Tí a gbà",
+    "offerts": "Tí a fúnni",
+    "aucun_recu": "Ẹ kò tíì gba ẹ̀bùn kankan.",
+    "aucun_offert": "Ẹ kò tíì fúnni ní ẹ̀bùn kankan.",
+    "de": "láti ọ̀dọ̀ {nom}",
+    "a": "sí {nom}",
+    "en_points": "ẹ̀bùn ní àmì",
+    "simule": "àfarawé",
+    "simule_titre": "Ìsanwó àfarawé : a ó yọ ọ́ kúrò nígbà tí ìsanwó gidi bá bẹ̀rẹ̀"
+  },
+  "offrir": {
+    "bouton": "Fún ní ẹ̀bùn",
+    "titre": "Fún ní ẹ̀bùn",
+    "pour": "Fún {nom}",
+    "chargement_catalogue": "Ń gbé àkójọ wọlé…",
+    "erreur_catalogue": "Àkójọ àwọn ẹ̀bùn kò sí fún ìgbà díẹ̀.",
+    "connexion_requise": "Ẹ wọlé láti fúnni ní ẹ̀bùn.",
+    "erreur_envoi": "A kò lè pèsè ìfiránṣẹ́ náà.",
+    "erreur_confirmation": "Ìjẹ́rìísí ìsanwó kùnà.",
+    "choisir_cadeau": "Ẹ yan ẹ̀bùn kan",
+    "plus_pts": "+{nb} àmì | +{nb} àmì | +{nb} àmì",
+    "plus_points": "+{nb} àmì | +{nb} àmì | +{nb} àmì",
+    "comment": "Báwo ni ẹ ṣe fẹ́ fún un ?",
+    "mode_soutien": "Àtìlẹ́yìn owó",
+    "mode_soutien_detail": "{beneficiaire} ń lọ sí àpò owó olùgbà, {plateforme} sí pẹpẹ náà. Ó tún gba {points}.",
+    "mode_points": "Ẹ̀bùn ní àmì",
+    "mode_points_detail": "Olùgbà gba {points}, láìsí ìpín owó : gbogbo rẹ̀ lọ sí pẹpẹ náà.",
+    "message_libelle": "Ọ̀rọ̀ kan láti bá a lọ",
+    "message_placeholder": "Ẹ ṣé fún àkóónú yìí !",
+    "recap_cadeau": "Ẹ̀bùn",
+    "recap_beneficiaire": "Olùgbà",
+    "recap_montant": "Iye owó",
+    "recap_part_beneficiaire": "Ìpín olùgbà",
+    "recap_part_plateforme": "Ìpín pẹpẹ",
+    "recap_points": "Àwọn àmì tí a fúnni",
+    "reference": "Ìtọ́kasí : {reference}",
+    "choisir_issue": "Ẹ yan àbájáde ìsanwó àfarawé náà :",
+    "succes_titre": "A ti fi ẹ̀bùn ránṣẹ́ !",
+    "succes_points": "{nom} ti gba {cadeau} yín àti {points}.",
+    "succes_sans_points": "{nom} ti gba {cadeau} yín. Fífi àmì fúnni nípa ẹ̀bùn ti dá dúró lọ́wọ́lọ́wọ́.",
+    "echec_titre": "Ìsanwó kò yọrí sí rere",
+    "echec_detail": "A kò gba owó kankan, a kò sì fúnni ní àmì kankan. Ẹ lè tún bẹ̀rẹ̀ nígbàkígbà tí ẹ bá fẹ́.",
+    "simuler_echec": "Ṣe àfarawé ìkùnà",
+    "confirmer_paiement": "Jẹ́rìísí ìsanwó"
+  }
+}

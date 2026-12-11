@@ -361,7 +361,7 @@ watch(() => props.isOpen, (isOpen) => {
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              class="w-full cursor-pointer text-[14px]/[1.4] text-af-corps file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-af-chocolat/10 file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-chocolat hover:file:bg-af-chocolat/20"
+              class="w-full cursor-pointer text-[14px]/[1.4] text-af-corps file:me-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-af-chocolat/10 file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-chocolat hover:file:bg-af-chocolat/20"
               @change="handleFileChange"
             />
           </div>
@@ -372,7 +372,7 @@ watch(() => props.isOpen, (isOpen) => {
     <template #actions>
       <button
         type="button"
-        class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
+        class="me-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="emit('close')"
       >
         {{ t('commun.actions.annuler') }}

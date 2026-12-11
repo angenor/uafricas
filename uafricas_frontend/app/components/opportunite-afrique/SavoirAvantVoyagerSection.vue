@@ -207,12 +207,12 @@ const proposerSavoir = () => {
           <button
             v-if="savoirsParCategorie[cat.value] && savoirsParCategorie[cat.value]!.length > 0"
             type="button"
-            class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-gray-50 transition-colors"
+            class="w-full flex items-center justify-between px-5 py-4 text-start hover:bg-gray-50 transition-colors"
             @click="basculerCategorie(cat.value)"
           >
             <span class="text-[17px]/[1.4] font-bold text-af-encre">
               {{ t(cat.cle) }}
-              <span class="ml-2 text-sm font-normal text-gray-500">
+              <span class="ms-2 text-sm font-normal text-gray-500">
                 ({{ savoirsParCategorie[cat.value]!.length }})
               </span>
             </span>
@@ -238,7 +238,7 @@ const proposerSavoir = () => {
             >
               <h3 class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">{{ s.titre }}</h3>
               <p class="mb-2 text-[14px]/[1.4] text-af-corps">{{ s.explication }}</p>
-              <p v-if="s.exemple" class="border-l-2 border-af-bordure pl-3 text-[14px]/[1.4] text-af-corps italic">
+              <p v-if="s.exemple" class="border-s-2 border-af-bordure ps-3 text-[14px]/[1.4] text-af-corps italic">
                 {{ s.exemple }}
               </p>
               <div class="flex items-center gap-3 mt-3">

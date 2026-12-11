@@ -33,7 +33,7 @@ const anneesVie = computed(() => {
 <template>
   <button
     type="button"
-    class="group w-full rounded-[10px] border border-af-bordure bg-white p-4 text-left transition hover:border-af-chocolat"
+    class="group w-full rounded-[10px] border border-af-bordure bg-white p-4 text-start transition hover:border-af-chocolat"
     @click="emit('click', personne.id)"
   >
     <div class="flex items-center gap-3">

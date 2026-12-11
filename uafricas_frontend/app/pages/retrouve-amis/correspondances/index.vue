@@ -149,7 +149,7 @@ onUnmounted(() => {
           :disabled="chargement"
           @click="onToutMarquerLu"
         >
-          <font-awesome-icon :icon="['fas', 'check-double']" class="mr-2" />
+          <font-awesome-icon :icon="['fas', 'check-double']" class="me-2" />
           {{ t('amis.correspondances.tout_marquer_lu') }}
         </button>
       </div>
@@ -180,7 +180,7 @@ onUnmounted(() => {
           class="px-4 py-2.5 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
         />
 
-        <div class="flex items-center gap-2 ml-auto">
+        <div class="flex items-center gap-2 ms-auto">
           <span class="text-sm text-af-atone">{{ t('amis.correspondances.trier_par') }}</span>
           <button
             class="px-3 py-2 text-sm rounded-lg border transition-colors cursor-pointer"

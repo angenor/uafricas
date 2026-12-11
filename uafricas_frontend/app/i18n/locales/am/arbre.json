@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "ያው ሰው",
+    "pere": "የ{nom} አባት",
+    "mere": "የ{nom} እናት",
+    "enfant": "የ{nom} ልጅ",
+    "grand_pere": "የ{nom} አያት (ወንድ)",
+    "grand_mere": "የ{nom} አያት (ሴት)",
+    "petit_enfant": "የ{nom} የልጅ ልጅ",
+    "arriere_grand_pere": "የ{nom} ቅድመ አያት (ወንድ)",
+    "arriere_grand_mere": "የ{nom} ቅድመ አያት (ሴት)",
+    "arriere_petit_enfant": "የ{nom} የልጅ ልጅ ልጅ",
+    "frere": "የ{nom} ወንድም",
+    "soeur": "የ{nom} እህት",
+    "oncle": "የ{nom} አጎት",
+    "tante": "የ{nom} አክስት",
+    "neveu": "የ{nom} የወንድም/የእህት ልጅ (ወንድ)",
+    "niece": "የ{nom} የወንድም/የእህት ልጅ (ሴት)",
+    "grand_oncle": "የ{nom} የአያት ወንድም",
+    "grand_tante": "የ{nom} የአያት እህት",
+    "petit_neveu": "የ{nom} የወንድም/የእህት የልጅ ልጅ",
+    "cousin": "የ{nom} የአጎት/የአክስት ልጅ (ወንድ)",
+    "cousine": "የ{nom} የአጎት/የአክስት ልጅ (ሴት)",
+    "cousin_degre": "የ{nom} {degre}ኛ ደረጃ የአጎት/የአክስት ልጅ (ወንድ)",
+    "cousine_degre": "የ{nom} {degre}ኛ ደረጃ የአጎት/የአክስት ልጅ (ሴት)",
+    "ancetre": "የ{nom} ቅድመ አያት ({n} ትውልዶች)",
+    "descendant": "የ{nom} ዘር ({n} ትውልዶች)"
+  },
+  "incompletude": {
+    "parents_manquants": "ወላጆች የሉም",
+    "parent_manquant": "ወላጅ የለም",
+    "mere_manquante": "እናት የለችም",
+    "pere_manquant": "አባት የለም"
+  },
+  "assistant": {
+    "vous": "እርስዎ",
+    "cette_personne": "ይህ ሰው",
+    "non_passer": "አይ፣ እለፍ",
+    "je_ne_sais_pas": "አላውቅም",
+    "a_rejoint": "{nom} ዛፉን ተቀላቅሏል።",
+    "idle": "በጣም ጥሩ። ለማበልጸግ በዛፉ ላይ ያለን ሰው ጠቅ ያድርጉ።",
+    "fin": "እንኳን ደስ አለዎት፣ ዛፍዎ ቅርጽ እየያዘ ነው! 🌳 አሁን በዛፉ ላይ ያሉትን ሰዎች በቀጥታ ጠቅ በማድረግ በነፃነት ማበልጸግ ይችላሉ።",
+    "phases": {
+      "moi": "እርስዎ",
+      "parents": "ወላጆችዎ",
+      "ascendants": "ቅድመ አያቶችዎ",
+      "enfants": "ልጆችዎ",
+      "descendants": "የልጅ ልጆችዎ",
+      "fin": "ተጠናቋል"
+    },
+    "menu": {
+      "parent": "ወላጅ",
+      "enfant": "ልጅ",
+      "conjoint": "የትዳር አጋር",
+      "fin": "አይ፣ ይኸው ነው"
+    },
+    "actions": {
+      "parent": "ወላጅ አክል",
+      "enfant": "ልጅ አክል",
+      "conjoint": "የትዳር አጋር አክል"
+    },
+    "questions": {
+      "moi": "ሰላም! ዛፍዎን አብረን እንገንባ። ለመጀመር ስለ ራስዎ ይንገሩን፦ ስምዎ ማን ነው?",
+      "pere": "የ{nom} አባት ማን ነው?",
+      "mere": "የ{nom} እናትስ ማን ናት?",
+      "asc_gate": "የ{nom} ወላጆችን መሙላት ይፈልጋሉ?",
+      "gp_pere": "የ{nom} አባት ማን ነው?",
+      "gp_mere": "የ{nom} እናትስ?",
+      "enfants_gate": "{nom}፣ ልጆች አሉዎት?",
+      "premier_enfant": "ስለ የመጀመሪያ ልጅዎ ይንገሩን።",
+      "cet_enfant": "ስለዚህ ልጅ ይንገሩን።",
+      "enfants_encore": "ሌላ ልጅ አለዎት?",
+      "desc_gate": "{nom} ልጆች አሉት/አሏት?",
+      "enfant_de": "ስለ {nom} ልጅ ይንገሩን።",
+      "desc_encore": "{nom} ሌላ ልጅ አለው/አላት?",
+      "ctx_menu": "ለ{nom} ምን ማከል ይፈልጋሉ?",
+      "ctx_parent": "የ{nom} ወላጅ ማን ነው?",
+      "ctx_conjoint": "የ{nom} የትዳር አጋር ማን ነው?",
+      "ctx_encore": "ለ{nom} ሌላ ነገር ማከል ይፈልጋሉ?"
+    },
+    "erreurs": {
+      "boucle": "ይህ ትስስር በዛፉ ውስጥ ዑደት ይፈጥራል (አንድ ሰው የራሱ ቅድመ አያት ሊሆን አይችልም)።",
+      "lien_existant": "በእነዚህ ሁለት ሰዎች መካከል የዚህ ዓይነት ትስስር አስቀድሞ አለ።",
+      "creation_lien": "ትስስሩን በመፍጠር ላይ ስህተት ተፈጥሯል።",
+      "creation_personne": "ሰውየውን በመፍጠር ላይ ስህተት ተፈጥሯል።",
+      "connexion": "ግንኙነቱ ተቋርጧል። እባክዎ እንደገና ይሞክሩ።"
+    },
+    "titre": "የዛፍ ረዳት",
+    "recommencer": "እንደገና ጀምር",
+    "confirmer_recommencer": "ውይይቱን እንደገና ይጀምሩ? አስቀድመው የታከሉ ሰዎች በዛፉ ውስጥ ይቆያሉ።",
+    "invite_clic": "ለማበልጸግ በዛፉ ላይ ያለን ሰው ጠቅ ያድርጉ።",
+    "voir_mon_arbre": "ዛፌን አሳይ"
+  },
+  "genre": {
+    "homme": "ወንድ",
+    "femme": "ሴት",
+    "autre": "ሌላ",
+    "non_precise": "ያልተገለጸ",
+    "masculin": "ወንድ",
+    "feminin": "ሴት",
+    "ne_souhaite_pas": "መግለጽ አልፈልግም"
+  },
+  "formulaire": {
+    "nom_obligatoire": "ስም ግዴታ ነው።",
+    "annee_invalide": "ልክ ያልሆነ የትውልድ ዓመት።",
+    "prenoms": "የመጀመሪያ ስም(ዎች)",
+    "nom_requis": "ስም *",
+    "annee_naiss_courte": "የትውልድ ዓመት",
+    "lieu_naiss_courte": "የትውልድ ቦታ",
+    "personne_decedee": "በሕይወት የሌለ ሰው",
+    "annee_invalide_courte": "ልክ ያልሆነ ዓመት",
+    "nom": "ስም",
+    "nom_famille": "የቤተሰብ ስም",
+    "prenoms_label": "የመጀመሪያ ስሞች",
+    "prenoms_optionnel": "የመጀመሪያ ስሞች (አማራጭ)",
+    "genre": "ጾታ",
+    "annee_naissance": "የትውልድ ዓመት",
+    "annee_exemple": "ለምሳሌ፦ 1920",
+    "lieu_naissance": "የትውልድ ቦታ",
+    "lieu_exemple": "ለምሳሌ፦ ዳካር፣ ሴኔጋል",
+    "statut": "ሁኔታ",
+    "en_vie": "በሕይወት አለ",
+    "decede": "ሞቷል/ሞታለች",
+    "enregistrer_modifications": "ለውጦቹን አስቀምጥ",
+    "ajouter_personne": "ሰውየውን አክል"
+  },
+  "lecture_seule": {
+    "bandeau": "የ{nom} ዛፍ፣ ለንባብ ብቻ"
+  },
+  "permission": {
+    "edition": "ማረም",
+    "lecture_seule": "ለንባብ ብቻ"
+  },
+  "invitation": {
+    "invite": "{nom} እንዲተባበሩ ጋብዞዎታል",
+    "permission": "ፈቃድ: {permission}",
+    "accepter": "ተቀበል",
+    "refuser": "አትቀበል"
+  },
+  "personne": {
+    "ne_en": "በ{annee} ተወለደ/ች",
+    "decede_en": "በ{annee} ሞተ/ች",
+    "ne_abrege": "ተ. {annee}"
+  },
+  "modes": {
+    "complet": "ሙሉ እይታ",
+    "ascendant": "ቅድመ አያቶች",
+    "descendant": "ዘሮች"
+  },
+  "barre_outils": {
+    "branches_a_completer": "የሚሞላ ቅርንጫፍ | የሚሞላ ቅርንጫፍ | የሚሞሉ ቅርንጫፎች"
+  },
+  "decouverte": {
+    "sous_titre": "የቤተሰብ ቅርስዎን ይገንቡ፣ ይጠብቁ እና ያስተላልፉ",
+    "intro": "የቤተሰቦቻችን ታሪክ አንዳንድ ጊዜ በጊዜ፣ በርቀት እና በፍልሰት ይጠፋል። {marque} የአፍሪካዊ ወይም የአፍሪካ ዝርያ የቤተሰብ ዛፍዎን እንደገና እንዲገነቡ፣ {memoire} እና ቅርስዎን ለመጪው ትውልድ እንዲያስተላልፉ ይረዳዎታል፣ በአንድነት፣ በቤተሰብ።",
+    "intro_memoire": "የወገኖችዎን ትውስታ እንዲጠብቁ",
+    "ce_que_vous_pouvez": "ማድረግ የሚችሉት",
+    "outils": "በእጅዎ ያሉ መሣሪያዎች",
+    "objectif_titre": "ዓላማችን",
+    "objectif": "የአፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ቤተሰቦችን ትውስታ መጠበቅ፣ በታሪክ እና በፍልሰት የተበተኑ የዘር ሐረጎችን እንደገና ማገናኘት እና በትውልዶች መካከል ያለውን ትስስር ማጠናከር።",
+    "fonctions": {
+      "construire_titre": "ዛፍዎን ይገንቡ",
+      "construire_texte": "የቤተሰብ ዛፍዎን በቤተሰብ ይገንቡ እና ትውልዶችን እጅ ለእጅ ተያይዘው ያገናኙ።",
+      "photos_titre": "ፎቶዎችን ያክሉ",
+      "photos_texte": "ለእያንዳንዱ የዛፉ አባል ፎቶ በማያያዝ ለወገኖችዎ ፊት ይስጡ።",
+      "correspondances_titre": "ተዛማጆችዎን ያግኙ",
+      "correspondances_texte": "ዛፋቸው ከእርስዎ ጋር የሚገናኝ ሌሎች አባላትን ያግኙ እና ተዛማጆችዎን አብራችሁ አረጋግጡ።"
+    },
+    "outils_liste": {
+      "interactif": "በይነተገናኝ ዛፍ",
+      "photos": "ፎቶዎች",
+      "validation": "የትብብር ማረጋገጫ"
+    },
+    "ce_que_vous_pouvez_y": "እዚህ ማድረግ የሚችሉት",
+    "compris": "ገባኝ"
+  },
+  "mon_arbre": "ዛፌ",
+  "votre_arbre": "ዛፍዎ",
+  "autre_arbre": "ሌላ ዛፍ",
+  "suggestion": {
+    "rejeter": "ውድቅ አድርግ",
+    "attente_autre": "የሌላኛውን አባል ማረጋገጫ በመጠባበቅ ላይ",
+    "criteres": {
+      "nom_identique": "ተመሳሳይ ስም",
+      "nom_similaire": "የሚመሳሰል ስም",
+      "meme_lieu": "ተመሳሳይ ቦታ",
+      "lieu_proche": "ቅርብ ቦታ",
+      "dates_compatibles": "የሚጣጣሙ ቀኖች",
+      "meme_genre": "ተመሳሳይ ጾታ"
+    },
+    "statuts": {
+      "en_attente": "በመጠባበቅ ላይ",
+      "confirmee_de_mon_cote": "በእርስዎ በኩል ተረጋግጧል",
+      "confirmee": "በሁለቱም ወገን ተረጋግጧል",
+      "rejetee": "ውድቅ ተደርጓል"
+    }
+  },
+  "lien": {
+    "pere": "አባት",
+    "mere": "እናት",
+    "parent": "ወላጅ",
+    "parent_non_precise": "ወላጅ (ያልተገለጸ)",
+    "conjoint": "የትዳር አጋር",
+    "parent_generique": "ወላጅ (አጠቃላይ)"
+  },
+  "lien_form": {
+    "selectionner_personne": "እባክዎ አንድ ሰው ይምረጡ",
+    "choisir_type": "እባክዎ የትስስር ዓይነት ይምረጡ",
+    "relier_avec": "ከዚህ ጋር አገናኝ",
+    "rechercher_personne": "ሰው ፈልግ…",
+    "chargement_personnes": "ሰዎችን በመጫን ላይ…",
+    "aucune_personne": "ምንም ሰው አልተገኘም",
+    "type_lien": "የትስስር ዓይነት",
+    "creation": "በመፍጠር ላይ…",
+    "creer_lien": "ትስስሩን ፍጠር"
+  },
+  "date_inconnue": "ያልታወቀ",
+  "panneau": {
+    "ajouter_parent_de": "ለ{nom} ወላጅ አክል",
+    "ajouter_enfant_de": "ለ{nom} ልጅ አክል",
+    "ajouter_conjoint_de": "ለ{nom} የትዳር አጋር አክል",
+    "modifier_nom": "{nom}ን አርትዕ",
+    "fiche_personne": "የሰው መረጃ",
+    "nb_parents": "ምንም ወላጅ የለም | {n} ወላጅ | {n} ወላጆች",
+    "nb_enfants": "ምንም ልጅ የለም | {n} ልጅ | {n} ልጆች",
+    "nb_conjoints": "ምንም የትዳር አጋር የለም | {n} የትዳር አጋር | {n} የትዳር አጋሮች",
+    "voir_detail": "ሙሉ ዝርዝሩን አሳይ",
+    "actions": "ድርጊቶች",
+    "supprimer_question": "{nom}ን ይሰርዙ?",
+    "personne_retiree": "ይህ ሰው ከዛፉ ይወገዳል።",
+    "liens_supprimes": "ምንም የቤተሰብ ትስስር አይሰረዝም። | {n} የቤተሰብ ትስስር ይሰረዛል። | {n} የቤተሰብ ትስስሮች ይሰረዛሉ።",
+    "suppression": "በመሰረዝ ላይ..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} አባቱ/አባቷ ነው",
+    "est_sa_mere": "{nom} እናቱ/እናቷ ናት",
+    "est_son_parent": "{nom} ወላጁ/ወላጇ ነው",
+    "non_renseigne": "ያልተሞላ",
+    "non_renseignee": "ያልተሞላ",
+    "personne_ajoutee": "ሰውየው ታክሏል!",
+    "ajoute_a_arbre": "{nom} ወደ የቤተሰብ ዛፍዎ ታክሏል።",
+    "etape": "ደረጃ {n} / {total}",
+    "optionnel": "(አማራጭ)",
+    "quel_lien": "ምን ዓይነት ትስስር?",
+    "passer": "እለፍ",
+    "prefere_classique": "የተለመደ ቅጽ ይመርጣሉ?",
+    "formulaire_rapide": "ፈጣን ቅጽ",
+    "accroche": {
+      "ajout_parent": "ለ{nom} ወላጅ እንጨምር",
+      "ajout_enfant": "ለ{nom} ልጅ እንጨምር",
+      "nom": "ይህ የቤተሰብዎ አባል ስሙ ማን ነው?",
+      "prenom_nom": "ድንቅ! የ{nom} የመጀመሪያ ስም ማን ነው?",
+      "prenom": "የመጀመሪያ ስሙስ ማን ነው?",
+      "genre_nom": "{nom}ን በተሻለ ለማወቅ…",
+      "genre": "እሱን/እሷን በተሻለ ለማወቅ…",
+      "vivant_nom": "{nom} አሁንም በሕይወት አለ/አለች?",
+      "vivant": "ይህ ሰው አሁንም በሕይወት አለ?",
+      "naissance_decede_nom": "{nom} መቼ እንደተወለደ/ች ያውቃሉ?",
+      "naissance_decede": "ይህ ሰው መቼ እንደተወለደ ያውቃሉ?",
+      "naissance_nom": "{nom} መቼ እንደተወለደ/ች ያውቃሉ?",
+      "naissance": "ይህ ሰው መቼ እንደተወለደ ያውቃሉ?",
+      "lieu_nom": "{nom} የት ተወለደ/ች?",
+      "lieu": "የት ተወለደ/ች?",
+      "recap_nom": "የ{nom} ገጽታ ይኸውና!",
+      "recap": "ማጠቃለያው ይኸውና!"
+    },
+    "transitions": {
+      "merci_souvenir": "ለዚህ ትዝታ እናመሰግናለን",
+      "honorons": "ትውስታውን እናክብር",
+      "continuons": "እንቀጥል…",
+      "parfait": "ፍጹም!",
+      "tres_bien": "በጣም ጥሩ!",
+      "presque": "ሊጠናቀቅ ነው!",
+      "encore_un_peu": "ትንሽ ቀርቷል…",
+      "bientot_fini": "በቅርቡ ያልቃል!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: የቤተሰብ ዛፌ | AfricanS",
+    "pagination": "{debut}–{fin} ከ{total}",
+    "aide": "Rootstree ምንድን ነው?",
+    "ajouter_personne": "ሰው አክል",
+    "personnes_enregistrees": "ምንም የተመዘገበ ሰው የለም | {n} የተመዘገበ ሰው | {n} የተመዘገቡ ሰዎች",
+    "rechercher_personne": "ሰው ፈልግ",
+    "rechercher_placeholder": "በስም ወይም በመጀመሪያ ስም ይፈልጉ…",
+    "arbre_vide": "ዛፍዎ ባዶ ነው",
+    "arbre_vide_texte": "የቤተሰብ ዛፍዎን መገንባት ለመጀመር የመጀመሪያውን ሰው ያክሉ።",
+    "ajouter_premiere": "የመጀመሪያ ሰዬን አክል",
+    "mon_espace": "ቦታዬ",
+    "decouvertes": "ግኝቶች",
+    "nouvelle_personne": "አዲስ ሰው"
+  },
+  "decouvertes": {
+    "erreur_chargement": "ግኝቶቹን በመጫን ላይ ስህተት ተፈጥሯል",
+    "erreur_confirmation": "በማረጋገጥ ላይ ስህተት ተፈጥሯል",
+    "erreur_rejet": "ውድቅ በማድረግ ላይ ስህተት ተፈጥሯል",
+    "titre": "ግኝቶቼ",
+    "description": "በዛፍዎ እና በሌሎች የማህበረሰቡ አባላት ዛፎች መካከል የተገኙ ተዛማጆችን ያስሱ።",
+    "vide_titre": "እስካሁን ምንም ተዛማጅ የለም",
+    "vide_texte": "የቤተሰብ ትስስሮችን የማግኘት ዕድልዎን ለመጨመር የቤተሰብ ዛፍዎን በተጨማሪ ሰዎች፣ ስሞች እና ቦታዎች ያበልጽጉ።",
+    "enrichir": "ዛፌን አበልጽግ",
+    "nouvelles": "አዳዲስ ጥቆማዎች",
+    "en_attente_autre": "ሌላኛውን አባል በመጠባበቅ ላይ",
+    "confirmees": "የተረጋገጡ ተዛማጆች",
+    "confirmee": "ተረጋግጧል",
+    "voir_dans_arbre": "በዛፉ ውስጥ አሳይ"
+  },
+  "fiche": {
+    "sous_titre": "በዛፍዎ ውስጥ ያለ ሰው መረጃ",
+    "fiche": "መረጃ",
+    "introuvable": "ሰውየው አልተገኘም",
+    "introuvable_texte": "ይህ መረጃ የለም ወይም የዛፍዎ አካል አይደለም።",
+    "retour_arbre": "ወደ ዛፉ ተመለስ",
+    "naissance": "ልደት",
+    "deces": "ሞት",
+    "confirmer_suppression": "{nom}ን መሰረዝ ያረጋግጣሉ?",
+    "suppression_texte": "ይህ ድርጊት ሰውየውን እና ተያያዥ የቤተሰብ ትስስሮቹን በሙሉ ከዛፍዎ ይሰርዛል።",
+    "suppression_en_cours": "በመሰረዝ ላይ…",
+    "supprimer_definitivement": "እስከመጨረሻው ሰርዝ",
+    "ajouter_lien": "የቤተሰብ ትስስር አክል",
+    "nouveau_lien": "አዲስ የቤተሰብ ትስስር",
+    "cette_fiche": "ይህ መረጃ",
+    "visualisation": "እይታ",
+    "toutes_personnes": "ሁሉም ሰዎች",
+    "parents": "ወላጆች",
+    "enfants": "ልጆች",
+    "conjoints": "የትዳር አጋሮች",
+    "enfant": "ልጅ",
+    "aucun_parent": "ምንም የተመዘገበ ወላጅ የለም",
+    "aucun_enfant": "ምንም የተመዘገበ ልጅ የለም",
+    "aucun_conjoint": "ምንም የተመዘገበ የትዳር አጋር የለም"
+  },
+  "visualisation": {
+    "erreur_chargement": "ዛፉን በመጫን ላይ ስህተት ተፈጥሯል",
+    "erreur_creation": "በመፍጠር ላይ ስህተት ተፈጥሯል",
+    "erreur_modification": "በማሻሻል ላይ ስህተት ተፈጥሯል",
+    "erreur_suppression": "በመሰረዝ ላይ ስህተት ተፈጥሯል",
+    "chargement": "ዛፉን በመጫን ላይ...",
+    "vide_texte": "ደረጃ በደረጃ ለመገንባት በረዳቱ ይመሩ።",
+    "construire_assistant": "ዛፌን በረዳቱ ገንባ",
+    "assistant": "ረዳት"
+  }
+}

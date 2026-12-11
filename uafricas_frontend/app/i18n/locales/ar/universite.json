@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "المعهد الجامعي لتنمية أفريقيا",
+    "intro": "يتيح {nom} الوصول إلى تعليم عالٍ جيد لجميع الأفارقة أينما كانوا في العالم. ويقدّم المعهد {formations} حول القضايا المهمة لتنمية القارة وتعزيز حوكمتها.",
+    "formations_masse": "دورات تدريبية جماهيرية",
+    "vision_titre": "رؤيتنا",
+    "vision_texte": "أن نصبح المرجع في التعليم الرقمي في أفريقيا، بإقامة جسر بين أفضل المؤسسات الأكاديمية في القارة والمتعلمين في الشتات.",
+    "valeurs_titre": "قيمنا",
+    "valeurs": {
+      "excellence": "التميز الأكاديمي",
+      "accessibilite": "إتاحة الوصول والشمول",
+      "innovation": "الابتكار التربوي",
+      "collaboration": "التعاون الأفريقي",
+      "durable": "التنمية المستدامة",
+      "integrite": "النزاهة والشفافية"
+    },
+    "impact_titre": "أثرنا",
+    "impact_texte": "تمكين آلاف المتعلمين من الحصول على تعليم جيد، والإسهام بذلك في تنمية الكفاءات وفي التحول الرقمي لأفريقيا."
+  },
+  "presentation": {
+    "sous_titre": "الجامعة الرقمية في خدمة تنمية أفريقيا",
+    "intro": "{nom} جامعة أفريقية إلكترونية تجعل التدريب {portee}. وهي تنشر على نطاق واسع دروسًا وبرامج وورشًا مصممة لمواجهة التحديات الكبرى للقارة، من أجل تعزيز كفاءات المواطنين والمهنيين والمنظمات، وفتح آفاق أفضل للتوظيف والنجاح.",
+    "portee": "في متناول الجميع",
+    "que_faire": "ما يمكنك فعله هنا",
+    "outils_titre": "الأدوات المتاحة لك",
+    "objectif_titre": "هدفنا",
+    "objectif_texte": "تنمية الكفاءات في أفريقيا على نطاق واسع، وتحسين قابلية التوظيف والأداء، وتعزيز قدرات المنظمات الأفريقية.",
+    "compris": "فهمت",
+    "fonctionnalites": {
+      "former_titre": "تعلّم عبر الإنترنت",
+      "former_texte": "دروس منظمة في فصول ودروس، وفق وتيرتك، مع متابعة التقدم.",
+      "competences_titre": "طوّر كفاءاتك",
+      "competences_texte": "الحوكمة، الابتكار، الذكاء الاصطناعي، ريادة الأعمال، التنمية الاقتصادية والاجتماعية."
+    },
+    "outils": {
+      "elearning": "منصة التعلّم الإلكتروني",
+      "inscription": "التسجيل في الدورات التدريبية",
+      "suivi": "متابعة التقدم"
+    }
+  },
+  "formation": {
+    "type_defaut": "دورة تدريبية",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "ورشة",
+      "concertation": "تشاور",
+      "grand_public": "دورات تدريبية للعموم"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "التسجيل مفتوح",
+      "complet": "مكتمل",
+      "en_cours": "جارية",
+      "termine": "منتهية",
+      "annule": "ملغاة",
+      "programme": "مجدولة",
+      "suspendu": "معلّقة"
+    },
+    "prochainement": "قريبًا",
+    "formats": {
+      "en_ligne": "عبر الإنترنت",
+      "presentiel": "حضوري",
+      "hybride": "مدمج"
+    },
+    "formateur": "المدرّب",
+    "debut": "البداية",
+    "places": "المقاعد",
+    "inscrits_sur": "{inscrits}/{places} مسجلين"
+  },
+  "filtres": {
+    "titre": "تصفية الدورات التدريبية",
+    "type": "نوع الدورة التدريبية",
+    "statut": "الحالة",
+    "reinitialiser": "إعادة تعيين عوامل التصفية"
+  },
+  "faculte": {
+    "ecole_partenaire": "مدرسة شريكة",
+    "licences": "لا إجازات | {n} إجازة | {n} إجازات",
+    "masters": "لا ماجستير | {n} ماجستير | {n} ماجستير",
+    "doctorats": "لا دكتوراه | {n} دكتوراه | {n} دكتوراه",
+    "certificats": "لا شهادات | {n} شهادة | {n} شهادات",
+    "interesses": "{n} مهتم | {n} مهتم | {n} مهتمين",
+    "manifester_interet": "إبداء اهتمامي",
+    "erreur_chargement": "تعذّر تحميل هذه الكلية حاليًا.",
+    "meta_titre": "كلية | Muniversa",
+    "libelle": "كلية",
+    "programmes": {
+      "licences": "الإجازات",
+      "masters": "الماجستير",
+      "doctorats": "الدكتوراه",
+      "certificats": "الشهادات"
+    },
+    "non_chargee": "تعذّر تحميل هذه الكلية",
+    "introuvable": "الكلية غير موجودة",
+    "introuvable_texte": "الكلية التي تبحث عنها غير موجودة أو لم تعد شريكة.",
+    "retour": "الرجوع إلى الكليات",
+    "a_propos": "نبذة",
+    "programmes_proposes": "البرامج المقدّمة",
+    "points_forts": "نقاط القوة",
+    "domaines": "مجالات الدراسة",
+    "site": "موقع المؤسسة",
+    "conditions": "شروط القبول",
+    "diplome_minimum": "الشهادة الدنيا",
+    "langues_enseignement": "لغات التدريس",
+    "frais_annuels": "الرسوم السنوية",
+    "frais_fourchette": "من {min} إلى {max} فرنك CFA",
+    "bourses": "منح ممكنة",
+    "periodes": "فترات التسجيل",
+    "effectifs": "أعداد الطلاب",
+    "inscrits_total": "إجمالي المسجلين",
+    "cette_annee": "هذا العام",
+    "candidater": "التقديم"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} س {m}",
+    "titre": "برنامج الدورة التدريبية",
+    "chapitres": "لا فصول | {n} فصل | {n} فصول",
+    "lecons": "لا دروس | {n} درس | {n} دروس",
+    "vide": "سيتاح البرنامج المفصّل لهذه الدورة التدريبية قريبًا.",
+    "ma_progression": "تقدّمي",
+    "progression": "{faites}/{total} دروس · {pct} %",
+    "reserve_titre": "محتوى مخصص للمسجلين",
+    "reserve_texte": "سجّل مجانًا للوصول إلى مقاطع الفيديو والمواد والموارد الخاصة بكل درس.",
+    "inscrire_acceder": "سجّل للوصول",
+    "chapitre_n": "الفصل {n}.",
+    "document": "مستند",
+    "video_lecon": "فيديو الدرس",
+    "telecharger_document": "تنزيل المستند",
+    "lecon_terminee": "الدرس منتهٍ",
+    "marquer_terminee": "وضع علامة كمنتهٍ"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: المعهد الجامعي لتنمية أفريقيا | AfricanS",
+    "meta_description": "تعميم دورات تدريبية جماهيرية حول قضايا التنمية والحوكمة في أفريقيا.",
+    "sections": {
+      "facultes_titre": "الكليات",
+      "facultes_description": "اكتشف كلياتنا الشريكة وبرامجها المتميزة.",
+      "facultes_action": "استكشاف الكليات",
+      "formations_titre": "الدورات التدريبية",
+      "formations_description": "MOOC وورش وتشاورات لتطوير كفاءاتك."
+    },
+    "voir_formations": "عرض الدورات التدريبية",
+    "aide": "ما هو Muniversa؟",
+    "a_venir": "الدورات التدريبية القادمة",
+    "inscrits": "{n} مسجل | {n} مسجل | {n} مسجلين",
+    "aucune_titre": "لا توجد دورات تدريبية قادمة حاليًا",
+    "aucune_texte": "ستظهر الجلسات القادمة هنا فور فتحها.",
+    "stats": {
+      "titre": "الإحصاءات",
+      "facultes": "الكليات الشريكة",
+      "formations": "الدورات التدريبية المتاحة",
+      "apprenants": "المتعلمون المسجلون",
+      "territoires": "الأقاليم الممثلة"
+    }
+  },
+  "formations": {
+    "titre": "الدورات التدريبية المتاحة",
+    "sous_titre": "MOOC وCLOM وورش وتشاورات لتطوير كفاءاتك",
+    "compteur": "لا دورات تدريبية | {n} دورة تدريبية | {n} دورات تدريبية",
+    "rechercher": "البحث عن دورة تدريبية",
+    "recherche_placeholder": "العنوان، المتحدث، كلمة مفتاحية…",
+    "trier_par": "ترتيب حسب",
+    "aucune_critere": "لا توجد دورة تدريبية تطابق معاييرك",
+    "aucune_programmee": "لا توجد دورات تدريبية مجدولة حاليًا",
+    "filtres": "عوامل التصفية",
+    "aussi": "أيضًا في Muniversa",
+    "mon_espace": "مساحتي",
+    "africalive": "Africalive",
+    "inscription_titre": "التسجيل في الدورة التدريبية",
+    "inscription_confirmer": "أنت على وشك التسجيل في {titre}.",
+    "inscription_en_cours": "جارٍ التسجيل…",
+    "meta_titre": "الدورات التدريبية | Muniversa",
+    "inscription_reussie": "تم التسجيل بنجاح!",
+    "inscription_erreur": "خطأ أثناء التسجيل. تحقق من أنك سجّلت الدخول."
+  },
+  "detail": {
+    "introuvable_titre": "الدورة التدريبية غير موجودة",
+    "introuvable_texte": "هذه الدورة التدريبية غير موجودة أو لم تعد متاحة.",
+    "retour": "الرجوع إلى الدورات التدريبية",
+    "objectif": "الهدف",
+    "objectif_vide": "ستُحدَّد أهداف هذه الدورة التدريبية قريبًا.",
+    "presentation": "التقديم",
+    "prerequis": "المتطلبات المسبقة",
+    "intervenants": "المتحدثون",
+    "responsable": "مسؤول الدورة التدريبية",
+    "autres_intervenants": "قد يُعلن عن متحدثين آخرين قبل الانطلاق.",
+    "inscription": "التسجيل",
+    "acces_en_ligne": "الوصول عبر الإنترنت",
+    "inscrit": "أنت مسجل",
+    "fin": "النهاية",
+    "format": "الصيغة",
+    "ville": "المدينة",
+    "certifiante": "تمنح شهادة",
+    "evaluation_finale": "تقييم نهائي"
+  },
+  "facultes": {
+    "meta_titre": "الكليات الشريكة | Muniversa",
+    "titre": "كلياتنا الشريكة",
+    "sous_titre": "الكليات التي تتعاون مع Muniversa من أجل نجاحك الأكاديمي",
+    "compteur": "لا كليات | {n} كلية | {n} كليات",
+    "inscriptions_fermees": "التسجيل مغلق",
+    "aucune": "لا توجد كليات شريكة حاليًا",
+    "aucune_critere": "لا توجد كلية تطابق معاييرك",
+    "recherche_placeholder": "الاسم، الاختصار، المجال…",
+    "domaine": "مجال الدراسة",
+    "tous_domaines": "جميع المجالات",
+    "type_etablissement": "نوع المؤسسة",
+    "tous_types": "جميع الأنواع",
+    "public": "عامة",
+    "prive": "خاصة",
+    "ouvertes_uniquement": "التسجيل المفتوح فقط",
+    "interet_pour": "أنت تبدي اهتمامك بـ{titre}.",
+    "candidature_fermee": "التقديم عبر الإنترنت غير مفتوح بعد. في الأثناء، تواصل مباشرة مع المؤسسة الشريكة.",
+    "erreur_liste": "خطأ أثناء تحميل الكليات",
+    "erreur_introuvable": "الكلية غير موجودة",
+    "erreur_detail": "خطأ أثناء تحميل الكلية"
+  },
+  "mon_espace": {
+    "titre": "مساحتي في INUDA",
+    "sous_titre": "تابع مسارك التدريبي",
+    "mes_inscriptions": "تسجيلاتي",
+    "gerer": "أدر دوراتك التدريبية وتابع تقدّمك",
+    "retour": "الرجوع إلى INUDA",
+    "stats": {
+      "suivies": "الدورات التدريبية المتابَعة",
+      "terminees": "المنتهية"
+    },
+    "statuts": {
+      "en_cours": "جارية",
+      "terminee": "منتهية",
+      "non_commencee": "لم تبدأ"
+    },
+    "demo_titre": "وضع العرض التجريبي",
+    "demo_texte": "تعرض هذه الصفحة بيانات تجريبية. سجّل الدخول لرؤية تسجيلاتك الفعلية ومتابعة تقدّمك.",
+    "recherche_placeholder": "ابحث عن دورة تدريبية...",
+    "tous_statuts": "جميع الحالات",
+    "progression": "التقدّم",
+    "inscrit_le": "مسجل في {date}",
+    "heures_estimees": "{n} س تقديريًا",
+    "certificat": "شهادة",
+    "aucune": "لم يُعثر على أي تسجيل",
+    "decouvrir": "اكتشاف الدورات التدريبية",
+    "meta_titre": "مساحتي - INUDA",
+    "fil_universite": "الجامعة",
+    "fil_mon_espace": "مساحتي"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "ما هو BadGoodhabits؟",
+      "erreur_chargement": "تعذّر تحميل المساهمات",
+      "feliciter": "إشادة",
+      "gravite": "الخطورة",
+      "impact": "الأثر",
+      "impact_niveau": "أثر {niveau}",
+      "meta_description": "التنديد بالممارسات السيئة والإشادة بالأعمال الجيدة.",
+      "meta_titre": "BadGoodhabits: الحوكمة المواطنية | AfricanS",
+      "preuve": "دليل",
+      "sous_titre": "التنديد بالممارسات السيئة والإشادة بالأعمال الجيدة",
+      "vide": "ستظهر المساهمات المنشورة هنا."
+    },
+    "compteurs": {
+      "felicitations": "{n} إشادة | {n} إشادة | {n} إشادات",
+      "likes": "{n} إعجاب | {n} إعجاب | {n} إعجابات",
+      "soutiens": "{n} دعم | {n} دعم | {n} دعم"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "أنشئ مرجعًا للممارسات الجيدة القابلة للتكرار.",
+            "titre": "استثمار المبادرات"
+          },
+          "partager": {
+            "texte": "انشر المساهمات على حائط المجتمع للتعريف بها.",
+            "titre": "المشاركة على نطاق واسع"
+          },
+          "signaler": {
+            "texte": "وثّق الممارسات السيئة بالأدلة (صور، مستندات PDF).",
+            "titre": "الإبلاغ عمّا يضر"
+          },
+          "valoriser": {
+            "texte": "سلّط الضوء على مبادرات نموذجية وملهمة.",
+            "titre": "إبراز الأفضل"
+          }
+        },
+        "intro": "أفعالنا اليومية تصنع أفريقيا الغد. {marque} فضاء مواطني من أجل {bonnes} و{nuit} بالمصلحة العامة، استنادًا إلى وقائع قابلة للتحقق: لننمّي معًا المسؤولية والشفافية والمواطنة الفاعلة.",
+        "intro_bonnes": "إبراز الممارسات الجيدة",
+        "intro_nuit": "الإبلاغ عمّا يضر",
+        "objectif": "تعزيز روح المواطنة والإحساس بالمسؤولية، وتشجيع الشفافية والمساءلة، ونشر نماذج إيجابية تلهم أكبر عدد من الناس.",
+        "outils": {
+          "gravite": "الخطورة والأثر",
+          "partage": "المشاركة المجتمعية",
+          "photos": "صور ومستندات (PDF)",
+          "signalements": "بلاغات مدعومة بالأدلة"
+        },
+        "sous_titre": "ندّد بما يضر، وأشِد بما يلهم"
+      },
+      "commun": {
+        "faire": "ما يمكنك فعله هنا",
+        "notre_objectif": "هدفنا",
+        "outils": "الأدوات المتاحة لك"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "نظّم كل تحليل في جزأين: الحكم المسبق والواقع.",
+            "titre": "نشر عمليات التحقق"
+          },
+          "reagir": {
+            "texte": "أعجب بالأجزاء، وتفاعل بالرموز التعبيرية، وأبلغ عن المحتويات المضللة.",
+            "titre": "التفاعل والإبلاغ"
+          },
+          "sources": {
+            "texte": "اذكر المصدر الأصلي وأرفق دليلًا (صورة أو PDF).",
+            "titre": "العودة إلى المصادر"
+          },
+          "verifier": {
+            "texte": "افحص المقالات والصور ومقاطع الفيديو والشائعات مع الآخرين.",
+            "titre": "التحقق معًا"
+          }
+        },
+        "intro": "تنتشر على الإنترنت أفكار مسبقة ومعلومات كاذبة كثيرة عن أفريقيا. {marque} فضاء نتحقق فيه {ensemble} من المحتويات المتداولة، مقالات وصورًا ومقاطع فيديو وشائعات، للتمييز بين الصحيح والخاطئ ورواية أفريقيا {fiable}.",
+        "intro_ensemble": "معًا",
+        "intro_fiable": "بصورة موثوقة ودقيقة ومتحقق منها",
+        "objectif": "الحد من التضليل والصور النمطية عن أفريقيا، وتعزيز الحس النقدي لدى الجميع، وتقديم صورة أكثر إنصافًا عن القارة.",
+        "outils": {
+          "collaborative": "تحقق تشاركي",
+          "reactions": "التفاعلات والإبلاغ",
+          "sources": "المصادر والأدلة",
+          "volets": "جزءا الحكم المسبق / الواقع"
+        },
+        "sous_titre": "تحقق من المعلومة ودافع عن الحقيقة بشأن أفريقيا"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "اربط فكرتك بموضوع: الحوكمة، التعليم، الصحة، البيئة…",
+            "titre": "استهداف قضية"
+          },
+          "diffuser": {
+            "texte": "شارك الاقتراحات التي تلهمك على حائط المجتمع.",
+            "titre": "النشر للمجتمع"
+          },
+          "explorer": {
+            "texte": "تصفّح أفكار المجتمع وصفّها حسب الموضوع والإقليم.",
+            "titre": "استكشاف الاقتراحات"
+          },
+          "proposer": {
+            "texte": "انشر اقتراحًا منظمًا: الهدف، والآليات العملية، والمستفيدون.",
+            "titre": "اقتراح فكرة"
+          }
+        },
+        "intro": "تزخر أفريقيا بالأفكار والمواهب. {marque} مختبر للذكاء الجماعي: فضاء نجمع فيه الأفكار والخبرات والتجارب لنتصوّر معًا {reponses} لتحديات القارة والمنحدرين من أصل أفريقي والشتات.",
+        "intro_reponses": "حلولًا ملموسة",
+        "objectif": "إبراز حلول مبتكرة لتنمية أفريقيا، وتوسيع مشاركة المواطنين في التفكير في القضايا الكبرى، والتقريب بين الخبراء والمؤسسات والمواطنين.",
+        "outils": {
+          "categories": "فئات موضوعية",
+          "partage": "المشاركة المجتمعية",
+          "recherche": "البحث والتصفية",
+          "structurees": "اقتراحات منظمة"
+        },
+        "sous_titre": "مختبر للذكاء الجماعي من أجل أفريقيا"
+      }
+    },
+    "erreurs": {
+      "chargement": "خطأ أثناء التحميل",
+      "inconnue": "خطأ غير معروف",
+      "partage": "خطأ أثناء المشاركة.",
+      "reaction": "خطأ أثناء التفاعل",
+      "signalement": "خطأ أثناء الإبلاغ"
+    },
+    "factcheck": {
+      "aide": "ما هو Factcheck؟",
+      "meta_description": "نتحقق معًا من الأفكار المسبقة والمعلومات الكاذبة المتداولة عن أفريقيا.",
+      "meta_titre": "Factcheck: الحوكمة المواطنية | AfricanS",
+      "prejuge": "حكم مسبق",
+      "preuve_pdf": "دليل (PDF)",
+      "preuve_photo": "عرض الدليل (صورة)",
+      "publier": "نشر Factcheck",
+      "realite": "الواقع",
+      "sans_preuve": "لا يوجد دليل",
+      "sources": "المصادر",
+      "sous_titre": "التحقق من الأفكار المسبقة عن أفريقيا",
+      "type": {
+        "adage_legende": "مثل / أسطورة",
+        "fait_vecu": "واقعة معاشة أو ملاحظة",
+        "on_dit": "يُقال / مسموع"
+      },
+      "vide": "ستظهر عمليات التحقق المنشورة هنا."
+    },
+    "filtres": {
+      "titre": "عوامل التصفية",
+      "tous_territoires": "جميع الأقاليم",
+      "verifies_uniquement": "الموثّقة فقط"
+    },
+    "ideaforces": {
+      "aide": "ما هو Ideaforces؟",
+      "aucune": "لم يُعثر على أي فكرة",
+      "meta_description": "مشاركة الأفكار والتوجهات حول قضايا التنمية في القارة.",
+      "meta_titre": "Ideaforces: الحوكمة المواطنية | AfricanS",
+      "objectif": "الهدف",
+      "proposer": "اقتراح فكرة",
+      "sous_titre": "مشاركة الأفكار والتوجهات حول قضايا التنمية",
+      "vide": "ستظهر الاقتراحات المنشورة هنا."
+    },
+    "index": {
+      "aucune": "لا توجد مساهمات حاليًا",
+      "contributions": "المساهمات",
+      "dernieres": "أحدث المساهمات",
+      "espaces": {
+        "badhabits": "الإبلاغ عن الممارسات السيئة والعادات الضارة.",
+        "factcheck": "التحقق من الوقائع ومكافحة التضليل.",
+        "ideaforces": "اقتراح أفكار وقوى إيجابية من أجل أفريقيا."
+      },
+      "espaces_titre": "الفضاءات المواطنية الثلاثة",
+      "explorer": "استكشاف",
+      "meta_description": "إشراك المواطنين الأفارقة والمنحدرين من أصل أفريقي والشتات في تحسين الحوكمة السياسية والاجتماعية والاقتصادية في أفريقيا.",
+      "meta_titre": "Novagouv: الحوكمة المواطنية | AfricanS",
+      "sous_titre": "ساهم في تحسين مجتمعنا",
+      "vide": "ستظهر مساهمات الفضاءات الثلاثة هنا فور نشرها."
+    },
+    "liste": {
+      "aucun_resultat": "لم يُعثر على أي نتيجة",
+      "filtres": "(مصفّاة) | (مصفّاة) | (مصفّاة)",
+      "modifier_filtres": "جرّب تعديل عوامل تصفية البحث.",
+      "resultats": "لا توجد نتائج | {n} نتيجة | {n} نتائج"
+    },
+    "modale": {
+      "ajouter_url": "إضافة عنوان URL",
+      "aucun_media": "لا توجد وسائط. أضف عناوين URL لصور أو مقاطع فيديو أو مستندات عند الحاجة.",
+      "choisir_image": "اختيار صورة",
+      "date_publication": "التاريخ المسجل هو تاريخ النشر.",
+      "erreur_publication": "خطأ أثناء النشر",
+      "erreur_territoires": "خطأ في تحميل الأقاليم",
+      "erreurs": {
+        "territoire": "يرجى اختيار إقليم."
+      },
+      "image": "صورة توضيحية",
+      "image_invalide": "يرجى اختيار صورة (JPEG أو PNG أو WebP).",
+      "joindre": "إرفاق ملف",
+      "localisation": "الموقع",
+      "medias": "الوسائط (عناوين URL اختيارية)",
+      "pdf_joint": "مستند PDF مرفق",
+      "photo_jointe": "صورة مرفقة",
+      "preuve": "دليل (صورة أو PDF)",
+      "publication_en_cours": "جارٍ النشر…",
+      "publication_immediate": "ستُنشر مساهمتك فورًا وستكون مرئية لجميع المستخدمين.",
+      "region": "المنطقة",
+      "retirer_image": "إزالة الصورة",
+      "retirer_preuve": "إزالة الدليل",
+      "retirer_url": "إزالة عنوان URL رقم {n}",
+      "selectionner_territoire": "اختيار إقليم",
+      "televersement": "جارٍ الرفع…",
+      "televersement_impossible": "تعذّر الرفع",
+      "ville": "المدينة / الحي / المنطقة"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "إضافة آلية",
+      "ajouter_solution": "إضافة اقتراح",
+      "anonyme": "النشر بشكل مجهول",
+      "anonyme_aide": "لن يظهر اسمك للعموم",
+      "aucun_media": "لا توجد وسائط. أضف عناوين URL لصور أو مقاطع فيديو عند الحاجة.",
+      "aucune_modalite": "لا توجد آليات. أضف آلية عملية واحدة على الأقل.",
+      "aucune_solution": "لا توجد اقتراحات. اقترح حلولًا ملموسة (اختياري).",
+      "categories_bonne": {
+        "civisme": "روح المواطنة",
+        "education": "التعليم",
+        "environnement": "البيئة",
+        "initiative_citoyenne": "مبادرة مواطنية",
+        "innovation_sociale": "ابتكار اجتماعي",
+        "leadership_exemplaire": "قيادة نموذجية",
+        "sante": "الصحة",
+        "service_public_exemplaire": "خدمة عامة نموذجية",
+        "solidarite": "التضامن",
+        "transparence": "الشفافية"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "وصول محدود إلى الخدمات",
+        "corruption": "الفساد",
+        "infrastructure_degradee": "بنية تحتية متدهورة",
+        "insalubrite": "انعدام النظافة",
+        "probleme_securite": "مشكلة أمنية",
+        "service_public_defaillant": "خدمة عامة متعثرة"
+      },
+      "courriel": "البريد الإلكتروني",
+      "description_placeholder_bonne": "صف هذه الممارسة الجيدة باختصار…",
+      "description_placeholder_mauvaise": "صف المشكلة باختصار…",
+      "details": "تفاصيل المشكلة",
+      "details_placeholder": "اشرح المشكلة بالتفصيل، وسياقها، وعواقبها…",
+      "erreurs": {
+        "courriel": "أدخل بريدًا إلكترونيًا صالحًا.",
+        "details": "يجب أن تحتوي تفاصيل المشكلة على 10 أحرف على الأقل.",
+        "identite": "اسمك واسم عائلتك كما في الحالة المدنية مطلوبان للإبلاغ.",
+        "modalite": "أضف آلية واحدة على الأقل لقابلية التكرار.",
+        "telephone": "أدخل رقم هاتف للتواصل."
+      },
+      "etapes": {
+        "detail": "التفاصيل",
+        "pratique": "الممارسة",
+        "preuves": "الأدلة والمكان",
+        "publication": "أنت والنشر"
+      },
+      "identite": "معلومات هويتك",
+      "identite_aide": "لا يمكن أن يكون البلاغ مجهولًا: يجب أن تشارك هويتك الحقيقية وبيانات الاتصال بك.",
+      "modalite_placeholder": "الآلية {n}…",
+      "modalites": "الآليات العملية لقابلية التكرار",
+      "modalites_aide": "صف الآليات العملية لتكرار هذه الممارسة الجيدة: الخطوات، الشروط، الوسائل…",
+      "modalites_max": "(10 آليات كحد أقصى)",
+      "nom": "اسم العائلة (الحالة المدنية)",
+      "prenom": "الاسم الأول (الحالة المدنية)",
+      "preuves": "الأدلة (صور أو PDF)",
+      "preuves_aide": "حتى 5 ملفات (صور JPEG أو PNG أو WebP أو PDF).",
+      "publication_bonne": "ستُنشر إشادتك فورًا. التزم بالوقائع وكن ملهمًا.",
+      "publication_mauvaise": "سيُنشر بلاغك فورًا. التزم بالوقائع والاحترام.",
+      "reproductibilite": "قابلية التكرار / النقل",
+      "reproductibilite_placeholder": "كيف يمكن لمجتمعات أخرى تكرار هذا العمل؟",
+      "retirer_modalite": "إزالة الآلية {n}",
+      "retirer_preuve": "إزالة الدليل {n}",
+      "retirer_solution": "إزالة الاقتراح {n}",
+      "solution_placeholder": "الاقتراح {n}…",
+      "solutions": "الحلول المقترحة",
+      "solutions_max": "(10 اقتراحات كحد أقصى)",
+      "sous_titre_bonne": "إبراز عمل نموذجي في الحوكمة",
+      "sous_titre_mauvaise": "التنديد بمشكلة في الحوكمة",
+      "telephone": "التواصل (الهاتف)",
+      "temoignages": "الشهادات",
+      "temoignages_placeholder_bonne": "شهادات، أرقام، وسائط…",
+      "temoignages_placeholder_mauvaise": "شهادات أشخاص متضررين أو عاينوا الوقائع…",
+      "temoignages_preuves": "الشهادات / الأدلة",
+      "titre_placeholder_bonne": "لخّص الممارسة الجيدة في جملة واحدة…",
+      "titre_placeholder_mauvaise": "لخّص الممارسة السيئة في جملة واحدة…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} حرف (10 على الأقل)",
+      "contenu": "محتوى Factcheck",
+      "contenu_placeholder": "صف الفكرة المسبقة المراد التحقق منها وقدّم تحليلك المستند إلى الوقائع…",
+      "contenu_trop_court": "يجب أن يحتوي محتوى Factcheck على 10 أحرف على الأقل.",
+      "etapes": {
+        "affirmation": "الادعاء",
+        "analyse": "التحليل"
+      },
+      "sinon_sans_preuve": "وإلا فسيُعرض « لا يوجد دليل ».",
+      "source": "المصدر",
+      "sous_titre": "التحقق من فكرة مسبقة عن أفريقيا",
+      "titre": "نشر FactCheck",
+      "titre_prejuge": "عنوان الحكم المسبق",
+      "titre_realite": "عنوان الواقع",
+      "type": "النوع",
+      "type_on_dit": "يُقال / سُمع في مكان ما",
+      "verdict": "الحكم",
+      "verdicts": {
+        "faux": "خاطئ",
+        "non_verifie": "غير متحقق منه",
+        "partiellement_vrai": "صحيح جزئيًا",
+        "trompeur": "مضلِّل",
+        "vrai": "صحيح"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "إضافة خطوة",
+      "aucune_etape": "لا توجد خطوات. صف الخطوات العملية للتنفيذ (اختياري).",
+      "categorie": "الفئة",
+      "categories": {
+        "acces_energie": "الوصول إلى الطاقة",
+        "amelioration_gouvernance": "تحسين الحوكمة",
+        "autre": "أخرى",
+        "education_formation": "التعليم والتدريب",
+        "emploi_jeunes": "تشغيل الشباب",
+        "environnement": "البيئة",
+        "infrastructures": "البنى التحتية",
+        "lutte_corruption": "مكافحة الفساد",
+        "retour_cerveaux": "عودة الكفاءات",
+        "sante_publique": "الصحة العامة",
+        "transport": "النقل",
+        "union_africains": "وحدة الأفارقة",
+        "union_diaspora": "وحدة الشتات",
+        "urbanisation_durable": "التحضر المستدام"
+      },
+      "description_generale": "الوصف العام",
+      "description_placeholder": "قدّم اقتراحك باختصار…",
+      "details": "تفاصيل الاقتراح",
+      "details_placeholder": "طوّر فكرتك بالتفصيل: الأهداف، الآليات، المستفيدون…",
+      "erreurs": {
+        "categorie": "يرجى اختيار فئة.",
+        "description": "يجب أن يحتوي الوصف العام على 10 أحرف على الأقل.",
+        "details": "يجب أن تحتوي تفاصيل الاقتراح على 10 أحرف على الأقل.",
+        "titre": "يجب أن يحتوي العنوان على 5 أحرف على الأقل."
+      },
+      "etape_placeholder": "الخطوة {n}…",
+      "etapes": {
+        "idee": "الفكرة",
+        "localisation": "الموقع والوسائط",
+        "mise_en_oeuvre": "التنفيذ"
+      },
+      "impact": "الأثر المتوقع",
+      "impact_placeholder": "الآثار الإيجابية المتوقعة على المديين القصير والطويل…",
+      "modalites": "الآليات العملية الملموسة المقترحة",
+      "modalites_max": "(10 خطوات كحد أقصى)",
+      "plan": "خطة التنفيذ",
+      "plan_placeholder": "الخطوات العملية لتنفيذ الفكرة…",
+      "preciser_categorie": "حدّد الفئة",
+      "publication_immediate": "سيُنشر اقتراحك فورًا وسيكون مرئيًا للمجتمع بأكمله.",
+      "ressources": "الموارد اللازمة",
+      "ressources_placeholder": "الموارد البشرية والمالية والمادية…",
+      "retirer_etape": "إزالة الخطوة {n}",
+      "sous_titre": "مشاركة توجه من أجل التنمية",
+      "titre": "اقتراح فكرة قوية",
+      "titre_placeholder": "صُغ فكرتك في جملة واضحة…",
+      "titre_proposition": "عنوان الاقتراح",
+      "urgence": "الإلحاح",
+      "urgences": {
+        "critique": "حرج",
+        "elevee": "مرتفع",
+        "faible": "منخفض"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "حرجة",
+        "faible": "منخفضة",
+        "grave": "خطيرة",
+        "moyenne": "متوسطة"
+      },
+      "impact": {
+        "exemplaire": "نموذجي",
+        "faible": "متواضع",
+        "fort": "قوي",
+        "moyen": "متوسط"
+      }
+    },
+    "partage": {
+      "email": "البريد الإلكتروني",
+      "partager_mur": "المشاركة على الحائط",
+      "titre_modale": "مشاركة هذا المنشور",
+      "titre_mur": "المشاركة على الحائط /publications",
+      "vous_partagez": "أنت تشارك {titre} على حائط المجتمع."
+    },
+    "reactions": {
+      "coeur": "قلب",
+      "jaime_pas": "عدم إعجاب",
+      "pouce": "إعجاب",
+      "rire": "مضحك"
+    },
+    "signalement": {
+      "confirmer": "هل تريد الإبلاغ عن هذا المنشور باعتباره غير لائق أو مضللًا؟",
+      "deja_signale": "سبق أن أبلغت عن هذا المنشور.",
+      "merci": "شكرًا، تم تسجيل بلاغك.",
+      "signale": "تم الإبلاغ",
+      "suspendue": "المنشور معلّق: تجاوز حد البلاغات.",
+      "titre_signale": "لقد أبلغت عن هذا المنشور",
+      "titre_signaler": "الإبلاغ عن هذا المنشور"
+    }
+  }
+}

@@ -176,7 +176,7 @@ useHead(() => {
           </button>
 
           <!-- Signaler ce contenu (US7, FR-049) -->
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <MediaSignalerBouton
               type-media="episode_tele"
               :media-id="programme.id"
@@ -184,7 +184,7 @@ useHead(() => {
               variante="pilule"
             />
           </span>
-          <span class="mt-4 sm:ml-3 inline-flex align-middle">
+          <span class="mt-4 sm:ms-3 inline-flex align-middle">
             <EngagementOffrirCadeauBouton
               type-objet="episode_tele"
               :objet-id="programme.id"

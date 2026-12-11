@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture : cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik · AfricanS",
+    "meta_description": "Anndee cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik e nder aduna fof. Kewuuji, porogaramuuji e golle pinal.",
+    "aide": "Ko woni Africa-culture ?",
+    "intro": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik (CCAD) ina teddina ngonkaaji e golle moƴƴe ɗe leñol iwngol Afirik maa ɓiɓɓe mum kawti. Ɗe ina njaɓɓoo holliiji, fijirde e hawrannde hakkunde pinaaɗe, e nder Afirik e caggal mum.",
+    "erreur_chargement": "Loowgol cuuɗi pinal waawaaki",
+    "aucune_correspondance": "Alaa suudu pinal fotondiri e ko njiylotoɗon",
+    "aucun_centre": "Alaa suudu pinal tawo",
+    "effacer_recherche": "Laɓɓin yiylorgol",
+    "recherche_placeholder": "Suudu, wuro…",
+    "statistiques": "Limooje",
+    "stat_centres": "Cuuɗi",
+    "stat_internationaux": "Hakkunde leyɗe",
+    "stat_programmations": "Porogaramuuji"
+  },
+  "familles": {
+    "locaux": "Cuuɗi pinal nokkuuje"
+  },
+  "erreurs": {
+    "chargement_centres": "Juumre waɗii e loowgol cuuɗi pinal",
+    "centre_introuvable": "Suudu pinal tawaaka",
+    "programmation_introuvable": "Porogaram tawaaka",
+    "inscription": "Juumre waɗii e winndito",
+    "desinscription": "Juumre waɗii e momtugol winndito",
+    "reseau": "Juumre reseau"
+  },
+  "modes": {
+    "presentiel": "Hollirde e nokku oo",
+    "en_ligne": "E enternet",
+    "hybride": "Hawtaaɗo"
+  },
+  "decouverte": {
+    "sous_titre": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik",
+    "intro": "{centres} (CCAD) ina teddina ngonkaaji e golle moƴƴe ɗe leñol iwngol Afirik maa ɓiɓɓe mum kawti. Ɗe ina ñiiɓnee e jiilgol AfricanS fodde nafoore e yimɓe ɓe ɗe ngaddanaa, ɗe ina ngoodi {partout}, ina ngolla e enternet e e nokku oo.",
+    "intro_centres": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik",
+    "intro_partout": "e nder Afirik e caggal mum fof",
+    "ce_qu_un_centre_porte": "Ko suudu pinal jogii",
+    "deux_familles": "Ɗiɗi sifaaji cuuɗi",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Jalbinde pinal Afirkankooɓe e ɓiɓɓe Afirik, teddinde jokkondiral hakkunde renndooji, e jannginde koreeji garooji ɗemɗe e golle moƴƴe iwɗe e kontinan oo.",
+    "rayonnement_titre": "Jalbugol pinal",
+    "rayonnement_texte": "Anndinde pinal Afirkankooɓe e ɓiɓɓe Afirik ɗo suudu ndu ñiiɓnaa.",
+    "reseautage_titre": "Jokkondiral",
+    "reseautage_texte": "Jokkondirde renndooji hakkunde leyɗe e hakkunde leƴƴi.",
+    "alliances_titre": "Jokkondiral hakkunde leƴƴi",
+    "alliances_texte": "Teddinde ko jokkondiri leƴƴi, wonaa ko seerndi ɗi.",
+    "artistes_titre": "Yeeyde artistuuji",
+    "artistes_texte": "Teddinde artistuuji njogiiɓe aadaaji ɗi suudu ndu faandii.",
+    "langues_titre": "Jannginde ɗemɗe",
+    "langues_texte": "Semmbinde ganndal sukaaɓe e mawɓe e ɗemɗe Afirkankooje e ɓiɓɓe Afirik.",
+    "pratiques_titre": "Golle moƴƴe",
+    "pratiques_texte": "Yeeyde golle iwɗe Afirik e dow caɗeele aduna : taariindi, laamu, jaŋde."
+  },
+  "notifications": {
+    "titre": "Windito e tintine",
+    "prioritaires": "Heɓ tintine ɓurɗe tiiɗde",
+    "toutes": "Heɓ tintine fof"
+  },
+  "creer_programmation": {
+    "titre": "Ɓeydu porogaram",
+    "selectionner_type": "Suɓo sifaa",
+    "erreur_obligatoires": "Heewnee ɗoo ɗo njiɗaa fof",
+    "titre_placeholder": "Tiitoonde porogaram *",
+    "adresse_placeholder": "Adires *",
+    "url_couverture": "URL foto kuɓtu (suɓaade)",
+    "type": "Sifaa :",
+    "date_debut": "Ñalnde e waktu fuɗɗoode *",
+    "date_fin": "Ñalnde e waktu gasgol *",
+    "soumettre": "Neldu"
+  },
+  "carousel": {
+    "alt": "Pinal Afirkankooɓe"
+  },
+  "carte": {
+    "decouvrir": "Anndu"
+  },
+  "hero": {
+    "titre": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik",
+    "total": "Fof : {n}",
+    "intro": "Cuuɗi pinal Afirkankooje e ɓiɓɓe Afirik (CCAD) ko keso Africans ngam teddinde ngonkaaji e golle moƴƴe ɗe leñol iwngol Afirik maa ɓiɓɓe mum kawti. Cuuɗi ɗii ina ñiiɓnee e jiilgol Africans fodde nafoore e yimɓe ɓe ɗe ngaddanaa. Ɗe mbaawi ñiiɓneede e leyɗe Afirik e leyɗe caggal Afirik fof. Cuuɗi pinal ina ngolla golle ɗee e enternet maa e nokku oo :",
+    "activite_rayonnement": "Jalbinde pinal Afirkankooɓe e ɓiɓɓe Afirik",
+    "activite_reseautage": "Jokkondiral nder leyɗe, leƴƴi, e goɗɗum.",
+    "activite_alliances": "Teddinde jokkondiral hakkunde leƴƴi",
+    "activite_artistes": "Yeeyde artistuuji teddinooɓe aadaaji faandaaɗi",
+    "activite_langues": "Semmbinde ganndal sukaaɓe maa mawɓe e ɗemɗe Afirkankooje maa ɓiɓɓe Afirik",
+    "activite_pratiques": "Yeeyde golle moƴƴe iwɗe Afirik e dow caɗeele aduna (taariindi, laamu, jaŋde, e goɗɗum)."
+  },
+  "inscription": {
+    "titre": "Windito e porogaram",
+    "erreur_nom_prenom": "Yettoore e innde ina njiɗaa.",
+    "erreur_champs": "Winndee leydi, nokku ɗo njooɗiɗon e tiitoonde.",
+    "nom": "Yettoore",
+    "prenom": "Innde",
+    "selectionnez_territoire": "Suɓee leydi",
+    "lieu_residence": "Nokku ɗo njooɗiɗon",
+    "lieu_residence_placeholder": "Wuro, kartiye…",
+    "titre_placeholder": "Golle, ngonka golle, tiitoonde…",
+    "confirmer": "Tabbintin winndito"
+  },
+  "detail": {
+    "equipe": "Jawdi golle",
+    "a_venir": "{compte} kewu garowo | {compte} kewuuji garooji",
+    "titre_page": "{nom} : Africa-culture · AfricanS",
+    "titre_page_defaut": "Suudu pinal : Africa-culture · AfricanS",
+    "meta_description": "{nom} : alaa kewu feewnaaɗo. | {nom} : {n} kewu feewnaaɗo. | {nom} : {n} kewuuji feewnaaɗi.",
+    "meta_description_defaut": "Suudu pinal Afirkankoore e ɓiɓɓe Afirik",
+    "centre_culturel": "Suudu pinal",
+    "centre": "Suudu",
+    "s_inscrire_centre": "Windito e Suudu ndu",
+    "introuvable": "Suudu tawaaka",
+    "retour_liste": "Rutto e limto",
+    "inscription_fermee": "Winndito e suudu ndu udditaaka tawo.",
+    "inscription_fermee_texte": "Ko njiɗɗon danndaaka. E nder ɗuum, mbaawon winnditaade e porogaram fof e karte mum.",
+    "programmation": "Porogaram",
+    "aucune_programmation": "Alaa porogaram tawo",
+    "localisation": "Nokku",
+    "adresse_non_renseignee": "Adires winndaaka",
+    "voir_carte": "Ndaar e karte"
+  },
+  "programmation": {
+    "lieu_non_precise": "Nokku laɓɓinaaka",
+    "introuvable": "Porogaram tawaaka",
+    "introuvable_texte": "Porogaram oo woodaani maa ittaama.",
+    "retour_centre": "Rutto e suudu",
+    "infos_pratiques": "Kabaruuji nafooji",
+    "dates": "Ñalɗe",
+    "horaire": "Waktu",
+    "type": "Sifaa",
+    "lien_participation": "Jokkol tawtoragol",
+    "tous_centres": "Cuuɗi fof",
+    "inscription": "Winndito",
+    "places_restantes": "{nombre} nokku heddii e {total} | {nombre} nokku heddii e {total} | {nombre} nokkuuje keddii e {total}",
+    "annuler_inscription": "Firtu winndito am",
+    "complet": "Heewii",
+    "connectez_vous": "Naatee ngam winnditaade e porogaram oo.",
+    "le_centre": "Suudu ndu",
+    "voir_programmation": "Ndaar porogaram mum",
+    "inscription_annulee": "Winndito mon firtaama.",
+    "inscription_confirmee": "Winndito tabbintinaama. Ko ɓooyaa !",
+    "inscription_impossible": "Winndito waawaaki (porogaram heewii maa juumre).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Porogaram – AfricanS",
+    "meta_description_defaut": "Kabaruuji porogaram pinal"
+  }
+}

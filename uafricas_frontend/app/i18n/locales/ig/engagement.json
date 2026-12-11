@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "onyinye {n} | onyinye {n} | onyinye {n}"
+  },
+  "erreurs": {
+    "chargement_compte": "Enweghị ike ibu akaụntụ ntinye aka gị.",
+    "chargement_page": "Enweghị ike ibu ntinye aka gị ugbu a."
+  },
+  "page": {
+    "titre": "Ntinye aka m",
+    "titre_page": "Ntinye aka m | AfricanS",
+    "fil_compte": "Akaụntụ m",
+    "sous_titre": "Akara gị, ọnọdụ gị, ebe akara gị si na akụkọ zuru ezu nke ihe ị nwetara.",
+    "vide_titre": "Ị nwebeghị akara",
+    "vide_detail": "Lee ihe niile na-ewetara akara na ikpo okwu a. Ozugbo e kwadoro omume mbụ gị, ego fọdụrụ gị, ọnọdụ gị na akụkọ gị ga-apụta ebe a.",
+    "a_partir_de": "(site na {n})",
+    "autres": "Ndị ọzọ"
+  },
+  "paiement_simule": {
+    "titre": "Ịkwụ ụgwọ e mere ka ọ dị ka ezigbo, oge nnwale",
+    "texte": "Ọ dịghị ego a na-ewepụ n'ezie, ọ dịghịkwa ego a na-akwụ n'ezie.",
+    "purge": "Akara e nwetara site n'onyinye n'oge a ka a ga-{retires} mgbe ezigbo ịkwụ ụgwọ malitere, ya na akpa ego ndị metụtara ha.",
+    "retires": "wepụ"
+  },
+  "cagnotte": {
+    "titre": "Akpa ego m",
+    "montant_cumule": "Ego niile gbakọtara",
+    "part_explication": "Òkè gị n'onyinye “nkwado ego”.",
+    "versement_indisponible": "Ịkwụ ego adịbeghị.",
+    "versement_explication": "Akpa ego gị na-agbakọ, a ga-akwụkwa ya ozugbo ezigbo ịkwụ ụgwọ malitere.",
+    "part_simulee": "N'ime ya, {montant} si n'ịkwụ ụgwọ e mere ka ọ dị ka ezigbo (oge nnwale). A ga-ewepụ ego a, na akara metụtara ya, mgbe ezigbo ịkwụ ụgwọ malitere."
+  },
+  "badge_statut": {
+    "titre": "Ọnọdụ: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "E nwetara ya na {date}"
+  },
+  "badges": {
+    "titre": "Baajị m",
+    "obtenus": "Ndị e nwetara",
+    "a_debloquer": "Ndị a ga-emeghe",
+    "aucun": "Enweghị baajị ugbu a. Ihe ị ga-emezu dị n'okpuru.",
+    "distinction_manuelle": "Nsọpụrụ otu ndị ọrụ nyere"
+  },
+  "cadeaux_recus": {
+    "titre": "Onyinye e nwetara",
+    "a_offert": "nyere {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Akara m",
+    "ce_mois": "{n} n'ọnwa a",
+    "prochain_palier": "Ọkwa na-esote:",
+    "encore": "fọdụrụ akara {n}",
+    "voir_tout": "Hụ ntinye aka m niile",
+    "voir_tout_detail": "Ebe akara gị si, baajị gị na akụkọ gị zuru ezu"
+  },
+  "resume": {
+    "solde": "Akara fọdụrụ",
+    "points_ce_mois": "akara {nb} n'ọnwa a | akara {nb} n'ọnwa a | akara {nb} n'ọnwa a",
+    "mon_statut": "Ọnọdụ m",
+    "derniere_activite": "Omume ikpeazụ na {date}",
+    "reputation": "Aha ọma",
+    "score_confiance": "Akara ntụkwasị obi",
+    "prochain_statut": "Ọnọdụ na-esote:",
+    "points_avant": "akara {nb} tupu {statut} | akara {nb} tupu {statut} | akara {nb} tupu {statut}",
+    "seuils": "akara {de} → akara {a}",
+    "statut_max": "I ruola ọnọdụ kacha elu",
+    "statut_max_detail": "I ruola ọnọdụ kacha elu n'usoro ahụ. Akara gị na-aga n'ihu na-agbakọ."
+  },
+  "ventilation": {
+    "titre": "Ebe akara m si",
+    "total_gagne": "akara {n} e nwetara na mkpokọta | akara {n} e nwetara na mkpokọta | akara {n} e nwetara na mkpokọta",
+    "solde_courant": "akara fọdụrụ ugbu a:",
+    "ecart": "{solde} gị ({valeur_solde}) dị iche na mkpokọta {gagne} ({valeur_gagne}). Nke a dị mma: akara fọdụrụ enweghị ike ịda n'okpuru efu, ya mere a naghị agụnye mbelata karịrị oke ahụ.",
+    "ecart_solde": "akara fọdụrụ ugbu a",
+    "ecart_gagne": "e nwetara",
+    "mouvements": "mmegharị {n} | mmegharị {n} | mmegharị {n}"
+  },
+  "historique": {
+    "titre": "Akụkọ akara m",
+    "categorie": "Ụdị",
+    "toutes_categories": "Ụdị niile",
+    "du": "Site na",
+    "au": "Ruo",
+    "aucun_filtre": "Ọ dịghị mmegharị kwekọrọ na nhọcha ndị a.",
+    "aucun": "Enweghị mmegharị ugbu a.",
+    "ecrete": "e belatara ya ruo akara {nb} (oke ụbọchị) | e belatara ya ruo akara {nb} (oke ụbọchị) | e belatara ya ruo akara {nb} (oke ụbọchị)",
+    "plafond_atteint": "e ruola oke, e nyeghị akara ọ bụla",
+    "reputation": "aha ọma {valeur}",
+    "solde": "akara fọdụrụ {n}",
+    "pagination": "Ibe {page} / {pages} - mmegharị {nb} | Ibe {page} / {pages} - mmegharị {nb} | Ibe {page} / {pages} - mmegharị {nb}"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Nnyocha eziokwu",
+    "biblio_humaine": "Ọbá akwụkwọ mmadụ",
+    "video": "Vidiyo Vidafrica",
+    "fiche_pays": "Nkọwa mpaghara",
+    "profil": "Profaịlụ",
+    "chaine_tv": "Ọwa TV",
+    "station_radio": "Ọdụ redio",
+    "emission_tele": "Mmemme TV",
+    "emission_radio": "Mmemme redio",
+    "episode_tele": "Akụkụ TV",
+    "episode_radio": "Akụkụ redio",
+    "personnalite_connue": "Onye a ma ama",
+    "recette_culinaire": "Usoro nri",
+    "cadeau": "Onyinye dijitalụ"
+  },
+  "mes_cadeaux": {
+    "titre": "Onyinye",
+    "recus": "Ndị e nwetara",
+    "offerts": "Ndị e nyere",
+    "aucun_recu": "Ị natabeghị onyinye ọ bụla.",
+    "aucun_offert": "Ị nyebeghị onyinye ọ bụla.",
+    "de": "site n'aka {nom}",
+    "a": "nye {nom}",
+    "en_points": "onyinye n'akara",
+    "simule": "e mere ka ọ dị ka ezigbo",
+    "simule_titre": "Ịkwụ ụgwọ e mere ka ọ dị ka ezigbo: a ga-ewepụ ya mgbe ezigbo ịkwụ ụgwọ malitere"
+  },
+  "offrir": {
+    "bouton": "Nye onyinye",
+    "titre": "Nye onyinye",
+    "pour": "Maka {nom}",
+    "chargement_catalogue": "Ọ na-ebu katalọg…",
+    "erreur_catalogue": "Katalọg onyinye adịghị ugbu a.",
+    "connexion_requise": "Banye ka ị nye onyinye.",
+    "erreur_envoi": "Enweghị ike ịkwadebe nziga ahụ.",
+    "erreur_confirmation": "Nkwenye ịkwụ ụgwọ adaghị.",
+    "choisir_cadeau": "Họrọ onyinye",
+    "plus_pts": "+{nb} akara | +{nb} akara | +{nb} akara",
+    "plus_points": "+{nb} akara | +{nb} akara | +{nb} akara",
+    "comment": "Kedu ka ịchọrọ isi nye ya?",
+    "mode_soutien": "Nkwado ego",
+    "mode_soutien_detail": "{beneficiaire} na-aga n'akpa ego onye nnata, {plateforme} na-aga n'ikpo okwu ahụ. Ọ na-anatakwa {points}.",
+    "mode_points": "Onyinye n'akara",
+    "mode_points_detail": "Onye nnata na-anata {points}, n'enweghị òkè ego: ego niile na-aga n'ikpo okwu ahụ.",
+    "message_libelle": "Okwu iji soro ya",
+    "message_placeholder": "Daalụ maka ọdịnaya a!",
+    "recap_cadeau": "Onyinye",
+    "recap_beneficiaire": "Onye nnata",
+    "recap_montant": "Ego",
+    "recap_part_beneficiaire": "Òkè onye nnata",
+    "recap_part_plateforme": "Òkè ikpo okwu",
+    "recap_points": "Akara e nyere",
+    "reference": "Ntụaka: {reference}",
+    "choisir_issue": "Họrọ nsonaazụ nke ịkwụ ụgwọ e mere ka ọ dị ka ezigbo:",
+    "succes_titre": "E zigala onyinye!",
+    "succes_points": "{nom} anatala {cadeau} gị na {points}.",
+    "succes_sans_points": "{nom} anatala {cadeau} gị. A kwụsịrị inye akara site n'onyinye ugbu a.",
+    "echec_titre": "Ịkwụ ụgwọ agaghị nke ọma",
+    "echec_detail": "Ọ dịghị ego e wepụrụ, ọ dịghịkwa akara e nyere. Ị nwere ike ịmalite ọzọ mgbe ọ bụla ịchọrọ.",
+    "simuler_echec": "Mee ka ọ daa",
+    "confirmer_paiement": "Kwenye ịkwụ ụgwọ"
+  }
+}

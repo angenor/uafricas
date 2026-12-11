@@ -110,7 +110,7 @@ const enDefaut = computed(
       <button
         type="button"
         :disabled="disabled"
-        class="text-left rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
+        class="text-start rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
         :class="continentale
           ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-gray-900/5 border-af-encre')
           : (sombre ? 'bg-white/5 border-white/15 hover:border-white/40' : 'bg-af-surface border-af-bordure hover:border-af-bordure')"
@@ -127,7 +127,7 @@ const enDefaut = computed(
       <button
         type="button"
         :disabled="disabled"
-        class="text-left rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
+        class="text-start rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
         :class="!continentale
           ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-gray-900/5 border-af-encre')
           : (sombre ? 'bg-white/5 border-white/15 hover:border-white/40' : 'bg-af-surface border-af-bordure hover:border-af-bordure')"

@@ -109,7 +109,7 @@ const allerConnexion = () => redirigerVersConnexion()
           <span class="font-medium text-gray-800">
             {{ avis.utilisateur.prenom }} {{ avis.utilisateur.nom }}
           </span>
-          <span class="flex items-center gap-0.5 ml-auto">
+          <span class="flex items-center gap-0.5 ms-auto">
             <font-awesome-icon
               v-for="i in 5"
               :key="i"

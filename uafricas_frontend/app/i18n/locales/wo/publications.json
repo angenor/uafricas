@@ -1,0 +1,87 @@
+{
+  "anonyme": "Ku ñu xamul",
+  "africanite": {
+    "erreur_reseau": "Njuumte ci rezo bi",
+    "publication_impossible": "Mënul siiwal"
+  },
+  "composeur": {
+    "label": "Séddool dara",
+    "placeholder": "Séddool dara tey…"
+  },
+  "contribution": {
+    "prejuge": "Xalaat bu jiitu",
+    "realite": "Dëgg",
+    "objectif": "Jubluwaay",
+    "urgence": "Gaawaay : {valeur}",
+    "gravite": "Diis : {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "amul ndaje bu ubbeeku | {n} ndaje bu ubbeeku | {n} ndaje yu ubbeeku",
+    "suivre": "Toppal live bi",
+    "action": "mi ngi jiite ab néeg ci saa si"
+  },
+  "partage": {
+    "a_partage": "séddoo na {objet}",
+    "a_partage_publication": "séddoo na ab siiwal",
+    "a_partage_profil": "séddoo na ab porofil",
+    "a_partage_territoire": "séddoo na ab réew",
+    "a_partage_video": "séddoo na ab wideyo",
+    "decouvrir": "Gisal",
+    "badge_profil": "Porofil",
+    "badge_biblio": "Dencukaay téere"
+  },
+  "element": {
+    "secteur": {
+      "label": "Wàll",
+      "article": "ab wàllu cëslaay",
+      "pied": "Wàllu cëslaay"
+    },
+    "recette": {
+      "label": "Toggin",
+      "article": "ab toggin",
+      "pied": "Toggin"
+    },
+    "site": {
+      "label": "Bërëb",
+      "article": "ab bërëbu tukkikat",
+      "pied": "Bërëbu tukkikat"
+    },
+    "personnalite": {
+      "label": "Mag",
+      "article": "ab mag",
+      "pied": "Mag bu siiw"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "séddoo na ab kanaalu tele",
+      "badge": "Kanaal"
+    },
+    "station_radio": {
+      "verbe": "séddoo na ab rajo",
+      "badge": "Rajo"
+    },
+    "emission_tele": {
+      "verbe": "séddoo na ab porogaraamu tele",
+      "badge": "Porogaraamu tele"
+    },
+    "emission_radio": {
+      "verbe": "séddoo na ab porogaraamu rajo",
+      "badge": "Porogaraamu rajo"
+    },
+    "episode_tele": {
+      "verbe": "séddoo na ab pàccu tele",
+      "badge": "Pàccu tele"
+    },
+    "episode_radio": {
+      "verbe": "séddoo na ab pàccu rajo",
+      "badge": "Pàccu rajo"
+    }
+  },
+  "territoire": {
+    "capitale": "Gëblag :",
+    "decouvrir": "Gisal réew mi",
+    "voir_fiche": "Gis xët wi"
+  }
+}

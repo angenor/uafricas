@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Uhlu lochwepheshe base-Afrika nabadabuka e-Afrika",
+    "aide": "Yini i-Diapertise?",
+    "reinitialiser_filtres": "Setha kabusha izihlungi",
+    "voir_profil": "Bona iphrofayela",
+    "contacter": "Xhumana",
+    "annees_experience": "{n} unyaka wolwazi | {n} unyaka wolwazi | {n} iminyaka yolwazi",
+    "toutes_specialites": "Yonke imikhakha ekhethekile",
+    "tous_territoires": "Zonke izindawo",
+    "specialite": "Umkhakha okhethekile",
+    "situation_professionnelle": "Isimo somsebenzi",
+    "peu_importe": "Noma yini"
+  },
+  "index": {
+    "titre_page": "Diapertise: uhlu lochwepheshe base-Afrika | AfricanS",
+    "description_page": "Thola ochwepheshe abahamba phambili base-Afrika nabadabuka e-Afrika kuyo yonke imikhakha",
+    "faire_connaitre": "Yazisa ubuchwepheshe bami",
+    "rechercher_expert": "Sesha uchwepheshe",
+    "recherche_placeholder": "Igama, umkhakha, igama elingukhiye…",
+    "sur_mesure": "Ngokwezidingo zakho",
+    "total": "akekho uchwepheshe | {n} uchwepheshe | {n} ochwepheshe",
+    "trier_par": "Hlela ngoku",
+    "tri": {
+      "recent": "Abasha kakhulu",
+      "experience": "Abanolwazi kakhulu",
+      "rating": "Abalinganiswe kahle kakhulu"
+    },
+    "page_precedente": "Ikhasi elidlule",
+    "page_suivante": "Ikhasi elilandelayo",
+    "aucun_titre": "Akukho uchwepheshe otholakele",
+    "aucun_texte": "Zama ukushintsha imibandela yakho yokusesha noma uhlole eminye imikhakha yobuchwepheshe."
+  },
+  "categories": {
+    "tout": "Konke",
+    "agriculture": "Ezolimo",
+    "informatique": "Ezobuchwepheshe bekhompyutha",
+    "electronique": "Ezogesi",
+    "immobilier": "Ezezakhiwo",
+    "mecanique": "Ezomshini",
+    "sante": "Ezempilo",
+    "education": "Ezemfundo",
+    "finance": "Ezezimali"
+  },
+  "profils": {
+    "tous": "Wonke amaphrofayela",
+    "recherche_emploi": "Ufuna umsebenzi",
+    "en_emploi": "Uqashiwe",
+    "consultance": "Umeluleki",
+    "volontariat_expertise": "Ukuvolontiya (ukwabelana ngobuchwepheshe)",
+    "recherche_nouvelles_opportunites": "Uqashiwe kodwa ufuna amathuba amasha"
+  },
+  "objectifs": {
+    "reseautage": "Ukwakha ubudlelwano",
+    "consultance": "Ukweluleka",
+    "recherche_emploi": "Ukufuna umsebenzi",
+    "offre_services_court_terme": "Ukunikeza izinsiza zesikhashana",
+    "travail_vacances": "Umsebenzi wamaholide (Sabbafrica)",
+    "volontariat": "Ukuvolontiya",
+    "benevolat": "Ukusiza ngaphandle kokukhokhelwa"
+  },
+  "carte_fil": {
+    "rejoint": "Ujoyine {quand}",
+    "bandeau": "Ubuchwepheshe obusha butholakala ku-Diapertise",
+    "action": "unikeza ubuchwepheshe bakhe"
+  },
+  "carte": {
+    "expert_defaut": "Uchwepheshe",
+    "photo_de": "Isithombe sika-{nom}"
+  },
+  "decouverte": {
+    "intro": "Emhlabeni wonke, abesifazane nabesilisa base-Afrika, ezwekazini nakuma-diaspora, banamakhono abalulekile. {marque} ibaqoqela endaweni eyodwa ukuze ibenze {visibles}, ukuze basize ekuthuthukisweni kwezwekazi.",
+    "intro_visibles": "babonakale futhi kube lula ukubacela usizo",
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "outils_titre": "Amathuluzi atholakala kuwe",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukusebenzisa ingcebo yamathalente e-diaspora, ukuqinisa amakhono obuchwepheshe, esayensi nawokuphatha e-Afrika, nokusabalalisa ulwazi nezindlela ezinhle zokusebenza.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Uhlu lomhlaba wonke",
+        "texte": "Thola ochwepheshe nabasebenzi abaqeqeshiwe base-Afrika nabadabuka e-Afrika, noma ngabe bakuphi."
+      },
+      "recherche": {
+        "titre": "Ukusesha ngokwezidingo zakho",
+        "texte": "Hlunga ngomkhakha, indawo noma isimo somsebenzi, bese ucija ngokwemibandela yakho."
+      },
+      "contact": {
+        "titre": "Ukuxhumana ngqo",
+        "texte": "Buka imininingwane kachwepheshe bese uxhumana naye ngqo."
+      },
+      "proposer": {
+        "titre": "Nikeza ubuchwepheshe bakho",
+        "texte": "Thumela isicelo sakho ne-CV yakho ukuze ujoyine uhlu lochwepheshe."
+      }
+    },
+    "outils": {
+      "base": "Isizindalwazi sochwepheshe",
+      "multicritere": "Ukusesha ngemibandela eminingi",
+      "fiches": "Imininingwane egcwele",
+      "candidature": "Isicelo ku-inthanethi",
+      "notation": "Ukulinganisa nezincomo"
+    }
+  },
+  "filtres": {
+    "titre": "Izihlungi",
+    "zone": {
+      "tout": "Umhlaba wonke",
+      "afrique": "I-Afrika",
+      "hors_afrique": "Ngaphandle kwe-Afrika"
+    },
+    "tous_territoires_afrique": "Zonke izindawo zase-Afrika",
+    "tous_territoires_hors_afrique": "Zonke izindawo ezingaphandle kwe-Afrika",
+    "zone_titre": "Isifunda",
+    "situation": "Isimo"
+  },
+  "hero": {
+    "titre": "Sebenzisa ubuchwepheshe obusezingeni eliphezulu",
+    "sous_titre": "Xhumana nochwepheshe abahamba phambili base-Afrika nabadabuka e-Afrika",
+    "texte": "Ukuqhakambisa endaweni eyodwa ubuchwepheshe base-Afrika nabadabuka e-Afrika, nokukhuthaza amabhizinisi ase-Afrika ukuthi asebenzise izinsiza ezifanele ezwekazini nangale kwalo.",
+    "en_savoir_plus": "Funda kabanzi nge-Diapertise",
+    "recherche_placeholder": "Sesha uchwepheshe, ikhono…",
+    "stat_experts": "Ochwepheshe",
+    "stat_domaines": "Imikhakha",
+    "stat_territoires": "Izindawo"
+  },
+  "notation": {
+    "erreur": "Akwenzekanga ukulondoloza isilinganiso",
+    "titre": "Isilinganiso",
+    "moyenne": "{note}/5",
+    "avis": "akukho mbono | {n} umbono | {n} imibono",
+    "votre_note": "Isilinganiso sakho",
+    "notez": "Linganisa lo chwepheshe",
+    "donner_note": "Nikeza isilinganiso esingu-{n} kokungu-5",
+    "connexion": "Ngena ngemvume ukuze ulinganise lo chwepheshe."
+  },
+  "sur_mesure": {
+    "titre": "Thola uchwepheshe ngokwezidingo zakho",
+    "sous_titre": "Cija imibandela yakho isinyathelo ngesinyathelo ukuze uthole iphrofayela efanele",
+    "compteur": "{nombre} uchwepheshe uhambisana nemibandela yakho | {nombre} uchwepheshe uhambisana nemibandela yakho | {nombre} ochwepheshe bahambisana nemibandela yakho",
+    "domaine": {
+      "titre": "Umkhakha wobuchwepheshe",
+      "sous_titre": "Ufuna uchwepheshe kuwuphi umkhakha?"
+    },
+    "territoire": {
+      "sous_titre": "Ufuna ukuthola lo chwepheshe kuyiphi indawo?"
+    },
+    "situation": {
+      "sous_titre": "Ufuna ukutholakala okunjani?"
+    },
+    "recherche": {
+      "titre": "Igama elingukhiye (kuyazikhethela)",
+      "sous_titre": "Ikhono elithile, igama, umkhakha…",
+      "placeholder": "Isib.: amandla elanga, umthetho wamabhizinisi…"
+    },
+    "aucun": "Lutho",
+    "rechercher_territoire": "Sesha indawo…",
+    "aucun_territoire": "Ayikho indawo ehambisana no-« {terme} ».",
+    "passer": "Yeqa",
+    "reinitialiser_criteres": "Setha kabusha imibandela",
+    "voir_resultats": "Bona {n} umphumela | Bona {n} umphumela | Bona {n} imiphumela",
+    "voir_tous": "Bona bonke ochwepheshe"
+  },
+  "presentation": {
+    "sous_titre": "Amathalente ase-Afrika, aqoqelwe ndawonye futhi kulula ukuwacela",
+    "compris": "Ngiyaqonda"
+  },
+  "devenir": {
+    "titre": "Nikeza ubuchwepheshe bami",
+    "titre_page": "Nikeza ubuchwepheshe bami | AfricanS",
+    "sous_titre": "Gcwalisa iphrofayela yakho bese wethula ubuchwepheshe bakho. Isicelo sakho sizohlolwa ngumlawuli ngaphambi kokuthi sishicilelwe.",
+    "ma_candidature": "Isicelo sami",
+    "etape_sur": "Isinyathelo {n} kokungu-{total}",
+    "succes": {
+      "titre": "Isicelo sithunyelwe",
+      "texte": "Sizohlolwa ngumlawuli. Uzokwaziswa ngesinqumo."
+    },
+    "voir_expertises": "Bona ubuchwepheshe",
+    "mon_profil": "Iphrofayela yami",
+    "active": {
+      "deja_expert": "Usuvele unguchwepheshe",
+      "en_examen": "Isicelo siyahlolwa",
+      "publiee": "Ubuchwepheshe bakho bushicilelwe ohlwini.",
+      "a_examiner": "Umlawuli usazosihlola. Uzokwaziswa ngesinqumo."
+    },
+    "refusee": {
+      "titre": "Isicelo sakho sangaphambilini senqatshiwe.",
+      "texte": "Ungasilungisa bese usithumela futhi."
+    },
+    "etapes_aria": "Izinyathelo zesicelo",
+    "changer_photo": "Shintsha isithombe",
+    "photo_aide": "JPEG noma PNG, kunconywa isimo sesikwele.",
+    "champs": {
+      "fonction": "Umsebenzi *",
+      "fonction_placeholder": "Isib.: unjiniyela wesoftware, udokotela, isazi sezolimo…",
+      "territoire": "Indawo yokuhlala *",
+      "domaine": "Umkhakha wobuchwepheshe *",
+      "domaine_autre": "Chaza umkhakha wakho *",
+      "domaine_autre_placeholder": "Umkhakha wakho wobuchwepheshe",
+      "specialites": "Imikhakha ekhethekile (kuyazikhethela)",
+      "specialites_aide": "Imikhakha emincane noma amakhono athile. Ayishumi nanhlanu ubuningi.",
+      "specialites_placeholder": "Isib.: ukwakha amawebhusayithi, ezenhliziyo…",
+      "biographie": "Umlando womuntu *",
+      "biographie_placeholder": "Umlando wakho, okwaziyo ukukwenza, ofuna ukukudlulisela.",
+      "biographie_aide": "Phakathi kwezinhlamvu eziyi-10 nezi-5 000.",
+      "annees": "Iminyaka yolwazi *",
+      "situations": "Isimo (izimo) somsebenzi *",
+      "objectifs": "Izinhloso zamanje (kuyazikhethela)",
+      "realisations": "Impumelelo (kuyazikhethela)",
+      "realisations_placeholder": "Impumelelo ephawulekayo",
+      "portfolio": "I-portfolio / iwebhusayithi (kuyazikhethela)",
+      "linkedin": "Iphrofayela ye-LinkedIn (kuyazikhethela)",
+      "cv": "I-CV (kuyazikhethela, PDF)",
+      "choisir_fichier": "Khetha ifayela",
+      "aucun_fichier": "Alikho ifayela elikhethiwe",
+      "cv_aide": "I-PDF kuphela, i-10 MB ubuningi."
+    },
+    "retirer": "Susa u-{nom}",
+    "retirer_realisation": "Susa impumelelo {n}",
+    "envoi_en_cours": "Iyathumela…",
+    "soumettre": "Thumela isicelo sami",
+    "progression": "Inqubekela phambili",
+    "bon_a_savoir": {
+      "titre": "Okuhle ukwazi",
+      "examen": "Isicelo sakho sihlolwa ngumlawuli ngaphambi kokushicilelwa.",
+      "profil": "Umsebenzi, indawo nesithombe nakho kuvuselela iphrofayela yakho.",
+      "saisie": "Okubhalile akulondolozwa uma ushiya leli khasi."
+    },
+    "etapes": {
+      "profil": "Iphrofayela yami",
+      "expertise": "Ubuchwepheshe bami",
+      "parcours": "Umlando wami",
+      "references": "Izithenjwa zami"
+    },
+    "erreurs": {
+      "cv_pdf": "I-CV kufanele ibe yifayela le-PDF.",
+      "cv_taille": "I-CV akufanele idlule i-10 MB.",
+      "fonction": "Umsebenzi wakho uyadingeka.",
+      "territoire": "Khetha indawo yakho yokuhlala.",
+      "domaine": "Khetha umkhakha wobuchwepheshe.",
+      "domaine_autre": "Chaza umkhakha wakho wobuchwepheshe.",
+      "domaine_autre_longueur": "Incazelo akufanele idlule izinhlamvu eziyi-120.",
+      "biographie_courte": "Umlando womuntu kufanele ube nezinhlamvu okungenani eziyi-10.",
+      "biographie_longue": "Umlando womuntu akufanele udlule izinhlamvu eziyi-5000.",
+      "annees": "Inani leminyaka kufanele libe yinombolo enhle.",
+      "situations": "Khetha okungenani isimo esisodwa somsebenzi.",
+      "portfolio": "Isixhumanisi kufanele siqale ngo-http:// noma https://",
+      "linkedin": "Faka i-URL ye-LinkedIn evumelekile (https://www.linkedin.com/…).",
+      "corriger": "Sicela ulungise izinkambu ezikhonjisiwe.",
+      "non_enregistree": "Isicelo asikwazanga ukulondolozwa.",
+      "soumission": "Kube nephutha ngesikhathi kuthunyelwa."
+    }
+  }
+}

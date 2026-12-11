@@ -262,7 +262,7 @@ const mentionPlafond = (m: MouvementPoints): string | null => {
             </div>
           </div>
 
-          <div class="shrink-0 pl-2 text-right">
+          <div class="shrink-0 ps-2 text-end">
             <span
               class="font-oswald text-base font-bold"
               :class="m.points > 0 ? 'text-custom-green' : m.points < 0 ? 'text-red-600' : 'text-gray-400'"

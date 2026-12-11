@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Fikarohana ankapobeny",
+    "placeholder": "Hikaroka ao amin'ny AfricanS…",
+    "aria_terme": "Teny karohina",
+    "effacer_recherche": "Hamafa ny fikarohana",
+    "recentes": "Fikarohana farany",
+    "acces_rapide": "Fidirana haingana",
+    "aucun_resultat": "Tsy misy valiny ho an'ny {terme}",
+    "essayer_autres": "Andramo amin'ny teny fikarohana hafa",
+    "naviguer": "hitety",
+    "ouvrir": "hanokatra",
+    "fermer": "hanidy",
+    "capitale": "Renivohitra:",
+    "categories": {
+      "evenements": "Hetsika",
+      "marche": "Tsena afrikanina",
+      "bibliotheque": "Tranomboky",
+      "experts": "Manam-pahaizana",
+      "projets": "Tetikasa",
+      "television": "Fahitalavitra",
+      "radios": "Onjam-peo",
+      "centres": "Foibe ara-kolontsaina",
+      "formations": "Fiofanana",
+      "sabbatiques": "Fifanakalozana sabbatika",
+      "opportunites": "Fahafahana any Afrika",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Ny mombamomba ahy",
+    "engagement": "Ny fandraisako anjara",
+    "activites": "Ny hetsika ataoko",
+    "amis": "Ny namako",
+    "contributions": "Ny fandraisako anjara",
+    "mes_supports": "Ny haino aman-jery tantaniko",
+    "invitations_medias": "Fanasana haino aman-jery",
+    "propositions_medias": "Tolo-kevitra haino aman-jery",
+    "recommandations": "Tolo-kevitra"
+  },
+  "nav": {
+    "fil": "Vaovao",
+    "activites": "Hetsika",
+    "communaute": "Vondrom-piarahamonina",
+    "application": "Aplikasiona African",
+    "aria_principale": "Fitetezana lehibe",
+    "route_non_rattachee": "Lalana mbola tsy mifamatotra",
+    "replier": "Hanakona ny aplikasiona ao amin'ny {univers}",
+    "deplier": "Hamelatra ny aplikasiona ao amin'ny {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Kolontsaina & maha-izy",
+      "description": "Fantaro sy ankalazao ny haren'i Afrika ara-kolontsaina sy ny maha-izy azy",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Andeha hamonjy ny fitenintsika"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Andeha hitahiry ny tsara indrindra amin'ny kolontsaintsika"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Andeha hampiroborobo an'i Afrika"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Andeha hampanan-karena ny tenantsika eto sy any an-kafa amin'ny kolontsaintsika maro samihafa"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Fahafahana",
+      "description": "Hararaotina ny fahafahana ary hiasa mivaingana ho amin'ny fampandrosoana ny kaontinanta",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Hamolavola ny hazo nofonao"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Hahita indray olona very tsy hita intsony"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Hampiasa fahaiza-manao avo lenta"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Hanolotra ny fahaizanao an-tsitrapo"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Tsena manerana an'i Afrika"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Fitantanana",
+      "description": "Hampiroborobo fitantanana mangarahara sy tompon'andraikitra any Afrika",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Hanamarina ireo hevitra diso momba an'i Afrika"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Hizara hevitra sy torolalana momba ny olana amin'ny fampandrosoana"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Hitsikera na hidera fahazarana"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Fiofanana & fahalalana",
+      "description": "Hiofana sy hampivelatra fahaiza-manao vaovao ho an'ny kaontinanta",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Hikarakara hetsika manome lanja an'i Afrika sy ny fampandrosoana azy"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Hiresaka amin'ny tranomboky olombelona"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Hamela ny Afrikanina sy ny sekoly hamaky ny famoahanao"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, hanabe momba ireo olana lohalaharana"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Hetsika & tetikasa",
+      "description": "Hanome lanja ireo hetsika sy tetikasa mitondra fampandrosoana ho an'ny kaontinanta"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Haino aman-jery",
+      "description": "Hanaraka ny vaovao ara-haino aman-jery sy ara-kolontsaina ao amin'ny kaontinanta afrikanina",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Ny mozikanao sy horonan-tsary manokana momba an'i Afrika eo am-pelatananao"
+        },
+        "tele": {
+          "label": "Fahitalavitra",
+          "description": "Fahitalavitra ho tombontsoan'ny firaisana sy ny fampandrosoana an'i Afrika"
+        },
+        "radio": {
+          "label": "Onjam-peo",
+          "description": "Onjam-peo ho tombontsoan'ny firaisana sy ny fampandrosoana an'i Afrika"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Karazana: {type}"
+  },
+  "cartes": {
+    "decouvrir": "Hijery"
+  },
+  "carte_centre": {
+    "programmations": "Hetsika {compte} ho avy | Hetsika {compte} ho avy | Hetsika {compte} ho avy"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Ianao"
+  },
+  "carte_territoire": {
+    "drapeau": "Sainam-pirenena, {nom}",
+    "contributions": "Fandraisana anjara {n} | Fandraisana anjara {n} | Fandraisana anjara {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Efijery {i} amin'ny {total}",
+    "compris": "Azoko"
+  },
+  "cours_prive": {
+    "protegee": "Voaaro amin'ny kaody miafina",
+    "auteur_inconnu": "Mpanoratra tsy fantatra",
+    "connexion": "Eo am-pidirana…",
+    "ouvrir_salle": "Hanokatra ny efitranoko",
+    "modifier_code": "Hanova ny kaody"
+  },
+  "etapes": {
+    "aria": "Dingana {n}: {titre}",
+    "position": "Dingana {n} amin'ny {total}"
+  },
+  "interactions": {
+    "likes": "Tiako {nb} | Tiako {nb} | Tiako {nb}",
+    "commentaires": "Fanehoan-kevitra {nb} | Fanehoan-kevitra {nb} | Fanehoan-kevitra {nb}",
+    "partages": "{nb} nizara | {nb} nizara | {nb} nizara"
+  },
+  "carte_salle": {
+    "live_en_cours": "Mivantana izao",
+    "non_demarree": "Tsy mbola nanomboka",
+    "fermee": "Efitrano mihidy",
+    "suivre_live": "Hanaraka mivantana",
+    "demarrer": "Hanomboka"
+  },
+  "publication": {
+    "compte_verifie": "Kaonty voamarina"
+  },
+  "signalement": {
+    "motif_requis": "Azafady, misafidiana antony.",
+    "motif": "Antony itaterana",
+    "precisions": "Fanazavana fanampiny (tsy voatery)",
+    "precisions_placeholder": "Inona no nampitandrina anao, ary aiza no ahitana izany."
+  },
+  "partage": {
+    "succes_texte": "Hita ao amin'ny pejy Famoahana izao ny zavatra nozarainao.",
+    "copie_impossible": "Tsy afaka nandika ny rohy.",
+    "legende_trop_longue": "Tsy tokony hihoatra ny litera {max} ny fanazavana.",
+    "succes_titre": "Voazara",
+    "ailleurs": "Hizara any an-kafa",
+    "connexion_mur": "{lien} mba hizarana ity votoaty ity ao amin'ny rindrin'ny vondrom-piarahamonina koa.",
+    "connectez_vous": "Midira",
+    "legende": "Fanazavana (tsy voatery)",
+    "legende_placeholder": "Manampia teny hiaraka amin'ity fizarana ity…",
+    "en_cours": "Eo am-pizarana…"
+  },
+  "composeur": {
+    "titre": "Africanité vaovao",
+    "sous_titre": "Hitan'ny namanao mandritra ny {heures} ora, avy eo manjavona.",
+    "forme": "Endriky ny africanité",
+    "texte": "Lahatsoratra",
+    "image": "Sary",
+    "apercu_vide": "Hiseho eto ny lahatsoratrao",
+    "texte_placeholder": "Teny vitsivitsy…",
+    "caracteres": "Litera {n} / {max}",
+    "couleur_fond": "Lokon'ny ambadika",
+    "couleur": "Loko {c}",
+    "choisir_image": "Misafidiana sary",
+    "choisir_video": "Misafidiana horonan-tsary fohy",
+    "taille_mo": "{taille} Mo",
+    "video_aide": "Horonan-tsary fohy, 15 Mo farafahabetsany. Tsy manakely na inona na inona ny sehatra.",
+    "legende": "Fanazavana",
+    "facultative": "Tsy voatery",
+    "publication": "Mamoaka…",
+    "trop_long": "Lava loatra ny lahatsoratra (litera {n}, {max} farafahabetsany)."
+  },
+  "visionneuse": {
+    "aria": "Africanités an'i {nom}",
+    "il_y_a_minutes": "{n} min lasa izay"
+  },
+  "barre": {
+    "rechercher": "Hikaroka ao amin'ny AfricanS",
+    "rechercher_placeholder": "Hikaroka ao amin'ny AfricanS…",
+    "mon_compte": "Ny kaontiko",
+    "decouvrir": "Hahafantatra ny AfricanS",
+    "administration": "Fitantanana"
+  },
+  "lateral": {
+    "attout": {
+      "label": "APLIKASIONA",
+      "description": "Ny aplikasiona rehetra ao amin'ny sehatra AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Angano sy tantara nentim-paharazana"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ianaro ny fitenin'ny kaontinanta"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Hetsika sy fihaonana mivantana"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Fifanakalozana ara-kolontsaina Afrika-diaspora"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Tsena manerana an'i Afrika"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Manam-pahaizana sy mpanolotsaina avy amin'ny diaspora"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Tolotr'asa sy fahafahana"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Fandaharana fifanakalozana sabbatika"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Loharano nomerika sy teknolojia"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Hiofana sy hampivelatra fahaiza-manao vaovao"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Fitantanana mangarahara sy tompon'andraikitra"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Haino aman-jery sy vaovao avy amin'ny kaontinanta"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Fanavaozana sy orinasa vao misandratra afrikanina"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Tadiavo indray ireo havanao very tsy hita"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Diniho ny hazo nofonao"
+        }
+      }
+    },
+    "engager": {
+      "label": "MANDRAY ANJARA AHO",
+      "description": "Miasà mivaingana ho amin'ny fampandrosoana ny kaontinanta",
+      "liens": {
+        "devenir_expert": {
+          "label": "Hitondra ny fahaizako",
+          "description": "Zarao amin'ny kaontinanta ny fahaizanao"
+        },
+        "financer_projet": {
+          "label": "Hamatsy vola tetikasa",
+          "description": "Tohano ireo hetsika mampanantena"
+        },
+        "partager_innovation": {
+          "label": "Hizara fanavaozana",
+          "description": "Ampahafantaro ny hevitrao vaovao"
+        },
+        "devenir_partenaire": {
+          "label": "Ho mpiara-miombon'antoka",
+          "description": "Midira ao amin'ny tambajotran'ireo mpiara-miombon'antokanay"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "TAMBAJOTRA",
+      "description": "Mifandraisa amin'ny olona manan-talenta sy ny fahafahana",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Hitady mombamomba",
+          "description": "Karohy eo amin'ireo mpikambana"
+        },
+        "experts": {
+          "label": "Hampiasa fahaiza-manao",
+          "description": "Tadiavo ny manam-pahaizana ilainao"
+        },
+        "marche_africain": {
+          "label": "Fahafahana",
+          "description": "Jereo ireo tolotra misy"
+        }
+      }
+    },
+    "fermer": "Hanidy ny menio an-daniny",
+    "ouvrir": "Hanokatra ny menio an-daniny",
+    "soumettre_alt": "Hanolotra tetikasa",
+    "soumettre": "HANOLOTRA TETIKASA"
+  },
+  "pied": {
+    "logo_alt": "Logon'ny AfricanS",
+    "slogan": "Afrika, Firenena iray ho an'ny fampandrosoana maharitra.",
+    "liens_rapides": "Rohy haingana",
+    "reseau": "AfricanS ao amin'ny {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "Ny iraka anananay",
+    "gouvernance": "Fitantanana",
+    "partenaires": "Ireo mpiara-miombon'antokanay",
+    "faq": "FAQ",
+    "contact": "Mifandraisa aminay",
+    "devenir_partenaire": "Ho mpiara-miombon'antoka"
+  },
+  "notifications": {
+    "titre": "Fampandrenesana",
+    "tout_lu": "Hanamarika ho voavaky daholo",
+    "aucune": "Tsy misy fampandrenesana",
+    "voir_toutes": "Hijery ny fampandrenesana rehetra"
+  },
+  "navbar": {
+    "mes_points": "Ny isako",
+    "ouvrir_menu": "Hanokatra ny menio",
+    "rechercher_raccourci": "Hikaroka (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Fandraisana",
+    "about": "Mombamomba anay",
+    "login": "Fidirana",
+    "register": "Fisoratana anarana",
+    "dashboard": "Tabilao fanaraha-maso",
+    "projets": "Tetikasa",
+    "universite": "Oniversite",
+    "inuda": "INUDA",
+    "facultes": "Fakiolte",
+    "formations": "Fiofanana",
+    "mon_espace": "Ny toerako",
+    "gouvernance": "Fitantanana",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Tranomboky",
+    "actions": "Hetsika",
+    "medias": "Haino aman-jery",
+    "radios": "Onjam-peo",
+    "radio": "Onjam-peo",
+    "africans": "Africans",
+    "nationales": "Nasionaly",
+    "tele": "Fahitalavitra",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Fifanakalozana sabbatika",
+    "opportunite_afrique": "Fahafahana any Afrika",
+    "africain_afro_americain": "Afrocult",
+    "site": "Foibe ara-kolontsaina",
+    "programmation": "Fandaharana",
+    "centres": "Foibe ara-kolontsaina",
+    "programmations": "Fandaharana",
+    "experts": "Manam-pahaizana",
+    "marche_africain": "Tsena afrikanina",
+    "financer_projet": "Hamatsy vola tetikasa",
+    "soumettre_projet": "Hanolotra tetikasa",
+    "evenements": "Hetsika",
+    "forums": "Forum",
+    "codi_moi": "Codi-Moi",
+    "liste": "Lisitra",
+    "promotion_valeur": "Fampiroboroboana ny soatoavina",
+    "devenir_partenaire": "Ho mpiara-miombon'antoka",
+    "a_propos": "Mombamomba anay",
+    "mission": "Ny iraka anananay",
+    "partenaires": "Ireo mpiara-miombon'antokanay",
+    "faq": "FAQ",
+    "contact": "Fifandraisana",
+    "aria": "Lalan-kitety"
+  },
+  "pdf": {
+    "titre": "Fijerena ny antontan-taratasy",
+    "page_precedente": "Pejy teo aloha",
+    "page_suivante": "Pejy manaraka",
+    "page": "Pejy"
+  },
+  "texte_repliable": {
+    "voir_moins": "hijery kely kokoa",
+    "voir_plus": "hijery bebe kokoa"
+  },
+  "carte_afrique": {
+    "bulle": "Hevitra {n} · tsindrio raha hijery | Hevitra {n} · tsindrio raha hijery",
+    "aucun_avis": "Tsy misy hevitra"
+  },
+  "editeur": {
+    "placeholder": "Manomboka manoratra ny votoatinao…"
+  }
+}

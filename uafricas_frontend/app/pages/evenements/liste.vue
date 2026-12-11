@@ -369,7 +369,7 @@ const handleMapClick = (location: { id: string }) => {
         </div>
 
         <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
-          <font-awesome-icon icon="fa-solid fa-hand-pointer" class="mr-2 text-af-atone-2" />
+          <font-awesome-icon icon="fa-solid fa-hand-pointer" class="me-2 text-af-atone-2" />
           {{ t('evenements.liste.cliquez_territoire') }}
         </p>
       </div>

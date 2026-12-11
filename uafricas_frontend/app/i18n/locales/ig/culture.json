@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Chọpụta akụ na ụba omenala Afrịka na ohere ndị dị maka ndị diaspora",
+    "sous_titre": "Akụ na ụba omenala Afrịka",
+    "aide": "Gịnị bụ Africa-culture?",
+    "accroche": "Ụzọ anọ isi banye n'omenala kọntinent a"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Ịkwalite Ụkpụrụ Afrịka",
+      "description": "Ịkwalite ihe nketa omenala Afrịka na nke ụmụ Afrịka nọ n'ofesi"
+    },
+    "expertise": {
+      "titre": "Ọkachamara nke Diaspora",
+      "description": "Igosipụta nka na onyinye ndị diaspora Afrịka"
+    },
+    "opportunites": {
+      "titre": "Ohere n'Afrịka",
+      "description": "Akwụkwọ ozi zuru ezu banyere ohere dị n'Afrịka"
+    },
+    "sabbatiques": {
+      "titre": "Mgbanwe Sabbatical",
+      "description": "Mmemme mgbanwe ahụmahụ na ọzụzụ na-aga n'ihu"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Àkwà mmiri n'etiti omenala Afrịka na diaspora ya",
+    "intro": "Omenala Afrịka na nke ụmụ Afrịka nọ n'ofesi bara ụba nke ukwuu, mana ha na-agbasakarị ma ọ naghị adị mfe ịhụ ha. {marque} bụ ohere n'ịntanetị na-ejikọ obodo omenala nke kọntinent a, ụmụ Afrịka nọ n'ofesi na diaspora iji {mission}.",
+    "intro_mission": "kwalite, nyefee ma mee ka omenala anyị kparịta ụka",
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "valeurs_titre": "Ịkwalite ụkpụrụ",
+    "valeurs_texte": "Chọpụta ihe nketa omenala Afrịka na nke ụmụ Afrịka nọ n'ofesi, nke a na-ahụ anya na nke a na-adịghị ahụ anya, yana ihe omume, ebe omenala na ngwaahịa na-eme ka ọ dị ndụ.",
+    "expertise_titre": "Ọkachamara nke diaspora",
+    "expertise_texte": "Nyochaa nka na onyinye ndị diaspora Afrịka ma chọpụta ndị ọkachamara ha.",
+    "opportunites_titre": "Ohere n'Afrịka",
+    "opportunites_texte": "Lelee akwụkwọ ozi zuru ezu banyere ohere, ngalaba na ngalaba na mpaghara na mpaghara.",
+    "echanges_titre": "Mgbanwe Sabbafrica",
+    "echanges_texte": "Tụọ aro ma ọ bụ chọpụta mgbanwe ahụmahụ na ọzụzụ n'etiti diaspora na òtù dị n'Afrịka.",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ime ka njirimara Afrịka na nke ụmụ Afrịka nọ n'ofesi sie ike, na ịzụlite mkparịta ụka n'etiti omenala na nghọta n'etiti obodo anyị."
+  }
+}

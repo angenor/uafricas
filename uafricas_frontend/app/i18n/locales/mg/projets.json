@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Mampiasà vola amin'ny hoavin'i Afrika",
+    "titre": "Tetikasa fampandrosoana",
+    "sous_titre": "Fantaro ireo tetikasa manavao ary andraiso anjara amin'ny fampandrosoana maharitra ny kaontinanta afrikanina"
+  },
+  "carte": {
+    "debut": "Fanombohana: {date}",
+    "non_specifie": "Tsy voalaza"
+  },
+  "statuts": {
+    "valide": "Voamarina",
+    "en_cours": "Mandeha",
+    "termine": "Vita",
+    "soumis": "Natolotra",
+    "brouillon": "Drafitra",
+    "rejete": "Nolavina"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Andrefana)",
+    "xaf": "XAF (FCFA Afovoany)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Sivana",
+    "appliquer": "Hampihatra ny sivana",
+    "reinitialiser_filtres": "Hamerina amin'ny laoniny ny sivana",
+    "budget_max": "Teti-bola ambony indrindra",
+    "duree": "Faharetan'ny tetikasa",
+    "trier_par": "Handahatra araka",
+    "tous_territoires": "Faritra rehetra",
+    "budgets": {
+      "tous": "Teti-bola rehetra",
+      "moins_1m": "Latsaky ny 1 tapitrisa XOF",
+      "moins_5m": "Latsaky ny 5 tapitrisa XOF",
+      "moins_10m": "Latsaky ny 10 tapitrisa XOF",
+      "moins_50m": "Latsaky ny 50 tapitrisa XOF",
+      "moins_100m": "Latsaky ny 100 tapitrisa XOF"
+    },
+    "durees": {
+      "toutes": "Faharetana rehetra",
+      "court": "Fotoana fohy (< 6 volana)",
+      "moyen": "Fotoana antonony (6-24 volana)",
+      "long": "Fotoana maharitra (> 24 volana)"
+    },
+    "tri": {
+      "recent": "Vaovao indrindra",
+      "titre": "Araka ny abidia (A-Z)",
+      "cout_asc": "Teti-bola miakatra",
+      "cout_desc": "Teti-bola midina"
+    }
+  },
+  "statistiques": {
+    "titre": "Antontan'isa",
+    "total_projets": "Tetikasa rehetra",
+    "resultats_filtres": "Valiny voasivana",
+    "resultats": "Valiny",
+    "projets": "Tetikasa",
+    "projets_au_total": "Tetikasa rehetra",
+    "projets_valides": "Tetikasa voamarina",
+    "valides": "Voamarina",
+    "en_cours": "Mandeha",
+    "termines": "Vita"
+  },
+  "recherche": {
+    "libelle": "Hikaroka tetikasa",
+    "placeholder": "Lohateny, mpitarika, teny fototra…",
+    "placeholder_court": "Hikaroka tetikasa…"
+  },
+  "pagination": {
+    "precedente": "Pejy teo aloha",
+    "suivante": "Pejy manaraka"
+  },
+  "financer": {
+    "titre": "Hamatsy vola tetikasa",
+    "meta_titre": "Hamatsy vola tetikasa | AfricanS",
+    "meta_description": "Fantaro ireo tetikasa fampandrosoana manavao any Afrika ary andraiso anjara amin'ny famatsiana azy ireo.",
+    "compteur": "Tetikasa {n} | Tetikasa {n} | Tetikasa {n}",
+    "soumettre_mon_projet": "Hanolotra ny tetikasako",
+    "vide_filtre_titre": "Tsy misy tetikasa mifanaraka amin'ny fepetranao",
+    "vide_titre": "Tsy mbola misy tetikasa navoaka",
+    "vide_filtre_texte": "Andramo ovaina ny fepetra fikarohanao na jereo ny sivana hafa.",
+    "vide_texte": "Aoka ho ianao no voalohany hanolotra ny anao.",
+    "rail_titre": "Manana tetikasa ve ianao?",
+    "rail_texte": "Atolory izany ary mahazoa fanohanana avy amin'ny vondrom-piarahamonina mpampiasa vola sy mpiara-miombon'antoka afrikanina."
+  },
+  "soumettre": {
+    "titre": "Hanolotra tetikasa",
+    "sous_titre": "Aseho ny tetikasa fampandrosoanao ary mahazoa fanohanana avy amin'ny vondrom-piarahamonina mpampiasa vola sy mpiara-miombon'antoka afrikanina",
+    "meta_titre": "Hanolotra tetikasa | AfricanS",
+    "meta_description": "Atolory ny tetikasa fampandrosoana afrikanina ary mahazoa fanohanana avy amin'ny vondrom-piarahamoninay.",
+    "etape_sur": "Dingana {n} amin'ny {total}",
+    "etapes_aria": "Dingan'ny taratasy fenoina",
+    "etapes": {
+      "projet": {
+        "titre": "Ny tetikasa",
+        "resume": "Lohateny, famaritana, tanjona, sary"
+      },
+      "porteur": {
+        "titre": "Ny mpitarika",
+        "resume": "Fikambanana, toerana, fifandraisana"
+      },
+      "budget": {
+        "titre": "Teti-bola sy fandaharam-potoana",
+        "resume": "Sarany, vola ampiasaina, faharetana, daty"
+      },
+      "detail": {
+        "titre": "Ny antsipiriany",
+        "resume": "Vokatra, hetsika, loza mety hitranga"
+      }
+    },
+    "succes_titre": "Voatolotra ny tetikasa",
+    "succes_texte": "Hodinihin'ny ekipanay alohan'ny hamoahana azy. Hampandrenesina anao ny fanapahan-kevitra.",
+    "voir_projets": "Hijery ireo tetikasa",
+    "soumettre_autre": "Hanolotra tetikasa hafa",
+    "brouillon_retrouve": "Hita indray ny zavatra nosoratanao teo aloha. Ny sary fonony kosa tsy maintsy safidianana indray.",
+    "repartir_zero": "Hanomboka indray hatramin'ny voalohany",
+    "masquer_message": "Hanafina ity hafatra ity",
+    "etape_projet_aide": "Ireo saha telo amin'ity dingana ity ihany no takiana. Ny sisa azo fenoina any aoriana.",
+    "etape_porteur_aide": "Iza no mitarika ny tetikasa, aiza, ary ahoana no hifandraisana aminao.",
+    "etape_budget_aide": "Ny sandan'ny tetikasa, sy ny fotoana hanatanterahana azy.",
+    "etape_detail_aide": "Izay andrasanao aminy, ny fomba hanatrarana izany, ary izay mety hanakana azy.",
+    "champs": {
+      "titre": "Lohatenin'ny tetikasa *",
+      "titre_placeholder": "Ohatra: fanorenana foibe fiofanana nomerika",
+      "description": "Famaritana ny tetikasa *",
+      "description_placeholder": "Tontolo, filana hita, fomba fiasa atolotra…",
+      "objectifs": "Tanjon'ny tetikasa *",
+      "objectif_n": "Tanjona {n}",
+      "retirer_objectif": "Hanala ny tanjona {n}",
+      "ajouter_objectif": "Hanampy tanjona",
+      "couverture": "Sary fonony",
+      "couverture_apercu": "Topimason'ny fonony",
+      "retirer_image": "Hanala ny sary",
+      "couverture_taille": "5 Mo farafahabetsany.",
+      "nom_organisation": "Anaran'ny fikambanana",
+      "nom_organisation_placeholder": "Ohatra: ONG Fampandrosoana Maharitra Afrika",
+      "description_organisation": "Famaritana ny fikambanana",
+      "description_organisation_placeholder": "Aseho fohifohy ny fikambananao…",
+      "site_web": "Tranonkala",
+      "choisir_territoire": "Misafidiana faritra",
+      "ville": "Tanàna",
+      "ville_placeholder": "Ohatra: Dakar",
+      "courriel": "Mailaka fifandraisana",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Telefaona",
+      "cout_total": "Totalin'ny sarany tombanana",
+      "cout_total_placeholder": "Ohatra: 5000000",
+      "devise": "Vola ampiasaina",
+      "choisir_duree": "Misafidiana faharetana",
+      "date_debut": "Daty fanombohana irina",
+      "resultats": "Vokatra andrasana",
+      "resultats_placeholder": "Fiovana mivaingana inona no ho entin'ity tetikasa ity?",
+      "activites": "Hetsika voalahatra",
+      "activites_placeholder": "Ireo hetsika lehibe kasaina.",
+      "echeanciers": "Fandaharam-potoana",
+      "echeanciers_placeholder": "Ireo dingana sy ny daty tokony hahavitany.",
+      "autonomisation": "Fandraisana anjara amin'ny fahaleovan-tena",
+      "autonomisation_placeholder": "Amin'ny fomba ahoana no hampahaleo tena kokoa ny mpahazo tombontsoa ny tetikasa?",
+      "risques": "Fahasarotana sy loza mety hitranga",
+      "risques_placeholder": "Izay mety hanimba ny tetikasa, sy ny fomba hialanao amin'izany."
+    },
+    "duree_mois": "{n} volana | {n} volana",
+    "duree_mois_5ans": "{n} volana (5 taona)",
+    "soumettre_maintenant": "Hanolotra izao",
+    "soumission_en_cours": "Eo am-panolorana…",
+    "soumettre_projet": "Hanolotra ny tetikasa",
+    "progression": "Fandrosoana",
+    "bon_a_savoir": {
+      "titre": "Tsara ho fantatra",
+      "exiges": "Ny lohateny, ny famaritana ary tanjona iray ihany no takiana. Azonao alefa raha vao feno ireo.",
+      "examen": "Dinihin'ny ekipa ny tetikasanao alohan'ny hamoahana azy.",
+      "brouillon": "Voatahiry amin'ity fitaovana ity ny zavatra nosoratanao raha miala amin'ny pejy ianao. Afa-tsy ny sary fonony."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Tsy tokony hihoatra ny 5 Mo ny sary.",
+      "soumission_projet": "Nisy hadisoana nitranga nandritra ny fanolorana ny tetikasa.",
+      "soumission": "Nisy hadisoana nitranga nandritra ny fanolorana."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Ho mpiara-miombon'antoka - AfricanS",
+    "meta_description": "Mivadiha ho mpiara-miombon'antoka amin'ny AfricanS ary andraiso anjara amin'ny fampandrosoana maharitra ny kaontinanta afrikanina.",
+    "hero": {
+      "badge": "Midira ao amin'ny tambajotranay",
+      "titre": "Ho mpiara-miombon'antoka",
+      "sous_titre": "Midira ao amin'ny tambajotra AfricanS ary andraiso anjara amin'ny fampandrosoana maharitra ny kaontinanta afrikanina amin'ny maha mpiara-miombon'antoka ny sehatray anao."
+    },
+    "form": {
+      "titre": "Fangatahana fiaraha-miasa",
+      "intro": "Fenoy ity taratasy ity mba hanolorana ny fangatahanao fiaraha-miasa amin'ny AfricanS.",
+      "champs_obligatoires": "Tsy maintsy fenoina ireo saha misy {etoile}.",
+      "succes": "Voatolotra soa aman-tsara ny fangatahanao fiaraha-miasa! Hodinihin'ny ekipanay izany.",
+      "type_partenariat": "Karazana fiaraha-miasa",
+      "motivation": "Antony manosika / Famaritana ny fiaraha-miasa",
+      "motivation_placeholder": "Lazao ny antony manosika anao sy izay tianao entina amin'ny maha mpiara-miombon'antoka anao…",
+      "infos_organisation": "Mombamomba ny fikambanana",
+      "nom_organisation": "Anaran'ny fikambanana",
+      "type_organisation": "Karazana fikambanana",
+      "choisir_type": "Misafidiana karazana",
+      "description_organisation_placeholder": "Aseho fohifohy ny fikambananao, ny asany ary ny zava-bitany…",
+      "numero_registre": "Laharana ao amin'ny rejisitry ny varotra",
+      "localisation": "Toerana",
+      "ville_placeholder": "Ohatra: Abidjan",
+      "adresse": "Adiresy feno",
+      "adresse_placeholder": "Ohatra: Plateau, Rue du Commerce, Trano Alpha, rihana faha-3",
+      "email": "Mailaky ny fikambanana",
+      "documents": "Antontan-taratasy",
+      "logo": "Logon'ny fikambanana (5 Mo farafahabetsany)",
+      "logo_apercu": "Topimason'ny logo",
+      "retirer_logo": "Hanala ny logo",
+      "document_legal": "Antontan-taratasy ara-dalàna: PDF (10 Mo farafahabetsany)",
+      "retirer_document": "Hanala ny antontan-taratasy",
+      "soumettre": "Handefa ny fangatahana",
+      "numero_registre_placeholder": "Ohatra: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Mpanohana",
+        "description": "Fanohanana ara-bola ireo fandaharana sy hetsiky ny sehatra"
+      },
+      "contributeur": {
+        "label": "Mpandray anjara",
+        "description": "Fandraisana anjara amin'ny loharano, fahaiza-manao na tolotra"
+      },
+      "associe": {
+        "label": "Mpiara-miasa",
+        "description": "Fiaraha-miasa stratejika amin'ny tetikasa iombonana"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Orinasa",
+      "association": "Fikambanana",
+      "cooperative": "Kaoperativa"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Tsy tokony hihoatra ny 5 Mo ny logo.",
+      "document_trop_lourd": "Tsy tokony hihoatra ny 10 Mo ny antontan-taratasy.",
+      "soumission_demande": "Nisy hadisoana nitranga nandritra ny fanolorana ny fangatahanao."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Kolikoly",
+      "service_public_defaillant": "Tolotra ho an'ny daholobe tsy mandeha",
+      "infrastructure_degradee": "Fotodrafitrasa simba",
+      "acces_services_limite": "Fidirana voafetra amin'ny tolotra",
+      "insalubrite": "Fahalotoana",
+      "probleme_securite": "Filaminana",
+      "autre": "Hafa"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Fitantanana",
+      "education_formation": "Fanabeazana",
+      "sante_publique": "Fahasalamana",
+      "emploi_jeunes": "Asa ho an'ny tanora",
+      "environnement": "Tontolo iainana",
+      "transport": "Fitaterana",
+      "union_africains": "Firaisan'ny Afrikanina",
+      "infrastructures": "Fotodrafitrasa",
+      "retour_cerveaux": "Fiverenan'ny manam-pahaizana",
+      "union_diaspora": "Firaisan'ny diaspora",
+      "lutte_corruption": "Ady amin'ny kolikoly",
+      "urbanisation_durable": "Fanatanànana maharitra",
+      "acces_energie": "Fahazoana angovo",
+      "autre": "Hafa"
+    }
+  }
+}

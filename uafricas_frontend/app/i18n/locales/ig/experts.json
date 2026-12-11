@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Ndepụta ọkachamara ndị Afrịka na ndị sitere n'Afrịka",
+    "aide": "Gịnị bụ Diapertise?",
+    "reinitialiser_filtres": "Malitegharịa nhọcha",
+    "voir_profil": "Hụ profaịlụ",
+    "contacter": "Kpọtụrụ",
+    "annees_experience": "afọ {n} nke ahụmahụ | afọ {n} nke ahụmahụ | afọ {n} nke ahụmahụ",
+    "toutes_specialites": "Ngalaba ọkachamara niile",
+    "tous_territoires": "Mpaghara niile",
+    "specialite": "Ngalaba ọkachamara",
+    "situation_professionnelle": "Ọnọdụ ọrụ",
+    "peu_importe": "Ọ dịghị ihe ọ bụ"
+  },
+  "index": {
+    "titre_page": "Diapertise: ndepụta ọkachamara ndị Afrịka | AfricanS",
+    "description_page": "Chọta ọkachamara ndị Afrịka na ndị sitere n'Afrịka kacha mma n'ngalaba niile",
+    "faire_connaitre": "Mee ka a mara ọkachamara m",
+    "rechercher_expert": "Chọọ ọkachamara",
+    "recherche_placeholder": "Aha, ngalaba, okwu isi…",
+    "sur_mesure": "Dịka ọchịchọ gị",
+    "total": "enweghị ọkachamara | ọkachamara {n} | ndị ọkachamara {n}",
+    "trier_par": "Hazie site na",
+    "tri": {
+      "recent": "Ndị kacha ọhụrụ",
+      "experience": "Ndị kacha nwee ahụmahụ",
+      "rating": "Ndị kacha nwee akara dị elu"
+    },
+    "page_precedente": "Ibe gara aga",
+    "page_suivante": "Ibe na-esote",
+    "aucun_titre": "Achọtaghị ọkachamara ọ bụla",
+    "aucun_texte": "Nwaa ịgbanwe ihe ị na-achọ ma ọ bụ nyochaa ngalaba ọkachamara ndị ọzọ."
+  },
+  "categories": {
+    "tout": "Ha niile",
+    "agriculture": "Ọrụ ugbo",
+    "informatique": "Kọmputa",
+    "electronique": "Ilektrọniks",
+    "immobilier": "Ụlọ na ala",
+    "mecanique": "Igwe",
+    "sante": "Ahụike",
+    "education": "Agụmakwụkwọ",
+    "finance": "Ego"
+  },
+  "profils": {
+    "tous": "Profaịlụ niile",
+    "recherche_emploi": "Na-achọ ọrụ",
+    "en_emploi": "Na-arụ ọrụ",
+    "consultance": "Onye ndụmọdụ",
+    "volontariat_expertise": "Ọrụ afọ ofufo (ịkesa ọkachamara)",
+    "recherche_nouvelles_opportunites": "Na-arụ ọrụ mana na-achọ ohere ọhụrụ"
+  },
+  "objectifs": {
+    "reseautage": "Ijikọ mmadụ",
+    "consultance": "Ndụmọdụ",
+    "recherche_emploi": "Ịchọ ọrụ",
+    "offre_services_court_terme": "Ọrụ nwa oge",
+    "travail_vacances": "Ọrụ oge ezumike (Sabbafrica)",
+    "volontariat": "Ọrụ afọ ofufo",
+    "benevolat": "Enyemaka n'efu"
+  },
+  "carte_fil": {
+    "rejoint": "Sonyere {quand}",
+    "bandeau": "Ọkachamara ọhụrụ dị na Diapertise",
+    "action": "na-enye ọkachamara ya"
+  },
+  "carte": {
+    "expert_defaut": "Ọkachamara",
+    "photo_de": "Foto {nom}"
+  },
+  "decouverte": {
+    "intro": "N'ụwa niile, ndị inyom na ndị ikom Afrịka, ma na kọntinent ma na mba ofesi, nwere nkà dị oke ọnụahịa. {marque} na-achịkọta ha n'otu ebe ka ha bụrụ {visibles}, maka mmepe kọntinent ahụ.",
+    "intro_visibles": "ndị a na-ahụ anya ma dị mfe ịkpọtụrụ",
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "outils_titre": "Ngwaọrụ dị gị n'aka",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ịkpọkọta akụ nke nkà ndị Afrịka bi na mba ofesi, ịkwalite nkà teknụzụ, sayensị na njikwa n'Afrịka, na ime ka ihe ọmụma na omume ọma gbasaa.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Ndepụta zuru ụwa niile",
+        "texte": "Chọpụta ndị ọkachamara na ndị ọkà ọrụ Afrịka na ndị sitere n'Afrịka, ebe ọ bụla ha nọ."
+      },
+      "recherche": {
+        "titre": "Ọchịchọ dịka ọchịchọ gị",
+        "texte": "Họchaa site na ngalaba, mpaghara ma ọ bụ ọnọdụ ọrụ ma kwalite ya dịka ihe ị chọrọ."
+      },
+      "contact": {
+        "titre": "Kpọtụrụ ozugbo",
+        "texte": "Lelee profaịlụ ọkachamara ma kpọtụrụ ya ozugbo."
+      },
+      "proposer": {
+        "titre": "Nye ọkachamara gị",
+        "texte": "Zipu arịrịọ gị na CV gị ka ị sonye na ndepụta ndị ọkachamara."
+      }
+    },
+    "outils": {
+      "base": "Ebe nchekwa data ndị ọkachamara",
+      "multicritere": "Ọchịchọ nwere ọtụtụ ihe nhọrọ",
+      "fiches": "Profaịlụ zuru ezu",
+      "candidature": "Arịrịọ n'ịntanetị",
+      "notation": "Akara na ntụnye aro"
+    }
+  },
+  "filtres": {
+    "titre": "Nhọcha",
+    "zone": {
+      "tout": "Ụwa niile",
+      "afrique": "Afrịka",
+      "hors_afrique": "Na mpụga Afrịka"
+    },
+    "tous_territoires_afrique": "Mpaghara niile nke Afrịka",
+    "tous_territoires_hors_afrique": "Mpaghara niile na mpụga Afrịka",
+    "zone_titre": "Mpaghara",
+    "situation": "Ọnọdụ"
+  },
+  "hero": {
+    "titre": "Kpọkọta ọkachamara kacha elu",
+    "sous_titre": "Jikọọ na ndị ọkachamara Afrịka na ndị sitere n'Afrịka kacha mma",
+    "texte": "Iwelite n'otu ebe ọkachamara ndị Afrịka na ndị sitere n'Afrịka, na ịgba ụlọ ọrụ dị n'Afrịka ume iji akụ kwesịrị ekwesị dị na kọntinent ahụ na karịa ya.",
+    "en_savoir_plus": "Mụtakwuo maka Diapertise",
+    "recherche_placeholder": "Chọọ ọkachamara, nkà…",
+    "stat_experts": "Ndị ọkachamara",
+    "stat_domaines": "Ngalaba",
+    "stat_territoires": "Mpaghara"
+  },
+  "notation": {
+    "erreur": "Enweghị ike ịchekwa akara ahụ",
+    "titre": "Akara",
+    "moyenne": "{note}/5",
+    "avis": "enweghị echiche | echiche {n} | echiche {n}",
+    "votre_note": "Akara gị",
+    "notez": "Nye ọkachamara a akara",
+    "donner_note": "Nye akara {n} n'ime 5",
+    "connexion": "Banye ka ị nye ọkachamara a akara."
+  },
+  "sur_mesure": {
+    "titre": "Chọta ọkachamara dịka ọchịchọ gị",
+    "sous_titre": "Kwalite ihe ị chọrọ nzọụkwụ n'nzọụkwụ ka ịchọta profaịlụ kacha mma",
+    "compteur": "ọkachamara {nombre} kwekọrọ n'ihe ị chọrọ | ọkachamara {nombre} kwekọrọ n'ihe ị chọrọ | ndị ọkachamara {nombre} kwekọrọ n'ihe ị chọrọ",
+    "domaine": {
+      "titre": "Ngalaba ọkachamara",
+      "sous_titre": "N'ngalaba ole ka ị na-achọ ọkachamara?"
+    },
+    "territoire": {
+      "sous_titre": "N'mpaghara ole ka ị chọrọ ịchọta ọkachamara a?"
+    },
+    "situation": {
+      "sous_titre": "Kedu ụdị oghere ị na-achọ?"
+    },
+    "recherche": {
+      "titre": "Okwu isi (Ọ bụghị iwu)",
+      "sous_titre": "Otu nkà, aha, ngalaba ọrụ…",
+      "placeholder": "Ọmụmaatụ: ike anyanwụ, iwu azụmahịa…"
+    },
+    "aucun": "Ọ dịghị",
+    "rechercher_territoire": "Chọọ mpaghara…",
+    "aucun_territoire": "Ọ dịghị mpaghara kwekọrọ na “{terme}”.",
+    "passer": "Gafee",
+    "reinitialiser_criteres": "Malitegharịa ihe nhọrọ",
+    "voir_resultats": "Hụ nsonaazụ {n} | Hụ nsonaazụ {n} | Hụ nsonaazụ {n}",
+    "voir_tous": "Hụ ndị ọkachamara niile"
+  },
+  "presentation": {
+    "sous_titre": "Nkà ndị Afrịka, achịkọtara ọnụ ma dị mfe ịkpọtụrụ",
+    "compris": "Aghọtala m"
+  },
+  "devenir": {
+    "titre": "Weta ọkachamara m",
+    "titre_page": "Weta ọkachamara m | AfricanS",
+    "sous_titre": "Mezuo profaịlụ gị ma gosi ọkachamara gị. Onye nchịkwa ga-enyocha arịrịọ gị tupu e bipụta ya.",
+    "ma_candidature": "Arịrịọ m",
+    "etape_sur": "Nzọụkwụ {n} n'ime {total}",
+    "succes": {
+      "titre": "E zigala arịrịọ",
+      "texte": "Onye nchịkwa ga-enyocha ya. A ga-agwa gị mkpebi ahụ."
+    },
+    "voir_expertises": "Hụ ọkachamara ndị ahụ",
+    "mon_profil": "Profaịlụ m",
+    "active": {
+      "deja_expert": "Ị bụlarị ọkachamara",
+      "en_examen": "A na-enyocha arịrịọ ahụ",
+      "publiee": "E bipụtala ọkachamara gị na ndepụta ahụ.",
+      "a_examiner": "Onye nchịkwa ka ga-enyocha ya. A ga-agwa gị mkpebi ahụ."
+    },
+    "refusee": {
+      "titre": "A jụrụ arịrịọ gị gara aga.",
+      "texte": "Ị nwere ike idezi ya ma zigaghachi ya ọzọ."
+    },
+    "etapes_aria": "Nzọụkwụ nke arịrịọ ahụ",
+    "changer_photo": "Gbanwee foto",
+    "photo_aide": "JPEG ma ọ bụ PNG, a na-atụ aro foto nwere akụkụ anọ hara nha.",
+    "champs": {
+      "fonction": "Ọrụ *",
+      "fonction_placeholder": "Ọmụmaatụ: injinia sọftụwia, dọkịta, ọkà ọrụ ugbo…",
+      "territoire": "Mpaghara ebe ị bi *",
+      "domaine": "Ngalaba ọkachamara *",
+      "domaine_autre": "Kọwaa ngalaba gị *",
+      "domaine_autre_placeholder": "Ngalaba ọkachamara gị",
+      "specialites": "Ngalaba nkà (Ọ bụghị iwu)",
+      "specialites_aide": "Ngalaba nta ma ọ bụ nkà a kapịrị ọnụ. Iri na ise kacha.",
+      "specialites_placeholder": "Ọmụmaatụ: mmepe weebụ, ọgwụ obi…",
+      "biographie": "Akụkọ ndụ *",
+      "biographie_placeholder": "Njem ndụ gị, ihe ị ma ime, ihe ị chọrọ ịkụziri ndị ọzọ.",
+      "biographie_aide": "N'etiti mkpụrụedemede 10 na 5 000.",
+      "annees": "Afọ ahụmahụ *",
+      "situations": "Ọnọdụ ọrụ *",
+      "objectifs": "Ebumnuche ugbu a (Ọ bụghị iwu)",
+      "realisations": "Ihe ndị e mezuru (Ọ bụghị iwu)",
+      "realisations_placeholder": "Otu ihe dị mkpa i mezuru",
+      "portfolio": "Pọtfọlịọ / weebụsaịtị (Ọ bụghị iwu)",
+      "linkedin": "Profaịlụ LinkedIn (Ọ bụghị iwu)",
+      "cv": "CV (Ọ bụghị iwu, PDF)",
+      "choisir_fichier": "Họrọ faịlụ",
+      "aucun_fichier": "Ahọrọghị faịlụ ọ bụla",
+      "cv_aide": "Naanị PDF, 10 MB kacha."
+    },
+    "retirer": "Wepụ {nom}",
+    "retirer_realisation": "Wepụ ihe e mezuru {n}",
+    "envoi_en_cours": "Ọ na-ezipu…",
+    "soumettre": "Ziga arịrịọ m",
+    "progression": "Ọganihu",
+    "bon_a_savoir": {
+      "titre": "Ihe ọma ịmara",
+      "examen": "Onye nchịkwa na-enyocha arịrịọ gị tupu e bipụta ya.",
+      "profil": "Ọrụ, mpaghara na foto na-emelitekwa profaịlụ gị.",
+      "saisie": "A gaghị echekwa ihe i dere ma ị hapụ ibe a."
+    },
+    "etapes": {
+      "profil": "Profaịlụ m",
+      "expertise": "Ọkachamara m",
+      "parcours": "Njem ndụ m",
+      "references": "Ntụaka m"
+    },
+    "erreurs": {
+      "cv_pdf": "CV ga-abụrịrị faịlụ PDF.",
+      "cv_taille": "CV ekwesịghị ịkarị 10 MB.",
+      "fonction": "Ọrụ gị dị mkpa.",
+      "territoire": "Biko, họrọ mpaghara ebe ị bi.",
+      "domaine": "Biko, họrọ ngalaba ọkachamara.",
+      "domaine_autre": "Biko, kọwaa ngalaba ọkachamara gị.",
+      "domaine_autre_longueur": "Nkọwa ahụ ekwesịghị ịkarị mkpụrụedemede 120.",
+      "biographie_courte": "Akụkọ ndụ ga-enwerịrị opekata mpe mkpụrụedemede 10.",
+      "biographie_longue": "Akụkọ ndụ ekwesịghị ịkarị mkpụrụedemede 5000.",
+      "annees": "Ọnụọgụ afọ ekwesịghị ịdị n'okpuru efu.",
+      "situations": "Biko, họrọ opekata mpe otu ọnọdụ ọrụ.",
+      "portfolio": "Njikọ ahụ ga-ebido na http:// ma ọ bụ https://",
+      "linkedin": "Biko, tinye URL LinkedIn ziri ezi (https://www.linkedin.com/…).",
+      "corriger": "Biko, dozie oghere ndị e gosiri.",
+      "non_enregistree": "Enweghị ike ịchekwa arịrịọ ahụ.",
+      "soumission": "Njehie mere mgbe a na-eziga ya."
+    }
+  }
+}

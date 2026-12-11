@@ -39,7 +39,7 @@ const getRandomColor = (id: string) => {
           <font-awesome-icon v-else class="text-gray-500 text-4xl" :icon="['fas', 'calendar-days']" />
         </div>
       </div>
-      <div class="rounded-r-full text-white bg-black inline-flex px-4 py-0.5 text-sm">
+      <div class="rounded-e-full text-white bg-black inline-flex px-4 py-0.5 text-sm">
         {{ formaterDate(programmation.date_heure_debut, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) }}
       </div>
       <div class="m-3">
@@ -48,11 +48,11 @@ const getRandomColor = (id: string) => {
         </div>
         <div class="flex items-center mt-2">
           <font-awesome-icon class="text-gray-700" :icon="['fas', 'location-dot']" />
-          <div class="ml-2 truncate text-gray-700">{{ programmation.lieu || t('centres.programmation.lieu_non_precise') }}</div>
+          <div class="ms-2 truncate text-gray-700">{{ programmation.lieu || t('centres.programmation.lieu_non_precise') }}</div>
         </div>
         <div class="flex items-center mt-1">
           <font-awesome-icon class="text-gray-700" :icon="['far', 'clock']" />
-          <div class="ml-2 font-bold text-xl text-red-600">
+          <div class="ms-2 font-bold text-xl text-red-600">
             {{ formaterHeure(programmation.date_heure_debut) }}
           </div>
         </div>

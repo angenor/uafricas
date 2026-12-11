@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Fandrafetana ny soatoavina | AfricanS",
+    "aide": "Inona no atao hoe Codimoi?",
+    "nouvelle_publication": "Famoahana vaovao",
+    "categorie": "Sokajy",
+    "tous_territoires": "Faritra rehetra",
+    "effacer_filtres": "Hamafa ny sivana",
+    "publications": "Famoahana",
+    "erreur_chargement": "Tsy voavaky ireo famoahana",
+    "voir_plus": "Hijery famoahana bebe kokoa",
+    "aucune_correspondance": "Tsy misy famoahana mifanaraka amin'ny fepetranao",
+    "aucune_publication": "Tsy mbola misy famoahana",
+    "publier_premiere": "Hamoaka ny soatoavina voalohany",
+    "recherche_placeholder": "Ohabolana, tantara, teny fototra…"
+  },
+  "rail": {
+    "statistiques": "Antontan'isa Codimoi",
+    "publications_totales": "Famoahana rehetra",
+    "ventilation_note": "Kajiana amin'ireo famoahana {n} aseho ny fizarana.",
+    "mes_amis": "Ny namako",
+    "envoyer_message": "Handefa hafatra ho an'i {nom}",
+    "aucun_ami": "Tsy mbola misy namana.",
+    "connectez_vous_amis": "Midira mba hahitana ny namanao.",
+    "posts_populaires": "Famoahana malaza",
+    "aucun_post_populaire": "Tsy misy famoahana malaza."
+  },
+  "sidebar": {
+    "aucun_ami": "Tsy mbola misy namana",
+    "aucun_post_populaire": "Tsy misy famoahana malaza",
+    "total_likes": "Tiako rehetra",
+    "total_vues": "Fijerena rehetra"
+  },
+  "stats": {
+    "proverbes": "Ohabolana sy fitenenana",
+    "citations": "Teny nalaina",
+    "ressources": "Loharano ara-tantara",
+    "bonnes_pratiques": "Fomba tsara",
+    "likes": "Tiako"
+  },
+  "toast": {
+    "erreur_commentaire": "Nisy hadisoana tamin'ny famoahana ny fanehoan-kevitra",
+    "lien_copie": "Voadika ny rohy.",
+    "publication_creee": "Voaforona ny famoahana.",
+    "erreur_creation": "Nisy hadisoana tamin'ny famoronana"
+  },
+  "filtres": {
+    "tout": "Rehetra",
+    "proverbe_adage": "Ohabolana & Fitenenana",
+    "citation": "Teny nalaina",
+    "ressource_historique": "Tantara",
+    "bonne_pratique": "Fomba tsara",
+    "recherche_placeholder": "Hikaroka ohabolana, teny nalaina, mpanoratra…"
+  },
+  "categories": {
+    "proverbe_adage": "Ohabolana/Fitenenana",
+    "citation": "Teny nalaina",
+    "ressource_historique": "Tantara",
+    "bonne_pratique": "Fomba tsara"
+  },
+  "erreurs": {
+    "chargement_posts": "Nisy hadisoana tamin'ny fakana ireo famoahana",
+    "post_introuvable": "Tsy hita ny famoahana",
+    "creation_post": "Nisy hadisoana tamin'ny famoronana ny famoahana",
+    "reaction": "Nisy hadisoana tamin'ny fanehoana fihetseham-po",
+    "chargement_commentaires": "Nisy hadisoana tamin'ny fakana ireo fanehoan-kevitra",
+    "creation_commentaire": "Nisy hadisoana tamin'ny famoronana ny fanehoan-kevitra",
+    "reseau": "Hadisoana amin'ny tambajotra"
+  },
+  "publier": {
+    "titre": "Famoahana vaovao",
+    "sous_titre": "Hizara soatoavina afrikanina",
+    "selectionnez": "Misafidiana…",
+    "groupe_ethnique": "Foko",
+    "aucun": "Tsy misy",
+    "proverbe_citation": "Ohabolana / Teny nalaina",
+    "titre_contenu": "Lohatenin'ny votoaty",
+    "proverbe_placeholder": "Soraty ny ohabolana na ny teny nalaina…",
+    "titre_placeholder": "Lohatenin'ny famoahanao…",
+    "auteur_citation": "Tompon'ny teny nalaina",
+    "auteur_placeholder": "Ohatra: Nelson Mandela",
+    "couleur_fond": "Lokon'ny ambadika",
+    "couleur": "Loko {couleur}",
+    "explication": "Fanazavana / Tontolo",
+    "explication_placeholder": "Hazavao ny dikany na ny tontolon'ity soatoavina ity…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "fahendrena, ohabolana, afrika",
+    "hashtags_aide": "Sarahina amin'ny faingo.",
+    "publication_en_cours": "Mamoaka…",
+    "erreur_obligatoires": "Tsy maintsy fenoina ny sokajy, ny votoaty ary ny faritra."
+  },
+  "carte": {
+    "explication": "Fanazavana",
+    "explication_deux_points": "Fanazavana:",
+    "non_specifie": "Tsy voalaza"
+  },
+  "modale": {
+    "vues_non_comptees": "(tsy isaina ny fijerena)",
+    "commentaires": "Fanehoan-kevitra ({n})",
+    "commentaire_placeholder": "Zarao ny hevitrao…",
+    "aucun_commentaire": "Tsy mbola misy fanehoan-kevitra.",
+    "premier_commentaire": "Aoka ho ianao no voalohany haneho hevitra!"
+  },
+  "decouverte": {
+    "titre": "Inona no atao hoe Codimoi?",
+    "sous_titre": "Fahatsiarovana nomerikan'i Afrika sy ireo diasporany",
+    "intro": "Mety ho very rehefa mandeha ny fotoana ny tantara, ny fomba amam-panao ary ny fahalalan'i Afrika sy ireo vahoaka taranaka afrikanina. {marque} dia fahatsiarovana iombonana an-tserasera izay ahafahan'ny tsirairay {actions} tantara, ohabolana, fomba amam-panao ary fahalalana, mba tsy hisy zava-tsoa ho very.",
+    "intro_actions": "mirakitra, mitahiry ary mizara",
+    "ce_que_vous_pouvez": "Izay azonao atao eto",
+    "recits_titre": "Zarao ny tantaranao",
+    "recits_texte": "Avoahy ny tantara ara-tantara, tehirizo ny fijoroana vavolombelona ary raketo ny fomba amam-panao.",
+    "patrimoine_titre": "Lova tsy hita maso",
+    "patrimoine_texte": "Ohabolana, fitenenana, teny nalaina ary fahalalan'ny razana omena lanja sy ampitaina.",
+    "bibliotheque_titre": "Tranomboky fahatsiarovana",
+    "bibliotheque_texte": "Fahatsiarovana iombonana misokatra ho an'ny rehetra, voalahatra araka ny lohahevitra ary mora tetezina.",
+    "outils_titre": "Ireo fitaovana ho anao",
+    "outil_bibliotheque": "Tranomboky nomerika",
+    "outil_recherche": "Fikarohana lalina",
+    "outil_classement": "Fandaharana araka ny lohahevitra",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hitahiry sy hampita ny fahatsiarovana afrikanina, hanaparitaka ny fahalalana ara-tantara ary hanamafy, isaky ny taranaka, ny fahatsapana ho anisany sy ny fitohizana eo amin'i Afrika sy ireo diasporany.",
+    "compris": "Azoko"
+  }
+}

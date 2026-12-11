@@ -150,9 +150,9 @@ onMounted(() => {
 <template>
   <aside
     class="
-      flex w-full shrink-0 flex-col border-l border-stone-200 bg-stone-50
+      flex w-full shrink-0 flex-col border-s border-stone-200 bg-stone-50
       md:w-[24rem]
-      max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:border-l-0
+      max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:border-s-0
     "
   >
     <!-- En-tête -->
@@ -217,21 +217,21 @@ onMounted(() => {
             <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-custom-green)]/15">
               <font-awesome-icon :icon="['fas', msg.icone || 'comment-dots']" class="text-xs text-[var(--color-custom-green)]" />
             </div>
-            <div class="rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-sm leading-relaxed text-stone-700 shadow-sm">
+            <div class="rounded-2xl rounded-ss-sm bg-white px-3 py-2 text-sm leading-relaxed text-stone-700 shadow-sm">
               {{ msg.texte }}
             </div>
           </div>
           <!-- Utilisateur -->
           <div
             v-else
-            class="max-w-[85%] rounded-2xl rounded-tr-sm bg-[var(--color-custom-chocolat)] px-3 py-2 text-sm text-white shadow-sm"
+            class="max-w-[85%] rounded-2xl rounded-se-sm bg-[var(--color-custom-chocolat)] px-3 py-2 text-sm text-white shadow-sm"
           >
             {{ msg.texte }}
           </div>
         </div>
 
         <!-- Indicateur de traitement -->
-        <div v-if="enCours" key="__typing" class="flex items-center gap-2 pl-9 text-xs text-stone-400">
+        <div v-if="enCours" key="__typing" class="flex items-center gap-2 ps-9 text-xs text-stone-400">
           <font-awesome-icon :icon="['fas', 'spinner']" class="animate-spin" />
           {{ t('commun.etats.enregistrement') }}
         </div>
@@ -362,7 +362,7 @@ onMounted(() => {
 
       <!-- IDLE : invite à cliquer sur l'arbre -->
       <div v-else-if="estIdle" class="text-center text-xs text-stone-400">
-        <font-awesome-icon :icon="['fas', 'hand-pointer']" class="mr-1" />
+        <font-awesome-icon :icon="['fas', 'hand-pointer']" class="me-1" />
         {{ t('arbre.assistant.invite_clic') }}
       </div>
 

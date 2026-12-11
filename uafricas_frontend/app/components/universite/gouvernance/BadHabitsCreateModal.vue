@@ -74,7 +74,7 @@
                 :class="niveauCourant === n.value ? n.activeClass : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
                 @click="changerNiveau(n.value)"
               >
-                <font-awesome-icon :icon="n.icon" class="mr-1" />
+                <font-awesome-icon :icon="n.icon" class="me-1" />
                 {{ t(n.label) }}
               </button>
             </div>
@@ -126,7 +126,7 @@
               class="shrink-0 text-[12px] font-bold text-af-vert transition hover:opacity-70"
               @click="ajouterModalite"
             >
-              <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
+              <font-awesome-icon icon="fa-solid fa-plus" class="me-1" />
               {{ t('universite.gouvernance.modale_badhabits.ajouter_modalite') }}
             </button>
           </div>
@@ -189,7 +189,7 @@
               class="shrink-0 text-[12px] font-bold text-af-chocolat transition hover:opacity-70"
               @click="ajouterSolution"
             >
-              <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
+              <font-awesome-icon icon="fa-solid fa-plus" class="me-1" />
               {{ t('universite.gouvernance.modale_badhabits.ajouter_solution') }}
             </button>
           </div>
@@ -307,7 +307,7 @@
               :class="estBonne ? 'text-af-vert' : 'text-af-chocolat'"
               @click="ajouterMedia"
             >
-              <font-awesome-icon icon="fa-solid fa-plus" class="mr-1" />
+              <font-awesome-icon icon="fa-solid fa-plus" class="me-1" />
               {{ t('universite.gouvernance.modale.ajouter_url') }}
             </button>
           </div>
@@ -396,7 +396,7 @@
     <template #actions>
       <button
         type="button"
-        class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
+        class="me-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="fermer"
       >
         {{ t('commun.actions.annuler') }}

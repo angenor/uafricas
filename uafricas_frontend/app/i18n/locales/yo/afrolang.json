@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Gbà á",
+    "confirmer_refus": "Jẹ́rìísí ìkọ̀sílẹ̀",
+    "confirmer_retrait": "Ẹ fẹ́ yọ ìfọwọ́sí yín kúrò gẹ́gẹ́ bí olùtọ́sọ́nà ? Ẹ kò ní hàn fún gbogbo ènìyàn mọ́.",
+    "groupe_ethnique": "Ẹ̀yà : {nom}",
+    "recommande_par": "{auteur} ló dábàá yín :",
+    "refus_explication": "Ìdí náà jẹ́ àṣàyàn, a kò sì ní {pas_transmis} fún ẹni tó dábàá yín.",
+    "refus_pas_transmis": "fi ránṣẹ́",
+    "refus_placeholder": "Ìdí inú (àṣàyàn, ≤ àmì-ọ̀rọ̀ 500)…",
+    "refus_titre": "Kọ àbá yìí sílẹ̀",
+    "refuser": "Kọ̀ ọ́",
+    "retirer_consentement": "Yọ ìfọwọ́sí mi kúrò",
+    "salle": "Yàrá « {titre} »",
+    "statuts": {
+      "acceptee": "Ti gbà á : ó hàn fún gbogbo ènìyàn",
+      "en_attente": "Ń dúró de ìdáhùn yín",
+      "refusee": "Ti kọ̀ ọ́",
+      "retiree": "Ti yọ ìfọwọ́sí kúrò"
+    }
+  },
+  "accueil": {
+    "administrateurs": "kò sí alákòóso | alákòóso {n} | alákòóso {n}",
+    "aide": "Kí ni Afrolang ?",
+    "aucun_cours_prive": "Kò sí ẹ̀kọ́ àdáni nínú yàrá yìí.",
+    "chargement_cours_prives": "Ń gbé àwọn ẹ̀kọ́ àdáni wọlé…",
+    "code_incorrect": "Kóòdù kò tọ̀nà.",
+    "confirmer_suppression_privee": "Ẹ fẹ́ pa yàrá àdáni yìí rẹ́ pátápátá ? Ìpàdé tó ń lọ lọ́wọ́ yóò parí.",
+    "details_salle": "Àlàyé yàrá",
+    "echec_modification": "Àtúnṣe kùnà.",
+    "echec_suppression": "Píparẹ́ kùnà.",
+    "erreur_reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì, ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "format_code_invalide": "Ọ̀nà kíkọ kò tọ̀nà (àmì-ọ̀rọ̀ 4 sí 16, lẹ́tà/nọ́mbà/{caracteres}).",
+    "intro": "Ẹ kọ́ èdè Áfíríkà tàbí ti àwọn ìran Áfíríkà láti ọ̀nà jíjìn, kí ẹ sì pàdé àwọn tó ń sọ ọ́. Yàrá kọ̀ọ̀kan jẹ́ àyè ìpàdé fídíò tó ṣí sílẹ̀ ; kóòdù tí olùkọ̀wé wọn fúnni ló ń dáàbò bo àwọn ẹ̀kọ́ àdáni ibẹ̀.",
+    "masquer_message": "Fi ìfiránṣẹ́ pamọ́",
+    "meta_description": "Ẹ ṣàwárí àwọn yàrá Afrolang : ìpàdé fídíò fún kíkọ́ àwọn èdè Áfíríkà. Wolof, Swahili, Lingala àti ọ̀pọ̀ mìíràn.",
+    "moderateurs": "alábòójútó {n} | alábòójútó {n} | alábòójútó {n}",
+    "navigation_impossible": "Ìrìnkiri kò ṣeé ṣe",
+    "nouveau_code": "Kóòdù àṣírí tuntun",
+    "nouveau_code_aide": "Àmì-ọ̀rọ̀ 4 sí 16 (lẹ́tà, nọ́mbà tàbí {caracteres}).",
+    "nouveau_code_placeholder": "kooduTuntun!",
+    "ouverture_impossible": "A kò lè ṣí yàrá àdáni yín.",
+    "page_precedente": "Ojú-ìwé tó ṣáájú",
+    "page_suivante": "Ojú-ìwé tó kàn",
+    "pagination": "Ojú-ìwé àwọn yàrá",
+    "privee_creee": "A ti ṣẹ̀dá yàrá àdáni",
+    "proposer": "Dábàá yàrá kan",
+    "recherche_placeholder": "Yàrá, èdè…",
+    "reinitialiser_filtres": "Tún àwọn àṣẹ́ ṣètò",
+    "salle_fermee_admin": "Ìṣàkóso ti ti yàrá náà",
+    "stats_cours_prives": "Ẹ̀kọ́ àdáni",
+    "stats_sessions_en_cours": "Ìpàdé tó ń lọ lọ́wọ́",
+    "titre_page": "Àwọn yàrá Afrolang - AfricanS",
+    "trop_tentatives": "Ìgbìyànjú ti pọ̀ jù, ẹ gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ìṣẹ́jú díẹ̀.",
+    "vide_filtre_texte": "Ẹ gbìyànjú èdè mìíràn, agbègbè mìíràn, tàbí ẹ bẹ̀rẹ̀ láti ìbẹ̀rẹ̀.",
+    "vide_filtre_titre": "Kò sí yàrá tó bá àṣàyàn yín mu",
+    "vide_texte": "Ẹ dábàá yàrá àkọ́kọ́ fún èdè tí ẹ fẹ́ mú wà láàyè.",
+    "vide_titre": "Kò tíì sí yàrá kankan"
+  },
+  "administrateurs": {
+    "infobulle": "{nom} : alákòóso yàrá",
+    "titre": "Àwọn alákòóso yàrá"
+  },
+  "decouverte": {
+    "compris": "Ó yé mi",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Ẹ kópa nínú àwọn àpérò ìjíròrò ní tààrà, kí ẹ sì rí olùtọ́sọ́nà láti tẹ̀síwájú.",
+        "titre": "Àpérò & ìtọ́sọ́nà"
+      },
+      "propres_salles": {
+        "texte": "Ẹ dábàá yàrá gbogbogbò tàbí ẹ ṣẹ̀dá yàrá àdáni tí kóòdù ń dáàbò bò fún ẹgbẹ́ yín.",
+        "titre": "Àwọn yàrá tiyín"
+      },
+      "ressources": {
+        "texte": "Ẹ rí álífábẹ́ẹ̀tì, ìwé atúmọ̀ èdè àti àwọn ìwé, fídíò àti lìǹkì tí a pín nínú yàrá kọ̀ọ̀kan.",
+        "titre": "Àwọn ohun èlò fún èdè kọ̀ọ̀kan"
+      },
+      "salles": {
+        "texte": "Ẹ darapọ̀ mọ́ àwọn yàrá ìpàdé fídíò nípa èdè àti agbègbè láti ṣe àṣefáṣe pẹ̀lú àwọn tí èdè náà jẹ́ èdè abínibí wọn.",
+        "titre": "Àwọn yàrá èdè ní tààrà"
+      }
+    },
+    "intro": "Ọ̀pọ̀ èdè Áfíríkà àti ti àwọn ìran Áfíríkà ló ń pòórá díẹ̀díẹ̀, àwọn ìran tuntun sì ń jìnnà sí wọn. {marque} jẹ́ àyè orí ayélujára fún ìfọwọ́sowọ́pọ̀ tó kó àwọn tí èdè náà jẹ́ èdè abínibí wọn, akẹ́kọ̀ọ́, olùkọ́, olùwádìí àti àwọn ọmọ Áfíríkà ní òkè òkun jọ láti {mission}, papọ̀.",
+    "intro_mission": "kọ́, fi léni lọ́wọ́, kí a sì gba àwọn èdè wọ̀nyí là",
+    "objectif_texte": "Láti dáàbò bo àwọn èdè Áfíríkà, kí a sì sọ wọ́n jí, láti mú kíkọ́ wọn rọrùn fún gbogbo ènìyàn, àti láti fún ìsopọ̀ àṣà láàrin Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun lókun.",
+    "objectif_titre": "Èrò wa",
+    "outils": {
+      "chat": "Ìfọ̀rọ̀wérọ̀ ní tààrà",
+      "reactions": "Ìfèsì ní tààrà",
+      "ressources": "Àwọn ohun èlò tí a pín",
+      "tableau_blanc": "Pátákó funfun alájọṣe",
+      "visio": "Ìpàdé fídíò"
+    },
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "que_faire": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "sous_titre": "Dáàbò bo, fi léni lọ́wọ́, kí a sì sọ àwọn èdè wa jí"
+  },
+  "duree": {
+    "heures": "wákàtí {h}",
+    "heures_minutes": "wákàtí {h} ìṣẹ́jú {m}",
+    "minutes": "ìṣẹ́jú {m}"
+  },
+  "erreurs": {
+    "acceptation": "Àṣìṣe nígbà ìgbàwọlé",
+    "accorder_permission": "A kò lè fúnni ní àṣẹ náà.",
+    "ajout_lien": "Àṣìṣe nígbà fífi lìǹkì kún",
+    "ajout_video": "Àṣìṣe nígbà fífi fídíò kún",
+    "archivage": "Àṣìṣe nígbà ìfipamọ́ sí àkójọ àtijọ́",
+    "chargement": "Àṣìṣe nígbà gbígbé wọlé",
+    "chargement_groupes": "Àṣìṣe nígbà gbígbé àwọn ẹ̀yà wọlé",
+    "chargement_ressources": "Àṣìṣe nígbà gbígbé àwọn ohun èlò wọlé",
+    "chargement_salles": "Àṣìṣe nígbà gbígbé àwọn yàrá wọlé",
+    "chargement_salles_privees": "Àṣìṣe nígbà gbígbé àwọn yàrá àdáni wọlé",
+    "charger_permissions_tableau": "A kò lè gbé àwọn àṣẹ pátákó funfun wọlé.",
+    "code_incorrect": "Kóòdù kò tọ̀nà",
+    "conflit_proposition": "Ìforígbárí : yàrá tàbí àbá kan ti wà fún ẹ̀yà yìí.",
+    "couper_micro": "A kò lè pa máíkì yìí.",
+    "couper_micros": "A kò lè pa àwọn máíkì.",
+    "creation_salle_privee": "Àṣìṣe nígbà ìṣẹ̀dá yàrá àdáni",
+    "creation_session": "Àṣìṣe nígbà ìṣẹ̀dá ìpàdé",
+    "demarrage_livestream": "Àṣìṣe nígbà ìbẹ̀rẹ̀ livestream",
+    "demarrage_session": "Àṣìṣe nígbà ìbẹ̀rẹ̀ ìpàdé",
+    "echec_mise_en_evidence": "Ìṣàfihàn kùnà.",
+    "envoi": "Àṣìṣe nígbà ìfiránṣẹ́",
+    "envoi_document": "Àṣìṣe nígbà fífi ìwé ránṣẹ́",
+    "generation_jeton": "Àṣìṣe nígbà ìṣẹ̀dá àmì ìwọlé",
+    "generique": "Àṣìṣe",
+    "inconnue": "Àṣìṣe tí a kò mọ̀",
+    "mettre_en_evidence": "A kò lè ṣàfihàn rẹ̀.",
+    "modification_code": "Àṣìṣe nígbà àtúnṣe kóòdù",
+    "proposition_decidee": "A ti ṣe ìpinnu lórí àbá yìí, a kò sì lè yọ ọ́ kúrò mọ́.",
+    "recommandation": "Àṣìṣe nígbà ìdábàá",
+    "refus": "Àṣìṣe nígbà ìkọ̀sílẹ̀",
+    "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
+    "retirer_mise_en_evidence": "A kò lè yọ ìṣàfihàn kúrò.",
+    "retirer_moderation": "A kò lè yọ ipò alábòójútó kúrò.",
+    "retirer_permission": "A kò lè yọ àṣẹ náà kúrò.",
+    "retrait": "Àṣìṣe nígbà yíyọ kúrò",
+    "salle_introuvable": "A kò rí yàrá náà",
+    "salle_privee_archivee": "A ti fi yàrá àdáni yìí sí àkójọ àtijọ́",
+    "salle_privee_existante": "Yàrá àdáni ti wà tẹ́lẹ̀",
+    "salle_privee_introuvable": "A kò rí yàrá àdáni náà",
+    "session_introuvable": "A kò rí ìpàdé náà",
+    "soumission": "Àṣìṣe nígbà ìfisílẹ̀",
+    "suppression": "Àṣìṣe nígbà píparẹ́",
+    "trop_rejets": "Àbá púpọ̀ jù ni a ti kọ̀ sílẹ̀ láìpẹ́. Ẹ gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn ọjọ́ díẹ̀.",
+    "trop_tentatives": "Ìgbìyànjú ti pọ̀ jù, ẹ jọ̀wọ́ ẹ dúró ìṣẹ́jú díẹ̀",
+    "verification_code": "Àṣìṣe nígbà àyẹ̀wò kóòdù"
+  },
+  "filtres": {
+    "appliquer": "Lo àwọn àṣẹ́",
+    "langues": "Àwọn èdè",
+    "resultats": "yàrá {n} nínú {total} | yàrá {n} nínú {total} | yàrá {n} nínú {total}",
+    "resultats_court": "Àbájáde",
+    "resultats_filtres": "Àbájáde tí a ṣẹ́",
+    "statistiques": "Ìṣirò",
+    "territoire_origine": "Agbègbè ìbílẹ̀",
+    "territoires_origine": "Àwọn agbègbè ìbílẹ̀",
+    "titre": "Àwọn àṣẹ́",
+    "total_salles": "Gbogbo yàrá",
+    "tous_territoires": "Gbogbo agbègbè",
+    "toutes_langues": "Gbogbo èdè",
+    "zones": {
+      "afrique": "Áfíríkà",
+      "hors_afrique": "Lẹ́yìn Áfíríkà",
+      "tout": "Àgbáyé"
+    }
+  },
+  "hero": {
+    "badge": "Ẹ kọ́ àwọn èdè Áfíríkà ní tààrà",
+    "salles_actives": "Yàrá tó ń ṣiṣẹ́",
+    "sessions_en_direct": "Ìpàdé ní tààrà",
+    "sous_titre": "Ẹ darapọ̀ mọ́ àwọn ìpàdé fídíò fún kíkọ́ àwọn èdè Áfíríkà",
+    "titre": "Àwọn yàrá Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "A kò fún yín láṣẹ láti wọlé : ẹ jọ̀wọ́ ẹ tẹ kóòdù àṣírí láti inú àkójọ àwọn yàrá àdáni.",
+    "archivee": "A ti fi yàrá àdáni yìí sí àkójọ àtijọ́.",
+    "connexion": "Ń wọ yàrá àdáni…",
+    "erreur_connexion": "Àṣìṣe nígbà ìwọlé.",
+    "impossible_rejoindre": "A kò lè darapọ̀ mọ́ yàrá àdáni náà.",
+    "indisponible": "Yàrá àdáni kò sí ní àrọ́wọ́tó",
+    "session_introuvable": "A kò rí ìpàdé náà lẹ́yìn ìbẹ̀rẹ̀.",
+    "titre_page": "Yàrá àdáni Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Kóòdù àṣírí :",
+    "connexion": "Ń wọ livestream…",
+    "creer_privee_titre": "Ṣẹ̀dá yàrá àdáni láti inú yàrá gbogbogbò yìí",
+    "echec_creation": "Ìṣẹ̀dá kùnà, ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "impossible_demarrer": "A kò lè bẹ̀rẹ̀ tàbí darapọ̀ mọ́ livestream náà.",
+    "indisponible": "Livestream kò sí ní àrọ́wọ́tó",
+    "notez_le": "Ẹ kọ ọ́ sílẹ̀, kò ní hàn mọ́ láéláé.",
+    "privee_creee": "A ti ṣẹ̀dá yàrá àdáni !",
+    "retour_salles": "Padà sí àwọn yàrá",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Ti wọlé",
+    "roles": {
+      "moderateur": "Alábòójútó",
+      "observateur": "Olùwòran",
+      "participant": "Olùkópa"
+    }
+  },
+  "proposer": {
+    "aucune": "Kò tíì sí àbá kankan.",
+    "onglet_mes_propositions": "Àwọn àbá mi",
+    "onglet_soumettre": "Fi sílẹ̀",
+    "soumettre": "Fi àbá náà sílẹ̀",
+    "sous_titre": "Fún èdè Áfíríkà kan àti ẹ̀yà rẹ̀",
+    "statuts": {
+      "rejetees": "Tí a kọ̀ sílẹ̀",
+      "retirees": "Tí a yọ kúrò",
+      "tous": "Gbogbo ipò",
+      "validees": "Tí a fọwọ́sí"
+    },
+    "suivi": "Àbójútó àwọn ìfisílẹ̀ mi",
+    "titre": "Dábàá yàrá Afrolang kan"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Ọ̀rọ̀ ìwòye alákòóso",
+    "confirmer_retrait": "Ṣé ẹ fẹ́ yọ àbá yìí kúrò ní tòótọ́ ?",
+    "decidee_le": "A ṣe ìpinnu ní {date}",
+    "retrait_en_cours": "Ń yọ ọ́ kúrò…",
+    "soumise_le": "A fi sílẹ̀ ní {date}",
+    "statuts": {
+      "rejetee": "Ti kọ̀ ọ́ sílẹ̀",
+      "retiree": "Ti yọ ọ́ kúrò",
+      "validee": "Ti fọwọ́sí"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Kóòdù èdè",
+    "code_placeholder": "Àpẹẹrẹ : wo",
+    "continent_autres": "Àwọn mìíràn",
+    "description_placeholder": "Ẹ ṣàfihàn yàrá tí ẹ ń rò ní ṣókí…",
+    "echec": "Ìfisílẹ̀ kùnà. Ẹ yẹ àwọn àyè wò, kí ẹ sì gbìyànjú lẹ́ẹ̀kan sí i.",
+    "examen": "Alákòóso pẹpẹ náà yóò ṣàyẹ̀wò àbá yín.",
+    "groupe_aide": "Àkójọ yìí kò pé : bí ẹ̀yà yín kò bá sí níbẹ̀, ẹ yan « Òmíràn », kí ẹ sì kọ orúkọ rẹ̀.",
+    "groupe_autre": "Òmíràn (ṣàlàyé)…",
+    "groupe_libre": "Orúkọ ẹ̀yà",
+    "groupe_libre_placeholder": "Àpẹẹrẹ : Bassa, Sérère, Creole Haiti…",
+    "groupe_selectionner": "Yan ẹ̀yà kan",
+    "justification": "Ìdí",
+    "justification_placeholder": "Kí ló dé tí yàrá yìí yóò wúlò ? Àwọn wo ló wà fún ?",
+    "langue_placeholder": "Àpẹẹrẹ : Wolof",
+    "succes": "A ti fi àbá sílẹ̀ ní àṣeyọrí. Alákòóso kan yóò dá yín lóhùn láìpẹ́.",
+    "territoire_recherche": "Wá agbègbè kan…",
+    "territoires_aide": "Ẹ yan ó kéré tán agbègbè kan tí a ti ń sọ èdè náà, títí kan lẹ́yìn Áfíríkà (àwọn ọmọ Áfíríkà ní òkè òkun, èdè creole, èdè àwọn ìran Áfíríkà).",
+    "territoires_aucun": "Kò sí agbègbè tó bá ìwádìí yín mu.",
+    "territoires_chargement": "Ń gbé àwọn agbègbè wọlé…",
+    "territoires_selectionnes": "{n} ni a yàn | {n} ni a yàn | {n} ni a yàn",
+    "titre_placeholder": "Àpẹẹrẹ : Ẹ jẹ́ kí a jọ kọ́ Wolof"
+  },
+  "redirection": {
+    "ouverture_livestream": "Ń ṣí livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Ṣe ìdásí",
+    "description": "Àpèjúwe (àṣàyàn)",
+    "fichier": "Fáìlì (PDF, DOC, DOCX, ODT, 20 MB ní púpọ̀ jù)",
+    "fichier_trop_gros": "Fáìlì náà ju 20 MB lọ.",
+    "membre_id": "ID ọmọ ẹgbẹ́ tí a dábàá (UUID)",
+    "membre_recherche_a_venir": "Ìwádìí olùlò, a ó so ó pọ̀ nínú ẹ̀yà tó ń bọ̀.",
+    "motif": "Ìdí ìdábàá (≥ àmì-ọ̀rọ̀ 20)",
+    "motif_compteur": "{n}/2000 (ó kéré tán 20)",
+    "titre": "Ṣe ìdásí ohun èlò kan",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "URL gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube kò tọ̀nà"
+  },
+  "ressources": {
+    "confirmer_suppression": "Ẹ fẹ́ pa « {titre} » rẹ́ pátápátá ?",
+    "filtres": {
+      "accompagnateurs": "Àwọn olùtọ́sọ́nà",
+      "documents": "Àwọn ìwé",
+      "liens": "Àwọn lìǹkì",
+      "videos": "Àwọn fídíò"
+    },
+    "panneau": {
+      "acces_prive_requis": "A nílò ìwọlé sí yàrá àdáni.",
+      "ajouter": "Fi ohun èlò kún",
+      "aucune": "Kò tíì sí ohun èlò tí a fi kún.",
+      "connexion_requise": "Ẹ wọlé láti ṣe ìdásí.",
+      "salle_gelee": "Ìṣàkóso ti dá yàrá dúró, a ti dá ìdásí dúró.",
+      "sous_titre": "Ìwé atúmọ̀ èdè, álífábẹ́ẹ̀tì, ọ̀rọ̀, ìpè ọ̀rọ̀, ẹ̀kọ́, fídíò, abbl.",
+      "titre": "Àwọn ohun èlò tó wúlò fún kíkọ́ èdè náà tí àwùjọ fi kún."
+    },
+    "statuts": {
+      "acceptee": "Ti gbà á",
+      "refusee": "Ti kọ̀ ọ́",
+      "retiree": "Ti yọ ọ́ kúrò"
+    },
+    "taille": {
+      "ko": "{n} KB",
+      "mo": "{n} MB",
+      "octets": "{n} B"
+    },
+    "types": {
+      "accompagnateur": "Olùtọ́sọ́nà",
+      "document": "Ìwé",
+      "lien": "Lìǹkì",
+      "ressource": "Ohun èlò",
+      "video": "Fídíò"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} ń ṣiṣẹ́ | {n} ń ṣiṣẹ́ | {n} ń ṣiṣẹ́",
+    "canal_prive": "Ìkànnì àdáni ({n})",
+    "cours": "ẹ̀kọ́ {n}",
+    "desactivee": "Ìṣàkóso ti pa yàrá náà",
+    "description_defaut": "Yàrá ìpàdé fídíò fún kíkọ́ èdè",
+    "en_direct": "{n} ní tààrà",
+    "territoire_origine_aria": "Agbègbè ìbílẹ̀ : {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Ìṣàkóso ti pa á"
+  },
+  "salle_infos": {
+    "alphabet": "Álífábẹ́ẹ̀tì",
+    "code_langue": "Kóòdù èdè",
+    "consulter": "Wò ó",
+    "cours_prives": "kò sí ẹ̀kọ́ àdáni | ẹ̀kọ́ àdáni {n} | ẹ̀kọ́ àdáni {n}",
+    "demarrer": "Bẹ̀rẹ̀",
+    "dictionnaire": "Ìwé atúmọ̀ èdè",
+    "fermee_admin": "Ìṣàkóso ti ti yàrá náà.",
+    "groupe_ethnique": "Ẹ̀yà",
+    "langue_cible": "Èdè tí a ń kọ́",
+    "live_en_cours": "Live ń lọ lọ́wọ́",
+    "moderateurs_attitres": "kò sí alábòójútó tí a yàn | alábòójútó {n} tí a yàn | alábòójútó {n} tí a yàn",
+    "non_demarree": "Kò tíì bẹ̀rẹ̀",
+    "salle": "Yàrá",
+    "salle_fermee": "Yàrá ti tì",
+    "suivre_live": "Tẹ̀lé live náà"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Olùkọ̀wé tí a kò mọ̀",
+    "connexion": "Ń wọlé…",
+    "modifier_code": "Ṣàtúnṣe kóòdù àṣírí",
+    "ouvrir": "Ṣí yàrá àdáni mi",
+    "protegee": "Kóòdù àṣírí ń dáàbò bò ó",
+    "supprimer": "Pa yàrá àdáni mi rẹ́",
+    "vous": "Ẹ̀yin"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Àmì-ọ̀rọ̀ 4 sí 16 (lẹ́tà, nọ́mbà tàbí {caracteres}). Ẹ kọ ọ́ sílẹ̀ dáadáa : kò ní hàn mọ́ láéláé.",
+    "code_libelle": "Kóòdù àṣírí",
+    "creation": "Ń ṣẹ̀dá…",
+    "creer": "Ṣẹ̀dá yàrá àdáni",
+    "description_placeholder": "Àwọn wo ni yàrá yìí wà fún, ìgbà wo ni a ó pàdé…",
+    "erreur_code": "Kóòdù àṣírí gbọ́dọ̀ ní àmì-ọ̀rọ̀ 4 sí 16 (lẹ́tà, nọ́mbà tàbí {caracteres}).",
+    "erreur_description": "Àpèjúwe kò lè ju àmì-ọ̀rọ̀ 1000 lọ.",
+    "erreur_existante": "Ẹ ti ní yàrá àdáni fún yàrá gbogbogbò yìí.",
+    "erreur_titre": "Àkọlé gbọ́dọ̀ ní láàrin àmì-ọ̀rọ̀ 5 sí 350.",
+    "sous_titre": "Àyè kan tí ẹ dá sílẹ̀, tí a ń wọ̀ pẹ̀lú kóòdù àṣírí.",
+    "succes": "A ti ṣẹ̀dá yàrá àdáni ní àṣeyọrí !",
+    "titre": "Ṣẹ̀dá yàrá àdáni mi",
+    "titre_aide": "Láàrin àmì-ọ̀rọ̀ 5 sí 350.",
+    "titre_libelle": "Àkọlé yàrá",
+    "titre_placeholder": "Àpẹẹrẹ : Ẹgbẹ́ Wolof mi ti alẹ́"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Kóòdù àṣírí *",
+    "code_placeholder": "Tẹ kóòdù náà",
+    "code_requis": "Ẹ jọ̀wọ́ ẹ tẹ kóòdù àṣírí.",
+    "explication": "Kóòdù àṣírí ń dáàbò bo yàrá yìí, ẹni tó ń darí rẹ̀ ló ń fúnni ní kóòdù náà.",
+    "titre": "Darapọ̀ mọ́ yàrá àdáni",
+    "verification": "Ń ṣàyẹ̀wò…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "{nom} ló fi kún un",
+    "ajouter_fichier": "+ Fáìlì",
+    "ajouter_lien": "+ Lìǹkì òde",
+    "aucune": "Kò tíì sí ohun èlò kankan.",
+    "confirmer_suppression": "Ẹ fẹ́ pa ohun èlò yìí rẹ́ ?",
+    "echec_envoi": "Ìfiránṣẹ́ kùnà (ọ̀nà/ìwọ̀n/àṣẹ)",
+    "echec_soumission": "Ìfisílẹ̀ kùnà (URL kò tọ̀nà ?)",
+    "etats": {
+      "en_attente_validation": "Ń dúró de ìfọwọ́sí",
+      "publiee": "Ti tẹ̀ jáde",
+      "refusee": "Ti kọ̀ ọ́"
+    },
+    "fichier": "Fáìlì",
+    "fichier_aide": "Fáìlì (PDF, àwòrán, ohùn, fídíò, 50 MB ní púpọ̀ jù)",
+    "lien_validation": "A ó tẹ lìǹkì náà jáde lẹ́yìn tí alábòójútó bá fọwọ́sí i.",
+    "modale_fichier": "Fi fáìlì kún",
+    "modale_lien": "Fi lìǹkì òde sílẹ̀",
+    "titre": "Àwọn ohun èlò",
+    "titre_fichier_requis": "Àkọlé àti fáìlì jẹ́ dandan",
+    "titre_url_requis": "Àkọlé àti URL jẹ́ dandan"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Kò sí ọ̀rọ̀ ìwòye : ẹ bẹ̀rẹ̀ ìjíròrò.",
+      "chargement": "Ń gbé àwọn ọ̀rọ̀ ìwòye wọlé…",
+      "envoi_impossible": "A kò lè fi ránṣẹ́, ẹ yẹ ìsopọ̀ yín wò, kí ẹ sì gbìyànjú lẹ́ẹ̀kan sí i.",
+      "envoyer": "Fi ọ̀rọ̀ ìwòye ránṣẹ́",
+      "envoyer_aide": "Fi ránṣẹ́ (Enter) : Shift+Enter láti lọ sí ìlà tuntun",
+      "fermer": "Pa àwọn ọ̀rọ̀ ìwòye dé",
+      "nouveaux": "kò sí ìfiránṣẹ́ tuntun | ìfiránṣẹ́ tuntun {n} | ìfiránṣẹ́ tuntun {n}",
+      "placeholder": "Kọ ọ̀rọ̀ ìwòye…"
+    },
+    "controles": {
+      "activer_camera": "Tan kámẹ́rà",
+      "activer_micro": "Tan máíkì",
+      "couper_camera": "Pa kámẹ́rà",
+      "couper_micro": "Pa máíkì",
+      "partager_ecran": "Pín ojú ẹ̀rọ",
+      "tableau_blanc": "Pátákó funfun"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · ó kéré tán àmì-ọ̀rọ̀ mẹ́wàá",
+      "en_cours": "Ń tì í…",
+      "explication": "A ó dá ìpàdé náà dúró lẹ́sẹ̀kẹsẹ̀ fún gbogbo olùkópa. A ó pa ìdí náà mọ́, a ó sì fi ránṣẹ́ sí ẹgbẹ́ alábòójútó.",
+      "fermer": "Ti ìpàdé",
+      "motif": "Ìdí títì *",
+      "motif_placeholder": "Ẹ ṣàpèjúwe ohun tó fa títì náà.",
+      "sous_titre": "A ń kọ ìpinnu yìí sílẹ̀, a sì ń fi tó wọn létí",
+      "titre": "Ti ìpàdé nítorí ìlòkulò"
+    },
+    "grille": {
+      "attente": "Ń dúró de àwọn olùkópa…",
+      "en_train_de_parler": "Ń sọ̀rọ̀",
+      "en_vedette": "Ní ìṣàfihàn"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Kò sí olùkópa tí a ó fún láṣẹ.",
+      "aucun_micro_ouvert": "Kò sí máíkì tó wà ní títàn.",
+      "ce_participant": "olùkópa yìí",
+      "ce_participant_majuscule": "Olùkópa yìí",
+      "couper": "Pa á",
+      "couper_micro_de": "Pa máíkì {nom}",
+      "desactiver": "Pa á",
+      "erreurs": {
+        "attribution": "Àṣìṣe nígbà ìfúnni.",
+        "deja_moderateur": "Olùlò náà ti jẹ́ alábòójútó ìpàdé tẹ́lẹ̀.",
+        "echec_coupure": "Pípa kùnà.",
+        "echec_coupure_generale": "Pípa gbogbo rẹ̀ kùnà.",
+        "echec_nomination": "Yíyàn kùnà.",
+        "echec_operation": "Iṣẹ́ náà kùnà.",
+        "echec_retrait": "Yíyọ kúrò kùnà.",
+        "irrevocable": "Yàrá ni ipò yìí ti wá : a kò lè yọ ọ́ kúrò láti inú ìpàdé.",
+        "moderateur_requis": "A nílò alábòójútó ìpàdé.",
+        "participant_absent": "Olùkópa náà kò sí nínú ìpàdé mọ́.",
+        "permission_moderateur": "A kò lè yọ àṣẹ yìí kúrò lọ́wọ́ alábòójútó.",
+        "rang_insuffisant_micro": "Ipò kò tó láti pa máíkì yìí.",
+        "reserve_admins": "Agbára yìí wà fún àwọn alákòóso nìkan.",
+        "spotlight_prive": "Spotlight kò sí nínú ìpàdé àdáni."
+      },
+      "fermer": "Pa pánẹ́ẹ̀lì dé",
+      "mettre_en_evidence": "Ṣàfihàn",
+      "micro_coupe": "Máíkì ti pa",
+      "micros": "Àwọn máíkì",
+      "micros_coupes": "kò sí máíkì tí a pa. | máíkì {n} ni a pa. | máíkì {n} ni a pa.",
+      "mise_en_evidence": "Ìṣàfihàn",
+      "moderateurs_session": "Àwọn alábòójútó ìpàdé",
+      "niveaux": {
+        "admin_plateforme": "Alákòóso pẹpẹ",
+        "admin_salle": "Alákòóso yàrá",
+        "aucun": "Kì í ṣe alábòójútó",
+        "createur_salle_privee": "Ẹlẹ́dàá yàrá",
+        "demarreur": "Olùbẹ̀rẹ̀",
+        "moderateur_attitre": "Alábòójútó tí a yàn",
+        "promu_session": "Tí a yàn nínú ìpàdé"
+      },
+      "nommer": "Yàn án",
+      "nommer_titre": "Yan {nom} gẹ́gẹ́ bí alábòójútó ìpàdé",
+      "panneau_aria": "Pánẹ́ẹ̀lì àbójútó ìpàdé",
+      "pas_de_micro_ouvert": "Máíkì {nom} kò wà ní títàn.",
+      "permissions_aide": "Àwọn alábòójútó lè kọ̀wé láìsí àṣẹ : àwọn olùkópa mìíràn nìkan ló wà níbí.",
+      "permissions_tableau": "Àṣẹ pátákó funfun",
+      "rang_insuffisant": "Ipò kò tó",
+      "retirer_titre": "Yọ ipò alábòójútó tí a fúnni nínú ìpàdé kúrò",
+      "titre": "Àbójútó ìpàdé",
+      "tout_couper": "Pa gbogbo rẹ̀",
+      "tout_couper_titre": "Pa máíkì gbogbo olùkópa, àyàfi àwọn alábòójútó",
+      "utiliser_bouton_micro": "Ẹ lo bọ́tìnnì máíkì yín",
+      "vous_etes": "Ẹ̀yin ni {niveau} fún ìpàdé yìí."
+    },
+    "passation": {
+      "attente": "A ti fi ìbéèrè àbójútó ránṣẹ́ sí olùbẹ̀rẹ̀. Ìgbéga aládàáṣe ní {minuteur}.",
+      "moderateur_designe_anonyme": "Alábòójútó tí a yàn kan",
+      "question": "{nom}, alábòójútó tí a yàn, ṣẹ̀ṣẹ̀ wọlé. Ṣé ẹ fẹ́ fi àbójútó lé e lọ́wọ́ ?",
+      "sans_reponse": "Bí kò bá sí ìdáhùn, a ó fi lé e lọ́wọ́ ní {minuteur}.",
+      "titre": "Ìfàṣẹlé àbójútó",
+      "transmettre": "Fi lé e lọ́wọ́ báyìí"
+    },
+    "reactions": {
+      "envoyer": "Fi ìfèsì ránṣẹ́",
+      "reagir_avec": "Fèsì pẹ̀lú {emoji}"
+    },
+    "salle": {
+      "cette_salle": "yàrá yìí",
+      "commentaires_aria": "Ṣí àyè ọ̀rọ̀ ìwòye",
+      "commentaires_titre": "Sọ ọ̀rọ̀ ìwòye ní tààrà pẹ̀lú àwọn olùkópa",
+      "connexion_perdue": "Ìsopọ̀ ti sọnù",
+      "deja_signale": "Ẹ ti jábọ̀ yàrá yìí tẹ́lẹ̀",
+      "en_direct": "NÍ TÀÀRÀ",
+      "fermer_abus_aria": "Ti ìpàdé nítorí ìlòkulò, kí o sì pa yàrá náà",
+      "fermer_abus_titre": "Ti í nítorí ìlòkulò (ó ń pa yàrá náà)",
+      "fermer_salle": "Ti yàrá",
+      "micro_coupe": "Alábòójútó kan ti pa máíkì yín. Ẹ lè tún tàn án.",
+      "moderation": "Àbójútó",
+      "moderation_aria": "Ṣí pánẹ́ẹ̀lì àbójútó",
+      "moderation_titre": "Àṣẹ pátákó funfun & ìṣàfihàn",
+      "participants_aria": "Ṣàfihàn àwọn olùkópa",
+      "reconnexion": "Ń tún sopọ̀…",
+      "redimensionner": "Fà á láti yí ìwọ̀n pátákó funfun padà",
+      "ressources_aria": "Ṣí pánẹ́ẹ̀lì àwọn ohun èlò tí a fi kún",
+      "ressources_contribuees": "Ohun èlò tí a fi kún",
+      "ressources_titre": "Pín ìwé, fídíò YouTube, lìǹkì tàbí dábàá olùtọ́sọ́nà",
+      "revenir": "Padà sí yàrá",
+      "signalement_deja": "Ẹ ti jábọ̀ yàrá yìí tẹ́lẹ̀.",
+      "signalement_merci": "Ẹ ṣé, a ti gba ìjábọ̀ yín.",
+      "signaler_titre": "Jábọ̀ ìlòkulò nínú yàrá yìí",
+      "titre_defaut": "Ìpàdé Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Kò sí olùkópa",
+      "participants": "Olùkópa ({n})",
+      "session": "Ìpàdé {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Nu gbogbo rẹ̀",
+      "fermer": "Pa pátákó funfun dé",
+      "image_refusee": "A kọ àwòrán náà : JPEG/PNG nìkan, 2 MB ní púpọ̀ jù.",
+      "lecture_seule": "Kíkà nìkan",
+      "recadrer": "Ṣàtúnṣe ìwò",
+      "recadrer_titre": "Ṣàtúnṣe ìwò láti rí gbogbo àkóónú"
+    },
+    "tuile": {
+      "mod": "Alá.",
+      "partage_ecran": "Ìpín ojú ẹ̀rọ"
+    },
+    "vous_parentheses": "(ẹ̀yin)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "A ti fagilé e",
+      "en_cours": "Ní tààrà",
+      "planifiee": "A ti ṣètò rẹ̀",
+      "terminee": "Ó ti parí"
+    },
+    "live": "LIVE",
+    "max_participants": "Olùkópa {n} ní púpọ̀ jù",
+    "pic_participants": "Òkè : olùkópa {n}",
+    "rejoindre": "Darapọ̀ mọ́ ìpàdé",
+    "sans_titre": "Ìpàdé láìsí àkọlé",
+    "voir_details": "Wo àlàyé",
+    "voir_resume": "Wo àkópọ̀"
+  },
+  "sessions": {
+    "aucune": "Kò tíì sí ìpàdé kankan"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Òmíràn",
+      "contenu_inapproprie": "Àkóónú tí kò bójú mu tàbí tó ń kọni lóminú",
+      "harcelement": "Ìyọlẹ́nu tàbí ìdẹ́rùbà",
+      "hors_sujet": "Kò bá ọ̀rọ̀ mu (kò jẹmọ́ èdè náà)",
+      "propos_haineux": "Ọ̀rọ̀ ìkórìíra tàbí ìyàsọ́tọ̀",
+      "spam": "Spam / ìpolówó"
+    },
+    "texte": "Ẹ ń jábọ̀ {libelle} fún ẹgbẹ́ alábòójútó.",
+    "titre": "Jábọ̀ yàrá yìí"
+  },
+  "stats": {
+    "canal_prive": "Ìkànnì àdáni",
+    "participants": "Olùkópa",
+    "salles": "Àwọn yàrá",
+    "terminees": "Tó ti parí"
+  }
+}

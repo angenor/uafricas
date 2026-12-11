@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Hlola imitapo yethu yolwazi yedijithali neyabantu yase-Afrika",
+    "accroche": "Hlola imitapo yethu yolwazi yedijithali neyabantu yase-Afrika",
+    "explorer": "Hlola →",
+    "numerique": {
+      "alt": "Umtapo wolwazi wedijithali",
+      "badge": "Kwedijithali",
+      "titre": "Umtapo Wolwazi Wedijithali",
+      "texte": "Thola izinkulungwane zezincwadi, ama-athikili nemibhalo yase-Afrika. Ifa lakho lamasiko lisekuchofozeni nje.",
+      "tag_ebooks": "Ama-e-book",
+      "tag_documents": "Imibhalo"
+    },
+    "humaine": {
+      "alt": "Umtapo wolwazi wabantu",
+      "badge": "Wabantu",
+      "titre": "Imitapo Yolwazi Yabantu",
+      "texte": "Hlangana nabantu-izincwadi bese nabelana ngezindaba eziphilayo. Okuhlangenwe nakho kwabantu kusenhliziyweni yolwazi.",
+      "tag_temoignages": "Ubufakazi",
+      "tag_partages": "Ukwabelana"
+    },
+    "stats": {
+      "documents": "Imibhalo Etholakalayo",
+      "personnes_livres": "Abantu-Izincwadi",
+      "territoires": "Izindawo Ezimelwe",
+      "contenu": "Okuqukethwe Kwase-Afrika"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Umtapo wolwazi wedijithali | AfricanS",
+    "meta_description": "Thola izinkulungwane zezincwadi nemibhalo yase-Afrika.",
+    "sous_titre": "Lonke ulwazi nge-Afrika, lisekuchofozeni nje",
+    "aide": "Yini i-Librafrica?",
+    "deposer": "Layisha umbhalo",
+    "rechercher_sr": "Sesha umbhalo",
+    "recherche_placeholder": "Isihloko, umbhali, igama elingukhiye…",
+    "cliquer_consulter": "Chofoza ukuze ubuke",
+    "lecture_seule": "Ukufunda kuphela",
+    "telechargeable": "Kungalandwa",
+    "aucun_document": "Awukho umbhalo otholakele",
+    "aucun_document_aide": "Zama elinye igama elingukhiye noma olunye uhlobo lombhalo.",
+    "contribuer_titre": "Nikela",
+    "contribuer_texte": "Idiserteshini, ithisisi, umbiko, ucwaningo noma okushicilelwe: layisha imisebenzi yakho ukuze ifinyeleleke kubantu abaningi ngangokunokwenzeka.",
+    "erreur_creation": "Iphutha ekwakheni umbhalo."
+  },
+  "types_document": {
+    "livre": "Incwadi",
+    "article_revue": "I-athikili yephephabhuku",
+    "rapport": "Umbiko",
+    "roman": "Inoveli",
+    "these": "Ithisisi",
+    "memoire": "Idiserteshini",
+    "autre": "Okunye"
+  },
+  "rapports": {
+    "auteur": "Umbhali",
+    "co_auteur": "Umbhali ohlanganyelayo",
+    "aucun": "Lutho"
+  },
+  "depot": {
+    "titre": "Layisha umbhalo",
+    "sous_titre": "Isinyathelo {n} kokungu-{total}: {etape}",
+    "etapes_aria": "Izinyathelo zokulayisha",
+    "utilisateur": "Umsebenzisi",
+    "etapes": {
+      "document": "Umbhalo",
+      "classement": "Ukuhlukanisa",
+      "auteur": "Umbhali"
+    },
+    "champs": {
+      "titre": "Isihloko sombhalo *",
+      "titre_placeholder": "Faka isihloko",
+      "description": "Incazelo *",
+      "description_placeholder": "Chaza okuqukethwe ngumbhalo",
+      "pdf": "Umbhalo we-PDF *",
+      "televerser": "Chofoza ukuze ulayishe",
+      "couverture": "Isithombe sekhava",
+      "facultative": "Kuyazikhethela",
+      "type": "Uhlobo lombhalo *",
+      "type_choisir": "Khetha uhlobo",
+      "acces": "Ukufinyelela *",
+      "acces_choisir": "Khetha uhlobo lokufinyelela",
+      "date": "Usuku lokushicilelwa *",
+      "auteur": "Imininingwane ngombhali *",
+      "auteur_placeholder": "Umlando nemininingwane ngombhali",
+      "rapport": "Ubudlelwano bakho nombhalo",
+      "rapport_choisir": "Khetha ubudlelwano bakho",
+      "consentement": "Mina {nom}, ngiyavuma ukuthi lokhu okushicilelwe kusatshalaliswe."
+    },
+    "manques": {
+      "titre": "Isihloko sombhalo siyadingeka.",
+      "description": "Incazelo iyadingeka.",
+      "pdf": "Umbhalo we-PDF uyadingeka.",
+      "type": "Khetha uhlobo lombhalo.",
+      "acces": "Khetha uhlobo lokufinyelela.",
+      "date": "Usuku lokushicilelwa luyadingeka.",
+      "auteur": "Imininingwane ngombhali iyadingeka.",
+      "consentement": "Kufanele uvume ukuthi lokhu okushicilelwe kusatshalaliswe."
+    },
+    "envoi_en_cours": "Iyathumela…",
+    "deposer": "Layisha"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Imitapo yolwazi yabantu | AfricanS",
+    "meta_description": "Thola abantu-izincwadi bese nabelana ngezindaba eziphilayo.",
+    "sous_titre": "Hlangana nalabo abaphethe inkumbulo yezwekazi",
+    "aide": "Yini i-Humantech?",
+    "devenir": "Yiba ngumtapo wolwazi wabantu",
+    "statut": {
+      "en_attente_titre": "Isicelo sakho siyahlolwa",
+      "en_attente_texte": "Sithunyelwe ngo-{date}, umlawuli uzosisebenza maduze.",
+      "valide_titre": "Ungumtapo wolwazi wabantu",
+      "valide_texte": "Ukubhalisa kwakho kuqinisekisiwe. Iphrofayela yakho iyabonakala ohlwini olungezansi.",
+      "rejete_titre": "Isicelo sakho asamukelwanga",
+      "rejete_texte": "Ungathumela esinye isicelo."
+    },
+    "rechercher_sr": "Sesha umuntu onolwazi",
+    "recherche_placeholder": "Igama, umkhakha okhethekile, igama elingukhiye…",
+    "voir_profil": "Bona iphrofayela",
+    "aucune": "Awukho umtapo wolwazi wabantu otholakele",
+    "aucune_aide": "Zama elinye igama elingukhiye noma omunye umkhakha okhethekile.",
+    "transmettre_titre": "Dlulisela",
+    "transmettre_texte": "Umdala, imbongi, uchwepheshe, ufakazi womlando: yethula ofuna ukukudlulisela bese ujoyina uhlu lwabantu abanolwazi.",
+    "inscription": {
+      "sous_titre": "Isicelo sakho sizohlolwa ngumlawuli.",
+      "connexion": "Ngena ngemvume ukuze uthumele isicelo sakho.",
+      "fonction": "Umsebenzi / Umkhakha",
+      "fonction_placeholder": "Isib.: imbongi nomxoxi wezindaba, isazi sesintu, uthisha…",
+      "territoire": "Indawo yokudabuka",
+      "territoire_choisir": "Khetha indawo",
+      "biographie": "Umlando womuntu",
+      "biographie_placeholder": "Chaza umlando wakho, ulwazi lwakho nalokho ofuna ukwabelana ngakho…",
+      "biographie_aide": "{n} / {min} izinhlamvu okungenani",
+      "specialites": "Imikhakha ekhethekile",
+      "en_cours": "Iyabhalisa…",
+      "valider": "Qinisekisa ukubhalisa kwami",
+      "erreur": "Iphutha ekubhaliseni."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Angikuthandi",
+    "recommander": "Ncoma",
+    "recommande": "Kunconyiwe",
+    "connexion": "Ngena ngemvume ukuze uthande, uphawule noma uncome lo mtapo wolwazi wabantu.",
+    "recommandations": "Izincomo ({n})",
+    "commentaires": "Amaphawula ({n})",
+    "commentaire_placeholder": "Yabelana ngokuhlangenwe nakho kwakho nalo mtapo wolwazi wabantu…",
+    "aucun_commentaire": "Alikho iphawula okwamanje.",
+    "recommander_nom": "Ncoma u-{nom}",
+    "temoignage_aide": "Engeza ubufakazi (kuyazikhethela) ukuze usekele isincomo sakho.",
+    "temoignage_placeholder": "Isib.: Umhlangano ongakhohlakali, izeluleko eziyigugu…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "outils_titre": "Amathuluzi atholakala kuwe",
+    "objectif_titre": "Inhloso yethu",
+    "compris": "Ngiyaqonda",
+    "humantech": {
+      "intro": "E-Afrika kuthiwa ikhehla elifayo lingumtapo wolwazi oshayo. {marque} ixhumanisa labo abanolwazi: abadala, izimbongi, ochwepheshe, ofakazi bomlando, nalabo abafuna ukufunda. Lapha asibolekisi ngezincwadi: {ecoute}, siqoqa okuhlangenwe nakho kwabo empilweni futhi sigcina iphila inkumbulo yezwekazi nama-diaspora alo.",
+      "ecoute": "silalela abantu",
+      "objectif": "Ukulondoloza ifa elingaphatheki eliphilayo lase-Afrika, ukudlulisela ngqo ulwazi nokuhlangenwe nakho, nokunika indawo efanele labo abaphethe lezi zinkumbulo.",
+      "fonctionnalites": {
+        "devenir_titre": "Yiba ngumtapo wolwazi wabantu",
+        "devenir_texte": "Dala iphrofayela yakho bese wethula imikhakha nokuhlangenwe nakho ofuna ukukudlulisela.",
+        "profils_titre": "Buka amaphrofayela",
+        "profils_texte": "Phequlula imilando, imikhakha ekhethekile nezindawo zolwazi zabantu bethu abanolwazi.",
+        "rechercher_titre": "Sesha umuntu onolwazi",
+        "rechercher_texte": "Thola umuntu ofanele ngokusesha nangezihlungi zomkhakha okhethekile.",
+        "reagir_titre": "Sabela futhi uncome",
+        "reagir_texte": "Thanda, phawula futhi uncome abantu abanolwazi abakuthinte ngolwazi lwabo."
+      },
+      "outils": {
+        "repertoire": "Uhlu lwabantu abanolwazi",
+        "recherche": "Ukusesha ngomkhakha okhethekile",
+        "reactions": "Ukusabela nezincomo"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} iqoqa imisebenzi ethuthukisa ulwazi nge-Afrika: amadiserteshini, amathisisi, ucwaningo, imibiko nokushicilelwe. Umqondo ulula: ukwenza lezi zinsiza {faciles}, ukuze ucwaningo lwase-Afrika nolumayelana ne-Afrika luzuzise abantu abaningi ngangokunokwenzeka.",
+      "faciles": "kube lula ukuzithola, ukuzifunda nokuzilanda",
+      "objectif": "Ukwandisa ukufinyelela olwazini, ukuqhakambisa ucwaningo lwase-Afrika nolumayelana ne-Afrika, nokusabalalisa kabanzi ulwazi olubalulekile nemisebenzi eyisithenjwa.",
+      "fonctionnalites": {
+        "publier_titre": "Shicilela imisebenzi yakho",
+        "publier_texte": "Layisha amadiserteshini, amathisisi, imibiko, ucwaningo nama-athikili kanye nemininingwane ngombhali.",
+        "lire_titre": "Funda ku-inthanethi",
+        "lire_texte": "Buka imibhalo ngqo kusiphequluli sakho, ngaphandle kokufaka lutho.",
+        "rechercher_titre": "Sesha kalula",
+        "rechercher_texte": "Thola insiza efanele ngokusesha ngesihloko nangesihlungi sohlobo lombhalo.",
+        "telecharger_titre": "Landa",
+        "telecharger_texte": "Thola amafayela lapho umbhali evumela khona."
+      },
+      "outils": {
+        "bibliotheque": "Umtapo wolwazi wedijithali",
+        "moteur": "Injini yokusesha",
+        "lecture": "Ukufunda ku-inthanethi",
+        "telechargement": "Ukulanda okuphephile",
+        "gestion": "Ukuphathwa kwemibhalo"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Iphutha lenethiwekhi",
+    "chargement_livres": "Iphutha ekulayisheni izincwadi",
+    "livre_introuvable": "Incwadi ayitholakalanga",
+    "creation_livre": "Iphutha ekwakheni incwadi",
+    "chargement_biblios": "Iphutha ekulayisheni imitapo yolwazi yabantu",
+    "biblio_introuvable": "Umtapo wolwazi wabantu awutholakalanga",
+    "inscription": "Iphutha ekubhaliseni",
+    "authentification": "Kudingeka ukuqinisekiswa",
+    "chargement_specialites": "Iphutha ekulayisheni imikhakha ekhethekile",
+    "generique": "Iphutha"
+  }
+}

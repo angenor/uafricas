@@ -81,7 +81,7 @@ function onCloturer(event: Event) {
     <div class="flex items-start justify-between gap-3 mb-3">
       <h3 class="text-lg font-bold text-af-encre leading-tight">
         {{ nomComplet }}
-        <span v-if="avis.surnom" class="text-sm font-normal text-af-atone-2 ml-1">
+        <span v-if="avis.surnom" class="text-sm font-normal text-af-atone-2 ms-1">
           ({{ avis.surnom }})
         </span>
       </h3>

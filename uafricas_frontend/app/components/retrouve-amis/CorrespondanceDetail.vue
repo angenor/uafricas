@@ -234,7 +234,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <!-- Detail du score -->
       <section>
         <h3 class="text-lg font-semibold text-af-encre mb-4">
-          <font-awesome-icon :icon="['fas', 'chart-bar']" class="mr-2 text-af-chocolat" />
+          <font-awesome-icon :icon="['fas', 'chart-bar']" class="me-2 text-af-chocolat" />
           {{ t('amis.detail.detail_score') }}
         </h3>
         <div class="space-y-3">
@@ -255,7 +255,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
                   :style="{ width: `${valeur}%` }"
                 />
               </div>
-              <span class="text-sm font-medium text-af-corps w-12 text-right">{{ valeur }}%</span>
+              <span class="text-sm font-medium text-af-corps w-12 text-end">{{ valeur }}%</span>
             </template>
             <!-- Valeur textuelle : badge lisible -->
             <template v-else>
@@ -270,7 +270,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <!-- Message de reponse publique (recu par l'auteur, envoye par la cible) -->
       <section v-if="correspondance.message_reponse">
         <h3 class="text-lg font-semibold text-af-encre mb-4">
-          <font-awesome-icon :icon="['fas', estMessageRecu ? 'comment-dots' : 'paper-plane']" class="mr-2 text-af-chocolat" />
+          <font-awesome-icon :icon="['fas', estMessageRecu ? 'comment-dots' : 'paper-plane']" class="me-2 text-af-chocolat" />
           {{ estMessageRecu ? t('amis.detail.message_recu') : t('amis.detail.message_envoye') }}
         </h3>
         <div
@@ -292,7 +292,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <!-- Timeline -->
       <section>
         <h3 class="text-lg font-semibold text-af-encre mb-4">
-          <font-awesome-icon :icon="['fas', 'timeline']" class="mr-2 text-af-chocolat" />
+          <font-awesome-icon :icon="['fas', 'timeline']" class="me-2 text-af-chocolat" />
           {{ t('amis.detail.progression') }}
         </h3>
         <div v-if="correspondance.etat === 'declinee' || correspondance.etat === 'archivee'" class="flex items-center gap-3 p-4 rounded-lg bg-af-fond border border-af-bordure">
@@ -342,16 +342,16 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <!-- Resume anonymise -->
       <section v-if="correspondance.resume_anonymise.ville || correspondance.resume_anonymise.periode || correspondance.resume_anonymise.criteres_communs?.length">
         <h3 class="text-lg font-semibold text-af-encre mb-4">
-          <font-awesome-icon :icon="['fas', 'user-secret']" class="mr-2 text-af-chocolat" />
+          <font-awesome-icon :icon="['fas', 'user-secret']" class="me-2 text-af-chocolat" />
           {{ t('amis.detail.resume_anonymise') }}
         </h3>
         <div class="bg-af-fond rounded-lg p-4 space-y-2">
           <p v-if="correspondance.resume_anonymise.ville" class="text-sm text-af-corps">
-            <font-awesome-icon :icon="['fas', 'location-dot']" class="w-4 mr-2 text-af-vert" />
+            <font-awesome-icon :icon="['fas', 'location-dot']" class="w-4 me-2 text-af-vert" />
             {{ correspondance.resume_anonymise.ville }}
           </p>
           <p v-if="correspondance.resume_anonymise.periode" class="text-sm text-af-corps">
-            <font-awesome-icon :icon="['fas', 'calendar']" class="w-4 mr-2 text-af-chocolat" />
+            <font-awesome-icon :icon="['fas', 'calendar']" class="w-4 me-2 text-af-chocolat" />
             {{ correspondance.resume_anonymise.periode }}
           </p>
           <div v-if="correspondance.resume_anonymise.criteres_communs?.length" class="flex flex-wrap gap-2 mt-2">
@@ -369,7 +369,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
       <!-- Coordonnees partagees (etat mutuelle) -->
       <section v-if="correspondance.etat === 'mutuelle' && correspondance.coordonnees_partagees">
         <h3 class="text-lg font-semibold text-af-vert mb-4">
-          <font-awesome-icon :icon="['fas', 'address-book']" class="mr-2" />
+          <font-awesome-icon :icon="['fas', 'address-book']" class="me-2" />
           {{ t('amis.detail.coordonnees_partagees') }}
         </h3>
         <div class="bg-af-vert/5 border border-af-vert/30 rounded-lg p-5 space-y-3">
@@ -407,14 +407,14 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
             class="px-6 py-2.5 bg-af-vert text-white font-medium rounded-lg hover:bg-af-vert transition-colors cursor-pointer"
             @click="afficherAcceptation = true"
           >
-            <font-awesome-icon :icon="['fas', 'handshake']" class="mr-2" />
+            <font-awesome-icon :icon="['fas', 'handshake']" class="me-2" />
             {{ t('amis.detail.accepter') }}
           </button>
           <button
             class="px-6 py-2.5 bg-white text-af-live font-medium rounded-lg border border-af-live/30 hover:bg-af-live/5 transition-colors cursor-pointer"
             @click="onRefuser"
           >
-            <font-awesome-icon :icon="['fas', 'xmark']" class="mr-2" />
+            <font-awesome-icon :icon="['fas', 'xmark']" class="me-2" />
             {{ t('amis.detail.refuser') }}
           </button>
         </div>
@@ -480,7 +480,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
         class="flex items-center text-sm"
         :class="estExpiree ? 'text-af-live' : 'text-af-atone-2'"
       >
-        <font-awesome-icon :icon="['fas', 'clock']" class="w-4 mr-2" />
+        <font-awesome-icon :icon="['fas', 'clock']" class="w-4 me-2" />
         <span v-if="estExpiree">{{ t('amis.detail.expiree_le', { date: formaterDate(correspondance.expire_at) }) }}</span>
         <span v-else>
           {{ t('amis.correspondance_carte.expire_le', { date: formaterDate(correspondance.expire_at) }) }}
@@ -495,7 +495,7 @@ const estExpiree = computed(() => joursAvantExpiration.value !== null && joursAv
           class="text-xs text-af-atone-2 hover:text-af-live transition-colors cursor-pointer"
           @click="afficherSignalement = true"
         >
-          <font-awesome-icon :icon="['fas', 'flag']" class="mr-1" />
+          <font-awesome-icon :icon="['fas', 'flag']" class="me-1" />
           {{ t('amis.retrait.signaler') }}
         </button>
 

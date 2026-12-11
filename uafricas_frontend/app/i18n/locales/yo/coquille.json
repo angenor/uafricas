@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Ìwádìí gbogbogbòò",
+    "placeholder": "Ẹ wá lórí AfricanS...",
+    "aria_terme": "Ọ̀rọ̀ ìwádìí",
+    "effacer_recherche": "Pa ìwádìí rẹ́",
+    "recentes": "Àwọn ìwádìí àìpẹ́",
+    "acces_rapide": "Ìráàyè kíákíá",
+    "aucun_resultat": "Kò sí àbájáde fún {terme}",
+    "essayer_autres": "Ẹ gbìyànjú pẹ̀lú àwọn ọ̀rọ̀ ìwádìí mìíràn",
+    "naviguer": "rìn kiri",
+    "ouvrir": "ṣí",
+    "fermer": "pa dé",
+    "capitale": "Olú ìlú :",
+    "categories": {
+      "evenements": "Àwọn ìṣẹ̀lẹ̀",
+      "marche": "Ọjà Áfíríkà",
+      "bibliotheque": "Ilé ìkàwé",
+      "experts": "Àwọn amòye",
+      "projets": "Àwọn iṣẹ́ àkànṣe",
+      "television": "Tẹlifíṣọ̀n",
+      "radios": "Àwọn rédíò",
+      "centres": "Àwọn ibùdó àṣà",
+      "formations": "Àwọn ìdánilẹ́kọ̀ọ́",
+      "sabbatiques": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
+      "opportunites": "Àwọn àǹfààní Áfíríkà",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Pírófáìlì mi",
+    "engagement": "Ìkópa mi",
+    "activites": "Àwọn ìgbòkègbodò mi",
+    "amis": "Àwọn ọ̀rẹ́ mi",
+    "contributions": "Àwọn ìdásí mi",
+    "mes_supports": "Àwọn ìkànnì ìròyìn mi",
+    "invitations_medias": "Àwọn ìpè ìròyìn",
+    "propositions_medias": "Àwọn àbá ìròyìn",
+    "recommandations": "Àwọn ìmọ̀ràn"
+  },
+  "nav": {
+    "fil": "Ìròyìn tuntun",
+    "activites": "Àwọn ìgbòkègbodò",
+    "communaute": "Àwùjọ",
+    "application": "Áàpù African",
+    "aria_principale": "Ìtọ́sọ́nà àkọ́kọ́",
+    "route_non_rattachee": "Ọ̀nà tí a kò tíì so pọ̀",
+    "replier": "Ká àwọn áàpù {univers} jọ",
+    "deplier": "Tú àwọn áàpù {univers} jáde"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Àṣà & ìdánimọ̀",
+      "description": "Ẹ ṣàwárí kí ẹ sì ṣe ayẹyẹ ọrọ̀ àṣà àti ìdánimọ̀ Áfíríkà",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ẹ jẹ́ ká gba àwọn èdè wa là"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Ẹ jẹ́ ká pa àwọn àṣà wa tó dára jùlọ mọ́"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Ẹ jẹ́ ká gbé Áfíríkà wa lárugẹ"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Ẹ jẹ́ ká jẹ àǹfààní àṣà wa onírúurú níbí àti lókèèrè"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Àwọn àǹfààní",
+      "description": "Lo àwọn àǹfààní kí o sì ṣiṣẹ́ gidi fún ìdàgbàsókè ilẹ̀ ńlá náà",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Ya igi ìran ìdílé rẹ̀"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Wá ẹni tí a ti pàdánù olùbásọ̀rọ̀ rẹ̀"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Kó òye amòye tó ga jọ"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Fi òye rẹ̀ ṣiṣẹ́ ìyọ̀ǹda ara ẹni"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Ọjà gbogbo Áfíríkà"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Ìṣèjọba",
+      "description": "Gbé ìṣèjọba tó hàn gbangba tó sì ní ojúṣe lárugẹ ní Áfíríkà",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Ṣàyẹ̀wò àwọn èrò àìtọ́ nípa Áfíríkà"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Pín àwọn èrò àti ìtọ́sọ́nà lórí àwọn ọ̀rọ̀ ìdàgbàsókè"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Tú àṣírí tàbí gbóríyìn fún àwọn ìwà"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Ìdánilẹ́kọ̀ọ́ & ìmọ̀",
+      "description": "Kọ́ ẹ̀kọ́ kí o sì ní àwọn òye tuntun fún ilẹ̀ ńlá náà",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Ṣètò ìṣẹ̀lẹ̀ tó ń gbé Áfíríkà àti ìdàgbàsókè rẹ̀ ga"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Bá ilé ìkàwé ènìyàn sọ̀rọ̀"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Jẹ́ kí àwọn ọmọ Áfíríkà àti àwọn ilé ẹ̀kọ́ ka àwọn àtẹ̀jáde yín"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, kíkọ́ni nípa àwọn ọ̀rọ̀ pàtàkì jùlọ"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Ìgbésẹ̀ & iṣẹ́ àkànṣe",
+      "description": "Gbé àwọn ìgbésẹ̀ àti iṣẹ́ àkànṣe tó ń mú ìdàgbàsókè ilẹ̀ ńlá náà wá ga"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Ìròyìn",
+      "description": "Tẹ̀lé ìròyìn àti àṣà ilẹ̀ ńlá Áfíríkà",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Orin yín àti àwọn fídíò pàtàkì nípa Áfíríkà ní àrọ́wọ́tó yín"
+        },
+        "tele": {
+          "label": "Tẹlifíṣọ̀n",
+          "description": "Tẹlifíṣọ̀n fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
+        },
+        "radio": {
+          "label": "Rédíò",
+          "description": "Rédíò fún ìṣọ̀kan àti ìdàgbàsókè Áfíríkà"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Irú : {type}"
+  },
+  "cartes": {
+    "decouvrir": "Ṣàwárí"
+  },
+  "carte_centre": {
+    "programmations": "ìṣẹ̀lẹ̀ {compte} tó ń bọ̀ | ìṣẹ̀lẹ̀ {compte} tó ń bọ̀ | ìṣẹ̀lẹ̀ {compte} tó ń bọ̀"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Ẹ̀yin"
+  },
+  "carte_territoire": {
+    "drapeau": "Àsíá, {nom}",
+    "contributions": "Ìdásí {n} | Ìdásí {n} | Ìdásí {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Ojú {i} nínú {total}",
+    "compris": "Ó yé mi"
+  },
+  "cours_prive": {
+    "protegee": "Ọ̀rọ̀ aṣínà ìkọ̀kọ̀ ló ń dáàbò bò ó",
+    "auteur_inconnu": "Òǹkọ̀wé tí a kò mọ̀",
+    "connexion": "Ń wọlé…",
+    "ouvrir_salle": "Ṣí yàrá mi",
+    "modifier_code": "Ṣàtúnṣe kóòdù"
+  },
+  "etapes": {
+    "aria": "Ìgbésẹ̀ {n} : {titre}",
+    "position": "Ìgbésẹ̀ {n} nínú {total}"
+  },
+  "interactions": {
+    "likes": "Ìfẹ́ràn {nb} | Ìfẹ́ràn {nb} | Ìfẹ́ràn {nb}",
+    "commentaires": "Ọ̀rọ̀ ìwòye {nb} | Ọ̀rọ̀ ìwòye {nb} | Ọ̀rọ̀ ìwòye {nb}",
+    "partages": "Ìpín {nb} | Ìpín {nb} | Ìpín {nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Ní tààrà báyìí",
+    "non_demarree": "Kò tíì bẹ̀rẹ̀",
+    "fermee": "Yàrá ti pa dé",
+    "suivre_live": "Wò ó ní tààrà",
+    "demarrer": "Bẹ̀rẹ̀"
+  },
+  "publication": {
+    "compte_verifie": "Àkọọ́lẹ̀ tí a ti jẹ́rìísí"
+  },
+  "signalement": {
+    "motif_requis": "Ẹ jọ̀wọ́ ẹ yan ìdí kan.",
+    "motif": "Ìdí ìjábọ̀",
+    "precisions": "Àlàyé síi (àṣàyàn)",
+    "precisions_placeholder": "Ohun tó ta yín lólobó, àti ibi tí a ti lè rí i."
+  },
+  "partage": {
+    "succes_texte": "Ìpín yín ti ń hàn báyìí lórí ojú-ìwé Àwọn àtẹ̀jáde.",
+    "copie_impossible": "A kò lè ṣe ẹ̀dà lìǹkì náà.",
+    "legende_trop_longue": "Àkọlé kò gbọ́dọ̀ ju lẹ́tà {max} lọ.",
+    "succes_titre": "A ti pín in",
+    "ailleurs": "Pín níbòmíràn",
+    "connexion_mur": "{lien} láti pín àkóónú yìí sórí ògiri àwùjọ pẹ̀lú.",
+    "connectez_vous": "Ẹ wọlé",
+    "legende": "Àkọlé (àṣàyàn)",
+    "legende_placeholder": "Ẹ fi ọ̀rọ̀ kan kún ìpín yìí…",
+    "en_cours": "Ń pín in…"
+  },
+  "composeur": {
+    "titre": "Africanité tuntun",
+    "sous_titre": "Àwọn ọ̀rẹ́ yín yóò rí i fún wákàtí {heures}, lẹ́yìn náà yóò pòórá.",
+    "forme": "Ìrísí Africanité",
+    "texte": "Ọ̀rọ̀",
+    "image": "Àwòrán",
+    "apercu_vide": "Ọ̀rọ̀ yín yóò hàn níbí",
+    "texte_placeholder": "Ọ̀rọ̀ díẹ̀…",
+    "caracteres": "lẹ́tà {n} / {max}",
+    "couleur_fond": "Àwọ̀ ẹ̀yìn",
+    "couleur": "Àwọ̀ {c}",
+    "choisir_image": "Yan àwòrán kan",
+    "choisir_video": "Yan fídíò kúkúrú kan",
+    "taille_mo": "{taille} MB",
+    "video_aide": "Fídíò kúkúrú, 15 MB ní pọ̀jùlọ. Pẹpẹ náà kò dín ohunkóhun kù.",
+    "legende": "Àkọlé",
+    "facultative": "Àṣàyàn",
+    "publication": "Ń tẹ̀ ẹ́ jáde…",
+    "trop_long": "Ọ̀rọ̀ ti gùn jù (lẹ́tà {n}, {max} ní pọ̀jùlọ)."
+  },
+  "visionneuse": {
+    "aria": "Àwọn Africanité ti {nom}",
+    "il_y_a_minutes": "ní ìṣẹ́jú {n} sẹ́yìn"
+  },
+  "barre": {
+    "rechercher": "Wá lórí AfricanS",
+    "rechercher_placeholder": "Ẹ wá lórí AfricanS…",
+    "mon_compte": "Àkọọ́lẹ̀ mi",
+    "decouvrir": "Ṣàwárí AfricanS",
+    "administration": "Ìṣàkóso"
+  },
+  "lateral": {
+    "attout": {
+      "label": "ÁÀPÙ",
+      "description": "Gbogbo áàpù pẹpẹ AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Àwọn àlọ́ àti ìtàn àbáláyé"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ẹ kọ́ àwọn èdè ilẹ̀ ńlá náà"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Àwọn ìṣẹ̀lẹ̀ àti ìpàdé ní tààrà"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Pàṣípààrọ̀ àṣà Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Ọjà gbogbo Áfíríkà"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Àwọn amòye àti olùgbaninímọ̀ràn ní òkèèrè"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Àwọn iṣẹ́ àti àǹfààní"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Àwọn ètò pàṣípààrọ̀ ìsinmi iṣẹ́"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Àwọn orísun dìjítà àti ìmọ̀ ẹ̀rọ"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Kọ́ ẹ̀kọ́ kí o sì ní àwọn òye tuntun"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Ìṣèjọba tó hàn gbangba tó sì ní ojúṣe"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Ìròyìn àti ìkànnì ìròyìn ilẹ̀ ńlá náà"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Àwọn ìmọ̀ tuntun àti ilé iṣẹ́ tuntun Áfíríkà"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Ẹ wá àwọn èèyàn yín tí ẹ ti pàdánù"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Ẹ ṣàwárí igi ìran ìdílé yín"
+        }
+      }
+    },
+    "engager": {
+      "label": "MO KÓPA",
+      "description": "Ẹ ṣiṣẹ́ gidi fún ìdàgbàsókè ilẹ̀ ńlá náà",
+      "liens": {
+        "devenir_expert": {
+          "label": "Mú òye mi wá",
+          "description": "Ẹ pín òye yín pẹ̀lú ilẹ̀ ńlá náà"
+        },
+        "financer_projet": {
+          "label": "Ṣe ìnáwó fún iṣẹ́ àkànṣe",
+          "description": "Ẹ ṣe àtìlẹ́yìn fún àwọn ìgbésẹ̀ tó ní ìrètí"
+        },
+        "partager_innovation": {
+          "label": "Pín ìmọ̀ tuntun kan",
+          "description": "Ẹ jẹ́ kí àwọn èrò tuntun yín di mímọ̀"
+        },
+        "devenir_partenaire": {
+          "label": "Di alábàáṣiṣẹ́pọ̀",
+          "description": "Ẹ darapọ̀ mọ́ nẹ́tíwọ̀ọ̀kì alábàáṣiṣẹ́pọ̀ wa"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "ÌBÁṢEPỌ̀",
+      "description": "Ẹ bá àwọn ẹ̀bùn àti àǹfààní pàdé",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Wá pírófáìlì kan",
+          "description": "Ẹ wá láàrin àwọn ọmọ ẹgbẹ́"
+        },
+        "experts": {
+          "label": "Kó òye amòye jọ",
+          "description": "Ẹ rí amòye tí ẹ nílò"
+        },
+        "marche_africain": {
+          "label": "Àwọn àǹfààní",
+          "description": "Ẹ ṣàwárí àwọn ìfilọ̀ tó wà"
+        }
+      }
+    },
+    "fermer": "Pa àkójọ ẹ̀gbẹ́ dé",
+    "ouvrir": "Ṣí àkójọ ẹ̀gbẹ́",
+    "soumettre_alt": "Fi iṣẹ́ àkànṣe sílẹ̀",
+    "soumettre": "FI IṢẸ́ ÀKÀNṢE SÍLẸ̀"
+  },
+  "pied": {
+    "logo_alt": "Àmì ìdánimọ̀ AfricanS",
+    "slogan": "Áfíríkà, Orílẹ̀-èdè kan fún ìdàgbàsókè alágbero.",
+    "liens_rapides": "Àwọn lìǹkì kíákíá",
+    "reseau": "AfricanS lórí {reseau}",
+    "copyright": "Ẹ̀tọ́ àdàkọ {annee}",
+    "mission": "Iṣẹ́ àfojúsùn wa",
+    "gouvernance": "Ìṣèjọba",
+    "partenaires": "Àwọn alábàáṣiṣẹ́pọ̀ wa",
+    "faq": "FAQ",
+    "contact": "Ẹ kàn sí wa",
+    "devenir_partenaire": "Di alábàáṣiṣẹ́pọ̀"
+  },
+  "notifications": {
+    "titre": "Àwọn ìfitónilétí",
+    "tout_lu": "Sàmì sí gbogbo rẹ̀ pé a ti kà á",
+    "aucune": "Kò sí ìfitónilétí kankan",
+    "voir_toutes": "Wo gbogbo ìfitónilétí"
+  },
+  "navbar": {
+    "mes_points": "Àwọn àmì mi",
+    "ouvrir_menu": "Ṣí àkójọ",
+    "rechercher_raccourci": "Wá (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Ojú-ìwé àkọ́kọ́",
+    "about": "Nípa wa",
+    "login": "Wọlé",
+    "register": "Forúkọsílẹ̀",
+    "dashboard": "Pẹpẹ ìṣàkóso",
+    "projets": "Àwọn iṣẹ́ àkànṣe",
+    "universite": "Yunifásítì",
+    "inuda": "INUDA",
+    "facultes": "Àwọn ẹ̀ka ẹ̀kọ́",
+    "formations": "Àwọn ìdánilẹ́kọ̀ọ́",
+    "mon_espace": "Àyè mi",
+    "gouvernance": "Ìṣèjọba",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Àwọn ilé ìkàwé",
+    "actions": "Àwọn ìgbésẹ̀",
+    "medias": "Ìròyìn",
+    "radios": "Àwọn rédíò",
+    "radio": "Rédíò",
+    "africans": "Africans",
+    "nationales": "Ti orílẹ̀-èdè",
+    "tele": "Tẹlifíṣọ̀n",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
+    "opportunite_afrique": "Àwọn àǹfààní ní Áfíríkà",
+    "africain_afro_americain": "Afrocult",
+    "site": "Ibùdó àṣà",
+    "programmation": "Ìṣètò ètò",
+    "centres": "Àwọn ibùdó àṣà",
+    "programmations": "Ìṣètò ètò",
+    "experts": "Àwọn amòye",
+    "marche_africain": "Ọjà Áfíríkà",
+    "financer_projet": "Ṣe ìnáwó fún iṣẹ́ àkànṣe",
+    "soumettre_projet": "Fi iṣẹ́ àkànṣe sílẹ̀",
+    "evenements": "Àwọn ìṣẹ̀lẹ̀",
+    "forums": "Àwọn àpéjọ",
+    "codi_moi": "Codi-Moi",
+    "liste": "Àkójọ",
+    "promotion_valeur": "Ìgbélárugẹ àwọn ìlànà ìwà",
+    "devenir_partenaire": "Di alábàáṣiṣẹ́pọ̀",
+    "a_propos": "Nípa wa",
+    "mission": "Iṣẹ́ àfojúsùn wa",
+    "partenaires": "Àwọn alábàáṣiṣẹ́pọ̀ wa",
+    "faq": "FAQ",
+    "contact": "Olùbásọ̀rọ̀",
+    "aria": "Ọ̀nà ìtọ́sọ́nà"
+  },
+  "pdf": {
+    "titre": "Wíwo ìwé",
+    "page_precedente": "Ojú-ìwé tó ṣáájú",
+    "page_suivante": "Ojú-ìwé tó kàn",
+    "page": "Ojú-ìwé"
+  },
+  "texte_repliable": {
+    "voir_moins": "wo díẹ̀",
+    "voir_plus": "wo síi"
+  },
+  "carte_afrique": {
+    "bulle": "èrò {n} · tẹ̀ láti wò | èrò {n} · tẹ̀ láti wò",
+    "aucun_avis": "Kò sí èrò kankan"
+  },
+  "editeur": {
+    "placeholder": "Ẹ bẹ̀rẹ̀ sí í kọ àkóónú yín..."
+  }
+}

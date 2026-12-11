@@ -154,7 +154,7 @@ const dateRelative = (iso: string): string => {
           v-for="n in notifications"
           :key="n.id"
           type="button"
-          class="flex w-full items-start gap-4 rounded-[10px] border bg-white p-4 text-left transition hover:border-af-chocolat"
+          class="flex w-full items-start gap-4 rounded-[10px] border bg-white p-4 text-start transition hover:border-af-chocolat"
           :class="n.lu ? 'border-af-bordure' : 'border-af-chocolat/30 bg-af-chocolat/5'"
           @click="ouvrir(n)"
         >
@@ -201,7 +201,7 @@ const dateRelative = (iso: string): string => {
             v-for="cle in typesFiltre"
             :key="cle"
             type="button"
-            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[14px]/[1.4] transition hover:bg-af-fond"
+            class="flex items-center gap-3 rounded-[10px] px-3 py-2 text-start text-[14px]/[1.4] transition hover:bg-af-fond"
             :class="typeFiltre === cle ? 'font-bold text-af-chocolat' : 'text-af-corps'"
             @click="typeFiltre = cle"
           >

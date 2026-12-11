@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Wanda ya wallafa",
+    "explication_proverbe": "Bayanin karin magana",
+    "explication_citation": "Bayanin zance",
+    "bonne_pratique": "Kyakkyawar ɗabi'a",
+    "histoire": "Tarihi",
+    "il_y_a_minutes": "minti {n} da suka wuce"
+  },
+  "commentaires": {
+    "placeholder": "Ku raba tunaninku...",
+    "respect": "Ku girmama juna a tattaunawarku",
+    "jaime_compte": "Ina so ({n})",
+    "vide_titre": "Babu sharhi a yanzu.",
+    "vide_texte": "Ku zama na farko da zai bayyana ra'ayinsa!"
+  },
+  "filtres": {
+    "titre": "Menu na kewayawa",
+    "sous_titre": "Ku tace ku kuma tsara abubuwanku",
+    "rapides": "Matatun gaggawa",
+    "avancee": "Bincike na musamman",
+    "territoire": "Yanki:",
+    "territoire_choisir": "Zaɓi yanki",
+    "ethnie": "Ƙabila:",
+    "ethnie_choisir": "Zaɓi ƙabila",
+    "categorie": "Rukuni:",
+    "appliquer": "Aiwatar da matatun",
+    "mes_publications": "Wallafe-wallafena",
+    "bonnes_pratiques": "Kyawawan ɗabi'u",
+    "citations": "Zantuka",
+    "proverbes_adages": "Karin magana",
+    "histoire": "Tarihi"
+  },
+  "types": {
+    "tous": "Duk nau'o'i",
+    "proverbes": "Karin magana",
+    "citations": "Zantuka",
+    "bonnes_pratiques": "Kyawawan ɗabi'u",
+    "histoires": "Labarun tarihi"
+  }
+}

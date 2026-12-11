@@ -79,7 +79,7 @@ const soumettre = async (note: number) => {
         <font-awesome-icon
           v-if="enCours"
           icon="fa-solid fa-spinner"
-          class="text-gray-400 animate-spin ml-1.5 text-sm"
+          class="text-gray-400 animate-spin ms-1.5 text-sm"
         />
       </div>
       <p v-if="erreur" class="text-xs text-red-500 mt-1">{{ erreur }}</p>

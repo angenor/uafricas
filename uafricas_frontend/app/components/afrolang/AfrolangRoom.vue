@@ -171,7 +171,7 @@
              il continue d'écouter les DataPackets pour tenir le compteur de non-lus. -->
         <aside
           v-show="chatOuvert"
-          class="w-full max-w-sm border-l border-gray-700"
+          class="w-full max-w-sm border-s border-gray-700"
         >
           <AfrolangSalleChat
             :session-id="session.id"
@@ -185,7 +185,7 @@
         <!-- Ressources contribuées (feature 001-ressources-fermeture-session, US1) -->
         <aside
           v-if="ressourcesOuvertes && salleIdPourRessources"
-          class="w-full max-w-md lg:max-w-lg xl:max-w-xl border-l border-gray-700 bg-gray-50 text-gray-900 overflow-y-auto"
+          class="w-full max-w-md lg:max-w-lg xl:max-w-xl border-s border-gray-700 bg-gray-50 text-gray-900 overflow-y-auto"
         >
           <div class="flex items-center justify-between px-4 py-2 bg-white border-b border-gray-200 sticky top-0">
             <span class="font-semibold text-sm flex items-center gap-2">

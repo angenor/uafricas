@@ -65,7 +65,7 @@
         @click="emit('openModal')"
         class="text-white bg-custom-green rounded-md py-1 px-4 hover:bg-custom-green/90 transition-colors flex items-center text-sm"
       >
-        <font-awesome-icon icon="fa-solid fa-plus" class="mr-2" />
+        <font-awesome-icon icon="fa-solid fa-plus" class="me-2" />
         {{ t('evenements.filtres.proposer') }}
       </button>
     </div>

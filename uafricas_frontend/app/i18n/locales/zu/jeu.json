@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Inselelo iqediwe",
+    "duel_joue": "Umdlalo wakho wombango usudlaliwe",
+    "interrompue": "Umdlalo uphazamisekile",
+    "terminee": "Umdlalo uqediwe",
+    "prime_defi": "Amaphuzu otholile afaka nebhonasi yokuqeda inselelo.",
+    "duel_rien": "Embangweni, izimpendulo azilethi lutho: okubalulekile umphumela wombango.",
+    "entrainement": "Bekungukuzijwayeza: akulethi amaphuzu.",
+    "bonnes_reponses": "Izimpendulo ezilungile",
+    "score_gagne": "Amaphuzu atholiwe",
+    "rang_championship": "Usendaweni ye-{rang} ku-Championship.",
+    "suffixe_premier": "⁠",
+    "detail_reponses": "Imininingwane yezimpendulo",
+    "classement_defi": "Bona uhlu lwabaphambili lwenselelo",
+    "retour_activites": "Buyela emisebenzini",
+    "retour_module": "Buyela engxenyeni",
+    "voir_duel": "Bona umbango",
+    "mes_duels": "Imibango yami",
+    "rejouer": "Dlala futhi",
+    "issue": {
+      "bonne": "impendulo elungile",
+      "mauvaise": "impendulo engalungile",
+      "sans_reponse": "akukho mpendulo",
+      "injouable": "ukuhlolwa kweqiwe"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Impi yezithombe",
+    "photos": "asikho isithombe | {n} isithombe | {n} izithombe",
+    "dans_jours": "ezinsukwini ezingu-{n}",
+    "dans_heures": "emahoreni angu-{n}",
+    "echeance_appel": "Ukuthumela kuze kube sekuvoteni, {delai}",
+    "echeance_vote": "Imiphumela {delai}",
+    "jury_delibere": "Amajaji ayacabangisisa",
+    "resultats_publies": "Imiphumela ishicilelwe",
+    "annule": "Umncintiswano ukhanseliwe"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Isimemo sokubamba iqhaza",
+      "vote": "Ukuvota kuyaqhubeka",
+      "deliberation": "Ukucabangisisa kwamajaji",
+      "resultats": "Imiphumela",
+      "annule": "Kukhanseliwe"
+    },
+    "participation": {
+      "en_attente": "Kulindile ukubuyekezwa",
+      "publiee": "Kushicilelwe",
+      "rejetee": "Kwenqatshiwe",
+      "retiree": "Kuhoxisiwe",
+      "suspendue": "Kumisiwe ngemuva kwemibiko"
+    }
+  },
+  "defi": {
+    "du_jour": "Inselelo yanamuhla",
+    "de_la_semaine": "Inselelo yeviki"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Ukuhlolwa okungu-{n} · kuphela ngemuva kuka-{reste}",
+    "termine": "Kuqediwe: {resultat}, +{score} wamaphuzu.",
+    "meme_serie": "Uchungechunge olufanayo kubo bonke, ithuba elilodwa.",
+    "reprendre": "Qhubeka",
+    "relever": "Yamukela inselelo",
+    "voir_classement": "Bona uhlu lwabaphambili"
+  },
+  "duree": {
+    "terminee": "kuqediwe",
+    "jours_heures": "{j} izinsuku {h} h",
+    "heures_minutes": "{h} h {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "⁠",
+      "un": "⁠",
+      "deux": "⁠",
+      "trois": "⁠",
+      "autre": "⁠"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Isiphequluli sakho asikwazi ukudlala lo msindo.",
+    "media_erreur": "Le midiya ayilayishi.",
+    "passer": "Yeqa lokhu kuhlolwa"
+  },
+  "carte_module": {
+    "epreuves": "akukho kuhlolwa | {n} ukuhlolwa | {n} ukuhlolwa",
+    "bientot": "Kuzotholakala maduze"
+  },
+  "championship": {
+    "bulle_vide": "Akukabi khona umdlali · chofoza ukuze ubone",
+    "bulle": "{rang} · {score} wamaphuzu · {joueurs}",
+    "joueurs": "akukho mdlali | {nb} umdlali | {nb} abadlali",
+    "onglet_membres": "Wonke amalungu",
+    "onglet_pays": "Amazwe",
+    "echec_classement": "Akukwazeki ukulayisha lolu hlu lwabaphambili okwamanje.",
+    "echec_championship": "Akukwazeki ukulayisha i-Championship okwamanje.",
+    "titre": "I-Championship ye-pan-Afrika",
+    "periode": "kusukela ngo-{debut} kuya ku-{fin}",
+    "terminee": "(iqediwe)",
+    "en_cours": "(iyaqhubeka)",
+    "aucune_saison": "Ayikho isizini okwamanje",
+    "aucune_saison_texte": "Ungadlala: amaphuzu akho engezwa kwisamba sakho. Azobalwa ku-Championship uma kuvulwa isizini elandelayo.",
+    "archive": "Ayikho isizini eqhubekayo: lolu hlu lwabaphambili luyingobo yomlando.",
+    "sans_pays": "Iphrofayela yakho ayibonisi zwe: usohlwini lwawo wonke amalungu, kodwa awudlaleli zwe.",
+    "affichage": "Ukubonisa",
+    "carte": "Ibalazwe",
+    "choisissez_pays": "Khetha izwe ukuze ubone isikhundla salo, abadlali balo abaphambili, futhi udlale ngalo.",
+    "score_pays": "Amaphuzu ezwe angamaphuzu abadlali balo abaphambili: izwe elincane lingadlula elikhulu.",
+    "aucun_joueur": "Akukabi khona umdlali",
+    "votre_position": "Isikhundla sakho",
+    "personne": "Akekho onamaphuzu kule sizini okwamanje. Dlala umdlalo ukuze uvule uhlu lwabaphambili.",
+    "pages": "Amakhasi ohlu lwabaphambili",
+    "legende": "Incazelo yezimpawu"
+  },
+  "concours_en_cours": {
+    "titre": "Imincintiswano eqhubekayo",
+    "tous": "Yonke imincintiswano",
+    "deposez": "layisha isithombe sakho",
+    "votez": "vota"
+  },
+  "titre_page": "{titre} | Imisebenzi | AfricanS",
+  "activites": "Imisebenzi",
+  "concours_liste": {
+    "titre": "Imincintiswano",
+    "echec": "Imincintiswano ayikwazanga ukulayishwa.",
+    "intro": "Layisha isithombe sakho, bese wahlulela ezabanye, ezimbili ngesikhathi futhi ungazi ukuthi ngubani ozithathile. Amavoti omphakathi yiwona akhetha abaphumelele.",
+    "en_cours": "Kuyaqhubeka",
+    "aucun": "Awukho umncintiswano ovuliwe okwamanje. Buya maduze!",
+    "termines": "Kuqediwe"
+  },
+  "concours_page": {
+    "echec_relecture": "Umncintiswano awukwazanga ukulayishwa kabusha.",
+    "titre_page": "{titre} | Umncintiswano | AfricanS",
+    "titre_page_defaut": "Umncintiswano | AfricanS",
+    "og_defaut": "Umncintiswano we-AfricanS",
+    "confirmer_retrait": "Hoxisa isithombe sakho kulo mncintiswano?",
+    "introuvable": "Lo mncintiswano awutholakali.",
+    "depots_jusqu": "Ukulayisha kuze kube ngu-{date}",
+    "vote_jusqu": "Ukuvota kuze kube ngu-{date}",
+    "photos_publiees": "asikho isithombe esishicilelwe | {n} isithombe esishicilelwe | {n} izithombe ezishicilelwe",
+    "annule_motif": "Lo mncintiswano ukhanseliwe: {motif}.",
+    "annule": "Lo mncintiswano ukhanseliwe.",
+    "recompense": "Izithombe ezishicilelwe zithole umklomelo wazo wokubamba iqhaza.",
+    "ma_photo": "Isithombe sami",
+    "motif": "Isizathu: {motif}",
+    "remplacer": "Shintsha",
+    "plus_de_depot": "Awusakwazi ukulayisha isithombe kulo mncintiswano.",
+    "connexion_depot": "Ngena ngemvume ukuze ulayishe isithombe sakho.",
+    "reglement": "Imithetho",
+    "connexion_vote": "Ukuvota kuvuliwe: ngena ngemvume ukuze wahlulele izithombe.",
+    "se_connecter_voter": "Ngena ngemvume ukuze uvote",
+    "classement": "Uhlu lwabaphambili",
+    "les_photos": "Izithombe",
+    "anonymes": "Ababhali bahlala bengaziwa futhi ukuhleleka kuyashintsha ngokuvakasha ngakunye kuze kufike imiphumela."
+  },
+  "confrontation": {
+    "plafond": "Usuwanikile wonke amavoti akho.",
+    "toutes_vues": "Usuwahlulele wonke amapheya.",
+    "merci": "Siyabonga! Buya lapho ukuvota kuvalwa ukuze ubone abaphumelele.",
+    "question": "Yisiphi isithombe osithanda kakhulu?",
+    "votes": "ivoti eli-0 | {n} ivoti | {n} amavoti",
+    "sur": "kokungu-{max}",
+    "choisir_gauche": "Khetha isithombe sangakwesobunxele",
+    "choisir_droite": "Khetha isithombe sangakwesokudla",
+    "sans_legende": "Asinaso isihloko",
+    "je_prefere": "Ngikhetha lesi",
+    "clavier": "Ngekhibhodi: ← ukuze uthole isithombe sangakwesobunxele, → ukuze uthole esangakwesokudla.",
+    "echec_chargement": "Ukuvota akukwazanga ukulayishwa.",
+    "echec_vote": "Ivoti lakho alikwazanga ukulondolozwa."
+  },
+  "correction": {
+    "pays_attendu": "Izwe obekulindelwe:",
+    "voir_origine": "Bona okuqukethwe kwasekuqaleni",
+    "bonne": "Impendulo elungile",
+    "mauvaise": "Impendulo engalungile",
+    "injouable": "Ukuhlolwa kweqiwe, akubalwa",
+    "temps_ecoule": "Isikhathi siphelile"
+  },
+  "decouverte": {
+    "titre": "Yini Imisebenzi?",
+    "sous_titre": "Dlala, funda, wenze izwe lakho liwine",
+    "intro": "{activites} iguqula lokho okushicilelwa yinkundla (izaga, imibono eyiphutha eqinisekisiwe, amakhadi amazwe, izilimi) kube {epreuves}: umbuzo, izinketho ezimbalwa, incazelo. Kudlalwa ngesikhathi esinqunyiwe, wedwa, nsuku zonke noma uncintisana nomngane.",
+    "activites": "Imisebenzi",
+    "epreuves": "ukuhlolwa",
+    "rapporte_titre": "Okutholayo",
+    "rapporte": "Impendulo ngayinye elungile ikunika {score}, abalelwa wena nezwe lakho ku-Championship. Okufezile kukunika idumela nezimpawu zokuhlonishwa ezibonakala kuphrofayela yakho.",
+    "score_jeu": "amaphuzu omdlalo",
+    "pas_engagement": "Umdlalo awunikezi amaphuzu okuzibandakanya futhi awushintshi isimo sakho selungu: lawo avela ku-Ngiyakuthanda, ekwabelaneni nasezipho ozitholile.",
+    "facons": {
+      "partie": {
+        "titre": "Umdlalo",
+        "texte": "Ukuhlolwa okuyishumi engxenyeni eyodwa, ngesikhathi esinqunyiwe."
+      },
+      "defis": {
+        "titre": "Izinselelo",
+        "texte": "Inselelo yanamuhla neyeviki: uchungechunge olufanayo kubo bonke, ithuba elilodwa."
+      },
+      "duels": {
+        "titre": "Imibango",
+        "texte": "Phonsela umngane inselelo, ngokubambezeleka noma bukhoma, ochungechungeni olufanayo."
+      },
+      "championship": {
+        "titre": "I-Championship",
+        "texte": "Amaphuzu akho akhuphula izwe lakho, isizini nesizini, ebalazweni le-Afrika."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Shintsha isithombe sami",
+    "deposer_titre": "Layisha isithombe sami",
+    "photo_formats": "Isithombe (JPEG, PNG noma WebP)",
+    "apercu_alt": "Ukubuka kuqala kwesithombe esikhethiwe",
+    "choisissez": "Khetha isithombe osithathe wena",
+    "legende": "Isihloko",
+    "legende_placeholder": "Ukudla kukagogo wami, e-Kumasi",
+    "relecture": "Isithombe sakho sizobuyekezwa yithimba ngaphambi kokushicilelwa. Uzokwaziswa ngesinqumo.",
+    "envoyer_relecture": "Thumela ukuze kubuyekezwe",
+    "deposer": "Layisha",
+    "echec": "Isithombe sakho asikwazanga ukuthunyelwa."
+  },
+  "duel_direct": {
+    "manche": "Umzuliswano {rang} kwengu-{sur}",
+    "salle": "Igumbi lombango",
+    "vous": "Wena",
+    "deconnecte": "{nom} ubonakala enqamukile. Uma engabuyi ngesikhathi, uyawina ngokungafiki kwakhe.",
+    "depart_dans": "Kuqala ngemuva kuka",
+    "attente_de": "Kulindwe {nom}…",
+    "commence": "Umbango uqala lapho nobabili nikhona.",
+    "tous_deux": "Niphendule nobabili: kuyalungiswa…",
+    "reponse_envoyee": "Impendulo ithunyelwe. Kulindwe {nom}…",
+    "deja_repondu": "{nom} usephendulile.",
+    "resultat_dans": "Umphumela ngemuva kwemizuzwana engu-{n}",
+    "suivante_dans": "Umzuliswano olandelayo ngemuva kwemizuzwana engu-{n}",
+    "pas_de_reponse": "akukho mpendulo",
+    "juste": "kulungile",
+    "faux": "akulungile",
+    "salle_muette": "Igumbi aliphenduli: kuzozanywa futhi masinyane.",
+    "echec_reponse": "Impendulo yakho ayikwazanga ukuthunyelwa."
+  },
+  "duel_page": {
+    "votre_adversaire": "Umphikisi wakho",
+    "titre_page": "Umbango no-{nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Umbango obukhoma: kulindwe {nom}. Unemizuzu embalwa yokwamukela.",
+      "direct_defie": "{nom} ukuphonsela inselelo bukhoma.",
+      "attente_reponse": "Kulindwe impendulo ka-{nom}.",
+      "defie": "{nom} ukuphonsela inselelo.",
+      "joue": "Usudlalile. Umphumela uzovela lapho {nom} esedlalile, noma uma isikhathi siphela.",
+      "a_vous": "Yithuba lakho lokudlala."
+    },
+    "introuvable": "Lo mbango awutholakali.",
+    "duel": "Umbango",
+    "duel_contre": "Umbango no-{nom}",
+    "en_direct": "Bukhoma",
+    "amical": "Umbango wobungane: inani lemibango ebalwayo yanamuhla selifinyelelwe, lo awulethi lutho.",
+    "annuler_defi": "Khansela inselelo",
+    "transformer": "Shintsha ube umbango obambezelekile",
+    "reprendre_partie": "Qhubeka nomdlalo wami",
+    "jouer_partie": "Dlala umdlalo wami",
+    "en_duree": "ku-{duree}",
+    "pas_joue": "Akadlalanga ngesikhathi.",
+    "gain": "Lo mbango ukunika amaphuzu angu-{gain}."
+  },
+  "fiche_pays": {
+    "pays": "Izwe",
+    "rang": "Isikhundla",
+    "score": "Amaphuzu",
+    "joueurs": "Abadlali",
+    "aucun_joueur": "Akukabi khona umdlali waleli zwe: yiba ngowokuqala ukulikhuphula.",
+    "jouer_sur": "Dlala ngaleli zwe",
+    "pas_assez": "Akukabi khona ukuhlolwa okwanele ngaleli zwe ukuze kube nomdlalo ophelele."
+  },
+  "galerie": {
+    "aucune": "Asikho isithombe esishicilelwe okwamanje.",
+    "photo_alt": "Isithombe somncintiswano",
+    "hors_classement": "Ngaphandle kohlu",
+    "duels": "imibango engu-0 | {n} umbango | {n} imibango"
+  },
+  "hub": {
+    "titre_page": "Imisebenzi | AfricanS",
+    "echec_chargement": "Akukwazeki ukulayisha imisebenzi okwamanje.",
+    "sous_titre": "Dlala, funda, wenze izwe lakho liwine",
+    "serie_jours": "izinsuku ezingu-0 zilandelana | {n} usuku lulandelana | {n} izinsuku zilandelana",
+    "duels_amis": "Imibango phakathi kwabangane",
+    "duels_attente": "{duels} ukulindile. | {duels} ukulindile. | {duels} ikulindile.",
+    "duels": "imibango engu-0 | {n} umbango | {n} imibango",
+    "duels_accroche": "Uchungechunge olufanayo, ngamunye uma efuna: ohamba phambili uyawina.",
+    "tout_classement": "Lonke uhlu lwabaphambili",
+    "personne_saison": "Akekho onamaphuzu kule sizini okwamanje. Yiba ngowokuqala.",
+    "vous_etes": "Usendaweni ye-{rang} ngamaphuzu angu-{score}.",
+    "choisissez_module": "Khetha ingxenye",
+    "une_partie": "Umdlalo uchungechunge lokuhlolwa ngesikhathi esinqunyiwe. Impendulo ngayinye elungile ikunika amaphuzu omdlalo.",
+    "bientot": "Imisebenzi izovulwa maduze.",
+    "envoye_amical": "Inselelo ithunyelwe, njengombango wobungane (umkhawulo wanamuhla ufinyelelwe)."
+  },
+  "invitation_duel": {
+    "titre": "Umbango obukhoma",
+    "vous_defie": "{nom} ukuphonsela inselelo, manje, ekuhlolweni okufanayo.",
+    "plus_acceptable": "Lo mbango awusakwazi ukwamukelwa."
+  },
+  "duel": {
+    "refuser": "Yenqaba",
+    "accepter": "Yamukela",
+    "membre": "Ilungu",
+    "resultat": {
+      "nul": "Kulingene",
+      "sans_vainqueur": "Akekho owinile",
+      "gagne_forfait": "Kuwinwe ngokungafiki komunye",
+      "victoire": "Ukunqoba",
+      "perdu_forfait": "Kulahlwe ngokungafiki",
+      "defaite": "Ukwehlulwa",
+      "refuse": "Kwenqatshiwe",
+      "annule": "Kukhanseliwe",
+      "expire": "Kuphelelwe yisikhathi"
+    }
+  },
+  "liste_duels": {
+    "amical": "wobungane, ngaphandle komvuzo",
+    "en_direct": "bukhoma",
+    "rejoindre_salle": "Joyina igumbi",
+    "reprendre": "Qhubeka",
+    "jouer": "Dlala",
+    "attente_reponse": "Kulindwe impendulo",
+    "attente_jeu": "Kulindwe ukudlala kwakhe",
+    "groupes": {
+      "a_repondre": "Uphonselwe inselelo",
+      "a_jouer": "Yithuba lakho lokudlala",
+      "en_attente": "Kulindile",
+      "termines": "Kuqediwe"
+    },
+    "aucun_termine": "Awukho umbango oqediwe okwamanje.",
+    "plus_que": "kusele {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Imisebenzi yami | AfricanS",
+    "cadre": {
+      "libre": "Umdlalo",
+      "entrainement": "Ukuzijwayeza",
+      "defi": "Inselelo",
+      "duel": "Umbango"
+    },
+    "origine": {
+      "parties": "Imidlalo",
+      "defis": "Izinselelo",
+      "duels": "Imibango"
+    },
+    "tous_modules": "Zonke izingxenye",
+    "echec": "Akukwazeki ukulayisha imisebenzi yakho okwamanje.",
+    "echec_historique": "Akukwazeki ukulayisha umlando.",
+    "mon_compte": "I-akhawunti yami",
+    "titre": "Imisebenzi yami",
+    "intro": "Amaphuzu akho omdlalo, isikhundla sakho ku-Championship nomlando wemidlalo yakho.",
+    "echec_court": "Akukwazeki ukulayisha imisebenzi yakho.",
+    "voir_championship": "Bona i-Championship",
+    "mes_distinctions": "Izimpawu zami zokuhlonishwa",
+    "distinctions": "Izimpawu zokuhlonishwa",
+    "distinctions_texte": "Azilethi amaphuzu: zibonisa lokho okufezile emdlalweni, kuphrofayela yakho.",
+    "pas_joue": "Awukakadlali",
+    "pas_joue_texte": "Umdlalo uthatha imizuzu embalwa. Impendulo ngayinye elungile ikunika amaphuzu futhi ikhuphule izwe lakho.",
+    "par_module": "Ngengxenye",
+    "aucun_module": "Awekho amaphuzu engxenye okwamanje.",
+    "par_origine": "Ngomthombo",
+    "primes": "Amabhonasi ezinselelo nemibango awahlobene nanoma iyiphi ingxenye.",
+    "historique": "Umlando",
+    "interrompue": "uphazamisekile",
+    "pages": "Amakhasi omlando"
+  },
+  "mes_duels": {
+    "echec": "Akukwazeki ukulayisha imibango yakho.",
+    "envoye": "Inselelo ithunyelwe.",
+    "envoye_amical": "Inselelo ithunyelwe. Usufinyelele inani lemibango ebalwayo yanamuhla: lo uzoba ngowobungane, ngaphandle komvuzo.",
+    "quotas": "{n} umbango obaliwe namuhla kwangu-{plafond}; ngaphezu kwalokho, imibango ingeyobungane. | {n} umbango obaliwe namuhla kwangu-{plafond}; ngaphezu kwalokho, imibango ingeyobungane. | {n} imibango ebaliwe namuhla kwangu-{plafond}; ngaphezu kwalokho, imibango ingeyobungane."
+  },
+  "mes_participations": {
+    "titre": "Izithombe zami zemincintiswano",
+    "motif": "isizathu: {motif}",
+    "place": "indawo",
+    "taux": "{taux} % wemibango ewinwe"
+  },
+  "minuteur": {
+    "restantes": "kusele imizuzwana engu-0 | kusele umzuzwana ongu-{n} | kusele imizuzwana engu-{n}",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Akukwazeki ukulayisha le ngxenye okwamanje.",
+    "echec_lancement": "Umdlalo awukwazanga ukuqaliswa.",
+    "ferme_titre": "Le ngxenye ayivulelwe umdlalo",
+    "ferme_texte": "Ayikho, noma imisebenzi yayo ivaliwe okwamanje.",
+    "voir_activites": "Bona imisebenzi",
+    "a_jouer": "Akukho kuhlolwa okudlalwayo. Umdlalo ulandelanisa okuyishumi, ngakunye ngesikhathi esinqunyiwe. | {n} ukuhlolwa okudlalwayo. Umdlalo ulandelanisa okuyishumi, ngakunye ngesikhathi esinqunyiwe. | {n} ukuhlolwa okudlalwayo. Umdlalo ulandelanisa okuyishumi, ngakunye ngesikhathi esinqunyiwe.",
+    "preparation": "Iyalungiselela…",
+    "jouer_partie": "Dlala umdlalo",
+    "retour_a": "Buyela ku-{module}",
+    "comment": "Kusebenza kanjani",
+    "regle_temps": "Ukuhlolwa ngakunye kunesikhathi esinqunyiwe. Isikhathi esiphelile sibalwa njengokungaphenduli.",
+    "regle_correction": "Ngemuva kwempendulo ngayinye, ubona impendulo elungile nencazelo yayo.",
+    "regle_score": "Ukuhlolwa kukunika amaphuzu kuphela okokuqala ukuphendula kukho.",
+    "tout_joue": "Usudlale konke",
+    "entrainement_texte": "Usuphendule konke ukuhlolwa kwale ngxenye. Ungaqala umdlalo {entrainement}: uphinda ukuhlolwa osekubonile futhi {aucun_score}.",
+    "entrainement": "wokuzijwayeza",
+    "aucun_score": "awulethi amaphuzu",
+    "plus_tard": "Kamuva",
+    "s_entrainer": "Zijwayeze"
+  },
+  "panneau_activites": {
+    "titre": "Imisebenzi",
+    "testez": "Hlola ulwazi lwakho: akukho kuhlolwa okukulindile. | Hlola ulwazi lwakho: {n} ukuhlolwa kukulindile. | Hlola ulwazi lwakho: {n} ukuhlolwa kukulindile.",
+    "bientot": "Ukuhlolwa kwale ngxenye kuzofika maduze.",
+    "jouer": "Dlala"
+  },
+  "panneau_concours": {
+    "titre": "Imincintiswano"
+  },
+  "partie": {
+    "partie": "Umdlalo",
+    "echec_suivante": "Akukwazeki ukulayisha ukuhlolwa okulandelayo.",
+    "echec_reponse": "Impendulo yakho ayikwazanga ukulondolozwa.",
+    "introuvable": "Lo mdlalo awutholakali.",
+    "epreuve_sur": "Ukuhlolwa {rang} kokungu-{sur}",
+    "entrainement": "Ukuzijwayeza, ngaphandle kwamaphuzu",
+    "reprise": "Ukuhlolwa okudlule akuphendulwanga: kubalwe kanjalo.",
+    "voir_bilan": "Bona isifinyezo",
+    "suivante": "Ukuhlolwa okulandelayo"
+  },
+  "podium": {
+    "titre": "Abaphumelele",
+    "alt_photo": "Isithombe esisendaweni ye-{rang}",
+    "jury": "Sikhethwe ngamajaji",
+    "taux": "{taux} % wemibango ewinwe kwengu-{duels}"
+  },
+  "proposer_duel": {
+    "titre": "Phonsela umngane inselelo",
+    "intro": "Nidlala uchungechunge olufanayo, ngamunye uma efuna. Umphumela uvela lapho nobabili senidlalile.",
+    "qui": "Uphonsela bani inselelo?",
+    "chargement_amis": "Ilayisha abangane bakho…",
+    "aucun_ami": "Ungaphonsela inselelo umngane kuphela, futhi awukabi nabo.",
+    "trouver_membres": "Thola amalungu",
+    "ami_a_defier": "Umngane ozomphonsela inselelo",
+    "module": "Kuyiphi ingxenye?",
+    "comment": "Kanjani?",
+    "lancer": "Qala inselelo",
+    "modes": {
+      "differe": {
+        "titre": "Ngokubambezeleka",
+        "detail": "ngamunye udlala uma efuna, emahoreni angu-48."
+      },
+      "direct": {
+        "titre": "Bukhoma",
+        "detail": "ngesikhathi esifanayo, ekuhlolweni okufanayo. Umngane wakho unemizuzu embalwa yokwamukela."
+      }
+    },
+    "echec": "Inselelo ayikwazanga ukuthunyelwa."
+  },
+  "regles_vote": {
+    "titre": "Luthathwa kanjani uhlu lwabaphambili?",
+    "paires": "Umvoti ngamunye ubona izithombe ezimbili ngesikhathi, ngaphandle kombhali wazo, bese ekhetha asithanda kakhulu. Akasoze abona esakhe, akasoze abona ipheya elifanayo kabili.",
+    "classement": "Uhlu lulandela ingxenye yemibango ewinwe yisithombe ngasinye. Isithombe esiboniswe kancane kakhulu sibekwa ngemuva kwezinye, ngaphandle kwabaphumelele.",
+    "exclus": "Akubalwa: amavoti e-akhawunti eyadalwa ngemuva kokuvulwa kokuvota, e-akhawunti ikheli layo elingaqinisekisiwe noma e-akhawunti emisiwe, noma ivoti elinikwe ngaphansi komzuzwana owodwa ngemuva kokubonakala kwepheya.",
+    "decompte": "Akukho kubala okubonakalayo ngaphambi kokuvalwa: elakho noma elabanye."
+  },
+  "reponse_carte": {
+    "ou_liste": "Noma khetha ohlwini",
+    "selectionnez": "Khetha izwe",
+    "vous_avez_designe": "ukhethile",
+    "votre_choix": "Ukukhetha kwakho:",
+    "touchez": "Thinta izwe ebalazweni.",
+    "bulle_attendu": "Izwe obekulindelwe",
+    "bulle_close": "Ukuhlolwa kuvaliwe",
+    "bulle_toucher": "Thinta ukuze ukhethe"
+  },
+  "reponse_ordre": {
+    "consigne": "Hudula izinto, noma usebenzise imicibisholo yomugqa ngamunye.",
+    "monter": "Khuphula {texte}",
+    "descendre": "Yehlisa {texte}",
+    "valider": "Qinisekisa lokhu kuhleleka"
+  },
+  "reponse_paires": {
+    "vous": "(wena: {texte})",
+    "consigne": "Thinta into engakwesobunxele, bese uthinta ehambisana nayo engakwesokudla. Thinta ipheya ukuze ulihlukanise.",
+    "elements": "Izinto okufanele zifaniswe",
+    "correspondants": "Okuhambisanayo",
+    "compte": "{n} / {total} amapheya",
+    "valider": "Qinisekisa amapheya"
+  },
+  "resultats_defi": {
+    "defi": "Inselelo",
+    "titre_jour": "Inselelo yango-{jour}",
+    "titre_semaine": "Inselelo yeviki lango-{jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "Inselelo ayikwazanga ukuqaliswa.",
+    "introuvable": "Le nselelo ayitholakali.",
+    "participants": "akekho obambe iqhaza | {nb} obambe iqhaza | {nb} ababambe iqhaza",
+    "se_termine": "iphela ngemuva kuka-{duree}",
+    "votre_resultat": "Umphumela wakho: {resultat} ku-{duree}, phakathi kobambe iqhaza ongu-{n}. | Umphumela wakho: {resultat} ku-{duree}, phakathi kobambe iqhaza ongu-{n}. | Umphumela wakho: {resultat} ku-{duree}, phakathi kwababambe iqhaza abangu-{n}.",
+    "classement": "Uhlu lwabaphambili lwenselelo",
+    "personne": "Akekho oseqedile le nselelo okwamanje."
+  },
+  "resume_joueur": {
+    "score_total": "Amaphuzu esewonke",
+    "saison": "Isizini",
+    "rang_saison": "Isikhundla sesizini",
+    "jours_suite": "Izinsuku ezilandelanayo",
+    "vous_jouez_pour": "Udlalela {pays}.",
+    "gain_fige": "Lokho osukutholile kuhlala ezweni obunalo ngaleso sikhathi.",
+    "aucun_pays": "Iphrofayela yakho ayibonisi zwe: awudlaleli zwe ku-Championship.",
+    "completer_profil": "Qedela iphrofayela yami",
+    "aucune_saison": "Ayikho isizini eqhubekayo: amaphuzu akho engezwa kwisamba sakho, ngaphandle kohlu lwabaphambili."
+  },
+  "signaler_epreuve": {
+    "titre": "Bika lokhu kuhlolwa",
+    "signalee": "Ukuhlolwa kubikiwe",
+    "merci": "Siyabonga. Ithimba lizohlola lokhu kuhlolwa.",
+    "motifs": {
+      "reponse_erronee": "Impendulo ethiwa ilungile ayilungile",
+      "enonce_ambigu": "Umbuzo awucacile noma ubhalwe kabi",
+      "contenu_deplace": "Okuqukethwe akufanele",
+      "autre": "Okunye"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Isithombe sibikiwe",
+    "titre": "Bika lesi sithombe",
+    "signalee": "Kubikiwe",
+    "motifs": {
+      "inapproprie": "Okuqukethwe okushaqisayo noma okungafanele",
+      "mineur": "Kubonisa ingane engabonakala",
+      "hors_sujet": "Akuhambisani nesihloko",
+      "plagiat": "Isithombe esingesona esombhali waso",
+      "autre": "Esinye isizathu"
+    }
+  },
+  "signalement": {
+    "echec": "Umbiko awukwazanga ukuthunyelwa."
+  },
+  "tableau_classement": {
+    "vide": "Akekho onamaphuzu lapha okwamanje.",
+    "vous": "(wena)"
+  }
+}

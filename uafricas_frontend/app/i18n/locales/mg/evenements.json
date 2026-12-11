@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Ireo hetsika an-tserasera ho an'i Afrika sy ireo zanany any ivelany",
+    "intro": "{marque} no toerana ho an'ny hetsika an-tserasera 100 % hampivondrona an'i Afrika, ireo zanany any ivelany ary ireo taranaka afrikanina. Webinera, fihaonambe, foroma na atrikasa: mihaona manodidina ireo olana lehibe eto amin'ny kaontinanta isika mba {accent}.",
+    "intro_accent": "hifanakalo hevitra, hifampianatra ary hiara-hanorina vahaolana mivaingana",
+    "ce_que_vous_pouvez": "Izay azonao atao ao",
+    "outils_titre": "Ireo fitaovana omena anao",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hamelona fifanakalozan-kevitra panafrikanina tena izy: hanaparitaka fahalalana sy fanao tsara, ary hampiteraka fiaraha-miasa sy fifanampiana vaovao manerana ny kaontinanta sy ireo zanany any ivelany.",
+    "fonctions": {
+      "organiser_titre": "Handamina ny hetsikao",
+      "organiser_texte": "Webinera, fihaonambe, foroma na atrikasa iombonana: alefaso sy tariho ny hetsikao amin'ny tsindry vitsivitsy.",
+      "participer_titre": "Handray anjara mivantana",
+      "participer_texte": "Misorata anarana an-tserasera, mandraisa fitenenana mandritra ny fivoriana ary mametraha fanontaniana amin'izay fotoana izay ihany.",
+      "revoir_titre": "Hijery indray amin'ny fotoana rehetra",
+      "revoir_texte": "Rehefa vita ny hetsika, dia mbola azo jerena indray izy amin'izay fotoana tianao."
+    }
+  },
+  "outils": {
+    "visioconference": "Fihaonana an-tsary",
+    "streaming": "Fandefasana mivantana",
+    "chat": "Resaka mifandray",
+    "inscriptions": "Fitantanana ny fisoratana anarana"
+  },
+  "format": {
+    "tous": "Karazany rehetra",
+    "en_ligne": "An-tserasera",
+    "presentiel": "Mivory ifanatrehana",
+    "hybride": "Mifangaro"
+  },
+  "thematiques": {
+    "developpement_durable": "Fampandrosoana maharitra",
+    "environnement_climat": "Tontolo iainana sy toetrandro",
+    "entrepreneuriat": "Fandraharahana",
+    "education_formation": "Fanabeazana sy fiofanana",
+    "sante_bien_etre": "Fahasalamana sy fiadanana",
+    "agriculture": "Fambolena sy indostrian-tsakafo",
+    "technologie_numerique": "Teknolojia sy nomerika",
+    "culture_arts": "Kolontsaina sy zavakanto",
+    "gouvernance": "Fitantanana sy fiarahamonim-pirenena",
+    "energie": "Angovo",
+    "economie_finance": "Toekarena sy fitantanam-bola",
+    "genre_inclusion": "Lahy sy vavy ary fampidirana",
+    "jeunesse_leadership": "Tanora sy fitarihana",
+    "tourisme_patrimoine": "Fizahan-tany sy lova",
+    "sport": "Fanatanjahan-tena",
+    "autre": "Hafa"
+  },
+  "filtres": {
+    "tous_territoires": "Faritra rehetra",
+    "proposer": "Hanolotra hetsika"
+  },
+  "zones": {
+    "mondial": "Eran-tany",
+    "afrique": "Afrika",
+    "hors_afrique": "Ivelan'i Afrika"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Hamono ny mikro",
+      "activer_micro": "Hampandeha ny mikro",
+      "couper_camera": "Hamono ny fakantsary",
+      "activer_camera": "Hampandeha ny fakantsary",
+      "arreter_ecran": "Hampitsahatra ny fizarana efijery",
+      "partager_ecran": "Hizara ny efijery",
+      "baisser_main": "Hampidina ny tanana",
+      "lever_main": "Hanangan-tanana",
+      "cloturer_direct": "Hamarana ny fandefasana mivantana",
+      "cloturer": "Hamarana",
+      "quitter_direct": "Hiala amin'ny fandefasana mivantana"
+    },
+    "moderation": {
+      "titre": "Fandrindrana",
+      "demandes": "Fangatahana fitenenana",
+      "aucune_demande": "Mbola tsy misy fangatahana aloha.",
+      "promouvoir": "Hampiakatra",
+      "participants": "Mpandray anjara",
+      "aucun_participant": "Tsy misy mpandray anjara hafa.",
+      "retrograder_titre": "Hamerina ho mpijery",
+      "retrograder": "Hampidina",
+      "retirer_titre": "Hanala amin'ny fandefasana mivantana"
+    },
+    "roles": {
+      "intervenant": "Mpandray fitenenana",
+      "spectateur": "Mpijery",
+      "organisateur": "Mpikarakara"
+    },
+    "envoyer_reaction": "Handefa ny fihetseham-po {emoji}",
+    "chat": {
+      "titre": "Resaka mivantana",
+      "fermer": "Hanidy ny resaka",
+      "aucun_message": "Mbola tsy misy hafatra aloha. Atombohy ny resaka!",
+      "placeholder": "Ny hafatrao…",
+      "invite": "Vahiny"
+    },
+    "salle": {
+      "direct": "Mivantana",
+      "badge_direct": "MIVANTANA",
+      "reconnexion": "Eo am-pifandraisana indray…",
+      "connexion_impossible": "Tsy afaka niditra tamin'ny fandefasana mivantana",
+      "service_indisponible": "Tsy misy vonjimaika ny tolotra fandefasana. Andramo indray afaka kelikely.",
+      "lien_externe": "Hanatevin-daharana amin'ny rohy ivelany",
+      "revenir": "Hiverina amin'ny hetsika",
+      "vous": " (ianao)",
+      "activez_camera": "Ampandehano ny fakantsarinao mba hanombohana ny fandefasana.",
+      "attente_organisateur": "Miandry ny fandefasan'ny mpikarakara…"
+    },
+    "page": {
+      "connexion": "Eo am-pidirana amin'ny fandefasana mivantana…",
+      "acces_impossible": "Tsy azo idirana ny fandefasana mivantana",
+      "titre_page": "Mivantana · {titre}",
+      "titre_page_defaut": "Mivantana | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Ireo hetsika virtoaly panafrikanina anao",
+    "compris": "Azoko"
+  },
+  "partage": {
+    "texte_defaut": "Jereo ny «{titre}» ao amin'ny AfricanS",
+    "email": "Mailaka",
+    "titre": "Hizara ity hetsika ity",
+    "plus": "Hafa…",
+    "lien_copie": "Voadika ny rohy!",
+    "copie": "Voadika!",
+    "partager_sur": "Hizara amin'ny {reseau}",
+    "plus_options": "Fomba fizarana hafa"
+  },
+  "modal": {
+    "etape_sur": "Dingana {n} amin'ny {total}: {titre}",
+    "etapes_aria": "Dingan'ny tolotra",
+    "etapes": {
+      "evenement": "Ny hetsika",
+      "quand_ou": "Rahoviana sy aiza",
+      "organisateur": "Ny mpikarakara"
+    },
+    "titre_label": "Lohateny *",
+    "titre_placeholder": "Lohatenin'ny hetsika",
+    "description_label": "Famaritana *",
+    "description_placeholder": "Hazavao ny hetsikao…",
+    "thematique_label": "Lohahevitra *",
+    "choisir_thematique": "Misafidiana lohahevitra",
+    "couverture": "Sary fonony",
+    "facultative": "Tsy voatery",
+    "type_label": "Karazany *",
+    "choisir_type": "Misafidiana karazany",
+    "territoire_label": "Faritra *",
+    "choisir_territoire": "Misafidiana faritra",
+    "ville_label": "Tanàna *",
+    "ville": "Tanàna",
+    "debut_label": "Fanombohana *",
+    "fin_label": "Fiafarana *",
+    "adresse": "Adiresy marina",
+    "adresse_placeholder": "Arabe, fokontany, trano…",
+    "lien_connexion": "Rohy fidirana",
+    "nombre_places": "Isan'ny toerana",
+    "places_placeholder": "Avelao ho foana raha tsy voafetra",
+    "vous_publiez": "Mamoaka ho *",
+    "nom_organisation_label": "Anaran'ny fikambanana *",
+    "nom_organisation_placeholder": "Anaran'ny rafitra mpikarakara",
+    "courriel_contact": "Mailaka ifandraisana",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Finday",
+    "site_web": "Tranonkala",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Handefa",
+    "erreurs": {
+      "titre": "Ilaina ny lohateny.",
+      "description": "Ilaina ny famaritana.",
+      "thematique": "Misafidiana lohahevitra.",
+      "type": "Misafidiana karazana hetsika.",
+      "territoire": "Misafidiana faritra.",
+      "ville": "Ilaina ny tanàna.",
+      "date_debut": "Ilaina ny daty fanombohana.",
+      "date_fin": "Ilaina ny daty fiafarana.",
+      "fin_apres_debut": "Tsy maintsy aorian'ny fanombohana ny fiafarana.",
+      "nom_organisation": "Ilaina ny anaran'ny fikambanana."
+    }
+  },
+  "organisateur": {
+    "personnel": "Amin'ny anarako manokana",
+    "personnel_aide": "Ianao no mpikarakara",
+    "organisation": "Amin'ny anaran'ny fikambanana",
+    "organisation_aide": "Haseho ny anaran'ny rafitra"
+  },
+  "mes": {
+    "vide": "Mbola tsy nanolotra hetsika ianao.",
+    "inscrits_suffixe": "voasoratra | voasoratra | voasoratra",
+    "demarrer_direct": "Hanomboka ny fandefasana mivantana",
+    "inscrits": "Voasoratra anarana",
+    "aucun_inscrit": "Mbola tsy misy voasoratra anarana aloha.",
+    "modifier_titre": "Hanova ny hetsika",
+    "lien_participation": "Rohy fandraisana anjara an-tserasera",
+    "lien_enregistrement": "Rohin'ny horonan-tsary voarakitra (YouTube)",
+    "lien_enregistrement_aide": "Aseho amin'ny mpamaky tafiditra ao amin'ny pejy rehefa vita ny hetsika.",
+    "date_debut_label": "Daty sy ora fanombohana *",
+    "date_fin_label": "Daty sy ora fiafarana",
+    "nombre_total_places": "Isan'ny toerana rehetra",
+    "vide_illimite": "Foana raha tsy voafetra",
+    "contact_organisateur": "Fifandraisana amin'ny mpikarakara",
+    "email": "Mailaka",
+    "apercu": "Topimaso",
+    "conserver_image": "Avelao ho foana mba hitazomana ny sary ankehitriny.",
+    "supprimer_titre": "Hamafa ny hetsika?",
+    "supprimer_texte": "Hesorina tanteraka ny «{titre}». Tsy azo averina ity asa ity.",
+    "modification_echouee": "Tsy nahomby ny fanovana. Hamarino ireo saha."
+  },
+  "etats": {
+    "annule": "Nofoanana",
+    "termine": "Vita"
+  },
+  "forum": {
+    "titre_page": "Foroma: Hetsika sy fihaonana | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang ary Africalive: ireo toerana fihaonana telo ao amin'ny sehatra.",
+    "espaces": {
+      "codimoi": "Mandrafitra sy mampita ny fahalalana afrikanina, fanabeazana, fahasalamana, fambolena.",
+      "afrolang": "Fantaro ireo fiteny sy kolontsaina afrikanina amin'ny alalan'ny fandaharana momba ny fiteny ataonay.",
+      "evenements_titre": "Hetsika sy atrikasa",
+      "evenements": "Mandraisa anjara amin'ireo hetsika ara-kolontsaina, atrikasa ary fihaonan'ny vondrom-piarahamonina."
+    },
+    "titre": "Foroma",
+    "sous_titre": "Hetsika sy fihaonana",
+    "aide": "Inona no atao hoe Africalive?",
+    "voir_evenements": "Hijery ireo hetsika",
+    "decouvrir": "Hahafantatra"
+  },
+  "forums": {
+    "non_trouvee": "Tsy hita ny famoahana",
+    "retour": "Hiverina amin'ireo foroma",
+    "fil_evenements": "Hetsika",
+    "fil_forums": "Foroma",
+    "detail": "Antsipiriany",
+    "titre_page_detail": "Antsipirian'ny foroma | AfricanS",
+    "hero_description": "Andao hiaro ny kolontsaintsika tsara indrindra",
+    "faire_publication": "Hamoaka zavatra",
+    "aucune_publication": "Tsy nisy famoahana hita",
+    "soyez_premier": "Aoka ho ianao no voalohany hizara ny fahalalanao!",
+    "titre_page": "Foroma - Fandrafetana ny soatoavina | AfricanS"
+  },
+  "detail": {
+    "evenement": "Hetsika",
+    "introuvable": "Tsy hita ny hetsika",
+    "introuvable_aide": "Mety ho nofoanana na nesorina izy.",
+    "participants_connectes": "tsy misy mpandray anjara tafiditra | mpandray anjara {n} tafiditra | mpandray anjara {n} tafiditra",
+    "rejoindre_mon_direct": "Hiditra amin'ny fandefasako mivantana",
+    "rejoindre_direct": "Hiditra amin'ny fandefasana mivantana",
+    "connectez_rejoindre": "Midira mba hanatevin-daharana",
+    "inscrivez_rejoindre": "Misorata anarana mba hidirana amin'ny fandefasana mivantana",
+    "capacite_atteinte": "Feno ny toerana, andramo indray any aoriana",
+    "direct_pas_ouvert": "Mbola tsy misokatra ny fandefasana mivantana.",
+    "ouvrir_direct": "Hanokatra ny fandefasana mivantana",
+    "direct_termine": "Vita ny fandefasana mivantana an'ity hetsika ity.",
+    "infos_pratiques": "Fampahalalana azo ampiharina",
+    "horaire": "Fandaharam-potoana",
+    "format": "Endrika",
+    "adresse": "Adiresy",
+    "lien_participation": "Rohy fandraisana anjara",
+    "rediffusion": "Fandefasana indray",
+    "rediffusion_iframe": "Fandefasana indray ny hetsika",
+    "voir_rediffusion": "Hijery ny fandefasana indray",
+    "retour_evenements": "Hiverina amin'ireo hetsika",
+    "inscription": "Fisoratana anarana",
+    "sur_places": "amin'ny toerana {n} | amin'ny toerana {n} | amin'ny toerana {n}",
+    "inscription_confirmee": "Voamafy ny fisoratana anarana",
+    "s_inscrire": "Hisoratra anarana amin'ity hetsika ity",
+    "connectez_inscrire": "Midira mba hisoratana anarana.",
+    "au_nom_de": "Amin'ny anaran'i {nom}",
+    "nom_propre": "Navoaka amin'ny anarana manokana",
+    "og_defaut": "Hetsika sy atrikasa panafrikanina | AfricanS",
+    "og_rejoignez": "Midira amin'ny «{titre}» ao amin'ny AfricanS.",
+    "og_rejoignez_lieu": "Midira amin'ny «{titre}» any {lieu} ao amin'ny AfricanS.",
+    "titre_page_defaut": "Hetsika | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Ho avy",
+    "en_cours": "Mandeha"
+  },
+  "liste": {
+    "titre_page": "Africalive: Hetsika sy atrikasa | AfricanS",
+    "meta_description": "Webinera, fihaonambe, foroma ary atrikasa an'i Afrika sy ireo zanany any ivelany.",
+    "sous_titre": "Webinera, fihaonambe, foroma ary atrikasa",
+    "grille": "Takelaka",
+    "carte": "Sarintany",
+    "erreur_chargement": "Hadisoana teo am-pakana",
+    "aucun": "Tsy nisy hetsika hita",
+    "aucun_aide": "Andramo ovaina ny sivanao, na manolora hetsika vaovao.",
+    "nb_evenements": "hetsika {n} | hetsika {n} | hetsika {n}",
+    "legende": {
+      "disponibles": "Hetsika misy",
+      "selectionne": "Voafidy",
+      "aucun": "Tsy misy hetsika"
+    },
+    "cliquez_territoire": "Tsindrio ny faritra misongadina mba hijerena ny hetsika ao.",
+    "filtres": "Sivana",
+    "annee": "Taona",
+    "zone": "Faritra"
+  }
+}

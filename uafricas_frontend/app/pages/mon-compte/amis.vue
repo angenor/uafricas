@@ -217,7 +217,7 @@ onMounted(charger)
                   v-model="rechercheAmis"
                   type="search"
                   :placeholder="t('social.amis.rechercher_placeholder')"
-                  class="w-full rounded-lg border border-af-bordure pl-9 pr-3 py-2.5 text-sm bg-af-fond focus:bg-white focus:ring-2 focus:ring-af-vert focus:border-transparent transition"
+                  class="w-full rounded-lg border border-af-bordure ps-9 pe-3 py-2.5 text-sm bg-af-fond focus:bg-white focus:ring-2 focus:ring-af-vert focus:border-transparent transition"
                 />
               </div>
             </div>
@@ -451,7 +451,7 @@ onMounted(charger)
             v-for="tab in onglets"
             :key="tab.id"
             type="button"
-            class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px]/[1.4] transition"
+            class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-[14px]/[1.4] transition"
             :class="ongletActif === tab.id
               ? 'bg-af-chocolat/15 font-bold text-af-chocolat'
               : 'text-af-corps hover:bg-af-chocolat/[0.07]'"

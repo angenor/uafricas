@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - تدوين القيم | AfricanS",
+    "aide": "ما هو Codimoi؟",
+    "nouvelle_publication": "منشور جديد",
+    "categorie": "الفئة",
+    "tous_territoires": "جميع الأقاليم",
+    "effacer_filtres": "مسح عوامل التصفية",
+    "publications": "المنشورات",
+    "erreur_chargement": "تعذّر تحميل المنشورات",
+    "voir_plus": "عرض المزيد من المنشورات",
+    "aucune_correspondance": "لا توجد منشورات تطابق معاييرك",
+    "aucune_publication": "لا توجد منشورات حتى الآن",
+    "publier_premiere": "انشر أول قيمة",
+    "recherche_placeholder": "مثل، حكاية، كلمة مفتاحية…"
+  },
+  "rail": {
+    "statistiques": "إحصاءات Codimoi",
+    "publications_totales": "إجمالي المنشورات",
+    "ventilation_note": "التوزيع محسوب على {n} منشورًا معروضًا.",
+    "mes_amis": "أصدقائي",
+    "envoyer_message": "إرسال رسالة إلى {nom}",
+    "aucun_ami": "لا يوجد أصدقاء حتى الآن.",
+    "connectez_vous_amis": "سجّل الدخول للعثور على أصدقائك.",
+    "posts_populaires": "المنشورات الرائجة",
+    "aucun_post_populaire": "لا توجد منشورات رائجة."
+  },
+  "sidebar": {
+    "aucun_ami": "لا يوجد أصدقاء حتى الآن",
+    "aucun_post_populaire": "لا توجد منشورات رائجة",
+    "total_likes": "إجمالي الإعجابات",
+    "total_vues": "إجمالي المشاهدات"
+  },
+  "stats": {
+    "proverbes": "أمثال وحكم",
+    "citations": "اقتباسات",
+    "ressources": "موارد تاريخية",
+    "bonnes_pratiques": "ممارسات جيدة",
+    "likes": "إعجابات"
+  },
+  "toast": {
+    "erreur_commentaire": "خطأ أثناء نشر التعليق",
+    "lien_copie": "تم نسخ الرابط إلى الحافظة.",
+    "publication_creee": "تم إنشاء المنشور.",
+    "erreur_creation": "خطأ أثناء الإنشاء"
+  },
+  "filtres": {
+    "tout": "الكل",
+    "proverbe_adage": "أمثال وحكم",
+    "citation": "اقتباسات",
+    "ressource_historique": "تاريخ",
+    "bonne_pratique": "ممارسات جيدة",
+    "recherche_placeholder": "ابحث عن مثل أو اقتباس أو مؤلف..."
+  },
+  "categories": {
+    "proverbe_adage": "مثل/حكمة",
+    "citation": "اقتباس",
+    "ressource_historique": "تاريخ",
+    "bonne_pratique": "ممارسة جيدة"
+  },
+  "erreurs": {
+    "chargement_posts": "خطأ أثناء تحميل المنشورات",
+    "post_introuvable": "المنشور غير موجود",
+    "creation_post": "خطأ أثناء إنشاء المنشور",
+    "reaction": "خطأ أثناء التفاعل",
+    "chargement_commentaires": "خطأ أثناء تحميل التعليقات",
+    "creation_commentaire": "خطأ أثناء إنشاء التعليق",
+    "reseau": "خطأ في الشبكة"
+  },
+  "publier": {
+    "titre": "منشور جديد",
+    "sous_titre": "شارك قيمة أفريقية",
+    "selectionnez": "اختر…",
+    "groupe_ethnique": "المجموعة العرقية",
+    "aucun": "لا شيء",
+    "proverbe_citation": "مثل / اقتباس",
+    "titre_contenu": "عنوان المحتوى",
+    "proverbe_placeholder": "أدخل المثل أو الاقتباس…",
+    "titre_placeholder": "عنوان منشورك…",
+    "auteur_citation": "صاحب الاقتباس",
+    "auteur_placeholder": "مثال: Nelson Mandela",
+    "couleur_fond": "لون الخلفية",
+    "couleur": "اللون {couleur}",
+    "explication": "الشرح / السياق",
+    "explication_placeholder": "اشرح معنى هذه القيمة أو سياقها…",
+    "hashtags": "وسوم",
+    "hashtags_placeholder": "حكمة، مثل، أفريقيا",
+    "hashtags_aide": "افصل بينها بفواصل.",
+    "publication_en_cours": "جارٍ النشر…",
+    "erreur_obligatoires": "الفئة والمحتوى والإقليم حقول إلزامية."
+  },
+  "carte": {
+    "explication": "الشرح",
+    "explication_deux_points": "الشرح:",
+    "non_specifie": "غير محدد"
+  },
+  "modale": {
+    "vues_non_comptees": "(المشاهدات غير محتسبة)",
+    "commentaires": "التعليقات ({n})",
+    "commentaire_placeholder": "شارك أفكارك...",
+    "aucun_commentaire": "لا توجد تعليقات حتى الآن.",
+    "premier_commentaire": "كن أول من يعلّق!"
+  },
+  "decouverte": {
+    "titre": "ما هو Codimoi؟",
+    "sous_titre": "الذاكرة الرقمية لأفريقيا وشتاتها",
+    "intro": "قد يضيع تاريخ أفريقيا والشعوب المنحدرة من أصول أفريقية وتقاليدها ومعارفها مع مرور الزمن. {marque} ذاكرة جماعية على الإنترنت يستطيع فيها الجميع {actions} الحكايات والأمثال والتقاليد والمعارف، كي لا يندثر شيء ثمين.",
+    "intro_actions": "توثيق وحفظ ومشاركة",
+    "ce_que_vous_pouvez": "ما يمكنك فعله هنا",
+    "recits_titre": "شارك حكاياتك",
+    "recits_texte": "انشر حكايات تاريخية، واحفظ الشهادات، ووثّق التقاليد والممارسات.",
+    "patrimoine_titre": "التراث غير المادي",
+    "patrimoine_texte": "أمثال وحكم واقتباسات ومعارف موروثة تُثمَّن وتُنقل.",
+    "bibliotheque_titre": "مكتبة الذاكرة",
+    "bibliotheque_texte": "ذاكرة جماعية مفتوحة للجميع، مصنفة حسب المواضيع وسهلة التصفح.",
+    "outils_titre": "الأدوات المتاحة لك",
+    "outil_bibliotheque": "مكتبة رقمية",
+    "outil_recherche": "بحث متقدم",
+    "outil_classement": "تصنيف حسب المواضيع",
+    "objectif_titre": "هدفنا",
+    "objectif_texte": "صون الذاكرة الأفريقية ونقلها، ونشر المعارف التاريخية، وتعزيز الشعور بالانتماء والاستمرارية بين أفريقيا وشتاتها جيلًا بعد جيل.",
+    "compris": "فهمت"
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Nchọ zuru oke",
+    "placeholder": "Chọọ na AfricanS…",
+    "aria_terme": "Okwu nchọ",
+    "effacer_recherche": "Hichapụ nchọ",
+    "recentes": "Nchọ ndị na-adịbeghị anya",
+    "acces_rapide": "Ohere ngwa ngwa",
+    "aucun_resultat": "Enweghị nsonaazụ maka {terme}",
+    "essayer_autres": "Biko, nwaa okwu nchọ ndị ọzọ",
+    "naviguer": "gagharịa",
+    "ouvrir": "mepee",
+    "fermer": "mechie",
+    "capitale": "Isi obodo:",
+    "categories": {
+      "evenements": "Ihe omume",
+      "marche": "Ahịa Afrịka",
+      "bibliotheque": "Ọbá akwụkwọ",
+      "experts": "Ọkachamara",
+      "projets": "Ọrụ ngo",
+      "television": "Telivishọn",
+      "radios": "Redio",
+      "centres": "Ụlọ omenala",
+      "formations": "Ọzụzụ",
+      "sabbatiques": "Mgbanwe sabbatik",
+      "opportunites": "Ohere n'Afrịka",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Profaịlụ m",
+    "engagement": "Ntinye aka m",
+    "activites": "Ihe omume m",
+    "amis": "Ndị enyi m",
+    "contributions": "Onyinye m",
+    "mes_supports": "Mgbasa ozi m",
+    "invitations_medias": "Oku mgbasa ozi",
+    "propositions_medias": "Aro mgbasa ozi",
+    "recommandations": "Ndụmọdụ"
+  },
+  "nav": {
+    "fil": "Akụkọ ndị ọhụrụ",
+    "activites": "Ihe omume",
+    "communaute": "Obodo",
+    "application": "Ngwa African",
+    "aria_principale": "Isi ntụgharị",
+    "route_non_rattachee": "Ụzọ a na-ejikọbeghị",
+    "replier": "Kpuchie ngwa {univers}",
+    "deplier": "Gosipụta ngwa {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Omenala & njirimara",
+      "description": "Chọpụta ma mee ememe akụ omenala na njirimara Afrịka",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ka anyị chekwaa asụsụ anyị"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Ka anyị chekwaa omenala anyị kacha mma"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Ka anyị kwalite Afrịka anyị"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Ka omenala anyị dị iche iche baa anyị uru ebe a na ebe ọzọ"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Ohere",
+      "description": "Jide ohere ma mee ihe n'ezie maka mmepe kọntinent ahụ",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "See osisi ezinụlọ gị"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Chọta onye unu na ya enweghịzi mmekọrịta"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Kpọkọta nka ọkachamara dị elu"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Nye nka gị dịka onye ọrụ afọ ofufo"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Ahịa Afrịka niile"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Ọchịchị",
+      "description": "Kwalite ọchịchị doro anya na nke na-aza ajụjụ n'Afrịka",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Nyochaa echiche ụgha gbasara Afrịka"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Kesaa echiche na ntụzịaka gbasara okwu mmepe"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Kọọ ma ọ bụ too omume"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Ọzụzụ & amamihe",
+      "description": "Mụta ma mepụta nka ọhụrụ maka kọntinent ahụ",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Hazie ihe omume na-egosipụta Afrịka na mmepe ya"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Kparịta ụka na ọbá akwụkwọ mmadụ"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Mee ka ndị Afrịka na ụlọ akwụkwọ gụọ mbipụta gị"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, ịkụzi ihe gbasara okwu ndị kacha mkpa"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Atụmatụ & ọrụ ngo",
+      "description": "Kwalite atụmatụ na ọrụ ngo na-ebuli mmepe kọntinent ahụ"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Mgbasa ozi",
+      "description": "Soro akụkọ mgbasa ozi na omenala nke kọntinent Afrịka",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Egwu gị na vidiyo pụrụ iche gbasara Afrịka dị gị nso"
+        },
+        "tele": {
+          "label": "TV",
+          "description": "TV na-ejere ịdị n'otu na mmepe Afrịka ozi"
+        },
+        "radio": {
+          "label": "Redio",
+          "description": "Redio na-ejere ịdị n'otu na mmepe Afrịka ozi"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Ụdị: {type}"
+  },
+  "cartes": {
+    "decouvrir": "Chọpụta"
+  },
+  "carte_centre": {
+    "programmations": "Ihe omume {compte} na-abịa | Ihe omume {compte} na-abịa | Ihe omume {compte} na-abịa"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Gị"
+  },
+  "carte_territoire": {
+    "drapeau": "Ọkọlọtọ, {nom}",
+    "contributions": "Onyinye {n} | Onyinye {n} | Onyinye {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Ihuenyo {i} n'ime {total}",
+    "compris": "Aghọtala m"
+  },
+  "cours_prive": {
+    "protegee": "Koodu nzuzo na-echebe ya",
+    "auteur_inconnu": "Onye dere ya amaghị",
+    "connexion": "Ọ na-abanye…",
+    "ouvrir_salle": "Mepee ọnụ ụlọ m",
+    "modifier_code": "Dezie koodu"
+  },
+  "etapes": {
+    "aria": "Nzọụkwụ {n}: {titre}",
+    "position": "Nzọụkwụ {n} n'ime {total}"
+  },
+  "interactions": {
+    "likes": "Ọ masịrị {nb} | Ọ masịrị {nb} | Ọ masịrị {nb}",
+    "commentaires": "Nkọwa {nb} | Nkọwa {nb} | Nkọwa {nb}",
+    "partages": "Nkesa {nb} | Nkesa {nb} | Nkesa {nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Na ndụ ugbu a",
+    "non_demarree": "Amalitebeghị",
+    "fermee": "Ọnụ ụlọ emechiri",
+    "suivre_live": "Soro na ndụ",
+    "demarrer": "Malite"
+  },
+  "publication": {
+    "compte_verifie": "Akaụntụ akwadoro"
+  },
+  "signalement": {
+    "motif_requis": "Biko, họrọ ihe kpatara ya.",
+    "motif": "Ihe kpatara akụkọ a",
+    "precisions": "Nkọwa ndị ọzọ (Ọ bụghị iwu)",
+    "precisions_placeholder": "Ihe dọrọ gị aka na ntị, na ebe a ga-ahụ ya."
+  },
+  "partage": {
+    "succes_texte": "Nkesa gị na-apụta ugbu a na peeji Mbipụta.",
+    "copie_impossible": "Enweghị ike idetuo njikọ ahụ.",
+    "legende_trop_longue": "Nkọwa foto ahụ agaghị agafe mkpụrụedemede {max}.",
+    "succes_titre": "E kesala ya",
+    "ailleurs": "Kesaa n'ebe ọzọ",
+    "connexion_mur": "{lien} ka ị kesaa ọdịnaya a na mgbidi obodo.",
+    "connectez_vous": "Banye",
+    "legende": "Nkọwa (Ọ bụghị iwu)",
+    "legende_placeholder": "Tinye okwu ga-eso nkesa a…",
+    "en_cours": "Ọ na-ekesa…"
+  },
+  "composeur": {
+    "titre": "Africanité ọhụrụ",
+    "sous_titre": "Ndị enyi gị ga-ahụ ya ruo awa {heures}, emesịa ọ ga-efu.",
+    "forme": "Ụdị Africanité",
+    "texte": "Ederede",
+    "image": "Foto",
+    "apercu_vide": "Ederede gị ga-apụta ebe a",
+    "texte_placeholder": "Okwu ole na ole…",
+    "caracteres": "Mkpụrụedemede {n} / {max}",
+    "couleur_fond": "Agba azụ",
+    "couleur": "Agba {c}",
+    "choisir_image": "Họrọ foto",
+    "choisir_video": "Họrọ vidiyo dị mkpụmkpụ",
+    "taille_mo": "{taille} MB",
+    "video_aide": "Vidiyo dị mkpụmkpụ, 15 MB kachasị. Ikpo okwu a anaghị ebelata ya.",
+    "legende": "Nkọwa",
+    "facultative": "Ọ bụghị iwu",
+    "publication": "Ọ na-ebipụta…",
+    "trop_long": "Ederede ahụ toro ogologo (mkpụrụedemede {n}, {max} kachasị)."
+  },
+  "visionneuse": {
+    "aria": "Africanités nke {nom}",
+    "il_y_a_minutes": "nkeji {n} gara aga"
+  },
+  "barre": {
+    "rechercher": "Chọọ na AfricanS",
+    "rechercher_placeholder": "Chọọ na AfricanS…",
+    "mon_compte": "Akaụntụ m",
+    "decouvrir": "Chọpụta AfricanS",
+    "administration": "Nchịkwa"
+  },
+  "lateral": {
+    "attout": {
+      "label": "NGWA",
+      "description": "Ngwa niile dị na ikpo okwu AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Akụkọ ifo na akụkọ ọdịnala"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Mụta asụsụ kọntinent ahụ"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Ihe omume na nzukọ na ndụ"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Mgbanwe omenala Afrịka na ndị nọ na mba ọzọ"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Ahịa Afrịka niile"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Ọkachamara na ndị ndụmọdụ nọ na mba ọzọ"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Ọrụ na ohere"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Mmemme mgbanwe sabbatik"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Akụrụngwa dijitalụ na teknụzụ"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Mụta ma mepụta nka ọhụrụ"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Ọchịchị doro anya na nke na-aza ajụjụ"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Mgbasa ozi na akụkọ kọntinent ahụ"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Ihe ọhụrụ na startup Afrịka"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Chọta ndị ikwu unu na ha enweghịzi mmekọrịta"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Nyochaa osisi ezinụlọ gị"
+        }
+      }
+    },
+    "engager": {
+      "label": "M NA-ETINYE AKA",
+      "description": "Mee ihe n'ezie maka mmepe kọntinent ahụ",
+      "liens": {
+        "devenir_expert": {
+          "label": "Weta nka m",
+          "description": "Kesaa nka gị na kọntinent ahụ"
+        },
+        "financer_projet": {
+          "label": "Kwado ọrụ ngo n'ego",
+          "description": "Kwado atụmatụ ndị nwere olileanya"
+        },
+        "partager_innovation": {
+          "label": "Kesaa ihe ọhụrụ",
+          "description": "Mee ka a mara echiche ọhụrụ gị"
+        },
+        "devenir_partenaire": {
+          "label": "Bụrụ onye mmekọ",
+          "description": "Sonye na netwọk ndị mmekọ anyị"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "NETWỌK",
+      "description": "Jikọọ na ndị nwere nka na ohere",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Chọta profaịlụ",
+          "description": "Chọọ n'etiti ndị otu"
+        },
+        "experts": {
+          "label": "Kpọkọta nka",
+          "description": "Chọta ọkachamara ị chọrọ"
+        },
+        "marche_africain": {
+          "label": "Ohere",
+          "description": "Chọpụta ihe ndị dị"
+        }
+      }
+    },
+    "fermer": "Mechie menu dị n'akụkụ",
+    "ouvrir": "Mepee menu dị n'akụkụ",
+    "soumettre_alt": "Zipụta ọrụ ngo",
+    "soumettre": "ZIPỤTA ỌRỤ NGO"
+  },
+  "pied": {
+    "logo_alt": "Logo AfricanS",
+    "slogan": "Afrịka, otu Mba maka mmepe na-adigide.",
+    "liens_rapides": "Njikọ ngwa ngwa",
+    "reseau": "AfricanS na {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "Ọrụ anyị",
+    "gouvernance": "Ọchịchị",
+    "partenaires": "Ndị mmekọ anyị",
+    "faq": "FAQ",
+    "contact": "Kpọtụrụ anyị",
+    "devenir_partenaire": "Bụrụ onye mmekọ"
+  },
+  "notifications": {
+    "titre": "Ọkwa",
+    "tout_lu": "Kara ha niile dịka a gụrụ agụ",
+    "aucune": "Enweghị ọkwa",
+    "voir_toutes": "Hụ ọkwa niile"
+  },
+  "navbar": {
+    "mes_points": "Akara m",
+    "ouvrir_menu": "Mepee menu",
+    "rechercher_raccourci": "Chọọ (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Ụlọ",
+    "about": "Banyere anyị",
+    "login": "Banye",
+    "register": "Debanye aha",
+    "dashboard": "Dashboard",
+    "projets": "Ọrụ ngo",
+    "universite": "Mahadum",
+    "inuda": "INUDA",
+    "facultes": "Ngalaba",
+    "formations": "Ọzụzụ",
+    "mon_espace": "Ohere m",
+    "gouvernance": "Ọchịchị",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Ọbá akwụkwọ",
+    "actions": "Omume",
+    "medias": "Mgbasa ozi",
+    "radios": "Redio",
+    "radio": "Redio",
+    "africans": "Africans",
+    "nationales": "Nke mba",
+    "tele": "Telivishọn",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Mgbanwe sabbatik",
+    "opportunite_afrique": "Ohere n'Afrịka",
+    "africain_afro_americain": "Afrocult",
+    "site": "Ụlọ omenala",
+    "programmation": "Usoro mmemme",
+    "centres": "Ụlọ omenala",
+    "programmations": "Usoro mmemme",
+    "experts": "Ọkachamara",
+    "marche_africain": "Ahịa Afrịka",
+    "financer_projet": "Kwado ọrụ ngo n'ego",
+    "soumettre_projet": "Zipụta ọrụ ngo",
+    "evenements": "Ihe omume",
+    "forums": "Ọgbakọ mkparịta ụka",
+    "codi_moi": "Codi-Moi",
+    "liste": "Ndepụta",
+    "promotion_valeur": "Nkwalite ụkpụrụ",
+    "devenir_partenaire": "Bụrụ onye mmekọ",
+    "a_propos": "Banyere anyị",
+    "mission": "Ọrụ anyị",
+    "partenaires": "Ndị mmekọ anyị",
+    "faq": "FAQ",
+    "contact": "Kọntaktị",
+    "aria": "Ụzọ ntụgharị"
+  },
+  "pdf": {
+    "titre": "Nlele akwụkwọ",
+    "page_precedente": "Peeji gara aga",
+    "page_suivante": "Peeji na-esote",
+    "page": "Peeji"
+  },
+  "texte_repliable": {
+    "voir_moins": "hụ ntakịrị",
+    "voir_plus": "hụkwuo ọzọ"
+  },
+  "carte_afrique": {
+    "bulle": "Echiche {n} · pịa ka ị hụ | Echiche {n} · pịa ka ị hụ",
+    "aucun_avis": "Enweghị echiche"
+  },
+  "editeur": {
+    "placeholder": "Malite ide ọdịnaya gị…"
+  }
+}

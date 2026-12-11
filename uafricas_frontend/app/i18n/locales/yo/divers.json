@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab : Ìdánilẹ́kọ̀ọ́ & ìmọ̀ | AfricanS",
+    "accroche": "Kẹ́kọ̀ọ́, kọ́ni, pàdé ara"
+  },
+  "actions": {
+    "titre_page": "Àwọn ìgbésẹ̀ | AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ìgbésẹ̀ wa fún Áfíríkà",
+    "titre": "Àwọn ìgbésẹ̀",
+    "sous_titre": "Àwọn ìgbésẹ̀ fún Áfíríkà",
+    "accroche": "Ọ̀nà ìfaramọ́ mẹ́rin",
+    "bientot": "Yóò wà láìpẹ́",
+    "cartes": {
+      "c1": {
+        "titre": "Àṣà àti ìdàgbàsókè",
+        "description": "Gbígbé ọrọ̀ àṣà Áfíríkà lárugẹ gẹ́gẹ́ bí ẹ̀rọ ìdàgbàsókè."
+      },
+      "c2": {
+        "titre": "Àyíká àti ojú ọjọ́",
+        "description": "Ṣíṣe àwọn ojútùú alágbero fún ìdáàbòbò àyíká Áfíríkà."
+      },
+      "c3": {
+        "titre": "Ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
+        "description": "Fífún agbára lókun nípasẹ̀ ẹ̀kọ́ tó dára fún gbogbo ènìyàn."
+      },
+      "c4": {
+        "titre": "Ìṣọ̀kan àti ọjà Áfíríkà",
+        "description": "Ìgbéga ìfọwọ́sowọ́pọ̀ ọrọ̀ ajé àti ìṣọ̀kan ọjà jákèjádò ilẹ̀ ńlá náà."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Ìmọ̀ àwọn ọmọ Áfíríkà ní òkè òkun",
+      "opportunites": "Àwọn àǹfààní ní Áfíríkà",
+      "sabbatiques": "Pàṣípààrọ̀ ìsinmi ẹ̀kọ́"
+    },
+    "titre_page": "Ìgbéga Àwọn Ìwà Áfíríkà | AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ìwà Áfíríkà àti ti àwọn ìran Áfíríkà nípasẹ̀ ForAfrica, Afrocult àti Afromarket",
+    "titre": "Ìgbéga Àwọn Ìwà",
+    "sous_titre": "Àwọn ìwà Áfíríkà àti ti àwọn ìran Áfíríkà",
+    "accroche": "Ọ̀nà mẹ́ta láti mú ogún wa wà láàyè",
+    "aussi": "Bákan náà nínú Africa-culture",
+    "cartes": {
+      "c1": "Àpéjọ àwọn ìwà Áfíríkà àti ti àwọn ìran Áfíríkà láti gbé ogún àṣà wa lárugẹ.",
+      "c2": "Ẹ ṣàwárí ọrọ̀ àṣà Áfíríkà àti ti àwọn ìran Áfíríkà nípasẹ̀ àwọn ètò àṣà wa.",
+      "c3": "Ẹ ṣàwárí iṣẹ́ ọwọ́, oúnjẹ àti àwọn ọjà ojúlówó ilẹ̀ ńlá Áfíríkà."
+    }
+  }
+}

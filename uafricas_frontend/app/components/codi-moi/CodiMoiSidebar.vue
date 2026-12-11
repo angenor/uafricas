@@ -3,7 +3,7 @@
     <!-- Mes amis -->
     <div class="bg-white rounded-xl shadow-md border border-gray-100 p-6 mb-6">
       <div class="flex items-center mb-4">
-        <div class="bg-orange-100 p-2 rounded-lg mr-3">
+        <div class="bg-orange-100 p-2 rounded-lg me-3">
           <font-awesome-icon icon="fa-solid fa-users" class="text-orange-600 text-lg" />
         </div>
         <h3 class="font-bold text-lg text-gray-800">{{ t('codimoi.rail.mes_amis') }}</h3>
@@ -100,7 +100,7 @@
           <div class="flex items-center justify-between text-xs text-gray-500">
             <span>{{ post.auteur.prenom || post.auteur.nom }}</span>
             <span class="flex items-center">
-              <font-awesome-icon icon="fa-solid fa-heart" class="text-red-500 mr-1" />
+              <font-awesome-icon icon="fa-solid fa-heart" class="text-red-500 me-1" />
               {{ post.nombre_likes }}
             </span>
           </div>

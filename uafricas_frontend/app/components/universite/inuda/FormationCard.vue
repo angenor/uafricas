@@ -19,7 +19,7 @@
           {{ getTypeLabel(formation.type) }}
         </span>
         <div class="flex items-center">
-          <span class="w-2 h-2 rounded-full mr-2"
+          <span class="w-2 h-2 rounded-full me-2"
                 :class="getStatutColor(formation.statut)"></span>
           <span class="text-gray-600 text-sm">{{ getStatutLabel(formation.statut) }}</span>
         </div>
@@ -36,8 +36,8 @@
         <img v-if="formation.formateur.photo_url"
              :src="formation.formateur.photo_url"
              :alt="`${formation.formateur.prenom} ${formation.formateur.nom}`"
-             class="w-10 h-10 rounded-full mr-3 object-cover">
-        <div v-else class="w-10 h-10 rounded-full mr-3 bg-gray-300 flex items-center justify-center">
+             class="w-10 h-10 rounded-full me-3 object-cover">
+        <div v-else class="w-10 h-10 rounded-full me-3 bg-gray-300 flex items-center justify-center">
           <svg class="w-6 h-6 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
           </svg>

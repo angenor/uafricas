@@ -30,7 +30,7 @@
           @click="$emit('filterProfile', profile.id)"
         >
           <i :class="profile.icon" class="w-5 h-5" />
-          <span class="flex-1 text-left">{{ t(profile.cle) }}</span>
+          <span class="flex-1 text-start">{{ t(profile.cle) }}</span>
           <span
             v-if="selectedProfile === profile.id || (profile.id === 'tous' && !selectedProfile)"
             class="w-3 h-3 bg-white rounded-full shadow-xs"

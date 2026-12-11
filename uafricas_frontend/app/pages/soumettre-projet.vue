@@ -54,7 +54,7 @@
           v-for="(e, i) in ETAPES"
           :key="e.cle"
           type="button"
-          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
+          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-start transition disabled:cursor-not-allowed disabled:opacity-50"
           :class="i === etape
             ? 'border-af-chocolat bg-af-chocolat/[0.07]'
             : 'border-af-bordure bg-white hover:border-af-chocolat'"
@@ -144,7 +144,7 @@
           <div class="flex flex-col gap-2">
             <span class="text-[14px]/[1.4] text-af-atone italic">{{ t('projets.soumettre.champs.objectifs') }}</span>
             <div v-for="(_, index) in objectifs" :key="index" class="flex items-center gap-2">
-              <span class="w-6 shrink-0 text-right text-[14px]/[1.4] text-af-atone">{{ index + 1 }}.</span>
+              <span class="w-6 shrink-0 text-end text-[14px]/[1.4] text-af-atone">{{ index + 1 }}.</span>
               <input
                 v-model="objectifs[index]"
                 type="text"
@@ -188,7 +188,7 @@
               id="couverture"
               type="file"
               accept="image/*"
-              class="text-[14px]/[1.4] text-af-corps file:mr-4 file:rounded-md file:border-0 file:bg-af-chocolat file:px-4 file:py-2 file:text-[14px]/[1.4] file:font-bold file:text-white hover:file:opacity-90"
+              class="text-[14px]/[1.4] text-af-corps file:me-4 file:rounded-md file:border-0 file:bg-af-chocolat file:px-4 file:py-2 file:text-[14px]/[1.4] file:font-bold file:text-white hover:file:opacity-90"
               @change="handleCouvertureChange"
             />
             <p class="text-[12px]/[1.4] text-af-atone">{{ t('projets.soumettre.champs.couverture_taille') }}</p>
@@ -329,7 +329,7 @@
           {{ loading ? t('projets.soumettre.soumission_en_cours') : t('projets.soumettre.soumettre_projet') }}
         </AfricansBouton>
 
-        <AfricansBouton class="ml-auto" variante="secondaire" vers="/financer-projet">
+        <AfricansBouton class="ms-auto" variante="secondaire" vers="/financer-projet">
           {{ t('commun.actions.annuler') }}
         </AfricansBouton>
       </div>
@@ -341,7 +341,7 @@
           <li v-for="(e, i) in ETAPES" :key="e.cle">
             <button
               type="button"
-              class="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition disabled:cursor-not-allowed disabled:opacity-50"
+              class="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-start transition disabled:cursor-not-allowed disabled:opacity-50"
               :class="i === etape ? 'bg-af-chocolat/15' : 'hover:bg-af-chocolat/[0.07]'"
               :disabled="i > 0 && !etapeUnValide"
               @click="allerA(i)"

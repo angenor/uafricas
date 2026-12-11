@@ -261,7 +261,7 @@ onBeforeUnmount(() => {
                 v-for="(etape, index) in etapes"
                 v-show="index <= etapeMax"
                 :key="etape.cle"
-                class="relative pl-12 pb-7 last:pb-0"
+                class="relative ps-12 pb-7 last:pb-0"
               >
                 <!-- Ligne verticale -->
                 <span
@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
                 <div v-if="index !== etapeCourante || termine">
                   <button
                     type="button"
-                    class="group/edit w-full text-left flex items-center justify-between gap-3 rounded-lg px-3 py-2 -ml-3 hover:bg-af-fond transition cursor-pointer"
+                    class="group/edit w-full text-start flex items-center justify-between gap-3 rounded-lg px-3 py-2 -ms-3 hover:bg-af-fond transition cursor-pointer"
                     @click="editerEtape(index)"
                   >
                     <div>
@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
                         v-model="rechercheOption"
                         type="search"
                         :placeholder="t('experts.sur_mesure.rechercher_territoire')"
-                        class="w-full pl-10 pr-4 py-2.5 bg-af-fond border border-af-bordure rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-af-chocolat focus:border-transparent transition"
+                        class="w-full ps-10 pe-4 py-2.5 bg-af-fond border border-af-bordure rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-af-chocolat focus:border-transparent transition"
                       />
                       <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-af-atone-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 18a7 7 0 110-14 7 7 0 010 14z" />
@@ -332,7 +332,7 @@ onBeforeUnmount(() => {
 
                     <div
                       class="flex flex-wrap gap-2"
-                      :class="etape.recherchable ? 'max-h-52 overflow-y-auto pr-1' : ''"
+                      :class="etape.recherchable ? 'max-h-52 overflow-y-auto pe-1' : ''"
                     >
                       <button
                         v-for="opt in optionsVisibles(etape)"
@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
     <template #actions>
       <button
         type="button"
-        class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70"
+        class="me-auto text-base font-bold text-af-corps transition hover:opacity-70"
         @click="reinitialiser"
       >
         {{ t('experts.sur_mesure.reinitialiser_criteres') }}

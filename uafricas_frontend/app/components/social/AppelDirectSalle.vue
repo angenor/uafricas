@@ -421,7 +421,7 @@ onBeforeUnmount(() => {
       <Transition name="slide-chat">
         <div
           v-if="chatOuvert"
-          class="absolute inset-y-0 right-0 w-full max-w-[22rem] bg-white flex flex-col shadow-2xl border-l border-gray-200 z-30"
+          class="absolute inset-y-0 right-0 w-full max-w-[22rem] bg-white flex flex-col shadow-2xl border-s border-gray-200 z-30"
         >
           <SocialFenetreConversation :ami="autre" @retour="chatOuvert = false" />
         </div>

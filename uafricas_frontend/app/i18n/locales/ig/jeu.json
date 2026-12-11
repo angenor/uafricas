@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Ịma aka agwụla",
+    "duel_joue": "Ị gbaala egwuregwu duel gị",
+    "interrompue": "Egwuregwu kwụsịrị",
+    "terminee": "Egwuregwu agwụla",
+    "prime_defi": "Akara i nwetara gụnyere ego nzọ maka imecha ịma aka ahụ.",
+    "duel_rien": "Na duel, azịza anaghị eweta ihe ọ bụla: ọ bụ nsonaazụ duel ahụ ka a na-agụ.",
+    "entrainement": "Ọ bụ omume: ọ naghị eweta akara.",
+    "bonnes_reponses": "Azịza ziri ezi",
+    "score_gagne": "Akara e nwetara",
+    "rang_championship": "Ị nọ n'ọnọdụ {rang} na Championship.",
+    "suffixe_premier": ".",
+    "detail_reponses": "Nkọwa azịza",
+    "classement_defi": "Hụ ndepụta ọnọdụ ịma aka",
+    "retour_activites": "Laghachi na mmemme",
+    "retour_module": "Laghachi na modul",
+    "voir_duel": "Hụ duel",
+    "mes_duels": "Duel m",
+    "rejouer": "Gbaa ọzọ",
+    "issue": {
+      "bonne": "azịza ziri ezi",
+      "mauvaise": "azịza ezighi ezi",
+      "sans_reponse": "enweghị azịza",
+      "injouable": "ajụjụ a gafere"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Asọmpi foto",
+    "photos": "enweghị foto | foto {n} | foto {n}",
+    "dans_jours": "n'ime ụbọchị {n}",
+    "dans_heures": "n'ime awa {n}",
+    "echeance_appel": "Ntinye ruo mgbe ntuli aka, {delai}",
+    "echeance_vote": "Nsonaazụ {delai}",
+    "jury_delibere": "Ndị ikpe na-atụle",
+    "resultats_publies": "E bipụtala nsonaazụ",
+    "annule": "A kagburu asọmpi"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Oku maka isonye",
+      "vote": "Ntuli aka na-aga",
+      "deliberation": "Ndị ikpe na-atụle",
+      "resultats": "Nsonaazụ",
+      "annule": "A kagburu ya"
+    },
+    "participation": {
+      "en_attente": "Na-eche nyocha",
+      "publiee": "E bipụtala",
+      "rejetee": "A jụrụ ya",
+      "retiree": "Ewepụrụ ya",
+      "suspendue": "A kwụsịrị ya mgbe a kọrọ ya"
+    }
+  },
+  "defi": {
+    "du_jour": "Ịma aka nke taa",
+    "de_la_semaine": "Ịma aka nke izu a"
+  },
+  "carte_defi": {
+    "epreuves_reste": "Ajụjụ {n} · ọ ga-agwụ n'ime {reste}",
+    "termine": "Agwụla: {resultat}, akara +{score}.",
+    "meme_serie": "Otu usoro ajụjụ maka mmadụ niile, otu nnwale.",
+    "reprendre": "Gaa n'ihu",
+    "relever": "Nabata ịma aka",
+    "voir_classement": "Hụ ndepụta ọnọdụ"
+  },
+  "duree": {
+    "terminee": "agwụla",
+    "jours_heures": "{j} ụb {h} awa",
+    "heures_minutes": "{h} awa {m}",
+    "minutes": "{m} nkeji"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": ".",
+      "un": ".",
+      "deux": ".",
+      "trois": ".",
+      "autre": "."
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "Bụraụza gị anaghị akpọ ụda a.",
+    "media_erreur": "Midia a anaghị ebu.",
+    "passer": "Gafee ajụjụ a"
+  },
+  "carte_module": {
+    "epreuves": "enweghị ajụjụ | ajụjụ {n} | ajụjụ {n}",
+    "bientot": "Ọ na-abịa n'oge na-adịghị anya"
+  },
+  "championship": {
+    "bulle_vide": "Enweghị onye egwuregwu ugbu a · pịa ka ị hụ",
+    "bulle": "{rang} · akara {score} · {joueurs}",
+    "joueurs": "enweghị onye egwuregwu | onye egwuregwu {nb} | ndị egwuregwu {nb}",
+    "onglet_membres": "Ndị otu niile",
+    "onglet_pays": "Mba niile",
+    "echec_classement": "Enweghị ike ibu ndepụta ọnọdụ a ugbu a.",
+    "echec_championship": "Enweghị ike ibu Championship ugbu a.",
+    "titre": "Championship nke Afrịka niile",
+    "periode": "site na {debut} ruo {fin}",
+    "terminee": "(agwụla)",
+    "en_cours": "(na-aga)",
+    "aucune_saison": "Enweghị oge asọmpi ugbu a",
+    "aucune_saison_texte": "Ị nwere ike igwu egwu: akara gị na-agbakwunye na mkpokọta gị. Ọ ga-agụ maka Championship ozugbo oge asọmpi na-esote malitere.",
+    "archive": "Enweghị oge asọmpi na-aga: ndepụta ọnọdụ a bụ ihe ndekọ ochie.",
+    "sans_pays": "Profaịlụ gị egosighị mba ọ bụla: ị nọ na ndepụta ọnọdụ ndị otu niile, mana ị naghị egwuru mba ọ bụla.",
+    "affichage": "Ngosipụta",
+    "carte": "Maapụ",
+    "choisissez_pays": "Họrọ mba ka ị hụ ọnọdụ ya, ndị egwuregwu ya kacha mma, ma gwuo egwu maka ya.",
+    "score_pays": "Akara mba bụ nke ndị egwuregwu ya kacha mma: obere mba nwere ike ibu nnukwu mba ụzọ.",
+    "aucun_joueur": "Enweghị onye egwuregwu ugbu a",
+    "votre_position": "Ọnọdụ gị",
+    "personne": "Ọ dịbeghị onye nwere akara n'oge asọmpi a. Gwuo otu egwuregwu ka ị mepee ndepụta ọnọdụ.",
+    "pages": "Ibe ndepụta ọnọdụ",
+    "legende": "Nkọwa akara"
+  },
+  "concours_en_cours": {
+    "titre": "Asọmpi na-aga",
+    "tous": "Asọmpi niile",
+    "deposez": "tinye foto gị",
+    "votez": "tụọ vootu"
+  },
+  "titre_page": "{titre} | Mmemme | AfricanS",
+  "activites": "Mmemme",
+  "concours_liste": {
+    "titre": "Asọmpi",
+    "echec": "Enweghị ike ibu asọmpi ndị ahụ.",
+    "intro": "Tinye foto gị, wee họrọ n'etiti foto ndị ọzọ, abụọ abụọ, n'amaghị onye sere ha. Ọ bụ vootu obodo na-ahọpụta ndị mmeri.",
+    "en_cours": "Na-aga",
+    "aucun": "Enweghị asọmpi mepere emepe ugbu a. Lọta n'oge na-adịghị anya!",
+    "termines": "Agwụla"
+  },
+  "concours_page": {
+    "echec_relecture": "Enweghị ike ibugharị asọmpi ahụ.",
+    "titre_page": "{titre} | Asọmpi | AfricanS",
+    "titre_page_defaut": "Asọmpi | AfricanS",
+    "og_defaut": "Asọmpi AfricanS",
+    "confirmer_retrait": "Wepụ foto gị n'asọmpi a?",
+    "introuvable": "Ahụghị asọmpi a.",
+    "depots_jusqu": "Ntinye ruo {date}",
+    "vote_jusqu": "Ntuli aka ruo {date}",
+    "photos_publiees": "enweghị foto e bipụtara | foto {n} e bipụtara | foto {n} e bipụtara",
+    "annule_motif": "A kagburu asọmpi a: {motif}.",
+    "annule": "A kagburu asọmpi a.",
+    "recompense": "Foto ndị e bipụtara enwetala ụgwọ ọrụ maka isonye.",
+    "ma_photo": "Foto m",
+    "motif": "Ihe kpatara ya: {motif}",
+    "remplacer": "Dochie",
+    "plus_de_depot": "Ị nweghịzi ike itinye foto n'asọmpi a.",
+    "connexion_depot": "Banye ka ị tinye foto gị.",
+    "reglement": "Iwu",
+    "connexion_vote": "Ntuli aka emeghela: banye ka ị họrọ n'etiti foto.",
+    "se_connecter_voter": "Banye ka ị tụọ vootu",
+    "classement": "Ndepụta ọnọdụ",
+    "les_photos": "Foto ndị ahụ",
+    "anonymes": "A naghị egosi aha ndị sere foto, usoro ha na-agbanwekwa oge ọ bụla ị bịara ruo mgbe nsonaazụ."
+  },
+  "confrontation": {
+    "plafond": "I nyela vootu gị niile.",
+    "toutes_vues": "Ị họrọla n'etiti ụzọ abụọ niile.",
+    "merci": "Daalụ! Lọta mgbe ntuli aka mechiri ka ị hụ ndị mmeri.",
+    "question": "Kedu foto kacha amasị gị?",
+    "votes": "vootu 0 | vootu {n} | vootu {n}",
+    "sur": "n'ime {max}",
+    "choisir_gauche": "Họrọ foto dị n'aka ekpe",
+    "choisir_droite": "Họrọ foto dị n'aka nri",
+    "sans_legende": "Enweghị nkọwa",
+    "je_prefere": "Nke a ka mma",
+    "clavier": "Na kiibọọdụ: ← maka foto aka ekpe, → maka nke aka nri.",
+    "echec_chargement": "Enweghị ike ibu ntuli aka ahụ.",
+    "echec_vote": "Enweghị ike ichekwa vootu gị."
+  },
+  "correction": {
+    "pays_attendu": "Mba a tụrụ anya ya:",
+    "voir_origine": "Hụ ọdịnaya mbụ",
+    "bonne": "Azịza ziri ezi",
+    "mauvaise": "Azịza ezighi ezi",
+    "injouable": "Ajụjụ a gafere, a naghị agụ ya",
+    "temps_ecoule": "Oge agwụla"
+  },
+  "decouverte": {
+    "titre": "Gịnị bụ Mmemme?",
+    "sous_titre": "Gwuo egwu, mụta ihe, mee ka mba gị merie",
+    "intro": "{activites} na-agbanwe ihe ikpo okwu a na-ebipụta (ilu, echiche a nyochara, peeji mba, asụsụ) ka ọ bụrụ {epreuves}: otu ajụjụ, nhọrọ ole na ole, otu nkọwa. A na-egwu ha n'oge a kara akara, naanị gị, kwa ụbọchị ma ọ bụ megide enyi.",
+    "activites": "Mmemme",
+    "epreuves": "ajụjụ",
+    "rapporte_titre": "Ihe ọ na-eweta",
+    "rapporte": "Azịza ọ bụla ziri ezi na-eweta {score}, nke na-agụ maka gị na maka mba gị na Championship. Ihe ndị ị rụzuru na-enye gị aha ọma na nsọpụrụ a na-ahụ na profaịlụ gị.",
+    "score_jeu": "akara egwuregwu",
+    "pas_engagement": "Egwuregwu anaghị enye akara ntinye aka, ọ naghịkwa agbanwe ọnọdụ gị dịka onye otu: ndị ahụ si na Ọ masịrị m, nkesa na onyinye e nyere gị.",
+    "facons": {
+      "partie": {
+        "titre": "Otu egwuregwu",
+        "texte": "Ajụjụ iri n'otu modul, n'oge a kara akara."
+      },
+      "defis": {
+        "titre": "Ịma aka",
+        "texte": "Ịma aka nke taa na nke izu a: otu usoro ajụjụ maka mmadụ niile, otu nnwale."
+      },
+      "duels": {
+        "titre": "Duel",
+        "texte": "Maa enyi aka, ma emechaa ma ọ bụ na ndụ, n'otu usoro ajụjụ."
+      },
+      "championship": {
+        "titre": "Championship",
+        "texte": "Akara gị na-ebuli mba gị elu, oge asọmpi n'oge asọmpi, na maapụ Afrịka."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Dochie foto m",
+    "deposer_titre": "Tinye foto m",
+    "photo_formats": "Foto (JPEG, PNG ma ọ bụ WebP)",
+    "apercu_alt": "Nlele foto a họrọ",
+    "choisissez": "Họrọ foto gị onwe gị sere",
+    "legende": "Nkọwa",
+    "legende_placeholder": "Nri nne nne m, na Kumasi",
+    "relecture": "Ndị otu anyị ga-enyocha foto gị tupu e bipụta ya. A ga-agwa gị mkpebi ahụ.",
+    "envoyer_relecture": "Ziga maka nyocha",
+    "deposer": "Tinye",
+    "echec": "Enweghị ike iziga foto gị."
+  },
+  "duel_direct": {
+    "manche": "Agba {rang} n'ime {sur}",
+    "salle": "Ụlọ duel",
+    "vous": "Gị",
+    "deconnecte": "O yiri ka {nom} apụọla. Ọ bụrụ na ọ lọtaghị n'oge, ị ga-emeri.",
+    "depart_dans": "Mmalite n'ime",
+    "attente_de": "Na-eche {nom}…",
+    "commence": "Duel ga-amalite ozugbo unu abụọ nọ ebe a.",
+    "tous_deux": "Unu abụọ azaala: a na-enyocha…",
+    "reponse_envoyee": "E zigala azịza. Na-eche {nom}…",
+    "deja_repondu": "{nom} azaala.",
+    "resultat_dans": "Nsonaazụ n'ime sekọnd {n}",
+    "suivante_dans": "Agba na-esote n'ime sekọnd {n}",
+    "pas_de_reponse": "enweghị azịza",
+    "juste": "ọ ziri ezi",
+    "faux": "ọ ziteghị ezi",
+    "salle_muette": "Ụlọ ahụ anaghị aza: a ga-anwa ọzọ n'oge na-adịghị anya.",
+    "echec_reponse": "Enweghị ike iziga azịza gị."
+  },
+  "duel_page": {
+    "votre_adversaire": "Onye mmegide gị",
+    "titre_page": "Duel megide {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Duel na ndụ: na-eche {nom}. O nwere nkeji ole na ole ịnabata.",
+      "direct_defie": "{nom} na-ama gị aka na ndụ.",
+      "attente_reponse": "Na-eche azịza {nom}.",
+      "defie": "{nom} na-ama gị aka.",
+      "joue": "Ị gwuola egwu. Nsonaazụ ga-apụta mgbe {nom} gwuchara, ma ọ bụ mgbe oge gwụrụ.",
+      "a_vous": "Ọ bụ oge gị igwu egwu."
+    },
+    "introuvable": "Ahụghị duel a.",
+    "duel": "Duel",
+    "duel_contre": "Duel megide {nom}",
+    "en_direct": "Na ndụ",
+    "amical": "Duel enyi: ọnụ ọgụgụ duel a na-agụ taa ezuola, nke a anaghị eweta ihe ọ bụla.",
+    "annuler_defi": "Kagbuo ịma aka",
+    "transformer": "Gbanwee ka ọ bụrụ duel emechaa",
+    "reprendre_partie": "Gaa n'ihu n'egwuregwu m",
+    "jouer_partie": "Gwuo egwuregwu m",
+    "en_duree": "n'ime {duree}",
+    "pas_joue": "O gwughị egwu n'oge.",
+    "gain": "Duel a na-eweta gị akara {gain}."
+  },
+  "fiche_pays": {
+    "pays": "Mba",
+    "rang": "Ọnọdụ",
+    "score": "Akara",
+    "joueurs": "Ndị egwuregwu",
+    "aucun_joueur": "Enweghị onye egwuregwu maka mba a ugbu a: bụrụ onye mbụ ebuli ya elu.",
+    "jouer_sur": "Gwuo egwu maka mba a",
+    "pas_assez": "Ajụjụ gbasara mba a ezubeghị maka otu egwuregwu zuru ezu."
+  },
+  "galerie": {
+    "aucune": "Enweghị foto e bipụtara ugbu a.",
+    "photo_alt": "Foto asọmpi",
+    "hors_classement": "Na-anọghị na ndepụta ọnọdụ",
+    "duels": "duel 0 | duel {n} | duel {n}"
+  },
+  "hub": {
+    "titre_page": "Mmemme | AfricanS",
+    "echec_chargement": "Enweghị ike ibu mmemme ugbu a.",
+    "sous_titre": "Gwuo egwu, mụta ihe, mee ka mba gị merie",
+    "serie_jours": "ụbọchị 0 n'usoro | ụbọchị {n} n'usoro | ụbọchị {n} n'usoro",
+    "duels_amis": "Duel n'etiti ndị enyi",
+    "duels_attente": "{duels} na-eche gị. | {duels} na-eche gị. | {duels} na-eche gị.",
+    "duels": "duel 0 | duel {n} | duel {n}",
+    "duels_accroche": "Otu usoro ajụjụ, onye ọ bụla mgbe ọ chọrọ: onye kacha mma ga-emeri.",
+    "tout_classement": "Ndepụta ọnọdụ niile",
+    "personne_saison": "Ọ dịbeghị onye nwere akara n'oge asọmpi a. Bụrụ onye mbụ.",
+    "vous_etes": "Ị nọ n'ọnọdụ {rang} na akara {score}.",
+    "choisissez_module": "Họrọ otu modul",
+    "une_partie": "Otu egwuregwu bụ usoro ajụjụ n'oge a kara akara. Azịza ọ bụla ziri ezi na-eweta akara egwuregwu.",
+    "bientot": "Mmemme ga-emeghe n'oge na-adịghị anya.",
+    "envoye_amical": "E zigala ịma aka, dịka duel enyi (oke nke taa ezuola)."
+  },
+  "invitation_duel": {
+    "titre": "Duel na ndụ",
+    "vous_defie": "{nom} na-ama gị aka ugbu a, n'otu ajụjụ ahụ.",
+    "plus_acceptable": "Enweghịzi ike ịnabata duel a."
+  },
+  "duel": {
+    "refuser": "Jụ",
+    "accepter": "Nabata",
+    "membre": "Onye otu",
+    "resultat": {
+      "nul": "Ha hara nhata",
+      "sans_vainqueur": "Enweghị onye mmeri",
+      "gagne_forfait": "Mmeri n'ihi enweghị onye mmegide",
+      "victoire": "Mmeri",
+      "perdu_forfait": "Ọdịda n'ihi enweghị ọnụnọ",
+      "defaite": "Ọdịda",
+      "refuse": "A jụrụ ya",
+      "annule": "A kagburu ya",
+      "expire": "Oge ya agwụla"
+    }
+  },
+  "liste_duels": {
+    "amical": "nke enyi, enweghị uru",
+    "en_direct": "na ndụ",
+    "rejoindre_salle": "Banye n'ụlọ ahụ",
+    "reprendre": "Gaa n'ihu",
+    "jouer": "Gwuo egwu",
+    "attente_reponse": "Na-eche azịza",
+    "attente_jeu": "Na-eche ka o gwuo egwu",
+    "groupes": {
+      "a_repondre": "A na-ama gị aka",
+      "a_jouer": "Ọ bụ oge gị igwu egwu",
+      "en_attente": "Na-eche",
+      "termines": "Agwụla"
+    },
+    "aucun_termine": "Enweghị duel gwụrụ ugbu a.",
+    "plus_que": "fọdụrụ naanị {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "Mmemme m | AfricanS",
+    "cadre": {
+      "libre": "Egwuregwu",
+      "entrainement": "Omume",
+      "defi": "Ịma aka",
+      "duel": "Duel"
+    },
+    "origine": {
+      "parties": "Egwuregwu",
+      "defis": "Ịma aka",
+      "duels": "Duel"
+    },
+    "tous_modules": "Modul niile",
+    "echec": "Enweghị ike ibu mmemme gị ugbu a.",
+    "echec_historique": "Enweghị ike ibu akụkọ ndekọ.",
+    "mon_compte": "Akaụntụ m",
+    "titre": "Mmemme m",
+    "intro": "Akara egwuregwu gị, ọnọdụ gị na Championship na akụkọ ndekọ egwuregwu gị.",
+    "echec_court": "Enweghị ike ibu mmemme gị.",
+    "voir_championship": "Hụ Championship",
+    "mes_distinctions": "Nsọpụrụ m",
+    "distinctions": "Nsọpụrụ",
+    "distinctions_texte": "Ha anaghị eweta akara: ha na-egosi ihe ị rụzuru n'egwuregwu, na profaịlụ gị.",
+    "pas_joue": "Ị gwubeghị egwu",
+    "pas_joue_texte": "Otu egwuregwu na-ewe nkeji ole na ole. Azịza ọ bụla ziri ezi na-eweta akara ma na-ebuli mba gị elu.",
+    "par_module": "Site na modul",
+    "aucun_module": "Enweghị akara modul ugbu a.",
+    "par_origine": "Site na ebe o si",
+    "primes": "Ego nzọ nke ịma aka na duel adịghị n'okpuru modul ọ bụla.",
+    "historique": "Akụkọ ndekọ",
+    "interrompue": "kwụsịrị",
+    "pages": "Ibe akụkọ ndekọ"
+  },
+  "mes_duels": {
+    "echec": "Enweghị ike ibu duel gị.",
+    "envoye": "E zigala ịma aka.",
+    "envoye_amical": "E zigala ịma aka. Ọnụ ọgụgụ duel a na-agụ taa ezuola: nke a ga-abụ duel enyi, enweghị uru.",
+    "quotas": "A gụrụ duel {n} taa n'ime {plafond}; karịa nke a, duel bụ nke enyi. | A gụrụ duel {n} taa n'ime {plafond}; karịa nke a, duel bụ nke enyi. | A gụrụ duel {n} taa n'ime {plafond}; karịa nke a, duel bụ nke enyi."
+  },
+  "mes_participations": {
+    "titre": "Foto asọmpi m",
+    "motif": "ihe kpatara ya: {motif}",
+    "place": "ọnọdụ",
+    "taux": "{taux} % nke duel e meriri"
+  },
+  "minuteur": {
+    "restantes": "sekọnd 0 fọdụrụ | sekọnd {n} fọdụrụ | sekọnd {n} fọdụrụ",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Enweghị ike ibu modul a ugbu a.",
+    "echec_lancement": "Enweghị ike ịmalite egwuregwu ahụ.",
+    "ferme_titre": "Modul a emeghere maka egwuregwu",
+    "ferme_texte": "Ọ dịghị, ma ọ bụ na emechiri mmemme ya ugbu a.",
+    "voir_activites": "Hụ mmemme",
+    "a_jouer": "Enweghị ajụjụ a ga-aza. Otu egwuregwu nwere ajụjụ iri, nke ọ bụla n'oge a kara akara. | Ajụjụ {n} a ga-aza. Otu egwuregwu nwere ajụjụ iri, nke ọ bụla n'oge a kara akara. | Ajụjụ {n} a ga-aza. Otu egwuregwu nwere ajụjụ iri, nke ọ bụla n'oge a kara akara.",
+    "preparation": "Ọ na-akwado…",
+    "jouer_partie": "Gwuo otu egwuregwu",
+    "retour_a": "Laghachi na {module}",
+    "comment": "Otu o si arụ ọrụ",
+    "regle_temps": "Ajụjụ ọ bụla nwere oge a kara akara. Ọ bụrụ na oge agwụ, a na-agụ ya dịka enweghị azịza.",
+    "regle_correction": "Mgbe azịza ọ bụla gasịrị, ị ga-ahụ azịza ziri ezi na nkọwa ya.",
+    "regle_score": "Ajụjụ na-eweta akara naanị na nke mbụ ị zara ya.",
+    "tout_joue": "Ị gwuchaala ha niile",
+    "entrainement_texte": "Ị zaala ajụjụ niile nke modul a. Ị nwere ike ịmalite egwuregwu {entrainement}: ọ na-ewere ajụjụ ị hụlarị ma {aucun_score}.",
+    "entrainement": "omume",
+    "aucun_score": "anaghị eweta akara ọ bụla",
+    "plus_tard": "Emechaa",
+    "s_entrainer": "Mee omume"
+  },
+  "panneau_activites": {
+    "titre": "Mmemme",
+    "testez": "Nwalee ihe ị maara: enweghị ajụjụ na-eche gị. | Nwalee ihe ị maara: ajụjụ {n} na-eche gị. | Nwalee ihe ị maara: ajụjụ {n} na-eche gị.",
+    "bientot": "Ajụjụ nke modul a na-abịa n'oge na-adịghị anya.",
+    "jouer": "Gwuo egwu"
+  },
+  "panneau_concours": {
+    "titre": "Asọmpi"
+  },
+  "partie": {
+    "partie": "Egwuregwu",
+    "echec_suivante": "Enweghị ike ibu ajụjụ na-esote.",
+    "echec_reponse": "Enweghị ike ichekwa azịza gị.",
+    "introuvable": "Ahụghị egwuregwu a.",
+    "epreuve_sur": "Ajụjụ {rang} n'ime {sur}",
+    "entrainement": "Omume, enweghị akara",
+    "reprise": "Ajụjụ gara aga enweghị azịza: a gụrụ ya otu ahụ.",
+    "voir_bilan": "Hụ nchịkọta",
+    "suivante": "Ajụjụ na-esote"
+  },
+  "podium": {
+    "titre": "Ndị mmeri",
+    "alt_photo": "Foto nọ n'ọnọdụ {rang}",
+    "jury": "Ndị ikpe họọrọ ya",
+    "taux": "{taux} % nke duel e meriri n'ime {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Maa enyi aka",
+    "intro": "Unu na-egwu otu usoro ajụjụ, onye ọ bụla mgbe ọ chọrọ. Nsonaazụ ga-apụta mgbe unu abụọ gwuchara.",
+    "qui": "Onye ka ị ga-ama aka?",
+    "chargement_amis": "Ọ na-ebu ndị enyi gị…",
+    "aucun_ami": "Naanị enyi ka a na-ama aka, i nwebeghịkwa enyi.",
+    "trouver_membres": "Chọta ndị otu",
+    "ami_a_defier": "Enyi ị ga-ama aka",
+    "module": "Na modul ole?",
+    "comment": "Kedu ka?",
+    "lancer": "Malite ịma aka",
+    "modes": {
+      "differe": {
+        "titre": "Emechaa",
+        "detail": "onye ọ bụla na-egwu mgbe ọ chọrọ, n'ime awa 48."
+      },
+      "direct": {
+        "titre": "Na ndụ",
+        "detail": "n'otu oge, n'otu ajụjụ. Enyi gị nwere nkeji ole na ole ịnabata."
+      }
+    },
+    "echec": "Enweghị ike iziga ịma aka ahụ."
+  },
+  "regles_vote": {
+    "titre": "Kedu ka e si ekpebi ndepụta ọnọdụ?",
+    "paires": "Onye ọ bụla na-atụ vootu na-ahụ foto abụọ n'otu oge, n'amaghị onye sere ha, ma họrọ nke kacha amasị ya. Ọ naghị ahụ nke ya, ọ naghị ahụkwa otu ụzọ abụọ ugboro abụọ.",
+    "classement": "Ndepụta ọnọdụ na-eso ọnụ ọgụgụ duel foto ọ bụla meriri. A na-etinye foto e gosiri ntakịrị n'azụ ndị ọzọ, n'enweghị ọnọdụ mmeri.",
+    "exclus": "A naghị agụ: vootu nke akaụntụ e mepụtara mgbe ntuli aka mepere, nke akaụntụ adreesị ya akwadoghị ma ọ bụ nke a kwụsịrị, ma ọ bụ vootu e nyere n'ime ihe na-erughị otu sekọnd mgbe e gosiri foto abụọ ahụ.",
+    "decompte": "A naghị egosi ọnụ ọgụgụ ọ bụla tupu mmechi: nke gị ma ọ bụ nke ndị ọzọ."
+  },
+  "reponse_carte": {
+    "ou_liste": "Ma ọ bụ họrọ na ndepụta",
+    "selectionnez": "Họrọ mba",
+    "vous_avez_designe": "ị họọrọ",
+    "votre_choix": "Nhọrọ gị:",
+    "touchez": "Metụ otu mba na maapụ.",
+    "bulle_attendu": "Mba a tụrụ anya ya",
+    "bulle_close": "Ajụjụ emechiri",
+    "bulle_toucher": "Metụ ka ị họrọ"
+  },
+  "reponse_ordre": {
+    "consigne": "Dọkpụrụ ihe ndị ahụ, ma ọ bụ jiri akụ dị n'ahịrị ọ bụla.",
+    "monter": "Bulie {texte} elu",
+    "descendre": "Wedata {texte}",
+    "valider": "Kwado usoro a"
+  },
+  "reponse_paires": {
+    "vous": "(gị: {texte})",
+    "consigne": "Metụ otu ihe n'aka ekpe, wee metụ nke dabara ya n'aka nri. Metụ ụzọ abụọ ka ị kewaa ha.",
+    "elements": "Ihe a ga-ejikọ",
+    "correspondants": "Ndị dabara",
+    "compte": "{n} / {total} ụzọ abụọ",
+    "valider": "Kwado ụzọ abụọ ndị a"
+  },
+  "resultats_defi": {
+    "defi": "Ịma aka",
+    "titre_jour": "Ịma aka nke {jour}",
+    "titre_semaine": "Ịma aka nke izu {jour}",
+    "duree_min": "{m} nkeji {s}",
+    "echec_lancement": "Enweghị ike ịmalite ịma aka ahụ.",
+    "introuvable": "Ahụghị ịma aka a.",
+    "participants": "enweghị onye sonyere | onye {nb} sonyere | mmadụ {nb} sonyere",
+    "se_termine": "ọ ga-agwụ n'ime {duree}",
+    "votre_resultat": "Nsonaazụ gị: {resultat} n'ime {duree}, n'etiti onye {n} sonyere. | Nsonaazụ gị: {resultat} n'ime {duree}, n'etiti onye {n} sonyere. | Nsonaazụ gị: {resultat} n'ime {duree}, n'etiti mmadụ {n} sonyere.",
+    "classement": "Ndepụta ọnọdụ ịma aka",
+    "personne": "Ọ dịbeghị onye mechara ịma aka a."
+  },
+  "resume_joueur": {
+    "score_total": "Akara niile",
+    "saison": "Oge asọmpi",
+    "rang_saison": "Ọnọdụ n'oge asọmpi",
+    "jours_suite": "Ụbọchị n'usoro",
+    "vous_jouez_pour": "Ị na-egwuru {pays}.",
+    "gain_fige": "Ihe ị nwetaralarị na-anọgide na mba ị nọ mgbe ahụ.",
+    "aucun_pays": "Profaịlụ gị egosighị mba ọ bụla: ị naghị egwuru mba ọ bụla na Championship.",
+    "completer_profil": "Mezue profaịlụ m",
+    "aucune_saison": "Enweghị oge asọmpi na-aga: akara gị na-agbakwunye na mkpokọta gị, n'enweghị ndepụta ọnọdụ."
+  },
+  "signaler_epreuve": {
+    "titre": "Kọọ ajụjụ a",
+    "signalee": "A kọọla ajụjụ ahụ",
+    "merci": "Daalụ. Ndị otu anyị ga-enyocha ajụjụ a.",
+    "motifs": {
+      "reponse_erronee": "Azịza a sịrị na ọ ziri ezi ezighi ezi",
+      "enonce_ambigu": "Ajụjụ ahụ edoghị anya ma ọ bụ e deghị ya nke ọma",
+      "contenu_deplace": "Ọdịnaya ahụ ekwesịghị ekwesị",
+      "autre": "Ọzọ"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "A kọọla foto ahụ",
+    "titre": "Kọọ foto a",
+    "signalee": "A kọọla ya",
+    "motifs": {
+      "inapproprie": "Ọdịnaya na-awụ akpata oyi ma ọ bụ na-ekwesịghị ekwesị",
+      "mineur": "Ọ na-egosi nwata a pụrụ ịmata",
+      "hors_sujet": "Ọ metụtaghị isiokwu",
+      "plagiat": "Foto ahụ abụghị nke onye tinyere ya",
+      "autre": "Ihe ọzọ kpatara ya"
+    }
+  },
+  "signalement": {
+    "echec": "Enweghị ike iziga mkpesa ahụ."
+  },
+  "tableau_classement": {
+    "vide": "Ọ dịbeghị onye nwere akara ebe a.",
+    "vous": "(gị)"
+  }
+}

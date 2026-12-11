@@ -51,7 +51,7 @@
         <button
           v-if="entree.sousEntrees"
           type="button"
-          class="mr-1 hidden size-9 shrink-0 place-items-center rounded-lg transition hover:text-af-chocolat lg:grid"
+          class="me-1 hidden size-9 shrink-0 place-items-center rounded-lg transition hover:text-af-chocolat lg:grid"
           :class="estActive(entree) ? 'text-af-chocolat' : 'text-af-atone'"
           :aria-expanded="estDeplie(entree)"
           :aria-controls="`af-sous-nav-${identifiant(entree)}`"
@@ -80,11 +80,11 @@
         <div class="min-h-0 overflow-hidden">
           <!-- 28 px = 16 de marge interne du lien + la moitié de l'icône de
                24 px : le filet tombe pile sous le centre de l'icône. -->
-          <ul class="mt-0.5 mb-2 ml-7 flex flex-col gap-0.5 border-l border-af-chocolat/20 pr-2">
+          <ul class="mt-0.5 mb-2 ms-7 flex flex-col gap-0.5 border-s border-af-chocolat/20 pe-2">
             <li v-for="sous in entree.sousEntrees" :key="sous.to" class="relative">
               <NuxtLink
                 :to="sous.to"
-                class="ml-2 flex items-center gap-3 rounded-lg px-3 py-1.5 text-[14px]/[1.4] transition-colors"
+                class="ms-2 flex items-center gap-3 rounded-lg px-3 py-1.5 text-[14px]/[1.4] transition-colors"
                 :class="sous.to === cibleLaPlusPrecise
                   ? 'bg-af-chocolat/[0.1] font-bold text-af-chocolat'
                   : 'text-af-corps hover:bg-af-chocolat/[0.07] hover:text-af-chocolat'"

@@ -70,7 +70,7 @@
           <!-- Expirée : on l'annonce plutôt que de laisser des boutons que le
                serveur rejetterait de toute façon. -->
           <p v-if="invitation.expiree && invitation.statut === 'en_attente'" class="mt-3 text-sm text-af-atone">
-            <font-awesome-icon :icon="['fas', 'clock']" class="w-3.5 h-3.5 mr-1" />
+            <font-awesome-icon :icon="['fas', 'clock']" class="w-3.5 h-3.5 me-1" />
             {{ t('media.page_invitations.expiree', { date: dateFormatee(invitation.expire_at) }) }}
           </p>
 

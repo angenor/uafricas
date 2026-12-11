@@ -146,7 +146,7 @@ const retourListe = () => {
 
         <button
           type="button"
-          class="min-w-0 flex-1 text-left"
+          class="min-w-0 flex-1 text-start"
           :aria-expanded="ouvert"
           @click="amiSelectionne ? undefined : basculer()"
         >
@@ -231,7 +231,7 @@ const retourListe = () => {
                 v-model="recherche"
                 type="search"
                 :placeholder="t('social.messagerie.rechercher')"
-                class="h-9 w-full rounded-lg bg-af-fond pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                class="h-9 w-full rounded-lg bg-af-fond pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               />
             </label>
           </div>

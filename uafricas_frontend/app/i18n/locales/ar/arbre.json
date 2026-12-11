@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "الشخص نفسه",
+    "pere": "والد {nom}",
+    "mere": "والدة {nom}",
+    "enfant": "ابن/ابنة {nom}",
+    "grand_pere": "جد {nom}",
+    "grand_mere": "جدة {nom}",
+    "petit_enfant": "حفيد/حفيدة {nom}",
+    "arriere_grand_pere": "جد والد {nom}",
+    "arriere_grand_mere": "جدة والد {nom}",
+    "arriere_petit_enfant": "ابن حفيد {nom}",
+    "frere": "أخ {nom}",
+    "soeur": "أخت {nom}",
+    "oncle": "عم/خال {nom}",
+    "tante": "عمة/خالة {nom}",
+    "neveu": "ابن أخ/أخت {nom}",
+    "niece": "ابنة أخ/أخت {nom}",
+    "grand_oncle": "عم/خال والد {nom}",
+    "grand_tante": "عمة/خالة والد {nom}",
+    "petit_neveu": "حفيد/حفيدة أخ أو أخت {nom}",
+    "cousin": "ابن عم/خال {nom}",
+    "cousine": "ابنة عم/خال {nom}",
+    "cousin_degre": "ابن عم/خال من الدرجة {degre} لـ {nom}",
+    "cousine_degre": "ابنة عم/خال من الدرجة {degre} لـ {nom}",
+    "ancetre": "سلف {nom} ({n} أجيال)",
+    "descendant": "من ذرية {nom} ({n} أجيال)"
+  },
+  "incompletude": {
+    "parents_manquants": "الوالدان غير مسجلين",
+    "parent_manquant": "أحد الوالدين غير مسجل",
+    "mere_manquante": "الأم غير مسجلة",
+    "pere_manquant": "الأب غير مسجل"
+  },
+  "assistant": {
+    "vous": "أنت",
+    "cette_personne": "هذا الشخص",
+    "non_passer": "لا، تخطٍّ",
+    "je_ne_sais_pas": "لا أعرف",
+    "a_rejoint": "انضم {nom} إلى الشجرة.",
+    "idle": "حسنًا جدًا. انقر على شخص في الشجرة لإثراء بياناته.",
+    "fin": "أحسنت، شجرتك تتشكّل! 🌳 يمكنك الآن إثراؤها بحرية بالنقر مباشرة على الأشخاص في الشجرة.",
+    "phases": {
+      "moi": "أنت",
+      "parents": "والداك",
+      "ascendants": "أسلافك",
+      "enfants": "أبناؤك",
+      "descendants": "أحفادك",
+      "fin": "انتهى"
+    },
+    "menu": {
+      "parent": "أحد الوالدين",
+      "enfant": "ابن أو ابنة",
+      "conjoint": "زوج أو زوجة",
+      "fin": "لا، هذا كل شيء"
+    },
+    "actions": {
+      "parent": "إضافة أحد الوالدين",
+      "enfant": "إضافة ابن أو ابنة",
+      "conjoint": "إضافة زوج أو زوجة"
+    },
+    "questions": {
+      "moi": "مرحبًا! لنبنِ شجرتك معًا. للبدء، حدّثنا عن نفسك: ما اسمك؟",
+      "pere": "من هو والد {nom}؟",
+      "mere": "ومن هي والدة {nom}؟",
+      "asc_gate": "هل تريد إدخال والدَي {nom}؟",
+      "gp_pere": "من هو والد {nom}؟",
+      "gp_mere": "ووالدة {nom}؟",
+      "enfants_gate": "هل لديك أبناء يا {nom}؟",
+      "premier_enfant": "حدّثنا عن طفلك الأول.",
+      "cet_enfant": "حدّثنا عن هذا الطفل.",
+      "enfants_encore": "هل لديك طفل آخر؟",
+      "desc_gate": "هل لدى {nom} أبناء؟",
+      "enfant_de": "حدّثنا عن أحد أبناء {nom}.",
+      "desc_encore": "هل لدى {nom} طفل آخر؟",
+      "ctx_menu": "ماذا تريد أن تضيف إلى {nom}؟",
+      "ctx_parent": "من هو أحد والدَي {nom}؟",
+      "ctx_conjoint": "من هو زوج أو زوجة {nom}؟",
+      "ctx_encore": "هل تريد إضافة شيء آخر إلى {nom}؟"
+    },
+    "erreurs": {
+      "boucle": "سيُنشئ هذا الرابط حلقة في الشجرة (لا يمكن لشخص أن يكون سلفًا لنفسه).",
+      "lien_existant": "يوجد رابط من هذا النوع بين هذين الشخصين بالفعل.",
+      "creation_lien": "حدث خطأ أثناء إنشاء الرابط.",
+      "creation_personne": "حدث خطأ أثناء إنشاء الشخص.",
+      "connexion": "انقطع الاتصال. أعد المحاولة."
+    },
+    "titre": "مساعد الشجرة",
+    "recommencer": "البدء من جديد",
+    "confirmer_recommencer": "إعادة بدء المحادثة؟ سيبقى الأشخاص الذين أُضيفوا في الشجرة.",
+    "invite_clic": "انقر على شخص في الشجرة لإثراء بياناته.",
+    "voir_mon_arbre": "عرض شجرتي"
+  },
+  "genre": {
+    "homme": "ذكر",
+    "femme": "أنثى",
+    "autre": "آخر",
+    "non_precise": "غير محدد",
+    "masculin": "مذكر",
+    "feminin": "مؤنث",
+    "ne_souhaite_pas": "لا أرغب في التحديد"
+  },
+  "formulaire": {
+    "nom_obligatoire": "الاسم إلزامي.",
+    "annee_invalide": "سنة الميلاد غير صالحة.",
+    "prenoms": "الاسم (الأسماء) الأول",
+    "nom_requis": "الاسم *",
+    "annee_naiss_courte": "سنة الميلاد",
+    "lieu_naiss_courte": "مكان الميلاد",
+    "personne_decedee": "شخص متوفى",
+    "annee_invalide_courte": "سنة غير صالحة",
+    "nom": "الاسم",
+    "nom_famille": "اسم العائلة",
+    "prenoms_label": "الأسماء الأولى",
+    "prenoms_optionnel": "الأسماء الأولى (اختياري)",
+    "genre": "الجنس",
+    "annee_naissance": "سنة الميلاد",
+    "annee_exemple": "مثال: 1920",
+    "lieu_naissance": "مكان الميلاد",
+    "lieu_exemple": "مثال: داكار، السنغال",
+    "statut": "الحالة",
+    "en_vie": "على قيد الحياة",
+    "decede": "متوفى",
+    "enregistrer_modifications": "حفظ التعديلات",
+    "ajouter_personne": "إضافة الشخص"
+  },
+  "lecture_seule": {
+    "bandeau": "شجرة {nom}، للقراءة فقط"
+  },
+  "permission": {
+    "edition": "تعديل",
+    "lecture_seule": "قراءة فقط"
+  },
+  "invitation": {
+    "invite": "يدعوك {nom} إلى التعاون",
+    "permission": "الصلاحية: {permission}",
+    "accepter": "قبول",
+    "refuser": "رفض"
+  },
+  "personne": {
+    "ne_en": "وُلد في {annee}",
+    "decede_en": "توفي في {annee}",
+    "ne_abrege": "و. {annee}"
+  },
+  "modes": {
+    "complet": "عرض كامل",
+    "ascendant": "الأسلاف",
+    "descendant": "الذرية"
+  },
+  "barre_outils": {
+    "branches_a_completer": "فرع يحتاج إلى استكمال | فرع يحتاج إلى استكمال | فروع تحتاج إلى استكمال"
+  },
+  "decouverte": {
+    "sous_titre": "ابنِ إرثك العائلي واحفظه وانقله",
+    "intro": "يضيع تاريخ عائلاتنا أحيانًا بفعل الزمن والمسافات والهجرات. يساعدك {marque} على إعادة بناء شجرة عائلتك الأفريقية أو المنحدرة من أصل أفريقي، وعلى {memoire}، ونقل إرثك إلى الأجيال القادمة، معًا وفي إطار العائلة.",
+    "intro_memoire": "حفظ ذاكرة ذويك",
+    "ce_que_vous_pouvez": "ما يمكنك فعله",
+    "outils": "الأدوات المتاحة لك",
+    "objectif_titre": "هدفنا",
+    "objectif": "حفظ ذاكرة العائلات الأفريقية والمنحدرة من أصل أفريقي، وإعادة وصل السلالات التي فرّقها التاريخ والهجرات، وتوطيد الروابط بين الأجيال.",
+    "fonctions": {
+      "construire_titre": "ابنِ شجرتك",
+      "construire_texte": "ابنِ شجرة عائلتك مع أفراد أسرتك وصِل بين الأجيال يدًا بيد.",
+      "photos_titre": "أضف صورًا",
+      "photos_texte": "امنح ذويك وجهًا بإرفاق صورة لكل فرد في الشجرة.",
+      "correspondances_titre": "اعثر على التطابقات",
+      "correspondances_texte": "اكتشف أعضاء آخرين تتقاطع شجرتهم مع شجرتك وأكّدوا معًا التطابقات بينكم."
+    },
+    "outils_liste": {
+      "interactif": "شجرة تفاعلية",
+      "photos": "الصور",
+      "validation": "تأكيد تشاركي"
+    },
+    "ce_que_vous_pouvez_y": "ما يمكنك فعله هنا",
+    "compris": "فهمت"
+  },
+  "mon_arbre": "شجرتي",
+  "votre_arbre": "شجرتك",
+  "autre_arbre": "شجرة أخرى",
+  "suggestion": {
+    "rejeter": "رفض",
+    "attente_autre": "في انتظار تأكيد العضو الآخر",
+    "criteres": {
+      "nom_identique": "اسم مطابق",
+      "nom_similaire": "اسم مشابه",
+      "meme_lieu": "المكان نفسه",
+      "lieu_proche": "مكان قريب",
+      "dates_compatibles": "تواريخ متوافقة",
+      "meme_genre": "الجنس نفسه"
+    },
+    "statuts": {
+      "en_attente": "قيد الانتظار",
+      "confirmee_de_mon_cote": "مؤكد من جهتك",
+      "confirmee": "مؤكد من الطرفين",
+      "rejetee": "مرفوض"
+    }
+  },
+  "lien": {
+    "pere": "الأب",
+    "mere": "الأم",
+    "parent": "أحد الوالدين",
+    "parent_non_precise": "أحد الوالدين (غير محدد)",
+    "conjoint": "الزوج/الزوجة",
+    "parent_generique": "أحد الوالدين (عام)"
+  },
+  "lien_form": {
+    "selectionner_personne": "يرجى اختيار شخص",
+    "choisir_type": "يرجى اختيار نوع الرابط",
+    "relier_avec": "ربط مع",
+    "rechercher_personne": "ابحث عن شخص…",
+    "chargement_personnes": "جارٍ تحميل الأشخاص…",
+    "aucune_personne": "لم يُعثر على أي شخص",
+    "type_lien": "نوع الرابط",
+    "creation": "جارٍ الإنشاء…",
+    "creer_lien": "إنشاء الرابط"
+  },
+  "date_inconnue": "غير معروف",
+  "panneau": {
+    "ajouter_parent_de": "إضافة أحد والدَي {nom}",
+    "ajouter_enfant_de": "إضافة ابن أو ابنة لـ {nom}",
+    "ajouter_conjoint_de": "إضافة زوج أو زوجة لـ {nom}",
+    "modifier_nom": "تعديل {nom}",
+    "fiche_personne": "بطاقة الشخص",
+    "nb_parents": "لا يوجد والدان | {n} من الوالدين | {n} من الوالدين",
+    "nb_enfants": "لا يوجد أبناء | {n} ابن | {n} أبناء",
+    "nb_conjoints": "لا يوجد أزواج | {n} زوج | {n} أزواج",
+    "voir_detail": "عرض التفاصيل الكاملة",
+    "actions": "الإجراءات",
+    "supprimer_question": "حذف {nom}؟",
+    "personne_retiree": "ستتم إزالة هذا الشخص من الشجرة.",
+    "liens_supprimes": "لن يُحذف أي رابط عائلي. | سيُحذف {n} رابط عائلي. | ستُحذف {n} روابط عائلية.",
+    "suppression": "جارٍ الحذف..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} هو والده",
+    "est_sa_mere": "{nom} هي والدته",
+    "est_son_parent": "{nom} أحد والديه",
+    "non_renseigne": "غير مُدخل",
+    "non_renseignee": "غير مُدخلة",
+    "personne_ajoutee": "تمت إضافة الشخص!",
+    "ajoute_a_arbre": "تمت إضافة {nom} إلى شجرة عائلتك.",
+    "etape": "الخطوة {n} / {total}",
+    "optionnel": "(اختياري)",
+    "quel_lien": "ما نوع الرابط؟",
+    "passer": "تخطٍّ",
+    "prefere_classique": "هل تفضّل نموذجًا تقليديًا؟",
+    "formulaire_rapide": "نموذج سريع",
+    "accroche": {
+      "ajout_parent": "لنضف أحد الوالدين إلى {nom}",
+      "ajout_enfant": "لنضف ابنًا أو ابنة إلى {nom}",
+      "nom": "ما اسم هذا الفرد من عائلتك؟",
+      "prenom_nom": "رائع! وما الاسم الأول لـ {nom}؟",
+      "prenom": "وما اسمه الأول؟",
+      "genre_nom": "لنتعرّف أكثر على {nom}…",
+      "genre": "لنتعرّف عليه أكثر…",
+      "vivant_nom": "هل لا يزال {nom} بيننا؟",
+      "vivant": "هل لا يزال هذا الشخص بيننا؟",
+      "naissance_decede_nom": "هل تعرف متى أبصر {nom} النور؟",
+      "naissance_decede": "هل تعرف متى أبصر هذا الشخص النور؟",
+      "naissance_nom": "هل تعرف متى وُلد {nom}؟",
+      "naissance": "هل تعرف متى وُلد هذا الشخص؟",
+      "lieu_nom": "وأين أبصر {nom} النور؟",
+      "lieu": "وأين أبصر النور؟",
+      "recap_nom": "إليك صورة {nom}!",
+      "recap": "إليك الملخص!"
+    },
+    "transitions": {
+      "merci_souvenir": "شكرًا على هذه الذكرى",
+      "honorons": "لنكرّم ذكراه",
+      "continuons": "لنواصل…",
+      "parfait": "ممتاز!",
+      "tres_bien": "حسنًا جدًا!",
+      "presque": "أوشكنا على الانتهاء!",
+      "encore_un_peu": "قليلًا بعد…",
+      "bientot_fini": "اقتربنا من النهاية!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: شجرة عائلتي | AfricanS",
+    "pagination": "{debut}–{fin} من {total}",
+    "aide": "ما هو Rootstree؟",
+    "ajouter_personne": "إضافة شخص",
+    "personnes_enregistrees": "لا يوجد أي شخص مسجل | {n} شخص مسجل | {n} أشخاص مسجلون",
+    "rechercher_personne": "البحث عن شخص",
+    "rechercher_placeholder": "ابحث بالاسم أو الاسم الأول…",
+    "arbre_vide": "شجرتك فارغة",
+    "arbre_vide_texte": "أضف أول شخص لتبدأ في بناء شجرة عائلتك.",
+    "ajouter_premiere": "إضافة أول شخص",
+    "mon_espace": "مساحتي",
+    "decouvertes": "الاكتشافات",
+    "nouvelle_personne": "شخص جديد"
+  },
+  "decouvertes": {
+    "erreur_chargement": "حدث خطأ أثناء تحميل الاكتشافات",
+    "erreur_confirmation": "حدث خطأ أثناء التأكيد",
+    "erreur_rejet": "حدث خطأ أثناء الرفض",
+    "titre": "اكتشافاتي",
+    "description": "استكشف التطابقات المكتشفة بين شجرتك وأشجار أعضاء آخرين في المجتمع.",
+    "vide_titre": "لا توجد تطابقات حاليًا",
+    "vide_texte": "أثرِ شجرة عائلتك بمزيد من الأشخاص والأسماء والأماكن لزيادة فرص اكتشاف روابط عائلية.",
+    "enrichir": "إثراء شجرتي",
+    "nouvelles": "اقتراحات جديدة",
+    "en_attente_autre": "في انتظار العضو الآخر",
+    "confirmees": "تطابقات مؤكدة",
+    "confirmee": "مؤكد",
+    "voir_dans_arbre": "عرض في الشجرة"
+  },
+  "fiche": {
+    "sous_titre": "بطاقة شخص من شجرتك",
+    "fiche": "البطاقة",
+    "introuvable": "الشخص غير موجود",
+    "introuvable_texte": "هذه البطاقة غير موجودة أو ليست جزءًا من شجرتك.",
+    "retour_arbre": "العودة إلى الشجرة",
+    "naissance": "الميلاد",
+    "deces": "الوفاة",
+    "confirmer_suppression": "تأكيد حذف {nom}؟",
+    "suppression_texte": "سيحذف هذا الإجراء الشخص من شجرتك مع كل الروابط العائلية المرتبطة به.",
+    "suppression_en_cours": "جارٍ الحذف…",
+    "supprimer_definitivement": "حذف نهائي",
+    "ajouter_lien": "إضافة رابط عائلي",
+    "nouveau_lien": "رابط عائلي جديد",
+    "cette_fiche": "هذه البطاقة",
+    "visualisation": "العرض المرئي",
+    "toutes_personnes": "كل الأشخاص",
+    "parents": "الوالدان",
+    "enfants": "الأبناء",
+    "conjoints": "الأزواج",
+    "enfant": "ابن/ابنة",
+    "aucun_parent": "لا يوجد والدان مسجلان",
+    "aucun_enfant": "لا يوجد أبناء مسجلون",
+    "aucun_conjoint": "لا يوجد أزواج مسجلون"
+  },
+  "visualisation": {
+    "erreur_chargement": "حدث خطأ أثناء تحميل الشجرة",
+    "erreur_creation": "حدث خطأ أثناء الإنشاء",
+    "erreur_modification": "حدث خطأ أثناء التعديل",
+    "erreur_suppression": "حدث خطأ أثناء الحذف",
+    "chargement": "جارٍ تحميل الشجرة...",
+    "vide_texte": "دع المساعد يرشدك لبنائها خطوة بخطوة.",
+    "construire_assistant": "بناء شجرتي بالمساعد",
+    "assistant": "المساعد"
+  }
+}

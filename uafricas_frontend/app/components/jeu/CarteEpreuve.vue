@@ -77,7 +77,7 @@
       <li v-for="proposition in epreuve.propositions" :key="proposition.cle">
         <button
           type="button"
-          class="flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-[16px]/[1.4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+          class="flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-start text-[16px]/[1.4] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
           :class="classesProposition(proposition.cle)"
           :disabled="verrouillee"
           :aria-pressed="choix === proposition.cle"

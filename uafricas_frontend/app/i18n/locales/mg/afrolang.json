@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Hanaiky",
+    "confirmer_refus": "Hanamafy ny fandavana",
+    "confirmer_retrait": "Hanala ny fanekenao ho mpanotrona? Tsy haseho ampahibemaso intsony ianao.",
+    "groupe_ethnique": "Foko: {nom}",
+    "recommande_par": "Natoron'i {auteur}:",
+    "refus_explication": "Tsy voatery ny antony ary {pas_transmis} amin'ilay olona nanoro anao.",
+    "refus_pas_transmis": "tsy ampitaina",
+    "refus_placeholder": "Antony anatiny (tsy voatery, ≤ 500 litera)…",
+    "refus_titre": "Handà ity tolo-kevitra ity",
+    "refuser": "Handà",
+    "retirer_consentement": "Hanala ny fanekeko",
+    "salle": "Efitrano «{titre}»",
+    "statuts": {
+      "acceptee": "Nekena: hita ampahibemaso",
+      "en_attente": "Miandry ny valinteninao",
+      "refusee": "Nolavina",
+      "retiree": "Nesorina ny fanekena"
+    }
+  },
+  "accueil": {
+    "administrateurs": "Tsy misy mpitantana | mpitantana {n} | mpitantana {n}",
+    "aide": "Inona no atao hoe Afrolang?",
+    "aucun_cours_prive": "Tsy misy lesona manokana ato amin'ity efitrano ity.",
+    "chargement_cours_prives": "Eo am-pakana ireo lesona manokana…",
+    "code_incorrect": "Diso ny kaody.",
+    "confirmer_suppression_privee": "Hamafa tanteraka ity efitrano manokana ity? Hofaranana ny fivoriana mandeha.",
+    "details_salle": "Antsipirian'ny efitrano",
+    "echec_modification": "Tsy nahomby ny fanovana.",
+    "echec_suppression": "Tsy nahomby ny famafana.",
+    "erreur_reseau": "Hadisoana amin'ny tambajotra, azafady andramo indray.",
+    "format_code_invalide": "Endrika tsy manan-kery (litera 4 hatramin'ny 16, litera/isa/{caracteres}).",
+    "intro": "Mianara fiteny afrikanina na afro-taranaka lavitra any, ary mihaona amin'ireo miteny azy. Toerana fihaonana amin'ny horonan-tsary misokatra ny efitrano tsirairay; voaaro amin'ny kaody omen'ny mpanoratra azy ireo lesona manokana ao.",
+    "masquer_message": "Hanafina ny hafatra",
+    "meta_description": "Fantaro ireo efitrano Afrolang: fihaonana amin'ny horonan-tsary natokana hianarana fiteny afrikanina. Wolof, Swahili, Lingala sy maro hafa.",
+    "moderateurs": "mpandrindra {n} | mpandrindra {n} | mpandrindra {n}",
+    "navigation_impossible": "Tsy afaka mivezivezy",
+    "nouveau_code": "Kaody miafina vaovao",
+    "nouveau_code_aide": "Litera 4 hatramin'ny 16 (litera, isa na {caracteres}).",
+    "nouveau_code_placeholder": "kaodyVaovao!",
+    "ouverture_impossible": "Tsy afaka nosokafana ny efitrano manokanao.",
+    "page_precedente": "Pejy teo aloha",
+    "page_suivante": "Pejy manaraka",
+    "pagination": "Fizarana pejin'ireo efitrano",
+    "privee_creee": "Voaforona ny efitrano manokana",
+    "proposer": "Hanolotra efitrano",
+    "recherche_placeholder": "Efitrano, fiteny…",
+    "reinitialiser_filtres": "Hamerina amin'ny laoniny ny sivana",
+    "salle_fermee_admin": "Efitrano nakaton'ny fitantanana",
+    "stats_cours_prives": "Lesona manokana",
+    "stats_sessions_en_cours": "Fivoriana mandeha",
+    "titre_page": "Efitrano Afrolang - AfricanS",
+    "trop_tentatives": "Be loatra ny andrana, andramo indray afaka minitra vitsivitsy.",
+    "vide_filtre_texte": "Andramo fiteny hafa, faritra hafa, na manomboka indray hatrany am-boalohany.",
+    "vide_filtre_titre": "Tsy misy efitrano mifanaraka amin'ny fepetranao",
+    "vide_texte": "Atolory ny efitrano voalohany ho an'ny fiteny tianao ho velona.",
+    "vide_titre": "Mbola tsy misy efitrano aloha"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: mpitantana efitrano",
+    "titre": "Mpitantana ny efitrano"
+  },
+  "decouverte": {
+    "compris": "Azoko",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Mandraisa anjara amin'ny atrikasa fifampiresahana mivantana ary mitadiava mpanotrona hampandroso anao.",
+        "titre": "Atrikasa sy fanotronana"
+      },
+      "propres_salles": {
+        "texte": "Manolora efitrano ho an'ny besinimaro na mamorona efitrano manokana voaaro amin'ny kaody ho an'ny vondronao.",
+        "titre": "Ny efitranonao manokana"
+      },
+      "ressources": {
+        "texte": "Hitanao ao ny abidy, rakibolana ary ireo antontan-taratasy, horonan-tsary sy rohy zaraina ao amin'ny efitrano tsirairay.",
+        "titre": "Loharano isaky ny fiteny"
+      },
+      "salles": {
+        "texte": "Manatevena efitrano fihaonana amin'ny horonan-tsary isaky ny fiteny sy isaky ny faritra mba hiasa miaraka amin'ireo tompon-tenin'ny fiteny.",
+        "titre": "Efitrano fiteny mivantana"
+      }
+    },
+    "intro": "Fiteny afrikanina sy afro-taranaka maro no manjavona tsikelikely, ary miala aminy ireo taranaka vaovao. {marque} dia toerana an-tserasera iarahana mampivondrona ireo tompon-tenin'ny fiteny, mpianatra, mpampianatra, mpikaroka ary mpikambana ao amin'ny diaspora mba {mission}, miaraka.",
+    "intro_mission": "hianatra sy hampita ary hamonjy ireo fiteny ireo",
+    "objectif_texte": "Hiaro sy hamelona indray ny fiteny afrikanina, hahatonga ny fianarana azy ho azon'ny rehetra, ary hanamafy ny fifandraisana ara-kolontsaina eo amin'i Afrika sy ny diasporany.",
+    "objectif_titre": "Ny tanjonay",
+    "outils": {
+      "chat": "Resaka mivantana",
+      "reactions": "Fihetseham-po mivantana",
+      "ressources": "Loharano zaraina",
+      "tableau_blanc": "Solaitra fotsy ifandraisana",
+      "visio": "Fihaonana amin'ny horonan-tsary"
+    },
+    "outils_titre": "Ireo fitaovana ho anao",
+    "que_faire": "Izay azonao atao ao",
+    "sous_titre": "Hiaro sy hampita ary hamelona indray ny fitenintsika"
+  },
+  "duree": {
+    "heures": "{h} ora",
+    "heures_minutes": "{h} ora {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Nisy hadisoana tamin'ny fanekena",
+    "accorder_permission": "Tsy afaka nomena ny alalana.",
+    "ajout_lien": "Nisy hadisoana tamin'ny fanampiana ny rohy",
+    "ajout_video": "Nisy hadisoana tamin'ny fanampiana ny horonan-tsary",
+    "archivage": "Nisy hadisoana tamin'ny fanatobiana",
+    "chargement": "Nisy hadisoana tamin'ny fakana",
+    "chargement_groupes": "Nisy hadisoana tamin'ny fakana ireo foko",
+    "chargement_ressources": "Nisy hadisoana tamin'ny fakana ireo loharano",
+    "chargement_salles": "Nisy hadisoana tamin'ny fakana ireo efitrano",
+    "chargement_salles_privees": "Nisy hadisoana tamin'ny fakana ireo efitrano manokana",
+    "charger_permissions_tableau": "Tsy afaka nalaina ny alalana amin'ny solaitra fotsy.",
+    "code_incorrect": "Diso ny kaody",
+    "conflit_proposition": "Fifandonana: efa misy efitrano na tolo-kevitra ho an'ity foko ity.",
+    "couper_micro": "Tsy afaka novonoina ity mikrô ity.",
+    "couper_micros": "Tsy afaka novonoina ireo mikrô.",
+    "creation_salle_privee": "Nisy hadisoana tamin'ny famoronana ny efitrano manokana",
+    "creation_session": "Nisy hadisoana tamin'ny famoronana ny fivoriana",
+    "demarrage_livestream": "Nisy hadisoana tamin'ny fanombohana ny livestream",
+    "demarrage_session": "Nisy hadisoana tamin'ny fanombohana ny fivoriana",
+    "echec_mise_en_evidence": "Tsy nahomby ny fampisongadinana.",
+    "envoi": "Nisy hadisoana tamin'ny fandefasana",
+    "envoi_document": "Nisy hadisoana tamin'ny fandefasana ny antontan-taratasy",
+    "generation_jeton": "Nisy hadisoana tamin'ny famoronana ny famantarana",
+    "generique": "Hadisoana",
+    "inconnue": "Hadisoana tsy fantatra",
+    "mettre_en_evidence": "Tsy afaka nampisongadina.",
+    "modification_code": "Nisy hadisoana tamin'ny fanovana ny kaody",
+    "proposition_decidee": "Efa nisy fanapahan-kevitra ity tolo-kevitra ity ka tsy azo esorina intsony.",
+    "recommandation": "Nisy hadisoana tamin'ny fanoroana",
+    "refus": "Nisy hadisoana tamin'ny fandavana",
+    "reseau": "Hadisoana amin'ny tambajotra",
+    "retirer_mise_en_evidence": "Tsy afaka nesorina ny fampisongadinana.",
+    "retirer_moderation": "Tsy afaka nesorina ny fandrindrana.",
+    "retirer_permission": "Tsy afaka nesorina ny alalana.",
+    "retrait": "Nisy hadisoana tamin'ny fanesorana",
+    "salle_introuvable": "Tsy hita ny efitrano",
+    "salle_privee_archivee": "Natobina ity efitrano manokana ity",
+    "salle_privee_existante": "Efa misy ny efitrano manokana",
+    "salle_privee_introuvable": "Tsy hita ny efitrano manokana",
+    "session_introuvable": "Tsy hita ny fivoriana",
+    "soumission": "Nisy hadisoana tamin'ny fanolorana",
+    "suppression": "Nisy hadisoana tamin'ny famafana",
+    "trop_rejets": "Be loatra ny tolo-kevitra nolavina vao haingana. Andramo indray afaka andro vitsivitsy.",
+    "trop_tentatives": "Be loatra ny andrana, azafady miandrasa minitra vitsivitsy",
+    "verification_code": "Nisy hadisoana tamin'ny fanamarinana ny kaody"
+  },
+  "filtres": {
+    "appliquer": "Hampihatra ny sivana",
+    "langues": "Fiteny",
+    "resultats": "efitrano {n} amin'ny {total} | efitrano {n} amin'ny {total} | efitrano {n} amin'ny {total}",
+    "resultats_court": "Valiny",
+    "resultats_filtres": "Valiny voasivana",
+    "statistiques": "Antontan'isa",
+    "territoire_origine": "Faritra niaviana",
+    "territoires_origine": "Faritra niaviana",
+    "titre": "Sivana",
+    "total_salles": "Efitrano rehetra",
+    "tous_territoires": "Faritra rehetra",
+    "toutes_langues": "Fiteny rehetra",
+    "zones": {
+      "afrique": "Afrika",
+      "hors_afrique": "Ivelan'i Afrika",
+      "tout": "Eran-tany"
+    }
+  },
+  "hero": {
+    "badge": "Mianara fiteny afrikanina mivantana",
+    "salles_actives": "Efitrano mavitrika",
+    "sessions_en_direct": "Fivoriana mivantana",
+    "sous_titre": "Manatevena fivoriana amin'ny horonan-tsary natokana hianarana fiteny afrikanina",
+    "titre": "Efitrano Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Tsy nahazo alalana: azafady, ampidiro ny kaody miafina avy amin'ny lisitry ny efitrano manokana.",
+    "archivee": "Natobina ity efitrano manokana ity.",
+    "connexion": "Eo am-pidirana ao amin'ny efitrano manokana…",
+    "erreur_connexion": "Nisy hadisoana tamin'ny fidirana.",
+    "impossible_rejoindre": "Tsy afaka niditra tao amin'ny efitrano manokana.",
+    "indisponible": "Tsy misy ny efitrano manokana",
+    "session_introuvable": "Tsy hita ny fivoriana taorian'ny fanombohana.",
+    "titre_page": "Efitrano manokana Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Kaody miafina:",
+    "connexion": "Eo am-pidirana amin'ny livestream…",
+    "creer_privee_titre": "Hamorona efitrano manokana avy amin'ity efitrano ho an'ny besinimaro ity",
+    "echec_creation": "Tsy nahomby ny famoronana, azafady andramo indray.",
+    "impossible_demarrer": "Tsy afaka nanomboka na niditra tao amin'ny livestream.",
+    "indisponible": "Tsy misy ny livestream",
+    "notez_le": "Soraty izy, satria tsy haseho intsony mihitsy.",
+    "privee_creee": "Voaforona ny efitrano manokana!",
+    "retour_salles": "Hiverina amin'ireo efitrano",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Tafiditra",
+    "roles": {
+      "moderateur": "Mpandrindra",
+      "observateur": "Mpandinika",
+      "participant": "Mpandray anjara"
+    }
+  },
+  "proposer": {
+    "aucune": "Mbola tsy misy tolo-kevitra aloha.",
+    "onglet_mes_propositions": "Ny tolo-keviko",
+    "onglet_soumettre": "Hanolotra",
+    "soumettre": "Hanolotra ny tolo-kevitra",
+    "sous_titre": "Ho an'ny fiteny afrikanina iray sy ny fokony",
+    "statuts": {
+      "rejetees": "Nolavina",
+      "retirees": "Nesorina",
+      "tous": "Sata rehetra",
+      "validees": "Nankatoavina"
+    },
+    "suivi": "Fanarahana ireo natolotro",
+    "titre": "Hanolotra efitrano Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Fanehoan-kevitry ny mpitantana",
+    "confirmer_retrait": "Tena hanala ity tolo-kevitra ity ve ianao?",
+    "decidee_le": "Nanapahan-kevitra ny {date}",
+    "retrait_en_cours": "Eo am-panesorana…",
+    "soumise_le": "Natolotra ny {date}",
+    "statuts": {
+      "rejetee": "Nolavina",
+      "retiree": "Nesorina",
+      "validee": "Nankatoavina"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Kaodin'ny fiteny",
+    "code_placeholder": "Ohatra: wo",
+    "continent_autres": "Hafa",
+    "description_placeholder": "Ampahafantaro fohifohy ilay efitrano kasaina…",
+    "echec": "Tsy nahomby ny fanolorana. Hamarino ireo saha ary andramo indray.",
+    "examen": "Hodinihin'ny mpitantana iray amin'ny sehatra ny tolo-kevitrao.",
+    "groupe_aide": "Lisitra tsy feno: raha tsy ao ny fokonao, safidio ny «Hafa» ary soraty ny anarany.",
+    "groupe_autre": "Hafa (lazao)…",
+    "groupe_libre": "Anaran'ny foko",
+    "groupe_libre_placeholder": "Ohatra: Bassa, Sérère, Kreôla haitiana…",
+    "groupe_selectionner": "Hisafidy foko",
+    "justification": "Fanazavana",
+    "justification_placeholder": "Nahoana no ho ilaina ity efitrano ity? Iza no kendrena?",
+    "langue_placeholder": "Ohatra: Wolof",
+    "succes": "Voalefa soa aman-tsara ny tolo-kevitra. Hamaly anao tsy ho ela ny mpitantana iray.",
+    "territoire_recherche": "Hikaroka faritra…",
+    "territoires_aide": "Misafidiana faritra iray farafahakeliny itenenana ilay fiteny, anisan'izany ny any ivelan'i Afrika (diaspora, kreôla, fiteny afro-taranaka).",
+    "territoires_aucun": "Tsy misy faritra mifanaraka amin'ny fikarohanao.",
+    "territoires_chargement": "Eo am-pakana ireo faritra…",
+    "territoires_selectionnes": "{n} voafidy | {n} voafidy | {n} voafidy",
+    "titre_placeholder": "Ohatra: Andao hianatra wolof miaraka"
+  },
+  "redirection": {
+    "ouverture_livestream": "Eo am-panokafana ny livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Handray anjara",
+    "description": "Famaritana (tsy voatery)",
+    "fichier": "Rakitra (PDF, DOC, DOCX, ODT, 20 Mo farafahabetsany)",
+    "fichier_trop_gros": "Mihoatra ny 20 Mo ny rakitra.",
+    "membre_id": "ID-n'ny mpikambana atoro (UUID)",
+    "membre_recherche_a_venir": "Fikarohana mpampiasa, hampidirina amin'ny dikan-teny manaraka.",
+    "motif": "Antony anoroana (≥ 20 litera)",
+    "motif_compteur": "{n}/2000 (min 20)",
+    "titre": "Hanome loharano",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "Tsy maintsy manomboka amin'ny https:// ny URL",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube tsy manan-kery"
+  },
+  "ressources": {
+    "confirmer_suppression": "Hamafa tanteraka ny «{titre}»?",
+    "filtres": {
+      "accompagnateurs": "Mpanotrona",
+      "documents": "Antontan-taratasy",
+      "liens": "Rohy",
+      "videos": "Horonan-tsary"
+    },
+    "panneau": {
+      "acces_prive_requis": "Ilaina ny fidirana ao amin'ny efitrano manokana.",
+      "ajouter": "Hanampy loharano",
+      "aucune": "Mbola tsy misy loharano nomena aloha.",
+      "connexion_requise": "Midira mba handray anjara.",
+      "salle_gelee": "Efitrano nampiatoin'ny fitantanana, naato ny fandraisana anjara.",
+      "sous_titre": "Rakibolana, abidy, voambolana, fanononana, lesona, horonan-tsary, sns.",
+      "titre": "Loharano ilaina hianarana ny fiteny, nampian'ny vondrom-piarahamonina."
+    },
+    "statuts": {
+      "acceptee": "Nekena",
+      "refusee": "Nolavina",
+      "retiree": "Nesorina"
+    },
+    "taille": {
+      "ko": "{n} Ko",
+      "mo": "{n} Mo",
+      "octets": "{n} o"
+    },
+    "types": {
+      "accompagnateur": "Mpanotrona",
+      "document": "Antontan-taratasy",
+      "lien": "Rohy",
+      "ressource": "Loharano",
+      "video": "Horonan-tsary"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} mavitrika | {n} mavitrika | {n} mavitrika",
+    "canal_prive": "Fantsona manokana ({n})",
+    "cours": "lesona {n}",
+    "desactivee": "Efitrano najanon'ny fitantanana",
+    "description_defaut": "Efitrano fihaonana amin'ny horonan-tsary hianarana fiteny",
+    "en_direct": "{n} mivantana",
+    "territoire_origine_aria": "Faritra niaviana: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Najanon'ny fitantanana"
+  },
+  "salle_infos": {
+    "alphabet": "Abidy",
+    "code_langue": "Kaodin'ny fiteny",
+    "consulter": "Hijery",
+    "cours_prives": "Tsy misy lesona manokana | lesona manokana {n} | lesona manokana {n}",
+    "demarrer": "Hanomboka",
+    "dictionnaire": "Rakibolana",
+    "fermee_admin": "Efitrano nakaton'ny fitantanana.",
+    "groupe_ethnique": "Foko",
+    "langue_cible": "Fiteny kendrena",
+    "live_en_cours": "Live mandeha",
+    "moderateurs_attitres": "Tsy misy mpandrindra voatendry | mpandrindra voatendry {n} | mpandrindra voatendry {n}",
+    "non_demarree": "Tsy mbola nanomboka",
+    "salle": "Efitrano",
+    "salle_fermee": "Efitrano mikatona",
+    "suivre_live": "Hanaraka ny live"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Mpanoratra tsy fantatra",
+    "connexion": "Eo am-pidirana…",
+    "modifier_code": "Hanova ny kaody miafina",
+    "ouvrir": "Hanokatra ny efitrano manokako",
+    "protegee": "Voaaro amin'ny kaody miafina",
+    "supprimer": "Hamafa ny efitrano manokako",
+    "vous": "Ianao"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Litera 4 hatramin'ny 16 (litera, isa na {caracteres}). Soraty tsara: tsy haseho intsony mihitsy izy.",
+    "code_libelle": "Kaody miafina",
+    "creation": "Eo am-pamoronana…",
+    "creer": "Hamorona ny efitrano manokana",
+    "description_placeholder": "Ho an'iza ity efitrano ity, rahoviana no hihaona…",
+    "erreur_code": "Tsy maintsy misy litera 4 hatramin'ny 16 ny kaody miafina (litera, isa na {caracteres}).",
+    "erreur_description": "Tsy azo mihoatra ny litera 1000 ny famaritana.",
+    "erreur_existante": "Efa manana efitrano manokana ho an'ity efitrano ho an'ny besinimaro ity ianao.",
+    "erreur_titre": "Tsy maintsy misy litera 5 hatramin'ny 350 ny lohateny.",
+    "sous_titre": "Toerana noforoninao, azo idirana amin'ny kaody miafina.",
+    "succes": "Voaforona soa aman-tsara ny efitrano manokana!",
+    "titre": "Hamorona ny efitrano manokako",
+    "titre_aide": "Litera 5 hatramin'ny 350.",
+    "titre_libelle": "Lohatenin'ny efitrano",
+    "titre_placeholder": "Ohatra: Ny fivoriako Wolof hariva"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Kaody miafina *",
+    "code_placeholder": "Ampidiro ny kaody",
+    "code_requis": "Azafady, ampidiro ny kaody miafina.",
+    "explication": "Voaaro amin'ny kaody miafina ity efitrano ity, omen'ilay olona mitarika azy.",
+    "titre": "Hiditra ao amin'ny efitrano manokana",
+    "verification": "Eo am-panamarinana…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Nampian'i {nom}",
+    "ajouter_fichier": "+ Rakitra",
+    "ajouter_lien": "+ Rohy ivelany",
+    "aucune": "Mbola tsy misy loharano aloha.",
+    "confirmer_suppression": "Hamafa ity loharano ity?",
+    "echec_envoi": "Tsy nahomby ny fandefasana (endrika/habe/alalana)",
+    "echec_soumission": "Tsy nahomby ny fanolorana (URL tsy manan-kery?)",
+    "etats": {
+      "en_attente_validation": "Miandry fankatoavana",
+      "publiee": "Navoaka",
+      "refusee": "Nolavina"
+    },
+    "fichier": "Rakitra",
+    "fichier_aide": "Rakitra (PDF, sary, feo, horonan-tsary, 50 Mo farafahabetsany)",
+    "lien_validation": "Havoaka ny rohy rehefa nankatoavin'ny mpandrindra iray.",
+    "modale_fichier": "Hanampy rakitra",
+    "modale_lien": "Hanolotra rohy ivelany",
+    "titre": "Loharano",
+    "titre_fichier_requis": "Tsy maintsy fenoina ny lohateny sy ny rakitra",
+    "titre_url_requis": "Tsy maintsy fenoina ny lohateny sy ny URL"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Tsy misy fanehoan-kevitra: atombohy ny resaka.",
+      "chargement": "Eo am-pakana ireo fanehoan-kevitra…",
+      "envoi_impossible": "Tsy afaka nalefa, hamarino ny fifandraisanao ary andramo indray.",
+      "envoyer": "Handefa ny fanehoan-kevitra",
+      "envoyer_aide": "Handefa (Entrée): Maj+Entrée hiala andalana",
+      "fermer": "Hanidy ireo fanehoan-kevitra",
+      "nouveaux": "Tsy misy hafatra vaovao | hafatra vaovao {n} | hafatra vaovao {n}",
+      "placeholder": "Hanoratra fanehoan-kevitra…"
+    },
+    "controles": {
+      "activer_camera": "Handrehitra ny fakan-tsary",
+      "activer_micro": "Handrehitra ny mikrô",
+      "couper_camera": "Hamono ny fakan-tsary",
+      "couper_micro": "Hamono ny mikrô",
+      "partager_ecran": "Hizara ny efijery",
+      "tableau_blanc": "Solaitra fotsy"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · litera folo farafahakeliny",
+      "en_cours": "Eo am-panidiana…",
+      "explication": "Ajanona avy hatrany ho an'ny mpandray anjara rehetra ny fivoriana. Tehirizina sy ampitaina amin'ny ekipa mpandrindra ny antony.",
+      "fermer": "Hanidy ny fivoriana",
+      "motif": "Antony hanidiana *",
+      "motif_placeholder": "Lazao izay manamarina ny fanidiana.",
+      "sous_titre": "Voasoratra sy ampandrenesina ity fanapahan-kevitra ity",
+      "titre": "Hanidy ny fivoriana noho ny fanararaotana"
+    },
+    "grille": {
+      "attente": "Miandry mpandray anjara…",
+      "en_train_de_parler": "Miteny",
+      "en_vedette": "Asongadina"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Tsy misy mpandray anjara homena alalana.",
+      "aucun_micro_ouvert": "Tsy nisy mikrô nirehitra.",
+      "ce_participant": "ity mpandray anjara ity",
+      "ce_participant_majuscule": "Ity mpandray anjara ity",
+      "couper": "Hamono",
+      "couper_micro_de": "Hamono ny mikrôn'i {nom}",
+      "desactiver": "Hanajanona",
+      "erreurs": {
+        "attribution": "Nisy hadisoana tamin'ny fanomezana.",
+        "deja_moderateur": "Efa mpandrindra ny fivoriana io mpampiasa io.",
+        "echec_coupure": "Tsy nahomby ny famonoana.",
+        "echec_coupure_generale": "Tsy nahomby ny famonoana ankapobeny.",
+        "echec_nomination": "Tsy nahomby ny fanendrena.",
+        "echec_operation": "Tsy nahomby ny asa.",
+        "echec_retrait": "Tsy nahomby ny fanesorana.",
+        "irrevocable": "Avy amin'ny efitrano io andraikitra io: tsy azo esorina avy ao amin'ny fivoriana.",
+        "moderateur_requis": "Ilaina ny mpandrindra ny fivoriana.",
+        "participant_absent": "Tsy ao amin'ny fivoriana intsony ilay mpandray anjara.",
+        "permission_moderateur": "Tsy azo esorina amin'ny mpandrindra io alalana io.",
+        "rang_insuffisant_micro": "Tsy ampy ny laharana hamonoana io mikrô io.",
+        "reserve_admins": "Natokana ho an'ny mpitantana ihany.",
+        "spotlight_prive": "Tsy misy ny spotlight amin'ny fivoriana manokana."
+      },
+      "fermer": "Hanidy ny tontonana",
+      "mettre_en_evidence": "Hampisongadina",
+      "micro_coupe": "Maty ny mikrô",
+      "micros": "Mikrô",
+      "micros_coupes": "Tsy nisy mikrô novonoina. | mikrô {n} novonoina. | mikrô {n} novonoina.",
+      "mise_en_evidence": "Fampisongadinana",
+      "moderateurs_session": "Mpandrindra ny fivoriana",
+      "niveaux": {
+        "admin_plateforme": "Mpitantana ny sehatra",
+        "admin_salle": "Mpitantana ny efitrano",
+        "aucun": "Tsy mpandrindra",
+        "createur_salle_privee": "Mpamorona ny efitrano",
+        "demarreur": "Mpanomboka",
+        "moderateur_attitre": "Mpandrindra voatendry",
+        "promu_session": "Voatendry nandritra ny fivoriana"
+      },
+      "nommer": "Hanendry",
+      "nommer_titre": "Hanendry an'i {nom} ho mpandrindra ny fivoriana",
+      "panneau_aria": "Tontonana fandrindrana ny fivoriana",
+      "pas_de_micro_ouvert": "Tsy nirehitra ny mikrôn'i {nom}.",
+      "permissions_aide": "Manoratra ho azy ireo mpandrindra: ireo mpandray anjara hafa ihany no voatanisa eto.",
+      "permissions_tableau": "Alalana amin'ny solaitra fotsy",
+      "rang_insuffisant": "Tsy ampy ny laharana",
+      "retirer_titre": "Hanala ny fandrindrana nomena nandritra ny fivoriana",
+      "titre": "Fandrindrana ny fivoriana",
+      "tout_couper": "Hamono daholo",
+      "tout_couper_titre": "Mamono ny mikrôn'ny mpandray anjara rehetra, afa-tsy ireo mpandrindra",
+      "utiliser_bouton_micro": "Ampiasao ny bokotra mikrônao",
+      "vous_etes": "{niveau} ianao amin'ity fivoriana ity."
+    },
+    "passation": {
+      "attente": "Lasa any amin'ny mpanomboka ny fangatahana fandrindrana. Fisondrotana ho azy afaka {minuteur}.",
+      "moderateur_designe_anonyme": "Mpandrindra voatendry iray",
+      "question": "Vao niditra i {nom}, mpandrindra voatendry. Te hampita aminy ny fandrindrana ve ianao?",
+      "sans_reponse": "Raha tsy misy valiny, hampitaina aminy izany afaka {minuteur}.",
+      "titre": "Fifandimbiasana amin'ny fandrindrana",
+      "transmettre": "Hampita izao"
+    },
+    "reactions": {
+      "envoyer": "Handefa fihetseham-po",
+      "reagir_avec": "Hamaly amin'ny {emoji}"
+    },
+    "salle": {
+      "cette_salle": "ity efitrano ity",
+      "commentaires_aria": "Hanokatra ny toerana fanehoan-kevitra",
+      "commentaires_titre": "Haneho hevitra mivantana miaraka amin'ireo mpandray anjara",
+      "connexion_perdue": "Tapaka ny fifandraisana",
+      "deja_signale": "Efa nitatitra ity efitrano ity ianao",
+      "en_direct": "MIVANTANA",
+      "fermer_abus_aria": "Hanidy ny fivoriana noho ny fanararaotana ary hanajanona ny efitrano",
+      "fermer_abus_titre": "Hanidy noho ny fanararaotana (manajanona ny efitrano)",
+      "fermer_salle": "Hanidy ny efitrano",
+      "micro_coupe": "Novonoin'ny mpandrindra iray ny mikrônao. Azonao arehitra indray izy.",
+      "moderation": "Fandrindrana",
+      "moderation_aria": "Hanokatra ny tontonana fandrindrana",
+      "moderation_titre": "Alalana amin'ny solaitra fotsy sy fampisongadinana",
+      "participants_aria": "Haneho ireo mpandray anjara",
+      "reconnexion": "Eo am-pifandraisana indray…",
+      "redimensionner": "Sintony mba hanovana ny haben'ny solaitra fotsy",
+      "ressources_aria": "Hanokatra ny tontonan'ireo loharano nomena",
+      "ressources_contribuees": "Loharano nomena",
+      "ressources_titre": "Hizara antontan-taratasy, horonan-tsary YouTube, rohy na hanoro mpanotrona",
+      "revenir": "Hiverina any amin'ny efitrano",
+      "signalement_deja": "Efa nitatitra ity efitrano ity ianao.",
+      "signalement_merci": "Misaotra, voaray ny fitatitranao.",
+      "signaler_titre": "Hitatitra fanararaotana ato amin'ity efitrano ity",
+      "titre_defaut": "Fivoriana Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Tsy misy mpandray anjara",
+      "participants": "Mpandray anjara ({n})",
+      "session": "Fivoriana {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Hamafa daholo",
+      "fermer": "Hanidy ny solaitra fotsy",
+      "image_refusee": "Sary nolavina: endrika JPEG/PNG ihany, 2 Mo farafahabetsany.",
+      "lecture_seule": "Vakiana ihany",
+      "recadrer": "Handamina ny sary",
+      "recadrer_titre": "Handamina mba hahitana ny votoaty rehetra"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Fizarana efijery"
+    },
+    "vous_parentheses": "(ianao)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Nofoanana",
+      "en_cours": "Mivantana",
+      "planifiee": "Voalahatra",
+      "terminee": "Vita"
+    },
+    "live": "LIVE",
+    "max_participants": "Mpandray anjara {n} farafahabetsany",
+    "pic_participants": "Ambony indrindra: mpandray anjara {n}",
+    "rejoindre": "Hiditra ao amin'ny fivoriana",
+    "sans_titre": "Fivoriana tsy misy lohateny",
+    "voir_details": "Hijery ny antsipiriany",
+    "voir_resume": "Hijery ny famintinana"
+  },
+  "sessions": {
+    "aucune": "Mbola tsy misy fivoriana aloha"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Hafa",
+      "contenu_inapproprie": "Votoaty tsy mety na manafintohina",
+      "harcelement": "Fanorisorenana na fampitahorana",
+      "hors_sujet": "Tsy mifandraika amin'ny lohahevitra (tsy misy ifandraisany amin'ny fiteny)",
+      "propos_haineux": "Teny feno fankahalana na fanavakavahana",
+      "spam": "Spam / dokambarotra"
+    },
+    "texte": "Mitatitra {libelle} amin'ny ekipa mpandrindra ianao.",
+    "titre": "Hitatitra ity efitrano ity"
+  },
+  "stats": {
+    "canal_prive": "Fantsona manokana",
+    "participants": "Mpandray anjara",
+    "salles": "Efitrano",
+    "terminees": "Vita"
+  }
+}

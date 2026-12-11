@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "መለያዬ" },
+  "navigation": { "titre": "መለያዬ", "aria": "የመለያዬ ገጾች" },
+  "profil": {
+    "titre_page": "መገለጫዬ - AfricanS",
+    "voir_profil_public": "ይፋዊ መገለጫዬን አሳይ",
+    "changer_photo": "ፎቶዬን ቀይር",
+    "changer_photo_profil": "የመገለጫ ፎቶዬን ቀይር",
+    "membre_depuis": "ከ{date} ጀምሮ አባል",
+    "gerer_supports": "የሚዲያ መድረኮቼን አስተዳድር ({n})",
+    "proposer": "አቅርብ",
+    "informations": { "titre": "የግል መረጃ" },
+    "localisation": { "titre": "አካባቢ እና ምርጫዎች" },
+    "champs": {
+      "prenom": "የመጀመሪያ ስም",
+      "nom": "የአባት ስም",
+      "email": "ኢሜይል",
+      "telephone": "ስልክ",
+      "genre": "ጾታ",
+      "date_naissance": "የትውልድ ቀን",
+      "fonction": "ሥራ",
+      "biographie": "የሕይወት ታሪክ",
+      "ville": "ከተማ",
+      "localite": "አካባቢ / ሰፈር",
+      "langue_preferee": "የሚመርጡት ቋንቋ"
+    },
+    "placeholders": {
+      "fonction": "ለምሳሌ፦ ገንቢ፣ መምህር…",
+      "biographie": "ስለ ራስዎ ይንገሩን…",
+      "ville": "ለምሳሌ፦ አቢጃን፣ ዳካር…",
+      "localite": "ለምሳሌ፦ ኮኮዲ፣ ፕላቶ…"
+    },
+    "genres": { "homme": "ወንድ", "femme": "ሴት", "non_precise": "ያልተገለጸ" },
+    "langues": { "fr": "ፈረንሳይኛ", "en": "እንግሊዝኛ", "pt": "ፖርቱጋልኛ", "ar": "ዓረብኛ", "sw": "ስዋሂሊ" },
+    "etats": { "actif": "ንቁ", "bloque": "ታግዷል" },
+    "africonnect": {
+      "trouvable": "ሊገኝ የሚችል መገለጫ",
+      "visible": "መገለጫዎ ለማዛመድ ይታያል",
+      "masque": "መገለጫዎ ተደብቋል",
+      "actif": "ንቁ",
+      "inactif": "ንቁ ያልሆነ",
+      "parcours": "የሕይወት ጉዞዬ",
+      "entrees": "ምንም የጉዞ መግቢያ የለም | {n} የጉዞ መግቢያ | {n} የጉዞ መግቢያዎች",
+      "gerer": "በAfriconnect ውስጥ አስተዳድር"
+    },
+    "securite": {
+      "titre": "የመለያ ደህንነት",
+      "informations": "የመለያ መረጃ",
+      "email_verifie": "የተረጋገጠ ኢሜይል",
+      "date_inscription": "የምዝገባ ቀን",
+      "derniere_connexion": "የመጨረሻ መግቢያ",
+      "jamais": "በጭራሽ",
+      "etat_compte": "የመለያ ሁኔታ",
+      "changer_mdp": "የይለፍ ቃል ቀይር",
+      "mdp_actuel": "የአሁኑ የይለፍ ቃል",
+      "mdp_nouveau": "አዲስ የይለፍ ቃል",
+      "mdp_confirmer": "የይለፍ ቃሉን አረጋግጥ"
+    },
+    "demandes": {
+      "soumettre": "ጥያቄ አስገባ",
+      "soumettre_nouvelle": "አዲስ ጥያቄ አስገባ",
+      "en_attente": "ማጽደቅን በመጠባበቅ ላይ",
+      "validee": "ጥያቄው ጸድቋል",
+      "rejetee": "ጥያቄው ውድቅ ተደርጓል",
+      "refusee": "ጥያቄው ተቀባይነት አላገኘም",
+      "soumis_le": "{date} ገብቷል",
+      "motif_rejet": "ውድቅ የተደረገበት ምክንያት",
+      "motif_refus": "ያልተቀበለበት ምክንያት"
+    },
+    "bibliotheque": {
+      "titre": "የሰው ቤተ መጻሕፍት",
+      "aucune": "የሰው ቤተ መጻሕፍትን ለመቀላቀል እስካሁን ጥያቄ አላስገቡም።",
+      "fonction_declaree": "የተገለጸ ሥራ",
+      "specialites": "ልዩ ሙያዎች"
+    },
+    "expertise": {
+      "titre": "ባለሙያነቴ",
+      "aucune": "ባለሙያ ለመሆን እስካሁን ጥያቄ አላስገቡም።",
+      "apporter": "ባለሙያነቴን አበርክት",
+      "voir_fiche": "የባለሙያ መረጃዬን አሳይ",
+      "domaine": "መስክ",
+      "annees_experience": "የሥራ ልምድ ዓመታት"
+    },
+    "echanges": {
+      "titre": "የልውውጥ ፕሮጀክቶቼ",
+      "intro": "የተቀበሏቸውን ማመልከቻዎች ያስተዳድሩ እና ለእያንዳንዱ ፕሮጀክት የመጨረሻውን አመልካች ይምረጡ።"
+    },
+    "evenements": {
+      "titre": "ዝግጅቶቼ",
+      "intro": "ዝግጅቶችዎን ያስተዳድሩ፦ ያርትዑ፣ ይሰርዙ፣ የተመዘገቡትን ይመልከቱ እና የቀጥታ ስርጭቶችዎን ይጀምሩ።"
+    },
+    "supports": {
+      "titre": "የሚዲያ መድረኮቼ",
+      "invitations": "ግብዣዎች",
+      "intro": "የያዟቸው ቻናሎች እና ጣቢያዎች፦ የፕሮግራም ሰሌዳቸውን ይገንቡ፣ የተቀበሏቸውን ሀሳቦች እና የአቅራቢነት ጥያቄዎች ይወስኑ፣ እና ቡድንዎን ያስተዳድሩ።"
+    },
+    "menu": {
+      "aria": "የመለያዬ ክፍሎች",
+      "groupes": { "compte": "መለያዬ", "demandes": "ጥያቄዎቼ", "anime": "የማስተባብራቸው" },
+      "informations": "መረጃ",
+      "localisation": "አካባቢ",
+      "securite": "ደህንነት",
+      "bibliotheque": "ቤተ መጻሕፍት",
+      "expertise": "ባለሙያነት",
+      "africonnect": "Africonnect",
+      "mes_supports": "የሚዲያ መድረኮቼ",
+      "mes_evenements": "ዝግጅቶቼ",
+      "mes_echanges": "ልውውጦቼ",
+      "mes_points": "ነጥቦቼ"
+    }
+  },
+  "contributions": {
+    "titre_page": "አስተዋጽኦዎቼ | AfricanS",
+    "titre": "አስተዋጽኦዎቼ",
+    "sous_titre": "በAfripulse የግዛት መረጃዎች ላይ ያቀረቧቸውን ጥቆማዎች ሁኔታ ይከታተሉ",
+    "voir_territoires": "ግዛቶቹን አሳይ",
+    "decouvrir_territoires": "ግዛቶቹን ያስሱ",
+    "decompte": "{n} አስተዋጽኦ | {n} አስተዋጽኦ | {n} አስተዋጽኦዎች",
+    "decompte_filtre": "{n} አስተዋጽኦ (የተጣራ) | {n} አስተዋጽኦ (የተጣራ) | {n} አስተዋጽኦዎች (የተጣሩ)",
+    "vide": "እስካሁን ምንም አስተዋጽኦ የለም",
+    "vide_filtre": "የሚዛመድ አስተዋጽኦ የለም",
+    "vide_aide": "የግዛት መረጃን ያበልጽጉ፦ የምግብ አዘገጃጀት፣ መስህብ፣ ታዋቂ ሰው፣ ተግባራዊ ዕውቀት…",
+    "soumise_le": "{date} ገብቷል",
+    "traitee_le": "{date} ተስተናግዷል",
+    "motif": "ምክንያት:",
+    "filtres": "ማጣሪያዎች",
+    "etat": "ሁኔታ",
+    "type": "ዓይነት",
+    "tous_etats": "ሁሉም ሁኔታዎች",
+    "tous_types": "ሁሉም ዓይነቶች",
+    "comment_titre": "እንዴት ይሠራል",
+    "comment_texte": "እያንዳንዱ ጥቆማ ከመታተሙ በፊት በአስተዳዳሪ ይገመገማል። {obsolete} የሆነ አስተዋጽኦ በዚያው አካል ላይ በተደረገ ሌላ ማሻሻያ ተቀድሟል፦ ከመረጃ ገጹ እንደገና ያቅርቡት።",
+    "comment_obsolete": "ጊዜው ያለፈበት",
+    "etats": {
+      "approuvee": "ጸድቋል",
+      "refusee": "ተቀባይነት አላገኘም",
+      "obsolete": "ጊዜው ያለፈበት",
+      "obsolete_retiree": "ጊዜው ያለፈበት / የተወገደ"
+    },
+    "types_objet": {
+      "fiche_pays": "አዲስ የግዛት መረጃ",
+      "site_touristique": "የቱሪስት መስህብ",
+      "secteur_developpement": "የዕድል ዘርፍ",
+      "personnalite_connue": "ታዋቂ ሰው",
+      "savoir_pratique": "ተግባራዊ ዕውቀት",
+      "recommandation_visiteur": "ምክረ ሀሳብ",
+      "photo_visiteur": "ፎቶ",
+      "recette_culinaire": "የምግብ አዘገጃጀት"
+    },
+    "types_contribution": { "ajout": "መጨመር", "modification": "ማሻሻያ", "suppression": "መሰረዝ" }
+  },
+  "recommandations": {
+    "titre_page": "የአጃቢ ምክረ ሀሳቦች | AfricanS",
+    "fil": "ምክረ ሀሳቦች",
+    "titre": "የአጃቢነት ምክረ ሀሳቦቼ",
+    "intro": "አንዳንድ የAfrolang ክፍሎችን እንዲያጅቡ ተጠቁመዋል። እያንዳንዱን ጥቆማ ይቀበሉ ወይም አይቀበሉ።",
+    "vide": "የሚታይ ምክረ ሀሳብ የለም።",
+    "filtres": { "acceptees": "ተቀባይነት ያገኙ", "refusees": "ተቀባይነት ያላገኙ", "retirees": "የተወገዱ" }
+  }
+}

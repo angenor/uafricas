@@ -186,21 +186,21 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="px-4 py-2 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 transition-colors"
           @click="demarrer"
         >
-          <font-awesome-icon icon="play" class="mr-1" /> {{ $t('vidafrica.marquage.demarrer') }}
+          <font-awesome-icon icon="play" class="me-1" /> {{ $t('vidafrica.marquage.demarrer') }}
         </button>
         <button
           v-if="enCours"
           class="px-5 py-2.5 rounded-lg bg-custom-green text-white text-base font-semibold hover:bg-custom-green/90 transition-colors"
           @click="marquerMot"
         >
-          <font-awesome-icon icon="hand-pointer" class="mr-1" /> {{ $t('vidafrica.marquage.marquer', { mot: motCourant }) }}
+          <font-awesome-icon icon="hand-pointer" class="me-1" /> {{ $t('vidafrica.marquage.marquer', { mot: motCourant }) }}
         </button>
         <button
           v-if="termine || enCours"
           class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
           @click="recommencer"
         >
-          <font-awesome-icon icon="redo" class="mr-1" /> {{ $t('vidafrica.marquage.recommencer') }}
+          <font-awesome-icon icon="redo" class="me-1" /> {{ $t('vidafrica.marquage.recommencer') }}
         </button>
       </div>
       <div class="flex gap-2">
@@ -215,7 +215,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           class="px-4 py-2 rounded-lg bg-custom-green text-white text-sm font-medium hover:bg-custom-green/90 transition-colors"
           @click="valider"
         >
-          <font-awesome-icon icon="check" class="mr-1" /> {{ $t('vidafrica.marquage.enregistrer') }}
+          <font-awesome-icon icon="check" class="me-1" /> {{ $t('vidafrica.marquage.enregistrer') }}
         </button>
       </div>
     </div>

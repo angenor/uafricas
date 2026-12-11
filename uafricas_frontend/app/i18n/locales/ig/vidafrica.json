@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Gịnị bụ Vidafrica?",
+    "description": "Vidafrica na-asọpụrụ egwu, vidiyo egwu na fim Afrịka, karịsịa asụsụ ndị e ji mepụta ha.",
+    "filtres": "Nhọcha",
+    "langues": "Asụsụ",
+    "pagination": "Ibe nke vidiyo",
+    "recherche_placeholder": "Aha, onye egwu, fim…",
+    "titre_page": "Vidafrica: vidiyo nwere ndepụta okwu n'asụsụ Afrịka {'|'} AfricanS",
+    "total": "enweghị vidiyo | vidiyo {n} | vidiyo {n}",
+    "toutes_langues": "Asụsụ niile",
+    "vide": "Enweghị vidiyo ugbu a",
+    "vide_recherche": "Ọ dịghị vidiyo kwekọrọ n'ihe ị chọrọ"
+  },
+  "capture": {
+    "avancer_avant_couper": "Hapụ vidiyo ka ọ gaa n'ihu ntakịrị tupu ị bee ndepụta okwu ahụ.",
+    "echec_enregistrement": "Ịchekwa adaghị, nwaa ọzọ.",
+    "ici": "Tinye ndepụta okwu ebe a",
+    "jusqu_a_la_fin": "Tinye ndepụta okwu ruo na njedebe",
+    "passer": "Gafee (oghere)",
+    "passer_titre": "Enweghị mkparịta ụka ebe a: gaa n'ihu n'emepụtaghị ndepụta okwu",
+    "piste_requise": "Biko, họrọ ma ọ bụ mepụta egwu ndepụta okwu enwere ike idezi n'okpuru ka ịmalite itinye ndepụta okwu ozugbo.",
+    "raccourci_couper": "{espace} ka ị bee",
+    "raccourcis_saisie": "{entree} kwado · {echap} kagbuo",
+    "reecouter": "Gee ntị ọzọ",
+    "reecouter_titre": "Laghachi na akara ikpeazụ",
+    "saisie_placeholder": "Dee ndepụta okwu nke akụkụ gafere…",
+    "secondes": "{n} s",
+    "titre": "Ka a na-akpọ ya",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Kwado & gaa n'ihu"
+  },
+  "contribuer": {
+    "aide_direct": "Malite vidiyo, hapụ ya ka ọ kpọọ, wee bee ka ị tinye ndepụta okwu na akụkụ ọ bụla; a na-ewere oge ndị ahụ n'onwe ha.",
+    "aide_karaoke": "Ụzọ ozugbo na-emepụta ndepụta okwu n'ọkwa akụkụ. Maka mmetụta karaoke okwu n'okwu, mezie ya emesịa site na “Ide n'aka”.",
+    "aide_manuel": "Dee akụkụ ọ bụla na oge mmalite/njedebe ya, wee kaa oge okwu n'okwu akara.",
+    "ajouter_langue": "Tinye asụsụ",
+    "astuce": "Ndụmọdụ: tinye vidiyo n'ọnọdụ ziri ezi wee pịa {icone} ka ị were oge ahụ (na milisekọnd).",
+    "aucun_segment": "Enweghị akụkụ ugbu a.",
+    "aucune_piste": "Ị nyebeghị egwu ndepụta okwu maka vidiyo a.",
+    "capturer_position": "Were ọnọdụ vidiyo ugbu a",
+    "choisir_langue": "Họrọ asụsụ…",
+    "confirmer_suppression_piste": "Hichapụ egwu ndepụta okwu a?",
+    "confirmer_suppression_segment": "Hichapụ akụkụ a?",
+    "confirmer_suppression_timings": "Hichapụ oge okwu nke akụkụ a?",
+    "debut_ms": "Mmalite (ms)",
+    "erreurs": {
+      "chargement": "Njehie mbubata",
+      "chevauchement_autre": "Akụkụ a na-ezute akụkụ ọzọ.",
+      "chevauchement_existant": "Akụkụ a na-ezute akụkụ dịbu adị.",
+      "debut_fin": "Mmalite ga-adị obere karịa njedebe",
+      "generique": "Njehie",
+      "rafraichissement": "Njehie mmelite"
+    },
+    "etats": {
+      "en_attente": "Na-eche nkwado",
+      "masque": "Ezoro ezo",
+      "publie": "E bipụtala"
+    },
+    "fin_ms": "Njedebe (ms)",
+    "intro": "A ga-ebipụta egwu gị mgbe onye nchịkwa kwadoro ya; ozugbo e bipụtara ya, ị ka nwere ike idezi ya: a na-anabata mgbanwe gị ozugbo.",
+    "marquer_timings": "Kaa oge akara",
+    "marquer_titre": "Kaa oge okwu n'okwu akara",
+    "nouveau_segment": "Akụkụ ọhụrụ",
+    "pas_de_timings": "Enweghị oge okwu, pịa {icone} ka ị kaa ha akara",
+    "piste_gelee": "Egwu a abụrụla {etat}: enweghị ike idezi ya ọzọ.",
+    "remarquer": "Kaa akara ọzọ",
+    "saisie_manuelle": "Ide n'aka",
+    "segments": "akụkụ {n} | akụkụ {n} | akụkụ {n}",
+    "segments_de": "Akụkụ, {langue}",
+    "supprimer_piste": "Hichapụ egwu",
+    "supprimer_timings": "Hichapụ oge",
+    "texte_placeholder": "Ọmụmaatụ: Nnọọ na fim akụkọ a",
+    "texte_segment": "Ederede akụkụ",
+    "titre": "Nye ndepụta okwu"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Meghachi omume na vidiyo ma kesaa ndị masịrị gị na obodo gị.",
+        "titre": "Masị & kesaa"
+      },
+      "decouvrir": {
+        "texte": "Nyochaa vidiyo n'asụsụ Afrịka na nke ndị sitere n'Afrịka, nwere ndepụta okwu okwu n'okwu.",
+        "titre": "Chọpụta ọrụ nka"
+      },
+      "traduire": {
+        "texte": "Tinyekọọ ndepụta okwu n'egwu, fim na fim akụkọ ka ha dị n'asụsụ ndị ọzọ.",
+        "titre": "Sụgharịa & tinye ndepụta okwu"
+      }
+    },
+    "intro": "{marque} na-asọpụrụ egwu, vidiyo egwu na fim Afrịka, karịsịa asụsụ ndị e ji mepụta ha. Site na ndepụta okwu na ntụgharị {a_plusieurs}, ọrụ nka ndị a na-adị onye ọ bụla n'aka, ihe nketa nka anyị na-agafekwa oke ala ya.",
+    "intro_a_plusieurs": "nke ọtụtụ mmadụ mekọrọ ọnụ",
+    "objectif_texte": "Ime ka asụsụ Afrịka nwuo, ịkwalite nghọta n'etiti omenala dị iche iche, na ịkwalite ọrụ nka vidiyo na ụda nke kọntinent ahụ na ndị ya bi na mba ofesi.",
+    "objectif_titre": "Ebumnuche anyị",
+    "outils": {
+      "lecteur": "Ihe nkpọ vidiyo agbakwunyere",
+      "reactions": "Mmeghachi omume & nkesa",
+      "sous_titrage": "Ndepụta okwu e mekọrọ ọnụ"
+    },
+    "outils_titre": "Ngwaọrụ dị gị n'aka",
+    "que_faire": "Ihe ị nwere ike ime ebe a",
+    "sous_titre": "Ọrụ nka Afrịka, dị n'asụsụ anyị niile"
+  },
+  "erreurs": {
+    "authentification_requise": "Ịbanye dị mkpa"
+  },
+  "fil": {
+    "partage_quand": "E kesara ya {quand}"
+  },
+  "langues": {
+    "amharique": "Amharik",
+    "anglais": "Bekee",
+    "arabe": "Arabik",
+    "bambara": "Bambara",
+    "espagnol": "Spanish",
+    "francais": "Frenchi",
+    "haoussa": "Hausa",
+    "lingala": "Lingala",
+    "mandarin": "Mandarin",
+    "peul": "Fulani",
+    "portugais": "Pọtụgis",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Gbachie ụda",
+    "lecture": "Kpọọ",
+    "pause": "Kwụsịtụ",
+    "plein_ecran": "Ihuenyo zuru ezu",
+    "progression": "Ogwe ọganihu vidiyo",
+    "quitter_plein_ecran": "Pụọ n'ihuenyo zuru ezu",
+    "reactiver_son": "Weghachi ụda"
+  },
+  "marquage": {
+    "consigne": "Pịa {touche} ma ọ bụ pịa bọtịnụ ka ị kaa akara",
+    "demarrer": "Malite",
+    "enregistrer": "Chekwaa oge",
+    "espace": "Space",
+    "marquer": "Kaa “{mot}” akara",
+    "recommencer": "Malitegharịa",
+    "termine": "A kaala okwu niile akara!"
+  },
+  "partage": {
+    "echec": "Nkesa adaghị.",
+    "erreur": "Njehie mere mgbe a na-ekesa.",
+    "texte_partage": "Chọpụta {titre} na AfricanS",
+    "titre": "Kesaa vidiyo a",
+    "vous_partagez": "Ị na-ekesa {titre}."
+  },
+  "presentation": {
+    "compris": "Aghọtala m",
+    "sous_titre": "Vidiyo gị, n'asụsụ anyị niile"
+  },
+  "proposer": {
+    "ajouter_territoire": "Tinye mpaghara…",
+    "auteur_reel": "Ezigbo onye dere ya",
+    "auteur_reel_placeholder": "Aha ezigbo onye dere egwu ahụ (ọ bụrụ na ọ dị)",
+    "autre_langue": "Ọzọ (kọwaa)…",
+    "decharge": "Abụghị m onye dere egwu a, anaghịkwa m ekwu na m nwere ikike ọ bụla n'ebe ọ nọ.",
+    "description_placeholder": "Kọwaa vidiyo ahụ nkenke (Ọ bụghị iwu)",
+    "erreurs": {
+      "decharge_requise": "Ị ga-anabatarịrị nkwupụta nhapụ ikike.",
+      "envoi": "Njehie mere mgbe a na-eziga vidiyo ahụ.",
+      "format_video": "Ụdị vidiyo ezighi ezi. Ụdị a nabatara: MP4, WebM.",
+      "format_vignette": "Ụdị foto obere ezighi ezi. Ụdị a nabatara: JPG, PNG, WebP.",
+      "langue_requise": "Biko, kọwaa asụsụ mbụ nke vidiyo ahụ.",
+      "taille_video": "Faịlụ vidiyo karịrị oke 500 MB.",
+      "taille_vignette": "Foto obere karịrị oke 5 MB.",
+      "titre_requis": "Aha dị mkpa.",
+      "video_requise": "Faịlụ vidiyo dị mkpa."
+    },
+    "fichier_video": "Faịlụ vidiyo",
+    "fichier_video_aide": "MP4 ma ọ bụ WebM, 500 MB kacha.",
+    "langue_aide": "Asụsụ a na-asụ ma ọ bụ a na-abụ na vidiyo ahụ.",
+    "langue_initiale": "Asụsụ mbụ nke vidiyo ahụ",
+    "preciser_langue": "Kọwaa asụsụ vidiyo ahụ",
+    "selectionner_langue": "Họrọ asụsụ…",
+    "succes_texte": "E zigala vidiyo gị, a ga-ebipụtakwa ya mgbe onye nchịkwa kwadoro ya.",
+    "succes_titre": "E zigala vidiyo!",
+    "territoires": "Mpaghara",
+    "titre": "Tụọ aro vidiyo",
+    "titre_placeholder": "Aha vidiyo",
+    "vignette": "Foto obere",
+    "vignette_aide": "JPG, PNG ma ọ bụ WebP, 5 MB kacha (Ọ bụghị iwu)."
+  },
+  "reactions": {
+    "connectez_vous": "Banye",
+    "connexion_requise": "{lien} ka ọ masị gị ma ọ bụ kesaa vidiyo a.",
+    "je_n_aime_pas": "Ọ masịghị m"
+  },
+  "video": {
+    "ajoutee_le": "E tinyere ya na",
+    "aucun_enregistre": "Enweghị ndepụta okwu echekwara n'asụsụ a.",
+    "aucun_sous_titre": "Enweghị ndepụta okwu dị ugbu a.",
+    "auteur": "Onye dere ya",
+    "catalogue": "Katalọg Vidafrica",
+    "connexion_requise": "{lien} ka ị tụọ aro vidiyo ma ọ bụ nye ndepụta okwu.",
+    "erreur_chargement": "Njehie mere mgbe a na-ebu vidiyo ahụ",
+    "fermer_atelier": "Mechie ebe ọrụ",
+    "indisponible": "Vidiyo adịghị.",
+    "informations": "Ozi",
+    "introuvable": "Achọtaghị vidiyo ahụ",
+    "langue_video": "Asụsụ vidiyo",
+    "mention_auteur": "{auteur} tụrụ aro ndepụta okwu ndị a. Ikpo okwu a abụghị onye ọrụ maka izi ezi nke ntụgharị ahụ.",
+    "mention_auteur_langue": "{auteur} tụrụ aro ndepụta okwu n'asụsụ {langue}. Ikpo okwu a abụghị onye ọrụ maka izi ezi nke ntụgharị ahụ.",
+    "mention_courtoisie": "Ndepụta okwu a bụ onyinye obiọma, ọ bụghị ọrụ ndị ọkachamara.",
+    "mention_droits": "Onye nyere onyinye ahụ kwuru na ya abụghị onye dere ọrụ a, na ya anaghị ekwu na ya nwere ikike ọ bụla n'ebe ọ nọ.",
+    "nombre_langues": "asụsụ {n} | asụsụ {n} | asụsụ {n}",
+    "proposer_sous_titre": "Tụọ aro ndepụta okwu",
+    "proposer_sous_titre_long": "Ị maara asụsụ vidiyo a? Tụọ aro ndepụta okwu",
+    "retour_catalogue": "Laghachi na katalọg",
+    "sous_titres": "Ndepụta okwu",
+    "sous_titres_enregistres": "Ndepụta okwu echekwara"
+  }
+}

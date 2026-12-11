@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Bayyinaama e",
+    "explication_proverbe": "Firo tindol",
+    "explication_citation": "Firo konngol ƴettaangol",
+    "bonne_pratique": "Golle moƴƴe",
+    "histoire": "Taariha",
+    "il_y_a_minutes": "minti {n} ɓennii"
+  },
+  "commentaires": {
+    "placeholder": "Senndee miijo mon...",
+    "respect": "Teddinee goɗɗo e kaaldi mon",
+    "jaime_compte": "Mi yiɗi ({n})",
+    "vide_titre": "Haalaare alaa haa jooni.",
+    "vide_texte": "Laatee aranndo hollude miijo mon !"
+  },
+  "filtres": {
+    "titre": "Doosɗe njillu",
+    "sous_titre": "Suɓee e mbaɗon kuuje mon e jamu",
+    "rapides": "Suɓorɗe yaawɗe",
+    "avancee": "Yiylo ɓeydaaɗo",
+    "territoire": "Leydi :",
+    "territoire_choisir": "Suɓo leydi",
+    "ethnie": "Leñol :",
+    "ethnie_choisir": "Suɓo leñol",
+    "categorie": "Fedde :",
+    "appliquer": "Huutoro suɓorɗe",
+    "mes_publications": "Bayyinaaje am",
+    "bonnes_pratiques": "Golle moƴƴe",
+    "citations": "Konnguɗi ƴettaaɗi",
+    "proverbes_adages": "Tinndi/Balndi",
+    "histoire": "Taariha"
+  },
+  "types": {
+    "tous": "Fedde fof",
+    "proverbes": "Tinndi",
+    "citations": "Konnguɗi ƴettaaɗi",
+    "bonnes_pratiques": "Golle moƴƴe",
+    "histoires": "Taarihaaji"
+  }
+}

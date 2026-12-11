@@ -1,5 +1,5 @@
 <template>
-  <div class="w-72 bg-gray-800 border-l border-gray-700 flex flex-col h-full">
+  <div class="w-72 bg-gray-800 border-s border-gray-700 flex flex-col h-full">
     <!-- Header -->
     <div class="px-4 py-3 border-b border-gray-700">
       <h3 class="text-sm font-semibold text-white flex items-center gap-2">

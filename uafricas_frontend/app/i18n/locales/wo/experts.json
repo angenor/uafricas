@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Limu xam-xam yu boroom xam-xam yu Afrig ak yu bokk ci askanu Afrig",
+    "aide": "Lan mooy Diapertise ?",
+    "reinitialiser_filtres": "Far tànn yi",
+    "voir_profil": "Xoolal porofil bi",
+    "contacter": "Jokkoo ak moom",
+    "annees_experience": "{n} at ci liggéey | {n} at ci liggéey | {n} at ci liggéey",
+    "toutes_specialites": "Xeeti xam-xam yépp",
+    "tous_territoires": "Réew yépp",
+    "specialite": "Xeetu xam-xam",
+    "situation_professionnelle": "Fu mu tollu ci liggéey",
+    "peu_importe": "Benn la"
+  },
+  "index": {
+    "titre_page": "Diapertise : limu boroom xam-xam yu Afrig | AfricanS",
+    "description_page": "Gisal boroom xam-xam yu gëna mën yu Afrig ak askanu Afrig ci wàll yépp",
+    "faire_connaitre": "Xamal sama xam-xam",
+    "rechercher_expert": "Seetal boroom xam-xam",
+    "recherche_placeholder": "Tur, wàll, baat bu am solo…",
+    "sur_mesure": "Ci sa natt",
+    "total": "amul benn boroom xam-xam | {n} boroom xam-xam | {n} boroom xam-xam",
+    "trier_par": "Toftale ci",
+    "tri": {
+      "recent": "Yi gëna bees",
+      "experience": "Yi gëna am mbañeel",
+      "rating": "Yi gëna am poñ"
+    },
+    "page_precedente": "Xët wi ci jiitu",
+    "page_suivante": "Xët wi ci topp",
+    "aucun_titre": "Gisuñu benn boroom xam-xam",
+    "aucun_texte": "Soppil li ngay seet walla nga seet ci yeneen wàlli xam-xam."
+  },
+  "categories": {
+    "tout": "Lépp",
+    "agriculture": "Mbay",
+    "informatique": "Informatig",
+    "electronique": "Elektoronig",
+    "immobilier": "Kër ak suuf",
+    "mecanique": "Mekanig",
+    "sante": "Wér-gi-yaram",
+    "education": "Njàng",
+    "finance": "Koppar"
+  },
+  "profils": {
+    "tous": "Porofil yépp",
+    "recherche_emploi": "Mi ngi seet liggéey",
+    "en_emploi": "Am na liggéey",
+    "consultance": "Konsiltaa",
+    "volontariat_expertise": "Liggéey ci yéene (séddoo xam-xam)",
+    "recherche_nouvelles_opportunites": "Am na liggéey waaye mi ngi seet yeneen yoon"
+  },
+  "objectifs": {
+    "reseautage": "Lëkkaloo ak ñeneen",
+    "consultance": "Konsiltaa",
+    "recherche_emploi": "Seet liggéey",
+    "offre_services_court_terme": "Joxe ndimbal ci diir bu gàtt",
+    "travail_vacances": "Liggéeyu wakaas (Sabbafrica)",
+    "volontariat": "Liggéey ci yéene",
+    "benevolat": "Liggéey ci neen"
+  },
+  "carte_fil": {
+    "rejoint": "Bokk na {quand}",
+    "bandeau": "Xam-xam bu bees mi ngi ci Diapertise",
+    "action": "joxe na xam-xamam"
+  },
+  "carte": {
+    "expert_defaut": "Boroom xam-xam",
+    "photo_de": "Nataalu {nom}"
+  },
+  "decouverte": {
+    "intro": "Ci àddina sépp, jigéen ak góor yu Afrig, ci kontinaa bi ak ci bitim-réew, am nañu xam-xam yu am solo. {marque} dafa leen dajale ci benn bérab ngir def leen {visibles}, ngir suqali kontinaa bi.",
+    "intro_visibles": "yuñ gis te yomb a woo",
+    "ce_que_vous_pouvez": "Li nga fiy mën a def",
+    "outils_titre": "Jumtukaay yi nga am",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Dajale mbaaxu xam-xamu doomi Afrig yu nekk bitim-réew, dëgëral xam-xam ci teknig, ci siyaas ak ci jiite ci Afrig, te wàllaate xam-xam ak jëf yu baax.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Lim bu jàpp àddina sépp",
+        "texte": "Xamal boroom xam-xam ak liggéeykat yu Afrig ak yu askanu Afrig, fu ñu mënti nekk."
+      },
+      "recherche": {
+        "titre": "Seet ci sa natt",
+        "texte": "Tànnal ci wàll, réew walla fu mu tollu ci liggéey, te jëmal ko ci li nga bëgg."
+      },
+      "contact": {
+        "titre": "Jokkoo ak moom ci saa si",
+        "texte": "Xoolal kayitu boroom xam-xam bi te jokkoo ak moom ci saa si."
+      },
+      "proposer": {
+        "titre": "Digalal sa xam-xam",
+        "texte": "Yónneel sa ñaan ak sa CV ngir bokk ci limu boroom xam-xam yi."
+      }
+    },
+    "outils": {
+      "base": "Dencukaayu boroom xam-xam",
+      "multicritere": "Seet ci ay natt yu bare",
+      "fiches": "Kayit yu leer",
+      "candidature": "Ñaan ci internet",
+      "notation": "Poñ ak digal"
+    }
+  },
+  "filtres": {
+    "titre": "Tànn",
+    "zone": {
+      "tout": "Àddina sépp",
+      "afrique": "Afrig",
+      "hors_afrique": "Bitim Afrig"
+    },
+    "tous_territoires_afrique": "Réewi Afrig yépp",
+    "tous_territoires_hors_afrique": "Réew yépp yu bitim Afrig",
+    "zone_titre": "Gox",
+    "situation": "Fu mu tollu"
+  },
+  "hero": {
+    "titre": "Woo xam-xam bu kawe",
+    "sous_titre": "Jokkool ak boroom xam-xam yu gëna mën yu Afrig ak askanu Afrig",
+    "texte": "Wone ci benn bérab xam-xamu Afrig ak askanu Afrig, te xiir liggéeyukaay yi ci Afrig ñu jëfandikoo xam-xam yi am solo ci kontinaa bi ak bitimam.",
+    "en_savoir_plus": "Gëna xam Diapertise",
+    "recherche_placeholder": "Seetal boroom xam-xam, benn mën-mën…",
+    "stat_experts": "Boroom xam-xam",
+    "stat_domaines": "Wàll",
+    "stat_territoires": "Réew"
+  },
+  "notation": {
+    "erreur": "Mënuñu denc poñ bi",
+    "titre": "Poñ",
+    "moyenne": "{note}/5",
+    "avis": "amul benn xalaat | {n} xalaat | {n} xalaat",
+    "votre_note": "Sa poñ",
+    "notez": "Joxal boroom xam-xam bii poñ",
+    "donner_note": "Joxal {n} ci 5",
+    "connexion": "Duggal ngir joxe poñ boroom xam-xam bii."
+  },
+  "sur_mesure": {
+    "titre": "Gisal boroom xam-xam ci sa natt",
+    "sous_titre": "Jëmalal li ngay seet ndànk-ndànk ngir gis porofil bi gëna baax",
+    "compteur": "{nombre} boroom xam-xam dëppoo na ak li ngay seet | {nombre} boroom xam-xam dëppoo na ak li ngay seet | {nombre} boroom xam-xam dëppoo nañu ak li ngay seet",
+    "domaine": {
+      "titre": "Wàllu xam-xam",
+      "sous_titre": "Ci ban wàll ngay seet boroom xam-xam ?"
+    },
+    "territoire": {
+      "sous_titre": "Ci ban réew nga bëgg a gis boroom xam-xam bi ?"
+    },
+    "situation": {
+      "sous_titre": "Ban xeetu jaamu ngay seet ?"
+    },
+    "recherche": {
+      "titre": "Baat bu am solo (warul)",
+      "sous_titre": "Benn mën-mën, benn tur, benn wàll…",
+      "placeholder": "Mel ni : kuuraŋu jant, yoonu njaay…"
+    },
+    "aucun": "Dara",
+    "rechercher_territoire": "Seetal réew…",
+    "aucun_territoire": "Amul benn réew bu dëppoo ak « {terme} ».",
+    "passer": "Wéy",
+    "reinitialiser_criteres": "Far natt yi",
+    "voir_resultats": "Xoolal {n} njureef | Xoolal {n} njureef | Xoolal {n} njureef",
+    "voir_tous": "Xoolal boroom xam-xam yépp"
+  },
+  "presentation": {
+    "sous_titre": "Mbaaxu doomi Afrig, dajale te yomb a woo",
+    "compris": "Dégg naa"
+  },
+  "devenir": {
+    "titre": "Indi sama xam-xam",
+    "titre_page": "Indi sama xam-xam | AfricanS",
+    "sous_titre": "Matalal sa porofil te wone sa xam-xam. Benn njiit dina seetlu sa ñaan balaa muy siiwal.",
+    "ma_candidature": "Sama ñaan",
+    "etape_sur": "Tappa {n} ci {total}",
+    "succes": {
+      "titre": "Yónnee nañu ñaan bi",
+      "texte": "Benn njiit dina ko seetlu. Dinañu la xamal li ñu tànn."
+    },
+    "voir_expertises": "Xoolal xam-xam yi",
+    "mon_profil": "Sama porofil",
+    "active": {
+      "deja_expert": "Boroom xam-xam nga ba noppi",
+      "en_examen": "Ñaan bi ñu ngi koy seetlu",
+      "publiee": "Sa xam-xam siiwalees na ci lim bi.",
+      "a_examiner": "Benn njiit war na ko seetlu. Dinañu la xamal li ñu tànn."
+    },
+    "refusee": {
+      "titre": "Sa ñaan bi jiitu gàntees na.",
+      "texte": "Mën nga ko defar te yónneewaat ko."
+    },
+    "etapes_aria": "Tappay ñaan bi",
+    "changer_photo": "Soppil nataal bi",
+    "photo_aide": "JPEG walla PNG, nataal bu dëppoo ci wet yépp moo gëna baax.",
+    "champs": {
+      "fonction": "Liggéey *",
+      "fonction_placeholder": "Mel ni : inseñeer lojisel, doktoor, agoronom…",
+      "territoire": "Réew bi nga dëkk *",
+      "domaine": "Wàllu xam-xam *",
+      "domaine_autre": "Leeralal sa wàll *",
+      "domaine_autre_placeholder": "Sa wàllu xam-xam",
+      "specialites": "Xeeti xam-xam (warul)",
+      "specialites_aide": "Wàll yu ndaw walla mën-mën yu leer. Fukk ak juróom lu ëpp.",
+      "specialites_placeholder": "Mel ni : defar sit web, xol…",
+      "biographie": "Sa jaar-jaar *",
+      "biographie_placeholder": "Sa yoon, li nga mën a def, li nga bëgg a jàngale.",
+      "biographie_aide": "Diggante 10 ak 5 000 araf.",
+      "annees": "Ati liggéey *",
+      "situations": "Fu nga tollu ci liggéey *",
+      "objectifs": "Sa jubluwaay yu leegi (warul)",
+      "realisations": "Li nga def (warul)",
+      "realisations_placeholder": "Benn jëf bu am solo",
+      "portfolio": "Portfolio / sit web (warul)",
+      "linkedin": "Porofil LinkedIn (warul)",
+      "cv": "CV (warul, PDF)",
+      "choisir_fichier": "Tànnal benn fiise",
+      "aucun_fichier": "Tànnuloo benn fiise",
+      "cv_aide": "PDF rekk, 10 Mo lu ëpp."
+    },
+    "retirer": "Far {nom}",
+    "retirer_realisation": "Far jëf {n}",
+    "envoi_en_cours": "Mi ngi yónnee…",
+    "soumettre": "Yónneel sama ñaan",
+    "progression": "Fi nga tollu",
+    "bon_a_savoir": {
+      "titre": "Lu baax nga xam",
+      "examen": "Benn njiit dina seetlu sa ñaan balaa muy siiwal.",
+      "profil": "Liggéey bi, réew bi ak nataal bi dinañu yeesal itam sa porofil.",
+      "saisie": "Li nga bind du des su nga génnee xët wi."
+    },
+    "etapes": {
+      "profil": "Sama porofil",
+      "expertise": "Sama xam-xam",
+      "parcours": "Sama yoon",
+      "references": "Samay seede"
+    },
+    "erreurs": {
+      "cv_pdf": "CV bi war na doon fiise PDF.",
+      "cv_taille": "CV bi warul ëpp 10 Mo.",
+      "fonction": "Sa liggéey war na.",
+      "territoire": "Tànnal réew bi nga dëkk.",
+      "domaine": "Tànnal benn wàllu xam-xam.",
+      "domaine_autre": "Leeralal sa wàllu xam-xam.",
+      "domaine_autre_longueur": "Leeral gi warul ëpp 120 araf.",
+      "biographie_courte": "Sa jaar-jaar war na am lu mu néew-néew 10 araf.",
+      "biographie_longue": "Sa jaar-jaar warul ëpp 5000 araf.",
+      "annees": "Limu at yi war na ëpp tus.",
+      "situations": "Tànnal lu mu néew-néew benn fu nga tollu ci liggéey.",
+      "portfolio": "Lëkkalekaay bi war na tàmbalee ak http:// walla https://",
+      "linkedin": "Bindal URL LinkedIn bu baax (https://www.linkedin.com/…).",
+      "corriger": "Defaral bérab yi ñu wone.",
+      "non_enregistree": "Mënuñu denc ñaan bi.",
+      "soumission": "Njuumte am na bi ñuy yónnee ñaan bi."
+    }
+  }
+}

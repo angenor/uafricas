@@ -261,7 +261,7 @@ const dateFr = (d: string) => formaterDateCourte(d)
           v-model="searchQuery"
           type="search"
           :placeholder="t('bibliotheque.humaine.recherche_placeholder')"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 

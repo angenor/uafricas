@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Xeet yépp",
+    "agriculture": "Mbay",
+    "informatique": "Enformatig",
+    "immobilier": "Kër ak suuf",
+    "voitures": "Oto",
+    "electronique": "Elektoronig",
+    "formation": "Tàggat"
+  },
+  "types": {
+    "vente": "Jaay",
+    "troc": "Weccoo",
+    "don": "May",
+    "association": "Mbootaay",
+    "opportunite": "Oportinite",
+    "opportunite_investissement": "Oportinitey dugal xaalis"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dolaaru US"
+  },
+  "conditions": {
+    "neuf": "Bees",
+    "occasion": "Ñu jëfandikoo ko",
+    "reconditionne": "Ñu defaraat ko",
+    "non_applicable": "Jëmul ci"
+  },
+  "prix": {
+    "gratuit": "Ci neen"
+  },
+  "erreurs": {
+    "chargement_annonces": "Njuumte ci yebum yéene yi",
+    "reseau": "Njuumte ci résoo bi",
+    "annonce_introuvable": "Gisuñu yéene bi",
+    "creation_impossible": "Mënuñu ko sosal",
+    "publication": "Njuumte ci siiwal gi",
+    "envoi_impossible": "Mënuñu ko yónnee",
+    "contact_auteur": "Mënuñu jokkoo ak ki ko bind",
+    "chargement_impossible": "Mënuñu ko yeb",
+    "chargement_mes_annonces": "Njuumte ci yebum say yéene",
+    "modification_impossible": "Mënuñu ko soppi",
+    "modification": "Njuumte ci coppite gi",
+    "action_impossible": "Mënuñu ko def",
+    "conclure": "Mënuñu ko tëj",
+    "suppression_impossible": "Mënuñu ko far",
+    "supprimer": "Mënuñu ko far",
+    "retirer_photo": "Mënuñu dindi nataal bi",
+    "ajouter_favori": "Mënuñu ko yokk ci li nga bëgg",
+    "retirer_favori": "Mënuñu ko dindi ci li nga bëgg",
+    "chargement_favoris": "Njuumte ci yebum li nga bëgg"
+  },
+  "carte": {
+    "quantite_min": "Lu néew : {n}"
+  },
+  "fil": {
+    "publie": "Siiwal na ko {quand}",
+    "bandeau": "{type} ci Afromarket",
+    "voir_annonce": "Gis yéene bi",
+    "un_membre": "Benn cër",
+    "action": "siiwal na ab yéene",
+    "sans_contrepartie": "Amul xaalis ci"
+  },
+  "favori": {
+    "retirer": "Dindi ci li ma bëgg",
+    "ajouter": "Yokk ci li ma bëgg",
+    "en_favori": "Ci li nga bëgg"
+  },
+  "filtres": {
+    "titre": "Tànn",
+    "type_echange": "Xeetu weccoo",
+    "fourchette_prix_fcfa": "Njëg (FCFA)",
+    "min": "Lu néew",
+    "max": "Lu ëpp",
+    "trier_par": "Toftale ci",
+    "tri_recent": "Yu gëna bees",
+    "tri_prix_asc": "Njëg ju yées jëm ci ju kawe",
+    "tri_prix_desc": "Njëg ju kawe jëm ci ju yées",
+    "reinitialiser": "Far tànn yi"
+  },
+  "hero": {
+    "titre_debut": "Marseb",
+    "titre_fin": "Afrig",
+    "sous_titre": "Xamal ay alal ci Afrig bépp. Jënd, jaay, weccoo.",
+    "recherche_placeholder": "Seetal yéene…",
+    "publier": "Siiwalal yéene",
+    "annonces": "Yéene yi"
+  },
+  "decouverte": {
+    "sous_titre": "Marseb Afrig ak doomam yi dëkk bitim-réew"
+  },
+  "presentation": {
+    "titre": "Marseb Afrig",
+    "sous_titre": "Marse bu ñu ànd bu Afrig ak doomam yi dëkk bitim-réew",
+    "intro_nom": "Marseb Afrig",
+    "intro": "{nom} ab marse la ci internet fu Afrig, doomam yi dëkk bitim-réew ak mbooloo yi bokk askanu Afrig {actions}. Ci lëkkale ci saa si ñiy defar, PME yi ak ñiy jënd, dafay dundal njaay ci biir kontinaa bi ak ak àddina bi, te leeral li ñuy defar, xereñte ak màrk yu sunu réew.",
+    "intro_actions": "di jënd, di jaay, di weccoo te di dimbaloo",
+    "ce_que_vous_pouvez_faire": "Li nga fiy mën a def",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Jaay ay njaay ak ay liggéey",
+        "texte": "Wonel li ngay defar walla li ngay jox, te jot mbooloo mi yépp."
+      },
+      "echanger": {
+        "titre": "Weccoo",
+        "texte": "Weccool ay alal ak yeneen cër, te jaarul ci xaalis."
+      },
+      "donner": {
+        "titre": "May te jot",
+        "texte": "Mayal ay alal walla ay jumtukaay, walla gis ndimbal li nga soxla."
+      },
+      "opportunites": {
+        "titre": "Jàppal ay oportinite",
+        "texte": "Gisal ay njaay te lëkkale ay àndandoo ci kontinaa bi yépp."
+      }
+    },
+    "outils_titre": "Jumtukaay yi nga am",
+    "outils": {
+      "marche_dedie": "Marse bu ñu ko jagleel",
+      "catalogue": "Katalog bu leer",
+      "messagerie": "Bataaxal ci biir"
+    },
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Yokk njaay ci diggante Afrig ak doomam yi dëkk bitim-réew, yékkati xereñtey kontinaa bi, te dimbali PME yi ak ñiy sos liggéey ci réew yi.",
+    "compris": "Dégg naa"
+  },
+  "form": {
+    "type_annonce": "Xeetu yéene",
+    "titre_placeholder": "Misaal : Welo bu baax",
+    "description_placeholder": "Waxal lan la, naka la mel, li am solo…",
+    "categorie": "Xeet",
+    "choisir_categorie": "Tànnal xeet",
+    "etat_article": "Naka la mel",
+    "secteur": "Banqaasu liggéey",
+    "facultatif": "warul",
+    "aucun_secteur": "Amul banqaas",
+    "secteur_autre": "Yeneen (waxal ko)…",
+    "preciser_secteur": "Waxal banqaas bi",
+    "secteur_placeholder": "Misaal : Minn, Tuurism…",
+    "prix": "Njëg",
+    "devise": "Xaalis",
+    "prix_negociable": "Njëg ji mën nañu ko waxaale",
+    "ville": "Dëkk",
+    "ville_placeholder": "Misaal : Dakar",
+    "adresse_facultative": "Adrees (warul)",
+    "adresse_placeholder": "Gox, misaal barab…",
+    "quantite": "Lim bi am",
+    "territoires_cibles": "Réew yi ñu jëm",
+    "afrique": "Afrig",
+    "hors_afrique": "Bitimu Afrig",
+    "tout_deselectionner": "Dindi tànn yépp",
+    "toute_afrique": "Afrig bépp",
+    "tout_hors_afrique": "Bitimu Afrig bépp",
+    "photos_actuelles": "Nataal yi am",
+    "principale": "Bu njëkk",
+    "ajouter_photos": "Yokkal ay nataal",
+    "photos": "Nataal",
+    "photos_aide": "(JPEG/PNG/WebP, 3 Mo lu ëpp, {n} lépp)",
+    "apercu": "wone",
+    "publiez_en_tant_que": "Yaa ngi siiwal niki",
+    "nom_propre": "Ci sama tur",
+    "nom_propre_aide": "Jokkoo bi dañu koy wone su ñu ko ñaanee",
+    "entreprise": "Ci turu entrepriis",
+    "entreprise_aide": "Xibaaru jokkoo yi dañu leen koy wone ci kanam ñépp",
+    "nom_entreprise": "Turu entrepriis bi",
+    "nom_entreprise_placeholder": "Misaal : Sahel Distribution SARL",
+    "telephone": "Telefon",
+    "email": "Imeel",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adrees",
+    "adresse_entreprise_placeholder": "Adreesu entrepriis bi",
+    "site_web": "Sit web walla xëtu résoo sosiyaal",
+    "etapes": {
+      "annonce": "Yéene bi",
+      "prix_lieu": "Njëg & barab",
+      "photos": "Nataal",
+      "vous": "Yaw"
+    },
+    "erreurs": {
+      "format": "Xeetu fichier bii jaaduwul : {nom} (JPEG, PNG walla WebP rekk).",
+      "taille": "Nataal bi dafa diis lool : {nom} (3 Mo lu ëpp).",
+      "max_photos": "{n} nataal lu ëpp ci yéene bu nekk.",
+      "retirer_photo": "Mënuñu dindi nataal bi.",
+      "titre_court": "Tur bi war na am 3 araf lu mu néew.",
+      "description_courte": "Melokaan bi war na am 10 araf lu mu néew.",
+      "categorie": "Tànnal xeet.",
+      "prix": "Ngir jaay, njëg ji war na ëpp 0.",
+      "photo_requise": "Benn nataal lu mu néew war na.",
+      "nom_entreprise": "Turu entrepriis bi war na.",
+      "lien": "Lëkkalekaay bi war na tàmbalee ci http:// walla https://.",
+      "generique": "Njuumte am na."
+    }
+  },
+  "pagination": "Xët {page} / {total}",
+  "modale_sous_titre": "Jaay, weccoo, may walla oportinitey dugal xaalis",
+  "etats": {
+    "publiee": "Siiwalees na",
+    "conclue": "Tëj nañu ko",
+    "suspendue": "Taxawalees na",
+    "expiree": "Jeex na",
+    "brouillon": "Mbind mu matul",
+    "en_attente": "Ngi xaar",
+    "supprimee": "Far nañu ko"
+  },
+  "favoris": {
+    "titre": "Li ma bëgg",
+    "sous_titre": "Yéeney Afromarket yi nga denc.",
+    "vide_titre": "Dara amul",
+    "vide_texte": "Wërël marse bi te yokk ay yéene ci li nga bëgg.",
+    "explorer": "Wërël marse bi",
+    "titre_page": "Li ma bëgg - Marseb Afrig - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Samay yéene",
+    "sous_titre": "Saytul say yéene : soppi, tëj walla far.",
+    "vide_titre": "Amul yéene",
+    "vide_texte": "Siiwalal sa yéene bu njëkk ci Marseb Afrig.",
+    "marquer_conclue": "Tëjal ko",
+    "modifier_titre": "Soppil yéene bi",
+    "titre_page": "Samay yéene - Marseb Afrig - AfricanS",
+    "confirmer_conclure": "Tëj yéene bii ? Dootuñu ko gis ci kanam ñépp.",
+    "confirmer_supprimer": "Far yéene bii ba fàww ?"
+  },
+  "index": {
+    "titre_page": "Afromarket : Marse bu Afrig bépp | AfricanS",
+    "meta_description": "Yéeneb jaay, weccoo ak may ci Afrig bépp : mbay, enformatig, kër ak suuf ak yeneen.",
+    "tri_recentes": "Yu gëna bees",
+    "sous_titre": "Jënd, jaay, weccoo te dimbaloo ci kontinaa bi yépp",
+    "aide": "Lan mooy Afromarket ?",
+    "rechercher": "Seetal yéene",
+    "recherche_placeholder": "Njaay, liggéey, baat…",
+    "annonces_mot": "yéene | yéene | yéene",
+    "filtres_actifs": "amul tànn | {n} tànn | {n} tànn",
+    "erreur_chargement": "Mënuñu yeb yéene yi",
+    "page_precedente": "Xët wi ci jiitu",
+    "page_suivante": "Xët wi ci topp",
+    "vide_titre": "Gisuñu benn yéene",
+    "vide_texte": "Jéemal a soppi say tànn, walla siiwal yéene bu njëkk bi.",
+    "fourchette_prix": "Njëg",
+    "mon_espace": "Sama barab"
+  },
+  "detail": {
+    "annonce": "Yéene",
+    "introuvable": "Gisuñu yéene bi",
+    "introuvable_texte": "Xëy na ki ko bind dindi na ko.",
+    "retour": "Dellu ci yéene yi",
+    "publie_le": "Siiwal nañu ko ci {date}",
+    "quantite_min": "Lim bu néew : {n}",
+    "coordonnees": "Xibaaru jokkoo bu ki siiwal",
+    "site_web": "Sit web / résoo sosiyaal",
+    "annonceur": "Ki siiwal",
+    "actions": "Jëf",
+    "votre_annonce": "Yéene bii, yaa ko siiwal.",
+    "gerer": "Saytul samay yéene",
+    "contacter_auteur": "Jokkool ak ki ko bind",
+    "connexion_requise": "Duggal ngir jokkoo ak ki bind yéene bii.",
+    "contacter_annonceur": "Jokkool ak ki siiwal",
+    "votre_message": "Sa bataaxal",
+    "message_placeholder": "Asalaa maalekum, sa yéene soxal na ma…",
+    "non_specifie": "Waxuñu ko",
+    "message_requis": "Bindal bataaxal.",
+    "erreur_contact": "Mënuñu jokkoo ak ki ko bind.",
+    "titre_page": "{titre} - Marseb Afrig - AfricanS",
+    "badges": {
+      "telephone": "Telefon",
+      "telephone_valide": "Nimerou telefon bi dëggalees na ak OTP",
+      "telephone_invalide": "Nimerou telefon bi dëggalaguñu ko",
+      "identite": "Kàrt",
+      "identite_valide": "Kàrtu identite bi seetlu nañu ko",
+      "identite_invalide": "Kàrtu identite bi seetluguñu ko",
+      "compte": "Kont bi dëggalees na",
+      "compte_valide": "Saytukat yi dëggal nañu kont bi",
+      "compte_invalide": "Saytukat yi dëggaluñu kont bi"
+    }
+  }
+}

@@ -127,7 +127,7 @@
           <div v-for="t in echelle" :key="t.role" class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
             <span class="w-44 shrink-0 text-[12px]/[1.4] text-af-atone">{{ t.role }}</span>
             <span :style="t.style">{{ t.exemple }}</span>
-            <span class="ml-auto text-[12px]/[1.4] text-af-atone-2">{{ t.spec }}</span>
+            <span class="ms-auto text-[12px]/[1.4] text-af-atone-2">{{ t.spec }}</span>
           </div>
         </div>
       </section>
@@ -187,7 +187,7 @@
         <input
           type="search"
           placeholder="Search for file, folder, etc…"
-          class="h-12 w-full rounded-lg border border-af-bordure bg-white pr-4 pl-14 text-sm placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+          class="h-12 w-full rounded-lg border border-af-bordure bg-white pe-4 ps-14 text-sm placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
         />
       </label>
 

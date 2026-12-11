@@ -286,14 +286,14 @@ onMounted(() => charger())
         :class="modeSaisie === 'direct' ? 'bg-white text-custom-chocolat shadow-sm' : 'text-gray-500 hover:text-gray-700'"
         @click="modeSaisie = 'direct'"
       >
-        <font-awesome-icon icon="wand-magic-sparkles" class="mr-1" /> {{ $t('vidafrica.capture.titre') }}
+        <font-awesome-icon icon="wand-magic-sparkles" class="me-1" /> {{ $t('vidafrica.capture.titre') }}
       </button>
       <button
         class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
         :class="modeSaisie === 'manuel' ? 'bg-white text-custom-chocolat shadow-sm' : 'text-gray-500 hover:text-gray-700'"
         @click="modeSaisie = 'manuel'"
       >
-        <font-awesome-icon icon="stopwatch" class="mr-1" /> {{ $t('vidafrica.contribuer.saisie_manuelle') }}
+        <font-awesome-icon icon="stopwatch" class="me-1" /> {{ $t('vidafrica.contribuer.saisie_manuelle') }}
       </button>
     </div>
     <p class="text-xs text-gray-400 mb-4">
@@ -304,7 +304,7 @@ onMounted(() => charger())
 
     <div v-if="erreur" class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700 mb-4">
       {{ erreur }}
-      <button class="ml-2 underline" @click="erreur = ''">{{ $t('commun.actions.fermer') }}</button>
+      <button class="ms-2 underline" @click="erreur = ''">{{ $t('commun.actions.fermer') }}</button>
     </div>
 
     <!-- Mes pistes -->
@@ -340,7 +340,7 @@ onMounted(() => charger())
           <span class="text-xs text-gray-400">{{ $t('vidafrica.contribuer.segments', { n: piste.nombre_segments }, piste.nombre_segments) }}</span>
           <button
             v-if="piste.etat !== 'masque'"
-            class="ml-auto text-gray-400 hover:text-red-500 transition-colors"
+            class="ms-auto text-gray-400 hover:text-red-500 transition-colors"
             :title="$t('vidafrica.contribuer.supprimer_piste')"
             @click.stop="supprimerPisteAction(piste.id)"
           >
@@ -366,7 +366,7 @@ onMounted(() => charger())
           :disabled="!nouvelleLangue || pisteLoading"
           @click="ajouterPiste"
         >
-          <font-awesome-icon icon="plus" class="mr-1" /> {{ $t('commun.actions.ajouter') }}
+          <font-awesome-icon icon="plus" class="me-1" /> {{ $t('commun.actions.ajouter') }}
         </button>
       </div>
     </div>
@@ -382,7 +382,7 @@ onMounted(() => charger())
           class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 transition-colors"
           @click="showAjoutSegment = !showAjoutSegment"
         >
-          <font-awesome-icon icon="plus" class="mr-1" /> {{ $t('vidafrica.contribuer.nouveau_segment') }}
+          <font-awesome-icon icon="plus" class="me-1" /> {{ $t('vidafrica.contribuer.nouveau_segment') }}
         </button>
       </div>
 
@@ -468,7 +468,7 @@ onMounted(() => charger())
           <div v-if="segmentEdite !== seg.id">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="inline-block px-1.5 py-0.5 rounded border border-gray-300 text-xs text-gray-500 mr-2">#{{ seg.position }}</span>
+                <span class="inline-block px-1.5 py-0.5 rounded border border-gray-300 text-xs text-gray-500 me-2">#{{ seg.position }}</span>
                 <span class="text-sm font-medium text-gray-800">{{ seg.texte }}</span>
               </div>
               <div v-if="pisteEditable" class="flex gap-1 shrink-0">

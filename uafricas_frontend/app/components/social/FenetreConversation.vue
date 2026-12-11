@@ -117,15 +117,15 @@ watch(() => messages.value.length, defilerEnBas)
             <div
               class="rounded-2xl px-3.5 py-2 text-sm break-words"
               :class="m.expediteur_id === moi
-                ? 'bg-custom-chocolat text-white rounded-br-sm'
-                : 'bg-white text-gray-800 border border-gray-200 rounded-bl-sm'"
+                ? 'bg-custom-chocolat text-white rounded-ee-sm'
+                : 'bg-white text-gray-800 border border-gray-200 rounded-es-sm'"
             >
               <span v-if="m.supprime" class="italic opacity-70">
-                <font-awesome-icon icon="fa-solid fa-ban" class="mr-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
+                <font-awesome-icon icon="fa-solid fa-ban" class="me-1 text-[11px]" />{{ t('social.messagerie.message_supprime') }}
               </span>
               <span v-else>{{ m.contenu }}</span>
               <span
-                class="block text-[10px] mt-0.5 text-right"
+                class="block text-[10px] mt-0.5 text-end"
                 :class="m.expediteur_id === moi ? 'text-white/70' : 'text-gray-400'"
               >{{ heure(m.created_at) }}</span>
             </div>
@@ -137,7 +137,7 @@ watch(() => messages.value.length, defilerEnBas)
     <!-- Saisie -->
     <footer class="border-t border-gray-100 p-2.5 shrink-0">
       <div v-if="verrouillee" class="text-center text-xs text-gray-400 italic py-2">
-        <font-awesome-icon icon="fa-solid fa-ban" class="mr-1" />
+        <font-awesome-icon icon="fa-solid fa-ban" class="me-1" />
         {{ t('social.messagerie.verrouillee_explication') }}
       </div>
       <form v-else class="flex items-end gap-2" @submit.prevent="envoyer">
@@ -150,7 +150,7 @@ watch(() => messages.value.length, defilerEnBas)
             class="w-full resize-none rounded-xl border border-gray-200 px-3 py-2 text-sm bg-gray-50 focus:bg-white focus:ring-2 focus:ring-custom-green focus:border-transparent transition max-h-28"
             @keydown.enter.exact.prevent="envoyer"
           />
-          <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-gray-400 text-right mt-0.5">
+          <p v-if="brouillon.length > CONTENU_MAX * 0.9" class="text-[10px] text-gray-400 text-end mt-0.5">
             {{ brouillon.length }}/{{ CONTENU_MAX }}
           </p>
         </div>

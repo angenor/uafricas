@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Du ñu ko sàkk",
+    "quotidienne": "Bés bu nekk",
+    "hebdomadaire": "Ayu-bés bu nekk",
+    "mensuelle": "Weer wu nekk"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Waxuñu ndoxte : amul benn yégle ci ndoxte.",
+    "quotidienne": "Benn pàcc bés bu nekk, yégle 6 waxtu bala àpp bi.",
+    "hebdomadaire": "Benn pàcc ayu-bés bu nekk, yégle 48 waxtu bala àpp bi.",
+    "mensuelle": "Benn pàcc weer wu nekk, yégle 7 bés bala àpp bi."
+  },
+  "etat_episode": {
+    "brouillon": "Mbind mu matul",
+    "en_attente": "Ngi xaar ñu dëggal ko",
+    "publie": "Siiwalees na",
+    "rejete": "Gàntees na",
+    "suspendu": "Taxawalees na",
+    "supprime": "Far nañu ko"
+  },
+  "role_detenteur": {
+    "proprietaire": "Boroom",
+    "co_detenteur": "Ki bokk ci",
+    "programmateur": "Ki defar porogaraam"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Sañ-sañ yépp, ak woo walla dindi yeneen boroom yi.",
+    "co_detenteur": "Soppi fiis bi, toppatoo li ci biir te defar grille bi.",
+    "programmateur": "Defar grille porogaraam bi rekk."
+  },
+  "statut_invitation": {
+    "en_attente": "Ngi xaar tontu",
+    "acceptee": "Nangu nañu ko",
+    "refusee": "Gàntees na",
+    "expiree": "Jeex na"
+  },
+  "niveau_alerte": {
+    "approche": "Àpp bi jege na",
+    "depassee": "Àpp bi weesu na",
+    "aucun_episode": "Amul benn pàcc bu ñu siiwal"
+  },
+  "jour_semaine": {
+    "dimanche": "Dibéer",
+    "lundi": "Altine",
+    "mardi": "Talaata",
+    "mercredi": "Àllarba",
+    "jeudi": "Alxamis",
+    "vendredi": "Àjjuma",
+    "samedi": "Gaawu"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Kanaalu tele",
+    "radio": "Rajo",
+    "journaliste": "Saskat",
+    "communicateur": "Jokkookat",
+    "createur_contenu": "Ki sos kontenu",
+    "influenceur": "Enfluwaŋseer",
+    "realisateur": "Realisaatëer",
+    "producteur": "Porodiktëer",
+    "autre": "Leneen"
+  },
+  "type_objet": {
+    "chaine_tv": "Kanaalu tele",
+    "station_radio": "Rajo",
+    "emission_tele": "Porogaraamu tele",
+    "emission_radio": "Porogaraamu rajo",
+    "episode_tele": "Pàccu tele",
+    "episode_radio": "Pàccu rajo",
+    "animation_programme": "Ñaan ngir yore porogaraam",
+    "idee_contenu": "Xalaat ci kontenu"
+  },
+  "statut_proposition": {
+    "en_attente": "Ngi xaar ñu dëggal ko",
+    "validee": "Dëggal nañu ko te siiwal ko",
+    "rejetee": "Gàntees na",
+    "retiree": "Dindi nañu ko"
+  },
+  "motif_signalement": {
+    "violence": "Xiir ci fitna",
+    "racisme": "Xeetaate walla bañ doxandéem",
+    "discrimination": "Xàjjale",
+    "mauvaise_gouvernance": "Màggal njiiteef ju bon",
+    "corruption": "Màggal ger",
+    "droits_auteur": "Siiwal te ñaanuñu ndigal (àqu bindkat)",
+    "autre": "Leneen"
+  },
+  "type_media_article": {
+    "chaine_tv": "ab kanaalu tele",
+    "station_radio": "ab rajo",
+    "emission_tele": "ab porogaraamu tele",
+    "emission_radio": "ab porogaraamu rajo",
+    "episode_tele": "ab pàccu tele",
+    "episode_radio": "ab pàccu rajo"
+  },
+  "type_station": {
+    "Nationales": "Yu réew",
+    "Local": "Bu dëkk",
+    "International": "Bu àddina"
+  },
+  "couverture": {
+    "toute_afrique": "Afrig gépp",
+    "territoires": "amul réew | {n} réew | {n} réew"
+  },
+  "nav": {
+    "tele": "Tele",
+    "radio": "Rajo",
+    "international": "Àddina",
+    "thematiques": "Xeeti waxtaan",
+    "territoires": "Réew yi",
+    "regles_contenu": "Sàrti kontenu",
+    "radios": "Rajo yi",
+    "medias": "Medya",
+    "television": "Tele",
+    "mon_compte": "Sama kont"
+  },
+  "page_tele": {
+    "meta_titre": "Tele yu Afrig | AfricanS",
+    "meta_description": "Xoolal tele yu Afrig : ab porogaraam ci kow ci ekraŋ bépp, ba noppi benn wàll ci kanaal bu nekk ak li mu am.",
+    "proposer_contenu": "Digalal ab kontenu",
+    "titre": "Sunuy tele yu Afrig",
+    "sous_titre": "Benn rëdd ci kanaal bu nekk : say porogaraam dañuy wër ci wet, ni ab katalog.",
+    "c_est_quoi": "Lan mooy Africans Télé ?"
+  },
+  "page_tele_international": {
+    "meta_description": "Kanaal yi Africans defar, ci seen yoonu siiwal.",
+    "description": "Kanaal yi Africans defar. Tànnal benn walla ay yoonu siiwal ngir gëna leeral.",
+    "toutes_lignes": "Yoon yépp",
+    "vide": "Amul benn kanaalu Africans bu yor yoonu siiwal yii",
+    "vide_conseil": "Jéemal a tànn yeneen, walla yoon yépp."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Ci saa si | Africans Télé",
+    "meta_description": "Tele yu Afrig yiy génn leegi.",
+    "description": "Kanaal yiy génn leegi, ci seen grille porogaraam.",
+    "vide": "Amul benn kanaal buy génn leegi",
+    "vide_conseil": "Dellusil ginnaaw, walla nga wër kanaal yépp.",
+    "toutes_chaines": "Kanaal yépp"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Tele yu Afrig ci xeeti waxtaan : aada, espoor, xibaar…",
+    "description": "Kanaal yépp, fu mu mën a jóge, ñu defar leen ci xeeti waxtaan. Tànnal benn walla ay.",
+    "toutes": "Xeeti waxtaan yépp",
+    "vide": "Amul benn kanaal bu wax xeeti waxtaan yii",
+    "vide_conseil": "Jéemal a tànn yeneen, walla xeeti waxtaan yépp."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Tele ci réew | AfricanS",
+    "meta_description": "Tele yu Afrig ci réew mi ñuy daj.",
+    "description": "Kanaal yi ci réew mi ñuy daj. Kanaal yi daj kontinaa bi dañuy feeñ ci réew mu nekk.",
+    "tous": "Réew yépp",
+    "continentales": "amul kanaalu kontinaa | {n} kanaalu kontinaa, bu ñu waññiwul ci kaw, dañu koy yokk ci réew mu nekk. | {n} kanaalu kontinaa, yu ñu waññiwul ci kaw, dañu leen di yokk ci réew mu nekk.",
+    "vide": "Amul benn kanaal buy daj réew mii",
+    "vide_conseil": "Jéemal beneen réew."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood : Rajo ak Tele yu Afrig | AfricanS",
+    "sous_titre": "Wërël sunu dajale rajo ak tele yu Afrig",
+    "slogan": "Ñaari antenn, benn kontinaa",
+    "explorer": "Wërël",
+    "cartes": {
+      "tele": {
+        "titre": "Tele yu Afrig",
+        "description": "Gisal kanaalu tele yu Afrig ci saa si. Xibaar, mbégte ak aada, bësal rekk.",
+        "badge": "Tele"
+      },
+      "radio": {
+        "titre": "Rajo yu Afrig",
+        "description": "Déglul rajo yu Afrig yi gëna baax ci streaming. Misig, xibaar ak porogaraam yu bare 24/24.",
+        "badge": "Rajo"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Wéyal ko",
+    "mettre_en_pause": "Taxawal",
+    "reprendre": "Wéyal",
+    "pause": "Taxawal",
+    "retablir_son": "Delloo baat bi",
+    "couper_son": "Dagg baat bi",
+    "lecteur_video": "Doxalukaay wideyo",
+    "lecteur_audio": "Doxalukaay odiyo",
+    "erreur_video": "Wideyo bii mënul a dox.",
+    "erreur_contenu": "Kontenu bii mënul a dox.",
+    "service_illisible": "Kontenu bii mi ngi ci ab sarwiis bu nu xamul naka lañu koy doxale fii.",
+    "aucun_media": "Amul benn medya bu lëkkaloo ak kontenu bii.",
+    "ouvrir_source": "Ubbil fi mu jóge",
+    "lecture_impossible": "mënul a dox",
+    "position": "Fi mu tollu",
+    "volume": "Kàttanu baat",
+    "fermer": "Tëjal doxalukaay bi"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Amagul benn porogaraam buy génn",
+    "vide_conseil": "Kontenu yi dinañu feeñ fii bu ñu leen siiwalee.",
+    "a_la_une": "Ci kow"
+  },
+  "barre_filtres_tele": {
+    "aria": "Wërël kanaal yi"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "{n} kanaal | {n} kanaal | {n} kanaal"
+  },
+  "choix_famille_tele": {
+    "tout": "Lépp"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Amagul benn kanaal bu ñu siiwal",
+    "vide_conseil": "Dellusil ci kanam : kanaal yi ñu ngi ñëw.",
+    "voir_plus": "Gis yeneen kanaal"
+  },
+  "episodes": "amul pàcc | {n} pàcc | {n} pàcc",
+  "programmes": "amul porogaraam | {n} porogaraam | {n} porogaraam",
+  "actions": {
+    "proposer_idee": "Digalal ab xalaat",
+    "demander_animer": "Ñaanal yore ko",
+    "contacter": "Jokkool"
+  },
+  "section_chaine": {
+    "programmes": "amul porogaraam | {n} porogaraam | {n} porogaraam",
+    "vous_etes_role": "Yaw yaa di {role} ci kanaal bii",
+    "gerer_ma_chaine": "Toppatoo sama kanaal",
+    "gerer": "Toppatoo",
+    "explorer_chaine": "Wërël kanaal bi",
+    "voir_tous_programmes": "Gis {n} porogaraam yi",
+    "aucun_programme": "Kanaal bii yégleegul benn porogaraam.",
+    "a_propos": "Ci mbirum kanaal bi"
+  },
+  "rangee_contenus": {
+    "precedents": "Kontenu yi jiitu",
+    "suivants": "Kontenu yi topp"
+  },
+  "carte_contenu": {
+    "lire": "Doxal {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Porogaraam",
+    "en_ce_moment": "Leegi",
+    "rediffusion": "Génnaat",
+    "a_suivre": "Ci topp",
+    "a_heure": "ci {heure}"
+  },
+  "media_filters": {
+    "type": "Xeet",
+    "genre": "Xeet",
+    "par_type": "Tànnal ci xeetu porogaraam",
+    "par_territoire": "Tànnal ci réew",
+    "tous_territoires": "Réew yépp",
+    "par_genre": "Tànnal ci xeet",
+    "tous_genres": "Xeet yépp"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Li nga fa mën a def",
+    "outils": "Jumtukaay yi nga am",
+    "objectif": "Sunu jubluwaay",
+    "objectif_texte": "Màggal boppu, aada ak ndam yu Afrig, xamle te leeral mbir yu mag yi, te xamle jëfi yokkute ak liggéeyandoo ci kontinaa bi yépp.",
+    "compris": "Dégg naa"
+  },
+  "presentation_tele": {
+    "sous_titre": "Xool Afrig ci nataal",
+    "intro": "Afrig dafay nettali boppam te di nataal boppam. {marque} dajale na tele ak porogaraam yu Afrig, ci dokimantéer ba ci waxtaan, ci kronik ba ci magasin, ngir xool te siiwal aada, yokkute, xeltu ak {unite}.",
+    "unite": "booloog kontinaa bi",
+    "regarder_titre": "Xoolal porogaraam yi",
+    "regarder_texte": "Porogaraam ci xeeti waxtaan, waxtaan, dokimantéer ak kronik yoo mën a xool saa su la neexee.",
+    "explorer_titre": "Wërël tele yu Afrig",
+    "explorer_texte": "Wërël tele yi ci réew ak ci wàll, te toppal porogaraam bi ci kow ci kanaal bu nekk.",
+    "outil_streaming": "Streaming wideyo",
+    "outil_grille": "Grille porogaraam yi",
+    "outil_une": "Porogaraam bi ci kow",
+    "outil_filtres": "Tànn ci réew ak wàll"
+  },
+  "stations": "amul rajo | {n} rajo | {n} rajo",
+  "autres_medias": {
+    "titre": "Am na it ci Africamood",
+    "tele": "Tele yu Afrig"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio : Rajo yu Afrig | AfricanS",
+    "meta_description": "Gisal rajo yu Afrig yi gëna baax. Déglul ci saa si rajo yu Afrig yu àddina ak yu réew.",
+    "sous_titre": "Déglul Afrig ci saa si",
+    "c_est_quoi": "Lan mooy Africans Radio ?",
+    "slogan": "Ñaari xeetu rajo",
+    "explorer_compte": "Wërël, {compte}",
+    "passerelle_titre": "Sa bunt ci baati Afrig",
+    "passerelle_texte": "Dugal ci barewaayu misig ak aada yu Afrig ci sunuy rajo. Ci tamaru cosaan ba ci afrobeats yi gëna bees, gisal barewaayu baati kontinaa bi.",
+    "statistiques": "Lim yi",
+    "total": "Lépp",
+    "categories": {
+      "africans": {
+        "titre": "Rajo Africans",
+        "description": "Gisal rajo yu Afrig yu àddina yi gëna baax, yuy génne misig ak porogaraamu aada.",
+        "badge": "Àddina"
+      },
+      "nationales": {
+        "titre": "Rajo yu Réew",
+        "description": "Déglul rajo yu réew mu nekk ci Afrig, ak ay porogaraam yu dëkk ak xibaari gox.",
+        "badge": "Dëkk"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Rajo yu Réew | AfricanS",
+    "meta_description": "Déglul rajo yu réew yu Afrig, rajo ci rajo, ak seeni porogaraam.",
+    "titre": "Rajo yu Réew",
+    "accroche": "Rajo yu réew yu Afrig, rajo ci rajo, ak seeni porogaraam.",
+    "segment": "Yu réew",
+    "vide_titre": "Amagul benn rajo bu réew bu ñu siiwal",
+    "vide_texte": "Rajo yu réew yi dinañu feeñ fii."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Rajo Africans | AfricanS",
+    "meta_description": "Déglul Radio Africans : rajo yi platefoorm bi defar, rajo ci rajo, ak seeni porogaraam.",
+    "titre": "Rajo Africans",
+    "accroche": "Rajo yi Africans defar, rajo ci rajo, ak seeni porogaraam.",
+    "vide_titre": "Amagul benn rajo Africans bu ñu siiwal",
+    "vide_texte": "Rajo yi Africans defar dinañu feeñ fii."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Gis yeneen rajo",
+    "aucune_filtre": "Amul benn rajo bu dëppoo ak tànn yii",
+    "elargir": "Jéemal a yaatal sa seet.",
+    "reinitialiser_filtres": "Delloo tànn yi ci njàlbéen",
+    "filtres": "Tànn yi",
+    "type_programme": "Xeetu porogaraam",
+    "tous_types": "Xeet yépp",
+    "contribuer": "Indil sa wàll",
+    "attente_validation": "Digal bu nekk dina xaar ñu dëggal ko."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, ci saa si",
+    "ecouter_direct": "Déglul ci saa si",
+    "aucun_programme": "Rajo bii yégleegul benn porogaraam."
+  },
+  "presentation_radio": {
+    "sous_titre": "Déglul rajo yu Afrig ci saa si",
+    "intro": "Afrig am na junniy baat, junniy làkk ak junniy taariix. {marque} dajale na rajo yu kontinaa bi, yu réew, yu dëkk ak yu àddina, ngir déglu leen ci saa si ci benn doxalukaay rekk, ci sunuy làkk ak sunuy misig, {diaspora}.",
+    "diaspora": "ngir jege Afrig ak ay doomam yu tasaaroo",
+    "objectif_texte": "Siiwal làkk ak aada yu Afrig, dundal waxtaanu askan ak Afrig gépp, te jottali ñépp xibaar ak xam-xam yu am njariñ, ci onde yi, fu nekk.",
+    "ecouter_titre": "Déglul rajo yi",
+    "ecouter_texte": "Rajo yu réew, yu dëkk ak yu àddina, ngir déglu leen ci saa si ci benn doxalukaay odiyo rekk.",
+    "explorer_titre": "Wërël ci réew ak ci xeet",
+    "explorer_texte": "Tànnal rajo yi ci réew ak ci xeetu misig ngir gis say onde yu Afrig.",
+    "outil_direct": "Déglu ci saa si",
+    "outil_streaming": "Streaming odiyo",
+    "outil_filtres": "Tànn ci réew ak xeet"
+  },
+  "duree_heures": "{h} waxtu {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Dindi tànn yépp"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Yoonu siiwal yi",
+    "couverture": "Fi muy daj"
+  },
+  "bloc_contacts": {
+    "telephone": "Telefon",
+    "email": "Imeel",
+    "site_web": "Sit web",
+    "adresse": "Adrees",
+    "contacter": "Jokkool ak {nom}",
+    "ce_media": "medya bii"
+  },
+  "equipe_media": {
+    "titre": "Ekibu siiwal bi",
+    "voir_moins": "gis lu gëna tuuti",
+    "voir_plus": "gis yeneen ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Pàcc yi",
+    "au_total": "{n} lépp",
+    "vide": "Porogaraam bii amagul benn pàcc bu ñu siiwal.",
+    "voir_plus": "Gis yeneen pàcc"
+  },
+  "videos": "amul wideyo | {n} wideyo | {n} wideyo",
+  "voir_tous_episodes": "Gis {n} pàcc yi",
+  "page_chaine": {
+    "chaine": "Kanaal",
+    "description_defaut": "Kanaalu tele {nom}",
+    "meta_titre": "{nom}, Kanaalu tele | UAfricas",
+    "introuvable": "Gisuñu kanaal bi",
+    "introuvable_texte": "Kanaal bii amul, walla dañu ko dindi ci antenn bi.",
+    "retour": "Dellu ci tele bi",
+    "ses_programmes": "Ay porogaraamam",
+    "aucune_video": "Amagul benn wideyo bu ñu siiwal."
+  },
+  "enregistrements": "amul dencaat | {n} dencaat | {n} dencaat",
+  "page_station": {
+    "station": "Rajo",
+    "description_defaut": "Rajo {nom}",
+    "meta_titre": "{nom}, Rajo | UAfricas",
+    "introuvable": "Gisuñu rajo bi",
+    "introuvable_texte": "Rajo bii amul, walla dañu ko dindi ci antenn bi.",
+    "retour": "Dellu ci rajo bi",
+    "aucun_enregistrement": "Amagul benn dencaat bu ñu siiwal.",
+    "voir_tous": "Gis {n} dencaat yi"
+  },
+  "page_emission": {
+    "description_defaut": "Porogaraam {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Gisuñu porogaraam bi",
+    "introuvable_texte": "Porogaraam bii amul, walla siiwaluñu ko.",
+    "reactions": "Tontu yi ci porogaraam bi",
+    "vide_videos": "Amagul benn wideyo bu ñu siiwal ci porogaraam bii.",
+    "vide_enregistrements": "Amagul benn dencaat bu ñu siiwal ci porogaraam bii."
+  },
+  "page_episode": {
+    "emission": "Porogaraam",
+    "description_defaut_tele": "Porogaraam {titre}",
+    "description_defaut_radio": "Porogaraamu rajo {titre}",
+    "introuvable": "Gisuñu porogaraam bi",
+    "introuvable_texte": "Porogaraam bii amul, walla dañu ko dindi ci antenn bi.",
+    "episode_numero": "Pàcc {n}",
+    "autres_episodes": "Yeneen pàcc",
+    "voir_programme": "Xoolal porogaraam bi",
+    "en_ecoute": "Mi ngi koy déglu",
+    "animation": "Ki koy yore :",
+    "production": "Ki ko defar :"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Bëggu ma ko"
+  },
+  "commentaires": {
+    "vide_erreur": "Sa kàddu amul dara.",
+    "trop_long": "Kàddu gi warul a ëpp {max} araf.",
+    "erreur_envoi": "Njuumte am na ci yónnee bi. Jéemaatal.",
+    "membre": "Cër",
+    "placeholder": "Séddool sa xalaat ci kontenu bii…",
+    "connexion": "{lien} ngir bind kàddu.",
+    "connectez_vous": "Duggal",
+    "aucun": "Amagul benn kàddu : nekkal ki jëkk a tontu.",
+    "afficher_plus": "Wone yeneen kàddu"
+  },
+  "partager": {
+    "erreur": "Njuumte am na ci séddoo bi. Jéemaatal.",
+    "titre": "Séddool kontenu bii",
+    "texte": "Gisal {titre} ci AfricanS",
+    "vous_partagez": "Yaa ngi séddoo {titre}."
+  },
+  "signaler": {
+    "titre": "Yégleel kontenu bii",
+    "vous_signalez": "Yaa ngi yégle {titre} ci ekibu moderaasiyoŋ bi.",
+    "seuil_atteint": "Jërëjëf. Kontenu bii jot na ci limu yégle yi : dañu ko dindi ci antenn bi, te ab administaraatëer dina ko seet.",
+    "deja_signale": "Yégle nga woon kontenu bii. Sa yégle mi ngi denc.",
+    "enregistre": "Jërëjëf, sa yégle denc nañu ko. Ab administaraatëer dina ko seet.",
+    "signale": "Yégle nañu ko"
+  },
+  "regles": {
+    "sous_titre": "Li amul palaas ci sunuy antenn",
+    "intro": "Antenn Tele ak Rajo yu Africans ubbeeku nañu ci baat yépp yu kontinaa bi. Ubbeeku boobu dafa laaj benn sàrt : {exigence}.",
+    "exigence": "benn kontenu warul a lor nit ñi, askan yi walla njiiteef ju baax",
+    "interdits": "Kontenu yi ñu tere",
+    "attendons": "Li nuy xaar",
+    "signaler_titre": "Yégleel ab kontenu",
+    "signaler_texte": "Cër bu dugg mën na yégle ab kontenu, benn yoon ci kontenu bu nekk. Su yégle yu wuute ëppee ab lim, kontenu bi dañu koy {retrait} diirub ab administaraatëer di ko seet : mën na ko delloo walla far ko ba fàww.",
+    "retrait": "dindi ci antenn bi ci saa si",
+    "violence_titre": "Fitna",
+    "violence_detail": "Màggal, xiir walla yombal fitna ci melokaan yépp.",
+    "racisme_titre": "Xeetaate",
+    "racisme_detail": "Wax yu xeetaate, yu bañ doxandéem walla yuy taal mbañeel diggante askan yi.",
+    "discrimination_titre": "Xàjjale",
+    "discrimination_detail": "Kontenu yuy xàjjale ci góor ak jigéen, ci cosaan, ci diine walla ci lago.",
+    "gouvernance_titre": "Njiiteef ju bon",
+    "gouvernance_detail": "Màggal jëf yu juuyoo ak njariñu ñépp ak nguuru yoon.",
+    "corruption_titre": "Ger",
+    "corruption_detail": "Màggal, dëggal walla yombal ger.",
+    "diffusion_titre": "Siiwal bu ñu sañul",
+    "diffusion_detail": "Génnaat ab liggéey te yorul àq yi.",
+    "attente_sources": "Fi mu jóge mu leer",
+    "attente_respect": "Teggin ci nit ñi",
+    "attente_verifiable": "Wax yu ñu mën a seetlu",
+    "attente_droits": "Am àqu siiwal",
+    "attente_ton": "Baat buy tabax"
+  },
+  "contacter_support": {
+    "titre": "Jokkool ak « {nom} »",
+    "sous_titre": "Sa bataaxal dafay ubbi waxtaan bu kumpa ak ekibu medya bi.",
+    "envoye": "Bataaxal bi yónnee nañu ko",
+    "envoye_texte": "Waxtaan bi ubbeeku na : li ci des dina wéy ci say bataaxal.",
+    "ouvrir_messagerie": "Ubbil bataaxal yi",
+    "connexion_requise": "War nga dugg ngir yónnee bataaxal.",
+    "votre_message": "Sa bataaxal",
+    "placeholder": "Wonal sa porose, sa ñaan walla sa digal ci liggéeyandoo…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Xeetu waxtaanu kanaal bi",
+    "une_selectionnee": "1 bu ñu tànn",
+    "aucune": "dara",
+    "selectionnees": "{n} bu ñu tànn | {n} bu ñu tànn | {n} yu ñu tànn",
+    "filtrer": "Tànnal xeeti waxtaan yi…",
+    "aucune_recherche": "Amul benn xeetu waxtaan bu dëppoo ak seet bii.",
+    "requis_unique": "Kanaal bu taxaw ci benn xeetu waxtaan war na wone xeetu waxtaanam.",
+    "requis": "Medya bu ñu siiwal war na yor benn xeetu waxtaan lu mu néew néew."
+  },
+  "selecteur_couverture": {
+    "titre": "Réew yi muy daj",
+    "continentale_aide": "Medya bi dina feeñ ci réew mu nekk, tànn bu mu mën a doon.",
+    "choisis": "Réew yi ñu tànn",
+    "selectionnes": "{n} réew bu ñu tànn. | {n} réew bu ñu tànn. | {n} réew yu ñu tànn.",
+    "filtrer": "Tànnal réew yi…",
+    "aucun_recherche": "Amul benn réew bu dëppoo ak seet bii.",
+    "requis": "Medya bu ñu siiwal war na wone benn réew lu mu néew néew, walla daj Afrig gépp."
+  },
+  "proposition_support": {
+    "succes_texte": "Mi ngi {attente} ekibu {nom}. Dara du siiwalu ba ndogal am. Toppal ni muy doxe ci {lien}.",
+    "en_attente_decision": "xaar ndogalu",
+    "vos_propositions": "say digal"
+  },
+  "proposer_idee": {
+    "la_chaine": "kanaal bi",
+    "la_station": "rajo bi",
+    "requis": "Tur wi, firi bi ak sabab bi war nañu.",
+    "titre": "Digalal ab xalaat ci kontenu",
+    "sous_titre": "Ci ekibu {nom}",
+    "succes": "Xalaat bi yónnee nañu ko !",
+    "compte_requis": "Digal ab xalaat dafa laaj ab kont.",
+    "info": "Sa xalaat dañu koy yónnee ekibu {nom}, moom rekk moo koy jël walla bàyyi. Xalaat bu ñu jël du sos benn kontenu ci boppam : dafay dundal xalaatu siiwal bu {support}.",
+    "champ_titre": "Turu xalaat bi",
+    "champ_titre_placeholder": "Misaal : Ab kronik ci xeltu yu yomb yi ci sunu réew",
+    "champ_description": "Firi bu mat",
+    "champ_description_placeholder": "Waxal mbir mi, melokaan bi nga xalaat, ñi mu jagleel…",
+    "champ_justification": "Lu tax xalaat bii ?",
+    "champ_justification_placeholder": "Baat bii dina àndal sa xalaat ba ci ekibu siiwal bi.",
+    "envoyer": "Yónneel xalaat bi"
+  },
+  "demander_animation": {
+    "cette_chaine": "kanaal bii",
+    "cette_station": "rajo bii",
+    "requis": "Tool yépp yu am benn biddiiw war nañu.",
+    "titre": "Ñaanal yore ab porogaraam",
+    "sous_titre": "Ci {nom}",
+    "succes": "Ñaan bi yónnee nañu ko !",
+    "compte_requis": "Ñaan a yore ab porogaraam dafa laaj ab kont.",
+    "avertissement_titre": "Ñaan bii ëpp na ab porogaraam.",
+    "avertissement": "Su ñu ko nanguwee, dinga nekk {codetenteur} : dinga mën a toppatoo kontenu yu {support} ak grille porogaraamam, ni ekibam bu leegi.",
+    "codetenteur": "ki bokk ci {nom}",
+    "champ_nom": "Turu porogaraam bi nga bëgg",
+    "champ_nom_placeholder": "Misaal : Waxi liggéeykat yi",
+    "champ_presentation": "Wone porose bi",
+    "champ_presentation_placeholder": "Melokaan, diir, ndoxte, ñi mu jagleel, baatu siiwal…",
+    "champ_experience": "Sa mbóot ak sa wàll",
+    "champ_experience_placeholder": "Yaw kan nga ? Ban mbóot nga am ci yore walla defar porogaraam ?",
+    "champ_justification": "Lu tax ñaan bii ?",
+    "champ_justification_placeholder": "Baat bii dina àndal sa ñaan ba ci ekibu medya bi.",
+    "envoyer": "Yónneel ñaan bi"
+  },
+  "proposer_media": {
+    "err_nom": "Tur wi war na.",
+    "err_justification": "Waxal ci ay baat lu tax ngay digal kontenu bii.",
+    "err_thematique": "Tànnal xeetu waxtaanu kanaal bi.",
+    "err_territoires": "Tànnal benn walla ay réew, walla « Réew yépp ».",
+    "err_role": "Waxal ci ban wàll ngay digal medya bii.",
+    "err_role_autre": "Leeralal wàll bi nga tànn ci « Leneen ».",
+    "err_chaine": "Tànnal kanaal bi porogaraam bii di bokk.",
+    "err_station": "Tànnal rajo bi porogaraam bii di bokk.",
+    "err_theme": "Tànnal ab xeetu waxtaan bu njëkk.",
+    "err_theme_autre": "Leeralal xeetu waxtaan bu njëkk bi nga tànn ci « Leneen ».",
+    "etape_contenu": "Kontenu bi",
+    "etape_fichiers": "Fisiye ak fi mu jóge",
+    "etape_envoi": "Jokkoo ak yónnee",
+    "sous_titre": "Ab administaraatëer dina ko seet bala ñu koy siiwal",
+    "succes": "Digal bi yónnee nañu ko !",
+    "succes_texte": "Ab administaraatëer dina ko seet bala ñu koy siiwal. Mën nga topp ni muy doxe ci {lien}.",
+    "compte_requis": "Digal ab kontenu dafa laaj ab kont.",
+    "info": "Ab administaraatëer dina seet sa digal bala ñu koy siiwal. Du feeñ ci sit bi lu dul bu ñu ko dëggalee.",
+    "que_proposez": "Lan ngay digal ?",
+    "nom": "Tur",
+    "nom_placeholder": "Turu kanaal bi, rajo bi walla porogaraam bi",
+    "description_placeholder": "Wonal kontenu bi ci ay baat…",
+    "portee_chaine": "Fi kanaal bi di daj",
+    "portee_station": "Fi rajo bi di daj",
+    "territoriale": "Ci réew",
+    "territoriale_aide": "Benn walla ay réew, walla Afrig gépp.",
+    "thematique": "Xeetu waxtaan",
+    "thematique_aide": "Benn xeetu waxtaan rekk, ci réew yépp.",
+    "choisir_thematique": "Tànnal ab xeetu waxtaan…",
+    "thematique_info": "Amul réew boo war a wone : kanaal bu taxaw ci xeetu waxtaan dafay daj réew yépp.",
+    "a_quel_titre": "Ci ban wàll ngay digal medya bii ?",
+    "choisir": "Tànnal…",
+    "precisez_role": "Leeralal sa wàll",
+    "chaine_rattachement": "Kanaal bi mu bokk",
+    "station_rattachement": "Rajo bi mu bokk",
+    "choisir_chaine": "Tànnal ab kanaal…",
+    "choisir_station": "Tànnal ab rajo…",
+    "aucune_chaine": "Amagul benn kanaal bu ñu siiwal. Digalal benn njëkk, walla xaar ba ñu dëggal ko.",
+    "aucune_station": "Amagul benn rajo bu ñu siiwal. Digalal benn njëkk, walla xaar ba ñu dëggal ko.",
+    "theme_phare": "Xeetu waxtaan bu njëkk",
+    "choisir_theme": "Tànnal ab xeetu waxtaan…",
+    "autre_preciser": "Leneen (leeralal ko)",
+    "precisez_theme": "Leeralal xeetu waxtaan bu njëkk bi",
+    "audio": "Odiyo",
+    "flux": "Flux bu génne",
+    "lien_placeholder": "…walla taafal ab lëkkalekaay (YouTube, flux ci internet…)",
+    "fichier_choisi": "Fisiye bi ñu tànn : {nom}, toolu lëkkalekaay bi dees na ko tëj.",
+    "image_couverture": "Nataalu kow",
+    "source": "Fi medya bi jóge",
+    "source_placeholder": "Fan la kontenu bii jóge ?",
+    "auteur": "Ki sos kontenu bi",
+    "auteur_placeholder": "Kan moo ko def ?",
+    "contacts_titre": "Jokkoob sa medya",
+    "contacts_aide_chaine": "Warul. Jokkoo yii dinañu feeñ ci xëtu kanaal bi bu ñu dëggalee digal bi : bul ci def lu dul li nga nangu ñépp xam ko.",
+    "contacts_aide_station": "Warul. Jokkoo yii dinañu feeñ ci xëtu rajo bi bu ñu dëggalee digal bi : bul ci def lu dul li nga nangu ñépp xam ko.",
+    "adresse_placeholder": "Kër gu mag, gox, dëkk",
+    "pourquoi": "Lu tax ngay digal kontenu bii ?",
+    "pourquoi_placeholder": "Baat bii dina àndal sa digal ba ci administaraatëer bi.",
+    "soumettre": "Yónneel"
+  },
+  "page_propositions": {
+    "fil": "Digal yu medya",
+    "titre": "Samay digal yu medya",
+    "sous_titre": "Toppal ni ñuy seete say digal yu kanaal, rajo ak porogaraam.",
+    "meta_titre": "Samay digal yu medya | UAfricas",
+    "vide": "Digaloogul benn medya ba leegi.",
+    "vide_conseil": "Butoŋ « Digalal ab kontenu » mi ngi ci xëti Rajo ak Tele.",
+    "proposee_le": "digal nañu ko {date}",
+    "motif_refus": "Sababu gàntu gi :",
+    "publiee": "Siiwal nañu ko ci sit bi.",
+    "commentaire_admin": "Kàddug administaraatëer bi : {commentaire}",
+    "retirer": "Dindil digal bii"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Ñaan bu amul tur",
+    "chargement": "Mi ngi yeb ñaan yi…",
+    "vide": "Amul benn ñaan buy xaar. Xalaat ci kontenu ak ñaan ngir yore porogaraam yu ganesi yi yónnee dinañu feeñ fii.",
+    "proposee_par": "{nom} moo ko digal",
+    "accepter_info": "Nangu ñaan bii dina yokk {nom} ci ekibu medya bi : dina mën a defar ay waxtu ci grille bi.",
+    "accepter": "Nangul",
+    "refuser": "Gàntul",
+    "proprietaire_seul": "Boroom medya bi rekk moo jël ndogal ci ñaan yii.",
+    "motif_refus": "Sababu gàntu gi",
+    "minimum": "({n} araf lu néew)",
+    "motif_placeholder": "Leeralal sa ndogal ki ko bind…",
+    "confirmer_refus": "Dëggalal gàntu gi"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Jëfandikukat",
+    "invitation_envoyee": "Woote bi yónnee nañu ko {email}.",
+    "invitation_enregistree": "Woote bi denc nañu ko ngir {email} : dinañu ko ko won su binduwee.",
+    "confirmer_retrait": "Dindi {nom} ci boroomi medya bii ?",
+    "titre": "Boroomi medya bi",
+    "sous_titre": "Ñi ñu may ñu jiite kanaal bii walla rajo bii.",
+    "vous": "(yaw)",
+    "retirer": "Dindil {nom}",
+    "aucun": "Amul benn boroom buy jëf ci medya bii.",
+    "inviter_personne": "Wooal ab nit",
+    "email_placeholder": "adrees{'@'}misaal.org",
+    "inviter": "Wooal",
+    "anciens": "Boroom yu jëkk yi",
+    "retire_le": "Dindi nañu ko {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Kont bu ci lëkkaloo",
+    "enregistree": "Ekib bi denc nañu ko, {n} nit. | Ekib bi denc nañu ko, {n} nit. | Ekib bi denc nañu ko, {n} nit.",
+    "videe": "Ekib bi dindi nañu ñépp.",
+    "aide": "Ñiy def kontenu bii. Tur ak liggéey war nañu ; réew ak jokkoo warul.",
+    "ajouter": "Yokkal ab nit",
+    "vide": "Amul benn nit bu ñu bind. Wàllu « ekib » bi du feeñ ci xëti ñépp.",
+    "position": "Palaas bu {n}{suffixe}",
+    "remonter": "Yéegal",
+    "descendre": "Wàccal",
+    "retirer": "Dindil nit kii",
+    "nom": "Sant",
+    "prenom": "Tur",
+    "fonction": "Liggéey",
+    "fonction_placeholder": "Njiitu porogaraam yi",
+    "territoire_placeholder": "Senegaal",
+    "contact": "Jokkoo ci liggéey",
+    "contact_placeholder": "redaksiyoŋ{'@'}misaal.org",
+    "compte": "Kont UAfricas :",
+    "rattache": "lëkkaloo na",
+    "non_rattache": "lëkkaloowul",
+    "fermer": "tëj",
+    "rechercher": "seet",
+    "detacher": "tekki",
+    "recherche_placeholder": "Sant, tur walla imeel",
+    "chercher": "Seetal",
+    "recherche_en_cours": "Mi ngi seet…",
+    "aucun_compte": "Gisuñu benn kont. Loolu tereesul dara : fiis bu amul kont baax na.",
+    "incomplet": "Nit ku nekk war na am tur ak liggéey lu mu néew néew.",
+    "enregistrer": "Dencal ekib bi",
+    "annuler": "Neenal samay coppite",
+    "suffixe_ordinal": {
+      "zero": "eel",
+      "one": "eel",
+      "two": "eel",
+      "few": "eel",
+      "many": "eel",
+      "other": "eel"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fisiye walla lëkkalekaay odiyo",
+    "media_video": "Fisiye walla lëkkalekaay wideyo",
+    "err_titre": "Turu pàcc bi war na.",
+    "err_media": "Mënuñu sos pàcc te amul medyaam.",
+    "mis_a_jour": "Pàcc bi yeesal nañu ko.",
+    "err_creation": "Mënuñu ko sos",
+    "publie": "Pàcc bi siiwalees na.",
+    "soumis": "Pàcc bi yónnee nañu ko : ñépp dinañu ko gis bu ñu ko dëggalee.",
+    "supprime": "Pàcc bi far nañu ko.",
+    "err_suppression": "Mënuñu ko far",
+    "err_ordre": "Toftaleem bi gàntees na",
+    "err_operation": "Jëf bi gàntees na",
+    "ajouter": "Yokkal ab pàcc",
+    "info_validation": "Pàcc bu nga yónnee dañu koy seet bala ñu koy dëggal. Su ñu ko gàntoo, dinga xam sabab bi, te pàcc bi dina des lu ñu mën a soppi ngir yónneewaat ko.",
+    "vide": "Porogaraam bii amagul benn pàcc.",
+    "monter": "Yéegal",
+    "media_manquant": "Medya bi amul",
+    "motif_refus": "Sababu gàntu gi : {motif}",
+    "retirer_une": "Dindi ko ci kow",
+    "mettre_une": "Teg ko ci kow",
+    "modifier_titre": "Soppil pàcc bi",
+    "nouveau_titre": "Pàcc bu bees",
+    "titre_placeholder": "Turu pàcc bi",
+    "remplacer_media": "Soppi medyau pàcc bu ñu siiwal dafay delloo ko ci seet bi.",
+    "numero": "Nimerou pàcc",
+    "duree": "Diir (simili)",
+    "confirmer_suppression": "Far « {titre} » ?",
+    "suppression_info": "Pàcc bi dina génn ci wër gi ak ci béreb bu ñépp. Tontu ak kàddu yi ci aju dinañu des."
+  },
+  "cadence_courte": {
+    "quotidienne": "Bés bu nekk",
+    "hebdomadaire": "Ayu-bés",
+    "ponctuelle": "Benn yoon",
+    "mensuelle": "Weer wu nekk"
+  },
+  "grille": {
+    "programme_inconnu": "Porogaraam bu ñu xamul",
+    "confirmer_suppression": "Far waxtu {heure} bi ?",
+    "titre": "Grille porogaraam",
+    "fuseau": "Waxtu yi ci {fuseau} lañu leen bind, lu dul su ñu waxee leneen.",
+    "ajouter": "Yokkal ab waxtu",
+    "vide": "Amul benn waxtu bu ñu waajal.",
+    "creer_premier": "Sosal waxtu bu jëkk bi",
+    "ajouter_jour": "Yokkal ab waxtu ci {jour}",
+    "aucun": "Amul benn waxtu.",
+    "ep_court": "{n} pàcc",
+    "indisponible": "Porogaraam bi amul : waxtu bii yégleewul dara.",
+    "modifier_titre": "Soppil waxtu bi",
+    "nouveau_titre": "Waxtu bu bees",
+    "choisir_programme": "Tànnal ab porogaraam…",
+    "episodes_publies": "amul pàcc bu ñu siiwal | {n} pàcc bu ñu siiwal | {n} pàcc yu ñu siiwal",
+    "cadence": "ndoxte {cadence}",
+    "sans_episode": "Su amul benn pàcc bu ñu siiwal, waxtu bii du yégle dara ñépp.",
+    "recurrence": "Delloosi",
+    "chaque_semaine": "Ayu-bés bu nekk",
+    "tous_les_jours": "Bés bu nekk",
+    "jour": "Bés",
+    "heure_debut": "Waxtuw tàmbali",
+    "duree": "Diir (simili)",
+    "fuseau_horaire": "Waxtu réew",
+    "date_effet": "Taariixu tàmbali wër gi",
+    "date_effet_aide": "Pàcc bu jëkk bu porogaraam bi dina génn ci taariix bii ; yi ci topp dinañu topp seen toftaleem, ba noppi seri bi tàmbaliwaat.",
+    "fin_prevue": "Dina jeex ci {heure}.",
+    "prochaine": "Génn gu ci topp",
+    "rotation": "Wër gi mi ngi tàmbalee ci {date}",
+    "rediffusion": "génnaat"
+  },
+  "mes_supports": {
+    "err_titre": "Tur wi war na.",
+    "err_creation": "Mënuñu ko sos.",
+    "vide": "Yorul benn medya ba leegi.",
+    "vide_aide": "Dinga nekk boroom su ñu dëggalee sa digal ci kanaal walla rajo : yaa nekk boroom bi, walla soo nangoo wooteg ab boroom.",
+    "mes_invitations": "Samay woote",
+    "echeances": "Àppi say porogaraam",
+    "attendu_le": "ñu ngi ko xaar {date}",
+    "deja_soumis": "amul pàcc bu ñu yónnee | {n} pàcc yónnee nañu ko ba noppi, ngi xaar ñu dëggal ko. | {n} pàcc yónnee nañu leen ba noppi, ngi xaar ñu dëggal leen.",
+    "aucun_episode": "Porogaraam bii amul benn pàcc bu ñu siiwal : ay waxtuam yégleewuñu dara.",
+    "support": "Medya",
+    "sans_nom": "Medya bu amul tur",
+    "depuis": "Boroom bi ci {date}",
+    "page_publique": "Xoolal xët wu ñépp",
+    "fermer_gestion": "Tëjal toppatoo gi",
+    "programmes": "Porogaraam yi",
+    "nouveau_programme": "Porogaraam bu bees",
+    "aucun_programme": "Amagul benn porogaraam. Porogaraam mën nañu ko bind te amul fisiye : pàcc yi dinañu ñëw ginnaaw.",
+    "en_attente": "{n} ngi xaar",
+    "refuses": "amul bu ñu gàntu | {n} bu ñu gàntu | {n} yu ñu gàntu",
+    "masquer_episodes": "Nëbbal pàcc yi",
+    "gerer_episodes": "Toppatoo pàcc yi",
+    "equipe_de": "Ekibu « {titre} »",
+    "grille_sans_programme": "Medya bii amagul benn porogaraam : sosal benn bala ngay defar grille bi.",
+    "thematique_support": "Xeetu waxtaanu medya bi",
+    "thematiques_couverture": "Xeeti waxtaan ak réew yi muy daj",
+    "support_thematique": "Medya bu taxaw ci xeetu waxtaan : dafay daj réew yépp, amul réew boo war a bind.",
+    "fiche_enregistree": "Fiis bi denc nañu ko.",
+    "enregistrer_fiche": "Dencal fiis bi",
+    "demandes": "Ñaan yi ñu jot",
+    "demandes_aide": "Xalaat ci kontenu yu ganesi yi yónnee ak ñaan ngir yore porogaraam yu ñu yónnee medya bii.",
+    "acces": "Toppatoo sañ-sañ yi",
+    "acces_aide": "Ku mën a jiite medya bii : ñi ci bokk ak ñiy defar porogaraam. Du soppi dara ci ekibu siiwal bi ñu siiwal ci kaw.",
+    "creation_aide": "Ci {nom}. Porogaraam bi dañu koy sos ni mbind mu matul ; dina feeñ ci ñépp bu ñu dëggalee benn ci ay pàccam.",
+    "titre_placeholder": "Misaal : Waxtaan bu Mag bi",
+    "periodicite": "Ndoxte",
+    "periodicite_aide": "Ngir yégal la àpp bu amul pàcc la, du ngir tànn ni muy génne.",
+    "creer_programme": "Sosal porogaraam bi"
+  },
+  "page_mes_supports": {
+    "titre": "Samay medya",
+    "sous_titre": "Kanaal ak rajo yi nga yor : seen grille porogaraam, ñaan yi ñu jot ak ñi lay àndal.",
+    "meta_titre": "Samay medya | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Woote yu medya",
+    "titre": "Samay woote yu medya",
+    "sous_titre": "Digal yi ñu la yónnee ngir nga bokk ci yore ab kanaal walla ab rajo.",
+    "meta_titre": "Samay woote yu medya | UAfricas",
+    "acceptee": "Woote bi nangu nañu ko.",
+    "voir_supports": "Xoolal samay medya",
+    "vide": "Jotoo benn woote.",
+    "vide_aide": "Boroom kanaal walla rajo mën na la woo ngir nga bokk ci ekibam.",
+    "invitation_du": "woote bu {date}",
+    "propose_role": "{invitant} dafa la digal wàllu {role}.",
+    "expiree": "Woote bii jeex na ci {date} ; mënatoo ko tontu.",
+    "repondre_avant": "Tontu ko bala {date}",
+    "retrouver": "Gisal medya bii ci « Samay medya »",
+    "un_detenteur": "Benn ci boroomi medya bi"
+  }
+}

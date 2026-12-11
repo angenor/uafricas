@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Gbogbo ẹ̀ka",
+    "agriculture": "Iṣẹ́ àgbẹ̀",
+    "informatique": "Kọ̀ǹpútà",
+    "immobilier": "Ilé àti ilẹ̀",
+    "voitures": "Ọkọ̀ ayọ́kẹ́lẹ́",
+    "electronique": "Ẹ̀rọ abánáṣiṣẹ́",
+    "formation": "Ìdánilẹ́kọ̀ọ́"
+  },
+  "types": {
+    "vente": "Títà",
+    "troc": "Pàṣípààrọ̀ ọjà",
+    "don": "Ẹ̀bùn",
+    "association": "Ẹgbẹ́",
+    "opportunite": "Àǹfààní",
+    "opportunite_investissement": "Àǹfààní ìdókòwò"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Náírà",
+    "usd": "Dọ́là US"
+  },
+  "conditions": {
+    "neuf": "Tuntun",
+    "occasion": "Àlòkù",
+    "reconditionne": "Tí a tún ṣe",
+    "non_applicable": "Kò kàn án"
+  },
+  "prix": {
+    "gratuit": "Ọ̀fẹ́"
+  },
+  "erreurs": {
+    "chargement_annonces": "Àṣìṣe nígbà tí a ń gbé àwọn ìpolówó wọlé",
+    "reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
+    "annonce_introuvable": "A kò rí ìpolówó náà",
+    "creation_impossible": "Kò ṣeé ṣẹ̀dá",
+    "publication": "Àṣìṣe nígbà ìtẹ̀jáde",
+    "envoi_impossible": "Kò ṣeé fi ránṣẹ́",
+    "contact_auteur": "Kò ṣeé kàn sí olùkọ̀wé",
+    "chargement_impossible": "Kò ṣeé gbé wọlé",
+    "chargement_mes_annonces": "Àṣìṣe nígbà tí a ń gbé àwọn ìpolówó yín wọlé",
+    "modification_impossible": "Kò ṣeé ṣàtúnṣe",
+    "modification": "Àṣìṣe nígbà àtúnṣe",
+    "action_impossible": "Iṣẹ́ náà kò ṣeé ṣe",
+    "conclure": "Kò ṣeé sàmì sí i pé ó ti parí",
+    "suppression_impossible": "Kò ṣeé pa rẹ́",
+    "supprimer": "Kò ṣeé pa rẹ́",
+    "retirer_photo": "Kò ṣeé yọ fọ́tò náà kúrò",
+    "ajouter_favori": "Kò ṣeé fi kún àwọn àyànfẹ́",
+    "retirer_favori": "Kò ṣeé yọ kúrò nínú àwọn àyànfẹ́",
+    "chargement_favoris": "Àṣìṣe nígbà tí a ń gbé àwọn àyànfẹ́ wọlé"
+  },
+  "carte": {
+    "quantite_min": "Ó kéré tán {n} ẹyọ"
+  },
+  "fil": {
+    "publie": "Ti tẹ̀ jáde {quand}",
+    "bandeau": "{type} lórí Afromarket",
+    "voir_annonce": "Wo ìpolówó náà",
+    "un_membre": "Ọmọ ẹgbẹ́ kan",
+    "action": "ti tẹ ìpolówó kan jáde",
+    "sans_contrepartie": "Láìsí sísan owó"
+  },
+  "favori": {
+    "retirer": "Yọ kúrò nínú àwọn àyànfẹ́",
+    "ajouter": "Fi kún àwọn àyànfẹ́",
+    "en_favori": "Nínú àwọn àyànfẹ́"
+  },
+  "filtres": {
+    "titre": "Àwọn àṣẹ́",
+    "type_echange": "Irú pàṣípààrọ̀",
+    "fourchette_prix_fcfa": "Ààlà iye owó (FCFA)",
+    "min": "Kéré jù",
+    "max": "Pọ̀ jù",
+    "trier_par": "Tò ní ìbámu pẹ̀lú",
+    "tri_recent": "Tuntun jù lọ",
+    "tri_prix_asc": "Iye owó láti kékeré",
+    "tri_prix_desc": "Iye owó láti ńlá",
+    "reinitialiser": "Tún àwọn àṣẹ́ ṣe"
+  },
+  "hero": {
+    "titre_debut": "Ọjà",
+    "titre_fin": "Áfíríkà",
+    "sous_titre": "Ẹ ṣàwárí àwọn ohun iyebíye kárí Áfíríkà. Ẹ rà, ẹ tà, ẹ ṣe pàṣípààrọ̀.",
+    "recherche_placeholder": "Ẹ wá ìpolówó kan...",
+    "publier": "Tẹ ìpolówó jáde",
+    "annonces": "Àwọn ìpolówó"
+  },
+  "decouverte": {
+    "sous_titre": "Ọjà Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun"
+  },
+  "presentation": {
+    "titre": "Ọjà Áfíríkà",
+    "sous_titre": "Ọjà àjọṣe ti Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun",
+    "intro_nom": "Ọjà Áfíríkà",
+    "intro": "{nom} jẹ́ ọjà orí ayélujára níbi tí Áfíríkà, àwọn ọmọ rẹ̀ ní òkè òkun àti àwọn àwùjọ ìran Áfíríkà ti ń {actions}. Nípa sísopọ̀ àwọn olùpèsè, àwọn ilé iṣẹ́ kékeré àti àwọn olùrà ní tààrà, ó ń mú kí òwò máa lọ láàrin ilẹ̀ ńlá náà àti pẹ̀lú ìyókù ayé, ó sì ń fi àwọn ọjà, ọgbọ́n iṣẹ́ àti àwọn àmì-ìdánimọ̀ wa hàn.",
+    "intro_actions": "rà, tà, ṣe pàṣípààrọ̀ tí wọ́n sì ń ran ara wọn lọ́wọ́",
+    "ce_que_vous_pouvez_faire": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Ta ọjà àti iṣẹ́",
+        "texte": "Ẹ fi ohun tí ẹ ń ṣe tàbí tí ẹ ń pèsè hàn, kí ẹ sì dé ọ̀dọ̀ gbogbo àwùjọ."
+      },
+      "echanger": {
+        "titre": "Ṣe pàṣípààrọ̀",
+        "texte": "Ẹ ṣe pàṣípààrọ̀ ọjà láàrin àwọn ọmọ ẹgbẹ́, láìfi dandan lo owó."
+      },
+      "donner": {
+        "titre": "Fúnni kí ẹ sì gbà",
+        "texte": "Ẹ fi ọjà tàbí ohun èlò tọrẹ, tàbí kí ẹ rí ìrànlọ́wọ́ tí ẹ nílò."
+      },
+      "opportunites": {
+        "titre": "Lo àwọn àǹfààní",
+        "texte": "Ẹ rí àwọn àǹfààní òwò kí ẹ sì dá àjọṣepọ̀ sílẹ̀ kárí ilẹ̀ ńlá náà."
+      }
+    },
+    "outils_titre": "Àwọn irinṣẹ́ tí ẹ ní",
+    "outils": {
+      "marche_dedie": "Ọjà àkànṣe",
+      "catalogue": "Àkójọ ọjà tó kún rẹ́rẹ́",
+      "messagerie": "Ìfiránṣẹ́ inú pẹpẹ"
+    },
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif_texte": "Mímú òwò láàrin Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun gbèrú, gbígbé ọgbọ́n iṣẹ́ ilẹ̀ ńlá náà lárugẹ, àti ṣíṣe àtìlẹ́yìn fún àwọn ilé iṣẹ́ kékeré àti àwọn oníṣòwò àdúgbò.",
+    "compris": "Ó yé mi"
+  },
+  "form": {
+    "type_annonce": "Irú ìpolówó",
+    "titre_placeholder": "Àpẹẹrẹ : Kẹ̀kẹ́ orí òkè tó wà ní ipò dáadáa",
+    "description_placeholder": "Ẹ ṣàlàyé ohun náà, ipò rẹ̀, àwọn àlàyé tó wúlò…",
+    "categorie": "Ẹ̀ka",
+    "choisir_categorie": "Yan ẹ̀ka kan",
+    "etat_article": "Ipò ohun náà",
+    "secteur": "Ẹ̀ka iṣẹ́",
+    "facultatif": "àṣàyàn",
+    "aucun_secteur": "Kò sí ẹ̀ka",
+    "secteur_autre": "Òmíràn (ẹ ṣàlàyé)…",
+    "preciser_secteur": "Ṣàlàyé ẹ̀ka náà",
+    "secteur_placeholder": "Àpẹẹrẹ : Ìwakùsà, Ìrìn-àjò afẹ́…",
+    "prix": "Iye owó",
+    "devise": "Owó",
+    "prix_negociable": "Iye owó ṣeé jíròrò",
+    "ville": "Ìlú",
+    "ville_placeholder": "Àpẹẹrẹ : Dakar",
+    "adresse_facultative": "Àdírẹ́sì (àṣàyàn)",
+    "adresse_placeholder": "Àdúgbò, àmì ibi…",
+    "quantite": "Iye tó wà",
+    "territoires_cibles": "Àwọn agbègbè tí a dojú kọ",
+    "afrique": "Áfíríkà",
+    "hors_afrique": "Lẹ́yìn Áfíríkà",
+    "tout_deselectionner": "Yọ gbogbo àṣàyàn kúrò",
+    "toute_afrique": "Gbogbo Áfíríkà",
+    "tout_hors_afrique": "Gbogbo ibi lẹ́yìn Áfíríkà",
+    "photos_actuelles": "Àwọn fọ́tò tó wà báyìí",
+    "principale": "Àkọ́kọ́",
+    "ajouter_photos": "Fi fọ́tò kún",
+    "photos": "Àwọn fọ́tò",
+    "photos_aide": "(JPEG/PNG/WebP, 3 Mo ní pọ̀ jù, {n} lápapọ̀)",
+    "apercu": "àwòtẹ́lẹ̀",
+    "publiez_en_tant_que": "Ẹ ń tẹ̀ ẹ́ jáde gẹ́gẹ́ bí",
+    "nom_propre": "Ní orúkọ ara mi",
+    "nom_propre_aide": "A ó fi ìsọfúnni ìkànsí hàn tí wọ́n bá béèrè",
+    "entreprise": "Ní orúkọ ilé iṣẹ́ kan",
+    "entreprise_aide": "Àwọn ìsọfúnni ìkànsí yóò hàn sí gbogbo ènìyàn",
+    "nom_entreprise": "Orúkọ ilé iṣẹ́",
+    "nom_entreprise_placeholder": "Àpẹẹrẹ : Sahel Distribution SARL",
+    "telephone": "Fóònù",
+    "email": "Ímeèlì",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Àdírẹ́sì",
+    "adresse_entreprise_placeholder": "Àdírẹ́sì ilé iṣẹ́",
+    "site_web": "Ojú òpó wẹ́ẹ̀bù tàbí ojú-ìwé ìkànnì àjọlò",
+    "etapes": {
+      "annonce": "Ìpolówó náà",
+      "prix_lieu": "Iye owó & ibi",
+      "photos": "Àwọn fọ́tò",
+      "vous": "Ẹ̀yin"
+    },
+    "erreurs": {
+      "format": "Fọ́ọ̀mátì tí a kò gbà : {nom} (JPEG, PNG tàbí WebP nìkan).",
+      "taille": "Fọ́tò ti tóbi jù : {nom} (3 Mo ní pọ̀ jù).",
+      "max_photos": "Fọ́tò {n} ní pọ̀ jù fún ìpolówó kan.",
+      "retirer_photo": "Kò ṣeé yọ fọ́tò náà kúrò.",
+      "titre_court": "Àkọlé gbọ́dọ̀ ní ó kéré tán lẹ́tà 3.",
+      "description_courte": "Àpèjúwe gbọ́dọ̀ ní ó kéré tán lẹ́tà 10.",
+      "categorie": "Ẹ jọ̀wọ́ ẹ yan ẹ̀ka kan.",
+      "prix": "Iye owó tó ju 0 lọ jẹ́ dandan fún títà.",
+      "photo_requise": "Ó kéré tán fọ́tò kan jẹ́ dandan.",
+      "nom_entreprise": "Orúkọ ilé iṣẹ́ jẹ́ dandan.",
+      "lien": "Lìǹkì gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú http:// tàbí https://.",
+      "generique": "Àṣìṣe kan ṣẹlẹ̀."
+    }
+  },
+  "pagination": "Ojú-ìwé {page} / {total}",
+  "modale_sous_titre": "Títà, pàṣípààrọ̀, ẹ̀bùn tàbí àǹfààní ìdókòwò",
+  "etats": {
+    "publiee": "Ti tẹ̀ jáde",
+    "conclue": "Ti parí",
+    "suspendue": "Ti dá dúró",
+    "expiree": "Ti pẹ́ jù",
+    "brouillon": "Àkọsílẹ̀ àkọ́kọ́",
+    "en_attente": "Ń dúró de ìfọwọ́sí",
+    "supprimee": "Ti pa rẹ́"
+  },
+  "favoris": {
+    "titre": "Àwọn àyànfẹ́ mi",
+    "sous_titre": "Àwọn ìpolówó Afromarket tí ẹ ti fi pamọ́.",
+    "vide_titre": "Kò sí àyànfẹ́",
+    "vide_texte": "Ẹ ṣàwárí ọjà kí ẹ sì fi àwọn ìpolówó kún àwọn àyànfẹ́ yín.",
+    "explorer": "Ṣàwárí ọjà",
+    "titre_page": "Àwọn àyànfẹ́ mi - Ọjà Áfíríkà - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Àwọn ìpolówó mi",
+    "sous_titre": "Ẹ ṣàkóso àwọn ìpolówó yín : ṣàtúnṣe, sàmì sí i pé ó ti parí tàbí pa rẹ́.",
+    "vide_titre": "Kò sí ìpolówó",
+    "vide_texte": "Ẹ tẹ ìpolówó àkọ́kọ́ yín jáde lórí Ọjà Áfíríkà.",
+    "marquer_conclue": "Sàmì sí i pé ó ti parí",
+    "modifier_titre": "Ṣàtúnṣe ìpolówó náà",
+    "titre_page": "Àwọn ìpolówó mi - Ọjà Áfíríkà - AfricanS",
+    "confirmer_conclure": "Ṣé kí a sàmì sí ìpolówó yìí pé ó ti parí ? Kò ní hàn sí gbogbo ènìyàn mọ́.",
+    "confirmer_supprimer": "Ṣé kí a pa ìpolówó yìí rẹ́ pátápátá ?"
+  },
+  "index": {
+    "titre_page": "Afromarket : Ọjà gbogbo Áfíríkà | AfricanS",
+    "meta_description": "Àwọn ìpolówó títà, pàṣípààrọ̀ àti ẹ̀bùn kárí Áfíríkà : iṣẹ́ àgbẹ̀, kọ̀ǹpútà, ilé àti ilẹ̀ àti àwọn mìíràn.",
+    "tri_recentes": "Àwọn tuntun jù lọ",
+    "sous_titre": "Rà, tà, ṣe pàṣípààrọ̀ kí ẹ sì ran ara yín lọ́wọ́ kárí ilẹ̀ ńlá náà",
+    "aide": "Kí ni Afromarket ?",
+    "rechercher": "Wá ìpolówó kan",
+    "recherche_placeholder": "Ọjà, iṣẹ́, ọ̀rọ̀ kókó…",
+    "annonces_mot": "ìpolówó | ìpolówó | ìpolówó",
+    "filtres_actifs": "kò sí àṣẹ́ | àṣẹ́ {n} | àṣẹ́ {n}",
+    "erreur_chargement": "Kò ṣeé gbé àwọn ìpolówó wọlé",
+    "page_precedente": "Ojú-ìwé tó ṣáájú",
+    "page_suivante": "Ojú-ìwé tó kàn",
+    "vide_titre": "A kò rí ìpolówó kankan",
+    "vide_texte": "Ẹ gbìyànjú láti ṣàtúnṣe àwọn àṣẹ́ yín, tàbí kí ẹ tẹ ìpolówó àkọ́kọ́ jáde.",
+    "fourchette_prix": "Ààlà iye owó",
+    "mon_espace": "Àyè mi"
+  },
+  "detail": {
+    "annonce": "Ìpolówó",
+    "introuvable": "A kò rí ìpolówó náà",
+    "introuvable_texte": "Ó ṣeé ṣe kí olùkọ̀wé rẹ̀ ti yọ ọ́ kúrò.",
+    "retour": "Padà sí àwọn ìpolówó",
+    "publie_le": "Ti tẹ̀ jáde ní {date}",
+    "quantite_min": "Iye tó kéré jù : ẹyọ {n}",
+    "coordonnees": "Ìsọfúnni ìkànsí olùpolówó",
+    "site_web": "Ojú òpó wẹ́ẹ̀bù / ìkànnì àjọlò",
+    "annonceur": "Olùpolówó",
+    "actions": "Àwọn iṣẹ́",
+    "votre_annonce": "Ìpolówó yín nìyí.",
+    "gerer": "Ṣàkóso àwọn ìpolówó mi",
+    "contacter_auteur": "Kàn sí olùkọ̀wé",
+    "connexion_requise": "Ẹ wọlé láti kàn sí olùkọ̀wé ìpolówó yìí.",
+    "contacter_annonceur": "Kàn sí olùpolówó",
+    "votre_message": "Ìfiránṣẹ́ yín",
+    "message_placeholder": "Ẹ kú àbọ̀, ìpolówó yín wù mí…",
+    "non_specifie": "A kò sọ ọ́",
+    "message_requis": "Ẹ jọ̀wọ́ ẹ kọ ìfiránṣẹ́ kan.",
+    "erreur_contact": "Kò ṣeé kàn sí olùkọ̀wé.",
+    "titre_page": "{titre} - Ọjà Áfíríkà - AfricanS",
+    "badges": {
+      "telephone": "Fóònù",
+      "telephone_valide": "Nọ́ńbà fóònù tí a ti fọwọ́sí pẹ̀lú OTP",
+      "telephone_invalide": "Nọ́ńbà fóònù tí a kò tíì fọwọ́sí",
+      "identite": "Ìdánimọ̀",
+      "identite_valide": "Ìwé ìdánimọ̀ tí a ti jẹ́rìísí",
+      "identite_invalide": "Ìwé ìdánimọ̀ tí a kò tíì jẹ́rìísí",
+      "compte": "Àkọọ́lẹ̀ tí a ti fọwọ́sí",
+      "compte_valide": "Àkọọ́lẹ̀ tí ìṣàkóso ti fọwọ́sí",
+      "compte_invalide": "Àkọọ́lẹ̀ tí ìṣàkóso kò tíì fọwọ́sí"
+    }
+  }
+}

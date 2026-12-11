@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "حسابي" },
+  "navigation": { "titre": "حسابي", "aria": "صفحات حسابي" },
+  "profil": {
+    "titre_page": "ملفي الشخصي - AfricanS",
+    "voir_profil_public": "عرض ملفي الشخصي العام",
+    "changer_photo": "تغيير صورتي",
+    "changer_photo_profil": "تغيير صورة ملفي الشخصي",
+    "membre_depuis": "عضو منذ {date}",
+    "gerer_supports": "إدارة وسائطي الإعلامية ({n})",
+    "proposer": "اقتراح",
+    "informations": { "titre": "المعلومات الشخصية" },
+    "localisation": { "titre": "الموقع والتفضيلات" },
+    "champs": {
+      "prenom": "الاسم الأول",
+      "nom": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "telephone": "الهاتف",
+      "genre": "الجنس",
+      "date_naissance": "تاريخ الميلاد",
+      "fonction": "الوظيفة",
+      "biographie": "نبذة شخصية",
+      "ville": "المدينة",
+      "localite": "المنطقة / الحي",
+      "langue_preferee": "اللغة المفضلة"
+    },
+    "placeholders": {
+      "fonction": "مثال: مطوّر، مدرّس…",
+      "biographie": "حدّثنا عن نفسك…",
+      "ville": "مثال: أبيدجان، داكار…",
+      "localite": "مثال: كوكودي، بلاتو…"
+    },
+    "genres": { "homme": "ذكر", "femme": "أنثى", "non_precise": "غير محدد" },
+    "langues": { "fr": "الفرنسية", "en": "الإنجليزية", "pt": "البرتغالية", "ar": "العربية", "sw": "السواحيلية" },
+    "etats": { "actif": "نشط", "bloque": "محظور" },
+    "africonnect": {
+      "trouvable": "ملف قابل للعثور عليه",
+      "visible": "ملفك الشخصي ظاهر للمطابقة",
+      "masque": "ملفك الشخصي مخفي",
+      "actif": "نشط",
+      "inactif": "غير نشط",
+      "parcours": "مساري",
+      "entrees": "لا توجد مدخلات في المسار | {n} مدخل في المسار | {n} مدخلات في المسار",
+      "gerer": "الإدارة في Africonnect"
+    },
+    "securite": {
+      "titre": "أمان الحساب",
+      "informations": "معلومات الحساب",
+      "email_verifie": "البريد الإلكتروني موثّق",
+      "date_inscription": "تاريخ إنشاء الحساب",
+      "derniere_connexion": "آخر تسجيل دخول",
+      "jamais": "أبدًا",
+      "etat_compte": "حالة الحساب",
+      "changer_mdp": "تغيير كلمة المرور",
+      "mdp_actuel": "كلمة المرور الحالية",
+      "mdp_nouveau": "كلمة المرور الجديدة",
+      "mdp_confirmer": "تأكيد كلمة المرور"
+    },
+    "demandes": {
+      "soumettre": "تقديم طلب",
+      "soumettre_nouvelle": "تقديم طلب جديد",
+      "en_attente": "قيد انتظار التأكيد",
+      "validee": "تم قبول الطلب",
+      "rejetee": "تم رفض الطلب",
+      "refusee": "تم رفض الطلب",
+      "soumis_le": "قُدّم في {date}",
+      "motif_rejet": "سبب الرفض",
+      "motif_refus": "سبب الرفض"
+    },
+    "bibliotheque": {
+      "titre": "المكتبة البشرية",
+      "aucune": "لم تقدّم بعد أي طلب للانضمام إلى المكتبة البشرية.",
+      "fonction_declaree": "الوظيفة المصرّح بها",
+      "specialites": "التخصصات"
+    },
+    "expertise": {
+      "titre": "خبرتي",
+      "aucune": "لم تقدّم بعد أي طلب لتصبح خبيرًا.",
+      "apporter": "تقديم خبرتي",
+      "voir_fiche": "عرض بطاقتي كخبير",
+      "domaine": "المجال",
+      "annees_experience": "سنوات الخبرة"
+    },
+    "echanges": {
+      "titre": "مشاريع التبادل الخاصة بي",
+      "intro": "أدِر طلبات الترشح الواردة واختر المرشح النهائي لكل مشروع."
+    },
+    "evenements": {
+      "titre": "فعالياتي",
+      "intro": "أدِر فعالياتك: عدّلها أو احذفها، واطّلع على المسجلين، وابدأ بثّك المباشر."
+    },
+    "supports": {
+      "titre": "وسائطي الإعلامية",
+      "invitations": "الدعوات",
+      "intro": "القنوات والمحطات التي تملكها: ابنِ شبكة برامجها، وافصل في الأفكار وطلبات التقديم الواردة، وأدِر فريقك."
+    },
+    "menu": {
+      "aria": "أقسام حسابي",
+      "groupes": { "compte": "حسابي", "demandes": "طلباتي", "anime": "ما أقدّمه" },
+      "informations": "المعلومات",
+      "localisation": "الموقع",
+      "securite": "الأمان",
+      "bibliotheque": "المكتبة",
+      "expertise": "الخبرة",
+      "africonnect": "Africonnect",
+      "mes_supports": "وسائطي الإعلامية",
+      "mes_evenements": "فعالياتي",
+      "mes_echanges": "تبادلاتي",
+      "mes_points": "نقاطي"
+    }
+  },
+  "contributions": {
+    "titre_page": "مساهماتي | AfricanS",
+    "titre": "مساهماتي",
+    "sous_titre": "تابع حالة اقتراحاتك على بطاقات الأقاليم في Afripulse",
+    "voir_territoires": "عرض الأقاليم",
+    "decouvrir_territoires": "اكتشاف الأقاليم",
+    "decompte": "{n} مساهمة | {n} مساهمة | {n} مساهمات",
+    "decompte_filtre": "{n} مساهمة (بعد التصفية) | {n} مساهمة (بعد التصفية) | {n} مساهمات (بعد التصفية)",
+    "vide": "لا توجد مساهمات حاليًا",
+    "vide_filtre": "لا توجد مساهمة مطابقة",
+    "vide_aide": "أثرِ بطاقة إقليم: وصفة، موقع، شخصية، معرفة عملية…",
+    "soumise_le": "قُدّمت في {date}",
+    "traitee_le": "عولجت في {date}",
+    "motif": "السبب:",
+    "filtres": "عوامل التصفية",
+    "etat": "الحالة",
+    "type": "النوع",
+    "tous_etats": "كل الحالات",
+    "tous_types": "كل الأنواع",
+    "comment_titre": "كيف يعمل ذلك",
+    "comment_texte": "يراجع مسؤولٌ كل اقتراح قبل نشره. المساهمة {obsolete} هي مساهمة سبقها تعديل آخر على العنصر نفسه: أعد اقتراحها من البطاقة.",
+    "comment_obsolete": "المتجاوَزة",
+    "etats": {
+      "approuvee": "مقبولة",
+      "refusee": "مرفوضة",
+      "obsolete": "متجاوَزة",
+      "obsolete_retiree": "متجاوَزة / مسحوبة"
+    },
+    "types_objet": {
+      "fiche_pays": "بطاقة إقليم جديدة",
+      "site_touristique": "موقع سياحي",
+      "secteur_developpement": "قطاع فرص",
+      "personnalite_connue": "شخصية معروفة",
+      "savoir_pratique": "معرفة عملية",
+      "recommandation_visiteur": "توصية",
+      "photo_visiteur": "صورة",
+      "recette_culinaire": "وصفة طبخ"
+    },
+    "types_contribution": { "ajout": "إضافة", "modification": "تعديل", "suppression": "حذف" }
+  },
+  "recommandations": {
+    "titre_page": "توصيات المرافق | AfricanS",
+    "fil": "التوصيات",
+    "titre": "توصياتي كمرافق",
+    "intro": "تمت التوصية بك لمرافقة بعض قاعات Afrolang. اقبل كل اقتراح أو ارفضه.",
+    "vide": "لا توجد توصيات لعرضها.",
+    "filtres": { "acceptees": "مقبولة", "refusees": "مرفوضة", "retirees": "مسحوبة" }
+  }
+}

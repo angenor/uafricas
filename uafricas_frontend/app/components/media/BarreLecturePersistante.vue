@@ -135,7 +135,7 @@ onMounted(() => {
       </button>
 
       <div v-if="afficheTimeline" class="hidden md:flex items-center gap-2 w-64">
-        <span class="text-[11px] text-white/70 tabular-nums w-9 text-right">{{ formaterDuree(position) }}</span>
+        <span class="text-[11px] text-white/70 tabular-nums w-9 text-end">{{ formaterDuree(position) }}</span>
         <input
           type="range"
           min="0"

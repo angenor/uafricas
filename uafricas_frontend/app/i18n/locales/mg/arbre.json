@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Olona iray ihany",
+    "pere": "Rain'i {nom}",
+    "mere": "Renin'i {nom}",
+    "enfant": "Zanak'i {nom}",
+    "grand_pere": "Raiben'i {nom}",
+    "grand_mere": "Reniben'i {nom}",
+    "petit_enfant": "Zafikelin'i {nom}",
+    "arriere_grand_pere": "Raiben'ny ray na renin'i {nom}",
+    "arriere_grand_mere": "Reniben'ny ray na renin'i {nom}",
+    "arriere_petit_enfant": "Zafiafin'i {nom}",
+    "frere": "Rahalahy na anadahin'i {nom}",
+    "soeur": "Rahavavy na anabavin'i {nom}",
+    "oncle": "Dadatoan'i {nom}",
+    "tante": "Nenitoan'i {nom}",
+    "neveu": "Zana-drahalahy (lahy) an'i {nom}",
+    "niece": "Zana-drahalahy (vavy) an'i {nom}",
+    "grand_oncle": "Dadatoaben'i {nom}",
+    "grand_tante": "Nenitoaben'i {nom}",
+    "petit_neveu": "Zafin'ny rahalahy na anabavin'i {nom}",
+    "cousin": "Mpiray zafy (lahy) amin'i {nom}",
+    "cousine": "Mpiray zafy (vavy) amin'i {nom}",
+    "cousin_degre": "Mpiray zafy (lahy) amin'i {nom}, ambaratonga faha-{degre}",
+    "cousine_degre": "Mpiray zafy (vavy) amin'i {nom}, ambaratonga faha-{degre}",
+    "ancetre": "Razamben'i {nom} (taranaka {n})",
+    "descendant": "Taranak'i {nom} (taranaka {n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Tsy ampy ray aman-dreny",
+    "parent_manquant": "Tsy ampy ray na reny",
+    "mere_manquante": "Tsy misy reny",
+    "pere_manquant": "Tsy misy ray"
+  },
+  "assistant": {
+    "vous": "ianao",
+    "cette_personne": "io olona io",
+    "non_passer": "Tsia, handingana",
+    "je_ne_sais_pas": "Tsy fantatro",
+    "a_rejoint": "Tafiditra ao amin'ny hazo i {nom}.",
+    "idle": "Tsara izany. Tsindrio ny olona iray ao amin'ny hazo mba hamenoana ny mombamomba azy.",
+    "fin": "Arahabaina, efa mipoitra ny endriky ny hazonao! 🌳 Afaka mameno azy malalaka ianao izao amin'ny fanindriana mivantana ireo olona ao amin'ny hazo.",
+    "phases": {
+      "moi": "Ianao",
+      "parents": "Ny ray aman-dreninao",
+      "ascendants": "Ny razanao",
+      "enfants": "Ny zanakao",
+      "descendants": "Ny zafikelinao",
+      "fin": "Vita"
+    },
+    "menu": {
+      "parent": "Ray na reny",
+      "enfant": "Zanaka",
+      "conjoint": "Vady",
+      "fin": "Tsia, izay ihany"
+    },
+    "actions": {
+      "parent": "Hanampy ray na reny",
+      "enfant": "Hanampy zanaka",
+      "conjoint": "Hanampy vady"
+    },
+    "questions": {
+      "moi": "Manao ahoana! Andeha hiara-hanamboatra ny hazonao isika. Ho fanombohana, lazao ny momba anao: iza no anaranao?",
+      "pere": "Iza no rain'i {nom}?",
+      "mere": "Ary iza no renin'i {nom}?",
+      "asc_gate": "Te hameno ny ray aman-drenin'i {nom} ve ianao?",
+      "gp_pere": "Iza no rain'i {nom}?",
+      "gp_mere": "Ary ny renin'i {nom}?",
+      "enfants_gate": "Manan-janaka ve ianao, {nom}?",
+      "premier_enfant": "Lazao ny momba ny zanakao voalohany.",
+      "cet_enfant": "Lazao ny momba io zanaka io.",
+      "enfants_encore": "Manana zanaka hafa ve ianao?",
+      "desc_gate": "Manan-janaka ve i {nom}?",
+      "enfant_de": "Lazao ny momba ny zanak'i {nom} iray.",
+      "desc_encore": "Manana zanaka hafa ve i {nom}?",
+      "ctx_menu": "Inona no tianao hampiana amin'i {nom}?",
+      "ctx_parent": "Iza no ray na renin'i {nom}?",
+      "ctx_conjoint": "Iza no vadin'i {nom}?",
+      "ctx_encore": "Mbola te hanampy zavatra hafa amin'i {nom} ve ianao?"
+    },
+    "erreurs": {
+      "boucle": "Hamorona fihodinana ao amin'ny hazo ity rohy ity (tsy afaka ho razamben'ny tenany ny olona iray).",
+      "lien_existant": "Efa misy rohy toy izao eo amin'ireo olona roa ireo.",
+      "creation_lien": "Nisy hadisoana tamin'ny famoronana ny rohy.",
+      "creation_personne": "Nisy hadisoana tamin'ny famoronana ny olona.",
+      "connexion": "Tapaka ny fifandraisana. Azafady, andramo indray."
+    },
+    "titre": "Mpanampy hazo",
+    "recommencer": "Hanomboka indray",
+    "confirmer_recommencer": "Hanomboka indray ny resaka? Hijanona ao amin'ny hazo ireo olona efa nampiana.",
+    "invite_clic": "Tsindrio ny olona iray ao amin'ny hazo mba hamenoana ny mombamomba azy.",
+    "voir_mon_arbre": "Hijery ny hazoko"
+  },
+  "genre": {
+    "homme": "Lahy",
+    "femme": "Vavy",
+    "autre": "Hafa",
+    "non_precise": "Tsy voalaza",
+    "masculin": "Lahy",
+    "feminin": "Vavy",
+    "ne_souhaite_pas": "Tsy te hilaza"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Tsy maintsy fenoina ny anarana.",
+    "annee_invalide": "Diso ny taona nahaterahana.",
+    "prenoms": "Fanampin'anarana",
+    "nom_requis": "Anarana *",
+    "annee_naiss_courte": "Taona teraka",
+    "lieu_naiss_courte": "Toerana teraka",
+    "personne_decedee": "Olona efa maty",
+    "annee_invalide_courte": "Diso ny taona",
+    "nom": "Anarana",
+    "nom_famille": "Anaram-pianakaviana",
+    "prenoms_label": "Fanampin'anarana",
+    "prenoms_optionnel": "Fanampin'anarana (tsy voatery)",
+    "genre": "Lahy sa vavy",
+    "annee_naissance": "Taona nahaterahana",
+    "annee_exemple": "ohatra: 1920",
+    "lieu_naissance": "Toerana nahaterahana",
+    "lieu_exemple": "ohatra: Dakar, Senegal",
+    "statut": "Sata",
+    "en_vie": "Velona",
+    "decede": "Efa maty",
+    "enregistrer_modifications": "Hitahiry ny fanovana",
+    "ajouter_personne": "Hanampy ilay olona"
+  },
+  "lecture_seule": {
+    "bandeau": "Hazon'i {nom}, Famakiana ihany"
+  },
+  "permission": {
+    "edition": "Fanovana",
+    "lecture_seule": "Famakiana ihany"
+  },
+  "invitation": {
+    "invite": "Manasa anao hiara-miasa i {nom}",
+    "permission": "Alalana: {permission}",
+    "accepter": "Hanaiky",
+    "refuser": "Handa"
+  },
+  "personne": {
+    "ne_en": "teraka tamin'ny {annee}",
+    "decede_en": "maty tamin'ny {annee}",
+    "ne_abrege": "t. {annee}"
+  },
+  "modes": {
+    "complet": "Fijery feno",
+    "ascendant": "Razana",
+    "descendant": "Taranaka"
+  },
+  "barre_outils": {
+    "branches_a_completer": "sampana tokony hofenoina | sampana tokony hofenoina | sampana tokony hofenoina"
+  },
+  "decouverte": {
+    "sous_titre": "Hanorina, hiaro ary handova ny lovan'ny fianakavianao",
+    "intro": "Indraindray very noho ny fotoana, ny halavirana ary ny fifindra-monina ny tantaran'ny fianakavianay. Manampy anao {marque} hanamboatra indray ny hazon'ny firazananao afrikanina na taranaka afrikanina, hanao {memoire} ary handova ny lovanao ho an'ny taranaka ho avy, miaraka, amin'ny maha-fianakaviana.",
+    "intro_memoire": "ny fiarovana ny fahatsiarovana ny havanao",
+    "ce_que_vous_pouvez": "Izay azonao atao",
+    "outils": "Ireo fitaovana omena anao",
+    "objectif_titre": "Ny tanjonay",
+    "objectif": "Hiaro ny fahatsiarovana ny fianakaviana afrikanina sy taranaka afrikanina, hampifandray indray ireo taranaka niparitaka noho ny tantara sy ny fifindra-monina, ary hanamafy ny fifandraisan'ny taranaka samihafa.",
+    "fonctions": {
+      "construire_titre": "Amboary ny hazonao",
+      "construire_texte": "Amboary miaraka amin'ny fianakavianao ny hazon'ny firazananao ary ampifandraiso ny taranaka, tanana mifandray.",
+      "photos_titre": "Ampio sary",
+      "photos_texte": "Omeo endrika ny havanao amin'ny fametahana sary isaky ny olona ao amin'ny hazo.",
+      "correspondances_titre": "Tadiavo ny mifanandrify aminao",
+      "correspondances_texte": "Fantaro ireo mpikambana hafa izay mifanindry amin'ny anao ny hazony ary hamafiso miaraka ny fifanandrifianareo."
+    },
+    "outils_liste": {
+      "interactif": "Hazo azo ifandraisana",
+      "photos": "Sary",
+      "validation": "Fanamarinana iarahana"
+    },
+    "ce_que_vous_pouvez_y": "Izay azonao atao ao",
+    "compris": "Azoko"
+  },
+  "mon_arbre": "Ny hazoko",
+  "votre_arbre": "Ny hazonao",
+  "autre_arbre": "Hazo hafa",
+  "suggestion": {
+    "rejeter": "Handa",
+    "attente_autre": "Miandry ny fanamafisan'ilay mpikambana iray hafa",
+    "criteres": {
+      "nom_identique": "Anarana mitovy",
+      "nom_similaire": "Anarana mitovitovy",
+      "meme_lieu": "Toerana mitovy",
+      "lieu_proche": "Toerana akaiky",
+      "dates_compatibles": "Daty mifanaraka",
+      "meme_genre": "Lahy sa vavy mitovy"
+    },
+    "statuts": {
+      "en_attente": "Miandry",
+      "confirmee_de_mon_cote": "Nohamafisinao",
+      "confirmee": "Nohamafisin'ny roa tonta",
+      "rejetee": "Nolavina"
+    }
+  },
+  "lien": {
+    "pere": "Ray",
+    "mere": "Reny",
+    "parent": "Ray na reny",
+    "parent_non_precise": "Ray na reny (tsy voalaza)",
+    "conjoint": "Vady",
+    "parent_generique": "Ray na reny (ankapobeny)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Azafady, fidio olona iray",
+    "choisir_type": "Azafady, fidio ny karazana rohy",
+    "relier_avec": "Hampifandray amin'i",
+    "rechercher_personne": "Hitady olona…",
+    "chargement_personnes": "Eo am-pakana ny olona…",
+    "aucune_personne": "Tsy nahitana olona",
+    "type_lien": "Karazana rohy",
+    "creation": "Eo am-pamoronana…",
+    "creer_lien": "Hamorona ny rohy"
+  },
+  "date_inconnue": "Tsy fantatra",
+  "panneau": {
+    "ajouter_parent_de": "Hanampy ray na renin'i {nom}",
+    "ajouter_enfant_de": "Hanampy zanak'i {nom}",
+    "ajouter_conjoint_de": "Hanampy vadin'i {nom}",
+    "modifier_nom": "Hanova an'i {nom}",
+    "fiche_personne": "Takelaky ny olona",
+    "nb_parents": "Tsy misy ray na reny | Ray na reny {n} | Ray aman-dreny {n}",
+    "nb_enfants": "Tsy misy zanaka | Zanaka {n} | Zanaka {n}",
+    "nb_conjoints": "Tsy misy vady | Vady {n} | Vady {n}",
+    "voir_detail": "Hijery ny antsipiriany feno",
+    "actions": "Asa atao",
+    "supprimer_question": "Hamafa an'i {nom}?",
+    "personne_retiree": "Hesorina ao amin'ny hazo io olona io.",
+    "liens_supprimes": "Tsy hisy rohy ara-pianakaviana ho voafafa. | Rohy ara-pianakaviana {n} no ho voafafa. | Rohy ara-pianakaviana {n} no ho voafafa.",
+    "suppression": "Eo am-pamafana…"
+  },
+  "wizard": {
+    "est_son_pere": "{nom} no rainy",
+    "est_sa_mere": "{nom} no reniny",
+    "est_son_parent": "{nom} no ray na reniny",
+    "non_renseigne": "Tsy voafeno",
+    "non_renseignee": "Tsy voafeno",
+    "personne_ajoutee": "Tafiditra ilay olona!",
+    "ajoute_a_arbre": "Nampiana ao amin'ny hazon'ny firazananao i {nom}.",
+    "etape": "Dingana {n} / {total}",
+    "optionnel": "(tsy voatery)",
+    "quel_lien": "Inona no fifandraisana?",
+    "passer": "Handingana",
+    "prefere_classique": "Aleonao ve ny taratasy fenoina mahazatra?",
+    "formulaire_rapide": "Taratasy fenoina haingana",
+    "accroche": {
+      "ajout_parent": "Andao hanampy ray na reny ho an'i {nom}",
+      "ajout_enfant": "Andao hanampy zanaka ho an'i {nom}",
+      "nom": "Iza no anaran'io havanao io?",
+      "prenom_nom": "Tsara be! Ary inona no fanampin'anaran'i {nom}?",
+      "prenom": "Ary inona no fanampin'anarany?",
+      "genre_nom": "Mba hahafantarana bebe kokoa an'i {nom}…",
+      "genre": "Mba hahafantarana azy bebe kokoa…",
+      "vivant_nom": "Mbola eo amintsika ve i {nom}?",
+      "vivant": "Mbola eo amintsika ve io olona io?",
+      "naissance_decede_nom": "Fantatrao ve hoe oviana no teraka i {nom}?",
+      "naissance_decede": "Fantatrao ve hoe oviana no teraka io olona io?",
+      "naissance_nom": "Fantatrao ve hoe oviana no teraka i {nom}?",
+      "naissance": "Fantatrao ve hoe oviana no teraka io olona io?",
+      "lieu_nom": "Ary taiza no teraka i {nom}?",
+      "lieu": "Ary taiza no nahaterahany?",
+      "recap_nom": "Indro ny sarin'i {nom}!",
+      "recap": "Indro ny famintinana!"
+    },
+    "transitions": {
+      "merci_souvenir": "Misaotra amin'io fahatsiarovana io",
+      "honorons": "Andao hanaja ny fahatsiarovana azy",
+      "continuons": "Andao hanohy…",
+      "parfait": "Tonga lafatra!",
+      "tres_bien": "Tsara be!",
+      "presque": "Saika vita!",
+      "encore_un_peu": "Kely sisa…",
+      "bientot_fini": "Efa ho vita!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Ny hazon'ny firazanako | AfricanS",
+    "pagination": "{debut}–{fin} amin'ny {total}",
+    "aide": "Inona no atao hoe Rootstree?",
+    "ajouter_personne": "Hanampy olona",
+    "personnes_enregistrees": "Tsy misy olona voatahiry | Olona {n} voatahiry | Olona {n} voatahiry",
+    "rechercher_personne": "Hitady olona",
+    "rechercher_placeholder": "Hikaroka araka ny anarana na fanampin'anarana…",
+    "arbre_vide": "Mbola foana ny hazonao",
+    "arbre_vide_texte": "Ampio ny olona voalohany mba hanombohana ny fanamboarana ny hazon'ny firazananao.",
+    "ajouter_premiere": "Hanampy ny olona voalohany",
+    "mon_espace": "Ny toerako",
+    "decouvertes": "Zava-hita",
+    "nouvelle_personne": "Olona vaovao"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Nisy hadisoana tamin'ny fakana ny zava-hita",
+    "erreur_confirmation": "Nisy hadisoana tamin'ny fanamafisana",
+    "erreur_rejet": "Nisy hadisoana tamin'ny fandavana",
+    "titre": "Ny zava-hitako",
+    "description": "Jereo ireo fifanandrifiana hita teo amin'ny hazonao sy ny an'ireo mpikambana hafa ao amin'ny vondrom-piarahamonina.",
+    "vide_titre": "Tsy mbola misy fifanandrifiana",
+    "vide_texte": "Ampitomboy ny olona, anarana ary toerana ao amin'ny hazon'ny firazananao mba hampitomboana ny vintana hahitanao fifandraisana ara-pianakaviana.",
+    "enrichir": "Hameno ny hazoko",
+    "nouvelles": "Soso-kevitra vaovao",
+    "en_attente_autre": "Miandry ilay mpikambana iray hafa",
+    "confirmees": "Fifanandrifiana voamafy",
+    "confirmee": "Voamafy",
+    "voir_dans_arbre": "Hijery ao amin'ny hazo"
+  },
+  "fiche": {
+    "sous_titre": "Takelaky ny olona iray ao amin'ny hazonao",
+    "fiche": "Takelaka",
+    "introuvable": "Tsy hita ilay olona",
+    "introuvable_texte": "Tsy misy io takelaka io na tsy anisan'ny hazonao.",
+    "retour_arbre": "Hiverina any amin'ny hazo",
+    "naissance": "Fahaterahana",
+    "deces": "Fahafatesana",
+    "confirmer_suppression": "Hanamafy ny famafana an'i {nom}?",
+    "suppression_texte": "Hamafa ilay olona ao amin'ny hazonao sy ireo rohy ara-pianakaviana rehetra mifandraika aminy ity asa ity.",
+    "suppression_en_cours": "Eo am-pamafana…",
+    "supprimer_definitivement": "Hamafa tanteraka",
+    "ajouter_lien": "Hanampy rohy ara-pianakaviana",
+    "nouveau_lien": "Rohy ara-pianakaviana vaovao",
+    "cette_fiche": "Ity takelaka ity",
+    "visualisation": "Fijery",
+    "toutes_personnes": "Olona rehetra",
+    "parents": "Ray aman-dreny",
+    "enfants": "Zanaka",
+    "conjoints": "Vady",
+    "enfant": "Zanaka",
+    "aucun_parent": "Tsy misy ray na reny voatahiry",
+    "aucun_enfant": "Tsy misy zanaka voatahiry",
+    "aucun_conjoint": "Tsy misy vady voatahiry"
+  },
+  "visualisation": {
+    "erreur_chargement": "Nisy hadisoana tamin'ny fakana ny hazo",
+    "erreur_creation": "Nisy hadisoana tamin'ny famoronana",
+    "erreur_modification": "Nisy hadisoana tamin'ny fanovana",
+    "erreur_suppression": "Nisy hadisoana tamin'ny famafana",
+    "chargement": "Eo am-pakana ny hazo…",
+    "vide_texte": "Avelao hitarika anao dingana tsirairay ny mpanampy mba hanamboarana azy.",
+    "construire_assistant": "Hanamboatra ny hazoko miaraka amin'ny mpanampy",
+    "assistant": "Mpanampy"
+  }
+}

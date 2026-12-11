@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Onye bipụtara ya",
+    "explication_proverbe": "Nkọwa ilu a",
+    "explication_citation": "Nkọwa okwu a e hotara",
+    "bonne_pratique": "Omume ọma",
+    "histoire": "Akụkọ ihe mere eme",
+    "il_y_a_minutes": "nkeji {n} gara aga"
+  },
+  "commentaires": {
+    "placeholder": "Kesaa echiche gị…",
+    "respect": "Biko, nwee nkwanye ugwu n'mkparịta ụka gị",
+    "jaime_compte": "Ọ masịrị m ({n})",
+    "vide_titre": "Enweghị nkọwa ugbu a.",
+    "vide_texte": "Bụrụ onye mbụ kesara echiche gị!"
+  },
+  "filtres": {
+    "titre": "Menu ntụgharị",
+    "sous_titre": "Họchaa ma hazie ihe ndị dị n'ime ya",
+    "rapides": "Nhọcha ngwa ngwa",
+    "avancee": "Nchọ dị elu",
+    "territoire": "Mpaghara:",
+    "territoire_choisir": "Họrọ mpaghara",
+    "ethnie": "Agbụrụ:",
+    "ethnie_choisir": "Họrọ agbụrụ",
+    "categorie": "Ụdị:",
+    "appliquer": "Tinye nhọcha ndị a",
+    "mes_publications": "Mbipụta m",
+    "bonnes_pratiques": "Omume ọma",
+    "citations": "Okwu e hotara",
+    "proverbes_adages": "Ilu/Atụ",
+    "histoire": "Akụkọ ihe mere eme"
+  },
+  "types": {
+    "tous": "Ụdị niile",
+    "proverbes": "Ilu",
+    "citations": "Okwu e hotara",
+    "bonnes_pratiques": "Omume ọma",
+    "histoires": "Akụkọ ihe mere eme"
+  }
+}

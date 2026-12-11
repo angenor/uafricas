@@ -285,7 +285,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
 
     <div v-else class="flex flex-col gap-6">
       <!-- Identité -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-left">
+      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-start">
         <AfricansAvatar :nom="`${profil.prenom} ${profil.nom}`" :src="photoComplete" :taille="112" />
 
         <div class="min-w-0 flex-1">

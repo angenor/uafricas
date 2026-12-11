@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Daara ju kawe ngir yokkuteg Afrig",
+    "intro": "{nom} mi ngi yombal njàng mu kawe mu baax ngir Afrikeen yépp, fu ñu mënti nekk ci àddina. Daara ji di na siiwal ay {formations} ci mbir yi am solo ngir yokkuteg kontinaa bi ak dëgëral yorinu réew yi.",
+    "formations_masse": "tàggat yu ñu bari",
+    "vision_titre": "Sunu gis-gis",
+    "vision_texte": "Nekk misaal ci njàng ci internet ci Afrig, ci sos ab pont ci diggante daara yu kawe yu gëna baax ci kontinaa bi ak ñiy jàng ci diaspora bi.",
+    "valeurs_titre": "Sunu jikko",
+    "valeurs": {
+      "excellence": "Njàng mu kawe mu baax",
+      "accessibilite": "Yombal ak boole ñépp",
+      "innovation": "Pexe yu bees ci jàngale",
+      "collaboration": "Liggéeyandoo ci Afrig gépp",
+      "durable": "Yokkute gu yàgg",
+      "integrite": "Ngor ak leer"
+    },
+    "impact_titre": "Sunu njariñ",
+    "impact_texte": "May ay junniy jàngkat ñu jot njàng mu baax, te noonu yokk mën-mën yi ak soppiku Afrig ci wàllu nimerik."
+  },
+  "presentation": {
+    "sous_titre": "Daara ju kawe ci internet ngir yokkuteg Afrig",
+    "intro": "{nom} daara ju kawe la ci internet ci Afrig gépp, buy def tàggat gi {portee}. Mu ngi siiwal ci lu yaatu ay njàng, ay porogaraam ak ay ndajey liggéey yu ñu waajal ngir jafe-jafe yu mag yi kontinaa bi am, ngir dëgëral mën-mënu askan wi, liggéeykat yi ak kurél yi : te ubbi yoon yu gëna baax ngir liggéey ak tekki.",
+    "portee": "ci loxol ñépp",
+    "que_faire": "Li nga fa mën a def",
+    "outils_titre": "Jumtukaay yi nga am",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Yokk mën-mën yi ci Afrig ci lu yaatu, gëna yombal ñu jot liggéey ak gëna xareñ, te dëgëral kàttanu kurél yu Afrig yi.",
+    "compris": "Dégg naa",
+    "fonctionnalites": {
+      "former_titre": "Tàggatu ci internet",
+      "former_texte": "Njàng yu ñu xàjjale ci ay saar ak ay jàngune, ci sa yaxantu, ak toppatoo sa yokku.",
+      "competences_titre": "Yokk sa mën-mën",
+      "competences_texte": "Yorinu réew, xalaat yu bees, IA, liggéeyu boppam, yokkute ci koom-koom ak ci dund."
+    },
+    "outils": {
+      "elearning": "Platfórmu e-learning",
+      "inscription": "Bindu ci tàggat yi",
+      "suivi": "Toppatoo yokku gi"
+    }
+  },
+  "formation": {
+    "type_defaut": "Tàggat",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Ndajeb liggéey",
+      "concertation": "Diisoo",
+      "grand_public": "Tàggat ngir ñépp"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Bindu gi ubbi na",
+      "complet": "Fees na",
+      "en_cours": "Mi ngi dox",
+      "termine": "Jeex na",
+      "annule": "Neenalees na",
+      "programme": "Waajalees na",
+      "suspendu": "Taxawalees na"
+    },
+    "prochainement": "Ci kanam",
+    "formats": {
+      "en_ligne": "Ci internet",
+      "presentiel": "Ci bërëb bi",
+      "hybride": "Ñaari yoon yi"
+    },
+    "formateur": "Tàggatkat",
+    "debut": "Tàmbali",
+    "places": "Palaas yi",
+    "inscrits_sur": "{inscrits}/{places} bindu nañu"
+  },
+  "filtres": {
+    "titre": "Tànnal tàggat yi",
+    "type": "Xeetu tàggat",
+    "statut": "Dayo",
+    "reinitialiser": "Far tànnukaay yi"
+  },
+  "faculte": {
+    "ecole_partenaire": "Daara ju nu ànd",
+    "licences": "amul lisaans | {n} lisaans | {n} lisaans",
+    "masters": "amul master | {n} master | {n} master",
+    "doctorats": "amul doktora | {n} doktora | {n} doktora",
+    "certificats": "amul seede | {n} seede | {n} seede",
+    "interesses": "{n} ku ko soxla | {n} ku ko soxla | {n} ñu ko soxla",
+    "manifester_interet": "Wonel ni bëgg naa ko",
+    "erreur_chargement": "Mënul yeb fakilte bii leegi.",
+    "meta_titre": "Fakilte | Muniversa",
+    "libelle": "Fakilte",
+    "programmes": {
+      "licences": "Lisaans",
+      "masters": "Master",
+      "doctorats": "Doktora",
+      "certificats": "Seede"
+    },
+    "non_chargee": "Mënuñu yeb fakilte bii",
+    "introuvable": "Gisuñu fakilte bi",
+    "introuvable_texte": "Fakilte bi ngay seet amul walla nekkatul ci ñi nu ànd.",
+    "retour": "Dellu ci fakilte yi",
+    "a_propos": "Ci mbiri",
+    "programmes_proposes": "Porogaraam yi ñu joxe",
+    "points_forts": "Lu mu gëna mën",
+    "domaines": "Wàllu njàng",
+    "site": "Siiti daara ji",
+    "conditions": "Sarti dugg",
+    "diplome_minimum": "Diplom bu gëna néew",
+    "langues_enseignement": "Làkk yi ñuy jàngalee",
+    "frais_annuels": "Njëgu at mi",
+    "frais_fourchette": "{min} ba {max} FCFA",
+    "bourses": "Mën na am bours",
+    "periodes": "Jamonoy bindu",
+    "effectifs": "Limu jàngkat yi",
+    "inscrits_total": "Ñi bindu yépp",
+    "cette_annee": "Ren",
+    "candidater": "Ñaanal dugg"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} waxtu {m}",
+    "titre": "Porogaraamu tàggat gi",
+    "chapitres": "amul saar | {n} saar | {n} saar",
+    "lecons": "amul jàngune | {n} jàngune | {n} jàngune",
+    "vide": "Porogaraam bu leer bu tàggat gii dina am ci kanam.",
+    "ma_progression": "Sama yokku",
+    "progression": "{faites}/{total} jàngune · {pct} %",
+    "reserve_titre": "Lii ñi bindu rekk lañu ko jagleel",
+    "reserve_texte": "Binduwaal ci neen ngir jot wideyo yi, kayit yi ak jumtukaay yi ci jàngune bu nekk.",
+    "inscrire_acceder": "Binduwaal ngir dugg",
+    "chapitre_n": "Saar {n}.",
+    "document": "Kayit",
+    "video_lecon": "Wideyob jàngune bi",
+    "telecharger_document": "Yebbil kayit bi",
+    "lecon_terminee": "Jàngune bi jeex na",
+    "marquer_terminee": "Màndargaal ni jeex na"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa : Daara ju kawe ngir yokkuteg Afrig | AfricanS",
+    "meta_description": "Siiwal tàggat yu ñu bari ci mbiri yokkute ak yorinu réew ci Afrig.",
+    "sections": {
+      "facultes_titre": "Fakilte yi",
+      "facultes_description": "Gisal fakilte yi nu ànd ak seeni porogaraam yu kawe.",
+      "facultes_action": "Xoolal fakilte yi",
+      "formations_titre": "Tàggat yi",
+      "formations_description": "MOOC, ndajey liggéey ak diisoo ngir yokk sa mën-mën."
+    },
+    "voir_formations": "Gis tàggat yi",
+    "aide": "Lan mooy Muniversa ?",
+    "a_venir": "Tàggat yi ñëw",
+    "inscrits": "{n} ku bindu | {n} ku bindu | {n} ñu bindu",
+    "aucune_titre": "Amul tàggat bu ñëw ba leegi",
+    "aucune_texte": "Ndaje yi ñëw dinañu feeñ fii su ñu ubbee.",
+    "stats": {
+      "titre": "Limu yi",
+      "facultes": "Fakilte yi nu ànd",
+      "formations": "Tàggat yi am",
+      "apprenants": "Jàngkat yi bindu",
+      "territoires": "Réew yi bokk"
+    }
+  },
+  "formations": {
+    "titre": "Tàggat yi am",
+    "sous_titre": "MOOC, CLOM, ndajey liggéey ak diisoo ngir yokk sa mën-mën",
+    "compteur": "amul tàggat | {n} tàggat | {n} tàggat",
+    "rechercher": "Seetal ab tàggat",
+    "recherche_placeholder": "Tur, ki ciy wax, baat bu am solo…",
+    "trier_par": "Toftal ci",
+    "aucune_critere": "Amul tàggat bu dëppoo ak li nga tànn",
+    "aucune_programmee": "Amagul tàggat bu ñu waajal ba leegi",
+    "filtres": "Tànnukaay yi",
+    "aussi": "Itam ci Muniversa",
+    "mon_espace": "Sama bërëb",
+    "africalive": "Africalive",
+    "inscription_titre": "Binduwaal ci tàggat gi",
+    "inscription_confirmer": "Bëgg nga bindu ci {titre}.",
+    "inscription_en_cours": "Mi ngi bindu…",
+    "meta_titre": "Tàggat yi | Muniversa",
+    "inscription_reussie": "Bindu gi antu na !",
+    "inscription_erreur": "Njuumte ci bindu gi. Xoolal ndax dugg nga."
+  },
+  "detail": {
+    "introuvable_titre": "Gisuñu tàggat gi",
+    "introuvable_texte": "Tàggat gii amul walla ñu joxewaatu ko.",
+    "retour": "Dellu ci tàggat yi",
+    "objectif": "Jubluwaay",
+    "objectif_vide": "Jubluwaayi tàggat gii dinañu leen leeral ci kanam.",
+    "presentation": "Wone",
+    "prerequis": "Li war a jiitu",
+    "intervenants": "Ñiy wax",
+    "responsable": "Ki yor tàggat gi",
+    "autres_intervenants": "Yeneen ñiy wax mën nañu leen yégle balaa mu tàmbali.",
+    "inscription": "Bindu",
+    "acces_en_ligne": "Dugg ci internet",
+    "inscrit": "Bindu nga",
+    "fin": "Jeex",
+    "format": "Melo",
+    "ville": "Dëkk",
+    "certifiante": "Am na seede",
+    "evaluation_finale": "Natt bu mujj"
+  },
+  "facultes": {
+    "meta_titre": "Fakilte yi nu ànd | Muniversa",
+    "titre": "Fakilte yi nu ànd",
+    "sous_titre": "Fakilte yiy liggéeyandoo ak Muniversa ngir sa tekki ci njàng",
+    "compteur": "amul fakilte | {n} fakilte | {n} fakilte",
+    "inscriptions_fermees": "Bindu gi tëju na",
+    "aucune": "Amagul fakilte bu nu ànd ba leegi",
+    "aucune_critere": "Amul fakilte bu dëppoo ak li nga tànn",
+    "recherche_placeholder": "Tur, sigle, wàll…",
+    "domaine": "Wàllu njàng",
+    "tous_domaines": "Wàll yépp",
+    "type_etablissement": "Xeetu daara",
+    "tous_types": "Xeet yépp",
+    "public": "Bu nguur",
+    "prive": "Bu moom sa bopp",
+    "ouvertes_uniquement": "Yi bindu ubbi rekk",
+    "interet_pour": "Yaa ngi wone ni bëgg nga {titre}.",
+    "candidature_fermee": "Ñaan dugg ci internet ubbiagul. Ci jamono jii, jokkool ak daara ji nu ànd.",
+    "erreur_liste": "Njuumte ci yeb fakilte yi",
+    "erreur_introuvable": "Gisuñu fakilte bi",
+    "erreur_detail": "Njuumte ci yeb fakilte bi"
+  },
+  "mon_espace": {
+    "titre": "Sama bërëb INUDA",
+    "sous_titre": "Toppatool sa yoonu tàggat",
+    "mes_inscriptions": "Samay bindu",
+    "gerer": "Saytul say tàggat te toppatoo sa yokku",
+    "retour": "Dellu ci INUDA",
+    "stats": {
+      "suivies": "Tàggat yi ngay topp",
+      "terminees": "Yi jeex"
+    },
+    "statuts": {
+      "en_cours": "Mi ngi dox",
+      "terminee": "Jeex na",
+      "non_commencee": "Tàmbaliwul"
+    },
+    "demo_titre": "Melo wone",
+    "demo_texte": "Xët wii ay misaal rekk lay wone. Duggal ngir gis say bindu yu dëgg te toppatoo sa yokku.",
+    "recherche_placeholder": "Seetal ab tàggat…",
+    "tous_statuts": "Dayo yépp",
+    "progression": "Yokku",
+    "inscrit_le": "Bindu na ci {date}",
+    "heures_estimees": "{n} waxtu ci lu jege",
+    "certificat": "Seede",
+    "aucune": "Gisuñu benn bindu",
+    "decouvrir": "Gisal tàggat yi",
+    "meta_titre": "Sama bërëb - INUDA",
+    "fil_universite": "Daara ju kawe",
+    "fil_mon_espace": "Sama bërëb"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Lan mooy BadGoodhabits ?",
+      "erreur_chargement": "Mënul yeb wàll yi",
+      "feliciter": "Ndokkeel",
+      "gravite": "Diis",
+      "impact": "Njariñ",
+      "impact_niveau": "Njariñ {niveau}",
+      "meta_description": "Feeñal jëf yu bon yi te ndokkeel jëf yu baax yi.",
+      "meta_titre": "BadGoodhabits : Yorinu réew ak askan wi | AfricanS",
+      "preuve": "Firnde",
+      "sous_titre": "Feeñal jëf yu bon yi te ndokkeel jëf yu baax yi",
+      "vide": "Wàll yi ñu siiwal dinañu feeñ fii."
+    },
+    "compteurs": {
+      "felicitations": "{n} ndokkeel | {n} ndokkeel | {n} ndokkeel",
+      "likes": "{n} like | {n} like | {n} like",
+      "soutiens": "{n} ndimbal | {n} ndimbal | {n} ndimbal"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Sosal ab lim bu jëf yu baax yu ñu mën a defaat.",
+            "titre": "Denc jëf yu baax yi"
+          },
+          "partager": {
+            "texte": "Siiwalal wàll yi ci miiru mbooloo mi ngir ñu xam leen.",
+            "titre": "Séddool ci lu yaatu"
+          },
+          "signaler": {
+            "texte": "Wonel jëf yu bon yi ak ay firnde (nataal, kayit PDF).",
+            "titre": "Yégleel li yàq"
+          },
+          "valoriser": {
+            "texte": "Wonel jëf yu baax yuy tax ñeneen bëgg a def noonu.",
+            "titre": "Yëkkatil li gëna baax"
+          }
+        },
+        "intro": "Sunu jëf yu bés bu nekk ñooy tabax Afrig gu ëllëg. {marque} ab bërëbu askan wi la ngir {bonnes} ak {nuit} njariñu ñépp, ci ay mbir yu ñu mën a seetlu : ngir nu bokk dundal yelleef, leer ak askan wu yewwu.",
+        "intro_bonnes": "leeral jëf yu baax yi",
+        "intro_nuit": "yégle li yàq",
+        "objectif": "Dëgëral jikkoy askan wi ak yelleef, yëkkati leer ak làyyi, te siiwal ay misaal yu baax yuy jàppale ñu bari.",
+        "outils": {
+          "gravite": "Diis ak njariñ",
+          "partage": "Séddoo ci mbooloo mi",
+          "photos": "Nataal ak kayit (PDF)",
+          "signalements": "Yégle yu am firnde"
+        },
+        "sous_titre": "Feeñal li yàq, ndokkeel li jàppale"
+      },
+      "commun": {
+        "faire": "Li nga fa mën a def",
+        "notre_objectif": "Sunu jubluwaay",
+        "outils": "Jumtukaay yi nga am"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Xàjjalel seetlu gu nekk ci ñaari wàll : xalaat bu jiitu ak dëgg.",
+            "titre": "Siiwalal ay seetlu"
+          },
+          "reagir": {
+            "texte": "Bëggal wàll yi, wonel sa réaksiyoŋ ak emoji te yégle li di nax.",
+            "titre": "Wonel sa réaksiyoŋ te yégle"
+          },
+          "sources": {
+            "texte": "Wonel fi mu jóge te yokk ab firnde (nataal walla PDF).",
+            "titre": "Delloo ci cosaan yi"
+          },
+          "verifier": {
+            "texte": "Seetlul ay artikal, nataal, wideyo ak lu ñuy wax, ñu bari ci.",
+            "titre": "Seetlu ñoom ñépp"
+          }
+        },
+        "intro": "Ci Internet, xalaat yu jiitu ak xibaar yu dul dëgg yu bari ñu ngiy wër ci mbirum Afrig. {marque} ab bërëb la fu ñuy seetlu {ensemble} li ñuy siiwal, artikal, nataal, wideyo, lu ñuy wax, ngir ràññee dëgg ak fen te wax ci Afrig gu {fiable}.",
+        "intro_ensemble": "ñoom ñépp",
+        "intro_fiable": "wóor, leer te ñu seetlu ko",
+        "objectif": "Wàññi xibaar yu dul dëgg ak xalaat yu jiitu ci Afrig, dëgëral xel mu seetlu ci ku nekk te wone melokaan bu gëna jub ci kontinaa bi.",
+        "outils": {
+          "collaborative": "Seetlu gu ñuy bokk",
+          "reactions": "Réaksiyoŋ ak yégle",
+          "sources": "Cosaan ak firnde",
+          "volets": "Wàll xalaat bu jiitu / dëgg"
+        },
+        "sous_titre": "Seetlu xibaar yi te aar dëgg ci Afrig"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Lëkkalel sa xalaat ak ab tëriin : yorinu réew, njàng, wér-gi-yaram, wër-wër…",
+            "titre": "Jublu ci ab mbir"
+          },
+          "diffuser": {
+            "texte": "Séddool ci miiru mbooloo mi digal yi la neex.",
+            "titre": "Siiwal ci mbooloo mi"
+          },
+          "explorer": {
+            "texte": "Xoolal te tànnal xalaati mbooloo mi ci tëriin ak réew.",
+            "titre": "Xoolal digal yi"
+          },
+          "proposer": {
+            "texte": "Siiwalal ab digal bu xàjjalikoo : jubluwaay, pexe yu leer ak ñi ciy jariñu.",
+            "titre": "Digalal ab xalaat"
+          }
+        },
+        "intro": "Afrig fees na ak xalaat ak xareñ. {marque} ab bërëbu gëstu la ci xelu mbooloo : fu ñuy boole xalaat, xam-xam ak jaar-jaar ngir sos, ñoom ñépp, ay {reponses} ci jafe-jafey kontinaa bi, ñi juddoo Afrig ak diaspora bi.",
+        "intro_reponses": "tontu yu leer",
+        "objectif": "Feeñal ay pexe yu bees ngir yokkuteg Afrig, yaatal bokk gu askan wi ci xalaat yu mag yi te jegeleel boroom xam-xam yi, kurél yi ak askan wi.",
+        "outils": {
+          "categories": "Tëriin yi",
+          "partage": "Séddoo ci mbooloo mi",
+          "recherche": "Seet ak tànnukaay",
+          "structurees": "Digal yu xàjjalikoo"
+        },
+        "sous_titre": "Ab bërëbu gëstu ci xelu mbooloo ngir Afrig"
+      }
+    },
+    "erreurs": {
+      "chargement": "Njuumte ci yeb gi",
+      "inconnue": "Njuumte gu ñu xamul",
+      "partage": "Njuumte ci séddoo gi.",
+      "reaction": "Njuumte ci réaksiyoŋ bi",
+      "signalement": "Njuumte ci yégle gi"
+    },
+    "factcheck": {
+      "aide": "Lan mooy Factcheck ?",
+      "meta_description": "Seetlu ñoom ñépp xalaat yu jiitu ak xibaar yu dul dëgg yuy wër ci Afrig.",
+      "meta_titre": "Factcheck : Yorinu réew ak askan wi | AfricanS",
+      "prejuge": "Xalaat bu jiitu",
+      "preuve_pdf": "Firnde (PDF)",
+      "preuve_photo": "Gis firnde bi (nataal)",
+      "publier": "Siiwalal ab factcheck",
+      "realite": "Dëgg",
+      "sans_preuve": "Amul firnde",
+      "sources": "Cosaan yi",
+      "sous_titre": "Seetlu xalaat yu jiitu ci Afrig",
+      "type": {
+        "adage_legende": "Léebu / Leeb",
+        "fait_vecu": "Mbir mu ñu dund walla gis",
+        "on_dit": "Lu ñuy wax / lu ñu dégg"
+      },
+      "vide": "Seetlu yi ñu siiwal dinañu feeñ fii."
+    },
+    "filtres": {
+      "titre": "Tànnukaay yi",
+      "tous_territoires": "Réew yépp",
+      "verifies_uniquement": "Yi ñu seetlu rekk"
+    },
+    "ideaforces": {
+      "aide": "Lan mooy Ideaforces ?",
+      "aucune": "Gisuñu benn xalaat",
+      "meta_description": "Séddoo ay xalaat ak ay yoon ci mbiri yokkuteg kontinaa bi.",
+      "meta_titre": "Ideaforces : Yorinu réew ak askan wi | AfricanS",
+      "objectif": "Jubluwaay",
+      "proposer": "Digalal ab xalaat",
+      "sous_titre": "Séddoo ay xalaat ak ay yoon ci mbiri yokkute",
+      "vide": "Digal yi ñu siiwal dinañu feeñ fii."
+    },
+    "index": {
+      "aucune": "Amagul wàll ba leegi",
+      "contributions": "Wàll yi",
+      "dernieres": "Wàll yi mujj",
+      "espaces": {
+        "badhabits": "Yégle jëf yu bon yi ak aada yu yàq.",
+        "factcheck": "Seetlu mbir yi ak xeex xibaar yu dul dëgg.",
+        "ideaforces": "Digalu xalaat ak doole yu baax ngir Afrig."
+      },
+      "espaces_titre": "Ñetti bërëbi askan wi",
+      "explorer": "Xoolal",
+      "meta_description": "Boole askanu Afrig, ñi juddoo Afrig ak diaspora bi ci gëna rafetal yorinu politig, dund ak koom-koomu Afrig.",
+      "meta_titre": "Novagouv : Yorinu réew ak askan wi | AfricanS",
+      "sous_titre": "Bokkal ci gëna rafetal sunu mbooloo",
+      "vide": "Wàlli ñetti bërëb yi dinañu feeñ fii su ñu leen siiwalee."
+    },
+    "liste": {
+      "aucun_resultat": "Amul dara",
+      "filtres": "(tànnees) | (tànnees) | (tànnees)",
+      "modifier_filtres": "Jéemal soppi say tànnukaay.",
+      "resultats": "amul dara | {n} lu feeñ | {n} lu feeñ"
+    },
+    "modale": {
+      "ajouter_url": "Yokkal ab URL",
+      "aucun_media": "Amul dara. Yokkal ay URL yu nataal, wideyo walla kayit su soxlaa.",
+      "choisir_image": "Tànnal ab nataal",
+      "date_publication": "Taariix bi ñu denc mooy bésu siiwal bi.",
+      "erreur_publication": "Njuumte ci siiwal gi",
+      "erreur_territoires": "Njuumte ci yeb réew yi",
+      "erreurs": {
+        "territoire": "Tànnal ab réew."
+      },
+      "image": "Nataal buy leeral",
+      "image_invalide": "Tànnal ab nataal (JPEG, PNG walla WebP).",
+      "joindre": "Takkal ab fisie",
+      "localisation": "Bërëb",
+      "medias": "Nataal ak wideyo (URL yu warul)",
+      "pdf_joint": "Kayit PDF bu ñu takk",
+      "photo_jointe": "Nataal bu ñu takk",
+      "preuve": "Firnde (nataal walla PDF)",
+      "publication_en_cours": "Mi ngi siiwal…",
+      "publication_immediate": "Sa wàll dina siiwal ci saa si te jëfandikukat yépp dinañu ko gis.",
+      "region": "Diiwaan",
+      "retirer_image": "Dindi nataal bi",
+      "retirer_preuve": "Dindi firnde bi",
+      "retirer_url": "Dindi URL {n}",
+      "selectionner_territoire": "Tànnal ab réew",
+      "televersement": "Mi ngi yeb…",
+      "televersement_impossible": "Mënul yeb",
+      "ville": "Dëkk / Gox / Bërëb"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Yokkal ab pexe",
+      "ajouter_solution": "Yokkal ab digal",
+      "anonyme": "Siiwalal te bul wone sa tur",
+      "anonyme_aide": "Sa tur du feeñ ci kenn",
+      "aucun_media": "Amul dara. Yokkal ay URL yu nataal walla wideyo su soxlaa.",
+      "aucune_modalite": "Amul pexe. Yokkal lu néew-néew benn pexe bu leer.",
+      "aucune_solution": "Amul digal. Digalal ay pexe yu leer (warul).",
+      "categories_bonne": {
+        "civisme": "Jikkoy askan",
+        "education": "Njàng",
+        "environnement": "Wër-wër",
+        "initiative_citoyenne": "Jëfu askan wi",
+        "innovation_sociale": "Pexe yu bees ci dund",
+        "leadership_exemplaire": "Njiit gu am misaal",
+        "sante": "Wér-gi-yaram",
+        "service_public_exemplaire": "Liggéeyu nguur gu am misaal",
+        "solidarite": "Dimbalante",
+        "transparence": "Leer"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Dugg ci liggéeyu nguur gu yemu",
+        "corruption": "Ger",
+        "infrastructure_degradee": "Tabax yu yàqu",
+        "insalubrite": "Tilim",
+        "probleme_securite": "Jafe-jafe ci kaaraange",
+        "service_public_defaillant": "Liggéeyu nguur gu dul dox"
+      },
+      "courriel": "Imeel",
+      "description_placeholder_bonne": "Waxal ci lu gàtt jëf ju baax jii…",
+      "description_placeholder_mauvaise": "Waxal ci lu gàtt jafe-jafe bi…",
+      "details": "Leeralu jafe-jafe bi",
+      "details_placeholder": "Leeralal bu baax jafe-jafe bi, fu mu jóge, li mu indi…",
+      "erreurs": {
+        "courriel": "Bindal ab imeel bu baax.",
+        "details": "Leeralu jafe-jafe bi war na am lu néew-néew 10 araf.",
+        "identite": "Sa tur ak sa sant ni ñu ko bindee ci kayitu juddu war nañu ngir yégle.",
+        "modalite": "Yokkal lu néew-néew benn pexe ngir defaat ko.",
+        "telephone": "Bindal ab nimeroo telefon."
+      },
+      "etapes": {
+        "detail": "Leeral bi",
+        "pratique": "Jëf ji",
+        "preuves": "Firnde ak bërëb",
+        "publication": "Yaw ak siiwal gi"
+      },
+      "identite": "Say xibaar ci sa bopp",
+      "identite_aide": "Yégle mënul nekk ci kumpa : war nga wone sa bopp bu dëgg ak fu ñu la mën a jot.",
+      "modalite_placeholder": "Pexe {n}…",
+      "modalites": "Pexe yu leer ngir defaat ko",
+      "modalites_aide": "Waxal pexe yi ngir defaat jëf ju baax jii : tànk yi, sart yi, jumtukaay yi…",
+      "modalites_max": "(10 pexe lu ëpp)",
+      "nom": "Sant (kayitu juddu)",
+      "prenom": "Tur (kayitu juddu)",
+      "preuves": "Firnde (nataal walla PDF)",
+      "preuves_aide": "Ba 5 fisie (nataal JPEG, PNG, WebP walla PDF).",
+      "publication_bonne": "Sa ndokkeel dina siiwal ci saa si. Waxal dëgg te jàppale.",
+      "publication_mauvaise": "Sa yégle dina siiwal ci saa si. Waxal dëgg te teral ñépp.",
+      "reproductibilite": "Defaat / Yóbbu ci beneen bërëb",
+      "reproductibilite_placeholder": "Naka la yeneen mbooloo mën a defaate jëf jii ?",
+      "retirer_modalite": "Dindi pexe {n}",
+      "retirer_preuve": "Dindi firnde {n}",
+      "retirer_solution": "Dindi digal {n}",
+      "solution_placeholder": "Digal {n}…",
+      "solutions": "Pexe yi ñu digal",
+      "solutions_max": "(10 digal lu ëpp)",
+      "sous_titre_bonne": "Yëkkati ab jëf ju am misaal ci yorinu réew",
+      "sous_titre_mauvaise": "Feeñal ab jafe-jafe ci yorinu réew",
+      "telephone": "Jokkoo (telefon)",
+      "temoignages": "Seede yi",
+      "temoignages_placeholder_bonne": "Seede, lim, nataal ak wideyo…",
+      "temoignages_placeholder_mauvaise": "Seedeb ñi ko laal walla ñi gis mbir mi…",
+      "temoignages_preuves": "Seede / Firnde",
+      "titre_placeholder_bonne": "Tënkal jëf ju baax ji ci benn mbind…",
+      "titre_placeholder_mauvaise": "Tënkal jëf ju bon ji ci benn mbind…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} araf (10 lu néew)",
+      "contenu": "Li nekk ci factcheck bi",
+      "contenu_placeholder": "Waxal xalaat bu jiitu bi ñuy seetlu te indil sa seetlu ci mbir yi…",
+      "contenu_trop_court": "Factcheck bi war na am lu néew-néew 10 araf.",
+      "etapes": {
+        "affirmation": "Li ñu wax",
+        "analyse": "Seetlu gi"
+      },
+      "sinon_sans_preuve": "Lu ko moy, « Amul firnde » dina feeñ.",
+      "source": "Cosaan",
+      "sous_titre": "Seetlul ab xalaat bu jiitu ci Afrig",
+      "titre": "Siiwalal ab FactCheck",
+      "titre_prejuge": "Turu xalaat bu jiitu bi",
+      "titre_realite": "Turu dëgg gi",
+      "type": "Xeet",
+      "type_on_dit": "Lu ñuy wax / lu ñu dégg fenn",
+      "verdict": "Àtte",
+      "verdicts": {
+        "faux": "Fen la",
+        "non_verifie": "Seetluwuñu ko",
+        "partiellement_vrai": "Dëgg la ci wàll",
+        "trompeur": "Day nax",
+        "vrai": "Dëgg la"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Yokkal ab tànk",
+      "aucune_etape": "Amul tànk. Waxal tànk yu leer yi ngir def ko (warul).",
+      "categorie": "Tëriin",
+      "categories": {
+        "acces_energie": "Jot kuuraŋ",
+        "amelioration_gouvernance": "Gëna rafetal yorinu réew",
+        "autre": "Leneen",
+        "education_formation": "Njàng ak tàggat",
+        "emploi_jeunes": "Liggéeyu ndaw ñi",
+        "environnement": "Wër-wër",
+        "infrastructures": "Tabax yi",
+        "lutte_corruption": "Xeex ger",
+        "retour_cerveaux": "Delluseg boroom xam-xam yi",
+        "sante_publique": "Wér-gi-yaramu askan wi",
+        "transport": "Yobbale",
+        "union_africains": "Bennoo Afrikeen yi",
+        "union_diaspora": "Bennoo diaspora bi",
+        "urbanisation_durable": "Tabaxu dëkk bu yàgg"
+      },
+      "description_generale": "Melokaan bu mat",
+      "description_placeholder": "Wonel ci lu gàtt sa digal…",
+      "details": "Leeralu digal bi",
+      "details_placeholder": "Leeralal bu baax sa xalaat : jubluwaay yi, pexe yi, ñi ciy jariñu…",
+      "erreurs": {
+        "categorie": "Tànnal ab tëriin.",
+        "description": "Melokaan bu mat bi war na am lu néew-néew 10 araf.",
+        "details": "Leeralu digal bi war na am lu néew-néew 10 araf.",
+        "titre": "Tur bi war na am lu néew-néew 5 araf."
+      },
+      "etape_placeholder": "Tànk {n}…",
+      "etapes": {
+        "idee": "Xalaat bi",
+        "localisation": "Bërëb ak nataal",
+        "mise_en_oeuvre": "Def ko"
+      },
+      "impact": "Njariñ ji ñu séentu",
+      "impact_placeholder": "Njariñ yi ñu séentu ci lu gàtt ak ci lu yàgg…",
+      "modalites": "Pexe yu leer yi ñu digal ngir def ko",
+      "modalites_max": "(10 tànk lu ëpp)",
+      "plan": "Pexeb def ko",
+      "plan_placeholder": "Tànk yu leer yi ngir def xalaat bi…",
+      "preciser_categorie": "Leeralal tëriin bi",
+      "publication_immediate": "Sa digal dina siiwal ci saa si te mbooloo mi yépp dina ko gis.",
+      "ressources": "Jumtukaay yi soxla",
+      "ressources_placeholder": "Nit, xaalis, jumtukaay…",
+      "retirer_etape": "Dindi tànk {n}",
+      "sous_titre": "Séddoo ab yoon ngir yokkute",
+      "titre": "Digalal ab xalaat bu am doole",
+      "titre_placeholder": "Bindal sa xalaat ci benn mbind mu leer…",
+      "titre_proposition": "Turu digal bi",
+      "urgence": "Gaawaay",
+      "urgences": {
+        "critique": "Lu metti lool",
+        "elevee": "Lu kawe",
+        "faible": "Lu néew"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Lu metti lool",
+        "faible": "Lu néew",
+        "grave": "Lu diis",
+        "moyenne": "Ci diggante"
+      },
+      "impact": {
+        "exemplaire": "Am misaal",
+        "faible": "Tuuti",
+        "fort": "Bari",
+        "moyen": "Ci diggante"
+      }
+    },
+    "partage": {
+      "email": "Imeel",
+      "partager_mur": "Séddool ci miir bi",
+      "titre_modale": "Séddool siiwal bii",
+      "titre_mur": "Séddool ci miir bi /publications",
+      "vous_partagez": "Yaa ngi séddoo {titre} ci miiru mbooloo mi."
+    },
+    "reactions": {
+      "coeur": "Xol",
+      "jaime_pas": "Bëggu ma ko",
+      "pouce": "Bëgg naa",
+      "rire": "Dafa ma reeloo"
+    },
+    "signalement": {
+      "confirmer": "Yégleel siiwal bii ni lu jekkul walla luy nax ?",
+      "deja_signale": "Yégle nga siiwal bii ba noppi.",
+      "merci": "Jërëjëf, jot nañu sa yégle.",
+      "signale": "Yégle nañu ko",
+      "suspendue": "Siiwal bi taxawalees na : yégle yi ëpp nañu dayo bi.",
+      "titre_signale": "Yégle nga siiwal bii",
+      "titre_signaler": "Yégleel siiwal bii"
+    }
+  }
+}

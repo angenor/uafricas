@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Taruka ta intanet na Afirka da 'yan Afirka mazauna ƙasashen waje",
+    "intro": "{marque} wurinku ne na taruka 100 % ta intanet don haɗa Afirka, 'yan Afirka mazauna ƙasashen waje da zuriyar Afirka. Taruka ta yanar gizo, laccoci, dandali ko bita: muna haɗuwa kan manyan batutuwan nahiyar don {accent}.",
+    "intro_accent": "musayar ra'ayoyi, koyo daga juna da gina mafita ta gaske tare",
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Raya tattaunawa ta gaske ta dukkan Afirka: yaɗa ilimi da kyawawan ayyuka, da haifar da sababbin haɗin gwiwa a duk faɗin nahiyar da 'yan Afirka mazauna ƙasashen waje.",
+    "fonctions": {
+      "organiser_titre": "Shirya tarukanku",
+      "organiser_texte": "Taruka ta yanar gizo, laccoci, dandali ko bita na haɗin gwiwa: ku fara ku jagoranci tarukanku cikin 'yan dannawa.",
+      "participer_titre": "Shiga kai tsaye",
+      "participer_texte": "Ku yi rajista ta intanet, ku yi magana yayin zama, ku yi tambayoyinku nan take.",
+      "revoir_titre": "Sake kallo a kowane lokaci",
+      "revoir_texte": "Bayan an gama taron, maimaitawarsa za ta kasance a buɗe a duk lokacin da kuke so."
+    }
+  },
+  "outils": {
+    "visioconference": "Taron bidiyo",
+    "streaming": "Watsawa kai tsaye",
+    "chat": "Hira mai mu'amala",
+    "inscriptions": "Sarrafa rajista"
+  },
+  "format": {
+    "tous": "Duk iri",
+    "en_ligne": "Ta intanet",
+    "presentiel": "Ido da ido",
+    "hybride": "Gauraye"
+  },
+  "thematiques": {
+    "developpement_durable": "Ci gaba mai ɗorewa",
+    "environnement_climat": "Muhalli & Yanayi",
+    "entrepreneuriat": "Kasuwanci",
+    "education_formation": "Ilimi & Horo",
+    "sante_bien_etre": "Lafiya & Walwala",
+    "agriculture": "Noma & Sarrafa abinci",
+    "technologie_numerique": "Fasaha & Dijital",
+    "culture_arts": "Al'adu & Fasaha",
+    "gouvernance": "Shugabanci & Ƙungiyoyin farar hula",
+    "energie": "Makamashi",
+    "economie_finance": "Tattalin arziki & Kuɗi",
+    "genre_inclusion": "Jinsi & Haɗa kowa",
+    "jeunesse_leadership": "Matasa & Jagoranci",
+    "tourisme_patrimoine": "Yawon buɗe ido & Gado",
+    "sport": "Wasanni",
+    "autre": "Wani"
+  },
+  "filtres": {
+    "tous_territoires": "Duk yankuna",
+    "proposer": "Gabatar da taro"
+  },
+  "zones": {
+    "mondial": "Duniya",
+    "afrique": "Afirka",
+    "hors_afrique": "Wajen Afirka"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Kashe makirufo",
+      "activer_micro": "Kunna makirufo",
+      "couper_camera": "Kashe kyamara",
+      "activer_camera": "Kunna kyamara",
+      "arreter_ecran": "Daina raba allo",
+      "partager_ecran": "Raba allo",
+      "baisser_main": "Sauke hannu",
+      "lever_main": "Ɗaga hannu",
+      "cloturer_direct": "Rufe watsawa kai tsaye",
+      "cloturer": "Rufe",
+      "quitter_direct": "Bar watsawa kai tsaye"
+    },
+    "moderation": {
+      "titre": "Jagoranci",
+      "demandes": "Buƙatun magana",
+      "aucune_demande": "Babu buƙata a yanzu.",
+      "promouvoir": "Ɗaukaka",
+      "participants": "Mahalarta",
+      "aucun_participant": "Babu wani mahalarci.",
+      "retrograder_titre": "Mayar da shi mai kallo",
+      "retrograder": "Mayar baya",
+      "retirer_titre": "Cire daga watsawa kai tsaye"
+    },
+    "roles": {
+      "intervenant": "Mai magana",
+      "spectateur": "Mai kallo",
+      "organisateur": "Mai shiryawa"
+    },
+    "envoyer_reaction": "Aika martani {emoji}",
+    "chat": {
+      "titre": "Hira kai tsaye",
+      "fermer": "Rufe hira",
+      "aucun_message": "Babu saƙo a yanzu. Ku fara tattaunawa!",
+      "placeholder": "Saƙonku…",
+      "invite": "Baƙo"
+    },
+    "salle": {
+      "direct": "Kai tsaye",
+      "badge_direct": "KAI TSAYE",
+      "reconnexion": "Ana sake haɗawa…",
+      "connexion_impossible": "Ba za a iya haɗuwa da watsawa kai tsaye ba",
+      "service_indisponible": "Sabis ɗin watsawa ba ya samuwa a yanzu. Ku sake gwadawa nan ba da jimawa ba.",
+      "lien_externe": "Haɗu ta mahaɗin waje",
+      "revenir": "Koma ga taron",
+      "vous": " (ku)",
+      "activez_camera": "Ku kunna kyamararku don fara watsawa.",
+      "attente_organisateur": "Ana jiran watsawar mai shiryawa…"
+    },
+    "page": {
+      "connexion": "Ana haɗuwa da watsawa kai tsaye…",
+      "acces_impossible": "Ba za a iya shiga watsawa kai tsaye ba",
+      "titre_page": "Kai tsaye · {titre}",
+      "titre_page_defaut": "Kai tsaye | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Tarukanku na intanet na dukkan Afirka",
+    "compris": "Na fahimta"
+  },
+  "partage": {
+    "texte_defaut": "Ku gano \"{titre}\" a AfricanS",
+    "email": "Imel",
+    "titre": "Raba wannan taro",
+    "plus": "Ƙari…",
+    "lien_copie": "An kwafi mahaɗi!",
+    "copie": "An kwafi!",
+    "partager_sur": "Raba a {reseau}",
+    "plus_options": "Ƙarin hanyoyin rabawa"
+  },
+  "modal": {
+    "etape_sur": "Mataki {n} cikin {total}: {titre}",
+    "etapes_aria": "Matakan gabatarwa",
+    "etapes": {
+      "evenement": "Taron",
+      "quand_ou": "Yaushe da ina",
+      "organisateur": "Mai shiryawa"
+    },
+    "titre_label": "Take *",
+    "titre_placeholder": "Taken taron",
+    "description_label": "Bayani *",
+    "description_placeholder": "Ku bayyana taronku…",
+    "thematique_label": "Jigo *",
+    "choisir_thematique": "Zaɓi jigo",
+    "couverture": "Hoton bango",
+    "facultative": "Na zaɓi",
+    "type_label": "Iri *",
+    "choisir_type": "Zaɓi iri",
+    "territoire_label": "Yanki *",
+    "choisir_territoire": "Zaɓi yanki",
+    "ville_label": "Gari *",
+    "ville": "Gari",
+    "debut_label": "Farawa *",
+    "fin_label": "Ƙarewa *",
+    "adresse": "Cikakken adireshi",
+    "adresse_placeholder": "Titi, unguwa, gini…",
+    "lien_connexion": "Mahaɗin shiga",
+    "nombre_places": "Yawan kujeru",
+    "places_placeholder": "Bar shi babu komai idan ba iyaka",
+    "vous_publiez": "Kuna wallafawa *",
+    "nom_organisation_label": "Sunan ƙungiya *",
+    "nom_organisation_placeholder": "Sunan ƙungiyar da ke shiryawa",
+    "courriel_contact": "Imel na tuntuɓa",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Waya",
+    "site_web": "Gidan yanar gizo",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Aika",
+    "erreurs": {
+      "titre": "Ana buƙatar take.",
+      "description": "Ana buƙatar bayani.",
+      "thematique": "Zaɓi jigo.",
+      "type": "Zaɓi irin taro.",
+      "territoire": "Zaɓi yanki.",
+      "ville": "Ana buƙatar gari.",
+      "date_debut": "Ana buƙatar ranar farawa.",
+      "date_fin": "Ana buƙatar ranar ƙarewa.",
+      "fin_apres_debut": "Ƙarewa dole ta kasance bayan farawa.",
+      "nom_organisation": "Ana buƙatar sunan ƙungiya."
+    }
+  },
+  "organisateur": {
+    "personnel": "Da sunana",
+    "personnel_aide": "Ku ne mai shiryawa",
+    "organisation": "Da sunan ƙungiya",
+    "organisation_aide": "Za a nuna sunan ƙungiyar"
+  },
+  "mes": {
+    "vide": "Ba ku gabatar da taro ba tukuna.",
+    "inscrits_suffixe": "mai rajista | mai rajista | masu rajista",
+    "demarrer_direct": "Fara watsawa kai tsaye",
+    "inscrits": "Masu rajista",
+    "aucun_inscrit": "Babu mai rajista a yanzu.",
+    "modifier_titre": "Gyara taron",
+    "lien_participation": "Mahaɗin shiga ta intanet",
+    "lien_enregistrement": "Mahaɗin rikodin bidiyo (YouTube)",
+    "lien_enregistrement_aide": "Za a nuna shi a cikin shafin bayan an gama taron.",
+    "date_debut_label": "Kwanan wata & sa'ar farawa *",
+    "date_fin_label": "Kwanan wata & sa'ar ƙarewa",
+    "nombre_total_places": "Jimillar kujeru",
+    "vide_illimite": "Babu komai idan ba iyaka",
+    "contact_organisateur": "Tuntuɓar mai shiryawa",
+    "email": "Imel",
+    "apercu": "Samfoti",
+    "conserver_image": "Bar shi babu komai don riƙe hoton yanzu.",
+    "supprimer_titre": "Share taron?",
+    "supprimer_texte": "Za a cire \"{titre}\" gaba ɗaya. Ba za a iya mayar da wannan aiki ba.",
+    "modification_echouee": "Gyaran bai yi nasara ba. Ku duba filayen."
+  },
+  "etats": {
+    "annule": "An soke",
+    "termine": "An gama"
+  },
+  "forum": {
+    "titre_page": "Dandali: Taruka & haɗuwa | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang da Africalive: wuraren haɗuwa guda uku na dandalin.",
+    "espaces": {
+      "codimoi": "Tsara da isar da ilimin Afirka, ilimi, kiwon lafiya, noma.",
+      "afrolang": "Ku gano harsuna da al'adun Afirka ta shirinmu na harsuna.",
+      "evenements_titre": "Taruka & bita",
+      "evenements": "Ku shiga tarukan al'adu, bita da haɗuwar al'umma."
+    },
+    "titre": "Dandali",
+    "sous_titre": "Taruka & haɗuwa",
+    "aide": "Menene Africalive?",
+    "voir_evenements": "Duba taruka",
+    "decouvrir": "Gano"
+  },
+  "forums": {
+    "non_trouvee": "Ba a sami wallafar ba",
+    "retour": "Koma ga dandali",
+    "fil_evenements": "Taruka",
+    "fil_forums": "Dandali",
+    "detail": "Cikakken bayani",
+    "titre_page_detail": "Cikakken bayanin Dandali | AfricanS",
+    "hero_description": "Mu kiyaye mafi kyawun al'adunmu",
+    "faire_publication": "Yi wallafa",
+    "aucune_publication": "Ba a sami wallafa ba",
+    "soyez_premier": "Ku zama na farko da zai raba iliminsa!",
+    "titre_page": "Dandali - Tsara darajoji | AfricanS"
+  },
+  "detail": {
+    "evenement": "Taro",
+    "introuvable": "Ba a sami taron ba",
+    "introuvable_aide": "Wataƙila an soke shi ko an cire shi.",
+    "participants_connectes": "babu mahalarcin da ke kan layi | mahalarci {n} na kan layi | mahalarta {n} na kan layi",
+    "rejoindre_mon_direct": "Haɗu da watsawata kai tsaye",
+    "rejoindre_direct": "Haɗu da watsawa kai tsaye",
+    "connectez_rejoindre": "Ku shiga don haɗuwa",
+    "inscrivez_rejoindre": "Ku yi rajista don haɗuwa da watsawa kai tsaye",
+    "capacite_atteinte": "Wuri ya cika, ku sake gwadawa daga baya",
+    "direct_pas_ouvert": "Ba a buɗe watsawa kai tsaye ba tukuna.",
+    "ouvrir_direct": "Buɗe watsawa kai tsaye",
+    "direct_termine": "Watsawa kai tsaye ta wannan taro ta ƙare.",
+    "infos_pratiques": "Bayanai masu amfani",
+    "horaire": "Lokaci",
+    "format": "Tsari",
+    "adresse": "Adireshi",
+    "lien_participation": "Mahaɗin shiga",
+    "rediffusion": "Maimaitawa",
+    "rediffusion_iframe": "Maimaitawar taron",
+    "voir_rediffusion": "Kalli maimaitawa",
+    "retour_evenements": "Koma ga taruka",
+    "inscription": "Rajista",
+    "sur_places": "cikin kujera {n} | cikin kujera {n} | cikin kujeru {n}",
+    "inscription_confirmee": "An tabbatar da rajista",
+    "s_inscrire": "Yi rajista a wannan taro",
+    "connectez_inscrire": "Ku shiga don yin rajista.",
+    "au_nom_de": "Da sunan {nom}",
+    "nom_propre": "An wallafa da sunan kai",
+    "og_defaut": "Taruka & bita na dukkan Afirka | AfricanS",
+    "og_rejoignez": "Ku haɗu da \"{titre}\" a AfricanS.",
+    "og_rejoignez_lieu": "Ku haɗu da \"{titre}\" a {lieu} a AfricanS.",
+    "titre_page_defaut": "Taro | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Mai zuwa",
+    "en_cours": "Ana gudanarwa"
+  },
+  "liste": {
+    "titre_page": "Africalive: Taruka & bita | AfricanS",
+    "meta_description": "Taruka ta yanar gizo, laccoci, dandali da bita na Afirka da 'yan Afirka mazauna ƙasashen waje.",
+    "sous_titre": "Taruka ta yanar gizo, laccoci, dandali da bita",
+    "grille": "Jeri",
+    "carte": "Taswira",
+    "erreur_chargement": "Kuskure wajen lodawa",
+    "aucun": "Ba a sami taro ba",
+    "aucun_aide": "Ku gwada gyara matattararku, ko ku gabatar da sabon taro.",
+    "nb_evenements": "taro {n} | taro {n} | taruka {n}",
+    "legende": {
+      "disponibles": "Tarukan da ake da su",
+      "selectionne": "An zaɓa",
+      "aucun": "Babu taro"
+    },
+    "cliquez_territoire": "Ku danna yankin da aka haskaka don ganin tarukansa.",
+    "filtres": "Matattara",
+    "annee": "Shekara",
+    "zone": "Shiyya"
+  }
+}

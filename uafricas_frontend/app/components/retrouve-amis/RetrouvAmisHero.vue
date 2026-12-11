@@ -2,7 +2,7 @@
   <section class="bg-gradient-to-br from-af-chocolat/5 via-white to-af-vert/5 pt-16 pb-10">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
       <!-- Contenu texte -->
-      <div class="flex-1 text-center md:text-left">
+      <div class="flex-1 text-center md:text-start">
         <h1 class="font-display text-4xl md:text-5xl text-af-chocolat font-bold mb-4">
           {{ t('amis.hero.titre') }}
         </h1>
@@ -16,7 +16,7 @@
             @click="$emit('creer-avis')"
             class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-lg transition-colors"
           >
-            <font-awesome-icon :icon="['fas', 'search']" class="mr-2" />
+            <font-awesome-icon :icon="['fas', 'search']" class="me-2" />
             {{ t('amis.hero.creer_avis') }}
           </button>
           <button
@@ -24,7 +24,7 @@
             @click="$emit('activer-trouvable')"
             class="border-2 border-af-vert text-af-vert hover:bg-af-vert/10 rounded-lg px-6 py-3 font-semibold transition-colors"
           >
-            <font-awesome-icon :icon="['fas', 'users']" class="mr-2" />
+            <font-awesome-icon :icon="['fas', 'users']" class="me-2" />
             {{ t('amis.hero.activer_trouvable') }}
           </button>
         </div>

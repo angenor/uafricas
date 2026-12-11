@@ -17,7 +17,7 @@
       @close="ouvert = false"
       @submit="envoyer"
     />
-    <span v-if="erreur" class="ml-2 text-[12px] text-af-live" role="alert">{{ erreur }}</span>
+    <span v-if="erreur" class="ms-2 text-[12px] text-af-live" role="alert">{{ erreur }}</span>
   </span>
 </template>
 

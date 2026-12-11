@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Ọkachamara",
+    "biblio": "Ọbá akwụkwọ mmadụ"
+  },
+  "champ": {
+    "non_renseigne": "Edebeghị ya"
+  },
+  "partager": {
+    "titre": "Kesaa profaịlụ a",
+    "succes": "Profaịlụ a na-apụta ugbu a na peeji Mbipụta.",
+    "texte": "Ị na-ekesa profaịlụ {nom} na mgbidi obodo."
+  },
+  "signaler": {
+    "titre": "Kọọ profaịlụ a",
+    "texte": "Ị na-akọ profaịlụ {nom} nye ndị na-ahụ maka nchịkwa.",
+    "motifs": {
+      "faux_profil": "Profaịlụ adịgboroja",
+      "arnaque": "Aghụghọ / wayo",
+      "usurpation": "Izu njirimara",
+      "harcelement": "Mkparị",
+      "contenu_abusif": "Ọdịnaya na-adịghị mma",
+      "autre": "Ihe ọzọ"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Ndepụta ndị otu | AfricanS",
+    "description_page": "Chọpụta ndị otu niile debanyere aha na nyiwe AfricanS.",
+    "titre": "Obodo",
+    "sous_titre": "Ndị ọkachamara, ọbá akwụkwọ mmadụ na ndị hụrụ mmepe na-adigide nke Afrịka n'anya",
+    "types": {
+      "tous": "Ndị otu niile",
+      "experts": "Ndị ọkachamara",
+      "biblio": "Ọbá akwụkwọ mmadụ"
+    },
+    "membres_inscrits": "enweghị onye otu debanyere aha | onye otu {n} debanyere aha | ndị otu {n} debanyere aha",
+    "mon_profil": "Profaịlụ m",
+    "afficher_plus": "Gosi ndị otu ndị ọzọ",
+    "tout_vu": "Ị hụla onye otu ahụ. | Ị hụla onye otu ahụ. | Ị hụla ndị otu {n} niile.",
+    "affiches_sur": "enweghị onye otu egosiri n'ime {total}. | onye otu {n} egosiri n'ime {total}. | ndị otu {n} egosiri n'ime {total}.",
+    "vide_aucun": "Enweghị onye otu debanyere aha ugbu a",
+    "vide_filtre": "Enweghị onye otu dabara n'ihe ị chọrọ",
+    "recherche_placeholder": "Aha, ọrụ, obodo…",
+    "filtres": "Nhọcha",
+    "statistiques": "Ọnụ ọgụgụ",
+    "stat_membres": "Ndị otu",
+    "stat_affiches": "Egosiri"
+  },
+  "fiche": {
+    "erreur_partage": "Njehie mgbe a na-ekesa. Biko, nwaa ọzọ.",
+    "deja_signale": "Ị kọọlarị profaịlụ a.",
+    "signalement_pris": "Daalụ, anabatala akụkọ gị.",
+    "erreur_signalement": "Njehie mgbe a na-akọ. Biko, nwaa ọzọ.",
+    "onglets": {
+      "apropos": "Banyere",
+      "expertise": "Ọkachamara"
+    },
+    "titre_page_defaut": "Profaịlụ | AfricanS",
+    "profil": "Profaịlụ",
+    "modifier_mon_profil": "Dezie profaịlụ m",
+    "introuvable": "Ahụghị profaịlụ",
+    "introuvable_texte": "Profaịlụ a adịghị ma ọ bụ ọha enweghị ike ịhụ ya.",
+    "retour_annuaire": "Laghachi na ndepụta",
+    "membre_depuis": "Onye otu kemgbe {date}",
+    "bio_vide_moi": "Ị debeghị akụkọ ndụ gị.",
+    "bio_vide": "Enweghị akụkọ ndụ.",
+    "completer": "Mezue profaịlụ m",
+    "domaines_expertise": "Ngalaba ọkachamara",
+    "profil_expert": "Profaịlụ ọkachamara",
+    "domaine": "Ngalaba",
+    "experience": "Ahụmahụ",
+    "annees": "afọ {n} | afọ {n} | afọ {n}",
+    "biographie": "Akụkọ ndụ",
+    "situation_pro": "Ọnọdụ ọrụ",
+    "portfolio": "Pọtfolio",
+    "apercu_moi": "Nke a bụ profaịlụ gị dịka ndị otu ndị ọzọ si ahụ ya.",
+    "entrer_contact": "Kpọtụrụ",
+    "envoyer_message": "Ziga ozi",
+    "proposer_rdv": "Tụọ aro nzukọ",
+    "connexion_pour_echanger": "Biko, banye ka gị na onye otu a kparịta.",
+    "amis_requis": "Ị ga-abụrịrị enyi ya iji ziga ozi.",
+    "actions": "Omume",
+    "profil_signale": "A kọọla profaịlụ"
+  },
+  "compte": {
+    "erreur_chargement": "Njehie mgbe a na-ebu profaịlụ",
+    "erreur_reseau": "Njehie netwọk",
+    "erreur_modification": "Njehie mgbe a na-edezi profaịlụ",
+    "profil_modifie": "E dezila profaịlụ nke ọma",
+    "erreur_photo": "Njehie mgbe a na-eziga foto",
+    "photo_modifiee": "E melitela foto nke ọma",
+    "erreur_mot_de_passe": "Njehie mgbe a na-agbanwe okwuntughe",
+    "mot_de_passe_modifie": "E gbanweela okwuntughe nke ọma"
+  }
+}

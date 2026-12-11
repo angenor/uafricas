@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Ivon-toerana ambony ho an'ny fampandrosoana an'i Afrika",
+    "intro": "{nom} dia mampanakaiky ho an'ny Afrikanina rehetra, na aiza na aiza misy azy eto an-tany, ny fampianarana ambony tsara kalitao. Mampiely {formations} momba ireo olana manan-danja amin'ny fampandrosoana ny kaontinanta sy ny fanamafisana ny fitantanana azy ny ivon-toerana.",
+    "formations_masse": "fiofanana ho an'ny besinimaro",
+    "vision_titre": "Ny fahitanay",
+    "vision_texte": "Ho lasa fanondro amin'ny fanabeazana nomerika any Afrika, amin'ny famoronana tetezana eo amin'ireo andrim-panjakana akademika tsara indrindra ao amin'ny kaontinanta sy ireo mpianatra ao amin'ny diaspora.",
+    "valeurs_titre": "Ny soatoavinay",
+    "valeurs": {
+      "excellence": "Fahaiza-manao akademika",
+      "accessibilite": "Fahazoana miditra sy fampidirana ny rehetra",
+      "innovation": "Fanavaozana ara-pampianarana",
+      "collaboration": "Fiaraha-miasa pan-afrikanina",
+      "durable": "Fampandrosoana maharitra",
+      "integrite": "Fahamarinana sy mangarahara"
+    },
+    "impact_titre": "Ny vokatra ateraky ny asanay",
+    "impact_texte": "Hahafahan'ny mpianatra an'arivony hahazo fanabeazana tsara kalitao, ka handray anjara amin'ny fampandrosoana ny fahaiza-manao sy ny fiovana nomerika an'i Afrika."
+  },
+  "presentation": {
+    "sous_titre": "Ny oniversite nomerika ho an'ny fampandrosoana an'i Afrika",
+    "intro": "{nom} dia oniversite an-tserasera pan-afrikanina izay mametraka ny fiofanana {portee}. Mampiely betsaka lesona, fandaharana ary atrikasa noeritreretina ho an'ireo fanamby lehiben'ny kaontinanta izy, mba hanamafisana ny fahaizan'ny olom-pirenena, ny matihanina ary ny fikambanana: ary hanokafana fahafahana tsara kokoa amin'ny asa sy fahombiazana.",
+    "portee": "ho azon'ny rehetra",
+    "que_faire": "Izay azonao atao ao",
+    "outils_titre": "Ireo fitaovana ho anao",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hampitombo be ny fahaiza-manao any Afrika, hanatsara ny fahafahana miasa sy ny fahombiazana, ary hanamafy ny fahaizan'ireo fikambanana afrikanina.",
+    "compris": "Azoko",
+    "fonctionnalites": {
+      "former_titre": "Hiofana an-tserasera",
+      "former_texte": "Lesona voalamina ho toko sy lesona kely, araka ny gadonao, miaraka amin'ny fanarahana ny fandrosoana.",
+      "competences_titre": "Hampitombo ny fahaizana",
+      "competences_texte": "Fitantanana, fanavaozana, IA, fandraharahana, fampandrosoana ara-toekarena sy ara-tsosialy."
+    },
+    "outils": {
+      "elearning": "Sehatra e-learning",
+      "inscription": "Fisoratana anarana amin'ny fiofanana",
+      "suivi": "Fanarahana ny fandrosoana"
+    }
+  },
+  "formation": {
+    "type_defaut": "Fiofanana",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Atrikasa",
+      "concertation": "Fifampidinihana",
+      "grand_public": "Fiofanana ho an'ny besinimaro"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Misokatra ny fisoratana anarana",
+      "complet": "Feno",
+      "en_cours": "Mandeha",
+      "termine": "Vita",
+      "annule": "Nofoanana",
+      "programme": "Voalahatra",
+      "suspendu": "Naato"
+    },
+    "prochainement": "Tsy ho ela",
+    "formats": {
+      "en_ligne": "An-tserasera",
+      "presentiel": "Mivantana eo an-toerana",
+      "hybride": "Mifangaro"
+    },
+    "formateur": "Mpanofana",
+    "debut": "Fanombohana",
+    "places": "Toerana",
+    "inscrits_sur": "{inscrits}/{places} voasoratra"
+  },
+  "filtres": {
+    "titre": "Hanivana ireo fiofanana",
+    "type": "Karazana fiofanana",
+    "statut": "Sata",
+    "reinitialiser": "Hamerina amin'ny laoniny ny sivana"
+  },
+  "faculte": {
+    "ecole_partenaire": "Sekoly mpiara-miasa",
+    "licences": "Tsy misy lisansa | lisansa {n} | lisansa {n}",
+    "masters": "Tsy misy master | master {n} | master {n}",
+    "doctorats": "Tsy misy dokotora | dokotora {n} | dokotora {n}",
+    "certificats": "Tsy misy taratasy fanamarinana | taratasy fanamarinana {n} | taratasy fanamarinana {n}",
+    "interesses": "{n} liana | {n} liana | {n} liana",
+    "manifester_interet": "Haneho ny fahalianako",
+    "erreur_chargement": "Tsy afaka nalaina ity fakiolte ity amin'izao fotoana izao.",
+    "meta_titre": "Fakiolte | Muniversa",
+    "libelle": "Fakiolte",
+    "programmes": {
+      "licences": "Lisansa",
+      "masters": "Master",
+      "doctorats": "Dokotora",
+      "certificats": "Taratasy fanamarinana"
+    },
+    "non_chargee": "Tsy afaka nalaina ity fakiolte ity",
+    "introuvable": "Tsy hita ny fakiolte",
+    "introuvable_texte": "Tsy misy na tsy mpiara-miasa intsony ny fakiolte tadiavinao.",
+    "retour": "Hiverina amin'ireo fakiolte",
+    "a_propos": "Momba azy",
+    "programmes_proposes": "Fandaharana atolotra",
+    "points_forts": "Hery",
+    "domaines": "Sehatra fianarana",
+    "site": "Tranonkalan'ny sekoly",
+    "conditions": "Fepetra fidirana",
+    "diplome_minimum": "Diplaoma farafahakeliny",
+    "langues_enseignement": "Fiteny ampianarana",
+    "frais_annuels": "Sarany isan-taona",
+    "frais_fourchette": "{min} hatramin'ny {max} FCFA",
+    "bourses": "Vatsim-pianarana azo atao",
+    "periodes": "Fotoana fisoratana anarana",
+    "effectifs": "Isan'ny mpianatra",
+    "inscrits_total": "Voasoratra rehetra",
+    "cette_annee": "Amin'ity taona ity",
+    "candidater": "Hirotsaka"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} ora {m}",
+    "titre": "Fandaharam-piofanana",
+    "chapitres": "Tsy misy toko | toko {n} | toko {n}",
+    "lecons": "Tsy misy lesona | lesona {n} | lesona {n}",
+    "vide": "Ho hita tsy ho ela ny fandaharana amin'ny antsipiriany amin'ity fiofanana ity.",
+    "ma_progression": "Ny fandrosoako",
+    "progression": "{faites}/{total} lesona · {pct} %",
+    "reserve_titre": "Votoaty natokana ho an'ireo voasoratra",
+    "reserve_texte": "Misorata anarana maimaim-poana mba hahazoana ireo horonan-tsary, fitaovana ary loharano amin'ny lesona tsirairay.",
+    "inscrire_acceder": "Hisoratra anarana mba hiditra",
+    "chapitre_n": "Toko {n}.",
+    "document": "Antontan-taratasy",
+    "video_lecon": "Horonan-tsarin'ny lesona",
+    "telecharger_document": "Hisintona ny antontan-taratasy",
+    "lecon_terminee": "Vita ny lesona",
+    "marquer_terminee": "Hanamarika ho vita"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa: Ivon-toerana ambony ho an'ny fampandrosoana an'i Afrika | AfricanS",
+    "meta_description": "Hampiely fiofanana ho an'ny besinimaro momba ny olana amin'ny fampandrosoana sy ny fitantanana any Afrika.",
+    "sections": {
+      "facultes_titre": "Fakiolte",
+      "facultes_description": "Fantaro ireo fakiolte mpiara-miasa aminay sy ireo fandaharana tsara indrindra ataony.",
+      "facultes_action": "Hijery ireo fakiolte",
+      "formations_titre": "Fiofanana",
+      "formations_description": "MOOC, atrikasa ary fifampidinihana hampivelarana ny fahaizanao."
+    },
+    "voir_formations": "Hijery ireo fiofanana",
+    "aide": "Inona no atao hoe Muniversa?",
+    "a_venir": "Fiofanana ho avy",
+    "inscrits": "{n} voasoratra | {n} voasoratra | {n} voasoratra",
+    "aucune_titre": "Mbola tsy misy fiofanana ho avy aloha",
+    "aucune_texte": "Hiseho eto ireo fivoriana manaraka raha vao misokatra.",
+    "stats": {
+      "titre": "Antontan'isa",
+      "facultes": "Fakiolte mpiara-miasa",
+      "formations": "Fiofanana misy",
+      "apprenants": "Mpianatra voasoratra",
+      "territoires": "Faritra misolo tena"
+    }
+  },
+  "formations": {
+    "titre": "Fiofanana misy",
+    "sous_titre": "MOOC, CLOM, atrikasa ary fifampidinihana hampivelarana ny fahaizanao",
+    "compteur": "Tsy misy fiofanana | fiofanana {n} | fiofanana {n}",
+    "rechercher": "Hikaroka fiofanana",
+    "recherche_placeholder": "Lohateny, mpandahateny, teny fanalahidy…",
+    "trier_par": "Handahatra araka ny",
+    "aucune_critere": "Tsy misy fiofanana mifanaraka amin'ny fepetranao",
+    "aucune_programmee": "Mbola tsy misy fiofanana voalahatra aloha",
+    "filtres": "Sivana",
+    "aussi": "Ao amin'ny Muniversa koa",
+    "mon_espace": "Ny toerako",
+    "africalive": "Africalive",
+    "inscription_titre": "Hisoratra anarana amin'ny fiofanana",
+    "inscription_confirmer": "Te hisoratra anarana amin'ny {titre} ianao.",
+    "inscription_en_cours": "Eo am-pisoratana anarana…",
+    "meta_titre": "Fiofanana | Muniversa",
+    "inscription_reussie": "Nahomby ny fisoratana anarana!",
+    "inscription_erreur": "Nisy hadisoana tamin'ny fisoratana anarana. Hamarino fa tafiditra ianao."
+  },
+  "detail": {
+    "introuvable_titre": "Tsy hita ny fiofanana",
+    "introuvable_texte": "Tsy misy na tsy atolotra intsony ity fiofanana ity.",
+    "retour": "Hiverina amin'ireo fiofanana",
+    "objectif": "Tanjona",
+    "objectif_vide": "Hazavaina tsy ho ela ny tanjon'ity fiofanana ity.",
+    "presentation": "Fampahafantarana",
+    "prerequis": "Fahalalana takiana mialoha",
+    "intervenants": "Mpandahateny",
+    "responsable": "Tompon'andraikitra amin'ny fiofanana",
+    "autres_intervenants": "Mety hambara ireo mpandahateny hafa alohan'ny fanombohana.",
+    "inscription": "Fisoratana anarana",
+    "acces_en_ligne": "Fidirana an-tserasera",
+    "inscrit": "Voasoratra ianao",
+    "fin": "Fiafarana",
+    "format": "Endrika",
+    "ville": "Tanàna",
+    "certifiante": "Manome taratasy fanamarinana",
+    "evaluation_finale": "Fanombanana farany"
+  },
+  "facultes": {
+    "meta_titre": "Fakiolte mpiara-miasa | Muniversa",
+    "titre": "Ireo fakiolte mpiara-miasa aminay",
+    "sous_titre": "Ireo fakiolte miara-miasa amin'ny Muniversa ho an'ny fahombiazanao ara-pianarana",
+    "compteur": "Tsy misy fakiolte | fakiolte {n} | fakiolte {n}",
+    "inscriptions_fermees": "Mikatona ny fisoratana anarana",
+    "aucune": "Mbola tsy misy fakiolte mpiara-miasa aloha",
+    "aucune_critere": "Tsy misy fakiolte mifanaraka amin'ny fepetranao",
+    "recherche_placeholder": "Anarana, fanafohezana, sehatra…",
+    "domaine": "Sehatra fianarana",
+    "tous_domaines": "Sehatra rehetra",
+    "type_etablissement": "Karazana sekoly",
+    "tous_types": "Karazany rehetra",
+    "public": "Miankina amin'ny fanjakana",
+    "prive": "Tsy miankina",
+    "ouvertes_uniquement": "Ireo misokatra fisoratana anarana ihany",
+    "interet_pour": "Maneho ny fahalianao amin'ny {titre} ianao.",
+    "candidature_fermee": "Tsy mbola misokatra ny firotsahana an-tserasera. Mandritra izany, mifandraisa mivantana amin'ny sekoly mpiara-miasa.",
+    "erreur_liste": "Nisy hadisoana tamin'ny fakana ireo fakiolte",
+    "erreur_introuvable": "Tsy hita ny fakiolte",
+    "erreur_detail": "Nisy hadisoana tamin'ny fakana ny fakiolte"
+  },
+  "mon_espace": {
+    "titre": "Ny toerako INUDA",
+    "sous_titre": "Araho ny dian'ny fiofananao",
+    "mes_inscriptions": "Ny fisoratako anarana",
+    "gerer": "Tantano ny fiofananao ary araho ny fandrosoanao",
+    "retour": "Hiverina any amin'ny INUDA",
+    "stats": {
+      "suivies": "Fiofanana arahina",
+      "terminees": "Vita"
+    },
+    "statuts": {
+      "en_cours": "Mandeha",
+      "terminee": "Vita",
+      "non_commencee": "Tsy mbola nanomboka"
+    },
+    "demo_titre": "Fomba fanehoana",
+    "demo_texte": "Angona fanehoana no aseho amin'ity pejy ity. Midira mba hahitana ny tena fisoratanao anarana sy hanarahana ny fandrosoanao.",
+    "recherche_placeholder": "Hikaroka fiofanana…",
+    "tous_statuts": "Sata rehetra",
+    "progression": "Fandrosoana",
+    "inscrit_le": "Voasoratra ny {date}",
+    "heures_estimees": "Tombanana ho {n} ora",
+    "certificat": "Taratasy fanamarinana",
+    "aucune": "Tsy nisy fisoratana anarana hita",
+    "decouvrir": "Hijery ireo fiofanana",
+    "meta_titre": "Ny toerako - INUDA",
+    "fil_universite": "Oniversite",
+    "fil_mon_espace": "Ny toerako"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Inona no atao hoe BadGoodhabits?",
+      "erreur_chargement": "Tsy afaka nalaina ireo fandraisana anjara",
+      "feliciter": "Hiarahaba",
+      "gravite": "Hamafiny",
+      "impact": "Fiantraikany",
+      "impact_niveau": "Fiantraikany {niveau}",
+      "meta_description": "Hitoroka ny fanao ratsy sy hiarahaba ny asa tsara.",
+      "meta_titre": "BadGoodhabits: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "preuve": "Porofo",
+      "sous_titre": "Hitoroka ny fanao ratsy sy hiarahaba ny asa tsara",
+      "vide": "Hiseho eto ireo fandraisana anjara navoaka."
+    },
+    "compteurs": {
+      "felicitations": "fiarahabana {n} | fiarahabana {n} | fiarahabana {n}",
+      "likes": "{n} like | {n} like | {n} like",
+      "soutiens": "fanohanana {n} | fanohanana {n} | fanohanana {n}"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Mamorona lisitry ny fanao tsara azo averina atao.",
+            "titre": "Hanangona ireo hetsika"
+          },
+          "partager": {
+            "texte": "Apetaho eo amin'ny rindrin'ny vondrom-piarahamonina ireo fandraisana anjara mba hahafantarana azy.",
+            "titre": "Hizara betsaka"
+          },
+          "signaler": {
+            "texte": "Ataovy an-tsoratra miaraka amin'ny porofo (sary, antontan-taratasy PDF) ireo fanao ratsy.",
+            "titre": "Hitatitra izay manimba"
+          },
+          "valoriser": {
+            "texte": "Asongadino ireo hetsika modely sy mampahery.",
+            "titre": "Hanome lanja ny tsara indrindra"
+          }
+        },
+        "intro": "Ny fihetsika ataontsika isan'andro no mamolavola ny Afrika rahampitso. {marque} dia toerana ho an'ny olom-pirenena mba {bonnes} sy {nuit} amin'ny tombontsoa iombonana, mifototra amin'ny zava-misy azo hamarinina: mba hamelomana miaraka ny fahatsapana andraikitra, ny mangarahara ary ny maha-olom-pirenena mavitrika.",
+        "intro_bonnes": "hampisongadina ny fanao tsara",
+        "intro_nuit": "hitatitra izay manimba",
+        "objectif": "Hanamafy ny fitondran-tena maha-olom-pirenena sy ny fahatsapana andraikitra, hampiroborobo ny mangarahara sy ny fandraisana andraikitra, ary hampiely modely tsara izay mampahery ny maro an'isa.",
+        "outils": {
+          "gravite": "Hamafiny sy fiantraikany",
+          "partage": "Fizarana amin'ny vondrom-piarahamonina",
+          "photos": "Sary sy antontan-taratasy (PDF)",
+          "signalements": "Fitatitra miaraka amin'ny porofo"
+        },
+        "sous_titre": "Hitoroka izay manimba, hiarahaba izay mampahery"
+      },
+      "commun": {
+        "faire": "Izay azonao atao ao",
+        "notre_objectif": "Ny tanjonay",
+        "outils": "Ireo fitaovana ho anao"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Zarao ho ampahany roa ny famakafakana tsirairay: fitsarana an-tendrony sy zava-misy.",
+            "titre": "Hamoaka fanamarinana"
+          },
+          "reagir": {
+            "texte": "Tiavo ireo ampahany, mamalia amin'ny emoji ary tatero ireo votoaty mamitaka.",
+            "titre": "Hamaly sy hitatitra"
+          },
+          "sources": {
+            "texte": "Lazao ny loharano niaviany ary ampio porofo (sary na PDF).",
+            "titre": "Hiverina any amin'ny loharano"
+          },
+          "verifier": {
+            "texte": "Diniho miaraka amin'ny hafa ireo lahatsoratra, sary, horonan-tsary ary tsaho.",
+            "titre": "Hanamarina miaraka"
+          }
+        },
+        "intro": "Eny amin'ny Internet, hevitra diso sy vaovao sandoka maro no miely momba an'i Afrika. {marque} dia toerana hanamarinana {ensemble} ireo votoaty miely, lahatsoratra, sary, horonan-tsary, tsaho, mba hanavahana ny marina sy ny diso ary hitantarana Afrika {fiable}.",
+        "intro_ensemble": "miaraka",
+        "intro_fiable": "azo itokisana, voadinika tsara ary voamarina",
+        "objectif": "Hampihemotra ny fanaparitahana vaovao diso sy ireo fiheverana tsotsotra momba an'i Afrika, hanamafy ny fahaiza-mandinika an'ny tsirairay ary haneho sary marina kokoa momba ny kaontinanta.",
+        "outils": {
+          "collaborative": "Fanamarinana iarahana",
+          "reactions": "Fihetseham-po sy fitatitra",
+          "sources": "Loharano sy porofo",
+          "volets": "Ampahany fitsarana an-tendrony / zava-misy"
+        },
+        "sous_titre": "Hanamarina ny vaovao sy hiaro ny marina momba an'i Afrika"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Ampifandraiso amin'ny lohahevitra iray ny hevitrao: fitantanana, fanabeazana, fahasalamana, tontolo iainana…",
+            "titre": "Hikendry olana iray"
+          },
+          "diffuser": {
+            "texte": "Zarao eo amin'ny rindrin'ny vondrom-piarahamonina ireo tolo-kevitra mampahery anao.",
+            "titre": "Hampiely amin'ny vondrom-piarahamonina"
+          },
+          "explorer": {
+            "texte": "Jereo sy sivano araka ny lohahevitra sy ny faritra ireo hevitry ny vondrom-piarahamonina.",
+            "titre": "Hijery ireo tolo-kevitra"
+          },
+          "proposer": {
+            "texte": "Mamoaha tolo-kevitra voalamina: tanjona, fomba fanatanterahana mivaingana ary ireo hahazo tombontsoa.",
+            "titre": "Hanolotra hevitra"
+          }
+        },
+        "intro": "Feno hevitra sy talenta i Afrika. {marque} dia laboratoara faharanitan-tsaina iombonana: toerana ivondronan'ny hevitra, fahaizana ary traikefa mba hieritreretana miaraka {reponses} amin'ireo fanamby atrehin'ny kaontinanta, ny afro-taranaka ary ny diaspora.",
+        "intro_reponses": "valiny mivaingana",
+        "objectif": "Hampisondrotra vahaolana vaovao ho an'ny fampandrosoana an'i Afrika, hanitatra ny fandraisan'anjaran'ny olom-pirenena amin'ny fisaintsainana lehibe ary hampifanakaiky ny manam-pahaizana, ny andrim-panjakana ary ny olom-pirenena.",
+        "outils": {
+          "categories": "Sokajy araka ny lohahevitra",
+          "partage": "Fizarana amin'ny vondrom-piarahamonina",
+          "recherche": "Fikarohana sy sivana",
+          "structurees": "Tolo-kevitra voalamina"
+        },
+        "sous_titre": "Laboratoara faharanitan-tsaina iombonana ho an'i Afrika"
+      }
+    },
+    "erreurs": {
+      "chargement": "Nisy hadisoana tamin'ny fakana",
+      "inconnue": "Hadisoana tsy fantatra",
+      "partage": "Nisy hadisoana tamin'ny fizarana.",
+      "reaction": "Nisy hadisoana tamin'ny famaliana",
+      "signalement": "Nisy hadisoana tamin'ny fitatitrana"
+    },
+    "factcheck": {
+      "aide": "Inona no atao hoe Factcheck?",
+      "meta_description": "Hanamarina miaraka ireo hevitra diso sy vaovao sandoka miely momba an'i Afrika.",
+      "meta_titre": "Factcheck: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "prejuge": "Fitsarana an-tendrony",
+      "preuve_pdf": "Porofo (PDF)",
+      "preuve_photo": "Hijery ny porofo (sary)",
+      "publier": "Hamoaka factcheck",
+      "realite": "Zava-misy",
+      "sans_preuve": "Tsy misy porofo",
+      "sources": "Loharano",
+      "sous_titre": "Hanamarina ireo hevitra diso momba an'i Afrika",
+      "type": {
+        "adage_legende": "Ohabolana / Angano",
+        "fait_vecu": "Zava-niainana na hita maso",
+        "on_dit": "Tsaho / re"
+      },
+      "vide": "Hiseho eto ireo fanamarinana navoaka."
+    },
+    "filtres": {
+      "titre": "Sivana",
+      "tous_territoires": "Faritra rehetra",
+      "verifies_uniquement": "Ireo voamarina ihany"
+    },
+    "ideaforces": {
+      "aide": "Inona no atao hoe Ideaforces?",
+      "aucune": "Tsy nisy hevitra hita",
+      "meta_description": "Hizara hevitra sy torolalana momba ireo olana amin'ny fampandrosoana ny kaontinanta.",
+      "meta_titre": "Ideaforces: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "objectif": "Tanjona",
+      "proposer": "Hanolotra hevitra",
+      "sous_titre": "Hizara hevitra sy torolalana momba ireo olana amin'ny fampandrosoana",
+      "vide": "Hiseho eto ireo tolo-kevitra navoaka."
+    },
+    "index": {
+      "aucune": "Mbola tsy misy fandraisana anjara aloha",
+      "contributions": "Fandraisana anjara",
+      "dernieres": "Fandraisana anjara farany",
+      "espaces": {
+        "badhabits": "Fitatitra ireo fanao ratsy sy fahazarana manimba.",
+        "factcheck": "Fanamarinana ny zava-misy sy ady amin'ny vaovao diso.",
+        "ideaforces": "Tolo-kevitra sy hery tsara ho an'i Afrika."
+      },
+      "espaces_titre": "Ireo toerana telo ho an'ny olom-pirenena",
+      "explorer": "Hijery",
+      "meta_description": "Hampandray anjara ny olom-pirenena afrikanina sy afro-taranaka ary ny diaspora amin'ny fanatsarana ny fitantanana ara-politika, ara-tsosialy ary ara-toekarena an'i Afrika.",
+      "meta_titre": "Novagouv: Fitantanana ataon'ny olom-pirenena | AfricanS",
+      "sous_titre": "Mandraisa anjara amin'ny fanatsarana ny fiaraha-monintsika",
+      "vide": "Hiseho eto ireo fandraisana anjara avy amin'ireo toerana telo raha vao navoaka."
+    },
+    "liste": {
+      "aucun_resultat": "Tsy nisy valiny hita",
+      "filtres": "(voasivana) | (voasivana) | (voasivana)",
+      "modifier_filtres": "Andramo ovaina ireo sivana fikarohanao.",
+      "resultats": "Tsy misy valiny | valiny {n} | valiny {n}"
+    },
+    "modale": {
+      "ajouter_url": "Hanampy URL",
+      "aucun_media": "Tsy misy media. Ampio URL-n'ny sary, horonan-tsary na antontan-taratasy raha ilaina.",
+      "choisir_image": "Hifidy sary",
+      "date_publication": "Ny daty famoahana no voatahiry.",
+      "erreur_publication": "Nisy hadisoana tamin'ny famoahana",
+      "erreur_territoires": "Hadisoana tamin'ny fakana ireo faritra",
+      "erreurs": {
+        "territoire": "Azafady, misafidiana faritra iray."
+      },
+      "image": "Sary fanazavana",
+      "image_invalide": "Azafady, misafidiana sary (JPEG, PNG na WebP).",
+      "joindre": "Hanampy rakitra",
+      "localisation": "Toerana",
+      "medias": "Media (URL tsy voatery)",
+      "pdf_joint": "Antontan-taratasy PDF miaraka",
+      "photo_jointe": "Sary miaraka",
+      "preuve": "Porofo (sary na PDF)",
+      "publication_en_cours": "Eo am-pamoahana…",
+      "publication_immediate": "Havoaka avy hatrany ny fandraisanao anjara ary ho hitan'ny mpampiasa rehetra.",
+      "region": "Faritany",
+      "retirer_image": "Hanala ny sary",
+      "retirer_preuve": "Hanala ny porofo",
+      "retirer_url": "Hanala ny URL {n}",
+      "selectionner_territoire": "Hisafidy faritra",
+      "televersement": "Eo am-pandefasana…",
+      "televersement_impossible": "Tsy afaka nalefa",
+      "ville": "Tanàna / Fokontany / Faritra"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Hanampy fomba fanatanterahana",
+      "ajouter_solution": "Hanampy tolo-kevitra",
+      "anonyme": "Hamoaka tsy misy anarana",
+      "anonyme_aide": "Tsy haseho ampahibemaso ny anaranao",
+      "aucun_media": "Tsy misy media. Ampio URL-n'ny sary na horonan-tsary raha ilaina.",
+      "aucune_modalite": "Tsy misy fomba fanatanterahana. Ampio iray mivaingana farafahakeliny.",
+      "aucune_solution": "Tsy misy tolo-kevitra. Manolora vahaolana mivaingana (tsy voatery).",
+      "categories_bonne": {
+        "civisme": "Fitondran-tena maha-olom-pirenena",
+        "education": "Fanabeazana",
+        "environnement": "Tontolo iainana",
+        "initiative_citoyenne": "Hetsika avy amin'ny olom-pirenena",
+        "innovation_sociale": "Fanavaozana ara-tsosialy",
+        "leadership_exemplaire": "Fitarihana modely",
+        "sante": "Fahasalamana",
+        "service_public_exemplaire": "Asam-panjakana modely",
+        "solidarite": "Fifanampiana",
+        "transparence": "Mangarahara"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Fahazoana tolotra voafetra",
+        "corruption": "Kolikoly",
+        "infrastructure_degradee": "Fotodrafitrasa simba",
+        "insalubrite": "Fahalotoana",
+        "probleme_securite": "Olana ara-piarovana",
+        "service_public_defaillant": "Asam-panjakana tsy mandeha tsara"
+      },
+      "courriel": "Mailaka",
+      "description_placeholder_bonne": "Lazao fohifohy ity fanao tsara ity…",
+      "description_placeholder_mauvaise": "Lazao fohifohy ilay olana…",
+      "details": "Antsipirian'ilay olana",
+      "details_placeholder": "Hazavao amin'ny antsipiriany ny olana, ny toe-javatra manodidina azy, ny vokany…",
+      "erreurs": {
+        "courriel": "Ampidiro mailaka manan-kery.",
+        "details": "Tsy maintsy misy litera 10 farafahakeliny ny antsipirian'ilay olana.",
+        "identite": "Ilaina ny anarana sy fanampin'anaranao araka ny sora-piankohonana amin'ny fitatitra.",
+        "modalite": "Ampio fomba iray farafahakeliny ahafahana mamerina azy.",
+        "telephone": "Ampidiro laharana finday ifandraisana."
+      },
+      "etapes": {
+        "detail": "Ny antsipiriany",
+        "pratique": "Ny fanao",
+        "preuves": "Porofo sy toerana",
+        "publication": "Ianao sy ny famoahana"
+      },
+      "identite": "Ny mombamomba anao",
+      "identite_aide": "Tsy azo atao tsy misy anarana ny fitatitra: tsy maintsy zarainao ny tena maha-izy anao sy ny fomba ifandraisana aminao.",
+      "modalite_placeholder": "Fomba {n}…",
+      "modalites": "Fomba azo ampiharina hamerenana azy",
+      "modalites_aide": "Lazao ny fomba azo ampiharina hamerenana ity fanao tsara ity: dingana, fepetra, fitaovana…",
+      "modalites_max": "(fomba 10 farafahabetsany)",
+      "nom": "Anarana (sora-piankohonana)",
+      "prenom": "Fanampin'anarana (sora-piankohonana)",
+      "preuves": "Porofo (sary na PDF)",
+      "preuves_aide": "Rakitra 5 farafahabetsany (sary JPEG, PNG, WebP na PDF).",
+      "publication_bonne": "Havoaka avy hatrany ny fiarahabanao. Mijanòna amin'ny zava-misy ary mampahereza.",
+      "publication_mauvaise": "Havoaka avy hatrany ny fitatitranao. Mijanòna amin'ny zava-misy ary manaja.",
+      "reproductibilite": "Fahafahana mamerina / Fampiharana any an-kafa",
+      "reproductibilite_placeholder": "Ahoana no ahafahan'ny vondrom-piarahamonina hafa mamerina ity hetsika ity?",
+      "retirer_modalite": "Hanala ny fomba {n}",
+      "retirer_preuve": "Hanala ny porofo {n}",
+      "retirer_solution": "Hanala ny tolo-kevitra {n}",
+      "solution_placeholder": "Tolo-kevitra {n}…",
+      "solutions": "Vahaolana atolotra",
+      "solutions_max": "(tolo-kevitra 10 farafahabetsany)",
+      "sous_titre_bonne": "Hanome lanja hetsika modely amin'ny fitantanana",
+      "sous_titre_mauvaise": "Hitoroka olana amin'ny fitantanana",
+      "telephone": "Fifandraisana (finday)",
+      "temoignages": "Fijoroana vavolombelona",
+      "temoignages_placeholder_bonne": "Fijoroana vavolombelona, tarehimarika, media…",
+      "temoignages_placeholder_mauvaise": "Fijoroana vavolombelon'ireo olona voakasika na nahita ny zava-nitranga…",
+      "temoignages_preuves": "Fijoroana vavolombelona / Porofo",
+      "titre_placeholder_bonne": "Fintino amin'ny fehezanteny iray ilay fanao tsara…",
+      "titre_placeholder_mauvaise": "Fintino amin'ny fehezanteny iray ilay fanao ratsy…"
+    },
+    "modale_factcheck": {
+      "caracteres": "litera {n} (10 farafahakeliny)",
+      "contenu": "Votoatin'ny factcheck",
+      "contenu_placeholder": "Lazao ilay hevitra diso hamarinina ary ento ny famakafakanao mifototra amin'ny zava-misy…",
+      "contenu_trop_court": "Tsy maintsy misy litera 10 farafahakeliny ny votoatin'ny factcheck.",
+      "etapes": {
+        "affirmation": "Ny fanambarana",
+        "analyse": "Ny famakafakana"
+      },
+      "sinon_sans_preuve": "Raha tsy izany, «Tsy misy porofo» no haseho.",
+      "source": "Loharano",
+      "sous_titre": "Hanamarina hevitra diso momba an'i Afrika",
+      "titre": "Hamoaka FactCheck",
+      "titre_prejuge": "Lohatenin'ny fitsarana an-tendrony",
+      "titre_realite": "Lohatenin'ny zava-misy",
+      "type": "Karazany",
+      "type_on_dit": "Tsaho / re tany ho any",
+      "verdict": "Didy",
+      "verdicts": {
+        "faux": "Diso",
+        "non_verifie": "Tsy voamarina",
+        "partiellement_vrai": "Marina amin'ny ampahany",
+        "trompeur": "Mamitaka",
+        "vrai": "Marina"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Hanampy dingana",
+      "aucune_etape": "Tsy misy dingana. Lazao ireo dingana mivaingana hanatanterahana azy (tsy voatery).",
+      "categorie": "Sokajy",
+      "categories": {
+        "acces_energie": "Fahazoana angovo",
+        "amelioration_gouvernance": "Fanatsarana ny fitantanana",
+        "autre": "Hafa",
+        "education_formation": "Fanabeazana sy fiofanana",
+        "emploi_jeunes": "Asa ho an'ny tanora",
+        "environnement": "Tontolo iainana",
+        "infrastructures": "Fotodrafitrasa",
+        "lutte_corruption": "Ady amin'ny kolikoly",
+        "retour_cerveaux": "Fiverenan'ireo manam-pahaizana",
+        "sante_publique": "Fahasalamam-bahoaka",
+        "transport": "Fitaterana",
+        "union_africains": "Firaisan'ny Afrikanina",
+        "union_diaspora": "Firaisan'ny diaspora",
+        "urbanisation_durable": "Fanatontoloana tanàn-dehibe maharitra"
+      },
+      "description_generale": "Famaritana ankapobeny",
+      "description_placeholder": "Ampahafantaro fohifohy ny tolo-kevitrao…",
+      "details": "Antsipirian'ny tolo-kevitra",
+      "details_placeholder": "Hazavao amin'ny antsipiriany ny hevitrao: tanjona, fomba fanatanterahana, ireo hahazo tombontsoa…",
+      "erreurs": {
+        "categorie": "Azafady, misafidiana sokajy.",
+        "description": "Tsy maintsy misy litera 10 farafahakeliny ny famaritana ankapobeny.",
+        "details": "Tsy maintsy misy litera 10 farafahakeliny ny antsipirian'ny tolo-kevitra.",
+        "titre": "Tsy maintsy misy litera 5 farafahakeliny ny lohateny."
+      },
+      "etape_placeholder": "Dingana {n}…",
+      "etapes": {
+        "idee": "Ny hevitra",
+        "localisation": "Toerana sy media",
+        "mise_en_oeuvre": "Fanatanterahana"
+      },
+      "impact": "Fiantraikany andrasana",
+      "impact_placeholder": "Vokatra tsara andrasana amin'ny fotoana fohy sy maharitra…",
+      "modalites": "Fomba fanatanterahana mivaingana atolotra",
+      "modalites_max": "(dingana 10 farafahabetsany)",
+      "plan": "Drafitra fanatanterahana",
+      "plan_placeholder": "Dingana mivaingana hanatanterahana ilay hevitra…",
+      "preciser_categorie": "Lazao mazava ny sokajy",
+      "publication_immediate": "Havoaka avy hatrany ny tolo-kevitrao ary ho hitan'ny vondrom-piarahamonina rehetra.",
+      "ressources": "Loharanon-karena ilaina",
+      "ressources_placeholder": "Olona, vola, fitaovana…",
+      "retirer_etape": "Hanala ny dingana {n}",
+      "sous_titre": "Hizara torolalana ho an'ny fampandrosoana",
+      "titre": "Hanolotra hevitra manan-kery",
+      "titre_placeholder": "Ambarao amin'ny fehezanteny mazava iray ny hevitrao…",
+      "titre_proposition": "Lohatenin'ny tolo-kevitra",
+      "urgence": "Maika",
+      "urgences": {
+        "critique": "Tena maika",
+        "elevee": "Ambony",
+        "faible": "Ambany"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Tena mafy",
+        "faible": "Ambany",
+        "grave": "Mafy",
+        "moyenne": "Antonony"
+      },
+      "impact": {
+        "exemplaire": "Modely",
+        "faible": "Kely",
+        "fort": "Lehibe",
+        "moyen": "Antonony"
+      }
+    },
+    "partage": {
+      "email": "Mailaka",
+      "partager_mur": "Hizara eo amin'ny rindrina",
+      "titre_modale": "Hizara ity famoahana ity",
+      "titre_mur": "Hizara eo amin'ny rindrina /publications",
+      "vous_partagez": "Mizara ny {titre} eo amin'ny rindrin'ny vondrom-piarahamonina ianao."
+    },
+    "reactions": {
+      "coeur": "Fo",
+      "jaime_pas": "Tsy tiako",
+      "pouce": "Tiako",
+      "rire": "Mampihomehy ahy"
+    },
+    "signalement": {
+      "confirmer": "Hitatitra ity famoahana ity ho tsy mety na mamitaka?",
+      "deja_signale": "Efa nitatitra ity famoahana ity ianao.",
+      "merci": "Misaotra, voaray ny fitatitranao.",
+      "signale": "Voatatitra",
+      "suspendue": "Famoahana naato: nihoatra ny fetran'ny fitatitra izy.",
+      "titre_signale": "Nitatitra ity famoahana ity ianao",
+      "titre_signaler": "Hitatitra ity famoahana ity"
+    }
+  }
+}

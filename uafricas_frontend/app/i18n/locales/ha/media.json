@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Ba na lokaci-lokaci ba",
+    "quotidienne": "Kullum",
+    "hebdomadaire": "Kowane mako",
+    "mensuelle": "Kowane wata"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Ba a bayyana lokaci-lokaci ba: babu faɗakarwar jadawali.",
+    "quotidienne": "Ana tsammanin kashi ɗaya kowace rana, faɗakarwa sa'o'i 6 kafin lokacin ya cika.",
+    "hebdomadaire": "Ana tsammanin kashi ɗaya kowane mako, faɗakarwa sa'o'i 48 kafin lokacin ya cika.",
+    "mensuelle": "Ana tsammanin kashi ɗaya kowane wata, faɗakarwa kwanaki 7 kafin lokacin ya cika."
+  },
+  "etat_episode": {
+    "brouillon": "Daftari",
+    "en_attente": "Ana jiran amincewa",
+    "publie": "An wallafa",
+    "rejete": "An ƙi",
+    "suspendu": "An dakatar",
+    "supprime": "An share"
+  },
+  "role_detenteur": {
+    "proprietaire": "Mamallaki",
+    "co_detenteur": "Abokin mallaka",
+    "programmateur": "Mai tsara shirye-shirye"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Duk haƙƙoƙi, da gayyata da soke sauran masu mallaka.",
+    "co_detenteur": "Gyara bayanan, sarrafa abubuwa da tsara jadawali.",
+    "programmateur": "Tsara jadawalin shirye-shirye kawai."
+  },
+  "statut_invitation": {
+    "en_attente": "Ana jiran amsa",
+    "acceptee": "An karɓa",
+    "refusee": "An ƙi",
+    "expiree": "Ya ƙare"
+  },
+  "niveau_alerte": {
+    "approche": "Lokaci ya kusa",
+    "depassee": "Lokaci ya wuce",
+    "aucun_episode": "Babu kashin da aka wallafa"
+  },
+  "jour_semaine": {
+    "dimanche": "Lahadi",
+    "lundi": "Litinin",
+    "mardi": "Talata",
+    "mercredi": "Laraba",
+    "jeudi": "Alhamis",
+    "vendredi": "Juma'a",
+    "samedi": "Asabar"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Tashar talabijin",
+    "radio": "Rediyo",
+    "journaliste": "Ɗan jarida",
+    "communicateur": "Mai sadarwa",
+    "createur_contenu": "Mai ƙirƙirar abubuwa",
+    "influenceur": "Mai tasiri",
+    "realisateur": "Darakta",
+    "producteur": "Furodusa",
+    "autre": "Wani"
+  },
+  "type_objet": {
+    "chaine_tv": "Tashar talabijin",
+    "station_radio": "Tashar rediyo",
+    "emission_tele": "Shirin talabijin",
+    "emission_radio": "Shirin rediyo",
+    "episode_tele": "Kashin talabijin",
+    "episode_radio": "Kashin rediyo",
+    "animation_programme": "Buƙatar gabatar da shiri",
+    "idee_contenu": "Ra'ayin abun ciki"
+  },
+  "statut_proposition": {
+    "en_attente": "Ana jiran amincewa",
+    "validee": "An amince kuma an wallafa",
+    "rejetee": "An ƙi",
+    "retiree": "An janye"
+  },
+  "motif_signalement": {
+    "violence": "Tunzura tashin hankali",
+    "racisme": "Wariyar launin fata ko ƙin baƙi",
+    "discrimination": "Nuna wariya",
+    "mauvaise_gouvernance": "Yabon mummunan shugabanci",
+    "corruption": "Yabon cin hanci",
+    "droits_auteur": "Yaɗawa ba tare da izini ba (haƙƙin mallaka)",
+    "autre": "Wani"
+  },
+  "type_media_article": {
+    "chaine_tv": "tashar talabijin",
+    "station_radio": "tashar rediyo",
+    "emission_tele": "shirin talabijin",
+    "emission_radio": "shirin rediyo",
+    "episode_tele": "kashin talabijin",
+    "episode_radio": "kashin rediyo"
+  },
+  "type_station": {
+    "Nationales": "Na ƙasa",
+    "Local": "Na gida",
+    "International": "Na ƙasa da ƙasa"
+  },
+  "couverture": {
+    "toute_afrique": "Afirka baki ɗaya",
+    "territoires": "babu yanki | yanki {n} | yankuna {n}"
+  },
+  "nav": {
+    "tele": "Talabijin",
+    "radio": "Rediyo",
+    "international": "Na ƙasa da ƙasa",
+    "thematiques": "Jigogi",
+    "territoires": "Yankuna",
+    "regles_contenu": "Ƙa'idojin abun ciki",
+    "radios": "Rediyo",
+    "medias": "Kafofin yaɗa labarai",
+    "television": "Talabijin",
+    "mon_compte": "Asusuna"
+  },
+  "page_tele": {
+    "meta_titre": "Talabijin na Afirka | AfricanS",
+    "meta_description": "Ku kalli talabijin na Afirka: shiri na musamman a cikakken allo, sannan sashe ga kowace tasha da abubuwanta.",
+    "proposer_contenu": "Gabatar da abun ciki",
+    "titre": "Talabijin ɗinmu na Afirka",
+    "sous_titre": "Layi ɗaya ga kowace tasha: ana duba shirye-shiryenta a kwance, kamar kundi.",
+    "c_est_quoi": "Mene ne Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Tashoshin da Africans ke shiryawa, bisa layin edita.",
+    "description": "Tashoshin da Africans ke shiryawa. Zaɓi layin edita ɗaya ko fiye don tacewa.",
+    "toutes_lignes": "Duk layuka",
+    "vide": "Babu tashar Africans da ke ɗauke da waɗannan layukan edita",
+    "vide_conseil": "Ku gwada zaɓar wasu, ko duk layuka."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Kai tsaye | Africans Télé",
+    "meta_description": "Talabijin na Afirka da ke kan iska a yanzu.",
+    "description": "Tashoshin da ke kan iska a yanzu, bisa jadawalin shirye-shiryensu.",
+    "vide": "Babu tashar da ke kan iska a yanzu",
+    "vide_conseil": "Ku dawo daga baya, ko ku duba duk tashoshi.",
+    "toutes_chaines": "Duk tashoshi"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Talabijin na Afirka bisa jigo: al'adu, wasanni, labarai…",
+    "description": "Duk tashoshi, ko daga ina suka fito, an jera su bisa jigo. Zaɓi ɗaya ko fiye.",
+    "toutes": "Duk jigogi",
+    "vide": "Babu tashar da ta bayyana waɗannan jigogi",
+    "vide_conseil": "Ku gwada zaɓar wasu, ko duk jigogi."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Talabijin bisa yanki | AfricanS",
+    "meta_description": "Talabijin na Afirka bisa yankin da suke rufewa.",
+    "description": "Tashoshi bisa yankin da suke rufewa. Tashoshin nahiya suna bayyana a ƙarƙashin kowane yanki.",
+    "tous": "Duk yankuna",
+    "continentales": "babu tashar nahiya | tashar nahiya {n}, wadda ba a ƙidaya a sama ba, tana ƙaruwa ga kowane yanki. | tashoshin nahiya {n}, waɗanda ba a ƙidaya a sama ba, suna ƙaruwa ga kowane yanki.",
+    "vide": "Babu tashar da ke rufe wannan yanki",
+    "vide_conseil": "Ku gwada wani yanki."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: Rediyo da Talabijin na Afirka | AfricanS",
+    "sous_titre": "Ku bincika tarin rediyo da talabijin ɗinmu na Afirka",
+    "slogan": "Eriya biyu, nahiya ɗaya",
+    "explorer": "Bincika",
+    "cartes": {
+      "tele": {
+        "titre": "Talabijin na Afirka",
+        "description": "Ku gano tashoshin talabijin na Afirka kai tsaye. Labarai, nishaɗi da al'adu a danna guda.",
+        "badge": "Talabijin"
+      },
+      "radio": {
+        "titre": "Rediyo na Afirka",
+        "description": "Ku saurari mafi kyawun rediyo na Afirka ta intanet. Waƙoƙi, labarai da shirye-shirye iri-iri awa 24 a rana.",
+        "badge": "Rediyo"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Ci gaba da kunnawa",
+    "mettre_en_pause": "Dakata",
+    "reprendre": "Ci gaba",
+    "pause": "Dakata",
+    "retablir_son": "Dawo da sauti",
+    "couper_son": "Kashe sauti",
+    "lecteur_video": "Mai kunna bidiyo",
+    "lecteur_audio": "Mai kunna sauti",
+    "erreur_video": "Kunna wannan bidiyo ya gaza.",
+    "erreur_contenu": "Kunna wannan abu ya gaza.",
+    "service_illisible": "An ajiye wannan abu a wani sabis da ba mu iya kunnawa a nan ba.",
+    "aucun_media": "Babu wata kafa da aka haɗa da wannan abu.",
+    "ouvrir_source": "Buɗe asalin",
+    "lecture_impossible": "ba a iya kunnawa",
+    "position": "Matsayin kunnawa",
+    "volume": "Ƙarar sauti",
+    "fermer": "Rufe mai kunnawa"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Ba a fara watsa wani shiri ba tukuna",
+    "vide_conseil": "Abubuwan za su bayyana a nan da zarar an wallafa su.",
+    "a_la_une": "Na musamman"
+  },
+  "barre_filtres_tele": {
+    "aria": "Duba tashoshi"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "tasha {n} | tasha {n} | tashoshi {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Duka"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Ba a wallafa wata tasha ba tukuna",
+    "vide_conseil": "Ku dawo nan ba da jimawa ba: tashoshi suna zuwa.",
+    "voir_plus": "Duba ƙarin tashoshi"
+  },
+  "episodes": "babu kashi | kashi {n} | kashi {n}",
+  "programmes": "babu shiri | shiri {n} | shirye-shirye {n}",
+  "actions": {
+    "proposer_idee": "Gabatar da ra'ayi",
+    "demander_animer": "Nemi gabatar da shiri",
+    "contacter": "Tuntuɓa"
+  },
+  "section_chaine": {
+    "programmes": "babu shiri | shiri {n} | shirye-shirye {n}",
+    "vous_etes_role": "Ku ne {role} na wannan tasha",
+    "gerer_ma_chaine": "Sarrafa tashata",
+    "gerer": "Sarrafa",
+    "explorer_chaine": "Bincika tashar",
+    "voir_tous_programmes": "Duba shirye-shirye {n}",
+    "aucun_programme": "Wannan tasha ba ta sanar da wani shiri ba tukuna.",
+    "a_propos": "Game da tashar"
+  },
+  "rangee_contenus": {
+    "precedents": "Abubuwan baya",
+    "suivants": "Abubuwa na gaba"
+  },
+  "carte_contenu": {
+    "lire": "Kunna {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Shiri",
+    "en_ce_moment": "A yanzu",
+    "rediffusion": "Maimaitawa",
+    "a_suivre": "Mai biyowa",
+    "a_heure": "da {heure}"
+  },
+  "media_filters": {
+    "type": "Nau'i",
+    "genre": "Salo",
+    "par_type": "Tace bisa nau'in shiri",
+    "par_territoire": "Tace bisa yanki",
+    "tous_territoires": "Duk yankuna",
+    "par_genre": "Tace bisa salo",
+    "tous_genres": "Duk salo"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "outils": "Kayan aikin da ke hannunku",
+    "objectif": "Manufarmu",
+    "objectif_texte": "Daraja asali, al'adu da nasarorin Afirka, sanar da kuma sauƙaƙa manyan batutuwa, da sanar da shirye-shiryen ci gaba da haɗin gwiwa a duk faɗin nahiyar.",
+    "compris": "Na fahimta"
+  },
+  "presentation_tele": {
+    "sous_titre": "Kallon Afirka cikin hotuna",
+    "intro": "Afirka tana ba da labarinta kuma tana ɗaukar hotonta. {marque} ya tattara talabijin da shirye-shiryen Afirka, daga shirin gaskiya zuwa muhawara, daga sharhi zuwa mujalla, don kallo da haskaka al'adu, ci gaba, ƙirƙira da {unite}.",
+    "unite": "haɗin kan nahiyar",
+    "regarder_titre": "Kalli shirye-shirye",
+    "regarder_texte": "Shirye-shirye bisa jigo, muhawarori, shirye-shiryen gaskiya da sharhi da za a kalla a kowane lokaci.",
+    "explorer_titre": "Bincika talabijin na Afirka",
+    "explorer_texte": "Ku duba talabijin bisa yanki da rukuni, ku kuma bibiyi shiri na musamman na kowace tasha.",
+    "outil_streaming": "Bidiyo ta intanet",
+    "outil_grille": "Jadawalin shirye-shirye",
+    "outil_une": "Shiri na musamman",
+    "outil_filtres": "Matatu bisa yanki da rukuni"
+  },
+  "stations": "babu tasha | tasha {n} | tashoshi {n}",
+  "autres_medias": {
+    "titre": "Haka kuma a Africamood",
+    "tele": "Talabijin na Afirka"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: Rediyo na Afirka | AfricanS",
+    "meta_description": "Ku gano mafi kyawun tashoshin rediyo na Afirka. Ku saurari rediyo na Afirka na ƙasa da ƙasa da na ƙasa kai tsaye.",
+    "sous_titre": "Ku saurari Afirka kai tsaye",
+    "c_est_quoi": "Mene ne Africans Radio?",
+    "slogan": "Iyalai biyu na tashoshi",
+    "explorer_compte": "Bincika, {compte}",
+    "passerelle_titre": "Ƙofarku zuwa sautukan Afirka",
+    "passerelle_texte": "Ku nutse cikin bambancin waƙoƙi da al'adun Afirka ta tashoshin rediyonmu. Daga kaɗe-kaɗen gargajiya zuwa sababbin waƙoƙin afrobeats, ku gano wadatar sautin nahiyar.",
+    "statistiques": "Ƙididdiga",
+    "total": "Jimilla",
+    "categories": {
+      "africans": {
+        "titre": "Rediyon Africans",
+        "description": "Ku gano mafi kyawun tashoshin rediyo na Afirka na ƙasa da ƙasa masu watsa waƙoƙi da shirye-shiryen al'adu.",
+        "badge": "Na ƙasa da ƙasa"
+      },
+      "nationales": {
+        "titre": "Rediyon Ƙasa",
+        "description": "Ku saurari rediyon ƙasa na kowane yanki na Afirka da shirye-shiryen gida da labaran yanki.",
+        "badge": "Na gida"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Rediyon Ƙasa | AfricanS",
+    "meta_description": "Ku saurari rediyon ƙasa na Afirka na kowane yanki, tasha bayan tasha, tare da shirye-shiryensu.",
+    "titre": "Rediyon Ƙasa",
+    "accroche": "Tashoshin yankunan Afirka, tasha bayan tasha, tare da shirye-shiryensu.",
+    "segment": "Na ƙasa",
+    "vide_titre": "Ba a wallafa wata tashar ƙasa ba tukuna",
+    "vide_texte": "Tashoshin yankuna za su bayyana a nan."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Rediyon Africans | AfricanS",
+    "meta_description": "Ku saurari Radio Africans: tashoshin da dandalin ke shiryawa, tasha bayan tasha, tare da shirye-shiryensu.",
+    "titre": "Rediyon Africans",
+    "accroche": "Tashoshin da Africans ke shiryawa, tasha bayan tasha, tare da shirye-shiryensu.",
+    "vide_titre": "Ba a wallafa wata tashar Africans ba tukuna",
+    "vide_texte": "Tashoshin da Africans ke shiryawa za su bayyana a nan."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Duba ƙarin tashoshi",
+    "aucune_filtre": "Babu tashar da ta dace da waɗannan matatu",
+    "elargir": "Ku gwada faɗaɗa bincikenku.",
+    "reinitialiser_filtres": "Sake saita matatun",
+    "filtres": "Matatu",
+    "type_programme": "Nau'in shiri",
+    "tous_types": "Duk nau'o'i",
+    "contribuer": "Ba da gudummawa",
+    "attente_validation": "Duk wata shawara tana jiran amincewa."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, kai tsaye",
+    "ecouter_direct": "Saurara kai tsaye",
+    "aucun_programme": "Wannan tasha ba ta sanar da wani shiri ba tukuna."
+  },
+  "presentation_radio": {
+    "sous_titre": "Ku saurari rediyo na Afirka kai tsaye",
+    "intro": "Afirka tana da murya dubu, harsuna dubu da labarai dubu. {marque} ya tattara tashoshin rediyo na nahiyar, na ƙasa, na gida da na ƙasa da ƙasa, don a saurare su kai tsaye daga mai kunnawa mai sauƙi, cikin harsunanmu da waƙoƙinmu, {diaspora}.",
+    "diaspora": "don kusantar da Afirka da 'yan asalinta a ƙasashen waje",
+    "objectif_texte": "Haskaka harsuna da al'adun Afirka, ƙarfafa tattaunawar 'yan ƙasa da ta Afirka baki ɗaya, da yaɗa labarai da ilimi masu amfani ga kowa, ta iska, a ko'ina.",
+    "ecouter_titre": "Saurari rediyo",
+    "ecouter_texte": "Tashoshi na ƙasa, na gida da na ƙasa da ƙasa, don a saurare su kai tsaye daga mai kunna sauti mai sauƙi.",
+    "explorer_titre": "Bincika bisa yanki da salo",
+    "explorer_texte": "Ku tace rediyo bisa yanki da salon waƙa don nemo tashoshinku na Afirka.",
+    "outil_direct": "Sauraro kai tsaye",
+    "outil_streaming": "Sauti ta intanet",
+    "outil_filtres": "Matatu bisa yanki da salo"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Cire duk zaɓi"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Layukan edita",
+    "couverture": "Yankin watsawa"
+  },
+  "bloc_contacts": {
+    "telephone": "Waya",
+    "email": "Imel",
+    "site_web": "Shafin intanet",
+    "adresse": "Adireshi",
+    "contacter": "Tuntuɓi {nom}",
+    "ce_media": "wannan kafar yaɗa labarai"
+  },
+  "equipe_media": {
+    "titre": "Tawagar edita",
+    "voir_moins": "duba kaɗan",
+    "voir_plus": "duba ƙari ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Kashi-kashi",
+    "au_total": "{n} gaba ɗaya",
+    "vide": "Wannan shiri bai da kashin da aka wallafa tukuna.",
+    "voir_plus": "Duba ƙarin kashi"
+  },
+  "videos": "babu bidiyo | bidiyo {n} | bidiyoyi {n}",
+  "voir_tous_episodes": "Duba kashi {n}",
+  "page_chaine": {
+    "chaine": "Tasha",
+    "description_defaut": "Tashar talabijin {nom}",
+    "meta_titre": "{nom}, Tashar talabijin | UAfricas",
+    "introuvable": "Ba a sami tashar ba",
+    "introuvable_texte": "Wannan tasha ba ta wanzu ba, ko an cire ta daga iska.",
+    "retour": "Koma talabijin",
+    "ses_programmes": "Shirye-shiryenta",
+    "aucune_video": "Babu bidiyon da aka wallafa a yanzu."
+  },
+  "enregistrements": "babu naɗi | naɗi {n} | naɗe-naɗe {n}",
+  "page_station": {
+    "station": "Tasha",
+    "description_defaut": "Tashar rediyo {nom}",
+    "meta_titre": "{nom}, Tashar rediyo | UAfricas",
+    "introuvable": "Ba a sami tashar ba",
+    "introuvable_texte": "Wannan tasha ba ta wanzu ba, ko an cire ta daga iska.",
+    "retour": "Koma rediyo",
+    "aucun_enregistrement": "Babu naɗin da aka wallafa a yanzu.",
+    "voir_tous": "Duba naɗe-naɗe {n}"
+  },
+  "page_emission": {
+    "description_defaut": "Shiri {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Ba a sami shirin ba",
+    "introuvable_texte": "Wannan shiri ba ya wanzu, ko ba a wallafa shi ba.",
+    "reactions": "Martani ga shirin",
+    "vide_videos": "Ba a wallafa wani bidiyo ba tukuna don wannan shiri.",
+    "vide_enregistrements": "Ba a wallafa wani naɗi ba tukuna don wannan shiri."
+  },
+  "page_episode": {
+    "emission": "Shiri",
+    "description_defaut_tele": "Shiri {titre}",
+    "description_defaut_radio": "Shirin rediyo {titre}",
+    "introuvable": "Ba a sami shirin ba",
+    "introuvable_texte": "Wannan shiri ba ya wanzu, ko an cire shi daga iska.",
+    "episode_numero": "Kashi {n}",
+    "autres_episodes": "Sauran kashi",
+    "voir_programme": "Duba shirin",
+    "en_ecoute": "Ana saurara",
+    "animation": "Gabatarwa:",
+    "production": "Shiryawa:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Ba na so"
+  },
+  "commentaires": {
+    "vide_erreur": "Sharhinku babu komai a ciki.",
+    "trop_long": "Kada sharhin ya wuce haruffa {max}.",
+    "erreur_envoi": "Kuskure wajen aikawa. Don Allah ku sake gwadawa.",
+    "membre": "Memba",
+    "placeholder": "Ku bayyana ra'ayinku game da wannan abu…",
+    "connexion": "{lien} don barin sharhi.",
+    "connectez_vous": "Ku shiga",
+    "aucun": "Babu sharhi a yanzu: ku zama na farko da zai mayar da martani.",
+    "afficher_plus": "Nuna ƙarin sharhi"
+  },
+  "partager": {
+    "erreur": "Kuskure wajen rabawa. Don Allah ku sake gwadawa.",
+    "titre": "Raba wannan abu",
+    "texte": "Ku gano {titre} a AfricanS",
+    "vous_partagez": "Kuna raba {titre}."
+  },
+  "signaler": {
+    "titre": "Bayar da rahoton wannan abu",
+    "vous_signalez": "Kuna bayar da rahoton {titre} ga tawagar masu sa ido.",
+    "seuil_atteint": "Na gode. Wannan abu ya kai iyakar rahotanni: an cire shi daga iska yanzu, kuma mai gudanarwa zai duba shi.",
+    "deja_signale": "Kun riga kun bayar da rahoton wannan abu. Rahotonku yana nan a ajiye.",
+    "enregistre": "Na gode, an ajiye rahotonku. Mai gudanarwa zai duba shi.",
+    "signale": "An bayar da rahoto"
+  },
+  "regles": {
+    "sous_titre": "Abin da ba shi da gurbi a tashoshinmu",
+    "intro": "Tashoshin Talabijin da Rediyo na Africans a buɗe suke ga duk muryoyin nahiyar. Wannan buɗewa tana buƙatar sharaɗi: {exigence}.",
+    "exigence": "babu abun da zai cutar da mutane, al'ummomi ko kyakkyawan shugabanci",
+    "interdits": "Abubuwan da aka hana",
+    "attendons": "Abin da muke tsammani",
+    "signaler_titre": "Bayar da rahoton abu",
+    "signaler_texte": "Duk memba da ya shiga zai iya bayar da rahoton abu, sau ɗaya ga kowane abu. Idan rahotanni daban-daban suka wuce wani adadi, za a {retrait} har sai mai gudanarwa ya duba shi: zai iya dawo da shi ko share shi gaba ɗaya.",
+    "retrait": "cire abun daga iska kai tsaye",
+    "violence_titre": "Tashin hankali",
+    "violence_detail": "Yabo, tunzurawa ko rage girman tashin hankali ta kowace siffa.",
+    "racisme_titre": "Wariyar launin fata",
+    "racisme_detail": "Kalaman wariyar launin fata, ƙin baƙi ko masu tayar da ƙiyayya tsakanin al'ummomi.",
+    "discrimination_titre": "Nuna wariya",
+    "discrimination_detail": "Abubuwan nuna wariya game da jinsi, asali, addini ko nakasa.",
+    "gouvernance_titre": "Mummunan shugabanci",
+    "gouvernance_detail": "Ɗaukaka ɗabi'un da suka saɓa wa maslahar jama'a da bin doka.",
+    "corruption_titre": "Cin hanci",
+    "corruption_detail": "Tallata, kare ko rage girman cin hanci.",
+    "diffusion_titre": "Watsawa ba tare da izini ba",
+    "diffusion_detail": "Sake watsa wani aiki ba tare da mallakar haƙƙinsa ba.",
+    "attente_sources": "Majiyoyin da za a iya ganewa",
+    "attente_respect": "Girmama mutane",
+    "attente_verifiable": "Magana da za a iya tantancewa",
+    "attente_droits": "Mallakar haƙƙin watsawa",
+    "attente_ton": "Salon magana mai gina jiki"
+  },
+  "contacter_support": {
+    "titre": "Tuntuɓi \"{nom}\"",
+    "sous_titre": "Saƙonku zai buɗe tattaunawa ta sirri da tawagar kafar.",
+    "envoye": "An aika saƙo",
+    "envoye_texte": "An buɗe tattaunawar: sauran musayar za ta ci gaba a akwatin saƙonninku.",
+    "ouvrir_messagerie": "Buɗe akwatin saƙonni",
+    "connexion_requise": "Dole ne ku shiga don aika saƙo.",
+    "votre_message": "Saƙonku",
+    "placeholder": "Ku gabatar da aikinku, buƙatarku ko shawarar haɗin gwiwarku…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Jigon tashar",
+    "une_selectionnee": "An zaɓi 1",
+    "aucune": "babu",
+    "selectionnees": "an zaɓi {n} | an zaɓi {n} | an zaɓi {n}",
+    "filtrer": "Tace jigogi…",
+    "aucune_recherche": "Babu jigon da ya dace da wannan bincike.",
+    "requis_unique": "Dole tashar jigo ta bayyana jigonta.",
+    "requis": "Dole kafar da aka wallafa ta ɗauki jigo ɗaya aƙalla."
+  },
+  "selecteur_couverture": {
+    "titre": "Yankunan watsawa",
+    "continentale_aide": "Kafar tana bayyana a kowane yanki, ko wace matata aka zaɓa.",
+    "choisis": "Yankunan da aka zaɓa",
+    "selectionnes": "An zaɓi yanki {n}. | An zaɓi yanki {n}. | An zaɓi yankuna {n}.",
+    "filtrer": "Tace yankuna…",
+    "aucun_recherche": "Babu yankin da ya dace da wannan bincike.",
+    "requis": "Dole kafar da aka wallafa ta bayyana yanki ɗaya aƙalla, ko ta rufe Afirka baki ɗaya."
+  },
+  "proposition_support": {
+    "succes_texte": "Tana {attente} na tawagar {nom}. Ba za a wallafa komai ba har sai an yanke shawara. Ku bibiyi ci gabanta daga {lien}.",
+    "en_attente_decision": "jiran shawarar",
+    "vos_propositions": "shawarwarinku"
+  },
+  "proposer_idee": {
+    "la_chaine": "tashar",
+    "la_station": "tashar",
+    "requis": "Take, bayani da dalili tilas ne.",
+    "titre": "Gabatar da ra'ayin abun ciki",
+    "sous_titre": "Zuwa ga tawagar {nom}",
+    "succes": "An aika ra'ayin!",
+    "compte_requis": "Gabatar da ra'ayi yana buƙatar asusu.",
+    "info": "Ana aika ra'ayinku ga tawagar {nom}, wadda ita kaɗai ke yanke shawarar karɓarsa. Ra'ayin da aka karɓa ba ya ƙirƙirar abun ciki kai tsaye: yana taimaka wa tunanin edita na {support}.",
+    "champ_titre": "Taken ra'ayin",
+    "champ_titre_placeholder": "Misali: Sharhi kan ƙirƙire-ƙirƙire masu sauƙi a garinmu",
+    "champ_description": "Cikakken bayani",
+    "champ_description_placeholder": "Ku bayyana batun, salon da ake tunani, masu kallo ko sauraro da ake nufi…",
+    "champ_justification": "Me ya sa wannan ra'ayi?",
+    "champ_justification_placeholder": "Wannan kalma za ta raka ra'ayinku zuwa tawagar edita.",
+    "envoyer": "Aika ra'ayin"
+  },
+  "demander_animation": {
+    "cette_chaine": "wannan tasha",
+    "cette_station": "wannan tasha",
+    "requis": "Duk filayen da ke da alamar tauraro tilas ne.",
+    "titre": "Nemi gabatar da shiri",
+    "sous_titre": "A {nom}",
+    "succes": "An aika buƙatar!",
+    "compte_requis": "Neman gabatar da shiri yana buƙatar asusu.",
+    "avertissement_titre": "Wannan buƙata ta fi shiri ɗaya.",
+    "avertissement": "Idan aka karɓe ta, za ku zama {codetenteur}: za ku iya sarrafa abubuwan {support} da jadawalin shirye-shiryenta, kamar tawagarta ta yanzu.",
+    "codetenteur": "abokin mallakar {nom}",
+    "champ_nom": "Sunan shirin da ake so",
+    "champ_nom_placeholder": "Misali: Kalaman masu sana'a",
+    "champ_presentation": "Gabatar da aikin",
+    "champ_presentation_placeholder": "Salo, tsawon lokaci, yawan watsawa, masu sauraro da ake nufi, salon edita…",
+    "champ_experience": "Ƙwarewarku da matsayinku",
+    "champ_experience_placeholder": "Su waye ku? Wace ƙwarewa kuke da ita wajen gabatarwa ko shiryawa?",
+    "champ_justification": "Me ya sa wannan buƙata?",
+    "champ_justification_placeholder": "Wannan kalma za ta raka buƙatarku zuwa tawagar kafar.",
+    "envoyer": "Aika buƙatar"
+  },
+  "proposer_media": {
+    "err_nom": "Suna tilas ne.",
+    "err_justification": "Ku bayyana a taƙaice dalilin da ya sa kuke gabatar da wannan abu.",
+    "err_thematique": "Zaɓi jigon tashar.",
+    "err_territoires": "Zaɓi yanki ɗaya ko fiye, ko \"Duk yankuna\".",
+    "err_role": "Ku nuna a wane matsayi kuke gabatar da wannan kafa.",
+    "err_role_autre": "Ku fayyace matsayin da aka zaɓa a ƙarƙashin \"Wani\".",
+    "err_chaine": "Zaɓi tashar da za a haɗa wannan shiri da ita.",
+    "err_station": "Zaɓi tashar da za a haɗa wannan shiri da ita.",
+    "err_theme": "Zaɓi babban jigo.",
+    "err_theme_autre": "Ku fayyace babban jigon da aka zaɓa a ƙarƙashin \"Wani\".",
+    "etape_contenu": "Abun ciki",
+    "etape_fichiers": "Fayiloli da asali",
+    "etape_envoi": "Tuntuɓa da aikawa",
+    "sous_titre": "Mai gudanarwa zai duba kafin a wallafa",
+    "succes": "An aika shawarar!",
+    "succes_texte": "Mai gudanarwa zai duba ta kafin a wallafa. Kuna iya bibiyar ci gabanta daga {lien}.",
+    "compte_requis": "Gabatar da abun ciki yana buƙatar asusu.",
+    "info": "Mai gudanarwa yana duba shawararku kafin kowane wallafa. Ba za ta bayyana a shafin ba sai an amince da ita.",
+    "que_proposez": "Me kuke gabatarwa?",
+    "nom": "Suna",
+    "nom_placeholder": "Sunan tashar talabijin, ta rediyo ko na shirin",
+    "description_placeholder": "Ku gabatar da abun a cikin 'yan jimloli…",
+    "portee_chaine": "Faɗin tashar",
+    "portee_station": "Faɗin tashar",
+    "territoriale": "Ta yanki",
+    "territoriale_aide": "Yanki ɗaya ko fiye, ko Afirka baki ɗaya.",
+    "thematique": "Ta jigo",
+    "thematique_aide": "Jigo ɗaya kawai, a duk yankuna.",
+    "choisir_thematique": "Zaɓi jigo…",
+    "thematique_info": "Babu yankin da za a nuna: tashar jigo ta shafi duk yankuna kai tsaye.",
+    "a_quel_titre": "A wane matsayi kuke gabatar da wannan kafa?",
+    "choisir": "Zaɓi…",
+    "precisez_role": "Ku fayyace matsayinku",
+    "chaine_rattachement": "Tashar da aka haɗa da ita",
+    "station_rattachement": "Tashar da aka haɗa da ita",
+    "choisir_chaine": "Zaɓi tasha…",
+    "choisir_station": "Zaɓi tasha…",
+    "aucune_chaine": "Babu tashar da aka wallafa a yanzu. Ku gabatar da ɗaya tukuna, ko ku jira amincewarta.",
+    "aucune_station": "Babu tashar da aka wallafa a yanzu. Ku gabatar da ɗaya tukuna, ko ku jira amincewarta.",
+    "theme_phare": "Babban jigo",
+    "choisir_theme": "Zaɓi jigo…",
+    "autre_preciser": "Wani (a fayyace)",
+    "precisez_theme": "Ku fayyace babban jigon",
+    "audio": "Sauti",
+    "flux": "Hanyar watsawa",
+    "lien_placeholder": "…ko ku liƙa mahaɗi (YouTube, watsawa ta intanet…)",
+    "fichier_choisi": "Fayil ɗin da aka zaɓa: {nom}, an kashe filin mahaɗi.",
+    "image_couverture": "Hoton bango",
+    "source": "Asalin kafar",
+    "source_placeholder": "Daga ina wannan abu ya fito?",
+    "auteur": "Mai abun",
+    "auteur_placeholder": "Wa ya yi shi?",
+    "contacts_titre": "Bayanan tuntuɓar kafarku",
+    "contacts_aide_chaine": "Na zaɓi. Za a nuna waɗannan bayanai a shafin jama'a na tasharku da zarar an amince da shawarar: ku sa abin da kuka yarda a bayyana kawai.",
+    "contacts_aide_station": "Na zaɓi. Za a nuna waɗannan bayanai a shafin jama'a na tasharku da zarar an amince da shawarar: ku sa abin da kuka yarda a bayyana kawai.",
+    "adresse_placeholder": "Hedikwata, unguwa, birni",
+    "pourquoi": "Me ya sa kuke gabatar da wannan abu?",
+    "pourquoi_placeholder": "Wannan kalma za ta raka shawararku zuwa ga mai gudanarwa.",
+    "soumettre": "Gabatar"
+  },
+  "page_propositions": {
+    "fil": "Shawarwarin kafofin yaɗa labarai",
+    "titre": "Shawarwarina na kafofin yaɗa labarai",
+    "sous_titre": "Ku bibiyi yadda ake duba shawarwarinku na tashoshin talabijin, na rediyo da shirye-shirye.",
+    "meta_titre": "Shawarwarina na kafofin yaɗa labarai | UAfricas",
+    "vide": "Ba ku gabatar da wata kafa ba tukuna.",
+    "vide_conseil": "Maɓallin \"Gabatar da abun ciki\" yana a shafukan Rediyo da Talabijin.",
+    "proposee_le": "an gabatar a {date}",
+    "motif_refus": "Dalilin ƙi:",
+    "publiee": "An wallafa a shafin.",
+    "commentaire_admin": "Sharhin mai gudanarwa: {commentaire}",
+    "retirer": "Janye wannan shawara"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Buƙata mara take",
+    "chargement": "Ana loda buƙatu…",
+    "vide": "Babu buƙatar da ke jira. Ra'ayoyin abun ciki da buƙatun gabatar da shiri da baƙi suka aiko za su bayyana a nan.",
+    "proposee_par": "{nom} ya gabatar",
+    "accepter_info": "Karɓar wannan buƙata zai ƙara {nom} cikin tawagar kafar: zai iya tsara lokutan shirye-shirye.",
+    "accepter": "Karɓa",
+    "refuser": "Ƙi",
+    "proprietaire_seul": "Mamallakin kafar kaɗai ke yanke shawara kan waɗannan buƙatu.",
+    "motif_refus": "Dalilin ƙi",
+    "minimum": "(aƙalla haruffa {n})",
+    "motif_placeholder": "Ku bayyana wa marubucin shawararku…",
+    "confirmer_refus": "Tabbatar da ƙin"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Mai amfani",
+    "invitation_envoyee": "An aika gayyata zuwa {email}.",
+    "invitation_enregistree": "An ajiye gayyata don {email}: za a gabatar da ita da zarar wannan mutum ya yi rajista.",
+    "confirmer_retrait": "Cire {nom} daga masu mallakar wannan kafa?",
+    "titre": "Masu mallakar kafar",
+    "sous_titre": "Mutanen da aka ba izinin gudanar da wannan tasha.",
+    "vous": "(ku)",
+    "retirer": "Cire {nom}",
+    "aucun": "Babu mai mallaka mai aiki don wannan kafa.",
+    "inviter_personne": "Gayyaci mutum",
+    "email_placeholder": "adireshi{'@'}exemple.org",
+    "inviter": "Gayyata",
+    "anciens": "Tsofaffin masu mallaka",
+    "retire_le": "An cire a {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Asusun da aka haɗa",
+    "enregistree": "An ajiye tawagar, mutum {n}. | An ajiye tawagar, mutum {n}. | An ajiye tawagar, mutane {n}.",
+    "videe": "An share tawagar.",
+    "aide": "Mutanen da ke yin wannan abu. Suna da aiki tilas ne; yanki da tuntuɓa na zaɓi ne.",
+    "ajouter": "Ƙara mutum",
+    "vide": "Ba a bayyana kowa ba. Sashen \"tawaga\" ba zai bayyana a shafukan jama'a ba.",
+    "position": "Matsayi na {n}{suffixe}",
+    "remonter": "Hau sama",
+    "descendre": "Sauka ƙasa",
+    "retirer": "Cire wannan mutum",
+    "nom": "Suna",
+    "prenom": "Sunan farko",
+    "fonction": "Aiki",
+    "fonction_placeholder": "Daraktar shirye-shirye",
+    "territoire_placeholder": "Senegal",
+    "contact": "Tuntuɓar aiki",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Asusun UAfricas:",
+    "rattache": "an haɗa",
+    "non_rattache": "ba a haɗa ba",
+    "fermer": "rufe",
+    "rechercher": "bincika",
+    "detacher": "raba",
+    "recherche_placeholder": "Suna, sunan farko ko imel",
+    "chercher": "Nema",
+    "recherche_en_cours": "Ana bincike…",
+    "aucun_compte": "Ba a sami asusu ba. Wannan ba matsala ba ce: bayanan da ba su da asusu sun inganta sosai.",
+    "incomplet": "Dole kowane mutum ya kasance da suna da aiki aƙalla.",
+    "enregistrer": "Ajiye tawagar",
+    "annuler": "Soke gyare-gyarena",
+    "suffixe_ordinal": {
+      "zero": ".",
+      "one": ".",
+      "two": ".",
+      "few": ".",
+      "many": ".",
+      "other": "."
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fayil ko mahaɗin sauti",
+    "media_video": "Fayil ko mahaɗin bidiyo",
+    "err_titre": "Taken kashin tilas ne.",
+    "err_media": "Ba za a iya ƙirƙirar kashi ba tare da kafarsa ba.",
+    "mis_a_jour": "An sabunta kashin.",
+    "err_creation": "Ba a iya ƙirƙira ba",
+    "publie": "An wallafa kashin.",
+    "soumis": "An gabatar da kashin: jama'a za su gan shi bayan amincewa.",
+    "supprime": "An share kashin.",
+    "err_suppression": "Ba a iya sharewa ba",
+    "err_ordre": "An ƙi sake tsarawa",
+    "err_operation": "An ƙi aikin",
+    "ajouter": "Ƙara kashi",
+    "info_validation": "Duk kashin da kuka saka yana zuwa don amincewa. Idan aka ƙi, za ku karɓi dalilin, kuma za ku iya gyara kashin don sake gabatarwa.",
+    "vide": "Wannan shiri bai da kashi tukuna.",
+    "monter": "Hau sama",
+    "media_manquant": "Babu kafar",
+    "motif_refus": "Dalilin ƙi: {motif}",
+    "retirer_une": "Cire daga na musamman",
+    "mettre_une": "Sanya a na musamman",
+    "modifier_titre": "Gyara kashin",
+    "nouveau_titre": "Sabon kashi",
+    "titre_placeholder": "Taken kashin",
+    "remplacer_media": "Maye gurbin kafar kashin da aka wallafa zai mayar da shi don amincewa.",
+    "numero": "Lambar kashi",
+    "duree": "Tsawo (minti)",
+    "confirmer_suppression": "Share \"{titre}\"?",
+    "suppression_info": "Kashin zai bar jujjuyawa da wurin jama'a. Za a adana martani da sharhinsa."
+  },
+  "cadence_courte": {
+    "quotidienne": "Kullum",
+    "hebdomadaire": "Mako-mako",
+    "ponctuelle": "Lokaci-lokaci",
+    "mensuelle": "Wata-wata"
+  },
+  "grille": {
+    "programme_inconnu": "Shirin da ba a sani ba",
+    "confirmer_suppression": "Share lokacin {heure}?",
+    "titre": "Jadawalin shirye-shirye",
+    "fuseau": "An nuna lokuta a {fuseau} sai dai idan an faɗi akasin haka.",
+    "ajouter": "Ƙara lokaci",
+    "vide": "Babu lokacin da aka tsara.",
+    "creer_premier": "Ƙirƙiri lokaci na farko",
+    "ajouter_jour": "Ƙara lokaci a ranar {jour}",
+    "aucun": "Babu lokaci.",
+    "ep_court": "kashi {n}",
+    "indisponible": "Shirin ba ya samuwa: wannan lokaci ba ya sanar da komai.",
+    "modifier_titre": "Gyara lokacin",
+    "nouveau_titre": "Sabon lokaci",
+    "choisir_programme": "Zaɓi shiri…",
+    "episodes_publies": "babu kashin da aka wallafa | an wallafa kashi {n} | an wallafa kashi {n}",
+    "cadence": "yawan fitowa {cadence}",
+    "sans_episode": "Ba tare da kashin da aka wallafa ba, wannan lokaci ba zai sanar da komai ga jama'a ba.",
+    "recurrence": "Maimaituwa",
+    "chaque_semaine": "Kowane mako",
+    "tous_les_jours": "Kowace rana",
+    "jour": "Rana",
+    "heure_debut": "Lokacin farawa",
+    "duree": "Tsawo (minti)",
+    "fuseau_horaire": "Yankin lokaci",
+    "date_effet": "Ranar fara jujjuyawa",
+    "date_effet_aide": "Kashi na farko na shirin zai fita a wannan rana; sauran za su biyo bisa jerin kashi, sannan jerin ya sake farawa.",
+    "fin_prevue": "Ana sa ran ƙarewa da {heure}.",
+    "prochaine": "Fitowa ta gaba",
+    "rotation": "An daidaita jujjuyawa a {date}",
+    "rediffusion": "maimaitawa"
+  },
+  "mes_supports": {
+    "err_titre": "Take tilas ne.",
+    "err_creation": "Ba a iya ƙirƙira ba.",
+    "vide": "Ba ku mallaki wata kafa ba a yanzu.",
+    "vide_aide": "Ana zama mai mallaka ta hanyar samun amincewar shawarar tashar talabijin ko ta rediyo: sai ku zama mamallakinta, ko ta hanyar karɓar gayyatar wani mamallaki.",
+    "mes_invitations": "Gayyatata",
+    "echeances": "Lokutan ƙarshe na shirye-shiryenku",
+    "attendu_le": "ana jira a {date}",
+    "deja_soumis": "babu kashin da aka gabatar | an riga an gabatar da kashi {n}, yana jiran amincewa. | an riga an gabatar da kashi {n}, suna jiran amincewa.",
+    "aucun_episode": "Wannan shiri bai da kashin da aka wallafa: lokutansa ba sa sanar da komai.",
+    "support": "Kafa",
+    "sans_nom": "Kafa mara suna",
+    "depuis": "Mai mallaka tun {date}",
+    "page_publique": "Duba shafin jama'a",
+    "fermer_gestion": "Rufe sarrafawa",
+    "programmes": "Shirye-shirye",
+    "nouveau_programme": "Sabon shiri",
+    "aucun_programme": "Babu shiri a yanzu. Ana bayyana shiri ba tare da fayil ba: kashi-kashinsa za su zo daga baya.",
+    "en_attente": "{n} ana jira",
+    "refuses": "babu da aka ƙi | an ƙi {n} | an ƙi {n}",
+    "masquer_episodes": "Ɓoye kashi-kashi",
+    "gerer_episodes": "Sarrafa kashi-kashi",
+    "equipe_de": "Tawagar \"{titre}\"",
+    "grille_sans_programme": "Wannan kafa ba ta da shiri tukuna: ku ƙirƙiri ɗaya kafin gina jadawalinta.",
+    "thematique_support": "Jigon kafar",
+    "thematiques_couverture": "Jigogi da yankunan watsawa",
+    "support_thematique": "Kafar jigo: tana rufe duk yankuna kai tsaye, babu yankin da za a shigar.",
+    "fiche_enregistree": "An ajiye bayanan.",
+    "enregistrer_fiche": "Ajiye bayanan",
+    "demandes": "Buƙatun da aka karɓa",
+    "demandes_aide": "Ra'ayoyin abun ciki da baƙi suka aiko da buƙatun gabatar da shiri da aka aika wa wannan kafa.",
+    "acces": "Sarrafa damar shiga",
+    "acces_aide": "Wa zai iya gudanar da wannan kafa: abokan mallaka da masu tsara shirye-shirye. Ba shi da tasiri a kan tawagar edita da aka wallafa a sama.",
+    "creation_aide": "A {nom}. Ana ƙirƙirar shirin a matsayin daftari; yana zama na jama'a da zarar an amince da ɗaya daga cikin kashi-kashinsa.",
+    "titre_placeholder": "Misali: Babban Muhawara",
+    "periodicite": "Yawan fitowa",
+    "periodicite_aide": "Yana taimakawa wajen faɗakar da ku game da lokacin ƙarshe ba tare da kashi ba, ba wajen yanke shawarar watsawa ba.",
+    "creer_programme": "Ƙirƙiri shirin"
+  },
+  "page_mes_supports": {
+    "titre": "Kafofin yaɗa labaraina",
+    "sous_titre": "Tashoshin talabijin da na rediyo da kuke mallaka: jadawalin shirye-shiryensu, buƙatun da aka karɓa da mutanen da ke tare da ku.",
+    "meta_titre": "Kafofin yaɗa labaraina | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Gayyatar kafofin yaɗa labarai",
+    "titre": "Gayyatata ta kafofin yaɗa labarai",
+    "sous_titre": "Shawarwarin zama abokin mallakar tashar talabijin ko ta rediyo da aka aiko muku.",
+    "meta_titre": "Gayyatata ta kafofin yaɗa labarai | UAfricas",
+    "acceptee": "An karɓi gayyatar.",
+    "voir_supports": "Duba kafofina",
+    "vide": "Ba a karɓi wata gayyata ba.",
+    "vide_aide": "Mamallakin tashar talabijin ko ta rediyo zai iya gayyatar ku shiga tawagarsa.",
+    "invitation_du": "gayyatar {date}",
+    "propose_role": "{invitant} yana ba ku matsayin {role}.",
+    "expiree": "Wannan gayyata ta ƙare a {date}; ba za a iya amsa ta ba kuma.",
+    "repondre_avant": "A amsa kafin {date}",
+    "retrouver": "Nemo wannan kafa a \"Kafofin yaɗa labaraina\"",
+    "un_detenteur": "Wani mai mallakar kafar"
+  }
+}

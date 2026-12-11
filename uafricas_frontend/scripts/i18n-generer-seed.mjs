@@ -20,7 +20,8 @@
  *   back-office (`POST /api/admin/i18n/import/{langue}` avec `ecraser`).
  * - Toute langue du bundle (sous-dossier de `locales/`) est semée ; sa ligne
  *   `shared.langue` doit exister AVANT ce fichier (39_i18n.sql pour fr/en,
- *   39a_i18n_langues_es_pt.sql pour es/pt, une nouvelle migration au-delà).
+ *   39a_i18n_langues_es_pt.sql pour es/pt, 39c_i18n_langues_africaines.sql
+ *   pour ar, ha, am, zu, yo, mg, ig, wo, ln, ff ; une nouvelle migration au-delà).
  * - Échoue (code 1) si une valeur est vide, si une clé sort du format du CHECK
  *   SQL, ou si une clé d'une langue traduite n'a pas d'équivalent fr.
  */
@@ -83,8 +84,9 @@ parties.push(`-- ═════════════════════
 --      cd uafricas_frontend && pnpm i18n:verifier && pnpm i18n:seed
 --
 --  Suppose 39_i18n.sql (tables shared.langue, shared.cle_traduction,
---  shared.traduction ; langues fr et en) et 39a_i18n_langues_es_pt.sql
---  (langues es et pt).
+--  shared.traduction ; langues fr et en), 39a_i18n_langues_es_pt.sql
+--  (es, pt) et 39c_i18n_langues_africaines.sql (ar, ha, am, zu, yo, mg, ig,
+--  wo, ln, ff).
 --
 --  - shared.cle_traduction : ${cles.length} clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) ${LANGUES_TRADUITES.join(', ')}. Le français n'y est pas semé :

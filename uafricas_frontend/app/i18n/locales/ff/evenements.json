@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Kewuuji e enternet Afirik e diaspora mum",
+    "intro": "{marque} ko nokku kewuuji mon 100 % e enternet ngam moofde Afirik, diaspora mum e ɓiɓɓe Afirik. Webineeruuji, kawriiji, forumuuji maa ekkitinɗe : min kawrata e dow geɗe mawɗe kontinan ngan ngam {accent}.",
+    "intro_accent": "lombondirde miijooji, ekkitondirde e mahde e kawtal feere goonga",
+    "ce_que_vous_pouvez": "Ko mbaawon waɗde ɗoon",
+    "outils_titre": "Kuutorɗe ɗe ngoodon",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Wuurnude kaawral pan-Afirik goonga : saaktude ganndal e golleeji moƴƴi, e jibinde kawtal e gollondiral kesal e kontinan ngan e diaspora mum.",
+    "fonctions": {
+      "organiser_titre": "Yuɓɓin kewuuji mon",
+      "organiser_texte": "Webineeruuji, kawriiji, forumuuji maa ekkitinɗe gollondiral : fuɗɗee kewu mon e ñoƴƴe seeɗa.",
+      "participer_titre": "Tawtoro jonta",
+      "participer_texte": "Windito e enternet, kaalee e nder kawriiji, naamnon naamne mon e waktu goonga.",
+      "revoir_titre": "Ndaar kadi e waktu kala",
+      "revoir_texte": "So kewu oo timmii, mbaawon ndaarde mo kadi e waktu ngo njiɗon."
+    }
+  },
+  "outils": {
+    "visioconference": "Kawrital widewo",
+    "streaming": "Saaktugol jonta",
+    "chat": "Kaawral jonta",
+    "inscriptions": "Toppitagol windaade"
+  },
+  "format": {
+    "tous": "Noone fof",
+    "en_ligne": "E enternet",
+    "presentiel": "E nokku",
+    "hybride": "Hakkunde ɗiɗi"
+  },
+  "thematiques": {
+    "developpement_durable": "Ɓamtaare duumiinde",
+    "environnement_climat": "Taariindi & Weeyo",
+    "entrepreneuriat": "Golle hoore",
+    "education_formation": "Jaŋde & Ekkitinol",
+    "sante_bien_etre": "Cellal & Weltaare",
+    "agriculture": "Ndemri & Ñamri",
+    "technologie_numerique": "Teknoloji & Nimerik",
+    "culture_arts": "Pinal & Ŋenɗe",
+    "gouvernance": "Laamu & Renndo",
+    "energie": "Doole",
+    "economie_finance": "Faggudu & Kaalis",
+    "genre_inclusion": "Worɓe e Rewɓe & Naatnugol",
+    "jeunesse_leadership": "Sukaaɓe & Ardaare",
+    "tourisme_patrimoine": "Jahaangal & Ndonu",
+    "sport": "Sport",
+    "autre": "Goɗɗum"
+  },
+  "filtres": {
+    "tous_territoires": "Leyɗe fof",
+    "proposer": "Hollu kewu"
+  },
+  "zones": {
+    "mondial": "Aduna fof",
+    "afrique": "Afirik",
+    "hors_afrique": "Yaasi Afirik"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Uddu mikoro",
+      "activer_micro": "Uddit mikoro",
+      "couper_camera": "Uddu kamera",
+      "activer_camera": "Uddit kamera",
+      "arreter_ecran": "Darnu senndugol ekran",
+      "partager_ecran": "Senndu ekran",
+      "baisser_main": "Jippin junngo",
+      "lever_main": "Ŋabbu junngo",
+      "cloturer_direct": "Uddu jonta oo",
+      "cloturer": "Uddu",
+      "quitter_direct": "Accu jonta oo"
+    },
+    "moderation": {
+      "titre": "Toppitagol",
+      "demandes": "Ɗaɓɓitanɗe haala",
+      "aucune_demande": "Alaa ɗaɓɓitannde jooni.",
+      "promouvoir": "Ɓamtu",
+      "participants": "Tawtoraaɓe",
+      "aucun_participant": "Alaa tawtoraaɗo goɗɗo.",
+      "retrograder_titre": "Ruttin e ndaarooɓe",
+      "retrograder": "Ruttin",
+      "retirer_titre": "Ittu e jonta oo"
+    },
+    "roles": {
+      "intervenant": "Kaaloowo",
+      "spectateur": "Ndaarooɗo",
+      "organisateur": "Yuɓɓinɗo"
+    },
+    "envoyer_reaction": "Neldu jaabawol {emoji}",
+    "chat": {
+      "titre": "Kaawral jonta",
+      "fermer": "Uddu kaawral",
+      "aucun_message": "Alaa mesaaj jooni. Fuɗɗee kaawral !",
+      "placeholder": "Mesaaj mon…",
+      "invite": "Ganyiiɗo"
+    },
+    "salle": {
+      "direct": "Jonta",
+      "badge_direct": "JONTA",
+      "reconnexion": "Ina naatoo kadi…",
+      "connexion_impossible": "Naatde e jonta oo waawaaki",
+      "service_indisponible": "Golle saaktugol ngoodaa jooni. Eto kadi e seeɗa.",
+      "lien_externe": "Tawto rewrude e jokkol yaasi",
+      "revenir": "Rutto e kewu oo",
+      "vous": " (onon)",
+      "activez_camera": "Udditee kamera mon ngam fuɗɗaade saaktugol.",
+      "attente_organisateur": "Ina fadaa saaktugol yuɓɓinɗo oo…"
+    },
+    "page": {
+      "connexion": "Ina naata e jonta…",
+      "acces_impossible": "Naatde e jonta waawaaki",
+      "titre_page": "Jonta · {titre}",
+      "titre_page_defaut": "Jonta | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Kewuuji mon pan-Afirik e enternet",
+    "compris": "Mi faamii"
+  },
+  "partage": {
+    "texte_defaut": "Anndee « {titre} » e AfricanS",
+    "email": "Imeel",
+    "titre": "Senndu kewu ngu",
+    "plus": "Ko ɓeydi…",
+    "lien_copie": "Jokkol nattaama !",
+    "copie": "Nattaama !",
+    "partager_sur": "Senndu e {reseau}",
+    "plus_options": "Laabi senndugol goɗɗi"
+  },
+  "modal": {
+    "etape_sur": "Taƴre {n} e {total} : {titre}",
+    "etapes_aria": "Taƴe hollugol",
+    "etapes": {
+      "evenement": "Kewu",
+      "quand_ou": "Ndey e hoto",
+      "organisateur": "Yuɓɓinɗo"
+    },
+    "titre_label": "Tiitoonde *",
+    "titre_placeholder": "Tiitoonde kewu",
+    "description_label": "Sifaa *",
+    "description_placeholder": "Sifee kewu mon…",
+    "thematique_label": "Fannu *",
+    "choisir_thematique": "Suɓo fannu",
+    "couverture": "Foto dow",
+    "facultative": "Suɓaade",
+    "type_label": "Noone *",
+    "choisir_type": "Suɓo noone",
+    "territoire_label": "Leydi *",
+    "choisir_territoire": "Suɓo leydi",
+    "ville_label": "Wuro *",
+    "ville": "Wuro",
+    "debut_label": "Fuɗɗoode *",
+    "fin_label": "Timmoode *",
+    "adresse": "Adires cikkitiiɗo",
+    "adresse_placeholder": "Laawol, kartiye, suudu…",
+    "lien_connexion": "Jokkol naatgol",
+    "nombre_places": "Limre nokkuuji",
+    "places_placeholder": "Accu ɗum mehe so alaa keerol",
+    "vous_publiez": "Ina mbayyinon *",
+    "nom_organisation_label": "Innde fedde *",
+    "nom_organisation_placeholder": "Innde fedde yuɓɓinnde",
+    "courriel_contact": "Imeel jokkondiral",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Telefon",
+    "site_web": "Sit web",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Neldu",
+    "erreurs": {
+      "titre": "Tiitoonde ndee ina waɗi.",
+      "description": "Sifaa oo ina waɗi.",
+      "thematique": "Suɓee fannu.",
+      "type": "Suɓee noone kewu.",
+      "territoire": "Suɓee leydi.",
+      "ville": "Wuro ngo ina waɗi.",
+      "date_debut": "Ñalnde fuɗɗoode ina waɗi.",
+      "date_fin": "Ñalnde timmoode ina waɗi.",
+      "fin_apres_debut": "Timmoode ndee ina foti wonde caggal fuɗɗoode.",
+      "nom_organisation": "Innde fedde ndee ina waɗi."
+    }
+  },
+  "organisateur": {
+    "personnel": "E innde am",
+    "personnel_aide": "Onon ngoni yuɓɓinɓe",
+    "organisation": "E innde fedde",
+    "organisation_aide": "Innde fedde ndee hollitirte"
+  },
+  "mes": {
+    "vide": "On hollaali kewu tawo.",
+    "inscrits_suffixe": "windiiɗo | windiiɗo | windiiɓe",
+    "demarrer_direct": "Fuɗɗo jonta",
+    "inscrits": "Windiiɓe",
+    "aucun_inscrit": "Alaa windiiɗo jooni.",
+    "modifier_titre": "Waylu kewu",
+    "lien_participation": "Jokkol tawtoragol e enternet",
+    "lien_enregistrement": "Jokkol widewo danndaaɗo (YouTube)",
+    "lien_enregistrement_aide": "Hollitirte e lekteer nder hello ngo so kewu oo timmii.",
+    "date_debut_label": "Ñalnde & waktu fuɗɗoode *",
+    "date_fin_label": "Ñalnde & waktu timmoode",
+    "nombre_total_places": "Limre nokkuuji fof",
+    "vide_illimite": "Mehe so alaa keerol",
+    "contact_organisateur": "Jokkondiral yuɓɓinɗo",
+    "email": "Imeel",
+    "apercu": "Ndaarol",
+    "conserver_image": "Accee ɗum mehe ngam danndude foto jooni oo.",
+    "supprimer_titre": "Momtude kewu oo ?",
+    "supprimer_texte": "« {titre} » ittete haa abada. Ɗum ruttotaako.",
+    "modification_echouee": "Waylugol waawaaki. Ndaaree ko mbinndon."
+  },
+  "etats": {
+    "annule": "Firtaama",
+    "termine": "Timmii"
+  },
+  "forum": {
+    "titre_page": "Forum : Kewuuji & kawriiji | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang e Africalive : nokkuuji tati kawrital platform o.",
+    "espaces": {
+      "codimoi": "Winndude e jattinde ganndal Afirik, jaŋde, cellal, ndemri.",
+      "afrolang": "Anndee ɗemɗe e pinal Afirik rewrude e porogaram ɗemɗe amen.",
+      "evenements_titre": "Kewuuji & ekkitinɗe",
+      "evenements": "Tawtoree kewuuji pinal, ekkitinɗe e kawriiji renndo ngo."
+    },
+    "titre": "Forum",
+    "sous_titre": "Kewuuji & kawriiji",
+    "aide": "Ko woni Africalive ?",
+    "voir_evenements": "Ndaar kewuuji",
+    "decouvrir": "Anndu"
+  },
+  "forums": {
+    "non_trouvee": "Bayyinal tawaaka",
+    "retour": "Rutto e forumuuji",
+    "fil_evenements": "Kewuuji",
+    "fil_forums": "Forumuuji",
+    "detail": "Cikkitte",
+    "titre_page_detail": "Cikkitte Forum | AfricanS",
+    "hero_description": "Ndanndu-en pinal amen ɓurngal moƴƴude",
+    "faire_publication": "Waɗ bayyinal",
+    "aucune_publication": "Alaa bayyinal tawaangal",
+    "soyez_premier": "Wonee arano senndude ganndal mon !",
+    "titre_page": "Forumuuji - Winndugol ngaandi | AfricanS"
+  },
+  "detail": {
+    "evenement": "Kewu",
+    "introuvable": "Kewu tawaaka",
+    "introuvable_aide": "Tawa ɗum firtaama maa ittaama.",
+    "participants_connectes": "alaa tawtoraaɗo naatɗo | tawtoraaɗo {n} naatɗo | tawtoraaɓe {n} naatɓe",
+    "rejoindre_mon_direct": "Tawto jonta am",
+    "rejoindre_direct": "Tawto jonta",
+    "connectez_rejoindre": "Naatee ngam tawtoraade",
+    "inscrivez_rejoindre": "Windito ngam tawtoraade jonta",
+    "capacite_atteinte": "Nokkuuji heewii, eto kadi caggal",
+    "direct_pas_ouvert": "Jonta oo uddittaaka tawo.",
+    "ouvrir_direct": "Uddit jonta",
+    "direct_termine": "Jonta kewu ngu timmii.",
+    "infos_pratiques": "Kabaruuji nafooji",
+    "horaire": "Waktu",
+    "format": "Noone",
+    "adresse": "Adires",
+    "lien_participation": "Jokkol tawtoragol",
+    "rediffusion": "Saaktugol kadi",
+    "rediffusion_iframe": "Saaktugol kadi kewu oo",
+    "voir_rediffusion": "Ndaar saaktugol kadi",
+    "retour_evenements": "Rutto e kewuuji",
+    "inscription": "Windaade",
+    "sur_places": "e nokku {n} | e nokku {n} | e nokkuuji {n}",
+    "inscription_confirmee": "Windaade tabbintinaama",
+    "s_inscrire": "Windito e kewu ngu",
+    "connectez_inscrire": "Naatee ngam windaade.",
+    "au_nom_de": "E innde {nom}",
+    "nom_propre": "Bayyinaama e innde hoore",
+    "og_defaut": "Kewuuji & ekkitinɗe pan-Afirik | AfricanS",
+    "og_rejoignez": "Tawtoree « {titre} » e AfricanS.",
+    "og_rejoignez_lieu": "Tawtoree « {titre} » to {lieu} e AfricanS.",
+    "titre_page_defaut": "Kewu | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Ina waroo",
+    "en_cours": "Ina jokkii"
+  },
+  "liste": {
+    "titre_page": "Africalive : Kewuuji & ekkitinɗe | AfricanS",
+    "meta_description": "Webineeruuji, kawriiji, forumuuji e ekkitinɗe Afirik e diaspora mum.",
+    "sous_titre": "Webineeruuji, kawriiji, forumuuji e ekkitinɗe",
+    "grille": "Kaaye",
+    "carte": "Karte",
+    "erreur_chargement": "Juumre e loowgol",
+    "aucun": "Alaa kewu tawaaɗo",
+    "aucun_aide": "Eto waylude suɓorɗe mon, maa hollon kewu keso.",
+    "nb_evenements": "kewu {n} | kewu {n} | kewuuji {n}",
+    "legende": {
+      "disponibles": "Kewuuji ngooduɗi",
+      "selectionne": "Suɓaama",
+      "aucun": "Alaa kewu"
+    },
+    "cliquez_territoire": "Ñoƴƴu e leydi ɓanngintaandi ngam ndaarde kewuuji mum.",
+    "filtres": "Suɓorɗe",
+    "annee": "Hitaande",
+    "zone": "Diiwaan"
+  }
+}

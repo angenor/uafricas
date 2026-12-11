@@ -1,6 +1,6 @@
 <template>
   <aside
-    class="flex flex-col w-80 bg-white border-l border-gray-200 text-gray-900 shadow-lg"
+    class="flex flex-col w-80 bg-white border-s border-gray-200 text-gray-900 shadow-lg"
     :aria-label="$t('afrolang.seance.moderation.panneau_aria')"
   >
     <header class="flex items-center justify-between px-4 py-3 border-b border-gray-200 bg-gray-50">
@@ -39,7 +39,7 @@
           :title="$t('afrolang.seance.moderation.tout_couper_titre')"
           @click="couperTout"
         >
-          <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 mr-1" />
+          <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 me-1" />
           {{ $t('afrolang.seance.moderation.tout_couper') }}
         </button>
       </div>
@@ -78,7 +78,7 @@
             :title="$t('afrolang.seance.moderation.couper_micro_de', { nom: p.name || $t('afrolang.seance.moderation.ce_participant') })"
             @click="couperMicro(p)"
           >
-            <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 mr-1" />
+            <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-3 h-3 me-1" />
             {{ $t('afrolang.seance.moderation.couper') }}
           </button>
           <span
@@ -150,7 +150,7 @@
             :title="$t('afrolang.seance.moderation.nommer_titre', { nom: p.name || $t('afrolang.seance.moderation.ce_participant') })"
             @click="nommerModerateur(p)"
           >
-            <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-3 h-3 mr-1" />
+            <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-3 h-3 me-1" />
             {{ $t('afrolang.seance.moderation.nommer') }}
           </button>
         </li>
@@ -258,7 +258,7 @@
               :disabled="spotlightEnCours"
               @click="activerSpotlight(p)"
             >
-              <font-awesome-icon :icon="['fas', 'star']" class="w-3 h-3 mr-1" />
+              <font-awesome-icon :icon="['fas', 'star']" class="w-3 h-3 me-1" />
               {{ $t('afrolang.seance.moderation.mettre_en_evidence') }}
             </button>
             <span

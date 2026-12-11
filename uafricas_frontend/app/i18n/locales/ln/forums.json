@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Epanzami na",
+    "explication_proverbe": "Ndimbola ya lisese",
+    "explication_citation": "Ndimbola ya maloba",
+    "bonne_pratique": "Momeseno malamu",
+    "histoire": "Lisolo",
+    "il_y_a_minutes": "eleki miniti {n}"
+  },
+  "commentaires": {
+    "placeholder": "Bokabola makanisi na bino...",
+    "respect": "Bozala na limemya na masolo na bino",
+    "jaime_compte": "Nalingi ({n})",
+    "vide_titre": "Likanisi moko te mpo na sikoyo.",
+    "vide_texte": "Bozala bato ya liboso ya kokabola likanisi na bino!"
+  },
+  "filtres": {
+    "titre": "Menu ya botamboli",
+    "sous_titre": "Bopona mpe botandaka makambo na bino",
+    "rapides": "Kopona noki",
+    "avancee": "Koluka na bozindo",
+    "territoire": "Etuka :",
+    "territoire_choisir": "Kopona etuka",
+    "ethnie": "Ekolo ya bato (etnie) :",
+    "ethnie_choisir": "Kopona etnie",
+    "categorie": "Lolenge :",
+    "appliquer": "Kosalela maponi",
+    "mes_publications": "Mapanzi na ngai",
+    "bonnes_pratiques": "Mimeseno malamu",
+    "citations": "Maloba ya bato",
+    "proverbes_adages": "Masese",
+    "histoire": "Lisolo"
+  },
+  "types": {
+    "tous": "Mitindo nyonso",
+    "proverbes": "Masese",
+    "citations": "Maloba ya bato",
+    "bonnes_pratiques": "Mimeseno malamu",
+    "histoires": "Masolo"
+  }
+}

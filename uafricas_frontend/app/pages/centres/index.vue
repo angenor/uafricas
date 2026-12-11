@@ -143,7 +143,7 @@ const totalProgrammations = computed(() =>
           <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-earth-africa" class="size-6" />
             Africans International
-            <AfricansEtiquette class="ml-1">{{ centresInternationaux.length }}</AfricansEtiquette>
+            <AfricansEtiquette class="ms-1">{{ centresInternationaux.length }}</AfricansEtiquette>
           </h2>
           <div class="grid gap-5 sm:grid-cols-2">
             <AfricansCarteCentre
@@ -163,7 +163,7 @@ const totalProgrammations = computed(() =>
           <h2 class="flex items-center gap-3 text-[20px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-location-dot" class="size-6" />
             {{ t('centres.familles.locaux') }}
-            <AfricansEtiquette class="ml-1">{{ centresLocaux.length }}</AfricansEtiquette>
+            <AfricansEtiquette class="ms-1">{{ centresLocaux.length }}</AfricansEtiquette>
           </h2>
           <div class="grid gap-5 sm:grid-cols-2">
             <AfricansCarteCentre

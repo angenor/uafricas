@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Amòye",
+    "biblio": "Ilé ìkàwé ẹ̀dá ènìyàn"
+  },
+  "champ": {
+    "non_renseigne": "A kò kọ ọ́ sílẹ̀"
+  },
+  "partager": {
+    "titre": "Pín pírófáìlì yìí",
+    "succes": "Pírófáìlì yìí ti hàn báyìí lórí ojú-ìwé Àwọn àtẹ̀jáde.",
+    "texte": "Ẹ ń pín pírófáìlì {nom} sórí ògiri àwùjọ."
+  },
+  "signaler": {
+    "titre": "Jábọ̀ pírófáìlì yìí",
+    "texte": "Ẹ ń jábọ̀ pírófáìlì {nom} fún ẹgbẹ́ alábòójútó.",
+    "motifs": {
+      "faux_profil": "Pírófáìlì èké",
+      "arnaque": "Jìbìtì / ẹ̀tàn",
+      "usurpation": "Jíjí ìdánimọ̀ ẹlòmíì",
+      "harcelement": "Ìyọlẹ́nu",
+      "contenu_abusif": "Àkóónú tí kò bójú mu",
+      "autre": "Òmíràn"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Àkójọ àwọn ọmọ ẹgbẹ́ | AfricanS",
+    "description_page": "Ẹ ṣàwárí gbogbo àwọn ọmọ ẹgbẹ́ tí wọ́n forúkọsílẹ̀ lórí AfricanS.",
+    "titre": "Àwùjọ",
+    "sous_titre": "Àwọn amòye, ilé ìkàwé ẹ̀dá ènìyàn àti àwọn olùfẹ́ ìdàgbàsókè alágbero Áfíríkà",
+    "types": {
+      "tous": "Gbogbo ọmọ ẹgbẹ́",
+      "experts": "Àwọn amòye",
+      "biblio": "Àwọn ilé ìkàwé ẹ̀dá ènìyàn"
+    },
+    "membres_inscrits": "kò sí ọmọ ẹgbẹ́ tó forúkọsílẹ̀ | ọmọ ẹgbẹ́ {n} tó forúkọsílẹ̀ | ọmọ ẹgbẹ́ {n} tó forúkọsílẹ̀",
+    "mon_profil": "Pírófáìlì mi",
+    "afficher_plus": "Ṣàfihàn ọmọ ẹgbẹ́ síi",
+    "tout_vu": "Ẹ ti rí ọmọ ẹgbẹ́ náà. | Ẹ ti rí ọmọ ẹgbẹ́ náà. | Ẹ ti rí gbogbo ọmọ ẹgbẹ́ {n}.",
+    "affiches_sur": "kò sí ọmọ ẹgbẹ́ tó hàn nínú {total}. | ọmọ ẹgbẹ́ {n} ló hàn nínú {total}. | ọmọ ẹgbẹ́ {n} ló hàn nínú {total}.",
+    "vide_aucun": "Kò tíì sí ọmọ ẹgbẹ́ tó forúkọsílẹ̀",
+    "vide_filtre": "Kò sí ọmọ ẹgbẹ́ tó bá àṣàyàn yín mu",
+    "recherche_placeholder": "Orúkọ, iṣẹ́, ìlú…",
+    "filtres": "Àwọn àṣẹ́",
+    "statistiques": "Ìṣirò",
+    "stat_membres": "Ọmọ ẹgbẹ́",
+    "stat_affiches": "Tó hàn"
+  },
+  "fiche": {
+    "erreur_partage": "Àṣìṣe nígbà ìpín. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "deja_signale": "Ẹ ti jábọ̀ pírófáìlì yìí tẹ́lẹ̀.",
+    "signalement_pris": "Ẹ ṣé, a ti gba ìjábọ̀ yín.",
+    "erreur_signalement": "Àṣìṣe nígbà ìjábọ̀. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "onglets": {
+      "apropos": "Nípa",
+      "expertise": "Ìmọ̀ amòye"
+    },
+    "titre_page_defaut": "Pírófáìlì | AfricanS",
+    "profil": "Pírófáìlì",
+    "modifier_mon_profil": "Ṣàtúnṣe pírófáìlì mi",
+    "introuvable": "A kò rí pírófáìlì náà",
+    "introuvable_texte": "Pírófáìlì yìí kò sí tàbí kò hàn fún gbogbo ènìyàn.",
+    "retour_annuaire": "Padà sí àkójọ",
+    "membre_depuis": "Ọmọ ẹgbẹ́ láti {date}",
+    "bio_vide_moi": "Ẹ kò tíì kọ ìtàn ìgbésí ayé yín.",
+    "bio_vide": "Kò sí ìtàn ìgbésí ayé.",
+    "completer": "Parí pírófáìlì mi",
+    "domaines_expertise": "Àwọn ẹ̀ka ìmọ̀",
+    "profil_expert": "Pírófáìlì amòye",
+    "domaine": "Ẹ̀ka",
+    "experience": "Ìrírí",
+    "annees": "ọdún {n} | ọdún {n} | ọdún {n}",
+    "biographie": "Ìtàn ìgbésí ayé",
+    "situation_pro": "Ipò iṣẹ́",
+    "portfolio": "Àkójọ iṣẹ́",
+    "apercu_moi": "Bí àwọn ọmọ ẹgbẹ́ mìíràn ṣe ń rí pírófáìlì yín nìyí.",
+    "entrer_contact": "Kàn sí i",
+    "envoyer_message": "Fi ìfiránṣẹ́ ránṣẹ́",
+    "proposer_rdv": "Dábàá ìpàdé",
+    "connexion_pour_echanger": "Ẹ wọlé láti bá ọmọ ẹgbẹ́ yìí sọ̀rọ̀.",
+    "amis_requis": "Ẹ gbọ́dọ̀ jẹ́ ọ̀rẹ́ láti fi ìfiránṣẹ́ ránṣẹ́.",
+    "actions": "Àwọn ìgbésẹ̀",
+    "profil_signale": "A ti jábọ̀ pírófáìlì"
+  },
+  "compte": {
+    "erreur_chargement": "Àṣìṣe nígbà gbígbé pírófáìlì wọlé",
+    "erreur_reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
+    "erreur_modification": "Àṣìṣe nígbà àtúnṣe pírófáìlì",
+    "profil_modifie": "A ti ṣàtúnṣe pírófáìlì ní àṣeyọrí",
+    "erreur_photo": "Àṣìṣe nígbà fífi fọ́tò ránṣẹ́",
+    "photo_modifiee": "A ti ṣe àfikún tuntun sí fọ́tò ní àṣeyọrí",
+    "erreur_mot_de_passe": "Àṣìṣe nígbà yíyí ọ̀rọ̀ aṣínà padà",
+    "mot_de_passe_modifie": "A ti yí ọ̀rọ̀ aṣínà padà ní àṣeyọrí"
+  }
+}

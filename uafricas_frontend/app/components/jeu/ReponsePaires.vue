@@ -27,7 +27,7 @@
           <li v-for="g in gauche" :key="g.cle">
             <button
               type="button"
-              class="flex min-h-12 w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-[15px]/[1.35] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+              class="flex min-h-12 w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-start text-[15px]/[1.35] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
               :class="classeGauche(g.cle)"
               :disabled="verrouillee"
               :aria-pressed="actif === g.cle"
@@ -42,7 +42,7 @@
           <li v-for="d in droite" :key="d.cle">
             <button
               type="button"
-              class="flex min-h-12 w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-[15px]/[1.35] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+              class="flex min-h-12 w-full items-center gap-2 rounded-lg border px-3 py-2.5 text-start text-[15px]/[1.35] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
               :class="classeDroite(d.cle)"
               :disabled="verrouillee || actif == null"
               @click="toucherDroite(d.cle)"

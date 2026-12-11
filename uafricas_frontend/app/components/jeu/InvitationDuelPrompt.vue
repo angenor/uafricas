@@ -7,7 +7,7 @@
     <div class="flex items-center gap-2 bg-af-degrade px-4 py-2.5 text-white">
       <font-awesome-icon icon="fa-solid fa-bolt" />
       <span id="titre-invitation-duel" class="text-[14px] font-bold">{{ t('jeu.invitation_duel.titre') }}</span>
-      <span class="ml-auto text-[13px] tabular-nums opacity-90">{{ reste }}</span>
+      <span class="ms-auto text-[13px] tabular-nums opacity-90">{{ reste }}</span>
     </div>
     <div class="flex flex-col items-center gap-3 px-4 py-4 text-center">
       <AfricansAvatar :nom="nom" :src="urlMedia(invitation.proposant.photoUrl) ?? undefined" :taille="56" />

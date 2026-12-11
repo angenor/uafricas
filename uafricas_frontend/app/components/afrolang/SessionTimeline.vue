@@ -8,7 +8,7 @@
       <div
         v-for="session in sessions"
         :key="session.id"
-        class="relative pl-10"
+        class="relative ps-10"
       >
         <!-- Point sur la timeline -->
         <div

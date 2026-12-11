@@ -108,7 +108,7 @@
               :class="i > 0 && 'border-t border-af-bordure'"
             >
               <dt class="text-[14px]/[1.4] text-af-atone">{{ ligne.libelle }}</dt>
-              <dd class="text-right text-[14px]/[1.4] font-bold" :class="ligne.accent">{{ ligne.valeur }}</dd>
+              <dd class="text-end text-[14px]/[1.4] font-bold" :class="ligne.accent">{{ ligne.valeur }}</dd>
             </div>
           </dl>
 

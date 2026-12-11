@@ -19,7 +19,7 @@
       <p class="mt-auto flex items-center gap-2 pt-2 text-[13px]/[1.4] text-af-corps">
         <font-awesome-icon icon="fa-solid fa-hourglass-half" class="text-af-atone" />
         {{ echeance }}
-        <span class="ml-auto">{{ t('jeu.carte_concours.photos', concours.participations_publiees) }}</span>
+        <span class="ms-auto">{{ t('jeu.carte_concours.photos', concours.participations_publiees) }}</span>
       </p>
     </div>
   </NuxtLink>

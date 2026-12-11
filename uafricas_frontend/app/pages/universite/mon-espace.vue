@@ -51,9 +51,9 @@
       </div>
 
       <!-- Message d'information (pas d'auth) -->
-      <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg mb-8">
+      <div class="bg-yellow-50 border-s-4 border-yellow-400 p-6 rounded-lg mb-8">
         <div class="flex items-start">
-          <svg class="w-6 h-6 text-yellow-400 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-6 h-6 text-yellow-400 me-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
           <div>
@@ -74,7 +74,7 @@
             <input v-model="recherche"
                    type="text"
                    :placeholder="t('universite.mon_espace.recherche_placeholder')"
-                   class="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
+                   class="w-full ps-9 pe-3 py-2 text-sm border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-purple-500">
           </div>
           <select v-model="filtreStatut" class="px-3 py-2 text-sm border border-gray-300 rounded-md">
             <option value="">{{ t('universite.mon_espace.tous_statuts') }}</option>
@@ -127,13 +127,13 @@
                 <!-- Informations -->
                 <div class="flex items-center gap-4 text-sm text-gray-500">
                   <span class="flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                     </svg>
                     {{ t('universite.mon_espace.inscrit_le', { date: formatDate(inscription.dateInscription) }) }}
                   </span>
                   <span class="flex items-center">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     {{ t('universite.mon_espace.heures_estimees', { n: inscription.formation.dureeEstimee }) }}
@@ -142,7 +142,7 @@
               </div>
 
               <!-- Actions -->
-              <div class="ml-4 flex flex-col gap-2">
+              <div class="ms-4 flex flex-col gap-2">
                 <button v-if="inscription.statut !== 'terminee'"
                         class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition text-sm">
                   {{ t('commun.actions.continuer') }}

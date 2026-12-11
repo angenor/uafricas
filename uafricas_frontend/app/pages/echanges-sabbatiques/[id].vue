@@ -47,7 +47,7 @@
           <font-awesome-icon icon="fa-solid fa-clock" />
           {{ programme.duree_label }}
         </span>
-        <AfricansEtiquette class="ml-auto" :ton="programme.statut === 'ouvert' ? 'vert' : 'gris'">
+        <AfricansEtiquette class="ms-auto" :ton="programme.statut === 'ouvert' ? 'vert' : 'gris'">
           {{ getStatutLabel(programme.statut) }}
         </AfricansEtiquette>
       </div>
@@ -275,10 +275,10 @@
                     </div>
                     <div class="flex flex-wrap gap-3 mt-2 text-sm">
                       <a v-if="c.cv_url" :href="c.cv_url" target="_blank" class="text-af-vert hover:underline">
-                        <font-awesome-icon :icon="['fas', 'file-pdf']" class="mr-1" />{{ t('sabbatique.candidatures.cv') }}
+                        <font-awesome-icon :icon="['fas', 'file-pdf']" class="me-1" />{{ t('sabbatique.candidatures.cv') }}
                       </a>
                       <a v-if="c.lien_expertise" :href="c.lien_expertise" target="_blank" class="text-af-vert hover:underline">
-                        <font-awesome-icon :icon="['fas', 'link']" class="mr-1" />{{ t('sabbatique.candidatures.compte_expertise') }}
+                        <font-awesome-icon :icon="['fas', 'link']" class="me-1" />{{ t('sabbatique.candidatures.compte_expertise') }}
                       </a>
                     </div>
                     <p v-if="c.lettre_motivation" class="text-sm text-af-corps mt-2 italic">

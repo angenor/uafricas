@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "I-akhawunti yami" },
+  "navigation": { "titre": "I-akhawunti yami", "aria": "Amakhasi e-akhawunti yami" },
+  "profil": {
+    "titre_page": "Iphrofayela yami - AfricanS",
+    "voir_profil_public": "Bona iphrofayela yami yomphakathi",
+    "changer_photo": "Shintsha isithombe sami",
+    "changer_photo_profil": "Shintsha isithombe sephrofayela yami",
+    "membre_depuis": "Ilungu kusukela ngo-{date}",
+    "gerer_supports": "Phatha imithombo yami yemidiya ({n})",
+    "proposer": "Phakamisa",
+    "informations": { "titre": "Imininingwane yomuntu siqu" },
+    "localisation": { "titre": "Indawo nokuthandayo" },
+    "champs": {
+      "prenom": "Igama",
+      "nom": "Isibongo",
+      "email": "I-imeyili",
+      "telephone": "Ucingo",
+      "genre": "Ubulili",
+      "date_naissance": "Usuku lokuzalwa",
+      "fonction": "Umsebenzi",
+      "biographie": "Umlando womuntu",
+      "ville": "Idolobha",
+      "localite": "Indawo / Isigodi",
+      "langue_preferee": "Ulimi oluthandayo"
+    },
+    "placeholders": {
+      "fonction": "Isib.: Unjiniyela wesoftware, Uthisha…",
+      "biographie": "Khuluma ngawe…",
+      "ville": "Isib.: Abidjan, Dakar…",
+      "localite": "Isib.: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Owesilisa", "femme": "Owesifazane", "non_precise": "Akushiwongo" },
+    "langues": { "fr": "IsiFulentshi", "en": "IsiNgisi", "pt": "IsiPutukezi", "ar": "Isi-Arabhu", "sw": "IsiSwahili" },
+    "etats": { "actif": "Iyasebenza", "bloque": "Ivinjiwe" },
+    "africonnect": {
+      "trouvable": "Iphrofayela iyatholakala",
+      "visible": "Iphrofayela yakho iyabonakala ekufanisweni",
+      "masque": "Iphrofayela yakho ifihliwe",
+      "actif": "Iyasebenza",
+      "inactif": "Ayisebenzi",
+      "parcours": "Umlando wami",
+      "entrees": "akukho okufakiwe komlando | {n} okufakiwe komlando | {n} okufakiwe komlando",
+      "gerer": "Phatha ku-Africonnect"
+    },
+    "securite": {
+      "titre": "Ukuphepha kwe-akhawunti",
+      "informations": "Imininingwane ye-akhawunti",
+      "email_verifie": "I-imeyili iqinisekisiwe",
+      "date_inscription": "Usuku lokubhalisa",
+      "derniere_connexion": "Ukungena kokugcina",
+      "jamais": "Akukaze",
+      "etat_compte": "Isimo se-akhawunti",
+      "changer_mdp": "Shintsha iphasiwedi",
+      "mdp_actuel": "Iphasiwedi yamanje",
+      "mdp_nouveau": "Iphasiwedi entsha",
+      "mdp_confirmer": "Qinisekisa iphasiwedi"
+    },
+    "demandes": {
+      "soumettre": "Thumela isicelo",
+      "soumettre_nouvelle": "Thumela isicelo esisha",
+      "en_attente": "Kulindile ukuqinisekiswa",
+      "validee": "Isicelo siqinisekisiwe",
+      "rejetee": "Isicelo senqatshiwe",
+      "refusee": "Isicelo senqatshiwe",
+      "soumis_le": "Kuthunyelwe ngo-{date}",
+      "motif_rejet": "Isizathu sokwenqatshwa",
+      "motif_refus": "Isizathu sokwenqaba"
+    },
+    "bibliotheque": {
+      "titre": "Umtapo Wolwazi Wabantu",
+      "aucune": "Awukakathumeli isicelo sokujoyina uMtapo Wolwazi Wabantu.",
+      "fonction_declaree": "Umsebenzi oshiwoyo",
+      "specialites": "Ubungcweti"
+    },
+    "expertise": {
+      "titre": "Ubuchwepheshe bami",
+      "aucune": "Awukakathumeli isicelo sokuba uchwepheshe.",
+      "apporter": "Nikela ngobuchwepheshe bami",
+      "voir_fiche": "Bona ikhadi lami lochwepheshe",
+      "domaine": "Umkhakha",
+      "annees_experience": "Iminyaka yesipiliyoni"
+    },
+    "echanges": {
+      "titre": "Amaphrojekthi ami okushintshana",
+      "intro": "Phatha izicelo ezitholiwe bese ukhetha umfakisicelo wokugcina wephrojekthi ngayinye."
+    },
+    "evenements": {
+      "titre": "Imicimbi yami",
+      "intro": "Phatha imicimbi yakho: hlela, susa, bona ababhalisile futhi uqale ukusakaza kwakho bukhoma."
+    },
+    "supports": {
+      "titre": "Imithombo yami yemidiya",
+      "invitations": "Izimemo",
+      "intro": "Iziteshi zethelevishini neziteshi zomsakazo onazo: yakha uhlelo lwazo lokusakaza, nquma ngemibono nezicelo zokwethula ozitholile, futhi uphathe ithimba lakho."
+    },
+    "menu": {
+      "aria": "Izingxenye ze-akhawunti yami",
+      "groupes": { "compte": "I-akhawunti yami", "demandes": "Izicelo zami", "anime": "Engikwethulayo" },
+      "informations": "Imininingwane",
+      "localisation": "Indawo",
+      "securite": "Ukuphepha",
+      "bibliotheque": "Umtapo wolwazi",
+      "expertise": "Ubuchwepheshe",
+      "africonnect": "Africonnect",
+      "mes_supports": "Imithombo yami yemidiya",
+      "mes_evenements": "Imicimbi yami",
+      "mes_echanges": "Ukushintshana kwami",
+      "mes_points": "Amaphuzu ami"
+    }
+  },
+  "contributions": {
+    "titre_page": "Iminikelo yami | AfricanS",
+    "titre": "Iminikelo yami",
+    "sous_titre": "Landelela isimo seziphakamiso zakho emakhadini ezindawo e-Afripulse",
+    "voir_territoires": "Bona izindawo",
+    "decouvrir_territoires": "Thola izindawo",
+    "decompte": "{n} umnikelo | {n} umnikelo | {n} iminikelo",
+    "decompte_filtre": "{n} umnikelo (ohlungiwe) | {n} umnikelo (ohlungiwe) | {n} iminikelo (ehlungiwe)",
+    "vide": "Ayikho iminikelo okwamanje",
+    "vide_filtre": "Awukho umnikelo ohambisanayo",
+    "vide_aide": "Cebisa ikhadi lendawo: iresiphi, indawo yokuvakasha, umuntu odumile, ulwazi olusebenzayo…",
+    "soumise_le": "Kuthunyelwe ngo-{date}",
+    "traitee_le": "Kucutshungulwe ngo-{date}",
+    "motif": "Isizathu:",
+    "filtres": "Izihlungi",
+    "etat": "Isimo",
+    "type": "Uhlobo",
+    "tous_etats": "Zonke izimo",
+    "tous_types": "Zonke izinhlobo",
+    "comment_titre": "Kusebenza kanjani",
+    "comment_texte": "Isiphakamiso ngasinye sihlolwa ngumphathi ngaphambi kokushicilelwa. Umnikelo {obsolete} wandulelwe olunye ushintsho lwento efanayo: wuphakamise futhi ukhadini.",
+    "comment_obsolete": "ophelelwe yisikhathi",
+    "etats": {
+      "approuvee": "Kwamukelwe",
+      "refusee": "Kwenqatshiwe",
+      "obsolete": "Kuphelelwe yisikhathi",
+      "obsolete_retiree": "Kuphelelwe yisikhathi / kuhoxisiwe"
+    },
+    "types_objet": {
+      "fiche_pays": "Ikhadi lendawo elisha",
+      "site_touristique": "Indawo yokuvakasha",
+      "secteur_developpement": "Umkhakha wamathuba",
+      "personnalite_connue": "Umuntu odumile",
+      "savoir_pratique": "Ulwazi olusebenzayo",
+      "recommandation_visiteur": "Isincomo",
+      "photo_visiteur": "Isithombe",
+      "recette_culinaire": "Iresiphi yokupheka"
+    },
+    "types_contribution": { "ajout": "Ukwengeza", "modification": "Ukuhlela", "suppression": "Ukususa" }
+  },
+  "recommandations": {
+    "titre_page": "Izincomo zomphelekezeli | AfricanS",
+    "fil": "Izincomo",
+    "titre": "Izincomo zami zomphelekezeli",
+    "intro": "Unconyelwe ukuphelekezela amanye amagumbi e-Afrolang. Yamukela noma wenqabe isiphakamiso ngasinye.",
+    "vide": "Azikho izincomo ezingaboniswa.",
+    "filtres": { "acceptees": "Kwamukelwe", "refusees": "Kwenqatshiwe", "retirees": "Kuhoxisiwe" }
+  }
+}

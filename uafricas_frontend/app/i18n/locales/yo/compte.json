@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Àkọọ́lẹ̀ mi" },
+  "navigation": { "titre": "Àkọọ́lẹ̀ mi", "aria": "Àwọn ojú-ìwé àkọọ́lẹ̀ mi" },
+  "profil": {
+    "titre_page": "Pírófáìlì mi - AfricanS",
+    "voir_profil_public": "Wo pírófáìlì gbangba mi",
+    "changer_photo": "Yí fọ́tò mi padà",
+    "changer_photo_profil": "Yí fọ́tò pírófáìlì mi padà",
+    "membre_depuis": "Ọmọ ẹgbẹ́ láti {date}",
+    "gerer_supports": "Ṣàkóso àwọn ìkànnì mídíà mi ({n})",
+    "proposer": "Dábàá",
+    "informations": { "titre": "Àwọn ìsọfúnni ti ara ẹni" },
+    "localisation": { "titre": "Ibùgbé àti àwọn ohun tí ẹ fẹ́" },
+    "champs": {
+      "prenom": "Orúkọ àkọ́kọ́",
+      "nom": "Orúkọ ìdílé",
+      "email": "Ímeèlì",
+      "telephone": "Fóònù",
+      "genre": "Akọ tàbí abo",
+      "date_naissance": "Ọjọ́ ìbí",
+      "fonction": "Iṣẹ́",
+      "biographie": "Ìtàn ìgbésí ayé",
+      "ville": "Ìlú",
+      "localite": "Àdúgbò",
+      "langue_preferee": "Èdè tí ẹ fẹ́"
+    },
+    "placeholders": {
+      "fonction": "Àpẹẹrẹ: Olùgbéjáde ètò, Olùkọ́…",
+      "biographie": "Ẹ sọ̀rọ̀ nípa ara yín…",
+      "ville": "Àpẹẹrẹ: Abidjan, Dakar…",
+      "localite": "Àpẹẹrẹ: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Ọkùnrin", "femme": "Obìnrin", "non_precise": "A kò sọ" },
+    "langues": { "fr": "Faransé", "en": "Gẹ̀ẹ́sì", "pt": "Potogí", "ar": "Lárúbáwá", "sw": "Swahili" },
+    "etats": { "actif": "Ń ṣiṣẹ́", "bloque": "Ti dí i" },
+    "africonnect": {
+      "trouvable": "Pírófáìlì tí a lè rí",
+      "visible": "Pírófáìlì yín hàn fún ìbáramu",
+      "masque": "Pírófáìlì yín farasin",
+      "actif": "Ń ṣiṣẹ́",
+      "inactif": "Kò ṣiṣẹ́",
+      "parcours": "Ìrìnàjò ayé mi",
+      "entrees": "kò sí àkọsílẹ̀ ìrìnàjò | àkọsílẹ̀ ìrìnàjò {n} | àkọsílẹ̀ ìrìnàjò {n}",
+      "gerer": "Ṣàkóso nínú Africonnect"
+    },
+    "securite": {
+      "titre": "Ààbò àkọọ́lẹ̀",
+      "informations": "Àwọn ìsọfúnni àkọọ́lẹ̀",
+      "email_verifie": "Ímeèlì tí a ti jẹ́rìísí",
+      "date_inscription": "Ọjọ́ ìforúkọsílẹ̀",
+      "derniere_connexion": "Ìwọlé tó kẹ́yìn",
+      "jamais": "Kò tíì sí rí",
+      "etat_compte": "Ipò àkọọ́lẹ̀",
+      "changer_mdp": "Yí ọ̀rọ̀ aṣínà padà",
+      "mdp_actuel": "Ọ̀rọ̀ aṣínà lọ́wọ́lọ́wọ́",
+      "mdp_nouveau": "Ọ̀rọ̀ aṣínà tuntun",
+      "mdp_confirmer": "Jẹ́rìísí ọ̀rọ̀ aṣínà"
+    },
+    "demandes": {
+      "soumettre": "Fi ìbéèrè kan sílẹ̀",
+      "soumettre_nouvelle": "Fi ìbéèrè tuntun sílẹ̀",
+      "en_attente": "Ń dúró de ìfọwọ́sí",
+      "validee": "A ti fọwọ́sí ìbéèrè",
+      "rejetee": "Ti kọ̀ ìbéèrè sílẹ̀",
+      "refusee": "Ti kọ ìbéèrè",
+      "soumis_le": "A fi sílẹ̀ ní {date}",
+      "motif_rejet": "Ìdí ìkọ̀sílẹ̀",
+      "motif_refus": "Ìdí ìkọ̀"
+    },
+    "bibliotheque": {
+      "titre": "Ilé Ìkàwé Ènìyàn",
+      "aucune": "Ẹ kò tíì fi ìbéèrè sílẹ̀ láti darapọ̀ mọ́ Ilé Ìkàwé Ènìyàn.",
+      "fonction_declaree": "Iṣẹ́ tí a kéde",
+      "specialites": "Àwọn àkànṣe ìmọ̀"
+    },
+    "expertise": {
+      "titre": "Ìmọ̀ amòye mi",
+      "aucune": "Ẹ kò tíì fi ìbéèrè sílẹ̀ láti di amòye.",
+      "apporter": "Mú ìmọ̀ amòye mi wá",
+      "voir_fiche": "Wo ìwé amòye mi",
+      "domaine": "Ẹ̀ka",
+      "annees_experience": "Ọdún ìrírí"
+    },
+    "echanges": {
+      "titre": "Àwọn iṣẹ́ àkànṣe pàṣípààrọ̀ mi",
+      "intro": "Ẹ ṣàkóso àwọn ohun èlò ìbéèrè tí ẹ gbà kí ẹ sì yan olùdíje tó kẹ́yìn fún iṣẹ́ àkànṣe kọ̀ọ̀kan."
+    },
+    "evenements": {
+      "titre": "Àwọn ìṣẹ̀lẹ̀ mi",
+      "intro": "Ẹ ṣàkóso àwọn ìṣẹ̀lẹ̀ yín: ṣàtúnṣe, pa rẹ́, wo àwọn tó forúkọsílẹ̀ kí ẹ sì bẹ̀rẹ̀ ìgbóhùnsáfẹ́fẹ́ ní tààrà."
+    },
+    "supports": {
+      "titre": "Àwọn ìkànnì mídíà mi",
+      "invitations": "Àwọn ìpè",
+      "intro": "Àwọn ìkànnì àti ilé iṣẹ́ rédíò tí ẹ ní: ẹ kọ́ ìtò ètò wọn, ẹ ṣèdájọ́ àwọn èrò àti ìbéèrè ìdarí tí ẹ gbà, kí ẹ sì ṣàkóso ẹgbẹ́ yín."
+    },
+    "menu": {
+      "aria": "Àwọn abala àkọọ́lẹ̀ mi",
+      "groupes": { "compte": "Àkọọ́lẹ̀ mi", "demandes": "Àwọn ìbéèrè mi", "anime": "Ohun tí mo ń darí" },
+      "informations": "Àwọn ìsọfúnni",
+      "localisation": "Ibùgbé",
+      "securite": "Ààbò",
+      "bibliotheque": "Ilé ìkàwé",
+      "expertise": "Ìmọ̀ amòye",
+      "africonnect": "Africonnect",
+      "mes_supports": "Àwọn ìkànnì mídíà mi",
+      "mes_evenements": "Àwọn ìṣẹ̀lẹ̀ mi",
+      "mes_echanges": "Àwọn pàṣípààrọ̀ mi",
+      "mes_points": "Àwọn àmì mi"
+    }
+  },
+  "contributions": {
+    "titre_page": "Àwọn ìdásí mi | AfricanS",
+    "titre": "Àwọn ìdásí mi",
+    "sous_titre": "Ẹ tẹ̀lé ipò àwọn àbá yín lórí àwọn ìwé agbègbè Afripulse",
+    "voir_territoires": "Wo àwọn agbègbè",
+    "decouvrir_territoires": "Ṣàwárí àwọn agbègbè",
+    "decompte": "Ìdásí {n} | Ìdásí {n} | Ìdásí {n}",
+    "decompte_filtre": "Ìdásí {n} (tí a ṣẹ́) | Ìdásí {n} (tí a ṣẹ́) | Ìdásí {n} (tí a ṣẹ́)",
+    "vide": "Kò sí ìdásí kankan báyìí",
+    "vide_filtre": "Kò sí ìdásí tó báramu",
+    "vide_aide": "Ẹ mú ìwé agbègbè kan lọ́rọ̀: ìlànà oúnjẹ, ibi, gbajúmọ̀ ènìyàn, ìmọ̀ ìṣe…",
+    "soumise_le": "A fi sílẹ̀ ní {date}",
+    "traitee_le": "A ṣe é ní {date}",
+    "motif": "Ìdí :",
+    "filtres": "Àwọn àṣẹ́",
+    "etat": "Ipò",
+    "type": "Irú",
+    "tous_etats": "Gbogbo ipò",
+    "tous_types": "Gbogbo irú",
+    "comment_titre": "Bí ó ṣe ń ṣiṣẹ́",
+    "comment_texte": "Alábòójútó kan ń ṣàyẹ̀wò àbá kọ̀ọ̀kan kí a tó tẹ̀ ẹ́ jáde. Ìdásí {obsolete} ni àtúnṣe mìíràn sí nǹkan kan náà ti ṣáájú: ẹ tún un dábàá láti inú ìwé náà.",
+    "comment_obsolete": "tó ti di àtijọ́",
+    "etats": {
+      "approuvee": "Ti fọwọ́sí",
+      "refusee": "Ti kọ̀ ọ́",
+      "obsolete": "Ti di àtijọ́",
+      "obsolete_retiree": "Ti di àtijọ́ / ti yọ ọ́"
+    },
+    "types_objet": {
+      "fiche_pays": "Ìwé agbègbè tuntun",
+      "site_touristique": "Ibi ìrìnàjò afẹ́",
+      "secteur_developpement": "Ẹ̀ka àǹfààní",
+      "personnalite_connue": "Gbajúmọ̀ ènìyàn",
+      "savoir_pratique": "Ìmọ̀ ìṣe",
+      "recommandation_visiteur": "Ìmọ̀ràn",
+      "photo_visiteur": "Fọ́tò",
+      "recette_culinaire": "Ìlànà oúnjẹ"
+    },
+    "types_contribution": { "ajout": "Àfikún", "modification": "Àtúnṣe", "suppression": "Píparẹ́" }
+  },
+  "recommandations": {
+    "titre_page": "Àwọn ìṣedúró alábàárìn | AfricanS",
+    "fil": "Àwọn ìṣedúró",
+    "titre": "Àwọn ìṣedúró alábàárìn mi",
+    "intro": "Wọ́n ti ṣedúró yín láti bá àwọn yàrá Afrolang kan rìn. Ẹ gbà tàbí kí ẹ kọ àbá kọ̀ọ̀kan.",
+    "vide": "Kò sí ìṣedúró láti fihàn.",
+    "filtres": { "acceptees": "Tí a gbà", "refusees": "Tí a kọ̀", "retirees": "Tí a yọ kúrò" }
+  }
+}

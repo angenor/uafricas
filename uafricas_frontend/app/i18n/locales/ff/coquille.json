@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Yiylo e lowre fof",
+    "placeholder": "Yiylo e AfricanS...",
+    "aria_terme": "Konngol yiylaangol",
+    "effacer_recherche": "Momtu yiylo",
+    "recentes": "Yiylo ɓurɗo hesɗude",
+    "acces_rapide": "Naatgol yaawngol",
+    "aucun_resultat": "Alaa ko tawaa ngam {terme}",
+    "essayer_autres": "Eto konnguɗi yiylaaɗi goɗɗi",
+    "naviguer": "njillu",
+    "ouvrir": "uddit",
+    "fermer": "uddu",
+    "capitale": "Saare laamu :",
+    "categories": {
+      "evenements": "Kewuuji",
+      "marche": "Luumo Afirik",
+      "bibliotheque": "Suudu defte",
+      "experts": "Annduɓe",
+      "projets": "Porojeeji",
+      "television": "Telee",
+      "radios": "Rajooji",
+      "centres": "Galle Pinal",
+      "formations": "Ekkitinoji",
+      "sabbatiques": "Lonndiral Sabbatik",
+      "opportunites": "Fursaaji Afirik",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "Porfil am",
+    "engagement": "Ɓamtol am",
+    "activites": "Golle am",
+    "amis": "Sehilaaɓe am",
+    "contributions": "Wallitanɗe am",
+    "mes_supports": "Medyaaji am",
+    "invitations_medias": "Noddaangooji medyaa",
+    "propositions_medias": "Medyaaji hollaaɗi",
+    "recommandations": "Wasiyaaji"
+  },
+  "nav": {
+    "fil": "Kabaruuji",
+    "activites": "Golle",
+    "communaute": "Renndo",
+    "application": "Aplikasiyoŋ African",
+    "aria_principale": "Njillu mawngu",
+    "route_non_rattachee": "Laawol ngol jokkondiraaka tawo",
+    "replier": "Taggu aplikasiyoŋuuji {univers}",
+    "deplier": "Yaajnu aplikasiyoŋuuji {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Pinal & innde",
+      "description": "Ndaaree, mawninee ngalu pinal e innde Afirik",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Kisnen ɗemɗe amen"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Reenen pinal amen ɓurɗo moƴƴude"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Ɓamtoɗen Afirik amen"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Ngalton ɗoo e nokkuuji goɗɗi e pinal amen keewngal"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Fursaaji",
+      "description": "Nanngude fursaaji e golloraade goonga ngam ɓamtaare kontinan",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Winndude lekki asko mum"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Tawude neɗɗo mo yiyataa kadi"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Heɓde ganndal ɓurngal toowde"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Rokkude ganndal mum e ballal meere"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Luumo Afirik fof"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Laamu",
+      "description": "Ɓamtude laamu laaɓɗo e jogiiɗo hoore mum e Afirik",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Tabbintinde miijooji waasɗi goonga baɗte Afirik"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Senndude miijooji e laabi baɗte caɗeele ɓamtaare"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Feññinde walla mantude ɗowdi"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Ekkitinol & anndal",
+      "description": "Ekkitaade e ɓeydude ganndal keso ngam kontinan",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Waɗde kewu teddinoowo Afirik e ɓamtaare mayre"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Haalde e suudu defte neɗɗo"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Yamirde Afirikaaɓe e lekkolaaji jangude defte mon"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, ekkitinde e caɗeele ɓurɗe himmude"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Golle & porojeeji",
+      "description": "Teddinde golle e porojeeji ɓamtooji kontinan"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Medyaaji",
+      "description": "Jokkude kabaruuji medyaaji e pinal kontinan Afirik",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "Gimi mon e widewooji baɗte Afirik ina ɓadii mon"
+        },
+        "tele": {
+          "label": "Telee",
+          "description": "Telee e golle ngootaagu e ɓamtaare Afirik"
+        },
+        "radio": {
+          "label": "Rajo",
+          "description": "Rajo e golle ngootaagu e ɓamtaare Afirik"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Fannu : {type}"
+  },
+  "cartes": {
+    "decouvrir": "Ndaar"
+  },
+  "carte_centre": {
+    "programmations": "kewuuji {compte} garooji | kewu {compte} garoowo | kewuuji {compte} garooji"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "On"
+  },
+  "carte_territoire": {
+    "drapeau": "Darnde, {nom}",
+    "contributions": "Wallitannde {n} | Wallitannde {n} | Wallitanɗe {n}"
+  },
+  "modale_decouverte": {
+    "ecran": "Kaɓirgol {i} e nder {total}",
+    "compris": "Mi faamii"
+  },
+  "cours_prive": {
+    "protegee": "Reenaama e konngol sirru",
+    "auteur_inconnu": "Winndiyanke anndaaka",
+    "connexion": "Ina naata…",
+    "ouvrir_salle": "Uddit suudu am",
+    "modifier_code": "Waylu konngol sirru"
+  },
+  "etapes": {
+    "aria": "Taƴre {n} : {titre}",
+    "position": "Taƴre {n} e nder {total}"
+  },
+  "interactions": {
+    "likes": "Mi yiɗi {nb} | Mi yiɗi {nb} | Mi yiɗi {nb}",
+    "commentaires": "Haalaare {nb} | Haalaare {nb} | Haalaaji {nb}",
+    "partages": "Senndugol {nb} | Senndugol {nb} | Senndugol {nb}"
+  },
+  "carte_salle": {
+    "live_en_cours": "Jonta ina waɗa",
+    "non_demarree": "Fuɗɗaaki",
+    "fermee": "Suudu uddaama",
+    "suivre_live": "Jokku jonta",
+    "demarrer": "Fuɗɗo"
+  },
+  "publication": {
+    "compte_verifie": "Konte tabbintinaaɗo"
+  },
+  "signalement": {
+    "motif_requis": "Suɓee sabaabu.",
+    "motif": "Sabaabu habru",
+    "precisions": "Ɓannginol (wonaa waɗɓe)",
+    "precisions_placeholder": "Ko tintini mon, e ɗo ɗum yiyetee."
+  },
+  "partage": {
+    "succes_texte": "Senndugol mon ina hollee jooni e hello Bayyinaaje.",
+    "copie_impossible": "Natte jokkol waawaaka.",
+    "legende_trop_longue": "Firo natal fotaani ɓurde alkule {max}.",
+    "succes_titre": "Senndaama",
+    "ailleurs": "Senndu e nokku goɗɗo",
+    "connexion_mur": "{lien} ngam senndude ko nder oo e kuuɓal renndo kadi.",
+    "connectez_vous": "Naatee",
+    "legende": "Firo natal (wonaa waɗɓe)",
+    "legende_placeholder": "Ɓeydee konngol ngam jokkidde senndugol ngol…",
+    "en_cours": "Ina senndee…"
+  },
+  "composeur": {
+    "titre": "Africanité keso",
+    "sous_titre": "Sehilaaɓe mon ina njiya ɗum waktuuji {heures}, caggal ɗuum ina majja.",
+    "forme": "No Africanité ndee wayi",
+    "texte": "Binndi",
+    "image": "Natal",
+    "apercu_vide": "Binndi mon ina hollee ɗoo",
+    "texte_placeholder": "Konnguɗi seeɗa…",
+    "caracteres": "alkule {n} / {max}",
+    "couleur_fond": "Nooneeje laawol",
+    "couleur": "Nooneeje {c}",
+    "choisir_image": "Suɓo natal",
+    "choisir_video": "Suɓo widewo ɓadiiɗo",
+    "taille_mo": "{taille} Mo",
+    "video_aide": "Widewo ɓadiiɗo, 15 Mo ɓurɗo toownude. Lowre ndee ƴeggitataa hay huunde.",
+    "legende": "Firo natal",
+    "facultative": "Wonaa waɗɓe",
+    "publication": "Ina bayyinee…",
+    "trop_long": "Binndi ɓurii juutde (alkule {n}, {max} ɓurɗe toownude)."
+  },
+  "visionneuse": {
+    "aria": "Africanités {nom}",
+    "il_y_a_minutes": "minti {n} ɓennii"
+  },
+  "barre": {
+    "rechercher": "Yiylo e AfricanS",
+    "rechercher_placeholder": "Yiylo e AfricanS…",
+    "mon_compte": "Konte am",
+    "decouvrir": "Ndaar AfricanS",
+    "administration": "Toppitagol lowre"
+  },
+  "lateral": {
+    "attout": {
+      "label": "APLIKASIYOŊUUJI",
+      "description": "Aplikasiyoŋuuji lowre AfricanS fof",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Taalli e taarihaaji aadaaji"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Ekkitee ɗemɗe kontinan"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Kewuuji e kawrite jonta"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Lonndiral pinal Afirik-diaspora"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Luumo Afirik fof"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Annduɓe e wasiyankooɓe diaspora"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Golle e fursaaji"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Porogaramuuji lonndiral sabbatik"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Kuuje dijitaal e teknoloojiiji"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Ekkitaade e ɓeydude ganndal keso"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Laamu laaɓɗo e jogiiɗo hoore mum"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Medyaaji e kabaruuji kontinan"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Kesɗitinaaji e startup Afirik"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Tawee banndiraaɓe mon ɓe njiyataa kadi"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Njillee e lekki asko mon"
+        }
+      }
+    },
+    "engager": {
+      "label": "MI ƁAMTOO",
+      "description": "Golloree goonga ngam ɓamtaare kontinan",
+      "liens": {
+        "devenir_expert": {
+          "label": "Rokku ganndal am",
+          "description": "Senndee ganndal mon e kontinan"
+        },
+        "financer_projet": {
+          "label": "Wallu porojee e kaalis",
+          "description": "Wallee golle ɗe njeñtudi mum ina ngaartaa"
+        },
+        "partager_innovation": {
+          "label": "Senndu kesɗitinal",
+          "description": "Anndinee miijooji mon keyri"
+        },
+        "devenir_partenaire": {
+          "label": "Laato kawtiiɗo",
+          "description": "Tawtee ceŋol kawtiiɓe amen"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "CEŊOL",
+      "description": "Jokkondiree e yimɓe ganndal e fursaaji",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Tawu porfil",
+          "description": "Yiylee e nder terɓe"
+        },
+        "experts": {
+          "label": "Heɓ ganndal",
+          "description": "Tawee ganndo mo njiɗon"
+        },
+        "marche_africain": {
+          "label": "Fursaaji",
+          "description": "Ndaaree ko woodi fof"
+        }
+      }
+    },
+    "fermer": "Uddu doosɗe kombi",
+    "ouvrir": "Uddit doosɗe kombi",
+    "soumettre_alt": "Neldu porojee",
+    "soumettre": "NELDU POROJEE"
+  },
+  "pied": {
+    "logo_alt": "Logo AfricanS",
+    "slogan": "Afirik, Ngenndi wootiri ngam ɓamtaare duumiinde.",
+    "liens_rapides": "Jokke yaawɗe",
+    "reseau": "AfricanS e {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "Golle amen",
+    "gouvernance": "Laamu",
+    "partenaires": "Kawtiiɓe amen",
+    "faq": "FAQ",
+    "contact": "Jokkondiree e amen",
+    "devenir_partenaire": "Laato Kawtiiɗo"
+  },
+  "notifications": {
+    "titre": "Tintine",
+    "tout_lu": "Maandin fof no jangaaɗi",
+    "aucune": "Alaa tintinol",
+    "voir_toutes": "Ndaar tintine fof"
+  },
+  "navbar": {
+    "mes_points": "Keɓe am",
+    "ouvrir_menu": "Uddit doosɗe",
+    "rechercher_raccourci": "Yiylo (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Galle",
+    "about": "Baɗte amen",
+    "login": "Naatgol",
+    "register": "Winditagol",
+    "dashboard": "Kaayit toppitagol",
+    "projets": "Porojeeji",
+    "universite": "Duɗal mawngal",
+    "inuda": "INUDA",
+    "facultes": "Fakulteeji",
+    "formations": "Ekkitinoji",
+    "mon_espace": "Nokku am",
+    "gouvernance": "Laamu",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Cuuɗi defte",
+    "actions": "Golle",
+    "medias": "Medyaaji",
+    "radios": "Rajooji",
+    "radio": "Rajo",
+    "africans": "Africans",
+    "nationales": "Leydi",
+    "tele": "Telee",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Lonndiral Sabbatik",
+    "opportunite_afrique": "Fursaaji e Afirik",
+    "africain_afro_americain": "Afrocult",
+    "site": "Galle Pinal",
+    "programmation": "Porogaram",
+    "centres": "Galle pinal",
+    "programmations": "Porogaram",
+    "experts": "Annduɓe",
+    "marche_africain": "Luumo Afirik",
+    "financer_projet": "Wallu Porojee e Kaalis",
+    "soumettre_projet": "Neldu Porojee",
+    "evenements": "Kewuuji",
+    "forums": "Fooromuuji",
+    "codi_moi": "Codi-Moi",
+    "liste": "Doggol",
+    "promotion_valeur": "Ɓamtugol Ngalu",
+    "devenir_partenaire": "Laato Kawtiiɗo",
+    "a_propos": "Baɗte amen",
+    "mission": "Golle amen",
+    "partenaires": "Kawtiiɓe amen",
+    "faq": "FAQ",
+    "contact": "Jokkondiral",
+    "aria": "Laawol njillu"
+  },
+  "pdf": {
+    "titre": "Ndaargol kaayit",
+    "page_precedente": "Hello ɓaawo",
+    "page_suivante": "Hello yeeso",
+    "page": "Hello"
+  },
+  "texte_repliable": {
+    "voir_moins": "ndaar ko ustii",
+    "voir_plus": "ndaar ko ɓeydi"
+  },
+  "carte_afrique": {
+    "bulle": "miijooji {n} · dobu ngam ndaarde | miijooji {n} · dobu ngam ndaarde",
+    "aucun_avis": "Alaa miijo"
+  },
+  "editeur": {
+    "placeholder": "Fuɗɗee winndude ko nder mon..."
+  }
+}

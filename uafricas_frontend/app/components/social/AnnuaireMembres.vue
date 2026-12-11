@@ -133,7 +133,7 @@ const pageSuivante = (): void => {
           v-model="recherche"
           type="search"
           :placeholder="t('social.annuaire.rechercher_placeholder')"
-          class="w-full pl-8 pr-3 py-2 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:border-custom-chocolat focus:outline-none transition"
+          class="w-full ps-8 pe-3 py-2 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:border-custom-chocolat focus:outline-none transition"
         >
       </div>
     </div>
@@ -258,7 +258,7 @@ const pageSuivante = (): void => {
             <p class="font-semibold text-gray-800 text-sm truncate">{{ m.prenom }} {{ m.nom }}</p>
             <p v-if="m.fonction" class="text-xs text-gray-500 truncate">{{ m.fonction }}</p>
             <p v-else-if="localisation(m)" class="text-xs text-gray-400 truncate">
-              <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />{{ localisation(m) }}
+              <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />{{ localisation(m) }}
             </p>
           </NuxtLink>
 

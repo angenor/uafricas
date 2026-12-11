@@ -12,7 +12,7 @@
       />
     </div>
     <span
-      class="w-10 shrink-0 text-right text-[14px]/[1.4] font-bold tabular-nums"
+      class="w-10 shrink-0 text-end text-[14px]/[1.4] font-bold tabular-nums"
       :class="urgent ? 'text-af-live' : 'text-af-encre'"
     >{{ t('jeu.minuteur.secondes', { n: secondes }) }}</span>
   </div>

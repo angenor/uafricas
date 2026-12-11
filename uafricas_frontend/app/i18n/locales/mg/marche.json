@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Sokajy rehetra",
+    "agriculture": "Fambolena",
+    "informatique": "Informatika",
+    "immobilier": "Trano sy tany",
+    "voitures": "Fiara",
+    "electronique": "Elektronika",
+    "formation": "Fiofanana"
+  },
+  "types": {
+    "vente": "Fivarotana",
+    "troc": "Fifanakalozana",
+    "don": "Fanomezana",
+    "association": "Fikambanana",
+    "opportunite": "Fahafahana",
+    "opportunite_investissement": "Fahafahana hampiasa vola"
+  },
+  "devises": {
+    "xof": "Franc CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dolara amerikanina"
+  },
+  "conditions": {
+    "neuf": "Vaovao",
+    "occasion": "Efa niasa",
+    "reconditionne": "Nohavaozina",
+    "non_applicable": "Tsy mihatra"
+  },
+  "prix": {
+    "gratuit": "Maimaim-poana"
+  },
+  "erreurs": {
+    "chargement_annonces": "Hadisoana teo am-pakana ireo filazana",
+    "reseau": "Hadisoana amin'ny tambajotra",
+    "annonce_introuvable": "Tsy hita ny filazana",
+    "creation_impossible": "Tsy afaka mamorona",
+    "publication": "Hadisoana teo am-pamoahana",
+    "envoi_impossible": "Tsy afaka mandefa",
+    "contact_auteur": "Tsy afaka mifandray amin'ny mpanoratra",
+    "chargement_impossible": "Tsy afaka maka",
+    "chargement_mes_annonces": "Hadisoana teo am-pakana ireo filazanao",
+    "modification_impossible": "Tsy afaka manova",
+    "modification": "Hadisoana teo am-panovana",
+    "action_impossible": "Tsy azo atao ny asa",
+    "conclure": "Tsy afaka manamarika ho vita",
+    "suppression_impossible": "Tsy afaka mamafa",
+    "supprimer": "Tsy afaka mamafa",
+    "retirer_photo": "Tsy afaka manala ny sary",
+    "ajouter_favori": "Tsy afaka manampy amin'ny ankafiziko",
+    "retirer_favori": "Tsy afaka manala amin'ny ankafiziko",
+    "chargement_favoris": "Hadisoana teo am-pakana ireo ankafizinao"
+  },
+  "carte": {
+    "quantite_min": "Farafahakeliny {n}"
+  },
+  "fil": {
+    "publie": "Navoaka {quand}",
+    "bandeau": "{type} ao amin'ny Afromarket",
+    "voir_annonce": "Hijery ny filazana",
+    "un_membre": "Mpikambana iray",
+    "action": "namoaka filazana",
+    "sans_contrepartie": "Tsy misy takalo ara-bola"
+  },
+  "favori": {
+    "retirer": "Hanala amin'ny ankafiziko",
+    "ajouter": "Hanampy amin'ny ankafiziko",
+    "en_favori": "Ao amin'ny ankafiziko"
+  },
+  "filtres": {
+    "titre": "Sivana",
+    "type_echange": "Karazana fifanakalozana",
+    "fourchette_prix_fcfa": "Elanelam-bidy (FCFA)",
+    "min": "Kely indrindra",
+    "max": "Ambony indrindra",
+    "trier_par": "Handahatra araka",
+    "tri_recent": "Vao indrindra",
+    "tri_prix_asc": "Vidiny miakatra",
+    "tri_prix_desc": "Vidiny midina",
+    "reinitialiser": "Hamerina amin'ny laoniny ny sivana"
+  },
+  "hero": {
+    "titre_debut": "Tsena",
+    "titre_fin": "Afrikanina",
+    "sous_titre": "Hitady harena manerana an'i Afrika. Mividiana, mivarotra, mifanakalo.",
+    "recherche_placeholder": "Hikaroka filazana…",
+    "publier": "Hamoaka filazana",
+    "annonces": "Filazana"
+  },
+  "decouverte": {
+    "sous_titre": "Ny tsenan'i Afrika sy ireo zanany any ivelany"
+  },
+  "presentation": {
+    "titre": "Tsena afrikanina",
+    "sous_titre": "Ny tsena iombonan'i Afrika sy ireo zanany any ivelany",
+    "intro_nom": "Ny Tsena afrikanina",
+    "intro": "{nom} dia tsena an-tserasera ahafahan'i Afrika, ireo zanany any ivelany ary ireo vondrom-piarahamonina taranaka afrikanina {actions}. Amin'ny fampifandraisana mivantana ireo mpamokatra, ireo orinasa madinika sy ireo mpividy, dia mampandeha ny varotra ao anatin'ny kaontinanta sy amin'ny sisa amin'izao tontolo izao izy, ary mampiseho ireo vokatra, fahaiza-manao ary marika avy aty aminay.",
+    "intro_actions": "mividy, mivarotra, mifanakalo ary mifanampy",
+    "ce_que_vous_pouvez_faire": "Izay azonao atao ao",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Mivarotra vokatra sy tolotra",
+        "texte": "Asehoy izay amboarinao na atolotrao, ary tratrarina ny vondrom-piarahamonina manontolo."
+      },
+      "echanger": {
+        "titre": "Mifanakalo",
+        "texte": "Mifanakalo entana eo amin'ny mpikambana, tsy voatery mampiasa vola."
+      },
+      "donner": {
+        "titre": "Manome sy mandray",
+        "texte": "Manomeza entana na loharanon-karena, na hitady ny fanampiana ilainao."
+      },
+      "opportunites": {
+        "titre": "Manararaotra fahafahana",
+        "texte": "Hitady raharaham-barotra sy manorina fiaraha-miasa manerana ny kaontinanta."
+      }
+    },
+    "outils_titre": "Ireo fitaovana omena anao",
+    "outils": {
+      "marche_dedie": "Tsena natokana",
+      "catalogue": "Katalaogin'ny vokatra amin'ny antsipiriany",
+      "messagerie": "Fifandefasana hafatra tafiditra"
+    },
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hampitombo ny varotra eo amin'i Afrika sy ireo zanany any ivelany, hanome lanja ny fahaiza-manaon'ny kaontinanta, ary hanohana ireo orinasa madinika sy mpandraharaha eo an-toerana.",
+    "compris": "Azoko"
+  },
+  "form": {
+    "type_annonce": "Karazana filazana",
+    "titre_placeholder": "Ohatra: Bisikileta an-tendrombohitra mbola tsara",
+    "description_placeholder": "Hazavao ny entana, ny toetrany, ny antsipiriany ilaina…",
+    "categorie": "Sokajy",
+    "choisir_categorie": "Misafidiana sokajy",
+    "etat_article": "Toetry ny entana",
+    "secteur": "Sehatra iasana",
+    "facultatif": "tsy voatery",
+    "aucun_secteur": "Tsy misy sehatra",
+    "secteur_autre": "Hafa (lazao)…",
+    "preciser_secteur": "Lazao ny sehatra",
+    "secteur_placeholder": "Ohatra: Harena an-kibon'ny tany, Fizahan-tany…",
+    "prix": "Vidiny",
+    "devise": "Vola",
+    "prix_negociable": "Azo ifampiraharahana ny vidiny",
+    "ville": "Tanàna",
+    "ville_placeholder": "Ohatra: Dakar",
+    "adresse_facultative": "Adiresy (tsy voatery)",
+    "adresse_placeholder": "Fokontany, toerana fanondroana…",
+    "quantite": "Isa misy",
+    "territoires_cibles": "Faritra kendrena",
+    "afrique": "Afrika",
+    "hors_afrique": "Ivelan'i Afrika",
+    "tout_deselectionner": "Hanala ny safidy rehetra",
+    "toute_afrique": "Afrika manontolo",
+    "tout_hors_afrique": "Ivelan'i Afrika rehetra",
+    "photos_actuelles": "Sary ankehitriny",
+    "principale": "Fototra",
+    "ajouter_photos": "Hanampy sary",
+    "photos": "Sary",
+    "photos_aide": "(JPEG/PNG/WebP, 3 Mo farafahabetsany, {n} raha atambatra)",
+    "apercu": "topimaso",
+    "publiez_en_tant_que": "Mamoaka ho",
+    "nom_propre": "Amin'ny anarako manokana",
+    "nom_propre_aide": "Aseho rehefa angatahina ny fifandraisana",
+    "entreprise": "Amin'ny anaran'ny orinasa",
+    "entreprise_aide": "Aseho ampahibemaso ny fifandraisana",
+    "nom_entreprise": "Anaran'ny orinasa",
+    "nom_entreprise_placeholder": "Ohatra: Sahel Distribution SARL",
+    "telephone": "Finday",
+    "email": "Mailaka",
+    "email_placeholder": "contact{'@'}entreprise.com",
+    "adresse": "Adiresy",
+    "adresse_entreprise_placeholder": "Adiresin'ny orinasa",
+    "site_web": "Tranonkala na pejy amin'ny tambajotra sosialy",
+    "etapes": {
+      "annonce": "Ny filazana",
+      "prix_lieu": "Vidiny sy toerana",
+      "photos": "Sary",
+      "vous": "Ianao"
+    },
+    "erreurs": {
+      "format": "Endrika tsy nahazoan-dalana: {nom} (JPEG, PNG na WebP ihany).",
+      "taille": "Lehibe loatra ny sary: {nom} (3 Mo farafahabetsany).",
+      "max_photos": "Sary {n} farafahabetsany isaky ny filazana.",
+      "retirer_photo": "Tsy afaka manala ny sary.",
+      "titre_court": "Tsy maintsy misy litera 3 farafahakeliny ny lohateny.",
+      "description_courte": "Tsy maintsy misy litera 10 farafahakeliny ny famaritana.",
+      "categorie": "Azafady, misafidiana sokajy.",
+      "prix": "Ilaina ny vidiny mihoatra ny 0 ho an'ny fivarotana.",
+      "photo_requise": "Ilaina ny sary iray farafahakeliny.",
+      "nom_entreprise": "Ilaina ny anaran'ny orinasa.",
+      "lien": "Tsy maintsy manomboka amin'ny http:// na https:// ny rohy.",
+      "generique": "Nisy hadisoana nitranga."
+    }
+  },
+  "pagination": "Pejy {page} / {total}",
+  "modale_sous_titre": "Fivarotana, fifanakalozana, fanomezana na fahafahana hampiasa vola",
+  "etats": {
+    "publiee": "Navoaka",
+    "conclue": "Vita",
+    "suspendue": "Naato",
+    "expiree": "Lany daty",
+    "brouillon": "Drafitra",
+    "en_attente": "Miandry",
+    "supprimee": "Voafafa"
+  },
+  "favoris": {
+    "titre": "Ny ankafiziko",
+    "sous_titre": "Ireo filazana ao amin'ny Afromarket notahirizinao.",
+    "vide_titre": "Tsy misy ankafizina",
+    "vide_texte": "Tetezo ny tsena ary ampio amin'ny ankafizinao ireo filazana.",
+    "explorer": "Hitety ny tsena",
+    "titre_page": "Ny ankafiziko - Tsena afrikanina - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Ny filazako",
+    "sous_titre": "Tantano ny filazanao: hanova, hanamarika ho vita na hamafa.",
+    "vide_titre": "Tsy misy filazana",
+    "vide_texte": "Avoahy ny filazanao voalohany ao amin'ny Tsena afrikanina.",
+    "marquer_conclue": "Hanamarika ho vita",
+    "modifier_titre": "Hanova ny filazana",
+    "titre_page": "Ny filazako - Tsena afrikanina - AfricanS",
+    "confirmer_conclure": "Hanamarika ity filazana ity ho vita? Tsy ho hita ampahibemaso intsony izy.",
+    "confirmer_supprimer": "Hamafa tanteraka ity filazana ity?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Tsena panafrikanina | AfricanS",
+    "meta_description": "Filazana fivarotana, fifanakalozana ary fanomezana manerana an'i Afrika: fambolena, informatika, trano sy tany ary maro hafa.",
+    "tri_recentes": "Vao indrindra",
+    "sous_titre": "Mividy, mivarotra, mifanakalo ary mifanampy manerana ny kaontinanta",
+    "aide": "Inona no atao hoe Afromarket?",
+    "rechercher": "Hikaroka filazana",
+    "recherche_placeholder": "Vokatra, tolotra, teny fanalahidy…",
+    "annonces_mot": "filazana | filazana | filazana",
+    "filtres_actifs": "tsy misy sivana | sivana {n} | sivana {n}",
+    "erreur_chargement": "Tsy afaka maka ireo filazana",
+    "page_precedente": "Pejy teo aloha",
+    "page_suivante": "Pejy manaraka",
+    "vide_titre": "Tsy nisy filazana hita",
+    "vide_texte": "Andramo ovaina ny sivanao, na avoahy ny filazana voalohany.",
+    "fourchette_prix": "Elanelam-bidy",
+    "mon_espace": "Ny toerako"
+  },
+  "detail": {
+    "annonce": "Filazana",
+    "introuvable": "Tsy hita ny filazana",
+    "introuvable_texte": "Mety ho nesorin'ny mpanoratra azy izy.",
+    "retour": "Hiverina amin'ireo filazana",
+    "publie_le": "Navoaka tamin'ny {date}",
+    "quantite_min": "Isa farafahakeliny: {n}",
+    "coordonnees": "Fifandraisana amin'ny mpanao filazana",
+    "site_web": "Tranonkala / tambajotra sosialy",
+    "annonceur": "Mpanao filazana",
+    "actions": "Asa",
+    "votre_annonce": "Filazanao ity.",
+    "gerer": "Hitantana ny filazako",
+    "contacter_auteur": "Hifandray amin'ny mpanoratra",
+    "connexion_requise": "Midira mba hifandraisana amin'ny mpanoratra ity filazana ity.",
+    "contacter_annonceur": "Hifandray amin'ny mpanao filazana",
+    "votre_message": "Ny hafatrao",
+    "message_placeholder": "Manao ahoana, liana amin'ny filazanao aho…",
+    "non_specifie": "Tsy voalaza",
+    "message_requis": "Azafady, manorata hafatra.",
+    "erreur_contact": "Tsy afaka mifandray amin'ny mpanoratra.",
+    "titre_page": "{titre} - Tsena afrikanina - AfricanS",
+    "badges": {
+      "telephone": "Finday",
+      "telephone_valide": "Laharana finday voamarina tamin'ny OTP",
+      "telephone_invalide": "Laharana finday tsy voamarina",
+      "identite": "Mombamomba",
+      "identite_valide": "Karapanondro voamarina",
+      "identite_invalide": "Karapanondro tsy voamarina",
+      "compte": "Kaonty voamarina",
+      "compte_valide": "Kaonty nohamarinin'ny fitantanana",
+      "compte_invalide": "Kaonty tsy nohamarinin'ny fitantanana"
+    }
+  }
+}

@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Ezali na ntango oyo eyebani te",
+    "quotidienne": "Mokolo na mokolo",
+    "hebdomadaire": "Poso na poso",
+    "mensuelle": "Sanza na sanza"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Ntango moko te elakisami : liyebisi moko te ya ntango.",
+    "quotidienne": "Eteni moko ezelami mokolo na mokolo, liyebisi ngonga 6 liboso ya ntango ekoka.",
+    "hebdomadaire": "Eteni moko ezelami poso na poso, liyebisi ngonga 48 liboso ya ntango ekoka.",
+    "mensuelle": "Eteni moko ezelami sanza na sanza, liyebisi mikolo 7 liboso ya ntango ekoka."
+  },
+  "etat_episode": {
+    "brouillon": "Ebandeli ya likomi",
+    "en_attente": "Ezali kozela bondimi",
+    "publie": "Epanzami",
+    "rejete": "Eboyami",
+    "suspendu": "Etelemisami",
+    "supprime": "Elongolami"
+  },
+  "role_detenteur": {
+    "proprietaire": "Nkolo",
+    "co_detenteur": "Nkolo elongo",
+    "programmateur": "Mobongisi manaka"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Makoki nyonso, mpe kobyanga to kolongola bankolo mosusu.",
+    "co_detenteur": "Kobongola fiche, kokamba makambo mpe kobongisa manaka.",
+    "programmateur": "Kobongisa manaka ya emisio, kaka yango."
+  },
+  "statut_invitation": {
+    "en_attente": "Ezali kozela eyano",
+    "acceptee": "Endimami",
+    "refusee": "Eboyami",
+    "expiree": "Ntango esili"
+  },
+  "niveau_alerte": {
+    "approche": "Ntango ekomi pene",
+    "depassee": "Ntango eleki",
+    "aucun_episode": "Eteni moko te epanzami"
+  },
+  "jour_semaine": {
+    "dimanche": "Lomingo",
+    "lundi": "Mokolo ya yambo",
+    "mardi": "Mokolo ya mibale",
+    "mercredi": "Mokolo ya misato",
+    "jeudi": "Mokolo ya minei",
+    "vendredi": "Mokolo ya mitano",
+    "samedi": "Mpɔsɔ"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Shene ya televizio",
+    "radio": "Radio",
+    "journaliste": "Mosakoli sango",
+    "communicateur": "Mosakoli",
+    "createur_contenu": "Mosali makambo ya media",
+    "influenceur": "Influenceur",
+    "realisateur": "Mosali filme",
+    "producteur": "Mobimisi",
+    "autre": "Mosusu"
+  },
+  "type_objet": {
+    "chaine_tv": "Shene ya televizio",
+    "station_radio": "Radio",
+    "emission_tele": "Emisio ya televizio",
+    "emission_radio": "Emisio ya radio",
+    "episode_tele": "Eteni ya televizio",
+    "episode_radio": "Eteni ya radio",
+    "animation_programme": "Bosenga ya kokamba emisio",
+    "idee_contenu": "Likanisi ya likambo"
+  },
+  "statut_proposition": {
+    "en_attente": "Ezali kozela bondimi",
+    "validee": "Endimami mpe epanzami",
+    "rejetee": "Eboyami",
+    "retiree": "Elongolami"
+  },
+  "motif_signalement": {
+    "violence": "Kotinda bato na mobulu",
+    "racisme": "Koyina bato mpo na langi to ekolo",
+    "discrimination": "Bokeseni ya bato",
+    "mauvaise_gouvernance": "Kokumisa boyangeli ya mabe",
+    "corruption": "Kokumisa kolya mbongo ya bato",
+    "droits_auteur": "Kopanza na ndingisa te (makoki ya mokeli)",
+    "autre": "Mosusu"
+  },
+  "type_media_article": {
+    "chaine_tv": "shene moko ya televizio",
+    "station_radio": "radio moko",
+    "emission_tele": "emisio moko ya televizio",
+    "emission_radio": "emisio moko ya radio",
+    "episode_tele": "eteni moko ya televizio",
+    "episode_radio": "eteni moko ya radio"
+  },
+  "type_station": {
+    "Nationales": "Ya bikolo",
+    "Local": "Ya mboka",
+    "International": "Ya mokili mobimba"
+  },
+  "couverture": {
+    "toute_afrique": "Afrika mobimba",
+    "territoires": "etuka moko te | etuka {n} | bituka {n}"
+  },
+  "nav": {
+    "tele": "Televizio",
+    "radio": "Radio",
+    "international": "Mokili mobimba",
+    "thematiques": "Mitindo",
+    "territoires": "Bituka",
+    "regles_contenu": "Mibeko ya makambo",
+    "radios": "Baradio",
+    "medias": "Media",
+    "television": "Televizio",
+    "mon_compte": "Kɔnti na ngai"
+  },
+  "page_tele": {
+    "meta_titre": "Televizio ya Afrika | AfricanS",
+    "meta_description": "Botala batelevizio ya Afrika : emisio moko ya liboso na ekrani mobimba, na nsima eteni moko mpo na shene moko na moko elongo na makambo na yango.",
+    "proposer_contenu": "Kopendekisa likambo",
+    "titre": "Batelevizio na biso ya Afrika",
+    "sous_titre": "Molongo moko mpo na shene moko : emisio na yango etalamaka na ngambo, lokola katalogi.",
+    "c_est_quoi": "Africans Télé ezali nini?"
+  },
+  "page_tele_international": {
+    "meta_description": "Bashene oyo Africans ebimisaka, na nzela ya mitindo ya emisio.",
+    "description": "Bashene oyo Africans ebimisaka. Bopona mitindo moko to mingi mpo na kopona malamu.",
+    "toutes_lignes": "Mitindo nyonso",
+    "vide": "Shene moko te ya Africans ezali na mitindo oyo",
+    "vide_conseil": "Bomeka kopona mosusu, to mitindo nyonso."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Na direct | Africans Télé",
+    "meta_description": "Batelevizio ya Afrika oyo ezali kolekisa sikoyo.",
+    "description": "Bashene oyo ezali kolekisa sikoyo, engebene manaka na yango.",
+    "vide": "Shene moko te ezali kolekisa sikoyo",
+    "vide_conseil": "Bozonga na nsima, to botala bashene nyonso.",
+    "toutes_chaines": "Bashene nyonso"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Batelevizio ya Afrika na mitindo : bonkoko, masano ya nzoto, sango…",
+    "description": "Bashene nyonso, ata bauti wapi, etandami na mitindo. Bopona moko to mingi.",
+    "toutes": "Mitindo nyonso",
+    "vide": "Shene moko te elakisi mitindo oyo",
+    "vide_conseil": "Bomeka kopona mosusu, to mitindo nyonso."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Batelevizio na etuka | AfricanS",
+    "meta_description": "Batelevizio ya Afrika na etuka oyo ekomaka.",
+    "description": "Bashene engebene etuka oyo ekomaka. Bashene ya kontina mobimba emonanaka na etuka moko na moko.",
+    "tous": "Bituka nyonso",
+    "continentales": "shene moko te ya kontina | shene {n} ya kontina, oyo etangami te likolo, ebakisami na etuka moko na moko. | bashene {n} ya kontina, oyo etangami te likolo, ebakisami na etuka moko na moko.",
+    "vide": "Shene moko te ekomaka na etuka oyo",
+    "vide_conseil": "Bomeka etuka mosusu."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood : Baradio & Batelevizio ya Afrika | AfricanS",
+    "sous_titre": "Botala baradio mpe batelevizio ya Afrika oyo tosangisi",
+    "slogan": "Bantena mibale, kontina moko",
+    "explorer": "Kotala",
+    "cartes": {
+      "tele": {
+        "titre": "Televizio ya Afrika",
+        "description": "Botala bashene ya televizio ya Afrika na direct. Makambo ya sika, bisengo mpe bonkoko pene na bino.",
+        "badge": "Televizio"
+      },
+      "radio": {
+        "titre": "Baradio ya Afrika",
+        "description": "Boyoka baradio ya Afrika oyo eleki malamu na streaming. Miziki, sango mpe emisio ndenge na ndenge 24h/24.",
+        "badge": "Radio"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Kobanda lisusu kotala",
+    "mettre_en_pause": "Kotelemisa mwa moke",
+    "reprendre": "Kobanda lisusu",
+    "pause": "Kotelema",
+    "retablir_son": "Kozongisa makelele",
+    "couper_son": "Kokata makelele",
+    "lecteur_video": "Molaki video",
+    "lecteur_audio": "Molaki audio",
+    "erreur_video": "Video oyo ekoki kolekisama te.",
+    "erreur_contenu": "Likambo oyo ekoki kolekisama te.",
+    "service_illisible": "Likambo oyo ebombami na site oyo tokoki kolekisa awa te.",
+    "aucun_media": "Media moko te ekangami na likambo oyo.",
+    "ouvrir_source": "Kofungola esika euti",
+    "lecture_impossible": "ekoki kolekisama te",
+    "position": "Esika ya botali",
+    "volume": "Makelele",
+    "fermer": "Kokanga molaki"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Emisio moko te ezali naino kolekisama",
+    "vide_conseil": "Makambo ekomonana awa soki kaka epanzami.",
+    "a_la_une": "Ya liboso"
+  },
+  "barre_filtres_tele": {
+    "aria": "Kotala bashene"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "shene {n} | shene {n} | bashene {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Nyonso"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Shene moko te epanzami naino",
+    "vide_conseil": "Bozonga noki : bashene ezali koya.",
+    "voir_plus": "Komona bashene mingi"
+  },
+  "episodes": "eteni moko te | eteni {n} | biteni {n}",
+  "programmes": "emisio moko te | emisio {n} | baemisio {n}",
+  "actions": {
+    "proposer_idee": "Kopendekisa likanisi",
+    "demander_animer": "Kosenga kokamba",
+    "contacter": "Kokutana"
+  },
+  "section_chaine": {
+    "programmes": "emisio moko te | emisio {n} | baemisio {n}",
+    "vous_etes_role": "Bozali {role} ya shene oyo",
+    "gerer_ma_chaine": "Kokamba shene na ngai",
+    "gerer": "Kokamba",
+    "explorer_chaine": "Kotala shene",
+    "voir_tous_programmes": "Komona baemisio {n}",
+    "aucun_programme": "Shene oyo eyebisi naino emisio moko te.",
+    "a_propos": "Na ntina na shene"
+  },
+  "rangee_contenus": {
+    "precedents": "Makambo oyo eleki",
+    "suivants": "Makambo oyo elandi"
+  },
+  "carte_contenu": {
+    "lire": "Kotala {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Emisio",
+    "en_ce_moment": "Sikoyo",
+    "rediffusion": "Kolekisa lisusu",
+    "a_suivre": "Oyo ekoya",
+    "a_heure": "na {heure}"
+  },
+  "media_filters": {
+    "type": "Lolenge",
+    "genre": "Motindo",
+    "par_type": "Kopona na lolenge ya emisio",
+    "par_territoire": "Kopona na etuka",
+    "tous_territoires": "Bituka nyonso",
+    "par_genre": "Kopona na motindo",
+    "tous_genres": "Mitindo nyonso"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Oyo bokoki kosala kuna",
+    "outils": "Bisaleli oyo ezali mpo na bino",
+    "objectif": "Mokano na biso",
+    "objectif_texte": "Kopesa motuya na bomoto, bonkoko mpe malonga ya Afrika, koyebisa mpe kolimbola makambo minene, mpe koyebisa mabongisi ya bokoli mpe ya mosala elongo na kontina mobimba.",
+    "compris": "Nasosoli"
+  },
+  "presentation_tele": {
+    "sous_titre": "Kotala Afrika na bililingi",
+    "intro": "Afrika ezali komilobela mpe komifimba. {marque} esangisi batelevizio mpe baemisio ya Afrika, kobanda na documentaire kino na ntembe, kobanda na chronique kino na magazine, mpo na kotala mpe kongenga bonkoko, bokoli, makambo ya sika mpe {unite}.",
+    "unite": "bomoko ya kontina",
+    "regarder_titre": "Kotala baemisio",
+    "regarder_texte": "Baemisio ya mitindo, ntembe, documentaires mpe chroniques ya kotala ntango nyonso.",
+    "explorer_titre": "Kotala batelevizio ya Afrika",
+    "explorer_texte": "Botala batelevizio na etuka mpe na lolenge, mpe bolanda emisio ya liboso ya shene moko na moko.",
+    "outil_streaming": "Streaming ya video",
+    "outil_grille": "Manaka ya baemisio",
+    "outil_une": "Emisio ya liboso",
+    "outil_filtres": "Kopona na etuka & lolenge"
+  },
+  "stations": "radio moko te | radio {n} | baradio {n}",
+  "autres_medias": {
+    "titre": "Mpe na Africamood",
+    "tele": "Televizio ya Afrika"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio : Baradio ya Afrika | AfricanS",
+    "meta_description": "Boyeba baradio ya Afrika oyo eleki malamu. Boyoka na direct baradio ya Afrika ya mokili mobimba mpe ya bikolo.",
+    "sous_titre": "Boyoka Afrika na direct",
+    "c_est_quoi": "Africans Radio ezali nini?",
+    "slogan": "Mabota mibale ya baradio",
+    "explorer_compte": "Kotala, {compte}",
+    "passerelle_titre": "Nzela na bino mpo na makelele ya Afrika",
+    "passerelle_texte": "Bokota na bokeseni ya miziki mpe ya bonkoko ya Afrika na nzela ya baradio na biso. Kobanda na mibeti ya bonkoko kino na ba-hits ya afrobeats ya sika, boyeba bomengo ya makelele ya kontina.",
+    "statistiques": "Mitango",
+    "total": "Nyonso",
+    "categories": {
+      "africans": {
+        "titre": "Baradio Africans",
+        "description": "Boyeba baradio ya Afrika ya mokili mobimba oyo eleki malamu, oyo elekisaka miziki mpe baemisio ya bonkoko.",
+        "badge": "Mokili mobimba"
+      },
+      "nationales": {
+        "titre": "Baradio ya bikolo",
+        "description": "Boyoka baradio ya bikolo ya etuka moko na moko ya Afrika elongo na baemisio ya mboka mpe sango ya bituka.",
+        "badge": "Ya mboka"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Baradio ya bikolo | AfricanS",
+    "meta_description": "Boyoka baradio ya bikolo ya Afrika ya etuka moko na moko, radio na radio, elongo na baemisio na yango.",
+    "titre": "Baradio ya bikolo",
+    "accroche": "Baradio ya bituka ya Afrika, radio na radio, elongo na baemisio na yango.",
+    "segment": "Ya bikolo",
+    "vide_titre": "Radio moko te ya ekolo epanzami naino",
+    "vide_texte": "Baradio ya bituka ekomonana awa."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Baradio Africans | AfricanS",
+    "meta_description": "Boyoka Radio Africans : baradio oyo plateforme ebimisaka, radio na radio, elongo na baemisio na yango.",
+    "titre": "Baradio Africans",
+    "accroche": "Baradio oyo Africans ebimisaka, radio na radio, elongo na baemisio na yango.",
+    "vide_titre": "Radio moko te ya Africans epanzami naino",
+    "vide_texte": "Baradio oyo Africans ebimisaka ekomonana awa."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Komona baradio mingi",
+    "aucune_filtre": "Radio moko te ekokani na maponi oyo",
+    "elargir": "Bomeka kofungola bolukiluki na bino.",
+    "reinitialiser_filtres": "Kozongisa maponi",
+    "filtres": "Maponi",
+    "type_programme": "Lolenge ya emisio",
+    "tous_types": "Mitindo nyonso",
+    "contribuer": "Kosalisa",
+    "attente_validation": "Bopendekisi nyonso ekozela bondimi."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, na direct",
+    "ecouter_direct": "Koyoka na direct",
+    "aucun_programme": "Radio oyo eyebisi naino emisio moko te."
+  },
+  "presentation_radio": {
+    "sous_titre": "Koyoka baradio ya Afrika na direct",
+    "intro": "Afrika ezali na mingongo nkoto, nkota nkoto mpe masolo nkoto. {marque} esangisi baradio ya kontina, ya bikolo, ya mboka mpe ya mokili mobimba, ya koyoka na direct na molaki moko ya pɛtɛɛ, na nkota mpe miziki na biso, {diaspora}.",
+    "diaspora": "mpo na kopusanisa Afrika mpe bana na yango na mokili mobimba",
+    "objectif_texte": "Kongengisa nkota mpe bonkoko ya Afrika, koleisa masolo ya bana mboka mpe ya Afrika mobimba, mpe kopanza epai ya bato nyonso sango mpe boyebi ya ntina, na radio, bisika nyonso.",
+    "ecouter_titre": "Koyoka baradio",
+    "ecouter_texte": "Baradio ya bikolo, ya mboka mpe ya mokili mobimba, ya koyoka na direct na molaki moko ya audio ya pɛtɛɛ.",
+    "explorer_titre": "Kotala na etuka mpe motindo",
+    "explorer_texte": "Bopona baradio na etuka mpe na motindo ya miziki mpo na kozwa baradio na bino ya Afrika.",
+    "outil_direct": "Koyoka na direct",
+    "outil_streaming": "Streaming ya audio",
+    "outil_filtres": "Kopona na etuka & motindo"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Kolongola maponi nyonso"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Mitindo ya emisio",
+    "couverture": "Bituka oyo ekomaka"
+  },
+  "bloc_contacts": {
+    "telephone": "Telefone",
+    "email": "E-mail",
+    "site_web": "Site web",
+    "adresse": "Adrɛsi",
+    "contacter": "Kokutana na {nom}",
+    "ce_media": "media oyo"
+  },
+  "equipe_media": {
+    "titre": "Ekip ya bakomi",
+    "voir_moins": "komona moke",
+    "voir_plus": "komona mingi ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Biteni",
+    "au_total": "{n} nyonso",
+    "vide": "Emisio oyo ezali naino na eteni moko te oyo epanzami.",
+    "voir_plus": "Komona biteni mingi"
+  },
+  "videos": "video moko te | video {n} | bavideo {n}",
+  "voir_tous_episodes": "Komona biteni {n}",
+  "page_chaine": {
+    "chaine": "Shene",
+    "description_defaut": "Shene ya televizio {nom}",
+    "meta_titre": "{nom}, Shene ya televizio | UAfricas",
+    "introuvable": "Shene emonani te",
+    "introuvable_texte": "Shene oyo ezali te, to elongolami na antena.",
+    "retour": "Kozonga na televizio",
+    "ses_programmes": "Baemisio na yango",
+    "aucune_video": "Video moko te epanzami mpo na sikoyo."
+  },
+  "enregistrements": "bobombi moko te | bobombi {n} | bobombi {n}",
+  "page_station": {
+    "station": "Radio",
+    "description_defaut": "Radio {nom}",
+    "meta_titre": "{nom}, Radio | UAfricas",
+    "introuvable": "Radio emonani te",
+    "introuvable_texte": "Radio oyo ezali te, to elongolami na antena.",
+    "retour": "Kozonga na radio",
+    "aucun_enregistrement": "Bobombi moko te epanzami mpo na sikoyo.",
+    "voir_tous": "Komona bobombi {n}"
+  },
+  "page_emission": {
+    "description_defaut": "Emisio {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Emisio emonani te",
+    "introuvable_texte": "Emisio oyo ezali te, to epanzami te.",
+    "reactions": "Makanisi na emisio",
+    "vide_videos": "Video moko te epanzami naino mpo na emisio oyo.",
+    "vide_enregistrements": "Bobombi moko te epanzami naino mpo na emisio oyo."
+  },
+  "page_episode": {
+    "emission": "Emisio",
+    "description_defaut_tele": "Emisio {titre}",
+    "description_defaut_radio": "Emisio ya radio {titre}",
+    "introuvable": "Emisio emonani te",
+    "introuvable_texte": "Emisio oyo ezali te, to elongolami na antena.",
+    "episode_numero": "Eteni {n}",
+    "autres_episodes": "Biteni mosusu",
+    "voir_programme": "Komona emisio",
+    "en_ecoute": "Ezali koyokama",
+    "animation": "Bokambi :",
+    "production": "Bobimisi :"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Nalingi te"
+  },
+  "commentaires": {
+    "vide_erreur": "Likanisi na bino ezali mpamba.",
+    "trop_long": "Likanisi esengeli koleka bilembo {max} te.",
+    "erreur_envoi": "Libunga na kotinda. Bomeka lisusu.",
+    "membre": "Mosangani",
+    "placeholder": "Bokabola likanisi na bino na likambo oyo…",
+    "connexion": "{lien} mpo na kotika likanisi.",
+    "connectez_vous": "Bokota",
+    "aucun": "Likanisi moko te mpo na sikoyo : bozala bato ya liboso ya koyanola.",
+    "afficher_plus": "Komona makanisi mingi"
+  },
+  "partager": {
+    "erreur": "Libunga na kokabola. Bomeka lisusu.",
+    "titre": "Kokabola likambo oyo",
+    "texte": "Botala {titre} na AfricanS",
+    "vous_partagez": "Bozali kokabola {titre}."
+  },
+  "signaler": {
+    "titre": "Kofunda likambo oyo",
+    "vous_signalez": "Bozali kofunda {titre} epai ya ekip ya bokengeli.",
+    "seuil_atteint": "Matondi. Likambo oyo ekomi na motango ya bofundi : elongolami sikoyo na antena mpe moyangeli akotala yango.",
+    "deja_signale": "Bosilaki kofunda likambo oyo. Bofundi na bino ebombami kaka.",
+    "enregistre": "Matondi, bofundi na bino ebombami. Moyangeli akotala yango.",
+    "signale": "Efundami"
+  },
+  "regles": {
+    "sous_titre": "Oyo ezali na esika te na bantena na biso",
+    "intro": "Bantena ya Televizio mpe Radio ya Africans efungwami mpo na mingongo nyonso ya kontina. Bofungwami oyo esengi likambo moko : {exigence}.",
+    "exigence": "likambo moko te esengeli kobebisa bato, bikolo to boyangeli malamu",
+    "interdits": "Makambo epekisami",
+    "attendons": "Oyo tozali kozela",
+    "signaler_titre": "Kofunda likambo",
+    "signaler_texte": "Mosangani nyonso oyo akoti akoki kofunda likambo, mbala moko mpo na likambo moko. Soki bofundi ekomi na motango moko, likambo {retrait} kino moyangeli akotala yango : akoki kozongisa yango to kolongola yango mpo na libela.",
+    "retrait": "elongolamaka yango moko na antena",
+    "violence_titre": "Mobulu",
+    "violence_detail": "Kokumisa, kotinda to kokitisa motuya ya mobulu na lolenge nyonso.",
+    "racisme_titre": "Koyina bato mpo na langi",
+    "racisme_detail": "Maloba ya koyina bato mpo na langi to ekolo, to oyo ebimisaka koyina kati na bikolo.",
+    "discrimination_titre": "Bokeseni ya bato",
+    "discrimination_detail": "Makambo ya kokesenisa bato mpo na mobali to mwasi, esika bauti, losambo to bolɛmbu ya nzoto.",
+    "gouvernance_titre": "Boyangeli ya mabe",
+    "gouvernance_detail": "Kokumisa misala oyo ezali kotelemela bolamu ya bato nyonso mpe Leta ya mibeko.",
+    "corruption_titre": "Kolya mbongo ya bato",
+    "corruption_detail": "Kotombola, kolongisa to kokitisa motuya ya kolya mbongo ya bato.",
+    "diffusion_titre": "Bopanzi na ndingisa te",
+    "diffusion_detail": "Kolekisa lisusu mosala ya moto mosusu na makoki te.",
+    "attente_sources": "Bisika makambo euti oyo eyebani",
+    "attente_respect": "Limemya mpo na bato",
+    "attente_verifiable": "Maloba oyo ekoki kotalelama",
+    "attente_droits": "Makoki ya kopanza",
+    "attente_ton": "Lolenge ya koloba oyo etongaka"
+  },
+  "contacter_support": {
+    "titre": "Kokutana na « {nom} »",
+    "sous_titre": "Nsango na bino ekofungola lisolo ya sekele elongo na ekip ya media.",
+    "envoye": "Nsango etindami",
+    "envoye_texte": "Lisolo efungwami : masolo mosusu ekokoba na esika ya bansango na bino.",
+    "ouvrir_messagerie": "Kofungola bansango",
+    "connexion_requise": "Bosengeli kokota mpo na kotinda nsango.",
+    "votre_message": "Nsango na bino",
+    "placeholder": "Bolakisa mosala na bino, bosenga na bino to likanisi na bino ya kosala elongo…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Motindo ya shene",
+    "une_selectionnee": "1 eponami",
+    "aucune": "moko te",
+    "selectionnees": "{n} eponami | {n} eponami | {n} eponami",
+    "filtrer": "Koluka mitindo…",
+    "aucune_recherche": "Motindo moko te ekokani na bolukiluki oyo.",
+    "requis_unique": "Shene ya motindo esengeli kolakisa motindo na yango.",
+    "requis": "Media oyo epanzami esengeli kozala na motindo moko to koleka."
+  },
+  "selecteur_couverture": {
+    "titre": "Bituka oyo ekomaka",
+    "continentale_aide": "Media ekomonana na etuka moko na moko, ata maponi nini.",
+    "choisis": "Bituka eponami",
+    "selectionnes": "Etuka {n} eponami. | Etuka {n} eponami. | Bituka {n} eponami.",
+    "filtrer": "Koluka bituka…",
+    "aucun_recherche": "Etuka moko te ekokani na bolukiluki oyo.",
+    "requis": "Media oyo epanzami esengeli kolakisa etuka moko to koleka, to kokoma Afrika mobimba."
+  },
+  "proposition_support": {
+    "succes_texte": "Ezali {attente} ya ekip ya {nom}. Eloko moko te ekopanzama soki mokano ezwami naino te. Bolanda bokoli na yango na {lien}.",
+    "en_attente_decision": "kozela mokano",
+    "vos_propositions": "bopendekisi na bino"
+  },
+  "proposer_idee": {
+    "la_chaine": "shene",
+    "la_station": "radio",
+    "requis": "Nkombo, ndimbola mpe ntina esengeli.",
+    "titre": "Kopendekisa likanisi ya likambo",
+    "sous_titre": "Epai ya ekip ya {nom}",
+    "succes": "Likanisi etindami!",
+    "compte_requis": "Mpo na kopendekisa likanisi, bosengeli na kɔnti.",
+    "info": "Likanisi na bino ekei epai ya ekip ya {nom}, oyo kaka ekozwa mokano ya kozwa yango. Likanisi oyo endimami ekosala likambo moko te yango moko : ekosalisa makanisi ya bakomi ya {support}.",
+    "champ_titre": "Nkombo ya likanisi",
+    "champ_titre_placeholder": "Ndakisa : Chronique moko na ntina na makambo ya sika ya pɛtɛɛ epai na biso",
+    "champ_description": "Ndimbola na mozindo",
+    "champ_description_placeholder": "Bolimbola likambo, lolenge bokanisi, bato bazali kotala…",
+    "champ_justification": "Mpo na nini likanisi oyo?",
+    "champ_justification_placeholder": "Liloba oyo ekolanda likanisi na bino epai ya ekip ya bakomi.",
+    "envoyer": "Kotinda likanisi"
+  },
+  "demander_animation": {
+    "cette_chaine": "shene oyo",
+    "cette_station": "radio oyo",
+    "requis": "Bisika nyonso oyo ezali na monzoto esengeli.",
+    "titre": "Kosenga kokamba emisio",
+    "sous_titre": "Na {nom}",
+    "succes": "Bosenga etindami!",
+    "compte_requis": "Mpo na kosenga kokamba emisio, bosengeli na kɔnti.",
+    "avertissement_titre": "Bosenga oyo ezali koleka emisio moko.",
+    "avertissement": "Soki endimami, bokokoma {codetenteur} : bokoki kokamba makambo ya {support} mpe manaka na yango, ndenge moko na ekip na yango ya sikoyo.",
+    "codetenteur": "nkolo elongo ya {nom}",
+    "champ_nom": "Nkombo ya emisio oyo bolingi",
+    "champ_nom_placeholder": "Ndakisa : Maloba ya basali maboko",
+    "champ_presentation": "Bolakisi ya mosala",
+    "champ_presentation_placeholder": "Lolenge, ntango, mbala ya kolekisa, bato bazali kotala, lolenge ya koloba…",
+    "champ_experience": "Mayele na bino mpe mosala na bino",
+    "champ_experience_placeholder": "Bino bozali nani? Bozali na mayele nini ya kokamba to ya kobimisa emisio?",
+    "champ_justification": "Mpo na nini bosenga oyo?",
+    "champ_justification_placeholder": "Liloba oyo ekolanda bosenga na bino epai ya ekip ya media.",
+    "envoyer": "Kotinda bosenga"
+  },
+  "proposer_media": {
+    "err_nom": "Nkombo esengeli.",
+    "err_justification": "Bolimbola na maloba moke mpo na nini bozali kopendekisa likambo oyo.",
+    "err_thematique": "Bopona motindo ya shene.",
+    "err_territoires": "Bopona etuka moko to mingi, to « Bituka nyonso ».",
+    "err_role": "Boyebisa na ntina nini bozali kopendekisa media oyo.",
+    "err_role_autre": "Bolimbola mosala oyo bopono na « Mosusu ».",
+    "err_chaine": "Bopona shene oyo emisio oyo ekokangama na yango.",
+    "err_station": "Bopona radio oyo emisio oyo ekokangama na yango.",
+    "err_theme": "Bopona motindo ya ntina.",
+    "err_theme_autre": "Bolimbola motindo ya ntina oyo bopono na « Mosusu ».",
+    "etape_contenu": "Likambo",
+    "etape_fichiers": "Bafisye & esika euti",
+    "etape_envoi": "Boyokani & kotinda",
+    "sous_titre": "Moyangeli akotala yango liboso ya kopanza",
+    "succes": "Bopendekisi etindami!",
+    "succes_texte": "Moyangeli akotala yango liboso ya kopanza. Bokoki kolanda bokoli na yango na {lien}.",
+    "compte_requis": "Mpo na kopendekisa likambo, bosengeli na kɔnti.",
+    "info": "Moyangeli akotala bopendekisi na bino liboso ya kopanza. Ekomonana na site kaka soki endimami.",
+    "que_proposez": "Bozali kopendekisa nini?",
+    "nom": "Nkombo",
+    "nom_placeholder": "Nkombo ya shene, ya radio to ya emisio",
+    "description_placeholder": "Bolakisa likambo na maloba moke…",
+    "portee_chaine": "Bonene ya shene",
+    "portee_station": "Bonene ya radio",
+    "territoriale": "Ya bituka",
+    "territoriale_aide": "Etuka moko to mingi, to Afrika mobimba.",
+    "thematique": "Ya motindo",
+    "thematique_aide": "Motindo moko kaka, na bituka nyonso.",
+    "choisir_thematique": "Kopona motindo…",
+    "thematique_info": "Etuka moko te ya kolakisa : shene ya motindo etali bituka nyonso.",
+    "a_quel_titre": "Na ntina nini bozali kopendekisa media oyo?",
+    "choisir": "Kopona…",
+    "precisez_role": "Bolimbola mosala na bino",
+    "chaine_rattachement": "Shene oyo ekangami na yango",
+    "station_rattachement": "Radio oyo ekangami na yango",
+    "choisir_chaine": "Kopona shene…",
+    "choisir_station": "Kopona radio…",
+    "aucune_chaine": "Shene moko te epanzami mpo na sikoyo. Bopendekisa moko liboso, to bozela bondimi na yango.",
+    "aucune_station": "Radio moko te epanzami mpo na sikoyo. Bopendekisa moko liboso, to bozela bondimi na yango.",
+    "theme_phare": "Motindo ya ntina",
+    "choisir_theme": "Kopona motindo…",
+    "autre_preciser": "Mosusu (kolimbola)",
+    "precisez_theme": "Bolimbola motindo ya ntina",
+    "audio": "Audio",
+    "flux": "Nzela ya bolekisi",
+    "lien_placeholder": "…to bokanga lien (YouTube, flux na internet…)",
+    "fichier_choisi": "Fisye eponami : {nom}, esika ya lien ekangami.",
+    "image_couverture": "Elilingi ya ebandeli",
+    "source": "Esika media euti",
+    "source_placeholder": "Likambo oyo euti wapi?",
+    "auteur": "Mosali ya likambo",
+    "auteur_placeholder": "Nani asalaki yango?",
+    "contacts_titre": "Boyokani ya media na bino",
+    "contacts_aide_chaine": "Ezali na bopusi te. Boyokani oyo ekomonana na lokasa ya polele ya shene na bino soki bopendekisi endimami : bokoma kaka oyo bondimi kolakisa na polele.",
+    "contacts_aide_station": "Ezali na bopusi te. Boyokani oyo ekomonana na lokasa ya polele ya radio na bino soki bopendekisi endimami : bokoma kaka oyo bondimi kolakisa na polele.",
+    "adresse_placeholder": "Biro, quartier, engumba",
+    "pourquoi": "Mpo na nini bozali kopendekisa likambo oyo?",
+    "pourquoi_placeholder": "Liloba oyo ekolanda bopendekisi na bino epai ya moyangeli.",
+    "soumettre": "Kotinda"
+  },
+  "page_propositions": {
+    "fil": "Bopendekisi ya media",
+    "titre": "Bopendekisi na ngai ya media",
+    "sous_titre": "Bolanda botali ya bopendekisi na bino ya bashene, baradio mpe baemisio.",
+    "meta_titre": "Bopendekisi na ngai ya media | UAfricas",
+    "vide": "Bopendekisi naino media moko te.",
+    "vide_conseil": "Butɔ « Kopendekisa likambo » ezali na nkasa ya Radio mpe Televizio.",
+    "proposee_le": "ependekisami na {date}",
+    "motif_refus": "Ntina ya boboyi :",
+    "publiee": "Epanzami na site.",
+    "commentaire_admin": "Likanisi ya moyangeli : {commentaire}",
+    "retirer": "Kolongola bopendekisi oyo"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Bosenga ezangi nkombo",
+    "chargement": "Masenga ezali koya…",
+    "vide": "Bosenga moko te ezali kozela. Makanisi ya makambo mpe masenga ya kokamba oyo bapaya batindi ekomonana awa.",
+    "proposee_par": "Ependekisami na {nom}",
+    "accepter_info": "Kondima bosenga oyo ekobakisa {nom} na ekip ya media : akoki kobongisa bantango ya emisio.",
+    "accepter": "Kondima",
+    "refuser": "Koboya",
+    "proprietaire_seul": "Kaka nkolo ya media nde azwaka mokano na masenga oyo.",
+    "motif_refus": "Ntina ya boboyi",
+    "minimum": "(bilembo {n} na moke)",
+    "motif_placeholder": "Bolimbolela mokomi mokano na bino…",
+    "confirmer_refus": "Kondima boboyi"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Mosaleli",
+    "invitation_envoyee": "Libyangi etindami epai ya {email}.",
+    "invitation_enregistree": "Libyangi ebombami mpo na {email} : ekopesama soki moto yango amikomisi.",
+    "confirmer_retrait": "Kolongola {nom} kati na bankolo ya media oyo?",
+    "titre": "Bankolo ya media",
+    "sous_titre": "Bato oyo bazali na ndingisa ya kokamba shene to radio oyo.",
+    "vous": "(bino)",
+    "retirer": "Kolongola {nom}",
+    "aucun": "Nkolo moko te azali na mosala mpo na media oyo.",
+    "inviter_personne": "Kobyanga moto",
+    "email_placeholder": "adresse{'@'}exemple.org",
+    "inviter": "Kobyanga",
+    "anciens": "Bankolo ya kala",
+    "retire_le": "Alongolamaki na {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Kɔnti ekangami",
+    "enregistree": "Ekip ebombami, moto {n}. | Ekip ebombami, moto {n}. | Ekip ebombami, bato {n}.",
+    "videe": "Ekip ezali mpamba.",
+    "aide": "Bato oyo basalaka likambo oyo. Nkombo mpe mosala esengeli ; etuka mpe boyokani ezali na bopusi te.",
+    "ajouter": "Kobakisa moto",
+    "vide": "Moto moko te alakisami. Eteni « ekip » ekomonana te na nkasa ya polele.",
+    "position": "Esika{suffixe} {n}",
+    "remonter": "Kotombola",
+    "descendre": "Kokitisa",
+    "retirer": "Kolongola moto oyo",
+    "nom": "Nkombo",
+    "prenom": "Nkombo ya yambo",
+    "fonction": "Mosala",
+    "fonction_placeholder": "Mokambi ya baemisio",
+    "territoire_placeholder": "Senegale",
+    "contact": "Boyokani ya mosala",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Kɔnti UAfricas :",
+    "rattache": "ekangami",
+    "non_rattache": "ekangami te",
+    "fermer": "kokanga",
+    "rechercher": "koluka",
+    "detacher": "kokangola",
+    "recherche_placeholder": "Nkombo, nkombo ya yambo to e-mail",
+    "chercher": "Koluka",
+    "recherche_en_cours": "Ezali koluka…",
+    "aucun_compte": "Kɔnti moko te emonani. Yango epekisi eloko te : fiche oyo ezangi kɔnti ezali malamu mpenza.",
+    "incomplet": "Moto moko na moko asengeli kozala na nkombo mpe mosala.",
+    "enregistrer": "Kobomba ekip",
+    "annuler": "Kotika mbongwana na ngai",
+    "suffixe_ordinal": {
+      "zero": " ya",
+      "one": " ya",
+      "two": " ya",
+      "few": " ya",
+      "many": " ya",
+      "other": " ya"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fisye to lien ya audio",
+    "media_video": "Fisye to lien ya video",
+    "err_titre": "Nkombo ya eteni esengeli.",
+    "err_media": "Eteni ekoki kosalema te soki media na yango ezali te.",
+    "mis_a_jour": "Eteni ebongolami.",
+    "err_creation": "Ekoki kosalema te",
+    "publie": "Eteni epanzami.",
+    "soumis": "Eteni etindami : bato bakomona yango nsima ya bondimi.",
+    "supprime": "Eteni elongolami.",
+    "err_suppression": "Ekoki kolongolama te",
+    "err_ordre": "Kobongola molongo eboyami",
+    "err_operation": "Mosala eboyami",
+    "ajouter": "Kobakisa eteni",
+    "info_validation": "Eteni nyonso oyo bokotia ekozela bondimi. Soki eboyami, bokozwa ntina na yango, mpe eteni ekoki kobongolama mpo na kotinda yango lisusu.",
+    "vide": "Emisio oyo ezali naino na eteni te.",
+    "monter": "Kotombola",
+    "media_manquant": "Media ezali te",
+    "motif_refus": "Ntina ya boboyi : {motif}",
+    "retirer_une": "Kolongola na liboso",
+    "mettre_une": "Kotia na liboso",
+    "modifier_titre": "Kobongola eteni",
+    "nouveau_titre": "Eteni ya sika",
+    "titre_placeholder": "Nkombo ya eteni",
+    "remplacer_media": "Kobongola media ya eteni oyo epanzami ekozongisa yango na bondimi.",
+    "numero": "Nimero ya eteni",
+    "duree": "Ntango (min)",
+    "confirmer_suppression": "Kolongola « {titre} »?",
+    "suppression_info": "Eteni ekobima na molongo mpe na esika ya polele. Makanisi mpe biyano na yango ekobombama."
+  },
+  "cadence_courte": {
+    "quotidienne": "Mokolo na mokolo",
+    "hebdomadaire": "Poso na poso",
+    "ponctuelle": "Mbala moko",
+    "mensuelle": "Sanza na sanza"
+  },
+  "grille": {
+    "programme_inconnu": "Emisio eyebani te",
+    "confirmer_suppression": "Kolongola ntango ya {heure}?",
+    "titre": "Manaka ya baemisio",
+    "fuseau": "Bangonga elakisami na {fuseau} soki elobami ndenge mosusu te.",
+    "ajouter": "Kobakisa ntango",
+    "vide": "Ntango moko te ebongisami.",
+    "creer_premier": "Kosala ntango ya liboso",
+    "ajouter_jour": "Kobakisa ntango na {jour}",
+    "aucun": "Ntango moko te.",
+    "ep_court": "bit. {n}",
+    "indisponible": "Emisio ezali te : ntango oyo eyebisi eloko te.",
+    "modifier_titre": "Kobongola ntango",
+    "nouveau_titre": "Ntango ya sika",
+    "choisir_programme": "Kopona emisio…",
+    "episodes_publies": "eteni moko te epanzami | eteni {n} epanzami | biteni {n} epanzami",
+    "cadence": "mbala {cadence}",
+    "sans_episode": "Soki eteni moko te epanzami, ntango oyo ekoyebisa bato eloko te.",
+    "recurrence": "Bozongeli",
+    "chaque_semaine": "Poso na poso",
+    "tous_les_jours": "Mikolo nyonso",
+    "jour": "Mokolo",
+    "heure_debut": "Ngonga ya ebandeli",
+    "duree": "Ntango (miniti)",
+    "fuseau_horaire": "Eteni ya ngonga",
+    "date_effet": "Dati ya ebandeli ya bobaluki",
+    "date_effet_aide": "Eteni ya liboso ya emisio ekoleka na dati oyo ; oyo elandi ekolanda molongo ya biteni, na nsima molongo ekobanda lisusu.",
+    "fin_prevue": "Ekosila na {heure}.",
+    "prochaine": "Mbala oyo ekoya",
+    "rotation": "Bobaluki ebandi na {date}",
+    "rediffusion": "kolekisa lisusu"
+  },
+  "mes_supports": {
+    "err_titre": "Nkombo esengeli.",
+    "err_creation": "Ekoki kosalema te.",
+    "vide": "Bozali naino na media moko te.",
+    "vide_aide": "Moto akomaka nkolo soki bopendekisi na ye ya shene to ya radio endimami : bokokoma nkolo na yango, to soki bondimi libyangi ya nkolo moko.",
+    "mes_invitations": "Mabyangi na ngai",
+    "echeances": "Bantango ya baemisio na bino",
+    "attendu_le": "ezelami na {date}",
+    "deja_soumis": "eteni moko te etindami | eteni {n} esili kotindama, ezali kozela bondimi. | biteni {n} esili kotindama, ezali kozela bondimi.",
+    "aucun_episode": "Emisio oyo ezali na eteni moko te oyo epanzami : bantango na yango eyebisaka eloko te.",
+    "support": "Media",
+    "sans_nom": "Media ezangi nkombo",
+    "depuis": "Nkolo banda {date}",
+    "page_publique": "Komona lokasa ya polele",
+    "fermer_gestion": "Kokanga bokambi",
+    "programmes": "Baemisio",
+    "nouveau_programme": "Emisio ya sika",
+    "aucun_programme": "Emisio moko te mpo na sikoyo. Emisio esalemaka kozanga fisye : biteni na yango ekoya na nsima.",
+    "en_attente": "{n} ezali kozela",
+    "refuses": "moko te eboyami | {n} eboyami | {n} eboyami",
+    "masquer_episodes": "Kokanga biteni",
+    "gerer_episodes": "Kokamba biteni",
+    "equipe_de": "Ekip ya « {titre} »",
+    "grille_sans_programme": "Media oyo ezali naino na emisio te : bosala moko liboso ya kotonga manaka na yango.",
+    "thematique_support": "Motindo ya media",
+    "thematiques_couverture": "Mitindo & bituka",
+    "support_thematique": "Media ya motindo : ekomaka bituka nyonso, ezali na bituka te ya kokoma.",
+    "fiche_enregistree": "Fiche ebombami.",
+    "enregistrer_fiche": "Kobomba fiche",
+    "demandes": "Masenga oyo ekomi",
+    "demandes_aide": "Makanisi ya makambo oyo bapaya batindi mpe masenga ya kokamba oyo etindami epai ya media oyo.",
+    "acces": "Bokambi ya ndingisa",
+    "acces_aide": "Nani akoki kokamba media oyo : bankolo elongo mpe babongisi manaka. Ebongolaka eloko te na ekip ya bakomi oyo epanzami likolo.",
+    "creation_aide": "Na {nom}. Emisio esalemi lokola ebandeli ya likomi ; ekomonana na polele soki kaka eteni moko na yango endimami.",
+    "titre_placeholder": "Ndakisa : Ntembe Monene",
+    "periodicite": "Mbala ya kolekisa",
+    "periodicite_aide": "Esalisaka mpo na koyebisa bino ntango ekoki kozanga eteni, kasi te mpo na kozwa mokano ya kolekisa.",
+    "creer_programme": "Kosala emisio"
+  },
+  "page_mes_supports": {
+    "titre": "Bamedia na ngai",
+    "sous_titre": "Bashene mpe baradio oyo bozali bankolo : manaka na yango, masenga oyo ekomi mpe bato oyo bazali kosalisa bino.",
+    "meta_titre": "Bamedia na ngai | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Mabyangi ya media",
+    "titre": "Mabyangi na ngai ya media",
+    "sous_titre": "Mabyangi ya kozala nkolo elongo ya shene to ya radio oyo etindamelaki bino.",
+    "meta_titre": "Mabyangi na ngai ya media | UAfricas",
+    "acceptee": "Libyangi endimami.",
+    "voir_supports": "Komona bamedia na ngai",
+    "vide": "Libyangi moko te ekomi.",
+    "vide_aide": "Nkolo ya shene to ya radio akoki kobyanga bino na ekip na ye.",
+    "invitation_du": "libyangi ya {date}",
+    "propose_role": "{invitant} azali kopesa bino mosala ya {role}.",
+    "expiree": "Libyangi oyo esilaki na {date} ; bokoki lisusu koyanola yango te.",
+    "repondre_avant": "Koyanola liboso ya {date}",
+    "retrouver": "Kozwa media oyo na « Bamedia na ngai »",
+    "un_detenteur": "Nkolo moko ya media"
+  }
+}

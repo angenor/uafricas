@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} ስጦታ | {n} ስጦታ | {n} ስጦታዎች"
+  },
+  "erreurs": {
+    "chargement_compte": "የተሳትፎ መለያዎን መጫን አልተቻለም።",
+    "chargement_page": "ተሳትፎዎን በአሁኑ ጊዜ መጫን አልተቻለም።"
+  },
+  "page": {
+    "titre": "ተሳትፎዬ",
+    "titre_page": "ተሳትፎዬ | AfricanS",
+    "fil_compte": "መለያዬ",
+    "sous_titre": "ነጥቦችዎ፣ ማዕረግዎ፣ የነጥቦችዎ ምንጭ እና የገቢዎችዎ ሙሉ ታሪክ።",
+    "vide_titre": "እስካሁን ምንም ነጥብ የለዎትም",
+    "vide_detail": "በመድረኩ ላይ ነጥብ የሚያስገኙ ነገሮች ሁሉ እነዚህ ናቸው። የመጀመሪያው ድርጊትዎ እንደጸደቀ ቀሪ ሂሳብዎ፣ ማዕረግዎ እና ታሪክዎ እዚህ ይታያሉ።",
+    "a_partir_de": "(ከ{n} ጀምሮ)",
+    "autres": "ሌሎች"
+  },
+  "paiement_simule": {
+    "titre": "አስመሳይ ክፍያ፣ የሙከራ ደረጃ",
+    "texte": "ምንም ገንዘብ በትክክል አይቀነስም፤ ምንም ገንዘብም በትክክል አይከፈልም።",
+    "purge": "በዚህ ደረጃ በስጦታ የተገኙ ነጥቦች፣ ከተዛማጅ የተጠራቀመ ገንዘብ ጋር፣ እውነተኛው ክፍያ ሥራ ላይ ሲውል {retires}።",
+    "retires": "ይወገዳሉ"
+  },
+  "cagnotte": {
+    "titre": "የተጠራቀመ ገንዘቤ",
+    "montant_cumule": "የተጠራቀመ መጠን",
+    "part_explication": "ከ« የገንዘብ ድጋፍ » ስጦታዎች ለእርስዎ የሚደርሰው ድርሻ።",
+    "versement_indisponible": "ክፍያው ገና አይገኝም።",
+    "versement_explication": "የተጠራቀመ ገንዘብዎ እየጨመረ ይሄዳል፤ እውነተኛ ክፍያዎች ሥራ ላይ እንደዋሉ ሊከፈልዎ ይችላል።",
+    "part_simulee": "ከዚህ ውስጥ {montant} ከአስመሳይ ክፍያዎች (የሙከራ ደረጃ) የመጣ ነው። ይህ መጠን እና ተዛማጅ ነጥቦቹ እውነተኛው ክፍያ ሥራ ላይ ሲውል ይወገዳሉ።"
+  },
+  "badge_statut": {
+    "titre": "ማዕረግ: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "የተገኘበት ቀን {date}"
+  },
+  "badges": {
+    "titre": "ባጆቼ",
+    "obtenus": "የተገኙ",
+    "a_debloquer": "የሚከፈቱ",
+    "aucun": "እስካሁን ምንም ባጅ የለም። መሟላት ያለባቸው ሁኔታዎች ከታች ይገኛሉ።",
+    "distinction_manuelle": "በቡድኑ የተሰጠ ሽልማት"
+  },
+  "cadeaux_recus": {
+    "titre": "የተቀበሏቸው ስጦታዎች",
+    "a_offert": "{cadeau} ሰጥቷል"
+  },
+  "points_panel": {
+    "titre": "ነጥቦቼ",
+    "ce_mois": "በዚህ ወር {n}",
+    "prochain_palier": "ቀጣዩ ደረጃ:",
+    "encore": "ገና {n} ነጥብ",
+    "voir_tout": "ሙሉ ተሳትፎዬን አሳይ",
+    "voir_tout_detail": "የነጥቦችዎ ምንጭ፣ ባጆችዎ እና ሙሉ ታሪክዎ"
+  },
+  "resume": {
+    "solde": "የነጥብ ቀሪ ሂሳብ",
+    "points_ce_mois": "በዚህ ወር {nb} ነጥብ | በዚህ ወር {nb} ነጥብ | በዚህ ወር {nb} ነጥቦች",
+    "mon_statut": "ማዕረጌ",
+    "derniere_activite": "የመጨረሻው እንቅስቃሴ በ{date}",
+    "reputation": "መልካም ስም",
+    "score_confiance": "የእምነት ውጤት",
+    "prochain_statut": "ቀጣዩ ማዕረግ:",
+    "points_avant": "ከ{statut} በፊት {nb} ነጥብ | ከ{statut} በፊት {nb} ነጥብ | ከ{statut} በፊት {nb} ነጥቦች",
+    "seuils": "{de} ነጥብ → {a} ነጥብ",
+    "statut_max": "ከፍተኛው ማዕረግ ላይ ደርሰዋል",
+    "statut_max_detail": "በመለኪያው ውስጥ ከፍተኛውን ማዕረግ አግኝተዋል። ነጥቦችዎ መጠራቀማቸውን ይቀጥላሉ።"
+  },
+  "ventilation": {
+    "titre": "ነጥቦቼ ከየት ይመጣሉ",
+    "total_gagne": "በአጠቃላይ {n} ነጥብ ተገኝቷል | በአጠቃላይ {n} ነጥብ ተገኝቷል | በአጠቃላይ {n} ነጥቦች ተገኝተዋል",
+    "solde_courant": "የአሁን ቀሪ ሂሳብ:",
+    "ecart": "የእርስዎ {solde} ({valeur_solde}) ከጠቅላላው {gagne} ({valeur_gagne}) ይለያል። ይህ የተለመደ ነው፦ ቀሪ ሂሳብ ከዜሮ በታች ሊወርድ ስለማይችል ከዚህ ገደብ በላይ ያሉ ቅናሾች አይመዘገቡም።",
+    "ecart_solde": "የአሁን ቀሪ ሂሳብ",
+    "ecart_gagne": "የተገኘ",
+    "mouvements": "{n} እንቅስቃሴ | {n} እንቅስቃሴ | {n} እንቅስቃሴዎች"
+  },
+  "historique": {
+    "titre": "የነጥቦቼ ታሪክ",
+    "categorie": "ምድብ",
+    "toutes_categories": "ሁሉም ምድቦች",
+    "du": "ከ",
+    "au": "እስከ",
+    "aucun_filtre": "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ እንቅስቃሴ የለም።",
+    "aucun": "እስካሁን ምንም እንቅስቃሴ የለም።",
+    "ecrete": "ወደ {nb} ነጥብ ተገድቧል (የዕለቱ ጣሪያ) | ወደ {nb} ነጥብ ተገድቧል (የዕለቱ ጣሪያ) | ወደ {nb} ነጥቦች ተገድቧል (የዕለቱ ጣሪያ)",
+    "plafond_atteint": "ጣሪያው ላይ ደርሷል፣ ምንም ነጥብ አልተሰጠም",
+    "reputation": "መልካም ስም {valeur}",
+    "solde": "ቀሪ ሂሳብ {n}",
+    "pagination": "ገጽ {page} / {pages} - {nb} እንቅስቃሴ | ገጽ {page} / {pages} - {nb} እንቅስቃሴ | ገጽ {page} / {pages} - {nb} እንቅስቃሴዎች"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "የእውነታ ማረጋገጫ",
+    "biblio_humaine": "ሰብዓዊ ቤተ መጻሕፍት",
+    "video": "የVidafrica ቪዲዮ",
+    "fiche_pays": "የግዛት መረጃ",
+    "profil": "መገለጫ",
+    "chaine_tv": "የቴሌቪዥን ቻናል",
+    "station_radio": "የሬዲዮ ጣቢያ",
+    "emission_tele": "የቴሌቪዥን ፕሮግራም",
+    "emission_radio": "የሬዲዮ ፕሮግራም",
+    "episode_tele": "የቴሌቪዥን ክፍል",
+    "episode_radio": "የሬዲዮ ክፍል",
+    "personnalite_connue": "ታዋቂ ሰው",
+    "recette_culinaire": "የምግብ አዘገጃጀት",
+    "cadeau": "ምናባዊ ስጦታ"
+  },
+  "mes_cadeaux": {
+    "titre": "ስጦታዎች",
+    "recus": "የተቀበልኳቸው",
+    "offerts": "የሰጠኋቸው",
+    "aucun_recu": "እስካሁን ምንም ስጦታ አልተቀበሉም።",
+    "aucun_offert": "እስካሁን ምንም ስጦታ አልሰጡም።",
+    "de": "ከ{nom}",
+    "a": "ለ{nom}",
+    "en_points": "የነጥብ ስጦታ",
+    "simule": "አስመሳይ",
+    "simule_titre": "አስመሳይ ክፍያ: እውነተኛው ክፍያ ሥራ ላይ ሲውል ይወገዳል"
+  },
+  "offrir": {
+    "bouton": "ስጦታ ስጥ",
+    "titre": "ስጦታ ስጥ",
+    "pour": "ለ{nom}",
+    "chargement_catalogue": "ካታሎጉን በመጫን ላይ…",
+    "erreur_catalogue": "የስጦታዎች ካታሎግ ለጊዜው አይገኝም።",
+    "connexion_requise": "ስጦታ ለመስጠት እባክዎ ይግቡ።",
+    "erreur_envoi": "መላኩን ማዘጋጀት አልተቻለም።",
+    "erreur_confirmation": "የክፍያው ማረጋገጫ አልተሳካም።",
+    "choisir_cadeau": "ስጦታ ይምረጡ",
+    "plus_pts": "+{nb} ነጥብ | +{nb} ነጥብ | +{nb} ነጥቦች",
+    "plus_points": "+{nb} ነጥብ | +{nb} ነጥብ | +{nb} ነጥቦች",
+    "comment": "እንዴት መስጠት ይፈልጋሉ?",
+    "mode_soutien": "የገንዘብ ድጋፍ",
+    "mode_soutien_detail": "{beneficiaire} ወደ ተጠቃሚው የተጠራቀመ ገንዘብ፣ {plateforme} ወደ መድረኩ ይሄዳል። ተጠቃሚው {points} ይቀበላል።",
+    "mode_points": "የነጥብ ስጦታ",
+    "mode_points_detail": "ተጠቃሚው ያለ ገንዘብ ድርሻ {points} ይቀበላል፦ ሙሉ መጠኑ ለመድረኩ ይሆናል።",
+    "message_libelle": "አብሮ የሚላክ መልዕክት",
+    "message_placeholder": "ለዚህ ይዘት እናመሰግናለን!",
+    "recap_cadeau": "ስጦታ",
+    "recap_beneficiaire": "ተጠቃሚ",
+    "recap_montant": "መጠን",
+    "recap_part_beneficiaire": "የተጠቃሚው ድርሻ",
+    "recap_part_plateforme": "የመድረኩ ድርሻ",
+    "recap_points": "የተሰጡ ነጥቦች",
+    "reference": "ማጣቀሻ: {reference}",
+    "choisir_issue": "የአስመሳይ ክፍያውን ውጤት ይምረጡ:",
+    "succes_titre": "ስጦታው ተልኳል!",
+    "succes_points": "{nom} የእርስዎን {cadeau} እና {points} ተቀብሏል።",
+    "succes_sans_points": "{nom} የእርስዎን {cadeau} ተቀብሏል። በስጦታ ነጥብ መስጠት በአሁኑ ጊዜ ታግዷል።",
+    "echec_titre": "ክፍያው አልተሳካም",
+    "echec_detail": "ምንም ገንዘብ አልተቀነሰም፣ ምንም ነጥብ አልተሰጠም። በፈለጉት ጊዜ እንደገና መሞከር ይችላሉ።",
+    "simuler_echec": "ውድቀትን አስመስል",
+    "confirmer_paiement": "ክፍያውን አረጋግጥ"
+  }
+}

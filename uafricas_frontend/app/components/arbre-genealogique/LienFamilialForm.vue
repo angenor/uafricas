@@ -124,7 +124,7 @@ defineExpose({ afficherErreur: (msg: string) => { erreurApi.value = msg } })
           />
           <span class="text-sm text-stone-800">
             {{ p.prenoms ? `${p.prenoms} ${p.nom}` : p.nom }}
-            <span v-if="p.naissance?.annee" class="text-stone-400 text-xs ml-1">({{ p.naissance.annee }})</span>
+            <span v-if="p.naissance?.annee" class="text-stone-400 text-xs ms-1">({{ p.naissance.annee }})</span>
           </span>
         </label>
         <div v-if="personnesFiltrees.length === 0" class="text-sm text-stone-400 text-center py-4">

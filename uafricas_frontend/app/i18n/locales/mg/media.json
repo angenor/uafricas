@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Tsy miverimberina",
+    "quotidienne": "Isan'andro",
+    "hebdomadaire": "Isan-kerinandro",
+    "mensuelle": "Isam-bolana"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Tsy misy fiverimberenana voalaza: tsy misy fampitandremana momba ny fotoana.",
+    "quotidienne": "Fizarana iray andrasana isan'andro, fampitandremana 6 ora alohan'ny fe-potoana.",
+    "hebdomadaire": "Fizarana iray andrasana isan-kerinandro, fampitandremana 48 ora alohan'ny fe-potoana.",
+    "mensuelle": "Fizarana iray andrasana isam-bolana, fampitandremana 7 andro alohan'ny fe-potoana."
+  },
+  "etat_episode": {
+    "brouillon": "Drafitra",
+    "en_attente": "Miandry fanamarinana",
+    "publie": "Navoaka",
+    "rejete": "Nolavina",
+    "suspendu": "Naato",
+    "supprime": "Voafafa"
+  },
+  "role_detenteur": {
+    "proprietaire": "Tompony",
+    "co_detenteur": "Mpiara-mitantana",
+    "programmateur": "Mpandrindra fandaharana"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Ny zo rehetra, miampy ny fanasana sy fanesorana ireo mpitantana hafa.",
+    "co_detenteur": "Hanova ny takelaka, hitantana ny votoaty ary hanao ny fandaharana.",
+    "programmateur": "Hanao ny tabilaon'ny fandaharana ihany."
+  },
+  "statut_invitation": {
+    "en_attente": "Miandry valiny",
+    "acceptee": "Nekena",
+    "refusee": "Nolavina",
+    "expiree": "Lany daty"
+  },
+  "niveau_alerte": {
+    "approche": "Akaiky ny fe-potoana",
+    "depassee": "Lasa ny fe-potoana",
+    "aucun_episode": "Tsy misy fizarana navoaka"
+  },
+  "jour_semaine": {
+    "dimanche": "Alahady",
+    "lundi": "Alatsinainy",
+    "mardi": "Talata",
+    "mercredi": "Alarobia",
+    "jeudi": "Alakamisy",
+    "vendredi": "Zoma",
+    "samedi": "Asabotsy"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Fantsona fahitalavitra",
+    "radio": "Onjam-peo",
+    "journaliste": "Mpanao gazety",
+    "communicateur": "Mpanao serasera",
+    "createur_contenu": "Mpamorona votoaty",
+    "influenceur": "Mpitarika hevitra",
+    "realisateur": "Mpanatontosa sarimihetsika",
+    "producteur": "Mpamokatra",
+    "autre": "Hafa"
+  },
+  "type_objet": {
+    "chaine_tv": "Fantsona fahitalavitra",
+    "station_radio": "Onjam-peo",
+    "emission_tele": "Fandaharana amin'ny fahitalavitra",
+    "emission_radio": "Fandaharana amin'ny onjam-peo",
+    "episode_tele": "Fizarana amin'ny fahitalavitra",
+    "episode_radio": "Fizarana amin'ny onjam-peo",
+    "animation_programme": "Fangatahana hitarika fandaharana",
+    "idee_contenu": "Hevitra momba ny votoaty"
+  },
+  "statut_proposition": {
+    "en_attente": "Miandry fanamarinana",
+    "validee": "Voamarina sy navoaka",
+    "rejetee": "Nolavina",
+    "retiree": "Nesorina"
+  },
+  "motif_signalement": {
+    "violence": "Fandrisihana ho amin'ny herisetra",
+    "racisme": "Fanavakavaham-bolon-koditra na fankahalana vahiny",
+    "discrimination": "Fanavakavahana",
+    "mauvaise_gouvernance": "Fiderana ny fitantanana ratsy",
+    "corruption": "Fiderana ny kolikoly",
+    "droits_auteur": "Fampielezana tsy nahazoana alalana (zon'ny mpamorona)",
+    "autre": "Hafa"
+  },
+  "type_media_article": {
+    "chaine_tv": "fantsona fahitalavitra iray",
+    "station_radio": "onjam-peo iray",
+    "emission_tele": "fandaharana amin'ny fahitalavitra iray",
+    "emission_radio": "fandaharana amin'ny onjam-peo iray",
+    "episode_tele": "fizarana amin'ny fahitalavitra iray",
+    "episode_radio": "fizarana amin'ny onjam-peo iray"
+  },
+  "type_station": {
+    "Nationales": "Nasionaly",
+    "Local": "Eo an-toerana",
+    "International": "Iraisam-pirenena"
+  },
+  "couverture": {
+    "toute_afrique": "Afrika manontolo",
+    "territoires": "tsy misy faritra | Faritra {n} | Faritra {n}"
+  },
+  "nav": {
+    "tele": "Fahitalavitra",
+    "radio": "Onjam-peo",
+    "international": "Iraisam-pirenena",
+    "thematiques": "Lohahevitra",
+    "territoires": "Faritra",
+    "regles_contenu": "Fitsipika momba ny votoaty",
+    "radios": "Onjam-peo",
+    "medias": "Haino aman-jery",
+    "television": "Fahitalavitra",
+    "mon_compte": "Ny kaontiko"
+  },
+  "page_tele": {
+    "meta_titre": "Fahitalavitra afrikanina | AfricanS",
+    "meta_description": "Jereo ireo fahitalavitra afrikanina: fandaharana iray misongadina amin'ny efijery feno, ary fizarana iray isaky ny fantsona miaraka amin'ny votoatiny.",
+    "proposer_contenu": "Hanolotra votoaty",
+    "titre": "Ireo fahitalavitra afrikanina",
+    "sous_titre": "Andalana iray isaky ny fantsona: tetezina mitsivalana ny fandaharany, toy ny katalaogy.",
+    "c_est_quoi": "Inona no atao hoe Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Ireo fantsona novokarin'ny Africans, araka ny tsipika fandaharana.",
+    "description": "Ireo fantsona novokarin'ny Africans. Misafidiana tsipika fandaharana iray na maromaro mba hanatsarana ny fikarohana.",
+    "toutes_lignes": "Tsipika rehetra",
+    "vide": "Tsy misy fantsona Africans manaraka ireo tsipika fandaharana ireo",
+    "vide_conseil": "Andramo misafidy hafa, na ny tsipika rehetra."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Mivantana | Africans Télé",
+    "meta_description": "Ireo fahitalavitra afrikanina mandeha amin'izao fotoana izao.",
+    "description": "Ireo fantsona mandeha amin'izao fotoana izao, araka ny tabilaon'ny fandaharany.",
+    "vide": "Tsy misy fantsona mandeha amin'izao fotoana izao",
+    "vide_conseil": "Miverena any aoriana, na tetezo ny fantsona rehetra.",
+    "toutes_chaines": "Fantsona rehetra"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Ireo fahitalavitra afrikanina araka ny lohahevitra: kolontsaina, fanatanjahantena, vaovao…",
+    "description": "Ny fantsona rehetra, na avy aiza na avy aiza, voalahatra araka ny lohahevitra. Misafidiana iray na maromaro.",
+    "toutes": "Lohahevitra rehetra",
+    "vide": "Tsy misy fantsona manambara ireo lohahevitra ireo",
+    "vide_conseil": "Andramo misafidy hafa, na ny lohahevitra rehetra."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Fahitalavitra araka ny faritra | AfricanS",
+    "meta_description": "Ireo fahitalavitra afrikanina araka ny faritra rakofany.",
+    "description": "Ireo fantsona araka ny faritra rakofany. Hita eo ambanin'ny faritra tsirairay ireo fantsona manerana ny kaontinanta.",
+    "tous": "Faritra rehetra",
+    "continentales": "tsy misy fantsona manerana ny kaontinanta | Fantsona {n} manerana ny kaontinanta, tsy voaisa etsy ambony, no ampiana amin'ny faritra tsirairay. | Fantsona {n} manerana ny kaontinanta, tsy voaisa etsy ambony, no ampiana amin'ny faritra tsirairay.",
+    "vide": "Tsy misy fantsona mandrakotra ity faritra ity",
+    "vide_conseil": "Andramo faritra hafa."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: Onjam-peo & Fahitalavitra afrikanina | AfricanS",
+    "sous_titre": "Tetezo ny fitambaran'ireo onjam-peo sy fahitalavitra afrikanina",
+    "slogan": "Antena roa, kaontinanta iray",
+    "explorer": "Hitety",
+    "cartes": {
+      "tele": {
+        "titre": "Fahitalavitra afrikanina",
+        "description": "Fantaro mivantana ireo fantsona fahitalavitra afrikanina. Vaovao, fialam-boly ary kolontsaina iray tsindry monja.",
+        "badge": "Fahitalavitra"
+      },
+      "radio": {
+        "titre": "Onjam-peo afrikanina",
+        "description": "Henoy amin'ny streaming ireo onjam-peo afrikanina tsara indrindra. Mozika, vaovao ary fandaharana isan-karazany 24 ora/24.",
+        "badge": "Onjam-peo"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Hanohy ny famakiana",
+    "mettre_en_pause": "Hampiato kely",
+    "reprendre": "Hanohy",
+    "pause": "Hampiato",
+    "retablir_son": "Hamerina ny feo",
+    "couper_son": "Hanala ny feo",
+    "lecteur_video": "Mpamaky horonan-tsary",
+    "lecteur_audio": "Mpamaky feo",
+    "erreur_video": "Tsy nahomby ny famakiana ity horonan-tsary ity.",
+    "erreur_contenu": "Tsy nahomby ny famakiana ity votoaty ity.",
+    "service_illisible": "Ity votoaty ity dia apetraka amin'ny sampan-draharaha tsy hainay vakiana eto.",
+    "aucun_media": "Tsy misy haino aman-jery mifandray amin'ity votoaty ity.",
+    "ouvrir_source": "Hanokatra ny loharano",
+    "lecture_impossible": "tsy azo vakiana",
+    "position": "Toerana famakiana",
+    "volume": "Haben'ny feo",
+    "fermer": "Hanidy ny mpamaky"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Tsy mbola misy fandaharana alefa",
+    "vide_conseil": "Hiseho eto ny votoaty raha vao navoaka.",
+    "a_la_une": "Misongadina"
+  },
+  "barre_filtres_tele": {
+    "aria": "Hitety ireo fantsona"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "Fantsona {n} | Fantsona {n} | Fantsona {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Rehetra"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Tsy mbola misy fantsona navoaka",
+    "vide_conseil": "Miverena tsy ho ela: ho avy ireo fantsona.",
+    "voir_plus": "Hijery fantsona bebe kokoa"
+  },
+  "episodes": "tsy misy fizarana | Fizarana {n} | Fizarana {n}",
+  "programmes": "tsy misy fandaharana | Fandaharana {n} | Fandaharana {n}",
+  "actions": {
+    "proposer_idee": "Hanolotra hevitra",
+    "demander_animer": "Hangataka hitarika",
+    "contacter": "Hifandray"
+  },
+  "section_chaine": {
+    "programmes": "tsy misy fandaharana | Fandaharana {n} | Fandaharana {n}",
+    "vous_etes_role": "Ianao no {role} amin'ity fantsona ity",
+    "gerer_ma_chaine": "Hitantana ny fantsonako",
+    "gerer": "Hitantana",
+    "explorer_chaine": "Hitety ny fantsona",
+    "voir_tous_programmes": "Hijery ireo fandaharana {n}",
+    "aucun_programme": "Mbola tsy nanambara fandaharana ity fantsona ity.",
+    "a_propos": "Momba ny fantsona"
+  },
+  "rangee_contenus": {
+    "precedents": "Votoaty teo aloha",
+    "suivants": "Votoaty manaraka"
+  },
+  "carte_contenu": {
+    "lire": "Hamaky {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Fandaharana",
+    "en_ce_moment": "Amin'izao fotoana izao",
+    "rediffusion": "Fandefasana indray",
+    "a_suivre": "Manaraka",
+    "a_heure": "amin'ny {heure}"
+  },
+  "media_filters": {
+    "type": "Karazana",
+    "genre": "Sokajy",
+    "par_type": "Hanivana araka ny karazana fandaharana",
+    "par_territoire": "Hanivana araka ny faritra",
+    "tous_territoires": "Faritra rehetra",
+    "par_genre": "Hanivana araka ny sokajy",
+    "tous_genres": "Sokajy rehetra"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Izay azonao atao eto",
+    "outils": "Ireo fitaovana ho anao",
+    "objectif": "Ny tanjonay",
+    "objectif_texte": "Hanome lanja ny maha-izy, ny kolontsaina ary ny fahombiazan'ny Afrikanina, hampahafantatra sy hanazava ireo olana lehibe, ary hampahafantatra ireo hetsika fampandrosoana sy fiaraha-miasa manerana ny kaontinanta.",
+    "compris": "Azoko"
+  },
+  "presentation_tele": {
+    "sous_titre": "Hijery an'i Afrika amin'ny sary",
+    "intro": "Mitantara sy maka sary ny tenany i Afrika. {marque} dia manangona ireo fahitalavitra sy fandaharana afrikanina, manomboka amin'ny fanadihadiana ka hatramin'ny adihevitra, amin'ny tsanganana ka hatramin'ny gazetiboky, mba hijerena sy hampamirapiratana ny kolontsaina, ny fampandrosoana, ny fanavaozana ary {unite}.",
+    "unite": "ny firaisan'ny kaontinanta",
+    "regarder_titre": "Hijery ireo fandaharana",
+    "regarder_texte": "Fandaharana araka ny lohahevitra, adihevitra, fanadihadiana ary tsanganana azo jerena amin'ny fotoana rehetra.",
+    "explorer_titre": "Hitety ireo fahitalavitra afrikanina",
+    "explorer_texte": "Tetezo araka ny faritra sy ny sokajy ireo fahitalavitra, ary araho ny fandaharana misongadina amin'ny fantsona tsirairay.",
+    "outil_streaming": "Streaming horonan-tsary",
+    "outil_grille": "Tabilaon'ny fandaharana",
+    "outil_une": "Fandaharana misongadina",
+    "outil_filtres": "Sivana araka ny faritra & sokajy"
+  },
+  "stations": "tsy misy onjam-peo | Onjam-peo {n} | Onjam-peo {n}",
+  "autres_medias": {
+    "titre": "Ao amin'ny Africamood koa",
+    "tele": "Fahitalavitra afrikanina"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: Onjam-peo afrikanina | AfricanS",
+    "meta_description": "Fantaro ireo onjam-peo afrikanina tsara indrindra. Henoy mivantana ireo onjam-peo afrikanina iraisam-pirenena sy nasionaly.",
+    "sous_titre": "Henoy mivantana i Afrika",
+    "c_est_quoi": "Inona no atao hoe Africans Radio?",
+    "slogan": "Fianakaviana roa misy onjam-peo",
+    "explorer_compte": "Hitety, {compte}",
+    "passerelle_titre": "Ny vavahadinao mankany amin'ny feo afrikanina",
+    "passerelle_texte": "Midira lalina ao amin'ny fahasamihafan'i Afrika ara-mozika sy ara-kolontsaina amin'ny alalan'ireo onjam-peonay. Manomboka amin'ny gadona nentim-paharazana ka hatramin'ny hira afrobeats vaovao indrindra, fantaro ny haren'ny feon'ny kaontinanta.",
+    "statistiques": "Antontan'isa",
+    "total": "Totaliny",
+    "categories": {
+      "africans": {
+        "titre": "Onjam-peo Africans",
+        "description": "Fantaro ireo onjam-peo afrikanina iraisam-pirenena tsara indrindra mandefa mozika sy fandaharana ara-kolontsaina.",
+        "badge": "Iraisam-pirenena"
+      },
+      "nationales": {
+        "titre": "Onjam-peo nasionaly",
+        "description": "Henoy ny onjam-peo nasionalin'ny faritra afrikanina tsirairay miaraka amin'ny fandaharana eo an-toerana sy vaovao isam-paritra.",
+        "badge": "Eo an-toerana"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Onjam-peo nasionaly | AfricanS",
+    "meta_description": "Henoy ny onjam-peo nasionaly afrikanin'ny faritra tsirairay, tsirairay avy, miaraka amin'ny fandaharany.",
+    "titre": "Onjam-peo nasionaly",
+    "accroche": "Ireo onjam-peon'ny faritra afrikanina, tsirairay avy, miaraka amin'ny fandaharany.",
+    "segment": "Nasionaly",
+    "vide_titre": "Tsy mbola misy onjam-peo nasionaly navoaka",
+    "vide_texte": "Hiseho eto ireo onjam-peon'ny faritra."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Onjam-peo Africans | AfricanS",
+    "meta_description": "Henoy ny Radio Africans: ireo onjam-peo novokarin'ny sehatra, tsirairay avy, miaraka amin'ny fandaharany.",
+    "titre": "Onjam-peo Africans",
+    "accroche": "Ireo onjam-peo novokarin'ny Africans, tsirairay avy, miaraka amin'ny fandaharany.",
+    "vide_titre": "Tsy mbola misy onjam-peo Africans navoaka",
+    "vide_texte": "Hiseho eto ireo onjam-peo novokarin'ny Africans."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Hijery onjam-peo bebe kokoa",
+    "aucune_filtre": "Tsy misy onjam-peo mifanaraka amin'ireo sivana ireo",
+    "elargir": "Andramo hitarina ny fikarohanao.",
+    "reinitialiser_filtres": "Hamerina amin'ny laoniny ny sivana",
+    "filtres": "Sivana",
+    "type_programme": "Karazana fandaharana",
+    "tous_types": "Karazany rehetra",
+    "contribuer": "Handray anjara",
+    "attente_validation": "Miandry fanamarinana ny tolo-kevitra rehetra."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, mivantana",
+    "ecouter_direct": "Hihaino mivantana",
+    "aucun_programme": "Mbola tsy nanambara fandaharana ity onjam-peo ity."
+  },
+  "presentation_radio": {
+    "sous_titre": "Hihaino mivantana ireo onjam-peo afrikanina",
+    "intro": "Manana feo arivo, fiteny arivo ary tantara arivo i Afrika. {marque} dia manangona ireo onjam-peon'ny kaontinanta, nasionaly, eo an-toerana ary iraisam-pirenena, azo henoina mivantana amin'ny mpamaky tsotra, amin'ny fitenintsika sy ny mozikantsika, {diaspora}.",
+    "diaspora": "mba hampifanakaiky an'i Afrika sy ny diasporany",
+    "objectif_texte": "Hampamirapiratra ny fiteny sy ny kolontsaina afrikanina, hamelona ny fifanakalozan-kevitra ara-pirenena sy manerana an'i Afrika, ary hampiely amin'ny rehetra vaovao sy fahalalana ilaina, amin'ny onjam-peo, na aiza na aiza.",
+    "ecouter_titre": "Hihaino ireo onjam-peo",
+    "ecouter_texte": "Onjam-peo nasionaly, eo an-toerana ary iraisam-pirenena, azo henoina mivantana amin'ny mpamaky feo tsotra.",
+    "explorer_titre": "Hitety araka ny faritra sy sokajy",
+    "explorer_texte": "Sivano araka ny faritra sy ny karazana mozika ireo onjam-peo mba hahitanao ireo onjam-peo afrikanina tianao.",
+    "outil_direct": "Fihainoana mivantana",
+    "outil_streaming": "Streaming feo",
+    "outil_filtres": "Sivana araka ny faritra & sokajy"
+  },
+  "duree_heures": "{h} ora {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Hanala ny marika rehetra"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Tsipika fandaharana",
+    "couverture": "Faritra rakofana"
+  },
+  "bloc_contacts": {
+    "telephone": "Telefaona",
+    "email": "Mailaka",
+    "site_web": "Tranonkala",
+    "adresse": "Adiresy",
+    "contacter": "Hifandray amin'i {nom}",
+    "ce_media": "ity haino aman-jery ity"
+  },
+  "equipe_media": {
+    "titre": "Ekipa mpanoratra",
+    "voir_moins": "hijery kely kokoa",
+    "voir_plus": "hijery bebe kokoa ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Fizarana",
+    "au_total": "{n} raha atambatra",
+    "vide": "Tsy mbola manana fizarana navoaka ity fandaharana ity.",
+    "voir_plus": "Hijery fizarana bebe kokoa"
+  },
+  "videos": "tsy misy horonan-tsary | Horonan-tsary {n} | Horonan-tsary {n}",
+  "voir_tous_episodes": "Hijery ireo fizarana {n}",
+  "page_chaine": {
+    "chaine": "Fantsona",
+    "description_defaut": "Fantsona fahitalavitra {nom}",
+    "meta_titre": "{nom}, Fantsona fahitalavitra | UAfricas",
+    "introuvable": "Tsy hita ny fantsona",
+    "introuvable_texte": "Tsy misy ity fantsona ity, na efa nesorina tamin'ny fandefasana.",
+    "retour": "Hiverina any amin'ny fahitalavitra",
+    "ses_programmes": "Ny fandaharany",
+    "aucune_video": "Tsy mbola misy horonan-tsary navoaka."
+  },
+  "enregistrements": "tsy misy rakitra | Rakitra {n} | Rakitra {n}",
+  "page_station": {
+    "station": "Onjam-peo",
+    "description_defaut": "Onjam-peo {nom}",
+    "meta_titre": "{nom}, Onjam-peo | UAfricas",
+    "introuvable": "Tsy hita ny onjam-peo",
+    "introuvable_texte": "Tsy misy ity onjam-peo ity, na efa nesorina tamin'ny fandefasana.",
+    "retour": "Hiverina any amin'ny onjam-peo",
+    "aucun_enregistrement": "Tsy mbola misy rakitra navoaka.",
+    "voir_tous": "Hijery ireo rakitra {n}"
+  },
+  "page_emission": {
+    "description_defaut": "Fandaharana {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Tsy hita ny fandaharana",
+    "introuvable_texte": "Tsy misy ity fandaharana ity, na tsy navoaka.",
+    "reactions": "Fihetseham-po momba ny fandaharana",
+    "vide_videos": "Tsy mbola misy horonan-tsary navoaka ho an'ity fandaharana ity.",
+    "vide_enregistrements": "Tsy mbola misy rakitra navoaka ho an'ity fandaharana ity."
+  },
+  "page_episode": {
+    "emission": "Fandaharana",
+    "description_defaut_tele": "Fandaharana {titre}",
+    "description_defaut_radio": "Fandaharana amin'ny onjam-peo {titre}",
+    "introuvable": "Tsy hita ny fandaharana",
+    "introuvable_texte": "Tsy misy ity fandaharana ity, na efa nesorina tamin'ny fandefasana.",
+    "episode_numero": "Fizarana {n}",
+    "autres_episodes": "Fizarana hafa",
+    "voir_programme": "Hijery ny fandaharana",
+    "en_ecoute": "Eo am-pihainoana",
+    "animation": "Mpitarika:",
+    "production": "Mpamokatra:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Tsy tiako"
+  },
+  "commentaires": {
+    "vide_erreur": "Foana ny fanehoan-kevitrao.",
+    "trop_long": "Tsy tokony hihoatra ny litera {max} ny fanehoan-kevitra.",
+    "erreur_envoi": "Nisy hadisoana tamin'ny fandefasana. Azafady, andramo indray.",
+    "membre": "Mpikambana",
+    "placeholder": "Zarao ny hevitrao momba ity votoaty ity…",
+    "connexion": "{lien} mba haneho hevitra.",
+    "connectez_vous": "Midira",
+    "aucun": "Tsy mbola misy fanehoan-kevitra: aoka ho ianao no voalohany hanehoan-kevitra.",
+    "afficher_plus": "Hampiseho fanehoan-kevitra bebe kokoa"
+  },
+  "partager": {
+    "erreur": "Nisy hadisoana tamin'ny fizarana. Azafady, andramo indray.",
+    "titre": "Hizara ity votoaty ity",
+    "texte": "Jereo ny {titre} ao amin'ny AfricanS",
+    "vous_partagez": "Mizara ny {titre} ianao."
+  },
+  "signaler": {
+    "titre": "Hitatitra ity votoaty ity",
+    "vous_signalez": "Mitatitra ny {titre} amin'ny ekipa mpanara-maso ianao.",
+    "seuil_atteint": "Misaotra. Tratra ny fetran'ny fitaterana ity votoaty ity: vao nesorina tamin'ny fandefasana izy ary hodinihin'ny mpitantana iray.",
+    "deja_signale": "Efa nitatitra ity votoaty ity ianao teo aloha. Mbola voatahiry ny fitaterana nataonao.",
+    "enregistre": "Misaotra, voatahiry ny fitaterana nataonao. Hodinihin'ny mpitantana iray izany.",
+    "signale": "Voatatitra"
+  },
+  "regles": {
+    "sous_titre": "Izay tsy manan-toerana amin'ny fandefasanay",
+    "intro": "Misokatra ho an'ny feo rehetra eto amin'ny kaontinanta ny fahitalavitra sy onjam-peon'ny Africans. Mitaky fepetra iray izany fisokafana izany: {exigence}.",
+    "exigence": "tsy misy votoaty azo animbana ny olona, ny vahoaka na ny fitantanana tsara",
+    "interdits": "Votoaty voarara",
+    "attendons": "Izay andrasanay",
+    "signaler_titre": "Hitatitra votoaty",
+    "signaler_texte": "Ny mpikambana tafiditra rehetra dia afaka mitatitra votoaty, indray mandeha isaky ny votoaty. Rehefa mihoatra ny isan'ny fitaterana samihafa voafaritra, dia {retrait} mandritra ny fotoana handinihan'ny mpitantana azy: afaka mamerina azy izy avy eo na mamafa azy tanteraka.",
+    "retrait": "esorina ho azy amin'ny fandefasana ny votoaty",
+    "violence_titre": "Herisetra",
+    "violence_detail": "Fiderana, fandrisihana na fanamaivanana ny herisetra amin'ny endriny rehetra.",
+    "racisme_titre": "Fanavakavaham-bolon-koditra",
+    "racisme_detail": "Teny manavakavaka, mankahala vahiny na mampirehitra fankahalana eo amin'ny vahoaka.",
+    "discrimination_titre": "Fanavakavahana",
+    "discrimination_detail": "Votoaty manavakavaka mifandraika amin'ny maha-lahy na maha-vavy, ny fiaviana, ny fivavahana na ny fahasembanana.",
+    "gouvernance_titre": "Fitantanana ratsy",
+    "gouvernance_detail": "Fanomezan-danja ny fomba fanao mifanohitra amin'ny tombontsoa iombonana sy ny fanjakana tan-dalàna.",
+    "corruption_titre": "Kolikoly",
+    "corruption_detail": "Fampiroboroboana, fanamarinana na fanamaivanana ny kolikoly.",
+    "diffusion_titre": "Fampielezana tsy nahazoana alalana",
+    "diffusion_detail": "Fandefasana indray asa iray nefa tsy manana ny zony.",
+    "attente_sources": "Loharano azo fantarina",
+    "attente_respect": "Fanajana ny olona",
+    "attente_verifiable": "Teny azo hamarinina",
+    "attente_droits": "Zo fandefasana ananana",
+    "attente_ton": "Feo manorina"
+  },
+  "contacter_support": {
+    "titre": "Hifandray amin'i «{nom}»",
+    "sous_titre": "Manokatra resaka manokana amin'ny ekipan'ny haino aman-jery ny hafatrao.",
+    "envoye": "Lasa ny hafatra",
+    "envoye_texte": "Misokatra ny resaka: ao amin'ny fifandraisanao amin'ny hafatra no hanohizana ny fifanakalozana.",
+    "ouvrir_messagerie": "Hanokatra ny hafatra",
+    "connexion_requise": "Tsy maintsy tafiditra ianao vao afaka mandefa hafatra.",
+    "votre_message": "Ny hafatrao",
+    "placeholder": "Aseho ny tetikasanao, ny fangatahanao na ny tolo-kevitrao fiaraha-miasa…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Lohahevitry ny fantsona",
+    "une_selectionnee": "1 voafidy",
+    "aucune": "tsy misy",
+    "selectionnees": "{n} voafidy | {n} voafidy | {n} voafidy",
+    "filtrer": "Hanivana ny lohahevitra…",
+    "aucune_recherche": "Tsy misy lohahevitra mifanaraka amin'ity fikarohana ity.",
+    "requis_unique": "Tsy maintsy manondro ny lohahevitrany ny fantsona araka ny lohahevitra.",
+    "requis": "Tsy maintsy manana lohahevitra iray farafahakeliny ny haino aman-jery navoaka."
+  },
+  "selecteur_couverture": {
+    "titre": "Faritra rakofana",
+    "continentale_aide": "Miseho amin'ny faritra tsirairay ny haino aman-jery, na inona na inona ny sivana.",
+    "choisis": "Faritra voafidy",
+    "selectionnes": "Faritra {n} voafidy. | Faritra {n} voafidy. | Faritra {n} voafidy.",
+    "filtrer": "Hanivana ny faritra…",
+    "aucun_recherche": "Tsy misy faritra mifanaraka amin'ity fikarohana ity.",
+    "requis": "Tsy maintsy manambara faritra iray farafahakeliny ny haino aman-jery navoaka, na mandrakotra an'i Afrika manontolo."
+  },
+  "proposition_support": {
+    "succes_texte": "{attente} avy amin'ny ekipan'i {nom} izy io. Tsy misy navoaka raha mbola tsy raikitra ny fanapahan-kevitra. Araho ny fandrosoany avy ao amin'ny {lien}.",
+    "en_attente_decision": "Miandry fanapahan-kevitra",
+    "vos_propositions": "ny tolo-kevitrao"
+  },
+  "proposer_idee": {
+    "la_chaine": "ny fantsona",
+    "la_station": "ny onjam-peo",
+    "requis": "Takiana ny lohateny, ny famaritana ary ny fanamarinana.",
+    "titre": "Hanolotra hevitra momba ny votoaty",
+    "sous_titre": "Ho an'ny ekipan'i {nom}",
+    "succes": "Lasa ny hevitra!",
+    "compte_requis": "Mila kaonty ny fanolorana hevitra.",
+    "info": "Alefa any amin'ny ekipan'i {nom} ny hevitrao, izay irery no manapa-kevitra raha horaisina izany. Tsy mamorona votoaty ho azy ny hevitra voaray: manampy ny fisainana ara-pandaharana ao amin'ny {support} izy.",
+    "champ_titre": "Lohatenin'ny hevitra",
+    "champ_titre_placeholder": "Ohatra: Tsanganana momba ireo fanavaozana tsotra eto amintsika",
+    "champ_description": "Famaritana amin'ny antsipiriany",
+    "champ_description_placeholder": "Lazao ny lohahevitra, ny endrika kasaina, ny mpihaino na mpijery kendrena…",
+    "champ_justification": "Nahoana ity hevitra ity?",
+    "champ_justification_placeholder": "Hiaraka amin'ny hevitrao ho any amin'ny ekipa mpanoratra ity teny ity.",
+    "envoyer": "Handefa ny hevitra"
+  },
+  "demander_animation": {
+    "cette_chaine": "ity fantsona ity",
+    "cette_station": "ity onjam-peo ity",
+    "requis": "Takiana ny saha rehetra misy kintana.",
+    "titre": "Hangataka hitarika fandaharana",
+    "sous_titre": "Ao amin'ny {nom}",
+    "succes": "Lasa ny fangatahana!",
+    "compte_requis": "Mila kaonty ny fangatahana hitarika fandaharana.",
+    "avertissement_titre": "Mihoatra noho ny fandaharana iray ny andraikitra entin'ity fangatahana ity.",
+    "avertissement": "Raha ekena izany, dia ho lasa {codetenteur} ianao: afaka hitantana ny votoatin'ny {support} sy ny tabilaon'ny fandaharany ianao, mitovy amin'ny ekipany ankehitriny.",
+    "codetenteur": "mpiara-mitantana ny {nom}",
+    "champ_nom": "Anaran'ny fandaharana irina",
+    "champ_nom_placeholder": "Ohatra: Tenin'ny mpanao asa tanana",
+    "champ_presentation": "Fampahafantarana ny tetikasa",
+    "champ_presentation_placeholder": "Endrika, faharetana, fahafahan'ny fandefasana, mpijery kendrena, fomba fiteny…",
+    "champ_experience": "Ny traikefanao sy ny anjara asanao",
+    "champ_experience_placeholder": "Iza ianao? Inona ny traikefanao amin'ny fitarihana na famokarana fandaharana?",
+    "champ_justification": "Nahoana ity fangatahana ity?",
+    "champ_justification_placeholder": "Hiaraka amin'ny fangatahanao ho any amin'ny ekipan'ny haino aman-jery ity teny ity.",
+    "envoyer": "Handefa ny fangatahana"
+  },
+  "proposer_media": {
+    "err_nom": "Takiana ny anarana.",
+    "err_justification": "Hazavao amin'ny teny vitsivitsy ny antony anolorana ity votoaty ity.",
+    "err_thematique": "Misafidiana ny lohahevitry ny fantsona.",
+    "err_territoires": "Misafidiana faritra iray na maromaro, na «Faritra rehetra».",
+    "err_role": "Lazao hoe amin'ny maha-inona anao no anolorana ity haino aman-jery ity.",
+    "err_role_autre": "Lazao mazava ny anjara asa voafidy ao amin'ny «Hafa».",
+    "err_chaine": "Misafidiana ny fantsona hampifandraisina amin'ity fandaharana ity.",
+    "err_station": "Misafidiana ny onjam-peo hampifandraisina amin'ity fandaharana ity.",
+    "err_theme": "Misafidiana lohahevitra fototra.",
+    "err_theme_autre": "Lazao mazava ny lohahevitra fototra voafidy ao amin'ny «Hafa».",
+    "etape_contenu": "Ny votoaty",
+    "etape_fichiers": "Rakitra & loharano",
+    "etape_envoi": "Fifandraisana & fandefasana",
+    "sous_titre": "Dinihin'ny mpitantana alohan'ny hamoahana",
+    "succes": "Lasa ny tolo-kevitra!",
+    "succes_texte": "Hodinihin'ny mpitantana iray izy alohan'ny hamoahana. Azonao arahina avy ao amin'ny {lien} ny fandrosoany.",
+    "compte_requis": "Mila kaonty ny fanolorana votoaty.",
+    "info": "Dinihin'ny mpitantana iray ny tolo-kevitrao alohan'ny famoahana rehetra. Tsy hiseho eo amin'ny tranonkala izy raha tsy efa voamarina.",
+    "que_proposez": "Inona no atolotrao?",
+    "nom": "Anarana",
+    "nom_placeholder": "Anaran'ny fantsona, ny onjam-peo na ny fandaharana",
+    "description_placeholder": "Aseho amin'ny fehezanteny vitsivitsy ny votoaty…",
+    "portee_chaine": "Velaran'ny fantsona",
+    "portee_station": "Velaran'ny onjam-peo",
+    "territoriale": "Araka ny faritra",
+    "territoriale_aide": "Faritra iray na maromaro, na Afrika manontolo.",
+    "thematique": "Araka ny lohahevitra",
+    "thematique_aide": "Lohahevitra tokana, amin'ny faritra rehetra.",
+    "choisir_thematique": "Misafidiana lohahevitra…",
+    "thematique_info": "Tsy misy faritra tokony holazaina: mahakasika ny faritra rehetra avy hatrany ny fantsona araka ny lohahevitra.",
+    "a_quel_titre": "Amin'ny maha-inona anao no anolorana ity haino aman-jery ity?",
+    "choisir": "Misafidiana…",
+    "precisez_role": "Lazao mazava ny anjara asanao",
+    "chaine_rattachement": "Fantsona iankinany",
+    "station_rattachement": "Onjam-peo iankinany",
+    "choisir_chaine": "Misafidiana fantsona…",
+    "choisir_station": "Misafidiana onjam-peo…",
+    "aucune_chaine": "Tsy mbola misy fantsona navoaka. Atolory aloha ny iray, na andraso ny fanamarinana azy.",
+    "aucune_station": "Tsy mbola misy onjam-peo navoaka. Atolory aloha ny iray, na andraso ny fanamarinana azy.",
+    "theme_phare": "Lohahevitra fototra",
+    "choisir_theme": "Misafidiana lohahevitra…",
+    "autre_preciser": "Hafa (lazao mazava)",
+    "precisez_theme": "Lazao mazava ny lohahevitra fototra",
+    "audio": "Feo",
+    "flux": "Fikorianan'ny fandefasana",
+    "lien_placeholder": "…na apetaho rohy iray (YouTube, fikorianana an-tserasera…)",
+    "fichier_choisi": "Rakitra voafidy: {nom}, tsy azo ampiasaina ny sahan'ny rohy.",
+    "image_couverture": "Sary fonony",
+    "source": "Loharanon'ny haino aman-jery",
+    "source_placeholder": "Avy aiza ity votoaty ity?",
+    "auteur": "Mpamorona ny votoaty",
+    "auteur_placeholder": "Iza no nanao azy?",
+    "contacts_titre": "Fifandraisana amin'ny haino aman-jerinao",
+    "contacts_aide_chaine": "Tsy voatery. Haseho eo amin'ny pejy ho an'ny daholobe momba ny fantsonao ireo fifandraisana ireo rehefa voamarina ny tolo-kevitra: aza mametraka afa-tsy izay ekenao hampahafantarina ny besinimaro.",
+    "contacts_aide_station": "Tsy voatery. Haseho eo amin'ny pejy ho an'ny daholobe momba ny onjam-peonao ireo fifandraisana ireo rehefa voamarina ny tolo-kevitra: aza mametraka afa-tsy izay ekenao hampahafantarina ny besinimaro.",
+    "adresse_placeholder": "Foibe, fokontany, tanàna",
+    "pourquoi": "Nahoana ianao no manolotra ity votoaty ity?",
+    "pourquoi_placeholder": "Hiaraka amin'ny tolo-kevitrao ho any amin'ny mpitantana ity teny ity.",
+    "soumettre": "Hanolotra"
+  },
+  "page_propositions": {
+    "fil": "Tolo-kevitra haino aman-jery",
+    "titre": "Ny tolo-kevitro haino aman-jery",
+    "sous_titre": "Araho ny fandinihana ireo fantsona, onjam-peo ary fandaharana natolotrao.",
+    "meta_titre": "Ny tolo-kevitro haino aman-jery | UAfricas",
+    "vide": "Mbola tsy nanolotra haino aman-jery ianao.",
+    "vide_conseil": "Ao amin'ny pejy Onjam-peo sy Fahitalavitra no misy ny bokotra «Hanolotra votoaty».",
+    "proposee_le": "natolotra tamin'ny {date}",
+    "motif_refus": "Antony nandavana:",
+    "publiee": "Navoaka teo amin'ny tranonkala.",
+    "commentaire_admin": "Fanehoan-kevitry ny mpitantana: {commentaire}",
+    "retirer": "Hanala ity tolo-kevitra ity"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Fangatahana tsy misy lohateny",
+    "chargement": "Eo am-pakana ireo fangatahana…",
+    "vide": "Tsy misy fangatahana miandry. Hiseho eto ireo hevitra momba ny votoaty sy fangatahana hitarika fandaharana napetraky ny mpitsidika.",
+    "proposee_par": "Natolotr'i {nom}",
+    "accepter_info": "Raha ekena ity fangatahana ity dia hampidirina ao amin'ny ekipan'ny haino aman-jery i {nom}: afaka handahatra fotoam-pandefasana izy avy eo.",
+    "accepter": "Hanaiky",
+    "refuser": "Handà",
+    "proprietaire_seul": "Ny tompon'ny haino aman-jery ihany no manapa-kevitra momba ireo fangatahana ireo.",
+    "motif_refus": "Antony nandavana",
+    "minimum": "(litera {n} farafahakeliny)",
+    "motif_placeholder": "Hazavao amin'ny mpanoratra ny fanapahan-kevitrao…",
+    "confirmer_refus": "Hanamafy ny fandavana"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Mpampiasa",
+    "invitation_envoyee": "Lasa any amin'i {email} ny fanasana.",
+    "invitation_enregistree": "Voatahiry ho an'i {email} ny fanasana: haroso izany raha vao misoratra anarana io olona io.",
+    "confirmer_retrait": "Hanala an'i {nom} amin'ireo mpitantana ity haino aman-jery ity?",
+    "titre": "Mpitantana ny haino aman-jery",
+    "sous_titre": "Ireo olona nahazo alalana hitantana ity fantsona na onjam-peo ity.",
+    "vous": "(ianao)",
+    "retirer": "Hanala an'i {nom}",
+    "aucun": "Tsy misy mpitantana mavitrika ho an'ity haino aman-jery ity.",
+    "inviter_personne": "Hanasa olona",
+    "email_placeholder": "adiresy{'@'}ohatra.org",
+    "inviter": "Hanasa",
+    "anciens": "Mpitantana taloha",
+    "retire_le": "Nesorina tamin'ny {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Kaonty mifandray",
+    "enregistree": "Voatahiry ny ekipa, olona {n}. | Voatahiry ny ekipa, olona {n}. | Voatahiry ny ekipa, olona {n}.",
+    "videe": "Voafoana ny ekipa.",
+    "aide": "Ireo olona manao ity votoaty ity. Tsy maintsy fenoina ny anarana sy ny asa; tsy voatery kosa ny faritra sy ny fifandraisana.",
+    "ajouter": "Hanampy olona",
+    "vide": "Tsy misy olona voalaza. Tsy hiseho eo amin'ny pejy ho an'ny daholobe ny ampahany «ekipa».",
+    "position": "Toerana {n}{suffixe}",
+    "remonter": "Hampiakatra",
+    "descendre": "Hampidina",
+    "retirer": "Hanala ity olona ity",
+    "nom": "Anarana",
+    "prenom": "Fanampin'anarana",
+    "fonction": "Asa",
+    "fonction_placeholder": "Talen'ny fandaharana",
+    "territoire_placeholder": "Senegal",
+    "contact": "Fifandraisana ara-asa",
+    "contact_placeholder": "redaction{'@'}ohatra.org",
+    "compte": "Kaonty UAfricas:",
+    "rattache": "mifandray",
+    "non_rattache": "tsy mifandray",
+    "fermer": "hanidy",
+    "rechercher": "hikaroka",
+    "detacher": "hanaisotra",
+    "recherche_placeholder": "Anarana, fanampin'anarana na mailaka",
+    "chercher": "Hikaroka",
+    "recherche_en_cours": "Eo am-pikarohana…",
+    "aucun_compte": "Tsy nisy kaonty hita. Tsy olana izany: azo ekena tanteraka ny takelaka tsy misy kaonty.",
+    "incomplet": "Tsy maintsy manana anarana sy asa farafahakeliny ny olona tsirairay.",
+    "enregistrer": "Hitahiry ny ekipa",
+    "annuler": "Hanafoana ny fanovana nataoko",
+    "suffixe_ordinal": {
+      "zero": ".",
+      "one": ".",
+      "two": ".",
+      "few": ".",
+      "many": ".",
+      "other": "."
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Rakitra na rohy feo",
+    "media_video": "Rakitra na rohy horonan-tsary",
+    "err_titre": "Tsy maintsy fenoina ny lohatenin'ny fizarana.",
+    "err_media": "Tsy azo foronina ny fizarana raha tsy misy ny haino aman-jeriny.",
+    "mis_a_jour": "Voavao ny fizarana.",
+    "err_creation": "Tsy azo natao ny famoronana",
+    "publie": "Navoaka ny fizarana.",
+    "soumis": "Natolotra ny fizarana: ho hitan'ny besinimaro izy rehefa voamarina.",
+    "supprime": "Voafafa ny fizarana.",
+    "err_suppression": "Tsy azo natao ny famafana",
+    "err_ordre": "Nolavina ny fandaharana indray",
+    "err_operation": "Nolavina ny asa",
+    "ajouter": "Hanampy fizarana",
+    "info_validation": "Mandalo fanamarinana ny fizarana rehetra alefanao. Raha lavina, ho tonga aminao miaraka amin'ny antony izany, ary azo ovaina ny fizarana mba hatolotra indray.",
+    "vide": "Tsy mbola manana fizarana ity fandaharana ity.",
+    "monter": "Hampiakatra",
+    "media_manquant": "Tsy misy haino aman-jery",
+    "motif_refus": "Antony nandavana: {motif}",
+    "retirer_une": "Hanala amin'ny misongadina",
+    "mettre_une": "Hampisongadina",
+    "modifier_titre": "Hanova ny fizarana",
+    "nouveau_titre": "Fizarana vaovao",
+    "titre_placeholder": "Lohatenin'ny fizarana",
+    "remplacer_media": "Raha soloina ny haino aman-jerin'ny fizarana navoaka dia averina amin'ny fanamarinana izy.",
+    "numero": "Laharan'ny fizarana",
+    "duree": "Faharetana (min)",
+    "confirmer_suppression": "Hamafa ny «{titre}»?",
+    "suppression_info": "Miala amin'ny fihodinana sy amin'ny toerana ho an'ny daholobe ny fizarana. Voatahiry ny fihetseham-po sy ny fanehoan-kevitra momba azy."
+  },
+  "cadence_courte": {
+    "quotidienne": "Isan'andro",
+    "hebdomadaire": "Isan-kerinandro",
+    "ponctuelle": "Indraindray",
+    "mensuelle": "Isam-bolana"
+  },
+  "grille": {
+    "programme_inconnu": "Fandaharana tsy fantatra",
+    "confirmer_suppression": "Hamafa ny fotoam-pandefasana amin'ny {heure}?",
+    "titre": "Tabilaon'ny fandaharana",
+    "fuseau": "Voalaza araka ny {fuseau} ny ora raha tsy misy fanamarihana hafa.",
+    "ajouter": "Hanampy fotoam-pandefasana",
+    "vide": "Tsy misy fotoam-pandefasana voalahatra.",
+    "creer_premier": "Hamorona ny fotoam-pandefasana voalohany",
+    "ajouter_jour": "Hanampy fotoam-pandefasana amin'ny {jour}",
+    "aucun": "Tsy misy fotoam-pandefasana.",
+    "ep_court": "fiz. {n}",
+    "indisponible": "Tsy misy ny fandaharana: tsy manambara na inona na inona ity fotoam-pandefasana ity.",
+    "modifier_titre": "Hanova ny fotoam-pandefasana",
+    "nouveau_titre": "Fotoam-pandefasana vaovao",
+    "choisir_programme": "Misafidiana fandaharana…",
+    "episodes_publies": "tsy misy fizarana navoaka | Fizarana {n} navoaka | Fizarana {n} navoaka",
+    "cadence": "fahafahana {cadence}",
+    "sans_episode": "Raha tsy misy fizarana navoaka, tsy hanambara na inona na inona amin'ny besinimaro ity fotoam-pandefasana ity.",
+    "recurrence": "Fiverimberenana",
+    "chaque_semaine": "Isan-kerinandro",
+    "tous_les_jours": "Isan'andro",
+    "jour": "Andro",
+    "heure_debut": "Ora fanombohana",
+    "duree": "Faharetana (minitra)",
+    "fuseau_horaire": "Faritr'ora",
+    "date_effet": "Daty fanombohan'ny fihodinana",
+    "date_effet_aide": "Amin'io daty io no alefa ny fizarana voalohan'ny fandaharana; manaraka ny filaharan'ny fizarana ireo manaraka, avy eo manomboka indray ny andiany.",
+    "fin_prevue": "Hifarana amin'ny {heure}.",
+    "prochaine": "Fandefasana manaraka",
+    "rotation": "Fihodinana mifototra amin'ny {date}",
+    "rediffusion": "fandefasana indray"
+  },
+  "mes_supports": {
+    "err_titre": "Tsy maintsy fenoina ny lohateny.",
+    "err_creation": "Tsy azo natao ny famoronana.",
+    "vide": "Mbola tsy mitantana haino aman-jery ianao.",
+    "vide_aide": "Lasa mpitantana ianao rehefa voamarina ny tolo-kevitrao momba ny fantsona na onjam-peo: ianao no tompony amin'izay, na rehefa manaiky ny fanasan'ny tompony iray.",
+    "mes_invitations": "Ny fanasana ho ahy",
+    "echeances": "Fe-potoan'ny fandaharanao",
+    "attendu_le": "andrasana amin'ny {date}",
+    "deja_soumis": "tsy misy fizarana natolotra | Fizarana {n} efa natolotra, miandry fanamarinana. | Fizarana {n} efa natolotra, miandry fanamarinana.",
+    "aucun_episode": "Tsy manana fizarana navoaka ity fandaharana ity: tsy manambara na inona na inona ireo fotoam-pandefasany.",
+    "support": "Haino aman-jery",
+    "sans_nom": "Haino aman-jery tsy misy anarana",
+    "depuis": "Mpitantana nanomboka tamin'ny {date}",
+    "page_publique": "Hijery ny pejy ho an'ny daholobe",
+    "fermer_gestion": "Hanidy ny fitantanana",
+    "programmes": "Fandaharana",
+    "nouveau_programme": "Fandaharana vaovao",
+    "aucun_programme": "Tsy mbola misy fandaharana. Azo ambara tsy misy rakitra ny fandaharana: ho avy any aoriana ireo fizarany.",
+    "en_attente": "{n} miandry",
+    "refuses": "tsy misy nolavina | {n} nolavina | {n} nolavina",
+    "masquer_episodes": "Hanafina ireo fizarana",
+    "gerer_episodes": "Hitantana ireo fizarana",
+    "equipe_de": "Ekipan'ny «{titre}»",
+    "grille_sans_programme": "Tsy mbola manana fandaharana ity haino aman-jery ity: mamorona iray aloha vao manorina ny tabilaony.",
+    "thematique_support": "Lohahevitry ny haino aman-jery",
+    "thematiques_couverture": "Lohahevitra & faritra rakofana",
+    "support_thematique": "Haino aman-jery araka ny lohahevitra: mandrakotra ny faritra rehetra avy hatrany izy, tsy misy faritra rakofana tokony hosoratana.",
+    "fiche_enregistree": "Voatahiry ny takelaka.",
+    "enregistrer_fiche": "Hitahiry ny takelaka",
+    "demandes": "Fangatahana voaray",
+    "demandes_aide": "Ireo hevitra momba ny votoaty napetraky ny mpitsidika sy ireo fangatahana hitarika fandaharana natao ho an'ity haino aman-jery ity.",
+    "acces": "Fitantanana ny fidirana",
+    "acces_aide": "Iza no afaka mitantana ity haino aman-jery ity: mpiara-mitantana sy mpandrindra fandaharana. Tsy misy fiantraikany amin'ny ekipa mpanoratra navoaka etsy ambony.",
+    "creation_aide": "Ao amin'ny {nom}. Foronina ho drafitra ny fandaharana; lasa ho an'ny daholobe izy raha vao voamarina ny iray amin'ireo fizarany.",
+    "titre_placeholder": "Ohatra: Ny Adihevitra Lehibe",
+    "periodicite": "Fahafahan'ny fandefasana",
+    "periodicite_aide": "Ampiasaina hampitandremana anao raha misy fe-potoana tsy misy fizarana izy, fa tsy hanapahana hevitra momba ny fandefasana.",
+    "creer_programme": "Hamorona ny fandaharana"
+  },
+  "page_mes_supports": {
+    "titre": "Ny haino aman-jery tantaniko",
+    "sous_titre": "Ireo fantsona sy onjam-peo tantaninao: ny tabilaon'ny fandaharany, ireo fangatahana voaray ary ireo olona miaraka aminao.",
+    "meta_titre": "Ny haino aman-jery tantaniko | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Fanasana haino aman-jery",
+    "titre": "Ny fanasana haino aman-jery ho ahy",
+    "sous_titre": "Ireo tolo-kevitra hiara-mitantana fantsona na onjam-peo natolotra anao.",
+    "meta_titre": "Ny fanasana haino aman-jery ho ahy | UAfricas",
+    "acceptee": "Nekena ny fanasana.",
+    "voir_supports": "Hijery ny haino aman-jery tantaniko",
+    "vide": "Tsy misy fanasana voaray.",
+    "vide_aide": "Afaka manasa anao hiditra ao amin'ny ekipany ny tompon'ny fantsona na onjam-peo iray.",
+    "invitation_du": "fanasana tamin'ny {date}",
+    "propose_role": "Manolotra anao ho {role} i {invitant}.",
+    "expiree": "Lany daty tamin'ny {date} ity fanasana ity; tsy azo valiana intsony.",
+    "repondre_avant": "Valio alohan'ny {date}",
+    "retrouver": "Tadiavo ao amin'ny «Ny haino aman-jery tantaniko» ity haino aman-jery ity",
+    "un_detenteur": "Mpitantana iray ny haino aman-jery"
+  }
+}

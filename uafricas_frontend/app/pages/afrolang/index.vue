@@ -593,7 +593,7 @@ onMounted(async () => {
 
                   <button
                     type="button"
-                    class="ml-auto flex items-center gap-1.5 transition hover:opacity-70"
+                    class="ms-auto flex items-center gap-1.5 transition hover:opacity-70"
                     :class="expandedSalleId === salle.id ? 'font-bold text-af-chocolat' : 'text-af-corps'"
                     :aria-expanded="expandedSalleId === salle.id"
                     @click="togglePrivees(salle.id)"
@@ -631,7 +631,7 @@ onMounted(async () => {
                          salle publique ; le bouton bascule selon qu'elle existe. -->
                     <AfricansBouton
                       v-if="userStore.isAuthenticated"
-                      class="ml-auto"
+                      class="ms-auto"
                       :variante="maSallePriveeIciId ? 'primaire' : 'secondaire'"
                       :icone="maSallePriveeIciId ? 'fa-solid fa-door-open' : 'fa-solid fa-plus'"
                       :desactive="sallePriveeEnCours === (maSallePriveeIciId || 'creation')"

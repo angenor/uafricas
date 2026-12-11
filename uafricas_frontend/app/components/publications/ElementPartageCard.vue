@@ -33,7 +33,7 @@
           </p>
         </div>
         <span
-          class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
+          class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
           :class="meta.badge"
         >
           <font-awesome-icon :icon="meta.icone" class="text-[10px]" />
@@ -44,7 +44,7 @@
       <!-- Légende -->
       <p
         v-if="partage.legende"
-        class="text-gray-700 text-sm leading-relaxed mb-4 italic border-l-4 pl-3"
+        class="text-gray-700 text-sm leading-relaxed mb-4 italic border-s-4 ps-3"
         :class="meta.legende"
       >
         « {{ partage.legende }} »

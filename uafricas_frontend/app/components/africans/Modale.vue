@@ -47,7 +47,7 @@
             </button>
 
             <div class="p-8">
-              <div class="flex items-center gap-3 pr-10">
+              <div class="flex items-center gap-3 pe-10">
                 <font-awesome-icon v-if="icone" :icon="icone" class="size-6 text-af-chocolat" />
                 <h2 :id="idTitre" class="text-[20px]/[1.4] font-bold">{{ titre }}</h2>
               </div>

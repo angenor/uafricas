@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Ny lisitry ny fahaizana manokana afrikana sy taranaka afrikana",
+    "aide": "Inona no atao hoe Diapertise?",
+    "reinitialiser_filtres": "Hamerina amin'ny laoniny ny sivana",
+    "voir_profil": "Hijery ny mombamomba",
+    "contacter": "Hifandray",
+    "annees_experience": "{n} taona traikefa | {n} taona traikefa | {n} taona traikefa",
+    "toutes_specialites": "Ny sehatra manokana rehetra",
+    "tous_territoires": "Ny faritra rehetra",
+    "specialite": "Sehatra manokana",
+    "situation_professionnelle": "Toe-draharaha ara-asa",
+    "peu_importe": "Na inona na inona"
+  },
+  "index": {
+    "titre_page": "Diapertise: ny lisitry ny fahaizana manokana afrikana | AfricanS",
+    "description_page": "Mitadiava ireo manam-pahaizana afrikana sy taranaka afrikana tsara indrindra amin'ny sehatra rehetra",
+    "faire_connaitre": "Hampahafantatra ny fahaizako",
+    "rechercher_expert": "Hikaroka manam-pahaizana",
+    "recherche_placeholder": "Anarana, sehatra, teny fototra…",
+    "sur_mesure": "Araka ny filanao",
+    "total": "Tsy misy manam-pahaizana | {n} manam-pahaizana | {n} manam-pahaizana",
+    "trier_par": "Handahatra araka ny",
+    "tri": {
+      "recent": "Ny vaovao indrindra",
+      "experience": "Ny be traikefa indrindra",
+      "rating": "Ny nahazo naoty tsara indrindra"
+    },
+    "page_precedente": "Pejy teo aloha",
+    "page_suivante": "Pejy manaraka",
+    "aucun_titre": "Tsy nisy manam-pahaizana hita",
+    "aucun_texte": "Andramo ovaina ny fepetra fikarohanao na jereo ny sehatra fahaizana hafa."
+  },
+  "categories": {
+    "tout": "Rehetra",
+    "agriculture": "Fambolena",
+    "informatique": "Informatika",
+    "electronique": "Elektronika",
+    "immobilier": "Trano sy tany",
+    "mecanique": "Mekanika",
+    "sante": "Fahasalamana",
+    "education": "Fanabeazana",
+    "finance": "Fitantanam-bola"
+  },
+  "profils": {
+    "tous": "Ny mombamomba rehetra",
+    "recherche_emploi": "Mitady asa",
+    "en_emploi": "Miasa",
+    "consultance": "Mpanolotsaina",
+    "volontariat_expertise": "Asa an-tsitrapo (fizarana fahaizana)",
+    "recherche_nouvelles_opportunites": "Miasa nefa mitady fahafahana vaovao"
+  },
+  "objectifs": {
+    "reseautage": "Fifandraisana",
+    "consultance": "Fanolorantsaina",
+    "recherche_emploi": "Fitadiavana asa",
+    "offre_services_court_terme": "Tolotra asa fohy fotoana",
+    "travail_vacances": "Asa mandritra ny fialan-tsasatra (Sabbafrica)",
+    "volontariat": "Asa an-tsitrapo",
+    "benevolat": "Asa maimaim-poana"
+  },
+  "carte_fil": {
+    "rejoint": "Niditra {quand}",
+    "bandeau": "Fahaizana vaovao azo jerena ao amin'ny Diapertise",
+    "action": "manolotra ny fahaizany"
+  },
+  "carte": {
+    "expert_defaut": "Manam-pahaizana",
+    "photo_de": "Sarin'i {nom}"
+  },
+  "decouverte": {
+    "intro": "Manerana izao tontolo izao, misy Afrikana, na eto amin'ny kaontinanta na any amin'ny diaspora, mitondra fahaizana sarobidy. {marque} no manangona azy ireo ao anatin'ny toerana tokana mba hahatonga azy ho {visibles}, ho fampandrosoana ny kaontinanta.",
+    "intro_visibles": "hita maso sy mora angatahina",
+    "ce_que_vous_pouvez": "Izay azonao atao eto",
+    "outils_titre": "Ireo fitaovana omena anao",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hanentana ny haren'ny talenta ao amin'ny diaspora, hanamafy ny fahaizana ara-teknika, ara-tsiansa ary ara-pitantanana any Afrika, ary hampielezana ny fahalalana sy ny fomba fanao tsara.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Lisitra manerantany",
+        "texte": "Fantaro ireo manam-pahaizana sy matihanina afrikana sy taranaka afrikana, na aiza na aiza misy azy."
+      },
+      "recherche": {
+        "titre": "Fikarohana araka ny filanao",
+        "texte": "Sivano araka ny sehatra, ny faritra na ny toe-draharaha ara-asa, ary hamafiso araka ny fepetranao."
+      },
+      "contact": {
+        "titre": "Fifandraisana mivantana",
+        "texte": "Jereo ny takelaky ny manam-pahaizana iray ary mifandraisa mivantana aminy."
+      },
+      "proposer": {
+        "titre": "Atolory ny fahaizanao",
+        "texte": "Apetraho ny fangatahanao sy ny CV-nao mba hidirana ao amin'ny lisitry ny manam-pahaizana."
+      }
+    },
+    "outils": {
+      "base": "Tahiry momba ny manam-pahaizana",
+      "multicritere": "Fikarohana amin'ny fepetra maro",
+      "fiches": "Takelaka amin'ny antsipiriany",
+      "candidature": "Fangatahana an-tserasera",
+      "notation": "Naoty sy tolo-kevitra"
+    }
+  },
+  "filtres": {
+    "titre": "Sivana",
+    "zone": {
+      "tout": "Manerantany",
+      "afrique": "Afrika",
+      "hors_afrique": "Ivelan'i Afrika"
+    },
+    "tous_territoires_afrique": "Ny faritra rehetra ao Afrika",
+    "tous_territoires_hors_afrique": "Ny faritra rehetra ivelan'i Afrika",
+    "zone_titre": "Faritra",
+    "situation": "Toe-draharaha"
+  },
+  "hero": {
+    "titre": "Hanentana fahaizana avo lenta",
+    "sous_titre": "Mifandraisa amin'ireo manam-pahaizana afrikana sy taranaka afrikana tsara indrindra",
+    "texte": "Hanome lanja ao anatin'ny toerana tokana ny fahaizana afrikana sy taranaka afrikana, ary handrisika ny orinasa any Afrika hampiasa ireo loharano mety eto amin'ny kaontinanta sy any ivelany.",
+    "en_savoir_plus": "Hahafantatra bebe kokoa momba ny Diapertise",
+    "recherche_placeholder": "Hikaroka manam-pahaizana, fahaizana…",
+    "stat_experts": "Manam-pahaizana",
+    "stat_domaines": "Sehatra",
+    "stat_territoires": "Faritra"
+  },
+  "notation": {
+    "erreur": "Tsy afaka notahirizina ny naoty",
+    "titre": "Naoty",
+    "moyenne": "{note}/5",
+    "avis": "Tsy misy hevitra | {n} hevitra | {n} hevitra",
+    "votre_note": "Ny naotinao",
+    "notez": "Omeo naoty ity manam-pahaizana ity",
+    "donner_note": "Hanome naoty {n} amin'ny 5",
+    "connexion": "Midira mba hanomezana naoty ity manam-pahaizana ity."
+  },
+  "sur_mesure": {
+    "titre": "Hitady manam-pahaizana araka ny filanao",
+    "sous_titre": "Hamafiso tsikelikely ny fepetranao mba hahitana ny mombamomba tonga lafatra",
+    "compteur": "{nombre} manam-pahaizana mifanaraka amin'ny fepetranao | {nombre} manam-pahaizana mifanaraka amin'ny fepetranao | {nombre} manam-pahaizana mifanaraka amin'ny fepetranao",
+    "domaine": {
+      "titre": "Sehatry ny fahaizana",
+      "sous_titre": "Amin'ny sehatra inona no itadiavanao manam-pahaizana?"
+    },
+    "territoire": {
+      "sous_titre": "Amin'ny faritra inona no tianao hahitana io manam-pahaizana io?"
+    },
+    "situation": {
+      "sous_titre": "Fahafahana manao ahoana no tadiavinao?"
+    },
+    "recherche": {
+      "titre": "Teny fototra (tsy voatery)",
+      "sous_titre": "Fahaizana voafaritra, anarana, sehatra…",
+      "placeholder": "Ohatra: angovo avy amin'ny masoandro, lalàna momba ny raharaham-barotra…"
+    },
+    "aucun": "Tsy misy",
+    "rechercher_territoire": "Hikaroka faritra…",
+    "aucun_territoire": "Tsy misy faritra mifanaraka amin'ny «{terme}».",
+    "passer": "Handingana",
+    "reinitialiser_criteres": "Hamerina amin'ny laoniny ny fepetra",
+    "voir_resultats": "Hijery valiny {n} | Hijery valiny {n} | Hijery valiny {n}",
+    "voir_tous": "Hijery ny manam-pahaizana rehetra"
+  },
+  "presentation": {
+    "sous_titre": "Ireo talenta afrikana, voangona ary mora angatahina",
+    "compris": "Azoko"
+  },
+  "devenir": {
+    "titre": "Hanolotra ny fahaizako",
+    "titre_page": "Hanolotra ny fahaizako | AfricanS",
+    "sous_titre": "Fenoy ny mombamomba anao ary atolory ny fahaizanao. Ho dinihin'ny mpitantana ny fangatahanao alohan'ny hamoahana azy.",
+    "ma_candidature": "Ny fangatahako",
+    "etape_sur": "Dingana {n} amin'ny {total}",
+    "succes": {
+      "titre": "Lasa ny fangatahana",
+      "texte": "Ho dinihin'ny mpitantana izy io. Hampahafantarina anao ny fanapahan-kevitra."
+    },
+    "voir_expertises": "Hijery ny fahaizana",
+    "mon_profil": "Ny mombamomba ahy",
+    "active": {
+      "deja_expert": "Efa manam-pahaizana ianao",
+      "en_examen": "Fangatahana eo am-pandinihana",
+      "publiee": "Navoaka ao amin'ny lisitra ny fahaizanao.",
+      "a_examiner": "Mbola tsy maintsy dinihin'ny mpitantana izy io. Hampahafantarina anao ny fanapahan-kevitra."
+    },
+    "refusee": {
+      "titre": "Nolavina ny fangatahanao teo aloha.",
+      "texte": "Azonao ahitsy izy io ary alefa indray."
+    },
+    "etapes_aria": "Dingan'ny fangatahana",
+    "changer_photo": "Hanova ny sary",
+    "photo_aide": "JPEG na PNG, endrika efamira no tsara indrindra.",
+    "champs": {
+      "fonction": "Asa *",
+      "fonction_placeholder": "Ohatra: injeniera rindrambaiko, dokotera, agronoma…",
+      "territoire": "Faritra onenana *",
+      "domaine": "Sehatry ny fahaizana *",
+      "domaine_autre": "Lazao mazava ny sehatrao *",
+      "domaine_autre_placeholder": "Ny sehatry ny fahaizanao",
+      "specialites": "Sehatra manokana (tsy voatery)",
+      "specialites_aide": "Sehatra kely na fahaizana voafaritra. Dimy ambin'ny folo farafahabetsany.",
+      "specialites_placeholder": "Ohatra: famoronana tranonkala, kardiolojia…",
+      "biographie": "Tantaram-piainana *",
+      "biographie_placeholder": "Ny dianao, izay hainao atao, izay tadiavinao hampitaina.",
+      "biographie_aide": "Eo anelanelan'ny litera 10 sy 5 000.",
+      "annees": "Taona traikefa *",
+      "situations": "Toe-draharaha ara-asa *",
+      "objectifs": "Tanjona ankehitriny (tsy voatery)",
+      "realisations": "Zava-bita (tsy voatery)",
+      "realisations_placeholder": "Zava-bita iray miavaka",
+      "portfolio": "Portfolio / tranonkala (tsy voatery)",
+      "linkedin": "Mombamomba LinkedIn (tsy voatery)",
+      "cv": "CV (tsy voatery, PDF)",
+      "choisir_fichier": "Hifidy rakitra",
+      "aucun_fichier": "Tsy misy rakitra voafidy",
+      "cv_aide": "PDF ihany, 10 Mo farafahabetsany."
+    },
+    "retirer": "Hanala {nom}",
+    "retirer_realisation": "Hanala ny zava-bita {n}",
+    "envoi_en_cours": "Eo am-pandefasana…",
+    "soumettre": "Handefa ny fangatahako",
+    "progression": "Fandrosoana",
+    "bon_a_savoir": {
+      "titre": "Tsara ho fantatra",
+      "examen": "Dinihin'ny mpitantana ny fangatahanao alohan'ny hamoahana azy.",
+      "profil": "Ny asa, ny faritra ary ny sary dia manavao ny mombamomba anao koa.",
+      "saisie": "Tsy voatahiry ny zavatra nosoratana raha miala amin'ny pejy ianao."
+    },
+    "etapes": {
+      "profil": "Ny mombamomba ahy",
+      "expertise": "Ny fahaizako",
+      "parcours": "Ny diako",
+      "references": "Ny porofoko"
+    },
+    "erreurs": {
+      "cv_pdf": "Tsy maintsy rakitra PDF ny CV.",
+      "cv_taille": "Tsy tokony hihoatra ny 10 Mo ny CV.",
+      "fonction": "Ilaina ny asanao.",
+      "territoire": "Fidio ny faritra onenanao.",
+      "domaine": "Fidio ny sehatry ny fahaizana.",
+      "domaine_autre": "Lazao mazava ny sehatry ny fahaizanao.",
+      "domaine_autre_longueur": "Tsy tokony hihoatra ny litera 120 ny fanazavana.",
+      "biographie_courte": "Tsy maintsy misy litera 10 farafahakeliny ny tantaram-piainana.",
+      "biographie_longue": "Tsy tokony hihoatra ny litera 5000 ny tantaram-piainana.",
+      "annees": "Tsy maintsy isa tsara ny isan'ny taona.",
+      "situations": "Fidio toe-draharaha ara-asa iray farafahakeliny.",
+      "portfolio": "Tsy maintsy manomboka amin'ny http:// na https:// ny rohy",
+      "linkedin": "Ampidiro URL LinkedIn manan-kery (https://www.linkedin.com/…).",
+      "corriger": "Azafady, ahitsio ireo saha voalaza.",
+      "non_enregistree": "Tsy afaka notahirizina ny fangatahana.",
+      "soumission": "Nisy hadisoana nitranga nandritra ny fandefasana."
+    }
+  }
+}

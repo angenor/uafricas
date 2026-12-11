@@ -119,9 +119,9 @@ const surConfirmerSuppression = () => {
 <template>
   <div
     class="
-      absolute right-0 top-0 z-10 h-full w-80 border-l border-stone-200 bg-white shadow-lg
+      absolute right-0 top-0 z-10 h-full w-80 border-s border-stone-200 bg-white shadow-lg
       max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:top-auto max-md:h-auto max-md:max-h-[55vh]
-      max-md:w-full max-md:rounded-t-2xl max-md:border-l-0 max-md:border-t
+      max-md:w-full max-md:rounded-t-2xl max-md:border-s-0 max-md:border-t
       animate-slide-in overflow-hidden flex flex-col
     "
   >

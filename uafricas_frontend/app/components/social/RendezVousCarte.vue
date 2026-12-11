@@ -140,7 +140,7 @@ const peutAnnuler = computed(() =>
       <button
         v-if="peutAnnuler"
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-red-600 hover:bg-red-50 transition ml-auto"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-red-600 hover:bg-red-50 transition ms-auto"
         @click="emit('annuler')"
       >
         <font-awesome-icon icon="fa-solid fa-ban" /> {{ t('commun.actions.annuler') }}

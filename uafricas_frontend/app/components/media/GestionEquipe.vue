@@ -359,7 +359,7 @@ const classeChamp = computed(() =>
               <li v-for="compte in resultatsCompte" :key="compte.id">
                 <button
                   type="button"
-                  class="w-full rounded px-2 py-1.5 text-left text-sm transition-colors"
+                  class="w-full rounded px-2 py-1.5 text-start text-sm transition-colors"
                   :class="sombre ? 'text-white/80 hover:bg-af-fond' : 'text-af-corps hover:bg-af-fond'"
                   @click="rattacher(index, compte)"
                 >

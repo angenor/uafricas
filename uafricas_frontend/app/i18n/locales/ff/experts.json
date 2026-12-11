@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Limto ganndal Afirkankooɓe e ɓiɓɓe Afirik ɓe janane",
+    "aide": "Ko woni Diapertise ?",
+    "reinitialiser_filtres": "Fuɗɗito suɓe",
+    "voir_profil": "Ndaar porfil",
+    "contacter": "Jokkondir",
+    "annees_experience": "{n} hitaande golle | {n} hitaande golle | {n} duuɓi golle",
+    "toutes_specialites": "Fannuuji ganndal fof",
+    "tous_territoires": "Leyɗe fof",
+    "specialite": "Fannu ganndal",
+    "situation_professionnelle": "Ngonka golle",
+    "peu_importe": "Fof no moƴƴi"
+  },
+  "index": {
+    "titre_page": "Diapertise : limto ganndal Afirkankooɓe | AfricanS",
+    "description_page": "Tawee annduɓe Afirkankooɓe e ɓiɓɓe Afirik ɓurɓe moƴƴude e fannuuji fof",
+    "faire_connaitre": "Anndin ganndal am",
+    "rechercher_expert": "Yiylo ganndo",
+    "recherche_placeholder": "Innde, fannu, konngol yiylorgol…",
+    "sur_mesure": "Fodde mon",
+    "total": "alaa ganndo | {n} ganndo | {n} annduɓe",
+    "trier_par": "Fawon e",
+    "tri": {
+      "recent": "Kesooji ɓuri",
+      "experience": "Ɓurɓe heewde pinal",
+      "rating": "Ɓurɓe heɓde limooje moƴƴe"
+    },
+    "page_precedente": "Hello ɓaawo",
+    "page_suivante": "Hello yeeso",
+    "aucun_titre": "Alaa ganndo tawaa",
+    "aucun_texte": "Eto waylude ko yiylotonon maa yiylo e fannuuji ganndal goo."
+  },
+  "categories": {
+    "tout": "Fof",
+    "agriculture": "Ndemri",
+    "informatique": "Enformatik",
+    "electronique": "Elektoronik",
+    "immobilier": "Cuuɗi e leyɗe",
+    "mecanique": "Mekanik",
+    "sante": "Cellal",
+    "education": "Jaŋde",
+    "finance": "Ngalu"
+  },
+  "profils": {
+    "tous": "Porfiluuji fof",
+    "recherche_emploi": "Ina yiyloo golle",
+    "en_emploi": "Ina gollude",
+    "consultance": "Wasiyoowo",
+    "volontariat_expertise": "Golle yiɗde (senndugol ganndal)",
+    "recherche_nouvelles_opportunites": "Ina gollude kono ina yiyloo baawɗe kese"
+  },
+  "objectifs": {
+    "reseautage": "Jokkondiral",
+    "consultance": "Wasiyaagol",
+    "recherche_emploi": "Yiylaade golle",
+    "offre_services_court_terme": "Hokkude kuuɗe e sahaa ɓadiiɗo",
+    "travail_vacances": "Golle feereeje (Sabbafrica)",
+    "volontariat": "Golle yiɗde",
+    "benevolat": "Golle meere"
+  },
+  "carte_fil": {
+    "rejoint": "Tawtoake {quand}",
+    "bandeau": "Ganndal keso ina woodi e Diapertise",
+    "action": "ina hokka ganndal mum"
+  },
+  "carte": {
+    "expert_defaut": "Ganndo",
+    "photo_de": "Foto {nom}"
+  },
+  "decouverte": {
+    "intro": "E nder aduna fof, Afirkankooɓe, worɓe e rewɓe, e kontinan oo e janane, ina njogii ganndal tedduɗo. {marque} ina rennda ɓe e nokku gooto ngam waɗde ɓe {visibles}, ngam wallude ɓantal kontinan oo.",
+    "intro_visibles": "ɓe yiyotooɓe, ɓe weeɓi ɗaɓɓitaade",
+    "ce_que_vous_pouvez": "Ko mbaawuɗon waɗde ɗoon",
+    "outils_titre": "Kuutorɗe ɗe ngoodanaa on",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Rennditinde ndañaari annduɓe janane, ɓeydude ganndal teknik, sians e jiilgol e nder Afirik, e yaajnude ganndal e golle moƴƴe.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Limto aduna fof",
+        "texte": "Anndee annduɓe e golloobe Afirkankooɓe e ɓiɓɓe Afirik, ɗo ɓe ngonnoo fof."
+      },
+      "recherche": {
+        "titre": "Yiylorgol fodde mon",
+        "texte": "Suɓee e fannu, leydi maa ngonka golle, ɓeydee laɓɓinde e ko njiɗɗon."
+      },
+      "contact": {
+        "titre": "Jokkondiral peewngal",
+        "texte": "Ndaaree karte ganndo, jokkondiron e makko tigi."
+      },
+      "proposer": {
+        "titre": "Hollee ganndal mon",
+        "texte": "Neldee ɗaɓɓitannde mon e CV mon ngam tawtaade limto annduɓe."
+      }
+    },
+    "outils": {
+      "base": "Banke kabaruuji annduɓe",
+      "multicritere": "Yiylorgol e laabi keewɗi",
+      "fiches": "Karteeji timmuɗi",
+      "candidature": "Ɗaɓɓitannde e enternet",
+      "notation": "Limooje & wasiyaaji"
+    }
+  },
+  "filtres": {
+    "titre": "Suɓe",
+    "zone": {
+      "tout": "Aduna fof",
+      "afrique": "Afirik",
+      "hors_afrique": "Caggal Afirik"
+    },
+    "tous_territoires_afrique": "Leyɗe Afirik fof",
+    "tous_territoires_hors_afrique": "Leyɗe caggal Afirik fof",
+    "zone_titre": "Diiwaan",
+    "situation": "Ngonka"
+  },
+  "hero": {
+    "titre": "Rennditin ganndal ɓurngal toowde",
+    "sous_titre": "Jokkondiree e annduɓe Afirkankooɓe e ɓiɓɓe Afirik ɓurɓe moƴƴude",
+    "texte": "Teddinde e nokku gooto ganndal Afirkankooɓe e ɓiɓɓe Afirik, e yeeyde kompaniiji Afirik ngam nafitaade kuutorɗe moƴƴe e kontinan oo e caggal mum.",
+    "en_savoir_plus": "Anndu ko ɓeydi e Diapertise",
+    "recherche_placeholder": "Yiylo ganndo, ganndal…",
+    "stat_experts": "Annduɓe",
+    "stat_domaines": "Fannuuji",
+    "stat_territoires": "Leyɗe"
+  },
+  "notation": {
+    "erreur": "Dannditaade limoore nde waawaaki",
+    "titre": "Limoore",
+    "moyenne": "{note}/5",
+    "avis": "alaa miijo | {n} miijo | {n} miijooji",
+    "votre_note": "Limoore mon",
+    "notez": "Hokku ganndo oo limoore",
+    "donner_note": "Hokku limoore {n} e nder 5",
+    "connexion": "Naatee ngam hokkude ganndo oo limoore."
+  },
+  "sur_mesure": {
+    "titre": "Yiylo ganndo fodde mon",
+    "sous_titre": "Laɓɓinee ko njiɗɗon daawal e daawal ngam tawde porfil moƴƴo",
+    "compteur": "{nombre} ganndo ina fotondi e ko njiɗɗon | {nombre} ganndo ina fotondi e ko njiɗɗon | {nombre} annduɓe ina fotondi e ko njiɗɗon",
+    "domaine": {
+      "titre": "Fannu ganndal",
+      "sous_titre": "E fannu honɗum njiylotoɗon ganndo ?"
+    },
+    "territoire": {
+      "sous_titre": "E leydi honndi njiɗɗon tawde ganndo oo ?"
+    },
+    "situation": {
+      "sous_titre": "Ngonka honɗum njiylotoɗon ?"
+    },
+    "recherche": {
+      "titre": "Konngol yiylorgol (suɓaade)",
+      "sous_titre": "Ganndal keeriiɗo, innde, fannu golle…",
+      "placeholder": "Misal : naange semmbe, sariya njulaagu…"
+    },
+    "aucun": "Alaa",
+    "rechercher_territoire": "Yiylo leydi…",
+    "aucun_territoire": "Alaa leydi fotondiri e « {terme} ».",
+    "passer": "Diw",
+    "reinitialiser_criteres": "Fuɗɗito ko suɓaa",
+    "voir_resultats": "Ndaar {n} jaabawol | Ndaar {n} jaabawol | Ndaar {n} jaabawuuji",
+    "voir_tous": "Ndaar annduɓe fof"
+  },
+  "presentation": {
+    "sous_titre": "Ɗowtiiɓe Afirkankooɓe, renndiiɓe, weeɓɓe ɗaɓɓitaade",
+    "compris": "Mi faami"
+  },
+  "devenir": {
+    "titre": "Hokku ganndal am",
+    "titre_page": "Hokku ganndal am | AfricanS",
+    "sous_titre": "Timminee porfil mon, hollee ganndal mon. Toppitiiɗo maa ndaaru ɗaɓɓitannde mon ado nde bayyinaama.",
+    "ma_candidature": "Ɗaɓɓitannde am",
+    "etape_sur": "Daawal {n} e {total}",
+    "succes": {
+      "titre": "Ɗaɓɓitannde neldaama",
+      "texte": "Toppitiiɗo maa ndaaru nde. Maa on kabaraa ko feewni."
+    },
+    "voir_expertises": "Ndaar ganndal",
+    "mon_profil": "Porfil am",
+    "active": {
+      "deja_expert": "On ganndo gila",
+      "en_examen": "Ɗaɓɓitannde ina ndaaree",
+      "publiee": "Ganndal mon bayyinaama e limto oo.",
+      "a_examiner": "Toppitiiɗo ina haani ndaarude nde tawo. Maa on kabaraa ko feewni."
+    },
+    "refusee": {
+      "titre": "Ɗaɓɓitannde mon adiinde nde salaama.",
+      "texte": "Mbaawon peewnude nde, neldon nde kadi."
+    },
+    "etapes_aria": "Daawe ɗaɓɓitannde",
+    "changer_photo": "Waylu foto",
+    "photo_aide": "JPEG maa PNG, foto naɓɓiindi ɓuri moƴƴude.",
+    "champs": {
+      "fonction": "Golle *",
+      "fonction_placeholder": "Misal : enjenyeer lojisiyel, cafroowo, ganndo ndemri…",
+      "territoire": "Leydi ɗo njooɗiɗon *",
+      "domaine": "Fannu ganndal *",
+      "domaine_autre": "Laɓɓinee fannu mon *",
+      "domaine_autre_placeholder": "Fannu ganndal mon",
+      "specialites": "Fannuuji keeriiɗi (suɓaade)",
+      "specialites_aide": "Fannuuji pamaruuji maa ganndal keeriiɗo. Sappo e jowi ɓurata.",
+      "specialites_placeholder": "Misal : sosgol lowe enternet, cafrol ɓernde…",
+      "biographie": "Daartol nguurndam *",
+      "biographie_placeholder": "Laawol mon, ko mbaawuɗon waɗde, ko njiɗɗon jannginde.",
+      "biographie_aide": "Hakkunde alkule 10 e 5 000.",
+      "annees": "Duuɓi golle *",
+      "situations": "Ngonka (ngonkaaji) golle *",
+      "objectifs": "Faandaaje jooni (suɓaade)",
+      "realisations": "Golle waɗaaɗe (suɓaade)",
+      "realisations_placeholder": "Golle mawɗe ɗe ngaɗɗon",
+      "portfolio": "Portfolio / lowre enternet (suɓaade)",
+      "linkedin": "Porfil LinkedIn (suɓaade)",
+      "cv": "CV (suɓaade, PDF)",
+      "choisir_fichier": "Suɓo fiise",
+      "aucun_fichier": "Alaa fiise suɓaaɗo",
+      "cv_aide": "PDF tan, 10 Mo ɓurata."
+    },
+    "retirer": "Ittu {nom}",
+    "retirer_realisation": "Ittu golle waɗaaɗe {n}",
+    "envoi_en_cours": "Ina nelda…",
+    "soumettre": "Neldu ɗaɓɓitannde am",
+    "progression": "Yahdu",
+    "bon_a_savoir": {
+      "titre": "Ko moƴƴi anndude",
+      "examen": "Toppitiiɗo ina ndaara ɗaɓɓitannde mon ado nde bayyinaama.",
+      "profil": "Golle, leydi e foto ina kesɗitina kadi porfil mon.",
+      "saisie": "Ko mbinndiɗon danndetaake so on accii hello ngoo."
+    },
+    "etapes": {
+      "profil": "Porfil am",
+      "expertise": "Ganndal am",
+      "parcours": "Laawol am",
+      "references": "Seedeeji am"
+    },
+    "erreurs": {
+      "cv_pdf": "CV ina haani wonde fiise PDF.",
+      "cv_taille": "CV fotaani ɓurde 10 Mo.",
+      "fonction": "Golle mon ina njiɗaa.",
+      "territoire": "Suɓee leydi ɗo njooɗiɗon.",
+      "domaine": "Suɓee fannu ganndal.",
+      "domaine_autre": "Laɓɓinee fannu ganndal mon.",
+      "domaine_autre_longueur": "Laɓɓingol ngol fotaani ɓurde alkule 120.",
+      "biographie_courte": "Daartol nguurndam ina haani heewde alkule 10 e ley.",
+      "biographie_longue": "Daartol nguurndam fotaani ɓurde alkule 5000.",
+      "annees": "Limoore duuɓi ina haani wonde ko ɓuri 0 maa 0.",
+      "situations": "Suɓee ngonka golle gooto e ley.",
+      "portfolio": "Jokkol ngol ina haani fuɗɗorde http:// maa https://",
+      "linkedin": "Hollee URL LinkedIn moƴƴo (https://www.linkedin.com/…).",
+      "corriger": "Peewnee ɗoo ɗo hollaa.",
+      "non_enregistree": "Dannditaade ɗaɓɓitannde nde waawaaki.",
+      "soumission": "Juumre waɗii e nelgol ngol."
+    }
+  }
+}

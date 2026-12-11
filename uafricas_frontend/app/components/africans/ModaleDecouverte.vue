@@ -27,7 +27,7 @@
       <!-- Les pastilles ne sont pas décoratives : elles disent combien
            d'écrans restent, et ce sont des boutons, revenir en arrière sans
            refermer la modale doit être possible. -->
-      <div class="mr-auto flex items-center gap-2">
+      <div class="me-auto flex items-center gap-2">
         <button
           v-for="i in nombreEtapes"
           :key="i"

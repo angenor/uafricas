@@ -265,7 +265,7 @@
           type="file"
           accept="image/jpeg,image/png,image/webp"
           multiple
-          class="block w-full text-sm text-af-corps file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-af-chocolat/10 file:text-af-chocolat hover:file:bg-af-chocolat/20"
+          class="block w-full text-sm text-af-corps file:me-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-af-chocolat/10 file:text-af-chocolat hover:file:bg-af-chocolat/20"
           @change="onFichiersSelectionnes"
         />
         <div v-if="apercus.length > 0" class="flex flex-wrap gap-3 mt-3">
@@ -393,7 +393,7 @@
         v-if="etapeCourante > 0"
         variante="secondaire"
         icone="fa-solid fa-arrow-left"
-        class="ml-auto"
+        class="ms-auto"
         @click="etapeCourante -= 1"
       >
         {{ $t('commun.actions.precedent') }}
@@ -402,7 +402,7 @@
       <AfricansBouton
         v-if="etapeCourante < ETAPES.length - 1"
         icone="fa-solid fa-arrow-right"
-        :class="etapeCourante === 0 && 'ml-auto'"
+        :class="etapeCourante === 0 && 'ms-auto'"
         @click="suivant"
       >
         {{ $t('commun.actions.suivant') }}

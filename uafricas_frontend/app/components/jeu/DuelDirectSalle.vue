@@ -6,7 +6,7 @@
         <template v-if="etat && etat.rang > 0">{{ t('jeu.duel_direct.manche', { rang: etat.rang, sur: etat.sur }) }}</template>
         <template v-else>{{ t('jeu.duel_direct.salle') }}</template>
       </span>
-      <span class="ml-auto text-[15px]/[1.4] font-bold tabular-nums text-af-encre">
+      <span class="ms-auto text-[15px]/[1.4] font-bold tabular-nums text-af-encre">
         {{ t('jeu.duel_direct.vous') }} {{ etat?.mes_bonnes ?? 0 }} – {{ etat?.ses_bonnes ?? 0 }} {{ adversaireNom }}
       </span>
     </div>

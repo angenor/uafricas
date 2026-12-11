@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Horo & ilimi | AfricanS",
+    "accroche": "Koyo, isar da ilimi, saduwa"
+  },
+  "actions": {
+    "titre_page": "Ayyuka | AfricanS",
+    "meta_description": "Ku gano shirye-shiryenmu don Afirka",
+    "titre": "Ayyuka",
+    "sous_titre": "Shirye-shirye don Afirka",
+    "accroche": "Fannoni huɗu na himma",
+    "bientot": "Zai samu nan ba da jimawa ba",
+    "cartes": {
+      "c1": {
+        "titre": "Al'adu da ci gaba",
+        "description": "Daraja da inganta wadatar al'adun Afirka a matsayin injin ci gaba."
+      },
+      "c2": {
+        "titre": "Muhalli da yanayi",
+        "description": "Aiwatar da mafita masu ɗorewa don kiyaye muhallin Afirka."
+      },
+      "c3": {
+        "titre": "Ilimi da horo",
+        "description": "Ƙarfafa iyawa ta hanyar samun ingantaccen ilimi ga kowa."
+      },
+      "c4": {
+        "titre": "Haɗin kai da kasuwar Afirka",
+        "description": "Ƙarfafa haɗin gwiwar tattalin arziki da haɗin kan kasuwanni a faɗin nahiyar."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Ƙwarewar 'yan ƙasashen waje",
+      "opportunites": "Damarmaki a Afirka",
+      "sabbatiques": "Musayar hutun karatu"
+    },
+    "titre_page": "Inganta Ɗabi'un Afirka | AfricanS",
+    "meta_description": "Ku gano ɗabi'un Afirka da na zuriyar Afirka ta hanyar ForAfrica, Afrocult da Afromarket",
+    "titre": "Inganta Ɗabi'u",
+    "sous_titre": "Ɗabi'un Afirka da na zuriyar Afirka",
+    "accroche": "Hanyoyi uku na raya gadonmu",
+    "aussi": "Har ila yau a Africa-culture",
+    "cartes": {
+      "c1": "Dandalin ɗabi'un Afirka da na zuriyar Afirka don inganta gadon al'adunmu.",
+      "c2": "Ku binciki wadatar al'adun Afirka da na zuriyar Afirka ta hanyar shirye-shiryenmu na al'adu.",
+      "c3": "Ku gano sana'o'in hannu, abinci da kayayyaki na asali na nahiyar Afirka."
+    }
+  }
+}

@@ -93,7 +93,7 @@ onMounted(compteurNonLues)
           v-for="notif in notifications.slice(0, 20)"
           :key="notif.id"
           :class="[
-            'flex w-full items-start gap-3 border-b border-stone-50 px-4 py-3 text-left transition-colors last:border-b-0',
+            'flex w-full items-start gap-3 border-b border-stone-50 px-4 py-3 text-start transition-colors last:border-b-0',
             notif.lu ? 'bg-white' : 'bg-blue-50/50',
           ]"
           @click="surClicNotif(notif)"

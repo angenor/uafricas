@@ -48,7 +48,7 @@
         <!-- Filtre par langue -->
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 me-2 text-gray-400" />
             {{ $t('commun.general.langue') }}
           </label>
           <select
@@ -66,7 +66,7 @@
         <!-- Filtre par pays d'origine (feature 001-afrolang-pays-origine) -->
         <div v-if="pays.length > 0">
           <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 mr-2 text-gray-400" />
+            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 me-2 text-gray-400" />
             {{ $t('afrolang.filtres.territoire_origine') }}
           </label>
 

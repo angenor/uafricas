@@ -87,14 +87,14 @@ const dateFormatee = computed(() =>
             {{ dateFormatee }}
           </p>
         </div>
-        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
+        <span class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="habillage.icone" class="text-[10px]" />
           {{ $t(habillage.badge) }}
         </span>
       </div>
 
       <!-- Légende -->
-      <p v-if="partage.legende" class="text-gray-700 text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3">
+      <p v-if="partage.legende" class="text-gray-700 text-sm leading-relaxed mb-4 italic border-s-4 border-custom-chocolat/40 ps-3">
         « {{ partage.legende }} »
       </p>
 
@@ -120,7 +120,7 @@ const dateFormatee = computed(() =>
 
           <div v-if="true" class="absolute inset-0 flex items-center justify-center">
             <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
-              <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ml-0.5" />
+              <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ms-0.5" />
             </span>
           </div>
         </div>
@@ -155,7 +155,7 @@ const dateFormatee = computed(() =>
 
           <div v-if="false" class="absolute inset-0 flex items-center justify-center">
             <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
-              <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ml-0.5" />
+              <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ms-0.5" />
             </span>
           </div>
         </div>

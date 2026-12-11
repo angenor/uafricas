@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Ukushintshana kwamasiko",
+      "afrolang": "Izilimi zase-Afrika",
+      "africalive": "Imicimbi ebukhoma",
+      "africa_culture": "Amasiko ase-Afrika",
+      "afromarket": "Imakethe yase-Afrika",
+      "afripulse": "Amathuba",
+      "sabbafrica": "Ukushintshana kwesikhathi sekhefu",
+      "librafrica": "Umtapo wolwazi wedijithali",
+      "mindshiftlab": "Ukuqeqeshwa nolwazi",
+      "novagouv": "Ukuphatha",
+      "africamood": "Imithombo yezindaba yase-Afrika",
+      "africantives": "Okusungulwe e-Afrika",
+      "africonnect": "Thola izihlobo zakho",
+      "rootstree": "Isihlahla sozalo",
+      "diapertise": "Inethiwekhi yochwepheshe"
+    },
+    "surtitre": "Uhlelo lwedijithali",
+    "titre": "Izinhlelo zethu zokusebenza",
+    "intro": "Hlola uhlelo lwethu lwezinhlelo zokusebenza ukuze uxhumanise, uthuthukise futhi uqhakambise i-Afrika."
+  },
+  "decouvrir": {
+    "intro": "Funda kabanzi ngenhlangano yethu, inhloso yethu nendlela yokusijoyina.",
+    "mission": {
+      "titre": "Inhloso yethu",
+      "description": "Ukukhuthaza izimiso zase-Afrika nezabantu bokudabuka e-Afrika ukuze kube nentuthuko esimeme."
+    },
+    "gouvernance": {
+      "titre": "Ukuphatha",
+      "description": "Ukubandakanya izakhamuzi zase-Afrika ekuthuthukiseni ukuphatha kwezombusazwe nokwezenhlalo."
+    },
+    "partenaires": {
+      "titre": "Ozakwethu",
+      "description": "Thola izinhlangano ezisekela inhloso yethu ye-pan-Afrika."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Thola izimpendulo zemibuzo ebuzwa kakhulu."
+    },
+    "contact": {
+      "titre": "Xhumana nathi",
+      "description": "Nganoma yimuphi umbuzo, isiphakamiso noma isicelo sokubambisana."
+    },
+    "meta_description": "AfricanS, abantu base-Afrika, abantu bokudabuka e-Afrika, iSizwe nentuthuko esimeme. Thola uhlelo lwezinhlelo zokusebenza lwe-pan-Afrika."
+  },
+  "histoire": {
+    "titre": "Uyawazi umlando we-Afrika?",
+    "texte": "Thola yonke ingcebo yamasiko e-Afrika, izindawo, amasiko, izinhlanga, izinganekwane nezindaba kanye nokuxhumana phakathi kwesiko ngalinye.",
+    "volets": {
+      "histoires": "Izindaba",
+      "ethnies": "Izinhlanga",
+      "coutumes": "Amasiko",
+      "alliances": "Izivumelwano"
+    }
+  },
+  "expert": {
+    "titre": "Thola ubuchwepheshe",
+    "texte": "Ungowase-Afrika noma ungowokudabuka e-Afrika? Thola izinkulungwane zochwepheshe abazimisele ukusebenzela i-Afrika nawe.",
+    "bouton": "Thola ochwepheshe",
+    "illustration_alt": "Imikhakha yobuchwepheshe: ezolimo, ezobuchwepheshe bekhompyutha, ezomshini, ukufuya nokunye okuningi"
+  },
+  "bienvenue": {
+    "entrer": "Ngena emphakathini",
+    "titre_1": "Abantu base-Afrika, abantu bokudabuka e-Afrika,",
+    "titre_2": "ISizwe nentuthuko esimeme",
+    "defiler": "Skrolela phansi"
+  },
+  "fil": {
+    "titre_page": "Okuthunyelwe Komphakathi | AfricanS",
+    "filtres": {
+      "titre": "Izihlungi",
+      "tous": "Konke",
+      "territoires": "Izindawo ezabelwane ngazo",
+      "decouvertes": "Okutholakele okwabelwane ngakho",
+      "profils": "Amaphrofayela abelwane ngawo",
+      "videos": "Amavidiyo abelwane ngawo",
+      "medias": "Umsakazo nethelevishini",
+      "avis": "Izaziso zokufuna"
+    },
+    "anonyme": "Ongaziwa",
+    "un_membre": "Ilungu",
+    "lien_avis_copie": "Isixhumanisi sesaziso sikopishiwe.",
+    "lien_copie": "Isixhumanisi sikopishelwe ebhodini lokunamathisela.",
+    "erreur_publications": "Akukwazekanga ukulayisha okuthunyelwe",
+    "erreur_creation": "Iphutha ekudaleni",
+    "publication_creee": "Okuthunyelwe kudaliwe.",
+    "erreur_commentaire": "Iphutha ekushicileleni iphawula",
+    "partage": {
+      "territoire": {
+        "action": "wabelane ngendawo"
+      },
+      "profil": {
+        "action": "wabelane ngephrofayela",
+        "badge": "Iphrofayela"
+      },
+      "contribution": {
+        "action": "wabelane ngokuthunyelwe",
+        "badge": "Okuthunyelwe"
+      },
+      "video": {
+        "action": "wabelane ngevidiyo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "wabelane ngomkhakha wamathuba",
+          "badge": "Umkhakha"
+        },
+        "recette": {
+          "action": "wabelane ngeresiphi",
+          "badge": "Iresiphi"
+        },
+        "site": {
+          "action": "wabelane ngendawo yokuvakasha",
+          "badge": "Indawo yokuvakasha"
+        },
+        "personnalite": {
+          "action": "wabelane ngomuntu odumile",
+          "badge": "Umuntu odumile"
+        },
+        "decouverte": {
+          "action": "wabelane ngokutholakele",
+          "badge": "Okutholakele"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "wabelane ngesiteshi sethelevishini",
+          "badge": "Isiteshi"
+        },
+        "station_radio": {
+          "action": "wabelane ngesiteshi somsakazo",
+          "badge": "Isiteshi"
+        },
+        "emission_tele": {
+          "action": "wabelane ngohlelo lwethelevishini",
+          "badge": "Uhlelo lwe-TV"
+        },
+        "emission_radio": {
+          "action": "wabelane ngohlelo lomsakazo",
+          "badge": "Uhlelo lomsakazo"
+        },
+        "episode_tele": {
+          "action": "wabelane ngesiqephu sethelevishini",
+          "badge": "Isiqephu se-TV"
+        },
+        "episode_radio": {
+          "action": "wabelane ngesiqephu somsakazo",
+          "badge": "Isiqephu somsakazo"
+        },
+        "media": {
+          "action": "wabelane ngemidiya",
+          "badge": "Imidiya"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Okwakho",
+      "tendances": "Okudumile"
+    },
+    "resultats": "{n} umphumela | {n} umphumela | {n} imiphumela",
+    "sur_publications": "kokuthunyelwe okungu-{total}",
+    "erreur_titre": "Okuphakelayo kwezindaba akukwazanga ukulayishwa",
+    "vide": {
+      "aucun_resultat": "Ayikho imiphumela yale mibandela",
+      "titre": "Okuphakelayo kwezindaba kusengenalutho",
+      "essayer": "Zama esinye isigaba, enye indawo, noma uqale phansi.",
+      "texte": "Okuthunyelwe kwezingxenye zenkundla kuzovela lapha."
+    },
+    "reinitialiser_filtres": "Setha kabusha izihlungi",
+    "mot_cle": "Igama elingukhiye…",
+    "publications": "{n} okuthunyelwe | {n} okuthunyelwe | {n} okuthunyelwe",
+    "comptes_sur": "Kubalwe kokuthunyelwe okungu-{total} okulayishiwe.",
+    "tous_territoires": "Zonke izindawo",
+    "membres": "Amalungu okufanele uwazi",
+    "expertise_validee": "Ubuchwepheshe obuqinisekisiwe"
+  }
+}

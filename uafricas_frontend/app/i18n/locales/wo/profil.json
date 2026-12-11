@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Boroom xam-xam",
+    "biblio": "Dencukaay téere bu nit"
+  },
+  "champ": {
+    "non_renseigne": "Bindagul dara"
+  },
+  "partager": {
+    "titre": "Séddool porofil bii",
+    "succes": "Porofil bii dina feeñ leegi ci xëtu Siiwal yi.",
+    "texte": "Yaa ngi séddoo porofilu {nom} ci miiru mbooloo mi."
+  },
+  "signaler": {
+    "titre": "Yégleel porofil bii",
+    "texte": "Yaa ngi yégle porofilu {nom} ci kurélu saytu gi.",
+    "motifs": {
+      "faux_profil": "Porofil bu dul dëgg",
+      "arnaque": "Nax / sacc",
+      "usurpation": "Jël turu keneen",
+      "harcelement": "Sonal",
+      "contenu_abusif": "Lu jaaxle walla lu jekkul",
+      "autre": "Leneen"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Limu cër yi | AfricanS",
+    "description_page": "Gisal cër yépp yi bindu ci platfórm AfricanS.",
+    "titre": "Mbooloo",
+    "sous_titre": "Boroom xam-xam, dencukaay téere yu nit ak ñi bëgg yokkuteg Afrig gu yàgg",
+    "types": {
+      "tous": "Cër yépp",
+      "experts": "Boroom xam-xam",
+      "biblio": "Dencukaay téere yu nit"
+    },
+    "membres_inscrits": "amul cër bu bindu | {n} cër bu bindu | {n} cër yu bindu",
+    "mon_profil": "Sama porofil",
+    "afficher_plus": "Wonel yeneen cër",
+    "tout_vu": "Gis nga cër bi. | Gis nga cër bi. | Gis nga {n} cër yi.",
+    "affiches_sur": "amul cër bu feeñ ci {total}. | {n} cër feeñ na ci {total}. | {n} cër feeñ nañu ci {total}.",
+    "vide_aucun": "Amagul cër bu bindu ba leegi",
+    "vide_filtre": "Amul cër bu dëppoo ak li nga tànn",
+    "recherche_placeholder": "Tur, liggéey, dëkk…",
+    "filtres": "Tànnukaay yi",
+    "statistiques": "Limu yi",
+    "stat_membres": "Cër yi",
+    "stat_affiches": "Yi feeñ"
+  },
+  "fiche": {
+    "erreur_partage": "Njuumte ci séddoo gi. Jéemaatal.",
+    "deja_signale": "Yégle nga porofil bii ba noppi.",
+    "signalement_pris": "Jërëjëf, jot nañu sa yégle.",
+    "erreur_signalement": "Njuumte ci yégle gi. Jéemaatal.",
+    "onglets": {
+      "apropos": "Ci mbiri",
+      "expertise": "Xam-xam"
+    },
+    "titre_page_defaut": "Porofil | AfricanS",
+    "profil": "Porofil",
+    "modifier_mon_profil": "Soppil sama porofil",
+    "introuvable": "Gisuñu porofil bi",
+    "introuvable_texte": "Porofil bii amul walla du feeñ ci kenn.",
+    "retour_annuaire": "Dellu ci limu cër yi",
+    "membre_depuis": "Cër la dale {date}",
+    "bio_vide_moi": "Bindagoo sa jaar-jaar ba leegi.",
+    "bio_vide": "Amul jaar-jaar.",
+    "completer": "Matalal sama porofil",
+    "domaines_expertise": "Wàllu xam-xam",
+    "profil_expert": "Porofilu boroom xam-xam",
+    "domaine": "Wàll",
+    "experience": "Mën-mën",
+    "annees": "{n} at | {n} at | {n} at",
+    "biographie": "Jaar-jaar",
+    "situation_pro": "Liggéey",
+    "portfolio": "Portfolio",
+    "apercu_moi": "Nii la sa porofil di feeñ ci yeneen cër yi.",
+    "entrer_contact": "Jokkool ak moom",
+    "envoyer_message": "Yónneel bataaxal",
+    "proposer_rdv": "Digalal ndaje",
+    "connexion_pour_echanger": "Duggal ngir waxtaan ak cër bii.",
+    "amis_requis": "War ngeen a doon xarit ngir yónnee bataaxal.",
+    "actions": "Jëf yi",
+    "profil_signale": "Porofil bi yégle nañu ko"
+  },
+  "compte": {
+    "erreur_chargement": "Njuumte ci yeb porofil bi",
+    "erreur_reseau": "Njuumte ci rezo bi",
+    "erreur_modification": "Njuumte ci soppi porofil bi",
+    "profil_modifie": "Porofil bi soppi nañu ko",
+    "erreur_photo": "Njuumte ci yónnee nataal bi",
+    "photo_modifiee": "Nataal bi yeesal nañu ko",
+    "erreur_mot_de_passe": "Njuumte ci soppi baatu jàll bi",
+    "mot_de_passe_modifie": "Baatu jàll bi soppi nañu ko"
+  }
+}

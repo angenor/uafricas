@@ -7,7 +7,7 @@
         :alt="evenement.titre"
         class="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
       />
-      <div class="absolute top-0 right-0 bg-custom-chocolat text-white text-xs px-2 py-1 rounded-bl-md">
+      <div class="absolute top-0 right-0 bg-custom-chocolat text-white text-xs px-2 py-1 rounded-es-md">
         {{ libelleFormat(evenement.type) }}
       </div>
       <!-- Partage réseaux sociaux -->
@@ -38,19 +38,19 @@
 
       <!-- Lieu -->
       <div class="flex items-center text-sm text-gray-500 mb-2">
-        <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-2 text-custom-green" />
+        <font-awesome-icon icon="fa-solid fa-location-dot" class="me-2 text-custom-green" />
         <span>{{ nomTerritoire(evenement.pays) }}, {{ evenement.ville }}</span>
       </div>
 
       <!-- Date -->
       <div class="flex items-center text-sm text-gray-500 mb-2">
-        <font-awesome-icon icon="fa-regular fa-calendar" class="mr-2 text-custom-green" />
+        <font-awesome-icon icon="fa-regular fa-calendar" class="me-2 text-custom-green" />
         <span>{{ formaterDate(evenement.date_heure_debut) }}</span>
       </div>
 
       <!-- Horaire -->
       <div class="flex items-center text-sm text-gray-500 mb-4">
-        <font-awesome-icon icon="fa-regular fa-clock" class="mr-2 text-custom-green" />
+        <font-awesome-icon icon="fa-regular fa-clock" class="me-2 text-custom-green" />
         <span>{{ formaterHeure(evenement.date_heure_debut) }} - {{ formaterHeure(evenement.date_heure_fin) }}</span>
       </div>
 
@@ -60,7 +60,7 @@
           <img
             :src="evenement.user?.photo_url || 'https://via.placeholder.com/40?text=U'"
             :alt="`${evenement.user?.prenom} ${evenement.user?.nom}`"
-            class="w-8 h-8 rounded-full mr-2 object-cover"
+            class="w-8 h-8 rounded-full me-2 object-cover"
           />
           <span class="text-xs text-gray-600">
             {{ evenement.user?.prenom }} {{ evenement.user?.nom }}
@@ -69,7 +69,7 @@
         <NuxtLink :to="`/evenements/${evenement.id}`">
           <button class="text-white text-sm whitespace-nowrap rounded-full bg-custom-green px-3 py-1 hover:scale-105 transition-all">
             {{ t('commun.general.details') }}
-            <font-awesome-icon icon="fa-solid fa-arrow-right" class="ml-1" />
+            <font-awesome-icon icon="fa-solid fa-arrow-right" class="ms-1" />
           </button>
         </NuxtLink>
       </div>

@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Yamukela",
+    "confirmer_refus": "Qinisekisa ukwenqaba",
+    "confirmer_retrait": "Uhoxisa imvume yakho njengomeluleki? Ngeke usaboniswa emphakathini.",
+    "groupe_ethnique": "Uhlanga: {nom}",
+    "recommande_par": "Unconywe ngu-{auteur}:",
+    "refus_explication": "Isizathu siyazikhethela futhi {pas_transmis} kumuntu okuncomile.",
+    "refus_pas_transmis": "ngeke sidluliselwe",
+    "refus_placeholder": "Isizathu sangaphakathi (kuyazikhethela, ≤ izinhlamvu ezingu-500)…",
+    "refus_titre": "Yenqaba lokhu kunconywa",
+    "refuser": "Yenqaba",
+    "retirer_consentement": "Hoxisa imvume yami",
+    "salle": "Igumbi « {titre} »",
+    "statuts": {
+      "acceptee": "Kwamukelwe: kuyabonakala emphakathini",
+      "en_attente": "Kulindile impendulo yakho",
+      "refusee": "Kwenqatshiwe",
+      "retiree": "Imvume ihoxisiwe"
+    }
+  },
+  "accueil": {
+    "administrateurs": "akekho umphathi | umphathi o-{n} | abaphathi abangu-{n}",
+    "aide": "Yini i-Afrolang?",
+    "aucun_cours_prive": "Asikho isifundo esiyimfihlo kuleli gumbi.",
+    "chargement_cours_prives": "Iyalayisha izifundo eziyimfihlo…",
+    "code_incorrect": "Ikhodi ayilungile.",
+    "confirmer_suppression_privee": "Susa unomphela leli gumbi eliyimfihlo? Iseshini eqhubekayo izoqedwa.",
+    "details_salle": "Imininingwane yegumbi",
+    "echec_modification": "Ukuhlela kwehlulekile.",
+    "echec_suppression": "Ukususa kwehlulekile.",
+    "erreur_reseau": "Iphutha lenethiwekhi, sicela uzame futhi.",
+    "format_code_invalide": "Ifomethi ayivumelekile (izinhlamvu ezingu-4 kuya ku-16, izinhlamvu/izinombolo/{caracteres}).",
+    "intro": "Funda ulimi lwase-Afrika noma lwabadabuka e-Afrika ukude, futhi uhlangane nabalukhulumayo. Igumbi ngalinye liyindawo evulekile yokuxhumana ngevidiyo; izifundo eziyimfihlo zivikelwe ngekhodi enikezwa ngumbhali wazo.",
+    "masquer_message": "Fihla umlayezo",
+    "meta_description": "Thola amagumbi e-Afrolang: ukuxhumana ngevidiyo okuqondiswe ekufundeni izilimi zase-Afrika. IsiWolof, isiSwahili, isiLingala nokunye okuningi.",
+    "moderateurs": "umlawuli o-{n} | umlawuli o-{n} | abalawuli abangu-{n}",
+    "navigation_impossible": "Akukwazeki ukuzulazula",
+    "nouveau_code": "Ikhodi entsha eyimfihlo",
+    "nouveau_code_aide": "Izinhlamvu ezingu-4 kuya ku-16 (izinhlamvu, izinombolo noma {caracteres}).",
+    "nouveau_code_placeholder": "nouveauCode!",
+    "ouverture_impossible": "Akukwazekanga ukuvula igumbi lakho eliyimfihlo.",
+    "page_precedente": "Ikhasi elidlule",
+    "page_suivante": "Ikhasi elilandelayo",
+    "pagination": "Amakhasi amagumbi",
+    "privee_creee": "Igumbi eliyimfihlo lidaliwe",
+    "proposer": "Phakamisa igumbi",
+    "recherche_placeholder": "Igumbi, ulimi…",
+    "reinitialiser_filtres": "Setha kabusha izihlungi",
+    "salle_fermee_admin": "Igumbi livalwe ngabaphathi",
+    "stats_cours_prives": "Izifundo eziyimfihlo",
+    "stats_sessions_en_cours": "Amaseshini aqhubekayo",
+    "titre_page": "Amagumbi e-Afrolang - AfricanS",
+    "trop_tentatives": "Imizamo eminingi kakhulu, zama futhi emizuzwini embalwa.",
+    "vide_filtre_texte": "Zama olunye ulimi, enye indawo, noma uqale phansi.",
+    "vide_filtre_titre": "Alikho igumbi elihambisana nalokho okufunayo",
+    "vide_texte": "Phakamisa igumbi lokuqala lolimi ofuna ukuluphilisa.",
+    "vide_titre": "Alikho igumbi okwamanje"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: umphathi wegumbi",
+    "titre": "Abaphathi begumbi"
+  },
+  "decouverte": {
+    "compris": "Ngiyaqonda",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Hlanganyela kuma-workshop okuxoxa abukhoma futhi uthole umeluleki ukuze uthuthuke.",
+        "titre": "Ama-workshop nokwelulekwa"
+      },
+      "propres_salles": {
+        "texte": "Phakamisa igumbi lomphakathi noma udale igumbi eliyimfihlo elivikelwe ngekhodi leqembu lakho.",
+        "titre": "Amagumbi akho"
+      },
+      "ressources": {
+        "texte": "Thola i-alfabhethi, isichazamazwi namadokhumenti, amavidiyo nezixhumanisi okwabelwana ngakho egumbini ngalinye.",
+        "titre": "Izinsiza ngolimi"
+      },
+      "salles": {
+        "texte": "Joyina amagumbi okuxhumana ngevidiyo ngolimi nangendawo ukuze uzijwayeze nezikhulumi zomdabu.",
+        "titre": "Amagumbi olimi abukhoma"
+      }
+    },
+    "intro": "Izilimi eziningi zase-Afrika nezabadabuka e-Afrika ziyanyamalala kancane kancane, futhi izizukulwane ezintsha ziyaziqhelelanisa nazo. {marque} yindawo eku-inthanethi yokubambisana ehlanganisa izikhulumi zomdabu, abafundi, othisha, abacwaningi namalungu abahlala phesheya ukuze {mission}, ndawonye.",
+    "intro_mission": "sifunde, sidlulisele futhi sisindise lezi zilimi",
+    "objectif_texte": "Ukulondoloza nokuvuselela izilimi zase-Afrika, ukwenza ukuzifunda kufinyeleleke kubo bonke, nokuqinisa ubudlelwano bamasiko phakathi kwe-Afrika nabahlala phesheya.",
+    "objectif_titre": "Inhloso yethu",
+    "outils": {
+      "chat": "Ingxoxo ebukhoma",
+      "reactions": "Ukusabela okubukhoma",
+      "ressources": "Izinsiza okwabelwana ngazo",
+      "tableau_blanc": "Ibhodi elimhlophe elisebenzisanayo",
+      "visio": "Ukuxhumana ngevidiyo"
+    },
+    "outils_titre": "Amathuluzi atholakalayo kuwe",
+    "que_faire": "Ongakwenza lapha",
+    "sous_titre": "Ukulondoloza, ukudlulisela nokuvuselela izilimi zethu"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Iphutha ekwamukeleni",
+    "accorder_permission": "Akukwazekanga ukunikeza imvume.",
+    "ajout_lien": "Iphutha ekwengezeni isixhumanisi",
+    "ajout_video": "Iphutha ekwengezeni ividiyo",
+    "archivage": "Iphutha ekugcineni kunqolobane",
+    "chargement": "Iphutha ekulayisheni",
+    "chargement_groupes": "Iphutha ekulayisheni izinhlanga",
+    "chargement_ressources": "Iphutha ekulayisheni izinsiza",
+    "chargement_salles": "Iphutha ekulayisheni amagumbi",
+    "chargement_salles_privees": "Iphutha ekulayisheni amagumbi ayimfihlo",
+    "charger_permissions_tableau": "Akukwazekanga ukulayisha izimvume zebhodi elimhlophe.",
+    "code_incorrect": "Ikhodi ayilungile",
+    "conflit_proposition": "Ukungqubuzana: igumbi noma isiphakamiso sesivele sikhona salolu hlanga.",
+    "couper_micro": "Akukwazekanga ukuvala le maykrofoni.",
+    "couper_micros": "Akukwazekanga ukuvala amamaykrofoni.",
+    "creation_salle_privee": "Iphutha ekudaleni igumbi eliyimfihlo",
+    "creation_session": "Iphutha ekudaleni iseshini",
+    "demarrage_livestream": "Iphutha ekuqaleni i-livestream",
+    "demarrage_session": "Iphutha ekuqaleni iseshini",
+    "echec_mise_en_evidence": "Ukugqamisa kwehlulekile.",
+    "envoi": "Iphutha ekuthumeleni",
+    "envoi_document": "Iphutha ekuthumeleni idokhumenti",
+    "generation_jeton": "Iphutha ekwenzeni ithokheni",
+    "generique": "Iphutha",
+    "inconnue": "Iphutha elingaziwa",
+    "mettre_en_evidence": "Akukwazekanga ukugqamisa.",
+    "modification_code": "Iphutha ekushintsheni ikhodi",
+    "proposition_decidee": "Lesi siphakamiso sesinqunyiwe futhi ngeke sisahoxiswa.",
+    "recommandation": "Iphutha ekunconeni",
+    "refus": "Iphutha ekwenqabeni",
+    "reseau": "Iphutha lenethiwekhi",
+    "retirer_mise_en_evidence": "Akukwazekanga ukususa ukugqamisa.",
+    "retirer_moderation": "Akukwazekanga ukususa ukulawula.",
+    "retirer_permission": "Akukwazekanga ukususa imvume.",
+    "retrait": "Iphutha ekuhoxiseni",
+    "salle_introuvable": "Igumbi alitholakalanga",
+    "salle_privee_archivee": "Leli gumbi eliyimfihlo selifakwe kunqolobane",
+    "salle_privee_existante": "Igumbi eliyimfihlo selivele likhona",
+    "salle_privee_introuvable": "Igumbi eliyimfihlo alitholakalanga",
+    "session_introuvable": "Iseshini ayitholakalanga",
+    "soumission": "Iphutha ekuhambiseni",
+    "suppression": "Iphutha ekususeni",
+    "trop_rejets": "Iziphakamiso eziningi kakhulu zenqatshwe muva nje. Zama futhi ezinsukwini ezimbalwa.",
+    "trop_tentatives": "Imizamo eminingi kakhulu, sicela ulinde imizuzu embalwa",
+    "verification_code": "Iphutha ekuqinisekiseni ikhodi"
+  },
+  "filtres": {
+    "appliquer": "Sebenzisa izihlungi",
+    "langues": "Izilimi",
+    "resultats": "igumbi eli-{n} kwangu-{total} | igumbi eli-{n} kwangu-{total} | amagumbi angu-{n} kwangu-{total}",
+    "resultats_court": "Imiphumela",
+    "resultats_filtres": "Imiphumela ehlungiwe",
+    "statistiques": "Izibalo",
+    "territoire_origine": "Indawo yomdabu",
+    "territoires_origine": "Izindawo zomdabu",
+    "titre": "Izihlungi",
+    "total_salles": "Inani lamagumbi",
+    "tous_territoires": "Zonke izindawo",
+    "toutes_langues": "Zonke izilimi",
+    "zones": {
+      "afrique": "I-Afrika",
+      "hors_afrique": "Ngaphandle kwe-Afrika",
+      "tout": "Umhlaba wonke"
+    }
+  },
+  "hero": {
+    "badge": "Funda izilimi zase-Afrika bukhoma",
+    "salles_actives": "Amagumbi asebenzayo",
+    "sessions_en_direct": "Amaseshini abukhoma",
+    "sous_titre": "Joyina amaseshini okuxhumana ngevidiyo aqondiswe ekufundeni izilimi zase-Afrika",
+    "titre": "Amagumbi e-Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Ukufinyelela akuvunyelwe: sicela ufake ikhodi eyimfihlo ohlwini lwamagumbi ayimfihlo.",
+    "archivee": "Leli gumbi eliyimfihlo selifakwe kunqolobane.",
+    "connexion": "Iyaxhuma egumbini eliyimfihlo…",
+    "erreur_connexion": "Iphutha ekuxhumeni.",
+    "impossible_rejoindre": "Akukwazekanga ukujoyina igumbi eliyimfihlo.",
+    "indisponible": "Igumbi eliyimfihlo alitholakali",
+    "session_introuvable": "Iseshini ayitholakalanga ngemuva kokuqala.",
+    "titre_page": "Igumbi eliyimfihlo le-Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Ikhodi eyimfihlo:",
+    "connexion": "Iyaxhuma ku-livestream…",
+    "creer_privee_titre": "Dala igumbi eliyimfihlo kusukela kuleli gumbi lomphakathi",
+    "echec_creation": "Ukudala kwehlulekile, sicela uzame futhi.",
+    "impossible_demarrer": "Akukwazekanga ukuqala noma ukujoyina i-livestream.",
+    "indisponible": "I-livestream ayitholakali",
+    "notez_le": "Yibhale phansi, ngeke iphinde iboniswe.",
+    "privee_creee": "Igumbi eliyimfihlo lidaliwe!",
+    "retour_salles": "Emuva emagumbini",
+    "titre_page": "I-livestream ye-Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Uxhumekile",
+    "roles": {
+      "moderateur": "Umlawuli",
+      "observateur": "Isibukeli",
+      "participant": "Ohlanganyelayo"
+    }
+  },
+  "proposer": {
+    "aucune": "Asikho isiphakamiso okwamanje.",
+    "onglet_mes_propositions": "Iziphakamiso zami",
+    "onglet_soumettre": "Hambisa",
+    "soumettre": "Hambisa isiphakamiso",
+    "sous_titre": "Olimini lwase-Afrika nohlanga lwalo",
+    "statuts": {
+      "rejetees": "Kwenqatshiwe",
+      "retirees": "Kuhoxisiwe",
+      "tous": "Zonke izimo",
+      "validees": "Kuqinisekisiwe"
+    },
+    "suivi": "Ukulandelela iziphakamiso zami",
+    "titre": "Phakamisa igumbi le-Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Iphawula lomphathi",
+    "confirmer_retrait": "Ingabe ufuna ngempela ukuhoxisa lesi siphakamiso?",
+    "decidee_le": "Kunqunywe ngo-{date}",
+    "retrait_en_cours": "Iyahoxisa…",
+    "soumise_le": "Kuhanjiswe ngo-{date}",
+    "statuts": {
+      "rejetee": "Kwenqatshiwe",
+      "retiree": "Kuhoxisiwe",
+      "validee": "Kuqinisekisiwe"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Ikhodi yolimi",
+    "code_placeholder": "Isib. wo",
+    "continent_autres": "Okunye",
+    "description_placeholder": "Yethula ngamafuphi igumbi ohlela ngalo…",
+    "echec": "Ukuhambisa kwehlulekile. Hlola izinkambu bese uzama futhi.",
+    "examen": "Isiphakamiso sakho sizohlolwa ngumphathi wenkundla.",
+    "groupe_aide": "Uhlu aluphelele: uma uhlanga lwakho lungekho, khetha « Okunye » bese ubhala igama lalo.",
+    "groupe_autre": "Okunye (cacisa)…",
+    "groupe_libre": "Igama lohlanga",
+    "groupe_libre_placeholder": "Isib. Bassa, Sérère, Creole yase-Haiti…",
+    "groupe_selectionner": "Khetha uhlanga",
+    "justification": "Isizathu",
+    "justification_placeholder": "Kungani leli gumbi lingaba wusizo? Kubaphi abantu?",
+    "langue_placeholder": "Isib. isiWolof",
+    "succes": "Isiphakamiso sihanjiswe ngempumelelo. Umphathi uzokuphendula maduze.",
+    "territoire_recherche": "Sesha indawo…",
+    "territoires_aide": "Khetha okungenani indawo eyodwa lapho kukhulunywa khona ulimi oluhlosiwe, kuhlanganise nangaphandle kwe-Afrika (abahlala phesheya, izilimi ze-creole, izilimi zabadabuka e-Afrika).",
+    "territoires_aucun": "Ayikho indawo ehambisana nokusesha kwakho.",
+    "territoires_chargement": "Iyalayisha izindawo…",
+    "territoires_selectionnes": "{n} ekhethiwe | {n} ekhethiwe | {n} ezikhethiwe",
+    "titre_placeholder": "Isib. Asifunde isiWolof ndawonye"
+  },
+  "redirection": {
+    "ouverture_livestream": "Iyavula i-livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Nikela",
+    "description": "Incazelo (kuyazikhethela)",
+    "fichier": "Ifayela (PDF, DOC, DOCX, ODT, ubuningi obungu-20 MB)",
+    "fichier_trop_gros": "Ifayela lidlula u-20 MB.",
+    "membre_id": "I-ID yelungu elinconyiwe (UUID)",
+    "membre_recherche_a_venir": "Ukusesha umsebenzisi, kuzongezwa enguqulweni ezayo.",
+    "motif": "Isizathu sokuncoma (≥ izinhlamvu ezingu-20)",
+    "motif_compteur": "{n}/2000 (okungenani 20)",
+    "titre": "Nikela ngensiza",
+    "url_https": "I-URL ye-HTTPS",
+    "url_https_invalide": "I-URL kufanele iqale ngo-https://",
+    "url_youtube": "I-URL ye-YouTube",
+    "url_youtube_invalide": "I-URL ye-YouTube ayivumelekile"
+  },
+  "ressources": {
+    "confirmer_suppression": "Susa unomphela « {titre} »?",
+    "filtres": {
+      "accompagnateurs": "Abeluleki",
+      "documents": "Amadokhumenti",
+      "liens": "Izixhumanisi",
+      "videos": "Amavidiyo"
+    },
+    "panneau": {
+      "acces_prive_requis": "Kudingeka ukufinyelela egumbini eliyimfihlo.",
+      "ajouter": "Engeza insiza",
+      "aucune": "Ayikho insiza enikelwe okwamanje.",
+      "connexion_requise": "Ngena ngemvume ukuze unikele.",
+      "salle_gelee": "Igumbi limiswe ngabaphathi, ukunikela kumisiwe.",
+      "sous_titre": "Isichazamazwi, i-alfabhethi, amagama, ukuphimisa, izifundo, amavidiyo, njll.",
+      "titre": "Izinsiza ezifanele zokufunda ulimi ezengezwe wumphakathi."
+    },
+    "statuts": {
+      "acceptee": "Kwamukelwe",
+      "refusee": "Kwenqatshiwe",
+      "retiree": "Kuhoxisiwe"
+    },
+    "taille": {
+      "ko": "{n} KB",
+      "mo": "{n} MB",
+      "octets": "{n} B"
+    },
+    "types": {
+      "accompagnateur": "Umeluleki",
+      "document": "Idokhumenti",
+      "lien": "Isixhumanisi",
+      "ressource": "Insiza",
+      "video": "Ividiyo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} esebenzayo | {n} esebenzayo | {n} ezisebenzayo",
+    "canal_prive": "Isiteshi esiyimfihlo ({n})",
+    "cours": "{n} izifundo",
+    "desactivee": "Igumbi livaliwe ngabaphathi",
+    "description_defaut": "Igumbi lokuxhumana ngevidiyo lokufunda izilimi",
+    "en_direct": "{n} bukhoma",
+    "territoire_origine_aria": "Indawo yomdabu: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Kuvaliwe ngabaphathi"
+  },
+  "salle_infos": {
+    "alphabet": "I-alfabhethi",
+    "code_langue": "Ikhodi yolimi",
+    "consulter": "Bheka",
+    "cours_prives": "asikho isifundo esiyimfihlo | isifundo esiyimfihlo esingu-{n} | izifundo eziyimfihlo ezingu-{n}",
+    "demarrer": "Qala",
+    "dictionnaire": "Isichazamazwi",
+    "fermee_admin": "Igumbi livalwe ngabaphathi.",
+    "groupe_ethnique": "Uhlanga",
+    "langue_cible": "Ulimi oluhlosiwe",
+    "live_en_cours": "Okubukhoma kuyaqhubeka",
+    "moderateurs_attitres": "akekho umlawuli omisiwe | umlawuli omisiwe o-{n} | abalawuli abamisiwe abangu-{n}",
+    "non_demarree": "Akukaqalwa",
+    "salle": "Igumbi",
+    "salle_fermee": "Igumbi livaliwe",
+    "suivre_live": "Landela okubukhoma"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Umbhali ongaziwa",
+    "connexion": "Iyaxhuma…",
+    "modifier_code": "Shintsha ikhodi eyimfihlo",
+    "ouvrir": "Vula igumbi lami eliyimfihlo",
+    "protegee": "Livikelwe ngekhodi eyimfihlo",
+    "supprimer": "Susa igumbi lami eliyimfihlo",
+    "vous": "Wena"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Izinhlamvu ezingu-4 kuya ku-16 (izinhlamvu, izinombolo noma {caracteres}). Yibhale phansi ngokucophelela: ngeke iphinde iboniswe.",
+    "code_libelle": "Ikhodi eyimfihlo",
+    "creation": "Iyadala…",
+    "creer": "Dala igumbi eliyimfihlo",
+    "description_placeholder": "Leli gumbi elikabani, sihlangana nini…",
+    "erreur_code": "Ikhodi eyimfihlo kufanele ibe nezinhlamvu ezingu-4 kuya ku-16 (izinhlamvu, izinombolo noma {caracteres}).",
+    "erreur_description": "Incazelo ayikwazi ukudlula izinhlamvu ezingu-1000.",
+    "erreur_existante": "Usunalo igumbi eliyimfihlo laleli gumbi lomphakathi.",
+    "erreur_titre": "Isihloko kufanele sibe nezinhlamvu eziphakathi kuka-5 no-350.",
+    "sous_titre": "Indawo oyiqalayo, efinyelelwa ngekhodi eyimfihlo.",
+    "succes": "Igumbi eliyimfihlo lidalwe ngempumelelo!",
+    "titre": "Dala igumbi lami eliyimfihlo",
+    "titre_aide": "Phakathi kwezinhlamvu ezingu-5 no-350.",
+    "titre_libelle": "Isihloko segumbi",
+    "titre_placeholder": "Isib.: Iqembu lami lesiWolof lakusihlwa"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Ikhodi eyimfihlo *",
+    "code_placeholder": "Faka ikhodi",
+    "code_requis": "Sicela ufake ikhodi eyimfihlo.",
+    "explication": "Leli gumbi livikelwe ngekhodi eyimfihlo, enikezwa ngumuntu oliphethe.",
+    "titre": "Joyina igumbi eliyimfihlo",
+    "verification": "Iyaqinisekisa…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Kwengezwe ngu-{nom}",
+    "ajouter_fichier": "+ Ifayela",
+    "ajouter_lien": "+ Isixhumanisi sangaphandle",
+    "aucune": "Ayikho insiza okwamanje.",
+    "confirmer_suppression": "Susa le nsiza?",
+    "echec_envoi": "Ukuthumela kwehlulekile (ifomethi/usayizi/imvume)",
+    "echec_soumission": "Ukuhambisa kwehlulekile (i-URL ayivumelekile?)",
+    "etats": {
+      "en_attente_validation": "Kulindile ukuqinisekiswa",
+      "publiee": "Kushicilelwe",
+      "refusee": "Kwenqatshiwe"
+    },
+    "fichier": "Ifayela",
+    "fichier_aide": "Ifayela (PDF, izithombe, umsindo, ividiyo, ubuningi obungu-50 MB)",
+    "lien_validation": "Isixhumanisi sizoshicilelwa ngemuva kokuqinisekiswa ngumlawuli.",
+    "modale_fichier": "Engeza ifayela",
+    "modale_lien": "Hambisa isixhumanisi sangaphandle",
+    "titre": "Izinsiza",
+    "titre_fichier_requis": "Isihloko nefayela kuyadingeka",
+    "titre_url_requis": "Isihloko ne-URL kuyadingeka"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Alikho iphawula: qala ingxoxo.",
+      "chargement": "Iyalayisha amaphawula…",
+      "envoi_impossible": "Akukwazeki ukuthumela, hlola ukuxhumana kwakho bese uzama futhi.",
+      "envoyer": "Thumela iphawula",
+      "envoyer_aide": "Thumela (Enter): Shift+Enter ukuya emugqeni olandelayo",
+      "fermer": "Vala amaphawula",
+      "nouveaux": "awukho umlayezo omusha | umlayezo omusha o-{n} | imilayezo emisha engu-{n}",
+      "placeholder": "Bhala iphawula…"
+    },
+    "controles": {
+      "activer_camera": "Vula ikhamera",
+      "activer_micro": "Vula imaykrofoni",
+      "couper_camera": "Vala ikhamera",
+      "couper_micro": "Vala imaykrofoni",
+      "partager_ecran": "Yabelana ngesikrini",
+      "tableau_blanc": "Ibhodi elimhlophe"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · okungenani izinhlamvu eziyishumi",
+      "en_cours": "Iyavala…",
+      "explication": "Iseshini imiswa ngokushesha kubo bonke abahlanganyeli. Isizathu siyagcinwa futhi sidluliselwe ethimbeni lokulawula.",
+      "fermer": "Vala iseshini",
+      "motif": "Isizathu sokuvala *",
+      "motif_placeholder": "Chaza okufanele kuvalwe.",
+      "sous_titre": "Lesi sinqumo siyabhalwa futhi kwaziswe ngaso",
+      "titre": "Vala iseshini ngenxa yokuhlukumeza"
+    },
+    "grille": {
+      "attente": "Kulindwe abahlanganyeli…",
+      "en_train_de_parler": "Uyakhuluma",
+      "en_vedette": "Ogqamile"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Akekho ohlanganyelayo okufanele avunyelwe.",
+      "aucun_micro_ouvert": "Ayikho imaykrofoni ebivuliwe.",
+      "ce_participant": "lo ohlanganyelayo",
+      "ce_participant_majuscule": "Lo ohlanganyelayo",
+      "couper": "Vala",
+      "couper_micro_de": "Vala imaykrofoni ka-{nom}",
+      "desactiver": "Yekisa",
+      "erreurs": {
+        "attribution": "Iphutha ekunikezeni.",
+        "deja_moderateur": "Umsebenzisi usevele engumlawuli weseshini.",
+        "echec_coupure": "Ukuvala kwehlulekile.",
+        "echec_coupure_generale": "Ukuvala konke kwehlulekile.",
+        "echec_nomination": "Ukuqoka kwehlulekile.",
+        "echec_operation": "Umsebenzi wehlulekile.",
+        "echec_retrait": "Ukususa kwehlulekile.",
+        "irrevocable": "Le ndima ivela egumbini: ayikwazi ukususwa ngesikhathi seseshini.",
+        "moderateur_requis": "Kudingeka umlawuli weseshini.",
+        "participant_absent": "Ohlanganyelayo akasekho eseshini.",
+        "permission_moderateur": "Le mvume ayikwazi ukususwa kumlawuli.",
+        "rang_insuffisant_micro": "Isikhundla asanele ukuvala le maykrofoni.",
+        "reserve_admins": "Kugcinelwe abaphathi kuphela.",
+        "spotlight_prive": "I-spotlight ayitholakali eseshini eyimfihlo."
+      },
+      "fermer": "Vala iphaneli",
+      "mettre_en_evidence": "Gqamisa",
+      "micro_coupe": "Imaykrofoni ivaliwe",
+      "micros": "Amamaykrofoni",
+      "micros_coupes": "ayikho imaykrofoni evaliwe. | imaykrofoni engu-{n} ivaliwe. | amamaykrofoni angu-{n} avaliwe.",
+      "mise_en_evidence": "Ukugqamisa",
+      "moderateurs_session": "Abalawuli beseshini",
+      "niveaux": {
+        "admin_plateforme": "Umphathi wenkundla",
+        "admin_salle": "Umphathi wegumbi",
+        "aucun": "Akusiye umlawuli",
+        "createur_salle_privee": "Umdali wegumbi",
+        "demarreur": "Oqalile",
+        "moderateur_attitre": "Umlawuli omisiwe",
+        "promu_session": "Oqokwe eseshini"
+      },
+      "nommer": "Qoka",
+      "nommer_titre": "Qoka u-{nom} abe ngumlawuli weseshini",
+      "panneau_aria": "Iphaneli yokulawula iseshini",
+      "pas_de_micro_ouvert": "U-{nom} ubengenayo imaykrofoni evuliwe.",
+      "permissions_aide": "Abalawuli bangabhala ngokuzenzakalelayo: kubhalwe lapha abanye abahlanganyeli kuphela.",
+      "permissions_tableau": "Izimvume zebhodi elimhlophe",
+      "rang_insuffisant": "Isikhundla asanele",
+      "retirer_titre": "Susa ukulawula okunikezwe eseshini",
+      "titre": "Ukulawula iseshini",
+      "tout_couper": "Vala konke",
+      "tout_couper_titre": "Ivala imaykrofoni yabo bonke abahlanganyeli, ngaphandle kwabalawuli",
+      "utiliser_bouton_micro": "Sebenzisa inkinobho yakho yemaykrofoni",
+      "vous_etes": "Ungu-{niveau} kule seshini."
+    },
+    "passation": {
+      "attente": "Isicelo sokulawula sithunyelwe koqalile. Ukukhushulwa okuzenzakalelayo ku-{minuteur}.",
+      "moderateur_designe_anonyme": "Umlawuli oqokiwe",
+      "question": "U-{nom}, umlawuli oqokiwe, usanda kungena. Ingabe ufuna ukumnikeza ukulawula?",
+      "sans_reponse": "Uma kungekho mpendulo, uzokunikezwa ku-{minuteur}.",
+      "titre": "Ukudluliswa kokulawula",
+      "transmettre": "Dlulisela manje"
+    },
+    "reactions": {
+      "envoyer": "Thumela ukusabela",
+      "reagir_avec": "Sabela nge-{emoji}"
+    },
+    "salle": {
+      "cette_salle": "leli gumbi",
+      "commentaires_aria": "Vula indawo yamaphawula",
+      "commentaires_titre": "Phawula bukhoma nabahlanganyeli",
+      "connexion_perdue": "Ukuxhumana kulahlekile",
+      "deja_signale": "Usulibikile leli gumbi",
+      "en_direct": "BUKHOMA",
+      "fermer_abus_aria": "Vala iseshini ngenxa yokuhlukumeza bese uvala igumbi",
+      "fermer_abus_titre": "Vala ngenxa yokuhlukumeza (ivala igumbi)",
+      "fermer_salle": "Vala igumbi",
+      "micro_coupe": "Umlawuli uvale imaykrofoni yakho. Ungayivula futhi.",
+      "moderation": "Ukulawula",
+      "moderation_aria": "Vula iphaneli yokulawula",
+      "moderation_titre": "Izimvume zebhodi elimhlophe nokugqamisa",
+      "participants_aria": "Bonisa abahlanganyeli",
+      "reconnexion": "Iyaxhuma kabusha…",
+      "redimensionner": "Hudula ukuze ushintshe usayizi webhodi elimhlophe",
+      "ressources_aria": "Vula iphaneli yezinsiza ezinikelwe",
+      "ressources_contribuees": "Izinsiza ezinikelwe",
+      "ressources_titre": "Yabelana ngedokhumenti, ividiyo ye-YouTube, isixhumanisi noma uncome umeluleki",
+      "revenir": "Buyela egumbini",
+      "signalement_deja": "Wawusulibikile leli gumbi.",
+      "signalement_merci": "Siyabonga, umbiko wakho wamukelwe.",
+      "signaler_titre": "Bika ukuhlukumeza kuleli gumbi",
+      "titre_defaut": "Iseshini ye-Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Akekho ohlanganyelayo",
+      "participants": "Abahlanganyeli ({n})",
+      "session": "Iseshini {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Sula konke",
+      "fermer": "Vala ibhodi elimhlophe",
+      "image_refusee": "Isithombe senqatshiwe: amafomethi amukelekayo yi-JPEG/PNG, usayizi omkhulu ngu-2 MB.",
+      "lecture_seule": "Ukufunda kuphela",
+      "recadrer": "Lungisa ukubuka",
+      "recadrer_titre": "Lungisa ukubuka ukuze ubone konke okuqukethwe"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Ukwabelana ngesikrini"
+    },
+    "vous_parentheses": "(wena)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Kukhanseliwe",
+      "en_cours": "Bukhoma",
+      "planifiee": "Kuhleliwe",
+      "terminee": "Kuphelile"
+    },
+    "live": "LIVE",
+    "max_participants": "Ubuningi babahlanganyeli abangu-{n}",
+    "pic_participants": "Isiqongo: abahlanganyeli abangu-{n}",
+    "rejoindre": "Joyina iseshini",
+    "sans_titre": "Iseshini engenasihloko",
+    "voir_details": "Bona imininingwane",
+    "voir_resume": "Bona isifinyezo"
+  },
+  "sessions": {
+    "aucune": "Ayikho iseshini okwamanje"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Okunye",
+      "contenu_inapproprie": "Okuqukethwe okungafanele noma okushaqisayo",
+      "harcelement": "Ukuhlukumeza noma ukusabisa",
+      "hors_sujet": "Okungahambisani nesihloko (okungahlobene nolimi)",
+      "propos_haineux": "Inkulumo enenzondo noma ebandlululayo",
+      "spam": "Ugaxekile / isikhangiso"
+    },
+    "texte": "Ubika {libelle} ethimbeni lokulawula.",
+    "titre": "Bika leli gumbi"
+  },
+  "stats": {
+    "canal_prive": "Isiteshi esiyimfihlo",
+    "participants": "Abahlanganyeli",
+    "salles": "Amagumbi",
+    "terminees": "Kuphelile"
+  }
+}

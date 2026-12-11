@@ -36,7 +36,7 @@
     <div class="flex flex-1 flex-col p-4">
       <!-- Localisation -->
       <div class="flex items-center text-sm text-af-atone mb-2">
-        <font-awesome-icon :icon="['fas', 'location-dot']" class="w-3 h-3 mr-1.5 text-af-vert" />
+        <font-awesome-icon :icon="['fas', 'location-dot']" class="w-3 h-3 me-1.5 text-af-vert" />
         <span>{{ africantive.pays ? nomTerritoire(africantive.pays) : t('africantives.carte.afrique') }}</span>
         <span v-if="africantive.ville" class="text-af-bordure mx-1">&bull;</span>
         <span v-if="africantive.ville" class="text-af-atone-2">{{ africantive.ville }}</span>
@@ -61,7 +61,7 @@
           <span class="text-xs text-af-corps">{{ africantive.user.prenom }} {{ africantive.user.nom }}</span>
         </div>
         <div class="flex items-center text-xs text-af-atone-2">
-          <font-awesome-icon :icon="['fas', 'calendar-days']" class="w-3 h-3 mr-1.5" />
+          <font-awesome-icon :icon="['fas', 'calendar-days']" class="w-3 h-3 me-1.5" />
           {{ dateFormatee }}
         </div>
       </div>

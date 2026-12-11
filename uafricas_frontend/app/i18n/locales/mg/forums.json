@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Navoakan'i",
+    "explication_proverbe": "Fanazavana ny ohabolana",
+    "explication_citation": "Fanazavana ny teny nalaina",
+    "bonne_pratique": "Fomba tsara",
+    "histoire": "Tantara",
+    "il_y_a_minutes": "{n} min lasa izay"
+  },
+  "commentaires": {
+    "placeholder": "Zarao ny hevitrao…",
+    "respect": "Manajà ny hafa amin'ny fifanakalozana",
+    "jaime_compte": "Tiako ({n})",
+    "vide_titre": "Tsy mbola misy fanehoan-kevitra.",
+    "vide_texte": "Aoka ho ianao no voalohany hizara ny hevitrao!"
+  },
+  "filtres": {
+    "titre": "Menio fitetezana",
+    "sous_titre": "Sivano sy alaharo ny votoatinao",
+    "rapides": "Sivana haingana",
+    "avancee": "Fikarohana lalina",
+    "territoire": "Faritra:",
+    "territoire_choisir": "Misafidiana faritra",
+    "ethnie": "Foko:",
+    "ethnie_choisir": "Misafidiana foko",
+    "categorie": "Sokajy:",
+    "appliquer": "Hampihatra ny sivana",
+    "mes_publications": "Ny famoahako",
+    "bonnes_pratiques": "Fomba tsara",
+    "citations": "Teny nalaina",
+    "proverbes_adages": "Ohabolana",
+    "histoire": "Tantara"
+  },
+  "types": {
+    "tous": "Karazany rehetra",
+    "proverbes": "Ohabolana",
+    "citations": "Teny nalaina",
+    "bonnes_pratiques": "Fomba tsara",
+    "histoires": "Tantara"
+  }
+}

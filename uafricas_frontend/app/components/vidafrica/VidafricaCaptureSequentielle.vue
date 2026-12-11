@@ -231,7 +231,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         <font-awesome-icon icon="rotate-left" /> {{ $t('vidafrica.capture.reecouter') }}
       </button>
 
-      <i18n-t scope="global" keypath="vidafrica.capture.raccourci_couper" tag="span" class="text-xs text-gray-400 ml-auto hidden sm:block">
+      <i18n-t scope="global" keypath="vidafrica.capture.raccourci_couper" tag="span" class="text-xs text-gray-400 ms-auto hidden sm:block">
         <template #espace>
           <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.marquage.espace') }}</kbd>
         </template>
@@ -270,7 +270,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         >
           {{ $t('commun.actions.annuler') }}
         </button>
-        <i18n-t scope="global" keypath="vidafrica.capture.raccourcis_saisie" tag="span" class="text-xs text-gray-400 ml-auto hidden sm:block">
+        <i18n-t scope="global" keypath="vidafrica.capture.raccourcis_saisie" tag="span" class="text-xs text-gray-400 ms-auto hidden sm:block">
           <template #entree>
             <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.capture.touche_entree') }}</kbd>
           </template>

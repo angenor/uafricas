@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Mene ne Vidafrica?",
+    "description": "Vidafrica yana ɗaukaka waƙoƙi, bidiyon waƙoƙi da fina-finan Afirka, musamman ma harsunan da aka ƙirƙira su da su.",
+    "filtres": "Matatai",
+    "langues": "Harsuna",
+    "pagination": "Shafukan bidiyo",
+    "recherche_placeholder": "Take, mawaƙi, fim…",
+    "titre_page": "Vidafrica: bidiyo masu rubutun fassara a harsunan Afirka {'|'} AfricanS",
+    "total": "babu bidiyo | bidiyo {n} | bidiyo {n}",
+    "toutes_langues": "Duk harsuna",
+    "vide": "Babu bidiyo a yanzu",
+    "vide_recherche": "Babu bidiyon da ya dace da bincikenku"
+  },
+  "capture": {
+    "avancer_avant_couper": "Bari bidiyon ya ɗan ci gaba kafin ku yanke rubutun fassara.",
+    "echec_enregistrement": "Ajiyewa ta kasa, ku sake gwadawa.",
+    "ici": "Saka rubutun fassara a nan",
+    "jusqu_a_la_fin": "Saka rubutun fassara har zuwa ƙarshe",
+    "passer": "Tsallake (shiru)",
+    "passer_titre": "Babu magana a nan: ci gaba ba tare da ƙirƙirar rubutun fassara ba",
+    "piste_requise": "Zaɓi ko ƙirƙiri layin da za a iya gyarawa a ƙasa don fara saka rubutun fassara kai tsaye.",
+    "raccourci_couper": "{espace} don yankewa",
+    "raccourcis_saisie": "{entree} tabbatar · {echap} soke",
+    "reecouter": "Sake saurara",
+    "reecouter_titre": "Mayar da kunnawa zuwa alamar ƙarshe",
+    "saisie_placeholder": "Rubuta rubutun fassara na ɓangaren da ya wuce…",
+    "secondes": "{n} s",
+    "titre": "Yayin kunnawa",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Tabbatar ka ci gaba"
+  },
+  "contribuer": {
+    "aide_direct": "Ku kunna bidiyon, ku bar shi ya yi ta tafiya sannan ku yanke don saka rubutun fassara a kowane ɓangare, ana ɗaukar lokutan kai tsaye.",
+    "aide_karaoke": "Yanayin kai tsaye yana ƙirƙirar rubutun fassara bisa ɓangare. Don tasirin karaoke kalma bayan kalma, ku inganta daga baya ta \"Shigarwa da hannu\".",
+    "aide_manuel": "Ku shigar da kowane ɓangare da lokutan farawa/ƙarewa, sannan ku yi alamar lokaci kalma bayan kalma.",
+    "ajouter_langue": "Ƙara harshe",
+    "astuce": "Shawara: ku kai bidiyon wurin da ya dace sannan ku danna {icone} don ɗaukar lokaci (a cikin millisakan).",
+    "aucun_segment": "Babu ɓangare a yanzu.",
+    "aucune_piste": "Ba ku ba da gudummawar layin rubutun fassara ga wannan bidiyo ba tukuna.",
+    "capturer_position": "Ɗauki wurin da bidiyon yake yanzu",
+    "choisir_langue": "Zaɓi harshe…",
+    "confirmer_suppression_piste": "A share wannan layin rubutun fassara?",
+    "confirmer_suppression_segment": "A share wannan ɓangare?",
+    "confirmer_suppression_timings": "A share lokutan kalmomi na wannan ɓangare?",
+    "debut_ms": "Farawa (ms)",
+    "erreurs": {
+      "chargement": "Kuskuren lodawa",
+      "chevauchement_autre": "Wannan ɓangare ya shiga cikin wani ɓangare.",
+      "chevauchement_existant": "Wannan ɓangare ya shiga cikin ɓangaren da ke akwai.",
+      "debut_fin": "Dole farawa ya kasance ƙasa da ƙarewa",
+      "generique": "Kuskure",
+      "rafraichissement": "Kuskuren sabuntawa"
+    },
+    "etats": {
+      "en_attente": "Ana jiran amincewa",
+      "masque": "An ɓoye",
+      "publie": "An wallafa"
+    },
+    "fin_ms": "Ƙarewa (ms)",
+    "intro": "Za a wallafa layinku bayan mai gudanarwa ya amince; bayan an wallafa, kuna iya gyara shi a kowane lokaci: ana karɓar gyare-gyarenku nan take.",
+    "marquer_timings": "Yi alamar lokuta",
+    "marquer_titre": "Yi alamar lokuta kalma bayan kalma",
+    "nouveau_segment": "Sabon ɓangare",
+    "pas_de_timings": "Babu lokutan kalmomi, danna {icone} don yin alama",
+    "piste_gelee": "Matsayin wannan layi: {etat}. Ba za a iya gyara shi ba kuma.",
+    "remarquer": "Sake yin alama",
+    "saisie_manuelle": "Shigarwa da hannu",
+    "segments": "ɓangare {n} | ɓangare {n} | ɓangarori {n}",
+    "segments_de": "Ɓangarori, {langue}",
+    "supprimer_piste": "Share layi",
+    "supprimer_timings": "Share lokuta",
+    "texte_placeholder": "Misali: Barka da zuwa wannan shirin gaskiya",
+    "texte_segment": "Rubutun ɓangare",
+    "titre": "Ba da gudummawar rubutun fassara"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Ku mayar da martani ga bidiyo ku raba waɗanda kuka fi so da al'ummarku.",
+        "titre": "Nuna so da rabawa"
+      },
+      "decouvrir": {
+        "texte": "Ku binciki bidiyo a harsunan Afirka da na zuriyarsu, masu rubutun fassara kalma bayan kalma.",
+        "titre": "Gano ayyukan fasaha"
+      },
+      "traduire": {
+        "texte": "Ku saka rubutun fassara tare a waƙoƙi, fina-finai da shirye-shiryen gaskiya don a fahimce su a wasu harsuna.",
+        "titre": "Fassara da saka rubutun fassara"
+      }
+    },
+    "intro": "{marque} yana ɗaukaka waƙoƙi, bidiyon waƙoƙi da fina-finan Afirka, musamman ma harsunan da aka ƙirƙira su da su. Albarkacin rubutun fassara da fassarar da aka {a_plusieurs}, waɗannan ayyuka suna isa ga kowa, kuma al'adunmu na fasaha suna tafiya har bayan iyakokinsu.",
+    "intro_a_plusieurs": "yi tare",
+    "objectif_texte": "Haskaka harsunan Afirka, ƙarfafa fahimtar juna tsakanin al'adu da tallata ayyukan bidiyo da sauti na nahiyar da na 'yan ƙasashen waje.",
+    "objectif_titre": "Manufarmu",
+    "outils": {
+      "lecteur": "Na'urar kunna bidiyo",
+      "reactions": "Martani da rabawa",
+      "sous_titrage": "Rubutun fassara na haɗin gwiwa"
+    },
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "que_faire": "Abin da za ku iya yi a nan",
+    "sous_titre": "Ayyukan fasahar Afirka, a duk harsunanmu"
+  },
+  "erreurs": {
+    "authentification_requise": "Ana buƙatar shiga"
+  },
+  "fil": {
+    "partage_quand": "An raba {quand}"
+  },
+  "langues": {
+    "amharique": "Amharic",
+    "anglais": "Turanci",
+    "arabe": "Larabci",
+    "bambara": "Bambara",
+    "espagnol": "Sifaniyanci",
+    "francais": "Faransanci",
+    "haoussa": "Hausa",
+    "lingala": "Lingala",
+    "mandarin": "Sinanci",
+    "peul": "Fulatanci",
+    "portugais": "Fotugis",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yarbanci",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Kashe sauti",
+    "lecture": "Kunna",
+    "pause": "Dakata",
+    "plein_ecran": "Cikakken allo",
+    "progression": "Sandar ci gaban bidiyo",
+    "quitter_plein_ecran": "Fita daga cikakken allo",
+    "reactiver_son": "Dawo da sauti"
+  },
+  "marquage": {
+    "consigne": "Danna {touche} ko maɓallin don yin alama",
+    "demarrer": "Fara",
+    "enregistrer": "Ajiye lokuta",
+    "espace": "Space",
+    "marquer": "Yi alamar \"{mot}\"",
+    "recommencer": "Sake farawa",
+    "termine": "An yi alamar duk kalmomi!"
+  },
+  "partage": {
+    "echec": "Rabawa ta kasa.",
+    "erreur": "Kuskure yayin rabawa.",
+    "texte_partage": "Ku gano {titre} a kan AfricanS",
+    "titre": "Raba wannan bidiyo",
+    "vous_partagez": "Kuna raba {titre}."
+  },
+  "presentation": {
+    "compris": "Na fahimta",
+    "sous_titre": "Bidiyonku, a duk harsunanmu"
+  },
+  "proposer": {
+    "ajouter_territoire": "Ƙara yanki…",
+    "auteur_reel": "Ainihin marubuci",
+    "auteur_reel_placeholder": "Sunan ainihin marubucin waƙar (idan akwai)",
+    "autre_langue": "Wani (fayyace)…",
+    "decharge": "Ni ba marubucin wannan waƙa ba ne kuma ban da'awar wani haƙƙi a kanta.",
+    "description_placeholder": "Ku ɗan bayyana bidiyon (na zaɓi)",
+    "erreurs": {
+      "decharge_requise": "Dole ku yarda da sanarwar rashin haƙƙi.",
+      "envoi": "Kuskure yayin aika bidiyon.",
+      "format_video": "Tsarin bidiyo bai dace ba. Tsare-tsaren da ake karɓa: MP4, WebM.",
+      "format_vignette": "Tsarin ƙaramin hoto bai dace ba. Tsare-tsaren da ake karɓa: JPG, PNG, WebP.",
+      "langue_requise": "Don Allah ku fayyace harshen asali na bidiyon.",
+      "taille_video": "Fayil ɗin bidiyo ya wuce iyakar 500 MB.",
+      "taille_vignette": "Ƙaramin hoto ya wuce iyakar 5 MB.",
+      "titre_requis": "Ana buƙatar take.",
+      "video_requise": "Ana buƙatar fayil ɗin bidiyo."
+    },
+    "fichier_video": "Fayil ɗin bidiyo",
+    "fichier_video_aide": "MP4 ko WebM, 500 MB a mafi yawa.",
+    "langue_aide": "Harshen da ake magana ko waƙa da shi a bidiyon.",
+    "langue_initiale": "Harshen asali na bidiyon",
+    "preciser_langue": "Fayyace harshen bidiyon",
+    "selectionner_langue": "Zaɓi harshe…",
+    "succes_texte": "An aika bidiyonku kuma za a wallafa shi bayan mai gudanarwa ya amince.",
+    "succes_titre": "An aika bidiyo!",
+    "territoires": "Yankuna",
+    "titre": "Gabatar da bidiyo",
+    "titre_placeholder": "Taken bidiyon",
+    "vignette": "Ƙaramin hoto",
+    "vignette_aide": "JPG, PNG ko WebP, 5 MB a mafi yawa (na zaɓi)."
+  },
+  "reactions": {
+    "connectez_vous": "Ku shiga",
+    "connexion_requise": "{lien} don nuna so ko raba wannan bidiyo.",
+    "je_n_aime_pas": "Ba na so"
+  },
+  "video": {
+    "ajoutee_le": "An ƙara ranar",
+    "aucun_enregistre": "Babu rubutun fassara da aka ajiye a wannan harshe.",
+    "aucun_sous_titre": "Babu rubutun fassara a yanzu.",
+    "auteur": "Marubuci",
+    "catalogue": "Kundin Vidafrica",
+    "connexion_requise": "{lien} don gabatar da bidiyo ko ba da gudummawar rubutun fassara.",
+    "erreur_chargement": "Kuskure yayin lodawar bidiyon",
+    "fermer_atelier": "Rufe wurin aiki",
+    "indisponible": "Bidiyo ba ya samuwa.",
+    "informations": "Bayanai",
+    "introuvable": "Ba a sami bidiyon ba",
+    "langue_video": "Harshen bidiyon",
+    "mention_auteur": "{auteur} ne ya gabatar da rubutun fassara. Dandalin ba shi da alhakin ingancin fassarar.",
+    "mention_auteur_langue": "{auteur} ne ya gabatar da rubutun fassara a {langue}. Dandalin ba shi da alhakin ingancin fassarar.",
+    "mention_courtoisie": "Rubutun fassarar da aka yi taimako ne kawai, ba na ƙwararru ba ne ko kaɗan.",
+    "mention_droits": "Mai ba da gudummawa ya bayyana cewa shi ba marubucin wannan aiki ba ne kuma bai da'awar wani haƙƙi a kansa.",
+    "nombre_langues": "harshe {n} | harshe {n} | harsuna {n}",
+    "proposer_sous_titre": "Gabatar da rubutun fassara",
+    "proposer_sous_titre_long": "Kun san harshen wannan bidiyo? Ku gabatar da rubutun fassara",
+    "retour_catalogue": "Koma baya zuwa kundi",
+    "sous_titres": "Rubutun fassara",
+    "sous_titres_enregistres": "Rubutun fassara da aka ajiye"
+  }
+}

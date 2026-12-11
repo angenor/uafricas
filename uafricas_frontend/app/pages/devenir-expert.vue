@@ -82,7 +82,7 @@
           v-for="(e, i) in ETAPES"
           :key="e.titre"
           type="button"
-          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-left transition"
+          class="flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border p-3 text-start transition"
           :class="i === etape ? 'border-af-chocolat bg-af-chocolat/[0.07]' : 'border-af-bordure bg-white hover:border-af-chocolat'"
           :aria-current="i === etape ? 'step' : undefined"
           @click="allerA(i)"
@@ -302,7 +302,7 @@
         >
           {{ soumission ? t('experts.devenir.envoi_en_cours') : t('experts.devenir.soumettre') }}
         </AfricansBouton>
-        <AfricansBouton class="ml-auto" variante="secondaire" vers="/experts">{{ t('commun.actions.annuler') }}</AfricansBouton>
+        <AfricansBouton class="ms-auto" variante="secondaire" vers="/experts">{{ t('commun.actions.annuler') }}</AfricansBouton>
       </div>
     </form>
 
@@ -312,7 +312,7 @@
           <li v-for="(e, i) in ETAPES" :key="e.titre">
             <button
               type="button"
-              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[14px]/[1.4] transition"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-[14px]/[1.4] transition"
               :class="i === etape ? 'bg-af-chocolat/15 font-bold text-af-chocolat' : 'text-af-corps hover:bg-af-chocolat/[0.07]'"
               @click="allerA(i)"
             >

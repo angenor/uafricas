@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} fanomezana | {n} fanomezana | {n} fanomezana"
+  },
+  "erreurs": {
+    "chargement_compte": "Tsy afaka nampidirina ny kaontinao fandraisana anjara.",
+    "chargement_page": "Tsy afaka nampidirina ny fandraisanao anjara amin'izao fotoana izao."
+  },
+  "page": {
+    "titre": "Ny fandraisako anjara",
+    "titre_page": "Ny fandraisako anjara | AfricanS",
+    "fil_compte": "Ny kaontiko",
+    "sous_titre": "Ny isanao, ny satanao, ny niandohan'ny isanao ary ny tantaran'ny tombony rehetra azonao.",
+    "vide_titre": "Mbola tsy manana isa ianao",
+    "vide_detail": "Ireto daholo ireo zavatra mahazo isa ao amin'ny sehatra. Raha vao voamarina ny asanao voalohany, hiseho eto ny totalinao, ny satanao ary ny tantaranao.",
+    "a_partir_de": "(manomboka amin'ny {n})",
+    "autres": "Hafa"
+  },
+  "paiement_simule": {
+    "titre": "Fandoavam-bola andrana, dingana fitsapana",
+    "texte": "Tsy misy vola tena alaina ary tsy misy vola tena aloa.",
+    "purge": "Ny isa azo tamin'ny fanomezana nandritra ity dingana ity dia ho {retires} rehefa hampiasaina ny tena fandoavam-bola, miaraka amin'ireo tahiry mifandraika aminy.",
+    "retires": "esorina"
+  },
+  "cagnotte": {
+    "titre": "Ny tahiriko",
+    "montant_cumule": "Vola voangona",
+    "part_explication": "Anjara avy amin'ny fanomezana «fanohanana ara-bola» natokana ho anao.",
+    "versement_indisponible": "Mbola tsy azo alaina ny vola.",
+    "versement_explication": "Mitombo ny tahirinao ary ho azo alaina raha vao hampiasaina ny tena fandoavam-bola.",
+    "part_simulee": "Anisan'izany ny {montant} avy amin'ny fandoavam-bola andrana (dingana fitsapana). Ity vola ity sy ireo isa mifandraika aminy dia hesorina rehefa hampiasaina ny tena fandoavam-bola."
+  },
+  "badge_statut": {
+    "titre": "Sata: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Azo ny {date}"
+  },
+  "badges": {
+    "titre": "Ny mari-pankasitrahako",
+    "obtenus": "Azo",
+    "a_debloquer": "Mbola hovohana",
+    "aucun": "Mbola tsy misy mari-pankasitrahana. Ireo fepetra tokony hotanterahina dia hita eo ambany eo.",
+    "distinction_manuelle": "Fankasitrahana nomen'ny ekipa"
+  },
+  "cadeaux_recus": {
+    "titre": "Fanomezana voaray",
+    "a_offert": "nanome {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Ny isako",
+    "ce_mois": "{n} tamin'ity volana ity",
+    "prochain_palier": "Ambaratonga manaraka:",
+    "encore": "mbola {n} isa",
+    "voir_tout": "Hijery ny fandraisako anjara rehetra",
+    "voir_tout_detail": "Ny niandohan'ny isanao, ny mari-pankasitrahanao ary ny tantaranao feno"
+  },
+  "resume": {
+    "solde": "Totalin'ny isa",
+    "points_ce_mois": "{nb} isa tamin'ity volana ity | {nb} isa tamin'ity volana ity | {nb} isa tamin'ity volana ity",
+    "mon_statut": "Ny satako",
+    "derniere_activite": "Asa farany ny {date}",
+    "reputation": "Laza",
+    "score_confiance": "Naotin'ny fahatokisana",
+    "prochain_statut": "Sata manaraka:",
+    "points_avant": "{nb} isa alohan'ny {statut} | {nb} isa alohan'ny {statut} | {nb} isa alohan'ny {statut}",
+    "seuils": "{de} isa → {a} isa",
+    "statut_max": "Tratra ny sata avo indrindra",
+    "statut_max_detail": "Tratranao ny sata avo indrindra amin'ny tabilao. Mbola mitombo foana ny isanao."
+  },
+  "ventilation": {
+    "titre": "Avy aiza ny isako",
+    "total_gagne": "{n} isa azo raha atambatra | {n} isa azo raha atambatra | {n} isa azo raha atambatra",
+    "solde_courant": "totaly ankehitriny:",
+    "ecart": "Ny {solde} anao ({valeur_solde}) dia tsy mitovy amin'ny totaly {gagne} ({valeur_gagne}). Ara-dalàna izany: tsy afaka midina ambanin'ny aotra mihitsy ny totaly, ka tsy ampidirina ireo fanesorana isa mihoatra izany fetra izany.",
+    "ecart_solde": "totaly ankehitriny",
+    "ecart_gagne": "azo",
+    "mouvements": "{n} fihetsiky ny isa | {n} fihetsiky ny isa | {n} fihetsiky ny isa"
+  },
+  "historique": {
+    "titre": "Tantaran'ny isako",
+    "categorie": "Sokajy",
+    "toutes_categories": "Ny sokajy rehetra",
+    "du": "Nanomboka ny",
+    "au": "Ka hatramin'ny",
+    "aucun_filtre": "Tsy misy fihetsiky ny isa mifanaraka amin'ireo sivana ireo.",
+    "aucun": "Mbola tsy misy fihetsiky ny isa.",
+    "ecrete": "voafetra ho {nb} isa (fetra isan'andro) | voafetra ho {nb} isa (fetra isan'andro) | voafetra ho {nb} isa (fetra isan'andro)",
+    "plafond_atteint": "tratra ny fetra, tsy nisy isa nampidirina",
+    "reputation": "laza {valeur}",
+    "solde": "totaly {n}",
+    "pagination": "Pejy {page} / {pages} - {nb} fihetsiky ny isa | Pejy {page} / {pages} - {nb} fihetsiky ny isa | Pejy {page} / {pages} - {nb} fihetsiky ny isa"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Fanamarinana ny zava-misy",
+    "biblio_humaine": "Tranomboky olombelona",
+    "video": "Horonan-tsary Vidafrica",
+    "fiche_pays": "Takelaky ny faritra",
+    "profil": "Mombamomba",
+    "chaine_tv": "Fantsona fahitalavitra",
+    "station_radio": "Onjam-peo",
+    "emission_tele": "Fandaharana amin'ny fahitalavitra",
+    "emission_radio": "Fandaharana amin'ny onjam-peo",
+    "episode_tele": "Fizarana amin'ny fahitalavitra",
+    "episode_radio": "Fizarana amin'ny onjam-peo",
+    "personnalite_connue": "Olo-malaza",
+    "recette_culinaire": "Fomba fahandro",
+    "cadeau": "Fanomezana virtoaly"
+  },
+  "mes_cadeaux": {
+    "titre": "Fanomezana",
+    "recus": "Voaray",
+    "offerts": "Nomena",
+    "aucun_recu": "Mbola tsy nahazo fanomezana ianao.",
+    "aucun_offert": "Mbola tsy nanome fanomezana ianao.",
+    "de": "avy amin'i {nom}",
+    "a": "ho an'i {nom}",
+    "en_points": "fanomezana isa",
+    "simule": "andrana",
+    "simule_titre": "Fandoavam-bola andrana: hesorina rehefa hampiasaina ny tena fandoavam-bola"
+  },
+  "offrir": {
+    "bouton": "Hanome fanomezana",
+    "titre": "Hanome fanomezana",
+    "pour": "Ho an'i {nom}",
+    "chargement_catalogue": "Eo am-pakana ny katalaogy…",
+    "erreur_catalogue": "Tsy azo jerena vetivety ny katalaogin'ny fanomezana.",
+    "connexion_requise": "Midira mba hanomezana fanomezana.",
+    "erreur_envoi": "Tsy afaka nomanina ny fandefasana.",
+    "erreur_confirmation": "Tsy nahomby ny fanamafisana ny fandoavam-bola.",
+    "choisir_cadeau": "Fidio ny fanomezana",
+    "plus_pts": "+{nb} isa | +{nb} isa | +{nb} isa",
+    "plus_points": "+{nb} isa | +{nb} isa | +{nb} isa",
+    "comment": "Ahoana no tianao hanomezana azy?",
+    "mode_soutien": "Fanohanana ara-bola",
+    "mode_soutien_detail": "Ny {beneficiaire} dia mankany amin'ny tahirin'ny mpisitraka, ny {plateforme} ho an'ny sehatra. Mahazo {points} koa izy.",
+    "mode_points": "Fanomezana isa",
+    "mode_points_detail": "Mahazo {points} ny mpisitraka, tsy misy anjara ara-bola: ho an'ny sehatra daholo ny vola.",
+    "message_libelle": "Teny kely hiarahana aminy",
+    "message_placeholder": "Misaotra tamin'ity votoaty ity!",
+    "recap_cadeau": "Fanomezana",
+    "recap_beneficiaire": "Mpisitraka",
+    "recap_montant": "Vola",
+    "recap_part_beneficiaire": "Anjaran'ny mpisitraka",
+    "recap_part_plateforme": "Anjaran'ny sehatra",
+    "recap_points": "Isa omena",
+    "reference": "Laharana fanondroana: {reference}",
+    "choisir_issue": "Fidio ny vokatry ny fandoavam-bola andrana:",
+    "succes_titre": "Lasa ny fanomezana!",
+    "succes_points": "Nahazo ny {cadeau} nalefanao sy {points} i {nom}.",
+    "succes_sans_points": "Nahazo ny {cadeau} nalefanao i {nom}. Naato vonjimaika ny fanomezana isa amin'ny alalan'ny fanomezana.",
+    "echec_titre": "Tsy vita ny fandoavam-bola",
+    "echec_detail": "Tsy nisy vola nalaina, tsy nisy isa nomena. Azonao averina amin'izay fotoana tianao.",
+    "simuler_echec": "Hanandrana tsy fahombiazana",
+    "confirmer_paiement": "Hanamafy ny fandoavam-bola"
+  }
+}

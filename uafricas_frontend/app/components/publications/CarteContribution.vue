@@ -13,11 +13,11 @@
         <!-- Le préjugé et sa réfutation vont PAR PAIRE : montrer l'un sans
              l'autre ferait circuler le préjugé tout seul. -->
         <div v-if="contribution.type === 'factcheck' && contribution.factcheck" class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded border-l-4 border-af-live bg-af-live/[0.06] px-3 py-2">
+          <div class="rounded border-s-4 border-af-live bg-af-live/[0.06] px-3 py-2">
             <p class="text-[12px]/[1.4] font-bold text-af-live">{{ $t('publications.contribution.prejuge') }}</p>
             <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.factcheck.prejuge.titre }}</p>
           </div>
-          <div class="rounded border-l-4 border-af-vert bg-af-vert/[0.06] px-3 py-2">
+          <div class="rounded border-s-4 border-af-vert bg-af-vert/[0.06] px-3 py-2">
             <p class="text-[12px]/[1.4] font-bold text-af-vert">{{ $t('publications.contribution.realite') }}</p>
             <p class="mt-1 line-clamp-2 text-[14px]/[1.4] text-af-corps">{{ contribution.factcheck.contrePrejuge.titre }}</p>
           </div>
@@ -25,7 +25,7 @@
 
         <div
           v-if="contribution.type === 'ideaforces' && contribution.proposition"
-          class="rounded border-l-4 border-af-chocolat bg-af-chocolat/[0.07] px-3 py-2"
+          class="rounded border-s-4 border-af-chocolat bg-af-chocolat/[0.07] px-3 py-2"
         >
           <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-chocolat">
             <font-awesome-icon icon="fa-solid fa-lightbulb" />
@@ -36,7 +36,7 @@
 
         <div
           v-if="contribution.type === 'badhabits' && contribution.problematique"
-          class="rounded border-l-4 border-af-live bg-af-live/[0.06] px-3 py-2"
+          class="rounded border-s-4 border-af-live bg-af-live/[0.06] px-3 py-2"
         >
           <p class="flex items-center gap-2 text-[12px]/[1.4] font-bold text-af-live">
             <font-awesome-icon icon="fa-solid fa-tag" />

@@ -130,7 +130,7 @@ const fermer = () => {
       <button
         v-for="(r, i) in resultats"
         :key="i"
-        class="flex w-full items-center gap-3 border-b border-stone-50 px-3 py-2 text-left transition-colors last:border-b-0 hover:bg-stone-50"
+        class="flex w-full items-center gap-3 border-b border-stone-50 px-3 py-2 text-start transition-colors last:border-b-0 hover:bg-stone-50"
         @mousedown.prevent="surSelection(r)"
       >
         <div class="min-w-0 flex-1">

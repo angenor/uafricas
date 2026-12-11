@@ -76,7 +76,7 @@ const dateFormatee = computed(() =>
             {{ dateFormatee }}
           </p>
         </div>
-        <span class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
+        <span class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-100 text-custom-chocolat rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'user']" class="text-[10px]" />
           {{ $t('publications.partage.badge_profil') }}
         </span>
@@ -85,7 +85,7 @@ const dateFormatee = computed(() =>
       <!-- Légende -->
       <p
         v-if="partage.legende"
-        class="text-gray-700 text-sm leading-relaxed mb-4 italic border-l-4 border-custom-chocolat/40 pl-3"
+        class="text-gray-700 text-sm leading-relaxed mb-4 italic border-s-4 border-custom-chocolat/40 ps-3"
       >
         « {{ partage.legende }} »
       </p>

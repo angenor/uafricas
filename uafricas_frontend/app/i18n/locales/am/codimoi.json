@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - የእሴቶች ስነዳ | AfricanS",
+    "aide": "Codimoi ምንድን ነው?",
+    "nouvelle_publication": "አዲስ ልጥፍ",
+    "categorie": "ምድብ",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "effacer_filtres": "ማጣሪያዎችን አጽዳ",
+    "publications": "ልጥፎች",
+    "erreur_chargement": "ልጥፎቹን መጫን አልተቻለም",
+    "voir_plus": "ተጨማሪ ልጥፎችን አሳይ",
+    "aucune_correspondance": "ከመስፈርቶችዎ ጋር የሚዛመድ ልጥፍ የለም",
+    "aucune_publication": "እስካሁን ምንም ልጥፍ የለም",
+    "publier_premiere": "የመጀመሪያውን እሴት ለጥፍ",
+    "recherche_placeholder": "ምሳሌያዊ አነጋገር፣ ትረካ፣ ቁልፍ ቃል…"
+  },
+  "rail": {
+    "statistiques": "የCodimoi ስታቲስቲክስ",
+    "publications_totales": "ጠቅላላ ልጥፎች",
+    "ventilation_note": "ክፍፍሉ በሚታዩት {n} ልጥፎች ላይ ተሰልቷል።",
+    "mes_amis": "ጓደኞቼ",
+    "envoyer_message": "ለ{nom} መልዕክት ላክ",
+    "aucun_ami": "እስካሁን ምንም ጓደኛ የለም።",
+    "connectez_vous_amis": "ጓደኞችዎን ለማግኘት እባክዎ ይግቡ።",
+    "posts_populaires": "ተወዳጅ ልጥፎች",
+    "aucun_post_populaire": "ምንም ተወዳጅ ልጥፍ የለም።"
+  },
+  "sidebar": {
+    "aucun_ami": "እስካሁን ምንም ጓደኛ የለም",
+    "aucun_post_populaire": "ምንም ተወዳጅ ልጥፍ የለም",
+    "total_likes": "ጠቅላላ ወድጄዋለሁ",
+    "total_vues": "ጠቅላላ እይታዎች"
+  },
+  "stats": {
+    "proverbes": "ምሳሌያዊ አነጋገሮች",
+    "citations": "ጥቅሶች",
+    "ressources": "ታሪካዊ ሀብቶች",
+    "bonnes_pratiques": "መልካም ተሞክሮዎች",
+    "likes": "ወድጄዋለሁ"
+  },
+  "toast": {
+    "erreur_commentaire": "አስተያየቱን በመለጠፍ ላይ ስህተት ተፈጥሯል",
+    "lien_copie": "ሊንኩ ወደ ቅንጥብ ሰሌዳ ተቀድቷል።",
+    "publication_creee": "ልጥፉ ተፈጥሯል።",
+    "erreur_creation": "በመፍጠር ላይ ስህተት ተፈጥሯል"
+  },
+  "filtres": {
+    "tout": "ሁሉም",
+    "proverbe_adage": "ምሳሌያዊ አነጋገሮች",
+    "citation": "ጥቅሶች",
+    "ressource_historique": "ታሪክ",
+    "bonne_pratique": "መልካም ተሞክሮዎች",
+    "recherche_placeholder": "ምሳሌያዊ አነጋገር፣ ጥቅስ ወይም ደራሲ ፈልግ..."
+  },
+  "categories": {
+    "proverbe_adage": "ምሳሌያዊ አነጋገር",
+    "citation": "ጥቅስ",
+    "ressource_historique": "ታሪክ",
+    "bonne_pratique": "መልካም ተሞክሮ"
+  },
+  "erreurs": {
+    "chargement_posts": "ልጥፎቹን በመጫን ላይ ስህተት ተፈጥሯል",
+    "post_introuvable": "ልጥፉ አልተገኘም",
+    "creation_post": "ልጥፉን በመፍጠር ላይ ስህተት ተፈጥሯል",
+    "reaction": "ምላሹን በመመዝገብ ላይ ስህተት ተፈጥሯል",
+    "chargement_commentaires": "አስተያየቶቹን በመጫን ላይ ስህተት ተፈጥሯል",
+    "creation_commentaire": "አስተያየቱን በመፍጠር ላይ ስህተት ተፈጥሯል",
+    "reseau": "የአውታረ መረብ ስህተት"
+  },
+  "publier": {
+    "titre": "አዲስ ልጥፍ",
+    "sous_titre": "አፍሪካዊ እሴት ያጋሩ",
+    "selectionnez": "ይምረጡ…",
+    "groupe_ethnique": "ብሔረሰብ",
+    "aucun": "ምንም",
+    "proverbe_citation": "ምሳሌያዊ አነጋገር / ጥቅስ",
+    "titre_contenu": "የይዘቱ ርዕስ",
+    "proverbe_placeholder": "ምሳሌያዊ አነጋገሩን ወይም ጥቅሱን ያስገቡ…",
+    "titre_placeholder": "የልጥፍዎ ርዕስ…",
+    "auteur_citation": "የጥቅሱ ደራሲ",
+    "auteur_placeholder": "ለምሳሌ: Nelson Mandela",
+    "couleur_fond": "የዳራ ቀለም",
+    "couleur": "ቀለም {couleur}",
+    "explication": "ማብራሪያ / አውድ",
+    "explication_placeholder": "የዚህን እሴት ትርጉም ወይም አውድ ያብራሩ…",
+    "hashtags": "ሃሽታጎች",
+    "hashtags_placeholder": "ጥበብ፣ ምሳሌ፣ አፍሪካ",
+    "hashtags_aide": "በኮማ ይለዩ።",
+    "publication_en_cours": "በመለጠፍ ላይ…",
+    "erreur_obligatoires": "ምድብ፣ ይዘት እና ግዛት ግዴታ ናቸው።"
+  },
+  "carte": {
+    "explication": "ማብራሪያ",
+    "explication_deux_points": "ማብራሪያ:",
+    "non_specifie": "አልተገለጸም"
+  },
+  "modale": {
+    "vues_non_comptees": "(እይታዎች አልተቆጠሩም)",
+    "commentaires": "አስተያየቶች ({n})",
+    "commentaire_placeholder": "ሀሳብዎን ያጋሩ...",
+    "aucun_commentaire": "እስካሁን ምንም አስተያየት የለም።",
+    "premier_commentaire": "አስተያየት ለመስጠት የመጀመሪያው ይሁኑ!"
+  },
+  "decouverte": {
+    "titre": "Codimoi ምንድን ነው?",
+    "sous_titre": "የአፍሪካ እና የዳያስፖራዎቿ ዲጂታል ትውስታ",
+    "intro": "የአፍሪካ እና የአፍሪካ ዝርያ ያላቸው ሕዝቦች ታሪክ፣ ወጎች እና እውቀቶች አንዳንድ ጊዜ በጊዜ ሂደት የመጥፋት አደጋ ይገጥማቸዋል። {marque} ማንኛውም ሰው ትረካዎችን፣ ምሳሌያዊ አነጋገሮችን፣ ወጎችን እና እውቀቶችን {actions} የሚችልበት የመስመር ላይ የጋራ ትውስታ ነው፤ ምንም ውድ ነገር እንዳይጠፋ።",
+    "intro_actions": "መሰነድ፣ መጠበቅ እና ማጋራት",
+    "ce_que_vous_pouvez": "እዚህ ምን ማድረግ ይችላሉ",
+    "recits_titre": "ትረካዎችዎን ያጋሩ",
+    "recits_texte": "ታሪካዊ ትረካዎችን ይለጥፉ፣ ምስክርነቶችን ይጠብቁ እንዲሁም ወጎችን እና ልማዶችን ይሰንዱ።",
+    "patrimoine_titre": "የማይዳሰስ ቅርስ",
+    "patrimoine_texte": "ምሳሌያዊ አነጋገሮች፣ ጥቅሶች እና የቀደምት አባቶች እውቀቶች ተከብረው ይተላለፋሉ።",
+    "bibliotheque_titre": "የትውስታ ቤተ መጻሕፍት",
+    "bibliotheque_texte": "ለሁሉም ክፍት የሆነ፣ በርዕሰ ጉዳይ የተደራጀ እና በቀላሉ የሚቃኝ የጋራ ትውስታ።",
+    "outils_titre": "ለእርስዎ የቀረቡ መሣሪያዎች",
+    "outil_bibliotheque": "ዲጂታል ቤተ መጻሕፍት",
+    "outil_recherche": "የላቀ ፍለጋ",
+    "outil_classement": "በርዕሰ ጉዳይ መመደብ",
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "የአፍሪካን ትውስታ መጠበቅ እና ማስተላለፍ፣ ታሪካዊ እውቀትን ማሰራጨት እንዲሁም ከትውልድ ወደ ትውልድ በአፍሪካ እና በዳያስፖራዎቿ መካከል ያለውን የባለቤትነት እና የቀጣይነት ስሜት ማጠናከር።",
+    "compris": "ገብቶኛል"
+  }
+}

@@ -139,7 +139,7 @@ const proposerRecette = () => ouvrirContribution('ajout')
             </template>
 
             <AfricansBoutonIcone
-              class="ml-auto"
+              class="ms-auto"
               :libelle="t('opportunite.recettes.proposer')"
               icone="fa-solid fa-plus"
               @click="proposerRecette"

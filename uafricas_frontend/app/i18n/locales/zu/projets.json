@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Tshala imali ekusasa le-Afrika",
+    "titre": "Amaphrojekthi Entuthuko",
+    "sous_titre": "Thola amaphrojekthi amasha futhi unikele entuthukweni esimeme yezwekazi lase-Afrika"
+  },
+  "carte": {
+    "debut": "Ukuqala: {date}",
+    "non_specifie": "Akuchaziwe"
+  },
+  "statuts": {
+    "valide": "Kuqinisekisiwe",
+    "en_cours": "Kuyaqhubeka",
+    "termine": "Kuqediwe",
+    "soumis": "Kuthunyelwe",
+    "brouillon": "Okusalungiswa",
+    "rejete": "Kwenqatshiwe"
+  },
+  "devises": {
+    "xof": "XOF (FCFA eNtshonalanga)",
+    "xaf": "XAF (FCFA eMaphakathi)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Izihlungi",
+    "appliquer": "Sebenzisa izihlungi",
+    "reinitialiser_filtres": "Setha kabusha izihlungi",
+    "budget_max": "Isabelomali esiphezulu",
+    "duree": "Ubude bephrojekthi",
+    "trier_par": "Hlela ngoku-",
+    "tous_territoires": "Zonke izindawo",
+    "budgets": {
+      "tous": "Zonke izabelomali",
+      "moins_1m": "Ngaphansi kwesigidi esingu-1 XOF",
+      "moins_5m": "Ngaphansi kwezigidi ezingu-5 XOF",
+      "moins_10m": "Ngaphansi kwezigidi ezingu-10 XOF",
+      "moins_50m": "Ngaphansi kwezigidi ezingu-50 XOF",
+      "moins_100m": "Ngaphansi kwezigidi ezingu-100 XOF"
+    },
+    "durees": {
+      "toutes": "Zonke izikhathi",
+      "court": "Isikhathi esifushane (< izinyanga ezi-6)",
+      "moyen": "Isikhathi esimaphakathi (izinyanga ezi-6-24)",
+      "long": "Isikhathi eside (> izinyanga ezingu-24)"
+    },
+    "tri": {
+      "recent": "Okusha kakhulu",
+      "titre": "Ngama-alfabhethi (A-Z)",
+      "cout_asc": "Isabelomali esikhuphukayo",
+      "cout_desc": "Isabelomali esehlayo"
+    }
+  },
+  "statistiques": {
+    "titre": "Izibalo",
+    "total_projets": "Inani lamaphrojekthi",
+    "resultats_filtres": "Imiphumela ehlungiwe",
+    "resultats": "Imiphumela",
+    "projets": "Amaphrojekthi",
+    "projets_au_total": "Amaphrojekthi esewonke",
+    "projets_valides": "Amaphrojekthi aqinisekisiwe",
+    "valides": "Aqinisekisiwe",
+    "en_cours": "Ayaqhubeka",
+    "termines": "Aqediwe"
+  },
+  "recherche": {
+    "libelle": "Sesha iphrojekthi",
+    "placeholder": "Isihloko, umphathi, igama elingukhiye…",
+    "placeholder_court": "Sesha iphrojekthi..."
+  },
+  "pagination": {
+    "precedente": "Ikhasi elidlule",
+    "suivante": "Ikhasi elilandelayo"
+  },
+  "financer": {
+    "titre": "Xhasa iphrojekthi",
+    "meta_titre": "Xhasa iphrojekthi | AfricanS",
+    "meta_description": "Thola amaphrojekthi amasha entuthuko e-Afrika futhi unikele ekuwaxhaseni ngezimali.",
+    "compteur": "Iphrojekthi engu-{n} | Iphrojekthi engu-{n} | Amaphrojekthi angu-{n}",
+    "soumettre_mon_projet": "Thumela iphrojekthi yami",
+    "vide_filtre_titre": "Ayikho iphrojekthi ehambisana nokukhetha kwakho",
+    "vide_titre": "Ayikho iphrojekthi eshicilelwe okwamanje",
+    "vide_filtre_texte": "Zama ukushintsha okukhethile ekusesheni noma uhlole ezinye izihlungi.",
+    "vide_texte": "Yiba ngowokuqala ukuthumela eyakho.",
+    "rail_titre": "Unayo iphrojekthi?",
+    "rail_texte": "Yithumele futhi uthole ukusekelwa ngumphakathi wethu wabatshalizimali nabalingani base-Afrika."
+  },
+  "soumettre": {
+    "titre": "Thumela iphrojekthi",
+    "sous_titre": "Yethula iphrojekthi yakho yentuthuko futhi uthole ukusekelwa ngumphakathi wethu wabatshalizimali nabalingani base-Afrika",
+    "meta_titre": "Thumela iphrojekthi | AfricanS",
+    "meta_description": "Thumela iphrojekthi yakho yentuthuko yase-Afrika futhi uthole ukusekelwa ngumphakathi wethu.",
+    "etape_sur": "Isinyathelo {n} kwezingu-{total}",
+    "etapes_aria": "Izinyathelo zefomu",
+    "etapes": {
+      "projet": {
+        "titre": "Iphrojekthi",
+        "resume": "Isihloko, incazelo, izinhloso, isithombe"
+      },
+      "porteur": {
+        "titre": "Umphathi",
+        "resume": "Inhlangano, indawo, oxhumana naye"
+      },
+      "budget": {
+        "titre": "Isabelomali nohlelo lwesikhathi",
+        "resume": "Izindleko, uhlobo lwemali, ubude, usuku"
+      },
+      "detail": {
+        "titre": "Imininingwane",
+        "resume": "Imiphumela, imisebenzi, izingozi"
+      }
+    },
+    "succes_titre": "Iphrojekthi ithunyelwe",
+    "succes_texte": "Izohlolwa yithimba lethu ngaphambi kokushicilelwa. Uzokwaziswa ngesinqumo.",
+    "voir_projets": "Bona amaphrojekthi",
+    "soumettre_autre": "Thumela enye iphrojekthi",
+    "brouillon_retrouve": "Okufakile ngaphambilini kutholakele. Isithombe sekhava, nokho, kufanele usikhethe futhi.",
+    "repartir_zero": "Qala phansi",
+    "masquer_message": "Fihla lo mlayezo",
+    "etape_projet_aide": "Izinkambu ezintathu zalesi sinyathelo yizona kuphela ezidingekayo. Konke okunye kungagcwaliswa kamuva.",
+    "etape_porteur_aide": "Ubani ophethe iphrojekthi, kuphi, nokuthi ungaxhunyanwa kanjani.",
+    "etape_budget_aide": "Iphrojekthi ibiza malini, nokuthi yenziwa nini.",
+    "etape_detail_aide": "Okulindele kuyo, ukuthi uhlela ukufika kanjani lapho, nokuthi yini engakuvimba.",
+    "champs": {
+      "titre": "Isihloko sephrojekthi *",
+      "titre_placeholder": "Isib.: ukwakhiwa kwesikhungo sokuqeqeshwa kwedijithali",
+      "description": "Incazelo yephrojekthi *",
+      "description_placeholder": "Umongo, izidingo ezihlonziwe, indlela ehlongozwayo…",
+      "objectifs": "Izinhloso zephrojekthi *",
+      "objectif_n": "Inhloso {n}",
+      "retirer_objectif": "Susa inhloso {n}",
+      "ajouter_objectif": "Engeza inhloso",
+      "couverture": "Isithombe sekhava",
+      "couverture_apercu": "Ukubuka kuqala kwekhava",
+      "retirer_image": "Susa isithombe",
+      "couverture_taille": "Okuphezulu u-5 MB.",
+      "nom_organisation": "Igama lenhlangano",
+      "nom_organisation_placeholder": "Isib.: I-NGO Ntuthuko Esimeme e-Afrika",
+      "description_organisation": "Incazelo yenhlangano",
+      "description_organisation_placeholder": "Yethula inhlangano yakho ngamafuphi…",
+      "site_web": "Iwebhusayithi",
+      "choisir_territoire": "Khetha indawo",
+      "ville": "Idolobha",
+      "ville_placeholder": "Isib.: Dakar",
+      "courriel": "I-imeyili yokuxhumana",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Ucingo",
+      "cout_total": "Izindleko eziphelele ezilinganisiwe",
+      "cout_total_placeholder": "Isib.: 5000000",
+      "devise": "Uhlobo lwemali",
+      "choisir_duree": "Khetha ubude besikhathi",
+      "date_debut": "Usuku lokuqala olufunwayo",
+      "resultats": "Imiphumela elindelekile",
+      "resultats_placeholder": "Yiziphi izinguquko ezibonakalayo le phrojekthi ezoziletha?",
+      "activites": "Imisebenzi ehleliwe",
+      "activites_placeholder": "Imisebenzi emikhulu ehleliwe.",
+      "echeanciers": "Izinhlelo zesikhathi",
+      "echeanciers_placeholder": "Izigaba ezibalulekile nezinsuku zazo.",
+      "autonomisation": "Umnikelo ekuzimeleni",
+      "autonomisation_placeholder": "Iphrojekthi ibenza kanjani abahlomulayo bazimele kakhudlwana?",
+      "risques": "Ubunzima nezingozi",
+      "risques_placeholder": "Yini engaphazamisa iphrojekthi, nokuthi ukulungiselela kanjani."
+    },
+    "duree_mois": "izinyanga ezingu-{n} | izinyanga ezingu-{n}",
+    "duree_mois_5ans": "izinyanga ezingu-{n} (iminyaka emi-5)",
+    "soumettre_maintenant": "Thumela manje",
+    "soumission_en_cours": "Iyathumela…",
+    "soumettre_projet": "Thumela iphrojekthi",
+    "progression": "Inqubekela phambili",
+    "bon_a_savoir": {
+      "titre": "Okuhle ukwazi",
+      "exiges": "Isihloko, incazelo nenhloso eyodwa kuphela okudingekayo. Ungathumela uma sekugcwalisiwe.",
+      "examen": "Iphrojekthi yakho ihlolwa yithimba ngaphambi kokushicilelwa.",
+      "brouillon": "Okufakile kugcinwa kule divayisi uma ushiya ikhasi. Isithombe sekhava asifakiwe kulokhu."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Isithombe akumele sidlule ku-5 MB.",
+      "soumission_projet": "Kube nephutha ekuthumeleni iphrojekthi.",
+      "soumission": "Kube nephutha ekuthumeleni."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Yiba Ngumlingani - AfricanS",
+    "meta_description": "Yiba ngumlingani we-AfricanS futhi unikele entuthukweni esimeme yezwekazi lase-Afrika.",
+    "hero": {
+      "badge": "Joyina inethiwekhi yethu",
+      "titre": "Yiba Ngumlingani",
+      "sous_titre": "Joyina inethiwekhi ye-AfricanS futhi unikele entuthukweni esimeme yezwekazi lase-Afrika ngokuba ngumlingani wenkundla yethu."
+    },
+    "form": {
+      "titre": "Isicelo sobambiswano",
+      "intro": "Gcwalisa leli fomu ukuze uthumele isicelo sakho sobambiswano ne-AfricanS.",
+      "champs_obligatoires": "Izinkambu ezimakwe ngo-{etoile} ziyadingeka.",
+      "succes": "Isicelo sakho sobambiswano sithunyelwe ngempumelelo! Sizohlolwa yithimba lethu.",
+      "type_partenariat": "Uhlobo lobambiswano",
+      "motivation": "Isisusa / Incazelo yobambiswano",
+      "motivation_placeholder": "Chaza isisusa sakho nalokho ofuna ukukuletha njengomlingani...",
+      "infos_organisation": "Imininingwane yenhlangano",
+      "nom_organisation": "Igama lenhlangano",
+      "type_organisation": "Uhlobo lwenhlangano",
+      "choisir_type": "Khetha uhlobo",
+      "description_organisation_placeholder": "Yethula ngamafuphi inhlangano yakho, imisebenzi yayo nempumelelo yayo...",
+      "numero_registre": "Inombolo yokubhaliswa kwebhizinisi",
+      "localisation": "Indawo ekuyo",
+      "ville_placeholder": "Isib.: Abidjan",
+      "adresse": "Ikheli eliphelele",
+      "adresse_placeholder": "Isib.: Plateau, Rue du Commerce, Immeuble Alpha, isitezi sesi-3",
+      "email": "I-imeyili yenhlangano",
+      "documents": "Amadokhumenti",
+      "logo": "Ilogo yenhlangano (u-5 MB okuphezulu)",
+      "logo_apercu": "Ukubuka kuqala kwelogo",
+      "retirer_logo": "Susa ilogo",
+      "document_legal": "Idokhumenti esemthethweni: PDF (u-10 MB okuphezulu)",
+      "retirer_document": "Susa idokhumenti",
+      "soumettre": "Thumela isicelo",
+      "numero_registre_placeholder": "Isib.: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Umxhasi",
+        "description": "Ukusekela ngezimali izinhlelo nemisebenzi yenkundla"
+      },
+      "contributeur": {
+        "label": "Umnikeli",
+        "description": "Umnikelo ngezinsiza, amakhono noma izinsizakalo"
+      },
+      "associe": {
+        "label": "Umbambisene",
+        "description": "Ukubambisana ngamasu kumaphrojekthi ahlanganyelwe"
+      }
+    },
+    "types_organisation": {
+      "ong": "I-NGO",
+      "entreprise": "Inkampani",
+      "association": "Inhlangano",
+      "cooperative": "Ikhophareyitivu"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Ilogo akumele idlule ku-5 MB.",
+      "document_trop_lourd": "Idokhumenti akumele idlule ku-10 MB.",
+      "soumission_demande": "Kube nephutha ekuthumeleni isicelo sakho."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Inkohlakalo",
+      "service_public_defaillant": "Insizakalo yomphakathi ehlulekayo",
+      "infrastructure_degradee": "Ingqalasizinda ewohlokile",
+      "acces_services_limite": "Ukufinyelela okulinganiselwe ezinsizakalweni",
+      "insalubrite": "Ukungcola",
+      "probleme_securite": "Ezokuphepha",
+      "autre": "Okunye"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Ukubusa",
+      "education_formation": "Imfundo",
+      "sante_publique": "Ezempilo",
+      "emploi_jeunes": "Imisebenzi yentsha",
+      "environnement": "Imvelo",
+      "transport": "Ezokuthutha",
+      "union_africains": "Ubunye bama-Afrika",
+      "infrastructures": "Ingqalasizinda",
+      "retour_cerveaux": "Ukubuya kwabanekhono",
+      "union_diaspora": "Ubunye be-diaspora",
+      "lutte_corruption": "Ukulwa nenkohlakalo",
+      "urbanisation_durable": "Ukwakhiwa kwamadolobha okusimeme",
+      "acces_energie": "Ukufinyelela kumandla kagesi",
+      "autre": "Okunye"
+    }
+  }
+}

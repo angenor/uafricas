@@ -1,7 +1,7 @@
 <template>
   <!-- Panneau de modération (organisateur uniquement). Demandes de parole →
        promouvoir ; participants présents → rétrograder / retirer. Tailwind v4 pur. -->
-  <aside class="flex w-full max-w-xs flex-col border-l border-gray-700 bg-gray-800/95">
+  <aside class="flex w-full max-w-xs flex-col border-s border-gray-700 bg-gray-800/95">
     <div class="flex items-center justify-between border-b border-gray-700 px-4 py-2">
       <span class="flex items-center gap-2 text-sm font-semibold text-gray-100">
         <font-awesome-icon :icon="['fas', 'shield-halved']" class="h-4 w-4 text-amber-400" />

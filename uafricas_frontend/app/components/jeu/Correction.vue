@@ -7,7 +7,7 @@
     <p class="flex items-center gap-2 text-[17px]/[1.4] font-bold" :class="ton.texte">
       <font-awesome-icon :icon="ton.icone" />
       {{ ton.titre }}
-      <span v-if="correction.score_gagne > 0" class="ml-auto text-af-vert">
+      <span v-if="correction.score_gagne > 0" class="ms-auto text-af-vert">
         +{{ formaterNombre(correction.score_gagne) }}
       </span>
     </p>

@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} isipho | {n} isipho | {n} izipho"
+  },
+  "erreurs": {
+    "chargement_compte": "Akwenzekanga ukulayisha i-akhawunti yakho yokuzibandakanya.",
+    "chargement_page": "Akwenzekanga ukulayisha ukuzibandakanya kwakho okwamanje."
+  },
+  "page": {
+    "titre": "Ukuzibandakanya kwami",
+    "titre_page": "Ukuzibandakanya kwami | AfricanS",
+    "fil_compte": "I-akhawunti yami",
+    "sous_titre": "Amaphuzu akho, isimo sakho, umsuka wamaphuzu akho nomlando ophelele wenzuzo yakho.",
+    "vide_titre": "Awukabi nawo amaphuzu",
+    "vide_detail": "Nakhu konke okuletha amaphuzu kule nkundla. Ngokushesha nje uma isenzo sakho sokuqala siqinisekisiwe, ibhalansi yakho, isimo sakho nomlando wakho kuzovela lapha.",
+    "a_partir_de": "(kusukela ku-{n})",
+    "autres": "Okunye"
+  },
+  "paiement_simule": {
+    "titre": "Inkokhelo eyisilingo, isigaba sokuhlola",
+    "texte": "Ayikho imali edonswa ngempela futhi ayikho imali ekhokhwa ngempela.",
+    "purge": "Amaphuzu atholwe ngezipho ngalesi sigaba {retires} uma kuqala inkokhelo yangempela, kanye nezikhwama ezihambisana nawo.",
+    "retires": "azosuswa"
+  },
+  "cagnotte": {
+    "titre": "Isikhwama sami",
+    "montant_cumule": "Imali eqoqiwe",
+    "part_explication": "Ingxenye yezipho « zokwesekwa ngokwezimali » efanele wena.",
+    "versement_indisponible": "Ukukhokhwa akukatholakali.",
+    "versement_explication": "Isikhwama sakho siyaqongelela futhi sizokwazi ukukhokhwa uma kuqala izinkokhelo zangempela.",
+    "part_simulee": "Kuyo, {montant} kuvela ezinkokhelweni eziyisilingo (isigaba sokuhlola). Le mali, namaphuzu ahambisana nayo, kuzosuswa uma kuqala inkokhelo yangempela."
+  },
+  "badge_statut": {
+    "titre": "Isimo: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Kutholwe ngo-{date}"
+  },
+  "badges": {
+    "titre": "Amabheji ami",
+    "obtenus": "Atholiwe",
+    "a_debloquer": "Okufanele avulwe",
+    "aucun": "Alikho ibheji okwamanje. Imibandela okufanele ihlangabezwe ingezansi nje.",
+    "distinction_manuelle": "Umklomelo onikezwe yithimba"
+  },
+  "cadeaux_recus": {
+    "titre": "Izipho ezitholiwe",
+    "a_offert": "unikeze {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Amaphuzu ami",
+    "ce_mois": "{n} kule nyanga",
+    "prochain_palier": "Izinga elilandelayo:",
+    "encore": "kusele {n} amaphuzu",
+    "voir_tout": "Bona konke ukuzibandakanya kwami",
+    "voir_tout_detail": "Umsuka wamaphuzu akho, amabheji akho nomlando wakho ophelele"
+  },
+  "resume": {
+    "solde": "Ibhalansi yamaphuzu",
+    "points_ce_mois": "{nb} iphuzu kule nyanga | {nb} iphuzu kule nyanga | {nb} amaphuzu kule nyanga",
+    "mon_statut": "Isimo sami",
+    "derniere_activite": "Umsebenzi wokugcina ngo-{date}",
+    "reputation": "Idumela",
+    "score_confiance": "Amaphuzu okwethenjwa",
+    "prochain_statut": "Isimo esilandelayo:",
+    "points_avant": "{nb} iphuzu ngaphambi kuka-{statut} | {nb} iphuzu ngaphambi kuka-{statut} | {nb} amaphuzu ngaphambi kuka-{statut}",
+    "seuils": "{de} amaphuzu → {a} amaphuzu",
+    "statut_max": "Isimo esiphezulu sifinyelelwe",
+    "statut_max_detail": "Ufinyelele isimo esiphezulu kunazo zonke kuhlelo. Amaphuzu akho ayaqhubeka eqongelela."
+  },
+  "ventilation": {
+    "titre": "Lapho amaphuzu ami avela khona",
+    "total_gagne": "{n} iphuzu elizuziwe isiyonke | {n} iphuzu elizuziwe isiyonke | {n} amaphuzu azuziwe isiyonke",
+    "solde_courant": "ibhalansi yamanje:",
+    "ecart": "I-{solde} yakho ({valeur_solde}) ihlukile kusamba {gagne} ({valeur_gagne}). Lokhu kujwayelekile: ibhalansi ayikwazi ukwehla ngaphansi kukaziro, ngakho izinhlawulo ezidlula lo mkhawulo azibalwa.",
+    "ecart_solde": "ibhalansi yamanje",
+    "ecart_gagne": "esizuziwe",
+    "mouvements": "{n} ukunyakaza | {n} ukunyakaza | {n} ukunyakaza"
+  },
+  "historique": {
+    "titre": "Umlando wamaphuzu ami",
+    "categorie": "Isigaba",
+    "toutes_categories": "Zonke izigaba",
+    "du": "Kusukela",
+    "au": "Kuze kube",
+    "aucun_filtre": "Akukho ukunyakaza okuhambisana nalezi zihlungi.",
+    "aucun": "Akukho ukunyakaza okwamanje.",
+    "ecrete": "kunqunyelwe ku-{nb} iphuzu (umkhawulo wosuku) | kunqunyelwe ku-{nb} iphuzu (umkhawulo wosuku) | kunqunyelwe ku-{nb} amaphuzu (umkhawulo wosuku)",
+    "plafond_atteint": "umkhawulo ufinyelelwe, akukho phuzu elifakiwe",
+    "reputation": "idumela {valeur}",
+    "solde": "ibhalansi {n}",
+    "pagination": "Ikhasi {page} / {pages} - {nb} ukunyakaza | Ikhasi {page} / {pages} - {nb} ukunyakaza | Ikhasi {page} / {pages} - {nb} ukunyakaza"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Ukuqinisekisa amaqiniso",
+    "biblio_humaine": "Umtapo wolwazi wabantu",
+    "video": "Ividiyo ye-Vidafrica",
+    "fiche_pays": "Imininingwane yendawo",
+    "profil": "Iphrofayela",
+    "chaine_tv": "Isiteshi sethelevishini",
+    "station_radio": "Isiteshi somsakazo",
+    "emission_tele": "Uhlelo lwethelevishini",
+    "emission_radio": "Uhlelo lomsakazo",
+    "episode_tele": "Isiqephu sethelevishini",
+    "episode_radio": "Isiqephu somsakazo",
+    "personnalite_connue": "Umuntu owaziwayo",
+    "recette_culinaire": "Iresiphi yokupheka",
+    "cadeau": "Isipho esibonakalayo"
+  },
+  "mes_cadeaux": {
+    "titre": "Izipho",
+    "recus": "Ezitholiwe",
+    "offerts": "Ezinikeziwe",
+    "aucun_recu": "Awukatholi isipho okwamanje.",
+    "aucun_offert": "Awukanikezi isipho okwamanje.",
+    "de": "kusuka ku-{nom}",
+    "a": "kuya ku-{nom}",
+    "en_points": "isipho samaphuzu",
+    "simule": "isilingo",
+    "simule_titre": "Inkokhelo eyisilingo: izosuswa uma kuqala inkokhelo yangempela"
+  },
+  "offrir": {
+    "bouton": "Nikeza isipho",
+    "titre": "Nikeza isipho",
+    "pour": "Ku-{nom}",
+    "chargement_catalogue": "Ilayisha ikhathalogi…",
+    "erreur_catalogue": "Ikhathalogi yezipho ayitholakali okwesikhashana.",
+    "connexion_requise": "Ngena ngemvume ukuze unikeze isipho.",
+    "erreur_envoi": "Ukuthumela akukwazanga ukulungiswa.",
+    "erreur_confirmation": "Ukuqinisekiswa kwenkokhelo kuhlulekile.",
+    "choisir_cadeau": "Khetha isipho",
+    "plus_pts": "+{nb} iphuzu | +{nb} iphuzu | +{nb} amaphuzu",
+    "plus_points": "+{nb} iphuzu | +{nb} iphuzu | +{nb} amaphuzu",
+    "comment": "Ufuna ukusinikeza kanjani?",
+    "mode_soutien": "Ukwesekwa ngokwezimali",
+    "mode_soutien_detail": "{beneficiaire} kuya esikhwameni somzuzi, {plateforme} kuya enkundleni. Uthola futhi {points}.",
+    "mode_points": "Isipho samaphuzu",
+    "mode_points_detail": "Umzuzi uthola {points}, ngaphandle kwengxenye yezimali: yonke imali iya enkundleni.",
+    "message_libelle": "Amazwi okusiphelezela",
+    "message_placeholder": "Ngiyabonga ngalokhu okuqukethwe!",
+    "recap_cadeau": "Isipho",
+    "recap_beneficiaire": "Umzuzi",
+    "recap_montant": "Imali",
+    "recap_part_beneficiaire": "Ingxenye yomzuzi",
+    "recap_part_plateforme": "Ingxenye yenkundla",
+    "recap_points": "Amaphuzu anikeziwe",
+    "reference": "Inkomba: {reference}",
+    "choisir_issue": "Khetha umphumela wenkokhelo eyisilingo:",
+    "succes_titre": "Isipho sithunyelwe!",
+    "succes_points": "U-{nom} uthole i-{cadeau} yakho kanye no-{points}.",
+    "succes_sans_points": "U-{nom} uthole i-{cadeau} yakho. Ukunikezwa kwamaphuzu ngezipho kumisiwe okwamanje.",
+    "echec_titre": "Inkokhelo ayiphumelelanga",
+    "echec_detail": "Ayikho imali edonsiwe, alikho iphuzu elinikeziwe. Ungaqala kabusha noma nini uma uthanda.",
+    "simuler_echec": "Lingisa ukwehluleka",
+    "confirmer_paiement": "Qinisekisa inkokhelo"
+  }
+}

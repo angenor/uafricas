@@ -254,7 +254,7 @@ onMounted(() => {
                     {{ avis.nom_recherche }} {{ avis.prenom_recherche }}
                   </h3>
                   <span
-                    class="shrink-0 ml-2 px-2.5 py-0.5 text-xs font-medium rounded-full capitalize"
+                    class="shrink-0 ms-2 px-2.5 py-0.5 text-xs font-medium rounded-full capitalize"
                     :class="badgeCouleur(avis.etat)"
                   >
                     {{ libelleEtat(avis.etat) }}
@@ -263,25 +263,25 @@ onMounted(() => {
 
                 <!-- Type de relation -->
                 <p v-if="avis.type_relation" class="text-sm text-af-atone mb-1">
-                  <font-awesome-icon :icon="['fas', 'heart']" class="mr-1 text-af-chocolat" />
+                  <font-awesome-icon :icon="['fas', 'heart']" class="me-1 text-af-chocolat" />
                   {{ labelRelation(avis.type_relation, avis.type_relation_autre) }}
                 </p>
 
                 <!-- Genre -->
                 <p v-if="avis.genre_recherche" class="text-sm text-af-atone mb-1">
-                  <font-awesome-icon :icon="['fas', 'user']" class="mr-1" />
+                  <font-awesome-icon :icon="['fas', 'user']" class="me-1" />
                   {{ avis.genre_recherche === 'homme' ? t('amis.genres.homme') : t('amis.genres.femme') }}
                 </p>
 
                 <!-- Lieu -->
                 <p v-if="avis.ville_rencontre || avis.localite_rencontre" class="text-sm text-af-atone mb-1">
-                  <font-awesome-icon :icon="['fas', 'location-dot']" class="mr-1" />
+                  <font-awesome-icon :icon="['fas', 'location-dot']" class="me-1" />
                   {{ avis.localite_rencontre }}{{ avis.localite_rencontre && avis.ville_rencontre ? ', ' : '' }}{{ avis.ville_rencontre }}
                 </p>
 
                 <!-- Reseaux sociaux -->
                 <p v-if="avis.rencontre_reseaux_sociaux && avis.reseaux_sociaux" class="text-sm text-af-atone mb-1">
-                  <font-awesome-icon :icon="['fas', 'share-nodes']" class="mr-1" />
+                  <font-awesome-icon :icon="['fas', 'share-nodes']" class="me-1" />
                   {{ avis.reseaux_sociaux.split(',').join(', ') }}
                 </p>
 
@@ -297,15 +297,15 @@ onMounted(() => {
                     class="text-xs text-af-vert hover:opacity-80 hover:underline break-all"
                     target="_blank"
                   >
-                    <font-awesome-icon :icon="['fas', 'globe']" class="mr-1" />
+                    <font-awesome-icon :icon="['fas', 'globe']" class="me-1" />
                     {{ t('amis.mes_recherches.avis_public') }}
-                    <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="ml-1" />
+                    <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="ms-1" />
                   </NuxtLink>
                 </div>
 
                 <!-- Date -->
                 <p class="text-xs text-af-atone-2 mb-3">
-                  <font-awesome-icon :icon="['fas', 'clock']" class="mr-1" />
+                  <font-awesome-icon :icon="['fas', 'clock']" class="me-1" />
                   {{ formaterDate(avis.created_at) }}
                 </p>
 
@@ -316,7 +316,7 @@ onMounted(() => {
                     :title="t('amis.mes_recherches.voir_avis_public')"
                     @click="onVoir(avis.slug)"
                   >
-                    <font-awesome-icon :icon="['fas', 'eye']" class="mr-1" />
+                    <font-awesome-icon :icon="['fas', 'eye']" class="me-1" />
                     {{ t('commun.actions.voir') }}
                   </button>
                   <button
@@ -325,7 +325,7 @@ onMounted(() => {
                     :title="t('amis.mes_recherches.modifier_avis')"
                     @click="onModifier(avis.id)"
                   >
-                    <font-awesome-icon :icon="['fas', 'pen']" class="mr-1" />
+                    <font-awesome-icon :icon="['fas', 'pen']" class="me-1" />
                     {{ t('commun.actions.modifier') }}
                   </button>
                   <button
@@ -334,7 +334,7 @@ onMounted(() => {
                     :title="t('amis.mes_recherches.cloturer_avis')"
                     @click="onDemanderCloture(avis.id)"
                   >
-                    <font-awesome-icon :icon="['fas', 'circle-xmark']" class="mr-1" />
+                    <font-awesome-icon :icon="['fas', 'circle-xmark']" class="me-1" />
                     {{ t('amis.actions.cloturer') }}
                   </button>
                   <button

@@ -399,7 +399,7 @@ const soumettreFormulaire = async () => {
             <div class="grid gap-2 sm:grid-cols-2">
               <button
                 type="button"
-                class="rounded-lg border px-4 py-3 text-left transition-colors"
+                class="rounded-lg border px-4 py-3 text-start transition-colors"
                 :class="!estThematique
                   ? 'border-af-chocolat bg-af-chocolat/10'
                   : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
@@ -413,7 +413,7 @@ const soumettreFormulaire = async () => {
 
               <button
                 type="button"
-                class="rounded-lg border px-4 py-3 text-left transition-colors"
+                class="rounded-lg border px-4 py-3 text-start transition-colors"
                 :class="estThematique
                   ? 'border-af-chocolat bg-af-chocolat/10'
                   : 'border-af-bordure bg-af-surface hover:border-af-chocolat/50'"
@@ -522,7 +522,7 @@ const soumettreFormulaire = async () => {
               v-if="estContenu"
               type="file"
               :accept="estVideo ? 'video/*' : 'audio/*'"
-              class="w-full text-[14px]/[1.4] text-af-corps file:mr-3 file:rounded-md file:border-0 file:bg-af-fond file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-corps hover:file:bg-af-bordure"
+              class="w-full text-[14px]/[1.4] text-af-corps file:me-3 file:rounded-md file:border-0 file:bg-af-fond file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-corps hover:file:bg-af-bordure"
               @change="surFichierMedia"
             >
             <input
@@ -542,7 +542,7 @@ const soumettreFormulaire = async () => {
             <input
               type="file"
               accept="image/*"
-              class="w-full text-[14px]/[1.4] text-af-corps file:mr-3 file:rounded-md file:border-0 file:bg-af-fond file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-corps hover:file:bg-af-bordure"
+              class="w-full text-[14px]/[1.4] text-af-corps file:me-3 file:rounded-md file:border-0 file:bg-af-fond file:px-4 file:py-2 file:text-[14px] file:font-bold file:text-af-corps hover:file:bg-af-bordure"
               @change="surFichierImage"
             >
           </div>
@@ -607,7 +607,7 @@ const soumettreFormulaire = async () => {
     <template v-if="!succes && userStore.accessToken" #actions>
       <button
         type="button"
-        class="mr-auto text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
+        class="me-auto text-base font-bold text-af-corps transition hover:opacity-70 disabled:opacity-50"
         :disabled="chargement"
         @click="fermer"
       >

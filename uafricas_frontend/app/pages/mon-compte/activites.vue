@@ -227,10 +227,10 @@ watch(page, () => {
                     <span v-if="p.etat === 'close'" class="text-af-atone">· {{ t('jeu.mes_activites.interrompue') }}</span>
                   </span>
                   <span class="text-[14px]/[1.4] tabular-nums text-af-corps">{{ p.bonnes }} / {{ p.nombre_epreuves }}</span>
-                  <span class="w-12 text-right text-[14px]/[1.4] font-bold tabular-nums" :class="p.score_gagne > 0 ? 'text-af-vert' : 'text-af-atone'">
+                  <span class="w-12 text-end text-[14px]/[1.4] font-bold tabular-nums" :class="p.score_gagne > 0 ? 'text-af-vert' : 'text-af-atone'">
                     +{{ formaterNombre(p.score_gagne) }}
                   </span>
-                  <span class="w-24 text-right text-[13px]/[1.4] text-af-atone">{{ date(p.created_at) }}</span>
+                  <span class="w-24 text-end text-[13px]/[1.4] text-af-atone">{{ date(p.created_at) }}</span>
                 </NuxtLink>
               </li>
             </ul>

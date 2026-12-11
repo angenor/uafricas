@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Mutum ɗaya ne",
+    "pere": "Mahaifin {nom}",
+    "mere": "Mahaifiyar {nom}",
+    "enfant": "Ɗan {nom}",
+    "grand_pere": "Kakan {nom}",
+    "grand_mere": "Kakar {nom}",
+    "petit_enfant": "Jikan {nom}",
+    "arriere_grand_pere": "Kakan kakan {nom}",
+    "arriere_grand_mere": "Kakar kakan {nom}",
+    "arriere_petit_enfant": "Tattaɓa kunnen {nom}",
+    "frere": "Ɗan uwan {nom}",
+    "soeur": "ʼYar uwar {nom}",
+    "oncle": "Kawun {nom}",
+    "tante": "Innar {nom}",
+    "neveu": "Ɗan ɗan uwan {nom}",
+    "niece": "ʼYar ɗan uwan {nom}",
+    "grand_oncle": "Kawun mahaifin {nom}",
+    "grand_tante": "Innar mahaifin {nom}",
+    "petit_neveu": "Jikan ɗan uwan {nom}",
+    "cousin": "Ɗan kawun {nom}",
+    "cousine": "ʼYar kawun {nom}",
+    "cousin_degre": "Ɗan kawun {nom} na mataki na {degre}",
+    "cousine_degre": "ʼYar kawun {nom} na mataki na {degre}",
+    "ancetre": "Kakan-kakannin {nom} (zuriya {n})",
+    "descendant": "Zuriyar {nom} (zuriya {n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Babu iyaye",
+    "parent_manquant": "Babu mahaifi",
+    "mere_manquante": "Babu mahaifiya",
+    "pere_manquant": "Babu mahaifi"
+  },
+  "assistant": {
+    "vous": "ku",
+    "cette_personne": "wannan mutum",
+    "non_passer": "A'a, tsallake",
+    "je_ne_sais_pas": "Ban sani ba",
+    "a_rejoint": "{nom} ya shiga bishiyar.",
+    "idle": "Madalla. Ku danna wani mutum a bishiyar don ƙara bayani.",
+    "fin": "Madalla, bishiyarku tana ɗaukar sura! 🌳 Yanzu kuna iya ƙara bayani yadda kuka ga dama ta hanyar danna mutanen da ke cikin bishiyar kai tsaye.",
+    "phases": {
+      "moi": "Ku",
+      "parents": "Iyayenku",
+      "ascendants": "Kakanninku",
+      "enfants": "ʼYaʼyanku",
+      "descendants": "Jikokinku",
+      "fin": "An gama"
+    },
+    "menu": {
+      "parent": "Mahaifi",
+      "enfant": "Ɗa",
+      "conjoint": "Mata ko miji",
+      "fin": "A'a, shi ke nan"
+    },
+    "actions": {
+      "parent": "Ƙara mahaifi",
+      "enfant": "Ƙara ɗa",
+      "conjoint": "Ƙara mata ko miji"
+    },
+    "questions": {
+      "moi": "Sannu! Mu gina bishiyarku tare. Don farawa, ku faɗa mana game da kanku: menene sunanku?",
+      "pere": "Wane ne mahaifin {nom}?",
+      "mere": "Kuma wace ce mahaifiyar {nom}?",
+      "asc_gate": "Kuna so ku shigar da iyayen {nom}?",
+      "gp_pere": "Wane ne mahaifin {nom}?",
+      "gp_mere": "Kuma mahaifiyar {nom}?",
+      "enfants_gate": "Kuna da ʼyaʼya, {nom}?",
+      "premier_enfant": "Ku faɗa mana game da ɗanku na farko.",
+      "cet_enfant": "Ku faɗa mana game da wannan ɗa.",
+      "enfants_encore": "Kuna da wani ɗa?",
+      "desc_gate": "Shin {nom} yana da ʼyaʼya?",
+      "enfant_de": "Ku faɗa mana game da wani ɗan {nom}.",
+      "desc_encore": "Shin {nom} yana da wani ɗa?",
+      "ctx_menu": "Me kuke so ku ƙara wa {nom}?",
+      "ctx_parent": "Wane ne mahaifin {nom}?",
+      "ctx_conjoint": "Wane ne mata ko mijin {nom}?",
+      "ctx_encore": "Kuna so ku ƙara wani abu wa {nom}?"
+    },
+    "erreurs": {
+      "boucle": "Wannan alaƙa za ta haifar da da'ira a bishiyar (mutum ba zai iya zama kakan kansa ba).",
+      "lien_existant": "Akwai alaƙa irin wannan tsakanin waɗannan mutane biyu tuni.",
+      "creation_lien": "Kuskure wajen ƙirƙirar alaƙa.",
+      "creation_personne": "Kuskure wajen ƙirƙirar mutum.",
+      "connexion": "Haɗi ya yanke. Ku sake gwadawa."
+    },
+    "titre": "Mataimakin bishiya",
+    "recommencer": "Sake farawa",
+    "confirmer_recommencer": "Sake fara tattaunawar? Mutanen da aka riga aka ƙara za su ci gaba da kasancewa a bishiyar.",
+    "invite_clic": "Ku danna wani mutum a bishiyar don ƙara bayani.",
+    "voir_mon_arbre": "Duba bishiyata"
+  },
+  "genre": {
+    "homme": "Namiji",
+    "femme": "Mace",
+    "autre": "Wani",
+    "non_precise": "Ba a bayyana ba",
+    "masculin": "Namiji",
+    "feminin": "Mace",
+    "ne_souhaite_pas": "Ba na so in bayyana"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Suna tilas ne.",
+    "annee_invalide": "Shekarar haihuwa ba daidai ba ce.",
+    "prenoms": "Sunan farko",
+    "nom_requis": "Suna *",
+    "annee_naiss_courte": "Shekarar haihuwa",
+    "lieu_naiss_courte": "Wurin haihuwa",
+    "personne_decedee": "Mutumin da ya rasu",
+    "annee_invalide_courte": "Shekara ba daidai ba",
+    "nom": "Suna",
+    "nom_famille": "Sunan dangi",
+    "prenoms_label": "Sunayen farko",
+    "prenoms_optionnel": "Sunayen farko (na zaɓi)",
+    "genre": "Jinsi",
+    "annee_naissance": "Shekarar haihuwa",
+    "annee_exemple": "misali: 1920",
+    "lieu_naissance": "Wurin haihuwa",
+    "lieu_exemple": "misali: Dakar, Senegal",
+    "statut": "Matsayi",
+    "en_vie": "Yana raye",
+    "decede": "Ya rasu",
+    "enregistrer_modifications": "Ajiye gyare-gyare",
+    "ajouter_personne": "Ƙara mutumin"
+  },
+  "lecture_seule": {
+    "bandeau": "Bishiyar {nom}, Karatu kawai"
+  },
+  "permission": {
+    "edition": "Gyarawa",
+    "lecture_seule": "Karatu kawai"
+  },
+  "invitation": {
+    "invite": "{nom} yana gayyatarku don haɗin gwiwa",
+    "permission": "Izini: {permission}",
+    "accepter": "Amince",
+    "refuser": "Ƙi"
+  },
+  "personne": {
+    "ne_en": "an haife shi a {annee}",
+    "decede_en": "ya rasu a {annee}",
+    "ne_abrege": "h. {annee}"
+  },
+  "modes": {
+    "complet": "Cikakken gani",
+    "ascendant": "Kakanni",
+    "descendant": "Zuriya"
+  },
+  "barre_outils": {
+    "branches_a_completer": "reshen da za a cika | reshen da za a cika | rassan da za a cika"
+  },
+  "decouverte": {
+    "sous_titre": "Gina, kiyaye da isar da gadon iyalinku",
+    "intro": "Tarihin iyalanmu wani lokaci yakan ɓace saboda lokaci, nisa da ƙaura. {marque} yana taimaka muku sake haɗa bishiyar zuri'arku ta Afirka ko ta zuriyar Afirka, ku {memoire} kuma ku isar da gadonku ga zuriya masu zuwa, tare, a matsayin iyali.",
+    "intro_memoire": "kiyaye tunawa da naku",
+    "ce_que_vous_pouvez": "Abin da za ku iya yi",
+    "outils": "Kayan aikin da ke hannunku",
+    "objectif_titre": "Manufarmu",
+    "objectif": "Kiyaye tunawa da iyalan Afirka da na zuriyar Afirka, sake haɗa zuri'o'in da tarihi da ƙaura suka warwatsa, da ƙarfafa alaƙa tsakanin tsararraki.",
+    "fonctions": {
+      "construire_titre": "Gina bishiyarku",
+      "construire_texte": "Ku gina bishiyar zuri'arku tare da iyali kuma ku haɗa tsararraki, hannu da hannu.",
+      "photos_titre": "Ƙara hotuna",
+      "photos_texte": "Ku ba naku fuska ta hanyar haɗa hoto ga kowane memba na bishiyar.",
+      "correspondances_titre": "Nemo daidaitattunku",
+      "correspondances_texte": "Ku gano wasu membobin da bishiyarsu ta haɗu da taku kuma ku tabbatar da daidaitattunku tare."
+    },
+    "outils_liste": {
+      "interactif": "Bishiya mai mu'amala",
+      "photos": "Hotuna",
+      "validation": "Tabbatarwa ta haɗin gwiwa"
+    },
+    "ce_que_vous_pouvez_y": "Abin da za ku iya yi a nan",
+    "compris": "Na gane"
+  },
+  "mon_arbre": "Bishiyata",
+  "votre_arbre": "Bishiyarku",
+  "autre_arbre": "Wata bishiya",
+  "suggestion": {
+    "rejeter": "Ƙi",
+    "attente_autre": "Ana jiran tabbatarwar ɗayan memban",
+    "criteres": {
+      "nom_identique": "Suna iri ɗaya",
+      "nom_similaire": "Suna mai kama",
+      "meme_lieu": "Wuri ɗaya",
+      "lieu_proche": "Wuri na kusa",
+      "dates_compatibles": "Kwanakin wata sun dace",
+      "meme_genre": "Jinsi ɗaya"
+    },
+    "statuts": {
+      "en_attente": "Ana jira",
+      "confirmee_de_mon_cote": "An tabbatar daga ɓangarenku",
+      "confirmee": "An tabbatar daga ɓangarorin biyu",
+      "rejetee": "An ƙi"
+    }
+  },
+  "lien": {
+    "pere": "Mahaifi",
+    "mere": "Mahaifiya",
+    "parent": "Mahaifi ko mahaifiya",
+    "parent_non_precise": "Mahaifi (ba a bayyana ba)",
+    "conjoint": "Mata ko miji",
+    "parent_generique": "Mahaifi (gamammiya)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Ku zaɓi mutum",
+    "choisir_type": "Ku zaɓi irin alaƙa",
+    "relier_avec": "Haɗa da",
+    "rechercher_personne": "Bincika mutum…",
+    "chargement_personnes": "Ana lodawa mutane…",
+    "aucune_personne": "Ba a sami kowa ba",
+    "type_lien": "Irin alaƙa",
+    "creation": "Ana ƙirƙira…",
+    "creer_lien": "Ƙirƙiri alaƙa"
+  },
+  "date_inconnue": "Ba a sani ba",
+  "panneau": {
+    "ajouter_parent_de": "Ƙara mahaifin {nom}",
+    "ajouter_enfant_de": "Ƙara ɗan {nom}",
+    "ajouter_conjoint_de": "Ƙara mata ko mijin {nom}",
+    "modifier_nom": "Gyara {nom}",
+    "fiche_personne": "Takardar mutum",
+    "nb_parents": "babu iyaye | mahaifi {n} | iyaye {n}",
+    "nb_enfants": "babu ɗa | ɗa {n} | ʼyaʼya {n}",
+    "nb_conjoints": "babu mata ko miji | mata ko miji {n} | mata ko miji {n}",
+    "voir_detail": "Duba cikakken bayani",
+    "actions": "Ayyuka",
+    "supprimer_question": "Share {nom}?",
+    "personne_retiree": "Za a cire wannan mutum daga bishiyar.",
+    "liens_supprimes": "ba za a share kowace alaƙar iyali ba. | za a share alaƙar iyali {n}. | za a share alaƙoƙin iyali {n}.",
+    "suppression": "Ana sharewa..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} mahaifinsa ne",
+    "est_sa_mere": "{nom} mahaifiyarsa ce",
+    "est_son_parent": "{nom} mahaifinsa ne",
+    "non_renseigne": "Ba a cika ba",
+    "non_renseignee": "Ba a cika ba",
+    "personne_ajoutee": "An ƙara mutum!",
+    "ajoute_a_arbre": "An ƙara {nom} cikin bishiyar zuri'arku.",
+    "etape": "Mataki {n} / {total}",
+    "optionnel": "(na zaɓi)",
+    "quel_lien": "Wace alaƙa?",
+    "passer": "Tsallake",
+    "prefere_classique": "Kun fi son fom na yau da kullum?",
+    "formulaire_rapide": "Fom mai sauri",
+    "accroche": {
+      "ajout_parent": "Mu ƙara mahaifi ga {nom}",
+      "ajout_enfant": "Mu ƙara ɗa ga {nom}",
+      "nom": "Menene sunan wannan memban iyalinku?",
+      "prenom_nom": "Madalla! Kuma menene sunan farko na {nom}?",
+      "prenom": "Kuma menene sunansa na farko?",
+      "genre_nom": "Don ƙarin sanin {nom}…",
+      "genre": "Don ƙarin saninsa…",
+      "vivant_nom": "Shin {nom} yana nan a raye?",
+      "vivant": "Shin wannan mutum yana nan a raye?",
+      "naissance_decede_nom": "Kun san lokacin da aka haifi {nom}?",
+      "naissance_decede": "Kun san lokacin da aka haifi wannan mutum?",
+      "naissance_nom": "Kun san lokacin da aka haifi {nom}?",
+      "naissance": "Kun san lokacin da aka haifi wannan mutum?",
+      "lieu_nom": "Kuma a ina aka haifi {nom}?",
+      "lieu": "Kuma a ina aka haife shi?",
+      "recap_nom": "Ga hoton {nom}!",
+      "recap": "Ga taƙaitawa!"
+    },
+    "transitions": {
+      "merci_souvenir": "Mun gode da wannan tunawa",
+      "honorons": "Mu girmama tunawarsa",
+      "continuons": "Mu ci gaba…",
+      "parfait": "Madalla!",
+      "tres_bien": "Da kyau sosai!",
+      "presque": "Kusan an gama!",
+      "encore_un_peu": "Saura kaɗan…",
+      "bientot_fini": "Za a gama ba da daɗewa ba!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Bishiyar zuri'ata | AfricanS",
+    "pagination": "{debut}–{fin} cikin {total}",
+    "aide": "Menene Rootstree?",
+    "ajouter_personne": "Ƙara mutum",
+    "personnes_enregistrees": "babu mutumin da aka ajiye | mutum {n} da aka ajiye | mutane {n} da aka ajiye",
+    "rechercher_personne": "Bincika mutum",
+    "rechercher_placeholder": "Bincika da suna ko sunan farko…",
+    "arbre_vide": "Bishiyarku babu komai",
+    "arbre_vide_texte": "Ku ƙara mutuminku na farko don fara gina bishiyar zuri'arku.",
+    "ajouter_premiere": "Ƙara mutumina na farko",
+    "mon_espace": "Wurina",
+    "decouvertes": "Abubuwan da aka gano",
+    "nouvelle_personne": "Sabon mutum"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Kuskure wajen loda abubuwan da aka gano",
+    "erreur_confirmation": "Kuskure wajen tabbatarwa",
+    "erreur_rejet": "Kuskure wajen ƙi",
+    "titre": "Abubuwan da na gano",
+    "description": "Ku binciki daidaiton da aka gano tsakanin bishiyarku da ta wasu membobin al'umma.",
+    "vide_titre": "Babu daidaito a yanzu",
+    "vide_texte": "Ku ƙara mutane, sunaye da wurare a bishiyar zuri'arku don ƙara damar gano alaƙar iyali.",
+    "enrichir": "Inganta bishiyata",
+    "nouvelles": "Sabbin shawarwari",
+    "en_attente_autre": "Ana jiran ɗayan memban",
+    "confirmees": "Daidaiton da aka tabbatar",
+    "confirmee": "An tabbatar",
+    "voir_dans_arbre": "Duba a cikin bishiya"
+  },
+  "fiche": {
+    "sous_titre": "Takardar wani mutum a bishiyarku",
+    "fiche": "Takarda",
+    "introuvable": "Ba a sami mutumin ba",
+    "introuvable_texte": "Wannan takarda ba ta wanzu ko ba ta cikin bishiyarku.",
+    "retour_arbre": "Koma bishiya",
+    "naissance": "Haihuwa",
+    "deces": "Rasuwa",
+    "confirmer_suppression": "Tabbatar da share {nom}?",
+    "suppression_texte": "Wannan aiki zai share mutumin daga bishiyarku tare da dukkan alaƙoƙin iyalinsa.",
+    "suppression_en_cours": "Ana sharewa…",
+    "supprimer_definitivement": "Share har abada",
+    "ajouter_lien": "Ƙara alaƙar iyali",
+    "nouveau_lien": "Sabuwar alaƙar iyali",
+    "cette_fiche": "Wannan takarda",
+    "visualisation": "Kallo",
+    "toutes_personnes": "Dukkan mutane",
+    "parents": "Iyaye",
+    "enfants": "ʼYaʼya",
+    "conjoints": "Ma'aurata",
+    "enfant": "Ɗa",
+    "aucun_parent": "Ba a ajiye iyaye ba",
+    "aucun_enfant": "Ba a ajiye ɗa ba",
+    "aucun_conjoint": "Ba a ajiye mata ko miji ba"
+  },
+  "visualisation": {
+    "erreur_chargement": "Kuskure wajen loda bishiyar",
+    "erreur_creation": "Kuskure wajen ƙirƙira",
+    "erreur_modification": "Kuskure wajen gyara",
+    "erreur_suppression": "Kuskure wajen sharewa",
+    "chargement": "Ana lodawa bishiyar...",
+    "vide_texte": "Ku bar mataimaki ya jagorance ku don gina ta mataki-mataki.",
+    "construire_assistant": "Gina bishiyata tare da mataimaki",
+    "assistant": "Mataimaki"
+  }
+}

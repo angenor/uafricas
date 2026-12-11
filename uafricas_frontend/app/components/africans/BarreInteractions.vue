@@ -37,7 +37,7 @@
          perdre en passant sur cette barre. -->
     <slot />
 
-    <span v-if="quand" class="ml-auto text-af-atone italic">{{ quand }}</span>
+    <span v-if="quand" class="ms-auto text-af-atone italic">{{ quand }}</span>
   </footer>
 </template>
 
