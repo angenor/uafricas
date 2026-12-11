@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Los eventos en línea de África y sus diásporas",
+    "intro": "{marque} es tu espacio de eventos 100 % en línea para reunir a África, sus diásporas y sus afrodescendientes. Webinarios, conferencias, foros o talleres: nos reunimos en torno a los grandes retos del continente para {accent}.",
+    "intro_accent": "intercambiar ideas, aprender unos de otros y construir juntos soluciones concretas",
+    "ce_que_vous_pouvez": "Lo que puedes hacer",
+    "outils_titre": "Las herramientas a tu disposición",
+    "objectif_titre": "Nuestro objetivo",
+    "objectif_texte": "Dar vida a un verdadero diálogo panafricano: difundir los conocimientos y las buenas prácticas, y hacer nacer nuevas alianzas y nuevas cooperaciones en todo el continente y su diáspora.",
+    "fonctions": {
+      "organiser_titre": "Organiza tus eventos",
+      "organiser_texte": "Webinarios, conferencias, foros o talleres colaborativos: lanza y anima tu evento en pocos clics.",
+      "participer_titre": "Participa en directo",
+      "participer_texte": "Inscríbete en línea, intervén durante las sesiones y haz tus preguntas en tiempo real.",
+      "revoir_titre": "Vuelve a verlo cuando quieras",
+      "revoir_texte": "Una vez terminado el evento, su grabación sigue disponible cuando lo desees."
+    }
+  },
+  "outils": {
+    "visioconference": "Videoconferencia",
+    "streaming": "Streaming en directo",
+    "chat": "Chat interactivo",
+    "inscriptions": "Gestión de inscripciones"
+  },
+  "format": {
+    "tous": "Todos los tipos",
+    "en_ligne": "En línea",
+    "presentiel": "Presencial",
+    "hybride": "Híbrido"
+  },
+  "thematiques": {
+    "developpement_durable": "Desarrollo sostenible",
+    "environnement_climat": "Medio ambiente y clima",
+    "entrepreneuriat": "Emprendimiento",
+    "education_formation": "Educación y formación",
+    "sante_bien_etre": "Salud y bienestar",
+    "agriculture": "Agricultura y agroalimentación",
+    "technologie_numerique": "Tecnología y digital",
+    "culture_arts": "Cultura y artes",
+    "gouvernance": "Gobernanza y sociedad civil",
+    "energie": "Energía",
+    "economie_finance": "Economía y finanzas",
+    "genre_inclusion": "Género e inclusión",
+    "jeunesse_leadership": "Juventud y liderazgo",
+    "tourisme_patrimoine": "Turismo y patrimonio",
+    "sport": "Deporte",
+    "autre": "Otro"
+  },
+  "filtres": {
+    "tous_territoires": "Todos los territorios",
+    "proposer": "Proponer un evento"
+  },
+  "zones": {
+    "mondial": "Mundial",
+    "afrique": "África",
+    "hors_afrique": "Fuera de África"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Silenciar el micrófono",
+      "activer_micro": "Activar el micrófono",
+      "couper_camera": "Apagar la cámara",
+      "activer_camera": "Activar la cámara",
+      "arreter_ecran": "Dejar de compartir pantalla",
+      "partager_ecran": "Compartir pantalla",
+      "baisser_main": "Bajar la mano",
+      "lever_main": "Levantar la mano",
+      "cloturer_direct": "Cerrar el directo",
+      "cloturer": "Cerrar",
+      "quitter_direct": "Salir del directo"
+    },
+    "moderation": {
+      "titre": "Moderación",
+      "demandes": "Solicitudes de palabra",
+      "aucune_demande": "Ninguna solicitud por el momento.",
+      "promouvoir": "Promover",
+      "participants": "Participantes",
+      "aucun_participant": "Ningún otro participante.",
+      "retrograder_titre": "Pasar a espectador",
+      "retrograder": "Degradar",
+      "retirer_titre": "Retirar del directo"
+    },
+    "roles": {
+      "intervenant": "Ponente",
+      "spectateur": "Espectador",
+      "organisateur": "Organizador"
+    },
+    "envoyer_reaction": "Enviar la reacción {emoji}",
+    "chat": {
+      "titre": "Chat en directo",
+      "fermer": "Cerrar el chat",
+      "aucun_message": "Ningún mensaje por el momento. ¡Inicia la conversación!",
+      "placeholder": "Tu mensaje…",
+      "invite": "Invitado"
+    },
+    "salle": {
+      "direct": "Directo",
+      "badge_direct": "EN DIRECTO",
+      "reconnexion": "Reconectando…",
+      "connexion_impossible": "No se puede conectar al directo",
+      "service_indisponible": "El servicio de difusión no está disponible en este momento. Inténtalo de nuevo en un instante.",
+      "lien_externe": "Unirse mediante el enlace externo",
+      "revenir": "Volver al evento",
+      "vous": " (tú)",
+      "activez_camera": "Activa tu cámara para iniciar la difusión.",
+      "attente_organisateur": "Esperando la difusión del organizador…"
+    },
+    "page": {
+      "connexion": "Conectando al directo…",
+      "acces_impossible": "No se puede acceder al directo",
+      "titre_page": "Directo · {titre}",
+      "titre_page_defaut": "Directo | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Tus eventos virtuales panafricanos",
+    "compris": "Entendido"
+  },
+  "partage": {
+    "texte_defaut": "Descubre «{titre}» en AfricanS",
+    "email": "Correo",
+    "titre": "Compartir este evento",
+    "plus": "Más…",
+    "lien_copie": "¡Enlace copiado!",
+    "copie": "¡Copiado!",
+    "partager_sur": "Compartir en {reseau}",
+    "plus_options": "Más opciones para compartir"
+  },
+  "modal": {
+    "etape_sur": "Paso {n} de {total}: {titre}",
+    "etapes_aria": "Pasos de la propuesta",
+    "etapes": {
+      "evenement": "El evento",
+      "quand_ou": "Cuándo y dónde",
+      "organisateur": "El organizador"
+    },
+    "titre_label": "Título *",
+    "titre_placeholder": "Título del evento",
+    "description_label": "Descripción *",
+    "description_placeholder": "Describe tu evento…",
+    "thematique_label": "Temática *",
+    "choisir_thematique": "Elegir una temática",
+    "couverture": "Imagen de portada",
+    "facultative": "Opcional",
+    "type_label": "Tipo *",
+    "choisir_type": "Elegir un tipo",
+    "territoire_label": "Territorio *",
+    "choisir_territoire": "Elegir un territorio",
+    "ville_label": "Ciudad *",
+    "ville": "Ciudad",
+    "debut_label": "Inicio *",
+    "fin_label": "Fin *",
+    "adresse": "Dirección exacta",
+    "adresse_placeholder": "Calle, barrio, edificio…",
+    "lien_connexion": "Enlace de conexión",
+    "nombre_places": "Número de plazas",
+    "places_placeholder": "Dejar vacío si es ilimitado",
+    "vous_publiez": "Publicas *",
+    "nom_organisation_label": "Nombre de la organización *",
+    "nom_organisation_placeholder": "Nombre de la entidad organizadora",
+    "courriel_contact": "Correo de contacto",
+    "courriel_placeholder": "contacto{'@'}ejemplo.org",
+    "telephone": "Teléfono",
+    "site_web": "Sitio web",
+    "site_web_placeholder": "https://www.ejemplo.org",
+    "soumettre": "Enviar",
+    "erreurs": {
+      "titre": "El título es obligatorio.",
+      "description": "La descripción es obligatoria.",
+      "thematique": "Elige una temática.",
+      "type": "Elige un tipo de evento.",
+      "territoire": "Elige un territorio.",
+      "ville": "La ciudad es obligatoria.",
+      "date_debut": "La fecha de inicio es obligatoria.",
+      "date_fin": "La fecha de fin es obligatoria.",
+      "fin_apres_debut": "La fecha de fin debe ser posterior a la de inicio.",
+      "nom_organisation": "El nombre de la organización es obligatorio."
+    }
+  },
+  "organisateur": {
+    "personnel": "En mi propio nombre",
+    "personnel_aide": "Eres el/la organizador/a",
+    "organisation": "En nombre de una organización",
+    "organisation_aide": "Se mostrará el nombre de la entidad"
+  },
+  "mes": {
+    "vide": "Aún no has propuesto ningún evento.",
+    "inscrits_suffixe": "inscrito | inscrito | inscritos",
+    "demarrer_direct": "Iniciar el directo",
+    "inscrits": "Inscritos",
+    "aucun_inscrit": "Ningún inscrito por el momento.",
+    "modifier_titre": "Modificar el evento",
+    "lien_participation": "Enlace de participación en línea",
+    "lien_enregistrement": "Enlace de la grabación de vídeo (YouTube)",
+    "lien_enregistrement_aide": "Se muestra en un reproductor integrado en la página una vez terminado el evento.",
+    "date_debut_label": "Fecha y hora de inicio *",
+    "date_fin_label": "Fecha y hora de fin",
+    "nombre_total_places": "Número total de plazas",
+    "vide_illimite": "Vacío si es ilimitado",
+    "contact_organisateur": "Contacto del organizador",
+    "email": "Correo",
+    "apercu": "Vista previa",
+    "conserver_image": "Déjalo vacío para conservar la imagen actual.",
+    "supprimer_titre": "¿Eliminar el evento?",
+    "supprimer_texte": "«{titre}» se eliminará definitivamente. Esta acción es irreversible.",
+    "modification_echouee": "La modificación ha fallado. Revisa los campos."
+  },
+  "etats": {
+    "annule": "Cancelado",
+    "termine": "Finalizado"
+  },
+  "forum": {
+    "titre_page": "Foro: Eventos y encuentros | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang y Africalive: los tres espacios de encuentro de la plataforma.",
+    "espaces": {
+      "codimoi": "Codificar y transmitir los saberes africanos: educación, salud, agricultura.",
+      "afrolang": "Descubre las lenguas y culturas africanas a través de nuestro programa lingüístico.",
+      "evenements_titre": "Eventos y talleres",
+      "evenements": "Participa en los eventos culturales, talleres y encuentros de la comunidad."
+    },
+    "titre": "Foro",
+    "sous_titre": "Eventos y encuentros",
+    "aide": "¿Qué es Africalive?",
+    "voir_evenements": "Ver los eventos",
+    "decouvrir": "Descubrir"
+  },
+  "forums": {
+    "non_trouvee": "Publicación no encontrada",
+    "retour": "Volver a los foros",
+    "fil_evenements": "Eventos",
+    "fil_forums": "Foros",
+    "detail": "Detalle",
+    "titre_page_detail": "Detalle del foro | AfricanS",
+    "hero_description": "Preservemos lo mejor de nuestras culturas",
+    "faire_publication": "Crear una publicación",
+    "aucune_publication": "No se encontró ninguna publicación",
+    "soyez_premier": "¡Sé el primero en compartir tu saber!",
+    "titre_page": "Foros - Codificación de los valores | AfricanS"
+  },
+  "detail": {
+    "evenement": "Evento",
+    "introuvable": "Evento no encontrado",
+    "introuvable_aide": "Puede que se haya cancelado o retirado.",
+    "participants_connectes": "ningún participante conectado | {n} participante conectado | {n} participantes conectados",
+    "rejoindre_mon_direct": "Unirme a mi directo",
+    "rejoindre_direct": "Unirse al directo",
+    "connectez_rejoindre": "Inicia sesión para unirte",
+    "inscrivez_rejoindre": "Inscríbete para unirte al directo",
+    "capacite_atteinte": "Aforo completo, inténtalo más tarde",
+    "direct_pas_ouvert": "El directo aún no está abierto.",
+    "ouvrir_direct": "Abrir el directo",
+    "direct_termine": "El directo de este evento ha terminado.",
+    "infos_pratiques": "Información práctica",
+    "horaire": "Horario",
+    "format": "Formato",
+    "adresse": "Dirección",
+    "lien_participation": "Enlace de participación",
+    "rediffusion": "Grabación",
+    "rediffusion_iframe": "Grabación del evento",
+    "voir_rediffusion": "Ver la grabación",
+    "retour_evenements": "Volver a los eventos",
+    "inscription": "Inscripción",
+    "sur_places": "de {n} plaza | de {n} plaza | de {n} plazas",
+    "inscription_confirmee": "Inscripción confirmada",
+    "s_inscrire": "Inscribirme en este evento",
+    "connectez_inscrire": "Inicia sesión para inscribirte.",
+    "au_nom_de": "En nombre de {nom}",
+    "nom_propre": "Publicado en nombre propio",
+    "og_defaut": "Eventos y talleres panafricanos | AfricanS",
+    "og_rejoignez": "Únete a «{titre}» en AfricanS.",
+    "og_rejoignez_lieu": "Únete a «{titre}» en {lieu} en AfricanS.",
+    "titre_page_defaut": "Evento | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Próximamente",
+    "en_cours": "En curso"
+  },
+  "liste": {
+    "titre_page": "Africalive: Eventos y talleres | AfricanS",
+    "meta_description": "Webinarios, conferencias, foros y talleres de África y sus diásporas.",
+    "sous_titre": "Webinarios, conferencias, foros y talleres",
+    "grille": "Cuadrícula",
+    "carte": "Mapa",
+    "erreur_chargement": "Error de carga",
+    "aucun": "No se encontró ningún evento",
+    "aucun_aide": "Prueba a modificar los filtros o propón un nuevo evento.",
+    "nb_evenements": "{n} evento | {n} evento | {n} eventos",
+    "legende": {
+      "disponibles": "Eventos disponibles",
+      "selectionne": "Seleccionado",
+      "aucun": "Ningún evento"
+    },
+    "cliquez_territoire": "Haz clic en un territorio resaltado para ver sus eventos.",
+    "filtres": "Filtros",
+    "annee": "Año",
+    "zone": "Zona"
+  }
+}

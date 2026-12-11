@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Descubra a riqueza cultural africana e as oportunidades da diáspora",
+    "sous_titre": "Riqueza cultural africana",
+    "aide": "O que é a Africa-culture?",
+    "accroche": "Quatro portas de entrada para as culturas do continente"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Promoção dos Valores Africanos",
+      "description": "Valorização do património cultural africano e afrodescendente"
+    },
+    "expertise": {
+      "titre": "Competências da Diáspora",
+      "description": "Destaque das competências e talentos da diáspora africana"
+    },
+    "opportunites": {
+      "titre": "Oportunidades em África",
+      "description": "Fichas informativas detalhadas sobre as oportunidades africanas"
+    },
+    "sabbatiques": {
+      "titre": "Intercâmbios Sabáticos",
+      "description": "Programa de intercâmbio de experiências e de formação contínua"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Uma ponte entre as culturas de África e da sua diáspora",
+    "intro": "As culturas africanas e afrodescendentes são de uma riqueza imensa, mas permanecem muitas vezes dispersas e pouco visíveis. {marque} é um espaço em linha que liga as comunidades culturais do continente, os afrodescendentes e a diáspora para {mission}.",
+    "intro_mission": "promover, transmitir e pôr em diálogo as nossas culturas",
+    "ce_que_vous_pouvez": "O que pode fazer aqui",
+    "valeurs_titre": "Promoção dos valores",
+    "valeurs_texte": "Descubra o património cultural africano e afrodescendente, material e imaterial, e os eventos, centros culturais e produtos que o mantêm vivo.",
+    "expertise_titre": "Competências da diáspora",
+    "expertise_texte": "Explore as competências e os talentos da diáspora africana e descubra os seus especialistas.",
+    "opportunites_titre": "Oportunidades em África",
+    "opportunites_texte": "Consulte fichas informativas detalhadas sobre as oportunidades, setor a setor e território a território.",
+    "echanges_titre": "Intercâmbios Sabbafrica",
+    "echanges_texte": "Proponha ou descubra intercâmbios de experiência e de formação entre a diáspora e as organizações de África.",
+    "objectif_titre": "O nosso objetivo",
+    "objectif_texte": "Reforçar a identidade africana e afrodescendente e alimentar o diálogo intercultural e a compreensão mútua entre as nossas comunidades."
+  }
+}

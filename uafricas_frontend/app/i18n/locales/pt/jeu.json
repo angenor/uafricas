@@ -1,0 +1,541 @@
+{
+  "bilan": {
+    "defi_termine": "Desafio concluído",
+    "duel_joue": "A sua partida do duelo está jogada",
+    "interrompue": "Partida interrompida",
+    "terminee": "Partida concluída",
+    "prime_defi": "A pontuação obtida inclui o prémio de conclusão do desafio.",
+    "duel_rien": "Em duelo, as respostas não valem nada: o que conta é o resultado do duelo.",
+    "entrainement": "Foi um treino: não dá pontuação.",
+    "bonnes_reponses": "Respostas certas",
+    "score_gagne": "Pontuação obtida",
+    "rang_championship": "Está em {rang} lugar no Championship.",
+    "suffixe_premier": "º",
+    "detail_reponses": "Detalhe das respostas",
+    "classement_defi": "Ver a classificação do desafio",
+    "retour_activites": "Voltar às atividades",
+    "retour_module": "Voltar ao módulo",
+    "voir_duel": "Ver o duelo",
+    "mes_duels": "Os meus duelos",
+    "rejouer": "Jogar novamente",
+    "issue": {
+      "bonne": "resposta certa",
+      "mauvaise": "resposta errada",
+      "sans_reponse": "sem resposta",
+      "injouable": "prova ignorada"
+    }
+  },
+  "carte_concours": {
+    "bataille": "Batalha de fotos",
+    "photos": "nenhuma foto | {n} foto | {n} fotos",
+    "dans_jours": "dentro de {n} dias",
+    "dans_heures": "dentro de {n} h",
+    "echeance_appel": "Submissões até à votação, {delai}",
+    "echeance_vote": "Resultados {delai}",
+    "jury_delibere": "O júri está a deliberar",
+    "resultats_publies": "Resultados publicados",
+    "annule": "Concurso cancelado"
+  },
+  "concours": {
+    "phase": {
+      "appel": "Convite à participação",
+      "vote": "Votação em curso",
+      "deliberation": "Deliberação do júri",
+      "resultats": "Resultados",
+      "annule": "Cancelado"
+    },
+    "participation": {
+      "en_attente": "A aguardar revisão",
+      "publiee": "Publicada",
+      "rejetee": "Recusada",
+      "retiree": "Retirada",
+      "suspendue": "Suspensa após denúncias"
+    }
+  },
+  "defi": {
+    "du_jour": "Desafio do dia",
+    "de_la_semaine": "Desafio da semana"
+  },
+  "carte_defi": {
+    "epreuves_reste": "{n} provas · termina dentro de {reste}",
+    "termine": "Concluído: {resultat}, +{score} de pontuação.",
+    "meme_serie": "A mesma série para todos, uma única tentativa.",
+    "reprendre": "Retomar",
+    "relever": "Aceitar o desafio",
+    "voir_classement": "Ver a classificação"
+  },
+  "duree": {
+    "terminee": "terminado",
+    "jours_heures": "{j} d {h} h",
+    "heures_minutes": "{h} h {m}",
+    "minutes": "{m} min"
+  },
+  "rang": {
+    "suffixe": {
+      "premier": "º",
+      "un": "º",
+      "deux": "º",
+      "trois": "º",
+      "autre": "º"
+    }
+  },
+  "carte_epreuve": {
+    "audio_non_supporte": "O seu navegador não reproduz este excerto sonoro.",
+    "media_erreur": "Este conteúdo multimédia não carrega.",
+    "passer": "Passar esta prova"
+  },
+  "carte_module": {
+    "epreuves": "nenhuma prova | {n} prova | {n} provas",
+    "bientot": "Brevemente disponível"
+  },
+  "championship": {
+    "bulle_vide": "Ainda sem jogadores · clicar para ver",
+    "bulle": "{rang} · {score} de pontuação · {joueurs}",
+    "joueurs": "nenhum jogador | {nb} jogador | {nb} jogadores",
+    "onglet_membres": "Todos os membros",
+    "onglet_pays": "Os países",
+    "echec_classement": "Não foi possível carregar esta classificação de momento.",
+    "echec_championship": "Não foi possível carregar o Championship de momento.",
+    "titre": "Championship pan-africano",
+    "periode": "de {debut} a {fin}",
+    "terminee": "(terminada)",
+    "en_cours": "(em curso)",
+    "aucune_saison": "Nenhuma temporada de momento",
+    "aucune_saison_texte": "Pode jogar: a sua pontuação soma-se ao seu total. Contará para o Championship assim que a próxima temporada abrir.",
+    "archive": "Nenhuma temporada está em curso: esta classificação é um arquivo.",
+    "sans_pays": "O seu perfil não indica nenhum país: figura na classificação de todos os membros, mas não joga por nenhum país.",
+    "affichage": "Apresentação",
+    "carte": "Mapa",
+    "choisissez_pays": "Escolha um país para ver a sua posição, os seus melhores jogadores e jogar por ele.",
+    "score_pays": "A pontuação de um país é a dos seus melhores jogadores: um país pequeno pode ultrapassar um grande.",
+    "aucun_joueur": "Ainda sem jogadores",
+    "votre_position": "A sua posição",
+    "personne": "Ainda ninguém tem pontuação nesta temporada. Jogue uma partida para abrir a classificação.",
+    "pages": "Páginas da classificação",
+    "legende": "Legenda"
+  },
+  "concours_en_cours": {
+    "titre": "Concursos em curso",
+    "tous": "Todos os concursos",
+    "deposez": "submeta a sua foto",
+    "votez": "vote"
+  },
+  "titre_page": "{titre} | Atividades | AfricanS",
+  "activites": "Atividades",
+  "concours_liste": {
+    "titre": "Concursos",
+    "echec": "Não foi possível carregar os concursos.",
+    "intro": "Submeta a sua foto e depois desempate as dos outros, duas a duas e sem saber quem as tirou. São os votos da comunidade que definem o pódio.",
+    "en_cours": "Em curso",
+    "aucun": "Nenhum concurso aberto por agora. Volte em breve!",
+    "termines": "Terminados"
+  },
+  "concours_page": {
+    "echec_relecture": "Não foi possível recarregar o concurso.",
+    "titre_page": "{titre} | Concurso | AfricanS",
+    "titre_page_defaut": "Concurso | AfricanS",
+    "og_defaut": "Concurso AfricanS",
+    "confirmer_retrait": "Retirar a sua foto deste concurso?",
+    "introuvable": "Este concurso não foi encontrado.",
+    "depots_jusqu": "Submissões até {date}",
+    "vote_jusqu": "Votação até {date}",
+    "photos_publiees": "nenhuma foto publicada | {n} foto publicada | {n} fotos publicadas",
+    "annule_motif": "Este concurso foi cancelado: {motif}.",
+    "annule": "Este concurso foi cancelado.",
+    "recompense": "As fotos publicadas receberam a sua recompensa de participação.",
+    "ma_photo": "A minha foto",
+    "motif": "Motivo: {motif}",
+    "remplacer": "Substituir",
+    "plus_de_depot": "Já não pode submeter fotos neste concurso.",
+    "connexion_depot": "Inicie sessão para submeter a sua foto.",
+    "reglement": "Regulamento",
+    "connexion_vote": "A votação está aberta: inicie sessão para desempatar as fotos.",
+    "se_connecter_voter": "Iniciar sessão para votar",
+    "classement": "Classificação",
+    "les_photos": "As fotos",
+    "anonymes": "Os autores permanecem anónimos e a ordem muda a cada visita até aos resultados."
+  },
+  "confrontation": {
+    "plafond": "Já deu todos os seus votos.",
+    "toutes_vues": "Já desempatou todos os pares.",
+    "merci": "Obrigado! Volte no encerramento da votação para descobrir o pódio.",
+    "question": "Que foto prefere?",
+    "votes": "0 votos | {n} voto | {n} votos",
+    "sur": "de {max}",
+    "choisir_gauche": "Escolher a foto da esquerda",
+    "choisir_droite": "Escolher a foto da direita",
+    "sans_legende": "Sem legenda",
+    "je_prefere": "Prefiro",
+    "clavier": "No teclado: ← para a foto da esquerda, → para a da direita.",
+    "echec_chargement": "Não foi possível carregar a votação.",
+    "echec_vote": "Não foi possível registar o seu voto."
+  },
+  "correction": {
+    "pays_attendu": "O país esperado:",
+    "voir_origine": "Ver o conteúdo de origem",
+    "bonne": "Resposta certa",
+    "mauvaise": "Resposta errada",
+    "injouable": "Prova ignorada, não conta",
+    "temps_ecoule": "Tempo esgotado"
+  },
+  "decouverte": {
+    "titre": "O que são as Atividades?",
+    "sous_titre": "Jogar, aprender, fazer o seu país ganhar",
+    "intro": "As {activites} transformam o que a plataforma publica (provérbios, ideias feitas verificadas, fichas de países, línguas) em {epreuves}: uma pergunta, algumas opções, uma explicação. Jogam-se em tempo limitado, sozinho, todos os dias ou contra um amigo.",
+    "activites": "Atividades",
+    "epreuves": "provas",
+    "rapporte_titre": "O que se ganha",
+    "rapporte": "Cada resposta certa dá {score}, que conta para si e para o seu país no Championship. As suas conquistas valem-lhe reputação e distinções visíveis no seu perfil.",
+    "score_jeu": "pontuação de jogo",
+    "pas_engagement": "O jogo não dá pontos de envolvimento e não altera o seu estatuto de membro: esses vêm dos Gosto, das partilhas e das ofertas recebidas.",
+    "facons": {
+      "partie": {
+        "titre": "Uma partida",
+        "texte": "Dez provas num módulo, em tempo limitado."
+      },
+      "defis": {
+        "titre": "Os desafios",
+        "texte": "O desafio do dia e o da semana: a mesma série para todos, uma única tentativa."
+      },
+      "duels": {
+        "titre": "Os duelos",
+        "texte": "Desafie um amigo, em diferido ou em direto, na mesma série."
+      },
+      "championship": {
+        "titre": "O Championship",
+        "texte": "A sua pontuação faz subir o seu país, temporada após temporada, no mapa de África."
+      }
+    }
+  },
+  "deposer": {
+    "remplacer_titre": "Substituir a minha foto",
+    "deposer_titre": "Submeter a minha foto",
+    "photo_formats": "Foto (JPEG, PNG ou WebP)",
+    "apercu_alt": "Pré-visualização da foto escolhida",
+    "choisissez": "Escolha uma foto tirada por si",
+    "legende": "Legenda",
+    "legende_placeholder": "O prato da minha avó, em Kumasi",
+    "relecture": "A sua foto será revista pela equipa antes de ser publicada. Será informado da decisão.",
+    "envoyer_relecture": "Enviar para revisão",
+    "deposer": "Submeter",
+    "echec": "Não foi possível enviar a sua foto."
+  },
+  "duel_direct": {
+    "manche": "Ronda {rang} de {sur}",
+    "salle": "Sala do duelo",
+    "vous": "Eu",
+    "deconnecte": "{nom} parece desligado. Se não voltar a tempo, ganha por falta de comparência.",
+    "depart_dans": "Início dentro de",
+    "attente_de": "A aguardar {nom}…",
+    "commence": "O duelo começa assim que estiverem os dois presentes.",
+    "tous_deux": "Responderam os dois: a corrigir…",
+    "reponse_envoyee": "Resposta enviada. A aguardar {nom}…",
+    "deja_repondu": "{nom} já respondeu.",
+    "resultat_dans": "Resultado dentro de {n} s",
+    "suivante_dans": "Ronda seguinte dentro de {n} s",
+    "pas_de_reponse": "sem resposta",
+    "juste": "certo",
+    "faux": "errado",
+    "salle_muette": "A sala não responde: nova tentativa dentro de instantes.",
+    "echec_reponse": "Não foi possível enviar a sua resposta."
+  },
+  "duel_page": {
+    "votre_adversaire": "O seu adversário",
+    "titre_page": "Duelo contra {nom} | AfricanS",
+    "statut": {
+      "direct_attente": "Duelo em direto: a aguardar {nom}. Tem alguns minutos para aceitar.",
+      "direct_defie": "{nom} desafia-o em direto.",
+      "attente_reponse": "A aguardar a resposta de {nom}.",
+      "defie": "{nom} desafia-o.",
+      "joue": "Já jogou. O resultado sairá quando {nom} tiver jogado, ou no fim do prazo.",
+      "a_vous": "É a sua vez de jogar."
+    },
+    "introuvable": "Este duelo não foi encontrado.",
+    "duel": "Duelo",
+    "duel_contre": "Duelo contra {nom}",
+    "en_direct": "Em direto",
+    "amical": "Duelo amigável: o número de duelos contabilizados do dia foi atingido, este não dá nada.",
+    "annuler_defi": "Cancelar o desafio",
+    "transformer": "Transformar em duelo diferido",
+    "reprendre_partie": "Retomar a minha partida",
+    "jouer_partie": "Jogar a minha partida",
+    "en_duree": "em {duree}",
+    "pas_joue": "Não jogou a tempo.",
+    "gain": "Este duelo dá-lhe {gain} de pontuação."
+  },
+  "fiche_pays": {
+    "pays": "País",
+    "rang": "Posição",
+    "score": "Pontuação",
+    "joueurs": "Jogadores",
+    "aucun_joueur": "Ainda sem jogadores neste país: seja o primeiro a fazê-lo subir.",
+    "jouer_sur": "Jogar por este país",
+    "pas_assez": "Ainda não há provas suficientes sobre este país para uma partida completa."
+  },
+  "galerie": {
+    "aucune": "Nenhuma foto publicada por agora.",
+    "photo_alt": "Foto do concurso",
+    "hors_classement": "Fora da classificação",
+    "duels": "0 duelos | {n} duelo | {n} duelos"
+  },
+  "hub": {
+    "titre_page": "Atividades | AfricanS",
+    "echec_chargement": "Não foi possível carregar as atividades de momento.",
+    "sous_titre": "Jogue, aprenda, faça o seu país ganhar",
+    "serie_jours": "0 dias seguidos | {n} dia seguido | {n} dias seguidos",
+    "duels_amis": "Duelos entre amigos",
+    "duels_attente": "{duels} à sua espera. | {duels} à sua espera. | {duels} à sua espera.",
+    "duels": "0 duelos | {n} duelo | {n} duelos",
+    "duels_accroche": "A mesma série, cada um quando quiser: o melhor vence.",
+    "tout_classement": "Toda a classificação",
+    "personne_saison": "Ainda ninguém tem pontuação nesta temporada. Seja o primeiro.",
+    "vous_etes": "Está em {rang} lugar com {score} de pontuação.",
+    "choisissez_module": "Escolha um módulo",
+    "une_partie": "Uma partida é uma série de provas em tempo limitado. Cada resposta certa dá pontuação de jogo.",
+    "bientot": "As atividades abrem em breve.",
+    "envoye_amical": "Desafio enviado, em duelo amigável (limite do dia atingido)."
+  },
+  "invitation_duel": {
+    "titre": "Duelo em direto",
+    "vous_defie": "{nom} desafia-o, agora, na mesma prova.",
+    "plus_acceptable": "Este duelo já não pode ser aceite."
+  },
+  "duel": {
+    "refuser": "Recusar",
+    "accepter": "Aceitar",
+    "membre": "Membro",
+    "resultat": {
+      "nul": "Empate",
+      "sans_vainqueur": "Sem vencedor",
+      "gagne_forfait": "Vitória por falta de comparência",
+      "victoire": "Vitória",
+      "perdu_forfait": "Derrota por falta de comparência",
+      "defaite": "Derrota",
+      "refuse": "Recusado",
+      "annule": "Cancelado",
+      "expire": "Expirado"
+    }
+  },
+  "liste_duels": {
+    "amical": "amigável, sem ganho",
+    "en_direct": "em direto",
+    "rejoindre_salle": "Entrar na sala",
+    "reprendre": "Retomar",
+    "jouer": "Jogar",
+    "attente_reponse": "A aguardar resposta",
+    "attente_jeu": "A aguardar a jogada do adversário",
+    "groupes": {
+      "a_repondre": "Desafiaram-no",
+      "a_jouer": "É a sua vez de jogar",
+      "en_attente": "Pendentes",
+      "termines": "Terminados"
+    },
+    "aucun_termine": "Nenhum duelo terminado de momento.",
+    "plus_que": "faltam {duree}"
+  },
+  "mes_activites": {
+    "titre_page": "As minhas atividades | AfricanS",
+    "cadre": {
+      "libre": "Partida",
+      "entrainement": "Treino",
+      "defi": "Desafio",
+      "duel": "Duelo"
+    },
+    "origine": {
+      "parties": "Partidas",
+      "defis": "Desafios",
+      "duels": "Duelos"
+    },
+    "tous_modules": "Todos os módulos",
+    "echec": "Não foi possível carregar as suas atividades de momento.",
+    "echec_historique": "Não foi possível carregar o histórico.",
+    "mon_compte": "A minha conta",
+    "titre": "As minhas atividades",
+    "intro": "A sua pontuação de jogo, o seu lugar no Championship e o histórico das suas partidas.",
+    "echec_court": "Não foi possível carregar as suas atividades.",
+    "voir_championship": "Ver o Championship",
+    "mes_distinctions": "As minhas distinções",
+    "distinctions": "Distinções",
+    "distinctions_texte": "Não dão pontos: mostram, no seu perfil, o que conquistou no jogo.",
+    "pas_joue": "Ainda não jogou",
+    "pas_joue_texte": "Uma partida dura alguns minutos. Cada resposta certa dá pontuação e faz subir o seu país.",
+    "par_module": "Por módulo",
+    "aucun_module": "Ainda sem pontuação por módulo.",
+    "par_origine": "Por origem",
+    "primes": "Os prémios dos desafios e dos duelos não estão associados a nenhum módulo.",
+    "historique": "Histórico",
+    "interrompue": "interrompida",
+    "pages": "Páginas do histórico"
+  },
+  "mes_duels": {
+    "echec": "Não foi possível carregar os seus duelos.",
+    "envoye": "Desafio enviado.",
+    "envoye_amical": "Desafio enviado. Atingiu o número de duelos contabilizados do dia: este será amigável, sem ganho.",
+    "quotas": "{n} duelo contabilizado hoje de {plafond}; para além disso, os duelos são amigáveis. | {n} duelo contabilizado hoje de {plafond}; para além disso, os duelos são amigáveis. | {n} duelos contabilizados hoje de {plafond}; para além disso, os duelos são amigáveis."
+  },
+  "mes_participations": {
+    "titre": "As minhas fotos de concurso",
+    "motif": "motivo: {motif}",
+    "place": "lugar",
+    "taux": "{taux} % de duelos ganhos"
+  },
+  "minuteur": {
+    "restantes": "0 segundos restantes | {n} segundo restante | {n} segundos restantes",
+    "secondes": "{n} s"
+  },
+  "module_page": {
+    "echec_chargement": "Não foi possível carregar este módulo de momento.",
+    "echec_lancement": "Não foi possível iniciar a partida.",
+    "ferme_titre": "Este módulo não está aberto ao jogo",
+    "ferme_texte": "Não existe, ou as suas atividades estão fechadas de momento.",
+    "voir_activites": "Ver as atividades",
+    "a_jouer": "Nenhuma prova para jogar. Uma partida encadeia dez, cada uma em tempo limitado. | {n} prova para jogar. Uma partida encadeia dez, cada uma em tempo limitado. | {n} provas para jogar. Uma partida encadeia dez, cada uma em tempo limitado.",
+    "preparation": "A preparar…",
+    "jouer_partie": "Jogar uma partida",
+    "retour_a": "Voltar a {module}",
+    "comment": "Como funciona",
+    "regle_temps": "Cada prova tem tempo limitado. O tempo esgotado conta como ausência de resposta.",
+    "regle_correction": "Após cada resposta, vê a resposta certa e a respetiva explicação.",
+    "regle_score": "Uma prova só dá pontuação da primeira vez que lhe responde.",
+    "tout_joue": "Já jogou tudo",
+    "entrainement_texte": "Já respondeu a todas as provas deste módulo. Pode iniciar uma partida de {entrainement}: retoma provas já vistas e {aucun_score}.",
+    "entrainement": "treino",
+    "aucun_score": "não dá qualquer pontuação",
+    "plus_tard": "Mais tarde",
+    "s_entrainer": "Treinar"
+  },
+  "panneau_activites": {
+    "titre": "Atividades",
+    "testez": "Teste os seus conhecimentos: nenhuma prova à sua espera. | Teste os seus conhecimentos: {n} prova à sua espera. | Teste os seus conhecimentos: {n} provas à sua espera.",
+    "bientot": "As provas deste módulo chegam em breve.",
+    "jouer": "Jogar"
+  },
+  "panneau_concours": {
+    "titre": "Concursos"
+  },
+  "partie": {
+    "partie": "Partida",
+    "echec_suivante": "Não foi possível carregar a prova seguinte.",
+    "echec_reponse": "Não foi possível registar a sua resposta.",
+    "introuvable": "Esta partida não foi encontrada.",
+    "epreuve_sur": "Prova {rang} de {sur}",
+    "entrainement": "Treino, sem pontuação",
+    "reprise": "A prova anterior ficou sem resposta: foi contabilizada assim.",
+    "voir_bilan": "Ver o balanço",
+    "suivante": "Prova seguinte"
+  },
+  "podium": {
+    "titre": "Pódio",
+    "alt_photo": "Foto classificada em {rang}",
+    "jury": "Escolhida pelo júri",
+    "taux": "{taux} % dos duelos ganhos em {duels}"
+  },
+  "proposer_duel": {
+    "titre": "Desafiar um amigo",
+    "intro": "Jogam a mesma série, cada um quando quiser. O resultado sai quando ambos tiverem jogado.",
+    "qui": "Quem desafiar?",
+    "chargement_amis": "A carregar os seus amigos…",
+    "aucun_ami": "Só se pode desafiar um amigo ou uma amiga, e ainda não tem nenhum.",
+    "trouver_membres": "Encontrar membros",
+    "ami_a_defier": "Amigo a desafiar",
+    "module": "Em que módulo?",
+    "comment": "Como?",
+    "lancer": "Lançar o desafio",
+    "modes": {
+      "differe": {
+        "titre": "Em diferido",
+        "detail": "cada um joga quando quiser, nas 48 horas seguintes."
+      },
+      "direct": {
+        "titre": "Em direto",
+        "detail": "ao mesmo tempo, na mesma prova. O seu amigo tem alguns minutos para aceitar."
+      }
+    },
+    "echec": "Não foi possível enviar o desafio."
+  },
+  "regles_vote": {
+    "titre": "Como se decide a classificação?",
+    "paires": "Cada votante vê duas fotos de cada vez, sem o seu autor, e escolhe a que prefere. Nunca a sua, nunca duas vezes o mesmo par.",
+    "classement": "A classificação segue a proporção de duelos ganhos por cada foto. Uma foto apresentada poucas vezes fica classificada depois das outras, fora do pódio.",
+    "exclus": "Não contam: os votos de uma conta criada após a abertura da votação, de uma conta cujo endereço não foi verificado ou de uma conta suspensa, nem um voto dado menos de um segundo após a apresentação do par.",
+    "decompte": "Nenhuma contagem é visível antes do encerramento: nem a sua, nem a dos outros."
+  },
+  "reponse_carte": {
+    "ou_liste": "Ou escolha na lista",
+    "selectionnez": "Selecione um país",
+    "vous_avez_designe": "indicou",
+    "votre_choix": "A sua escolha:",
+    "touchez": "Toque num país no mapa.",
+    "bulle_attendu": "O país esperado",
+    "bulle_close": "Prova encerrada",
+    "bulle_toucher": "Tocar para indicar"
+  },
+  "reponse_ordre": {
+    "consigne": "Arraste os elementos ou utilize as setas de cada linha.",
+    "monter": "Subir {texte}",
+    "descendre": "Descer {texte}",
+    "valider": "Validar esta ordem"
+  },
+  "reponse_paires": {
+    "vous": "(a sua resposta: {texte})",
+    "consigne": "Toque num elemento à esquerda e depois no seu correspondente à direita. Toque num par para o desfazer.",
+    "elements": "Elementos a associar",
+    "correspondants": "Correspondentes",
+    "compte": "{n} / {total} pares",
+    "valider": "Validar os pares"
+  },
+  "resultats_defi": {
+    "defi": "Desafio",
+    "titre_jour": "Desafio de {jour}",
+    "titre_semaine": "Desafio da semana de {jour}",
+    "duree_min": "{m} min {s}",
+    "echec_lancement": "Não foi possível iniciar o desafio.",
+    "introuvable": "Este desafio não foi encontrado.",
+    "participants": "nenhum participante | {nb} participante | {nb} participantes",
+    "se_termine": "termina dentro de {duree}",
+    "votre_resultat": "O seu resultado: {resultat} em {duree}, de {n} participante. | O seu resultado: {resultat} em {duree}, de {n} participante. | O seu resultado: {resultat} em {duree}, de {n} participantes.",
+    "classement": "Classificação do desafio",
+    "personne": "Ainda ninguém concluiu este desafio."
+  },
+  "resume_joueur": {
+    "score_total": "Pontuação total",
+    "saison": "Temporada",
+    "rang_saison": "Posição na temporada",
+    "jours_suite": "Dias seguidos",
+    "vous_jouez_pour": "Joga por {pays}.",
+    "gain_fige": "O que já ganhou fica no país que tinha nessa altura.",
+    "aucun_pays": "O seu perfil não indica nenhum país: não joga por nenhum país no Championship.",
+    "completer_profil": "Completar o meu perfil",
+    "aucune_saison": "Nenhuma temporada está em curso: a sua pontuação soma-se ao seu total, sem classificação."
+  },
+  "signaler_epreuve": {
+    "titre": "Denunciar esta prova",
+    "signalee": "Prova denunciada",
+    "merci": "Obrigado. A equipa vai analisar esta prova.",
+    "motifs": {
+      "reponse_erronee": "A resposta dada como certa está errada",
+      "enonce_ambigu": "O enunciado é ambíguo ou mal formulado",
+      "contenu_deplace": "O conteúdo é inadequado",
+      "autre": "Outro"
+    }
+  },
+  "signaler_participation": {
+    "photo_signalee": "Foto denunciada",
+    "titre": "Denunciar esta foto",
+    "signalee": "Denunciada",
+    "motifs": {
+      "inapproprie": "Conteúdo chocante ou inapropriado",
+      "mineur": "Mostra um menor reconhecível",
+      "hors_sujet": "Fora do tema",
+      "plagiat": "Foto que não é do seu autor",
+      "autre": "Outro motivo"
+    }
+  },
+  "signalement": {
+    "echec": "Não foi possível enviar a denúncia."
+  },
+  "tableau_classement": {
+    "vide": "Ainda ninguém tem pontuação aqui.",
+    "vous": "(eu)"
+  }
+}

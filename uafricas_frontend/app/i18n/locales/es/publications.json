@@ -1,0 +1,87 @@
+{
+  "anonyme": "Anónimo",
+  "africanite": {
+    "erreur_reseau": "Error de red",
+    "publication_impossible": "No se pudo publicar"
+  },
+  "composeur": {
+    "label": "Compartir algo",
+    "placeholder": "Comparte algo hoy…"
+  },
+  "contribution": {
+    "prejuge": "Prejuicio",
+    "realite": "Realidad",
+    "objectif": "Objetivo",
+    "urgence": "Urgencia: {valeur}",
+    "gravite": "Gravedad: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "ninguna sesión abierta | {n} sesión abierta | {n} sesiones abiertas",
+    "suivre": "Seguir el directo",
+    "action": "anima una sala en directo"
+  },
+  "partage": {
+    "a_partage": "ha compartido {objet}",
+    "a_partage_publication": "ha compartido una publicación",
+    "a_partage_profil": "ha compartido un perfil",
+    "a_partage_territoire": "ha compartido un territorio",
+    "a_partage_video": "ha compartido un vídeo",
+    "decouvrir": "Descubrir",
+    "badge_profil": "Perfil",
+    "badge_biblio": "Biblioteca"
+  },
+  "element": {
+    "secteur": {
+      "label": "Sector",
+      "article": "un sector de oportunidad",
+      "pied": "Sector de oportunidad"
+    },
+    "recette": {
+      "label": "Receta",
+      "article": "una receta",
+      "pied": "Receta culinaria"
+    },
+    "site": {
+      "label": "Sitio",
+      "article": "un sitio turístico",
+      "pied": "Sitio turístico"
+    },
+    "personnalite": {
+      "label": "Personalidad",
+      "article": "una personalidad",
+      "pied": "Personalidad conocida"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "ha compartido un canal de televisión",
+      "badge": "Canal"
+    },
+    "station_radio": {
+      "verbe": "ha compartido una emisora de radio",
+      "badge": "Emisora"
+    },
+    "emission_tele": {
+      "verbe": "ha compartido un programa de televisión",
+      "badge": "Programa TV"
+    },
+    "emission_radio": {
+      "verbe": "ha compartido un programa de radio",
+      "badge": "Programa de radio"
+    },
+    "episode_tele": {
+      "verbe": "ha compartido un episodio de televisión",
+      "badge": "Episodio TV"
+    },
+    "episode_radio": {
+      "verbe": "ha compartido un episodio de radio",
+      "badge": "Episodio de radio"
+    }
+  },
+  "territoire": {
+    "capitale": "Capital:",
+    "decouvrir": "Descubrir el territorio",
+    "voir_fiche": "Ver la ficha"
+  }
+}

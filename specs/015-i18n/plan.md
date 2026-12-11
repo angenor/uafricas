@@ -275,3 +275,11 @@ Bugs préexistants repérés (hors i18n, NON corrigés, à proposer séparément
 - Grands nombres via `formaterNombre`/`formaterNombreCompact` (pluriel sur le brut, nombre formaté dans `{nb}`).
 - FontAwesome transpilé dans `nuxt.config.ts` : icônes présentes au SSR, plus de mismatch d'hydratation en prod.
 - Seed régénéré : 6 200 clés. Recette navigateur : aucun défaut bloquant.
+
+## Annexe — espagnol et portugais (016, branche `016-i18n-es-pt`)
+
+- **Langues** : migration `39a_i18n_langues_es_pt.sql` (`es` « Español », `pt` « Português », actives, ordres 2 et 3), incluse par `schema.sql` AVANT `39b` (clé étrangère `traduction.langue_code`). Ajouter une langue au bundle exige désormais sa ligne `shared.langue` dans une migration antérieure au seed.
+- **Bundle** : `app/i18n/locales/{es,pt}/*.json`, même jeu de clés que `fr` (contrôlé par `pnpm i18n:verifier`, qui compare toute langue du bundle au français). Espagnol neutre au tutoiement ; portugais de norme européenne/africaine (AO 1990 : « utilizador », « ecrã », « registar », 3ᵉ personne de politesse), d'où `pt` et `Intl` en `pt-PT`.
+- **Seed** : `pnpm i18n:seed` sème toute langue du bundle autre que `fr` (plus de liste figée). Toujours `ON CONFLICT DO NOTHING`.
+- **Chargement** : seul `fr` est embarqué d'emblée dans le plugin ; `en`, `es`, `pt` sont des imports dynamiques (`import.meta.glob` non eager) chargés par `chargerBundle` avant la création de l'instance (serveur et client, pour une hydratation identique) et lors d'un changement de langue. Sans cela, chaque langue ajoutée au bundle alourdissait le JS de toutes les pages d'environ 400 Ko.
+- **Formats** : `useFormatLocale` embarque les locales date-fns `es` et `pt`.

@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Invierte en el futuro de África",
+    "titre": "Proyectos de Desarrollo",
+    "sous_titre": "Descubre proyectos innovadores y contribuye al desarrollo sostenible del continente africano"
+  },
+  "carte": {
+    "debut": "Inicio: {date}",
+    "non_specifie": "No especificado"
+  },
+  "statuts": {
+    "valide": "Validado",
+    "en_cours": "En curso",
+    "termine": "Terminado",
+    "soumis": "Enviado",
+    "brouillon": "Borrador",
+    "rejete": "Rechazado"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Oeste)",
+    "xaf": "XAF (FCFA Centro)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Filtros",
+    "appliquer": "Aplicar los filtros",
+    "reinitialiser_filtres": "Restablecer los filtros",
+    "budget_max": "Presupuesto máximo",
+    "duree": "Duración del proyecto",
+    "trier_par": "Ordenar por",
+    "tous_territoires": "Todos los territorios",
+    "budgets": {
+      "tous": "Todos los presupuestos",
+      "moins_1m": "Menos de 1 millón XOF",
+      "moins_5m": "Menos de 5 millones XOF",
+      "moins_10m": "Menos de 10 millones XOF",
+      "moins_50m": "Menos de 50 millones XOF",
+      "moins_100m": "Menos de 100 millones XOF"
+    },
+    "durees": {
+      "toutes": "Todas las duraciones",
+      "court": "Corto plazo (< 6 meses)",
+      "moyen": "Medio plazo (6-24 meses)",
+      "long": "Largo plazo (> 24 meses)"
+    },
+    "tri": {
+      "recent": "Más recientes",
+      "titre": "Alfabético (A-Z)",
+      "cout_asc": "Presupuesto ascendente",
+      "cout_desc": "Presupuesto descendente"
+    }
+  },
+  "statistiques": {
+    "titre": "Estadísticas",
+    "total_projets": "Total de proyectos",
+    "resultats_filtres": "Resultados filtrados",
+    "resultats": "Resultados",
+    "projets": "Proyectos",
+    "projets_au_total": "Proyectos en total",
+    "projets_valides": "Proyectos validados",
+    "valides": "Validados",
+    "en_cours": "En curso",
+    "termines": "Terminados"
+  },
+  "recherche": {
+    "libelle": "Buscar un proyecto",
+    "placeholder": "Título, promotor, palabra clave…",
+    "placeholder_court": "Buscar un proyecto..."
+  },
+  "pagination": {
+    "precedente": "Página anterior",
+    "suivante": "Página siguiente"
+  },
+  "financer": {
+    "titre": "Financiar un proyecto",
+    "meta_titre": "Financiar un proyecto | AfricanS",
+    "meta_description": "Descubre proyectos de desarrollo innovadores en África y contribuye a su financiación.",
+    "compteur": "{n} proyecto | {n} proyecto | {n} proyectos",
+    "soumettre_mon_projet": "Enviar mi proyecto",
+    "vide_filtre_titre": "Ningún proyecto coincide con tus criterios",
+    "vide_titre": "Aún no hay proyectos publicados",
+    "vide_filtre_texte": "Prueba a modificar tus criterios de búsqueda o explora otros filtros.",
+    "vide_texte": "Sé el primero en enviar el tuyo.",
+    "rail_titre": "¿Tienes un proyecto?",
+    "rail_texte": "Envíalo y benefíciate del apoyo de nuestra comunidad de inversores y socios africanos."
+  },
+  "soumettre": {
+    "titre": "Enviar un proyecto",
+    "sous_titre": "Presenta tu proyecto de desarrollo y benefíciate del apoyo de nuestra comunidad de inversores y socios africanos",
+    "meta_titre": "Enviar un proyecto | AfricanS",
+    "meta_description": "Envía tu proyecto de desarrollo africano y benefíciate del apoyo de nuestra comunidad.",
+    "etape_sur": "Paso {n} de {total}",
+    "etapes_aria": "Pasos del formulario",
+    "etapes": {
+      "projet": {
+        "titre": "El proyecto",
+        "resume": "Título, descripción, objetivos, imagen"
+      },
+      "porteur": {
+        "titre": "El promotor",
+        "resume": "Organización, lugar, contacto"
+      },
+      "budget": {
+        "titre": "Presupuesto y calendario",
+        "resume": "Coste, moneda, duración, fecha"
+      },
+      "detail": {
+        "titre": "El detalle",
+        "resume": "Resultados, actividades, riesgos"
+      }
+    },
+    "succes_titre": "Proyecto enviado",
+    "succes_texte": "Nuestro equipo lo revisará antes de su publicación. Se te informará de la decisión.",
+    "voir_projets": "Ver los proyectos",
+    "soumettre_autre": "Enviar otro proyecto",
+    "brouillon_retrouve": "Se ha recuperado tu entrada anterior. La imagen de portada, en cambio, debe elegirse de nuevo.",
+    "repartir_zero": "Empezar de cero",
+    "masquer_message": "Ocultar este mensaje",
+    "etape_projet_aide": "Los tres campos de este paso son los únicos obligatorios. Todo lo demás puede completarse más tarde.",
+    "etape_porteur_aide": "Quién lleva el proyecto, dónde y cómo contactarte.",
+    "etape_budget_aide": "Lo que cuesta el proyecto y cuándo se desarrolla.",
+    "etape_detail_aide": "Lo que esperas de él, cómo piensas lograrlo y lo que podría impedirlo.",
+    "champs": {
+      "titre": "Título del proyecto *",
+      "titre_placeholder": "Ej.: construcción de un centro de formación digital",
+      "description": "Descripción del proyecto *",
+      "description_placeholder": "Contexto, necesidades identificadas, enfoque propuesto…",
+      "objectifs": "Objetivos del proyecto *",
+      "objectif_n": "Objetivo {n}",
+      "retirer_objectif": "Quitar el objetivo {n}",
+      "ajouter_objectif": "Añadir un objetivo",
+      "couverture": "Imagen de portada",
+      "couverture_apercu": "Vista previa de la portada",
+      "retirer_image": "Quitar la imagen",
+      "couverture_taille": "5 MB como máximo.",
+      "nom_organisation": "Nombre de la organización",
+      "nom_organisation_placeholder": "Ej.: ONG Desarrollo Sostenible África",
+      "description_organisation": "Descripción de la organización",
+      "description_organisation_placeholder": "Presenta brevemente tu organización…",
+      "site_web": "Sitio web",
+      "choisir_territoire": "Elegir un territorio",
+      "ville": "Ciudad",
+      "ville_placeholder": "Ej.: Dakar",
+      "courriel": "Correo de contacto",
+      "courriel_placeholder": "contacto{'@'}ejemplo.org",
+      "telephone": "Teléfono",
+      "cout_total": "Coste total estimado",
+      "cout_total_placeholder": "Ej.: 5000000",
+      "devise": "Moneda",
+      "choisir_duree": "Elegir una duración",
+      "date_debut": "Fecha de inicio deseada",
+      "resultats": "Resultados esperados",
+      "resultats_placeholder": "¿Qué cambios concretos producirá este proyecto?",
+      "activites": "Actividades programadas",
+      "activites_placeholder": "Las principales actividades previstas.",
+      "echeanciers": "Calendarios",
+      "echeanciers_placeholder": "Los hitos y sus fechas.",
+      "autonomisation": "Contribución a la autonomía",
+      "autonomisation_placeholder": "¿En qué hace el proyecto más autónomos a los beneficiarios?",
+      "risques": "Dificultades y riesgos",
+      "risques_placeholder": "Lo que podría comprometer el proyecto y cómo lo anticipas."
+    },
+    "duree_mois": "{n} mes | {n} meses",
+    "duree_mois_5ans": "{n} meses (5 años)",
+    "soumettre_maintenant": "Enviar ahora",
+    "soumission_en_cours": "Enviando…",
+    "soumettre_projet": "Enviar el proyecto",
+    "progression": "Progreso",
+    "bon_a_savoir": {
+      "titre": "Conviene saber",
+      "exiges": "Solo se exigen el título, la descripción y un objetivo. Puedes enviarlo en cuanto estén completos.",
+      "examen": "El equipo revisa tu proyecto antes de publicarlo.",
+      "brouillon": "Tu entrada se conserva en este dispositivo si sales de la página. La imagen de portada es la excepción."
+    },
+    "erreurs": {
+      "image_trop_lourde": "La imagen no debe superar los 5 MB.",
+      "soumission_projet": "Se produjo un error al enviar el proyecto.",
+      "soumission": "Se produjo un error durante el envío."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Hacerse socio - AfricanS",
+    "meta_description": "Hazte socio de AfricanS y contribuye al desarrollo sostenible del continente africano.",
+    "hero": {
+      "badge": "Únete a nuestra red",
+      "titre": "Hacerse socio",
+      "sous_titre": "Únete a la red AfricanS y contribuye al desarrollo sostenible del continente africano convirtiéndote en socio de nuestra plataforma."
+    },
+    "form": {
+      "titre": "Solicitud de asociación",
+      "intro": "Rellena este formulario para enviar tu solicitud de asociación con AfricanS.",
+      "champs_obligatoires": "Los campos marcados con {etoile} son obligatorios.",
+      "succes": "¡Tu solicitud de asociación se ha enviado correctamente! Nuestro equipo la revisará.",
+      "type_partenariat": "Tipo de asociación",
+      "motivation": "Motivación / Descripción de la asociación",
+      "motivation_placeholder": "Describe tu motivación y lo que deseas aportar como socio...",
+      "infos_organisation": "Información de la organización",
+      "nom_organisation": "Nombre de la organización",
+      "type_organisation": "Tipo de organización",
+      "choisir_type": "Elegir un tipo",
+      "description_organisation_placeholder": "Presenta brevemente tu organización, sus misiones y sus logros...",
+      "numero_registre": "Número de registro mercantil",
+      "localisation": "Ubicación",
+      "ville_placeholder": "Ej.: Abiyán",
+      "adresse": "Dirección completa",
+      "adresse_placeholder": "Ej.: Plateau, Rue du Commerce, Edificio Alpha, 3.er piso",
+      "email": "Correo de la organización",
+      "documents": "Documentos",
+      "logo": "Logo de la organización (5 MB máx.)",
+      "logo_apercu": "Vista previa del logo",
+      "retirer_logo": "Quitar el logo",
+      "document_legal": "Documento legal: PDF (10 MB máx.)",
+      "retirer_document": "Quitar el documento",
+      "soumettre": "Enviar la solicitud",
+      "numero_registre_placeholder": "Ej.: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Patrocinador",
+        "description": "Apoyo financiero a los programas y actividades de la plataforma"
+      },
+      "contributeur": {
+        "label": "Colaborador",
+        "description": "Aporte de recursos, competencias o servicios"
+      },
+      "associe": {
+        "label": "Asociado",
+        "description": "Colaboración estratégica en proyectos comunes"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Empresa",
+      "association": "Asociación",
+      "cooperative": "Cooperativa"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "El logo no debe superar los 5 MB.",
+      "document_trop_lourd": "El documento no debe superar los 10 MB.",
+      "soumission_demande": "Se produjo un error al enviar tu solicitud."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Corrupción",
+      "service_public_defaillant": "Servicio público deficiente",
+      "infrastructure_degradee": "Infraestructura deteriorada",
+      "acces_services_limite": "Acceso limitado a servicios",
+      "insalubrite": "Insalubridad",
+      "probleme_securite": "Seguridad",
+      "autre": "Otro"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Gobernanza",
+      "education_formation": "Educación",
+      "sante_publique": "Salud",
+      "emploi_jeunes": "Empleo juvenil",
+      "environnement": "Medio ambiente",
+      "transport": "Transporte",
+      "union_africains": "Unión de los africanos",
+      "infrastructures": "Infraestructuras",
+      "retour_cerveaux": "Retorno de talentos",
+      "union_diaspora": "Unión de la diáspora",
+      "lutte_corruption": "Lucha contra la corrupción",
+      "urbanisation_durable": "Urbanización sostenible",
+      "acces_energie": "Acceso a la energía",
+      "autre": "Otro"
+    }
+  }
+}

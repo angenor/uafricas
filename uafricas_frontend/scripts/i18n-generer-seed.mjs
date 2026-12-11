@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Génère `uafricas_backend/doc/bd/schemas/39b_i18n_seed.sql` depuis le bundle
- * `app/i18n/locales/{fr,en}/*.json` (feature 015-i18n).
+ * `app/i18n/locales/<langue>/*.json` (features 015-i18n et 016 : fr, en, es, pt…).
  *
  *   node scripts/i18n-generer-seed.mjs     (ou : pnpm i18n:seed)
  *
@@ -18,24 +18,30 @@
  *   bundle après un premier passage n'atteint pas la base par ce fichier
  *   (seules les clés nouvelles y entrent) ; le pousser par l'import du
  *   back-office (`POST /api/admin/i18n/import/{langue}` avec `ecraser`).
- * - Échoue (code 1) si une valeur fr ou en est vide, si une clé sort du format
- *   du CHECK SQL, ou si une clé en n'a pas d'équivalent fr.
+ * - Toute langue du bundle (sous-dossier de `locales/`) est semée ; sa ligne
+ *   `shared.langue` doit exister AVANT ce fichier (39_i18n.sql pour fr/en,
+ *   39a_i18n_langues_es_pt.sql pour es/pt, une nouvelle migration au-delà).
+ * - Échoue (code 1) si une valeur est vide, si une clé sort du format du CHECK
+ *   SQL, ou si une clé d'une langue traduite n'a pas d'équivalent fr.
  */
 import { writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { RACINE_FRONT, FORMAT_CLE, chargerLangue } from './i18n-commun.mjs'
+import { RACINE_FRONT, FORMAT_CLE, chargerLangue, languesDuBundle } from './i18n-commun.mjs'
 
 const AVEC_FR = process.argv.includes('--avec-fr')
-const LANGUES_TRADUITES = AVEC_FR ? ['fr', 'en'] : ['en']
+const AUTRES_LANGUES = languesDuBundle().filter(l => l !== 'fr')
+const LANGUES_TRADUITES = AVEC_FR ? ['fr', ...AUTRES_LANGUES] : AUTRES_LANGUES
 const TAILLE_LOT = 500
 const SORTIE = join(RACINE_FRONT, '..', 'uafricas_backend', 'doc', 'bd', 'schemas', '39b_i18n_seed.sql')
 
 const erreurs = []
-const fr = chargerLangue('fr')
-const en = chargerLangue('en')
-erreurs.push(...fr.erreurs, ...en.erreurs)
-for (const a of [...fr.anomalies, ...en.anomalies]) erreurs.push(`${a.cle} : ${a.raison}`)
-const dicos = { fr: fr.plat, en: en.plat }
+const dicos = {}
+for (const langue of ['fr', ...AUTRES_LANGUES]) {
+  const { plat, erreurs: errs, anomalies } = chargerLangue(langue)
+  erreurs.push(...errs)
+  for (const a of anomalies) erreurs.push(`${langue} ${a.cle} : ${a.raison}`)
+  dicos[langue] = plat
+}
 
 const cles = Object.keys(dicos.fr).sort()
 for (const cle of cles) {
@@ -44,9 +50,11 @@ for (const cle of cles) {
   if (cle.split('.')[0].length > 60) erreurs.push(`${cle} : module de plus de 60 caractères`)
   if (dicos.fr[cle].trim() === '') erreurs.push(`fr ${cle} : valeur vide`)
 }
-for (const cle of Object.keys(dicos.en)) {
-  if (!(cle in dicos.fr)) erreurs.push(`en ${cle} : clé absente du français`)
-  else if (dicos.en[cle].trim() === '') erreurs.push(`en ${cle} : valeur vide`)
+for (const langue of AUTRES_LANGUES) {
+  for (const cle of Object.keys(dicos[langue])) {
+    if (!(cle in dicos.fr)) erreurs.push(`${langue} ${cle} : clé absente du français`)
+    else if (dicos[langue][cle].trim() === '') erreurs.push(`${langue} ${cle} : valeur vide`)
+  }
 }
 if (erreurs.length) {
   console.error(`✗ ${erreurs.length} erreur(s) — seed non généré :`)
@@ -70,12 +78,13 @@ parties.push(`-- ═════════════════════
 -- ════════════════════════════════════════════════════════════════════════════
 --
 --  FICHIER GÉNÉRÉ — NE PAS MODIFIER À LA MAIN.
---  Source : uafricas_frontend/app/i18n/locales/{fr,en}/*.json
+--  Source : uafricas_frontend/app/i18n/locales/{${['fr', ...AUTRES_LANGUES].join(',')}}/*.json
 --  Régénérer après toute modification des dictionnaires du bundle :
 --      cd uafricas_frontend && pnpm i18n:verifier && pnpm i18n:seed
 --
 --  Suppose 39_i18n.sql (tables shared.langue, shared.cle_traduction,
---  shared.traduction ; langues fr et en).
+--  shared.traduction ; langues fr et en) et 39a_i18n_langues_es_pt.sql
+--  (langues es et pt).
 --
 --  - shared.cle_traduction : ${cles.length} clés, valeur_source = texte français.
 --  - shared.traduction     : langue(s) ${LANGUES_TRADUITES.join(', ')}. Le français n'y est pas semé :

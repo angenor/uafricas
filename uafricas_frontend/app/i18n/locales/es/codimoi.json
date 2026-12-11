@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Codificación de los valores | AfricanS",
+    "aide": "¿Qué es Codimoi?",
+    "nouvelle_publication": "Nueva publicación",
+    "categorie": "Categoría",
+    "tous_territoires": "Todos los territorios",
+    "effacer_filtres": "Borrar los filtros",
+    "publications": "Publicaciones",
+    "erreur_chargement": "No se pudieron cargar las publicaciones",
+    "voir_plus": "Ver más publicaciones",
+    "aucune_correspondance": "Ninguna publicación coincide con tus criterios",
+    "aucune_publication": "Aún no hay publicaciones",
+    "publier_premiere": "Publicar el primer valor",
+    "recherche_placeholder": "Proverbio, relato, palabra clave…"
+  },
+  "rail": {
+    "statistiques": "Estadísticas de Codimoi",
+    "publications_totales": "Publicaciones totales",
+    "ventilation_note": "Desglose calculado sobre las {n} publicaciones mostradas.",
+    "mes_amis": "Mis amigos/as",
+    "envoyer_message": "Enviar un mensaje a {nom}",
+    "aucun_ami": "Aún no tienes amigos.",
+    "connectez_vous_amis": "Inicia sesión para encontrar a tus amigos/as.",
+    "posts_populaires": "Posts populares",
+    "aucun_post_populaire": "Ningún post popular."
+  },
+  "sidebar": {
+    "aucun_ami": "Aún no tienes amigos",
+    "aucun_post_populaire": "Ningún post popular",
+    "total_likes": "Total de me gusta",
+    "total_vues": "Total de vistas"
+  },
+  "stats": {
+    "proverbes": "Proverbios y refranes",
+    "citations": "Citas",
+    "ressources": "Recursos históricos",
+    "bonnes_pratiques": "Buenas prácticas",
+    "likes": "Me gusta"
+  },
+  "toast": {
+    "erreur_commentaire": "Error al publicar el comentario",
+    "lien_copie": "Enlace copiado en el portapapeles.",
+    "publication_creee": "Publicación creada.",
+    "erreur_creation": "Error al crear"
+  },
+  "filtres": {
+    "tout": "Todo",
+    "proverbe_adage": "Proverbios y Refranes",
+    "citation": "Citas",
+    "ressource_historique": "Historia",
+    "bonne_pratique": "Buenas prácticas",
+    "recherche_placeholder": "Buscar un proverbio, una cita, un autor..."
+  },
+  "categories": {
+    "proverbe_adage": "Proverbio/Refrán",
+    "citation": "Cita",
+    "ressource_historique": "Historia",
+    "bonne_pratique": "Buena práctica"
+  },
+  "erreurs": {
+    "chargement_posts": "Error al cargar los posts",
+    "post_introuvable": "Post no encontrado",
+    "creation_post": "Error al crear el post",
+    "reaction": "Error al reaccionar",
+    "chargement_commentaires": "Error al cargar los comentarios",
+    "creation_commentaire": "Error al crear el comentario",
+    "reseau": "Error de red"
+  },
+  "publier": {
+    "titre": "Nueva publicación",
+    "sous_titre": "Compartir un valor africano",
+    "selectionnez": "Selecciona…",
+    "groupe_ethnique": "Grupo étnico",
+    "aucun": "Ninguno",
+    "proverbe_citation": "Proverbio / Cita",
+    "titre_contenu": "Título del contenido",
+    "proverbe_placeholder": "Escribe el proverbio o la cita…",
+    "titre_placeholder": "Título de tu publicación…",
+    "auteur_citation": "Autor de la cita",
+    "auteur_placeholder": "Ej.: Nelson Mandela",
+    "couleur_fond": "Color de fondo",
+    "couleur": "Color {couleur}",
+    "explication": "Explicación / Contexto",
+    "explication_placeholder": "Explica el sentido o el contexto de este valor…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "sabiduría, proverbio, áfrica",
+    "hashtags_aide": "Separados por comas.",
+    "publication_en_cours": "Publicando…",
+    "erreur_obligatoires": "La categoría, el contenido y el territorio son obligatorios."
+  },
+  "carte": {
+    "explication": "Explicación",
+    "explication_deux_points": "Explicación:",
+    "non_specifie": "No especificado"
+  },
+  "modale": {
+    "vues_non_comptees": "(vistas no contabilizadas)",
+    "commentaires": "Comentarios ({n})",
+    "commentaire_placeholder": "Comparte tu reflexión...",
+    "aucun_commentaire": "Aún no hay comentarios.",
+    "premier_commentaire": "¡Sé el primero en comentar!"
+  },
+  "decouverte": {
+    "titre": "¿Qué es Codimoi?",
+    "sous_titre": "La memoria digital de África y de sus diásporas",
+    "intro": "La historia, las tradiciones y los saberes de África y de los pueblos afrodescendientes corren a veces el riesgo de perderse con el tiempo. {marque} es una memoria colectiva en línea donde cada persona puede {actions} relatos, proverbios, tradiciones y saberes, para que nada valioso desaparezca.",
+    "intro_actions": "documentar, conservar y compartir",
+    "ce_que_vous_pouvez": "Lo que puedes hacer aquí",
+    "recits_titre": "Comparte tus relatos",
+    "recits_texte": "Publica relatos históricos, conserva testimonios y documenta tradiciones y prácticas.",
+    "patrimoine_titre": "Patrimonio inmaterial",
+    "patrimoine_texte": "Proverbios, refranes, citas y saberes ancestrales valorizados y transmitidos.",
+    "bibliotheque_titre": "Biblioteca de la memoria",
+    "bibliotheque_texte": "Una memoria colectiva abierta a todos, clasificada por temas y fácil de recorrer.",
+    "outils_titre": "Las herramientas a tu disposición",
+    "outil_bibliotheque": "Biblioteca digital",
+    "outil_recherche": "Búsqueda avanzada",
+    "outil_classement": "Clasificación temática",
+    "objectif_titre": "Nuestro objetivo",
+    "objectif_texte": "Preservar y transmitir la memoria africana, difundir los conocimientos históricos y reforzar, de generación en generación, el sentimiento de pertenencia y de continuidad entre África y sus diásporas.",
+    "compris": "Entendido"
+  }
+}

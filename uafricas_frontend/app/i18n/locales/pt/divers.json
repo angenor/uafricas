@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Formação e saber | AfricanS",
+    "accroche": "Formar-se, transmitir, encontrar-se"
+  },
+  "actions": {
+    "titre_page": "Ações | AfricanS",
+    "meta_description": "Descubra as nossas iniciativas para África",
+    "titre": "Ações",
+    "sous_titre": "Iniciativas para África",
+    "accroche": "Quatro eixos de compromisso",
+    "bientot": "Disponível em breve",
+    "cartes": {
+      "c1": {
+        "titre": "Cultura e desenvolvimento",
+        "description": "Valorizar e promover a riqueza cultural africana como motor de desenvolvimento."
+      },
+      "c2": {
+        "titre": "Ambiente e clima",
+        "description": "Implementar soluções sustentáveis para a preservação do ambiente africano."
+      },
+      "c3": {
+        "titre": "Educação e formação",
+        "description": "Reforçar as capacidades através do acesso a uma educação de qualidade para todos."
+      },
+      "c4": {
+        "titre": "Integração e mercado africano",
+        "description": "Favorecer a cooperação económica e a unidade dos mercados em todo o continente."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Competências da diáspora",
+      "opportunites": "Oportunidades em África",
+      "sabbatiques": "Intercâmbios sabáticos"
+    },
+    "titre_page": "Promoção dos Valores Africanos | AfricanS",
+    "meta_description": "Descubra os valores africanos e afrodescendentes através de ForAfrica, Afrocult e Afromarket",
+    "titre": "Promoção dos Valores",
+    "sous_titre": "Valores africanos e afrodescendentes",
+    "accroche": "Três formas de dar vida à nossa herança",
+    "aussi": "Também na Africa-culture",
+    "cartes": {
+      "c1": "Fórum dos valores africanos e afrodescendentes para promover a nossa herança cultural.",
+      "c2": "Explore a riqueza da cultura africana e afrodescendente através dos nossos programas culturais.",
+      "c3": "Descubra o artesanato, a gastronomia e os produtos autênticos do continente africano."
+    }
+  }
+}

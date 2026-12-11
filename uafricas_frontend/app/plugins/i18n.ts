@@ -2,8 +2,11 @@
  * Internationalisation du front-office (feature 015-i18n) — plugin universel.
  *
  * Sources des messages, de la plus faible à la plus forte :
- *   1. le BUNDLE `app/i18n/locales/{code}/{module}.json` (fr et en), filet si
- *      l'API tombe — le nom de fichier est le 1er segment de la clé ;
+ *   1. le BUNDLE `app/i18n/locales/{code}/{module}.json` (fr, en, es, pt), filet
+ *      si l'API tombe — le nom de fichier est le 1er segment de la clé. Seul
+ *      `fr` (langue de repli, toujours nécessaire) est embarqué d'emblée ; les
+ *      autres langues sont des morceaux chargés à la demande, sans quoi chaque
+ *      langue ajoutée au bundle alourdirait le JS de toutes les pages ;
  *   2. l'API `GET /api/i18n/messages/{code}`, dictionnaire PLAT, déplié puis
  *      fusionné par-dessus : une correction faite au back-office l'emporte, une
  *      langue ajoutée au back-office existe sans redéploiement.
@@ -34,17 +37,42 @@ interface ReponseApi<T> {
 const LANGUES_REPLI: LanguePublique[] = [
   { code: 'fr', libelle_natif: 'Français', direction: 'ltr', est_defaut: true },
   { code: 'en', libelle_natif: 'English', direction: 'ltr', est_defaut: false },
+  { code: 'es', libelle_natif: 'Español', direction: 'ltr', est_defaut: false },
+  { code: 'pt', libelle_natif: 'Português', direction: 'ltr', est_defaut: false },
 ]
 
 // ── Bundle ────────────────────────────────────────────────────────────────
-// `{ fr: { commun: {...}, media: {...} }, en: {...} }`, construit une fois.
-const fichiers = import.meta.glob<Arbre>('~/i18n/locales/*/*.json', { eager: true, import: 'default' })
+// `{ fr: { commun: {...}, media: {...} }, en: {...} }`, rempli à la demande.
 const BUNDLE: Record<string, Arbre> = {}
-for (const [chemin, contenu] of Object.entries(fichiers)) {
-  const m = chemin.match(/locales\/([^/]+)\/([^/]+)\.json$/)
-  if (!m) continue
-  const [, code, module] = m as unknown as [string, string, string]
-  ;(BUNDLE[code] ??= {})[module] = contenu
+const decouper = (chemin: string) => chemin.match(/locales\/([^/]+)\/([^/]+)\.json$/) as [string, string, string] | null
+
+// `fr` : embarqué, disponible de façon synchrone.
+const fichiersFr = import.meta.glob<Arbre>('~/i18n/locales/fr/*.json', { eager: true, import: 'default' })
+for (const [chemin, contenu] of Object.entries(fichiersFr)) {
+  const m = decouper(chemin)
+  if (m) (BUNDLE.fr ??= {})[m[2]] = contenu
+}
+
+// Autres langues : un import dynamique par module, groupés par langue.
+const chargeurs = import.meta.glob<Arbre>(['~/i18n/locales/*/*.json', '!~/i18n/locales/fr/*.json'], { import: 'default' })
+const CHARGEURS: Record<string, Array<[string, () => Promise<Arbre>]>> = {}
+for (const [chemin, charger] of Object.entries(chargeurs)) {
+  const m = decouper(chemin)
+  if (m) (CHARGEURS[m[1]] ??= []).push([m[2], charger])
+}
+const bundlesEnCours = new Map<string, Promise<void>>()
+
+/** Charge (une fois) le bundle d'une langue ; sans bundle (langue créée au back-office), ne fait rien. */
+function chargerBundle(code: string): Promise<void> {
+  if (BUNDLE[code] || !CHARGEURS[code]) return Promise.resolve()
+  let p = bundlesEnCours.get(code)
+  if (!p) {
+    p = Promise.all(CHARGEURS[code]!.map(async ([module, charger]) => [module, await charger()] as const))
+      .then((modules) => { BUNDLE[code] = Object.fromEntries(modules) })
+      .catch(() => { bundlesEnCours.delete(code) }) // l'API (ou le repli fr) fera foi
+    bundlesEnCours.set(code, p)
+  }
+  return p
 }
 
 /** Copie profonde d'un arbre de messages (le bundle ne doit jamais être muté). */
@@ -78,7 +106,7 @@ function deplierDans(cible: Arbre, plat: Plat): Arbre {
   return cible
 }
 
-/** Messages d'une langue : bundle (s'il existe) surchargé par le dictionnaire de l'API. */
+/** Messages d'une langue : bundle (s'il est chargé, cf. `chargerBundle`) surchargé par le dictionnaire de l'API. */
 function composerMessages(code: string, plat: Plat | undefined): Arbre {
   const base = BUNDLE[code] ? cloner(BUNDLE[code]!) : {}
   return plat ? deplierDans(base, plat) : base
@@ -181,10 +209,12 @@ export default defineNuxtPlugin({
     const chemin = import.meta.server ? useRequestURL().pathname : window.location.pathname
     const localeInitiale = estAdmin(chemin) ? LANGUE_DEFAUT : preference.value
 
+    // Serveur ET client composent les mêmes langues à partir des mêmes
+    // sources (bundle + état transmis) : condition d'une hydratation exacte.
+    const codesInitiaux = [...new Set([LANGUE_DEFAUT, localeInitiale, ...Object.keys(messagesApi.value)])]
+    await Promise.all(codesInitiaux.map(chargerBundle))
     const messages: Record<string, Arbre> = {}
-    for (const code of new Set([LANGUE_DEFAUT, localeInitiale, ...Object.keys(messagesApi.value)])) {
-      messages[code] = composerMessages(code, messagesApi.value[code])
-    }
+    for (const code of codesInitiaux) messages[code] = composerMessages(code, messagesApi.value[code])
 
     const i18n = createI18n({
       legacy: false,
@@ -201,6 +231,7 @@ export default defineNuxtPlugin({
 
     /** Charge (si besoin) les messages d'une langue depuis l'API et les installe. */
     async function charger(code: string): Promise<void> {
+      await chargerBundle(code)
       if (messagesApi.value[code]) {
         if (!global.availableLocales.includes(code)) global.setLocaleMessage(code, composerMessages(code, messagesApi.value[code]))
         return

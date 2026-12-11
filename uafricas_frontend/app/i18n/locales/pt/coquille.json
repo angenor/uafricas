@@ -1,0 +1,468 @@
+{
+  "recherche": {
+    "aria_dialogue": "Pesquisa global",
+    "placeholder": "Pesquisar na AfricanS...",
+    "aria_terme": "Termo de pesquisa",
+    "effacer_recherche": "Limpar a pesquisa",
+    "recentes": "Pesquisas recentes",
+    "acces_rapide": "Acesso rápido",
+    "aucun_resultat": "Nenhum resultado para {terme}",
+    "essayer_autres": "Tente outros termos de pesquisa",
+    "naviguer": "navegar",
+    "ouvrir": "abrir",
+    "fermer": "fechar",
+    "capitale": "Capital:",
+    "categories": {
+      "evenements": "Eventos",
+      "marche": "Mercado Africano",
+      "bibliotheque": "Biblioteca",
+      "experts": "Especialistas",
+      "projets": "Projetos",
+      "television": "Televisão",
+      "radios": "Rádios",
+      "centres": "Centros Culturais",
+      "formations": "Formações",
+      "sabbatiques": "Intercâmbios Sabáticos",
+      "opportunites": "Oportunidades África",
+      "africantives": "Africantives"
+    }
+  },
+  "compte": {
+    "profil": "O meu perfil",
+    "engagement": "O meu envolvimento",
+    "activites": "As minhas atividades",
+    "amis": "Os meus amigos",
+    "contributions": "As minhas contribuições",
+    "mes_supports": "Os meus meios de comunicação",
+    "invitations_medias": "Convites de média",
+    "propositions_medias": "Propostas de média",
+    "recommandations": "Recomendações"
+  },
+  "nav": {
+    "fil": "Feed de notícias",
+    "activites": "Atividades",
+    "communaute": "Comunidade",
+    "application": "Aplicação African",
+    "aria_principale": "Navegação principal",
+    "route_non_rattachee": "Rota ainda não associada",
+    "replier": "Recolher as aplicações de {univers}",
+    "deplier": "Expandir as aplicações de {univers}"
+  },
+  "univers": {
+    "africarise": {
+      "label": "Africarise",
+      "subtitle": "Cultura e identidade",
+      "description": "Descubra e celebre a riqueza cultural e identitária de África",
+      "apps": {
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Salvemos as nossas línguas"
+        },
+        "codimoi": {
+          "label": "Codimoi",
+          "description": "Preservemos o melhor das nossas culturas"
+        },
+        "afripulse": {
+          "label": "Afripulse",
+          "description": "Promovamos a nossa África"
+        },
+        "africaculture": {
+          "label": "Africa-culture",
+          "description": "Enriqueçamo-nos, aqui e noutros lugares, com a nossa cultura diversificada"
+        }
+      }
+    },
+    "opafrica": {
+      "label": "Opafrica",
+      "subtitle": "Oportunidades",
+      "description": "Aproveitar as oportunidades e agir concretamente pelo desenvolvimento do continente",
+      "apps": {
+        "rootstree": {
+          "label": "Rootstree",
+          "description": "Traçar a sua árvore genealógica"
+        },
+        "africonnect": {
+          "label": "Africonnect",
+          "description": "Reencontrar uma pessoa perdida de vista"
+        },
+        "diapertise": {
+          "label": "Diapertise",
+          "description": "Mobilizar conhecimentos especializados de ponta"
+        },
+        "sabbafrica": {
+          "label": "Sabbafrica",
+          "description": "Oferecer a sua experiência em voluntariado"
+        },
+        "afromarket": {
+          "label": "Afromarket",
+          "description": "Mercado pan-africano"
+        }
+      }
+    },
+    "novagouv": {
+      "label": "Novagouv",
+      "subtitle": "Governação",
+      "description": "Promover uma governação transparente e responsável em África",
+      "apps": {
+        "factcheck": {
+          "label": "Factcheck",
+          "description": "Verificar ideias feitas sobre África"
+        },
+        "ideaforces": {
+          "label": "Ideaforces",
+          "description": "Partilhar ideias e orientações sobre os desafios do desenvolvimento"
+        },
+        "badgoodhabits": {
+          "label": "BadGoodhabits",
+          "description": "Denunciar ou felicitar hábitos"
+        }
+      }
+    },
+    "mindshiftlab": {
+      "label": "Mindshiftlab",
+      "subtitle": "Formação e saber",
+      "description": "Formar-se e desenvolver novas competências para o continente",
+      "apps": {
+        "africalive": {
+          "label": "Africalive",
+          "description": "Organizar um evento que valorize África e o seu desenvolvimento"
+        },
+        "humantech": {
+          "label": "Humantech",
+          "description": "Falar com uma biblioteca humana"
+        },
+        "librafrica": {
+          "label": "Librafrica",
+          "description": "Permitir que os africanos e as escolas consultem as suas publicações"
+        },
+        "muniversa": {
+          "label": "Muniversa",
+          "description": "Mindshift University of Africa, educar sobre os desafios prioritários"
+        }
+      }
+    },
+    "africantives": {
+      "label": "Africantives",
+      "subtitle": "Iniciativas e projetos",
+      "description": "Valorizar as iniciativas e projetos que impulsionam o desenvolvimento do continente"
+    },
+    "africamood": {
+      "label": "Africamood",
+      "subtitle": "Média",
+      "description": "Acompanhar a atualidade mediática e cultural do continente africano",
+      "apps": {
+        "vidafrica": {
+          "label": "Vidafrica",
+          "description": "A sua música e vídeos especiais sobre África ao seu alcance"
+        },
+        "tele": {
+          "label": "TV",
+          "description": "A televisão ao serviço da união e do desenvolvimento de África"
+        },
+        "radio": {
+          "label": "Rádio",
+          "description": "A rádio ao serviço da união e do desenvolvimento de África"
+        }
+      }
+    }
+  },
+  "carte_evenement": {
+    "type": "Tipo: {type}"
+  },
+  "cartes": {
+    "decouvrir": "Descobrir"
+  },
+  "carte_centre": {
+    "programmations": "{compte} eventos futuros | {compte} evento futuro | {compte} eventos futuros"
+  },
+  "africanites": {
+    "format": "Africanité",
+    "vous": "Eu"
+  },
+  "carte_territoire": {
+    "drapeau": "Bandeira, {nom}",
+    "contributions": "{n} Contribuições | {n} Contribuição | {n} Contribuições"
+  },
+  "modale_decouverte": {
+    "ecran": "Ecrã {i} de {total}",
+    "compris": "Compreendi"
+  },
+  "cours_prive": {
+    "protegee": "Protegida por um código secreto",
+    "auteur_inconnu": "Autor desconhecido",
+    "connexion": "A ligar…",
+    "ouvrir_salle": "Abrir a minha sala",
+    "modifier_code": "Alterar o código"
+  },
+  "etapes": {
+    "aria": "Etapa {n}: {titre}",
+    "position": "Etapa {n} de {total}"
+  },
+  "interactions": {
+    "likes": "{nb} Gostos | {nb} Gosto | {nb} Gostos",
+    "commentaires": "{nb} Comentários | {nb} Comentário | {nb} Comentários",
+    "partages": "{nb} Partilhas | {nb} Partilha | {nb} Partilhas"
+  },
+  "carte_salle": {
+    "live_en_cours": "Direto em curso",
+    "non_demarree": "Não iniciada",
+    "fermee": "Sala fechada",
+    "suivre_live": "Seguir o direto",
+    "demarrer": "Iniciar"
+  },
+  "publication": {
+    "compte_verifie": "Conta verificada"
+  },
+  "signalement": {
+    "motif_requis": "Selecione um motivo.",
+    "motif": "Motivo da denúncia",
+    "precisions": "Detalhes (opcionais)",
+    "precisions_placeholder": "O que o alertou e onde o constatar."
+  },
+  "partage": {
+    "succes_texte": "A sua partilha aparece agora na página Publicações.",
+    "copie_impossible": "Não foi possível copiar a ligação.",
+    "legende_trop_longue": "A legenda não deve exceder {max} caracteres.",
+    "succes_titre": "Partilhado",
+    "ailleurs": "Partilhar noutro sítio",
+    "connexion_mur": "{lien} para partilhar também este conteúdo no mural comunitário.",
+    "connectez_vous": "Inicie sessão",
+    "legende": "Legenda (opcional)",
+    "legende_placeholder": "Acrescente uma palavra para acompanhar esta partilha…",
+    "en_cours": "A partilhar…"
+  },
+  "composeur": {
+    "titre": "Nova africanité",
+    "sous_titre": "Visível para os seus amigos durante {heures} horas; depois desaparece.",
+    "forme": "Forma da africanité",
+    "texte": "Texto",
+    "image": "Imagem",
+    "apercu_vide": "O seu texto aparecerá aqui",
+    "texte_placeholder": "Algumas palavras…",
+    "caracteres": "{n} / {max} caracteres",
+    "couleur_fond": "Cor de fundo",
+    "couleur": "Cor {c}",
+    "choisir_image": "Escolher uma imagem",
+    "choisir_video": "Escolher um vídeo curto",
+    "taille_mo": "{taille} MB",
+    "video_aide": "Vídeo curto, 15 MB no máximo. A plataforma não recomprime nada.",
+    "legende": "Legenda",
+    "facultative": "Opcional",
+    "publication": "A publicar…",
+    "trop_long": "Texto demasiado longo ({n} caracteres, {max} no máximo)."
+  },
+  "visionneuse": {
+    "aria": "Africanités de {nom}",
+    "il_y_a_minutes": "há {n} min"
+  },
+  "barre": {
+    "rechercher": "Pesquisar na AfricanS",
+    "rechercher_placeholder": "Pesquisar na AfricanS…",
+    "mon_compte": "A minha conta",
+    "decouvrir": "Descobrir a AfricanS",
+    "administration": "Administração"
+  },
+  "lateral": {
+    "attout": {
+      "label": "APLICAÇÕES",
+      "description": "Todas as aplicações da plataforma AfricanS",
+      "liens": {
+        "codi_moi": {
+          "label": "Codimoi",
+          "description": "Contos e relatos tradicionais"
+        },
+        "afrolang": {
+          "label": "Afrolang",
+          "description": "Aprenda as línguas do continente"
+        },
+        "liste": {
+          "label": "Africalive",
+          "description": "Eventos e encontros em direto"
+        },
+        "centres": {
+          "label": "Africa-culture",
+          "description": "Intercâmbios culturais África-diáspora"
+        },
+        "marche_africain": {
+          "label": "Afromarket",
+          "description": "Mercado pan-africano"
+        },
+        "experts": {
+          "label": "Diapertise",
+          "description": "Especialistas e consultores da diáspora"
+        },
+        "opportunite_afrique": {
+          "label": "Afripulse",
+          "description": "Ofertas de emprego e oportunidades"
+        },
+        "echanges_sabbatiques": {
+          "label": "Sabbafrica",
+          "description": "Programas de intercâmbios sabáticos"
+        },
+        "numerique": {
+          "label": "Librafrica",
+          "description": "Recursos digitais e tecnologias"
+        },
+        "mindshiftlab": {
+          "label": "Mindshiftlab",
+          "description": "Formar-se e desenvolver novas competências"
+        },
+        "gouvernance": {
+          "label": "Novagouv",
+          "description": "Governação transparente e responsável"
+        },
+        "medias": {
+          "label": "Africamood",
+          "description": "Média e atualidade do continente"
+        },
+        "africantives": {
+          "label": "Africantives",
+          "description": "Inovações e startups africanas"
+        },
+        "retrouve_amis": {
+          "label": "Africonnect",
+          "description": "Reencontre os seus próximos perdidos de vista"
+        },
+        "arbre_genealogique": {
+          "label": "Rootstree",
+          "description": "Explore a sua árvore genealógica"
+        }
+      }
+    },
+    "engager": {
+      "label": "EU ENVOLVO-ME",
+      "description": "Aja concretamente pelo desenvolvimento do continente",
+      "liens": {
+        "devenir_expert": {
+          "label": "Contribuir com a minha experiência",
+          "description": "Partilhe as suas competências com o continente"
+        },
+        "financer_projet": {
+          "label": "Financiar um projeto",
+          "description": "Apoie iniciativas promissoras"
+        },
+        "partager_innovation": {
+          "label": "Partilhar uma inovação",
+          "description": "Dê a conhecer as suas ideias inovadoras"
+        },
+        "devenir_partenaire": {
+          "label": "Tornar-se parceiro",
+          "description": "Junte-se à nossa rede de parceiros"
+        }
+      }
+    },
+    "reseautage": {
+      "label": "NETWORKING",
+      "description": "Ligue-se a talentos e oportunidades",
+      "liens": {
+        "retrouver_profil": {
+          "label": "Encontrar um perfil",
+          "description": "Pesquise entre os membros"
+        },
+        "experts": {
+          "label": "Mobilizar conhecimentos",
+          "description": "Encontre o especialista de que precisa"
+        },
+        "marche_africain": {
+          "label": "Oportunidades",
+          "description": "Descubra as ofertas disponíveis"
+        }
+      }
+    },
+    "fermer": "Fechar o menu lateral",
+    "ouvrir": "Abrir o menu lateral",
+    "soumettre_alt": "Submeter um projeto",
+    "soumettre": "SUBMETER UM PROJETO"
+  },
+  "pied": {
+    "logo_alt": "Logótipo AfricanS",
+    "slogan": "África, uma Nação para o desenvolvimento sustentável.",
+    "liens_rapides": "Ligações rápidas",
+    "reseau": "AfricanS no {reseau}",
+    "copyright": "Copyright {annee}",
+    "mission": "A Nossa Missão",
+    "gouvernance": "Governação",
+    "partenaires": "Os Nossos Parceiros",
+    "faq": "FAQ",
+    "contact": "Contacte-nos",
+    "devenir_partenaire": "Tornar-se Parceiro"
+  },
+  "notifications": {
+    "titre": "Notificações",
+    "tout_lu": "Marcar tudo como lido",
+    "aucune": "Nenhuma notificação",
+    "voir_toutes": "Ver todas as notificações"
+  },
+  "navbar": {
+    "mes_points": "Os meus pontos",
+    "ouvrir_menu": "Abrir o menu",
+    "rechercher_raccourci": "Pesquisar (⌘K)"
+  },
+  "fil_ariane": {
+    "home": "Início",
+    "about": "Sobre",
+    "login": "Iniciar sessão",
+    "register": "Registo",
+    "dashboard": "Painel",
+    "projets": "Projetos",
+    "universite": "Universidade",
+    "inuda": "INUDA",
+    "facultes": "Faculdades",
+    "formations": "Formações",
+    "mon_espace": "O Meu Espaço",
+    "gouvernance": "Governação",
+    "factcheck": "FactCheck",
+    "badhabits": "BadGoodhabits",
+    "bad_good_habits": "BadGoodHabits",
+    "ideaforces": "IdeaForces",
+    "bibliotheques": "Bibliotecas",
+    "actions": "Ações",
+    "medias": "Média",
+    "radios": "Rádios",
+    "radio": "Rádio",
+    "africans": "Africans",
+    "nationales": "Nacionais",
+    "tele": "Televisão",
+    "africa_culture": "AfricaCulture",
+    "echanges_sabbatiques": "Intercâmbios Sabáticos",
+    "opportunite_afrique": "Oportunidades em África",
+    "africain_afro_americain": "Afrocult",
+    "site": "Centro Cultural",
+    "programmation": "Programação",
+    "centres": "Centros culturais",
+    "programmations": "Programação",
+    "experts": "Especialistas",
+    "marche_africain": "Mercado Africano",
+    "financer_projet": "Financiar um Projeto",
+    "soumettre_projet": "Submeter um Projeto",
+    "evenements": "Eventos",
+    "forums": "Fóruns",
+    "codi_moi": "Codi-Moi",
+    "liste": "Lista",
+    "promotion_valeur": "Promoção dos Valores",
+    "devenir_partenaire": "Tornar-se Parceiro",
+    "a_propos": "Sobre",
+    "mission": "A Nossa Missão",
+    "partenaires": "Os Nossos Parceiros",
+    "faq": "FAQ",
+    "contact": "Contacto",
+    "aria": "Trilho de navegação"
+  },
+  "pdf": {
+    "titre": "Visualização do documento",
+    "page_precedente": "Página anterior",
+    "page_suivante": "Página seguinte",
+    "page": "Página"
+  },
+  "texte_repliable": {
+    "voir_moins": "ver menos",
+    "voir_plus": "ver mais"
+  },
+  "carte_afrique": {
+    "bulle": "{n} opinião · clicar para ver | {n} opiniões · clicar para ver",
+    "aucun_avis": "Nenhuma opinião"
+  },
+  "editeur": {
+    "placeholder": "Comece a escrever o seu conteúdo..."
+  }
+}

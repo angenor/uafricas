@@ -1,0 +1,50 @@
+{
+  "mindshiftlab": {
+    "titre_page": "Mindshiftlab: Formación y saber | AfricanS",
+    "accroche": "Formarse, transmitir, encontrarse"
+  },
+  "actions": {
+    "titre_page": "Acciones | AfricanS",
+    "meta_description": "Descubre nuestras iniciativas para África",
+    "titre": "Acciones",
+    "sous_titre": "Iniciativas para África",
+    "accroche": "Cuatro ejes de compromiso",
+    "bientot": "Próximamente",
+    "cartes": {
+      "c1": {
+        "titre": "Cultura y desarrollo",
+        "description": "Valorizar y promover la riqueza cultural africana como motor de desarrollo."
+      },
+      "c2": {
+        "titre": "Medio ambiente y clima",
+        "description": "Implementar soluciones sostenibles para la preservación del medio ambiente africano."
+      },
+      "c3": {
+        "titre": "Educación y formación",
+        "description": "Reforzar las capacidades mediante el acceso a una educación de calidad para todos."
+      },
+      "c4": {
+        "titre": "Integración y mercado africano",
+        "description": "Fomentar la cooperación económica y la unidad de los mercados en todo el continente."
+      }
+    }
+  },
+  "promotion": {
+    "autres": {
+      "experts": "Experiencia de la diáspora",
+      "opportunites": "Oportunidades en África",
+      "sabbatiques": "Intercambios sabáticos"
+    },
+    "titre_page": "Promoción de los Valores Africanos | AfricanS",
+    "meta_description": "Descubre los valores africanos y afrodescendientes a través de ForAfrica, Afrocult y Afromarket",
+    "titre": "Promoción de los Valores",
+    "sous_titre": "Valores africanos y afrodescendientes",
+    "accroche": "Tres formas de hacer vivir nuestra herencia",
+    "aussi": "También en Africa-culture",
+    "cartes": {
+      "c1": "Foro de los valores africanos y afrodescendientes para promover nuestra herencia cultural.",
+      "c2": "Explora la riqueza de la cultura africana y afrodescendiente a través de nuestros programas culturales.",
+      "c3": "Descubre la artesanía, la gastronomía y los productos auténticos del continente africano."
+    }
+  }
+}
