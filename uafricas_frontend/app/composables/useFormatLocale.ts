@@ -10,7 +10,7 @@
  * utiliser librement dans le template : elles sont réactives à la langue.
  */
 import { useI18n } from 'vue-i18n'
-import { enGB, fr } from 'date-fns/locale'
+import { enGB, es, fr, pt } from 'date-fns/locale'
 import type { Locale } from 'date-fns'
 import { ancienneteDepuis } from '~/utils/dates'
 
@@ -19,11 +19,13 @@ export type DateEntree = Date | string | number | null | undefined
 /**
  * Étiquette `Intl` d'une langue de l'interface. `fr` → `fr-FR` (rendu
  * identique à l'existant), `en` → `en-GB` (jour/mois/année, usage dominant
- * sur le continent) ; toute autre langue passe telle quelle à `Intl`.
+ * sur le continent), `pt` → `pt-PT` (norme européenne/africaine, comme les
+ * textes ; `pt` seul vaut `pt-BR` pour `Intl`) ; toute autre langue passe
+ * telle quelle à `Intl`.
  */
-const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB' }
+const ETIQUETTES_INTL: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', pt: 'pt-PT' }
 /** Locales date-fns embarquées ; les autres langues n'en ont pas (`undefined`). */
-const LOCALES_DATE_FNS: Record<string, Locale> = { fr, en: enGB }
+const LOCALES_DATE_FNS: Record<string, Locale> = { fr, en: enGB, es, pt }
 
 function enDate(valeur: DateEntree): Date | null {
   if (valeur === null || valeur === undefined || valeur === '') return null

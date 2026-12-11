@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: centros culturais africanos e afrodescendentes · AfricanS",
+    "meta_description": "Descubra os centros culturais africanos e afrodescendentes em todo o mundo. Eventos, programações e atividades culturais.",
+    "aide": "O que é a Africa-culture?",
+    "intro": "Os centros culturais africanos e afrodescendentes (CCAD) valorizam os valores e as boas práticas comuns aos povos originários ou descendentes de África. Acolhem exposições, espetáculos e encontros interculturais, em África e fora dela.",
+    "erreur_chargement": "Não foi possível carregar os centros culturais",
+    "aucune_correspondance": "Nenhum centro corresponde à sua pesquisa",
+    "aucun_centre": "Ainda não há centros culturais",
+    "effacer_recherche": "Limpar a pesquisa",
+    "recherche_placeholder": "Centro, cidade…",
+    "statistiques": "Estatísticas",
+    "stat_centres": "Centros",
+    "stat_internationaux": "Internacionais",
+    "stat_programmations": "Programações"
+  },
+  "familles": {
+    "locaux": "Centros culturais locais"
+  },
+  "erreurs": {
+    "chargement_centres": "Erro ao carregar os centros culturais",
+    "centre_introuvable": "Centro cultural não encontrado",
+    "programmation_introuvable": "Programação não encontrada",
+    "inscription": "Erro na inscrição",
+    "desinscription": "Erro ao cancelar a inscrição",
+    "reseau": "Erro de rede"
+  },
+  "modes": {
+    "presentiel": "Exposição presencial",
+    "en_ligne": "Online",
+    "hybride": "Híbrido"
+  },
+  "decouverte": {
+    "sous_titre": "Os centros culturais africanos e afrodescendentes",
+    "intro": "Os {centres} (CCAD) valorizam os valores e as boas práticas comuns aos povos originários ou descendentes de África. Instalados sob a coordenação da AfricanS em função do interesse e da população-alvo, existem {partout} e desenvolvem as suas atividades tanto online como presencialmente.",
+    "intro_centres": "centros culturais africanos e afrodescendentes",
+    "intro_partout": "tanto em África como fora dela",
+    "ce_qu_un_centre_porte": "O que um centro promove",
+    "deux_familles": "Duas famílias de centros",
+    "objectif_titre": "O nosso objetivo",
+    "objectif_texte": "Fazer brilhar a cultura africana e afrodescendente, valorizar as alianças entre comunidades e transmitir às gerações seguintes as línguas e as boas práticas oriundas do continente.",
+    "rayonnement_titre": "Projeção cultural",
+    "rayonnement_texte": "Dar a conhecer a cultura africana e afrodescendente onde o centro está instalado.",
+    "reseautage_titre": "Networking",
+    "reseautage_texte": "Pôr em contacto as comunidades entre territórios e entre grupos étnicos.",
+    "alliances_titre": "Alianças interétnicas",
+    "alliances_texte": "Valorizar as alianças que unem os povos, em vez do que os separa.",
+    "artistes_titre": "Promoção de artistas",
+    "artistes_texte": "Destacar os artistas que perpetuam as tradições visadas pelo centro.",
+    "langues_titre": "Transmissão das línguas",
+    "langues_texte": "Reforçar as capacidades das crianças e dos adultos em línguas africanas e afrodescendentes.",
+    "pratiques_titre": "Boas práticas",
+    "pratiques_texte": "Promover as práticas de origem africana sobre os desafios globais: ambiente, governação, educação."
+  },
+  "notifications": {
+    "titre": "Subscrever as notificações",
+    "prioritaires": "Receber as notificações prioritárias",
+    "toutes": "Receber todas as notificações"
+  },
+  "creer_programmation": {
+    "titre": "Adicionar uma programação",
+    "selectionner_type": "Selecionar um tipo",
+    "erreur_obligatoires": "Preencha todos os campos obrigatórios",
+    "titre_placeholder": "Título da programação *",
+    "adresse_placeholder": "Morada *",
+    "url_couverture": "URL da imagem de capa (opcional)",
+    "type": "Tipo:",
+    "date_debut": "Data e hora de início *",
+    "date_fin": "Data e hora de fim *",
+    "soumettre": "Submeter"
+  },
+  "carousel": {
+    "alt": "Cultura africana"
+  },
+  "carte": {
+    "decouvrir": "Descobrir"
+  },
+  "hero": {
+    "titre": "Centros culturais africanos e afrodescendentes",
+    "total": "Total: {n}",
+    "intro": "Os centros culturais africanos e afrodescendentes (CCAD) são uma inovação da Africans destinada a valorizar os valores e as boas práticas comuns aos povos originários ou descendentes de África. Estes centros são instalados sob a coordenação da Africans, tendo em conta o interesse e a população-alvo. Podem, portanto, ser instalados tanto em territórios de África como em territórios fora de África. Os centros culturais desenvolvem as seguintes atividades online ou presencialmente:",
+    "activite_rayonnement": "Projeção da cultura africana e afrodescendente",
+    "activite_reseautage": "Networking entre territórios, etnias, etc.",
+    "activite_alliances": "Valorização das alianças interétnicas",
+    "activite_artistes": "Promoção de artistas que destacam as tradições visadas",
+    "activite_langues": "Reforço das capacidades das crianças ou dos adultos em línguas africanas ou afrodescendentes",
+    "activite_pratiques": "Promoção das boas práticas de origem africana sobre os desafios globais (ambiente, governação, educação, etc.)."
+  },
+  "inscription": {
+    "titre": "Inscrever-se na programação",
+    "erreur_nom_prenom": "O apelido e o nome próprio são obrigatórios.",
+    "erreur_champs": "Indique o território, o local de residência e o título.",
+    "nom": "Apelido",
+    "prenom": "Nome próprio",
+    "selectionnez_territoire": "Selecione um território",
+    "lieu_residence": "Local de residência",
+    "lieu_residence_placeholder": "Cidade, bairro…",
+    "titre_placeholder": "Função, profissão, título…",
+    "confirmer": "Confirmar a inscrição"
+  },
+  "detail": {
+    "equipe": "Equipa",
+    "a_venir": "{compte} evento futuro | {compte} eventos futuros",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "Centro cultural: Africa-culture · AfricanS",
+    "meta_description": "{nom}: nenhum evento programado. | {nom}: {n} evento programado. | {nom}: {n} eventos programados.",
+    "meta_description_defaut": "Centro cultural africano e afrodescendente",
+    "centre_culturel": "Centro cultural",
+    "centre": "Centro",
+    "s_inscrire_centre": "Inscrever-se neste Centro",
+    "introuvable": "Centro não encontrado",
+    "retour_liste": "Voltar à lista",
+    "inscription_fermee": "A inscrição no centro ainda não está aberta.",
+    "inscription_fermee_texte": "As suas preferências não foram guardadas. Entretanto, pode inscrever-se em cada programação individualmente a partir da respetiva ficha.",
+    "programmation": "Programação",
+    "aucune_programmation": "Ainda não há programações",
+    "localisation": "Localização",
+    "adresse_non_renseignee": "Morada não indicada",
+    "voir_carte": "Ver no mapa"
+  },
+  "programmation": {
+    "lieu_non_precise": "Local não especificado",
+    "introuvable": "Programação não encontrada",
+    "introuvable_texte": "Esta programação não existe ou foi retirada.",
+    "retour_centre": "Voltar ao centro",
+    "infos_pratiques": "Informações práticas",
+    "dates": "Datas",
+    "horaire": "Horário",
+    "type": "Tipo",
+    "lien_participation": "Ligação de participação",
+    "tous_centres": "Todos os centros",
+    "inscription": "Inscrição",
+    "places_restantes": "{nombre} lugar restante de {total} | {nombre} lugar restante de {total} | {nombre} lugares restantes de {total}",
+    "annuler_inscription": "Cancelar a minha inscrição",
+    "complet": "Esgotado",
+    "connectez_vous": "Inicie sessão para se inscrever nesta programação.",
+    "le_centre": "O centro",
+    "voir_programmation": "Ver a sua programação",
+    "inscription_annulee": "A sua inscrição foi cancelada.",
+    "inscription_confirmee": "Inscrição confirmada. Até breve!",
+    "inscription_impossible": "Inscrição impossível (programação esgotada ou erro).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Programação – AfricanS",
+    "meta_description_defaut": "Detalhes da programação cultural"
+  }
+}

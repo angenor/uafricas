@@ -1,0 +1,278 @@
+{
+  "categories": {
+    "tout": "Todas as categorias",
+    "agriculture": "Agricultura",
+    "informatique": "Informática",
+    "immobilier": "Imobiliário",
+    "voitures": "Automóveis",
+    "electronique": "Eletrónica",
+    "formation": "Formação"
+  },
+  "types": {
+    "vente": "Venda",
+    "troc": "Troca",
+    "don": "Doação",
+    "association": "Associação",
+    "opportunite": "Oportunidade",
+    "opportunite_investissement": "Oportunidade de investimento"
+  },
+  "devises": {
+    "xof": "Franco CFA",
+    "eur": "Euro",
+    "ngn": "Naira",
+    "usd": "Dólar americano"
+  },
+  "conditions": {
+    "neuf": "Novo",
+    "occasion": "Usado",
+    "reconditionne": "Recondicionado",
+    "non_applicable": "Não aplicável"
+  },
+  "prix": {
+    "gratuit": "Gratuito"
+  },
+  "erreurs": {
+    "chargement_annonces": "Erro ao carregar os anúncios",
+    "reseau": "Erro de rede",
+    "annonce_introuvable": "Anúncio não encontrado",
+    "creation_impossible": "Criação impossível",
+    "publication": "Erro na publicação",
+    "envoi_impossible": "Envio impossível",
+    "contact_auteur": "Não foi possível contactar o autor",
+    "chargement_impossible": "Carregamento impossível",
+    "chargement_mes_annonces": "Erro ao carregar os seus anúncios",
+    "modification_impossible": "Modificação impossível",
+    "modification": "Erro na modificação",
+    "action_impossible": "Ação impossível",
+    "conclure": "Não foi possível marcar como concluído",
+    "suppression_impossible": "Eliminação impossível",
+    "supprimer": "Não foi possível eliminar",
+    "retirer_photo": "Não foi possível remover a fotografia",
+    "ajouter_favori": "Não foi possível adicionar aos favoritos",
+    "retirer_favori": "Não foi possível remover dos favoritos",
+    "chargement_favoris": "Erro ao carregar os favoritos"
+  },
+  "carte": {
+    "quantite_min": "Mín. {n} unidades"
+  },
+  "fil": {
+    "publie": "Publicado {quand}",
+    "bandeau": "{type} no Afromarket",
+    "voir_annonce": "Ver o anúncio",
+    "un_membre": "Um membro",
+    "action": "publicou um anúncio",
+    "sans_contrepartie": "Sem contrapartida financeira"
+  },
+  "favori": {
+    "retirer": "Remover dos favoritos",
+    "ajouter": "Adicionar aos favoritos",
+    "en_favori": "Nos favoritos"
+  },
+  "filtres": {
+    "titre": "Filtros",
+    "type_echange": "Tipo de troca",
+    "fourchette_prix_fcfa": "Intervalo de preço (FCFA)",
+    "min": "Mín.",
+    "max": "Máx.",
+    "trier_par": "Ordenar por",
+    "tri_recent": "Mais recente",
+    "tri_prix_asc": "Preço crescente",
+    "tri_prix_desc": "Preço decrescente",
+    "reinitialiser": "Repor os filtros"
+  },
+  "hero": {
+    "titre_debut": "Mercado",
+    "titre_fin": "Africano",
+    "sous_titre": "Descubra tesouros de toda a África. Compre, venda, troque.",
+    "recherche_placeholder": "Procurar um anúncio...",
+    "publier": "Publicar um anúncio",
+    "annonces": "Anúncios"
+  },
+  "decouverte": {
+    "sous_titre": "O mercado de África e das suas diásporas"
+  },
+  "presentation": {
+    "titre": "Mercado africano",
+    "sous_titre": "O mercado colaborativo de África e da sua diáspora",
+    "intro_nom": "O Mercado africano",
+    "intro": "{nom} é um mercado em linha onde África, a sua diáspora e as comunidades afrodescendentes {actions}. Ao ligar diretamente produtores, PME e compradores, dinamiza o comércio dentro do continente e com o resto do mundo, e dá destaque aos produtos, aos saberes e às marcas da nossa terra.",
+    "intro_actions": "compram, vendem, trocam e entreajudam-se",
+    "ce_que_vous_pouvez_faire": "O que pode fazer aqui",
+    "fonctionnalites": {
+      "vendre": {
+        "titre": "Vender produtos e serviços",
+        "texte": "Dê destaque ao que fabrica ou propõe e chegue a toda a comunidade."
+      },
+      "echanger": {
+        "titre": "Trocar e permutar",
+        "texte": "Troque bens entre membros, sem ter necessariamente de recorrer ao dinheiro."
+      },
+      "donner": {
+        "titre": "Dar e receber",
+        "texte": "Ofereça bens ou recursos, ou encontre a ajuda de que precisa."
+      },
+      "opportunites": {
+        "titre": "Aproveitar oportunidades",
+        "texte": "Identifique negócios e estabeleça parcerias em todo o continente."
+      }
+    },
+    "outils_titre": "As ferramentas à sua disposição",
+    "outils": {
+      "marche_dedie": "Mercado dedicado",
+      "catalogue": "Catálogo de produtos detalhado",
+      "messagerie": "Mensagens integradas"
+    },
+    "objectif_titre": "O nosso objetivo",
+    "objectif_texte": "Fazer crescer o comércio entre África e a sua diáspora, valorizar os saberes do continente e apoiar as PME e os empreendedores locais.",
+    "compris": "Compreendi"
+  },
+  "form": {
+    "type_annonce": "Tipo de anúncio",
+    "titre_placeholder": "Ex.: Bicicleta todo-o-terreno em bom estado",
+    "description_placeholder": "Descreva o artigo, o seu estado, os detalhes úteis…",
+    "categorie": "Categoria",
+    "choisir_categorie": "Escolher uma categoria",
+    "etat_article": "Estado do artigo",
+    "secteur": "Setor de atividade",
+    "facultatif": "opcional",
+    "aucun_secteur": "Nenhum setor",
+    "secteur_autre": "Outro (especificar)…",
+    "preciser_secteur": "Especificar o setor",
+    "secteur_placeholder": "Ex.: Minas, Turismo…",
+    "prix": "Preço",
+    "devise": "Moeda",
+    "prix_negociable": "Preço negociável",
+    "ville": "Cidade",
+    "ville_placeholder": "Ex.: Dakar",
+    "adresse_facultative": "Morada (opcional)",
+    "adresse_placeholder": "Bairro, ponto de referência…",
+    "quantite": "Quantidade disponível",
+    "territoires_cibles": "Territórios visados",
+    "afrique": "África",
+    "hors_afrique": "Fora de África",
+    "tout_deselectionner": "Desmarcar tudo",
+    "toute_afrique": "Toda a África",
+    "tout_hors_afrique": "Todo o exterior de África",
+    "photos_actuelles": "Fotografias atuais",
+    "principale": "Principal",
+    "ajouter_photos": "Adicionar fotografias",
+    "photos": "Fotografias",
+    "photos_aide": "(JPEG/PNG/WebP, máx. 3 MB, {n} no total)",
+    "apercu": "pré-visualização",
+    "publiez_en_tant_que": "Publica como",
+    "nom_propre": "Em nome próprio",
+    "nom_propre_aide": "Contacto revelado a pedido",
+    "entreprise": "Em nome de uma empresa",
+    "entreprise_aide": "Contactos apresentados publicamente",
+    "nom_entreprise": "Nome da empresa",
+    "nom_entreprise_placeholder": "Ex.: Sahel Distribution SARL",
+    "telephone": "Telefone",
+    "email": "E-mail",
+    "email_placeholder": "contacto{'@'}empresa.com",
+    "adresse": "Morada",
+    "adresse_entreprise_placeholder": "Morada da empresa",
+    "site_web": "Sítio web ou página de rede social",
+    "etapes": {
+      "annonce": "O anúncio",
+      "prix_lieu": "Preço e local",
+      "photos": "Fotografias",
+      "vous": "Os seus dados"
+    },
+    "erreurs": {
+      "format": "Formato não autorizado: {nom} (apenas JPEG, PNG ou WebP).",
+      "taille": "Fotografia demasiado grande: {nom} (máx. 3 MB).",
+      "max_photos": "Máximo de {n} fotografias por anúncio.",
+      "retirer_photo": "Não foi possível remover a fotografia.",
+      "titre_court": "O título deve ter pelo menos 3 caracteres.",
+      "description_courte": "A descrição deve ter pelo menos 10 caracteres.",
+      "categorie": "Escolha uma categoria.",
+      "prix": "É necessário um preço superior a 0 para uma venda.",
+      "photo_requise": "É necessária pelo menos uma fotografia.",
+      "nom_entreprise": "O nome da empresa é obrigatório.",
+      "lien": "A ligação deve começar por http:// ou https://.",
+      "generique": "Ocorreu um erro."
+    }
+  },
+  "pagination": "Página {page} / {total}",
+  "modale_sous_titre": "Venda, troca, doação ou oportunidade de investimento",
+  "etats": {
+    "publiee": "Publicado",
+    "conclue": "Concluído",
+    "suspendue": "Suspenso",
+    "expiree": "Expirado",
+    "brouillon": "Rascunho",
+    "en_attente": "Pendente",
+    "supprimee": "Eliminado"
+  },
+  "favoris": {
+    "titre": "Os meus favoritos",
+    "sous_titre": "Os anúncios do Afromarket que guardou.",
+    "vide_titre": "Nenhum favorito",
+    "vide_texte": "Percorra o mercado e adicione anúncios aos seus favoritos.",
+    "explorer": "Explorar o mercado",
+    "titre_page": "Os meus favoritos - Mercado Africano - AfricanS"
+  },
+  "mes_annonces": {
+    "titre": "Os meus anúncios",
+    "sous_titre": "Gira os seus anúncios: modificar, marcar como concluído ou eliminar.",
+    "vide_titre": "Nenhum anúncio",
+    "vide_texte": "Publique o seu primeiro anúncio no Mercado Africano.",
+    "marquer_conclue": "Marcar como concluído",
+    "modifier_titre": "Modificar o anúncio",
+    "titre_page": "Os meus anúncios - Mercado Africano - AfricanS",
+    "confirmer_conclure": "Marcar este anúncio como concluído? Deixará de estar visível publicamente.",
+    "confirmer_supprimer": "Eliminar definitivamente este anúncio?"
+  },
+  "index": {
+    "titre_page": "Afromarket: Mercado pan-africano | AfricanS",
+    "meta_description": "Anúncios de venda, troca e doações em toda a África: agricultura, informática, imobiliário e mais.",
+    "tri_recentes": "Os mais recentes",
+    "sous_titre": "Comprar, vender, trocar e entreajudar-se em todo o continente",
+    "aide": "O que é o Afromarket?",
+    "rechercher": "Procurar um anúncio",
+    "recherche_placeholder": "Produto, serviço, palavra-chave…",
+    "annonces_mot": "anúncio | anúncio | anúncios",
+    "filtres_actifs": "nenhum filtro | {n} filtro | {n} filtros",
+    "erreur_chargement": "Não foi possível carregar os anúncios",
+    "page_precedente": "Página anterior",
+    "page_suivante": "Página seguinte",
+    "vide_titre": "Nenhum anúncio encontrado",
+    "vide_texte": "Experimente alterar os filtros ou publique o primeiro anúncio.",
+    "fourchette_prix": "Intervalo de preço",
+    "mon_espace": "O meu espaço"
+  },
+  "detail": {
+    "annonce": "Anúncio",
+    "introuvable": "Anúncio não encontrado",
+    "introuvable_texte": "Talvez tenha sido retirado pelo autor.",
+    "retour": "Voltar aos anúncios",
+    "publie_le": "Publicado em {date}",
+    "quantite_min": "Quantidade mínima: {n} unidades",
+    "coordonnees": "Contactos do anunciante",
+    "site_web": "Sítio web / rede social",
+    "annonceur": "Anunciante",
+    "actions": "Ações",
+    "votre_annonce": "Este é o seu anúncio.",
+    "gerer": "Gerir os meus anúncios",
+    "contacter_auteur": "Contactar o autor",
+    "connexion_requise": "Inicie sessão para contactar o autor deste anúncio.",
+    "contacter_annonceur": "Contactar o anunciante",
+    "votre_message": "A sua mensagem",
+    "message_placeholder": "Olá, tenho interesse no seu anúncio…",
+    "non_specifie": "Não especificado",
+    "message_requis": "Escreva uma mensagem.",
+    "erreur_contact": "Não foi possível contactar o autor.",
+    "titre_page": "{titre} - Mercado Africano - AfricanS",
+    "badges": {
+      "telephone": "Telefone",
+      "telephone_valide": "Número de telefone validado por OTP",
+      "telephone_invalide": "Número de telefone não validado",
+      "identite": "Identidade",
+      "identite_valide": "Documento de identidade verificado",
+      "identite_invalide": "Documento de identidade não verificado",
+      "compte": "Conta validada",
+      "compte_valide": "Conta validada pela administração",
+      "compte_invalide": "Conta não validada pela administração"
+    }
+  }
+}

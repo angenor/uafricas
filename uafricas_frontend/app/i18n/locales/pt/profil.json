@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Especialista",
+    "biblio": "Biblioteca humana"
+  },
+  "champ": {
+    "non_renseigne": "Não indicado"
+  },
+  "partager": {
+    "titre": "Partilhar este perfil",
+    "succes": "Este perfil aparece agora na página Publicações.",
+    "texte": "Está a partilhar o perfil de {nom} no mural comunitário."
+  },
+  "signaler": {
+    "titre": "Denunciar este perfil",
+    "texte": "Está a denunciar o perfil de {nom} à equipa de moderação.",
+    "motifs": {
+      "faux_profil": "Perfil falso",
+      "arnaque": "Burla / fraude",
+      "usurpation": "Usurpação de identidade",
+      "harcelement": "Assédio",
+      "contenu_abusif": "Conteúdo abusivo ou impróprio",
+      "autre": "Outro"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Diretório de membros | AfricanS",
+    "description_page": "Descubra todos os membros registados na plataforma AfricanS.",
+    "titre": "Comunidade",
+    "sous_titre": "Especialistas, bibliotecas humanas e apaixonados pelo desenvolvimento sustentável africano",
+    "types": {
+      "tous": "Todos os membros",
+      "experts": "Especialistas",
+      "biblio": "Bibliotecas humanas"
+    },
+    "membres_inscrits": "nenhum membro registado | {n} membro registado | {n} membros registados",
+    "mon_profil": "O meu perfil",
+    "afficher_plus": "Mostrar mais membros",
+    "tout_vu": "Já viu o membro. | Já viu o membro. | Já viu os {n} membros.",
+    "affiches_sur": "nenhum membro apresentado de {total}. | {n} membro apresentado de {total}. | {n} membros apresentados de {total}.",
+    "vide_aucun": "Ainda não há membros registados",
+    "vide_filtre": "Nenhum membro corresponde aos seus critérios",
+    "recherche_placeholder": "Nome, função, cidade…",
+    "filtres": "Filtros",
+    "statistiques": "Estatísticas",
+    "stat_membres": "Membros",
+    "stat_affiches": "Apresentados"
+  },
+  "fiche": {
+    "erreur_partage": "Erro ao partilhar. Tente novamente.",
+    "deja_signale": "Já tinha denunciado este perfil.",
+    "signalement_pris": "Obrigado, a sua denúncia foi registada.",
+    "erreur_signalement": "Erro ao denunciar. Tente novamente.",
+    "onglets": {
+      "apropos": "Sobre",
+      "expertise": "Especialidade"
+    },
+    "titre_page_defaut": "Perfil | AfricanS",
+    "profil": "Perfil",
+    "modifier_mon_profil": "Editar o meu perfil",
+    "introuvable": "Perfil não encontrado",
+    "introuvable_texte": "Este perfil não existe ou não é visível publicamente.",
+    "retour_annuaire": "Voltar ao diretório",
+    "membre_depuis": "Membro desde {date}",
+    "bio_vide_moi": "Ainda não preencheu a sua biografia.",
+    "bio_vide": "Nenhuma biografia disponível.",
+    "completer": "Completar o meu perfil",
+    "domaines_expertise": "Áreas de especialidade",
+    "profil_expert": "Perfil de especialista",
+    "domaine": "Área",
+    "experience": "Experiência",
+    "annees": "{n} ano | {n} ano | {n} anos",
+    "biographie": "Biografia",
+    "situation_pro": "Situação profissional",
+    "portfolio": "Portefólio",
+    "apercu_moi": "Esta é a sua ficha tal como os outros membros a veem.",
+    "entrer_contact": "Entrar em contacto",
+    "envoyer_message": "Enviar uma mensagem",
+    "proposer_rdv": "Propor uma reunião",
+    "connexion_pour_echanger": "Inicie sessão para comunicar com este membro.",
+    "amis_requis": "Têm de ser amigos para enviar uma mensagem.",
+    "actions": "Ações",
+    "profil_signale": "Perfil denunciado"
+  },
+  "compte": {
+    "erreur_chargement": "Erro ao carregar o perfil",
+    "erreur_reseau": "Erro de rede",
+    "erreur_modification": "Erro ao editar o perfil",
+    "profil_modifie": "Perfil editado com sucesso",
+    "erreur_photo": "Erro ao enviar a fotografia",
+    "photo_modifiee": "Fotografia atualizada com sucesso",
+    "erreur_mot_de_passe": "Erro ao alterar a palavra-passe",
+    "mot_de_passe_modifie": "Palavra-passe alterada com sucesso"
+  }
+}

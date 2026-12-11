@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Publicado por",
+    "explication_proverbe": "Explicación del proverbio",
+    "explication_citation": "Explicación de la cita",
+    "bonne_pratique": "Buena práctica",
+    "histoire": "Historia",
+    "il_y_a_minutes": "hace {n} min"
+  },
+  "commentaires": {
+    "placeholder": "Comparte tu reflexión...",
+    "respect": "Sé respetuoso en tus intercambios",
+    "jaime_compte": "Me gusta ({n})",
+    "vide_titre": "Aún no hay comentarios.",
+    "vide_texte": "¡Sé el primero en compartir tu opinión!"
+  },
+  "filtres": {
+    "titre": "Menú de navegación",
+    "sous_titre": "Filtra y organiza tus contenidos",
+    "rapides": "Filtros rápidos",
+    "avancee": "Búsqueda avanzada",
+    "territoire": "Territorio:",
+    "territoire_choisir": "Elegir un territorio",
+    "ethnie": "Grupo étnico:",
+    "ethnie_choisir": "Elegir una etnia",
+    "categorie": "Categoría:",
+    "appliquer": "Aplicar los filtros",
+    "mes_publications": "Mis publicaciones",
+    "bonnes_pratiques": "Buenas prácticas",
+    "citations": "Citas",
+    "proverbes_adages": "Proverbios/Refranes",
+    "histoire": "Historia"
+  },
+  "types": {
+    "tous": "Todos los tipos",
+    "proverbes": "Proverbios",
+    "citations": "Citas",
+    "bonnes_pratiques": "Buenas prácticas",
+    "histoires": "Historias"
+  }
+}
