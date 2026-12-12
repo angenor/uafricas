@@ -46,6 +46,8 @@ const selectedZone = ref<'afrique' | 'hors_afrique' | 'tout'>('tout')
 const selectedProfile = ref('')
 /** Spécialité choisie dans les filtres ('' = toutes). */
 const selectedSpecialty = ref('')
+/** Lien avec l'Afrique ('' = tous). */
+const selectedLien = ref('')
 /** Spécialités réellement déclarées par les experts (chargées au montage). */
 const specialites = ref<string[]>([])
 const sortOrder = ref<'recent' | 'experience' | 'rating'>('recent')
@@ -71,6 +73,7 @@ const chargerExperts = async () => {
       ? selectedProfile.value
       : undefined,
     specialite: selectedSpecialty.value || undefined,
+    lien: selectedLien.value || undefined,
     tri: sortOrder.value,
     page: currentPage.value,
     par_page: parPage,
@@ -112,6 +115,7 @@ const resetFilters = () => {
   selectedZone.value = 'tout'
   selectedProfile.value = ''
   selectedSpecialty.value = ''
+  selectedLien.value = ''
   searchTerm.value = ''
   currentPage.value = 1
 }
@@ -144,7 +148,7 @@ const contactExpert = (expert: ExpertAPI) => {
 }
 
 // Recharger quand les filtres changent (retour page 1 + appel API)
-watch([categorySelected, selectedCountry, selectedZone, selectedProfile, selectedSpecialty, sortOrder], () => {
+watch([categorySelected, selectedCountry, selectedZone, selectedProfile, selectedSpecialty, selectedLien, sortOrder], () => {
   currentPage.value = 1
   chargerExperts()
 })
@@ -298,6 +302,7 @@ onMounted(async () => {
         v-model:selected-country="selectedCountry"
         v-model:selected-specialty="selectedSpecialty"
         v-model:zone="selectedZone"
+        v-model:lien="selectedLien"
         :selected-profile="selectedProfile"
         :specialites="specialites"
         @filtrer-profil="filterByProfile"

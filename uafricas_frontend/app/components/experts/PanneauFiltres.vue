@@ -43,6 +43,18 @@
         </select>
       </label>
 
+      <!-- Lien avec l'Afrique : résident, diaspora, afro-descendant, ami -->
+      <label class="flex flex-col gap-2">
+        <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Lien avec l'Afrique</span>
+        <select
+          v-model="lien"
+          class="h-10 w-full rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+        >
+          <option value="">Tous les profils</option>
+          <option v-for="l in LIENS_AFRIQUE" :key="l.valeur" :value="l.valeur">{{ l.libelle }}</option>
+        </select>
+      </label>
+
       <!-- Situation professionnelle -->
       <div class="flex flex-col gap-2">
         <p class="text-[12px]/[1.4] font-bold text-af-atone uppercase">Situation</p>
@@ -66,6 +78,7 @@
 
 <script setup lang="ts">
 import { PROFILS_PROFESSIONNELS as PROFILS, PAYS_AFRIQUE, PAYS_HORS_AFRIQUE } from '~/composables/useExperts'
+import { LIENS_AFRIQUE } from '~/utils/lienAfrique'
 
 /**
  * Filtres de Diapertise, portés dans le rail du gabarit.
@@ -98,6 +111,7 @@ const ZONES = [
 type ZoneTerritoire = (typeof ZONES)[number]['valeur']
 
 const zone = defineModel<ZoneTerritoire>('zone', { default: 'tout' })
+const lien = defineModel<string>('lien', { default: '' })
 
 /** Icônes FontAwesome par situation (les constantes portent la syntaxe v5). */
 const ICONES: Record<string, string> = {

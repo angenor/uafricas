@@ -27,7 +27,9 @@ pub const EXPERT_COLONNES: &str =
      e.updated_at AS expertise_updated_at,
      u.nom, u.prenom, u.email, u.photo_url, u.ville,
      u.created_at AS date_inscription,
-     p.nom AS pays_nom";
+     p.nom AS pays_nom,
+     u.lien_afrique,
+     (SELECT pn.nom FROM shared.pays pn WHERE pn.id = u.pays_naissance_id) AS pays_naissance_nom";
 
 // ────────────────────────────────────────────────────────────────
 // Row brute depuis la BDD
@@ -62,6 +64,9 @@ pub struct ExpertRow {
     pub date_inscription: DateTime<Utc>,
     // Champs du JOIN shared.pays
     pub pays_nom: Option<String>,
+    // Lien avec l'Afrique (migration 55)
+    pub lien_afrique: Option<String>,
+    pub pays_naissance_nom: Option<String>,
 }
 
 // ────────────────────────────────────────────────────────────────
@@ -113,6 +118,12 @@ pub struct ExpertResponse {
     pub date_inscription: DateTime<Utc>,
     #[serde(rename = "dateDerniereMiseAJour")]
     pub date_derniere_mise_a_jour: DateTime<Utc>,
+    /// `resident_afrique`, `diaspora`, `afrodescendant`, `ami_afrique` ; absent si non renseigné
+    #[serde(rename = "lienAfrique", skip_serializing_if = "Option::is_none")]
+    pub lien_afrique: Option<String>,
+    /// Pays de naissance, servi pour l'afro-descendant seulement
+    #[serde(rename = "paysNaissance", skip_serializing_if = "Option::is_none")]
+    pub pays_naissance: Option<String>,
 }
 
 /// Reponse paginee pour la liste des experts
@@ -137,6 +148,8 @@ pub struct ExpertQueryParams {
     /// Zone géographique du territoire d'origine : `afrique` ou `hors_afrique`.
     /// Toute autre valeur (`tout`, absente) n'applique aucun filtre de zone.
     pub zone: Option<String>,
+    /// Lien avec l'Afrique : `resident_afrique`, `diaspora`, `afrodescendant`, `ami_afrique`.
+    pub lien: Option<String>,
     pub tri: Option<String>,
     pub page: Option<i64>,
     pub par_page: Option<i64>,
@@ -353,6 +366,12 @@ impl ExpertRow {
             situation_professionnelle: self.situations_professionnelles.clone(),
             date_inscription: self.date_inscription,
             date_derniere_mise_a_jour: self.expertise_updated_at,
+            lien_afrique: self.lien_afrique.clone(),
+            pays_naissance: if self.lien_afrique.as_deref() == Some("afrodescendant") {
+                self.pays_naissance_nom.clone()
+            } else {
+                None
+            },
         }
     }
 }

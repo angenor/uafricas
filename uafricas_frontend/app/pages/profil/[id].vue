@@ -6,6 +6,7 @@ import type { MembreAPI } from '~/composables/useMembres'
 import type { EtatRelation, MembreLightAPI } from '~/composables/useAmis'
 import type { BadgeObtenu } from '~/composables/useEngagement'
 import { useUserStore } from '~/stores/user'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 definePageMeta({ layout: false })
 
@@ -146,6 +147,8 @@ const profil = computed(() => {
       pays: membre.value.pays || biblio.value?.pays || expert.value?.pays || null,
       ville: membre.value.ville || biblio.value?.ville || expert.value?.ville || null,
       dateInscription: membre.value.dateInscription,
+      lienAfrique: membre.value.lienAfrique ?? expert.value?.lienAfrique ?? null,
+      paysNaissance: membre.value.paysNaissance ?? expert.value?.paysNaissance ?? null,
     }
   }
   // Fallback si l'endpoint membre echoue mais biblio/expert disponible
@@ -159,6 +162,8 @@ const profil = computed(() => {
       pays: biblio.value.pays,
       ville: biblio.value.ville,
       dateInscription: biblio.value.dateInscription,
+      lienAfrique: null,
+      paysNaissance: null,
     }
   }
   if (expert.value) {
@@ -171,6 +176,8 @@ const profil = computed(() => {
       pays: expert.value.pays,
       ville: expert.value.ville,
       dateInscription: expert.value.dateInscription,
+      lienAfrique: expert.value.lienAfrique ?? null,
+      paysNaissance: expert.value.paysNaissance ?? null,
     }
   }
   return null
@@ -338,6 +345,10 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             <span v-if="profil.ville || profil.pays" class="flex items-center gap-1.5">
               <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-chocolat" />
               {{ [profil.ville, profil.pays].filter(Boolean).join(', ') }}
+            </span>
+            <span v-if="libelleLienAfrique(profil.lienAfrique)" class="flex items-center gap-1.5">
+              <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-af-chocolat" />
+              {{ libelleLienAfrique(profil.lienAfrique) }}<template v-if="profil.paysNaissance"> (naissance : {{ profil.paysNaissance }})</template>
             </span>
             <span v-if="dateInscriptionFormatee" class="flex items-center gap-1.5 text-af-atone">
               <font-awesome-icon icon="fa-solid fa-calendar" />

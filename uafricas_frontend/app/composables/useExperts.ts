@@ -37,6 +37,10 @@ export interface ExpertAPI {
   situationProfessionnelle: string[]
   dateInscription: string
   dateDerniereMiseAJour: string
+  /** Lien avec l'Afrique (absent si non renseigné) */
+  lienAfrique?: string
+  /** Pays de naissance, servi pour l'afro-descendant seulement */
+  paysNaissance?: string
 }
 
 /** Reponse paginee */
@@ -68,6 +72,8 @@ export interface ExpertFiltres {
    * `tout` n'est PAS transmis à l'API : c'est l'absence de filtre côté serveur.
    */
   zone?: 'afrique' | 'hors_afrique' | 'tout'
+  /** Lien avec l'Afrique (`resident_afrique`, `diaspora`, `afrodescendant`, `ami_afrique`). */
+  lien?: string
   tri?: 'recent' | 'experience' | 'rating'
   page?: number
   par_page?: number
@@ -310,6 +316,7 @@ export const useExperts = () => {
       if (filtres.specialite && filtres.specialite !== 'toutes') params.set('specialite', filtres.specialite)
       // « Tout » = aucune restriction de zone : on n'envoie pas le paramètre.
       if (filtres.zone && filtres.zone !== 'tout') params.set('zone', filtres.zone)
+      if (filtres.lien) params.set('lien', filtres.lien)
       if (filtres.tri) params.set('tri', filtres.tri)
       if (filtres.page) params.set('page', String(filtres.page))
       if (filtres.par_page) params.set('par_page', String(filtres.par_page))

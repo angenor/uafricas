@@ -667,8 +667,13 @@ pub async fn modifier_profil(
         }
     }
 
-    // Valider le pays de residence si fourni (FK shared.pays)
-    if let Some(pays_id) = body.pays_residence_id {
+    // Valider les pays fournis (shared.pays)
+    for (pays, libelle) in [
+        (body.pays_residence_id, "Pays de résidence invalide"),
+        (body.pays_origine_id, "Pays d'origine invalide"),
+        (body.pays_naissance_id, "Pays de naissance invalide"),
+    ] {
+        let Some(pays_id) = pays else { continue };
         let pays_existe: bool = sqlx::query_scalar(
             "SELECT EXISTS(SELECT 1 FROM shared.pays WHERE id = $1)",
         )
@@ -676,8 +681,21 @@ pub async fn modifier_profil(
         .fetch_one(pool.get_ref())
         .await?;
         if !pays_existe {
+            return Err(ApiErreur::Validation(libelle.into()));
+        }
+    }
+
+    // Lien avec l'Afrique : l'afro-descendant dit où il est né (CHECK de la migration 55)
+    if let Some(ref lien) = body.lien_afrique {
+        if !LIENS_AFRIQUE.contains(&lien.as_str()) {
+            return Err(ApiErreur::Validation(format!(
+                "Lien avec l'Afrique invalide. Valeurs acceptées : {}",
+                LIENS_AFRIQUE.join(", ")
+            )));
+        }
+        if lien == "afrodescendant" && body.pays_naissance_id.is_none() {
             return Err(ApiErreur::Validation(
-                "Pays de residence invalide".into(),
+                "Indiquez votre pays de naissance.".into(),
             ));
         }
     }
@@ -736,6 +754,18 @@ pub async fn modifier_profil(
     }
     if body.pays_residence_id.is_some() {
         sets.push(format!("pays_residence_id = ${}", param_idx));
+        param_idx += 1;
+    }
+    if body.pays_origine_id.is_some() {
+        sets.push(format!("pays_origine_id = ${}", param_idx));
+        param_idx += 1;
+    }
+    if body.lien_afrique.is_some() {
+        sets.push(format!("lien_afrique = ${}", param_idx));
+        param_idx += 1;
+    }
+    if body.pays_naissance_id.is_some() {
+        sets.push(format!("pays_naissance_id = ${}", param_idx));
         // param_idx += 1; -- dernier champ
     }
 
@@ -783,6 +813,15 @@ pub async fn modifier_profil(
         query = query.bind(langue.as_str());
     }
     if let Some(ref pays_id) = body.pays_residence_id {
+        query = query.bind(pays_id);
+    }
+    if let Some(ref pays_id) = body.pays_origine_id {
+        query = query.bind(pays_id);
+    }
+    if let Some(ref lien) = body.lien_afrique {
+        query = query.bind(lien.as_str());
+    }
+    if let Some(ref pays_id) = body.pays_naissance_id {
         query = query.bind(pays_id);
     }
 

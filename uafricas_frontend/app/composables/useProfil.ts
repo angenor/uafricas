@@ -24,7 +24,11 @@ export interface Profil {
   ville: string | null
   biographie: string | null
   langue_preferee: string
+  pays_origine_id: string | null
   pays_residence_id: string | null
+  /** `resident_afrique`, `diaspora`, `afrodescendant`, `ami_afrique` ; null = non renseigné */
+  lien_afrique: string | null
+  pays_naissance_id: string | null
   etat: string
   email_verifie: boolean
   roles: string[]
@@ -45,6 +49,10 @@ export interface ModifierProfilForm {
   biographie?: string
   langue_preferee?: string
   pays_residence_id?: string
+  pays_origine_id?: string
+  /** Envoyé avec `pays_naissance_id` quand il vaut `afrodescendant` */
+  lien_afrique?: string
+  pays_naissance_id?: string
 }
 
 /** Donnees pour changer le mot de passe */

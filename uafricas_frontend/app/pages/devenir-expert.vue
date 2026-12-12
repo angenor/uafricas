@@ -129,6 +129,15 @@
             <option value="">Sélectionner</option>
             <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
           </AfricansChamp>
+
+          <AfricansChoixLienAfrique
+            v-model="form.lienAfrique"
+            v-model:pays-naissance="form.paysNaissanceId"
+            :liste-pays="listePays"
+            obligatoire
+            :erreur="erreurs.lienAfrique"
+            :erreur-pays-naissance="erreurs.paysNaissanceId"
+          />
         </template>
 
         <!-- ─── 2. Mon expertise ─── -->
@@ -377,7 +386,7 @@ const profilComposable = useProfil()
 const { creerCandidature, uploaderCV, obtenirMaCandidature } = useExperts()
 
 // ── Données de référence ──
-interface PaysOptionAPI { id: string, nom: string }
+interface PaysOptionAPI { id: string, nom: string, continent?: string }
 const listePays = ref<PaysOptionAPI[]>([])
 const domainesDisponibles = CATEGORIES_EXPERTISE.filter(d => d !== 'Tout')
 const situationsDisponibles = PROFILS_PROFESSIONNELS.filter(s => s.id !== 'tous')
@@ -397,6 +406,8 @@ const candidatureRefusee = ref<MaCandidatureAPI | null>(null)
 const form = reactive({
   fonction: '',
   paysId: '',
+  lienAfrique: '',
+  paysNaissanceId: '',
   domaine: '',
   domaineAutre: '',
   biographie: '',
@@ -505,6 +516,10 @@ function valider(): boolean {
 
   if (!form.fonction.trim()) erreurs.fonction = 'Votre fonction est requise.'
   if (!form.paysId) erreurs.paysId = 'Sélectionnez votre territoire de résidence.'
+  if (!form.lienAfrique) erreurs.lienAfrique = 'Dites-nous votre lien avec l\'Afrique.'
+  else if (form.lienAfrique === 'afrodescendant' && !form.paysNaissanceId) {
+    erreurs.paysNaissanceId = 'Indiquez votre pays de naissance.'
+  }
   if (!form.domaine) erreurs.domaine = 'Choisissez un domaine d\'expertise.'
   else if (form.domaine === DOMAINE_AUTRE && !form.domaineAutre.trim()) {
     erreurs.domaineAutre = 'Précisez votre domaine d\'expertise.'
@@ -528,7 +543,7 @@ function valider(): boolean {
 
 // ── Étapes ────────────────────────────────────────────────────────────────
 const ETAPES = [
-  { titre: 'Mon profil', icone: 'fa-solid fa-user', champs: ['fonction', 'paysId'] },
+  { titre: 'Mon profil', icone: 'fa-solid fa-user', champs: ['fonction', 'paysId', 'lienAfrique', 'paysNaissanceId'] },
   { titre: 'Mon expertise', icone: 'fa-solid fa-lightbulb', champs: ['domaine', 'domaineAutre', 'biographie'] },
   { titre: 'Mon parcours', icone: 'fa-solid fa-briefcase', champs: ['nbAnnees', 'situations'] },
   { titre: 'Mes références', icone: 'fa-solid fa-link', champs: ['portfolio', 'linkedin', 'cv'] },
@@ -599,10 +614,12 @@ async function soumettre() {
       await profilComposable.changerPhoto(photoFile.value)
     }
 
-    // 2. Profil de base (fonction + pays de résidence)
+    // 2. Profil de base (fonction, pays de résidence, lien avec l'Afrique)
     await profilComposable.modifierProfil({
       fonction: form.fonction.trim(),
       pays_residence_id: form.paysId,
+      lien_afrique: form.lienAfrique,
+      ...(form.lienAfrique === 'afrodescendant' ? { pays_naissance_id: form.paysNaissanceId } : {}),
     })
 
     // 3. CV (optionnel, PDF), uploadé avant la création de la candidature
@@ -673,6 +690,8 @@ onMounted(async () => {
     if (profil) {
       form.fonction = profil.fonction ?? ''
       form.paysId = profil.pays_residence_id ?? ''
+      form.lienAfrique = profil.lien_afrique ?? ''
+      form.paysNaissanceId = profil.pays_naissance_id ?? ''
       photoUrlActuelle.value = profil.photo_url
     }
   }

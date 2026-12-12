@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { type ExpertAPI, PROFILS_PROFESSIONNELS } from '~/composables/useExperts'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 /**
  * Carte d'expert, portée sur les jetons de la refonte.
@@ -46,6 +47,13 @@ const situations = computed(() =>
 
 const lieu = computed(() =>
   [props.expert.ville, props.expert.pays].filter(Boolean).join(', '))
+
+/** Lien avec l'Afrique ; l'afro-descendant porte aussi son pays de naissance. */
+const lien = computed(() => {
+  const libelle = libelleLienAfrique(props.expert.lienAfrique)
+  if (!libelle) return null
+  return props.expert.paysNaissance ? `${libelle} (${props.expert.paysNaissance})` : libelle
+})
 </script>
 
 <template>
@@ -67,6 +75,10 @@ const lieu = computed(() =>
           <span v-if="lieu" class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-location-dot" />
             {{ lieu }}
+          </span>
+          <span v-if="lien" class="flex items-center gap-1.5">
+            <font-awesome-icon icon="fa-solid fa-earth-africa" />
+            {{ lien }}
           </span>
           <span class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-briefcase" />

@@ -258,6 +258,15 @@
                 <ProfilChampLecture label="Ville" :valeur="profil.ville" icon="fa-solid fa-location-dot" />
                 <ProfilChampLecture label="Localite / Quartier" :valeur="profil.localite" icon="fa-solid fa-map-pin" />
                 <ProfilChampLecture label="Langue preferee" :valeur="langueLabel" icon="fa-solid fa-language" />
+                <ProfilChampLecture label="Pays de résidence" :valeur="nomPays(profil.pays_residence_id)" icon="fa-solid fa-home" />
+                <ProfilChampLecture label="Pays d'origine" :valeur="nomPays(profil.pays_origine_id)" icon="fa-solid fa-earth-africa" />
+                <ProfilChampLecture label="Lien avec l'Afrique" :valeur="libelleLienAfrique(profil.lien_afrique)" icon="fa-solid fa-users" />
+                <ProfilChampLecture
+                  v-if="profil.lien_afrique === 'afrodescendant'"
+                  label="Pays de naissance"
+                  :valeur="nomPays(profil.pays_naissance_id)"
+                  icon="fa-solid fa-flag"
+                />
               </div>
 
               <!-- Mode Edition -->
@@ -294,7 +303,22 @@
                       <option value="sw">Swahili</option>
                     </select>
                   </div>
+                  <AfricansChamp v-model="formulaireLocalisation.pays_residence_id" libelle="Pays de résidence" type="select">
+                    <option value="">Non renseigné</option>
+                    <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
+                  </AfricansChamp>
+                  <AfricansChamp v-model="formulaireLocalisation.pays_origine_id" libelle="Pays d'origine" type="select">
+                    <option value="">Non renseigné</option>
+                    <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
+                  </AfricansChamp>
                 </div>
+
+                <AfricansChoixLienAfrique
+                  v-model="formulaireLocalisation.lien_afrique"
+                  v-model:pays-naissance="formulaireLocalisation.pays_naissance_id"
+                  :liste-pays="listePays"
+                  :erreur-pays-naissance="erreurPaysNaissance ?? undefined"
+                />
 
                 <div class="flex items-center justify-end gap-3 pt-2">
                   <button
@@ -810,6 +834,7 @@
 import type { Profil, ModifierProfilForm } from '~/composables/useProfil'
 import type { MaDemandeAPI } from '~/composables/useBibliothequeHumaine'
 import type { MaCandidatureAPI } from '~/composables/useExperts'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 useHead({
   title: 'Mon profil - AfricanS',
@@ -927,7 +952,27 @@ const formulaireLocalisation = reactive({
   ville: '',
   localite: '',
   langue_preferee: 'fr',
+  pays_residence_id: '',
+  pays_origine_id: '',
+  lien_afrique: '',
+  pays_naissance_id: '',
 })
+
+// ── Pays (résidence, origine, naissance) ──
+interface PaysOption { id: string, nom: string, continent?: string }
+const listePays = ref<PaysOption[]>([])
+const nomPays = (id?: string | null) => listePays.value.find(p => p.id === id)?.nom ?? null
+const erreurPaysNaissance = ref<string | null>(null)
+
+async function chargerPays() {
+  try {
+    const reponse = await $fetch<{ success: boolean, data: PaysOption[] | null }>(`${apiBase}/api/pays`)
+    if (reponse.success && reponse.data) listePays.value = reponse.data
+  }
+  catch {
+    // non bloquant : les pays s'affichent « non renseigné »
+  }
+}
 
 const formulaireMdp = reactive({
   ancien_mot_de_passe: '',
@@ -1058,6 +1103,11 @@ const activerEditionLocalisation = () => {
   formulaireLocalisation.ville = profil.value.ville || ''
   formulaireLocalisation.localite = profil.value.localite || ''
   formulaireLocalisation.langue_preferee = profil.value.langue_preferee || 'fr'
+  formulaireLocalisation.pays_residence_id = profil.value.pays_residence_id || ''
+  formulaireLocalisation.pays_origine_id = profil.value.pays_origine_id || ''
+  formulaireLocalisation.lien_afrique = profil.value.lien_afrique || ''
+  formulaireLocalisation.pays_naissance_id = profil.value.pays_naissance_id || ''
+  erreurPaysNaissance.value = null
   modeEditionLocalisation.value = true
 }
 
@@ -1073,8 +1123,23 @@ const sauvegarderProfil = async () => {
 }
 
 const sauvegarderLocalisation = async () => {
+  const f = formulaireLocalisation
+  erreurPaysNaissance.value = f.lien_afrique === 'afrodescendant' && !f.pays_naissance_id
+    ? 'Indiquez votre pays de naissance.'
+    : null
+  if (erreurPaysNaissance.value) return
+  // Un identifiant vide n'est pas un UUID : on n'envoie que les champs choisis.
+  const donnees: ModifierProfilForm = {
+    ville: f.ville,
+    localite: f.localite,
+    langue_preferee: f.langue_preferee,
+    ...(f.pays_residence_id ? { pays_residence_id: f.pays_residence_id } : {}),
+    ...(f.pays_origine_id ? { pays_origine_id: f.pays_origine_id } : {}),
+    ...(f.lien_afrique ? { lien_afrique: f.lien_afrique } : {}),
+    ...(f.lien_afrique === 'afrodescendant' ? { pays_naissance_id: f.pays_naissance_id } : {}),
+  }
   try {
-    const resultat = await profilComposable.modifierProfil(formulaireLocalisation)
+    const resultat = await profilComposable.modifierProfil(donnees)
     profil.value = resultat
     modeEditionLocalisation.value = false
   }
@@ -1126,6 +1191,7 @@ onMounted(async () => {
     return
   }
 
+  chargerPays()
   try {
     profil.value = await profilComposable.chargerProfil()
     // Charger le parcours Africonnect
