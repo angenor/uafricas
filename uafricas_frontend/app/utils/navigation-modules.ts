@@ -62,7 +62,7 @@ export const MODULES_AFRICANS: ModuleAfricans[] = [
       { label: 'Africonnect', to: '/retrouve-amis', description: 'Retrouver une personne perdue de vue', icon: 'fa-solid fa-users' },
       { label: 'Diapertise', to: '/experts', description: 'Mobiliser une expertise de pointe', icon: 'fa-solid fa-user-tie' },
       { label: 'Sabbafrica', to: '/echanges-sabbatiques', description: 'Offrir son expertise en volontariat et bénévolat', icon: 'fa-solid fa-plane' },
-      { label: 'Afromarket', to: '/marche-africain', description: 'Place de marché panafricaine', icon: 'fa-solid fa-store' }]
+      { label: 'AfroZMarket', to: '/marche-africain', description: 'Place de marché panafricaine', icon: 'fa-solid fa-store' }]
   },
   {
     id: 'novagouv',

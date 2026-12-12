@@ -32,7 +32,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Les valeurs africaines et afro-descendantes portées par ForAfrica, Afrocult et Afromarket',
+      content: 'Les valeurs africaines et afro-descendantes portées par ForAfrica, Afrocult et AfroZMarket',
     },
   ],
 })

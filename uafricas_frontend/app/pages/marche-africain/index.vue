@@ -14,7 +14,7 @@ import {
 import { useUserStore } from '~/stores/user'
 
 /**
- * Afromarket : porté sur le gabarit de la refonte.
+ * AfroZMarket : porté sur le gabarit de la refonte.
  *
  * Filtres, tri, recherche débattue et pagination serveur sont inchangés. Les
  * critères (type d'échange, fourchette de prix) passent dans le rail : ils
@@ -28,7 +28,7 @@ import { useUserStore } from '~/stores/user'
 definePageMeta({ layout: false })
 
 useHead({
-  title: 'Afromarket : Place de marché panafricaine | AfricanS',
+  title: 'AfroZMarket : Place de marché panafricaine | AfricanS',
   meta: [
     {
       name: 'description',
@@ -197,16 +197,17 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Afromarket"
+        titre="AfroZMarket"
         sous-titre="Acheter, vendre, échanger et s'entraider à travers le continent"
         image="/images/marche-afrique.png"
-        aide="C'est quoi Afromarket ?"
+        aide="C'est quoi AfroZMarket ?"
         @aide="decouverteOuverte = true"
       />
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Afromarket' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket' }]">
+        <template #centre><MarcheVolets /></template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
             Publier une annonce

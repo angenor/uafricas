@@ -1,5 +1,5 @@
 <template>
-  <!-- Annonce Afromarket dans le fil. La carte de la vitrine
+  <!-- Annonce AfroZMarket dans le fil. La carte de la vitrine
        (`MarcheAnnonceCard`) est un `NuxtLink` qui enveloppe tout : elle ne
        peut pas porter la barre d'interactions du fil, dont les boutons
        seraient des liens imbriqués. D'où cette carte-ci, sur la coque
@@ -17,7 +17,7 @@
     <template #bandeau>
       <p class="flex items-center gap-2 px-4 py-2 text-[13px]/[1.4] font-bold text-white" :class="tonBandeau">
         <font-awesome-icon icon="fa-solid fa-store" />
-        {{ annonce.type_echange }} sur Afromarket
+        {{ annonce.type_echange }} sur AfroZMarket
       </p>
     </template>
 

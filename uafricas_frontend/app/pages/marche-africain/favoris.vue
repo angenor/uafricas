@@ -5,7 +5,7 @@
            déjà dans le dépôt. -->
       <AfricansBandeauModule
         titre="Mes favoris"
-        sous-titre="Les annonces d'Afromarket que vous avez sauvegardées."
+        sous-titre="Les annonces d'AfroZMarket que vous avez sauvegardées."
         image="/images/marche-afrique.png"
       />
     </template>
@@ -14,7 +14,7 @@
       <AfricansFilAriane
         :segments="[
           { libelle: 'Opafrica', vers: '/marche-africain' },
-          { libelle: 'Afromarket', vers: '/marche-africain' },
+          { libelle: 'AfroZMarket', vers: '/marche-africain' },
           { libelle: 'Mes favoris' },
         ]"
       >

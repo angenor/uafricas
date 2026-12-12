@@ -19,7 +19,7 @@
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Afromarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? 'Annonce' }]"
+        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? 'Annonce' }]"
       />
     </template>
 

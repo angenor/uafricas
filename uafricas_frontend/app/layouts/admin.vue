@@ -170,6 +170,7 @@ const pageTitle = computed(() => {
     'specialites': 'Spécialités',
     'annonces': 'Annonces',
     'annonces-favoris': 'Favoris',
+    'zlecaf': 'AfroZMarket',
     'programmes': 'Programmes',
     'candidatures': 'Candidatures',
     'innovations': 'Innovations',

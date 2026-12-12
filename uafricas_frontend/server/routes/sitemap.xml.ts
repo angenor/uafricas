@@ -26,6 +26,7 @@ const RUBRIQUES: Array<{ chemin: string, priorite: number, frequence: string }> 
   { chemin: '/bibliotheque/numerique', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/experts', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/marche-africain', priorite: 0.6, frequence: 'daily' },
+  { chemin: '/marche-africain/zlecaf', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/africantives', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/echanges-sabbatiques', priorite: 0.5, frequence: 'monthly' },
   { chemin: '/arbre-genealogique', priorite: 0.5, frequence: 'monthly' },

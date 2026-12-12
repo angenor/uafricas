@@ -167,7 +167,7 @@ const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
   { value: 'video_partage', label: 'Vidéos partagées', icone: 'fa-solid fa-video' },
   { value: 'media_partage', label: 'Radio & télé', icone: 'fa-solid fa-tv' },
   { value: 'avis_recherche', label: 'Avis de recherche', icone: 'fa-solid fa-users' },
-  { value: 'annonce', label: 'Afromarket', icone: 'fa-solid fa-store' },
+  { value: 'annonce', label: 'AfroZMarket', icone: 'fa-solid fa-store' },
   { value: 'sabbatique', label: 'Sabbafrica', icone: 'fa-solid fa-plane' },
   { value: 'expert', label: 'Diapertise', icone: 'fa-solid fa-user-tie' },
   { value: 'afrolang_direct', label: 'En direct', icone: 'fa-solid fa-video' },
@@ -728,7 +728,7 @@ const chargerTout = async () => {
     }
   }
   else if (resAnnonces.status === 'rejected') {
-    console.error('Erreur chargement Afromarket:', resAnnonces.reason)
+    console.error('Erreur chargement AfroZMarket:', resAnnonces.reason)
   }
 
   if (resSabbatiques.status === 'fulfilled' && resSabbatiques.value?.programmes) {
@@ -1189,7 +1189,7 @@ onMounted(async () => {
             @partager="partagerAvisFil(pub.data)"
           />
 
-          <!-- Annonce Afromarket. -->
+          <!-- Annonce AfroZMarket. -->
           <MarcheCarteAnnonceFil
             v-else-if="pub.source === 'annonce'"
             :annonce="pub.data"

@@ -53,7 +53,7 @@ const APPLIS: Appli[] = [
   { label: 'Afrolang', to: '/afrolang', icone: 'fa-solid fa-language', description: 'Langues africaines' },
   { label: 'Africalive', to: '/evenements/liste', icone: 'fa-solid fa-calendar-days', description: 'Événements en direct' },
   { label: 'Afroculture', to: '/centres', icone: 'fa-solid fa-earth-africa', description: 'Culture afro' },
-  { label: 'Afromarket', to: '/marche-africain', icone: 'fa-solid fa-store', description: 'Marché africain' },
+  { label: 'AfroZMarket', to: '/marche-africain', icone: 'fa-solid fa-store', description: 'Marché africain' },
   { label: 'Diapertise', to: '/experts', icone: 'fa-solid fa-user-tie', description: "Réseau d'experts" },
   { label: 'Afripulse', to: '/opportunite-afrique', icone: 'fa-solid fa-bolt', description: 'Opportunités' },
   { label: 'Sabbafrica', to: '/echanges-sabbatiques', icone: 'fa-solid fa-plane', description: 'Échanges sabbatiques' },

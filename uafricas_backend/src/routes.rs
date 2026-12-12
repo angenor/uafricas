@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -194,6 +194,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/annonces/{id}/medias", web::post().to(admin::annonces::ajouter_media_annonce))
                     .route("/annonces/{id}/medias/{media_id}", web::delete().to(admin::annonces::retirer_media_annonce))
                     .route("/annonces/{id}/medias/ordre", web::put().to(admin::annonces::reordonner_medias_annonce))
+                    // AfroZMarket (ZLECAf) - acteurs à vérifier, filières par pays
+                    .route("/zlecaf/acteurs", web::get().to(admin::zlecaf::lister_acteurs))
+                    .route("/zlecaf/acteurs/{id}/publier", web::post().to(admin::zlecaf::publier_acteur))
+                    .route("/zlecaf/acteurs/{id}/refuser", web::post().to(admin::zlecaf::refuser_acteur))
+                    .route("/zlecaf/acteurs/{id}/suspendre", web::post().to(admin::zlecaf::suspendre_acteur))
+                    .route("/zlecaf/pays", web::get().to(admin::zlecaf::lister_pays))
+                    .route("/zlecaf/pays/{iso2}/filieres", web::put().to(admin::zlecaf::remplacer_filieres_pays))
+                    .route("/zlecaf/filieres", web::post().to(admin::zlecaf::creer_filiere))
                     // Marche Africain - Favoris
                     .route("/annonces-favoris", web::get().to(admin::annonces_favoris::lister_favoris))
                     .route("/annonces-favoris/stats", web::get().to(admin::annonces_favoris::stats_favoris))
@@ -913,6 +921,20 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/cadeaux/{type_objet}/{objet_id}", web::get().to(engagement_cadeau::cadeaux_contenu))
                     .route("/badges/{utilisateur_id}", web::get().to(engagement::badges_utilisateur))
                     .route("/niveau/{utilisateur_id}", web::get().to(engagement::niveau_utilisateur)),
+            )
+            // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.
+            // `/acteurs/miens` est déclarée AVANT `/acteurs/{id}`.
+            .service(
+                web::scope("/zlecaf")
+                    .route("/filieres", web::get().to(zlecaf::lister_filieres))
+                    .route("/carte", web::get().to(zlecaf::carte))
+                    .route("/pays/{iso2}", web::get().to(zlecaf::obtenir_pays))
+                    .route("/acteurs", web::get().to(zlecaf::lister_acteurs))
+                    .route("/acteurs", web::post().to(zlecaf::inscrire_acteur))
+                    .route("/acteurs/miens", web::get().to(zlecaf::mes_acteurs))
+                    .route("/acteurs/{id}", web::get().to(zlecaf::obtenir_acteur))
+                    .route("/acteurs/{id}", web::put().to(zlecaf::modifier_acteur))
+                    .route("/acteurs/{id}", web::delete().to(zlecaf::retirer_acteur)),
             )
             // Routes des annonces (Marche Africain)
             .service(

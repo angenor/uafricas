@@ -256,6 +256,8 @@
 \ir schemas/52_jeu_contes.sql
 \ir schemas/53_jeu_decouvertes.sql
 \ir schemas/54_jeu_cuisine.sql
+\ir schemas/55_iam_lien_afrique.sql
+\ir schemas/56_marketplace_zlecaf.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

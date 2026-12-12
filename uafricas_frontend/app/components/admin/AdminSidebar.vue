@@ -183,11 +183,13 @@ const sidebarSections: SidebarSection[] = [
   },
   // ─── Domaines métier (alignés sur la navigation publique) ───
   {
-    label: 'Marché Africain',
+    label: 'AfroZMarket',
     faIcon: 'store',
     children: [
       { label: 'Annonces', faIcon: 'bullhorn', route: '/admin/annonces' },
       { label: 'Favoris', faIcon: 'heart', route: '/admin/annonces-favoris' },
+      { label: 'Acteurs ZLECAf', faIcon: 'building', route: '/admin/zlecaf/acteurs' },
+      { label: 'Filières par pays', faIcon: 'seedling', route: '/admin/zlecaf/filieres' },
     ],
   },
   {
