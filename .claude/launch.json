@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "front",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd uafricas_frontend && corepack pnpm dev"],
+      "port": 3000
+    }
+  ]
+}

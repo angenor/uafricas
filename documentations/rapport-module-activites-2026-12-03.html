@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport — module Activités d'Africans World</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; color: #2b2620; font-size: 10.5pt; line-height: 1.45; }
+  h1, h2, h3 { font-family: "Young Serif", Georgia, serif; font-weight: 400; color: #1c1813; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 6px; border-bottom: 1px solid #d9d0c3; padding-bottom: 3px; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; }
+  .meta { color: #7a6f62; margin-bottom: 14px; }
+  .lead { font-size: 11.5pt; background: #f6f1e8; padding: 10px 12px; border-left: 3px solid #8a4b22; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.8pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid #e6dfd4; }
+  th { background: #f0e9dd; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  .chiffres { display: flex; gap: 8px; margin: 10px 0; }
+  .chiffres div { flex: 1; border: 1px solid #d9d0c3; padding: 8px; }
+  .chiffres b { display: block; font-family: "Young Serif", Georgia, serif; font-size: 17pt; font-weight: 400; color: #8a4b22; }
+  ul, ol { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .avant { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Rapport — module Activités</h1>
+<div class="meta">Africans World · état au 3 décembre 2026 · préparé pour la réunion avec M. Issa</div>
+
+<p class="lead">Le module Activités est passé d'un quiz isolé à un ensemble de 8 modules de contenu, 5 jeux de carte et de voyage, une couche de compétition (ligues, concours, batailles, direct) et des événements. Il compte 3 005 épreuves jouables couvrant les 55 pays. Tout est fonctionnel en local ; la production n'a reçu que la partie concours (feature 014), et 55 commits restent à mettre en ligne.</p>
+
+<div class="chiffres">
+  <div><b>3 005</b>épreuves jouables</div>
+  <div><b>55</b>pays couverts</div>
+  <div><b>8</b>modules de contenu</div>
+  <div><b>17</b>features livrées (013 → 029)</div>
+</div>
+
+<h2>1. Point de départ</h2>
+<p>En ligne aujourd'hui sur africans-world.org/activites : des quiz chronométrés, un défi du jour et de la semaine, des duels, un Championship par pays et des concours photo à vote à l'aveugle. Seul Afripulse était jouable ; Afrolang, Codimoi et FactCheck affichaient « Bientôt disponible ». Le jeu restait hors du fil et ne servait aucun des 10 projets.</p>
+
+<h2>2. Ce qui a été construit</h2>
+
+<h3>Contenu jouable par module</h3>
+<table>
+  <tr><th>Module</th><th>Contenu</th><th class="n">Épreuves</th></tr>
+  <tr><td>Afripulse</td><td>Pays, capitales, sites, recettes, personnalités ; contenu réel des 55 fiches pays, photos libres créditées</td><td class="n">1 916</td></tr>
+  <tr><td>Codimoi</td><td>162 proverbes attribués à un peuple, 47 citations sourcées</td><td class="n">842</td></tr>
+  <tr><td>Afrolang</td><td>Mots, salutations, écritures des langues africaines</td><td class="n">66</td></tr>
+  <tr><td>FactCheck</td><td>Vrai ou faux sur les idées reçues, aussi en carte « Vrai ou fake ? » dans le fil</td><td class="n">35</td></tr>
+  <tr><td>Les Découvertes <i>(nouveau)</i></td><td>10 inventions africaines sourcées (os d'Ishango, acier haya, Cardiopad…), 47 étapes</td><td class="n">30</td></tr>
+  <tr><td>Quatre regards, un mot <i>(nouveau)</i></td><td>4 photos, un mot à composer, indices payés en score</td><td class="n">20</td></tr>
+  <tr><td>En cuisine <i>(nouveau)</i></td><td>6 plats : marché aux origines vérifiées, recette, histoire</td><td class="n">18</td></tr>
+  <tr><td>Contes du terroir</td><td>En cours de construction</td><td class="n">15</td></tr>
+</table>
+<p>Cinq types de réponse (choix, carte, ordre, paires, mot) et 42 formes de questions. Les épreuves sont dérivées du contenu publié des autres modules, puis revues par l'admin. La bonne réponse ne part jamais vers le navigateur avant la réponse du joueur.</p>
+
+<h3>Jeux de carte et de voyage</h3>
+<ul>
+  <li><b>Visites guidées</b> : 6 sites (Lalibela, Grand Zimbabwe, Djenné, Tombouctou, Gorée, Le Cap), 18 arrêts en 360° ou en photo, 52 points d'intérêt.</li>
+  <li><b>Le Tour d'Afrique</b> : traversée pays par pays depuis le pays d'origine, étoiles et badges à 10, 27 et 55 pays.</li>
+  <li><b>Pose le pays</b>, <b>Silhouette</b>, <b>Pays mystère</b> (chaud-froid en 6 essais) et <b>Puzzle de la carte</b> (record par région).</li>
+</ul>
+
+<h3>Compétition et communauté</h3>
+<ul>
+  <li><b>Le jeu dans le fil</b> : batailles photo « Qui l'emporte ? » (cote Elo) et « Vrai ou fake ? », intercalées dans le fil d'actualité.</li>
+  <li><b>Ligues hebdomadaires</b> de 30 joueurs (Baobab → Kilimandjaro), séries de jours, ligues privées entre amis, notifications cloche et e-mail.</li>
+  <li><b>Concours</b> photo et vidéo à vote à l'aveugle, mode tournoi à élimination, modération avant publication.</li>
+  <li><b>Bataille des alliances</b> : joutes amicales entre peuples liés par la parenté à plaisanterie.</li>
+  <li><b>Direct</b> : match pays contre pays (option vidéo créateurs) et Grand Quiz à élimination.</li>
+</ul>
+
+<h3>Événements</h3>
+<ul>
+  <li><b>Journée d'un pays</b> : points ×2 ou ×3, programmée par l'admin (7 journées prêtes).</li>
+  <li><b>Mémoire des familles</b> : concours permanent photo + récit.</li>
+  <li><b>Défis vidéo</b> et <b>Fresque d'Afrique</b> (carte en pixels collective).</li>
+</ul>
+
+<h3>Expérience de jeu</h3>
+<ul>
+  <li>Écran de partie plein écran, jouable au clavier, correction commentée par un griot, sons.</li>
+  <li>Direction visuelle « Carnet de route » sur tout le site public : papier, encre, sans effets génériques.</li>
+  <li>Assainissement de l'engagement : plus de points créés par le paiement simulé, J'aime et partages plafonnés, badges de nouveau atteignables.</li>
+</ul>
+
+<h2 class="avant">3. Lien avec les 10 projets d'Africans World</h2>
+<table>
+  <tr><th>Projet</th><th>Activités qui le servent</th><th>État</th></tr>
+  <tr><td>1. Libre circulation, ZLECAf</td><td>Grand Quiz à thèmes tournants</td><td>Mécanique prête, épreuves ZLECAf à écrire</td></tr>
+  <tr><td>2. Observatoire</td><td>—</td><td>À discuter</td></tr>
+  <tr><td>3. Marché numérique</td><td>—</td><td>À discuter</td></tr>
+  <tr><td>4. Diasporas</td><td>Championship par pays d'origine, Tour qui part du pays d'origine</td><td>Indirect</td></tr>
+  <tr><td>5. Désinformation</td><td>FactCheck, « Vrai ou fake ? » dans le fil</td><td>Jouable</td></tr>
+  <tr><td>6. Mémoires des familles</td><td>Concours « Mémoire des familles »</td><td>Jouable</td></tr>
+  <tr><td>7. Pratiques positives</td><td>Les Découvertes, En cuisine</td><td>Jouable</td></tr>
+  <tr><td>8. Tourisme</td><td>Visites guidées, Tour d'Afrique, Journée d'un pays, batailles photo</td><td>Jouable</td></tr>
+  <tr><td>9. Valeurs</td><td>Bataille des alliances, proverbes Codimoi</td><td>Jouable</td></tr>
+  <tr><td>10. Langues locales</td><td>Afrolang, défis vidéo</td><td>Jouable, contenu à enrichir</td></tr>
+</table>
+
+<h2>4. Garde-fous en place</h2>
+<ul>
+  <li><b>Score de jeu séparé des points d'engagement</b> : jouer ne crée pas de points monnayables.</li>
+  <li><b>Pas de pay-to-win</b> : les cadeaux ne comptent jamais dans un concours qui décerne un titre ; une voix gratuite par membre.</li>
+  <li><b>Anti-fraude</b> : voix des comptes créés après le début écartées, votes suspects ignorés, temps du puzzle mesuré par le serveur.</li>
+  <li><b>Médias libres et crédités</b> ; photos réencodées sans métadonnées ni géolocalisation.</li>
+  <li><b>Modération</b> avant publication et suspension automatique au-delà de 10 signalements.</li>
+</ul>
+
+<h2>5. État et limites</h2>
+<ul>
+  <li><b>Production</b> : seule la feature 014 (concours) est en ligne. 55 commits et les migrations 39 à 54 restent à déployer, dans l'ordre.</li>
+  <li><b>En cuisine</b> n'est pas encore commité ; <b>Contes du terroir</b> est en chantier.</li>
+  <li><b>Paiement</b> : CinetPay n'est pas branché, les cadeaux restent en simulation.</li>
+  <li><b>Usage local</b> : 225 parties jouées par 14 comptes de test ; aucune mesure réelle d'usage avant la mise en ligne.</li>
+  <li><b>Tests</b> : aucun test automatisé ; la recette est manuelle (parcours de tests joint au guide de réunion).</li>
+</ul>
+
+<h2>6. Prochaines étapes proposées</h2>
+<ol>
+  <li>Choisir les 2 projets prioritaires et écrire leurs épreuves (ZLECAf en premier pour le Grand Quiz).</li>
+  <li>Commiter En cuisine, finir Contes du terroir.</li>
+  <li>Déployer en production par étapes, migration par migration, puis lancer le rapatriement des médias.</li>
+  <li>Désigner qui alimente les épreuves et à quel rythme.</li>
+  <li>Fixer la date de branchement de CinetPay pour ouvrir les matchs en direct à soutien payant.</li>
+</ol>
+
+</body>
+</html>
