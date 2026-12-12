@@ -161,6 +161,7 @@ const pageTitle = computed(() => {
     'utilisateurs': 'Utilisateurs',
     'organisations': 'Organisations',
     'partenariats': 'Partenariats',
+    'partenaires': 'Partenaires',
     'roles': 'Rôles & Permissions',
     'pays': 'Territoire',
     'domaines': 'Domaines & Secteurs',

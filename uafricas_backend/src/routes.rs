@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, partenaires};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -58,6 +58,14 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/partenariats/{id}", web::get().to(admin::partenariats::obtenir_partenariat))
                     .route("/partenariats/{id}", web::put().to(admin::partenariats::modifier_partenariat))
                     .route("/partenariats/{id}", web::delete().to(admin::partenariats::supprimer_partenariat))
+                    // Demandes de partenariat des membres et publicités du fil (migration 57)
+                    .route("/partenaires/demandes", web::get().to(admin::partenaires_publicites::lister_demandes))
+                    .route("/partenaires/demandes/{id}/accepter", web::post().to(admin::partenaires_publicites::accepter_demande))
+                    .route("/partenaires/demandes/{id}/refuser", web::post().to(admin::partenaires_publicites::refuser_demande))
+                    .route("/publicites", web::get().to(admin::partenaires_publicites::lister_publicites))
+                    .route("/publicites/{id}/approuver", web::post().to(admin::partenaires_publicites::approuver_publicite))
+                    .route("/publicites/{id}/refuser", web::post().to(admin::partenaires_publicites::refuser_publicite))
+                    .route("/publicites/{id}/suspendre", web::post().to(admin::partenaires_publicites::suspendre_publicite))
                     // Roles & Permissions
                     .route("/roles", web::get().to(admin::roles::lister_roles))
                     .route("/roles", web::post().to(admin::roles::creer_role))
@@ -922,6 +930,15 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/badges/{utilisateur_id}", web::get().to(engagement::badges_utilisateur))
                     .route("/niveau/{utilisateur_id}", web::get().to(engagement::niveau_utilisateur)),
             )
+            // Partenaires et bailleurs, publicités du fil (migration 57).
+            // Littéraux (`/miens`, `/fil`) déclarés AVANT les routes à `{id}`.
+            .route("/partenaires", web::get().to(partenaires::lister_partenaires))
+            .route("/partenariats", web::post().to(partenaires::demander_partenariat))
+            .route("/partenariats/miens", web::get().to(partenaires::mes_partenariats))
+            .route("/publicites", web::post().to(partenaires::deposer_publicite))
+            .route("/publicites/fil", web::get().to(partenaires::publicites_du_fil))
+            .route("/publicites/{id}", web::delete().to(partenaires::retirer_publicite))
+            .route("/publicites/{id}/clic", web::post().to(partenaires::noter_clic))
             // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.
             // `/acteurs/miens` est déclarée AVANT `/acteurs/{id}`.
             .service(

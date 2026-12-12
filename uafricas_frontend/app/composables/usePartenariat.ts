@@ -1,198 +1,218 @@
-// Composable pour les appels API Partenariats (devenir partenaire)
-import { useUserStore } from '~/stores/user'
+/**
+ * Partenaires et bailleurs (migration 57) : demande de partenariat, page
+ * publique des partenaires, espace du partenaire et publicités du fil.
+ *
+ * Routes : `POST /api/partenariats` (multipart), `GET /api/partenaires`,
+ * `GET /api/partenariats/miens`, `POST /api/publicites` (multipart),
+ * `DELETE /api/publicites/{id}`, `GET /api/publicites/fil`,
+ * `POST /api/publicites/{id}/clic`.
+ */
 
-// ──────────────────────────────────────────────────────────────
-// Types et interfaces
-// ──────────────────────────────────────────────────────────────
-
-/** Reponse API standardisee */
 interface ApiResponse<T> {
   success: boolean
   data: T | null
   error: string | null
 }
 
-/** DTO pour la reponse apres creation d'un partenariat */
-export interface PartenariatAPI {
+export type StatutPartenariat = 'en_attente' | 'actif' | 'refuse' | 'termine'
+export type EtatPublicite = 'en_attente' | 'approuvee' | 'refusee' | 'suspendue' | 'retiree'
+
+export const TYPES_PARTENARIAT: Array<{ value: string, label: string, description: string }> = [
+  { value: 'Bailleur', label: 'Bailleur de fonds', description: 'Financement de programmes, de bourses ou d’activités de la plateforme.' },
+  { value: 'Sponsor', label: 'Sponsor', description: 'Soutien d’un événement, d’un concours ou d’une rubrique, avec visibilité.' },
+  { value: 'Contributeur', label: 'Contributeur', description: 'Apport de ressources, de compétences ou de contenus.' },
+  { value: 'Associé', label: 'Associé', description: 'Collaboration stratégique sur des projets communs.' },
+]
+
+export const TYPES_ORGANISATION = [
+  'Institution publique', 'Organisation internationale', 'Fondation', 'ONG', 'Association',
+  'Entreprise', 'Coopérative', 'Université ou école', 'Média',
+]
+
+export const LIBELLES_STATUT: Record<StatutPartenariat, string> = {
+  en_attente: 'En examen',
+  actif: 'Partenaire',
+  refuse: 'Refusée',
+  termine: 'Terminé',
+}
+
+export const LIBELLES_ETAT_PUBLICITE: Record<EtatPublicite, string> = {
+  en_attente: 'En relecture',
+  approuvee: 'Approuvée',
+  refusee: 'Refusée',
+  suspendue: 'Suspendue',
+  retiree: 'Retirée',
+}
+
+export interface PartenairePublic {
   id: string
-  organisation: {
-    id: string
-    denomination: string
-    slug: string | null
-    type_organisation: string | null
-    pays: string | null
-    ville: string | null
-    email: string | null
-    telephone: string | null
-    site_web: string | null
-    logo_url: string | null
-    description: string | null
-  }
+  denomination: string
+  type_organisation: string | null
   type_partenariat: string | null
   description: string | null
-  date_debut: string | null
-  actif: boolean
+  logo_url: string | null
+  site_web: string | null
+  ville: string | null
+  pays: string | null
+  depuis: string | null
+}
+
+export interface PubliciteAPI {
+  id: string
+  partenariat_id: string
+  titre: string
+  texte: string
+  image_url: string | null
+  lien_url: string
+  libelle_bouton: string
+  date_debut: string
+  date_fin: string
+  toute_afrique: boolean
+  etat: EtatPublicite
+  motif_refus: string | null
+  nb_affichages: number
+  nb_clics: number
+  pays: string[]
+  organisation: string
   created_at: string
 }
 
-/** Corps de la demande de partenariat */
-export interface DemandePartenariatBody {
-  // Partenariat
-  type_partenariat: string
-  description_partenariat: string
-
-  // Organisation
+export interface MonPartenariat {
+  id: string
+  statut: StatutPartenariat
+  motif_refus: string | null
+  type_partenariat: string | null
   denomination: string
-  type_organisation: string
-  description_organisation?: string
-  numero_registre?: string
-
-  // Localisation
-  pays?: string
-  ville?: string
-  adresse?: string
-
-  // Contact
-  email?: string
-  telephone?: string
-  site_web?: string
+  logo_url: string | null
+  created_at: string
+  publicites: PubliciteAPI[]
 }
 
-// ──────────────────────────────────────────────────────────────
-// Constantes
-// ──────────────────────────────────────────────────────────────
+export interface PubliciteFil {
+  id: string
+  titre: string
+  texte: string
+  image_url: string | null
+  lien_url: string
+  libelle_bouton: string
+  organisation: string
+  logo_url: string | null
+}
 
-export const TYPES_PARTENARIAT: { value: string; label: string; description: string }[] = [
-  { value: 'Sponsor', label: 'Sponsor', description: 'Soutien financier aux programmes et activités de la plateforme' },
-  { value: 'Contributeur', label: 'Contributeur', description: 'Contribution en ressources, compétences ou services' },
-  { value: 'Associé', label: 'Associé', description: 'Collaboration stratégique sur des projets communs' },
-]
+export interface DemandePartenariat {
+  type_partenariat: string
+  description_partenariat: string
+  denomination: string
+  type_organisation: string
+  description_organisation: string
+  numero_registre: string
+  pays: string
+  ville: string
+  adresse: string
+  email: string
+  telephone: string
+  site_web: string
+}
 
-export const TYPES_ORGANISATION: { value: string; label: string }[] = [
-  { value: 'ONG', label: 'ONG' },
-  { value: 'Entreprise', label: 'Entreprise' },
-  { value: 'Association', label: 'Association' },
-  { value: 'Coopérative', label: 'Coopérative' },
-]
+export interface NouvellePublicite {
+  partenariat_id: string
+  titre: string
+  texte: string
+  lien_url: string
+  libelle_bouton: string
+  date_debut: string
+  date_fin: string
+  toute_afrique: boolean
+  pays: string[]
+}
 
-export const PAYS_PARTENARIAT: { value: string; label: string }[] = [
-  { value: 'Afrique du Sud', label: 'Afrique du Sud' },
-  { value: 'Algérie', label: 'Algérie' },
-  { value: 'Bénin', label: 'Bénin' },
-  { value: 'Burkina Faso', label: 'Burkina Faso' },
-  { value: 'Cameroun', label: 'Cameroun' },
-  { value: 'Cap-Vert', label: 'Cap-Vert' },
-  { value: 'Comores', label: 'Comores' },
-  { value: 'Côte d\'Ivoire', label: 'Côte d\'Ivoire' },
-  { value: 'Égypte', label: 'Égypte' },
-  { value: 'Éthiopie', label: 'Éthiopie' },
-  { value: 'Gabon', label: 'Gabon' },
-  { value: 'Gambie', label: 'Gambie' },
-  { value: 'Ghana', label: 'Ghana' },
-  { value: 'Guinée', label: 'Guinée' },
-  { value: 'Kenya', label: 'Kenya' },
-  { value: 'Madagascar', label: 'Madagascar' },
-  { value: 'Mali', label: 'Mali' },
-  { value: 'Maroc', label: 'Maroc' },
-  { value: 'Maurice', label: 'Maurice' },
-  { value: 'Mauritanie', label: 'Mauritanie' },
-  { value: 'Namibie', label: 'Namibie' },
-  { value: 'Niger', label: 'Niger' },
-  { value: 'Nigeria', label: 'Nigeria' },
-  { value: 'RDC', label: 'RDC' },
-  { value: 'Rwanda', label: 'Rwanda' },
-  { value: 'Sénégal', label: 'Sénégal' },
-  { value: 'Tanzanie', label: 'Tanzanie' },
-  { value: 'Togo', label: 'Togo' },
-  { value: 'Tunisie', label: 'Tunisie' },
-]
+/** Message lisible d'une erreur d'API (`Validation: …` → `…`). */
+export const messageErreurPartenariat = (e: unknown): string => {
+  const brut = (e as { data?: { error?: string } })?.data?.error
+  return brut ? brut.replace(/^[A-Za-zé ]+:\s*/, '') : 'Une erreur est survenue. Réessayez.'
+}
 
-// ──────────────────────────────────────────────────────────────
-// Composable
-// ──────────────────────────────────────────────────────────────
+const CLES_FICHIER = new Set(['logo_url', 'image_url', 'document_legal_url'])
+
+/**
+ * Les fichiers sont servis par l'API (`/uploads/…`) et non par Nuxt : préfixe
+ * les chemins relatifs de toute réponse, objets et tableaux imbriqués compris.
+ */
+export const prefixerFichiers = <T>(valeur: T, apiBase: string): T => {
+  if (Array.isArray(valeur)) return valeur.map(v => prefixerFichiers(v, apiBase)) as T
+  if (valeur && typeof valeur === 'object') {
+    return Object.fromEntries(Object.entries(valeur).map(([cle, v]) => [
+      cle,
+      CLES_FICHIER.has(cle) && typeof v === 'string' && v.startsWith('/') ? `${apiBase}${v}` : prefixerFichiers(v, apiBase),
+    ])) as T
+  }
+  return valeur
+}
 
 export const usePartenariat = () => {
-  const config = useRuntimeConfig()
-  const apiBase = config.public.apiBaseUrl as string
+  const apiBase = useRuntimeConfig().public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { refreshAccessToken } = useAuth()
 
-  const chargement = ref(false)
-  const erreur = ref<string | null>(null)
+  const entetes = (): Record<string, string> =>
+    userStore.accessToken ? { Authorization: `Bearer ${userStore.accessToken}` } : {}
 
-  const authHeaders = (): Record<string, string> => {
-    if (userStore.accessToken) {
-      return { Authorization: `Bearer ${userStore.accessToken}` }
+  const appel = async <T>(
+    chemin: string,
+    options: { method?: 'GET' | 'POST' | 'DELETE', body?: FormData | Record<string, unknown> } = {},
+  ): Promise<T | null> => {
+    const lancer = () => $fetch<ApiResponse<T>>(`${apiBase}/api${chemin}`, {
+      method: options.method ?? 'GET',
+      body: options.body,
+      headers: entetes(),
+    })
+    try {
+      return prefixerFichiers((await lancer()).data, apiBase)
     }
-    return {}
+    catch (e) {
+      const statut = (e as { status?: number })?.status ?? (e as { statusCode?: number })?.statusCode
+      if (statut === 401 && userStore.accessToken && await refreshAccessToken()) return prefixerFichiers((await lancer()).data, apiBase)
+      throw e
+    }
   }
 
-  /**
-   * Soumettre une demande de partenariat (multipart pour logo + document legal)
-   */
-  const soumettreDemande = async (
-    body: DemandePartenariatBody,
-    logoFile: File | null,
-    documentLegalFile: File | null,
-  ): Promise<PartenariatAPI | null> => {
-    chargement.value = true
-    erreur.value = null
-
-    try {
-      const data = new FormData()
-
-      // Partenariat
-      data.append('type_partenariat', body.type_partenariat)
-      data.append('description_partenariat', body.description_partenariat)
-
-      // Organisation
-      data.append('denomination', body.denomination)
-      data.append('type_organisation', body.type_organisation)
-      if (body.description_organisation) data.append('description_organisation', body.description_organisation)
-      if (body.numero_registre) data.append('numero_registre', body.numero_registre)
-
-      // Localisation
-      if (body.pays) data.append('pays', body.pays)
-      if (body.ville) data.append('ville', body.ville)
-      if (body.adresse) data.append('adresse', body.adresse)
-
-      // Contact
-      if (body.email) data.append('email', body.email)
-      if (body.telephone) data.append('telephone', body.telephone)
-      if (body.site_web) data.append('site_web', body.site_web)
-
-      // Fichiers
-      if (logoFile) data.append('logo', logoFile)
-      if (documentLegalFile) data.append('document_legal', documentLegalFile)
-
-      const reponse = await $fetch<ApiResponse<PartenariatAPI>>(
-        `${apiBase}/api/partenariats`,
-        {
-          method: 'POST',
-          headers: authHeaders(),
-          body: data,
-        },
-      )
-
-      if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la soumission de la demande')
-      }
-
-      return reponse.data
+  const demanderPartenariat = (d: DemandePartenariat, logo: File | null, document: File | null) => {
+    const fd = new FormData()
+    for (const [cle, valeur] of Object.entries(d)) {
+      if (valeur.trim()) fd.append(cle, valeur.trim())
     }
-    catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
-      erreur.value = message
-      console.error('Erreur soumettreDemande:', e)
-      return null
-    }
-    finally {
-      chargement.value = false
-    }
+    if (logo) fd.append('logo', logo)
+    if (document) fd.append('document_legal', document)
+    return appel<{ id: string, statut: StatutPartenariat }>('/partenariats', { method: 'POST', body: fd })
+  }
+
+  const deposerPublicite = (p: NouvellePublicite, image: File | null) => {
+    const fd = new FormData()
+    fd.append('partenariat_id', p.partenariat_id)
+    fd.append('titre', p.titre.trim())
+    fd.append('texte', p.texte.trim())
+    fd.append('lien_url', p.lien_url.trim())
+    if (p.libelle_bouton.trim()) fd.append('libelle_bouton', p.libelle_bouton.trim())
+    fd.append('date_debut', p.date_debut)
+    fd.append('date_fin', p.date_fin)
+    fd.append('toute_afrique', String(p.toute_afrique))
+    if (!p.toute_afrique) for (const id of p.pays) fd.append('pays', id)
+    if (image) fd.append('image', image)
+    return appel<{ id: string }>('/publicites', { method: 'POST', body: fd })
   }
 
   return {
-    chargement: readonly(chargement),
-    erreur: readonly(erreur),
-    soumettreDemande,
+    listerPartenaires: () => appel<PartenairePublic[]>('/partenaires'),
+    mesPartenariats: () => appel<MonPartenariat[]>('/partenariats/miens'),
+    demanderPartenariat,
+    deposerPublicite,
+    retirerPublicite: (id: string) => appel<{ id: string }>(`/publicites/${id}`, { method: 'DELETE' }),
+    publicitesDuFil: () => appel<PubliciteFil[]>('/publicites/fil'),
+    /** Compte le clic sans retarder l'ouverture du lien. */
+    noterClic: (id: string) => {
+      const url = `${apiBase}/api/publicites/${id}/clic`
+      if (typeof navigator !== 'undefined' && navigator.sendBeacon) navigator.sendBeacon(url)
+      else $fetch(url, { method: 'POST' }).catch(() => {})
+    },
   }
 }

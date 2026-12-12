@@ -63,3 +63,4 @@ pub mod media_episode;
 pub mod media_equipe;
 pub mod media_support;
 pub mod zlecaf;
+pub mod partenaire;

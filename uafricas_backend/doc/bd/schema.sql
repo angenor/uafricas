@@ -258,6 +258,7 @@
 \ir schemas/54_jeu_cuisine.sql
 \ir schemas/55_iam_lien_afrique.sql
 \ir schemas/56_marketplace_zlecaf.sql
+\ir schemas/57_iam_partenaires_publicites.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

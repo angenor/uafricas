@@ -18,6 +18,8 @@ import type { MembreAPI } from '~/composables/useMembres'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
 import type { CarteJeuAPI } from '~/composables/useJeuFil'
 import { intercalerCartesJeu } from '~/utils/intercalerCartesJeu'
+import { intercalerPublicites } from '~/utils/intercalerPublicites'
+import { usePartenariat, type PubliciteFil } from '~/composables/usePartenariat'
 
 /**
  * Fil d'actualité : le mur unique de la plateforme, porté sur le gabarit de la
@@ -203,6 +205,14 @@ const route = useRoute()
  * INTERCALE après tri et filtres (`intercalerCartesJeu`).
  */
 const cartesJeu = ref<CarteJeuAPI[]>([])
+
+/**
+ * Annonces des partenaires (migration 57) : approuvées, dans leurs dates, ciblées
+ * par pays de résidence. Chargées à part, en échec silencieux, et intercalées
+ * comme les cartes de jeu (`intercalerPublicites`).
+ */
+const { publicitesDuFil } = usePartenariat()
+const publicites = ref<PubliciteFil[]>([])
 const { listerPartagesFiches, listerPartagesElements } = useOpportuniteAfrique()
 const { listerPartagesProfils } = useMembres()
 const { listerPartagesVideos } = useVidafrica()
@@ -420,7 +430,8 @@ const filAffiche = computed(() => {
     return cartesJeu.value.map(c => ({ genre: 'jeu' as const, valeur: c }))
   }
   const avecJeu = activeFilter.value === 'tous' && !recherche.value && !paysSelectionne.value
-  return intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
+  const fil = intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
+  return intercalerPublicites(fil, avecJeu ? publicites.value : [])
 })
 
 /**
@@ -550,6 +561,7 @@ const chargerTout = async () => {
   erreurChargement.value = null
   // En parallèle du reste, sans jamais bloquer ni casser le fil.
   chargerCartesJeu().then((c) => { cartesJeu.value = c }).catch(() => { cartesJeu.value = [] })
+  publicitesDuFil().then((p) => { publicites.value = p ?? [] }).catch(() => { publicites.value = [] })
 
   const [resCodimoi, resGouv, resPartages, resPartagesElements, resPartagesProfils, resPartagesContrib, resPartagesVideos, resPartagesMedias, resSalles, resAvis, resAnnonces, resSabbatiques, resExperts] = await Promise.allSettled([
     listerPosts({ page: 1, par_page: 30 }),
@@ -1143,9 +1155,11 @@ onMounted(async () => {
       </div>
 
       <div v-else-if="filAffiche.length" class="flex flex-col gap-6">
-        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.valeur.key">
+        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.valeur.key">
+          <!-- Annonce d'un partenaire (migration 57). -->
+          <PartenairesCartePublicite v-if="element.genre === 'publicite'" :publicite="element.valeur" />
           <!-- Cartes de jeu (feature 016). -->
-          <template v-if="element.genre === 'jeu'">
+          <template v-else-if="element.genre === 'jeu'">
             <JeuFilCarteBatailleFil v-if="element.valeur.type === 'bataille'" :carte="element.valeur" />
             <JeuFilCarteVraiOuFakeFil v-else-if="element.valeur.type === 'vrai_ou_fake'" :carte="element.valeur" />
             <JeuFilCarteMatchTournoiFil v-else-if="element.valeur.type === 'match_tournoi'" :carte="element.valeur" />

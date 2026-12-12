@@ -166,6 +166,8 @@ const sidebarSections: SidebarSection[] = [
       { label: 'Utilisateurs', faIcon: 'user', route: '/admin/utilisateurs' },
       { label: 'Organisations', faIcon: 'building', route: '/admin/organisations' },
       { label: 'Partenariats', faIcon: 'handshake', route: '/admin/partenariats' },
+      { label: 'Demandes de partenariat', faIcon: 'handshake', route: '/admin/partenaires/demandes' },
+      { label: 'Annonces du fil', faIcon: 'bullhorn', route: '/admin/partenaires/publicites' },
       { label: 'Rôles & Permissions', faIcon: 'shield-alt', route: '/admin/roles' },
     ],
   },
