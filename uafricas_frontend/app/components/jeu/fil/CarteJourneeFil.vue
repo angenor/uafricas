@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import type { JourneeAPI, PhaseJournee } from '~/composables/useEvenements'
+import type { JourneeAPI, PhaseJournee } from '~/composables/useJeuEvenements'
 import { drapeau } from '~/composables/useDirect'
 
 defineProps<{ carte: { id: string, journee: JourneeAPI, phase: PhaseJournee } }>()

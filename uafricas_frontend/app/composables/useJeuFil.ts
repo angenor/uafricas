@@ -132,14 +132,14 @@ export type CarteJeuAPI =
   | {
     type: 'journee_pays'
     id: string
-    journee: import('~/composables/useEvenements').JourneeAPI
-    phase: import('~/composables/useEvenements').PhaseJournee
+    journee: import('~/composables/useJeuEvenements').JourneeAPI
+    phase: import('~/composables/useJeuEvenements').PhaseJournee
   }
   | {
     type: 'fresque'
     id: string
-    fresque: import('~/composables/useEvenements').FresqueAPI
-    phase: import('~/composables/useEvenements').PhaseFresque
+    fresque: import('~/composables/useJeuEvenements').FresqueAPI
+    phase: import('~/composables/useJeuEvenements').PhaseFresque
     fin_at: string
     participants: number
   }
