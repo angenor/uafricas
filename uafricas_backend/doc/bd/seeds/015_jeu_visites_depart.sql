@@ -58,6 +58,13 @@ SELECT f.id, 'Montagne de la Table', 'Montagne au sommet plat qui domine Le Cap,
    AND NOT EXISTS (SELECT 1 FROM country_profile.site_touristique s
                     WHERE s.fiche_pays_id = f.id AND s.nom = 'Montagne de la Table' AND s.deleted_at IS NULL)
  LIMIT 1;
+INSERT INTO country_profile.site_touristique (fiche_pays_id, nom, description, ville, latitude, longitude)
+SELECT f.id, 'Île de Gorée', 'Petite île au large de Dakar, comptoir de la traite atlantique du XVᵉ au XIXᵉ siècle. Sa Maison des Esclaves et ses rues sans voitures en font un lieu de mémoire, inscrit au patrimoine mondial de l''UNESCO en 1978.', 'Dakar', 14.6672, -17.3986
+  FROM country_profile.fiche_pays f JOIN shared.pays p ON p.id = f.pays_id
+ WHERE UPPER(p.code_iso2) = 'SN'
+   AND NOT EXISTS (SELECT 1 FROM country_profile.site_touristique s
+                    WHERE s.fiche_pays_id = f.id AND s.nom = 'Île de Gorée' AND s.deleted_at IS NULL)
+ LIMIT 1;
 
 -- ── Épreuves des visites (saisies, jouables) ──
 INSERT INTO jeu.epreuve (module_code, enonce, propositions, bonne_reponse, explication, difficulte, theme, pays_id, origine, etat)

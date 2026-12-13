@@ -73,8 +73,11 @@ SITES = [
      'Ville caravanière aux portes du Sahara, foyer intellectuel du monde musulman aux XVᵉ et XVIᵉ siècles. Ses mosquées de terre — Djingareyber, Sankoré, Sidi Yahia — et ses manuscrits en font un site du patrimoine mondial.'),
     ('ZA', 'Montagne de la Table', 'Le Cap', -33.9628, 18.4098,
      'Montagne au sommet plat qui domine Le Cap, souvent coiffée d\'un nuage que les Capétois appellent « la nappe ». Son plateau fait partie du parc national de la Table, au cœur de la région florale du Cap.'),
+    # Gorée n'existait qu'en local (seeds-locaux/98) : sans elle, la visite de
+    # Gorée n'avait pas de site en production et tout le seed était refusé.
+    ('SN', 'Île de Gorée', 'Dakar', 14.6672, -17.3986,
+     'Petite île au large de Dakar, comptoir de la traite atlantique du XVᵉ au XIXᵉ siècle. Sa Maison des Esclaves et ses rues sans voitures en font un lieu de mémoire, inscrit au patrimoine mondial de l\'UNESCO en 1978.'),
 ]
-# Gorée existe déjà (fiche d'Opportunité Afrique) ; elle est résolue par son nom.
 
 # ─── Épreuves propres aux sites (choix, saisies, jouables) ──────────────────
 # Clé : identifiant local ; énoncés AUTONOMES (servis aussi hors visite).
