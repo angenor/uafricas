@@ -1,0 +1,972 @@
+{
+ "releve_le": "2026-12-13",
+ "note": "Complément du relevé 024 : organismes de normalisation, points focaux ZLECAf ayant leur propre page, institutions manquantes. Contacts lus sur la page officielle citée en source (pages membres de l'ISO pour la plupart des organismes de normalisation) ; un contact douteux est laissé vide.",
+ "entrees": [
+  {
+   "iso2": "BJ",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Nationale de Normalisation, de Métrologie et du Contrôle Qualité (ANM)",
+   "description": "Organisme public béninois chargé de la normalisation, de la métrologie légale, de la certification et du contrôle de la qualité des produits ; il élabore et vend les normes nationales et vérifie les instruments de mesure utilisés dans le commerce.",
+   "ville": "Cotonou",
+   "site_web": "https://www.anm.bj/fr",
+   "telephone": "+229 69 37 45 46",
+   "email": "info@anm.bj",
+   "source_url": "https://www.anm.bj/fr"
+  },
+  {
+   "iso2": "BF",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Burkinabé de Normalisation, de Métrologie et de la Qualité (ABNORM)",
+   "description": "Seul organisme national chargé d'élaborer les normes burkinabè, d'assurer la métrologie et de promouvoir la qualité ; c'est l'interlocuteur des entreprises pour la conformité et la certification de leurs produits.",
+   "ville": "Ouagadougou",
+   "site_web": null,
+   "telephone": "+226 50 32 40 42",
+   "email": null,
+   "source_url": "https://committee.iso.org/member/269997.html"
+  },
+  {
+   "iso2": "CV",
+   "type_acteur": "normes_controle",
+   "nom": "Instituto de Gestão da Qualidade e da Propriedade Intelectual (IGQPI)",
+   "description": "Institut public cap-verdien qui pilote le système national de la qualité (normalisation, métrologie, évaluation de la conformité) et la protection de la propriété intellectuelle, utile aux exportateurs pour la certification et les marques.",
+   "ville": "Praia",
+   "site_web": "https://igqpi.cv",
+   "telephone": "+238 260 43 40",
+   "email": "geraligqpi@igqpi.gov.cv",
+   "source_url": "https://igqpi.cv"
+  },
+  {
+   "iso2": "CI",
+   "type_acteur": "normes_controle",
+   "nom": "Côte d'Ivoire Normalisation (CODINORM)",
+   "description": "Organisme national de normalisation ivoirien, créé conjointement par l'État et le secteur privé ; il élabore les normes, certifie les produits et systèmes de management et représente le pays à l'ISO.",
+   "ville": "Abidjan",
+   "site_web": "https://www.codinorm.ci",
+   "telephone": null,
+   "email": null,
+   "source_url": "https://committee.iso.org/member/1674.html"
+  },
+  {
+   "iso2": "GM",
+   "type_acteur": "normes_controle",
+   "nom": "The Gambia Standards Bureau (TGSB)",
+   "description": "Bureau national gambien de normalisation, créé par une loi de 2010, qui élabore les normes, assure la métrologie et l'évaluation de la conformité des produits échangés.",
+   "ville": "Serrekunda",
+   "site_web": "https://tgsb.gm",
+   "telephone": "+220 446 4210",
+   "email": "info@tgsb.gm",
+   "source_url": "https://gambia.gov.gm/?p=7095"
+  },
+  {
+   "iso2": "GH",
+   "type_acteur": "normes_controle",
+   "nom": "Ghana Standards Authority (GSA)",
+   "description": "Autorité publique ghanéenne de la normalisation, de la métrologie, des essais, de l'inspection et de la certification ; elle délivre les certifications de produits exigées à l'importation comme à l'exportation.",
+   "ville": "Accra",
+   "site_web": "https://gsa.gov.gh",
+   "telephone": "+233 30 250 0065",
+   "email": "gsadir@gsa.gov.gh",
+   "source_url": "https://gsa.gov.gh/contact/"
+  },
+  {
+   "iso2": "LR",
+   "type_acteur": "normes_controle",
+   "nom": "Liberia Standards Authority (LiSA)",
+   "description": "Organisme national de normalisation du Libéria, qui élabore les normes nationales et accompagne les entreprises dans la mise en conformité de leurs produits. Membre correspondant de l'ISO.",
+   "ville": "Monrovia",
+   "site_web": "https://www.lisa.gov.lr",
+   "telephone": "+231 773 985 919",
+   "email": "info@lisa.gov.lr",
+   "source_url": "https://committee.iso.org/member/11464839.html"
+  },
+  {
+   "iso2": "ML",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Malienne de Normalisation et de Promotion de la Qualité (AMANORM)",
+   "description": "Agence publique chargée d'élaborer les normes maliennes et de promouvoir la qualité des produits, un appui pour les exportateurs qui doivent prouver la conformité de leurs marchandises.",
+   "ville": "Bamako",
+   "site_web": null,
+   "telephone": "+223 20 21 06 37",
+   "email": "amanormmali@yahoo.fr",
+   "source_url": "https://committee.iso.org/member/1915.html"
+  },
+  {
+   "iso2": "MR",
+   "type_acteur": "normes_controle",
+   "nom": "Office National de la Normalisation et de la Métrologie (ONANOR)",
+   "description": "Office public mauritanien chargé de la normalisation, de la métrologie et de la certification ; il publie les normes nationales et vérifie la conformité des produits mis sur le marché.",
+   "ville": "Nouakchott",
+   "site_web": "https://onanor.mr",
+   "telephone": "+222 45 25 45 00",
+   "email": "contact@onanor.ep.gov.mr",
+   "source_url": "https://committee.iso.org/member/576513.html"
+  },
+  {
+   "iso2": "NE",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Nigérienne de Normalisation, de Métrologie et de Certification (ANMC)",
+   "description": "Agence nationale du Niger qui adopte les normes, assure la métrologie légale et certifie les produits, ce qui permet aux entreprises de faire attester la qualité de leurs marchandises.",
+   "ville": "Niamey",
+   "site_web": null,
+   "telephone": "+227 20 32 42 54",
+   "email": "anmcniger2019@gmail.com",
+   "source_url": "https://committee.iso.org/member/326615.html"
+  },
+  {
+   "iso2": "NG",
+   "type_acteur": "normes_controle",
+   "nom": "Standards Organisation of Nigeria (SON)",
+   "description": "Organisme fédéral nigérian qui fixe les normes de qualité, certifie les produits locaux et contrôle la conformité des marchandises importées.",
+   "ville": "Abuja",
+   "site_web": "https://son.gov.ng",
+   "telephone": "+234 1 270 8247",
+   "email": "info@son.gov.ng",
+   "source_url": "https://committee.iso.org/member/1982.html"
+  },
+  {
+   "iso2": "SN",
+   "type_acteur": "normes_controle",
+   "nom": "Association Sénégalaise de Normalisation (ASN)",
+   "description": "Organisme national de normalisation du Sénégal : il élabore et diffuse les normes sénégalaises et délivre des certifications de conformité aux produits.",
+   "ville": "Dakar",
+   "site_web": "https://www.asn.sn",
+   "telephone": "+221 33 829 58 25",
+   "email": "asn@asn.sn",
+   "source_url": "https://committee.iso.org/member/2068.html"
+  },
+  {
+   "iso2": "SL",
+   "type_acteur": "normes_controle",
+   "nom": "Sierra Leone Standards Bureau (SLSB)",
+   "description": "Bureau national de normalisation de la Sierra Leone, chargé des normes, des essais et du contrôle de la qualité des produits fabriqués ou importés.",
+   "ville": "Freetown",
+   "site_web": "https://slsb.gov.sl/",
+   "telephone": "+232 78 334 134",
+   "email": "slsb2009@yahoo.com",
+   "source_url": "https://committee.iso.org/member/576517.html"
+  },
+  {
+   "iso2": "TG",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Togolaise de Normalisation (ATN)",
+   "description": "Agence chargée d'élaborer et d'adopter les normes togolaises, rattachée à la Haute Autorité de la Qualité et de l'Environnement (HAUQE) ; elle accompagne les entreprises vers la conformité aux normes régionales et internationales.",
+   "ville": "Lomé",
+   "site_web": "https://hauqe.tg",
+   "telephone": "+228 22 50 00 26",
+   "email": "atntogo2020@gmail.com",
+   "source_url": "https://committee.iso.org/member/2143.html"
+  },
+  {
+   "iso2": "ML",
+   "type_acteur": "chambre_commerce",
+   "nom": "Chambre de Commerce et d'Industrie du Mali (CCIM)",
+   "description": "Chambre consulaire qui représente les commerçants et industriels maliens, informe sur les opportunités d'affaires et organise des foires commerciales, dont la Foire Exposition Internationale de Bamako.",
+   "ville": "Bamako",
+   "site_web": "https://www.cci.ml",
+   "telephone": "+223 20 22 50 36",
+   "email": "info@cci.ml",
+   "source_url": "https://www.cci.ml"
+  },
+  {
+   "iso2": "MR",
+   "type_acteur": "chambre_commerce",
+   "nom": "Chambre de Commerce, d'Industrie et d'Agriculture de Mauritanie (CCIAM)",
+   "description": "Chambre consulaire mauritanienne qui représente les entreprises du commerce, de l'industrie et de l'agriculture et les met en relation avec des partenaires étrangers.",
+   "ville": "Nouakchott",
+   "site_web": "https://www.cciam.mr",
+   "telephone": "+222 45 25 22 14",
+   "email": "info@cciam.mr",
+   "source_url": "https://www.cciam.mr/fr/accueil/"
+  },
+  {
+   "iso2": "SL",
+   "type_acteur": "chambre_commerce",
+   "nom": "Sierra Leone Chamber of Commerce, Industry and Agriculture (SLCCIA)",
+   "description": "Chambre de commerce nationale de la Sierra Leone, qui fédère les entreprises membres et défend leurs intérêts dans l'investissement, la promotion commerciale et le développement des affaires.",
+   "ville": "Freetown",
+   "site_web": "https://slccia.sl",
+   "telephone": "+232 80 102 030",
+   "email": "info@slccia.sl",
+   "source_url": "https://slccia.sl/"
+  },
+  {
+   "iso2": "NG",
+   "type_acteur": "autorite_commerce",
+   "nom": "Nigeria AfCFTA Coordination Office (ex-National Action Committee on AfCFTA, NAC-AfCFTA)",
+   "description": "Bureau rattaché au ministère fédéral de l'Industrie, du Commerce et de l'Investissement qui coordonne la mise en œuvre de la ZLECAf au Nigeria et informe les entreprises sur les règles et avantages de l'accord.",
+   "ville": "Abuja",
+   "site_web": "https://ngrafcfta.gov.ng",
+   "telephone": "+234 704 776 3651",
+   "email": "info@ngrafcfta.gov.ng",
+   "source_url": "https://ngrafcfta.gov.ng/"
+  },
+  {
+   "iso2": "CM",
+   "type_acteur": "normes_controle",
+   "nom": "Agence des Normes et de la Qualité (ANOR)",
+   "description": "Organisme national de normalisation du Cameroun : elle élabore les normes camerounaises, certifie les produits et contrôle la conformité des marchandises importées et exportées.",
+   "ville": "Yaoundé",
+   "site_web": "https://anor.cm",
+   "telephone": "+237 692 25 77 77",
+   "email": "contact@anor.cm",
+   "source_url": "https://anor.cm/"
+  },
+  {
+   "iso2": "RW",
+   "type_acteur": "normes_controle",
+   "nom": "Rwanda Standards Board (RSB)",
+   "description": "Établissement public qui publie les normes rwandaises, certifie les produits et services et assure la métrologie, afin de faciliter l'accès des produits rwandais aux marchés régionaux.",
+   "ville": "Kigali",
+   "site_web": "https://www.rsb.gov.rw",
+   "telephone": "+250 788 303 492",
+   "email": "info@rsb.gov.rw",
+   "source_url": "https://www.rsb.gov.rw/"
+  },
+  {
+   "iso2": "BI",
+   "type_acteur": "normes_controle",
+   "nom": "Bureau Burundais de Normalisation et Contrôle de la Qualité (BBN)",
+   "description": "Organisme public chargé d'adopter les normes burundaises, de contrôler la qualité des produits locaux et importés et de délivrer les certificats de conformité utiles à l'exportation.",
+   "ville": "Bujumbura",
+   "site_web": "https://bbnburundi.org",
+   "telephone": "+257 22 22 15 77",
+   "email": "info@bbnburundi.org",
+   "source_url": "https://bbnburundi.org/"
+  },
+  {
+   "iso2": "CD",
+   "type_acteur": "normes_controle",
+   "nom": "Office Congolais de Contrôle (OCC)",
+   "description": "Organisme public de la RDC chargé du contrôle de la qualité et de la quantité des marchandises à l'import et à l'export, de la normalisation et de la métrologie ; il représente le pays à l'ISO.",
+   "ville": "Kinshasa",
+   "site_web": "https://www.occ.cd",
+   "telephone": "+243 81 811 5737",
+   "email": null,
+   "source_url": "https://committee.iso.org/member/308894.html"
+  },
+  {
+   "iso2": "CG",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Congolaise de Normalisation et de la Qualité (ACONOQ)",
+   "description": "Organisme national de normalisation du Congo, placé sous la tutelle du ministère de l'Industrie, qui élabore les normes, promeut la qualité et évalue la conformité des produits.",
+   "ville": "Brazzaville",
+   "site_web": null,
+   "telephone": null,
+   "email": "contact@aconoq.cg",
+   "source_url": "https://committee.iso.org/es/sites/isoorg/contents/data/member/11/49/11493926.html"
+  },
+  {
+   "iso2": "GA",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Gabonaise de Normalisation (AGANOR)",
+   "description": "Établissement public gabonais chargé de la normalisation, de l'évaluation de la conformité et de la métrologie ; il fixe notamment les normes obligatoires que doivent respecter les produits mis sur le marché.",
+   "ville": "Libreville",
+   "site_web": null,
+   "telephone": "+241 01 45 05 78",
+   "email": "aganor.gabon@gmail.com",
+   "source_url": "https://committee.iso.org/member/548909.html"
+  },
+  {
+   "iso2": "TD",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Tchadienne de Normalisation (ATNOR)",
+   "description": "Organisme national de normalisation et d'évaluation de la conformité du Tchad, qui adopte les normes nationales et accompagne les entreprises vers la certification.",
+   "ville": "N'Djamena",
+   "site_web": "https://www.atnor.td",
+   "telephone": "+235 61 18 75 45",
+   "email": "contact@atnor.td",
+   "source_url": "https://committee.iso.org/member/8042280.html"
+  },
+  {
+   "iso2": "KE",
+   "type_acteur": "normes_controle",
+   "nom": "Kenya Bureau of Standards (KEBS)",
+   "description": "Organisme national de normalisation du Kenya : il élabore les normes kényanes, certifie les produits et contrôle la conformité des importations et des exportations.",
+   "ville": "Nairobi",
+   "site_web": "https://kebs.go.ke",
+   "telephone": "+254 20 6948000",
+   "email": "info@kebs.go.ke",
+   "source_url": "https://kebs.go.ke/"
+  },
+  {
+   "iso2": "TZ",
+   "type_acteur": "normes_controle",
+   "nom": "Tanzania Bureau of Standards (TBS) – Shirika la Viwango Tanzania",
+   "description": "Bureau tanzanien des normes : il fixe les normes nationales, certifie les produits et inspecte les marchandises importées avant leur mise sur le marché.",
+   "ville": "Dar es Salaam",
+   "site_web": "https://www.tbs.go.tz",
+   "telephone": "+255 22 245 0206",
+   "email": "info@tbs.go.tz",
+   "source_url": "https://www.tbs.go.tz/"
+  },
+  {
+   "iso2": "UG",
+   "type_acteur": "normes_controle",
+   "nom": "Uganda National Bureau of Standards (UNBS)",
+   "description": "Bureau ougandais des normes : il rédige les normes, inspecte les importations et les exportations et vérifie les instruments de mesure utilisés dans le commerce.",
+   "ville": "Kampala",
+   "site_web": "https://www.unbs.go.ug",
+   "telephone": "+256 417 333 250",
+   "email": "info@unbs.go.ug",
+   "source_url": "https://committee.iso.org/member/308866.html"
+  },
+  {
+   "iso2": "ET",
+   "type_acteur": "normes_controle",
+   "nom": "Institute of Ethiopian Standards (IES)",
+   "description": "Institut éthiopien de normalisation : il élabore les normes nationales et gère la marque de conformité qui facilite l'accès des produits éthiopiens aux marchés.",
+   "ville": "Addis-Abeba",
+   "site_web": "https://ies.gov.et",
+   "telephone": "+251 11 646 0111",
+   "email": null,
+   "source_url": "https://ies.gov.et/"
+  },
+  {
+   "iso2": "SO",
+   "type_acteur": "normes_controle",
+   "nom": "Somali Bureau of Standards (SoBS)",
+   "description": "Bureau somalien des normes : il établit les normes nationales, délivre les certificats et marques de qualité et contrôle la conformité des produits.",
+   "ville": "Mogadiscio",
+   "site_web": "https://sobs.gov.so",
+   "telephone": "+252 61 0742473",
+   "email": "info@sobs.gov.so",
+   "source_url": "https://committee.iso.org/member/8867946.html"
+  },
+  {
+   "iso2": "SS",
+   "type_acteur": "normes_controle",
+   "nom": "South Sudan National Bureau of Standards (SSNBS)",
+   "description": "Bureau national des normes du Soudan du Sud : il définit les normes et contrôle la qualité des marchandises, notamment importées, avant leur vente.",
+   "ville": "Djouba",
+   "site_web": "https://ssnbs.gov.ss",
+   "telephone": "+211 927 961 994",
+   "email": "info@ssnbs.gov.ss",
+   "source_url": "https://ssnbs.gov.ss/"
+  },
+  {
+   "iso2": "SD",
+   "type_acteur": "normes_controle",
+   "nom": "Sudanese Standards and Metrology Organization (SSMO)",
+   "description": "Organisme soudanais de normalisation et de métrologie : il fixe les normes, contrôle les produits aux frontières et dans les ports et vérifie les mesures commerciales.",
+   "ville": "Khartoum",
+   "site_web": "https://www.ssmo.gov.sd",
+   "telephone": "+249 183 796 956",
+   "email": "media@ssmo.gov.sd",
+   "source_url": "https://www.ssmo.gov.sd/"
+  },
+  {
+   "iso2": "SC",
+   "type_acteur": "normes_controle",
+   "nom": "Seychelles Bureau of Standards (SBS)",
+   "description": "Bureau seychellois des normes : il élabore les normes, certifie produits et systèmes et vérifie les instruments de pesage utilisés dans le commerce.",
+   "ville": "Victoria",
+   "site_web": "https://sbs.sc",
+   "telephone": "+248 438 0400",
+   "email": "sbsorg@seychelles.net",
+   "source_url": "https://sbs.sc/"
+  },
+  {
+   "iso2": "MU",
+   "type_acteur": "normes_controle",
+   "nom": "Mauritius Standards Bureau (MSB)",
+   "description": "Bureau mauricien des normes : il élabore les normes nationales et propose essais, étalonnage et certification aux entreprises exportatrices et importatrices.",
+   "ville": "Moka",
+   "site_web": "https://msb.intnet.mu",
+   "telephone": "+230 433 3648",
+   "email": "msb@intnet.mu",
+   "source_url": "https://committee.iso.org/member/1944.html"
+  },
+  {
+   "iso2": "MG",
+   "type_acteur": "normes_controle",
+   "nom": "Bureau de Normes de Madagascar (BNM)",
+   "description": "Organisme national de normalisation de Madagascar : il élabore les normes malgaches et accompagne la certification des produits, y compris à l'export.",
+   "ville": "Antananarivo",
+   "site_web": "https://www.bnm.mg",
+   "telephone": "+261 20 22 279 70",
+   "email": null,
+   "source_url": "https://committee.iso.org/member/1971.html"
+  },
+  {
+   "iso2": "DJ",
+   "type_acteur": "normes_controle",
+   "nom": "Agence Djiboutienne de Normalisation et de la Qualité (ADN)",
+   "description": "Agence nationale de normalisation de Djibouti : elle élabore et fait appliquer les normes, et assure métrologie légale, inspection et certification des produits.",
+   "ville": "Djibouti",
+   "site_web": null,
+   "telephone": "+253 21 35 60 71",
+   "email": null,
+   "source_url": "https://committee.iso.org/member/10466380.html"
+  },
+  {
+   "iso2": "ER",
+   "type_acteur": "normes_controle",
+   "nom": "Eritrean Standards Institution (ESI)",
+   "description": "Institut érythréen de normalisation : il publie les normes nationales, délivre la marque de conformité et assure la métrologie légale des instruments de commerce.",
+   "ville": "Asmara",
+   "site_web": null,
+   "telephone": "+291 1 122005",
+   "email": "eristand@tse.com.er",
+   "source_url": "https://committee.iso.org/member/318778.html"
+  },
+  {
+   "iso2": "DJ",
+   "type_acteur": "autorite_commerce",
+   "nom": "Ministère du Commerce et du Tourisme",
+   "description": "Ministère djiboutien chargé du commerce : il encadre l'activité commerciale, l'approvisionnement du marché et la protection des consommateurs.",
+   "ville": "Djibouti",
+   "site_web": null,
+   "telephone": "+253 21 32 54 41",
+   "email": "contact@commerce.gouv.dj",
+   "source_url": "https://www.presidence.dj/composition"
+  },
+  {
+   "iso2": "DJ",
+   "type_acteur": "chambre_commerce",
+   "nom": "Chambre de Commerce de Djibouti (CCD)",
+   "description": "Chambre consulaire de Djibouti : elle représente les entreprises, les accompagne à l'international et organise forums et missions d'affaires.",
+   "ville": "Djibouti",
+   "site_web": null,
+   "telephone": "+253 21 35 10 70",
+   "email": "ccd@ccd.dj",
+   "source_url": "https://ccd.dj/"
+  },
+  {
+   "iso2": "SS",
+   "type_acteur": "autorite_commerce",
+   "nom": "Ministry of Trade and Industry",
+   "description": "Ministère du Commerce et de l'Industrie du Soudan du Sud : il définit la politique commerciale, délivre licences et enregistrements d'entreprises et facilite le commerce transfrontalier.",
+   "ville": "Djouba",
+   "site_web": "https://www.mti.gov.ss",
+   "telephone": null,
+   "email": "info@mti.gov.ss",
+   "source_url": "https://www.mti.gov.ss/"
+  },
+  {
+   "iso2": "UG",
+   "type_acteur": "chambre_commerce",
+   "nom": "Uganda National Chamber of Commerce and Industry (UNCCI)",
+   "description": "Chambre nationale de commerce de l'Ouganda : elle représente les entreprises auprès de l'État et les aide à commercer dans la région et au-delà.",
+   "ville": "Kampala",
+   "site_web": "https://chamberuganda.go.ug",
+   "telephone": "+256 753 503035",
+   "email": "info@chamberuganda.go.ug",
+   "source_url": "https://chamberuganda.go.ug/"
+  },
+  {
+   "iso2": "DZ",
+   "type_acteur": "normes_controle",
+   "nom": "Institut Algérien de Normalisation (IANOR)",
+   "description": "Organisme national de normalisation : il élabore les normes algériennes, gère la marque de conformité et tient le point d'information OMC sur les obstacles techniques au commerce.",
+   "ville": "Alger",
+   "site_web": "http://www.ianor.dz",
+   "telephone": "+213 21 78 21 35",
+   "email": "dg@ianor.dz",
+   "source_url": "https://www.iso.org/member/1499.html"
+  },
+  {
+   "iso2": "EG",
+   "type_acteur": "normes_controle",
+   "nom": "Egyptian Organization for Standardization and Quality (EOS)",
+   "description": "Seule autorité égyptienne chargée des normes, du contrôle de qualité et de la métrologie ; elle délivre les marques de conformité et de qualité exigées pour de nombreux produits.",
+   "ville": "Le Caire",
+   "site_web": "http://www.eos.org.eg",
+   "telephone": "+20 2 2284 5528",
+   "email": "eos@eos.org.eg",
+   "source_url": "https://www.iso.org/member/1700.html"
+  },
+  {
+   "iso2": "LY",
+   "type_acteur": "normes_controle",
+   "nom": "Libyan National Centre for Standardization and Metrology (LNCSM)",
+   "description": "Organisme public libyen de normalisation et de métrologie : il adopte les normes applicables aux biens et services et attribue la marque de qualité libyenne.",
+   "ville": "Tripoli",
+   "site_web": "http://www.lncsm.org.ly",
+   "telephone": null,
+   "email": "info@lncsm.org.ly",
+   "source_url": "https://www.iso.org/member/1890.html"
+  },
+  {
+   "iso2": "MA",
+   "type_acteur": "normes_controle",
+   "nom": "Institut Marocain de Normalisation (IMANOR)",
+   "description": "Organisme national de normalisation du Maroc : il produit et diffuse les normes marocaines et certifie la conformité des produits et des entreprises.",
+   "ville": "Rabat",
+   "site_web": "https://www.imanor.gov.ma/",
+   "telephone": "+212 5 37 57 19 48",
+   "email": "imanor@imanor.gov.ma",
+   "source_url": "https://www.iso.org/member/1931.html"
+  },
+  {
+   "iso2": "TN",
+   "type_acteur": "normes_controle",
+   "nom": "Institut National de la Normalisation et de la Propriété Industrielle (INNORPI)",
+   "description": "Établissement public tunisien chargé de la normalisation, de la certification des produits et des systèmes qualité, ainsi que de la protection de la propriété industrielle.",
+   "ville": "Tunis",
+   "site_web": "http://www.innorpi.tn",
+   "telephone": "+216 71 806 758",
+   "email": "contact@innorpi.tn",
+   "source_url": "https://www.iso.org/member/2158.html"
+  },
+  {
+   "iso2": "AO",
+   "type_acteur": "normes_controle",
+   "nom": "Instituto Nacional de Infraestruturas da Qualidade (INIQ)",
+   "description": "Institut public angolais qui pilote le système national de qualité : normes techniques, métrologie, certification et accréditation des organismes d'évaluation de la conformité, autorisations d'importation de certains produits.",
+   "ville": "Luanda",
+   "site_web": "http://www.iniq.gov.ao",
+   "telephone": "+244 932 604 119",
+   "email": "geral@iniq.gov.ao",
+   "source_url": "https://www.iso.org/member/316519.html"
+  },
+  {
+   "iso2": "BW",
+   "type_acteur": "normes_controle",
+   "nom": "Botswana Bureau of Standards (BOBS)",
+   "description": "Organisme national de normalisation du Botswana : normes, certification des produits et des systèmes, essais et métrologie pour les biens locaux comme importés.",
+   "ville": "Gaborone",
+   "site_web": "http://www.bobstandards.bw",
+   "telephone": "+267 390 3200",
+   "email": "infoc@hq.bobstandards.bw",
+   "source_url": "https://www.iso.org/member/1753.html"
+  },
+  {
+   "iso2": "SZ",
+   "type_acteur": "normes_controle",
+   "nom": "Eswatini Standards Authority (ESWASA)",
+   "description": "Autorité nationale de normalisation de l'Eswatini : elle déclare les normes nationales et propose information, essais et appui aux entreprises qui veulent s'y conformer.",
+   "ville": "Matsapha",
+   "site_web": "http://www.swasa.co.sz",
+   "telephone": "+268 2518 4610",
+   "email": "info@swasa.co.sz",
+   "source_url": "https://www.iso.org/member/304927.html"
+  },
+  {
+   "iso2": "LS",
+   "type_acteur": "normes_controle",
+   "nom": "Lesotho Standards Institution (LSI)",
+   "description": "Organisme national de normalisation du Lesotho, rattaché au ministère du Commerce ; il représente le pays auprès de l'ISO et accompagne la mise en conformité des produits.",
+   "ville": "Maseru",
+   "site_web": null,
+   "telephone": "+266 5660 1626",
+   "email": "admin.lsi@gov.ls",
+   "source_url": "https://www.iso.org/member/308886.html"
+  },
+  {
+   "iso2": "MW",
+   "type_acteur": "normes_controle",
+   "nom": "Malawi Bureau of Standards (MBS)",
+   "description": "Organisme national de normalisation du Malawi : il prépare les normes, contrôle la conformité des produits et gère le système national de métrologie.",
+   "ville": "Blantyre",
+   "site_web": "http://www.mbsmw.org",
+   "telephone": "+265 1 870 488",
+   "email": "mbs@mbsmw.org",
+   "source_url": "https://www.iso.org/member/1921.html"
+  },
+  {
+   "iso2": "MZ",
+   "type_acteur": "normes_controle",
+   "nom": "Instituto Nacional de Normalização e Qualidade (INNOQ)",
+   "description": "Institut national mozambicain de normalisation et de qualité : normes, métrologie et certification des produits destinés au marché intérieur et à l'export.",
+   "ville": "Maputo",
+   "site_web": "http://www.innoq.gov.mz",
+   "telephone": "+258 21 303 822",
+   "email": null,
+   "source_url": "https://www.iso.org/organization/1978.html"
+  },
+  {
+   "iso2": "NA",
+   "type_acteur": "normes_controle",
+   "nom": "Namibian Standards Institution (NSI)",
+   "description": "Organisme national de normalisation de la Namibie : il promeut les normes et l'assurance qualité dans l'industrie et le commerce pour faciliter l'accès aux marchés.",
+   "ville": "Windhoek",
+   "site_web": "http://www.nsi.com.na",
+   "telephone": "+264 61 386 400",
+   "email": null,
+   "source_url": "https://www.iso.org/member/1569.html"
+  },
+  {
+   "iso2": "ZA",
+   "type_acteur": "normes_controle",
+   "nom": "South African Bureau of Standards (SABS)",
+   "description": "Organisme national sud-africain de normalisation : élaboration des normes, essais et certification ; il héberge aussi la coordination régionale des normes de la SADC.",
+   "ville": "Pretoria",
+   "site_web": "https://www.sabs.co.za/",
+   "telephone": "+27 12 428 7911",
+   "email": "wto@sabs.co.za",
+   "source_url": "https://www.iso.org/member/1485.html"
+  },
+  {
+   "iso2": "ZM",
+   "type_acteur": "normes_controle",
+   "nom": "Zambia Bureau of Standards (ZABS)",
+   "description": "Organisme national de normalisation de la Zambie : normes, essais, métrologie et programmes d'assurance qualité pour améliorer le commerce des produits zambiens.",
+   "ville": "Lusaka",
+   "site_web": "http://www.zabs.org.zm",
+   "telephone": "+260 211 231 385",
+   "email": null,
+   "source_url": "https://www.iso.org/member/2215.html"
+  },
+  {
+   "iso2": "ZW",
+   "type_acteur": "normes_controle",
+   "nom": "Standards Association of Zimbabwe (SAZ)",
+   "description": "Organisme national de normalisation du Zimbabwe : il publie les normes nationales, certifie les produits, réalise essais et étalonnages et tient le point d'information OMC sur les obstacles techniques.",
+   "ville": "Harare",
+   "site_web": "http://www.saz.org.zw",
+   "telephone": "+263 4 882 017",
+   "email": "marketing@saz.org.zw",
+   "source_url": "https://www.iso.org/member/308829.html"
+  },
+  {
+   "iso2": "DZ",
+   "type_acteur": "autorite_commerce",
+   "nom": "Ministère du Commerce Extérieur et de la Promotion des Exportations",
+   "description": "Ministère algérien chargé des échanges extérieurs : accords commerciaux dont la ZLECAf, règles d'origine, encadrement des importations et soutien aux exportateurs.",
+   "ville": "Alger",
+   "site_web": "https://www.mcepe.gov.dz",
+   "telephone": null,
+   "email": null,
+   "source_url": "https://www.mcepe.gov.dz/"
+  },
+  {
+   "iso2": "EG",
+   "type_acteur": "autorite_commerce",
+   "nom": "Ministry of Investment and Foreign Trade",
+   "description": "Ministère égyptien qui réunit depuis 2024 l'investissement et le commerce extérieur : accords commerciaux, affaires OMC, défense commerciale et facilitation des échanges.",
+   "ville": "Nouvelle Capitale administrative",
+   "site_web": "https://www.mift.gov.eg",
+   "telephone": null,
+   "email": "info@mift.gov.eg",
+   "source_url": "https://www.mift.gov.eg/contact/index?page=Index"
+  },
+  {
+   "iso2": "TN",
+   "type_acteur": "autorite_commerce",
+   "nom": "Point focal ZLECAf (Département Afrique, ministère du Commerce et du Développement des Exportations)",
+   "description": "Plateforme du département Afrique du ministère tunisien du Commerce, point focal et président du Comité national de mise en œuvre de la ZLECAf : elle informe les entreprises sur la ZLECAf et le COMESA.",
+   "ville": "Tunis",
+   "site_web": "https://africatradeagreements.tn",
+   "telephone": "+216 71 240 467",
+   "email": "contact@africatradeagreements.tn",
+   "source_url": "https://africatradeagreements.tn/fr/contact/"
+  }
+ ],
+ "manquants": [
+  {
+   "iso2": "GN",
+   "type_acteur": "normes_controle",
+   "raison": "Institut Guinéen de Normalisation et de Métrologie (IGNM, décret de 2023) : ignm.gov.gn n'affiche qu'une page d'attente ; la fiche ISO de la Guinée porte un ancien intitulé de ministère et une adresse yahoo ; aucun contact officiel vérifié."
+  },
+  {
+   "iso2": "GW",
+   "type_acteur": "normes_controle",
+   "raison": "Aucun organisme national de normalisation identifiable (ancien sigle DSNPQ, fiche ISO au nom d'un ministère avec adresse yahoo) ; aucun site ni contact officiel."
+  },
+  {
+   "iso2": "CV",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministério da Economia, Comércio, Indústria e Transição Digital : la page governo.cv ne donne aucun contact ; la DNICE n'apparaît qu'avec une adresse e-mail propre à un appel d'offres énergétique."
+  },
+  {
+   "iso2": "CV",
+   "type_acteur": "chambre_commerce",
+   "raison": "Câmara de Comércio, Indústria e Serviços de Sotavento : cciss.cv a toujours un certificat expiré ; aucun contact lu sur une page officielle."
+  },
+  {
+   "iso2": "GN",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministère de l'Industrie et du Commerce (Fatima Camara installée en février 2026 selon la presse) : aucun site officiel fiable, commerce.gov.gn déjà jugé douteux."
+  },
+  {
+   "iso2": "GN",
+   "type_acteur": "chambre_commerce",
+   "raison": "CCIAG : toujours aucun site officiel ni contact vérifié (seulement de la presse)."
+  },
+  {
+   "iso2": "GW",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministère chargé du commerce : aucun domaine gouvernemental trouvé, seule une fiche ISO ancienne avec adresse yahoo."
+  },
+  {
+   "iso2": "GW",
+   "type_acteur": "chambre_commerce",
+   "raison": "CCIAS : aucun site ni contact officiel trouvé."
+  },
+  {
+   "iso2": "GH",
+   "type_acteur": "chambre_commerce",
+   "raison": "Ghana National Chamber of Commerce and Industry : le site probable ghanachamber.org refuse la lecture automatisée (403) ; aucun contact lu sur une page officielle."
+  },
+  {
+   "iso2": "GH",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : National AfCFTA Coordination Office (ministère du Commerce) sans page officielle propre lisible (page GIPC en 403)."
+  },
+  {
+   "iso2": "CI",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : Comité National de la ZLECAf (CN-ZLECAf, décret 2018-514) sans site officiel, seulement un compte LinkedIn."
+  },
+  {
+   "iso2": "BJ",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : comité national de suivi (décret 2020-535) sans page ni contact propres."
+  },
+  {
+   "iso2": "BF",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : comité national de mise en œuvre sans page ni contact propres."
+  },
+  {
+   "iso2": "LR",
+   "type_acteur": "chambre_commerce",
+   "raison": "liberiachamber.org refuse la lecture (HTTP 406) et avait été jugé détourné ; aucun autre site officiel, seul un téléphone de presse (communiqué 2025) relevé hors source officielle."
+  },
+  {
+   "iso2": "ML",
+   "type_acteur": "autorite_commerce",
+   "raison": "seuls contacts trouvés : ceux de l'ancienne DNCC (Quinzambougou, +223 20 21 23 14) sur mali.tradeportal.org, or la DNCC a été remplacée par la DGCC en 2017 ; ministère sans site joignable."
+  },
+  {
+   "iso2": "LR",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : Liberia AfCFTA Implementation Committee logé au MOCI, sans page ni contact propres."
+  },
+  {
+   "iso2": "ML",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national ni point focal publié avec un contact."
+  },
+  {
+   "iso2": "MR",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : pilotée par la direction du commerce extérieur du ministère, sans page ni contact propres."
+  },
+  {
+   "iso2": "NE",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : cadre institutionnel (arrêté 075/PM) et stratégie 2025, mais aucune page ni contact propres au comité."
+  },
+  {
+   "iso2": "SN",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : comités de pilotage et technique au ministère du Commerce, sans page ni contact propres."
+  },
+  {
+   "iso2": "SL",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : National Implementation Committee coordonné par le MTI, seul un contact personnel (Gmail) publié par la CEA."
+  },
+  {
+   "iso2": "TG",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : secrétariat permanent du CN-ZLECAf domicilié au ministère du Commerce (TdR 2022), sans page ni contact propres vérifiables."
+  },
+  {
+   "iso2": "CF",
+   "type_acteur": "normes_controle",
+   "raison": "Aucun organisme de normalisation actif trouvé (ancien service SNQCA cité dans un document STDF ancien, absent des membres ISO) ; aucun contact officiel."
+  },
+  {
+   "iso2": "GQ",
+   "type_acteur": "normes_controle",
+   "raison": "AGENOR (Agencia Nacional de Normalización y Certificación de Productos) inaugurée en 2025 selon Prensa Latina, mais ni site ni contact officiel trouvé ; pas membre de l'ISO."
+  },
+  {
+   "iso2": "ST",
+   "type_acteur": "normes_controle",
+   "raison": "SENAPIQ-STP est membre correspondant ISO, mais la page ISO donne un téléphone tronqué (+239 222 803), une adresse yahoo personnelle et un site (senapi-stp.net) détourné vers un site japonais sans rapport."
+  },
+  {
+   "iso2": "CF",
+   "type_acteur": "autorite_commerce",
+   "raison": "Toujours aucun site gouv.cf du ministère ; contacts seulement dans les annuaires OMPI/ISO avec adresses yahoo divergentes."
+  },
+  {
+   "iso2": "CF",
+   "type_acteur": "chambre_commerce",
+   "raison": "Aucun site ni contact officiel trouvé."
+  },
+  {
+   "iso2": "TD",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministère du Commerce et de l'Industrie (ministre Guibolo Fanga Mathieu, août 2026) toujours sans site officiel trouvé."
+  },
+  {
+   "iso2": "TD",
+   "type_acteur": "chambre_commerce",
+   "raison": "Aucun site ni contact vérifié pour la CCIAMA."
+  },
+  {
+   "iso2": "CG",
+   "type_acteur": "chambre_commerce",
+   "raison": "Aucun site officiel pour les chambres de Brazzaville ou de Pointe-Noire (CCIAM) ; contacts seulement dans des annuaires."
+  },
+  {
+   "iso2": "GQ",
+   "type_acteur": "autorite_commerce",
+   "raison": "Aucun site officiel du ministère trouvé."
+  },
+  {
+   "iso2": "GQ",
+   "type_acteur": "chambre_commerce",
+   "raison": "Aucun site ni contact vérifié."
+  },
+  {
+   "iso2": "GA",
+   "type_acteur": "autorite_commerce",
+   "raison": "Pas de site officiel ; ministère remanié le 11 octobre 2026 (Commerce, Industrie et Transformation, ministre Emmanuel Eyeghe Nze, selon Infos Gabon)."
+  },
+  {
+   "iso2": "GA",
+   "type_acteur": "chambre_commerce",
+   "raison": "CCAIMAG sans site officiel trouvé ; seuls contacts dans un PDF ASSECAA ancien."
+  },
+  {
+   "iso2": "ST",
+   "type_acteur": "autorite_commerce",
+   "raison": "Aucun site officiel trouvé."
+  },
+  {
+   "iso2": "ST",
+   "type_acteur": "chambre_commerce",
+   "raison": "CCIAS toujours sans site officiel ; contacts seulement sur un site de radio privé."
+  },
+  {
+   "iso2": "BI",
+   "type_acteur": "chambre_commerce",
+   "raison": "cfcib.bi répond 503 ; aucun contact officiel lisible."
+  },
+  {
+   "iso2": "CM",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national doté d'une page et de contacts propres trouvé (même constat pour CF, TD, CG, CD, GQ, GA, ST, BI, RW ; le Burundi a créé un comité en 2024, sans page propre)."
+  },
+  {
+   "iso2": "KM",
+   "type_acteur": "normes_controle",
+   "raison": "Le seul organisme référencé (CSNQ, page « organisation en coopération » de l'ISO) a des coordonnées manifestement anciennes (numéro à 6 chiffres, adresse snpt.km) ; un décret du 15 octobre 2025 crée un nouvel organisme de normalisation (OCNM) sans site ni contact trouvé."
+  },
+  {
+   "iso2": "KM",
+   "type_acteur": "autorite_commerce",
+   "raison": "Toujours aucun site du ministère chargé de l'Économie et du Commerce (economie.gouv.km et commerce.gouv.km ne résolvent pas) ; beit-salam.km ne publie pas de contacts des ministères."
+  },
+  {
+   "iso2": "KM",
+   "type_acteur": "chambre_commerce",
+   "raison": "UCCIA toujours sans site officiel ; seuls des numéros d'une fiche COMESA de 2021, non confirmés par une source officielle."
+  },
+  {
+   "iso2": "ER",
+   "type_acteur": "autorite_commerce",
+   "raison": "Pas de site du Ministry of Trade and Industry ; shabait.com (ministère de l'Information) ne donne pas ses coordonnées ; seule une fiche COMESA non datée."
+  },
+  {
+   "iso2": "ER",
+   "type_acteur": "chambre_commerce",
+   "raison": "Aucun site ni contact officiel pour la chambre nationale d'Érythrée."
+  },
+  {
+   "iso2": "SS",
+   "type_acteur": "chambre_commerce",
+   "raison": "South Sudan National Chamber of Commerce, Industry and Agriculture sans site officiel ; direction contestée (le ministre du Commerce a annulé une direction autoproclamée en 2026)."
+  },
+  {
+   "iso2": "SD",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministère de l'Industrie et du Commerce sans site joignable (mit.gov.sd, moit.gov.sd, trade.gov.sd ne résolvent pas) ; le portail sudan.gov.sd ne le lie pas ; guerre, ministère replié à Port-Soudan."
+  },
+  {
+   "iso2": "MG",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministère du Commerce et de la Consommation (créé en octobre 2025) toujours sans site ; commerce.gov.mg ne résout pas, midsp.gov.mg est suspendu, mcc.gov.mg sert désormais la Communication et la Culture."
+  },
+  {
+   "iso2": "TZ",
+   "type_acteur": "chambre_commerce",
+   "raison": "tccia.com et tccia.co.tz servent des sites de paris ; tccia.or.tz n'affiche qu'une page « Site ready » sans contact."
+  },
+  {
+   "iso2": "ZM",
+   "type_acteur": "autorite_commerce",
+   "raison": "Ministry of Commerce, Trade and Industry scindé en octobre 2026 (Ministry of Trade and Exports / Ministry of Industry, selon Wikipédia seulement) ; mcti.gov.zm toujours injoignable, aucun site du nouveau ministère trouvé. Seul le Zambia Trade Information Portal (zambiatradeportal.gov.zm) répond."
+  },
+  {
+   "iso2": "AO",
+   "type_acteur": "chambre_commerce",
+   "raison": "CCIA : ccia.ao répond mais sert une page vide ; aucun autre site officiel ni page gouvernementale avec contacts trouvés (seulement presse et annuaires)."
+  },
+  {
+   "iso2": "DZ",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "EG",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "LY",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "MA",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "AO",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "BW",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "SZ",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "LS",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "MW",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "MZ",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "NA",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "ZA",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "ZM",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  },
+  {
+   "iso2": "ZW",
+   "type_acteur": "autorite_commerce",
+   "raison": "ZLECAf : aucun comité national, secrétariat ou point focal doté d'une page officielle propre avec contact ; suivi assuré au sein du ministère du commerce (contacts trouvés seulement nominatifs, sur des sites tiers)."
+  }
+ ]
+}
