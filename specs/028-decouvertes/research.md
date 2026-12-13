@@ -32,3 +32,11 @@ Faits vérifiés (Wikipédia FR/EN, presse, Science 1978) avant rédaction. Corr
 - **Zang** : Cardiopad, Rolex Award (jeune lauréat) 2014, Africa Prize 2016 ; pas de « première tablette médicale africaine ».
 - **Kamkwamba** : vers 2002, à 14 ans ; bois de gommier bleu, pièces de vélo, dynamo ; le livre *Using Energy* ; lumière et radio ; la pompe du village est solaire, à ne pas confondre.
 - **Diop** : laboratoire de radiocarbone de l'IFAN, créé en 1963, opérationnel en 1966 ; « l'un des premiers d'Afrique ».
+
+## R6 — Inventeurs afro-descendants et inventions récentes (demande d'Issa du 2026-12-03)
+Migration 58 : une découverte porte SOIT un pays d'Afrique, SOIT le pays de naissance d'un inventeur afro-descendant ; la révélation l'affiche sans drapeau africain, et sa troisième épreuve est un second choix au lieu de la carte. Faits retenus (Wikipédia FR/EN, National Inventors Hall of Fame), à faire relire avant la production :
+- **Lewis Howard Latimer** : né en 1848 à Chelsea (Massachusetts), parents ayant fui l'esclavage en Virginie ; dessins de la demande de brevet du téléphone de Bell (1876) ; brevet d'une lampe avec Joseph Nichols (1881) puis d'un procédé de fabrication des filaments de carbone (1882), fibres cuites dans une enveloppe de carton ; chez Edison à partir de 1884 ; mort en 1928. Pas de « inventeur de l'ampoule ».
+- **Gladys West** : née en 1930 en Virginie ; à Dahlgren dès 1956 ; traitement des données de Seasat puis Geosat, rapport de 1986 ; modèles du géoïde à la base du calcul des positions GPS ; temple de la renommée des pionniers de l'espace de l'US Air Force en 2018. Pas de « inventrice du GPS ».
+- **Marian Croak** : née en 1955 à New York ; Bell Labs / AT&T dès 1982 ; plus de 200 brevets, une grande partie sur la VoIP ; don par SMS après Katrina (2005) ; National Inventors Hall of Fame 2022. Pas de « inventrice d'internet ».
+
+Personnalités ajoutées aux fiches pays par le seed 019 (créées si absentes, puis rattachées) : Imhotep, Fatima al-Fihri, Allan MacLeod Cormack, Ahmed Zewail, Arthur Zang, William Kamkwamba. Les attributions « selon la tradition » restent formulées ainsi dans leur biographie.

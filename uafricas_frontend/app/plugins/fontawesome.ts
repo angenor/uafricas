@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
   faEraser,
   faTruck,
+  faFlask,
   faArrowRight,
   faUpload,
   faDrawPolygon,
@@ -299,6 +300,7 @@ config.autoAddCss = false
 // Add icons to library
 library.add(
   faTruck,
+  faFlask,
   faEraser,
   faArrowRotateLeft,
   faAsterisk,

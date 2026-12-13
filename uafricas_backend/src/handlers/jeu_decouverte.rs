@@ -53,10 +53,12 @@ async fn charger(pool: &PgPool, slug: &str) -> Result<DecouverteRow, ApiErreur> 
     sqlx::query_as::<_, DecouverteRow>(
         "SELECT d.id, d.slug, d.titre, d.objet, d.accroche, d.domaine, d.epoque, d.schema_url,
                 d.schema_alt, d.auteur, d.revelation, d.sources_titres, d.sources_urls,
-                LOWER(p.code_iso2) AS pays_iso, p.nom AS pays_nom,
+                CASE WHEN d.pays_id IS NULL THEN NULL ELSE LOWER(p.code_iso2) END AS pays_iso,
+                p.nom AS pays_nom, d.pays_id IS NULL AS afro_descendant,
+                (SELECT f.id FROM country_profile.fiche_pays f WHERE f.pays_id = d.pays_id LIMIT 1) AS fiche_origine_id,
                 pc.id AS personnalite_id, pc.fiche_pays_id
            FROM jeu.decouverte d
-           JOIN shared.pays p ON p.id = d.pays_id
+           JOIN shared.pays p ON p.id = COALESCE(d.pays_id, d.pays_naissance_id)
            LEFT JOIN country_profile.personnalite_connue pc
                   ON pc.id = d.personnalite_id AND pc.deleted_at IS NULL
           WHERE d.slug = $1 AND d.etat = 'publiee'",
@@ -112,6 +114,8 @@ pub async fn obtenir(pool: web::Data<PgPool>, path: web::Path<String>) -> Result
             pays: PaysDecouverte { iso: d.pays_iso.unwrap_or_default(), nom: d.pays_nom },
             texte: d.revelation,
             lien_personnalite,
+            lien_pays: d.fiche_origine_id.map(|f| format!("/opportunite-afrique/{f}")),
+            afro_descendant: d.afro_descendant,
         },
         sources,
         epreuves_jouables: jouables,

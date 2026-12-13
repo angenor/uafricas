@@ -13,7 +13,7 @@ interface ApiResponse<T> {
 
 export type DomaineDecouverte =
   | 'mathematiques' | 'metallurgie' | 'architecture' | 'savoir'
-  | 'medecine' | 'chimie' | 'energie' | 'datation'
+  | 'medecine' | 'chimie' | 'energie' | 'datation' | 'telecommunications'
 
 export const LIBELLES_DOMAINE: Record<DomaineDecouverte, string> = {
   mathematiques: 'Mathématiques',
@@ -24,6 +24,7 @@ export const LIBELLES_DOMAINE: Record<DomaineDecouverte, string> = {
   chimie: 'Chimie',
   energie: 'Énergie',
   datation: 'Dater le passé',
+  telecommunications: 'Télécommunications',
 }
 
 export interface DecouverteResumeAPI {
@@ -60,9 +61,13 @@ export interface DecouverteDetailAPI {
   etapes: EtapeDecouverteAPI[]
   revelation: {
     auteur: string
+    /** Pays d'Afrique ; pour un afro-descendant, son pays de naissance (`iso` vide). */
     pays: { iso: string, nom: string }
     texte: string
     lien_personnalite: string | null
+    /** Fiche Afripulse du pays, absente pour un afro-descendant. */
+    lien_pays: string | null
+    afro_descendant: boolean
   }
   sources: { titre: string, url: string }[]
   epreuves_jouables: number

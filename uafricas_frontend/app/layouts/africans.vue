@@ -34,6 +34,9 @@
     <ClientOnly>
       <MediaBarreLecturePersistante />
     </ClientOnly>
+    <ClientOnly>
+      <JeuProposerJouer v-if="estConnecte" />
+    </ClientOnly>
   </div>
 </template>
 

@@ -1,743 +1,1021 @@
 [
-  {
-    "slug": "os-ishango",
-    "titre": "L'os qui compte",
-    "objet": "Un os gravé de 168 encoches, en trois colonnes",
-    "accroche": "Il y a vingt mille ans, quelqu'un a gravé des traits sur un os, en rangées soigneusement séparées. Pourquoi ?",
-    "domaine": "mathematiques",
-    "epoque": "Il y a environ 20 000 ans",
-    "annee_tri": -18000,
-    "pays_iso": "CD",
-    "auteur": "Les habitants d'Ishango, au bord du lac Édouard",
-    "personnalite": null,
-    "revelation": "L'os a été trouvé en 1950 par le géologue Jean de Heinzelin à Ishango, au bord du lac Édouard, là où naît la Semliki, en République démocratique du Congo. Il est daté d'environ 20 000 ans, une date encore discutée. C'est l'un des plus anciens objets connus qui portent des traces de calcul.",
-    "schema_alt": "Un os allongé, vu de côté, avec un éclat de quartz fiché à une extrémité et trois colonnes d'encoches.",
-    "sources": [
-      [
-        "Os d'Ishango — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Os_d%27Ishango"
-      ]
+ {
+  "slug": "os-ishango",
+  "titre": "L'os qui compte",
+  "objet": "Un os gravé de 168 encoches, en trois colonnes",
+  "accroche": "Il y a vingt mille ans, quelqu'un a gravé des traits sur un os, en rangées soigneusement séparées. Pourquoi ?",
+  "domaine": "mathematiques",
+  "epoque": "Il y a environ 20 000 ans",
+  "annee_tri": -18000,
+  "pays_iso": "CD",
+  "auteur": "Les habitants d'Ishango, au bord du lac Édouard",
+  "personnalite": null,
+  "revelation": "L'os a été trouvé en 1950 par le géologue Jean de Heinzelin à Ishango, au bord du lac Édouard, là où naît la Semliki, en République démocratique du Congo. Il est daté d'environ 20 000 ans, une date encore discutée. C'est l'un des plus anciens objets connus qui portent des traces de calcul.",
+  "schema_alt": "Un os allongé, vu de côté, avec un éclat de quartz fiché à une extrémité et trois colonnes d'encoches.",
+  "sources": [
+   [
+    "Os d'Ishango — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Os_d%27Ishango"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Un manche d'outil",
+    "texte": "C'est un os de babouin long d'une dizaine de centimètres. À une extrémité, un éclat de quartz est fiché : l'objet servait sans doute aussi d'outil pour graver ou couper.",
+    "description_schema": "L'os seul apparaît, avec l'éclat de quartz au bout."
+   },
+   {
+    "titre": "Des encoches en rangées",
+    "texte": "Sur trois faces, 168 encoches sont groupées en trois colonnes. Les groupes sont nettement séparés : ce ne sont pas des marques de décoration au hasard.",
+    "description_schema": "Les trois colonnes d'encoches apparaissent le long de l'os."
+   },
+   {
+    "titre": "Compter par groupes",
+    "texte": "Dans une colonne, les groupes comptent 11, 13, 17 et 19 traits ; dans une autre, 11, 21, 19 et 9. Les deux colonnes font chacune 60. L'os a probablement servi à compter et à garder une trace.",
+    "description_schema": "Une colonne est mise en évidence, ses groupes de traits séparés."
+   },
+   {
+    "titre": "Des lectures discutées",
+    "texte": "Certains y ont vu un calendrier lunaire, d'autres une suite de nombres premiers (11, 13, 17, 19). Ces lectures sont aujourd'hui discutées par les spécialistes ; l'idée d'un outil de comptage reste la plus prudente.",
+    "description_schema": "Des points d'interrogation se posent à côté des groupes de traits."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "À quoi l'os d'Ishango a-t-il le plus probablement servi ?",
+    "propositions": [
+     "À compter et garder une trace",
+     "À jouer de la musique",
+     "À coudre des peaux",
+     "À tailler des pierres de construction"
     ],
-    "etapes": [
-      {
-        "titre": "Un manche d'outil",
-        "texte": "C'est un os de babouin long d'une dizaine de centimètres. À une extrémité, un éclat de quartz est fiché : l'objet servait sans doute aussi d'outil pour graver ou couper.",
-        "description_schema": "L'os seul apparaît, avec l'éclat de quartz au bout."
-      },
-      {
-        "titre": "Des encoches en rangées",
-        "texte": "Sur trois faces, 168 encoches sont groupées en trois colonnes. Les groupes sont nettement séparés : ce ne sont pas des marques de décoration au hasard.",
-        "description_schema": "Les trois colonnes d'encoches apparaissent le long de l'os."
-      },
-      {
-        "titre": "Compter par groupes",
-        "texte": "Dans une colonne, les groupes comptent 11, 13, 17 et 19 traits ; dans une autre, 11, 21, 19 et 9. Les deux colonnes font chacune 60. L'os a probablement servi à compter et à garder une trace.",
-        "description_schema": "Une colonne est mise en évidence, ses groupes de traits séparés."
-      },
-      {
-        "titre": "Des lectures discutées",
-        "texte": "Certains y ont vu un calendrier lunaire, d'autres une suite de nombres premiers (11, 13, 17, 19). Ces lectures sont aujourd'hui discutées par les spécialistes ; l'idée d'un outil de comptage reste la plus prudente.",
-        "description_schema": "Des points d'interrogation se posent à côté des groupes de traits."
-      }
+    "bonne": 1,
+    "explication": "Ses 168 encoches, groupées en colonnes bien séparées, en font l'un des plus anciens outils de comptage connus. Les lectures en calendrier lunaire ou en nombres premiers restent discutées."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre, du plus ancien au plus récent.",
+    "elements": [
+     "Gravure des encoches sur l'os",
+     "Découverte à Ishango par Jean de Heinzelin",
+     "Lecture des groupes de 11, 13, 17 et 19 traits"
     ],
-    "epreuves": {
-      "choix": {
-        "enonce": "À quoi l'os d'Ishango a-t-il le plus probablement servi ?",
-        "propositions": [
-          "À compter et garder une trace",
-          "À jouer de la musique",
-          "À coudre des peaux",
-          "À tailler des pierres de construction"
-        ],
-        "bonne": 1,
-        "explication": "Ses 168 encoches, groupées en colonnes bien séparées, en font l'un des plus anciens outils de comptage connus. Les lectures en calendrier lunaire ou en nombres premiers restent discutées."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre, du plus ancien au plus récent.",
-        "elements": [
-          "Gravure des encoches sur l'os",
-          "Découverte à Ishango par Jean de Heinzelin",
-          "Lecture des groupes de 11, 13, 17 et 19 traits"
-        ],
-        "explication": "L'os est gravé il y a environ 20 000 ans, trouvé en 1950, puis étudié par les chercheurs, qui ont relevé les groupes de traits de chaque colonne."
-      },
-      "carte": {
-        "enonce": "Dans quel pays l'os d'Ishango a-t-il été trouvé ?",
-        "explication": "À Ishango, au bord du lac Édouard, en République démocratique du Congo."
-      }
-    },
-    "auteur_collectif": true
+    "explication": "L'os est gravé il y a environ 20 000 ans, trouvé en 1950, puis étudié par les chercheurs, qui ont relevé les groupes de traits de chaque colonne."
+   },
+   "carte": {
+    "enonce": "Dans quel pays l'os d'Ishango a-t-il été trouvé ?",
+    "explication": "À Ishango, au bord du lac Édouard, en République démocratique du Congo."
+   }
   },
-  {
-    "slug": "acier-haya",
-    "titre": "Le fer qui devient acier",
-    "objet": "Un four en argile et ses tuyères, au bord du lac Victoria",
-    "accroche": "Pour faire de l'acier, il faut beaucoup de chaleur et un peu de carbone. Comment y arriver avec de l'argile, du charbon de bois et du minerai ?",
-    "domaine": "metallurgie",
-    "epoque": "Il y a 1 500 à 2 000 ans",
-    "annee_tri": 100,
-    "pays_iso": "TZ",
-    "auteur": "Les forgerons haya",
-    "personnalite": null,
-    "revelation": "Les Haya vivent à l'ouest du lac Victoria, dans la région de Kagera, en Tanzanie. En 1978, l'archéologue Peter Schmidt et l'ingénieur Donald Avery ont publié dans la revue Science les fouilles de leurs anciens fours : de l'acier carboné y était produit il y a 1 500 à 2 000 ans. La façon exacte dont ces fours chauffaient fait encore débat.",
-    "schema_alt": "Un four en forme de cône, coupé pour montrer l'intérieur, avec des tuyaux d'argile qui y entrent à la base.",
-    "sources": [
-      [
-        "Iron metallurgy in Africa — Wikipedia",
-        "https://en.wikipedia.org/wiki/Iron_metallurgy_in_Africa"
-      ],
-      [
-        "P. Schmidt et D. H. Avery, « Complex iron smelting and prehistoric culture in Tanzania », Science, 1978",
-        "https://doi.org/10.1126/science.201.4361.1085"
-      ]
+  "auteur_collectif": true
+ },
+ {
+  "slug": "acier-haya",
+  "titre": "Le fer qui devient acier",
+  "objet": "Un four en argile et ses tuyères, au bord du lac Victoria",
+  "accroche": "Pour faire de l'acier, il faut beaucoup de chaleur et un peu de carbone. Comment y arriver avec de l'argile, du charbon de bois et du minerai ?",
+  "domaine": "metallurgie",
+  "epoque": "Il y a 1 500 à 2 000 ans",
+  "annee_tri": 100,
+  "pays_iso": "TZ",
+  "auteur": "Les forgerons haya",
+  "personnalite": null,
+  "revelation": "Les Haya vivent à l'ouest du lac Victoria, dans la région de Kagera, en Tanzanie. En 1978, l'archéologue Peter Schmidt et l'ingénieur Donald Avery ont publié dans la revue Science les fouilles de leurs anciens fours : de l'acier carboné y était produit il y a 1 500 à 2 000 ans. La façon exacte dont ces fours chauffaient fait encore débat.",
+  "schema_alt": "Un four en forme de cône, coupé pour montrer l'intérieur, avec des tuyaux d'argile qui y entrent à la base.",
+  "sources": [
+   [
+    "Iron metallurgy in Africa — Wikipedia",
+    "https://en.wikipedia.org/wiki/Iron_metallurgy_in_Africa"
+   ],
+   [
+    "P. Schmidt et D. H. Avery, « Complex iron smelting and prehistoric culture in Tanzania », Science, 1978",
+    "https://doi.org/10.1126/science.201.4361.1085"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Un four d'argile",
+    "texte": "Le four est un cône d'argile et de scories, haut comme un enfant. On le remplit de charbon de bois et de minerai de fer, couche par couche.",
+    "description_schema": "Le four en coupe apparaît, avec les couches de charbon et de minerai."
+   },
+   {
+    "titre": "Souffler l'air",
+    "texte": "Des soufflets poussent l'air dans le four par des tuyères, des tuyaux d'argile. Plus il y a d'air, plus le charbon brûle fort.",
+    "description_schema": "Les tuyères et des flèches d'air apparaissent à la base du four."
+   },
+   {
+    "titre": "Des tuyères dans le feu",
+    "texte": "Selon les fouilles de Schmidt et Avery, les tuyères entraient profondément dans le four : l'air y était réchauffé avant d'atteindre le charbon. Cette explication est discutée par d'autres spécialistes.",
+    "description_schema": "La partie des tuyères plongée dans le four est mise en évidence."
+   },
+   {
+    "titre": "Du fer à l'acier",
+    "texte": "Le minerai se réduit en fer, et le carbone du charbon s'y mêle. Avec la bonne quantité de carbone, on obtient de l'acier : un métal plus dur, qui garde mieux son tranchant.",
+    "description_schema": "Une loupe de métal apparaît au fond du four."
+   },
+   {
+    "titre": "Une technique qui se transmet",
+    "texte": "Ces savoirs se transmettaient entre forgerons. En 1976, des anciens haya ont reconstruit un four devant les chercheurs, qui ont pu observer la fonte.",
+    "description_schema": "Le four entier est montré, avec des fumées au sommet."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Qu'apporte le charbon de bois au fer pour en faire de l'acier ?",
+    "propositions": [
+     "Du carbone",
+     "Du cuivre",
+     "De l'eau",
+     "Du sel"
     ],
-    "etapes": [
-      {
-        "titre": "Un four d'argile",
-        "texte": "Le four est un cône d'argile et de scories, haut comme un enfant. On le remplit de charbon de bois et de minerai de fer, couche par couche.",
-        "description_schema": "Le four en coupe apparaît, avec les couches de charbon et de minerai."
-      },
-      {
-        "titre": "Souffler l'air",
-        "texte": "Des soufflets poussent l'air dans le four par des tuyères, des tuyaux d'argile. Plus il y a d'air, plus le charbon brûle fort.",
-        "description_schema": "Les tuyères et des flèches d'air apparaissent à la base du four."
-      },
-      {
-        "titre": "Des tuyères dans le feu",
-        "texte": "Selon les fouilles de Schmidt et Avery, les tuyères entraient profondément dans le four : l'air y était réchauffé avant d'atteindre le charbon. Cette explication est discutée par d'autres spécialistes.",
-        "description_schema": "La partie des tuyères plongée dans le four est mise en évidence."
-      },
-      {
-        "titre": "Du fer à l'acier",
-        "texte": "Le minerai se réduit en fer, et le carbone du charbon s'y mêle. Avec la bonne quantité de carbone, on obtient de l'acier : un métal plus dur, qui garde mieux son tranchant.",
-        "description_schema": "Une loupe de métal apparaît au fond du four."
-      },
-      {
-        "titre": "Une technique qui se transmet",
-        "texte": "Ces savoirs se transmettaient entre forgerons. En 1976, des anciens haya ont reconstruit un four devant les chercheurs, qui ont pu observer la fonte.",
-        "description_schema": "Le four entier est montré, avec des fumées au sommet."
-      }
+    "bonne": 1,
+    "explication": "L'acier est du fer qui contient un peu de carbone. Dans le four, le carbone du charbon de bois se mêle au fer réduit."
+   },
+   "ordre": {
+    "enonce": "Remettez la fonte dans l'ordre.",
+    "elements": [
+     "Remplir le four de charbon et de minerai",
+     "Souffler l'air par les tuyères",
+     "Le minerai se réduit en fer",
+     "Le carbone se mêle au fer"
     ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Qu'apporte le charbon de bois au fer pour en faire de l'acier ?",
-        "propositions": [
-          "Du carbone",
-          "Du cuivre",
-          "De l'eau",
-          "Du sel"
-        ],
-        "bonne": 1,
-        "explication": "L'acier est du fer qui contient un peu de carbone. Dans le four, le carbone du charbon de bois se mêle au fer réduit."
-      },
-      "ordre": {
-        "enonce": "Remettez la fonte dans l'ordre.",
-        "elements": [
-          "Remplir le four de charbon et de minerai",
-          "Souffler l'air par les tuyères",
-          "Le minerai se réduit en fer",
-          "Le carbone se mêle au fer"
-        ],
-        "explication": "On charge le four, l'air fait brûler le charbon, le minerai se réduit en fer, puis le carbone s'y mêle."
-      },
-      "carte": {
-        "enonce": "Dans quel pays vivent les Haya, ces forgerons du lac Victoria ?",
-        "explication": "Les Haya vivent dans la région de Kagera, à l'ouest du lac Victoria, en Tanzanie."
-      }
-    },
-    "auteur_collectif": true
+    "explication": "On charge le four, l'air fait brûler le charbon, le minerai se réduit en fer, puis le carbone s'y mêle."
+   },
+   "carte": {
+    "enonce": "Dans quel pays vivent les Haya, ces forgerons du lac Victoria ?",
+    "explication": "Les Haya vivent dans la région de Kagera, à l'ouest du lac Victoria, en Tanzanie."
+   }
   },
-  {
-    "slug": "pyramide-djeser",
-    "titre": "L'escalier de pierre",
-    "objet": "Six terrasses de pierre empilées, à Saqqarah",
-    "accroche": "Avant elle, les tombeaux royaux étaient des bancs de briques. Comment passe-t-on d'un banc à une montagne de pierre ?",
-    "domaine": "architecture",
-    "epoque": "Vers 2670–2650 avant notre ère",
-    "annee_tri": -2660,
-    "pays_iso": "EG",
-    "auteur": "Imhotep, selon la tradition",
-    "personnalite": null,
-    "revelation": "La pyramide à degrés du roi Djéser se dresse à Saqqarah, en Égypte, vers 2670–2650 avant notre ère. La tradition l'attribue à Imhotep, conseiller du roi, dont le nom figure sur une base de statue trouvée sur le site. C'est le plus ancien édifice colossal en pierre taillée d'Égypte.",
-    "schema_alt": "Un banc rectangulaire en pierre, puis des terrasses de plus en plus petites empilées au-dessus, formant un escalier géant.",
-    "sources": [
-      [
-        "Pyramide de Djéser — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Pyramide_de_Dj%C3%A9ser"
-      ]
+  "auteur_collectif": true
+ },
+ {
+  "slug": "pyramide-djeser",
+  "titre": "L'escalier de pierre",
+  "objet": "Six terrasses de pierre empilées, à Saqqarah",
+  "accroche": "Avant elle, les tombeaux royaux étaient des bancs de briques. Comment passe-t-on d'un banc à une montagne de pierre ?",
+  "domaine": "architecture",
+  "epoque": "Vers 2670–2650 avant notre ère",
+  "annee_tri": -2660,
+  "pays_iso": "EG",
+  "auteur": "Imhotep, selon la tradition",
+  "personnalite": "Imhotep",
+  "revelation": "La pyramide à degrés du roi Djéser se dresse à Saqqarah, en Égypte, vers 2670–2650 avant notre ère. La tradition l'attribue à Imhotep, conseiller du roi, dont le nom figure sur une base de statue trouvée sur le site. C'est le plus ancien édifice colossal en pierre taillée d'Égypte.",
+  "schema_alt": "Un banc rectangulaire en pierre, puis des terrasses de plus en plus petites empilées au-dessus, formant un escalier géant.",
+  "sources": [
+   [
+    "Pyramide de Djéser — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Pyramide_de_Dj%C3%A9ser"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Le mastaba",
+    "texte": "Les rois étaient d'abord enterrés sous des mastabas : des bancs de briques crues, plats et rectangulaires, au-dessus d'un puits funéraire.",
+    "description_schema": "Un mastaba bas et rectangulaire apparaît."
+   },
+   {
+    "titre": "La pierre taillée",
+    "texte": "Pour Djéser, on bâtit en blocs de calcaire taillés : un matériau qui dure, mais qu'il faut extraire, tailler et hisser.",
+    "description_schema": "Le mastaba devient de pierre, ses blocs dessinés."
+   },
+   {
+    "titre": "Empiler des terrasses",
+    "texte": "Les bâtisseurs posent sur le premier banc des terrasses de plus en plus petites. La pyramide en compte d'abord quatre, puis six.",
+    "description_schema": "Des terrasses s'empilent au-dessus du mastaba."
+   },
+   {
+    "titre": "Un escalier vers le ciel",
+    "texte": "Le monument atteint une soixantaine de mètres. Ses degrés évoquent un escalier par lequel le roi monte vers le ciel.",
+    "description_schema": "La pyramide à six degrés est complète."
+   },
+   {
+    "titre": "Vers les pyramides lisses",
+    "texte": "Les rois suivants comblent les degrés pour obtenir des faces lisses : à Gizeh, un siècle plus tard, les grandes pyramides sont nées de cette première expérience.",
+    "description_schema": "Le contour d'une pyramide lisse se dessine en pointillé autour de l'escalier."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Quelle forme de tombeau la pyramide de Djéser a-t-elle prolongée ?",
+    "propositions": [
+     "Le mastaba",
+     "Le tumulus de terre",
+     "La tour ronde",
+     "La grotte creusée"
     ],
-    "etapes": [
-      {
-        "titre": "Le mastaba",
-        "texte": "Les rois étaient d'abord enterrés sous des mastabas : des bancs de briques crues, plats et rectangulaires, au-dessus d'un puits funéraire.",
-        "description_schema": "Un mastaba bas et rectangulaire apparaît."
-      },
-      {
-        "titre": "La pierre taillée",
-        "texte": "Pour Djéser, on bâtit en blocs de calcaire taillés : un matériau qui dure, mais qu'il faut extraire, tailler et hisser.",
-        "description_schema": "Le mastaba devient de pierre, ses blocs dessinés."
-      },
-      {
-        "titre": "Empiler des terrasses",
-        "texte": "Les bâtisseurs posent sur le premier banc des terrasses de plus en plus petites. La pyramide en compte d'abord quatre, puis six.",
-        "description_schema": "Des terrasses s'empilent au-dessus du mastaba."
-      },
-      {
-        "titre": "Un escalier vers le ciel",
-        "texte": "Le monument atteint une soixantaine de mètres. Ses degrés évoquent un escalier par lequel le roi monte vers le ciel.",
-        "description_schema": "La pyramide à six degrés est complète."
-      },
-      {
-        "titre": "Vers les pyramides lisses",
-        "texte": "Les rois suivants comblent les degrés pour obtenir des faces lisses : à Gizeh, un siècle plus tard, les grandes pyramides sont nées de cette première expérience.",
-        "description_schema": "Le contour d'une pyramide lisse se dessine en pointillé autour de l'escalier."
-      }
+    "bonne": 1,
+    "explication": "On a posé sur un premier banc funéraire, le mastaba, des terrasses de plus en plus petites."
+   },
+   "ordre": {
+    "enonce": "Remettez les étapes de la construction dans l'ordre.",
+    "elements": [
+     "Un mastaba de pierre",
+     "Quatre terrasses empilées",
+     "Six terrasses empilées",
+     "Des pyramides aux faces lisses"
     ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Quelle forme de tombeau la pyramide de Djéser a-t-elle prolongée ?",
-        "propositions": [
-          "Le mastaba",
-          "Le tumulus de terre",
-          "La tour ronde",
-          "La grotte creusée"
-        ],
-        "bonne": 1,
-        "explication": "On a posé sur un premier banc funéraire, le mastaba, des terrasses de plus en plus petites."
-      },
-      "ordre": {
-        "enonce": "Remettez les étapes de la construction dans l'ordre.",
-        "elements": [
-          "Un mastaba de pierre",
-          "Quatre terrasses empilées",
-          "Six terrasses empilées",
-          "Des pyramides aux faces lisses"
-        ],
-        "explication": "Du banc funéraire aux six degrés de Djéser, puis aux pyramides lisses de Gizeh."
-      },
-      "carte": {
-        "enonce": "Dans quel pays se trouve la pyramide de Djéser ?",
-        "explication": "À Saqqarah, près du Caire, en Égypte."
-      }
-    },
-    "auteur_collectif": false
+    "explication": "Du banc funéraire aux six degrés de Djéser, puis aux pyramides lisses de Gizeh."
+   },
+   "carte": {
+    "enonce": "Dans quel pays se trouve la pyramide de Djéser ?",
+    "explication": "À Saqqarah, près du Caire, en Égypte."
+   }
   },
-  {
-    "slug": "qarawiyyin",
-    "titre": "La maison du savoir",
-    "objet": "Une mosquée devenue école, au cœur de la médina de Fès",
-    "accroche": "Où se trouve le plus ancien établissement d'enseignement encore en activité au monde ?",
-    "domaine": "savoir",
-    "epoque": "Fondée en 859",
-    "annee_tri": 859,
-    "pays_iso": "MA",
-    "auteur": "Fatima al-Fihri, selon la tradition",
-    "personnalite": null,
-    "revelation": "Selon la tradition, rapportée par l'historien Ibn Abi Zar au XIVᵉ siècle, Fatima al-Fihri a fondé la mosquée al-Qarawiyyin à Fès, au Maroc, en 859, avec l'héritage de son père. L'UNESCO et le Livre Guinness des records la décrivent comme le plus ancien établissement d'enseignement encore en activité.",
-    "schema_alt": "Le plan d'une mosquée avec sa cour, des salles d'étude autour, et des rayons de livres.",
-    "sources": [
-      [
-        "Université Al Quaraouiyine — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Universit%C3%A9_Al_Quaraouiyine"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Une mosquée de quartier",
-        "texte": "Au IXᵉ siècle, Fès accueille des familles venues de Kairouan. L'une d'elles finance une mosquée dans le quartier des Kairouanais : al-Qarawiyyin.",
-        "description_schema": "Le plan de la mosquée et de sa cour apparaît."
-      },
-      {
-        "titre": "On y enseigne",
-        "texte": "Autour des prières, des maîtres enseignent le droit, la grammaire, la théologie. L'enseignement y est attesté au plus tard au XIIᵉ siècle.",
-        "description_schema": "Des salles d'étude se dessinent autour de la cour."
-      },
-      {
-        "titre": "Une bibliothèque",
-        "texte": "La mosquée réunit des manuscrits de toutes les disciplines, de l'astronomie à la médecine. Sa bibliothèque, restaurée, est l'une des plus anciennes d'Afrique.",
-        "description_schema": "Des rayons de livres apparaissent dans une salle."
-      },
-      {
-        "titre": "Des savants de passage",
-        "texte": "Des savants du Maghreb et d'al-Andalus y étudient ou y enseignent ; on y délivre une licence d'enseigner, l'ijaza.",
-        "description_schema": "Des flèches relient la mosquée à d'autres villes."
-      },
-      {
-        "titre": "Une université d'aujourd'hui",
-        "texte": "En 1963, al-Qarawiyyin devient une université d'État marocaine. Plus de onze siècles après sa fondation, on y étudie toujours.",
-        "description_schema": "L'ensemble du plan est complet, la cour au centre."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Selon la tradition, qui a fondé al-Qarawiyyin en 859 ?",
-        "propositions": [
-          "Fatima al-Fihri",
-          "Ibn Battuta",
-          "Mansa Moussa",
-          "Ibn Khaldoun"
-        ],
-        "bonne": 1,
-        "explication": "Selon la tradition, rapportée au XIVᵉ siècle, Fatima al-Fihri l'a fondée avec l'héritage de son père."
-      },
-      "ordre": {
-        "enonce": "Remettez l'histoire d'al-Qarawiyyin dans l'ordre.",
-        "elements": [
-          "Fondation de la mosquée",
-          "Enseignement attesté au XIIᵉ siècle",
-          "Université d'État en 1963"
-        ],
-        "explication": "Fondée en 859 selon la tradition, elle enseigne au plus tard au XIIᵉ siècle et devient université d'État en 1963."
-      },
-      "carte": {
-        "enonce": "Dans quel pays se trouve al-Qarawiyyin ?",
-        "explication": "À Fès, au Maroc."
-      }
-    },
-    "auteur_collectif": false
-  },
-  {
-    "slug": "manuscrits-tombouctou",
-    "titre": "Les pages sauvées",
-    "objet": "Des milliers de manuscrits sur l'astronomie, le droit, la médecine",
-    "accroche": "En 2012, une ville a dû faire sortir en secret des centaines de milliers de livres. Lesquels, et pourquoi ?",
-    "domaine": "savoir",
-    "epoque": "Du XIIIᵉ au XIXᵉ siècle",
-    "annee_tri": 1500,
-    "pays_iso": "ML",
-    "auteur": "Les savants et copistes de Tombouctou",
-    "personnalite": null,
-    "revelation": "Tombouctou, au Mali, fut un grand centre d'études. Ses manuscrits, la plupart des XVIIᵉ–XIXᵉ siècles et les plus anciens du XIIIᵉ, traitent d'astronomie, de mathématiques, de médecine, de droit et d'histoire. En 2012–2013, environ 350 000 manuscrits ont été évacués vers Bamako, sous la conduite d'Abdel Kader Haidara.",
-    "schema_alt": "Une page de manuscrit avec un schéma d'étoiles, des malles pleines de livres et une route vers Bamako.",
-    "sources": [
-      [
-        "Manuscrits de Tombouctou — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Manuscrits_de_Tombouctou"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Une ville d'études",
-        "texte": "Aux XVᵉ et XVIᵉ siècles, Tombouctou attire des savants autour de ses mosquées, Sankoré et Djingareyber. On y enseigne et on y copie des livres.",
-        "description_schema": "La silhouette de la ville et d'une mosquée apparaît."
-      },
-      {
-        "titre": "Copier pour transmettre",
-        "texte": "Les copistes reproduisent les textes à la main, sur papier, en arabe et parfois en songhaï ou en peul. Chaque famille garde sa bibliothèque.",
-        "description_schema": "Une page manuscrite se remplit de lignes."
-      },
-      {
-        "titre": "Tous les savoirs",
-        "texte": "Les manuscrits parlent d'astronomie, de mathématiques, de médecine, de droit, de grammaire et d'histoire : des calculs du calendrier aux remèdes par les plantes.",
-        "description_schema": "Un schéma d'étoiles et des chiffres apparaissent sur la page."
-      },
-      {
-        "titre": "2012 : les faire sortir",
-        "texte": "Quand la ville est occupée par des groupes armés, des bibliothécaires dirigés par Abdel Kader Haidara cachent les manuscrits dans des malles et les font passer vers Bamako.",
-        "description_schema": "Des malles pleines de livres suivent une route pointillée."
-      },
-      {
-        "titre": "Les conserver",
-        "texte": "Environ 350 000 manuscrits sont mis à l'abri ; quelques milliers ont été brûlés. Ils sont aujourd'hui restaurés et numérisés pour être lus partout.",
-        "description_schema": "Les malles arrivent, une page est photographiée."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Lequel de ces sujets trouve-t-on dans les manuscrits de Tombouctou ?",
-        "propositions": [
-          "L'astronomie",
-          "L'aviation",
-          "L'électricité",
-          "La photographie"
-        ],
-        "bonne": 1,
-        "explication": "On y trouve de l'astronomie, des mathématiques, de la médecine, du droit, de la grammaire et de l'histoire."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre le trajet des manuscrits.",
-        "elements": [
-          "Copiés à la main à Tombouctou",
-          "Gardés dans des bibliothèques familiales",
-          "Évacués en malles vers Bamako",
-          "Restaurés et numérisés"
-        ],
-        "explication": "Copiés et gardés par les familles pendant des siècles, ils ont été évacués en 2012–2013, puis restaurés et numérisés."
-      },
-      "carte": {
-        "enonce": "Dans quel pays se trouve Tombouctou ?",
-        "explication": "Tombouctou est au Mali, au bord du fleuve Niger."
-      }
-    },
-    "auteur_collectif": true
-  },
-  {
-    "slug": "tomodensitometrie-cormack",
-    "titre": "Voir à travers le corps",
-    "objet": "Une image en coupe du corps, calculée à partir de rayons X",
-    "accroche": "Une radio classique écrase tout le corps sur une seule image. Comment voir une tranche, sans ouvrir ?",
-    "domaine": "medecine",
-    "epoque": "1963–1964, prix Nobel en 1979",
-    "annee_tri": 1963,
-    "pays_iso": "ZA",
-    "auteur": "Allan MacLeod Cormack",
-    "personnalite": null,
-    "revelation": "Allan Cormack est né en 1924 à Johannesburg, en Afrique du Sud. En 1963 et 1964, il publie la méthode mathématique qui permet de reconstruire une coupe du corps à partir de nombreuses mesures de rayons X. Il reçoit en 1979 le prix Nobel de physiologie ou médecine, avec l'ingénieur Godfrey Hounsfield, pour la tomodensitométrie, le « scanner ».",
-    "schema_alt": "Une coupe ronde du corps traversée par des rayons venus de plusieurs directions, et une grille de cases qui se remplit.",
-    "sources": [
-      [
-        "Allan MacLeod Cormack — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Allan_MacLeod_Cormack"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Un rayon, une mesure",
-        "texte": "Un rayon X traverse le corps. À la sortie, on mesure ce qu'il reste : les os en absorbent beaucoup, les tissus mous peu.",
-        "description_schema": "Un seul rayon traverse une coupe ronde du corps."
-      },
-      {
-        "titre": "Tourner autour",
-        "texte": "On répète la mesure sous de nombreux angles, en tournant autour du patient. Chaque mesure résume tout ce que le rayon a traversé.",
-        "description_schema": "Des rayons venus de plusieurs directions traversent la coupe."
-      },
-      {
-        "titre": "Découper en cases",
-        "texte": "On imagine la tranche découpée en petites cases. Chaque mesure est la somme de ce qu'absorbent les cases traversées par le rayon.",
-        "description_schema": "Une grille de cases recouvre la coupe."
-      },
-      {
-        "titre": "Reconstruire l'image",
-        "texte": "Un physicien montre, en 1963 et 1964, qu'avec assez de mesures on peut calculer la valeur de chaque case. Les cases, mises en nuances de gris, forment l'image de la tranche.",
-        "description_schema": "Les cases se remplissent de gris, une forme apparaît au centre."
-      },
-      {
-        "titre": "Le scanner",
-        "texte": "Godfrey Hounsfield construit la première machine en 1971. Le scanner montre aujourd'hui une hémorragie, une tumeur ou une fracture sans opérer.",
-        "description_schema": "L'anneau d'un scanner entoure la coupe."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Qu'a apporté Allan Cormack à l'invention du scanner ?",
-        "propositions": [
-          "La méthode mathématique pour reconstruire une coupe",
-          "La découverte des rayons X",
-          "Le premier microscope électronique",
-          "L'anesthésie générale"
-        ],
-        "bonne": 1,
-        "explication": "Cormack a montré comment calculer l'image d'une tranche du corps à partir de nombreuses mesures de rayons X."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre le principe du scanner.",
-        "elements": [
-          "Faire traverser le corps par un rayon X",
-          "Répéter la mesure sous de nombreux angles",
-          "Calculer la valeur de chaque case",
-          "Afficher l'image de la tranche"
-        ],
-        "explication": "Mesurer, répéter autour du patient, calculer chaque case, puis afficher la coupe."
-      },
-      "carte": {
-        "enonce": "Dans quel pays Allan Cormack est-il né ?",
-        "explication": "À Johannesburg, en Afrique du Sud, en 1924."
-      }
-    },
-    "auteur_collectif": false
-  },
-  {
-    "slug": "femtochimie-zewail",
-    "titre": "Filmer une réaction",
-    "objet": "Deux éclairs de laser, à un millionième de milliardième de seconde d'écart",
-    "accroche": "Quand deux molécules réagissent, tout se joue en un temps si court qu'aucune caméra ne peut le voir. Sauf…",
-    "domaine": "chimie",
-    "epoque": "Années 1980, prix Nobel en 1999",
-    "annee_tri": 1987,
-    "pays_iso": "EG",
-    "auteur": "Ahmed Zewail",
-    "personnalite": null,
-    "revelation": "Ahmed Zewail est né en 1946 à Damanhour, en Égypte. Avec des impulsions laser d'une femtoseconde, il a pu observer les molécules pendant qu'elles réagissent. Il a reçu en 1999 le prix Nobel de chimie pour cette « femtochimie ». Il est mort en 2016.",
-    "schema_alt": "Une molécule qui se sépare en deux, éclairée par deux impulsions de laser successives.",
-    "sources": [
-      [
-        "Ahmed Zewail — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Ahmed_Zewail"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Une réaction trop rapide",
-        "texte": "Quand une molécule se casse ou se forme, les atomes bougent en quelques femtosecondes : un millionième de milliardième de seconde.",
-        "description_schema": "Une molécule de deux atomes liés apparaît."
-      },
-      {
-        "titre": "Le premier éclair",
-        "texte": "Une première impulsion laser, très brève, « déclenche » la réaction : elle donne aux molécules l'énergie de se transformer.",
-        "description_schema": "Un premier éclair frappe la molécule."
-      },
-      {
-        "titre": "Le second éclair",
-        "texte": "Une seconde impulsion arrive un tout petit peu plus tard et « photographie » l'état de la molécule à cet instant précis.",
-        "description_schema": "Un second éclair arrive, la molécule s'étire."
-      },
-      {
-        "titre": "Image par image",
-        "texte": "En changeant à chaque fois l'écart entre les deux éclairs, on obtient une suite d'images : le film de la réaction, avec ses états de transition.",
-        "description_schema": "Une suite de petites images montre la molécule se séparer."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Quel outil Ahmed Zewail utilisait-il pour observer les réactions chimiques ?",
-        "propositions": [
-          "Des impulsions laser ultracourtes",
-          "Un microscope optique",
-          "Un télescope",
-          "Un aimant géant"
-        ],
-        "bonne": 1,
-        "explication": "Deux impulsions laser d'une femtoseconde : l'une déclenche la réaction, l'autre l'observe un instant plus tard."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre la méthode de la femtochimie.",
-        "elements": [
-          "Un premier éclair déclenche la réaction",
-          "Un second éclair photographie la molécule",
-          "On change l'écart entre les éclairs",
-          "On assemble les images en film"
-        ],
-        "explication": "Déclencher, observer, recommencer à un autre instant, puis assembler les images."
-      },
-      "carte": {
-        "enonce": "Dans quel pays Ahmed Zewail est-il né ?",
-        "explication": "À Damanhour, en Égypte, en 1946."
-      }
-    },
-    "auteur_collectif": false
-  },
-  {
-    "slug": "cardiopad-zang",
-    "titre": "Le cœur à distance",
-    "objet": "Une tablette reliée à des électrodes",
-    "accroche": "Comment faire examiner le cœur d'un patient de village par un cardiologue qui se trouve à des centaines de kilomètres ?",
-    "domaine": "medecine",
-    "epoque": "Années 2010",
-    "annee_tri": 2014,
-    "pays_iso": "CM",
-    "auteur": "Arthur Zang",
-    "personnalite": null,
-    "revelation": "Arthur Zang, ingénieur camerounais, a conçu le Cardiopad pendant ses études, en voyant combien le Cameroun comptait peu de cardiologues. Il a reçu en 2014 un prix Rolex à l'esprit d'entreprise (jeune lauréat), puis en 2016 le prix africain de l'innovation en ingénierie de la Royal Academy of Engineering. Sa société, Himore Medical, produit les tablettes.",
-    "schema_alt": "Un patient avec des électrodes sur la poitrine, une tablette, des ondes radio vers une antenne, et un médecin devant un écran.",
-    "sources": [
-      [
-        "Arthur Zang — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Arthur_Zang"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Des électrodes",
-        "texte": "Un infirmier pose des électrodes sur la poitrine du patient. Elles captent l'activité électrique du cœur.",
-        "description_schema": "Un patient avec des électrodes sur la poitrine apparaît."
-      },
-      {
-        "titre": "L'électrocardiogramme",
-        "texte": "La tablette enregistre l'électrocardiogramme : la courbe des battements du cœur, que le cardiologue sait lire.",
-        "description_schema": "Une courbe de battements s'affiche sur la tablette."
-      },
-      {
-        "titre": "Par le réseau mobile",
-        "texte": "L'enregistrement part par le réseau téléphonique, là où il n'y a pas de cardiologue sur place.",
-        "description_schema": "Des ondes partent de la tablette vers une antenne."
-      },
-      {
-        "titre": "Le diagnostic revient",
-        "texte": "Un cardiologue lit la courbe à distance et renvoie son interprétation, qui guide le soin du patient.",
-        "description_schema": "Un médecin devant un écran renvoie une réponse vers la tablette."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Que transmet le Cardiopad au cardiologue ?",
-        "propositions": [
-          "L'électrocardiogramme du patient",
-          "Une radio des poumons",
-          "Une prise de sang",
-          "La tension artérielle seule"
-        ],
-        "bonne": 1,
-        "explication": "La tablette enregistre l'électrocardiogramme et l'envoie par le réseau mobile à un cardiologue."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre un examen avec le Cardiopad.",
-        "elements": [
-          "Poser les électrodes sur la poitrine",
-          "Enregistrer l'électrocardiogramme",
-          "L'envoyer par le réseau mobile",
-          "Recevoir l'interprétation du cardiologue"
-        ],
-        "explication": "Électrodes, enregistrement, envoi, puis réponse du cardiologue."
-      },
-      "carte": {
-        "enonce": "De quel pays vient Arthur Zang, l'inventeur du Cardiopad ?",
-        "explication": "Arthur Zang est camerounais."
-      }
-    },
-    "auteur_collectif": false
-  },
-  {
-    "slug": "eolienne-kamkwamba",
-    "titre": "Le vent qui éclaire",
-    "objet": "Une éolienne en bois de gommier et pièces de vélo",
-    "accroche": "Un adolescent sans argent veut de la lumière chez lui. Il trouve la réponse dans un livre de bibliothèque et à la décharge.",
-    "domaine": "energie",
-    "epoque": "Vers 2002",
-    "annee_tri": 2002,
-    "pays_iso": "MW",
-    "auteur": "William Kamkwamba",
-    "personnalite": null,
-    "revelation": "William Kamkwamba, né en 1987 au Malawi, a dû quitter l'école pendant la famine de 2001–2002. Vers 2002, à 14 ans, il a construit sa première éolienne en s'aidant du livre Using Energy trouvé à la bibliothèque du village. Son histoire est racontée dans le livre The Boy Who Harnessed the Wind (2009).",
-    "schema_alt": "Une tour en poteaux de bois, des pales en haut, une roue de vélo et une dynamo reliées à une ampoule.",
-    "sources": [
-      [
-        "William Kamkwamba — Wikipédia",
-        "https://fr.wikipedia.org/wiki/William_Kamkwamba"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Un livre",
-        "texte": "À la bibliothèque du village, un adolescent trouve Using Energy, un manuel qui explique comment le vent peut produire de l'électricité.",
-        "description_schema": "Un livre ouvert avec le dessin d'une éolienne apparaît."
-      },
-      {
-        "titre": "Une tour de bois",
-        "texte": "Il dresse une tour avec des poteaux de gommier bleu, un bois local, pour placer les pales en hauteur, là où le vent souffle plus fort.",
-        "description_schema": "Une tour en poteaux de bois se dresse."
-      },
-      {
-        "titre": "Les pales et la roue",
-        "texte": "Les pales, fixées à une roue de vélo, tournent au vent. La roue entraîne une dynamo de vélo.",
-        "description_schema": "Les pales et la roue de vélo apparaissent au sommet."
-      },
-      {
-        "titre": "La dynamo",
-        "texte": "Une dynamo transforme le mouvement en courant électrique : plus le vent souffle, plus elle tourne vite.",
-        "description_schema": "Un fil descend de la dynamo, des éclairs le parcourent."
-      },
-      {
-        "titre": "La lumière",
-        "texte": "Le courant allume des ampoules et fait marcher une radio dans la maison familiale. Plus tard, d'autres éoliennes serviront à pomper l'eau d'irrigation.",
-        "description_schema": "Une ampoule s'allume au pied de la tour."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Quelle pièce transforme le mouvement des pales en électricité dans l'éolienne de William Kamkwamba ?",
-        "propositions": [
-          "Une dynamo de vélo",
-          "Une batterie de voiture",
-          "Un panneau solaire",
-          "Un moteur à essence"
-        ],
-        "bonne": 1,
-        "explication": "Les pales font tourner une roue de vélo, qui entraîne une dynamo : elle produit le courant."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre le chemin de l'énergie.",
-        "elements": [
-          "Le vent fait tourner les pales",
-          "Les pales entraînent la roue de vélo",
-          "La dynamo produit du courant",
-          "L'ampoule s'allume"
-        ],
-        "explication": "Vent, pales, roue, dynamo, lumière."
-      },
-      "carte": {
-        "enonce": "Dans quel pays William Kamkwamba a-t-il construit son éolienne ?",
-        "explication": "Dans son village de Wimbe, au Malawi."
-      }
-    },
-    "auteur_collectif": false
-  },
-  {
-    "slug": "carbone-14-diop",
-    "titre": "L'horloge des restes",
-    "objet": "Un laboratoire qui mesure l'âge du charbon et des os",
-    "accroche": "Un morceau de charbon trouvé dans une fouille : comment savoir s'il a mille ans ou dix mille ?",
-    "domaine": "datation",
-    "epoque": "Laboratoire en service en 1966",
-    "annee_tri": 1966,
-    "pays_iso": "SN",
-    "auteur": "Cheikh Anta Diop",
-    "personnalite": "Cheikh Anta Diop",
-    "revelation": "L'historien et physicien sénégalais Cheikh Anta Diop a fondé le laboratoire de datation au carbone 14 de l'IFAN, à Dakar : créé en 1963, il fonctionne à partir de 1966. C'est l'un des premiers laboratoires de radiocarbone d'Afrique, pour que l'histoire du continent puisse être datée sur place.",
-    "schema_alt": "Un arbre vivant qui absorbe du carbone, puis un morceau de charbon dont le carbone 14 diminue au fil du temps, mesuré par un compteur.",
-    "sources": [
-      [
-        "Cheikh Anta Diop — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Cheikh_Anta_Diop"
-      ],
-      [
-        "Datation par le carbone 14 — Wikipédia",
-        "https://fr.wikipedia.org/wiki/Datation_par_le_carbone_14"
-      ]
-    ],
-    "etapes": [
-      {
-        "titre": "Le vivant absorbe du carbone",
-        "texte": "Tout être vivant absorbe du carbone, dont une infime part est du carbone 14, un carbone radioactif, à la même proportion que l'air.",
-        "description_schema": "Un arbre vivant et des flèches de carbone apparaissent."
-      },
-      {
-        "titre": "À la mort, l'horloge part",
-        "texte": "Quand l'être meurt, il n'en absorbe plus. Le carbone 14 qu'il contient se désintègre lentement : la moitié disparaît en environ 5 700 ans.",
-        "description_schema": "Un morceau de charbon remplace l'arbre, son carbone 14 diminue."
-      },
-      {
-        "titre": "Mesurer ce qui reste",
-        "texte": "Au laboratoire, on mesure le carbone 14 qui reste dans l'échantillon : charbon de foyer, os, graine.",
-        "description_schema": "Un compteur mesure l'échantillon."
-      },
-      {
-        "titre": "En déduire l'âge",
-        "texte": "Moins il reste de carbone 14, plus l'échantillon est ancien. Le calcul donne son âge, jusqu'à environ 50 000 ans.",
-        "description_schema": "Une courbe de décroissance relie la mesure à un âge."
-      },
-      {
-        "titre": "Dater l'Afrique en Afrique",
-        "texte": "Avec le laboratoire de l'IFAN, les chercheurs africains peuvent dater eux-mêmes les fouilles du continent, sans envoyer leurs échantillons à l'étranger.",
-        "description_schema": "Le laboratoire et la carte de l'Afrique apparaissent."
-      }
-    ],
-    "epreuves": {
-      "choix": {
-        "enonce": "Pourquoi le carbone 14 permet-il de dater un reste ancien ?",
-        "propositions": [
-          "Il disparaît lentement après la mort, à un rythme connu",
-          "Il augmente chaque année après la mort",
-          "Il change de couleur avec le temps",
-          "Il ne se trouve que dans les pierres"
-        ],
-        "bonne": 1,
-        "explication": "Après la mort, le carbone 14 n'est plus renouvelé et se désintègre à un rythme connu : la moitié en environ 5 700 ans."
-      },
-      "ordre": {
-        "enonce": "Remettez dans l'ordre le principe de la datation au carbone 14.",
-        "elements": [
-          "L'être vivant absorbe du carbone 14",
-          "Il meurt et n'en absorbe plus",
-          "Le carbone 14 se désintègre lentement",
-          "On mesure ce qui reste et on en déduit l'âge"
-        ],
-        "explication": "Absorption pendant la vie, arrêt à la mort, désintégration, mesure."
-      },
-      "carte": {
-        "enonce": "Dans quel pays Cheikh Anta Diop a-t-il fondé son laboratoire de datation ?",
-        "explication": "À l'IFAN, à Dakar, au Sénégal."
-      }
-    },
-    "auteur_collectif": false
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "scientifique",
+   "biographie_courte": "Conseiller du roi Djéser vers 2670 avant notre ère, il est, selon la tradition, l'architecte de la pyramide à degrés de Saqqarah, premier édifice colossal en pierre taillée d'Égypte. Son nom figure sur une base de statue trouvée sur le site ; les Égyptiens l'ont plus tard vénéré comme sage et guérisseur.",
+   "lien_reference": "https://fr.wikipedia.org/wiki/Imhotep"
   }
+ },
+ {
+  "slug": "qarawiyyin",
+  "titre": "La maison du savoir",
+  "objet": "Une mosquée devenue école, au cœur de la médina de Fès",
+  "accroche": "Où se trouve le plus ancien établissement d'enseignement encore en activité au monde ?",
+  "domaine": "savoir",
+  "epoque": "Fondée en 859",
+  "annee_tri": 859,
+  "pays_iso": "MA",
+  "auteur": "Fatima al-Fihri, selon la tradition",
+  "personnalite": "Fatima al-Fihri",
+  "revelation": "Selon la tradition, rapportée par l'historien Ibn Abi Zar au XIVᵉ siècle, Fatima al-Fihri a fondé la mosquée al-Qarawiyyin à Fès, au Maroc, en 859, avec l'héritage de son père. L'UNESCO et le Livre Guinness des records la décrivent comme le plus ancien établissement d'enseignement encore en activité.",
+  "schema_alt": "Le plan d'une mosquée avec sa cour, des salles d'étude autour, et des rayons de livres.",
+  "sources": [
+   [
+    "Université Al Quaraouiyine — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Universit%C3%A9_Al_Quaraouiyine"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Une mosquée de quartier",
+    "texte": "Au IXᵉ siècle, Fès accueille des familles venues de Kairouan. L'une d'elles finance une mosquée dans le quartier des Kairouanais : al-Qarawiyyin.",
+    "description_schema": "Le plan de la mosquée et de sa cour apparaît."
+   },
+   {
+    "titre": "On y enseigne",
+    "texte": "Autour des prières, des maîtres enseignent le droit, la grammaire, la théologie. L'enseignement y est attesté au plus tard au XIIᵉ siècle.",
+    "description_schema": "Des salles d'étude se dessinent autour de la cour."
+   },
+   {
+    "titre": "Une bibliothèque",
+    "texte": "La mosquée réunit des manuscrits de toutes les disciplines, de l'astronomie à la médecine. Sa bibliothèque, restaurée, est l'une des plus anciennes d'Afrique.",
+    "description_schema": "Des rayons de livres apparaissent dans une salle."
+   },
+   {
+    "titre": "Des savants de passage",
+    "texte": "Des savants du Maghreb et d'al-Andalus y étudient ou y enseignent ; on y délivre une licence d'enseigner, l'ijaza.",
+    "description_schema": "Des flèches relient la mosquée à d'autres villes."
+   },
+   {
+    "titre": "Une université d'aujourd'hui",
+    "texte": "En 1963, al-Qarawiyyin devient une université d'État marocaine. Plus de onze siècles après sa fondation, on y étudie toujours.",
+    "description_schema": "L'ensemble du plan est complet, la cour au centre."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Selon la tradition, qui a fondé al-Qarawiyyin en 859 ?",
+    "propositions": [
+     "Fatima al-Fihri",
+     "Ibn Battuta",
+     "Mansa Moussa",
+     "Ibn Khaldoun"
+    ],
+    "bonne": 1,
+    "explication": "Selon la tradition, rapportée au XIVᵉ siècle, Fatima al-Fihri l'a fondée avec l'héritage de son père."
+   },
+   "ordre": {
+    "enonce": "Remettez l'histoire d'al-Qarawiyyin dans l'ordre.",
+    "elements": [
+     "Fondation de la mosquée",
+     "Enseignement attesté au XIIᵉ siècle",
+     "Université d'État en 1963"
+    ],
+    "explication": "Fondée en 859 selon la tradition, elle enseigne au plus tard au XIIᵉ siècle et devient université d'État en 1963."
+   },
+   "carte": {
+    "enonce": "Dans quel pays se trouve al-Qarawiyyin ?",
+    "explication": "À Fès, au Maroc."
+   }
+  },
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "autre",
+   "biographie_courte": "Selon la tradition rapportée par l'historien Ibn Abi Zar, elle a fondé en 859 la mosquée al-Qarawiyyin à Fès avec l'héritage de son père. L'établissement est décrit comme le plus ancien lieu d'enseignement encore en activité.",
+   "lien_reference": "https://fr.wikipedia.org/wiki/Fatima_al-Fihri"
+  }
+ },
+ {
+  "slug": "manuscrits-tombouctou",
+  "titre": "Les pages sauvées",
+  "objet": "Des milliers de manuscrits sur l'astronomie, le droit, la médecine",
+  "accroche": "En 2012, une ville a dû faire sortir en secret des centaines de milliers de livres. Lesquels, et pourquoi ?",
+  "domaine": "savoir",
+  "epoque": "Du XIIIᵉ au XIXᵉ siècle",
+  "annee_tri": 1500,
+  "pays_iso": "ML",
+  "auteur": "Les savants et copistes de Tombouctou",
+  "personnalite": null,
+  "revelation": "Tombouctou, au Mali, fut un grand centre d'études. Ses manuscrits, la plupart des XVIIᵉ–XIXᵉ siècles et les plus anciens du XIIIᵉ, traitent d'astronomie, de mathématiques, de médecine, de droit et d'histoire. En 2012–2013, environ 350 000 manuscrits ont été évacués vers Bamako, sous la conduite d'Abdel Kader Haidara.",
+  "schema_alt": "Une page de manuscrit avec un schéma d'étoiles, des malles pleines de livres et une route vers Bamako.",
+  "sources": [
+   [
+    "Manuscrits de Tombouctou — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Manuscrits_de_Tombouctou"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Une ville d'études",
+    "texte": "Aux XVᵉ et XVIᵉ siècles, Tombouctou attire des savants autour de ses mosquées, Sankoré et Djingareyber. On y enseigne et on y copie des livres.",
+    "description_schema": "La silhouette de la ville et d'une mosquée apparaît."
+   },
+   {
+    "titre": "Copier pour transmettre",
+    "texte": "Les copistes reproduisent les textes à la main, sur papier, en arabe et parfois en songhaï ou en peul. Chaque famille garde sa bibliothèque.",
+    "description_schema": "Une page manuscrite se remplit de lignes."
+   },
+   {
+    "titre": "Tous les savoirs",
+    "texte": "Les manuscrits parlent d'astronomie, de mathématiques, de médecine, de droit, de grammaire et d'histoire : des calculs du calendrier aux remèdes par les plantes.",
+    "description_schema": "Un schéma d'étoiles et des chiffres apparaissent sur la page."
+   },
+   {
+    "titre": "2012 : les faire sortir",
+    "texte": "Quand la ville est occupée par des groupes armés, des bibliothécaires dirigés par Abdel Kader Haidara cachent les manuscrits dans des malles et les font passer vers Bamako.",
+    "description_schema": "Des malles pleines de livres suivent une route pointillée."
+   },
+   {
+    "titre": "Les conserver",
+    "texte": "Environ 350 000 manuscrits sont mis à l'abri ; quelques milliers ont été brûlés. Ils sont aujourd'hui restaurés et numérisés pour être lus partout.",
+    "description_schema": "Les malles arrivent, une page est photographiée."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Lequel de ces sujets trouve-t-on dans les manuscrits de Tombouctou ?",
+    "propositions": [
+     "L'astronomie",
+     "L'aviation",
+     "L'électricité",
+     "La photographie"
+    ],
+    "bonne": 1,
+    "explication": "On y trouve de l'astronomie, des mathématiques, de la médecine, du droit, de la grammaire et de l'histoire."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le trajet des manuscrits.",
+    "elements": [
+     "Copiés à la main à Tombouctou",
+     "Gardés dans des bibliothèques familiales",
+     "Évacués en malles vers Bamako",
+     "Restaurés et numérisés"
+    ],
+    "explication": "Copiés et gardés par les familles pendant des siècles, ils ont été évacués en 2012–2013, puis restaurés et numérisés."
+   },
+   "carte": {
+    "enonce": "Dans quel pays se trouve Tombouctou ?",
+    "explication": "Tombouctou est au Mali, au bord du fleuve Niger."
+   }
+  },
+  "auteur_collectif": true
+ },
+ {
+  "slug": "tomodensitometrie-cormack",
+  "titre": "Voir à travers le corps",
+  "objet": "Une image en coupe du corps, calculée à partir de rayons X",
+  "accroche": "Une radio classique écrase tout le corps sur une seule image. Comment voir une tranche, sans ouvrir ?",
+  "domaine": "medecine",
+  "epoque": "1963–1964, prix Nobel en 1979",
+  "annee_tri": 1963,
+  "pays_iso": "ZA",
+  "auteur": "Allan MacLeod Cormack",
+  "personnalite": "Allan MacLeod Cormack",
+  "revelation": "Allan Cormack est né en 1924 à Johannesburg, en Afrique du Sud. En 1963 et 1964, il publie la méthode mathématique qui permet de reconstruire une coupe du corps à partir de nombreuses mesures de rayons X. Il reçoit en 1979 le prix Nobel de physiologie ou médecine, avec l'ingénieur Godfrey Hounsfield, pour la tomodensitométrie, le « scanner ».",
+  "schema_alt": "Une coupe ronde du corps traversée par des rayons venus de plusieurs directions, et une grille de cases qui se remplit.",
+  "sources": [
+   [
+    "Allan MacLeod Cormack — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Allan_MacLeod_Cormack"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Un rayon, une mesure",
+    "texte": "Un rayon X traverse le corps. À la sortie, on mesure ce qu'il reste : les os en absorbent beaucoup, les tissus mous peu.",
+    "description_schema": "Un seul rayon traverse une coupe ronde du corps."
+   },
+   {
+    "titre": "Tourner autour",
+    "texte": "On répète la mesure sous de nombreux angles, en tournant autour du patient. Chaque mesure résume tout ce que le rayon a traversé.",
+    "description_schema": "Des rayons venus de plusieurs directions traversent la coupe."
+   },
+   {
+    "titre": "Découper en cases",
+    "texte": "On imagine la tranche découpée en petites cases. Chaque mesure est la somme de ce qu'absorbent les cases traversées par le rayon.",
+    "description_schema": "Une grille de cases recouvre la coupe."
+   },
+   {
+    "titre": "Reconstruire l'image",
+    "texte": "Un physicien montre, en 1963 et 1964, qu'avec assez de mesures on peut calculer la valeur de chaque case. Les cases, mises en nuances de gris, forment l'image de la tranche.",
+    "description_schema": "Les cases se remplissent de gris, une forme apparaît au centre."
+   },
+   {
+    "titre": "Le scanner",
+    "texte": "Godfrey Hounsfield construit la première machine en 1971. Le scanner montre aujourd'hui une hémorragie, une tumeur ou une fracture sans opérer.",
+    "description_schema": "L'anneau d'un scanner entoure la coupe."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Qu'a apporté Allan Cormack à l'invention du scanner ?",
+    "propositions": [
+     "La méthode mathématique pour reconstruire une coupe",
+     "La découverte des rayons X",
+     "Le premier microscope électronique",
+     "L'anesthésie générale"
+    ],
+    "bonne": 1,
+    "explication": "Cormack a montré comment calculer l'image d'une tranche du corps à partir de nombreuses mesures de rayons X."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le principe du scanner.",
+    "elements": [
+     "Faire traverser le corps par un rayon X",
+     "Répéter la mesure sous de nombreux angles",
+     "Calculer la valeur de chaque case",
+     "Afficher l'image de la tranche"
+    ],
+    "explication": "Mesurer, répéter autour du patient, calculer chaque case, puis afficher la coupe."
+   },
+   "carte": {
+    "enonce": "Dans quel pays Allan Cormack est-il né ?",
+    "explication": "À Johannesburg, en Afrique du Sud, en 1924."
+   }
+  },
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "scientifique",
+   "annee_naissance": 1924,
+   "annee_deces": 1998,
+   "biographie_courte": "Physicien né à Johannesburg, il a publié en 1963 et 1964 la méthode mathématique qui reconstruit une coupe du corps à partir de mesures de rayons X. Prix Nobel de physiologie ou médecine en 1979, avec Godfrey Hounsfield, pour le scanner.",
+   "lien_reference": "https://fr.wikipedia.org/wiki/Allan_MacLeod_Cormack"
+  }
+ },
+ {
+  "slug": "femtochimie-zewail",
+  "titre": "Filmer une réaction",
+  "objet": "Deux éclairs de laser, à un millionième de milliardième de seconde d'écart",
+  "accroche": "Quand deux molécules réagissent, tout se joue en un temps si court qu'aucune caméra ne peut le voir. Sauf…",
+  "domaine": "chimie",
+  "epoque": "Années 1980, prix Nobel en 1999",
+  "annee_tri": 1987,
+  "pays_iso": "EG",
+  "auteur": "Ahmed Zewail",
+  "personnalite": "Ahmed Zewail",
+  "revelation": "Ahmed Zewail est né en 1946 à Damanhour, en Égypte. Avec des impulsions laser d'une femtoseconde, il a pu observer les molécules pendant qu'elles réagissent. Il a reçu en 1999 le prix Nobel de chimie pour cette « femtochimie ». Il est mort en 2016.",
+  "schema_alt": "Une molécule qui se sépare en deux, éclairée par deux impulsions de laser successives.",
+  "sources": [
+   [
+    "Ahmed Zewail — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Ahmed_Zewail"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Une réaction trop rapide",
+    "texte": "Quand une molécule se casse ou se forme, les atomes bougent en quelques femtosecondes : un millionième de milliardième de seconde.",
+    "description_schema": "Une molécule de deux atomes liés apparaît."
+   },
+   {
+    "titre": "Le premier éclair",
+    "texte": "Une première impulsion laser, très brève, « déclenche » la réaction : elle donne aux molécules l'énergie de se transformer.",
+    "description_schema": "Un premier éclair frappe la molécule."
+   },
+   {
+    "titre": "Le second éclair",
+    "texte": "Une seconde impulsion arrive un tout petit peu plus tard et « photographie » l'état de la molécule à cet instant précis.",
+    "description_schema": "Un second éclair arrive, la molécule s'étire."
+   },
+   {
+    "titre": "Image par image",
+    "texte": "En changeant à chaque fois l'écart entre les deux éclairs, on obtient une suite d'images : le film de la réaction, avec ses états de transition.",
+    "description_schema": "Une suite de petites images montre la molécule se séparer."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Quel outil Ahmed Zewail utilisait-il pour observer les réactions chimiques ?",
+    "propositions": [
+     "Des impulsions laser ultracourtes",
+     "Un microscope optique",
+     "Un télescope",
+     "Un aimant géant"
+    ],
+    "bonne": 1,
+    "explication": "Deux impulsions laser d'une femtoseconde : l'une déclenche la réaction, l'autre l'observe un instant plus tard."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre la méthode de la femtochimie.",
+    "elements": [
+     "Un premier éclair déclenche la réaction",
+     "Un second éclair photographie la molécule",
+     "On change l'écart entre les éclairs",
+     "On assemble les images en film"
+    ],
+    "explication": "Déclencher, observer, recommencer à un autre instant, puis assembler les images."
+   },
+   "carte": {
+    "enonce": "Dans quel pays Ahmed Zewail est-il né ?",
+    "explication": "À Damanhour, en Égypte, en 1946."
+   }
+  },
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "scientifique",
+   "annee_naissance": 1946,
+   "annee_deces": 2016,
+   "biographie_courte": "Chimiste né à Damanhour, il a observé les molécules pendant qu'elles réagissent grâce à des impulsions laser d'une femtoseconde. Cette « femtochimie » lui a valu le prix Nobel de chimie en 1999.",
+   "lien_reference": "https://fr.wikipedia.org/wiki/Ahmed_Zewail"
+  }
+ },
+ {
+  "slug": "cardiopad-zang",
+  "titre": "Le cœur à distance",
+  "objet": "Une tablette reliée à des électrodes",
+  "accroche": "Comment faire examiner le cœur d'un patient de village par un cardiologue qui se trouve à des centaines de kilomètres ?",
+  "domaine": "medecine",
+  "epoque": "Années 2010",
+  "annee_tri": 2014,
+  "pays_iso": "CM",
+  "auteur": "Arthur Zang",
+  "personnalite": "Arthur Zang",
+  "revelation": "Arthur Zang, ingénieur camerounais, a conçu le Cardiopad pendant ses études, en voyant combien le Cameroun comptait peu de cardiologues. Il a reçu en 2014 un prix Rolex à l'esprit d'entreprise (jeune lauréat), puis en 2016 le prix africain de l'innovation en ingénierie de la Royal Academy of Engineering. Sa société, Himore Medical, produit les tablettes.",
+  "schema_alt": "Un patient avec des électrodes sur la poitrine, une tablette, des ondes radio vers une antenne, et un médecin devant un écran.",
+  "sources": [
+   [
+    "Arthur Zang — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Arthur_Zang"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Des électrodes",
+    "texte": "Un infirmier pose des électrodes sur la poitrine du patient. Elles captent l'activité électrique du cœur.",
+    "description_schema": "Un patient avec des électrodes sur la poitrine apparaît."
+   },
+   {
+    "titre": "L'électrocardiogramme",
+    "texte": "La tablette enregistre l'électrocardiogramme : la courbe des battements du cœur, que le cardiologue sait lire.",
+    "description_schema": "Une courbe de battements s'affiche sur la tablette."
+   },
+   {
+    "titre": "Par le réseau mobile",
+    "texte": "L'enregistrement part par le réseau téléphonique, là où il n'y a pas de cardiologue sur place.",
+    "description_schema": "Des ondes partent de la tablette vers une antenne."
+   },
+   {
+    "titre": "Le diagnostic revient",
+    "texte": "Un cardiologue lit la courbe à distance et renvoie son interprétation, qui guide le soin du patient.",
+    "description_schema": "Un médecin devant un écran renvoie une réponse vers la tablette."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Que transmet le Cardiopad au cardiologue ?",
+    "propositions": [
+     "L'électrocardiogramme du patient",
+     "Une radio des poumons",
+     "Une prise de sang",
+     "La tension artérielle seule"
+    ],
+    "bonne": 1,
+    "explication": "La tablette enregistre l'électrocardiogramme et l'envoie par le réseau mobile à un cardiologue."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre un examen avec le Cardiopad.",
+    "elements": [
+     "Poser les électrodes sur la poitrine",
+     "Enregistrer l'électrocardiogramme",
+     "L'envoyer par le réseau mobile",
+     "Recevoir l'interprétation du cardiologue"
+    ],
+    "explication": "Électrodes, enregistrement, envoi, puis réponse du cardiologue."
+   },
+   "carte": {
+    "enonce": "De quel pays vient Arthur Zang, l'inventeur du Cardiopad ?",
+    "explication": "Arthur Zang est camerounais."
+   }
+  },
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "scientifique",
+   "biographie_courte": "Ingénieur camerounais, il a conçu pendant ses études le Cardiopad, une tablette qui envoie l'électrocardiogramme d'un patient à un cardiologue éloigné. Sa société, Himore Medical, la produit ; il a reçu en 2016 le prix africain de l'innovation en ingénierie de la Royal Academy of Engineering.",
+   "lien_reference": "https://fr.wikipedia.org/wiki/Arthur_Zang"
+  }
+ },
+ {
+  "slug": "eolienne-kamkwamba",
+  "titre": "Le vent qui éclaire",
+  "objet": "Une éolienne en bois de gommier et pièces de vélo",
+  "accroche": "Un adolescent sans argent veut de la lumière chez lui. Il trouve la réponse dans un livre de bibliothèque et à la décharge.",
+  "domaine": "energie",
+  "epoque": "Vers 2002",
+  "annee_tri": 2002,
+  "pays_iso": "MW",
+  "auteur": "William Kamkwamba",
+  "personnalite": "William Kamkwamba",
+  "revelation": "William Kamkwamba, né en 1987 au Malawi, a dû quitter l'école pendant la famine de 2001–2002. Vers 2002, à 14 ans, il a construit sa première éolienne en s'aidant du livre Using Energy trouvé à la bibliothèque du village. Son histoire est racontée dans le livre The Boy Who Harnessed the Wind (2009).",
+  "schema_alt": "Une tour en poteaux de bois, des pales en haut, une roue de vélo et une dynamo reliées à une ampoule.",
+  "sources": [
+   [
+    "William Kamkwamba — Wikipédia",
+    "https://fr.wikipedia.org/wiki/William_Kamkwamba"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Un livre",
+    "texte": "À la bibliothèque du village, un adolescent trouve Using Energy, un manuel qui explique comment le vent peut produire de l'électricité.",
+    "description_schema": "Un livre ouvert avec le dessin d'une éolienne apparaît."
+   },
+   {
+    "titre": "Une tour de bois",
+    "texte": "Il dresse une tour avec des poteaux de gommier bleu, un bois local, pour placer les pales en hauteur, là où le vent souffle plus fort.",
+    "description_schema": "Une tour en poteaux de bois se dresse."
+   },
+   {
+    "titre": "Les pales et la roue",
+    "texte": "Les pales, fixées à une roue de vélo, tournent au vent. La roue entraîne une dynamo de vélo.",
+    "description_schema": "Les pales et la roue de vélo apparaissent au sommet."
+   },
+   {
+    "titre": "La dynamo",
+    "texte": "Une dynamo transforme le mouvement en courant électrique : plus le vent souffle, plus elle tourne vite.",
+    "description_schema": "Un fil descend de la dynamo, des éclairs le parcourent."
+   },
+   {
+    "titre": "La lumière",
+    "texte": "Le courant allume des ampoules et fait marcher une radio dans la maison familiale. Plus tard, d'autres éoliennes serviront à pomper l'eau d'irrigation.",
+    "description_schema": "Une ampoule s'allume au pied de la tour."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Quelle pièce transforme le mouvement des pales en électricité dans l'éolienne de William Kamkwamba ?",
+    "propositions": [
+     "Une dynamo de vélo",
+     "Une batterie de voiture",
+     "Un panneau solaire",
+     "Un moteur à essence"
+    ],
+    "bonne": 1,
+    "explication": "Les pales font tourner une roue de vélo, qui entraîne une dynamo : elle produit le courant."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le chemin de l'énergie.",
+    "elements": [
+     "Le vent fait tourner les pales",
+     "Les pales entraînent la roue de vélo",
+     "La dynamo produit du courant",
+     "L'ampoule s'allume"
+    ],
+    "explication": "Vent, pales, roue, dynamo, lumière."
+   },
+   "carte": {
+    "enonce": "Dans quel pays William Kamkwamba a-t-il construit son éolienne ?",
+    "explication": "Dans son village de Wimbe, au Malawi."
+   }
+  },
+  "auteur_collectif": false,
+  "personnalite_fiche": {
+   "domaine": "scientifique",
+   "annee_naissance": 1987,
+   "biographie_courte": "Contraint de quitter l'école pendant la famine de 2001-2002, il a construit à 14 ans une éolienne de récupération, guidé par un livre de la bibliothèque de son village. Son histoire est racontée dans The Boy Who Harnessed the Wind (2009).",
+   "lien_reference": "https://fr.wikipedia.org/wiki/William_Kamkwamba"
+  }
+ },
+ {
+  "slug": "carbone-14-diop",
+  "titre": "L'horloge des restes",
+  "objet": "Un laboratoire qui mesure l'âge du charbon et des os",
+  "accroche": "Un morceau de charbon trouvé dans une fouille : comment savoir s'il a mille ans ou dix mille ?",
+  "domaine": "datation",
+  "epoque": "Laboratoire en service en 1966",
+  "annee_tri": 1966,
+  "pays_iso": "SN",
+  "auteur": "Cheikh Anta Diop",
+  "personnalite": "Cheikh Anta Diop",
+  "revelation": "L'historien et physicien sénégalais Cheikh Anta Diop a fondé le laboratoire de datation au carbone 14 de l'IFAN, à Dakar : créé en 1963, il fonctionne à partir de 1966. C'est l'un des premiers laboratoires de radiocarbone d'Afrique, pour que l'histoire du continent puisse être datée sur place.",
+  "schema_alt": "Un arbre vivant qui absorbe du carbone, puis un morceau de charbon dont le carbone 14 diminue au fil du temps, mesuré par un compteur.",
+  "sources": [
+   [
+    "Cheikh Anta Diop — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Cheikh_Anta_Diop"
+   ],
+   [
+    "Datation par le carbone 14 — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Datation_par_le_carbone_14"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Le vivant absorbe du carbone",
+    "texte": "Tout être vivant absorbe du carbone, dont une infime part est du carbone 14, un carbone radioactif, à la même proportion que l'air.",
+    "description_schema": "Un arbre vivant et des flèches de carbone apparaissent."
+   },
+   {
+    "titre": "À la mort, l'horloge part",
+    "texte": "Quand l'être meurt, il n'en absorbe plus. Le carbone 14 qu'il contient se désintègre lentement : la moitié disparaît en environ 5 700 ans.",
+    "description_schema": "Un morceau de charbon remplace l'arbre, son carbone 14 diminue."
+   },
+   {
+    "titre": "Mesurer ce qui reste",
+    "texte": "Au laboratoire, on mesure le carbone 14 qui reste dans l'échantillon : charbon de foyer, os, graine.",
+    "description_schema": "Un compteur mesure l'échantillon."
+   },
+   {
+    "titre": "En déduire l'âge",
+    "texte": "Moins il reste de carbone 14, plus l'échantillon est ancien. Le calcul donne son âge, jusqu'à environ 50 000 ans.",
+    "description_schema": "Une courbe de décroissance relie la mesure à un âge."
+   },
+   {
+    "titre": "Dater l'Afrique en Afrique",
+    "texte": "Avec le laboratoire de l'IFAN, les chercheurs africains peuvent dater eux-mêmes les fouilles du continent, sans envoyer leurs échantillons à l'étranger.",
+    "description_schema": "Le laboratoire et la carte de l'Afrique apparaissent."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Pourquoi le carbone 14 permet-il de dater un reste ancien ?",
+    "propositions": [
+     "Il disparaît lentement après la mort, à un rythme connu",
+     "Il augmente chaque année après la mort",
+     "Il change de couleur avec le temps",
+     "Il ne se trouve que dans les pierres"
+    ],
+    "bonne": 1,
+    "explication": "Après la mort, le carbone 14 n'est plus renouvelé et se désintègre à un rythme connu : la moitié en environ 5 700 ans."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le principe de la datation au carbone 14.",
+    "elements": [
+     "L'être vivant absorbe du carbone 14",
+     "Il meurt et n'en absorbe plus",
+     "Le carbone 14 se désintègre lentement",
+     "On mesure ce qui reste et on en déduit l'âge"
+    ],
+    "explication": "Absorption pendant la vie, arrêt à la mort, désintégration, mesure."
+   },
+   "carte": {
+    "enonce": "Dans quel pays Cheikh Anta Diop a-t-il fondé son laboratoire de datation ?",
+    "explication": "À l'IFAN, à Dakar, au Sénégal."
+   }
+  },
+  "auteur_collectif": false
+ },
+ {
+  "slug": "filament-latimer",
+  "titre": "Une lumière qui dure",
+  "objet": "Un filament de carbone dans une ampoule",
+  "accroche": "Les premières ampoules électriques s'éteignaient vite : leur fil de carbone se tordait et se cassait. Comment le fabriquer plus solide, et moins cher ?",
+  "domaine": "energie",
+  "epoque": "Années 1880",
+  "annee_tri": 1881,
+  "pays_naissance_iso": "US",
+  "auteur": "Lewis Howard Latimer",
+  "personnalite": null,
+  "revelation": "Lewis Latimer est né en 1848 à Chelsea, dans le Massachusetts, aux États-Unis, de parents qui avaient fui l'esclavage en Virginie. Dessinateur technique autodidacte, il réalise en 1876 les dessins de la demande de brevet du téléphone d'Alexander Graham Bell. En 1881 et 1882, il fait breveter une lampe électrique, avec Joseph Nichols, puis un procédé de fabrication des filaments de carbone. Il supervise l'installation de l'éclairage électrique dans plusieurs grandes villes, puis rejoint en 1884 la compagnie d'Edison. Il est mort en 1928.",
+  "schema_alt": "Une ampoule allumée, un fil de carbone qui casse, des fibres cuites dans une enveloppe de carton, puis des immeubles éclairés.",
+  "sources": [
+   [
+    "Lewis Howard Latimer — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Lewis_Howard_Latimer"
+   ],
+   [
+    "Lewis Howard Latimer — National Inventors Hall of Fame",
+    "https://www.invent.org/inductees/lewis-howard-latimer"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Un fil qui brille",
+    "texte": "Dans une ampoule vidée d'air, un fil très fin chauffé par le courant devient incandescent : il éclaire.",
+    "description_schema": "Une ampoule apparaît, son filament allumé."
+   },
+   {
+    "titre": "Le carbone, fragile",
+    "texte": "Le filament est en carbone, obtenu en cuisant des fibres végétales. Pendant la cuisson, elles se tordent, se collent et finissent par casser.",
+    "description_schema": "Un fil de carbone tordu se brise."
+   },
+   {
+    "titre": "Une enveloppe de carton",
+    "texte": "L'idée : enfermer les fibres dans une enveloppe de carton pendant la cuisson. Elles chauffent sans se déformer ni se coller.",
+    "description_schema": "Une fibre droite, protégée dans une enveloppe de carton."
+   },
+   {
+    "titre": "Des ampoules pour les villes",
+    "texte": "Les filaments sortent réguliers et solides. Les lampes durent plus longtemps, coûtent moins cher, et l'éclairage électrique gagne les rues et les bâtiments.",
+    "description_schema": "Des immeubles aux fenêtres éclairées et un réverbère allumé."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Qu'a apporté le procédé de fabrication breveté en 1882 ?",
+    "propositions": [
+     "Des filaments de carbone plus réguliers et plus solides",
+     "La première pile électrique",
+     "Le courant alternatif",
+     "Le premier téléphone"
+    ],
+    "bonne": 1,
+    "explication": "Cuites dans une enveloppe de carton, les fibres ne se déforment plus : les filaments sont réguliers et durent plus longtemps."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre la fabrication d'un filament.",
+    "elements": [
+     "Préparer les fibres végétales",
+     "Les enfermer dans une enveloppe de carton",
+     "Les cuire pour les changer en carbone",
+     "Monter le filament dans une ampoule vidée d'air"
+    ],
+    "explication": "Fibres, enveloppe de carton, cuisson, puis montage dans l'ampoule."
+   },
+   "choix2": {
+    "enonce": "Quel document célèbre Lewis Latimer a-t-il dessiné en 1876 ?",
+    "propositions": [
+     "La demande de brevet du téléphone de Bell",
+     "Les plans de la tour Eiffel",
+     "La carte du métro de Londres",
+     "Le premier avion des frères Wright"
+    ],
+    "bonne": 1,
+    "explication": "Dessinateur technique, il a réalisé les dessins de la demande de brevet du téléphone d'Alexander Graham Bell."
+   }
+  },
+  "auteur_collectif": false
+ },
+ {
+  "slug": "geoide-west",
+  "titre": "La vraie forme de la Terre",
+  "objet": "Un modèle mathématique de la Terre, calculé par ordinateur",
+  "accroche": "Pour qu'un récepteur GPS sache où il se trouve, il faut connaître la forme exacte de la Terre. Mais la Terre n'est pas une boule parfaite : quelle est sa vraie forme ?",
+  "domaine": "mathematiques",
+  "epoque": "Années 1970-1980",
+  "annee_tri": 1986,
+  "pays_naissance_iso": "US",
+  "auteur": "Gladys West",
+  "personnalite": null,
+  "revelation": "Gladys West est née en 1930 en Virginie, aux États-Unis. Mathématicienne, elle entre en 1956 au centre d'armement naval de Dahlgren, où elle est l'une des très rares femmes noires. Elle programme les ordinateurs qui traitent les mesures des satellites Seasat puis Geosat et publie en 1986 un rapport sur le traitement des données de l'altimètre de Geosat. Ses modèles de la forme de la Terre ont servi de base au calcul des positions du GPS. Elle entre en 2018 au temple de la renommée des pionniers de l'espace de l'armée de l'air américaine.",
+  "schema_alt": "La Terre aplatie et ondulée, un satellite qui mesure la surface des océans, un ordinateur qui calcule, puis un point placé sur la Terre.",
+  "sources": [
+   [
+    "Gladys West — Wikipédia",
+    "https://fr.wikipedia.org/wiki/Gladys_West"
+   ],
+   [
+    "Gladys West — Wikipedia (en anglais)",
+    "https://en.wikipedia.org/wiki/Gladys_West"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "Pas tout à fait ronde",
+    "texte": "La Terre est aplatie aux pôles et sa surface ondule légèrement, selon la répartition des masses à l'intérieur. Cette forme réelle s'appelle le géoïde.",
+    "description_schema": "Une Terre aplatie, au contour légèrement ondulé."
+   },
+   {
+    "titre": "Mesurer depuis l'espace",
+    "texte": "Des satellites munis d'un altimètre radar mesurent la hauteur de la surface des océans, qui épouse le géoïde.",
+    "description_schema": "Un satellite envoie des ondes radar vers les océans."
+   },
+   {
+    "titre": "Des milliers de calculs",
+    "texte": "Il faut programmer de grands ordinateurs pour traiter ces millions de mesures, corriger leurs erreurs et en tirer un modèle précis.",
+    "description_schema": "Un ordinateur aligne des lignes de calcul."
+   },
+   {
+    "titre": "Un modèle pour se repérer",
+    "texte": "Le modèle décrit la forme de la Terre avec précision. Il sert au calcul des positions par satellite, celles du GPS.",
+    "description_schema": "Un point de repère se pose sur la Terre, relié au satellite."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Pourquoi le GPS a-t-il besoin d'un modèle précis de la forme de la Terre ?",
+    "propositions": [
+     "Pour calculer exactement les positions à sa surface",
+     "Pour prévoir la météo",
+     "Pour recharger les satellites en énergie",
+     "Pour donner l'heure"
+    ],
+    "bonne": 1,
+    "explication": "Une position calculée par satellite se rapporte à la surface de la Terre : il faut donc connaître sa forme réelle."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le travail qui a mené au modèle.",
+    "elements": [
+     "Mesurer la surface des océans par satellite",
+     "Traiter les mesures par ordinateur",
+     "Calculer le modèle de la forme de la Terre",
+     "S'en servir pour situer un récepteur GPS"
+    ],
+    "explication": "Mesures par satellite, traitement par ordinateur, modèle, puis usage par le GPS."
+   },
+   "choix2": {
+    "enonce": "Comment appelle-t-on la forme réelle de la Terre, aplatie et ondulée ?",
+    "propositions": [
+     "Le géoïde",
+     "La sphère",
+     "Le méridien",
+     "L'équateur"
+    ],
+    "bonne": 1,
+    "explication": "Le géoïde est la forme réelle de la Terre, que suit la surface moyenne des océans."
+   }
+  },
+  "auteur_collectif": false
+ },
+ {
+  "slug": "voix-internet-croak",
+  "titre": "Une voix en petits paquets",
+  "objet": "Un appel téléphonique transporté par internet",
+  "accroche": "Le téléphone réservait une ligne entière à chaque appel. Pouvait-on faire passer la voix par internet, comme un simple message ?",
+  "domaine": "telecommunications",
+  "epoque": "Années 1990-2000",
+  "annee_tri": 1998,
+  "pays_naissance_iso": "US",
+  "auteur": "Marian Croak",
+  "personnalite": null,
+  "revelation": "Marian Croak est née en 1955 à New York, aux États-Unis. Ingénieure aux laboratoires Bell d'AT&T à partir de 1982, elle a contribué à rendre fiable la transmission de la voix sur internet, la VoIP, objet d'une grande partie de ses plus de 200 brevets. En 2005, après l'ouragan Katrina, elle a aussi conçu le don par SMS à des associations. Elle entre en 2022 au National Inventors Hall of Fame.",
+  "schema_alt": "Une personne parle, sa voix devient des paquets de données qui traversent un réseau, puis redevient une voix chez son correspondant.",
+  "sources": [
+   [
+    "Marian Croak — Wikipedia (en anglais)",
+    "https://en.wikipedia.org/wiki/Marian_Croak"
+   ],
+   [
+    "Marian Croak — National Inventors Hall of Fame",
+    "https://www.invent.org/inductees/marian-croak"
+   ]
+  ],
+  "etapes": [
+   {
+    "titre": "La voix devient des nombres",
+    "texte": "Le micro capte la voix. Elle est mesurée des milliers de fois par seconde et transformée en nombres.",
+    "description_schema": "Une personne parle ; sa voix devient une onde."
+   },
+   {
+    "titre": "Des paquets",
+    "texte": "Ces nombres sont rangés dans de petits paquets de données, chacun avec l'adresse du destinataire.",
+    "description_schema": "L'onde est découpée en petits paquets."
+   },
+   {
+    "titre": "À travers internet",
+    "texte": "Les paquets voyagent par internet, parfois par des chemins différents, mêlés aux autres données du réseau.",
+    "description_schema": "Les paquets passent d'un nœud du réseau à l'autre."
+   },
+   {
+    "titre": "Remis dans l'ordre",
+    "texte": "À l'arrivée, les paquets sont remis dans l'ordre et redeviennent une voix, assez vite pour que la conversation reste naturelle.",
+    "description_schema": "Les paquets se rangent et redeviennent une voix chez le correspondant."
+   }
+  ],
+  "epreuves": {
+   "choix": {
+    "enonce": "Comment la voix voyage-t-elle dans un appel par internet ?",
+    "propositions": [
+     "En petits paquets de données",
+     "Par un câble réservé à l'appel",
+     "Enregistrée puis envoyée par courrier",
+     "Par le réseau électrique"
+    ],
+    "bonne": 1,
+    "explication": "La voix est numérisée, découpée en paquets qui traversent internet, puis reconstituée à l'arrivée."
+   },
+   "ordre": {
+    "enonce": "Remettez dans l'ordre le trajet de la voix.",
+    "elements": [
+     "Transformer la voix en nombres",
+     "Ranger les nombres dans des paquets",
+     "Faire voyager les paquets par internet",
+     "Les remettre dans l'ordre pour retrouver la voix"
+    ],
+    "explication": "Numérisation, mise en paquets, transport, puis reconstitution."
+   },
+   "choix2": {
+    "enonce": "Quel autre service doit-on à Marian Croak, après l'ouragan Katrina ?",
+    "propositions": [
+     "Le don par SMS à des associations",
+     "Le premier téléphone portable",
+     "La carte SIM",
+     "Le courrier électronique"
+    ],
+    "bonne": 1,
+    "explication": "En 2005, elle a conçu le don par SMS, qui a permis de collecter des fonds pour les sinistrés."
+   }
+  },
+  "auteur_collectif": false
+ }
 ]

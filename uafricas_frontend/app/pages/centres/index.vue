@@ -202,6 +202,8 @@ const totalProgrammations = computed(() =>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="afroculture" />
       <AfricansRecherche v-model="recherche" placeholder="Centre, ville…" />
+      <!-- Jeux qui ont leur place ici : visites guidées, contes, concours. -->
+      <JeuPanneauActivites module="afroculture" />
 
       <AfricansPanneau titre="Statistiques" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">

@@ -149,16 +149,31 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche))
                 alt=""
                 class="h-4 w-6 rounded-sm border border-af-bordure object-cover"
               >
-              {{ decouverte.revelation.pays.nom }} · {{ decouverte.epoque }}
+              <template v-if="decouverte.revelation.afro_descendant">
+                Afro-descendance · naissance : {{ decouverte.revelation.pays.nom }} · {{ decouverte.epoque }}
+              </template>
+              <template v-else>{{ decouverte.revelation.pays.nom }} · {{ decouverte.epoque }}</template>
             </p>
             <p class="text-[17px]/[1.55] text-af-corps">{{ decouverte.revelation.texte }}</p>
-            <NuxtLink
-              v-if="decouverte.revelation.lien_personnalite"
-              :to="decouverte.revelation.lien_personnalite"
-              class="text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline"
+            <div
+              v-if="decouverte.revelation.lien_personnalite || decouverte.revelation.lien_pays"
+              class="flex flex-wrap gap-x-5 gap-y-2"
             >
-              Lire sa fiche
-            </NuxtLink>
+              <NuxtLink
+                v-if="decouverte.revelation.lien_personnalite"
+                :to="decouverte.revelation.lien_personnalite"
+                class="flex items-center gap-1.5 text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline"
+              >
+                <font-awesome-icon icon="fa-solid fa-user" class="size-3.5" />Sa fiche de personnalité
+              </NuxtLink>
+              <NuxtLink
+                v-if="decouverte.revelation.lien_pays"
+                :to="decouverte.revelation.lien_pays"
+                class="flex items-center gap-1.5 text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline"
+              >
+                <font-awesome-icon icon="fa-solid fa-earth-africa" class="size-3.5" />La fiche du pays : {{ decouverte.revelation.pays.nom }}
+              </NuxtLink>
+            </div>
             <div class="border-t border-af-bordure pt-3">
               <p class="mb-1 text-[13px] font-semibold text-af-atone">Sources</p>
               <ul class="flex flex-col gap-1 text-[14px]/[1.45]" role="list">

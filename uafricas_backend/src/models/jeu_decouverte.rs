@@ -42,6 +42,10 @@ pub struct DecouverteRow {
     pub sources_urls: Vec<String>,
     pub pays_iso: Option<String>,
     pub pays_nom: String,
+    /// Inventeur afro-descendant : né hors d'Afrique, `pays_nom` est alors son pays de naissance.
+    pub afro_descendant: bool,
+    /// Fiche Afripulse du pays d'Afrique de la découverte (aucune pour un afro-descendant).
+    pub fiche_origine_id: Option<Uuid>,
     pub personnalite_id: Option<Uuid>,
     pub fiche_pays_id: Option<Uuid>,
 }
@@ -67,6 +71,10 @@ pub struct Revelation {
     pub texte: String,
     /// Fiche de la personnalité sur la plateforme, si elle existe.
     pub lien_personnalite: Option<String>,
+    /// Fiche Afripulse du pays (`/opportunite-afrique/{id}`), absente pour un afro-descendant.
+    pub lien_pays: Option<String>,
+    /// Né hors d'Afrique : la révélation montre son pays de naissance, sans drapeau africain.
+    pub afro_descendant: bool,
 }
 
 #[derive(Debug, Serialize)]

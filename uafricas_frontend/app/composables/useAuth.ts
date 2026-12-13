@@ -1,6 +1,7 @@
 // Composable pour l'authentification - connecte au backend API
 import { useUserStore } from '~/stores/user'
 import type { Utilisateur } from '~/stores/user'
+import { CLE_PROPOSER_JEU } from '~/utils/proposerJeu'
 
 /** Reponse API standardisee */
 interface ApiResponse<T> {
@@ -151,6 +152,8 @@ export const useAuth = () => {
 
       const { utilisateur, access_token, refresh_token } = reponse.data
       userStore.setAuth(utilisateur, access_token, refresh_token)
+      // « Tu veux jouer ? » : proposé une fois sur la page où la connexion mène.
+      if (import.meta.client) sessionStorage.setItem(CLE_PROPOSER_JEU, '1')
       return utilisateur
     }
     catch (e: any) {
