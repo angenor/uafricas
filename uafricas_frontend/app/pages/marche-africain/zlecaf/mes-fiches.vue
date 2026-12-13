@@ -4,12 +4,15 @@
  * (en vérification, publiée, refusée avec motif, suspendue). Modifier une fiche
  * la renvoie en vérification ; la retirer la sort de l'annuaire.
  */
-import { useZlecaf, messageErreurZlecaf, type ActeurAPI } from '~/composables/useZlecaf'
+import { useZlecaf, messageErreurZlecaf, LIBELLES_REVENDICATION, type ActeurAPI, type PaysReferentAPI, type RevendicationAPI } from '~/composables/useZlecaf'
 
 definePageMeta({ middleware: 'auth', layout: false })
 useHead({ title: 'Mes fiches AfroZMarket | AfricanS' })
 
-const { mesActeurs, retirer } = useZlecaf()
+const { mesActeurs, retirer, mesRevendications, mesPaysReferent } = useZlecaf()
+const { formaterDate } = useFormatLocale()
+const demandes = ref<RevendicationAPI[]>([])
+const paysReferent = ref<PaysReferentAPI[]>([])
 
 const fiches = ref<ActeurAPI[]>([])
 const chargement = ref(true)
@@ -23,7 +26,10 @@ const retrait = ref(false)
 const charger = async () => {
   chargement.value = true
   try {
-    fiches.value = (await mesActeurs()) ?? []
+    const [f, d, p] = await Promise.all([mesActeurs(), mesRevendications(), mesPaysReferent()])
+    fiches.value = f ?? []
+    demandes.value = d ?? []
+    paysReferent.value = p ?? []
   }
   catch (e) {
     erreur.value = messageErreurZlecaf(e)
@@ -84,6 +90,49 @@ const confirmerRetrait = async () => {
 
     <div class="flex flex-col gap-6">
       <p v-if="erreur" role="alert" class="text-[14px]/[1.4] text-af-faux">{{ erreur }}</p>
+
+      <NuxtLink
+        v-if="paysReferent.length"
+        to="/marche-africain/referent"
+        class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-af-chocolat bg-af-surface p-4 hover:bg-af-chocolat/5"
+      >
+        <span class="flex items-center gap-3">
+          <font-awesome-icon icon="fa-solid fa-user-check" class="text-af-chocolat" />
+          <span class="text-[15px]/[1.4] text-af-encre">
+            Vous êtes référent pour {{ paysReferent.map(p => p.nom).join(', ') }}
+          </span>
+        </span>
+        <span class="text-[14px]/[1.4] font-semibold text-af-chocolat">
+          Espace référent<template v-if="paysReferent.some(p => p.nb_en_attente || p.nb_revendications)">
+            · {{ paysReferent.reduce((n, p) => n + p.nb_en_attente + p.nb_revendications, 0) }} à traiter</template>
+        </span>
+      </NuxtLink>
+
+      <section v-if="demandes.length" aria-labelledby="titre-demandes" class="flex flex-col gap-3">
+        <h2 id="titre-demandes" class="text-[18px]/[1.3] text-af-encre">Mes demandes de reprise</h2>
+        <ul class="flex flex-col divide-y divide-af-bordure rounded-lg border border-af-bordure bg-af-surface">
+          <li v-for="d in demandes" :key="d.id" class="flex flex-col gap-1 p-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <span class="text-[15px]/[1.4] font-semibold text-af-encre">{{ d.acteur_nom }}</span>
+              <span
+                class="text-[13px]/[1.4] font-semibold"
+                :class="d.etat === 'acceptee' ? 'text-af-vert' : d.etat === 'refusee' ? 'text-af-faux' : 'text-af-atone'"
+              >
+                {{ LIBELLES_REVENDICATION[d.etat] }}
+              </span>
+            </div>
+            <p class="text-[13px]/[1.4] text-af-atone">
+              Demandée le {{ formaterDate(d.created_at) }}<template v-if="d.pays_nom"> · {{ d.pays_nom }}</template>
+            </p>
+            <p v-if="d.etat === 'refusee' && d.motif_refus" class="text-[14px]/[1.5] text-af-corps">
+              <span class="font-semibold text-af-faux">Motif :</span> {{ d.motif_refus }}
+            </p>
+            <p v-else-if="d.etat === 'acceptee'" class="text-[14px]/[1.5] text-af-corps">
+              La fiche vous est confiée : elle figure ci-dessous, vous pouvez la compléter.
+            </p>
+          </li>
+        </ul>
+      </section>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
         <div v-for="n in 2" :key="n" class="h-56 animate-pulse rounded-lg bg-af-bordure" />

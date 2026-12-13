@@ -285,6 +285,8 @@
 \ir schemas/65_jeu_ingredients_fiches.sql
 -- Contes du terroir : cases illustrées, lecture en format webtoon.
 \ir schemas/66_jeu_cases_conte.sql
+-- AfroZMarket : lancement pays par pays, référents, revendication des fiches publiques.
+\ir schemas/67_marketplace_referents.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

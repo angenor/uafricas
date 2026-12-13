@@ -99,6 +99,15 @@ export interface PaysCarteAPI {
   a_filiere: boolean
   /** Rang (1 à 10) de la filière demandée dans ce pays. */
   rang_filiere: number | null
+  /** Migration 67 : `ouvert` (un référent tient l'annuaire du pays) ou `bientot`. */
+  lancement: Lancement
+}
+
+export type Lancement = 'ouvert' | 'bientot'
+
+export const LIBELLES_LANCEMENT: Record<Lancement, string> = {
+  ouvert: 'Ouvert',
+  bientot: 'Bientôt',
 }
 
 export interface PaysRefAPI {
@@ -147,6 +156,47 @@ export interface PaysZlecafAPI {
   acteurs_continentaux: ActeurAPI[]
   /** Ce que le pays achète au reste de l'Afrique, classé (tout, pas seulement les premières). */
   importations: ImportationAPI[]
+  lancement: Lancement
+  ouvert_at: string | null
+  /** Référents du pays, nommés publiquement. */
+  referents: Array<{ utilisateur_id: string, nom: string }>
+}
+
+// ─── Référents et revendications (migration 67) ─────────────────────────────
+
+export type EtatRevendication = 'en_attente' | 'acceptee' | 'refusee'
+
+export const LIBELLES_REVENDICATION: Record<EtatRevendication, string> = {
+  en_attente: 'En examen',
+  acceptee: 'Acceptée',
+  refusee: 'Refusée',
+}
+
+export interface RevendicationAPI {
+  id: string
+  acteur_id: string
+  acteur_nom: string
+  type_acteur: TypeActeur
+  pays_nom: string | null
+  pays_iso2: string | null
+  demandeur_id: string
+  demandeur_nom: string
+  fonction: string
+  message: string
+  etat: EtatRevendication
+  motif_refus: string | null
+  created_at: string
+  decide_at: string | null
+}
+
+export interface PaysReferentAPI {
+  id: string
+  nom: string
+  code_iso2: string
+  lancement: Lancement
+  nb_en_attente: number
+  nb_revendications: number
+  nb_publies: number
 }
 
 export interface FournisseurAPI {
@@ -276,5 +326,28 @@ export const useZlecaf = () => {
     inscrire: (s: ActeurSaisie) => appel<ActeurAPI>('/zlecaf/acteurs', { method: 'POST', body: s }),
     modifier: (id: string, s: ActeurSaisie) => appel<ActeurAPI>(`/zlecaf/acteurs/${id}`, { method: 'PUT', body: s }),
     retirer: (id: string) => appel<{ id: string }>(`/zlecaf/acteurs/${id}`, { method: 'DELETE' }),
+
+    // « C'est mon organisation »
+    revendiquer: (id: string, fonction: string, message: string) =>
+      appel<{ id: string, etat: EtatRevendication }>(`/zlecaf/acteurs/${id}/revendiquer`, { method: 'POST', body: { fonction, message } }),
+    mesRevendications: () => appel<RevendicationAPI[]>('/zlecaf/revendications/miennes'),
+
+    // Espace référent : liste vide = le membre n'est référent d'aucun pays
+    mesPaysReferent: () => appel<PaysReferentAPI[]>('/zlecaf/referent/pays'),
+    acteursReferent: (pays?: string, etat?: EtatActeur | '') =>
+      appel<ActeurAPI[]>('/zlecaf/referent/acteurs', { query: nettoyer({ pays, etat }) }),
+    publierReferent: (id: string) => appel<ActeurAPI>(`/zlecaf/referent/acteurs/${id}/publier`, { method: 'POST', body: {} }),
+    refuserReferent: (id: string, motif: string) =>
+      appel<ActeurAPI>(`/zlecaf/referent/acteurs/${id}/refuser`, { method: 'POST', body: { motif } }),
+    suspendreReferent: (id: string, motif: string) =>
+      appel<ActeurAPI>(`/zlecaf/referent/acteurs/${id}/suspendre`, { method: 'POST', body: { motif } }),
+    creerFichePublique: (s: ActeurSaisie, source_url: string) =>
+      appel<ActeurAPI>('/zlecaf/referent/acteurs', { method: 'POST', body: { ...s, source_url } }),
+    revendicationsReferent: (etat?: EtatRevendication | '') =>
+      appel<RevendicationAPI[]>('/zlecaf/referent/revendications', { query: nettoyer({ etat }) }),
+    accepterRevendication: (id: string) =>
+      appel<RevendicationAPI>(`/zlecaf/referent/revendications/${id}/accepter`, { method: 'POST', body: {} }),
+    refuserRevendication: (id: string, motif: string) =>
+      appel<RevendicationAPI>(`/zlecaf/referent/revendications/${id}/refuser`, { method: 'POST', body: { motif } }),
   }
 }

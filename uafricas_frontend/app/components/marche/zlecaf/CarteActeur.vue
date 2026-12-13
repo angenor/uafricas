@@ -110,6 +110,8 @@ const estPublique = computed(() => props.acteur.origine === 'publique')
       </a>
     </div>
 
+    <MarcheZlecafRevendiquer v-if="!avecEtat && estPublique && acteur.etat !== 'refuse'" :acteur="acteur" />
+
     <slot name="actions" />
   </article>
 </template>

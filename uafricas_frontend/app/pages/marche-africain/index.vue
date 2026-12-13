@@ -27,7 +27,7 @@ useHead({
   }],
 })
 
-const { listerFilieres, carte, listerActeurs } = useZlecaf()
+const { listerFilieres, carte, listerActeurs, mesPaysReferent } = useZlecaf()
 const userStore = useUserStore()
 const { redirigerVersConnexion } = useAuth()
 
@@ -65,7 +65,13 @@ const chargerActeurs = async () => {
   }
 }
 
+const paysOuverts = computed(() => pays.value.filter(p => p.lancement === 'ouvert'))
+const estReferent = ref(false)
+
 onMounted(async () => {
+  if (userStore.isAuthenticated) {
+    mesPaysReferent().then(p => { estReferent.value = Boolean(p?.length) }).catch(() => {})
+  }
   // La carte ne montre que ce que des pays produisent : les filières seulement
   // achetées (céréales, médicaments…) vivent sur leurs pages et au guichet.
   filieres.value = ((await listerFilieres()) ?? []).filter(f => f.nb_pays > 0)
@@ -379,10 +385,33 @@ const onEnregistre = () => {
         </AfricansBouton>
       </AfricansPanneau>
 
+      <AfricansPanneau titre="Pays ouverts" icone="fa-solid fa-user-check">
+        <p class="mb-3 text-[14px]/[1.5] text-af-corps">
+          AfroZMarket ouvre pays par pays : un référent sur place y vérifie les fiches de l’annuaire.
+        </p>
+        <ul v-if="paysOuverts.length" class="flex flex-wrap gap-2">
+          <li v-for="p in paysOuverts" :key="p.id">
+            <NuxtLink
+              :to="`/marche-africain/zlecaf/${p.code_iso2.toLowerCase()}`"
+              class="flex items-center gap-1.5 rounded border border-af-bordure px-2 py-1 text-[13px]/[1.3] text-af-encre hover:border-af-chocolat"
+            >
+              <img :src="`https://flagcdn.com/w20/${p.code_iso2.toLowerCase()}.png`" alt="" class="h-3 w-4 rounded-sm object-cover" />
+              {{ p.nom }}
+            </NuxtLink>
+          </li>
+        </ul>
+        <p v-else class="text-[13px]/[1.4] text-af-atone">Les premiers pays ouvrent bientôt.</p>
+      </AfricansPanneau>
+
       <AfricansPanneau v-if="userStore.isAuthenticated" titre="Mon espace" icone="fa-solid fa-store">
-        <AfricansBouton variante="secondaire" icone="fa-solid fa-list" vers="/marche-africain/zlecaf/mes-fiches">
-          Mes fiches
-        </AfricansBouton>
+        <div class="flex flex-col gap-3">
+          <AfricansBouton variante="secondaire" icone="fa-solid fa-list" vers="/marche-africain/zlecaf/mes-fiches">
+            Mes fiches
+          </AfricansBouton>
+          <AfricansBouton v-if="estReferent" variante="secondaire" icone="fa-solid fa-user-check" vers="/marche-africain/referent">
+            Espace référent
+          </AfricansBouton>
+        </div>
       </AfricansPanneau>
     </template>
 

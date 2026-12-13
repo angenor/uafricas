@@ -60,6 +60,8 @@ pub struct PaysCarteResponse {
     pub a_filiere: bool,
     /// Rang (1 à 10) de la filière demandée dans ce pays
     pub rang_filiere: Option<i16>,
+    /// `ouvert` (un référent tient l'annuaire) ou `bientot` (migration 67)
+    pub lancement: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -230,6 +232,118 @@ pub struct PaysZlecafResponse {
     pub acteurs_continentaux: Vec<ActeurResponse>,
     /// Ce que le pays achète au reste de l'Afrique (migration 64)
     pub importations: Vec<ImportationResponse>,
+    /// `ouvert` ou `bientot` (migration 67)
+    pub lancement: String,
+    pub ouvert_at: Option<DateTime<Utc>>,
+    /// Référents actifs du pays, nommés publiquement
+    pub referents: Vec<ReferentPublic>,
+}
+
+// ── Lancement pays par pays, référents, revendications (migration 67) ───────
+
+#[derive(Debug, Serialize, FromRow)]
+pub struct ReferentPublic {
+    pub utilisateur_id: Uuid,
+    pub nom: String,
+}
+
+/// Un pays tenu par le référent connecté.
+#[derive(Debug, Serialize, FromRow)]
+pub struct PaysReferentResponse {
+    pub id: Uuid,
+    pub nom: String,
+    pub code_iso2: String,
+    pub lancement: String,
+    pub nb_en_attente: i64,
+    pub nb_revendications: i64,
+    pub nb_publies: i64,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ReferentActeurQuery {
+    /// ISO2 ; vide = tous les pays du référent
+    pub pays: Option<String>,
+    pub etat: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct RevendicationSaisie {
+    pub fonction: String,
+    pub message: String,
+}
+
+#[derive(Debug, Serialize, FromRow)]
+pub struct RevendicationResponse {
+    pub id: Uuid,
+    pub acteur_id: Uuid,
+    pub acteur_nom: String,
+    pub type_acteur: String,
+    pub pays_nom: Option<String>,
+    pub pays_iso2: Option<String>,
+    pub demandeur_id: Uuid,
+    pub demandeur_nom: String,
+    pub fonction: String,
+    pub message: String,
+    pub etat: String,
+    pub motif_refus: Option<String>,
+    pub created_at: DateTime<Utc>,
+    pub decide_at: Option<DateTime<Utc>>,
+}
+
+/// Colonnes de `RevendicationResponse` ; `r` = revendication, `a` = acteur,
+/// `p` = pays, `u` = demandeur.
+pub const REVENDICATION_COLONNES: &str = "
+    r.id, r.acteur_id, a.nom AS acteur_nom, a.type_acteur,
+    p.nom AS pays_nom, upper(p.code_iso2) AS pays_iso2,
+    r.demandeur_id, btrim(concat_ws(' ', u.prenom, u.nom)) AS demandeur_nom,
+    r.fonction, r.message, r.etat, r.motif_refus, r.created_at, r.decide_at";
+
+/// Jointures de `REVENDICATION_COLONNES`.
+pub const REVENDICATION_FROM: &str = "
+    marketplace.revendication_acteur r
+    JOIN marketplace.acteur_zlecaf a ON a.id = r.acteur_id
+    LEFT JOIN shared.pays p ON p.id = a.pays_id
+    JOIN iam.utilisateur u ON u.id = r.demandeur_id";
+
+#[derive(Debug, Deserialize)]
+pub struct EtatQuery {
+    pub etat: Option<String>,
+}
+
+/// Fiche publique créée par un référent : la saisie ordinaire plus sa source.
+#[derive(Debug, Deserialize)]
+pub struct FichePubliqueSaisie {
+    #[serde(flatten)]
+    pub acteur: ActeurSaisie,
+    pub source_url: String,
+}
+
+#[derive(Debug, Serialize, FromRow)]
+pub struct LancementAdminResponse {
+    pub id: Uuid,
+    pub nom: String,
+    pub code_iso2: String,
+    pub lancement: String,
+    pub ouvert_at: Option<DateTime<Utc>>,
+    pub nb_publies: i64,
+    pub nb_en_attente: i64,
+    pub nb_revendications: i64,
+    /// Lu en texte (sqlx est compilé sans la fonctionnalité `json`)
+    #[serde(skip_serializing)]
+    pub referents_json: String,
+    /// `[{"id", "utilisateur_id", "nom", "email", "depuis"}]`, rempli depuis `referents_json`
+    #[sqlx(skip)]
+    pub referents: serde_json::Value,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct LancementSaisie {
+    pub etat: String,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct ReferentSaisie {
+    pub email: String,
 }
 
 // ── Importations africaines (migration 64) ───────────────────────────────────

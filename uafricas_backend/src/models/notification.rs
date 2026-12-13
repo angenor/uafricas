@@ -86,6 +86,15 @@ pub mod engagement {
 // Un duel DIRECT n'émet pas `DUEL_A_VOUS`, les deux joueurs sont devant l'écran.
 
 #[allow(dead_code)] // constantes émises au fil des paliers (duels, signalements)
+/// AfroZMarket : référents et revendications des fiches publiques (migration 67).
+pub mod marche {
+    pub const REVENDICATION_RECUE: &str = "marche.revendication_recue";
+    pub const REVENDICATION_ACCEPTEE: &str = "marche.revendication_acceptee";
+    pub const REVENDICATION_REFUSEE: &str = "marche.revendication_refusee";
+    pub const FICHE_DECIDEE: &str = "marche.fiche_decidee";
+    pub const REFERENT_NOMME: &str = "marche.referent_nomme";
+}
+
 pub mod jeu {
     pub const DUEL_PROPOSE: &str = "jeu.duel_propose";
     pub const DUEL_ACCEPTE: &str = "jeu.duel_accepte";

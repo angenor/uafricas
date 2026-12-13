@@ -14,6 +14,12 @@ const props = defineProps<{
   acteur?: ActeurAPI | null
   /** Pays proposé d'office (page d'un pays). */
   paysIso?: string
+  /**
+   * Fiche publique d'un référent (migration 67) : nationale, limitée aux pays
+   * `paysPermis` (id), sa source citée, publiée d'emblée.
+   */
+  publique?: boolean
+  paysPermis?: string[]
 }>()
 
 const emit = defineEmits<{
@@ -21,7 +27,8 @@ const emit = defineEmits<{
   annuler: []
 }>()
 
-const { listerFilieres, carte, inscrire, modifier } = useZlecaf()
+const { listerFilieres, carte, inscrire, modifier, creerFichePublique } = useZlecaf()
+const sourceUrl = ref('')
 
 const filieres = ref<FiliereAPI[]>([])
 const pays = ref<PaysCarteAPI[]>([])
@@ -45,14 +52,15 @@ const form = reactive<ActeurSaisie>({
 onMounted(async () => {
   const [f, p] = await Promise.all([listerFilieres(), carte()])
   filieres.value = f ?? []
-  pays.value = p ?? []
+  pays.value = (p ?? []).filter(x => !props.paysPermis || props.paysPermis.includes(x.id))
+  if (!form.pays_id && props.paysPermis?.length === 1) form.pays_id = props.paysPermis[0]!
   if (!form.pays_id && props.paysIso) {
     form.pays_id = pays.value.find(x => x.code_iso2 === props.paysIso?.toUpperCase())?.id ?? null
   }
 })
 
 const peutEtreContinental = computed(() =>
-  form.type_acteur !== '' && TYPES_CONTINENTAUX.includes(form.type_acteur),
+  !props.publique && form.type_acteur !== '' && TYPES_CONTINENTAUX.includes(form.type_acteur),
 )
 // Une autorité ou une chambre de commerce est toujours nationale.
 watch(peutEtreContinental, (ok) => {
@@ -85,6 +93,9 @@ const valider = (): string | null => {
   if (!form.telephone.trim() && !form.email.trim() && !form.site_web.trim()) {
     return 'Indiquez au moins un contact : téléphone, e-mail ou site web.'
   }
+  if (props.publique && !/^(https?:\/\/)?[^\s.]+\.[^\s]+$/.test(sourceUrl.value.trim())) {
+    return 'Citez la page officielle d’où viennent ces informations.'
+  }
   return null
 }
 
@@ -94,7 +105,9 @@ const envoyer = async () => {
   envoi.value = true
   try {
     const corps: ActeurSaisie = { ...form, pays_id: form.portee === 'national' ? form.pays_id : null }
-    const res = props.acteur ? await modifier(props.acteur.id, corps) : await inscrire(corps)
+    const res = props.publique
+      ? await creerFichePublique(corps, sourceUrl.value.trim())
+      : props.acteur ? await modifier(props.acteur.id, corps) : await inscrire(corps)
     if (res) emit('enregistre', res)
   }
   catch (e) {
@@ -108,7 +121,11 @@ const envoyer = async () => {
 
 <template>
   <form class="flex flex-col gap-5" novalidate @submit.prevent="envoyer">
-    <p class="rounded border border-af-bordure bg-af-fond px-4 py-3 text-[14px]/[1.5] text-af-corps">
+    <p v-if="publique" class="rounded border border-af-bordure bg-af-fond px-4 py-3 text-[14px]/[1.5] text-af-corps">
+      Une fiche publique se rédige d’après une source officielle, que vous citez. Elle est publiée tout de
+      suite, avec la mention « Fiche publique », et l’organisation pourra la revendiquer.
+    </p>
+    <p v-else class="rounded border border-af-bordure bg-af-fond px-4 py-3 text-[14px]/[1.5] text-af-corps">
       Votre fiche sera vérifiée par l’équipe avant d’apparaître dans l’annuaire.
       <template v-if="acteur?.etat === 'publie'">Une modification la renvoie en vérification.</template>
     </p>
@@ -174,6 +191,16 @@ const envoyer = async () => {
       <AfricansChamp v-model="form.email" type="email" libelle="E-mail" icone="fa-solid fa-envelope" :maxlength="254" />
     </div>
     <AfricansChamp v-model="form.site_web" type="url" libelle="Site web" icone="fa-solid fa-globe" placeholder="www.exemple.com" :maxlength="500" />
+    <AfricansChamp
+      v-if="publique"
+      v-model="sourceUrl"
+      type="url"
+      libelle="Source (page officielle consultée)"
+      icone="fa-solid fa-link"
+      placeholder="https://www.commerce.gouv.ci/contact"
+      obligatoire
+      :maxlength="500"
+    />
 
     <fieldset class="flex flex-col gap-3">
       <legend class="mb-1 text-[14px]/[1.4] text-af-atone italic">
@@ -206,7 +233,7 @@ const envoyer = async () => {
     <div class="flex flex-wrap justify-end gap-3">
       <AfricansBouton variante="secondaire" @click="emit('annuler')">Annuler</AfricansBouton>
       <AfricansBouton type="submit" :desactive="envoi" :tourne="envoi" :icone="envoi ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'">
-        {{ acteur ? 'Envoyer la modification' : 'Envoyer pour vérification' }}
+        {{ publique ? 'Publier la fiche' : acteur ? 'Envoyer la modification' : 'Envoyer pour vérification' }}
       </AfricansBouton>
     </div>
   </form>

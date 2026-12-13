@@ -68,7 +68,9 @@ pub async fn carte(
                     WHERE fp.pays_id = p.id AND f.slug = $1)) AS a_filiere,
                 (SELECT fp.rang FROM marketplace.filiere_pays fp
                  JOIN marketplace.filiere f ON f.id = fp.filiere_id
-                 WHERE fp.pays_id = p.id AND f.slug = $1) AS rang_filiere
+                 WHERE fp.pays_id = p.id AND f.slug = $1) AS rang_filiere,
+                COALESCE((SELECT lp.etat FROM marketplace.lancement_pays lp
+                          WHERE lp.pays_id = p.id), 'bientot') AS lancement
          FROM shared.pays p
          WHERE p.continent = 'Afrique' AND p.actif = TRUE AND p.code_iso2 IS NOT NULL
          ORDER BY p.nom",
@@ -148,7 +150,29 @@ pub async fn obtenir_pays(
     .fetch_all(pool.get_ref())
     .await?;
 
+    let (lancement, ouvert_at): (String, Option<chrono::DateTime<chrono::Utc>>) = sqlx::query_as(
+        "SELECT etat, ouvert_at FROM marketplace.lancement_pays WHERE pays_id = $1",
+    )
+    .bind(id)
+    .fetch_optional(pool.get_ref())
+    .await?
+    .unwrap_or_else(|| ("bientot".into(), None));
+
+    let referents = sqlx::query_as::<_, ReferentPublic>(
+        "SELECT u.id AS utilisateur_id, btrim(concat_ws(' ', u.prenom, u.nom)) AS nom
+         FROM marketplace.referent_pays r
+         JOIN iam.utilisateur u ON u.id = r.utilisateur_id
+         WHERE r.pays_id = $1 AND r.retire_at IS NULL AND u.deleted_at IS NULL
+         ORDER BY r.created_at",
+    )
+    .bind(id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
     Ok(ok(PaysZlecafResponse {
+        lancement,
+        ouvert_at,
+        referents,
         importations: importations.into_iter().map(ImportationRow::vers_reponse).collect(),
         nb_annonces,
         pays: PaysRef { id, nom, code_iso2 },
@@ -307,7 +331,7 @@ pub async fn lister_acteurs(
 // ─── Saisie membre ───────────────────────────────────────────────────────────
 
 /// Valide et normalise une saisie ; renvoie la saisie nettoyée.
-async fn valider_saisie(pool: &PgPool, s: &ActeurSaisie) -> Result<(), ApiErreur> {
+pub(crate) async fn valider_saisie(pool: &PgPool, s: &ActeurSaisie) -> Result<(), ApiErreur> {
     if !TYPES_ACTEUR.contains(&s.type_acteur.as_str()) {
         return Err(ApiErreur::Validation("Type d'acteur invalide.".into()));
     }
@@ -375,7 +399,7 @@ async fn valider_saisie(pool: &PgPool, s: &ActeurSaisie) -> Result<(), ApiErreur
     Ok(())
 }
 
-async fn ecrire_filieres(
+pub(crate) async fn ecrire_filieres(
     tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
     acteur_id: Uuid,
     filieres: &[Uuid],
@@ -552,4 +576,96 @@ pub async fn obtenir_acteur(
         return Err(ApiErreur::NonTrouve("Acteur introuvable".into()));
     }
     Ok(ok(acteur.vers_reponse(auteur)))
+}
+
+// ─── POST /api/zlecaf/acteurs/{id}/revendiquer ───────────────────────────────
+/// « C'est mon organisation » : demande de reprise d'une fiche publique.
+/// Tranchée par un référent du pays de la fiche, ou par l'équipe.
+pub async fn revendiquer_acteur(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+    chemin: web::Path<Uuid>,
+    body: web::Json<RevendicationSaisie>,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = exiger_utilisateur_id(&req)?;
+    let acteur = charger_acteur(pool.get_ref(), chemin.into_inner()).await?;
+    if acteur.origine != "publique" || acteur.etat != "publie" {
+        return Err(ApiErreur::Validation(
+            "Seule une fiche publique, relevée par l'équipe, peut être revendiquée.".into(),
+        ));
+    }
+    let fonction = body.fonction.trim();
+    if fonction.is_empty() || fonction.chars().count() > 120 {
+        return Err(ApiErreur::Validation(
+            "Indiquez votre fonction dans l'organisation (120 caractères au plus).".into(),
+        ));
+    }
+    let message = body.message.trim();
+    if !(20..=2000).contains(&message.chars().count()) {
+        return Err(ApiErreur::Validation(
+            "Expliquez en 20 à 2 000 caractères comment vérifier votre lien avec l'organisation.".into(),
+        ));
+    }
+    let id: Option<Uuid> = sqlx::query_scalar(
+        "INSERT INTO marketplace.revendication_acteur (acteur_id, demandeur_id, fonction, message)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (acteur_id, demandeur_id) WHERE etat = 'en_attente' DO NOTHING
+         RETURNING id",
+    )
+    .bind(acteur.id)
+    .bind(utilisateur_id)
+    .bind(fonction)
+    .bind(message)
+    .fetch_optional(pool.get_ref())
+    .await?;
+    let Some(id) = id else {
+        return Err(ApiErreur::Validation(
+            "Votre demande pour cette fiche est déjà en cours d'examen.".into(),
+        ));
+    };
+
+    // Prévenir les référents du pays ; sans référent, la file de l'équipe suffit.
+    if let Some(pays_id) = acteur.pays_id {
+        let referents: Vec<Uuid> = sqlx::query_scalar(
+            "SELECT utilisateur_id FROM marketplace.referent_pays
+             WHERE pays_id = $1 AND retire_at IS NULL",
+        )
+        .bind(pays_id)
+        .fetch_all(pool.get_ref())
+        .await?;
+        for r in referents {
+            crate::models::notification::creer_notification(
+                pool.get_ref(),
+                r,
+                crate::models::notification::marche::REVENDICATION_RECUE,
+                &format!("Un membre revendique la fiche « {} ».", acteur.nom),
+                Some("/marche-africain/referent?onglet=revendications"),
+            )
+            .await;
+        }
+    }
+
+    Ok(HttpResponse::Created().json(ApiResponse {
+        success: true,
+        data: Some(serde_json::json!({ "id": id, "etat": "en_attente" })),
+        error: None,
+    }))
+}
+
+// ─── GET /api/zlecaf/revendications/miennes ──────────────────────────────────
+pub async fn mes_revendications(
+    pool: web::Data<PgPool>,
+    req: HttpRequest,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = exiger_utilisateur_id(&req)?;
+    let lignes = sqlx::query_as::<_, RevendicationResponse>(&format!(
+        "SELECT {REVENDICATION_COLONNES} FROM {REVENDICATION_FROM}
+         WHERE r.demandeur_id = $1
+         ORDER BY r.created_at DESC
+         LIMIT 50"
+    ))
+    .bind(utilisateur_id)
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(ok(lignes))
 }

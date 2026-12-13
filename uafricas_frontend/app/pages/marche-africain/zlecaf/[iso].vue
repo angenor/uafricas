@@ -149,6 +149,25 @@ const sInscrire = () => {
             {{ fiche.acteurs.length }} acteur{{ fiche.acteurs.length > 1 ? 's' : '' }}
           </p>
         </div>
+        <!-- Lancement pays par pays (migration 67) : qui tient l'annuaire ici. -->
+        <p
+          class="w-full rounded border px-3 py-2 text-[14px]/[1.5] sm:w-auto"
+          :class="fiche.lancement === 'ouvert' ? 'border-af-vert text-af-corps' : 'border-af-bordure text-af-corps'"
+        >
+          <template v-if="fiche.lancement === 'ouvert'">
+            <span class="font-semibold text-af-vert">
+              <font-awesome-icon icon="fa-solid fa-circle-check" class="me-1" />Annuaire ouvert</span>
+            <template v-if="fiche.referents.length">
+              · référent{{ fiche.referents.length > 1 ? 's' : '' }} :
+              <template v-for="(r, n) in fiche.referents" :key="r.utilisateur_id">
+                <NuxtLink :to="`/profil/${r.utilisateur_id}`" class="text-af-chocolat hover:underline">{{ r.nom }}</NuxtLink><template v-if="n < fiche.referents.length - 1">, </template>
+              </template>
+            </template>
+          </template>
+          <template v-else>
+            <span class="font-semibold text-af-encre">Bientôt</span> : les fiches de ce pays sont vérifiées par l’équipe, en attendant un référent sur place.
+          </template>
+        </p>
         <!-- Enveloppé : le composant rend un fragment, une classe posée dessus se perd. -->
         <div class="ms-auto">
           <CommonBoutonPartager :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />

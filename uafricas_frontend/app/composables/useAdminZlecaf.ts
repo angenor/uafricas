@@ -3,7 +3,7 @@
  * par les membres, filières de chaque pays. Routes `/api/admin/zlecaf/*`,
  * permission `marketplace` (voir / modifier).
  */
-import type { ActeurAPI, ActeurListeAPI, EtatActeur, FiliereAPI, FilierePaysAPI } from '~/composables/useZlecaf'
+import type { ActeurAPI, ActeurListeAPI, EtatActeur, EtatRevendication, FiliereAPI, FilierePaysAPI, Lancement, RevendicationAPI } from '~/composables/useZlecaf'
 
 interface ApiResponse<T> {
   success: boolean
@@ -16,6 +16,19 @@ export interface PaysFilieresAdmin {
   nom: string
   code_iso2: string
   nb_filieres: number
+}
+
+/** Un pays et son lancement (migration 67). */
+export interface LancementAdmin {
+  id: string
+  nom: string
+  code_iso2: string
+  lancement: Lancement
+  ouvert_at: string | null
+  nb_publies: number
+  nb_en_attente: number
+  nb_revendications: number
+  referents: Array<{ id: string, utilisateur_id: string, nom: string, email: string, depuis: string }>
 }
 
 export const useAdminZlecaf = () => {
@@ -38,6 +51,19 @@ export const useAdminZlecaf = () => {
       donnees(adminFetch<ApiResponse<{ nb_filieres: number }>>(`/api/admin/zlecaf/pays/${iso2}/filieres`, { method: 'PUT', body: { filieres } })),
     creerFiliere: (nom: string, famille: string) =>
       donnees(adminFetch<ApiResponse<FiliereAPI>>('/api/admin/zlecaf/filieres', { method: 'POST', body: { nom, famille } })),
+    listerLancement: () => donnees(adminFetch<ApiResponse<LancementAdmin[]>>('/api/admin/zlecaf/lancement')),
+    changerLancement: (iso2: string, etat: Lancement) =>
+      donnees(adminFetch<ApiResponse<{ etat: Lancement }>>(`/api/admin/zlecaf/lancement/${iso2}`, { method: 'PUT', body: { etat } })),
+    nommerReferent: (iso2: string, email: string) =>
+      donnees(adminFetch<ApiResponse<{ id: string }>>(`/api/admin/zlecaf/lancement/${iso2}/referents`, { method: 'POST', body: { email } })),
+    retirerReferent: (id: string) =>
+      donnees(adminFetch<ApiResponse<{ id: string }>>(`/api/admin/zlecaf/referents/${id}`, { method: 'DELETE' })),
+    listerRevendications: (etat: EtatRevendication | '') =>
+      donnees(adminFetch<ApiResponse<RevendicationAPI[]>>('/api/admin/zlecaf/revendications', { params: { etat } })),
+    accepterRevendication: (id: string) =>
+      donnees(adminFetch<ApiResponse<RevendicationAPI>>(`/api/admin/zlecaf/revendications/${id}/accepter`, { method: 'POST', body: {} })),
+    refuserRevendication: (id: string, motif: string) =>
+      donnees(adminFetch<ApiResponse<RevendicationAPI>>(`/api/admin/zlecaf/revendications/${id}/refuser`, { method: 'POST', body: { motif } })),
     listerFilieres,
     filieresDuPays: async (iso2: string): Promise<FilierePaysAPI[]> => (await obtenirPays(iso2))?.filieres ?? [],
   }
