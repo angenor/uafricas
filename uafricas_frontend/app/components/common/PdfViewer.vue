@@ -12,17 +12,17 @@
         <div class="bg-af-surface rounded-lg overflow-hidden shadow-md h-full flex flex-col">
           <!-- Header -->
           <div class="py-3 px-4 flex items-center justify-between bg-custom-chocolat">
-            <h2 class="text-white font-bold">Visualisation du document</h2>
+            <h2 class="text-white font-bold">{{ $t('coquille.pdf.titre') }}</h2>
             <div class="flex space-x-2">
               <button
                 v-if="acces === 'Téléchargeable'"
                 @click="downloadPDF"
                 class="px-3 py-1 bg-af-vert text-white rounded-lg hover:bg-af-vert transition-colors flex items-center"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 me-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
-                Télécharger
+                {{ $t('commun.actions.telecharger') }}
               </button>
               <button
                 @click="$emit('close')"
@@ -50,20 +50,20 @@
               class="px-4 py-2 bg-af-bordure text-af-corps rounded-lg hover:bg-af-bordure transition-colors flex items-center"
               @click="previousPage"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 me-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
               </svg>
-              Page précédente
+              {{ $t('coquille.pdf.page_precedente') }}
             </button>
             <div class="text-af-corps">
-              Page <span class="font-bold">{{ currentPage }}</span> / <span>{{ totalPages }}</span>
+              {{ $t('coquille.pdf.page') }} <span class="font-bold">{{ currentPage }}</span> / <span>{{ totalPages }}</span>
             </div>
             <button
               class="px-4 py-2 bg-af-bordure text-af-corps rounded-lg hover:bg-af-bordure transition-colors flex items-center"
               @click="nextPage"
             >
-              Page suivante
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {{ $t('coquille.pdf.page_suivante') }}
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ms-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </button>

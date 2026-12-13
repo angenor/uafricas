@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Kì í ṣe déédéé",
+    "quotidienne": "Ojoojúmọ́",
+    "hebdomadaire": "Ọ̀sọ̀ọ̀sẹ̀",
+    "mensuelle": "Oṣooṣù"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Kò sí ìgbà déédéé tí a kéde : kò sí ìkìlọ̀ ìgbà kankan.",
+    "quotidienne": "A ń retí apá kan lójoojúmọ́, ìkìlọ̀ ní wákàtí 6 ṣáájú àkókò.",
+    "hebdomadaire": "A ń retí apá kan lọ́sọ̀ọ̀sẹ̀, ìkìlọ̀ ní wákàtí 48 ṣáájú àkókò.",
+    "mensuelle": "A ń retí apá kan lóṣooṣù, ìkìlọ̀ ní ọjọ́ 7 ṣáájú àkókò."
+  },
+  "etat_episode": {
+    "brouillon": "Àkọsílẹ̀ àkọ́kọ́",
+    "en_attente": "Ń dúró de ìfọwọ́sí",
+    "publie": "Ti tẹ̀ jáde",
+    "rejete": "Ti kọ̀ ọ́",
+    "suspendu": "Ti dá dúró",
+    "supprime": "Ti pa á rẹ́"
+  },
+  "role_detenteur": {
+    "proprietaire": "Olóhun",
+    "co_detenteur": "Olùní-àjọní",
+    "programmateur": "Olùṣètò ètò"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Gbogbo ẹ̀tọ́, àti pípe tàbí yíyọ àwọn olùní mìíràn kúrò.",
+    "co_detenteur": "Ṣàtúnṣe àlàyé, ṣàkóso àwọn àkóónú kí o sì ṣètò àtẹ ètò.",
+    "programmateur": "Ṣètò àtẹ ètò nìkan."
+  },
+  "statut_invitation": {
+    "en_attente": "Ń dúró de ìdáhùn",
+    "acceptee": "Ti gbà á",
+    "refusee": "Ti kọ̀ ọ́",
+    "expiree": "Ti parí àkókò rẹ̀"
+  },
+  "niveau_alerte": {
+    "approche": "Àkókò ti sún mọ́",
+    "depassee": "Àkókò ti kọjá",
+    "aucun_episode": "Kò sí apá tí a tẹ̀ jáde"
+  },
+  "jour_semaine": {
+    "dimanche": "Ọjọ́ Àìkú",
+    "lundi": "Ọjọ́ Ajé",
+    "mardi": "Ọjọ́ Ìṣẹ́gun",
+    "mercredi": "Ọjọ́ Rírú",
+    "jeudi": "Ọjọ́ Bọ̀",
+    "vendredi": "Ọjọ́ Ẹtì",
+    "samedi": "Ọjọ́ Àbámẹ́ta"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Ìkànnì tẹlifíṣọ̀n",
+    "radio": "Rédíò",
+    "journaliste": "Oníròyìn",
+    "communicateur": "Olùbánisọ̀rọ̀",
+    "createur_contenu": "Olùṣẹ̀dá àkóónú",
+    "influenceur": "Olùdarí èrò",
+    "realisateur": "Olùdarí fíìmù",
+    "producteur": "Olùgbéjáde",
+    "autre": "Òmíràn"
+  },
+  "type_objet": {
+    "chaine_tv": "Ìkànnì tẹlifíṣọ̀n",
+    "station_radio": "Ilé iṣẹ́ rédíò",
+    "emission_tele": "Ètò tẹlifíṣọ̀n",
+    "emission_radio": "Ètò rédíò",
+    "episode_tele": "Apá tẹlifíṣọ̀n",
+    "episode_radio": "Apá rédíò",
+    "animation_programme": "Ìbéèrè láti darí ètò",
+    "idee_contenu": "Èrò àkóónú"
+  },
+  "statut_proposition": {
+    "en_attente": "Ń dúró de ìfọwọ́sí",
+    "validee": "Ti fọwọ́sí, ó sì ti jáde",
+    "rejetee": "Ti kọ̀ ọ́",
+    "retiree": "Ti yọ ọ́ kúrò"
+  },
+  "motif_signalement": {
+    "violence": "Ìrúnisókè sí ìwà ipá",
+    "racisme": "Ẹlẹ́yàmẹ̀yà tàbí ìkórìíra àjèjì",
+    "discrimination": "Ìyàsọ́tọ̀",
+    "mauvaise_gouvernance": "Gbígbé ìṣèjọba búburú ga",
+    "corruption": "Gbígbé ìwà ìbàjẹ́ ga",
+    "droits_auteur": "Ìtànkálẹ̀ láìgbàṣẹ (ẹ̀tọ́ òǹkọ̀wé)",
+    "autre": "Òmíràn"
+  },
+  "type_media_article": {
+    "chaine_tv": "ìkànnì tẹlifíṣọ̀n kan",
+    "station_radio": "ilé iṣẹ́ rédíò kan",
+    "emission_tele": "ètò tẹlifíṣọ̀n kan",
+    "emission_radio": "ètò rédíò kan",
+    "episode_tele": "apá tẹlifíṣọ̀n kan",
+    "episode_radio": "apá rédíò kan"
+  },
+  "type_station": {
+    "Nationales": "Ti orílẹ̀-èdè",
+    "Local": "Ti agbègbè",
+    "International": "Ti àgbáyé"
+  },
+  "couverture": {
+    "toute_afrique": "Gbogbo Áfíríkà",
+    "territoires": "kò sí agbègbè kankan | agbègbè {n} | agbègbè {n}"
+  },
+  "nav": {
+    "tele": "Tẹlifíṣọ̀n",
+    "radio": "Rédíò",
+    "international": "Àgbáyé",
+    "thematiques": "Àwọn àkòrí",
+    "territoires": "Àwọn agbègbè",
+    "regles_contenu": "Òfin àkóónú",
+    "radios": "Àwọn rédíò",
+    "medias": "Ìròyìn",
+    "television": "Tẹlifíṣọ̀n",
+    "mon_compte": "Àkọọ́lẹ̀ mi"
+  },
+  "page_tele": {
+    "meta_titre": "Tẹlifíṣọ̀n Áfíríkà | AfricanS",
+    "meta_description": "Ẹ wo àwọn tẹlifíṣọ̀n Áfíríkà : ètò pàtàkì kan ní ojú ìbòjú kíkún, lẹ́yìn náà abala kan fún ìkànnì kọ̀ọ̀kan pẹ̀lú àwọn àkóónú rẹ̀.",
+    "proposer_contenu": "Dábàá àkóónú kan",
+    "titre": "Àwọn tẹlifíṣọ̀n Áfíríkà wa",
+    "sous_titre": "Ìlà kan fún ìkànnì kọ̀ọ̀kan : a ń wo àwọn ètò rẹ̀ láti òsì sí ọ̀tún, bí àkójọ.",
+    "c_est_quoi": "Kí ni Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Àwọn ìkànnì tí Africans gbé jáde, ní ìbámu pẹ̀lú ìlànà àtẹ̀jáde.",
+    "description": "Àwọn ìkànnì tí Africans gbé jáde. Ẹ yan ìlànà àtẹ̀jáde kan tàbí jù bẹ́ẹ̀ lọ láti ṣe àṣàyàn.",
+    "toutes_lignes": "Gbogbo ìlànà",
+    "vide": "Kò sí ìkànnì Africans tó ní àwọn ìlànà àtẹ̀jáde wọ̀nyí",
+    "vide_conseil": "Ẹ gbìyànjú láti yan àwọn mìíràn, tàbí gbogbo ìlànà."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Ní tààrà | Africans Télé",
+    "meta_description": "Àwọn tẹlifíṣọ̀n Áfíríkà tó wà lórí afẹ́fẹ́ báyìí.",
+    "description": "Àwọn ìkànnì tó wà lórí afẹ́fẹ́ báyìí, ní ìbámu pẹ̀lú àtẹ ètò wọn.",
+    "vide": "Kò sí ìkànnì kankan lórí afẹ́fẹ́ báyìí",
+    "vide_conseil": "Ẹ padà wá lẹ́yìn náà, tàbí ẹ wo gbogbo ìkànnì.",
+    "toutes_chaines": "Gbogbo ìkànnì"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Àwọn tẹlifíṣọ̀n Áfíríkà ní ìbámu pẹ̀lú àkòrí : àṣà, eré ìdárayá, ìròyìn…",
+    "description": "Gbogbo ìkànnì, ibikíbi tí wọ́n ti wá, tí a tò ní ìbámu pẹ̀lú àkòrí. Ẹ yan ọ̀kan tàbí jù bẹ́ẹ̀ lọ.",
+    "toutes": "Gbogbo àkòrí",
+    "vide": "Kò sí ìkànnì tó kéde àwọn àkòrí wọ̀nyí",
+    "vide_conseil": "Ẹ gbìyànjú láti yan àwọn mìíràn, tàbí gbogbo àkòrí."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Tẹlifíṣọ̀n ní ìbámu pẹ̀lú agbègbè | AfricanS",
+    "meta_description": "Àwọn tẹlifíṣọ̀n Áfíríkà ní ìbámu pẹ̀lú agbègbè tí wọ́n bò.",
+    "description": "Àwọn ìkànnì ní ìbámu pẹ̀lú agbègbè tí wọ́n bò. Àwọn ìkànnì ilẹ̀ ńlá máa ń hàn lábẹ́ agbègbè kọ̀ọ̀kan.",
+    "tous": "Gbogbo agbègbè",
+    "continentales": "kò sí ìkànnì ilẹ̀ ńlá kankan | ìkànnì ilẹ̀ ńlá {n}, tí a kò kà lókè, ni a fi kún agbègbè kọ̀ọ̀kan. | ìkànnì ilẹ̀ ńlá {n}, tí a kò kà lókè, ni a fi kún agbègbè kọ̀ọ̀kan.",
+    "vide": "Kò sí ìkànnì tó bo agbègbè yìí",
+    "vide_conseil": "Ẹ gbìyànjú agbègbè mìíràn."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood : Rédíò & Tẹlifíṣọ̀n Áfíríkà | AfricanS",
+    "sous_titre": "Ẹ ṣàwárí àkójọ rédíò àti tẹlifíṣọ̀n Áfíríkà wa",
+    "slogan": "Ẹ̀rọ ìgbóhùnsáfẹ́fẹ́ méjì, ilẹ̀ ńlá kan",
+    "explorer": "Ṣàwárí",
+    "cartes": {
+      "tele": {
+        "titre": "Tẹlifíṣọ̀n Áfíríkà",
+        "description": "Ẹ ṣàwárí àwọn ìkànnì tẹlifíṣọ̀n Áfíríkà ní tààrà. Ìròyìn, eré ìnàjú àti àṣà ní ìtẹ̀ kan.",
+        "badge": "Tẹlifíṣọ̀n"
+      },
+      "radio": {
+        "titre": "Àwọn rédíò Áfíríkà",
+        "description": "Ẹ gbọ́ àwọn rédíò Áfíríkà tó dára jùlọ lórí ayélujára. Orin, ìròyìn àti onírúurú ètò ní wákàtí 24 lójúmọ́.",
+        "badge": "Rédíò"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Tẹ̀síwájú ìṣeré",
+    "mettre_en_pause": "Dá dúró díẹ̀",
+    "reprendre": "Tẹ̀síwájú",
+    "pause": "Ìdádúró",
+    "retablir_son": "Dá ohùn padà",
+    "couper_son": "Pa ohùn",
+    "lecteur_video": "Ẹ̀rọ ìṣeré fídíò",
+    "lecteur_audio": "Ẹ̀rọ ìṣeré ohùn",
+    "erreur_video": "Ìṣeré fídíò yìí kùnà.",
+    "erreur_contenu": "Ìṣeré àkóónú yìí kùnà.",
+    "service_illisible": "Iṣẹ́ kan tí a kò lè ṣeré níbí ló gbé àkóónú yìí.",
+    "aucun_media": "Kò sí fídíò tàbí ohùn tó so mọ́ àkóónú yìí.",
+    "ouvrir_source": "Ṣí orísun",
+    "lecture_impossible": "kò ṣeé ṣeré",
+    "position": "Ipò ìṣeré",
+    "volume": "Ìpele ohùn",
+    "fermer": "Pa ẹ̀rọ ìṣeré dé"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Kò sí ètò kankan tí a ń gbé jáde síbẹ̀",
+    "vide_conseil": "Àwọn àkóónú yóò hàn níbí ní kété tí a bá tẹ̀ wọ́n jáde.",
+    "a_la_une": "Pàtàkì"
+  },
+  "barre_filtres_tele": {
+    "aria": "Wo àwọn ìkànnì"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "ìkànnì {n} | ìkànnì {n} | ìkànnì {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Gbogbo"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Kò sí ìkànnì tí a tẹ̀ jáde síbẹ̀",
+    "vide_conseil": "Ẹ padà wá láìpẹ́ : àwọn ìkànnì ń bọ̀.",
+    "voir_plus": "Wo àwọn ìkànnì síi"
+  },
+  "episodes": "kò sí apá kankan | apá {n} | apá {n}",
+  "programmes": "kò sí ètò kankan | ètò {n} | ètò {n}",
+  "actions": {
+    "proposer_idee": "Dábàá èrò kan",
+    "demander_animer": "Béèrè láti darí ètò",
+    "contacter": "Kàn sí"
+  },
+  "section_chaine": {
+    "programmes": "kò sí ètò kankan | ètò {n} | ètò {n}",
+    "vous_etes_role": "Ẹ̀yin ni {role} ìkànnì yìí",
+    "gerer_ma_chaine": "Ṣàkóso ìkànnì mi",
+    "gerer": "Ṣàkóso",
+    "explorer_chaine": "Ṣàwárí ìkànnì",
+    "voir_tous_programmes": "Wo àwọn ètò {n}",
+    "aucun_programme": "Ìkànnì yìí kò tíì kéde ètò kankan.",
+    "a_propos": "Nípa ìkànnì"
+  },
+  "rangee_contenus": {
+    "precedents": "Àwọn àkóónú tó ṣáájú",
+    "suivants": "Àwọn àkóónú tó kàn"
+  },
+  "carte_contenu": {
+    "lire": "Ṣí {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Ètò",
+    "en_ce_moment": "Lọ́wọ́lọ́wọ́",
+    "rediffusion": "Àtúngbéjáde",
+    "a_suivre": "Èyí tó kàn",
+    "a_heure": "ní {heure}"
+  },
+  "media_filters": {
+    "type": "Irú",
+    "genre": "Ẹ̀yà orin",
+    "par_type": "Ṣẹ́ ní ìbámu pẹ̀lú irú ètò",
+    "par_territoire": "Ṣẹ́ ní ìbámu pẹ̀lú agbègbè",
+    "tous_territoires": "Gbogbo agbègbè",
+    "par_genre": "Ṣẹ́ ní ìbámu pẹ̀lú ẹ̀yà orin",
+    "tous_genres": "Gbogbo ẹ̀yà orin"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "outils": "Àwọn irinṣẹ́ tó wà fún yín",
+    "objectif": "Àfojúsùn wa",
+    "objectif_texte": "Láti gbé ìdánimọ̀, àṣà àti àṣeyọrí Áfíríkà ga, láti sọ àti láti ṣàlàyé àwọn ọ̀rọ̀ pàtàkì lọ́nà tó rọrùn, àti láti jẹ́ kí àwọn ìgbésẹ̀ ìdàgbàsókè àti ìfọwọ́sowọ́pọ̀ di mímọ̀ jákèjádò ilẹ̀ ńlá náà.",
+    "compris": "Ó yé mi"
+  },
+  "presentation_tele": {
+    "sous_titre": "Wíwo Áfíríkà nínú àwòrán",
+    "intro": "Áfíríkà ń sọ ìtàn ara rẹ̀ ó sì ń ya fíìmù ara rẹ̀. {marque} kó àwọn tẹlifíṣọ̀n àti ètò Áfíríkà jọ, láti fíìmù àkọsílẹ̀ dé ìjíròrò, láti àròkọ dé ìwé ìròyìn, láti wo àti láti gbé àṣà, ìdàgbàsókè, ìmọ̀ tuntun àti {unite} ga.",
+    "unite": "ìṣọ̀kan ilẹ̀ ńlá náà",
+    "regarder_titre": "Wo àwọn ètò",
+    "regarder_texte": "Àwọn ètò alákòrí, ìjíròrò, fíìmù àkọsílẹ̀ àti àròkọ láti wò nígbàkígbà.",
+    "explorer_titre": "Ṣàwárí àwọn tẹlifíṣọ̀n Áfíríkà",
+    "explorer_texte": "Ẹ wo àwọn tẹlifíṣọ̀n ní ìbámu pẹ̀lú agbègbè àti ẹ̀ka, kí ẹ sì tẹ̀lé ètò pàtàkì ìkànnì kọ̀ọ̀kan.",
+    "outil_streaming": "Fídíò lórí ayélujára",
+    "outil_grille": "Àtẹ ètò",
+    "outil_une": "Ètò pàtàkì",
+    "outil_filtres": "Àṣẹ́ ní ìbámu pẹ̀lú agbègbè & ẹ̀ka"
+  },
+  "stations": "kò sí ilé iṣẹ́ rédíò kankan | ilé iṣẹ́ rédíò {n} | ilé iṣẹ́ rédíò {n}",
+  "autres_medias": {
+    "titre": "Bákan náà nínú Africamood",
+    "tele": "Tẹlifíṣọ̀n Áfíríkà"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio : Àwọn rédíò Áfíríkà | AfricanS",
+    "meta_description": "Ẹ ṣàwárí àwọn ilé iṣẹ́ rédíò Áfíríkà tó dára jùlọ. Ẹ gbọ́ àwọn rédíò Áfíríkà ti àgbáyé àti ti orílẹ̀-èdè ní tààrà.",
+    "sous_titre": "Ẹ gbọ́ Áfíríkà ní tààrà",
+    "c_est_quoi": "Kí ni Africans Radio?",
+    "slogan": "Ìdílé méjì ti ilé iṣẹ́ rédíò",
+    "explorer_compte": "Ṣàwárí, {compte}",
+    "passerelle_titre": "Ọ̀nà yín sí àwọn ohùn Áfíríkà",
+    "passerelle_texte": "Ẹ wọnú onírúurú orin àti àṣà Áfíríkà nípasẹ̀ àwọn ilé iṣẹ́ rédíò wa. Láti ìlù ìbílẹ̀ dé àwọn orin afrobeats tuntun jùlọ, ẹ ṣàwárí ọrọ̀ ohùn ilẹ̀ ńlá náà.",
+    "statistiques": "Ìṣirò",
+    "total": "Àpapọ̀",
+    "categories": {
+      "africans": {
+        "titre": "Àwọn rédíò Africans",
+        "description": "Ẹ ṣàwárí àwọn ilé iṣẹ́ rédíò Áfíríkà ti àgbáyé tó dára jùlọ tó ń gbé orin àti ètò àṣà jáde.",
+        "badge": "Àgbáyé"
+      },
+      "nationales": {
+        "titre": "Àwọn rédíò orílẹ̀-èdè",
+        "description": "Ẹ gbọ́ àwọn rédíò orílẹ̀-èdè ti agbègbè Áfíríkà kọ̀ọ̀kan pẹ̀lú àwọn ètò ìbílẹ̀ àti ìròyìn ẹkùn.",
+        "badge": "Ìbílẹ̀"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Àwọn rédíò orílẹ̀-èdè | AfricanS",
+    "meta_description": "Ẹ gbọ́ àwọn rédíò orílẹ̀-èdè Áfíríkà ti agbègbè kọ̀ọ̀kan, ilé iṣẹ́ kọ̀ọ̀kan, pẹ̀lú àwọn ètò wọn.",
+    "titre": "Àwọn rédíò orílẹ̀-èdè",
+    "accroche": "Àwọn ilé iṣẹ́ rédíò agbègbè Áfíríkà, ọ̀kọ̀ọ̀kan, pẹ̀lú àwọn ètò wọn.",
+    "segment": "Ti orílẹ̀-èdè",
+    "vide_titre": "Kò sí ilé iṣẹ́ rédíò orílẹ̀-èdè tí a tẹ̀ jáde síbẹ̀",
+    "vide_texte": "Àwọn ilé iṣẹ́ rédíò agbègbè yóò hàn níbí."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Àwọn rédíò Africans | AfricanS",
+    "meta_description": "Ẹ gbọ́ Radio Africans : àwọn ilé iṣẹ́ rédíò tí pẹpẹ náà gbé jáde, ọ̀kọ̀ọ̀kan, pẹ̀lú àwọn ètò wọn.",
+    "titre": "Àwọn rédíò Africans",
+    "accroche": "Àwọn ilé iṣẹ́ rédíò tí Africans gbé jáde, ọ̀kọ̀ọ̀kan, pẹ̀lú àwọn ètò wọn.",
+    "vide_titre": "Kò sí ilé iṣẹ́ rédíò Africans tí a tẹ̀ jáde síbẹ̀",
+    "vide_texte": "Àwọn ilé iṣẹ́ rédíò tí Africans gbé jáde yóò hàn níbí."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Wo àwọn ilé iṣẹ́ rédíò síi",
+    "aucune_filtre": "Kò sí ilé iṣẹ́ rédíò tó bá àwọn àṣẹ́ wọ̀nyí mu",
+    "elargir": "Ẹ gbìyànjú láti mú ìwádìí yín gbòòrò síi.",
+    "reinitialiser_filtres": "Tún àwọn àṣẹ́ ṣe látìbẹ̀rẹ̀",
+    "filtres": "Àwọn àṣẹ́",
+    "type_programme": "Irú ètò",
+    "tous_types": "Gbogbo irú",
+    "contribuer": "Ṣe ìdásí",
+    "attente_validation": "Gbogbo àbá ló máa ń dúró de ìfọwọ́sí."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, ní tààrà",
+    "ecouter_direct": "Gbọ́ ní tààrà",
+    "aucun_programme": "Ilé iṣẹ́ rédíò yìí kò tíì kéde ètò kankan."
+  },
+  "presentation_radio": {
+    "sous_titre": "Gbígbọ́ àwọn rédíò Áfíríkà ní tààrà",
+    "intro": "Áfíríkà ní ẹgbẹ̀rún ohùn, ẹgbẹ̀rún èdè àti ẹgbẹ̀rún ìtàn. {marque} kó àwọn ilé iṣẹ́ rédíò ilẹ̀ ńlá náà jọ, ti orílẹ̀-èdè, ti ìbílẹ̀ àti ti àgbáyé, láti gbọ́ ní tààrà láti inú ẹ̀rọ ìṣeré kan ṣoṣo, ní èdè wa àti orin wa, {diaspora}.",
+    "diaspora": "láti mú Áfíríkà àti àwọn ọmọ rẹ̀ ní òkèèrè sún mọ́ ara wọn",
+    "objectif_texte": "Láti gbé àwọn èdè àti àṣà Áfíríkà ga, láti mú ìjíròrò aráàlú àti ti gbogbo Áfíríkà lágbára, àti láti tan ìròyìn àti ìmọ̀ tó wúlò kálẹ̀ fún gbogbo ènìyàn, lórí afẹ́fẹ́, níbi gbogbo.",
+    "ecouter_titre": "Gbọ́ àwọn rédíò",
+    "ecouter_texte": "Àwọn ilé iṣẹ́ rédíò ti orílẹ̀-èdè, ti ìbílẹ̀ àti ti àgbáyé, láti gbọ́ ní tààrà láti inú ẹ̀rọ ìṣeré ohùn kan ṣoṣo.",
+    "explorer_titre": "Ṣàwárí ní ìbámu pẹ̀lú agbègbè àti ẹ̀yà orin",
+    "explorer_texte": "Ẹ ṣẹ́ àwọn rédíò ní ìbámu pẹ̀lú agbègbè àti ẹ̀yà orin láti rí àwọn ìgbì rédíò Áfíríkà yín.",
+    "outil_direct": "Gbígbọ́ ní tààrà",
+    "outil_streaming": "Ohùn lórí ayélujára",
+    "outil_filtres": "Àṣẹ́ ní ìbámu pẹ̀lú agbègbè & ẹ̀yà orin"
+  },
+  "duree_heures": "wákàtí {h} ìṣẹ́jú {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Yọ gbogbo àmì kúrò"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Àwọn ìlànà àtẹ̀jáde",
+    "couverture": "Agbègbè tí ó bò"
+  },
+  "bloc_contacts": {
+    "telephone": "Fóònù",
+    "email": "Ímeèlì",
+    "site_web": "Wẹ́ẹ̀bù sáìtì",
+    "adresse": "Àdírẹ́sì",
+    "contacter": "Kàn sí {nom}",
+    "ce_media": "ìkànnì ìròyìn yìí"
+  },
+  "equipe_media": {
+    "titre": "Ẹgbẹ́ olóòtú",
+    "voir_moins": "wo díẹ̀",
+    "voir_plus": "wo síi ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Àwọn apá",
+    "au_total": "{n} lápapọ̀",
+    "vide": "Ètò yìí kò tíì ní apá kankan tí a tẹ̀ jáde.",
+    "voir_plus": "Wo àwọn apá síi"
+  },
+  "videos": "kò sí fídíò kankan | fídíò {n} | fídíò {n}",
+  "voir_tous_episodes": "Wo àwọn apá {n}",
+  "page_chaine": {
+    "chaine": "Ìkànnì",
+    "description_defaut": "Ìkànnì tẹlifíṣọ̀n {nom}",
+    "meta_titre": "{nom}, Ìkànnì tẹlifíṣọ̀n | UAfricas",
+    "introuvable": "A kò rí ìkànnì náà",
+    "introuvable_texte": "Ìkànnì yìí kò sí, tàbí a ti yọ ọ́ kúrò lórí afẹ́fẹ́.",
+    "retour": "Padà sí tẹlifíṣọ̀n",
+    "ses_programmes": "Àwọn ètò rẹ̀",
+    "aucune_video": "Kò sí fídíò tí a tẹ̀ jáde lọ́wọ́lọ́wọ́."
+  },
+  "enregistrements": "kò sí àkọsílẹ̀ ohùn kankan | àkọsílẹ̀ ohùn {n} | àkọsílẹ̀ ohùn {n}",
+  "page_station": {
+    "station": "Ilé iṣẹ́ rédíò",
+    "description_defaut": "Ilé iṣẹ́ rédíò {nom}",
+    "meta_titre": "{nom}, Ilé iṣẹ́ rédíò | UAfricas",
+    "introuvable": "A kò rí ilé iṣẹ́ rédíò náà",
+    "introuvable_texte": "Ilé iṣẹ́ rédíò yìí kò sí, tàbí a ti yọ ọ́ kúrò lórí afẹ́fẹ́.",
+    "retour": "Padà sí rédíò",
+    "aucun_enregistrement": "Kò sí àkọsílẹ̀ ohùn tí a tẹ̀ jáde lọ́wọ́lọ́wọ́.",
+    "voir_tous": "Wo àwọn àkọsílẹ̀ ohùn {n}"
+  },
+  "page_emission": {
+    "description_defaut": "Ètò {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "A kò rí ètò náà",
+    "introuvable_texte": "Ètò yìí kò sí, tàbí a kò tíì tẹ̀ ẹ́ jáde.",
+    "reactions": "Àwọn ìfèsì sí ètò náà",
+    "vide_videos": "Kò sí fídíò tí a tẹ̀ jáde fún ètò yìí síbẹ̀.",
+    "vide_enregistrements": "Kò sí àkọsílẹ̀ ohùn tí a tẹ̀ jáde fún ètò yìí síbẹ̀."
+  },
+  "page_episode": {
+    "emission": "Ètò",
+    "description_defaut_tele": "Ètò {titre}",
+    "description_defaut_radio": "Ètò rédíò {titre}",
+    "introuvable": "A kò rí ètò náà",
+    "introuvable_texte": "Ètò yìí kò sí, tàbí a ti yọ ọ́ kúrò lórí afẹ́fẹ́.",
+    "episode_numero": "Apá {n}",
+    "autres_episodes": "Àwọn apá mìíràn",
+    "voir_programme": "Wo ètò náà",
+    "en_ecoute": "Ń gbọ́ lọ́wọ́",
+    "animation": "Olùdarí ètò :",
+    "production": "Ìgbéjáde :"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Mi ò fẹ́ràn rẹ̀"
+  },
+  "commentaires": {
+    "vide_erreur": "Ọ̀rọ̀ ìwòye yín ṣófo.",
+    "trop_long": "Ọ̀rọ̀ ìwòye kò gbọ́dọ̀ ju lẹ́tà {max} lọ.",
+    "erreur_envoi": "Àṣìṣe nígbà ìfiránṣẹ́. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "membre": "Ọmọ ẹgbẹ́",
+    "placeholder": "Ẹ pín èrò yín nípa àkóónú yìí…",
+    "connexion": "{lien} láti fi ọ̀rọ̀ ìwòye sílẹ̀.",
+    "connectez_vous": "Ẹ wọlé",
+    "aucun": "Kò sí ọ̀rọ̀ ìwòye kankan lọ́wọ́lọ́wọ́ : ẹ jẹ́ ẹni àkọ́kọ́ láti fèsì.",
+    "afficher_plus": "Fi àwọn ọ̀rọ̀ ìwòye síi hàn"
+  },
+  "partager": {
+    "erreur": "Àṣìṣe nígbà ìpín. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "titre": "Pín àkóónú yìí",
+    "texte": "Ẹ ṣàwárí {titre} lórí AfricanS",
+    "vous_partagez": "Ẹ ń pín {titre}."
+  },
+  "signaler": {
+    "titre": "Jábọ̀ àkóónú yìí",
+    "vous_signalez": "Ẹ ń jábọ̀ {titre} fún ẹgbẹ́ alábòójútó.",
+    "seuil_atteint": "Ẹ ṣé. Àkóónú yìí ti dé ààlà ìjábọ̀ : a ṣẹ̀ṣẹ̀ yọ ọ́ kúrò lórí afẹ́fẹ́, alábòójútó kan yóò sì ṣàyẹ̀wò rẹ̀.",
+    "deja_signale": "Ẹ ti jábọ̀ àkóónú yìí tẹ́lẹ̀. Ìjábọ̀ yín ṣì wà ní ìpamọ́.",
+    "enregistre": "Ẹ ṣé, a ti fi ìjábọ̀ yín pamọ́. Alábòójútó kan yóò ṣàyẹ̀wò rẹ̀.",
+    "signale": "Ti jábọ̀"
+  },
+  "regles": {
+    "sous_titre": "Ohun tí kò ní àyè lórí afẹ́fẹ́ wa",
+    "intro": "Tẹlifíṣọ̀n àti Rédíò Africans ṣí sílẹ̀ fún gbogbo ohùn ilẹ̀ ńlá náà. Ìṣísílẹ̀ yìí ní ojúṣe kan : {exigence}.",
+    "exigence": "kò sí àkóónú kankan tó gbọ́dọ̀ pa ènìyàn, àwọn ènìyàn orílẹ̀-èdè tàbí ìṣèjọba rere lára",
+    "interdits": "Àwọn àkóónú tí a kà léèwọ̀",
+    "attendons": "Ohun tí a ń retí",
+    "signaler_titre": "Jábọ̀ àkóónú kan",
+    "signaler_texte": "Ọmọ ẹgbẹ́ kọ̀ọ̀kan tó ti wọlé lè jábọ̀ àkóónú kan, ẹ̀ẹ̀kan fún àkóónú kọ̀ọ̀kan. Tí ìjábọ̀ ọ̀tọ̀ọ̀tọ̀ bá ju iye kan lọ, a máa {retrait} títí alábòójútó kan yóò fi ṣàyẹ̀wò rẹ̀ : ó lè dá a padà tàbí pa á rẹ́ pátápátá.",
+    "retrait": "yọ àkóónú náà kúrò lórí afẹ́fẹ́ láìfọwọ́kàn",
+    "violence_titre": "Ìwà ipá",
+    "violence_detail": "Gbígbé ìwà ipá ga, rírú u sókè tàbí fífojú kékeré wò ó ní gbogbo ọ̀nà.",
+    "racisme_titre": "Ẹlẹ́yàmẹ̀yà",
+    "racisme_detail": "Ọ̀rọ̀ ẹlẹ́yàmẹ̀yà, ìkórìíra àjèjì tàbí èyí tó ń dá ìkórìíra sílẹ̀ láàrin àwọn ènìyàn.",
+    "discrimination_titre": "Ìyàsọ́tọ̀",
+    "discrimination_detail": "Àkóónú ìyàsọ́tọ̀ nípa akọ àti abo, ìpilẹ̀ṣẹ̀, ẹ̀sìn tàbí àìlera ara.",
+    "gouvernance_titre": "Ìṣèjọba búburú",
+    "gouvernance_detail": "Gbígbé àwọn ìṣe tó lòdì sí ire gbogbo ènìyàn àti ìjọba òfin ga.",
+    "corruption_titre": "Ìwà ìbàjẹ́",
+    "corruption_detail": "Gbígbé ìwà ìbàjẹ́ lárugẹ, dídá a láre tàbí fífojú kékeré wò ó.",
+    "diffusion_titre": "Ìtànkálẹ̀ láìgbàṣẹ",
+    "diffusion_detail": "Àtúngbéjáde iṣẹ́ kan láìní ẹ̀tọ́ rẹ̀.",
+    "attente_sources": "Àwọn orísun tí a lè dá mọ̀",
+    "attente_respect": "Ìbọ̀wọ̀ fún ènìyàn",
+    "attente_verifiable": "Ọ̀rọ̀ tí a lè ṣàyẹ̀wò",
+    "attente_droits": "Níní ẹ̀tọ́ ìgbéjáde",
+    "attente_ton": "Ohùn tó ń gbéni ró"
+  },
+  "contacter_support": {
+    "titre": "Kàn sí « {nom} »",
+    "sous_titre": "Ìfiránṣẹ́ yín yóò ṣí ìjíròrò àdáni pẹ̀lú ẹgbẹ́ ìkànnì náà.",
+    "envoye": "A ti fi ìfiránṣẹ́ ránṣẹ́",
+    "envoye_texte": "Ìjíròrò ti ṣí : ẹ máa tẹ̀síwájú nínú àpótí ìfiránṣẹ́ yín.",
+    "ouvrir_messagerie": "Ṣí àpótí ìfiránṣẹ́",
+    "connexion_requise": "Ẹ gbọ́dọ̀ wọlé láti fi ìfiránṣẹ́ ránṣẹ́.",
+    "votre_message": "Ìfiránṣẹ́ yín",
+    "placeholder": "Ẹ ṣàfihàn iṣẹ́ àkànṣe yín, ìbéèrè yín tàbí àbá ìfọwọ́sowọ́pọ̀ yín…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Àkòrí ìkànnì",
+    "une_selectionnee": "1 tí a yàn",
+    "aucune": "kò sí",
+    "selectionnees": "{n} tí a yàn | {n} tí a yàn | {n} tí a yàn",
+    "filtrer": "Ṣẹ́ àwọn àkòrí…",
+    "aucune_recherche": "Kò sí àkòrí tó bá ìwádìí yìí mu.",
+    "requis_unique": "Ìkànnì alákòrí gbọ́dọ̀ dárúkọ àkòrí rẹ̀.",
+    "requis": "Ìkànnì tí a tẹ̀ jáde gbọ́dọ̀ ní àkòrí kan ó kéré tán."
+  },
+  "selecteur_couverture": {
+    "titre": "Agbègbè tí ó bò",
+    "continentale_aide": "Ìkànnì náà yóò hàn lórí agbègbè kọ̀ọ̀kan, ohunkóhun tí àṣẹ́ bá jẹ́.",
+    "choisis": "Àwọn agbègbè tí a yàn",
+    "selectionnes": "agbègbè {n} ni a yàn. | agbègbè {n} ni a yàn. | agbègbè {n} ni a yàn.",
+    "filtrer": "Ṣẹ́ àwọn agbègbè…",
+    "aucun_recherche": "Kò sí agbègbè tó bá ìwádìí yìí mu.",
+    "requis": "Ìkànnì tí a tẹ̀ jáde gbọ́dọ̀ kéde agbègbè kan ó kéré tán, tàbí bo gbogbo Áfíríkà."
+  },
+  "proposition_support": {
+    "succes_texte": "Ó wà ní {attente} ẹgbẹ́ {nom}. Kò sí ohun tí a ó tẹ̀ jáde títí ìpinnu yóò fi wáyé. Ẹ tẹ̀lé ìlọsíwájú rẹ̀ láti {lien}.",
+    "en_attente_decision": "ìdúró de ìpinnu",
+    "vos_propositions": "àwọn àbá yín"
+  },
+  "proposer_idee": {
+    "la_chaine": "ìkànnì náà",
+    "la_station": "ilé iṣẹ́ rédíò náà",
+    "requis": "Àkọlé, àpèjúwe àti ìdí jẹ́ dandan.",
+    "titre": "Dábàá èrò àkóónú kan",
+    "sous_titre": "Sí ẹgbẹ́ {nom}",
+    "succes": "A ti fi èrò náà ránṣẹ́!",
+    "compte_requis": "Láti dábàá èrò, ẹ nílò àkọọ́lẹ̀.",
+    "info": "A fi èrò yín ránṣẹ́ sí ẹgbẹ́ {nom}, àwọn nìkan ló máa pinnu bóyá wọn yóò gbà á. Èrò tí a gbà kì í dá àkóónú sílẹ̀ fúnra rẹ̀ : ó ń ṣe ìrànlọ́wọ́ fún èrò àtẹ̀jáde {support}.",
+    "champ_titre": "Àkọlé èrò",
+    "champ_titre_placeholder": "Àpẹẹrẹ : Àròkọ kan nípa àwọn ìmọ̀ tuntun tó rọrùn nílé wa",
+    "champ_description": "Àpèjúwe kíkún",
+    "champ_description_placeholder": "Ẹ ṣàpèjúwe àkòrí, ọ̀nà tí ẹ ń rò, àwọn olùgbọ́ tí ẹ fojú sí…",
+    "champ_justification": "Kí ló dé tí èrò yìí?",
+    "champ_justification_placeholder": "Ọ̀rọ̀ yìí yóò bá èrò yín lọ sọ́dọ̀ ẹgbẹ́ olóòtú.",
+    "envoyer": "Fi èrò ránṣẹ́"
+  },
+  "demander_animation": {
+    "cette_chaine": "ìkànnì yìí",
+    "cette_station": "ilé iṣẹ́ rédíò yìí",
+    "requis": "Gbogbo àyè tí a sàmì sí pẹ̀lú ìràwọ̀ jẹ́ dandan.",
+    "titre": "Béèrè láti darí ètò kan",
+    "sous_titre": "Lórí {nom}",
+    "succes": "A ti fi ìbéèrè ránṣẹ́!",
+    "compte_requis": "Láti béèrè láti darí ètò, ẹ nílò àkọọ́lẹ̀.",
+    "avertissement_titre": "Ìbéèrè yìí ju ètò kan ṣoṣo lọ.",
+    "avertissement": "Tí a bá gbà á, ẹ ó di {codetenteur} : ẹ ó lè ṣàkóso àwọn àkóónú {support} àti àtẹ ètò rẹ̀, bí ẹgbẹ́ rẹ̀ lọ́wọ́lọ́wọ́.",
+    "codetenteur": "olùní-àjọní {nom}",
+    "champ_nom": "Orúkọ ètò tí ẹ fẹ́",
+    "champ_nom_placeholder": "Àpẹẹrẹ : Ọ̀rọ̀ àwọn oníṣẹ́ ọwọ́",
+    "champ_presentation": "Àfihàn iṣẹ́ àkànṣe",
+    "champ_presentation_placeholder": "Ọ̀nà, gígùn, ìgbà ìgbéjáde, àwọn olùgbọ́ tí ẹ fojú sí, ohùn àtẹ̀jáde…",
+    "champ_experience": "Ìrírí yín àti ipa yín",
+    "champ_experience_placeholder": "Ta ni yín? Ìrírí wo ni ẹ ní nínú dídarí tàbí gbígbé ètò jáde?",
+    "champ_justification": "Kí ló dé tí ìbéèrè yìí?",
+    "champ_justification_placeholder": "Ọ̀rọ̀ yìí yóò bá ìbéèrè yín lọ sọ́dọ̀ ẹgbẹ́ ìkànnì náà.",
+    "envoyer": "Fi ìbéèrè ránṣẹ́"
+  },
+  "proposer_media": {
+    "err_nom": "Orúkọ jẹ́ dandan.",
+    "err_justification": "Ẹ ṣàlàyé ní ọ̀rọ̀ díẹ̀ ìdí tí ẹ fi ń dábàá àkóónú yìí.",
+    "err_thematique": "Ẹ yan àkòrí ìkànnì náà.",
+    "err_territoires": "Ẹ yan agbègbè kan tàbí jù bẹ́ẹ̀ lọ, tàbí « Gbogbo agbègbè ».",
+    "err_role": "Ẹ sọ ipò tí ẹ fi ń dábàá ìkànnì ìròyìn yìí.",
+    "err_role_autre": "Ẹ ṣàlàyé ipa tí ẹ yàn lábẹ́ « Òmíràn ».",
+    "err_chaine": "Ẹ yan ìkànnì tí ètò yìí máa so mọ́.",
+    "err_station": "Ẹ yan ilé iṣẹ́ rédíò tí ètò yìí máa so mọ́.",
+    "err_theme": "Ẹ yan àkòrí pàtàkì kan.",
+    "err_theme_autre": "Ẹ ṣàlàyé àkòrí pàtàkì tí ẹ yàn lábẹ́ « Òmíràn ».",
+    "etape_contenu": "Àkóónú náà",
+    "etape_fichiers": "Fáìlì & orísun",
+    "etape_envoi": "Olùbásọ̀rọ̀ & ìfiránṣẹ́",
+    "sous_titre": "Alábòójútó kan yóò ṣàyẹ̀wò rẹ̀ kí a tó tẹ̀ ẹ́ jáde",
+    "succes": "A ti fi àbá ránṣẹ́!",
+    "succes_texte": "Alábòójútó kan yóò ṣàyẹ̀wò rẹ̀ kí a tó tẹ̀ ẹ́ jáde. Ẹ lè tẹ̀lé ìlọsíwájú rẹ̀ láti {lien}.",
+    "compte_requis": "Láti dábàá àkóónú, ẹ nílò àkọọ́lẹ̀.",
+    "info": "Alábòójútó kan máa ń ṣàyẹ̀wò àbá yín kí a tó tẹ ohunkóhun jáde. Kò ní hàn lórí sáìtì àyàfi lẹ́yìn ìfọwọ́sí.",
+    "que_proposez": "Kí ni ẹ ń dábàá?",
+    "nom": "Orúkọ",
+    "nom_placeholder": "Orúkọ ìkànnì, ilé iṣẹ́ rédíò tàbí ètò",
+    "description_placeholder": "Ẹ ṣàfihàn àkóónú náà ní gbólóhùn díẹ̀…",
+    "portee_chaine": "Àyè ìkànnì",
+    "portee_station": "Àyè ilé iṣẹ́ rédíò",
+    "territoriale": "Ti agbègbè",
+    "territoriale_aide": "Agbègbè kan tàbí jù bẹ́ẹ̀ lọ, tàbí gbogbo Áfíríkà.",
+    "thematique": "Alákòrí",
+    "thematique_aide": "Àkòrí kan ṣoṣo, lórí gbogbo agbègbè.",
+    "choisir_thematique": "Yan àkòrí kan…",
+    "thematique_info": "Kò sí agbègbè láti tọ́ka sí : ìkànnì alákòrí kan gbogbo agbègbè fúnra rẹ̀.",
+    "a_quel_titre": "Ní ipò wo ni ẹ fi ń dábàá ìkànnì ìròyìn yìí?",
+    "choisir": "Yan…",
+    "precisez_role": "Ẹ ṣàlàyé ipa yín",
+    "chaine_rattachement": "Ìkànnì tí ó so mọ́",
+    "station_rattachement": "Ilé iṣẹ́ rédíò tí ó so mọ́",
+    "choisir_chaine": "Yan ìkànnì kan…",
+    "choisir_station": "Yan ilé iṣẹ́ rédíò kan…",
+    "aucune_chaine": "Kò sí ìkànnì tí a tẹ̀ jáde lọ́wọ́lọ́wọ́. Ẹ kọ́kọ́ dábàá ọ̀kan, tàbí ẹ dúró de ìfọwọ́sí rẹ̀.",
+    "aucune_station": "Kò sí ilé iṣẹ́ rédíò tí a tẹ̀ jáde lọ́wọ́lọ́wọ́. Ẹ kọ́kọ́ dábàá ọ̀kan, tàbí ẹ dúró de ìfọwọ́sí rẹ̀.",
+    "theme_phare": "Àkòrí pàtàkì",
+    "choisir_theme": "Yan àkòrí kan…",
+    "autre_preciser": "Òmíràn (ẹ ṣàlàyé)",
+    "precisez_theme": "Ẹ ṣàlàyé àkòrí pàtàkì",
+    "audio": "Ohùn",
+    "flux": "Ìṣàn ìgbéjáde",
+    "lien_placeholder": "…tàbí ẹ lẹ lìǹkì kan (YouTube, ìṣàn orí ayélujára…)",
+    "fichier_choisi": "Fáìlì tí a yàn : {nom}, àyè lìǹkì ti di àìlèlò.",
+    "image_couverture": "Àwòrán ìbòjú",
+    "source": "Orísun ìkànnì ìròyìn",
+    "source_placeholder": "Ibo ni àkóónú yìí ti wá?",
+    "auteur": "Ẹni tó ṣẹ̀dá àkóónú",
+    "auteur_placeholder": "Ta ló ṣe é?",
+    "contacts_titre": "Olùbásọ̀rọ̀ ìkànnì ìròyìn yín",
+    "contacts_aide_chaine": "Àṣàyàn. Àwọn ìwífún wọ̀nyí yóò hàn lórí ojú-ìwé gbangba ìkànnì yín lẹ́yìn ìfọwọ́sí àbá náà : ẹ fi ohun tí ẹ gbà láti sọ di gbangba nìkan síbẹ̀.",
+    "contacts_aide_station": "Àṣàyàn. Àwọn ìwífún wọ̀nyí yóò hàn lórí ojú-ìwé gbangba ilé iṣẹ́ rédíò yín lẹ́yìn ìfọwọ́sí àbá náà : ẹ fi ohun tí ẹ gbà láti sọ di gbangba nìkan síbẹ̀.",
+    "adresse_placeholder": "Olú ilé iṣẹ́, àdúgbò, ìlú",
+    "pourquoi": "Kí ló dé tí ẹ fi ń dábàá àkóónú yìí?",
+    "pourquoi_placeholder": "Ọ̀rọ̀ yìí yóò bá àbá yín lọ sọ́dọ̀ alábòójútó.",
+    "soumettre": "Fi sílẹ̀"
+  },
+  "page_propositions": {
+    "fil": "Àwọn àbá ìròyìn",
+    "titre": "Àwọn àbá ìkànnì ìròyìn mi",
+    "sous_titre": "Ẹ tẹ̀lé àyẹ̀wò àwọn àbá ìkànnì, ilé iṣẹ́ rédíò àti ètò yín.",
+    "meta_titre": "Àwọn àbá ìkànnì ìròyìn mi | UAfricas",
+    "vide": "Ẹ kò tíì dábàá ìkànnì ìròyìn kankan.",
+    "vide_conseil": "Bọ́tìnnì « Dábàá àkóónú kan » wà lórí ojú-ìwé Rédíò àti Tẹlifíṣọ̀n.",
+    "proposee_le": "a dábàá rẹ̀ ní {date}",
+    "motif_refus": "Ìdí ìkọ̀sílẹ̀ :",
+    "publiee": "Ti tẹ̀ jáde lórí sáìtì.",
+    "commentaire_admin": "Ọ̀rọ̀ alábòójútó : {commentaire}",
+    "retirer": "Yọ àbá yìí kúrò"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Ìbéèrè láìsí àkọlé",
+    "chargement": "Ń gbé àwọn ìbéèrè wọlé…",
+    "vide": "Kò sí ìbéèrè tó ń dúró. Àwọn èrò àkóónú àti ìbéèrè láti darí ètò tí àwọn àlejò fi sílẹ̀ yóò hàn níbí.",
+    "proposee_par": "{nom} ló dábàá rẹ̀",
+    "accepter_info": "Gbígbà ìbéèrè yìí yóò fi {nom} kún ẹgbẹ́ ìkànnì náà : yóò lè ṣètò àwọn àkókò ìgbéjáde.",
+    "accepter": "Gbà",
+    "refuser": "Kọ̀",
+    "proprietaire_seul": "Olóhun ìkànnì nìkan ló ń pinnu lórí àwọn ìbéèrè wọ̀nyí.",
+    "motif_refus": "Ìdí ìkọ̀sílẹ̀",
+    "minimum": "(lẹ́tà {n} ó kéré tán)",
+    "motif_placeholder": "Ẹ ṣàlàyé ìpinnu yín fún ẹni tó kọ ọ́…",
+    "confirmer_refus": "Jẹ́rìísí ìkọ̀sílẹ̀"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Olùlò",
+    "invitation_envoyee": "A ti fi ìpè ránṣẹ́ sí {email}.",
+    "invitation_enregistree": "A ti fi ìpè pamọ́ fún {email} : a ó fi hàn án ní kété tí ẹni náà bá forúkọsílẹ̀.",
+    "confirmer_retrait": "Ṣé kí a yọ {nom} kúrò nínú àwọn olùní ìkànnì yìí?",
+    "titre": "Àwọn olùní ìkànnì",
+    "sous_titre": "Àwọn ènìyàn tí a fún láṣẹ láti ṣàkóso ìkànnì tàbí ilé iṣẹ́ rédíò yìí.",
+    "vous": "(ẹ̀yin)",
+    "retirer": "Yọ {nom} kúrò",
+    "aucun": "Kò sí olùní tó ń ṣiṣẹ́ fún ìkànnì yìí.",
+    "inviter_personne": "Pe ẹnìkan",
+    "email_placeholder": "adresse{'@'}exemple.org",
+    "inviter": "Pè",
+    "anciens": "Àwọn olùní àtijọ́",
+    "retire_le": "A yọ ọ́ kúrò ní {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Àkọọ́lẹ̀ tí a so mọ́",
+    "enregistree": "A ti fi ẹgbẹ́ pamọ́, ènìyàn {n}. | A ti fi ẹgbẹ́ pamọ́, ènìyàn {n}. | A ti fi ẹgbẹ́ pamọ́, ènìyàn {n}.",
+    "videe": "A ti ṣófo ẹgbẹ́.",
+    "aide": "Àwọn ènìyàn tó ń ṣe àkóónú yìí. Orúkọ àti iṣẹ́ jẹ́ dandan ; agbègbè àti olùbásọ̀rọ̀ jẹ́ àṣàyàn.",
+    "ajouter": "Fi ènìyàn kan kún",
+    "vide": "Kò sí ènìyàn tí a kéde. Abala « ẹgbẹ́ » kò ní hàn lórí àwọn ojú-ìwé gbangba.",
+    "position": "Ipò {n}{suffixe}",
+    "remonter": "Gbé sókè",
+    "descendre": "Gbé sísàlẹ̀",
+    "retirer": "Yọ ènìyàn yìí kúrò",
+    "nom": "Orúkọ ìdílé",
+    "prenom": "Orúkọ àbísọ",
+    "fonction": "Iṣẹ́",
+    "fonction_placeholder": "Olùdarí àwọn ètò",
+    "territoire_placeholder": "Senegal",
+    "contact": "Olùbásọ̀rọ̀ iṣẹ́",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Àkọọ́lẹ̀ UAfricas :",
+    "rattache": "ti so mọ́",
+    "non_rattache": "kò so mọ́",
+    "fermer": "pa dé",
+    "rechercher": "wá",
+    "detacher": "tú kúrò",
+    "recherche_placeholder": "Orúkọ ìdílé, orúkọ àbísọ tàbí ímeèlì",
+    "chercher": "Wá",
+    "recherche_en_cours": "Ń wá…",
+    "aucun_compte": "A kò rí àkọọ́lẹ̀ kankan. Kò dí nǹkan lọ́wọ́ : àlàyé láìsí àkọọ́lẹ̀ wúlò pátápátá.",
+    "incomplet": "Ènìyàn kọ̀ọ̀kan gbọ́dọ̀ ní orúkọ àti iṣẹ́ ó kéré tán.",
+    "enregistrer": "Fi ẹgbẹ́ pamọ́",
+    "annuler": "Fagilé àwọn àyípadà mi",
+    "suffixe_ordinal": {
+      "zero": ".",
+      "one": ".",
+      "two": ".",
+      "few": ".",
+      "many": ".",
+      "other": "."
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fáìlì tàbí lìǹkì ohùn",
+    "media_video": "Fáìlì tàbí lìǹkì fídíò",
+    "err_titre": "Àkọlé apá jẹ́ dandan.",
+    "err_media": "A kò lè ṣẹ̀dá apá kan láìsí fídíò tàbí ohùn rẹ̀.",
+    "mis_a_jour": "A ti ṣàtúnṣe apá náà.",
+    "err_creation": "A kò lè ṣẹ̀dá rẹ̀",
+    "publie": "A ti tẹ apá náà jáde.",
+    "soumis": "A ti fi apá náà sílẹ̀ : gbogbo ènìyàn yóò rí i lẹ́yìn ìfọwọ́sí.",
+    "supprime": "A ti pa apá náà rẹ́.",
+    "err_suppression": "A kò lè pa á rẹ́",
+    "err_ordre": "A kọ àtúntò náà",
+    "err_operation": "A kọ iṣẹ́ náà",
+    "ajouter": "Fi apá kan kún",
+    "info_validation": "Gbogbo apá tí ẹ bá fi sílẹ̀ ló máa ń lọ fún ìfọwọ́sí. Tí a bá kọ̀ ọ́, ẹ ó gba ìdí rẹ̀, ẹ ó sì lè ṣàtúnṣe apá náà láti fi sílẹ̀ lẹ́ẹ̀kan sí i.",
+    "vide": "Ètò yìí kò tíì ní apá kankan.",
+    "monter": "Gbé sókè",
+    "media_manquant": "Fídíò tàbí ohùn kò sí",
+    "motif_refus": "Ìdí ìkọ̀sílẹ̀ : {motif}",
+    "retirer_une": "Yọ kúrò nínú pàtàkì",
+    "mettre_une": "Fi sí pàtàkì",
+    "modifier_titre": "Ṣàtúnṣe apá",
+    "nouveau_titre": "Apá tuntun",
+    "titre_placeholder": "Àkọlé apá",
+    "remplacer_media": "Rírọ́pò fídíò tàbí ohùn apá tí a ti tẹ̀ jáde yóò dá a padà sí ìfọwọ́sí.",
+    "numero": "Nọ́mbà apá",
+    "duree": "Gígùn (ìṣẹ́jú)",
+    "confirmer_suppression": "Ṣé kí a pa « {titre} » rẹ́?",
+    "suppression_info": "Apá náà yóò kúrò nínú yíyípo àti àyè gbangba. A ó pa àwọn ìfèsì àti ọ̀rọ̀ ìwòye rẹ̀ mọ́."
+  },
+  "cadence_courte": {
+    "quotidienne": "Ojoojúmọ́",
+    "hebdomadaire": "Ọ̀sọ̀ọ̀sẹ̀",
+    "ponctuelle": "Ẹ̀ẹ̀kọ̀ọ̀kan",
+    "mensuelle": "Oṣooṣù"
+  },
+  "grille": {
+    "programme_inconnu": "Ètò tí a kò mọ̀",
+    "confirmer_suppression": "Ṣé kí a pa àkókò {heure} rẹ́?",
+    "titre": "Àtẹ ètò",
+    "fuseau": "Àwọn àkókò wà ní {fuseau} àyàfi tí a bá sọ ọ̀tọ̀.",
+    "ajouter": "Fi àkókò kan kún",
+    "vide": "Kò sí àkókò tí a ṣètò.",
+    "creer_premier": "Ṣẹ̀dá àkókò àkọ́kọ́",
+    "ajouter_jour": "Fi àkókò kan kún ní {jour}",
+    "aucun": "Kò sí àkókò kankan.",
+    "ep_court": "apá {n}",
+    "indisponible": "Ètò kò sí : àkókò yìí kò kéde nǹkan kan.",
+    "modifier_titre": "Ṣàtúnṣe àkókò",
+    "nouveau_titre": "Àkókò tuntun",
+    "choisir_programme": "Yan ètò kan…",
+    "episodes_publies": "kò sí apá tí a tẹ̀ jáde | apá {n} tí a tẹ̀ jáde | apá {n} tí a tẹ̀ jáde",
+    "cadence": "ìgbà {cadence}",
+    "sans_episode": "Láìsí apá tí a tẹ̀ jáde, àkókò yìí kò ní kéde nǹkan kan fún gbogbo ènìyàn.",
+    "recurrence": "Àtúnwáyé",
+    "chaque_semaine": "Ọ̀sẹ̀ kọ̀ọ̀kan",
+    "tous_les_jours": "Ojoojúmọ́",
+    "jour": "Ọjọ́",
+    "heure_debut": "Àkókò ìbẹ̀rẹ̀",
+    "duree": "Gígùn (ìṣẹ́jú)",
+    "fuseau_horaire": "Agbègbè àkókò",
+    "date_effet": "Ọjọ́ ìbẹ̀rẹ̀ yíyípo",
+    "date_effet_aide": "Apá àkọ́kọ́ ètò náà yóò jáde ní ọjọ́ yìí ; àwọn tó kù yóò tẹ̀lé ìtẹ̀léra àwọn apá, lẹ́yìn náà ọ̀wọ́ náà yóò tún bẹ̀rẹ̀.",
+    "fin_prevue": "Yóò parí ní {heure}.",
+    "prochaine": "Ìgbà tó kàn",
+    "rotation": "Yíyípo tí a gbé lé {date}",
+    "rediffusion": "àtúngbéjáde"
+  },
+  "mes_supports": {
+    "err_titre": "Àkọlé jẹ́ dandan.",
+    "err_creation": "A kò lè ṣẹ̀dá rẹ̀.",
+    "vide": "Ẹ kò ní ìkànnì ìròyìn kankan lọ́wọ́lọ́wọ́.",
+    "vide_aide": "Ẹnìkan máa ń di olùní nípa jíjẹ́ kí a fọwọ́ sí àbá ìkànnì tàbí ilé iṣẹ́ rédíò : ẹ ó di olóhun rẹ̀ nígbà náà, tàbí nípa gbígba ìpè olóhun kan.",
+    "mes_invitations": "Àwọn ìpè mi",
+    "echeances": "Àkókò ìparí àwọn ètò yín",
+    "attendu_le": "a ń retí rẹ̀ ní {date}",
+    "deja_soumis": "kò sí apá tí a fi sílẹ̀ | apá {n} ti wà ní ìfisílẹ̀, ó ń dúró de ìfọwọ́sí. | apá {n} ti wà ní ìfisílẹ̀, wọ́n ń dúró de ìfọwọ́sí.",
+    "aucun_episode": "Ètò yìí kò ní apá kankan tí a tẹ̀ jáde : àwọn àkókò rẹ̀ kò kéde nǹkan kan.",
+    "support": "Ìkànnì ìròyìn",
+    "sans_nom": "Ìkànnì ìròyìn láìsí orúkọ",
+    "depuis": "Olùní láti {date}",
+    "page_publique": "Wo ojú-ìwé gbangba",
+    "fermer_gestion": "Pa ìṣàkóso dé",
+    "programmes": "Àwọn ètò",
+    "nouveau_programme": "Ètò tuntun",
+    "aucun_programme": "Kò sí ètò kankan lọ́wọ́lọ́wọ́. A lè kéde ètò láìsí fáìlì : àwọn apá rẹ̀ yóò wá lẹ́yìn náà.",
+    "en_attente": "{n} ń dúró",
+    "refuses": "kò sí èyí tí a kọ̀ | {n} tí a kọ̀ | {n} tí a kọ̀",
+    "masquer_episodes": "Fi àwọn apá pamọ́",
+    "gerer_episodes": "Ṣàkóso àwọn apá",
+    "equipe_de": "Ẹgbẹ́ « {titre} »",
+    "grille_sans_programme": "Ìkànnì yìí kò tíì ní ètò kankan : ẹ ṣẹ̀dá ọ̀kan kí ẹ tó kọ́ àtẹ ètò rẹ̀.",
+    "thematique_support": "Àkòrí ìkànnì",
+    "thematiques_couverture": "Àwọn àkòrí & agbègbè tí ó bò",
+    "support_thematique": "Ìkànnì alákòrí : ó bo gbogbo agbègbè fúnra rẹ̀, kò sí agbègbè láti kọ sílẹ̀.",
+    "fiche_enregistree": "A ti fi àlàyé pamọ́.",
+    "enregistrer_fiche": "Fi àlàyé pamọ́",
+    "demandes": "Àwọn ìbéèrè tí a gbà",
+    "demandes_aide": "Àwọn èrò àkóónú tí àwọn àlejò fi sílẹ̀ àti àwọn ìbéèrè láti darí ètò tí a fi ránṣẹ́ sí ìkànnì yìí.",
+    "acces": "Ìṣàkóso ìráàyè",
+    "acces_aide": "Àwọn tó lè ṣàkóso ìkànnì yìí : àwọn olùní-àjọní àti olùṣètò ètò. Kò kan ẹgbẹ́ olóòtú tí a tẹ̀ jáde lókè.",
+    "creation_aide": "Lórí {nom}. A ṣẹ̀dá ètò náà ní àkọsílẹ̀ àkọ́kọ́ ; yóò di gbangba ní kété tí a bá fọwọ́ sí ọ̀kan nínú àwọn apá rẹ̀.",
+    "titre_placeholder": "Àpẹẹrẹ : Ìjíròrò Ńlá",
+    "periodicite": "Ìgbà déédéé",
+    "periodicite_aide": "Ó wà láti kìlọ̀ fún yín nípa àkókò ìparí láìsí apá, kì í ṣe láti pinnu ìgbéjáde.",
+    "creer_programme": "Ṣẹ̀dá ètò"
+  },
+  "page_mes_supports": {
+    "titre": "Àwọn ìkànnì ìròyìn mi",
+    "sous_titre": "Àwọn ìkànnì àti ilé iṣẹ́ rédíò tí ẹ ní : àtẹ ètò wọn, àwọn ìbéèrè tí ẹ gbà àti àwọn ènìyàn tó ń bá yín ṣiṣẹ́.",
+    "meta_titre": "Àwọn ìkànnì ìròyìn mi | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Àwọn ìpè ìròyìn",
+    "titre": "Àwọn ìpè ìròyìn mi",
+    "sous_titre": "Àwọn àbá láti jọ ní ìkànnì tàbí ilé iṣẹ́ rédíò kan tí a fi ránṣẹ́ sí yín.",
+    "meta_titre": "Àwọn ìpè ìròyìn mi | UAfricas",
+    "acceptee": "A ti gba ìpè náà.",
+    "voir_supports": "Wo àwọn ìkànnì ìròyìn mi",
+    "vide": "Kò sí ìpè kankan tí ẹ gbà.",
+    "vide_aide": "Olóhun ìkànnì tàbí ilé iṣẹ́ rédíò kan lè pè yín láti darapọ̀ mọ́ ẹgbẹ́ rẹ̀.",
+    "invitation_du": "ìpè ọjọ́ {date}",
+    "propose_role": "{invitant} ń fún yín ní ipa {role}.",
+    "expiree": "Ìpè yìí ti parí àkókò rẹ̀ ní {date} ; kò ṣeé ṣe láti dáhùn mọ́.",
+    "repondre_avant": "Ẹ dáhùn ṣáájú {date}",
+    "retrouver": "Ẹ rí ìkànnì yìí nínú « Àwọn ìkànnì ìròyìn mi »",
+    "un_detenteur": "Olùní ìkànnì kan"
+  }
+}

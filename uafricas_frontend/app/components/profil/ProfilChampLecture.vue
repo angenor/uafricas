@@ -6,7 +6,7 @@
     <div class="min-w-0">
       <p class="text-[12px]/[1.4] text-af-atone uppercase tracking-wide">{{ label }}</p>
       <p class="text-[14px]/[1.4] font-bold text-af-encre mt-0.5" :class="{ 'text-af-atone-2 italic': !valeur }">
-        {{ valeur || 'Non renseigné' }}
+        {{ valeur || $t('profil.champ.non_renseigne') }}
       </p>
     </div>
   </div>

@@ -19,6 +19,8 @@ const props = defineProps<{
   nomSupport?: string
 }>()
 
+const { t } = useI18n()
+
 const visible = computed(() => aDesContacts(props.contacts))
 
 /**
@@ -45,7 +47,7 @@ const entrees = computed(() => {
       libelle: c.telephone ?? '',
       lien: lienTelephone(c.telephone),
       externe: false,
-      intitule: 'Téléphone',
+      intitule: t('media.bloc_contacts.telephone'),
     },
     {
       cle: 'email',
@@ -53,7 +55,7 @@ const entrees = computed(() => {
       libelle: c.email ?? '',
       lien: lienEmail(c.email),
       externe: false,
-      intitule: 'E-mail',
+      intitule: t('media.bloc_contacts.email'),
     },
     {
       cle: 'site_web',
@@ -61,7 +63,7 @@ const entrees = computed(() => {
       libelle: libelleSiteWeb(c.site_web),
       lien: lienSiteWeb(c.site_web),
       externe: true,
-      intitule: 'Site web',
+      intitule: t('media.bloc_contacts.site_web'),
     },
     {
       cle: 'adresse',
@@ -71,7 +73,7 @@ const entrees = computed(() => {
       // géocodable, et un lien de carte mort vaut moins qu'un texte juste.
       lien: null,
       externe: false,
-      intitule: 'Adresse',
+      intitule: t('media.bloc_contacts.adresse'),
     },
   ].filter(e => e.libelle.trim() !== '')
 })
@@ -80,7 +82,8 @@ const entrees = computed(() => {
 <template>
   <section v-if="visible" class="mb-12">
     <h2 class="font-oswald text-xl font-bold text-af-encre mb-4">
-      Contacter {{ nomSupport || 'ce média' }}
+      {{ t('media.bloc_contacts.contacter', { nom: nomSupport || t('media.bloc_contacts.ce_media') }) }}
+
     </h2>
 
     <ul class="grid sm:grid-cols-2 gap-3">

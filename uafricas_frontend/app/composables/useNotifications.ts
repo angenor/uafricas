@@ -17,6 +17,13 @@ export interface NotificationUnifiee {
   id: string
   type_: string
   message: string
+  /**
+   * Clé i18n du message quand il est composé côté front (Africonnect). Les
+   * consommateurs affichent `message_cle ? t(message_cle) : message` ; le
+   * `message` français reste servi en repli. Pas de `t()` ici : ce composable
+   * est aussi appelé depuis un plugin, hors de tout `setup`.
+   */
+  message_cle?: string
   lien_action: string | null
   lu: boolean
   created_at: string
@@ -37,6 +44,11 @@ const LIBELLES_AFRICONNECT: Record<string, string> = {
   avis_suspendu: 'Un de vos avis de recherche a été suspendu.',
   demande_retrait: 'Une demande de retrait vise un de vos avis de recherche.',
 }
+
+/** Clés i18n des mêmes phrases (module `social`), traduites à l'affichage. */
+const CLES_AFRICONNECT: Record<string, string> = Object.fromEntries(
+  Object.keys(LIBELLES_AFRICONNECT).map(type => [type, `social.notifications.africonnect.${type}`]),
+)
 
 const nbNonLues = ref(0)
 
@@ -95,6 +107,7 @@ export const useNotifications = () => {
           id: n.id,
           type_: n.type_notif,
           message: LIBELLES_AFRICONNECT[n.type_notif] ?? 'Nouvelle activité sur vos avis de recherche.',
+          message_cle: CLES_AFRICONNECT[n.type_notif] ?? 'social.notifications.africonnect.defaut',
           // Sans correspondance rattachée, on renvoie vers la liste : un lien
           // vers un détail inexistant vaut moins qu'un lien vers l'ensemble.
           lien_action: n.correspondance_id

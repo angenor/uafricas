@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} presente | {n} presente | {n} presentes"
+  },
+  "erreurs": {
+    "chargement_compte": "Não foi possível carregar a sua conta de envolvimento.",
+    "chargement_page": "De momento, não é possível carregar o seu envolvimento."
+  },
+  "page": {
+    "titre": "O meu envolvimento",
+    "titre_page": "O meu envolvimento | AfricanS",
+    "fil_compte": "A minha conta",
+    "sous_titre": "Os seus pontos, o seu estatuto, a origem dos seus pontos e o histórico completo dos seus ganhos.",
+    "vide_titre": "Ainda não tem pontos",
+    "vide_detail": "Eis tudo o que dá pontos na plataforma. Assim que a sua primeira ação for validada, o seu saldo, o seu estatuto e o seu histórico aparecerão aqui.",
+    "a_partir_de": "(a partir de {n})",
+    "autres": "Outros"
+  },
+  "paiement_simule": {
+    "titre": "Pagamento simulado, fase de teste",
+    "texte": "Nenhum montante é realmente cobrado e nenhuma quantia é realmente paga.",
+    "purge": "Os pontos obtidos por presente durante esta fase serão {retires} quando o pagamento real entrar em funcionamento, bem como os respetivos mealheiros.",
+    "retires": "retirados"
+  },
+  "cagnotte": {
+    "titre": "O meu mealheiro",
+    "montant_cumule": "Montante acumulado",
+    "part_explication": "Parte dos presentes «apoio financeiro» que lhe cabe.",
+    "versement_indisponible": "O pagamento ainda não está disponível.",
+    "versement_explication": "O seu mealheiro vai acumulando e poderá ser pago assim que os pagamentos reais entrarem em funcionamento.",
+    "part_simulee": "Dos quais {montant} provenientes de pagamentos simulados (fase de teste). Este montante, e os pontos correspondentes, serão retirados quando o pagamento real entrar em funcionamento."
+  },
+  "badge_statut": {
+    "titre": "Estatuto: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Obtido em {date}"
+  },
+  "badges": {
+    "titre": "Os meus distintivos",
+    "obtenus": "Obtidos",
+    "a_debloquer": "Por desbloquear",
+    "aucun": "Ainda não tem distintivos. As condições a cumprir estão logo abaixo.",
+    "distinction_manuelle": "Distinção atribuída pela equipa"
+  },
+  "cadeaux_recus": {
+    "titre": "Presentes recebidos",
+    "a_offert": "ofereceu {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Os meus pontos",
+    "ce_mois": "{n} este mês",
+    "prochain_palier": "Próximo patamar:",
+    "encore": "faltam {n} pts",
+    "voir_tout": "Ver todo o meu envolvimento",
+    "voir_tout_detail": "A origem dos seus pontos, os seus distintivos e o seu histórico completo"
+  },
+  "resume": {
+    "solde": "Saldo de pontos",
+    "points_ce_mois": "{nb} ponto este mês | {nb} ponto este mês | {nb} pontos este mês",
+    "mon_statut": "O meu estatuto",
+    "derniere_activite": "Última atividade em {date}",
+    "reputation": "Reputação",
+    "score_confiance": "Pontuação de confiança",
+    "prochain_statut": "Próximo estatuto:",
+    "points_avant": "{nb} ponto até {statut} | {nb} ponto até {statut} | {nb} pontos até {statut}",
+    "seuils": "{de} pts → {a} pts",
+    "statut_max": "Estatuto máximo atingido",
+    "statut_max_detail": "Atingiu o estatuto mais elevado da tabela. Os seus pontos continuam a acumular-se."
+  },
+  "ventilation": {
+    "titre": "De onde vêm os meus pontos",
+    "total_gagne": "{n} ponto ganho no total | {n} ponto ganho no total | {n} pontos ganhos no total",
+    "solde_courant": "saldo atual:",
+    "ecart": "O seu {solde} ({valeur_solde}) difere do total {gagne} ({valeur_gagne}). É normal: um saldo nunca pode descer abaixo de zero, pelo que as penalizações para além desse limite não são contabilizadas.",
+    "ecart_solde": "saldo atual",
+    "ecart_gagne": "ganho",
+    "mouvements": "{n} movimento | {n} movimento | {n} movimentos"
+  },
+  "historique": {
+    "titre": "Histórico dos meus pontos",
+    "categorie": "Categoria",
+    "toutes_categories": "Todas as categorias",
+    "du": "De",
+    "au": "A",
+    "aucun_filtre": "Nenhum movimento corresponde a estes filtros.",
+    "aucun": "Ainda não há movimentos.",
+    "ecrete": "limitado a {nb} ponto (limite diário) | limitado a {nb} ponto (limite diário) | limitado a {nb} pontos (limite diário)",
+    "plafond_atteint": "limite atingido, nenhum ponto creditado",
+    "reputation": "reputação {valeur}",
+    "solde": "saldo {n}",
+    "pagination": "Página {page} / {pages} - {nb} movimento | Página {page} / {pages} - {nb} movimento | Página {page} / {pages} - {nb} movimentos"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Verificação de factos",
+    "biblio_humaine": "Biblioteca humana",
+    "video": "Vídeo Vidafrica",
+    "fiche_pays": "Ficha de território",
+    "profil": "Perfil",
+    "chaine_tv": "Canal de TV",
+    "station_radio": "Estação de rádio",
+    "emission_tele": "Programa de TV",
+    "emission_radio": "Programa de rádio",
+    "episode_tele": "Episódio de TV",
+    "episode_radio": "Episódio de rádio",
+    "personnalite_connue": "Personalidade",
+    "recette_culinaire": "Receita culinária",
+    "cadeau": "Presente virtual"
+  },
+  "mes_cadeaux": {
+    "titre": "Presentes",
+    "recus": "Recebidos",
+    "offerts": "Oferecidos",
+    "aucun_recu": "Ainda não recebeu nenhum presente.",
+    "aucun_offert": "Ainda não ofereceu nenhum presente.",
+    "de": "de {nom}",
+    "a": "para {nom}",
+    "en_points": "presente em pontos",
+    "simule": "simulado",
+    "simule_titre": "Pagamento simulado: será retirado quando o pagamento real entrar em funcionamento"
+  },
+  "offrir": {
+    "bouton": "Oferecer um presente",
+    "titre": "Oferecer um presente",
+    "pour": "Para {nom}",
+    "chargement_catalogue": "A carregar o catálogo…",
+    "erreur_catalogue": "O catálogo de presentes está temporariamente indisponível.",
+    "connexion_requise": "Inicie sessão para oferecer um presente.",
+    "erreur_envoi": "Não foi possível preparar o envio.",
+    "erreur_confirmation": "A confirmação do pagamento falhou.",
+    "choisir_cadeau": "Escolha um presente",
+    "plus_pts": "+{nb} pt | +{nb} pt | +{nb} pts",
+    "plus_points": "+{nb} ponto | +{nb} ponto | +{nb} pontos",
+    "comment": "Como pretende oferecê-lo?",
+    "mode_soutien": "Apoio financeiro",
+    "mode_soutien_detail": "{beneficiaire} vão para o mealheiro do beneficiário, {plateforme} para a plataforma. Recebe também {points}.",
+    "mode_points": "Presente em pontos",
+    "mode_points_detail": "O beneficiário recebe {points}, sem parte financeira: a totalidade reverte para a plataforma.",
+    "message_libelle": "Uma mensagem para o acompanhar",
+    "message_placeholder": "Obrigado por este conteúdo!",
+    "recap_cadeau": "Presente",
+    "recap_beneficiaire": "Beneficiário",
+    "recap_montant": "Montante",
+    "recap_part_beneficiaire": "Parte do beneficiário",
+    "recap_part_plateforme": "Parte da plataforma",
+    "recap_points": "Pontos oferecidos",
+    "reference": "Referência: {reference}",
+    "choisir_issue": "Escolha o resultado do pagamento simulado:",
+    "succes_titre": "Presente enviado!",
+    "succes_points": "{nom} recebeu o seu {cadeau} e {points}.",
+    "succes_sans_points": "{nom} recebeu o seu {cadeau}. A atribuição de pontos por presente está atualmente suspensa.",
+    "echec_titre": "Pagamento não concluído",
+    "echec_detail": "Nenhum montante foi cobrado e nenhum ponto foi atribuído. Pode tentar novamente quando quiser.",
+    "simuler_echec": "Simular uma falha",
+    "confirmer_paiement": "Confirmar o pagamento"
+  }
+}

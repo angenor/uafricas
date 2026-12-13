@@ -30,7 +30,7 @@
         :to="vers"
         class="mt-auto flex items-center gap-2 pt-2 text-[16px]/[1.4] font-bold text-af-chocolat transition hover:gap-3"
       >
-        Découvrir
+        {{ t('coquille.cartes.decouvrir') }}
         <font-awesome-icon icon="fa-solid fa-arrow-right" />
       </NuxtLink>
     </div>
@@ -47,6 +47,8 @@ const props = withDefaults(defineProps<{
   vers: string
 }>(), { programmations: 0 })
 
+const { t } = useI18n()
+
 /**
  * La maquette écrit « 02 évènements à venir », deux chiffres, et le pluriel
  * même à zéro. Le zéro pluriel est correct en français ; le zéro padding est
@@ -56,8 +58,6 @@ const props = withDefaults(defineProps<{
 const libelleProgrammations = computed(() => {
   const n = props.programmations
   const compte = String(n).padStart(2, '0')
-  return n === 1
-    ? `${compte} évènement à venir`
-    : `${compte} évènements à venir`
+  return t('coquille.carte_centre.programmations', { compte }, n)
 })
 </script>

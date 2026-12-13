@@ -14,7 +14,7 @@
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
-            aria-label="Fermer"
+            :aria-label="t('commun.actions.fermer')"
             @click="$emit('close')"
           >
             <font-awesome-icon :icon="['fas', 'xmark']" class="w-5 h-5" />
@@ -25,25 +25,22 @@
               <font-awesome-icon :icon="['fas', 'shield-halved']" class="w-6 h-6" />
             </div>
             <div>
-              <h2 class="text-xl md:text-2xl font-bold leading-tight">Règles de contenu</h2>
-              <p class="text-white/90 text-sm">Ce qui n'a pas sa place sur nos antennes</p>
+              <h2 class="text-xl md:text-2xl font-bold leading-tight">{{ t('media.nav.regles_contenu') }}</h2>
+              <p class="text-white/90 text-sm">{{ t('media.regles.sous_titre') }}</p>
             </div>
           </div>
         </div>
 
         <!-- Corps défilant -->
         <div class="overflow-y-auto px-6 py-6 space-y-8">
-          <p class="text-af-corps leading-relaxed">
-            Les antennes Télé et Radio d'Africans sont ouvertes à toutes les voix du continent.
-            Cette ouverture suppose une exigence :
-            <strong class="text-af-encre">aucun contenu ne peut porter atteinte aux personnes,
-            aux peuples ou à la bonne gouvernance</strong>.
-          </p>
+          <i18n-t keypath="media.regles.intro" tag="p" scope="global" class="text-af-corps leading-relaxed">
+            <template #exigence><strong class="text-af-encre">{{ t('media.regles.exigence') }}</strong></template>
+          </i18n-t>
 
           <!-- Les contenus interdits -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Contenus interdits
+              {{ t('media.regles.interdits') }}
             </h3>
             <div class="grid sm:grid-cols-2 gap-3">
               <div
@@ -67,7 +64,7 @@
           <!-- Ce qui est attendu -->
           <div>
             <h3 class="text-sm font-bold uppercase tracking-wide text-af-chocolat mb-4">
-              Ce que nous attendons
+              {{ t('media.regles.attendons') }}
             </h3>
             <div class="flex flex-wrap gap-2">
               <span
@@ -86,14 +83,10 @@
             <div class="flex items-start gap-3">
               <font-awesome-icon :icon="['fas', 'flag']" class="w-5 h-5 text-af-vert shrink-0 mt-0.5" />
               <div>
-                <p class="font-semibold text-af-encre text-sm mb-1">Signaler un contenu</p>
-                <p class="text-af-corps text-sm leading-relaxed">
-                  Tout membre connecté peut signaler un contenu, une fois par contenu.
-                  Au-delà d'un certain nombre de signalements distincts, le contenu est
-                  <strong class="text-af-encre">automatiquement retiré de l'antenne</strong>
-                  le temps qu'un administrateur l'examine : il peut alors le rétablir ou le
-                  supprimer définitivement.
-                </p>
+                <p class="font-semibold text-af-encre text-sm mb-1">{{ t('media.regles.signaler_titre') }}</p>
+                <i18n-t keypath="media.regles.signaler_texte" tag="p" scope="global" class="text-af-corps text-sm leading-relaxed">
+                  <template #retrait><strong class="text-af-encre">{{ t('media.regles.retrait') }}</strong></template>
+                </i18n-t>
               </div>
             </div>
           </div>
@@ -106,7 +99,8 @@
             class="rounded-full bg-af-chocolat text-white px-6 py-2.5 text-sm font-semibold hover:bg-af-chocolat/90 transition-colors cursor-pointer"
             @click="$emit('close')"
           >
-            J'ai compris
+            {{ t('media.presentation.compris') }}
+
           </button>
         </div>
       </div>
@@ -119,46 +113,24 @@ defineProps<{ open: boolean }>()
 defineEmits<{ close: [] }>()
 
 /** Les cinq interdits énoncés par la spécification (FR-048), plus les droits. */
-const reglesInterdites: { icone: string, titre: string, detail: string }[] = [
-  {
-    icone: 'hand-fist',
-    titre: 'Violence',
-    detail: 'Apologie, incitation ou banalisation de la violence sous toutes ses formes.',
-  },
-  {
-    icone: 'ban',
-    titre: 'Racisme',
-    detail: 'Propos racistes, xénophobes ou attisant la haine entre peuples.',
-  },
-  {
-    icone: 'users-slash',
-    titre: 'Discrimination',
-    detail: 'Contenus discriminatoires liés au genre, à l\'origine, à la religion ou au handicap.',
-  },
-  {
-    icone: 'scale-unbalanced',
-    titre: 'Mauvaise gouvernance',
-    detail: 'Valorisation de pratiques contraires à l\'intérêt général et à l\'État de droit.',
-  },
-  {
-    icone: 'sack-dollar',
-    titre: 'Corruption',
-    detail: 'Promotion, justification ou banalisation de la corruption.',
-  },
-  {
-    icone: 'copyright',
-    titre: 'Diffusion non autorisée',
-    detail: 'Rediffusion d\'une œuvre sans en détenir les droits.',
-  },
-]
+const { t } = useI18n()
 
-const attentes: string[] = [
-  'Des sources identifiables',
-  'Le respect des personnes',
-  'Un propos vérifiable',
-  'Des droits de diffusion détenus',
-  'Un ton constructif',
-]
+const reglesInterdites = computed<{ icone: string, titre: string, detail: string }[]>(() => [
+  { icone: 'hand-fist', titre: t('media.regles.violence_titre'), detail: t('media.regles.violence_detail') },
+  { icone: 'ban', titre: t('media.regles.racisme_titre'), detail: t('media.regles.racisme_detail') },
+  { icone: 'users-slash', titre: t('media.regles.discrimination_titre'), detail: t('media.regles.discrimination_detail') },
+  { icone: 'scale-unbalanced', titre: t('media.regles.gouvernance_titre'), detail: t('media.regles.gouvernance_detail') },
+  { icone: 'sack-dollar', titre: t('media.regles.corruption_titre'), detail: t('media.regles.corruption_detail') },
+  { icone: 'copyright', titre: t('media.regles.diffusion_titre'), detail: t('media.regles.diffusion_detail') },
+])
+
+const attentes = computed<string[]>(() => [
+  t('media.regles.attente_sources'),
+  t('media.regles.attente_respect'),
+  t('media.regles.attente_verifiable'),
+  t('media.regles.attente_droits'),
+  t('media.regles.attente_ton'),
+])
 </script>
 
 <style scoped>

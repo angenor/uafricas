@@ -154,19 +154,19 @@ onUnmounted(() => {
     <div class="flex justify-between">
       <div class="flex gap-2">
         <button v-if="!enCours && !termine" class="btn btn-primary" @click="demarrer">
-          <font-awesome-icon icon="play" class="mr-1" /> Démarrer
+          <font-awesome-icon icon="play" class="me-1" /> Démarrer
         </button>
         <button v-if="enCours" class="btn btn-accent btn-lg" @click="marquerMot">
-          <font-awesome-icon icon="hand-pointer" class="mr-1" /> Marquer « {{ motCourant }} »
+          <font-awesome-icon icon="hand-pointer" class="me-1" /> Marquer « {{ motCourant }} »
         </button>
         <button v-if="termine || enCours" class="btn btn-ghost" @click="recommencer">
-          <font-awesome-icon icon="redo" class="mr-1" /> Recommencer
+          <font-awesome-icon icon="redo" class="me-1" /> Recommencer
         </button>
       </div>
       <div class="flex gap-2">
         <button class="btn btn-ghost" @click="emit('annuler')">Annuler</button>
         <button v-if="termine" class="btn btn-success" @click="valider">
-          <font-awesome-icon icon="check" class="mr-1" /> Enregistrer les timings
+          <font-awesome-icon icon="check" class="me-1" /> Enregistrer les timings
         </button>
       </div>
     </div>

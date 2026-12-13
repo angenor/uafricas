@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Intercambios culturales",
+      "afrolang": "Lenguas africanas",
+      "africalive": "Eventos en directo",
+      "africa_culture": "Cultura afro",
+      "afromarket": "Mercado africano",
+      "afripulse": "Oportunidades",
+      "sabbafrica": "Intercambios sabáticos",
+      "librafrica": "Biblioteca digital",
+      "mindshiftlab": "Formación y saber",
+      "novagouv": "Gobernanza",
+      "africamood": "Medios africanos",
+      "africantives": "Innovaciones africanas",
+      "africonnect": "Encuentra a tus seres queridos",
+      "rootstree": "Árbol genealógico",
+      "diapertise": "Red de expertos"
+    },
+    "surtitre": "Ecosistema digital",
+    "titre": "Nuestras aplicaciones",
+    "intro": "Explora nuestro ecosistema de aplicaciones para conectar, desarrollar y valorizar África."
+  },
+  "decouvrir": {
+    "intro": "Conoce más sobre nuestra organización, nuestra misión y cómo unirte a nosotros.",
+    "mission": {
+      "titre": "Nuestra misión",
+      "description": "Promover los valores africanos y afrodescendientes para un desarrollo sostenible."
+    },
+    "gouvernance": {
+      "titre": "Gobernanza",
+      "description": "Implicar a los ciudadanos africanos en la mejora de la gobernanza política y social."
+    },
+    "partenaires": {
+      "titre": "Nuestros socios",
+      "description": "Descubre las organizaciones que apoyan nuestra misión panafricana."
+    },
+    "faq": {
+      "titre": "Preguntas frecuentes",
+      "description": "Encuentra las respuestas a las preguntas más frecuentes."
+    },
+    "contact": {
+      "titre": "Contáctanos",
+      "description": "Para cualquier pregunta, sugerencia o propuesta de colaboración."
+    },
+    "meta_description": "AfricanS, africanos, afrodescendientes, Nación y desarrollo sostenible. Descubre el ecosistema panafricano de aplicaciones."
+  },
+  "histoire": {
+    "titre": "¿Conoces la historia de África?",
+    "texte": "Descubre toda la riqueza cultural de África: los territorios, las culturas, las etnias, los cuentos e historias, así como el vínculo entre cada cultura.",
+    "volets": {
+      "histoires": "Historias",
+      "ethnies": "Etnias",
+      "coutumes": "Costumbres",
+      "alliances": "Alianzas"
+    }
+  },
+  "expert": {
+    "titre": "Movilizar experiencia",
+    "texte": "¿Eres ciudadano africano o de origen africano? Encuentra a miles de expertos dispuestos a comprometerse con África y contigo.",
+    "bouton": "Buscar expertos",
+    "illustration_alt": "Áreas de especialización: agricultura, informática, mecánica, ganadería y muchas más"
+  },
+  "bienvenue": {
+    "entrer": "Entrar en la comunidad",
+    "titre_1": "Africanos, afrodescendientes,",
+    "titre_2": "Nación y desarrollo sostenible",
+    "defiler": "Desplazarse hacia abajo"
+  },
+  "fil": {
+    "titre_page": "Publicaciones de la Comunidad | AfricanS",
+    "filtres": {
+      "titre": "Filtros",
+      "tous": "Todas",
+      "territoires": "Territorios compartidos",
+      "decouvertes": "Descubrimientos compartidos",
+      "profils": "Perfiles compartidos",
+      "videos": "Vídeos compartidos",
+      "medias": "Radio y televisión",
+      "avis": "Avisos de búsqueda"
+    },
+    "anonyme": "Anónimo",
+    "un_membre": "Un miembro",
+    "lien_avis_copie": "Enlace del aviso copiado.",
+    "lien_copie": "Enlace copiado al portapapeles.",
+    "erreur_publications": "No se pudieron cargar las publicaciones",
+    "erreur_creation": "Error al crear",
+    "publication_creee": "Publicación creada.",
+    "erreur_commentaire": "Error al publicar el comentario",
+    "partage": {
+      "territoire": {
+        "action": "compartió un territorio"
+      },
+      "profil": {
+        "action": "compartió un perfil",
+        "badge": "Perfil"
+      },
+      "contribution": {
+        "action": "compartió una publicación",
+        "badge": "Publicación"
+      },
+      "video": {
+        "action": "compartió un vídeo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "compartió un sector de oportunidad",
+          "badge": "Sector"
+        },
+        "recette": {
+          "action": "compartió una receta",
+          "badge": "Receta"
+        },
+        "site": {
+          "action": "compartió un sitio turístico",
+          "badge": "Sitio"
+        },
+        "personnalite": {
+          "action": "compartió una personalidad",
+          "badge": "Personalidad"
+        },
+        "decouverte": {
+          "action": "compartió un descubrimiento",
+          "badge": "Descubrimiento"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "compartió un canal de televisión",
+          "badge": "Canal"
+        },
+        "station_radio": {
+          "action": "compartió una emisora de radio",
+          "badge": "Emisora"
+        },
+        "emission_tele": {
+          "action": "compartió un programa de televisión",
+          "badge": "Programa TV"
+        },
+        "emission_radio": {
+          "action": "compartió un programa de radio",
+          "badge": "Programa de radio"
+        },
+        "episode_tele": {
+          "action": "compartió un episodio de televisión",
+          "badge": "Episodio TV"
+        },
+        "episode_radio": {
+          "action": "compartió un episodio de radio",
+          "badge": "Episodio de radio"
+        },
+        "media": {
+          "action": "compartió un medio",
+          "badge": "Medio"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Para ti",
+      "tendances": "Tendencias"
+    },
+    "resultats": "{n} resultado | {n} resultado | {n} resultados",
+    "sur_publications": "de {total} publicaciones",
+    "erreur_titre": "No se pudo cargar el muro",
+    "vide": {
+      "aucun_resultat": "Ningún resultado para estos criterios",
+      "titre": "El muro todavía está vacío",
+      "essayer": "Prueba otra categoría, otro territorio, o vuelve a empezar desde cero.",
+      "texte": "Las publicaciones de los módulos de la plataforma aparecerán aquí."
+    },
+    "reinitialiser_filtres": "Restablecer los filtros",
+    "mot_cle": "Palabra clave…",
+    "publications": "{n} publicación | {n} publicación | {n} publicaciones",
+    "comptes_sur": "Contados sobre las {total} publicaciones cargadas.",
+    "tous_territoires": "Todos los territorios",
+    "membres": "Miembros por descubrir",
+    "expertise_validee": "Experiencia validada"
+  }
+}

@@ -19,7 +19,7 @@
           {{ getTypeLabel(formation.type) }}
         </span>
         <div class="flex items-center">
-          <span class="w-2 h-2 rounded-full mr-2"
+          <span class="w-2 h-2 rounded-full me-2"
                 :class="getStatutColor(formation.statut)"></span>
           <span class="text-af-corps text-sm">{{ getStatutLabel(formation.statut) }}</span>
         </div>
@@ -36,34 +36,34 @@
         <img v-if="formation.formateur.photo_url"
              :src="formation.formateur.photo_url"
              :alt="`${formation.formateur.prenom} ${formation.formateur.nom}`"
-             class="w-10 h-10 rounded-full mr-3 object-cover">
-        <div v-else class="w-10 h-10 rounded-full mr-3 bg-af-bordure flex items-center justify-center">
+             class="w-10 h-10 rounded-full me-3 object-cover">
+        <div v-else class="w-10 h-10 rounded-full me-3 bg-af-bordure flex items-center justify-center">
           <svg class="w-6 h-6 text-af-corps" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
           </svg>
         </div>
         <div>
           <p class="font-medium text-sm">{{ formation.formateur.prenom }} {{ formation.formateur.nom }}</p>
-          <p class="text-xs text-af-atone">Formateur</p>
+          <p class="text-xs text-af-atone">{{ t('universite.formation.formateur') }}</p>
         </div>
       </div>
 
       <!-- Informations cles -->
       <div class="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <p class="text-xs text-af-atone mb-1">Début</p>
+          <p class="text-xs text-af-atone mb-1">{{ t('universite.formation.debut') }}</p>
           <p class="text-sm font-medium">{{ formatDateCourt(formation.date_heure_debut) }}</p>
         </div>
         <div>
-          <p class="text-xs text-af-atone mb-1">Langue</p>
+          <p class="text-xs text-af-atone mb-1">{{ t('commun.general.langue') }}</p>
           <p class="text-sm font-medium">{{ formation.langue }}</p>
         </div>
       </div>
 
       <!-- Capacite -->
       <div v-if="formation.nombre_places" class="flex items-center justify-between text-sm mb-4">
-        <span class="text-af-atone">Places</span>
-        <span class="text-af-corps">{{ formation.nombre_inscrits }}/{{ formation.nombre_places }} inscrits</span>
+        <span class="text-af-atone">{{ t('universite.formation.places') }}</span>
+        <span class="text-af-corps">{{ t('universite.formation.inscrits_sur', { inscrits: formation.nombre_inscrits, places: formation.nombre_places }) }}</span>
       </div>
     </div>
 
@@ -84,18 +84,18 @@
 <script setup lang="ts">
 import {
   type FormationAPI,
-  getTypeLabel,
   getTypeClasses,
-  getStatutLabel,
   getStatutColor,
-  getActionLabel,
   peutSInscrire,
-  formatDateCourt,
+  useLibellesFormation,
 } from '~/composables/useFormations'
 
 defineProps<{
   formation: FormationAPI
 }>()
+
+const { t } = useI18n()
+const { getTypeLabel, getStatutLabel, getActionLabel, formatDateCourt } = useLibellesFormation()
 
 defineEmits<{
   (e: 'click', formation: FormationAPI): void

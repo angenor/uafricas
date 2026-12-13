@@ -407,6 +407,7 @@ function convertirEnVueFlow(
 
 export interface InfoIncompletude {
   estIncomplet: boolean
+  /** Clé de traduction `arbre.incompletude.*` (traduite à l'affichage). */
   messageManquant: string | null
 }
 
@@ -432,15 +433,15 @@ function calculerIncompletude(
     if (nbParents >= 2) {
       resultat.set(id, { estIncomplet: false, messageManquant: null })
     } else if (nbParents === 0) {
-      resultat.set(id, { estIncomplet: true, messageManquant: 'Parents manquants' })
+      resultat.set(id, { estIncomplet: true, messageManquant: 'arbre.incompletude.parents_manquants' })
     } else {
       // 1 parent : déterminer lequel manque
       const types = typesParentsParCible.get(id) || []
       const aPere = types.includes('pere')
       const aMere = types.includes('mere')
-      let message = 'Parent manquant'
-      if (aPere && !aMere) message = 'Mère manquante'
-      else if (aMere && !aPere) message = 'Père manquant'
+      let message = 'arbre.incompletude.parent_manquant'
+      if (aPere && !aMere) message = 'arbre.incompletude.mere_manquante'
+      else if (aMere && !aPere) message = 'arbre.incompletude.pere_manquant'
       resultat.set(id, { estIncomplet: true, messageManquant: message })
     }
   }

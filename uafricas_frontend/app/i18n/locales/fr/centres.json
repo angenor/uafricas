@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture : centres culturels africains et afro-descendants · AfricanS",
+    "meta_description": "Découvrez les centres culturels africains et afro-descendants à travers le monde. Événements, programmations et activités culturelles.",
+    "aide": "C'est quoi Africa-culture ?",
+    "intro": "Les centres culturels africains et afro-descendants (CCAD) mettent en avant les valeurs et les bonnes pratiques communes aux peuples issus ou descendant d'Afrique. Ils accueillent expositions, spectacles et rencontres interculturelles, en Afrique comme en dehors.",
+    "erreur_chargement": "Les centres culturels n'ont pas pu être chargés",
+    "aucune_correspondance": "Aucun centre ne correspond à votre recherche",
+    "aucun_centre": "Aucun centre culturel pour le moment",
+    "effacer_recherche": "Effacer la recherche",
+    "recherche_placeholder": "Centre, ville…",
+    "statistiques": "Statistiques",
+    "stat_centres": "Centres",
+    "stat_internationaux": "Internationaux",
+    "stat_programmations": "Programmations"
+  },
+  "familles": {
+    "locaux": "Centres culturels locaux"
+  },
+  "erreurs": {
+    "chargement_centres": "Erreur lors du chargement des centres culturels",
+    "centre_introuvable": "Centre culturel non trouvé",
+    "programmation_introuvable": "Programmation non trouvée",
+    "inscription": "Erreur lors de l'inscription",
+    "desinscription": "Erreur lors de la désinscription",
+    "reseau": "Erreur réseau"
+  },
+  "modes": {
+    "presentiel": "Exposition en présentiel",
+    "en_ligne": "En ligne",
+    "hybride": "Hybride"
+  },
+  "decouverte": {
+    "sous_titre": "Les centres culturels africains et afro-descendants",
+    "intro": "Les {centres} (CCAD) mettent en avant les valeurs et les bonnes pratiques communes aux peuples issus ou descendant d'Afrique. Installés sous la coordination d'AfricanS en fonction de l'intérêt et de la population cible, ils existent {partout}, et portent leurs activités en ligne comme en présentiel.",
+    "intro_centres": "centres culturels africains et afro-descendants",
+    "intro_partout": "aussi bien en Afrique qu'en dehors",
+    "ce_qu_un_centre_porte": "Ce qu'un centre porte",
+    "deux_familles": "Deux familles de centres",
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Faire rayonner la culture africaine et afro-descendante, valoriser les alliances entre communautés, et transmettre aux générations suivantes les langues et les bonnes pratiques qui viennent du continent.",
+    "rayonnement_titre": "Rayonnement culturel",
+    "rayonnement_texte": "Faire connaître la culture africaine et afro-descendante là où le centre est implanté.",
+    "reseautage_titre": "Réseautage",
+    "reseautage_texte": "Mettre en relation les communautés entre territoires et entre groupes ethniques.",
+    "alliances_titre": "Alliances inter-ethniques",
+    "alliances_texte": "Valoriser les alliances qui lient les peuples, plutôt que ce qui les sépare.",
+    "artistes_titre": "Promotion d'artistes",
+    "artistes_texte": "Mettre en avant les artistes qui portent les traditions ciblées par le centre.",
+    "langues_titre": "Transmission des langues",
+    "langues_texte": "Renforcer les capacités des enfants et des adultes en langues africaines et afro-descendantes.",
+    "pratiques_titre": "Bonnes pratiques",
+    "pratiques_texte": "Promouvoir les pratiques d'origine africaine sur les enjeux globaux : environnement, gouvernance, éducation."
+  },
+  "notifications": {
+    "titre": "S'inscrire aux notifications",
+    "prioritaires": "Recevoir les notifications prioritaires",
+    "toutes": "Recevoir toutes les notifications"
+  },
+  "creer_programmation": {
+    "titre": "Ajouter une programmation",
+    "selectionner_type": "Sélectionner un type",
+    "erreur_obligatoires": "Veuillez remplir tous les champs obligatoires",
+    "titre_placeholder": "Titre de la programmation *",
+    "adresse_placeholder": "Adresse *",
+    "url_couverture": "URL de l'image de couverture (optionnel)",
+    "type": "Type :",
+    "date_debut": "Date et heure de début *",
+    "date_fin": "Date et heure de fin *",
+    "soumettre": "Soumettre"
+  },
+  "carousel": {
+    "alt": "Culture africaine"
+  },
+  "carte": {
+    "decouvrir": "Découvrir"
+  },
+  "hero": {
+    "titre": "Centres culturels africain et afro-descendant",
+    "total": "Total : {n}",
+    "intro": "Les centres culturels africain et afro-descendant (CCAD) sont une innovation d'Africans destinée à mettre en avant les valeurs et les bonnes pratiques communes aux peuples issus ou descendant d'Afrique. Ces centres sont installés sous la coordination d'Africans en considérant l'intérêt et la population cible. Ils peuvent donc être installés aussi dans les territoires d'Afrique que dans les territoires hors d'Afrique. Les centres culturels portent les activités suivantes en ligne ou en présentiel :",
+    "activite_rayonnement": "Rayonnement de la culture africaine et afro-descendante",
+    "activite_reseautage": "Réseautage intra-territoires, ethniques, etc.",
+    "activite_alliances": "Valorisation des alliances inter-ethniques",
+    "activite_artistes": "Promotion d'artistes mettant en avant les traditions cibles",
+    "activite_langues": "Renforcement des capacités des enfants ou des adultes sur les langues africaines ou afro-descendantes",
+    "activite_pratiques": "Promotion des bonnes pratiques d'origine africaines sur les enjeux globaux (environnement, gouvernance, éducation, etc.)."
+  },
+  "inscription": {
+    "titre": "S'inscrire à la programmation",
+    "erreur_nom_prenom": "Le nom et le prénom sont requis.",
+    "erreur_champs": "Veuillez renseigner le territoire, le lieu de résidence et le titre.",
+    "nom": "Nom",
+    "prenom": "Prénom",
+    "selectionnez_territoire": "Sélectionnez un territoire",
+    "lieu_residence": "Lieu de résidence",
+    "lieu_residence_placeholder": "Ville, quartier…",
+    "titre_placeholder": "Fonction, profession, titre…",
+    "confirmer": "Confirmer l'inscription"
+  },
+  "detail": {
+    "equipe": "Équipe",
+    "a_venir": "{compte} évènement à venir | {compte} évènements à venir",
+    "titre_page": "{nom} : Africa-culture · AfricanS",
+    "titre_page_defaut": "Centre culturel : Africa-culture · AfricanS",
+    "meta_description": "{nom} : aucun événement programmé. | {nom} : {n} événement programmé. | {nom} : {n} événements programmés.",
+    "meta_description_defaut": "Centre culturel africain et afro-descendant",
+    "centre_culturel": "Centre culturel",
+    "centre": "Centre",
+    "s_inscrire_centre": "S'inscrire à ce Centre",
+    "introuvable": "Centre introuvable",
+    "retour_liste": "Retour à la liste",
+    "inscription_fermee": "L'inscription au centre n'est pas encore ouverte.",
+    "inscription_fermee_texte": "Vos préférences n'ont pas été enregistrées. En attendant, vous pouvez vous inscrire à chaque programmation individuellement depuis sa fiche.",
+    "programmation": "Programmation",
+    "aucune_programmation": "Aucune programmation pour le moment",
+    "localisation": "Localisation",
+    "adresse_non_renseignee": "Adresse non renseignée",
+    "voir_carte": "Voir sur la carte"
+  },
+  "programmation": {
+    "lieu_non_precise": "Lieu non précisé",
+    "introuvable": "Programmation introuvable",
+    "introuvable_texte": "Cette programmation n'existe pas ou a été retirée.",
+    "retour_centre": "Retour au centre",
+    "infos_pratiques": "Informations pratiques",
+    "dates": "Dates",
+    "horaire": "Horaire",
+    "type": "Type",
+    "lien_participation": "Lien de participation",
+    "tous_centres": "Tous les centres",
+    "inscription": "Inscription",
+    "places_restantes": "{nombre} place restante sur {total} | {nombre} place restante sur {total} | {nombre} places restantes sur {total}",
+    "annuler_inscription": "Annuler mon inscription",
+    "complet": "Complet",
+    "connectez_vous": "Connectez-vous pour vous inscrire à cette programmation.",
+    "le_centre": "Le centre",
+    "voir_programmation": "Voir sa programmation",
+    "inscription_annulee": "Votre inscription a été annulée.",
+    "inscription_confirmee": "Inscription confirmée. À bientôt !",
+    "inscription_impossible": "Inscription impossible (programmation complète ou erreur).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Programmation – AfricanS",
+    "meta_description_defaut": "Détails de la programmation culturelle"
+  }
+}

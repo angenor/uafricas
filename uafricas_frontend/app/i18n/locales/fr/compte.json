@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Mon compte" },
+  "navigation": { "titre": "Mon compte", "aria": "Pages de mon compte" },
+  "profil": {
+    "titre_page": "Mon profil - AfricanS",
+    "voir_profil_public": "Voir mon profil public",
+    "changer_photo": "Changer ma photo",
+    "changer_photo_profil": "Changer ma photo de profil",
+    "membre_depuis": "Membre depuis {date}",
+    "gerer_supports": "Gérer mes supports médias ({n})",
+    "proposer": "Proposer",
+    "informations": { "titre": "Informations personnelles" },
+    "localisation": { "titre": "Localisation et préférences" },
+    "champs": {
+      "prenom": "Prénom",
+      "nom": "Nom",
+      "email": "E-mail",
+      "telephone": "Téléphone",
+      "genre": "Genre",
+      "date_naissance": "Date de naissance",
+      "fonction": "Fonction",
+      "biographie": "Biographie",
+      "ville": "Ville",
+      "localite": "Localité / Quartier",
+      "langue_preferee": "Langue préférée"
+    },
+    "placeholders": {
+      "fonction": "Ex. : Développeur, Enseignant…",
+      "biographie": "Parlez de vous…",
+      "ville": "Ex. : Abidjan, Dakar…",
+      "localite": "Ex. : Cocody, Plateau…"
+    },
+    "genres": { "homme": "Homme", "femme": "Femme", "non_precise": "Non précisé" },
+    "langues": { "fr": "Français", "en": "Anglais", "pt": "Portugais", "ar": "Arabe", "sw": "Swahili" },
+    "etats": { "actif": "Actif", "bloque": "Bloqué" },
+    "africonnect": {
+      "trouvable": "Profil trouvable",
+      "visible": "Votre profil est visible pour le matching",
+      "masque": "Votre profil est masqué",
+      "actif": "Actif",
+      "inactif": "Inactif",
+      "parcours": "Mon parcours",
+      "entrees": "aucune entrée de parcours | {n} entrée de parcours | {n} entrées de parcours",
+      "gerer": "Gérer dans Africonnect"
+    },
+    "securite": {
+      "titre": "Sécurité du compte",
+      "informations": "Informations du compte",
+      "email_verifie": "E-mail vérifié",
+      "date_inscription": "Date d'inscription",
+      "derniere_connexion": "Dernière connexion",
+      "jamais": "Jamais",
+      "etat_compte": "État du compte",
+      "changer_mdp": "Changer le mot de passe",
+      "mdp_actuel": "Mot de passe actuel",
+      "mdp_nouveau": "Nouveau mot de passe",
+      "mdp_confirmer": "Confirmer le mot de passe"
+    },
+    "demandes": {
+      "soumettre": "Soumettre une demande",
+      "soumettre_nouvelle": "Soumettre une nouvelle demande",
+      "en_attente": "En attente de validation",
+      "validee": "Demande validée",
+      "rejetee": "Demande rejetée",
+      "refusee": "Demande refusée",
+      "soumis_le": "Soumis le {date}",
+      "motif_rejet": "Motif du rejet",
+      "motif_refus": "Motif du refus"
+    },
+    "bibliotheque": {
+      "titre": "Bibliothèque Humaine",
+      "aucune": "Vous n'avez pas encore soumis de demande pour rejoindre la Bibliothèque Humaine.",
+      "fonction_declaree": "Fonction déclarée",
+      "specialites": "Spécialités"
+    },
+    "expertise": {
+      "titre": "Mon expertise",
+      "aucune": "Vous n'avez pas encore soumis de demande pour devenir expert.",
+      "apporter": "Apporter mon expertise",
+      "voir_fiche": "Voir ma fiche d'expert",
+      "domaine": "Domaine",
+      "annees_experience": "Années d'expérience"
+    },
+    "echanges": {
+      "titre": "Mes projets d'échange",
+      "intro": "Gérez les candidatures reçues et sélectionnez le candidat final pour chaque projet."
+    },
+    "evenements": {
+      "titre": "Mes événements",
+      "intro": "Gérez vos événements : modifiez, supprimez, consultez les inscrits et démarrez vos diffusions en direct."
+    },
+    "supports": {
+      "titre": "Mes supports médias",
+      "invitations": "Invitations",
+      "intro": "Les chaînes et stations que vous détenez : bâtissez leur grille de programmation, arbitrez les idées et demandes d'animation reçues, et gérez votre équipe."
+    },
+    "menu": {
+      "aria": "Sections de mon compte",
+      "groupes": { "compte": "Mon compte", "demandes": "Mes demandes", "anime": "Ce que j’anime" },
+      "informations": "Informations",
+      "localisation": "Localisation",
+      "securite": "Sécurité",
+      "bibliotheque": "Bibliothèque",
+      "expertise": "Expertise",
+      "africonnect": "Africonnect",
+      "mes_supports": "Mes supports médias",
+      "mes_evenements": "Mes événements",
+      "mes_echanges": "Mes échanges",
+      "mes_points": "Mes points"
+    }
+  },
+  "contributions": {
+    "titre_page": "Mes contributions | AfricanS",
+    "titre": "Mes contributions",
+    "sous_titre": "Suivez l'état de vos propositions sur les fiches territoire Afripulse",
+    "voir_territoires": "Voir les territoires",
+    "decouvrir_territoires": "Découvrir les territoires",
+    "decompte": "{n} contribution | {n} contribution | {n} contributions",
+    "decompte_filtre": "{n} contribution (filtrée) | {n} contribution (filtrée) | {n} contributions (filtrées)",
+    "vide": "Aucune contribution pour le moment",
+    "vide_filtre": "Aucune contribution ne correspond",
+    "vide_aide": "Enrichissez une fiche territoire : recette, site, personnalité, savoir pratique…",
+    "soumise_le": "Soumise le {date}",
+    "traitee_le": "Traitée le {date}",
+    "motif": "Motif :",
+    "filtres": "Filtres",
+    "etat": "État",
+    "type": "Type",
+    "tous_etats": "Tous les états",
+    "tous_types": "Tous les types",
+    "comment_titre": "Comment ça marche",
+    "comment_texte": "Chaque proposition est examinée par un administrateur avant publication. Une contribution {obsolete} a été devancée par une autre modification du même élément : reproposez-la depuis la fiche.",
+    "comment_obsolete": "obsolète",
+    "etats": {
+      "approuvee": "Approuvée",
+      "refusee": "Refusée",
+      "obsolete": "Obsolète",
+      "obsolete_retiree": "Obsolète / retirée"
+    },
+    "types_objet": {
+      "fiche_pays": "Nouvelle fiche territoire",
+      "site_touristique": "Site touristique",
+      "secteur_developpement": "Secteur d'opportunité",
+      "personnalite_connue": "Personnalité connue",
+      "savoir_pratique": "Savoir pratique",
+      "recommandation_visiteur": "Recommandation",
+      "photo_visiteur": "Photo",
+      "recette_culinaire": "Recette culinaire"
+    },
+    "types_contribution": { "ajout": "Ajout", "modification": "Modification", "suppression": "Suppression" }
+  },
+  "recommandations": {
+    "titre_page": "Recommandations accompagnateur | AfricanS",
+    "fil": "Recommandations",
+    "titre": "Mes recommandations d'accompagnateur",
+    "intro": "Vous avez été recommandé(e) pour accompagner certaines salles Afrolang. Acceptez ou refusez chaque proposition.",
+    "vide": "Aucune recommandation à afficher.",
+    "filtres": { "acceptees": "Acceptées", "refusees": "Refusées", "retirees": "Retirées" }
+  }
+}

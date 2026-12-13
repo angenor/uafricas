@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Kushicilelwe ngu-",
+    "explication_proverbe": "Incazelo yesaga",
+    "explication_citation": "Incazelo yesicaphuno",
+    "bonne_pratique": "Umkhuba omuhle",
+    "histoire": "Umlando",
+    "il_y_a_minutes": "emizuzwini engu-{n} edlule"
+  },
+  "commentaires": {
+    "placeholder": "Yabelana ngemicabango yakho...",
+    "respect": "Hlonipha abanye ezingxoxweni zakho",
+    "jaime_compte": "Ngiyakuthanda ({n})",
+    "vide_titre": "Awekho amaphawula okwamanje.",
+    "vide_texte": "Yiba ngowokuqala ukwabelana ngombono wakho!"
+  },
+  "filtres": {
+    "titre": "Imenyu yokuzulazula",
+    "sous_titre": "Hlunga futhi uhlele okuqukethwe kwakho",
+    "rapides": "Izihlungi ezisheshayo",
+    "avancee": "Ukusesha okuthuthukisiwe",
+    "territoire": "Indawo:",
+    "territoire_choisir": "Khetha indawo",
+    "ethnie": "Iqembu lobuzwe:",
+    "ethnie_choisir": "Khetha iqembu lobuzwe",
+    "categorie": "Isigaba:",
+    "appliquer": "Sebenzisa izihlungi",
+    "mes_publications": "Okuthunyelwe kwami",
+    "bonnes_pratiques": "Imikhuba emihle",
+    "citations": "Izicaphuno",
+    "proverbes_adages": "Izaga/Izisho",
+    "histoire": "Umlando"
+  },
+  "types": {
+    "tous": "Zonke izinhlobo",
+    "proverbes": "Izaga",
+    "citations": "Izicaphuno",
+    "bonnes_pratiques": "Imikhuba emihle",
+    "histoires": "Izindaba"
+  }
+}

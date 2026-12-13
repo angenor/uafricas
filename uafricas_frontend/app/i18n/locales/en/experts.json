@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "The directory of African and Afro-descendant expertise",
+    "aide": "What is Diapertise?",
+    "reinitialiser_filtres": "Reset filters",
+    "voir_profil": "View profile",
+    "contacter": "Contact",
+    "annees_experience": "{n} year of experience | {n} year of experience | {n} years of experience",
+    "toutes_specialites": "All specialties",
+    "tous_territoires": "All territories",
+    "specialite": "Specialty",
+    "situation_professionnelle": "Professional status",
+    "peu_importe": "Any"
+  },
+  "index": {
+    "titre_page": "Diapertise: the directory of African expertise | AfricanS",
+    "description_page": "Find the best African and Afro-descendant experts in every field",
+    "faire_connaitre": "Showcase my expertise",
+    "rechercher_expert": "Search for an expert",
+    "recherche_placeholder": "Name, field, keyword…",
+    "sur_mesure": "Custom search",
+    "total": "no experts | {n} expert | {n} experts",
+    "trier_par": "Sort by",
+    "tri": {
+      "recent": "Most recent",
+      "experience": "Most experienced",
+      "rating": "Highest rated"
+    },
+    "page_precedente": "Previous page",
+    "page_suivante": "Next page",
+    "aucun_titre": "No experts found",
+    "aucun_texte": "Try changing your search criteria or explore other fields of expertise."
+  },
+  "categories": {
+    "tout": "All",
+    "agriculture": "Agriculture",
+    "informatique": "IT",
+    "electronique": "Electronics",
+    "immobilier": "Real estate",
+    "mecanique": "Mechanics",
+    "sante": "Health",
+    "education": "Education",
+    "finance": "Finance"
+  },
+  "profils": {
+    "tous": "All profiles",
+    "recherche_emploi": "Looking for work",
+    "en_emploi": "Employed",
+    "consultance": "Consultant",
+    "volontariat_expertise": "Volunteering (sharing expertise)",
+    "recherche_nouvelles_opportunites": "Employed but open to new opportunities"
+  },
+  "objectifs": {
+    "reseautage": "Networking",
+    "consultance": "Consulting",
+    "recherche_emploi": "Job search",
+    "offre_services_court_terme": "Short-term services",
+    "travail_vacances": "Holiday work (Sabbafrica)",
+    "volontariat": "Volunteering",
+    "benevolat": "Unpaid volunteering"
+  },
+  "carte_fil": {
+    "rejoint": "Joined {quand}",
+    "bandeau": "New expertise available on Diapertise",
+    "action": "is offering their expertise"
+  },
+  "carte": {
+    "expert_defaut": "Expert",
+    "photo_de": "Photo of {nom}"
+  },
+  "decouverte": {
+    "intro": "All over the world, African women and men, on the continent and across the diasporas, hold valuable know-how. {marque} brings them together in one place to make them {visibles}, in service of the continent's development.",
+    "intro_visibles": "visible and easy to reach",
+    "ce_que_vous_pouvez": "What you can do here",
+    "outils_titre": "Tools at your disposal",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "Harness the wealth of diaspora talent, strengthen technical, scientific and managerial skills in Africa, and share knowledge and good practice.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "A worldwide directory",
+        "texte": "Discover African and Afro-descendant experts and professionals, wherever they are."
+      },
+      "recherche": {
+        "titre": "Tailored search",
+        "texte": "Filter by field, territory or professional status and refine to suit your criteria."
+      },
+      "contact": {
+        "titre": "Direct contact",
+        "texte": "View an expert's profile and get in touch with them directly."
+      },
+      "proposer": {
+        "titre": "Offer your expertise",
+        "texte": "Submit your application and CV to join the expert directory."
+      }
+    },
+    "outils": {
+      "base": "Expert database",
+      "multicritere": "Multi-criteria search",
+      "fiches": "Detailed profiles",
+      "candidature": "Online application",
+      "notation": "Ratings & recommendations"
+    }
+  },
+  "filtres": {
+    "titre": "Filters",
+    "zone": {
+      "tout": "Worldwide",
+      "afrique": "Africa",
+      "hors_afrique": "Outside Africa"
+    },
+    "tous_territoires_afrique": "All territories in Africa",
+    "tous_territoires_hors_afrique": "All territories outside Africa",
+    "zone_titre": "Area",
+    "situation": "Status"
+  },
+  "hero": {
+    "titre": "Mobilise cutting-edge expertise",
+    "sous_titre": "Connect with the best African and Afro-descendant experts",
+    "texte": "Showcase African and Afro-descendant expertise in one place and encourage businesses in Africa to draw on relevant resources on the continent and beyond.",
+    "en_savoir_plus": "Learn more about Diapertise",
+    "recherche_placeholder": "Search for an expert, a skill…",
+    "stat_experts": "Experts",
+    "stat_domaines": "Fields",
+    "stat_territoires": "Territories"
+  },
+  "notation": {
+    "erreur": "Unable to save your rating",
+    "titre": "Rating",
+    "moyenne": "{note}/5",
+    "avis": "no reviews | {n} review | {n} reviews",
+    "votre_note": "Your rating",
+    "notez": "Rate this expert",
+    "donner_note": "Rate {n} out of 5",
+    "connexion": "Log in to rate this expert."
+  },
+  "sur_mesure": {
+    "titre": "Find the right expert",
+    "sous_titre": "Refine your criteria step by step to identify the ideal profile",
+    "compteur": "{nombre} experts match your criteria | {nombre} expert matches your criteria | {nombre} experts match your criteria",
+    "domaine": {
+      "titre": "Field of expertise",
+      "sous_titre": "In which field are you looking for an expert?"
+    },
+    "territoire": {
+      "sous_titre": "In which territory would you like to find this expert?"
+    },
+    "situation": {
+      "sous_titre": "What availability are you looking for?"
+    },
+    "recherche": {
+      "titre": "Keyword (optional)",
+      "sous_titre": "A specific skill, a name, a sector…",
+      "placeholder": "E.g. solar energy, business law…"
+    },
+    "aucun": "None",
+    "rechercher_territoire": "Search for a territory…",
+    "aucun_territoire": "No territory matches “{terme}”.",
+    "passer": "Skip",
+    "reinitialiser_criteres": "Reset criteria",
+    "voir_resultats": "View {n} results | View {n} result | View {n} results",
+    "voir_tous": "View all experts"
+  },
+  "presentation": {
+    "sous_titre": "African talent, brought together and easy to reach",
+    "compris": "Got it"
+  },
+  "devenir": {
+    "titre": "Share my expertise",
+    "titre_page": "Share my expertise | AfricanS",
+    "sous_titre": "Complete your profile and present your expertise. Your request will be reviewed by an administrator before publication.",
+    "ma_candidature": "My application",
+    "etape_sur": "Step {n} of {total}",
+    "succes": {
+      "titre": "Request sent",
+      "texte": "It will be reviewed by an administrator. You will be notified of the decision."
+    },
+    "voir_expertises": "Browse expertise",
+    "mon_profil": "My profile",
+    "active": {
+      "deja_expert": "You are already an expert",
+      "en_examen": "Request under review",
+      "publiee": "Your expertise is published in the directory.",
+      "a_examiner": "An administrator still needs to review it. You will be notified of the decision."
+    },
+    "refusee": {
+      "titre": "Your previous request was declined.",
+      "texte": "You can correct it and submit it again."
+    },
+    "etapes_aria": "Application steps",
+    "changer_photo": "Change photo",
+    "photo_aide": "JPEG or PNG, square format recommended.",
+    "champs": {
+      "fonction": "Job title *",
+      "fonction_placeholder": "E.g. software engineer, doctor, agronomist…",
+      "territoire": "Territory of residence *",
+      "domaine": "Field of expertise *",
+      "domaine_autre": "Specify your field *",
+      "domaine_autre_placeholder": "Your field of expertise",
+      "specialites": "Specialties (optional)",
+      "specialites_aide": "Sub-fields or specific skills. Fifteen at most.",
+      "specialites_placeholder": "E.g. web development, cardiology…",
+      "biographie": "Biography *",
+      "biographie_placeholder": "Your background, what you can do, what you want to pass on.",
+      "biographie_aide": "Between 10 and 5,000 characters.",
+      "annees": "Years of experience *",
+      "situations": "Professional status(es) *",
+      "objectifs": "Current goals (optional)",
+      "realisations": "Achievements (optional)",
+      "realisations_placeholder": "A notable achievement",
+      "portfolio": "Portfolio / website (optional)",
+      "linkedin": "LinkedIn profile (optional)",
+      "cv": "CV (optional, PDF)",
+      "choisir_fichier": "Choose a file",
+      "aucun_fichier": "No file selected",
+      "cv_aide": "PDF only, 10 MB maximum."
+    },
+    "retirer": "Remove {nom}",
+    "retirer_realisation": "Remove achievement {n}",
+    "envoi_en_cours": "Sending…",
+    "soumettre": "Submit my request",
+    "progression": "Progress",
+    "bon_a_savoir": {
+      "titre": "Good to know",
+      "examen": "Your request is reviewed by an administrator before publication.",
+      "profil": "Your job title, territory and photo also update your profile.",
+      "saisie": "Your input is not saved if you leave the page."
+    },
+    "etapes": {
+      "profil": "My profile",
+      "expertise": "My expertise",
+      "parcours": "My background",
+      "references": "My references"
+    },
+    "erreurs": {
+      "cv_pdf": "The CV must be a PDF file.",
+      "cv_taille": "The CV must not exceed 10 MB.",
+      "fonction": "Your job title is required.",
+      "territoire": "Select your territory of residence.",
+      "domaine": "Choose a field of expertise.",
+      "domaine_autre": "Specify your field of expertise.",
+      "domaine_autre_longueur": "The description must not exceed 120 characters.",
+      "biographie_courte": "The biography must contain at least 10 characters.",
+      "biographie_longue": "The biography must not exceed 5,000 characters.",
+      "annees": "The number of years must be positive.",
+      "situations": "Select at least one professional status.",
+      "portfolio": "The link must start with http:// or https://",
+      "linkedin": "Enter a valid LinkedIn URL (https://www.linkedin.com/…).",
+      "corriger": "Please correct the highlighted fields.",
+      "non_enregistree": "The request could not be saved.",
+      "soumission": "An error occurred while submitting."
+    }
+  }
+}

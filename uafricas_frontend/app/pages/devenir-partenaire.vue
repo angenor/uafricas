@@ -13,8 +13,9 @@ import {
 } from '~/composables/usePartenariat'
 
 definePageMeta({ layout: false })
+const { t } = useI18n()
 useHead({
-  title: 'Devenir partenaire | AfricanS',
+  title: () => t('projets.partenaire.meta_titre'),
   meta: [{
     name: 'description',
     content: 'Bailleur, sponsor, contributeur ou associé : proposez un partenariat à AfricanS.',
@@ -62,7 +63,7 @@ const paysAilleurs = computed(() => pays.value.filter(p => p.continent !== 'Afri
 const choisirLogo = (e: Event) => {
   const f = (e.target as HTMLInputElement).files?.[0] ?? null
   if (f && f.size > 5 * 1024 * 1024) {
-    erreur.value = 'Le logo dépasse 5 Mo.'
+    erreur.value = t('projets.partenaire.erreurs.logo_trop_lourd')
     return
   }
   logo.value = f
@@ -71,7 +72,7 @@ const choisirLogo = (e: Event) => {
 const choisirDocument = (e: Event) => {
   const f = (e.target as HTMLInputElement).files?.[0] ?? null
   if (f && f.size > 10 * 1024 * 1024) {
-    erreur.value = 'Le document dépasse 10 Mo.'
+    erreur.value = t('projets.partenaire.erreurs.document_trop_lourd')
     return
   }
   document.value = f

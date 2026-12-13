@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Nyochaa ọbá akwụkwọ dijitalụ na ọbá akwụkwọ mmadụ nke Afrịka",
+    "accroche": "Nyochaa ọbá akwụkwọ dijitalụ na ọbá akwụkwọ mmadụ nke Afrịka",
+    "explorer": "Nyochaa →",
+    "numerique": {
+      "alt": "Ọbá akwụkwọ dijitalụ",
+      "badge": "Dijitalụ",
+      "titre": "Ọbá Akwụkwọ Dijitalụ",
+      "texte": "Nweta ọtụtụ puku akwụkwọ, edemede na dọkụmentị Afrịka. Ihe nketa omenala gị dị gị nso.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Dọkụmentị"
+    },
+    "humaine": {
+      "alt": "Ọbá akwụkwọ mmadụ",
+      "badge": "Mmadụ",
+      "titre": "Ọbá Akwụkwọ Mmadụ",
+      "texte": "Zute ndị mmadụ bụ akwụkwọ ma kesaa akụkọ dị ndụ. Ahụmahụ mmadụ n'etiti ihe ọmụma.",
+      "tag_temoignages": "Akaebe",
+      "tag_partages": "Nkesa"
+    },
+    "stats": {
+      "documents": "Dọkụmentị Dị",
+      "personnes_livres": "Ndị Mmadụ-Akwụkwọ",
+      "territoires": "Mpaghara Nọchiri Anya",
+      "contenu": "Ọdịnaya Afrịka"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Ọbá akwụkwọ dijitalụ | AfricanS",
+    "meta_description": "Nweta ọtụtụ puku akwụkwọ na dọkụmentị Afrịka.",
+    "sous_titre": "Ihe ọmụma niile gbasara Afrịka, dị gị nso",
+    "aide": "Gịnị bụ Librafrica?",
+    "deposer": "Bulite dọkụmentị",
+    "rechercher_sr": "Chọọ dọkụmentị",
+    "recherche_placeholder": "Aha, onye dere ya, okwu isi…",
+    "cliquer_consulter": "Pịa ka ị lelee",
+    "lecture_seule": "Naanị ịgụ",
+    "telechargeable": "Enwere ike ibudata",
+    "aucun_document": "Achọtaghị dọkụmentị ọ bụla",
+    "aucun_document_aide": "Nwaa okwu isi ọzọ ma ọ bụ ụdị dọkụmentị ọzọ.",
+    "contribuer_titre": "Nye onyinye",
+    "contribuer_texte": "Edemede nzere, tesis, akụkọ, nnyocha ma ọ bụ mbipụta: bulite ọrụ gị ka ọtụtụ mmadụ nweta ya.",
+    "erreur_creation": "Njehie mere mgbe a na-emepụta dọkụmentị ahụ."
+  },
+  "types_document": {
+    "livre": "Akwụkwọ",
+    "article_revue": "Edemede magazin",
+    "rapport": "Akụkọ",
+    "roman": "Akwụkwọ akụkọ ifo",
+    "these": "Tesis",
+    "memoire": "Edemede nzere",
+    "autre": "Ọzọ"
+  },
+  "rapports": {
+    "auteur": "Onye dere ya",
+    "co_auteur": "Onye so dee ya",
+    "aucun": "Ọ dịghị"
+  },
+  "depot": {
+    "titre": "Bulite dọkụmentị",
+    "sous_titre": "Nzọụkwụ {n} n'ime {total}: {etape}",
+    "etapes_aria": "Nzọụkwụ nbulite",
+    "utilisateur": "Onye ọrụ",
+    "etapes": {
+      "document": "Dọkụmentị ahụ",
+      "classement": "Nhazi",
+      "auteur": "Onye dere ya"
+    },
+    "champs": {
+      "titre": "Aha dọkụmentị *",
+      "titre_placeholder": "Tinye aha ya",
+      "description": "Nkọwa *",
+      "description_placeholder": "Kọwaa ihe dị na dọkụmentị ahụ",
+      "pdf": "Dọkụmentị PDF *",
+      "televerser": "Pịa ka ị bulite",
+      "couverture": "Foto mkpuchi",
+      "facultative": "Ọ bụghị iwu",
+      "type": "Ụdị dọkụmentị *",
+      "type_choisir": "Họrọ ụdị",
+      "acces": "Ohere *",
+      "acces_choisir": "Họrọ ụdị ohere",
+      "date": "Ụbọchị mbipụta *",
+      "auteur": "Ozi gbasara onye dere ya *",
+      "auteur_placeholder": "Akụkọ ndụ na ozi gbasara onye dere ya",
+      "rapport": "Njikọ gị na dọkụmentị ahụ",
+      "rapport_choisir": "Họrọ njikọ gị",
+      "consentement": "Mụ onwe m {nom}, ekwenyere m ka e kesaa mbipụta a."
+    },
+    "manques": {
+      "titre": "Aha dọkụmentị dị mkpa.",
+      "description": "Nkọwa dị mkpa.",
+      "pdf": "Dọkụmentị PDF dị mkpa.",
+      "type": "Biko, họrọ ụdị dọkụmentị.",
+      "acces": "Biko, họrọ ụdị ohere.",
+      "date": "Ụbọchị mbipụta dị mkpa.",
+      "auteur": "Ozi gbasara onye dere ya dị mkpa.",
+      "consentement": "Ị ga-ekwenyerịrị ka e kesaa mbipụta a."
+    },
+    "envoi_en_cours": "Ọ na-ezipu…",
+    "deposer": "Bulite"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Ọbá akwụkwọ mmadụ | AfricanS",
+    "meta_description": "Chọpụta ndị mmadụ-akwụkwọ ma kesaa akụkọ dị ndụ.",
+    "sous_titre": "Zute ndị na-ebu ncheta kọntinent ahụ",
+    "aide": "Gịnị bụ Humantech?",
+    "devenir": "Bụrụ ọbá akwụkwọ mmadụ",
+    "statut": {
+      "en_attente_titre": "A na-enyocha arịrịọ gị",
+      "en_attente_texte": "E zigara ya na {date}, onye nchịkwa ga-ahụ maka ya n'oge na-adịghị anya.",
+      "valide_titre": "Ị bụ ọbá akwụkwọ mmadụ",
+      "valide_texte": "Akwadoro ndebanye aha gị. A na-ahụ profaịlụ gị na ndepụta dị n'okpuru.",
+      "rejete_titre": "Anabataghị arịrịọ gị",
+      "rejete_texte": "Ị nwere ike iziga arịrịọ ọhụrụ."
+    },
+    "rechercher_sr": "Chọọ onye nwere ihe ọmụma",
+    "recherche_placeholder": "Aha, ngalaba ọkachamara, okwu isi…",
+    "voir_profil": "Hụ profaịlụ",
+    "aucune": "Achọtaghị ọbá akwụkwọ mmadụ ọ bụla",
+    "aucune_aide": "Nwaa okwu isi ọzọ ma ọ bụ ngalaba ọkachamara ọzọ.",
+    "transmettre_titre": "Kụzie",
+    "transmettre_texte": "Okenye, onye ọkọ akụkọ, ọkachamara, onye hụrụ akụkọ ihe mere eme: gosi ihe ị chọrọ ịkụzi ma sonye na ndepụta ndị nwere ihe ọmụma.",
+    "inscription": {
+      "sous_titre": "Onye nchịkwa ga-enyocha arịrịọ gị.",
+      "connexion": "Banye ka ị ziga arịrịọ gị.",
+      "fonction": "Ọrụ / Ọrụ aka",
+      "fonction_placeholder": "Ọmụmaatụ: onye ọkọ akụkọ, ọkà mmụta gbasara mmadụ, onye nkuzi…",
+      "territoire": "Mpaghara i si",
+      "territoire_choisir": "Họrọ mpaghara",
+      "biographie": "Akụkọ ndụ",
+      "biographie_placeholder": "Kọwaa njem ndụ gị, ihe ọmụma gị na ihe ị chọrọ ịkesa…",
+      "biographie_aide": "{n} / {min} mkpụrụedemede opekata mpe",
+      "specialites": "Ngalaba ọkachamara",
+      "en_cours": "Ọ na-edebanye aha…",
+      "valider": "Kwado ndebanye aha m",
+      "erreur": "Njehie mere mgbe a na-edebanye aha."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Ọ masịghị m",
+    "recommander": "Tụọ aro",
+    "recommande": "A tụrụ aro ya",
+    "connexion": "Banye ka ọ masị gị, ka ị kọwaa ma ọ bụ tụọ aro ọbá akwụkwọ mmadụ a.",
+    "recommandations": "Ntụnye aro ({n})",
+    "commentaires": "Nkọwa ({n})",
+    "commentaire_placeholder": "Kesaa ahụmahụ gị na ọbá akwụkwọ mmadụ a…",
+    "aucun_commentaire": "Enweghị nkọwa ugbu a.",
+    "recommander_nom": "Tụọ aro {nom}",
+    "temoignage_aide": "Tinye akaebe (Ọ bụghị iwu) iji kwado ntụnye aro gị.",
+    "temoignage_placeholder": "Ọmụmaatụ: Nzute dị ịrịba ama, ndụmọdụ bara uru…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "outils_titre": "Ngwaọrụ dị gị n'aka",
+    "objectif_titre": "Ebumnuche anyị",
+    "compris": "Aghọtala m",
+    "humantech": {
+      "intro": "N'Afrịka, a na-ekwu na agadi nwoke nwụrụ bụ ọbá akwụkwọ gbara ọkụ. {marque} na-ejikọ ndị nwere ihe ọmụma: ndị okenye, ndị ọkọ akụkọ, ndị ọkachamara, ndị hụrụ akụkọ ihe mere eme, na ndị chọrọ ịmụta. N'ebe a, anyị anaghị agbazinye akwụkwọ: anyị na-{ecoute}, na-anakọta ahụmahụ ndụ ha ma na-eme ka ncheta kọntinent ahụ na ndị ya bi na mba ofesi dịrị ndụ.",
+      "ecoute": "ege ndị mmadụ ntị",
+      "objectif": "Ichekwa ihe nketa dị ndụ nke Afrịka a na-adịghị emetụ aka, ịkụzi ihe ọmụma na ahụmahụ ozugbo, na inye ndị na-ebu ncheta ndị a ọnọdụ kwesịrị ha.",
+      "fonctionnalites": {
+        "devenir_titre": "Bụrụ ọbá akwụkwọ mmadụ",
+        "devenir_texte": "Mepụta profaịlụ gị ma gosi ngalaba na ahụmahụ ị chọrọ ịkụzi.",
+        "profils_titre": "Lelee profaịlụ",
+        "profils_texte": "Gụọ akụkọ ndụ, ngalaba ọkachamara na ngalaba nke ndị anyị nwere ihe ọmụma.",
+        "rechercher_titre": "Chọọ onye nwere ihe ọmụma",
+        "rechercher_texte": "Chọta onye kwesịrị ekwesị site n'ọchịchọ na nhọcha site na ngalaba ọkachamara.",
+        "reagir_titre": "Meghachi omume & tụọ aro",
+        "reagir_texte": "Kwuo na ọ masịrị gị, kọwaa ma tụọ aro ndị nwere ihe ọmụma metụrụ gị n'obi."
+      },
+      "outils": {
+        "repertoire": "Ndepụta ndị nwere ihe ọmụma",
+        "recherche": "Ọchịchọ site na ngalaba ọkachamara",
+        "reactions": "Mmeghachi omume & ntụnye aro"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} na-achịkọta ọrụ ndị na-akwalite ihe ọmụma gbasara Afrịka: edemede nzere, tesis, nnyocha, akụkọ na mbipụta. Echiche ya dị mfe: ime ka akụ ndị a dị {faciles}, ka nnyocha Afrịka na nke gbasara Afrịka baara ọtụtụ mmadụ uru.",
+      "faciles": "mfe ịchọta, ịgụ na ibudata",
+      "objectif": "Ịgbasawanye ohere inweta ihe ọmụma, iwelite nnyocha Afrịka na nke gbasara Afrịka, na ime ka ihe ọmụma dị mkpa na ọrụ ntụaka gbasaa ebe niile.",
+      "fonctionnalites": {
+        "publier_titre": "Bipụta ọrụ gị",
+        "publier_texte": "Bulite edemede nzere, tesis, akụkọ, nnyocha na edemede ya na ozi gbasara onye dere ya.",
+        "lire_titre": "Gụọ n'ịntanetị",
+        "lire_texte": "Lelee dọkụmentị ozugbo site na brawụza gị, n'etinyeghị ihe ọ bụla.",
+        "rechercher_titre": "Chọọ n'ụzọ dị mfe",
+        "rechercher_texte": "Chọta akụ kwesịrị ekwesị site n'ọchịchọ aha na nhọcha ụdị dọkụmentị.",
+        "telecharger_titre": "Budata",
+        "telecharger_texte": "Nweta faịlụ ndị ahụ mgbe onye dere ya kwere."
+      },
+      "outils": {
+        "bibliotheque": "Ọbá akwụkwọ dijitalụ",
+        "moteur": "Igwe ọchịchọ",
+        "lecture": "Ịgụ n'ịntanetị",
+        "telechargement": "Nbudata echekwara",
+        "gestion": "Njikwa dọkụmentị"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Njehie netwọk",
+    "chargement_livres": "Njehie mere mgbe a na-ebu akwụkwọ",
+    "livre_introuvable": "Achọtaghị akwụkwọ ahụ",
+    "creation_livre": "Njehie mere mgbe a na-emepụta akwụkwọ ahụ",
+    "chargement_biblios": "Njehie mere mgbe a na-ebu ọbá akwụkwọ mmadụ",
+    "biblio_introuvable": "Achọtaghị ọbá akwụkwọ mmadụ ahụ",
+    "inscription": "Njehie mere mgbe a na-edebanye aha",
+    "authentification": "Ịbanye dị mkpa",
+    "chargement_specialites": "Njehie mere mgbe a na-ebu ngalaba ọkachamara",
+    "generique": "Njehie"
+  }
+}

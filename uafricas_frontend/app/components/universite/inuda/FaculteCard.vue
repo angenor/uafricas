@@ -29,7 +29,7 @@
         </div>
         <span v-if="faculte.accepteNouveauxInscrits"
               class="px-2 py-1 bg-af-vert/10 text-af-vert text-xs rounded-full font-medium">
-          Inscriptions ouvertes
+          {{ t('universite.formation.statuts.inscriptions_ouvertes') }}
         </span>
       </div>
 
@@ -37,7 +37,7 @@
 
       <!-- École partenaire -->
       <div class="mb-4">
-        <p class="text-sm text-af-atone">École partenaire</p>
+        <p class="text-sm text-af-atone">{{ t('universite.faculte.ecole_partenaire') }}</p>
         <p class="font-medium">{{ faculte.ecolePartenaire.nom }}</p>
         <p class="text-sm text-af-corps">{{ faculte.ecolePartenaire.ville }}, {{ faculte.ecolePartenaire.pays }}</p>
       </div>
@@ -47,19 +47,19 @@
         <div class="flex flex-wrap gap-2">
           <span v-if="faculte.programmesResume.licence.length > 0"
                 class="px-2 py-1 bg-af-indigo/10 text-af-indigo text-xs rounded">
-            {{ faculte.programmesResume.licence.length }} Licences
+            {{ t('universite.faculte.licences', faculte.programmesResume.licence.length) }}
           </span>
           <span v-if="faculte.programmesResume.master.length > 0"
                 class="px-2 py-1 bg-af-indigo/10 text-af-indigo text-xs rounded">
-            {{ faculte.programmesResume.master.length }} Masters
+            {{ t('universite.faculte.masters', faculte.programmesResume.master.length) }}
           </span>
           <span v-if="faculte.programmesResume.doctorat.length > 0"
                 class="px-2 py-1 bg-af-faux/10 text-af-faux text-xs rounded">
-            {{ faculte.programmesResume.doctorat.length }} Doctorats
+            {{ t('universite.faculte.doctorats', faculte.programmesResume.doctorat.length) }}
           </span>
           <span v-if="faculte.programmesResume.certificats.length > 0"
                 class="px-2 py-1 bg-af-vert/10 text-af-vert text-xs rounded">
-            {{ faculte.programmesResume.certificats.length }} Certificats
+            {{ t('universite.faculte.certificats', faculte.programmesResume.certificats.length) }}
           </span>
         </div>
       </div>
@@ -67,14 +67,14 @@
       <!-- Statistiques -->
       <div class="flex items-center justify-between text-sm text-af-atone">
         <span class="flex items-center">
-          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
           </svg>
-          {{ faculte.stats?.nombreInscritsTotal || 0 }} intéressés
+          {{ t('universite.faculte.interesses', faculte.stats?.nombreInscritsTotal || 0) }}
         </span>
         <button @click.stop="$emit('manifester-interet', faculte)"
                 class="text-af-indigo hover:text-af-indigo font-medium">
-          Manifester mon intérêt →
+          {{ t('universite.faculte.manifester_interet') }} →
         </button>
       </div>
     </div>
@@ -87,6 +87,8 @@ import type { Faculte } from '~/mocks/inuda/facultes'
 defineProps<{
   faculte: Faculte
 }>()
+
+const { t } = useI18n()
 
 defineEmits<{
   (e: 'click', faculte: Faculte): void

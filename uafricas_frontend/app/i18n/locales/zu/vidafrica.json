@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Yini i-Vidafrica?",
+    "description": "I-Vidafrica iqhakambisa umculo, ama-video clip namafilimu ase-Afrika, ikakhulukazi izilimi okudalwa ngazo.",
+    "filtres": "Izihlungi",
+    "langues": "Izilimi",
+    "pagination": "Amakhasi amavidiyo",
+    "recherche_placeholder": "Isihloko, umculi, ifilimu…",
+    "titre_page": "Vidafrica: amavidiyo anemibhalo engezansi ngezilimi zase-Afrika {'|'} AfricanS",
+    "total": "ayikho ividiyo | {n} ividiyo | {n} amavidiyo",
+    "toutes_langues": "Zonke izilimi",
+    "vide": "Ayikho ividiyo okwamanje",
+    "vide_recherche": "Ayikho ividiyo ehambisana nokusesha kwakho"
+  },
+  "capture": {
+    "avancer_avant_couper": "Vumela ividiyo iqhubeke kancane ngaphambi kokusika umbhalo ongezansi.",
+    "echec_enregistrement": "Ukulondoloza kuhlulekile, zama futhi.",
+    "ici": "Faka umbhalo ongezansi lapha",
+    "jusqu_a_la_fin": "Faka imibhalo engezansi kuze kube sekugcineni",
+    "passer": "Yeqa (akunalutho)",
+    "passer_titre": "Ayikho inkulumo lapha: qhubeka ngaphandle kokudala umbhalo ongezansi",
+    "piste_requise": "Khetha noma udale ithrekhi engahlelwa ngezansi ukuze uqale ukufaka imibhalo engezansi ngqo.",
+    "raccourci_couper": "{espace} ukuze usike",
+    "raccourcis_saisie": "{entree} qinisekisa · {echap} khansela",
+    "reecouter": "Lalela futhi",
+    "reecouter_titre": "Buyisela ukudlala ophawini lokugcina",
+    "saisie_placeholder": "Bhala umbhalo ongezansi wengxenye edlulile…",
+    "secondes": "{n} s",
+    "titre": "Ngesikhathi kudlala",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Qinisekisa futhi uqhubeke"
+  },
+  "contribuer": {
+    "aide_direct": "Qalisa ividiyo, uyiyeke idlale bese usika ukuze ufake umbhalo ongezansi engxenyeni ngayinye; izikhathi zithathwa ngokuzenzakalela.",
+    "aide_karaoke": "Imodi eqondile idala imibhalo engezansi ezingeni lengxenye. Ukuze uthole umphumela we-karaoke igama ngegama, bese ucija nge-« Ukufaka ngesandla ».",
+    "aide_manuel": "Faka ingxenye ngayinye nezikhathi zayo zokuqala/zokuphela, bese uphawula isikhathi igama ngegama.",
+    "ajouter_langue": "Engeza ulimi",
+    "astuce": "Ithiphu: beka ividiyo endaweni efanele bese uchofoza {icone} ukuze uthathe isikhathi (ngama-millisecond).",
+    "aucun_segment": "Ayikho ingxenye okwamanje.",
+    "aucune_piste": "Awukaze unikele ngethrekhi yale vidiyo.",
+    "capturer_position": "Thatha indawo yamanje yevidiyo",
+    "choisir_langue": "Khetha ulimi…",
+    "confirmer_suppression_piste": "Susa le threkhi yemibhalo engezansi?",
+    "confirmer_suppression_segment": "Susa le ngxenye?",
+    "confirmer_suppression_timings": "Susa izikhathi zamagama zale ngxenye?",
+    "debut_ms": "Ukuqala (ms)",
+    "erreurs": {
+      "chargement": "Iphutha lokulayisha",
+      "chevauchement_autre": "Le ngxenye igqagqana nenye ingxenye.",
+      "chevauchement_existant": "Le ngxenye igqagqana nengxenye ekhona.",
+      "debut_fin": "Ukuqala kufanele kube ngaphambi kokuphela",
+      "generique": "Iphutha",
+      "rafraichissement": "Iphutha lokuvuselela"
+    },
+    "etats": {
+      "en_attente": "Kulindile ukuqinisekiswa",
+      "masque": "Kufihliwe",
+      "publie": "Kushicilelwe"
+    },
+    "fin_ms": "Ukuphela (ms)",
+    "intro": "Ithrekhi yakho izoshicilelwa ngemuva kokuqinisekiswa ngumlawuli; uma isishicilelwe, usengayilungisa: izinguquko zakho zisebenza ngokushesha.",
+    "marquer_timings": "Phawula izikhathi",
+    "marquer_titre": "Phawula izikhathi igama ngegama",
+    "nouveau_segment": "Ingxenye entsha",
+    "pas_de_timings": "Azikho izikhathi zamagama, chofoza ku-{icone} ukuze uziphawule",
+    "piste_gelee": "Isimo sale threkhi: {etat}. Ayisakwazi ukuhlelwa.",
+    "remarquer": "Phawula futhi",
+    "saisie_manuelle": "Ukufaka ngesandla",
+    "segments": "{n} ingxenye | {n} ingxenye | {n} izingxenye",
+    "segments_de": "Izingxenye, {langue}",
+    "supprimer_piste": "Susa ithrekhi",
+    "supprimer_timings": "Susa izikhathi",
+    "texte_placeholder": "Isib.: Siyakwamukela kule dokhumentari",
+    "texte_segment": "Umbhalo wengxenye",
+    "titre": "Nikela ngemibhalo engezansi"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Sabela kumavidiyo bese wabelana ngalawo owathandayo nomphakathi wakho.",
+        "titre": "Thanda futhi wabelane"
+      },
+      "decouvrir": {
+        "texte": "Hlola amavidiyo ngezilimi zase-Afrika nezabadabuka e-Afrika, anemibhalo engezansi igama ngegama.",
+        "titre": "Thola imisebenzi yobuciko"
+      },
+      "traduire": {
+        "texte": "Fakani ndawonye imibhalo engezansi ezingomeni, emafilimini nasemadokhumentarini ukuze kufinyeleleke ngezinye izilimi.",
+        "titre": "Humusha futhi ufake imibhalo engezansi"
+      }
+    },
+    "intro": "{marque} iqhakambisa umculo, ama-video clip namafilimu ase-Afrika, ikakhulukazi izilimi okudalwa ngazo. Ngenxa yemibhalo engezansi nokuhumusha {a_plusieurs}, le misebenzi iyafinyeleleka kubo bonke futhi ifa lethu lobuciko lihamba kude kakhulu ngale kwemingcele yalo.",
+    "intro_a_plusieurs": "okwenziwa ngabantu abaningi ndawonye",
+    "objectif_texte": "Ukuqhakambisa izilimi zase-Afrika, ukuqinisa ukuqondana phakathi kwamasiko, nokugqugquzela imisebenzi yokubukwayo nokulalelwayo yezwekazi ne-diaspora yalo.",
+    "objectif_titre": "Inhloso yethu",
+    "outils": {
+      "lecteur": "Isidlali sevidiyo esifakiwe",
+      "reactions": "Ukusabela nokwabelana",
+      "sous_titrage": "Imibhalo engezansi ngokubambisana"
+    },
+    "outils_titre": "Amathuluzi atholakala kuwe",
+    "que_faire": "Ongakwenza lapha",
+    "sous_titre": "Imisebenzi yase-Afrika, efinyelelekayo ngazo zonke izilimi zethu"
+  },
+  "erreurs": {
+    "authentification_requise": "Kudingeka ukuqinisekiswa"
+  },
+  "fil": {
+    "partage_quand": "Kwabelwane {quand}"
+  },
+  "langues": {
+    "amharique": "Isi-Amharic",
+    "anglais": "IsiNgisi",
+    "arabe": "Isi-Arabhu",
+    "bambara": "IsiBambara",
+    "espagnol": "IsiSpeyini",
+    "francais": "IsiFulentshi",
+    "haoussa": "IsiHausa",
+    "lingala": "IsiLingala",
+    "mandarin": "IsiMandarin",
+    "peul": "IsiFula",
+    "portugais": "IsiPutukezi",
+    "swahili": "IsiSwahili",
+    "wolof": "IsiWolof",
+    "yoruba": "IsiYoruba",
+    "zoulou": "IsiZulu"
+  },
+  "lecteur": {
+    "couper_son": "Cisha umsindo",
+    "lecture": "Dlala",
+    "pause": "Misa okwesikhashana",
+    "plein_ecran": "Isikrini esigcwele",
+    "progression": "Ibha yenqubekela phambili yevidiyo",
+    "quitter_plein_ecran": "Phuma esikrinini esigcwele",
+    "reactiver_son": "Vula umsindo"
+  },
+  "marquage": {
+    "consigne": "Cindezela u-{touche} noma uchofoze inkinobho ukuze uphawule",
+    "demarrer": "Qala",
+    "enregistrer": "Londoloza izikhathi",
+    "espace": "Space",
+    "marquer": "Phawula « {mot} »",
+    "recommencer": "Qala kabusha",
+    "termine": "Onke amagama aphawuliwe!"
+  },
+  "partage": {
+    "echec": "Ukwabelana kuhlulekile.",
+    "erreur": "Iphutha ekwabelaneni.",
+    "texte_partage": "Thola {titre} ku-AfricanS",
+    "titre": "Yabelana ngale vidiyo",
+    "vous_partagez": "Wabelana nge-{titre}."
+  },
+  "presentation": {
+    "compris": "Ngiyaqonda",
+    "sous_titre": "Amavidiyo akho, ngazo zonke izilimi zethu"
+  },
+  "proposer": {
+    "ajouter_territoire": "Engeza indawo…",
+    "auteur_reel": "Umbhali wangempela",
+    "auteur_reel_placeholder": "Igama lombhali wangempela wengoma (uma kukhona)",
+    "autre_langue": "Okunye (chaza)…",
+    "decharge": "Angiyena umbhali wale ngoma futhi angifuni malungelo ngayo.",
+    "description_placeholder": "Chaza ividiyo kafushane (kuyazikhethela)",
+    "erreurs": {
+      "decharge_requise": "Kufanele wamukele isitatimende sokuzihlukanisa namalungelo.",
+      "envoi": "Iphutha ekuthumeleni ividiyo.",
+      "format_video": "Ifomethi yevidiyo ayivumelekile. Amafomethi amukelekayo: MP4, WebM.",
+      "format_vignette": "Ifomethi yesithonjana ayivumelekile. Amafomethi amukelekayo: JPG, PNG, WebP.",
+      "langue_requise": "Sicela uchaze ulimi lokuqala lwevidiyo.",
+      "taille_video": "Ifayela levidiyo lidlula umkhawulo we-500 MB.",
+      "taille_vignette": "Isithonjana sidlula umkhawulo we-5 MB.",
+      "titre_requis": "Isihloko siyadingeka.",
+      "video_requise": "Ifayela levidiyo liyadingeka."
+    },
+    "fichier_video": "Ifayela levidiyo",
+    "fichier_video_aide": "MP4 noma WebM, i-500 MB ubuningi.",
+    "langue_aide": "Ulimi olukhulunywayo noma oluculwayo evidiyweni.",
+    "langue_initiale": "Ulimi lokuqala lwevidiyo",
+    "preciser_langue": "Chaza ulimi lwevidiyo",
+    "selectionner_langue": "Khetha ulimi…",
+    "succes_texte": "Ividiyo yakho ithunyelwe futhi izoshicilelwa ngemuva kokuqinisekiswa ngumlawuli.",
+    "succes_titre": "Ividiyo ithunyelwe!",
+    "territoires": "Izindawo",
+    "titre": "Phakamisa ividiyo",
+    "titre_placeholder": "Isihloko sevidiyo",
+    "vignette": "Isithonjana",
+    "vignette_aide": "JPG, PNG noma WebP, i-5 MB ubuningi (kuyazikhethela)."
+  },
+  "reactions": {
+    "connectez_vous": "Ngena ngemvume",
+    "connexion_requise": "{lien} ukuze uthande noma wabelane ngale vidiyo.",
+    "je_n_aime_pas": "Angikuthandi"
+  },
+  "video": {
+    "ajoutee_le": "Yengezwe ngo-",
+    "aucun_enregistre": "Awukho umbhalo ongezansi olondoloziwe ngalolu limi.",
+    "aucun_sous_titre": "Ayikho imibhalo engezansi etholakalayo okwamanje.",
+    "auteur": "Umbhali",
+    "catalogue": "Ikhathalogi ye-Vidafrica",
+    "connexion_requise": "{lien} ukuze uphakamise ividiyo noma unikele ngemibhalo engezansi.",
+    "erreur_chargement": "Iphutha ekulayisheni ividiyo",
+    "fermer_atelier": "Vala ishabhu yokusebenza",
+    "indisponible": "Ividiyo ayitholakali.",
+    "informations": "Imininingwane",
+    "introuvable": "Ividiyo ayitholakalanga",
+    "langue_video": "Ulimi lwevidiyo",
+    "mention_auteur": "Imibhalo engezansi iphakanyiswe ngu-{auteur}. Inkundla ayinasibopho sokunemba kokuhumusha.",
+    "mention_auteur_langue": "Imibhalo engezansi nge-{langue} iphakanyiswe ngu-{auteur}. Inkundla ayinasibopho sokunemba kokuhumusha.",
+    "mention_courtoisie": "Le mibhalo engezansi yenziwe ngomusa futhi akusiwo umsebenzi wochwepheshe.",
+    "mention_droits": "Umnikeli uthi akayena umbhali walo msebenzi futhi akafuni malungelo ngawo.",
+    "nombre_langues": "{n} ulimi | {n} ulimi | {n} izilimi",
+    "proposer_sous_titre": "Phakamisa umbhalo ongezansi",
+    "proposer_sous_titre_long": "Uyalwazi ulimi lwale vidiyo? Phakamisa umbhalo ongezansi",
+    "retour_catalogue": "Emuva kukhathalogi",
+    "sous_titres": "Imibhalo engezansi",
+    "sous_titres_enregistres": "Imibhalo engezansi elondoloziwe"
+  }
+}

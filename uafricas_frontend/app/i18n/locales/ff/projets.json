@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Huɓɓee kaalis mon e jaŋngo Afirik",
+    "titre": "Porojeeji Ɓamtaare",
+    "sous_titre": "Ndaaree porojeeji keso, wallee ɓamtaare duumiinde kontinan Afirik"
+  },
+  "carte": {
+    "debut": "Fuɗɗoode : {date}",
+    "non_specifie": "Hollaaka"
+  },
+  "statuts": {
+    "valide": "Jaɓaama",
+    "en_cours": "Ina waɗee",
+    "termine": "Timmii",
+    "soumis": "Neldaama",
+    "brouillon": "Ko winndaa tawo",
+    "rejete": "Salaama"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Hirnaange)",
+    "xaf": "XAF (FCFA Hakkunde)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Suɓorɗe",
+    "appliquer": "Huutoro suɓorɗe",
+    "reinitialiser_filtres": "Hesɗitin suɓorɗe",
+    "budget_max": "Kaalis ɓurɗo toownude",
+    "duree": "Juuteendi porojee",
+    "trier_par": "Toppito e",
+    "tous_territoires": "Leyɗe fof",
+    "budgets": {
+      "tous": "Kaalis fof",
+      "moins_1m": "Ko ustii miliyoŋ 1 XOF",
+      "moins_5m": "Ko ustii miliyoŋ 5 XOF",
+      "moins_10m": "Ko ustii miliyoŋ 10 XOF",
+      "moins_50m": "Ko ustii miliyoŋ 50 XOF",
+      "moins_100m": "Ko ustii miliyoŋ 100 XOF"
+    },
+    "durees": {
+      "toutes": "Juuteendi fof",
+      "court": "Sahaa ɓadiiɗo (< lebbi 6)",
+      "moyen": "Sahaa hakkundeejo (lebbi 6-24)",
+      "long": "Sahaa juutɗo (> lebbi 24)"
+    },
+    "tri": {
+      "recent": "Ɓurɗe hesɗude",
+      "titre": "Alkule (A-Z)",
+      "cout_asc": "Kaalis ina ɓeydoo",
+      "cout_desc": "Kaalis ina ustoo"
+    }
+  },
+  "statistiques": {
+    "titre": "Limle",
+    "total_projets": "Porojeeji fof",
+    "resultats_filtres": "Ko suɓaa",
+    "resultats": "Ko tawaa",
+    "projets": "Porojeeji",
+    "projets_au_total": "Porojeeji fof",
+    "projets_valides": "Porojeeji jaɓaaɗi",
+    "valides": "Jaɓaaɗi",
+    "en_cours": "Ina waɗee",
+    "termines": "Timmuɗi"
+  },
+  "recherche": {
+    "libelle": "Yiylo porojee",
+    "placeholder": "Tiitoonde, joom porojee, konngol ɗaɓɓaangol…",
+    "placeholder_court": "Yiylo porojee..."
+  },
+  "pagination": {
+    "precedente": "Hello ɓaawo",
+    "suivante": "Hello yeeso"
+  },
+  "financer": {
+    "titre": "Wallu porojee e kaalis",
+    "meta_titre": "Wallu porojee e kaalis | AfricanS",
+    "meta_description": "Ndaaree porojeeji ɓamtaare keso e Afirik, wallee e huɓɓugol kaalis mum en.",
+    "compteur": "porojee {n} | porojee {n} | porojeeji {n}",
+    "soumettre_mon_projet": "Neldu porojee am",
+    "vide_filtre_titre": "Alaa porojee fottuɗo e ko ɗaɓɓuɗon",
+    "vide_titre": "Porojee bayyinaaɗo alaa haa jooni",
+    "vide_filtre_texte": "Eto waylude ko yiylaton walla ndaarde suɓorɗe goɗɗe.",
+    "vide_texte": "Laatee aranndo neldude porojee mon.",
+    "rail_titre": "On njogii porojee ?",
+    "rail_texte": "Neldee ɗum, keɓon ballal renndo amen huɓɓooɓe kaalis e kawtal Afirik."
+  },
+  "soumettre": {
+    "titre": "Neldu porojee",
+    "sous_titre": "Hollee porojee ɓamtaare mon, keɓon ballal renndo amen huɓɓooɓe kaalis e kawtal Afirik",
+    "meta_titre": "Neldu porojee | AfricanS",
+    "meta_description": "Neldee porojee ɓamtaare Afirik mon, keɓon ballal renndo amen.",
+    "etape_sur": "Taƴre {n} e nder {total}",
+    "etapes_aria": "Taƴe fiise",
+    "etapes": {
+      "projet": {
+        "titre": "Porojee",
+        "resume": "Tiitoonde, sifaa, faandaaje, natal"
+      },
+      "porteur": {
+        "titre": "Joom porojee",
+        "resume": "Fedde, nokku, jokkondiral"
+      },
+      "budget": {
+        "titre": "Kaalis e ñalɗi",
+        "resume": "Coggu, kaalis, juuteendi, ñalnde"
+      },
+      "detail": {
+        "titre": "Ɓanngin",
+        "resume": "Njeñtudi, golle, kulɗe"
+      }
+    },
+    "succes_titre": "Porojee neldaama",
+    "succes_texte": "Kawtal amen ndaarat ɗum hade mum bayyineede. Mbaɗee humpitaade ko ñaawaa.",
+    "voir_projets": "Ndaar porojeeji",
+    "soumettre_autre": "Neldu porojee goɗɗo",
+    "brouillon_retrouve": "Ko mbinndunoɗon adii ko tawaa. Natal dowrol ngal, ina waɗi suɓeede kadi.",
+    "repartir_zero": "Fuɗɗito e hesɗude",
+    "masquer_message": "Suuɗ mesaaj ngal",
+    "etape_projet_aide": "Kuuje tati taƴre ndee tan ina waɗɓe. Ko heddii fof ina waawi timmineede ɓaawo.",
+    "etape_porteur_aide": "Holi joom porojee, holi to woni, e no tawirtee mon.",
+    "etape_budget_aide": "Ko porojee oo jaɓata, e sahaa mo waɗetee.",
+    "etape_detail_aide": "Ko ngaartoton, no mbaawirton heɓude ɗum, e ko waawi haɗde ɗum.",
+    "champs": {
+      "titre": "Tiitoonde porojee *",
+      "titre_placeholder": "Misal : mahgol suudu ekkitinol dijitaal",
+      "description": "Sifaa porojee *",
+      "description_placeholder": "Ko woni ɗoon, ɗaɓɓe tawaaɗe, laawol hollaangol…",
+      "objectifs": "Faandaaje porojee *",
+      "objectif_n": "Faandaare {n}",
+      "retirer_objectif": "Momtu faandaare {n}",
+      "ajouter_objectif": "Ɓeydu faandaare",
+      "couverture": "Natal dowrol",
+      "couverture_apercu": "Ndaarol natal dowrol",
+      "retirer_image": "Momtu natal",
+      "couverture_taille": "5 Mo ɓurɗo toownude.",
+      "nom_organisation": "Innde fedde",
+      "nom_organisation_placeholder": "Misal : ONG Ɓamtaare Duumiinde Afirik",
+      "description_organisation": "Sifaa fedde",
+      "description_organisation_placeholder": "Hollee fedde mon e ko seeɗa…",
+      "site_web": "Lowre geese",
+      "choisir_territoire": "Suɓo leydi",
+      "ville": "Saare",
+      "ville_placeholder": "Misal : Dakar",
+      "courriel": "Imeel jokkondiral",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Telefon",
+      "cout_total": "Coggu fof ko miijaa",
+      "cout_total_placeholder": "Misal : 5000000",
+      "devise": "Kaalis",
+      "choisir_duree": "Suɓo juuteendi",
+      "date_debut": "Ñalnde fuɗɗoode njiɗaande",
+      "resultats": "Njeñtudi ndaartaaɗi",
+      "resultats_placeholder": "Ɗeen bayle goonga porojee oo addata ?",
+      "activites": "Golle jaagoraaɗe",
+      "activites_placeholder": "Golle mawɗe ɗe miijaa.",
+      "echeanciers": "Ñalɗi golle",
+      "echeanciers_placeholder": "Kelle e ñalɗi mum en.",
+      "autonomisation": "Wallitannde e jogaade hoore mum",
+      "autonomisation_placeholder": "No porojee oo waɗirta ɓe ɓe nafata ɓura jogaade hoore mum en ?",
+      "risques": "Caɗeele e kulɗe",
+      "risques_placeholder": "Ko waawi bonnude porojee oo, e no ndeenirton ɗum."
+    },
+    "duree_mois": "lewru {n} | lebbi {n}",
+    "duree_mois_5ans": "lebbi {n} (duuɓi 5)",
+    "soumettre_maintenant": "Neldu jooni",
+    "soumission_en_cours": "Ina neldee…",
+    "soumettre_projet": "Neldu porojee",
+    "progression": "Yeeso yahdu",
+    "bon_a_savoir": {
+      "titre": "Ko moƴƴi anndude",
+      "exiges": "Tiitoonde, sifaa e faandaare wootere tan ina waɗɓe. Ina mbaawon neldude so ɗum en timmii.",
+      "examen": "Kawtal ndaarat porojee mon hade mum bayyineede.",
+      "brouillon": "Ko mbinndon ina danndaa e kaɓirgol ngol so ngacciɗon hello ngoo. Natal dowrol ngal tan wonaa e ɗum."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Natal ngal fotaani ɓurde 5 Mo.",
+      "soumission_projet": "Juumre waɗii e neldugol porojee.",
+      "soumission": "Juumre waɗii e neldugol."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Laato Kawtiiɗo - AfricanS",
+    "meta_description": "Laatee kawtiiɗo AfricanS, wallee ɓamtaare duumiinde kontinan Afirik.",
+    "hero": {
+      "badge": "Tawtee ceŋol amen",
+      "titre": "Laato Kawtiiɗo",
+      "sous_titre": "Tawtee ceŋol AfricanS, wallee ɓamtaare duumiinde kontinan Afirik ngam laatagol kawtiiɗo lowre amen."
+    },
+    "form": {
+      "titre": "Ɗaɓɓitannde kawtal",
+      "intro": "Heewnee fiise oo ngam neldude ɗaɓɓitannde kawtal mon e AfricanS.",
+      "champs_obligatoires": "Kuuje maandinaaɗe {etoile} ina waɗɓe.",
+      "succes": "Ɗaɓɓitannde kawtal mon neldaama no haanirta ! Kawtal amen ndaarat nde.",
+      "type_partenariat": "Fannu kawtal",
+      "motivation": "Sabaabu / Sifaa kawtal",
+      "motivation_placeholder": "Sifee sabaabu mon e ko njiɗon addude no kawtiiɗo...",
+      "infos_organisation": "Humpito fedde",
+      "nom_organisation": "Innde fedde",
+      "type_organisation": "Fannu fedde",
+      "choisir_type": "Suɓo fannu",
+      "description_organisation_placeholder": "Hollee fedde mon e ko seeɗa, golle mum e ko waɗi...",
+      "numero_registre": "Limoore deftere njulaagu",
+      "localisation": "Nokku",
+      "ville_placeholder": "Misal: Abidjan",
+      "adresse": "Adires timmuɗo",
+      "adresse_placeholder": "Misal: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage",
+      "email": "Imeel fedde",
+      "documents": "Kaayitaaji",
+      "logo": "Logo fedde (5 Mo ɓurɗo toownude)",
+      "logo_apercu": "Ndaarol logo",
+      "retirer_logo": "Momtu logo",
+      "document_legal": "Kaayit sariya : PDF (10 Mo ɓurɗo toownude)",
+      "retirer_document": "Momtu kaayit",
+      "soumettre": "Neldu ɗaɓɓitannde",
+      "numero_registre_placeholder": "Misal : RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Sponsor",
+        "description": "Ballal kaalis e porogaramuuji e golle lowre ndee"
+      },
+      "contributeur": {
+        "label": "Wallitiiɗo",
+        "description": "Wallitannde e kuuje, ganndal walla carwi"
+      },
+      "associe": {
+        "label": "Gonndiiɗo",
+        "description": "Kawtal mawngal e porojeeji renndaaɗi"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Kompaani",
+      "association": "Fedde",
+      "cooperative": "Fedde kawtal"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Logo ngo fotaani ɓurde 5 Mo.",
+      "document_trop_lourd": "Kaayit oo fotaani ɓurde 10 Mo.",
+      "soumission_demande": "Juumre waɗii e neldugol ɗaɓɓitannde mon."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Hanci",
+      "service_public_defaillant": "Carwi leydi ɓoornii",
+      "infrastructure_degradee": "Kuuje leydi bonɗe",
+      "acces_services_limite": "Heɓgol carwi ina faddaa",
+      "insalubrite": "Tuunde",
+      "probleme_securite": "Kisal",
+      "autre": "Goɗɗum"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Laamu",
+      "education_formation": "Jaŋde",
+      "sante_publique": "Cellal",
+      "emploi_jeunes": "Golle sukaaɓe",
+      "environnement": "Taariindi",
+      "transport": "Transpoor",
+      "union_africains": "Ngootaagu Afirikaaɓe",
+      "infrastructures": "Kuuje leydi",
+      "retour_cerveaux": "Ruttagol annduɓe",
+      "union_diaspora": "Ngootaagu diaspora",
+      "lutte_corruption": "Haɓaade hanci",
+      "urbanisation_durable": "Mahgol gure duumiiɗe",
+      "acces_energie": "Heɓgol semmbe kuuraaŋ",
+      "autre": "Goɗɗum"
+    }
+  }
+}

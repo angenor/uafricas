@@ -1,0 +1,87 @@
+{
+  "anonyme": "مجهول",
+  "africanite": {
+    "erreur_reseau": "خطأ في الشبكة",
+    "publication_impossible": "تعذّر النشر"
+  },
+  "composeur": {
+    "label": "شارك شيئًا",
+    "placeholder": "شارك شيئًا اليوم…"
+  },
+  "contribution": {
+    "prejuge": "حكم مسبق",
+    "realite": "الواقع",
+    "objectif": "الهدف",
+    "urgence": "الإلحاح: {valeur}",
+    "gravite": "الخطورة: {valeur}"
+  },
+  "direct": {
+    "live": "مباشر",
+    "sessions_ouvertes": "لا جلسات مفتوحة | {n} جلسة مفتوحة | {n} جلسات مفتوحة",
+    "suivre": "متابعة البث المباشر",
+    "action": "يدير قاعة مباشرة"
+  },
+  "partage": {
+    "a_partage": "شارك {objet}",
+    "a_partage_publication": "شارك منشورًا",
+    "a_partage_profil": "شارك ملفًا شخصيًا",
+    "a_partage_territoire": "شارك إقليمًا",
+    "a_partage_video": "شارك فيديو",
+    "decouvrir": "اكتشاف",
+    "badge_profil": "ملف شخصي",
+    "badge_biblio": "مكتبة"
+  },
+  "element": {
+    "secteur": {
+      "label": "قطاع",
+      "article": "قطاع فرص",
+      "pied": "قطاع فرص"
+    },
+    "recette": {
+      "label": "وصفة",
+      "article": "وصفة",
+      "pied": "وصفة طبخ"
+    },
+    "site": {
+      "label": "موقع",
+      "article": "موقعًا سياحيًا",
+      "pied": "موقع سياحي"
+    },
+    "personnalite": {
+      "label": "شخصية",
+      "article": "شخصية",
+      "pied": "شخصية معروفة"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "شارك قناة تلفزيونية",
+      "badge": "قناة"
+    },
+    "station_radio": {
+      "verbe": "شارك محطة إذاعية",
+      "badge": "محطة"
+    },
+    "emission_tele": {
+      "verbe": "شارك برنامجًا تلفزيونيًا",
+      "badge": "برنامج تلفزيوني"
+    },
+    "emission_radio": {
+      "verbe": "شارك برنامجًا إذاعيًا",
+      "badge": "برنامج إذاعي"
+    },
+    "episode_tele": {
+      "verbe": "شارك حلقة تلفزيونية",
+      "badge": "حلقة تلفزيونية"
+    },
+    "episode_radio": {
+      "verbe": "شارك حلقة إذاعية",
+      "badge": "حلقة إذاعية"
+    }
+  },
+  "territoire": {
+    "capitale": "العاصمة:",
+    "decouvrir": "اكتشاف الإقليم",
+    "voir_fiche": "عرض البطاقة"
+  }
+}

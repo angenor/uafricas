@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: foibe ara-kolontsaina afrikana sy taranaka afrikana · AfricanS",
+    "meta_description": "Fantaro ireo foibe ara-kolontsaina afrikana sy taranaka afrikana manerana izao tontolo izao. Hetsika, fandaharana ary asa ara-kolontsaina.",
+    "aide": "Inona no atao hoe Africa-culture?",
+    "intro": "Ireo foibe ara-kolontsaina afrikana sy taranaka afrikana (CCAD) dia mampisongadina ny soatoavina sy ny fomba fanao tsara iraisan'ireo vahoaka avy any Afrika na taranaka afrikana. Mandray fampirantiana, fampisehoana ary fihaonana iraisam-kolontsaina izy ireo, na any Afrika na any ivelany.",
+    "erreur_chargement": "Tsy afaka nampidirina ireo foibe ara-kolontsaina",
+    "aucune_correspondance": "Tsy misy foibe mifanaraka amin'ny fikarohanao",
+    "aucun_centre": "Mbola tsy misy foibe ara-kolontsaina",
+    "effacer_recherche": "Hamafa ny fikarohana",
+    "recherche_placeholder": "Foibe, tanàna…",
+    "statistiques": "Antontan'isa",
+    "stat_centres": "Foibe",
+    "stat_internationaux": "Iraisam-pirenena",
+    "stat_programmations": "Fandaharana"
+  },
+  "familles": {
+    "locaux": "Foibe ara-kolontsaina eo an-toerana"
+  },
+  "erreurs": {
+    "chargement_centres": "Nisy hadisoana nandritra ny fakana ireo foibe ara-kolontsaina",
+    "centre_introuvable": "Tsy hita ny foibe ara-kolontsaina",
+    "programmation_introuvable": "Tsy hita ny fandaharana",
+    "inscription": "Nisy hadisoana nandritra ny fisoratana anarana",
+    "desinscription": "Nisy hadisoana nandritra ny fanafoanana ny fisoratana anarana",
+    "reseau": "Hadisoana amin'ny tambajotra"
+  },
+  "modes": {
+    "presentiel": "Fampirantiana ifanatrehana",
+    "en_ligne": "An-tserasera",
+    "hybride": "Mifangaro"
+  },
+  "decouverte": {
+    "sous_titre": "Ireo foibe ara-kolontsaina afrikana sy taranaka afrikana",
+    "intro": "Ireo {centres} (CCAD) dia mampisongadina ny soatoavina sy ny fomba fanao tsara iraisan'ireo vahoaka avy any Afrika na taranaka afrikana. Napetraka eo ambany fandrindran'ny AfricanS araka ny tombontsoa sy ny vahoaka kendrena, misy {partout} izy ireo, ary manatanteraka ny asany an-tserasera sy ifanatrehana.",
+    "intro_centres": "foibe ara-kolontsaina afrikana sy taranaka afrikana",
+    "intro_partout": "na any Afrika na any ivelany",
+    "ce_qu_un_centre_porte": "Izay entin'ny foibe iray",
+    "deux_familles": "Karazana foibe roa",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hampamirapiratra ny kolontsaina afrikana sy taranaka afrikana, hanome lanja ny fifanekena eo amin'ny vondrom-piarahamonina, ary hampita amin'ny taranaka manaraka ny fiteny sy ny fomba fanao tsara avy amin'ny kaontinanta.",
+    "rayonnement_titre": "Fampamirapiratana ny kolontsaina",
+    "rayonnement_texte": "Hampahafantatra ny kolontsaina afrikana sy taranaka afrikana any amin'ny toerana misy ny foibe.",
+    "reseautage_titre": "Fifandraisana",
+    "reseautage_texte": "Hampifandray ny vondrom-piarahamonina eo amin'ny faritra sy eo amin'ny foko samihafa.",
+    "alliances_titre": "Fifanekena eo amin'ny foko",
+    "alliances_texte": "Hanome lanja ny fifanekena mampiray ny vahoaka, fa tsy izay mampisaraka azy.",
+    "artistes_titre": "Fampiroboroboana mpanakanto",
+    "artistes_texte": "Hampisongadina ireo mpanakanto mitondra ny fomba amam-panao kendren'ny foibe.",
+    "langues_titre": "Fampitana ny fiteny",
+    "langues_texte": "Hanamafy ny fahaizan'ny ankizy sy ny olon-dehibe amin'ny fiteny afrikana sy taranaka afrikana.",
+    "pratiques_titre": "Fomba fanao tsara",
+    "pratiques_texte": "Hampiroborobo ny fomba fanao avy any Afrika amin'ireo olana manerantany: tontolo iainana, fitantanana, fanabeazana."
+  },
+  "notifications": {
+    "titre": "Hisoratra anarana amin'ny fampandrenesana",
+    "prioritaires": "Handray ny fampandrenesana laharam-pahamehana",
+    "toutes": "Handray ny fampandrenesana rehetra"
+  },
+  "creer_programmation": {
+    "titre": "Hanampy fandaharana",
+    "selectionner_type": "Hifidy karazany",
+    "erreur_obligatoires": "Azafady, fenoy daholo ny saha tsy maintsy fenoina",
+    "titre_placeholder": "Lohatenin'ny fandaharana *",
+    "adresse_placeholder": "Adiresy *",
+    "url_couverture": "URL-n'ny sary fonony (tsy voatery)",
+    "type": "Karazany:",
+    "date_debut": "Daty sy ora fiandohana *",
+    "date_fin": "Daty sy ora fiafarana *",
+    "soumettre": "Handefa"
+  },
+  "carousel": {
+    "alt": "Kolontsaina afrikana"
+  },
+  "carte": {
+    "decouvrir": "Hijery"
+  },
+  "hero": {
+    "titre": "Foibe ara-kolontsaina afrikana sy taranaka afrikana",
+    "total": "Totaliny: {n}",
+    "intro": "Ireo foibe ara-kolontsaina afrikana sy taranaka afrikana (CCAD) dia fanavaozana nataon'ny Africans mba hampisongadina ny soatoavina sy ny fomba fanao tsara iraisan'ireo vahoaka avy any Afrika na taranaka afrikana. Napetraka eo ambany fandrindran'ny Africans ireo foibe ireo, araka ny tombontsoa sy ny vahoaka kendrena. Noho izany dia azo apetraka na amin'ny faritra ao Afrika na amin'ny faritra ivelan'i Afrika izy ireo. Ireto asa manaraka ireto no ataon'ny foibe ara-kolontsaina, an-tserasera na ifanatrehana:",
+    "activite_rayonnement": "Fampamirapiratana ny kolontsaina afrikana sy taranaka afrikana",
+    "activite_reseautage": "Fifandraisana anatin'ny faritra, ny foko, sns.",
+    "activite_alliances": "Fanomezan-danja ny fifanekena eo amin'ny foko",
+    "activite_artistes": "Fampiroboroboana mpanakanto mampisongadina ny fomba amam-panao kendrena",
+    "activite_langues": "Fanamafisana ny fahaizan'ny ankizy na ny olon-dehibe amin'ny fiteny afrikana na taranaka afrikana",
+    "activite_pratiques": "Fampiroboroboana ny fomba fanao tsara avy any Afrika amin'ireo olana manerantany (tontolo iainana, fitantanana, fanabeazana, sns.)."
+  },
+  "inscription": {
+    "titre": "Hisoratra anarana amin'ny fandaharana",
+    "erreur_nom_prenom": "Ilaina ny anarana sy ny fanampin'anarana.",
+    "erreur_champs": "Azafady, fenoy ny faritra, ny toerana onenana ary ny anaram-boninahitra.",
+    "nom": "Anarana",
+    "prenom": "Fanampin'anarana",
+    "selectionnez_territoire": "Fidio ny faritra",
+    "lieu_residence": "Toerana onenana",
+    "lieu_residence_placeholder": "Tanàna, fokontany…",
+    "titre_placeholder": "Andraikitra, asa, anaram-boninahitra…",
+    "confirmer": "Hanamafy ny fisoratana anarana"
+  },
+  "detail": {
+    "equipe": "Ekipa",
+    "a_venir": "{compte} hetsika ho avy | {compte} hetsika ho avy",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "Foibe ara-kolontsaina: Africa-culture · AfricanS",
+    "meta_description": "{nom}: tsy misy hetsika voalahatra. | {nom}: {n} hetsika voalahatra. | {nom}: {n} hetsika voalahatra.",
+    "meta_description_defaut": "Foibe ara-kolontsaina afrikana sy taranaka afrikana",
+    "centre_culturel": "Foibe ara-kolontsaina",
+    "centre": "Foibe",
+    "s_inscrire_centre": "Hisoratra anarana amin'ity foibe ity",
+    "introuvable": "Tsy hita ny foibe",
+    "retour_liste": "Hiverina amin'ny lisitra",
+    "inscription_fermee": "Mbola tsy misokatra ny fisoratana anarana amin'ny foibe.",
+    "inscription_fermee_texte": "Tsy voatahiry ny safidinao. Mandra-pahatongan'izany, azonao atao ny misoratra anarana amin'ny fandaharana tsirairay avy amin'ny takelany.",
+    "programmation": "Fandaharana",
+    "aucune_programmation": "Mbola tsy misy fandaharana",
+    "localisation": "Toerana",
+    "adresse_non_renseignee": "Tsy voalaza ny adiresy",
+    "voir_carte": "Hijery eo amin'ny sarintany"
+  },
+  "programmation": {
+    "lieu_non_precise": "Tsy voalaza ny toerana",
+    "introuvable": "Tsy hita ny fandaharana",
+    "introuvable_texte": "Tsy misy na nesorina ity fandaharana ity.",
+    "retour_centre": "Hiverina amin'ny foibe",
+    "infos_pratiques": "Fampahalalana ilaina",
+    "dates": "Daty",
+    "horaire": "Fotoana",
+    "type": "Karazany",
+    "lien_participation": "Rohy handraisana anjara",
+    "tous_centres": "Ny foibe rehetra",
+    "inscription": "Fisoratana anarana",
+    "places_restantes": "{nombre} toerana sisa amin'ny {total} | {nombre} toerana sisa amin'ny {total} | {nombre} toerana sisa amin'ny {total}",
+    "annuler_inscription": "Hanafoana ny fisoratako anarana",
+    "complet": "Feno",
+    "connectez_vous": "Midira mba hisoratana anarana amin'ity fandaharana ity.",
+    "le_centre": "Ny foibe",
+    "voir_programmation": "Hijery ny fandaharany",
+    "inscription_annulee": "Voafoana ny fisoratanao anarana.",
+    "inscription_confirmee": "Voamafy ny fisoratana anarana. Mandra-pihaona!",
+    "inscription_impossible": "Tsy afaka misoratra anarana (feno ny fandaharana na nisy hadisoana).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Fandaharana – AfricanS",
+    "meta_description_defaut": "Antsipirian'ny fandaharana ara-kolontsaina"
+  }
+}

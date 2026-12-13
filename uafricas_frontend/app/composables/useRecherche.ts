@@ -6,12 +6,14 @@ export interface ResultatRecherche {
   id: string
   titre: string
   sousTexte?: string
+  /** CLÉ de traduction de la catégorie, traduite à l'affichage. */
   categorie: string
   icone: string
   lien: string
 }
 
 export interface GroupeResultats {
+  /** CLÉ de traduction de la catégorie, traduite à l'affichage. */
   categorie: string
   icone: string
   resultats: ResultatRecherche[]
@@ -39,108 +41,108 @@ interface SourceRecherche {
   extraireResultats: (data: any) => ResultatRecherche[]
 }
 
-const definirSources = (): SourceRecherche[] => [
+const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
   {
     endpoint: '/api/evenements',
-    categorie: 'Événements',
+    categorie: 'coquille.recherche.categories.evenements',
     icone: 'fa-solid fa-calendar',
     extraireResultats: (data: any) =>
       (data.evenements || []).map((e: any) => ({
         id: e.id,
         titre: e.titre,
         sousTexte: `${e.type || ''} · ${e.pays || ''}${e.ville ? ', ' + e.ville : ''}`,
-        categorie: 'Événements',
+        categorie: 'coquille.recherche.categories.evenements',
         icone: 'fa-solid fa-calendar',
         lien: `/evenements/${e.id}`,
       })),
   },
   {
     endpoint: '/api/annonces',
-    categorie: 'Marché Africain',
+    categorie: 'coquille.recherche.categories.marche',
     icone: 'fa-solid fa-store',
     extraireResultats: (data: any) =>
       (data.annonces || []).map((a: any) => ({
         id: a.id,
         titre: a.titre,
         sousTexte: `${a.categorie || ''} · ${a.type_echange || ''} · ${a.pays || ''}`,
-        categorie: 'Marché Africain',
+        categorie: 'coquille.recherche.categories.marche',
         icone: 'fa-solid fa-store',
         lien: `/marche-africain/${a.id}`,
       })),
   },
   {
     endpoint: '/api/livres',
-    categorie: 'Bibliothèque',
+    categorie: 'coquille.recherche.categories.bibliotheque',
     icone: 'fa-solid fa-book',
     extraireResultats: (data: any) =>
       (data.livres || []).map((l: any) => ({
         id: l.id,
         titre: l.titre,
         sousTexte: `${l.type_document || ''} · ${l.info_auteur || ''}`,
-        categorie: 'Bibliothèque',
+        categorie: 'coquille.recherche.categories.bibliotheque',
         icone: 'fa-solid fa-book',
         lien: `/bibliotheque/numerique`,
       })),
   },
   {
     endpoint: '/api/experts',
-    categorie: 'Experts',
+    categorie: 'coquille.recherche.categories.experts',
     icone: 'fa-solid fa-user-tie',
     extraireResultats: (data: any) =>
       (data.experts || []).map((exp: any) => ({
         id: exp.id,
         titre: `${exp.prenom || ''} ${exp.nom || ''}`.trim(),
         sousTexte: `${exp.expertiseInfo?.domaine || ''} · ${exp.pays || ''}`,
-        categorie: 'Experts',
+        categorie: 'coquille.recherche.categories.experts',
         icone: 'fa-solid fa-user-tie',
         lien: `/experts/${exp.id}`,
       })),
   },
   {
     endpoint: '/api/projets',
-    categorie: 'Projets',
+    categorie: 'coquille.recherche.categories.projets',
     icone: 'fa-solid fa-rocket',
     extraireResultats: (data: any) =>
       (data.projets || []).map((p: any) => ({
         id: p.id,
         titre: p.titre,
         sousTexte: `${p.organisation || ''} · ${p.pays || ''}`,
-        categorie: 'Projets',
+        categorie: 'coquille.recherche.categories.projets',
         icone: 'fa-solid fa-rocket',
         lien: `/financer-projet`,
       })),
   },
   {
     endpoint: '/api/television/chaines',
-    categorie: 'Télévision',
+    categorie: 'coquille.recherche.categories.television',
     icone: 'fa-solid fa-tv',
     extraireResultats: (data: any) =>
       (data.chaines || []).map((c: any) => ({
         id: c.id,
         titre: c.nom,
         sousTexte: `${c.categorie || ''} · ${c.pays || ''}`,
-        categorie: 'Télévision',
+        categorie: 'coquille.recherche.categories.television',
         icone: 'fa-solid fa-tv',
         lien: '/medias/tele',
       })),
   },
   {
     endpoint: '/api/stations-radio',
-    categorie: 'Radios',
+    categorie: 'coquille.recherche.categories.radios',
     icone: 'fa-solid fa-radio',
     extraireResultats: (data: any) =>
       (data.stations || []).map((r: any) => ({
         id: r.id,
         titre: r.nom,
         sousTexte: `${r.genre || ''} · ${r.pays || ''}`,
-        categorie: 'Radios',
+        categorie: 'coquille.recherche.categories.radios',
         icone: 'fa-solid fa-radio',
         lien: '/medias/radios',
       })),
   },
   {
     endpoint: '/api/centres-culturels',
-    categorie: 'Centres Culturels',
+    categorie: 'coquille.recherche.categories.centres',
     icone: 'fa-solid fa-masks-theater',
     extraireResultats: (data: any) => {
       // L'endpoint peut retourner un tableau ou un objet pagine
@@ -149,7 +151,7 @@ const definirSources = (): SourceRecherche[] => [
         id: c.id,
         titre: c.nom,
         sousTexte: c.adresse || c.adress || '',
-        categorie: 'Centres Culturels',
+        categorie: 'coquille.recherche.categories.centres',
         icone: 'fa-solid fa-masks-theater',
         lien: '/africa-culture',
       }))
@@ -157,43 +159,43 @@ const definirSources = (): SourceRecherche[] => [
   },
   {
     endpoint: '/api/moocs',
-    categorie: 'Formations',
+    categorie: 'coquille.recherche.categories.formations',
     icone: 'fa-solid fa-graduation-cap',
     extraireResultats: (data: any) =>
       (data.moocs || []).map((m: any) => ({
         id: m.id,
         titre: m.titre,
         sousTexte: m.description ? m.description.substring(0, 60) + '...' : '',
-        categorie: 'Formations',
+        categorie: 'coquille.recherche.categories.formations',
         icone: 'fa-solid fa-graduation-cap',
         lien: `/universite/formations`,
       })),
   },
   {
     endpoint: '/api/sabbatiques',
-    categorie: 'Échanges Sabbatiques',
+    categorie: 'coquille.recherche.categories.sabbatiques',
     icone: 'fa-solid fa-plane',
     extraireResultats: (data: any) =>
       (data.programmes || []).map((s: any) => ({
         id: s.id,
         titre: s.titre,
         sousTexte: `${s.pays || ''}${s.ville ? ', ' + s.ville : ''}`,
-        categorie: 'Échanges Sabbatiques',
+        categorie: 'coquille.recherche.categories.sabbatiques',
         icone: 'fa-solid fa-plane',
         lien: '/echanges-sabbatiques',
       })),
   },
   {
     endpoint: '/api/fiches-pays',
-    categorie: 'Opportunités Afrique',
+    categorie: 'coquille.recherche.categories.opportunites',
     icone: 'fa-solid fa-earth-africa',
     extraireResultats: (data: any) => {
       const fiches = Array.isArray(data) ? data : (data.fiches || data.pays || [])
       return fiches.map((p: any) => ({
         id: p.id,
         titre: p.nom,
-        sousTexte: `${p.region || ''} · Capitale : ${p.capitale || ''}`,
-        categorie: 'Opportunités Afrique',
+        sousTexte: `${p.region || ''} · ${t('coquille.recherche.capitale')} ${p.capitale || ''}`,
+        categorie: 'coquille.recherche.categories.opportunites',
         icone: 'fa-solid fa-earth-africa',
         lien: `/opportunite-afrique/${p.id}`,
       }))
@@ -201,14 +203,14 @@ const definirSources = (): SourceRecherche[] => [
   },
   {
     endpoint: '/api/africantives',
-    categorie: 'Africantives',
+    categorie: 'coquille.recherche.categories.africantives',
     icone: 'fa-solid fa-lightbulb',
     extraireResultats: (data: any) =>
       (data.africantives || []).map((a: any) => ({
         id: a.id,
         titre: a.titre || a.nom,
         sousTexte: `${a.domaine || ''} · ${a.pays || ''}`,
-        categorie: 'Africantives',
+        categorie: 'coquille.recherche.categories.africantives',
         icone: 'fa-solid fa-lightbulb',
         lien: `/africantives/${a.id}`,
       })),
@@ -220,13 +222,14 @@ const definirSources = (): SourceRecherche[] => [
 export const useRecherche = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
+  const { t } = useI18n()
 
   const termeRecherche = ref('')
   const resultatsGroupes = ref<GroupeResultats[]>([])
   const enChargement = ref(false)
   const nombreTotalResultats = ref(0)
 
-  const sources = definirSources()
+  const sources = definirSources(t)
 
   // Recherches recentes (localStorage)
   const recherchesRecentes = ref<string[]>([])

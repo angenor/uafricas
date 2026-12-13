@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Jaɓ",
+    "confirmer_refus": "Tabbintin salaare",
+    "confirmer_retrait": "Ittu jaɓgol mon no jokkiiɗo ? On holletaako kadi e yimɓe fof.",
+    "groupe_ethnique": "Leñol : {nom}",
+    "recommande_par": "Hollaama e {auteur} :",
+    "refus_explication": "Sabaabu ngu ko suɓaade, ngu {pas_transmis} e neɗɗo mo hollunoo on.",
+    "refus_pas_transmis": "neldoytaake",
+    "refus_placeholder": "Sabaabu nder (suɓaade, ≤ 500 alkule)…",
+    "refus_titre": "Salo ndee hollirde",
+    "refuser": "Salo",
+    "retirer_consentement": "Ittu jaɓgol am",
+    "salle": "Suudu « {titre} »",
+    "statuts": {
+      "acceptee": "Jaɓaama : ina yiyee e yimɓe fof",
+      "en_attente": "Ina fadaa jaabawol mon",
+      "refusee": "Salaama",
+      "retiree": "Jaɓgol ittaama"
+    }
+  },
+  "accueil": {
+    "administrateurs": "alaa ardiiɗo | {n} ardiiɗo | {n} ardiiɓe",
+    "aide": "Ko honɗum woni Afrolang ?",
+    "aucun_cours_prive": "Alaa jaŋde suuɗiinde e ndee suudu.",
+    "chargement_cours_prives": "Ina loowa jaŋɗe suuɗiiɗe…",
+    "code_incorrect": "Kod moƴƴaani.",
+    "confirmer_suppression_privee": "Momtu ndee suudu suuɗiinde haa abada ? Fottaande jonta ndee timmata.",
+    "details_salle": "Cikkitte suudu",
+    "echec_modification": "Waylugol waawaaki.",
+    "echec_suppression": "Momtugol waawaaki.",
+    "erreur_reseau": "Juumre ceŋogol, eto kadi.",
+    "format_code_invalide": "Mbaadi moƴƴaani (alkule 4 haa 16, binndi/limle/{caracteres}).",
+    "intro": "Ekkitee ɗemngal Afirik maa jiyaaɓe Afirik e nder enternet, fottoɗon e haalooɓe ngal. Suudu kala ko nokku widewo uddititiiɗo ; jaŋɗe suuɗiiɗe ɗoon ina reenaa e kod mo tagɗo ɗum rokkata.",
+    "masquer_message": "Suuɗu mesaaj",
+    "meta_description": "Anndee cuuɗi Afrolang : widewo jonta ngam ekkitaade ɗemɗe Afirik. Wolof, Swahili, Lingala e goɗɗe.",
+    "moderateurs": "{n} ndeenoowo | {n} ndeenoowo | {n} ndeenooɓe",
+    "navigation_impossible": "Yaagol waawaaki",
+    "nouveau_code": "Kod sirru keso",
+    "nouveau_code_aide": "Alkule 4 haa 16 (binndi, limle maa {caracteres}).",
+    "nouveau_code_placeholder": "kodKeso!",
+    "ouverture_impossible": "Udditgol suudu mon suuɗiinde waawaaki.",
+    "page_precedente": "Hello ɓaawo",
+    "page_suivante": "Hello yeeso",
+    "pagination": "Kelle cuuɗi",
+    "privee_creee": "Suudu suuɗiinde taggaama",
+    "proposer": "Hollu suudu",
+    "recherche_placeholder": "Suudu, ɗemngal…",
+    "reinitialiser_filtres": "Fuɗɗito suɓooji",
+    "salle_fermee_admin": "Suudu uddaama e ardiiɓe",
+    "stats_cours_prives": "Jaŋɗe suuɗiiɗe",
+    "stats_sessions_en_cours": "Fottaaje jonta",
+    "titre_page": "Cuuɗi Afrolang - AfricanS",
+    "trop_tentatives": "Etaaɗe ɗuuɗii, eto kadi e hojomaaji seeɗa.",
+    "vide_filtre_texte": "Etee ɗemngal goɗngal, leydi goɗndi, maa fuɗɗitee.",
+    "vide_filtre_titre": "Alaa suudu jaaɓnde e ko on suɓii",
+    "vide_texte": "Hollee suudu adannde ngam ɗemngal ngal njiɗon wuurnude.",
+    "vide_titre": "Alaa suudu tawo"
+  },
+  "administrateurs": {
+    "infobulle": "{nom} : ardiiɗo suudu",
+    "titre": "Ardiiɓe suudu"
+  },
+  "decouverte": {
+    "compris": "Mi faamii",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Tawtoree fottaaje kaaldigal jonta, tawon jokkiiɗo ngam ɓeydaade.",
+        "titre": "Fottaaje & jokkugol"
+      },
+      "propres_salles": {
+        "texte": "Hollee suudu ngam yimɓe fof maa tagon suudu suuɗiinde reenaande e kod ngam kawtal mon.",
+        "titre": "Cuuɗi mon"
+      },
+      "ressources": {
+        "texte": "Tawee alfabet, saggitorde e dokimaaji, widewooji e jokkolli sennduɗi e nder suudu kala.",
+        "titre": "Kaɓirɗe ɗemngal kala"
+      },
+      "salles": {
+        "texte": "Tawtoree cuuɗi widewo jonta e ɗemngal kala e leydi kala ngam haaldude e haalooɓe ngal gila jibinannde.",
+        "titre": "Cuuɗi ɗemɗe jonta"
+      }
+    },
+    "intro": "Ɗemɗe Afirik e jiyaaɓe Afirik keewɗe ina majja seeɗa seeɗa, sukaaɓe keyɓe ina woɗɗitoo ɗe. {marque} ko nokku e enternet mo wallondiral mo haalooɓe gila jibinannde, ekkitotooɓe, jannginooɓe, yiylotooɓe e terɓe diaspora mottondirta ngam {mission}, kamɓe fof.",
+    "intro_mission": "ekkitaade, rokkude e daɗndude ɗee ɗemɗe",
+    "objectif_texte": "Daɗndude e wuurnude ɗemɗe Afirik, newnande kala neɗɗo ekkitaade ɗe, e semmbinde jokkondiral pinal hakkunde Afirik e diaspora mayre.",
+    "objectif_titre": "Faandaare amen",
+    "outils": {
+      "chat": "Kaaldigal jonta",
+      "reactions": "Jaabawol jonta",
+      "ressources": "Kaɓirɗe sennduɗe",
+      "tableau_blanc": "Alluwal daneewal",
+      "visio": "Widewo jonta"
+    },
+    "outils_titre": "Kaɓirɗe ɗe on njogii",
+    "que_faire": "Ko on mbaawi waɗde ɗoon",
+    "sous_titre": "Reende, rokkude e wuurnude ɗemɗe amen"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Juumre e jaɓgol",
+    "accorder_permission": "Rokkugol yamiroore waawaaki.",
+    "ajout_lien": "Juumre e ɓeydugol jokkol",
+    "ajout_video": "Juumre e ɓeydugol widewo",
+    "archivage": "Juumre e daɗndugol",
+    "chargement": "Juumre e loowgol",
+    "chargement_groupes": "Juumre e loowgol leƴƴi",
+    "chargement_ressources": "Juumre e loowgol kaɓirɗe",
+    "chargement_salles": "Juumre e loowgol cuuɗi",
+    "chargement_salles_privees": "Juumre e loowgol cuuɗi suuɗiiɗi",
+    "charger_permissions_tableau": "Loowgol yamiroore alluwal daneewal waawaaki.",
+    "code_incorrect": "Kod moƴƴaani",
+    "conflit_proposition": "Luural : suudu maa hollirde ina woodi gilla ngam ndee leñol.",
+    "couper_micro": "Taƴgol ndee mikro waawaaki.",
+    "couper_micros": "Taƴgol mikrooji waawaaki.",
+    "creation_salle_privee": "Juumre e taggol suudu suuɗiinde",
+    "creation_session": "Juumre e taggol fottaande",
+    "demarrage_livestream": "Juumre e fuɗɗugol livestream",
+    "demarrage_session": "Juumre e fuɗɗugol fottaande",
+    "echec_mise_en_evidence": "Hollitgol waawaaki.",
+    "envoi": "Juumre e neldugol",
+    "envoi_document": "Juumre e neldugol dokimaa",
+    "generation_jeton": "Juumre e taggol maande naatgol",
+    "generique": "Juumre",
+    "inconnue": "Juumre nde anndaaka",
+    "mettre_en_evidence": "Hollitgol waawaaki.",
+    "modification_code": "Juumre e waylugol kod",
+    "proposition_decidee": "Ndee hollirde ñaawaama gilla, waawaa ittaade kadi.",
+    "recommandation": "Juumre e hollirgol",
+    "refus": "Juumre e salaare",
+    "reseau": "Juumre ceŋogol",
+    "retirer_mise_en_evidence": "Ittugol hollitgol waawaaki.",
+    "retirer_moderation": "Ittugol ndeenagol waawaaki.",
+    "retirer_permission": "Ittugol yamiroore waawaaki.",
+    "retrait": "Juumre e ittugol",
+    "salle_introuvable": "Suudu tawaaka",
+    "salle_privee_archivee": "Ndee suudu suuɗiinde daɗndaama",
+    "salle_privee_existante": "Suudu suuɗiinde ina woodi gilla",
+    "salle_privee_introuvable": "Suudu suuɗiinde tawaaka",
+    "session_introuvable": "Fottaande tawaaka",
+    "soumission": "Juumre e neldugol",
+    "suppression": "Juumre e momtugol",
+    "trop_rejets": "Hollirɗe salaaɗe ɗuuɗii ko ɓooyaani. Eto kadi e balɗe seeɗa.",
+    "trop_tentatives": "Etaaɗe ɗuuɗii, mbelsee hojomaaji seeɗa",
+    "verification_code": "Juumre e tabbintingol kod"
+  },
+  "filtres": {
+    "appliquer": "Huutortin suɓooji",
+    "langues": "Ɗemɗe",
+    "resultats": "{n} suudu e {total} | {n} suudu e {total} | {n} cuuɗi e {total}",
+    "resultats_court": "Ko tawaa",
+    "resultats_filtres": "Ko tawaa suɓaaɗum",
+    "statistiques": "Limte",
+    "territoire_origine": "Leydi iwdi",
+    "territoires_origine": "Leyɗe iwdi",
+    "titre": "Suɓooji",
+    "total_salles": "Cuuɗi fof",
+    "tous_territoires": "Leyɗe fof",
+    "toutes_langues": "Ɗemɗe fof",
+    "zones": {
+      "afrique": "Afirik",
+      "hors_afrique": "Yaasi Afirik",
+      "tout": "Aduna"
+    }
+  },
+  "hero": {
+    "badge": "Ekkitee ɗemɗe Afirik jonta",
+    "salles_actives": "Cuuɗi golliiɗi",
+    "sessions_en_direct": "Fottaaje jonta",
+    "sous_titre": "Tawtoree fottaaje widewo jonta ngam ekkitaade ɗemɗe Afirik",
+    "titre": "Cuuɗi Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Naatgol yamiraaka : naatnee kod sirru gila e doggol cuuɗi suuɗiiɗi.",
+    "archivee": "Ndee suudu suuɗiinde daɗndaama.",
+    "connexion": "Ina naata e suudu suuɗiinde…",
+    "erreur_connexion": "Juumre e naatgol.",
+    "impossible_rejoindre": "Tawtagol suudu suuɗiinde waawaaki.",
+    "indisponible": "Suudu suuɗiinde woodaani",
+    "session_introuvable": "Fottaande tawaaka caggal fuɗɗugol.",
+    "titre_page": "Suudu suuɗiinde Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Kod sirru :",
+    "connexion": "Ina naata e livestream…",
+    "creer_privee_titre": "Tagu suudu suuɗiinde gila e ndee suudu yimɓe fof",
+    "echec_creation": "Taggol waawaaki, eto kadi.",
+    "impossible_demarrer": "Fuɗɗugol maa tawtagol livestream waawaaki.",
+    "indisponible": "Livestream woodaani",
+    "notez_le": "Winndee ɗum, holletaake kadi abada.",
+    "privee_creee": "Suudu suuɗiinde taggaama !",
+    "retour_salles": "Rutto e cuuɗi",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Naatii",
+    "roles": {
+      "moderateur": "Ndeenoowo",
+      "observateur": "Ndaaroowo",
+      "participant": "Tawtoraaɗo"
+    }
+  },
+  "proposer": {
+    "aucune": "Alaa hollirde tawo.",
+    "onglet_mes_propositions": "Hollirɗe am",
+    "onglet_soumettre": "Neldu",
+    "soumettre": "Neldu hollirde",
+    "sous_titre": "Ngam ɗemngal Afirik e leñol mum",
+    "statuts": {
+      "rejetees": "Salaaɗe",
+      "retirees": "Ittaaɗe",
+      "tous": "Ngonkaaji fof",
+      "validees": "Jaɓaaɗe"
+    },
+    "suivi": "Rewrugol ko mi neldii",
+    "titre": "Hollu suudu Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Haalaare ardiiɗo",
+    "confirmer_retrait": "On njiɗi ittude ndee hollirde no feewi ?",
+    "decidee_le": "Ñaawaama ñalnde {date}",
+    "retrait_en_cours": "Ina itta…",
+    "soumise_le": "Neldaama ñalnde {date}",
+    "statuts": {
+      "rejetee": "Salaama",
+      "retiree": "Ittaama",
+      "validee": "Jaɓaama"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Kod ɗemngal",
+    "code_placeholder": "Ko wayi no wo",
+    "continent_autres": "Goɗɗe",
+    "description_placeholder": "Hollee seeɗa suudu nde njiɗon…",
+    "echec": "Neldugol waawaaki. Ndaaree ko winndaa, etoɗon kadi.",
+    "examen": "Hollirde mon ndaarte e ardiiɗo platform.",
+    "groupe_aide": "Doggol ngol timmaani : si leñol mon woodaa ɗoon, suɓee « Goɗɗum » winndon innde mum.",
+    "groupe_autre": "Goɗɗum (laɓɓin)…",
+    "groupe_libre": "Innde leñol",
+    "groupe_libre_placeholder": "Ko wayi no Bassa, Sereer, Kreyol Haiti…",
+    "groupe_selectionner": "Suɓo leñol",
+    "justification": "Sabaabu",
+    "justification_placeholder": "Ko honɗum ndee suudu nafata ? Yimɓe hommbo ?",
+    "langue_placeholder": "Ko wayi no Wolof",
+    "succes": "Hollirde neldaama no moƴƴiri. Ardiiɗo jaabotoo on ko ɓooyaani.",
+    "territoire_recherche": "Yiylo leydi…",
+    "territoires_aide": "Suɓee hay leydi wootere ndi ɗemngal ngal haalaa, hay yaasi Afirik (diaspora, kreyol, ɗemɗe jiyaaɓe Afirik).",
+    "territoires_aucun": "Alaa leydi jaaɓndi e ko on yiylii.",
+    "territoires_chargement": "Ina loowa leyɗe…",
+    "territoires_selectionnes": "{n} suɓaama | {n} suɓaama | {n} suɓaama",
+    "titre_placeholder": "Ko wayi no Ekkitoren wolof kamɓe fof"
+  },
+  "redirection": {
+    "ouverture_livestream": "Ina uddita livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Wallit",
+    "description": "Sifaa (suɓaade)",
+    "fichier": "Fiilde (PDF, DOC, DOCX, ODT, 20 Mo ɓuri ɗuuɗude)",
+    "fichier_trop_gros": "Fiilde ndee ɓurii 20 Mo.",
+    "membre_id": "ID terɗo hollaaɗo (UUID)",
+    "membre_recherche_a_venir": "Yiylagol huutorɓe, ina wara e yamre garoore.",
+    "motif": "Sabaabu hollirgol (≥ alkule 20)",
+    "motif_compteur": "{n}/2000 (min 20)",
+    "titre": "Wallit kaɓirgal",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "URL ina foti fuɗɗorde e https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube moƴƴaani"
+  },
+  "ressources": {
+    "confirmer_suppression": "Momtu « {titre} » haa abada ?",
+    "filtres": {
+      "accompagnateurs": "Jokkiiɓe",
+      "documents": "Dokimaaji",
+      "liens": "Jokkolli",
+      "videos": "Widewooji"
+    },
+    "panneau": {
+      "acces_prive_requis": "Naatgol e suudu suuɗiinde ina waɗi.",
+      "ajouter": "Ɓeydu kaɓirgal",
+      "aucune": "Alaa kaɓirgal wallitaangal tawo.",
+      "connexion_requise": "Naatee ngam wallitde.",
+      "salle_gelee": "Suudu darnaama e ardiiɓe, wallitgol darnaama.",
+      "sous_titre": "Saggitorde, alfabet, konnguɗi, ɗemngal sowte, jaŋɗe, widewooji, e goɗɗe.",
+      "titre": "Kaɓirɗe nafooje ngam ekkitaade ɗemngal ngal, ɓeydaaɗe e renndo."
+    },
+    "statuts": {
+      "acceptee": "Jaɓaama",
+      "refusee": "Salaama",
+      "retiree": "Ittaama"
+    },
+    "taille": {
+      "ko": "{n} Ko",
+      "mo": "{n} Mo",
+      "octets": "{n} o"
+    },
+    "types": {
+      "accompagnateur": "Jokkiiɗo",
+      "document": "Dokimaa",
+      "lien": "Jokkol",
+      "ressource": "Kaɓirgal",
+      "video": "Widewo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} golliiɗo | {n} golliiɗo | {n} golliiɗi",
+    "canal_prive": "Kanaal suuɗiiɗo ({n})",
+    "cours": "{n} jaŋde",
+    "desactivee": "Suudu darnaama e ardiiɓe",
+    "description_defaut": "Suudu widewo ngam ekkitaade ɗemɗe",
+    "en_direct": "{n} jonta",
+    "territoire_origine_aria": "Leydi iwdi : {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Darnaama e ardiiɓe"
+  },
+  "salle_infos": {
+    "alphabet": "Alfabet",
+    "code_langue": "Kod ɗemngal",
+    "consulter": "Ndaar",
+    "cours_prives": "alaa jaŋde suuɗiinde | {n} jaŋde suuɗiinde | {n} jaŋɗe suuɗiiɗe",
+    "demarrer": "Fuɗɗo",
+    "dictionnaire": "Saggitorde",
+    "fermee_admin": "Suudu uddaama e ardiiɓe.",
+    "groupe_ethnique": "Leñol",
+    "langue_cible": "Ɗemngal ekkitaangal",
+    "live_en_cours": "Jonta ina yaha",
+    "moderateurs_attitres": "alaa ndeenoowo jamaaɗo | {n} ndeenoowo jamaaɗo | {n} ndeenooɓe jamaaɓe",
+    "non_demarree": "Fuɗɗaaki",
+    "salle": "Suudu",
+    "salle_fermee": "Suudu uddaama",
+    "suivre_live": "Ndaar jonta"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Tagɗo anndaaka",
+    "connexion": "Ina naata…",
+    "modifier_code": "Waylu kod sirru",
+    "ouvrir": "Uddit suudu am suuɗiinde",
+    "protegee": "Reenaama e kod sirru",
+    "supprimer": "Momtu suudu am suuɗiinde",
+    "vous": "On"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Alkule 4 haa 16 (binndi, limle maa {caracteres}). Winndee ɗum no moƴƴiri : holletaake kadi abada.",
+    "code_libelle": "Kod sirru",
+    "creation": "Ina tagga…",
+    "creer": "Tagu suudu suuɗiinde",
+    "description_placeholder": "Ngam hommbo ndee suudu, ndey fottetee…",
+    "erreur_code": "Kod sirru ina foti heɓde alkule 4 haa 16 (binndi, limle maa {caracteres}).",
+    "erreur_description": "Sifaa waawaa ɓurde alkule 1000.",
+    "erreur_existante": "On njogii gilla suudu suuɗiinde ngam ndee suudu yimɓe fof.",
+    "erreur_titre": "Tiitoonde ina foti heɓde hakkunde alkule 5 e 350.",
+    "sous_titre": "Nokku mo on tagi, naatetee e kod sirru.",
+    "succes": "Suudu suuɗiinde taggaama no moƴƴiri !",
+    "titre": "Tagu suudu am suuɗiinde",
+    "titre_aide": "Hakkunde alkule 5 e 350.",
+    "titre_libelle": "Tiitoonde suudu",
+    "titre_placeholder": "Ko wayi no : Kawtal am Wolof kikiiɗe"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Kod sirru *",
+    "code_placeholder": "Naatnu kod",
+    "code_requis": "Naatnee kod sirru.",
+    "explication": "Ndee suudu ina reenaa e kod sirru, mo neɗɗo yeeyotooɗo nde rokkata.",
+    "titre": "Tawto suudu suuɗiinde",
+    "verification": "Ina tabbintina…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Ɓeydaama e {nom}",
+    "ajouter_fichier": "+ Fiilde",
+    "ajouter_lien": "+ Jokkol yaasi",
+    "aucune": "Alaa kaɓirgal tawo.",
+    "confirmer_suppression": "Momtu ngal kaɓirgal ?",
+    "echec_envoi": "Neldugol waawaaki (mbaadi/mawnugol/yamiroore)",
+    "echec_soumission": "Neldugol waawaaki (URL moƴƴaani ?)",
+    "etats": {
+      "en_attente_validation": "Ina fadaa jaɓgol",
+      "publiee": "Bayyinaama",
+      "refusee": "Salaama"
+    },
+    "fichier": "Fiilde",
+    "fichier_aide": "Fiilde (PDF, foto, sowte, widewo, 50 Mo ɓuri ɗuuɗude)",
+    "lien_validation": "Jokkol ngol bayyinte caggal nde ndeenoowo jaɓi ngol.",
+    "modale_fichier": "Ɓeydu fiilde",
+    "modale_lien": "Neldu jokkol yaasi",
+    "titre": "Kaɓirɗe",
+    "titre_fichier_requis": "Tiitoonde e fiilde ina njaɓɓi",
+    "titre_url_requis": "Tiitoonde e URL ina njaɓɓi"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Alaa haalaare : fuɗɗee kaaldigal.",
+      "chargement": "Ina loowa haalaaji…",
+      "envoi_impossible": "Neldugol waawaaki, ndaaree ceŋogol mon etoɗon kadi.",
+      "envoyer": "Neldu haalaare",
+      "envoyer_aide": "Neldu (Entrée) : Maj+Entrée ngam yahde e gonngol keso",
+      "fermer": "Uddu haalaaji",
+      "nouveaux": "alaa mesaaj keso | {n} mesaaj keso | {n} mesaajiiji keyi",
+      "placeholder": "Winndu haalaare…"
+    },
+    "controles": {
+      "activer_camera": "Uddit kamera",
+      "activer_micro": "Uddit mikro",
+      "couper_camera": "Uddu kamera",
+      "couper_micro": "Taƴ mikro",
+      "partager_ecran": "Senndu ekran",
+      "tableau_blanc": "Alluwal daneewal"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · alkule sappo ɓuri famɗude",
+      "en_cours": "Ina udda…",
+      "explication": "Fottaande ndee dartoto jooni jooni ngam tawtoraaɓe fof. Sabaabu ngu reentoto, neldee kawtal ndeenoowal.",
+      "fermer": "Uddu fottaande",
+      "motif": "Sabaabu udditgol *",
+      "motif_placeholder": "Sifee ko waɗi uddugol.",
+      "sous_titre": "Ndee ñaawoore ina winndaa, tintina",
+      "titre": "Uddu fottaande sabu bonannde"
+    },
+    "grille": {
+      "attente": "Ina fadaa tawtoraaɓe…",
+      "en_train_de_parler": "Ina haala",
+      "en_vedette": "Hollitaaɗo"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Alaa tawtoraaɗo yamiraaɗo.",
+      "aucun_micro_ouvert": "Alaa mikro uddititiiɗo.",
+      "ce_participant": "oo tawtoraaɗo",
+      "ce_participant_majuscule": "Oo tawtoraaɗo",
+      "couper": "Taƴ",
+      "couper_micro_de": "Taƴ mikro {nom}",
+      "desactiver": "Daru",
+      "erreurs": {
+        "attribution": "Juumre e rokkugol.",
+        "deja_moderateur": "Huutorɗo oo ko ndeenoowo fottaande gilla.",
+        "echec_coupure": "Taƴgol waawaaki.",
+        "echec_coupure_generale": "Taƴgol fof waawaaki.",
+        "echec_nomination": "Innditagol waawaaki.",
+        "echec_operation": "Golle ɗee waawaaki.",
+        "echec_retrait": "Ittugol waawaaki.",
+        "irrevocable": "Ndee golle iwii e suudu : waawaa ittaade gila e fottaande.",
+        "moderateur_requis": "Ndeenoowo fottaande ina waɗi.",
+        "participant_absent": "Tawtoraaɗo oo woodaani kadi e fottaande.",
+        "permission_moderateur": "Ndee yamiroore waawaa ittaade ndeenoowo.",
+        "rang_insuffisant_micro": "Daraja famɗii ngam taƴde ndee mikro.",
+        "reserve_admins": "Ko ngam ardiiɓe tan.",
+        "spotlight_prive": "Spotlight woodaani e fottaande suuɗiinde."
+      },
+      "fermer": "Uddu alluwal",
+      "mettre_en_evidence": "Hollit",
+      "micro_coupe": "Mikro taƴaama",
+      "micros": "Mikrooji",
+      "micros_coupes": "alaa mikro taƴaaɗo. | {n} mikro taƴaama. | {n} mikrooji taƴaama.",
+      "mise_en_evidence": "Hollitgol",
+      "moderateurs_session": "Ndeenooɓe fottaande",
+      "niveaux": {
+        "admin_plateforme": "Ardiiɗo platform",
+        "admin_salle": "Ardiiɗo suudu",
+        "aucun": "Wonaa ndeenoowo",
+        "createur_salle_privee": "Tagɗo suudu",
+        "demarreur": "Fuɗɗiiɗo",
+        "moderateur_attitre": "Ndeenoowo jamaaɗo",
+        "promu_session": "Innditaaɗo e fottaande"
+      },
+      "nommer": "Inndit",
+      "nommer_titre": "Inndit {nom} ndeenoowo fottaande",
+      "panneau_aria": "Alluwal ndeenagol fottaande",
+      "pas_de_micro_ouvert": "{nom} udditaano mikro.",
+      "permissions_aide": "Ndeenooɓe ina mbinnda tan : tawtoraaɓe woɗɓe tan woni ɗoo.",
+      "permissions_tableau": "Yamiroore alluwal daneewal",
+      "rang_insuffisant": "Daraja famɗii",
+      "retirer_titre": "Ittu ndeenagol rokkaangol e fottaande",
+      "titre": "Ndeenagol fottaande",
+      "tout_couper": "Taƴ fof",
+      "tout_couper_titre": "Taƴa mikro tawtoraaɓe fof, si wonaa ndeenooɓe",
+      "utiliser_bouton_micro": "Huutoree butoŋ mikro mon",
+      "vous_etes": "On ngoni {niveau} ngam ndee fottaande."
+    },
+    "passation": {
+      "attente": "Ɗaɓɓitannde ndeenagol neldaama e fuɗɗiiɗo. Ɓamtagol ina waɗoo e hoore mum e {minuteur}.",
+      "moderateur_designe_anonyme": "Ndeenoowo suɓaaɗo",
+      "question": "{nom}, ndeenoowo suɓaaɗo, naatii jooni. On njiɗi rokkude mo ndeenagol ?",
+      "sans_reponse": "Si alaa jaabawol, rokkete mo e {minuteur}.",
+      "titre": "Rokkugol ndeenagol",
+      "transmettre": "Rokku jooni"
+    },
+    "reactions": {
+      "envoyer": "Neldu jaabawol",
+      "reagir_avec": "Jaabo e {emoji}"
+    },
+    "salle": {
+      "cette_salle": "ndee suudu",
+      "commentaires_aria": "Uddit nokku haalaaji",
+      "commentaires_titre": "Haalan jonta e tawtoraaɓe",
+      "connexion_perdue": "Ceŋogol majjii",
+      "deja_signale": "On habrii ndee suudu gilla",
+      "en_direct": "JONTA",
+      "fermer_abus_aria": "Uddu fottaande sabu bonannde, daran suudu",
+      "fermer_abus_titre": "Uddu sabu bonannde (darnata suudu)",
+      "fermer_salle": "Uddu suudu",
+      "micro_coupe": "Ndeenoowo taƴii mikro mon. On mbaawi udditde ɗum kadi.",
+      "moderation": "Ndeenagol",
+      "moderation_aria": "Uddit alluwal ndeenagol",
+      "moderation_titre": "Yamiroore alluwal daneewal & hollitgol",
+      "participants_aria": "Hollu tawtoraaɓe",
+      "reconnexion": "Ina naata kadi…",
+      "redimensionner": "Daasu ngam waylude mawnugol alluwal daneewal",
+      "ressources_aria": "Uddit alluwal kaɓirɗe wallitaaɗe",
+      "ressources_contribuees": "Kaɓirɗe wallitaaɗe",
+      "ressources_titre": "Senndu dokimaa, widewo YouTube, jokkol maa hollu jokkiiɗo",
+      "revenir": "Rutto e suudu",
+      "signalement_deja": "On habrii ndee suudu gilla.",
+      "signalement_merci": "A jaaraama, habrugol mon jaɓaama.",
+      "signaler_titre": "Habru bonannde e ndee suudu",
+      "titre_defaut": "Fottaande Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Alaa tawtoraaɗo",
+      "participants": "Tawtoraaɓe ({n})",
+      "session": "Fottaande {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Laɓɓin fof",
+      "fermer": "Uddu alluwal daneewal",
+      "image_refusee": "Foto salaama : mbaadi jaɓaaɗi JPEG/PNG, 2 Mo ɓuri ɗuuɗude.",
+      "lecture_seule": "Jangugol tan",
+      "recadrer": "Fawitu",
+      "recadrer_titre": "Fawitu ngam yiyde ko woni ɗoon fof"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Senndugol ekran"
+    },
+    "vous_parentheses": "(on)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Firtaama",
+      "en_cours": "Jonta",
+      "planifiee": "Feewnaama",
+      "terminee": "Timmii"
+    },
+    "live": "JONTA",
+    "max_participants": "Tawtoraaɓe {n} ɓuri ɗuuɗude",
+    "pic_participants": "Ɓurngo : tawtoraaɓe {n}",
+    "rejoindre": "Tawto fottaande",
+    "sans_titre": "Fottaande alaa tiitoonde",
+    "voir_details": "Ndaar cikkitte",
+    "voir_resume": "Ndaar ɓeyngu"
+  },
+  "sessions": {
+    "aucune": "Alaa fottaande tawo"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Goɗɗum",
+      "contenu_inapproprie": "Ko haanaani maa ko hulɓinii",
+      "harcelement": "Tampingol maa hulɓingol",
+      "hors_sujet": "Yaasi haala (alaa e ɗemngal)",
+      "propos_haineux": "Konngi añgu maa ceerndugol",
+      "spam": "Spam / jeeyngol"
+    },
+    "texte": "Ina on habra {libelle} e kawtal ndeenoowal.",
+    "titre": "Habru ndee suudu"
+  },
+  "stats": {
+    "canal_prive": "Kanaal suuɗiiɗo",
+    "participants": "Tawtoraaɓe",
+    "salles": "Cuuɗi",
+    "terminees": "Timmii"
+  }
+}

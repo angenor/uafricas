@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "O diretório das competências africanas e afrodescendentes",
+    "aide": "O que é a Diapertise?",
+    "reinitialiser_filtres": "Repor os filtros",
+    "voir_profil": "Ver o perfil",
+    "contacter": "Contactar",
+    "annees_experience": "{n} ano de experiência | {n} ano de experiência | {n} anos de experiência",
+    "toutes_specialites": "Todas as especialidades",
+    "tous_territoires": "Todos os territórios",
+    "specialite": "Especialidade",
+    "situation_professionnelle": "Situação profissional",
+    "peu_importe": "Indiferente"
+  },
+  "index": {
+    "titre_page": "Diapertise: o diretório das competências africanas | AfricanS",
+    "description_page": "Encontre os melhores especialistas africanos e afrodescendentes em todas as áreas",
+    "faire_connaitre": "Dar a conhecer a minha especialidade",
+    "rechercher_expert": "Procurar um(a) especialista",
+    "recherche_placeholder": "Nome, área, palavra-chave…",
+    "sur_mesure": "À medida",
+    "total": "nenhum especialista | {n} especialista | {n} especialistas",
+    "trier_par": "Ordenar por",
+    "tri": {
+      "recent": "Os mais recentes",
+      "experience": "Os mais experientes",
+      "rating": "Os mais bem avaliados"
+    },
+    "page_precedente": "Página anterior",
+    "page_suivante": "Página seguinte",
+    "aucun_titre": "Nenhum(a) especialista encontrado(a)",
+    "aucun_texte": "Experimente alterar os critérios de pesquisa ou explore outras áreas de especialidade."
+  },
+  "categories": {
+    "tout": "Tudo",
+    "agriculture": "Agricultura",
+    "informatique": "Informática",
+    "electronique": "Eletrónica",
+    "immobilier": "Imobiliário",
+    "mecanique": "Mecânica",
+    "sante": "Saúde",
+    "education": "Educação",
+    "finance": "Finanças"
+  },
+  "profils": {
+    "tous": "Todos os perfis",
+    "recherche_emploi": "À procura de emprego",
+    "en_emploi": "Empregado",
+    "consultance": "Consultor",
+    "volontariat_expertise": "Voluntariado (partilha de competências)",
+    "recherche_nouvelles_opportunites": "Empregado, mas à procura de novas oportunidades"
+  },
+  "objectifs": {
+    "reseautage": "Networking",
+    "consultance": "Consultoria",
+    "recherche_emploi": "Procura de emprego",
+    "offre_services_court_terme": "Oferta de serviços de curto prazo",
+    "travail_vacances": "Trabalho de férias (Sabbafrica)",
+    "volontariat": "Voluntariado",
+    "benevolat": "Trabalho benévolo"
+  },
+  "carte_fil": {
+    "rejoint": "Aderiu {quand}",
+    "bandeau": "Nova especialidade disponível na Diapertise",
+    "action": "disponibiliza a sua especialidade"
+  },
+  "carte": {
+    "expert_defaut": "Especialista",
+    "photo_de": "Fotografia de {nom}"
+  },
+  "decouverte": {
+    "intro": "Em todo o mundo, africanas e africanos, no continente como nas diásporas, detêm saberes preciosos. {marque} reúne-os num só lugar para os tornar {visibles}, ao serviço do desenvolvimento do continente.",
+    "intro_visibles": "visíveis e fáceis de contactar",
+    "ce_que_vous_pouvez": "O que pode fazer aqui",
+    "outils_titre": "As ferramentas à sua disposição",
+    "objectif_titre": "O nosso objetivo",
+    "objectif_texte": "Mobilizar a riqueza dos talentos da diáspora, reforçar as competências técnicas, científicas e de gestão em África e fazer circular os saberes e as boas práticas.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Um diretório mundial",
+        "texte": "Descubra especialistas e profissionais africanos e afrodescendentes, onde quer que estejam."
+      },
+      "recherche": {
+        "titre": "Uma pesquisa à medida",
+        "texte": "Filtre por área, território ou situação profissional e refine segundo os seus critérios."
+      },
+      "contact": {
+        "titre": "Um contacto direto",
+        "texte": "Consulte a ficha de um especialista e contacte-o diretamente."
+      },
+      "proposer": {
+        "titre": "Proponha a sua especialidade",
+        "texte": "Apresente a sua candidatura e o seu CV para integrar o diretório de especialistas."
+      }
+    },
+    "outils": {
+      "base": "Base de dados de especialistas",
+      "multicritere": "Pesquisa multicritério",
+      "fiches": "Fichas detalhadas",
+      "candidature": "Candidatura online",
+      "notation": "Avaliação e recomendações"
+    }
+  },
+  "filtres": {
+    "titre": "Filtros",
+    "zone": {
+      "tout": "Mundial",
+      "afrique": "África",
+      "hors_afrique": "Fora de África"
+    },
+    "tous_territoires_afrique": "Todos os territórios de África",
+    "tous_territoires_hors_afrique": "Todos os territórios fora de África",
+    "zone_titre": "Zona",
+    "situation": "Situação"
+  },
+  "hero": {
+    "titre": "Mobilizar competências de ponta",
+    "sous_titre": "Ligue-se aos melhores especialistas africanos e afrodescendentes",
+    "texte": "Valorizar num só lugar as competências africanas e afrodescendentes e incentivar as empresas em África a recorrer aos recursos pertinentes no continente e além dele.",
+    "en_savoir_plus": "Saber mais sobre a Diapertise",
+    "recherche_placeholder": "Procurar um(a) especialista, uma competência…",
+    "stat_experts": "Especialistas",
+    "stat_domaines": "Áreas",
+    "stat_territoires": "Territórios"
+  },
+  "notation": {
+    "erreur": "Não foi possível guardar a avaliação",
+    "titre": "Avaliação",
+    "moyenne": "{note}/5",
+    "avis": "nenhuma opinião | {n} opinião | {n} opiniões",
+    "votre_note": "A sua avaliação",
+    "notez": "Avalie este especialista",
+    "donner_note": "Dar a nota de {n} em 5",
+    "connexion": "Inicie sessão para avaliar este especialista."
+  },
+  "sur_mesure": {
+    "titre": "Encontrar um(a) especialista à medida",
+    "sous_titre": "Refine os seus critérios passo a passo para identificar o perfil ideal",
+    "compteur": "{nombre} especialista corresponde aos seus critérios | {nombre} especialista corresponde aos seus critérios | {nombre} especialistas correspondem aos seus critérios",
+    "domaine": {
+      "titre": "Área de especialidade",
+      "sous_titre": "Em que área procura um(a) especialista?"
+    },
+    "territoire": {
+      "sous_titre": "Em que território pretende encontrar este(a) especialista?"
+    },
+    "situation": {
+      "sous_titre": "Que disponibilidade procura?"
+    },
+    "recherche": {
+      "titre": "Palavra-chave (opcional)",
+      "sous_titre": "Uma competência precisa, um nome, um setor…",
+      "placeholder": "Ex.: energia solar, direito comercial…"
+    },
+    "aucun": "Nenhum",
+    "rechercher_territoire": "Procurar um território…",
+    "aucun_territoire": "Nenhum território corresponde a «{terme}».",
+    "passer": "Saltar",
+    "reinitialiser_criteres": "Repor os critérios",
+    "voir_resultats": "Ver {n} resultado | Ver {n} resultado | Ver {n} resultados",
+    "voir_tous": "Ver todos os especialistas"
+  },
+  "presentation": {
+    "sous_titre": "Os talentos africanos, reunidos e fáceis de contactar",
+    "compris": "Compreendi"
+  },
+  "devenir": {
+    "titre": "Contribuir com a minha especialidade",
+    "titre_page": "Contribuir com a minha especialidade | AfricanS",
+    "sous_titre": "Complete o seu perfil e apresente a sua especialidade. O seu pedido será analisado por um administrador antes da publicação.",
+    "ma_candidature": "A minha candidatura",
+    "etape_sur": "Passo {n} de {total}",
+    "succes": {
+      "titre": "Pedido enviado",
+      "texte": "Será analisado por um administrador. Será informado da decisão."
+    },
+    "voir_expertises": "Ver as especialidades",
+    "mon_profil": "O meu perfil",
+    "active": {
+      "deja_expert": "Já é especialista",
+      "en_examen": "Pedido em análise",
+      "publiee": "A sua especialidade está publicada no diretório.",
+      "a_examiner": "Um administrador ainda tem de o analisar. Será informado da decisão."
+    },
+    "refusee": {
+      "titre": "O seu pedido anterior foi recusado.",
+      "texte": "Pode corrigi-lo e submetê-lo novamente."
+    },
+    "etapes_aria": "Passos da candidatura",
+    "changer_photo": "Alterar a fotografia",
+    "photo_aide": "JPEG ou PNG, formato quadrado recomendado.",
+    "champs": {
+      "fonction": "Função *",
+      "fonction_placeholder": "Ex.: engenheira de software, médico, agrónomo…",
+      "territoire": "Território de residência *",
+      "domaine": "Área de especialidade *",
+      "domaine_autre": "Especifique a sua área *",
+      "domaine_autre_placeholder": "A sua área de especialidade",
+      "specialites": "Especialidades (opcionais)",
+      "specialites_aide": "Subáreas ou competências precisas. Quinze no máximo.",
+      "specialites_placeholder": "Ex.: desenvolvimento web, cardiologia…",
+      "biographie": "Biografia *",
+      "biographie_placeholder": "O seu percurso, o que sabe fazer, o que procura transmitir.",
+      "biographie_aide": "Entre 10 e 5 000 caracteres.",
+      "annees": "Anos de experiência *",
+      "situations": "Situação(ões) profissional(is) *",
+      "objectifs": "Objetivos atuais (opcionais)",
+      "realisations": "Realizações (opcionais)",
+      "realisations_placeholder": "Uma realização marcante",
+      "portfolio": "Portefólio / sítio web (opcional)",
+      "linkedin": "Perfil LinkedIn (opcional)",
+      "cv": "CV (opcional, PDF)",
+      "choisir_fichier": "Escolher um ficheiro",
+      "aucun_fichier": "Nenhum ficheiro selecionado",
+      "cv_aide": "Apenas PDF, 10 MB no máximo."
+    },
+    "retirer": "Retirar {nom}",
+    "retirer_realisation": "Retirar a realização {n}",
+    "envoi_en_cours": "A enviar…",
+    "soumettre": "Submeter o meu pedido",
+    "progression": "Progresso",
+    "bon_a_savoir": {
+      "titre": "É bom saber",
+      "examen": "O seu pedido é analisado por um administrador antes da publicação.",
+      "profil": "A função, o território e a fotografia também atualizam o seu perfil.",
+      "saisie": "Os dados introduzidos não são guardados se sair da página."
+    },
+    "etapes": {
+      "profil": "O meu perfil",
+      "expertise": "A minha especialidade",
+      "parcours": "O meu percurso",
+      "references": "As minhas referências"
+    },
+    "erreurs": {
+      "cv_pdf": "O CV deve ser um ficheiro PDF.",
+      "cv_taille": "O CV não deve exceder 10 MB.",
+      "fonction": "A sua função é obrigatória.",
+      "territoire": "Selecione o seu território de residência.",
+      "domaine": "Escolha uma área de especialidade.",
+      "domaine_autre": "Especifique a sua área de especialidade.",
+      "domaine_autre_longueur": "A especificação não deve exceder 120 caracteres.",
+      "biographie_courte": "A biografia deve ter pelo menos 10 caracteres.",
+      "biographie_longue": "A biografia não deve exceder 5000 caracteres.",
+      "annees": "O número de anos deve ser positivo.",
+      "situations": "Selecione pelo menos uma situação profissional.",
+      "portfolio": "A ligação deve começar por http:// ou https://",
+      "linkedin": "Indique um URL LinkedIn válido (https://www.linkedin.com/…).",
+      "corriger": "Corrija os campos indicados.",
+      "non_enregistree": "Não foi possível guardar o pedido.",
+      "soumission": "Ocorreu um erro durante a submissão."
+    }
+  }
+}

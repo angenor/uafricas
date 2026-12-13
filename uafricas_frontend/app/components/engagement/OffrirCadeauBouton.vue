@@ -35,6 +35,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{ (e: 'offert', points: number): void }>()
 
+const { t } = useI18n()
 const userStore = useUserStore()
 const ouvert = ref(false)
 
@@ -87,7 +88,7 @@ const onOffert = (points: number) => {
       @click="ouvert = true"
     >
       <font-awesome-icon icon="fa-solid fa-gift" />
-      Offrir un cadeau
+      {{ t('engagement.offrir.bouton') }}
     </button>
 
     <EngagementOffrirCadeauModal

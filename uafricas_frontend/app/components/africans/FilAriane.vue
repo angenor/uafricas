@@ -18,7 +18,7 @@
     </div>
 
     <div v-if="$slots.centre" class="mx-auto"><slot name="centre" /></div>
-    <div v-if="$slots.action" class="ml-auto"><slot name="action" /></div>
+    <div v-if="$slots.action" class="ms-auto"><slot name="action" /></div>
   </div>
   <hr class="border-af-bordure" />
 </template>

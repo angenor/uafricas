@@ -26,6 +26,11 @@ const {
   chargerSegments, creerSegment, modifierSegment, supprimerSegment,
   enregistrerTimingsMot, supprimerTimingsMot,
 } = useVidafricaContribution()
+const { t, te } = useI18n()
+
+/** Libellé traduit d'une langue de sous-titre, repli sur la table du mock puis le code. */
+const libelleLangue = (code: string): string =>
+  te(`vidafrica.langues.${code}`) ? t(`vidafrica.langues.${code}`) : (LANGUES_LABELS[code] || code)
 
 // ── État ────────────────────────────────────────────────────
 const pistes = ref<PisteSousTitre[]>([])
@@ -52,7 +57,7 @@ const tapToMarkSegment = ref<SegmentSousTitre | null>(null)
 const languesDisponibles = computed(() =>
   Object.entries(LANGUES_LABELS)
     .filter(([code]) => !languesPrises.value.includes(code))
-    .map(([code, label]) => ({ code, label })),
+    .map(([code]) => ({ code, label: libelleLangue(code) })),
 )
 
 // Repère de reprise du mode direct = fin du dernier segment existant (contiguïté).
@@ -66,9 +71,9 @@ const curseurDepart = computed(() =>
 const pisteEditable = computed(() => !!pisteSelectionnee.value && pisteSelectionnee.value.etat !== 'masque')
 
 const labelEtat = (etat?: string): string => {
-  if (etat === 'publie') return 'Publiée'
-  if (etat === 'masque') return 'Masquée'
-  return 'En attente de validation'
+  if (etat === 'publie') return t('vidafrica.contribuer.etats.publie')
+  if (etat === 'masque') return t('vidafrica.contribuer.etats.masque')
+  return t('vidafrica.contribuer.etats.en_attente')
 }
 
 // ── Chargement ──────────────────────────────────────────────
@@ -85,7 +90,7 @@ const charger = async () => {
       if (!maj) segments.value = []
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur de chargement'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.chargement')
   } finally {
     chargement.value = false
   }
@@ -104,7 +109,7 @@ const selectionnerPiste = async (piste: PisteSousTitre) => {
   try {
     segments.value = await chargerSegments(piste.id)
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.generique')
   } finally {
     segmentLoading.value = false
   }
@@ -118,7 +123,7 @@ const onSegmentDirectCree = async () => {
     await charger()
     emit('piste-modifiee')
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur de rafraîchissement'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.rafraichissement')
   }
 }
 
@@ -133,14 +138,14 @@ const ajouterPiste = async () => {
     await charger()
     emit('piste-modifiee')
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.generique')
   } finally {
     pisteLoading.value = false
   }
 }
 
 const supprimerPisteAction = async (pisteId: string) => {
-  if (!confirm('Supprimer cette piste de sous-titres ?')) return
+  if (!confirm(t('vidafrica.contribuer.confirmer_suppression_piste'))) return
   try {
     await supprimerPiste(pisteId)
     if (pisteSelectionnee.value?.id === pisteId) {
@@ -150,7 +155,7 @@ const supprimerPisteAction = async (pisteId: string) => {
     await charger()
     emit('piste-modifiee')
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.generique')
   }
 }
 
@@ -158,11 +163,11 @@ const supprimerPisteAction = async (pisteId: string) => {
 const ajouterSegment = async () => {
   if (!pisteSelectionnee.value || !nouveauSegment.texte.trim()) return
   if (nouveauSegment.debut_ms >= nouveauSegment.fin_ms) {
-    erreur.value = 'Le début doit être inférieur à la fin'
+    erreur.value = t('vidafrica.contribuer.erreurs.debut_fin')
     return
   }
   if (chevaucheExistant(nouveauSegment.debut_ms, nouveauSegment.fin_ms)) {
-    erreur.value = 'Ce segment chevauche un segment existant.'
+    erreur.value = t('vidafrica.contribuer.erreurs.chevauchement_existant')
     return
   }
   segmentLoading.value = true
@@ -180,7 +185,7 @@ const ajouterSegment = async () => {
     segments.value = await chargerSegments(pisteSelectionnee.value.id)
     await charger()
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.generique')
   } finally {
     segmentLoading.value = false
   }
@@ -211,11 +216,11 @@ const debutEdition = (seg: SegmentSousTitre) => {
 const sauvegarderSegment = async () => {
   if (!segmentEdite.value || !pisteSelectionnee.value) return
   if (segmentEditeData.debut_ms >= segmentEditeData.fin_ms) {
-    erreur.value = 'Le début doit être inférieur à la fin'
+    erreur.value = t('vidafrica.contribuer.erreurs.debut_fin')
     return
   }
   if (chevaucheExistant(segmentEditeData.debut_ms, segmentEditeData.fin_ms, segmentEdite.value)) {
-    erreur.value = 'Ce segment chevauche un autre segment.'
+    erreur.value = t('vidafrica.contribuer.erreurs.chevauchement_autre')
     return
   }
   erreur.value = ''
@@ -229,14 +234,14 @@ const sauvegarderSegment = async () => {
     segmentEdite.value = null
     segments.value = await chargerSegments(pisteSelectionnee.value.id)
   } catch (e: any) {
-    erreur.value = e?.data?.error || e?.message || 'Erreur'
+    erreur.value = e?.data?.error || e?.message || t('vidafrica.contribuer.erreurs.generique')
   } finally {
     segmentLoading.value = false
   }
 }
 
 const supprimerSegmentAction = async (segId: string) => {
-  if (!confirm('Supprimer ce segment ?') || !pisteSelectionnee.value) return
+  if (!confirm(t('vidafrica.contribuer.confirmer_suppression_segment')) || !pisteSelectionnee.value) return
   await supprimerSegment(segId)
   segments.value = await chargerSegments(pisteSelectionnee.value.id)
   await charger()
@@ -258,7 +263,7 @@ const onTimingsEnregistres = async (timings: TimingMot[]) => {
 }
 
 const supprimerTimingsAction = async (segId: string) => {
-  if (!confirm('Supprimer les timings mot de ce segment ?') || !pisteSelectionnee.value) return
+  if (!confirm(t('vidafrica.contribuer.confirmer_suppression_timings')) || !pisteSelectionnee.value) return
   await supprimerTimingsMot(segId)
   segments.value = await chargerSegments(pisteSelectionnee.value.id)
   await charger()
@@ -269,10 +274,9 @@ onMounted(() => charger())
 
 <template>
   <div class="bg-af-surface rounded-lg p-6 shadow-sm">
-    <h2 class="text-lg font-bold text-af-encre font-['Oswald'] mb-1">Contribuer des sous-titres</h2>
+    <h2 class="text-lg font-bold text-af-encre font-['Oswald'] mb-1">{{ $t('vidafrica.contribuer.titre') }}</h2>
     <p class="text-sm text-af-atone mb-3">
-      Votre piste sera publiée après validation par un administrateur ; une fois publiée,
-      vous pouvez toujours la corriger : vos modifications sont prises en compte immédiatement.
+      {{ $t('vidafrica.contribuer.intro') }}
     </p>
 
     <!-- Stratégie de sous-titrage -->
@@ -282,25 +286,25 @@ onMounted(() => charger())
         :class="modeSaisie === 'direct' ? 'bg-af-surface text-custom-chocolat shadow-sm' : 'text-af-atone hover:text-af-corps'"
         @click="modeSaisie = 'direct'"
       >
-        <font-awesome-icon icon="wand-magic-sparkles" class="mr-1" /> Au fil de la lecture
+        <font-awesome-icon icon="wand-magic-sparkles" class="me-1" /> {{ $t('vidafrica.capture.titre') }}
       </button>
       <button
         class="px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
         :class="modeSaisie === 'manuel' ? 'bg-af-surface text-custom-chocolat shadow-sm' : 'text-af-atone hover:text-af-corps'"
         @click="modeSaisie = 'manuel'"
       >
-        <font-awesome-icon icon="stopwatch" class="mr-1" /> Saisie manuelle
+        <font-awesome-icon icon="stopwatch" class="me-1" /> {{ $t('vidafrica.contribuer.saisie_manuelle') }}
       </button>
     </div>
     <p class="text-xs text-af-atone mb-4">
       {{ modeSaisie === 'direct'
-        ? 'Lancez la vidéo, laissez-la jouer puis coupez pour sous-titrer chaque passage, les temps sont capturés automatiquement.'
-        : 'Saisissez chaque segment avec ses temps de début/fin, puis marquez le timing mot par mot.' }}
+        ? $t('vidafrica.contribuer.aide_direct')
+        : $t('vidafrica.contribuer.aide_manuel') }}
     </p>
 
     <div v-if="erreur" class="rounded-lg bg-af-faux/10 border border-af-faux/30 px-3 py-2 text-sm text-af-faux mb-4">
       {{ erreur }}
-      <button class="ml-2 underline" @click="erreur = ''">Fermer</button>
+      <button class="ms-2 underline" @click="erreur = ''">{{ $t('commun.actions.fermer') }}</button>
     </div>
 
     <!-- Mes pistes -->
@@ -310,7 +314,7 @@ onMounted(() => charger())
 
     <div v-else>
       <div v-if="pistes.length === 0" class="text-sm text-af-atone py-2">
-        Vous n'avez pas encore contribué de piste pour cette vidéo.
+        {{ $t('vidafrica.contribuer.aucune_piste') }}
       </div>
 
       <div v-else class="space-y-2">
@@ -322,7 +326,7 @@ onMounted(() => charger())
             : 'border-af-bordure hover:bg-af-fond'"
           @click="selectionnerPiste(piste)"
         >
-          <span class="font-medium text-af-encre">{{ LANGUES_LABELS[piste.langue] || piste.langue }}</span>
+          <span class="font-medium text-af-encre">{{ libelleLangue(piste.langue) }}</span>
           <span
             class="px-2 py-0.5 rounded-full text-xs font-medium"
             :class="{
@@ -333,11 +337,11 @@ onMounted(() => charger())
           >
             {{ labelEtat(piste.etat) }}
           </span>
-          <span class="text-xs text-af-atone">{{ piste.nombre_segments }} segment{{ piste.nombre_segments > 1 ? 's' : '' }}</span>
+          <span class="text-xs text-af-atone">{{ $t('vidafrica.contribuer.segments', { n: piste.nombre_segments }, piste.nombre_segments) }}</span>
           <button
             v-if="piste.etat !== 'masque'"
-            class="ml-auto text-af-atone hover:text-af-faux transition-colors"
-            title="Supprimer la piste"
+            class="ms-auto text-af-atone hover:text-af-faux transition-colors"
+            :title="$t('vidafrica.contribuer.supprimer_piste')"
             @click.stop="supprimerPisteAction(piste.id)"
           >
             <font-awesome-icon icon="trash" />
@@ -348,12 +352,12 @@ onMounted(() => charger())
       <!-- Ajouter une langue -->
       <div v-if="languesDisponibles.length > 0" class="flex items-end gap-2 mt-4 pt-4 border-t border-af-bordure">
         <div class="flex-1">
-          <label class="block text-sm font-medium text-af-corps mb-1">Ajouter une langue</label>
+          <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.contribuer.ajouter_langue') }}</label>
           <select
             v-model="nouvelleLangue"
             class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
           >
-            <option value="">Choisir une langue…</option>
+            <option value="">{{ $t('vidafrica.contribuer.choisir_langue') }}</option>
             <option v-for="l in languesDisponibles" :key="l.code" :value="l.code">{{ l.label }}</option>
           </select>
         </div>
@@ -362,7 +366,7 @@ onMounted(() => charger())
           :disabled="!nouvelleLangue || pisteLoading"
           @click="ajouterPiste"
         >
-          <font-awesome-icon icon="plus" class="mr-1" /> Ajouter
+          <font-awesome-icon icon="plus" class="me-1" /> {{ $t('commun.actions.ajouter') }}
         </button>
       </div>
     </div>
@@ -371,14 +375,14 @@ onMounted(() => charger())
     <div v-if="pisteSelectionnee" class="mt-6 pt-6 border-t border-af-bordure">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-semibold text-af-encre">
-          Segments, {{ LANGUES_LABELS[pisteSelectionnee.langue] || pisteSelectionnee.langue }}
+          {{ $t('vidafrica.contribuer.segments_de', { langue: libelleLangue(pisteSelectionnee.langue) }) }}
         </h3>
         <button
           v-if="pisteEditable && modeSaisie === 'manuel'"
           class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 transition-colors"
           @click="showAjoutSegment = !showAjoutSegment"
         >
-          <font-awesome-icon icon="plus" class="mr-1" /> Nouveau segment
+          <font-awesome-icon icon="plus" class="me-1" /> {{ $t('vidafrica.contribuer.nouveau_segment') }}
         </button>
       </div>
 
@@ -397,43 +401,46 @@ onMounted(() => charger())
       />
 
       <p v-if="modeSaisie === 'direct' && pisteEditable" class="text-xs text-af-chocolat mb-3 -mt-1">
-        <font-awesome-icon icon="circle-info" /> Le mode direct crée des sous-titres au niveau du segment.
-        Pour l'effet karaoké mot par mot, affinez ensuite via « Saisie manuelle ».
+        <font-awesome-icon icon="circle-info" /> {{ $t('vidafrica.contribuer.aide_karaoke') }}
       </p>
 
       <p v-if="!pisteEditable" class="text-sm text-af-atone rounded-lg bg-af-fond px-3 py-2">
-        Cette piste a été {{ labelEtat(pisteSelectionnee.etat).toLowerCase() }} : elle n'est plus modifiable.
+        {{ $t('vidafrica.contribuer.piste_gelee', { etat: labelEtat(pisteSelectionnee.etat).toLowerCase() }) }}
       </p>
 
       <!-- Formulaire ajout segment (mode manuel) -->
       <div v-if="showAjoutSegment && pisteEditable && modeSaisie === 'manuel'" class="bg-af-fond rounded-lg p-4 mb-3">
-        <label class="block text-sm font-medium text-af-corps mb-1">Texte du segment</label>
+        <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.contribuer.texte_segment') }}</label>
         <textarea
           v-model="nouveauSegment.texte"
           rows="2"
-          placeholder="Ex : Bienvenue dans ce documentaire"
+          :placeholder="$t('vidafrica.contribuer.texte_placeholder')"
           class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat mb-2"
         />
         <p v-if="lecteur" class="text-xs text-af-atone mb-2">
           <font-awesome-icon icon="circle-info" class="text-custom-chocolat" />
-          Astuce : mettez la vidéo à la bonne position puis cliquez <font-awesome-icon icon="stopwatch" /> pour capturer le temps (en millisecondes).
+          <i18n-t scope="global" keypath="vidafrica.contribuer.astuce" tag="span">
+            <template #icone>
+              <font-awesome-icon icon="stopwatch" />
+            </template>
+          </i18n-t>
         </p>
         <div class="flex gap-3">
           <div class="flex-1">
-            <label class="block text-xs font-medium text-af-corps mb-1">Début (ms)</label>
+            <label class="block text-xs font-medium text-af-corps mb-1">{{ $t('vidafrica.contribuer.debut_ms') }}</label>
             <div class="flex items-center gap-1">
               <input v-model.number="nouveauSegment.debut_ms" type="number" min="0" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
-              <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" title="Capturer la position actuelle de la vidéo" @click="capturerDansNouveau('debut_ms')">
+              <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" :title="$t('vidafrica.contribuer.capturer_position')" @click="capturerDansNouveau('debut_ms')">
                 <font-awesome-icon icon="stopwatch" />
               </button>
             </div>
             <p class="text-[0.7rem] text-af-atone mt-0.5 font-mono">= {{ formaterTimestamp(nouveauSegment.debut_ms || 0) }}</p>
           </div>
           <div class="flex-1">
-            <label class="block text-xs font-medium text-af-corps mb-1">Fin (ms)</label>
+            <label class="block text-xs font-medium text-af-corps mb-1">{{ $t('vidafrica.contribuer.fin_ms') }}</label>
             <div class="flex items-center gap-1">
               <input v-model.number="nouveauSegment.fin_ms" type="number" min="0" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
-              <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" title="Capturer la position actuelle de la vidéo" @click="capturerDansNouveau('fin_ms')">
+              <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" :title="$t('vidafrica.contribuer.capturer_position')" @click="capturerDansNouveau('fin_ms')">
                 <font-awesome-icon icon="stopwatch" />
               </button>
             </div>
@@ -441,8 +448,8 @@ onMounted(() => charger())
           </div>
         </div>
         <div class="flex justify-end gap-2 mt-3">
-          <button class="px-3 py-1.5 rounded-lg text-sm text-af-corps hover:bg-af-fond" @click="showAjoutSegment = false">Annuler</button>
-          <button class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 disabled:opacity-60" :disabled="segmentLoading" @click="ajouterSegment">Ajouter</button>
+          <button class="px-3 py-1.5 rounded-lg text-sm text-af-corps hover:bg-af-fond" @click="showAjoutSegment = false">{{ $t('commun.actions.annuler') }}</button>
+          <button class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90 disabled:opacity-60" :disabled="segmentLoading" @click="ajouterSegment">{{ $t('commun.actions.ajouter') }}</button>
         </div>
       </div>
 
@@ -452,7 +459,7 @@ onMounted(() => charger())
       </div>
 
       <div v-else-if="segments.length === 0" class="text-sm text-af-atone py-4 text-center">
-        Aucun segment pour le moment.
+        {{ $t('vidafrica.contribuer.aucun_segment') }}
       </div>
 
       <div v-else class="space-y-2">
@@ -461,17 +468,17 @@ onMounted(() => charger())
           <div v-if="segmentEdite !== seg.id">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="inline-block px-1.5 py-0.5 rounded border border-af-bordure text-xs text-af-atone mr-2">#{{ seg.position }}</span>
+                <span class="inline-block px-1.5 py-0.5 rounded border border-af-bordure text-xs text-af-atone me-2">#{{ seg.position }}</span>
                 <span class="text-sm font-medium text-af-encre">{{ seg.texte }}</span>
               </div>
               <div v-if="pisteEditable" class="flex gap-1 shrink-0">
-                <button class="p-1.5 rounded text-af-atone hover:bg-af-fond" title="Marquer les timings" @click="ouvrirTapToMark(seg)">
+                <button class="p-1.5 rounded text-af-atone hover:bg-af-fond" :title="$t('vidafrica.contribuer.marquer_timings')" @click="ouvrirTapToMark(seg)">
                   <font-awesome-icon icon="stopwatch" />
                 </button>
-                <button class="p-1.5 rounded text-af-atone hover:bg-af-fond" title="Modifier" @click="debutEdition(seg)">
+                <button class="p-1.5 rounded text-af-atone hover:bg-af-fond" :title="$t('commun.actions.modifier')" @click="debutEdition(seg)">
                   <font-awesome-icon icon="pen" />
                 </button>
-                <button class="p-1.5 rounded text-af-atone hover:text-af-faux hover:bg-af-fond" title="Supprimer" @click="supprimerSegmentAction(seg.id)">
+                <button class="p-1.5 rounded text-af-atone hover:text-af-faux hover:bg-af-fond" :title="$t('commun.actions.supprimer')" @click="supprimerSegmentAction(seg.id)">
                   <font-awesome-icon icon="trash" />
                 </button>
               </div>
@@ -489,16 +496,20 @@ onMounted(() => charger())
               >
                 {{ t.mot }}
               </span>
-              <button v-if="pisteEditable" class="p-1 rounded text-af-chocolat hover:bg-af-fond" title="Remarquer" @click="ouvrirTapToMark(seg)">
+              <button v-if="pisteEditable" class="p-1 rounded text-af-chocolat hover:bg-af-fond" :title="$t('vidafrica.contribuer.remarquer')" @click="ouvrirTapToMark(seg)">
                 <font-awesome-icon icon="redo" />
               </button>
-              <button v-if="pisteEditable" class="p-1 rounded text-af-faux hover:bg-af-fond" title="Supprimer les timings" @click="supprimerTimingsAction(seg.id)">
+              <button v-if="pisteEditable" class="p-1 rounded text-af-faux hover:bg-af-fond" :title="$t('vidafrica.contribuer.supprimer_timings')" @click="supprimerTimingsAction(seg.id)">
                 <font-awesome-icon icon="xmark" />
               </button>
             </div>
             <div v-else-if="pisteEditable" class="text-xs text-af-chocolat mt-1">
-              <font-awesome-icon icon="exclamation-triangle" /> Pas de timings mot, cliquez sur
-              <font-awesome-icon icon="stopwatch" /> pour les marquer
+              <font-awesome-icon icon="exclamation-triangle" />
+              <i18n-t scope="global" keypath="vidafrica.contribuer.pas_de_timings" tag="span">
+                <template #icone>
+                  <font-awesome-icon icon="stopwatch" />
+                </template>
+              </i18n-t>
             </div>
           </div>
 
@@ -508,8 +519,8 @@ onMounted(() => charger())
             <div class="flex gap-3 mb-1">
               <div class="flex-1">
                 <div class="flex items-center gap-1">
-                  <input v-model.number="segmentEditeData.debut_ms" type="number" min="0" placeholder="Début (ms)" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
-                  <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" title="Capturer la position actuelle de la vidéo" @click="capturerDansEdition('debut_ms')">
+                  <input v-model.number="segmentEditeData.debut_ms" type="number" min="0" :placeholder="$t('vidafrica.contribuer.debut_ms')" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
+                  <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" :title="$t('vidafrica.contribuer.capturer_position')" @click="capturerDansEdition('debut_ms')">
                     <font-awesome-icon icon="stopwatch" />
                   </button>
                 </div>
@@ -517,8 +528,8 @@ onMounted(() => charger())
               </div>
               <div class="flex-1">
                 <div class="flex items-center gap-1">
-                  <input v-model.number="segmentEditeData.fin_ms" type="number" min="0" placeholder="Fin (ms)" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
-                  <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" title="Capturer la position actuelle de la vidéo" @click="capturerDansEdition('fin_ms')">
+                  <input v-model.number="segmentEditeData.fin_ms" type="number" min="0" :placeholder="$t('vidafrica.contribuer.fin_ms')" class="w-full px-2 py-1.5 rounded-lg border border-af-bordure text-sm focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40">
+                  <button v-if="lecteur" type="button" class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-lg bg-af-surface border border-af-bordure text-af-corps hover:bg-af-fond" :title="$t('vidafrica.contribuer.capturer_position')" @click="capturerDansEdition('fin_ms')">
                     <font-awesome-icon icon="stopwatch" />
                   </button>
                 </div>
@@ -526,8 +537,8 @@ onMounted(() => charger())
               </div>
             </div>
             <div class="flex justify-end gap-2">
-              <button class="px-3 py-1.5 rounded-lg text-sm text-af-corps hover:bg-af-fond" @click="segmentEdite = null">Annuler</button>
-              <button class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90" @click="sauvegarderSegment">Enregistrer</button>
+              <button class="px-3 py-1.5 rounded-lg text-sm text-af-corps hover:bg-af-fond" @click="segmentEdite = null">{{ $t('commun.actions.annuler') }}</button>
+              <button class="px-3 py-1.5 rounded-lg bg-custom-chocolat text-white text-sm font-medium hover:bg-custom-chocolat/90" @click="sauvegarderSegment">{{ $t('commun.actions.enregistrer') }}</button>
             </div>
           </div>
         </div>
@@ -540,8 +551,8 @@ onMounted(() => charger())
         <div class="absolute inset-0 bg-black/50" @click="showTapToMark = false" />
         <div class="relative w-full max-w-3xl bg-af-surface rounded-lg shadow-md max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between px-6 py-4 border-b border-af-bordure">
-            <h3 class="text-lg font-bold text-af-encre font-['Oswald']">Marquer les timings mot par mot</h3>
-            <button class="text-af-atone hover:text-af-corps" @click="showTapToMark = false">
+            <h3 class="text-lg font-bold text-af-encre font-['Oswald']">{{ $t('vidafrica.contribuer.marquer_titre') }}</h3>
+            <button class="text-af-atone hover:text-af-corps" :aria-label="$t('commun.actions.fermer')" @click="showTapToMark = false">
               <font-awesome-icon icon="xmark" class="text-xl" />
             </button>
           </div>

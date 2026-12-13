@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Buku ya mayele ya bato ya Afrika mpe ya bana ya Afrika na mokili mobimba",
+    "aide": "Diapertise ezali nini ?",
+    "reinitialiser_filtres": "Kozongisa maponi ndenge ezalaki",
+    "voir_profil": "Komona profil",
+    "contacter": "Kokutana",
+    "annees_experience": "{n} mobu ya boyebi | {n} mobu ya boyebi | {n} mibu ya boyebi",
+    "toutes_specialites": "Mayele nyonso ya sikisiki",
+    "tous_territoires": "Bituka nyonso",
+    "specialite": "Mayele ya sikisiki",
+    "situation_professionnelle": "Ezalela ya mosala",
+    "peu_importe": "Ezali na ntina te"
+  },
+  "index": {
+    "titre_page": "Diapertise : buku ya mayele ya bato ya Afrika | AfricanS",
+    "description_page": "Bozwa bayebi ya malamu koleka ya Afrika mpe ya bana ya Afrika na mokili mobimba na biteni nyonso",
+    "faire_connaitre": "Koyebisa mayele na ngai",
+    "rechercher_expert": "Koluka moyebi",
+    "recherche_placeholder": "Kombo, eteni ya mosala, liloba ya ntina…",
+    "sur_mesure": "Na ndenge na bino",
+    "total": "moyebi moko te | {n} moyebi | {n} bayebi",
+    "trier_par": "Kotia na molongo na",
+    "tri": {
+      "recent": "Oyo ya sika koleka",
+      "experience": "Oyo bazali na boyebi mingi",
+      "rating": "Oyo bazwi bapwa malamu"
+    },
+    "page_precedente": "Lokasa eleki",
+    "page_suivante": "Lokasa elandi",
+    "aucun_titre": "Moyebi moko te amonani",
+    "aucun_texte": "Bomeka kobongola maponi na bino to boluka na biteni mosusu ya mayele."
+  },
+  "categories": {
+    "tout": "Nyonso",
+    "agriculture": "Bilanga",
+    "informatique": "Informatiki",
+    "electronique": "Elektroniki",
+    "immobilier": "Bandako mpe mabele",
+    "mecanique": "Mekaniki",
+    "sante": "Bokolongonu",
+    "education": "Boyekoli",
+    "finance": "Mbongo"
+  },
+  "profils": {
+    "tous": "Ba profil nyonso",
+    "recherche_emploi": "Azali koluka mosala",
+    "en_emploi": "Azali na mosala",
+    "consultance": "Mopesi-toli",
+    "volontariat_expertise": "Mosala ya bolingi (kokabola mayele)",
+    "recherche_nouvelles_opportunites": "Azali na mosala kasi azali koluka mabaku ya sika"
+  },
+  "objectifs": {
+    "reseautage": "Kosala boyokani na bato",
+    "consultance": "Kopesa toli",
+    "recherche_emploi": "Koluka mosala",
+    "offre_services_court_terme": "Kopesa misala ya ntango mokuse",
+    "travail_vacances": "Mosala ya ntango ya bopemi (Sabbafrica)",
+    "volontariat": "Mosala ya bolingi",
+    "benevolat": "Mosala ya ofele"
+  },
+  "carte_fil": {
+    "rejoint": "Akoti {quand}",
+    "bandeau": "Mayele ya sika ezali na Diapertise",
+    "action": "apesi mayele na ye mpo na bato"
+  },
+  "carte": {
+    "expert_defaut": "Moyebi",
+    "photo_de": "Foto ya {nom}"
+  },
+  "decouverte": {
+    "intro": "Na mokili mobimba, basi mpe mibali ya Afrika, na kontina lokola na bapaya, bazali na mayele ya motuya. {marque} esangisi bango na esika moko mpo na kokomisa bango {visibles}, mpo na bokoli ya kontina.",
+    "intro_visibles": "bamonani mpe pete mpo na kobenga bango",
+    "ce_que_vous_pouvez": "Oyo bokoki kosala awa",
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kosangisa bozwi ya mayele ya bana ya Afrika oyo bafandi libanda, kolendisa mayele ya tekiniki, ya siansi mpe ya botambwisi na Afrika, mpe kopanza boyebi mpe mimeseno ya malamu.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Buku ya mokili mobimba",
+        "texte": "Boyeba bayebi mpe basali ya mayele ya Afrika mpe ya bana ya Afrika, esika nyonso bazali."
+      },
+      "recherche": {
+        "titre": "Boluki na ndenge na bino",
+        "texte": "Bopona na eteni ya mosala, na etuka to na ezalela ya mosala mpe bobongisa na maponi na bino."
+      },
+      "contact": {
+        "titre": "Boyokani mbala moko",
+        "texte": "Botala lokasa ya moyebi mpe bokutana na ye mbala moko."
+      },
+      "proposer": {
+        "titre": "Bopesa mayele na bino",
+        "texte": "Botinda bosenga na bino mpe CV na bino mpo na kokota na buku ya bayebi."
+      }
+    },
+    "outils": {
+      "base": "Ebombelo ya bayebi",
+      "multicritere": "Boluki na maponi mingi",
+      "fiches": "Nkasa ya sikisiki",
+      "candidature": "Bosenga na internet",
+      "notation": "Bapwa & bitatoli"
+    }
+  },
+  "filtres": {
+    "titre": "Maponi",
+    "zone": {
+      "tout": "Mokili mobimba",
+      "afrique": "Afrika",
+      "hors_afrique": "Libanda ya Afrika"
+    },
+    "tous_territoires_afrique": "Bituka nyonso ya Afrika",
+    "tous_territoires_hors_afrique": "Bituka nyonso libanda ya Afrika",
+    "zone_titre": "Zone",
+    "situation": "Ezalela"
+  },
+  "hero": {
+    "titre": "Kosangisa mayele ya likolo",
+    "sous_titre": "Bokutana na bayebi ya malamu koleka ya Afrika mpe ya bana ya Afrika",
+    "texte": "Kotombola na esika moko mayele ya Afrika mpe ya bana ya Afrika, mpe kolendisa bakompani na Afrika mpo na kosalela bato ya mayele oyo bazali na kontina mpe mosika na yango.",
+    "en_savoir_plus": "Koyeba mingi na ntina ya Diapertise",
+    "recherche_placeholder": "Koluka moyebi, mayele…",
+    "stat_experts": "Bayebi",
+    "stat_domaines": "Biteni",
+    "stat_territoires": "Bituka"
+  },
+  "notation": {
+    "erreur": "Ekoki kobomba bapwa te",
+    "titre": "Bapwa",
+    "moyenne": "{note}/5",
+    "avis": "likanisi moko te | {n} likanisi | {n} makanisi",
+    "votre_note": "Bapwa na bino",
+    "notez": "Bopesa moyebi oyo bapwa",
+    "donner_note": "Kopesa bapwa {n} na 5",
+    "connexion": "Bokota mpo na kopesa moyebi oyo bapwa."
+  },
+  "sur_mesure": {
+    "titre": "Koluka moyebi na ndenge na bino",
+    "sous_titre": "Bobongisa maponi na bino moko moko mpo na kozwa profil oyo eleki malamu",
+    "compteur": "{nombre} moyebi akokani na maponi na bino | {nombre} moyebi akokani na maponi na bino | {nombre} bayebi bakokani na maponi na bino",
+    "domaine": {
+      "titre": "Eteni ya mayele",
+      "sous_titre": "Na eteni nini bozali koluka moyebi ?"
+    },
+    "territoire": {
+      "sous_titre": "Na etuka nini bolingi kozwa moyebi oyo ?"
+    },
+    "situation": {
+      "sous_titre": "Bozali koluka ntango ya ndenge nini ?"
+    },
+    "recherche": {
+      "titre": "Liloba ya ntina (ezali na bopusi te)",
+      "sous_titre": "Mayele ya sikisiki, kombo, eteni ya mosala…",
+      "placeholder": "Ndakisa : nguya ya moi, mibeko ya mombongo…"
+    },
+    "aucun": "Ata moko te",
+    "rechercher_territoire": "Koluka etuka…",
+    "aucun_territoire": "Etuka moko te ekokani na « {terme} ».",
+    "passer": "Koleka",
+    "reinitialiser_criteres": "Kozongisa maponi ndenge ezalaki",
+    "voir_resultats": "Komona {n} eloko emonani | Komona {n} eloko emonani | Komona {n} biloko emonani",
+    "voir_tous": "Komona bayebi nyonso"
+  },
+  "presentation": {
+    "sous_titre": "Mayele ya bato ya Afrika, esangisami mpe pete mpo na kobenga",
+    "compris": "Nasosoli"
+  },
+  "devenir": {
+    "titre": "Kopesa mayele na ngai",
+    "titre_page": "Kopesa mayele na ngai | AfricanS",
+    "sous_titre": "Bokokisa profil na bino mpe bolakisa mayele na bino. Mokambi akotala bosenga na bino liboso ya kopanza yango.",
+    "ma_candidature": "Bosenga na ngai",
+    "etape_sur": "Eteni {n} na {total}",
+    "succes": {
+      "titre": "Bosenga etindami",
+      "texte": "Mokambi akotala yango. Tokoyebisa bino ekateli."
+    },
+    "voir_expertises": "Komona mayele",
+    "mon_profil": "Profil na ngai",
+    "active": {
+      "deja_expert": "Bozali kala moyebi",
+      "en_examen": "Bosenga ezali kotalelama",
+      "publiee": "Mayele na bino epanzami na buku.",
+      "a_examiner": "Mokambi asengeli naino kotala yango. Tokoyebisa bino ekateli."
+    },
+    "refusee": {
+      "titre": "Bosenga na bino ya liboso eboyami.",
+      "texte": "Bokoki kobongisa yango mpe kotinda yango lisusu."
+    },
+    "etapes_aria": "Biteni ya bosenga",
+    "changer_photo": "Kobongola foto",
+    "photo_aide": "JPEG to PNG, foto ya ngambo minei ekokani elingami.",
+    "champs": {
+      "fonction": "Mosala *",
+      "fonction_placeholder": "Ndakisa : ingenieru ya logiciel, monganga, agronome…",
+      "territoire": "Etuka oyo bofandi *",
+      "domaine": "Eteni ya mayele *",
+      "domaine_autre": "Bolimbola eteni na bino *",
+      "domaine_autre_placeholder": "Eteni na bino ya mayele",
+      "specialites": "Mayele ya sikisiki (ezali na bopusi te)",
+      "specialites_aide": "Biteni ya mike to mayele ya sikisiki. Kino zomi na mitano.",
+      "specialites_placeholder": "Ndakisa : bosali ya site web, kardiolozi…",
+      "biographie": "Lisolo ya bomoi *",
+      "biographie_placeholder": "Nzela na bino, oyo bokoki kosala, oyo bolingi koteya bato.",
+      "biographie_aide": "Kati na bilembo 10 mpe 5 000.",
+      "annees": "Mibu ya boyebi *",
+      "situations": "Ezalela ya mosala *",
+      "objectifs": "Mikano ya sikawa (ezali na bopusi te)",
+      "realisations": "Misala esalemi (ezali na bopusi te)",
+      "realisations_placeholder": "Mosala moko ya ntina oyo bosali",
+      "portfolio": "Portfolio / site web (ezali na bopusi te)",
+      "linkedin": "Profil LinkedIn (ezali na bopusi te)",
+      "cv": "CV (ezali na bopusi te, PDF)",
+      "choisir_fichier": "Kopona fisye",
+      "aucun_fichier": "Fisye moko te eponami",
+      "cv_aide": "Kaka PDF, kino 10 Mo."
+    },
+    "retirer": "Kolongola {nom}",
+    "retirer_realisation": "Kolongola mosala {n}",
+    "envoi_en_cours": "Ezali kotindama…",
+    "soumettre": "Kotinda bosenga na ngai",
+    "progression": "Bokoli",
+    "bon_a_savoir": {
+      "titre": "Malamu koyeba",
+      "examen": "Mokambi atalaka bosenga na bino liboso ya kopanza yango.",
+      "profil": "Mosala, etuka mpe foto ebongolaka mpe profil na bino.",
+      "saisie": "Oyo bokomi ekobombama te soki bobimi na lokasa."
+    },
+    "etapes": {
+      "profil": "Profil na ngai",
+      "expertise": "Mayele na ngai",
+      "parcours": "Nzela na ngai",
+      "references": "Bitatoli na ngai"
+    },
+    "erreurs": {
+      "cv_pdf": "CV esengeli kozala fisye PDF.",
+      "cv_taille": "CV esengeli koleka 10 Mo te.",
+      "fonction": "Mosala na bino esengeli.",
+      "territoire": "Bopona etuka oyo bofandi.",
+      "domaine": "Bopona eteni ya mayele.",
+      "domaine_autre": "Bolimbola eteni na bino ya mayele.",
+      "domaine_autre_longueur": "Bolimboli esengeli koleka bilembo 120 te.",
+      "biographie_courte": "Lisolo ya bomoi esengeli kozala na bilembo 10 to koleka.",
+      "biographie_longue": "Lisolo ya bomoi esengeli koleka bilembo 5000 te.",
+      "annees": "Motango ya mibu esengeli kozala likolo ya zero.",
+      "situations": "Bopona ata ezalela moko ya mosala.",
+      "portfolio": "Lien esengeli kobanda na http:// to https://",
+      "linkedin": "Bopesa URL LinkedIn ya solo (https://www.linkedin.com/…).",
+      "corriger": "Bobongisa bisika oyo elakisami.",
+      "non_enregistree": "Bosenga ekoki kobombama te.",
+      "soumission": "Libunga moko esalemi ntango ya kotinda."
+    }
+  }
+}

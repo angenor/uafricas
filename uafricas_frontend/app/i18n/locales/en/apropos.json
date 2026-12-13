@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "What is AfricanS?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) is an international network that brings together Africans and people of African descent around promoting Africa's cultural, socio-economic and scientific values. The network aims at the continent's sustainable development through the unity of African peoples and the expertise of the diaspora."
+    },
+    "q2": {
+      "question": "How do I sign up on the platform?",
+      "reponse": "You can sign up by clicking the “Sign in” button in the navigation bar, then choosing “Create an account”. Fill in the sign-up form with your personal details. A verification email will be sent to activate your account."
+    },
+    "q3": {
+      "question": "How do I become an AfricanS partner?",
+      "reponse": "To become a partner, go to the “Become a Partner” page available from the menu. Fill in the partnership request form, stating your organisation, your motivation and the type of partnership you have in mind. Our team will review your request."
+    },
+    "q4": {
+      "question": "What is the sabbatical exchange programme?",
+      "reponse": "The sabbatical exchange programme lets network members take part in exchanges between African territories and the diaspora. It aims to encourage skill sharing, the transfer of know-how and stronger ties between African communities around the world."
+    },
+    "q5": {
+      "question": "How do I find an expert on the platform?",
+      "reponse": "Go to the “Experts” section from the main menu. You can search for experts by field, by territory or by speciality. Each expert profile details their qualifications, experience and areas of work."
+    },
+    "q6": {
+      "question": "How can I contribute to governance?",
+      "reponse": "The “Governance” section lets you take part through several tools: FactCheck to verify information, IdeaForces to suggest constructive ideas, and BadGoodhabits to identify bad practices to fight. Every contribution is moderated."
+    },
+    "q7": {
+      "question": "Is the platform free?",
+      "reponse": "Yes, signing up and accessing AfricanS's basic features are completely free. The platform relies on its members' volunteering and its partners' support. Some specific services may be offered in the future."
+    },
+    "q8": {
+      "question": "How do I contact the AfricanS team?",
+      "reponse": "You can contact us by email at uafricas{'@'}gmail.com or through our contact page. Our team will do its best to answer your request as quickly as possible."
+    },
+    "badge": "Help & Support",
+    "titre": "Frequently Asked Questions",
+    "intro": "Find answers to the most frequently asked questions about AfricanS.",
+    "pas_trouve": "Didn't find your answer?",
+    "contacter_directement": "Feel free to contact us directly.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Frequently asked questions - Find answers to your questions about AfricanS."
+  },
+  "partenaires": {
+    "badge": "Together for Africa",
+    "intro": "Meet the organisations supporting our pan-African sustainable development mission.",
+    "reseau_titre": "A network of committed partners",
+    "texte": "AfricanS works with international organisations, businesses and institutions that share our vision of a united and prosperous Africa. Our partners actively contribute to the continent's cultural, economic and scientific development.",
+    "rejoindre": "Would you like to join our partner network?",
+    "titre_page": "Our Partners - AfricanS",
+    "meta_description": "Meet the AfricanS partners supporting sustainable development in Africa."
+  },
+  "mission": {
+    "qui": {
+      "p1": "We are an international network bringing together all Africans and people of African descent who believe in Africa's positive values in the cultural, socio-economic and scientific fields. The network encourages Africans to regain confidence in an African history, relevant cultural values and sustainable African development. It builds on promoting the unity of African peoples, the expertise of the diaspora and the continent's sustainable good practices and know-how.",
+      "p2": "Africans has an International Bureau, which is the leadership team at international level. In each territory the network also has a National Relay Committee, whose board is elected by vote and recognised by the Africans leadership team.",
+      "p3": "The International Bureau sets up African and Afro-descendant Cultural Centres in every territory to showcase Africa's cultural, socio-economic and scientific values. The Bureau relies on the National Relay Committees to develop a programme and facilitate activities related to (i) the sabbatical exchange programme, (ii) promoting the AfCFTA, (iii) developing sustainable tourism in Africa, and (iv) popularising the project “United Communities of Africa beyond territorial borders”.",
+      "p4": "Africans also relies on ad hoc Think Tanks to advance topics of African interest, including: African unity, education, health, development approaches, cultural values and development, the diaspora and its contribution to development, artificial intelligence and society, social media and modern African societies, etc.",
+      "titre": "Who are we?"
+    },
+    "badge": "Our commitment",
+    "intro": "Promoting the best African and Afro-descendant values for the continent's sustainable development.",
+    "responsable_role": "Head of AfricanS",
+    "objectifs": {
+      "titre": "Our Goals",
+      "o1": "Promote relevant African and Afro-descendant cultural values",
+      "o2": "Strengthen the unity of people of African origin",
+      "o3": "Encourage the return of the African diaspora and its contribution to development",
+      "o4": "Support the development of an African market and promote the AfCFTA",
+      "o5": "Promote African expertise at every level",
+      "o6": "Restore Africa's history and pave the way for original development paths"
+    },
+    "titre_page": "Our Mission - AfricanS",
+    "meta_description": "Discover the mission and goals of AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Let's talk",
+    "intro": "A question, a suggestion or a collaboration proposal? Feel free to write to us.",
+    "envoyer_message": "Send us a message",
+    "nom_complet": "Full name",
+    "sujet": "Subject",
+    "sujet_placeholder": "Subject of your message",
+    "message": "Message",
+    "message_placeholder": "Describe your request...",
+    "envoyer": "Send message",
+    "coordonnees": "Our contact details",
+    "telephone": "Phone",
+    "suivez_nous": "Follow us",
+    "questions_frequentes": "Frequently asked questions",
+    "consulter_faq": "Check our FAQ for quick answers.",
+    "voir_faq": "See the FAQ",
+    "titre_page": "Contact - AfricanS",
+    "meta_description": "Contact the AfricanS team with any question or collaboration proposal."
+  }
+}

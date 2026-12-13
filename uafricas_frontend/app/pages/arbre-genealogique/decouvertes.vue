@@ -9,6 +9,7 @@ definePageMeta({
   layout: 'default',
 })
 
+const { t } = useI18n()
 const { listerDecouvertes, confirmerSuggestion, rejeterSuggestion } = useDecouvertes()
 
 // ─── État ─────────────────────────────────────────────────────────────
@@ -36,7 +37,7 @@ const charger = async () => {
       donnees.value = reponse.data
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || 'Erreur lors du chargement des découvertes'
+    erreur.value = e?.data?.error || t('arbre.decouvertes.erreur_chargement')
   } finally {
     chargement.value = false
   }
@@ -52,7 +53,7 @@ const surConfirmer = async (id: string) => {
       await charger()
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || 'Erreur lors de la confirmation'
+    erreur.value = e?.data?.error || t('arbre.decouvertes.erreur_confirmation')
   } finally {
     actionEnCours.value = null
   }
@@ -66,7 +67,7 @@ const surRejeter = async (id: string) => {
       await charger()
     }
   } catch (e: any) {
-    erreur.value = e?.data?.error || 'Erreur lors du rejet'
+    erreur.value = e?.data?.error || t('arbre.decouvertes.erreur_rejet')
   } finally {
     actionEnCours.value = null
   }
@@ -86,10 +87,10 @@ onMounted(charger)
         <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
         <div class="relative flex items-center justify-center min-h-12 md:min-h-14">
           <h1 class="absolute inset-0 flex items-center justify-center text-af-encre text-2xl md:text-3xl font-bold transition-opacity duration-300 group-hover:opacity-0">
-            Mes Découvertes
+            {{ t('arbre.decouvertes.titre') }}
           </h1>
           <p class="absolute inset-0 flex items-center justify-center text-af-atone text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            Explorez les correspondances détectées entre votre arbre et ceux d'autres membres de la communauté.
+            {{ t('arbre.decouvertes.description') }}
           </p>
         </div>
       </div>
@@ -108,7 +109,7 @@ onMounted(charger)
           class="rounded-lg bg-[var(--color-custom-chocolat)] px-6 py-2 text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
           @click="charger"
         >
-          Réessayer
+          {{ t('commun.actions.reessayer') }}
         </button>
       </div>
 
@@ -117,15 +118,15 @@ onMounted(charger)
         <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-af-fond">
           <font-awesome-icon :icon="['fas', 'search']" class="text-3xl text-af-atone" />
         </div>
-        <h2 class="mb-2 text-xl font-semibold text-af-corps">Aucune correspondance pour l'instant</h2>
+        <h2 class="mb-2 text-xl font-semibold text-af-corps">{{ t('arbre.decouvertes.vide_titre') }}</h2>
         <p class="mb-6 max-w-md mx-auto text-af-atone">
-          Enrichissez votre arbre généalogique avec plus de personnes, noms et lieux pour augmenter vos chances de découvrir des liens familiaux.
+          {{ t('arbre.decouvertes.vide_texte') }}
         </p>
         <NuxtLink
           to="/arbre-genealogique"
           class="rounded-lg bg-[var(--color-custom-chocolat)] px-6 py-2 text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
         >
-          Enrichir mon arbre
+          {{ t('arbre.decouvertes.enrichir') }}
         </NuxtLink>
       </div>
 
@@ -134,7 +135,7 @@ onMounted(charger)
         <!-- Suggestions en attente -->
         <section v-if="donnees.en_attente.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-af-encre">Nouvelles suggestions</h2>
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.nouvelles') }}</h2>
             <span class="rounded-full bg-af-or/15 px-2.5 py-0.5 text-xs font-semibold text-af-chocolat">
               {{ donnees.en_attente.total }}
             </span>
@@ -153,7 +154,7 @@ onMounted(charger)
         <!-- En cours de confirmation -->
         <section v-if="donnees.en_cours.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-af-encre">En attente de l'autre membre</h2>
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.en_attente_autre') }}</h2>
             <span class="rounded-full bg-af-fond px-2.5 py-0.5 text-xs font-semibold text-af-corps">
               {{ donnees.en_cours.total }}
             </span>
@@ -172,7 +173,7 @@ onMounted(charger)
         <!-- Correspondances confirmées -->
         <section v-if="donnees.confirmees.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-af-encre">Correspondances confirmées</h2>
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.confirmees') }}</h2>
             <span class="rounded-full bg-af-vert/10 px-2.5 py-0.5 text-xs font-semibold text-af-vert">
               {{ donnees.confirmees.total }}
             </span>
@@ -189,14 +190,14 @@ onMounted(charger)
                   ↔
                   {{ s.personne_matchee.prenoms }} {{ s.personne_matchee.nom }}
                 </p>
-                <span class="text-xs text-af-vert">Confirmée</span>
+                <span class="text-xs text-af-vert">{{ t('arbre.decouvertes.confirmee') }}</span>
               </div>
               <div class="flex items-center gap-3">
                 <NuxtLink
                   :to="`/arbre-genealogique/visualisation?centre=${s.ma_personne.rattachement_id}`"
                   class="rounded-lg bg-[var(--color-custom-green)] px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-custom-green)]/90"
                 >
-                  Voir dans l'arbre
+                  {{ t('arbre.decouvertes.voir_dans_arbre') }}
                 </NuxtLink>
                 <span class="text-xs text-af-atone">{{ s.membre_id_anonymise }}</span>
               </div>

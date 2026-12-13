@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Ƙwararre",
+    "biblio": "Ɗakin karatu na ɗan adam"
+  },
+  "champ": {
+    "non_renseigne": "Ba a cike ba"
+  },
+  "partager": {
+    "titre": "Raba wannan bayanan martaba",
+    "succes": "Wannan bayanan martaba yanzu yana bayyana a shafin Wallafe-wallafe.",
+    "texte": "Kuna raba bayanan martaba na {nom} a bangon al'umma."
+  },
+  "signaler": {
+    "titre": "Bayar da rahoton wannan bayanan martaba",
+    "texte": "Kuna bayar da rahoton bayanan martaba na {nom} ga ƙungiyar sa ido.",
+    "motifs": {
+      "faux_profil": "Bayanan martaba na ƙarya",
+      "arnaque": "Zamba / damfara",
+      "usurpation": "Satar shaidar mutum",
+      "harcelement": "Cin zarafi",
+      "contenu_abusif": "Abun ciki mara kyau ko bai dace ba",
+      "autre": "Wani dabam"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Jerin mambobi | AfricanS",
+    "description_page": "Ku gano duk mambobin da suka yi rajista a dandalin AfricanS.",
+    "titre": "Al'umma",
+    "sous_titre": "Ƙwararru, ɗakunan karatu na ɗan adam da masu sha'awar ci gaba mai ɗorewa na Afirka",
+    "types": {
+      "tous": "Duk mambobi",
+      "experts": "Ƙwararru",
+      "biblio": "Ɗakunan karatu na ɗan adam"
+    },
+    "membres_inscrits": "babu memba da ya yi rajista | memba {n} ya yi rajista | mambobi {n} sun yi rajista",
+    "mon_profil": "Bayanan martabata",
+    "afficher_plus": "Nuna ƙarin mambobi",
+    "tout_vu": "Kun ga memban. | Kun ga memban. | Kun ga duk mambobi {n}.",
+    "affiches_sur": "babu memba da aka nuna cikin {total}. | an nuna memba {n} cikin {total}. | an nuna mambobi {n} cikin {total}.",
+    "vide_aucun": "Babu memba da ya yi rajista a yanzu",
+    "vide_filtre": "Babu memba da ya dace da sharuɗɗanku",
+    "recherche_placeholder": "Suna, aiki, birni…",
+    "filtres": "Matattara",
+    "statistiques": "Ƙididdiga",
+    "stat_membres": "Mambobi",
+    "stat_affiches": "Waɗanda aka nuna"
+  },
+  "fiche": {
+    "erreur_partage": "Kuskure yayin rabawa. Ku sake gwadawa.",
+    "deja_signale": "Kun riga kun bayar da rahoton wannan bayanan martaba.",
+    "signalement_pris": "Mun gode, an karɓi rahotonku.",
+    "erreur_signalement": "Kuskure yayin bayar da rahoto. Ku sake gwadawa.",
+    "onglets": {
+      "apropos": "Game da",
+      "expertise": "Ƙwarewa"
+    },
+    "titre_page_defaut": "Bayanan martaba | AfricanS",
+    "profil": "Bayanan martaba",
+    "modifier_mon_profil": "Gyara bayanan martabata",
+    "introuvable": "Ba a sami bayanan martaba ba",
+    "introuvable_texte": "Wannan bayanan martaba babu shi ko ba a nuna shi ga jama'a ba.",
+    "retour_annuaire": "Koma jerin mambobi",
+    "membre_depuis": "Memba tun {date}",
+    "bio_vide_moi": "Ba ku cike tarihin rayuwarku ba tukuna.",
+    "bio_vide": "Babu tarihin rayuwa.",
+    "completer": "Kammala bayanan martabata",
+    "domaines_expertise": "Fannonin ƙwarewa",
+    "profil_expert": "Bayanan martaba na ƙwararre",
+    "domaine": "Fanni",
+    "experience": "Gogewa",
+    "annees": "shekara {n} | shekara {n} | shekaru {n}",
+    "biographie": "Tarihin rayuwa",
+    "situation_pro": "Matsayin aiki",
+    "portfolio": "Tarin ayyuka",
+    "apercu_moi": "Ga shafinku kamar yadda sauran mambobi suke ganinsa.",
+    "entrer_contact": "Tuntuɓa",
+    "envoyer_message": "Aika saƙo",
+    "proposer_rdv": "Gabatar da ganawa",
+    "connexion_pour_echanger": "Ku shiga don tattaunawa da wannan memba.",
+    "amis_requis": "Dole ku zama abokai kafin ku aika saƙo.",
+    "actions": "Ayyuka",
+    "profil_signale": "An bayar da rahoton bayanan martaba"
+  },
+  "compte": {
+    "erreur_chargement": "Kuskure yayin loda bayanan martaba",
+    "erreur_reseau": "Kuskuren intanet",
+    "erreur_modification": "Kuskure yayin gyara bayanan martaba",
+    "profil_modifie": "An gyara bayanan martaba cikin nasara",
+    "erreur_photo": "Kuskure yayin aika hoto",
+    "photo_modifiee": "An sabunta hoto cikin nasara",
+    "erreur_mot_de_passe": "Kuskure yayin canza kalmar sirri",
+    "mot_de_passe_modifie": "An canza kalmar sirri cikin nasara"
+  }
+}

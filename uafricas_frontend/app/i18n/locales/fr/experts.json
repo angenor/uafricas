@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Le répertoire des expertises africaines et afrodescendantes",
+    "aide": "C'est quoi Diapertise ?",
+    "reinitialiser_filtres": "Réinitialiser les filtres",
+    "voir_profil": "Voir le profil",
+    "contacter": "Contacter",
+    "annees_experience": "{n} an d'expérience | {n} an d'expérience | {n} ans d'expérience",
+    "toutes_specialites": "Toutes les spécialités",
+    "tous_territoires": "Tous les territoires",
+    "specialite": "Spécialité",
+    "situation_professionnelle": "Situation professionnelle",
+    "peu_importe": "Peu importe"
+  },
+  "index": {
+    "titre_page": "Diapertise : le répertoire des expertises africaines | AfricanS",
+    "description_page": "Trouvez les meilleurs experts africains et afrodescendants dans tous les domaines",
+    "faire_connaitre": "Faire connaître mon expertise",
+    "rechercher_expert": "Rechercher un(e) expert(e)",
+    "recherche_placeholder": "Nom, domaine, mot-clé…",
+    "sur_mesure": "Sur mesure",
+    "total": "aucun expert | {n} expert | {n} experts",
+    "trier_par": "Trier par",
+    "tri": {
+      "recent": "Les plus récents",
+      "experience": "Les plus expérimentés",
+      "rating": "Les mieux notés"
+    },
+    "page_precedente": "Page précédente",
+    "page_suivante": "Page suivante",
+    "aucun_titre": "Aucun(e) expert(e) trouvé(e)",
+    "aucun_texte": "Essayez de modifier vos critères de recherche ou explorez d'autres domaines d'expertise."
+  },
+  "categories": {
+    "tout": "Tout",
+    "agriculture": "Agriculture",
+    "informatique": "Informatique",
+    "electronique": "Électronique",
+    "immobilier": "Immobilier",
+    "mecanique": "Mécanique",
+    "sante": "Santé",
+    "education": "Éducation",
+    "finance": "Finance"
+  },
+  "profils": {
+    "tous": "Tous les profils",
+    "recherche_emploi": "En recherche d'emploi",
+    "en_emploi": "En emploi",
+    "consultance": "Consultant",
+    "volontariat_expertise": "Volontariat (partage d'expertise)",
+    "recherche_nouvelles_opportunites": "En emploi mais à la recherche de nouvelles opportunités"
+  },
+  "objectifs": {
+    "reseautage": "Réseautage",
+    "consultance": "Consultance",
+    "recherche_emploi": "Recherche d'emploi",
+    "offre_services_court_terme": "Offre de services court terme",
+    "travail_vacances": "Travail de vacances (Sabbafrica)",
+    "volontariat": "Volontariat",
+    "benevolat": "Bénévolat"
+  },
+  "carte_fil": {
+    "rejoint": "Rejoint {quand}",
+    "bandeau": "Nouvelle expertise disponible sur Diapertise",
+    "action": "met son expertise à disposition"
+  },
+  "carte": {
+    "expert_defaut": "Expert",
+    "photo_de": "Photo de {nom}"
+  },
+  "decouverte": {
+    "intro": "Partout dans le monde, des Africaines et des Africains, sur le continent comme dans les diasporas, portent des savoir-faire précieux. {marque} les rassemble en un seul endroit pour les rendre {visibles}, au service du développement du continent.",
+    "intro_visibles": "visibles et faciles à solliciter",
+    "ce_que_vous_pouvez": "Ce que vous pouvez y faire",
+    "outils_titre": "Les outils à votre disposition",
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Mobiliser la richesse des talents de la diaspora, renforcer les compétences techniques, scientifiques et managériales en Afrique, et faire circuler les savoirs et les bonnes pratiques.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Un répertoire mondial",
+        "texte": "Découvrez des experts et des professionnels africains et afrodescendants, où qu'ils soient."
+      },
+      "recherche": {
+        "titre": "Une recherche sur mesure",
+        "texte": "Filtrez par domaine, territoire ou situation professionnelle et affinez selon vos critères."
+      },
+      "contact": {
+        "titre": "Un contact direct",
+        "texte": "Consultez la fiche d'un expert et prenez contact directement avec lui."
+      },
+      "proposer": {
+        "titre": "Proposez votre expertise",
+        "texte": "Déposez votre candidature et votre CV pour rejoindre le répertoire des experts."
+      }
+    },
+    "outils": {
+      "base": "Base de données d'experts",
+      "multicritere": "Recherche multicritère",
+      "fiches": "Fiches détaillées",
+      "candidature": "Candidature en ligne",
+      "notation": "Notation & recommandations"
+    }
+  },
+  "filtres": {
+    "titre": "Filtres",
+    "zone": {
+      "tout": "Mondial",
+      "afrique": "Afrique",
+      "hors_afrique": "Hors Afrique"
+    },
+    "tous_territoires_afrique": "Tous les territoires d'Afrique",
+    "tous_territoires_hors_afrique": "Tous les territoires hors Afrique",
+    "zone_titre": "Zone",
+    "situation": "Situation"
+  },
+  "hero": {
+    "titre": "Mobiliser une expertise de pointe",
+    "sous_titre": "Connectez-vous avec les meilleurs experts africains et afrodescendants",
+    "texte": "Valoriser en un seul endroit l'expertise africaine et afrodescendante et encourager les entreprises en Afrique à recourir aux ressources pertinentes sur le continent et au-delà.",
+    "en_savoir_plus": "En savoir plus sur Diapertise",
+    "recherche_placeholder": "Rechercher un(e) expert(e), une compétence…",
+    "stat_experts": "Experts",
+    "stat_domaines": "Domaines",
+    "stat_territoires": "Territoires"
+  },
+  "notation": {
+    "erreur": "Impossible d'enregistrer la note",
+    "titre": "Note",
+    "moyenne": "{note}/5",
+    "avis": "aucun avis | {n} avis | {n} avis",
+    "votre_note": "Votre note",
+    "notez": "Notez cet expert",
+    "donner_note": "Donner la note de {n} sur 5",
+    "connexion": "Connectez-vous pour noter cet expert."
+  },
+  "sur_mesure": {
+    "titre": "Trouver un(e) expert(e) sur mesure",
+    "sous_titre": "Affinez vos critères étape par étape pour identifier le profil idéal",
+    "compteur": "{nombre} expert correspond à vos critères | {nombre} expert correspond à vos critères | {nombre} experts correspondent à vos critères",
+    "domaine": {
+      "titre": "Domaine d'expertise",
+      "sous_titre": "Dans quel domaine cherchez-vous un(e) expert(e) ?"
+    },
+    "territoire": {
+      "sous_titre": "Sur quel territoire souhaitez-vous trouver cet(te) expert(e) ?"
+    },
+    "situation": {
+      "sous_titre": "Quelle disponibilité recherchez-vous ?"
+    },
+    "recherche": {
+      "titre": "Mot-clé (facultatif)",
+      "sous_titre": "Une compétence précise, un nom, un secteur…",
+      "placeholder": "Ex. : énergie solaire, droit des affaires…"
+    },
+    "aucun": "Aucun",
+    "rechercher_territoire": "Rechercher un territoire…",
+    "aucun_territoire": "Aucun territoire ne correspond à « {terme} ».",
+    "passer": "Passer",
+    "reinitialiser_criteres": "Réinitialiser les critères",
+    "voir_resultats": "Voir {n} résultat | Voir {n} résultat | Voir {n} résultats",
+    "voir_tous": "Voir tous les experts"
+  },
+  "presentation": {
+    "sous_titre": "Les talents africains, réunis et faciles à solliciter",
+    "compris": "J'ai compris"
+  },
+  "devenir": {
+    "titre": "Apporter mon expertise",
+    "titre_page": "Apporter mon expertise | AfricanS",
+    "sous_titre": "Complétez votre profil et présentez votre expertise. Votre demande sera examinée par un administrateur avant publication.",
+    "ma_candidature": "Ma candidature",
+    "etape_sur": "Étape {n} sur {total}",
+    "succes": {
+      "titre": "Demande envoyée",
+      "texte": "Elle sera examinée par un administrateur. Vous serez prévenu de la décision."
+    },
+    "voir_expertises": "Voir les expertises",
+    "mon_profil": "Mon profil",
+    "active": {
+      "deja_expert": "Vous êtes déjà expert",
+      "en_examen": "Demande en cours d'examen",
+      "publiee": "Votre expertise est publiée dans le répertoire.",
+      "a_examiner": "Un administrateur doit encore l’examiner. Vous serez prévenu de la décision."
+    },
+    "refusee": {
+      "titre": "Votre demande précédente a été refusée.",
+      "texte": "Vous pouvez la corriger et la soumettre à nouveau."
+    },
+    "etapes_aria": "Étapes de la candidature",
+    "changer_photo": "Changer la photo",
+    "photo_aide": "JPEG ou PNG, format carré recommandé.",
+    "champs": {
+      "fonction": "Fonction *",
+      "fonction_placeholder": "Ex. : ingénieure logiciel, médecin, agronome…",
+      "territoire": "Territoire de résidence *",
+      "domaine": "Domaine d'expertise *",
+      "domaine_autre": "Précisez votre domaine *",
+      "domaine_autre_placeholder": "Votre domaine d'expertise",
+      "specialites": "Spécialités (facultatives)",
+      "specialites_aide": "Sous-domaines ou compétences précises. Quinze au maximum.",
+      "specialites_placeholder": "Ex. : développement web, cardiologie…",
+      "biographie": "Biographie *",
+      "biographie_placeholder": "Votre parcours, ce que vous savez faire, ce que vous cherchez à transmettre.",
+      "biographie_aide": "Entre 10 et 5 000 caractères.",
+      "annees": "Années d'expérience *",
+      "situations": "Situation(s) professionnelle(s) *",
+      "objectifs": "Objectifs actuels (facultatifs)",
+      "realisations": "Réalisations (facultatives)",
+      "realisations_placeholder": "Une réalisation marquante",
+      "portfolio": "Portfolio / site web (facultatif)",
+      "linkedin": "Profil LinkedIn (facultatif)",
+      "cv": "CV (facultatif, PDF)",
+      "choisir_fichier": "Choisir un fichier",
+      "aucun_fichier": "Aucun fichier sélectionné",
+      "cv_aide": "PDF uniquement, 10 Mo maximum."
+    },
+    "retirer": "Retirer {nom}",
+    "retirer_realisation": "Retirer la réalisation {n}",
+    "envoi_en_cours": "Envoi en cours…",
+    "soumettre": "Soumettre ma demande",
+    "progression": "Progression",
+    "bon_a_savoir": {
+      "titre": "Bon à savoir",
+      "examen": "Votre demande est examinée par un administrateur avant publication.",
+      "profil": "La fonction, le territoire et la photo mettent aussi à jour votre profil.",
+      "saisie": "La saisie n'est pas conservée si vous quittez la page."
+    },
+    "etapes": {
+      "profil": "Mon profil",
+      "expertise": "Mon expertise",
+      "parcours": "Mon parcours",
+      "references": "Mes références"
+    },
+    "erreurs": {
+      "cv_pdf": "Le CV doit être un fichier PDF.",
+      "cv_taille": "Le CV ne doit pas dépasser 10 Mo.",
+      "fonction": "Votre fonction est requise.",
+      "territoire": "Sélectionnez votre territoire de résidence.",
+      "domaine": "Choisissez un domaine d'expertise.",
+      "domaine_autre": "Précisez votre domaine d'expertise.",
+      "domaine_autre_longueur": "La précision ne doit pas dépasser 120 caractères.",
+      "biographie_courte": "La biographie doit contenir au moins 10 caractères.",
+      "biographie_longue": "La biographie ne doit pas dépasser 5000 caractères.",
+      "annees": "Le nombre d'années doit être positif.",
+      "situations": "Sélectionnez au moins une situation professionnelle.",
+      "portfolio": "Le lien doit commencer par http:// ou https://",
+      "linkedin": "Indiquez une URL LinkedIn valide (https://www.linkedin.com/…).",
+      "corriger": "Veuillez corriger les champs indiqués.",
+      "non_enregistree": "La demande n'a pas pu être enregistrée.",
+      "soumission": "Une erreur est survenue lors de la soumission."
+    }
+  }
+}

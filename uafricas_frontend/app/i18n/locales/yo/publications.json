@@ -1,0 +1,87 @@
+{
+  "anonyme": "Aláìlórúkọ",
+  "africanite": {
+    "erreur_reseau": "Àṣìṣe nẹ́tíwọ̀ọ̀kì",
+    "publication_impossible": "A kò lè tẹ̀ ẹ́ jáde"
+  },
+  "composeur": {
+    "label": "Pín nǹkan kan",
+    "placeholder": "Ẹ pín nǹkan kan lónìí…"
+  },
+  "contribution": {
+    "prejuge": "Ẹ̀tanú",
+    "realite": "Òtítọ́",
+    "objectif": "Èrò",
+    "urgence": "Kánjúkánjú : {valeur}",
+    "gravite": "Bí ó ṣe le tó : {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "kò sí ìpàdé tó ṣí sílẹ̀ | ìpàdé {n} ló ṣí sílẹ̀ | ìpàdé {n} ló ṣí sílẹ̀",
+    "suivre": "Tẹ̀lé live náà",
+    "action": "ń darí yàrá kan ní tààrà"
+  },
+  "partage": {
+    "a_partage": "pín {objet}",
+    "a_partage_publication": "pín àtẹ̀jáde kan",
+    "a_partage_profil": "pín pírófáìlì kan",
+    "a_partage_territoire": "pín agbègbè kan",
+    "a_partage_video": "pín fídíò kan",
+    "decouvrir": "Ṣàwárí",
+    "badge_profil": "Pírófáìlì",
+    "badge_biblio": "Ilé ìkàwé"
+  },
+  "element": {
+    "secteur": {
+      "label": "Ẹ̀ka",
+      "article": "ẹ̀ka àǹfààní kan",
+      "pied": "Ẹ̀ka àǹfààní"
+    },
+    "recette": {
+      "label": "Ìlànà oúnjẹ",
+      "article": "ìlànà oúnjẹ kan",
+      "pied": "Ìlànà oúnjẹ"
+    },
+    "site": {
+      "label": "Ibi",
+      "article": "ibi ìrìnàjò afẹ́ kan",
+      "pied": "Ibi ìrìnàjò afẹ́"
+    },
+    "personnalite": {
+      "label": "Ènìyàn pàtàkì",
+      "article": "ènìyàn pàtàkì kan",
+      "pied": "Ènìyàn olókìkí"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "pín ìkànnì tẹlifíṣọ̀n kan",
+      "badge": "Ìkànnì"
+    },
+    "station_radio": {
+      "verbe": "pín ilé iṣẹ́ rédíò kan",
+      "badge": "Ilé iṣẹ́ rédíò"
+    },
+    "emission_tele": {
+      "verbe": "pín ètò tẹlifíṣọ̀n kan",
+      "badge": "Ètò TV"
+    },
+    "emission_radio": {
+      "verbe": "pín ètò rédíò kan",
+      "badge": "Ètò rédíò"
+    },
+    "episode_tele": {
+      "verbe": "pín apá tẹlifíṣọ̀n kan",
+      "badge": "Apá TV"
+    },
+    "episode_radio": {
+      "verbe": "pín apá rédíò kan",
+      "badge": "Apá rédíò"
+    }
+  },
+  "territoire": {
+    "capitale": "Olú-ìlú :",
+    "decouvrir": "Ṣàwárí agbègbè náà",
+    "voir_fiche": "Wo ìwé àlàyé"
+  }
+}

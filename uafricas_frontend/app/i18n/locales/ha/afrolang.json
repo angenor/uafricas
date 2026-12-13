@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Karɓa",
+    "confirmer_refus": "Tabbatar da ƙi",
+    "confirmer_retrait": "Ku janye amincewarku a matsayin mai rakiya? Ba za a ƙara nuna ku a bainar jama'a ba.",
+    "groupe_ethnique": "Ƙabila: {nom}",
+    "recommande_par": "{auteur} ne ya ba da shawarar ku:",
+    "refus_explication": "Dalilin na zaɓi ne kuma {pas_transmis} ga mutumin da ya ba da shawarar ku.",
+    "refus_pas_transmis": "ba za a aika shi ba",
+    "refus_placeholder": "Dalili na ciki (na zaɓi, ≤ haruffa 500)…",
+    "refus_titre": "Ƙi wannan shawarar",
+    "refuser": "Ƙi",
+    "retirer_consentement": "Janye amincewata",
+    "salle": "Ɗaki \"{titre}\"",
+    "statuts": {
+      "acceptee": "An karɓa: ana nuna shi a bainar jama'a",
+      "en_attente": "Ana jiran amsarku",
+      "refusee": "An ƙi",
+      "retiree": "An janye amincewa"
+    }
+  },
+  "accueil": {
+    "administrateurs": "babu mai gudanarwa | mai gudanarwa {n} | masu gudanarwa {n}",
+    "aide": "Mene ne Afrolang?",
+    "aucun_cours_prive": "Babu darasi na sirri a wannan ɗakin.",
+    "chargement_cours_prives": "Ana loda darussan sirri…",
+    "code_incorrect": "Lambar ba daidai ba ce.",
+    "confirmer_suppression_privee": "Share wannan ɗakin sirri har abada? Za a gama zaman da ke gudana.",
+    "details_salle": "Cikakken bayanin ɗaki",
+    "echec_modification": "Gyara ya gaza.",
+    "echec_suppression": "Sharewa ta gaza.",
+    "erreur_reseau": "Kuskuren intanet, ku sake gwadawa.",
+    "format_code_invalide": "Tsari bai inganta ba (haruffa 4 zuwa 16, harafi/lamba/{caracteres}).",
+    "intro": "Ku koyi wani harshen Afirka ko na zuriyar Afirka daga nesa, kuma ku haɗu da masu amfani da shi. Kowane ɗaki wuri ne na taron bidiyo a buɗe; darussan sirri a cikinsa ana kare su da lambar da marubucinsu ya bayar.",
+    "masquer_message": "Ɓoye saƙon",
+    "meta_description": "Ku gano ɗakunan Afrolang: taron bidiyo don koyon harsunan Afirka. Wolof, Swahili, Lingala da ma wasu da yawa.",
+    "moderateurs": "mai sa ido {n} | mai sa ido {n} | masu sa ido {n}",
+    "navigation_impossible": "Ba a iya kewayawa ba",
+    "nouveau_code": "Sabuwar lambar sirri",
+    "nouveau_code_aide": "Haruffa 4 zuwa 16 (harafi, lamba ko {caracteres}).",
+    "nouveau_code_placeholder": "sabuwarLamba!",
+    "ouverture_impossible": "Ba a iya buɗe ɗakinku na sirri ba.",
+    "page_precedente": "Shafin baya",
+    "page_suivante": "Shafi na gaba",
+    "pagination": "Shafukan ɗakuna",
+    "privee_creee": "An ƙirƙira ɗakin sirri",
+    "proposer": "Gabatar da ɗaki",
+    "recherche_placeholder": "Ɗaki, harshe…",
+    "reinitialiser_filtres": "Sake saita matattara",
+    "salle_fermee_admin": "Hukuma ta rufe ɗakin",
+    "stats_cours_prives": "Darussan sirri",
+    "stats_sessions_en_cours": "Zamomi masu gudana",
+    "titre_page": "Ɗakunan Afrolang - AfricanS",
+    "trop_tentatives": "Ƙoƙari ya yi yawa, ku sake gwadawa bayan 'yan mintuna.",
+    "vide_filtre_texte": "Ku gwada wani harshe, wani yanki, ko ku sake farawa daga farko.",
+    "vide_filtre_titre": "Babu ɗakin da ya dace da sharuɗɗanku",
+    "vide_texte": "Ku gabatar da ɗaki na farko don harshen da kuke son raya shi.",
+    "vide_titre": "Babu ɗaki a yanzu"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: mai gudanar da ɗaki",
+    "titre": "Masu gudanar da ɗakin"
+  },
+  "decouverte": {
+    "compris": "Na fahimta",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Ku shiga tarukan tattaunawa kai tsaye kuma ku sami mai rakiya don ci gaba.",
+        "titre": "Tarukan bita & rakiya"
+      },
+      "propres_salles": {
+        "texte": "Ku gabatar da ɗaki na jama'a ko ku ƙirƙira ɗakin sirri da lambar kariya don ƙungiyarku.",
+        "titre": "Ɗakunanku na kanku"
+      },
+      "ressources": {
+        "texte": "Ku sami haruffa, ƙamus da takardu, bidiyoyi da mahaɗan da aka raba a kowane ɗaki.",
+        "titre": "Kayan koyo ta harshe"
+      },
+      "salles": {
+        "texte": "Ku shiga ɗakunan taron bidiyo ta harshe da ta yanki don yin aiki tare da masu harshen na asali.",
+        "titre": "Ɗakunan harshe kai tsaye"
+      }
+    },
+    "intro": "Harsunan Afirka da na zuriyar Afirka da yawa suna ɓacewa sannu a hankali, kuma sabbin tsararraki suna nisanta da su. {marque} wuri ne na haɗin gwiwa a intanet da ke tara masu harshen na asali, ɗalibai, malamai, masu bincike da 'yan ƙasashen waje don {mission}, tare.",
+    "intro_mission": "koyo, isarwa da ceton waɗannan harsuna",
+    "objectif_texte": "Kiyayewa da farfaɗo da harsunan Afirka, sauƙaƙa koyonsu ga kowa, da ƙarfafa dangantakar al'adu tsakanin Afirka da 'yan ƙasashen waje.",
+    "objectif_titre": "Manufarmu",
+    "outils": {
+      "chat": "Hira kai tsaye",
+      "reactions": "Martani kai tsaye",
+      "ressources": "Kayan koyo da aka raba",
+      "tableau_blanc": "Farin allo mai mu'amala",
+      "visio": "Taron bidiyo"
+    },
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "que_faire": "Abin da za ku iya yi a nan",
+    "sous_titre": "Kiyayewa, isarwa da farfaɗo da harsunanmu"
+  },
+  "duree": {
+    "heures": "awa {h}",
+    "heures_minutes": "awa {h} minti {m}",
+    "minutes": "minti {m}"
+  },
+  "erreurs": {
+    "acceptation": "Kuskure yayin karɓa",
+    "accorder_permission": "Ba a iya ba da izini ba.",
+    "ajout_lien": "Kuskure yayin ƙara mahaɗi",
+    "ajout_video": "Kuskure yayin ƙara bidiyo",
+    "archivage": "Kuskure yayin adanawa a taskar bayanai",
+    "chargement": "Kuskure yayin lodawa",
+    "chargement_groupes": "Kuskure yayin loda ƙabilu",
+    "chargement_ressources": "Kuskure yayin loda kayan koyo",
+    "chargement_salles": "Kuskure yayin loda ɗakuna",
+    "chargement_salles_privees": "Kuskure yayin loda ɗakunan sirri",
+    "charger_permissions_tableau": "Ba a iya loda izinin farin allo ba.",
+    "code_incorrect": "Lambar ba daidai ba ce",
+    "conflit_proposition": "Rikici: akwai ɗaki ko shawara tuni don wannan ƙabilar.",
+    "couper_micro": "Ba a iya kashe wannan makirufo ba.",
+    "couper_micros": "Ba a iya kashe makirufofin ba.",
+    "creation_salle_privee": "Kuskure yayin ƙirƙirar ɗakin sirri",
+    "creation_session": "Kuskure yayin ƙirƙirar zama",
+    "demarrage_livestream": "Kuskure yayin fara watsa kai tsaye",
+    "demarrage_session": "Kuskure yayin fara zama",
+    "echec_mise_en_evidence": "Haskakawa ta gaza.",
+    "envoi": "Kuskure yayin aikawa",
+    "envoi_document": "Kuskure yayin aika takarda",
+    "generation_jeton": "Kuskure yayin samar da alamar shiga",
+    "generique": "Kuskure",
+    "inconnue": "Kuskuren da ba a sani ba",
+    "mettre_en_evidence": "Ba a iya haskakawa ba.",
+    "modification_code": "Kuskure yayin gyara lambar",
+    "proposition_decidee": "An riga an yanke hukunci kan wannan shawarar, ba za a iya janye ta ba.",
+    "recommandation": "Kuskure yayin ba da shawara",
+    "refus": "Kuskure yayin ƙi",
+    "reseau": "Kuskuren intanet",
+    "retirer_mise_en_evidence": "Ba a iya cire haskakawa ba.",
+    "retirer_moderation": "Ba a iya cire ikon sa ido ba.",
+    "retirer_permission": "Ba a iya cire izini ba.",
+    "retrait": "Kuskure yayin janyewa",
+    "salle_introuvable": "Ba a sami ɗakin ba",
+    "salle_privee_archivee": "An adana wannan ɗakin sirri a taskar bayanai",
+    "salle_privee_existante": "Akwai ɗakin sirri tuni",
+    "salle_privee_introuvable": "Ba a sami ɗakin sirri ba",
+    "session_introuvable": "Ba a sami zaman ba",
+    "soumission": "Kuskure yayin miƙawa",
+    "suppression": "Kuskure yayin sharewa",
+    "trop_rejets": "An ƙi shawarwari da yawa kwanan nan. Ku sake gwadawa bayan 'yan kwanaki.",
+    "trop_tentatives": "Ƙoƙari ya yi yawa, ku jira 'yan mintuna",
+    "verification_code": "Kuskure yayin tabbatar da lambar"
+  },
+  "filtres": {
+    "appliquer": "Aiwatar da matattara",
+    "langues": "Harsuna",
+    "resultats": "ɗaki {n} cikin {total} | ɗaki {n} cikin {total} | ɗakuna {n} cikin {total}",
+    "resultats_court": "Sakamako",
+    "resultats_filtres": "Sakamakon da aka tace",
+    "statistiques": "Ƙididdiga",
+    "territoire_origine": "Yankin asali",
+    "territoires_origine": "Yankunan asali",
+    "titre": "Matattara",
+    "total_salles": "Jimillar ɗakuna",
+    "tous_territoires": "Duk yankuna",
+    "toutes_langues": "Duk harsuna",
+    "zones": {
+      "afrique": "Afirka",
+      "hors_afrique": "Wajen Afirka",
+      "tout": "Duniya baki ɗaya"
+    }
+  },
+  "hero": {
+    "badge": "Ku koyi harsunan Afirka kai tsaye",
+    "salles_actives": "Ɗakuna masu aiki",
+    "sessions_en_direct": "Zamomi kai tsaye",
+    "sous_titre": "Ku shiga zamomin taron bidiyo da aka keɓe don koyon harsunan Afirka",
+    "titre": "Ɗakunan Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Ba a ba da izinin shiga ba: ku shigar da lambar sirri daga jerin ɗakunan sirri.",
+    "archivee": "An adana wannan ɗakin sirri a taskar bayanai.",
+    "connexion": "Ana haɗawa da ɗakin sirri…",
+    "erreur_connexion": "Kuskure yayin haɗawa.",
+    "impossible_rejoindre": "Ba a iya shiga ɗakin sirri ba.",
+    "indisponible": "Ɗakin sirri ba ya samuwa",
+    "session_introuvable": "Ba a sami zaman ba bayan farawa.",
+    "titre_page": "Ɗakin sirri na Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Lambar sirri:",
+    "connexion": "Ana haɗawa da watsa kai tsaye…",
+    "creer_privee_titre": "Ƙirƙira ɗakin sirri daga wannan ɗakin jama'a",
+    "echec_creation": "Ƙirƙira ta gaza, ku sake gwadawa.",
+    "impossible_demarrer": "Ba a iya farawa ko shiga watsa kai tsaye ba.",
+    "indisponible": "Watsa kai tsaye ba ya samuwa",
+    "notez_le": "Ku rubuta ta, ba za a sake nuna ta ba har abada.",
+    "privee_creee": "An ƙirƙira ɗakin sirri!",
+    "retour_salles": "Koma ɗakuna",
+    "titre_page": "Watsa kai tsaye na Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "An haɗa",
+    "roles": {
+      "moderateur": "Mai sa ido",
+      "observateur": "Mai kallo",
+      "participant": "Mahalarci"
+    }
+  },
+  "proposer": {
+    "aucune": "Babu shawara a yanzu.",
+    "onglet_mes_propositions": "Shawarwarina",
+    "onglet_soumettre": "Miƙa",
+    "soumettre": "Miƙa shawarar",
+    "sous_titre": "Don wani harshen Afirka da ƙabilarsa",
+    "statuts": {
+      "rejetees": "An ƙi",
+      "retirees": "An janye",
+      "tous": "Duk matsayi",
+      "validees": "An amince"
+    },
+    "suivi": "Bin diddigin abubuwan da na miƙa",
+    "titre": "Gabatar da ɗakin Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Sharhin mai gudanarwa",
+    "confirmer_retrait": "Da gaske kuna son janye wannan shawarar?",
+    "decidee_le": "An yanke hukunci ranar {date}",
+    "retrait_en_cours": "Ana janyewa…",
+    "soumise_le": "An miƙa ranar {date}",
+    "statuts": {
+      "rejetee": "An ƙi",
+      "retiree": "An janye",
+      "validee": "An amince"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Lambar harshe",
+    "code_placeholder": "Misali wo",
+    "continent_autres": "Sauran",
+    "description_placeholder": "Ku gabatar da ɗakin da kuke shiryawa a taƙaice…",
+    "echec": "Miƙawa ta gaza. Ku duba filayen kuma ku sake gwadawa.",
+    "examen": "Mai gudanar da dandalin zai duba shawararku.",
+    "groupe_aide": "Jerin bai cika ba: idan ƙabilarku ba ta ciki, ku zaɓi \"Wani dabam\" kuma ku rubuta sunanta.",
+    "groupe_autre": "Wani dabam (a bayyana)…",
+    "groupe_libre": "Sunan ƙabilar",
+    "groupe_libre_placeholder": "Misali Bassa, Sérère, Créole na Haiti…",
+    "groupe_selectionner": "Zaɓi ƙabila",
+    "justification": "Dalili",
+    "justification_placeholder": "Me ya sa wannan ɗakin zai zama da amfani? Ga wa?",
+    "langue_placeholder": "Misali Wolof",
+    "succes": "An miƙa shawarar cikin nasara. Mai gudanarwa zai ba ku amsa nan ba da jimawa ba.",
+    "territoire_recherche": "Bincika yanki…",
+    "territoires_aide": "Ku zaɓi aƙalla yanki ɗaya inda ake magana da harshen, har da wajen Afirka ('yan ƙasashen waje, harsunan créole, harsunan zuriyar Afirka).",
+    "territoires_aucun": "Babu yankin da ya dace da bincikenku.",
+    "territoires_chargement": "Ana loda yankuna…",
+    "territoires_selectionnes": "an zaɓi {n} | an zaɓi {n} | an zaɓi {n}",
+    "titre_placeholder": "Misali Mu koyi Wolof tare"
+  },
+  "redirection": {
+    "ouverture_livestream": "Ana buɗe watsa kai tsaye…"
+  },
+  "ressource_form": {
+    "contribuer": "Ba da gudummawa",
+    "description": "Bayani (na zaɓi)",
+    "fichier": "Fayil (PDF, DOC, DOCX, ODT, iyaka 20 MB)",
+    "fichier_trop_gros": "Fayil ɗin ya wuce 20 MB.",
+    "membre_id": "ID na memban da aka ba da shawara (UUID)",
+    "membre_recherche_a_venir": "Binciken mai amfani, za a haɗa shi a sigar gaba.",
+    "motif": "Dalilin ba da shawara (≥ haruffa 20)",
+    "motif_compteur": "{n}/2000 (aƙalla 20)",
+    "titre": "Ba da gudummawar kayan koyo",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "Dole URL ya fara da https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube bai inganta ba"
+  },
+  "ressources": {
+    "confirmer_suppression": "Share \"{titre}\" har abada?",
+    "filtres": {
+      "accompagnateurs": "Masu rakiya",
+      "documents": "Takardu",
+      "liens": "Mahaɗai",
+      "videos": "Bidiyoyi"
+    },
+    "panneau": {
+      "acces_prive_requis": "Ana buƙatar izinin shiga ɗakin sirri.",
+      "ajouter": "Ƙara kayan koyo",
+      "aucune": "Babu kayan koyon da aka bayar a yanzu.",
+      "connexion_requise": "Ku shiga don ba da gudummawa.",
+      "salle_gelee": "Hukuma ta dakatar da ɗakin, an dakatar da gudummawa.",
+      "sous_titre": "Ƙamus, haruffa, kalmomi, furuci, darussa, bidiyoyi, da sauransu.",
+      "titre": "Kayan koyo masu amfani don koyon harshen, waɗanda al'umma ta ƙara."
+    },
+    "statuts": {
+      "acceptee": "An karɓa",
+      "refusee": "An ƙi",
+      "retiree": "An janye"
+    },
+    "taille": {
+      "ko": "{n} KB",
+      "mo": "{n} MB",
+      "octets": "{n} B"
+    },
+    "types": {
+      "accompagnateur": "Mai rakiya",
+      "document": "Takarda",
+      "lien": "Mahaɗi",
+      "ressource": "Kayan koyo",
+      "video": "Bidiyo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} mai aiki | {n} mai aiki | {n} masu aiki",
+    "canal_prive": "Tasha ta sirri ({n})",
+    "cours": "darasi {n}",
+    "desactivee": "Hukuma ta kashe ɗakin",
+    "description_defaut": "Ɗakin taron bidiyo don koyon harshe",
+    "en_direct": "{n} kai tsaye",
+    "territoire_origine_aria": "Yankin asali: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Hukuma ta kashe shi"
+  },
+  "salle_infos": {
+    "alphabet": "Haruffa",
+    "code_langue": "Lambar harshen",
+    "consulter": "Duba",
+    "cours_prives": "babu darasi na sirri | darasi na sirri {n} | darussan sirri {n}",
+    "demarrer": "Fara",
+    "dictionnaire": "Ƙamus",
+    "fermee_admin": "Hukuma ta rufe ɗakin.",
+    "groupe_ethnique": "Ƙabila",
+    "langue_cible": "Harshen da ake koyo",
+    "live_en_cours": "Ana watsawa kai tsaye",
+    "moderateurs_attitres": "babu mai sa ido na dindindin | mai sa ido na dindindin {n} | masu sa ido na dindindin {n}",
+    "non_demarree": "Ba a fara ba",
+    "salle": "Ɗaki",
+    "salle_fermee": "An rufe ɗakin",
+    "suivre_live": "Kalli kai tsaye"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Marubucin da ba a sani ba",
+    "connexion": "Ana haɗawa…",
+    "modifier_code": "Gyara lambar sirri",
+    "ouvrir": "Buɗe ɗakina na sirri",
+    "protegee": "Ana kare shi da lambar sirri",
+    "supprimer": "Share ɗakina na sirri",
+    "vous": "Ku"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Haruffa 4 zuwa 16 (harafi, lamba ko {caracteres}). Ku rubuta ta da kyau: ba za a sake nuna ta ba.",
+    "code_libelle": "Lambar sirri",
+    "creation": "Ana ƙirƙira…",
+    "creer": "Ƙirƙira ɗakin sirri",
+    "description_placeholder": "Ga wa wannan ɗakin yake, yaushe ake haɗuwa…",
+    "erreur_code": "Dole lambar sirri ta ƙunshi haruffa 4 zuwa 16 (harafi, lamba ko {caracteres}).",
+    "erreur_description": "Bayanin ba zai wuce haruffa 1000 ba.",
+    "erreur_existante": "Kuna da ɗakin sirri tuni don wannan ɗakin jama'a.",
+    "erreur_titre": "Dole take ya ƙunshi tsakanin haruffa 5 da 350.",
+    "sous_titre": "Wuri bisa shirinku, ana shiga da lambar sirri.",
+    "succes": "An ƙirƙira ɗakin sirri cikin nasara!",
+    "titre": "Ƙirƙira ɗakina na sirri",
+    "titre_aide": "Tsakanin haruffa 5 da 350.",
+    "titre_libelle": "Taken ɗakin",
+    "titre_placeholder": "Misali: Da'irata ta Wolof ta yamma"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Lambar sirri *",
+    "code_placeholder": "Shigar da lambar",
+    "code_requis": "Ku shigar da lambar sirri.",
+    "explication": "Ana kare wannan ɗakin da lambar sirri, wadda mai jagorantarsa ke bayarwa.",
+    "titre": "Shiga ɗakin sirri",
+    "verification": "Ana tabbatarwa…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "{nom} ne ya ƙara",
+    "ajouter_fichier": "+ Fayil",
+    "ajouter_lien": "+ Mahaɗi na waje",
+    "aucune": "Babu kayan koyo a yanzu.",
+    "confirmer_suppression": "Share wannan kayan koyon?",
+    "echec_envoi": "Aikawa ta gaza (tsari/girma/izini)",
+    "echec_soumission": "Miƙawa ta gaza (URL bai inganta ba?)",
+    "etats": {
+      "en_attente_validation": "Ana jiran amincewa",
+      "publiee": "An wallafa",
+      "refusee": "An ƙi"
+    },
+    "fichier": "Fayil",
+    "fichier_aide": "Fayil (PDF, hotuna, sauti, bidiyo, iyaka 50 MB)",
+    "lien_validation": "Za a wallafa mahaɗin bayan mai sa ido ya amince.",
+    "modale_fichier": "Ƙara fayil",
+    "modale_lien": "Miƙa mahaɗi na waje",
+    "titre": "Kayan koyo",
+    "titre_fichier_requis": "Take da fayil tilas ne",
+    "titre_url_requis": "Take da URL tilas ne"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Babu sharhi: ku fara tattaunawa.",
+      "chargement": "Ana loda sharhi…",
+      "envoi_impossible": "Ba a iya aikawa ba, ku duba haɗinku kuma ku sake gwadawa.",
+      "envoyer": "Aika sharhi",
+      "envoyer_aide": "Aika (Enter): Shift+Enter don sabon layi",
+      "fermer": "Rufe sharhi",
+      "nouveaux": "babu sabon saƙo | sabon saƙo {n} | sababbin saƙonni {n}",
+      "placeholder": "Rubuta sharhi…"
+    },
+    "controles": {
+      "activer_camera": "Kunna kyamara",
+      "activer_micro": "Kunna makirufo",
+      "couper_camera": "Kashe kyamara",
+      "couper_micro": "Kashe makirufo",
+      "partager_ecran": "Raba allo",
+      "tableau_blanc": "Farin allo"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · aƙalla haruffa goma",
+      "en_cours": "Ana rufewa…",
+      "explication": "Za a katse zaman nan take ga duk mahalarta. Za a ajiye dalilin kuma a aika shi ga ƙungiyar sa ido.",
+      "fermer": "Rufe zaman",
+      "motif": "Dalilin rufewa *",
+      "motif_placeholder": "Ku bayyana abin da ya sa za a rufe.",
+      "sous_titre": "Ana rubuta wannan hukuncin kuma a sanar da shi",
+      "titre": "Rufe zaman saboda cin zarafi"
+    },
+    "grille": {
+      "attente": "Ana jiran mahalarta…",
+      "en_train_de_parler": "Yana magana",
+      "en_vedette": "An haskaka"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Babu mahalarcin da za a ba izini.",
+      "aucun_micro_ouvert": "Babu makirufon da ke kunne.",
+      "ce_participant": "wannan mahalarcin",
+      "ce_participant_majuscule": "Wannan mahalarcin",
+      "couper": "Kashe",
+      "couper_micro_de": "Kashe makirufon {nom}",
+      "desactiver": "Kashe",
+      "erreurs": {
+        "attribution": "Kuskure yayin bayarwa.",
+        "deja_moderateur": "Mai amfanin ya riga ya zama mai sa ido na zama.",
+        "echec_coupure": "Kashewa ta gaza.",
+        "echec_coupure_generale": "Kashe duka ya gaza.",
+        "echec_nomination": "Naɗi ya gaza.",
+        "echec_operation": "Aikin ya gaza.",
+        "echec_retrait": "Cirewa ta gaza.",
+        "irrevocable": "Wannan matsayi daga ɗakin ya fito: ba za a iya cire shi daga cikin zaman ba.",
+        "moderateur_requis": "Ana buƙatar mai sa ido na zama.",
+        "participant_absent": "Mahalarcin ba ya cikin zaman kuma.",
+        "permission_moderateur": "Ba za a iya cire wannan izini daga mai sa ido ba.",
+        "rang_insuffisant_micro": "Matsayinku bai isa ku kashe wannan makirufo ba.",
+        "reserve_admins": "Iko ne da aka keɓe wa masu gudanarwa.",
+        "spotlight_prive": "Haskakawa ba ta samuwa a zaman sirri."
+      },
+      "fermer": "Rufe allon",
+      "mettre_en_evidence": "Haskaka",
+      "micro_coupe": "An kashe makirufo",
+      "micros": "Makirufofi",
+      "micros_coupes": "ba a kashe makirufo ba. | an kashe makirufo {n}. | an kashe makirufofi {n}.",
+      "mise_en_evidence": "Haskakawa",
+      "moderateurs_session": "Masu sa ido na zama",
+      "niveaux": {
+        "admin_plateforme": "Mai gudanar da dandali",
+        "admin_salle": "Mai gudanar da ɗaki",
+        "aucun": "Ba mai sa ido ba",
+        "createur_salle_privee": "Mai ƙirƙirar ɗaki",
+        "demarreur": "Wanda ya fara",
+        "moderateur_attitre": "Mai sa ido na dindindin",
+        "promu_session": "An naɗa a cikin zama"
+      },
+      "nommer": "Naɗa",
+      "nommer_titre": "Naɗa {nom} mai sa ido na zaman",
+      "panneau_aria": "Allon sa ido na zama",
+      "pas_de_micro_ouvert": "Makirufon {nom} ba ya kunne.",
+      "permissions_aide": "Masu sa ido suna rubutu kai tsaye: sauran mahalarta kaɗai ake lissafawa a nan.",
+      "permissions_tableau": "Izinin farin allo",
+      "rang_insuffisant": "Matsayi bai isa ba",
+      "retirer_titre": "Cire ikon sa ido da aka bayar a cikin zama",
+      "titre": "Sa ido na zama",
+      "tout_couper": "Kashe duka",
+      "tout_couper_titre": "Kashe makirufon duk mahalarta, banda masu sa ido",
+      "utiliser_bouton_micro": "Ku yi amfani da maɓallin makirufonku",
+      "vous_etes": "Ku ne {niveau} a wannan zaman."
+    },
+    "passation": {
+      "attente": "An aika buƙatar sa ido ga wanda ya fara. Za a ba da matsayi kai tsaye cikin {minuteur}.",
+      "moderateur_designe_anonyme": "Wani mai sa ido da aka naɗa",
+      "question": "{nom}, mai sa ido da aka naɗa, ya shigo yanzu. Kuna son miƙa masa ikon sa ido?",
+      "sans_reponse": "Idan babu amsa, za a miƙa masa cikin {minuteur}.",
+      "titre": "Miƙa ikon sa ido",
+      "transmettre": "Miƙa yanzu"
+    },
+    "reactions": {
+      "envoyer": "Aika martani",
+      "reagir_avec": "Mayar da martani da {emoji}"
+    },
+    "salle": {
+      "cette_salle": "wannan ɗakin",
+      "commentaires_aria": "Buɗe wurin sharhi",
+      "commentaires_titre": "Yi sharhi kai tsaye tare da mahalarta",
+      "connexion_perdue": "Haɗi ya katse",
+      "deja_signale": "Kun riga kun bayar da rahoton wannan ɗakin",
+      "en_direct": "KAI TSAYE",
+      "fermer_abus_aria": "Rufe zaman saboda cin zarafi kuma a kashe ɗakin",
+      "fermer_abus_titre": "Rufe saboda cin zarafi (yana kashe ɗakin)",
+      "fermer_salle": "Rufe ɗakin",
+      "micro_coupe": "Mai sa ido ya kashe makirufonku. Kuna iya sake kunna shi.",
+      "moderation": "Sa ido",
+      "moderation_aria": "Buɗe allon sa ido",
+      "moderation_titre": "Izinin farin allo & haskakawa",
+      "participants_aria": "Nuna mahalarta",
+      "reconnexion": "Ana sake haɗawa…",
+      "redimensionner": "Ja don canza girman farin allo",
+      "ressources_aria": "Buɗe allon kayan koyon da aka bayar",
+      "ressources_contribuees": "Kayan koyon da aka bayar",
+      "ressources_titre": "Raba takarda, bidiyon YouTube, mahaɗi ko ba da shawarar mai rakiya",
+      "revenir": "Koma ɗakin",
+      "signalement_deja": "Kun riga kun bayar da rahoton wannan ɗakin.",
+      "signalement_merci": "Mun gode, an karɓi rahotonku.",
+      "signaler_titre": "Bayar da rahoton cin zarafi a wannan ɗakin",
+      "titre_defaut": "Zaman Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Babu mahalarci",
+      "participants": "Mahalarta ({n})",
+      "session": "Zama {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Goge duka",
+      "fermer": "Rufe farin allo",
+      "image_refusee": "An ƙi hoton: tsare-tsaren da aka yarda JPEG/PNG, iyaka 2 MB.",
+      "lecture_seule": "Karatu kawai",
+      "recadrer": "Daidaita",
+      "recadrer_titre": "Daidaita don ganin duk abun ciki"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Raba allo"
+    },
+    "vous_parentheses": "(ku)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "An soke",
+      "en_cours": "Kai tsaye",
+      "planifiee": "An tsara",
+      "terminee": "An gama"
+    },
+    "live": "KAI TSAYE",
+    "max_participants": "Iyaka mahalarta {n}",
+    "pic_participants": "Mafi yawa: mahalarta {n}",
+    "rejoindre": "Shiga zaman",
+    "sans_titre": "Zama marar take",
+    "voir_details": "Duba cikakken bayani",
+    "voir_resume": "Duba taƙaitawa"
+  },
+  "sessions": {
+    "aucune": "Babu zama a yanzu"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Wani dabam",
+      "contenu_inapproprie": "Abun ciki da bai dace ba ko mai firgitarwa",
+      "harcelement": "Cin zarafi ko tsoratarwa",
+      "hors_sujet": "Ba kan maudu'i ba (ba ruwansa da harshen)",
+      "propos_haineux": "Kalaman ƙiyayya ko nuna wariya",
+      "spam": "Spam / talla"
+    },
+    "texte": "Kuna bayar da rahoton {libelle} ga ƙungiyar sa ido.",
+    "titre": "Bayar da rahoton wannan ɗakin"
+  },
+  "stats": {
+    "canal_prive": "Tasha ta sirri",
+    "participants": "Mahalarta",
+    "salles": "Ɗakuna",
+    "terminees": "An gama"
+  }
+}

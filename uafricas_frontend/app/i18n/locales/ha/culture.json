@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Ku gano wadatar al'adun Afirka da damarmakin 'yan ƙasashen waje",
+    "sous_titre": "Wadatar al'adun Afirka",
+    "aide": "Mene ne Africa-culture?",
+    "accroche": "Ƙofofi huɗu zuwa al'adun nahiyar"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Inganta Ɗabi'un Afirka",
+      "description": "Daraja al'adun gargajiya na Afirka da na zuriyar Afirka"
+    },
+    "expertise": {
+      "titre": "Ƙwarewar 'Yan Ƙasashen Waje",
+      "description": "Haskaka ƙwarewa da baiwar 'yan Afirka mazauna ƙasashen waje"
+    },
+    "opportunites": {
+      "titre": "Damarmaki a Afirka",
+      "description": "Takardun bayanai dalla-dalla kan damarmakin Afirka"
+    },
+    "sabbatiques": {
+      "titre": "Musayar Hutun Karatu",
+      "description": "Shirin musayar gogewa da horo mai ɗorewa"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Gada tsakanin al'adun Afirka da na 'yan ƙasashen waje",
+    "intro": "Al'adun Afirka da na zuriyar Afirka suna da wadata mai yawa, amma galibi suna warwatse kuma ba a ganinsu sosai. {marque} wuri ne a intanet da ke haɗa al'ummomin al'adu na nahiyar, zuriyar Afirka da 'yan ƙasashen waje don {mission}.",
+    "intro_mission": "inganta, isar da kuma haɗa tattaunawa tsakanin al'adunmu",
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "valeurs_titre": "Inganta ɗabi'u",
+    "valeurs_texte": "Ku gano al'adun gargajiya na Afirka da na zuriyar Afirka, na zahiri da na baɗini, da tarurruka, cibiyoyin al'adu da kayayyakin da ke raya su.",
+    "expertise_titre": "Ƙwarewar 'yan ƙasashen waje",
+    "expertise_texte": "Ku binciki ƙwarewa da baiwar 'yan Afirka mazauna ƙasashen waje kuma ku gano ƙwararrunsu.",
+    "opportunites_titre": "Damarmaki a Afirka",
+    "opportunites_texte": "Ku duba takardun bayanai dalla-dalla kan damarmaki, fanni bayan fanni da yanki bayan yanki.",
+    "echanges_titre": "Musayar Sabbafrica",
+    "echanges_texte": "Ku gabatar ko ku gano musayar gogewa da horo tsakanin 'yan ƙasashen waje da ƙungiyoyin Afirka.",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Ƙarfafa shaidar Afirka da ta zuriyar Afirka, da kuma bunƙasa tattaunawa tsakanin al'adu da fahimtar juna tsakanin al'ummominmu."
+  }
+}

@@ -31,7 +31,7 @@
               />
             </NuxtLink>
             <h1 class="text-white text-xl font-bold mt-3 tracking-wide">
-              Verifiez votre email
+              {{ t('auth.envoyee.titre') }}
             </h1>
           </div>
         </div>
@@ -46,16 +46,14 @@
           </div>
 
           <p class="text-af-corps text-base mb-2">
-            Un email de vérification a été envoye a :
+            {{ t('auth.envoyee.envoye_a') }}
           </p>
           <p class="text-custom-green font-semibold text-lg mb-6">
-            {{ email || 'votre adresse email' }}
+            {{ email || t('auth.envoyee.votre_adresse') }}
           </p>
 
           <p class="text-af-atone text-sm mb-8 leading-relaxed">
-            Cliquez sur le lien dans l'email pour activer votre compte.
-            Le lien expire dans 24 heures.
-            Pensez a verifier vos spams si vous ne trouvez pas l'email.
+            {{ t('auth.envoyee.instructions') }}
           </p>
 
           <!-- Message de succes apres renvoi -->
@@ -64,10 +62,10 @@
             class="bg-af-vert/10 border border-af-vert/30 text-af-vert px-4 py-3 rounded-lg text-sm mb-4"
           >
             <div class="flex items-center justify-center">
-              <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="h-4 w-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
-              Nouvel email de vérification envoye !
+              {{ t('auth.envoyee.nouvel_email') }}
             </div>
           </div>
 
@@ -89,7 +87,7 @@
             <div class="flex items-center justify-center">
               <svg
                 v-if="loading"
-                class="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                class="animate-spin -ms-1 me-3 h-5 w-5 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -101,9 +99,9 @@
                   d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                 />
               </svg>
-              <span v-if="loading">Envoi en cours...</span>
-              <span v-else-if="compteur > 0">Renvoyer dans {{ compteur }}s</span>
-              <span v-else>Renvoyer l'email de vérification</span>
+              <span v-if="loading">{{ t('commun.etats.envoi') }}</span>
+              <span v-else-if="compteur > 0">{{ t('auth.verification.renvoyer_dans', { n: compteur }) }}</span>
+              <span v-else>{{ t('auth.connexion.renvoyer_verification') }}</span>
             </div>
           </button>
 
@@ -113,7 +111,7 @@
               to="/login"
               class="text-custom-green hover:text-custom-chocolat font-semibold transition-colors duration-300 hover:underline"
             >
-              Retour a la connexion
+              {{ t('auth.verification.retour_connexion') }}
             </NuxtLink>
           </div>
         </div>
@@ -127,8 +125,10 @@ definePageMeta({
   layout: 'auth',
 })
 
+const { t } = useI18n()
+
 useHead({
-  title: 'Verifiez votre email - AfricanS',
+  title: () => t('auth.envoyee.titre_page'),
 })
 
 useAOS()
@@ -157,7 +157,7 @@ const handleRenvoyer = async () => {
     }, 1000)
   }
   catch (err: any) {
-    erreurRenvoi.value = err?.data?.error || err?.message || 'Erreur lors du renvoi'
+    erreurRenvoi.value = err?.data?.error || err?.message || t('auth.erreurs.renvoi')
   }
 }
 </script>

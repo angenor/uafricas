@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Lollinondiral pinal",
+      "afrolang": "Ɗemɗe Afirik",
+      "africalive": "Kewuuji jonta",
+      "africa_culture": "Pinal afro",
+      "afromarket": "Luumo Afirik",
+      "afripulse": "Fotde",
+      "sabbafrica": "Lollinondiral fooftere",
+      "librafrica": "Suudu defte niimerik",
+      "mindshiftlab": "Ekkitinol e ganndal",
+      "novagouv": "Laamu",
+      "africamood": "Kabaruuji Afirik",
+      "africantives": "Kesgal Afirik",
+      "africonnect": "Yiytu banndiraaɓe mon",
+      "rootstree": "Leggal asli",
+      "diapertise": "Renndo annduɓe"
+    },
+    "surtitre": "Renndo niimerik",
+    "titre": "Jaaɓnirgal amen",
+    "intro": "Yiylo renndo jaaɓnirgal amen ngam jokkondirde, ɓamtude e teddinde Afirik."
+  },
+  "decouvrir": {
+    "intro": "Ɓeydu anndude goomu amen, golle amen e no tawtortoɗon.",
+    "mission": {
+      "titre": "Golle amen",
+      "description": "Ɓamtude neɗɗaagal Afirik e ɓiɓɓe Afirik ɓe diaspora ngam ɓamtaare juutnde."
+    },
+    "gouvernance": {
+      "titre": "Laamu",
+      "description": "Naatnude yimɓe Afirik e moƴƴinde laamu politik e renndo."
+    },
+    "partenaires": {
+      "titre": "Gollodiiɓe amen",
+      "description": "Anndu goomuuji wallooji golle amen Afirik fof."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Tawu jaabawuuji ɗii naamnde ɓurɗe naamneede."
+    },
+    "contact": {
+      "titre": "Jokkondir e amen",
+      "description": "Ngam naamnal kala, miijo walla ɗaɓɓitannde gollodiral."
+    },
+    "meta_description": "AfricanS, yimɓe Afirik, ɓiɓɓe Afirik ɓe diaspora, Ummaatoore e ɓamtaare juutnde. Anndu renndo jaaɓnirgal Afirik fof."
+  },
+  "histoire": {
+    "titre": "Hara on anndi taariki Afirik?",
+    "texte": "Anndu ngalu pinal Afirik fof, leyɗe, pinale, leƴƴi, taali e taariki, e jokkere hakkunde pinal kala.",
+    "volets": {
+      "histoires": "Taariki",
+      "ethnies": "Leƴƴi",
+      "coutumes": "Aada",
+      "alliances": "Dendiraagal"
+    }
+  },
+  "expert": {
+    "titre": "Waddu ganndal",
+    "texte": "On ɓiɓɓe Afirik walla on iwdi Afirik? Tawu annduɓe ujunaaje ɓe ɓeen ina njooɗii ngam golliraade Afirik e mon.",
+    "bouton": "Tawu annduɓe",
+    "illustration_alt": "Geɗe ganndal: ndema, ordinateer, mekanik, durngol e goɗɗe"
+  },
+  "bienvenue": {
+    "entrer": "Naatu e renndo",
+    "titre_1": "Yimɓe Afirik, ɓiɓɓe Afirik ɓe diaspora,",
+    "titre_2": "Ummaatoore e ɓamtaare juutnde",
+    "defiler": "Jippin ngam jokkude"
+  },
+  "fil": {
+    "titre_page": "Bayyinaaje Renndo | AfricanS",
+    "filtres": {
+      "titre": "Suɓe",
+      "tous": "Fof",
+      "territoires": "Leyɗe senndaaɗe",
+      "decouvertes": "Keɓe senndaaɗe",
+      "profils": "Porfille senndaaɗe",
+      "videos": "Widewooji senndaaɗi",
+      "medias": "Rajo e telee",
+      "avis": "Kabaruuji yiylannde"
+    },
+    "anonyme": "Mo innde mum anndaaka",
+    "un_membre": "Terɗo",
+    "lien_avis_copie": "Jokkol kabaaru oo nattaama.",
+    "lien_copie": "Jokkol nattaama.",
+    "erreur_publications": "Waawaaka loowde bayyinaaje ɗee",
+    "erreur_creation": "Juumre e tagugol",
+    "publication_creee": "Bayyinal tagaama.",
+    "erreur_commentaire": "Juumre e bayyingol haalaare nde",
+    "partage": {
+      "territoire": {
+        "action": "senndii leydi"
+      },
+      "profil": {
+        "action": "senndii porfil",
+        "badge": "Porfil"
+      },
+      "contribution": {
+        "action": "senndii bayyinal",
+        "badge": "Bayyinal"
+      },
+      "video": {
+        "action": "senndii widewo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "senndii fannu fotde",
+          "badge": "Fannu"
+        },
+        "recette": {
+          "action": "senndii no ñamri defirtee",
+          "badge": "Ñamri"
+        },
+        "site": {
+          "action": "senndii nokku jillol",
+          "badge": "Nokku"
+        },
+        "personnalite": {
+          "action": "senndii neɗɗo lollo",
+          "badge": "Neɗɗo lollo"
+        },
+        "decouverte": {
+          "action": "senndii keɓal",
+          "badge": "Keɓal"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "senndii kanaal telee",
+          "badge": "Kanaal"
+        },
+        "station_radio": {
+          "action": "senndii rajo",
+          "badge": "Rajo"
+        },
+        "emission_tele": {
+          "action": "senndii porogaram telee",
+          "badge": "Porogaram TV"
+        },
+        "emission_radio": {
+          "action": "senndii porogaram rajo",
+          "badge": "Porogaram rajo"
+        },
+        "episode_tele": {
+          "action": "senndii fecco telee",
+          "badge": "Fecco TV"
+        },
+        "episode_radio": {
+          "action": "senndii fecco rajo",
+          "badge": "Fecco rajo"
+        },
+        "media": {
+          "action": "senndii media",
+          "badge": "Media"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Ngam mon",
+      "tendances": "Ko lolli"
+    },
+    "resultats": "{n} ko tawaa | {n} ko tawaa | {n} ko tawaa",
+    "sur_publications": "e bayyinaaje {total}",
+    "erreur_titre": "Kabaruuji ɗii loowaaki",
+    "vide": {
+      "aucun_resultat": "Alaa ko tawaa e ɗii suɓe",
+      "titre": "Kabaruuji ɗii ina ɓolɗi tawo",
+      "essayer": "Eto fannu goɗɗo, leydi goɗndi, walla fuɗɗito.",
+      "texte": "Bayyinaaje fannuuji ɗee ina njiyee ɗoo."
+    },
+    "reinitialiser_filtres": "Fuɗɗito suɓe",
+    "mot_cle": "Konngol yiylannde…",
+    "publications": "bayyinal {n} | bayyinal {n} | bayyinaaje {n}",
+    "comptes_sur": "Limaama e bayyinaaje {total} loowaaɗe.",
+    "tous_territoires": "Leyɗe fof",
+    "membres": "Terɓe ɓe anndude",
+    "expertise_validee": "Ganndal jaɓaangal"
+  }
+}

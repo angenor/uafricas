@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Winndugol ngalu ngenndi | AfricanS",
+    "aide": "Ko woni Codimoi ?",
+    "nouvelle_publication": "Bayyinal keso",
+    "categorie": "Fedde",
+    "tous_territoires": "Leyɗe fof",
+    "effacer_filtres": "Momtu suɓorɗe",
+    "publications": "Bayyinaaje",
+    "erreur_chargement": "Bayyinaaje ɗee loowaaki",
+    "voir_plus": "Ndaar bayyinaaje ɓeydiiɗe",
+    "aucune_correspondance": "Alaa bayyinal fottuɗal e ko ɗaɓɓuɗon",
+    "aucune_publication": "Bayyinal alaa haa jooni",
+    "publier_premiere": "Bayyin ngalu aranuru",
+    "recherche_placeholder": "Tindol, taariha, konngol ɗaɓɓaangol…"
+  },
+  "rail": {
+    "statistiques": "Limle Codimoi",
+    "publications_totales": "Bayyinaaje fof",
+    "ventilation_note": "Feccere ndee hasbaama e bayyinaaje {n} hollaaɗe ɗee.",
+    "mes_amis": "Sehilaaɓe am",
+    "envoyer_message": "Neldu mesaaj to {nom}",
+    "aucun_ami": "Sehilaajo alaa haa jooni.",
+    "connectez_vous_amis": "Naatee ngam tawude sehilaaɓe mon.",
+    "posts_populaires": "Bayyinaaje ɓurɗe yiɗeede",
+    "aucun_post_populaire": "Bayyinal yiɗaangal alaa."
+  },
+  "sidebar": {
+    "aucun_ami": "Sehilaajo alaa haa jooni",
+    "aucun_post_populaire": "Bayyinal yiɗaangal alaa",
+    "total_likes": "Mi yiɗi fof",
+    "total_vues": "Ndaarle fof"
+  },
+  "stats": {
+    "proverbes": "Tinndi & balndi",
+    "citations": "Konnguɗi ƴettaaɗi",
+    "ressources": "Kuuje taariha",
+    "bonnes_pratiques": "Golle moƴƴe",
+    "likes": "Mi yiɗi"
+  },
+  "toast": {
+    "erreur_commentaire": "Juumre e bayyingol haalaare ndee",
+    "lien_copie": "Jokkol ngol natte.",
+    "publication_creee": "Bayyinal ngal tagaama.",
+    "erreur_creation": "Juumre e tagugol"
+  },
+  "filtres": {
+    "tout": "Fof",
+    "proverbe_adage": "Tinndi & Balndi",
+    "citation": "Konnguɗi ƴettaaɗi",
+    "ressource_historique": "Taariha",
+    "bonne_pratique": "Golle moƴƴe",
+    "recherche_placeholder": "Yiylo tindol, konngol ƴettaangol, winndiyanke..."
+  },
+  "categories": {
+    "proverbe_adage": "Tindol/Balndol",
+    "citation": "Konngol ƴettaangol",
+    "ressource_historique": "Taariha",
+    "bonne_pratique": "Golle moƴƴe"
+  },
+  "erreurs": {
+    "chargement_posts": "Juumre e loowgol bayyinaaje",
+    "post_introuvable": "Bayyinal ngal tawaaka",
+    "creation_post": "Juumre e tagugol bayyinal",
+    "reaction": "Juumre e jaabawol",
+    "chargement_commentaires": "Juumre e loowgol haalaaji",
+    "creation_commentaire": "Juumre e tagugol haalaare",
+    "reseau": "Juumre ceŋogol"
+  },
+  "publier": {
+    "titre": "Bayyinal keso",
+    "sous_titre": "Senndu ngalu Afirik",
+    "selectionnez": "Suɓee…",
+    "groupe_ethnique": "Leñol",
+    "aucun": "Alaa",
+    "proverbe_citation": "Tindol / Konngol ƴettaangol",
+    "titre_contenu": "Tiitoonde ko nder",
+    "proverbe_placeholder": "Winndee tindol walla konngol ƴettaangol…",
+    "titre_placeholder": "Tiitoonde bayyinal mon…",
+    "auteur_citation": "Joom konngol ƴettaangol",
+    "auteur_placeholder": "Misal : Nelson Mandela",
+    "couleur_fond": "Nooneeje laawol",
+    "couleur": "Nooneeje {couleur}",
+    "explication": "Firo / Ko woni ɗoon",
+    "explication_placeholder": "Firee maanaa walla ko woni ɗoon e ngalu ndu…",
+    "hashtags": "Hashtag",
+    "hashtags_placeholder": "faamu, tindol, afirik",
+    "hashtags_aide": "Seerndee ɗum e cifaali.",
+    "publication_en_cours": "Ina bayyinee…",
+    "erreur_obligatoires": "Fedde, ko nder e leydi ina waɗɓe."
+  },
+  "carte": {
+    "explication": "Firo",
+    "explication_deux_points": "Firo :",
+    "non_specifie": "Hollaaka"
+  },
+  "modale": {
+    "vues_non_comptees": "(ndaarle limaaka)",
+    "commentaires": "Haalaaji ({n})",
+    "commentaire_placeholder": "Senndee miijo mon...",
+    "aucun_commentaire": "Haalaare alaa haa jooni.",
+    "premier_commentaire": "Laatee aranndo haalande !"
+  },
+  "decouverte": {
+    "titre": "Ko woni Codimoi ?",
+    "sous_titre": "Siftorde dijitaal Afirik e diaspora mayre",
+    "intro": "Taariha, aadaaji e anndal Afirik e yimɓe ummiiɓe Afirik ina waawi majjude e nder jamanu. {marque} ko siftorde renndo e enternet, ɗo kala goɗɗo waawi {actions} taarihaaji, tinndi, aadaaji e anndal, ngam hay huunde njaraando nde majjataa.",
+    "intro_actions": "winndude, danndude e senndude",
+    "ce_que_vous_pouvez": "Ko mbaawon waɗude ɗoon",
+    "recits_titre": "Senndee taarihaaji mon",
+    "recits_texte": "Bayyinee taarihaaji, danndee seedeeji, winndee aadaaji e golle.",
+    "patrimoine_titre": "Ndonu ko alaa ɓalli",
+    "patrimoine_texte": "Tinndi, balndi, konnguɗi ƴettaaɗi e anndal maamiraaɓe teddinaaɗe e ndonndinaaɗe.",
+    "bibliotheque_titre": "Suudu defte siftorde",
+    "bibliotheque_texte": "Siftorde renndo udditaande kala goɗɗo, rewrude e haalaaji, ɓuuɗi yiylaade.",
+    "outils_titre": "Kuutorɗe ngonnduɗe e mon",
+    "outil_bibliotheque": "Suudu defte dijitaal",
+    "outil_recherche": "Yiylo ɓeydaaɗo",
+    "outil_classement": "Rewrude e haalaaji",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Reenude e ndonndinde siftorde Afirik, saakude anndal taariha e ɓeydude, e nder ƴeeƴirɗe, miijo laatagol gooto e jokkondiral hakkunde Afirik e diaspora mayre.",
+    "compris": "Mi faamii"
+  }
+}

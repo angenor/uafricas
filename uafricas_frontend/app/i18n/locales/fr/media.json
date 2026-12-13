@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Non périodique",
+    "quotidienne": "Journalier",
+    "hebdomadaire": "Hebdomadaire",
+    "mensuelle": "Mensuel"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Aucune périodicité déclarée : aucune alerte de cadence.",
+    "quotidienne": "Un épisode attendu chaque jour, alerte 6 h avant l’échéance.",
+    "hebdomadaire": "Un épisode attendu chaque semaine, alerte 48 h avant l’échéance.",
+    "mensuelle": "Un épisode attendu chaque mois, alerte 7 jours avant l’échéance."
+  },
+  "etat_episode": {
+    "brouillon": "Brouillon",
+    "en_attente": "En attente de validation",
+    "publie": "Publié",
+    "rejete": "Refusé",
+    "suspendu": "Suspendu",
+    "supprime": "Supprimé"
+  },
+  "role_detenteur": {
+    "proprietaire": "Propriétaire",
+    "co_detenteur": "Co-détenteur",
+    "programmateur": "Programmateur"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Tous les droits, plus l’invitation et la révocation des autres détenteurs.",
+    "co_detenteur": "Éditer la fiche, gérer les contenus et établir la grille.",
+    "programmateur": "Établir la grille de programmation, uniquement."
+  },
+  "statut_invitation": {
+    "en_attente": "En attente de réponse",
+    "acceptee": "Acceptée",
+    "refusee": "Refusée",
+    "expiree": "Expirée"
+  },
+  "niveau_alerte": {
+    "approche": "Échéance proche",
+    "depassee": "Échéance dépassée",
+    "aucun_episode": "Aucun épisode publié"
+  },
+  "jour_semaine": {
+    "dimanche": "Dimanche",
+    "lundi": "Lundi",
+    "mardi": "Mardi",
+    "mercredi": "Mercredi",
+    "jeudi": "Jeudi",
+    "vendredi": "Vendredi",
+    "samedi": "Samedi"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Chaîne de télévision",
+    "radio": "Radio",
+    "journaliste": "Journaliste",
+    "communicateur": "Communicateur",
+    "createur_contenu": "Créateur de contenu",
+    "influenceur": "Influenceur",
+    "realisateur": "Réalisateur",
+    "producteur": "Producteur",
+    "autre": "Autre"
+  },
+  "type_objet": {
+    "chaine_tv": "Chaîne de télévision",
+    "station_radio": "Station de radio",
+    "emission_tele": "Programme de télévision",
+    "emission_radio": "Programme de radio",
+    "episode_tele": "Épisode de télévision",
+    "episode_radio": "Épisode de radio",
+    "animation_programme": "Demande d’animation",
+    "idee_contenu": "Idée de contenu"
+  },
+  "statut_proposition": {
+    "en_attente": "En attente de validation",
+    "validee": "Validée et publiée",
+    "rejetee": "Refusée",
+    "retiree": "Retirée"
+  },
+  "motif_signalement": {
+    "violence": "Incitation à la violence",
+    "racisme": "Racisme ou xénophobie",
+    "discrimination": "Discrimination",
+    "mauvaise_gouvernance": "Apologie de la mauvaise gouvernance",
+    "corruption": "Apologie de la corruption",
+    "droits_auteur": "Diffusion sans autorisation (droits d'auteur)",
+    "autre": "Autre"
+  },
+  "type_media_article": {
+    "chaine_tv": "une chaîne de télévision",
+    "station_radio": "une station de radio",
+    "emission_tele": "un programme de télévision",
+    "emission_radio": "un programme de radio",
+    "episode_tele": "un épisode de télévision",
+    "episode_radio": "un épisode de radio"
+  },
+  "type_station": {
+    "Nationales": "Nationales",
+    "Local": "Locale",
+    "International": "Internationale"
+  },
+  "couverture": {
+    "toute_afrique": "Toute l'Afrique",
+    "territoires": "aucun territoire | {n} territoire | {n} territoires"
+  },
+  "nav": {
+    "tele": "Télé",
+    "radio": "Radio",
+    "international": "International",
+    "thematiques": "Thématiques",
+    "territoires": "Territoires",
+    "regles_contenu": "Règles de contenu",
+    "radios": "Radios",
+    "medias": "Médias",
+    "television": "Télévision",
+    "mon_compte": "Mon compte"
+  },
+  "page_tele": {
+    "meta_titre": "Télévision africaine | AfricanS",
+    "meta_description": "Regardez les télés africaines : un programme à la une plein écran, puis une section par chaîne avec ses contenus.",
+    "proposer_contenu": "Proposer un contenu",
+    "titre": "Nos télés africaines",
+    "sous_titre": "Une rangée par chaîne : ses programmes se parcourent à l'horizontale, comme un catalogue.",
+    "c_est_quoi": "C'est quoi Africans Télé ?"
+  },
+  "page_tele_international": {
+    "meta_description": "Les chaînes produites par Africans, par ligne éditoriale.",
+    "description": "Les chaînes produites par Africans. Choisissez une ou plusieurs lignes éditoriales pour affiner.",
+    "toutes_lignes": "Toutes les lignes",
+    "vide": "Aucune chaîne Africans ne porte ces lignes éditoriales",
+    "vide_conseil": "Essayez d’en choisir d’autres, ou toutes les lignes."
+  },
+  "page_tele_direct": {
+    "meta_titre": "En direct | Africans Télé",
+    "meta_description": "Les télés africaines à l’antenne en ce moment.",
+    "description": "Les chaînes à l’antenne en ce moment, d’après leur grille de programmation.",
+    "vide": "Aucune chaîne n’est à l’antenne en ce moment",
+    "vide_conseil": "Revenez plus tard, ou parcourez toutes les chaînes.",
+    "toutes_chaines": "Toutes les chaînes"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Les télés africaines par thématique : culture, sport, information…",
+    "description": "Toutes les chaînes, quelle que soit leur origine, rangées par thématique. Choisissez-en une ou plusieurs.",
+    "toutes": "Toutes les thématiques",
+    "vide": "Aucune chaîne ne déclare ces thématiques",
+    "vide_conseil": "Essayez d’en choisir d’autres, ou toutes les thématiques."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Télés par territoire | AfricanS",
+    "meta_description": "Les télés africaines par territoire couvert.",
+    "description": "Les chaînes selon le territoire qu’elles couvrent. Les chaînes continentales apparaissent sous chaque territoire.",
+    "tous": "Tous les territoires",
+    "continentales": "aucune chaîne continentale | {n} chaîne continentale, non comptée ci-dessus, s’ajoute à chaque territoire. | {n} chaînes continentales, non comptées ci-dessus, s’ajoutent à chaque territoire.",
+    "vide": "Aucune chaîne ne couvre ce territoire",
+    "vide_conseil": "Essayez un autre territoire."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood : Radios & Télés africaines | AfricanS",
+    "sous_titre": "Explorez notre collection de radios et télés africaines",
+    "slogan": "Deux antennes, un continent",
+    "explorer": "Explorer",
+    "cartes": {
+      "tele": {
+        "titre": "Télévision Africaine",
+        "description": "Découvrez les chaînes de télévision africaines en direct. Actualités, divertissement et culture à portée de clic.",
+        "badge": "Télé"
+      },
+      "radio": {
+        "titre": "Radios Africaines",
+        "description": "Écoutez les meilleures radios africaines en streaming. Musique, informations et programmes variés 24h/24.",
+        "badge": "Radio"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Reprendre la lecture",
+    "mettre_en_pause": "Mettre en pause",
+    "reprendre": "Reprendre",
+    "pause": "Pause",
+    "retablir_son": "Rétablir le son",
+    "couper_son": "Couper le son",
+    "lecteur_video": "Lecteur vidéo",
+    "lecteur_audio": "Lecteur audio",
+    "erreur_video": "La lecture de cette vidéo a échoué.",
+    "erreur_contenu": "La lecture de ce contenu a échoué.",
+    "service_illisible": "Ce contenu est hébergé sur un service que nous ne savons pas lire ici.",
+    "aucun_media": "Aucun média n’est associé à ce contenu.",
+    "ouvrir_source": "Ouvrir la source",
+    "lecture_impossible": "lecture impossible",
+    "position": "Position de lecture",
+    "volume": "Volume",
+    "fermer": "Fermer le lecteur"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Aucun programme n'est encore diffusé",
+    "vide_conseil": "Les contenus apparaîtront ici dès leur publication.",
+    "a_la_une": "À la une"
+  },
+  "barre_filtres_tele": {
+    "aria": "Parcourir les chaînes"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "{n} chaîne | {n} chaîne | {n} chaînes"
+  },
+  "choix_famille_tele": {
+    "tout": "Tout"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Aucune chaîne n’est encore publiée",
+    "vide_conseil": "Revenez bientôt : les chaînes arrivent.",
+    "voir_plus": "Voir plus de chaînes"
+  },
+  "episodes": "aucun épisode | {n} épisode | {n} épisodes",
+  "programmes": "aucun programme | {n} programme | {n} programmes",
+  "actions": {
+    "proposer_idee": "Proposer une idée",
+    "demander_animer": "Demander à animer",
+    "contacter": "Contacter"
+  },
+  "section_chaine": {
+    "programmes": "aucun programme | {n} programme | {n} programmes",
+    "vous_etes_role": "Vous êtes {role} de cette chaîne",
+    "gerer_ma_chaine": "Gérer ma chaîne",
+    "gerer": "Gérer",
+    "explorer_chaine": "Explorer la chaîne",
+    "voir_tous_programmes": "Voir les {n} programmes",
+    "aucun_programme": "Cette chaîne n'a pas encore annoncé de programme.",
+    "a_propos": "À propos de la chaîne"
+  },
+  "rangee_contenus": {
+    "precedents": "Contenus précédents",
+    "suivants": "Contenus suivants"
+  },
+  "carte_contenu": {
+    "lire": "Lire {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Programme",
+    "en_ce_moment": "En ce moment",
+    "rediffusion": "Rediffusion",
+    "a_suivre": "À suivre",
+    "a_heure": "à {heure}"
+  },
+  "media_filters": {
+    "type": "Type",
+    "genre": "Genre",
+    "par_type": "Filtrer par type de programme",
+    "par_territoire": "Filtrer par territoire",
+    "tous_territoires": "Tous les territoires",
+    "par_genre": "Filtrer par genre",
+    "tous_genres": "Tous les genres"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Ce que vous pouvez y faire",
+    "outils": "Les outils à votre disposition",
+    "objectif": "Notre objectif",
+    "objectif_texte": "Valoriser les identités, les cultures et les réussites africaines, informer et vulgariser les grands enjeux, et faire connaître les initiatives de développement et de coopération à travers tout le continent.",
+    "compris": "J'ai compris"
+  },
+  "presentation_tele": {
+    "sous_titre": "Regarder l'Afrique en images",
+    "intro": "L'Afrique se raconte et se filme. {marque} rassemble les télés et les programmes africains, du documentaire au débat, de la chronique au magazine, pour regarder et faire rayonner la culture, le développement, l'innovation et {unite}.",
+    "unite": "l'unité du continent",
+    "regarder_titre": "Regarder les programmes",
+    "regarder_texte": "Émissions thématiques, débats, documentaires et chroniques à regarder à tout moment.",
+    "explorer_titre": "Explorer les télés africaines",
+    "explorer_texte": "Parcourez les télés par territoire et par catégorie, et suivez le programme à la une de chaque chaîne.",
+    "outil_streaming": "Streaming vidéo",
+    "outil_grille": "Grille des programmes",
+    "outil_une": "Programme à la une",
+    "outil_filtres": "Filtres par territoire & catégorie"
+  },
+  "stations": "aucune station | {n} station | {n} stations",
+  "autres_medias": {
+    "titre": "Aussi dans Africamood",
+    "tele": "Télévision africaine"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio : Radios africaines | AfricanS",
+    "meta_description": "Découvrez les meilleures stations de radio africaines. Écoutez en direct les radios africaines internationales et nationales.",
+    "sous_titre": "Écoutez l'Afrique en direct",
+    "c_est_quoi": "C'est quoi Africans Radio ?",
+    "slogan": "Deux familles de stations",
+    "explorer_compte": "Explorer, {compte}",
+    "passerelle_titre": "Votre passerelle vers les sons africains",
+    "passerelle_texte": "Plongez dans la diversité musicale et culturelle de l'Afrique à travers nos stations de radio. Des rythmes traditionnels aux hits afrobeats les plus récents, découvrez la richesse sonore du continent.",
+    "statistiques": "Statistiques",
+    "total": "Total",
+    "categories": {
+      "africans": {
+        "titre": "Radios Africans",
+        "description": "Découvrez les meilleures stations de radio africaines internationales diffusant de la musique et des programmes culturels.",
+        "badge": "International"
+      },
+      "nationales": {
+        "titre": "Radios Nationales",
+        "description": "Écoutez les radios nationales de chaque territoire africain avec des programmes locaux et des informations régionales.",
+        "badge": "Local"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Radios Nationales | AfricanS",
+    "meta_description": "Écoutez les radios nationales africaines de chaque territoire, station par station, avec leurs émissions.",
+    "titre": "Radios Nationales",
+    "accroche": "Les stations des territoires africains, station par station, avec leurs émissions.",
+    "segment": "Nationales",
+    "vide_titre": "Aucune station nationale n’est encore publiée",
+    "vide_texte": "Les stations des territoires apparaîtront ici."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Radios Africans | AfricanS",
+    "meta_description": "Écoutez Radio Africans : les stations produites par la plateforme, station par station, avec leurs émissions.",
+    "titre": "Radios Africans",
+    "accroche": "Les stations produites par Africans, station par station, avec leurs émissions.",
+    "vide_titre": "Aucune station Africans n’est encore publiée",
+    "vide_texte": "Les stations produites par Africans apparaîtront ici."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Voir plus de stations",
+    "aucune_filtre": "Aucune station ne correspond à ces filtres",
+    "elargir": "Essayez d’élargir votre recherche.",
+    "reinitialiser_filtres": "Réinitialiser les filtres",
+    "filtres": "Filtres",
+    "type_programme": "Type de programme",
+    "tous_types": "Tous les types",
+    "contribuer": "Contribuer",
+    "attente_validation": "Toute proposition part en attente de validation."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, en direct",
+    "ecouter_direct": "Écouter le direct",
+    "aucun_programme": "Cette station n'a pas encore annoncé de programme."
+  },
+  "presentation_radio": {
+    "sous_titre": "Écouter les radios africaines en direct",
+    "intro": "L'Afrique a mille voix, mille langues et mille histoires. {marque} réunit les stations de radio du continent, nationales, locales et internationales, à écouter en direct depuis un simple lecteur, dans nos langues et nos musiques, {diaspora}.",
+    "diaspora": "pour rapprocher l'Afrique et sa diaspora",
+    "objectif_texte": "Faire rayonner les langues et les cultures africaines, nourrir le dialogue citoyen et panafricain, et diffuser à tous des informations et des savoirs utiles, sur les ondes, partout.",
+    "ecouter_titre": "Écouter les radios",
+    "ecouter_texte": "Stations nationales, locales et internationales, à écouter en direct depuis un simple lecteur audio.",
+    "explorer_titre": "Explorer par territoire et genre",
+    "explorer_texte": "Filtrez les radios par territoire et par genre musical pour retrouver vos ondes africaines.",
+    "outil_direct": "Écoute en direct",
+    "outil_streaming": "Streaming audio",
+    "outil_filtres": "Filtres par territoire & genre"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Tout décocher"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Lignes éditoriales",
+    "couverture": "Couverture"
+  },
+  "bloc_contacts": {
+    "telephone": "Téléphone",
+    "email": "E-mail",
+    "site_web": "Site web",
+    "adresse": "Adresse",
+    "contacter": "Contacter {nom}",
+    "ce_media": "ce média"
+  },
+  "equipe_media": {
+    "titre": "Équipe éditoriale",
+    "voir_moins": "voir moins",
+    "voir_plus": "voir plus ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Épisodes",
+    "au_total": "{n} au total",
+    "vide": "Ce programme n'a pas encore d'épisode publié.",
+    "voir_plus": "Voir plus d'épisodes"
+  },
+  "videos": "aucune vidéo | {n} vidéo | {n} vidéos",
+  "voir_tous_episodes": "Voir les {n} épisodes",
+  "page_chaine": {
+    "chaine": "Chaîne",
+    "description_defaut": "Chaîne de télévision {nom}",
+    "meta_titre": "{nom}, Chaîne de télévision | UAfricas",
+    "introuvable": "Chaîne introuvable",
+    "introuvable_texte": "Cette chaîne n’existe pas, ou elle a été retirée de l’antenne.",
+    "retour": "Retour à la télévision",
+    "ses_programmes": "Ses programmes",
+    "aucune_video": "Aucune vidéo publiée pour l'instant."
+  },
+  "enregistrements": "aucun enregistrement | {n} enregistrement | {n} enregistrements",
+  "page_station": {
+    "station": "Station",
+    "description_defaut": "Station de radio {nom}",
+    "meta_titre": "{nom}, Station de radio | UAfricas",
+    "introuvable": "Station introuvable",
+    "introuvable_texte": "Cette station n’existe pas, ou elle a été retirée de l’antenne.",
+    "retour": "Retour à la radio",
+    "aucun_enregistrement": "Aucun enregistrement publié pour l'instant.",
+    "voir_tous": "Voir les {n} enregistrements"
+  },
+  "page_emission": {
+    "description_defaut": "Programme {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Programme introuvable",
+    "introuvable_texte": "Ce programme n'existe pas, ou n'est pas publié.",
+    "reactions": "Réactions au programme",
+    "vide_videos": "Aucune vidéo n'est encore publiée pour ce programme.",
+    "vide_enregistrements": "Aucun enregistrement n'est encore publié pour ce programme."
+  },
+  "page_episode": {
+    "emission": "Émission",
+    "description_defaut_tele": "Émission {titre}",
+    "description_defaut_radio": "Émission radio {titre}",
+    "introuvable": "Émission introuvable",
+    "introuvable_texte": "Cette émission n’existe pas, ou elle a été retirée de l’antenne.",
+    "episode_numero": "Épisode {n}",
+    "autres_episodes": "Autres épisodes",
+    "voir_programme": "Voir le programme",
+    "en_ecoute": "En cours d’écoute",
+    "animation": "Animation :",
+    "production": "Production :"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Je n'aime pas"
+  },
+  "commentaires": {
+    "vide_erreur": "Votre commentaire est vide.",
+    "trop_long": "Le commentaire ne doit pas dépasser {max} caractères.",
+    "erreur_envoi": "Erreur lors de l’envoi. Veuillez réessayer.",
+    "membre": "Membre",
+    "placeholder": "Partagez votre avis sur ce contenu…",
+    "connexion": "{lien} pour laisser un commentaire.",
+    "connectez_vous": "Connectez-vous",
+    "aucun": "Aucun commentaire pour l’instant : soyez le premier à réagir.",
+    "afficher_plus": "Afficher plus de commentaires"
+  },
+  "partager": {
+    "erreur": "Erreur lors du partage. Veuillez réessayer.",
+    "titre": "Partager ce contenu",
+    "texte": "Découvrez {titre} sur AfricanS",
+    "vous_partagez": "Vous partagez {titre}."
+  },
+  "signaler": {
+    "titre": "Signaler ce contenu",
+    "vous_signalez": "Vous signalez {titre} à l'équipe de modération.",
+    "seuil_atteint": "Merci. Ce contenu a atteint le seuil de signalements : il vient d'être retiré de l'antenne et sera examiné par un administrateur.",
+    "deja_signale": "Vous aviez déjà signalé ce contenu. Votre signalement reste enregistré.",
+    "enregistre": "Merci, votre signalement a été enregistré. Il sera examiné par un administrateur.",
+    "signale": "Signalé"
+  },
+  "regles": {
+    "sous_titre": "Ce qui n'a pas sa place sur nos antennes",
+    "intro": "Les antennes Télé et Radio d'Africans sont ouvertes à toutes les voix du continent. Cette ouverture suppose une exigence : {exigence}.",
+    "exigence": "aucun contenu ne peut porter atteinte aux personnes, aux peuples ou à la bonne gouvernance",
+    "interdits": "Contenus interdits",
+    "attendons": "Ce que nous attendons",
+    "signaler_titre": "Signaler un contenu",
+    "signaler_texte": "Tout membre connecté peut signaler un contenu, une fois par contenu. Au-delà d'un certain nombre de signalements distincts, le contenu est {retrait} le temps qu'un administrateur l'examine : il peut alors le rétablir ou le supprimer définitivement.",
+    "retrait": "automatiquement retiré de l'antenne",
+    "violence_titre": "Violence",
+    "violence_detail": "Apologie, incitation ou banalisation de la violence sous toutes ses formes.",
+    "racisme_titre": "Racisme",
+    "racisme_detail": "Propos racistes, xénophobes ou attisant la haine entre peuples.",
+    "discrimination_titre": "Discrimination",
+    "discrimination_detail": "Contenus discriminatoires liés au genre, à l'origine, à la religion ou au handicap.",
+    "gouvernance_titre": "Mauvaise gouvernance",
+    "gouvernance_detail": "Valorisation de pratiques contraires à l'intérêt général et à l'État de droit.",
+    "corruption_titre": "Corruption",
+    "corruption_detail": "Promotion, justification ou banalisation de la corruption.",
+    "diffusion_titre": "Diffusion non autorisée",
+    "diffusion_detail": "Rediffusion d'une œuvre sans en détenir les droits.",
+    "attente_sources": "Des sources identifiables",
+    "attente_respect": "Le respect des personnes",
+    "attente_verifiable": "Un propos vérifiable",
+    "attente_droits": "Des droits de diffusion détenus",
+    "attente_ton": "Un ton constructif"
+  },
+  "contacter_support": {
+    "titre": "Contacter « {nom} »",
+    "sous_titre": "Votre message ouvre une conversation privée avec l'équipe du support.",
+    "envoye": "Message envoyé",
+    "envoye_texte": "La conversation est ouverte : la suite des échanges se poursuit dans votre messagerie.",
+    "ouvrir_messagerie": "Ouvrir la messagerie",
+    "connexion_requise": "Vous devez être connecté pour envoyer un message.",
+    "votre_message": "Votre message",
+    "placeholder": "Présentez votre projet, votre demande ou votre proposition de collaboration…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Thématique de la chaîne",
+    "une_selectionnee": "1 sélectionnée",
+    "aucune": "aucune",
+    "selectionnees": "{n} sélectionnée | {n} sélectionnée | {n} sélectionnées",
+    "filtrer": "Filtrer les thématiques…",
+    "aucune_recherche": "Aucune thématique ne correspond à cette recherche.",
+    "requis_unique": "Une chaîne thématique doit désigner sa thématique.",
+    "requis": "Un support publié doit porter au moins une thématique."
+  },
+  "selecteur_couverture": {
+    "titre": "Couverture territoriale",
+    "continentale_aide": "Le support remonte sur chaque territoire, quel que soit le filtre.",
+    "choisis": "Territoires choisis",
+    "selectionnes": "{n} territoire sélectionné. | {n} territoire sélectionné. | {n} territoires sélectionnés.",
+    "filtrer": "Filtrer les territoires…",
+    "aucun_recherche": "Aucun territoire ne correspond à cette recherche.",
+    "requis": "Un support publié doit déclarer au moins un territoire, ou couvrir toute l'Afrique."
+  },
+  "proposition_support": {
+    "succes_texte": "Elle est {attente} de l'équipe de {nom}. Rien n'est publié tant que la décision n'est pas prise. Suivez son avancement depuis {lien}.",
+    "en_attente_decision": "en attente de décision",
+    "vos_propositions": "vos propositions"
+  },
+  "proposer_idee": {
+    "la_chaine": "la chaîne",
+    "la_station": "la station",
+    "requis": "Le titre, la description et la justification sont requis.",
+    "titre": "Proposer une idée de contenu",
+    "sous_titre": "À l'équipe de {nom}",
+    "succes": "Idée transmise !",
+    "compte_requis": "Proposer une idée demande un compte.",
+    "info": "Votre idée est adressée à l'équipe de {nom}, qui décide seule de la retenir. Une idée retenue ne crée aucun contenu automatiquement : elle nourrit la réflexion éditoriale de {support}.",
+    "champ_titre": "Titre de l'idée",
+    "champ_titre_placeholder": "Ex. : Une chronique sur les innovations simples chez nous",
+    "champ_description": "Description détaillée",
+    "champ_description_placeholder": "Décrivez le sujet, le format envisagé, le public visé…",
+    "champ_justification": "Pourquoi cette idée ?",
+    "champ_justification_placeholder": "Ce mot accompagne votre idée auprès de l'équipe éditoriale.",
+    "envoyer": "Envoyer l'idée"
+  },
+  "demander_animation": {
+    "cette_chaine": "cette chaîne",
+    "cette_station": "cette station",
+    "requis": "Tous les champs marqués d’un astérisque sont requis.",
+    "titre": "Demander à animer un programme",
+    "sous_titre": "Sur {nom}",
+    "succes": "Demande envoyée !",
+    "compte_requis": "Demander à animer un programme demande un compte.",
+    "avertissement_titre": "Cette demande engage plus qu'une émission.",
+    "avertissement": "Si elle est acceptée, vous devenez {codetenteur} : vous pourrez gérer les contenus de {support} et sa grille de programmes, au même titre que son équipe actuelle.",
+    "codetenteur": "co-détenteur de {nom}",
+    "champ_nom": "Nom du programme souhaité",
+    "champ_nom_placeholder": "Ex. : Paroles d'artisans",
+    "champ_presentation": "Présentation du projet",
+    "champ_presentation_placeholder": "Format, durée, rythme de diffusion, public visé, ton éditorial…",
+    "champ_experience": "Votre expérience et votre rôle",
+    "champ_experience_placeholder": "Qui êtes-vous ? Quelle expérience d'animation ou de production avez-vous ?",
+    "champ_justification": "Pourquoi cette demande ?",
+    "champ_justification_placeholder": "Ce mot accompagne votre demande auprès de l'équipe du support.",
+    "envoyer": "Envoyer la demande"
+  },
+  "proposer_media": {
+    "err_nom": "Le nom est requis.",
+    "err_justification": "Expliquez en quelques mots pourquoi vous proposez ce contenu.",
+    "err_thematique": "Choisissez la thématique de la chaîne.",
+    "err_territoires": "Choisissez un ou plusieurs territoires, ou « Tous les territoires ».",
+    "err_role": "Indiquez à quel titre vous proposez ce média.",
+    "err_role_autre": "Précisez le rôle choisi au titre de « Autre ».",
+    "err_chaine": "Choisissez la chaîne à laquelle rattacher cette émission.",
+    "err_station": "Choisissez la station à laquelle rattacher cette émission.",
+    "err_theme": "Choisissez un thème phare.",
+    "err_theme_autre": "Précisez le thème phare choisi au titre de « Autre ».",
+    "etape_contenu": "Le contenu",
+    "etape_fichiers": "Fichiers & source",
+    "etape_envoi": "Contacts & envoi",
+    "sous_titre": "Examiné par un administrateur avant publication",
+    "succes": "Proposition envoyée !",
+    "succes_texte": "Elle sera examinée par un administrateur avant publication. Vous pouvez en suivre l'avancement depuis {lien}.",
+    "compte_requis": "Proposer un contenu demande un compte.",
+    "info": "Votre proposition est examinée par un administrateur avant toute publication. Elle n'apparaîtra sur le site qu'une fois validée.",
+    "que_proposez": "Que proposez-vous ?",
+    "nom": "Nom",
+    "nom_placeholder": "Nom de la chaîne, de la station ou de l'émission",
+    "description_placeholder": "Présentez le contenu en quelques phrases…",
+    "portee_chaine": "Portée de la chaîne",
+    "portee_station": "Portée de la station",
+    "territoriale": "Territoriale",
+    "territoriale_aide": "Un ou plusieurs territoires, ou toute l'Afrique.",
+    "thematique": "Thématique",
+    "thematique_aide": "Une seule thématique, sur tous les territoires.",
+    "choisir_thematique": "Choisir une thématique…",
+    "thematique_info": "Aucun territoire à indiquer : une chaîne thématique concerne d'office tous les territoires.",
+    "a_quel_titre": "À quel titre proposez-vous ce média ?",
+    "choisir": "Choisir…",
+    "precisez_role": "Précisez votre rôle",
+    "chaine_rattachement": "Chaîne de rattachement",
+    "station_rattachement": "Station de rattachement",
+    "choisir_chaine": "Choisir une chaîne…",
+    "choisir_station": "Choisir une station…",
+    "aucune_chaine": "Aucune chaîne publiée pour l'instant. Proposez-en une d'abord, ou attendez sa validation.",
+    "aucune_station": "Aucune station publiée pour l'instant. Proposez-en une d'abord, ou attendez sa validation.",
+    "theme_phare": "Thème phare",
+    "choisir_theme": "Choisir un thème…",
+    "autre_preciser": "Autre (à préciser)",
+    "precisez_theme": "Précisez le thème phare",
+    "audio": "Audio",
+    "flux": "Flux de diffusion",
+    "lien_placeholder": "…ou collez un lien (YouTube, flux en ligne…)",
+    "fichier_choisi": "Fichier choisi : {nom}, le champ de lien est désactivé.",
+    "image_couverture": "Image de couverture",
+    "source": "Source du média",
+    "source_placeholder": "D'où provient ce contenu ?",
+    "auteur": "Auteur du contenu",
+    "auteur_placeholder": "Qui l'a réalisé ?",
+    "contacts_titre": "Contacts de votre média",
+    "contacts_aide_chaine": "Facultatif. Ces coordonnées seront affichées sur la page publique de votre chaîne une fois la proposition validée : n'y mettez que ce que vous acceptez de rendre public.",
+    "contacts_aide_station": "Facultatif. Ces coordonnées seront affichées sur la page publique de votre station une fois la proposition validée : n'y mettez que ce que vous acceptez de rendre public.",
+    "adresse_placeholder": "Siège, quartier, ville",
+    "pourquoi": "Pourquoi proposez-vous ce contenu ?",
+    "pourquoi_placeholder": "Ce mot accompagne votre proposition auprès de l'administrateur.",
+    "soumettre": "Soumettre"
+  },
+  "page_propositions": {
+    "fil": "Propositions médias",
+    "titre": "Mes propositions de médias",
+    "sous_titre": "Suivez l’examen de vos propositions de chaînes, stations et émissions.",
+    "meta_titre": "Mes propositions de médias | UAfricas",
+    "vide": "Vous n’avez encore proposé aucun média.",
+    "vide_conseil": "Le bouton « Proposer un contenu » figure sur les pages Radio et Télé.",
+    "proposee_le": "proposée le {date}",
+    "motif_refus": "Motif du refus :",
+    "publiee": "Publiée sur le site.",
+    "commentaire_admin": "Commentaire de l’administrateur : {commentaire}",
+    "retirer": "Retirer cette proposition"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Demande sans titre",
+    "chargement": "Chargement des demandes…",
+    "vide": "Aucune demande en attente. Les idées de contenu et les demandes d'animation déposées par les visiteurs apparaîtront ici.",
+    "proposee_par": "Proposée par {nom}",
+    "accepter_info": "Accepter cette demande ajoutera {nom} à l'équipe du support : elle ou il pourra alors programmer des créneaux.",
+    "accepter": "Accepter",
+    "refuser": "Refuser",
+    "proprietaire_seul": "Seul le propriétaire du support décide de ces demandes.",
+    "motif_refus": "Motif du refus",
+    "minimum": "({n} caractères minimum)",
+    "motif_placeholder": "Expliquez votre décision à l'auteur…",
+    "confirmer_refus": "Confirmer le refus"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Utilisateur",
+    "invitation_envoyee": "Invitation envoyée à {email}.",
+    "invitation_enregistree": "Invitation enregistrée pour {email} : elle sera proposée dès l’inscription de cette personne.",
+    "confirmer_retrait": "Retirer {nom} des détenteurs de ce support ?",
+    "titre": "Détenteurs du support",
+    "sous_titre": "Les personnes autorisées à administrer cette chaîne ou cette station.",
+    "vous": "(vous)",
+    "retirer": "Retirer {nom}",
+    "aucun": "Aucun détenteur actif pour ce support.",
+    "inviter_personne": "Inviter une personne",
+    "email_placeholder": "adresse{'@'}exemple.org",
+    "inviter": "Inviter",
+    "anciens": "Anciens détenteurs",
+    "retire_le": "Retiré le {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Compte rattaché",
+    "enregistree": "Équipe enregistrée, {n} personne. | Équipe enregistrée, {n} personne. | Équipe enregistrée, {n} personnes.",
+    "videe": "Équipe vidée.",
+    "aide": "Les personnes qui font ce contenu. Nom et fonction sont obligatoires ; territoire et contact restent facultatifs.",
+    "ajouter": "Ajouter une personne",
+    "vide": "Aucune personne déclarée. Le bloc « équipe » n'apparaîtra pas sur les pages publiques.",
+    "position": "{n}{suffixe} position",
+    "remonter": "Remonter",
+    "descendre": "Descendre",
+    "retirer": "Retirer cette personne",
+    "nom": "Nom",
+    "prenom": "Prénom",
+    "fonction": "Fonction",
+    "fonction_placeholder": "Directrice des programmes",
+    "territoire_placeholder": "Sénégal",
+    "contact": "Contact professionnel",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Compte UAfricas :",
+    "rattache": "rattaché",
+    "non_rattache": "non rattaché",
+    "fermer": "fermer",
+    "rechercher": "rechercher",
+    "detacher": "détacher",
+    "recherche_placeholder": "Nom, prénom ou e-mail",
+    "chercher": "Chercher",
+    "recherche_en_cours": "Recherche…",
+    "aucun_compte": "Aucun compte trouvé. Ce n'est pas bloquant : une fiche sans compte est parfaitement valide.",
+    "incomplet": "Chaque personne doit au moins porter un nom et une fonction.",
+    "enregistrer": "Enregistrer l’équipe",
+    "annuler": "Annuler mes modifications",
+    "suffixe_ordinal": {
+      "zero": "e",
+      "one": "re",
+      "two": "e",
+      "few": "e",
+      "many": "e",
+      "other": "e"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fichier ou lien audio",
+    "media_video": "Fichier ou lien vidéo",
+    "err_titre": "Le titre de l'épisode est obligatoire.",
+    "err_media": "Un épisode ne peut pas être créé sans son média.",
+    "mis_a_jour": "Épisode mis à jour.",
+    "err_creation": "Création impossible",
+    "publie": "Épisode publié.",
+    "soumis": "Épisode soumis : il sera visible du public après validation.",
+    "supprime": "Épisode supprimé.",
+    "err_suppression": "Suppression impossible",
+    "err_ordre": "Réordonnancement refusé",
+    "err_operation": "Opération refusée",
+    "ajouter": "Ajouter un épisode",
+    "info_validation": "Tout épisode que vous versez part en validation. Un refus vous parvient avec son motif, et l'épisode reste modifiable pour être resoumis.",
+    "vide": "Ce programme n'a pas encore d'épisode.",
+    "monter": "Monter",
+    "media_manquant": "Média manquant",
+    "motif_refus": "Motif du refus : {motif}",
+    "retirer_une": "Retirer de la une",
+    "mettre_une": "Mettre à la une",
+    "modifier_titre": "Modifier l’épisode",
+    "nouveau_titre": "Nouvel épisode",
+    "titre_placeholder": "Titre de l’épisode",
+    "remplacer_media": "Remplacer le média d’un épisode publié le renvoie en validation.",
+    "numero": "N° d’épisode",
+    "duree": "Durée (min)",
+    "confirmer_suppression": "Supprimer « {titre} » ?",
+    "suppression_info": "L’épisode quitte la rotation et l’espace public. Ses réactions et commentaires sont conservés."
+  },
+  "cadence_courte": {
+    "quotidienne": "Quotidien",
+    "hebdomadaire": "Hebdo",
+    "ponctuelle": "Ponctuel",
+    "mensuelle": "Mensuel"
+  },
+  "grille": {
+    "programme_inconnu": "Programme inconnu",
+    "confirmer_suppression": "Supprimer le créneau de {heure} ?",
+    "titre": "Grille de programmation",
+    "fuseau": "Horaires indiqués en {fuseau} sauf mention contraire.",
+    "ajouter": "Ajouter un créneau",
+    "vide": "Aucun créneau programmé.",
+    "creer_premier": "Créer le premier créneau",
+    "ajouter_jour": "Ajouter un créneau le {jour}",
+    "aucun": "Aucun créneau.",
+    "ep_court": "{n} ép.",
+    "indisponible": "Programme indisponible : ce créneau n’annonce rien.",
+    "modifier_titre": "Modifier le créneau",
+    "nouveau_titre": "Nouveau créneau",
+    "choisir_programme": "Choisir un programme…",
+    "episodes_publies": "aucun épisode publié | {n} épisode publié | {n} épisodes publiés",
+    "cadence": "cadence {cadence}",
+    "sans_episode": "Sans épisode publié, ce créneau n’annoncera rien au public.",
+    "recurrence": "Récurrence",
+    "chaque_semaine": "Chaque semaine",
+    "tous_les_jours": "Tous les jours",
+    "jour": "Jour",
+    "heure_debut": "Heure de début",
+    "duree": "Durée (minutes)",
+    "fuseau_horaire": "Fuseau horaire",
+    "date_effet": "Date d’effet de la rotation",
+    "date_effet_aide": "Le premier épisode du programme passe à cette date ; les suivants suivent l’ordre des épisodes, puis la série recommence.",
+    "fin_prevue": "Fin prévue à {heure}.",
+    "prochaine": "Prochaine occurrence",
+    "rotation": "Rotation calée sur le {date}",
+    "rediffusion": "rediffusion"
+  },
+  "mes_supports": {
+    "err_titre": "Le titre est obligatoire.",
+    "err_creation": "Création impossible.",
+    "vide": "Vous ne détenez aucun support pour l’instant.",
+    "vide_aide": "On devient détenteur en faisant valider une proposition de chaîne ou de station : vous en êtes alors le propriétaire, ou en acceptant l’invitation d’un propriétaire.",
+    "mes_invitations": "Mes invitations",
+    "echeances": "Échéances de vos programmes",
+    "attendu_le": "attendu le {date}",
+    "deja_soumis": "aucun épisode soumis | {n} épisode déjà soumis, en attente de validation. | {n} épisodes déjà soumis, en attente de validation.",
+    "aucun_episode": "Ce programme n'a aucun épisode publié : ses créneaux n'annoncent rien.",
+    "support": "Support",
+    "sans_nom": "Support sans nom",
+    "depuis": "Détenteur depuis le {date}",
+    "page_publique": "Voir la page publique",
+    "fermer_gestion": "Fermer la gestion",
+    "programmes": "Programmes",
+    "nouveau_programme": "Nouveau programme",
+    "aucun_programme": "Aucun programme pour l'instant. Un programme se déclare sans fichier : ses épisodes viendront ensuite.",
+    "en_attente": "{n} en attente",
+    "refuses": "aucun refusé | {n} refusé | {n} refusés",
+    "masquer_episodes": "Masquer les épisodes",
+    "gerer_episodes": "Gérer les épisodes",
+    "equipe_de": "Équipe de « {titre} »",
+    "grille_sans_programme": "Ce support n'a encore aucun programme : créez-en un avant de bâtir sa grille.",
+    "thematique_support": "Thématique du support",
+    "thematiques_couverture": "Thématiques & couverture",
+    "support_thematique": "Support thématique : il couvre d'office tous les territoires, il n'y a pas de couverture à saisir.",
+    "fiche_enregistree": "Fiche enregistrée.",
+    "enregistrer_fiche": "Enregistrer la fiche",
+    "demandes": "Demandes reçues",
+    "demandes_aide": "Les idées de contenu déposées par les visiteurs et les demandes d'animation adressées à ce support.",
+    "acces": "Gestion des accès",
+    "acces_aide": "Qui peut administrer ce support : co-détenteurs et programmateurs. Sans effet sur l'équipe éditoriale publiée ci-dessus.",
+    "creation_aide": "Sur {nom}. Le programme est créé en brouillon ; il devient public dès qu'un de ses épisodes est validé.",
+    "titre_placeholder": "Ex : Le Grand Débat",
+    "periodicite": "Périodicité",
+    "periodicite_aide": "Elle sert à vous alerter d'une échéance sans épisode, pas à décider de la diffusion.",
+    "creer_programme": "Créer le programme"
+  },
+  "page_mes_supports": {
+    "titre": "Mes supports médias",
+    "sous_titre": "Les chaînes et stations que vous détenez : leur grille de programmation, les demandes reçues et les personnes qui vous accompagnent.",
+    "meta_titre": "Mes supports médias | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Invitations médias",
+    "titre": "Mes invitations médias",
+    "sous_titre": "Les propositions de co-détenir une chaîne ou une station qui vous ont été adressées.",
+    "meta_titre": "Mes invitations médias | UAfricas",
+    "acceptee": "Invitation acceptée.",
+    "voir_supports": "Voir mes supports",
+    "vide": "Aucune invitation reçue.",
+    "vide_aide": "Un propriétaire de chaîne ou de station peut vous inviter à rejoindre son équipe.",
+    "invitation_du": "invitation du {date}",
+    "propose_role": "{invitant} vous propose le rôle de {role}.",
+    "expiree": "Cette invitation a expiré le {date} ; il n’est plus possible d’y répondre.",
+    "repondre_avant": "À répondre avant le {date}",
+    "retrouver": "Retrouver ce support dans « Mes supports »",
+    "un_detenteur": "Un détenteur du support"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Pàṣípààrọ̀ àṣà",
+      "afrolang": "Àwọn èdè Áfíríkà",
+      "africalive": "Àwọn ìṣẹ̀lẹ̀ ní tààrà",
+      "africa_culture": "Àṣà Áfíríkà",
+      "afromarket": "Ọjà Áfíríkà",
+      "afripulse": "Àwọn àǹfààní",
+      "sabbafrica": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
+      "librafrica": "Ilé ìkàwé orí ayélujára",
+      "mindshiftlab": "Ìdánilẹ́kọ̀ọ́ àti ìmọ̀",
+      "novagouv": "Ìṣàkóso",
+      "africamood": "Àwọn ilé iṣẹ́ ìròyìn Áfíríkà",
+      "africantives": "Àwọn ìmọ̀tuntun Áfíríkà",
+      "africonnect": "Ẹ wá àwọn ẹbí yín rí",
+      "rootstree": "Igi ìdílé",
+      "diapertise": "Nẹ́tíwọ̀ọ̀kì àwọn amòye"
+    },
+    "surtitre": "Àyíká oní-nọ́ńbà",
+    "titre": "Àwọn ohun èlò wa",
+    "intro": "Ẹ ṣàwárí àyíká àwọn ohun èlò wa láti so Áfíríkà pọ̀, láti mú un gòkè àti láti gbé e ga."
+  },
+  "decouvrir": {
+    "intro": "Ẹ mọ̀ síi nípa àjọ wa, iṣẹ́ àfojúsùn wa àti bí ẹ ṣe lè darapọ̀ mọ́ wa.",
+    "mission": {
+      "titre": "Iṣẹ́ àfojúsùn wa",
+      "description": "Láti gbé àwọn ìlànà Áfíríkà àti ti àwọn ọmọ Áfíríkà ní òkèèrè lárugẹ fún ìdàgbàsókè tó ń tẹ̀síwájú."
+    },
+    "gouvernance": {
+      "titre": "Ìṣàkóso",
+      "description": "Láti kó àwọn ọmọ Áfíríkà sínú ìmúdàgbàsókè ìṣàkóso òṣèlú àti ti àwùjọ."
+    },
+    "partenaires": {
+      "titre": "Àwọn alábàáṣiṣẹ́pọ̀ wa",
+      "description": "Ẹ ṣàwárí àwọn àjọ tó ń ṣàtìlẹ́yìn fún iṣẹ́ àfojúsùn Áfíríkà-lápapọ̀ wa."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Ẹ wá ìdáhùn sí àwọn ìbéèrè tí wọ́n máa ń béèrè jù."
+    },
+    "contact": {
+      "titre": "Ẹ kàn sí wa",
+      "description": "Fún ìbéèrè, àbá tàbí ìmọ̀ràn ìfọwọ́sowọ́pọ̀ èyíkéyìí."
+    },
+    "meta_description": "AfricanS, àwọn ọmọ Áfíríkà, àwọn ọmọ Áfíríkà ní òkèèrè, Orílẹ̀ àti ìdàgbàsókè tó ń tẹ̀síwájú. Ẹ ṣàwárí àyíká àwọn ohun èlò Áfíríkà-lápapọ̀."
+  },
+  "histoire": {
+    "titre": "Ṣé ẹ mọ ìtàn Áfíríkà?",
+    "texte": "Ẹ ṣàwárí gbogbo ọrọ̀ àṣà Áfíríkà, àwọn agbègbè, àwọn àṣà, àwọn ẹ̀yà, àwọn àlọ́ àti ìtàn, pẹ̀lú ìsopọ̀ tó wà láàárín àṣà kọ̀ọ̀kan.",
+    "volets": {
+      "histoires": "Àwọn ìtàn",
+      "ethnies": "Àwọn ẹ̀yà",
+      "coutumes": "Àwọn àṣà",
+      "alliances": "Àwọn àjọṣepọ̀"
+    }
+  },
+  "expert": {
+    "titre": "Kíkó ìmọ̀ amòye jọ",
+    "texte": "Ṣé ọmọ Áfíríkà ni yín tàbí ẹ ní orírun Áfíríkà? Ẹ rí ẹgbẹẹgbẹ̀rún àwọn amòye tó ṣetán láti ṣiṣẹ́ fún Áfíríkà àti fún yín.",
+    "bouton": "Wá àwọn amòye",
+    "illustration_alt": "Àwọn ẹ̀ka ìmọ̀: iṣẹ́ àgbẹ̀, ìmọ̀ kọ̀ǹpútà, ìmọ̀ ẹ̀rọ, ọ̀sìn ẹran àti ọ̀pọ̀lọpọ̀ mìíràn"
+  },
+  "bienvenue": {
+    "entrer": "Wọ inú àwùjọ",
+    "titre_1": "Àwọn ọmọ Áfíríkà, àwọn ọmọ Áfíríkà ní òkèèrè,",
+    "titre_2": "Orílẹ̀ àti ìdàgbàsókè tó ń tẹ̀síwájú",
+    "defiler": "Yí lọ sísàlẹ̀"
+  },
+  "fil": {
+    "titre_page": "Àwọn àtẹ̀jáde àwùjọ | AfricanS",
+    "filtres": {
+      "titre": "Àwọn àṣẹ́",
+      "tous": "Gbogbo",
+      "territoires": "Àwọn agbègbè tí a pín",
+      "decouvertes": "Àwọn àwárí tí a pín",
+      "profils": "Àwọn pírófáìlì tí a pín",
+      "videos": "Àwọn fídíò tí a pín",
+      "medias": "Rédíò àti tẹlifíṣọ̀n",
+      "avis": "Àwọn ìkéde ìwákiri"
+    },
+    "anonyme": "Àìlórúkọ",
+    "un_membre": "Ọmọ ẹgbẹ́ kan",
+    "lien_avis_copie": "A ti ṣe ẹ̀dà lìǹkì ìkéde náà.",
+    "lien_copie": "A ti ṣe ẹ̀dà lìǹkì sí àpótí ẹ̀dà.",
+    "erreur_publications": "Kò ṣeé ṣe láti gbé àwọn àtẹ̀jáde wọlé",
+    "erreur_creation": "Àṣìṣe nígbà ìṣẹ̀dá",
+    "publication_creee": "A ti ṣẹ̀dá àtẹ̀jáde náà.",
+    "erreur_commentaire": "Àṣìṣe nígbà títẹ̀ ọ̀rọ̀ ìwòye jáde",
+    "partage": {
+      "territoire": {
+        "action": "pín agbègbè kan"
+      },
+      "profil": {
+        "action": "pín pírófáìlì kan",
+        "badge": "Pírófáìlì"
+      },
+      "contribution": {
+        "action": "pín àtẹ̀jáde kan",
+        "badge": "Àtẹ̀jáde"
+      },
+      "video": {
+        "action": "pín fídíò kan"
+      },
+      "elements": {
+        "secteur": {
+          "action": "pín ẹ̀ka àǹfààní kan",
+          "badge": "Ẹ̀ka"
+        },
+        "recette": {
+          "action": "pín ìlànà oúnjẹ kan",
+          "badge": "Ìlànà oúnjẹ"
+        },
+        "site": {
+          "action": "pín ibi ìrìnàjò afẹ́ kan",
+          "badge": "Ibi"
+        },
+        "personnalite": {
+          "action": "pín gbajúmọ̀ ènìyàn kan",
+          "badge": "Gbajúmọ̀"
+        },
+        "decouverte": {
+          "action": "pín àwárí kan",
+          "badge": "Àwárí"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "pín ìkànnì tẹlifíṣọ̀n kan",
+          "badge": "Ìkànnì"
+        },
+        "station_radio": {
+          "action": "pín ilé iṣẹ́ rédíò kan",
+          "badge": "Ilé iṣẹ́ rédíò"
+        },
+        "emission_tele": {
+          "action": "pín ètò tẹlifíṣọ̀n kan",
+          "badge": "Ètò TV"
+        },
+        "emission_radio": {
+          "action": "pín ètò rédíò kan",
+          "badge": "Ètò rédíò"
+        },
+        "episode_tele": {
+          "action": "pín apá ètò tẹlifíṣọ̀n kan",
+          "badge": "Apá TV"
+        },
+        "episode_radio": {
+          "action": "pín apá ètò rédíò kan",
+          "badge": "Apá rédíò"
+        },
+        "media": {
+          "action": "pín mídíà kan",
+          "badge": "Mídíà"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Fún yín",
+      "tendances": "Ohun tó ń lọ"
+    },
+    "resultats": "Àbájáde {n} | Àbájáde {n} | Àbájáde {n}",
+    "sur_publications": "nínú àtẹ̀jáde {total}",
+    "erreur_titre": "Kò ṣeé ṣe láti gbé ìròyìn tuntun wọlé",
+    "vide": {
+      "aucun_resultat": "Kò sí àbájáde fún àwọn àṣàyàn wọ̀nyí",
+      "titre": "Ìròyìn tuntun ṣì ṣófo",
+      "essayer": "Ẹ gbìyànjú ẹ̀ka mìíràn, agbègbè mìíràn, tàbí kí ẹ bẹ̀rẹ̀ láti ìbẹ̀rẹ̀.",
+      "texte": "Àwọn àtẹ̀jáde láti inú àwọn ẹ̀ka pèpéle yóò hàn níbí."
+    },
+    "reinitialiser_filtres": "Tún àwọn àṣẹ́ ṣe",
+    "mot_cle": "Ọ̀rọ̀ kókó…",
+    "publications": "Àtẹ̀jáde {n} | Àtẹ̀jáde {n} | Àtẹ̀jáde {n}",
+    "comptes_sur": "A kà á nínú àtẹ̀jáde {total} tí a gbé wọlé.",
+    "tous_territoires": "Gbogbo agbègbè",
+    "membres": "Àwọn ọmọ ẹgbẹ́ láti mọ̀",
+    "expertise_validee": "Ìmọ̀ amòye tí a fọwọ́sí"
+  }
+}

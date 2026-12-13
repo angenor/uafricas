@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Institut universitaire pour le développement de l'Afrique",
+    "intro": "{nom} démocratise l'accès à l'enseignement supérieur de qualité pour tous les Africains, où qu'ils se trouvent dans le monde. L'institut vulgarise des {formations} sur les enjeux qui comptent pour le développement du continent et le renforcement de sa gouvernance.",
+    "formations_masse": "formations de masse",
+    "vision_titre": "Notre vision",
+    "vision_texte": "Devenir la référence de l'éducation numérique en Afrique, en créant un pont entre les meilleures institutions académiques du continent et les apprenants de la diaspora.",
+    "valeurs_titre": "Nos valeurs",
+    "valeurs": {
+      "excellence": "Excellence académique",
+      "accessibilite": "Accessibilité et inclusion",
+      "innovation": "Innovation pédagogique",
+      "collaboration": "Collaboration panafricaine",
+      "durable": "Développement durable",
+      "integrite": "Intégrité et transparence"
+    },
+    "impact_titre": "Notre impact",
+    "impact_texte": "Permettre à des milliers d'apprenants d'accéder à une éducation de qualité, et contribuer ainsi au développement des compétences et à la transformation numérique de l'Afrique."
+  },
+  "presentation": {
+    "sous_titre": "L'université numérique au service du développement de l'Afrique",
+    "intro": "{nom} est une université en ligne panafricaine qui met la formation {portee}. Elle diffuse à grande échelle des cours, des programmes et des ateliers pensés pour les grands défis du continent, afin de renforcer les compétences des citoyens, des professionnels et des organisations : et d'ouvrir de meilleures perspectives d'emploi et de réussite.",
+    "portee": "à la portée de tous",
+    "que_faire": "Ce que vous pouvez y faire",
+    "outils_titre": "Les outils à votre disposition",
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Développer massivement les compétences en Afrique, améliorer l'employabilité et la performance, et renforcer les capacités des organisations africaines.",
+    "compris": "J'ai compris",
+    "fonctionnalites": {
+      "former_titre": "Vous former en ligne",
+      "former_texte": "Cours structurés en chapitres et leçons, à votre rythme, avec suivi de progression.",
+      "competences_titre": "Monter en compétences",
+      "competences_texte": "Gouvernance, innovation, IA, entrepreneuriat, développement économique et social."
+    },
+    "outils": {
+      "elearning": "Plateforme d'e-learning",
+      "inscription": "Inscription aux formations",
+      "suivi": "Suivi de progression"
+    }
+  },
+  "formation": {
+    "type_defaut": "Formation",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Atelier",
+      "concertation": "Concertation",
+      "grand_public": "Formations grand public"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Inscriptions ouvertes",
+      "complet": "Complet",
+      "en_cours": "En cours",
+      "termine": "Terminé",
+      "annule": "Annulé",
+      "programme": "Programmé",
+      "suspendu": "Suspendu"
+    },
+    "prochainement": "Prochainement",
+    "formats": {
+      "en_ligne": "En ligne",
+      "presentiel": "En présentiel",
+      "hybride": "Hybride"
+    },
+    "formateur": "Formateur",
+    "debut": "Début",
+    "places": "Places",
+    "inscrits_sur": "{inscrits}/{places} inscrits"
+  },
+  "filtres": {
+    "titre": "Filtrer les formations",
+    "type": "Type de formation",
+    "statut": "Statut",
+    "reinitialiser": "Réinitialiser les filtres"
+  },
+  "faculte": {
+    "ecole_partenaire": "École partenaire",
+    "licences": "aucune licence | {n} licence | {n} licences",
+    "masters": "aucun master | {n} master | {n} masters",
+    "doctorats": "aucun doctorat | {n} doctorat | {n} doctorats",
+    "certificats": "aucun certificat | {n} certificat | {n} certificats",
+    "interesses": "{n} intéressé | {n} intéressé | {n} intéressés",
+    "manifester_interet": "Manifester mon intérêt",
+    "erreur_chargement": "Impossible de charger cette faculté pour le moment.",
+    "meta_titre": "Faculté | Muniversa",
+    "libelle": "Faculté",
+    "programmes": {
+      "licences": "Licences",
+      "masters": "Masters",
+      "doctorats": "Doctorats",
+      "certificats": "Certificats"
+    },
+    "non_chargee": "Cette faculté n’a pas pu être chargée",
+    "introuvable": "Faculté introuvable",
+    "introuvable_texte": "La faculté que vous recherchez n’existe pas ou n’est plus partenaire.",
+    "retour": "Retour aux facultés",
+    "a_propos": "À propos",
+    "programmes_proposes": "Programmes proposés",
+    "points_forts": "Points forts",
+    "domaines": "Domaines d'études",
+    "site": "Site de l'établissement",
+    "conditions": "Conditions d'admission",
+    "diplome_minimum": "Diplôme minimum",
+    "langues_enseignement": "Langues d'enseignement",
+    "frais_annuels": "Frais annuels",
+    "frais_fourchette": "{min} à {max} FCFA",
+    "bourses": "Bourses possibles",
+    "periodes": "Périodes d'inscription",
+    "effectifs": "Effectifs",
+    "inscrits_total": "Inscrits au total",
+    "cette_annee": "Cette année",
+    "candidater": "Candidater"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Programme de la formation",
+    "chapitres": "aucun chapitre | {n} chapitre | {n} chapitres",
+    "lecons": "aucune leçon | {n} leçon | {n} leçons",
+    "vide": "Le programme détaillé de cette formation sera bientôt disponible.",
+    "ma_progression": "Ma progression",
+    "progression": "{faites}/{total} leçons · {pct} %",
+    "reserve_titre": "Contenu réservé aux inscrits",
+    "reserve_texte": "Inscrivez-vous gratuitement pour accéder aux vidéos, supports et ressources de chaque leçon.",
+    "inscrire_acceder": "S'inscrire pour accéder",
+    "chapitre_n": "Chapitre {n}.",
+    "document": "Document",
+    "video_lecon": "Vidéo de la leçon",
+    "telecharger_document": "Télécharger le document",
+    "lecon_terminee": "Leçon terminée",
+    "marquer_terminee": "Marquer comme terminée"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa : Institut universitaire pour le développement de l'Afrique | AfricanS",
+    "meta_description": "Vulgariser des formations de masse sur les enjeux du développement et de la gouvernance en Afrique.",
+    "sections": {
+      "facultes_titre": "Facultés",
+      "facultes_description": "Découvrez nos facultés partenaires et leurs programmes d'excellence.",
+      "facultes_action": "Explorer les facultés",
+      "formations_titre": "Formations",
+      "formations_description": "MOOC, ateliers et concertations pour développer vos compétences."
+    },
+    "voir_formations": "Voir les formations",
+    "aide": "C'est quoi Muniversa ?",
+    "a_venir": "Formations à venir",
+    "inscrits": "{n} inscrit | {n} inscrit | {n} inscrits",
+    "aucune_titre": "Aucune formation à venir pour le moment",
+    "aucune_texte": "Les prochaines sessions apparaîtront ici dès leur ouverture.",
+    "stats": {
+      "titre": "Statistiques",
+      "facultes": "Facultés partenaires",
+      "formations": "Formations disponibles",
+      "apprenants": "Apprenants inscrits",
+      "territoires": "Territoires représentés"
+    }
+  },
+  "formations": {
+    "titre": "Formations disponibles",
+    "sous_titre": "MOOC, CLOM, ateliers et concertations pour développer vos compétences",
+    "compteur": "aucune formation | {n} formation | {n} formations",
+    "rechercher": "Rechercher une formation",
+    "recherche_placeholder": "Titre, intervenant, mot-clé…",
+    "trier_par": "Trier par",
+    "aucune_critere": "Aucune formation ne correspond à vos critères",
+    "aucune_programmee": "Aucune formation programmée pour le moment",
+    "filtres": "Filtres",
+    "aussi": "Aussi dans Muniversa",
+    "mon_espace": "Mon espace",
+    "africalive": "Africalive",
+    "inscription_titre": "S'inscrire à la formation",
+    "inscription_confirmer": "Vous souhaitez vous inscrire à {titre}.",
+    "inscription_en_cours": "Inscription…",
+    "meta_titre": "Formations | Muniversa",
+    "inscription_reussie": "Inscription réussie !",
+    "inscription_erreur": "Erreur lors de l'inscription. Vérifiez que vous êtes connecté."
+  },
+  "detail": {
+    "introuvable_titre": "Formation introuvable",
+    "introuvable_texte": "Cette formation n'existe pas ou n'est plus proposée.",
+    "retour": "Retour aux formations",
+    "objectif": "Objectif",
+    "objectif_vide": "Les objectifs de cette formation seront précisés prochainement.",
+    "presentation": "Présentation",
+    "prerequis": "Prérequis",
+    "intervenants": "Intervenants",
+    "responsable": "Responsable de la formation",
+    "autres_intervenants": "D'autres intervenants pourront être annoncés d'ici au démarrage.",
+    "inscription": "Inscription",
+    "acces_en_ligne": "Accès en ligne",
+    "inscrit": "Vous êtes inscrit(e)",
+    "fin": "Fin",
+    "format": "Format",
+    "ville": "Ville",
+    "certifiante": "Certifiante",
+    "evaluation_finale": "Évaluation finale"
+  },
+  "facultes": {
+    "meta_titre": "Facultés partenaires | Muniversa",
+    "titre": "Nos facultés partenaires",
+    "sous_titre": "Les facultés qui collaborent avec Muniversa pour votre réussite académique",
+    "compteur": "aucune faculté | {n} faculté | {n} facultés",
+    "inscriptions_fermees": "Inscriptions fermées",
+    "aucune": "Aucune faculté partenaire pour le moment",
+    "aucune_critere": "Aucune faculté ne correspond à vos critères",
+    "recherche_placeholder": "Nom, acronyme, domaine…",
+    "domaine": "Domaine d'études",
+    "tous_domaines": "Tous les domaines",
+    "type_etablissement": "Type d'établissement",
+    "tous_types": "Tous les types",
+    "public": "Public",
+    "prive": "Privé",
+    "ouvertes_uniquement": "Inscriptions ouvertes uniquement",
+    "interet_pour": "Vous manifestez votre intérêt pour {titre}.",
+    "candidature_fermee": "La candidature en ligne n'est pas encore ouverte. En attendant, contactez directement l'établissement partenaire.",
+    "erreur_liste": "Erreur lors du chargement des facultés",
+    "erreur_introuvable": "Faculté non trouvée",
+    "erreur_detail": "Erreur lors du chargement de la faculté"
+  },
+  "mon_espace": {
+    "titre": "Mon Espace INUDA",
+    "sous_titre": "Suivez votre parcours de formation",
+    "mes_inscriptions": "Mes inscriptions",
+    "gerer": "Gérez vos formations et suivez votre progression",
+    "retour": "Retour à l'INUDA",
+    "stats": {
+      "suivies": "Formations suivies",
+      "terminees": "Terminées"
+    },
+    "statuts": {
+      "en_cours": "En cours",
+      "terminee": "Terminée",
+      "non_commencee": "Non commencée"
+    },
+    "demo_titre": "Mode démonstration",
+    "demo_texte": "Cette page affiche des données de démonstration. Connectez-vous pour voir vos vraies inscriptions et suivre votre progression.",
+    "recherche_placeholder": "Rechercher une formation...",
+    "tous_statuts": "Tous les statuts",
+    "progression": "Progression",
+    "inscrit_le": "Inscrit le {date}",
+    "heures_estimees": "{n} h estimées",
+    "certificat": "Certificat",
+    "aucune": "Aucune inscription trouvée",
+    "decouvrir": "Découvrir les formations",
+    "meta_titre": "Mon Espace - INUDA",
+    "fil_universite": "Université",
+    "fil_mon_espace": "Mon Espace"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "C'est quoi BadGoodhabits ?",
+      "erreur_chargement": "Impossible de charger les contributions",
+      "feliciter": "Féliciter",
+      "gravite": "Gravité",
+      "impact": "Impact",
+      "impact_niveau": "Impact {niveau}",
+      "meta_description": "Dénoncer les mauvaises pratiques et féliciter les bonnes actions.",
+      "meta_titre": "BadGoodhabits : Gouvernance citoyenne | AfricanS",
+      "preuve": "Preuve",
+      "sous_titre": "Dénoncer les mauvaises pratiques et féliciter les bonnes actions",
+      "vide": "Les contributions publiées apparaîtront ici."
+    },
+    "compteurs": {
+      "felicitations": "{n} félicitation | {n} félicitation | {n} félicitations",
+      "likes": "{n} like | {n} like | {n} likes",
+      "soutiens": "{n} soutien | {n} soutien | {n} soutiens"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Constituez un répertoire de bonnes pratiques reproductibles.",
+            "titre": "Capitaliser les initiatives"
+          },
+          "partager": {
+            "texte": "Diffusez les contributions sur le mur communautaire pour les faire connaître.",
+            "titre": "Partager largement"
+          },
+          "signaler": {
+            "texte": "Documentez les mauvaises pratiques avec preuves (photos, documents PDF).",
+            "titre": "Signaler ce qui nuit"
+          },
+          "valoriser": {
+            "texte": "Mettez en avant des initiatives exemplaires et inspirantes.",
+            "titre": "Valoriser le meilleur"
+          }
+        },
+        "intro": "Nos gestes du quotidien façonnent l'Afrique de demain. {marque} est un espace citoyen pour {bonnes} et {nuit} à l'intérêt commun, sur la base de faits vérifiables : afin de cultiver ensemble responsabilité, transparence et citoyenneté active.",
+        "intro_bonnes": "mettre en lumière les bonnes pratiques",
+        "intro_nuit": "signaler ce qui nuit",
+        "objectif": "Renforcer le civisme et le sens des responsabilités, promouvoir la transparence et la redevabilité, et diffuser des modèles positifs qui inspirent le plus grand nombre.",
+        "outils": {
+          "gravite": "Gravité & impact",
+          "partage": "Partage communautaire",
+          "photos": "Photos & documents (PDF)",
+          "signalements": "Signalements avec preuves"
+        },
+        "sous_titre": "Dénoncer ce qui nuit, féliciter ce qui inspire"
+      },
+      "commun": {
+        "faire": "Ce que vous pouvez y faire",
+        "notre_objectif": "Notre objectif",
+        "outils": "Les outils à votre disposition"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Structurez chaque analyse en deux volets : préjugé et réalité.",
+            "titre": "Publier des vérifications"
+          },
+          "reagir": {
+            "texte": "Aimez les volets, réagissez par emoji et signalez les contenus trompeurs.",
+            "titre": "Réagir & signaler"
+          },
+          "sources": {
+            "texte": "Indiquez la source d'origine et joignez une preuve (photo ou PDF).",
+            "titre": "Remonter aux sources"
+          },
+          "verifier": {
+            "texte": "Passez au crible articles, images, vidéos et rumeurs, à plusieurs.",
+            "titre": "Vérifier ensemble"
+          }
+        },
+        "intro": "Sur Internet, beaucoup d'idées reçues et de fausses informations circulent sur l'Afrique. {marque} est un espace où l'on vérifie {ensemble} les contenus qui circulent, articles, images, vidéos, rumeurs, pour distinguer le vrai du faux et raconter une Afrique {fiable}.",
+        "intro_ensemble": "ensemble",
+        "intro_fiable": "fiable, nuancée et vérifiée",
+        "objectif": "Faire reculer la désinformation et les clichés sur l'Afrique, renforcer l'esprit critique de chacun et donner à voir une image plus juste du continent.",
+        "outils": {
+          "collaborative": "Vérification collaborative",
+          "reactions": "Réactions & signalement",
+          "sources": "Sources & preuves",
+          "volets": "Volets préjugé / réalité"
+        },
+        "sous_titre": "Vérifier l'info et défendre la vérité sur l'Afrique"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Rattachez votre idée à une thématique : gouvernance, éducation, santé, environnement…",
+            "titre": "Cibler un enjeu"
+          },
+          "diffuser": {
+            "texte": "Partagez les propositions qui vous inspirent sur le mur communautaire.",
+            "titre": "Diffuser à la communauté"
+          },
+          "explorer": {
+            "texte": "Parcourez et filtrez les idées de la communauté par thématique et territoire.",
+            "titre": "Explorer les propositions"
+          },
+          "proposer": {
+            "texte": "Publiez une proposition structurée : objectif, modalités concrètes et bénéficiaires.",
+            "titre": "Proposer une idée"
+          }
+        },
+        "intro": "L'Afrique regorge d'idées et de talents. {marque} est un laboratoire d'intelligence collective : un espace où l'on réunit idées, expertises et expériences pour imaginer, ensemble, des {reponses} aux défis du continent, des Afro-descendants et de la diaspora.",
+        "intro_reponses": "réponses concrètes",
+        "objectif": "Faire émerger des solutions innovantes pour le développement africain, élargir la participation citoyenne aux grandes réflexions et rapprocher experts, institutions et citoyens.",
+        "outils": {
+          "categories": "Catégories thématiques",
+          "partage": "Partage communautaire",
+          "recherche": "Recherche & filtres",
+          "structurees": "Propositions structurées"
+        },
+        "sous_titre": "Un laboratoire d'intelligence collective pour l'Afrique"
+      }
+    },
+    "erreurs": {
+      "chargement": "Erreur lors du chargement",
+      "inconnue": "Erreur inconnue",
+      "partage": "Erreur lors du partage.",
+      "reaction": "Erreur lors de la réaction",
+      "signalement": "Erreur lors du signalement"
+    },
+    "factcheck": {
+      "aide": "C'est quoi Factcheck ?",
+      "meta_description": "Vérifier ensemble les idées reçues et les fausses informations qui circulent sur l'Afrique.",
+      "meta_titre": "Factcheck : Gouvernance citoyenne | AfricanS",
+      "prejuge": "Préjugé",
+      "preuve_pdf": "Preuve (PDF)",
+      "preuve_photo": "Voir la preuve (photo)",
+      "publier": "Publier un factcheck",
+      "realite": "Réalité",
+      "sans_preuve": "Pas de preuve",
+      "sources": "Sources",
+      "sous_titre": "Vérifier des idées reçues sur l'Afrique",
+      "type": {
+        "adage_legende": "Adage / Légende",
+        "fait_vecu": "Fait vécu ou observé",
+        "on_dit": "On dit / entendu"
+      },
+      "vide": "Les vérifications publiées apparaîtront ici."
+    },
+    "filtres": {
+      "titre": "Filtres",
+      "tous_territoires": "Tous les territoires",
+      "verifies_uniquement": "Vérifiés uniquement"
+    },
+    "ideaforces": {
+      "aide": "C'est quoi Ideaforces ?",
+      "aucune": "Aucune idée trouvée",
+      "meta_description": "Partager des idées et des orientations sur les enjeux de développement du continent.",
+      "meta_titre": "Ideaforces : Gouvernance citoyenne | AfricanS",
+      "objectif": "Objectif",
+      "proposer": "Proposer une idée",
+      "sous_titre": "Partager des idées et des orientations sur les enjeux de développement",
+      "vide": "Les propositions publiées apparaîtront ici."
+    },
+    "index": {
+      "aucune": "Aucune contribution pour le moment",
+      "contributions": "Contributions",
+      "dernieres": "Dernières contributions",
+      "espaces": {
+        "badhabits": "Signalement des mauvaises pratiques et des habitudes néfastes.",
+        "factcheck": "Vérification des faits et lutte contre la désinformation.",
+        "ideaforces": "Propositions d'idées et forces positives pour l'Afrique."
+      },
+      "espaces_titre": "Les trois espaces citoyens",
+      "explorer": "Explorer",
+      "meta_description": "Engager les citoyens africains et afro-descendants ainsi que la diaspora dans l'amélioration de la gouvernance politique, sociale et économique de l'Afrique.",
+      "meta_titre": "Novagouv : Gouvernance citoyenne | AfricanS",
+      "sous_titre": "Contribuez à l'amélioration de notre société",
+      "vide": "Les contributions des trois espaces apparaîtront ici dès leur publication."
+    },
+    "liste": {
+      "aucun_resultat": "Aucun résultat trouvé",
+      "filtres": "(filtré) | (filtré) | (filtrés)",
+      "modifier_filtres": "Essayez de modifier vos filtres de recherche.",
+      "resultats": "aucun résultat | {n} résultat | {n} résultats"
+    },
+    "modale": {
+      "ajouter_url": "Ajouter une URL",
+      "aucun_media": "Aucun média. Ajoutez des URLs d'images, vidéos ou documents si nécessaire.",
+      "choisir_image": "Choisir une image",
+      "date_publication": "La date enregistrée est celle de la publication.",
+      "erreur_publication": "Erreur lors de la publication",
+      "erreur_territoires": "Erreur chargement territoires",
+      "erreurs": {
+        "territoire": "Veuillez sélectionner un territoire."
+      },
+      "image": "Image illustrative",
+      "image_invalide": "Veuillez choisir une image (JPEG, PNG ou WebP).",
+      "joindre": "Joindre un fichier",
+      "localisation": "Localisation",
+      "medias": "Médias (URLs facultatives)",
+      "pdf_joint": "Document PDF joint",
+      "photo_jointe": "Photo jointe",
+      "preuve": "Preuve (photo ou PDF)",
+      "publication_en_cours": "Publication…",
+      "publication_immediate": "Votre contribution sera publiée immédiatement et visible par tous les utilisateurs.",
+      "region": "Région",
+      "retirer_image": "Retirer l'image",
+      "retirer_preuve": "Retirer la preuve",
+      "retirer_url": "Retirer l'URL {n}",
+      "selectionner_territoire": "Sélectionner un territoire",
+      "televersement": "Téléversement…",
+      "televersement_impossible": "Téléversement impossible",
+      "ville": "Ville / Quartier / Zone"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Ajouter une modalité",
+      "ajouter_solution": "Ajouter une proposition",
+      "anonyme": "Publier de manière anonyme",
+      "anonyme_aide": "Votre nom ne sera pas affiché publiquement",
+      "aucun_media": "Aucun média. Ajoutez des URLs d'images ou vidéos si nécessaire.",
+      "aucune_modalite": "Aucune modalité. Ajoutez au moins une modalité concrète.",
+      "aucune_solution": "Aucune proposition. Suggérez des solutions concrètes (facultatif).",
+      "categories_bonne": {
+        "civisme": "Civisme",
+        "education": "Éducation",
+        "environnement": "Environnement",
+        "initiative_citoyenne": "Initiative citoyenne",
+        "innovation_sociale": "Innovation sociale",
+        "leadership_exemplaire": "Leadership exemplaire",
+        "sante": "Santé",
+        "service_public_exemplaire": "Service public exemplaire",
+        "solidarite": "Solidarité",
+        "transparence": "Transparence"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Accès aux services limité",
+        "corruption": "Corruption",
+        "infrastructure_degradee": "Infrastructure dégradée",
+        "insalubrite": "Insalubrité",
+        "probleme_securite": "Problème de sécurité",
+        "service_public_defaillant": "Service public défaillant"
+      },
+      "courriel": "Courriel",
+      "description_placeholder_bonne": "Décrivez brièvement cette bonne pratique…",
+      "description_placeholder_mauvaise": "Décrivez brièvement la problématique…",
+      "details": "Détails de la problématique",
+      "details_placeholder": "Expliquez en détail le problème, son contexte, ses conséquences…",
+      "erreurs": {
+        "courriel": "Indiquez un courriel valide.",
+        "details": "Les détails de la problématique doivent contenir au moins 10 caractères.",
+        "identite": "Vos nom et prénom à l'état civil sont requis pour un signalement.",
+        "modalite": "Ajoutez au moins une modalité de reproductibilité.",
+        "telephone": "Indiquez un contact téléphonique."
+      },
+      "etapes": {
+        "detail": "Le détail",
+        "pratique": "La pratique",
+        "preuves": "Preuves & lieu",
+        "publication": "Vous & publication"
+      },
+      "identite": "Vos informations d'identité",
+      "identite_aide": "Un signalement ne peut pas être anonyme : vous devez partager votre identité réelle et vos coordonnées.",
+      "modalite_placeholder": "Modalité {n}…",
+      "modalites": "Modalités pratiques de reproductibilité",
+      "modalites_aide": "Décrivez les modalités pratiques pour reproduire cette bonne pratique : étapes, conditions, moyens…",
+      "modalites_max": "(10 modalités maximum)",
+      "nom": "Nom (état civil)",
+      "prenom": "Prénom (état civil)",
+      "preuves": "Preuves (images ou PDF)",
+      "preuves_aide": "Jusqu'à 5 fichiers (images JPEG, PNG, WebP ou PDF).",
+      "publication_bonne": "Votre félicitation sera publiée immédiatement. Restez factuel et inspirant.",
+      "publication_mauvaise": "Votre signalement sera publié immédiatement. Restez factuel et respectueux.",
+      "reproductibilite": "Reproductibilité / Transposition",
+      "reproductibilite_placeholder": "Comment d'autres communautés peuvent reproduire cette action ?",
+      "retirer_modalite": "Retirer la modalité {n}",
+      "retirer_preuve": "Retirer la preuve {n}",
+      "retirer_solution": "Retirer la proposition {n}",
+      "solution_placeholder": "Proposition {n}…",
+      "solutions": "Solutions proposées",
+      "solutions_max": "(10 propositions maximum)",
+      "sous_titre_bonne": "Valoriser une action exemplaire de gouvernance",
+      "sous_titre_mauvaise": "Dénoncer un problème de gouvernance",
+      "telephone": "Contact (téléphone)",
+      "temoignages": "Témoignages",
+      "temoignages_placeholder_bonne": "Témoignages, chiffres, médias…",
+      "temoignages_placeholder_mauvaise": "Témoignages de personnes affectées ou ayant constaté les faits…",
+      "temoignages_preuves": "Témoignages / Preuves",
+      "titre_placeholder_bonne": "Résumez la bonne pratique en une phrase…",
+      "titre_placeholder_mauvaise": "Résumez la mauvaise pratique en une phrase…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} caractères (minimum 10)",
+      "contenu": "Contenu du factcheck",
+      "contenu_placeholder": "Décrivez l'idée reçue à vérifier et apportez votre analyse factuelle…",
+      "contenu_trop_court": "Le contenu du factcheck doit contenir au moins 10 caractères.",
+      "etapes": {
+        "affirmation": "L'affirmation",
+        "analyse": "L'analyse"
+      },
+      "sinon_sans_preuve": "Sinon, « Pas de preuve » sera affiché.",
+      "source": "Source",
+      "sous_titre": "Vérifier une idée reçue sur l'Afrique",
+      "titre": "Publier un FactCheck",
+      "titre_prejuge": "Titre du préjugé",
+      "titre_realite": "Titre de la réalité",
+      "type": "Type",
+      "type_on_dit": "On dit / entendu quelque part",
+      "verdict": "Verdict",
+      "verdicts": {
+        "faux": "Faux",
+        "non_verifie": "Non vérifié",
+        "partiellement_vrai": "Partiellement vrai",
+        "trompeur": "Trompeur",
+        "vrai": "Vrai"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Ajouter une étape",
+      "aucune_etape": "Aucune étape. Décrivez les étapes concrètes de mise en œuvre (facultatif).",
+      "categorie": "Catégorie",
+      "categories": {
+        "acces_energie": "Accès à l'énergie",
+        "amelioration_gouvernance": "Amélioration de la gouvernance",
+        "autre": "Autre",
+        "education_formation": "Éducation et formation",
+        "emploi_jeunes": "Emploi des jeunes",
+        "environnement": "Environnement",
+        "infrastructures": "Infrastructures",
+        "lutte_corruption": "Lutte contre la corruption",
+        "retour_cerveaux": "Retour des cerveaux",
+        "sante_publique": "Santé publique",
+        "transport": "Transport",
+        "union_africains": "Union des africains",
+        "union_diaspora": "Union de la diaspora",
+        "urbanisation_durable": "Urbanisation durable"
+      },
+      "description_generale": "Description générale",
+      "description_placeholder": "Présentez brièvement votre proposition…",
+      "details": "Détails de la proposition",
+      "details_placeholder": "Développez votre idée en détail : objectifs, modalités, bénéficiaires…",
+      "erreurs": {
+        "categorie": "Veuillez sélectionner une catégorie.",
+        "description": "La description générale doit contenir au moins 10 caractères.",
+        "details": "Les détails de la proposition doivent contenir au moins 10 caractères.",
+        "titre": "Le titre doit contenir au moins 5 caractères."
+      },
+      "etape_placeholder": "Étape {n}…",
+      "etapes": {
+        "idee": "L'idée",
+        "localisation": "Localisation & médias",
+        "mise_en_oeuvre": "Mise en œuvre"
+      },
+      "impact": "Impact attendu",
+      "impact_placeholder": "Effets positifs attendus à court et long terme…",
+      "modalites": "Modalités opérationnelles concrètes proposées",
+      "modalites_max": "(10 étapes maximum)",
+      "plan": "Plan d'implémentation",
+      "plan_placeholder": "Étapes concrètes pour mettre en œuvre l'idée…",
+      "preciser_categorie": "Précisez la catégorie",
+      "publication_immediate": "Votre proposition sera publiée immédiatement et visible par toute la communauté.",
+      "ressources": "Ressources nécessaires",
+      "ressources_placeholder": "Moyens humains, financiers, matériels…",
+      "retirer_etape": "Retirer l'étape {n}",
+      "sous_titre": "Partager une orientation pour le développement",
+      "titre": "Proposer une idée force",
+      "titre_placeholder": "Formulez votre idée en une phrase claire…",
+      "titre_proposition": "Titre de la proposition",
+      "urgence": "Urgence",
+      "urgences": {
+        "critique": "Critique",
+        "elevee": "Élevée",
+        "faible": "Faible"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Critique",
+        "faible": "Faible",
+        "grave": "Grave",
+        "moyenne": "Moyenne"
+      },
+      "impact": {
+        "exemplaire": "Exemplaire",
+        "faible": "Modeste",
+        "fort": "Fort",
+        "moyen": "Moyen"
+      }
+    },
+    "partage": {
+      "email": "E-mail",
+      "partager_mur": "Partager sur le mur",
+      "titre_modale": "Partager cette publication",
+      "titre_mur": "Partager sur le mur /publications",
+      "vous_partagez": "Vous partagez {titre} sur le mur communautaire."
+    },
+    "reactions": {
+      "coeur": "Cœur",
+      "jaime_pas": "Je n'aime pas",
+      "pouce": "J'aime",
+      "rire": "Ça me fait rire"
+    },
+    "signalement": {
+      "confirmer": "Signaler cette publication comme inappropriée ou trompeuse ?",
+      "deja_signale": "Vous aviez déjà signalé cette publication.",
+      "merci": "Merci, votre signalement a été pris en compte.",
+      "signale": "Signalé",
+      "suspendue": "Publication suspendue : elle a dépassé le seuil de signalements.",
+      "titre_signale": "Vous avez signalé cette publication",
+      "titre_signaler": "Signaler cette publication"
+    }
+  }
+}

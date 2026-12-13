@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "ወቅታዊ ያልሆነ",
+    "quotidienne": "ዕለታዊ",
+    "hebdomadaire": "ሳምንታዊ",
+    "mensuelle": "ወርሃዊ"
+  },
+  "cadence_aide": {
+    "ponctuelle": "ምንም ወቅታዊነት አልተገለጸም፤ የድግግሞሽ ማንቂያ የለም።",
+    "quotidienne": "በየቀኑ አንድ ክፍል ይጠበቃል፤ ማንቂያው ከቀነ ገደቡ 6 ሰዓት በፊት ይላካል።",
+    "hebdomadaire": "በየሳምንቱ አንድ ክፍል ይጠበቃል፤ ማንቂያው ከቀነ ገደቡ 48 ሰዓት በፊት ይላካል።",
+    "mensuelle": "በየወሩ አንድ ክፍል ይጠበቃል፤ ማንቂያው ከቀነ ገደቡ 7 ቀን በፊት ይላካል።"
+  },
+  "etat_episode": {
+    "brouillon": "ረቂቅ",
+    "en_attente": "ማረጋገጫ በመጠባበቅ ላይ",
+    "publie": "ታትሟል",
+    "rejete": "ውድቅ ተደርጓል",
+    "suspendu": "ታግዷል",
+    "supprime": "ተሰርዟል"
+  },
+  "role_detenteur": {
+    "proprietaire": "ባለቤት",
+    "co_detenteur": "ተባባሪ ባለቤት",
+    "programmateur": "መርሐ ግብር አዘጋጅ"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "ሁሉም መብቶች፣ እንዲሁም ሌሎች ባለቤቶችን መጋበዝ እና ማንሳት።",
+    "co_detenteur": "መረጃውን ማርትዕ፣ ይዘቶችን ማስተዳደር እና የመርሐ ግብር ሰሌዳውን ማዘጋጀት።",
+    "programmateur": "የመርሐ ግብር ሰሌዳውን ማዘጋጀት ብቻ።"
+  },
+  "statut_invitation": {
+    "en_attente": "ምላሽ በመጠባበቅ ላይ",
+    "acceptee": "ተቀባይነት አግኝቷል",
+    "refusee": "ውድቅ ተደርጓል",
+    "expiree": "ጊዜው አልፏል"
+  },
+  "niveau_alerte": {
+    "approche": "ቀነ ገደቡ ቀርቧል",
+    "depassee": "ቀነ ገደቡ አልፏል",
+    "aucun_episode": "ምንም የታተመ ክፍል የለም"
+  },
+  "jour_semaine": {
+    "dimanche": "እሑድ",
+    "lundi": "ሰኞ",
+    "mardi": "ማክሰኞ",
+    "mercredi": "ረቡዕ",
+    "jeudi": "ሐሙስ",
+    "vendredi": "ዓርብ",
+    "samedi": "ቅዳሜ"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "የቴሌቪዥን ቻናል",
+    "radio": "ሬዲዮ",
+    "journaliste": "ጋዜጠኛ",
+    "communicateur": "ኮሙኒኬተር",
+    "createur_contenu": "ይዘት ፈጣሪ",
+    "influenceur": "ኢንፍሉዌንሰር",
+    "realisateur": "ዳይሬክተር",
+    "producteur": "ፕሮዲዩሰር",
+    "autre": "ሌላ"
+  },
+  "type_objet": {
+    "chaine_tv": "የቴሌቪዥን ቻናል",
+    "station_radio": "የሬዲዮ ጣቢያ",
+    "emission_tele": "የቴሌቪዥን ፕሮግራም",
+    "emission_radio": "የሬዲዮ ፕሮግራም",
+    "episode_tele": "የቴሌቪዥን ክፍል",
+    "episode_radio": "የሬዲዮ ክፍል",
+    "animation_programme": "የአቅራቢነት ጥያቄ",
+    "idee_contenu": "የይዘት ሀሳብ"
+  },
+  "statut_proposition": {
+    "en_attente": "ማረጋገጫ በመጠባበቅ ላይ",
+    "validee": "ጸድቆ ታትሟል",
+    "rejetee": "ውድቅ ተደርጓል",
+    "retiree": "ተነስቷል"
+  },
+  "motif_signalement": {
+    "violence": "ሁከት ማነሳሳት",
+    "racisme": "ዘረኝነት ወይም የውጭ ዜጋ ጥላቻ",
+    "discrimination": "አድልዎ",
+    "mauvaise_gouvernance": "መጥፎ አስተዳደርን ማወደስ",
+    "corruption": "ሙስናን ማወደስ",
+    "droits_auteur": "ያለ ፈቃድ ማሰራጨት (የቅጂ መብት)",
+    "autre": "ሌላ"
+  },
+  "type_media_article": {
+    "chaine_tv": "የቴሌቪዥን ቻናል",
+    "station_radio": "የሬዲዮ ጣቢያ",
+    "emission_tele": "የቴሌቪዥን ፕሮግራም",
+    "emission_radio": "የሬዲዮ ፕሮግራም",
+    "episode_tele": "የቴሌቪዥን ክፍል",
+    "episode_radio": "የሬዲዮ ክፍል"
+  },
+  "type_station": {
+    "Nationales": "ብሔራዊ",
+    "Local": "የአካባቢ",
+    "International": "ዓለም አቀፍ"
+  },
+  "couverture": {
+    "toute_afrique": "መላው አፍሪካ",
+    "territoires": "ምንም ግዛት የለም | {n} ግዛት | {n} ግዛቶች"
+  },
+  "nav": {
+    "tele": "ቴሌቪዥን",
+    "radio": "ሬዲዮ",
+    "international": "ዓለም አቀፍ",
+    "thematiques": "ርዕሰ ጉዳዮች",
+    "territoires": "ግዛቶች",
+    "regles_contenu": "የይዘት ደንቦች",
+    "radios": "ሬዲዮዎች",
+    "medias": "ሚዲያዎች",
+    "television": "ቴሌቪዥን",
+    "mon_compte": "መለያዬ"
+  },
+  "page_tele": {
+    "meta_titre": "የአፍሪካ ቴሌቪዥን | AfricanS",
+    "meta_description": "የአፍሪካ ቴሌቪዥኖችን ይመልከቱ፤ ሙሉ ማያ ገጽ ላይ ተለይቶ የቀረበ ፕሮግራም፣ ከዚያም ለእያንዳንዱ ቻናል ከይዘቶቹ ጋር አንድ ክፍል።",
+    "proposer_contenu": "ይዘት አቅርብ",
+    "titre": "የአፍሪካ ቴሌቪዥኖቻችን",
+    "sous_titre": "ለእያንዳንዱ ቻናል አንድ ረድፍ፤ ፕሮግራሞቹ እንደ ካታሎግ በአግድም ይቃኛሉ።",
+    "c_est_quoi": "Africans Télé ምንድን ነው?"
+  },
+  "page_tele_international": {
+    "meta_description": "በAfricans የተዘጋጁ ቻናሎች፣ በኤዲቶሪያል መስመር።",
+    "description": "በAfricans የተዘጋጁ ቻናሎች። ለማጥበብ አንድ ወይም ከዚያ በላይ የኤዲቶሪያል መስመሮችን ይምረጡ።",
+    "toutes_lignes": "ሁሉም መስመሮች",
+    "vide": "እነዚህን የኤዲቶሪያል መስመሮች የያዘ የAfricans ቻናል የለም",
+    "vide_conseil": "ሌሎችን ወይም ሁሉንም መስመሮች ለመምረጥ ይሞክሩ።"
+  },
+  "page_tele_direct": {
+    "meta_titre": "በቀጥታ | Africans Télé",
+    "meta_description": "በአሁኑ ጊዜ በአየር ላይ ያሉ የአፍሪካ ቴሌቪዥኖች።",
+    "description": "በመርሐ ግብር ሰሌዳቸው መሠረት በአሁኑ ጊዜ በአየር ላይ ያሉ ቻናሎች።",
+    "vide": "በአሁኑ ጊዜ በአየር ላይ ያለ ቻናል የለም",
+    "vide_conseil": "ቆይተው ይመለሱ ወይም ሁሉንም ቻናሎች ይቃኙ።",
+    "toutes_chaines": "ሁሉም ቻናሎች"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "የአፍሪካ ቴሌቪዥኖች በርዕሰ ጉዳይ፤ ባህል፣ ስፖርት፣ ዜና…",
+    "description": "መነሻቸው ምንም ይሁን ምን ሁሉም ቻናሎች በርዕሰ ጉዳይ ተደራጅተዋል። አንድ ወይም ከዚያ በላይ ይምረጡ።",
+    "toutes": "ሁሉም ርዕሰ ጉዳዮች",
+    "vide": "እነዚህን ርዕሰ ጉዳዮች ያሳወቀ ቻናል የለም",
+    "vide_conseil": "ሌሎችን ወይም ሁሉንም ርዕሰ ጉዳዮች ለመምረጥ ይሞክሩ።"
+  },
+  "page_tele_territoires": {
+    "meta_titre": "ቴሌቪዥኖች በግዛት | AfricanS",
+    "meta_description": "የአፍሪካ ቴሌቪዥኖች በሚሸፍኑት ግዛት።",
+    "description": "ቻናሎች በሚሸፍኑት ግዛት መሠረት። አህጉራዊ ቻናሎች በእያንዳንዱ ግዛት ስር ይታያሉ።",
+    "tous": "ሁሉም ግዛቶች",
+    "continentales": "ምንም አህጉራዊ ቻናል የለም | ከላይ ያልተቆጠረ {n} አህጉራዊ ቻናል በእያንዳንዱ ግዛት ላይ ይጨመራል። | ከላይ ያልተቆጠሩ {n} አህጉራዊ ቻናሎች በእያንዳንዱ ግዛት ላይ ይጨመራሉ።",
+    "vide": "ይህን ግዛት የሚሸፍን ቻናል የለም",
+    "vide_conseil": "ሌላ ግዛት ይሞክሩ።"
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: የአፍሪካ ሬዲዮዎች እና ቴሌቪዥኖች | AfricanS",
+    "sous_titre": "የአፍሪካ ሬዲዮዎች እና ቴሌቪዥኖች ስብስባችንን ይቃኙ",
+    "slogan": "ሁለት አንቴናዎች፣ አንድ አህጉር",
+    "explorer": "ቃኝ",
+    "cartes": {
+      "tele": {
+        "titre": "የአፍሪካ ቴሌቪዥን",
+        "description": "የአፍሪካ የቴሌቪዥን ቻናሎችን በቀጥታ ያግኙ። ዜና፣ መዝናኛ እና ባህል በአንድ ጠቅታ።",
+        "badge": "ቴሌቪዥን"
+      },
+      "radio": {
+        "titre": "የአፍሪካ ሬዲዮዎች",
+        "description": "ምርጥ የአፍሪካ ሬዲዮዎችን በዥረት ያዳምጡ። ሙዚቃ፣ ዜና እና የተለያዩ ፕሮግራሞች 24 ሰዓት።",
+        "badge": "ሬዲዮ"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "ማጫወቱን ቀጥል",
+    "mettre_en_pause": "ለአፍታ አቁም",
+    "reprendre": "ቀጥል",
+    "pause": "ለአፍታ አቁም",
+    "retablir_son": "ድምፁን መልስ",
+    "couper_son": "ድምፁን አጥፋ",
+    "lecteur_video": "የቪዲዮ ማጫወቻ",
+    "lecteur_audio": "የድምፅ ማጫወቻ",
+    "erreur_video": "ይህን ቪዲዮ ማጫወት አልተሳካም።",
+    "erreur_contenu": "ይህን ይዘት ማጫወት አልተሳካም።",
+    "service_illisible": "ይህ ይዘት እዚህ ልናጫውተው በማንችለው አገልግሎት ላይ ተስተናግዷል።",
+    "aucun_media": "ከዚህ ይዘት ጋር የተያያዘ ሚዲያ የለም።",
+    "ouvrir_source": "ምንጩን ክፈት",
+    "lecture_impossible": "ማጫወት አይቻልም",
+    "position": "የማጫወቻ ቦታ",
+    "volume": "የድምፅ መጠን",
+    "fermer": "ማጫወቻውን ዝጋ"
+  },
+  "vedette_plein_ecran": {
+    "vide": "እስካሁን የሚተላለፍ ፕሮግራም የለም",
+    "vide_conseil": "ይዘቶቹ እንደታተሙ እዚህ ይታያሉ።",
+    "a_la_une": "ተለይቶ የቀረበ"
+  },
+  "barre_filtres_tele": {
+    "aria": "ቻናሎቹን ቃኝ"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "{n} ቻናል | {n} ቻናል | {n} ቻናሎች"
+  },
+  "choix_famille_tele": {
+    "tout": "ሁሉም"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "እስካሁን የታተመ ቻናል የለም",
+    "vide_conseil": "በቅርቡ ይመለሱ፤ ቻናሎቹ እየመጡ ነው።",
+    "voir_plus": "ተጨማሪ ቻናሎችን አሳይ"
+  },
+  "episodes": "ምንም ክፍል የለም | {n} ክፍል | {n} ክፍሎች",
+  "programmes": "ምንም ፕሮግራም የለም | {n} ፕሮግራም | {n} ፕሮግራሞች",
+  "actions": {
+    "proposer_idee": "ሀሳብ አቅርብ",
+    "demander_animer": "ለማቅረብ ጠይቅ",
+    "contacter": "አግኝ"
+  },
+  "section_chaine": {
+    "programmes": "ምንም ፕሮግራም የለም | {n} ፕሮግራም | {n} ፕሮግራሞች",
+    "vous_etes_role": "እርስዎ የዚህ ቻናል {role} ነዎት",
+    "gerer_ma_chaine": "ቻናሌን አስተዳድር",
+    "gerer": "አስተዳድር",
+    "explorer_chaine": "ቻናሉን ቃኝ",
+    "voir_tous_programmes": "{n} ፕሮግራሞቹን አሳይ",
+    "aucun_programme": "ይህ ቻናል እስካሁን ምንም ፕሮግራም አላሳወቀም።",
+    "a_propos": "ስለ ቻናሉ"
+  },
+  "rangee_contenus": {
+    "precedents": "ቀዳሚ ይዘቶች",
+    "suivants": "ቀጣይ ይዘቶች"
+  },
+  "carte_contenu": {
+    "lire": "{titre}ን አጫውት"
+  },
+  "bandeau_diffusion": {
+    "programme": "ፕሮግራም",
+    "en_ce_moment": "አሁን",
+    "rediffusion": "ድጋሚ ስርጭት",
+    "a_suivre": "ቀጣዩ",
+    "a_heure": "በ{heure}"
+  },
+  "media_filters": {
+    "type": "ዓይነት",
+    "genre": "ዘውግ",
+    "par_type": "በፕሮግራም ዓይነት አጣራ",
+    "par_territoire": "በግዛት አጣራ",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "par_genre": "በዘውግ አጣራ",
+    "tous_genres": "ሁሉም ዘውጎች"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "እዚህ ምን ማድረግ ይችላሉ",
+    "outils": "ለእርስዎ የቀረቡ መሣሪያዎች",
+    "objectif": "ዓላማችን",
+    "objectif_texte": "የአፍሪካን ማንነቶች፣ ባህሎች እና ስኬቶች ማጉላት፣ ዋና ዋና ጉዳዮችን ማሳወቅ እና ማቅለል እንዲሁም በመላው አህጉር ያሉ የልማት እና የትብብር ተነሳሽነቶችን ማስተዋወቅ።",
+    "compris": "ገብቶኛል"
+  },
+  "presentation_tele": {
+    "sous_titre": "አፍሪካን በምስል ይመልከቱ",
+    "intro": "አፍሪካ ራሷን ትተርካለች፣ ራሷንም ትቀርፃለች። {marque} ከዘጋቢ ፊልም እስከ ክርክር፣ ከአምድ እስከ መጽሔት ድረስ የአፍሪካ ቴሌቪዥኖችን እና ፕሮግራሞችን ያሰባስባል፤ ባህልን፣ ልማትን፣ ፈጠራን እና {unite}ን ለመመልከት እና ለማስተዋወቅ።",
+    "unite": "የአህጉሩን አንድነት",
+    "regarder_titre": "ፕሮግራሞቹን ይመልከቱ",
+    "regarder_texte": "በማንኛውም ጊዜ የሚታዩ ርዕሰ ጉዳይ ተኮር ፕሮግራሞች፣ ክርክሮች፣ ዘጋቢ ፊልሞች እና አምዶች።",
+    "explorer_titre": "የአፍሪካ ቴሌቪዥኖችን ይቃኙ",
+    "explorer_texte": "ቴሌቪዥኖችን በግዛት እና በምድብ ይቃኙ፣ የእያንዳንዱን ቻናል ተለይቶ የቀረበ ፕሮግራም ይከታተሉ።",
+    "outil_streaming": "የቪዲዮ ዥረት",
+    "outil_grille": "የፕሮግራሞች ሰሌዳ",
+    "outil_une": "ተለይቶ የቀረበ ፕሮግራም",
+    "outil_filtres": "በግዛት እና በምድብ ማጣሪያዎች"
+  },
+  "stations": "ምንም ጣቢያ የለም | {n} ጣቢያ | {n} ጣቢያዎች",
+  "autres_medias": {
+    "titre": "በAfricamood ውስጥም",
+    "tele": "የአፍሪካ ቴሌቪዥን"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: የአፍሪካ ሬዲዮዎች | AfricanS",
+    "meta_description": "ምርጥ የአፍሪካ የሬዲዮ ጣቢያዎችን ያግኙ። ዓለም አቀፍ እና ብሔራዊ የአፍሪካ ሬዲዮዎችን በቀጥታ ያዳምጡ።",
+    "sous_titre": "አፍሪካን በቀጥታ ያዳምጡ",
+    "c_est_quoi": "Africans Radio ምንድን ነው?",
+    "slogan": "ሁለት የጣቢያ ቤተሰቦች",
+    "explorer_compte": "ቃኝ፣ {compte}",
+    "passerelle_titre": "ወደ አፍሪካ ድምፆች የሚያደርስዎ መግቢያ",
+    "passerelle_texte": "በሬዲዮ ጣቢያዎቻችን አማካኝነት በአፍሪካ የሙዚቃ እና የባህል ብዝሃነት ውስጥ ይጥለቁ። ከባህላዊ ምቶች እስከ አዳዲስ የአፍሮቢትስ ተወዳጅ ዘፈኖች ድረስ የአህጉሩን የድምፅ ሀብት ያግኙ።",
+    "statistiques": "ስታቲስቲክስ",
+    "total": "ጠቅላላ",
+    "categories": {
+      "africans": {
+        "titre": "Africans ሬዲዮዎች",
+        "description": "ሙዚቃ እና የባህል ፕሮግራሞችን የሚያሰራጩ ምርጥ ዓለም አቀፍ የአፍሪካ የሬዲዮ ጣቢያዎችን ያግኙ።",
+        "badge": "ዓለም አቀፍ"
+      },
+      "nationales": {
+        "titre": "ብሔራዊ ሬዲዮዎች",
+        "description": "የእያንዳንዱን የአፍሪካ ግዛት ብሔራዊ ሬዲዮዎች ከአካባቢያዊ ፕሮግራሞች እና ክልላዊ ዜናዎች ጋር ያዳምጡ።",
+        "badge": "የአካባቢ"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "ብሔራዊ ሬዲዮዎች | AfricanS",
+    "meta_description": "የእያንዳንዱን ግዛት ብሔራዊ የአፍሪካ ሬዲዮዎች ጣቢያ በጣቢያ ከፕሮግራሞቻቸው ጋር ያዳምጡ።",
+    "titre": "ብሔራዊ ሬዲዮዎች",
+    "accroche": "የአፍሪካ ግዛቶች ጣቢያዎች፣ ጣቢያ በጣቢያ፣ ከፕሮግራሞቻቸው ጋር።",
+    "segment": "ብሔራዊ",
+    "vide_titre": "እስካሁን የታተመ ብሔራዊ ጣቢያ የለም",
+    "vide_texte": "የግዛቶቹ ጣቢያዎች እዚህ ይታያሉ።"
+  },
+  "page_radio_africans": {
+    "meta_titre": "Africans ሬዲዮዎች | AfricanS",
+    "meta_description": "Radio Africansን ያዳምጡ፤ በመድረኩ የተዘጋጁ ጣቢያዎች፣ ጣቢያ በጣቢያ፣ ከፕሮግራሞቻቸው ጋር።",
+    "titre": "Africans ሬዲዮዎች",
+    "accroche": "በAfricans የተዘጋጁ ጣቢያዎች፣ ጣቢያ በጣቢያ፣ ከፕሮግራሞቻቸው ጋር።",
+    "vide_titre": "እስካሁን የታተመ የAfricans ጣቢያ የለም",
+    "vide_texte": "በAfricans የተዘጋጁ ጣቢያዎች እዚህ ይታያሉ።"
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "ተጨማሪ ጣቢያዎችን አሳይ",
+    "aucune_filtre": "ከእነዚህ ማጣሪያዎች ጋር የሚዛመድ ጣቢያ የለም",
+    "elargir": "ፍለጋዎን ለማስፋት ይሞክሩ።",
+    "reinitialiser_filtres": "ማጣሪያዎችን ዳግም አስጀምር",
+    "filtres": "ማጣሪያዎች",
+    "type_programme": "የፕሮግራም ዓይነት",
+    "tous_types": "ሁሉም ዓይነቶች",
+    "contribuer": "አስተዋጽኦ አድርግ",
+    "attente_validation": "ማንኛውም ጥቆማ ማረጋገጫ ለመጠበቅ ይቀመጣል።"
+  },
+  "section_station": {
+    "titre_direct": "{nom}፣ በቀጥታ",
+    "ecouter_direct": "ቀጥታውን አዳምጥ",
+    "aucun_programme": "ይህ ጣቢያ እስካሁን ምንም ፕሮግራም አላሳወቀም።"
+  },
+  "presentation_radio": {
+    "sous_titre": "የአፍሪካ ሬዲዮዎችን በቀጥታ ያዳምጡ",
+    "intro": "አፍሪካ ሺህ ድምፆች፣ ሺህ ቋንቋዎች እና ሺህ ታሪኮች አሏት። {marque} ብሔራዊ፣ የአካባቢ እና ዓለም አቀፍ የአህጉሩን የሬዲዮ ጣቢያዎች ያሰባስባል፤ ከቀላል ማጫወቻ በቀጥታ፣ በቋንቋዎቻችን እና በሙዚቃዎቻችን ለማዳመጥ፣ {diaspora}።",
+    "diaspora": "አፍሪካን እና ዳያስፖራዋን ለማቀራረብ",
+    "objectif_texte": "የአፍሪካ ቋንቋዎችን እና ባህሎችን ማስተዋወቅ፣ የዜጎችን እና የፓን-አፍሪካ ውይይትን ማጎልበት እንዲሁም ጠቃሚ መረጃዎችን እና እውቀቶችን በአየር ሞገድ በሁሉም ቦታ ለሁሉም ማሰራጨት።",
+    "ecouter_titre": "ሬዲዮዎቹን ያዳምጡ",
+    "ecouter_texte": "ብሔራዊ፣ የአካባቢ እና ዓለም አቀፍ ጣቢያዎች፣ ከቀላል የድምፅ ማጫወቻ በቀጥታ የሚደመጡ።",
+    "explorer_titre": "በግዛት እና በዘውግ ይቃኙ",
+    "explorer_texte": "የአፍሪካ ሞገዶችዎን ለማግኘት ሬዲዮዎችን በግዛት እና በሙዚቃ ዘውግ ያጣሩ።",
+    "outil_direct": "በቀጥታ ማዳመጥ",
+    "outil_streaming": "የድምፅ ዥረት",
+    "outil_filtres": "በግዛት እና በዘውግ ማጣሪያዎች"
+  },
+  "duree_heures": "{h} ሰ {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "ሁሉንም አትምረጥ"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "የኤዲቶሪያል መስመሮች",
+    "couverture": "ሽፋን"
+  },
+  "bloc_contacts": {
+    "telephone": "ስልክ",
+    "email": "ኢሜይል",
+    "site_web": "ድረ ገጽ",
+    "adresse": "አድራሻ",
+    "contacter": "{nom}ን አግኝ",
+    "ce_media": "ይህን ሚዲያ"
+  },
+  "equipe_media": {
+    "titre": "የኤዲቶሪያል ቡድን",
+    "voir_moins": "ያነሰ አሳይ",
+    "voir_plus": "ተጨማሪ አሳይ ({n})"
+  },
+  "liste_episodes": {
+    "titre": "ክፍሎች",
+    "au_total": "በአጠቃላይ {n}",
+    "vide": "ይህ ፕሮግራም እስካሁን የታተመ ክፍል የለውም።",
+    "voir_plus": "ተጨማሪ ክፍሎችን አሳይ"
+  },
+  "videos": "ምንም ቪዲዮ የለም | {n} ቪዲዮ | {n} ቪዲዮዎች",
+  "voir_tous_episodes": "{n} ክፍሎቹን አሳይ",
+  "page_chaine": {
+    "chaine": "ቻናል",
+    "description_defaut": "የቴሌቪዥን ቻናል {nom}",
+    "meta_titre": "{nom}፣ የቴሌቪዥን ቻናል | UAfricas",
+    "introuvable": "ቻናሉ አልተገኘም",
+    "introuvable_texte": "ይህ ቻናል የለም፣ ወይም ከአየር ላይ ተነስቷል።",
+    "retour": "ወደ ቴሌቪዥን ተመለስ",
+    "ses_programmes": "ፕሮግራሞቹ",
+    "aucune_video": "እስካሁን የታተመ ቪዲዮ የለም።"
+  },
+  "enregistrements": "ምንም ቅጂ የለም | {n} ቅጂ | {n} ቅጂዎች",
+  "page_station": {
+    "station": "ጣቢያ",
+    "description_defaut": "የሬዲዮ ጣቢያ {nom}",
+    "meta_titre": "{nom}፣ የሬዲዮ ጣቢያ | UAfricas",
+    "introuvable": "ጣቢያው አልተገኘም",
+    "introuvable_texte": "ይህ ጣቢያ የለም፣ ወይም ከአየር ላይ ተነስቷል።",
+    "retour": "ወደ ሬዲዮ ተመለስ",
+    "aucun_enregistrement": "እስካሁን የታተመ ቅጂ የለም።",
+    "voir_tous": "{n} ቅጂዎቹን አሳይ"
+  },
+  "page_emission": {
+    "description_defaut": "ፕሮግራም {titre}",
+    "meta_titre": "{titre}፣ {famille} | UAfricas",
+    "introuvable": "ፕሮግራሙ አልተገኘም",
+    "introuvable_texte": "ይህ ፕሮግራም የለም፣ ወይም አልታተመም።",
+    "reactions": "ለፕሮግራሙ የተሰጡ ምላሾች",
+    "vide_videos": "ለዚህ ፕሮግራም እስካሁን የታተመ ቪዲዮ የለም።",
+    "vide_enregistrements": "ለዚህ ፕሮግራም እስካሁን የታተመ ቅጂ የለም።"
+  },
+  "page_episode": {
+    "emission": "ፕሮግራም",
+    "description_defaut_tele": "ፕሮግራም {titre}",
+    "description_defaut_radio": "የሬዲዮ ፕሮግራም {titre}",
+    "introuvable": "ፕሮግራሙ አልተገኘም",
+    "introuvable_texte": "ይህ ፕሮግራም የለም፣ ወይም ከአየር ላይ ተነስቷል።",
+    "episode_numero": "ክፍል {n}",
+    "autres_episodes": "ሌሎች ክፍሎች",
+    "voir_programme": "ፕሮግራሙን አሳይ",
+    "en_ecoute": "እየተደመጠ ነው",
+    "animation": "አቅራቢ:",
+    "production": "ፕሮዳክሽን:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "አልወደድኩትም"
+  },
+  "commentaires": {
+    "vide_erreur": "አስተያየትዎ ባዶ ነው።",
+    "trop_long": "አስተያየቱ ከ{max} ቁምፊዎች መብለጥ የለበትም።",
+    "erreur_envoi": "በመላክ ላይ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "membre": "አባል",
+    "placeholder": "ስለዚህ ይዘት ያለዎትን አስተያየት ያጋሩ…",
+    "connexion": "አስተያየት ለመስጠት {lien}።",
+    "connectez_vous": "ይግቡ",
+    "aucun": "እስካሁን ምንም አስተያየት የለም፤ ምላሽ ለመስጠት የመጀመሪያው ይሁኑ።",
+    "afficher_plus": "ተጨማሪ አስተያየቶችን አሳይ"
+  },
+  "partager": {
+    "erreur": "በማጋራት ላይ ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "titre": "ይህን ይዘት አጋራ",
+    "texte": "{titre}ን በAfricanS ላይ ያግኙ",
+    "vous_partagez": "{titre}ን እያጋሩ ነው።"
+  },
+  "signaler": {
+    "titre": "ይህን ይዘት ሪፖርት አድርግ",
+    "vous_signalez": "{titre}ን ለአወያይ ቡድኑ ሪፖርት እያደረጉ ነው።",
+    "seuil_atteint": "እናመሰግናለን። ይህ ይዘት የሪፖርቶች ገደብ ላይ ደርሷል፤ ከአየር ላይ ተነስቷል እና በአስተዳዳሪ ይገመገማል።",
+    "deja_signale": "ይህን ይዘት ቀደም ሲል ሪፖርት አድርገዋል። ሪፖርትዎ እንደተመዘገበ ይቆያል።",
+    "enregistre": "እናመሰግናለን፣ ሪፖርትዎ ተመዝግቧል። በአስተዳዳሪ ይገመገማል።",
+    "signale": "ሪፖርት ተደርጓል"
+  },
+  "regles": {
+    "sous_titre": "በአንቴናዎቻችን ላይ ቦታ የሌለው",
+    "intro": "የAfricans የቴሌቪዥን እና የሬዲዮ አንቴናዎች ለሁሉም የአህጉሩ ድምፆች ክፍት ናቸው። ይህ ክፍትነት አንድ መስፈርት ይጠይቃል፤ {exigence}።",
+    "exigence": "ማንኛውም ይዘት ሰዎችን፣ ሕዝቦችን ወይም መልካም አስተዳደርን መጉዳት የለበትም",
+    "interdits": "የተከለከሉ ይዘቶች",
+    "attendons": "የምንጠብቀው",
+    "signaler_titre": "ይዘት ሪፖርት አድርግ",
+    "signaler_texte": "ማንኛውም የገባ አባል አንድን ይዘት አንድ ጊዜ ሪፖርት ማድረግ ይችላል። ከተወሰነ የተለያዩ ሪፖርቶች ቁጥር በላይ ሲሆን፣ አስተዳዳሪ እስኪገመግመው ድረስ ይዘቱ {retrait}፤ ከዚያም መልሶ ሊያስቀምጠው ወይም በቋሚነት ሊሰርዘው ይችላል።",
+    "retrait": "በራስ-ሰር ከአየር ላይ ይነሳል",
+    "violence_titre": "ሁከት",
+    "violence_detail": "በማንኛውም መልኩ ሁከትን ማወደስ፣ ማነሳሳት ወይም ቀላል አድርጎ ማቅረብ።",
+    "racisme_titre": "ዘረኝነት",
+    "racisme_detail": "ዘረኛ፣ የውጭ ዜጋ ጥላቻ ያለበት ወይም በሕዝቦች መካከል ጥላቻን የሚያባብስ ንግግር።",
+    "discrimination_titre": "አድልዎ",
+    "discrimination_detail": "ከፆታ፣ ከመነሻ፣ ከሃይማኖት ወይም ከአካል ጉዳት ጋር የተያያዙ አድሎአዊ ይዘቶች።",
+    "gouvernance_titre": "መጥፎ አስተዳደር",
+    "gouvernance_detail": "ለሕዝብ ጥቅም እና ለሕግ የበላይነት ተቃራኒ የሆኑ ተግባራትን ማወደስ።",
+    "corruption_titre": "ሙስና",
+    "corruption_detail": "ሙስናን ማስፋፋት፣ ማጽደቅ ወይም ቀላል አድርጎ ማቅረብ።",
+    "diffusion_titre": "ያልተፈቀደ ስርጭት",
+    "diffusion_detail": "መብቱ ሳይኖር አንድን ሥራ ድጋሚ ማሰራጨት።",
+    "attente_sources": "ሊለዩ የሚችሉ ምንጮች",
+    "attente_respect": "ለሰዎች ክብር",
+    "attente_verifiable": "ሊረጋገጥ የሚችል ንግግር",
+    "attente_droits": "የተያዙ የስርጭት መብቶች",
+    "attente_ton": "ገንቢ አቀራረብ"
+  },
+  "contacter_support": {
+    "titre": "«{nom}»ን አግኝ",
+    "sous_titre": "መልዕክትዎ ከሚዲያው ቡድን ጋር የግል ውይይት ይከፍታል።",
+    "envoye": "መልዕክቱ ተልኳል",
+    "envoye_texte": "ውይይቱ ተከፍቷል፤ ቀጣዩ ልውውጥ በመልዕክቶችዎ ውስጥ ይቀጥላል።",
+    "ouvrir_messagerie": "መልዕክቶችን ክፈት",
+    "connexion_requise": "መልዕክት ለመላክ መግባት አለብዎት።",
+    "votre_message": "መልዕክትዎ",
+    "placeholder": "ፕሮጀክትዎን፣ ጥያቄዎን ወይም የትብብር ሀሳብዎን ያቅርቡ…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "የቻናሉ ርዕሰ ጉዳይ",
+    "une_selectionnee": "1 ተመርጧል",
+    "aucune": "ምንም",
+    "selectionnees": "{n} ተመርጧል | {n} ተመርጧል | {n} ተመርጠዋል",
+    "filtrer": "ርዕሰ ጉዳዮችን አጣራ…",
+    "aucune_recherche": "ከዚህ ፍለጋ ጋር የሚዛመድ ርዕሰ ጉዳይ የለም።",
+    "requis_unique": "ርዕሰ ጉዳይ ተኮር ቻናል ርዕሰ ጉዳዩን መግለጽ አለበት።",
+    "requis": "የታተመ ሚዲያ ቢያንስ አንድ ርዕሰ ጉዳይ ሊኖረው ይገባል።"
+  },
+  "selecteur_couverture": {
+    "titre": "የግዛት ሽፋን",
+    "continentale_aide": "ማጣሪያው ምንም ይሁን ምን ሚዲያው በእያንዳንዱ ግዛት ላይ ይታያል።",
+    "choisis": "የተመረጡ ግዛቶች",
+    "selectionnes": "{n} ግዛት ተመርጧል። | {n} ግዛት ተመርጧል። | {n} ግዛቶች ተመርጠዋል።",
+    "filtrer": "ግዛቶችን አጣራ…",
+    "aucun_recherche": "ከዚህ ፍለጋ ጋር የሚዛመድ ግዛት የለም።",
+    "requis": "የታተመ ሚዲያ ቢያንስ አንድ ግዛት ማሳወቅ ወይም መላውን አፍሪካ መሸፈን አለበት።"
+  },
+  "proposition_support": {
+    "succes_texte": "የ{nom} ቡድን {attente} ነው። ውሳኔ እስኪሰጥ ድረስ ምንም አይታተምም። ሂደቱን ከ{lien} ይከታተሉ።",
+    "en_attente_decision": "ውሳኔ በመጠባበቅ ላይ",
+    "vos_propositions": "ጥቆማዎችዎ"
+  },
+  "proposer_idee": {
+    "la_chaine": "ቻናሉ",
+    "la_station": "ጣቢያው",
+    "requis": "ርዕሱ፣ መግለጫው እና ምክንያቱ ያስፈልጋሉ።",
+    "titre": "የይዘት ሀሳብ አቅርብ",
+    "sous_titre": "ለ{nom} ቡድን",
+    "succes": "ሀሳቡ ተልኳል!",
+    "compte_requis": "ሀሳብ ለማቅረብ መለያ ያስፈልጋል።",
+    "info": "ሀሳብዎ ለ{nom} ቡድን ይላካል፤ እሱን ለመቀበል የሚወስነውም ቡድኑ ብቻ ነው። የተቀበለ ሀሳብ በራስ-ሰር ይዘት አይፈጥርም፤ የ{support}ን የኤዲቶሪያል አስተሳሰብ ያበለጽጋል።",
+    "champ_titre": "የሀሳቡ ርዕስ",
+    "champ_titre_placeholder": "ለምሳሌ: በአካባቢያችን ስላሉ ቀላል ፈጠራዎች አምድ",
+    "champ_description": "ዝርዝር መግለጫ",
+    "champ_description_placeholder": "ርዕሰ ጉዳዩን፣ የታሰበውን ቅርጸት፣ የታለመውን ተመልካች ይግለጹ…",
+    "champ_justification": "ለምን ይህ ሀሳብ?",
+    "champ_justification_placeholder": "ይህ ቃል ሀሳብዎን ወደ ኤዲቶሪያል ቡድኑ ያጅባል።",
+    "envoyer": "ሀሳቡን ላክ"
+  },
+  "demander_animation": {
+    "cette_chaine": "ይህ ቻናል",
+    "cette_station": "ይህ ጣቢያ",
+    "requis": "በኮከብ ምልክት የተደረገባቸው ሁሉም መስኮች ያስፈልጋሉ።",
+    "titre": "ፕሮግራም ለማቅረብ ጠይቅ",
+    "sous_titre": "በ{nom} ላይ",
+    "succes": "ጥያቄው ተልኳል!",
+    "compte_requis": "ፕሮግራም ለማቅረብ ለመጠየቅ መለያ ያስፈልጋል።",
+    "avertissement_titre": "ይህ ጥያቄ ከአንድ ፕሮግራም በላይ ያስተሳስርዎታል።",
+    "avertissement": "ተቀባይነት ካገኘ {codetenteur} ይሆናሉ፤ ልክ እንደ አሁኑ ቡድኑ የ{support}ን ይዘቶች እና የፕሮግራም ሰሌዳውን ማስተዳደር ይችላሉ።",
+    "codetenteur": "የ{nom} ተባባሪ ባለቤት",
+    "champ_nom": "የሚፈለገው ፕሮግራም ስም",
+    "champ_nom_placeholder": "ለምሳሌ: የእደ ጥበብ ባለሙያዎች ድምፅ",
+    "champ_presentation": "የፕሮጀክቱ መግለጫ",
+    "champ_presentation_placeholder": "ቅርጸት፣ ቆይታ፣ የስርጭት ድግግሞሽ፣ የታለመ ተመልካች፣ የኤዲቶሪያል ቃና…",
+    "champ_experience": "ልምድዎ እና ሚናዎ",
+    "champ_experience_placeholder": "እርስዎ ማን ነዎት? ምን ዓይነት የማቅረብ ወይም የፕሮዳክሽን ልምድ አለዎት?",
+    "champ_justification": "ለምን ይህ ጥያቄ?",
+    "champ_justification_placeholder": "ይህ ቃል ጥያቄዎን ወደ ሚዲያው ቡድን ያጅባል።",
+    "envoyer": "ጥያቄውን ላክ"
+  },
+  "proposer_media": {
+    "err_nom": "ስሙ ያስፈልጋል።",
+    "err_justification": "ይህን ይዘት ለምን እንደሚያቀርቡ በጥቂት ቃላት ያብራሩ።",
+    "err_thematique": "የቻናሉን ርዕሰ ጉዳይ ይምረጡ።",
+    "err_territoires": "አንድ ወይም ከዚያ በላይ ግዛቶችን ወይም «ሁሉም ግዛቶች»ን ይምረጡ።",
+    "err_role": "ይህን ሚዲያ በምን ሚና እንደሚያቀርቡ ይግለጹ።",
+    "err_role_autre": "በ«ሌላ» ስር የመረጡትን ሚና ይግለጹ።",
+    "err_chaine": "ይህ ፕሮግራም የሚያያዝበትን ቻናል ይምረጡ።",
+    "err_station": "ይህ ፕሮግራም የሚያያዝበትን ጣቢያ ይምረጡ።",
+    "err_theme": "ዋና ጭብጥ ይምረጡ።",
+    "err_theme_autre": "በ«ሌላ» ስር የመረጡትን ዋና ጭብጥ ይግለጹ።",
+    "etape_contenu": "ይዘቱ",
+    "etape_fichiers": "ፋይሎች እና ምንጭ",
+    "etape_envoi": "አድራሻዎች እና መላክ",
+    "sous_titre": "ከመታተሙ በፊት በአስተዳዳሪ ይገመገማል",
+    "succes": "ጥቆማው ተልኳል!",
+    "succes_texte": "ከመታተሙ በፊት በአስተዳዳሪ ይገመገማል። ሂደቱን ከ{lien} መከታተል ይችላሉ።",
+    "compte_requis": "ይዘት ለማቅረብ መለያ ያስፈልጋል።",
+    "info": "ጥቆማዎ ከማንኛውም ህትመት በፊት በአስተዳዳሪ ይገመገማል። በድረ ገጹ ላይ የሚታየው ከጸደቀ በኋላ ብቻ ነው።",
+    "que_proposez": "ምን ያቀርባሉ?",
+    "nom": "ስም",
+    "nom_placeholder": "የቻናሉ፣ የጣቢያው ወይም የፕሮግራሙ ስም",
+    "description_placeholder": "ይዘቱን በጥቂት ዓረፍተ ነገሮች ያስተዋውቁ…",
+    "portee_chaine": "የቻናሉ ተደራሽነት",
+    "portee_station": "የጣቢያው ተደራሽነት",
+    "territoriale": "ግዛታዊ",
+    "territoriale_aide": "አንድ ወይም ከዚያ በላይ ግዛቶች፣ ወይም መላው አፍሪካ።",
+    "thematique": "ርዕሰ ጉዳይ ተኮር",
+    "thematique_aide": "አንድ ርዕሰ ጉዳይ ብቻ፣ በሁሉም ግዛቶች ላይ።",
+    "choisir_thematique": "ርዕሰ ጉዳይ ይምረጡ…",
+    "thematique_info": "የሚገለጽ ግዛት የለም፤ ርዕሰ ጉዳይ ተኮር ቻናል በራሱ ሁሉንም ግዛቶች ይመለከታል።",
+    "a_quel_titre": "ይህን ሚዲያ በምን ሚና ያቀርባሉ?",
+    "choisir": "ይምረጡ…",
+    "precisez_role": "ሚናዎን ይግለጹ",
+    "chaine_rattachement": "የሚያያዝበት ቻናል",
+    "station_rattachement": "የሚያያዝበት ጣቢያ",
+    "choisir_chaine": "ቻናል ይምረጡ…",
+    "choisir_station": "ጣቢያ ይምረጡ…",
+    "aucune_chaine": "እስካሁን የታተመ ቻናል የለም። መጀመሪያ አንድ ያቅርቡ፣ ወይም እስኪጸድቅ ይጠብቁ።",
+    "aucune_station": "እስካሁን የታተመ ጣቢያ የለም። መጀመሪያ አንድ ያቅርቡ፣ ወይም እስኪጸድቅ ይጠብቁ።",
+    "theme_phare": "ዋና ጭብጥ",
+    "choisir_theme": "ጭብጥ ይምረጡ…",
+    "autre_preciser": "ሌላ (ይግለጹ)",
+    "precisez_theme": "ዋናውን ጭብጥ ይግለጹ",
+    "audio": "ድምፅ",
+    "flux": "የስርጭት ዥረት",
+    "lien_placeholder": "…ወይም ሊንክ ይለጥፉ (YouTube፣ የመስመር ላይ ዥረት…)",
+    "fichier_choisi": "የተመረጠ ፋይል: {nom}፣ የሊንኩ መስክ ተሰናክሏል።",
+    "image_couverture": "የሽፋን ምስል",
+    "source": "የሚዲያው ምንጭ",
+    "source_placeholder": "ይህ ይዘት ከየት ነው የመጣው?",
+    "auteur": "የይዘቱ ደራሲ",
+    "auteur_placeholder": "ማን ነው ያዘጋጀው?",
+    "contacts_titre": "የሚዲያዎ አድራሻዎች",
+    "contacts_aide_chaine": "አማራጭ። ጥቆማው ከጸደቀ በኋላ እነዚህ አድራሻዎች በቻናልዎ የሕዝብ ገጽ ላይ ይታያሉ፤ ይፋ እንዲሆን የሚፈቅዱትን ብቻ ያስገቡ።",
+    "contacts_aide_station": "አማራጭ። ጥቆማው ከጸደቀ በኋላ እነዚህ አድራሻዎች በጣቢያዎ የሕዝብ ገጽ ላይ ይታያሉ፤ ይፋ እንዲሆን የሚፈቅዱትን ብቻ ያስገቡ።",
+    "adresse_placeholder": "ዋና መሥሪያ ቤት፣ ሰፈር፣ ከተማ",
+    "pourquoi": "ይህን ይዘት ለምን ያቀርባሉ?",
+    "pourquoi_placeholder": "ይህ ቃል ጥቆማዎን ወደ አስተዳዳሪው ያጅባል።",
+    "soumettre": "አስገባ"
+  },
+  "page_propositions": {
+    "fil": "የሚዲያ ጥቆማዎች",
+    "titre": "የሚዲያ ጥቆማዎቼ",
+    "sous_titre": "የቻናል፣ የጣቢያ እና የፕሮግራም ጥቆማዎችዎን ግምገማ ይከታተሉ።",
+    "meta_titre": "የሚዲያ ጥቆማዎቼ | UAfricas",
+    "vide": "እስካሁን ምንም ሚዲያ አላቀረቡም።",
+    "vide_conseil": "«ይዘት አቅርብ» የሚለው አዝራር በሬዲዮ እና በቴሌቪዥን ገጾች ላይ ይገኛል።",
+    "proposee_le": "በ{date} የቀረበ",
+    "motif_refus": "ውድቅ የተደረገበት ምክንያት:",
+    "publiee": "በድረ ገጹ ላይ ታትሟል።",
+    "commentaire_admin": "የአስተዳዳሪው አስተያየት: {commentaire}",
+    "retirer": "ይህን ጥቆማ አንሳ"
+  },
+  "demandes_engagement": {
+    "sans_titre": "ርዕስ የሌለው ጥያቄ",
+    "chargement": "ጥያቄዎችን በመጫን ላይ…",
+    "vide": "በመጠባበቅ ላይ ያለ ጥያቄ የለም። ጎብኚዎች ያስገቧቸው የይዘት ሀሳቦች እና የአቅራቢነት ጥያቄዎች እዚህ ይታያሉ።",
+    "proposee_par": "ያቀረበው {nom}",
+    "accepter_info": "ይህን ጥያቄ መቀበል {nom}ን ወደ ሚዲያው ቡድን ያክላል፤ ከዚያም የጊዜ ክፍተቶችን መመደብ ይችላል።",
+    "accepter": "ተቀበል",
+    "refuser": "ውድቅ አድርግ",
+    "proprietaire_seul": "በእነዚህ ጥያቄዎች ላይ የሚወስነው የሚዲያው ባለቤት ብቻ ነው።",
+    "motif_refus": "ውድቅ የተደረገበት ምክንያት",
+    "minimum": "(ቢያንስ {n} ቁምፊዎች)",
+    "motif_placeholder": "ውሳኔዎን ለደራሲው ያብራሩ…",
+    "confirmer_refus": "ውድቅ ማድረጉን አረጋግጥ"
+  },
+  "co_detenteurs": {
+    "utilisateur": "ተጠቃሚ",
+    "invitation_envoyee": "ግብዣ ወደ {email} ተልኳል።",
+    "invitation_enregistree": "ለ{email} ግብዣ ተመዝግቧል፤ ይህ ሰው እንደተመዘገበ ይቀርብለታል።",
+    "confirmer_retrait": "{nom}ን ከዚህ ሚዲያ ባለቤቶች ይነሳ?",
+    "titre": "የሚዲያው ባለቤቶች",
+    "sous_titre": "ይህን ቻናል ወይም ጣቢያ ለማስተዳደር የተፈቀደላቸው ሰዎች።",
+    "vous": "(እርስዎ)",
+    "retirer": "{nom}ን አንሳ",
+    "aucun": "ለዚህ ሚዲያ ንቁ ባለቤት የለም።",
+    "inviter_personne": "ሰው ጋብዝ",
+    "email_placeholder": "adresse{'@'}exemple.org",
+    "inviter": "ጋብዝ",
+    "anciens": "የቀድሞ ባለቤቶች",
+    "retire_le": "በ{date} ተነስቷል"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "የተያያዘ መለያ",
+    "enregistree": "ቡድኑ ተቀምጧል፣ {n} ሰው። | ቡድኑ ተቀምጧል፣ {n} ሰው። | ቡድኑ ተቀምጧል፣ {n} ሰዎች።",
+    "videe": "ቡድኑ ባዶ ሆኗል።",
+    "aide": "ይህን ይዘት የሚሠሩት ሰዎች። ስም እና የሥራ ድርሻ ግዴታ ናቸው፤ ግዛት እና አድራሻ አማራጭ ናቸው።",
+    "ajouter": "ሰው አክል",
+    "vide": "ምንም ሰው አልተገለጸም። የ«ቡድን» ክፍሉ በሕዝብ ገጾች ላይ አይታይም።",
+    "position": "{n}{suffixe} ቦታ",
+    "remonter": "ወደ ላይ አንቀሳቅስ",
+    "descendre": "ወደ ታች አንቀሳቅስ",
+    "retirer": "ይህን ሰው አንሳ",
+    "nom": "የአባት ስም",
+    "prenom": "ስም",
+    "fonction": "የሥራ ድርሻ",
+    "fonction_placeholder": "የፕሮግራሞች ዳይሬክተር",
+    "territoire_placeholder": "ሴኔጋል",
+    "contact": "የሥራ አድራሻ",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "የUAfricas መለያ:",
+    "rattache": "ተያይዟል",
+    "non_rattache": "አልተያያዘም",
+    "fermer": "ዝጋ",
+    "rechercher": "ፈልግ",
+    "detacher": "አላቅቅ",
+    "recherche_placeholder": "ስም፣ የአባት ስም ወይም ኢሜይል",
+    "chercher": "ፈልግ",
+    "recherche_en_cours": "በመፈለግ ላይ…",
+    "aucun_compte": "ምንም መለያ አልተገኘም። ይህ እንቅፋት አይደለም፤ መለያ የሌለው መረጃ ሙሉ በሙሉ ትክክል ነው።",
+    "incomplet": "እያንዳንዱ ሰው ቢያንስ ስም እና የሥራ ድርሻ ሊኖረው ይገባል።",
+    "enregistrer": "ቡድኑን አስቀምጥ",
+    "annuler": "ለውጦቼን ይቅር",
+    "suffixe_ordinal": {
+      "zero": "ኛ",
+      "one": "ኛ",
+      "two": "ኛ",
+      "few": "ኛ",
+      "many": "ኛ",
+      "other": "ኛ"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "የድምፅ ፋይል ወይም ሊንክ",
+    "media_video": "የቪዲዮ ፋይል ወይም ሊንክ",
+    "err_titre": "የክፍሉ ርዕስ ግዴታ ነው።",
+    "err_media": "ክፍል ያለ ሚዲያው ሊፈጠር አይችልም።",
+    "mis_a_jour": "ክፍሉ ተዘምኗል።",
+    "err_creation": "መፍጠር አልተቻለም",
+    "publie": "ክፍሉ ታትሟል።",
+    "soumis": "ክፍሉ ቀርቧል፤ ከጸደቀ በኋላ ለሕዝብ ይታያል።",
+    "supprime": "ክፍሉ ተሰርዟል።",
+    "err_suppression": "መሰረዝ አልተቻለም",
+    "err_ordre": "ቅደም ተከተሉን መቀየር ተከልክሏል",
+    "err_operation": "ተግባሩ ተከልክሏል",
+    "ajouter": "ክፍል አክል",
+    "info_validation": "የሚያስገቡት ማንኛውም ክፍል ለማረጋገጫ ይላካል። ውድቅ ከተደረገ ከምክንያቱ ጋር ይደርስዎታል፣ ክፍሉም እንደገና ለማቅረብ ሊስተካከል ይችላል።",
+    "vide": "ይህ ፕሮግራም እስካሁን ክፍል የለውም።",
+    "monter": "ወደ ላይ አንቀሳቅስ",
+    "media_manquant": "ሚዲያ የለም",
+    "motif_refus": "ውድቅ የተደረገበት ምክንያት: {motif}",
+    "retirer_une": "ከተለይቶ ቀራቢነት አንሳ",
+    "mettre_une": "ተለይቶ እንዲቀርብ አድርግ",
+    "modifier_titre": "ክፍሉን አርትዕ",
+    "nouveau_titre": "አዲስ ክፍል",
+    "titre_placeholder": "የክፍሉ ርዕስ",
+    "remplacer_media": "የታተመን ክፍል ሚዲያ መተካት ወደ ማረጋገጫ ይመልሰዋል።",
+    "numero": "የክፍል ቁ.",
+    "duree": "ቆይታ (ደቂቃ)",
+    "confirmer_suppression": "«{titre}» ይሰረዝ?",
+    "suppression_info": "ክፍሉ ከዙሩ እና ከሕዝብ ቦታ ይወጣል። ምላሾቹ እና አስተያየቶቹ ይቀመጣሉ።"
+  },
+  "cadence_courte": {
+    "quotidienne": "ዕለታዊ",
+    "hebdomadaire": "ሳምንታዊ",
+    "ponctuelle": "አልፎ አልፎ",
+    "mensuelle": "ወርሃዊ"
+  },
+  "grille": {
+    "programme_inconnu": "ያልታወቀ ፕሮግራም",
+    "confirmer_suppression": "የ{heure} የጊዜ ክፍተት ይሰረዝ?",
+    "titre": "የመርሐ ግብር ሰሌዳ",
+    "fuseau": "ሌላ ካልተጠቀሰ በስተቀር ሰዓቶቹ በ{fuseau} ተገልጸዋል።",
+    "ajouter": "የጊዜ ክፍተት አክል",
+    "vide": "ምንም የታቀደ የጊዜ ክፍተት የለም።",
+    "creer_premier": "የመጀመሪያውን የጊዜ ክፍተት ፍጠር",
+    "ajouter_jour": "በ{jour} የጊዜ ክፍተት አክል",
+    "aucun": "ምንም የጊዜ ክፍተት የለም።",
+    "ep_court": "{n} ክ.",
+    "indisponible": "ፕሮግራሙ አይገኝም፤ ይህ የጊዜ ክፍተት ምንም አያሳውቅም።",
+    "modifier_titre": "የጊዜ ክፍተቱን አርትዕ",
+    "nouveau_titre": "አዲስ የጊዜ ክፍተት",
+    "choisir_programme": "ፕሮግራም ይምረጡ…",
+    "episodes_publies": "ምንም የታተመ ክፍል የለም | {n} የታተመ ክፍል | {n} የታተሙ ክፍሎች",
+    "cadence": "ድግግሞሽ {cadence}",
+    "sans_episode": "የታተመ ክፍል ከሌለ ይህ የጊዜ ክፍተት ለሕዝቡ ምንም አያሳውቅም።",
+    "recurrence": "ድግግሞሽ",
+    "chaque_semaine": "በየሳምንቱ",
+    "tous_les_jours": "በየቀኑ",
+    "jour": "ቀን",
+    "heure_debut": "የመጀመሪያ ሰዓት",
+    "duree": "ቆይታ (ደቂቃዎች)",
+    "fuseau_horaire": "የሰዓት ሰቅ",
+    "date_effet": "ዙሩ የሚጀምርበት ቀን",
+    "date_effet_aide": "የፕሮግራሙ የመጀመሪያ ክፍል በዚህ ቀን ይተላለፋል፤ ቀጣዮቹ የክፍሎቹን ቅደም ተከተል ይከተላሉ፣ ከዚያም ተከታታዩ እንደገና ይጀምራል።",
+    "fin_prevue": "የሚጠናቀቀው በ{heure} ነው።",
+    "prochaine": "ቀጣዩ ክስተት",
+    "rotation": "ዙሩ በ{date} ላይ ተመሥርቷል",
+    "rediffusion": "ድጋሚ ስርጭት"
+  },
+  "mes_supports": {
+    "err_titre": "ርዕሱ ግዴታ ነው።",
+    "err_creation": "መፍጠር አልተቻለም።",
+    "vide": "በአሁኑ ጊዜ ምንም ሚዲያ የለዎትም።",
+    "vide_aide": "የቻናል ወይም የጣቢያ ጥቆማ በማስጸደቅ (ባለቤቱ ይሆናሉ) ወይም የባለቤትን ግብዣ በመቀበል ባለቤት መሆን ይቻላል።",
+    "mes_invitations": "ግብዣዎቼ",
+    "echeances": "የፕሮግራሞችዎ ቀነ ገደቦች",
+    "attendu_le": "በ{date} ይጠበቃል",
+    "deja_soumis": "ምንም የቀረበ ክፍል የለም | {n} ክፍል ቀርቧል፣ ማረጋገጫ በመጠባበቅ ላይ። | {n} ክፍሎች ቀርበዋል፣ ማረጋገጫ በመጠባበቅ ላይ።",
+    "aucun_episode": "ይህ ፕሮግራም የታተመ ክፍል የለውም፤ የጊዜ ክፍተቶቹ ምንም አያሳውቁም።",
+    "support": "ሚዲያ",
+    "sans_nom": "ስም የሌለው ሚዲያ",
+    "depuis": "ከ{date} ጀምሮ ባለቤት",
+    "page_publique": "የሕዝብ ገጹን አሳይ",
+    "fermer_gestion": "አስተዳደሩን ዝጋ",
+    "programmes": "ፕሮግራሞች",
+    "nouveau_programme": "አዲስ ፕሮግራም",
+    "aucun_programme": "እስካሁን ምንም ፕሮግራም የለም። ፕሮግራም ያለ ፋይል ይገለጻል፤ ክፍሎቹ ከዚያ በኋላ ይመጣሉ።",
+    "en_attente": "{n} በመጠባበቅ ላይ",
+    "refuses": "ምንም ውድቅ የተደረገ የለም | {n} ውድቅ ተደርጓል | {n} ውድቅ ተደርገዋል",
+    "masquer_episodes": "ክፍሎቹን ደብቅ",
+    "gerer_episodes": "ክፍሎቹን አስተዳድር",
+    "equipe_de": "የ«{titre}» ቡድን",
+    "grille_sans_programme": "ይህ ሚዲያ እስካሁን ምንም ፕሮግራም የለውም፤ ሰሌዳውን ከመገንባትዎ በፊት አንድ ይፍጠሩ።",
+    "thematique_support": "የሚዲያው ርዕሰ ጉዳይ",
+    "thematiques_couverture": "ርዕሰ ጉዳዮች እና ሽፋን",
+    "support_thematique": "ርዕሰ ጉዳይ ተኮር ሚዲያ፤ በራሱ ሁሉንም ግዛቶች ይሸፍናል፣ የሚገባ ሽፋን የለም።",
+    "fiche_enregistree": "መረጃው ተቀምጧል።",
+    "enregistrer_fiche": "መረጃውን አስቀምጥ",
+    "demandes": "የደረሱ ጥያቄዎች",
+    "demandes_aide": "ጎብኚዎች ያስገቧቸው የይዘት ሀሳቦች እና ለዚህ ሚዲያ የቀረቡ የአቅራቢነት ጥያቄዎች።",
+    "acces": "የመዳረሻ አስተዳደር",
+    "acces_aide": "ይህን ሚዲያ ማን ማስተዳደር ይችላል፤ ተባባሪ ባለቤቶች እና መርሐ ግብር አዘጋጆች። ከላይ በታተመው የኤዲቶሪያል ቡድን ላይ ምንም ተጽዕኖ የለውም።",
+    "creation_aide": "በ{nom} ላይ። ፕሮግራሙ እንደ ረቂቅ ይፈጠራል፤ ከክፍሎቹ አንዱ እንደጸደቀ ይፋ ይሆናል።",
+    "titre_placeholder": "ለምሳሌ: ታላቁ ክርክር",
+    "periodicite": "ወቅታዊነት",
+    "periodicite_aide": "ክፍል ሳይኖር ቀነ ገደብ ሲቀርብ እርስዎን ለማሳወቅ ያገለግላል እንጂ ስርጭቱን ለመወሰን አይደለም።",
+    "creer_programme": "ፕሮግራሙን ፍጠር"
+  },
+  "page_mes_supports": {
+    "titre": "የሚዲያ ጣቢያዎቼ",
+    "sous_titre": "የያዟቸው ቻናሎች እና ጣቢያዎች፤ የመርሐ ግብር ሰሌዳቸው፣ የደረሱ ጥያቄዎች እና አብረውዎ የሚሠሩ ሰዎች።",
+    "meta_titre": "የሚዲያ ጣቢያዎቼ | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "የሚዲያ ግብዣዎች",
+    "titre": "የሚዲያ ግብዣዎቼ",
+    "sous_titre": "ቻናል ወይም ጣቢያ በጋራ እንዲይዙ የቀረቡልዎ ጥያቄዎች።",
+    "meta_titre": "የሚዲያ ግብዣዎቼ | UAfricas",
+    "acceptee": "ግብዣው ተቀባይነት አግኝቷል።",
+    "voir_supports": "ሚዲያዎቼን አሳይ",
+    "vide": "ምንም ግብዣ አልደረሰም።",
+    "vide_aide": "የቻናል ወይም የጣቢያ ባለቤት ቡድኑን እንዲቀላቀሉ ሊጋብዝዎ ይችላል።",
+    "invitation_du": "የ{date} ግብዣ",
+    "propose_role": "{invitant} የ{role} ሚናን ያቀርብልዎታል።",
+    "expiree": "ይህ ግብዣ በ{date} ጊዜው አልፏል፤ ከአሁን በኋላ ምላሽ መስጠት አይቻልም።",
+    "repondre_avant": "ከ{date} በፊት ምላሽ ይስጡ",
+    "retrouver": "ይህን ሚዲያ በ«የሚዲያ ጣቢያዎቼ» ውስጥ ያግኙ",
+    "un_detenteur": "የሚዲያው ባለቤት"
+  }
+}

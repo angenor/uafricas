@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "What is Vidafrica?",
+    "description": "Vidafrica celebrates African music, music videos and films, and above all the languages they are created in.",
+    "filtres": "Filters",
+    "langues": "Languages",
+    "pagination": "Video pagination",
+    "recherche_placeholder": "Title, artist, film…",
+    "titre_page": "Vidafrica: videos subtitled in African languages {'|'} AfricanS",
+    "total": "no videos | {n} video | {n} videos",
+    "toutes_langues": "All languages",
+    "vide": "No videos yet",
+    "vide_recherche": "No videos match your search"
+  },
+  "capture": {
+    "avancer_avant_couper": "Let the video play a little before cutting the subtitle.",
+    "echec_enregistrement": "Saving failed, please try again.",
+    "ici": "Subtitle here",
+    "jusqu_a_la_fin": "Subtitle to the end",
+    "passer": "Skip (blank)",
+    "passer_titre": "No dialogue here: move on without creating a subtitle",
+    "piste_requise": "Select or create an editable track below to start live subtitling.",
+    "raccourci_couper": "{espace} to cut",
+    "raccourcis_saisie": "{entree} confirm · {echap} cancel",
+    "reecouter": "Replay",
+    "reecouter_titre": "Go back to the last marker",
+    "saisie_placeholder": "Type the subtitle for the passage just played…",
+    "secondes": "{n}s",
+    "titre": "As you watch",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Confirm & continue"
+  },
+  "contribuer": {
+    "aide_direct": "Start the video, let it play, then cut to subtitle each passage; timings are captured automatically.",
+    "aide_karaoke": "Live mode creates subtitles at segment level. For the word-by-word karaoke effect, refine them afterwards with “Manual entry”.",
+    "aide_manuel": "Enter each segment with its start/end times, then mark the timing word by word.",
+    "ajouter_langue": "Add a language",
+    "astuce": "Tip: move the video to the right position, then click {icone} to capture the time (in milliseconds).",
+    "aucun_segment": "No segments yet.",
+    "aucune_piste": "You haven't contributed a track for this video yet.",
+    "capturer_position": "Capture the current video position",
+    "choisir_langue": "Choose a language…",
+    "confirmer_suppression_piste": "Delete this subtitle track?",
+    "confirmer_suppression_segment": "Delete this segment?",
+    "confirmer_suppression_timings": "Delete the word timings of this segment?",
+    "debut_ms": "Start (ms)",
+    "erreurs": {
+      "chargement": "Loading error",
+      "chevauchement_autre": "This segment overlaps another segment.",
+      "chevauchement_existant": "This segment overlaps an existing segment.",
+      "debut_fin": "The start must be before the end",
+      "generique": "Error",
+      "rafraichissement": "Refresh error"
+    },
+    "etats": {
+      "en_attente": "Awaiting approval",
+      "masque": "Hidden",
+      "publie": "Published"
+    },
+    "fin_ms": "End (ms)",
+    "intro": "Your track will be published once an administrator approves it; after that you can still correct it, and your changes apply immediately.",
+    "marquer_timings": "Mark timings",
+    "marquer_titre": "Mark word-by-word timings",
+    "nouveau_segment": "New segment",
+    "pas_de_timings": "No word timings; click {icone} to mark them",
+    "piste_gelee": "This track has been {etat}: it can no longer be edited.",
+    "remarquer": "Mark again",
+    "saisie_manuelle": "Manual entry",
+    "segments": "{n} segment | {n} segment | {n} segments",
+    "segments_de": "Segments, {langue}",
+    "supprimer_piste": "Delete the track",
+    "supprimer_timings": "Delete timings",
+    "texte_placeholder": "E.g. Welcome to this documentary",
+    "texte_segment": "Segment text",
+    "titre": "Contribute subtitles"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "React to videos and share your favourites with your community.",
+        "titre": "Like & share"
+      },
+      "decouvrir": {
+        "texte": "Explore videos in African and Afro-descendant languages, subtitled word by word.",
+        "titre": "Discover works"
+      },
+      "traduire": {
+        "texte": "Subtitle songs, films and documentaries together to make them accessible in other languages.",
+        "titre": "Translate & subtitle"
+      }
+    },
+    "intro": "{marque} celebrates African music, music videos and films, and above all the languages they are created in. Thanks to subtitling and translation {a_plusieurs}, these works become accessible to everyone and our artistic heritage travels far beyond its borders.",
+    "intro_a_plusieurs": "done together",
+    "objectif_texte": "To showcase African languages, strengthen understanding between cultures and promote audiovisual works from the continent and its diaspora.",
+    "objectif_titre": "Our goal",
+    "outils": {
+      "lecteur": "Built-in video player",
+      "reactions": "Reactions & sharing",
+      "sous_titrage": "Collaborative subtitling"
+    },
+    "outils_titre": "The tools at your disposal",
+    "que_faire": "What you can do there",
+    "sous_titre": "African works, accessible in all our languages"
+  },
+  "erreurs": {
+    "authentification_requise": "Authentication required"
+  },
+  "fil": {
+    "partage_quand": "Shared {quand}"
+  },
+  "langues": {
+    "amharique": "Amharic",
+    "anglais": "English",
+    "arabe": "Arabic",
+    "bambara": "Bambara",
+    "espagnol": "Spanish",
+    "francais": "French",
+    "haoussa": "Hausa",
+    "lingala": "Lingala",
+    "mandarin": "Mandarin",
+    "peul": "Fula",
+    "portugais": "Portuguese",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Mute",
+    "lecture": "Play",
+    "pause": "Pause",
+    "plein_ecran": "Full screen",
+    "progression": "Video progress bar",
+    "quitter_plein_ecran": "Exit full screen",
+    "reactiver_son": "Unmute"
+  },
+  "marquage": {
+    "consigne": "Press {touche} or click the button to mark",
+    "demarrer": "Start",
+    "enregistrer": "Save timings",
+    "espace": "Space",
+    "marquer": "Mark “{mot}”",
+    "recommencer": "Start over",
+    "termine": "All words have been marked!"
+  },
+  "partage": {
+    "echec": "Sharing failed.",
+    "erreur": "Error while sharing.",
+    "texte_partage": "Discover {titre} on AfricanS",
+    "titre": "Share this video",
+    "vous_partagez": "You are sharing {titre}."
+  },
+  "presentation": {
+    "compris": "Got it",
+    "sous_titre": "Your videos, in all our languages"
+  },
+  "proposer": {
+    "ajouter_territoire": "Add a territory…",
+    "auteur_reel": "Actual author",
+    "auteur_reel_placeholder": "Name of the song's actual author (if applicable)",
+    "autre_langue": "Other (please specify)…",
+    "decharge": "I am not the author of this song and claim no rights over it.",
+    "description_placeholder": "Briefly describe the video (optional)",
+    "erreurs": {
+      "decharge_requise": "You must accept the rights disclaimer.",
+      "envoi": "Error while uploading the video.",
+      "format_video": "Invalid video format. Accepted formats: MP4, WebM.",
+      "format_vignette": "Invalid thumbnail format. Accepted formats: JPG, PNG, WebP.",
+      "langue_requise": "Please specify the original language of the video.",
+      "taille_video": "The video file exceeds the 500 MB limit.",
+      "taille_vignette": "The thumbnail exceeds the 5 MB limit.",
+      "titre_requis": "A title is required.",
+      "video_requise": "A video file is required."
+    },
+    "fichier_video": "Video file",
+    "fichier_video_aide": "MP4 or WebM, 500 MB max.",
+    "langue_aide": "Language spoken or sung in the video.",
+    "langue_initiale": "Original language of the video",
+    "preciser_langue": "Specify the language of the video",
+    "selectionner_langue": "Select the language…",
+    "succes_texte": "Your video has been submitted and will be published once an administrator approves it.",
+    "succes_titre": "Video sent!",
+    "territoires": "Territories",
+    "titre": "Propose a video",
+    "titre_placeholder": "Video title",
+    "vignette": "Thumbnail",
+    "vignette_aide": "JPG, PNG or WebP, 5 MB max (optional)."
+  },
+  "reactions": {
+    "connectez_vous": "Sign in",
+    "connexion_requise": "{lien} to like or share this video.",
+    "je_n_aime_pas": "Dislike"
+  },
+  "video": {
+    "ajoutee_le": "Added on",
+    "aucun_enregistre": "No subtitles saved in this language.",
+    "aucun_sous_titre": "No subtitles available yet.",
+    "auteur": "Author",
+    "catalogue": "Vidafrica catalogue",
+    "connexion_requise": "{lien} to propose a video or contribute subtitles.",
+    "erreur_chargement": "Error loading the video",
+    "fermer_atelier": "Close the workshop",
+    "indisponible": "Video unavailable.",
+    "informations": "Information",
+    "introuvable": "Video not found",
+    "langue_video": "Video language",
+    "mention_auteur": "Subtitles provided by {auteur}. The platform is not responsible for the accuracy of the translation.",
+    "mention_auteur_langue": "{langue} subtitles provided by {auteur}. The platform is not responsible for the accuracy of the translation.",
+    "mention_courtoisie": "These subtitles are provided as a courtesy and are in no way professional.",
+    "mention_droits": "The contributor states that they are not the author of this work and claim no rights over it.",
+    "nombre_langues": "{n} language | {n} language | {n} languages",
+    "proposer_sous_titre": "Suggest a subtitle",
+    "proposer_sous_titre_long": "Do you know the language of this video? Suggest a subtitle",
+    "retour_catalogue": "Back to the catalogue",
+    "sous_titres": "Subtitles",
+    "sous_titres_enregistres": "Saved subtitles"
+  }
+}

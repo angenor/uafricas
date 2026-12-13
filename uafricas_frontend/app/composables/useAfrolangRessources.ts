@@ -92,6 +92,7 @@ function extraireMessage(e: unknown, fallback: string): string {
 }
 
 export const useAfrolangRessources = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -129,12 +130,12 @@ export const useAfrolangRessources = () => {
         headers: authHeaders(),
       })
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des ressources')
+        throw new Error(reponse.error || t('afrolang.erreurs.chargement_ressources'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -154,12 +155,12 @@ export const useAfrolangRessources = () => {
         { method: 'POST', body: formData, headers: authHeaders() },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || "Erreur lors de l'envoi du document")
+        throw new Error(reponse.error || t('afrolang.erreurs.envoi_document'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, "Erreur lors de l'envoi du document")
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.envoi_document'))
       return null
     }
     finally {
@@ -183,12 +184,12 @@ export const useAfrolangRessources = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || "Erreur lors de l'ajout de la vidéo")
+        throw new Error(reponse.error || t('afrolang.erreurs.ajout_video'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -212,12 +213,12 @@ export const useAfrolangRessources = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || "Erreur lors de l'ajout du lien")
+        throw new Error(reponse.error || t('afrolang.erreurs.ajout_lien'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -241,12 +242,12 @@ export const useAfrolangRessources = () => {
         },
       )
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la recommandation')
+        throw new Error(reponse.error || t('afrolang.erreurs.recommandation'))
       }
       return reponse.data
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur réseau')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.reseau'))
       return null
     }
     finally {
@@ -265,7 +266,7 @@ export const useAfrolangRessources = () => {
       return true
     }
     catch (e: unknown) {
-      erreur.value = extraireMessage(e, 'Erreur lors de la suppression')
+      erreur.value = extraireMessage(e, t('afrolang.erreurs.suppression'))
       return false
     }
     finally {

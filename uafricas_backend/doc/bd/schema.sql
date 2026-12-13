@@ -230,6 +230,19 @@
 -- `jeu` (types de réponse, concours, confrontations). Suppose 37_jeu.sql.
 \ir schemas/38_jeu_concours.sql
 
+-- Internationalisation du front-office (feature 015) : langues, catalogue
+-- des clés et traductions (schéma `shared`). Les clés/valeurs sont semées par
+-- 39b_i18n_seed.sql (généré).
+\ir schemas/39_i18n.sql
+-- Langues espagnol et portugais (feature 016) : AVANT le seed, dont les
+-- traductions es/pt référencent la langue.
+\ir schemas/39a_i18n_langues_es_pt.sql
+-- Arabe et langues africaines (feature 017) : AVANT le seed, lui aussi.
+\ir schemas/39c_i18n_langues_africaines.sql
+-- Catalogue des clés du bundle front (fr = valeur_source, autres langues = traduction),
+-- GÉNÉRÉ par `pnpm i18n:seed` (uafricas_frontend) ; idempotent.
+\ir schemas/39b_i18n_seed.sql
+
 -- Assainissement de l'engagement (Lot 0) : plafonds, badges recâblés, paiement
 -- réel verrouillé. Données seulement. Suppose 35c à 35g.
 \ir schemas/39_engagement_assainissement.sql
@@ -262,6 +275,8 @@
 \ir schemas/58_jeu_decouvertes_afrodescendants.sql
 \ir schemas/59_coffre_familial.sql
 \ir schemas/60_jeu_reponses_multiples.sql
+-- Marque « AfroZMarket » dans les textes déjà semés par 39b (données seules).
+\ir schemas/61_i18n_afrozmarket.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

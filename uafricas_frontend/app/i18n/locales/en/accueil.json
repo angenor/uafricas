@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Cultural exchanges",
+      "afrolang": "African languages",
+      "africalive": "Live events",
+      "africa_culture": "Afro culture",
+      "afromarket": "African market",
+      "afripulse": "Opportunities",
+      "sabbafrica": "Sabbatical exchanges",
+      "librafrica": "Digital library",
+      "mindshiftlab": "Learning & knowledge",
+      "novagouv": "Governance",
+      "africamood": "African media",
+      "africantives": "African innovations",
+      "africonnect": "Find your loved ones",
+      "rootstree": "Family tree",
+      "diapertise": "Expert network"
+    },
+    "surtitre": "Digital ecosystem",
+    "titre": "Our apps",
+    "intro": "Explore our ecosystem of apps to connect, develop and showcase Africa."
+  },
+  "decouvrir": {
+    "intro": "Learn more about our organisation, our mission and how to join us.",
+    "mission": {
+      "titre": "Our mission",
+      "description": "Promoting African and Afro-descendant values for sustainable development."
+    },
+    "gouvernance": {
+      "titre": "Governance",
+      "description": "Engaging African citizens in improving political and social governance."
+    },
+    "partenaires": {
+      "titre": "Our partners",
+      "description": "Meet the organisations supporting our pan-African mission."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Find answers to the most frequently asked questions."
+    },
+    "contact": {
+      "titre": "Contact us",
+      "description": "For any question, suggestion or collaboration proposal."
+    },
+    "meta_description": "AfricanS: Africans, people of African descent, Nation and sustainable development. Discover the pan-African app ecosystem."
+  },
+  "histoire": {
+    "titre": "Do you know Africa's history?",
+    "texte": "Discover Africa's full cultural wealth: its territories, cultures, ethnic groups, tales and stories, and the ties between every culture.",
+    "volets": {
+      "histoires": "Stories",
+      "ethnies": "Ethnic groups",
+      "coutumes": "Customs",
+      "alliances": "Alliances"
+    }
+  },
+  "expert": {
+    "titre": "Bring in expertise",
+    "texte": "Are you an African national or of African descent? Find thousands of experts ready to commit to Africa and to you.",
+    "bouton": "Find experts",
+    "illustration_alt": "Areas of expertise: agriculture, IT, mechanics, livestock farming and many more"
+  },
+  "bienvenue": {
+    "entrer": "Join the community",
+    "titre_1": "Africans, people of African descent,",
+    "titre_2": "Nation and sustainable development",
+    "defiler": "Scroll down"
+  },
+  "fil": {
+    "titre_page": "Community Posts | AfricanS",
+    "filtres": {
+      "titre": "Filters",
+      "tous": "All",
+      "territoires": "Shared territories",
+      "decouvertes": "Shared discoveries",
+      "profils": "Shared profiles",
+      "videos": "Shared videos",
+      "medias": "Radio & TV",
+      "avis": "Search notices"
+    },
+    "anonyme": "Anonymous",
+    "un_membre": "A member",
+    "lien_avis_copie": "Notice link copied.",
+    "lien_copie": "Link copied to clipboard.",
+    "erreur_publications": "Couldn't load posts",
+    "erreur_creation": "Couldn't create the post",
+    "publication_creee": "Post created.",
+    "erreur_commentaire": "Couldn't post the comment",
+    "partage": {
+      "territoire": {
+        "action": "shared a territory"
+      },
+      "profil": {
+        "action": "shared a profile",
+        "badge": "Profile"
+      },
+      "contribution": {
+        "action": "shared a post",
+        "badge": "Post"
+      },
+      "video": {
+        "action": "shared a video"
+      },
+      "elements": {
+        "secteur": {
+          "action": "shared an opportunity sector",
+          "badge": "Sector"
+        },
+        "recette": {
+          "action": "shared a recipe",
+          "badge": "Recipe"
+        },
+        "site": {
+          "action": "shared a tourist site",
+          "badge": "Site"
+        },
+        "personnalite": {
+          "action": "shared a notable figure",
+          "badge": "Notable figure"
+        },
+        "decouverte": {
+          "action": "shared a discovery",
+          "badge": "Discovery"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "shared a TV channel",
+          "badge": "Channel"
+        },
+        "station_radio": {
+          "action": "shared a radio station",
+          "badge": "Station"
+        },
+        "emission_tele": {
+          "action": "shared a TV programme",
+          "badge": "TV programme"
+        },
+        "emission_radio": {
+          "action": "shared a radio programme",
+          "badge": "Radio programme"
+        },
+        "episode_tele": {
+          "action": "shared a TV episode",
+          "badge": "TV episode"
+        },
+        "episode_radio": {
+          "action": "shared a radio episode",
+          "badge": "Radio episode"
+        },
+        "media": {
+          "action": "shared a media item",
+          "badge": "Media"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "For you",
+      "tendances": "Trending"
+    },
+    "resultats": "{n} results | {n} result | {n} results",
+    "sur_publications": "out of {total} posts",
+    "erreur_titre": "The feed couldn't be loaded",
+    "vide": {
+      "aucun_resultat": "No results for these criteria",
+      "titre": "The feed is still empty",
+      "essayer": "Try another category, another territory, or start over.",
+      "texte": "Posts from the platform's modules will appear here."
+    },
+    "reinitialiser_filtres": "Reset filters",
+    "mot_cle": "Keyword…",
+    "publications": "{n} posts | {n} post | {n} posts",
+    "comptes_sur": "Counted across the {total} loaded posts.",
+    "tous_territoires": "All territories",
+    "membres": "Members to discover",
+    "expertise_validee": "Validated expertise"
+  }
+}

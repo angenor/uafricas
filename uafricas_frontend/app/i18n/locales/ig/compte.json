@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Akaụntụ m" },
+  "navigation": { "titre": "Akaụntụ m", "aria": "Ibe akaụntụ m" },
+  "profil": {
+    "titre_page": "Profaịlụ m - AfricanS",
+    "voir_profil_public": "Hụ profaịlụ ọha m",
+    "changer_photo": "Gbanwee foto m",
+    "changer_photo_profil": "Gbanwee foto profaịlụ m",
+    "membre_depuis": "Onye otu kemgbe {date}",
+    "gerer_supports": "Jikwaa midia m ({n})",
+    "proposer": "Tụọ aro",
+    "informations": { "titre": "Ozi gbasara onwe gị" },
+    "localisation": { "titre": "Ebe obibi na mmasị" },
+    "champs": {
+      "prenom": "Aha mbụ",
+      "nom": "Aha nna",
+      "email": "Email",
+      "telephone": "Ekwentị",
+      "genre": "Okike",
+      "date_naissance": "Ụbọchị ọmụmụ",
+      "fonction": "Ọrụ",
+      "biographie": "Akụkọ ndụ",
+      "ville": "Obodo mepere emepe",
+      "localite": "Ebe / Agbata obi",
+      "langue_preferee": "Asụsụ kacha amasị gị"
+    },
+    "placeholders": {
+      "fonction": "Dịka: Onye mmepe, Onye nkuzi…",
+      "biographie": "Kọọ maka onwe gị…",
+      "ville": "Dịka: Abidjan, Dakar…",
+      "localite": "Dịka: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Nwoke", "femme": "Nwaanyị", "non_precise": "Akọwaghị" },
+    "langues": { "fr": "Asụsụ French", "en": "Asụsụ Bekee", "pt": "Asụsụ Portuguese", "ar": "Asụsụ Arabic", "sw": "Asụsụ Swahili" },
+    "etats": { "actif": "Na-arụ ọrụ", "bloque": "Egbochiri" },
+    "africonnect": {
+      "trouvable": "Profaịlụ a na-achọta",
+      "visible": "A na-ahụ profaịlụ gị maka ijikọ",
+      "masque": "Ezoro profaịlụ gị",
+      "actif": "Na-arụ ọrụ",
+      "inactif": "Anaghị arụ ọrụ",
+      "parcours": "Njem ndụ m",
+      "entrees": "enweghị ndenye njem | {n} ndenye njem | {n} ndenye njem",
+      "gerer": "Jikwaa na Africonnect"
+    },
+    "securite": {
+      "titre": "Nchekwa akaụntụ",
+      "informations": "Ozi akaụntụ",
+      "email_verifie": "Email akwadoro",
+      "date_inscription": "Ụbọchị ndebanye aha",
+      "derniere_connexion": "Mbanye ikpeazụ",
+      "jamais": "Ọ dịbeghị mgbe",
+      "etat_compte": "Ọnọdụ akaụntụ",
+      "changer_mdp": "Gbanwee okwuntughe",
+      "mdp_actuel": "Okwuntughe ugbu a",
+      "mdp_nouveau": "Okwuntughe ọhụrụ",
+      "mdp_confirmer": "Kwenye okwuntughe"
+    },
+    "demandes": {
+      "soumettre": "Ziga arịrịọ",
+      "soumettre_nouvelle": "Ziga arịrịọ ọhụrụ",
+      "en_attente": "Na-eche nkwado",
+      "validee": "A kwadoro arịrịọ",
+      "rejetee": "A jụrụ arịrịọ",
+      "refusee": "A jụrụ arịrịọ",
+      "soumis_le": "E zigara ya na {date}",
+      "motif_rejet": "Ihe kpatara ịjụ ya",
+      "motif_refus": "Ihe kpatara ịjụ ya"
+    },
+    "bibliotheque": {
+      "titre": "Ọbá akwụkwọ Mmadụ",
+      "aucune": "Ị zibeghị arịrịọ ịbanye n'Ọbá akwụkwọ Mmadụ.",
+      "fonction_declaree": "Ọrụ e kwupụtara",
+      "specialites": "Ngalaba pụrụ iche"
+    },
+    "expertise": {
+      "titre": "Ọkachamara m",
+      "aucune": "Ị zibeghị arịrịọ ịbụ ọkachamara.",
+      "apporter": "Weta ọkachamara m",
+      "voir_fiche": "Hụ peeji ọkachamara m",
+      "domaine": "Ngalaba",
+      "annees_experience": "Afọ ahụmahụ"
+    },
+    "echanges": {
+      "titre": "Ọrụ ngo mgbanwe m",
+      "intro": "Jikwaa arịrịọ ndị a natara ma họrọ onye ikpeazụ maka ọrụ ngo ọ bụla."
+    },
+    "evenements": {
+      "titre": "Ihe omume m",
+      "intro": "Jikwaa ihe omume gị: dezie, hichapụ, lelee ndị debanyere aha ma malite mgbasa na ndụ gị."
+    },
+    "supports": {
+      "titre": "Midia m",
+      "invitations": "Òkù",
+      "intro": "Ọwa na ọdụ ndị ị nwere: wuo usoro mmemme ha, kpebie maka echiche na arịrịọ nkwado mmemme ndị a natara, ma jikwaa otu gị."
+    },
+    "menu": {
+      "aria": "Ngalaba akaụntụ m",
+      "groupes": { "compte": "Akaụntụ m", "demandes": "Arịrịọ m", "anime": "Ihe m na-edu" },
+      "informations": "Ozi",
+      "localisation": "Ebe obibi",
+      "securite": "Nchekwa",
+      "bibliotheque": "Ọbá akwụkwọ",
+      "expertise": "Ọkachamara",
+      "africonnect": "Africonnect",
+      "mes_supports": "Midia m",
+      "mes_evenements": "Ihe omume m",
+      "mes_echanges": "Mgbanwe m",
+      "mes_points": "Akara m"
+    }
+  },
+  "contributions": {
+    "titre_page": "Onyinye m | AfricanS",
+    "titre": "Onyinye m",
+    "sous_titre": "Soro ọnọdụ aro gị na peeji mpaghara Afripulse",
+    "voir_territoires": "Hụ mpaghara",
+    "decouvrir_territoires": "Mata mpaghara",
+    "decompte": "{n} onyinye | {n} onyinye | {n} onyinye",
+    "decompte_filtre": "{n} onyinye (a họchara) | {n} onyinye (a họchara) | {n} onyinye (a họchara)",
+    "vide": "Enweghị onyinye ugbu a",
+    "vide_filtre": "Enweghị onyinye dabara",
+    "vide_aide": "Mee ka peeji mpaghara baa ụba: usoro nri, ebe nleta, onye ama ama, ihe ọmụma bara uru…",
+    "soumise_le": "E zigara ya na {date}",
+    "traitee_le": "E lebara ya anya na {date}",
+    "motif": "Ihe kpatara ya:",
+    "filtres": "Nhọcha",
+    "etat": "Ọnọdụ",
+    "type": "Ụdị",
+    "tous_etats": "Ọnọdụ niile",
+    "tous_types": "Ụdị niile",
+    "comment_titre": "Otu o si arụ ọrụ",
+    "comment_texte": "Onye nchịkwa na-enyocha aro ọ bụla tupu e bipụta ya. Onyinye {obsolete} bụ nke mgbanwe ọzọ e mere n'otu ihe ahụ butere ụzọ: tụọ ya aro ọzọ site na peeji ahụ.",
+    "comment_obsolete": "agaala oge",
+    "etats": {
+      "approuvee": "Akwadoro",
+      "refusee": "A jụrụ ya",
+      "obsolete": "Agaala oge",
+      "obsolete_retiree": "Agaala oge / ewepụrụ"
+    },
+    "types_objet": {
+      "fiche_pays": "Peeji mpaghara ọhụrụ",
+      "site_touristique": "Ebe nleta",
+      "secteur_developpement": "Ngalaba ohere",
+      "personnalite_connue": "Onye ama ama",
+      "savoir_pratique": "Ihe ọmụma bara uru",
+      "recommandation_visiteur": "Ndụmọdụ",
+      "photo_visiteur": "Foto",
+      "recette_culinaire": "Usoro nri"
+    },
+    "types_contribution": { "ajout": "Ntinye", "modification": "Mgbanwe", "suppression": "Nhichapụ" }
+  },
+  "recommandations": {
+    "titre_page": "Ndụmọdụ onye nduzi | AfricanS",
+    "fil": "Ndụmọdụ",
+    "titre": "Ndụmọdụ m dịka onye nduzi",
+    "intro": "A tụrụ aro gị ka ị duzie ụfọdụ ụlọ Afrolang. Nabata ma ọ bụ jụ aro ọ bụla.",
+    "vide": "Enweghị ndụmọdụ a ga-egosi.",
+    "filtres": { "acceptees": "Anabatara", "refusees": "A jụrụ", "retirees": "Ewepụrụ" }
+  }
+}

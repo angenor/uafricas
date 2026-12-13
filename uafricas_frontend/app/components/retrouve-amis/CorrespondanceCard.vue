@@ -26,13 +26,13 @@
            phrase, elle, se lit. -->
       <p class="text-[16px]/[1.4] font-bold text-af-encre">
         {{ correspondance.type_cible === 'avis'
-          ? 'Rapprochement avec un avis de recherche'
-          : 'Rapprochement avec un profil de membre' }}
+          ? t('amis.correspondance_carte.rapprochement_avis')
+          : t('amis.correspondance_carte.rapprochement_profil') }}
       </p>
       <p class="mt-0.5 text-[14px]/[1.4] text-af-atone">
         {{ correspondance.mon_role === 'auteur'
-          ? "Vous êtes l'auteur de la recherche"
-          : 'Quelqu\'un pense vous avoir reconnu' }}
+          ? t('amis.correspondance_carte.role_auteur')
+          : t('amis.correspondance_carte.role_cible') }}
       </p>
 
       <!-- Ce que le serveur accepte de révéler avant acceptation. Le nom et la
@@ -49,7 +49,7 @@
         </span>
         <span v-if="correspondance.expire_at" class="flex items-center gap-1.5 text-af-atone">
           <font-awesome-icon icon="fa-solid fa-clock" />
-          Expire le {{ formaterDate(correspondance.expire_at) }}
+          {{ t('amis.correspondance_carte.expire_le', { date: formaterDate(correspondance.expire_at) }) }}
         </span>
       </div>
 
@@ -82,8 +82,8 @@
         <RetrouveAmisScoreBadge
           :score="correspondance.score"
           taille="md"
-          :title="`Score de correspondance : ${correspondance.score} %`"
-          :aria-label="`Score de correspondance : ${correspondance.score} %`"
+          :title="t('amis.correspondance_carte.score', { score: correspondance.score })"
+          :aria-label="t('amis.correspondance_carte.score', { score: correspondance.score })"
         />
       </div>
 
@@ -94,7 +94,7 @@
         <font-awesome-icon
           :icon="correspondance.etat === 'en_attente' ? 'fa-solid fa-handshake' : 'fa-solid fa-circle-info'"
         />
-        {{ correspondance.etat === 'en_attente' ? 'Accepter ou refuser' : 'Voir le détail' }}
+        {{ correspondance.etat === 'en_attente' ? t('amis.correspondance_carte.accepter_refuser') : t('amis.correspondance_carte.voir_detail') }}
         <font-awesome-icon icon="fa-solid fa-arrow-right" />
       </p>
     </div>
@@ -107,6 +107,9 @@ import type { Correspondance } from '~/composables/useRetrouvAmis'
 const props = defineProps<{
   correspondance: Correspondance
 }>()
+
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 const etatClasses = computed(() => {
   const classes: Record<string, string> = {
@@ -122,17 +125,15 @@ const etatClasses = computed(() => {
 
 const etatLabel = computed(() => {
   const labels: Record<string, string> = {
-    en_attente: 'En attente',
-    acceptee_a: 'Acceptée',
-    acceptee_b: 'Acceptée',
-    mutuelle: 'Mutuelle',
-    declinee: 'Déclinée',
-    archivee: 'Archivée',
+    en_attente: 'amis.etats_correspondance.en_attente',
+    acceptee_a: 'amis.correspondance_carte.acceptee',
+    acceptee_b: 'amis.correspondance_carte.acceptee',
+    mutuelle: 'amis.etats_correspondance.mutuelle',
+    declinee: 'amis.etats_correspondance.declinee',
+    archivee: 'amis.etats_correspondance.archivee',
   }
-  return labels[props.correspondance.etat] || props.correspondance.etat
+  const cle = labels[props.correspondance.etat]
+  return cle ? t(cle) : props.correspondance.etat
 })
 
-const formaterDate = (iso: string) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-    .format(new Date(iso))
 </script>

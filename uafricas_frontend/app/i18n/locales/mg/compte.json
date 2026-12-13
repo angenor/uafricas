@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Ny kaontiko" },
+  "navigation": { "titre": "Ny kaontiko", "aria": "Pejin'ny kaontiko" },
+  "profil": {
+    "titre_page": "Ny mombamomba ahy - AfricanS",
+    "voir_profil_public": "Hijery ny mombamomba ahy ampahibemaso",
+    "changer_photo": "Hanova ny sariko",
+    "changer_photo_profil": "Hanova ny sarin'ny mombamomba ahy",
+    "membre_depuis": "Mpikambana nanomboka ny {date}",
+    "gerer_supports": "Hitantana ny haino aman-jery ahy ({n})",
+    "proposer": "Hanolotra",
+    "informations": { "titre": "Mombamomba manokana" },
+    "localisation": { "titre": "Toerana sy safidy" },
+    "champs": {
+      "prenom": "Fanampin'anarana",
+      "nom": "Anarana",
+      "email": "Mailaka",
+      "telephone": "Telefaonina",
+      "genre": "Lahy sa vavy",
+      "date_naissance": "Daty nahaterahana",
+      "fonction": "Asa",
+      "biographie": "Tantaram-piainana",
+      "ville": "Tanana",
+      "localite": "Toerana / Fokontany",
+      "langue_preferee": "Fiteny tiana"
+    },
+    "placeholders": {
+      "fonction": "Ohatra: Mpamorona rindrambaiko, Mpampianatra…",
+      "biographie": "Lazao ny mombamomba anao…",
+      "ville": "Ohatra: Abidjan, Dakar…",
+      "localite": "Ohatra: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Lahy", "femme": "Vavy", "non_precise": "Tsy voalaza" },
+    "langues": { "fr": "Frantsay", "en": "Anglisy", "pt": "Portiogey", "ar": "Arabo", "sw": "Swahili" },
+    "etats": { "actif": "Mavitrika", "bloque": "Voasakana" },
+    "africonnect": {
+      "trouvable": "Mombamomba azo hitadiavana",
+      "visible": "Hita amin'ny fampifandraisana ny mombamomba anao",
+      "masque": "Miafina ny mombamomba anao",
+      "actif": "Mavitrika",
+      "inactif": "Tsy mavitrika",
+      "parcours": "Ny lalako",
+      "entrees": "Tsy misy dingana amin'ny lalana | Dingana {n} amin'ny lalana | Dingana {n} amin'ny lalana",
+      "gerer": "Hitantana ao amin'ny Africonnect"
+    },
+    "securite": {
+      "titre": "Fiarovana ny kaonty",
+      "informations": "Mombamomban'ny kaonty",
+      "email_verifie": "Mailaka voamarina",
+      "date_inscription": "Daty nisoratana anarana",
+      "derniere_connexion": "Fidirana farany",
+      "jamais": "Tsy mbola nisy",
+      "etat_compte": "Satan'ny kaonty",
+      "changer_mdp": "Hanova ny tenimiafina",
+      "mdp_actuel": "Tenimiafina ankehitriny",
+      "mdp_nouveau": "Tenimiafina vaovao",
+      "mdp_confirmer": "Hanamafy ny tenimiafina"
+    },
+    "demandes": {
+      "soumettre": "Handefa fangatahana",
+      "soumettre_nouvelle": "Handefa fangatahana vaovao",
+      "en_attente": "Miandry fankatoavana",
+      "validee": "Fangatahana nekena",
+      "rejetee": "Fangatahana nolavina",
+      "refusee": "Fangatahana nolavina",
+      "soumis_le": "Nalefa ny {date}",
+      "motif_rejet": "Antony nandavana",
+      "motif_refus": "Antony nandavana"
+    },
+    "bibliotheque": {
+      "titre": "Tranomboky Olombelona",
+      "aucune": "Mbola tsy nandefa fangatahana hanatevin-daharana ny Tranomboky Olombelona ianao.",
+      "fonction_declaree": "Asa nambara",
+      "specialites": "Fahaiza-manao manokana"
+    },
+    "expertise": {
+      "titre": "Ny fahaiza-manaoko",
+      "aucune": "Mbola tsy nandefa fangatahana ho lasa manam-pahaizana ianao.",
+      "apporter": "Hanolotra ny fahaiza-manaoko",
+      "voir_fiche": "Hijery ny takelaka maha-manam-pahaizana ahy",
+      "domaine": "Sehatra",
+      "annees_experience": "Taona niainana traikefa"
+    },
+    "echanges": {
+      "titre": "Ny tetikasa fifanakalozako",
+      "intro": "Tantano ireo firotsahana voaray ary fidio ny kandida farany isaky ny tetikasa."
+    },
+    "evenements": {
+      "titre": "Ny hetsikako",
+      "intro": "Tantano ny hetsikao: ovay, fafao, jereo ireo nisoratra anarana ary atombohy ny fandefasana mivantana."
+    },
+    "supports": {
+      "titre": "Ny haino aman-jery ahy",
+      "invitations": "Fanasana",
+      "intro": "Ireo fantsona sy onjam-peo anananao: ataovy ny fandaharam-potoanany, tapaho ireo hevitra sy fangatahana fanentanana voaray, ary tantano ny ekipanao."
+    },
+    "menu": {
+      "aria": "Fizarana ao amin'ny kaontiko",
+      "groupes": { "compte": "Ny kaontiko", "demandes": "Ny fangatahako", "anime": "Izay entanako" },
+      "informations": "Mombamomba",
+      "localisation": "Toerana",
+      "securite": "Fiarovana",
+      "bibliotheque": "Tranomboky",
+      "expertise": "Fahaiza-manao",
+      "africonnect": "Africonnect",
+      "mes_supports": "Ny haino aman-jery ahy",
+      "mes_evenements": "Ny hetsikako",
+      "mes_echanges": "Ny fifanakalozako",
+      "mes_points": "Ny isako"
+    }
+  },
+  "contributions": {
+    "titre_page": "Ny fandraisako anjara | AfricanS",
+    "titre": "Ny fandraisako anjara",
+    "sous_titre": "Araho ny satan'ny tolo-kevitrao momba ny takelaka faritra Afripulse",
+    "voir_territoires": "Hijery ny faritra",
+    "decouvrir_territoires": "Hahafantatra ny faritra",
+    "decompte": "Fandraisana anjara {n} | Fandraisana anjara {n} | Fandraisana anjara {n}",
+    "decompte_filtre": "Fandraisana anjara {n} (voasivana) | Fandraisana anjara {n} (voasivana) | Fandraisana anjara {n} (voasivana)",
+    "vide": "Tsy mbola misy fandraisana anjara",
+    "vide_filtre": "Tsy misy fandraisana anjara mifanaraka",
+    "vide_aide": "Ampitomboy ny haren'ny takelaka faritra iray: fomba fahandro, toerana, olo-malaza, fahalalana azo ampiharina…",
+    "soumise_le": "Nalefa ny {date}",
+    "traitee_le": "Nodinihina ny {date}",
+    "motif": "Antony:",
+    "filtres": "Sivana",
+    "etat": "Sata",
+    "type": "Karazana",
+    "tous_etats": "Sata rehetra",
+    "tous_types": "Karazana rehetra",
+    "comment_titre": "Ahoana no fiasany",
+    "comment_texte": "Ny tolo-kevitra tsirairay dia dinihin'ny mpitantana alohan'ny hamoahana azy. Ny fandraisana anjara {obsolete} dia efa nialoha lalana fanovana hafa tamin'io singa io ihany: atolory indray avy amin'ny takelaka.",
+    "comment_obsolete": "lany andro",
+    "etats": {
+      "approuvee": "Nekena",
+      "refusee": "Nolavina",
+      "obsolete": "Lany andro",
+      "obsolete_retiree": "Lany andro / nesorina"
+    },
+    "types_objet": {
+      "fiche_pays": "Takelaka faritra vaovao",
+      "site_touristique": "Toerana fizahan-tany",
+      "secteur_developpement": "Sehatra misy fahafahana",
+      "personnalite_connue": "Olo-malaza",
+      "savoir_pratique": "Fahalalana azo ampiharina",
+      "recommandation_visiteur": "Torohevitra",
+      "photo_visiteur": "Sary",
+      "recette_culinaire": "Fomba fahandro"
+    },
+    "types_contribution": { "ajout": "Fanampiana", "modification": "Fanovana", "suppression": "Famafana" }
+  },
+  "recommandations": {
+    "titre_page": "Torohevitra mpanotrona | AfricanS",
+    "fil": "Torohevitra",
+    "titre": "Ny torohevitra ho mpanotrona ahy",
+    "intro": "Notolorana hanotrona efitrano Afrolang sasany ianao. Ekeo na lavo ny tolo-kevitra tsirairay.",
+    "vide": "Tsy misy torohevitra haseho.",
+    "filtres": { "acceptees": "Nekena", "refusees": "Nolavina", "retirees": "Nesorina" }
+  }
+}

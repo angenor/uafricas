@@ -27,6 +27,8 @@ const emit = defineEmits<{
   'update:thematiques': [valeur: string[]]
 }>()
 
+const { t } = useI18n()
+
 const panneauOuvert = ref(false)
 
 const basculer = (id: string) => {
@@ -57,7 +59,7 @@ const utile = computed(() => props.thematiquesDisponibles.length > 0)
         @click="panneauOuvert = !panneauOuvert"
       >
         <font-awesome-icon :icon="['fas', 'tags']" class="w-4 h-4" />
-        Thématiques
+        {{ t('media.nav.thematiques') }}
         <span v-if="thematiques.length" class="rounded-full bg-white/25 px-1.5 text-xs">
           {{ thematiques.length }}
         </span>
@@ -89,7 +91,8 @@ const utile = computed(() => props.thematiquesDisponibles.length > 0)
           class="mt-3 text-xs text-af-corps underline hover:text-af-encre"
           @click="emit('update:thematiques', [])"
         >
-          Tout décocher
+          {{ t('media.barre_filtres_support.tout_decocher') }}
+
         </button>
       </div>
     </div>

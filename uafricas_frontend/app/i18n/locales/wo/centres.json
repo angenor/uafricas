@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture : kër aada yu Afrig ak yu askanu Afrig · AfricanS",
+    "meta_description": "Xamal kër aada yu Afrig ak yu askanu Afrig ci àddina sépp. Xew-xew, porogaraam ak jëfi aada.",
+    "aide": "Lan mooy Africa-culture ?",
+    "intro": "Kër aada yu Afrig ak yu askanu Afrig (CCAD) dañuy wone jikko ak jëf yu baax yi askan yi jóge Afrig walla bokk ci asaman Afrig séddoo. Dañuy dalal ay wone, ay biir-wone ak ay ndaje diggante aada yi, ci Afrig ak bitim Afrig.",
+    "erreur_chargement": "Mënuñu yeb kër aada yi",
+    "aucune_correspondance": "Amul benn kër bu dëppoo ak li ngay seet",
+    "aucun_centre": "Amagul benn kër aada",
+    "effacer_recherche": "Far seet gi",
+    "recherche_placeholder": "Kër, dëkk…",
+    "statistiques": "Lim yi",
+    "stat_centres": "Kër",
+    "stat_internationaux": "Yu àddina",
+    "stat_programmations": "Porogaraam"
+  },
+  "familles": {
+    "locaux": "Kër aada yu gox bi"
+  },
+  "erreurs": {
+    "chargement_centres": "Njuumte am na bi ñuy yeb kër aada yi",
+    "centre_introuvable": "Gisuñu kër aada bi",
+    "programmation_introuvable": "Gisuñu porogaraam bi",
+    "inscription": "Njuumte am na ci bindu bi",
+    "desinscription": "Njuumte am na bi ñuy far bindu bi",
+    "reseau": "Njuumte ci rezo bi"
+  },
+  "modes": {
+    "presentiel": "Wone ci bérab bi",
+    "en_ligne": "Ci internet",
+    "hybride": "Ñaari anam"
+  },
+  "decouverte": {
+    "sous_titre": "Kër aada yu Afrig ak yu askanu Afrig",
+    "intro": "{centres} yi (CCAD) dañuy wone jikko ak jëf yu baax yi askan yi jóge Afrig walla bokk ci asaman Afrig séddoo. AfricanS moo leen di saytu, te dañu leen di samp ci li gox bi soxla ak ñi ñu jublu ; ñu ngi nekk {partout}, te seeni jëf dañuy am ci internet ak ci bérab bi.",
+    "intro_centres": "kër aada yu Afrig ak yu askanu Afrig",
+    "intro_partout": "ci Afrig ak bitim Afrig",
+    "ce_qu_un_centre_porte": "Li benn kër di yor",
+    "deux_familles": "Ñaari xeeti kër",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Fésal aada Afrig ak askanu Afrig, teral mbokk diggante mbooloo yi, te jàllale ci maas yiy ñëw làkk yi ak jëf yu baax yi jóge ci kontinaa bi.",
+    "rayonnement_titre": "Fésal aada",
+    "rayonnement_texte": "Xamal aada Afrig ak askanu Afrig fa kër gi nekk.",
+    "reseautage_titre": "Lëkkaloo",
+    "reseautage_texte": "Jokkale mbooloo yi diggante réew yi ak diggante xeet yi.",
+    "alliances_titre": "Mbokk diggante xeet yi",
+    "alliances_texte": "Teral mbokk yi boole askan yi, te bañ li leen di tàqale.",
+    "artistes_titre": "Yëkkati artist yi",
+    "artistes_texte": "Wone artist yiy yor aada yi kër gi jublu.",
+    "langues_titre": "Jàllale làkk yi",
+    "langues_texte": "Dëgëral xam-xamu xale yi ak mag ñi ci làkki Afrig ak askanu Afrig.",
+    "pratiques_titre": "Jëf yu baax",
+    "pratiques_texte": "Yëkkati jëf yu jóge Afrig ci mbir yu mag yi : wér-gi-dund, njiitu réew, njàng."
+  },
+  "notifications": {
+    "titre": "Binduwaal ci xibaar yi",
+    "prioritaires": "Jot xibaar yu jëkk yi",
+    "toutes": "Jot xibaar yépp"
+  },
+  "creer_programmation": {
+    "titre": "Yokkal benn porogaraam",
+    "selectionner_type": "Tànnal benn xeet",
+    "erreur_obligatoires": "Fees bérab yépp yu war",
+    "titre_placeholder": "Turu porogaraam bi *",
+    "adresse_placeholder": "Adrees *",
+    "url_couverture": "URL bu nataalu kaw bi (warul)",
+    "type": "Xeet :",
+    "date_debut": "Taariix ak waxtuy tàmbali *",
+    "date_fin": "Taariix ak waxtuy jeexital *",
+    "soumettre": "Yónneel"
+  },
+  "carousel": {
+    "alt": "Aada Afrig"
+  },
+  "carte": {
+    "decouvrir": "Xamal"
+  },
+  "hero": {
+    "titre": "Kër aada yu Afrig ak yu askanu Afrig",
+    "total": "Lépp : {n}",
+    "intro": "Kër aada yu Afrig ak yu askanu Afrig (CCAD) ay sosu Africans lañu ngir wone jikko ak jëf yu baax yi askan yi jóge Afrig walla bokk ci asaman Afrig séddoo. Africans moo leen di saytu, te dañu leen di samp ci li gox bi soxla ak ñi ñu jublu. Kon mën nañu leen a samp ci réewi Afrig ak ci réew yu bitim Afrig. Kër aada yi dañuy def jëf yii ci internet walla ci bérab bi :",
+    "activite_rayonnement": "Fésal aada Afrig ak askanu Afrig",
+    "activite_reseautage": "Lëkkaloo ci biir réew yi, diggante xeet yi, añs.",
+    "activite_alliances": "Teral mbokk diggante xeet yi",
+    "activite_artistes": "Yëkkati artist yiy wone aada yi ñu jublu",
+    "activite_langues": "Dëgëral xam-xamu xale yi walla mag ñi ci làkki Afrig walla askanu Afrig",
+    "activite_pratiques": "Yëkkati jëf yu baax yu jóge Afrig ci mbir yu mag yi (wér-gi-dund, njiitu réew, njàng, añs.)."
+  },
+  "inscription": {
+    "titre": "Binduwaal ci porogaraam bi",
+    "erreur_nom_prenom": "Sant ak tur war nañu.",
+    "erreur_champs": "Bindal réew bi, fi nga dëkk ak sa tur ci liggéey.",
+    "nom": "Sant",
+    "prenom": "Tur",
+    "selectionnez_territoire": "Tànnal benn réew",
+    "lieu_residence": "Fi nga dëkk",
+    "lieu_residence_placeholder": "Dëkk, gox…",
+    "titre_placeholder": "Liggéey, mecc, tur ci liggéey…",
+    "confirmer": "Dëggalal bindu bi"
+  },
+  "detail": {
+    "equipe": "Ekip",
+    "a_venir": "{compte} xew-xew ci kanam | {compte} xew-xew ci kanam",
+    "titre_page": "{nom} : Africa-culture · AfricanS",
+    "titre_page_defaut": "Kër aada : Africa-culture · AfricanS",
+    "meta_description": "{nom} : amul benn xew-xew bu ñu waajal. | {nom} : {n} xew-xew bu ñu waajal. | {nom} : {n} xew-xew yu ñu waajal.",
+    "meta_description_defaut": "Kër aada bu Afrig ak askanu Afrig",
+    "centre_culturel": "Kër aada",
+    "centre": "Kër",
+    "s_inscrire_centre": "Binduwaal ci kër gii",
+    "introuvable": "Gisuñu kër gi",
+    "retour_liste": "Dellu ci lim bi",
+    "inscription_fermee": "Bindu ci kër gi ubbiwul ba leegi.",
+    "inscription_fermee_texte": "Dencuñu li nga tànn. Bala boobu, mën nga bindu ci bépp porogaraam ci kayitam.",
+    "programmation": "Porogaraam",
+    "aucune_programmation": "Amagul benn porogaraam",
+    "localisation": "Fu mu nekk",
+    "adresse_non_renseignee": "Biñuñu adrees bi",
+    "voir_carte": "Xoolal ko ci kaart bi"
+  },
+  "programmation": {
+    "lieu_non_precise": "Wàxuñu bérab bi",
+    "introuvable": "Gisuñu porogaraam bi",
+    "introuvable_texte": "Porogaraam bii amul walla dañu ko far.",
+    "retour_centre": "Dellu ci kër gi",
+    "infos_pratiques": "Xibaar yu am njariñ",
+    "dates": "Taariix",
+    "horaire": "Waxtu",
+    "type": "Xeet",
+    "lien_participation": "Lëkkalekaayu bokk",
+    "tous_centres": "Kër yépp",
+    "inscription": "Bindu",
+    "places_restantes": "{nombre} palaas des na ci {total} | {nombre} palaas des na ci {total} | {nombre} palaas des nañu ci {total}",
+    "annuler_inscription": "Neenal sama bindu",
+    "complet": "Fees na",
+    "connectez_vous": "Duggal ngir bindu ci porogaraam bii.",
+    "le_centre": "Kër gi",
+    "voir_programmation": "Xoolal porogaraamam",
+    "inscription_annulee": "Sa bindu neenal nañu ko.",
+    "inscription_confirmee": "Bindu bi dëggal nañu ko. Ba beneen yoon !",
+    "inscription_impossible": "Mënuñu la bindu (porogaraam bi fees na walla njuumte am na).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Porogaraam – AfricanS",
+    "meta_description_defaut": "Leeral ci porogaraamu aada bi"
+  }
+}

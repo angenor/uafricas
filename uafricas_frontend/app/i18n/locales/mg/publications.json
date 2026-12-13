@@ -1,0 +1,87 @@
+{
+  "anonyme": "Tsy fantatra anarana",
+  "africanite": {
+    "erreur_reseau": "Hadisoana amin'ny tambajotra",
+    "publication_impossible": "Tsy afaka mamoaka"
+  },
+  "composeur": {
+    "label": "Hizara zavatra",
+    "placeholder": "Hizara zavatra androany…"
+  },
+  "contribution": {
+    "prejuge": "Fitsarana an-tendrony",
+    "realite": "Zava-misy",
+    "objectif": "Tanjona",
+    "urgence": "Maika: {valeur}",
+    "gravite": "Hamafiny: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "Tsy misy fivoriana misokatra | fivoriana misokatra {n} | fivoriana misokatra {n}",
+    "suivre": "Hanaraka ny live",
+    "action": "mitarika efitrano mivantana"
+  },
+  "partage": {
+    "a_partage": "nizara {objet}",
+    "a_partage_publication": "nizara famoahana",
+    "a_partage_profil": "nizara mombamomba",
+    "a_partage_territoire": "nizara faritra",
+    "a_partage_video": "nizara horonan-tsary",
+    "decouvrir": "Hijery",
+    "badge_profil": "Mombamomba",
+    "badge_biblio": "Tranomboky"
+  },
+  "element": {
+    "secteur": {
+      "label": "Sehatra",
+      "article": "sehatra misy fahafahana",
+      "pied": "Sehatra misy fahafahana"
+    },
+    "recette": {
+      "label": "Fomba fahandro",
+      "article": "fomba fahandro",
+      "pied": "Fomba fahandro sakafo"
+    },
+    "site": {
+      "label": "Toerana",
+      "article": "toerana fizahan-tany",
+      "pied": "Toerana fizahan-tany"
+    },
+    "personnalite": {
+      "label": "Olo-malaza",
+      "article": "olo-malaza",
+      "pied": "Olo-malaza fanta-daza"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "nizara fantsona fahitalavitra",
+      "badge": "Fantsona"
+    },
+    "station_radio": {
+      "verbe": "nizara onjam-peo",
+      "badge": "Onjam-peo"
+    },
+    "emission_tele": {
+      "verbe": "nizara fandaharana amin'ny fahitalavitra",
+      "badge": "Fandaharana TV"
+    },
+    "emission_radio": {
+      "verbe": "nizara fandaharana amin'ny onjam-peo",
+      "badge": "Fandaharana radio"
+    },
+    "episode_tele": {
+      "verbe": "nizara fizarana amin'ny fahitalavitra",
+      "badge": "Fizarana TV"
+    },
+    "episode_radio": {
+      "verbe": "nizara fizarana amin'ny onjam-peo",
+      "badge": "Fizarana radio"
+    }
+  },
+  "territoire": {
+    "capitale": "Renivohitra:",
+    "decouvrir": "Hijery ny faritra",
+    "voir_fiche": "Hijery ny taratasy"
+  }
+}

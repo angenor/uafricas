@@ -7,7 +7,8 @@ import { messageErreurJeu } from '~/composables/useJeu'
 import type { ConcoursPublicAPI } from '~/composables/useConcours'
 
 definePageMeta({ layout: false })
-useHead({ title: 'Concours | Activités | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('jeu.titre_page', { titre: t('jeu.concours_liste.titre') }) })
 
 const { lister } = useConcours()
 
@@ -26,7 +27,7 @@ onMounted(async () => {
     termines.value = b?.elements ?? []
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Les concours n\'ont pas pu être chargés.')
+    erreur.value = messageErreurJeu(e, t('jeu.concours_liste.echec'))
   }
   finally {
     chargement.value = false
@@ -37,7 +38,7 @@ onMounted(async () => {
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Concours' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: t('jeu.concours_liste.titre') }]" />
     </template>
 
     <template #rail>
@@ -50,7 +51,7 @@ onMounted(async () => {
     <div class="flex flex-col gap-10 pb-24">
       <JeuEnTeteJeu
         sur-titre="Concours de la communauté"
-        titre="Concours"
+        :titre="t('jeu.concours_liste.titre')"
         accroche="Votre plus belle photo contre celles des autres : la communauté désigne le podium."
         :images="['/medias-jeu/culture/kente.jpg', '/medias-jeu/culture/marche-poisson-soumbedioune.jpg']"
         :regles="['Déposer', 'Voter à l\'aveugle', 'Monter sur le podium']"
@@ -80,7 +81,7 @@ onMounted(async () => {
         <section class="flex flex-col gap-4">
           <h2 class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
             <span v-if="enCours.length" class="size-2.5 rounded-full bg-af-live" aria-hidden="true" />
-            En jeu maintenant
+            {{ t('jeu.concours_liste.en_cours') }}
           </h2>
           <JeuEtatVide v-if="!enCours.length" titre="Aucun concours ouvert pour l'instant." texte="Le prochain arrive bientôt. Revoyez les podiums en attendant.">
             <JeuBoutonJeu variante="contour" icone="fa-solid fa-gamepad" vers="/activites">Autres jeux</JeuBoutonJeu>
@@ -92,7 +93,7 @@ onMounted(async () => {
 
         <section v-if="termines.length" class="flex flex-col gap-4">
           <h2 class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
-            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> Les podiums
+            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> {{ t('jeu.concours_liste.termines') }}
           </h2>
           <div class="grid gap-4 sm:grid-cols-2">
             <JeuCarteConcours v-for="c in termines" :key="c.id" :concours="c" />

@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Ku binciki ɗakunan karatunmu na intanet da na mutane na Afirka",
+    "accroche": "Ku binciki ɗakunan karatunmu na intanet da na mutane na Afirka",
+    "explorer": "Bincika →",
+    "numerique": {
+      "alt": "Ɗakin karatu na intanet",
+      "badge": "Na intanet",
+      "titre": "Ɗakin Karatu na Intanet",
+      "texte": "Ku sami dubban littattafai, maƙaloli da takardun Afirka. Al'adunku na gado a kusa da hannunku.",
+      "tag_ebooks": "Littattafan intanet",
+      "tag_documents": "Takardu"
+    },
+    "humaine": {
+      "alt": "Ɗakin karatu na mutane",
+      "badge": "Na mutane",
+      "titre": "Ɗakunan Karatu na Mutane",
+      "texte": "Ku haɗu da mutane-littattafai ku raba labarai masu rai. Ƙwarewar ɗan adam a tsakiyar ilimi.",
+      "tag_temoignages": "Shaidu",
+      "tag_partages": "Rabawa"
+    },
+    "stats": {
+      "documents": "Takardun da ake da su",
+      "personnes_livres": "Mutane-Littattafai",
+      "territoires": "Yankunan da ke ciki",
+      "contenu": "Abubuwan Afirka"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Ɗakin karatu na intanet | AfricanS",
+    "meta_description": "Ku sami dubban littattafai da takardun Afirka.",
+    "sous_titre": "Duk ilimi game da Afirka, a kusa da hannunku",
+    "aide": "Mene ne Librafrica?",
+    "deposer": "Ɗora takarda",
+    "rechercher_sr": "Bincika takarda",
+    "recherche_placeholder": "Take, marubuci, kalmar bincike…",
+    "cliquer_consulter": "Danna don dubawa",
+    "lecture_seule": "Karatu kawai",
+    "telechargeable": "Ana iya saukewa",
+    "aucun_document": "Ba a sami takarda ba",
+    "aucun_document_aide": "Ku gwada wata kalmar bincike ko wani nau'in takarda.",
+    "contribuer_titre": "Ba da gudummawa",
+    "contribuer_texte": "Kundin bincike, digirin digirgir, rahoto, nazari ko wallafa: ku ɗora ayyukanku don mutane da yawa su same su.",
+    "erreur_creation": "Kuskure yayin ƙirƙirar takardar."
+  },
+  "types_document": {
+    "livre": "Littafi",
+    "article_revue": "Maƙalar mujalla",
+    "rapport": "Rahoto",
+    "roman": "Littafin labari",
+    "these": "Kundin digirin digirgir",
+    "memoire": "Kundin bincike",
+    "autre": "Wani"
+  },
+  "rapports": {
+    "auteur": "Marubuci",
+    "co_auteur": "Abokin rubutu",
+    "aucun": "Babu"
+  },
+  "depot": {
+    "titre": "Ɗora takarda",
+    "sous_titre": "Mataki {n} cikin {total}: {etape}",
+    "etapes_aria": "Matakan ɗorawa",
+    "utilisateur": "Mai amfani",
+    "etapes": {
+      "document": "Takardar",
+      "classement": "Rarrabawa",
+      "auteur": "Marubucin"
+    },
+    "champs": {
+      "titre": "Taken takardar *",
+      "titre_placeholder": "Shigar da take",
+      "description": "Bayani *",
+      "description_placeholder": "Ku bayyana abin da takardar ta ƙunsa",
+      "pdf": "Takardar PDF *",
+      "televerser": "Danna don ɗorawa",
+      "couverture": "Hoton bango",
+      "facultative": "Na zaɓi",
+      "type": "Nau'in takarda *",
+      "type_choisir": "Zaɓi nau'i",
+      "acces": "Samun dama *",
+      "acces_choisir": "Zaɓi nau'in samun dama",
+      "date": "Kwanan watan wallafa *",
+      "auteur": "Bayani game da marubuci *",
+      "auteur_placeholder": "Tarihin rayuwa da bayani game da marubuci",
+      "rapport": "Alaƙarku da takardar",
+      "rapport_choisir": "Zaɓi alaƙarku",
+      "consentement": "Ni {nom}, na yarda a yaɗa wannan wallafa."
+    },
+    "manques": {
+      "titre": "Ana buƙatar taken takardar.",
+      "description": "Ana buƙatar bayani.",
+      "pdf": "Ana buƙatar takardar PDF.",
+      "type": "Zaɓi nau'in takarda.",
+      "acces": "Zaɓi nau'in samun dama.",
+      "date": "Ana buƙatar kwanan watan wallafa.",
+      "auteur": "Ana buƙatar bayani game da marubuci.",
+      "consentement": "Dole ku yarda a yaɗa wannan wallafa."
+    },
+    "envoi_en_cours": "Ana aikawa…",
+    "deposer": "Ɗora"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Ɗakunan karatu na mutane | AfricanS",
+    "meta_description": "Ku gano mutane-littattafai ku raba labarai masu rai.",
+    "sous_titre": "Haɗuwa da masu riƙe da tarihin nahiyar",
+    "aide": "Mene ne Humantech?",
+    "devenir": "Zama ɗakin karatu na mutum",
+    "statut": {
+      "en_attente_titre": "Ana duba buƙatarku",
+      "en_attente_texte": "An aika ranar {date}, mai gudanarwa zai duba ta nan ba da daɗewa ba.",
+      "valide_titre": "Ku ɗakin karatu ne na mutum",
+      "valide_texte": "An amince da rajistarku. Ana ganin bayanan martabarku a jerin da ke ƙasa.",
+      "rejete_titre": "Ba a karɓi buƙatarku ba",
+      "rejete_texte": "Kuna iya sake aika sabuwar buƙata."
+    },
+    "rechercher_sr": "Bincika mutum mai ilimi",
+    "recherche_placeholder": "Suna, fanni, kalmar bincike…",
+    "voir_profil": "Duba bayanan martaba",
+    "aucune": "Ba a sami ɗakin karatu na mutum ba",
+    "aucune_aide": "Ku gwada wata kalmar bincike ko wani fanni.",
+    "transmettre_titre": "Isar da ilimi",
+    "transmettre_texte": "Dattijo, maroƙi, ƙwararre, shaidar tarihi: ku gabatar da abin da kuke son isarwa ku shiga rumbun masu ilimi.",
+    "inscription": {
+      "sous_titre": "Mai gudanarwa zai duba buƙatarku.",
+      "connexion": "Ku shiga don gabatar da buƙatarku.",
+      "fonction": "Muƙami / Sana'a",
+      "fonction_placeholder": "Misali: maroƙi kuma mai ba da labari, masanin al'adu, malami…",
+      "territoire": "Yankin asali",
+      "territoire_choisir": "Zaɓi yanki",
+      "biographie": "Tarihin rayuwa",
+      "biographie_placeholder": "Ku bayyana hanyar rayuwarku, iliminku da abin da kuke son rabawa…",
+      "biographie_aide": "Haruffa {n} / {min} a ƙalla",
+      "specialites": "Fannoni",
+      "en_cours": "Ana rajista…",
+      "valider": "Tabbatar da rajistata",
+      "erreur": "Kuskure yayin rajista."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Ba na so",
+    "recommander": "Ba da shawara",
+    "recommande": "An ba da shawara",
+    "connexion": "Ku shiga don nuna so, yin sharhi ko ba da shawarar wannan ɗakin karatu na mutum.",
+    "recommandations": "Shawarwari ({n})",
+    "commentaires": "Sharhi ({n})",
+    "commentaire_placeholder": "Ku raba abin da kuka gani tare da wannan ɗakin karatu na mutum…",
+    "aucun_commentaire": "Babu sharhi a yanzu.",
+    "recommander_nom": "Ba da shawarar {nom}",
+    "temoignage_aide": "Ƙara shaida (na zaɓi) don goyon bayan shawararku.",
+    "temoignage_placeholder": "Misali: Haɗuwa mai muhimmanci, shawarwari masu amfani…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "objectif_titre": "Manufarmu",
+    "compris": "Na fahimta",
+    "humantech": {
+      "intro": "A Afirka, ana cewa dattijon da ya mutu ɗakin karatu ne da ya ƙone. {marque} yana haɗa masu riƙe da ilimi: dattawa, maroƙa, ƙwararru, shaidun tarihi, da masu son koyo. A nan, ba a ara littattafai: ana {ecoute}, ana tattara abubuwan da suka gani a rayuwa, ana kuma kiyaye tarihin nahiyar da na 'yan ƙasashen waje.",
+      "ecoute": "sauraron mutane",
+      "objectif": "Kiyaye al'adun gado masu rai na Afirka, isar da ilimi da abubuwan da aka gani kai tsaye, da ba masu riƙe da wannan tarihi cikakken matsayinsu.",
+      "fonctionnalites": {
+        "devenir_titre": "Zama ɗakin karatu na mutum",
+        "devenir_texte": "Ku ƙirƙiri bayanan martabarku ku gabatar da fannoni da abubuwan da kuke son isarwa.",
+        "profils_titre": "Duba bayanan martaba",
+        "profils_texte": "Ku duba tarihin rayuwa, fannoni da ɓangarorin masu ilimi namu.",
+        "rechercher_titre": "Bincika mutum mai ilimi",
+        "rechercher_texte": "Ku nemo mutumin da ya dace ta hanyar bincike da matatai bisa fanni.",
+        "reagir_titre": "Mayar da martani da ba da shawara",
+        "reagir_texte": "Ku nuna so, ku yi sharhi ku kuma ba da shawarar masu ilimin da iliminsu ya burge ku."
+      },
+      "outils": {
+        "repertoire": "Rumbun masu ilimi",
+        "recherche": "Bincike bisa fanni",
+        "reactions": "Martani da shawarwari"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} yana tattara ayyukan da ke ciyar da ilimi game da Afirka gaba: kundayen bincike, na digirin digirgir, nazarce-nazarce, rahotanni da wallafe-wallafe. Manufar mai sauƙi ce: a sa waɗannan albarkatun su zama {faciles}, domin binciken Afirka da game da Afirka ya amfani mutane da yawa.",
+      "faciles": "masu sauƙin samu, karantawa da saukewa",
+      "objectif": "Faɗaɗa samun ilimi, ɗaukaka binciken Afirka da game da Afirka, da yaɗa muhimman ilimi da ayyukan tunani sosai.",
+      "fonctionnalites": {
+        "publier_titre": "Wallafa ayyukanku",
+        "publier_texte": "Ku ɗora kundayen bincike, na digirin digirgir, rahotanni, nazarce-nazarce da maƙaloli tare da bayani game da marubuci.",
+        "lire_titre": "Karanta ta intanet",
+        "lire_texte": "Ku duba takardu kai tsaye daga burauzarku, ba tare da girka komai ba.",
+        "rechercher_titre": "Bincike cikin sauƙi",
+        "rechercher_texte": "Ku nemo albarkatun da ya dace ta hanyar bincike bisa take da matatar nau'in takarda.",
+        "telecharger_titre": "Sauke",
+        "telecharger_texte": "Ku sauke fayiloli idan marubucin ya yarda."
+      },
+      "outils": {
+        "bibliotheque": "Ɗakin karatu na intanet",
+        "moteur": "Injin bincike",
+        "lecture": "Karatu ta intanet",
+        "telechargement": "Saukewa mai tsaro",
+        "gestion": "Sarrafa takardu"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Kuskuren hanyar sadarwa",
+    "chargement_livres": "Kuskure yayin lodawar littattafai",
+    "livre_introuvable": "Ba a sami littafin ba",
+    "creation_livre": "Kuskure yayin ƙirƙirar littafin",
+    "chargement_biblios": "Kuskure yayin lodawar ɗakunan karatu na mutane",
+    "biblio_introuvable": "Ba a sami ɗakin karatu na mutum ba",
+    "inscription": "Kuskure yayin rajista",
+    "authentification": "Ana buƙatar shiga",
+    "chargement_specialites": "Kuskure yayin lodawar fannoni",
+    "generique": "Kuskure"
+  }
+}

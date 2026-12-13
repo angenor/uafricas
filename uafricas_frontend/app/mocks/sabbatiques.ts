@@ -285,31 +285,6 @@ export const rechercherSabbatiques = (filtres: Partial<FiltresSabbatique>): Prog
   })
 }
 
-// Formatage de date
-export const formatDateSabbatique = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatDateCourteSabbatique = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatHeureSabbatique = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit'
-  }).format(new Date(date))
-}
-
 export const getDureeLabel = (duree: DureeProgramme): string => {
   const found = DUREES.find(d => d.value === duree)
   return found ? found.label : duree

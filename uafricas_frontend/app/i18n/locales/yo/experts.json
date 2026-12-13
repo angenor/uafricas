@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Àkójọ àwọn ìmọ̀ amòye ọmọ Áfíríkà àti àwọn ìran Áfíríkà",
+    "aide": "Kí ni Diapertise ?",
+    "reinitialiser_filtres": "Tún àwọn àṣẹ́ ṣe",
+    "voir_profil": "Wo pírófáìlì",
+    "contacter": "Kàn sí",
+    "annees_experience": "Ọdún {n} ìrírí | Ọdún {n} ìrírí | Ọdún {n} ìrírí",
+    "toutes_specialites": "Gbogbo àwọn àkànṣe ìmọ̀",
+    "tous_territoires": "Gbogbo agbègbè",
+    "specialite": "Àkànṣe ìmọ̀",
+    "situation_professionnelle": "Ipò iṣẹ́",
+    "peu_importe": "Èyíkéyìí"
+  },
+  "index": {
+    "titre_page": "Diapertise : àkójọ àwọn ìmọ̀ amòye ọmọ Áfíríkà | AfricanS",
+    "description_page": "Ẹ wá àwọn amòye ọmọ Áfíríkà àti ìran Áfíríkà tó dára jù lọ ní gbogbo ẹ̀ka",
+    "faire_connaitre": "Ẹ jẹ́ kí wọ́n mọ ìmọ̀ mi",
+    "rechercher_expert": "Wá amòye kan",
+    "recherche_placeholder": "Orúkọ, ẹ̀ka, ọ̀rọ̀ pàtàkì…",
+    "sur_mesure": "Bí ẹ ṣe fẹ́",
+    "total": "Kò sí amòye | Amòye {n} | Amòye {n}",
+    "trier_par": "Tò gẹ́gẹ́ bí",
+    "tri": {
+      "recent": "Àwọn tuntun jù lọ",
+      "experience": "Àwọn tó ní ìrírí jù lọ",
+      "rating": "Àwọn tí a gbóríyìn fún jù lọ"
+    },
+    "page_precedente": "Ojú-ìwé tó ṣáájú",
+    "page_suivante": "Ojú-ìwé tó kàn",
+    "aucun_titre": "A kò rí amòye kankan",
+    "aucun_texte": "Ẹ gbìyànjú láti yí àwọn àṣàyàn ìwádìí yín padà tàbí ẹ ṣàwárí àwọn ẹ̀ka ìmọ̀ mìíràn."
+  },
+  "categories": {
+    "tout": "Gbogbo",
+    "agriculture": "Iṣẹ́ àgbẹ̀",
+    "informatique": "Ìmọ̀ kọ̀ǹpútà",
+    "electronique": "Ẹ̀rọ ẹ̀lẹ́tíróníìkì",
+    "immobilier": "Ilé àti ilẹ̀",
+    "mecanique": "Ìmọ̀ ẹ̀rọ",
+    "sante": "Ìlera",
+    "education": "Ẹ̀kọ́",
+    "finance": "Ètò ìnáwó"
+  },
+  "profils": {
+    "tous": "Gbogbo pírófáìlì",
+    "recherche_emploi": "Ń wá iṣẹ́",
+    "en_emploi": "Ní iṣẹ́",
+    "consultance": "Olùdámọ̀ràn",
+    "volontariat_expertise": "Iṣẹ́ àfínnúfíndọ̀ṣe (pínpín ìmọ̀)",
+    "recherche_nouvelles_opportunites": "Ní iṣẹ́ ṣùgbọ́n ń wá àǹfààní tuntun"
+  },
+  "objectifs": {
+    "reseautage": "Ìbáṣepọ̀",
+    "consultance": "Ìdámọ̀ràn",
+    "recherche_emploi": "Wíwá iṣẹ́",
+    "offre_services_court_terme": "Iṣẹ́ fún àkókò kúkúrú",
+    "travail_vacances": "Iṣẹ́ ìsinmi (Sabbafrica)",
+    "volontariat": "Iṣẹ́ àfínnúfíndọ̀ṣe",
+    "benevolat": "Iṣẹ́ ọ̀fẹ́"
+  },
+  "carte_fil": {
+    "rejoint": "Darapọ̀ {quand}",
+    "bandeau": "Ìmọ̀ amòye tuntun wà lórí Diapertise",
+    "action": "fi ìmọ̀ rẹ̀ sílẹ̀ fún ìlò"
+  },
+  "carte": {
+    "expert_defaut": "Amòye",
+    "photo_de": "Fọ́tò {nom}"
+  },
+  "decouverte": {
+    "intro": "Káàkiri àgbáyé, àwọn ọmọ Áfíríkà, lórí ilẹ̀ ńlá náà àti ní àwọn ilẹ̀ òkèèrè, ní àwọn ọgbọ́n iṣẹ́ tó ṣe iyebíye. {marque} kó wọn jọ sí ibì kan ṣoṣo láti jẹ́ kí wọ́n {visibles}, fún ìdàgbàsókè ilẹ̀ ńlá náà.",
+    "intro_visibles": "hàn kedere, kí ó sì rọrùn láti pè wọ́n",
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbí",
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif_texte": "Láti kó ọrọ̀ ẹ̀bùn àwọn ọmọ Áfíríkà ní òkèèrè jọ, láti fún àwọn ọgbọ́n ìmọ̀ ẹ̀rọ, sáyẹ́ǹsì àti ìṣàkóso lókun ní Áfíríkà, àti láti jẹ́ kí ìmọ̀ àti àwọn ìṣe rere tàn kálẹ̀.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Àkójọ kárí ayé",
+        "texte": "Ẹ ṣàwárí àwọn amòye àti àwọn akọ́ṣẹ́mọṣẹ́ ọmọ Áfíríkà àti ìran Áfíríkà, ibikíbi tí wọ́n bá wà."
+      },
+      "recherche": {
+        "titre": "Ìwádìí bí ẹ ṣe fẹ́",
+        "texte": "Ẹ ṣẹ́ gẹ́gẹ́ bí ẹ̀ka, agbègbè tàbí ipò iṣẹ́, kí ẹ sì ṣe àtúnṣe gẹ́gẹ́ bí àwọn àṣàyàn yín."
+      },
+      "contact": {
+        "titre": "Ìbáṣepọ̀ tààrà",
+        "texte": "Ẹ wo ìwé àlàyé amòye kan, kí ẹ sì kàn sí i ní tààrà."
+      },
+      "proposer": {
+        "titre": "Ẹ dábàá ìmọ̀ yín",
+        "texte": "Ẹ fi ìbéèrè àti CV yín ránṣẹ́ láti darapọ̀ mọ́ àkójọ àwọn amòye."
+      }
+    },
+    "outils": {
+      "base": "Ibi ìpamọ́ dátà àwọn amòye",
+      "multicritere": "Ìwádìí oníṣẹ̀ṣẹ̀ àṣàyàn",
+      "fiches": "Àwọn ìwé àlàyé kíkún",
+      "candidature": "Ìbéèrè lórí ayélujára",
+      "notation": "Ìdíwọ̀n & àwọn ìdámọ̀ràn"
+    }
+  },
+  "filtres": {
+    "titre": "Àwọn àṣẹ́",
+    "zone": {
+      "tout": "Kárí ayé",
+      "afrique": "Áfíríkà",
+      "hors_afrique": "Lẹ́yìn Áfíríkà"
+    },
+    "tous_territoires_afrique": "Gbogbo agbègbè Áfíríkà",
+    "tous_territoires_hors_afrique": "Gbogbo agbègbè lẹ́yìn Áfíríkà",
+    "zone_titre": "Ẹkùn",
+    "situation": "Ipò"
+  },
+  "hero": {
+    "titre": "Ẹ kó ìmọ̀ gíga jọ",
+    "sous_titre": "Ẹ bá àwọn amòye ọmọ Áfíríkà àti ìran Áfíríkà tó dára jù lọ ní ìbáṣepọ̀",
+    "texte": "Láti gbé ìmọ̀ ọmọ Áfíríkà àti ìran Áfíríkà ga ní ibì kan ṣoṣo, àti láti gba àwọn ilé iṣẹ́ ní Áfíríkà níyànjú láti lo àwọn ohun èlò tó yẹ lórí ilẹ̀ ńlá náà àti ní òkèèrè.",
+    "en_savoir_plus": "Mọ̀ síi nípa Diapertise",
+    "recherche_placeholder": "Wá amòye kan, ọgbọ́n kan…",
+    "stat_experts": "Àwọn amòye",
+    "stat_domaines": "Àwọn ẹ̀ka",
+    "stat_territoires": "Àwọn agbègbè"
+  },
+  "notation": {
+    "erreur": "A kò lè fipamọ́ ìdíwọ̀n náà",
+    "titre": "Ìdíwọ̀n",
+    "moyenne": "{note}/5",
+    "avis": "Kò sí èrò | Èrò {n} | Èrò {n}",
+    "votre_note": "Ìdíwọ̀n yín",
+    "notez": "Ẹ díwọ̀n amòye yìí",
+    "donner_note": "Fún un ní {n} nínú 5",
+    "connexion": "Ẹ wọlé láti díwọ̀n amòye yìí."
+  },
+  "sur_mesure": {
+    "titre": "Wá amòye bí ẹ ṣe fẹ́",
+    "sous_titre": "Ẹ ṣe àtúnṣe àwọn àṣàyàn yín ní ìgbésẹ̀ kọ̀ọ̀kan láti rí pírófáìlì tó yẹ",
+    "compteur": "Amòye {nombre} bá àwọn àṣàyàn yín mu | Amòye {nombre} bá àwọn àṣàyàn yín mu | Àwọn amòye {nombre} bá àwọn àṣàyàn yín mu",
+    "domaine": {
+      "titre": "Ẹ̀ka ìmọ̀",
+      "sous_titre": "Ní ẹ̀ka wo ni ẹ ti ń wá amòye?"
+    },
+    "territoire": {
+      "sous_titre": "Ní agbègbè wo ni ẹ fẹ́ rí amòye yìí?"
+    },
+    "situation": {
+      "sous_titre": "Irú àkókò wíwà wo ni ẹ ń wá?"
+    },
+    "recherche": {
+      "titre": "Ọ̀rọ̀ pàtàkì (Àṣàyàn)",
+      "sous_titre": "Ọgbọ́n kan pàtó, orúkọ kan, ẹ̀ka kan…",
+      "placeholder": "Àpẹẹrẹ : agbára oòrùn, òfin òwò…"
+    },
+    "aucun": "Kò sí",
+    "rechercher_territoire": "Wá agbègbè kan…",
+    "aucun_territoire": "Kò sí agbègbè tó bá « {terme} » mu.",
+    "passer": "Fò ó",
+    "reinitialiser_criteres": "Tún àwọn àṣàyàn ṣe",
+    "voir_resultats": "Wo àbájáde {n} | Wo àbájáde {n} | Wo àwọn àbájáde {n}",
+    "voir_tous": "Wo gbogbo àwọn amòye"
+  },
+  "presentation": {
+    "sous_titre": "Àwọn ẹ̀bùn ọmọ Áfíríkà, tí a kó jọ, tó sì rọrùn láti pè",
+    "compris": "Ó yé mi"
+  },
+  "devenir": {
+    "titre": "Mú ìmọ̀ mi wá",
+    "titre_page": "Mú ìmọ̀ mi wá | AfricanS",
+    "sous_titre": "Ẹ parí pírófáìlì yín, kí ẹ sì ṣàlàyé ìmọ̀ yín. Alábòójútó kan yóò ṣàyẹ̀wò ìbéèrè yín kí ó tó di títẹ̀ jáde.",
+    "ma_candidature": "Ìbéèrè mi",
+    "etape_sur": "Ìgbésẹ̀ {n} nínú {total}",
+    "succes": {
+      "titre": "A ti fi ìbéèrè ránṣẹ́",
+      "texte": "Alábòójútó kan yóò ṣàyẹ̀wò rẹ̀. A ó fi ìpinnu náà tó yín létí."
+    },
+    "voir_expertises": "Wo àwọn ìmọ̀ amòye",
+    "mon_profil": "Pírófáìlì mi",
+    "active": {
+      "deja_expert": "Ẹ ti jẹ́ amòye tẹ́lẹ̀",
+      "en_examen": "Ìbéèrè ń lọ lọ́wọ́ ìṣàyẹ̀wò",
+      "publiee": "Ìmọ̀ yín ti wà nínú àkójọ náà.",
+      "a_examiner": "Alábòójútó kan ṣì ní láti ṣàyẹ̀wò rẹ̀. A ó fi ìpinnu náà tó yín létí."
+    },
+    "refusee": {
+      "titre": "A kọ ìbéèrè yín tó ṣáájú sílẹ̀.",
+      "texte": "Ẹ lè ṣàtúnṣe rẹ̀, kí ẹ sì tún fi ránṣẹ́."
+    },
+    "etapes_aria": "Àwọn ìgbésẹ̀ ìbéèrè",
+    "changer_photo": "Yí fọ́tò padà",
+    "photo_aide": "JPEG tàbí PNG, ìrísí onígun mẹ́rin dọ́gba ni a gbà níyànjú.",
+    "champs": {
+      "fonction": "Iṣẹ́ *",
+      "fonction_placeholder": "Àpẹẹrẹ : onímọ̀ ẹ̀rọ sọ́fítíwọ̀, dókítà, onímọ̀ ọ̀gbìn…",
+      "territoire": "Agbègbè ibùgbé *",
+      "domaine": "Ẹ̀ka ìmọ̀ *",
+      "domaine_autre": "Ẹ ṣàlàyé ẹ̀ka yín *",
+      "domaine_autre_placeholder": "Ẹ̀ka ìmọ̀ yín",
+      "specialites": "Àwọn àkànṣe ìmọ̀ (Àṣàyàn)",
+      "specialites_aide": "Àwọn ẹ̀ka kékeré tàbí ọgbọ́n pàtó. Mẹ́ẹ̀ẹ́dógún ló pọ̀ jù.",
+      "specialites_placeholder": "Àpẹẹrẹ : ìdàgbàsókè wẹ́ẹ̀bù, ìmọ̀ ọkàn…",
+      "biographie": "Ìtàn ìgbésí ayé *",
+      "biographie_placeholder": "Ìrìnàjò yín, ohun tí ẹ mọ̀ ọ́n ṣe, ohun tí ẹ fẹ́ fi kọ́ni.",
+      "biographie_aide": "Láàárín àmì-ọ̀rọ̀ 10 sí 5 000.",
+      "annees": "Ọdún ìrírí *",
+      "situations": "Ipò iṣẹ́ *",
+      "objectifs": "Àwọn àfojúsùn lọ́wọ́lọ́wọ́ (Àṣàyàn)",
+      "realisations": "Àwọn àṣeyọrí (Àṣàyàn)",
+      "realisations_placeholder": "Àṣeyọrí pàtàkì kan",
+      "portfolio": "Pọ́tifólíò / ojú-ìwé wẹ́ẹ̀bù (Àṣàyàn)",
+      "linkedin": "Pírófáìlì LinkedIn (Àṣàyàn)",
+      "cv": "CV (Àṣàyàn, PDF)",
+      "choisir_fichier": "Yan fáìlì kan",
+      "aucun_fichier": "A kò yan fáìlì kankan",
+      "cv_aide": "PDF nìkan, 10 MB ló pọ̀ jù."
+    },
+    "retirer": "Yọ {nom} kúrò",
+    "retirer_realisation": "Yọ àṣeyọrí {n} kúrò",
+    "envoi_en_cours": "Ń fi ránṣẹ́…",
+    "soumettre": "Fi ìbéèrè mi ránṣẹ́",
+    "progression": "Ìtẹ̀síwájú",
+    "bon_a_savoir": {
+      "titre": "Ó dára láti mọ̀",
+      "examen": "Alábòójútó kan ń ṣàyẹ̀wò ìbéèrè yín kí ó tó di títẹ̀ jáde.",
+      "profil": "Iṣẹ́, agbègbè àti fọ́tò náà tún ń ṣàtúnṣe pírófáìlì yín.",
+      "saisie": "Ohun tí ẹ kọ kò ní wà mọ́ tí ẹ bá kúrò ní ojú-ìwé yìí."
+    },
+    "etapes": {
+      "profil": "Pírófáìlì mi",
+      "expertise": "Ìmọ̀ mi",
+      "parcours": "Ìrìnàjò mi",
+      "references": "Àwọn ẹ̀rí mi"
+    },
+    "erreurs": {
+      "cv_pdf": "CV gbọ́dọ̀ jẹ́ fáìlì PDF.",
+      "cv_taille": "CV kò gbọ́dọ̀ ju 10 MB lọ.",
+      "fonction": "Iṣẹ́ yín jẹ́ dandan.",
+      "territoire": "Ẹ yan agbègbè ibùgbé yín.",
+      "domaine": "Ẹ yan ẹ̀ka ìmọ̀ kan.",
+      "domaine_autre": "Ẹ ṣàlàyé ẹ̀ka ìmọ̀ yín.",
+      "domaine_autre_longueur": "Àlàyé náà kò gbọ́dọ̀ ju àmì-ọ̀rọ̀ 120 lọ.",
+      "biographie_courte": "Ìtàn ìgbésí ayé gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
+      "biographie_longue": "Ìtàn ìgbésí ayé kò gbọ́dọ̀ ju àmì-ọ̀rọ̀ 5000 lọ.",
+      "annees": "Iye ọdún gbọ́dọ̀ jẹ́ nọ́ńbà rere.",
+      "situations": "Ẹ yan ó kéré tán ipò iṣẹ́ kan.",
+      "portfolio": "Lìǹkì náà gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú http:// tàbí https://",
+      "linkedin": "Ẹ kọ URL LinkedIn tó tọ́ (https://www.linkedin.com/…).",
+      "corriger": "Ẹ jọ̀wọ́ ẹ ṣàtúnṣe àwọn àyè tí a tọ́ka sí.",
+      "non_enregistree": "A kò lè fipamọ́ ìbéèrè náà.",
+      "soumission": "Àṣìṣe kan ṣẹlẹ̀ nígbà tí a ń fi ránṣẹ́."
+    }
+  }
+}

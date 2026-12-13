@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "በአፍሪካ የወደፊት ዕጣ ላይ ኢንቨስት ያድርጉ",
+    "titre": "የልማት ፕሮጀክቶች",
+    "sous_titre": "ፈጠራዊ ፕሮጀክቶችን ያግኙ እና ለአፍሪካ አህጉር ዘላቂ ልማት አስተዋጽኦ ያድርጉ"
+  },
+  "carte": {
+    "debut": "መጀመሪያ: {date}",
+    "non_specifie": "አልተገለጸም"
+  },
+  "statuts": {
+    "valide": "ጸድቋል",
+    "en_cours": "በሂደት ላይ",
+    "termine": "ተጠናቋል",
+    "soumis": "ቀርቧል",
+    "brouillon": "ረቂቅ",
+    "rejete": "ውድቅ ተደርጓል"
+  },
+  "devises": {
+    "xof": "XOF (የምዕራብ FCFA)",
+    "xaf": "XAF (የማዕከላዊ FCFA)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "ማጣሪያዎች",
+    "appliquer": "ማጣሪያዎችን ተግብር",
+    "reinitialiser_filtres": "ማጣሪያዎችን ዳግም አስጀምር",
+    "budget_max": "ከፍተኛ በጀት",
+    "duree": "የፕሮጀክቱ ቆይታ",
+    "trier_par": "ደርድር በ",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "budgets": {
+      "tous": "ሁሉም በጀቶች",
+      "moins_1m": "ከ1 ሚሊዮን XOF በታች",
+      "moins_5m": "ከ5 ሚሊዮን XOF በታች",
+      "moins_10m": "ከ10 ሚሊዮን XOF በታች",
+      "moins_50m": "ከ50 ሚሊዮን XOF በታች",
+      "moins_100m": "ከ100 ሚሊዮን XOF በታች"
+    },
+    "durees": {
+      "toutes": "ሁሉም ቆይታዎች",
+      "court": "የአጭር ጊዜ (< 6 ወር)",
+      "moyen": "የመካከለኛ ጊዜ (6-24 ወር)",
+      "long": "የረጅም ጊዜ (> 24 ወር)"
+    },
+    "tri": {
+      "recent": "በጣም አዳዲስ",
+      "titre": "በፊደል ቅደም ተከተል (A-Z)",
+      "cout_asc": "በጀት ከትንሽ ወደ ትልቅ",
+      "cout_desc": "በጀት ከትልቅ ወደ ትንሽ"
+    }
+  },
+  "statistiques": {
+    "titre": "ስታቲስቲክስ",
+    "total_projets": "ጠቅላላ ፕሮጀክቶች",
+    "resultats_filtres": "የተጣሩ ውጤቶች",
+    "resultats": "ውጤቶች",
+    "projets": "ፕሮጀክቶች",
+    "projets_au_total": "ጠቅላላ ፕሮጀክቶች",
+    "projets_valides": "የጸደቁ ፕሮጀክቶች",
+    "valides": "የጸደቁ",
+    "en_cours": "በሂደት ላይ",
+    "termines": "የተጠናቀቁ"
+  },
+  "recherche": {
+    "libelle": "ፕሮጀክት ፈልግ",
+    "placeholder": "ርዕስ፣ ባለቤት፣ ቁልፍ ቃል…",
+    "placeholder_court": "ፕሮጀክት ፈልግ..."
+  },
+  "pagination": {
+    "precedente": "ቀዳሚ ገጽ",
+    "suivante": "ቀጣይ ገጽ"
+  },
+  "financer": {
+    "titre": "ፕሮጀክት ይደግፉ",
+    "meta_titre": "ፕሮጀክት ይደግፉ | AfricanS",
+    "meta_description": "በአፍሪካ ፈጠራዊ የልማት ፕሮጀክቶችን ያግኙ እና ለገንዘብ ድጋፋቸው አስተዋጽኦ ያድርጉ።",
+    "compteur": "{n} ፕሮጀክት | {n} ፕሮጀክት | {n} ፕሮጀክቶች",
+    "soumettre_mon_projet": "ፕሮጀክቴን አስገባ",
+    "vide_filtre_titre": "ከመስፈርቶችዎ ጋር የሚዛመድ ፕሮጀክት የለም",
+    "vide_titre": "እስካሁን የታተመ ፕሮጀክት የለም",
+    "vide_filtre_texte": "የፍለጋ መስፈርቶችዎን ለመቀየር ይሞክሩ ወይም ሌሎች ማጣሪያዎችን ይቃኙ።",
+    "vide_texte": "የእርስዎን ለማስገባት የመጀመሪያው ይሁኑ።",
+    "rail_titre": "ፕሮጀክት አለዎት?",
+    "rail_texte": "ያስገቡት እና ከአፍሪካዊ ባለሀብቶች እና አጋሮች ማህበረሰባችን ድጋፍ ያግኙ።"
+  },
+  "soumettre": {
+    "titre": "ፕሮጀክት አስገባ",
+    "sous_titre": "የልማት ፕሮጀክትዎን ያቅርቡ እና ከአፍሪካዊ ባለሀብቶች እና አጋሮች ማህበረሰባችን ድጋፍ ያግኙ",
+    "meta_titre": "ፕሮጀክት አስገባ | AfricanS",
+    "meta_description": "የአፍሪካ የልማት ፕሮጀክትዎን ያስገቡ እና ከማህበረሰባችን ድጋፍ ያግኙ።",
+    "etape_sur": "ደረጃ {n} ከ{total}",
+    "etapes_aria": "የቅጹ ደረጃዎች",
+    "etapes": {
+      "projet": {
+        "titre": "ፕሮጀክቱ",
+        "resume": "ርዕስ፣ መግለጫ፣ ዓላማዎች፣ ምስል"
+      },
+      "porteur": {
+        "titre": "ባለቤቱ",
+        "resume": "ድርጅት፣ ቦታ፣ አድራሻ"
+      },
+      "budget": {
+        "titre": "በጀት እና የጊዜ ሰሌዳ",
+        "resume": "ወጪ፣ ገንዘብ፣ ቆይታ፣ ቀን"
+      },
+      "detail": {
+        "titre": "ዝርዝሩ",
+        "resume": "ውጤቶች፣ ተግባራት፣ ስጋቶች"
+      }
+    },
+    "succes_titre": "ፕሮጀክቱ ቀርቧል",
+    "succes_texte": "ከመታተሙ በፊት በቡድናችን ይገመገማል። ስለ ውሳኔው ይነገርዎታል።",
+    "voir_projets": "ፕሮጀክቶቹን አሳይ",
+    "soumettre_autre": "ሌላ ፕሮጀክት አስገባ",
+    "brouillon_retrouve": "ቀደም ሲል ያስገቡት መረጃ ተገኝቷል። የሽፋን ምስሉን ግን እንደገና መምረጥ ያስፈልግዎታል።",
+    "repartir_zero": "ከመጀመሪያው ጀምር",
+    "masquer_message": "ይህን መልዕክት ደብቅ",
+    "etape_projet_aide": "የዚህ ደረጃ ሶስቱ መስኮች ብቻ ናቸው የሚጠየቁት። ሌላው ሁሉ በኋላ ሊሞላ ይችላል።",
+    "etape_porteur_aide": "ፕሮጀክቱን ማን እንደሚመራው፣ የት እንደሆነ እና እንዴት እንደሚያገኙዎት።",
+    "etape_budget_aide": "ፕሮጀክቱ የሚያስወጣው ወጪ እና የሚካሄድበት ጊዜ።",
+    "etape_detail_aide": "ከፕሮጀክቱ የሚጠብቁት፣ እንዴት ለማሳካት እንዳሰቡ እና ሊያደናቅፈው የሚችለው።",
+    "champs": {
+      "titre": "የፕሮጀክቱ ርዕስ *",
+      "titre_placeholder": "ለምሳሌ: የዲጂታል ስልጠና ማዕከል ግንባታ",
+      "description": "የፕሮጀክቱ መግለጫ *",
+      "description_placeholder": "አውድ፣ የተለዩ ፍላጎቶች፣ የታቀደው አቀራረብ…",
+      "objectifs": "የፕሮጀክቱ ዓላማዎች *",
+      "objectif_n": "ዓላማ {n}",
+      "retirer_objectif": "ዓላማ {n}ን አስወግድ",
+      "ajouter_objectif": "ዓላማ አክል",
+      "couverture": "የሽፋን ምስል",
+      "couverture_apercu": "የሽፋኑ ቅድመ እይታ",
+      "retirer_image": "ምስሉን አስወግድ",
+      "couverture_taille": "ቢበዛ 5 MB።",
+      "nom_organisation": "የድርጅቱ ስም",
+      "nom_organisation_placeholder": "ለምሳሌ: ONG Développement Durable Afrique",
+      "description_organisation": "የድርጅቱ መግለጫ",
+      "description_organisation_placeholder": "ድርጅትዎን በአጭሩ ያስተዋውቁ…",
+      "site_web": "ድረ ገጽ",
+      "choisir_territoire": "ግዛት ይምረጡ",
+      "ville": "ከተማ",
+      "ville_placeholder": "ለምሳሌ: ዳካር",
+      "courriel": "የመገናኛ ኢሜይል",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "ስልክ",
+      "cout_total": "የተገመተ ጠቅላላ ወጪ",
+      "cout_total_placeholder": "ለምሳሌ: 5000000",
+      "devise": "ገንዘብ",
+      "choisir_duree": "ቆይታ ይምረጡ",
+      "date_debut": "የሚፈለገው የመጀመሪያ ቀን",
+      "resultats": "የሚጠበቁ ውጤቶች",
+      "resultats_placeholder": "ይህ ፕሮጀክት ምን ተጨባጭ ለውጦችን ያመጣል?",
+      "activites": "የታቀዱ ተግባራት",
+      "activites_placeholder": "የታቀዱት ዋና ዋና ተግባራት።",
+      "echeanciers": "የጊዜ ሰሌዳዎች",
+      "echeanciers_placeholder": "ዋና ዋና ምዕራፎች እና ቀኖቻቸው።",
+      "autonomisation": "ለራስን መቻል ያለው አስተዋጽኦ",
+      "autonomisation_placeholder": "ፕሮጀክቱ ተጠቃሚዎችን እንዴት የበለጠ ራሳቸውን እንዲችሉ ያደርጋል?",
+      "risques": "ችግሮች እና ስጋቶች",
+      "risques_placeholder": "ፕሮጀክቱን አደጋ ላይ ሊጥል የሚችለው እና እንዴት አስቀድመው እንደሚዘጋጁ።"
+    },
+    "duree_mois": "{n} ወር | {n} ወራት",
+    "duree_mois_5ans": "{n} ወራት (5 ዓመት)",
+    "soumettre_maintenant": "አሁን አስገባ",
+    "soumission_en_cours": "በማስገባት ላይ…",
+    "soumettre_projet": "ፕሮጀክቱን አስገባ",
+    "progression": "ሂደት",
+    "bon_a_savoir": {
+      "titre": "ማወቅ ያለብዎት",
+      "exiges": "የሚጠየቁት ርዕሱ፣ መግለጫው እና አንድ ዓላማ ብቻ ናቸው። እነዚህ እንደተሞሉ መላክ ይችላሉ።",
+      "examen": "ፕሮጀክትዎ ከመታተሙ በፊት በቡድኑ ይገመገማል።",
+      "brouillon": "ገጹን ቢለቁ ያስገቡት መረጃ በዚህ መሣሪያ ላይ ይቀመጣል። የሽፋን ምስሉ ግን አይቀመጥም።"
+    },
+    "erreurs": {
+      "image_trop_lourde": "ምስሉ ከ5 MB መብለጥ የለበትም።",
+      "soumission_projet": "ፕሮጀክቱን በማስገባት ላይ ስህተት ተፈጥሯል።",
+      "soumission": "በማስገባት ላይ ስህተት ተፈጥሯል።"
+    }
+  },
+  "partenaire": {
+    "meta_titre": "አጋር ይሁኑ - AfricanS",
+    "meta_description": "የAfricanS አጋር ይሁኑ እና ለአፍሪካ አህጉር ዘላቂ ልማት አስተዋጽኦ ያድርጉ።",
+    "hero": {
+      "badge": "አውታረ መረባችንን ይቀላቀሉ",
+      "titre": "አጋር ይሁኑ",
+      "sous_titre": "የAfricanS አውታረ መረብን ይቀላቀሉ እና የመድረካችን አጋር በመሆን ለአፍሪካ አህጉር ዘላቂ ልማት አስተዋጽኦ ያድርጉ።"
+    },
+    "form": {
+      "titre": "የአጋርነት ጥያቄ",
+      "intro": "ከAfricanS ጋር ያለዎትን የአጋርነት ጥያቄ ለማቅረብ ይህን ቅጽ ይሙሉ።",
+      "champs_obligatoires": "{etoile} ምልክት ያላቸው መስኮች ግዴታ ናቸው።",
+      "succes": "የአጋርነት ጥያቄዎ በተሳካ ሁኔታ ቀርቧል! በቡድናችን ይገመገማል።",
+      "type_partenariat": "የአጋርነት ዓይነት",
+      "motivation": "ተነሳሽነት / የአጋርነቱ መግለጫ",
+      "motivation_placeholder": "ተነሳሽነትዎን እና እንደ አጋር ሊያበረክቱ የሚፈልጉትን ይግለጹ...",
+      "infos_organisation": "የድርጅቱ መረጃ",
+      "nom_organisation": "የድርጅቱ ስም",
+      "type_organisation": "የድርጅቱ ዓይነት",
+      "choisir_type": "ዓይነት ይምረጡ",
+      "description_organisation_placeholder": "ድርጅትዎን፣ ተልዕኮዎቹን እና ስኬቶቹን በአጭሩ ያስተዋውቁ...",
+      "numero_registre": "የንግድ ምዝገባ ቁጥር",
+      "localisation": "አካባቢ",
+      "ville_placeholder": "ለምሳሌ: አቢጃን",
+      "adresse": "ሙሉ አድራሻ",
+      "adresse_placeholder": "ለምሳሌ: Plateau, Rue du Commerce, Immeuble Alpha, 3ኛ ፎቅ",
+      "email": "የድርጅቱ ኢሜይል",
+      "documents": "ሰነዶች",
+      "logo": "የድርጅቱ አርማ (ቢበዛ 5 MB)",
+      "logo_apercu": "የአርማው ቅድመ እይታ",
+      "retirer_logo": "አርማውን አስወግድ",
+      "document_legal": "ሕጋዊ ሰነድ: PDF (ቢበዛ 10 MB)",
+      "retirer_document": "ሰነዱን አስወግድ",
+      "soumettre": "ጥያቄውን አስገባ",
+      "numero_registre_placeholder": "ለምሳሌ: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "ስፖንሰር",
+        "description": "ለመድረኩ ፕሮግራሞች እና እንቅስቃሴዎች የገንዘብ ድጋፍ"
+      },
+      "contributeur": {
+        "label": "አስተዋጽኦ አበርካች",
+        "description": "በሀብት፣ በክህሎት ወይም በአገልግሎት የሚደረግ አስተዋጽኦ"
+      },
+      "associe": {
+        "label": "ተባባሪ",
+        "description": "በጋራ ፕሮጀክቶች ላይ ስትራቴጂያዊ ትብብር"
+      }
+    },
+    "types_organisation": {
+      "ong": "መንግሥታዊ ያልሆነ ድርጅት",
+      "entreprise": "ኩባንያ",
+      "association": "ማህበር",
+      "cooperative": "የኅብረት ሥራ ማህበር"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "አርማው ከ5 MB መብለጥ የለበትም።",
+      "document_trop_lourd": "ሰነዱ ከ10 MB መብለጥ የለበትም።",
+      "soumission_demande": "ጥያቄዎን በማስገባት ላይ ስህተት ተፈጥሯል።"
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "ሙስና",
+      "service_public_defaillant": "ደካማ የሕዝብ አገልግሎት",
+      "infrastructure_degradee": "የተበላሸ መሠረተ ልማት",
+      "acces_services_limite": "ውስን የአገልግሎት ተደራሽነት",
+      "insalubrite": "የንጽሕና ጉድለት",
+      "probleme_securite": "ደህንነት",
+      "autre": "ሌላ"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "አስተዳደር",
+      "education_formation": "ትምህርት",
+      "sante_publique": "ጤና",
+      "emploi_jeunes": "የወጣቶች ሥራ",
+      "environnement": "አካባቢ",
+      "transport": "ትራንስፖርት",
+      "union_africains": "የአፍሪካውያን አንድነት",
+      "infrastructures": "መሠረተ ልማቶች",
+      "retour_cerveaux": "የምሁራን መመለስ",
+      "union_diaspora": "የዳያስፖራ አንድነት",
+      "lutte_corruption": "ፀረ ሙስና ትግል",
+      "urbanisation_durable": "ዘላቂ ከተሜነት",
+      "acces_energie": "የኃይል ተደራሽነት",
+      "autre": "ሌላ"
+    }
+  }
+}

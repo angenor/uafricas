@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "የአፍሪካ ዲጂታል እና ሰብዓዊ ቤተ መጻሕፍቶቻችንን ያስሱ",
+    "accroche": "የአፍሪካ ዲጂታል እና ሰብዓዊ ቤተ መጻሕፍቶቻችንን ያስሱ",
+    "explorer": "አስስ →",
+    "numerique": {
+      "alt": "ዲጂታል ቤተ መጻሕፍት",
+      "badge": "ዲጂታል",
+      "titre": "ዲጂታል ቤተ መጻሕፍት",
+      "texte": "በሺዎች የሚቆጠሩ የአፍሪካ መጻሕፍትን፣ ጽሑፎችን እና ሰነዶችን ያግኙ። ባህላዊ ቅርስዎ በአንድ ጠቅታ ርቀት።",
+      "tag_ebooks": "ኢ-መጻሕፍት",
+      "tag_documents": "ሰነዶች"
+    },
+    "humaine": {
+      "alt": "ሰብዓዊ ቤተ መጻሕፍት",
+      "badge": "ሰብዓዊ",
+      "titre": "ሰብዓዊ ቤተ መጻሕፍት",
+      "texte": "ሕያው መጻሕፍት የሆኑ ሰዎችን ያግኙ እና ሕያው ታሪኮችን ያጋሩ። የሰው ልጅ ተሞክሮ በዕውቀት ማዕከል።",
+      "tag_temoignages": "ምስክርነቶች",
+      "tag_partages": "ማጋራቶች"
+    },
+    "stats": {
+      "documents": "የሚገኙ ሰነዶች",
+      "personnes_livres": "ሕያው መጻሕፍት",
+      "territoires": "የተወከሉ ግዛቶች",
+      "contenu": "አፍሪካዊ ይዘት"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: ዲጂታል ቤተ መጻሕፍት | AfricanS",
+    "meta_description": "በሺዎች የሚቆጠሩ የአፍሪካ መጻሕፍትን እና ሰነዶችን ያግኙ።",
+    "sous_titre": "ስለ አፍሪካ ያለው ዕውቀት ሁሉ፣ በአንድ ጠቅታ ርቀት",
+    "aide": "Librafrica ምንድን ነው?",
+    "deposer": "ሰነድ አስገባ",
+    "rechercher_sr": "ሰነድ ፈልግ",
+    "recherche_placeholder": "ርዕስ፣ ደራሲ፣ ቁልፍ ቃል…",
+    "cliquer_consulter": "ለማየት ጠቅ ያድርጉ",
+    "lecture_seule": "ለንባብ ብቻ",
+    "telechargeable": "ሊወርድ የሚችል",
+    "aucun_document": "ምንም ሰነድ አልተገኘም",
+    "aucun_document_aide": "ሌላ ቁልፍ ቃል ወይም ሌላ የሰነድ ዓይነት ይሞክሩ።",
+    "contribuer_titre": "አስተዋጽኦ ያድርጉ",
+    "contribuer_texte": "የመመረቂያ ጽሑፍ፣ የዶክትሬት ጥናት፣ ሪፖርት፣ ጥናት ወይም ኅትመት፦ ሥራዎችዎ ለብዙዎች ተደራሽ እንዲሆኑ ያስገቡ።",
+    "erreur_creation": "ሰነዱን በመፍጠር ላይ ስህተት ተፈጥሯል።"
+  },
+  "types_document": {
+    "livre": "መጽሐፍ",
+    "article_revue": "የመጽሔት ጽሑፍ",
+    "rapport": "ሪፖርት",
+    "roman": "ልብ ወለድ",
+    "these": "የዶክትሬት ጥናት",
+    "memoire": "የመመረቂያ ጽሑፍ",
+    "autre": "ሌላ"
+  },
+  "rapports": {
+    "auteur": "ደራሲ",
+    "co_auteur": "ተባባሪ ደራሲ",
+    "aucun": "ምንም"
+  },
+  "depot": {
+    "titre": "ሰነድ አስገባ",
+    "sous_titre": "ደረጃ {n} ከ{total}: {etape}",
+    "etapes_aria": "የማስገባት ደረጃዎች",
+    "utilisateur": "ተጠቃሚ",
+    "etapes": {
+      "document": "ሰነዱ",
+      "classement": "ምደባው",
+      "auteur": "ደራሲው"
+    },
+    "champs": {
+      "titre": "የሰነዱ ርዕስ *",
+      "titre_placeholder": "ርዕሱን ያስገቡ",
+      "description": "መግለጫ *",
+      "description_placeholder": "የሰነዱን ይዘት ይግለጹ",
+      "pdf": "የPDF ሰነድ *",
+      "televerser": "ለመጫን ጠቅ ያድርጉ",
+      "couverture": "የሽፋን ምስል",
+      "facultative": "አማራጭ",
+      "type": "የሰነድ ዓይነት *",
+      "type_choisir": "ዓይነት ይምረጡ",
+      "acces": "ተደራሽነት *",
+      "acces_choisir": "የተደራሽነት ዓይነት ይምረጡ",
+      "date": "የኅትመት ቀን *",
+      "auteur": "ስለ ደራሲው መረጃ *",
+      "auteur_placeholder": "የደራሲው የሕይወት ታሪክ እና መረጃ",
+      "rapport": "ከሰነዱ ጋር ያለዎት ግንኙነት",
+      "rapport_choisir": "ግንኙነትዎን ይምረጡ",
+      "consentement": "እኔ {nom}፣ ይህ ኅትመት እንዲሰራጭ እስማማለሁ።"
+    },
+    "manques": {
+      "titre": "የሰነዱ ርዕስ ያስፈልጋል።",
+      "description": "መግለጫው ያስፈልጋል።",
+      "pdf": "የPDF ሰነዱ ያስፈልጋል።",
+      "type": "የሰነድ ዓይነት ይምረጡ።",
+      "acces": "የተደራሽነት ዓይነት ይምረጡ።",
+      "date": "የኅትመት ቀኑ ያስፈልጋል።",
+      "auteur": "ስለ ደራሲው መረጃ ያስፈልጋል።",
+      "consentement": "ይህ ኅትመት እንዲሰራጭ መስማማት አለብዎት።"
+    },
+    "envoi_en_cours": "በመላክ ላይ…",
+    "deposer": "አስገባ"
+  },
+  "humaine": {
+    "titre_page": "Humantech: ሰብዓዊ ቤተ መጻሕፍት | AfricanS",
+    "meta_description": "ሕያው መጻሕፍት የሆኑ ሰዎችን ያግኙ እና ሕያው ታሪኮችን ያጋሩ።",
+    "sous_titre": "የአህጉሩን ትውስታ የተሸከሙትን ያግኙ",
+    "aide": "Humantech ምንድን ነው?",
+    "devenir": "ሰብዓዊ ቤተ መጻሕፍት ሁን",
+    "statut": {
+      "en_attente_titre": "ጥያቄዎ በግምገማ ላይ ነው",
+      "en_attente_texte": "በ{date} ገብቷል፣ አስተዳዳሪ በቅርቡ ያስተናግደዋል።",
+      "valide_titre": "እርስዎ ሰብዓዊ ቤተ መጻሕፍት ነዎት",
+      "valide_texte": "ምዝገባዎ ጸድቋል። መገለጫዎ ከታች ባለው ዝርዝር ውስጥ ይታያል።",
+      "rejete_titre": "ጥያቄዎ ተቀባይነት አላገኘም",
+      "rejete_texte": "አዲስ ማመልከቻ ማቅረብ ይችላሉ።"
+    },
+    "rechercher_sr": "የዕውቀት ምንጭ ሰው ፈልግ",
+    "recherche_placeholder": "ስም፣ ልዩ ሙያ፣ ቁልፍ ቃል…",
+    "voir_profil": "መገለጫውን ይመልከቱ",
+    "aucune": "ምንም ሰብዓዊ ቤተ መጻሕፍት አልተገኘም",
+    "aucune_aide": "ሌላ ቁልፍ ቃል ወይም ሌላ ልዩ ሙያ ይሞክሩ።",
+    "transmettre_titre": "አስተላልፍ",
+    "transmettre_texte": "አዛውንት፣ ግሪዮ፣ ባለሙያ ወይም የታሪክ ምስክር ከሆኑ፦ ለማስተላለፍ የሚፈልጉትን ያቅርቡ እና የዕውቀት ምንጭ ሰዎች ማውጫን ይቀላቀሉ።",
+    "inscription": {
+      "sous_titre": "ማመልከቻዎ በአስተዳዳሪ ይገመገማል።",
+      "connexion": "ማመልከቻዎን ለማቅረብ እባክዎ ይግቡ።",
+      "fonction": "የሥራ ድርሻ / ሙያ",
+      "fonction_placeholder": "ለምሳሌ: ግሪዮ እና ተራኪ፣ አንትሮፖሎጂስት፣ መምህር…",
+      "territoire": "የትውልድ ግዛት",
+      "territoire_choisir": "ግዛት ይምረጡ",
+      "biographie": "የሕይወት ታሪክ",
+      "biographie_placeholder": "ጉዞዎን፣ ዕውቀትዎን እና ለማጋራት የሚፈልጉትን ይግለጹ…",
+      "biographie_aide": "{n} / ቢያንስ {min} ፊደላት",
+      "specialites": "ልዩ ሙያዎች",
+      "en_cours": "በመመዝገብ ላይ…",
+      "valider": "ምዝገባዬን አረጋግጥ",
+      "erreur": "በምዝገባ ላይ ስህተት ተፈጥሯል።"
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "አልወደድኩትም",
+    "recommander": "ምከር",
+    "recommande": "ተመክሯል",
+    "connexion": "ይህን ሰብዓዊ ቤተ መጻሕፍት ለመውደድ፣ አስተያየት ለመስጠት ወይም ለመምከር እባክዎ ይግቡ።",
+    "recommandations": "ምክሮች ({n})",
+    "commentaires": "አስተያየቶች ({n})",
+    "commentaire_placeholder": "ከዚህ ሰብዓዊ ቤተ መጻሕፍት ጋር ያለዎትን ተሞክሮ ያጋሩ…",
+    "aucun_commentaire": "እስካሁን ምንም አስተያየት የለም።",
+    "recommander_nom": "{nom} ምከር",
+    "temoignage_aide": "ምክርዎን ለመደገፍ ምስክርነት ያክሉ (አማራጭ)።",
+    "temoignage_placeholder": "ለምሳሌ: የማይረሳ ግንኙነት፣ ውድ ምክሮች…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "እዚህ ማድረግ የሚችሉት",
+    "outils_titre": "ለእርስዎ የቀረቡ መሣሪያዎች",
+    "objectif_titre": "ዓላማችን",
+    "compris": "ገብቶኛል",
+    "humantech": {
+      "intro": "በአፍሪካ፣ የሚሞት አዛውንት የሚቃጠል ቤተ መጻሕፍት ነው ይባላል። {marque} ዕውቀት ያላቸውን፦ አዛውንቶችን፣ ግሪዮዎችን፣ ባለሙያዎችን እና የታሪክ ምስክሮችን ለመማር ከሚፈልጉ ጋር ያገናኛል። እዚህ መጻሕፍት አይዋሱም፦ {ecoute}፣ የሕይወት ተሞክሮዎቻቸውን እንሰበስባለን እንዲሁም የአህጉሩንና የዳያስፖራዎቹን ትውስታ ሕያው እናደርጋለን።",
+      "ecoute": "ሰዎችን እናዳምጣለን",
+      "objectif": "የአፍሪካን ሕያው ኢ-ቁሳዊ ቅርስ መጠበቅ፣ ዕውቀትንና ተሞክሮዎችን በቀጥታ ማስተላለፍ እንዲሁም እነዚህን ትውስታዎች ለተሸከሙት ተገቢውን ቦታ መስጠት።",
+      "fonctionnalites": {
+        "devenir_titre": "ሰብዓዊ ቤተ መጻሕፍት ይሁኑ",
+        "devenir_texte": "መገለጫዎን ይፍጠሩ እና ለማስተላለፍ የሚፈልጓቸውን መስኮችና ተሞክሮዎች ያቅርቡ።",
+        "profils_titre": "መገለጫዎችን ይመልከቱ",
+        "profils_texte": "የዕውቀት ምንጭ ሰዎቻችንን የሕይወት ታሪኮች፣ ልዩ ሙያዎች እና መስኮች ያስሱ።",
+        "rechercher_titre": "የዕውቀት ምንጭ ሰው ይፈልጉ",
+        "rechercher_texte": "በፍለጋ እና በልዩ ሙያ ማጣሪያዎች ትክክለኛውን ሰው ያግኙ።",
+        "reagir_titre": "ምላሽ ይስጡ እና ይምከሩ",
+        "reagir_texte": "ዕውቀታቸው የነካዎትን የዕውቀት ምንጭ ሰዎች ይውደዱ፣ አስተያየት ይስጡ እና ይምከሩ።"
+      },
+      "outils": {
+        "repertoire": "የዕውቀት ምንጭ ሰዎች ማውጫ",
+        "recherche": "በልዩ ሙያ ፍለጋ",
+        "reactions": "ምላሾች እና ምክሮች"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} ስለ አፍሪካ ያለውን ዕውቀት የሚያሳድጉ ሥራዎችን ያሰባስባል፦ የመመረቂያ ጽሑፎች፣ የዶክትሬት ጥናቶች፣ ጥናቶች፣ ሪፖርቶች እና ኅትመቶች። ሐሳቡ ቀላል ነው፦ የአፍሪካ እና ስለ አፍሪካ የሚደረግ ምርምር ብዙዎችን እንዲጠቅም እነዚህን ሀብቶች {faciles} ማድረግ።",
+      "faciles": "ለማግኘት፣ ለማንበብ እና ለማውረድ ቀላል",
+      "objectif": "የዕውቀት ተደራሽነትን ማስፋት፣ የአፍሪካ እና ስለ አፍሪካ የሚደረግ ምርምርን ማጉላት እንዲሁም ስልታዊ ዕውቀቶችንና የማጣቀሻ ሥራዎችን በስፋት ማሰራጨት።",
+      "fonctionnalites": {
+        "publier_titre": "ሥራዎችዎን ያትሙ",
+        "publier_texte": "የመመረቂያ ጽሑፎችን፣ የዶክትሬት ጥናቶችን፣ ሪፖርቶችን፣ ጥናቶችን እና ጽሑፎችን ከደራሲው መረጃ ጋር ያስገቡ።",
+        "lire_titre": "በመስመር ላይ ያንብቡ",
+        "lire_texte": "ምንም ሳይጭኑ ሰነዶቹን በቀጥታ ከአሳሽዎ ይመልከቱ።",
+        "rechercher_titre": "በቀላሉ ይፈልጉ",
+        "rechercher_texte": "በርዕስ ፍለጋ እና በሰነድ ዓይነት ማጣሪያ ትክክለኛውን ሀብት ያግኙ።",
+        "telecharger_titre": "አውርድ",
+        "telecharger_texte": "ደራሲው ሲፈቅድ ፋይሎቹን ያውርዱ።"
+      },
+      "outils": {
+        "bibliotheque": "ዲጂታል ቤተ መጻሕፍት",
+        "moteur": "የፍለጋ ሞተር",
+        "lecture": "የመስመር ላይ ንባብ",
+        "telechargement": "ደህንነቱ የተጠበቀ ማውረድ",
+        "gestion": "የሰነድ አስተዳደር"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "የአውታረ መረብ ስህተት",
+    "chargement_livres": "መጻሕፍትን በመጫን ላይ ስህተት ተፈጥሯል",
+    "livre_introuvable": "መጽሐፉ አልተገኘም",
+    "creation_livre": "መጽሐፉን በመፍጠር ላይ ስህተት ተፈጥሯል",
+    "chargement_biblios": "ሰብዓዊ ቤተ መጻሕፍትን በመጫን ላይ ስህተት ተፈጥሯል",
+    "biblio_introuvable": "ሰብዓዊ ቤተ መጻሕፍቱ አልተገኘም",
+    "inscription": "በምዝገባ ላይ ስህተት ተፈጥሯል",
+    "authentification": "ማረጋገጫ ያስፈልጋል",
+    "chargement_specialites": "ልዩ ሙያዎችን በመጫን ላይ ስህተት ተፈጥሯል",
+    "generique": "ስህተት"
+  }
+}

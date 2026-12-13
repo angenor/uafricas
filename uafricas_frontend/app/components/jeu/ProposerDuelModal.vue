@@ -1,7 +1,7 @@
 <template>
   <AfricansModale
     :model-value="modelValue"
-    titre="Défier un ami"
+    :titre="t('jeu.proposer_duel.titre')"
     icone="fa-solid fa-hand-fist"
     @update:model-value="$emit('update:modelValue', $event)"
   >
@@ -9,20 +9,20 @@
          direct n'est qu'un interrupteur, éteint par défaut : le différé
          convient presque toujours. -->
     <form id="form-proposer-duel" class="flex flex-col gap-5" @submit.prevent="envoyer">
-      <p class="text-[14px]/[1.5] text-af-corps">Même série pour vous deux. Le meilleur gagne.</p>
+      <p class="text-[14px]/[1.5] text-af-corps">{{ t('jeu.proposer_duel.intro') }}</p>
 
       <div>
-        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">Votre adversaire</p>
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.qui') }}</p>
         <div v-if="chargement" class="grid grid-cols-4 gap-3">
           <span v-for="n in 4" :key="n" class="mx-auto size-16 animate-pulse rounded-full bg-af-bordure" />
         </div>
         <p v-else-if="amis.length === 0" class="text-[14px]/[1.5] text-af-corps">
-          On ne défie qu'un ami ou une amie, et vous n'en avez pas encore.
+          {{ t('jeu.proposer_duel.aucun_ami') }}
           <NuxtLink to="/profil" class="font-bold text-af-chocolat underline-offset-2 hover:underline">
-            Trouver des membres
+            {{ t('jeu.proposer_duel.trouver_membres') }}
           </NuxtLink>
         </p>
-        <ul v-else class="grid max-h-64 grid-cols-3 gap-x-2 gap-y-3 overflow-y-auto p-1 sm:grid-cols-4" role="radiogroup" aria-label="Ami à défier">
+        <ul v-else class="grid max-h-64 grid-cols-3 gap-x-2 gap-y-3 overflow-y-auto p-1 sm:grid-cols-4" role="radiogroup" :aria-label="t('jeu.proposer_duel.ami_a_defier')">
           <li v-for="ami in amis" :key="ami.utilisateur.id">
             <button
               type="button"
@@ -57,7 +57,7 @@
       </div>
 
       <div v-if="modulesJouables.length > 1">
-        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">Le thème</p>
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.module') }}</p>
         <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Thème du duel">
           <button
             v-for="m in modulesJouables"
@@ -93,7 +93,7 @@
         class="text-base font-bold text-af-chocolat transition hover:opacity-70"
         @click="$emit('update:modelValue', false)"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <JeuBoutonJeu
         icone="fa-solid fa-hand-fist"
@@ -124,6 +124,7 @@ const emit = defineEmits<{
   propose: [duel: DuelAPI & { sera_compte: boolean }]
 }>()
 
+const { t } = useI18n()
 const { listerAmis } = useAmis()
 const { listerModules } = useJeu()
 const { proposerDuel } = useDuels()
@@ -173,7 +174,7 @@ const envoyer = async () => {
     }
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Le défi n\'a pas pu être envoyé.')
+    erreur.value = messageErreurJeu(e, t('jeu.proposer_duel.echec'))
   }
   finally {
     envoi.value = false

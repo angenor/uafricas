@@ -132,36 +132,6 @@ function mapperUrlsCentreDetail(centre: CentreCulturelDetailAPI, apiBase: string
   }
 }
 
-/** Formater une date en francais (ex: "jeudi 15 janvier 2026") */
-export function formatDateFrancais(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-/** Formater une date courte en francais (ex: "15 janvier 2026") */
-export function formatDateCourteFrancais(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-/** Formater l'heure en francais (ex: "14:30") */
-export function formatHeureFrancais(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleTimeString('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
-
 /**
  * Trier les programmations selon la règle FR-017a :
  *   1. Programmations à venir (date_heure_debut >= maintenant), ordre croissant.
@@ -191,8 +161,20 @@ export function trierProgrammations(
   return [...aVenir, ...passees]
 }
 
-/** Obtenir le label du mode d'evenement */
-export function getModeLabel(mode: string): string {
+/** Clé i18n du libellé d'un mode d'événement (`''` si mode inconnu). */
+export function cleMode(mode: string): string {
+  return ['presentiel', 'en-ligne', 'hybride'].includes(mode)
+    ? `centres.modes.${mode.replace('-', '_')}`
+    : ''
+}
+
+/**
+ * Obtenir le label du mode d'evenement. Avec `t`, il suit la langue courante ;
+ * sans, il reste en français (compatibilité).
+ */
+export function getModeLabel(mode: string, t?: (cle: string) => string): string {
+  const cle = cleMode(mode)
+  if (t && cle) return t(cle)
   switch (mode) {
     case 'presentiel':
       return 'Exposition en présentiel'
@@ -206,6 +188,7 @@ export function getModeLabel(mode: string): string {
 }
 
 export const useCentresCulturels = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
@@ -235,13 +218,13 @@ export const useCentresCulturels = () => {
       const reponse = await $fetch<ApiResponse<CentreCulturelAPI[]>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des centres culturels')
+        throw new Error(reponse.error || t('centres.erreurs.chargement_centres'))
       }
 
       return reponse.data.map(c => mapperUrlsCentre(c, apiBase))
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('centres.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerCentres:', e)
       return null
@@ -264,13 +247,13 @@ export const useCentresCulturels = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Centre culturel non trouve')
+        throw new Error(reponse.error || t('centres.erreurs.centre_introuvable'))
       }
 
       return mapperUrlsCentreDetail(reponse.data, apiBase)
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('centres.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirCentre:', e)
       return null
@@ -294,7 +277,7 @@ export const useCentresCulturels = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Programmation non trouvee')
+        throw new Error(reponse.error || t('centres.erreurs.programmation_introuvable'))
       }
 
       return {
@@ -306,7 +289,7 @@ export const useCentresCulturels = () => {
       }
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur reseau'
+      const message = e?.data?.error || e?.message || t('centres.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirProgrammation:', e)
       return null
@@ -331,11 +314,11 @@ export const useCentresCulturels = () => {
         `${apiBase}/api/centres-culturels/${centreId}/programmations/${programmationId}/inscription`,
         { method: 'POST', headers: authHeaders(), body: infos },
       )
-      if (!reponse.success) throw new Error(reponse.error || "Erreur lors de l'inscription")
+      if (!reponse.success) throw new Error(reponse.error || t('centres.erreurs.inscription'))
       return true
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur reseau'
+      erreur.value = e?.data?.error || e?.message || t('centres.erreurs.reseau')
       console.error('Erreur inscrireProgrammation:', e)
       return false
     }
@@ -365,11 +348,11 @@ export const useCentresCulturels = () => {
         `${apiBase}/api/centres-culturels/${centreId}/programmations/${programmationId}/inscription`,
         { method: 'DELETE', headers: authHeaders() },
       )
-      if (!reponse.success) throw new Error(reponse.error || 'Erreur lors de la desinscription')
+      if (!reponse.success) throw new Error(reponse.error || t('centres.erreurs.desinscription'))
       return true
     }
     catch (e: any) {
-      erreur.value = e?.data?.error || e?.message || 'Erreur reseau'
+      erreur.value = e?.data?.error || e?.message || t('centres.erreurs.reseau')
       console.error('Erreur desinscrireProgrammation:', e)
       return false
     }
@@ -386,9 +369,6 @@ export const useCentresCulturels = () => {
     listerPays,
     // Utilitaires exportes
     genererLienGoogleMaps,
-    formatDateFrancais,
-    formatDateCourteFrancais,
-    formatHeureFrancais,
     getModeLabel,
   }
 }

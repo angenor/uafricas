@@ -4,6 +4,8 @@ pub mod audit;
 pub mod audio;
 pub mod contacts_media;
 pub mod engagement;
+/// Règles partagées de l'internationalisation (feature 015) : formats, paramètres, empreinte.
+pub mod i18n;
 pub mod livekit_moderation;
 pub mod image_validation;
 /// Moteur des activités ludiques (feature 013) : épreuve servable, série, partie, score.

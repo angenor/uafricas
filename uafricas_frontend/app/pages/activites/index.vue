@@ -18,7 +18,10 @@ import type { DuelAPI } from '~/composables/useDuels'
 
 definePageMeta({ layout: false })
 
-useHead({ title: 'Activités | AfricanS' })
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+const suffixeRang = useSuffixeRang()
+useHead({ title: () => t('jeu.hub.titre_page') })
 
 const { listerModules, defisCourants, jouerDefi } = useJeu()
 const { redirigerVersConnexion } = useAuth()
@@ -161,7 +164,7 @@ const relever = async (defi: DefiAPI) => {
     if (res) await navigateTo(`/activites/partie/${res.partie_id}`)
   }
   catch (e) {
-    erreurDefi.value = messageErreurJeu(e, 'Le défi n\'a pas pu être lancé.')
+    erreurDefi.value = messageErreurJeu(e, t('jeu.resultats_defi.echec_lancement'))
     await chargerDefis()
   }
   finally {
@@ -194,7 +197,7 @@ onMounted(async () => {
     modules.value = await listerModules()
   }
   catch {
-    erreur.value = 'Impossible de charger les activités pour le moment.'
+    erreur.value = t('jeu.hub.echec_chargement')
   }
   finally {
     chargement.value = false
@@ -214,7 +217,7 @@ onMounted(async () => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites') }]" />
     </template>
 
     <!-- Rail : ce qui fait revenir (ligue, série, classement), puis la vie de
@@ -251,12 +254,15 @@ onMounted(async () => {
           >
             <span class="w-4 text-right font-bold tabular-nums text-af-atone">{{ l.rang }}</span>
             <span class="min-w-0 flex-1 truncate">{{ l.prenom }} {{ l.nom }}</span>
-            <span class="tabular-nums">{{ l.score }}</span>
+            <span class="tabular-nums">{{ formaterNombre(l.score) }}</span>
           </li>
         </ol>
-        <p v-else class="text-[13px] text-af-corps">Personne n'a encore de score cette saison. Soyez le premier.</p>
+        <p v-else class="text-[13px] text-af-corps">{{ t('jeu.hub.personne_saison') }}</p>
         <p v-if="apercu?.moi && !apercu.elements.slice(0, 3).some(l => l.utilisateur_id === userStore.user?.id)" class="border-t border-af-bordure pt-2 text-[13px] text-af-corps">
-          Vous êtes <strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>e</sup></strong> avec {{ apercu.moi.score }}.
+          <i18n-t scope="global" keypath="jeu.hub.vous_etes" tag="span">
+            <template #rang><strong class="text-af-chocolat">{{ apercu.moi.rang }}<sup>{{ suffixeRang(apercu.moi.rang) }}</sup></strong></template>
+            <template #score>{{ formaterNombre(apercu.moi.score) }}</template>
+          </i18n-t>
         </p>
       </section>
 
@@ -416,7 +422,7 @@ onMounted(async () => {
           {{ erreur }}
         </p>
         <p v-else-if="modules.length === 0" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center text-[14px]/[1.5] text-af-corps">
-          Les activités ouvrent bientôt.
+          {{ t('jeu.hub.bientot') }}
         </p>
         <div v-else class="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <JeuTuileActivite
@@ -460,7 +466,7 @@ onMounted(async () => {
 
     <JeuProposerDuelModal
       v-model="proposition"
-      @propose="d => { messageDuel = d.sera_compte ? 'Défi envoyé.' : 'Défi envoyé, en duel amical (plafond du jour atteint).'; chargerDuels() }"
+      @propose="d => { messageDuel = d.sera_compte ? t('jeu.mes_duels.envoye') : t('jeu.hub.envoye_amical'); chargerDuels() }"
     />
   </NuxtLayout>
 </template>

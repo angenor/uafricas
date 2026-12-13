@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Vidafrica ezali nini ?",
+    "description": "Vidafrica etombolaka miziki, ba clip mpe ba film ya Afrika, mpe mingi mingi nkota oyo basalelaka mpo na kosala yango.",
+    "filtres": "Maponi",
+    "langues": "Nkota",
+    "pagination": "Nkasa ya ba video",
+    "recherche_placeholder": "Motó ya likambo, moyembi, film…",
+    "titre_page": "Vidafrica : ba video na makomi na nse na nkota ya Afrika {'|'} AfricanS",
+    "total": "video moko te | {n} video | {n} video",
+    "toutes_langues": "Nkota nyonso",
+    "vide": "Video moko te mpo na sikawa",
+    "vide_recherche": "Video moko te ekokani na boluki na bino"
+  },
+  "capture": {
+    "avancer_avant_couper": "Botika video etambola moke liboso ya kokata makomi na nse.",
+    "echec_enregistrement": "Kobomba elongi te, bomeka lisusu.",
+    "ici": "Kokoma makomi na nse awa",
+    "jusqu_a_la_fin": "Kokoma makomi na nse kino na suka",
+    "passer": "Koleka (pamba)",
+    "passer_titre": "Lisolo moko te awa : kokende liboso kozanga kosala makomi na nse",
+    "piste_requise": "Bopona to bosala piste oyo ekoki kobongolama awa na nse mpo na kobanda kokoma makomi na nse na direct.",
+    "raccourci_couper": "{espace} mpo na kokata",
+    "raccourcis_saisie": "{entree} kondima · {echap} kotika",
+    "reecouter": "Koyoka lisusu",
+    "reecouter_titre": "Kozongisa video na elembo ya suka",
+    "saisie_placeholder": "Bokoma makomi na nse ya eteni oyo eleki…",
+    "secondes": "{n} s",
+    "titre": "Na ntango ya kotala",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Kondima & kokoba"
+  },
+  "contribuer": {
+    "aide_direct": "Bobanda video, botika yango etambola mpe bokata mpo na kokoma makomi na nse ya eteni moko moko, ntango ekozwama yango moko.",
+    "aide_karaoke": "Ndenge ya direct esalaka makomi na nse na eteni moko moko. Mpo na karaoké liloba na liloba, bobongisa na nsima na « Bokomi na maboko ».",
+    "aide_manuel": "Bokoma eteni moko moko elongo na ntango ya ebandeli/ya suka, na nsima bolakisa ntango liloba na liloba.",
+    "ajouter_langue": "Kobakisa lokota",
+    "astuce": "Toli : botia video na esika oyo esengeli na nsima bofina {icone} mpo na kozwa ntango (na milisekondi).",
+    "aucun_segment": "Eteni moko te mpo na sikawa.",
+    "aucune_piste": "Bopesi naino piste moko te mpo na video oyo.",
+    "capturer_position": "Kozwa esika video ezali sikawa",
+    "choisir_langue": "Kopona lokota…",
+    "confirmer_suppression_piste": "Kolongola piste oyo ya makomi na nse ?",
+    "confirmer_suppression_segment": "Kolongola eteni oyo ?",
+    "confirmer_suppression_timings": "Kolongola ntango ya maloba ya eteni oyo ?",
+    "debut_ms": "Ebandeli (ms)",
+    "erreurs": {
+      "chargement": "Libunga ya koyeisa",
+      "chevauchement_autre": "Eteni oyo ekotani na eteni mosusu.",
+      "chevauchement_existant": "Eteni oyo ekotani na eteni oyo ezali kala.",
+      "debut_fin": "Ebandeli esengeli kozala liboso ya suka",
+      "generique": "Libunga",
+      "rafraichissement": "Libunga ya kozongisa sika"
+    },
+    "etats": {
+      "en_attente": "Ezali kozela bondimi",
+      "masque": "Ezipami",
+      "publie": "Epanzami"
+    },
+    "fin_ms": "Suka (ms)",
+    "intro": "Piste na bino ekopanzama soki mokambi andimi yango ; soki epanzami, bokoki kaka kobongisa yango : mbongwana na bino ekozwama mbala moko.",
+    "marquer_timings": "Kolakisa ntango",
+    "marquer_titre": "Kolakisa ntango liloba na liloba",
+    "nouveau_segment": "Eteni ya sika",
+    "pas_de_timings": "Ntango ya maloba ezali te, bofina {icone} mpo na kolakisa yango",
+    "piste_gelee": "Piste oyo ezali {etat} : ekoki lisusu kobongolama te.",
+    "remarquer": "Kolakisa lisusu",
+    "saisie_manuelle": "Bokomi na maboko",
+    "segments": "{n} eteni | {n} eteni | {n} biteni",
+    "segments_de": "Biteni, {langue}",
+    "supprimer_piste": "Kolongola piste",
+    "supprimer_timings": "Kolongola ntango",
+    "texte_placeholder": "Ndakisa : Boyei malamu na documentaire oyo",
+    "texte_segment": "Makomi ya eteni",
+    "titre": "Kopesa makomi na nse"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Boyanola na ba video mpe bokabola oyo bolingi mingi na lisanga na bino.",
+        "titre": "Kolinga & kokabola"
+      },
+      "decouvrir": {
+        "texte": "Botala ba video na nkota ya Afrika mpe ya bana ya Afrika, na makomi na nse liloba na liloba.",
+        "titre": "Koyeba misala ya bokeli"
+      },
+      "traduire": {
+        "texte": "Bokoma elongo makomi na nse ya banzembo, ba film mpe ba documentaire mpo bato ya nkota mosusu bakoka kososola yango.",
+        "titre": "Kobongola & kokoma makomi na nse"
+      }
+    },
+    "intro": "{marque} etombolaka miziki, ba clip mpe ba film ya Afrika, mpe mingi mingi nkota oyo basalelaka mpo na kosala yango. Na nzela ya makomi na nse mpe ya bobongoli {a_plusieurs}, misala yango ekomaka ya bato nyonso mpe libula na biso ya bokeli ekendaka mosika koleka bandelo na yango.",
+    "intro_a_plusieurs": "oyo esalemi na bato mingi",
+    "objectif_texte": "Kongengisa nkota ya Afrika, kolendisa boyokani kati na mimeseno, mpe kotombola misala ya video mpe ya radio ya kontina mpe ya bana na yango oyo bafandi libanda.",
+    "objectif_titre": "Mokano na biso",
+    "outils": {
+      "lecteur": "Motangi video na kati",
+      "reactions": "Biyano & bokaboli",
+      "sous_titrage": "Makomi na nse ya elongo"
+    },
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "que_faire": "Oyo bokoki kosala awa",
+    "sous_titre": "Misala ya bokeli ya Afrika, na nkota na biso nyonso"
+  },
+  "erreurs": {
+    "authentification_requise": "Esengeli kokota"
+  },
+  "fil": {
+    "partage_quand": "Ekabolami {quand}"
+  },
+  "langues": {
+    "amharique": "Amhariki",
+    "anglais": "Lingɛlɛsa",
+    "arabe": "Larabo",
+    "bambara": "Bambara",
+    "espagnol": "Lispanyɔli",
+    "francais": "Lifalanse",
+    "haoussa": "Hausa",
+    "lingala": "Lingala",
+    "mandarin": "Mandarin",
+    "peul": "Peul",
+    "portugais": "Lipulutugɛ",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Kokanga mongongo",
+    "lecture": "Kotala",
+    "pause": "Kotelema",
+    "plein_ecran": "Ekran mobimba",
+    "progression": "Molongo ya bokoli ya video",
+    "quitter_plein_ecran": "Kobima na ekran mobimba",
+    "reactiver_son": "Kozongisa mongongo"
+  },
+  "marquage": {
+    "consigne": "Bofina {touche} to bofina butɔ mpo na kolakisa",
+    "demarrer": "Kobanda",
+    "enregistrer": "Kobomba ntango",
+    "espace": "Space",
+    "marquer": "Kolakisa « {mot} »",
+    "recommencer": "Kobanda lisusu",
+    "termine": "Maloba nyonso elakisami !"
+  },
+  "partage": {
+    "echec": "Bokaboli elongi te.",
+    "erreur": "Libunga ntango ya kokabola.",
+    "texte_partage": "Boyeba {titre} na AfricanS",
+    "titre": "Kokabola video oyo",
+    "vous_partagez": "Bozali kokabola {titre}."
+  },
+  "presentation": {
+    "compris": "Nasosoli",
+    "sous_titre": "Ba video na bino, na nkota na biso nyonso"
+  },
+  "proposer": {
+    "ajouter_territoire": "Kobakisa etuka…",
+    "auteur_reel": "Mokomi ya solo",
+    "auteur_reel_placeholder": "Kombo ya mokomi ya solo ya nzembo (soki ezali)",
+    "autre_langue": "Mosusu (bolimbola)…",
+    "decharge": "Ngai nazali mokomi ya nzembo oyo te mpe nasengi lotomo moko te na ntina na yango.",
+    "description_placeholder": "Bolimbola video na mokuse (ezali na bopusi te)",
+    "erreurs": {
+      "decharge_requise": "Bosengeli kondima maloba ya kolongola lotomo.",
+      "envoi": "Libunga ntango ya kotinda video.",
+      "format_video": "Ndenge ya video ebongi te. Ndenge endimami : MP4, WebM.",
+      "format_vignette": "Ndenge ya elili ya moke ebongi te. Ndenge endimami : JPG, PNG, WebP.",
+      "langue_requise": "Bolimbola lokota ya ebandeli ya video.",
+      "taille_video": "Fisye ya video eleki ndelo ya 500 Mo.",
+      "taille_vignette": "Elili ya moke eleki ndelo ya 5 Mo.",
+      "titre_requis": "Motó ya likambo esengeli.",
+      "video_requise": "Fisye ya video esengeli."
+    },
+    "fichier_video": "Fisye ya video",
+    "fichier_video_aide": "MP4 to WebM, kino 500 Mo.",
+    "langue_aide": "Lokota oyo balobi to bayembi na video.",
+    "langue_initiale": "Lokota ya ebandeli ya video",
+    "preciser_langue": "Bolimbola lokota ya video",
+    "selectionner_langue": "Kopona lokota…",
+    "succes_texte": "Video na bino etindami mpe ekopanzama soki mokambi andimi yango.",
+    "succes_titre": "Video etindami !",
+    "territoires": "Bituka",
+    "titre": "Kopendekisa video",
+    "titre_placeholder": "Motó ya video",
+    "vignette": "Elili ya moke",
+    "vignette_aide": "JPG, PNG to WebP, kino 5 Mo (ezali na bopusi te)."
+  },
+  "reactions": {
+    "connectez_vous": "Bokota",
+    "connexion_requise": "{lien} mpo na kolinga to kokabola video oyo.",
+    "je_n_aime_pas": "Nalingi te"
+  },
+  "video": {
+    "ajoutee_le": "Ebakisami na",
+    "aucun_enregistre": "Makomi na nse moko te ebombami na lokota oyo.",
+    "aucun_sous_titre": "Makomi na nse moko te ezali mpo na sikawa.",
+    "auteur": "Mokomi",
+    "catalogue": "Katalogi ya Vidafrica",
+    "connexion_requise": "{lien} mpo na kopendekisa video to kopesa makomi na nse.",
+    "erreur_chargement": "Libunga ntango ya koyeisa video",
+    "fermer_atelier": "Kokanga esika ya mosala",
+    "indisponible": "Video ezali te.",
+    "informations": "Makambo",
+    "introuvable": "Video emonani te",
+    "langue_video": "Lokota ya video",
+    "mention_auteur": "Makomi na nse epesami na {auteur}. Plateforme ezali na mokumba te soki bobongoli ezali sembo te.",
+    "mention_auteur_langue": "Makomi na nse na {langue} epesami na {auteur}. Plateforme ezali na mokumba te soki bobongoli ezali sembo te.",
+    "mention_courtoisie": "Makomi na nse oyo esalemi ezali likabo ya bolingi, ezali ya mosali ya mayele te.",
+    "mention_droits": "Mosalisi alobi ete azali mokomi ya mosala oyo te mpe asengi lotomo moko te na ntina na yango.",
+    "nombre_langues": "{n} lokota | {n} lokota | {n} nkota",
+    "proposer_sous_titre": "Kopendekisa makomi na nse",
+    "proposer_sous_titre_long": "Boyebi lokota ya video oyo ? Bopendekisa makomi na nse",
+    "retour_catalogue": "Kozonga na katalogi",
+    "sous_titres": "Makomi na nse",
+    "sous_titres_enregistres": "Makomi na nse ebombami"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "C'est quoi Vidafrica ?",
+    "description": "Vidafrica met à l'honneur la musique, les clips et les films africains, et surtout les langues dans lesquelles ils sont créés.",
+    "filtres": "Filtres",
+    "langues": "Langues",
+    "pagination": "Pagination des vidéos",
+    "recherche_placeholder": "Titre, artiste, film…",
+    "titre_page": "Vidafrica : vidéos sous-titrées en langues africaines {'|'} AfricanS",
+    "total": "aucune vidéo | {n} vidéo | {n} vidéos",
+    "toutes_langues": "Toutes les langues",
+    "vide": "Aucune vidéo pour le moment",
+    "vide_recherche": "Aucune vidéo ne correspond à votre recherche"
+  },
+  "capture": {
+    "avancer_avant_couper": "Laissez la vidéo avancer un peu avant de couper le sous-titre.",
+    "echec_enregistrement": "Échec de l'enregistrement, réessayez.",
+    "ici": "Sous-titrer ici",
+    "jusqu_a_la_fin": "Sous-titrer jusqu'à la fin",
+    "passer": "Passer (blanc)",
+    "passer_titre": "Aucun dialogue ici : avancer sans créer de sous-titre",
+    "piste_requise": "Sélectionnez ou créez une piste éditable ci-dessous pour démarrer le sous-titrage direct.",
+    "raccourci_couper": "{espace} pour couper",
+    "raccourcis_saisie": "{entree} valider · {echap} annuler",
+    "reecouter": "Réécouter",
+    "reecouter_titre": "Replacer la lecture au dernier repère",
+    "saisie_placeholder": "Tapez le sous-titre du passage écoulé…",
+    "secondes": "{n} s",
+    "titre": "Au fil de la lecture",
+    "touche_echap": "Échap",
+    "touche_entree": "Entrée",
+    "valider_continuer": "Valider & continuer"
+  },
+  "contribuer": {
+    "aide_direct": "Lancez la vidéo, laissez-la jouer puis coupez pour sous-titrer chaque passage, les temps sont capturés automatiquement.",
+    "aide_karaoke": "Le mode direct crée des sous-titres au niveau du segment. Pour l'effet karaoké mot par mot, affinez ensuite via « Saisie manuelle ».",
+    "aide_manuel": "Saisissez chaque segment avec ses temps de début/fin, puis marquez le timing mot par mot.",
+    "ajouter_langue": "Ajouter une langue",
+    "astuce": "Astuce : mettez la vidéo à la bonne position puis cliquez {icone} pour capturer le temps (en millisecondes).",
+    "aucun_segment": "Aucun segment pour le moment.",
+    "aucune_piste": "Vous n'avez pas encore contribué de piste pour cette vidéo.",
+    "capturer_position": "Capturer la position actuelle de la vidéo",
+    "choisir_langue": "Choisir une langue…",
+    "confirmer_suppression_piste": "Supprimer cette piste de sous-titres ?",
+    "confirmer_suppression_segment": "Supprimer ce segment ?",
+    "confirmer_suppression_timings": "Supprimer les timings mot de ce segment ?",
+    "debut_ms": "Début (ms)",
+    "erreurs": {
+      "chargement": "Erreur de chargement",
+      "chevauchement_autre": "Ce segment chevauche un autre segment.",
+      "chevauchement_existant": "Ce segment chevauche un segment existant.",
+      "debut_fin": "Le début doit être inférieur à la fin",
+      "generique": "Erreur",
+      "rafraichissement": "Erreur de rafraîchissement"
+    },
+    "etats": {
+      "en_attente": "En attente de validation",
+      "masque": "Masquée",
+      "publie": "Publiée"
+    },
+    "fin_ms": "Fin (ms)",
+    "intro": "Votre piste sera publiée après validation par un administrateur ; une fois publiée, vous pouvez toujours la corriger : vos modifications sont prises en compte immédiatement.",
+    "marquer_timings": "Marquer les timings",
+    "marquer_titre": "Marquer les timings mot par mot",
+    "nouveau_segment": "Nouveau segment",
+    "pas_de_timings": "Pas de timings mot, cliquez sur {icone} pour les marquer",
+    "piste_gelee": "Cette piste a été {etat} : elle n'est plus modifiable.",
+    "remarquer": "Remarquer",
+    "saisie_manuelle": "Saisie manuelle",
+    "segments": "{n} segment | {n} segment | {n} segments",
+    "segments_de": "Segments, {langue}",
+    "supprimer_piste": "Supprimer la piste",
+    "supprimer_timings": "Supprimer les timings",
+    "texte_placeholder": "Ex : Bienvenue dans ce documentaire",
+    "texte_segment": "Texte du segment",
+    "titre": "Contribuer des sous-titres"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Réagissez aux vidéos et partagez vos coups de cœur avec votre communauté.",
+        "titre": "Aimer & partager"
+      },
+      "decouvrir": {
+        "texte": "Explorez des vidéos en langues africaines et afrodescendantes, sous-titrées mot à mot.",
+        "titre": "Découvrir des œuvres"
+      },
+      "traduire": {
+        "texte": "Sous-titrez ensemble chansons, films et documentaires pour les rendre accessibles dans d'autres langues.",
+        "titre": "Traduire & sous-titrer"
+      }
+    },
+    "intro": "{marque} met à l'honneur la musique, les clips et les films africains, et surtout les langues dans lesquelles ils sont créés. Grâce au sous-titrage et à la traduction {a_plusieurs}, ces œuvres deviennent accessibles à tous et notre patrimoine artistique voyage bien au-delà de ses frontières.",
+    "intro_a_plusieurs": "faits à plusieurs",
+    "objectif_texte": "Faire rayonner les langues africaines, renforcer la compréhension entre les cultures et promouvoir les œuvres audiovisuelles du continent et de sa diaspora.",
+    "objectif_titre": "Notre objectif",
+    "outils": {
+      "lecteur": "Lecteur vidéo intégré",
+      "reactions": "Réactions & partage",
+      "sous_titrage": "Sous-titrage collaboratif"
+    },
+    "outils_titre": "Les outils à votre disposition",
+    "que_faire": "Ce que vous pouvez y faire",
+    "sous_titre": "Les œuvres africaines, accessibles dans toutes nos langues"
+  },
+  "erreurs": {
+    "authentification_requise": "Authentification requise"
+  },
+  "fil": {
+    "partage_quand": "Partagé {quand}"
+  },
+  "langues": {
+    "amharique": "Amharique",
+    "anglais": "Anglais",
+    "arabe": "Arabe",
+    "bambara": "Bambara",
+    "espagnol": "Espagnol",
+    "francais": "Français",
+    "haoussa": "Haoussa",
+    "lingala": "Lingala",
+    "mandarin": "Mandarin",
+    "peul": "Peul",
+    "portugais": "Portugais",
+    "swahili": "Swahili",
+    "wolof": "Wolof",
+    "yoruba": "Yoruba",
+    "zoulou": "Zoulou"
+  },
+  "lecteur": {
+    "couper_son": "Couper le son",
+    "lecture": "Lecture",
+    "pause": "Pause",
+    "plein_ecran": "Plein écran",
+    "progression": "Barre de progression de la vidéo",
+    "quitter_plein_ecran": "Quitter le plein écran",
+    "reactiver_son": "Réactiver le son"
+  },
+  "marquage": {
+    "consigne": "Appuyez sur {touche} ou cliquez le bouton pour marquer",
+    "demarrer": "Démarrer",
+    "enregistrer": "Enregistrer les timings",
+    "espace": "Espace",
+    "marquer": "Marquer « {mot} »",
+    "recommencer": "Recommencer",
+    "termine": "Tous les mots ont été marqués !"
+  },
+  "partage": {
+    "echec": "Le partage a échoué.",
+    "erreur": "Erreur lors du partage.",
+    "texte_partage": "Découvrez {titre} sur AfricanS",
+    "titre": "Partager cette vidéo",
+    "vous_partagez": "Vous partagez {titre}."
+  },
+  "presentation": {
+    "compris": "J'ai compris",
+    "sous_titre": "Vos vidéos, dans toutes nos langues"
+  },
+  "proposer": {
+    "ajouter_territoire": "Ajouter un territoire…",
+    "auteur_reel": "Auteur réel",
+    "auteur_reel_placeholder": "Nom de l'auteur réel de la chanson (le cas échéant)",
+    "autre_langue": "Autre (préciser)…",
+    "decharge": "Je ne suis pas l'auteur de cette chanson et ne revendique aucun droit à ce sujet.",
+    "description_placeholder": "Décrivez brièvement la vidéo (optionnel)",
+    "erreurs": {
+      "decharge_requise": "Vous devez accepter la mention de décharge de droits.",
+      "envoi": "Erreur lors de l'envoi de la vidéo.",
+      "format_video": "Format vidéo invalide. Formats acceptés : MP4, WebM.",
+      "format_vignette": "Format vignette invalide. Formats acceptés : JPG, PNG, WebP.",
+      "langue_requise": "Veuillez préciser la langue initiale de la vidéo.",
+      "taille_video": "Le fichier vidéo dépasse la limite de 500 Mo.",
+      "taille_vignette": "La vignette dépasse la limite de 5 Mo.",
+      "titre_requis": "Le titre est requis.",
+      "video_requise": "Le fichier vidéo est requis."
+    },
+    "fichier_video": "Fichier vidéo",
+    "fichier_video_aide": "MP4 ou WebM, 500 Mo maximum.",
+    "langue_aide": "Langue parlée ou chantée dans la vidéo.",
+    "langue_initiale": "Langue initiale de la vidéo",
+    "preciser_langue": "Précisez la langue de la vidéo",
+    "selectionner_langue": "Sélectionner la langue…",
+    "succes_texte": "Votre vidéo a été soumise et sera publiée après validation par un administrateur.",
+    "succes_titre": "Vidéo envoyée !",
+    "territoires": "Territoires",
+    "titre": "Proposer une vidéo",
+    "titre_placeholder": "Titre de la vidéo",
+    "vignette": "Vignette",
+    "vignette_aide": "JPG, PNG ou WebP, 5 Mo maximum (optionnel)."
+  },
+  "reactions": {
+    "connectez_vous": "Connectez-vous",
+    "connexion_requise": "{lien} pour aimer ou partager cette vidéo.",
+    "je_n_aime_pas": "Je n'aime pas"
+  },
+  "video": {
+    "ajoutee_le": "Ajoutée le",
+    "aucun_enregistre": "Aucun sous-titre enregistré dans cette langue.",
+    "aucun_sous_titre": "Aucun sous-titre disponible pour le moment.",
+    "auteur": "Auteur",
+    "catalogue": "Catalogue Vidafrica",
+    "connexion_requise": "{lien} pour proposer une vidéo ou contribuer des sous-titres.",
+    "erreur_chargement": "Erreur lors du chargement de la vidéo",
+    "fermer_atelier": "Fermer l'atelier",
+    "indisponible": "Vidéo indisponible.",
+    "informations": "Informations",
+    "introuvable": "Vidéo non trouvée",
+    "langue_video": "Langue de la vidéo",
+    "mention_auteur": "Sous-titres proposés par {auteur}. La plateforme n'est pas responsable de l'exactitude de la traduction.",
+    "mention_auteur_langue": "Sous-titres en {langue} proposés par {auteur}. La plateforme n'est pas responsable de l'exactitude de la traduction.",
+    "mention_courtoisie": "Le sous-titrage réalisé est une courtoisie et n'est aucunement professionnel.",
+    "mention_droits": "Le contributeur déclare ne pas être l'auteur de cette œuvre et ne revendiquer aucun droit à ce sujet.",
+    "nombre_langues": "{n} langue | {n} langue | {n} langues",
+    "proposer_sous_titre": "Proposer un sous-titre",
+    "proposer_sous_titre_long": "Connaissez-vous la langue de cette vidéo ? Proposez un sous-titre",
+    "retour_catalogue": "Retour au catalogue",
+    "sous_titres": "Sous-titres",
+    "sous_titres_enregistres": "Sous-titres enregistrés"
+  }
+}

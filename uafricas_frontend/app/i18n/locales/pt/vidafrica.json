@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "O que é a Vidafrica?",
+    "description": "A Vidafrica valoriza a música, os videoclipes e os filmes africanos e, sobretudo, as línguas em que são criados.",
+    "filtres": "Filtros",
+    "langues": "Línguas",
+    "pagination": "Paginação dos vídeos",
+    "recherche_placeholder": "Título, artista, filme…",
+    "titre_page": "Vidafrica: vídeos legendados em línguas africanas {'|'} AfricanS",
+    "total": "nenhum vídeo | {n} vídeo | {n} vídeos",
+    "toutes_langues": "Todas as línguas",
+    "vide": "Ainda não há vídeos",
+    "vide_recherche": "Nenhum vídeo corresponde à sua pesquisa"
+  },
+  "capture": {
+    "avancer_avant_couper": "Deixe o vídeo avançar um pouco antes de cortar a legenda.",
+    "echec_enregistrement": "Falha ao guardar, tente novamente.",
+    "ici": "Legendar aqui",
+    "jusqu_a_la_fin": "Legendar até ao fim",
+    "passer": "Saltar (vazio)",
+    "passer_titre": "Sem diálogo aqui: avançar sem criar legenda",
+    "piste_requise": "Selecione ou crie uma faixa editável abaixo para iniciar a legendagem direta.",
+    "raccourci_couper": "{espace} para cortar",
+    "raccourcis_saisie": "{entree} validar · {echap} cancelar",
+    "reecouter": "Ouvir de novo",
+    "reecouter_titre": "Repor a reprodução na última marca",
+    "saisie_placeholder": "Escreva a legenda do trecho decorrido…",
+    "secondes": "{n} s",
+    "titre": "Ao longo da reprodução",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Validar e continuar"
+  },
+  "contribuer": {
+    "aide_direct": "Inicie o vídeo, deixe-o correr e depois corte para legendar cada trecho; os tempos são capturados automaticamente.",
+    "aide_karaoke": "O modo direto cria legendas ao nível do segmento. Para o efeito karaoke palavra a palavra, refine depois em «Introdução manual».",
+    "aide_manuel": "Introduza cada segmento com os seus tempos de início/fim e depois marque o timing palavra a palavra.",
+    "ajouter_langue": "Adicionar uma língua",
+    "astuce": "Dica: coloque o vídeo na posição certa e clique em {icone} para capturar o tempo (em milissegundos).",
+    "aucun_segment": "Ainda não há segmentos.",
+    "aucune_piste": "Ainda não contribuiu com nenhuma faixa para este vídeo.",
+    "capturer_position": "Capturar a posição atual do vídeo",
+    "choisir_langue": "Escolher uma língua…",
+    "confirmer_suppression_piste": "Eliminar esta faixa de legendas?",
+    "confirmer_suppression_segment": "Eliminar este segmento?",
+    "confirmer_suppression_timings": "Eliminar os timings de palavras deste segmento?",
+    "debut_ms": "Início (ms)",
+    "erreurs": {
+      "chargement": "Erro de carregamento",
+      "chevauchement_autre": "Este segmento sobrepõe-se a outro segmento.",
+      "chevauchement_existant": "Este segmento sobrepõe-se a um segmento existente.",
+      "debut_fin": "O início deve ser anterior ao fim",
+      "generique": "Erro",
+      "rafraichissement": "Erro de atualização"
+    },
+    "etats": {
+      "en_attente": "A aguardar validação",
+      "masque": "Ocultada",
+      "publie": "Publicada"
+    },
+    "fin_ms": "Fim (ms)",
+    "intro": "A sua faixa será publicada após validação por um administrador; depois de publicada, pode continuar a corrigi-la: as suas alterações são aplicadas de imediato.",
+    "marquer_timings": "Marcar os timings",
+    "marquer_titre": "Marcar os timings palavra a palavra",
+    "nouveau_segment": "Novo segmento",
+    "pas_de_timings": "Sem timings de palavras, clique em {icone} para os marcar",
+    "piste_gelee": "Esta faixa foi {etat}: já não pode ser alterada.",
+    "remarquer": "Marcar de novo",
+    "saisie_manuelle": "Introdução manual",
+    "segments": "{n} segmento | {n} segmento | {n} segmentos",
+    "segments_de": "Segmentos, {langue}",
+    "supprimer_piste": "Eliminar a faixa",
+    "supprimer_timings": "Eliminar os timings",
+    "texte_placeholder": "Ex.: Bem-vindo a este documentário",
+    "texte_segment": "Texto do segmento",
+    "titre": "Contribuir com legendas"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Reaja aos vídeos e partilhe os seus favoritos com a sua comunidade.",
+        "titre": "Gostar e partilhar"
+      },
+      "decouvrir": {
+        "texte": "Explore vídeos em línguas africanas e afrodescendentes, legendados palavra a palavra.",
+        "titre": "Descobrir obras"
+      },
+      "traduire": {
+        "texte": "Legende em conjunto canções, filmes e documentários para os tornar acessíveis noutras línguas.",
+        "titre": "Traduzir e legendar"
+      }
+    },
+    "intro": "{marque} valoriza a música, os videoclipes e os filmes africanos e, sobretudo, as línguas em que são criados. Graças à legendagem e à tradução {a_plusieurs}, estas obras tornam-se acessíveis a todos e o nosso património artístico viaja muito além das suas fronteiras.",
+    "intro_a_plusieurs": "feitas em conjunto",
+    "objectif_texte": "Fazer brilhar as línguas africanas, reforçar a compreensão entre culturas e promover as obras audiovisuais do continente e da sua diáspora.",
+    "objectif_titre": "O nosso objetivo",
+    "outils": {
+      "lecteur": "Leitor de vídeo integrado",
+      "reactions": "Reações e partilha",
+      "sous_titrage": "Legendagem colaborativa"
+    },
+    "outils_titre": "As ferramentas à sua disposição",
+    "que_faire": "O que pode fazer aqui",
+    "sous_titre": "As obras africanas, acessíveis em todas as nossas línguas"
+  },
+  "erreurs": {
+    "authentification_requise": "Autenticação obrigatória"
+  },
+  "fil": {
+    "partage_quand": "Partilhado {quand}"
+  },
+  "langues": {
+    "amharique": "Amárico",
+    "anglais": "Inglês",
+    "arabe": "Árabe",
+    "bambara": "Bambara",
+    "espagnol": "Espanhol",
+    "francais": "Francês",
+    "haoussa": "Hauçá",
+    "lingala": "Lingala",
+    "mandarin": "Mandarim",
+    "peul": "Fula",
+    "portugais": "Português",
+    "swahili": "Suaíli",
+    "wolof": "Uolofe",
+    "yoruba": "Iorubá",
+    "zoulou": "Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Desativar o som",
+    "lecture": "Reproduzir",
+    "pause": "Pausa",
+    "plein_ecran": "Ecrã inteiro",
+    "progression": "Barra de progresso do vídeo",
+    "quitter_plein_ecran": "Sair do ecrã inteiro",
+    "reactiver_son": "Reativar o som"
+  },
+  "marquage": {
+    "consigne": "Prima {touche} ou clique no botão para marcar",
+    "demarrer": "Iniciar",
+    "enregistrer": "Guardar os timings",
+    "espace": "Espaço",
+    "marquer": "Marcar «{mot}»",
+    "recommencer": "Recomeçar",
+    "termine": "Todas as palavras foram marcadas!"
+  },
+  "partage": {
+    "echec": "A partilha falhou.",
+    "erreur": "Erro ao partilhar.",
+    "texte_partage": "Descubra {titre} na AfricanS",
+    "titre": "Partilhar este vídeo",
+    "vous_partagez": "Está a partilhar {titre}."
+  },
+  "presentation": {
+    "compris": "Compreendi",
+    "sous_titre": "Os seus vídeos, em todas as nossas línguas"
+  },
+  "proposer": {
+    "ajouter_territoire": "Adicionar um território…",
+    "auteur_reel": "Autor real",
+    "auteur_reel_placeholder": "Nome do autor real da canção (se aplicável)",
+    "autre_langue": "Outra (especificar)…",
+    "decharge": "Não sou o autor desta canção e não reivindico quaisquer direitos sobre ela.",
+    "description_placeholder": "Descreva brevemente o vídeo (opcional)",
+    "erreurs": {
+      "decharge_requise": "Tem de aceitar a declaração de renúncia de direitos.",
+      "envoi": "Erro ao enviar o vídeo.",
+      "format_video": "Formato de vídeo inválido. Formatos aceites: MP4, WebM.",
+      "format_vignette": "Formato de miniatura inválido. Formatos aceites: JPG, PNG, WebP.",
+      "langue_requise": "Especifique a língua original do vídeo.",
+      "taille_video": "O ficheiro de vídeo excede o limite de 500 MB.",
+      "taille_vignette": "A miniatura excede o limite de 5 MB.",
+      "titre_requis": "O título é obrigatório.",
+      "video_requise": "O ficheiro de vídeo é obrigatório."
+    },
+    "fichier_video": "Ficheiro de vídeo",
+    "fichier_video_aide": "MP4 ou WebM, 500 MB no máximo.",
+    "langue_aide": "Língua falada ou cantada no vídeo.",
+    "langue_initiale": "Língua original do vídeo",
+    "preciser_langue": "Especifique a língua do vídeo",
+    "selectionner_langue": "Selecionar a língua…",
+    "succes_texte": "O seu vídeo foi submetido e será publicado após validação por um administrador.",
+    "succes_titre": "Vídeo enviado!",
+    "territoires": "Territórios",
+    "titre": "Propor um vídeo",
+    "titre_placeholder": "Título do vídeo",
+    "vignette": "Miniatura",
+    "vignette_aide": "JPG, PNG ou WebP, 5 MB no máximo (opcional)."
+  },
+  "reactions": {
+    "connectez_vous": "Inicie sessão",
+    "connexion_requise": "{lien} para gostar ou partilhar este vídeo.",
+    "je_n_aime_pas": "Não gosto"
+  },
+  "video": {
+    "ajoutee_le": "Adicionado em",
+    "aucun_enregistre": "Nenhuma legenda guardada nesta língua.",
+    "aucun_sous_titre": "Ainda não há legendas disponíveis.",
+    "auteur": "Autor",
+    "catalogue": "Catálogo Vidafrica",
+    "connexion_requise": "{lien} para propor um vídeo ou contribuir com legendas.",
+    "erreur_chargement": "Erro ao carregar o vídeo",
+    "fermer_atelier": "Fechar o atelier",
+    "indisponible": "Vídeo indisponível.",
+    "informations": "Informações",
+    "introuvable": "Vídeo não encontrado",
+    "langue_video": "Língua do vídeo",
+    "mention_auteur": "Legendas propostas por {auteur}. A plataforma não é responsável pela exatidão da tradução.",
+    "mention_auteur_langue": "Legendas em {langue} propostas por {auteur}. A plataforma não é responsável pela exatidão da tradução.",
+    "mention_courtoisie": "A legendagem realizada é uma cortesia e não é de forma alguma profissional.",
+    "mention_droits": "O contribuidor declara não ser o autor desta obra e não reivindicar quaisquer direitos sobre ela.",
+    "nombre_langues": "{n} língua | {n} língua | {n} línguas",
+    "proposer_sous_titre": "Propor uma legenda",
+    "proposer_sous_titre_long": "Conhece a língua deste vídeo? Proponha uma legenda",
+    "retour_catalogue": "Voltar ao catálogo",
+    "sous_titres": "Legendas",
+    "sous_titres_enregistres": "Legendas guardadas"
+  }
+}

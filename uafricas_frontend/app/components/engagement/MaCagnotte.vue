@@ -11,6 +11,8 @@
 import { onMounted, ref } from 'vue'
 import { useCadeaux, formaterMontant, type Cagnotte } from '~/composables/useCadeaux'
 
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
 const { obtenirMaCagnotte } = useCadeaux()
 const cagnotte = ref<Cagnotte | null>(null)
 const chargement = ref(true)
@@ -28,15 +30,15 @@ onMounted(async () => {
 
 <template>
   <section v-if="!chargement && cagnotte" class="space-y-3">
-    <h2 class="font-oswald text-xl font-bold text-af-encre">Ma cagnotte</h2>
+    <h2 class="font-oswald text-xl font-bold text-af-encre">{{ t('engagement.cagnotte.titre') }}</h2>
 
     <div class="rounded-lg border border-af-bordure p-5 bg-custom-chocolat/5">
-      <p class="text-xs uppercase tracking-wide text-af-atone">Montant cumulé</p>
+      <p class="text-xs uppercase tracking-wide text-af-atone">{{ t('engagement.cagnotte.montant_cumule') }}</p>
       <p class="mt-1 font-oswald text-4xl font-bold text-custom-chocolat">
-        {{ formaterMontant(cagnotte.montant_cumule, cagnotte.devise) }}
+        {{ formaterMontant(cagnotte.montant_cumule, cagnotte.devise, localeIntl) }}
       </p>
       <p class="mt-1 text-xs text-af-atone">
-        Part des cadeaux « soutien financier » qui vous revient.
+        {{ t('engagement.cagnotte.part_explication') }}
       </p>
 
       <!-- Un solde affiché sans cette mention se lit comme un solde retirable. -->
@@ -46,9 +48,8 @@ onMounted(async () => {
       >
         <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 shrink-0 text-af-atone" />
         <span>
-          <strong>Le versement n'est pas encore disponible.</strong>
-          Votre cagnotte s'accumule et sera versable dès la mise en service des
-          paiements réels.
+          <strong>{{ t('engagement.cagnotte.versement_indisponible') }}</strong>
+          {{ t('engagement.cagnotte.versement_explication') }}
         </span>
       </p>
 
@@ -60,11 +61,9 @@ onMounted(async () => {
           icon="fa-solid fa-triangle-exclamation"
           class="mt-0.5 shrink-0 text-af-chocolat"
         />
-        <span>
-          Dont <strong>{{ formaterMontant(cagnotte.part_simulee, cagnotte.devise) }}</strong>
-          issus de paiements simulés (phase de test). Ce montant, et les points
-          correspondants, seront retirés à la mise en service du paiement réel.
-        </span>
+        <i18n-t scope="global" keypath="engagement.cagnotte.part_simulee" tag="span">
+          <template #montant><strong>{{ formaterMontant(cagnotte.part_simulee, cagnotte.devise, localeIntl) }}</strong></template>
+        </i18n-t>
       </p>
     </div>
   </section>

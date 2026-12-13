@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Kobomba mitindo malamu | AfricanS",
+    "aide": "Codimoi ezali nini?",
+    "nouvelle_publication": "Bopanzi ya sika",
+    "categorie": "Lolenge",
+    "tous_territoires": "Bituka nyonso",
+    "effacer_filtres": "Kolongola maponi",
+    "publications": "Mapanzi",
+    "erreur_chargement": "Mapanzi ekokaki koya te",
+    "voir_plus": "Komona mapanzi mingi",
+    "aucune_correspondance": "Bopanzi moko te ekokani na maponi na bino",
+    "aucune_publication": "Bopanzi moko te mpo na sikoyo",
+    "publier_premiere": "Kopanza motuya ya liboso",
+    "recherche_placeholder": "Lisese, lisolo, liloba ya ntina…"
+  },
+  "rail": {
+    "statistiques": "Mitango ya Codimoi",
+    "publications_totales": "Mapanzi nyonso",
+    "ventilation_note": "Bokaboli esalemi na mapanzi {n} oyo emonisami.",
+    "mes_amis": "Baninga na ngai",
+    "envoyer_message": "Kotindela {nom} nsango",
+    "aucun_ami": "Moninga moko te mpo na sikoyo.",
+    "connectez_vous_amis": "Bokota mpo na kozwa baninga na bino.",
+    "posts_populaires": "Mapanzi oyo bato balingi mingi",
+    "aucun_post_populaire": "Bopanzi moko te oyo bato balingi mingi."
+  },
+  "sidebar": {
+    "aucun_ami": "Moninga moko te mpo na sikoyo",
+    "aucun_post_populaire": "Bopanzi moko te oyo bato balingi mingi",
+    "total_likes": "Motango ya Nalingi",
+    "total_vues": "Motango ya botali"
+  },
+  "stats": {
+    "proverbes": "Masese",
+    "citations": "Maloba ya bato",
+    "ressources": "Biloko ya lisolo",
+    "bonnes_pratiques": "Mimeseno malamu",
+    "likes": "Nalingi"
+  },
+  "toast": {
+    "erreur_commentaire": "Libunga na kopanza likanisi",
+    "lien_copie": "Lien ekopiami.",
+    "publication_creee": "Bopanzi esalemi.",
+    "erreur_creation": "Libunga na kosala"
+  },
+  "filtres": {
+    "tout": "Nyonso",
+    "proverbe_adage": "Masese",
+    "citation": "Maloba ya bato",
+    "ressource_historique": "Lisolo",
+    "bonne_pratique": "Mimeseno malamu",
+    "recherche_placeholder": "Koluka lisese, maloba, mokomi..."
+  },
+  "categories": {
+    "proverbe_adage": "Lisese",
+    "citation": "Maloba ya moto",
+    "ressource_historique": "Lisolo",
+    "bonne_pratique": "Momeseno malamu"
+  },
+  "erreurs": {
+    "chargement_posts": "Libunga na koyeisa mapanzi",
+    "post_introuvable": "Bopanzi emonani te",
+    "creation_post": "Libunga na kosala bopanzi",
+    "reaction": "Libunga na kopesa eyano",
+    "chargement_commentaires": "Libunga na koyeisa makanisi",
+    "creation_commentaire": "Libunga na kosala likanisi",
+    "reseau": "Libunga ya reso"
+  },
+  "publier": {
+    "titre": "Bopanzi ya sika",
+    "sous_titre": "Kokabola motuya moko ya Afrika",
+    "selectionnez": "Bopona…",
+    "groupe_ethnique": "Etnie",
+    "aucun": "Moko te",
+    "proverbe_citation": "Lisese / Maloba ya moto",
+    "titre_contenu": "Nkombo ya likambo",
+    "proverbe_placeholder": "Bokoma lisese to maloba…",
+    "titre_placeholder": "Nkombo ya bopanzi na bino…",
+    "auteur_citation": "Mokomi ya maloba",
+    "auteur_placeholder": "Ndakisa : Nelson Mandela",
+    "couleur_fond": "Langi ya nse",
+    "couleur": "Langi {couleur}",
+    "explication": "Ndimbola / Likambo",
+    "explication_placeholder": "Bolimbola ntina to likambo ya motuya oyo…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "bwanya, lisese, afrika",
+    "hashtags_aide": "Bokabola yango na virgule.",
+    "publication_en_cours": "Ezali kopanzama…",
+    "erreur_obligatoires": "Lolenge, likambo mpe etuka esengeli."
+  },
+  "carte": {
+    "explication": "Ndimbola",
+    "explication_deux_points": "Ndimbola :",
+    "non_specifie": "Elakisami te"
+  },
+  "modale": {
+    "vues_non_comptees": "(botali etangami te)",
+    "commentaires": "Makanisi ({n})",
+    "commentaire_placeholder": "Bokabola makanisi na bino...",
+    "aucun_commentaire": "Likanisi moko te mpo na sikoyo.",
+    "premier_commentaire": "Bozala bato ya liboso ya kopesa likanisi!"
+  },
+  "decouverte": {
+    "titre": "Codimoi ezali nini?",
+    "sous_titre": "Mayele ya kobomba makambo ya Afrika mpe ya bana na yango na mokili mobimba",
+    "intro": "Lisolo, bizaleli mpe boyebi ya Afrika mpe ya bato ya libota ya Afrika ekoki kobunga na kolekana ya ntango. {marque} ezali mayele ya lisanga na internet esika moto nyonso akoki {actions} masolo, masese, bizaleli mpe boyebi, mpo ete eloko moko ya motuya ebunga te.",
+    "intro_actions": "kokoma, kobomba mpe kokabola",
+    "ce_que_vous_pouvez": "Oyo bokoki kosala kuna",
+    "recits_titre": "Bokabola masolo na bino",
+    "recits_texte": "Bopanza masolo ya kala, bobomba matatoli mpe bokoma bizaleli mpe mimeseno.",
+    "patrimoine_titre": "Libula oyo ekoki kosimbama te",
+    "patrimoine_texte": "Masese, maloba ya bato mpe boyebi ya bankoko oyo epesami motuya mpe etindami.",
+    "bibliotheque_titre": "Bibliotɛki ya makambo ya kala",
+    "bibliotheque_texte": "Mayele ya lisanga oyo efungwami mpo na bato nyonso, etandami na mitindo mpe pɛpɛlɛ mpo na kotala.",
+    "outils_titre": "Bisaleli oyo ezali mpo na bino",
+    "outil_bibliotheque": "Bibliotɛki ya numerique",
+    "outil_recherche": "Koluka na bozindo",
+    "outil_classement": "Botandi na mitindo",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kobatela mpe koleka mayele ya Afrika, kopalanganisa boyebi ya lisolo mpe kolendisa, uta libota moko kino na oyo elandi, likanisi ya kozala moko mpe ya bokobi kati na Afrika mpe bana na yango na mokili mobimba.",
+    "compris": "Nasosoli"
+  }
+}

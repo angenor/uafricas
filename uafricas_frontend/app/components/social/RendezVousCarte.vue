@@ -7,6 +7,8 @@ const emit = defineEmits<{
   (e: 'messagerie'): void
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -19,20 +21,20 @@ const photo = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', {
+  formaterDate(props.rdv.date_heure, {
     weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
-  }).format(new Date(props.rdv.date_heure)),
+  }),
 )
 
 // Libellé + style du badge de statut (statut persisté ou état dérivé).
 const badge = computed(() => {
-  if (props.rdv.etat_derive === 'expire') return { texte: 'Expiré', classe: 'bg-af-fond text-af-atone' }
-  if (props.rdv.etat_derive === 'termine') return { texte: 'Terminé', classe: 'bg-af-fond text-af-atone' }
+  if (props.rdv.etat_derive === 'expire') return { texte: t('social.rdv.statuts.expire'), classe: 'bg-af-fond text-af-atone' }
+  if (props.rdv.etat_derive === 'termine') return { texte: t('social.rdv.statuts.termine'), classe: 'bg-af-fond text-af-atone' }
   switch (props.rdv.statut) {
-    case 'propose': return { texte: 'En attente', classe: 'bg-af-or/15 text-af-chocolat' }
-    case 'accepte': return { texte: 'Accepté', classe: 'bg-af-vert/10 text-af-vert' }
-    case 'refuse': return { texte: 'Refusé', classe: 'bg-af-faux/10 text-af-faux' }
-    case 'annule': return { texte: 'Annulé', classe: 'bg-af-fond text-af-atone' }
+    case 'propose': return { texte: t('social.rdv.statuts.propose'), classe: 'bg-af-or/15 text-af-chocolat' }
+    case 'accepte': return { texte: t('social.rdv.statuts.accepte'), classe: 'bg-af-vert/10 text-af-vert' }
+    case 'refuse': return { texte: t('social.rdv.statuts.refuse'), classe: 'bg-af-faux/10 text-af-faux' }
+    case 'annule': return { texte: t('social.rdv.statuts.annule'), classe: 'bg-af-fond text-af-atone' }
     default: return { texte: props.rdv.statut, classe: 'bg-af-fond text-af-atone' }
   }
 })
@@ -76,14 +78,14 @@ const peutAnnuler = computed(() =>
         </span>
         <span class="inline-flex items-center gap-1">
           <font-awesome-icon icon="fa-solid fa-clock" />
-          {{ rdv.duree_minutes }} min
+          {{ t('commun.temps.minutes', { n: rdv.duree_minutes }) }}
         </span>
       </div>
     </div>
 
     <!-- Statut « en attente de l'autre » -->
     <p v-if="enAttenteAutre" class="text-xs text-af-atone mt-3">
-      En attente de la réponse de {{ rdv.autre.prenom }}.
+      {{ t('social.rdv.attente_reponse_de', { prenom: rdv.autre.prenom }) }}
     </p>
 
     <!-- Actions -->
@@ -95,21 +97,21 @@ const peutAnnuler = computed(() =>
           class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-custom-green hover:shadow-md transition"
           @click="emit('accepter')"
         >
-          <font-awesome-icon icon="fa-solid fa-check" /> Accepter
+          <font-awesome-icon icon="fa-solid fa-check" /> {{ t('social.amis.accepter') }}
         </button>
         <button
           type="button"
           class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-faux border border-af-faux/30 hover:bg-af-faux/10 transition"
           @click="emit('refuser')"
         >
-          <font-awesome-icon icon="fa-solid fa-xmark" /> Refuser
+          <font-awesome-icon icon="fa-solid fa-xmark" /> {{ t('social.amis.refuser') }}
         </button>
         <button
           type="button"
           class="px-3 py-1.5 rounded-lg text-xs font-semibold text-custom-chocolat border border-custom-chocolat/30 hover:bg-custom-chocolat/5 transition"
           @click="emit('contre')"
         >
-          <font-awesome-icon icon="fa-solid fa-calendar-days" /> Contre-proposer
+          <font-awesome-icon icon="fa-solid fa-calendar-days" /> {{ t('social.rdv.contre_proposer') }}
         </button>
       </template>
 
@@ -119,10 +121,10 @@ const peutAnnuler = computed(() =>
         type="button"
         :disabled="!rdv.peut_rejoindre"
         class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed bg-custom-chocolat"
-        :title="rdv.peut_rejoindre ? 'Rejoindre la visioconférence' : 'Disponible 5 min avant le rendez-vous'"
+        :title="rdv.peut_rejoindre ? t('social.rdv.rejoindre_visio') : t('social.rdv.disponible_5_min')"
         @click="emit('rejoindre')"
       >
-        <font-awesome-icon icon="fa-solid fa-video" /> Rejoindre
+        <font-awesome-icon icon="fa-solid fa-video" /> {{ t('commun.actions.rejoindre') }}
       </button>
 
       <!-- Lien messagerie privée -->
@@ -131,17 +133,17 @@ const peutAnnuler = computed(() =>
         class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-atone hover:bg-af-fond transition"
         @click="emit('messagerie')"
       >
-        <font-awesome-icon icon="fa-solid fa-comments" /> Message
+        <font-awesome-icon icon="fa-solid fa-comments" /> {{ t('social.rdv.message') }}
       </button>
 
       <!-- Annuler -->
       <button
         v-if="peutAnnuler"
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-atone hover:text-af-faux hover:bg-af-faux/10 transition ml-auto"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-atone hover:text-af-faux hover:bg-af-faux/10 transition ms-auto"
         @click="emit('annuler')"
       >
-        <font-awesome-icon icon="fa-solid fa-ban" /> Annuler
+        <font-awesome-icon icon="fa-solid fa-ban" /> {{ t('commun.actions.annuler') }}
       </button>
     </div>
   </article>

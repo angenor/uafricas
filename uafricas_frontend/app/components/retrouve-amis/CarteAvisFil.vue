@@ -1,13 +1,13 @@
 <template>
   <AfricansCartePublication
     :auteur="auteur"
-    :titre="dansLeFil ? `Recherche : ${nomRecherche}` : nomRecherche"
+    :titre="dansLeFil ? t('amis.carte_fil.titre_recherche', { nom: nomRecherche }) : nomRecherche"
     :texte="avis.description_physique || undefined"
     :etiquettes="etiquettes"
     :images="photoComplete ? [photoComplete] : undefined"
     :partages="avis.compteur_partages"
     :actions="['partager']"
-    :quand="`Publié ${dateRelative}`"
+    :quand="t('amis.carte_fil.publie', { quand: dateRelative })"
     @partager="$emit('partager')"
   >
     <!-- Un avis de recherche n'est pas un contenu de plus : c'est un APPEL.
@@ -16,7 +16,7 @@
     <template v-if="dansLeFil" #bandeau>
       <p class="flex items-center gap-2 bg-af-degrade px-4 py-2 text-[13px]/[1.4] font-bold text-white">
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
-        Avis de recherche : aidez à retrouver cette personne
+        {{ t('amis.carte_fil.bandeau') }}
       </p>
     </template>
 
@@ -28,7 +28,7 @@
         class="mx-4 mt-4 flex items-center gap-2 rounded border border-af-vert/30 bg-af-vert/[0.08] px-3 py-2 text-[12px]/[1.4] font-bold text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-heart" />
-        Cette personne a été retrouvée.
+        {{ t('amis.carte_fil.retrouvee') }}
       </p>
     </template>
 
@@ -38,7 +38,7 @@
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
         <font-awesome-icon icon="fa-solid fa-circle-info" />
-        Voir l'avis
+        {{ t('amis.carte_fil.voir_avis') }}
       </NuxtLink>
     </template>
   </AfricansCartePublication>
@@ -67,6 +67,8 @@ const props = withDefaults(defineProps<{
 
 defineEmits<{ partager: [] }>()
 
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -82,11 +84,11 @@ const nomRecherche = computed(() =>
 /** L'auteur d'un avis peut choisir l'anonymat : c'est une garantie du module,
  *  pas une donnée manquante : le pseudonyme n'est alors même pas transmis. */
 const auteur = computed(() => ({
-  nom: props.avis.auteur_anonyme ? 'Anonyme' : (props.avis.auteur_pseudonyme ?? 'Anonyme'),
-  action: props.dansLeFil ? 'recherche une personne perdue de vue' : undefined,
+  nom: props.avis.auteur_anonyme ? t('amis.anonyme') : (props.avis.auteur_pseudonyme ?? t('amis.anonyme')),
+  action: props.dansLeFil ? t('amis.carte_fil.action') : undefined,
 }))
 
-const GENRES: Record<string, string> = { homme: 'Homme', femme: 'Femme' }
+const GENRES: Record<string, string> = { homme: 'amis.genres.homme', femme: 'amis.genres.femme' }
 
 const etiquettes = computed(() => {
   const lieu = [props.avis.ville_rencontre || props.avis.ville, props.avis.pays?.nom]
@@ -95,12 +97,12 @@ const etiquettes = computed(() => {
 
   return [
     props.avis.type_relation
-      ? TYPES_RELATION.find(t => t.value === props.avis.type_relation)?.label ?? props.avis.type_relation
+      ? (() => { const r = TYPES_RELATION.find(x => x.value === props.avis.type_relation); return r ? t(r.label) : props.avis.type_relation })()
       : null,
-    props.avis.genre_recherche ? GENRES[props.avis.genre_recherche] ?? props.avis.genre_recherche : null,
+    props.avis.genre_recherche ? (GENRES[props.avis.genre_recherche] ? t(GENRES[props.avis.genre_recherche]!) : props.avis.genre_recherche) : null,
     props.avis.ecole_rencontre || null,
     lieu || null].filter(Boolean) as string[]
 })
 
-const dateRelative = computed(() => dateRelativeDepuis(props.avis.created_at))
+const dateRelative = computed(() => formaterRelatif(props.avis.created_at))
 </script>

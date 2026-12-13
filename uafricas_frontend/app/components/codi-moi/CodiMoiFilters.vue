@@ -11,8 +11,8 @@
           :value="searchKeywords"
           @input="emit('update:searchKeywords', ($event.target as HTMLInputElement).value)"
           type="text"
-          class="w-full pl-9 pr-3 py-2 text-sm border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all"
-          placeholder="Rechercher un proverbe, une citation, un auteur..."
+          class="w-full ps-9 pe-3 py-2 text-sm border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all"
+          :placeholder="t('codimoi.filtres.recherche_placeholder')"
         />
       </div>
 
@@ -22,12 +22,12 @@
         @change="emit('update:searchPays', ($event.target as HTMLSelectElement).value)"
         class="px-3 py-2 text-sm border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green transition-all sm:w-44 bg-af-surface"
       >
-        <option value="">Tous les territoires</option>
-        <option v-for="pays in PAYS_AFRICAINS" :key="pays" :value="pays">{{ pays }}</option>
+        <option value="">{{ t('codimoi.page.tous_territoires') }}</option>
+        <option v-for="pays in paysAfricainsTries" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>
       </select>
 
       <!-- Catégories en pills compactes -->
-      <div class="flex flex-wrap gap-1.5 sm:border-l sm:border-af-bordure sm:pl-2">
+      <div class="flex flex-wrap gap-1.5 sm:border-s sm:border-af-bordure sm:ps-2">
         <button
           v-for="category in CATEGORIES_POST"
           :key="category.value"
@@ -39,8 +39,8 @@
               : 'bg-af-fond text-af-corps hover:bg-af-bordure'
           "
         >
-          <font-awesome-icon :icon="category.icon" class="mr-1" />
-          {{ category.label }}
+          <font-awesome-icon :icon="category.icon" class="me-1" />
+          {{ t(category.cle) }}
         </button>
       </div>
     </div>
@@ -55,6 +55,13 @@ defineProps<{
   searchKeywords: string
   searchPays: string
 }>()
+
+const { t } = useI18n()
+
+// Territoires : nom affiché localisé, tri sur ce nom ; la valeur reste le nom fr.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
+const paysAfricainsTries = computed(() => [...PAYS_AFRICAINS].sort((a, b) => nomTerritoire(a).localeCompare(nomTerritoire(b), localeTerritoires.value)))
 
 const emit = defineEmits<{
   'update:activeCategory': [value: string]

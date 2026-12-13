@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "Gịnị bụ AfricanS?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) bụ netwọk mba ụwa nke na-achịkọta ndị Afrịka na ndị sitere n'Afrịka gburugburu ụwa iji kwalite ụkpụrụ omenala, akụ na ụba, na sayensị nke Afrịka. Netwọk a na-achọ mmepe na-adigide nke kọntinent site n'ịdị n'otu nke ndị Afrịka na nka ndị nọ na mba ofesi."
+    },
+    "q2": {
+      "question": "Kedu ka m ga-esi debanye aha na nyiwe a?",
+      "reponse": "Ị nwere ike idebanye aha site n'ịpị bọtịnụ “Banye” n'ogwe ntụgharị, wee họrọ “Mepụta akaụntụ”. Dejupụta fọm ndebanye aha na ozi gbasara gị. A ga-ezitere gị email nkwenye iji mee ka akaụntụ gị rụọ ọrụ."
+    },
+    "q3": {
+      "question": "Kedu ka m ga-esi bụrụ onye mmekọ AfricanS?",
+      "reponse": "Iji bụrụ onye mmekọ, gaa na peeji “Bụrụ Onye Mmekọ” dị na menu. Dejupụta fọm arịrịọ mmekọ, kọwaa nzukọ gị, ihe kpaliri gị na ụdị mmekọ ị chọrọ. Otu anyị ga-enyocha arịrịọ gị."
+    },
+    "q4": {
+      "question": "Gịnị bụ mmemme mgbanwe sabbatical?",
+      "reponse": "Mmemme mgbanwe sabbatical na-enye ndị otu netwọk ohere isonye na mgbanwe n'etiti mpaghara Afrịka na ndị nọ na mba ofesi. Ọ na-akwalite ịkekọrịta nka, ịnyefe ihe ọmụma na ime ka njikọ dị n'etiti obodo ndị Afrịka n'ụwa niile sie ike."
+    },
+    "q5": {
+      "question": "Kedu ka m ga-esi chọta ọkachamara na nyiwe a?",
+      "reponse": "Gaa na ngalaba “Ndị ọkachamara” site na menu bụ isi. Ị nwere ike ịchọ ndị ọkachamara site na ngalaba nka, mpaghara ma ọ bụ ọpụrụiche. Profaịlụ ọkachamara ọ bụla na-akọwa ntozu ya, ahụmahụ ya na ngalaba ọrụ ya."
+    },
+    "q6": {
+      "question": "Kedu ka m ga-esi nye aka n'ọchịchị?",
+      "reponse": "Ngalaba “Ọchịchị” na-enye gị ohere isonye site n'ọtụtụ ngwa: FactCheck iji nyochaa ozi, IdeaForces iji tụọ aro echiche bara uru, na BadGoodhabits iji chọpụta omume ọjọọ a ga-alụso ọgụ. A na-enyocha onyinye ọ bụla tupu e bipụta ya."
+    },
+    "q7": {
+      "question": "Nyiwe a ọ bụ n'efu?",
+      "reponse": "Ee, ndebanye aha na iji ọrụ ndị bụ isi nke AfricanS bụ kpamkpam n'efu. Nyiwe a dabere n'ọrụ afọ ofufo nke ndị otu ya na nkwado nke ndị mmekọ ya. Enwere ike ịnye ụfọdụ ọrụ pụrụ iche n'ọdịnihu."
+    },
+    "q8": {
+      "question": "Kedu ka m ga-esi kpọtụrụ otu AfricanS?",
+      "reponse": "Ị nwere ike ịkpọtụrụ anyị site na email na uafricas{'@'}gmail.com ma ọ bụ site na peeji kọntaktị anyị. Otu anyị ga-agba mbọ zaa arịrịọ gị ngwa ngwa o kwere mee."
+    },
+    "badge": "Enyemaka",
+    "titre": "Ajụjụ A Na-ajụkarị",
+    "intro": "Chọta azịza nye ajụjụ a na-ajụkarị gbasara AfricanS.",
+    "pas_trouve": "Ị chọtaghị azịza gị?",
+    "contacter_directement": "Biko, kpọtụrụ anyị ozugbo.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Ajụjụ a na-ajụkarị - Chọta azịza nye ajụjụ gị gbasara AfricanS."
+  },
+  "partenaires": {
+    "badge": "Ọnụ maka Afrịka",
+    "intro": "Chọpụta nzukọ ndị na-akwado ọrụ anyị maka mmepe na-adigide n'Afrịka niile.",
+    "reseau_titre": "Netwọk ndị mmekọ raara onwe ha nye",
+    "texte": "AfricanS na-arụkọ ọrụ na nzukọ mba ụwa, ụlọ ọrụ na ụlọ ọrụ gọọmentị ndị na-ekerịta ọhụụ anyị nke Afrịka dị n'otu ma na-aga n'ihu. Ndị mmekọ anyị na-enye aka n'ụzọ siri ike na mmepe omenala, akụ na ụba na sayensị nke kọntinent.",
+    "rejoindre": "Ị chọrọ isonye na netwọk ndị mmekọ anyị?",
+    "titre_page": "Ndị Mmekọ Anyị - AfricanS",
+    "meta_description": "Chọpụta ndị mmekọ AfricanS na-akwado mmepe na-adigide n'Afrịka."
+  },
+  "mission": {
+    "qui": {
+      "p1": "Anyị bụ netwọk mba ụwa nke na-achịkọta ndị Afrịka niile na ndị sitere n'Afrịka kwenyere n'ụkpụrụ ọma Afrịka n'ihe gbasara omenala, akụ na ụba, na sayensị. Netwọk a na-akpali ndị Afrịka ka ha weghachi ntụkwasị obi ha n'akụkọ ihe mere eme Afrịka, n'ụkpụrụ omenala bara uru na mmepe na-adigide nke Afrịka. Ọ dabere n'ịkwalite ịdị n'otu nke ndị Afrịka, nka ndị nọ na mba ofesi, na omume ọma na nka na-adigide nke kọntinent.",
+      "p2": "Africans nwere Ọfịs mba ụwa, nke bụ otu ndị isi n'ọkwa mba ụwa. Netwọk a nwekwara n'ime mpaghara ọ bụla Kọmitii mba na-ejikọ, nke a na-ahọpụta ndị isi ya site na ntuli aka, ndị isi Africans na-anabatakwa ha.",
+      "p3": "Ọfịs mba ụwa na-ewube Ụlọ omenala Afrịka na nke ndị sitere n'Afrịka na mpaghara niile iji kwalite ụkpụrụ omenala, akụ na ụba na sayensị nke Afrịka. Ọfịs a dabere na Kọmitii mba na-ejikọ iji hazie mmemme ma mee ka ọ dị mfe ịrụ ọrụ gbasara (i) mmemme mgbanwe sabbatical, (ii) ịkwalite ZLECAF, (iii) mmepe njem nleta na-adigide n'Afrịka, (iv) ịgbasa ọrụ ngo “Obodo Afrịka dị n'otu karịa ókè mpaghara”.",
+      "p4": "Africans na-adaberekwa n'Otu ntụle pụrụ iche iji kwalite isiokwu metụtara Afrịka, dịka: ịdị n'otu Afrịka, agụmakwụkwọ, ahụike, ụzọ mmepe, ụkpụrụ omenala na mmepe, ndị nọ na mba ofesi na onyinye ha na mmepe, ọgụgụ isi arụrụ arụ na ọha mmadụ, netwọk mgbasa ozi ọha na obodo Afrịka nke oge a, na ndị ọzọ.",
+      "titre": "Ndị ole ka anyị bụ?"
+    },
+    "badge": "Nkwa anyị",
+    "intro": "Ịkwalite ụkpụrụ kachasị mma nke Afrịka na nke ndị sitere n'Afrịka maka mmepe na-adigide nke kọntinent.",
+    "responsable_role": "Onye isi na-edu AfricanS",
+    "objectifs": {
+      "titre": "Ebumnuche Anyị",
+      "o1": "Ịkwalite ụkpụrụ omenala Afrịka na nke ndị sitere n'Afrịka bara uru",
+      "o2": "Ime ka ịdị n'otu nke ndị sitere n'Afrịka sie ike",
+      "o3": "Ịkwalite nlọghachi nke ndị Afrịka nọ na mba ofesi na onyinye ha na mmepe",
+      "o4": "Ịkwado mmepe nke ahịa Afrịka na ịkwalite ZLECAF",
+      "o5": "Ịkwalite nka ndị Afrịka n'ọkwa niile",
+      "o6": "Iweghachi akụkọ ihe mere eme Afrịka na imepe ụzọ maka ụzọ mmepe ọhụrụ"
+    },
+    "titre_page": "Ọrụ Anyị - AfricanS",
+    "meta_description": "Chọpụta ọrụ na ebumnuche AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Ka anyị kparịta ụka",
+    "intro": "Ajụjụ, aro ma ọ bụ arịrịọ maka mmekọ? Biko, degara anyị.",
+    "envoyer_message": "Zigara anyị ozi",
+    "nom_complet": "Aha zuru oke",
+    "sujet": "Isiokwu",
+    "sujet_placeholder": "Isiokwu ozi gị",
+    "message": "Ozi",
+    "message_placeholder": "Kọwaa arịrịọ gị…",
+    "envoyer": "Ziga ozi",
+    "coordonnees": "Kọntaktị anyị",
+    "telephone": "Ekwentị",
+    "suivez_nous": "Soro anyị",
+    "questions_frequentes": "Ajụjụ a na-ajụkarị",
+    "consulter_faq": "Lelee FAQ anyị iji chọta azịza ngwa ngwa.",
+    "voir_faq": "Hụ FAQ",
+    "titre_page": "Kọntaktị - AfricanS",
+    "meta_description": "Kpọtụrụ otu AfricanS maka ajụjụ ọ bụla ma ọ bụ arịrịọ maka mmekọ."
+  }
+}

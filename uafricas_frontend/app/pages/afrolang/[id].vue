@@ -2,7 +2,7 @@
   <div class="min-h-screen flex items-center justify-center bg-af-fond">
     <div class="text-center">
       <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-indigo border-t-transparent mx-auto mb-4" />
-      <p class="text-af-atone">Ouverture du livestream...</p>
+      <p class="text-af-atone">{{ $t('afrolang.redirection.ouverture_livestream') }}</p>
     </div>
   </div>
 </template>

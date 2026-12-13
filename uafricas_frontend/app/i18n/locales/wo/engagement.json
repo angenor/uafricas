@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} kado | {n} kado | {n} kado"
+  },
+  "erreurs": {
+    "chargement_compte": "Mënuñu yeb sa kontu jëf ci mbooloo mi.",
+    "chargement_page": "Mënuñu yeb sa jëf ci mbooloo mi leegi."
+  },
+  "page": {
+    "titre": "Sama jëf ci mbooloo mi",
+    "titre_page": "Sama jëf ci mbooloo mi | AfricanS",
+    "fil_compte": "Sama kont",
+    "sous_titre": "Say poñ, sa dayo, fu say poñ jóge ak jaar-jaaru li nga am yépp.",
+    "vide_titre": "Amagoo poñ",
+    "vide_detail": "Lii mooy lépp luy indi poñ ci platfòrm bi. Bu sa jëf bu jëkk dëggalee, sa limu poñ, sa dayo ak sa jaar-jaar dinañu feeñ fii.",
+    "a_partir_de": "(ci {n} ba kaw)",
+    "autres": "Yeneen"
+  },
+  "paiement_simule": {
+    "titre": "Fey bu ñuy nate, jamono jéemantu",
+    "texte": "Amul benn xaalis bu ñuy jël ci dëgg te amul benn xaalis bu ñuy fey ci dëgg.",
+    "purge": "Poñ yi ñu am ci kado ci jamono jii dinañu leen {retires} bu feyum dëgg tàmbalee, ak kees yi ci aju.",
+    "retires": "far"
+  },
+  "cagnotte": {
+    "titre": "Sama kees",
+    "montant_cumule": "Xaalis bi dajaloo",
+    "part_explication": "Sa wàll ci kado yu « ndimbalu xaalis » yi.",
+    "versement_indisponible": "Fey gi mënagul a am.",
+    "versement_explication": "Sa kees mi ngi dajaloo te dinañu la ko fey bu feyum dëgg tàmbalee.",
+    "part_simulee": "Ci biir, {montant} jóge na ci fey yu ñuy nate (jamono jéemantu). Xaalis boobu ak poñ yi ci aju dinañu leen far bu feyum dëgg tàmbalee."
+  },
+  "badge_statut": {
+    "titre": "Dayo : {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Am nga ko ci {date}"
+  },
+  "badges": {
+    "titre": "Samay maandarga",
+    "obtenus": "Yi nga am",
+    "a_debloquer": "Yi nga war a ubbi",
+    "aucun": "Amagoo benn maandarga. Li nga war a def mi ngi ci suuf.",
+    "distinction_manuelle": "Maandarga bu ekip bi jox"
+  },
+  "cadeaux_recus": {
+    "titre": "Kado yi nga jot",
+    "a_offert": "may na {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Samay poñ",
+    "ce_mois": "{n} ci weer wii",
+    "prochain_palier": "Tappa bi ci topp :",
+    "encore": "des na {n} poñ",
+    "voir_tout": "Xoolal sama jëf yépp ci mbooloo mi",
+    "voir_tout_detail": "Fu say poñ jóge, say maandarga ak sa jaar-jaar yépp"
+  },
+  "resume": {
+    "solde": "Limu poñ yi",
+    "points_ce_mois": "{nb} poñ ci weer wii | {nb} poñ ci weer wii | {nb} poñ ci weer wii",
+    "mon_statut": "Sama dayo",
+    "derniere_activite": "Jëf bu mujj ci {date}",
+    "reputation": "Tur",
+    "score_confiance": "Poñu kóolute",
+    "prochain_statut": "Dayo bi ci topp :",
+    "points_avant": "{nb} poñ balaa {statut} | {nb} poñ balaa {statut} | {nb} poñ balaa {statut}",
+    "seuils": "{de} poñ → {a} poñ",
+    "statut_max": "Dayo bi gëna kawe am nga ko",
+    "statut_max_detail": "Am nga dayo bi gëna kawe ci natt bi. Say poñ dañuy wéy di yokku."
+  },
+  "ventilation": {
+    "titre": "Fu samay poñ jóge",
+    "total_gagne": "{n} poñ lañu am ci lépp | {n} poñ lañu am ci lépp | {n} poñ lañu am ci lépp",
+    "solde_courant": "limu leegi :",
+    "ecart": "Sa {solde} ({valeur_solde}) ak li nga {gagne} ({valeur_gagne}) yemuñu. Loolu baax na : limu poñ mënul a wàcc ci suufu tus, kon poñ yu ñuy wàññi yu ëpp loolu, duñu leen jàppale.",
+    "ecart_solde": "limu leegi",
+    "ecart_gagne": "am ci lépp",
+    "mouvements": "{n} jëf | {n} jëf | {n} jëf"
+  },
+  "historique": {
+    "titre": "Jaar-jaaru samay poñ",
+    "categorie": "Xeet",
+    "toutes_categories": "Xeet yépp",
+    "du": "Ci",
+    "au": "Ba",
+    "aucun_filtre": "Amul benn jëf bu dëppoo ak tànn yii.",
+    "aucun": "Amagul benn jëf.",
+    "ecrete": "wàññi nañu ko ba {nb} poñ (dig bu bés bi) | wàññi nañu ko ba {nb} poñ (dig bu bés bi) | wàññi nañu ko ba {nb} poñ (dig bu bés bi)",
+    "plafond_atteint": "dig bi jot na, amul benn poñ bu ñu yokk",
+    "reputation": "tur {valeur}",
+    "solde": "lim {n}",
+    "pagination": "Xët {page} / {pages} - {nb} jëf | Xët {page} / {pages} - {nb} jëf | Xët {page} / {pages} - {nb} jëf"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Seetlu xibaar",
+    "biblio_humaine": "Dencukaay téere bu nit",
+    "video": "Wideyo Vidafrica",
+    "fiche_pays": "Kayitu réew",
+    "profil": "Porofil",
+    "chaine_tv": "Kanaalu tele",
+    "station_radio": "Rajo",
+    "emission_tele": "Porogaraamu tele",
+    "emission_radio": "Porogaraamu rajo",
+    "episode_tele": "Pàccu tele",
+    "episode_radio": "Pàccu rajo",
+    "personnalite_connue": "Nit ku siiw",
+    "recette_culinaire": "Toggin",
+    "cadeau": "Kado ci internet"
+  },
+  "mes_cadeaux": {
+    "titre": "Kado",
+    "recus": "Yi nga jot",
+    "offerts": "Yi nga may",
+    "aucun_recu": "Jotagoo benn kado.",
+    "aucun_offert": "Mayagoo benn kado.",
+    "de": "jóge ci {nom}",
+    "a": "jëm ci {nom}",
+    "en_points": "kado ci poñ",
+    "simule": "ñu nate",
+    "simule_titre": "Fey bu ñuy nate : dinañu ko far bu feyum dëgg tàmbalee"
+  },
+  "offrir": {
+    "bouton": "May benn kado",
+    "titre": "May benn kado",
+    "pour": "Ngir {nom}",
+    "chargement_catalogue": "Mi ngi yeb katalog bi…",
+    "erreur_catalogue": "Katalogu kado yi nekkul ci jamono jii.",
+    "connexion_requise": "Duggal ngir may benn kado.",
+    "erreur_envoi": "Mënuñu waajal yónnee gi.",
+    "erreur_confirmation": "Dëggal feyum bi antuwul.",
+    "choisir_cadeau": "Tànnal benn kado",
+    "plus_pts": "+{nb} poñ | +{nb} poñ | +{nb} poñ",
+    "plus_points": "+{nb} poñ | +{nb} poñ | +{nb} poñ",
+    "comment": "Nan nga ko bëgg a may ?",
+    "mode_soutien": "Ndimbalu xaalis",
+    "mode_soutien_detail": "{beneficiaire} dem ci keesu ki ko jot, {plateforme} dem ci platfòrm bi. Dina jot itam {points}.",
+    "mode_points": "Kado ci poñ",
+    "mode_points_detail": "Ki ko jot dina am {points}, te amul wàllu xaalis : lépp ci platfòrm bi lay dem.",
+    "message_libelle": "Benn kàddu ngir ànd ak moom",
+    "message_placeholder": "Jërëjëf ci lii !",
+    "recap_cadeau": "Kado",
+    "recap_beneficiaire": "Ki koy jot",
+    "recap_montant": "Xaalis",
+    "recap_part_beneficiaire": "Wàllu ki koy jot",
+    "recap_part_plateforme": "Wàllu platfòrm bi",
+    "recap_points": "Poñ yi nga may",
+    "reference": "Limu seede : {reference}",
+    "choisir_issue": "Tànnal ni fey bu ñuy nate bi di jeexee :",
+    "succes_titre": "Yónnee nañu kado bi !",
+    "succes_points": "{nom} jot na sa {cadeau} ak {points}.",
+    "succes_sans_points": "{nom} jot na sa {cadeau}. Joxe poñ ci kado taxawalees na leegi.",
+    "echec_titre": "Fey gi antuwul",
+    "echec_detail": "Jëluñu benn xaalis, joxeewuñu benn poñ. Mën nga ko jéemaat saa su la neexee.",
+    "simuler_echec": "Nate benn ñàkk ndam",
+    "confirmer_paiement": "Dëggalal fey gi"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} dokkal | {n} dokkal | {n} dokke"
+  },
+  "erreurs": {
+    "chargement_compte": "Loowgol konte tawtoragol mon waawaaki.",
+    "chargement_page": "Loowgol tawtoragol mon waawaaki jooni."
+  },
+  "page": {
+    "titre": "Tawtoragol am",
+    "titre_page": "Tawtoragol am | AfricanS",
+    "fil_compte": "Konte am",
+    "sous_titre": "Keɓe mon, ngonka mon, iwdi keɓe mon e daartol timmungol ko keɓuɗon.",
+    "vide_titre": "On keɓaani keɓe tawo",
+    "vide_detail": "Ɗoo ko ko addata keɓe e platfoorm oo fof. Gila golle mon adanɗe jaɓaama, keɓe mon, ngonka mon e daartol mon maa peeñ ɗoo.",
+    "a_partir_de": "(gila {n})",
+    "autres": "Goɗɗi"
+  },
+  "paiement_simule": {
+    "titre": "Njoɓdi mbaawka, sahaa ndaartol",
+    "texte": "Alaa kaalis ƴettaa goonga, alaa kaalis neldaa goonga.",
+    "purge": "Keɓe heɓaaɗe e dokke e nder sahaa oo maa {retires} so njoɓdi goonga fuɗɗii, wondude e moofirɗe jokkondirɗe e mum.",
+    "retires": "ittee"
+  },
+  "cagnotte": {
+    "titre": "Moofirde am",
+    "montant_cumule": "Kaalis moofaaɗo",
+    "part_explication": "Geɗal dokke « ballal ngalu » ngal heɓoton.",
+    "versement_indisponible": "Yoɓugol woodaani tawo.",
+    "versement_explication": "Moofirde mon ina ɓeydoo, maa yoɓe gila njoɓdi goonga fuɗɗii.",
+    "part_simulee": "E nder mum {montant} iwi e njoɓdi mbaawka (sahaa ndaartol). Kaalis oo, e keɓe jokkondirɗe e mum, maa ittee so njoɓdi goonga fuɗɗii."
+  },
+  "badge_statut": {
+    "titre": "Ngonka : {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Heɓaa {date}"
+  },
+  "badges": {
+    "titre": "Maandeeji am",
+    "obtenus": "Heɓaaɗi",
+    "a_debloquer": "Ɗi udditetee",
+    "aucun": "Alaa maande tawo. Sardiiji ɗi haani timminde ina ɗoo ley.",
+    "distinction_manuelle": "Teddungal ngal jawdi golle hokki"
+  },
+  "cadeaux_recus": {
+    "titre": "Dokke heɓaaɗe",
+    "a_offert": "hokkii {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Keɓe am",
+    "ce_mois": "{n} e lewru nduu",
+    "prochain_palier": "Taarde garoyoore :",
+    "encore": "keddi {n} pts",
+    "voir_tout": "Ndaar tawtoragol am fof",
+    "voir_tout_detail": "Iwdi keɓe mon, maandeeji mon e daartol mon timmungol"
+  },
+  "resume": {
+    "solde": "Keɓe keddiiɗe",
+    "points_ce_mois": "{nb} keɓal e lewru nduu | {nb} keɓal e lewru nduu | {nb} keɓe e lewru nduu",
+    "mon_statut": "Ngonka am",
+    "derniere_activite": "Golle sakkitiiɗe {date}",
+    "reputation": "Innde moƴƴere",
+    "score_confiance": "Limoore hoolaare",
+    "prochain_statut": "Ngonka garowo :",
+    "points_avant": "{nb} keɓal ado {statut} | {nb} keɓal ado {statut} | {nb} keɓe ado {statut}",
+    "seuils": "{de} pts → {a} pts",
+    "statut_max": "Ngonka ɓurngo toowde heɓaama",
+    "statut_max_detail": "On keɓii ngonka ɓurngo toowde e limto oo. Keɓe mon ina ɓeydoo tan."
+  },
+  "ventilation": {
+    "titre": "Ɗo keɓe am iwi",
+    "total_gagne": "{n} keɓal heɓaa fof | {n} keɓal heɓaa fof | {n} keɓe heɓaaɗe fof",
+    "solde_courant": "keɓe keddiiɗe jooni :",
+    "ecart": "{solde} mon ({valeur_solde}) ina seerti e {gagne} fof ({valeur_gagne}). Ɗum ko no haani : keɓe keddiiɗe njippotaa les sifir, ɗuum waɗi lohre ɓurnde keerol ngol limtetaake.",
+    "ecart_solde": "keɓe keddiiɗe jooni",
+    "ecart_gagne": "ko heɓaa",
+    "mouvements": "{n} wayla | {n} wayla | {n} waylaaji"
+  },
+  "historique": {
+    "titre": "Daartol keɓe am",
+    "categorie": "Sifaa",
+    "toutes_categories": "Sifaaji fof",
+    "du": "Gila",
+    "au": "Haa",
+    "aucun_filtre": "Alaa wayla fotondiri e suɓe ɗee.",
+    "aucun": "Alaa wayla tawo.",
+    "ecrete": "taƴaa e {nb} keɓal (keerol ñalawma) | taƴaa e {nb} keɓal (keerol ñalawma) | taƴaa e {nb} keɓe (keerol ñalawma)",
+    "plafond_atteint": "keerol heɓaama, alaa keɓal ɓeydaa",
+    "reputation": "innde moƴƴere {valeur}",
+    "solde": "keɓe keddiiɗe {n}",
+    "pagination": "Hello {page} / {pages} - {nb} wayla | Hello {page} / {pages} - {nb} wayla | Hello {page} / {pages} - {nb} waylaaji"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Tabbintingol goonga",
+    "biblio_humaine": "Suudu defte aadee",
+    "video": "Widewo Vidafrica",
+    "fiche_pays": "Karte leydi",
+    "profil": "Porfil",
+    "chaine_tv": "Kanaal telee",
+    "station_radio": "Rajo",
+    "emission_tele": "Porogaram telee",
+    "emission_radio": "Porogaram rajo",
+    "episode_tele": "Fecco telee",
+    "episode_radio": "Fecco rajo",
+    "personnalite_connue": "Neɗɗo lollo",
+    "recette_culinaire": "Laawol defgol",
+    "cadeau": "Dokkal enternet"
+  },
+  "mes_cadeaux": {
+    "titre": "Dokke",
+    "recus": "Heɓaaɗe",
+    "offerts": "Hokkaaɗe",
+    "aucun_recu": "On keɓaani dokkal tawo.",
+    "aucun_offert": "On okkaani dokkal tawo.",
+    "de": "iwde e {nom}",
+    "a": "e {nom}",
+    "en_points": "dokkal keɓe",
+    "simule": "mbaawka",
+    "simule_titre": "Njoɓdi mbaawka : maa ittee so njoɓdi goonga fuɗɗii"
+  },
+  "offrir": {
+    "bouton": "Hokku dokkal",
+    "titre": "Hokku dokkal",
+    "pour": "Ngam {nom}",
+    "chargement_catalogue": "Ina loowa katalog…",
+    "erreur_catalogue": "Katalog dokke ina heɓotaake jooni.",
+    "connexion_requise": "Naatee ngam hokkude dokkal.",
+    "erreur_envoi": "Nelgol ngol waawaaki moƴƴineede.",
+    "erreur_confirmation": "Tabbintingol njoɓdi waawaaki.",
+    "choisir_cadeau": "Suɓee dokkal",
+    "plus_pts": "+{nb} pt | +{nb} pt | +{nb} pts",
+    "plus_points": "+{nb} keɓal | +{nb} keɓal | +{nb} keɓe",
+    "comment": "No njiɗɗon hokkirde ɗum ?",
+    "mode_soutien": "Ballal ngalu",
+    "mode_soutien_detail": "{beneficiaire} ina yaha e moofirde heɓoowo oo, {plateforme} e platfoorm oo. O heɓay kadi {points}.",
+    "mode_points": "Dokkal keɓe",
+    "mode_points_detail": "Heɓoowo oo ina heɓa {points}, alaa geɗal ngalu : kaalis oo fof ina rutta e platfoorm oo.",
+    "message_libelle": "Konngol ngam wondude e mum",
+    "message_placeholder": "A jaaraama e ndii loowdi !",
+    "recap_cadeau": "Dokkal",
+    "recap_beneficiaire": "Heɓoowo",
+    "recap_montant": "Kaalis",
+    "recap_part_beneficiaire": "Geɗal heɓoowo",
+    "recap_part_plateforme": "Geɗal platfoorm",
+    "recap_points": "Keɓe hokkaaɗe",
+    "reference": "Maande : {reference}",
+    "choisir_issue": "Suɓee gasgol njoɓdi mbaawka :",
+    "succes_titre": "Dokkal neldaama !",
+    "succes_points": "{nom} heɓii {cadeau} mon e {points}.",
+    "succes_sans_points": "{nom} heɓii {cadeau} mon. Hokkugol keɓe e dokke darnaama jooni.",
+    "echec_titre": "Njoɓdi timmaani",
+    "echec_detail": "Alaa kaalis ƴettaa, alaa keɓal hokkaa. Mbaawon fuɗɗitaade sahaa fof ko njiɗɗon.",
+    "simuler_echec": "Waɗ no juumre waɗii",
+    "confirmer_paiement": "Tabbintin njoɓdi"
+  }
+}

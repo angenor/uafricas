@@ -170,8 +170,38 @@ interface ApiResponse<T> {
   error: string | null
 }
 
+/**
+ * Libellé d'une catégorie : traduit (`projets.gouvernance.<famille>.<slug>`)
+ * quand le composable dispose de `t`, sinon texte français de référence.
+ * Un slug inconnu s'affiche tel quel, comme avant.
+ */
+function libelleCategorie(
+  slug: string | null | undefined,
+  libelles: Record<string, string>,
+  famille: 'categories_probleme' | 'categories_proposition',
+  traduire?: (cle: string) => string,
+): string {
+  const cle = slug ?? 'autre'
+  if (!(cle in libelles)) return cle
+  return traduire ? traduire(`projets.gouvernance.${famille}.${cle}`) : libelles[cle]!
+}
+
+/** Clé i18n d'une catégorie connue (traduite à l'affichage, suit la langue), sinon `undefined`. */
+function cleCategorie(
+  slug: string | null | undefined,
+  libelles: Record<string, string>,
+  famille: 'categories_probleme' | 'categories_proposition',
+): string | undefined {
+  const cle = slug ?? 'autre'
+  return cle in libelles ? `projets.gouvernance.${famille}.${cle}` : undefined
+}
+
 /** Mapper une contribution API vers l'interface frontend ContributionCitoyenne */
-function mapperContribution(api: ApiContribution, apiBase: string): ContributionCitoyenne {
+function mapperContribution(
+  api: ApiContribution,
+  apiBase: string,
+  traduire?: (cle: string) => string,
+): ContributionCitoyenne {
   const typePratique = api.type_pratique === 'mauvaise' || api.type_pratique === 'bonne'
     ? (api.type_pratique as TypePratique)
     : undefined
@@ -230,19 +260,17 @@ function mapperContribution(api: ApiContribution, apiBase: string): Contribution
     base.preuveType = (api.preuve_type as TypePreuve | null) ?? undefined
     base.imageUrl = mapperUrlAbsolue(api.image_couverture_url, apiBase)
   } else if (api.type === 'badhabits') {
-    const categorieLabel = api.categorie
-      ? (LIBELLES_CATEGORIE_PROBLEME[api.categorie] ?? api.categorie)
-      : 'Autre'
+    const categorieLabel = libelleCategorie(api.categorie, LIBELLES_CATEGORIE_PROBLEME, 'categories_probleme', traduire)
     base.problematique = {
       categorie: categorieLabel,
+      categorieCle: cleCategorie(api.categorie, LIBELLES_CATEGORIE_PROBLEME, 'categories_probleme'),
       gravite: mapperGraviteProblematique(api.gravite),
     }
   } else if (api.type === 'ideaforces') {
-    const categorieLabel = api.categorie
-      ? (LIBELLES_CATEGORIE_PROPOSITION[api.categorie] ?? api.categorie)
-      : 'Autre'
+    const categorieLabel = libelleCategorie(api.categorie, LIBELLES_CATEGORIE_PROPOSITION, 'categories_proposition', traduire)
     base.proposition = {
       objectif: categorieLabel,
+      objectifCle: cleCategorie(api.categorie, LIBELLES_CATEGORIE_PROPOSITION, 'categories_proposition'),
       moyens: [],
       beneficiaires: [],
       impact: api.gravite ?? '',
@@ -401,6 +429,16 @@ export function useGouvernance() {
   const userStore = useUserStore()
   const loading = ref(false)
   const error = ref<string | null>(null)
+  // Libellés de catégorie traduits à la lecture. `useI18n` n'existe que dans
+  // un `setup` : appelé ailleurs, on retombe sur les libellés français.
+  let traduire: ((cle: string) => string) | undefined
+  try {
+    const { t } = useI18n()
+    traduire = (cle: string) => t(cle)
+  }
+  catch {
+    traduire = undefined
+  }
 
   /** Construire les headers avec token JWT si authentifie */
   function authHeaders(): Record<string, string> {
@@ -451,7 +489,7 @@ export function useGouvernance() {
     }
 
     return {
-      contributions: reponse.data.contributions.map(c => mapperContribution(c, assetBase)),
+      contributions: reponse.data.contributions.map(c => mapperContribution(c, assetBase, traduire)),
       total: reponse.data.total,
       totalPages: reponse.data.total_pages,
     }

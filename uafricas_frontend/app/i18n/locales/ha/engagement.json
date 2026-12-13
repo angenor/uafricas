@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "kyauta {n} | kyauta {n} | kyaututtuka {n}"
+  },
+  "erreurs": {
+    "chargement_compte": "Ba a iya lodawar asusun himmarku ba.",
+    "chargement_page": "Ba a iya lodawar himmarku a yanzu ba."
+  },
+  "page": {
+    "titre": "Himmata",
+    "titre_page": "Himmata | AfricanS",
+    "fil_compte": "Asusuna",
+    "sous_titre": "Makinku, matsayinku, asalin makinku da cikakken tarihin ribar da kuka samu.",
+    "vide_titre": "Ba ku da maki tukuna",
+    "vide_detail": "Ga duk abin da ke ba da maki a dandalin. Daga aikinku na farko da aka amince da shi, ma'aunin makinku, matsayinku da tarihinku za su bayyana a nan.",
+    "a_partir_de": "(daga {n})",
+    "autres": "Wasu"
+  },
+  "paiement_simule": {
+    "titre": "Biyan kuɗi na gwaji, lokacin gwaji",
+    "texte": "Ba a cire kowane kuɗi da gaske ba kuma ba a biya kowane kuɗi da gaske ba.",
+    "purge": "Makin da aka samu ta kyauta a wannan lokaci za a {retires} idan aka fara biyan kuɗi na gaske, tare da ajiyar kuɗin da suka dace.",
+    "retires": "cire su"
+  },
+  "cagnotte": {
+    "titre": "Ajiyar kuɗina",
+    "montant_cumule": "Jimillar kuɗi",
+    "part_explication": "Rabon kyaututtukan \"tallafin kuɗi\" da ya zo muku.",
+    "versement_indisponible": "Ba a iya fitar da kuɗi ba tukuna.",
+    "versement_explication": "Ajiyar kuɗinku tana ƙaruwa kuma za a iya fitar da ita da zarar an fara biyan kuɗi na gaske.",
+    "part_simulee": "Daga ciki {montant} sun fito daga biyan kuɗi na gwaji (lokacin gwaji). Za a cire wannan kuɗi, da makin da suka dace, idan aka fara biyan kuɗi na gaske."
+  },
+  "badge_statut": {
+    "titre": "Matsayi: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "An samu ranar {date}"
+  },
+  "badges": {
+    "titre": "Lambobin yabona",
+    "obtenus": "Da aka samu",
+    "a_debloquer": "Don buɗewa",
+    "aucun": "Babu lambar yabo a yanzu. Sharuɗɗan da za a cika suna nan a ƙasa.",
+    "distinction_manuelle": "Karramawa daga ƙungiyar"
+  },
+  "cadeaux_recus": {
+    "titre": "Kyaututtukan da aka karɓa",
+    "a_offert": "ya ba da {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Makina",
+    "ce_mois": "{n} a wannan wata",
+    "prochain_palier": "Mataki na gaba:",
+    "encore": "saura maki {n}",
+    "voir_tout": "Duba duk himmata",
+    "voir_tout_detail": "Asalin makinku, lambobin yabonku da cikakken tarihinku"
+  },
+  "resume": {
+    "solde": "Ma'aunin maki",
+    "points_ce_mois": "maki {nb} a wannan wata | maki {nb} a wannan wata | maki {nb} a wannan wata",
+    "mon_statut": "Matsayina",
+    "derniere_activite": "Aiki na ƙarshe ranar {date}",
+    "reputation": "Suna",
+    "score_confiance": "Makin amincewa",
+    "prochain_statut": "Matsayi na gaba:",
+    "points_avant": "maki {nb} kafin {statut} | maki {nb} kafin {statut} | maki {nb} kafin {statut}",
+    "seuils": "maki {de} → maki {a}",
+    "statut_max": "An kai matsayi mafi girma",
+    "statut_max_detail": "Kun kai matsayi mafi girma a ma'auni. Makinku suna ci gaba da taruwa."
+  },
+  "ventilation": {
+    "titre": "Daga ina makina suke fitowa",
+    "total_gagne": "maki {n} da aka samu gaba ɗaya | maki {n} da aka samu gaba ɗaya | maki {n} da aka samu gaba ɗaya",
+    "solde_courant": "ma'auni na yanzu:",
+    "ecart": "{solde} ({valeur_solde}) naku ya bambanta da jimillar {gagne} ({valeur_gagne}). Wannan al'ada ce: ma'auni ba zai taɓa sauka ƙasa da sifili ba, don haka ba a ɗauki ragin da ya wuce wannan iyaka ba.",
+    "ecart_solde": "Ma'auni na yanzu",
+    "ecart_gagne": "da aka samu",
+    "mouvements": "motsi {n} | motsi {n} | motsi {n}"
+  },
+  "historique": {
+    "titre": "Tarihin makina",
+    "categorie": "Rukuni",
+    "toutes_categories": "Duk rukunoni",
+    "du": "Daga",
+    "au": "Zuwa",
+    "aucun_filtre": "Babu motsin da ya dace da waɗannan matatai.",
+    "aucun": "Babu motsi a yanzu.",
+    "ecrete": "an taƙaita zuwa maki {nb} (iyakar yini) | an taƙaita zuwa maki {nb} (iyakar yini) | an taƙaita zuwa maki {nb} (iyakar yini)",
+    "plafond_atteint": "an kai iyaka, ba a ƙara maki ba",
+    "reputation": "suna {valeur}",
+    "solde": "ma'auni {n}",
+    "pagination": "Shafi {page} / {pages} - motsi {nb} | Shafi {page} / {pages} - motsi {nb} | Shafi {page} / {pages} - motsi {nb}"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Tantance gaskiya",
+    "biblio_humaine": "Ɗakin karatu na mutum",
+    "video": "Bidiyon Vidafrica",
+    "fiche_pays": "Shafin yanki",
+    "profil": "Bayanan martaba",
+    "chaine_tv": "Tashar talabijin",
+    "station_radio": "Tashar rediyo",
+    "emission_tele": "Shirin talabijin",
+    "emission_radio": "Shirin rediyo",
+    "episode_tele": "Kashin talabijin",
+    "episode_radio": "Kashin rediyo",
+    "personnalite_connue": "Fitaccen mutum",
+    "recette_culinaire": "Girke-girke",
+    "cadeau": "Kyautar intanet"
+  },
+  "mes_cadeaux": {
+    "titre": "Kyaututtuka",
+    "recus": "Da aka karɓa",
+    "offerts": "Da aka bayar",
+    "aucun_recu": "Ba ku karɓi kyauta ba tukuna.",
+    "aucun_offert": "Ba ku ba da kyauta ba tukuna.",
+    "de": "daga {nom}",
+    "a": "zuwa ga {nom}",
+    "en_points": "kyautar maki",
+    "simule": "na gwaji",
+    "simule_titre": "Biyan kuɗi na gwaji: za a cire shi idan aka fara biyan kuɗi na gaske"
+  },
+  "offrir": {
+    "bouton": "Ba da kyauta",
+    "titre": "Ba da kyauta",
+    "pour": "Ga {nom}",
+    "chargement_catalogue": "Ana lodawar kundin kyaututtuka…",
+    "erreur_catalogue": "Kundin kyaututtuka ba ya samuwa a yanzu.",
+    "connexion_requise": "Ku shiga don ba da kyauta.",
+    "erreur_envoi": "Ba a iya shirya aikawa ba.",
+    "erreur_confirmation": "Tabbatar da biyan kuɗi ta kasa.",
+    "choisir_cadeau": "Zaɓi kyauta",
+    "plus_pts": "+maki {nb} | +maki {nb} | +maki {nb}",
+    "plus_points": "+maki {nb} | +maki {nb} | +maki {nb}",
+    "comment": "Ta yaya kuke son bayar da ita?",
+    "mode_soutien": "Tallafin kuɗi",
+    "mode_soutien_detail": "{beneficiaire} suna zuwa ajiyar kuɗin wanda aka ba, {plateforme} zuwa dandalin. Yana kuma karɓar {points}.",
+    "mode_points": "Kyautar maki",
+    "mode_points_detail": "Wanda aka ba yana karɓar {points}, ba tare da rabon kuɗi ba: duka yana zuwa dandalin.",
+    "message_libelle": "Kalma don rakiyar ta",
+    "message_placeholder": "Na gode da wannan abu!",
+    "recap_cadeau": "Kyauta",
+    "recap_beneficiaire": "Wanda aka ba",
+    "recap_montant": "Adadin kuɗi",
+    "recap_part_beneficiaire": "Rabon wanda aka ba",
+    "recap_part_plateforme": "Rabon dandalin",
+    "recap_points": "Makin da aka bayar",
+    "reference": "Lamba: {reference}",
+    "choisir_issue": "Zaɓi sakamakon biyan kuɗi na gwaji:",
+    "succes_titre": "An aika kyauta!",
+    "succes_points": "{nom} ya karɓi {cadeau} naku da {points}.",
+    "succes_sans_points": "{nom} ya karɓi {cadeau} naku. An dakatar da ba da maki ta kyauta a yanzu.",
+    "echec_titre": "Biyan kuɗi bai kammala ba",
+    "echec_detail": "Ba a cire kowane kuɗi ba, ba a ba da maki ba. Kuna iya sake farawa a duk lokacin da kuke so.",
+    "simuler_echec": "Kwaikwayi gazawa",
+    "confirmer_paiement": "Tabbatar da biyan kuɗi"
+  }
+}

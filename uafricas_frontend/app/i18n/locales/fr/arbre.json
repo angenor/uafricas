@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Même personne",
+    "pere": "Père de {nom}",
+    "mere": "Mère de {nom}",
+    "enfant": "Enfant de {nom}",
+    "grand_pere": "Grand-père de {nom}",
+    "grand_mere": "Grand-mère de {nom}",
+    "petit_enfant": "Petit-enfant de {nom}",
+    "arriere_grand_pere": "Arrière-grand-père de {nom}",
+    "arriere_grand_mere": "Arrière-grand-mère de {nom}",
+    "arriere_petit_enfant": "Arrière-petit-enfant de {nom}",
+    "frere": "Frère de {nom}",
+    "soeur": "Sœur de {nom}",
+    "oncle": "Oncle de {nom}",
+    "tante": "Tante de {nom}",
+    "neveu": "Neveu de {nom}",
+    "niece": "Nièce de {nom}",
+    "grand_oncle": "Grand-oncle de {nom}",
+    "grand_tante": "Grand-tante de {nom}",
+    "petit_neveu": "Petit-neveu/nièce de {nom}",
+    "cousin": "Cousin de {nom}",
+    "cousine": "Cousine de {nom}",
+    "cousin_degre": "Cousin au {degre}ème degré de {nom}",
+    "cousine_degre": "Cousine au {degre}ème degré de {nom}",
+    "ancetre": "Ancêtre de {nom} ({n} générations)",
+    "descendant": "Descendant de {nom} ({n} générations)"
+  },
+  "incompletude": {
+    "parents_manquants": "Parents manquants",
+    "parent_manquant": "Parent manquant",
+    "mere_manquante": "Mère manquante",
+    "pere_manquant": "Père manquant"
+  },
+  "assistant": {
+    "vous": "vous",
+    "cette_personne": "cette personne",
+    "non_passer": "Non, passer",
+    "je_ne_sais_pas": "Je ne sais pas",
+    "a_rejoint": "{nom} a rejoint l’arbre.",
+    "idle": "Très bien. Cliquez sur une personne de l’arbre pour l’enrichir.",
+    "fin": "Bravo, votre arbre prend forme ! 🌳 Vous pouvez maintenant l’enrichir librement en cliquant directement sur les personnes de l’arbre.",
+    "phases": {
+      "moi": "Vous",
+      "parents": "Vos parents",
+      "ascendants": "Vos ancêtres",
+      "enfants": "Vos enfants",
+      "descendants": "Vos petits-enfants",
+      "fin": "Terminé"
+    },
+    "menu": {
+      "parent": "Un parent",
+      "enfant": "Un enfant",
+      "conjoint": "Un(e) conjoint(e)",
+      "fin": "Non, c’est tout"
+    },
+    "actions": {
+      "parent": "Ajouter un parent",
+      "enfant": "Ajouter un enfant",
+      "conjoint": "Ajouter un(e) conjoint(e)"
+    },
+    "questions": {
+      "moi": "Bonjour ! Construisons votre arbre ensemble. Pour commencer, parlez-nous de vous : quel est votre nom ?",
+      "pere": "Qui est le père de {nom} ?",
+      "mere": "Et qui est la mère de {nom} ?",
+      "asc_gate": "Souhaitez-vous renseigner les parents de {nom} ?",
+      "gp_pere": "Qui est le père de {nom} ?",
+      "gp_mere": "Et la mère de {nom} ?",
+      "enfants_gate": "Avez-vous des enfants, {nom} ?",
+      "premier_enfant": "Parlez-nous de votre premier enfant.",
+      "cet_enfant": "Parlez-nous de cet enfant.",
+      "enfants_encore": "Avez-vous un autre enfant ?",
+      "desc_gate": "Est-ce que {nom} a des enfants ?",
+      "enfant_de": "Parlez-nous d’un enfant de {nom}.",
+      "desc_encore": "{nom} a-t-il/elle un autre enfant ?",
+      "ctx_menu": "Que souhaitez-vous ajouter à {nom} ?",
+      "ctx_parent": "Qui est le parent de {nom} ?",
+      "ctx_conjoint": "Qui est le/la conjoint(e) de {nom} ?",
+      "ctx_encore": "Souhaitez-vous ajouter autre chose à {nom} ?"
+    },
+    "erreurs": {
+      "boucle": "Ce lien créerait une boucle dans l’arbre (une personne ne peut pas être son propre ancêtre).",
+      "lien_existant": "Un lien de ce type existe déjà entre ces deux personnes.",
+      "creation_lien": "Erreur lors de la création du lien.",
+      "creation_personne": "Erreur lors de la création de la personne.",
+      "connexion": "Connexion perdue. Veuillez réessayer."
+    },
+    "titre": "Assistant arbre",
+    "recommencer": "Recommencer",
+    "confirmer_recommencer": "Recommencer la conversation ? Les personnes déjà ajoutées resteront dans l’arbre.",
+    "invite_clic": "Cliquez sur une personne de l'arbre pour l'enrichir.",
+    "voir_mon_arbre": "Voir mon arbre"
+  },
+  "genre": {
+    "homme": "Homme",
+    "femme": "Femme",
+    "autre": "Autre",
+    "non_precise": "Non précisé",
+    "masculin": "Masculin",
+    "feminin": "Féminin",
+    "ne_souhaite_pas": "Ne souhaite pas préciser"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Le nom est obligatoire.",
+    "annee_invalide": "Année de naissance invalide.",
+    "prenoms": "Prénom(s)",
+    "nom_requis": "Nom *",
+    "annee_naiss_courte": "Année naiss.",
+    "lieu_naiss_courte": "Lieu naiss.",
+    "personne_decedee": "Personne décédée",
+    "annee_invalide_courte": "Année invalide",
+    "nom": "Nom",
+    "nom_famille": "Nom de famille",
+    "prenoms_label": "Prénoms",
+    "prenoms_optionnel": "Prénoms (optionnel)",
+    "genre": "Genre",
+    "annee_naissance": "Année de naissance",
+    "annee_exemple": "ex : 1920",
+    "lieu_naissance": "Lieu de naissance",
+    "lieu_exemple": "ex : Dakar, Sénégal",
+    "statut": "Statut",
+    "en_vie": "En vie",
+    "decede": "Décédé(e)",
+    "enregistrer_modifications": "Enregistrer les modifications",
+    "ajouter_personne": "Ajouter la personne"
+  },
+  "lecture_seule": {
+    "bandeau": "Arbre de {nom}, Lecture seule"
+  },
+  "permission": {
+    "edition": "Édition",
+    "lecture_seule": "Lecture seule"
+  },
+  "invitation": {
+    "invite": "{nom} vous invite à collaborer",
+    "permission": "Permission : {permission}",
+    "accepter": "Accepter",
+    "refuser": "Refuser"
+  },
+  "personne": {
+    "ne_en": "né(e) en {annee}",
+    "decede_en": "décédé(e) en {annee}",
+    "ne_abrege": "n. {annee}"
+  },
+  "modes": {
+    "complet": "Vue complète",
+    "ascendant": "Ancêtres",
+    "descendant": "Descendants"
+  },
+  "barre_outils": {
+    "branches_a_completer": "branche à compléter | branche à compléter | branches à compléter"
+  },
+  "decouverte": {
+    "sous_titre": "Construire, préserver et transmettre votre héritage familial",
+    "intro": "L'histoire de nos familles se perd parfois avec le temps, les distances et les migrations. {marque} vous aide à reconstituer votre arbre généalogique africain ou afrodescendant, à {memoire} et à transmettre votre héritage aux générations futures, ensemble, en famille.",
+    "intro_memoire": "préserver la mémoire des vôtres",
+    "ce_que_vous_pouvez": "Ce que vous pouvez faire",
+    "outils": "Les outils à votre disposition",
+    "objectif_titre": "Notre objectif",
+    "objectif": "Préserver la mémoire des familles africaines et afrodescendantes, reconnecter les lignées dispersées par l'histoire et les migrations, et renforcer les liens entre les générations.",
+    "fonctions": {
+      "construire_titre": "Construisez votre arbre",
+      "construire_texte": "Bâtissez votre arbre généalogique en famille et reliez les générations, main dans la main.",
+      "photos_titre": "Ajoutez des photos",
+      "photos_texte": "Donnez un visage aux vôtres en attachant une photo à chaque membre de l'arbre.",
+      "correspondances_titre": "Retrouvez vos correspondances",
+      "correspondances_texte": "Découvrez d'autres membres dont l'arbre recoupe le vôtre et confirmez ensemble vos correspondances."
+    },
+    "outils_liste": {
+      "interactif": "Arbre interactif",
+      "photos": "Photos",
+      "validation": "Validation collaborative"
+    },
+    "ce_que_vous_pouvez_y": "Ce que vous pouvez y faire",
+    "compris": "J'ai compris"
+  },
+  "mon_arbre": "Mon arbre",
+  "votre_arbre": "Votre arbre",
+  "autre_arbre": "Autre arbre",
+  "suggestion": {
+    "rejeter": "Rejeter",
+    "attente_autre": "En attente de confirmation de l'autre membre",
+    "criteres": {
+      "nom_identique": "Nom identique",
+      "nom_similaire": "Nom similaire",
+      "meme_lieu": "Même lieu",
+      "lieu_proche": "Lieu proche",
+      "dates_compatibles": "Dates compatibles",
+      "meme_genre": "Même genre"
+    },
+    "statuts": {
+      "en_attente": "En attente",
+      "confirmee_de_mon_cote": "Confirmé de votre côté",
+      "confirmee": "Confirmée mutuellement",
+      "rejetee": "Rejetée"
+    }
+  },
+  "lien": {
+    "pere": "Père",
+    "mere": "Mère",
+    "parent": "Parent",
+    "parent_non_precise": "Parent (non précisé)",
+    "conjoint": "Conjoint(e)",
+    "parent_generique": "Parent (générique)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Veuillez sélectionner une personne",
+    "choisir_type": "Veuillez choisir un type de lien",
+    "relier_avec": "Relier avec",
+    "rechercher_personne": "Rechercher une personne…",
+    "chargement_personnes": "Chargement des personnes…",
+    "aucune_personne": "Aucune personne trouvée",
+    "type_lien": "Type de lien",
+    "creation": "Création…",
+    "creer_lien": "Créer le lien"
+  },
+  "date_inconnue": "Inconnue",
+  "panneau": {
+    "ajouter_parent_de": "Ajouter un parent de {nom}",
+    "ajouter_enfant_de": "Ajouter un enfant de {nom}",
+    "ajouter_conjoint_de": "Ajouter un(e) conjoint(e) de {nom}",
+    "modifier_nom": "Modifier {nom}",
+    "fiche_personne": "Fiche personne",
+    "nb_parents": "aucun parent | {n} parent | {n} parents",
+    "nb_enfants": "aucun enfant | {n} enfant | {n} enfants",
+    "nb_conjoints": "aucun conjoint | {n} conjoint | {n} conjoints",
+    "voir_detail": "Voir le détail complet",
+    "actions": "Actions",
+    "supprimer_question": "Supprimer {nom} ?",
+    "personne_retiree": "Cette personne sera retirée de l'arbre.",
+    "liens_supprimes": "aucun lien familial ne sera supprimé. | {n} lien familial sera supprimé. | {n} liens familiaux seront supprimés.",
+    "suppression": "Suppression..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} est son père",
+    "est_sa_mere": "{nom} est sa mère",
+    "est_son_parent": "{nom} est son parent",
+    "non_renseigne": "Non renseigné",
+    "non_renseignee": "Non renseignée",
+    "personne_ajoutee": "Personne ajoutée !",
+    "ajoute_a_arbre": "{nom} a été ajouté(e) à votre arbre généalogique.",
+    "etape": "Étape {n} / {total}",
+    "optionnel": "(optionnel)",
+    "quel_lien": "Quel lien ?",
+    "passer": "Passer",
+    "prefere_classique": "Vous préférez un formulaire classique ?",
+    "formulaire_rapide": "Formulaire rapide",
+    "accroche": {
+      "ajout_parent": "Ajoutons un parent à {nom}",
+      "ajout_enfant": "Ajoutons un enfant à {nom}",
+      "nom": "Comment s’appelle ce membre de votre famille ?",
+      "prenom_nom": "Magnifique ! Et quel est le prénom de {nom} ?",
+      "prenom": "Et quel est son prénom ?",
+      "genre_nom": "Pour mieux connaître {nom}…",
+      "genre": "Pour mieux le/la connaître…",
+      "vivant_nom": "{nom} est-il/elle toujours parmi nous ?",
+      "vivant": "Cette personne est-elle toujours parmi nous ?",
+      "naissance_decede_nom": "Savez-vous quand {nom} a vu le jour ?",
+      "naissance_decede": "Savez-vous quand cette personne a vu le jour ?",
+      "naissance_nom": "Savez-vous quand {nom} est né(e) ?",
+      "naissance": "Savez-vous quand cette personne est née ?",
+      "lieu_nom": "Et où {nom} a-t-il/elle vu le jour ?",
+      "lieu": "Et où a-t-il/elle vu le jour ?",
+      "recap_nom": "Voici le portrait de {nom} !",
+      "recap": "Voici le récapitulatif !"
+    },
+    "transitions": {
+      "merci_souvenir": "Merci pour ce souvenir",
+      "honorons": "Honorons sa mémoire",
+      "continuons": "Continuons…",
+      "parfait": "Parfait !",
+      "tres_bien": "Très bien !",
+      "presque": "Presque terminé !",
+      "encore_un_peu": "Encore un peu…",
+      "bientot_fini": "C’est bientôt fini !"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree : Mon arbre généalogique | AfricanS",
+    "pagination": "{debut}–{fin} sur {total}",
+    "aide": "C'est quoi Rootstree ?",
+    "ajouter_personne": "Ajouter une personne",
+    "personnes_enregistrees": "aucune personne enregistrée | {n} personne enregistrée | {n} personnes enregistrées",
+    "rechercher_personne": "Rechercher une personne",
+    "rechercher_placeholder": "Rechercher par nom ou prénom…",
+    "arbre_vide": "Votre arbre est vide",
+    "arbre_vide_texte": "Ajoutez votre première personne pour commencer à construire votre arbre généalogique.",
+    "ajouter_premiere": "Ajouter ma première personne",
+    "mon_espace": "Mon espace",
+    "decouvertes": "Découvertes",
+    "nouvelle_personne": "Nouvelle personne"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Erreur lors du chargement des découvertes",
+    "erreur_confirmation": "Erreur lors de la confirmation",
+    "erreur_rejet": "Erreur lors du rejet",
+    "titre": "Mes Découvertes",
+    "description": "Explorez les correspondances détectées entre votre arbre et ceux d'autres membres de la communauté.",
+    "vide_titre": "Aucune correspondance pour l'instant",
+    "vide_texte": "Enrichissez votre arbre généalogique avec plus de personnes, noms et lieux pour augmenter vos chances de découvrir des liens familiaux.",
+    "enrichir": "Enrichir mon arbre",
+    "nouvelles": "Nouvelles suggestions",
+    "en_attente_autre": "En attente de l'autre membre",
+    "confirmees": "Correspondances confirmées",
+    "confirmee": "Confirmée",
+    "voir_dans_arbre": "Voir dans l'arbre"
+  },
+  "fiche": {
+    "sous_titre": "Fiche d'une personne de votre arbre",
+    "fiche": "Fiche",
+    "introuvable": "Personne introuvable",
+    "introuvable_texte": "Cette fiche n'existe pas ou ne fait pas partie de votre arbre.",
+    "retour_arbre": "Retour à l'arbre",
+    "naissance": "Naissance",
+    "deces": "Décès",
+    "confirmer_suppression": "Confirmer la suppression de {nom} ?",
+    "suppression_texte": "Cette action supprimera la personne de votre arbre et tous ses liens familiaux associés.",
+    "suppression_en_cours": "Suppression…",
+    "supprimer_definitivement": "Supprimer définitivement",
+    "ajouter_lien": "Ajouter un lien familial",
+    "nouveau_lien": "Nouveau lien familial",
+    "cette_fiche": "Cette fiche",
+    "visualisation": "Visualisation",
+    "toutes_personnes": "Toutes les personnes",
+    "parents": "Parents",
+    "enfants": "Enfants",
+    "conjoints": "Conjoints",
+    "enfant": "Enfant",
+    "aucun_parent": "Aucun parent enregistré",
+    "aucun_enfant": "Aucun enfant enregistré",
+    "aucun_conjoint": "Aucun conjoint enregistré"
+  },
+  "visualisation": {
+    "erreur_chargement": "Erreur lors du chargement de l'arbre",
+    "erreur_creation": "Erreur lors de la création",
+    "erreur_modification": "Erreur lors de la modification",
+    "erreur_suppression": "Erreur lors de la suppression",
+    "chargement": "Chargement de l'arbre...",
+    "vide_texte": "Laissez-vous guider par l'assistant pour le construire pas à pas.",
+    "construire_assistant": "Construire mon arbre avec l'assistant",
+    "assistant": "Assistant"
+  }
+}

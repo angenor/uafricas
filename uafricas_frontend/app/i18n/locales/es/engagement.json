@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} regalo | {n} regalo | {n} regalos"
+  },
+  "erreurs": {
+    "chargement_compte": "No se pudo cargar tu cuenta de participación.",
+    "chargement_page": "No se puede cargar tu participación en este momento."
+  },
+  "page": {
+    "titre": "Mi participación",
+    "titre_page": "Mi participación | AfricanS",
+    "fil_compte": "Mi cuenta",
+    "sous_titre": "Tus puntos, tu estatus, el origen de tus puntos y el historial completo de tus ganancias.",
+    "vide_titre": "Aún no tienes puntos",
+    "vide_detail": "Esto es todo lo que da puntos en la plataforma. En cuanto se valide tu primera acción, tu saldo, tu estatus y tu historial aparecerán aquí.",
+    "a_partir_de": "(a partir de {n})",
+    "autres": "Otros"
+  },
+  "paiement_simule": {
+    "titre": "Pago simulado, fase de prueba",
+    "texte": "No se cobra realmente ningún importe ni se abona realmente ninguna cantidad.",
+    "purge": "Los puntos obtenidos por regalos durante esta fase serán {retires} cuando se active el pago real, al igual que los fondos correspondientes.",
+    "retires": "retirados"
+  },
+  "cagnotte": {
+    "titre": "Mi fondo",
+    "montant_cumule": "Importe acumulado",
+    "part_explication": "Parte de los regalos de «apoyo económico» que te corresponde.",
+    "versement_indisponible": "El cobro aún no está disponible.",
+    "versement_explication": "Tu fondo se acumula y podrá cobrarse en cuanto se activen los pagos reales.",
+    "part_simulee": "De los cuales {montant} proceden de pagos simulados (fase de prueba). Este importe, y los puntos correspondientes, se retirarán cuando se active el pago real."
+  },
+  "badge_statut": {
+    "titre": "Estatus: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Obtenida el {date}"
+  },
+  "badges": {
+    "titre": "Mis insignias",
+    "obtenus": "Obtenidas",
+    "a_debloquer": "Por desbloquear",
+    "aucun": "Aún no tienes insignias. Las condiciones que debes cumplir están justo debajo.",
+    "distinction_manuelle": "Distinción otorgada por el equipo"
+  },
+  "cadeaux_recus": {
+    "titre": "Regalos recibidos",
+    "a_offert": "ha regalado {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Mis puntos",
+    "ce_mois": "{n} este mes",
+    "prochain_palier": "Próximo nivel:",
+    "encore": "faltan {n} pts",
+    "voir_tout": "Ver toda mi participación",
+    "voir_tout_detail": "El origen de tus puntos, tus insignias y tu historial completo"
+  },
+  "resume": {
+    "solde": "Saldo de puntos",
+    "points_ce_mois": "{nb} punto este mes | {nb} punto este mes | {nb} puntos este mes",
+    "mon_statut": "Mi estatus",
+    "derniere_activite": "Última actividad el {date}",
+    "reputation": "Reputación",
+    "score_confiance": "Puntuación de confianza",
+    "prochain_statut": "Próximo estatus:",
+    "points_avant": "{nb} punto para {statut} | {nb} punto para {statut} | {nb} puntos para {statut}",
+    "seuils": "{de} pts → {a} pts",
+    "statut_max": "Estatus máximo alcanzado",
+    "statut_max_detail": "Has alcanzado el estatus más alto de la escala. Tus puntos siguen acumulándose."
+  },
+  "ventilation": {
+    "titre": "De dónde vienen mis puntos",
+    "total_gagne": "{n} punto ganado en total | {n} punto ganado en total | {n} puntos ganados en total",
+    "solde_courant": "saldo actual:",
+    "ecart": "Tu {solde} ({valeur_solde}) difiere del total {gagne} ({valeur_gagne}). Es normal: un saldo nunca puede bajar de cero, así que las penalizaciones por debajo de ese límite no se aplican.",
+    "ecart_solde": "saldo actual",
+    "ecart_gagne": "ganado",
+    "mouvements": "{n} movimiento | {n} movimiento | {n} movimientos"
+  },
+  "historique": {
+    "titre": "Historial de mis puntos",
+    "categorie": "Categoría",
+    "toutes_categories": "Todas las categorías",
+    "du": "Desde",
+    "au": "Hasta",
+    "aucun_filtre": "Ningún movimiento coincide con estos filtros.",
+    "aucun": "Aún no hay movimientos.",
+    "ecrete": "limitado a {nb} punto (tope diario) | limitado a {nb} punto (tope diario) | limitado a {nb} puntos (tope diario)",
+    "plafond_atteint": "tope alcanzado, ningún punto acreditado",
+    "reputation": "reputación {valeur}",
+    "solde": "saldo {n}",
+    "pagination": "Página {page} / {pages} - {nb} movimiento | Página {page} / {pages} - {nb} movimiento | Página {page} / {pages} - {nb} movimientos"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Verificación de datos",
+    "biblio_humaine": "Biblioteca humana",
+    "video": "Vídeo Vidafrica",
+    "fiche_pays": "Ficha de territorio",
+    "profil": "Perfil",
+    "chaine_tv": "Canal de TV",
+    "station_radio": "Emisora de radio",
+    "emission_tele": "Programa de TV",
+    "emission_radio": "Programa de radio",
+    "episode_tele": "Episodio de TV",
+    "episode_radio": "Episodio de radio",
+    "personnalite_connue": "Personalidad",
+    "recette_culinaire": "Receta culinaria",
+    "cadeau": "Regalo virtual"
+  },
+  "mes_cadeaux": {
+    "titre": "Regalos",
+    "recus": "Recibidos",
+    "offerts": "Enviados",
+    "aucun_recu": "Aún no has recibido ningún regalo.",
+    "aucun_offert": "Aún no has enviado ningún regalo.",
+    "de": "de {nom}",
+    "a": "para {nom}",
+    "en_points": "regalo en puntos",
+    "simule": "simulado",
+    "simule_titre": "Pago simulado: se retirará cuando se active el pago real"
+  },
+  "offrir": {
+    "bouton": "Enviar un regalo",
+    "titre": "Enviar un regalo",
+    "pour": "Para {nom}",
+    "chargement_catalogue": "Cargando el catálogo…",
+    "erreur_catalogue": "El catálogo de regalos no está disponible en este momento.",
+    "connexion_requise": "Inicia sesión para enviar un regalo.",
+    "erreur_envoi": "No se pudo preparar el envío.",
+    "erreur_confirmation": "La confirmación del pago ha fallado.",
+    "choisir_cadeau": "Elige un regalo",
+    "plus_pts": "+{nb} pt | +{nb} pt | +{nb} pts",
+    "plus_points": "+{nb} punto | +{nb} punto | +{nb} puntos",
+    "comment": "¿Cómo quieres regalarlo?",
+    "mode_soutien": "Apoyo económico",
+    "mode_soutien_detail": "{beneficiaire} van al fondo del beneficiario y {plateforme} a la plataforma. También recibe {points}.",
+    "mode_points": "Regalo en puntos",
+    "mode_points_detail": "El beneficiario recibe {points}, sin parte económica: la totalidad corresponde a la plataforma.",
+    "message_libelle": "Unas palabras para acompañarlo",
+    "message_placeholder": "¡Gracias por este contenido!",
+    "recap_cadeau": "Regalo",
+    "recap_beneficiaire": "Beneficiario",
+    "recap_montant": "Importe",
+    "recap_part_beneficiaire": "Parte del beneficiario",
+    "recap_part_plateforme": "Parte de la plataforma",
+    "recap_points": "Puntos regalados",
+    "reference": "Referencia: {reference}",
+    "choisir_issue": "Elige el resultado del pago simulado:",
+    "succes_titre": "¡Regalo enviado!",
+    "succes_points": "{nom} ha recibido tu {cadeau} y {points}.",
+    "succes_sans_points": "{nom} ha recibido tu {cadeau}. La atribución de puntos por regalos está suspendida actualmente.",
+    "echec_titre": "Pago no completado",
+    "echec_detail": "No se ha cobrado ningún importe ni se ha atribuido ningún punto. Puedes volver a intentarlo cuando quieras.",
+    "simuler_echec": "Simular un fallo",
+    "confirmer_paiement": "Confirmar el pago"
+  }
+}

@@ -2,7 +2,7 @@
   <AfricansModaleDecouverte
     :model-value="modelValue"
     titre="Africonnect"
-    sous-titre="Renouer les liens à travers l'Afrique et sa diaspora"
+    :sous-titre="t('amis.decouverte.sous_titre')"
     icone="fa-solid fa-users"
     :nombre-etapes="3"
     @update:model-value="$emit('update:modelValue', $event)"
@@ -12,12 +12,15 @@
            à l'autre et le bouton « Suivant » se dérobe sous le curseur. -->
       <div class="min-h-[240px]">
         <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          La vie, les migrations et le temps nous éloignent parfois de personnes qui comptent. <strong class="font-bold text-af-encre">Africonnect</strong> vous aide à <strong class="font-bold text-af-encre">retrouver familles, amis et connaissances perdus de vue</strong>, partout en Afrique et dans la diaspora, et à renouer le contact en toute confiance.
+          <i18n-t keypath="amis.decouverte.intro" scope="global">
+            <template #marque><strong class="font-bold text-af-encre">Africonnect</strong></template>
+            <template #retrouver><strong class="font-bold text-af-encre">{{ t('amis.decouverte.intro_retrouver') }}</strong></template>
+          </i18n-t>
         </p>
 
         <div v-else-if="etape === 1" class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Ce que vous pouvez y faire</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('amis.decouverte.que_faire') }}</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <div
                 v-for="item in FONCTIONNALITES"
@@ -26,17 +29,17 @@
               >
                 <font-awesome-icon :icon="item.icone" class="mt-0.5 size-6 shrink-0 text-af-vert" />
                 <div class="min-w-0">
-                  <p class="text-[14px]/[1.4] font-bold">{{ item.titre }}</p>
-                  <p class="mt-1 text-[12px]/[1.4] text-af-corps">{{ item.texte }}</p>
+                  <p class="text-[14px]/[1.4] font-bold">{{ t(item.titre) }}</p>
+                  <p class="mt-1 text-[12px]/[1.4] text-af-corps">{{ t(item.texte) }}</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Les outils à votre disposition</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('amis.decouverte.outils') }}</h3>
             <div class="flex flex-wrap gap-2">
-              <AfricansEtiquette v-for="outil in OUTILS" :key="outil">{{ outil }}</AfricansEtiquette>
+              <AfricansEtiquette v-for="outil in OUTILS" :key="outil">{{ t(outil) }}</AfricansEtiquette>
             </div>
           </div>
         </div>
@@ -44,10 +47,10 @@
         <div v-else class="flex flex-col gap-3">
           <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold text-af-vert">
             <font-awesome-icon icon="fa-solid fa-seedling" class="size-6" />
-            Notre objectif
+            {{ t('amis.decouverte.objectif') }}
           </h3>
           <p class="text-[14px]/[1.4] text-af-corps">
-            Reconnecter familles, amis et connaissances séparés par la distance ou le temps, renforcer le tissu communautaire panafricain et faciliter les retrouvailles à travers le continent et la diaspora.
+            {{ t('amis.decouverte.objectif_texte') }}
           </p>
         </div>
       </div>
@@ -63,12 +66,15 @@
  */
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
+const { t } = useI18n()
+
+// Clés de traduction (module `amis`), traduites à l'affichage.
 
 const FONCTIONNALITES = [
-  { icone: 'fa-solid fa-magnifying-glass', titre: 'Recherchez une personne', texte: 'Retrouvez quelqu\'un à partir d\'un nom, d\'un lieu ou d\'une école.' },
-  { icone: 'fa-solid fa-bullhorn', titre: 'Lancez un avis de recherche', texte: 'Décrivez la personne recherchée et mobilisez toute la communauté panafricaine.' },
-  { icone: 'fa-solid fa-handshake', titre: 'Reconnectez en confiance', texte: 'La mise en relation ne se fait qu\'avec l\'accord des deux personnes concernées.' },
-  { icone: 'fa-solid fa-user-check', titre: 'Validez les correspondances', texte: 'Vérifiez et confirmez les pistes proposées avant tout partage de coordonnées.' }]
+  { icone: 'fa-solid fa-magnifying-glass', titre: 'amis.decouverte.f_recherche_titre', texte: 'amis.decouverte.f_recherche_texte' },
+  { icone: 'fa-solid fa-bullhorn', titre: 'amis.decouverte.f_avis_titre', texte: 'amis.decouverte.f_avis_texte' },
+  { icone: 'fa-solid fa-handshake', titre: 'amis.decouverte.f_confiance_titre', texte: 'amis.decouverte.f_confiance_texte' },
+  { icone: 'fa-solid fa-user-check', titre: 'amis.decouverte.f_valider_titre', texte: 'amis.decouverte.f_valider_texte' }]
 
-const OUTILS = ['Moteur de recherche', 'Profils membres', 'Notifications', 'Validation & signalement']
+const OUTILS = ['amis.decouverte.o_moteur', 'amis.decouverte.o_profils', 'amis.decouverte.o_notifications', 'amis.decouverte.o_validation']
 </script>

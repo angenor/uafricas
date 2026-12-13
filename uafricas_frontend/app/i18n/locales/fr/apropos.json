@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "Qu'est-ce que AfricanS ?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) est un réseau international qui réunit les africain(e)s et afro-descendant(e)s autour de la promotion des valeurs culturelles, socio-économiques et scientifiques de l'Afrique. Le réseau vise un développement durable du continent à travers l'union des populations africaines et l'expertise de la diaspora."
+    },
+    "q2": {
+      "question": "Comment puis-je m'inscrire sur la plateforme ?",
+      "reponse": "Vous pouvez vous inscrire en cliquant sur le bouton « Se connecter » dans la barre de navigation, puis en choisissant « Créer un compte ». Remplissez le formulaire d'inscription avec vos informations personnelles. Un email de vérification vous sera envoyé pour activer votre compte."
+    },
+    "q3": {
+      "question": "Comment devenir partenaire de AfricanS ?",
+      "reponse": "Pour devenir partenaire, rendez-vous sur la page « Devenir Partenaire » accessible depuis le menu. Remplissez le formulaire de demande de partenariat en précisant votre organisation, votre motivation et le type de partenariat souhaité. Notre équipe examinera votre demande."
+    },
+    "q4": {
+      "question": "Qu'est-ce que le programme d'échange sabbatique ?",
+      "reponse": "Le programme d'échange sabbatique permet aux membres du réseau de participer à des échanges entre territoires africains et la diaspora. Il vise à favoriser le partage de compétences, le transfert de savoir-faire et le renforcement des liens entre les communautés africaines à travers le monde."
+    },
+    "q5": {
+      "question": "Comment trouver un expert sur la plateforme ?",
+      "reponse": "Accédez à la section « Experts » depuis le menu principal. Vous pouvez rechercher des experts par domaine de compétence, par territoire ou par spécialité. Chaque profil d'expert détaille ses qualifications, son expérience et ses domaines d'intervention."
+    },
+    "q6": {
+      "question": "Comment contribuer à la gouvernance ?",
+      "reponse": "La section « Gouvernance » vous permet de participer à travers plusieurs outils : FactCheck pour vérifier les informations, IdeaForces pour proposer des idées constructives, et BadGoodhabits pour identifier les mauvaises pratiques à combattre. Chaque contribution est soumise à modération."
+    },
+    "q7": {
+      "question": "La plateforme est-elle gratuite ?",
+      "reponse": "Oui, l'inscription et l'accès aux fonctionnalités de base de AfricanS sont entièrement gratuits. La plateforme repose sur le volontariat de ses membres et le soutien de ses partenaires. Certains services spécifiques pourront être proposés à l'avenir."
+    },
+    "q8": {
+      "question": "Comment contacter l'équipe AfricanS ?",
+      "reponse": "Vous pouvez nous contacter par email à uafricas{'@'}gmail.com ou via notre page de contact. Notre équipe s'efforcera de répondre à votre demande dans les meilleurs délais."
+    },
+    "badge": "Aide & Support",
+    "titre": "Foire Aux Questions",
+    "intro": "Retrouvez les réponses aux questions les plus fréquemment posées sur AfricanS.",
+    "pas_trouve": "Vous n'avez pas trouvé votre réponse ?",
+    "contacter_directement": "N'hésitez pas à nous contacter directement.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Foire aux questions - Trouvez les réponses à vos questions sur AfricanS."
+  },
+  "partenaires": {
+    "badge": "Ensemble pour l'Afrique",
+    "intro": "Découvrez les organisations qui soutiennent notre mission panafricaine de développement durable.",
+    "reseau_titre": "Un réseau de partenaires engagés",
+    "texte": "AfricanS collabore avec des organisations internationales, des entreprises et des institutions partageant notre vision d'une Afrique unie et prospère. Nos partenaires contribuent activement au développement culturel, économique et scientifique du continent.",
+    "rejoindre": "Vous souhaitez rejoindre notre réseau de partenaires ?",
+    "titre_page": "Nos Partenaires - AfricanS",
+    "meta_description": "Découvrez les partenaires de AfricanS qui soutiennent le développement durable en Afrique."
+  },
+  "mission": {
+    "qui": {
+      "p1": "Nous sommes un réseau international qui réunit tous les africain(e)s et afro-descendant(e)s convaincus par les valeurs positives africaines dans les domaines culturel, socio-économique et scientifique. Ce réseau engage les africains à restaurer leur confiance en une histoire africaine, des valeurs culturelles pertinentes et un développement durable africain. Il s'appuie sur la promotion de l'union des populations africaines, l'expertise de la diaspora et des bonnes pratiques et savoir-faire durables du continent.",
+      "p2": "Africans comprend un Bureau international qui est l'équipe dirigeante à l'international. Le réseau comprend également dans chaque territoire un Comité national relais dont la composition du bureau est désignée par vote et reconnue par l'équipe dirigeante d'Africans.",
+      "p3": "Le Bureau international met en place des Centres culturels africains et Afro-descendants dans tous les territoires en vue de valoriser les valeurs culturelles, socio-économiques et scientifiques de l'Afrique. Le Bureau s'appuie sur les Comités nationaux relais pour développer une programmation et faciliter la réalisation des activités liées au (i) programme d'échange sabbatique, (ii) promotion de la ZLECAF, (iii) développement du tourisme durable en Afrique, (iv) à la vulgarisation du Projet « Communautés unies d'Afrique au-delà des frontières territoriales ».",
+      "p4": "Africans s'appuie par ailleurs sur des Groupes de réflexion ad hoc pour faire avancer des sujets d'intérêt africain, notamment : l'union africaine, l'éducation, la santé, l'approche de développement, valeurs culturelles et développement, diaspora et contribution au développement, intelligence artificielle et société, réseaux sociaux et sociétés modernes africaines, etc.",
+      "titre": "Qui sommes-nous ?"
+    },
+    "badge": "Notre engagement",
+    "intro": "Promouvoir les meilleures valeurs africaines et afro-descendantes pour un développement durable du continent.",
+    "responsable_role": "Responsable de la direction de AfricanS",
+    "objectifs": {
+      "titre": "Nos Objectifs",
+      "o1": "Promouvoir les valeurs culturelles africaines et Afro-descendantes pertinentes",
+      "o2": "Renforcer l'union des populations d'origine africaine",
+      "o3": "Favoriser le retour de la diaspora africaine et leur contribution au développement",
+      "o4": "Soutenir le développement d'un marché africain et promouvoir la ZLECAF",
+      "o5": "Promouvoir l'expertise africaine à tous les niveaux",
+      "o6": "Restaurer l'histoire de l'Afrique et ouvrir la voie à des trajectoires de développement originaux"
+    },
+    "titre_page": "Notre Mission - AfricanS",
+    "meta_description": "Découvrez la mission et les objectifs de AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Parlons ensemble",
+    "intro": "Une question, une suggestion ou une proposition de collaboration ? N'hésitez pas à nous écrire.",
+    "envoyer_message": "Envoyez-nous un message",
+    "nom_complet": "Nom complet",
+    "sujet": "Sujet",
+    "sujet_placeholder": "Sujet de votre message",
+    "message": "Message",
+    "message_placeholder": "Décrivez votre demande...",
+    "envoyer": "Envoyer le message",
+    "coordonnees": "Nos coordonnées",
+    "telephone": "Téléphone",
+    "suivez_nous": "Suivez-nous",
+    "questions_frequentes": "Questions fréquentes",
+    "consulter_faq": "Consultez notre FAQ pour trouver rapidement des réponses.",
+    "voir_faq": "Voir la FAQ",
+    "titre_page": "Contact - AfricanS",
+    "meta_description": "Contactez l'équipe AfricanS pour toute question ou proposition de collaboration."
+  }
+}

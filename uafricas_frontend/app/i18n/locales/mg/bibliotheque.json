@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Jereo ireo tranomboky nomerika sy olombelona afrikana",
+    "accroche": "Jereo ireo tranomboky nomerika sy olombelona afrikana",
+    "explorer": "Hijery →",
+    "numerique": {
+      "alt": "Tranomboky nomerika",
+      "badge": "Nomerika",
+      "titre": "Tranomboky nomerika",
+      "texte": "Midira amin'ireo boky, lahatsoratra ary antontan-taratasy afrikana an'arivony. Ny lova ara-kolontsainao, iray tsindry fotsiny.",
+      "tag_ebooks": "Boky nomerika",
+      "tag_documents": "Antontan-taratasy"
+    },
+    "humaine": {
+      "alt": "Tranomboky olombelona",
+      "badge": "Olombelona",
+      "titre": "Tranomboky olombelona",
+      "texte": "Mihaona amin'ireo olona-boky ary mizara tantara velona. Ny traikefan'olombelona ao am-pon'ny fahalalana.",
+      "tag_temoignages": "Fijoroana vavolombelona",
+      "tag_partages": "Fizarana"
+    },
+    "stats": {
+      "documents": "Antontan-taratasy azo jerena",
+      "personnes_livres": "Olona-boky",
+      "territoires": "Faritra voasolotena",
+      "contenu": "Votoaty afrikana"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Tranomboky nomerika | AfricanS",
+    "meta_description": "Midira amin'ireo boky sy antontan-taratasy afrikana an'arivony.",
+    "sous_titre": "Ny fahalalana rehetra momba an'i Afrika, iray tsindry fotsiny",
+    "aide": "Inona no atao hoe Librafrica?",
+    "deposer": "Hametraka antontan-taratasy",
+    "rechercher_sr": "Hikaroka antontan-taratasy",
+    "recherche_placeholder": "Lohateny, mpanoratra, teny fototra…",
+    "cliquer_consulter": "Tsindrio mba hijerena",
+    "lecture_seule": "Vakiana ihany",
+    "telechargeable": "Azo sintonina",
+    "aucun_document": "Tsy nisy antontan-taratasy hita",
+    "aucun_document_aide": "Andramo teny fototra hafa na karazana antontan-taratasy hafa.",
+    "contribuer_titre": "Handray anjara",
+    "contribuer_texte": "Asa fikarohana, tezy, tatitra, fandalinana na famoahana: apetraho ny asanao mba ho azon'ny maro an'isa idirana.",
+    "erreur_creation": "Nisy hadisoana nandritra ny famoronana ny antontan-taratasy."
+  },
+  "types_document": {
+    "livre": "Boky",
+    "article_revue": "Lahatsoratra an-gazety",
+    "rapport": "Tatitra",
+    "roman": "Tantara noforonina",
+    "these": "Tezy",
+    "memoire": "Asa fikarohana",
+    "autre": "Hafa"
+  },
+  "rapports": {
+    "auteur": "Mpanoratra",
+    "co_auteur": "Mpiara-manoratra",
+    "aucun": "Tsy misy"
+  },
+  "depot": {
+    "titre": "Hametraka antontan-taratasy",
+    "sous_titre": "Dingana {n} amin'ny {total}: {etape}",
+    "etapes_aria": "Dingan'ny fametrahana",
+    "utilisateur": "Mpampiasa",
+    "etapes": {
+      "document": "Ny antontan-taratasy",
+      "classement": "Ny fanasokajiana",
+      "auteur": "Ny mpanoratra"
+    },
+    "champs": {
+      "titre": "Lohatenin'ny antontan-taratasy *",
+      "titre_placeholder": "Soraty ny lohateny",
+      "description": "Famaritana *",
+      "description_placeholder": "Farito ny votoatin'ny antontan-taratasy",
+      "pdf": "Antontan-taratasy PDF *",
+      "televerser": "Tsindrio mba handefasana",
+      "couverture": "Sary fonony",
+      "facultative": "Tsy voatery",
+      "type": "Karazana antontan-taratasy *",
+      "type_choisir": "Fidio ny karazany",
+      "acces": "Fidirana *",
+      "acces_choisir": "Fidio ny karazana fidirana",
+      "date": "Datin'ny famoahana *",
+      "auteur": "Momba ny mpanoratra *",
+      "auteur_placeholder": "Tantaram-piainana sy fampahalalana momba ny mpanoratra",
+      "rapport": "Ny fifandraisanao amin'ny antontan-taratasy",
+      "rapport_choisir": "Fidio ny fifandraisanao",
+      "consentement": "Izaho {nom}, manaiky ny fampielezana ity famoahana ity."
+    },
+    "manques": {
+      "titre": "Ilaina ny lohatenin'ny antontan-taratasy.",
+      "description": "Ilaina ny famaritana.",
+      "pdf": "Ilaina ny antontan-taratasy PDF.",
+      "type": "Fidio ny karazana antontan-taratasy.",
+      "acces": "Fidio ny karazana fidirana.",
+      "date": "Ilaina ny datin'ny famoahana.",
+      "auteur": "Ilaina ny fampahalalana momba ny mpanoratra.",
+      "consentement": "Tsy maintsy manaiky ny fampielezana ity famoahana ity ianao."
+    },
+    "envoi_en_cours": "Eo am-pandefasana…",
+    "deposer": "Hametraka"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Tranomboky olombelona | AfricanS",
+    "meta_description": "Fantaro ireo olona-boky ary mizara tantara velona.",
+    "sous_titre": "Hihaona amin'ireo mitondra ny fahatsiarovan'ny kaontinanta",
+    "aide": "Inona no atao hoe Humantech?",
+    "devenir": "Ho tranomboky olombelona",
+    "statut": {
+      "en_attente_titre": "Eo am-pandinihana ny fangatahanao",
+      "en_attente_texte": "Natolotra ny {date}, hokarakarain'ny mpitantana tsy ho ela izy io.",
+      "valide_titre": "Tranomboky olombelona ianao",
+      "valide_texte": "Voamarina ny fisoratanao anarana. Hita ao amin'ny lisitra etsy ambany ny mombamomba anao.",
+      "rejete_titre": "Tsy noraisina ny fangatahanao",
+      "rejete_texte": "Afaka manolotra fangatahana vaovao ianao."
+    },
+    "rechercher_sr": "Hikaroka olona loharanon-kevitra",
+    "recherche_placeholder": "Anarana, sehatra manokana, teny fototra…",
+    "voir_profil": "Hijery ny mombamomba",
+    "aucune": "Tsy nisy tranomboky olombelona hita",
+    "aucune_aide": "Andramo teny fototra hafa na sehatra manokana hafa.",
+    "transmettre_titre": "Hampita",
+    "transmettre_texte": "Zokiolona, mpitantara, manam-pahaizana, vavolombelon'ny tantara: atolory izay tianao hampitaina ary midira ao amin'ny lisitry ny olona loharanon-kevitra.",
+    "inscription": {
+      "sous_titre": "Ho dinihin'ny mpitantana ny fangatahanao.",
+      "connexion": "Midira mba hanolorana ny fangatahanao.",
+      "fonction": "Asa / Raharaha",
+      "fonction_placeholder": "Ohatra: mpitantara, antropolojista, mpampianatra…",
+      "territoire": "Faritra niaviana",
+      "territoire_choisir": "Hifidy faritra",
+      "biographie": "Tantaram-piainana",
+      "biographie_placeholder": "Farito ny dianao, ny fahalalanao ary izay tianao hozaraina…",
+      "biographie_aide": "{n} / {min} litera farafahakeliny",
+      "specialites": "Sehatra manokana",
+      "en_cours": "Eo am-pisoratana anarana…",
+      "valider": "Hanamarina ny fisoratako anarana",
+      "erreur": "Nisy hadisoana nandritra ny fisoratana anarana."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Tsy tiako",
+    "recommander": "Hanoro",
+    "recommande": "Voatoro",
+    "connexion": "Midira mba hitiavana, haneho hevitra na hanoro ity tranomboky olombelona ity.",
+    "recommandations": "Tolo-kevitra ({n})",
+    "commentaires": "Fanehoan-kevitra ({n})",
+    "commentaire_placeholder": "Zarao ny traikefanao tamin'ity tranomboky olombelona ity…",
+    "aucun_commentaire": "Mbola tsy misy fanehoan-kevitra.",
+    "recommander_nom": "Hanoro an'i {nom}",
+    "temoignage_aide": "Ampio fijoroana vavolombelona (tsy voatery) hanohanana ny torolalanao.",
+    "temoignage_placeholder": "Ohatra: fihaonana nahatsiahy, torohevitra sarobidy…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Izay azonao atao eto",
+    "outils_titre": "Ireo fitaovana omena anao",
+    "objectif_titre": "Ny tanjonay",
+    "compris": "Azoko",
+    "humantech": {
+      "intro": "Any Afrika, lazaina fa tranomboky may ny antitra iray maty. {marque} no mampifandray ireo manana fahalalana: zokiolona, mpitantara, manam-pahaizana, vavolombelon'ny tantara, amin'ireo te hianatra. Eto, tsy boky no ampindramina: {ecoute} isika, angonina ny traikefam-piainany ary tazomina ho velona ny fahatsiarovan'ny kaontinanta sy ny diaspora.",
+      "ecoute": "olona no henoina",
+      "objectif": "Hiaro ny lova velona tsy azo tsapain-tanana ao Afrika, hampita mivantana ny fahalalana sy ny traikefa, ary hanome toerana feno ho an'ireo mitondra ireo fahatsiarovana ireo.",
+      "fonctionnalites": {
+        "devenir_titre": "Ho tranomboky olombelona",
+        "devenir_texte": "Amorony ny mombamomba anao ary atolory ireo sehatra sy traikefa tianao hampitaina.",
+        "profils_titre": "Hijery ny mombamomba",
+        "profils_texte": "Jereo ny tantaram-piainana, ny sehatra manokana ary ny sehatr'ireo olona loharanon-kevitra.",
+        "rechercher_titre": "Hikaroka olona loharanon-kevitra",
+        "rechercher_texte": "Mitadiava ny olona mety amin'ny alalan'ny fikarohana sy ny sivana araka ny sehatra manokana.",
+        "reagir_titre": "Haneho hevitra sy hanoro",
+        "reagir_texte": "Tiavo, omeo hevitra ary torohy ireo olona loharanon-kevitra izay nahatsiahy anao ny fahalalany."
+      },
+      "outils": {
+        "repertoire": "Lisitry ny olona loharanon-kevitra",
+        "recherche": "Fikarohana araka ny sehatra manokana",
+        "reactions": "Fihetseham-po sy tolo-kevitra"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} no manangona ireo asa mampandroso ny fahalalana momba an'i Afrika: asa fikarohana, tezy, fandalinana, tatitra ary famoahana. Tsotra ny hevitra: hahatonga ireo loharano ireo ho {faciles}, mba hahasoa ny maro an'isa ny fikarohana afrikana sy momba an'i Afrika.",
+      "faciles": "mora hita, vakiana ary sintonina",
+      "objectif": "Hanitatra ny fidirana amin'ny fahalalana, hanome lanja ny fikarohana afrikana sy momba an'i Afrika, ary hampiely betsaka ny fahalalana stratejika sy ny asa fanondroana.",
+      "fonctionnalites": {
+        "publier_titre": "Hamoaka ny asanao",
+        "publier_texte": "Apetraho ny asa fikarohana, tezy, tatitra, fandalinana ary lahatsoratra miaraka amin'ny fampahalalana momba ny mpanoratra.",
+        "lire_titre": "Hamaky an-tserasera",
+        "lire_texte": "Jereo mivantana avy amin'ny mpitety tranonkalanao ny antontan-taratasy, tsy mila mametraka na inona na inona.",
+        "rechercher_titre": "Hikaroka mora foana",
+        "rechercher_texte": "Mitadiava ny loharano mety amin'ny alalan'ny fikarohana araka ny lohateny sy ny sivana araka ny karazana antontan-taratasy.",
+        "telecharger_titre": "Hisintona",
+        "telecharger_texte": "Raiso ny rakitra rehefa avelan'ny mpanoratra."
+      },
+      "outils": {
+        "bibliotheque": "Tranomboky nomerika",
+        "moteur": "Milina fikarohana",
+        "lecture": "Famakiana an-tserasera",
+        "telechargement": "Fisintonana voaaro",
+        "gestion": "Fitantanana antontan-taratasy"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Hadisoana amin'ny tambajotra",
+    "chargement_livres": "Nisy hadisoana nandritra ny fakana ny boky",
+    "livre_introuvable": "Tsy hita ny boky",
+    "creation_livre": "Nisy hadisoana nandritra ny famoronana ny boky",
+    "chargement_biblios": "Nisy hadisoana nandritra ny fakana ny tranomboky olombelona",
+    "biblio_introuvable": "Tsy hita ny tranomboky olombelona",
+    "inscription": "Nisy hadisoana nandritra ny fisoratana anarana",
+    "authentification": "Ilaina ny fanamarinana ny maha-izy anao",
+    "chargement_specialites": "Nisy hadisoana nandritra ny fakana ny sehatra manokana",
+    "generique": "Hadisoana"
+  }
+}

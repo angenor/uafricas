@@ -11,7 +11,7 @@
       <span class="grid size-16 place-items-center rounded-full border-2 border-dashed border-af-chocolat text-af-chocolat transition hover:bg-af-chocolat/[0.07]">
         <font-awesome-icon icon="fa-solid fa-plus" class="text-xl" />
       </span>
-      <span class="truncate text-[12px]/[1.4] text-af-corps">Publier</span>
+      <span class="truncate text-[12px]/[1.4] text-af-corps">{{ $t('commun.actions.publier') }}</span>
     </button>
 
     <NuxtLink

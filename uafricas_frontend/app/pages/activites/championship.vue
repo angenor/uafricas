@@ -27,7 +27,10 @@ import type {
 
 definePageMeta({ layout: false })
 
-useHead({ title: 'Championship | Activités | AfricanS' })
+const { t, te } = useI18n()
+const { formaterDate, formaterNombre } = useFormatLocale()
+const suffixeRang = useSuffixeRang()
+useHead({ title: () => t('jeu.titre_page', { titre: 'Championship' }) })
 
 const { saisons: chargerSaisons, classementMembres, classementPays } = useChampionship()
 const { monJeu, creerPartie } = useJeu()
@@ -51,8 +54,9 @@ const paysChoisi = computed(() => (isoChoisi.value ? paysParIso.value.get(isoCho
 const couleurPays = (_valeur: number, iso: string) => couleurRangPays(paysParIso.value.get(iso)?.rang)
 const bullePays = (_valeur: number, iso: string) => {
   const p = paysParIso.value.get(iso)
-  if (!p || p.rang == null) return 'Aucun joueur encore · cliquer pour voir'
-  return `${p.rang}${p.rang === 1 ? 'er' : 'e'} · ${p.score} de score · ${p.joueurs} joueur${p.joueurs > 1 ? 's' : ''}`
+  if (!p || p.rang == null) return t('jeu.championship.bulle_vide')
+  const rang = `${p.rang}${p.rang === 1 ? t('jeu.bilan.suffixe_premier') : suffixeRang(p.rang)}`
+  return t('jeu.championship.bulle', { rang, score: formaterNombre(p.score), joueurs: t('jeu.championship.joueurs', { nb: formaterNombre(p.joueurs) }, p.joueurs) })
 }
 
 const choisirPays = async (iso: string) => {
@@ -77,7 +81,7 @@ const jouerSurPays = async ({ module, paysId }: { module: string, paysId: string
   }
   catch (e) {
     // Plus d'épreuve neuve sur ce pays : c'est la page du module qui annonce l'entraînement.
-    erreurPays.value = messageErreurJeu(e, 'La partie n\'a pas pu être lancée.')
+    erreurPays.value = messageErreurJeu(e, t('jeu.module_page.echec_lancement'))
   }
   finally {
     lancementPays.value = false
@@ -108,12 +112,12 @@ const choixSaisons = computed<SaisonAPI[]>(() => [
 const saison = computed(() => choixSaisons.value.find(s => s.id === saisonId.value) ?? null)
 
 const onglets = computed(() => [
-  { valeur: 'membres', libelle: 'Tous les membres' },
+  { valeur: 'membres', libelle: t('jeu.championship.onglet_membres') },
   // « Mon pays » n'a de sens que pour un membre rattaché à un pays.
   ...(moi.value?.pays_rattachement
     ? [{ valeur: 'mon-pays', libelle: moi.value.pays_rattachement.nom }]
     : []),
-  { valeur: 'pays', libelle: 'Les pays' },
+  { valeur: 'pays', libelle: t('jeu.championship.onglet_pays') },
 ])
 
 const totalPages = computed(() => Math.max(1, Math.ceil((membres.value?.total ?? 0) / TAILLE)))
@@ -164,7 +168,7 @@ const podiumPays = computed<PlacePodium[]>(() =>
 const ordinal = (n: number) => `${n}${n === 1 ? 'er' : 'e'}`
 
 const dateCourte = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  formaterDate(iso, { day: 'numeric', month: 'long', year: 'numeric' })
 
 const chargerListe = async () => {
   if (!saisonId.value) return
@@ -184,7 +188,7 @@ const chargerListe = async () => {
     }
   }
   catch {
-    erreur.value = 'Impossible de charger ce classement pour le moment.'
+    erreur.value = t('jeu.championship.echec_classement')
   }
   finally {
     chargementListe.value = false
@@ -205,7 +209,7 @@ onMounted(async () => {
     if (saisonId.value) paysEnTete.value = await classementPays(saisonId.value).catch(() => [])
   }
   catch {
-    erreur.value = 'Impossible de charger le Championship pour le moment.'
+    erreur.value = t('jeu.championship.echec_championship')
   }
   finally {
     chargement.value = false
@@ -234,13 +238,13 @@ watch(page, () => { if (!chargement.value) chargerListe() })
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Championship' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: 'Championship' }]" />
     </template>
 
     <div class="flex flex-col gap-6 pb-24">
       <JeuEnTeteJeu
-        :sur-titre="saison ? `${saison.nom} · du ${dateCourte(saison.debut_at)} au ${dateCourte(saison.fin_at)}${saison.etat === 'close' ? ' · terminée' : ''}` : 'Championship'"
-        titre="Championship panafricain"
+        :sur-titre="saison ? `${saison.nom} · ${t('jeu.championship.periode', { debut: dateCourte(saison.debut_at), fin: dateCourte(saison.fin_at) })}${saison.etat === 'close' ? ` ${t('jeu.championship.terminee')}` : ''}` : 'Championship'"
+        :titre="t('jeu.championship.titre')"
         accroche="Chaque bonne réponse fait monter votre pays au classement de la saison."
         :images="['/medias-jeu/sites/tz-kilimandjaro.jpg', '/medias-jeu/sites/eg-abou-simbel.jpg']"
         :regles="['Jouez', 'Marquez', 'Faites gagner votre pays']"
@@ -253,13 +257,13 @@ watch(page, () => { if (!chargement.value) chargerListe() })
         <template #action>
           <JeuBoutonJeu icone="fa-solid fa-play" vers="/activites">Marquer des points</JeuBoutonJeu>
           <label v-if="choixSaisons.length > 1" class="inline-flex items-center gap-2 text-[13px] font-semibold text-white/85">
-            Saison
+            {{ t('jeu.resume_joueur.saison') }}
             <select
               v-model="saisonId"
               class="h-10 rounded-full border border-white/25 bg-white/10 px-3 text-[13px] font-bold text-white focus-visible:outline-2 focus-visible:outline-af-or [&>option]:text-af-encre"
             >
               <option v-for="s in choixSaisons" :key="s.id" :value="s.id">
-                {{ s.nom }}{{ s.etat === 'en_cours' ? ' (en cours)' : '' }}
+                {{ s.nom }}{{ s.etat === 'en_cours' ? ` ${t('jeu.championship.en_cours')}` : '' }}
               </option>
             </select>
           </label>
@@ -289,12 +293,11 @@ watch(page, () => { if (!chargement.value) chargerListe() })
         class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center"
       >
         <font-awesome-icon icon="fa-solid fa-trophy" class="text-4xl text-af-atone" />
-        <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">Aucune saison pour le moment</h2>
+        <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.championship.aucune_saison') }}</h2>
         <p class="mt-2 text-[14px]/[1.5] text-af-corps">
-          Vous pouvez jouer : votre score s'ajoute à votre total. Il comptera pour le Championship dès
-          l'ouverture de la prochaine saison.
+          {{ t('jeu.championship.aucune_saison_texte') }}
         </p>
-        <AfricansBouton class="mt-6" vers="/activites">Voir les activités</AfricansBouton>
+        <AfricansBouton class="mt-6" vers="/activites">{{ t('jeu.module_page.voir_activites') }}</AfricansBouton>
       </section>
 
       <template v-else>
@@ -302,7 +305,7 @@ watch(page, () => { if (!chargement.value) chargerListe() })
           v-if="saisons && !saisons.courante"
           class="rounded-lg border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.5] text-af-corps"
         >
-          Aucune saison n'est en cours : ce classement est une archive.
+          {{ t('jeu.championship.archive') }}
         </p>
 
         <!-- Membre sans pays : il est classé parmi tous, dans aucun pays -->
@@ -312,21 +315,20 @@ watch(page, () => { if (!chargement.value) chargerListe() })
         >
           <font-awesome-icon icon="fa-solid fa-circle-info" class="text-af-chocolat" />
           <span class="flex-1">
-            Votre profil n'indique aucun pays : vous figurez au classement de tous les membres, mais vous ne
-            jouez pour aucun pays.
+            {{ t('jeu.championship.sans_pays') }}
           </span>
           <NuxtLink to="/mon-compte/profil" class="font-bold text-af-chocolat underline-offset-2 hover:underline">
-            Compléter mon profil
+            {{ t('jeu.resume_joueur.completer_profil') }}
           </NuxtLink>
         </p>
 
         <div class="flex flex-wrap items-center justify-between gap-4">
           <AfricansBascule
             v-model="vue"
-            libelle="Affichage"
+            :libelle="t('jeu.championship.affichage')"
             :options="[
-              { valeur: 'classement', libelle: 'Classement', icone: 'fa-solid fa-list' },
-              { valeur: 'carte', libelle: 'Carte', icone: 'fa-solid fa-earth-africa' },
+              { valeur: 'classement', libelle: t('jeu.concours_page.classement'), icone: 'fa-solid fa-list' },
+              { valeur: 'carte', libelle: t('jeu.championship.carte'), icone: 'fa-solid fa-earth-africa' },
             ]"
           />
         </div>
@@ -392,7 +394,7 @@ watch(page, () => { if (!chargement.value) chargerListe() })
             <JeuPodium :places="podiumPays" libelle-moi="votre pays" />
           </div>
           <p class="px-5 pt-5 pb-2 text-[13px]/[1.5] text-af-atone">
-            Le score d'un pays est celui de ses meilleurs joueurs : un petit pays peut devancer un grand.
+            {{ t('jeu.championship.score_pays') }}
           </p>
           <ol class="divide-y divide-af-bordure">
             <li v-for="ligne in pays" :key="ligne.pays_id" class="flex items-center gap-4 px-5 py-3">
@@ -412,12 +414,12 @@ watch(page, () => { if (!chargement.value) chargerListe() })
                   {{ ligne.nom }}
                 </p>
                 <p class="text-[13px]/[1.4] text-af-atone">
-                  <template v-if="ligne.joueurs > 0">{{ ligne.joueurs }} joueur{{ ligne.joueurs > 1 ? 's' : '' }}</template>
-                  <template v-else>Aucun joueur encore</template>
+                  <template v-if="ligne.joueurs > 0">{{ t('jeu.championship.joueurs', { nb: formaterNombre(ligne.joueurs) }, ligne.joueurs) }}</template>
+                  <template v-else>{{ t('jeu.championship.aucun_joueur') }}</template>
                 </p>
               </div>
               <span class="shrink-0 text-[16px]/[1.4] font-bold tabular-nums" :class="ligne.score > 0 ? 'text-af-encre' : 'text-af-atone'">
-                {{ ligne.score }}
+                {{ formaterNombre(ligne.score) }}
               </span>
             </li>
           </ol>
@@ -434,22 +436,22 @@ watch(page, () => { if (!chargement.value) chargerListe() })
             v-if="membres?.moi && !moiVisible"
             class="rounded-lg border border-af-chocolat/40 bg-af-surface"
           >
-            <h2 class="px-5 pt-4 pb-1 text-[14px]/[1.4] font-bold text-af-chocolat">Votre position</h2>
+            <h2 class="px-5 pt-4 pb-1 text-[14px]/[1.4] font-bold text-af-chocolat">{{ t('jeu.championship.votre_position') }}</h2>
             <JeuTableauClassement :lignes="membres.moi.voisins" :moi-id="moiId" />
           </section>
 
           <section class="rounded-lg border border-af-bordure bg-af-surface" :class="chargementListe && 'opacity-60'">
             <JeuTableauClassement :lignes="membres?.elements ?? []" :moi-id="moiId">
               <template #vide>
-                Personne n'a encore de score dans cette saison. Jouez une partie pour ouvrir le classement.
+                {{ t('jeu.championship.personne') }}
               </template>
             </JeuTableauClassement>
           </section>
 
-          <nav v-if="totalPages > 1" class="flex items-center justify-center gap-4" aria-label="Pages du classement">
-            <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="page -= 1">Précédent</AfricansBouton>
-            <span class="text-[14px]/[1.4] text-af-corps">Page {{ page }} sur {{ totalPages }}</span>
-            <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="page += 1">Suivant</AfricansBouton>
+          <nav v-if="totalPages > 1" class="flex items-center justify-center gap-4" :aria-label="t('jeu.championship.pages')">
+            <AfricansBouton variante="secondaire" :desactive="page <= 1" @click="page -= 1">{{ t('commun.actions.precedent') }}</AfricansBouton>
+            <span class="text-[14px]/[1.4] text-af-corps">{{ t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
+            <AfricansBouton variante="secondaire" :desactive="page >= totalPages" @click="page += 1">{{ t('commun.actions.suivant') }}</AfricansBouton>
           </nav>
         </template>
       </template>
@@ -506,16 +508,16 @@ watch(page, () => { if (!chargement.value) chargerListe() })
       </div>
       <section class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-legende">
         <h2 id="titre-legende" class="flex items-center gap-2 text-[15px]/[1.4] font-bold text-af-encre">
-          <font-awesome-icon icon="fa-solid fa-ranking-star" class="text-af-or" /> Légende
+          <font-awesome-icon icon="fa-solid fa-ranking-star" class="text-af-or" /> {{ t('jeu.championship.legende') }}
         </h2>
         <ul class="grid grid-cols-2 gap-2" role="list">
           <li v-for="palier in PALIERS_RANG" :key="palier.libelle" class="flex items-center gap-2 text-[13px] text-af-corps">
             <span class="size-4 shrink-0 rounded-full ring-2 ring-black/10" :style="{ backgroundColor: palier.couleur }" />
-            {{ palier.libelle }}
+            {{ te(palier.cle) ? t(palier.cle) : palier.libelle }}
           </li>
           <li class="col-span-2 flex items-center gap-2 text-[13px] text-af-corps">
             <span class="size-4 shrink-0 rounded-full ring-2 ring-black/10" :style="{ backgroundColor: COULEUR_SANS_JOUEUR }" />
-            Aucun joueur encore
+            {{ t('jeu.championship.aucun_joueur') }}
           </li>
         </ul>
       </section>

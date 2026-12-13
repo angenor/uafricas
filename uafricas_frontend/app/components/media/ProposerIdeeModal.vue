@@ -32,6 +32,7 @@ const emit = defineEmits<{
 
 const { soumettre, chargement, erreur: erreurApi } = useMediaProposition()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 const titre = ref('')
 const description = ref('')
@@ -40,7 +41,7 @@ const erreur = ref('')
 const succes = ref(false)
 
 const libelleSupport = computed(() =>
-  props.typeSupport === 'chaine_tv' ? 'la chaîne' : 'la station',
+  props.typeSupport === 'chaine_tv' ? t('media.proposer_idee.la_chaine') : t('media.proposer_idee.la_station'),
 )
 
 /** Le bouton d'envoi n'est actif qu'avec les trois champs obligatoires remplis. */
@@ -65,7 +66,7 @@ const fermer = () => {
 
 const soumettreFormulaire = async () => {
   if (!formulaireComplet.value) {
-    erreur.value = 'Le titre, la description et la justification sont requis.'
+    erreur.value = t('media.proposer_idee.requis')
     return
   }
   erreur.value = ''
@@ -88,7 +89,7 @@ const soumettreFormulaire = async () => {
   }
   else {
     // Le message du serveur est repris tel quel : il porte les motifs métier.
-    erreur.value = erreurApi.value || 'Erreur lors de l’envoi. Veuillez réessayer.'
+    erreur.value = erreurApi.value || t('media.commentaires.erreur_envoi')
   }
 }
 </script>
@@ -96,8 +97,8 @@ const soumettreFormulaire = async () => {
 <template>
   <AfricansModale
     :model-value="isOpen"
-    titre="Proposer une idée de contenu"
-    :sous-titre="`À l'équipe de ${nomSupport}`"
+    :titre="t('media.proposer_idee.titre')"
+    :sous-titre="t('media.proposer_idee.sous_titre', { nom: nomSupport })"
     icone="fa-solid fa-lightbulb"
     @update:model-value="fermer()"
   >
@@ -106,59 +107,56 @@ const soumettreFormulaire = async () => {
       <span class="grid size-14 place-items-center rounded-full bg-af-vert/10">
         <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-2xl text-af-vert" />
       </span>
-      <p class="text-base font-bold text-af-encre">Idée transmise !</p>
+      <p class="text-base font-bold text-af-encre">{{ t('media.proposer_idee.succes') }}</p>
       <p class="max-w-sm text-[14px]/[1.6] text-af-corps">
-        Elle est <span class="font-bold">en attente de décision</span> de l'équipe de
-        {{ nomSupport }}. Rien n'est publié tant que la décision n'est pas prise.
-        Suivez son avancement depuis
-        <NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">
-          vos propositions
-        </NuxtLink>.
+        <i18n-t keypath="media.proposition_support.succes_texte" scope="global">
+          <template #attente><span class="font-bold">{{ t('media.proposition_support.en_attente_decision') }}</span></template>
+          <template #nom>{{ nomSupport }}</template>
+          <template #lien><NuxtLink to="/mon-compte/propositions-medias" class="font-bold text-af-chocolat underline">{{ t('media.proposition_support.vos_propositions') }}</NuxtLink></template>
+        </i18n-t>
       </p>
     </div>
 
     <!-- Invitation à se connecter -->
     <div v-else-if="!userStore.accessToken" class="flex flex-col items-center gap-3 py-8 text-center">
       <font-awesome-icon icon="fa-solid fa-lock" class="text-3xl text-af-atone-2" />
-      <p class="text-[14px]/[1.4] text-af-corps">Proposer une idée demande un compte.</p>
-      <AfricansBouton vers="/login" variante="secondaire">Se connecter</AfricansBouton>
+      <p class="text-[14px]/[1.4] text-af-corps">{{ t('media.proposer_idee.compte_requis') }}</p>
+      <AfricansBouton vers="/login" variante="secondaire">{{ t('commun.actions.se_connecter') }}</AfricansBouton>
     </div>
 
     <form v-else id="form-idee-media" class="flex flex-col gap-5" @submit.prevent="soumettreFormulaire">
       <!-- Ce que fait, et ne fait pas, une idée retenue. -->
       <p class="flex gap-3 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-[14px]/[1.6] text-af-corps">
         <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-1 shrink-0 text-af-chocolat" />
-        <span>
-          Votre idée est adressée à l'équipe de
-          <span class="font-bold">{{ nomSupport }}</span>, qui décide seule de la retenir.
-          Une idée retenue ne crée aucun contenu automatiquement : elle nourrit la
-          réflexion éditoriale de {{ libelleSupport }}.
-        </span>
+        <i18n-t keypath="media.proposer_idee.info" tag="span" scope="global">
+          <template #nom><span class="font-bold">{{ nomSupport }}</span></template>
+          <template #support>{{ libelleSupport }}</template>
+        </i18n-t>
       </p>
 
       <AfricansChamp
         v-model="titre"
-        libelle="Titre de l'idée"
+        :libelle="t('media.proposer_idee.champ_titre')"
         :maxlength="350"
-        placeholder="Ex. : Une chronique sur les innovations simples chez nous"
+        :placeholder="t('media.proposer_idee.champ_titre_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="description"
-        libelle="Description détaillée"
+        :libelle="t('media.proposer_idee.champ_description')"
         type="textarea"
         :lignes="5"
-        placeholder="Décrivez le sujet, le format envisagé, le public visé…"
+        :placeholder="t('media.proposer_idee.champ_description_placeholder')"
         obligatoire
       />
 
       <AfricansChamp
         v-model="justification"
-        libelle="Pourquoi cette idée ?"
+        :libelle="t('media.proposer_idee.champ_justification')"
         type="textarea"
         :lignes="3"
-        placeholder="Ce mot accompagne votre idée auprès de l'équipe éditoriale."
+        :placeholder="t('media.proposer_idee.champ_justification_placeholder')"
         obligatoire
       />
 
@@ -174,7 +172,7 @@ const soumettreFormulaire = async () => {
         :disabled="chargement"
         @click="fermer"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
       <AfricansBouton
         type="submit"
@@ -183,7 +181,8 @@ const soumettreFormulaire = async () => {
         :tourne="chargement"
         :icone="chargement ? 'fa-solid fa-spinner' : 'fa-solid fa-lightbulb'"
       >
-        Envoyer l'idée
+        {{ t('media.proposer_idee.envoyer') }}
+
       </AfricansBouton>
     </template>
   </AfricansModale>

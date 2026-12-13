@@ -30,14 +30,14 @@
         class="absolute top-3 right-3 rounded-full px-3 py-1.5 text-xs font-bold text-white"
         :class="programme.interafricain ? 'bg-af-vert' : 'bg-af-chocolat'"
       >
-        {{ programme.interafricain ? 'Interafricain' : 'Hors Afrique' }}
+        {{ programme.interafricain ? t('sabbatique.types_programme.interafricain') : t('sabbatique.carte.hors_afrique') }}
       </span>
     </div>
 
     <div class="flex flex-1 flex-col p-4">
       <p class="flex items-center gap-1.5 text-[14px]/[1.4] text-af-atone">
         <font-awesome-icon icon="fa-solid fa-location-dot" class="shrink-0 text-af-vert" />
-        <span>{{ programme.pays }}</span>
+        <span>{{ nomTerritoire(programme.pays) }}</span>
         <template v-if="programme.ville">
           <span class="text-af-bordure">•</span>
           <span>{{ programme.ville }}</span>
@@ -72,6 +72,9 @@ const props = defineProps<{
   programme: SabbatiqueAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const couverture = computed(() => urlMedia(props.programme.couverture_url))
 
 /**
@@ -80,6 +83,8 @@ const couverture = computed(() => urlMedia(props.programme.couverture_url))
  * s'afficherait « 31 mai ».
  */
 const dateDebut = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(`${props.programme.date_debut}T00:00:00`)))
+  formaterDate(`${props.programme.date_debut}T00:00:00`, { day: 'numeric', month: 'short', year: 'numeric' }))
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>

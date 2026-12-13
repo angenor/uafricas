@@ -40,14 +40,14 @@
               ref="boutonFermer"
               type="button"
               class="absolute top-8 right-6 grid size-6 place-items-center text-af-encre transition hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-af-chocolat"
-              aria-label="Fermer"
+              :aria-label="$t('commun.actions.fermer')"
               @click="fermer"
             >
               <font-awesome-icon icon="fa-solid fa-xmark" class="text-xl" />
             </button>
 
             <div class="p-8">
-              <div class="flex items-center gap-3 pr-10">
+              <div class="flex items-center gap-3 pe-10">
                 <font-awesome-icon v-if="icone" :icon="icone" class="size-6 text-af-chocolat" />
                 <h2 :id="idTitre" class="text-[20px]/[1.4] font-bold">{{ titre }}</h2>
               </div>

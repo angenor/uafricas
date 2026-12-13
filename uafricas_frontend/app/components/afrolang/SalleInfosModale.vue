@@ -2,7 +2,7 @@
   <AfricansModale
     :model-value="modelValue"
     ton="chocolat"
-    :titre="salle?.titre ?? 'Salle'"
+    :titre="salle?.titre ?? $t('afrolang.salle_infos.salle')"
     icone="fa-solid fa-language"
     @update:model-value="$emit('update:modelValue', $event)"
   >
@@ -16,15 +16,15 @@
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]/[1.4]">
         <span class="flex items-center gap-2">
           <span class="size-2 rounded-full" :class="enDirect ? 'bg-af-live' : 'bg-af-atone-2'" />
-          {{ enDirect ? 'Live en cours' : 'Non démarrée' }}
+          {{ enDirect ? $t('afrolang.salle_infos.live_en_cours') : $t('afrolang.salle_infos.non_demarree') }}
         </span>
         <span v-if="salle.nombre_moderateurs_attitres" class="flex items-center gap-2 text-af-corps">
           <font-awesome-icon icon="fa-solid fa-user-shield" class="text-af-chocolat" />
-          {{ salle.nombre_moderateurs_attitres }} modérateur{{ salle.nombre_moderateurs_attitres > 1 ? 's' : '' }} attitré{{ salle.nombre_moderateurs_attitres > 1 ? 's' : '' }}
+          {{ $t('afrolang.salle_infos.moderateurs_attitres', salle.nombre_moderateurs_attitres) }}
         </span>
         <span class="flex items-center gap-2 text-af-corps">
           <font-awesome-icon icon="fa-solid fa-door-open" class="text-af-chocolat" />
-          {{ salle.nombre_salles_privees }} cours privé{{ salle.nombre_salles_privees > 1 ? 's' : '' }}
+          {{ $t('afrolang.salle_infos.cours_prives', salle.nombre_salles_privees) }}
         </span>
       </div>
 
@@ -36,19 +36,19 @@
       >
         <font-awesome-icon icon="fa-solid fa-ban" class="mt-1 text-af-live" />
         <span>
-          <strong class="font-bold">Salle fermée par l'administration.</strong>
+          <strong class="font-bold">{{ $t('afrolang.salle_infos.fermee_admin') }}</strong>
           <template v-if="salle.desactivee_admin.motif"> {{ salle.desactivee_admin.motif }}</template>
         </span>
       </p>
 
       <template v-if="salle.description">
-        <p class="mt-6 text-[14px]/[1.4] text-af-atone italic">Description</p>
+        <p class="mt-6 text-[14px]/[1.4] text-af-atone italic">{{ $t('commun.general.description') }}</p>
         <p class="mt-1 text-[14px]/[1.4] whitespace-pre-line text-af-corps">{{ salle.description }}</p>
       </template>
 
       <dl class="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
         <div v-if="territoires" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Territoires d'origine</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.filtres.territoires_origine') }}</dt>
           <dd class="flex items-center gap-2 text-[14px]/[1.4]">
             <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-chocolat" />
             {{ territoires }}
@@ -56,27 +56,27 @@
         </div>
 
         <div v-if="groupeEthnique" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Groupe ethnique</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_infos.groupe_ethnique') }}</dt>
           <dd class="text-[14px]/[1.4]">{{ groupeEthnique }}</dd>
         </div>
 
         <div v-if="salle.langue_cible" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Langue cible</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_infos.langue_cible') }}</dt>
           <dd class="text-[14px]/[1.4]">{{ salle.langue_cible }}</dd>
         </div>
 
         <div v-if="salle.langue_code" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Code de la langue</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_infos.code_langue') }}</dt>
           <dd class="text-[14px]/[1.4]">{{ salle.langue_code }}</dd>
         </div>
 
         <div v-if="salle.alphabet" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Alphabet</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_infos.alphabet') }}</dt>
           <dd class="text-[14px]/[1.4]">{{ salle.alphabet }}</dd>
         </div>
 
         <div v-if="salle.dictionnaire_url" class="flex flex-col gap-1">
-          <dt class="text-[14px]/[1.4] text-af-atone italic">Dictionnaire</dt>
+          <dt class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.salle_infos.dictionnaire') }}</dt>
           <dd>
             <a
               :href="salle.dictionnaire_url"
@@ -85,14 +85,14 @@
               class="inline-flex items-center gap-2 text-[14px]/[1.4] text-af-chocolat underline underline-offset-4 hover:opacity-70"
             >
               <font-awesome-icon icon="fa-solid fa-book-open" />
-              Consulter
+              {{ $t('afrolang.salle_infos.consulter') }}
             </a>
           </dd>
         </div>
       </dl>
 
       <div v-if="salle.administrateurs?.length" class="mt-6 flex flex-col gap-2">
-        <p class="text-[14px]/[1.4] text-af-atone italic">Administrateurs de la salle</p>
+        <p class="text-[14px]/[1.4] text-af-atone italic">{{ $t('afrolang.administrateurs.titre') }}</p>
         <ul class="flex flex-wrap gap-x-6 gap-y-2">
           <li
             v-for="admin in salle.administrateurs"
@@ -113,7 +113,7 @@
         :icone="salle.desactivee_admin ? 'fa-solid fa-ban' : (enDirect ? 'fa-solid fa-video' : 'fa-solid fa-plus')"
         @click="$emit('agir', salle.id)"
       >
-        {{ salle.desactivee_admin ? 'Salle fermée' : (enDirect ? 'Suivre le live' : 'Démarrer') }}
+        {{ salle.desactivee_admin ? $t('afrolang.salle_infos.salle_fermee') : (enDirect ? $t('afrolang.salle_infos.suivre_live') : $t('afrolang.salle_infos.demarrer')) }}
       </AfricansBouton>
     </template>
   </AfricansModale>
@@ -140,8 +140,9 @@ defineEmits<{ 'update:modelValue': [boolean], agir: [salleId: string] }>()
 
 const enDirect = computed(() => (props.salle?.sessions_en_cours ?? 0) > 0)
 
+const nomTerritoire = useNomTerritoire()
 const territoires = computed(() =>
-  props.salle?.pays_origine?.map(p => p.nom).join(', ') || null)
+  props.salle?.pays_origine?.map(p => nomTerritoire(p.nom, p.code_iso2)).join(', ') || null)
 
 /** Le groupe référencé prime ; `groupe_ethnique_libre` est le repli des salles
  *  nées d'une proposition « Autre », qui n'en visent aucun du référentiel. */

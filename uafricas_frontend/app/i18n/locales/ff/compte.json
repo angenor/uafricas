@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Konte am" },
+  "navigation": { "titre": "Konte am", "aria": "Hello konte am" },
+  "profil": {
+    "titre_page": "Porfil am - AfricanS",
+    "voir_profil_public": "Ndaar porfil am ngil yimɓe fof",
+    "changer_photo": "Waylu foto am",
+    "changer_photo_profil": "Waylu foto porfil am",
+    "membre_depuis": "Terɗo gila {date}",
+    "gerer_supports": "Toppito media am ({n})",
+    "proposer": "Hollu",
+    "informations": { "titre": "Humpitooji neɗɗo" },
+    "localisation": { "titre": "Nokku e ko yiɗaa" },
+    "champs": {
+      "prenom": "Innde",
+      "nom": "Yettoore",
+      "email": "Imeel",
+      "telephone": "Telefon",
+      "genre": "Jinnde",
+      "date_naissance": "Ñalnde jibinannde",
+      "fonction": "Golle",
+      "biographie": "Taariki neɗɗo",
+      "ville": "Saare",
+      "localite": "Nokku / Kartiyee",
+      "langue_preferee": "Ɗemngal ɓurngal yiɗeede"
+    },
+    "placeholders": {
+      "fonction": "Ndaar: Porogaramoowo, Jannginoowo…",
+      "biographie": "Haalu e hoore mon…",
+      "ville": "Ndaar: Abidjan, Dakar…",
+      "localite": "Ndaar: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Gorko", "femme": "Debbo", "non_precise": "Holliraaka" },
+    "langues": { "fr": "Faransi", "en": "Engeleere", "pt": "Portugeere", "ar": "Aarabeere", "sw": "Swahili" },
+    "etats": { "actif": "Ina golla", "bloque": "Uddaama" },
+    "africonnect": {
+      "trouvable": "Porfil ina tawee",
+      "visible": "Porfil mon ina yiyee ngam fottondiral",
+      "masque": "Porfil mon suuɗaama",
+      "actif": "Ina golla",
+      "inactif": "Golloowaa",
+      "parcours": "Laawol am",
+      "entrees": "alaa ko winndaa e laawol | ko winndaa {n} e laawol | ko winndaa {n} e laawol",
+      "gerer": "Toppito e Africonnect"
+    },
+    "securite": {
+      "titre": "Kisal konte",
+      "informations": "Humpitooji konte",
+      "email_verifie": "Imeel tabbintinaama",
+      "date_inscription": "Ñalnde windaagol",
+      "derniere_connexion": "Naatgol sakkitiingol",
+      "jamais": "Abada",
+      "etat_compte": "Ngonka konte",
+      "changer_mdp": "Waylu konngol sirru",
+      "mdp_actuel": "Konngol sirru jooni",
+      "mdp_nouveau": "Konngol sirru keso",
+      "mdp_confirmer": "Tabbintin konngol sirru"
+    },
+    "demandes": {
+      "soumettre": "Neldu ɗaɓɓitannde",
+      "soumettre_nouvelle": "Neldu ɗaɓɓitannde keso",
+      "en_attente": "Ina fadaa jaɓeede",
+      "validee": "Ɗaɓɓitannde jaɓaama",
+      "rejetee": "Ɗaɓɓitannde salaama",
+      "refusee": "Ɗaɓɓitannde salaama",
+      "soumis_le": "Neldaa ñalnde {date}",
+      "motif_rejet": "Sabu salaare",
+      "motif_refus": "Sabu salaare"
+    },
+    "bibliotheque": {
+      "titre": "Suudu defte neɗɗaagal",
+      "aucune": "On neldaani tawo ɗaɓɓitannde ngam tawtoraade Suudu defte neɗɗaagal.",
+      "fonction_declaree": "Golle holliraaɗe",
+      "specialites": "Fannuuji"
+    },
+    "expertise": {
+      "titre": "Ganndal am",
+      "aucune": "On neldaani tawo ɗaɓɓitannde ngam wonde ganndo.",
+      "apporter": "Waddu ganndal am",
+      "voir_fiche": "Ndaar fiis ganndo am",
+      "domaine": "Fannu",
+      "annees_experience": "Duuɓi ganndal"
+    },
+    "echanges": {
+      "titre": "Porjeeji lollinondiral am",
+      "intro": "Toppito ɗaɓɓitanɗe heɓaaɗe, suɓo jeyɗo sakkitiiɗo e porjee kala."
+    },
+    "evenements": {
+      "titre": "Kewuuji am",
+      "intro": "Toppito kewuuji mon: waylu, momtu, ndaar windiiɓe, fuɗɗo jonta mon."
+    },
+    "supports": {
+      "titre": "Media am",
+      "invitations": "Noddaaɗe",
+      "intro": "Kanaaluuji e rajooji ɗi jeyɗon: mahee porogaramuuji mum en, taƴee miijooji e ɗaɓɓitanɗe heɓaaɗe, toppitee goomu mon."
+    },
+    "menu": {
+      "aria": "Pecce konte am",
+      "groupes": { "compte": "Konte am", "demandes": "Ɗaɓɓitanɗe am", "anime": "Ko mi toppitii" },
+      "informations": "Humpitooji",
+      "localisation": "Nokku",
+      "securite": "Kisal",
+      "bibliotheque": "Suudu defte",
+      "expertise": "Ganndal",
+      "africonnect": "Africonnect",
+      "mes_supports": "Media am",
+      "mes_evenements": "Kewuuji am",
+      "mes_echanges": "Lollinondiral am",
+      "mes_points": "Keɓe am"
+    }
+  },
+  "contributions": {
+    "titre_page": "Walliiɗe am | AfricanS",
+    "titre": "Walliiɗe am",
+    "sous_titre": "Rewo ngonka ko hollirton e fiisuuji leydi Afripulse",
+    "voir_territoires": "Ndaar leyɗe",
+    "decouvrir_territoires": "Anndu leyɗe",
+    "decompte": "wallitannde {n} | wallitannde {n} | walliiɗe {n}",
+    "decompte_filtre": "wallitannde {n} (suɓaande) | wallitannde {n} (suɓaande) | walliiɗe {n} (suɓaaɗe)",
+    "vide": "Alaa wallitannde jooni",
+    "vide_filtre": "Alaa wallitannde fottunde",
+    "vide_aide": "Ɓeydu e fiis leydi: no ñamri defirtee, nokku, neɗɗo lollo, ganndal golle…",
+    "soumise_le": "Neldaa ñalnde {date}",
+    "traitee_le": "Ndaaraa ñalnde {date}",
+    "motif": "Sabu:",
+    "filtres": "Suɓe",
+    "etat": "Ngonka",
+    "type": "Sifaa",
+    "tous_etats": "Ngonkaaji fof",
+    "tous_types": "Sifaaji fof",
+    "comment_titre": "No ɗum gollirta",
+    "comment_texte": "Ko hollaa kala ina ndaaree dow ardiiɗo hade bayyineede. Wallitannde {obsolete} ardaama waylitannde goɗnde e geɗal ngal: hollitee nde kadi gila e fiis oo.",
+    "comment_obsolete": "ɓooyɗe",
+    "etats": {
+      "approuvee": "Jaɓaama",
+      "refusee": "Salaama",
+      "obsolete": "Ɓooyii",
+      "obsolete_retiree": "Ɓooyii / ittaama"
+    },
+    "types_objet": {
+      "fiche_pays": "Fiis leydi keso",
+      "site_touristique": "Nokku jillol",
+      "secteur_developpement": "Fannu fotde",
+      "personnalite_connue": "Neɗɗo lollo",
+      "savoir_pratique": "Ganndal golle",
+      "recommandation_visiteur": "Waajeende",
+      "photo_visiteur": "Foto",
+      "recette_culinaire": "No ñamri defirtee"
+    },
+    "types_contribution": { "ajout": "Ɓeydugol", "modification": "Waylugol", "suppression": "Momtugol" }
+  },
+  "recommandations": {
+    "titre_page": "Waajeeje jokkoowo | AfricanS",
+    "fil": "Waajeeje",
+    "titre": "Waajeeje am ngam jokkoowo",
+    "intro": "Waajaama on ngam jokkude suuɗi Afrolang goɗɗi. Jaɓee walla salee ko hollaa kala.",
+    "vide": "Alaa waajeende hollirteende.",
+    "filtres": { "acceptees": "Jaɓaaɗe", "refusees": "Salaaɗe", "retirees": "Ittaaɗe" }
+  }
+}

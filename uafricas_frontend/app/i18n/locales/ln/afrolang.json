@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Kondima",
+    "confirmer_refus": "Kondima koboya",
+    "confirmer_retrait": "Kolongola bondimi na bino lokola mopesi lisungi ? Bokomonana lisusu na bato nyonso te.",
+    "groupe_ethnique": "Ekolo ya bato : {nom}",
+    "recommande_par": "Apendekisami na {auteur} :",
+    "refus_explication": "Ntina ezali na bopusi te mpe ekozala {pas_transmis} epai ya moto oyo apendekisaki bino.",
+    "refus_pas_transmis": "etindami te",
+    "refus_placeholder": "Ntina ya kati (ezali na bopusi te, ≤ bilembo 500)…",
+    "refus_titre": "Koboya bopendekisi oyo",
+    "refuser": "Koboya",
+    "retirer_consentement": "Kolongola bondimi na ngai",
+    "salle": "Ndako « {titre} »",
+    "statuts": {
+      "acceptee": "Endimami : emonanaka na bato nyonso",
+      "en_attente": "Ezali kozela eyano na bino",
+      "refusee": "Eboyami",
+      "retiree": "Bondimi elongolami"
+    }
+  },
+  "accueil": {
+    "administrateurs": "mokambi moko te | mokambi {n} | bakambi {n}",
+    "aide": "Afrolang ezali nini ?",
+    "aucun_cours_prive": "Liteya ya sekele moko te na ndako oyo.",
+    "chargement_cours_prives": "Mateya ya sekele ezali koya…",
+    "code_incorrect": "Code ezali malamu te.",
+    "confirmer_suppression_privee": "Kolongola mpo na libela ndako oyo ya sekele ? Sesio oyo ezali kosalema ekosila.",
+    "details_salle": "Makambo na mozindo ya ndako",
+    "echec_modification": "Kobongola elongi te.",
+    "echec_suppression": "Kolongola elongi te.",
+    "erreur_reseau": "Libunga ya rezo, bomeka lisusu.",
+    "format_code_invalide": "Lolenge ezali malamu te (bilembo 4 kino 16, balɛtrɛ/mitango/{caracteres}).",
+    "intro": "Boyekola lokota moko ya Afrika to ya bana ya Afrika na mikili mosusu na mosika, mpe bokutana na bato oyo balobaka yango. Ndako moko na moko ezali esika ya visio oyo efungwami ; mateya ya sekele ebatelami kuna na code oyo mokomi na yango apesaka.",
+    "masquer_message": "Kozipa nsango",
+    "meta_description": "Bomona bandako ya Afrolang : visio mpo na koyekola nkota ya Afrika. Wolof, Swahili, Lingala mpe mingi lisusu.",
+    "moderateurs": "mokengeli {n} | mokengeli {n} | bakengeli {n}",
+    "navigation_impossible": "Kotambola ekoki te",
+    "nouveau_code": "Code ya sekele ya sika",
+    "nouveau_code_aide": "Bilembo 4 kino 16 (balɛtrɛ, mitango to {caracteres}).",
+    "nouveau_code_placeholder": "codeYaSika!",
+    "ouverture_impossible": "Ekoki te kofungola ndako na bino ya sekele.",
+    "page_precedente": "Lokasa oyo eleki",
+    "page_suivante": "Lokasa oyo elandi",
+    "pagination": "Malakasa ya bandako",
+    "privee_creee": "Ndako ya sekele esalemi",
+    "proposer": "Kopendekisa ndako",
+    "recherche_placeholder": "Ndako, lokota…",
+    "reinitialiser_filtres": "Kolongola maponi",
+    "salle_fermee_admin": "Ndako ekangami na bakambi",
+    "stats_cours_prives": "Mateya ya sekele",
+    "stats_sessions_en_cours": "Basesio oyo ezali kosalema",
+    "titre_page": "Bandako Afrolang - AfricanS",
+    "trop_tentatives": "Bomeki mbala mingi, bomeka lisusu nsima ya miniti moke.",
+    "vide_filtre_texte": "Bomeka lokota mosusu, etuka mosusu, to bobanda lisusu.",
+    "vide_filtre_titre": "Ndako moko te ekokani na maponi na bino",
+    "vide_texte": "Bopendekisa ndako ya liboso mpo na lokota oyo bolingi kobikisa.",
+    "vide_titre": "Ndako moko te mpo na sikoyo"
+  },
+  "administrateurs": {
+    "infobulle": "{nom} : mokambi ya ndako",
+    "titre": "Bakambi ya ndako"
+  },
+  "decouverte": {
+    "compris": "Nasosoli",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Bosangana na ba atelier ya lisolo na direct mpe bozwa mopesi lisungi mpo na kokende liboso.",
+        "titre": "Ba atelier & lisungi"
+      },
+      "propres_salles": {
+        "texte": "Bopendekisa ndako ya bato nyonso to bosala ndako ya sekele oyo ebatelami na code mpo na etuluku na bino.",
+        "titre": "Bandako na bino moko"
+      },
+      "ressources": {
+        "texte": "Bozwa alfabe, diksionɛrɛ mpe mikanda, bavideo mpe ba lien oyo ekabolami na ndako moko na moko.",
+        "titre": "Biloko ya koyekola na lokota"
+      },
+      "salles": {
+        "texte": "Bokota na bandako ya visio na lokota mpe na etuka mpo na komeka elongo na bato oyo babotama na lokota yango.",
+        "titre": "Bandako ya nkota na direct"
+      }
+    },
+    "intro": "Nkota mingi ya Afrika mpe ya bana ya Afrika na mikili mosusu ezali kolimwa mokemoke, mpe bilenge ya sika bazali komikabola na yango. {marque} ezali esika ya elongo na internet oyo esangisaka bato oyo babotama na lokota, bayekoli, bateyi, bayekoli ya mozindo mpe basangani ya diaspora mpo na {mission}, elongo.",
+    "intro_mission": "koyekola, koteya mpe kobikisa nkota oyo",
+    "objectif_texte": "Kobatela mpe kobikisa nkota ya Afrika, kofungola nzela ya koyekola yango mpo na bato nyonso, mpe kolendisa boyokani ya bonkoko kati na Afrika mpe diaspora na yango.",
+    "objectif_titre": "Mokano na biso",
+    "outils": {
+      "chat": "Lisolo na direct",
+      "reactions": "Biyano na direct",
+      "ressources": "Biloko ya koyekola ekabolami",
+      "tableau_blanc": "Etanda ya pembe ya kosala elongo",
+      "visio": "Visio"
+    },
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "que_faire": "Oyo bokoki kosala kuna",
+    "sous_titre": "Kobatela, koteya mpe kobikisa nkota na biso"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Libunga na ntango ya kondima",
+    "accorder_permission": "Ekoki te kopesa ndingisa.",
+    "ajout_lien": "Libunga na ntango ya kobakisa lien",
+    "ajout_video": "Libunga na ntango ya kobakisa video",
+    "archivage": "Libunga na ntango ya kobomba na archive",
+    "chargement": "Libunga na ntango ya kozwa",
+    "chargement_groupes": "Libunga na ntango ya kozwa mabota ya bato",
+    "chargement_ressources": "Libunga na ntango ya kozwa biloko ya koyekola",
+    "chargement_salles": "Libunga na ntango ya kozwa bandako",
+    "chargement_salles_privees": "Libunga na ntango ya kozwa bandako ya sekele",
+    "charger_permissions_tableau": "Ekoki te kozwa bandingisa ya etanda ya pembe.",
+    "code_incorrect": "Code ezali malamu te",
+    "conflit_proposition": "Bokweyani : ndako to bopendekisi moko ezali kala mpo na ekolo oyo ya bato.",
+    "couper_micro": "Ekoki te kokanga mikro oyo.",
+    "couper_micros": "Ekoki te kokanga bamikro.",
+    "creation_salle_privee": "Libunga na ntango ya kosala ndako ya sekele",
+    "creation_session": "Libunga na ntango ya kosala sesio",
+    "demarrage_livestream": "Libunga na ntango ya kobanda livestream",
+    "demarrage_session": "Libunga na ntango ya kobanda sesio",
+    "echec_mise_en_evidence": "Komonisa liboso elongi te.",
+    "envoi": "Libunga na ntango ya kotinda",
+    "envoi_document": "Libunga na ntango ya kotinda mokanda",
+    "generation_jeton": "Libunga na ntango ya kosala elembo ya kokota",
+    "generique": "Libunga",
+    "inconnue": "Libunga eyebani te",
+    "mettre_en_evidence": "Ekoki te komonisa liboso.",
+    "modification_code": "Libunga na ntango ya kobongola code",
+    "proposition_decidee": "Ekateli esilaki kozwama mpo na bopendekisi oyo mpe ekoki lisusu kolongolama te.",
+    "recommandation": "Libunga na ntango ya kopendekisa",
+    "refus": "Libunga na ntango ya koboya",
+    "reseau": "Libunga ya rezo",
+    "retirer_mise_en_evidence": "Ekoki te kolongola bomonisi liboso.",
+    "retirer_moderation": "Ekoki te kolongola bokengeli.",
+    "retirer_permission": "Ekoki te kolongola ndingisa.",
+    "retrait": "Libunga na ntango ya kolongola",
+    "salle_introuvable": "Ndako emonani te",
+    "salle_privee_archivee": "Ndako oyo ya sekele ebombami na archive",
+    "salle_privee_existante": "Ndako ya sekele ezali kala",
+    "salle_privee_introuvable": "Ndako ya sekele emonani te",
+    "session_introuvable": "Sesio emonani te",
+    "soumission": "Libunga na ntango ya kotinda",
+    "suppression": "Libunga na ntango ya kolongola",
+    "trop_rejets": "Bopendekisi mingi eboyami na mikolo oyo. Bomeka lisusu nsima ya mikolo moke.",
+    "trop_tentatives": "Bomeki mbala mingi, bozela miniti moke",
+    "verification_code": "Libunga na ntango ya kotalela code"
+  },
+  "filtres": {
+    "appliquer": "Kosalela maponi",
+    "langues": "Nkota",
+    "resultats": "ndako {n} na {total} | ndako {n} na {total} | bandako {n} na {total}",
+    "resultats_court": "Mbuma",
+    "resultats_filtres": "Mbuma eponami",
+    "statistiques": "Mitango",
+    "territoire_origine": "Etuka ya ebandeli",
+    "territoires_origine": "Bituka ya ebandeli",
+    "titre": "Maponi",
+    "total_salles": "Bandako nyonso",
+    "tous_territoires": "Bituka nyonso",
+    "toutes_langues": "Nkota nyonso",
+    "zones": {
+      "afrique": "Afrika",
+      "hors_afrique": "Libanda ya Afrika",
+      "tout": "Mokili mobimba"
+    }
+  },
+  "hero": {
+    "badge": "Boyekola nkota ya Afrika na direct",
+    "salles_actives": "Bandako oyo ezali kosala",
+    "sessions_en_direct": "Basesio na direct",
+    "sous_titre": "Bokota na basesio ya visio mpo na koyekola nkota ya Afrika",
+    "titre": "Bandako Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Ndingisa ya kokota ezali te : bokoma code ya sekele na liste ya bandako ya sekele.",
+    "archivee": "Ndako oyo ya sekele ebombami na archive.",
+    "connexion": "Kokota na ndako ya sekele…",
+    "erreur_connexion": "Libunga na ntango ya kokota.",
+    "impossible_rejoindre": "Ekoki te kokota na ndako ya sekele.",
+    "indisponible": "Ndako ya sekele ezali te",
+    "session_introuvable": "Sesio emonani te nsima ya kobanda.",
+    "titre_page": "Ndako ya sekele Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Code ya sekele :",
+    "connexion": "Kokota na livestream…",
+    "creer_privee_titre": "Kosala ndako ya sekele uta na ndako oyo ya bato nyonso",
+    "echec_creation": "Kosala elongi te, bomeka lisusu.",
+    "impossible_demarrer": "Ekoki te kobanda to kokota na livestream.",
+    "indisponible": "Livestream ezali te",
+    "notez_le": "Bokoma yango, ekomonisama lisusu soki moke te.",
+    "privee_creee": "Ndako ya sekele esalemi !",
+    "retour_salles": "Kozonga na bandako",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Akoti",
+    "roles": {
+      "moderateur": "Mokengeli",
+      "observateur": "Motali",
+      "participant": "Mosangani"
+    }
+  },
+  "proposer": {
+    "aucune": "Bopendekisi moko te mpo na sikoyo.",
+    "onglet_mes_propositions": "Bopendekisi na ngai",
+    "onglet_soumettre": "Kotinda",
+    "soumettre": "Kotinda bopendekisi",
+    "sous_titre": "Mpo na lokota moko ya Afrika mpe ekolo na yango ya bato",
+    "statuts": {
+      "rejetees": "Eboyami",
+      "retirees": "Elongolami",
+      "tous": "Bizalela nyonso",
+      "validees": "Endimami"
+    },
+    "suivi": "Botaleli ya oyo natindaki",
+    "titre": "Kopendekisa ndako Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Likanisi ya mokambi",
+    "confirmer_retrait": "Bolingi solo kolongola bopendekisi oyo ?",
+    "decidee_le": "Ekateli na {date}",
+    "retrait_en_cours": "Kolongola…",
+    "soumise_le": "Etindami na {date}",
+    "statuts": {
+      "rejetee": "Eboyami",
+      "retiree": "Elongolami",
+      "validee": "Endimami"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Code ya lokota",
+    "code_placeholder": "Ndakisa wo",
+    "continent_autres": "Mosusu",
+    "description_placeholder": "Bolakisa na mokuse ndako oyo bokanisi…",
+    "echec": "Kotinda elongi te. Botala bisika ya kotondisa mpe bomeka lisusu.",
+    "examen": "Bopendekisi na bino ekotalelama na mokambi moko ya esika.",
+    "groupe_aide": "Liste ezali mobimba te : soki ekolo na bino ezali kuna te, bopona « Mosusu » mpe bokoma kombo na yango.",
+    "groupe_autre": "Mosusu (kolimbola)…",
+    "groupe_libre": "Kombo ya ekolo ya bato",
+    "groupe_libre_placeholder": "Ndakisa Bassa, Sérère, Créole ya Haïti…",
+    "groupe_selectionner": "Kopona ekolo ya bato",
+    "justification": "Ntina",
+    "justification_placeholder": "Mpo na nini ndako oyo ekozala na litomba ? Mpo na bato nini ?",
+    "langue_placeholder": "Ndakisa Wolof",
+    "succes": "Bopendekisi etindami malamu. Mokambi moko akoyanola bino noki.",
+    "territoire_recherche": "Koluka etuka…",
+    "territoires_aide": "Bopona ata etuka moko esika lokota yango elobamaka, ata libanda ya Afrika (diaspora, nkota créole, nkota ya bana ya Afrika na mikili mosusu).",
+    "territoires_aucun": "Etuka moko te ekokani na boluki na bino.",
+    "territoires_chargement": "Bituka ezali koya…",
+    "territoires_selectionnes": "{n} eponami | {n} eponami | {n} eponami",
+    "titre_placeholder": "Ndakisa Toyekola wolof elongo"
+  },
+  "redirection": {
+    "ouverture_livestream": "Kofungola livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Kosalisa",
+    "description": "Ndimbola (ezali na bopusi te)",
+    "fichier": "Fisye (PDF, DOC, DOCX, ODT, max 20 Mo)",
+    "fichier_trop_gros": "Fisye eleki 20 Mo.",
+    "membre_id": "ID ya mosangani oyo apendekisami (UUID)",
+    "membre_recherche_a_venir": "Boluki ya basaleli, ekobakisama na version oyo ekoya.",
+    "motif": "Ntina ya bopendekisi (≥ bilembo 20)",
+    "motif_compteur": "{n}/2000 (min 20)",
+    "titre": "Kobakisa eloko ya koyekola",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "URL esengeli kobanda na https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube ezali malamu te"
+  },
+  "ressources": {
+    "confirmer_suppression": "Kolongola mpo na libela « {titre} » ?",
+    "filtres": {
+      "accompagnateurs": "Bapesi lisungi",
+      "documents": "Mikanda",
+      "liens": "Ba lien",
+      "videos": "Bavideo"
+    },
+    "panneau": {
+      "acces_prive_requis": "Esengeli ndingisa ya kokota na ndako ya sekele.",
+      "ajouter": "Kobakisa eloko ya koyekola",
+      "aucune": "Eloko ya koyekola moko te ebakisami mpo na sikoyo.",
+      "connexion_requise": "Bokota mpo na kosalisa.",
+      "salle_gelee": "Ndako etelemisami na bakambi, masalisi etelemisami.",
+      "sous_titre": "Diksionɛrɛ, alfabe, maloba, bolobi, mateya, bavideo, bongo na bongo.",
+      "titre": "Biloko ya ntina mpo na koyekola lokota oyo lisanga ebakisi."
+    },
+    "statuts": {
+      "acceptee": "Endimami",
+      "refusee": "Eboyami",
+      "retiree": "Elongolami"
+    },
+    "taille": {
+      "ko": "{n} Ko",
+      "mo": "{n} Mo",
+      "octets": "{n} o"
+    },
+    "types": {
+      "accompagnateur": "Mopesi lisungi",
+      "document": "Mokanda",
+      "lien": "Lien",
+      "ressource": "Eloko ya koyekola",
+      "video": "Video"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} ezali kosala | {n} ezali kosala | {n} ezali kosala",
+    "canal_prive": "Nzela ya sekele ({n})",
+    "cours": "mateya {n}",
+    "desactivee": "Ndako etelemisami na bakambi",
+    "description_defaut": "Ndako ya visio mpo na koyekola nkota",
+    "en_direct": "{n} na direct",
+    "territoire_origine_aria": "Etuka ya ebandeli : {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Etelemisami na bakambi"
+  },
+  "salle_infos": {
+    "alphabet": "Alfabe",
+    "code_langue": "Code ya lokota",
+    "consulter": "Kotala",
+    "cours_prives": "liteya ya sekele moko te | liteya ya sekele {n} | mateya ya sekele {n}",
+    "demarrer": "Kobanda",
+    "dictionnaire": "Diksionɛrɛ",
+    "fermee_admin": "Ndako ekangami na bakambi.",
+    "groupe_ethnique": "Ekolo ya bato",
+    "langue_cible": "Lokota ya koyekola",
+    "live_en_cours": "Live ezali kosalema",
+    "moderateurs_attitres": "mokengeli ya ndako moko te | mokengeli ya ndako {n} | bakengeli ya ndako {n}",
+    "non_demarree": "Ebandi te",
+    "salle": "Ndako",
+    "salle_fermee": "Ndako ekangami",
+    "suivre_live": "Kolanda live"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Mokomi ayebani te",
+    "connexion": "Kokota…",
+    "modifier_code": "Kobongola code ya sekele",
+    "ouvrir": "Kofungola ndako na ngai ya sekele",
+    "protegee": "Ebatelami na code ya sekele",
+    "supprimer": "Kolongola ndako na ngai ya sekele",
+    "vous": "Bino"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Bilembo 4 kino 16 (balɛtrɛ, mitango to {caracteres}). Bokoma yango malamu : ekomonisama lisusu soki moke te.",
+    "code_libelle": "Code ya sekele",
+    "creation": "Kosala…",
+    "creer": "Kosala ndako ya sekele",
+    "description_placeholder": "Ndako oyo ezali mpo na nani, tokutanaka ntango nini…",
+    "erreur_code": "Code ya sekele esengeli kozala na bilembo 4 kino 16 (balɛtrɛ, mitango to {caracteres}).",
+    "erreur_description": "Ndimbola ekoki koleka bilembo 1000 te.",
+    "erreur_existante": "Bozali kala na ndako ya sekele mpo na ndako oyo ya bato nyonso.",
+    "erreur_titre": "Kombo esengeli kozala na bilembo kati na 5 mpe 350.",
+    "sous_titre": "Esika oyo bino moko bobandi, bakotaka na code ya sekele.",
+    "succes": "Ndako ya sekele esalemi malamu !",
+    "titre": "Kosala ndako na ngai ya sekele",
+    "titre_aide": "Bilembo kati na 5 mpe 350.",
+    "titre_libelle": "Kombo ya ndako",
+    "titre_placeholder": "Ndakisa : Lisanga na ngai ya Wolof ya mpokwa"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Code ya sekele *",
+    "code_placeholder": "Bokoma code",
+    "code_requis": "Bokoma code ya sekele.",
+    "explication": "Ndako oyo ebatelami na code ya sekele, oyo moto oyo akambaka yango apesaka.",
+    "titre": "Kokota na ndako ya sekele",
+    "verification": "Botaleli…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Ebakisami na {nom}",
+    "ajouter_fichier": "+ Fisye",
+    "ajouter_lien": "+ Lien ya libanda",
+    "aucune": "Eloko ya koyekola moko te mpo na sikoyo.",
+    "confirmer_suppression": "Kolongola eloko oyo ya koyekola ?",
+    "echec_envoi": "Kotinda elongi te (lolenge/bonene/ndingisa)",
+    "echec_soumission": "Kotinda elongi te (URL ezali malamu te ?)",
+    "etats": {
+      "en_attente_validation": "Ezali kozela bondimi",
+      "publiee": "Epanzami",
+      "refusee": "Eboyami"
+    },
+    "fichier": "Fisye",
+    "fichier_aide": "Fisye (PDF, bilili, audio, video, max 50 Mo)",
+    "lien_validation": "Lien ekopanzama nsima ya bondimi na mokengeli.",
+    "modale_fichier": "Kobakisa fisye",
+    "modale_lien": "Kotinda lien ya libanda",
+    "titre": "Biloko ya koyekola",
+    "titre_fichier_requis": "Kombo mpe fisye esengeli",
+    "titre_url_requis": "Kombo mpe URL esengeli"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Likanisi moko te : bobanda lisolo.",
+      "chargement": "Makanisi ezali koya…",
+      "envoi_impossible": "Kotinda ekoki te, botala rezo na bino mpe bomeka lisusu.",
+      "envoyer": "Kotinda likanisi",
+      "envoyer_aide": "Kotinda (Entrée) : Maj+Entrée mpo na kokende na molongo mosusu",
+      "fermer": "Kokanga makanisi",
+      "nouveaux": "nsango ya sika moko te | nsango ya sika {n} | nsango ya sika {n}",
+      "placeholder": "Kokoma likanisi…"
+    },
+    "controles": {
+      "activer_camera": "Kofungola kamera",
+      "activer_micro": "Kofungola mikro",
+      "couper_camera": "Kokanga kamera",
+      "couper_micro": "Kokanga mikro",
+      "partager_ecran": "Kokabola ekran",
+      "tableau_blanc": "Etanda ya pembe"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · ata bilembo zomi",
+      "en_cours": "Kokanga…",
+      "explication": "Sesio ekotelema mbala moko mpo na basangani nyonso. Ntina ekobombama mpe ekotindama epai ya ekipi ya bokengeli.",
+      "fermer": "Kokanga sesio",
+      "motif": "Ntina ya kokanga *",
+      "motif_placeholder": "Bolimbola nini ezali ntina ya kokanga.",
+      "sous_titre": "Ekateli oyo ekomamaka mpe eyebisamaka",
+      "titre": "Kokanga sesio mpo na bosaleli ya mabe"
+    },
+    "grille": {
+      "attente": "Ezali kozela basangani…",
+      "en_train_de_parler": "Azali koloba",
+      "en_vedette": "Na liboso"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Mosangani moko te ya kopesa ndingisa.",
+      "aucun_micro_ouvert": "Mikro moko te ezalaki ya kofungwama.",
+      "ce_participant": "mosangani oyo",
+      "ce_participant_majuscule": "Mosangani oyo",
+      "couper": "Kokanga",
+      "couper_micro_de": "Kokanga mikro ya {nom}",
+      "desactiver": "Kotelemisa",
+      "erreurs": {
+        "attribution": "Libunga na ntango ya kopesa.",
+        "deja_moderateur": "Mosaleli oyo azali kala mokengeli ya sesio.",
+        "echec_coupure": "Kokanga elongi te.",
+        "echec_coupure_generale": "Kokanga nyonso elongi te.",
+        "echec_nomination": "Kopona elongi te.",
+        "echec_operation": "Mosala elongi te.",
+        "echec_retrait": "Kolongola elongi te.",
+        "irrevocable": "Mokumba oyo euti na ndako : ekoki kolongolama na sesio te.",
+        "moderateur_requis": "Esengeli mokengeli ya sesio.",
+        "participant_absent": "Mosangani azali lisusu na sesio te.",
+        "permission_moderateur": "Ndingisa oyo ekoki kolongolama na mokengeli te.",
+        "rang_insuffisant_micro": "Esika na bino ekoki te mpo na kokanga mikro oyo.",
+        "reserve_admins": "Makoki oyo ezali mpo na bakambi kaka.",
+        "spotlight_prive": "Spotlight ezali te na sesio ya sekele."
+      },
+      "fermer": "Kokanga etanda",
+      "mettre_en_evidence": "Komonisa liboso",
+      "micro_coupe": "Mikro ekangami",
+      "micros": "Bamikro",
+      "micros_coupes": "mikro moko te ekangami. | mikro {n} ekangami. | bamikro {n} ekangami.",
+      "mise_en_evidence": "Bomonisi liboso",
+      "moderateurs_session": "Bakengeli ya sesio",
+      "niveaux": {
+        "admin_plateforme": "Mokambi ya esika",
+        "admin_salle": "Mokambi ya ndako",
+        "aucun": "Azali mokengeli te",
+        "createur_salle_privee": "Mosali ya ndako",
+        "demarreur": "Mobandisi",
+        "moderateur_attitre": "Mokengeli ya ndako",
+        "promu_session": "Aponami na sesio"
+      },
+      "nommer": "Kopona",
+      "nommer_titre": "Kopona {nom} mokengeli ya sesio",
+      "panneau_aria": "Etanda ya bokengeli ya sesio",
+      "pas_de_micro_ouvert": "{nom} azalaki na mikro ya kofungwama te.",
+      "permissions_aide": "Bakengeli bakomaka mbala moko : kaka basangani mosusu nde bamonisami awa.",
+      "permissions_tableau": "Bandingisa ya etanda ya pembe",
+      "rang_insuffisant": "Esika ekoki te",
+      "retirer_titre": "Kolongola bokengeli oyo epesamaki na sesio",
+      "titre": "Bokengeli ya sesio",
+      "tout_couper": "Kokanga nyonso",
+      "tout_couper_titre": "Ekangaka mikro ya basangani nyonso, longola bakengeli",
+      "utiliser_bouton_micro": "Bosalela butɔ na bino ya mikro",
+      "vous_etes": "Bozali {niveau} mpo na sesio oyo."
+    },
+    "passation": {
+      "attente": "Bosenga ya bokengeli etindami epai ya mobandisi. Bopesi mokumba ekosalema yango moko na {minuteur}.",
+      "moderateur_designe_anonyme": "Mokengeli moko oyo aponami",
+      "question": "{nom}, mokengeli oyo aponami, akoti. Bolingi kopesa ye bokengeli ?",
+      "sans_reponse": "Soki eyano ezali te, ekopesama na ye na {minuteur}.",
+      "titre": "Bopesi bokengeli",
+      "transmettre": "Kopesa sikoyo"
+    },
+    "reactions": {
+      "envoyer": "Kotinda eyano",
+      "reagir_avec": "Koyanola na {emoji}"
+    },
+    "salle": {
+      "cette_salle": "ndako oyo",
+      "commentaires_aria": "Kofungola esika ya makanisi",
+      "commentaires_titre": "Kopesa likanisi na direct elongo na basangani",
+      "connexion_perdue": "Rezo ebungi",
+      "deja_signale": "Bosilaki kofunda ndako oyo",
+      "en_direct": "NA DIRECT",
+      "fermer_abus_aria": "Kokanga sesio mpo na bosaleli ya mabe mpe kotelemisa ndako",
+      "fermer_abus_titre": "Kokanga mpo na bosaleli ya mabe (etelemisaka ndako)",
+      "fermer_salle": "Kokanga ndako",
+      "micro_coupe": "Mokengeli moko akangi mikro na bino. Bokoki kofungola yango lisusu.",
+      "moderation": "Bokengeli",
+      "moderation_aria": "Kofungola etanda ya bokengeli",
+      "moderation_titre": "Bandingisa ya etanda ya pembe & bomonisi liboso",
+      "participants_aria": "Komonisa basangani",
+      "reconnexion": "Kokota lisusu ezali kosalema…",
+      "redimensionner": "Bobenda mpo na kobongola bonene ya etanda ya pembe",
+      "ressources_aria": "Kofungola etanda ya biloko ya koyekola oyo ebakisami",
+      "ressources_contribuees": "Biloko ya koyekola oyo ebakisami",
+      "ressources_titre": "Kokabola mokanda, video YouTube, lien to kopendekisa mopesi lisungi",
+      "revenir": "Kozonga na ndako",
+      "signalement_deja": "Bosilaki kofunda ndako oyo.",
+      "signalement_merci": "Matondi, bofundi na bino endimami.",
+      "signaler_titre": "Kofunda bosaleli ya mabe na ndako oyo",
+      "titre_defaut": "Sesio Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Mosangani moko te",
+      "participants": "Basangani ({n})",
+      "session": "Sesio {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Kopangusa nyonso",
+      "fermer": "Kokanga etanda ya pembe",
+      "image_refusee": "Elilingi eboyami : bandenge endimami JPEG/PNG, bonene max 2 Mo.",
+      "lecture_seule": "Kotanga kaka",
+      "recadrer": "Kobongisa bomoni",
+      "recadrer_titre": "Kobongisa bomoni mpo na komona makambo nyonso"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Bokaboli ekran"
+    },
+    "vous_parentheses": "(bino)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Etikami",
+      "en_cours": "Na direct",
+      "planifiee": "Ebongisami",
+      "terminee": "Esili"
+    },
+    "live": "LIVE",
+    "max_participants": "Max basangani {n}",
+    "pic_participants": "Likolo : basangani {n}",
+    "rejoindre": "Kokota na sesio",
+    "sans_titre": "Sesio ezangi kombo",
+    "voir_details": "Komona makambo na mozindo",
+    "voir_resume": "Komona mokuse"
+  },
+  "sessions": {
+    "aucune": "Sesio moko te mpo na sikoyo"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Mosusu",
+      "contenu_inapproprie": "Makambo oyo ebongi te to oyo epesaka nsoni",
+      "harcelement": "Konyokola to kobangisa",
+      "hors_sujet": "Libanda ya likambo (ezali na boyokani na lokota te)",
+      "propos_haineux": "Maloba ya koyina to ya bokaboli bato",
+      "spam": "Spam / piblisite"
+    },
+    "texte": "Bozali kofunda {libelle} epai ya ekipi ya bokengeli.",
+    "titre": "Kofunda ndako oyo"
+  },
+  "stats": {
+    "canal_prive": "Nzela ya sekele",
+    "participants": "Basangani",
+    "salles": "Bandako",
+    "terminees": "Esili"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Neɗɗo gooto",
+    "pere": "Baaba {nom}",
+    "mere": "Inna {nom}",
+    "enfant": "Ɓiɗɗo {nom}",
+    "grand_pere": "Maama gorko {nom}",
+    "grand_mere": "Maama debbo {nom}",
+    "petit_enfant": "Taaniraaɗo {nom}",
+    "arriere_grand_pere": "Maama maama gorko {nom}",
+    "arriere_grand_mere": "Maama maama debbo {nom}",
+    "arriere_petit_enfant": "Taaniraaɗo taaniraaɗo {nom}",
+    "frere": "Bandiraaɗo gorko {nom}",
+    "soeur": "Bandiraaɗo debbo {nom}",
+    "oncle": "Kaawu {nom}",
+    "tante": "Goggo {nom}",
+    "neveu": "Ɓiɗɗo bandiraaɗo (gorko) {nom}",
+    "niece": "Ɓiɗɗo bandiraaɗo (debbo) {nom}",
+    "grand_oncle": "Kaawu mawɗo {nom}",
+    "grand_tante": "Goggo mawɗo {nom}",
+    "petit_neveu": "Taaniraaɗo bandiraaɗo {nom}",
+    "cousin": "Sakiraaɗo gorko {nom}",
+    "cousine": "Sakiraaɗo debbo {nom}",
+    "cousin_degre": "Sakiraaɗo gorko {nom}, darnde {degre}",
+    "cousine_degre": "Sakiraaɗo debbo {nom}, darnde {degre}",
+    "ancetre": "Maamiraaɗo {nom} ({n} ɓolle)",
+    "descendant": "Taaniraaɗo {nom} ({n} ɓolle)"
+  },
+  "incompletude": {
+    "parents_manquants": "Jinnaaɓe ɓe alaa",
+    "parent_manquant": "Jinnaaɗo mo alaa",
+    "mere_manquante": "Inna alaa",
+    "pere_manquant": "Baaba alaa"
+  },
+  "assistant": {
+    "vous": "on",
+    "cette_personne": "oo neɗɗo",
+    "non_passer": "Alaa, diw",
+    "je_ne_sais_pas": "Mi anndaa",
+    "a_rejoint": "{nom} naatii e leggal ngal.",
+    "idle": "Moƴƴii. Ñoƴƴu neɗɗo e leggal ngal ngam ɓeydude e mum.",
+    "fin": "Barka, leggal mon ina mahoo! 🌳 Jooni on mbaawii ɓeydude e mum no njiɗɗon, so on ñoƴƴii yimɓe leggal ngal.",
+    "phases": {
+      "moi": "On",
+      "parents": "Jinnaaɓe mon",
+      "ascendants": "Maamiraaɓe mon",
+      "enfants": "Ɓiɓɓe mon",
+      "descendants": "Taaniraaɓe mon",
+      "fin": "Timmii"
+    },
+    "menu": {
+      "parent": "Jinnaaɗo",
+      "enfant": "Ɓiɗɗo",
+      "conjoint": "Ɓeynguuɗo",
+      "fin": "Alaa, ɗum fof"
+    },
+    "actions": {
+      "parent": "Ɓeydu jinnaaɗo",
+      "enfant": "Ɓeydu ɓiɗɗo",
+      "conjoint": "Ɓeydu ɓeynguuɗo"
+    },
+    "questions": {
+      "moi": "Jam waali! Mahen leggal mon kawral. Ngam fuɗɗaade, haalee min e hoore mon: hol innde mon?",
+      "pere": "Hol baaba {nom}?",
+      "mere": "Hol inna {nom}?",
+      "asc_gate": "Hara on njiɗi winndude jinnaaɓe {nom}?",
+      "gp_pere": "Hol baaba {nom}?",
+      "gp_mere": "Hol inna {nom}?",
+      "enfants_gate": "Hara on njogii ɓiɓɓe, {nom}?",
+      "premier_enfant": "Haalee min e ɓiɗɗo mon arano.",
+      "cet_enfant": "Haalee min e oo ɓiɗɗo.",
+      "enfants_encore": "Hara on njogii ɓiɗɗo goɗɗo?",
+      "desc_gate": "Hara {nom} ina jogii ɓiɓɓe?",
+      "enfant_de": "Haalee min e ɓiɗɗo {nom}.",
+      "desc_encore": "Hara {nom} ina jogii ɓiɗɗo goɗɗo?",
+      "ctx_menu": "Hol ko njiɗɗon ɓeydude e {nom}?",
+      "ctx_parent": "Hol jinnaaɗo {nom}?",
+      "ctx_conjoint": "Hol ɓeynguuɗo {nom}?",
+      "ctx_encore": "Hara on njiɗi ɓeydude goɗɗum e {nom}?"
+    },
+    "erreurs": {
+      "boucle": "Ndee jokkere ina tagda taarnde e leggal ngal (neɗɗo waawaa wonde maamiraaɗo hoore mum).",
+      "lien_existant": "Jokkere ndee sifaa ina woodi hakkunde ɓee yimɓe ɗiɗo.",
+      "creation_lien": "Juumre e tagugol jokkere nde.",
+      "creation_personne": "Juumre e tagugol neɗɗo oo.",
+      "connexion": "Naatgol taƴii. Eto kadi."
+    },
+    "titre": "Wallitoowo leggal",
+    "recommencer": "Fuɗɗito",
+    "confirmer_recommencer": "Fuɗɗitaade haala kaa? Yimɓe ɓeydaaɓe ɓee ina ngoni e leggal ngal.",
+    "invite_clic": "Ñoƴƴu neɗɗo e leggal ngal ngam ɓeydude e mum.",
+    "voir_mon_arbre": "Ndaar leggal am"
+  },
+  "genre": {
+    "homme": "Gorko",
+    "femme": "Debbo",
+    "autre": "Goɗɗum",
+    "non_precise": "Holliraaka",
+    "masculin": "Gorko",
+    "feminin": "Debbo",
+    "ne_souhaite_pas": "Mi yiɗaa hollirde"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Yettoore ina waɗɗii.",
+    "annee_invalide": "Hitaande jibinannde moƴƴaani.",
+    "prenoms": "Innde (inɗe)",
+    "nom_requis": "Yettoore *",
+    "annee_naiss_courte": "Hit. jibin.",
+    "lieu_naiss_courte": "Nokku jibin.",
+    "personne_decedee": "Neɗɗo maayɗo",
+    "annee_invalide_courte": "Hitaande moƴƴaani",
+    "nom": "Yettoore",
+    "nom_famille": "Yettoore galle",
+    "prenoms_label": "Inɗe",
+    "prenoms_optionnel": "Inɗe (so a yiɗii)",
+    "genre": "Jinnde",
+    "annee_naissance": "Hitaande jibinannde",
+    "annee_exemple": "ndaar: 1920",
+    "lieu_naissance": "Nokku jibinannde",
+    "lieu_exemple": "ndaar: Dakar, Senegaal",
+    "statut": "Ngonka",
+    "en_vie": "Ina wuuri",
+    "decede": "Maayii",
+    "enregistrer_modifications": "Danndu waylitaaɗe",
+    "ajouter_personne": "Ɓeydu neɗɗo"
+  },
+  "lecture_seule": {
+    "bandeau": "Leggal {nom}, Jangugol tan"
+  },
+  "permission": {
+    "edition": "Waylugol",
+    "lecture_seule": "Jangugol tan"
+  },
+  "invitation": {
+    "invite": "{nom} ina noddi on gollodaade",
+    "permission": "Yamiroore: {permission}",
+    "accepter": "Jaɓ",
+    "refuser": "Salo"
+  },
+  "personne": {
+    "ne_en": "jibinaa e {annee}",
+    "decede_en": "maayi e {annee}",
+    "ne_abrege": "j. {annee}"
+  },
+  "modes": {
+    "complet": "Yiyannde timmunde",
+    "ascendant": "Maamiraaɓe",
+    "descendant": "Taaniraaɓe"
+  },
+  "barre_outils": {
+    "branches_a_completer": "cate timminteende | cate timminteende | cate timminteeje"
+  },
+  "decouverte": {
+    "sous_titre": "Mahde, reende e rimmude ndonu galle mon",
+    "intro": "Taariki galleeji amen ina majja sahaa goɗɗo sabu waktu, woɗɗeende e eggu. {marque} ina wallita on mahde leggal asli mon Afirik walla diaspora, {memoire} e rimmude ndonu mon to ɓolle garooje, kawral, e galle.",
+    "intro_memoire": "reende siftorde banndiraaɓe mon",
+    "ce_que_vous_pouvez": "Ko mbaawɗon waɗde",
+    "outils": "Kuutorɗe ɗe njogiton",
+    "objectif_titre": "Faandaare amen",
+    "objectif": "Reende siftorde galleeji Afirik e diaspora, jokkitde asliiji ɗi taariki e eggu seerndi, e semmbinde jokkere hakkunde ɓolle.",
+    "fonctions": {
+      "construire_titre": "Mahu leggal mon",
+      "construire_texte": "Mahee leggal asli mon e galle, jokkon ɓolle, junngo e junngo.",
+      "photos_titre": "Ɓeydu fotooji",
+      "photos_texte": "Okkee banndiraaɓe mon gite, so on mbaɗii foto e terɗo leggal kala.",
+      "correspondances_titre": "Tawu fottondiraaɗe mon",
+      "correspondances_texte": "Anndee terɓe goɗɓe ɓe leggal mum fotti e mon, tabbintinon fottondiraaɗe kawral."
+    },
+    "outils_liste": {
+      "interactif": "Leggal jokkondirngal",
+      "photos": "Fotooji",
+      "validation": "Jaɓgol kawral"
+    },
+    "ce_que_vous_pouvez_y": "Ko mbaawɗon waɗde ɗoon",
+    "compris": "Mi faamii"
+  },
+  "mon_arbre": "Leggal am",
+  "votre_arbre": "Leggal mon",
+  "autre_arbre": "Leggal goɗngal",
+  "suggestion": {
+    "rejeter": "Salo",
+    "attente_autre": "Ina fadaa tabbintinal terɗo goɗɗo oo",
+    "criteres": {
+      "nom_identique": "Innde wootere",
+      "nom_similaire": "Innde nanndunde",
+      "meme_lieu": "Nokku gooto",
+      "lieu_proche": "Nokku ɓadiiɗo",
+      "dates_compatibles": "Ñalɗe fottuɗe",
+      "meme_genre": "Jinnde wootere"
+    },
+    "statuts": {
+      "en_attente": "Ina fadaa",
+      "confirmee_de_mon_cote": "Tabbintinaama e baŋŋe mon",
+      "confirmee": "Tabbintinaama e baŋŋe ɗiɗi",
+      "rejetee": "Salaama"
+    }
+  },
+  "lien": {
+    "pere": "Baaba",
+    "mere": "Inna",
+    "parent": "Jinnaaɗo",
+    "parent_non_precise": "Jinnaaɗo (holliraaka)",
+    "conjoint": "Ɓeynguuɗo",
+    "parent_generique": "Jinnaaɗo (fof)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Suɓo neɗɗo",
+    "choisir_type": "Suɓo sifaa jokkere",
+    "relier_avec": "Jokkin e",
+    "rechercher_personne": "Yiylo neɗɗo…",
+    "chargement_personnes": "Ina loowa yimɓe…",
+    "aucune_personne": "Alaa neɗɗo tawaaɗo",
+    "type_lien": "Sifaa jokkere",
+    "creation": "Ina tagee…",
+    "creer_lien": "Tagu jokkere"
+  },
+  "date_inconnue": "Anndaaka",
+  "panneau": {
+    "ajouter_parent_de": "Ɓeydu jinnaaɗo {nom}",
+    "ajouter_enfant_de": "Ɓeydu ɓiɗɗo {nom}",
+    "ajouter_conjoint_de": "Ɓeydu ɓeynguuɗo {nom}",
+    "modifier_nom": "Waylu {nom}",
+    "fiche_personne": "Fiis neɗɗo",
+    "nb_parents": "alaa jinnaaɗo | jinnaaɗo {n} | jinnaaɓe {n}",
+    "nb_enfants": "alaa ɓiɗɗo | ɓiɗɗo {n} | ɓiɓɓe {n}",
+    "nb_conjoints": "alaa ɓeynguuɗo | ɓeynguuɗo {n} | ɓeynguuɓe {n}",
+    "voir_detail": "Ndaar humpitooji fof",
+    "actions": "Golle",
+    "supprimer_question": "Momtu {nom}?",
+    "personne_retiree": "Oo neɗɗo ittete e leggal ngal.",
+    "liens_supprimes": "alaa jokkere galle momteteende. | jokkere galle {n} momtete. | jokkereeji galle {n} momtete.",
+    "suppression": "Ina momtee..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} ko baaba mum",
+    "est_sa_mere": "{nom} ko inna mum",
+    "est_son_parent": "{nom} ko jinnaaɗo mum",
+    "non_renseigne": "Winndaaka",
+    "non_renseignee": "Winndaaka",
+    "personne_ajoutee": "Neɗɗo ɓeydaama!",
+    "ajoute_a_arbre": "{nom} ɓeydaama e leggal asli mon.",
+    "etape": "Taaƴe {n} / {total}",
+    "optionnel": "(so a yiɗii)",
+    "quel_lien": "Jokkere honde?",
+    "passer": "Diw",
+    "prefere_classique": "Hara on ɓuri yiɗde fomiler laaɓɗo?",
+    "formulaire_rapide": "Fomiler yaawngal",
+    "accroche": {
+      "ajout_parent": "Ɓeyden jinnaaɗo e {nom}",
+      "ajout_enfant": "Ɓeyden ɓiɗɗo e {nom}",
+      "nom": "Hol innde oo terɗo galle mon?",
+      "prenom_nom": "Moƴƴii! Hol innde {nom}?",
+      "prenom": "Hol innde mum?",
+      "genre_nom": "Ngam ɓuri anndude {nom}…",
+      "genre": "Ngam ɓuri anndude mo…",
+      "vivant_nom": "Hara {nom} ina wuuri tawo?",
+      "vivant": "Hara oo neɗɗo ina wuuri tawo?",
+      "naissance_decede_nom": "Hara on anndi ndey {nom} jibinaa?",
+      "naissance_decede": "Hara on anndi ndey oo neɗɗo jibinaa?",
+      "naissance_nom": "Hara on anndi ndey {nom} jibinaa?",
+      "naissance": "Hara on anndi ndey oo neɗɗo jibinaa?",
+      "lieu_nom": "Toy {nom} jibinaa?",
+      "lieu": "Toy o jibinaa?",
+      "recap_nom": "Ɗum ko sifaa {nom}!",
+      "recap": "Ɗum ko ko hawrunoo fof!"
+    },
+    "transitions": {
+      "merci_souvenir": "A jaaraama e ndee siftorde",
+      "honorons": "Teddinen siftorde mum",
+      "continuons": "Jokken…",
+      "parfait": "Moƴƴii no feewi!",
+      "tres_bien": "Moƴƴii!",
+      "presque": "Ina ɓadii timmude!",
+      "encore_un_peu": "Seeɗa kadi…",
+      "bientot_fini": "Ina ɓadii gasde!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree : Leggal asli am | AfricanS",
+    "pagination": "{debut}–{fin} e {total}",
+    "aide": "Ko honɗum woni Rootstree?",
+    "ajouter_personne": "Ɓeydu neɗɗo",
+    "personnes_enregistrees": "alaa neɗɗo dannduɗo | neɗɗo {n} dannduɗo | yimɓe {n} dannduɓe",
+    "rechercher_personne": "Yiylo neɗɗo",
+    "rechercher_placeholder": "Yiylo e yettoore walla innde…",
+    "arbre_vide": "Leggal mon ina ɓolɗi",
+    "arbre_vide_texte": "Ɓeydee neɗɗo mon arano ngam fuɗɗaade mahde leggal asli mon.",
+    "ajouter_premiere": "Ɓeydu neɗɗo am arano",
+    "mon_espace": "Nokku am",
+    "decouvertes": "Keɓe",
+    "nouvelle_personne": "Neɗɗo keso"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Juumre e loowgol keɓe ɗee",
+    "erreur_confirmation": "Juumre e tabbintingol",
+    "erreur_rejet": "Juumre e salugol",
+    "titre": "Keɓe am",
+    "description": "Ndaaree fottondiraaɗe tawaaɗe hakkunde leggal mon e leɗɗe terɓe renndo goɗɓe.",
+    "vide_titre": "Alaa fottondiral jooni",
+    "vide_texte": "Ɓeydee yimɓe, inɗe e nokkuuji e leggal asli mon ngam ɓeydude fotde tawde jokkereeji galle.",
+    "enrichir": "Ɓeydu e leggal am",
+    "nouvelles": "Miijooji keseeji",
+    "en_attente_autre": "Ina fadaa terɗo goɗɗo oo",
+    "confirmees": "Fottondiraaɗe tabbintinaaɗe",
+    "confirmee": "Tabbintinaama",
+    "voir_dans_arbre": "Ndaar e leggal ngal"
+  },
+  "fiche": {
+    "sous_titre": "Fiis neɗɗo e leggal mon",
+    "fiche": "Fiis",
+    "introuvable": "Neɗɗo oo tawaaka",
+    "introuvable_texte": "Ndee fiis alaa walla nde wonaa e leggal mon.",
+    "retour_arbre": "Rutto e leggal ngal",
+    "naissance": "Jibinannde",
+    "deces": "Maayde",
+    "confirmer_suppression": "Tabbintin momtugol {nom}?",
+    "suppression_texte": "Ɗum ina momta oo neɗɗo e leggal mon e jokkereeji galle mum fof.",
+    "suppression_en_cours": "Ina momtee…",
+    "supprimer_definitivement": "Momtu haa abada",
+    "ajouter_lien": "Ɓeydu jokkere galle",
+    "nouveau_lien": "Jokkere galle keso",
+    "cette_fiche": "Ndee fiis",
+    "visualisation": "Yiyannde",
+    "toutes_personnes": "Yimɓe fof",
+    "parents": "Jinnaaɓe",
+    "enfants": "Ɓiɓɓe",
+    "conjoints": "Ɓeynguuɓe",
+    "enfant": "Ɓiɗɗo",
+    "aucun_parent": "Alaa jinnaaɗo dannduɗo",
+    "aucun_enfant": "Alaa ɓiɗɗo dannduɗo",
+    "aucun_conjoint": "Alaa ɓeynguuɗo dannduɗo"
+  },
+  "visualisation": {
+    "erreur_chargement": "Juumre e loowgol leggal ngal",
+    "erreur_creation": "Juumre e tagugol",
+    "erreur_modification": "Juumre e waylugol",
+    "erreur_suppression": "Juumre e momtugol",
+    "chargement": "Ina loowa leggal ngal...",
+    "vide_texte": "Accee wallitoowo oo ardoo on ngam mahde ngal taaƴe taaƴe.",
+    "construire_assistant": "Mahu leggal am e wallitoowo",
+    "assistant": "Wallitoowo"
+  }
+}

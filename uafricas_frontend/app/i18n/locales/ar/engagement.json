@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} هدية | {n} هدية | {n} هدايا"
+  },
+  "erreurs": {
+    "chargement_compte": "تعذّر تحميل حساب تفاعلك.",
+    "chargement_page": "تعذّر تحميل تفاعلك في الوقت الحالي."
+  },
+  "page": {
+    "titre": "تفاعلي",
+    "titre_page": "تفاعلي | AfricanS",
+    "fil_compte": "حسابي",
+    "sous_titre": "نقاطك، ومستواك، ومصدر نقاطك والسجل الكامل لمكاسبك.",
+    "vide_titre": "ليس لديك نقاط بعد",
+    "vide_detail": "إليك كل ما يمنح نقاطًا على المنصة. منذ أول إجراء مؤكَّد لك، سيظهر هنا رصيدك ومستواك وسجلك.",
+    "a_partir_de": "(ابتداءً من {n})",
+    "autres": "أخرى"
+  },
+  "paiement_simule": {
+    "titre": "دفع تجريبي، مرحلة الاختبار",
+    "texte": "لا يُقتطع أي مبلغ فعليًا ولا يُدفع أي مبلغ فعليًا.",
+    "purge": "سيتم {retires} النقاط المكتسبة من الهدايا خلال هذه المرحلة عند تفعيل الدفع الحقيقي، وكذلك الحصالات المقابلة.",
+    "retires": "سحب"
+  },
+  "cagnotte": {
+    "titre": "حصالتي",
+    "montant_cumule": "المبلغ المتراكم",
+    "part_explication": "حصتك من هدايا « الدعم المالي ».",
+    "versement_indisponible": "الصرف غير متاح بعد.",
+    "versement_explication": "تتراكم حصالتك وستصبح قابلة للصرف فور تفعيل المدفوعات الحقيقية.",
+    "part_simulee": "منها {montant} من مدفوعات تجريبية (مرحلة الاختبار). سيُسحب هذا المبلغ والنقاط المقابلة له عند تفعيل الدفع الحقيقي."
+  },
+  "badge_statut": {
+    "titre": "المستوى: {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "حُصل عليها في {date}"
+  },
+  "badges": {
+    "titre": "شاراتي",
+    "obtenus": "المكتسبة",
+    "a_debloquer": "قيد الفتح",
+    "aucun": "لا توجد شارات حاليًا. الشروط المطلوبة موجودة أدناه مباشرة.",
+    "distinction_manuelle": "تكريم يمنحه الفريق"
+  },
+  "cadeaux_recus": {
+    "titre": "الهدايا المستلمة",
+    "a_offert": "أهدى {cadeau}"
+  },
+  "points_panel": {
+    "titre": "نقاطي",
+    "ce_mois": "{n} هذا الشهر",
+    "prochain_palier": "العتبة التالية:",
+    "encore": "متبقٍّ {n} نقطة",
+    "voir_tout": "عرض كل تفاعلي",
+    "voir_tout_detail": "مصدر نقاطك وشاراتك وسجلك الكامل"
+  },
+  "resume": {
+    "solde": "رصيد النقاط",
+    "points_ce_mois": "{nb} نقطة هذا الشهر | {nb} نقطة هذا الشهر | {nb} نقاط هذا الشهر",
+    "mon_statut": "مستواي",
+    "derniere_activite": "آخر نشاط في {date}",
+    "reputation": "السمعة",
+    "score_confiance": "درجة الثقة",
+    "prochain_statut": "المستوى التالي:",
+    "points_avant": "{nb} نقطة قبل {statut} | {nb} نقطة قبل {statut} | {nb} نقاط قبل {statut}",
+    "seuils": "{de} نقطة ← {a} نقطة",
+    "statut_max": "تم بلوغ أعلى مستوى",
+    "statut_max_detail": "لقد بلغت أعلى مستوى في سلّم النقاط. تستمر نقاطك في التراكم."
+  },
+  "ventilation": {
+    "titre": "من أين تأتي نقاطي",
+    "total_gagne": "{n} نقطة مكتسبة إجمالًا | {n} نقطة مكتسبة إجمالًا | {n} نقاط مكتسبة إجمالًا",
+    "solde_courant": "الرصيد الحالي:",
+    "ecart": "يختلف {solde} ({valeur_solde}) عن الإجمالي {gagne} ({valeur_gagne}). هذا طبيعي: لا يمكن للرصيد أن ينزل تحت الصفر، لذا لا تُرحَّل الخصومات التي تتجاوز هذا الحد.",
+    "ecart_solde": "رصيدك الحالي",
+    "ecart_gagne": "المكتسب",
+    "mouvements": "{n} حركة | {n} حركة | {n} حركات"
+  },
+  "historique": {
+    "titre": "سجل نقاطي",
+    "categorie": "الفئة",
+    "toutes_categories": "جميع الفئات",
+    "du": "من",
+    "au": "إلى",
+    "aucun_filtre": "لا توجد حركة تطابق عوامل التصفية هذه.",
+    "aucun": "لا توجد حركات حاليًا.",
+    "ecrete": "خُفّض إلى {nb} نقطة (الحد اليومي) | خُفّض إلى {nb} نقطة (الحد اليومي) | خُفّض إلى {nb} نقاط (الحد اليومي)",
+    "plafond_atteint": "تم بلوغ الحد، لم تُضف أي نقطة",
+    "reputation": "السمعة {valeur}",
+    "solde": "الرصيد {n}",
+    "pagination": "الصفحة {page} / {pages} - {nb} حركة | الصفحة {page} / {pages} - {nb} حركة | الصفحة {page} / {pages} - {nb} حركات"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "التحقق من الحقائق",
+    "biblio_humaine": "مكتبة بشرية",
+    "video": "فيديو Vidafrica",
+    "fiche_pays": "بطاقة إقليم",
+    "profil": "الملف الشخصي",
+    "chaine_tv": "قناة تلفزيونية",
+    "station_radio": "محطة إذاعية",
+    "emission_tele": "برنامج تلفزيوني",
+    "emission_radio": "برنامج إذاعي",
+    "episode_tele": "حلقة تلفزيونية",
+    "episode_radio": "حلقة إذاعية",
+    "personnalite_connue": "شخصية",
+    "recette_culinaire": "وصفة طبخ",
+    "cadeau": "هدية افتراضية"
+  },
+  "mes_cadeaux": {
+    "titre": "الهدايا",
+    "recus": "المستلمة",
+    "offerts": "المُهداة",
+    "aucun_recu": "لم تستلم أي هدية بعد.",
+    "aucun_offert": "لم تُهدِ أي هدية بعد.",
+    "de": "من {nom}",
+    "a": "إلى {nom}",
+    "en_points": "هدية بالنقاط",
+    "simule": "تجريبي",
+    "simule_titre": "دفع تجريبي: سيُسحب عند تفعيل الدفع الحقيقي"
+  },
+  "offrir": {
+    "bouton": "تقديم هدية",
+    "titre": "تقديم هدية",
+    "pour": "إلى {nom}",
+    "chargement_catalogue": "جارٍ تحميل الكتالوج…",
+    "erreur_catalogue": "كتالوج الهدايا غير متاح مؤقتًا.",
+    "connexion_requise": "سجّل الدخول لتقديم هدية.",
+    "erreur_envoi": "تعذّر تجهيز الإرسال.",
+    "erreur_confirmation": "فشل تأكيد الدفع.",
+    "choisir_cadeau": "اختر هدية",
+    "plus_pts": "+{nb} نقطة | +{nb} نقطة | +{nb} نقاط",
+    "plus_points": "+{nb} نقطة | +{nb} نقطة | +{nb} نقاط",
+    "comment": "كيف تريد تقديمها؟",
+    "mode_soutien": "دعم مالي",
+    "mode_soutien_detail": "{beneficiaire} تذهب إلى حصالة المستفيد، و{plateforme} إلى المنصة. ويحصل أيضًا على {points}.",
+    "mode_points": "هدية بالنقاط",
+    "mode_points_detail": "يحصل المستفيد على {points}، دون حصة مالية: يعود المبلغ كاملًا إلى المنصة.",
+    "message_libelle": "كلمة مرافقة",
+    "message_placeholder": "شكرًا على هذا المحتوى!",
+    "recap_cadeau": "الهدية",
+    "recap_beneficiaire": "المستفيد",
+    "recap_montant": "المبلغ",
+    "recap_part_beneficiaire": "حصة المستفيد",
+    "recap_part_plateforme": "حصة المنصة",
+    "recap_points": "النقاط المُهداة",
+    "reference": "المرجع: {reference}",
+    "choisir_issue": "اختر نتيجة الدفع التجريبي:",
+    "succes_titre": "تم إرسال الهدية!",
+    "succes_points": "استلم {nom} {cadeau} الخاصة بك و{points}.",
+    "succes_sans_points": "استلم {nom} {cadeau} الخاصة بك. منح النقاط عبر الهدايا معلّق حاليًا.",
+    "echec_titre": "لم يكتمل الدفع",
+    "echec_detail": "لم يُقتطع أي مبلغ ولم تُمنح أي نقطة. يمكنك المحاولة مجددًا متى شئت.",
+    "simuler_echec": "محاكاة فشل",
+    "confirmer_paiement": "تأكيد الدفع"
+  }
+}

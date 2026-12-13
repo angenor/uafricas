@@ -1,0 +1,87 @@
+{
+  "anonyme": "Alaa innde",
+  "africanite": {
+    "erreur_reseau": "Juumre ceŋogol",
+    "publication_impossible": "Bayyingol waawaaki"
+  },
+  "composeur": {
+    "label": "Senndu huunde",
+    "placeholder": "Senndu huunde hannde…"
+  },
+  "contribution": {
+    "prejuge": "Miijo ɓennungo",
+    "realite": "Goonga",
+    "objectif": "Faandaare",
+    "urgence": "Yaawre : {valeur}",
+    "gravite": "Teddeendi : {valeur}"
+  },
+  "direct": {
+    "live": "Jonta",
+    "sessions_ouvertes": "alaa fottaande uddititiinde | {n} fottaande uddititiinde | {n} fottaaje uddititiiɗe",
+    "suivre": "Ndaar jonta",
+    "action": "ina yeeyta suudu jonta"
+  },
+  "partage": {
+    "a_partage": "senndii {objet}",
+    "a_partage_publication": "senndii bayyinal",
+    "a_partage_profil": "senndii porfil",
+    "a_partage_territoire": "senndii leydi",
+    "a_partage_video": "senndii widewo",
+    "decouvrir": "Anndu",
+    "badge_profil": "Porfil",
+    "badge_biblio": "Suudu defte"
+  },
+  "element": {
+    "secteur": {
+      "label": "Ɗaɗol",
+      "article": "ɗaɗol kaawe",
+      "pied": "Ɗaɗol kaawe"
+    },
+    "recette": {
+      "label": "Defgol",
+      "article": "defgol",
+      "pied": "Defgol nyaamdu"
+    },
+    "site": {
+      "label": "Nokku",
+      "article": "nokku jilloowo",
+      "pied": "Nokku jilloowo"
+    },
+    "personnalite": {
+      "label": "Neɗɗo lollirɗo",
+      "article": "neɗɗo lollirɗo",
+      "pied": "Neɗɗo lollirɗo"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "senndii kanaal telee",
+      "badge": "Kanaal"
+    },
+    "station_radio": {
+      "verbe": "senndii rajo",
+      "badge": "Rajo"
+    },
+    "emission_tele": {
+      "verbe": "senndii porogaram telee",
+      "badge": "Porogaram TV"
+    },
+    "emission_radio": {
+      "verbe": "senndii porogaram rajo",
+      "badge": "Porogaram rajo"
+    },
+    "episode_tele": {
+      "verbe": "senndii fecco telee",
+      "badge": "Fecco TV"
+    },
+    "episode_radio": {
+      "verbe": "senndii fecco rajo",
+      "badge": "Fecco rajo"
+    }
+  },
+  "territoire": {
+    "capitale": "Laamorde :",
+    "decouvrir": "Anndu leydi ndii",
+    "voir_fiche": "Ndaar kaayit"
+  }
+}

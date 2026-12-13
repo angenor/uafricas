@@ -7,14 +7,17 @@ defineEmits<{
   (e: 'submit', payload: { motif: string, description: string }): void
 }>()
 
-const MOTIFS = [
-  { value: 'contenu_faux', label: 'Information fausse ou trompeuse' },
-  { value: 'infos_erronees', label: 'Données erronées (lieu, contact…)' },
-  { value: 'inapproprie', label: 'Contenu inapproprié ou offensant' },
-  { value: 'doublon', label: "Doublon d'une autre contribution" },
-  { value: 'spam', label: 'Spam / publicité' },
-  { value: 'autre', label: 'Autre' },
-]
+const { t } = useI18n()
+
+// La valeur envoyée à l'API reste le code ; seul le libellé suit la langue.
+const MOTIFS = computed(() => [
+  { value: 'contenu_faux', label: t('opportunite.signalement.motifs.contenu_faux') },
+  { value: 'infos_erronees', label: t('opportunite.signalement.motifs.infos_erronees') },
+  { value: 'inapproprie', label: t('opportunite.signalement.motifs.inapproprie') },
+  { value: 'doublon', label: t('opportunite.signalement.motifs.doublon') },
+  { value: 'spam', label: t('opportunite.signalement.motifs.spam') },
+  { value: 'autre', label: t('opportunite.signalement.motifs.autre') },
+])
 
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: (m: string) => void } | null>(null)
 defineExpose({
@@ -28,12 +31,15 @@ defineExpose({
   <AfricansModaleSignalement
     ref="coquille"
     :is-open="isOpen"
-    titre="Signaler cette contribution"
+    :titre="t('opportunite.signalement.signaler_contribution')"
     :motifs="MOTIFS"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous signalez <strong class="font-bold text-af-encre">{{ libelle }}</strong>
-    à l'équipe de modération.
+    <i18n-t scope="global" keypath="opportunite.signalement.vous_signalez" tag="span">
+      <template #element>
+        <strong class="font-bold text-af-encre">{{ libelle }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModaleSignalement>
 </template>

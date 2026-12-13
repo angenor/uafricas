@@ -12,6 +12,7 @@ const emit = defineEmits<{
   'resultat-selectionne': [rattachementId: string]
 }>()
 
+const { t } = useI18n()
 const { rechercherLocal } = useRechercheArbre()
 const { rechercherPublique } = useDecouvertes()
 
@@ -94,7 +95,7 @@ const fermer = () => {
           ]"
           @click="modePublic = false"
         >
-          Mon arbre
+          {{ t('arbre.mon_arbre') }}
         </button>
         <button
           :class="[
@@ -103,7 +104,7 @@ const fermer = () => {
           ]"
           @click="modePublic = true"
         >
-          Tous
+          {{ t('commun.general.tous') }}
         </button>
       </div>
 
@@ -111,7 +112,7 @@ const fermer = () => {
       <input
         v-model="terme"
         type="text"
-        placeholder="Rechercher..."
+        :placeholder="t('commun.formulaire.recherche_placeholder')"
         class="w-32 border-none bg-transparent text-sm text-af-encre placeholder-af-atone-2 outline-none focus:w-48 transition-all max-sm:w-24"
         @focus="ouvert = resultats.length > 0"
         @blur="setTimeout(fermer, 200)"
@@ -129,7 +130,7 @@ const fermer = () => {
       <button
         v-for="(r, i) in resultats"
         :key="i"
-        class="flex w-full items-center gap-3 border-b border-af-bordure px-3 py-2 text-left transition-colors last:border-b-0 hover:bg-af-fond"
+        class="flex w-full items-center gap-3 border-b border-af-bordure px-3 py-2 text-start transition-colors last:border-b-0 hover:bg-af-fond"
         @mousedown.prevent="surSelection(r)"
       >
         <div class="min-w-0 flex-1">
@@ -147,7 +148,7 @@ const fermer = () => {
             r.source === 'mon_arbre' ? 'bg-af-fond text-af-corps' : 'bg-[var(--color-custom-green)]/10 text-[var(--color-custom-green)]',
           ]"
         >
-          {{ r.source === 'mon_arbre' ? 'Votre arbre' : 'Autre arbre' }}
+          {{ r.source === 'mon_arbre' ? t('arbre.votre_arbre') : t('arbre.autre_arbre') }}
         </span>
       </button>
     </div>
@@ -157,7 +158,7 @@ const fermer = () => {
       v-if="ouvert && resultats.length === 0 && terme.length >= 2 && !chargement"
       class="absolute left-0 top-full z-50 mt-1 w-80 rounded-lg border border-af-bordure bg-af-surface p-4 text-center text-sm text-af-atone shadow-md"
     >
-      Aucun résultat pour « {{ terme }} »
+      {{ t('commun.etats.aucun_resultat_pour', { terme }) }}
     </div>
   </div>
 </template>

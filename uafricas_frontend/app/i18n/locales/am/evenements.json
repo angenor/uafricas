@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "የአፍሪካ እና የዳያስፖራዋ የኦንላይን ዝግጅቶች",
+    "intro": "{marque} አፍሪካን፣ ዳያስፖራዋን እና የአፍሪካ ዝርያዎችን ለማሰባሰብ 100 % ኦንላይን የሆነ የዝግጅቶች ቦታዎ ነው። ዌቢናሮች፣ ኮንፈረንሶች፣ ፎረሞች ወይም ወርክሾፖች፦ {accent} በአህጉሪቱ ዋና ዋና ጉዳዮች ዙሪያ እንገናኛለን።",
+    "intro_accent": "ሀሳብ ለመለዋወጥ፣ እርስ በርስ ለመማማር እና በጋራ ተጨባጭ መፍትሄዎችን ለመገንባት",
+    "ce_que_vous_pouvez": "እዚህ ማድረግ የሚችሉት",
+    "outils_titre": "በእጅዎ ያሉ መሣሪያዎች",
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "እውነተኛ የፓን-አፍሪካ ውይይትን ሕያው ማድረግ፦ ዕውቀትን እና መልካም ተሞክሮዎችን ማሰራጨት፣ እንዲሁም በአህጉሪቱ እና በዳያስፖራዋ አዳዲስ አጋርነቶችን እና ትብብሮችን መፍጠር።",
+    "fonctions": {
+      "organiser_titre": "ዝግጅቶችዎን ያዘጋጁ",
+      "organiser_texte": "ዌቢናሮች፣ ኮንፈረንሶች፣ ፎረሞች ወይም የትብብር ወርክሾፖች፦ ዝግጅትዎን በጥቂት ጠቅታዎች ይጀምሩ እና ይምሩ።",
+      "participer_titre": "በቀጥታ ይሳተፉ",
+      "participer_texte": "በኦንላይን ይመዝገቡ፣ በክፍለ ጊዜዎቹ ይሳተፉ እና ጥያቄዎችዎን በቀጥታ ይጠይቁ።",
+      "revoir_titre": "በማንኛውም ጊዜ እንደገና ይመልከቱ",
+      "revoir_texte": "ዝግጅቱ ካለቀ በኋላ ድጋሚ ስርጭቱ በፈለጉት ጊዜ ይገኛል።"
+    }
+  },
+  "outils": {
+    "visioconference": "የቪዲዮ ኮንፈረንስ",
+    "streaming": "የቀጥታ ስርጭት",
+    "chat": "በይነተገናኝ ቻት",
+    "inscriptions": "የምዝገባ አስተዳደር"
+  },
+  "format": {
+    "tous": "ሁሉም ዓይነቶች",
+    "en_ligne": "ኦንላይን",
+    "presentiel": "በአካል",
+    "hybride": "ቅይጥ"
+  },
+  "thematiques": {
+    "developpement_durable": "ዘላቂ ልማት",
+    "environnement_climat": "አካባቢ እና የአየር ንብረት",
+    "entrepreneuriat": "ሥራ ፈጠራ",
+    "education_formation": "ትምህርት እና ስልጠና",
+    "sante_bien_etre": "ጤና እና ደህንነት",
+    "agriculture": "ግብርና እና የምግብ ኢንዱስትሪ",
+    "technologie_numerique": "ቴክኖሎጂ እና ዲጂታል",
+    "culture_arts": "ባህል እና ጥበብ",
+    "gouvernance": "አስተዳደር እና ሲቪል ማህበረሰብ",
+    "energie": "ኢነርጂ",
+    "economie_finance": "ኢኮኖሚ እና ፋይናንስ",
+    "genre_inclusion": "ሥርዓተ ፆታ እና አካታችነት",
+    "jeunesse_leadership": "ወጣቶች እና አመራር",
+    "tourisme_patrimoine": "ቱሪዝም እና ቅርስ",
+    "sport": "ስፖርት",
+    "autre": "ሌላ"
+  },
+  "filtres": {
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "proposer": "ዝግጅት አቅርብ"
+  },
+  "zones": {
+    "mondial": "ዓለም አቀፍ",
+    "afrique": "አፍሪካ",
+    "hors_afrique": "ከአፍሪካ ውጭ"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "ማይክሮፎኑን አጥፋ",
+      "activer_micro": "ማይክሮፎኑን አብራ",
+      "couper_camera": "ካሜራውን አጥፋ",
+      "activer_camera": "ካሜራውን አብራ",
+      "arreter_ecran": "ስክሪን ማጋራትን አቁም",
+      "partager_ecran": "ስክሪን አጋራ",
+      "baisser_main": "እጅ አውርድ",
+      "lever_main": "እጅ አውጣ",
+      "cloturer_direct": "የቀጥታ ስርጭቱን ዝጋ",
+      "cloturer": "ዝጋ",
+      "quitter_direct": "የቀጥታ ስርጭቱን ልቀቅ"
+    },
+    "moderation": {
+      "titre": "ቁጥጥር",
+      "demandes": "የመናገር ጥያቄዎች",
+      "aucune_demande": "እስካሁን ምንም ጥያቄ የለም።",
+      "promouvoir": "አሳድግ",
+      "participants": "ተሳታፊዎች",
+      "aucun_participant": "ሌላ ተሳታፊ የለም።",
+      "retrograder_titre": "ወደ ተመልካች ዝቅ አድርግ",
+      "retrograder": "ዝቅ አድርግ",
+      "retirer_titre": "ከቀጥታ ስርጭቱ አስወግድ"
+    },
+    "roles": {
+      "intervenant": "ተናጋሪ",
+      "spectateur": "ተመልካች",
+      "organisateur": "አዘጋጅ"
+    },
+    "envoyer_reaction": "{emoji} ምላሽ ላክ",
+    "chat": {
+      "titre": "የቀጥታ ቻት",
+      "fermer": "ቻቱን ዝጋ",
+      "aucun_message": "እስካሁን ምንም መልዕክት የለም። ውይይቱን ይጀምሩ!",
+      "placeholder": "መልዕክትዎ…",
+      "invite": "እንግዳ"
+    },
+    "salle": {
+      "direct": "ቀጥታ",
+      "badge_direct": "በቀጥታ",
+      "reconnexion": "እንደገና በመገናኘት ላይ…",
+      "connexion_impossible": "ከቀጥታ ስርጭቱ ጋር መገናኘት አልተቻለም",
+      "service_indisponible": "የስርጭት አገልግሎቱ ለጊዜው አይገኝም። ትንሽ ቆይተው እንደገና ይሞክሩ።",
+      "lien_externe": "በውጫዊ ሊንክ ተቀላቀል",
+      "revenir": "ወደ ዝግጅቱ ተመለስ",
+      "vous": " (እርስዎ)",
+      "activez_camera": "ስርጭቱን ለመጀመር ካሜራዎን ያብሩ።",
+      "attente_organisateur": "የአዘጋጁን ስርጭት በመጠባበቅ ላይ…"
+    },
+    "page": {
+      "connexion": "ከቀጥታ ስርጭቱ ጋር በመገናኘት ላይ…",
+      "acces_impossible": "የቀጥታ ስርጭቱን መድረስ አልተቻለም",
+      "titre_page": "ቀጥታ · {titre}",
+      "titre_page_defaut": "ቀጥታ | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "የእርስዎ የፓን-አፍሪካ ምናባዊ ዝግጅቶች",
+    "compris": "ገብቶኛል"
+  },
+  "partage": {
+    "texte_defaut": "«{titre}»ን በAfricanS ላይ ይመልከቱ",
+    "email": "ኢሜይል",
+    "titre": "ይህን ዝግጅት አጋራ",
+    "plus": "ተጨማሪ…",
+    "lien_copie": "ሊንኩ ተቀድቷል!",
+    "copie": "ተቀድቷል!",
+    "partager_sur": "በ{reseau} ላይ አጋራ",
+    "plus_options": "ተጨማሪ የማጋሪያ አማራጮች"
+  },
+  "modal": {
+    "etape_sur": "ደረጃ {n} ከ{total}: {titre}",
+    "etapes_aria": "የጥቆማው ደረጃዎች",
+    "etapes": {
+      "evenement": "ዝግጅቱ",
+      "quand_ou": "መቼ እና የት",
+      "organisateur": "አዘጋጁ"
+    },
+    "titre_label": "ርዕስ *",
+    "titre_placeholder": "የዝግጅቱ ርዕስ",
+    "description_label": "መግለጫ *",
+    "description_placeholder": "ዝግጅትዎን ይግለጹ…",
+    "thematique_label": "ጭብጥ *",
+    "choisir_thematique": "ጭብጥ ይምረጡ",
+    "couverture": "የሽፋን ምስል",
+    "facultative": "አማራጭ",
+    "type_label": "ዓይነት *",
+    "choisir_type": "ዓይነት ይምረጡ",
+    "territoire_label": "ግዛት *",
+    "choisir_territoire": "ግዛት ይምረጡ",
+    "ville_label": "ከተማ *",
+    "ville": "ከተማ",
+    "debut_label": "መጀመሪያ *",
+    "fin_label": "መጨረሻ *",
+    "adresse": "ትክክለኛ አድራሻ",
+    "adresse_placeholder": "መንገድ፣ ሰፈር፣ ሕንጻ…",
+    "lien_connexion": "የመግቢያ ሊንክ",
+    "nombre_places": "የቦታዎች ብዛት",
+    "places_placeholder": "ገደብ ከሌለው ባዶ ይተዉት",
+    "vous_publiez": "የሚለጥፉት *",
+    "nom_organisation_label": "የድርጅቱ ስም *",
+    "nom_organisation_placeholder": "የአዘጋጁ ተቋም ስም",
+    "courriel_contact": "የመገናኛ ኢሜይል",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "ስልክ",
+    "site_web": "ድረ-ገጽ",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "አስገባ",
+    "erreurs": {
+      "titre": "ርዕሱ ያስፈልጋል።",
+      "description": "መግለጫው ያስፈልጋል።",
+      "thematique": "ጭብጥ ይምረጡ።",
+      "type": "የዝግጅት ዓይነት ይምረጡ።",
+      "territoire": "ግዛት ይምረጡ።",
+      "ville": "ከተማው ያስፈልጋል።",
+      "date_debut": "የመጀመሪያ ቀኑ ያስፈልጋል።",
+      "date_fin": "የማብቂያ ቀኑ ያስፈልጋል።",
+      "fin_apres_debut": "መጨረሻው ከመጀመሪያው በኋላ መሆን አለበት።",
+      "nom_organisation": "የድርጅቱ ስም ያስፈልጋል።"
+    }
+  },
+  "organisateur": {
+    "personnel": "በራሴ ስም",
+    "personnel_aide": "አዘጋጁ እርስዎ ነዎት",
+    "organisation": "በድርጅት ስም",
+    "organisation_aide": "የተቋሙ ስም ይታያል"
+  },
+  "mes": {
+    "vide": "እስካሁን ምንም ዝግጅት አላቀረቡም።",
+    "inscrits_suffixe": "ተመዝጋቢ | ተመዝጋቢ | ተመዝጋቢዎች",
+    "demarrer_direct": "የቀጥታ ስርጭት ጀምር",
+    "inscrits": "ተመዝጋቢዎች",
+    "aucun_inscrit": "እስካሁን ምንም ተመዝጋቢ የለም።",
+    "modifier_titre": "ዝግጅቱን አርትዕ",
+    "lien_participation": "የኦንላይን ተሳትፎ ሊንክ",
+    "lien_enregistrement": "የቪዲዮ ቅጂው ሊንክ (YouTube)",
+    "lien_enregistrement_aide": "ዝግጅቱ ካለቀ በኋላ በገጹ ላይ በተቀናጀ ማጫወቻ ይታያል።",
+    "date_debut_label": "የመጀመሪያ ቀን እና ሰዓት *",
+    "date_fin_label": "የማብቂያ ቀን እና ሰዓት",
+    "nombre_total_places": "አጠቃላይ የቦታዎች ብዛት",
+    "vide_illimite": "ገደብ ከሌለው ባዶ",
+    "contact_organisateur": "የአዘጋጁ አድራሻ",
+    "email": "ኢሜይል",
+    "apercu": "ቅድመ እይታ",
+    "conserver_image": "የአሁኑን ምስል ለማቆየት ባዶ ይተዉት።",
+    "supprimer_titre": "ዝግጅቱ ይሰረዝ?",
+    "supprimer_texte": "«{titre}» ሙሉ በሙሉ ይወገዳል። ይህ እርምጃ ሊቀለበስ አይችልም።",
+    "modification_echouee": "ማስተካከሉ አልተሳካም። መስኮቹን ያረጋግጡ።"
+  },
+  "etats": {
+    "annule": "ተሰርዟል",
+    "termine": "ተጠናቋል"
+  },
+  "forum": {
+    "titre_page": "ፎረም: ዝግጅቶች እና ስብሰባዎች | AfricanS",
+    "meta_description": "Codi-Moi፣ Afrolang እና Africalive፦ የመድረኩ ሦስቱ የመገናኛ ቦታዎች።",
+    "espaces": {
+      "codimoi": "የአፍሪካን ዕውቀት መመዝገብ እና ማስተላለፍ፤ ትምህርት፣ ጤና፣ ግብርና።",
+      "afrolang": "በቋንቋ ፕሮግራማችን አማካኝነት የአፍሪካ ቋንቋዎችን እና ባህሎችን ይወቁ።",
+      "evenements_titre": "ዝግጅቶች እና ወርክሾፖች",
+      "evenements": "በማህበረሰቡ ባህላዊ ዝግጅቶች፣ ወርክሾፖች እና ስብሰባዎች ይሳተፉ።"
+    },
+    "titre": "ፎረም",
+    "sous_titre": "ዝግጅቶች እና ስብሰባዎች",
+    "aide": "Africalive ምንድን ነው?",
+    "voir_evenements": "ዝግጅቶችን አሳይ",
+    "decouvrir": "ያስሱ"
+  },
+  "forums": {
+    "non_trouvee": "ልጥፉ አልተገኘም",
+    "retour": "ወደ ፎረሞች ተመለስ",
+    "fil_evenements": "ዝግጅቶች",
+    "fil_forums": "ፎረሞች",
+    "detail": "ዝርዝር",
+    "titre_page_detail": "የፎረም ዝርዝር | AfricanS",
+    "hero_description": "ምርጥ ባህሎቻችንን እንጠብቅ",
+    "faire_publication": "ልጥፍ ለጥፍ",
+    "aucune_publication": "ምንም ልጥፍ አልተገኘም",
+    "soyez_premier": "ዕውቀትዎን ለማጋራት የመጀመሪያው ይሁኑ!",
+    "titre_page": "ፎረሞች - የእሴቶች ምዝገባ | AfricanS"
+  },
+  "detail": {
+    "evenement": "ዝግጅት",
+    "introuvable": "ዝግጅቱ አልተገኘም",
+    "introuvable_aide": "ተሰርዞ ወይም ተወግዶ ሊሆን ይችላል።",
+    "participants_connectes": "ምንም የተገናኘ ተሳታፊ የለም | {n} የተገናኘ ተሳታፊ | {n} የተገናኙ ተሳታፊዎች",
+    "rejoindre_mon_direct": "የቀጥታ ስርጭቴን ተቀላቀል",
+    "rejoindre_direct": "የቀጥታ ስርጭቱን ተቀላቀል",
+    "connectez_rejoindre": "ለመቀላቀል እባክዎ ይግቡ",
+    "inscrivez_rejoindre": "የቀጥታ ስርጭቱን ለመቀላቀል ይመዝገቡ",
+    "capacite_atteinte": "ቦታው ሞልቷል፣ በኋላ እንደገና ይሞክሩ",
+    "direct_pas_ouvert": "የቀጥታ ስርጭቱ ገና አልተከፈተም።",
+    "ouvrir_direct": "የቀጥታ ስርጭቱን ክፈት",
+    "direct_termine": "የዚህ ዝግጅት የቀጥታ ስርጭት አብቅቷል።",
+    "infos_pratiques": "ተግባራዊ መረጃ",
+    "horaire": "ሰዓት",
+    "format": "ቅርጸት",
+    "adresse": "አድራሻ",
+    "lien_participation": "የተሳትፎ ሊንክ",
+    "rediffusion": "ድጋሚ ስርጭት",
+    "rediffusion_iframe": "የዝግጅቱ ድጋሚ ስርጭት",
+    "voir_rediffusion": "ድጋሚ ስርጭቱን ተመልከት",
+    "retour_evenements": "ወደ ዝግጅቶች ተመለስ",
+    "inscription": "ምዝገባ",
+    "sur_places": "ከ{n} ቦታ | ከ{n} ቦታ | ከ{n} ቦታዎች",
+    "inscription_confirmee": "ምዝገባው ተረጋግጧል",
+    "s_inscrire": "ለዚህ ዝግጅት ተመዝገብ",
+    "connectez_inscrire": "ለመመዝገብ እባክዎ ይግቡ።",
+    "au_nom_de": "በ{nom} ስም",
+    "nom_propre": "በግል ስም ታትሟል",
+    "og_defaut": "የፓን-አፍሪካ ዝግጅቶች እና ወርክሾፖች | AfricanS",
+    "og_rejoignez": "በAfricanS ላይ «{titre}»ን ይቀላቀሉ።",
+    "og_rejoignez_lieu": "በAfricanS ላይ «{titre}»ን በ{lieu} ይቀላቀሉ።",
+    "titre_page_defaut": "ዝግጅት | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "መጪ",
+    "en_cours": "በሂደት ላይ"
+  },
+  "liste": {
+    "titre_page": "Africalive: ዝግጅቶች እና ወርክሾፖች | AfricanS",
+    "meta_description": "የአፍሪካ እና የዳያስፖራዋ ዌቢናሮች፣ ኮንፈረንሶች፣ ፎረሞች እና ወርክሾፖች።",
+    "sous_titre": "ዌቢናሮች፣ ኮንፈረንሶች፣ ፎረሞች እና ወርክሾፖች",
+    "grille": "ፍርግርግ",
+    "carte": "ካርታ",
+    "erreur_chargement": "የመጫን ስህተት",
+    "aucun": "ምንም ዝግጅት አልተገኘም",
+    "aucun_aide": "ማጣሪያዎችዎን ለመቀየር ይሞክሩ፣ ወይም አዲስ ዝግጅት ያቅርቡ።",
+    "nb_evenements": "{n} ዝግጅት | {n} ዝግጅት | {n} ዝግጅቶች",
+    "legende": {
+      "disponibles": "ያሉ ዝግጅቶች",
+      "selectionne": "የተመረጠ",
+      "aucun": "ምንም ዝግጅት የለም"
+    },
+    "cliquez_territoire": "ዝግጅቶቹን ለማየት ጎልቶ የሚታይ ግዛትን ጠቅ ያድርጉ።",
+    "filtres": "ማጣሪያዎች",
+    "annee": "ዓመት",
+    "zone": "ቀጠና"
+  }
+}

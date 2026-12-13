@@ -67,12 +67,13 @@ export interface ForumComment {
 }
 
 // Constantes
-export const TYPES_FORUM: { value: TypeForum | ''; label: string }[] = [
-  { value: '', label: 'Tous les types' },
-  { value: 'Proverbe', label: 'Proverbes' },
-  { value: 'Citation', label: 'Citations' },
-  { value: 'Bonne pratique', label: 'Bonnes pratiques' },
-  { value: 'Histoire', label: 'Histoires' }
+// `label` : libellé français historique ; `cle` : clé i18n à traduire à l'affichage.
+export const TYPES_FORUM: { value: TypeForum | ''; label: string; cle: string }[] = [
+  { value: '', label: 'Tous les types', cle: 'forums.types.tous' },
+  { value: 'Proverbe', label: 'Proverbes', cle: 'forums.types.proverbes' },
+  { value: 'Citation', label: 'Citations', cle: 'forums.types.citations' },
+  { value: 'Bonne pratique', label: 'Bonnes pratiques', cle: 'forums.types.bonnes_pratiques' },
+  { value: 'Histoire', label: 'Histoires', cle: 'forums.types.histoires' }
 ]
 
 export const COULEURS_FOND = [
@@ -449,21 +450,6 @@ export const searchForums = (term: string): Forum[] => {
     const histoireMatch = forum.histoire.description?.toLowerCase().includes(searchLower)
 
     return proverbeMatch || citationMatch || pratiqueMatch || histoireMatch
-  })
-}
-
-export const formatDate = (date: Date): string => {
-  const now = new Date()
-  const diffInMinutes = Math.floor((now.getTime() - date.getTime()) / (1000 * 60))
-
-  if (diffInMinutes < 1) return 'À l\'instant'
-  if (diffInMinutes < 60) return `Il y a ${diffInMinutes} min`
-  if (diffInMinutes < 1440) return `Il y a ${Math.floor(diffInMinutes / 60)} h`
-
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
   })
 }
 

@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Duɗal jaaɓi haaɗtirde ngam ɓamtaare Afirik",
+    "intro": "{nom} ina newnina heɓde jaŋde toowde moƴƴere ngam Afirikaŋkooɓe fof, nokku fof ɗo ngonɗaa e aduna. Duɗal ngal ina saakta {formations} e geɗe ɗe ɓamtaare kontinan e semmbingol laamu mum ndaarata.",
+    "formations_masse": "ekkitine ngam yimɓe ɗuuɗɓe",
+    "vision_titre": "Gite amen",
+    "vision_texte": "Wonde ko yeeso jaŋde numerik e Afirik, e tagde daaŋal hakkunde duɗe jaaɓi haaɗtirde ɓurɗe moƴƴude e kontinan e ekkitotooɓe diaspora.",
+    "valeurs_titre": "Kuule amen",
+    "valeurs": {
+      "excellence": "Moƴƴere jaŋde",
+      "accessibilite": "Newnugol heɓde e naatnugol fof",
+      "innovation": "Kesɗingol jaŋde",
+      "collaboration": "Wallondiral Afirik fof",
+      "durable": "Ɓamtaare duumiinde",
+      "integrite": "Peewal e laaɓal"
+    },
+    "impact_titre": "Nafoore amen",
+    "impact_texte": "Newnande ekkitotooɓe ujunaaji heɓde jaŋde moƴƴere, e wallitde non ɓamtugol mbaawka e waylagol numerik Afirik."
+  },
+  "presentation": {
+    "sous_titre": "Duɗal jaaɓi haaɗtirde numerik ngam ɓamtaare Afirik",
+    "intro": "{nom} ko duɗal jaaɓi haaɗtirde e enternet ngam Afirik fof, waɗoowal ekkitinol {portee}. Ina saakta jaŋɗe, porogaramji e fottaaje golle feewnaaɗe ngam caɗeele mawɗe kontinan, ngam semmbinde mbaawka yimɓe, golliiɓe e fedde : e udditde laabi moƴƴi golle e ɓamtaare.",
+    "portee": "ngam kala neɗɗo",
+    "que_faire": "Ko on mbaawi waɗde ɗoon",
+    "outils_titre": "Kaɓirɗe ɗe on njogii",
+    "objectif_titre": "Faandaare amen",
+    "objectif_texte": "Ɓamtude mbaawka no feewi e Afirik, moƴƴinde heɓgol golle e nafoore, e semmbinde mbaawka fedde Afirik.",
+    "compris": "Mi faamii",
+    "fonctionnalites": {
+      "former_titre": "Ekkitaade e enternet",
+      "former_texte": "Jaŋɗe feewnaaɗe e chapitruuji e jaŋde, e yaawre mon, e rewrugol ɓamtaare.",
+      "competences_titre": "Ɓeydaade mbaawka",
+      "competences_texte": "Laamu, kesɗingol, IA, rewde golle, ɓamtaare faggudu e renndo."
+    },
+    "outils": {
+      "elearning": "Platform e-learning",
+      "inscription": "Winndital e ekkitine",
+      "suivi": "Rewrugol ɓamtaare"
+    }
+  },
+  "formation": {
+    "type_defaut": "Ekkitinol",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Fottaande golle",
+      "concertation": "Kaaldigal",
+      "grand_public": "Ekkitine ngam yimɓe fof"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Winndital uddititiima",
+      "complet": "Heewii",
+      "en_cours": "Ina yaha",
+      "termine": "Timmii",
+      "annule": "Firtaama",
+      "programme": "Feewnaama",
+      "suspendu": "Darnaama"
+    },
+    "prochainement": "Ko ɓooyaani",
+    "formats": {
+      "en_ligne": "E enternet",
+      "presentiel": "E nokku",
+      "hybride": "Jillondiral"
+    },
+    "formateur": "Ekkitinoowo",
+    "debut": "Fuɗɗoode",
+    "places": "Nokkuuji",
+    "inscrits_sur": "{inscrits}/{places} windiiɓe"
+  },
+  "filtres": {
+    "titre": "Suɓo ekkitine",
+    "type": "Sifa ekkitinol",
+    "statut": "Ngonka",
+    "reinitialiser": "Fuɗɗito suɓooji"
+  },
+  "faculte": {
+    "ecole_partenaire": "Duɗal kawtiiɗo",
+    "licences": "alaa lisaas | {n} lisaas | {n} lisaasuuji",
+    "masters": "alaa master | {n} master | {n} masteruuji",
+    "doctorats": "alaa doktora | {n} doktora | {n} doktorauuji",
+    "certificats": "alaa seedantaagal | {n} seedantaagal | {n} seedantaaji",
+    "interesses": "{n} yiɗɗo | {n} yiɗɗo | {n} yiɗɓe",
+    "manifester_interet": "Hollu yiɗde am",
+    "erreur_chargement": "Loowgol ndee faculte waawaaki jooni.",
+    "meta_titre": "Faculte | Muniversa",
+    "libelle": "Faculte",
+    "programmes": {
+      "licences": "Lisaasuuji",
+      "masters": "Masteruuji",
+      "doctorats": "Doktorauuji",
+      "certificats": "Seedantaaji"
+    },
+    "non_chargee": "Ndee faculte loowaaki",
+    "introuvable": "Faculte tawaaka",
+    "introuvable_texte": "Faculte nde njiylotoɗon woodaani maa wonaa kawtiiɗo kadi.",
+    "retour": "Rutto e faculteeji",
+    "a_propos": "Faandu",
+    "programmes_proposes": "Porogaramji hollaaɗi",
+    "points_forts": "Doole",
+    "domaines": "Ɗaɗɗe jaŋde",
+    "site": "Lowre duɗal",
+    "conditions": "Sarɗiiji naatgol",
+    "diplome_minimum": "Seedantaagal ɓurngal famɗude",
+    "langues_enseignement": "Ɗemɗe jaŋde",
+    "frais_annuels": "Coggu hitaande",
+    "frais_fourchette": "{min} haa {max} FCFA",
+    "bourses": "Bursuuji ina mbaawi",
+    "periodes": "Waktuuji winndital",
+    "effectifs": "Limoore",
+    "inscrits_total": "Windiiɓe fof",
+    "cette_annee": "Ndee hitaande",
+    "candidater": "Naatnu ɗaɓɓitannde"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} h {m}",
+    "titre": "Porogaram ekkitinol",
+    "chapitres": "alaa chapitru | {n} chapitru | {n} chapitruuji",
+    "lecons": "alaa jaŋde | {n} jaŋde | {n} jaŋɗe",
+    "vide": "Porogaram cikkitiiɗo ngam ndee ekkitinol ina wara ko ɓooyaani.",
+    "ma_progression": "Ɓamtaare am",
+    "progression": "{faites}/{total} jaŋɗe · {pct} %",
+    "reserve_titre": "Ko ngam windiiɓe tan",
+    "reserve_texte": "Winditee meere ngam heɓde widewooji, kaɓirɗe e dokimaaji jaŋde kala.",
+    "inscrire_acceder": "Windito ngam naatde",
+    "chapitre_n": "Chapitru {n}.",
+    "document": "Dokimaa",
+    "video_lecon": "Widewo jaŋde",
+    "telecharger_document": "Jippin dokimaa",
+    "lecon_terminee": "Jaŋde timmii",
+    "marquer_terminee": "Maandin no timmii"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa : Duɗal jaaɓi haaɗtirde ngam ɓamtaare Afirik | AfricanS",
+    "meta_description": "Saaktude ekkitine ngam yimɓe ɗuuɗɓe e geɗe ɓamtaare e laamu e Afirik.",
+    "sections": {
+      "facultes_titre": "Faculteeji",
+      "facultes_description": "Anndee faculteeji kawtiiɗi e amen e porogaramji mum moƴƴi.",
+      "facultes_action": "Ndaar faculteeji",
+      "formations_titre": "Ekkitine",
+      "formations_description": "MOOC, fottaaje golle e kaaldigal ngam ɓamtude mbaawka mon."
+    },
+    "voir_formations": "Ndaar ekkitine",
+    "aide": "Ko honɗum woni Muniversa ?",
+    "a_venir": "Ekkitine garooje",
+    "inscrits": "{n} windiiɗo | {n} windiiɗo | {n} windiiɓe",
+    "aucune_titre": "Alaa ekkitinol garoowol tawo",
+    "aucune_texte": "Fottaaje garooje ina njiyee ɗoo nde ɗe uddititaa.",
+    "stats": {
+      "titre": "Limte",
+      "facultes": "Faculteeji kawtiiɗi",
+      "formations": "Ekkitine goodɗe",
+      "apprenants": "Ekkitotooɓe windiiɓe",
+      "territoires": "Leyɗe goodɗe ɗoon"
+    }
+  },
+  "formations": {
+    "titre": "Ekkitine goodɗe",
+    "sous_titre": "MOOC, CLOM, fottaaje golle e kaaldigal ngam ɓamtude mbaawka mon",
+    "compteur": "alaa ekkitinol | {n} ekkitinol | {n} ekkitine",
+    "rechercher": "Yiylo ekkitinol",
+    "recherche_placeholder": "Tiitoonde, jannginoowo, konngol yeeso…",
+    "trier_par": "Fawon e",
+    "aucune_critere": "Alaa ekkitinol jaaɓngol e ko on suɓii",
+    "aucune_programmee": "Alaa ekkitinol feewnaangol tawo",
+    "filtres": "Suɓooji",
+    "aussi": "Kadi e Muniversa",
+    "mon_espace": "Nokku am",
+    "africalive": "Africalive",
+    "inscription_titre": "Windito e ekkitinol",
+    "inscription_confirmer": "On njiɗi winditaade e {titre}.",
+    "inscription_en_cours": "Ina windita…",
+    "meta_titre": "Ekkitine | Muniversa",
+    "inscription_reussie": "Winndital moƴƴii !",
+    "inscription_erreur": "Juumre e winndital. Ndaaree si on naatii."
+  },
+  "detail": {
+    "introuvable_titre": "Ekkitinol tawaaka",
+    "introuvable_texte": "Ndee ekkitinol woodaani maa hollaaka kadi.",
+    "retour": "Rutto e ekkitine",
+    "objectif": "Faandaare",
+    "objectif_vide": "Faandaaje ndee ekkitinol laɓɓinte ko ɓooyaani.",
+    "presentation": "Holliral",
+    "prerequis": "Ko foti anndeede adii",
+    "intervenants": "Jannginooɓe",
+    "responsable": "Hoore ekkitinol",
+    "autres_intervenants": "Jannginooɓe woɗɓe ina mbaawi anndineede ado fuɗɗoode.",
+    "inscription": "Winndital",
+    "acces_en_ligne": "Naatgol e enternet",
+    "inscrit": "On windiima",
+    "fin": "Gasol",
+    "format": "Mbaadi",
+    "ville": "Wuro",
+    "certifiante": "Ina rokka seedantaagal",
+    "evaluation_finale": "Ƴeewndo sakkitoro"
+  },
+  "facultes": {
+    "meta_titre": "Faculteeji kawtiiɗi | Muniversa",
+    "titre": "Faculteeji kawtiiɗi e amen",
+    "sous_titre": "Faculteeji gollodooji e Muniversa ngam moƴƴere jaŋde mon",
+    "compteur": "alaa faculte | {n} faculte | {n} faculteeji",
+    "inscriptions_fermees": "Winndital uddaama",
+    "aucune": "Alaa faculte kawtiiɗo tawo",
+    "aucune_critere": "Alaa faculte jaaɓnde e ko on suɓii",
+    "recherche_placeholder": "Innde, acronym, ɗaɗol…",
+    "domaine": "Ɗaɗol jaŋde",
+    "tous_domaines": "Ɗaɗɗe fof",
+    "type_etablissement": "Sifa duɗal",
+    "tous_types": "Sifaaji fof",
+    "public": "Laamu",
+    "prive": "Keeriiɗo",
+    "ouvertes_uniquement": "Winndital uddititiiɗo tan",
+    "interet_pour": "Ina on holla yiɗde mon ngam {titre}.",
+    "candidature_fermee": "Neldugol ɗaɓɓitannde e enternet uddititaaki tawo. Ado ɗum, jokkondiree e duɗal kawtiiɗo oo.",
+    "erreur_liste": "Juumre e loowgol faculteeji",
+    "erreur_introuvable": "Faculte tawaaka",
+    "erreur_detail": "Juumre e loowgol faculte"
+  },
+  "mon_espace": {
+    "titre": "Nokku am INUDA",
+    "sous_titre": "Rewree laawol ekkitinol mon",
+    "mes_inscriptions": "Winnditte am",
+    "gerer": "Ñiiñee ekkitine mon, rewon ɓamtaare mon",
+    "retour": "Rutto e INUDA",
+    "stats": {
+      "suivies": "Ekkitine rewaaɗe",
+      "terminees": "Timmii"
+    },
+    "statuts": {
+      "en_cours": "Ina yaha",
+      "terminee": "Timmii",
+      "non_commencee": "Fuɗɗaaki"
+    },
+    "demo_titre": "Mbaadi holliral",
+    "demo_texte": "Ndee hello ina holla keɓe holliral. Naatee ngam yiyde winnditte mon goonga e rewde ɓamtaare mon.",
+    "recherche_placeholder": "Yiylo ekkitinol...",
+    "tous_statuts": "Ngonkaaji fof",
+    "progression": "Ɓamtaare",
+    "inscrit_le": "Windiima ñalnde {date}",
+    "heures_estimees": "{n} h hiisaaɗe",
+    "certificat": "Seedantaagal",
+    "aucune": "Alaa winndital tawaaɗo",
+    "decouvrir": "Anndu ekkitine",
+    "meta_titre": "Nokku am - INUDA",
+    "fil_universite": "Duɗal jaaɓi haaɗtirde",
+    "fil_mon_espace": "Nokku am"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Ko honɗum woni BadGoodhabits ?",
+      "erreur_chargement": "Loowgol walliɗe waawaaki",
+      "feliciter": "Mantu",
+      "gravite": "Teddeendi",
+      "impact": "Nafoore",
+      "impact_niveau": "Nafoore {niveau}",
+      "meta_description": "Feññinde golle bonɗe e mantude golle moƴƴe.",
+      "meta_titre": "BadGoodhabits : Laamu yimɓe | AfricanS",
+      "preuve": "Seedee",
+      "sous_titre": "Feññinde golle bonɗe e mantude golle moƴƴe",
+      "vide": "Walliɗe bayyinaaɗe ina njiyee ɗoo."
+    },
+    "compteurs": {
+      "felicitations": "{n} mantoore | {n} mantoore | {n} mantooje",
+      "likes": "{n} « mi yiɗi » | {n} « mi yiɗi » | {n} « mi yiɗi »",
+      "soutiens": "{n} wallitgol | {n} wallitgol | {n} wallitte"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Tagee doggol golle moƴƴe ɗe waɗtetee.",
+            "titre": "Moofde golle"
+          },
+          "partager": {
+            "texte": "Saaktee walliɗe e mahol renndo ngam anndinde ɗe.",
+            "titre": "Senndu no feewi"
+          },
+          "signaler": {
+            "texte": "Winndee golle bonɗe e seedeeji (foto, dokimaaji PDF).",
+            "titre": "Habru ko bonnata"
+          },
+          "valoriser": {
+            "texte": "Hollitee golle moƴƴe yeeyooje e ƴellitooje.",
+            "titre": "Teddin ko ɓuri moƴƴude"
+          }
+        },
+        "intro": "Golle amen ñalawma kala ina mbaɗa Afirik jaŋngo. {marque} ko nokku yimɓe ngam {bonnes} e {nuit} nafoore renndo, e hoore geɗe goonga tabbintinteeɗe : ngam ɓamtude kamɓe fof mbaɗɗaagal, laaɓal e ngenndiyaagal golloowal.",
+        "intro_bonnes": "jalbinde golle moƴƴe",
+        "intro_nuit": "habrude ko bonnata",
+        "objectif": "Semmbinde ngenndiyaagal e anndude mbaɗɗaagal, ɓamtude laaɓal e jaabaade golle, e saaktude misalaaji moƴƴi ƴellitooji yimɓe ɗuuɗɓe.",
+        "outils": {
+          "gravite": "Teddeendi & nafoore",
+          "partage": "Senndugol e renndo",
+          "photos": "Foto & dokimaaji (PDF)",
+          "signalements": "Habrugol e seedeeji"
+        },
+        "sous_titre": "Feññinde ko bonnata, mantude ko ƴellitata"
+      },
+      "commun": {
+        "faire": "Ko on mbaawi waɗde ɗoon",
+        "notre_objectif": "Faandaare amen",
+        "outils": "Kaɓirɗe ɗe on njogii"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Feewnee ndaarol kala e geɗe ɗiɗi : miijo ɓennungo e goonga.",
+            "titre": "Bayyin tabbintine"
+          },
+          "reagir": {
+            "texte": "Yiɗee geɗe ɗee, jaaboɗon e emoji, habron ko fewnii.",
+            "titre": "Jaabo & habru"
+          },
+          "sources": {
+            "texte": "Hollee iwdi arandeeri, ɓeydon seedee (foto maa PDF).",
+            "titre": "Rutto e iwdi"
+          },
+          "verifier": {
+            "texte": "Ndaaree no feewi binndi, foto, widewooji e kabaaruuji, kamɓe ɗuuɗɓe.",
+            "titre": "Tabbintin kamɓe fof"
+          }
+        },
+        "intro": "E enternet, miijooji ɓennuɗi e kabaaruuji fewnde keewɗi ina njaha e dow Afirik. {marque} ko nokku ɗo tabbintintee {ensemble} ko yaha, binndi, foto, widewooji, kabaaruuji, ngam seerndude goonga e fewnde e haalde Afirik {fiable}.",
+        "intro_ensemble": "kamɓe fof",
+        "intro_fiable": "nde hoolaare, laaɓnde e tabbintinaande",
+        "objectif": "Ustude fewnde e miijooji ɓennuɗi e dow Afirik, semmbinde miijo ƴeewtotooɗo neɗɗo kala e hollude jeertagol kontinan ɓurngol goongaade.",
+        "outils": {
+          "collaborative": "Tabbintingol e wallondiral",
+          "reactions": "Jaabawol & habrugol",
+          "sources": "Iwdi & seedeeji",
+          "volets": "Miijo ɓennungo / goonga"
+        },
+        "sous_titre": "Tabbintinde kabaaru e reende goonga e dow Afirik"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Jokkee miijo mon e haala : laamu, jaŋde, cellal, taariindi…",
+            "titre": "Suɓo caɗeele"
+          },
+          "diffuser": {
+            "texte": "Senndee hollirɗe ƴellitooje on e mahol renndo.",
+            "titre": "Saaktu e renndo"
+          },
+          "explorer": {
+            "texte": "Ndaaree e suɓon miijooji renndo e haala e leydi.",
+            "titre": "Ndaar hollirɗe"
+          },
+          "proposer": {
+            "texte": "Bayyinee hollirde feewnaande : faandaare, laabi goonga e nafotooɓe.",
+            "titre": "Hollu miijo"
+          }
+        },
+        "intro": "Afirik ina heewi miijooji e mbaawka. {marque} ko nokku hakkillaaji kawtiiɗi : ɗo miijooji, ganndal e ŋeñaagu mottondirta ngam miijaade, kamɓe fof, {reponses} caɗeele kontinan, jiyaaɓe Afirik e diaspora.",
+        "intro_reponses": "jaabawol goonga",
+        "objectif": "Feññinde laabi keyi ngam ɓamtaare Afirik, yaajnude tawtoreede yimɓe e miijooji mawɗi, e ɓadaade annduɓe, duɗe e yimɓe.",
+        "outils": {
+          "categories": "Fasooji haala",
+          "partage": "Senndugol e renndo",
+          "recherche": "Yiylagol & suɓooji",
+          "structurees": "Hollirɗe feewnaaɗe"
+        },
+        "sous_titre": "Nokku hakkillaaji kawtiiɗi ngam Afirik"
+      }
+    },
+    "erreurs": {
+      "chargement": "Juumre e loowgol",
+      "inconnue": "Juumre nde anndaaka",
+      "partage": "Juumre e senndugol.",
+      "reaction": "Juumre e jaabawol",
+      "signalement": "Juumre e habrugol"
+    },
+    "factcheck": {
+      "aide": "Ko honɗum woni Factcheck ?",
+      "meta_description": "Tabbintinde kamɓe fof miijooji ɓennuɗi e kabaaruuji fewnde yahooɗi e dow Afirik.",
+      "meta_titre": "Factcheck : Laamu yimɓe | AfricanS",
+      "prejuge": "Miijo ɓennungo",
+      "preuve_pdf": "Seedee (PDF)",
+      "preuve_photo": "Ndaar seedee (foto)",
+      "publier": "Bayyin factcheck",
+      "realite": "Goonga",
+      "sans_preuve": "Alaa seedee",
+      "sources": "Iwdi",
+      "sous_titre": "Tabbintinde miijooji ɓennuɗi e dow Afirik",
+      "type": {
+        "adage_legende": "Tindol / Taalol",
+        "fait_vecu": "Ko wuuraa maa ko yiyaa",
+        "on_dit": "Ko wiyetee / ko nanaa"
+      },
+      "vide": "Tabbintine bayyinaaɗe ina njiyee ɗoo."
+    },
+    "filtres": {
+      "titre": "Suɓooji",
+      "tous_territoires": "Leyɗe fof",
+      "verifies_uniquement": "Tabbintinaaɗe tan"
+    },
+    "ideaforces": {
+      "aide": "Ko honɗum woni Ideaforces ?",
+      "aucune": "Alaa miijo tawaaɗo",
+      "meta_description": "Senndude miijooji e laabi e geɗe ɓamtaare kontinan.",
+      "meta_titre": "Ideaforces : Laamu yimɓe | AfricanS",
+      "objectif": "Faandaare",
+      "proposer": "Hollu miijo",
+      "sous_titre": "Senndude miijooji e laabi e geɗe ɓamtaare",
+      "vide": "Hollirɗe bayyinaaɗe ina njiyee ɗoo."
+    },
+    "index": {
+      "aucune": "Alaa wallitannde tawo",
+      "contributions": "Walliɗe",
+      "dernieres": "Walliɗe sakkitorɗe",
+      "espaces": {
+        "badhabits": "Habrugol golle bonɗe e taƴe bonɗe.",
+        "factcheck": "Tabbintingol goonga e haɗgol fewnde.",
+        "ideaforces": "Hollirɗe miijooji e doole moƴƴe ngam Afirik."
+      },
+      "espaces_titre": "Nokkuuji tati yimɓe",
+      "explorer": "Ndaar",
+      "meta_description": "Naatnude Afirikaŋkooɓe e jiyaaɓe Afirik e diaspora e moƴƴingol laamu politik, renndo e faggudu Afirik.",
+      "meta_titre": "Novagouv : Laamu yimɓe | AfricanS",
+      "sous_titre": "Wallitee e moƴƴingol renndo amen",
+      "vide": "Walliɗe nokkuuji tati ɗii ina njiyee ɗoo nde ɗe bayyinaa."
+    },
+    "liste": {
+      "aucun_resultat": "Alaa ko tawaa",
+      "filtres": "(suɓaama) | (suɓaama) | (suɓaama)",
+      "modifier_filtres": "Etee waylude suɓooji yiylagol mon.",
+      "resultats": "alaa ko tawaa | {n} ko tawaa | {n} ko tawaa"
+    },
+    "modale": {
+      "ajouter_url": "Ɓeydu URL",
+      "aucun_media": "Alaa medya. Ɓeydee URLuuji foto, widewooji maa dokimaaji si ina haani.",
+      "choisir_image": "Suɓo foto",
+      "date_publication": "Ñalnde winndaande ko ñalnde bayyingol.",
+      "erreur_publication": "Juumre e bayyingol",
+      "erreur_territoires": "Juumre e loowgol leyɗe",
+      "erreurs": {
+        "territoire": "Suɓee leydi."
+      },
+      "image": "Foto holliroowo",
+      "image_invalide": "Suɓee foto (JPEG, PNG maa WebP).",
+      "joindre": "Ɓeydu fiilde",
+      "localisation": "Nokku",
+      "medias": "Medyaaji (URL, suɓaade)",
+      "pdf_joint": "Dokimaa PDF ɓeydaaɗo",
+      "photo_jointe": "Foto ɓeydaaɗo",
+      "preuve": "Seedee (foto maa PDF)",
+      "publication_en_cours": "Ina bayyina…",
+      "publication_immediate": "Wallitannde mon bayyinte jooni jooni, huutorɓe fof njiya nde.",
+      "region": "Diiwaan",
+      "retirer_image": "Ittu foto",
+      "retirer_preuve": "Ittu seedee",
+      "retirer_url": "Ittu URL {n}",
+      "selectionner_territoire": "Suɓo leydi",
+      "televersement": "Ina yeeɓa…",
+      "televersement_impossible": "Yeeɓgol waawaaki",
+      "ville": "Wuro / Lattol / Nokku"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Ɓeydu laawol",
+      "ajouter_solution": "Ɓeydu hollirde",
+      "anonyme": "Bayyin tawa alaa innde",
+      "anonyme_aide": "Innde mon holletaake e yimɓe fof",
+      "aucun_media": "Alaa medya. Ɓeydee URLuuji foto maa widewooji si ina haani.",
+      "aucune_modalite": "Alaa laawol. Ɓeydee hay laawol goonga gootol.",
+      "aucune_solution": "Alaa hollirde. Hollee laabi goonga (suɓaade).",
+      "categories_bonne": {
+        "civisme": "Ngenndiyaagal",
+        "education": "Jaŋde",
+        "environnement": "Taariindi",
+        "initiative_citoyenne": "Golle yimɓe",
+        "innovation_sociale": "Kesɗingol renndo",
+        "leadership_exemplaire": "Ardorgol yeeyoowal",
+        "sante": "Cellal",
+        "service_public_exemplaire": "Golle laamu yeeyooje",
+        "solidarite": "Wallondiral",
+        "transparence": "Laaɓal"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Heɓgol golle laamu famɗii",
+        "corruption": "Ŋoŋngu",
+        "infrastructure_degradee": "Mahdi bonɗi",
+        "insalubrite": "Tuunde",
+        "probleme_securite": "Caɗeele kisal",
+        "service_public_defaillant": "Golle laamu ɗe moƴƴaa"
+      },
+      "courriel": "Imeel",
+      "description_placeholder_bonne": "Sifee seeɗa ndee golle moƴƴe…",
+      "description_placeholder_mauvaise": "Sifee seeɗa caɗeele ɗee…",
+      "details": "Cikkitte caɗeele",
+      "details_placeholder": "Firee no feewi caɗeele ɗee, ngonka mum, battane mum…",
+      "erreurs": {
+        "courriel": "Hollee imeel moƴƴo.",
+        "details": "Cikkitte caɗeele ina poti heɓde alkule 10 ɓuri famɗude.",
+        "identite": "Innde e yettoore mon e kaayitaaji laamu ina njaɓɓi ngam habrugol.",
+        "modalite": "Ɓeydee hay laawol waɗtagol gootol.",
+        "telephone": "Hollee limoore telefon."
+      },
+      "etapes": {
+        "detail": "Cikkitte",
+        "pratique": "Golle",
+        "preuves": "Seedeeji & nokku",
+        "publication": "On & bayyingol"
+      },
+      "identite": "Kabaaruuji ndimaagu mon",
+      "identite_aide": "Habrugol waawaa wonde alaa innde : ina foti on cenndon innde mon goonga e jokkondiral mon.",
+      "modalite_placeholder": "Laawol {n}…",
+      "modalites": "Laabi goonga ngam waɗtude",
+      "modalites_aide": "Sifee laabi goonga ngam waɗtude ndee golle moƴƴe : daawe, sarɗiiji, kaɓirɗe…",
+      "modalites_max": "(laabi 10 ɓuri ɗuuɗude)",
+      "nom": "Yettoore (kaayitaaji laamu)",
+      "prenom": "Innde (kaayitaaji laamu)",
+      "preuves": "Seedeeji (foto maa PDF)",
+      "preuves_aide": "Haa fiilde 5 (foto JPEG, PNG, WebP maa PDF).",
+      "publication_bonne": "Mantoore mon bayyinte jooni jooni. Ngonee e goonga e ƴellitgol.",
+      "publication_mauvaise": "Habrugol mon bayyinte jooni jooni. Ngonee e goonga e teddungal.",
+      "reproductibilite": "Waɗtagol / Ɗowgol",
+      "reproductibilite_placeholder": "Hol no renndooji goɗɗi mbaawi waɗtude ndee golle ?",
+      "retirer_modalite": "Ittu laawol {n}",
+      "retirer_preuve": "Ittu seedee {n}",
+      "retirer_solution": "Ittu hollirde {n}",
+      "solution_placeholder": "Hollirde {n}…",
+      "solutions": "Laabi hollaaɗi",
+      "solutions_max": "(hollirɗe 10 ɓuri ɗuuɗude)",
+      "sous_titre_bonne": "Teddinde golle laamu yeeyooje",
+      "sous_titre_mauvaise": "Feññinde caɗeele laamu",
+      "telephone": "Jokkondiral (telefon)",
+      "temoignages": "Seedeeji",
+      "temoignages_placeholder_bonne": "Seedeeji, limle, medyaaji…",
+      "temoignages_placeholder_mauvaise": "Seedeeji yimɓe heɓɓe battane maa yiyɓe ko waɗi…",
+      "temoignages_preuves": "Seedeeji / Seedeeji goonga",
+      "titre_placeholder_bonne": "Ɓeyngu golle moƴƴe ɗee e konngol gootol…",
+      "titre_placeholder_mauvaise": "Ɓeyngu golle bonɗe ɗee e konngol gootol…"
+    },
+    "modale_factcheck": {
+      "caracteres": "{n} alkule (min 10)",
+      "contenu": "Ko woni e factcheck",
+      "contenu_placeholder": "Sifee miijo ɓennungo tabbintinteengo ngo, ɓeydon ndaarol mon goonga…",
+      "contenu_trop_court": "Ko woni e factcheck ina foti heɓde alkule 10 ɓuri famɗude.",
+      "etapes": {
+        "affirmation": "Ko wiyaa",
+        "analyse": "Ndaarol"
+      },
+      "sinon_sans_preuve": "Si wonaa ɗum, « Alaa seedee » hollete.",
+      "source": "Iwdi",
+      "sous_titre": "Tabbintinde miijo ɓennungo e dow Afirik",
+      "titre": "Bayyin FactCheck",
+      "titre_prejuge": "Tiitoonde miijo ɓennungo",
+      "titre_realite": "Tiitoonde goonga",
+      "type": "Sifa",
+      "type_on_dit": "Ko wiyetee / ko nanaa nokku",
+      "verdict": "Ñaawoore",
+      "verdicts": {
+        "faux": "Fewnde",
+        "non_verifie": "Tabbintinaaka",
+        "partiellement_vrai": "Goonga seeɗa",
+        "trompeur": "Juutoowo",
+        "vrai": "Goonga"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Ɓeydu daawal",
+      "aucune_etape": "Alaa daawal. Sifee daawe goonga ngam waɗde (suɓaade).",
+      "categorie": "Faso",
+      "categories": {
+        "acces_energie": "Heɓgol ŋeñngu",
+        "amelioration_gouvernance": "Moƴƴingol laamu",
+        "autre": "Goɗɗum",
+        "education_formation": "Jaŋde e ekkitinol",
+        "emploi_jeunes": "Golle sukaaɓe",
+        "environnement": "Taariindi",
+        "infrastructures": "Mahdi",
+        "lutte_corruption": "Haɗgol ŋoŋngu",
+        "retour_cerveaux": "Ruttagol annduɓe",
+        "sante_publique": "Cellal yimɓe",
+        "transport": "Dogdi",
+        "union_africains": "Kawtal Afirikaŋkooɓe",
+        "union_diaspora": "Kawtal diaspora",
+        "urbanisation_durable": "Mahgol gure duumiiɗe"
+      },
+      "description_generale": "Sifaa kuuɓɗo",
+      "description_placeholder": "Hollee seeɗa hollirde mon…",
+      "details": "Cikkitte hollirde",
+      "details_placeholder": "Firee miijo mon no feewi : faandaaje, laabi, nafotooɓe…",
+      "erreurs": {
+        "categorie": "Suɓee faso.",
+        "description": "Sifaa kuuɓɗo ina foti heɓde alkule 10 ɓuri famɗude.",
+        "details": "Cikkitte hollirde ina poti heɓde alkule 10 ɓuri famɗude.",
+        "titre": "Tiitoonde ina foti heɓde alkule 5 ɓuri famɗude."
+      },
+      "etape_placeholder": "Daawal {n}…",
+      "etapes": {
+        "idee": "Miijo",
+        "localisation": "Nokku & medyaaji",
+        "mise_en_oeuvre": "Waɗgol"
+      },
+      "impact": "Nafoore fadaande",
+      "impact_placeholder": "Battane moƴƴe fadaaɗe e sahaa ɓadiiɗo e woɗɗuɗo…",
+      "modalites": "Laabi golle goonga hollaaɗi",
+      "modalites_max": "(daawe 10 ɓuri ɗuuɗude)",
+      "plan": "Feewnde waɗgol",
+      "plan_placeholder": "Daawe goonga ngam waɗde miijo ngo…",
+      "preciser_categorie": "Laɓɓin faso",
+      "publication_immediate": "Hollirde mon bayyinte jooni jooni, renndo fof yiya nde.",
+      "ressources": "Kaɓirɗe ɗe foti",
+      "ressources_placeholder": "Yimɓe, kaalis, kaɓirɗe…",
+      "retirer_etape": "Ittu daawal {n}",
+      "sous_titre": "Senndude laawol ngam ɓamtaare",
+      "titre": "Hollu miijo semmbiiɗo",
+      "titre_placeholder": "Winndee miijo mon e konngol laaɓngol gootol…",
+      "titre_proposition": "Tiitoonde hollirde",
+      "urgence": "Yaawre",
+      "urgences": {
+        "critique": "Ina hulɓinii",
+        "elevee": "Toownde",
+        "faible": "Famɗunde"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Ina hulɓinii",
+        "faible": "Famɗunde",
+        "grave": "Teddunde",
+        "moyenne": "Hakkunde"
+      },
+      "impact": {
+        "exemplaire": "Yeeyoowo",
+        "faible": "Famɗuɗo",
+        "fort": "Semmbiiɗo",
+        "moyen": "Hakkunde"
+      }
+    },
+    "partage": {
+      "email": "Imeel",
+      "partager_mur": "Senndu e mahol",
+      "titre_modale": "Senndu ngol bayyinal",
+      "titre_mur": "Senndu e mahol /publications",
+      "vous_partagez": "Ina on sennda {titre} e mahol renndo."
+    },
+    "reactions": {
+      "coeur": "Ɓernde",
+      "jaime_pas": "Mi yiɗaa",
+      "pouce": "Mi yiɗi",
+      "rire": "Ina jalnii kam"
+    },
+    "signalement": {
+      "confirmer": "Habru ngol bayyinal no ngol haanaani maa ngol juutii ?",
+      "deja_signale": "On habrii ngol bayyinal gilla.",
+      "merci": "A jaaraama, habrugol mon jaɓaama.",
+      "signale": "Habraama",
+      "suspendue": "Bayyinal darnaama : ngol ɓurii keewal habruuji jamaaɗi.",
+      "titre_signale": "On habrii ngol bayyinal",
+      "titre_signaler": "Habru ngol bayyinal"
+    }
+  }
+}

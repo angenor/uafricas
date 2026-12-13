@@ -32,10 +32,11 @@
       <div class="flex items-center justify-between p-4 border-b border-af-bordure">
         <h3 class="text-lg font-semibold text-af-encre flex items-center gap-2">
           <font-awesome-icon :icon="['fas', 'filter']" class="w-5 h-5 text-af-indigo" />
-          Filtres
+          {{ $t('afrolang.filtres.titre') }}
         </h3>
         <button
           class="p-2 text-af-atone hover:text-af-corps hover:bg-af-fond rounded-lg transition-colors"
+          :aria-label="$t('commun.actions.fermer')"
           @click="$emit('close')"
         >
           <font-awesome-icon :icon="['fas', 'times']" class="w-5 h-5" />
@@ -47,15 +48,15 @@
         <!-- Filtre par langue -->
         <div>
           <label class="block text-sm font-medium text-af-corps mb-2">
-            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 mr-2 text-af-atone" />
-            Langue
+            <font-awesome-icon :icon="['fas', 'language']" class="w-4 h-4 me-2 text-af-atone" />
+            {{ $t('commun.general.langue') }}
           </label>
           <select
             v-model="localFiltres.langue"
             class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-indigo focus:border-transparent"
             @change="emitChange"
           >
-            <option value="">Toutes les langues</option>
+            <option value="">{{ $t('afrolang.filtres.toutes_langues') }}</option>
             <option v-for="langue in langues" :key="langue" :value="langue">
               {{ langue }}
             </option>
@@ -65,8 +66,8 @@
         <!-- Filtre par pays d'origine (feature 001-afrolang-pays-origine) -->
         <div v-if="pays.length > 0">
           <label class="block text-sm font-medium text-af-corps mb-2">
-            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 mr-2 text-af-atone" />
-            Territoire d'origine
+            <font-awesome-icon :icon="['fas', 'globe']" class="w-4 h-4 me-2 text-af-atone" />
+            {{ $t('afrolang.filtres.territoire_origine') }}
           </label>
 
           <!-- Choix de la zone (radio) qui pilote le contenu du menu déroulant -->
@@ -87,7 +88,7 @@
                 :value="option.value"
                 class="sr-only"
               />
-              {{ option.label }}
+              {{ $t(option.label) }}
             </label>
           </div>
 
@@ -96,9 +97,9 @@
             class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-indigo focus:border-transparent"
             @change="emitChange"
           >
-            <option value="">Tous les territoires</option>
+            <option value="">{{ $t('afrolang.filtres.tous_territoires') }}</option>
             <option v-for="p in territoiresDisponibles" :key="p.id" :value="p.id">
-              {{ p.nom }}
+              {{ p.nomAffiche }}
             </option>
           </select>
         </div>
@@ -107,11 +108,11 @@
         <div class="pt-4 border-t border-af-bordure">
           <div class="space-y-3">
             <div class="flex justify-between items-center p-3 bg-af-fond rounded-lg">
-              <span class="text-sm text-af-corps">Total salles</span>
+              <span class="text-sm text-af-corps">{{ $t('afrolang.filtres.total_salles') }}</span>
               <span class="font-bold text-af-encre">{{ totalSalles }}</span>
             </div>
             <div class="flex justify-between items-center p-3 bg-af-indigo/10 rounded-lg">
-              <span class="text-sm text-af-indigo">Résultats</span>
+              <span class="text-sm text-af-indigo">{{ $t('afrolang.filtres.resultats_court') }}</span>
               <span class="font-bold text-af-indigo">{{ filteredCount }}</span>
             </div>
           </div>
@@ -123,13 +124,13 @@
             class="w-full p-3 text-white rounded-lg font-medium hover:shadow-md transition-all bg-af-indigo"
             @click="$emit('close')"
           >
-            Appliquer les filtres
+            {{ $t('afrolang.filtres.appliquer') }}
           </button>
           <button
             class="w-full p-3 bg-af-fond text-af-corps rounded-lg font-medium hover:bg-af-bordure transition-all"
             @click="resetAndClose"
           >
-            Réinitialiser
+            {{ $t('commun.actions.reinitialiser') }}
           </button>
         </div>
       </div>
@@ -160,9 +161,9 @@ const localFiltres = ref<SalleFiltres>({ ...props.modelValue })
 
 // Zone géographique qui pilote le contenu du menu déroulant des territoires
 const ZONES_TERRITOIRE = [
-  { value: 'tout' as const, label: 'Mondial' },
-  { value: 'afrique' as const, label: 'Afrique' },
-  { value: 'hors_afrique' as const, label: 'Hors Afrique' },
+  { value: 'tout' as const, label: 'afrolang.filtres.zones.tout' },
+  { value: 'afrique' as const, label: 'afrolang.filtres.zones.afrique' },
+  { value: 'hors_afrique' as const, label: 'afrolang.filtres.zones.hors_afrique' },
 ]
 type ZoneTerritoire = (typeof ZONES_TERRITOIRE)[number]['value']
 
@@ -183,9 +184,16 @@ const PAYS_AFRICAINS_SET = new Set<string>(PAYS_AFRICAINS_ISO2)
 const estAfricain = (p: PaysOrigineLight): boolean =>
   !!p.code_iso2 && PAYS_AFRICAINS_SET.has(p.code_iso2.toLowerCase())
 
+// Nom affiché localisé (code ISO2 du référentiel), tri sur ce nom ; la valeur reste l'id.
+const nomTerritoire = useNomTerritoire()
+const { localeIntl: localeTerritoires } = useFormatLocale()
 const territoiresDisponibles = computed(() => {
-  if (zoneTerritoire.value === 'tout') return props.pays
-  return props.pays.filter(p => (zoneTerritoire.value === 'afrique' ? estAfricain(p) : !estAfricain(p)))
+  const source = zoneTerritoire.value === 'tout'
+    ? props.pays
+    : props.pays.filter(p => (zoneTerritoire.value === 'afrique' ? estAfricain(p) : !estAfricain(p)))
+  return source
+    .map(p => ({ ...p, nomAffiche: nomTerritoire(p.nom, p.code_iso2) }))
+    .sort((a, b) => a.nomAffiche.localeCompare(b.nomAffiche, localeTerritoires.value))
 })
 
 watch(

@@ -12,14 +12,11 @@ defineEmits<{
   (e: 'submit', payload: { motif: string, description: string }): void
 }>()
 
-const MOTIFS = [
-  { value: 'faux_profil', label: 'Faux profil' },
-  { value: 'arnaque', label: 'Arnaque / escroquerie' },
-  { value: 'usurpation', label: "Usurpation d'identité" },
-  { value: 'harcelement', label: 'Harcèlement' },
-  { value: 'contenu_abusif', label: 'Contenu abusif ou inapproprié' },
-  { value: 'autre', label: 'Autre' },
-]
+const { t } = useI18n()
+
+// La valeur part à l'API telle quelle ; seul le libellé est traduit.
+const VALEURS_MOTIFS = ['faux_profil', 'arnaque', 'usurpation', 'harcelement', 'contenu_abusif', 'autre'] as const
+const MOTIFS = computed(() => VALEURS_MOTIFS.map(value => ({ value, label: t(`profil.signaler.motifs.${value}`) })))
 
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: (m: string) => void } | null>(null)
 defineExpose({
@@ -33,13 +30,15 @@ defineExpose({
   <AfricansModaleSignalement
     ref="coquille"
     :is-open="isOpen"
-    titre="Signaler ce profil"
+    :titre="t('profil.signaler.titre')"
     :motifs="MOTIFS"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous signalez le profil de
-    <strong class="font-bold text-af-encre">{{ profilPrenom }} {{ profilNom }}</strong>
-    à l'équipe de modération.
+    <i18n-t scope="global" keypath="profil.signaler.texte" tag="span">
+      <template #nom>
+        <strong class="font-bold text-af-encre">{{ profilPrenom }} {{ profilNom }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModaleSignalement>
 </template>

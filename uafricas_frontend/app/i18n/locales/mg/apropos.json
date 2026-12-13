@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "Inona no atao hoe AfricanS?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) dia tambajotra iraisam-pirenena mampivondrona ireo Afrikanina sy taranaka afrikanina manodidina ny fampiroboroboana ny soatoavina ara-kolontsaina, ara-tsosialy sy ara-toekarena ary ara-tsiansan'i Afrika. Mikendry fampandrosoana maharitra ho an'ny kaontinanta ny tambajotra, amin'ny alalan'ny firaisan'ny vahoaka afrikanina sy ny fahaizan'ny Afrikanina any ivelany."
+    },
+    "q2": {
+      "question": "Ahoana no hisoratako anarana amin'ny sehatra?",
+      "reponse": "Afaka misoratra anarana ianao amin'ny fanindriana ny bokotra «Hiditra» ao amin'ny barazy fitetezana, avy eo misafidy «Hamorona kaonty». Fenoy ny taratasy fisoratana anarana amin'ny mombamomba anao manokana. Handefasana mailaka fanamarinana ianao mba hampandehanana ny kaontinao."
+    },
+    "q3": {
+      "question": "Ahoana no ho tonga mpiara-miasa amin'ny AfricanS?",
+      "reponse": "Mba ho tonga mpiara-miasa, mankanesa any amin'ny pejy «Ho tonga mpiara-miasa» azo idirana avy amin'ny menio. Fenoy ny taratasy fangatahana fiaraha-miasa, amin'ny fanondroana ny fikambananao, ny antony mahatonga anao ary ny karazana fiaraha-miasa tianao. Handinika ny fangatahanao ny ekipanay."
+    },
+    "q4": {
+      "question": "Inona no atao hoe fandaharana fifanakalozana sabatika?",
+      "reponse": "Ny fandaharana fifanakalozana sabatika dia ahafahan'ireo mpikambana ao amin'ny tambajotra mandray anjara amin'ny fifanakalozana eo amin'ireo faritra afrikanina sy ireo Afrikanina any ivelany. Mikendry ny fizarana fahaizana, ny famindrana fahaiza-manao ary ny fanamafisana ny fifandraisana eo amin'ireo vondrom-piarahamonina afrikanina manerana izao tontolo izao izy."
+    },
+    "q5": {
+      "question": "Ahoana no hitadiavana manam-pahaizana amin'ny sehatra?",
+      "reponse": "Mankanesa any amin'ny fizarana «Manam-pahaizana» avy amin'ny menio fototra. Afaka mikaroka manam-pahaizana araka ny sehatry ny fahaizana, araka ny faritra na araka ny fahaizana manokana ianao. Samy manazava ny mari-pahaizany, ny traikefany ary ny sehatra iasany ny mombamomba ny manam-pahaizana tsirairay."
+    },
+    "q6": {
+      "question": "Ahoana no handraisana anjara amin'ny fitantanana?",
+      "reponse": "Ny fizarana «Fitantanana» dia ahafahanao mandray anjara amin'ny alalan'ny fitaovana maromaro: FactCheck hanamarinana ny vaovao, IdeaForces hanolorana hevitra manorina, ary BadGoodhabits hamantarana ireo fanao ratsy tokony hiadiana. Samy diniheverina alohan'ny hamoahana ny fandraisana anjara tsirairay."
+    },
+    "q7": {
+      "question": "Maimaim-poana ve ny sehatra?",
+      "reponse": "Eny, maimaim-poana tanteraka ny fisoratana anarana sy ny fidirana amin'ireo asa fototra ao amin'ny AfricanS. Miorina amin'ny fanoloran-tenan'ireo mpikambana sy ny fanohanan'ireo mpiara-miasa aminy ny sehatra. Mety hisy tolotra manokana hatolotra amin'ny ho avy."
+    },
+    "q8": {
+      "question": "Ahoana no hifandraisana amin'ny ekipan'ny AfricanS?",
+      "reponse": "Afaka mifandray aminay amin'ny mailaka ianao ao amin'ny uafricas{'@'}gmail.com na amin'ny alalan'ny pejy fifandraisanay. Hiezaka hamaly ny fangatahanao haingana araka izay azo atao ny ekipanay."
+    },
+    "badge": "Fanampiana sy fanohanana",
+    "titre": "Fanontaniana matetika apetraka",
+    "intro": "Hitady ireo valin'ny fanontaniana matetika apetraka momba ny AfricanS.",
+    "pas_trouve": "Tsy hitanao ve ny valiny?",
+    "contacter_directement": "Aza misalasala mifandray mivantana aminay.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Fanontaniana matetika apetraka - Hitady ireo valin'ny fanontanianao momba ny AfricanS."
+  },
+  "partenaires": {
+    "badge": "Miaraka ho an'i Afrika",
+    "intro": "Fantaro ireo fikambanana manohana ny iraka panafrikanina ataonay ho amin'ny fampandrosoana maharitra.",
+    "reseau_titre": "Tambajotra mpiara-miasa manolo-tena",
+    "texte": "Miara-miasa amin'ireo fikambanana iraisam-pirenena, orinasa ary andrim-panjakana mizara ny fahitanay an'i Afrika mitambatra sy mandroso ny AfricanS. Mandray anjara mavitrika amin'ny fampandrosoana ara-kolontsaina, ara-toekarena ary ara-tsiansan'ny kaontinanta ireo mpiara-miasa aminay.",
+    "rejoindre": "Te hanatevin-daharana ny tambajotran'ireo mpiara-miasa aminay ve ianao?",
+    "titre_page": "Ireo mpiara-miasa aminay - AfricanS",
+    "meta_description": "Fantaro ireo mpiara-miasa amin'ny AfricanS manohana ny fampandrosoana maharitra eto Afrika."
+  },
+  "mission": {
+    "qui": {
+      "p1": "Tambajotra iraisam-pirenena izahay, mampivondrona ireo Afrikanina sy taranaka afrikanina rehetra resy lahatra amin'ny soatoavina afrikanina tsara eo amin'ny sehatra ara-kolontsaina, ara-tsosialy sy ara-toekarena ary ara-tsiansa. Ity tambajotra ity dia mampirisika ny Afrikanina hamerina ny fitokisany amin'ny tantaran'i Afrika, amin'ny soatoavina ara-kolontsaina mifanaraka ary amin'ny fampandrosoana afrikanina maharitra. Miorina amin'ny fampiroboroboana ny firaisan'ny vahoaka afrikanina, ny fahaizan'ny Afrikanina any ivelany ary ireo fanao tsara sy fahaiza-manao maharitra eto amin'ny kaontinanta izy.",
+      "p2": "Manana Birao iraisam-pirenena ny Africans, izay ekipa mitarika eo amin'ny sehatra iraisam-pirenena. Manana Komity nasionaly mpampita ihany koa ny tambajotra isaky ny faritra, ka ny mpikambana ao amin'ny biraony dia voafidy amin'ny latsa-bato ary eken'ny ekipa mitarika ny Africans.",
+      "p3": "Mametraka Foibe kolontsaina afrikanina sy taranaka afrikanina any amin'ny faritra rehetra ny Birao iraisam-pirenena mba hanomezana lanja ny soatoavina ara-kolontsaina, ara-tsosialy sy ara-toekarena ary ara-tsiansan'i Afrika. Miankina amin'ireo Komity nasionaly mpampita ny Birao mba hamolavola fandaharana sy hanamora ny fanatanterahana ireo asa mifandraika amin'ny (i) fandaharana fifanakalozana sabatika, (ii) fampiroboroboana ny ZLECAF, (iii) fampandrosoana ny fizahan-tany maharitra eto Afrika, (iv) fampahafantarana ny tetikasa «Vondrom-piarahamonina mitambatra eto Afrika mihoatra ny sisintanin'ny faritra».",
+      "p4": "Miankina amin'ireo Vondrona fisainana manokana ihany koa ny Africans mba hampandrosoana ireo lohahevitra mahaliana an'i Afrika, toy ny: ny firaisana afrikanina, ny fanabeazana, ny fahasalamana, ny fomba fampandrosoana, ny soatoavina ara-kolontsaina sy ny fampandrosoana, ny Afrikanina any ivelany sy ny anjara birikiny amin'ny fampandrosoana, ny faharanitan-tsaina artifisialy sy ny fiaraha-monina, ny tambajotra sosialy sy ny fiaraha-monina afrikanina maoderina, sns.",
+      "titre": "Iza moa izahay?"
+    },
+    "badge": "Ny fanoloran-tenanay",
+    "intro": "Mampiroborobo ireo soatoavina afrikanina sy taranaka afrikanina tsara indrindra ho amin'ny fampandrosoana maharitra ho an'ny kaontinanta.",
+    "responsable_role": "Tompon'andraikitra amin'ny fitarihana ny AfricanS",
+    "objectifs": {
+      "titre": "Ireo tanjonay",
+      "o1": "Mampiroborobo ireo soatoavina ara-kolontsaina afrikanina sy taranaka afrikanina mifanaraka",
+      "o2": "Manamafy ny firaisan'ireo vahoaka avy any Afrika",
+      "o3": "Manamora ny fiverenan'ireo Afrikanina any ivelany sy ny anjara birikiny amin'ny fampandrosoana",
+      "o4": "Manohana ny fampandrosoana tsena afrikanina sy mampiroborobo ny ZLECAF",
+      "o5": "Mampiroborobo ny fahaizana afrikanina amin'ny ambaratonga rehetra",
+      "o6": "Mamerina ny tantaran'i Afrika sy manokatra lalana ho amin'ny fampandrosoana vaovao sy manokana"
+    },
+    "titre_page": "Ny iraka ataonay - AfricanS",
+    "meta_description": "Fantaro ny iraka sy ny tanjon'ny AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Andao hiresaka",
+    "intro": "Manana fanontaniana, soso-kevitra na tolotra fiaraha-miasa ve ianao? Aza misalasala manoratra aminay.",
+    "envoyer_message": "Andefaso hafatra izahay",
+    "nom_complet": "Anarana feno",
+    "sujet": "Lohahevitra",
+    "sujet_placeholder": "Lohahevitry ny hafatrao",
+    "message": "Hafatra",
+    "message_placeholder": "Hazavao ny fangatahanao…",
+    "envoyer": "Handefa ny hafatra",
+    "coordonnees": "Fifandraisana aminay",
+    "telephone": "Finday",
+    "suivez_nous": "Araho izahay",
+    "questions_frequentes": "Fanontaniana matetika apetraka",
+    "consulter_faq": "Jereo ny FAQ mba hahitana valiny haingana.",
+    "voir_faq": "Hijery ny FAQ",
+    "titre_page": "Fifandraisana - AfricanS",
+    "meta_description": "Mifandraisa amin'ny ekipan'ny AfricanS raha misy fanontaniana na tolotra fiaraha-miasa."
+  }
+}

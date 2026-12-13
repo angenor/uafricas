@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Thola ingcebo yamasiko ase-Afrika namathuba abantu base-Afrika abahlala phesheya",
+    "sous_titre": "Ingcebo yamasiko ase-Afrika",
+    "aide": "Yini i-Africa-culture?",
+    "accroche": "Iminyango emine engena emasikweni ezwekazi"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Ukukhuthaza Izindinganiso Zase-Afrika",
+      "description": "Ukuqhakambisa ifa lamasiko ase-Afrika nelabadabuka e-Afrika"
+    },
+    "expertise": {
+      "titre": "Ubuchwepheshe Babahlala Phesheya",
+      "description": "Ukuqhakambisa amakhono namathalente abantu base-Afrika abahlala phesheya"
+    },
+    "opportunites": {
+      "titre": "Amathuba e-Afrika",
+      "description": "Amakhasi olwazi oluningiliziwe ngamathuba ase-Afrika"
+    },
+    "sabbatiques": {
+      "titre": "Ukushintshana Kwe-Sabbatical",
+      "description": "Uhlelo lokushintshana ngolwazi nokuqeqeshwa okuqhubekayo"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Ibhuloho phakathi kwamasiko ase-Afrika nawabantu bayo abahlala phesheya",
+    "intro": "Amasiko ase-Afrika nawabadabuka e-Afrika anothe kakhulu, kodwa avame ukuhlakazeka futhi angabonakali kahle. {marque} yindawo eku-inthanethi exhumanisa imiphakathi yamasiko yezwekazi, abadabuka e-Afrika nabahlala phesheya ukuze {mission}.",
+    "intro_mission": "sikhuthaze, sidlulisele futhi sixoxisane ngamasiko ethu",
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "valeurs_titre": "Ukukhuthaza izindinganiso",
+    "valeurs_texte": "Thola ifa lamasiko ase-Afrika nelabadabuka e-Afrika, elibonakalayo nelingabonakali, kanye nemicimbi, izikhungo zamasiko nemikhiqizo eliphilisayo.",
+    "expertise_titre": "Ubuchwepheshe babahlala phesheya",
+    "expertise_texte": "Hlola amakhono namathalente abantu base-Afrika abahlala phesheya futhi uthole ochwepheshe babo.",
+    "opportunites_titre": "Amathuba e-Afrika",
+    "opportunites_texte": "Funda amakhasi olwazi oluningiliziwe ngamathuba, ngomkhakha nangendawo.",
+    "echanges_titre": "Ukushintshana kwe-Sabbafrica",
+    "echanges_texte": "Phakamisa noma uthole ukushintshana ngolwazi nokuqeqeshwa phakathi kwabahlala phesheya nezinhlangano zase-Afrika.",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukuqinisa ubunikazi base-Afrika nobabadabuka e-Afrika, nokukhulisa inkhulumomphendvulwano phakathi kwamasiko nokuqondana phakathi kwemiphakathi yethu."
+  }
+}

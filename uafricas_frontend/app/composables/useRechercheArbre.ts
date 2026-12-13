@@ -35,6 +35,9 @@ export interface FiltreArbre {
   actif: boolean
 }
 
+/** Fonction de traduction injectée par le composable (aucun `t()` au niveau module). */
+type Traduire = (cle: string, params?: Record<string, unknown>) => string
+
 // ─── Normalisation pour recherche ───────────────────────────────────────
 
 function normaliserPourRecherche(texte: string): string {
@@ -92,6 +95,7 @@ function calculerCheminParente(
   graphe: Map<string, NoeudArbre>,
   sourceId: string,
   cibleId: string,
+  t?: Traduire,
 ): CheminParente | null {
   if (sourceId === cibleId) return null
 
@@ -165,7 +169,7 @@ function calculerCheminParente(
   }
 
   const lca = graphe.get(cheminIds[lcaIndex]) || null
-  const description = decrireRelation(genMontantes, genDescendantes, source.genre, cible)
+  const description = decrireRelation(genMontantes, genDescendantes, source.genre, cible, t)
 
   return {
     source,
@@ -179,49 +183,62 @@ function calculerCheminParente(
   }
 }
 
-// ─── Terminologie familiale française ───────────────────────────────────
+// ─── Terminologie familiale (clés `arbre.relation.*`) ─────────────────────
+
+/** Rend la clé `arbre.relation.*` et ses paramètres décrivant la relation. */
+function cleRelation(
+  genMontantes: number,
+  genDescendantes: number,
+  estHomme: boolean,
+): { cle: string; params?: Record<string, unknown> } {
+  const g = (homme: string, femme: string) => ({ cle: `arbre.relation.${estHomme ? homme : femme}` })
+
+  // Relations directes
+  if (genMontantes === 0 && genDescendantes === 0) return { cle: 'arbre.relation.meme_personne' }
+  if (genMontantes === 1 && genDescendantes === 0) return g('pere', 'mere')
+  if (genMontantes === 0 && genDescendantes === 1) return { cle: 'arbre.relation.enfant' }
+  if (genMontantes === 2 && genDescendantes === 0) return g('grand_pere', 'grand_mere')
+  if (genMontantes === 0 && genDescendantes === 2) return { cle: 'arbre.relation.petit_enfant' }
+  if (genMontantes === 3 && genDescendantes === 0) return g('arriere_grand_pere', 'arriere_grand_mere')
+  if (genMontantes === 0 && genDescendantes === 3) return { cle: 'arbre.relation.arriere_petit_enfant' }
+
+  // Frères/sœurs
+  if (genMontantes === 1 && genDescendantes === 1) return g('frere', 'soeur')
+
+  // Oncles/tantes/neveux/nièces
+  if (genMontantes === 2 && genDescendantes === 1) return g('oncle', 'tante')
+  if (genMontantes === 1 && genDescendantes === 2) return g('neveu', 'niece')
+
+  // Grands-oncles
+  if (genMontantes === 3 && genDescendantes === 1) return g('grand_oncle', 'grand_tante')
+  if (genMontantes === 1 && genDescendantes === 3) return { cle: 'arbre.relation.petit_neveu' }
+
+  // Cousins
+  if (genMontantes === genDescendantes && genMontantes >= 2) {
+    const degre = genMontantes - 1
+    if (degre === 1) return g('cousin', 'cousine')
+    return { cle: `arbre.relation.${estHomme ? 'cousin_degre' : 'cousine_degre'}`, params: { degre } }
+  }
+
+  // Cas génériques
+  if (genMontantes > genDescendantes) {
+    return { cle: 'arbre.relation.ancetre', params: { n: genMontantes } }
+  }
+  return { cle: 'arbre.relation.descendant', params: { n: genDescendantes } }
+}
 
 function decrireRelation(
   genMontantes: number,
   genDescendantes: number,
   genreSource: string,
   cible: NoeudArbre,
+  t?: Traduire,
 ): string {
   const estHomme = genreSource === 'masculin'
   const cibleNom = cible.prenoms ? `${cible.prenoms} ${cible.nom}` : cible.nom
-
-  // Relations directes
-  if (genMontantes === 0 && genDescendantes === 0) return `Même personne`
-  if (genMontantes === 1 && genDescendantes === 0) return estHomme ? `Père de ${cibleNom}` : `Mère de ${cibleNom}`
-  if (genMontantes === 0 && genDescendantes === 1) return `Enfant de ${cibleNom}`
-  if (genMontantes === 2 && genDescendantes === 0) return estHomme ? `Grand-père de ${cibleNom}` : `Grand-mère de ${cibleNom}`
-  if (genMontantes === 0 && genDescendantes === 2) return `Petit-enfant de ${cibleNom}`
-  if (genMontantes === 3 && genDescendantes === 0) return estHomme ? `Arrière-grand-père de ${cibleNom}` : `Arrière-grand-mère de ${cibleNom}`
-  if (genMontantes === 0 && genDescendantes === 3) return `Arrière-petit-enfant de ${cibleNom}`
-
-  // Frères/sœurs
-  if (genMontantes === 1 && genDescendantes === 1) return estHomme ? `Frère de ${cibleNom}` : `Sœur de ${cibleNom}`
-
-  // Oncles/tantes/neveux/nièces
-  if (genMontantes === 2 && genDescendantes === 1) return estHomme ? `Oncle de ${cibleNom}` : `Tante de ${cibleNom}`
-  if (genMontantes === 1 && genDescendantes === 2) return estHomme ? `Neveu de ${cibleNom}` : `Nièce de ${cibleNom}`
-
-  // Grands-oncles
-  if (genMontantes === 3 && genDescendantes === 1) return estHomme ? `Grand-oncle de ${cibleNom}` : `Grand-tante de ${cibleNom}`
-  if (genMontantes === 1 && genDescendantes === 3) return `Petit-neveu/nièce de ${cibleNom}`
-
-  // Cousins
-  if (genMontantes === genDescendantes && genMontantes >= 2) {
-    const degre = genMontantes - 1
-    if (degre === 1) return estHomme ? `Cousin de ${cibleNom}` : `Cousine de ${cibleNom}`
-    return estHomme ? `Cousin au ${degre}ème degré de ${cibleNom}` : `Cousine au ${degre}ème degré de ${cibleNom}`
-  }
-
-  // Cas génériques
-  if (genMontantes > genDescendantes) {
-    return `Ancêtre de ${cibleNom} (${genMontantes} générations)`
-  }
-  return `Descendant de ${cibleNom} (${genDescendantes} générations)`
+  const { cle, params } = cleRelation(genMontantes, genDescendantes, estHomme)
+  // Sans fonction de traduction, la clé est rendue telle quelle (repère visible).
+  return t ? t(cle, { nom: cibleNom, ...params }) : cle
 }
 
 // ─── Filtres ────────────────────────────────────────────────────────────
@@ -300,10 +317,13 @@ function filtrerParBranche(
 // ─── Composable public ──────────────────────────────────────────────────
 
 export const useRechercheArbre = () => {
+  const { t } = useI18n()
   return {
     rechercherLocal,
-    calculerCheminParente,
-    decrireRelation,
+    calculerCheminParente: (graphe: Map<string, NoeudArbre>, sourceId: string, cibleId: string) =>
+      calculerCheminParente(graphe, sourceId, cibleId, t),
+    decrireRelation: (genMontantes: number, genDescendantes: number, genreSource: string, cible: NoeudArbre) =>
+      decrireRelation(genMontantes, genDescendantes, genreSource, cible, t),
     filtrerParLieu,
     filtrerParGeneration,
     filtrerParBranche,

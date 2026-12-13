@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Tinye ego n'ọdịnihu Afrịka",
+    "titre": "Ọrụ ngo mmepe",
+    "sous_titre": "Chọpụta ọrụ ngo ọhụrụ ma nye aka na mmepe na-adigide nke kọntinent Afrịka"
+  },
+  "carte": {
+    "debut": "Mmalite: {date}",
+    "non_specifie": "Akọwaghị ya"
+  },
+  "statuts": {
+    "valide": "Akwadoro",
+    "en_cours": "Na-aga n'ihu",
+    "termine": "Emechara",
+    "soumis": "E zigara ya",
+    "brouillon": "Ndepụta mbụ",
+    "rejete": "A jụrụ ya"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Ọdịda Anyanwụ)",
+    "xaf": "XAF (FCFA Etiti)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Nhọcha",
+    "appliquer": "Tinye nhọcha ndị a",
+    "reinitialiser_filtres": "Malitegharịa nhọcha",
+    "budget_max": "Mmefu kachasị",
+    "duree": "Ogologo oge ọrụ ngo",
+    "trier_par": "Hazie site na",
+    "tous_territoires": "Mpaghara niile",
+    "budgets": {
+      "tous": "Mmefu niile",
+      "moins_1m": "Ihe na-erughị nde 1 XOF",
+      "moins_5m": "Ihe na-erughị nde 5 XOF",
+      "moins_10m": "Ihe na-erughị nde 10 XOF",
+      "moins_50m": "Ihe na-erughị nde 50 XOF",
+      "moins_100m": "Ihe na-erughị nde 100 XOF"
+    },
+    "durees": {
+      "toutes": "Oge niile",
+      "court": "Oge dị mkpụmkpụ (< ọnwa 6)",
+      "moyen": "Oge etiti (ọnwa 6-24)",
+      "long": "Oge dị ogologo (> ọnwa 24)"
+    },
+    "tri": {
+      "recent": "Nke kacha ọhụrụ",
+      "titre": "Usoro mkpụrụedemede (A-Z)",
+      "cout_asc": "Mmefu na-arịgo",
+      "cout_desc": "Mmefu na-agbada"
+    }
+  },
+  "statistiques": {
+    "titre": "Ọnụ ọgụgụ",
+    "total_projets": "Ọrụ ngo niile",
+    "resultats_filtres": "Nsonaazụ a họchara",
+    "resultats": "Nsonaazụ",
+    "projets": "Ọrụ ngo",
+    "projets_au_total": "Ọrụ ngo niile",
+    "projets_valides": "Ọrụ ngo akwadoro",
+    "valides": "Akwadoro",
+    "en_cours": "Na-aga n'ihu",
+    "termines": "Emechara"
+  },
+  "recherche": {
+    "libelle": "Chọọ ọrụ ngo",
+    "placeholder": "Aha, onye nwe ya, okwu isi…",
+    "placeholder_court": "Chọọ ọrụ ngo…"
+  },
+  "pagination": {
+    "precedente": "Peeji gara aga",
+    "suivante": "Peeji na-esote"
+  },
+  "financer": {
+    "titre": "Kwado ọrụ ngo n'ego",
+    "meta_titre": "Kwado ọrụ ngo n'ego | AfricanS",
+    "meta_description": "Chọpụta ọrụ ngo mmepe ọhụrụ n'Afrịka ma nye aka n'ego ha.",
+    "compteur": "Ọrụ ngo {n} | Ọrụ ngo {n} | Ọrụ ngo {n}",
+    "soumettre_mon_projet": "Zipụta ọrụ ngo m",
+    "vide_filtre_titre": "Enweghị ọrụ ngo dabara n'ihe ị chọrọ",
+    "vide_titre": "Enweghị ọrụ ngo e bipụtara ugbu a",
+    "vide_filtre_texte": "Biko, gbanwee ihe ị na-achọ ma ọ bụ nwalee nhọcha ndị ọzọ.",
+    "vide_texte": "Bụrụ onye mbụ zipụtara nke gị.",
+    "rail_titre": "Ị nwere ọrụ ngo?",
+    "rail_texte": "Zipụta ya ma nweta nkwado sitere n'obodo ndị na-etinye ego na ndị mmekọ Afrịka anyị."
+  },
+  "soumettre": {
+    "titre": "Zipụta ọrụ ngo",
+    "sous_titre": "Gosi ọrụ ngo mmepe gị ma nweta nkwado sitere n'obodo ndị na-etinye ego na ndị mmekọ Afrịka anyị",
+    "meta_titre": "Zipụta ọrụ ngo | AfricanS",
+    "meta_description": "Zipụta ọrụ ngo mmepe Afrịka gị ma nweta nkwado obodo anyị.",
+    "etape_sur": "Nzọụkwụ {n} n'ime {total}",
+    "etapes_aria": "Nzọụkwụ fọm ahụ",
+    "etapes": {
+      "projet": {
+        "titre": "Ọrụ ngo ahụ",
+        "resume": "Aha, nkọwa, ebumnuche, foto"
+      },
+      "porteur": {
+        "titre": "Onye nwe ya",
+        "resume": "Nzukọ, ebe, kọntaktị"
+      },
+      "budget": {
+        "titre": "Mmefu na usoro oge",
+        "resume": "Ọnụ ego, ego mba, ogologo oge, ụbọchị"
+      },
+      "detail": {
+        "titre": "Nkọwa zuru ezu",
+        "resume": "Nsonaazụ, ihe omume, ihe egwu"
+      }
+    },
+    "succes_titre": "E zigara ọrụ ngo ahụ",
+    "succes_texte": "Ndị otu anyị ga-enyocha ya tupu e bipụta ya. A ga-agwa gị mkpebi ahụ.",
+    "voir_projets": "Hụ ọrụ ngo ndị ahụ",
+    "soumettre_autre": "Zipụta ọrụ ngo ọzọ",
+    "brouillon_retrouve": "A chọtala ihe i dere na mbụ. Foto mkpuchi ahụ, ị ga-ahọrọ ya ọzọ.",
+    "repartir_zero": "Malite ọzọ site na mbido",
+    "masquer_message": "Zoo ozi a",
+    "etape_projet_aide": "Naanị ubi atọ dị na nzọụkwụ a dị mkpa. Ị nwere ike imecha ndị ọzọ ma emechaa.",
+    "etape_porteur_aide": "Onye nwe ọrụ ngo ahụ, ebe ọ dị, na otu esi akpọtụrụ gị.",
+    "etape_budget_aide": "Ego ọrụ ngo ahụ ga-efu, na mgbe ọ ga-eme.",
+    "etape_detail_aide": "Ihe ị na-atụ anya ya, otu ị ga-esi rute ya, na ihe nwere ike igbochi ya.",
+    "champs": {
+      "titre": "Aha ọrụ ngo *",
+      "titre_placeholder": "Ọmụmaatụ: iwu ụlọ ọzụzụ dijitalụ",
+      "description": "Nkọwa ọrụ ngo *",
+      "description_placeholder": "Ọnọdụ, mkpa a chọpụtara, ụzọ a tụrụ aro…",
+      "objectifs": "Ebumnuche ọrụ ngo *",
+      "objectif_n": "Ebumnuche {n}",
+      "retirer_objectif": "Wepụ ebumnuche {n}",
+      "ajouter_objectif": "Tinye ebumnuche",
+      "couverture": "Foto mkpuchi",
+      "couverture_apercu": "Nlele foto mkpuchi",
+      "retirer_image": "Wepụ foto ahụ",
+      "couverture_taille": "5 MB kachasị.",
+      "nom_organisation": "Aha nzukọ",
+      "nom_organisation_placeholder": "Ọmụmaatụ: NGO Mmepe Na-adigide Afrịka",
+      "description_organisation": "Nkọwa nzukọ",
+      "description_organisation_placeholder": "Kọwaa nzukọ gị nkenke…",
+      "site_web": "Websaịtị",
+      "choisir_territoire": "Họrọ mpaghara",
+      "ville": "Obodo mepere emepe",
+      "ville_placeholder": "Ọmụmaatụ: Dakar",
+      "courriel": "Email kọntaktị",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Ekwentị",
+      "cout_total": "Ọnụ ego niile a tụrụ anya",
+      "cout_total_placeholder": "Ọmụmaatụ: 5000000",
+      "devise": "Ego mba",
+      "choisir_duree": "Họrọ ogologo oge",
+      "date_debut": "Ụbọchị mmalite ị chọrọ",
+      "resultats": "Nsonaazụ a tụrụ anya",
+      "resultats_placeholder": "Mgbanwe doro anya dị aṅaa ka ọrụ ngo a ga-eweta?",
+      "activites": "Ihe omume a haziri",
+      "activites_placeholder": "Isi ihe omume a tụrụ anya.",
+      "echeanciers": "Usoro oge",
+      "echeanciers_placeholder": "Ihe nrite na ụbọchị ha.",
+      "autonomisation": "Onyinye n'inwe onwe",
+      "autonomisation_placeholder": "Kedu otu ọrụ ngo a si eme ka ndị ọ na-erite uru nwee onwe ha karịa?",
+      "risques": "Nsogbu na ihe egwu",
+      "risques_placeholder": "Ihe nwere ike imebi ọrụ ngo ahụ, na otu ị si akwado onwe gị maka ya."
+    },
+    "duree_mois": "Ọnwa {n} | Ọnwa {n}",
+    "duree_mois_5ans": "Ọnwa {n} (afọ 5)",
+    "soumettre_maintenant": "Zipụta ugbu a",
+    "soumission_en_cours": "Ọ na-ezipụta…",
+    "soumettre_projet": "Zipụta ọrụ ngo ahụ",
+    "progression": "Ọganihu",
+    "bon_a_savoir": {
+      "titre": "Ihe ọ dị mma ịma",
+      "exiges": "Naanị aha, nkọwa na otu ebumnuche dị mkpa. Ị nwere ike izipụta ozugbo i dejupụtara ha.",
+      "examen": "Ndị otu anyị na-enyocha ọrụ ngo gị tupu e bipụta ya.",
+      "brouillon": "A na-echekwa ihe i dere na ngwaọrụ a ma ọ bụrụ na ị hapụ peeji a. Foto mkpuchi adịghị n'ime ya."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Foto ahụ agaghị agafe 5 MB.",
+      "soumission_projet": "Njehie mere mgbe a na-ezipụta ọrụ ngo ahụ.",
+      "soumission": "Njehie mere mgbe a na-ezipụta ya."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Bụrụ onye mmekọ - AfricanS",
+    "meta_description": "Bụrụ onye mmekọ AfricanS ma nye aka na mmepe na-adigide nke kọntinent Afrịka.",
+    "hero": {
+      "badge": "Sonye na netwọk anyị",
+      "titre": "Bụrụ onye mmekọ",
+      "sous_titre": "Sonye na netwọk AfricanS ma nye aka na mmepe na-adigide nke kọntinent Afrịka site n'ịbụ onye mmekọ nke ikpo okwu anyị."
+    },
+    "form": {
+      "titre": "Arịrịọ mmekọrịta",
+      "intro": "Dejupụta fọm a iji zipụta arịrịọ mmekọrịta gị na AfricanS.",
+      "champs_obligatoires": "Ubi nwere {etoile} dị mkpa.",
+      "succes": "E zigara arịrịọ mmekọrịta gị nke ọma! Ndị otu anyị ga-enyocha ya.",
+      "type_partenariat": "Ụdị mmekọrịta",
+      "motivation": "Ihe kpaliri gị / Nkọwa mmekọrịta",
+      "motivation_placeholder": "Kọwaa ihe kpaliri gị na ihe ị chọrọ iweta dịka onye mmekọ…",
+      "infos_organisation": "Ozi gbasara nzukọ",
+      "nom_organisation": "Aha nzukọ",
+      "type_organisation": "Ụdị nzukọ",
+      "choisir_type": "Họrọ ụdị",
+      "description_organisation_placeholder": "Kọwaa nzukọ gị nkenke, ọrụ ya na ihe ọ rụpụtara…",
+      "numero_registre": "Nọmba ndebanye azụmahịa",
+      "localisation": "Ebe ọ dị",
+      "ville_placeholder": "Ọmụmaatụ: Abidjan",
+      "adresse": "Adreesị zuru ezu",
+      "adresse_placeholder": "Ọmụmaatụ: Plateau, Rue du Commerce, Immeuble Alpha, ala nke 3",
+      "email": "Email nzukọ",
+      "documents": "Akwụkwọ",
+      "logo": "Logo nzukọ (5 MB kachasị)",
+      "logo_apercu": "Nlele logo",
+      "retirer_logo": "Wepụ logo",
+      "document_legal": "Akwụkwọ iwu: PDF (10 MB kachasị)",
+      "retirer_document": "Wepụ akwụkwọ ahụ",
+      "soumettre": "Zipụta arịrịọ ahụ",
+      "numero_registre_placeholder": "Ọmụmaatụ: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Onye nkwado",
+        "description": "Nkwado ego maka mmemme na ihe omume nke ikpo okwu a"
+      },
+      "contributeur": {
+        "label": "Onye na-enye onyinye",
+        "description": "Onyinye n'akụrụngwa, nka ma ọ bụ ọrụ"
+      },
+      "associe": {
+        "label": "Onye mmekọ",
+        "description": "Mmekọrịta atụmatụ n'ọrụ ngo jikọrọ ọnụ"
+      }
+    },
+    "types_organisation": {
+      "ong": "NGO",
+      "entreprise": "Ụlọ ọrụ",
+      "association": "Otu",
+      "cooperative": "Otu mmekọ"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Logo ahụ agaghị agafe 5 MB.",
+      "document_trop_lourd": "Akwụkwọ ahụ agaghị agafe 10 MB.",
+      "soumission_demande": "Njehie mere mgbe a na-ezipụta arịrịọ gị."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Nrụrụ aka",
+      "service_public_defaillant": "Ọrụ ọha na-adịghị arụ ọrụ",
+      "infrastructure_degradee": "Akụrụngwa mebiri emebi",
+      "acces_services_limite": "Ohere ọrụ dị ntakịrị",
+      "insalubrite": "Unyi",
+      "probleme_securite": "Nchekwa",
+      "autre": "Ọzọ"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Ọchịchị",
+      "education_formation": "Agụmakwụkwọ",
+      "sante_publique": "Ahụike",
+      "emploi_jeunes": "Ọrụ ndị ntorobịa",
+      "environnement": "Gburugburu ebe obibi",
+      "transport": "Njem",
+      "union_africains": "Ịdị n'otu ndị Afrịka",
+      "infrastructures": "Akụrụngwa",
+      "retour_cerveaux": "Nlaghachi ndị gụrụ akwụkwọ",
+      "union_diaspora": "Ịdị n'otu ndị nọ na mba ọzọ",
+      "lutte_corruption": "Ọgụ megide nrụrụ aka",
+      "urbanisation_durable": "Mmepe obodo na-adigide",
+      "acces_energie": "Ohere inweta ọkụ",
+      "autre": "Ọzọ"
+    }
+  }
+}

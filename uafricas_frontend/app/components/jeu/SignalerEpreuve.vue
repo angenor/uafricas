@@ -6,17 +6,17 @@
     @click="ouverte = true"
   >
     <font-awesome-icon icon="fa-solid fa-flag" />
-    Signaler cette épreuve
+    {{ t('jeu.signaler_epreuve.titre') }}
   </button>
   <span v-else class="inline-flex items-center gap-2 text-[14px]/[1.4] text-af-atone">
     <font-awesome-icon icon="fa-solid fa-circle-check" class="text-af-vert" />
-    Épreuve signalée
+    {{ t('jeu.signaler_epreuve.signalee') }}
   </span>
 
   <AfricansModaleSignalement
     ref="modale"
     :is-open="ouverte"
-    titre="Signaler cette épreuve"
+    :titre="t('jeu.signaler_epreuve.titre')"
     :motifs="MOTIFS"
     @close="ouverte = false"
     @submit="envoyer"
@@ -35,12 +35,10 @@ import { messageErreurJeu } from '~/composables/useJeu'
 const props = defineProps<{ epreuveId: string }>()
 
 // Les valeurs sont celles du CHECK `ck_signalement_epreuve_motif`.
-const MOTIFS = [
-  { value: 'reponse_erronee', label: 'La réponse donnée pour bonne est fausse' },
-  { value: 'enonce_ambigu', label: 'L\'énoncé est ambigu ou mal formulé' },
-  { value: 'contenu_deplace', label: 'Le contenu est déplacé' },
-  { value: 'autre', label: 'Autre' },
-]
+const { t } = useI18n()
+
+const MOTIFS = computed(() => (['reponse_erronee', 'enonce_ambigu', 'contenu_deplace', 'autre'] as const)
+  .map(value => ({ value, label: t(`jeu.signaler_epreuve.motifs.${value}`) })))
 
 const { signalerEpreuve } = useJeu()
 
@@ -57,10 +55,10 @@ const envoyer = async ({ motif, description }: { motif: string, description: str
   try {
     await signalerEpreuve(props.epreuveId, motif, description)
     signalee.value = true
-    modale.value?.setSuccess('Merci. L\'équipe va examiner cette épreuve.')
+    modale.value?.setSuccess(t('jeu.signaler_epreuve.merci'))
   }
   catch (e) {
-    modale.value?.setError(messageErreurJeu(e, 'Le signalement n\'a pas pu être envoyé.'))
+    modale.value?.setError(messageErreurJeu(e, t('jeu.signalement.echec')))
   }
 }
 </script>

@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Uchwepheshe",
+    "biblio": "Umtapo wolwazi ophilayo"
+  },
+  "champ": {
+    "non_renseigne": "Akugcwalisiwe"
+  },
+  "partager": {
+    "titre": "Yabelana ngale phrofayela",
+    "succes": "Le phrofayela manje isivela ekhasini Lokuthunyelwe.",
+    "texte": "Wabelana ngephrofayela ka-{nom} odongeni lomphakathi."
+  },
+  "signaler": {
+    "titre": "Bika le phrofayela",
+    "texte": "Ubika iphrofayela ka-{nom} ethimbeni lokulawula.",
+    "motifs": {
+      "faux_profil": "Iphrofayela yomgunyathi",
+      "arnaque": "Inkohliso / ukukhwabanisa",
+      "usurpation": "Ukweba ubunikazi",
+      "harcelement": "Ukuhlukumeza",
+      "contenu_abusif": "Okuqukethwe okuhlukumezayo noma okungafanele",
+      "autre": "Okunye"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Uhla lwamalungu | AfricanS",
+    "description_page": "Thola wonke amalungu abhalisile kwinkundla ye-AfricanS.",
+    "titre": "Umphakathi",
+    "sous_titre": "Ochwepheshe, imitapo yolwazi ephilayo nabathanda ukuthuthukiswa okuqhubekayo kwe-Afrika",
+    "types": {
+      "tous": "Wonke amalungu",
+      "experts": "Ochwepheshe",
+      "biblio": "Imitapo yolwazi ephilayo"
+    },
+    "membres_inscrits": "alikho ilungu elibhalisile | ilungu eli-{n} elibhalisile | amalungu angu-{n} abhalisile",
+    "mon_profil": "Iphrofayela yami",
+    "afficher_plus": "Bonisa amalungu engeziwe",
+    "tout_vu": "Usulibonile ilungu. | Usulibonile ilungu. | Usuwabonile onke amalungu angu-{n}.",
+    "affiches_sur": "alikho ilungu elibonisiwe kwangu-{total}. | ilungu eli-{n} libonisiwe kwangu-{total}. | amalungu angu-{n} abonisiwe kwangu-{total}.",
+    "vide_aucun": "Alikho ilungu elibhalisile okwamanje",
+    "vide_filtre": "Alikho ilungu elihambisana nalokho okufunayo",
+    "recherche_placeholder": "Igama, umsebenzi, idolobha…",
+    "filtres": "Izihlungi",
+    "statistiques": "Izibalo",
+    "stat_membres": "Amalungu",
+    "stat_affiches": "Abonisiwe"
+  },
+  "fiche": {
+    "erreur_partage": "Iphutha ekwabelaneni. Sicela uzame futhi.",
+    "deja_signale": "Wawusuyibikile le phrofayela.",
+    "signalement_pris": "Siyabonga, umbiko wakho wamukelwe.",
+    "erreur_signalement": "Iphutha ekubikeni. Sicela uzame futhi.",
+    "onglets": {
+      "apropos": "Mayelana",
+      "expertise": "Ubuchwepheshe"
+    },
+    "titre_page_defaut": "Iphrofayela | AfricanS",
+    "profil": "Iphrofayela",
+    "modifier_mon_profil": "Hlela iphrofayela yami",
+    "introuvable": "Iphrofayela ayitholakalanga",
+    "introuvable_texte": "Le phrofayela ayikho noma ayibonakali emphakathini.",
+    "retour_annuaire": "Emuva ohlwini lwamalungu",
+    "membre_depuis": "Ilungu kusukela ngo-{date}",
+    "bio_vide_moi": "Awukayifaki i-biography yakho okwamanje.",
+    "bio_vide": "Ayikho i-biography etholakalayo.",
+    "completer": "Qedela iphrofayela yami",
+    "domaines_expertise": "Imikhakha yobuchwepheshe",
+    "profil_expert": "Iphrofayela kachwepheshe",
+    "domaine": "Umkhakha",
+    "experience": "Isipiliyoni",
+    "annees": "unyaka o-{n} | unyaka o-{n} | iminyaka engu-{n}",
+    "biographie": "I-biography",
+    "situation_pro": "Isimo somsebenzi",
+    "portfolio": "I-portfolio",
+    "apercu_moi": "Nansi iphrofayela yakho njengoba amanye amalungu eyibona.",
+    "entrer_contact": "Xhumana",
+    "envoyer_message": "Thumela umlayezo",
+    "proposer_rdv": "Phakamisa umhlangano",
+    "connexion_pour_echanger": "Ngena ngemvume ukuze uxhumane naleli lungu.",
+    "amis_requis": "Kufanele nibe ngabangane ukuze uthumele umlayezo.",
+    "actions": "Izenzo",
+    "profil_signale": "Iphrofayela ibikiwe"
+  },
+  "compte": {
+    "erreur_chargement": "Iphutha ekulayisheni iphrofayela",
+    "erreur_reseau": "Iphutha lenethiwekhi",
+    "erreur_modification": "Iphutha ekuhleleni iphrofayela",
+    "profil_modifie": "Iphrofayela ihlelwe ngempumelelo",
+    "erreur_photo": "Iphutha ekulayisheni isithombe",
+    "photo_modifiee": "Isithombe sibuyekezwe ngempumelelo",
+    "erreur_mot_de_passe": "Iphutha ekushintsheni iphasiwedi",
+    "mot_de_passe_modifie": "Iphasiwedi ishintshwe ngempumelelo"
+  }
+}

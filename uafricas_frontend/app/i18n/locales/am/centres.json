@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture: የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት · AfricanS",
+    "meta_description": "በዓለም ዙሪያ ያሉ የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላትን ያግኙ። ዝግጅቶች፣ መርሃ ግብሮች እና የባህል እንቅስቃሴዎች።",
+    "aide": "Africa-culture ምንድን ነው?",
+    "intro": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት (CCAD) ከአፍሪካ ለመጡ ወይም ከአፍሪካ ለሚወለዱ ሕዝቦች የጋራ የሆኑ እሴቶችንና መልካም ተሞክሮዎችን ያጎላሉ። በአፍሪካም ሆነ ከአፍሪካ ውጭ ኤግዚቢሽኖችን፣ ትርዒቶችን እና የባህል ተሻጋሪ ስብሰባዎችን ያስተናግዳሉ።",
+    "erreur_chargement": "የባህል ማዕከላትን መጫን አልተቻለም",
+    "aucune_correspondance": "ከፍለጋዎ ጋር የሚዛመድ ማዕከል የለም",
+    "aucun_centre": "እስካሁን ምንም የባህል ማዕከል የለም",
+    "effacer_recherche": "ፍለጋውን አጽዳ",
+    "recherche_placeholder": "ማዕከል፣ ከተማ…",
+    "statistiques": "ስታቲስቲክስ",
+    "stat_centres": "ማዕከላት",
+    "stat_internationaux": "ዓለም አቀፍ",
+    "stat_programmations": "መርሃ ግብሮች"
+  },
+  "familles": {
+    "locaux": "የአካባቢ የባህል ማዕከላት"
+  },
+  "erreurs": {
+    "chargement_centres": "የባህል ማዕከላትን በመጫን ላይ ስህተት ተፈጥሯል",
+    "centre_introuvable": "የባህል ማዕከሉ አልተገኘም",
+    "programmation_introuvable": "መርሃ ግብሩ አልተገኘም",
+    "inscription": "በምዝገባ ላይ ስህተት ተፈጥሯል",
+    "desinscription": "ምዝገባን በመሰረዝ ላይ ስህተት ተፈጥሯል",
+    "reseau": "የአውታረ መረብ ስህተት"
+  },
+  "modes": {
+    "presentiel": "በአካል የሚቀርብ ኤግዚቢሽን",
+    "en_ligne": "በመስመር ላይ",
+    "hybride": "ድብልቅ"
+  },
+  "decouverte": {
+    "sous_titre": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት",
+    "intro": "{centres} (CCAD) ከአፍሪካ ለመጡ ወይም ከአፍሪካ ለሚወለዱ ሕዝቦች የጋራ የሆኑ እሴቶችንና መልካም ተሞክሮዎችን ያጎላሉ። በAfricanS ቅንጅት እንደ ፍላጎቱና እንደ ዒላማው ሕዝብ የሚቋቋሙ ሲሆን {partout} ይገኛሉ፤ እንቅስቃሴዎቻቸውንም በመስመር ላይም ሆነ በአካል ያካሂዳሉ።",
+    "intro_centres": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት",
+    "intro_partout": "በአፍሪካም ሆነ ከአፍሪካ ውጭ",
+    "ce_qu_un_centre_porte": "አንድ ማዕከል የሚያከናውነው",
+    "deux_familles": "ሁለት ዓይነት ማዕከላት",
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "የአፍሪካን እና የአፍሪካ ዝርያዎችን ባህል ማስፋፋት፣ በማህበረሰቦች መካከል ያሉ ትስስሮችን ማጉላት እንዲሁም ከአህጉሩ የመጡ ቋንቋዎችንና መልካም ተሞክሮዎችን ለቀጣይ ትውልዶች ማስተላለፍ።",
+    "rayonnement_titre": "የባህል መስፋፋት",
+    "rayonnement_texte": "ማዕከሉ በሚገኝበት ቦታ የአፍሪካን እና የአፍሪካ ዝርያዎችን ባህል ማስተዋወቅ።",
+    "reseautage_titre": "ትስስር መፍጠር",
+    "reseautage_texte": "በግዛቶች እና በብሔረሰቦች መካከል ማህበረሰቦችን ማገናኘት።",
+    "alliances_titre": "የብሔረሰቦች ትስስር",
+    "alliances_texte": "ሕዝቦችን ከሚለያያቸው ይልቅ የሚያስተሳስራቸውን ትስስር ማጉላት።",
+    "artistes_titre": "አርቲስቶችን ማስተዋወቅ",
+    "artistes_texte": "ማዕከሉ ያነጣጠረባቸውን ወጎች የሚያስቀጥሉ አርቲስቶችን ማጉላት።",
+    "langues_titre": "ቋንቋዎችን ማስተላለፍ",
+    "langues_texte": "የልጆችንና የአዋቂዎችን የአፍሪካ እና የአፍሪካ ዝርያዎች ቋንቋዎች አቅም ማጠናከር።",
+    "pratiques_titre": "መልካም ተሞክሮዎች",
+    "pratiques_texte": "በዓለም አቀፍ ጉዳዮች ላይ ከአፍሪካ የመነጩ ተሞክሮዎችን ማስተዋወቅ፦ አካባቢ፣ አስተዳደር፣ ትምህርት።"
+  },
+  "notifications": {
+    "titre": "ለማሳወቂያዎች ተመዝገብ",
+    "prioritaires": "ቅድሚያ የሚሰጣቸውን ማሳወቂያዎች ተቀበል",
+    "toutes": "ሁሉንም ማሳወቂያዎች ተቀበል"
+  },
+  "creer_programmation": {
+    "titre": "መርሃ ግብር አክል",
+    "selectionner_type": "ዓይነት ይምረጡ",
+    "erreur_obligatoires": "እባክዎ ሁሉንም ግዴታ መስኮች ይሙሉ",
+    "titre_placeholder": "የመርሃ ግብሩ ርዕስ *",
+    "adresse_placeholder": "አድራሻ *",
+    "url_couverture": "የሽፋን ምስሉ URL (አማራጭ)",
+    "type": "ዓይነት:",
+    "date_debut": "የመጀመሪያ ቀን እና ሰዓት *",
+    "date_fin": "የመጨረሻ ቀን እና ሰዓት *",
+    "soumettre": "አስገባ"
+  },
+  "carousel": {
+    "alt": "የአፍሪካ ባህል"
+  },
+  "carte": {
+    "decouvrir": "ያግኙ"
+  },
+  "hero": {
+    "titre": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት",
+    "total": "ጠቅላላ: {n}",
+    "intro": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከላት (CCAD) ከአፍሪካ ለመጡ ወይም ከአፍሪካ ለሚወለዱ ሕዝቦች የጋራ የሆኑ እሴቶችንና መልካም ተሞክሮዎችን ለማጉላት የታሰበ የAfricans ፈጠራ ናቸው። እነዚህ ማዕከላት በAfricans ቅንጅት፣ ፍላጎቱንና ዒላማውን ሕዝብ ግምት ውስጥ በማስገባት ይቋቋማሉ። ስለዚህ በአፍሪካ ግዛቶችም ሆነ ከአፍሪካ ውጭ ባሉ ግዛቶች ሊቋቋሙ ይችላሉ። የባህል ማዕከላቱ የሚከተሉትን እንቅስቃሴዎች በመስመር ላይ ወይም በአካል ያከናውናሉ:",
+    "activite_rayonnement": "የአፍሪካን እና የአፍሪካ ዝርያዎችን ባህል ማስፋፋት",
+    "activite_reseautage": "በግዛቶች ውስጥ፣ በብሔረሰቦች፣ ወዘተ. ትስስር መፍጠር",
+    "activite_alliances": "የብሔረሰቦችን ትስስር ማጉላት",
+    "activite_artistes": "ዒላማ የሆኑ ወጎችን የሚያጎሉ አርቲስቶችን ማስተዋወቅ",
+    "activite_langues": "የልጆችን ወይም የአዋቂዎችን የአፍሪካ ወይም የአፍሪካ ዝርያዎች ቋንቋዎች አቅም ማጠናከር",
+    "activite_pratiques": "በዓለም አቀፍ ጉዳዮች (አካባቢ፣ አስተዳደር፣ ትምህርት፣ ወዘተ.) ላይ ከአፍሪካ የመነጩ መልካም ተሞክሮዎችን ማስተዋወቅ።"
+  },
+  "inscription": {
+    "titre": "ለመርሃ ግብሩ ተመዝገብ",
+    "erreur_nom_prenom": "የአባት ስም እና ስም ያስፈልጋሉ።",
+    "erreur_champs": "እባክዎ ግዛቱን፣ የመኖሪያ ቦታውን እና መጠሪያውን ያስገቡ።",
+    "nom": "የአባት ስም",
+    "prenom": "ስም",
+    "selectionnez_territoire": "ግዛት ይምረጡ",
+    "lieu_residence": "የመኖሪያ ቦታ",
+    "lieu_residence_placeholder": "ከተማ፣ ሰፈር…",
+    "titre_placeholder": "የሥራ ድርሻ፣ ሙያ፣ መጠሪያ…",
+    "confirmer": "ምዝገባውን አረጋግጥ"
+  },
+  "detail": {
+    "equipe": "ቡድን",
+    "a_venir": "{compte} መጪ ዝግጅት | {compte} መጪ ዝግጅቶች",
+    "titre_page": "{nom}: Africa-culture · AfricanS",
+    "titre_page_defaut": "የባህል ማዕከል: Africa-culture · AfricanS",
+    "meta_description": "{nom}: ምንም የታቀደ ዝግጅት የለም። | {nom}: {n} የታቀደ ዝግጅት። | {nom}: {n} የታቀዱ ዝግጅቶች።",
+    "meta_description_defaut": "የአፍሪካ እና የአፍሪካ ዝርያዎች የባህል ማዕከል",
+    "centre_culturel": "የባህል ማዕከል",
+    "centre": "ማዕከል",
+    "s_inscrire_centre": "ለዚህ ማዕከል ተመዝገብ",
+    "introuvable": "ማዕከሉ አልተገኘም",
+    "retour_liste": "ወደ ዝርዝሩ ተመለስ",
+    "inscription_fermee": "ለማዕከሉ ምዝገባ ገና አልተከፈተም።",
+    "inscription_fermee_texte": "ምርጫዎችዎ አልተቀመጡም። እስከዚያው ድረስ ለእያንዳንዱ መርሃ ግብር ከራሱ ገጽ በተናጠል መመዝገብ ይችላሉ።",
+    "programmation": "መርሃ ግብር",
+    "aucune_programmation": "እስካሁን ምንም መርሃ ግብር የለም",
+    "localisation": "አቀማመጥ",
+    "adresse_non_renseignee": "አድራሻ አልተገለጸም",
+    "voir_carte": "በካርታው ላይ አሳይ"
+  },
+  "programmation": {
+    "lieu_non_precise": "ቦታው አልተገለጸም",
+    "introuvable": "መርሃ ግብሩ አልተገኘም",
+    "introuvable_texte": "ይህ መርሃ ግብር የለም ወይም ተወግዷል።",
+    "retour_centre": "ወደ ማዕከሉ ተመለስ",
+    "infos_pratiques": "ተግባራዊ መረጃ",
+    "dates": "ቀኖች",
+    "horaire": "ሰዓት",
+    "type": "ዓይነት",
+    "lien_participation": "የተሳትፎ ሊንክ",
+    "tous_centres": "ሁሉም ማዕከላት",
+    "inscription": "ምዝገባ",
+    "places_restantes": "ከ{total} {nombre} ቦታ ቀርቷል | ከ{total} {nombre} ቦታ ቀርቷል | ከ{total} {nombre} ቦታዎች ቀርተዋል",
+    "annuler_inscription": "ምዝገባዬን ሰርዝ",
+    "complet": "ሞልቷል",
+    "connectez_vous": "ለዚህ መርሃ ግብር ለመመዝገብ እባክዎ ይግቡ።",
+    "le_centre": "ማዕከሉ",
+    "voir_programmation": "መርሃ ግብሩን አሳይ",
+    "inscription_annulee": "ምዝገባዎ ተሰርዟል።",
+    "inscription_confirmee": "ምዝገባው ተረጋግጧል። በቅርቡ እንገናኝ!",
+    "inscription_impossible": "መመዝገብ አልተቻለም (መርሃ ግብሩ ሞልቷል ወይም ስህተት ተፈጥሯል)።",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "መርሃ ግብር – AfricanS",
+    "meta_description_defaut": "የባህል መርሃ ግብሩ ዝርዝሮች"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Découvrez la richesse culturelle africaine et les opportunités de la diaspora",
+    "sous_titre": "Richesse culturelle africaine",
+    "aide": "C'est quoi Africa-culture ?",
+    "accroche": "Quatre portes d'entrée vers les cultures du continent"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Promotion des Valeurs Africaines",
+      "description": "Valorisation du patrimoine culturel africain et afro-descendant"
+    },
+    "expertise": {
+      "titre": "Expertise de la Diaspora",
+      "description": "Mise en valeur des compétences et talents de la diaspora africaine"
+    },
+    "opportunites": {
+      "titre": "Opportunités en Afrique",
+      "description": "Fiches d'informations détaillées sur les opportunités africaines"
+    },
+    "sabbatiques": {
+      "titre": "Échanges Sabbatiques",
+      "description": "Programme d'échanges d'expériences et de formation continue"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Un pont entre les cultures d'Afrique et de sa diaspora",
+    "intro": "Les cultures africaines et afrodescendantes sont d'une richesse immense, mais restent souvent dispersées et peu visibles. {marque} est un espace en ligne qui relie les communautés culturelles du continent, les afrodescendants et la diaspora pour {mission}.",
+    "intro_mission": "promouvoir, transmettre et faire dialoguer nos cultures",
+    "ce_que_vous_pouvez": "Ce que vous pouvez y faire",
+    "valeurs_titre": "Promotion des valeurs",
+    "valeurs_texte": "Découvrez le patrimoine culturel africain et afrodescendant, matériel comme immatériel, et les rendez-vous, centres culturels et produits qui le font vivre.",
+    "expertise_titre": "Expertise de la diaspora",
+    "expertise_texte": "Explorez les compétences et les talents de la diaspora africaine et découvrez ses experts.",
+    "opportunites_titre": "Opportunités en Afrique",
+    "opportunites_texte": "Consultez des fiches d'information détaillées sur les opportunités, secteur par secteur et territoire par territoire.",
+    "echanges_titre": "Échanges Sabbafrica",
+    "echanges_texte": "Proposez ou découvrez des échanges d'expérience et de formation entre la diaspora et les organisations d'Afrique.",
+    "objectif_titre": "Notre objectif",
+    "objectif_texte": "Renforcer l'identité africaine et afrodescendante, et nourrir le dialogue interculturel et la compréhension mutuelle entre nos communautés."
+  }
+}

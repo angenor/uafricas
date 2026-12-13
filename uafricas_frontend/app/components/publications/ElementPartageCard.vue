@@ -25,7 +25,7 @@
         <div class="min-w-0">
           <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-af-atone"> a partagé {{ meta.article }}</span>
+            <span class="text-af-atone"> {{ $t('publications.partage.a_partage', { objet: $t(meta.article) }) }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -33,18 +33,18 @@
           </p>
         </div>
         <span
-          class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
+          class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
           :class="meta.badge"
         >
           <font-awesome-icon :icon="meta.icone" class="text-[10px]" />
-          {{ meta.label }}
+          {{ $t(meta.label) }}
         </span>
       </div>
 
       <!-- Légende -->
       <p
         v-if="partage.legende"
-        class="text-af-corps text-sm leading-relaxed mb-4 italic border-l-4 pl-3"
+        class="text-af-corps text-sm leading-relaxed mb-4 italic border-s-4 ps-3"
         :class="meta.legende"
       >
         « {{ partage.legende }} »
@@ -83,9 +83,9 @@
         </div>
 
         <div class="flex items-center justify-between gap-2 px-4 py-3 bg-af-fond">
-          <span class="text-xs text-af-atone">{{ meta.legende_pied }}</span>
+          <span class="text-xs text-af-atone">{{ $t(meta.legende_pied) }}</span>
           <span class="flex items-center gap-1.5 text-xs font-semibold group-hover:gap-2.5 transition-all" :class="meta.lien">
-            Découvrir
+            {{ $t('publications.partage.decouvrir') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>
         </div>
@@ -102,6 +102,8 @@ const props = defineProps<{
 }>()
 
 const { resoudreUrlImage } = useOpportuniteAfrique()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 
 interface MetaType {
   label: string
@@ -121,35 +123,35 @@ interface MetaType {
 
 const METAS: Record<TypeObjetElement, MetaType> = {
   secteur_developpement: {
-    label: 'Secteur', article: "un secteur d'opportunité", segment: 'secteurs',
+    label: 'publications.element.secteur.label', article: 'publications.element.secteur.article', segment: 'secteurs',
     icone: ['fas', 'briefcase'], bande: 'bg-custom-green',
     badge: 'bg-af-vert/10 text-custom-green', ring: 'ring-custom-green/20',
     avatar: 'bg-custom-green', fond: 'bg-custom-green',
-    legende: 'border-custom-green/40', legende_pied: "Secteur d'opportunité",
+    legende: 'border-custom-green/40', legende_pied: 'publications.element.secteur.pied',
     hoverBorder: 'hover:border-custom-green/40', lien: 'text-custom-green',
   },
   recette_culinaire: {
-    label: 'Recette', article: 'une recette', segment: 'recettes',
+    label: 'publications.element.recette.label', article: 'publications.element.recette.article', segment: 'recettes',
     icone: ['fas', 'utensils'], bande: 'bg-af-or',
     badge: 'bg-af-or/15 text-af-chocolat', ring: 'ring-af-or/20',
     avatar: 'bg-af-or', fond: 'bg-af-or',
-    legende: 'border-af-or/40', legende_pied: 'Recette culinaire',
+    legende: 'border-af-or/40', legende_pied: 'publications.element.recette.pied',
     hoverBorder: 'hover:border-af-or/40', lien: 'text-af-chocolat',
   },
   site_touristique: {
-    label: 'Site', article: 'un site touristique', segment: 'sites',
+    label: 'publications.element.site.label', article: 'publications.element.site.article', segment: 'sites',
     icone: ['fas', 'location-dot'], bande: 'bg-custom-chocolat',
     badge: 'bg-af-or/15 text-custom-chocolat', ring: 'ring-custom-chocolat/20',
     avatar: 'bg-custom-chocolat', fond: 'bg-custom-chocolat',
-    legende: 'border-custom-chocolat/40', legende_pied: 'Site touristique',
+    legende: 'border-custom-chocolat/40', legende_pied: 'publications.element.site.pied',
     hoverBorder: 'hover:border-custom-chocolat/40', lien: 'text-custom-chocolat',
   },
   personnalite_connue: {
-    label: 'Personnalité', article: 'une personnalité', segment: 'personnalites',
+    label: 'publications.element.personnalite.label', article: 'publications.element.personnalite.article', segment: 'personnalites',
     icone: ['fas', 'user'], bande: 'bg-af-indigo',
     badge: 'bg-af-indigo/10 text-af-indigo', ring: 'ring-af-indigo/20',
     avatar: 'bg-af-indigo', fond: 'bg-af-indigo',
-    legende: 'border-af-indigo/40', legende_pied: 'Personnalité connue',
+    legende: 'border-af-indigo/40', legende_pied: 'publications.element.personnalite.pied',
     hoverBorder: 'hover:border-af-indigo/40', lien: 'text-af-indigo',
   },
 }
@@ -163,7 +165,7 @@ const photoAuteur = computed(() => resoudreUrlImage(props.partage.auteur.photo_u
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initiales = computed(() => {
@@ -172,8 +174,6 @@ const initiales = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-    new Date(props.partage.created_at),
-  ),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>

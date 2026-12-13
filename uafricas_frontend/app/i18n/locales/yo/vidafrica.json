@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Kí ni Vidafrica ?",
+    "description": "Vidafrica ń gbé orin, fídíò orin àti fíìmù Áfíríkà ga, àti ní pàtàkì àwọn èdè tí a fi ṣẹ̀dá wọn.",
+    "filtres": "Àwọn àṣẹ́",
+    "langues": "Àwọn èdè",
+    "pagination": "Ìpín ojú-ìwé àwọn fídíò",
+    "recherche_placeholder": "Àkọlé, olórin, fíìmù…",
+    "titre_page": "Vidafrica : àwọn fídíò pẹ̀lú àkọlé ìsàlẹ̀ ní àwọn èdè Áfíríkà {'|'} AfricanS",
+    "total": "Kò sí fídíò | Fídíò {n} | Àwọn fídíò {n}",
+    "toutes_langues": "Gbogbo èdè",
+    "vide": "Kò sí fídíò kankan lọ́wọ́lọ́wọ́",
+    "vide_recherche": "Kò sí fídíò tó bá ìwádìí yín mu"
+  },
+  "capture": {
+    "avancer_avant_couper": "Ẹ jẹ́ kí fídíò náà lọ síwájú díẹ̀ kí ẹ tó gé àkọlé ìsàlẹ̀ náà.",
+    "echec_enregistrement": "Ìfipamọ́ kùnà, ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "ici": "Fi àkọlé ìsàlẹ̀ síbí",
+    "jusqu_a_la_fin": "Fi àkọlé ìsàlẹ̀ títí dé òpin",
+    "passer": "Fò ó (òfo)",
+    "passer_titre": "Kò sí ìjíròrò níbí : lọ síwájú láìṣẹ̀dá àkọlé ìsàlẹ̀",
+    "piste_requise": "Ẹ yan tàbí ẹ ṣẹ̀dá ìlà àkọlé tó ṣeé ṣàtúnṣe ní ìsàlẹ̀ láti bẹ̀rẹ̀ àkọlé ìsàlẹ̀ ní tààrà.",
+    "raccourci_couper": "{espace} láti gé",
+    "raccourcis_saisie": "{entree} fọwọ́sí · {echap} fagilé",
+    "reecouter": "Tún gbọ́",
+    "reecouter_titre": "Dá ìṣeré padà sí àmì tó kẹ́yìn",
+    "saisie_placeholder": "Ẹ kọ àkọlé ìsàlẹ̀ apá tó ti kọjá…",
+    "secondes": "{n} s",
+    "titre": "Bí fídíò ṣe ń lọ",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Fọwọ́sí & tẹ̀síwájú"
+  },
+  "contribuer": {
+    "aide_direct": "Ẹ ṣí fídíò náà, ẹ jẹ́ kí ó máa lọ, lẹ́yìn náà ẹ gé e láti fi àkọlé ìsàlẹ̀ sí apá kọ̀ọ̀kan; àkókò náà ni a ń mú fúnra rẹ̀.",
+    "aide_karaoke": "Ọ̀nà tààrà ń ṣẹ̀dá àkọlé ìsàlẹ̀ fún apá kọ̀ọ̀kan. Fún ipa karaoke ọ̀rọ̀ sí ọ̀rọ̀, ẹ ṣàtúnṣe rẹ̀ lẹ́yìn náà nípasẹ̀ « Kíkọ fúnra ẹni ».",
+    "aide_manuel": "Ẹ kọ apá kọ̀ọ̀kan pẹ̀lú àkókò ìbẹ̀rẹ̀/ìparí rẹ̀, lẹ́yìn náà ẹ sàmì àkókò ọ̀rọ̀ sí ọ̀rọ̀.",
+    "ajouter_langue": "Fi èdè kan kún",
+    "astuce": "Ìmọ̀ràn : ẹ gbé fídíò náà sí ibi tó tọ́, lẹ́yìn náà ẹ tẹ {icone} láti mú àkókò náà (ní mílísíkọ́ǹdì).",
+    "aucun_segment": "Kò sí apá kankan lọ́wọ́lọ́wọ́.",
+    "aucune_piste": "Ẹ kò tíì ṣe ìdásí ìlà àkọlé kankan fún fídíò yìí.",
+    "capturer_position": "Mú ipò lọ́wọ́lọ́wọ́ ti fídíò náà",
+    "choisir_langue": "Yan èdè kan…",
+    "confirmer_suppression_piste": "Pa ìlà àkọlé ìsàlẹ̀ yìí rẹ́?",
+    "confirmer_suppression_segment": "Pa apá yìí rẹ́?",
+    "confirmer_suppression_timings": "Pa àkókò ọ̀rọ̀ ti apá yìí rẹ́?",
+    "debut_ms": "Ìbẹ̀rẹ̀ (ms)",
+    "erreurs": {
+      "chargement": "Àṣìṣe nígbà gbígbé wọlé",
+      "chevauchement_autre": "Apá yìí kọjá sínú apá mìíràn.",
+      "chevauchement_existant": "Apá yìí kọjá sínú apá kan tó ti wà.",
+      "debut_fin": "Ìbẹ̀rẹ̀ gbọ́dọ̀ kéré ju ìparí lọ",
+      "generique": "Àṣìṣe",
+      "rafraichissement": "Àṣìṣe nígbà ìsọdọ̀tun"
+    },
+    "etats": {
+      "en_attente": "Ń dúró de ìfọwọ́sí",
+      "masque": "A ti fi pamọ́",
+      "publie": "Ti tẹ̀ jáde"
+    },
+    "fin_ms": "Ìparí (ms)",
+    "intro": "A ó tẹ ìlà àkọlé yín jáde lẹ́yìn tí alábòójútó kan bá fọwọ́sí i ; nígbà tí a bá ti tẹ̀ ẹ́ jáde, ẹ ṣì lè ṣàtúnṣe rẹ̀ : àwọn àtúnṣe yín yóò bẹ̀rẹ̀ iṣẹ́ lẹ́sẹ̀kẹsẹ̀.",
+    "marquer_timings": "Sàmì àwọn àkókò",
+    "marquer_titre": "Sàmì àwọn àkókò ọ̀rọ̀ sí ọ̀rọ̀",
+    "nouveau_segment": "Apá tuntun",
+    "pas_de_timings": "Kò sí àkókò ọ̀rọ̀, ẹ tẹ {icone} láti sàmì wọn",
+    "piste_gelee": "Ìlà àkọlé yìí ti di {etat} : kò ṣeé ṣàtúnṣe mọ́.",
+    "remarquer": "Tún sàmì",
+    "saisie_manuelle": "Kíkọ fúnra ẹni",
+    "segments": "Apá {n} | Apá {n} | Àwọn apá {n}",
+    "segments_de": "Àwọn apá, {langue}",
+    "supprimer_piste": "Pa ìlà àkọlé rẹ́",
+    "supprimer_timings": "Pa àwọn àkókò rẹ́",
+    "texte_placeholder": "Àpẹẹrẹ : Ẹ káàbọ̀ sí fíìmù àkọsílẹ̀ yìí",
+    "texte_segment": "Ọ̀rọ̀ apá náà",
+    "titre": "Ṣe ìdásí àkọlé ìsàlẹ̀"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Ẹ fèsì sí àwọn fídíò, kí ẹ sì pín àwọn tí ẹ fẹ́ràn jù pẹ̀lú àwùjọ yín.",
+        "titre": "Fẹ́ràn & pín"
+      },
+      "decouvrir": {
+        "texte": "Ẹ ṣàwárí àwọn fídíò ní àwọn èdè Áfíríkà àti ti ìran Áfíríkà, pẹ̀lú àkọlé ìsàlẹ̀ ọ̀rọ̀ sí ọ̀rọ̀.",
+        "titre": "Ṣàwárí àwọn iṣẹ́ ọnà"
+      },
+      "traduire": {
+        "texte": "Ẹ jọ fi àkọlé ìsàlẹ̀ sí orin, fíìmù àti fíìmù àkọsílẹ̀ kí wọ́n lè wà ní àwọn èdè mìíràn.",
+        "titre": "Túmọ̀ & fi àkọlé ìsàlẹ̀"
+      }
+    },
+    "intro": "{marque} ń gbé orin, fídíò orin àti fíìmù Áfíríkà ga, àti ní pàtàkì àwọn èdè tí a fi ṣẹ̀dá wọn. Nípasẹ̀ àkọlé ìsàlẹ̀ àti ìtúmọ̀ tí a {a_plusieurs}, àwọn iṣẹ́ ọnà wọ̀nyí di ti gbogbo ènìyàn, ogún iṣẹ́ ọnà wa sì ń rìn kọjá ààlà rẹ̀.",
+    "intro_a_plusieurs": "jọ ṣe papọ̀",
+    "objectif_texte": "Láti mú àwọn èdè Áfíríkà tàn kálẹ̀, láti mú òye láàárín àwọn àṣà lágbára síi, àti láti gbé àwọn iṣẹ́ ohùn-àti-àwòrán ti ilẹ̀ ńlá náà àti àwọn ọmọ rẹ̀ ní òkèèrè lárugẹ.",
+    "objectif_titre": "Àfojúsùn wa",
+    "outils": {
+      "lecteur": "Ẹ̀rọ ìṣeré fídíò inú ojú-ìwé",
+      "reactions": "Àwọn ìfèsì & ìpínpín",
+      "sous_titrage": "Àkọlé ìsàlẹ̀ àjùmọ̀ṣe"
+    },
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "que_faire": "Ohun tí ẹ lè ṣe níbí",
+    "sous_titre": "Àwọn iṣẹ́ ọnà Áfíríkà, ní gbogbo èdè wa"
+  },
+  "erreurs": {
+    "authentification_requise": "Ìjẹ́rìísí ìdánimọ̀ jẹ́ dandan"
+  },
+  "fil": {
+    "partage_quand": "A pín in {quand}"
+  },
+  "langues": {
+    "amharique": "Èdè Amharic",
+    "anglais": "Gẹ̀ẹ́sì",
+    "arabe": "Lárúbáwá",
+    "bambara": "Èdè Bambara",
+    "espagnol": "Sípáníìṣì",
+    "francais": "Faransé",
+    "haoussa": "Hausa",
+    "lingala": "Èdè Lingala",
+    "mandarin": "Èdè Mandarin",
+    "peul": "Fúlàní",
+    "portugais": "Potogí",
+    "swahili": "Swahili",
+    "wolof": "Èdè Wolof",
+    "yoruba": "Yorùbá",
+    "zoulou": "Èdè Zulu"
+  },
+  "lecteur": {
+    "couper_son": "Pa ohùn",
+    "lecture": "Ṣeré",
+    "pause": "Dá dúró",
+    "plein_ecran": "Ojú-ìbòjú kíkún",
+    "progression": "Ìlà ìtẹ̀síwájú fídíò",
+    "quitter_plein_ecran": "Kúrò ní ojú-ìbòjú kíkún",
+    "reactiver_son": "Dá ohùn padà"
+  },
+  "marquage": {
+    "consigne": "Ẹ tẹ {touche} tàbí ẹ tẹ bọ́tìnnì náà láti sàmì",
+    "demarrer": "Bẹ̀rẹ̀",
+    "enregistrer": "Fipamọ́ àwọn àkókò",
+    "espace": "Space",
+    "marquer": "Sàmì « {mot} »",
+    "recommencer": "Tún bẹ̀rẹ̀",
+    "termine": "A ti sàmì gbogbo ọ̀rọ̀ !"
+  },
+  "partage": {
+    "echec": "Ìpínpín kùnà.",
+    "erreur": "Àṣìṣe nígbà ìpínpín.",
+    "texte_partage": "Ẹ ṣàwárí {titre} lórí AfricanS",
+    "titre": "Pín fídíò yìí",
+    "vous_partagez": "Ẹ ń pín {titre}."
+  },
+  "presentation": {
+    "compris": "Ó yé mi",
+    "sous_titre": "Àwọn fídíò yín, ní gbogbo èdè wa"
+  },
+  "proposer": {
+    "ajouter_territoire": "Fi agbègbè kan kún…",
+    "auteur_reel": "Òǹkọ̀wé gidi",
+    "auteur_reel_placeholder": "Orúkọ òǹkọ̀wé gidi orin náà (tí ó bá yẹ)",
+    "autre_langue": "Òmíràn (ẹ ṣàlàyé)…",
+    "decharge": "Èmi kọ́ ni òǹkọ̀wé orin yìí, n kò sì béèrè ẹ̀tọ́ kankan lórí rẹ̀.",
+    "description_placeholder": "Ẹ ṣàpèjúwe fídíò náà ní ṣókí (Àṣàyàn)",
+    "erreurs": {
+      "decharge_requise": "Ẹ gbọ́dọ̀ gba ìkéde ìyọ̀ǹda ẹ̀tọ́ náà.",
+      "envoi": "Àṣìṣe nígbà fífi fídíò náà ránṣẹ́.",
+      "format_video": "Ìrísí fídíò kò tọ́. Àwọn ìrísí tí a gbà : MP4, WebM.",
+      "format_vignette": "Ìrísí àwòrán kékeré kò tọ́. Àwọn ìrísí tí a gbà : JPG, PNG, WebP.",
+      "langue_requise": "Ẹ jọ̀wọ́ ẹ sọ èdè àkọ́kọ́ ti fídíò náà.",
+      "taille_video": "Fáìlì fídíò náà ju ààlà 500 MB lọ.",
+      "taille_vignette": "Àwòrán kékeré náà ju ààlà 5 MB lọ.",
+      "titre_requis": "Àkọlé jẹ́ dandan.",
+      "video_requise": "Fáìlì fídíò jẹ́ dandan."
+    },
+    "fichier_video": "Fáìlì fídíò",
+    "fichier_video_aide": "MP4 tàbí WebM, 500 MB ló pọ̀ jù.",
+    "langue_aide": "Èdè tí a sọ tàbí tí a kọ lórin nínú fídíò náà.",
+    "langue_initiale": "Èdè àkọ́kọ́ ti fídíò náà",
+    "preciser_langue": "Ẹ sọ èdè fídíò náà",
+    "selectionner_langue": "Yan èdè náà…",
+    "succes_texte": "A ti fi fídíò yín ránṣẹ́, a ó sì tẹ̀ ẹ́ jáde lẹ́yìn tí alábòójútó kan bá fọwọ́sí i.",
+    "succes_titre": "A ti fi fídíò ránṣẹ́ !",
+    "territoires": "Àwọn agbègbè",
+    "titre": "Dábàá fídíò kan",
+    "titre_placeholder": "Àkọlé fídíò náà",
+    "vignette": "Àwòrán kékeré",
+    "vignette_aide": "JPG, PNG tàbí WebP, 5 MB ló pọ̀ jù (Àṣàyàn)."
+  },
+  "reactions": {
+    "connectez_vous": "Ẹ wọlé",
+    "connexion_requise": "{lien} láti fẹ́ràn tàbí pín fídíò yìí.",
+    "je_n_aime_pas": "Mi ò fẹ́ràn rẹ̀"
+  },
+  "video": {
+    "ajoutee_le": "A fi kún un ní",
+    "aucun_enregistre": "Kò sí àkọlé ìsàlẹ̀ tí a fipamọ́ ní èdè yìí.",
+    "aucun_sous_titre": "Kò sí àkọlé ìsàlẹ̀ kankan lọ́wọ́lọ́wọ́.",
+    "auteur": "Òǹkọ̀wé",
+    "catalogue": "Àkójọ Vidafrica",
+    "connexion_requise": "{lien} láti dábàá fídíò tàbí ṣe ìdásí àkọlé ìsàlẹ̀.",
+    "erreur_chargement": "Àṣìṣe nígbà gbígbé fídíò náà wọlé",
+    "fermer_atelier": "Pa ibi iṣẹ́ dé",
+    "indisponible": "Fídíò kò sí.",
+    "informations": "Ìsọfúnni",
+    "introuvable": "A kò rí fídíò náà",
+    "langue_video": "Èdè fídíò náà",
+    "mention_auteur": "Àkọlé ìsàlẹ̀ tí {auteur} dábàá. Pẹpẹ náà kò ní ẹ̀bi fún ìpéye ìtúmọ̀ náà.",
+    "mention_auteur_langue": "Àkọlé ìsàlẹ̀ ní {langue} tí {auteur} dábàá. Pẹpẹ náà kò ní ẹ̀bi fún ìpéye ìtúmọ̀ náà.",
+    "mention_courtoisie": "Àkọlé ìsàlẹ̀ yìí jẹ́ iṣẹ́ inúrere, kì í ṣe iṣẹ́ akọ́ṣẹ́mọṣẹ́ rárá.",
+    "mention_droits": "Olùdásí náà kéde pé òun kọ́ ni òǹkọ̀wé iṣẹ́ ọnà yìí, òun kò sì béèrè ẹ̀tọ́ kankan lórí rẹ̀.",
+    "nombre_langues": "Èdè {n} | Èdè {n} | Àwọn èdè {n}",
+    "proposer_sous_titre": "Dábàá àkọlé ìsàlẹ̀",
+    "proposer_sous_titre_long": "Ṣé ẹ mọ èdè fídíò yìí ? Ẹ dábàá àkọlé ìsàlẹ̀",
+    "retour_catalogue": "Padà sí àkójọ",
+    "sous_titres": "Àwọn àkọlé ìsàlẹ̀",
+    "sous_titres_enregistres": "Àwọn àkọlé ìsàlẹ̀ tí a fipamọ́"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Inona no atao hoe Vidafrica?",
+    "description": "Vidafrica dia manome voninahitra ny mozika, ny horonan-tsary mozika ary ny sarimihetsika afrikana, indrindra ireo fiteny namoronana azy.",
+    "filtres": "Sivana",
+    "langues": "Fiteny",
+    "pagination": "Fizarana pejin'ny horonan-tsary",
+    "recherche_placeholder": "Lohateny, mpanakanto, sarimihetsika…",
+    "titre_page": "Vidafrica: horonan-tsary misy dika an-tsoratra amin'ny fiteny afrikana {'|'} AfricanS",
+    "total": "Tsy misy horonan-tsary | {n} horonan-tsary | {n} horonan-tsary",
+    "toutes_langues": "Ny fiteny rehetra",
+    "vide": "Mbola tsy misy horonan-tsary",
+    "vide_recherche": "Tsy misy horonan-tsary mifanaraka amin'ny fikarohanao"
+  },
+  "capture": {
+    "avancer_avant_couper": "Avelao handroso kely ny horonan-tsary alohan'ny hanapahana ny dika an-tsoratra.",
+    "echec_enregistrement": "Tsy nahomby ny fitahirizana, andramo indray.",
+    "ici": "Hanao dika an-tsoratra eto",
+    "jusqu_a_la_fin": "Hanao dika an-tsoratra hatramin'ny farany",
+    "passer": "Handingana (fotsy)",
+    "passer_titre": "Tsy misy resaka eto: mandrosoa tsy mamorona dika an-tsoratra",
+    "piste_requise": "Fidio na amorony etsy ambany ny lalana azo ovaina mba hanombohana ny dika an-tsoratra mivantana.",
+    "raccourci_couper": "{espace} hanapahana",
+    "raccourcis_saisie": "{entree} hanamarina · {echap} hanafoana",
+    "reecouter": "Hihaino indray",
+    "reecouter_titre": "Haverina amin'ny marika farany ny famakiana",
+    "saisie_placeholder": "Soraty ny dika an-tsoratry ny ampahany vita…",
+    "secondes": "{n} s",
+    "titre": "Mandritra ny famakiana",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "Hanamarina sy hanohy"
+  },
+  "contribuer": {
+    "aide_direct": "Alefaso ny horonan-tsary, avelao handeha ary tapaho mba hanaovana dika an-tsoratra ho an'ny ampahany tsirairay; raisina ho azy ny fotoana.",
+    "aide_karaoke": "Ny fomba mivantana dia mamorona dika an-tsoratra isaky ny ampahany. Ho an'ny karaoke isaky ny teny, hamafiso avy eo amin'ny «Fampidirana tanana».",
+    "aide_manuel": "Ampidiro ny ampahany tsirairay miaraka amin'ny fotoana fiandohany sy fiafarany, avy eo mariho ny fotoana isaky ny teny.",
+    "ajouter_langue": "Hanampy fiteny",
+    "astuce": "Torohevitra: apetraho amin'ny toerana mety ny horonan-tsary dia tsindrio {icone} mba handraisana ny fotoana (milisegondra).",
+    "aucun_segment": "Mbola tsy misy ampahany.",
+    "aucune_piste": "Mbola tsy nandray anjara tamin'ny lalana ho an'ity horonan-tsary ity ianao.",
+    "capturer_position": "Handray ny toerana misy ny horonan-tsary ankehitriny",
+    "choisir_langue": "Hifidy fiteny…",
+    "confirmer_suppression_piste": "Hamafa ity lalana dika an-tsoratra ity?",
+    "confirmer_suppression_segment": "Hamafa ity ampahany ity?",
+    "confirmer_suppression_timings": "Hamafa ny fotoana isaky ny teny amin'ity ampahany ity?",
+    "debut_ms": "Fiandohana (ms)",
+    "erreurs": {
+      "chargement": "Hadisoana teo am-pakana",
+      "chevauchement_autre": "Mifanindry amin'ny ampahany hafa ity ampahany ity.",
+      "chevauchement_existant": "Mifanindry amin'ny ampahany efa misy ity ampahany ity.",
+      "debut_fin": "Tsy maintsy alohan'ny fiafarana ny fiandohana",
+      "generique": "Hadisoana",
+      "rafraichissement": "Hadisoana teo am-panavaozana"
+    },
+    "etats": {
+      "en_attente": "Miandry fanamarinana",
+      "masque": "Nafenina",
+      "publie": "Navoaka"
+    },
+    "fin_ms": "Fiafarana (ms)",
+    "intro": "Havoaka ny lalanao rehefa voamarin'ny mpitantana; rehefa navoaka, mbola azonao ahitsy foana izy: raisina avy hatrany ny fanovanao.",
+    "marquer_timings": "Hanamarika ny fotoana",
+    "marquer_titre": "Hanamarika ny fotoana isaky ny teny",
+    "nouveau_segment": "Ampahany vaovao",
+    "pas_de_timings": "Tsy misy fotoana isaky ny teny, tsindrio {icone} mba hanamarihana azy",
+    "piste_gelee": "Ity lalana ity dia {etat}: tsy azo ovaina intsony.",
+    "remarquer": "Hanamarika indray",
+    "saisie_manuelle": "Fampidirana tanana",
+    "segments": "{n} ampahany | {n} ampahany | {n} ampahany",
+    "segments_de": "Ampahany, {langue}",
+    "supprimer_piste": "Hamafa ny lalana",
+    "supprimer_timings": "Hamafa ny fotoana",
+    "texte_placeholder": "Ohatra: Tongasoa amin'ity fanadihadiana an-tsary ity",
+    "texte_segment": "Lahatsoratry ny ampahany",
+    "titre": "Handray anjara amin'ny dika an-tsoratra"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "Aneho hevitra amin'ireo horonan-tsary ary zarao amin'ny vondrom-piarahamoninao izay tianao indrindra.",
+        "titre": "Hitia sy hizara"
+      },
+      "decouvrir": {
+        "texte": "Jereo ireo horonan-tsary amin'ny fiteny afrikana sy taranaka afrikana, misy dika an-tsoratra isaky ny teny.",
+        "titre": "Hahita asa kanto"
+      },
+      "traduire": {
+        "texte": "Miaraha manao dika an-tsoratra ho an'ny hira, sarimihetsika ary fanadihadiana an-tsary mba ho azo idirana amin'ny fiteny hafa.",
+        "titre": "Handika sy hanao dika an-tsoratra"
+      }
+    },
+    "intro": "{marque} dia manome voninahitra ny mozika, ny horonan-tsary mozika ary ny sarimihetsika afrikana, indrindra ireo fiteny namoronana azy. Noho ny dika an-tsoratra sy ny fandikana {a_plusieurs}, lasa azon'ny rehetra idirana ireo asa kanto ireo ary mandeha lavitra mihoatra ny sisintaniny ny lova ara-javakantontsika.",
+    "intro_a_plusieurs": "atao miaraka",
+    "objectif_texte": "Hampamirapiratra ny fiteny afrikana, hanamafy ny fifankahazoana eo amin'ny kolontsaina, ary hampiroborobo ny asa kanto ara-peo sy ara-tsary avy amin'ny kaontinanta sy ny diaspora.",
+    "objectif_titre": "Ny tanjonay",
+    "outils": {
+      "lecteur": "Mpamaky horonan-tsary tafiditra",
+      "reactions": "Fihetseham-po sy fizarana",
+      "sous_titrage": "Dika an-tsoratra iarahana"
+    },
+    "outils_titre": "Ireo fitaovana omena anao",
+    "que_faire": "Izay azonao atao eto",
+    "sous_titre": "Ireo asa kanto afrikana, azo idirana amin'ny fiteninay rehetra"
+  },
+  "erreurs": {
+    "authentification_requise": "Ilaina ny fanamarinana ny maha-izy anao"
+  },
+  "fil": {
+    "partage_quand": "Nozaraina {quand}"
+  },
+  "langues": {
+    "amharique": "Amharika",
+    "anglais": "Anglisy",
+    "arabe": "Arabo",
+    "bambara": "Bambara",
+    "espagnol": "Espaniola",
+    "francais": "Frantsay",
+    "haoussa": "Haosa",
+    "lingala": "Lingala",
+    "mandarin": "Mandarina",
+    "peul": "Folany",
+    "portugais": "Portiogey",
+    "swahili": "Soahily",
+    "wolof": "Wolof",
+    "yoruba": "Yoroba",
+    "zoulou": "Zolo"
+  },
+  "lecteur": {
+    "couper_son": "Hanala ny feo",
+    "lecture": "Hamaky",
+    "pause": "Hiato",
+    "plein_ecran": "Efijery feno",
+    "progression": "Tsipika fandrosoan'ny horonan-tsary",
+    "quitter_plein_ecran": "Hiala amin'ny efijery feno",
+    "reactiver_son": "Haverina ny feo"
+  },
+  "marquage": {
+    "consigne": "Tsindrio {touche} na ny bokotra mba hanamarihana",
+    "demarrer": "Hanomboka",
+    "enregistrer": "Hitahiry ny fotoana",
+    "espace": "Space",
+    "marquer": "Hanamarika «{mot}»",
+    "recommencer": "Hanomboka indray",
+    "termine": "Voamarika daholo ny teny rehetra!"
+  },
+  "partage": {
+    "echec": "Tsy nahomby ny fizarana.",
+    "erreur": "Nisy hadisoana nandritra ny fizarana.",
+    "texte_partage": "Jereo {titre} ao amin'ny AfricanS",
+    "titre": "Hizara ity horonan-tsary ity",
+    "vous_partagez": "Mizara {titre} ianao."
+  },
+  "presentation": {
+    "compris": "Azoko",
+    "sous_titre": "Ny horonan-tsarinao, amin'ny fiteninay rehetra"
+  },
+  "proposer": {
+    "ajouter_territoire": "Hanampy faritra…",
+    "auteur_reel": "Tena mpanoratra",
+    "auteur_reel_placeholder": "Anaran'ny tena mpanoratra ny hira (raha ilaina)",
+    "autre_langue": "Hafa (lazao mazava)…",
+    "decharge": "Tsy izaho no mpanoratra ity hira ity ary tsy mitaky zo na inona na inona momba izany aho.",
+    "description_placeholder": "Farito fohifohy ny horonan-tsary (tsy voatery)",
+    "erreurs": {
+      "decharge_requise": "Tsy maintsy manaiky ny fanambarana fialana amin'ny zo ianao.",
+      "envoi": "Nisy hadisoana nandritra ny fandefasana ny horonan-tsary.",
+      "format_video": "Endrika horonan-tsary tsy manan-kery. Endrika ekena: MP4, WebM.",
+      "format_vignette": "Endrika sary kely tsy manan-kery. Endrika ekena: JPG, PNG, WebP.",
+      "langue_requise": "Azafady, lazao mazava ny fiteny voalohany ampiasain'ny horonan-tsary.",
+      "taille_video": "Mihoatra ny fetra 500 Mo ny rakitra horonan-tsary.",
+      "taille_vignette": "Mihoatra ny fetra 5 Mo ny sary kely.",
+      "titre_requis": "Ilaina ny lohateny.",
+      "video_requise": "Ilaina ny rakitra horonan-tsary."
+    },
+    "fichier_video": "Rakitra horonan-tsary",
+    "fichier_video_aide": "MP4 na WebM, 500 Mo farafahabetsany.",
+    "langue_aide": "Fiteny ampiasaina amin'ny resaka na ny hira ao amin'ny horonan-tsary.",
+    "langue_initiale": "Fiteny voalohany ampiasain'ny horonan-tsary",
+    "preciser_langue": "Lazao mazava ny fitenin'ny horonan-tsary",
+    "selectionner_langue": "Hifidy ny fiteny…",
+    "succes_texte": "Natolotra ny horonan-tsarinao ary havoaka rehefa voamarin'ny mpitantana.",
+    "succes_titre": "Lasa ny horonan-tsary!",
+    "territoires": "Faritra",
+    "titre": "Hanolotra horonan-tsary",
+    "titre_placeholder": "Lohatenin'ny horonan-tsary",
+    "vignette": "Sary kely",
+    "vignette_aide": "JPG, PNG na WebP, 5 Mo farafahabetsany (tsy voatery)."
+  },
+  "reactions": {
+    "connectez_vous": "Midira",
+    "connexion_requise": "{lien} mba hitiavana na hizarana ity horonan-tsary ity.",
+    "je_n_aime_pas": "Tsy tiako"
+  },
+  "video": {
+    "ajoutee_le": "Nampiana ny",
+    "aucun_enregistre": "Tsy misy dika an-tsoratra voatahiry amin'ity fiteny ity.",
+    "aucun_sous_titre": "Mbola tsy misy dika an-tsoratra azo ampiasaina.",
+    "auteur": "Mpanoratra",
+    "catalogue": "Katalaogin'ny Vidafrica",
+    "connexion_requise": "{lien} mba hanolorana horonan-tsary na handraisana anjara amin'ny dika an-tsoratra.",
+    "erreur_chargement": "Nisy hadisoana nandritra ny fakana ny horonan-tsary",
+    "fermer_atelier": "Hanidy ny atrikasa",
+    "indisponible": "Tsy azo jerena ny horonan-tsary.",
+    "informations": "Fampahalalana",
+    "introuvable": "Tsy hita ny horonan-tsary",
+    "langue_video": "Fitenin'ny horonan-tsary",
+    "mention_auteur": "Dika an-tsoratra natolotr'i {auteur}. Tsy tompon'andraikitra amin'ny fahamarinan'ny fandikana ny sehatra.",
+    "mention_auteur_langue": "Dika an-tsoratra amin'ny {langue} natolotr'i {auteur}. Tsy tompon'andraikitra amin'ny fahamarinan'ny fandikana ny sehatra.",
+    "mention_courtoisie": "Fanomezana an-tsitrapo ny dika an-tsoratra natao ary tsy asa matihanina mihitsy.",
+    "mention_droits": "Manambara ny mpandray anjara fa tsy izy no mpanoratra ity asa kanto ity ary tsy mitaky zo na inona na inona momba izany.",
+    "nombre_langues": "{n} fiteny | {n} fiteny | {n} fiteny",
+    "proposer_sous_titre": "Hanolotra dika an-tsoratra",
+    "proposer_sous_titre_long": "Fantatrao ve ny fitenin'ity horonan-tsary ity? Atolory dika an-tsoratra",
+    "retour_catalogue": "Hiverina amin'ny katalaogy",
+    "sous_titres": "Dika an-tsoratra",
+    "sous_titres_enregistres": "Dika an-tsoratra voatahiry"
+  }
+}

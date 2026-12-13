@@ -1,8 +1,8 @@
 <template>
-  <div class="flex flex-col gap-2">
+  <div class="flex flex-col gap-2" :class="libelleDiscret && 'max-xl:gap-0'">
     <!-- Libellé en italique au-dessus du champ : c'est le seul emploi de
          l'italique dans la maquette, avec l'horodatage des publications. -->
-    <label :for="id" class="text-[14px]/[1.4] text-af-atone italic">
+    <label :for="id" class="text-[14px]/[1.4] text-af-atone italic" :class="libelleDiscret && 'max-xl:sr-only'">
       {{ libelle }}
       <!-- L'astérisque est la SEULE marque du caractère obligatoire : sans
            elle, `required` ne se voit qu'au moment du refus de l'envoi. -->
@@ -52,8 +52,8 @@
         :disabled="desactive"
         :autocomplete="autocomplete"
         :maxlength="maxlength"
-        class="h-11 w-full rounded-md border border-af-bordure bg-af-surface pr-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
-        :class="icone ? 'pl-11' : 'pl-4'"
+        class="h-11 w-full rounded-md border border-af-bordure bg-af-surface pe-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
+        :class="icone ? 'ps-11' : 'ps-4'"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
     </div>
@@ -78,6 +78,9 @@ withDefaults(defineProps<{
   maxlength?: number
   /** Hauteur du `textarea`, en lignes. */
   lignes?: number
+  /** Libellé masqué visuellement sous 1280 px (barre de filtres compacte) :
+      la première option du menu doit alors dire seule ce qu'il filtre. */
+  libelleDiscret?: boolean
 }>(), { type: 'text', lignes: 4 })
 
 defineEmits<{ 'update:modelValue': [string] }>()

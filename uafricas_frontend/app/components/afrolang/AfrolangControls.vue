@@ -8,7 +8,7 @@
           ? 'bg-af-encre hover:bg-af-encre text-white'
           : 'bg-af-faux hover:bg-af-faux text-white'"
         :disabled="!connected"
-        :title="microActif ? 'Couper le micro' : 'Activer le micro'"
+        :title="microActif ? $t('afrolang.seance.controles.couper_micro') : $t('afrolang.seance.controles.activer_micro')"
         @click="$emit('toggleMicro')"
       >
         <font-awesome-icon
@@ -24,7 +24,7 @@
           ? 'bg-af-encre hover:bg-af-encre text-white'
           : 'bg-af-faux hover:bg-af-faux text-white'"
         :disabled="!connected"
-        :title="cameraActive ? 'Couper la caméra' : 'Activer la caméra'"
+        :title="cameraActive ? $t('afrolang.seance.controles.couper_camera') : $t('afrolang.seance.controles.activer_camera')"
         @click="$emit('toggleCamera')"
       >
         <font-awesome-icon
@@ -40,7 +40,7 @@
           ? 'bg-af-indigo hover:bg-af-indigo text-white'
           : 'bg-af-encre hover:bg-af-encre text-white'"
         :disabled="!connected"
-        title="Partager l'écran"
+        :title="$t('afrolang.seance.controles.partager_ecran')"
         @click="$emit('toggleEcran')"
       >
         <font-awesome-icon :icon="['fas', 'display']" class="w-5 h-5" />
@@ -53,7 +53,7 @@
           ? 'bg-af-vert hover:bg-af-vert text-white'
           : 'bg-af-encre hover:bg-af-encre text-white'"
         :disabled="!connected"
-        title="Tableau blanc"
+        :title="$t('afrolang.seance.controles.tableau_blanc')"
         @click="$emit('toggleTableauBlanc')"
       >
         <font-awesome-icon :icon="['fas', 'chalkboard-user']" class="w-5 h-5" />
@@ -73,7 +73,7 @@
         @click="$emit('terminer')"
       >
         <font-awesome-icon :icon="['fas', 'circle-check']" class="w-4 h-4" />
-        <span class="hidden sm:inline">Terminer</span>
+        <span class="hidden sm:inline">{{ $t('commun.actions.terminer') }}</span>
       </button>
 
       <!-- Quitter -->
@@ -82,7 +82,7 @@
         @click="$emit('quitter')"
       >
         <font-awesome-icon :icon="['fas', 'right-from-bracket']" class="w-4 h-4" />
-        <span class="hidden sm:inline">Quitter</span>
+        <span class="hidden sm:inline">{{ $t('commun.actions.quitter') }}</span>
       </button>
 
       <!-- Actions supplémentaires (ex : créer ma salle privée) -->

@@ -21,7 +21,7 @@
             v-if="auteur.verifie"
             icon="fa-solid fa-circle-check"
             class="text-af-vert"
-            title="Compte vérifié"
+            :title="$t('coquille.publication.compte_verifie')"
           />
         </p>
         <p v-if="auteur.lieu" class="flex items-center gap-1.5 text-[12px]/[1.4] text-af-atone">
@@ -30,7 +30,7 @@
         </p>
       </div>
 
-      <AfricansEtiquette v-if="categorie" ton="vert" class="ml-auto shrink-0">
+      <AfricansEtiquette v-if="categorie" ton="vert" class="ms-auto shrink-0">
         {{ categorie }}
       </AfricansEtiquette>
     </header>

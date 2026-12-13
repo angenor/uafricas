@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Nabata",
+    "confirmer_refus": "Kwenye ịjụ",
+    "confirmer_retrait": "Wepụ nkwenye gị dịka onye nduzi? A gaghị egosi gị n'ihu ọha ọzọ.",
+    "groupe_ethnique": "Agbụrụ: {nom}",
+    "recommande_par": "{auteur} tụrụ aro gị:",
+    "refus_explication": "Ihe kpatara ya bụghị iwu, {pas_transmis} onye tụrụ aro gị.",
+    "refus_pas_transmis": "a gaghị ezigara ya",
+    "refus_placeholder": "Ihe kpatara ya n'ime (ọ bụghị iwu, ≤ mkpụrụedemede 500)…",
+    "refus_titre": "Jụ aro a",
+    "refuser": "Jụ",
+    "retirer_consentement": "Wepụ nkwenye m",
+    "salle": "Ime ụlọ “{titre}”",
+    "statuts": {
+      "acceptee": "Anabatara: ọha na-ahụ ya",
+      "en_attente": "Na-eche azịza gị",
+      "refusee": "A jụrụ ya",
+      "retiree": "E wepụrụ nkwenye"
+    }
+  },
+  "accueil": {
+    "administrateurs": "enweghị onye nchịkwa | onye nchịkwa {n} | ndị nchịkwa {n}",
+    "aide": "Gịnị bụ Afrolang?",
+    "aucun_cours_prive": "Enweghị klaasị nzuzo n'ime ụlọ a.",
+    "chargement_cours_prives": "Ọ na-ebu klaasị nzuzo…",
+    "code_incorrect": "Koodu ezighi ezi.",
+    "confirmer_suppression_privee": "Hichapụ ime ụlọ nzuzo a kpamkpam? Nnọkọ na-aga ugbu a ga-akwụsị.",
+    "details_salle": "Nkọwa ime ụlọ",
+    "echec_modification": "Ndezi adaghị.",
+    "echec_suppression": "Nhichapụ adaghị.",
+    "erreur_reseau": "Njehie netwọk, biko nwaa ọzọ.",
+    "format_code_invalide": "Ụdị ezighi ezi (mkpụrụedemede 4 ruo 16, mkpụrụedemede/ọnụọgụ/{caracteres}).",
+    "intro": "Mụta asụsụ Afrịka ma ọ bụ nke ụmụ Afrịka nọ n'ofesi site n'ebe dị anya, ma zute ndị na-asụ ya. Ime ụlọ ọ bụla bụ ohere vidiyo kọnfrensị mepere emepe; klaasị nzuzo dị n'ime ya nwere koodu nke onye mepụtara ya na-enye.",
+    "masquer_message": "Zoo ozi a",
+    "meta_description": "Chọpụta ime ụlọ Afrolang: vidiyo kọnfrensị maka ịmụ asụsụ Afrịka. Wolof, Swahili, Lingala na ndị ọzọ.",
+    "moderateurs": "onye nlekọta {n} | onye nlekọta {n} | ndị nlekọta {n}",
+    "navigation_impossible": "Enweghị ike ịga",
+    "nouveau_code": "Koodu nzuzo ọhụrụ",
+    "nouveau_code_aide": "Mkpụrụedemede 4 ruo 16 (mkpụrụedemede, ọnụọgụ ma ọ bụ {caracteres}).",
+    "nouveau_code_placeholder": "koduOhuru!",
+    "ouverture_impossible": "Enweghị ike imepe ime ụlọ nzuzo gị.",
+    "page_precedente": "Peeji gara aga",
+    "page_suivante": "Peeji na-esote",
+    "pagination": "Peeji nke ime ụlọ",
+    "privee_creee": "E mepụtala ime ụlọ nzuzo",
+    "proposer": "Tụọ aro ime ụlọ",
+    "recherche_placeholder": "Ime ụlọ, asụsụ…",
+    "reinitialiser_filtres": "Malite nhọcha ọzọ",
+    "salle_fermee_admin": "Ndị nchịkwa mechiri ime ụlọ a",
+    "stats_cours_prives": "Klaasị nzuzo",
+    "stats_sessions_en_cours": "Nnọkọ na-aga",
+    "titre_page": "Ime ụlọ Afrolang - AfricanS",
+    "trop_tentatives": "Ọnwụnwa karịrị akarị, biko nwaa ọzọ n'ime nkeji ole na ole.",
+    "vide_filtre_texte": "Nwaa asụsụ ọzọ, mpaghara ọzọ, ma ọ bụ malite ọzọ.",
+    "vide_filtre_titre": "Enweghị ime ụlọ dabara n'ihe ị chọrọ",
+    "vide_texte": "Tụọ aro ime ụlọ mbụ maka asụsụ ị chọrọ ime ka ọ dị ndụ.",
+    "vide_titre": "Enweghị ime ụlọ ugbu a"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: onye nchịkwa ime ụlọ",
+    "titre": "Ndị nchịkwa ime ụlọ"
+  },
+  "decouverte": {
+    "compris": "Aghọtala m",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Sonye na nnọkọ mkparịta ụka na ndụ ma chọta onye nduzi ka i nwee ọganihu.",
+        "titre": "Nnọkọ ọmụmụ na nduzi"
+      },
+      "propres_salles": {
+        "texte": "Tụọ aro ime ụlọ ọha ma ọ bụ mepụta ime ụlọ nzuzo nwere koodu maka otu gị.",
+        "titre": "Ime ụlọ nke gị"
+      },
+      "ressources": {
+        "texte": "Chọta mkpụrụedemede, akwụkwọ ọkọwa okwu na akwụkwọ, vidiyo na njikọ e kesara n'ime ụlọ ọ bụla.",
+        "titre": "Ihe enyemaka dịka asụsụ si dị"
+      },
+      "salles": {
+        "texte": "Sonye n'ime ụlọ vidiyo kọnfrensị dịka asụsụ na mpaghara si dị iji gwa ndị na-asụ ya dịka asụsụ ala nna ha okwu.",
+        "titre": "Ime ụlọ asụsụ na ndụ"
+      }
+    },
+    "intro": "Ọtụtụ asụsụ Afrịka na nke ụmụ Afrịka nọ n'ofesi na-efu nwayọọ nwayọọ, ọgbọ ọhụrụ na-esikwa na ha pụọ. {marque} bụ ohere n'ịntanetị nke na-achịkọta ndị na-asụ asụsụ ahụ, ndị na-amụ ya, ndị nkuzi, ndị nchọpụta na ndị diaspora iji {mission}, ọnụ.",
+    "intro_mission": "mụta, nyefee ma zọpụta asụsụ ndị a",
+    "objectif_texte": "Ichekwa na ime ka asụsụ Afrịka dịghachi ndụ, ime ka onye ọ bụla nwee ike ịmụ ha, na ime ka njikọ omenala dị n'etiti Afrịka na diaspora ya sie ike.",
+    "objectif_titre": "Ebumnuche anyị",
+    "outils": {
+      "chat": "Nkata na ndụ",
+      "reactions": "Mmeghachi omume na ndụ",
+      "ressources": "Ihe enyemaka e kesara",
+      "tableau_blanc": "Bọọdụ ọcha mmekọrịta",
+      "visio": "Vidiyo kọnfrensị"
+    },
+    "outils_titre": "Ngwaọrụ dịịrị gị",
+    "que_faire": "Ihe ị nwere ike ime ebe a",
+    "sous_titre": "Chekwaa, nyefee ma mee ka asụsụ anyị dịghachi ndụ"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Njehie mgbe a na-anabata",
+    "accorder_permission": "Enweghị ike inye ikike ahụ.",
+    "ajout_lien": "Njehie mgbe a na-etinye njikọ",
+    "ajout_video": "Njehie mgbe a na-etinye vidiyo",
+    "archivage": "Njehie mgbe a na-edobe n'ebe nchekwa",
+    "chargement": "Njehie mgbe a na-ebu",
+    "chargement_groupes": "Njehie mgbe a na-ebu agbụrụ",
+    "chargement_ressources": "Njehie mgbe a na-ebu ihe enyemaka",
+    "chargement_salles": "Njehie mgbe a na-ebu ime ụlọ",
+    "chargement_salles_privees": "Njehie mgbe a na-ebu ime ụlọ nzuzo",
+    "charger_permissions_tableau": "Enweghị ike ibu ikike bọọdụ ọcha.",
+    "code_incorrect": "Koodu ezighi ezi",
+    "conflit_proposition": "Esemokwu: ime ụlọ ma ọ bụ aro adịlarị maka agbụrụ a.",
+    "couper_micro": "Enweghị ike igbanyụ maịk a.",
+    "couper_micros": "Enweghị ike igbanyụ maịk ndị ahụ.",
+    "creation_salle_privee": "Njehie mgbe a na-emepụta ime ụlọ nzuzo",
+    "creation_session": "Njehie mgbe a na-emepụta nnọkọ",
+    "demarrage_livestream": "Njehie mgbe a na-amalite livestream",
+    "demarrage_session": "Njehie mgbe a na-amalite nnọkọ",
+    "echec_mise_en_evidence": "Igosipụta adaghị.",
+    "envoi": "Njehie mgbe a na-eziga",
+    "envoi_document": "Njehie mgbe a na-eziga akwụkwọ",
+    "generation_jeton": "Njehie mgbe a na-emepụta tokenị",
+    "generique": "Njehie",
+    "inconnue": "Njehie amaghị",
+    "mettre_en_evidence": "Enweghị ike igosipụta.",
+    "modification_code": "Njehie mgbe a na-agbanwe koodu",
+    "proposition_decidee": "E kpebiela aro a, enweghị ike iwepụ ya ọzọ.",
+    "recommandation": "Njehie mgbe a na-atụ aro",
+    "refus": "Njehie mgbe a na-ajụ",
+    "reseau": "Njehie netwọk",
+    "retirer_mise_en_evidence": "Enweghị ike iwepụ ngosipụta.",
+    "retirer_moderation": "Enweghị ike iwepụ ikike nlekọta.",
+    "retirer_permission": "Enweghị ike iwepụ ikike ahụ.",
+    "retrait": "Njehie mgbe a na-ewepụ",
+    "salle_introuvable": "Ahụghị ime ụlọ",
+    "salle_privee_archivee": "E debela ime ụlọ nzuzo a n'ebe nchekwa",
+    "salle_privee_existante": "Ime ụlọ nzuzo adịlarị",
+    "salle_privee_introuvable": "Ahụghị ime ụlọ nzuzo",
+    "session_introuvable": "Ahụghị nnọkọ",
+    "soumission": "Njehie mgbe a na-ezipụ",
+    "suppression": "Njehie mgbe a na-ehichapụ",
+    "trop_rejets": "A jụrụ ọtụtụ aro gị n'oge na-adịbeghị anya. Biko, nwaa ọzọ n'ime ụbọchị ole na ole.",
+    "trop_tentatives": "Ọnwụnwa karịrị akarị, biko chere nkeji ole na ole",
+    "verification_code": "Njehie mgbe a na-enyocha koodu"
+  },
+  "filtres": {
+    "appliquer": "Tinye nhọcha",
+    "langues": "Asụsụ",
+    "resultats": "ime ụlọ {n} n'ime {total} | ime ụlọ {n} n'ime {total} | ime ụlọ {n} n'ime {total}",
+    "resultats_court": "Nsonaazụ",
+    "resultats_filtres": "Nsonaazụ a họchara",
+    "statistiques": "Ọnụ ọgụgụ",
+    "territoire_origine": "Mpaghara mmalite",
+    "territoires_origine": "Mpaghara mmalite",
+    "titre": "Nhọcha",
+    "total_salles": "Ime ụlọ niile",
+    "tous_territoires": "Mpaghara niile",
+    "toutes_langues": "Asụsụ niile",
+    "zones": {
+      "afrique": "Afrịka",
+      "hors_afrique": "Mpụga Afrịka",
+      "tout": "Ụwa niile"
+    }
+  },
+  "hero": {
+    "badge": "Mụta asụsụ Afrịka na ndụ",
+    "salles_actives": "Ime ụlọ na-arụ ọrụ",
+    "sessions_en_direct": "Nnọkọ na ndụ",
+    "sous_titre": "Sonye na nnọkọ vidiyo kọnfrensị e mere maka ịmụ asụsụ Afrịka",
+    "titre": "Ime ụlọ Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Enweghị ikike: biko tinye koodu nzuzo site na ndepụta ime ụlọ nzuzo.",
+    "archivee": "E debela ime ụlọ nzuzo a n'ebe nchekwa.",
+    "connexion": "Ọ na-ejikọ n'ime ụlọ nzuzo…",
+    "erreur_connexion": "Njehie mgbe a na-ejikọ.",
+    "impossible_rejoindre": "Enweghị ike isonye n'ime ụlọ nzuzo.",
+    "indisponible": "Ime ụlọ nzuzo adịghị",
+    "session_introuvable": "Ahụghị nnọkọ mgbe ọ malitere.",
+    "titre_page": "Ime ụlọ nzuzo Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Koodu nzuzo:",
+    "connexion": "Ọ na-ejikọ na livestream…",
+    "creer_privee_titre": "Mepụta ime ụlọ nzuzo site n'ime ụlọ ọha a",
+    "echec_creation": "Nmepụta adaghị, biko nwaa ọzọ.",
+    "impossible_demarrer": "Enweghị ike ịmalite ma ọ bụ isonye na livestream.",
+    "indisponible": "Livestream adịghị",
+    "notez_le": "Dee ya, a gaghị egosi ya ọzọ.",
+    "privee_creee": "E mepụtala ime ụlọ nzuzo!",
+    "retour_salles": "Laghachi n'ime ụlọ",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Ejikọọla",
+    "roles": {
+      "moderateur": "Onye nlekọta",
+      "observateur": "Onye nlele",
+      "participant": "Onye sonyere"
+    }
+  },
+  "proposer": {
+    "aucune": "Enweghị aro ugbu a.",
+    "onglet_mes_propositions": "Aro m",
+    "onglet_soumettre": "Zipụ",
+    "soumettre": "Zipụ aro",
+    "sous_titre": "Maka asụsụ Afrịka na agbụrụ ya",
+    "statuts": {
+      "rejetees": "A jụrụ ha",
+      "retirees": "E wepụrụ ha",
+      "tous": "Ọnọdụ niile",
+      "validees": "Akwadoro"
+    },
+    "suivi": "Nsochi ihe m zipụrụ",
+    "titre": "Tụọ aro ime ụlọ Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Nkọwa onye nchịkwa",
+    "confirmer_retrait": "Ị chọrọ n'ezie iwepụ aro a?",
+    "decidee_le": "E kpebiri ya na {date}",
+    "retrait_en_cours": "Ọ na-ewepụ…",
+    "soumise_le": "E zipụrụ ya na {date}",
+    "statuts": {
+      "rejetee": "A jụrụ ya",
+      "retiree": "E wepụrụ ya",
+      "validee": "Akwadoro"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Koodu asụsụ",
+    "code_placeholder": "Dịka wo",
+    "continent_autres": "Ndị ọzọ",
+    "description_placeholder": "Kọwaa nkenke ime ụlọ ị na-eche…",
+    "echec": "Nzipụ adaghị. Biko, lelee ebe ndị ahụ ma nwaa ọzọ.",
+    "examen": "Onye nchịkwa nyiwe ga-enyocha aro gị.",
+    "groupe_aide": "Ndepụta a ezughị oke: ọ bụrụ na agbụrụ gị adịghị ya, họrọ “Ọzọ” ma dee aha ya.",
+    "groupe_autre": "Ọzọ (kọwaa)…",
+    "groupe_libre": "Aha agbụrụ",
+    "groupe_libre_placeholder": "Dịka Bassa, Sérère, Creole Haiti…",
+    "groupe_selectionner": "Họrọ agbụrụ",
+    "justification": "Ihe kpatara ya",
+    "justification_placeholder": "Gịnị mere ime ụlọ a ga-eji baa uru? Maka onye?",
+    "langue_placeholder": "Dịka Wolof",
+    "succes": "E zipụla aro gị nke ọma. Onye nchịkwa ga-aza gị n'oge na-adịghị anya.",
+    "territoire_recherche": "Chọọ mpaghara…",
+    "territoires_aide": "Họrọ opekata mpe otu mpaghara ebe a na-asụ asụsụ ahụ, gụnyere mpụga Afrịka (diaspora, creole, asụsụ ụmụ Afrịka nọ n'ofesi).",
+    "territoires_aucun": "Enweghị mpaghara dabara n'ihe ị chọrọ.",
+    "territoires_chargement": "Ọ na-ebu mpaghara…",
+    "territoires_selectionnes": "{n} ahọpụtara | {n} ahọpụtara | {n} ahọpụtara",
+    "titre_placeholder": "Dịka Ka anyị mụọ Wolof ọnụ"
+  },
+  "redirection": {
+    "ouverture_livestream": "Ọ na-emepe livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Nye onyinye",
+    "description": "Nkọwa (ọ bụghị iwu)",
+    "fichier": "Faịlụ (PDF, DOC, DOCX, ODT, kacha 20 MB)",
+    "fichier_trop_gros": "Faịlụ ahụ karịrị 20 MB.",
+    "membre_id": "ID onye otu a tụrụ aro (UUID)",
+    "membre_recherche_a_venir": "Ọchụchọ onye ọrụ ga-abịa na nsụgharị ọzọ.",
+    "motif": "Ihe kpatara aro (≥ mkpụrụedemede 20)",
+    "motif_compteur": "{n}/2000 (opekata mpe 20)",
+    "titre": "Nye ihe enyemaka",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "URL ga-amalite na https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube ezighi ezi"
+  },
+  "ressources": {
+    "confirmer_suppression": "Hichapụ “{titre}” kpamkpam?",
+    "filtres": {
+      "accompagnateurs": "Ndị nduzi",
+      "documents": "Akwụkwọ",
+      "liens": "Njikọ",
+      "videos": "Vidiyo"
+    },
+    "panneau": {
+      "acces_prive_requis": "Ọ dị mkpa ịnweta ime ụlọ nzuzo.",
+      "ajouter": "Tinye ihe enyemaka",
+      "aucune": "Enweghị ihe enyemaka e nyere ugbu a.",
+      "connexion_requise": "Biko, banye ka ị nye onyinye.",
+      "salle_gelee": "Ndị nchịkwa kwụsịrị ime ụlọ a, a kwụsịrị inye onyinye.",
+      "sous_titre": "Akwụkwọ ọkọwa okwu, mkpụrụedemede, okwu, ụda okwu, nkuzi, vidiyo, wdg.",
+      "titre": "Ihe enyemaka bara uru maka ịmụ asụsụ ahụ, nke obodo tinyere."
+    },
+    "statuts": {
+      "acceptee": "Anabatara",
+      "refusee": "A jụrụ ya",
+      "retiree": "E wepụrụ ya"
+    },
+    "taille": {
+      "ko": "{n} KB",
+      "mo": "{n} MB",
+      "octets": "{n} B"
+    },
+    "types": {
+      "accompagnateur": "Onye nduzi",
+      "document": "Akwụkwọ",
+      "lien": "Njikọ",
+      "ressource": "Ihe enyemaka",
+      "video": "Vidiyo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} na-arụ ọrụ | {n} na-arụ ọrụ | {n} na-arụ ọrụ",
+    "canal_prive": "Ọwa nzuzo ({n})",
+    "cours": "klaasị {n}",
+    "desactivee": "Ndị nchịkwa gbanyụrụ ime ụlọ a",
+    "description_defaut": "Ime ụlọ vidiyo kọnfrensị maka ịmụ asụsụ",
+    "en_direct": "{n} na ndụ",
+    "territoire_origine_aria": "Mpaghara mmalite: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Ndị nchịkwa gbanyụrụ ya"
+  },
+  "salle_infos": {
+    "alphabet": "Mkpụrụedemede",
+    "code_langue": "Koodu asụsụ",
+    "consulter": "Lelee",
+    "cours_prives": "enweghị klaasị nzuzo | klaasị nzuzo {n} | klaasị nzuzo {n}",
+    "demarrer": "Malite",
+    "dictionnaire": "Akwụkwọ ọkọwa okwu",
+    "fermee_admin": "Ndị nchịkwa mechiri ime ụlọ a.",
+    "groupe_ethnique": "Agbụrụ",
+    "langue_cible": "Asụsụ a na-amụ",
+    "live_en_cours": "Live na-aga",
+    "moderateurs_attitres": "enweghị onye nlekọta a họpụtara | onye nlekọta {n} a họpụtara | ndị nlekọta {n} a họpụtara",
+    "non_demarree": "Amalitebeghị",
+    "salle": "Ime ụlọ",
+    "salle_fermee": "Ime ụlọ emechiri",
+    "suivre_live": "Soro live"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Onye mepụtara amaghị",
+    "connexion": "Ọ na-ejikọ…",
+    "modifier_code": "Gbanwee koodu nzuzo",
+    "ouvrir": "Mepee ime ụlọ nzuzo m",
+    "protegee": "Koodu nzuzo na-echebe ya",
+    "supprimer": "Hichapụ ime ụlọ nzuzo m",
+    "vous": "Gị"
+  },
+  "salle_privee_creer": {
+    "code_aide": "Mkpụrụedemede 4 ruo 16 (mkpụrụedemede, ọnụọgụ ma ọ bụ {caracteres}). Dee ya nke ọma: a gaghị egosi ya ọzọ.",
+    "code_libelle": "Koodu nzuzo",
+    "creation": "Ọ na-emepụta…",
+    "creer": "Mepụta ime ụlọ nzuzo",
+    "description_placeholder": "Onye ka ime ụlọ a dịịrị, mgbe ole ka anyị na-ezukọ…",
+    "erreur_code": "Koodu nzuzo ga-enwe mkpụrụedemede 4 ruo 16 (mkpụrụedemede, ọnụọgụ ma ọ bụ {caracteres}).",
+    "erreur_description": "Nkọwa enweghị ike ịkarị mkpụrụedemede 1000.",
+    "erreur_existante": "Ị nweelarị ime ụlọ nzuzo maka ime ụlọ ọha a.",
+    "erreur_titre": "Isiokwu ga-enwe n'etiti mkpụrụedemede 5 na 350.",
+    "sous_titre": "Ohere nke gị, nke a na-abanye site na koodu nzuzo.",
+    "succes": "E mepụtala ime ụlọ nzuzo nke ọma!",
+    "titre": "Mepụta ime ụlọ nzuzo m",
+    "titre_aide": "N'etiti mkpụrụedemede 5 na 350.",
+    "titre_libelle": "Isiokwu ime ụlọ",
+    "titre_placeholder": "Dịka: Otu Wolof m nke anyasị"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Koodu nzuzo *",
+    "code_placeholder": "Tinye koodu",
+    "code_requis": "Biko, tinye koodu nzuzo.",
+    "explication": "Koodu nzuzo na-echebe ime ụlọ a, onye na-edu ya na-enye ya.",
+    "titre": "Sonye n'ime ụlọ nzuzo",
+    "verification": "Ọ na-enyocha…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "{nom} tinyere ya",
+    "ajouter_fichier": "+ Faịlụ",
+    "ajouter_lien": "+ Njikọ mpụga",
+    "aucune": "Enweghị ihe enyemaka ugbu a.",
+    "confirmer_suppression": "Hichapụ ihe enyemaka a?",
+    "echec_envoi": "Nzipu adaghị (ụdị/nha/ikike)",
+    "echec_soumission": "Nzipụ adaghị (URL ezighi ezi?)",
+    "etats": {
+      "en_attente_validation": "Na-eche nkwado",
+      "publiee": "E bipụtala",
+      "refusee": "A jụrụ ya"
+    },
+    "fichier": "Faịlụ",
+    "fichier_aide": "Faịlụ (PDF, foto, ọdịyo, vidiyo, kacha 50 MB)",
+    "lien_validation": "A ga-ebipụta njikọ ahụ mgbe onye nlekọta kwadoro ya.",
+    "modale_fichier": "Tinye faịlụ",
+    "modale_lien": "Zipụ njikọ mpụga",
+    "titre": "Ihe enyemaka",
+    "titre_fichier_requis": "Isiokwu na faịlụ dị mkpa",
+    "titre_url_requis": "Isiokwu na URL dị mkpa"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Enweghị nkọwa: malite mkparịta ụka.",
+      "chargement": "Ọ na-ebu nkọwa…",
+      "envoi_impossible": "Enweghị ike iziga, biko lelee njikọ gị ma nwaa ọzọ.",
+      "envoyer": "Ziga nkọwa",
+      "envoyer_aide": "Ziga (Enter): Shift+Enter iji gaa n'ahịrị ọzọ",
+      "fermer": "Mechie nkọwa",
+      "nouveaux": "enweghị ozi ọhụrụ | ozi ọhụrụ {n} | ozi ọhụrụ {n}",
+      "placeholder": "Dee nkọwa…"
+    },
+    "controles": {
+      "activer_camera": "Gbanye kamera",
+      "activer_micro": "Gbanye maịk",
+      "couper_camera": "Gbanyụ kamera",
+      "couper_micro": "Gbanyụ maịk",
+      "partager_ecran": "Kesaa ihuenyo",
+      "tableau_blanc": "Bọọdụ ọcha"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · opekata mpe mkpụrụedemede iri",
+      "en_cours": "Ọ na-emechi…",
+      "explication": "A ga-akwụsị nnọkọ ahụ ozugbo maka ndị niile sonyere. A ga-echekwa ihe kpatara ya ma ziga ya ndị na-ahụ maka nchịkwa.",
+      "fermer": "Mechie nnọkọ",
+      "motif": "Ihe kpatara mmechi *",
+      "motif_placeholder": "Kọwaa ihe mere a ga-eji mechie ya.",
+      "sous_titre": "A na-edekọ mkpebi a ma na-ezi ọkwa banyere ya",
+      "titre": "Mechie nnọkọ n'ihi mmegbu"
+    },
+    "grille": {
+      "attente": "Na-eche ndị ga-esonye…",
+      "en_train_de_parler": "Na-ekwu okwu",
+      "en_vedette": "Egosipụtara"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Enweghị onye sonyere a ga-enye ikike.",
+      "aucun_micro_ouvert": "Ọ dịghị maịk gbanyere.",
+      "ce_participant": "onye sonyere a",
+      "ce_participant_majuscule": "Onye sonyere a",
+      "couper": "Gbanyụ",
+      "couper_micro_de": "Gbanyụ maịk {nom}",
+      "desactiver": "Gbanyụ",
+      "erreurs": {
+        "attribution": "Njehie mgbe a na-enye ya.",
+        "deja_moderateur": "Onye ọrụ a abụlarị onye nlekọta nnọkọ.",
+        "echec_coupure": "Ngbanyụ adaghị.",
+        "echec_coupure_generale": "Ngbanyụ niile adaghị.",
+        "echec_nomination": "Nhọpụta adaghị.",
+        "echec_operation": "Ọrụ ahụ adaghị.",
+        "echec_retrait": "Mwepụ adaghị.",
+        "irrevocable": "Ọrụ a si n'ime ụlọ: enweghị ike iwepụ ya site na nnọkọ.",
+        "moderateur_requis": "Ọ dị mkpa ịbụ onye nlekọta nnọkọ.",
+        "participant_absent": "Onye sonyere ahụ anọghịzi na nnọkọ.",
+        "permission_moderateur": "Enweghị ike iwepụ ikike a n'aka onye nlekọta.",
+        "rang_insuffisant_micro": "Ọkwa gị ezughị igbanyụ maịk a.",
+        "reserve_admins": "Ikike a dịịrị naanị ndị nchịkwa.",
+        "spotlight_prive": "Spotlight adịghị na nnọkọ nzuzo."
+      },
+      "fermer": "Mechie panel",
+      "mettre_en_evidence": "Gosipụta",
+      "micro_coupe": "A gbanyụrụ maịk",
+      "micros": "Maịk",
+      "micros_coupes": "a gbanyụghị maịk ọ bụla. | a gbanyụrụ maịk {n}. | a gbanyụrụ maịk {n}.",
+      "mise_en_evidence": "Ngosipụta",
+      "moderateurs_session": "Ndị nlekọta nnọkọ",
+      "niveaux": {
+        "admin_plateforme": "Onye nchịkwa nyiwe",
+        "admin_salle": "Onye nchịkwa ime ụlọ",
+        "aucun": "Ọ bụghị onye nlekọta",
+        "createur_salle_privee": "Onye mepụtara ime ụlọ",
+        "demarreur": "Onye malitere",
+        "moderateur_attitre": "Onye nlekọta a họpụtara",
+        "promu_session": "A họpụtara na nnọkọ"
+      },
+      "nommer": "Họpụta",
+      "nommer_titre": "Họpụta {nom} ka ọ bụrụ onye nlekọta nnọkọ",
+      "panneau_aria": "Panel nlekọta nnọkọ",
+      "pas_de_micro_ouvert": "Maịk {nom} agbanyeghị.",
+      "permissions_aide": "Ndị nlekọta na-ede ozugbo: naanị ndị ọzọ sonyere ka edepụtara ebe a.",
+      "permissions_tableau": "Ikike bọọdụ ọcha",
+      "rang_insuffisant": "Ọkwa ezughị",
+      "retirer_titre": "Wepụ ikike nlekọta e nyere na nnọkọ",
+      "titre": "Nlekọta nnọkọ",
+      "tout_couper": "Gbanyụ ha niile",
+      "tout_couper_titre": "Gbanyụ maịk ndị niile sonyere, ewezuga ndị nlekọta",
+      "utiliser_bouton_micro": "Jiri bọtịnụ maịk gị",
+      "vous_etes": "Ị bụ {niveau} maka nnọkọ a."
+    },
+    "passation": {
+      "attente": "E zigara onye malitere arịrịọ nlekọta. Mbuli ga-eme onwe ya n'ime {minuteur}.",
+      "moderateur_designe_anonyme": "Onye nlekọta a họpụtara",
+      "question": "{nom}, onye nlekọta a họpụtara, abatala. Ị chọrọ inyefe ya nlekọta?",
+      "sans_reponse": "Ọ bụrụ na ọ nweghị azịza, a ga-enyefe ya n'ime {minuteur}.",
+      "titre": "Nnyefe nlekọta",
+      "transmettre": "Nyefee ugbu a"
+    },
+    "reactions": {
+      "envoyer": "Ziga mmeghachi omume",
+      "reagir_avec": "Meghachi site na {emoji}"
+    },
+    "salle": {
+      "cette_salle": "ime ụlọ a",
+      "commentaires_aria": "Mepee ebe nkọwa",
+      "commentaires_titre": "Kọwaa na ndụ na ndị sonyere",
+      "connexion_perdue": "Njikọ furu efu",
+      "deja_signale": "Ị kọọlarị ime ụlọ a",
+      "en_direct": "NA NDỤ",
+      "fermer_abus_aria": "Mechie nnọkọ n'ihi mmegbu ma gbanyụ ime ụlọ ahụ",
+      "fermer_abus_titre": "Mechie n'ihi mmegbu (na-agbanyụ ime ụlọ)",
+      "fermer_salle": "Mechie ime ụlọ",
+      "micro_coupe": "Onye nlekọta gbanyụrụ maịk gị. Ị nwere ike ịgbanye ya ọzọ.",
+      "moderation": "Nlekọta",
+      "moderation_aria": "Mepee panel nlekọta",
+      "moderation_titre": "Ikike bọọdụ ọcha na ngosipụta",
+      "participants_aria": "Gosi ndị sonyere",
+      "reconnexion": "Ọ na-ejikọ ọzọ…",
+      "redimensionner": "Dọrọ iji gbanwee nha bọọdụ ọcha",
+      "ressources_aria": "Mepee panel ihe enyemaka e nyere",
+      "ressources_contribuees": "Ihe enyemaka e nyere",
+      "ressources_titre": "Kesaa akwụkwọ, vidiyo YouTube, njikọ ma ọ bụ tụọ aro onye nduzi",
+      "revenir": "Laghachi n'ime ụlọ",
+      "signalement_deja": "Ị kọọlarị ime ụlọ a.",
+      "signalement_merci": "Daalụ, anabatala akụkọ gị.",
+      "signaler_titre": "Kọọ mmegbu n'ime ụlọ a",
+      "titre_defaut": "Nnọkọ Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Enweghị onye sonyere",
+      "participants": "Ndị sonyere ({n})",
+      "session": "Nnọkọ {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Hichaa ha niile",
+      "fermer": "Mechie bọọdụ ọcha",
+      "image_refusee": "A jụrụ foto ahụ: ụdị anabatara bụ JPEG/PNG, kacha 2 MB.",
+      "lecture_seule": "Naanị ịgụ",
+      "recadrer": "Hazie ọzọ",
+      "recadrer_titre": "Hazie ọzọ ka ị hụ ọdịnaya niile"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Nkesa ihuenyo"
+    },
+    "vous_parentheses": "(gị)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "A kagbuola",
+      "en_cours": "Na ndụ",
+      "planifiee": "E mere atụmatụ ya",
+      "terminee": "Ọ gwụla"
+    },
+    "live": "LIVE",
+    "max_participants": "Kacha ndị sonyere {n}",
+    "pic_participants": "Kacha elu: ndị sonyere {n}",
+    "rejoindre": "Sonye na nnọkọ",
+    "sans_titre": "Nnọkọ enweghị isiokwu",
+    "voir_details": "Hụ nkọwa",
+    "voir_resume": "Hụ nchịkọta"
+  },
+  "sessions": {
+    "aucune": "Enweghị nnọkọ ugbu a"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Ihe ọzọ",
+      "contenu_inapproprie": "Ọdịnaya na-adịghị mma ma ọ bụ na-akpasu iwe",
+      "harcelement": "Mkparị ma ọ bụ iyi egwu",
+      "hors_sujet": "Ọ dabaghị n'isiokwu (enweghị njikọ na asụsụ ahụ)",
+      "propos_haineux": "Okwu ịkpọasị ma ọ bụ ịkpa oke",
+      "spam": "Spam / mgbasa ozi"
+    },
+    "texte": "Ị na-akọ {libelle} nye ndị na-ahụ maka nchịkwa.",
+    "titre": "Kọọ ime ụlọ a"
+  },
+  "stats": {
+    "canal_prive": "Ọwa nzuzo",
+    "participants": "Ndị sonyere",
+    "salles": "Ime ụlọ",
+    "terminees": "Ndị gwụrụ"
+  }
+}

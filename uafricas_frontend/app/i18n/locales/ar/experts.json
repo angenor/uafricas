@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "دليل الخبرات الأفريقية والمنحدرة من أصول أفريقية",
+    "aide": "ما هو Diapertise؟",
+    "reinitialiser_filtres": "إعادة ضبط عوامل التصفية",
+    "voir_profil": "عرض الملف الشخصي",
+    "contacter": "تواصل",
+    "annees_experience": "{n} سنة خبرة | {n} سنة خبرة | {n} سنوات خبرة",
+    "toutes_specialites": "جميع التخصصات",
+    "tous_territoires": "جميع الأقاليم",
+    "specialite": "التخصص",
+    "situation_professionnelle": "الوضع المهني",
+    "peu_importe": "لا يهم"
+  },
+  "index": {
+    "titre_page": "Diapertise: دليل الخبرات الأفريقية | AfricanS",
+    "description_page": "اعثر على أفضل الخبراء الأفارقة والمنحدرين من أصول أفريقية في جميع المجالات",
+    "faire_connaitre": "التعريف بخبرتي",
+    "rechercher_expert": "ابحث عن خبير أو خبيرة",
+    "recherche_placeholder": "الاسم، المجال، كلمة مفتاحية…",
+    "sur_mesure": "بحث مخصص",
+    "total": "لا يوجد خبراء | {n} خبير | {n} خبراء",
+    "trier_par": "ترتيب حسب",
+    "tri": {
+      "recent": "الأحدث",
+      "experience": "الأكثر خبرة",
+      "rating": "الأعلى تقييمًا"
+    },
+    "page_precedente": "الصفحة السابقة",
+    "page_suivante": "الصفحة التالية",
+    "aucun_titre": "لم يُعثر على أي خبير",
+    "aucun_texte": "جرّب تعديل معايير البحث أو استكشف مجالات خبرة أخرى."
+  },
+  "categories": {
+    "tout": "الكل",
+    "agriculture": "الزراعة",
+    "informatique": "المعلوماتية",
+    "electronique": "الإلكترونيات",
+    "immobilier": "العقارات",
+    "mecanique": "الميكانيكا",
+    "sante": "الصحة",
+    "education": "التعليم",
+    "finance": "المالية"
+  },
+  "profils": {
+    "tous": "جميع الملفات",
+    "recherche_emploi": "يبحث عن عمل",
+    "en_emploi": "موظف",
+    "consultance": "مستشار",
+    "volontariat_expertise": "تطوع (مشاركة الخبرة)",
+    "recherche_nouvelles_opportunites": "موظف ويبحث عن فرص جديدة"
+  },
+  "objectifs": {
+    "reseautage": "بناء العلاقات المهنية",
+    "consultance": "الاستشارات",
+    "recherche_emploi": "البحث عن عمل",
+    "offre_services_court_terme": "تقديم خدمات قصيرة الأجل",
+    "travail_vacances": "عمل خلال العطلة (Sabbafrica)",
+    "volontariat": "التطوع",
+    "benevolat": "العمل الخيري"
+  },
+  "carte_fil": {
+    "rejoint": "انضم {quand}",
+    "bandeau": "خبرة جديدة متاحة على Diapertise",
+    "action": "يضع خبرته في المتناول"
+  },
+  "carte": {
+    "expert_defaut": "خبير",
+    "photo_de": "صورة {nom}"
+  },
+  "decouverte": {
+    "intro": "في كل أنحاء العالم، داخل القارة وفي المهجر، يحمل أفارقة وأفريقيات مهارات ثمينة. يجمعها {marque} في مكان واحد ليجعلها {visibles}، خدمةً لتنمية القارة.",
+    "intro_visibles": "ظاهرة وسهلة الاستعانة بها",
+    "ce_que_vous_pouvez": "ما يمكنك فعله هنا",
+    "outils_titre": "الأدوات المتاحة لك",
+    "objectif_titre": "هدفنا",
+    "objectif_texte": "حشد ثراء مواهب المهجر، وتعزيز الكفاءات التقنية والعلمية والإدارية في أفريقيا، وتداول المعارف والممارسات الجيدة.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "دليل عالمي",
+        "texte": "اكتشف خبراء ومهنيين أفارقة ومنحدرين من أصول أفريقية أينما كانوا."
+      },
+      "recherche": {
+        "titre": "بحث مخصص",
+        "texte": "صفِّ النتائج حسب المجال أو الإقليم أو الوضع المهني ودقّقها وفق معاييرك."
+      },
+      "contact": {
+        "titre": "تواصل مباشر",
+        "texte": "اطّلع على بطاقة الخبير وتواصل معه مباشرة."
+      },
+      "proposer": {
+        "titre": "اقترح خبرتك",
+        "texte": "قدّم ترشيحك وسيرتك الذاتية للانضمام إلى دليل الخبراء."
+      }
+    },
+    "outils": {
+      "base": "قاعدة بيانات الخبراء",
+      "multicritere": "بحث متعدد المعايير",
+      "fiches": "بطاقات مفصلة",
+      "candidature": "ترشيح عبر الإنترنت",
+      "notation": "التقييم والتوصيات"
+    }
+  },
+  "filtres": {
+    "titre": "عوامل التصفية",
+    "zone": {
+      "tout": "عالمي",
+      "afrique": "أفريقيا",
+      "hors_afrique": "خارج أفريقيا"
+    },
+    "tous_territoires_afrique": "جميع أقاليم أفريقيا",
+    "tous_territoires_hors_afrique": "جميع الأقاليم خارج أفريقيا",
+    "zone_titre": "المنطقة",
+    "situation": "الوضع"
+  },
+  "hero": {
+    "titre": "حشد خبرة متقدمة",
+    "sous_titre": "تواصل مع أفضل الخبراء الأفارقة والمنحدرين من أصول أفريقية",
+    "texte": "إبراز الخبرة الأفريقية والمنحدرة من أصول أفريقية في مكان واحد، وتشجيع الشركات في أفريقيا على الاستعانة بالموارد المناسبة داخل القارة وخارجها.",
+    "en_savoir_plus": "اعرف المزيد عن Diapertise",
+    "recherche_placeholder": "ابحث عن خبير، عن كفاءة…",
+    "stat_experts": "خبراء",
+    "stat_domaines": "مجالات",
+    "stat_territoires": "أقاليم"
+  },
+  "notation": {
+    "erreur": "تعذّر حفظ التقييم",
+    "titre": "التقييم",
+    "moyenne": "{note}/5",
+    "avis": "لا توجد آراء | {n} رأي | {n} آراء",
+    "votre_note": "تقييمك",
+    "notez": "قيّم هذا الخبير",
+    "donner_note": "منح تقييم {n} من 5",
+    "connexion": "سجّل الدخول لتقييم هذا الخبير."
+  },
+  "sur_mesure": {
+    "titre": "العثور على خبير حسب الطلب",
+    "sous_titre": "دقّق معاييرك خطوة بخطوة لتحديد الملف المثالي",
+    "compteur": "{nombre} خبير يطابق معاييرك | {nombre} خبير يطابق معاييرك | {nombre} خبراء يطابقون معاييرك",
+    "domaine": {
+      "titre": "مجال الخبرة",
+      "sous_titre": "في أي مجال تبحث عن خبير؟"
+    },
+    "territoire": {
+      "sous_titre": "في أي إقليم تريد العثور على هذا الخبير؟"
+    },
+    "situation": {
+      "sous_titre": "ما مدى التوفر الذي تبحث عنه؟"
+    },
+    "recherche": {
+      "titre": "كلمة مفتاحية (اختياري)",
+      "sous_titre": "كفاءة محددة، اسم، قطاع…",
+      "placeholder": "مثال: الطاقة الشمسية، قانون الأعمال…"
+    },
+    "aucun": "لا شيء",
+    "rechercher_territoire": "ابحث عن إقليم…",
+    "aucun_territoire": "لا يوجد إقليم يطابق « {terme} ».",
+    "passer": "تخطٍّ",
+    "reinitialiser_criteres": "إعادة ضبط المعايير",
+    "voir_resultats": "عرض {n} نتيجة | عرض {n} نتيجة | عرض {n} نتائج",
+    "voir_tous": "عرض جميع الخبراء"
+  },
+  "presentation": {
+    "sous_titre": "المواهب الأفريقية، مجتمعة وسهلة الاستعانة بها",
+    "compris": "فهمت"
+  },
+  "devenir": {
+    "titre": "تقديم خبرتي",
+    "titre_page": "تقديم خبرتي | AfricanS",
+    "sous_titre": "أكمل ملفك الشخصي وقدّم خبرتك. سيراجع أحد المشرفين طلبك قبل النشر.",
+    "ma_candidature": "ترشيحي",
+    "etape_sur": "الخطوة {n} من {total}",
+    "succes": {
+      "titre": "تم إرسال الطلب",
+      "texte": "سيراجعه أحد المشرفين. سيتم إعلامك بالقرار."
+    },
+    "voir_expertises": "عرض الخبرات",
+    "mon_profil": "ملفي الشخصي",
+    "active": {
+      "deja_expert": "أنت خبير بالفعل",
+      "en_examen": "الطلب قيد المراجعة",
+      "publiee": "خبرتك منشورة في الدليل.",
+      "a_examiner": "لا يزال على أحد المشرفين مراجعته. سيتم إعلامك بالقرار."
+    },
+    "refusee": {
+      "titre": "رُفض طلبك السابق.",
+      "texte": "يمكنك تصحيحه وإعادة تقديمه."
+    },
+    "etapes_aria": "خطوات الترشيح",
+    "changer_photo": "تغيير الصورة",
+    "photo_aide": "JPEG أو PNG، ويُنصح بصيغة مربعة.",
+    "champs": {
+      "fonction": "الوظيفة *",
+      "fonction_placeholder": "مثال: مهندسة برمجيات، طبيب، مهندس زراعي…",
+      "territoire": "إقليم الإقامة *",
+      "domaine": "مجال الخبرة *",
+      "domaine_autre": "حدّد مجالك *",
+      "domaine_autre_placeholder": "مجال خبرتك",
+      "specialites": "التخصصات (اختيارية)",
+      "specialites_aide": "مجالات فرعية أو كفاءات محددة. خمسة عشر كحد أقصى.",
+      "specialites_placeholder": "مثال: تطوير الويب، طب القلب…",
+      "biographie": "السيرة الذاتية *",
+      "biographie_placeholder": "مسارك، وما تجيده، وما تسعى إلى نقله.",
+      "biographie_aide": "بين 10 و5000 حرف.",
+      "annees": "سنوات الخبرة *",
+      "situations": "الوضع (الأوضاع) المهني *",
+      "objectifs": "الأهداف الحالية (اختيارية)",
+      "realisations": "الإنجازات (اختيارية)",
+      "realisations_placeholder": "إنجاز بارز",
+      "portfolio": "معرض الأعمال / الموقع الإلكتروني (اختياري)",
+      "linkedin": "ملف LinkedIn (اختياري)",
+      "cv": "السيرة الذاتية (اختياري، PDF)",
+      "choisir_fichier": "اختيار ملف",
+      "aucun_fichier": "لم يتم اختيار أي ملف",
+      "cv_aide": "PDF فقط، 10 ميغابايت كحد أقصى."
+    },
+    "retirer": "إزالة {nom}",
+    "retirer_realisation": "إزالة الإنجاز {n}",
+    "envoi_en_cours": "جارٍ الإرسال…",
+    "soumettre": "تقديم طلبي",
+    "progression": "التقدّم",
+    "bon_a_savoir": {
+      "titre": "معلومات مفيدة",
+      "examen": "يراجع أحد المشرفين طلبك قبل النشر.",
+      "profil": "تُحدِّث الوظيفة والإقليم والصورة ملفك الشخصي أيضًا.",
+      "saisie": "لا تُحفظ البيانات المُدخلة إذا غادرت الصفحة."
+    },
+    "etapes": {
+      "profil": "ملفي الشخصي",
+      "expertise": "خبرتي",
+      "parcours": "مساري",
+      "references": "مراجعي"
+    },
+    "erreurs": {
+      "cv_pdf": "يجب أن تكون السيرة الذاتية ملف PDF.",
+      "cv_taille": "يجب ألا تتجاوز السيرة الذاتية 10 ميغابايت.",
+      "fonction": "وظيفتك مطلوبة.",
+      "territoire": "اختر إقليم إقامتك.",
+      "domaine": "اختر مجال خبرة.",
+      "domaine_autre": "حدّد مجال خبرتك.",
+      "domaine_autre_longueur": "يجب ألا يتجاوز التحديد 120 حرفًا.",
+      "biographie_courte": "يجب أن تحتوي السيرة الذاتية على 10 أحرف على الأقل.",
+      "biographie_longue": "يجب ألا تتجاوز السيرة الذاتية 5000 حرف.",
+      "annees": "يجب أن يكون عدد السنوات موجبًا.",
+      "situations": "اختر وضعًا مهنيًا واحدًا على الأقل.",
+      "portfolio": "يجب أن يبدأ الرابط بـ http:// أو https://",
+      "linkedin": "أدخل رابط LinkedIn صالحًا (https://www.linkedin.com/…).",
+      "corriger": "يرجى تصحيح الحقول المشار إليها.",
+      "non_enregistree": "تعذّر حفظ الطلب.",
+      "soumission": "حدث خطأ أثناء التقديم."
+    }
+  }
+}

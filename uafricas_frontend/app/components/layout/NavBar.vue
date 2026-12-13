@@ -7,16 +7,17 @@
       </NuxtLink>
 
       <div class="flex items-center gap-1">
+        <CommonSelecteurLangue />
         <button
           class="p-2 text-af-chocolat"
-          aria-label="Rechercher"
+          :aria-label="t('commun.actions.rechercher')"
           @click="rechercheOuverte = true"
         >
           <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-xl" />
         </button>
         <button
           class="p-2 text-af-chocolat"
-          aria-label="Ouvrir le menu"
+          :aria-label="t('coquille.navbar.ouvrir_menu')"
           @click="mobileOpen = !mobileOpen"
         >
           <font-awesome-icon :icon="mobileOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'" class="text-2xl" />
@@ -65,7 +66,7 @@
       </div>
 
       <!-- Auth desktop, à droite -->
-      <div class="ml-auto flex items-center gap-4">
+      <div class="ms-auto flex items-center gap-4">
         <!-- Entrée de la maquette. Elle vise la RACINE : la plateforme démarre
              sur le fil, `/publications` n'est plus qu'une redirection. -->
         <NuxtLink
@@ -73,15 +74,18 @@
           class="flex items-center gap-2 text-[16px]/[1.4] font-bold whitespace-nowrap text-af-encre transition hover:text-af-chocolat"
         >
           <font-awesome-icon icon="fa-solid fa-home" />
-          Fil d'actualité
+          {{ t('coquille.nav.fil') }}
         </NuxtLink>
+
+        <!-- Langue de l'interface (feature 015-i18n) -->
+        <CommonSelecteurLangue />
 
         <!-- Bouton recherche compact -->
         <button
           @click="rechercheOuverte = true"
           class="flex items-center justify-center w-9 h-9 bg-af-fond hover:bg-af-fond border border-af-bordure/60 rounded-lg text-af-atone hover:text-af-atone transition-all cursor-pointer"
-          aria-label="Rechercher (⌘K)"
-          title="Rechercher (⌘K)"
+          :aria-label="t('coquille.navbar.rechercher_raccourci')"
+          :title="t('coquille.navbar.rechercher_raccourci')"
         >
           <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-sm" />
         </button>
@@ -153,7 +157,7 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-af-atone" />
-                  Mon profil
+                  {{ t('coquille.compte.profil') }}
                 </NuxtLink>
 
                 <NuxtLink
@@ -161,7 +165,7 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-af-atone" />
-                  Mes points
+                  {{ t('coquille.navbar.mes_points') }}
                 </NuxtLink>
 
                 <NuxtLink
@@ -169,7 +173,7 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-af-atone" />
-                  Mes amis
+                  {{ t('coquille.compte.amis') }}
                 </NuxtLink>
 
                 <NuxtLink
@@ -177,7 +181,7 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-af-atone" />
-                  Mes contributions
+                  {{ t('coquille.compte.contributions') }}
                 </NuxtLink>
 
                 <NuxtLink
@@ -185,9 +189,9 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-user-graduate" class="w-4 text-af-atone" />
-                  Recommandations
+                  {{ t('coquille.compte.recommandations') }}
                   <span v-if="recommandationsAccompagnateurEnAttente > 0"
-                        class="ml-auto bg-af-chocolat text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                        class="ms-auto bg-af-chocolat text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
                     {{ recommandationsAccompagnateurEnAttente }}
                   </span>
                 </NuxtLink>
@@ -198,7 +202,7 @@
                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-af-atone" />
-                  Administration
+                  {{ t('coquille.barre.administration') }}
                 </NuxtLink>
               </div>
 
@@ -209,7 +213,7 @@
                   class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-af-faux hover:bg-af-faux/10 transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4" />
-                  Déconnexion
+                  {{ t('commun.actions.se_deconnecter') }}
                 </button>
               </div>
             </div>
@@ -222,7 +226,7 @@
           to="/login"
           class="rounded-lg bg-af-degrade px-6 py-2.5 text-base font-bold whitespace-nowrap text-white transition hover:opacity-90"
         >
-          Se Connecter
+          {{ t('commun.actions.se_connecter') }}
         </NuxtLink>
       </div>
     </nav>
@@ -335,7 +339,7 @@
                 @click="mobileOpen = false"
               >
                 <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-af-atone" />
-                Mon profil
+                {{ t('coquille.compte.profil') }}
               </NuxtLink>
 
               <NuxtLink
@@ -344,7 +348,7 @@
                 @click="mobileOpen = false"
               >
                 <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-af-atone" />
-                Mes points
+                {{ t('coquille.navbar.mes_points') }}
               </NuxtLink>
 
               <NuxtLink
@@ -353,7 +357,7 @@
                 @click="mobileOpen = false"
               >
                 <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-af-atone" />
-                Mes amis
+                {{ t('coquille.compte.amis') }}
               </NuxtLink>
 
               <NuxtLink
@@ -362,7 +366,7 @@
                 @click="mobileOpen = false"
               >
                 <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-af-atone" />
-                Mes contributions
+                {{ t('coquille.compte.contributions') }}
               </NuxtLink>
 
               <NuxtLink
@@ -372,7 +376,7 @@
                 @click="mobileOpen = false"
               >
                 <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-af-atone" />
-                Administration
+                {{ t('coquille.barre.administration') }}
               </NuxtLink>
 
               <button
@@ -380,7 +384,7 @@
                 class="flex items-center gap-3 w-full mt-2 py-2 text-sm text-af-faux hover:text-af-faux transition-colors"
               >
                 <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4" />
-                Déconnexion
+                {{ t('commun.actions.se_deconnecter') }}
               </button>
             </template>
             <NuxtLink
@@ -389,7 +393,7 @@
               class="block text-center bg-af-chocolat text-white py-2.5 rounded-full text-sm font-medium hover:opacity-90 transition-opacity"
               @click="mobileOpen = false"
             >
-              Se connecter
+              {{ t('commun.actions.se_connecter') }}
             </NuxtLink>
           </div>
         </div>
@@ -406,6 +410,7 @@
 // refonte : elle vit dans `utils/navigation-modules.ts`.
 import { MODULES_AFRICANS } from '~/utils/navigation-modules'
 
+const { t } = useI18n()
 const pointer = ref<string | null>(null)
 const mobileOpen = ref(false)
 const mobileSection = ref<string | null>(null)
@@ -449,7 +454,14 @@ const handleLogout = async () => {
   mobileOpen.value = false
 }
 
-const menus = MODULES_AFRICANS
+// Libellés traduits à l'affichage : la source partagée garde ses CLÉS.
+const menus = computed(() => MODULES_AFRICANS.map(m => ({
+  ...m,
+  label: t(`${m.cle}.label`),
+  subtitle: t(`${m.cle}.subtitle`),
+  description: t(`${m.cle}.description`),
+  items: m.items.map(i => ({ ...i, label: t(`${i.cle}.label`), description: t(`${i.cle}.description`) })),
+})))
 </script>
 
 <style scoped>

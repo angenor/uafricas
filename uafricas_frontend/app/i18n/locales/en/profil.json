@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "Expert",
+    "biblio": "Human library"
+  },
+  "champ": {
+    "non_renseigne": "Not provided"
+  },
+  "partager": {
+    "titre": "Share this profile",
+    "succes": "This profile now appears on the Posts page.",
+    "texte": "You are sharing {nom}'s profile on the community wall."
+  },
+  "signaler": {
+    "titre": "Report this profile",
+    "texte": "You are reporting {nom}'s profile to the moderation team.",
+    "motifs": {
+      "faux_profil": "Fake profile",
+      "arnaque": "Scam / fraud",
+      "usurpation": "Identity theft",
+      "harcelement": "Harassment",
+      "contenu_abusif": "Abusive or inappropriate content",
+      "autre": "Other"
+    }
+  },
+  "annuaire": {
+    "titre_page": "Member directory | AfricanS",
+    "description_page": "Discover all members registered on the AfricanS platform.",
+    "titre": "Community",
+    "sous_titre": "Experts, human libraries and people passionate about sustainable development in Africa",
+    "types": {
+      "tous": "All members",
+      "experts": "Experts",
+      "biblio": "Human libraries"
+    },
+    "membres_inscrits": "no registered members | {n} registered member | {n} registered members",
+    "mon_profil": "My profile",
+    "afficher_plus": "Show more members",
+    "tout_vu": "You have seen the only member. | You have seen the only member. | You have seen all {n} members.",
+    "affiches_sur": "no members shown out of {total}. | {n} member shown out of {total}. | {n} members shown out of {total}.",
+    "vide_aucun": "No members registered yet",
+    "vide_filtre": "No members match your criteria",
+    "recherche_placeholder": "Name, role, city…",
+    "filtres": "Filters",
+    "statistiques": "Statistics",
+    "stat_membres": "Members",
+    "stat_affiches": "Shown"
+  },
+  "fiche": {
+    "erreur_partage": "Sharing failed. Please try again.",
+    "deja_signale": "You had already reported this profile.",
+    "signalement_pris": "Thank you, your report has been received.",
+    "erreur_signalement": "Reporting failed. Please try again.",
+    "onglets": {
+      "apropos": "About",
+      "expertise": "Expertise"
+    },
+    "titre_page_defaut": "Profile | AfricanS",
+    "profil": "Profile",
+    "modifier_mon_profil": "Edit my profile",
+    "introuvable": "Profile not found",
+    "introuvable_texte": "This profile does not exist or is not publicly visible.",
+    "retour_annuaire": "Back to the directory",
+    "membre_depuis": "Member since {date}",
+    "bio_vide_moi": "You have not added a biography yet.",
+    "bio_vide": "No biography available.",
+    "completer": "Complete my profile",
+    "domaines_expertise": "Areas of expertise",
+    "profil_expert": "Expert profile",
+    "domaine": "Field",
+    "experience": "Experience",
+    "annees": "{n} year | {n} year | {n} years",
+    "biographie": "Biography",
+    "situation_pro": "Professional status",
+    "portfolio": "Portfolio",
+    "apercu_moi": "This is your profile as other members see it.",
+    "entrer_contact": "Get in touch",
+    "envoyer_message": "Send a message",
+    "proposer_rdv": "Suggest a meeting",
+    "connexion_pour_echanger": "Log in to talk with this member.",
+    "amis_requis": "You must be friends to send a message.",
+    "actions": "Actions",
+    "profil_signale": "Profile reported"
+  },
+  "compte": {
+    "erreur_chargement": "Failed to load the profile",
+    "erreur_reseau": "Network error",
+    "erreur_modification": "Failed to update the profile",
+    "profil_modifie": "Profile updated successfully",
+    "erreur_photo": "Failed to upload the photo",
+    "photo_modifiee": "Photo updated successfully",
+    "erreur_mot_de_passe": "Failed to change the password",
+    "mot_de_passe_modifie": "Password changed successfully"
+  }
+}

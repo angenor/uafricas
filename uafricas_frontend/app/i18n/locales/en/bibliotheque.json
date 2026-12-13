@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Explore our African digital and human libraries",
+    "accroche": "Explore our African digital and human libraries",
+    "explorer": "Explore →",
+    "numerique": {
+      "alt": "Digital library",
+      "badge": "Digital",
+      "titre": "Digital Library",
+      "texte": "Access thousands of African books, articles and documents. Your cultural heritage one click away.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Documents"
+    },
+    "humaine": {
+      "alt": "Human library",
+      "badge": "Human",
+      "titre": "Human Libraries",
+      "texte": "Meet living books and share living stories. Human experience at the heart of knowledge.",
+      "tag_temoignages": "Testimonies",
+      "tag_partages": "Sharing"
+    },
+    "stats": {
+      "documents": "Documents Available",
+      "personnes_livres": "Living Books",
+      "territoires": "Territories Represented",
+      "contenu": "African Content"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Digital library | AfricanS",
+    "meta_description": "Access thousands of African books and documents.",
+    "sous_titre": "All knowledge about Africa, one click away",
+    "aide": "What is Librafrica?",
+    "deposer": "Submit a document",
+    "rechercher_sr": "Search for a document",
+    "recherche_placeholder": "Title, author, keyword…",
+    "cliquer_consulter": "Click to view",
+    "lecture_seule": "Read only",
+    "telechargeable": "Downloadable",
+    "aucun_document": "No documents found",
+    "aucun_document_aide": "Try another keyword or another document type.",
+    "contribuer_titre": "Contribute",
+    "contribuer_texte": "Dissertation, thesis, report, study or publication: submit your work to make it accessible to as many people as possible.",
+    "erreur_creation": "Error while creating the document."
+  },
+  "types_document": {
+    "livre": "Book",
+    "article_revue": "Journal article",
+    "rapport": "Report",
+    "roman": "Novel",
+    "these": "Thesis",
+    "memoire": "Dissertation",
+    "autre": "Other"
+  },
+  "rapports": {
+    "auteur": "Author",
+    "co_auteur": "Co-author",
+    "aucun": "None"
+  },
+  "depot": {
+    "titre": "Submit a document",
+    "sous_titre": "Step {n} of {total}: {etape}",
+    "etapes_aria": "Submission steps",
+    "utilisateur": "User",
+    "etapes": {
+      "document": "The document",
+      "classement": "Classification",
+      "auteur": "The author"
+    },
+    "champs": {
+      "titre": "Document title *",
+      "titre_placeholder": "Enter the title",
+      "description": "Description *",
+      "description_placeholder": "Describe the content of the document",
+      "pdf": "PDF document *",
+      "televerser": "Click to upload",
+      "couverture": "Cover image",
+      "facultative": "Optional",
+      "type": "Document type *",
+      "type_choisir": "Select a type",
+      "acces": "Access *",
+      "acces_choisir": "Select an access type",
+      "date": "Publication date *",
+      "auteur": "About the author *",
+      "auteur_placeholder": "Biography and information about the author",
+      "rapport": "Your relationship to the document",
+      "rapport_choisir": "Select your relationship",
+      "consentement": "I, {nom}, agree to the distribution of this publication."
+    },
+    "manques": {
+      "titre": "The document title is required.",
+      "description": "The description is required.",
+      "pdf": "The PDF document is required.",
+      "type": "Choose a document type.",
+      "acces": "Choose an access type.",
+      "date": "The publication date is required.",
+      "auteur": "Information about the author is required.",
+      "consentement": "You must agree to the distribution of this publication."
+    },
+    "envoi_en_cours": "Sending…",
+    "deposer": "Submit"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Human libraries | AfricanS",
+    "meta_description": "Discover living books and share living stories.",
+    "sous_titre": "Meet the people who carry the memory of the continent",
+    "aide": "What is Humantech?",
+    "devenir": "Become a human library",
+    "statut": {
+      "en_attente_titre": "Your request is under review",
+      "en_attente_texte": "Submitted on {date}, an administrator will process it shortly.",
+      "valide_titre": "You are a human library",
+      "valide_texte": "Your registration has been approved. Your profile is visible in the list below.",
+      "rejete_titre": "Your request was not accepted",
+      "rejete_texte": "You can submit a new application."
+    },
+    "rechercher_sr": "Search for a resource person",
+    "recherche_placeholder": "Name, specialty, keyword…",
+    "voir_profil": "View profile",
+    "aucune": "No human libraries found",
+    "aucune_aide": "Try another keyword or another specialty.",
+    "transmettre_titre": "Pass it on",
+    "transmettre_texte": "Elder, griot, expert, witness to history: present what you wish to pass on and join the directory of resource people.",
+    "inscription": {
+      "sous_titre": "Your application will be reviewed by an administrator.",
+      "connexion": "Sign in to submit your application.",
+      "fonction": "Role / Occupation",
+      "fonction_placeholder": "E.g. griot and storyteller, anthropologist, teacher…",
+      "territoire": "Territory of origin",
+      "territoire_choisir": "Select a territory",
+      "biographie": "Biography",
+      "biographie_placeholder": "Describe your background, your knowledge and what you would like to share…",
+      "biographie_aide": "{n} / {min} characters minimum",
+      "specialites": "Specialties",
+      "en_cours": "Registering…",
+      "valider": "Confirm my registration",
+      "erreur": "Error during registration."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Dislike",
+    "recommander": "Recommend",
+    "recommande": "Recommended",
+    "connexion": "Sign in to like, comment on or recommend this human library.",
+    "recommandations": "Recommendations ({n})",
+    "commentaires": "Comments ({n})",
+    "commentaire_placeholder": "Share your experience with this human library…",
+    "aucun_commentaire": "No comments yet.",
+    "recommander_nom": "Recommend {nom}",
+    "temoignage_aide": "Add a testimonial (optional) to support your recommendation.",
+    "temoignage_placeholder": "E.g. A memorable encounter, valuable advice…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "What you can do here",
+    "outils_titre": "Tools at your disposal",
+    "objectif_titre": "Our goal",
+    "compris": "Got it",
+    "humantech": {
+      "intro": "In Africa, they say that when an elder dies, a library burns. {marque} connects those who hold knowledge (elders, griots, experts, witnesses to history) with those who want to learn. Here, we don't lend books: we {ecoute}, gather their life experiences and keep alive the memory of the continent and its diasporas.",
+      "ecoute": "listen to people",
+      "objectif": "Preserve Africa's living intangible heritage, pass on knowledge and experience directly, and give full recognition to those who carry these memories.",
+      "fonctionnalites": {
+        "devenir_titre": "Become a human library",
+        "devenir_texte": "Create your profile and present the fields and experiences you wish to pass on.",
+        "profils_titre": "Browse profiles",
+        "profils_texte": "Explore the biographies, specialties and fields of our resource people.",
+        "rechercher_titre": "Find a resource person",
+        "rechercher_texte": "Find the right person with search and specialty filters.",
+        "reagir_titre": "React & recommend",
+        "reagir_texte": "Like, comment on and recommend the resource people whose knowledge left a mark on you."
+      },
+      "outils": {
+        "repertoire": "Directory of resource people",
+        "recherche": "Search by specialty",
+        "reactions": "Reactions & recommendations"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} brings together work that advances knowledge about Africa: dissertations, theses, studies, reports and publications. The idea is simple: make these resources {faciles}, so that African research and research on Africa benefits as many people as possible.",
+      "faciles": "easy to find, read and download",
+      "objectif": "Broaden access to knowledge, promote African research and research on Africa, and widely share strategic knowledge and reference works.",
+      "fonctionnalites": {
+        "publier_titre": "Publish your work",
+        "publier_texte": "Submit dissertations, theses, reports, studies and articles with information about the author.",
+        "lire_titre": "Read online",
+        "lire_texte": "View documents directly in your browser, with nothing to install.",
+        "rechercher_titre": "Search easily",
+        "rechercher_texte": "Find the right resource with title search and document type filters.",
+        "telecharger_titre": "Download",
+        "telecharger_texte": "Get the files when the author allows it."
+      },
+      "outils": {
+        "bibliotheque": "Digital library",
+        "moteur": "Search engine",
+        "lecture": "Online reading",
+        "telechargement": "Secure download",
+        "gestion": "Document management"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Network error",
+    "chargement_livres": "Error while loading books",
+    "livre_introuvable": "Book not found",
+    "creation_livre": "Error while creating the book",
+    "chargement_biblios": "Error while loading human libraries",
+    "biblio_introuvable": "Human library not found",
+    "inscription": "Error during registration",
+    "authentification": "Authentication required",
+    "chargement_specialites": "Error while loading specialties",
+    "generique": "Error"
+  }
+}

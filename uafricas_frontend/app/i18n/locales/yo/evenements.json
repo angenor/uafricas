@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Àwọn ìṣẹ̀lẹ̀ orí ayélujára ti Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun",
+    "intro": "{marque} ni àyè ìṣẹ̀lẹ̀ yín tó jẹ́ ti orí ayélujára pátápátá, láti kó Áfíríkà, àwọn ọmọ rẹ̀ ní òkè òkun àti ìran Áfíríkà jọ. Wẹ́bínà, àpérò, àpéjọ tàbí ìdánilẹ́kọ̀ọ́ ọwọ́ : a ń pàdé lórí àwọn ọ̀rọ̀ pàtàkì ilẹ̀ ńlá náà láti {accent}.",
+    "intro_accent": "pín èrò, kọ́ ẹ̀kọ́ lọ́wọ́ ara wa àti jọ kọ́ àwọn ojútùú tó ṣe kókó",
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "outils_titre": "Àwọn irinṣẹ́ tí ẹ ní",
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif_texte": "Mímú ìjíròrò gidi ti gbogbo Áfíríkà wà láàyè : títan ìmọ̀ àti àwọn ìṣe rere kálẹ̀, àti mímú àwọn àjọṣepọ̀ àti ìfọwọ́sowọ́pọ̀ tuntun wáyé kárí ilẹ̀ ńlá náà àti láàrin àwọn ọmọ rẹ̀ ní òkè òkun.",
+    "fonctions": {
+      "organiser_titre": "Ṣètò àwọn ìṣẹ̀lẹ̀ yín",
+      "organiser_texte": "Wẹ́bínà, àpérò, àpéjọ tàbí ìdánilẹ́kọ̀ọ́ àjọṣe : ẹ bẹ̀rẹ̀ kí ẹ sì darí ìṣẹ̀lẹ̀ yín pẹ̀lú títẹ díẹ̀.",
+      "participer_titre": "Kópa ní tààrà",
+      "participer_texte": "Ẹ forúkọsílẹ̀ lórí ayélujára, ẹ sọ̀rọ̀ nígbà ìpàdé kí ẹ sì béèrè ìbéèrè yín ní àkókò gan-an.",
+      "revoir_titre": "Tún wò nígbàkúùgbà",
+      "revoir_texte": "Lẹ́yìn tí ìṣẹ̀lẹ̀ bá parí, àtúngbéjáde rẹ̀ yóò wà nígbà tí ẹ bá fẹ́."
+    }
+  },
+  "outils": {
+    "visioconference": "Ìpàdé fídíò",
+    "streaming": "Ìgbéjáde ní tààrà",
+    "chat": "Ìfọ̀rọ̀wérọ̀ alájọṣe",
+    "inscriptions": "Ìṣàkóso ìforúkọsílẹ̀"
+  },
+  "format": {
+    "tous": "Gbogbo irú",
+    "en_ligne": "Lórí ayélujára",
+    "presentiel": "Ní ojúkojú",
+    "hybride": "Àdàpọ̀"
+  },
+  "thematiques": {
+    "developpement_durable": "Ìdàgbàsókè alágbéró",
+    "environnement_climat": "Àyíká & Ojú ọjọ́",
+    "entrepreneuriat": "Iṣẹ́ òwò",
+    "education_formation": "Ẹ̀kọ́ & Ìdánilẹ́kọ̀ọ́",
+    "sante_bien_etre": "Ìlera & Àlàáfíà",
+    "agriculture": "Iṣẹ́ àgbẹ̀ & Oúnjẹ",
+    "technologie_numerique": "Ìmọ̀ ẹ̀rọ & Dìjítà",
+    "culture_arts": "Àṣà & Iṣẹ́ ọnà",
+    "gouvernance": "Ìṣàkóso & Àwùjọ aráàlú",
+    "energie": "Agbára iná",
+    "economie_finance": "Ọrọ̀ ajé & Ìṣúná",
+    "genre_inclusion": "Akọ-abo & Ìfisí",
+    "jeunesse_leadership": "Ọ̀dọ́ & Aṣáájú",
+    "tourisme_patrimoine": "Ìrìn-àjò afẹ́ & Ohun-ìní àṣà",
+    "sport": "Eré ìdárayá",
+    "autre": "Òmíràn"
+  },
+  "filtres": {
+    "tous_territoires": "Gbogbo agbègbè",
+    "proposer": "Dábàá ìṣẹ̀lẹ̀ kan"
+  },
+  "zones": {
+    "mondial": "Àgbáyé",
+    "afrique": "Áfíríkà",
+    "hors_afrique": "Lẹ́yìn Áfíríkà"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Pa máíkì",
+      "activer_micro": "Tan máíkì",
+      "couper_camera": "Pa kámẹ́rà",
+      "activer_camera": "Tan kámẹ́rà",
+      "arreter_ecran": "Dá pínpín ojú ìbòjú dúró",
+      "partager_ecran": "Pín ojú ìbòjú",
+      "baisser_main": "Sọ ọwọ́ kalẹ̀",
+      "lever_main": "Na ọwọ́ sókè",
+      "cloturer_direct": "Parí ìgbéjáde ní tààrà",
+      "cloturer": "Parí",
+      "quitter_direct": "Kúrò nínú ìgbéjáde ní tààrà"
+    },
+    "moderation": {
+      "titre": "Ìṣàkóso",
+      "demandes": "Ìbéèrè láti sọ̀rọ̀",
+      "aucune_demande": "Kò sí ìbéèrè kankan lọ́wọ́lọ́wọ́.",
+      "promouvoir": "Gbé sókè",
+      "participants": "Àwọn olùkópa",
+      "aucun_participant": "Kò sí olùkópa mìíràn.",
+      "retrograder_titre": "Dá padà sí òǹwòran",
+      "retrograder": "Dá padà",
+      "retirer_titre": "Yọ kúrò nínú ìgbéjáde ní tààrà"
+    },
+    "roles": {
+      "intervenant": "Olùsọ̀rọ̀",
+      "spectateur": "Òǹwòran",
+      "organisateur": "Olùṣètò"
+    },
+    "envoyer_reaction": "Fi ìhùwàsí {emoji} ránṣẹ́",
+    "chat": {
+      "titre": "Ìfọ̀rọ̀wérọ̀ ní tààrà",
+      "fermer": "Pa ìfọ̀rọ̀wérọ̀ dé",
+      "aucun_message": "Kò sí ìfiránṣẹ́ kankan lọ́wọ́lọ́wọ́. Ẹ bẹ̀rẹ̀ ìjíròrò !",
+      "placeholder": "Ìfiránṣẹ́ yín…",
+      "invite": "Àlejò"
+    },
+    "salle": {
+      "direct": "Ní tààrà",
+      "badge_direct": "NÍ TÀÀRÀ",
+      "reconnexion": "Ń tún sopọ̀…",
+      "connexion_impossible": "Kò ṣeé sopọ̀ mọ́ ìgbéjáde ní tààrà",
+      "service_indisponible": "Iṣẹ́ ìgbéjáde kò sí lárọ̀ọ́wọ́tó fún ìgbà díẹ̀. Ẹ gbìyànjú lẹ́ẹ̀kan sí i láìpẹ́.",
+      "lien_externe": "Darapọ̀ nípasẹ̀ lìǹkì òde",
+      "revenir": "Padà sí ìṣẹ̀lẹ̀ náà",
+      "vous": " (ẹ̀yin)",
+      "activez_camera": "Ẹ tan kámẹ́rà yín láti bẹ̀rẹ̀ ìgbéjáde.",
+      "attente_organisateur": "Ń dúró de ìgbéjáde olùṣètò…"
+    },
+    "page": {
+      "connexion": "Ń sopọ̀ mọ́ ìgbéjáde ní tààrà…",
+      "acces_impossible": "Kò ṣeé wọ ìgbéjáde ní tààrà",
+      "titre_page": "Ní tààrà · {titre}",
+      "titre_page_defaut": "Ní tààrà | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Àwọn ìṣẹ̀lẹ̀ orí ayélujára yín fún gbogbo Áfíríkà",
+    "compris": "Ó yé mi"
+  },
+  "partage": {
+    "texte_defaut": "Ẹ wo « {titre} » lórí AfricanS",
+    "email": "Ímeèlì",
+    "titre": "Pín ìṣẹ̀lẹ̀ yìí",
+    "plus": "Síwájú sí i…",
+    "lien_copie": "A ti ṣe ẹ̀dà lìǹkì !",
+    "copie": "A ti ṣe ẹ̀dà !",
+    "partager_sur": "Pín lórí {reseau}",
+    "plus_options": "Àwọn ọ̀nà ìpínpín mìíràn"
+  },
+  "modal": {
+    "etape_sur": "Ìgbésẹ̀ {n} nínú {total} : {titre}",
+    "etapes_aria": "Àwọn ìgbésẹ̀ àbá náà",
+    "etapes": {
+      "evenement": "Ìṣẹ̀lẹ̀ náà",
+      "quand_ou": "Ìgbà àti ibo",
+      "organisateur": "Olùṣètò"
+    },
+    "titre_label": "Àkọlé *",
+    "titre_placeholder": "Àkọlé ìṣẹ̀lẹ̀ náà",
+    "description_label": "Àpèjúwe *",
+    "description_placeholder": "Ẹ ṣàpèjúwe ìṣẹ̀lẹ̀ yín…",
+    "thematique_label": "Kókó ọ̀rọ̀ *",
+    "choisir_thematique": "Yan kókó ọ̀rọ̀ kan",
+    "couverture": "Àwòrán ìbòrí",
+    "facultative": "Àṣàyàn",
+    "type_label": "Irú *",
+    "choisir_type": "Yan irú kan",
+    "territoire_label": "Agbègbè *",
+    "choisir_territoire": "Yan agbègbè kan",
+    "ville_label": "Ìlú *",
+    "ville": "Ìlú",
+    "debut_label": "Ìbẹ̀rẹ̀ *",
+    "fin_label": "Òpin *",
+    "adresse": "Àdírẹ́sì gangan",
+    "adresse_placeholder": "Òpópónà, àdúgbò, ilé…",
+    "lien_connexion": "Lìǹkì ìsopọ̀",
+    "nombre_places": "Iye àyè",
+    "places_placeholder": "Ẹ fi sílẹ̀ ní òfo tí kò bá ní ààlà",
+    "vous_publiez": "Ẹ ń tẹ̀ ẹ́ jáde *",
+    "nom_organisation_label": "Orúkọ àjọ *",
+    "nom_organisation_placeholder": "Orúkọ àjọ olùṣètò",
+    "courriel_contact": "Ímeèlì ìkànsí",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Fóònù",
+    "site_web": "Ojú òpó wẹ́ẹ̀bù",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Fi sílẹ̀",
+    "erreurs": {
+      "titre": "Àkọlé jẹ́ dandan.",
+      "description": "Àpèjúwe jẹ́ dandan.",
+      "thematique": "Ẹ yan kókó ọ̀rọ̀ kan.",
+      "type": "Ẹ yan irú ìṣẹ̀lẹ̀ kan.",
+      "territoire": "Ẹ yan agbègbè kan.",
+      "ville": "Ìlú jẹ́ dandan.",
+      "date_debut": "Ọjọ́ ìbẹ̀rẹ̀ jẹ́ dandan.",
+      "date_fin": "Ọjọ́ òpin jẹ́ dandan.",
+      "fin_apres_debut": "Òpin gbọ́dọ̀ wà lẹ́yìn ìbẹ̀rẹ̀.",
+      "nom_organisation": "Orúkọ àjọ jẹ́ dandan."
+    }
+  },
+  "organisateur": {
+    "personnel": "Ní orúkọ ara mi",
+    "personnel_aide": "Ẹ̀yin ni olùṣètò",
+    "organisation": "Ní orúkọ àjọ kan",
+    "organisation_aide": "Orúkọ àjọ náà ni yóò hàn"
+  },
+  "mes": {
+    "vide": "Ẹ kò tíì dábàá ìṣẹ̀lẹ̀ kankan.",
+    "inscrits_suffixe": "olùforúkọsílẹ̀ | olùforúkọsílẹ̀ | olùforúkọsílẹ̀",
+    "demarrer_direct": "Bẹ̀rẹ̀ ìgbéjáde ní tààrà",
+    "inscrits": "Àwọn olùforúkọsílẹ̀",
+    "aucun_inscrit": "Kò sí olùforúkọsílẹ̀ kankan lọ́wọ́lọ́wọ́.",
+    "modifier_titre": "Ṣàtúnṣe ìṣẹ̀lẹ̀ náà",
+    "lien_participation": "Lìǹkì ìkópa lórí ayélujára",
+    "lien_enregistrement": "Lìǹkì fídíò àkọsílẹ̀ (YouTube)",
+    "lien_enregistrement_aide": "Yóò hàn nínú ẹ̀rọ ìwòran lójú-ìwé lẹ́yìn tí ìṣẹ̀lẹ̀ bá parí.",
+    "date_debut_label": "Ọjọ́ & àkókò ìbẹ̀rẹ̀ *",
+    "date_fin_label": "Ọjọ́ & àkókò òpin",
+    "nombre_total_places": "Àpapọ̀ iye àyè",
+    "vide_illimite": "Òfo tí kò bá ní ààlà",
+    "contact_organisateur": "Ìkànsí olùṣètò",
+    "email": "Ímeèlì",
+    "apercu": "Àwòtẹ́lẹ̀",
+    "conserver_image": "Ẹ fi sílẹ̀ ní òfo láti pa àwòrán tó wà báyìí mọ́.",
+    "supprimer_titre": "Ṣé kí ẹ pa ìṣẹ̀lẹ̀ náà rẹ́ ?",
+    "supprimer_texte": "A ó yọ « {titre} » kúrò pátápátá. Iṣẹ́ yìí kò ṣeé yí padà.",
+    "modification_echouee": "Àtúnṣe náà kùnà. Ẹ ṣàyẹ̀wò àwọn àyè náà."
+  },
+  "etats": {
+    "annule": "Ti fagilé",
+    "termine": "Ti parí"
+  },
+  "forum": {
+    "titre_page": "Àpéjọ : Àwọn ìṣẹ̀lẹ̀ & ìpàdé | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang àti Africalive : àwọn àyè ìpàdé mẹ́ta ti pẹpẹ yìí.",
+    "espaces": {
+      "codimoi": "Kíkọ àti fífi ìmọ̀ Áfíríkà lélẹ̀, ẹ̀kọ́, ìlera, iṣẹ́ àgbẹ̀.",
+      "afrolang": "Ẹ mọ àwọn èdè àti àṣà Áfíríkà nípasẹ̀ ètò èdè wa.",
+      "evenements_titre": "Àwọn ìṣẹ̀lẹ̀ & ìdánilẹ́kọ̀ọ́",
+      "evenements": "Ẹ kópa nínú àwọn ìṣẹ̀lẹ̀ àṣà, ìdánilẹ́kọ̀ọ́ àti ìpàdé àwùjọ."
+    },
+    "titre": "Àpéjọ",
+    "sous_titre": "Àwọn ìṣẹ̀lẹ̀ & ìpàdé",
+    "aide": "Kí ni Africalive ?",
+    "voir_evenements": "Wo àwọn ìṣẹ̀lẹ̀",
+    "decouvrir": "Ṣàwárí"
+  },
+  "forums": {
+    "non_trouvee": "A kò rí àtẹ̀jáde náà",
+    "retour": "Padà sí àwọn àpéjọ",
+    "fil_evenements": "Àwọn ìṣẹ̀lẹ̀",
+    "fil_forums": "Àwọn àpéjọ",
+    "detail": "Àlàyé",
+    "titre_page_detail": "Àlàyé Àpéjọ | AfricanS",
+    "hero_description": "Ẹ jẹ́ ká pa àwọn àṣà wa tó dára jù lọ mọ́",
+    "faire_publication": "Ṣe àtẹ̀jáde kan",
+    "aucune_publication": "A kò rí àtẹ̀jáde kankan",
+    "soyez_premier": "Ẹ jẹ́ ẹni àkọ́kọ́ láti pín ìmọ̀ yín !",
+    "titre_page": "Àwọn àpéjọ - Kíkọ àwọn iye sílẹ̀ | AfricanS"
+  },
+  "detail": {
+    "evenement": "Ìṣẹ̀lẹ̀",
+    "introuvable": "A kò rí ìṣẹ̀lẹ̀ náà",
+    "introuvable_aide": "Ó ṣeé ṣe kí wọ́n ti fagilé e tàbí yọ ọ́ kúrò.",
+    "participants_connectes": "kò sí olùkópa tó ti sopọ̀ | olùkópa {n} ti sopọ̀ | olùkópa {n} ti sopọ̀",
+    "rejoindre_mon_direct": "Darapọ̀ mọ́ ìgbéjáde mi ní tààrà",
+    "rejoindre_direct": "Darapọ̀ mọ́ ìgbéjáde ní tààrà",
+    "connectez_rejoindre": "Ẹ wọlé láti darapọ̀",
+    "inscrivez_rejoindre": "Ẹ forúkọsílẹ̀ láti darapọ̀ mọ́ ìgbéjáde ní tààrà",
+    "capacite_atteinte": "Àyè ti kún, ẹ gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn náà",
+    "direct_pas_ouvert": "Ìgbéjáde ní tààrà kò tíì ṣí.",
+    "ouvrir_direct": "Ṣí ìgbéjáde ní tààrà",
+    "direct_termine": "Ìgbéjáde ní tààrà ti ìṣẹ̀lẹ̀ yìí ti parí.",
+    "infos_pratiques": "Ìsọfúnni tó wúlò",
+    "horaire": "Àkókò",
+    "format": "Irú",
+    "adresse": "Àdírẹ́sì",
+    "lien_participation": "Lìǹkì ìkópa",
+    "rediffusion": "Àtúngbéjáde",
+    "rediffusion_iframe": "Àtúngbéjáde ìṣẹ̀lẹ̀ náà",
+    "voir_rediffusion": "Wo àtúngbéjáde",
+    "retour_evenements": "Padà sí àwọn ìṣẹ̀lẹ̀",
+    "inscription": "Ìforúkọsílẹ̀",
+    "sur_places": "nínú àyè {n} | nínú àyè {n} | nínú àyè {n}",
+    "inscription_confirmee": "A ti jẹ́rìísí ìforúkọsílẹ̀",
+    "s_inscrire": "Forúkọsílẹ̀ fún ìṣẹ̀lẹ̀ yìí",
+    "connectez_inscrire": "Ẹ wọlé láti forúkọsílẹ̀.",
+    "au_nom_de": "Ní orúkọ {nom}",
+    "nom_propre": "Ti tẹ̀ jáde ní orúkọ ara ẹni",
+    "og_defaut": "Àwọn ìṣẹ̀lẹ̀ & ìdánilẹ́kọ̀ọ́ fún gbogbo Áfíríkà | AfricanS",
+    "og_rejoignez": "Ẹ darapọ̀ mọ́ « {titre} » lórí AfricanS.",
+    "og_rejoignez_lieu": "Ẹ darapọ̀ mọ́ « {titre} » ní {lieu} lórí AfricanS.",
+    "titre_page_defaut": "Ìṣẹ̀lẹ̀ | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Ń bọ̀",
+    "en_cours": "Ń lọ lọ́wọ́"
+  },
+  "liste": {
+    "titre_page": "Africalive : Àwọn ìṣẹ̀lẹ̀ & ìdánilẹ́kọ̀ọ́ | AfricanS",
+    "meta_description": "Wẹ́bínà, àpérò, àpéjọ àti ìdánilẹ́kọ̀ọ́ ti Áfíríkà àti àwọn ọmọ rẹ̀ ní òkè òkun.",
+    "sous_titre": "Wẹ́bínà, àpérò, àpéjọ àti ìdánilẹ́kọ̀ọ́",
+    "grille": "Àtẹ",
+    "carte": "Máàpù",
+    "erreur_chargement": "Àṣìṣe nígbà ìgbéwọlé",
+    "aucun": "A kò rí ìṣẹ̀lẹ̀ kankan",
+    "aucun_aide": "Ẹ gbìyànjú láti ṣàtúnṣe àwọn àṣẹ́ yín, tàbí kí ẹ dábàá ìṣẹ̀lẹ̀ tuntun.",
+    "nb_evenements": "ìṣẹ̀lẹ̀ {n} | ìṣẹ̀lẹ̀ {n} | ìṣẹ̀lẹ̀ {n}",
+    "legende": {
+      "disponibles": "Àwọn ìṣẹ̀lẹ̀ tó wà",
+      "selectionne": "Tí a yàn",
+      "aucun": "Kò sí ìṣẹ̀lẹ̀"
+    },
+    "cliquez_territoire": "Ẹ tẹ agbègbè tí a fi hàn láti wo àwọn ìṣẹ̀lẹ̀ rẹ̀.",
+    "filtres": "Àwọn àṣẹ́",
+    "annee": "Ọdún",
+    "zone": "Ẹkùn"
+  }
+}

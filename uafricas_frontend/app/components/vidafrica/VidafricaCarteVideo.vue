@@ -5,6 +5,11 @@ import { LANGUES_LABELS, formaterDuree } from '~/mocks/vidafrica'
 const props = defineProps<{
   video: VideoAfrica
 }>()
+
+const { t, te } = useI18n()
+/** Libellé traduit d'une langue de sous-titre, repli sur la table du mock puis le code. */
+const libelleLangue = (code: string): string =>
+  te(`vidafrica.langues.${code}`) ? t(`vidafrica.langues.${code}`) : (LANGUES_LABELS[code] || code)
 </script>
 
 <template>
@@ -27,7 +32,7 @@ const props = defineProps<{
       <!-- Icône lecture (indique qu'il s'agit d'une vidéo) -->
       <div class="absolute inset-0 flex items-center justify-center">
         <span class="w-14 h-14 rounded-full bg-black/50 flex items-center justify-center group-hover:bg-custom-chocolat/80 transition-colors">
-          <font-awesome-icon icon="play" class="text-white text-lg ml-0.5" />
+          <font-awesome-icon icon="play" class="text-white text-lg ms-0.5" />
         </span>
       </div>
 
@@ -49,7 +54,7 @@ const props = defineProps<{
           v-for="lang in video.languesDisponibles.slice(0, 3)" :key="lang"
           class="text-xs bg-af-fond text-af-corps px-2 py-0.5 rounded-full"
         >
-          {{ LANGUES_LABELS[lang] || lang }}
+          {{ libelleLangue(lang) }}
         </span>
         <span v-if="video.languesDisponibles.length > 3" class="text-xs text-af-atone">
           +{{ video.languesDisponibles.length - 3 }}

@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Codifying values | AfricanS",
+    "aide": "What is Codimoi?",
+    "nouvelle_publication": "New post",
+    "categorie": "Category",
+    "tous_territoires": "All territories",
+    "effacer_filtres": "Clear filters",
+    "publications": "Posts",
+    "erreur_chargement": "Posts could not be loaded",
+    "voir_plus": "See more posts",
+    "aucune_correspondance": "No posts match your criteria",
+    "aucune_publication": "No posts yet",
+    "publier_premiere": "Post the first value",
+    "recherche_placeholder": "Proverb, story, keyword…"
+  },
+  "rail": {
+    "statistiques": "Codimoi statistics",
+    "publications_totales": "Total posts",
+    "ventilation_note": "Breakdown based on the {n} posts displayed.",
+    "mes_amis": "My friends",
+    "envoyer_message": "Send a message to {nom}",
+    "aucun_ami": "No friends yet.",
+    "connectez_vous_amis": "Log in to find your friends.",
+    "posts_populaires": "Popular posts",
+    "aucun_post_populaire": "No popular posts."
+  },
+  "sidebar": {
+    "aucun_ami": "No friends yet",
+    "aucun_post_populaire": "No popular posts",
+    "total_likes": "Total likes",
+    "total_vues": "Total views"
+  },
+  "stats": {
+    "proverbes": "Proverbs & sayings",
+    "citations": "Quotes",
+    "ressources": "Historical resources",
+    "bonnes_pratiques": "Good practices",
+    "likes": "Likes"
+  },
+  "toast": {
+    "erreur_commentaire": "Error while posting the comment",
+    "lien_copie": "Link copied to clipboard.",
+    "publication_creee": "Post created.",
+    "erreur_creation": "Error while creating"
+  },
+  "filtres": {
+    "tout": "All",
+    "proverbe_adage": "Proverbs & Sayings",
+    "citation": "Quotes",
+    "ressource_historique": "History",
+    "bonne_pratique": "Good practices",
+    "recherche_placeholder": "Search for a proverb, a quote, an author..."
+  },
+  "categories": {
+    "proverbe_adage": "Proverb/Saying",
+    "citation": "Quote",
+    "ressource_historique": "History",
+    "bonne_pratique": "Good practice"
+  },
+  "erreurs": {
+    "chargement_posts": "Error while loading posts",
+    "post_introuvable": "Post not found",
+    "creation_post": "Error while creating the post",
+    "reaction": "Error while reacting",
+    "chargement_commentaires": "Error while loading comments",
+    "creation_commentaire": "Error while creating the comment",
+    "reseau": "Network error"
+  },
+  "publier": {
+    "titre": "New post",
+    "sous_titre": "Share an African value",
+    "selectionnez": "Select…",
+    "groupe_ethnique": "Ethnic group",
+    "aucun": "None",
+    "proverbe_citation": "Proverb / Quote",
+    "titre_contenu": "Content title",
+    "proverbe_placeholder": "Enter the proverb or quote…",
+    "titre_placeholder": "Title of your post…",
+    "auteur_citation": "Author of the quote",
+    "auteur_placeholder": "E.g. Nelson Mandela",
+    "couleur_fond": "Background colour",
+    "couleur": "Colour {couleur}",
+    "explication": "Explanation / Context",
+    "explication_placeholder": "Explain the meaning or context of this value…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "wisdom, proverb, africa",
+    "hashtags_aide": "Separated by commas.",
+    "publication_en_cours": "Posting…",
+    "erreur_obligatoires": "Category, content and territory are required."
+  },
+  "carte": {
+    "explication": "Explanation",
+    "explication_deux_points": "Explanation:",
+    "non_specifie": "Not specified"
+  },
+  "modale": {
+    "vues_non_comptees": "(views not counted)",
+    "commentaires": "Comments ({n})",
+    "commentaire_placeholder": "Share your thoughts...",
+    "aucun_commentaire": "No comments yet.",
+    "premier_commentaire": "Be the first to comment!"
+  },
+  "decouverte": {
+    "titre": "What is Codimoi?",
+    "sous_titre": "The digital memory of Africa and its diasporas",
+    "intro": "The history, traditions and knowledge of Africa and of people of African descent can sometimes be lost over time. {marque} is an online collective memory where everyone can {actions} stories, proverbs, traditions and knowledge, so that nothing precious disappears.",
+    "intro_actions": "document, preserve and share",
+    "ce_que_vous_pouvez": "What you can do there",
+    "recits_titre": "Share your stories",
+    "recits_texte": "Publish historical accounts, preserve testimonies and document traditions and practices.",
+    "patrimoine_titre": "Intangible heritage",
+    "patrimoine_texte": "Proverbs, sayings, quotes and ancestral knowledge, showcased and passed on.",
+    "bibliotheque_titre": "Memory library",
+    "bibliotheque_texte": "A collective memory open to all, organised by theme and easy to browse.",
+    "outils_titre": "Tools at your disposal",
+    "outil_bibliotheque": "Digital library",
+    "outil_recherche": "Advanced search",
+    "outil_classement": "Thematic classification",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "To preserve and pass on African memory, share historical knowledge and strengthen, from generation to generation, the sense of belonging and continuity between Africa and its diasporas.",
+    "compris": "Got it"
+  }
+}

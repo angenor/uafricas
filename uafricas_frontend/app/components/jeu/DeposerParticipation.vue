@@ -1,6 +1,6 @@
 <template>
   <form class="flex flex-col gap-4 rounded-lg border-2 border-af-encre/10 bg-af-surface p-5" @submit.prevent="envoyer">
-    <h3 class="text-[19px]/[1.3] font-bold text-af-encre">{{ remplace ? `Remplacer ma ${nomMedia}` : `Déposer ma ${nomMedia}` }}</h3>
+    <h3 class="text-[19px]/[1.3] font-bold text-af-encre">{{ remplace ? (estVideo ? 'Remplacer ma vidéo' : t('jeu.deposer.remplacer_titre')) : (estVideo ? 'Déposer ma vidéo' : t('jeu.deposer.deposer_titre')) }}</h3>
 
     <!-- Vidéo (spec 015) -->
     <div v-if="estVideo" class="flex flex-col gap-2">
@@ -55,30 +55,30 @@
 
     <!-- Photo -->
     <label v-else class="flex flex-col gap-2">
-      <span class="text-[14px]/[1.4] font-bold text-af-encre">Photo (JPEG, PNG ou WebP)</span>
+      <span class="text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.deposer.photo_formats') }}</span>
       <div
         class="grid min-h-44 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-af-orange/50 bg-af-orange/5"
         :class="apercu ? '' : 'p-6'"
       >
-        <img v-if="apercu" :src="apercu" alt="Aperçu de la photo choisie" class="max-h-72 w-full object-contain">
+        <img v-if="apercu" :src="apercu" :alt="t('jeu.deposer.apercu_alt')" class="max-h-72 w-full object-contain">
         <span v-else class="text-center text-[14px]/[1.5] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-image" class="mb-2 block text-2xl text-af-atone" />
-          {{ memoire ? 'Choisissez une photo ancienne de votre famille' : 'Choisissez une photo prise par vous' }}
+          {{ memoire ? 'Choisissez une photo ancienne de votre famille' : t('jeu.deposer.choisissez') }}
         </span>
       </div>
-      <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[14px] text-af-corps file:mr-3 file:rounded-md file:border-0 file:bg-af-chocolat/10 file:px-3 file:py-2 file:font-bold file:text-af-chocolat" @change="choisir">
+      <input type="file" accept="image/jpeg,image/png,image/webp" class="text-[14px] text-af-corps file:me-3 file:rounded-md file:border-0 file:bg-af-chocolat/10 file:px-3 file:py-2 file:font-bold file:text-af-chocolat" @change="choisir">
     </label>
 
     <label class="flex flex-col gap-1.5">
       <span class="flex justify-between text-[14px]/[1.4] font-bold text-af-encre">
-        Légende <span class="font-normal text-af-atone">{{ legende.length }} / 200</span>
+        {{ t('jeu.deposer.legende') }} <span class="font-normal text-af-atone">{{ legende.length }} / 200</span>
       </span>
       <input
         v-model="legende"
         type="text"
         maxlength="200"
         class="rounded-lg border border-af-bordure bg-af-surface px-3 py-2.5 text-[15px] text-af-encre focus-visible:outline-2 focus-visible:outline-af-chocolat"
-        :placeholder="estVideo ? 'Un proverbe baoulé, dit par ma mère' : 'Le plat de ma grand-mère, à Kumasi'"
+        :placeholder="estVideo ? 'Un proverbe baoulé, dit par ma mère' : t('jeu.deposer.legende_placeholder')"
       >
     </label>
 
@@ -120,7 +120,7 @@
 
     <p class="flex items-start gap-2 text-[13px]/[1.5] text-af-corps">
       <font-awesome-icon icon="fa-solid fa-circle-info" class="mt-0.5 text-af-atone" />
-      Votre {{ nomMedia }} sera relue par l'équipe avant publication. Vous serez prévenu de la décision.
+      {{ estVideo ? 'Votre vidéo sera relue par l\'équipe avant publication. Vous serez prévenu de la décision.' : t('jeu.deposer.relecture') }}
     </p>
 
     <p v-if="envoi && estVideo && fichier" class="text-[13px]/[1.4] text-af-corps" aria-live="polite">
@@ -129,9 +129,9 @@
     <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
 
     <div class="flex justify-end gap-3">
-      <AfricansBouton v-if="remplace" variante="secondaire" @click="$emit('annuler')">Annuler</AfricansBouton>
+      <AfricansBouton v-if="remplace" variante="secondaire" @click="$emit('annuler')">{{ t('commun.actions.annuler') }}</AfricansBouton>
       <AfricansBouton type="submit" icone="fa-solid fa-paper-plane" :desactive="envoi || (!fichier && !remplace)" :tourne="envoi">
-        {{ remplace ? 'Envoyer à la relecture' : 'Déposer' }}
+        {{ remplace ? t('jeu.deposer.envoyer_relecture') : t('jeu.deposer.deposer') }}
       </AfricansBouton>
     </div>
   </form>
@@ -160,6 +160,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ depose: [participation: MaParticipationAPI], annuler: [] }>()
 
+const { t } = useI18n()
 const RECIT_MIN = 40
 const RECIT_MAX = 2000
 const VIDEO_POIDS_MAX = 100 * 1024 * 1024
@@ -168,7 +169,6 @@ const VIDEO_DUREE_MAX_S = 60
 const { deposer, remplacer } = useConcours()
 
 const estVideo = computed(() => props.format === 'video')
-const nomMedia = computed(() => estVideo.value ? 'vidéo' : 'photo')
 const memoire = computed(() => props.collection === 'memoire_familles')
 const avecRecit = computed(() => !!props.recitRequis || memoire.value)
 const anneeCourante = new Date().getFullYear()
@@ -250,7 +250,7 @@ const envoyer = async () => {
     if (p) emit('depose', p)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, `Votre ${nomMedia.value} n'a pas pu être envoyée.`)
+    erreur.value = messageErreurJeu(e, estVideo.value ? 'Votre vidéo n\'a pas pu être envoyée.' : t('jeu.deposer.echec'))
   }
   finally {
     envoi.value = false

@@ -29,12 +29,13 @@ interface MesPistesResultat {
  * Toutes les écritures sont authentifiées via le JWT du store utilisateur.
  */
 export const useVidafricaContribution = () => {
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
 
   const enTete = (): Record<string, string> => {
-    if (!userStore.accessToken) throw new Error('Authentification requise')
+    if (!userStore.accessToken) throw new Error(t('vidafrica.erreurs.authentification_requise'))
     return { Authorization: `Bearer ${userStore.accessToken}` }
   }
 

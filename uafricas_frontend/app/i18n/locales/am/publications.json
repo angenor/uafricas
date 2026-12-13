@@ -1,0 +1,87 @@
+{
+  "anonyme": "ስም-አልባ",
+  "africanite": {
+    "erreur_reseau": "የአውታረ መረብ ስህተት",
+    "publication_impossible": "መለጠፍ አልተቻለም"
+  },
+  "composeur": {
+    "label": "አንድ ነገር አጋራ",
+    "placeholder": "ዛሬ አንድ ነገር ያጋሩ…"
+  },
+  "contribution": {
+    "prejuge": "የተሳሳተ አመለካከት",
+    "realite": "እውነታ",
+    "objectif": "ዓላማ",
+    "urgence": "አጣዳፊነት: {valeur}",
+    "gravite": "ክብደት: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "ምንም ክፍት ክፍለ ጊዜ የለም | {n} ክፍት ክፍለ ጊዜ | {n} ክፍት ክፍለ ጊዜዎች",
+    "suivre": "ቀጥታውን ተከታተል",
+    "action": "በቀጥታ ክፍል እየመራ ነው"
+  },
+  "partage": {
+    "a_partage": "{objet} አጋርቷል",
+    "a_partage_publication": "ልጥፍ አጋርቷል",
+    "a_partage_profil": "መገለጫ አጋርቷል",
+    "a_partage_territoire": "ግዛት አጋርቷል",
+    "a_partage_video": "ቪዲዮ አጋርቷል",
+    "decouvrir": "አግኝ",
+    "badge_profil": "መገለጫ",
+    "badge_biblio": "ቤተ መጻሕፍት"
+  },
+  "element": {
+    "secteur": {
+      "label": "ዘርፍ",
+      "article": "የዕድል ዘርፍ",
+      "pied": "የዕድል ዘርፍ"
+    },
+    "recette": {
+      "label": "የምግብ አሰራር",
+      "article": "የምግብ አሰራር",
+      "pied": "የምግብ አሰራር"
+    },
+    "site": {
+      "label": "ቦታ",
+      "article": "የቱሪስት መስህብ",
+      "pied": "የቱሪስት መስህብ"
+    },
+    "personnalite": {
+      "label": "ታዋቂ ሰው",
+      "article": "ታዋቂ ሰው",
+      "pied": "ታዋቂ ሰው"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "የቴሌቪዥን ቻናል አጋርቷል",
+      "badge": "ቻናል"
+    },
+    "station_radio": {
+      "verbe": "የሬዲዮ ጣቢያ አጋርቷል",
+      "badge": "ጣቢያ"
+    },
+    "emission_tele": {
+      "verbe": "የቴሌቪዥን ፕሮግራም አጋርቷል",
+      "badge": "የቲቪ ፕሮግራም"
+    },
+    "emission_radio": {
+      "verbe": "የሬዲዮ ፕሮግራም አጋርቷል",
+      "badge": "የሬዲዮ ፕሮግራም"
+    },
+    "episode_tele": {
+      "verbe": "የቴሌቪዥን ክፍል አጋርቷል",
+      "badge": "የቲቪ ክፍል"
+    },
+    "episode_radio": {
+      "verbe": "የሬዲዮ ክፍል አጋርቷል",
+      "badge": "የሬዲዮ ክፍል"
+    }
+  },
+  "territoire": {
+    "capitale": "ዋና ከተማ:",
+    "decouvrir": "ግዛቱን አግኝ",
+    "voir_fiche": "ሰነዱን ተመልከት"
+  }
+}

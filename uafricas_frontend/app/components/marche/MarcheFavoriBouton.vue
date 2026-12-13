@@ -3,7 +3,7 @@
     type="button"
     class="flex items-center justify-center transition-all"
     :class="classeBouton"
-    :title="actif ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+    :title="actif ? $t('marche.favori.retirer') : $t('marche.favori.ajouter')"
     :disabled="enCours"
     @click.prevent.stop="basculer"
   >
@@ -11,8 +11,8 @@
       :icon="[actif ? 'fas' : 'far', 'heart']"
       :class="actif ? 'text-af-live' : 'text-af-atone-2'"
     />
-    <span v-if="avecLibelle" class="ml-2 text-sm font-medium">
-      {{ actif ? 'En favori' : 'Ajouter aux favoris' }}
+    <span v-if="avecLibelle" class="ms-2 text-sm font-medium">
+      {{ actif ? $t('marche.favori.en_favori') : $t('marche.favori.ajouter') }}
     </span>
   </button>
 </template>

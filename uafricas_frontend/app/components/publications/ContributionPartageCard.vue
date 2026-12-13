@@ -5,6 +5,9 @@ const props = defineProps<{
   partage: PartageContributionAPI
 }>()
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
 
@@ -64,7 +67,7 @@ const photoAuteur = computed(() => resoudreUrl(props.partage.auteur.photo_url))
 
 const nomAuteur = computed(() => {
   const { prenom, nom } = props.partage.auteur
-  return `${prenom ?? ''} ${nom ?? ''}`.trim() || 'Anonyme'
+  return `${prenom ?? ''} ${nom ?? ''}`.trim() || t('publications.anonyme')
 })
 
 const initialesAuteur = computed(() => {
@@ -73,8 +76,7 @@ const initialesAuteur = computed(() => {
 })
 
 const dateFormatee = computed(() =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(props.partage.created_at)),
+  formaterDate(props.partage.created_at, { day: 'numeric', month: 'short', year: 'numeric' }),
 )
 </script>
 
@@ -103,7 +105,7 @@ const dateFormatee = computed(() =>
         <div class="min-w-0">
           <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-af-atone"> a partagé une publication</span>
+            <span class="text-af-atone"> {{ $t('publications.partage.a_partage_publication') }}</span>
           </p>
           <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
@@ -111,7 +113,7 @@ const dateFormatee = computed(() =>
           </p>
         </div>
         <span
-          class="ml-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
+          class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wide"
           :class="style.badge"
         >
           <font-awesome-icon :icon="style.icon" class="text-[10px]" />
@@ -122,7 +124,7 @@ const dateFormatee = computed(() =>
       <!-- Légende -->
       <p
         v-if="partage.legende"
-        class="text-af-corps text-sm leading-relaxed mb-4 italic border-l-4 border-af-bordure pl-3"
+        class="text-af-corps text-sm leading-relaxed mb-4 italic border-s-4 border-af-bordure ps-3"
       >
         « {{ partage.legende }} »
       </p>

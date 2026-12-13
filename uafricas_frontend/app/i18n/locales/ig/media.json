@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Ọ bụghị oge niile",
+    "quotidienne": "Kwa ụbọchị",
+    "hebdomadaire": "Kwa izu",
+    "mensuelle": "Kwa ọnwa"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Enweghị usoro oge a kọwapụtara: enweghị ọkwa gbasara usoro oge.",
+    "quotidienne": "A na-atụ anya otu akụkụ kwa ụbọchị, ọkwa awa 6 tupu oge ahụ eruo.",
+    "hebdomadaire": "A na-atụ anya otu akụkụ kwa izu, ọkwa awa 48 tupu oge ahụ eruo.",
+    "mensuelle": "A na-atụ anya otu akụkụ kwa ọnwa, ọkwa ụbọchị 7 tupu oge ahụ eruo."
+  },
+  "etat_episode": {
+    "brouillon": "Ndepụta mbụ",
+    "en_attente": "Na-eche nkwado",
+    "publie": "E bipụtala",
+    "rejete": "A jụrụ ya",
+    "suspendu": "A kwụsịrị ya",
+    "supprime": "E hichapụrụ ya"
+  },
+  "role_detenteur": {
+    "proprietaire": "Onye nwe ya",
+    "co_detenteur": "Onye nwekọ ya",
+    "programmateur": "Onye nhazi mmemme"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Ikike niile, gbakwunyere ịkpọ na iwepụ ndị ọzọ nwekọ ya.",
+    "co_detenteur": "Idezi ozi ya, ijikwa ọdịnaya na ịhazi usoro mmemme.",
+    "programmateur": "Naanị ịhazi usoro mmemme."
+  },
+  "statut_invitation": {
+    "en_attente": "Na-eche azịza",
+    "acceptee": "A nabatara ya",
+    "refusee": "A jụrụ ya",
+    "expiree": "Oge ya agafeela"
+  },
+  "niveau_alerte": {
+    "approche": "Oge ruru nso",
+    "depassee": "Oge agafeela",
+    "aucun_episode": "Enweghị akụkụ e bipụtara"
+  },
+  "jour_semaine": {
+    "dimanche": "Ụka",
+    "lundi": "Mọnde",
+    "mardi": "Tiuzdee",
+    "mercredi": "Wenezdee",
+    "jeudi": "Tọọzdee",
+    "vendredi": "Fraịdee",
+    "samedi": "Satọdee"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Ọwa telivishọn",
+    "radio": "Redio",
+    "journaliste": "Onye nta akụkọ",
+    "communicateur": "Onye mgbasa ozi",
+    "createur_contenu": "Onye na-emepụta ọdịnaya",
+    "influenceur": "Onye na-akpali mmadụ",
+    "realisateur": "Onye nduzi fim",
+    "producteur": "Onye mmepụta",
+    "autre": "Ọzọ"
+  },
+  "type_objet": {
+    "chaine_tv": "Ọwa telivishọn",
+    "station_radio": "Ọdụ redio",
+    "emission_tele": "Mmemme telivishọn",
+    "emission_radio": "Mmemme redio",
+    "episode_tele": "Akụkụ telivishọn",
+    "episode_radio": "Akụkụ redio",
+    "animation_programme": "Arịrịọ ịkwado mmemme",
+    "idee_contenu": "Echiche ọdịnaya"
+  },
+  "statut_proposition": {
+    "en_attente": "Na-eche nkwado",
+    "validee": "Akwadoro ma bipụta ya",
+    "rejetee": "A jụrụ ya",
+    "retiree": "E wepụrụ ya"
+  },
+  "motif_signalement": {
+    "violence": "Ịkpali ime ihe ike",
+    "racisme": "Ịkpa ókè agbụrụ ma ọ bụ ịkpọ ndị mba ọzọ asị",
+    "discrimination": "Ịkpa ókè",
+    "mauvaise_gouvernance": "Ito ọchịchị ọjọọ",
+    "corruption": "Ito nrụrụ aka",
+    "droits_auteur": "Mgbasa n'enweghị ikike (ikike onye dere ya)",
+    "autre": "Ọzọ"
+  },
+  "type_media_article": {
+    "chaine_tv": "ọwa telivishọn",
+    "station_radio": "ọdụ redio",
+    "emission_tele": "mmemme telivishọn",
+    "emission_radio": "mmemme redio",
+    "episode_tele": "akụkụ telivishọn",
+    "episode_radio": "akụkụ redio"
+  },
+  "type_station": {
+    "Nationales": "Nke mba",
+    "Local": "Nke obodo",
+    "International": "Nke mba ụwa"
+  },
+  "couverture": {
+    "toute_afrique": "Afrịka niile",
+    "territoires": "enweghị mpaghara | mpaghara {n} | mpaghara {n}"
+  },
+  "nav": {
+    "tele": "TV",
+    "radio": "Redio",
+    "international": "Mba ụwa",
+    "thematiques": "Isiokwu",
+    "territoires": "Mpaghara",
+    "regles_contenu": "Iwu ọdịnaya",
+    "radios": "Redio",
+    "medias": "Mgbasa ozi",
+    "television": "Telivishọn",
+    "mon_compte": "Akaụntụ m"
+  },
+  "page_tele": {
+    "meta_titre": "Telivishọn Afrịka | AfricanS",
+    "meta_description": "Lelee TV Afrịka: mmemme a ma ama n'ihuenyo zuru oke, sochiri ya otu ngalaba maka ọwa ọ bụla na ọdịnaya ya.",
+    "proposer_contenu": "Tụọ aro ọdịnaya",
+    "titre": "TV Afrịka anyị",
+    "sous_titre": "Otu ahịrị maka ọwa ọ bụla: a na-agagharị mmemme ya n'akụkụ, dịka katalọgụ.",
+    "c_est_quoi": "Gịnị bụ Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Ọwa ndị Africans mepụtara, site n'ahịrị ndezi.",
+    "description": "Ọwa ndị Africans mepụtara. Họrọ otu ahịrị ndezi ma ọ bụ karịa iji mee ka ọ doo anya.",
+    "toutes_lignes": "Ahịrị niile",
+    "vide": "Enweghị ọwa Africans nwere ahịrị ndezi ndị a",
+    "vide_conseil": "Biko, họrọ ndị ọzọ, ma ọ bụ ahịrị niile."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Na ndụ | Africans Télé",
+    "meta_description": "TV Afrịka na-agbasa ozi ugbu a.",
+    "description": "Ọwa na-agbasa ozi ugbu a, dịka usoro mmemme ha si dị.",
+    "vide": "Enweghị ọwa na-agbasa ozi ugbu a",
+    "vide_conseil": "Biko, laghachi ma emechaa, ma ọ bụ gagharịa n'ọwa niile.",
+    "toutes_chaines": "Ọwa niile"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "TV Afrịka site n'isiokwu: omenala, egwuregwu, akụkọ…",
+    "description": "Ọwa niile, n'agbanyeghị ebe ha si, ahaziri n'isiokwu. Họrọ otu ma ọ bụ karịa.",
+    "toutes": "Isiokwu niile",
+    "vide": "Enweghị ọwa kwupụtara isiokwu ndị a",
+    "vide_conseil": "Biko, họrọ ndị ọzọ, ma ọ bụ isiokwu niile."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "TV site na mpaghara | AfricanS",
+    "meta_description": "TV Afrịka site na mpaghara ha na-ekpuchi.",
+    "description": "Ọwa dịka mpaghara ha na-ekpuchi si dị. Ọwa kọntinent na-apụta n'okpuru mpaghara ọ bụla.",
+    "tous": "Mpaghara niile",
+    "continentales": "enweghị ọwa kọntinent | ọwa kọntinent {n}, a gụghị n'elu, na-agbakwunye na mpaghara ọ bụla. | ọwa kọntinent {n}, a gụghị n'elu, na-agbakwunye na mpaghara ọ bụla.",
+    "vide": "Enweghị ọwa na-ekpuchi mpaghara a",
+    "vide_conseil": "Biko, nwaa mpaghara ọzọ."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: Redio & TV Afrịka | AfricanS",
+    "sous_titre": "Nyochaa nchịkọta redio na TV Afrịka anyị",
+    "slogan": "Ụzọ mgbasa abụọ, otu kọntinent",
+    "explorer": "Nyochaa",
+    "cartes": {
+      "tele": {
+        "titre": "Telivishọn Afrịka",
+        "description": "Chọpụta ọwa telivishọn Afrịka na ndụ. Akụkọ, ntụrụndụ na omenala n'otu pịa.",
+        "badge": "TV"
+      },
+      "radio": {
+        "titre": "Redio Afrịka",
+        "description": "Gee ntị na redio Afrịka kacha mma n'ịntanetị. Egwu, akụkọ na mmemme dị iche iche awa 24 kwa ụbọchị.",
+        "badge": "Redio"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Gaa n'ihu na nkiri",
+    "mettre_en_pause": "Kwụsịtụ",
+    "reprendre": "Gaa n'ihu",
+    "pause": "Kwụsịtụ",
+    "retablir_son": "Weghachi ụda",
+    "couper_son": "Gbanyụọ ụda",
+    "lecteur_video": "Ihe nkiri vidiyo",
+    "lecteur_audio": "Ihe ntị ọdịyo",
+    "erreur_video": "Enweghị ike ịkpọ vidiyo a.",
+    "erreur_contenu": "Enweghị ike ịkpọ ọdịnaya a.",
+    "service_illisible": "Ọdịnaya a dị na ọrụ anyị na-amaghị otu esi akpọ ebe a.",
+    "aucun_media": "Enweghị mgbasa ozi jikọtara na ọdịnaya a.",
+    "ouvrir_source": "Mepee isi mmalite",
+    "lecture_impossible": "enweghị ike ịkpọ ya",
+    "position": "Ọnọdụ nkiri",
+    "volume": "Olu",
+    "fermer": "Mechie ihe nkiri"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Enweghị mmemme a na-agbasa ugbu a",
+    "vide_conseil": "Ọdịnaya ga-apụta ebe a ozugbo e bipụtara ha.",
+    "a_la_une": "Ihe a ma ama"
+  },
+  "barre_filtres_tele": {
+    "aria": "Gagharịa n'ọwa"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "Ọwa {n} | Ọwa {n} | Ọwa {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Niile"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Enweghị ọwa e bipụtara ugbu a",
+    "vide_conseil": "Laghachi n'oge na-adịghị anya: ọwa na-abịa.",
+    "voir_plus": "Hụkwuo ọwa ọzọ"
+  },
+  "episodes": "enweghị akụkụ | akụkụ {n} | akụkụ {n}",
+  "programmes": "enweghị mmemme | mmemme {n} | mmemme {n}",
+  "actions": {
+    "proposer_idee": "Tụọ aro echiche",
+    "demander_animer": "Rịọ ịkwado mmemme",
+    "contacter": "Kpọtụrụ"
+  },
+  "section_chaine": {
+    "programmes": "enweghị mmemme | mmemme {n} | mmemme {n}",
+    "vous_etes_role": "Ị bụ {role} nke ọwa a",
+    "gerer_ma_chaine": "Jikwaa ọwa m",
+    "gerer": "Jikwaa",
+    "explorer_chaine": "Nyochaa ọwa ahụ",
+    "voir_tous_programmes": "Hụ mmemme {n} ahụ",
+    "aucun_programme": "Ọwa a akọsabeghị mmemme ọ bụla.",
+    "a_propos": "Banyere ọwa a"
+  },
+  "rangee_contenus": {
+    "precedents": "Ọdịnaya gara aga",
+    "suivants": "Ọdịnaya na-esote"
+  },
+  "carte_contenu": {
+    "lire": "Kpọọ {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Mmemme",
+    "en_ce_moment": "Ugbu a",
+    "rediffusion": "Mgbasa ọzọ",
+    "a_suivre": "Na-esote",
+    "a_heure": "na {heure}"
+  },
+  "media_filters": {
+    "type": "Ụdị",
+    "genre": "Ụdị egwu",
+    "par_type": "Họchaa site n'ụdị mmemme",
+    "par_territoire": "Họchaa site na mpaghara",
+    "tous_territoires": "Mpaghara niile",
+    "par_genre": "Họchaa site n'ụdị egwu",
+    "tous_genres": "Ụdị egwu niile"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "outils": "Ngwaọrụ dịịrị gị",
+    "objectif": "Ebumnuche anyị",
+    "objectif_texte": "Ịsọpụrụ njirimara, omenala na ihe ịga nke ọma nke Afrịka, ịgwa ndị mmadụ ma kọwaa nnukwu okwu dị mkpa, na ime ka a mara atụmatụ mmepe na mmekọrịta n'ofe kọntinent niile.",
+    "compris": "Aghọtala m"
+  },
+  "presentation_tele": {
+    "sous_titre": "Lelee Afrịka na foto",
+    "intro": "Afrịka na-akọ akụkọ ya ma na-ese onwe ya. {marque} na-achịkọta TV na mmemme Afrịka, site na akwụkwọ akụkọ fim ruo na arụmụka, site na nkọwa ruo na magazin, iji lelee ma gbasaa omenala, mmepe, ihe ọhụrụ na {unite}.",
+    "unite": "ịdị n'otu nke kọntinent ahụ",
+    "regarder_titre": "Lelee mmemme",
+    "regarder_texte": "Mmemme isiokwu, arụmụka, fim akụkọ na nkọwa ị nwere ike ilele mgbe ọ bụla.",
+    "explorer_titre": "Nyochaa TV Afrịka",
+    "explorer_texte": "Gagharịa na TV site na mpaghara na ụdị, ma soro mmemme a ma ama nke ọwa ọ bụla.",
+    "outil_streaming": "Vidiyo n'ịntanetị",
+    "outil_grille": "Usoro mmemme",
+    "outil_une": "Mmemme a ma ama",
+    "outil_filtres": "Nhọcha site na mpaghara & ụdị"
+  },
+  "stations": "enweghị ọdụ | ọdụ {n} | ọdụ {n}",
+  "autres_medias": {
+    "titre": "Nakwa na Africamood",
+    "tele": "Telivishọn Afrịka"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: Redio Afrịka | AfricanS",
+    "meta_description": "Chọpụta ọdụ redio Afrịka kacha mma. Gee ntị na ndụ na redio Afrịka nke mba ụwa na nke mba.",
+    "sous_titre": "Gee ntị n'Afrịka na ndụ",
+    "c_est_quoi": "Gịnị bụ Africans Radio?",
+    "slogan": "Ezinụlọ ọdụ abụọ",
+    "explorer_compte": "Nyochaa, {compte}",
+    "passerelle_titre": "Ọnụ ụzọ gị gaa n'ụda Afrịka",
+    "passerelle_texte": "Banye n'ụdị egwu na omenala dị iche iche nke Afrịka site n'ọdụ redio anyị. Site na egwu ọdịnala ruo n'egwu afrobeats kacha ọhụrụ, chọpụta akụ ụda nke kọntinent ahụ.",
+    "statistiques": "Ọnụ ọgụgụ",
+    "total": "Ngụkọta",
+    "categories": {
+      "africans": {
+        "titre": "Redio Africans",
+        "description": "Chọpụta ọdụ redio Afrịka kacha mma nke mba ụwa na-agbasa egwu na mmemme omenala.",
+        "badge": "Mba ụwa"
+      },
+      "nationales": {
+        "titre": "Redio mba",
+        "description": "Gee ntị na redio mba nke mpaghara Afrịka ọ bụla nwere mmemme obodo na akụkọ mpaghara.",
+        "badge": "Obodo"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Redio mba | AfricanS",
+    "meta_description": "Gee ntị na redio mba Afrịka nke mpaghara ọ bụla, ọdụ site n'ọdụ, ya na mmemme ha.",
+    "titre": "Redio mba",
+    "accroche": "Ọdụ nke mpaghara Afrịka, ọdụ site n'ọdụ, ya na mmemme ha.",
+    "segment": "Nke mba",
+    "vide_titre": "Enweghị ọdụ mba e bipụtara ugbu a",
+    "vide_texte": "Ọdụ nke mpaghara ga-apụta ebe a."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Redio Africans | AfricanS",
+    "meta_description": "Gee ntị na Radio Africans: ọdụ ndị ikpo okwu a mepụtara, ọdụ site n'ọdụ, ya na mmemme ha.",
+    "titre": "Redio Africans",
+    "accroche": "Ọdụ ndị Africans mepụtara, ọdụ site n'ọdụ, ya na mmemme ha.",
+    "vide_titre": "Enweghị ọdụ Africans e bipụtara ugbu a",
+    "vide_texte": "Ọdụ ndị Africans mepụtara ga-apụta ebe a."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Hụkwuo ọdụ ọzọ",
+    "aucune_filtre": "Enweghị ọdụ dabara na nhọcha ndị a",
+    "elargir": "Biko, mee ka nchọ gị sakwuo.",
+    "reinitialiser_filtres": "Malitegharịa nhọcha",
+    "filtres": "Nhọcha",
+    "type_programme": "Ụdị mmemme",
+    "tous_types": "Ụdị niile",
+    "contribuer": "Nye onyinye",
+    "attente_validation": "Aro ọ bụla na-aga ichere nkwado."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, na ndụ",
+    "ecouter_direct": "Gee ntị na ndụ",
+    "aucun_programme": "Ọdụ a akọsabeghị mmemme ọ bụla."
+  },
+  "presentation_radio": {
+    "sous_titre": "Gee ntị na redio Afrịka na ndụ",
+    "intro": "Afrịka nwere olu puku, asụsụ puku na akụkọ puku. {marque} na-achịkọta ọdụ redio nke kọntinent ahụ, nke mba, nke obodo na nke mba ụwa, ka e gee ntị na ndụ site n'otu ihe ntị dị mfe, n'asụsụ anyị na n'egwu anyị, {diaspora}.",
+    "diaspora": "iji mee ka Afrịka na ndị ya nọ na mba ọzọ bịaruo nso",
+    "objectif_texte": "Ime ka asụsụ na omenala Afrịka pụta ìhè, ịkwalite mkparịta ụka ụmụ amaala na nke Afrịka niile, na ịgbasara mmadụ niile ozi na amamihe bara uru, n'ikuku, ebe niile.",
+    "ecouter_titre": "Gee ntị na redio",
+    "ecouter_texte": "Ọdụ mba, nke obodo na nke mba ụwa, ị nwere ike ige ntị na ndụ site n'otu ihe ntị ọdịyo dị mfe.",
+    "explorer_titre": "Nyochaa site na mpaghara na ụdị egwu",
+    "explorer_texte": "Họchaa redio site na mpaghara na ụdị egwu iji chọta ụda Afrịka gị.",
+    "outil_direct": "Ige ntị na ndụ",
+    "outil_streaming": "Ọdịyo n'ịntanetị",
+    "outil_filtres": "Nhọcha site na mpaghara & ụdị egwu"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Wepụ akara niile"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Ahịrị ndezi",
+    "couverture": "Mpaghara ọ na-ekpuchi"
+  },
+  "bloc_contacts": {
+    "telephone": "Ekwentị",
+    "email": "Email",
+    "site_web": "Websaịtị",
+    "adresse": "Adreesị",
+    "contacter": "Kpọtụrụ {nom}",
+    "ce_media": "ụlọ mgbasa ozi a"
+  },
+  "equipe_media": {
+    "titre": "Ndị otu ndezi",
+    "voir_moins": "hụ ntakịrị",
+    "voir_plus": "hụkwuo ọzọ ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Akụkụ",
+    "au_total": "{n} niile",
+    "vide": "Mmemme a enwebeghị akụkụ e bipụtara.",
+    "voir_plus": "Hụkwuo akụkụ ọzọ"
+  },
+  "videos": "enweghị vidiyo | vidiyo {n} | vidiyo {n}",
+  "voir_tous_episodes": "Hụ akụkụ {n} ahụ",
+  "page_chaine": {
+    "chaine": "Ọwa",
+    "description_defaut": "Ọwa telivishọn {nom}",
+    "meta_titre": "{nom}, Ọwa telivishọn | UAfricas",
+    "introuvable": "A hụghị ọwa ahụ",
+    "introuvable_texte": "Ọwa a adịghị, ma ọ bụ e wepụrụ ya na mgbasa.",
+    "retour": "Laghachi na telivishọn",
+    "ses_programmes": "Mmemme ya",
+    "aucune_video": "Enweghị vidiyo e bipụtara ugbu a."
+  },
+  "enregistrements": "enweghị ndekọ | ndekọ {n} | ndekọ {n}",
+  "page_station": {
+    "station": "Ọdụ",
+    "description_defaut": "Ọdụ redio {nom}",
+    "meta_titre": "{nom}, Ọdụ redio | UAfricas",
+    "introuvable": "A hụghị ọdụ ahụ",
+    "introuvable_texte": "Ọdụ a adịghị, ma ọ bụ e wepụrụ ya na mgbasa.",
+    "retour": "Laghachi na redio",
+    "aucun_enregistrement": "Enweghị ndekọ e bipụtara ugbu a.",
+    "voir_tous": "Hụ ndekọ {n} ahụ"
+  },
+  "page_emission": {
+    "description_defaut": "Mmemme {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "A hụghị mmemme ahụ",
+    "introuvable_texte": "Mmemme a adịghị, ma ọ bụ e bipụtabeghị ya.",
+    "reactions": "Mmeghachi omume na mmemme a",
+    "vide_videos": "Enweghị vidiyo e bipụtara maka mmemme a ugbu a.",
+    "vide_enregistrements": "Enweghị ndekọ e bipụtara maka mmemme a ugbu a."
+  },
+  "page_episode": {
+    "emission": "Mmemme",
+    "description_defaut_tele": "Mmemme {titre}",
+    "description_defaut_radio": "Mmemme redio {titre}",
+    "introuvable": "A hụghị mmemme ahụ",
+    "introuvable_texte": "Mmemme a adịghị, ma ọ bụ e wepụrụ ya na mgbasa.",
+    "episode_numero": "Akụkụ {n}",
+    "autres_episodes": "Akụkụ ndị ọzọ",
+    "voir_programme": "Hụ mmemme ahụ",
+    "en_ecoute": "A na-ege ntị ugbu a",
+    "animation": "Onye ndu mmemme:",
+    "production": "Mmepụta:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Ọ masịghị m"
+  },
+  "commentaires": {
+    "vide_erreur": "Nkọwa gị tọgbọ chakoo.",
+    "trop_long": "Nkọwa ahụ agaghị agafe mkpụrụedemede {max}.",
+    "erreur_envoi": "Njehie mgbe a na-ezipụ ya. Biko, nwaa ọzọ.",
+    "membre": "Onye otu",
+    "placeholder": "Kesaa echiche gị gbasara ọdịnaya a…",
+    "connexion": "{lien} ka ị dee nkọwa.",
+    "connectez_vous": "Banye",
+    "aucun": "Enweghị nkọwa ugbu a: bụrụ onye mbụ zaghachiri.",
+    "afficher_plus": "Gosikwuo nkọwa ọzọ"
+  },
+  "partager": {
+    "erreur": "Njehie mgbe a na-ekesa ya. Biko, nwaa ọzọ.",
+    "titre": "Kesaa ọdịnaya a",
+    "texte": "Chọpụta {titre} na AfricanS",
+    "vous_partagez": "Ị na-ekesa {titre}."
+  },
+  "signaler": {
+    "titre": "Kọọ ọdịnaya a",
+    "vous_signalez": "Ị na-akọrọ ndị otu nlekọta {titre}.",
+    "seuil_atteint": "Daalụ. Ọdịnaya a eruola ọnụ ọgụgụ akụkọ kachasị: e wepụrụ ya na mgbasa ugbu a, onye nchịkwa ga-enyochakwa ya.",
+    "deja_signale": "Ị kọọla ọdịnaya a na mbụ. Akụkọ gị ka dị n'ndekọ.",
+    "enregistre": "Daalụ, e dekọọla akụkọ gị. Onye nchịkwa ga-enyocha ya.",
+    "signale": "E kọọla ya"
+  },
+  "regles": {
+    "sous_titre": "Ihe na-enweghị ebe n'ụzọ mgbasa anyị",
+    "intro": "Ụzọ mgbasa TV na Redio nke Africans meghere olu niile nke kọntinent ahụ. Mmeghe a chọrọ otu ihe: {exigence}.",
+    "exigence": "ọdịnaya ọ bụla agaghị emerụ mmadụ, ndị mba ma ọ bụ ezigbo ọchịchị",
+    "interdits": "Ọdịnaya a machibidoro",
+    "attendons": "Ihe anyị na-atụ anya ya",
+    "signaler_titre": "Kọọ ọdịnaya",
+    "signaler_texte": "Onye otu ọ bụla banyere nwere ike ịkọ ọdịnaya, otu ugboro maka ọdịnaya ọ bụla. Mgbe akụkọ dị iche iche gafere ọnụ ọgụgụ ụfọdụ, a na-{retrait} ka onye nchịkwa nyochaa ya: ọ nwere ike iweghachi ya ma ọ bụ hichapụ ya kpamkpam.",
+    "retrait": "wepụ ọdịnaya ahụ na mgbasa n'onwe ya",
+    "violence_titre": "Ime ihe ike",
+    "violence_detail": "Ito, ịkpali ma ọ bụ ime ka ime ihe ike n'ụdị ọ bụla dị ka ihe nkịtị.",
+    "racisme_titre": "Ịkpa ókè agbụrụ",
+    "racisme_detail": "Okwu ịkpa ókè agbụrụ, ịkpọ ndị mba ọzọ asị ma ọ bụ ịkpali ịkpọasị n'etiti ndị mba.",
+    "discrimination_titre": "Ịkpa ókè",
+    "discrimination_detail": "Ọdịnaya na-akpa ókè gbasara okike, ebe mmadụ si, okpukpe ma ọ bụ nkwarụ.",
+    "gouvernance_titre": "Ọchịchị ọjọọ",
+    "gouvernance_detail": "Ito omume megidere ọdịmma ọha na ọchịchị iwu.",
+    "corruption_titre": "Nrụrụ aka",
+    "corruption_detail": "Ịkwalite, ịkwado ma ọ bụ ime ka nrụrụ aka dị ka ihe nkịtị.",
+    "diffusion_titre": "Mgbasa n'enweghị ikike",
+    "diffusion_detail": "Ịgbasa ọrụ mmadụ ọzọ n'enweghị ikike ya.",
+    "attente_sources": "Isi mmalite a ma ama",
+    "attente_respect": "Nkwanye ugwu nye mmadụ",
+    "attente_verifiable": "Okwu a ga-enyocha",
+    "attente_droits": "Ikike mgbasa dị n'aka",
+    "attente_ton": "Olu na-ewuli elu"
+  },
+  "contacter_support": {
+    "titre": "Kpọtụrụ “{nom}”",
+    "sous_titre": "Ozi gị na-emepe mkparịta ụka nzuzo gị na ndị otu ụlọ mgbasa ozi ahụ.",
+    "envoye": "E zigala ozi",
+    "envoye_texte": "Mkparịta ụka amalitela: unu ga-aga n'ihu na ya n'ime igbe ozi gị.",
+    "ouvrir_messagerie": "Mepee igbe ozi",
+    "connexion_requise": "Ị ga-abanye iji ziga ozi.",
+    "votre_message": "Ozi gị",
+    "placeholder": "Kọwaa ọrụ ngo gị, arịrịọ gị ma ọ bụ aro mmekọrịta gị…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Isiokwu ọwa ahụ",
+    "une_selectionnee": "A họrọla 1",
+    "aucune": "ọ dịghị",
+    "selectionnees": "A họrọla {n} | A họrọla {n} | A họrọla {n}",
+    "filtrer": "Họchaa isiokwu…",
+    "aucune_recherche": "Enweghị isiokwu dabara na nchọ a.",
+    "requis_unique": "Ọwa isiokwu ga-akọwapụta isiokwu ya.",
+    "requis": "Ụlọ mgbasa ozi e bipụtara ga-enwe opekata mpe otu isiokwu."
+  },
+  "selecteur_couverture": {
+    "titre": "Mpaghara a na-ekpuchi",
+    "continentale_aide": "Ụlọ mgbasa ozi ahụ na-apụta na mpaghara ọ bụla, n'agbanyeghị nhọcha.",
+    "choisis": "Mpaghara a họrọ",
+    "selectionnes": "A họrọla mpaghara {n}. | A họrọla mpaghara {n}. | A họrọla mpaghara {n}.",
+    "filtrer": "Họchaa mpaghara…",
+    "aucun_recherche": "Enweghị mpaghara dabara na nchọ a.",
+    "requis": "Ụlọ mgbasa ozi e bipụtara ga-akọwapụta opekata mpe otu mpaghara, ma ọ bụ kpuchie Afrịka niile."
+  },
+  "proposition_support": {
+    "succes_texte": "Ọ {attente} nke ndị otu {nom}. Ọ dịghị ihe a ga-ebipụta tupu e mee mkpebi. Soro ọganihu ya site na {lien}.",
+    "en_attente_decision": "na-eche mkpebi",
+    "vos_propositions": "aro gị"
+  },
+  "proposer_idee": {
+    "la_chaine": "ọwa ahụ",
+    "la_station": "ọdụ ahụ",
+    "requis": "Aha, nkọwa na ihe kpatara ya dị mkpa.",
+    "titre": "Tụọ aro echiche ọdịnaya",
+    "sous_titre": "Nye ndị otu {nom}",
+    "succes": "E zigala echiche ahụ!",
+    "compte_requis": "Ị chọrọ akaụntụ iji tụọ aro echiche.",
+    "info": "A na-ezigara echiche gị ndị otu {nom}, ndị naanị ha na-ekpebi ma ha ga-anabata ya. Echiche a nabatara anaghị emepụta ọdịnaya n'onwe ya: ọ na-enye aka n'echiche ndezi nke {support}.",
+    "champ_titre": "Aha echiche ahụ",
+    "champ_titre_placeholder": "Ọmụmaatụ: Nkọwa gbasara ihe ọhụrụ dị mfe n'obodo anyị",
+    "champ_description": "Nkọwa zuru ezu",
+    "champ_description_placeholder": "Kọwaa isiokwu ahụ, ụdị a tụrụ anya ya, ndị a na-elekwasị anya…",
+    "champ_justification": "Gịnị mere echiche a?",
+    "champ_justification_placeholder": "Okwu a na-eso echiche gị gakwuru ndị otu ndezi.",
+    "envoyer": "Ziga echiche ahụ"
+  },
+  "demander_animation": {
+    "cette_chaine": "ọwa a",
+    "cette_station": "ọdụ a",
+    "requis": "Ubi niile nwere kpakpando dị mkpa.",
+    "titre": "Rịọ ịkwado otu mmemme",
+    "sous_titre": "Na {nom}",
+    "succes": "E zigala arịrịọ ahụ!",
+    "compte_requis": "Ị chọrọ akaụntụ iji rịọ ịkwado mmemme.",
+    "avertissement_titre": "Arịrịọ a karịrị otu mmemme.",
+    "avertissement": "Ọ bụrụ na a nabata ya, ị ga-abụ {codetenteur}: ị ga-enwe ike ijikwa ọdịnaya nke {support} na usoro mmemme ya, dịka ndị otu ya ugbu a.",
+    "codetenteur": "onye nwekọ {nom}",
+    "champ_nom": "Aha mmemme ị chọrọ",
+    "champ_nom_placeholder": "Ọmụmaatụ: Okwu ndị omenka",
+    "champ_presentation": "Nkọwa ọrụ ngo ahụ",
+    "champ_presentation_placeholder": "Ụdị, ogologo oge, ugboro mgbasa, ndị a na-elekwasị anya, olu ndezi…",
+    "champ_experience": "Ahụmahụ gị na ọrụ gị",
+    "champ_experience_placeholder": "Ònye ka ị bụ? Kedu ahụmahụ ị nwere n'ịkwado ma ọ bụ imepụta mmemme?",
+    "champ_justification": "Gịnị mere arịrịọ a?",
+    "champ_justification_placeholder": "Okwu a na-eso arịrịọ gị gakwuru ndị otu ụlọ mgbasa ozi ahụ.",
+    "envoyer": "Ziga arịrịọ ahụ"
+  },
+  "proposer_media": {
+    "err_nom": "Aha dị mkpa.",
+    "err_justification": "Biko, kọwaa n'okwu ole na ole ihe mere ị ji tụọ aro ọdịnaya a.",
+    "err_thematique": "Họrọ isiokwu ọwa ahụ.",
+    "err_territoires": "Họrọ otu mpaghara ma ọ bụ karịa, ma ọ bụ “Mpaghara niile”.",
+    "err_role": "Kwupụta n'ọnọdụ gị ị ji tụọ aro ụlọ mgbasa ozi a.",
+    "err_role_autre": "Kọwaa ọrụ ị họọrọ n'okpuru “Ọzọ”.",
+    "err_chaine": "Họrọ ọwa a ga-ejikọ mmemme a na ya.",
+    "err_station": "Họrọ ọdụ a ga-ejikọ mmemme a na ya.",
+    "err_theme": "Họrọ isi isiokwu.",
+    "err_theme_autre": "Kọwaa isi isiokwu ị họọrọ n'okpuru “Ọzọ”.",
+    "etape_contenu": "Ọdịnaya",
+    "etape_fichiers": "Faịlụ & isi mmalite",
+    "etape_envoi": "Kọntaktị & nzipu",
+    "sous_titre": "Onye nchịkwa na-enyocha ya tupu e bipụta ya",
+    "succes": "E zigala aro ahụ!",
+    "succes_texte": "Onye nchịkwa ga-enyocha ya tupu e bipụta ya. Ị nwere ike isoro ọganihu ya site na {lien}.",
+    "compte_requis": "Ị chọrọ akaụntụ iji tụọ aro ọdịnaya.",
+    "info": "Onye nchịkwa na-enyocha aro gị tupu e bipụta ihe ọ bụla. Ọ ga-apụta na saịtị naanị mgbe akwadoro ya.",
+    "que_proposez": "Gịnị ka ị na-atụ aro?",
+    "nom": "Aha",
+    "nom_placeholder": "Aha ọwa, ọdụ ma ọ bụ mmemme",
+    "description_placeholder": "Kọwaa ọdịnaya ahụ n'ahịrịokwu ole na ole…",
+    "portee_chaine": "Oke ọwa ahụ",
+    "portee_station": "Oke ọdụ ahụ",
+    "territoriale": "Nke mpaghara",
+    "territoriale_aide": "Otu mpaghara ma ọ bụ karịa, ma ọ bụ Afrịka niile.",
+    "thematique": "Nke isiokwu",
+    "thematique_aide": "Naanị otu isiokwu, na mpaghara niile.",
+    "choisir_thematique": "Họrọ isiokwu…",
+    "thematique_info": "Enweghị mpaghara ị ga-akọwapụta: ọwa isiokwu metụtara mpaghara niile n'onwe ya.",
+    "a_quel_titre": "N'ọnọdụ gịnị ka ị ji tụọ aro ụlọ mgbasa ozi a?",
+    "choisir": "Họrọ…",
+    "precisez_role": "Kọwaa ọrụ gị",
+    "chaine_rattachement": "Ọwa e jikọrọ ya na ya",
+    "station_rattachement": "Ọdụ e jikọrọ ya na ya",
+    "choisir_chaine": "Họrọ ọwa…",
+    "choisir_station": "Họrọ ọdụ…",
+    "aucune_chaine": "Enweghị ọwa e bipụtara ugbu a. Tụọ aro otu na mbụ, ma ọ bụ chere ka akwado ya.",
+    "aucune_station": "Enweghị ọdụ e bipụtara ugbu a. Tụọ aro otu na mbụ, ma ọ bụ chere ka akwado ya.",
+    "theme_phare": "Isi isiokwu",
+    "choisir_theme": "Họrọ isiokwu…",
+    "autre_preciser": "Ọzọ (kọwaa ya)",
+    "precisez_theme": "Kọwaa isi isiokwu ahụ",
+    "audio": "Ọdịyo",
+    "flux": "Iyi mgbasa",
+    "lien_placeholder": "…ma ọ bụ mado njikọ (YouTube, iyi n'ịntanetị…)",
+    "fichier_choisi": "Faịlụ a họrọ: {nom}, ubi njikọ agbanyụọla.",
+    "image_couverture": "Foto mkpuchi",
+    "source": "Isi mmalite mgbasa ozi ahụ",
+    "source_placeholder": "Ebee ka ọdịnaya a si?",
+    "auteur": "Onye mepụtara ọdịnaya ahụ",
+    "auteur_placeholder": "Ònye mepụtara ya?",
+    "contacts_titre": "Kọntaktị ụlọ mgbasa ozi gị",
+    "contacts_aide_chaine": "Ọ bụghị iwu. A ga-egosi ozi kọntaktị ndị a na peeji ọha nke ọwa gị ozugbo akwadoro aro ahụ: tinye naanị ihe ị kwenyere ka ọha mara.",
+    "contacts_aide_station": "Ọ bụghị iwu. A ga-egosi ozi kọntaktị ndị a na peeji ọha nke ọdụ gị ozugbo akwadoro aro ahụ: tinye naanị ihe ị kwenyere ka ọha mara.",
+    "adresse_placeholder": "Isi ụlọ ọrụ, agbata obi, obodo mepere emepe",
+    "pourquoi": "Gịnị mere ị ji tụọ aro ọdịnaya a?",
+    "pourquoi_placeholder": "Okwu a na-eso aro gị gakwuru onye nchịkwa.",
+    "soumettre": "Zipụta"
+  },
+  "page_propositions": {
+    "fil": "Aro mgbasa ozi",
+    "titre": "Aro mgbasa ozi m",
+    "sous_titre": "Soro nyocha aro gị gbasara ọwa, ọdụ na mmemme.",
+    "meta_titre": "Aro mgbasa ozi m | UAfricas",
+    "vide": "Ị tụbeghị aro mgbasa ozi ọ bụla.",
+    "vide_conseil": "Bọtịnụ “Tụọ aro ọdịnaya” dị na peeji Redio na TV.",
+    "proposee_le": "a tụrụ aro ya na {date}",
+    "motif_refus": "Ihe kpatara ajụjụ ahụ:",
+    "publiee": "E bipụtala ya na saịtị.",
+    "commentaire_admin": "Nkọwa onye nchịkwa: {commentaire}",
+    "retirer": "Wepụ aro a"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Arịrịọ na-enweghị aha",
+    "chargement": "Ọ na-ebu arịrịọ…",
+    "vide": "Enweghị arịrịọ na-eche. Echiche ọdịnaya na arịrịọ ịkwado mmemme nke ndị ọbịa zitere ga-apụta ebe a.",
+    "proposee_par": "{nom} tụrụ aro ya",
+    "accepter_info": "Ịnabata arịrịọ a ga-etinye {nom} na ndị otu ụlọ mgbasa ozi ahụ: ọ ga-enwe ike ịhazi oge mmemme.",
+    "accepter": "Nabata",
+    "refuser": "Jụ",
+    "proprietaire_seul": "Naanị onye nwe ụlọ mgbasa ozi ahụ na-ekpebi arịrịọ ndị a.",
+    "motif_refus": "Ihe kpatara ajụjụ ahụ",
+    "minimum": "(mkpụrụedemede {n} opekata mpe)",
+    "motif_placeholder": "Kọwaara onye dere ya mkpebi gị…",
+    "confirmer_refus": "Kwenye ajụjụ ahụ"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Onye ọrụ",
+    "invitation_envoyee": "E zigara {email} oku.",
+    "invitation_enregistree": "E dekọọla oku maka {email}: a ga-enye ya ozugbo onye a debanyere aha.",
+    "confirmer_retrait": "Wepụ {nom} n'etiti ndị nwe ụlọ mgbasa ozi a?",
+    "titre": "Ndị nwe ụlọ mgbasa ozi ahụ",
+    "sous_titre": "Ndị nwere ikike ịchịkwa ọwa ma ọ bụ ọdụ a.",
+    "vous": "(gị)",
+    "retirer": "Wepụ {nom}",
+    "aucun": "Enweghị onye nwe ya na-arụ ọrụ maka ụlọ mgbasa ozi a.",
+    "inviter_personne": "Kpọọ mmadụ",
+    "email_placeholder": "adreesi{'@'}exemple.org",
+    "inviter": "Kpọọ",
+    "anciens": "Ndị nwere ya na mbụ",
+    "retire_le": "E wepụrụ ya na {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Akaụntụ jikọrọ ya",
+    "enregistree": "E chekwaala ndị otu, mmadụ {n}. | E chekwaala ndị otu, mmadụ {n}. | E chekwaala ndị otu, mmadụ {n}.",
+    "videe": "E hichapụla ndị otu.",
+    "aide": "Ndị na-emepụta ọdịnaya a. Aha na ọrụ dị mkpa; mpaghara na kọntaktị abụghị iwu.",
+    "ajouter": "Tinye mmadụ",
+    "vide": "Enweghị onye a kọwapụtara. Ngalaba “ndị otu” agaghị apụta na peeji ọha.",
+    "position": "Ọnọdụ{suffixe}{n}",
+    "remonter": "Bulie elu",
+    "descendre": "Wedata",
+    "retirer": "Wepụ onye a",
+    "nom": "Aha nna",
+    "prenom": "Aha mbụ",
+    "fonction": "Ọrụ",
+    "fonction_placeholder": "Onye isi mmemme",
+    "territoire_placeholder": "Senegal",
+    "contact": "Kọntaktị ọrụ",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Akaụntụ UAfricas:",
+    "rattache": "ejikọrọ",
+    "non_rattache": "ejikọghị",
+    "fermer": "mechie",
+    "rechercher": "chọọ",
+    "detacher": "kewapụ",
+    "recherche_placeholder": "Aha nna, aha mbụ ma ọ bụ email",
+    "chercher": "Chọọ",
+    "recherche_en_cours": "Ọ na-achọ…",
+    "aucun_compte": "A hụghị akaụntụ. Nke a egbochighị ihe ọ bụla: ozi na-enweghị akaụntụ dị mma kpamkpam.",
+    "incomplet": "Onye ọ bụla ga-enwe opekata mpe aha na ọrụ.",
+    "enregistrer": "Chekwaa ndị otu",
+    "annuler": "Kagbuo mgbanwe m",
+    "suffixe_ordinal": {
+      "zero": " nke ",
+      "one": " nke ",
+      "two": " nke ",
+      "few": " nke ",
+      "many": " nke ",
+      "other": " nke "
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Faịlụ ma ọ bụ njikọ ọdịyo",
+    "media_video": "Faịlụ ma ọ bụ njikọ vidiyo",
+    "err_titre": "Aha akụkụ ahụ dị mkpa.",
+    "err_media": "Enweghị ike imepụta akụkụ n'enweghị mgbasa ozi ya.",
+    "mis_a_jour": "E melitela akụkụ ahụ.",
+    "err_creation": "Enweghị ike imepụta ya",
+    "publie": "E bipụtala akụkụ ahụ.",
+    "soumis": "E zigala akụkụ ahụ: ọha ga-ahụ ya mgbe akwadoro ya.",
+    "supprime": "E hichapụla akụkụ ahụ.",
+    "err_suppression": "Enweghị ike ihichapụ ya",
+    "err_ordre": "A jụrụ nhazigharị ahụ",
+    "err_operation": "A jụrụ ọrụ ahụ",
+    "ajouter": "Tinye akụkụ",
+    "info_validation": "Akụkụ ọ bụla ị tinyere na-aga ichere nkwado. Ọ bụrụ na a jụ ya, a ga-agwa gị ihe kpatara ya, ị ka nwere ike idezi ya ma zipụta ya ọzọ.",
+    "vide": "Mmemme a enwebeghị akụkụ.",
+    "monter": "Bulie elu",
+    "media_manquant": "Mgbasa ozi adịghị",
+    "motif_refus": "Ihe kpatara ajụjụ ahụ: {motif}",
+    "retirer_une": "Wepụ n'ihe a ma ama",
+    "mettre_une": "Tinye n'ihe a ma ama",
+    "modifier_titre": "Dezie akụkụ ahụ",
+    "nouveau_titre": "Akụkụ ọhụrụ",
+    "titre_placeholder": "Aha akụkụ ahụ",
+    "remplacer_media": "Ịgbanwe mgbasa ozi nke akụkụ e bipụtara na-eziga ya ọzọ maka nkwado.",
+    "numero": "Nọmba akụkụ",
+    "duree": "Ogologo oge (nkeji)",
+    "confirmer_suppression": "Hichapụ “{titre}”?",
+    "suppression_info": "Akụkụ ahụ na-apụ na ntụgharị na ebe ọha. A na-echekwa mmeghachi omume na nkọwa ya."
+  },
+  "cadence_courte": {
+    "quotidienne": "Kwa ụbọchị",
+    "hebdomadaire": "Kwa izu",
+    "ponctuelle": "Otu oge",
+    "mensuelle": "Kwa ọnwa"
+  },
+  "grille": {
+    "programme_inconnu": "Mmemme amaghị",
+    "confirmer_suppression": "Hichapụ oge mmemme nke {heure}?",
+    "titre": "Usoro mmemme",
+    "fuseau": "Oge e gosiri dị na {fuseau} ma ọ bụrụ na e kwughị ọzọ.",
+    "ajouter": "Tinye oge mmemme",
+    "vide": "Enweghị oge mmemme a haziri.",
+    "creer_premier": "Mepụta oge mmemme mbụ",
+    "ajouter_jour": "Tinye oge mmemme na {jour}",
+    "aucun": "Enweghị oge mmemme.",
+    "ep_court": "Ak. {n}",
+    "indisponible": "Mmemme adịghị: oge mmemme a anaghị ekwupụta ihe ọ bụla.",
+    "modifier_titre": "Dezie oge mmemme",
+    "nouveau_titre": "Oge mmemme ọhụrụ",
+    "choisir_programme": "Họrọ mmemme…",
+    "episodes_publies": "enweghị akụkụ e bipụtara | akụkụ {n} e bipụtara | akụkụ {n} e bipụtara",
+    "cadence": "usoro oge {cadence}",
+    "sans_episode": "N'enweghị akụkụ e bipụtara, oge mmemme a agaghị ekwupụtara ọha ihe ọ bụla.",
+    "recurrence": "Nlọghachi",
+    "chaque_semaine": "Kwa izu",
+    "tous_les_jours": "Kwa ụbọchị",
+    "jour": "Ụbọchị",
+    "heure_debut": "Oge mmalite",
+    "duree": "Ogologo oge (nkeji)",
+    "fuseau_horaire": "Mpaghara oge",
+    "date_effet": "Ụbọchị ntụgharị ga-amalite",
+    "date_effet_aide": "Akụkụ mbụ nke mmemme ahụ na-agbasa n'ụbọchị a; ndị na-esote na-eso usoro akụkụ, emesịa usoro ahụ amalitegharịa.",
+    "fin_prevue": "Ọ ga-agwụ na {heure}.",
+    "prochaine": "Oge ọ ga-esote",
+    "rotation": "Ntụgharị kwụ n'ụbọchị {date}",
+    "rediffusion": "mgbasa ọzọ"
+  },
+  "mes_supports": {
+    "err_titre": "Aha dị mkpa.",
+    "err_creation": "Enweghị ike imepụta ya.",
+    "vide": "Ị nweghị ụlọ mgbasa ozi ọ bụla ugbu a.",
+    "vide_aide": "Mmadụ na-abụ onye nwe ya site n'ime ka akwado aro ọwa ma ọ bụ ọdụ: ị ga-abụ onye nwe ya, ma ọ bụ site n'ịnabata oku nke onye nwe ya.",
+    "mes_invitations": "Oku m",
+    "echeances": "Oge mmemme gị kwesịrị",
+    "attendu_le": "a tụrụ anya ya na {date}",
+    "deja_soumis": "enweghị akụkụ e zigara | akụkụ {n} e zigalarị, na-eche nkwado. | akụkụ {n} e zigalarị, na-eche nkwado.",
+    "aucun_episode": "Mmemme a enweghị akụkụ e bipụtara: oge mmemme ya anaghị ekwupụta ihe ọ bụla.",
+    "support": "Ụlọ mgbasa ozi",
+    "sans_nom": "Ụlọ mgbasa ozi na-enweghị aha",
+    "depuis": "Onye nwe ya kemgbe {date}",
+    "page_publique": "Hụ peeji ọha",
+    "fermer_gestion": "Mechie njikwa",
+    "programmes": "Mmemme",
+    "nouveau_programme": "Mmemme ọhụrụ",
+    "aucun_programme": "Enweghị mmemme ugbu a. A na-ekwupụta mmemme n'enweghị faịlụ: akụkụ ya ga-abịa emesịa.",
+    "en_attente": "{n} na-eche",
+    "refuses": "enweghị nke a jụrụ | {n} a jụrụ | {n} a jụrụ",
+    "masquer_episodes": "Zoo akụkụ",
+    "gerer_episodes": "Jikwaa akụkụ",
+    "equipe_de": "Ndị otu “{titre}”",
+    "grille_sans_programme": "Ụlọ mgbasa ozi a enwebeghị mmemme ọ bụla: mepụta otu tupu ị hazie usoro ya.",
+    "thematique_support": "Isiokwu ụlọ mgbasa ozi ahụ",
+    "thematiques_couverture": "Isiokwu & mpaghara",
+    "support_thematique": "Ụlọ mgbasa ozi isiokwu: ọ na-ekpuchi mpaghara niile n'onwe ya, enweghị mpaghara ị ga-etinye.",
+    "fiche_enregistree": "E chekwaala ozi ahụ.",
+    "enregistrer_fiche": "Chekwaa ozi ahụ",
+    "demandes": "Arịrịọ a natara",
+    "demandes_aide": "Echiche ọdịnaya nke ndị ọbịa zitere na arịrịọ ịkwado mmemme e zigara ụlọ mgbasa ozi a.",
+    "acces": "Njikwa ohere",
+    "acces_aide": "Ndị nwere ike ịchịkwa ụlọ mgbasa ozi a: ndị nwekọ ya na ndị nhazi mmemme. Ọ dịghị emetụta ndị otu ndezi e bipụtara n'elu.",
+    "creation_aide": "Na {nom}. A na-emepụta mmemme ahụ dịka ndepụta mbụ; ọ na-apụta n'ihu ọha ozugbo akwadoro otu n'ime akụkụ ya.",
+    "titre_placeholder": "Ọmụmaatụ: Nnukwu Arụmụka",
+    "periodicite": "Usoro oge",
+    "periodicite_aide": "Ọ na-enyere aka ịdọ gị aka na ntị mgbe oge ruru n'enweghị akụkụ, ọ bụghị ikpebi mgbasa.",
+    "creer_programme": "Mepụta mmemme ahụ"
+  },
+  "page_mes_supports": {
+    "titre": "Mgbasa ozi m",
+    "sous_titre": "Ọwa na ọdụ ị nwere: usoro mmemme ha, arịrịọ a natara na ndị na-eso gị arụ ọrụ.",
+    "meta_titre": "Mgbasa ozi m | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Oku mgbasa ozi",
+    "titre": "Oku mgbasa ozi m",
+    "sous_titre": "Aro e zigara gị ka gị na ndị ọzọ nwekọ ọwa ma ọ bụ ọdụ.",
+    "meta_titre": "Oku mgbasa ozi m | UAfricas",
+    "acceptee": "A nabatala oku ahụ.",
+    "voir_supports": "Hụ mgbasa ozi m",
+    "vide": "Ị nwetaghị oku ọ bụla.",
+    "vide_aide": "Onye nwe ọwa ma ọ bụ ọdụ nwere ike ịkpọ gị ka ị sonye na ndị otu ya.",
+    "invitation_du": "oku nke {date}",
+    "propose_role": "{invitant} na-enye gị ọrụ {role}.",
+    "expiree": "Oge oku a gafere na {date}; ị nweghịzi ike ịza ya.",
+    "repondre_avant": "Zaa tupu {date}",
+    "retrouver": "Chọta ụlọ mgbasa ozi a na “Mgbasa ozi m”",
+    "un_detenteur": "Otu onye nwe ụlọ mgbasa ozi ahụ"
+  }
+}

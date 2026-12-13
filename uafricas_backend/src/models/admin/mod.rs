@@ -41,3 +41,4 @@ pub mod biblio_humaine;
 pub mod sessions_moderation;
 pub mod expertise;
 pub mod faculte;
+pub mod i18n;

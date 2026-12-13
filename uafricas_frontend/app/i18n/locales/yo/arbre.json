@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Ènìyàn kan náà",
+    "pere": "Bàbá {nom}",
+    "mere": "Ìyá {nom}",
+    "enfant": "Ọmọ {nom}",
+    "grand_pere": "Bàbá àgbà {nom}",
+    "grand_mere": "Ìyá àgbà {nom}",
+    "petit_enfant": "Ọmọ ọmọ {nom}",
+    "arriere_grand_pere": "Bàbá ńlá {nom}",
+    "arriere_grand_mere": "Ìyá ńlá {nom}",
+    "arriere_petit_enfant": "Ọmọ ọmọ ọmọ {nom}",
+    "frere": "Arákùnrin {nom}",
+    "soeur": "Arábìnrin {nom}",
+    "oncle": "Arákùnrin òbí {nom}",
+    "tante": "Arábìnrin òbí {nom}",
+    "neveu": "Ọmọkùnrin ọmọ ìyá {nom}",
+    "niece": "Ọmọbìnrin ọmọ ìyá {nom}",
+    "grand_oncle": "Arákùnrin òbí àgbà {nom}",
+    "grand_tante": "Arábìnrin òbí àgbà {nom}",
+    "petit_neveu": "Ọmọ ọmọ ọmọ ìyá {nom}",
+    "cousin": "Ìbátan ọkùnrin {nom}",
+    "cousine": "Ìbátan obìnrin {nom}",
+    "cousin_degre": "Ìbátan ọkùnrin {nom} ní ìpele {degre}",
+    "cousine_degre": "Ìbátan obìnrin {nom} ní ìpele {degre}",
+    "ancetre": "Baba ńlá {nom} (ìran {n})",
+    "descendant": "Àtọmọdọ́mọ {nom} (ìran {n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Àwọn òbí kò sí",
+    "parent_manquant": "Òbí kan kò sí",
+    "mere_manquante": "Ìyá kò sí",
+    "pere_manquant": "Bàbá kò sí"
+  },
+  "assistant": {
+    "vous": "ẹ̀yin",
+    "cette_personne": "ènìyàn yìí",
+    "non_passer": "Rárá, fò ó",
+    "je_ne_sais_pas": "Mi ò mọ̀",
+    "a_rejoint": "{nom} ti darapọ̀ mọ́ igi náà.",
+    "idle": "Ó dára. Ẹ tẹ ènìyàn kan nínú igi náà láti fi kún ìsọfúnni rẹ̀.",
+    "fin": "Ẹ kú iṣẹ́, igi yín ti ń ní ìrísí! 🌳 Ẹ lè máa fi kún un bí ẹ ṣe fẹ́ báyìí nípa títẹ àwọn ènìyàn inú igi náà tààrà.",
+    "phases": {
+      "moi": "Ẹ̀yin",
+      "parents": "Àwọn òbí yín",
+      "ascendants": "Àwọn baba ńlá yín",
+      "enfants": "Àwọn ọmọ yín",
+      "descendants": "Àwọn ọmọ ọmọ yín",
+      "fin": "Ti parí"
+    },
+    "menu": {
+      "parent": "Òbí kan",
+      "enfant": "Ọmọ kan",
+      "conjoint": "Ọkọ tàbí aya kan",
+      "fin": "Rárá, ó tán"
+    },
+    "actions": {
+      "parent": "Fi òbí kún",
+      "enfant": "Fi ọmọ kún",
+      "conjoint": "Fi ọkọ tàbí aya kún"
+    },
+    "questions": {
+      "moi": "Ẹ kú àbọ̀! Ẹ jẹ́ ká jọ kọ́ igi yín. Láti bẹ̀rẹ̀, ẹ sọ fún wa nípa ara yín: kí ni orúkọ yín?",
+      "pere": "Ta ni bàbá {nom}?",
+      "mere": "Ta sì ni ìyá {nom}?",
+      "asc_gate": "Ṣé ẹ fẹ́ kọ àwọn òbí {nom} sílẹ̀?",
+      "gp_pere": "Ta ni bàbá {nom}?",
+      "gp_mere": "Ìyá {nom} ńkọ́?",
+      "enfants_gate": "Ṣé ẹ ní àwọn ọmọ, {nom}?",
+      "premier_enfant": "Ẹ sọ fún wa nípa ọmọ yín àkọ́kọ́.",
+      "cet_enfant": "Ẹ sọ fún wa nípa ọmọ yìí.",
+      "enfants_encore": "Ṣé ẹ ní ọmọ mìíràn?",
+      "desc_gate": "Ṣé {nom} ní àwọn ọmọ?",
+      "enfant_de": "Ẹ sọ fún wa nípa ọmọ {nom} kan.",
+      "desc_encore": "Ṣé {nom} ní ọmọ mìíràn?",
+      "ctx_menu": "Kí ni ẹ fẹ́ fi kún {nom}?",
+      "ctx_parent": "Ta ni òbí {nom}?",
+      "ctx_conjoint": "Ta ni ọkọ tàbí aya {nom}?",
+      "ctx_encore": "Ṣé ẹ fẹ́ fi nǹkan mìíràn kún {nom}?"
+    },
+    "erreurs": {
+      "boucle": "Ìsopọ̀ yìí yóò ṣẹ̀dá àyíká nínú igi náà (ènìyàn kò lè jẹ́ baba ńlá ara rẹ̀).",
+      "lien_existant": "Ìsopọ̀ irú èyí ti wà láàárín àwọn ènìyàn méjèèjì yìí.",
+      "creation_lien": "Àṣìṣe nígbà ìṣẹ̀dá ìsopọ̀ náà.",
+      "creation_personne": "Àṣìṣe nígbà ìṣẹ̀dá ènìyàn náà.",
+      "connexion": "Ìsopọ̀ ti já. Ẹ jọ̀wọ́ ẹ gbìyànjú lẹ́ẹ̀kan sí i."
+    },
+    "titre": "Olùrànlọ́wọ́ igi",
+    "recommencer": "Tún bẹ̀rẹ̀",
+    "confirmer_recommencer": "Tún ìjíròrò náà bẹ̀rẹ̀? Àwọn ènìyàn tí ẹ ti fi kún yóò wà nínú igi náà.",
+    "invite_clic": "Ẹ tẹ ènìyàn kan nínú igi náà láti fi kún ìsọfúnni rẹ̀.",
+    "voir_mon_arbre": "Wo igi mi"
+  },
+  "genre": {
+    "homme": "Ọkùnrin",
+    "femme": "Obìnrin",
+    "autre": "Òmíràn",
+    "non_precise": "A kò sọ",
+    "masculin": "Akọ",
+    "feminin": "Abo",
+    "ne_souhaite_pas": "Kò fẹ́ sọ"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Orúkọ jẹ́ dandan.",
+    "annee_invalide": "Ọdún ìbí kò bófin mu.",
+    "prenoms": "Orúkọ àkọ́kọ́",
+    "nom_requis": "Orúkọ *",
+    "annee_naiss_courte": "Ọdún ìbí",
+    "lieu_naiss_courte": "Ibi ìbí",
+    "personne_decedee": "Ẹni tó ti kú",
+    "annee_invalide_courte": "Ọdún kò bófin mu",
+    "nom": "Orúkọ",
+    "nom_famille": "Orúkọ ìdílé",
+    "prenoms_label": "Àwọn orúkọ àkọ́kọ́",
+    "prenoms_optionnel": "Àwọn orúkọ àkọ́kọ́ (àṣàyàn)",
+    "genre": "Akọ tàbí abo",
+    "annee_naissance": "Ọdún ìbí",
+    "annee_exemple": "àpẹẹrẹ: 1920",
+    "lieu_naissance": "Ibi ìbí",
+    "lieu_exemple": "àpẹẹrẹ: Dakar, Senegal",
+    "statut": "Ipò",
+    "en_vie": "Ó wà láàyè",
+    "decede": "Ó ti kú",
+    "enregistrer_modifications": "Fipamọ́ àwọn àtúnṣe",
+    "ajouter_personne": "Fi ènìyàn náà kún"
+  },
+  "lecture_seule": {
+    "bandeau": "Igi {nom}, Kíkà nìkan"
+  },
+  "permission": {
+    "edition": "Àtúnṣe",
+    "lecture_seule": "Kíkà nìkan"
+  },
+  "invitation": {
+    "invite": "{nom} ń pè yín láti jọ ṣiṣẹ́",
+    "permission": "Àṣẹ: {permission}",
+    "accepter": "Gbà",
+    "refuser": "Kọ̀"
+  },
+  "personne": {
+    "ne_en": "a bí i ní {annee}",
+    "decede_en": "ó kú ní {annee}",
+    "ne_abrege": "b. {annee}"
+  },
+  "modes": {
+    "complet": "Ìwòye kíkún",
+    "ascendant": "Àwọn baba ńlá",
+    "descendant": "Àwọn àtọmọdọ́mọ"
+  },
+  "barre_outils": {
+    "branches_a_completer": "ẹ̀ka láti parí | ẹ̀ka láti parí | àwọn ẹ̀ka láti parí"
+  },
+  "decouverte": {
+    "sous_titre": "Kíkọ́, pípamọ́ àti fífi ogún ìdílé yín lélẹ̀",
+    "intro": "Ìtàn àwọn ìdílé wa máa ń sọnù nígbà mìíràn nítorí àkókò, ìjìnnà àti ìṣíkiri. {marque} ń ràn yín lọ́wọ́ láti tún igi ìdílé Áfíríkà tàbí ti ọmọ Áfíríkà ní òkèèrè yín kọ́, láti {memoire} àti láti fi ogún yín lé àwọn ìran tó ń bọ̀ lọ́wọ́, papọ̀, gẹ́gẹ́ bí ìdílé.",
+    "intro_memoire": "pa ìrántí àwọn ènìyàn yín mọ́",
+    "ce_que_vous_pouvez": "Ohun tí ẹ lè ṣe",
+    "outils": "Àwọn irinṣẹ́ tó wà fún yín",
+    "objectif_titre": "Àfojúsùn wa",
+    "objectif": "Láti pa ìrántí àwọn ìdílé Áfíríkà àti ti àwọn ọmọ Áfíríkà ní òkèèrè mọ́, láti tún so àwọn ìran tí ìtàn àti ìṣíkiri tú ká pọ̀, àti láti mú ìsopọ̀ láàárín àwọn ìran lágbára síi.",
+    "fonctions": {
+      "construire_titre": "Ẹ kọ́ igi yín",
+      "construire_texte": "Ẹ kọ́ igi ìdílé yín papọ̀ gẹ́gẹ́ bí ìdílé kí ẹ sì so àwọn ìran pọ̀, ọwọ́ sí ọwọ́.",
+      "photos_titre": "Ẹ fi fọ́tò kún",
+      "photos_texte": "Ẹ fi ojú hàn fún àwọn ènìyàn yín nípa síso fọ́tò mọ́ ọmọ ẹgbẹ́ kọ̀ọ̀kan nínú igi náà.",
+      "correspondances_titre": "Ẹ wá àwọn ìbáramu yín rí",
+      "correspondances_texte": "Ẹ ṣàwárí àwọn ọmọ ẹgbẹ́ mìíràn tí igi wọn bá tiyín pàdé kí ẹ sì jọ jẹ́rìísí àwọn ìbáramu yín."
+    },
+    "outils_liste": {
+      "interactif": "Igi ìbáṣepọ̀",
+      "photos": "Àwọn fọ́tò",
+      "validation": "Ìfọwọ́sí àjùmọ̀ṣe"
+    },
+    "ce_que_vous_pouvez_y": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "compris": "Ó yé mi"
+  },
+  "mon_arbre": "Igi mi",
+  "votre_arbre": "Igi yín",
+  "autre_arbre": "Igi mìíràn",
+  "suggestion": {
+    "rejeter": "Kọ̀ sílẹ̀",
+    "attente_autre": "Ń dúró de ìjẹ́rìísí ọmọ ẹgbẹ́ kejì",
+    "criteres": {
+      "nom_identique": "Orúkọ kan náà",
+      "nom_similaire": "Orúkọ tó jọra",
+      "meme_lieu": "Ibi kan náà",
+      "lieu_proche": "Ibi tó súnmọ́",
+      "dates_compatibles": "Àwọn ọjọ́ tó báramu",
+      "meme_genre": "Akọ tàbí abo kan náà"
+    },
+    "statuts": {
+      "en_attente": "Ń dúró",
+      "confirmee_de_mon_cote": "A ti jẹ́rìísí lápá yín",
+      "confirmee": "A ti jẹ́rìísí ní ẹ̀gbẹ́ méjèèjì",
+      "rejetee": "Ti kọ̀ ọ́ sílẹ̀"
+    }
+  },
+  "lien": {
+    "pere": "Bàbá",
+    "mere": "Ìyá",
+    "parent": "Òbí",
+    "parent_non_precise": "Òbí (a kò sọ)",
+    "conjoint": "Ọkọ tàbí aya",
+    "parent_generique": "Òbí (gbogbogbò)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Ẹ jọ̀wọ́ ẹ yan ènìyàn kan",
+    "choisir_type": "Ẹ jọ̀wọ́ ẹ yan irú ìsopọ̀ kan",
+    "relier_avec": "So pọ̀ mọ́",
+    "rechercher_personne": "Ẹ wá ènìyàn kan…",
+    "chargement_personnes": "Ń gbé àwọn ènìyàn wọlé…",
+    "aucune_personne": "A kò rí ènìyàn kankan",
+    "type_lien": "Irú ìsopọ̀",
+    "creation": "Ń ṣẹ̀dá…",
+    "creer_lien": "Ṣẹ̀dá ìsopọ̀"
+  },
+  "date_inconnue": "A kò mọ̀",
+  "panneau": {
+    "ajouter_parent_de": "Fi òbí {nom} kún",
+    "ajouter_enfant_de": "Fi ọmọ {nom} kún",
+    "ajouter_conjoint_de": "Fi ọkọ tàbí aya {nom} kún",
+    "modifier_nom": "Ṣàtúnṣe {nom}",
+    "fiche_personne": "Ìwé ènìyàn",
+    "nb_parents": "kò sí òbí | òbí {n} | òbí {n}",
+    "nb_enfants": "kò sí ọmọ | ọmọ {n} | ọmọ {n}",
+    "nb_conjoints": "kò sí ọkọ tàbí aya | ọkọ tàbí aya {n} | ọkọ tàbí aya {n}",
+    "voir_detail": "Wo gbogbo ẹ̀kúnrẹ́rẹ́",
+    "actions": "Àwọn ìgbésẹ̀",
+    "supprimer_question": "Pa {nom} rẹ́?",
+    "personne_retiree": "A ó yọ ènìyàn yìí kúrò nínú igi náà.",
+    "liens_supprimes": "a kò ní pa ìsopọ̀ ìdílé kankan rẹ́. | a ó pa ìsopọ̀ ìdílé {n} rẹ́. | a ó pa ìsopọ̀ ìdílé {n} rẹ́.",
+    "suppression": "Ń pa á rẹ́..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} ni bàbá rẹ̀",
+    "est_sa_mere": "{nom} ni ìyá rẹ̀",
+    "est_son_parent": "{nom} ni òbí rẹ̀",
+    "non_renseigne": "A kò kọ ọ́",
+    "non_renseignee": "A kò kọ ọ́",
+    "personne_ajoutee": "A ti fi ènìyàn náà kún!",
+    "ajoute_a_arbre": "A ti fi {nom} kún igi ìdílé yín.",
+    "etape": "Ìgbésẹ̀ {n} / {total}",
+    "optionnel": "(àṣàyàn)",
+    "quel_lien": "Ìsopọ̀ wo?",
+    "passer": "Fò ó",
+    "prefere_classique": "Ṣé ẹ fẹ́ fọ́ọ̀mù àtijọ́?",
+    "formulaire_rapide": "Fọ́ọ̀mù kíákíá",
+    "accroche": {
+      "ajout_parent": "Ẹ jẹ́ ká fi òbí kan kún {nom}",
+      "ajout_enfant": "Ẹ jẹ́ ká fi ọmọ kan kún {nom}",
+      "nom": "Kí ni orúkọ ọmọ ẹbí yín yìí?",
+      "prenom_nom": "Ó dára gan-an! Kí sì ni orúkọ àkọ́kọ́ {nom}?",
+      "prenom": "Kí sì ni orúkọ àkọ́kọ́ rẹ̀?",
+      "genre_nom": "Láti mọ {nom} dáadáa…",
+      "genre": "Láti mọ̀ ọ́n dáadáa…",
+      "vivant_nom": "Ṣé {nom} ṣì wà láàárín wa?",
+      "vivant": "Ṣé ènìyàn yìí ṣì wà láàárín wa?",
+      "naissance_decede_nom": "Ṣé ẹ mọ ìgbà tí wọ́n bí {nom}?",
+      "naissance_decede": "Ṣé ẹ mọ ìgbà tí wọ́n bí ènìyàn yìí?",
+      "naissance_nom": "Ṣé ẹ mọ ìgbà tí wọ́n bí {nom}?",
+      "naissance": "Ṣé ẹ mọ ìgbà tí wọ́n bí ènìyàn yìí?",
+      "lieu_nom": "Ibo sì ni wọ́n ti bí {nom}?",
+      "lieu": "Ibo sì ni wọ́n ti bí i?",
+      "recap_nom": "Àwòrán {nom} nìyí!",
+      "recap": "Àkópọ̀ rẹ̀ nìyí!"
+    },
+    "transitions": {
+      "merci_souvenir": "A dúpẹ́ fún ìrántí yìí",
+      "honorons": "Ẹ jẹ́ ká bọlá fún ìrántí rẹ̀",
+      "continuons": "Ẹ jẹ́ ká tẹ̀síwájú…",
+      "parfait": "Ó péye!",
+      "tres_bien": "Ó dára gan-an!",
+      "presque": "Ó fẹ́rẹ̀ẹ́ parí!",
+      "encore_un_peu": "Díẹ̀ sí i…",
+      "bientot_fini": "Ó ti fẹ́ parí!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Igi ìdílé mi | AfricanS",
+    "pagination": "{debut}–{fin} nínú {total}",
+    "aide": "Kí ni Rootstree?",
+    "ajouter_personne": "Fi ènìyàn kún",
+    "personnes_enregistrees": "kò sí ènìyàn tí a fipamọ́ | ènìyàn {n} tí a fipamọ́ | ènìyàn {n} tí a fipamọ́",
+    "rechercher_personne": "Wá ènìyàn kan",
+    "rechercher_placeholder": "Ẹ wá pẹ̀lú orúkọ ìdílé tàbí orúkọ àkọ́kọ́…",
+    "arbre_vide": "Igi yín ṣófo",
+    "arbre_vide_texte": "Ẹ fi ènìyàn àkọ́kọ́ yín kún láti bẹ̀rẹ̀ sí í kọ́ igi ìdílé yín.",
+    "ajouter_premiere": "Fi ènìyàn àkọ́kọ́ mi kún",
+    "mon_espace": "Àyè mi",
+    "decouvertes": "Àwọn àwárí",
+    "nouvelle_personne": "Ènìyàn tuntun"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Àṣìṣe nígbà gbígbé àwọn àwárí wọlé",
+    "erreur_confirmation": "Àṣìṣe nígbà ìjẹ́rìísí",
+    "erreur_rejet": "Àṣìṣe nígbà ìkọ̀sílẹ̀",
+    "titre": "Àwọn Àwárí Mi",
+    "description": "Ẹ ṣàwárí àwọn ìbáramu tí a rí láàárín igi yín àti ti àwọn ọmọ ẹgbẹ́ mìíràn nínú àwùjọ.",
+    "vide_titre": "Kò sí ìbáramu kankan báyìí",
+    "vide_texte": "Ẹ fi àwọn ènìyàn, orúkọ àti ibi púpọ̀ síi kún igi ìdílé yín láti mú àǹfààní yín láti ṣàwárí ìsopọ̀ ìdílé pọ̀ síi.",
+    "enrichir": "Mú igi mi lọ́rọ̀",
+    "nouvelles": "Àwọn àbá tuntun",
+    "en_attente_autre": "Ń dúró de ọmọ ẹgbẹ́ kejì",
+    "confirmees": "Àwọn ìbáramu tí a jẹ́rìísí",
+    "confirmee": "Ti jẹ́rìísí",
+    "voir_dans_arbre": "Wò ó nínú igi"
+  },
+  "fiche": {
+    "sous_titre": "Ìwé ènìyàn kan nínú igi yín",
+    "fiche": "Ìwé",
+    "introuvable": "A kò rí ènìyàn náà",
+    "introuvable_texte": "Ìwé yìí kò sí tàbí kò sí nínú igi yín.",
+    "retour_arbre": "Padà sí igi",
+    "naissance": "Ìbí",
+    "deces": "Ikú",
+    "confirmer_suppression": "Jẹ́rìísí píparẹ́ {nom}?",
+    "suppression_texte": "Ìgbésẹ̀ yìí yóò pa ènìyàn náà rẹ́ kúrò nínú igi yín pẹ̀lú gbogbo ìsopọ̀ ìdílé rẹ̀.",
+    "suppression_en_cours": "Ń pa á rẹ́…",
+    "supprimer_definitivement": "Pa rẹ́ pátápátá",
+    "ajouter_lien": "Fi ìsopọ̀ ìdílé kún",
+    "nouveau_lien": "Ìsopọ̀ ìdílé tuntun",
+    "cette_fiche": "Ìwé yìí",
+    "visualisation": "Ìwòye",
+    "toutes_personnes": "Gbogbo ènìyàn",
+    "parents": "Àwọn òbí",
+    "enfants": "Àwọn ọmọ",
+    "conjoints": "Àwọn ọkọ tàbí aya",
+    "enfant": "Ọmọ",
+    "aucun_parent": "Kò sí òbí tí a fipamọ́",
+    "aucun_enfant": "Kò sí ọmọ tí a fipamọ́",
+    "aucun_conjoint": "Kò sí ọkọ tàbí aya tí a fipamọ́"
+  },
+  "visualisation": {
+    "erreur_chargement": "Àṣìṣe nígbà gbígbé igi náà wọlé",
+    "erreur_creation": "Àṣìṣe nígbà ìṣẹ̀dá",
+    "erreur_modification": "Àṣìṣe nígbà àtúnṣe",
+    "erreur_suppression": "Àṣìṣe nígbà píparẹ́",
+    "chargement": "Ń gbé igi náà wọlé...",
+    "vide_texte": "Ẹ jẹ́ kí olùrànlọ́wọ́ tọ́ yín sọ́nà láti kọ́ ọ ní ìgbésẹ̀ kọ̀ọ̀kan.",
+    "construire_assistant": "Kọ́ igi mi pẹ̀lú olùrànlọ́wọ́",
+    "assistant": "Olùrànlọ́wọ́"
+  }
+}

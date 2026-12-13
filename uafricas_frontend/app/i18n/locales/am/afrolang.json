@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "ተቀበል",
+    "confirmer_refus": "አለመቀበልን አረጋግጥ",
+    "confirmer_retrait": "እንደ አጋዥ የሰጡትን ፈቃድ ይሰርዛሉ? ከዚያ በኋላ ለሕዝብ አይታዩም።",
+    "groupe_ethnique": "ብሔረሰብ: {nom}",
+    "recommande_par": "በ{auteur} የተመከረ:",
+    "refus_explication": "ምክንያቱ አማራጭ ነው፤ እርስዎን ለመከረው ሰው {pas_transmis}።",
+    "refus_pas_transmis": "አይተላለፍም",
+    "refus_placeholder": "የውስጥ ምክንያት (አማራጭ፣ ≤ 500 ቁምፊዎች)…",
+    "refus_titre": "ይህንን ምክር አትቀበል",
+    "refuser": "አትቀበል",
+    "retirer_consentement": "ፈቃዴን አንሳ",
+    "salle": "ክፍል « {titre} »",
+    "statuts": {
+      "acceptee": "ተቀባይነት አግኝቷል: ለሕዝብ ይታያል",
+      "en_attente": "የእርስዎን ምላሽ በመጠባበቅ ላይ",
+      "refusee": "ተቀባይነት አላገኘም",
+      "retiree": "ፈቃዱ ተነስቷል"
+    }
+  },
+  "accueil": {
+    "administrateurs": "ምንም አስተዳዳሪ የለም | {n} አስተዳዳሪ | {n} አስተዳዳሪዎች",
+    "aide": "Afrolang ምንድን ነው?",
+    "aucun_cours_prive": "በዚህ ክፍል ውስጥ ምንም የግል ትምህርት የለም።",
+    "chargement_cours_prives": "የግል ትምህርቶችን በመጫን ላይ…",
+    "code_incorrect": "ኮዱ ትክክል አይደለም።",
+    "confirmer_suppression_privee": "ይህንን የግል ክፍል በቋሚነት ይሰርዛሉ? በሂደት ላይ ያለው ክፍለ ጊዜ ይቋረጣል።",
+    "details_salle": "የክፍሉ ዝርዝሮች",
+    "echec_modification": "ማርትዕ አልተሳካም።",
+    "echec_suppression": "መሰረዝ አልተሳካም።",
+    "erreur_reseau": "የአውታረ መረብ ስህተት፣ እባክዎ እንደገና ይሞክሩ።",
+    "format_code_invalide": "ልክ ያልሆነ ቅርጸት (ከ4 እስከ 16 ቁምፊዎች፣ ፊደላት/ቁጥሮች/{caracteres})።",
+    "intro": "የአፍሪካ ወይም የአፍሪካ ዝርያ ያላቸው ሕዝቦች ቋንቋን በርቀት ይማሩ፣ ቋንቋውን የሚናገሩትንም ያግኙ። እያንዳንዱ ክፍል ክፍት የቪዲዮ ኮንፈረንስ ቦታ ነው፤ የግል ትምህርቶች በአዘጋጃቸው በሚሰጥ ኮድ የተጠበቁ ናቸው።",
+    "masquer_message": "መልዕክቱን ደብቅ",
+    "meta_description": "የAfrolang ክፍሎችን ያግኙ፦ የአፍሪካ ቋንቋዎችን ለመማር የተዘጋጀ የቪዲዮ ኮንፈረንስ። ዎሎፍ፣ ስዋሂሊ፣ ሊንጋላ እና ሌሎችም።",
+    "moderateurs": "{n} አወያይ | {n} አወያይ | {n} አወያዮች",
+    "navigation_impossible": "መዳሰስ አልተቻለም",
+    "nouveau_code": "አዲስ ሚስጥራዊ ኮድ",
+    "nouveau_code_aide": "ከ4 እስከ 16 ቁምፊዎች (ፊደላት፣ ቁጥሮች ወይም {caracteres})።",
+    "nouveau_code_placeholder": "newCode!",
+    "ouverture_impossible": "የግል ክፍልዎን መክፈት አልተቻለም።",
+    "page_precedente": "ቀዳሚ ገጽ",
+    "page_suivante": "ቀጣይ ገጽ",
+    "pagination": "የክፍሎች ገጾች",
+    "privee_creee": "የግል ክፍል ተፈጥሯል",
+    "proposer": "ክፍል አቅርብ",
+    "recherche_placeholder": "ክፍል፣ ቋንቋ…",
+    "reinitialiser_filtres": "ማጣሪያዎችን ዳግም አስጀምር",
+    "salle_fermee_admin": "ክፍሉ በአስተዳደሩ ተዘግቷል",
+    "stats_cours_prives": "የግል ትምህርቶች",
+    "stats_sessions_en_cours": "በሂደት ላይ ያሉ ክፍለ ጊዜዎች",
+    "titre_page": "የAfrolang ክፍሎች - AfricanS",
+    "trop_tentatives": "በጣም ብዙ ሙከራዎች፣ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
+    "vide_filtre_texte": "ሌላ ቋንቋ ወይም ሌላ ግዛት ይሞክሩ፣ ወይም ከመጀመሪያው ይጀምሩ።",
+    "vide_filtre_titre": "ከመስፈርቶችዎ ጋር የሚዛመድ ክፍል የለም",
+    "vide_texte": "ሕያው እንዲሆን ለሚፈልጉት ቋንቋ የመጀመሪያውን ክፍል ያቅርቡ።",
+    "vide_titre": "እስካሁን ምንም ክፍል የለም"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: የክፍል አስተዳዳሪ",
+    "titre": "የክፍሉ አስተዳዳሪዎች"
+  },
+  "decouverte": {
+    "compris": "ገብቶኛል",
+    "fonctions": {
+      "ateliers": {
+        "texte": "በቀጥታ የውይይት ዎርክሾፖች ይሳተፉ፣ ለመሻሻልም አጋዥ ያግኙ።",
+        "titre": "ዎርክሾፖች እና ድጋፍ"
+      },
+      "propres_salles": {
+        "texte": "የሕዝብ ክፍል ያቅርቡ ወይም ለቡድንዎ በኮድ የተጠበቀ የግል ክፍል ይፍጠሩ።",
+        "titre": "የራስዎ ክፍሎች"
+      },
+      "ressources": {
+        "texte": "በእያንዳንዱ ክፍል ውስጥ የተጋሩ ፊደላትን፣ መዝገበ ቃላትን፣ ሰነዶችን፣ ቪዲዮዎችንና ሊንኮችን ያግኙ።",
+        "titre": "በቋንቋ የተደራጁ ግብዓቶች"
+      },
+      "salles": {
+        "texte": "ከአፍ መፍቻ ተናጋሪዎች ጋር ለመለማመድ በቋንቋና በግዛት የተደራጁ የቪዲዮ ኮንፈረንስ ክፍሎችን ይቀላቀሉ።",
+        "titre": "የቀጥታ የቋንቋ ክፍሎች"
+      }
+    },
+    "intro": "ብዙ የአፍሪካና የአፍሪካ ዝርያ ያላቸው ሕዝቦች ቋንቋዎች ቀስ በቀስ እየጠፉ ነው፣ አዲሱ ትውልድም እየራቃቸው ነው። {marque} የአፍ መፍቻ ተናጋሪዎችን፣ ተማሪዎችን፣ መምህራንን፣ ተመራማሪዎችንና የዳያስፖራ አባላትን በአንድነት {mission} የሚያሰባስብ የትብብር የመስመር ላይ ቦታ ነው።",
+    "intro_mission": "እነዚህን ቋንቋዎች ለመማር፣ ለማስተላለፍና ለማዳን",
+    "objectif_texte": "የአፍሪካ ቋንቋዎችን መጠበቅና ማነቃቃት፣ መማራቸውን ለሁሉም ተደራሽ ማድረግ፣ እንዲሁም በአፍሪካና በዳያስፖራዋ መካከል ያለውን የባህል ትስስር ማጠናከር።",
+    "objectif_titre": "ዓላማችን",
+    "outils": {
+      "chat": "የቀጥታ ውይይት",
+      "reactions": "የቀጥታ ምላሾች",
+      "ressources": "የተጋሩ ግብዓቶች",
+      "tableau_blanc": "በይነተገናኝ ነጭ ሰሌዳ",
+      "visio": "የቪዲዮ ኮንፈረንስ"
+    },
+    "outils_titre": "ለእርስዎ የቀረቡ መሳሪያዎች",
+    "que_faire": "እዚህ ምን ማድረግ ይችላሉ",
+    "sous_titre": "ቋንቋዎቻችንን መጠበቅ፣ ማስተላለፍና ማነቃቃት"
+  },
+  "duree": {
+    "heures": "{h} ሰዓት",
+    "heures_minutes": "{h} ሰዓት {m} ደቂቃ",
+    "minutes": "{m} ደቂቃ"
+  },
+  "erreurs": {
+    "acceptation": "በመቀበል ወቅት ስህተት ተፈጥሯል",
+    "accorder_permission": "ፈቃዱን መስጠት አልተቻለም።",
+    "ajout_lien": "ሊንኩን በማከል ወቅት ስህተት ተፈጥሯል",
+    "ajout_video": "ቪዲዮውን በማከል ወቅት ስህተት ተፈጥሯል",
+    "archivage": "በማህደር በማስቀመጥ ወቅት ስህተት ተፈጥሯል",
+    "chargement": "በመጫን ወቅት ስህተት ተፈጥሯል",
+    "chargement_groupes": "ብሔረሰቦችን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "chargement_ressources": "ግብዓቶችን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "chargement_salles": "ክፍሎችን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "chargement_salles_privees": "የግል ክፍሎችን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "charger_permissions_tableau": "የነጭ ሰሌዳውን ፈቃዶች መጫን አልተቻለም።",
+    "code_incorrect": "ኮዱ ትክክል አይደለም",
+    "conflit_proposition": "ግጭት: ለዚህ ብሔረሰብ ክፍል ወይም ጥቆማ አስቀድሞ አለ።",
+    "couper_micro": "ይህንን ማይክሮፎን ማጥፋት አልተቻለም።",
+    "couper_micros": "ማይክሮፎኖቹን ማጥፋት አልተቻለም።",
+    "creation_salle_privee": "የግል ክፍሉን በመፍጠር ወቅት ስህተት ተፈጥሯል",
+    "creation_session": "ክፍለ ጊዜውን በመፍጠር ወቅት ስህተት ተፈጥሯል",
+    "demarrage_livestream": "የቀጥታ ስርጭቱን በማስጀመር ወቅት ስህተት ተፈጥሯል",
+    "demarrage_session": "ክፍለ ጊዜውን በማስጀመር ወቅት ስህተት ተፈጥሯል",
+    "echec_mise_en_evidence": "ጎልቶ ማሳየት አልተሳካም።",
+    "envoi": "በመላክ ወቅት ስህተት ተፈጥሯል",
+    "envoi_document": "ሰነዱን በመላክ ወቅት ስህተት ተፈጥሯል",
+    "generation_jeton": "ቁልፉን በማመንጨት ወቅት ስህተት ተፈጥሯል",
+    "generique": "ስህተት",
+    "inconnue": "ያልታወቀ ስህተት",
+    "mettre_en_evidence": "ጎልቶ ማሳየት አልተቻለም።",
+    "modification_code": "ኮዱን በማርትዕ ወቅት ስህተት ተፈጥሯል",
+    "proposition_decidee": "በዚህ ጥቆማ ላይ አስቀድሞ ውሳኔ ተሰጥቷል፤ ከእንግዲህ ሊነሳ አይችልም።",
+    "recommandation": "በመምከር ወቅት ስህተት ተፈጥሯል",
+    "refus": "ባለመቀበል ወቅት ስህተት ተፈጥሯል",
+    "reseau": "የአውታረ መረብ ስህተት",
+    "retirer_mise_en_evidence": "ጎልቶ ማሳየቱን ማንሳት አልተቻለም።",
+    "retirer_moderation": "የአወያይነት ሚናውን ማንሳት አልተቻለም።",
+    "retirer_permission": "ፈቃዱን ማንሳት አልተቻለም።",
+    "retrait": "በማንሳት ወቅት ስህተት ተፈጥሯል",
+    "salle_introuvable": "ክፍሉ አልተገኘም",
+    "salle_privee_archivee": "ይህ የግል ክፍል በማህደር ተቀምጧል",
+    "salle_privee_existante": "የግል ክፍሉ አስቀድሞ አለ",
+    "salle_privee_introuvable": "የግል ክፍሉ አልተገኘም",
+    "session_introuvable": "ክፍለ ጊዜው አልተገኘም",
+    "soumission": "በማስገባት ወቅት ስህተት ተፈጥሯል",
+    "suppression": "በመሰረዝ ወቅት ስህተት ተፈጥሯል",
+    "trop_rejets": "በቅርቡ በጣም ብዙ ጥቆማዎች ውድቅ ተደርገዋል። ከጥቂት ቀናት በኋላ እንደገና ይሞክሩ።",
+    "trop_tentatives": "በጣም ብዙ ሙከራዎች፣ እባክዎ ለጥቂት ደቂቃዎች ይጠብቁ",
+    "verification_code": "ኮዱን በማረጋገጥ ወቅት ስህተት ተፈጥሯል"
+  },
+  "filtres": {
+    "appliquer": "ማጣሪያዎችን ተግብር",
+    "langues": "ቋንቋዎች",
+    "resultats": "ከ{total} ውስጥ {n} ክፍል | ከ{total} ውስጥ {n} ክፍል | ከ{total} ውስጥ {n} ክፍሎች",
+    "resultats_court": "ውጤቶች",
+    "resultats_filtres": "የተጣሩ ውጤቶች",
+    "statistiques": "ስታቲስቲክስ",
+    "territoire_origine": "የመነሻ ግዛት",
+    "territoires_origine": "የመነሻ ግዛቶች",
+    "titre": "ማጣሪያዎች",
+    "total_salles": "ጠቅላላ ክፍሎች",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "toutes_langues": "ሁሉም ቋንቋዎች",
+    "zones": {
+      "afrique": "አፍሪካ",
+      "hors_afrique": "ከአፍሪካ ውጭ",
+      "tout": "ዓለም አቀፍ"
+    }
+  },
+  "hero": {
+    "badge": "የአፍሪካ ቋንቋዎችን በቀጥታ ይማሩ",
+    "salles_actives": "ንቁ ክፍሎች",
+    "sessions_en_direct": "የቀጥታ ክፍለ ጊዜዎች",
+    "sous_titre": "የአፍሪካ ቋንቋዎችን ለመማር የተዘጋጁ የቪዲዮ ኮንፈረንስ ክፍለ ጊዜዎችን ይቀላቀሉ",
+    "titre": "የAfrolang ክፍሎች"
+  },
+  "page_privee": {
+    "acces_non_autorise": "ያልተፈቀደ መዳረሻ: እባክዎ ሚስጥራዊውን ኮድ ከግል ክፍሎች ዝርዝር ያስገቡ።",
+    "archivee": "ይህ የግል ክፍል በማህደር ተቀምጧል።",
+    "connexion": "ከግል ክፍሉ ጋር በመገናኘት ላይ…",
+    "erreur_connexion": "በመገናኘት ወቅት ስህተት ተፈጥሯል።",
+    "impossible_rejoindre": "የግል ክፍሉን መቀላቀል አልተቻለም።",
+    "indisponible": "የግል ክፍሉ አይገኝም",
+    "session_introuvable": "ከተጀመረ በኋላ ክፍለ ጊዜው አልተገኘም።",
+    "titre_page": "የAfrolang የግል ክፍል - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "ሚስጥራዊ ኮድ:",
+    "connexion": "ከቀጥታ ስርጭቱ ጋር በመገናኘት ላይ…",
+    "creer_privee_titre": "ከዚህ የሕዝብ ክፍል የግል ክፍል ፍጠር",
+    "echec_creation": "መፍጠር አልተሳካም፣ እባክዎ እንደገና ይሞክሩ።",
+    "impossible_demarrer": "የቀጥታ ስርጭቱን ማስጀመርም ሆነ መቀላቀል አልተቻለም።",
+    "indisponible": "የቀጥታ ስርጭቱ አይገኝም",
+    "notez_le": "ይመዝግቡት፤ ዳግመኛ አይታይም።",
+    "privee_creee": "የግል ክፍል ተፈጥሯል!",
+    "retour_salles": "ወደ ክፍሎቹ ተመለስ",
+    "titre_page": "የAfrolang ቀጥታ ስርጭት - AfricanS"
+  },
+  "participant": {
+    "connecte": "ተገናኝቷል",
+    "roles": {
+      "moderateur": "አወያይ",
+      "observateur": "ታዛቢ",
+      "participant": "ተሳታፊ"
+    }
+  },
+  "proposer": {
+    "aucune": "እስካሁን ምንም ጥቆማ የለም።",
+    "onglet_mes_propositions": "ጥቆማዎቼ",
+    "onglet_soumettre": "አስገባ",
+    "soumettre": "ጥቆማውን አስገባ",
+    "sous_titre": "ለአንድ የአፍሪካ ቋንቋ እና ለብሔረሰቡ",
+    "statuts": {
+      "rejetees": "ውድቅ የተደረጉ",
+      "retirees": "የተነሱ",
+      "tous": "ሁሉም ሁኔታዎች",
+      "validees": "የጸደቁ"
+    },
+    "suivi": "የማስገባቶቼ ክትትል",
+    "titre": "የAfrolang ክፍል አቅርብ"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "የአስተዳዳሪው አስተያየት",
+    "confirmer_retrait": "ይህንን ጥቆማ በእርግጥ ማንሳት ይፈልጋሉ?",
+    "decidee_le": "በ{date} ውሳኔ ተሰጥቷል",
+    "retrait_en_cours": "በማንሳት ላይ…",
+    "soumise_le": "በ{date} ገብቷል",
+    "statuts": {
+      "rejetee": "ውድቅ ተደርጓል",
+      "retiree": "ተነስቷል",
+      "validee": "ጸድቋል"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "የቋንቋ ኮድ",
+    "code_placeholder": "ምሳሌ: wo",
+    "continent_autres": "ሌሎች",
+    "description_placeholder": "የታሰበውን ክፍል በአጭሩ ያስተዋውቁ…",
+    "echec": "ማስገባቱ አልተሳካም። መስኮቹን ፈትሸው እንደገና ይሞክሩ።",
+    "examen": "ጥቆማዎ በመድረኩ አስተዳዳሪ ይገመገማል።",
+    "groupe_aide": "ዝርዝሩ የተሟላ አይደለም: ብሔረሰብዎ ካልተዘረዘረ « ሌላ »ን መርጠው ስሙን ያስገቡ።",
+    "groupe_autre": "ሌላ (ይግለጹ)…",
+    "groupe_libre": "የብሔረሰቡ ስም",
+    "groupe_libre_placeholder": "ምሳሌ: ባሳ፣ ሴሬር፣ የሄይቲ ክሪዮል…",
+    "groupe_selectionner": "ብሔረሰብ ምረጥ",
+    "justification": "ማብራሪያ",
+    "justification_placeholder": "ይህ ክፍል ለምን ይጠቅማል? ለየትኛው ታዳሚ?",
+    "langue_placeholder": "ምሳሌ: ዎሎፍ",
+    "succes": "ጥቆማው በተሳካ ሁኔታ ገብቷል። አስተዳዳሪ በቅርቡ ምላሽ ይሰጥዎታል።",
+    "territoire_recherche": "ግዛት ፈልግ…",
+    "territoires_aide": "የታለመው ቋንቋ የሚነገርበትን ቢያንስ አንድ ግዛት ይምረጡ፣ ከአፍሪካ ውጭ ያሉትንም ጨምሮ (ዳያስፖራ፣ ክሪዮሎች፣ የአፍሪካ ዝርያ ያላቸው ሕዝቦች ቋንቋዎች)።",
+    "territoires_aucun": "ከፍለጋዎ ጋር የሚዛመድ ግዛት የለም።",
+    "territoires_chargement": "ግዛቶችን በመጫን ላይ…",
+    "territoires_selectionnes": "{n} ተመርጧል | {n} ተመርጧል | {n} ተመርጠዋል",
+    "titre_placeholder": "ምሳሌ: ዎሎፍን አብረን እንማር"
+  },
+  "redirection": {
+    "ouverture_livestream": "የቀጥታ ስርጭቱን በመክፈት ላይ…"
+  },
+  "ressource_form": {
+    "contribuer": "አስተዋጽኦ አድርግ",
+    "description": "መግለጫ (አማራጭ)",
+    "fichier": "ፋይል (PDF፣ DOC፣ DOCX፣ ODT፣ ከፍተኛ 20 ሜባ)",
+    "fichier_trop_gros": "ፋይሉ ከ20 ሜባ በላይ ነው።",
+    "membre_id": "የተመከረው አባል መለያ ቁጥር (UUID)",
+    "membre_recherche_a_venir": "የተጠቃሚ ፍለጋ፣ በቀጣይ ስሪት ውስጥ ይታከላል።",
+    "motif": "የምክሩ ምክንያት (≥ 20 ቁምፊዎች)",
+    "motif_compteur": "{n}/2000 (ቢያንስ 20)",
+    "titre": "ግብዓት አበርክት",
+    "url_https": "HTTPS URL",
+    "url_https_invalide": "URLው በ https:// መጀመር አለበት",
+    "url_youtube": "YouTube URL",
+    "url_youtube_invalide": "ልክ ያልሆነ YouTube URL"
+  },
+  "ressources": {
+    "confirmer_suppression": "« {titre} »ን በቋሚነት ይሰርዛሉ?",
+    "filtres": {
+      "accompagnateurs": "አጋዦች",
+      "documents": "ሰነዶች",
+      "liens": "ሊንኮች",
+      "videos": "ቪዲዮዎች"
+    },
+    "panneau": {
+      "acces_prive_requis": "የግል ክፍሉ መዳረሻ ያስፈልጋል።",
+      "ajouter": "ግብዓት አክል",
+      "aucune": "እስካሁን ምንም የተበረከተ ግብዓት የለም።",
+      "connexion_requise": "አስተዋጽኦ ለማድረግ እባክዎ ይግቡ።",
+      "salle_gelee": "ክፍሉ በአስተዳደሩ ታግዷል፣ አስተዋጽኦ ተቋርጧል።",
+      "sous_titre": "መዝገበ ቃላት፣ ፊደላት፣ የቃላት ዝርዝር፣ የድምፅ አጠራር፣ ትምህርቶች፣ ቪዲዮዎች ወዘተ።",
+      "titre": "ቋንቋውን ለመማር በማህበረሰቡ የታከሉ ጠቃሚ ግብዓቶች።"
+    },
+    "statuts": {
+      "acceptee": "ተቀባይነት አግኝቷል",
+      "refusee": "ተቀባይነት አላገኘም",
+      "retiree": "ተነስቷል"
+    },
+    "taille": {
+      "ko": "{n} ኪባ",
+      "mo": "{n} ሜባ",
+      "octets": "{n} ባይት"
+    },
+    "types": {
+      "accompagnateur": "አጋዥ",
+      "document": "ሰነድ",
+      "lien": "ሊንክ",
+      "ressource": "ግብዓት",
+      "video": "ቪዲዮ"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} ንቁ | {n} ንቁ | {n} ንቁ",
+    "canal_prive": "የግል ቻናል ({n})",
+    "cours": "{n} ትምህርት",
+    "desactivee": "ክፍሉ በአስተዳደሩ ተሰናክሏል",
+    "description_defaut": "ለቋንቋ ትምህርት የቪዲዮ ኮንፈረንስ ክፍል",
+    "en_direct": "{n} በቀጥታ",
+    "territoire_origine_aria": "የመነሻ ግዛት: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "በአስተዳደሩ ተሰናክሏል"
+  },
+  "salle_infos": {
+    "alphabet": "ፊደላት",
+    "code_langue": "የቋንቋው ኮድ",
+    "consulter": "ተመልከት",
+    "cours_prives": "ምንም የግል ትምህርት የለም | {n} የግል ትምህርት | {n} የግል ትምህርቶች",
+    "demarrer": "ጀምር",
+    "dictionnaire": "መዝገበ ቃላት",
+    "fermee_admin": "ክፍሉ በአስተዳደሩ ተዘግቷል።",
+    "groupe_ethnique": "ብሔረሰብ",
+    "langue_cible": "የታለመ ቋንቋ",
+    "live_en_cours": "ቀጥታ ስርጭት በሂደት ላይ",
+    "moderateurs_attitres": "ምንም የተመደበ አወያይ የለም | {n} የተመደበ አወያይ | {n} የተመደቡ አወያዮች",
+    "non_demarree": "አልተጀመረም",
+    "salle": "ክፍል",
+    "salle_fermee": "ክፍሉ ተዘግቷል",
+    "suivre_live": "ቀጥታውን ተከታተል"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "ያልታወቀ ደራሲ",
+    "connexion": "በመገናኘት ላይ…",
+    "modifier_code": "ሚስጥራዊ ኮዱን አርትዕ",
+    "ouvrir": "የግል ክፍሌን ክፈት",
+    "protegee": "በሚስጥራዊ ኮድ የተጠበቀ",
+    "supprimer": "የግል ክፍሌን ሰርዝ",
+    "vous": "እርስዎ"
+  },
+  "salle_privee_creer": {
+    "code_aide": "ከ4 እስከ 16 ቁምፊዎች (ፊደላት፣ ቁጥሮች ወይም {caracteres})። በጥንቃቄ ይመዝግቡት፤ ዳግመኛ አይታይም።",
+    "code_libelle": "ሚስጥራዊ ኮድ",
+    "creation": "በመፍጠር ላይ…",
+    "creer": "የግል ክፍሉን ፍጠር",
+    "description_placeholder": "ይህ ክፍል ለማን ነው፣ መቼ ነው የምንገናኘው…",
+    "erreur_code": "ሚስጥራዊው ኮድ ከ4 እስከ 16 ቁምፊዎች (ፊደላት፣ ቁጥሮች ወይም {caracteres}) ሊኖሩት ይገባል።",
+    "erreur_description": "መግለጫው ከ1000 ቁምፊዎች መብለጥ አይችልም።",
+    "erreur_existante": "ለዚህ የሕዝብ ክፍል አስቀድመው የግል ክፍል አለዎት።",
+    "erreur_titre": "ርዕሱ ከ5 እስከ 350 ቁምፊዎች ሊኖሩት ይገባል።",
+    "sous_titre": "በእርስዎ ተነሳሽነት የሚዘጋጅ፣ በሚስጥራዊ ኮድ የሚገባበት ቦታ።",
+    "succes": "የግል ክፍሉ በተሳካ ሁኔታ ተፈጥሯል!",
+    "titre": "የግል ክፍሌን ፍጠር",
+    "titre_aide": "ከ5 እስከ 350 ቁምፊዎች።",
+    "titre_libelle": "የክፍሉ ርዕስ",
+    "titre_placeholder": "ምሳሌ: የምሽት የዎሎፍ ክበቤ"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "ሚስጥራዊ ኮድ *",
+    "code_placeholder": "ኮዱን ያስገቡ",
+    "code_requis": "እባክዎ ሚስጥራዊውን ኮድ ያስገቡ።",
+    "explication": "ይህ ክፍል በአዘጋጁ በሚሰጥ ሚስጥራዊ ኮድ የተጠበቀ ነው።",
+    "titre": "የግል ክፍሉን ተቀላቀል",
+    "verification": "በማረጋገጥ ላይ…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "በ{nom} የታከለ",
+    "ajouter_fichier": "+ ፋይል",
+    "ajouter_lien": "+ ውጫዊ ሊንክ",
+    "aucune": "ለጊዜው ምንም ግብዓት የለም።",
+    "confirmer_suppression": "ይህንን ግብዓት ይሰርዛሉ?",
+    "echec_envoi": "መላክ አልተሳካም (ቅርጸት/መጠን/ፈቃድ)",
+    "echec_soumission": "ማስገባት አልተሳካም (ልክ ያልሆነ URL?)",
+    "etats": {
+      "en_attente_validation": "ማጽደቅን በመጠባበቅ ላይ",
+      "publiee": "ታትሟል",
+      "refusee": "ተቀባይነት አላገኘም"
+    },
+    "fichier": "ፋይል",
+    "fichier_aide": "ፋይል (PDF፣ ምስሎች፣ ድምፅ፣ ቪዲዮ፣ ከፍተኛ 50 ሜባ)",
+    "lien_validation": "ሊንኩ በአወያይ ከጸደቀ በኋላ ይታተማል።",
+    "modale_fichier": "ፋይል አክል",
+    "modale_lien": "ውጫዊ ሊንክ አስገባ",
+    "titre": "ግብዓቶች",
+    "titre_fichier_requis": "ርዕስና ፋይል ግዴታ ናቸው",
+    "titre_url_requis": "ርዕስና URL ግዴታ ናቸው"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "ምንም አስተያየት የለም: ውይይቱን ይጀምሩ።",
+      "chargement": "አስተያየቶችን በመጫን ላይ…",
+      "envoi_impossible": "መላክ አልተቻለም፣ ግንኙነትዎን ፈትሸው እንደገና ይሞክሩ።",
+      "envoyer": "አስተያየቱን ላክ",
+      "envoyer_aide": "ላክ (Enter): ወደ አዲስ መስመር ለመሄድ Shift+Enter",
+      "fermer": "አስተያየቶችን ዝጋ",
+      "nouveaux": "ምንም አዲስ መልዕክት የለም | {n} አዲስ መልዕክት | {n} አዲስ መልዕክቶች",
+      "placeholder": "አስተያየት ይጻፉ…"
+    },
+    "controles": {
+      "activer_camera": "ካሜራውን አብራ",
+      "activer_micro": "ማይክሮፎኑን አብራ",
+      "couper_camera": "ካሜራውን አጥፋ",
+      "couper_micro": "ማይክሮፎኑን አጥፋ",
+      "partager_ecran": "ስክሪን አጋራ",
+      "tableau_blanc": "ነጭ ሰሌዳ"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · ቢያንስ አሥር ቁምፊዎች",
+      "en_cours": "በመዝጋት ላይ…",
+      "explication": "ክፍለ ጊዜው ለሁሉም ተሳታፊዎች ወዲያውኑ ይቋረጣል። ምክንያቱ ተቀምጦ ለአወያይ ቡድኑ ይተላለፋል።",
+      "fermer": "ክፍለ ጊዜውን ዝጋ",
+      "motif": "የመዝጊያው ምክንያት *",
+      "motif_placeholder": "መዝጋቱን ምን እንደሚያጸድቅ ይግለጹ።",
+      "sous_titre": "ይህ ውሳኔ ይመዘገባል፣ ማሳወቂያም ይላካል",
+      "titre": "ክፍለ ጊዜውን በአላግባብ መጠቀም ምክንያት ዝጋ"
+    },
+    "grille": {
+      "attente": "ተሳታፊዎችን በመጠባበቅ ላይ…",
+      "en_train_de_parler": "እየተናገረ ነው",
+      "en_vedette": "ጎልቶ የታየ"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "የሚፈቀድለት ተሳታፊ የለም።",
+      "aucun_micro_ouvert": "ምንም የተከፈተ ማይክሮፎን አልነበረም።",
+      "ce_participant": "ይህ ተሳታፊ",
+      "ce_participant_majuscule": "ይህ ተሳታፊ",
+      "couper": "አጥፋ",
+      "couper_micro_de": "የ{nom}ን ማይክሮፎን አጥፋ",
+      "desactiver": "አሰናክል",
+      "erreurs": {
+        "attribution": "በመመደብ ወቅት ስህተት ተፈጥሯል።",
+        "deja_moderateur": "ተጠቃሚው አስቀድሞ የክፍለ ጊዜው አወያይ ነው።",
+        "echec_coupure": "ማጥፋት አልተሳካም።",
+        "echec_coupure_generale": "ሁሉንም ማጥፋት አልተሳካም።",
+        "echec_nomination": "መሾም አልተሳካም።",
+        "echec_operation": "ክዋኔው አልተሳካም።",
+        "echec_retrait": "ማንሳት አልተሳካም።",
+        "irrevocable": "ይህ ሚና ከክፍሉ የመጣ ነው: ከክፍለ ጊዜው ሊነሳ አይችልም።",
+        "moderateur_requis": "የክፍለ ጊዜ አወያይ ያስፈልጋል።",
+        "participant_absent": "ተሳታፊው ከእንግዲህ በክፍለ ጊዜው ውስጥ የለም።",
+        "permission_moderateur": "ይህ ፈቃድ ከአወያይ ሊነሳ አይችልም።",
+        "rang_insuffisant_micro": "ይህንን ማይክሮፎን ለማጥፋት በቂ ደረጃ የለዎትም።",
+        "reserve_admins": "ይህ ችሎታ ለአስተዳዳሪዎች ብቻ የተወሰነ ነው።",
+        "spotlight_prive": "Spotlight በግል ክፍለ ጊዜ ውስጥ አይገኝም።"
+      },
+      "fermer": "ፓነሉን ዝጋ",
+      "mettre_en_evidence": "ጎልቶ አሳይ",
+      "micro_coupe": "ማይክሮፎኑ ጠፍቷል",
+      "micros": "ማይክሮፎኖች",
+      "micros_coupes": "ምንም ማይክሮፎን አልጠፋም። | {n} ማይክሮፎን ጠፍቷል። | {n} ማይክሮፎኖች ጠፍተዋል።",
+      "mise_en_evidence": "ጎልቶ ማሳየት",
+      "moderateurs_session": "የክፍለ ጊዜው አወያዮች",
+      "niveaux": {
+        "admin_plateforme": "የመድረክ አስተዳዳሪ",
+        "admin_salle": "የክፍል አስተዳዳሪ",
+        "aucun": "አወያይ አይደለም",
+        "createur_salle_privee": "የክፍሉ ፈጣሪ",
+        "demarreur": "አስጀማሪ",
+        "moderateur_attitre": "የተመደበ አወያይ",
+        "promu_session": "በክፍለ ጊዜው የተሾመ"
+      },
+      "nommer": "ሹም",
+      "nommer_titre": "{nom}ን የክፍለ ጊዜው አወያይ አድርገህ ሹም",
+      "panneau_aria": "የክፍለ ጊዜ ማወያያ ፓነል",
+      "pas_de_micro_ouvert": "{nom} የተከፈተ ማይክሮፎን አልነበረውም።",
+      "permissions_aide": "አወያዮች በራስ-ሰር መጻፍ ይችላሉ: እዚህ የተዘረዘሩት ሌሎቹ ተሳታፊዎች ብቻ ናቸው።",
+      "permissions_tableau": "የነጭ ሰሌዳ ፈቃዶች",
+      "rang_insuffisant": "በቂ ያልሆነ ደረጃ",
+      "retirer_titre": "በክፍለ ጊዜው የተሰጠውን የአወያይነት ሚና አንሳ",
+      "titre": "የክፍለ ጊዜ ማወያየት",
+      "tout_couper": "ሁሉንም አጥፋ",
+      "tout_couper_titre": "ከአወያዮች በስተቀር የሁሉንም ተሳታፊዎች ማይክሮፎን ያጠፋል",
+      "utiliser_bouton_micro": "የማይክሮፎን አዝራርዎን ይጠቀሙ",
+      "vous_etes": "በዚህ ክፍለ ጊዜ እርስዎ {niveau} ነዎት።"
+    },
+    "passation": {
+      "attente": "የአወያይነት ጥያቄ ለአስጀማሪው ተልኳል። በ{minuteur} ውስጥ በራስ-ሰር ይሾማሉ።",
+      "moderateur_designe_anonyme": "የተመደበ አወያይ",
+      "question": "የተመደበው አወያይ {nom} አሁን ገብቷል። የአወያይነት ሚናውን ሊያስተላልፉለት ይፈልጋሉ?",
+      "sans_reponse": "ምላሽ ካልተሰጠ በ{minuteur} ውስጥ ይተላለፍለታል።",
+      "titre": "የአወያይነት ርክክብ",
+      "transmettre": "አሁን አስተላልፍ"
+    },
+    "reactions": {
+      "envoyer": "ምላሽ ላክ",
+      "reagir_avec": "በ{emoji} ምላሽ ስጥ"
+    },
+    "salle": {
+      "cette_salle": "ይህንን ክፍል",
+      "commentaires_aria": "የአስተያየት ቦታውን ክፈት",
+      "commentaires_titre": "ከተሳታፊዎች ጋር በቀጥታ አስተያየት ይስጡ",
+      "connexion_perdue": "ግንኙነቱ ተቋርጧል",
+      "deja_signale": "ይህንን ክፍል አስቀድመው ሪፖርት አድርገዋል",
+      "en_direct": "በቀጥታ",
+      "fermer_abus_aria": "ክፍለ ጊዜውን በአላግባብ መጠቀም ምክንያት ዝጋና ክፍሉን አሰናክል",
+      "fermer_abus_titre": "በአላግባብ መጠቀም ምክንያት ዝጋ (ክፍሉን ያሰናክላል)",
+      "fermer_salle": "ክፍሉን ዝጋ",
+      "micro_coupe": "አንድ አወያይ ማይክሮፎንዎን አጥፍቷል። እንደገና ማብራት ይችላሉ።",
+      "moderation": "ማወያየት",
+      "moderation_aria": "የማወያያ ፓነሉን ክፈት",
+      "moderation_titre": "የነጭ ሰሌዳ ፈቃዶች እና ጎልቶ ማሳየት",
+      "participants_aria": "ተሳታፊዎችን አሳይ",
+      "reconnexion": "እንደገና በመገናኘት ላይ…",
+      "redimensionner": "የነጭ ሰሌዳውን መጠን ለመቀየር ይጎትቱ",
+      "ressources_aria": "የተበረከቱ ግብዓቶች ፓነልን ክፈት",
+      "ressources_contribuees": "የተበረከቱ ግብዓቶች",
+      "ressources_titre": "ሰነድ፣ የYouTube ቪዲዮ ወይም ሊንክ ያጋሩ፣ ወይም አጋዥ ይምከሩ",
+      "revenir": "ወደ ክፍሉ ተመለስ",
+      "signalement_deja": "ይህንን ክፍል ቀደም ሲል ሪፖርት አድርገዋል።",
+      "signalement_merci": "እናመሰግናለን፣ ሪፖርትዎ ተመዝግቧል።",
+      "signaler_titre": "በዚህ ክፍል ውስጥ ያለ አላግባብ መጠቀምን ሪፖርት አድርግ",
+      "titre_defaut": "የAfrolang ክፍለ ጊዜ"
+    },
+    "sidebar": {
+      "aucun": "ምንም ተሳታፊ የለም",
+      "participants": "ተሳታፊዎች ({n})",
+      "session": "ክፍለ ጊዜ {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "ሁሉንም አጽዳ",
+      "fermer": "ነጭ ሰሌዳውን ዝጋ",
+      "image_refusee": "ምስሉ ተቀባይነት አላገኘም: የሚቀበሉ ቅርጸቶች JPEG/PNG፣ ከፍተኛ መጠን 2 ሜባ።",
+      "lecture_seule": "ለንባብ ብቻ",
+      "recadrer": "እንደገና አስተካክል",
+      "recadrer_titre": "ሁሉንም ይዘት ለማየት እንደገና አስተካክል"
+    },
+    "tuile": {
+      "mod": "አወያይ",
+      "partage_ecran": "የስክሪን ማጋራት"
+    },
+    "vous_parentheses": "(እርስዎ)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "ተሰርዟል",
+      "en_cours": "በቀጥታ",
+      "planifiee": "የታቀደ",
+      "terminee": "ተጠናቋል"
+    },
+    "live": "LIVE",
+    "max_participants": "ከፍተኛ {n} ተሳታፊዎች",
+    "pic_participants": "ከፍተኛ ቁጥር: {n} ተሳታፊዎች",
+    "rejoindre": "ክፍለ ጊዜውን ተቀላቀል",
+    "sans_titre": "ርዕስ የሌለው ክፍለ ጊዜ",
+    "voir_details": "ዝርዝሮችን ተመልከት",
+    "voir_resume": "ማጠቃለያውን ተመልከት"
+  },
+  "sessions": {
+    "aucune": "እስካሁን ምንም ክፍለ ጊዜ የለም"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "ሌላ",
+      "contenu_inapproprie": "ተገቢ ያልሆነ ወይም አስደንጋጭ ይዘት",
+      "harcelement": "ትንኮሳ ወይም ማስፈራራት",
+      "hors_sujet": "ከርዕሱ ውጭ (ከቋንቋው ጋር የማይገናኝ)",
+      "propos_haineux": "የጥላቻ ወይም አድሎአዊ ንግግር",
+      "spam": "አይፈለጌ መልዕክት / ማስታወቂያ"
+    },
+    "texte": "{libelle}ን ለአወያይ ቡድኑ ሪፖርት እያደረጉ ነው።",
+    "titre": "ይህንን ክፍል ሪፖርት አድርግ"
+  },
+  "stats": {
+    "canal_prive": "የግል ቻናል",
+    "participants": "ተሳታፊዎች",
+    "salles": "ክፍሎች",
+    "terminees": "የተጠናቀቁ"
+  }
+}

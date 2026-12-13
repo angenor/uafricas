@@ -9,13 +9,13 @@
     :texte="expert.expertiseInfo.biographie"
     :etiquettes="etiquettes"
     :actions="['partager']"
-    :quand="`Rejoint ${dateRelative}`"
+    :quand="t('experts.carte_fil.rejoint', { quand: dateRelative })"
     @partager="$emit('partager')"
   >
     <template #bandeau>
       <p class="flex items-center gap-2 bg-af-degrade px-4 py-2 text-[13px]/[1.4] font-bold text-white">
         <font-awesome-icon icon="fa-solid fa-user-tie" />
-        Nouvelle expertise disponible sur Diapertise
+        {{ t('experts.carte_fil.bandeau') }}
       </p>
     </template>
 
@@ -25,7 +25,7 @@
         class="flex items-center gap-2 text-af-chocolat transition hover:opacity-70"
       >
         <font-awesome-icon icon="fa-solid fa-circle-info" />
-        Voir le profil
+        {{ t('experts.commun.voir_profil') }}
       </NuxtLink>
     </template>
   </AfricansCartePublication>
@@ -36,13 +36,15 @@ import type { ExpertAPI } from '~/composables/useExperts'
 
 const props = defineProps<{ expert: ExpertAPI }>()
 defineEmits<{ partager: [] }>()
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
 
 const auteur = computed(() => ({
   nom: `${props.expert.prenom} ${props.expert.nom}`.trim(),
   photo: urlMedia(props.expert.photoURL),
   lieu: [props.expert.ville, props.expert.pays].filter(Boolean).join(', ') || undefined,
   vers: `/profil/${props.expert.id}`,
-  action: 'met son expertise à disposition',
+  action: t('experts.carte_fil.action'),
 }))
 
 /**
@@ -50,9 +52,9 @@ const auteur = computed(() => ({
  * déborde sur deux lignes et noie l'information utile.
  */
 const etiquettes = computed(() => [
-  `${props.expert.expertiseInfo.nbAnneesExperience} ans d'expérience`,
+  t('experts.commun.annees_experience', props.expert.expertiseInfo.nbAnneesExperience),
   ...props.expert.expertiseInfo.specialites.slice(0, 3),
 ].filter(Boolean))
 
-const dateRelative = computed(() => dateRelativeDepuis(props.expert.dateInscription))
+const dateRelative = computed(() => formaterRelatif(props.expert.dateInscription))
 </script>

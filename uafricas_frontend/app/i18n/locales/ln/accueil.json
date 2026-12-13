@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Kobongola mimeseno",
+      "afrolang": "Nkota ya Afrika",
+      "africalive": "Makita na direct",
+      "africa_culture": "Mimeseno ya Afrika",
+      "afromarket": "Zando ya Afrika",
+      "afripulse": "Mabaku",
+      "sabbafrica": "Kobongola na ntango ya bopemi",
+      "librafrica": "Bibliotɛki ya internet",
+      "mindshiftlab": "Mateya mpe boyebi",
+      "novagouv": "Boyangeli",
+      "africamood": "Bapanzi-nsango ya Afrika",
+      "africantives": "Makambo ya sika ya Afrika",
+      "africonnect": "Bozwa lisusu bato na bino",
+      "rootstree": "Nzete ya libota",
+      "diapertise": "Lisanga ya bayebi"
+    },
+    "surtitre": "Mokili ya numeriki",
+    "titre": "Ba-application na biso",
+    "intro": "Bolukaluka ba-application na biso mpo na kokangisa, kokolisa mpe kopesa Afrika lokumu."
+  },
+  "decouvrir": {
+    "intro": "Boyeba mingi na ntina ya lisanga na biso, mosala na biso mpe ndenge ya kosangana na biso.",
+    "mission": {
+      "titre": "Mosala na biso",
+      "description": "Kopesa lokumu na bizaleli malamu ya Baafrika mpe ya bana ya Afrika na mokili mobimba mpo na bokoli ya ntango molai."
+    },
+    "gouvernance": {
+      "titre": "Boyangeli",
+      "description": "Kosangisa bana-mboka ya Afrika mpo na kobongisa boyangeli ya politiki mpe ya bomoi ya bato."
+    },
+    "partenaires": {
+      "titre": "Basangani na biso",
+      "description": "Boyeba masanga oyo ezali kosunga mosala na biso ya Afrika mobimba."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Bozwa biyano na mituna oyo batunaka mingi."
+    },
+    "contact": {
+      "titre": "Bosolola na biso",
+      "description": "Mpo na motuna nyonso, likanisi to bosenga ya kosala elongo."
+    },
+    "meta_description": "AfricanS, Baafrika, bana ya Afrika na mokili mobimba, Ekolo mpe bokoli ya ntango molai. Boyeba ba-application ya Afrika mobimba."
+  },
+  "histoire": {
+    "titre": "Boyebi lisolo ya Afrika ?",
+    "texte": "Boyeba bomengo nyonso ya mimeseno ya Afrika: bituka, mimeseno, mabota, masapo mpe masolo, mpe boyokani kati na mimeseno nyonso.",
+    "volets": {
+      "histoires": "Masolo",
+      "ethnies": "Mabota",
+      "coutumes": "Mimeseno",
+      "alliances": "Boyokani"
+    }
+  },
+  "expert": {
+    "titre": "Kozwa lisungi ya bayebi",
+    "texte": "Bozali mwana-mboka ya Afrika to bozali na misisa ya Afrika ? Bozwa bayebi ebele oyo bazali pene ya kosala mpo na Afrika mpe mpo na bino.",
+    "bouton": "Koluka bayebi",
+    "illustration_alt": "Bitape ya boyebi: bilanga, informatiki, mekaniki, kobokola bibwele mpe misusu mingi"
+  },
+  "bienvenue": {
+    "entrer": "Kokota na lisanga",
+    "titre_1": "Baafrika, bana ya Afrika na mokili,",
+    "titre_2": "Ekolo mpe bokoli ya ntango molai",
+    "defiler": "Kokita na nse"
+  },
+  "fil": {
+    "titre_page": "Mapanzi ya Lisanga | AfricanS",
+    "filtres": {
+      "titre": "Kopona",
+      "tous": "Nyonso",
+      "territoires": "Bituka ekabolami",
+      "decouvertes": "Makambo ya kokamwa ekabolami",
+      "profils": "Ba-profil ekabolami",
+      "videos": "Ba-video ekabolami",
+      "medias": "Radio mpe televizio",
+      "avis": "Boluki bato"
+    },
+    "anonyme": "Moto ayebani te",
+    "un_membre": "Mosangani moko",
+    "lien_avis_copie": "Lien ya boluki ekopiami.",
+    "lien_copie": "Lien ekopiami.",
+    "erreur_publications": "Tokoki te kolakisa mapanzi",
+    "erreur_creation": "Libunga na ntango ya kosala",
+    "publication_creee": "Bopanzi esalemi.",
+    "erreur_commentaire": "Libunga na ntango ya kopanza likanisi",
+    "partage": {
+      "territoire": {
+        "action": "akaboli etuka moko"
+      },
+      "profil": {
+        "action": "akaboli profil moko",
+        "badge": "Profil"
+      },
+      "contribution": {
+        "action": "akaboli bopanzi moko",
+        "badge": "Bopanzi"
+      },
+      "video": {
+        "action": "akaboli video moko"
+      },
+      "elements": {
+        "secteur": {
+          "action": "akaboli etape moko ya mabaku",
+          "badge": "Etape"
+        },
+        "recette": {
+          "action": "akaboli ndenge ya kolamba moko",
+          "badge": "Kolamba"
+        },
+        "site": {
+          "action": "akaboli esika ya kotala moko",
+          "badge": "Esika"
+        },
+        "personnalite": {
+          "action": "akaboli moto ya lokumu moko",
+          "badge": "Moto ya lokumu"
+        },
+        "decouverte": {
+          "action": "akaboli likambo ya kokamwa moko",
+          "badge": "Likambo ya kokamwa"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "akaboli shene ya televizio moko",
+          "badge": "Shene"
+        },
+        "station_radio": {
+          "action": "akaboli radio moko",
+          "badge": "Radio"
+        },
+        "emission_tele": {
+          "action": "akaboli emisio ya televizio moko",
+          "badge": "Emisio TV"
+        },
+        "emission_radio": {
+          "action": "akaboli emisio ya radio moko",
+          "badge": "Emisio radio"
+        },
+        "episode_tele": {
+          "action": "akaboli eteni ya televizio moko",
+          "badge": "Eteni TV"
+        },
+        "episode_radio": {
+          "action": "akaboli eteni ya radio moko",
+          "badge": "Eteni radio"
+        },
+        "media": {
+          "action": "akaboli media moko",
+          "badge": "Media"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Mpo na bino",
+      "tendances": "Oyo elandami mingi"
+    },
+    "resultats": "{n} eloko emonani | {n} eloko emonani | {n} biloko emonani",
+    "sur_publications": "na kati ya mapanzi {total}",
+    "erreur_titre": "Makambo ya sika ekoki kolakisama te",
+    "vide": {
+      "aucun_resultat": "Eloko moko te emonani mpo na maponi oyo",
+      "titre": "Makambo ya sika ezali naino mpamba",
+      "essayer": "Bomeka lolenge mosusu, etuka mosusu, to bobanda lisusu.",
+      "texte": "Mapanzi ya biteni ya plateforme ekomonana awa."
+    },
+    "reinitialiser_filtres": "Kolongola maponi",
+    "mot_cle": "Liloba ya ntina…",
+    "publications": "{n} bopanzi | {n} bopanzi | {n} mapanzi",
+    "comptes_sur": "Etangami na kati ya mapanzi {total} oyo eyei.",
+    "tous_territoires": "Bituka nyonso",
+    "membres": "Basangani ya koyeba",
+    "expertise_validee": "Boyebi endimami"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Rubuta ƙa'idojin ɗabi'u | AfricanS",
+    "aide": "Mene ne Codimoi?",
+    "nouvelle_publication": "Sabuwar wallafa",
+    "categorie": "Rukuni",
+    "tous_territoires": "Duk yankuna",
+    "effacer_filtres": "Goge matatun",
+    "publications": "Wallafe-wallafe",
+    "erreur_chargement": "Ba a iya loda wallafe-wallafen ba",
+    "voir_plus": "Duba ƙarin wallafe-wallafe",
+    "aucune_correspondance": "Babu wallafa da ta dace da sharuɗɗanku",
+    "aucune_publication": "Babu wallafa a yanzu",
+    "publier_premiere": "Wallafa ɗabi'a ta farko",
+    "recherche_placeholder": "Karin magana, labari, kalma…"
+  },
+  "rail": {
+    "statistiques": "Ƙididdigar Codimoi",
+    "publications_totales": "Jimillar wallafe-wallafe",
+    "ventilation_note": "An lissafa rabe-raben bisa wallafe-wallafe {n} da ake nunawa.",
+    "mes_amis": "Abokaina",
+    "envoyer_message": "Aika saƙo ga {nom}",
+    "aucun_ami": "Babu aboki a yanzu.",
+    "connectez_vous_amis": "Ku shiga don ganin abokanku.",
+    "posts_populaires": "Wallafe-wallafe masu farin jini",
+    "aucun_post_populaire": "Babu wallafa mai farin jini."
+  },
+  "sidebar": {
+    "aucun_ami": "Babu aboki a yanzu",
+    "aucun_post_populaire": "Babu wallafa mai farin jini",
+    "total_likes": "Jimillar Ina so",
+    "total_vues": "Jimillar kallo"
+  },
+  "stats": {
+    "proverbes": "Karin magana",
+    "citations": "Zantuka",
+    "ressources": "Bayanan tarihi",
+    "bonnes_pratiques": "Kyawawan ɗabi'u",
+    "likes": "Ina so"
+  },
+  "toast": {
+    "erreur_commentaire": "Kuskure wajen wallafa sharhi",
+    "lien_copie": "An kwafi mahaɗi.",
+    "publication_creee": "An ƙirƙiri wallafa.",
+    "erreur_creation": "Kuskure wajen ƙirƙira"
+  },
+  "filtres": {
+    "tout": "Duka",
+    "proverbe_adage": "Karin magana",
+    "citation": "Zantuka",
+    "ressource_historique": "Tarihi",
+    "bonne_pratique": "Kyawawan ɗabi'u",
+    "recherche_placeholder": "Bincika karin magana, zance, marubuci..."
+  },
+  "categories": {
+    "proverbe_adage": "Karin magana",
+    "citation": "Zance",
+    "ressource_historique": "Tarihi",
+    "bonne_pratique": "Kyakkyawar ɗabi'a"
+  },
+  "erreurs": {
+    "chargement_posts": "Kuskure wajen loda wallafe-wallafe",
+    "post_introuvable": "Ba a sami wallafar ba",
+    "creation_post": "Kuskure wajen ƙirƙirar wallafa",
+    "reaction": "Kuskure wajen martani",
+    "chargement_commentaires": "Kuskure wajen loda sharhi",
+    "creation_commentaire": "Kuskure wajen ƙirƙirar sharhi",
+    "reseau": "Kuskuren hanyar sadarwa"
+  },
+  "publier": {
+    "titre": "Sabuwar wallafa",
+    "sous_titre": "Raba wata ɗabi'ar Afirka",
+    "selectionnez": "Zaɓi…",
+    "groupe_ethnique": "Ƙabila",
+    "aucun": "Babu",
+    "proverbe_citation": "Karin magana / Zance",
+    "titre_contenu": "Taken abun",
+    "proverbe_placeholder": "Rubuta karin maganar ko zancen…",
+    "titre_placeholder": "Taken wallafarku…",
+    "auteur_citation": "Mai zancen",
+    "auteur_placeholder": "Misali: Nelson Mandela",
+    "couleur_fond": "Launin bango",
+    "couleur": "Launi {couleur}",
+    "explication": "Bayani / Mahallin",
+    "explication_placeholder": "Ku bayyana ma'ana ko mahallin wannan ɗabi'a…",
+    "hashtags": "Hashtags",
+    "hashtags_placeholder": "hikima, karin magana, afirka",
+    "hashtags_aide": "A raba su da waƙafi.",
+    "publication_en_cours": "Ana wallafawa…",
+    "erreur_obligatoires": "Rukuni, abun da yanki tilas ne."
+  },
+  "carte": {
+    "explication": "Bayani",
+    "explication_deux_points": "Bayani:",
+    "non_specifie": "Ba a fayyace ba"
+  },
+  "modale": {
+    "vues_non_comptees": "(ba a ƙidaya kallo ba)",
+    "commentaires": "Sharhi ({n})",
+    "commentaire_placeholder": "Ku raba tunaninku...",
+    "aucun_commentaire": "Babu sharhi a yanzu.",
+    "premier_commentaire": "Ku zama na farko da zai yi sharhi!"
+  },
+  "decouverte": {
+    "titre": "Mene ne Codimoi?",
+    "sous_titre": "Ma'ajiyar tunawa ta intanet ta Afirka da 'yan asalinta a ƙasashen waje",
+    "intro": "Tarihi, al'adu da ilimin Afirka da na al'ummomin asalin Afirka kan iya ɓacewa a tsawon lokaci. {marque} wata ma'ajiyar tunawa ce ta al'umma a intanet inda kowa zai iya {actions} labarai, karin magana, al'adu da ilimi, don kada wani abu mai daraja ya ɓace.",
+    "intro_actions": "rubutawa, adanawa da rabawa",
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "recits_titre": "Ku raba labarunku",
+    "recits_texte": "Ku wallafa labarun tarihi, ku adana shaidu, ku kuma rubuta al'adu da ɗabi'u.",
+    "patrimoine_titre": "Gado mara siffa",
+    "patrimoine_texte": "Karin magana, zantuka da ilimin kakanni da ake darajawa da kuma isarwa.",
+    "bibliotheque_titre": "Ɗakin karatu na tunawa",
+    "bibliotheque_texte": "Ma'ajiyar tunawa ta al'umma a buɗe ga kowa, an tsara ta bisa jigogi kuma tana da sauƙin dubawa.",
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "outil_bibliotheque": "Ɗakin karatu na intanet",
+    "outil_recherche": "Bincike na musamman",
+    "outil_classement": "Tsari bisa jigogi",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Kiyayewa da isar da tunawar Afirka, yaɗa ilimin tarihi, da ƙarfafa, daga zuriya zuwa zuriya, jin kasancewa ɗaya da ci gaba tsakanin Afirka da 'yan asalinta a ƙasashen waje.",
+    "compris": "Na fahimta"
+  }
+}

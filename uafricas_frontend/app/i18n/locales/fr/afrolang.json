@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "Accepter",
+    "confirmer_refus": "Confirmer le refus",
+    "confirmer_retrait": "Retirer votre consentement comme accompagnateur ? Vous ne serez plus affiché publiquement.",
+    "groupe_ethnique": "Groupe ethnique : {nom}",
+    "recommande_par": "Recommandé(e) par {auteur} :",
+    "refus_explication": "Le motif est facultatif et ne sera {pas_transmis} à la personne qui vous a recommandé(e).",
+    "refus_pas_transmis": "pas transmis",
+    "refus_placeholder": "Motif interne (optionnel, ≤ 500 caractères)…",
+    "refus_titre": "Refuser cette recommandation",
+    "refuser": "Refuser",
+    "retirer_consentement": "Retirer mon consentement",
+    "salle": "Salle « {titre} »",
+    "statuts": {
+      "acceptee": "Accepté : visible publiquement",
+      "en_attente": "En attente de votre réponse",
+      "refusee": "Refusé",
+      "retiree": "Consentement retiré"
+    }
+  },
+  "accueil": {
+    "administrateurs": "aucun administrateur | {n} administrateur | {n} administrateurs",
+    "aide": "C'est quoi Afrolang ?",
+    "aucun_cours_prive": "Aucun cours privé dans cette salle.",
+    "chargement_cours_prives": "Chargement des cours privés…",
+    "code_incorrect": "Code incorrect.",
+    "confirmer_suppression_privee": "Supprimer définitivement cette salle privée ? La session en cours sera terminée.",
+    "details_salle": "Détails de la salle",
+    "echec_modification": "Échec de la modification.",
+    "echec_suppression": "Échec de la suppression.",
+    "erreur_reseau": "Erreur réseau, veuillez réessayer.",
+    "format_code_invalide": "Format invalide (4 à 16 caractères, lettres/chiffres/{caracteres}).",
+    "intro": "Apprenez une langue africaine ou afro-descendante à distance, et rencontrez celles et ceux qui la pratiquent. Chaque salle est un espace de visioconférence ouvert ; les cours privés y sont protégés par un code remis par leur auteur.",
+    "masquer_message": "Masquer le message",
+    "meta_description": "Découvrez les salles Afrolang : visioconférence dédiée à l'apprentissage des langues africaines. Wolof, Swahili, Lingala et bien plus.",
+    "moderateurs": "{n} modérateur | {n} modérateur | {n} modérateurs",
+    "navigation_impossible": "Navigation impossible",
+    "nouveau_code": "Nouveau code secret",
+    "nouveau_code_aide": "4 à 16 caractères (lettres, chiffres ou {caracteres}).",
+    "nouveau_code_placeholder": "nouveauCode!",
+    "ouverture_impossible": "Impossible d'ouvrir votre salle privée.",
+    "page_precedente": "Page précédente",
+    "page_suivante": "Page suivante",
+    "pagination": "Pagination des salles",
+    "privee_creee": "Salle privée créée",
+    "proposer": "Proposer une salle",
+    "recherche_placeholder": "Salle, langue…",
+    "reinitialiser_filtres": "Réinitialiser les filtres",
+    "salle_fermee_admin": "Salle fermée par l'administration",
+    "stats_cours_prives": "Cours privés",
+    "stats_sessions_en_cours": "Sessions en cours",
+    "titre_page": "Salles Afrolang - AfricanS",
+    "trop_tentatives": "Trop de tentatives, réessayez dans quelques minutes.",
+    "vide_filtre_texte": "Essayez une autre langue, un autre territoire, ou repartez de zéro.",
+    "vide_filtre_titre": "Aucune salle ne correspond à vos critères",
+    "vide_texte": "Proposez la première salle pour la langue que vous souhaitez faire vivre.",
+    "vide_titre": "Aucune salle pour le moment"
+  },
+  "administrateurs": {
+    "infobulle": "{nom} : administrateur de salle",
+    "titre": "Administrateurs de la salle"
+  },
+  "decouverte": {
+    "compris": "J'ai compris",
+    "fonctions": {
+      "ateliers": {
+        "texte": "Participez à des ateliers de conversation en direct et trouvez un accompagnateur pour progresser.",
+        "titre": "Ateliers & accompagnement"
+      },
+      "propres_salles": {
+        "texte": "Proposez une salle publique ou créez une salle privée protégée par un code pour votre groupe.",
+        "titre": "Vos propres salles"
+      },
+      "ressources": {
+        "texte": "Retrouvez l'alphabet, un dictionnaire et les documents, vidéos et liens partagés dans chaque salle.",
+        "titre": "Ressources par langue"
+      },
+      "salles": {
+        "texte": "Rejoignez des salles de visioconférence par langue et par territoire pour pratiquer avec des locuteurs natifs.",
+        "titre": "Salles de langue en direct"
+      }
+    },
+    "intro": "Beaucoup de langues africaines et afro-descendantes disparaissent peu à peu, et les nouvelles générations s'en éloignent. {marque} est un espace en ligne collaboratif qui réunit locuteurs natifs, apprenants, enseignants, chercheurs et membres de la diaspora pour {mission}, ensemble.",
+    "intro_mission": "apprendre, transmettre et sauver ces langues",
+    "objectif_texte": "Sauvegarder et faire revivre les langues africaines, rendre leur apprentissage accessible à tous, et renforcer le lien culturel entre l'Afrique et sa diaspora.",
+    "objectif_titre": "Notre objectif",
+    "outils": {
+      "chat": "Chat en direct",
+      "reactions": "Réactions en direct",
+      "ressources": "Ressources partagées",
+      "tableau_blanc": "Tableau blanc interactif",
+      "visio": "Visioconférence"
+    },
+    "outils_titre": "Les outils à votre disposition",
+    "que_faire": "Ce que vous pouvez y faire",
+    "sous_titre": "Préserver, transmettre et faire revivre nos langues"
+  },
+  "duree": {
+    "heures": "{h} h",
+    "heures_minutes": "{h} h {m} min",
+    "minutes": "{m} min"
+  },
+  "erreurs": {
+    "acceptation": "Erreur lors de l'acceptation",
+    "accorder_permission": "Impossible d'accorder la permission.",
+    "ajout_lien": "Erreur lors de l'ajout du lien",
+    "ajout_video": "Erreur lors de l'ajout de la vidéo",
+    "archivage": "Erreur lors de l'archivage",
+    "chargement": "Erreur lors du chargement",
+    "chargement_groupes": "Erreur lors du chargement des groupes ethniques",
+    "chargement_ressources": "Erreur lors du chargement des ressources",
+    "chargement_salles": "Erreur lors du chargement des salles",
+    "chargement_salles_privees": "Erreur lors du chargement des salles privées",
+    "charger_permissions_tableau": "Impossible de charger les permissions du tableau blanc.",
+    "code_incorrect": "Code incorrect",
+    "conflit_proposition": "Conflit : une salle ou une proposition existe déjà pour ce groupe ethnique.",
+    "couper_micro": "Impossible de couper ce micro.",
+    "couper_micros": "Impossible de couper les micros.",
+    "creation_salle_privee": "Erreur lors de la création de la salle privée",
+    "creation_session": "Erreur lors de la création de la session",
+    "demarrage_livestream": "Erreur lors du démarrage du livestream",
+    "demarrage_session": "Erreur lors du démarrage de la session",
+    "echec_mise_en_evidence": "Échec de la mise en évidence.",
+    "envoi": "Erreur lors de l'envoi",
+    "envoi_document": "Erreur lors de l'envoi du document",
+    "generation_jeton": "Erreur lors de la génération du jeton",
+    "generique": "Erreur",
+    "inconnue": "Erreur inconnue",
+    "mettre_en_evidence": "Impossible de mettre en évidence.",
+    "modification_code": "Erreur lors de la modification du code",
+    "proposition_decidee": "Cette proposition a déjà été décidée et ne peut plus être retirée.",
+    "recommandation": "Erreur lors de la recommandation",
+    "refus": "Erreur lors du refus",
+    "reseau": "Erreur réseau",
+    "retirer_mise_en_evidence": "Impossible de retirer la mise en évidence.",
+    "retirer_moderation": "Impossible de retirer la modération.",
+    "retirer_permission": "Impossible de retirer la permission.",
+    "retrait": "Erreur lors du retrait",
+    "salle_introuvable": "Salle introuvable",
+    "salle_privee_archivee": "Cette salle privée a été archivée",
+    "salle_privee_existante": "Salle privée déjà existante",
+    "salle_privee_introuvable": "Salle privée introuvable",
+    "session_introuvable": "Session introuvable",
+    "soumission": "Erreur lors de la soumission",
+    "suppression": "Erreur lors de la suppression",
+    "trop_rejets": "Trop de propositions rejetées récemment. Réessayez dans quelques jours.",
+    "trop_tentatives": "Trop de tentatives, veuillez patienter quelques minutes",
+    "verification_code": "Erreur lors de la vérification du code"
+  },
+  "filtres": {
+    "appliquer": "Appliquer les filtres",
+    "langues": "Langues",
+    "resultats": "{n} salle sur {total} | {n} salle sur {total} | {n} salles sur {total}",
+    "resultats_court": "Résultats",
+    "resultats_filtres": "Résultats filtrés",
+    "statistiques": "Statistiques",
+    "territoire_origine": "Territoire d'origine",
+    "territoires_origine": "Territoires d'origine",
+    "titre": "Filtres",
+    "total_salles": "Total salles",
+    "tous_territoires": "Tous les territoires",
+    "toutes_langues": "Toutes les langues",
+    "zones": {
+      "afrique": "Afrique",
+      "hors_afrique": "Hors Afrique",
+      "tout": "Mondial"
+    }
+  },
+  "hero": {
+    "badge": "Apprenez les langues africaines en direct",
+    "salles_actives": "Salles actives",
+    "sessions_en_direct": "Sessions en direct",
+    "sous_titre": "Rejoignez des sessions de visioconférence dédiées à l'apprentissage des langues africaines",
+    "titre": "Salles Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "Accès non autorisé : veuillez saisir le code secret depuis la liste des salles privées.",
+    "archivee": "Cette salle privée a été archivée.",
+    "connexion": "Connexion à la salle privée…",
+    "erreur_connexion": "Erreur lors de la connexion.",
+    "impossible_rejoindre": "Impossible de rejoindre la salle privée.",
+    "indisponible": "Salle privée indisponible",
+    "session_introuvable": "Session introuvable après démarrage.",
+    "titre_page": "Salle privée Afrolang - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "Code secret :",
+    "connexion": "Connexion au livestream…",
+    "creer_privee_titre": "Créer une salle privée à partir de cette salle publique",
+    "echec_creation": "Échec de la création, veuillez réessayer.",
+    "impossible_demarrer": "Impossible de démarrer ou rejoindre le livestream.",
+    "indisponible": "Livestream indisponible",
+    "notez_le": "Notez-le, il ne sera plus jamais affiché.",
+    "privee_creee": "Salle privée créée !",
+    "retour_salles": "Retour aux salles",
+    "titre_page": "Livestream Afrolang - AfricanS"
+  },
+  "participant": {
+    "connecte": "Connecté",
+    "roles": {
+      "moderateur": "Modérateur",
+      "observateur": "Observateur",
+      "participant": "Participant"
+    }
+  },
+  "proposer": {
+    "aucune": "Aucune proposition pour le moment.",
+    "onglet_mes_propositions": "Mes propositions",
+    "onglet_soumettre": "Soumettre",
+    "soumettre": "Soumettre la proposition",
+    "sous_titre": "Pour une langue africaine et son groupe ethnique",
+    "statuts": {
+      "rejetees": "Rejetées",
+      "retirees": "Retirées",
+      "tous": "Tous les statuts",
+      "validees": "Validées"
+    },
+    "suivi": "Suivi de mes soumissions",
+    "titre": "Proposer une salle Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "Commentaire de l'administrateur",
+    "confirmer_retrait": "Voulez-vous vraiment retirer cette proposition ?",
+    "decidee_le": "Décidée le {date}",
+    "retrait_en_cours": "Retrait…",
+    "soumise_le": "Soumise le {date}",
+    "statuts": {
+      "rejetee": "Rejetée",
+      "retiree": "Retirée",
+      "validee": "Validée"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "Code de langue",
+    "code_placeholder": "Ex. wo",
+    "continent_autres": "Autres",
+    "description_placeholder": "Présentez brièvement la salle envisagée…",
+    "echec": "La soumission a échoué. Vérifiez les champs et réessayez.",
+    "examen": "Votre proposition sera examinée par un administrateur de la plateforme.",
+    "groupe_aide": "Liste non exhaustive : si votre groupe n'y figure pas, choisissez « Autre » et indiquez son nom.",
+    "groupe_autre": "Autre (préciser)…",
+    "groupe_libre": "Nom du groupe ethnique",
+    "groupe_libre_placeholder": "Ex. Bassa, Sérère, Créole haïtien…",
+    "groupe_selectionner": "Sélectionner un groupe ethnique",
+    "justification": "Justification",
+    "justification_placeholder": "Pourquoi cette salle serait utile ? Quel public ?",
+    "langue_placeholder": "Ex. Wolof",
+    "succes": "Proposition soumise avec succès. Un administrateur vous répondra prochainement.",
+    "territoire_recherche": "Rechercher un territoire…",
+    "territoires_aide": "Sélectionnez au moins un territoire où la langue cible est parlée, y compris hors d'Afrique (diaspora, créoles, langues afro-descendantes).",
+    "territoires_aucun": "Aucun territoire ne correspond à votre recherche.",
+    "territoires_chargement": "Chargement des territoires…",
+    "territoires_selectionnes": "{n} sélectionné | {n} sélectionné | {n} sélectionnés",
+    "titre_placeholder": "Ex. Apprenons le wolof ensemble"
+  },
+  "redirection": {
+    "ouverture_livestream": "Ouverture du livestream…"
+  },
+  "ressource_form": {
+    "contribuer": "Contribuer",
+    "description": "Description (optionnelle)",
+    "fichier": "Fichier (PDF, DOC, DOCX, ODT, max 20 Mo)",
+    "fichier_trop_gros": "Le fichier dépasse 20 Mo.",
+    "membre_id": "ID membre recommandé (UUID)",
+    "membre_recherche_a_venir": "Recherche utilisateur, à brancher dans une version ultérieure.",
+    "motif": "Motif de recommandation (≥ 20 caractères)",
+    "motif_compteur": "{n}/2000 (min 20)",
+    "titre": "Contribuer une ressource",
+    "url_https": "URL HTTPS",
+    "url_https_invalide": "L'URL doit commencer par https://",
+    "url_youtube": "URL YouTube",
+    "url_youtube_invalide": "URL YouTube invalide"
+  },
+  "ressources": {
+    "confirmer_suppression": "Supprimer définitivement « {titre} » ?",
+    "filtres": {
+      "accompagnateurs": "Accompagnateurs",
+      "documents": "Documents",
+      "liens": "Liens",
+      "videos": "Vidéos"
+    },
+    "panneau": {
+      "acces_prive_requis": "Accès à la salle privée requis.",
+      "ajouter": "Ajouter une ressource",
+      "aucune": "Aucune ressource contribuée pour le moment.",
+      "connexion_requise": "Connectez-vous pour contribuer.",
+      "salle_gelee": "Salle gelée par administration, contribution suspendue.",
+      "sous_titre": "Dictionnaire, alphabet, vocabulaire, phonétique, cours, vidéos, etc.",
+      "titre": "Ressources pertinentes pour apprendre la langue ajoutées par la communauté."
+    },
+    "statuts": {
+      "acceptee": "Accepté",
+      "refusee": "Refusé",
+      "retiree": "Retiré"
+    },
+    "taille": {
+      "ko": "{n} Ko",
+      "mo": "{n} Mo",
+      "octets": "{n} o"
+    },
+    "types": {
+      "accompagnateur": "Accompagnateur",
+      "document": "Document",
+      "lien": "Lien",
+      "ressource": "Ressource",
+      "video": "Vidéo"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} active | {n} active | {n} actives",
+    "canal_prive": "Canal privé ({n})",
+    "cours": "{n} cours",
+    "desactivee": "Salle désactivée par l'administration",
+    "description_defaut": "Salle de visioconférence pour l'apprentissage linguistique",
+    "en_direct": "{n} en direct",
+    "territoire_origine_aria": "Territoire d'origine : {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "Désactivée par l'administration"
+  },
+  "salle_infos": {
+    "alphabet": "Alphabet",
+    "code_langue": "Code de la langue",
+    "consulter": "Consulter",
+    "cours_prives": "aucun cours privé | {n} cours privé | {n} cours privés",
+    "demarrer": "Démarrer",
+    "dictionnaire": "Dictionnaire",
+    "fermee_admin": "Salle fermée par l'administration.",
+    "groupe_ethnique": "Groupe ethnique",
+    "langue_cible": "Langue cible",
+    "live_en_cours": "Live en cours",
+    "moderateurs_attitres": "aucun modérateur attitré | {n} modérateur attitré | {n} modérateurs attitrés",
+    "non_demarree": "Non démarrée",
+    "salle": "Salle",
+    "salle_fermee": "Salle fermée",
+    "suivre_live": "Suivre le live"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "Auteur inconnu",
+    "connexion": "Connexion…",
+    "modifier_code": "Modifier le code secret",
+    "ouvrir": "Ouvrir ma salle privée",
+    "protegee": "Protégée par un code secret",
+    "supprimer": "Supprimer ma salle privée",
+    "vous": "Vous"
+  },
+  "salle_privee_creer": {
+    "code_aide": "4 à 16 caractères (lettres, chiffres ou {caracteres}). Notez-le soigneusement : il n'est plus jamais affiché.",
+    "code_libelle": "Code secret",
+    "creation": "Création…",
+    "creer": "Créer la salle privée",
+    "description_placeholder": "À qui s'adresse cette salle, quand se retrouve-t-on…",
+    "erreur_code": "Le code secret doit contenir 4 à 16 caractères (lettres, chiffres ou {caracteres}).",
+    "erreur_description": "La description ne peut dépasser 1000 caractères.",
+    "erreur_existante": "Vous avez déjà une salle privée pour cette salle publique.",
+    "erreur_titre": "Le titre doit contenir entre 5 et 350 caractères.",
+    "sous_titre": "Un espace à votre initiative, accessible par un code secret.",
+    "succes": "Salle privée créée avec succès !",
+    "titre": "Créer ma salle privée",
+    "titre_aide": "Entre 5 et 350 caractères.",
+    "titre_libelle": "Titre de la salle",
+    "titre_placeholder": "Ex : Mon cercle Wolof du soir"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "Code secret *",
+    "code_placeholder": "Saisissez le code",
+    "code_requis": "Veuillez saisir le code secret.",
+    "explication": "Cette salle est protégée par un code secret, communiqué par la personne qui l'anime.",
+    "titre": "Rejoindre la salle privée",
+    "verification": "Vérification…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "Ajouté par {nom}",
+    "ajouter_fichier": "+ Fichier",
+    "ajouter_lien": "+ Lien externe",
+    "aucune": "Aucune ressource pour l'instant.",
+    "confirmer_suppression": "Supprimer cette ressource ?",
+    "echec_envoi": "Échec de l'envoi (format/taille/autorisation)",
+    "echec_soumission": "Échec de la soumission (URL invalide ?)",
+    "etats": {
+      "en_attente_validation": "En attente de validation",
+      "publiee": "Publiée",
+      "refusee": "Refusée"
+    },
+    "fichier": "Fichier",
+    "fichier_aide": "Fichier (PDF, images, audio, vidéo, max 50 Mo)",
+    "lien_validation": "Le lien sera publié après validation par un modérateur.",
+    "modale_fichier": "Ajouter un fichier",
+    "modale_lien": "Soumettre un lien externe",
+    "titre": "Ressources",
+    "titre_fichier_requis": "Titre et fichier obligatoires",
+    "titre_url_requis": "Titre et URL obligatoires"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "Aucun commentaire : lancez la discussion.",
+      "chargement": "Chargement des commentaires…",
+      "envoi_impossible": "Envoi impossible, vérifiez votre connexion et réessayez.",
+      "envoyer": "Envoyer le commentaire",
+      "envoyer_aide": "Envoyer (Entrée) : Maj+Entrée pour aller à la ligne",
+      "fermer": "Fermer les commentaires",
+      "nouveaux": "aucun nouveau message | {n} nouveau message | {n} nouveaux messages",
+      "placeholder": "Écrire un commentaire…"
+    },
+    "controles": {
+      "activer_camera": "Activer la caméra",
+      "activer_micro": "Activer le micro",
+      "couper_camera": "Couper la caméra",
+      "couper_micro": "Couper le micro",
+      "partager_ecran": "Partager l'écran",
+      "tableau_blanc": "Tableau blanc"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · dix signes au minimum",
+      "en_cours": "Fermeture…",
+      "explication": "La session est interrompue immédiatement pour tous les participants. Le motif est conservé et transmis à l'équipe de modération.",
+      "fermer": "Fermer la session",
+      "motif": "Motif de la fermeture *",
+      "motif_placeholder": "Décrivez ce qui justifie la fermeture.",
+      "sous_titre": "Cette décision est journalisée et notifiée",
+      "titre": "Fermer la session pour abus"
+    },
+    "grille": {
+      "attente": "En attente de participants…",
+      "en_train_de_parler": "En train de parler",
+      "en_vedette": "En vedette"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "Aucun participant à autoriser.",
+      "aucun_micro_ouvert": "Aucun micro n'était ouvert.",
+      "ce_participant": "ce participant",
+      "ce_participant_majuscule": "Ce participant",
+      "couper": "Couper",
+      "couper_micro_de": "Couper le micro de {nom}",
+      "desactiver": "Désactiver",
+      "erreurs": {
+        "attribution": "Erreur lors de l'attribution.",
+        "deja_moderateur": "L'utilisateur est déjà modérateur de session.",
+        "echec_coupure": "Échec de la coupure.",
+        "echec_coupure_generale": "Échec de la coupure générale.",
+        "echec_nomination": "Échec de la nomination.",
+        "echec_operation": "Échec de l'opération.",
+        "echec_retrait": "Échec du retrait.",
+        "irrevocable": "Ce rôle vient de la salle : il ne peut pas être retiré depuis la séance.",
+        "moderateur_requis": "Modérateur de session requis.",
+        "participant_absent": "Le participant n'est plus dans la session.",
+        "permission_moderateur": "Cette permission ne peut pas être retirée à un modérateur.",
+        "rang_insuffisant_micro": "Rang insuffisant pour couper ce micro.",
+        "reserve_admins": "Capacité réservée aux admins.",
+        "spotlight_prive": "Spotlight indisponible en session privée."
+      },
+      "fermer": "Fermer le panneau",
+      "mettre_en_evidence": "Mettre en évidence",
+      "micro_coupe": "Micro coupé",
+      "micros": "Micros",
+      "micros_coupes": "aucun micro coupé. | {n} micro coupé. | {n} micros coupés.",
+      "mise_en_evidence": "Mise en évidence",
+      "moderateurs_session": "Modérateurs de session",
+      "niveaux": {
+        "admin_plateforme": "Admin plateforme",
+        "admin_salle": "Admin salle",
+        "aucun": "Non modérateur",
+        "createur_salle_privee": "Créateur de salle",
+        "demarreur": "Démarreur",
+        "moderateur_attitre": "Modérateur attitré",
+        "promu_session": "Nommé en séance"
+      },
+      "nommer": "Nommer",
+      "nommer_titre": "Nommer {nom} modérateur de la session",
+      "panneau_aria": "Panneau de modération de session",
+      "pas_de_micro_ouvert": "{nom} n'avait pas de micro ouvert.",
+      "permissions_aide": "Les modérateurs écrivent d'office : seuls les autres participants sont listés ici.",
+      "permissions_tableau": "Permissions tableau blanc",
+      "rang_insuffisant": "Rang insuffisant",
+      "retirer_titre": "Retirer la modération accordée en séance",
+      "titre": "Modération de session",
+      "tout_couper": "Tout couper",
+      "tout_couper_titre": "Coupe le micro de tous les participants, modérateurs exceptés",
+      "utiliser_bouton_micro": "Utilisez votre bouton micro",
+      "vous_etes": "Vous êtes {niveau} pour cette session."
+    },
+    "passation": {
+      "attente": "Demande de modération envoyée au démarreur. Promotion automatique dans {minuteur}.",
+      "moderateur_designe_anonyme": "Un modérateur désigné",
+      "question": "{nom}, modérateur désigné, vient d'entrer. Souhaitez-vous lui transmettre la modération ?",
+      "sans_reponse": "Sans réponse, elle lui sera transmise dans {minuteur}.",
+      "titre": "Passation de modération",
+      "transmettre": "Transmettre maintenant"
+    },
+    "reactions": {
+      "envoyer": "Envoyer une réaction",
+      "reagir_avec": "Réagir avec {emoji}"
+    },
+    "salle": {
+      "cette_salle": "cette salle",
+      "commentaires_aria": "Ouvrir l'espace commentaires",
+      "commentaires_titre": "Commenter en direct avec les participants",
+      "connexion_perdue": "Connexion perdue",
+      "deja_signale": "Vous avez déjà signalé cette salle",
+      "en_direct": "EN DIRECT",
+      "fermer_abus_aria": "Fermer la session pour abus et désactiver la salle",
+      "fermer_abus_titre": "Fermer pour abus (désactive la salle)",
+      "fermer_salle": "Fermer la salle",
+      "micro_coupe": "Un modérateur a coupé votre micro. Vous pouvez le réactiver.",
+      "moderation": "Modération",
+      "moderation_aria": "Ouvrir le panneau de modération",
+      "moderation_titre": "Permissions tableau blanc & mise en évidence",
+      "participants_aria": "Afficher les participants",
+      "reconnexion": "Reconnexion en cours…",
+      "redimensionner": "Glisser pour redimensionner le tableau blanc",
+      "ressources_aria": "Ouvrir le panneau des ressources contribuées",
+      "ressources_contribuees": "Ressources contribuées",
+      "ressources_titre": "Partager un document, une vidéo YouTube, un lien ou recommander un accompagnateur",
+      "revenir": "Revenir à la salle",
+      "signalement_deja": "Vous aviez déjà signalé cette salle.",
+      "signalement_merci": "Merci, votre signalement a été pris en compte.",
+      "signaler_titre": "Signaler un abus dans cette salle",
+      "titre_defaut": "Session Afrolang"
+    },
+    "sidebar": {
+      "aucun": "Aucun participant",
+      "participants": "Participants ({n})",
+      "session": "Session {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "Effacer tout",
+      "fermer": "Fermer le tableau blanc",
+      "image_refusee": "Image refusée : formats acceptés JPEG/PNG, taille max 2 Mo.",
+      "lecture_seule": "Lecture seule",
+      "recadrer": "Recadrer",
+      "recadrer_titre": "Recadrer pour voir tout le contenu"
+    },
+    "tuile": {
+      "mod": "Mod",
+      "partage_ecran": "Partage d'écran"
+    },
+    "vous_parentheses": "(vous)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "Annulée",
+      "en_cours": "En direct",
+      "planifiee": "Planifiée",
+      "terminee": "Terminée"
+    },
+    "live": "LIVE",
+    "max_participants": "Max {n} participants",
+    "pic_participants": "Pic : {n} participants",
+    "rejoindre": "Rejoindre la session",
+    "sans_titre": "Session sans titre",
+    "voir_details": "Voir les détails",
+    "voir_resume": "Voir le résumé"
+  },
+  "sessions": {
+    "aucune": "Aucune session pour le moment"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "Autre",
+      "contenu_inapproprie": "Contenu inapproprié ou choquant",
+      "harcelement": "Harcèlement ou intimidation",
+      "hors_sujet": "Hors sujet (sans rapport avec la langue)",
+      "propos_haineux": "Propos haineux ou discriminatoires",
+      "spam": "Spam / publicité"
+    },
+    "texte": "Vous signalez {libelle} à l'équipe de modération.",
+    "titre": "Signaler cette salle"
+  },
+  "stats": {
+    "canal_prive": "Canal privé",
+    "participants": "Participants",
+    "salles": "Salles",
+    "terminees": "Terminées"
+  }
+}

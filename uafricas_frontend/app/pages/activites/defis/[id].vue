@@ -4,11 +4,15 @@
  * pour le relever, le podium, puis le reste du classement. Consultable sans
  * connexion, et une fois la période passée.
  */
-import { dureeRestante, messageErreurJeu, type ResultatsDefiAPI } from '~/composables/useJeu'
+import { useDureeRestante, messageErreurJeu, type ResultatsDefiAPI } from '~/composables/useJeu'
 import type { PlacePodium } from '~/components/jeu/Podium.vue'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+const dureeRestante = useDureeRestante()
+const suffixeRang = useSuffixeRang()
 const route = useRoute()
 const id = computed(() => String(route.params.id))
 
@@ -23,14 +27,14 @@ const lancement = ref(false)
 
 const titre = computed(() => {
   const d = resultats.value?.defi
-  if (!d) return 'Défi'
-  const jour = new Date(`${d.periode_debut}T00:00:00Z`).toLocaleDateString('fr-FR', {
+  if (!d) return t('jeu.resultats_defi.defi')
+  const jour = formaterDate(`${d.periode_debut}T00:00:00Z`, {
     day: 'numeric', month: 'long', timeZone: 'UTC',
   })
-  return d.periodicite === 'jour' ? `Défi du ${jour}` : `Défi de la semaine du ${jour}`
+  return d.periodicite === 'jour' ? t('jeu.resultats_defi.titre_jour', { jour }) : t('jeu.resultats_defi.titre_semaine', { jour })
 })
 
-useHead(() => ({ title: `${titre.value} | Activités | AfricanS` }))
+useHead(() => ({ title: t('jeu.titre_page', { titre: titre.value }) }))
 
 /** Le membre peut-il encore jouer ou reprendre ce défi ? */
 const jouable = computed(() => {
@@ -42,7 +46,9 @@ const jouable = computed(() => {
 
 const duree = (ms: number) => {
   const s = Math.round(ms / 1000)
-  return s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s} s`
+  return s >= 60
+    ? t('jeu.resultats_defi.duree_min', { m: Math.floor(s / 60), s: String(s % 60).padStart(2, '0') })
+    : t('jeu.minuteur.secondes', { n: s })
 }
 
 /** Titre d'en-tête : le sur-titre dit déjà « Défi du jour » ou « de la semaine ». */
@@ -54,7 +60,7 @@ const statsEnTete = computed(() => {
   return [
     { valeur: r.participants, libelle: r.participants > 1 ? 'joueurs' : 'joueur' },
     { valeur: r.en_cours ? dureeRestante(r.defi.fin_at) : 'terminé', libelle: r.en_cours ? 'avant la fin' : 'défi' },
-    ...(r.moi ? [{ valeur: `${r.moi.rang}${r.moi.rang === 1 ? 'er' : 'e'}`, libelle: 'mon rang' }] : []),
+    ...(r.moi ? [{ valeur: `${r.moi.rang}${r.moi.rang === 1 ? t('jeu.bilan.suffixe_premier') : suffixeRang(r.moi.rang)}`, libelle: 'mon rang' }] : []),
   ]
 })
 const detailLigne = (l: { bonnes: number, temps_total_ms: number }) =>
@@ -81,7 +87,7 @@ const jouer = async () => {
     if (res) await navigateTo(`/activites/partie/${res.partie_id}`)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Le défi n\'a pas pu être lancé.')
+    erreur.value = messageErreurJeu(e, t('jeu.resultats_defi.echec_lancement'))
   }
   finally {
     lancement.value = false
@@ -93,7 +99,7 @@ onMounted(async () => {
     resultats.value = await resultatsDefi(id.value)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Ce défi est introuvable.')
+    erreur.value = messageErreurJeu(e, t('jeu.resultats_defi.introuvable'))
   }
   finally {
     chargement.value = false
@@ -104,7 +110,7 @@ onMounted(async () => {
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: titre }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: titre }]" />
     </template>
 
     <template #rail>
@@ -136,7 +142,7 @@ onMounted(async () => {
         >
           <template v-if="jouable || erreur" #action>
             <JeuBoutonJeu v-if="jouable" icone="fa-solid fa-play" :desactive="lancement" @click="jouer">
-              {{ resultats.defi.ma_partie ? 'Reprendre' : 'Relever le défi' }}
+              {{ resultats.defi.ma_partie ? t('jeu.carte_defi.reprendre') : t('jeu.carte_defi.relever') }}
             </JeuBoutonJeu>
             <p v-if="erreur" class="text-[14px]/[1.4] font-semibold text-af-or" role="alert">{{ erreur }}</p>
           </template>
@@ -144,22 +150,22 @@ onMounted(async () => {
             <div class="mx-auto flex flex-col items-center gap-1 rounded-lg bg-black/50 px-8 py-6 text-center">
               <span class="text-[12px] font-bold tracking-[0.12em] text-af-orange uppercase">Votre résultat</span>
               <span class="text-[56px]/[1] font-bold tabular-nums">{{ resultats.moi.bonnes }}<span class="text-[24px] text-white/60">/{{ resultats.defi.nombre_epreuves }}</span></span>
-              <span class="text-[14px] font-semibold text-white/80"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mr-1" />{{ duree(resultats.moi.temps_total_ms) }}</span>
+              <span class="text-[14px] font-semibold text-white/80"><font-awesome-icon icon="fa-solid fa-stopwatch" class="me-1" />{{ duree(resultats.moi.temps_total_ms) }}</span>
             </div>
           </template>
         </JeuEnTeteJeu>
 
         <section class="flex flex-col gap-5" aria-labelledby="titre-classement">
           <h2 id="titre-classement" class="flex items-center gap-2 text-[20px]/[1.3] font-bold text-af-encre">
-            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> Classement
+            <font-awesome-icon icon="fa-solid fa-trophy" class="text-af-or" /> {{ t('jeu.resultats_defi.classement') }}
           </h2>
 
           <JeuEtatVide
             v-if="resultats.podium.length === 0"
-            titre="Personne n'a encore fini ce défi."
+            :titre="t('jeu.resultats_defi.personne')"
             texte="La première place est libre : prenez-la !"
           >
-            <JeuBoutonJeu v-if="jouable" icone="fa-solid fa-play" :desactive="lancement" @click="jouer">Relever le défi</JeuBoutonJeu>
+            <JeuBoutonJeu v-if="jouable" icone="fa-solid fa-play" :desactive="lancement" @click="jouer">{{ t('jeu.carte_defi.relever') }}</JeuBoutonJeu>
           </JeuEtatVide>
 
           <JeuPodium v-if="podium.length >= 2" :places="podium" class="mx-auto w-full max-w-xl" />
@@ -178,7 +184,7 @@ onMounted(async () => {
               </NuxtLink>
               <span class="shrink-0 text-[14px]/[1.4] tabular-nums text-af-corps">
                 <strong class="text-af-encre">{{ ligne.bonnes }}</strong>/{{ resultats.defi.nombre_epreuves }}
-                <span class="ml-2 text-af-atone">{{ duree(ligne.temps_total_ms) }}</span>
+                <span class="ms-2 text-af-atone">{{ duree(ligne.temps_total_ms) }}</span>
               </span>
             </li>
           </ol>

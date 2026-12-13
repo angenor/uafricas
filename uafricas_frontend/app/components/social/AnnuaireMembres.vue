@@ -11,6 +11,7 @@ const { obtenirEtatsRelationLot, listerAmis } = useAmis()
 const { appeler, erreurAppel } = useAppels()
 const { demanderOuverture } = useMessagerie()
 const userStore = useUserStore()
+const { t, te, locale } = useI18n()
 
 const config = useRuntimeConfig()
 const apiBase = config.public.apiBaseUrl as string
@@ -36,7 +37,7 @@ const amisFiltres = computed<MembreLightAPI[]>(() => {
     ? liste.filter(u => `${u.prenom} ${u.nom}`.toLowerCase().includes(q))
     : liste
   return [...filtres].sort((a, b) =>
-    `${a.prenom} ${a.nom}`.localeCompare(`${b.prenom} ${b.nom}`, 'fr'))
+    `${a.prenom} ${a.nom}`.localeCompare(`${b.prenom} ${b.nom}`, locale.value))
 })
 
 // Annuaire général sans les amis (ils figurent déjà dans « Mes amis »).
@@ -131,8 +132,8 @@ const pageSuivante = (): void => {
         <input
           v-model="recherche"
           type="search"
-          placeholder="Rechercher un membre…"
-          class="w-full pl-8 pr-3 py-2 text-sm rounded-lg bg-af-fond border border-af-bordure focus:border-custom-chocolat focus:outline-none transition"
+          :placeholder="t('social.annuaire.rechercher_placeholder')"
+          class="w-full ps-8 pe-3 py-2 text-sm rounded-lg bg-af-fond border border-af-bordure focus:border-custom-chocolat focus:outline-none transition"
         >
       </div>
     </div>
@@ -142,7 +143,7 @@ const pageSuivante = (): void => {
       v-if="erreurAppel"
       class="mx-3 mt-2 px-3 py-2 text-xs text-af-faux bg-af-faux/10 border border-af-faux/30 rounded-lg shrink-0"
     >
-      {{ erreurAppel }}
+      {{ te(erreurAppel) ? t(erreurAppel) : erreurAppel }}
     </div>
 
     <!-- Contenu défilant : amis puis annuaire -->
@@ -150,7 +151,7 @@ const pageSuivante = (): void => {
       <!-- Section « Mes amis » -->
       <div v-if="amisFiltres.length > 0">
         <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-custom-chocolat">
-          Mes amis
+          {{ t('social.annuaire.mes_amis') }}
         </p>
         <ul class="divide-y divide-af-bordure">
           <li
@@ -182,8 +183,8 @@ const pageSuivante = (): void => {
             <button
               type="button"
               class="shrink-0 w-9 h-9 rounded-full text-af-atone hover:text-custom-chocolat hover:bg-custom-chocolat/10 flex items-center justify-center transition"
-              :aria-label="`Envoyer un message à ${u.prenom}`"
-              :title="`Message à ${u.prenom}`"
+              :aria-label="t('social.annuaire.envoyer_message_a', { prenom: u.prenom })"
+              :title="t('social.annuaire.message_a', { prenom: u.prenom })"
               @click="ouvrirMessage(u)"
             >
               <font-awesome-icon icon="fa-solid fa-comment-dots" />
@@ -192,8 +193,8 @@ const pageSuivante = (): void => {
             <button
               type="button"
               class="shrink-0 w-9 h-9 rounded-full bg-custom-chocolat text-white hover:brightness-110 flex items-center justify-center transition shadow-sm"
-              :aria-label="`Appeler ${u.prenom}`"
-              :title="`Appeler ${u.prenom}`"
+              :aria-label="t('social.annuaire.appeler', { prenom: u.prenom })"
+              :title="t('social.annuaire.appeler', { prenom: u.prenom })"
               @click="lancerAppel(u, false)"
             >
               <font-awesome-icon icon="fa-solid fa-phone" />
@@ -202,8 +203,8 @@ const pageSuivante = (): void => {
             <button
               type="button"
               class="shrink-0 w-9 h-9 rounded-full bg-custom-green text-white hover:brightness-110 flex items-center justify-center transition shadow-sm"
-              :aria-label="`Appeler ${u.prenom} en vidéo`"
-              :title="`Appeler ${u.prenom} en vidéo`"
+              :aria-label="t('social.annuaire.appeler_video', { prenom: u.prenom })"
+              :title="t('social.annuaire.appeler_video', { prenom: u.prenom })"
               @click="lancerAppel(u, true)"
             >
               <font-awesome-icon icon="fa-solid fa-video" />
@@ -217,7 +218,7 @@ const pageSuivante = (): void => {
         v-if="amisFiltres.length > 0 && membresAffiches.length > 0"
         class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-af-atone"
       >
-        Tous les membres
+        {{ t('social.annuaire.tous_les_membres') }}
       </p>
 
       <div v-if="chargement && membres.length === 0" class="flex items-center justify-center py-10 text-af-atone">
@@ -229,7 +230,7 @@ const pageSuivante = (): void => {
         class="flex flex-col items-center justify-center text-center px-6 py-10"
       >
         <font-awesome-icon icon="fa-solid fa-user-slash" class="text-2xl text-af-atone-2 mb-3" />
-        <p class="text-sm text-af-atone">Aucun membre trouvé.</p>
+        <p class="text-sm text-af-atone">{{ t('social.annuaire.aucun_membre') }}</p>
       </div>
 
       <ul v-else-if="membresAffiches.length > 0" class="divide-y divide-af-bordure">
@@ -257,7 +258,7 @@ const pageSuivante = (): void => {
             <p class="font-semibold text-af-encre text-sm truncate">{{ m.prenom }} {{ m.nom }}</p>
             <p v-if="m.fonction" class="text-xs text-af-atone truncate">{{ m.fonction }}</p>
             <p v-else-if="localisation(m)" class="text-xs text-af-atone truncate">
-              <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />{{ localisation(m) }}
+              <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />{{ localisation(m) }}
             </p>
           </NuxtLink>
 
@@ -281,7 +282,7 @@ const pageSuivante = (): void => {
         type="button"
         :disabled="page <= 1"
         class="p-1.5 rounded-lg text-af-atone hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-transparent transition"
-        aria-label="Page précédente"
+        :aria-label="t('social.annuaire.page_precedente')"
         @click="pagePrecedente"
       >
         <font-awesome-icon icon="fa-solid fa-chevron-left" class="text-xs" />
@@ -291,7 +292,7 @@ const pageSuivante = (): void => {
         type="button"
         :disabled="page >= totalPages"
         class="p-1.5 rounded-lg text-af-atone hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-transparent transition"
-        aria-label="Page suivante"
+        :aria-label="t('social.annuaire.page_suivante')"
         @click="pageSuivante"
       >
         <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-xs" />

@@ -11,14 +11,9 @@ defineEmits<{
   (e: 'submit', payload: { motif: string, description: string }): void
 }>()
 
-const MOTIFS = [
-  { value: 'propos_haineux', label: 'Propos haineux ou discriminatoires' },
-  { value: 'harcelement', label: 'Harcèlement ou intimidation' },
-  { value: 'contenu_inapproprie', label: 'Contenu inapproprié ou choquant' },
-  { value: 'spam', label: 'Spam / publicité' },
-  { value: 'hors_sujet', label: 'Hors sujet (sans rapport avec la langue)' },
-  { value: 'autre', label: 'Autre' },
-]
+const { t } = useI18n()
+const MOTIFS_CLES = ['propos_haineux', 'harcelement', 'contenu_inapproprie', 'spam', 'hors_sujet', 'autre'] as const
+const MOTIFS = computed(() => MOTIFS_CLES.map(value => ({ value, label: t(`afrolang.signalement.motifs.${value}`) })))
 
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: (m: string) => void } | null>(null)
 defineExpose({
@@ -32,12 +27,15 @@ defineExpose({
   <AfricansModaleSignalement
     ref="coquille"
     :is-open="isOpen"
-    titre="Signaler cette salle"
+    :titre="$t('afrolang.signalement.titre')"
     :motifs="MOTIFS"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous signalez <strong class="font-bold text-af-encre">{{ libelle }}</strong>
-    à l'équipe de modération.
+    <i18n-t scope="global" keypath="afrolang.signalement.texte" tag="span">
+      <template #libelle>
+        <strong class="font-bold text-af-encre">{{ libelle }}</strong>
+      </template>
+    </i18n-t>
   </AfricansModaleSignalement>
 </template>

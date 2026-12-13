@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Fantaro ny haren'ny kolontsaina afrikanina sy ny fahafahana ho an'ny diaspora",
+    "sous_titre": "Haren'ny kolontsaina afrikanina",
+    "aide": "Inona no atao hoe Africa-culture?",
+    "accroche": "Varavarana efatra mankany amin'ny kolontsain'ny kaontinanta"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Fampiroboroboana ny Soatoavina Afrikanina",
+      "description": "Fanomezan-danja ny lova ara-kolontsaina afrikanina sy afro-taranaka"
+    },
+    "expertise": {
+      "titre": "Fahaizan'ny Diaspora",
+      "description": "Fampisongadinana ny fahaizana sy ny talentan'ny diaspora afrikanina"
+    },
+    "opportunites": {
+      "titre": "Fahafahana any Afrika",
+      "description": "Taratasy fampahalalana amin'ny antsipiriany momba ny fahafahana any Afrika"
+    },
+    "sabbatiques": {
+      "titre": "Fifanakalozana Sabbatika",
+      "description": "Fandaharana fifanakalozana traikefa sy fiofanana maharitra"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Tetezana eo amin'ny kolontsain'i Afrika sy ny diasporany",
+    "intro": "Tena manankarena ny kolontsaina afrikanina sy afro-taranaka, nefa matetika miparitaka sy tsy dia hita. {marque} dia toerana an-tserasera mampifandray ny vondrom-piarahamonina ara-kolontsain'ny kaontinanta, ny afro-taranaka ary ny diaspora mba {mission}.",
+    "intro_mission": "hampiroborobo sy hampita ary hampifampiresaka ny kolontsaintsika",
+    "ce_que_vous_pouvez": "Izay azonao atao ao",
+    "valeurs_titre": "Fampiroboroboana ny soatoavina",
+    "valeurs_texte": "Fantaro ny lova ara-kolontsaina afrikanina sy afro-taranaka, hita maso na tsy hita maso, ary ireo fotoana, foibe ara-kolontsaina sy vokatra mamelona azy.",
+    "expertise_titre": "Fahaizan'ny diaspora",
+    "expertise_texte": "Trandrahano ny fahaizana sy ny talentan'ny diaspora afrikanina ary fantaro ireo manam-pahaizana ao aminy.",
+    "opportunites_titre": "Fahafahana any Afrika",
+    "opportunites_texte": "Jereo ireo taratasy fampahalalana amin'ny antsipiriany momba ny fahafahana, isaky ny sehatra sy isaky ny faritra.",
+    "echanges_titre": "Fifanakalozana Sabbafrica",
+    "echanges_texte": "Manolora na fantaro ireo fifanakalozana traikefa sy fiofanana eo amin'ny diaspora sy ireo fikambanana any Afrika.",
+    "objectif_titre": "Ny tanjonay",
+    "objectif_texte": "Hanamafy ny maha-afrikanina sy afro-taranaka, ary hamelona ny fifanakalozan-kevitra eo amin'ny kolontsaina samihafa sy ny fifankahazoana eo amin'ireo vondrom-piarahamonintsika."
+  }
+}

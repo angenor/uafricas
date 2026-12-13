@@ -1,0 +1,576 @@
+{
+  "accompagnateur": {
+    "accepter": "قبول",
+    "confirmer_refus": "تأكيد الرفض",
+    "confirmer_retrait": "هل تريد سحب موافقتك كمرافق؟ لن تظهر بعد الآن للعموم.",
+    "groupe_ethnique": "المجموعة العرقية: {nom}",
+    "recommande_par": "بتوصية من {auteur}:",
+    "refus_explication": "السبب اختياري و{pas_transmis} إلى الشخص الذي أوصى بك.",
+    "refus_pas_transmis": "لن يُرسل",
+    "refus_placeholder": "سبب داخلي (اختياري، ≤ 500 حرف)…",
+    "refus_titre": "رفض هذه التوصية",
+    "refuser": "رفض",
+    "retirer_consentement": "سحب موافقتي",
+    "salle": "القاعة « {titre} »",
+    "statuts": {
+      "acceptee": "مقبول: ظاهر للعموم",
+      "en_attente": "في انتظار ردّك",
+      "refusee": "مرفوض",
+      "retiree": "تم سحب الموافقة"
+    }
+  },
+  "accueil": {
+    "administrateurs": "لا مشرفين | {n} مشرف | {n} مشرفين",
+    "aide": "ما هو Afrolang؟",
+    "aucun_cours_prive": "لا توجد دروس خاصة في هذه القاعة.",
+    "chargement_cours_prives": "جارٍ تحميل الدروس الخاصة…",
+    "code_incorrect": "رمز غير صحيح.",
+    "confirmer_suppression_privee": "هل تريد حذف هذه القاعة الخاصة نهائيًا؟ ستنتهي الجلسة الجارية.",
+    "details_salle": "تفاصيل القاعة",
+    "echec_modification": "فشل التعديل.",
+    "echec_suppression": "فشل الحذف.",
+    "erreur_reseau": "خطأ في الشبكة، أعد المحاولة.",
+    "format_code_invalide": "صيغة غير صالحة (من 4 إلى 16 حرفًا، أحرف/أرقام/{caracteres}).",
+    "intro": "تعلّم لغة أفريقية أو لغة من لغات المنحدرين من أصل أفريقي عن بُعد، والتقِ بمن يتحدثونها. كل قاعة فضاء مفتوح لمؤتمرات الفيديو؛ والدروس الخاصة فيها محمية برمز يمنحه صاحبها.",
+    "masquer_message": "إخفاء الرسالة",
+    "meta_description": "اكتشف قاعات Afrolang: مؤتمرات فيديو مخصصة لتعلّم اللغات الأفريقية. الولوف والسواحيلية واللينغالا وغيرها الكثير.",
+    "moderateurs": "{n} منسّق | {n} منسّق | {n} منسّقين",
+    "navigation_impossible": "تعذّر التنقل",
+    "nouveau_code": "رمز سري جديد",
+    "nouveau_code_aide": "من 4 إلى 16 حرفًا (أحرف أو أرقام أو {caracteres}).",
+    "nouveau_code_placeholder": "newCode!",
+    "ouverture_impossible": "تعذّر فتح قاعتك الخاصة.",
+    "page_precedente": "الصفحة السابقة",
+    "page_suivante": "الصفحة التالية",
+    "pagination": "ترقيم صفحات القاعات",
+    "privee_creee": "تم إنشاء القاعة الخاصة",
+    "proposer": "اقتراح قاعة",
+    "recherche_placeholder": "قاعة، لغة…",
+    "reinitialiser_filtres": "إعادة تعيين عوامل التصفية",
+    "salle_fermee_admin": "قاعة أغلقتها الإدارة",
+    "stats_cours_prives": "دروس خاصة",
+    "stats_sessions_en_cours": "جلسات جارية",
+    "titre_page": "قاعات Afrolang - AfricanS",
+    "trop_tentatives": "محاولات كثيرة جدًا، أعد المحاولة بعد بضع دقائق.",
+    "vide_filtre_texte": "جرّب لغة أخرى أو إقليمًا آخر، أو ابدأ من جديد.",
+    "vide_filtre_titre": "لا توجد قاعة تطابق معاييرك",
+    "vide_texte": "اقترح أول قاعة للغة التي تريد إحياءها.",
+    "vide_titre": "لا توجد قاعات حاليًا"
+  },
+  "administrateurs": {
+    "infobulle": "{nom}: مشرف القاعة",
+    "titre": "مشرفو القاعة"
+  },
+  "decouverte": {
+    "compris": "فهمت",
+    "fonctions": {
+      "ateliers": {
+        "texte": "شارك في ورش محادثة مباشرة وجِد مرافقًا يساعدك على التقدم.",
+        "titre": "الورش والمرافقة"
+      },
+      "propres_salles": {
+        "texte": "اقترح قاعة عامة أو أنشئ قاعة خاصة محمية برمز لمجموعتك.",
+        "titre": "قاعاتك الخاصة"
+      },
+      "ressources": {
+        "texte": "اعثر على الأبجدية وقاموس والمستندات ومقاطع الفيديو والروابط المشتركة في كل قاعة.",
+        "titre": "موارد حسب اللغة"
+      },
+      "salles": {
+        "texte": "انضم إلى قاعات مؤتمرات الفيديو حسب اللغة والإقليم لتتدرب مع ناطقين أصليين.",
+        "titre": "قاعات لغة مباشرة"
+      }
+    },
+    "intro": "كثير من اللغات الأفريقية ولغات المنحدرين من أصل أفريقي تندثر شيئًا فشيئًا، والأجيال الجديدة تبتعد عنها. {marque} فضاء إلكتروني تشاركي يجمع الناطقين الأصليين والمتعلمين والمعلمين والباحثين وأبناء الشتات من أجل {mission} معًا.",
+    "intro_mission": "تعلّم هذه اللغات ونقلها وإنقاذها",
+    "objectif_texte": "صون اللغات الأفريقية وإحياؤها، وإتاحة تعلّمها للجميع، وتعزيز الرابط الثقافي بين أفريقيا وشتاتها.",
+    "objectif_titre": "هدفنا",
+    "outils": {
+      "chat": "دردشة مباشرة",
+      "reactions": "تفاعلات مباشرة",
+      "ressources": "موارد مشتركة",
+      "tableau_blanc": "سبورة بيضاء تفاعلية",
+      "visio": "مؤتمرات الفيديو"
+    },
+    "outils_titre": "الأدوات المتاحة لك",
+    "que_faire": "ما يمكنك فعله هنا",
+    "sous_titre": "صون لغاتنا ونقلها وإحياؤها"
+  },
+  "duree": {
+    "heures": "{h} س",
+    "heures_minutes": "{h} س {m} د",
+    "minutes": "{m} د"
+  },
+  "erreurs": {
+    "acceptation": "خطأ أثناء القبول",
+    "accorder_permission": "تعذّر منح الإذن.",
+    "ajout_lien": "خطأ أثناء إضافة الرابط",
+    "ajout_video": "خطأ أثناء إضافة الفيديو",
+    "archivage": "خطأ أثناء الأرشفة",
+    "chargement": "خطأ أثناء التحميل",
+    "chargement_groupes": "خطأ أثناء تحميل المجموعات العرقية",
+    "chargement_ressources": "خطأ أثناء تحميل الموارد",
+    "chargement_salles": "خطأ أثناء تحميل القاعات",
+    "chargement_salles_privees": "خطأ أثناء تحميل القاعات الخاصة",
+    "charger_permissions_tableau": "تعذّر تحميل أذونات السبورة البيضاء.",
+    "code_incorrect": "رمز غير صحيح",
+    "conflit_proposition": "تعارض: توجد بالفعل قاعة أو اقتراح لهذه المجموعة العرقية.",
+    "couper_micro": "تعذّر كتم هذا الميكروفون.",
+    "couper_micros": "تعذّر كتم الميكروفونات.",
+    "creation_salle_privee": "خطأ أثناء إنشاء القاعة الخاصة",
+    "creation_session": "خطأ أثناء إنشاء الجلسة",
+    "demarrage_livestream": "خطأ أثناء بدء البث المباشر",
+    "demarrage_session": "خطأ أثناء بدء الجلسة",
+    "echec_mise_en_evidence": "فشل الإبراز.",
+    "envoi": "خطأ أثناء الإرسال",
+    "envoi_document": "خطأ أثناء إرسال المستند",
+    "generation_jeton": "خطأ أثناء إنشاء الرمز المميز",
+    "generique": "خطأ",
+    "inconnue": "خطأ غير معروف",
+    "mettre_en_evidence": "تعذّر الإبراز.",
+    "modification_code": "خطأ أثناء تعديل الرمز",
+    "proposition_decidee": "تم البت في هذا الاقتراح ولا يمكن سحبه بعد الآن.",
+    "recommandation": "خطأ أثناء التوصية",
+    "refus": "خطأ أثناء الرفض",
+    "reseau": "خطأ في الشبكة",
+    "retirer_mise_en_evidence": "تعذّر إلغاء الإبراز.",
+    "retirer_moderation": "تعذّر سحب صلاحية الإشراف.",
+    "retirer_permission": "تعذّر سحب الإذن.",
+    "retrait": "خطأ أثناء السحب",
+    "salle_introuvable": "القاعة غير موجودة",
+    "salle_privee_archivee": "تمت أرشفة هذه القاعة الخاصة",
+    "salle_privee_existante": "القاعة الخاصة موجودة بالفعل",
+    "salle_privee_introuvable": "القاعة الخاصة غير موجودة",
+    "session_introuvable": "الجلسة غير موجودة",
+    "soumission": "خطأ أثناء الإرسال",
+    "suppression": "خطأ أثناء الحذف",
+    "trop_rejets": "رُفض عدد كبير من الاقتراحات مؤخرًا. أعد المحاولة بعد بضعة أيام.",
+    "trop_tentatives": "محاولات كثيرة جدًا، يرجى الانتظار بضع دقائق",
+    "verification_code": "خطأ أثناء التحقق من الرمز"
+  },
+  "filtres": {
+    "appliquer": "تطبيق عوامل التصفية",
+    "langues": "اللغات",
+    "resultats": "{n} قاعة من أصل {total} | {n} قاعة من أصل {total} | {n} قاعات من أصل {total}",
+    "resultats_court": "النتائج",
+    "resultats_filtres": "النتائج المصفّاة",
+    "statistiques": "الإحصاءات",
+    "territoire_origine": "إقليم المنشأ",
+    "territoires_origine": "أقاليم المنشأ",
+    "titre": "عوامل التصفية",
+    "total_salles": "إجمالي القاعات",
+    "tous_territoires": "جميع الأقاليم",
+    "toutes_langues": "جميع اللغات",
+    "zones": {
+      "afrique": "أفريقيا",
+      "hors_afrique": "خارج أفريقيا",
+      "tout": "العالم"
+    }
+  },
+  "hero": {
+    "badge": "تعلّم اللغات الأفريقية مباشرة",
+    "salles_actives": "قاعات نشطة",
+    "sessions_en_direct": "جلسات مباشرة",
+    "sous_titre": "انضم إلى جلسات مؤتمرات فيديو مخصصة لتعلّم اللغات الأفريقية",
+    "titre": "قاعات Afrolang"
+  },
+  "page_privee": {
+    "acces_non_autorise": "وصول غير مصرّح به: يرجى إدخال الرمز السري من قائمة القاعات الخاصة.",
+    "archivee": "تمت أرشفة هذه القاعة الخاصة.",
+    "connexion": "جارٍ الاتصال بالقاعة الخاصة…",
+    "erreur_connexion": "خطأ أثناء الاتصال.",
+    "impossible_rejoindre": "تعذّر الانضمام إلى القاعة الخاصة.",
+    "indisponible": "القاعة الخاصة غير متاحة",
+    "session_introuvable": "الجلسة غير موجودة بعد البدء.",
+    "titre_page": "قاعة Afrolang خاصة - AfricanS"
+  },
+  "page_session": {
+    "code_secret": "الرمز السري:",
+    "connexion": "جارٍ الاتصال بالبث المباشر…",
+    "creer_privee_titre": "إنشاء قاعة خاصة انطلاقًا من هذه القاعة العامة",
+    "echec_creation": "فشل الإنشاء، أعد المحاولة.",
+    "impossible_demarrer": "تعذّر بدء البث المباشر أو الانضمام إليه.",
+    "indisponible": "البث المباشر غير متاح",
+    "notez_le": "دوّنه، فلن يُعرض مرة أخرى أبدًا.",
+    "privee_creee": "تم إنشاء القاعة الخاصة!",
+    "retour_salles": "الرجوع إلى القاعات",
+    "titre_page": "بث Afrolang المباشر - AfricanS"
+  },
+  "participant": {
+    "connecte": "متصل",
+    "roles": {
+      "moderateur": "منسّق",
+      "observateur": "مراقب",
+      "participant": "مشارك"
+    }
+  },
+  "proposer": {
+    "aucune": "لا توجد اقتراحات حاليًا.",
+    "onglet_mes_propositions": "اقتراحاتي",
+    "onglet_soumettre": "إرسال",
+    "soumettre": "إرسال الاقتراح",
+    "sous_titre": "للغة أفريقية ومجموعتها العرقية",
+    "statuts": {
+      "rejetees": "مرفوضة",
+      "retirees": "مسحوبة",
+      "tous": "جميع الحالات",
+      "validees": "مقبولة"
+    },
+    "suivi": "متابعة طلباتي",
+    "titre": "اقتراح قاعة Afrolang"
+  },
+  "proposition_carte": {
+    "commentaire_admin": "تعليق المشرف",
+    "confirmer_retrait": "هل تريد فعلًا سحب هذا الاقتراح؟",
+    "decidee_le": "تم البت فيه في {date}",
+    "retrait_en_cours": "جارٍ السحب…",
+    "soumise_le": "أُرسل في {date}",
+    "statuts": {
+      "rejetee": "مرفوض",
+      "retiree": "مسحوب",
+      "validee": "مقبول"
+    }
+  },
+  "proposition_form": {
+    "code_langue": "رمز اللغة",
+    "code_placeholder": "مثال: wo",
+    "continent_autres": "أخرى",
+    "description_placeholder": "قدّم القاعة المقترحة باختصار…",
+    "echec": "فشل الإرسال. تحقق من الحقول وأعد المحاولة.",
+    "examen": "سيراجع اقتراحك أحد مشرفي المنصة.",
+    "groupe_aide": "قائمة غير حصرية: إن لم تجد مجموعتك فيها، اختر « أخرى » واذكر اسمها.",
+    "groupe_autre": "أخرى (حدّد)…",
+    "groupe_libre": "اسم المجموعة العرقية",
+    "groupe_libre_placeholder": "مثال: الباسا، السيرير، الكريولية الهايتية…",
+    "groupe_selectionner": "اختر مجموعة عرقية",
+    "justification": "المبرر",
+    "justification_placeholder": "لماذا ستكون هذه القاعة مفيدة؟ ولأي جمهور؟",
+    "langue_placeholder": "مثال: الولوف",
+    "succes": "تم إرسال الاقتراح بنجاح. سيردّ عليك أحد المشرفين قريبًا.",
+    "territoire_recherche": "ابحث عن إقليم…",
+    "territoires_aide": "اختر إقليمًا واحدًا على الأقل تُتحدث فيه اللغة المستهدفة، بما في ذلك خارج أفريقيا (الشتات، اللغات الكريولية، لغات المنحدرين من أصل أفريقي).",
+    "territoires_aucun": "لا يوجد إقليم يطابق بحثك.",
+    "territoires_chargement": "جارٍ تحميل الأقاليم…",
+    "territoires_selectionnes": "{n} محدد | {n} محدد | {n} محددة",
+    "titre_placeholder": "مثال: لنتعلم الولوف معًا"
+  },
+  "redirection": {
+    "ouverture_livestream": "جارٍ فتح البث المباشر…"
+  },
+  "ressource_form": {
+    "contribuer": "مساهمة",
+    "description": "الوصف (اختياري)",
+    "fichier": "ملف (PDF، DOC، DOCX، ODT، 20 ميغابايت كحد أقصى)",
+    "fichier_trop_gros": "يتجاوز الملف 20 ميغابايت.",
+    "membre_id": "معرّف العضو الموصى به (UUID)",
+    "membre_recherche_a_venir": "البحث عن المستخدمين سيُضاف في إصدار لاحق.",
+    "motif": "سبب التوصية (20 حرفًا على الأقل)",
+    "motif_compteur": "{n}/2000 (20 على الأقل)",
+    "titre": "المساهمة بمورد",
+    "url_https": "عنوان URL بصيغة HTTPS",
+    "url_https_invalide": "يجب أن يبدأ عنوان URL بـ https://",
+    "url_youtube": "عنوان URL على YouTube",
+    "url_youtube_invalide": "عنوان URL على YouTube غير صالح"
+  },
+  "ressources": {
+    "confirmer_suppression": "هل تريد حذف « {titre} » نهائيًا؟",
+    "filtres": {
+      "accompagnateurs": "المرافقون",
+      "documents": "المستندات",
+      "liens": "الروابط",
+      "videos": "مقاطع الفيديو"
+    },
+    "panneau": {
+      "acces_prive_requis": "يلزم الوصول إلى القاعة الخاصة.",
+      "ajouter": "إضافة مورد",
+      "aucune": "لم تُضف أي موارد حتى الآن.",
+      "connexion_requise": "سجّل الدخول للمساهمة.",
+      "salle_gelee": "القاعة مجمّدة من قبل الإدارة، والمساهمة معلّقة.",
+      "sous_titre": "قاموس، أبجدية، مفردات، صوتيات، دروس، مقاطع فيديو، إلخ.",
+      "titre": "موارد مفيدة لتعلّم اللغة أضافها المجتمع."
+    },
+    "statuts": {
+      "acceptee": "مقبول",
+      "refusee": "مرفوض",
+      "retiree": "مسحوب"
+    },
+    "taille": {
+      "ko": "{n} ك.ب",
+      "mo": "{n} م.ب",
+      "octets": "{n} بايت"
+    },
+    "types": {
+      "accompagnateur": "مرافق",
+      "document": "مستند",
+      "lien": "رابط",
+      "ressource": "مورد",
+      "video": "فيديو"
+    }
+  },
+  "salle_carte": {
+    "actives": "{n} نشطة | {n} نشطة | {n} نشطة",
+    "canal_prive": "قناة خاصة ({n})",
+    "cours": "{n} دروس",
+    "desactivee": "قاعة عطّلتها الإدارة",
+    "description_defaut": "قاعة مؤتمرات فيديو لتعلّم اللغات",
+    "en_direct": "{n} مباشر",
+    "territoire_origine_aria": "إقليم المنشأ: {pays}"
+  },
+  "salle_desactivee": {
+    "libelle": "عطّلتها الإدارة"
+  },
+  "salle_infos": {
+    "alphabet": "الأبجدية",
+    "code_langue": "رمز اللغة",
+    "consulter": "اطّلاع",
+    "cours_prives": "لا دروس خاصة | {n} درس خاص | {n} دروس خاصة",
+    "demarrer": "بدء",
+    "dictionnaire": "القاموس",
+    "fermee_admin": "قاعة أغلقتها الإدارة.",
+    "groupe_ethnique": "المجموعة العرقية",
+    "langue_cible": "اللغة المستهدفة",
+    "live_en_cours": "بث مباشر جارٍ",
+    "moderateurs_attitres": "لا منسّقين معتمدين | {n} منسّق معتمد | {n} منسّقين معتمدين",
+    "non_demarree": "لم تبدأ",
+    "salle": "القاعة",
+    "salle_fermee": "القاعة مغلقة",
+    "suivre_live": "متابعة البث المباشر"
+  },
+  "salle_privee_carte": {
+    "auteur_inconnu": "صاحب غير معروف",
+    "connexion": "جارٍ الاتصال…",
+    "modifier_code": "تعديل الرمز السري",
+    "ouvrir": "فتح قاعتي الخاصة",
+    "protegee": "محمية برمز سري",
+    "supprimer": "حذف قاعتي الخاصة",
+    "vous": "أنت"
+  },
+  "salle_privee_creer": {
+    "code_aide": "من 4 إلى 16 حرفًا (أحرف أو أرقام أو {caracteres}). دوّنه بعناية: لن يُعرض مرة أخرى أبدًا.",
+    "code_libelle": "الرمز السري",
+    "creation": "جارٍ الإنشاء…",
+    "creer": "إنشاء القاعة الخاصة",
+    "description_placeholder": "لمن هذه القاعة، ومتى نلتقي…",
+    "erreur_code": "يجب أن يتكون الرمز السري من 4 إلى 16 حرفًا (أحرف أو أرقام أو {caracteres}).",
+    "erreur_description": "لا يمكن أن يتجاوز الوصف 1000 حرف.",
+    "erreur_existante": "لديك بالفعل قاعة خاصة لهذه القاعة العامة.",
+    "erreur_titre": "يجب أن يتكون العنوان من 5 إلى 350 حرفًا.",
+    "sous_titre": "فضاء بمبادرتك، يُدخل إليه برمز سري.",
+    "succes": "تم إنشاء القاعة الخاصة بنجاح!",
+    "titre": "إنشاء قاعتي الخاصة",
+    "titre_aide": "من 5 إلى 350 حرفًا.",
+    "titre_libelle": "عنوان القاعة",
+    "titre_placeholder": "مثال: حلقتي المسائية للولوف"
+  },
+  "salle_privee_rejoindre": {
+    "code_libelle": "الرمز السري *",
+    "code_placeholder": "أدخل الرمز",
+    "code_requis": "يرجى إدخال الرمز السري.",
+    "explication": "هذه القاعة محمية برمز سري يقدمه الشخص الذي يديرها.",
+    "titre": "الانضمام إلى القاعة الخاصة",
+    "verification": "جارٍ التحقق…"
+  },
+  "salle_ressources": {
+    "ajoute_par": "أضافه {nom}",
+    "ajouter_fichier": "+ ملف",
+    "ajouter_lien": "+ رابط خارجي",
+    "aucune": "لا توجد موارد حاليًا.",
+    "confirmer_suppression": "هل تريد حذف هذا المورد؟",
+    "echec_envoi": "فشل الإرسال (الصيغة/الحجم/الإذن)",
+    "echec_soumission": "فشل الإرسال (عنوان URL غير صالح؟)",
+    "etats": {
+      "en_attente_validation": "في انتظار الموافقة",
+      "publiee": "منشور",
+      "refusee": "مرفوض"
+    },
+    "fichier": "ملف",
+    "fichier_aide": "ملف (PDF، صور، صوت، فيديو، 50 ميغابايت كحد أقصى)",
+    "lien_validation": "سيُنشر الرابط بعد موافقة أحد المنسّقين.",
+    "modale_fichier": "إضافة ملف",
+    "modale_lien": "إرسال رابط خارجي",
+    "titre": "الموارد",
+    "titre_fichier_requis": "العنوان والملف إلزاميان",
+    "titre_url_requis": "العنوان وعنوان URL إلزاميان"
+  },
+  "seance": {
+    "chat": {
+      "aucun": "لا توجد تعليقات: ابدأ النقاش.",
+      "chargement": "جارٍ تحميل التعليقات…",
+      "envoi_impossible": "تعذّر الإرسال، تحقق من اتصالك وأعد المحاولة.",
+      "envoyer": "إرسال التعليق",
+      "envoyer_aide": "إرسال (Enter): Shift+Enter للانتقال إلى سطر جديد",
+      "fermer": "إغلاق التعليقات",
+      "nouveaux": "لا رسائل جديدة | {n} رسالة جديدة | {n} رسائل جديدة",
+      "placeholder": "اكتب تعليقًا…"
+    },
+    "controles": {
+      "activer_camera": "تشغيل الكاميرا",
+      "activer_micro": "تشغيل الميكروفون",
+      "couper_camera": "إيقاف الكاميرا",
+      "couper_micro": "كتم الميكروفون",
+      "partager_ecran": "مشاركة الشاشة",
+      "tableau_blanc": "السبورة البيضاء"
+    },
+    "fermeture": {
+      "compteur": "{n} / 1000 · عشرة أحرف على الأقل",
+      "en_cours": "جارٍ الإغلاق…",
+      "explication": "تتوقف الجلسة فورًا لجميع المشاركين. يُحفظ السبب ويُحال إلى فريق الإشراف.",
+      "fermer": "إغلاق الجلسة",
+      "motif": "سبب الإغلاق *",
+      "motif_placeholder": "صف ما يبرر الإغلاق.",
+      "sous_titre": "يُسجَّل هذا القرار ويُبلَّغ عنه",
+      "titre": "إغلاق الجلسة بسبب إساءة"
+    },
+    "grille": {
+      "attente": "في انتظار المشاركين…",
+      "en_train_de_parler": "يتحدث الآن",
+      "en_vedette": "في الواجهة"
+    },
+    "moderation": {
+      "aucun_a_autoriser": "لا يوجد مشاركون لمنحهم الإذن.",
+      "aucun_micro_ouvert": "لم يكن أي ميكروفون مفتوحًا.",
+      "ce_participant": "هذا المشارك",
+      "ce_participant_majuscule": "هذا المشارك",
+      "couper": "كتم",
+      "couper_micro_de": "كتم ميكروفون {nom}",
+      "desactiver": "تعطيل",
+      "erreurs": {
+        "attribution": "خطأ أثناء المنح.",
+        "deja_moderateur": "المستخدم منسّق للجلسة بالفعل.",
+        "echec_coupure": "فشل الكتم.",
+        "echec_coupure_generale": "فشل الكتم العام.",
+        "echec_nomination": "فشل التعيين.",
+        "echec_operation": "فشلت العملية.",
+        "echec_retrait": "فشل السحب.",
+        "irrevocable": "هذا الدور مستمد من القاعة: لا يمكن سحبه من الجلسة.",
+        "moderateur_requis": "يلزم أن تكون منسّق الجلسة.",
+        "participant_absent": "لم يعد المشارك في الجلسة.",
+        "permission_moderateur": "لا يمكن سحب هذا الإذن من منسّق.",
+        "rang_insuffisant_micro": "رتبة غير كافية لكتم هذا الميكروفون.",
+        "reserve_admins": "صلاحية مقصورة على المشرفين.",
+        "spotlight_prive": "الإبراز غير متاح في الجلسة الخاصة."
+      },
+      "fermer": "إغلاق اللوحة",
+      "mettre_en_evidence": "إبراز",
+      "micro_coupe": "الميكروفون مكتوم",
+      "micros": "الميكروفونات",
+      "micros_coupes": "لم يُكتم أي ميكروفون. | تم كتم {n} ميكروفون. | تم كتم {n} ميكروفونات.",
+      "mise_en_evidence": "الإبراز",
+      "moderateurs_session": "منسّقو الجلسة",
+      "niveaux": {
+        "admin_plateforme": "مشرف المنصة",
+        "admin_salle": "مشرف القاعة",
+        "aucun": "غير منسّق",
+        "createur_salle_privee": "منشئ القاعة",
+        "demarreur": "مُطلق الجلسة",
+        "moderateur_attitre": "منسّق معتمد",
+        "promu_session": "معيّن أثناء الجلسة"
+      },
+      "nommer": "تعيين",
+      "nommer_titre": "تعيين {nom} منسّقًا للجلسة",
+      "panneau_aria": "لوحة إشراف الجلسة",
+      "pas_de_micro_ouvert": "لم يكن ميكروفون {nom} مفتوحًا.",
+      "permissions_aide": "يكتب المنسّقون تلقائيًا: يُدرج هنا المشاركون الآخرون فقط.",
+      "permissions_tableau": "أذونات السبورة البيضاء",
+      "rang_insuffisant": "رتبة غير كافية",
+      "retirer_titre": "سحب صلاحية الإشراف الممنوحة أثناء الجلسة",
+      "titre": "إشراف الجلسة",
+      "tout_couper": "كتم الجميع",
+      "tout_couper_titre": "يكتم ميكروفون جميع المشاركين باستثناء المنسّقين",
+      "utiliser_bouton_micro": "استخدم زر الميكروفون الخاص بك",
+      "vous_etes": "أنت {niveau} في هذه الجلسة."
+    },
+    "passation": {
+      "attente": "أُرسل طلب الإشراف إلى مُطلق الجلسة. ترقية تلقائية خلال {minuteur}.",
+      "moderateur_designe_anonyme": "منسّق معيّن",
+      "question": "دخل للتو {nom}، المنسّق المعيّن. هل تريد نقل الإشراف إليه؟",
+      "sans_reponse": "دون رد، سيُنقل إليه خلال {minuteur}.",
+      "titre": "تسليم الإشراف",
+      "transmettre": "نقل الآن"
+    },
+    "reactions": {
+      "envoyer": "إرسال تفاعل",
+      "reagir_avec": "التفاعل بـ {emoji}"
+    },
+    "salle": {
+      "cette_salle": "هذه القاعة",
+      "commentaires_aria": "فتح مساحة التعليقات",
+      "commentaires_titre": "علّق مباشرة مع المشاركين",
+      "connexion_perdue": "انقطع الاتصال",
+      "deja_signale": "لقد أبلغت عن هذه القاعة بالفعل",
+      "en_direct": "مباشر",
+      "fermer_abus_aria": "إغلاق الجلسة بسبب إساءة وتعطيل القاعة",
+      "fermer_abus_titre": "إغلاق بسبب إساءة (يعطّل القاعة)",
+      "fermer_salle": "إغلاق القاعة",
+      "micro_coupe": "كتم أحد المنسّقين ميكروفونك. يمكنك إعادة تشغيله.",
+      "moderation": "الإشراف",
+      "moderation_aria": "فتح لوحة الإشراف",
+      "moderation_titre": "أذونات السبورة البيضاء والإبراز",
+      "participants_aria": "عرض المشاركين",
+      "reconnexion": "جارٍ إعادة الاتصال…",
+      "redimensionner": "اسحب لتغيير حجم السبورة البيضاء",
+      "ressources_aria": "فتح لوحة الموارد المضافة",
+      "ressources_contribuees": "موارد مضافة",
+      "ressources_titre": "مشاركة مستند أو فيديو YouTube أو رابط أو التوصية بمرافق",
+      "revenir": "العودة إلى القاعة",
+      "signalement_deja": "سبق أن أبلغت عن هذه القاعة.",
+      "signalement_merci": "شكرًا، تم تسجيل بلاغك.",
+      "signaler_titre": "الإبلاغ عن إساءة في هذه القاعة",
+      "titre_defaut": "جلسة Afrolang"
+    },
+    "sidebar": {
+      "aucun": "لا يوجد مشاركون",
+      "participants": "المشاركون ({n})",
+      "session": "الجلسة {id}…"
+    },
+    "tableau": {
+      "effacer_tout": "مسح الكل",
+      "fermer": "إغلاق السبورة البيضاء",
+      "image_refusee": "صورة مرفوضة: الصيغ المقبولة JPEG/PNG، والحجم الأقصى 2 ميغابايت.",
+      "lecture_seule": "للقراءة فقط",
+      "recadrer": "إعادة التأطير",
+      "recadrer_titre": "إعادة التأطير لرؤية المحتوى كاملًا"
+    },
+    "tuile": {
+      "mod": "منسّق",
+      "partage_ecran": "مشاركة الشاشة"
+    },
+    "vous_parentheses": "(أنت)"
+  },
+  "session_carte": {
+    "etats": {
+      "annulee": "ملغاة",
+      "en_cours": "مباشر",
+      "planifiee": "مجدولة",
+      "terminee": "منتهية"
+    },
+    "live": "مباشر",
+    "max_participants": "{n} مشاركًا كحد أقصى",
+    "pic_participants": "الذروة: {n} مشاركًا",
+    "rejoindre": "الانضمام إلى الجلسة",
+    "sans_titre": "جلسة بلا عنوان",
+    "voir_details": "عرض التفاصيل",
+    "voir_resume": "عرض الملخص"
+  },
+  "sessions": {
+    "aucune": "لا توجد جلسات حاليًا"
+  },
+  "signalement": {
+    "motifs": {
+      "autre": "أخرى",
+      "contenu_inapproprie": "محتوى غير لائق أو صادم",
+      "harcelement": "تحرش أو ترهيب",
+      "hors_sujet": "خارج الموضوع (لا علاقة له باللغة)",
+      "propos_haineux": "خطاب كراهية أو تمييز",
+      "spam": "رسائل مزعجة / إعلانات"
+    },
+    "texte": "أنت تبلغ فريق الإشراف عن {libelle}.",
+    "titre": "الإبلاغ عن هذه القاعة"
+  },
+  "stats": {
+    "canal_prive": "قناة خاصة",
+    "participants": "المشاركون",
+    "salles": "القاعات",
+    "terminees": "منتهية"
+  }
+}

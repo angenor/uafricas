@@ -1,0 +1,219 @@
+{
+  "accueil": {
+    "aide": "Vidafrica ምንድን ነው?",
+    "description": "Vidafrica የአፍሪካን ሙዚቃ፣ የሙዚቃ ቪዲዮዎች እና ፊልሞች፣ በተለይም የተፈጠሩባቸውን ቋንቋዎች ያጎላል።",
+    "filtres": "ማጣሪያዎች",
+    "langues": "ቋንቋዎች",
+    "pagination": "የቪዲዮዎች ገጽ ማውጫ",
+    "recherche_placeholder": "ርዕስ፣ አርቲስት፣ ፊልም…",
+    "titre_page": "Vidafrica: በአፍሪካ ቋንቋዎች የትርጉም ጽሑፍ ያላቸው ቪዲዮዎች {'|'} AfricanS",
+    "total": "ምንም ቪዲዮ የለም | {n} ቪዲዮ | {n} ቪዲዮዎች",
+    "toutes_langues": "ሁሉም ቋንቋዎች",
+    "vide": "እስካሁን ምንም ቪዲዮ የለም",
+    "vide_recherche": "ከፍለጋዎ ጋር የሚዛመድ ቪዲዮ የለም"
+  },
+  "capture": {
+    "avancer_avant_couper": "የትርጉም ጽሑፉን ከመቁረጥዎ በፊት ቪዲዮው ትንሽ እንዲሄድ ይተዉት።",
+    "echec_enregistrement": "ማስቀመጥ አልተሳካም፣ እንደገና ይሞክሩ።",
+    "ici": "እዚህ የትርጉም ጽሑፍ አስገባ",
+    "jusqu_a_la_fin": "እስከ መጨረሻው የትርጉም ጽሑፍ አስገባ",
+    "passer": "እለፍ (ባዶ)",
+    "passer_titre": "እዚህ ምንም ንግግር የለም፦ የትርጉም ጽሑፍ ሳይፈጠር ወደፊት ሂድ",
+    "piste_requise": "ቀጥተኛ የትርጉም ጽሑፍ ለመጀመር ከታች ሊስተካከል የሚችል ትራክ ይምረጡ ወይም ይፍጠሩ።",
+    "raccourci_couper": "ለመቁረጥ {espace}",
+    "raccourcis_saisie": "{entree} አረጋግጥ · {echap} ይቅር",
+    "reecouter": "እንደገና አዳምጥ",
+    "reecouter_titre": "ንባቡን ወደ መጨረሻው ምልክት መልስ",
+    "saisie_placeholder": "ያለፈውን ክፍል የትርጉም ጽሑፍ ይጻፉ…",
+    "secondes": "{n} ሰ",
+    "titre": "በመጫወት ሂደት",
+    "touche_echap": "Esc",
+    "touche_entree": "Enter",
+    "valider_continuer": "አረጋግጥ እና ቀጥል"
+  },
+  "contribuer": {
+    "aide_direct": "ቪዲዮውን ያስጀምሩ፣ እንዲጫወት ይተዉት ከዚያም እያንዳንዱን ክፍል ለመተርጎም ይቁረጡ፤ ሰዓቶቹ በራስ-ሰር ይመዘገባሉ።",
+    "aide_karaoke": "ቀጥተኛው ሁነታ በክፍል ደረጃ የትርጉም ጽሑፍ ይፈጥራል። ቃል በቃል የካራኦኬ ውጤት ለማግኘት በኋላ በ« በእጅ ማስገባት » ያስተካክሉ።",
+    "aide_manuel": "እያንዳንዱን ክፍል ከመጀመሪያና መጨረሻ ሰዓቱ ጋር ያስገቡ፣ ከዚያም ቃል በቃል ጊዜውን ምልክት ያድርጉ።",
+    "ajouter_langue": "ቋንቋ አክል",
+    "astuce": "ጠቃሚ ምክር: ቪዲዮውን ወደ ትክክለኛው ቦታ ያድርሱ ከዚያም ሰዓቱን (በሚሊሰከንድ) ለመያዝ {icone} ን ጠቅ ያድርጉ።",
+    "aucun_segment": "እስካሁን ምንም ክፍል የለም።",
+    "aucune_piste": "ለዚህ ቪዲዮ እስካሁን ትራክ አላበረከቱም።",
+    "capturer_position": "የቪዲዮውን የአሁን ቦታ ያዝ",
+    "choisir_langue": "ቋንቋ ይምረጡ…",
+    "confirmer_suppression_piste": "ይህን የትርጉም ጽሑፍ ትራክ ይሰርዙ?",
+    "confirmer_suppression_segment": "ይህን ክፍል ይሰርዙ?",
+    "confirmer_suppression_timings": "የዚህን ክፍል የቃላት ጊዜዎች ይሰርዙ?",
+    "debut_ms": "መጀመሪያ (ሚሴ)",
+    "erreurs": {
+      "chargement": "የመጫን ስህተት",
+      "chevauchement_autre": "ይህ ክፍል ከሌላ ክፍል ጋር ይደራረባል።",
+      "chevauchement_existant": "ይህ ክፍል ከነበረ ክፍል ጋር ይደራረባል።",
+      "debut_fin": "መጀመሪያው ከመጨረሻው ያነሰ መሆን አለበት",
+      "generique": "ስህተት",
+      "rafraichissement": "የማደስ ስህተት"
+    },
+    "etats": {
+      "en_attente": "ማረጋገጫ በመጠባበቅ ላይ",
+      "masque": "ተደብቋል",
+      "publie": "ታትሟል"
+    },
+    "fin_ms": "መጨረሻ (ሚሴ)",
+    "intro": "ትራክዎ በአስተዳዳሪ ከጸደቀ በኋላ ይታተማል፤ ከታተመ በኋላም ማስተካከል ይችላሉ፦ ለውጦችዎ ወዲያውኑ ተግባራዊ ይሆናሉ።",
+    "marquer_timings": "ጊዜዎችን ምልክት አድርግ",
+    "marquer_titre": "ቃል በቃል ጊዜዎችን ምልክት አድርግ",
+    "nouveau_segment": "አዲስ ክፍል",
+    "pas_de_timings": "የቃላት ጊዜዎች የሉም፣ ምልክት ለማድረግ {icone} ን ጠቅ ያድርጉ",
+    "piste_gelee": "ይህ ትራክ {etat}፦ ከአሁን በኋላ ሊስተካከል አይችልም።",
+    "remarquer": "እንደገና ምልክት አድርግ",
+    "saisie_manuelle": "በእጅ ማስገባት",
+    "segments": "{n} ክፍል | {n} ክፍል | {n} ክፍሎች",
+    "segments_de": "ክፍሎች፣ {langue}",
+    "supprimer_piste": "ትራኩን ሰርዝ",
+    "supprimer_timings": "ጊዜዎችን ሰርዝ",
+    "texte_placeholder": "ለምሳሌ: ወደዚህ ዘጋቢ ፊልም እንኳን ደህና መጡ",
+    "texte_segment": "የክፍሉ ጽሑፍ",
+    "titre": "የትርጉም ጽሑፍ አበርክት"
+  },
+  "decouverte": {
+    "fonctions": {
+      "aimer": {
+        "texte": "ለቪዲዮዎች ምላሽ ይስጡ እና የሚወዷቸውን ከማህበረሰብዎ ጋር ያጋሩ።",
+        "titre": "ውደድ እና አጋራ"
+      },
+      "decouvrir": {
+        "texte": "በአፍሪካ እና በአፍሪካ ዝርያዎች ቋንቋዎች ያሉ፣ ቃል በቃል የትርጉም ጽሑፍ ያላቸውን ቪዲዮዎች ያስሱ።",
+        "titre": "ሥራዎችን ያግኙ"
+      },
+      "traduire": {
+        "texte": "ዘፈኖችን፣ ፊልሞችን እና ዘጋቢ ፊልሞችን በሌሎች ቋንቋዎች ተደራሽ ለማድረግ በጋራ የትርጉም ጽሑፍ ያስገቡ።",
+        "titre": "ተርጉም እና የትርጉም ጽሑፍ አስገባ"
+      }
+    },
+    "intro": "{marque} የአፍሪካን ሙዚቃ፣ የሙዚቃ ቪዲዮዎች እና ፊልሞች፣ በተለይም የተፈጠሩባቸውን ቋንቋዎች ያጎላል። {a_plusieurs} የትርጉም ጽሑፍ እና ትርጉም ምስጋና ይግባውና እነዚህ ሥራዎች ለሁሉም ተደራሽ ይሆናሉ፤ የጥበብ ቅርሳችንም ከድንበሩ ባሻገር ይጓዛል።",
+    "intro_a_plusieurs": "በብዙዎች በጋራ በተሠራ",
+    "objectif_texte": "የአፍሪካ ቋንቋዎችን ማስፋፋት፣ በባህሎች መካከል ያለውን መግባባት ማጠናከር እንዲሁም የአህጉሩንና የዳያስፖራውን የኦዲዮቪዥዋል ሥራዎች ማስተዋወቅ።",
+    "objectif_titre": "ዓላማችን",
+    "outils": {
+      "lecteur": "የተዋሃደ የቪዲዮ ማጫወቻ",
+      "reactions": "ምላሾች እና ማጋራት",
+      "sous_titrage": "የትብብር የትርጉም ጽሑፍ"
+    },
+    "outils_titre": "ለእርስዎ የቀረቡ መሣሪያዎች",
+    "que_faire": "እዚህ ማድረግ የሚችሉት",
+    "sous_titre": "የአፍሪካ ሥራዎች፣ በሁሉም ቋንቋዎቻችን ተደራሽ"
+  },
+  "erreurs": {
+    "authentification_requise": "ማረጋገጫ ያስፈልጋል"
+  },
+  "fil": {
+    "partage_quand": "ተጋርቷል {quand}"
+  },
+  "langues": {
+    "amharique": "አማርኛ",
+    "anglais": "እንግሊዝኛ",
+    "arabe": "ዓረብኛ",
+    "bambara": "ባምባራ",
+    "espagnol": "ስፓኒሽ",
+    "francais": "ፈረንሳይኛ",
+    "haoussa": "ሃውሳ",
+    "lingala": "ሊንጋላ",
+    "mandarin": "ማንዳሪን",
+    "peul": "ፉላኒ",
+    "portugais": "ፖርቱጋልኛ",
+    "swahili": "ስዋሂሊ",
+    "wolof": "ዎሎፍ",
+    "yoruba": "ዮሩባ",
+    "zoulou": "ዙሉ"
+  },
+  "lecteur": {
+    "couper_son": "ድምፅ አጥፋ",
+    "lecture": "አጫውት",
+    "pause": "ለአፍታ አቁም",
+    "plein_ecran": "ሙሉ ማያ ገጽ",
+    "progression": "የቪዲዮው የሂደት አሞሌ",
+    "quitter_plein_ecran": "ከሙሉ ማያ ገጽ ውጣ",
+    "reactiver_son": "ድምፅ መልስ"
+  },
+  "marquage": {
+    "consigne": "ምልክት ለማድረግ {touche} ን ይጫኑ ወይም ቁልፉን ጠቅ ያድርጉ",
+    "demarrer": "ጀምር",
+    "enregistrer": "ጊዜዎችን አስቀምጥ",
+    "espace": "Space",
+    "marquer": "« {mot} » ምልክት አድርግ",
+    "recommencer": "እንደገና ጀምር",
+    "termine": "ሁሉም ቃላት ምልክት ተደርጎባቸዋል!"
+  },
+  "partage": {
+    "echec": "ማጋራት አልተሳካም።",
+    "erreur": "በማጋራት ላይ ስህተት ተፈጥሯል።",
+    "texte_partage": "{titre} ን በ AfricanS ላይ ያግኙ",
+    "titre": "ይህን ቪዲዮ አጋራ",
+    "vous_partagez": "{titre} ን እያጋሩ ነው።"
+  },
+  "presentation": {
+    "compris": "ገብቶኛል",
+    "sous_titre": "ቪዲዮዎችዎ፣ በሁሉም ቋንቋዎቻችን"
+  },
+  "proposer": {
+    "ajouter_territoire": "ግዛት አክል…",
+    "auteur_reel": "ትክክለኛው ደራሲ",
+    "auteur_reel_placeholder": "የዘፈኑ ትክክለኛ ደራሲ ስም (ካለ)",
+    "autre_langue": "ሌላ (ይግለጹ)…",
+    "decharge": "እኔ የዚህ ዘፈን ደራሲ አይደለሁም፤ በዚህ ጉዳይ ላይ ምንም መብት አልጠይቅም።",
+    "description_placeholder": "ቪዲዮውን በአጭሩ ይግለጹ (አማራጭ)",
+    "erreurs": {
+      "decharge_requise": "የመብት ማስተባበያ መግለጫውን መቀበል አለብዎት።",
+      "envoi": "ቪዲዮውን በመላክ ላይ ስህተት ተፈጥሯል።",
+      "format_video": "ልክ ያልሆነ የቪዲዮ ቅርጸት። ተቀባይነት ያላቸው ቅርጸቶች: MP4፣ WebM።",
+      "format_vignette": "ልክ ያልሆነ የድንክዬ ምስል ቅርጸት። ተቀባይነት ያላቸው ቅርጸቶች: JPG፣ PNG፣ WebP።",
+      "langue_requise": "እባክዎ የቪዲዮውን የመጀመሪያ ቋንቋ ይግለጹ።",
+      "taille_video": "የቪዲዮ ፋይሉ ከ500 ሜባ ገደብ ይበልጣል።",
+      "taille_vignette": "የድንክዬ ምስሉ ከ5 ሜባ ገደብ ይበልጣል።",
+      "titre_requis": "ርዕሱ ያስፈልጋል።",
+      "video_requise": "የቪዲዮ ፋይሉ ያስፈልጋል።"
+    },
+    "fichier_video": "የቪዲዮ ፋይል",
+    "fichier_video_aide": "MP4 ወይም WebM፣ ቢበዛ 500 ሜባ።",
+    "langue_aide": "በቪዲዮው ውስጥ የሚነገር ወይም የሚዘመር ቋንቋ።",
+    "langue_initiale": "የቪዲዮው የመጀመሪያ ቋንቋ",
+    "preciser_langue": "የቪዲዮውን ቋንቋ ይግለጹ",
+    "selectionner_langue": "ቋንቋ ይምረጡ…",
+    "succes_texte": "ቪዲዮዎ ገብቷል፤ በአስተዳዳሪ ከጸደቀ በኋላ ይታተማል።",
+    "succes_titre": "ቪዲዮው ተልኳል!",
+    "territoires": "ግዛቶች",
+    "titre": "ቪዲዮ አቅርብ",
+    "titre_placeholder": "የቪዲዮው ርዕስ",
+    "vignette": "ድንክዬ ምስል",
+    "vignette_aide": "JPG፣ PNG ወይም WebP፣ ቢበዛ 5 ሜባ (አማራጭ)።"
+  },
+  "reactions": {
+    "connectez_vous": "ይግቡ",
+    "connexion_requise": "ይህን ቪዲዮ ለመውደድ ወይም ለማጋራት {lien}።",
+    "je_n_aime_pas": "አልወደድኩትም"
+  },
+  "video": {
+    "ajoutee_le": "የተጨመረበት ቀን",
+    "aucun_enregistre": "በዚህ ቋንቋ የተቀመጠ የትርጉም ጽሑፍ የለም።",
+    "aucun_sous_titre": "እስካሁን ምንም የትርጉም ጽሑፍ የለም።",
+    "auteur": "ደራሲ",
+    "catalogue": "የVidafrica ካታሎግ",
+    "connexion_requise": "ቪዲዮ ለማቅረብ ወይም የትርጉም ጽሑፍ ለማበርከት {lien}።",
+    "erreur_chargement": "ቪዲዮውን በመጫን ላይ ስህተት ተፈጥሯል",
+    "fermer_atelier": "ዎርክሾፑን ዝጋ",
+    "indisponible": "ቪዲዮው አይገኝም።",
+    "informations": "መረጃ",
+    "introuvable": "ቪዲዮው አልተገኘም",
+    "langue_video": "የቪዲዮው ቋንቋ",
+    "mention_auteur": "የትርጉም ጽሑፉ በ{auteur} የቀረበ ነው። መድረኩ ለትርጉሙ ትክክለኛነት ኃላፊነት አይወስድም።",
+    "mention_auteur_langue": "የ{langue} የትርጉም ጽሑፍ በ{auteur} የቀረበ ነው። መድረኩ ለትርጉሙ ትክክለኛነት ኃላፊነት አይወስድም።",
+    "mention_courtoisie": "የተሠራው የትርጉም ጽሑፍ በበጎ ፈቃድ የቀረበ ሲሆን በምንም መልኩ ሙያዊ አይደለም።",
+    "mention_droits": "አበርካቹ የዚህ ሥራ ደራሲ እንዳልሆነና በዚህ ጉዳይ ላይ ምንም መብት እንደማይጠይቅ ያስታውቃል።",
+    "nombre_langues": "{n} ቋንቋ | {n} ቋንቋ | {n} ቋንቋዎች",
+    "proposer_sous_titre": "የትርጉም ጽሑፍ አቅርብ",
+    "proposer_sous_titre_long": "የዚህን ቪዲዮ ቋንቋ ያውቃሉ? የትርጉም ጽሑፍ ያቅርቡ",
+    "retour_catalogue": "ወደ ካታሎጉ ተመለስ",
+    "sous_titres": "የትርጉም ጽሑፎች",
+    "sous_titres_enregistres": "የተቀመጡ የትርጉም ጽሑፎች"
+  }
+}

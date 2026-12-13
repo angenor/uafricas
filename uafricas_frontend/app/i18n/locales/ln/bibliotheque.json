@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Botala bibliotɛki na biso ya numeriki mpe ya bato ya Afrika",
+    "accroche": "Botala bibliotɛki na biso ya numeriki mpe ya bato ya Afrika",
+    "explorer": "Kotala →",
+    "numerique": {
+      "alt": "Bibliotɛki ya numeriki",
+      "badge": "Numeriki",
+      "titre": "Bibliotɛki ya numeriki",
+      "texte": "Bozwa nkoto ya babuku, masolo mpe mikanda ya Afrika. Libula na bino ya bonkoko na nsɔngɛ ya mosapi.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Mikanda"
+    },
+    "humaine": {
+      "alt": "Bibliotɛki ya bato",
+      "badge": "Bato",
+      "titre": "Bibliotɛki ya bato",
+      "texte": "Bokutana na bato-babuku mpe bokabola masolo ya bomoi. Boyebi ya bato na motema ya mayele.",
+      "tag_temoignages": "Matatoli",
+      "tag_partages": "Bokaboli"
+    },
+    "stats": {
+      "documents": "Mikanda ezali",
+      "personnes_livres": "Bato-babuku",
+      "territoires": "Bituka ezali",
+      "contenu": "Makambo ya Afrika"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica : Bibliotɛki ya numeriki | AfricanS",
+    "meta_description": "Bozwa nkoto ya babuku mpe mikanda ya Afrika.",
+    "sous_titre": "Boyebi nyonso na ntina ya Afrika, na nsɔngɛ ya mosapi",
+    "aide": "Librafrica ezali nini ?",
+    "deposer": "Kotia mokanda",
+    "rechercher_sr": "Koluka mokanda",
+    "recherche_placeholder": "Motó ya likambo, mokomi, liloba ya ntina…",
+    "cliquer_consulter": "Bofina mpo na kotala",
+    "lecture_seule": "Kotanga kaka",
+    "telechargeable": "Ekoki kokitisama",
+    "aucun_document": "Mokanda moko te emonani",
+    "aucun_document_aide": "Bomeka liloba mosusu to ndenge mosusu ya mokanda.",
+    "contribuer_titre": "Kosalisa",
+    "contribuer_texte": "Memwar, these, lapolo, boyekoli to bopanzi : botia misala na bino mpo bato mingi bakoka kozwa yango.",
+    "erreur_creation": "Libunga ntango ya kosala mokanda."
+  },
+  "types_document": {
+    "livre": "Buku",
+    "article_revue": "Lisolo ya zulunalo",
+    "rapport": "Lapolo",
+    "roman": "Lisolo ya roma",
+    "these": "These",
+    "memoire": "Memwar",
+    "autre": "Mosusu"
+  },
+  "rapports": {
+    "auteur": "Mokomi",
+    "co_auteur": "Mokomi ya mibale",
+    "aucun": "Ata moko te"
+  },
+  "depot": {
+    "titre": "Kotia mokanda",
+    "sous_titre": "Eteni {n} na {total} : {etape}",
+    "etapes_aria": "Biteni ya kotia mokanda",
+    "utilisateur": "Mosaleli",
+    "etapes": {
+      "document": "Mokanda",
+      "classement": "Molongo",
+      "auteur": "Mokomi"
+    },
+    "champs": {
+      "titre": "Motó ya mokanda *",
+      "titre_placeholder": "Bokoma motó ya likambo",
+      "description": "Bolimboli *",
+      "description_placeholder": "Bolimbola oyo ezali na kati ya mokanda",
+      "pdf": "Mokanda PDF *",
+      "televerser": "Bofina mpo na kotinda",
+      "couverture": "Elili ya libanda",
+      "facultative": "Ezali na bopusi te",
+      "type": "Ndenge ya mokanda *",
+      "type_choisir": "Bopona ndenge",
+      "acces": "Bokoti *",
+      "acces_choisir": "Bopona ndenge ya bokoti",
+      "date": "Dati ya bopanzi *",
+      "auteur": "Makambo na ntina ya mokomi *",
+      "auteur_placeholder": "Lisolo ya bomoi mpe makambo na ntina ya mokomi",
+      "rapport": "Boyokani na bino na mokanda",
+      "rapport_choisir": "Bopona boyokani na bino",
+      "consentement": "Ngai {nom}, nandimi ete bopanzi oyo epanzama."
+    },
+    "manques": {
+      "titre": "Motó ya mokanda esengeli.",
+      "description": "Bolimboli esengeli.",
+      "pdf": "Mokanda PDF esengeli.",
+      "type": "Bopona ndenge ya mokanda.",
+      "acces": "Bopona ndenge ya bokoti.",
+      "date": "Dati ya bopanzi esengeli.",
+      "auteur": "Makambo na ntina ya mokomi esengeli.",
+      "consentement": "Bosengeli kondima ete bopanzi oyo epanzama."
+    },
+    "envoi_en_cours": "Ezali kotindama…",
+    "deposer": "Kotia"
+  },
+  "humaine": {
+    "titre_page": "Humantech : Bibliotɛki ya bato | AfricanS",
+    "meta_description": "Boyeba bato-babuku mpe bokabola masolo ya bomoi.",
+    "sous_titre": "Kokutana na bato oyo bamemi bokundoli ya kontina",
+    "aide": "Humantech ezali nini ?",
+    "devenir": "Kokoma bibliotɛki ya bato",
+    "statut": {
+      "en_attente_titre": "Bosenga na bino ezali kotalelama",
+      "en_attente_texte": "Etindamaki na {date}, mokambi akotala yango mosika te.",
+      "valide_titre": "Bozali bibliotɛki ya bato",
+      "valide_texte": "Bomikomisi na bino endimami. Profil na bino emonanaka na liste oyo ezali na nse.",
+      "rejete_titre": "Bosenga na bino endimami te",
+      "rejete_texte": "Bokoki kotinda bosenga ya sika."
+    },
+    "rechercher_sr": "Koluka moto ya mayele",
+    "recherche_placeholder": "Kombo, mayele ya sikisiki, liloba ya ntina…",
+    "voir_profil": "Komona profil",
+    "aucune": "Bibliotɛki ya bato moko te emonani",
+    "aucune_aide": "Bomeka liloba mosusu to mayele mosusu ya sikisiki.",
+    "transmettre_titre": "Koteya bato",
+    "transmettre_texte": "Mokolo, griot, moyebi, motatoli ya lisolo : bolakisa oyo bolingi koteya bato mpe bokota na buku ya bato ya mayele.",
+    "inscription": {
+      "sous_titre": "Mokambi akotala bosenga na bino.",
+      "connexion": "Bokota mpo na kotinda bosenga na bino.",
+      "fonction": "Mosala / Mosala ya maboko",
+      "fonction_placeholder": "Ndakisa : griot mpe moyebisi masolo, antropolozi, molakisi…",
+      "territoire": "Etuka ya mboka",
+      "territoire_choisir": "Kopona etuka",
+      "biographie": "Lisolo ya bomoi",
+      "biographie_placeholder": "Bolimbola nzela na bino, boyebi na bino mpe oyo bolingi kokabola…",
+      "biographie_aide": "{n} / {min} bilembo na moke",
+      "specialites": "Mayele ya sikisiki",
+      "en_cours": "Bomikomisi ezali kosalema…",
+      "valider": "Kondima bomikomisi na ngai",
+      "erreur": "Libunga ntango ya komikomisa."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Nalingi te",
+    "recommander": "Kopendekisa",
+    "recommande": "Ependekisami",
+    "connexion": "Bokota mpo na kolinga, kopesa likanisi to kopendekisa bibliotɛki ya bato oyo.",
+    "recommandations": "Bipendekisi ({n})",
+    "commentaires": "Makanisi ({n})",
+    "commentaire_placeholder": "Bokabola oyo bomoni na bibliotɛki ya bato oyo…",
+    "aucun_commentaire": "Likanisi moko te mpo na sikawa.",
+    "recommander_nom": "Kopendekisa {nom}",
+    "temoignage_aide": "Bobakisa litatoli (ezali na bopusi te) mpo na kolendisa bopendekisi na bino.",
+    "temoignage_placeholder": "Ndakisa : Bokutani ya ntina, toli ya motuya…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Oyo bokoki kosala awa",
+    "outils_titre": "Bisaleli oyo bozali na yango",
+    "objectif_titre": "Mokano na biso",
+    "compris": "Nasosoli",
+    "humantech": {
+      "intro": "Na Afrika, balobaka ete mokolo oyo akufi azali bibliotɛki oyo ezali kozika. {marque} ekangisi bato oyo bazali na boyebi : bakolo, ba griot, bayebi, batatoli ya lisolo, na bato oyo balingi koyekola. Awa, tozali kodefisa babuku te : {ecoute}, tozali kosangisa makambo ya bomoi na bango mpe kobatela bokundoli ya kontina mpe ya bana na yango oyo bafandi libanda na bomoi.",
+      "ecoute": "tozali koyoka bato",
+      "objectif": "Kobatela libula ya bomoi oyo ekoki kosimbama te ya Afrika, koteya mbala moko boyebi mpe makambo ya bomoi, mpe kopesa esika na yango nyonso na bato oyo bamemi bokundoli yango.",
+      "fonctionnalites": {
+        "devenir_titre": "Kokoma bibliotɛki ya bato",
+        "devenir_texte": "Bosala profil na bino mpe bolakisa biteni mpe makambo ya bomoi oyo bolingi koteya bato.",
+        "profils_titre": "Kotala ba profil",
+        "profils_texte": "Botala masolo ya bomoi, mayele ya sikisiki mpe biteni ya bato na biso ya mayele.",
+        "rechercher_titre": "Koluka moto ya mayele",
+        "rechercher_texte": "Bozwa moto oyo esengeli na nzela ya boluki mpe maponi na mayele ya sikisiki.",
+        "reagir_titre": "Koyanola & kopendekisa",
+        "reagir_texte": "Bolinga, bopesa likanisi mpe bopendekisa bato ya mayele oyo boyebi na bango esimbi bino."
+      },
+      "outils": {
+        "repertoire": "Buku ya bato ya mayele",
+        "recherche": "Boluki na mayele ya sikisiki",
+        "reactions": "Biyano & bipendekisi"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} esangisi misala oyo etombolaka boyebi na ntina ya Afrika : memwar, these, boyekoli, lapolo mpe bopanzi. Likanisi ezali pete : kokomisa biloko yango {faciles}, mpo boluki ya Afrika mpe na ntina ya Afrika esalisa bato mingi.",
+      "faciles": "pete mpo na kozwa, kotanga mpe kokitisa",
+      "objectif": "Kofungola nzela ya boyebi mpo na bato mingi, kotombola boluki ya Afrika mpe na ntina ya Afrika, mpe kopanza mingi boyebi ya ntina mpe misala ya motuya.",
+      "fonctionnalites": {
+        "publier_titre": "Kopanza misala na bino",
+        "publier_texte": "Botia memwar, these, lapolo, boyekoli mpe masolo elongo na makambo na ntina ya mokomi.",
+        "lire_titre": "Kotanga na internet",
+        "lire_texte": "Botala mikanda mbala moko na navigateur na bino, kozanga kotia eloko.",
+        "rechercher_titre": "Koluka na pete",
+        "rechercher_texte": "Bozwa eloko oyo esengeli na nzela ya boluki na motó ya likambo mpe maponi na ndenge ya mokanda.",
+        "telecharger_titre": "Kokitisa",
+        "telecharger_texte": "Bozwa ba fisye soki mokomi apesi nzela."
+      },
+      "outils": {
+        "bibliotheque": "Bibliotɛki ya numeriki",
+        "moteur": "Moteur ya boluki",
+        "lecture": "Kotanga na internet",
+        "telechargement": "Bokitisi ya kobatelama",
+        "gestion": "Botambwisi ya mikanda"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Libunga ya rezo",
+    "chargement_livres": "Libunga ntango ya koyeisa babuku",
+    "livre_introuvable": "Buku emonani te",
+    "creation_livre": "Libunga ntango ya kosala buku",
+    "chargement_biblios": "Libunga ntango ya koyeisa bibliotɛki ya bato",
+    "biblio_introuvable": "Bibliotɛki ya bato emonani te",
+    "inscription": "Libunga ntango ya komikomisa",
+    "authentification": "Esengeli kokota",
+    "chargement_specialites": "Libunga ntango ya koyeisa mayele ya sikisiki",
+    "generique": "Libunga"
+  }
+}

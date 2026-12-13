@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Akuphindaphindwa",
+    "quotidienne": "Nsuku zonke",
+    "hebdomadaire": "Masonto onke",
+    "mensuelle": "Nyanga zonke"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Ayikho isikhathi esimisiwe esishiwo: asikho isexwayiso sesikhathi.",
+    "quotidienne": "Isiqephu silindeleke nsuku zonke, isexwayiso amahora angu-6 ngaphambi komnqamulajuqu.",
+    "hebdomadaire": "Isiqephu silindeleke masonto onke, isexwayiso amahora angu-48 ngaphambi komnqamulajuqu.",
+    "mensuelle": "Isiqephu silindeleke nyanga zonke, isexwayiso izinsuku ezingu-7 ngaphambi komnqamulajuqu."
+  },
+  "etat_episode": {
+    "brouillon": "Okusalungiswa",
+    "en_attente": "Kulindele ukuqinisekiswa",
+    "publie": "Kushicilelwe",
+    "rejete": "Kwenqatshiwe",
+    "suspendu": "Kumisiwe",
+    "supprime": "Kususiwe"
+  },
+  "role_detenteur": {
+    "proprietaire": "Umnikazi",
+    "co_detenteur": "Umnikazi ohlanganyelwe",
+    "programmateur": "Umhleli wohlelo"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Wonke amalungelo, kanye nokumema nokususa abanye abanikazi.",
+    "co_detenteur": "Hlela ikhadi lolwazi, phatha okuqukethwe futhi wakhe ishedyuli.",
+    "programmateur": "Yakha ishedyuli yezinhlelo kuphela."
+  },
+  "statut_invitation": {
+    "en_attente": "Kulindele impendulo",
+    "acceptee": "Kwamukelwe",
+    "refusee": "Kwenqatshiwe",
+    "expiree": "Kuphelelwe yisikhathi"
+  },
+  "niveau_alerte": {
+    "approche": "Umnqamulajuqu useduze",
+    "depassee": "Umnqamulajuqu wedlulile",
+    "aucun_episode": "Asikho isiqephu esishicilelwe"
+  },
+  "jour_semaine": {
+    "dimanche": "ISonto",
+    "lundi": "UMsombuluko",
+    "mardi": "ULwesibili",
+    "mercredi": "ULwesithathu",
+    "jeudi": "ULwesine",
+    "vendredi": "ULwesihlanu",
+    "samedi": "UMgqibelo"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Isiteshi sethelevishini",
+    "radio": "Umsakazo",
+    "journaliste": "Intatheli",
+    "communicateur": "Umxhumanisi",
+    "createur_contenu": "Umdali wokuqukethwe",
+    "influenceur": "Umthonyi",
+    "realisateur": "Umqondisi",
+    "producteur": "Umkhiqizi",
+    "autre": "Okunye"
+  },
+  "type_objet": {
+    "chaine_tv": "Isiteshi sethelevishini",
+    "station_radio": "Isiteshi somsakazo",
+    "emission_tele": "Uhlelo lwethelevishini",
+    "emission_radio": "Uhlelo lomsakazo",
+    "episode_tele": "Isiqephu sethelevishini",
+    "episode_radio": "Isiqephu somsakazo",
+    "animation_programme": "Isicelo sokwethula",
+    "idee_contenu": "Umbono wokuqukethwe"
+  },
+  "statut_proposition": {
+    "en_attente": "Kulindele ukuqinisekiswa",
+    "validee": "Kuqinisekisiwe futhi kushicilelwe",
+    "rejetee": "Kwenqatshiwe",
+    "retiree": "Kuhoxisiwe"
+  },
+  "motif_signalement": {
+    "violence": "Ukugqugquzela udlame",
+    "racisme": "Ubandlululo ngokwebala noma ukuzonda abokufika",
+    "discrimination": "Ukucwasa",
+    "mauvaise_gouvernance": "Ukukhuthaza ukubusa okubi",
+    "corruption": "Ukukhuthaza inkohlakalo",
+    "droits_auteur": "Ukusakaza ngaphandle kwemvume (amalungelo obunikazi)",
+    "autre": "Okunye"
+  },
+  "type_media_article": {
+    "chaine_tv": "isiteshi sethelevishini",
+    "station_radio": "isiteshi somsakazo",
+    "emission_tele": "uhlelo lwethelevishini",
+    "emission_radio": "uhlelo lomsakazo",
+    "episode_tele": "isiqephu sethelevishini",
+    "episode_radio": "isiqephu somsakazo"
+  },
+  "type_station": {
+    "Nationales": "Ezikazwelonke",
+    "Local": "Esendaweni",
+    "International": "Esamazwe ngamazwe"
+  },
+  "couverture": {
+    "toute_afrique": "I-Afrika yonke",
+    "territoires": "ayikho indawo | indawo engu-{n} | izindawo ezingu-{n}"
+  },
+  "nav": {
+    "tele": "Ithelevishini",
+    "radio": "Umsakazo",
+    "international": "Amazwe ngamazwe",
+    "thematiques": "Izihloko",
+    "territoires": "Izindawo",
+    "regles_contenu": "Imithetho yokuqukethwe",
+    "radios": "Imisakazo",
+    "medias": "Ezindaba",
+    "television": "Ithelevishini",
+    "mon_compte": "I-akhawunti yami"
+  },
+  "page_tele": {
+    "meta_titre": "Ithelevishini yase-Afrika | AfricanS",
+    "meta_description": "Buka amathelevishini ase-Afrika: uhlelo olugqamile esikrinini sonke, bese kuba nesigaba ngasinye sesiteshi nokuqukethwe kwaso.",
+    "proposer_contenu": "Phakamisa okuqukethwe",
+    "titre": "Amathelevishini ethu ase-Afrika",
+    "sous_titre": "Umugqa owodwa ngesiteshi ngasinye: izinhlelo zaso zipheqululwa ngokuvundlile, njengekhathalogi.",
+    "c_est_quoi": "Yini i-Africans Télé?"
+  },
+  "page_tele_international": {
+    "meta_description": "Iziteshi ezikhiqizwa yi-Africans, ngomugqa wokuhlela.",
+    "description": "Iziteshi ezikhiqizwa yi-Africans. Khetha umugqa owodwa noma eminingi wokuhlela ukuze ucolise.",
+    "toutes_lignes": "Yonke imigqa",
+    "vide": "Asikho isiteshi se-Africans esinale migqa yokuhlela",
+    "vide_conseil": "Zama ukukhetha eminye, noma yonke imigqa."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Bukhoma | Africans Télé",
+    "meta_description": "Amathelevishini ase-Afrika asakaza manje.",
+    "description": "Iziteshi ezisakaza manje, ngokwesheduli yazo yezinhlelo.",
+    "vide": "Asikho isiteshi esisakaza manje",
+    "vide_conseil": "Buya kamuva, noma uphequlule zonke iziteshi.",
+    "toutes_chaines": "Zonke iziteshi"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Amathelevishini ase-Afrika ngezihloko: amasiko, ezemidlalo, izindaba…",
+    "description": "Zonke iziteshi, noma ngabe zivelaphi, zihlelwe ngezihloko. Khetha esisodwa noma eziningi.",
+    "toutes": "Zonke izihloko",
+    "vide": "Asikho isiteshi esimemezela lezi zihloko",
+    "vide_conseil": "Zama ukukhetha ezinye, noma zonke izihloko."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Amathelevishini ngezindawo | AfricanS",
+    "meta_description": "Amathelevishini ase-Afrika ngendawo ayifinyelelayo.",
+    "description": "Iziteshi ngokwendawo eziyifinyelelayo. Iziteshi zezwekazi lonke zivela ngaphansi kwendawo ngayinye.",
+    "tous": "Zonke izindawo",
+    "continentales": "asikho isiteshi sezwekazi lonke | isiteshi sezwekazi lonke esingu-{n}, esingabalwanga ngenhla, sengezwa endaweni ngayinye. | iziteshi zezwekazi lonke ezingu-{n}, ezingabalwanga ngenhla, zengezwa endaweni ngayinye.",
+    "vide": "Asikho isiteshi esifinyelela le ndawo",
+    "vide_conseil": "Zama enye indawo."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood: Imisakazo namathelevishini ase-Afrika | AfricanS",
+    "sous_titre": "Hlola iqoqo lethu lemisakazo namathelevishini ase-Afrika",
+    "slogan": "Izinlongoti ezimbili, izwekazi elilodwa",
+    "explorer": "Hlola",
+    "cartes": {
+      "tele": {
+        "titre": "Ithelevishini yase-Afrika",
+        "description": "Thola iziteshi zethelevishini zase-Afrika bukhoma. Izindaba, ukuzijabulisa namasiko ngokuchofoza nje.",
+        "badge": "Ithelevishini"
+      },
+      "radio": {
+        "titre": "Imisakazo yase-Afrika",
+        "description": "Lalela imisakazo emihle kakhulu yase-Afrika ku-inthanethi. Umculo, izindaba nezinhlelo ezahlukahlukene amahora angu-24 ngosuku.",
+        "badge": "Umsakazo"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Qhubeka nokudlala",
+    "mettre_en_pause": "Misa okwesikhashana",
+    "reprendre": "Qhubeka",
+    "pause": "Misa",
+    "retablir_son": "Buyisa umsindo",
+    "couper_son": "Cisha umsindo",
+    "lecteur_video": "Isidlali sevidiyo",
+    "lecteur_audio": "Isidlali somsindo",
+    "erreur_video": "Ukudlala kwale vidiyo kuhlulekile.",
+    "erreur_contenu": "Ukudlala kwalokhu okuqukethwe kuhlulekile.",
+    "service_illisible": "Lokhu okuqukethwe kusingathwe kusevisi esingakwazi ukuyidlala lapha.",
+    "aucun_media": "Ayikho imidiya exhunywe kulokhu okuqukethwe.",
+    "ouvrir_source": "Vula umthombo",
+    "lecture_impossible": "akukwazeki ukudlala",
+    "position": "Indawo yokudlala",
+    "volume": "Ivolumu",
+    "fermer": "Vala isidlali"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Alukho uhlelo olusakazwayo okwamanje",
+    "vide_conseil": "Okuqukethwe kuzovela lapha uma sekushicilelwe.",
+    "a_la_une": "Okugqamile"
+  },
+  "barre_filtres_tele": {
+    "aria": "Phequlula iziteshi"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "iziteshi ezingu-{n} | isiteshi esingu-{n} | iziteshi ezingu-{n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Konke"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Asikho isiteshi esishicilelwe okwamanje",
+    "vide_conseil": "Buya maduze: iziteshi ziyeza.",
+    "voir_plus": "Bona iziteshi ezengeziwe"
+  },
+  "episodes": "asikho isiqephu | isiqephu esingu-{n} | iziqephu ezingu-{n}",
+  "programmes": "alukho uhlelo | uhlelo olungu-{n} | izinhlelo ezingu-{n}",
+  "actions": {
+    "proposer_idee": "Phakamisa umbono",
+    "demander_animer": "Cela ukwethula",
+    "contacter": "Xhumana"
+  },
+  "section_chaine": {
+    "programmes": "alukho uhlelo | uhlelo olungu-{n} | izinhlelo ezingu-{n}",
+    "vous_etes_role": "Ungu-{role} walesi siteshi",
+    "gerer_ma_chaine": "Phatha isiteshi sami",
+    "gerer": "Phatha",
+    "explorer_chaine": "Hlola isiteshi",
+    "voir_tous_programmes": "Bona izinhlelo ezingu-{n}",
+    "aucun_programme": "Lesi siteshi asikamemezeli uhlelo.",
+    "a_propos": "Mayelana nesiteshi"
+  },
+  "rangee_contenus": {
+    "precedents": "Okuqukethwe okwedlule",
+    "suivants": "Okuqukethwe okulandelayo"
+  },
+  "carte_contenu": {
+    "lire": "Dlala {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Uhlelo",
+    "en_ce_moment": "Manje",
+    "rediffusion": "Ukusakazwa kabusha",
+    "a_suivre": "Okulandelayo",
+    "a_heure": "ngo-{heure}"
+  },
+  "media_filters": {
+    "type": "Uhlobo",
+    "genre": "Uhlobo lohlelo",
+    "par_type": "Hlunga ngohlobo lohlelo",
+    "par_territoire": "Hlunga ngendawo",
+    "tous_territoires": "Zonke izindawo",
+    "par_genre": "Hlunga ngohlobo",
+    "tous_genres": "Zonke izinhlobo"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "outils": "Amathuluzi otholakala kuwe",
+    "objectif": "Inhloso yethu",
+    "objectif_texte": "Ukugqamisa ubunjalo, amasiko nempumelelo yase-Afrika, ukwazisa nokuchaza ngokulula izindaba ezinkulu, nokwazisa ngezinhlelo zentuthuko nokubambisana kulo lonke izwekazi.",
+    "compris": "Ngiyaqonda"
+  },
+  "presentation_tele": {
+    "sous_titre": "Ukubuka i-Afrika ngezithombe",
+    "intro": "I-Afrika iyazixoxela futhi iyaziqopha. {marque} ihlanganisa amathelevishini nezinhlelo zase-Afrika, kusukela kumadokhumentari kuya ezinkulumweni mpikiswano, kusukela kuzihloko ezithile kuya kumamagazini, ukuze kubukwe futhi kusakazwe amasiko, intuthuko, izinto ezintsha kanye {unite}.",
+    "unite": "nobunye bezwekazi",
+    "regarder_titre": "Buka izinhlelo",
+    "regarder_texte": "Izinhlelo zezihloko, izinkulumo mpikiswano, amadokhumentari nezihloko ezithile ongazibuka noma nini.",
+    "explorer_titre": "Hlola amathelevishini ase-Afrika",
+    "explorer_texte": "Phequlula amathelevishini ngendawo nangesigaba, futhi ulandele uhlelo olugqamile lwesiteshi ngasinye.",
+    "outil_streaming": "Ukusakaza amavidiyo",
+    "outil_grille": "Ishedyuli yezinhlelo",
+    "outil_une": "Uhlelo olugqamile",
+    "outil_filtres": "Izihlungi ngendawo nesigaba"
+  },
+  "stations": "asikho isiteshi | isiteshi esingu-{n} | iziteshi ezingu-{n}",
+  "autres_medias": {
+    "titre": "Futhi ku-Africamood",
+    "tele": "Ithelevishini yase-Afrika"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio: Imisakazo yase-Afrika | AfricanS",
+    "meta_description": "Thola iziteshi zomsakazo ezihamba phambili zase-Afrika. Lalela bukhoma imisakazo yase-Afrika yamazwe ngamazwe neyezwelonke.",
+    "sous_titre": "Lalela i-Afrika bukhoma",
+    "c_est_quoi": "Yini i-Africans Radio?",
+    "slogan": "Imindeni emibili yeziteshi",
+    "explorer_compte": "Hlola, {compte}",
+    "passerelle_titre": "Isango lakho eliya emisindweni yase-Afrika",
+    "passerelle_texte": "Ngena ekuhlukahlukaneni komculo namasiko e-Afrika ngeziteshi zethu zomsakazo. Kusukela ezigqini zendabuko kuya kuma-afrobeats amasha, thola ingcebo yemisindo yezwekazi.",
+    "statistiques": "Izibalo",
+    "total": "Isamba",
+    "categories": {
+      "africans": {
+        "titre": "Imisakazo ye-Africans",
+        "description": "Thola iziteshi zomsakazo ezihamba phambili zase-Afrika zamazwe ngamazwe ezisakaza umculo nezinhlelo zamasiko.",
+        "badge": "Amazwe ngamazwe"
+      },
+      "nationales": {
+        "titre": "Imisakazo Kazwelonke",
+        "description": "Lalela imisakazo kazwelonke yendawo ngayinye yase-Afrika enezinhlelo zasendaweni nezindaba zesifunda.",
+        "badge": "Okwasendaweni"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Imisakazo Kazwelonke | AfricanS",
+    "meta_description": "Lalela imisakazo kazwelonke yase-Afrika yendawo ngayinye, isiteshi ngesiteshi, nezinhlelo zayo.",
+    "titre": "Imisakazo Kazwelonke",
+    "accroche": "Iziteshi zezindawo zase-Afrika, isiteshi ngesiteshi, nezinhlelo zazo.",
+    "segment": "Ezikazwelonke",
+    "vide_titre": "Asikho isiteshi sikazwelonke esishicilelwe okwamanje",
+    "vide_texte": "Iziteshi zezindawo zizovela lapha."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Imisakazo ye-Africans | AfricanS",
+    "meta_description": "Lalela i-Radio Africans: iziteshi ezikhiqizwa yinkundla, isiteshi ngesiteshi, nezinhlelo zazo.",
+    "titre": "Imisakazo ye-Africans",
+    "accroche": "Iziteshi ezikhiqizwa yi-Africans, isiteshi ngesiteshi, nezinhlelo zazo.",
+    "vide_titre": "Asikho isiteshi se-Africans esishicilelwe okwamanje",
+    "vide_texte": "Iziteshi ezikhiqizwa yi-Africans zizovela lapha."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Bona iziteshi ezengeziwe",
+    "aucune_filtre": "Asikho isiteshi esihambisana nalezi zihlungi",
+    "elargir": "Zama ukwandisa ukusesha kwakho.",
+    "reinitialiser_filtres": "Setha kabusha izihlungi",
+    "filtres": "Izihlungi",
+    "type_programme": "Uhlobo lohlelo",
+    "tous_types": "Zonke izinhlobo",
+    "contribuer": "Nikela",
+    "attente_validation": "Sonke isiphakamiso silinda ukuqinisekiswa."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, bukhoma",
+    "ecouter_direct": "Lalela bukhoma",
+    "aucun_programme": "Lesi siteshi asikamemezeli uhlelo."
+  },
+  "presentation_radio": {
+    "sous_titre": "Lalela imisakazo yase-Afrika bukhoma",
+    "intro": "I-Afrika inamazwi ayinkulungwane, izilimi eziyinkulungwane nezindaba eziyinkulungwane. {marque} ihlanganisa iziteshi zomsakazo zezwekazi, ezikazwelonke, ezasendaweni nezamazwe ngamazwe, ongazilalela bukhoma ngesidlali esilula, ngezilimi zethu nangomculo wethu, {diaspora}.",
+    "diaspora": "ukusondeza i-Afrika ne-diaspora yayo",
+    "objectif_texte": "Ukugqamisa izilimi namasiko ase-Afrika, ukondla izingxoxo zezakhamuzi nezase-Afrika yonke, nokusabalalisela wonke umuntu ulwazi oluwusizo, emoyeni, yonke indawo.",
+    "ecouter_titre": "Lalela imisakazo",
+    "ecouter_texte": "Iziteshi zikazwelonke, ezasendaweni nezamazwe ngamazwe, ongazilalela bukhoma ngesidlali somsindo esilula.",
+    "explorer_titre": "Hlola ngendawo nangohlobo",
+    "explorer_texte": "Hlunga imisakazo ngendawo nangohlobo lomculo ukuze uthole imisakazo yakho yase-Afrika.",
+    "outil_direct": "Ukulalela bukhoma",
+    "outil_streaming": "Ukusakaza umsindo",
+    "outil_filtres": "Izihlungi ngendawo nohlobo"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Susa konke okukhethiwe"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Imigqa yokuhlela",
+    "couverture": "Ukufinyelela"
+  },
+  "bloc_contacts": {
+    "telephone": "Ucingo",
+    "email": "I-imeyili",
+    "site_web": "Iwebhusayithi",
+    "adresse": "Ikheli",
+    "contacter": "Xhumana no-{nom}",
+    "ce_media": "lo mthombo wezindaba"
+  },
+  "equipe_media": {
+    "titre": "Ithimba labahleli",
+    "voir_moins": "bona okuncane",
+    "voir_plus": "bona okwengeziwe ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Iziqephu",
+    "au_total": "{n} sezizonke",
+    "vide": "Lolu hlelo alukabi naso isiqephu esishicilelwe.",
+    "voir_plus": "Bona iziqephu ezengeziwe"
+  },
+  "videos": "ayikho ividiyo | ividiyo engu-{n} | amavidiyo angu-{n}",
+  "voir_tous_episodes": "Bona iziqephu ezingu-{n}",
+  "page_chaine": {
+    "chaine": "Isiteshi",
+    "description_defaut": "Isiteshi sethelevishini {nom}",
+    "meta_titre": "{nom}, Isiteshi sethelevishini | UAfricas",
+    "introuvable": "Isiteshi asitholakalanga",
+    "introuvable_texte": "Lesi siteshi asikho, noma sikhishwe emoyeni.",
+    "retour": "Buyela kuthelevishini",
+    "ses_programmes": "Izinhlelo zaso",
+    "aucune_video": "Ayikho ividiyo eshicilelwe okwamanje."
+  },
+  "enregistrements": "akukho okuqoshiwe | okuqoshiwe okungu-{n} | okuqoshiwe okungu-{n}",
+  "page_station": {
+    "station": "Isiteshi",
+    "description_defaut": "Isiteshi somsakazo {nom}",
+    "meta_titre": "{nom}, Isiteshi somsakazo | UAfricas",
+    "introuvable": "Isiteshi asitholakalanga",
+    "introuvable_texte": "Lesi siteshi asikho, noma sikhishwe emoyeni.",
+    "retour": "Buyela emsakazweni",
+    "aucun_enregistrement": "Akukho okuqoshiwe okushicilelwe okwamanje.",
+    "voir_tous": "Bona okuqoshiwe okungu-{n}"
+  },
+  "page_emission": {
+    "description_defaut": "Uhlelo {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Uhlelo alutholakalanga",
+    "introuvable_texte": "Lolu hlelo alukho, noma alushicilelwe.",
+    "reactions": "Ukusabela kulolu hlelo",
+    "vide_videos": "Ayikho ividiyo eshicilelwe okwamanje yalolu hlelo.",
+    "vide_enregistrements": "Akukho okuqoshiwe okushicilelwe okwamanje kwalolu hlelo."
+  },
+  "page_episode": {
+    "emission": "Uhlelo",
+    "description_defaut_tele": "Uhlelo {titre}",
+    "description_defaut_radio": "Uhlelo lomsakazo {titre}",
+    "introuvable": "Uhlelo alutholakalanga",
+    "introuvable_texte": "Lolu hlelo alukho, noma lukhishwe emoyeni.",
+    "episode_numero": "Isiqephu {n}",
+    "autres_episodes": "Ezinye iziqephu",
+    "voir_programme": "Bona uhlelo",
+    "en_ecoute": "Kuyalalelwa manje",
+    "animation": "Umethuli:",
+    "production": "Umkhiqizi:"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Angikuthandi"
+  },
+  "commentaires": {
+    "vide_erreur": "Iphawula lakho alinalutho.",
+    "trop_long": "Iphawula akumele lidlule izinhlamvu ezingu-{max}.",
+    "erreur_envoi": "Iphutha ekuthumeleni. Sicela uzame futhi.",
+    "membre": "Ilungu",
+    "placeholder": "Yabelana ngombono wakho ngalokhu okuqukethwe…",
+    "connexion": "{lien} ukuze ushiye iphawula.",
+    "connectez_vous": "Ngena ngemvume",
+    "aucun": "Awekho amaphawula okwamanje: yiba ngowokuqala ukusabela.",
+    "afficher_plus": "Bonisa amaphawula engeziwe"
+  },
+  "partager": {
+    "erreur": "Iphutha ekwabelaneni. Sicela uzame futhi.",
+    "titre": "Yabelana ngalokhu okuqukethwe",
+    "texte": "Thola {titre} ku-AfricanS",
+    "vous_partagez": "Wabelana nge-{titre}."
+  },
+  "signaler": {
+    "titre": "Bika lokhu okuqukethwe",
+    "vous_signalez": "Ubika {titre} ethimbeni lokulawula.",
+    "seuil_atteint": "Siyabonga. Lokhu okuqukethwe kufinyelele umkhawulo wemibiko: kusanda kukhishwa emoyeni futhi kuzohlolwa ngumlawuli.",
+    "deja_signale": "Usuke wakubika lokhu okuqukethwe. Umbiko wakho usalokhu ulondoloziwe.",
+    "enregistre": "Siyabonga, umbiko wakho ulondoloziwe. Uzohlolwa ngumlawuli.",
+    "signale": "Kubikiwe"
+  },
+  "regles": {
+    "sous_titre": "Okungafanele ezinlongotini zethu",
+    "intro": "Izinlongoti zethelevishini nomsakazo ze-Africans zivulekele wonke amazwi ezwekazi. Lokhu kuvuleka kudinga isimiso: {exigence}.",
+    "exigence": "akukho okuqukethwe okungalimaza abantu, izizwe noma ukubusa okuhle",
+    "interdits": "Okuqukethwe okwenqatshelwe",
+    "attendons": "Esikulindele",
+    "signaler_titre": "Bika okuqukethwe",
+    "signaler_texte": "Noma yiliphi ilungu elingenile lingabika okuqukethwe, kanye ngokuqukethwe ngakunye. Uma imibiko ehlukene idlula inani elithile, okuqukethwe {retrait} ngesikhathi umlawuli ekuhlola: angakubuyisela noma akususe unomphela.",
+    "retrait": "kukhishwa emoyeni ngokuzenzakalelayo",
+    "violence_titre": "Udlame",
+    "violence_detail": "Ukudumisa, ukugqugquzela noma ukwenza udlame lube yinto evamile kuzo zonke izinhlobo zalo.",
+    "racisme_titre": "Ubandlululo",
+    "racisme_detail": "Amazwi obandlululo, okuzonda abokufika noma avusa inzondo phakathi kwezizwe.",
+    "discrimination_titre": "Ukucwasa",
+    "discrimination_detail": "Okuqukethwe okucwasa ngokobulili, imvelaphi, inkolo noma ukukhubazeka.",
+    "gouvernance_titre": "Ukubusa okubi",
+    "gouvernance_detail": "Ukuncoma imikhuba ephikisana nenzuzo yomphakathi nokubusa ngokomthetho.",
+    "corruption_titre": "Inkohlakalo",
+    "corruption_detail": "Ukukhuthaza, ukuthethelela noma ukwenza inkohlakalo ibe yinto evamile.",
+    "diffusion_titre": "Ukusakaza okungagunyaziwe",
+    "diffusion_detail": "Ukusakaza kabusha umsebenzi ungenawo amalungelo awo.",
+    "attente_sources": "Imithombo ehlonzekayo",
+    "attente_respect": "Ukuhlonipha abantu",
+    "attente_verifiable": "Amazwi aqinisekisekayo",
+    "attente_droits": "Amalungelo okusakaza aphethwe",
+    "attente_ton": "Ithoni eyakhayo"
+  },
+  "contacter_support": {
+    "titre": "Xhumana no-« {nom} »",
+    "sous_titre": "Umlayezo wakho uvula ingxoxo eyimfihlo nethimba lomthombo wezindaba.",
+    "envoye": "Umlayezo uthunyelwe",
+    "envoye_texte": "Ingxoxo ivuliwe: ukuxhumana okulandelayo kuqhubeka emilayezweni yakho.",
+    "ouvrir_messagerie": "Vula imilayezo",
+    "connexion_requise": "Kufanele ungene ngemvume ukuze uthumele umlayezo.",
+    "votre_message": "Umlayezo wakho",
+    "placeholder": "Yethula iphrojekthi yakho, isicelo sakho noma isiphakamiso sakho sokubambisana…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Isihloko sesiteshi",
+    "une_selectionnee": "1 okukhethiwe",
+    "aucune": "lutho",
+    "selectionnees": "{n} okukhethiwe | {n} okukhethiwe | {n} okukhethiwe",
+    "filtrer": "Hlunga izihloko…",
+    "aucune_recherche": "Asikho isihloko esihambisana nalokhu kusesha.",
+    "requis_unique": "Isiteshi sesihloko kufanele sikhombe isihloko saso.",
+    "requis": "Umthombo oshicilelwe kufanele ube nesihloko esisodwa okungenani."
+  },
+  "selecteur_couverture": {
+    "titre": "Ukufinyelela kwezindawo",
+    "continentale_aide": "Umthombo uvela endaweni ngayinye, noma ngabe yisiphi isihlungi.",
+    "choisis": "Izindawo ezikhethiwe",
+    "selectionnes": "Indawo engu-{n} ikhethiwe. | Indawo engu-{n} ikhethiwe. | Izindawo ezingu-{n} zikhethiwe.",
+    "filtrer": "Hlunga izindawo…",
+    "aucun_recherche": "Ayikho indawo ehambisana nalokhu kusesha.",
+    "requis": "Umthombo oshicilelwe kufanele umemezele indawo eyodwa okungenani, noma ufinyelele i-Afrika yonke."
+  },
+  "proposition_support": {
+    "succes_texte": "Si{attente} sethimba le-{nom}. Akukho okushicilelwayo kuze kuthathwe isinqumo. Landela inqubekela phambili yaso ku-{lien}.",
+    "en_attente_decision": "lindele isinqumo",
+    "vos_propositions": "iziphakamiso zakho"
+  },
+  "proposer_idee": {
+    "la_chaine": "isiteshi",
+    "la_station": "isiteshi",
+    "requis": "Isihloko, incazelo nesizathu kuyadingeka.",
+    "titre": "Phakamisa umbono wokuqukethwe",
+    "sous_titre": "Ethimbeni le-{nom}",
+    "succes": "Umbono uthunyelwe!",
+    "compte_requis": "Ukuphakamisa umbono kudinga i-akhawunti.",
+    "info": "Umbono wakho uthunyelwa ethimbeni le-{nom}, elizinqumela lodwa ukuthi liwamukele yini. Umbono owamukelwe awudali okuqukethwe ngokuzenzakalelayo: wondla imicabango yokuhlela ye-{support}.",
+    "champ_titre": "Isihloko sombono",
+    "champ_titre_placeholder": "Isib.: Isihloko esithile ngezinto ezintsha ezilula ekhaya",
+    "champ_description": "Incazelo enemininingwane",
+    "champ_description_placeholder": "Chaza isihloko, uhlobo olucatshangwayo, izethameli okuhloswe ngazo…",
+    "champ_justification": "Kungani lo mbono?",
+    "champ_justification_placeholder": "La mazwi ahambisana nombono wakho ethimbeni labahleli.",
+    "envoyer": "Thumela umbono"
+  },
+  "demander_animation": {
+    "cette_chaine": "lesi siteshi",
+    "cette_station": "lesi siteshi",
+    "requis": "Zonke izinkambu ezimakwe ngenkanyezi ziyadingeka.",
+    "titre": "Cela ukwethula uhlelo",
+    "sous_titre": "Ku-{nom}",
+    "succes": "Isicelo sithunyelwe!",
+    "compte_requis": "Ukucela ukwethula uhlelo kudinga i-akhawunti.",
+    "avertissement_titre": "Lesi sicelo sibophezela okungaphezu kohlelo.",
+    "avertissement": "Uma samukelwa, uba {codetenteur}: uzokwazi ukuphatha okuqukethwe kwe-{support} neshedyuli yayo yezinhlelo, njengethimba layo lamanje.",
+    "codetenteur": "ngumnikazi ohlanganyelwe we-{nom}",
+    "champ_nom": "Igama lohlelo olufunwayo",
+    "champ_nom_placeholder": "Isib.: Amazwi ezingcweti",
+    "champ_presentation": "Isethulo sephrojekthi",
+    "champ_presentation_placeholder": "Uhlobo, ubude, isikhathi sokusakaza, izethameli okuhloswe ngazo, ithoni yokuhlela…",
+    "champ_experience": "Ulwazi lwakho nendima yakho",
+    "champ_experience_placeholder": "Ungubani? Unalwazi luni lokwethula noma lokukhiqiza?",
+    "champ_justification": "Kungani lesi sicelo?",
+    "champ_justification_placeholder": "La mazwi ahambisana nesicelo sakho ethimbeni lomthombo wezindaba.",
+    "envoyer": "Thumela isicelo"
+  },
+  "proposer_media": {
+    "err_nom": "Igama liyadingeka.",
+    "err_justification": "Chaza ngamazwi ambalwa ukuthi kungani uphakamisa lokhu okuqukethwe.",
+    "err_thematique": "Khetha isihloko sesiteshi.",
+    "err_territoires": "Khetha indawo eyodwa noma eziningi, noma « Zonke izindawo ».",
+    "err_role": "Khombisa ukuthi uphakamisa lo mthombo wezindaba njengobani.",
+    "err_role_autre": "Cacisa indima oyikhethile ngaphansi kuka-« Okunye ».",
+    "err_chaine": "Khetha isiteshi okuzoxhunywa kuso lolu hlelo.",
+    "err_station": "Khetha isiteshi okuzoxhunywa kuso lolu hlelo.",
+    "err_theme": "Khetha isihloko esiyinhloko.",
+    "err_theme_autre": "Cacisa isihloko esiyinhloko osikhethile ngaphansi kuka-« Okunye ».",
+    "etape_contenu": "Okuqukethwe",
+    "etape_fichiers": "Amafayela nomthombo",
+    "etape_envoi": "Oxhumana nabo nokuthumela",
+    "sous_titre": "Kuhlolwa ngumlawuli ngaphambi kokushicilelwa",
+    "succes": "Isiphakamiso sithunyelwe!",
+    "succes_texte": "Sizohlolwa ngumlawuli ngaphambi kokushicilelwa. Ungalandela inqubekela phambili yaso ku-{lien}.",
+    "compte_requis": "Ukuphakamisa okuqukethwe kudinga i-akhawunti.",
+    "info": "Isiphakamiso sakho sihlolwa ngumlawuli ngaphambi kokushicilelwa. Sizovela kusayithi kuphela uma sesiqinisekisiwe.",
+    "que_proposez": "Uphakamisa ini?",
+    "nom": "Igama",
+    "nom_placeholder": "Igama lesiteshi sethelevishini, sesiteshi somsakazo noma lohlelo",
+    "description_placeholder": "Yethula okuqukethwe ngemisho embalwa…",
+    "portee_chaine": "Ububanzi besiteshi",
+    "portee_station": "Ububanzi besiteshi",
+    "territoriale": "Ngokwendawo",
+    "territoriale_aide": "Indawo eyodwa noma eziningi, noma i-Afrika yonke.",
+    "thematique": "Ngesihloko",
+    "thematique_aide": "Isihloko esisodwa kuphela, kuzo zonke izindawo.",
+    "choisir_thematique": "Khetha isihloko…",
+    "thematique_info": "Ayikho indawo okufanele uyikhombise: isiteshi sesihloko simayelana nazo zonke izindawo ngokwemvelo.",
+    "a_quel_titre": "Uphakamisa lo mthombo wezindaba njengobani?",
+    "choisir": "Khetha…",
+    "precisez_role": "Cacisa indima yakho",
+    "chaine_rattachement": "Isiteshi oxhunywe kuso",
+    "station_rattachement": "Isiteshi somsakazo oxhunywe kuso",
+    "choisir_chaine": "Khetha isiteshi…",
+    "choisir_station": "Khetha isiteshi somsakazo…",
+    "aucune_chaine": "Asikho isiteshi esishicilelwe okwamanje. Phakamisa esisodwa kuqala, noma ulinde ukuqinisekiswa kwaso.",
+    "aucune_station": "Asikho isiteshi somsakazo esishicilelwe okwamanje. Phakamisa esisodwa kuqala, noma ulinde ukuqinisekiswa kwaso.",
+    "theme_phare": "Isihloko esiyinhloko",
+    "choisir_theme": "Khetha isihloko…",
+    "autre_preciser": "Okunye (cacisa)",
+    "precisez_theme": "Cacisa isihloko esiyinhloko",
+    "audio": "Umsindo",
+    "flux": "Ukusakaza okuqhubekayo",
+    "lien_placeholder": "…noma unamathisele isixhumanisi (YouTube, ukusakaza ku-inthanethi…)",
+    "fichier_choisi": "Ifayela elikhethiwe: {nom}, inkambu yesixhumanisi ivaliwe.",
+    "image_couverture": "Isithombe sekhava",
+    "source": "Umthombo wemidiya",
+    "source_placeholder": "Lokhu okuqukethwe kuvelaphi?",
+    "auteur": "Umbhali wokuqukethwe",
+    "auteur_placeholder": "Ubani okwenzile?",
+    "contacts_titre": "Imininingwane yokuxhumana yomthombo wakho",
+    "contacts_aide_chaine": "Kuyazikhethela. Le mininingwane izoboniswa ekhasini lomphakathi lesiteshi sakho uma isiphakamiso siqinisekisiwe: faka kuphela lokho ovuma ukuthi kwaziwe ngumphakathi.",
+    "contacts_aide_station": "Kuyazikhethela. Le mininingwane izoboniswa ekhasini lomphakathi lesiteshi sakho somsakazo uma isiphakamiso siqinisekisiwe: faka kuphela lokho ovuma ukuthi kwaziwe ngumphakathi.",
+    "adresse_placeholder": "Ihhovisi elikhulu, isigodi, idolobha",
+    "pourquoi": "Kungani uphakamisa lokhu okuqukethwe?",
+    "pourquoi_placeholder": "La mazwi ahambisana nesiphakamiso sakho kumlawuli.",
+    "soumettre": "Thumela"
+  },
+  "page_propositions": {
+    "fil": "Iziphakamiso zezindaba",
+    "titre": "Iziphakamiso zami zemithombo yezindaba",
+    "sous_titre": "Landela ukuhlolwa kweziphakamiso zakho ziteshi zethelevishini, zomsakazo nezinhlelo.",
+    "meta_titre": "Iziphakamiso zami zemithombo yezindaba | UAfricas",
+    "vide": "Awukaphakamisi mthombo wezindaba.",
+    "vide_conseil": "Inkinobho ethi « Phakamisa okuqukethwe » itholakala emakhasini omsakazo nethelevishini.",
+    "proposee_le": "kuphakanyiswe ngo-{date}",
+    "motif_refus": "Isizathu sokwenqatshwa:",
+    "publiee": "Kushicilelwe kusayithi.",
+    "commentaire_admin": "Iphawula lomlawuli: {commentaire}",
+    "retirer": "Hoxisa lesi siphakamiso"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Isicelo esingenasihloko",
+    "chargement": "Iyalayisha izicelo…",
+    "vide": "Azikho izicelo ezilindile. Imibono yokuqukethwe nezicelo zokwethula ezithunyelwe yizivakashi zizovela lapha.",
+    "proposee_par": "Kuphakanyiswe ngu-{nom}",
+    "accepter_info": "Ukwamukela lesi sicelo kuzongeza u-{nom} ethimbeni lomthombo: uzokwazi ukuhlela izikhathi zokusakaza.",
+    "accepter": "Yamukela",
+    "refuser": "Yenqaba",
+    "proprietaire_seul": "Umnikazi womthombo kuphela onquma ngalezi zicelo.",
+    "motif_refus": "Isizathu sokwenqaba",
+    "minimum": "(okungenani izinhlamvu ezingu-{n})",
+    "motif_placeholder": "Chazela umbhali isinqumo sakho…",
+    "confirmer_refus": "Qinisekisa ukwenqaba"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Umsebenzisi",
+    "invitation_envoyee": "Isimemo sithunyelwe ku-{email}.",
+    "invitation_enregistree": "Isimemo silondoloziwe se-{email}: sizonikezwa lo muntu uma esebhalisile.",
+    "confirmer_retrait": "Susa u-{nom} kubanikazi balo mthombo?",
+    "titre": "Abanikazi bomthombo",
+    "sous_titre": "Abantu abavunyelwe ukuphatha lesi siteshi sethelevishini noma somsakazo.",
+    "vous": "(wena)",
+    "retirer": "Susa u-{nom}",
+    "aucun": "Awekho abanikazi abasebenzayo balo mthombo.",
+    "inviter_personne": "Mema umuntu",
+    "email_placeholder": "ikheli{'@'}exemple.org",
+    "inviter": "Mema",
+    "anciens": "Abanikazi bangaphambilini",
+    "retire_le": "Kususwe ngo-{date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "I-akhawunti exhunyiwe",
+    "enregistree": "Ithimba lilondoloziwe, umuntu ongu-{n}. | Ithimba lilondoloziwe, umuntu ongu-{n}. | Ithimba lilondoloziwe, abantu abangu-{n}.",
+    "videe": "Ithimba lisuliwe.",
+    "aide": "Abantu abenza lokhu okuqukethwe. Igama nomsebenzi kuyadingeka; indawo nokuxhumana kuyazikhethela.",
+    "ajouter": "Engeza umuntu",
+    "vide": "Akekho umuntu omenyezelwe. Ibhulokhi « ithimba » ngeke ivele emakhasini omphakathi.",
+    "position": "Isikhundla {suffixe}{n}",
+    "remonter": "Khuphula",
+    "descendre": "Yehlisa",
+    "retirer": "Susa lo muntu",
+    "nom": "Isibongo",
+    "prenom": "Igama",
+    "fonction": "Umsebenzi",
+    "fonction_placeholder": "Umqondisi wezinhlelo",
+    "territoire_placeholder": "ISenegal",
+    "contact": "Ukuxhumana komsebenzi",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "I-akhawunti ye-UAfricas:",
+    "rattache": "ixhunyiwe",
+    "non_rattache": "ayixhunyiwe",
+    "fermer": "vala",
+    "rechercher": "sesha",
+    "detacher": "nqamula",
+    "recherche_placeholder": "Isibongo, igama noma i-imeyili",
+    "chercher": "Sesha",
+    "recherche_en_cours": "Iyasesha…",
+    "aucun_compte": "Ayikho i-akhawunti etholakele. Lokhu akuvimbi lutho: ikhadi elingenayo i-akhawunti livumelekile ngokuphelele.",
+    "incomplet": "Umuntu ngamunye kufanele okungenani abe negama nomsebenzi.",
+    "enregistrer": "Londoloza ithimba",
+    "annuler": "Khansela izinguquko zami",
+    "suffixe_ordinal": {
+      "zero": "sesi-",
+      "one": "sesi-",
+      "two": "sesi-",
+      "few": "sesi-",
+      "many": "sesi-",
+      "other": "sesi-"
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Ifayela noma isixhumanisi somsindo",
+    "media_video": "Ifayela noma isixhumanisi sevidiyo",
+    "err_titre": "Isihloko sesiqephu siyadingeka.",
+    "err_media": "Isiqephu asikwazi ukudalwa ngaphandle kwemidiya yaso.",
+    "mis_a_jour": "Isiqephu sibuyekeziwe.",
+    "err_creation": "Akukwazeki ukudala",
+    "publie": "Isiqephu sishicilelwe.",
+    "soumis": "Isiqephu sithunyelwe: sizobonwa ngumphakathi ngemva kokuqinisekiswa.",
+    "supprime": "Isiqephu sisusiwe.",
+    "err_suppression": "Akukwazeki ukususa",
+    "err_ordre": "Ukuhlela kabusha kwenqatshiwe",
+    "err_operation": "Umsebenzi wenqatshiwe",
+    "ajouter": "Engeza isiqephu",
+    "info_validation": "Sonke isiqephu osithumelayo siya ekuqinisekisweni. Ukwenqatshwa kufika kuwe nesizathu sakho, futhi isiqephu sihlala singahlelwa ukuze siphinde sithunyelwe.",
+    "vide": "Lolu hlelo alukabi naso isiqephu.",
+    "monter": "Khuphula",
+    "media_manquant": "Imidiya ayikho",
+    "motif_refus": "Isizathu sokwenqatshwa: {motif}",
+    "retirer_une": "Susa kokugqamile",
+    "mettre_une": "Beka kokugqamile",
+    "modifier_titre": "Hlela isiqephu",
+    "nouveau_titre": "Isiqephu esisha",
+    "titre_placeholder": "Isihloko sesiqephu",
+    "remplacer_media": "Ukushintsha imidiya yesiqephu esishicilelwe kusibuyisela ekuqinisekisweni.",
+    "numero": "Inombolo yesiqephu",
+    "duree": "Ubude (imiz.)",
+    "confirmer_suppression": "Susa « {titre} »?",
+    "suppression_info": "Isiqephu siyaphuma ekujikelezeni nasendaweni yomphakathi. Ukusabela kwaso namaphawula kuyagcinwa."
+  },
+  "cadence_courte": {
+    "quotidienne": "Nsuku zonke",
+    "hebdomadaire": "Iviki",
+    "ponctuelle": "Kanye",
+    "mensuelle": "Inyanga"
+  },
+  "grille": {
+    "programme_inconnu": "Uhlelo olungaziwa",
+    "confirmer_suppression": "Susa isikhathi sika-{heure}?",
+    "titre": "Ishedyuli yezinhlelo",
+    "fuseau": "Izikhathi ziboniswa ngo-{fuseau} ngaphandle uma kushiwo okunye.",
+    "ajouter": "Engeza isikhathi",
+    "vide": "Asikho isikhathi esihleliwe.",
+    "creer_premier": "Dala isikhathi sokuqala",
+    "ajouter_jour": "Engeza isikhathi ngo-{jour}",
+    "aucun": "Asikho isikhathi.",
+    "ep_court": "iziq. {n}",
+    "indisponible": "Uhlelo alutholakali: lesi sikhathi asimemezeli lutho.",
+    "modifier_titre": "Hlela isikhathi",
+    "nouveau_titre": "Isikhathi esisha",
+    "choisir_programme": "Khetha uhlelo…",
+    "episodes_publies": "asikho isiqephu esishicilelwe | isiqephu esishicilelwe esingu-{n} | iziqephu ezishicilelwe ezingu-{n}",
+    "cadence": "isikhathi {cadence}",
+    "sans_episode": "Ngaphandle kwesiqephu esishicilelwe, lesi sikhathi ngeke simemezele lutho emphakathini.",
+    "recurrence": "Ukuphindaphinda",
+    "chaque_semaine": "Iviki ngalinye",
+    "tous_les_jours": "Nsuku zonke",
+    "jour": "Usuku",
+    "heure_debut": "Isikhathi sokuqala",
+    "duree": "Ubude (imizuzu)",
+    "fuseau_horaire": "Indawo yesikhathi",
+    "date_effet": "Usuku lokuqala kokujikeleza",
+    "date_effet_aide": "Isiqephu sokuqala sohlelo sidlala ngalolu suku; ezilandelayo zilandela ukuhleleka kweziqephu, bese uchungechunge luqala kabusha.",
+    "fin_prevue": "Kulindeleke ukuphela ngo-{heure}.",
+    "prochaine": "Okulandelayo",
+    "rotation": "Ukujikeleza kusukela ngo-{date}",
+    "rediffusion": "ukusakazwa kabusha"
+  },
+  "mes_supports": {
+    "err_titre": "Isihloko siyadingeka.",
+    "err_creation": "Akukwazeki ukudala.",
+    "vide": "Awunawo umthombo wezindaba okwamanje.",
+    "vide_aide": "Uba ngumnikazi ngokuqinisekiswa kwesiphakamiso sakho sesiteshi sethelevishini noma somsakazo: lapho uba ngumnikazi waso, noma ngokwamukela isimemo somnikazi.",
+    "mes_invitations": "Izimemo zami",
+    "echeances": "Iminqamulajuqu yezinhlelo zakho",
+    "attendu_le": "kulindeleke ngo-{date}",
+    "deja_soumis": "asikho isiqephu esithunyelwe | isiqephu esingu-{n} sesithunyelwe, silindele ukuqinisekiswa. | iziqephu ezingu-{n} sezithunyelwe, zilindele ukuqinisekiswa.",
+    "aucun_episode": "Lolu hlelo alunaso isiqephu esishicilelwe: izikhathi zalo azimemezeli lutho.",
+    "support": "Umthombo",
+    "sans_nom": "Umthombo ongenagama",
+    "depuis": "Ungumnikazi kusukela ngo-{date}",
+    "page_publique": "Bona ikhasi lomphakathi",
+    "fermer_gestion": "Vala ukuphatha",
+    "programmes": "Izinhlelo",
+    "nouveau_programme": "Uhlelo olusha",
+    "aucun_programme": "Alukho uhlelo okwamanje. Uhlelo lumenyezelwa ngaphandle kwefayela: iziqephu zalo zizofika kamuva.",
+    "en_attente": "{n} kulindile",
+    "refuses": "akukho okwenqatshiwe | {n} kwenqatshiwe | {n} kwenqatshiwe",
+    "masquer_episodes": "Fihla iziqephu",
+    "gerer_episodes": "Phatha iziqephu",
+    "equipe_de": "Ithimba le-« {titre} »",
+    "grille_sans_programme": "Lo mthombo awukabi nalo uhlelo: dala olulodwa ngaphambi kokwakha ishedyuli yawo.",
+    "thematique_support": "Isihloko somthombo",
+    "thematiques_couverture": "Izihloko nokufinyelela",
+    "support_thematique": "Umthombo wesihloko: ufinyelela zonke izindawo ngokwemvelo, akukho kufinyelela okufanele kufakwe.",
+    "fiche_enregistree": "Ikhadi lilondoloziwe.",
+    "enregistrer_fiche": "Londoloza ikhadi",
+    "demandes": "Izicelo ezitholiwe",
+    "demandes_aide": "Imibono yokuqukethwe ethunyelwe yizivakashi nezicelo zokwethula ezithunyelwe kulo mthombo.",
+    "acces": "Ukuphathwa kokufinyelela",
+    "acces_aide": "Ubani ongaphatha lo mthombo: abanikazi abahlanganyelwe nabahleli bezinhlelo. Akuthinti ithimba labahleli elishicilelwe ngenhla.",
+    "creation_aide": "Ku-{nom}. Uhlelo ludalwa njengokusalungiswa; luba sobala uma esinye seziqephu zalo siqinisekisiwe.",
+    "titre_placeholder": "Isib.: Inkulumo Mpikiswano Enkulu",
+    "periodicite": "Ukuphindaphinda",
+    "periodicite_aide": "Kusiza ukukuxwayisa ngomnqamulajuqu ongenaso isiqephu, hhayi ukunquma ukusakazwa.",
+    "creer_programme": "Dala uhlelo"
+  },
+  "page_mes_supports": {
+    "titre": "Imithombo yami yezindaba",
+    "sous_titre": "Iziteshi zethelevishini nezomsakazo ozinikazi: ishedyuli yazo yezinhlelo, izicelo ezitholiwe nabantu abakusizayo.",
+    "meta_titre": "Imithombo yami yezindaba | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Izimemo zezindaba",
+    "titre": "Izimemo zami zemithombo yezindaba",
+    "sous_titre": "Iziphakamiso zokuba ngumnikazi ohlanganyelwe wesiteshi sethelevishini noma somsakazo ezithunyelwe kuwe.",
+    "meta_titre": "Izimemo zami zemithombo yezindaba | UAfricas",
+    "acceptee": "Isimemo samukelwe.",
+    "voir_supports": "Bona imithombo yami",
+    "vide": "Asikho isimemo esitholiwe.",
+    "vide_aide": "Umnikazi wesiteshi sethelevishini noma somsakazo angakumema ukuthi ujoyine ithimba lakhe.",
+    "invitation_du": "isimemo sango-{date}",
+    "propose_role": "U-{invitant} ukuphakamisela indima ka-{role}.",
+    "expiree": "Lesi simemo siphelelwe yisikhathi ngo-{date}; akusakwazeki ukusiphendula.",
+    "repondre_avant": "Phendula ngaphambi kuka-{date}",
+    "retrouver": "Thola lo mthombo ku-« Imithombo yami »",
+    "un_detenteur": "Umnikazi womthombo"
+  }
+}

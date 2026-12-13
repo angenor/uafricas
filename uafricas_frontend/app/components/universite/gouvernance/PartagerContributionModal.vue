@@ -4,6 +4,8 @@ defineProps<{ isOpen: boolean, titre: string }>()
 
 defineEmits<{ (e: 'close'): void, (e: 'submit', legende: string): void }>()
 
+const { t } = useI18n()
+
 const coquille = ref<{ setLoading: (v: boolean) => void, setError: (m: string) => void, setSuccess: () => void } | null>(null)
 defineExpose({
   setLoading: (v: boolean) => coquille.value?.setLoading(v),
@@ -16,11 +18,12 @@ defineExpose({
   <AfricansModalePartage
     ref="coquille"
     :is-open="isOpen"
-    titre="Partager cette publication"
+    :titre="t('universite.gouvernance.partage.titre_modale')"
     @close="$emit('close')"
     @submit="$emit('submit', $event)"
   >
-    Vous partagez <strong class="font-bold text-af-encre">« {{ titre }} »</strong>
-    sur le mur communautaire.
+    <i18n-t scope="global" keypath="universite.gouvernance.partage.vous_partagez" tag="span">
+      <template #titre><strong class="font-bold text-af-encre">« {{ titre }} »</strong></template>
+    </i18n-t>
   </AfricansModalePartage>
 </template>

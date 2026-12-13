@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Imicimbi ye-inthanethi ye-Afrika nabantu bayo abasemazweni angaphandle",
+    "intro": "{marque} iyindawo yakho yemicimbi eyi-100 % ku-inthanethi ehlanganisa i-Afrika, abantu bayo abasemazweni angaphandle nabadabuka kuyo. Ama-webinar, izingqungquthela, izinkundla noma imihlangano yokufundisana: sihlangana mayelana nezinselelo ezinkulu zezwekazi ukuze {accent}.",
+    "intro_accent": "sishintshane ngemibono, sifundisane futhi sakhe ndawonye izixazululo eziphathekayo",
+    "ce_que_vous_pouvez": "Ongakwenza lapha",
+    "outils_titre": "Amathuluzi atholakalayo",
+    "objectif_titre": "Inhloso yethu",
+    "objectif_texte": "Ukuphilisa inkulumo yangempela yase-Afrika yonke: ukusabalalisa ulwazi nemikhuba emihle, nokuzala ubambiswano olusha nokusebenzisana okusha kulo lonke izwekazi nabantu balo abasemazweni angaphandle.",
+    "fonctions": {
+      "organiser_titre": "Hlela imicimbi yakho",
+      "organiser_texte": "Ama-webinar, izingqungquthela, izinkundla noma imihlangano yokusebenzisana: qalisa futhi uphathe umcimbi wakho ngokuchofoza okumbalwa.",
+      "participer_titre": "Hlanganyela bukhoma",
+      "participer_texte": "Bhalisa ku-inthanethi, khuluma phakathi namaseshini futhi ubuze imibuzo yakho ngesikhathi sangempela.",
+      "revoir_titre": "Phinda ubuke noma nini",
+      "revoir_texte": "Uma umcimbi usuphelile, ukuphinda kusakazwe kwawo kuhlala kutholakala noma nini lapho ufuna."
+    }
+  },
+  "outils": {
+    "visioconference": "Ingqungquthela yevidiyo",
+    "streaming": "Ukusakaza bukhoma",
+    "chat": "Ingxoxo esebenzisanayo",
+    "inscriptions": "Ukuphathwa kokubhalisa"
+  },
+  "format": {
+    "tous": "Zonke izinhlobo",
+    "en_ligne": "Ku-inthanethi",
+    "presentiel": "Ubuso nobuso",
+    "hybride": "Okuxubile"
+  },
+  "thematiques": {
+    "developpement_durable": "Intuthuko esimeme",
+    "environnement_climat": "Imvelo nesimo sezulu",
+    "entrepreneuriat": "Ubusomabhizinisi",
+    "education_formation": "Imfundo nokuqeqeshwa",
+    "sante_bien_etre": "Ezempilo nenhlalakahle",
+    "agriculture": "Ezolimo nokudla",
+    "technologie_numerique": "Ubuchwepheshe nedijithali",
+    "culture_arts": "Amasiko nobuciko",
+    "gouvernance": "Ukubusa nomphakathi",
+    "energie": "Amandla kagesi",
+    "economie_finance": "Ezomnotho nezezimali",
+    "genre_inclusion": "Ubulili nokufakwa kwabo bonke",
+    "jeunesse_leadership": "Intsha nobuholi",
+    "tourisme_patrimoine": "Ezokuvakasha namagugu",
+    "sport": "Ezemidlalo",
+    "autre": "Okunye"
+  },
+  "filtres": {
+    "tous_territoires": "Zonke izindawo",
+    "proposer": "Phakamisa umcimbi"
+  },
+  "zones": {
+    "mondial": "Umhlaba wonke",
+    "afrique": "I-Afrika",
+    "hors_afrique": "Ngaphandle kwe-Afrika"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Vala imakrofoni",
+      "activer_micro": "Vula imakrofoni",
+      "couper_camera": "Vala ikhamera",
+      "activer_camera": "Vula ikhamera",
+      "arreter_ecran": "Misa ukwabelana ngesikrini",
+      "partager_ecran": "Yabelana ngesikrini",
+      "baisser_main": "Yehlisa isandla",
+      "lever_main": "Phakamisa isandla",
+      "cloturer_direct": "Qeda ukusakaza bukhoma",
+      "cloturer": "Qeda",
+      "quitter_direct": "Phuma ekusakazeni bukhoma"
+    },
+    "moderation": {
+      "titre": "Ukulawula",
+      "demandes": "Izicelo zokukhuluma",
+      "aucune_demande": "Asikho isicelo okwamanje.",
+      "promouvoir": "Phakamisa isikhundla",
+      "participants": "Abahlanganyeli",
+      "aucun_participant": "Akekho omunye umhlanganyeli.",
+      "retrograder_titre": "Yehlisela esibukeli",
+      "retrograder": "Yehlisa isikhundla",
+      "retirer_titre": "Susa ekusakazeni bukhoma"
+    },
+    "roles": {
+      "intervenant": "Isikhulumi",
+      "spectateur": "Isibukeli",
+      "organisateur": "Umhleli"
+    },
+    "envoyer_reaction": "Thumela ukusabela {emoji}",
+    "chat": {
+      "titre": "Ingxoxo ebukhoma",
+      "fermer": "Vala ingxoxo",
+      "aucun_message": "Awukho umlayezo okwamanje. Qala ingxoxo!",
+      "placeholder": "Umlayezo wakho…",
+      "invite": "Isivakashi"
+    },
+    "salle": {
+      "direct": "Bukhoma",
+      "badge_direct": "BUKHOMA",
+      "reconnexion": "Iyaxhuma kabusha…",
+      "connexion_impossible": "Akukwazeki ukuxhuma ekusakazeni bukhoma",
+      "service_indisponible": "Insizakalo yokusakaza ayitholakali okwesikhashana. Zama futhi emzuzwini omncane.",
+      "lien_externe": "Joyina ngesixhumanisi sangaphandle",
+      "revenir": "Buyela emcimbini",
+      "vous": " (wena)",
+      "activez_camera": "Vula ikhamera yakho ukuze uqale ukusakaza.",
+      "attente_organisateur": "Kulindwe ukusakaza komhleli…"
+    },
+    "page": {
+      "connexion": "Iyaxhuma ekusakazeni bukhoma…",
+      "acces_impossible": "Akukwazeki ukufinyelela ekusakazeni bukhoma",
+      "titre_page": "Bukhoma · {titre}",
+      "titre_page_defaut": "Bukhoma | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Imicimbi yakho ebonakalayo yase-Afrika yonke",
+    "compris": "Ngiyaqonda"
+  },
+  "partage": {
+    "texte_defaut": "Thola « {titre} » ku-AfricanS",
+    "email": "I-imeyili",
+    "titre": "Yabelana ngalo mcimbi",
+    "plus": "Okunye…",
+    "lien_copie": "Isixhumanisi sikopishiwe!",
+    "copie": "Kukopishiwe!",
+    "partager_sur": "Yabelana ku-{reseau}",
+    "plus_options": "Ezinye izindlela zokwabelana"
+  },
+  "modal": {
+    "etape_sur": "Isinyathelo {n} kwezingu-{total}: {titre}",
+    "etapes_aria": "Izinyathelo zesiphakamiso",
+    "etapes": {
+      "evenement": "Umcimbi",
+      "quand_ou": "Nini futhi kuphi",
+      "organisateur": "Umhleli"
+    },
+    "titre_label": "Isihloko *",
+    "titre_placeholder": "Isihloko somcimbi",
+    "description_label": "Incazelo *",
+    "description_placeholder": "Chaza umcimbi wakho…",
+    "thematique_label": "Isihloko esiyinhloko *",
+    "choisir_thematique": "Khetha isihloko esiyinhloko",
+    "couverture": "Isithombe sekhava",
+    "facultative": "Kuyazikhethela",
+    "type_label": "Uhlobo *",
+    "choisir_type": "Khetha uhlobo",
+    "territoire_label": "Indawo *",
+    "choisir_territoire": "Khetha indawo",
+    "ville_label": "Idolobha *",
+    "ville": "Idolobha",
+    "debut_label": "Ukuqala *",
+    "fin_label": "Ukuphela *",
+    "adresse": "Ikheli eliqondile",
+    "adresse_placeholder": "Umgwaqo, isigodi, isakhiwo…",
+    "lien_connexion": "Isixhumanisi sokuxhuma",
+    "nombre_places": "Inani lezihlalo",
+    "places_placeholder": "Shiya kungenalutho uma kungenamkhawulo",
+    "vous_publiez": "Ushicilela *",
+    "nom_organisation_label": "Igama lenhlangano *",
+    "nom_organisation_placeholder": "Igama lenhlangano ehlelayo",
+    "courriel_contact": "I-imeyili yokuxhumana",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Ucingo",
+    "site_web": "Iwebhusayithi",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Thumela",
+    "erreurs": {
+      "titre": "Isihloko siyadingeka.",
+      "description": "Incazelo iyadingeka.",
+      "thematique": "Khetha isihloko esiyinhloko.",
+      "type": "Khetha uhlobo lomcimbi.",
+      "territoire": "Khetha indawo.",
+      "ville": "Idolobha liyadingeka.",
+      "date_debut": "Usuku lokuqala luyadingeka.",
+      "date_fin": "Usuku lokuphela luyadingeka.",
+      "fin_apres_debut": "Ukuphela kufanele kube ngemva kokuqala.",
+      "nom_organisation": "Igama lenhlangano liyadingeka."
+    }
+  },
+  "organisateur": {
+    "personnel": "Egameni lami",
+    "personnel_aide": "Nguwe umhleli",
+    "organisation": "Egameni lenhlangano",
+    "organisation_aide": "Igama lenhlangano lizoboniswa"
+  },
+  "mes": {
+    "vide": "Awukaphakamisi umcimbi.",
+    "inscrits_suffixe": "obhalisile | obhalisile | ababhalisile",
+    "demarrer_direct": "Qala ukusakaza bukhoma",
+    "inscrits": "Ababhalisile",
+    "aucun_inscrit": "Akekho obhalisile okwamanje.",
+    "modifier_titre": "Hlela umcimbi",
+    "lien_participation": "Isixhumanisi sokuhlanganyela ku-inthanethi",
+    "lien_enregistrement": "Isixhumanisi sokuqoshwa kwevidiyo (YouTube)",
+    "lien_enregistrement_aide": "Kuboniswa kumdlali ofakwe ekhasini uma umcimbi usuphelile.",
+    "date_debut_label": "Usuku nesikhathi sokuqala *",
+    "date_fin_label": "Usuku nesikhathi sokuphela",
+    "nombre_total_places": "Inani eliphelele lezihlalo",
+    "vide_illimite": "Akunalutho uma kungenamkhawulo",
+    "contact_organisateur": "Imininingwane yokuxhumana yomhleli",
+    "email": "I-imeyili",
+    "apercu": "Ukubuka kuqala",
+    "conserver_image": "Shiya kungenalutho ukuze ugcine isithombe samanje.",
+    "supprimer_titre": "Susa umcimbi?",
+    "supprimer_texte": "« {titre} » lizosuswa unomphela. Lesi senzo asikwazi ukuhlehliswa.",
+    "modification_echouee": "Ukuhlela kuhlulekile. Hlola izinkambu."
+  },
+  "etats": {
+    "annule": "Kukhanseliwe",
+    "termine": "Kuphelile"
+  },
+  "forum": {
+    "titre_page": "Inkundla: Imicimbi nemihlangano | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang ne-Africalive: izindawo ezintathu zokuhlangana kule nkundla.",
+    "espaces": {
+      "codimoi": "Ukuhlela nokudlulisa ulwazi lwase-Afrika, imfundo, ezempilo, ezolimo.",
+      "afrolang": "Thola izilimi namasiko ase-Afrika ngohlelo lwethu lwezilimi.",
+      "evenements_titre": "Imicimbi nemihlangano yokufundisana",
+      "evenements": "Hlanganyela emicimbini yamasiko, emihlanganweni yokufundisana nasemihlanganweni yomphakathi."
+    },
+    "titre": "Inkundla",
+    "sous_titre": "Imicimbi nemihlangano",
+    "aide": "Iyini i-Africalive?",
+    "voir_evenements": "Bona imicimbi",
+    "decouvrir": "Thola"
+  },
+  "forums": {
+    "non_trouvee": "Okuthunyelwe akutholakalanga",
+    "retour": "Emuva ezinkundleni",
+    "fil_evenements": "Imicimbi",
+    "fil_forums": "Izinkundla",
+    "detail": "Imininingwane",
+    "titre_page_detail": "Imininingwane yenkundla | AfricanS",
+    "hero_description": "Masigcine amasiko ethu amahle kakhulu",
+    "faire_publication": "Thumela okuthunyelwe",
+    "aucune_publication": "Akukho okuthunyelwe okutholakele",
+    "soyez_premier": "Yiba ngowokuqala ukwabelana ngolwazi lwakho!",
+    "titre_page": "Izinkundla - Ukuhlelwa kwamagugu | AfricanS"
+  },
+  "detail": {
+    "evenement": "Umcimbi",
+    "introuvable": "Umcimbi awutholakalanga",
+    "introuvable_aide": "Kungenzeka ukhanseliwe noma ususiwe.",
+    "participants_connectes": "akekho umhlanganyeli oxhunyiwe | umhlanganyeli o-{n} oxhunyiwe | abahlanganyeli abangu-{n} abaxhunyiwe",
+    "rejoindre_mon_direct": "Joyina ukusakaza kwami bukhoma",
+    "rejoindre_direct": "Joyina ukusakaza bukhoma",
+    "connectez_rejoindre": "Ngena ngemvume ukuze ujoyine",
+    "inscrivez_rejoindre": "Bhalisa ukuze ujoyine ukusakaza bukhoma",
+    "capacite_atteinte": "Isikhala sigcwele, zama futhi kamuva",
+    "direct_pas_ouvert": "Ukusakaza bukhoma akukavulwa.",
+    "ouvrir_direct": "Vula ukusakaza bukhoma",
+    "direct_termine": "Ukusakaza bukhoma kwalo mcimbi kuphelile.",
+    "infos_pratiques": "Ulwazi olusebenzayo",
+    "horaire": "Isikhathi",
+    "format": "Ifomethi",
+    "adresse": "Ikheli",
+    "lien_participation": "Isixhumanisi sokuhlanganyela",
+    "rediffusion": "Ukuphinda kusakazwe",
+    "rediffusion_iframe": "Ukuphinda kusakazwe komcimbi",
+    "voir_rediffusion": "Buka ukuphinda kusakazwe",
+    "retour_evenements": "Emuva emicimbini",
+    "inscription": "Ukubhalisa",
+    "sur_places": "kwezihlalo ezingu-{n} | kwesihlalo esingu-{n} | kwezihlalo ezingu-{n}",
+    "inscription_confirmee": "Ukubhalisa kuqinisekisiwe",
+    "s_inscrire": "Bhalisela lo mcimbi",
+    "connectez_inscrire": "Ngena ngemvume ukuze ubhalise.",
+    "au_nom_de": "Egameni lika-{nom}",
+    "nom_propre": "Kushicilelwe egameni lomuntu siqu",
+    "og_defaut": "Imicimbi nemihlangano yokufundisana yase-Afrika yonke | AfricanS",
+    "og_rejoignez": "Joyina « {titre} » ku-AfricanS.",
+    "og_rejoignez_lieu": "Joyina « {titre} » e-{lieu} ku-AfricanS.",
+    "titre_page_defaut": "Umcimbi | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Kuzayo",
+    "en_cours": "Kuyaqhubeka"
+  },
+  "liste": {
+    "titre_page": "Africalive: Imicimbi nemihlangano yokufundisana | AfricanS",
+    "meta_description": "Ama-webinar, izingqungquthela, izinkundla nemihlangano yokufundisana ye-Afrika nabantu bayo abasemazweni angaphandle.",
+    "sous_titre": "Ama-webinar, izingqungquthela, izinkundla nemihlangano yokufundisana",
+    "grille": "Igridi",
+    "carte": "Ibalazwe",
+    "erreur_chargement": "Iphutha lokulayisha",
+    "aucun": "Awukho umcimbi otholakele",
+    "aucun_aide": "Zama ukushintsha izihlungi zakho, noma uphakamise umcimbi omusha.",
+    "nb_evenements": "imicimbi engu-{n} | umcimbi o-{n} | imicimbi engu-{n}",
+    "legende": {
+      "disponibles": "Imicimbi etholakalayo",
+      "selectionne": "Kukhethiwe",
+      "aucun": "Awukho umcimbi"
+    },
+    "cliquez_territoire": "Chofoza indawo egqanyisiwe ukuze ubone imicimbi yayo.",
+    "filtres": "Izihlungi",
+    "annee": "Unyaka",
+    "zone": "Isifunda"
+  }
+}

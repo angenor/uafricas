@@ -44,10 +44,13 @@
      2026-12-03 : Source Sans 3 pour le texte, Young Serif pour les titres h1–h3
      (règle `.af-carnet-texte`). Oswald et Open Sans (`--font-display` /
      `--font-body`) ne restent qu'au back-office. */
-  --font-af: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  /* Noto Sans Arabic / Ethiopic (feature 017) : glyphes absents de Source Sans 3
+     et de Young Serif (arabe, amharique), téléchargées seulement si une page
+     affiche ces écritures (`unicode-range` de Google Fonts). */
+  --font-af: "Source Sans 3", "Noto Sans Arabic", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
   /* Univers des activités, direction « Carnet de route » (DESIGN.md). */
-  --font-af-titre: "Young Serif", Georgia, serif;
-  --font-af-carnet: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-af-titre: "Young Serif", "Noto Sans Arabic", "Noto Sans Ethiopic", Georgia, serif;
+  --font-af-carnet: "Source Sans 3", "Noto Sans Arabic", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
 
   /* Gabarit mesuré dans Figma (artboard 1920). */
   --spacing-af-conteneur: 1443px;
@@ -64,8 +67,8 @@
   --font-sans: ui-sans-serif, system-ui;
   --font-serif: ui-serif, Georgia;
   --font-mono: ui-monospace, SFMono-Regular;
-  --font-display: "Oswald";
-  --font-body: "Open Sans";
+  --font-display: "Oswald", "Noto Sans Arabic", "Noto Sans Ethiopic";
+  --font-body: "Open Sans", "Noto Sans Arabic", "Noto Sans Ethiopic";
   --font-cursive: cursive;
 
   /* ===== Spacing custom ===== */

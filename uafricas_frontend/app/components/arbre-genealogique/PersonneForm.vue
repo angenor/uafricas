@@ -17,6 +17,8 @@ const emit = defineEmits<{
   annuler: []
 }>()
 
+const { t } = useI18n()
+
 // ─── État du formulaire ───────────────────────────────────────────────────
 
 const nom = ref(props.modelValue?.nom ?? '')
@@ -36,12 +38,12 @@ function valider(): boolean {
   erreurs.value = {}
 
   if (!nom.value.trim()) {
-    erreurs.value.nom = 'Le nom est obligatoire'
+    erreurs.value.nom = t('arbre.formulaire.nom_obligatoire')
   }
 
   const na = naissanceAnnee.value ? parseInt(naissanceAnnee.value) : undefined
   if (na && (na < 1 || na > new Date().getFullYear())) {
-    erreurs.value.naissanceAnnee = 'Année invalide'
+    erreurs.value.naissanceAnnee = t('arbre.formulaire.annee_invalide_courte')
   }
 
   return Object.keys(erreurs.value).length === 0
@@ -72,12 +74,12 @@ function soumettre() {
     <!-- Nom -->
     <div>
       <label class="block text-sm font-semibold text-af-corps mb-1">
-        Nom <span class="text-af-faux">*</span>
+        {{ t('arbre.formulaire.nom') }} <span class="text-af-faux">*</span>
       </label>
       <input
         v-model="nom"
         type="text"
-        placeholder="Nom de famille"
+        :placeholder="t('arbre.formulaire.nom_famille')"
         class="w-full px-3 py-2 border rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
         :class="erreurs.nom ? 'border-af-faux' : 'border-af-bordure'"
       />
@@ -86,37 +88,37 @@ function soumettre() {
 
     <!-- Prénoms -->
     <div>
-      <label class="block text-sm font-semibold text-af-corps mb-1">Prénoms</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.prenoms_label') }}</label>
       <input
         v-model="prenoms"
         type="text"
-        placeholder="Prénoms (optionnel)"
+        :placeholder="t('arbre.formulaire.prenoms_optionnel')"
         class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       />
     </div>
 
     <!-- Genre -->
     <div>
-      <label class="block text-sm font-semibold text-af-corps mb-1">Genre</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.genre') }}</label>
       <select
         v-model="genre"
         class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre bg-af-surface focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       >
-        <option value="">Non précisé</option>
-        <option value="masculin">Masculin</option>
-        <option value="feminin">Féminin</option>
-        <option value="autre">Autre</option>
-        <option value="non_precise">Ne souhaite pas préciser</option>
+        <option value="">{{ t('arbre.genre.non_precise') }}</option>
+        <option value="masculin">{{ t('arbre.genre.masculin') }}</option>
+        <option value="feminin">{{ t('arbre.genre.feminin') }}</option>
+        <option value="autre">{{ t('arbre.genre.autre') }}</option>
+        <option value="non_precise">{{ t('arbre.genre.ne_souhaite_pas') }}</option>
       </select>
     </div>
 
     <!-- Année de naissance -->
     <div>
-      <label class="block text-sm font-semibold text-af-corps mb-1">Année de naissance</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.annee_naissance') }}</label>
       <input
         v-model="naissanceAnnee"
         type="number"
-        placeholder="ex : 1920"
+        :placeholder="t('arbre.formulaire.annee_exemple')"
         min="1"
         max="9999"
         class="w-full px-3 py-2 border rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
@@ -127,18 +129,18 @@ function soumettre() {
 
     <!-- Lieu de naissance -->
     <div>
-      <label class="block text-sm font-semibold text-af-corps mb-1">Lieu de naissance</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.lieu_naissance') }}</label>
       <input
         v-model="naissanceLieu"
         type="text"
-        placeholder="ex : Dakar, Sénégal"
+        :placeholder="t('arbre.formulaire.lieu_exemple')"
         class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       />
     </div>
 
     <!-- Statut vital -->
     <div>
-      <label class="block text-sm font-semibold text-af-corps mb-2">Statut</label>
+      <label class="block text-sm font-semibold text-af-corps mb-2">{{ t('arbre.formulaire.statut') }}</label>
       <div class="flex gap-4">
         <label class="flex items-center gap-2 cursor-pointer">
           <input
@@ -147,7 +149,7 @@ function soumettre() {
             :value="false"
             class="h-4 w-4 appearance-none rounded-full border-2 border-af-atone checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
           />
-          <span class="text-sm text-af-corps">En vie</span>
+          <span class="text-sm text-af-corps">{{ t('arbre.formulaire.en_vie') }}</span>
         </label>
         <label class="flex items-center gap-2 cursor-pointer">
           <input
@@ -156,7 +158,7 @@ function soumettre() {
             :value="true"
             class="h-4 w-4 appearance-none rounded-full border-2 border-af-atone checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
           />
-          <span class="text-sm text-af-corps">Décédé(e)</span>
+          <span class="text-sm text-af-corps">{{ t('arbre.formulaire.decede') }}</span>
         </label>
       </div>
     </div>
@@ -168,15 +170,15 @@ function soumettre() {
         :disabled="loading"
         class="flex-1 py-2.5 bg-custom-chocolat text-white font-semibold rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <span v-if="loading">Enregistrement…</span>
-        <span v-else>{{ modeEdition ? 'Enregistrer les modifications' : 'Ajouter la personne' }}</span>
+        <span v-if="loading">{{ t('commun.etats.enregistrement') }}</span>
+        <span v-else>{{ modeEdition ? t('arbre.formulaire.enregistrer_modifications') : t('arbre.formulaire.ajouter_personne') }}</span>
       </button>
       <button
         type="button"
         class="px-4 py-2.5 border border-af-bordure text-af-corps font-semibold rounded-lg hover:bg-af-fond transition-colors"
         @click="emit('annuler')"
       >
-        Annuler
+        {{ t('commun.actions.annuler') }}
       </button>
     </div>
   </form>

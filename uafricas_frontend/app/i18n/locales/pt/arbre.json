@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Mesma pessoa",
+    "pere": "Pai de {nom}",
+    "mere": "Mãe de {nom}",
+    "enfant": "Filho(a) de {nom}",
+    "grand_pere": "Avô de {nom}",
+    "grand_mere": "Avó de {nom}",
+    "petit_enfant": "Neto(a) de {nom}",
+    "arriere_grand_pere": "Bisavô de {nom}",
+    "arriere_grand_mere": "Bisavó de {nom}",
+    "arriere_petit_enfant": "Bisneto(a) de {nom}",
+    "frere": "Irmão de {nom}",
+    "soeur": "Irmã de {nom}",
+    "oncle": "Tio de {nom}",
+    "tante": "Tia de {nom}",
+    "neveu": "Sobrinho de {nom}",
+    "niece": "Sobrinha de {nom}",
+    "grand_oncle": "Tio-avô de {nom}",
+    "grand_tante": "Tia-avó de {nom}",
+    "petit_neveu": "Sobrinho(a)-neto(a) de {nom}",
+    "cousin": "Primo de {nom}",
+    "cousine": "Prima de {nom}",
+    "cousin_degre": "Primo em {degre}.º grau de {nom}",
+    "cousine_degre": "Prima em {degre}.º grau de {nom}",
+    "ancetre": "Antepassado de {nom} ({n} gerações)",
+    "descendant": "Descendente de {nom} ({n} gerações)"
+  },
+  "incompletude": {
+    "parents_manquants": "Pais em falta",
+    "parent_manquant": "Progenitor em falta",
+    "mere_manquante": "Mãe em falta",
+    "pere_manquant": "Pai em falta"
+  },
+  "assistant": {
+    "vous": "você",
+    "cette_personne": "esta pessoa",
+    "non_passer": "Não, passar",
+    "je_ne_sais_pas": "Não sei",
+    "a_rejoint": "{nom} juntou-se à árvore.",
+    "idle": "Muito bem. Clique numa pessoa da árvore para a enriquecer.",
+    "fin": "Parabéns, a sua árvore está a ganhar forma! 🌳 Agora pode enriquecê-la livremente clicando diretamente nas pessoas da árvore.",
+    "phases": {
+      "moi": "Sobre si",
+      "parents": "Os seus pais",
+      "ascendants": "Os seus antepassados",
+      "enfants": "Os seus filhos",
+      "descendants": "Os seus netos",
+      "fin": "Concluído"
+    },
+    "menu": {
+      "parent": "Um progenitor",
+      "enfant": "Um filho",
+      "conjoint": "Um(a) cônjuge",
+      "fin": "Não, é tudo"
+    },
+    "actions": {
+      "parent": "Adicionar um progenitor",
+      "enfant": "Adicionar um filho",
+      "conjoint": "Adicionar um(a) cônjuge"
+    },
+    "questions": {
+      "moi": "Olá! Vamos construir a sua árvore juntos. Para começar, fale-nos de si: qual é o seu nome?",
+      "pere": "Quem é o pai de {nom}?",
+      "mere": "E quem é a mãe de {nom}?",
+      "asc_gate": "Deseja indicar os pais de {nom}?",
+      "gp_pere": "Quem é o pai de {nom}?",
+      "gp_mere": "E a mãe de {nom}?",
+      "enfants_gate": "Tem filhos, {nom}?",
+      "premier_enfant": "Fale-nos do seu primeiro filho.",
+      "cet_enfant": "Fale-nos deste filho.",
+      "enfants_encore": "Tem outro filho?",
+      "desc_gate": "{nom} tem filhos?",
+      "enfant_de": "Fale-nos de um filho de {nom}.",
+      "desc_encore": "{nom} tem outro filho?",
+      "ctx_menu": "O que deseja adicionar a {nom}?",
+      "ctx_parent": "Quem é o progenitor de {nom}?",
+      "ctx_conjoint": "Quem é o/a cônjuge de {nom}?",
+      "ctx_encore": "Deseja adicionar mais alguma coisa a {nom}?"
+    },
+    "erreurs": {
+      "boucle": "Esta ligação criaria um ciclo na árvore (uma pessoa não pode ser o seu próprio antepassado).",
+      "lien_existant": "Já existe uma ligação deste tipo entre estas duas pessoas.",
+      "creation_lien": "Erro ao criar a ligação.",
+      "creation_personne": "Erro ao criar a pessoa.",
+      "connexion": "Ligação perdida. Tente novamente."
+    },
+    "titre": "Assistente da árvore",
+    "recommencer": "Recomeçar",
+    "confirmer_recommencer": "Recomeçar a conversa? As pessoas já adicionadas permanecerão na árvore.",
+    "invite_clic": "Clique numa pessoa da árvore para a enriquecer.",
+    "voir_mon_arbre": "Ver a minha árvore"
+  },
+  "genre": {
+    "homme": "Homem",
+    "femme": "Mulher",
+    "autre": "Outro",
+    "non_precise": "Não indicado",
+    "masculin": "Masculino",
+    "feminin": "Feminino",
+    "ne_souhaite_pas": "Prefiro não indicar"
+  },
+  "formulaire": {
+    "nom_obligatoire": "O apelido é obrigatório.",
+    "annee_invalide": "Ano de nascimento inválido.",
+    "prenoms": "Nome(s) próprio(s)",
+    "nom_requis": "Apelido *",
+    "annee_naiss_courte": "Ano nasc.",
+    "lieu_naiss_courte": "Local nasc.",
+    "personne_decedee": "Pessoa falecida",
+    "annee_invalide_courte": "Ano inválido",
+    "nom": "Apelido",
+    "nom_famille": "Apelido de família",
+    "prenoms_label": "Nomes próprios",
+    "prenoms_optionnel": "Nomes próprios (opcional)",
+    "genre": "Género",
+    "annee_naissance": "Ano de nascimento",
+    "annee_exemple": "ex.: 1920",
+    "lieu_naissance": "Local de nascimento",
+    "lieu_exemple": "ex.: Dacar, Senegal",
+    "statut": "Estado",
+    "en_vie": "Vivo(a)",
+    "decede": "Falecido(a)",
+    "enregistrer_modifications": "Guardar as alterações",
+    "ajouter_personne": "Adicionar a pessoa"
+  },
+  "lecture_seule": {
+    "bandeau": "Árvore de {nom}, só de leitura"
+  },
+  "permission": {
+    "edition": "Edição",
+    "lecture_seule": "Só de leitura"
+  },
+  "invitation": {
+    "invite": "{nom} convida-o a colaborar",
+    "permission": "Permissão: {permission}",
+    "accepter": "Aceitar",
+    "refuser": "Recusar"
+  },
+  "personne": {
+    "ne_en": "nascido(a) em {annee}",
+    "decede_en": "falecido(a) em {annee}",
+    "ne_abrege": "n. {annee}"
+  },
+  "modes": {
+    "complet": "Vista completa",
+    "ascendant": "Antepassados",
+    "descendant": "Descendentes"
+  },
+  "barre_outils": {
+    "branches_a_completer": "ramo a completar | ramo a completar | ramos a completar"
+  },
+  "decouverte": {
+    "sous_titre": "Construir, preservar e transmitir a sua herança familiar",
+    "intro": "A história das nossas famílias perde-se por vezes com o tempo, as distâncias e as migrações. {marque} ajuda-o a reconstituir a sua árvore genealógica africana ou afrodescendente, a {memoire} e a transmitir a sua herança às gerações futuras, juntos, em família.",
+    "intro_memoire": "preservar a memória dos seus",
+    "ce_que_vous_pouvez": "O que pode fazer",
+    "outils": "As ferramentas à sua disposição",
+    "objectif_titre": "O nosso objetivo",
+    "objectif": "Preservar a memória das famílias africanas e afrodescendentes, reconectar as linhagens dispersas pela história e pelas migrações, e reforçar os laços entre as gerações.",
+    "fonctions": {
+      "construire_titre": "Construa a sua árvore",
+      "construire_texte": "Construa a sua árvore genealógica em família e ligue as gerações, de mãos dadas.",
+      "photos_titre": "Adicione fotos",
+      "photos_texte": "Dê um rosto aos seus anexando uma foto a cada membro da árvore.",
+      "correspondances_titre": "Encontre as suas correspondências",
+      "correspondances_texte": "Descubra outros membros cuja árvore se cruza com a sua e confirmem juntos as vossas correspondências."
+    },
+    "outils_liste": {
+      "interactif": "Árvore interativa",
+      "photos": "Fotos",
+      "validation": "Validação colaborativa"
+    },
+    "ce_que_vous_pouvez_y": "O que pode fazer aqui",
+    "compris": "Compreendi"
+  },
+  "mon_arbre": "A minha árvore",
+  "votre_arbre": "A sua árvore",
+  "autre_arbre": "Outra árvore",
+  "suggestion": {
+    "rejeter": "Rejeitar",
+    "attente_autre": "A aguardar a confirmação do outro membro",
+    "criteres": {
+      "nom_identique": "Apelido idêntico",
+      "nom_similaire": "Apelido semelhante",
+      "meme_lieu": "Mesmo local",
+      "lieu_proche": "Local próximo",
+      "dates_compatibles": "Datas compatíveis",
+      "meme_genre": "Mesmo género"
+    },
+    "statuts": {
+      "en_attente": "Pendente",
+      "confirmee_de_mon_cote": "Confirmado da sua parte",
+      "confirmee": "Confirmada mutuamente",
+      "rejetee": "Rejeitada"
+    }
+  },
+  "lien": {
+    "pere": "Pai",
+    "mere": "Mãe",
+    "parent": "Progenitor",
+    "parent_non_precise": "Progenitor (não indicado)",
+    "conjoint": "Cônjuge",
+    "parent_generique": "Progenitor (genérico)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Selecione uma pessoa",
+    "choisir_type": "Escolha um tipo de ligação",
+    "relier_avec": "Ligar a",
+    "rechercher_personne": "Procurar uma pessoa…",
+    "chargement_personnes": "A carregar as pessoas…",
+    "aucune_personne": "Nenhuma pessoa encontrada",
+    "type_lien": "Tipo de ligação",
+    "creation": "A criar…",
+    "creer_lien": "Criar a ligação"
+  },
+  "date_inconnue": "Desconhecida",
+  "panneau": {
+    "ajouter_parent_de": "Adicionar um progenitor de {nom}",
+    "ajouter_enfant_de": "Adicionar um filho de {nom}",
+    "ajouter_conjoint_de": "Adicionar um(a) cônjuge de {nom}",
+    "modifier_nom": "Editar {nom}",
+    "fiche_personne": "Ficha da pessoa",
+    "nb_parents": "nenhum progenitor | {n} progenitor | {n} progenitores",
+    "nb_enfants": "nenhum filho | {n} filho | {n} filhos",
+    "nb_conjoints": "nenhum cônjuge | {n} cônjuge | {n} cônjuges",
+    "voir_detail": "Ver o detalhe completo",
+    "actions": "Ações",
+    "supprimer_question": "Eliminar {nom}?",
+    "personne_retiree": "Esta pessoa será retirada da árvore.",
+    "liens_supprimes": "nenhuma ligação familiar será eliminada. | {n} ligação familiar será eliminada. | {n} ligações familiares serão eliminadas.",
+    "suppression": "A eliminar..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} é o seu pai",
+    "est_sa_mere": "{nom} é a sua mãe",
+    "est_son_parent": "{nom} é o seu progenitor",
+    "non_renseigne": "Não indicado",
+    "non_renseignee": "Não indicada",
+    "personne_ajoutee": "Pessoa adicionada!",
+    "ajoute_a_arbre": "{nom} foi adicionado(a) à sua árvore genealógica.",
+    "etape": "Passo {n} / {total}",
+    "optionnel": "(opcional)",
+    "quel_lien": "Que ligação?",
+    "passer": "Passar",
+    "prefere_classique": "Prefere um formulário clássico?",
+    "formulaire_rapide": "Formulário rápido",
+    "accroche": {
+      "ajout_parent": "Vamos adicionar um progenitor a {nom}",
+      "ajout_enfant": "Vamos adicionar um filho a {nom}",
+      "nom": "Como se chama este membro da sua família?",
+      "prenom_nom": "Magnífico! E qual é o nome próprio de {nom}?",
+      "prenom": "E qual é o seu nome próprio?",
+      "genre_nom": "Para conhecer melhor {nom}…",
+      "genre": "Para o/a conhecer melhor…",
+      "vivant_nom": "{nom} ainda está entre nós?",
+      "vivant": "Esta pessoa ainda está entre nós?",
+      "naissance_decede_nom": "Sabe quando {nom} nasceu?",
+      "naissance_decede": "Sabe quando esta pessoa nasceu?",
+      "naissance_nom": "Sabe quando {nom} nasceu?",
+      "naissance": "Sabe quando esta pessoa nasceu?",
+      "lieu_nom": "E onde nasceu {nom}?",
+      "lieu": "E onde nasceu?",
+      "recap_nom": "Eis o retrato de {nom}!",
+      "recap": "Eis o resumo!"
+    },
+    "transitions": {
+      "merci_souvenir": "Obrigado por esta recordação",
+      "honorons": "Honremos a sua memória",
+      "continuons": "Continuemos…",
+      "parfait": "Perfeito!",
+      "tres_bien": "Muito bem!",
+      "presque": "Quase concluído!",
+      "encore_un_peu": "Só mais um pouco…",
+      "bientot_fini": "Está quase!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: A minha árvore genealógica | AfricanS",
+    "pagination": "{debut}–{fin} de {total}",
+    "aide": "O que é o Rootstree?",
+    "ajouter_personne": "Adicionar uma pessoa",
+    "personnes_enregistrees": "nenhuma pessoa registada | {n} pessoa registada | {n} pessoas registadas",
+    "rechercher_personne": "Procurar uma pessoa",
+    "rechercher_placeholder": "Procurar por apelido ou nome próprio…",
+    "arbre_vide": "A sua árvore está vazia",
+    "arbre_vide_texte": "Adicione a sua primeira pessoa para começar a construir a sua árvore genealógica.",
+    "ajouter_premiere": "Adicionar a minha primeira pessoa",
+    "mon_espace": "O meu espaço",
+    "decouvertes": "Descobertas",
+    "nouvelle_personne": "Nova pessoa"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Erro ao carregar as descobertas",
+    "erreur_confirmation": "Erro ao confirmar",
+    "erreur_rejet": "Erro ao rejeitar",
+    "titre": "As minhas Descobertas",
+    "description": "Explore as correspondências detetadas entre a sua árvore e as de outros membros da comunidade.",
+    "vide_titre": "Nenhuma correspondência por agora",
+    "vide_texte": "Enriqueça a sua árvore genealógica com mais pessoas, apelidos e locais para aumentar as suas hipóteses de descobrir laços familiares.",
+    "enrichir": "Enriquecer a minha árvore",
+    "nouvelles": "Novas sugestões",
+    "en_attente_autre": "A aguardar o outro membro",
+    "confirmees": "Correspondências confirmadas",
+    "confirmee": "Confirmada",
+    "voir_dans_arbre": "Ver na árvore"
+  },
+  "fiche": {
+    "sous_titre": "Ficha de uma pessoa da sua árvore",
+    "fiche": "Ficha",
+    "introuvable": "Pessoa não encontrada",
+    "introuvable_texte": "Esta ficha não existe ou não faz parte da sua árvore.",
+    "retour_arbre": "Voltar à árvore",
+    "naissance": "Nascimento",
+    "deces": "Falecimento",
+    "confirmer_suppression": "Confirmar a eliminação de {nom}?",
+    "suppression_texte": "Esta ação eliminará a pessoa da sua árvore e todas as ligações familiares associadas.",
+    "suppression_en_cours": "A eliminar…",
+    "supprimer_definitivement": "Eliminar definitivamente",
+    "ajouter_lien": "Adicionar uma ligação familiar",
+    "nouveau_lien": "Nova ligação familiar",
+    "cette_fiche": "Esta ficha",
+    "visualisation": "Visualização",
+    "toutes_personnes": "Todas as pessoas",
+    "parents": "Pais",
+    "enfants": "Filhos",
+    "conjoints": "Cônjuges",
+    "enfant": "Filho(a)",
+    "aucun_parent": "Nenhum progenitor registado",
+    "aucun_enfant": "Nenhum filho registado",
+    "aucun_conjoint": "Nenhum cônjuge registado"
+  },
+  "visualisation": {
+    "erreur_chargement": "Erro ao carregar a árvore",
+    "erreur_creation": "Erro ao criar",
+    "erreur_modification": "Erro ao editar",
+    "erreur_suppression": "Erro ao eliminar",
+    "chargement": "A carregar a árvore...",
+    "vide_texte": "Deixe-se guiar pelo assistente para a construir passo a passo.",
+    "construire_assistant": "Construir a minha árvore com o assistente",
+    "assistant": "Assistente"
+  }
+}

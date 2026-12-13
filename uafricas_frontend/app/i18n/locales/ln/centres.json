@@ -1,0 +1,146 @@
+{
+  "liste": {
+    "titre_page": "Africa-culture : bandako ya bonkoko ya Afrika mpe ya bana ya Afrika · AfricanS",
+    "meta_description": "Boyeba bandako ya bonkoko ya Afrika mpe ya bana ya Afrika na mokili mobimba. Makita, maponi ya misala mpe misala ya bonkoko.",
+    "aide": "Africa-culture ezali nini ?",
+    "intro": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika (CCAD) etombolaka mibeko mpe mimeseno ya malamu oyo bato nyonso ya Afrika to oyo bauti na Afrika bakabolaka. Ezwaka bamonisi, mabina mpe bokutani kati na mimeseno, na Afrika lokola libanda na yango.",
+    "erreur_chargement": "Bandako ya bonkoko ekoki koya te",
+    "aucune_correspondance": "Ndako moko te ekokani na boluki na bino",
+    "aucun_centre": "Ndako ya bonkoko moko te mpo na sikawa",
+    "effacer_recherche": "Kopangusa boluki",
+    "recherche_placeholder": "Ndako, engumba…",
+    "statistiques": "Mitango",
+    "stat_centres": "Bandako",
+    "stat_internationaux": "Ya mokili mobimba",
+    "stat_programmations": "Maponi ya misala"
+  },
+  "familles": {
+    "locaux": "Bandako ya bonkoko ya esika"
+  },
+  "erreurs": {
+    "chargement_centres": "Libunga ntango ya koyeisa bandako ya bonkoko",
+    "centre_introuvable": "Ndako ya bonkoko emonani te",
+    "programmation_introuvable": "Eponi ya misala emonani te",
+    "inscription": "Libunga ntango ya komikomisa",
+    "desinscription": "Libunga ntango ya kolongola bomikomisi",
+    "reseau": "Libunga ya rezo"
+  },
+  "modes": {
+    "presentiel": "Bomonisi na esika yango",
+    "en_ligne": "Na internet",
+    "hybride": "Ndenge mibale"
+  },
+  "decouverte": {
+    "sous_titre": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika",
+    "intro": "{centres} (CCAD) etombolaka mibeko mpe mimeseno ya malamu oyo bato nyonso ya Afrika to oyo bauti na Afrika bakabolaka. Etiamaka na botambwisi ya AfricanS engebene na litomba mpe bato oyo batalelami, ezali {partout}, mpe esalaka misala na yango na internet lokola na esika yango.",
+    "intro_centres": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika",
+    "intro_partout": "na Afrika lokola libanda na yango",
+    "ce_qu_un_centre_porte": "Oyo ndako ememaka",
+    "deux_familles": "Mabota mibale ya bandako",
+    "objectif_titre": "Mokano na biso",
+    "objectif_texte": "Kongengisa bonkoko ya Afrika mpe ya bana ya Afrika, kotombola boyokani kati na masanga, mpe koteya mabota oyo ekoya nkota mpe mimeseno ya malamu oyo euti na kontina.",
+    "rayonnement_titre": "Bongengisi ya bonkoko",
+    "rayonnement_texte": "Koyebisa bonkoko ya Afrika mpe ya bana ya Afrika na esika ndako etiami.",
+    "reseautage_titre": "Boyokani na bato",
+    "reseautage_texte": "Kokangisa masanga kati na bituka mpe kati na mabota ya bikolo.",
+    "alliances_titre": "Boyokani kati na mabota",
+    "alliances_texte": "Kotombola boyokani oyo ekangisaka bato, na esika ya oyo ekabolaka bango.",
+    "artistes_titre": "Kotombola ba artiste",
+    "artistes_texte": "Kolakisa ba artiste oyo bamemi bonkoko oyo ndako etaleli.",
+    "langues_titre": "Koteya nkota",
+    "langues_texte": "Kolendisa mayele ya bana mpe ya bakolo na nkota ya Afrika mpe ya bana ya Afrika.",
+    "pratiques_titre": "Mimeseno ya malamu",
+    "pratiques_texte": "Kotombola mimeseno oyo euti na Afrika na makambo ya mokili mobimba : bozingeli, boyangeli, boyekoli."
+  },
+  "notifications": {
+    "titre": "Komikomisa mpo na mayebisi",
+    "prioritaires": "Kozwa mayebisi ya ntina mingi",
+    "toutes": "Kozwa mayebisi nyonso"
+  },
+  "creer_programmation": {
+    "titre": "Kobakisa eponi ya misala",
+    "selectionner_type": "Kopona ndenge",
+    "erreur_obligatoires": "Bokokisa bisika nyonso oyo esengeli",
+    "titre_placeholder": "Motó ya eponi ya misala *",
+    "adresse_placeholder": "Adrɛsi *",
+    "url_couverture": "URL ya elili ya libanda (ezali na bopusi te)",
+    "type": "Ndenge :",
+    "date_debut": "Dati mpe ngonga ya ebandeli *",
+    "date_fin": "Dati mpe ngonga ya suka *",
+    "soumettre": "Kotinda"
+  },
+  "carousel": {
+    "alt": "Bonkoko ya Afrika"
+  },
+  "carte": {
+    "decouvrir": "Koyeba"
+  },
+  "hero": {
+    "titre": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika",
+    "total": "Nyonso : {n}",
+    "intro": "Bandako ya bonkoko ya Afrika mpe ya bana ya Afrika (CCAD) ezali likambo ya sika ya Africans mpo na kotombola mibeko mpe mimeseno ya malamu oyo bato nyonso ya Afrika to oyo bauti na Afrika bakabolaka. Bandako yango etiamaka na botambwisi ya Africans na kotalaka litomba mpe bato oyo batalelami. Yango wana ekoki kotiama na bituka ya Afrika lokola na bituka libanda ya Afrika. Bandako ya bonkoko esalaka misala oyo na internet to na esika yango :",
+    "activite_rayonnement": "Bongengisi ya bonkoko ya Afrika mpe ya bana ya Afrika",
+    "activite_reseautage": "Boyokani na bato kati na etuka, kati na mabota, mpe bongo na bongo",
+    "activite_alliances": "Botomboli ya boyokani kati na mabota",
+    "activite_artistes": "Botomboli ya ba artiste oyo balakisaka bonkoko oyo etalelami",
+    "activite_langues": "Bolendisi ya mayele ya bana to ya bakolo na nkota ya Afrika to ya bana ya Afrika",
+    "activite_pratiques": "Botomboli ya mimeseno ya malamu oyo euti na Afrika na makambo ya mokili mobimba (bozingeli, boyangeli, boyekoli, mpe bongo na bongo)."
+  },
+  "inscription": {
+    "titre": "Komikomisa na eponi ya misala",
+    "erreur_nom_prenom": "Kombo mpe kombo ya batisimo esengeli.",
+    "erreur_champs": "Bokoma etuka, esika bofandi mpe titre.",
+    "nom": "Kombo",
+    "prenom": "Kombo ya batisimo",
+    "selectionnez_territoire": "Bopona etuka",
+    "lieu_residence": "Esika ya bofandi",
+    "lieu_residence_placeholder": "Engumba, kartie…",
+    "titre_placeholder": "Mosala, mosala ya mayele, titre…",
+    "confirmer": "Kondima bomikomisi"
+  },
+  "detail": {
+    "equipe": "Ekipi",
+    "a_venir": "{compte} likita ekoya | {compte} makita ekoya",
+    "titre_page": "{nom} : Africa-culture · AfricanS",
+    "titre_page_defaut": "Ndako ya bonkoko : Africa-culture · AfricanS",
+    "meta_description": "{nom} : likita moko te ebongisami. | {nom} : {n} likita ebongisami. | {nom} : {n} makita ebongisami.",
+    "meta_description_defaut": "Ndako ya bonkoko ya Afrika mpe ya bana ya Afrika",
+    "centre_culturel": "Ndako ya bonkoko",
+    "centre": "Ndako",
+    "s_inscrire_centre": "Komikomisa na ndako oyo",
+    "introuvable": "Ndako emonani te",
+    "retour_liste": "Kozonga na liste",
+    "inscription_fermee": "Bomikomisi na ndako efungwami naino te.",
+    "inscription_fermee_texte": "Maponi na bino ebombami te. Na ntango oyo, bokoki komikomisa na eponi moko moko ya misala na lokasa na yango.",
+    "programmation": "Maponi ya misala",
+    "aucune_programmation": "Eponi ya misala moko te mpo na sikawa",
+    "localisation": "Esika",
+    "adresse_non_renseignee": "Adrɛsi epesami te",
+    "voir_carte": "Komona na karti"
+  },
+  "programmation": {
+    "lieu_non_precise": "Esika elimbolami te",
+    "introuvable": "Eponi ya misala emonani te",
+    "introuvable_texte": "Eponi ya misala oyo ezali te to elongolami.",
+    "retour_centre": "Kozonga na ndako",
+    "infos_pratiques": "Makambo ya kosalela",
+    "dates": "Ba dati",
+    "horaire": "Ngonga",
+    "type": "Ndenge",
+    "lien_participation": "Lien ya kosangana",
+    "tous_centres": "Bandako nyonso",
+    "inscription": "Bomikomisi",
+    "places_restantes": "{nombre} esika etikali na {total} | {nombre} esika etikali na {total} | {nombre} bisika etikali na {total}",
+    "annuler_inscription": "Kotika bomikomisi na ngai",
+    "complet": "Etondi",
+    "connectez_vous": "Bokota mpo na komikomisa na eponi ya misala oyo.",
+    "le_centre": "Ndako",
+    "voir_programmation": "Komona maponi na yango ya misala",
+    "inscription_annulee": "Bomikomisi na bino etikami.",
+    "inscription_confirmee": "Bomikomisi endimami. Tokomonana !",
+    "inscription_impossible": "Bomikomisi ekoki te (eponi ya misala etondi to libunga).",
+    "titre_page": "{titre} – AfricanS",
+    "titre_page_defaut": "Eponi ya misala – AfricanS",
+    "meta_description_defaut": "Makambo ya sikisiki ya eponi ya misala ya bonkoko"
+  }
+}

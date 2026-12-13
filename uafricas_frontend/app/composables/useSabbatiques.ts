@@ -130,51 +130,51 @@ export interface SabbatiqueFiltres {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const TYPES_PROGRAMME: { value: 'tous' | TypeProgramme; label: string }[] = [
-  { value: 'tous', label: 'Tous les programmes' },
-  { value: 'interafricain', label: 'Interafricain' },
-  { value: 'hors_afrique', label: 'Hors Afrique vers Afrique' },
+export const TYPES_PROGRAMME: { value: 'tous' | TypeProgramme; label: string; cle: string }[] = [
+  { value: 'tous', label: 'Tous les programmes', cle: 'sabbatique.types_programme.tous' },
+  { value: 'interafricain', label: 'Interafricain', cle: 'sabbatique.types_programme.interafricain' },
+  { value: 'hors_afrique', label: 'Hors Afrique vers Afrique', cle: 'sabbatique.types_programme.hors_afrique' },
 ]
 
-export const DOMAINES: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les domaines' },
-  { value: 'education', label: 'Éducation' },
-  { value: 'infrastructure', label: 'Infrastructure' },
-  { value: 'sante', label: 'Santé' },
-  { value: 'eau', label: 'Eau' },
-  { value: 'developpement-localites', label: 'Développement des localités' },
-  { value: 'agriculture', label: 'Agriculture' },
-  { value: 'energie', label: 'Énergie' },
-  { value: 'technologie-innovation', label: 'Technologie & Innovation' },
+export const DOMAINES: { value: string; label: string; cle: string }[] = [
+  { value: '', label: 'Tous les domaines', cle: 'sabbatique.domaines.tous' },
+  { value: 'education', label: 'Éducation', cle: 'sabbatique.domaines.education' },
+  { value: 'infrastructure', label: 'Infrastructure', cle: 'sabbatique.domaines.infrastructure' },
+  { value: 'sante', label: 'Santé', cle: 'sabbatique.domaines.sante' },
+  { value: 'eau', label: 'Eau', cle: 'sabbatique.domaines.eau' },
+  { value: 'developpement-localites', label: 'Développement des localités', cle: 'sabbatique.domaines.developpement_localites' },
+  { value: 'agriculture', label: 'Agriculture', cle: 'sabbatique.domaines.agriculture' },
+  { value: 'energie', label: 'Énergie', cle: 'sabbatique.domaines.energie' },
+  { value: 'technologie-innovation', label: 'Technologie & Innovation', cle: 'sabbatique.domaines.technologie_innovation' },
 ]
 
 // Durée du programme : minimum 2 semaines, maximum 12 mois (1 an)
-export const DUREES: { value: string; label: string }[] = [
-  { value: '2_semaines', label: '2 semaines' },
-  { value: '3_semaines', label: '3 semaines' },
-  { value: '6_semaines', label: '6 semaines' },
-  { value: '1_mois', label: '1 mois' },
-  { value: '2_mois', label: '2 mois' },
-  { value: '3_mois', label: '3 mois' },
-  { value: '6_mois', label: '6 mois' },
-  { value: '1_an', label: '12 mois (1 an)' },
+export const DUREES: { value: string; label: string; cle: string }[] = [
+  { value: '2_semaines', label: '2 semaines', cle: 'sabbatique.durees.semaines_2' },
+  { value: '3_semaines', label: '3 semaines', cle: 'sabbatique.durees.semaines_3' },
+  { value: '6_semaines', label: '6 semaines', cle: 'sabbatique.durees.semaines_6' },
+  { value: '1_mois', label: '1 mois', cle: 'sabbatique.durees.mois_1' },
+  { value: '2_mois', label: '2 mois', cle: 'sabbatique.durees.mois_2' },
+  { value: '3_mois', label: '3 mois', cle: 'sabbatique.durees.mois_3' },
+  { value: '6_mois', label: '6 mois', cle: 'sabbatique.durees.mois_6' },
+  { value: '1_an', label: '12 mois (1 an)', cle: 'sabbatique.durees.an_1' },
 ]
 
 // Types d'organisation soumettante (proposition d'un échange)
 export type TypeOrganisation = 'association' | 'entreprise' | 'service_public'
 
-export const TYPES_ORGANISATION: { value: TypeOrganisation; label: string; icon: string }[] = [
-  { value: 'association', label: 'Association', icon: 'handshake' },
-  { value: 'entreprise', label: 'Entreprise', icon: 'building' },
-  { value: 'service_public', label: 'Service public', icon: 'landmark' },
+export const TYPES_ORGANISATION: { value: TypeOrganisation; label: string; cle: string; icon: string }[] = [
+  { value: 'association', label: 'Association', cle: 'sabbatique.types_organisation.association', icon: 'handshake' },
+  { value: 'entreprise', label: 'Entreprise', cle: 'sabbatique.types_organisation.entreprise', icon: 'building' },
+  { value: 'service_public', label: 'Service public', cle: 'sabbatique.types_organisation.service_public', icon: 'landmark' },
 ]
 
 // Statut d'emploi requis pour candidater (jamais « sans emploi »)
 export type StatutEmploi = 'en_emploi' | 'retraite'
 
-export const STATUTS_EMPLOI: { value: StatutEmploi; label: string }[] = [
-  { value: 'en_emploi', label: 'En emploi' },
-  { value: 'retraite', label: 'Retraité(e)' },
+export const STATUTS_EMPLOI: { value: StatutEmploi; label: string; cle: string }[] = [
+  { value: 'en_emploi', label: 'En emploi', cle: 'sabbatique.statuts_emploi.en_emploi' },
+  { value: 'retraite', label: 'Retraité(e)', cle: 'sabbatique.statuts_emploi.retraite' },
 ]
 
 export const PAYS_AFRICAINS: { value: string; label: string }[] = [
@@ -233,35 +233,15 @@ export const PAYS_HORS_AFRIQUE: { value: string; label: string }[] = [
   { value: 'Turquie', label: 'Turquie' },
 ]
 
-export const PRISES_EN_CHARGE: { value: string; label: string }[] = [
-  { value: 'billet_avion', label: 'Billet d\'avion' },
-  { value: 'hebergement', label: 'Hébergement' },
-  { value: 'frais_subsistance', label: 'Frais de subsistance' },
+export const PRISES_EN_CHARGE: { value: string; label: string; cle: string }[] = [
+  { value: 'billet_avion', label: 'Billet d\'avion', cle: 'sabbatique.prises_en_charge.billet_avion' },
+  { value: 'hebergement', label: 'Hébergement', cle: 'sabbatique.prises_en_charge.hebergement' },
+  { value: 'frais_subsistance', label: 'Frais de subsistance', cle: 'sabbatique.prises_en_charge.frais_subsistance' },
 ]
 
 // ──────────────────────────────────────────────────────────────
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
-
-/** Formater une date YYYY-MM-DD en francais (ex: "15 mars 2026") */
-export const formatDateSabbatique = (dateStr: string): string => {
-  const date = new Date(dateStr + 'T00:00:00')
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Formater une date YYYY-MM-DD en format court (ex: "15 mars 2026") */
-export const formatDateCourte = (dateStr: string): string => {
-  const date = new Date(dateStr + 'T00:00:00')
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
 
 // ──────────────────────────────────────────────────────────────
 // Composable

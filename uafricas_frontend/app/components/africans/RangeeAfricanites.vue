@@ -10,7 +10,7 @@
       <span class="grid size-16 place-items-center rounded-full border-2 border-dashed border-af-chocolat text-af-chocolat transition hover:bg-af-chocolat/[0.07]">
         <font-awesome-icon icon="fa-solid fa-plus" class="text-xl" />
       </span>
-      <span class="truncate text-[12px]/[1.4] text-af-corps">Africanité</span>
+      <span class="truncate text-[12px]/[1.4] text-af-corps">{{ t('coquille.africanites.format') }}</span>
     </button>
 
     <button
@@ -36,7 +36,7 @@
         />
       </span>
       <span class="w-full truncate text-center text-[12px]/[1.4] text-af-corps">
-        {{ groupe.est_moi ? 'Vous' : `${groupe.prenom} ${(groupe.nom ?? '').charAt(0)}.` }}
+        {{ groupe.est_moi ? t('coquille.africanites.vous') : `${groupe.prenom} ${(groupe.nom ?? '').charAt(0)}.` }}
       </span>
     </button>
   </div>
@@ -57,4 +57,5 @@ defineProps<{ groupes: AuteurAfricanitesAPI[] }>()
 defineEmits<{ publier: [], ouvrir: [auteurId: string] }>()
 
 const { resoudreMedia } = useAfricanite()
+const { t } = useI18n()
 </script>

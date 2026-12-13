@@ -1,0 +1,124 @@
+{
+  "page": {
+    "titre_page": "Codimoi - Ndekọ ụkpụrụ | AfricanS",
+    "aide": "Gịnị bụ Codimoi?",
+    "nouvelle_publication": "Mbipụta ọhụrụ",
+    "categorie": "Ụdị",
+    "tous_territoires": "Mpaghara niile",
+    "effacer_filtres": "Hichapụ nhọcha",
+    "publications": "Mbipụta",
+    "erreur_chargement": "Enweghị ike ibu mbipụta ndị a",
+    "voir_plus": "Hụkwuo mbipụta ọzọ",
+    "aucune_correspondance": "Enweghị mbipụta dabara n'ihe ị chọrọ",
+    "aucune_publication": "Enweghị mbipụta ugbu a",
+    "publier_premiere": "Bipụta ụkpụrụ mbụ",
+    "recherche_placeholder": "Ilu, akụkọ, okwu isi…"
+  },
+  "rail": {
+    "statistiques": "Ọnụ ọgụgụ Codimoi",
+    "publications_totales": "Mbipụta niile",
+    "ventilation_note": "Nkewa a gụpụtara site na mbipụta {n} egosiri.",
+    "mes_amis": "Ndị enyi m",
+    "envoyer_message": "Zigara {nom} ozi",
+    "aucun_ami": "Enweghị enyi ugbu a.",
+    "connectez_vous_amis": "Banye ka ị hụ ndị enyi gị.",
+    "posts_populaires": "Mbipụta a ma ama",
+    "aucun_post_populaire": "Enweghị mbipụta a ma ama."
+  },
+  "sidebar": {
+    "aucun_ami": "Enweghị enyi ugbu a",
+    "aucun_post_populaire": "Enweghị mbipụta a ma ama",
+    "total_likes": "Ọnụ ọgụgụ “Ọ masịrị m”",
+    "total_vues": "Ọnụ ọgụgụ nlele"
+  },
+  "stats": {
+    "proverbes": "Ilu & atụ",
+    "citations": "Okwu e hotara",
+    "ressources": "Akụkọ ihe mere eme",
+    "bonnes_pratiques": "Omume ọma",
+    "likes": "Ọ masịrị m"
+  },
+  "toast": {
+    "erreur_commentaire": "Njehie mgbe a na-ebipụta nkọwa",
+    "lien_copie": "E detuola njikọ ahụ.",
+    "publication_creee": "E mepụtala mbipụta.",
+    "erreur_creation": "Njehie mgbe a na-emepụta ya"
+  },
+  "filtres": {
+    "tout": "Niile",
+    "proverbe_adage": "Ilu & Atụ",
+    "citation": "Okwu e hotara",
+    "ressource_historique": "Akụkọ ihe mere eme",
+    "bonne_pratique": "Omume ọma",
+    "recherche_placeholder": "Chọọ ilu, okwu e hotara, onye dere ya…"
+  },
+  "categories": {
+    "proverbe_adage": "Ilu/Atụ",
+    "citation": "Okwu e hotara",
+    "ressource_historique": "Akụkọ ihe mere eme",
+    "bonne_pratique": "Omume ọma"
+  },
+  "erreurs": {
+    "chargement_posts": "Njehie mgbe a na-ebu mbipụta",
+    "post_introuvable": "A hụghị mbipụta ahụ",
+    "creation_post": "Njehie mgbe a na-emepụta mbipụta",
+    "reaction": "Njehie mgbe a na-azaghachi",
+    "chargement_commentaires": "Njehie mgbe a na-ebu nkọwa",
+    "creation_commentaire": "Njehie mgbe a na-emepụta nkọwa",
+    "reseau": "Njehie netwọk"
+  },
+  "publier": {
+    "titre": "Mbipụta ọhụrụ",
+    "sous_titre": "Kesaa ụkpụrụ Afrịka",
+    "selectionnez": "Họrọ…",
+    "groupe_ethnique": "Agbụrụ",
+    "aucun": "Ọ dịghị",
+    "proverbe_citation": "Ilu / Okwu e hotara",
+    "titre_contenu": "Aha ihe ọdịnaya",
+    "proverbe_placeholder": "Dee ilu ma ọ bụ okwu e hotara…",
+    "titre_placeholder": "Aha mbipụta gị…",
+    "auteur_citation": "Onye kwuru okwu a",
+    "auteur_placeholder": "Ọmụmaatụ: Nelson Mandela",
+    "couleur_fond": "Agba azụ",
+    "couleur": "Agba {couleur}",
+    "explication": "Nkọwa / Ọnọdụ",
+    "explication_placeholder": "Kọwaa ihe ụkpụrụ a pụtara ma ọ bụ ọnọdụ ya…",
+    "hashtags": "Hashtag",
+    "hashtags_placeholder": "amamihe, ilu, afrịka",
+    "hashtags_aide": "Jiri kọma kewaa ha.",
+    "publication_en_cours": "Ọ na-ebipụta…",
+    "erreur_obligatoires": "Ụdị, ọdịnaya na mpaghara dị mkpa."
+  },
+  "carte": {
+    "explication": "Nkọwa",
+    "explication_deux_points": "Nkọwa:",
+    "non_specifie": "Akọwaghị ya"
+  },
+  "modale": {
+    "vues_non_comptees": "(a gụghị nlele)",
+    "commentaires": "Nkọwa ({n})",
+    "commentaire_placeholder": "Kesaa echiche gị…",
+    "aucun_commentaire": "Enweghị nkọwa ugbu a.",
+    "premier_commentaire": "Bụrụ onye mbụ kọwara!"
+  },
+  "decouverte": {
+    "titre": "Gịnị bụ Codimoi?",
+    "sous_titre": "Ncheta dijitalụ nke Afrịka na ndị ya bi na mba ọzọ",
+    "intro": "Akụkọ ihe mere eme, ọdịnala na amamihe nke Afrịka na ndị sitere n'Afrịka na-efu mgbe ụfọdụ ka oge na-aga. {marque} bụ ncheta obodo n'ịntanetị ebe onye ọ bụla nwere ike {actions} akụkọ, ilu, ọdịnala na amamihe, ka ihe ọ bụla dị oke ọnụ ghara ịla n'iyi.",
+    "intro_actions": "idekọ, ichekwa na ikesa",
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "recits_titre": "Kesaa akụkọ gị",
+    "recits_texte": "Bipụta akụkọ ihe mere eme, chekwaa akaebe ma dekọọ ọdịnala na omume.",
+    "patrimoine_titre": "Ihe nketa a na-adịghị ahụ anya",
+    "patrimoine_texte": "Ilu, atụ, okwu e hotara na amamihe nna nna anyị ha, a na-asọpụrụ ma na-enyefe ha.",
+    "bibliotheque_titre": "Ọbá akwụkwọ ncheta",
+    "bibliotheque_texte": "Ncheta obodo meghere onye ọ bụla, ahaziri ya n'isiokwu ma dị mfe ịgagharị.",
+    "outils_titre": "Ngwaọrụ dịịrị gị",
+    "outil_bibliotheque": "Ọbá akwụkwọ dijitalụ",
+    "outil_recherche": "Nchọ dị elu",
+    "outil_classement": "Nhazi site n'isiokwu",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ichekwa na ịnyefe ncheta Afrịka, ịgbasa amamihe akụkọ ihe mere eme ma mee ka mmetụta nke ịbụ otu na ịga n'ihu dị n'etiti Afrịka na ndị ya bi na mba ọzọ sie ike, site n'ọgbọ ruo n'ọgbọ.",
+    "compris": "Aghọtala m"
+  }
+}

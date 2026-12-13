@@ -31,6 +31,7 @@ const { appelEntrant, appelActif, accepterAppel, refuserAppel } = useAppels()
 // montage que l'appel entrant, puisque ce composant est présent sur toutes les pages.
 const { invitation: invitationDuel } = useDuels()
 const userStore = useUserStore()
+const { t } = useI18n()
 
 // La barre de lecture persistante occupe le bas de l'écran : sans ce décalage,
 // le dock passerait dessous et deviendrait inatteignable.
@@ -47,13 +48,13 @@ const vue = ref<'discussions' | 'membres' | 'rendezvous'>('discussions')
 
 const badge = computed(() => (nonLusTotal.value > 9 ? '9+' : String(nonLusTotal.value)))
 const photoMoi = computed(() => urlMedia(userStore.user?.photo_url))
-const nomMoi = computed(() => userStore.fullName || userStore.displayName || 'Mon compte')
+const nomMoi = computed(() => userStore.fullName || userStore.displayName || t('social.amis.mon_compte'))
 
 const titreEnTete = computed(() => {
   if (amiSelectionne.value) return `${amiSelectionne.value.prenom} ${amiSelectionne.value.nom}`
-  if (vue.value === 'membres') return 'Nouveau message'
-  if (vue.value === 'rendezvous') return 'Rendez-vous'
-  return 'Messagerie'
+  if (vue.value === 'membres') return t('social.messagerie.nouveau_message')
+  if (vue.value === 'rendezvous') return t('social.messagerie.rendez_vous')
+  return t('social.messagerie.titre')
 })
 
 const charger = async () => {
@@ -119,7 +120,7 @@ const retourListe = () => {
       v-if="!sansDock"
       class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-lg border border-b-0 border-af-bordure bg-af-surface font-af shadow-md transition-[height] duration-200"
       :class="[lectureMediaActive ? 'bottom-24' : 'bottom-0', ouvert ? 'h-[32rem] max-h-[calc(100svh-6rem)]' : 'h-14']"
-      aria-label="Messagerie"
+      :aria-label="t('social.messagerie.titre')"
     >
       <!-- En-tête : replie et déplie, comme la barre de LinkedIn. -->
       <header class="flex h-14 shrink-0 items-center gap-3 border-b border-af-bordure px-4">
@@ -127,7 +128,7 @@ const retourListe = () => {
           v-if="amiSelectionne"
           type="button"
           class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-          aria-label="Revenir à la liste"
+          :aria-label="t('social.messagerie.revenir_liste')"
           @click="retourListe"
         >
           <font-awesome-icon icon="fa-solid fa-chevron-left" />
@@ -137,7 +138,7 @@ const retourListe = () => {
           v-else
           type="button"
           class="shrink-0"
-          :aria-label="ouvert ? 'Replier la messagerie' : 'Déplier la messagerie'"
+          :aria-label="ouvert ? t('social.messagerie.replier_messagerie') : t('social.messagerie.deplier_messagerie')"
           @click="basculer"
         >
           <img
@@ -153,7 +154,7 @@ const retourListe = () => {
 
         <button
           type="button"
-          class="min-w-0 flex-1 text-left"
+          class="min-w-0 flex-1 text-start"
           :aria-expanded="ouvert"
           @click="amiSelectionne ? undefined : basculer()"
         >
@@ -171,8 +172,8 @@ const retourListe = () => {
             type="button"
             class="relative grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
             :class="vue === 'rendezvous' && 'text-af-chocolat'"
-            aria-label="Rendez-vous vidéo"
-            title="Rendez-vous vidéo"
+            :aria-label="t('social.messagerie.rdv_video')"
+            :title="t('social.messagerie.rdv_video')"
             @click="vue = vue === 'rendezvous' ? 'discussions' : 'rendezvous'"
           >
             <font-awesome-icon icon="fa-solid fa-video" />
@@ -188,8 +189,8 @@ const retourListe = () => {
             type="button"
             class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
             :class="vue === 'membres' && 'text-af-chocolat'"
-            aria-label="Nouveau message"
-            title="Nouveau message"
+            :aria-label="t('social.messagerie.nouveau_message')"
+            :title="t('social.messagerie.nouveau_message')"
             @click="vue = vue === 'membres' ? 'discussions' : 'membres'"
           >
             <font-awesome-icon icon="fa-solid fa-pen-to-square" />
@@ -200,7 +201,7 @@ const retourListe = () => {
           v-if="!amiSelectionne"
           type="button"
           class="grid size-8 shrink-0 place-items-center rounded-full text-af-corps transition hover:bg-af-fond"
-          :aria-label="ouvert ? 'Replier' : 'Déplier'"
+          :aria-label="ouvert ? t('social.messagerie.replier') : t('social.messagerie.deplier')"
           @click="basculer"
         >
           <font-awesome-icon
@@ -229,7 +230,7 @@ const retourListe = () => {
         <div v-else class="flex min-h-0 flex-1 flex-col">
           <div class="shrink-0 border-b border-af-bordure p-3">
             <label class="relative block">
-              <span class="sr-only">Rechercher dans les messages</span>
+              <span class="sr-only">{{ t('social.messagerie.rechercher') }}</span>
               <font-awesome-icon
                 icon="fa-solid fa-magnifying-glass"
                 class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-af-atone-2"
@@ -237,20 +238,20 @@ const retourListe = () => {
               <input
                 v-model="recherche"
                 type="search"
-                placeholder="Rechercher dans les messages"
-                class="h-9 w-full rounded-lg bg-af-fond pr-3 pl-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+                :placeholder="t('social.messagerie.rechercher')"
+                class="h-9 w-full rounded-lg bg-af-fond pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               />
             </label>
           </div>
 
           <div v-if="!conversations.length" class="flex flex-1 flex-col items-center justify-center px-6 text-center">
             <font-awesome-icon icon="fa-solid fa-comments" class="text-3xl text-af-atone-2" />
-            <p class="mt-3 text-[14px]/[1.4] font-bold">Aucune conversation</p>
+            <p class="mt-3 text-[14px]/[1.4] font-bold">{{ t('social.messagerie.aucune_conversation') }}</p>
             <p class="mt-1 text-[12px]/[1.4] text-af-corps">
-              Faites-vous des ami(e)s pour commencer à discuter.
+              {{ t('social.messagerie.aucune_conversation_aide') }}
             </p>
             <AfricansBouton class="mt-4" variante="secondaire" icone="fa-solid fa-users" @click="vue = 'membres'">
-              Parcourir les membres
+              {{ t('social.amis.parcourir_membres') }}
             </AfricansBouton>
           </div>
 

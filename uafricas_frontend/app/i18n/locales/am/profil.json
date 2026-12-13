@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "ባለሙያ",
+    "biblio": "ሰብዓዊ ቤተ መጻሕፍት"
+  },
+  "champ": {
+    "non_renseigne": "አልተሞላም"
+  },
+  "partager": {
+    "titre": "ይህንን መገለጫ አጋራ",
+    "succes": "ይህ መገለጫ አሁን በልጥፎች ገጽ ላይ ይታያል።",
+    "texte": "የ{nom}ን መገለጫ በማህበረሰቡ ግድግዳ ላይ እያጋሩ ነው።"
+  },
+  "signaler": {
+    "titre": "ይህንን መገለጫ ሪፖርት አድርግ",
+    "texte": "የ{nom}ን መገለጫ ለአወያይ ቡድኑ ሪፖርት እያደረጉ ነው።",
+    "motifs": {
+      "faux_profil": "ሐሰተኛ መገለጫ",
+      "arnaque": "ማጭበርበር",
+      "usurpation": "የማንነት ስርቆት",
+      "harcelement": "ትንኮሳ",
+      "contenu_abusif": "አስነዋሪ ወይም ተገቢ ያልሆነ ይዘት",
+      "autre": "ሌላ"
+    }
+  },
+  "annuaire": {
+    "titre_page": "የአባላት ማውጫ | AfricanS",
+    "description_page": "በAfricanS መድረክ ላይ የተመዘገቡ አባላትን ሁሉ ያግኙ።",
+    "titre": "ማህበረሰብ",
+    "sous_titre": "ባለሙያዎች፣ ሰብዓዊ ቤተ መጻሕፍት እና ለአፍሪካ ዘላቂ ልማት ቁርጠኞች",
+    "types": {
+      "tous": "ሁሉም አባላት",
+      "experts": "ባለሙያዎች",
+      "biblio": "ሰብዓዊ ቤተ መጻሕፍት"
+    },
+    "membres_inscrits": "ምንም የተመዘገበ አባል የለም | {n} የተመዘገበ አባል | {n} የተመዘገቡ አባላት",
+    "mon_profil": "መገለጫዬ",
+    "afficher_plus": "ተጨማሪ አባላትን አሳይ",
+    "tout_vu": "አባሉን አይተዋል። | አባሉን አይተዋል። | {n}ቱንም አባላት አይተዋል።",
+    "affiches_sur": "ከ{total} ውስጥ ምንም አባል አልታየም። | ከ{total} ውስጥ {n} አባል ታይቷል። | ከ{total} ውስጥ {n} አባላት ታይተዋል።",
+    "vide_aucun": "እስካሁን ምንም የተመዘገበ አባል የለም",
+    "vide_filtre": "ከመስፈርቶችዎ ጋር የሚዛመድ አባል የለም",
+    "recherche_placeholder": "ስም፣ ሥራ፣ ከተማ…",
+    "filtres": "ማጣሪያዎች",
+    "statistiques": "ስታቲስቲክስ",
+    "stat_membres": "አባላት",
+    "stat_affiches": "የታዩ"
+  },
+  "fiche": {
+    "erreur_partage": "በማጋራት ወቅት ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "deja_signale": "ይህንን መገለጫ ቀደም ሲል ሪፖርት አድርገዋል።",
+    "signalement_pris": "እናመሰግናለን፣ ሪፖርትዎ ተመዝግቧል።",
+    "erreur_signalement": "ሪፖርት በማድረግ ወቅት ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    "onglets": {
+      "apropos": "ስለ",
+      "expertise": "ሙያ"
+    },
+    "titre_page_defaut": "መገለጫ | AfricanS",
+    "profil": "መገለጫ",
+    "modifier_mon_profil": "መገለጫዬን አርትዕ",
+    "introuvable": "መገለጫው አልተገኘም",
+    "introuvable_texte": "ይህ መገለጫ የለም ወይም ለሕዝብ አይታይም።",
+    "retour_annuaire": "ወደ ማውጫው ተመለስ",
+    "membre_depuis": "ከ{date} ጀምሮ አባል",
+    "bio_vide_moi": "እስካሁን የሕይወት ታሪክዎን አልሞሉም።",
+    "bio_vide": "ምንም የሕይወት ታሪክ የለም።",
+    "completer": "መገለጫዬን አሟላ",
+    "domaines_expertise": "የሙያ ዘርፎች",
+    "profil_expert": "የባለሙያ መገለጫ",
+    "domaine": "ዘርፍ",
+    "experience": "ልምድ",
+    "annees": "{n} ዓመት | {n} ዓመት | {n} ዓመታት",
+    "biographie": "የሕይወት ታሪክ",
+    "situation_pro": "የሥራ ሁኔታ",
+    "portfolio": "የሥራ ማህደር",
+    "apercu_moi": "ሌሎች አባላት መገለጫዎን የሚያዩት በዚህ መልኩ ነው።",
+    "entrer_contact": "ያግኙ",
+    "envoyer_message": "መልዕክት ላክ",
+    "proposer_rdv": "ቀጠሮ አቅርብ",
+    "connexion_pour_echanger": "ከዚህ አባል ጋር ለመገናኘት እባክዎ ይግቡ።",
+    "amis_requis": "መልዕክት ለመላክ ጓደኛሞች መሆን አለባችሁ።",
+    "actions": "እርምጃዎች",
+    "profil_signale": "መገለጫው ሪፖርት ተደርጓል"
+  },
+  "compte": {
+    "erreur_chargement": "መገለጫውን በመጫን ወቅት ስህተት ተፈጥሯል",
+    "erreur_reseau": "የአውታረ መረብ ስህተት",
+    "erreur_modification": "መገለጫውን በማርትዕ ወቅት ስህተት ተፈጥሯል",
+    "profil_modifie": "መገለጫው በተሳካ ሁኔታ ተስተካክሏል",
+    "erreur_photo": "ፎቶውን በመላክ ወቅት ስህተት ተፈጥሯል",
+    "photo_modifiee": "ፎቶው በተሳካ ሁኔታ ተዘምኗል",
+    "erreur_mot_de_passe": "የይለፍ ቃሉን በመቀየር ወቅት ስህተት ተፈጥሯል",
+    "mot_de_passe_modifie": "የይለፍ ቃሉ በተሳካ ሁኔታ ተቀይሯል"
+  }
+}

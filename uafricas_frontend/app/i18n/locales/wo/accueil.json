@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Weccoo aada",
+      "afrolang": "Làkki Afrig",
+      "africalive": "Xew-xew ci saa si",
+      "africa_culture": "Aada afro",
+      "afromarket": "Marse Afrig",
+      "afripulse": "Yoon yi ubbeeku",
+      "sabbafrica": "Weccoo ci noflaay",
+      "librafrica": "Dencukaay téere bu nimerik",
+      "mindshiftlab": "Tàggat ak xam-xam",
+      "novagouv": "Doxalin réew",
+      "africamood": "Medya yu Afrig",
+      "africantives": "Yeesal yu Afrig",
+      "africonnect": "Gisaatal say mbokk",
+      "rootstree": "Garab askan",
+      "diapertise": "Mbooloo boroom xam-xam"
+    },
+    "surtitre": "Àddina nimerik",
+    "titre": "Sunuy aplikaasioŋ",
+    "intro": "Wërël sunuy aplikaasioŋ ngir lëkkale, yokk ak màggal Afrig."
+  },
+  "decouvrir": {
+    "intro": "Xamal lu ëpp ci sunu mbootaay, sunu liggéey ak naka ngay bokke ci.",
+    "mission": {
+      "titre": "Sunu liggéey",
+      "description": "Màggal jikko yu Afrig ak yu doomi Afrig yu bitim réew ngir yokkute gu yàgg."
+    },
+    "gouvernance": {
+      "titre": "Doxalin réew",
+      "description": "Boole askanu Afrig ci gëna rafetal doxalinu politig ak dundu mbooloo."
+    },
+    "partenaires": {
+      "titre": "Sunuy àndandoo",
+      "description": "Xamal mbootaay yi jàppale sunu liggéeyu Afrig gu mat."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Gisal tontu laaj yi ñuy gëna faral di laaj."
+    },
+    "contact": {
+      "titre": "Jokkool ak nun",
+      "description": "Ngir benn laaj, benn xalaat walla benn ndigal ci liggéey ànd."
+    },
+    "meta_description": "AfricanS, Afrikeen, doomi Afrig yu bitim réew, Nasioŋ ak yokkute gu yàgg. Xamal aplikaasioŋ yu Afrig gu mat."
+  },
+  "histoire": {
+    "titre": "Ndax xam nga taariixu Afrig ?",
+    "texte": "Xamal alalu aadaw Afrig gépp, réew yi, aada yi, xeet yi, léeb yi ak taariix yi, ak lëkkalekaay bi diggante aada yépp.",
+    "volets": {
+      "histoires": "Taariix",
+      "ethnies": "Xeet",
+      "coutumes": "Aada",
+      "alliances": "Kal"
+    }
+  },
+  "expert": {
+    "titre": "Wutal xam-xam",
+    "texte": "Ndax doomu Afrig nga walla sa cosaan ci Afrig la ? Gisal junniy boroom xam-xam yu fees ngir liggéeyal Afrig ak yow.",
+    "bouton": "Wutal boroom xam-xam",
+    "illustration_alt": "Wàllu xam-xam : mbay, informatig, mekanig, sàmm ak yeneen"
+  },
+  "bienvenue": {
+    "entrer": "Duggal ci mbooloo mi",
+    "titre_1": "Afrikeen, doomi Afrig yu bitim réew,",
+    "titre_2": "Nasioŋ ak yokkute gu yàgg",
+    "defiler": "Wàcc ba ci topp"
+  },
+  "fil": {
+    "titre_page": "Siiwalu Mbooloo mi | AfricanS",
+    "filtres": {
+      "titre": "Tànn",
+      "tous": "Yépp",
+      "territoires": "Réew yu ñu séddoo",
+      "decouvertes": "Feeñ yu ñu séddoo",
+      "profils": "Porofil yu ñu séddoo",
+      "videos": "Wideyo yu ñu séddoo",
+      "medias": "Rajo ak tele",
+      "avis": "Yéenu wut"
+    },
+    "anonyme": "Ku amul tur",
+    "un_membre": "Benn cër",
+    "lien_avis_copie": "Lëkkalekaayu yéene bi duppees na.",
+    "lien_copie": "Lëkkalekaay bi duppees na.",
+    "erreur_publications": "Mënul yeb siiwal yi",
+    "erreur_creation": "Njuumte ci sos gi",
+    "publication_creee": "Siiwal bi sosees na.",
+    "erreur_commentaire": "Njuumte ci siiwal kàddu gi",
+    "partage": {
+      "territoire": {
+        "action": "séddoo na benn réew"
+      },
+      "profil": {
+        "action": "séddoo na benn porofil",
+        "badge": "Porofil"
+      },
+      "contribution": {
+        "action": "séddoo na benn siiwal",
+        "badge": "Siiwal"
+      },
+      "video": {
+        "action": "séddoo na benn wideyo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "séddoo na benn wàllu yoon",
+          "badge": "Wàll"
+        },
+        "recette": {
+          "action": "séddoo na benn togg",
+          "badge": "Togg"
+        },
+        "site": {
+          "action": "séddoo na benn bérab bu ñuy seetsi",
+          "badge": "Bérab"
+        },
+        "personnalite": {
+          "action": "séddoo na benn nit ku siiw",
+          "badge": "Nit ku siiw"
+        },
+        "decouverte": {
+          "action": "séddoo na benn feeñ",
+          "badge": "Feeñ"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "séddoo na benn kanaalu tele",
+          "badge": "Kanaal"
+        },
+        "station_radio": {
+          "action": "séddoo na benn rajo",
+          "badge": "Rajo"
+        },
+        "emission_tele": {
+          "action": "séddoo na benn porogaraamu tele",
+          "badge": "Porogaraamu tele"
+        },
+        "emission_radio": {
+          "action": "séddoo na benn porogaraamu rajo",
+          "badge": "Porogaraamu rajo"
+        },
+        "episode_tele": {
+          "action": "séddoo na benn pàccu tele",
+          "badge": "Pàccu tele"
+        },
+        "episode_radio": {
+          "action": "séddoo na benn pàccu rajo",
+          "badge": "Pàccu rajo"
+        },
+        "media": {
+          "action": "séddoo na benn medya",
+          "badge": "Medya"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Ngir yow",
+      "tendances": "Li siiw"
+    },
+    "resultats": "{n} njeexital | {n} njeexital | {n} njeexital",
+    "sur_publications": "ci {total} siiwal",
+    "erreur_titre": "Xibaar yi mënuñoo yeb",
+    "vide": {
+      "aucun_resultat": "Amul dara ci tànn yii",
+      "titre": "Xibaar yi amaguñu dara",
+      "essayer": "Jéemal beneen wàll, beneen réew, walla tàmbaliwaat.",
+      "texte": "Siiwalu modil yu platfoorm bi dinañu feeñ fii."
+    },
+    "reinitialiser_filtres": "Tàmbaliwaat tànn yi",
+    "mot_cle": "Baat bu am solo…",
+    "publications": "{n} siiwal | {n} siiwal | {n} siiwal",
+    "comptes_sur": "Ñu waññ ko ci {total} siiwal yi ñu yeb.",
+    "tous_territoires": "Réew yépp",
+    "membres": "Cër yi nga war a xam",
+    "expertise_validee": "Xam-xam bu ñu dëggal"
+  }
+}

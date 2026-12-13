@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "Rumbun ƙwarewar 'yan Afirka da zuriyarsu",
+    "aide": "Mene ne Diapertise?",
+    "reinitialiser_filtres": "Sake saita matatai",
+    "voir_profil": "Duba bayanan martaba",
+    "contacter": "Tuntuɓa",
+    "annees_experience": "Shekara {n} na ƙwarewa | Shekara {n} na ƙwarewa | Shekaru {n} na ƙwarewa",
+    "toutes_specialites": "Duk fannoni",
+    "tous_territoires": "Duk yankuna",
+    "specialite": "Fanni",
+    "situation_professionnelle": "Matsayin aiki",
+    "peu_importe": "Ko wane"
+  },
+  "index": {
+    "titre_page": "Diapertise: rumbun ƙwarewar 'yan Afirka | AfricanS",
+    "description_page": "Nemo mafi kyawun ƙwararru 'yan Afirka da zuriyarsu a kowane fanni",
+    "faire_connaitre": "Bayyana ƙwarewata",
+    "rechercher_expert": "Bincika ƙwararre",
+    "recherche_placeholder": "Suna, fanni, kalmar bincike…",
+    "sur_mesure": "Bisa buƙata",
+    "total": "babu ƙwararre | ƙwararre {n} | ƙwararru {n}",
+    "trier_par": "Tsara bisa",
+    "tri": {
+      "recent": "Mafi sabo",
+      "experience": "Mafi ƙwarewa",
+      "rating": "Mafi yawan maki"
+    },
+    "page_precedente": "Shafin baya",
+    "page_suivante": "Shafi na gaba",
+    "aucun_titre": "Ba a sami ƙwararre ba",
+    "aucun_texte": "Ku gwada canza sharuɗɗan bincikenku ko ku duba wasu fannonin ƙwarewa."
+  },
+  "categories": {
+    "tout": "Duka",
+    "agriculture": "Noma",
+    "informatique": "Kwamfuta",
+    "electronique": "Lantarki",
+    "immobilier": "Gidaje da filaye",
+    "mecanique": "Injiniyanci",
+    "sante": "Lafiya",
+    "education": "Ilimi",
+    "finance": "Kuɗi"
+  },
+  "profils": {
+    "tous": "Duk bayanan martaba",
+    "recherche_emploi": "Yana neman aiki",
+    "en_emploi": "Yana da aiki",
+    "consultance": "Mai ba da shawara",
+    "volontariat_expertise": "Aikin sa kai (raba ƙwarewa)",
+    "recherche_nouvelles_opportunites": "Yana da aiki amma yana neman sababbin damammaki"
+  },
+  "objectifs": {
+    "reseautage": "Ƙulla alaƙa",
+    "consultance": "Ba da shawara",
+    "recherche_emploi": "Neman aiki",
+    "offre_services_court_terme": "Ba da sabis na ɗan lokaci",
+    "travail_vacances": "Aikin hutu (Sabbafrica)",
+    "volontariat": "Aikin sa kai",
+    "benevolat": "Taimako ba tare da biya ba"
+  },
+  "carte_fil": {
+    "rejoint": "Ya shiga {quand}",
+    "bandeau": "Sabuwar ƙwarewa a kan Diapertise",
+    "action": "ya ba da ƙwarewarsa"
+  },
+  "carte": {
+    "expert_defaut": "Ƙwararre",
+    "photo_de": "Hoton {nom}"
+  },
+  "decouverte": {
+    "intro": "A ko'ina a duniya, 'yan Afirka maza da mata, a nahiyar da kuma a ƙasashen waje, suna da fasahohi masu daraja. {marque} yana tattara su a wuri ɗaya don a sa su {visibles}, domin ci gaban nahiyar.",
+    "intro_visibles": "a gani kuma a sauƙaƙe neman su",
+    "ce_que_vous_pouvez": "Abin da za ku iya yi a nan",
+    "outils_titre": "Kayan aikin da ke hannunku",
+    "objectif_titre": "Manufarmu",
+    "objectif_texte": "Tattara arziƙin basirar 'yan ƙasashen waje, ƙarfafa ƙwarewar fasaha, kimiyya da gudanarwa a Afirka, da yaɗa ilimi da kyawawan hanyoyin aiki.",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "Rumbu na duniya",
+        "texte": "Ku gano ƙwararru da masu sana'a 'yan Afirka da zuriyarsu, a duk inda suke."
+      },
+      "recherche": {
+        "titre": "Bincike bisa buƙata",
+        "texte": "Ku tace bisa fanni, yanki ko matsayin aiki, ku kuma inganta bisa sharuɗɗanku."
+      },
+      "contact": {
+        "titre": "Tuntuɓa kai tsaye",
+        "texte": "Ku duba bayanan ƙwararre ku tuntuɓe shi kai tsaye."
+      },
+      "proposer": {
+        "titre": "Ku gabatar da ƙwarewarku",
+        "texte": "Ku aika da buƙatarku da CV ɗinku don shiga rumbun ƙwararru."
+      }
+    },
+    "outils": {
+      "base": "Rumbun bayanan ƙwararru",
+      "multicritere": "Bincike da sharuɗɗa da yawa",
+      "fiches": "Cikakkun bayanai",
+      "candidature": "Neman shiga ta intanet",
+      "notation": "Ba da maki da shawarwari"
+    }
+  },
+  "filtres": {
+    "titre": "Matatai",
+    "zone": {
+      "tout": "Duniya",
+      "afrique": "Afirka",
+      "hors_afrique": "Wajen Afirka"
+    },
+    "tous_territoires_afrique": "Duk yankunan Afirka",
+    "tous_territoires_hors_afrique": "Duk yankunan wajen Afirka",
+    "zone_titre": "Shiyya",
+    "situation": "Matsayi"
+  },
+  "hero": {
+    "titre": "Samar da ƙwarewa ta ƙoli",
+    "sous_titre": "Ku haɗu da mafi kyawun ƙwararru 'yan Afirka da zuriyarsu",
+    "texte": "Bayyana ƙwarewar 'yan Afirka da zuriyarsu a wuri ɗaya, da ƙarfafa kamfanoni a Afirka su yi amfani da albarkatun da suka dace a nahiyar da ma bayanta.",
+    "en_savoir_plus": "Ƙarin bayani game da Diapertise",
+    "recherche_placeholder": "Bincika ƙwararre, ƙwarewa…",
+    "stat_experts": "Ƙwararru",
+    "stat_domaines": "Fannoni",
+    "stat_territoires": "Yankuna"
+  },
+  "notation": {
+    "erreur": "Ba a iya ajiye makin ba",
+    "titre": "Maki",
+    "moyenne": "{note}/5",
+    "avis": "babu ra'ayi | ra'ayi {n} | ra'ayoyi {n}",
+    "votre_note": "Makinku",
+    "notez": "Ba wannan ƙwararre maki",
+    "donner_note": "Ba da maki {n} cikin 5",
+    "connexion": "Ku shiga don ba wannan ƙwararre maki."
+  },
+  "sur_mesure": {
+    "titre": "Nemo ƙwararre bisa buƙata",
+    "sous_titre": "Ku inganta sharuɗɗanku mataki-mataki don gano bayanan martaba mafi dacewa",
+    "compteur": "Ƙwararre {nombre} ya dace da sharuɗɗanku | Ƙwararre {nombre} ya dace da sharuɗɗanku | Ƙwararru {nombre} sun dace da sharuɗɗanku",
+    "domaine": {
+      "titre": "Fannin ƙwarewa",
+      "sous_titre": "A wane fanni kuke neman ƙwararre?"
+    },
+    "territoire": {
+      "sous_titre": "A wane yanki kuke son samun wannan ƙwararre?"
+    },
+    "situation": {
+      "sous_titre": "Wane irin samuwa kuke nema?"
+    },
+    "recherche": {
+      "titre": "Kalmar bincike (na zaɓi)",
+      "sous_titre": "Wata ƙwarewa ta musamman, suna, sashe…",
+      "placeholder": "Misali: makamashin rana, dokar kasuwanci…"
+    },
+    "aucun": "Babu",
+    "rechercher_territoire": "Bincika yanki…",
+    "aucun_territoire": "Babu yankin da ya dace da \"{terme}\".",
+    "passer": "Tsallake",
+    "reinitialiser_criteres": "Sake saita sharuɗɗa",
+    "voir_resultats": "Duba sakamako {n} | Duba sakamako {n} | Duba sakamako {n}",
+    "voir_tous": "Duba duk ƙwararru"
+  },
+  "presentation": {
+    "sous_titre": "Basirar 'yan Afirka, a haɗe kuma a sauƙaƙe neman su",
+    "compris": "Na fahimta"
+  },
+  "devenir": {
+    "titre": "Ba da ƙwarewata",
+    "titre_page": "Ba da ƙwarewata | AfricanS",
+    "sous_titre": "Ku cika bayanan martabarku ku gabatar da ƙwarewarku. Mai gudanarwa zai duba buƙatarku kafin a wallafa ta.",
+    "ma_candidature": "Buƙatata",
+    "etape_sur": "Mataki {n} cikin {total}",
+    "succes": {
+      "titre": "An aika buƙata",
+      "texte": "Mai gudanarwa zai duba ta. Za a sanar da ku shawarar da aka yanke."
+    },
+    "voir_expertises": "Duba ƙwarewa",
+    "mon_profil": "Bayanan martabata",
+    "active": {
+      "deja_expert": "Kun riga kun zama ƙwararre",
+      "en_examen": "Ana duba buƙatar",
+      "publiee": "An wallafa ƙwarewarku a cikin rumbun.",
+      "a_examiner": "Mai gudanarwa bai gama duba ta ba tukuna. Za a sanar da ku shawarar da aka yanke."
+    },
+    "refusee": {
+      "titre": "An ƙi buƙatarku ta baya.",
+      "texte": "Kuna iya gyara ta ku sake aikawa."
+    },
+    "etapes_aria": "Matakan neman shiga",
+    "changer_photo": "Canza hoto",
+    "photo_aide": "JPEG ko PNG, an fi so murabba'i.",
+    "champs": {
+      "fonction": "Muƙami *",
+      "fonction_placeholder": "Misali: injiniyar manhaja, likita, masanin noma…",
+      "territoire": "Yankin zama *",
+      "domaine": "Fannin ƙwarewa *",
+      "domaine_autre": "Fayyace fanninku *",
+      "domaine_autre_placeholder": "Fannin ƙwarewarku",
+      "specialites": "Fannoni na musamman (na zaɓi)",
+      "specialites_aide": "Ƙananan fannoni ko ƙwarewa ta musamman. Goma sha biyar a mafi yawa.",
+      "specialites_placeholder": "Misali: haɓaka shafukan yanar gizo, likitancin zuciya…",
+      "biographie": "Tarihin rayuwa *",
+      "biographie_placeholder": "Hanyar rayuwarku, abin da kuka iya, abin da kuke son koyar da shi.",
+      "biographie_aide": "Tsakanin haruffa 10 da 5 000.",
+      "annees": "Shekarun ƙwarewa *",
+      "situations": "Matsayin aiki *",
+      "objectifs": "Manufofi na yanzu (na zaɓi)",
+      "realisations": "Nasarori (na zaɓi)",
+      "realisations_placeholder": "Wata babbar nasara",
+      "portfolio": "Portfolio / shafin yanar gizo (na zaɓi)",
+      "linkedin": "Bayanan LinkedIn (na zaɓi)",
+      "cv": "CV (na zaɓi, PDF)",
+      "choisir_fichier": "Zaɓi fayil",
+      "aucun_fichier": "Ba a zaɓi fayil ba",
+      "cv_aide": "PDF kawai, 10 MB a mafi yawa."
+    },
+    "retirer": "Cire {nom}",
+    "retirer_realisation": "Cire nasara ta {n}",
+    "envoi_en_cours": "Ana aikawa…",
+    "soumettre": "Aika buƙatata",
+    "progression": "Ci gaba",
+    "bon_a_savoir": {
+      "titre": "Abin lura",
+      "examen": "Mai gudanarwa yana duba buƙatarku kafin a wallafa ta.",
+      "profil": "Muƙami, yanki da hoto suna sabunta bayanan martabarku ma.",
+      "saisie": "Ba a adana abin da kuka rubuta idan kun bar shafin."
+    },
+    "etapes": {
+      "profil": "Bayanan martabata",
+      "expertise": "Ƙwarewata",
+      "parcours": "Tarihin aikina",
+      "references": "Shaidu na"
+    },
+    "erreurs": {
+      "cv_pdf": "Dole CV ya zama fayil ɗin PDF.",
+      "cv_taille": "Kada CV ya wuce 10 MB.",
+      "fonction": "Ana buƙatar muƙaminku.",
+      "territoire": "Zaɓi yankin zamanku.",
+      "domaine": "Zaɓi fannin ƙwarewa.",
+      "domaine_autre": "Fayyace fannin ƙwarewarku.",
+      "domaine_autre_longueur": "Kada fayyacewar ta wuce haruffa 120.",
+      "biographie_courte": "Dole tarihin rayuwa ya ƙunshi aƙalla haruffa 10.",
+      "biographie_longue": "Kada tarihin rayuwa ya wuce haruffa 5000.",
+      "annees": "Dole yawan shekaru ya zama tabbatacce.",
+      "situations": "Zaɓi aƙalla matsayin aiki ɗaya.",
+      "portfolio": "Dole mahaɗin ya fara da http:// ko https://",
+      "linkedin": "Shigar da ingantaccen URL na LinkedIn (https://www.linkedin.com/…).",
+      "corriger": "Don Allah ku gyara filayen da aka nuna.",
+      "non_enregistree": "Ba a iya ajiye buƙatar ba.",
+      "soumission": "An sami kuskure yayin aikawa."
+    }
+  }
+}

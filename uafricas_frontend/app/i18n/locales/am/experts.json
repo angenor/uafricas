@@ -1,0 +1,253 @@
+{
+  "commun": {
+    "sous_titre": "የአፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ባለሙያዎች ማውጫ",
+    "aide": "Diapertise ምንድን ነው?",
+    "reinitialiser_filtres": "ማጣሪያዎችን ዳግም አስጀምር",
+    "voir_profil": "መገለጫውን ይመልከቱ",
+    "contacter": "አግኝ",
+    "annees_experience": "{n} ዓመት ልምድ | {n} ዓመት ልምድ | {n} ዓመታት ልምድ",
+    "toutes_specialites": "ሁሉም ልዩ ሙያዎች",
+    "tous_territoires": "ሁሉም ግዛቶች",
+    "specialite": "ልዩ ሙያ",
+    "situation_professionnelle": "የሥራ ሁኔታ",
+    "peu_importe": "ምንም አይደለም"
+  },
+  "index": {
+    "titre_page": "Diapertise: የአፍሪካ ባለሙያዎች ማውጫ | AfricanS",
+    "description_page": "በሁሉም መስኮች ምርጥ አፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ባለሙያዎችን ያግኙ",
+    "faire_connaitre": "ሙያዬን አስተዋውቅ",
+    "rechercher_expert": "ባለሙያ ፈልግ",
+    "recherche_placeholder": "ስም፣ መስክ፣ ቁልፍ ቃል…",
+    "sur_mesure": "በፍላጎት የተበጀ",
+    "total": "ምንም ባለሙያ የለም | {n} ባለሙያ | {n} ባለሙያዎች",
+    "trier_par": "ደርድር በ",
+    "tri": {
+      "recent": "በጣም አዲሶቹ",
+      "experience": "በጣም ልምድ ያላቸው",
+      "rating": "ከፍተኛ ደረጃ የተሰጣቸው"
+    },
+    "page_precedente": "ቀዳሚ ገጽ",
+    "page_suivante": "ቀጣይ ገጽ",
+    "aucun_titre": "ምንም ባለሙያ አልተገኘም",
+    "aucun_texte": "የፍለጋ መስፈርቶችዎን ለመቀየር ይሞክሩ ወይም ሌሎች የሙያ መስኮችን ያስሱ።"
+  },
+  "categories": {
+    "tout": "ሁሉም",
+    "agriculture": "ግብርና",
+    "informatique": "ኢንፎርማቲክስ",
+    "electronique": "ኤሌክትሮኒክስ",
+    "immobilier": "ሪል እስቴት",
+    "mecanique": "መካኒክስ",
+    "sante": "ጤና",
+    "education": "ትምህርት",
+    "finance": "ፋይናንስ"
+  },
+  "profils": {
+    "tous": "ሁሉም መገለጫዎች",
+    "recherche_emploi": "ሥራ በመፈለግ ላይ",
+    "en_emploi": "ተቀጥሮ የሚሠራ",
+    "consultance": "አማካሪ",
+    "volontariat_expertise": "በጎ ፈቃደኝነት (ሙያ ማጋራት)",
+    "recherche_nouvelles_opportunites": "ተቀጥሮ የሚሠራ ግን አዳዲስ ዕድሎችን የሚፈልግ"
+  },
+  "objectifs": {
+    "reseautage": "ትስስር መፍጠር",
+    "consultance": "ማማከር",
+    "recherche_emploi": "ሥራ ፍለጋ",
+    "offre_services_court_terme": "የአጭር ጊዜ አገልግሎት አቅርቦት",
+    "travail_vacances": "የዕረፍት ጊዜ ሥራ (Sabbafrica)",
+    "volontariat": "በጎ ፈቃደኝነት",
+    "benevolat": "የበጎ አድራጎት ሥራ"
+  },
+  "carte_fil": {
+    "rejoint": "ተቀላቅሏል {quand}",
+    "bandeau": "በ Diapertise ላይ አዲስ ሙያ ቀርቧል",
+    "action": "ሙያውን ለአገልግሎት አቅርቧል"
+  },
+  "carte": {
+    "expert_defaut": "ባለሙያ",
+    "photo_de": "የ{nom} ፎቶ"
+  },
+  "decouverte": {
+    "intro": "በዓለም ዙሪያ፣ በአህጉሩም ሆነ በዳያስፖራዎች፣ አፍሪካውያን ሴቶች እና ወንዶች ውድ ዕውቀትና ክህሎት አላቸው። {marque} እነዚህን በአንድ ቦታ በማሰባሰብ ለአህጉሩ ልማት እንዲያገለግሉ {visibles} ያደርጋቸዋል።",
+    "intro_visibles": "የሚታዩ እና በቀላሉ የሚገኙ",
+    "ce_que_vous_pouvez": "እዚህ ማድረግ የሚችሉት",
+    "outils_titre": "ለእርስዎ የቀረቡ መሣሪያዎች",
+    "objectif_titre": "ዓላማችን",
+    "objectif_texte": "የዳያስፖራውን የተትረፈረፈ ተሰጥኦ ማንቀሳቀስ፣ በአፍሪካ የቴክኒክ፣ የሳይንስ እና የአስተዳደር ክህሎቶችን ማጠናከር እንዲሁም ዕውቀትንና መልካም ተሞክሮዎችን ማሰራጨት።",
+    "fonctionnalites": {
+      "repertoire": {
+        "titre": "ዓለም አቀፍ ማውጫ",
+        "texte": "የትም ቢገኙ አፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ባለሙያዎችን ያግኙ።"
+      },
+      "recherche": {
+        "titre": "በፍላጎት የተበጀ ፍለጋ",
+        "texte": "በመስክ፣ በግዛት ወይም በሥራ ሁኔታ ያጣሩ እና እንደ መስፈርቶችዎ ያጥቡ።"
+      },
+      "contact": {
+        "titre": "ቀጥተኛ ግንኙነት",
+        "texte": "የባለሙያውን መረጃ ይመልከቱ እና በቀጥታ ያግኙት።"
+      },
+      "proposer": {
+        "titre": "ሙያዎን ያቅርቡ",
+        "texte": "የባለሙያዎች ማውጫን ለመቀላቀል ማመልከቻዎን እና የሥራ ታሪክዎን (CV) ያስገቡ።"
+      }
+    },
+    "outils": {
+      "base": "የባለሙያዎች የመረጃ ቋት",
+      "multicritere": "ባለብዙ መስፈርት ፍለጋ",
+      "fiches": "ዝርዝር መረጃዎች",
+      "candidature": "የመስመር ላይ ማመልከቻ",
+      "notation": "ደረጃ አሰጣጥ እና ምክሮች"
+    }
+  },
+  "filtres": {
+    "titre": "ማጣሪያዎች",
+    "zone": {
+      "tout": "ዓለም አቀፍ",
+      "afrique": "አፍሪካ",
+      "hors_afrique": "ከአፍሪካ ውጭ"
+    },
+    "tous_territoires_afrique": "ሁሉም የአፍሪካ ግዛቶች",
+    "tous_territoires_hors_afrique": "ከአፍሪካ ውጭ ያሉ ሁሉም ግዛቶች",
+    "zone_titre": "ቀጣና",
+    "situation": "ሁኔታ"
+  },
+  "hero": {
+    "titre": "ከፍተኛ ሙያን ማንቀሳቀስ",
+    "sous_titre": "ከምርጥ አፍሪካውያን እና የአፍሪካ ዝርያ ያላቸው ባለሙያዎች ጋር ይገናኙ",
+    "texte": "የአፍሪካውያንን እና የአፍሪካ ዝርያ ያላቸውን ሙያ በአንድ ቦታ ማጉላት እንዲሁም በአፍሪካ ያሉ ድርጅቶች በአህጉሩና ከዚያም ባሻገር ያሉ ተገቢ ሀብቶችን እንዲጠቀሙ ማበረታታት።",
+    "en_savoir_plus": "ስለ Diapertise ተጨማሪ ይወቁ",
+    "recherche_placeholder": "ባለሙያ ወይም ክህሎት ይፈልጉ…",
+    "stat_experts": "ባለሙያዎች",
+    "stat_domaines": "መስኮች",
+    "stat_territoires": "ግዛቶች"
+  },
+  "notation": {
+    "erreur": "ደረጃውን ማስቀመጥ አልተቻለም",
+    "titre": "ደረጃ",
+    "moyenne": "{note}/5",
+    "avis": "ምንም አስተያየት የለም | {n} አስተያየት | {n} አስተያየቶች",
+    "votre_note": "የእርስዎ ደረጃ",
+    "notez": "ለዚህ ባለሙያ ደረጃ ይስጡ",
+    "donner_note": "ከ5 {n} ደረጃ ስጥ",
+    "connexion": "ለዚህ ባለሙያ ደረጃ ለመስጠት እባክዎ ይግቡ።"
+  },
+  "sur_mesure": {
+    "titre": "በፍላጎትዎ የተበጀ ባለሙያ ያግኙ",
+    "sous_titre": "ተስማሚውን መገለጫ ለማግኘት መስፈርቶችዎን ደረጃ በደረጃ ያጥቡ",
+    "compteur": "{nombre} ባለሙያ ከመስፈርቶችዎ ጋር ይዛመዳል | {nombre} ባለሙያ ከመስፈርቶችዎ ጋር ይዛመዳል | {nombre} ባለሙያዎች ከመስፈርቶችዎ ጋር ይዛመዳሉ",
+    "domaine": {
+      "titre": "የሙያ መስክ",
+      "sous_titre": "በየትኛው መስክ ባለሙያ ይፈልጋሉ?"
+    },
+    "territoire": {
+      "sous_titre": "ይህን ባለሙያ በየትኛው ግዛት ማግኘት ይፈልጋሉ?"
+    },
+    "situation": {
+      "sous_titre": "ምን ዓይነት ተገኝነት ይፈልጋሉ?"
+    },
+    "recherche": {
+      "titre": "ቁልፍ ቃል (አማራጭ)",
+      "sous_titre": "የተወሰነ ክህሎት፣ ስም፣ ዘርፍ…",
+      "placeholder": "ለምሳሌ: የፀሐይ ኃይል፣ የንግድ ሕግ…"
+    },
+    "aucun": "ምንም",
+    "rechercher_territoire": "ግዛት ፈልግ…",
+    "aucun_territoire": "ከ« {terme} » ጋር የሚዛመድ ግዛት የለም።",
+    "passer": "እለፍ",
+    "reinitialiser_criteres": "መስፈርቶችን ዳግም አስጀምር",
+    "voir_resultats": "{n} ውጤት አሳይ | {n} ውጤት አሳይ | {n} ውጤቶችን አሳይ",
+    "voir_tous": "ሁሉንም ባለሙያዎች አሳይ"
+  },
+  "presentation": {
+    "sous_titre": "የአፍሪካ ተሰጥኦዎች፣ በአንድ ላይ የተሰባሰቡ እና በቀላሉ የሚገኙ",
+    "compris": "ገብቶኛል"
+  },
+  "devenir": {
+    "titre": "ሙያዬን አበርክት",
+    "titre_page": "ሙያዬን አበርክት | AfricanS",
+    "sous_titre": "መገለጫዎን ያጠናቅቁ እና ሙያዎን ያቅርቡ። ጥያቄዎ ከመታተሙ በፊት በአስተዳዳሪ ይገመገማል።",
+    "ma_candidature": "ማመልከቻዬ",
+    "etape_sur": "ደረጃ {n} ከ{total}",
+    "succes": {
+      "titre": "ጥያቄው ተልኳል",
+      "texte": "በአስተዳዳሪ ይገመገማል። ስለ ውሳኔው ይነገርዎታል።"
+    },
+    "voir_expertises": "ሙያዎችን አሳይ",
+    "mon_profil": "መገለጫዬ",
+    "active": {
+      "deja_expert": "እርስዎ ቀድሞውኑ ባለሙያ ነዎት",
+      "en_examen": "ጥያቄው በግምገማ ላይ ነው",
+      "publiee": "ሙያዎ በማውጫው ውስጥ ታትሟል።",
+      "a_examiner": "አስተዳዳሪ ገና መገምገም አለበት። ስለ ውሳኔው ይነገርዎታል።"
+    },
+    "refusee": {
+      "titre": "ያለፈው ጥያቄዎ ውድቅ ተደርጓል።",
+      "texte": "አስተካክለው እንደገና ማቅረብ ይችላሉ።"
+    },
+    "etapes_aria": "የማመልከቻው ደረጃዎች",
+    "changer_photo": "ፎቶ ቀይር",
+    "photo_aide": "JPEG ወይም PNG፣ ካሬ ቅርፅ ይመከራል።",
+    "champs": {
+      "fonction": "የሥራ ድርሻ *",
+      "fonction_placeholder": "ለምሳሌ: የሶፍትዌር መሐንዲስ፣ ሐኪም፣ የግብርና ባለሙያ…",
+      "territoire": "የመኖሪያ ግዛት *",
+      "domaine": "የሙያ መስክ *",
+      "domaine_autre": "መስክዎን ይግለጹ *",
+      "domaine_autre_placeholder": "የሙያ መስክዎ",
+      "specialites": "ልዩ ሙያዎች (አማራጭ)",
+      "specialites_aide": "ንዑስ መስኮች ወይም የተወሰኑ ክህሎቶች። ቢበዛ አሥራ አምስት።",
+      "specialites_placeholder": "ለምሳሌ: የድር ልማት፣ የልብ ሕክምና…",
+      "biographie": "የሕይወት ታሪክ *",
+      "biographie_placeholder": "የእርስዎ ጉዞ፣ ማድረግ የሚችሉት፣ ለማስተላለፍ የሚፈልጉት።",
+      "biographie_aide": "ከ10 እስከ 5 000 ፊደላት።",
+      "annees": "የልምድ ዓመታት *",
+      "situations": "የሥራ ሁኔታ(ዎች) *",
+      "objectifs": "የአሁን ዓላማዎች (አማራጭ)",
+      "realisations": "ስኬቶች (አማራጭ)",
+      "realisations_placeholder": "አንድ ጉልህ ስኬት",
+      "portfolio": "ፖርትፎሊዮ / ድረ ገጽ (አማራጭ)",
+      "linkedin": "የLinkedIn መገለጫ (አማራጭ)",
+      "cv": "CV (አማራጭ፣ PDF)",
+      "choisir_fichier": "ፋይል ምረጥ",
+      "aucun_fichier": "ምንም ፋይል አልተመረጠም",
+      "cv_aide": "PDF ብቻ፣ ቢበዛ 10 ሜባ።"
+    },
+    "retirer": "{nom} አስወግድ",
+    "retirer_realisation": "ስኬት {n} አስወግድ",
+    "envoi_en_cours": "በመላክ ላይ…",
+    "soumettre": "ጥያቄዬን አስገባ",
+    "progression": "ሂደት",
+    "bon_a_savoir": {
+      "titre": "ማወቅ ያለብዎት",
+      "examen": "ጥያቄዎ ከመታተሙ በፊት በአስተዳዳሪ ይገመገማል።",
+      "profil": "የሥራ ድርሻው፣ ግዛቱ እና ፎቶው መገለጫዎንም ያዘምናሉ።",
+      "saisie": "ገጹን ከለቀቁ የገቡት መረጃዎች አይቀመጡም።"
+    },
+    "etapes": {
+      "profil": "መገለጫዬ",
+      "expertise": "ሙያዬ",
+      "parcours": "ጉዞዬ",
+      "references": "ማጣቀሻዎቼ"
+    },
+    "erreurs": {
+      "cv_pdf": "CV የPDF ፋይል መሆን አለበት።",
+      "cv_taille": "CV ከ10 ሜባ መብለጥ የለበትም።",
+      "fonction": "የሥራ ድርሻዎ ያስፈልጋል።",
+      "territoire": "የመኖሪያ ግዛትዎን ይምረጡ።",
+      "domaine": "የሙያ መስክ ይምረጡ።",
+      "domaine_autre": "የሙያ መስክዎን ይግለጹ።",
+      "domaine_autre_longueur": "መግለጫው ከ120 ፊደላት መብለጥ የለበትም።",
+      "biographie_courte": "የሕይወት ታሪኩ ቢያንስ 10 ፊደላት መያዝ አለበት።",
+      "biographie_longue": "የሕይወት ታሪኩ ከ5000 ፊደላት መብለጥ የለበትም።",
+      "annees": "የዓመታት ቁጥር አዎንታዊ መሆን አለበት።",
+      "situations": "ቢያንስ አንድ የሥራ ሁኔታ ይምረጡ።",
+      "portfolio": "ሊንኩ በ http:// ወይም https:// መጀመር አለበት",
+      "linkedin": "ትክክለኛ የLinkedIn URL ያስገቡ (https://www.linkedin.com/…)።",
+      "corriger": "እባክዎ የተጠቆሙትን መስኮች ያስተካክሉ።",
+      "non_enregistree": "ጥያቄውን ማስቀመጥ አልተቻለም።",
+      "soumission": "በማስገባት ጊዜ ስህተት ተፈጥሯል።"
+    }
+  }
+}

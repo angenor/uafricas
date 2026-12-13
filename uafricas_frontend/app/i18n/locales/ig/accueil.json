@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Mgbanwe omenala",
+      "afrolang": "Asụsụ Afrịka",
+      "africalive": "Ihe omume na ndụ",
+      "africa_culture": "Omenala Afro",
+      "afromarket": "Ahịa Afrịka",
+      "afripulse": "Ohere",
+      "sabbafrica": "Mgbanwe sabbatical",
+      "librafrica": "Ọbá akwụkwọ dijitalụ",
+      "mindshiftlab": "Ọzụzụ na ihe ọmụma",
+      "novagouv": "Ọchịchị",
+      "africamood": "Mgbasa ozi Afrịka",
+      "africantives": "Ihe ọhụrụ Afrịka",
+      "africonnect": "Chọta ndị ikwu gị",
+      "rootstree": "Osisi ezinụlọ",
+      "diapertise": "Netwọk ndị ọkachamara"
+    },
+    "surtitre": "Usoro dijitalụ",
+    "titre": "Ngwa anyị",
+    "intro": "Nyochaa usoro ngwa anyị iji jikọọ, mepee ma bulie Afrịka elu."
+  },
+  "decouvrir": {
+    "intro": "Mụtakwuo maka nzukọ anyị, ozi anyị na otu ị ga-esi sonyere anyị.",
+    "mission": {
+      "titre": "Ozi anyị",
+      "description": "Ịkwalite ụkpụrụ ndị Afrịka na ndị sitere n'Afrịka maka mmepe na-adịgide adịgide."
+    },
+    "gouvernance": {
+      "titre": "Ọchịchị",
+      "description": "Ịkpọbata ụmụ amaala Afrịka n'imeziwanye ọchịchị ndọrọ ndọrọ na nke obodo."
+    },
+    "partenaires": {
+      "titre": "Ndị mmekọ anyị",
+      "description": "Mata nzukọ ndị na-akwado ozi anyị maka Afrịka niile."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Chọta azịza nye ajụjụ a na-ajụkarị."
+    },
+    "contact": {
+      "titre": "Kpọtụrụ anyị",
+      "description": "Maka ajụjụ ọ bụla, aro ma ọ bụ atụmatụ mmekọ."
+    },
+    "meta_description": "AfricanS, ndị Afrịka, ndị sitere n'Afrịka, Mba na mmepe na-adịgide adịgide. Mata usoro ngwa nke Afrịka niile."
+  },
+  "histoire": {
+    "titre": "Ị maara akụkọ ihe mere eme nke Afrịka?",
+    "texte": "Mata ụba omenala Afrịka niile: mpaghara, omenala, agbụrụ, akụkọ ifo na akụkọ, yana njikọ dị n'etiti omenala ọ bụla.",
+    "volets": {
+      "histoires": "Akụkọ",
+      "ethnies": "Agbụrụ",
+      "coutumes": "Omenala",
+      "alliances": "Njikọ"
+    }
+  },
+  "expert": {
+    "titre": "Kpọkọta ọkachamara",
+    "texte": "Ị bụ onye Afrịka ma ọ bụ onye sitere n'Afrịka? Chọta puku kwuru puku ndị ọkachamara dị njikere ịrụ ọrụ maka Afrịka na maka gị.",
+    "bouton": "Chọta ndị ọkachamara",
+    "illustration_alt": "Ngalaba ọkachamara: ọrụ ugbo, kọmputa, igwe, ịzụ anụ na ndị ọzọ"
+  },
+  "bienvenue": {
+    "entrer": "Banye n'obodo",
+    "titre_1": "Ndị Afrịka, ndị sitere n'Afrịka,",
+    "titre_2": "Mba na mmepe na-adịgide adịgide",
+    "defiler": "Gbadaa ka ị hụkwuo"
+  },
+  "fil": {
+    "titre_page": "Mbipụta nke Obodo | AfricanS",
+    "filtres": {
+      "titre": "Nhọcha",
+      "tous": "Ha niile",
+      "territoires": "Mpaghara e kesara",
+      "decouvertes": "Nchọpụta e kesara",
+      "profils": "Profaịlụ e kesara",
+      "videos": "Vidiyo e kesara",
+      "medias": "Redio na TV",
+      "avis": "Ọkwa nchọ"
+    },
+    "anonyme": "Onye a na-amaghị",
+    "un_membre": "Otu onye otu",
+    "lien_avis_copie": "E detuola njikọ ọkwa ahụ.",
+    "lien_copie": "E detuola njikọ ahụ.",
+    "erreur_publications": "Enweghị ike ibu mbipụta ndị ahụ",
+    "erreur_creation": "Njehie mgbe a na-emepụta",
+    "publication_creee": "E mepụtala mbipụta.",
+    "erreur_commentaire": "Njehie mgbe a na-ebipụta nkọwa",
+    "partage": {
+      "territoire": {
+        "action": "kesara otu mpaghara"
+      },
+      "profil": {
+        "action": "kesara otu profaịlụ",
+        "badge": "Profaịlụ"
+      },
+      "contribution": {
+        "action": "kesara otu mbipụta",
+        "badge": "Mbipụta"
+      },
+      "video": {
+        "action": "kesara otu vidiyo"
+      },
+      "elements": {
+        "secteur": {
+          "action": "kesara otu ngalaba ohere",
+          "badge": "Ngalaba"
+        },
+        "recette": {
+          "action": "kesara otu usoro nri",
+          "badge": "Usoro nri"
+        },
+        "site": {
+          "action": "kesara otu ebe nleta",
+          "badge": "Ebe"
+        },
+        "personnalite": {
+          "action": "kesara otu onye ama ama",
+          "badge": "Onye ama ama"
+        },
+        "decouverte": {
+          "action": "kesara otu nchọpụta",
+          "badge": "Nchọpụta"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "kesara otu ọwa telivishọn",
+          "badge": "Ọwa"
+        },
+        "station_radio": {
+          "action": "kesara otu ọdụ redio",
+          "badge": "Ọdụ"
+        },
+        "emission_tele": {
+          "action": "kesara otu mmemme telivishọn",
+          "badge": "Mmemme TV"
+        },
+        "emission_radio": {
+          "action": "kesara otu mmemme redio",
+          "badge": "Mmemme redio"
+        },
+        "episode_tele": {
+          "action": "kesara otu akụkụ telivishọn",
+          "badge": "Akụkụ TV"
+        },
+        "episode_radio": {
+          "action": "kesara otu akụkụ redio",
+          "badge": "Akụkụ redio"
+        },
+        "media": {
+          "action": "kesara otu midia",
+          "badge": "Midia"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Maka gị",
+      "tendances": "Ihe na-ewu ewu"
+    },
+    "resultats": "{n} nsonaazụ | {n} nsonaazụ | {n} nsonaazụ",
+    "sur_publications": "n'ime mbipụta {total}",
+    "erreur_titre": "Enweghị ike ibu akụkọ ndị ọhụrụ",
+    "vide": {
+      "aucun_resultat": "Enweghị nsonaazụ maka ihe ndị a",
+      "titre": "Akụkọ ndị ọhụrụ ka tọgbọ chakoo",
+      "essayer": "Nwaa ụdị ọzọ, mpaghara ọzọ, ma ọ bụ malite ọzọ.",
+      "texte": "Mbipụta sitere na modul nke ikpo okwu a ga-apụta ebe a."
+    },
+    "reinitialiser_filtres": "Tọgharịa nhọcha",
+    "mot_cle": "Okwu isi…",
+    "publications": "{n} mbipụta | {n} mbipụta | {n} mbipụta",
+    "comptes_sur": "A gụrụ ya n'ime mbipụta {total} e bulara.",
+    "tous_territoires": "Mpaghara niile",
+    "membres": "Ndị otu ị ga-amata",
+    "expertise_validee": "Ọkachamara akwadoro"
+  }
+}

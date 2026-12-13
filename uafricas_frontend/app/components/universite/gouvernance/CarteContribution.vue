@@ -23,8 +23,8 @@ defineProps<{
 
 defineEmits<{ agrandirImage: [string[]] }>()
 
-const formatDate = (date: Date) =>
-  new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
+const { formaterDate } = useFormatLocale()
+const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: 'short', year: 'numeric' })
 </script>
 
 <template>
@@ -76,7 +76,7 @@ const formatDate = (date: Date) =>
         <slot name="pied" />
 
         <UniversiteGouvernancePartagePublication
-          class="ml-auto px-2.5 py-1"
+          class="ms-auto px-2.5 py-1"
           :path="chemin"
           :type-objet="typeObjet"
           :id="contribution.id"

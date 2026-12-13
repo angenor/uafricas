@@ -1,0 +1,818 @@
+{
+  "cadence": {
+    "ponctuelle": "Alaa sahaa tabitɗo",
+    "quotidienne": "Ñalawma kala",
+    "hebdomadaire": "Yontere kala",
+    "mensuelle": "Lewru kala"
+  },
+  "cadence_aide": {
+    "ponctuelle": "Sahaa tabitɗo holliraaka : alaa tintinol sahaa.",
+    "quotidienne": "Fecco gooto ina fadaa ñalawma kala, tintinol waktu 6 hade sahaa.",
+    "hebdomadaire": "Fecco gooto ina fadaa yontere kala, tintinol waktu 48 hade sahaa.",
+    "mensuelle": "Fecco gooto ina fadaa lewru kala, tintinol ñalɗi 7 hade sahaa."
+  },
+  "etat_episode": {
+    "brouillon": "Ko winndaa tawo",
+    "en_attente": "Ina fadaa jaɓeede",
+    "publie": "Bayyinaama",
+    "rejete": "Salaama",
+    "suspendu": "Darnaama",
+    "supprime": "Momtaama"
+  },
+  "role_detenteur": {
+    "proprietaire": "Jom",
+    "co_detenteur": "Jom-kawtal",
+    "programmateur": "Jaagorɗo porogaram"
+  },
+  "role_detenteur_description": {
+    "proprietaire": "Baawɗe fof, e noddugol e ittugol joomiraaɓe goɗɓe.",
+    "co_detenteur": "Waylude fiise, toppitaade ko nder e waɗde laawol porogaramuuji.",
+    "programmateur": "Waɗde laawol porogaramuuji tan."
+  },
+  "statut_invitation": {
+    "en_attente": "Ina fadaa jaabawol",
+    "acceptee": "Jaɓaama",
+    "refusee": "Salaama",
+    "expiree": "Sahaa mum ɓennii"
+  },
+  "niveau_alerte": {
+    "approche": "Sahaa ina ɓadii",
+    "depassee": "Sahaa ɓennii",
+    "aucun_episode": "Fecco bayyinaaɗo alaa"
+  },
+  "jour_semaine": {
+    "dimanche": "Alat",
+    "lundi": "Altine",
+    "mardi": "Talaata",
+    "mercredi": "Alarba",
+    "jeudi": "Alkamiisa",
+    "vendredi": "Aljumma",
+    "samedi": "Asaawe"
+  },
+  "role_partie_prenante": {
+    "chaine_tele": "Kanaal telee",
+    "radio": "Rajo",
+    "journaliste": "Jurnalist",
+    "communicateur": "Kabaroowo",
+    "createur_contenu": "Tagoowo ko nder",
+    "influenceur": "Influwanseer",
+    "realisateur": "Realisator",
+    "producteur": "Prodiktor",
+    "autre": "Goɗɗum"
+  },
+  "type_objet": {
+    "chaine_tv": "Kanaal telee",
+    "station_radio": "Rajo",
+    "emission_tele": "Porogaram telee",
+    "emission_radio": "Porogaram rajo",
+    "episode_tele": "Fecco telee",
+    "episode_radio": "Fecco rajo",
+    "animation_programme": "Ɗaɓɓitannde jaagorgol porogaram",
+    "idee_contenu": "Miijo ko nder"
+  },
+  "statut_proposition": {
+    "en_attente": "Ina fadaa jaɓeede",
+    "validee": "Jaɓaama e bayyinaama",
+    "rejetee": "Salaama",
+    "retiree": "Ittaama"
+  },
+  "motif_signalement": {
+    "violence": "Ñiŋgugol e fitina",
+    "racisme": "Ɓaŋŋgal ngoroo walla ɗon-yimɓe",
+    "discrimination": "Seerndugol yimɓe",
+    "mauvaise_gouvernance": "Mantugol laamu bonɗo",
+    "corruption": "Mantugol hanci",
+    "droits_auteur": "Saakugol tawa alaa yamiroore (hakkeeji joom golle)",
+    "autre": "Goɗɗum"
+  },
+  "type_media_article": {
+    "chaine_tv": "kanaal telee",
+    "station_radio": "rajo",
+    "emission_tele": "porogaram telee",
+    "emission_radio": "porogaram rajo",
+    "episode_tele": "fecco telee",
+    "episode_radio": "fecco rajo"
+  },
+  "type_station": {
+    "Nationales": "Leydi",
+    "Local": "Nokku",
+    "International": "Hakkunde leyɗe"
+  },
+  "couverture": {
+    "toute_afrique": "Afirik fof",
+    "territoires": "alaa leydi | leydi {n} | leyɗe {n}"
+  },
+  "nav": {
+    "tele": "Telee",
+    "radio": "Rajo",
+    "international": "Hakkunde leyɗe",
+    "thematiques": "Haalaaji",
+    "territoires": "Leyɗe",
+    "regles_contenu": "Doosɗe ko nder",
+    "radios": "Rajooji",
+    "medias": "Medyaaji",
+    "television": "Telee",
+    "mon_compte": "Konte am"
+  },
+  "page_tele": {
+    "meta_titre": "Telee Afirik | AfricanS",
+    "meta_description": "Ndaaree telee Afirik : porogaram ɓurɗo teeŋtude e yaajeende kaɓirgol fof, caggal ɗuum feccere e kala kanaal telee e ko woni nder mum.",
+    "proposer_contenu": "Hollu ko nder",
+    "titre": "Telee Afirik amen",
+    "sous_titre": "Gorol gootol e kala kanaal telee : porogaramuuji mum ina njillee e yaajeende, no deftere.",
+    "c_est_quoi": "Ko woni Africans Télé ?"
+  },
+  "page_tele_international": {
+    "meta_description": "Kanaaluuji telee ɗi Africans waɗi, rewrude e laawi winndugol.",
+    "description": "Kanaaluuji telee ɗi Africans waɗi. Suɓee laawol winndugol gootol walla ɗuuɗɗi ngam ɓeydude ɓannginde.",
+    "toutes_lignes": "Laawi fof",
+    "vide": "Alaa kanaal Africans jogiiɗo laawi winndugol ɗii",
+    "vide_conseil": "Eto suɓaade goɗɗi, walla laawi fof."
+  },
+  "page_tele_direct": {
+    "meta_titre": "Jonta | Africans Télé",
+    "meta_description": "Telee Afirik ɗe ngonnoo e saakugol jooni.",
+    "description": "Kanaaluuji telee ɗi ngoni e saakugol jooni, rewrude e laawol porogaramuuji mum.",
+    "vide": "Alaa kanaal telee woni e saakugol jooni",
+    "vide_conseil": "Ruttee ɓaawo, walla njillon kanaaluuji fof.",
+    "toutes_chaines": "Kanaaluuji fof"
+  },
+  "page_tele_thematiques": {
+    "meta_description": "Telee Afirik rewrude e haalaaji : pinal, fijirde, kabaaru…",
+    "description": "Kanaaluuji fof, hay to ummii, toppiraaɗi e haalaaji. Suɓee gootal walla ɗuuɗɗi.",
+    "toutes": "Haalaaji fof",
+    "vide": "Alaa kanaal holliiɗo haalaaji ɗii",
+    "vide_conseil": "Eto suɓaade goɗɗi, walla haalaaji fof."
+  },
+  "page_tele_territoires": {
+    "meta_titre": "Telee e leydi | AfricanS",
+    "meta_description": "Telee Afirik rewrude e leydi ɗi ɓe njooɗii.",
+    "description": "Kanaaluuji telee rewrude e leydi ɗi ɓe njooɗii. Kanaaluuji kontinan ina mbayyinee e les kala leydi.",
+    "tous": "Leyɗe fof",
+    "continentales": "alaa kanaal kontinan | kanaal kontinan {n}, mo limaaka e dow, ina ɓeydoo e kala leydi. | kanaaluuji kontinan {n}, ɗi limaaka e dow, ina ɓeydoo e kala leydi.",
+    "vide": "Alaa kanaal jooɗiiɗo leydi ndii",
+    "vide_conseil": "Eto leydi goɗndi."
+  },
+  "page_medias": {
+    "meta_titre": "Africamood : Rajooji & Telee Afirik | AfricanS",
+    "sous_titre": "Njillee e rajooji e telee Afirik amen",
+    "slogan": "Antene ɗiɗi, kontinan gooto",
+    "explorer": "Njillu",
+    "cartes": {
+      "tele": {
+        "titre": "Telee Afirik",
+        "description": "Ndaaree kanaaluuji telee Afirik jonta. Kabaruuji, weltaare e pinal e nder ɓadaare.",
+        "badge": "Telee"
+      },
+      "radio": {
+        "titre": "Rajooji Afirik",
+        "description": "Heɗitee rajooji Afirik ɓurɗi moƴƴude e enternet. Gimi, kabaaru e porogaramuuji keewɗi waktuuji 24 e 24.",
+        "badge": "Rajo"
+      }
+    }
+  },
+  "lecteur": {
+    "reprendre_lecture": "Fuɗɗito ndaargol",
+    "mettre_en_pause": "Darnu",
+    "reprendre": "Fuɗɗito",
+    "pause": "Darnu",
+    "retablir_son": "Ruttin hito",
+    "couper_son": "Taƴ hito",
+    "lecteur_video": "Ndaarorgal widewo",
+    "lecteur_audio": "Heɗorgal hito",
+    "erreur_video": "Widewo oo waawaani ndaareede.",
+    "erreur_contenu": "Ko nder oo waawaani ndaareede.",
+    "service_illisible": "Ko nder oo ina woni e carwi mo min mbaawaa ndaarde ɗoo.",
+    "aucun_media": "Alaa medyaa jokkondirɗo e ko nder oo.",
+    "ouvrir_source": "Uddit ɗo ummii",
+    "lecture_impossible": "ndaargol waawaaka",
+    "position": "Nokku ndaargol",
+    "volume": "Mawnugol hito",
+    "fermer": "Uddu ndaarorgal"
+  },
+  "vedette_plein_ecran": {
+    "vide": "Alaa porogaram saakaaɗo tawo",
+    "vide_conseil": "Ko nder ina hollee ɗoo so bayyinaama tan.",
+    "a_la_une": "Ko ɓuri teeŋtude"
+  },
+  "barre_filtres_tele": {
+    "aria": "Njillu e kanaaluuji telee"
+  },
+  "entete_famille_tele": {
+    "nombre_chaines": "kanaal {n} | kanaal {n} | kanaaluuji {n}"
+  },
+  "choix_famille_tele": {
+    "tout": "Fof"
+  },
+  "catalogue_chaines_tele": {
+    "vide": "Alaa kanaal telee bayyinaaɗo tawo",
+    "vide_conseil": "Ruttee ɗoo seeɗa : kanaaluuji ina ngara.",
+    "voir_plus": "Ndaar kanaaluuji ɓeydiiɗi"
+  },
+  "episodes": "alaa fecco | fecco {n} | fecci {n}",
+  "programmes": "alaa porogaram | porogaram {n} | porogaramuuji {n}",
+  "actions": {
+    "proposer_idee": "Hollu miijo",
+    "demander_animer": "Ɗaɓɓu jaagorde",
+    "contacter": "Jokkondir"
+  },
+  "section_chaine": {
+    "programmes": "alaa porogaram | porogaram {n} | porogaramuuji {n}",
+    "vous_etes_role": "On ngoni {role} kanaal telee oo",
+    "gerer_ma_chaine": "Toppito kanaal am",
+    "gerer": "Toppito",
+    "explorer_chaine": "Njillu e kanaal oo",
+    "voir_tous_programmes": "Ndaar porogaramuuji {n} ɗii",
+    "aucun_programme": "Kanaal telee oo holliraani porogaram tawo.",
+    "a_propos": "Baɗte kanaal oo"
+  },
+  "rangee_contenus": {
+    "precedents": "Ko nder ɓaawo",
+    "suivants": "Ko nder yeeso"
+  },
+  "carte_contenu": {
+    "lire": "Ndaar {titre}"
+  },
+  "bandeau_diffusion": {
+    "programme": "Porogaram",
+    "en_ce_moment": "Jooni",
+    "rediffusion": "Saakitagol",
+    "a_suivre": "Ko jokkata",
+    "a_heure": "e waktu {heure}"
+  },
+  "media_filters": {
+    "type": "Fannu",
+    "genre": "Fannu gimi",
+    "par_type": "Suɓo e fannu porogaram",
+    "par_territoire": "Suɓo e leydi",
+    "tous_territoires": "Leyɗe fof",
+    "par_genre": "Suɓo e fannu gimi",
+    "tous_genres": "Fannuuji fof"
+  },
+  "presentation": {
+    "ce_que_vous_pouvez": "Ko mbaawon waɗude ɗoon",
+    "outils": "Kuutorɗe ngonnduɗe e mon",
+    "objectif": "Faandaare amen",
+    "objectif_texte": "Teddinde innde, pinal e ɓamtaare Afirikaaɓe, humpitinde e faamnude caɗeele mawɗe, e anndinde golle ɓamtaare e kawtal e nder kontinan fof.",
+    "compris": "Mi faamii"
+  },
+  "presentation_tele": {
+    "sous_titre": "Ndaarde Afirik e nate",
+    "intro": "Afirik ina hoolnoo e ina filmoo. {marque} ina rennda telee e porogaramuuji Afirik, gila dokimanteer haa yeewtere, gila kabaaru haa magasin, ngam ndaarde e jalbinde pinal, ɓamtaare, kesɗitinal e {unite}.",
+    "unite": "ngootaagu kontinan",
+    "regarder_titre": "Ndaar porogaramuuji",
+    "regarder_texte": "Porogaramuuji haalaaji, yeewte, dokimanteerji e kabaaruuji ndaarteeɗi e kala sahaa.",
+    "explorer_titre": "Njillu e telee Afirik",
+    "explorer_texte": "Njillee e telee rewrude e leydi e fedde, jokkon porogaram ɓurɗo teeŋtude e kala kanaal.",
+    "outil_streaming": "Saakugol widewo e enternet",
+    "outil_grille": "Laawol porogaramuuji",
+    "outil_une": "Porogaram ɓurɗo teeŋtude",
+    "outil_filtres": "Suɓorɗe e leydi & fedde"
+  },
+  "stations": "alaa rajo | rajo {n} | rajooji {n}",
+  "autres_medias": {
+    "titre": "E nder Africamood kadi",
+    "tele": "Telee Afirik"
+  },
+  "page_radios": {
+    "meta_titre": "Africans Radio : Rajooji Afirik | AfricanS",
+    "meta_description": "Ndaaree rajooji Afirik ɓurɗi moƴƴude. Heɗitee jonta rajooji Afirik hakkunde leyɗe e rajooji leydi.",
+    "sous_titre": "Heɗito Afirik jonta",
+    "c_est_quoi": "Ko woni Africans Radio ?",
+    "slogan": "Fedde rajooji ɗiɗi",
+    "explorer_compte": "Njillu, {compte}",
+    "passerelle_titre": "Laawol mon faade e hito Afirik",
+    "passerelle_texte": "Naatee e keewal gimi e pinal Afirik e nder rajooji amen. Gila ɗaccooje aadaaji haa gimi afrobeats ɓurɗi hesɗude, ndaaree ngalu hito kontinan.",
+    "statistiques": "Limle",
+    "total": "Fof",
+    "categories": {
+      "africans": {
+        "titre": "Rajooji Africans",
+        "description": "Ndaaree rajooji Afirik hakkunde leyɗe ɓurɗi moƴƴude, saakooji gimi e porogaramuuji pinal.",
+        "badge": "Hakkunde leyɗe"
+      },
+      "nationales": {
+        "titre": "Rajooji Leydi",
+        "description": "Heɗitee rajooji kala leydi Afirik e porogaramuuji nokku e kabaruuji diiwaan.",
+        "badge": "Nokku"
+      }
+    }
+  },
+  "page_radio_nationales": {
+    "meta_titre": "Rajooji Leydi | AfricanS",
+    "meta_description": "Heɗitee rajooji leydi Afirik e kala leydi, rajo e rajo, e porogaramuuji mum.",
+    "titre": "Rajooji Leydi",
+    "accroche": "Rajooji leyɗe Afirik, rajo e rajo, e porogaramuuji mum.",
+    "segment": "Leydi",
+    "vide_titre": "Alaa rajo leydi bayyinaaɗo tawo",
+    "vide_texte": "Rajooji leyɗe ina hollee ɗoo."
+  },
+  "page_radio_africans": {
+    "meta_titre": "Rajooji Africans | AfricanS",
+    "meta_description": "Heɗitee Radio Africans : rajooji ɗi lowre ndee waɗi, rajo e rajo, e porogaramuuji mum.",
+    "titre": "Rajooji Africans",
+    "accroche": "Rajooji ɗi Africans waɗi, rajo e rajo, e porogaramuuji mum.",
+    "vide_titre": "Alaa rajo Africans bayyinaaɗo tawo",
+    "vide_texte": "Rajooji ɗi Africans waɗi ina hollee ɗoo."
+  },
+  "vitrine_stations_radio": {
+    "voir_plus": "Ndaar rajooji ɓeydiiɗi",
+    "aucune_filtre": "Alaa rajo fottuɗo e suɓorɗe ɗee",
+    "elargir": "Eto yaajnude yiylo mon.",
+    "reinitialiser_filtres": "Hesɗitin suɓorɗe",
+    "filtres": "Suɓorɗe",
+    "type_programme": "Fannu porogaram",
+    "tous_types": "Fannuuji fof",
+    "contribuer": "Wallito",
+    "attente_validation": "Kala ko hollaa ina fadoo jaɓeede."
+  },
+  "section_station": {
+    "titre_direct": "{nom}, jonta",
+    "ecouter_direct": "Heɗito jonta",
+    "aucun_programme": "Rajo oo holliraani porogaram tawo."
+  },
+  "presentation_radio": {
+    "sous_titre": "Heɗitaade rajooji Afirik jonta",
+    "intro": "Afirik jogii daaŋɗe ujunere, ɗemɗe ujunere e taarihaaji ujunere. {marque} ina rennda rajooji kontinan, leydi, nokku e hakkunde leyɗe, heɗiteteeɗi jonta e heɗorgal gootal, e ɗemɗe amen e gimi amen, {diaspora}.",
+    "diaspora": "ngam ɓadondirde Afirik e diaspora mayre",
+    "objectif_texte": "Jalbinde ɗemɗe e pinal Afirik, ɓeydude yeewtere hakkunde yimɓe e Afirik fof, e saakude kala goɗɗo kabaaru e anndal nafooje, e nder rajo, nokku kala.",
+    "ecouter_titre": "Heɗito rajooji",
+    "ecouter_texte": "Rajooji leydi, nokku e hakkunde leyɗe, heɗiteteeɗi jonta e heɗorgal hito gootal.",
+    "explorer_titre": "Njillu e leydi e fannu",
+    "explorer_texte": "Suɓee rajooji e leydi e fannu gimi ngam tawude rajooji Afirik mon.",
+    "outil_direct": "Heɗitagol jonta",
+    "outil_streaming": "Saakugol hito e enternet",
+    "outil_filtres": "Suɓorɗe e leydi & fannu"
+  },
+  "duree_heures": "{h} h {m}",
+  "barre_filtres_support": {
+    "tout_decocher": "Itt maande fof"
+  },
+  "bloc_identite_support": {
+    "lignes_editoriales": "Laawi winndugol",
+    "couverture": "Ko jooɗii"
+  },
+  "bloc_contacts": {
+    "telephone": "Telefon",
+    "email": "Imeel",
+    "site_web": "Lowre geese",
+    "adresse": "Adires",
+    "contacter": "Jokkondir e {nom}",
+    "ce_media": "medyaa oo"
+  },
+  "equipe_media": {
+    "titre": "Kawtal winndugol",
+    "voir_moins": "ndaar ko ustii",
+    "voir_plus": "ndaar ko ɓeydi ({n})"
+  },
+  "liste_episodes": {
+    "titre": "Fecci",
+    "au_total": "{n} fof",
+    "vide": "Porogaram oo alaa fecco bayyinaaɗo tawo.",
+    "voir_plus": "Ndaar fecci ɓeydiiɗi"
+  },
+  "videos": "alaa widewo | widewo {n} | widewooji {n}",
+  "voir_tous_episodes": "Ndaar fecci {n} ɗii",
+  "page_chaine": {
+    "chaine": "Kanaal telee",
+    "description_defaut": "Kanaal telee {nom}",
+    "meta_titre": "{nom}, Kanaal telee | UAfricas",
+    "introuvable": "Kanaal telee tawaaka",
+    "introuvable_texte": "Kanaal telee oo woodaa, walla ittaama e saakugol.",
+    "retour": "Rutto e telee",
+    "ses_programmes": "Porogaramuuji mum",
+    "aucune_video": "Alaa widewo bayyinaaɗo haa jooni."
+  },
+  "enregistrements": "alaa naatnugol | naatnugol {n} | naatnuuji {n}",
+  "page_station": {
+    "station": "Rajo",
+    "description_defaut": "Rajo {nom}",
+    "meta_titre": "{nom}, Rajo | UAfricas",
+    "introuvable": "Rajo tawaaka",
+    "introuvable_texte": "Rajo oo woodaa, walla ittaama e saakugol.",
+    "retour": "Rutto e rajo",
+    "aucun_enregistrement": "Alaa naatnugol bayyinaaɗo haa jooni.",
+    "voir_tous": "Ndaar naatnuuji {n} ɗii"
+  },
+  "page_emission": {
+    "description_defaut": "Porogaram {titre}",
+    "meta_titre": "{titre}, {famille} | UAfricas",
+    "introuvable": "Porogaram tawaaka",
+    "introuvable_texte": "Porogaram oo woodaa, walla bayyinaaka.",
+    "reactions": "Jaabawuuji e porogaram oo",
+    "vide_videos": "Alaa widewo bayyinaaɗo tawo e porogaram oo.",
+    "vide_enregistrements": "Alaa naatnugol bayyinaaɗo tawo e porogaram oo."
+  },
+  "page_episode": {
+    "emission": "Porogaram",
+    "description_defaut_tele": "Porogaram {titre}",
+    "description_defaut_radio": "Porogaram rajo {titre}",
+    "introuvable": "Porogaram tawaaka",
+    "introuvable_texte": "Porogaram oo woodaa, walla ittaama e saakugol.",
+    "episode_numero": "Fecco {n}",
+    "autres_episodes": "Fecci goɗɗi",
+    "voir_programme": "Ndaar porogaram",
+    "en_ecoute": "Ina heɗitee",
+    "animation": "Jaagorɗo :",
+    "production": "Prodiksiyoŋ :"
+  },
+  "reactions": {
+    "je_n_aime_pas": "Mi yiɗaa"
+  },
+  "commentaires": {
+    "vide_erreur": "Haalaare mon ina woni meho.",
+    "trop_long": "Haalaare ndee fotaani ɓurde alkule {max}.",
+    "erreur_envoi": "Juumre e neldugol. Eto kadi.",
+    "membre": "Terɗo",
+    "placeholder": "Senndee miijo mon e ko nder oo…",
+    "connexion": "{lien} ngam acciɗe haalaare.",
+    "connectez_vous": "Naatee",
+    "aucun": "Haalaare alaa haa jooni : laatee aranndo jaabaade.",
+    "afficher_plus": "Hollu haalaaji ɓeydiiɗi"
+  },
+  "partager": {
+    "erreur": "Juumre e senndugol. Eto kadi.",
+    "titre": "Senndu ko nder oo",
+    "texte": "Ndaaree {titre} e AfricanS",
+    "vous_partagez": "Ina mbaɗon senndude {titre}."
+  },
+  "signaler": {
+    "titre": "Habru ko nder oo",
+    "vous_signalez": "Ina mbaɗon habrude {titre} kawtal ndaarooɓe.",
+    "seuil_atteint": "On njaaraama. Ko nder oo hewtii keerol habruuji : ittaama e saakugol jooni, jom laamu lowre ndaarat ɗum.",
+    "deja_signale": "On mbaɗiino habrude ko nder oo. Habru mon ina danndii.",
+    "enregistre": "On njaaraama, habru mon danndaama. Jom laamu lowre ndaarat ɗum.",
+    "signale": "Habraama"
+  },
+  "regles": {
+    "sous_titre": "Ko fotaani woodde e saakuuji amen",
+    "intro": "Antene Telee e Rajo Africans ina udditii e kala daande kontinan. Udditaare ndee ina ɗaɓɓi huunde : {exigence}.",
+    "exigence": "alaa ko nder waawi lorlude yimɓe, leñi walla laamu moƴƴo",
+    "interdits": "Ko nder haɗaaɗo",
+    "attendons": "Ko min ngaartoto",
+    "signaler_titre": "Habrude ko nder",
+    "signaler_texte": "Kala terɗo naatɗo ina waawi habrude ko nder, laabi gooti e kala ko nder. So habruuji seertuɗi ɓurii limoore woɗnde, ko nder oo ina {retrait} haa jom laamu lowre ndaara ɗum : ina waawi ruttinde ɗum walla momtude ɗum fey.",
+    "retrait": "ittee e saakugol e hoore mum",
+    "violence_titre": "Fitina",
+    "violence_detail": "Mantugol, ñiŋgugol walla hoynugol fitina e kala no o wayi.",
+    "racisme_titre": "Ɓaŋŋgal ngoroo",
+    "racisme_detail": "Konnguɗi ɓaŋŋgal ngoroo, ɗon-yimɓe walla ɓeydooji nganyaandi hakkunde leñi.",
+    "discrimination_titre": "Seerndugol yimɓe",
+    "discrimination_detail": "Ko nder seerndooɗo yimɓe e worɓe walla rewɓe, ɗo ummii, diina walla paddi.",
+    "gouvernance_titre": "Laamu bonɗo",
+    "gouvernance_detail": "Teddingol golle luutndiiɗe nafoore renndo e laamu sariya.",
+    "corruption_titre": "Hanci",
+    "corruption_detail": "Mantugol, hujjaade walla hoynugol hanci.",
+    "diffusion_titre": "Saakugol tawa alaa yamiroore",
+    "diffusion_detail": "Saakitagol golle tawa a jogaaki hakkeeji mum.",
+    "attente_sources": "Ɗo ko ummii ina anndaa",
+    "attente_respect": "Teddinde yimɓe",
+    "attente_verifiable": "Konngol tabbintinteengol",
+    "attente_droits": "Hakkeeji saakugol jogaaɗi",
+    "attente_ton": "Haala mbaɗooka"
+  },
+  "contacter_support": {
+    "titre": "Jokkondir e « {nom} »",
+    "sous_titre": "Mesaaj mon ina uddita yeewtere sirru e kawtal medyaa oo.",
+    "envoye": "Mesaaj neldaama",
+    "envoye_texte": "Yeewtere ndee udditaama : kaaldi ina njokkoo e nder mesaajiiji mon.",
+    "ouvrir_messagerie": "Uddit mesaajiiji",
+    "connexion_requise": "Ina waɗɓe naatde ngam neldude mesaaj.",
+    "votre_message": "Mesaaj mon",
+    "placeholder": "Hollee porojee mon, ɗaɓɓitannde mon walla ko kawtal hollirton…"
+  },
+  "selecteur_thematiques": {
+    "thematique_chaine": "Haala kanaal telee",
+    "une_selectionnee": "1 suɓaama",
+    "aucune": "alaa",
+    "selectionnees": "{n} suɓaama | {n} suɓaama | {n} suɓaama",
+    "filtrer": "Suɓo haalaaji…",
+    "aucune_recherche": "Alaa haala fottuɗo e yiylo oo.",
+    "requis_unique": "Kanaal haala fotii hollude haala mum.",
+    "requis": "Medyaa bayyinaaɗo fotii jogaade haala gooto e ɓuri."
+  },
+  "selecteur_couverture": {
+    "titre": "Leyɗe jooɗaaɗe",
+    "continentale_aide": "Medyaa oo ina hollee e kala leydi, hay sinno suɓorde ndee no wayi.",
+    "choisis": "Leyɗe suɓaaɗe",
+    "selectionnes": "Leydi {n} suɓaama. | Leydi {n} suɓaama. | Leyɗe {n} suɓaama.",
+    "filtrer": "Suɓo leyɗe…",
+    "aucun_recherche": "Alaa leydi fottundi e yiylo oo.",
+    "requis": "Medyaa bayyinaaɗo fotii hollude leydi wootere e ɓuri, walla jooɗaade Afirik fof."
+  },
+  "proposition_support": {
+    "succes_texte": "Ina {attente} kawtal {nom}. Hay huunde bayyinataake hade ñaawoore waɗeede. Jokkee yeeso yahdu mum gila {lien}.",
+    "en_attente_decision": "fadi ñaawoore",
+    "vos_propositions": "ko kolliɗon"
+  },
+  "proposer_idee": {
+    "la_chaine": "kanaal telee oo",
+    "la_station": "rajo oo",
+    "requis": "Tiitoonde, sifaa e sabaabu ina waɗɓe.",
+    "titre": "Hollu miijo ko nder",
+    "sous_titre": "To kawtal {nom}",
+    "succes": "Miijo neldaama !",
+    "compte_requis": "Hollugol miijo ina ɗaɓɓi konte.",
+    "info": "Miijo mon ina neldaa kawtal {nom}, ɗum tan ñaawata jaɓde ɗum. Miijo jaɓaaɗo tagataa ko nder e hoore mum : ina wallita miijo winndugol {support}.",
+    "champ_titre": "Tiitoonde miijo",
+    "champ_titre_placeholder": "Misal : Kabaaru baɗte kesɗitinaaji ɓuuɗi e amen",
+    "champ_description": "Sifaa ɓannguɗo",
+    "champ_description_placeholder": "Sifee haala, no ɗum waɗirtee, yimɓe ɓe faandaa…",
+    "champ_justification": "Ko saabi miijo oo ?",
+    "champ_justification_placeholder": "Konngol ngol ina jokkida miijo mon to kawtal winndugol.",
+    "envoyer": "Neldu miijo"
+  },
+  "demander_animation": {
+    "cette_chaine": "kanaal telee oo",
+    "cette_station": "rajo oo",
+    "requis": "Kuuje maandinaaɗe asterisk fof ina waɗɓe.",
+    "titre": "Ɗaɓɓu jaagorde porogaram",
+    "sous_titre": "E {nom}",
+    "succes": "Ɗaɓɓitannde neldaama !",
+    "compte_requis": "Ɗaɓɓugol jaagorde porogaram ina ɗaɓɓi konte.",
+    "avertissement_titre": "Ɗaɓɓitannde ndee ina ɓuri porogaram gooto.",
+    "avertissement": "So jaɓaama, on laatoto {codetenteur} : on mbaawat toppitaade ko nder {support} e laawol porogaramuuji mum, no kawtal mum jooni.",
+    "codetenteur": "jom-kawtal {nom}",
+    "champ_nom": "Innde porogaram njiɗaaɗo",
+    "champ_nom_placeholder": "Misal : Konnguɗi baylooɓe",
+    "champ_presentation": "Hollirde porojee",
+    "champ_presentation_placeholder": "No waɗirtee, juuteendi, sahaa saakugol, yimɓe ɓe faandaa, haala…",
+    "champ_experience": "Ndaarndaagal mon e golle mon",
+    "champ_experience_placeholder": "Holi on ? Ndaarndaagal jaagorgol walla prodiksiyoŋ ngal njogiɗon ?",
+    "champ_justification": "Ko saabi ɗaɓɓitannde ndee ?",
+    "champ_justification_placeholder": "Konngol ngol ina jokkida ɗaɓɓitannde mon to kawtal medyaa oo.",
+    "envoyer": "Neldu ɗaɓɓitannde"
+  },
+  "proposer_media": {
+    "err_nom": "Innde ina waɗɓe.",
+    "err_justification": "Firee e konnguɗi seeɗa ko saabi kolliɗon ko nder oo.",
+    "err_thematique": "Suɓee haala kanaal telee oo.",
+    "err_territoires": "Suɓee leydi wootere walla ɗuuɗɗi, walla « Leyɗe fof ».",
+    "err_role": "Hollee e no kolliron medyaa oo.",
+    "err_role_autre": "Ɓannginee golle suɓaaɗe e les « Goɗɗum ».",
+    "err_chaine": "Suɓee kanaal telee mo porogaram oo jokkondirata.",
+    "err_station": "Suɓee rajo mo porogaram oo jokkondirata.",
+    "err_theme": "Suɓee haala mawɗo.",
+    "err_theme_autre": "Ɓannginee haala mawɗo suɓaaɗo e les « Goɗɗum ».",
+    "etape_contenu": "Ko nder",
+    "etape_fichiers": "Fiise & ɗo ummii",
+    "etape_envoi": "Jokkondiral & neldugol",
+    "sous_titre": "Jom laamu lowre ndaarat ɗum hade bayyineede",
+    "succes": "Ko hollaa neldaama !",
+    "succes_texte": "Jom laamu lowre ndaarat ɗum hade bayyineede. Ina mbaawon jokkude yeeso yahdu mum gila {lien}.",
+    "compte_requis": "Hollugol ko nder ina ɗaɓɓi konte.",
+    "info": "Ko kolliɗon ina ndaaree e jom laamu lowre hade kala bayyingol. Hollotaake e lowre ndee si wonaa so jaɓaama.",
+    "que_proposez": "Ko kolliron ?",
+    "nom": "Innde",
+    "nom_placeholder": "Innde kanaal telee, rajo walla porogaram",
+    "description_placeholder": "Hollee ko nder oo e konnguɗi seeɗa…",
+    "portee_chaine": "Ko kanaal telee oo jooɗii",
+    "portee_station": "Ko rajo oo jooɗii",
+    "territoriale": "Leydi",
+    "territoriale_aide": "Leydi wootere walla ɗuuɗɗi, walla Afirik fof.",
+    "thematique": "Haala",
+    "thematique_aide": "Haala gooto tan, e leyɗe fof.",
+    "choisir_thematique": "Suɓo haala…",
+    "thematique_info": "Alaa leydi hollirteendi : kanaal haala ina jooɗii leyɗe fof e hoore mum.",
+    "a_quel_titre": "E no kolliron medyaa oo ?",
+    "choisir": "Suɓo…",
+    "precisez_role": "Ɓanngin golle mon",
+    "chaine_rattachement": "Kanaal telee jokkondirɗo",
+    "station_rattachement": "Rajo jokkondirɗo",
+    "choisir_chaine": "Suɓo kanaal telee…",
+    "choisir_station": "Suɓo rajo…",
+    "aucune_chaine": "Alaa kanaal telee bayyinaaɗo haa jooni. Hollee gooto adan, walla fadee jaɓeede mum.",
+    "aucune_station": "Alaa rajo bayyinaaɗo haa jooni. Hollee gooto adan, walla fadee jaɓeede mum.",
+    "theme_phare": "Haala mawɗo",
+    "choisir_theme": "Suɓo haala…",
+    "autre_preciser": "Goɗɗum (ɓanngin)",
+    "precisez_theme": "Ɓanngin haala mawɗo",
+    "audio": "Hito",
+    "flux": "Laawol saakugol",
+    "lien_placeholder": "…walla ɓattin jokkol (YouTube, saakugol e enternet…)",
+    "fichier_choisi": "Fiise suɓaaɗo : {nom}, nokku jokkol ngol darnaama.",
+    "image_couverture": "Natal dowrol",
+    "source": "Ɗo medyaa oo ummii",
+    "source_placeholder": "Ɗo ko nder oo ummii ?",
+    "auteur": "Joom ko nder",
+    "auteur_placeholder": "Holi waɗi ɗum ?",
+    "contacts_titre": "Jokkondiral medyaa mon",
+    "contacts_aide_chaine": "Wonaa waɗɓe. Humpito ɗii ina hollee e hello rennda kanaal telee mon so ko hollaa jaɓaama : waɗee ɗoon ko njiɗon yimɓe fof anndude tan.",
+    "contacts_aide_station": "Wonaa waɗɓe. Humpito ɗii ina hollee e hello rennda rajo mon so ko hollaa jaɓaama : waɗee ɗoon ko njiɗon yimɓe fof anndude tan.",
+    "adresse_placeholder": "Jooɗorde, kartiye, saare",
+    "pourquoi": "Ko saabi kolliɗon ko nder oo ?",
+    "pourquoi_placeholder": "Konngol ngol ina jokkida ko kolliɗon to jom laamu lowre.",
+    "soumettre": "Neldu"
+  },
+  "page_propositions": {
+    "fil": "Medyaaji hollaaɗi",
+    "titre": "Medyaaji ɗi kolliɗon",
+    "sous_titre": "Jokkee ndaargol kanaaluuji telee, rajooji e porogaramuuji ɗi kolliɗon.",
+    "meta_titre": "Medyaaji ɗi kolliɗon | UAfricas",
+    "vide": "On kolliraani hay medyaa gooto tawo.",
+    "vide_conseil": "Butoŋ « Hollu ko nder » ina woni e hello Rajo e Telee.",
+    "proposee_le": "hollaama ñalnde {date}",
+    "motif_refus": "Sabaabu salaare :",
+    "publiee": "Bayyinaama e lowre.",
+    "commentaire_admin": "Haalaare jom laamu lowre : {commentaire}",
+    "retirer": "Itt ko hollaa oo"
+  },
+  "demandes_engagement": {
+    "sans_titre": "Ɗaɓɓitannde alaa tiitoonde",
+    "chargement": "Ina loowa ɗaɓɓitanɗe…",
+    "vide": "Alaa ɗaɓɓitannde fadaande. Miijooji ko nder e ɗaɓɓitanɗe jaagorgol ɗe yillooɓe neldi ina hollee ɗoo.",
+    "proposee_par": "Hollaama e {nom}",
+    "accepter_info": "Jaɓugol ɗaɓɓitannde ndee ina ɓeyda {nom} e kawtal medyaa oo : ina waawi jaagorde sahaaji saakugol.",
+    "accepter": "Jaɓ",
+    "refuser": "Salo",
+    "proprietaire_seul": "Jom medyaa oo tan ñaawata ɗaɓɓitanɗe ɗee.",
+    "motif_refus": "Sabaabu salaare",
+    "minimum": "(alkule {n} ɓurɗe famɗude)",
+    "motif_placeholder": "Firanee winndiyanke oo ñaawoore mon…",
+    "confirmer_refus": "Tabbintin salaare"
+  },
+  "co_detenteurs": {
+    "utilisateur": "Kuutoro",
+    "invitation_envoyee": "Noddaango neldaama to {email}.",
+    "invitation_enregistree": "Noddaango danndaama ngam {email} : ina hollee mo so o winditi tan.",
+    "confirmer_retrait": "Itt {nom} e joomiraaɓe medyaa oo ?",
+    "titre": "Joomiraaɓe medyaa",
+    "sous_titre": "Yimɓe yamiraaɓe toppitaade kanaal telee oo walla rajo oo.",
+    "vous": "(on)",
+    "retirer": "Itt {nom}",
+    "aucun": "Alaa jom gollotooɗo e medyaa oo.",
+    "inviter_personne": "Noddu neɗɗo",
+    "email_placeholder": "adires{'@'}exemple.org",
+    "inviter": "Noddu",
+    "anciens": "Joomiraaɓe ɓennuɓe",
+    "retire_le": "Ittaama ñalnde {date}"
+  },
+  "gestion_equipe": {
+    "compte_rattache": "Konte jokkondirɗo",
+    "enregistree": "Kawtal danndaama, neɗɗo {n}. | Kawtal danndaama, neɗɗo {n}. | Kawtal danndaama, yimɓe {n}.",
+    "videe": "Kawtal ɓoltaama.",
+    "aide": "Yimɓe waɗooɓe ko nder oo. Innde e golle ina waɗɓe ; leydi e jokkondiral wonaa waɗɓe.",
+    "ajouter": "Ɓeydu neɗɗo",
+    "vide": "Alaa neɗɗo hollaaɗo. Feccere « kawtal » hollotaake e hello rennda.",
+    "position": "Nokku {n}{suffixe}",
+    "remonter": "Ɓeydu dow",
+    "descendre": "Jippin",
+    "retirer": "Itt neɗɗo oo",
+    "nom": "Yettoore",
+    "prenom": "Innde",
+    "fonction": "Golle",
+    "fonction_placeholder": "Hooreejo porogaramuuji",
+    "territoire_placeholder": "Senegaal",
+    "contact": "Jokkondiral golle",
+    "contact_placeholder": "redaction{'@'}exemple.org",
+    "compte": "Konte UAfricas :",
+    "rattache": "jokkondiraama",
+    "non_rattache": "jokkondiraaka",
+    "fermer": "uddu",
+    "rechercher": "yiylo",
+    "detacher": "seerndu",
+    "recherche_placeholder": "Yettoore, innde walla imeel",
+    "chercher": "Yiylo",
+    "recherche_en_cours": "Ina yiyloo…",
+    "aucun_compte": "Alaa konte tawaaɗo. Ɗum haɗataa : fiise alaa konte ina moƴƴi kadi.",
+    "incomplet": "Kala neɗɗo fotii jogaade innde e golle.",
+    "enregistrer": "Danndu kawtal",
+    "annuler": "Firtu baylugol am",
+    "suffixe_ordinal": {
+      "zero": ".",
+      "one": ".",
+      "two": ".",
+      "few": ".",
+      "many": ".",
+      "other": "."
+    }
+  },
+  "gestion_episodes": {
+    "media_audio": "Fiise walla jokkol hito",
+    "media_video": "Fiise walla jokkol widewo",
+    "err_titre": "Tiitoonde fecco ina waɗɓe.",
+    "err_media": "Fecco waawaa tageede tawa alaa medyaa mum.",
+    "mis_a_jour": "Fecco hesɗitinaama.",
+    "err_creation": "Tagugol waawaaka",
+    "publie": "Fecco bayyinaama.",
+    "soumis": "Fecco neldaama : yimɓe ndaarat ɗum so jaɓaama.",
+    "supprime": "Fecco momtaama.",
+    "err_suppression": "Momtugol waawaaka",
+    "err_ordre": "Toppitagol salaama",
+    "err_operation": "Golle salaama",
+    "ajouter": "Ɓeydu fecco",
+    "info_validation": "Kala fecco ko naatnuɗon ina fadoo jaɓeede. Salaare ina hewtoo mon e sabaabu mum, fecco oo ina waawi waylaade ngam neldeede kadi.",
+    "vide": "Porogaram oo alaa fecco tawo.",
+    "monter": "Ɓeydu dow",
+    "media_manquant": "Medyaa alaa",
+    "motif_refus": "Sabaabu salaare : {motif}",
+    "retirer_une": "Itt e ko ɓuri teeŋtude",
+    "mettre_une": "Waɗ e ko ɓuri teeŋtude",
+    "modifier_titre": "Waylu fecco",
+    "nouveau_titre": "Fecco keso",
+    "titre_placeholder": "Tiitoonde fecco",
+    "remplacer_media": "Waylugol medyaa fecco bayyinaaɗo ina ruttina mo e jaɓeede.",
+    "numero": "Limoore fecco",
+    "duree": "Juuteendi (minti)",
+    "confirmer_suppression": "Momtu « {titre} » ?",
+    "suppression_info": "Fecco oo ina yalta e taarigol e nokku rennda. Jaabawuuji e haalaaji mum ina ndanndee."
+  },
+  "cadence_courte": {
+    "quotidienne": "Ñalawma kala",
+    "hebdomadaire": "Yontere",
+    "ponctuelle": "Sahaa goɗɗo",
+    "mensuelle": "Lewru"
+  },
+  "grille": {
+    "programme_inconnu": "Porogaram anndaaka",
+    "confirmer_suppression": "Momtu sahaa {heure} ?",
+    "titre": "Laawol porogaramuuji",
+    "fuseau": "Waktuuji ina hollaa e {fuseau} si wonaa ko woɗɗi.",
+    "ajouter": "Ɓeydu sahaa",
+    "vide": "Alaa sahaa jaagoraaɗo.",
+    "creer_premier": "Tagu sahaa aranuuɗo",
+    "ajouter_jour": "Ɓeydu sahaa ñalnde {jour}",
+    "aucun": "Alaa sahaa.",
+    "ep_court": "fec. {n}",
+    "indisponible": "Porogaram alaa : sahaa oo anndinataa hay huunde.",
+    "modifier_titre": "Waylu sahaa",
+    "nouveau_titre": "Sahaa keso",
+    "choisir_programme": "Suɓo porogaram…",
+    "episodes_publies": "alaa fecco bayyinaaɗo | fecco bayyinaaɗo {n} | fecci bayyinaaɗi {n}",
+    "cadence": "sahaa {cadence}",
+    "sans_episode": "So alaa fecco bayyinaaɗo, sahaa oo anndinataa yimɓe hay huunde.",
+    "recurrence": "Ruttagol",
+    "chaque_semaine": "Yontere kala",
+    "tous_les_jours": "Ñalawma kala",
+    "jour": "Ñalawma",
+    "heure_debut": "Waktu fuɗɗoode",
+    "duree": "Juuteendi (minti)",
+    "fuseau_horaire": "Fannu waktu",
+    "date_effet": "Ñalnde fuɗɗoode taarigol",
+    "date_effet_aide": "Fecco aranuuɗo porogaram oo ina saakee e ñalnde ndee ; goɗɗi ina njokka e doosɗe fecci, caggal ɗuum seri ndii ina fuɗɗitoo.",
+    "fin_prevue": "Ina gasa e waktu {heure}.",
+    "prochaine": "Ko jokkata",
+    "rotation": "Taarigol tabitinaama e ñalnde {date}",
+    "rediffusion": "saakitagol"
+  },
+  "mes_supports": {
+    "err_titre": "Tiitoonde ina waɗɓe.",
+    "err_creation": "Tagugol waawaaka.",
+    "vide": "On njogaaki hay medyaa gooto haa jooni.",
+    "vide_aide": "Neɗɗo ina laatoo jom so ko o holli e kanaal telee walla rajo jaɓaama : o laatoto jom mum, walla so o jaɓii noddaango jom.",
+    "mes_invitations": "Noddaangooji am",
+    "echeances": "Sahaaji porogaramuuji mon",
+    "attendu_le": "ina fadaa ñalnde {date}",
+    "deja_soumis": "alaa fecco neldaaɗo | fecco {n} neldaama, ina fadi jaɓeede. | fecci {n} neldaama, ina fadi jaɓeede.",
+    "aucun_episode": "Porogaram oo alaa fecco bayyinaaɗo : sahaaji mum anndinataa hay huunde.",
+    "support": "Medyaa",
+    "sans_nom": "Medyaa alaa innde",
+    "depuis": "Jom gila ñalnde {date}",
+    "page_publique": "Ndaar hello rennda",
+    "fermer_gestion": "Uddu toppitagol",
+    "programmes": "Porogaramuuji",
+    "nouveau_programme": "Porogaram keso",
+    "aucun_programme": "Alaa porogaram haa jooni. Porogaram ina hollee tawa alaa fiise : fecci mum ngarat ɓaawo.",
+    "en_attente": "{n} ina fadaa",
+    "refuses": "alaa ko salaa | {n} salaama | {n} salaama",
+    "masquer_episodes": "Suuɗ fecci",
+    "gerer_episodes": "Toppito fecci",
+    "equipe_de": "Kawtal « {titre} »",
+    "grille_sans_programme": "Medyaa oo alaa porogaram tawo : tagee gooto hade mahde laawol mum.",
+    "thematique_support": "Haala medyaa",
+    "thematiques_couverture": "Haalaaji & leyɗe jooɗaaɗe",
+    "support_thematique": "Medyaa haala : ina jooɗii leyɗe fof e hoore mum, alaa leydi winndetee.",
+    "fiche_enregistree": "Fiise danndaama.",
+    "enregistrer_fiche": "Danndu fiise",
+    "demandes": "Ɗaɓɓitanɗe heɓaaɗe",
+    "demandes_aide": "Miijooji ko nder ɗi yillooɓe neldi e ɗaɓɓitanɗe jaagorgol neldaaɗe medyaa oo.",
+    "acces": "Toppitagol naatgol",
+    "acces_aide": "Holi waawi toppitaade medyaa oo : joomiraaɓe-kawtal e jaagorɓe porogaram. Ɗum wayloyataa kawtal winndugol bayyinaangal e dow.",
+    "creation_aide": "E {nom}. Porogaram oo ina tagee no ko winndaa tawo ; ina laatoo rennda so fecco mum gooto jaɓaama.",
+    "titre_placeholder": "Misal : Yeewtere Mawnde",
+    "periodicite": "Sahaa tabitɗo",
+    "periodicite_aide": "Ina nafa tintinde mon sahaa ɓennuɗo tawa alaa fecco, wonaa ñaawde saakugol.",
+    "creer_programme": "Tagu porogaram"
+  },
+  "page_mes_supports": {
+    "titre": "Medyaaji am",
+    "sous_titre": "Kanaaluuji telee e rajooji ɗi njogiɗon : laawol porogaramuuji mum en, ɗaɓɓitanɗe heɓaaɗe e yimɓe wallooɓe mon.",
+    "meta_titre": "Medyaaji am | UAfricas"
+  },
+  "page_invitations": {
+    "fil": "Noddaangooji medyaa",
+    "titre": "Noddaangooji medyaa am",
+    "sous_titre": "Noddaangooji jogondirde kanaal telee walla rajo ɗi neldaa mon.",
+    "meta_titre": "Noddaangooji medyaa am | UAfricas",
+    "acceptee": "Noddaango jaɓaama.",
+    "voir_supports": "Ndaar medyaaji am",
+    "vide": "Alaa noddaango heɓaaɗo.",
+    "vide_aide": "Jom kanaal telee walla rajo ina waawi noddude mon tawtaade kawtal mum.",
+    "invitation_du": "noddaango ñalnde {date}",
+    "propose_role": "{invitant} ina hollira mon golle {role}.",
+    "expiree": "Noddaango oo sahaa mum ɓennii ñalnde {date} ; jaabaade ɗum waawaaka kadi.",
+    "repondre_avant": "Jaabo hade ñalnde {date}",
+    "retrouver": "Tawu medyaa oo e « Medyaaji am »",
+    "un_detenteur": "Jom medyaa gooto"
+  }
+}

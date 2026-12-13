@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Explora nuestras bibliotecas digitales y humanas africanas",
+    "accroche": "Explora nuestras bibliotecas digitales y humanas africanas",
+    "explorer": "Explorar →",
+    "numerique": {
+      "alt": "Biblioteca digital",
+      "badge": "Digital",
+      "titre": "Biblioteca Digital",
+      "texte": "Accede a miles de libros, artículos y documentos africanos. Tu patrimonio cultural a un clic.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Documentos"
+    },
+    "humaine": {
+      "alt": "Biblioteca humana",
+      "badge": "Humana",
+      "titre": "Bibliotecas Humanas",
+      "texte": "Conoce a personas-libro y comparte historias vivas. La experiencia humana en el centro del saber.",
+      "tag_temoignages": "Testimonios",
+      "tag_partages": "Intercambios"
+    },
+    "stats": {
+      "documents": "Documentos disponibles",
+      "personnes_livres": "Personas-libro",
+      "territoires": "Territorios representados",
+      "contenu": "Contenido africano"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica: Biblioteca digital | AfricanS",
+    "meta_description": "Accede a miles de libros y documentos africanos.",
+    "sous_titre": "Todo el conocimiento sobre África, a un clic",
+    "aide": "¿Qué es Librafrica?",
+    "deposer": "Subir un documento",
+    "rechercher_sr": "Buscar un documento",
+    "recherche_placeholder": "Título, autor, palabra clave…",
+    "cliquer_consulter": "Haz clic para consultar",
+    "lecture_seule": "Solo lectura",
+    "telechargeable": "Descargable",
+    "aucun_document": "No se encontró ningún documento",
+    "aucun_document_aide": "Prueba otra palabra clave u otro tipo de documento.",
+    "contribuer_titre": "Contribuir",
+    "contribuer_texte": "Trabajo de fin de estudios, tesis, informe, estudio o publicación: sube tus trabajos para hacerlos accesibles al mayor número de personas.",
+    "erreur_creation": "Error al crear el documento."
+  },
+  "types_document": {
+    "livre": "Libro",
+    "article_revue": "Artículo de revista",
+    "rapport": "Informe",
+    "roman": "Novela",
+    "these": "Tesis",
+    "memoire": "Trabajo de fin de estudios",
+    "autre": "Otro"
+  },
+  "rapports": {
+    "auteur": "Autor",
+    "co_auteur": "Coautor",
+    "aucun": "Ninguno"
+  },
+  "depot": {
+    "titre": "Subir un documento",
+    "sous_titre": "Paso {n} de {total}: {etape}",
+    "etapes_aria": "Pasos de la subida",
+    "utilisateur": "Usuario",
+    "etapes": {
+      "document": "El documento",
+      "classement": "La clasificación",
+      "auteur": "El autor"
+    },
+    "champs": {
+      "titre": "Título del documento *",
+      "titre_placeholder": "Escribe el título",
+      "description": "Descripción *",
+      "description_placeholder": "Describe el contenido del documento",
+      "pdf": "Documento PDF *",
+      "televerser": "Haz clic para subir",
+      "couverture": "Imagen de portada",
+      "facultative": "Opcional",
+      "type": "Tipo de documento *",
+      "type_choisir": "Selecciona un tipo",
+      "acces": "Acceso *",
+      "acces_choisir": "Selecciona un tipo de acceso",
+      "date": "Fecha de publicación *",
+      "auteur": "Información sobre el autor *",
+      "auteur_placeholder": "Biografía e información sobre el autor",
+      "rapport": "Tu relación con el documento",
+      "rapport_choisir": "Selecciona tu relación",
+      "consentement": "Yo, {nom}, acepto la difusión de esta publicación."
+    },
+    "manques": {
+      "titre": "El título del documento es obligatorio.",
+      "description": "La descripción es obligatoria.",
+      "pdf": "El documento PDF es obligatorio.",
+      "type": "Elige un tipo de documento.",
+      "acces": "Elige un tipo de acceso.",
+      "date": "La fecha de publicación es obligatoria.",
+      "auteur": "La información sobre el autor es obligatoria.",
+      "consentement": "Debes aceptar la difusión de esta publicación."
+    },
+    "envoi_en_cours": "Enviando…",
+    "deposer": "Subir"
+  },
+  "humaine": {
+    "titre_page": "Humantech: Bibliotecas humanas | AfricanS",
+    "meta_description": "Descubre a las personas-libro y comparte historias vivas.",
+    "sous_titre": "Conocer a quienes llevan la memoria del continente",
+    "aide": "¿Qué es Humantech?",
+    "devenir": "Convertirme en biblioteca humana",
+    "statut": {
+      "en_attente_titre": "Tu solicitud está en revisión",
+      "en_attente_texte": "Enviada el {date}, un administrador la tramitará próximamente.",
+      "valide_titre": "Eres una biblioteca humana",
+      "valide_texte": "Tu inscripción ha sido validada. Tu perfil es visible en la lista de abajo.",
+      "rejete_titre": "Tu solicitud no ha sido aceptada",
+      "rejete_texte": "Puedes enviar una nueva candidatura."
+    },
+    "rechercher_sr": "Buscar una persona de referencia",
+    "recherche_placeholder": "Nombre, especialidad, palabra clave…",
+    "voir_profil": "Ver perfil",
+    "aucune": "No se encontró ninguna biblioteca humana",
+    "aucune_aide": "Prueba otra palabra clave u otra especialidad.",
+    "transmettre_titre": "Transmitir",
+    "transmettre_texte": "Anciano, griot, experto, testigo de la historia: presenta lo que deseas transmitir y únete al directorio de personas de referencia.",
+    "inscription": {
+      "sous_titre": "Un administrador revisará tu candidatura.",
+      "connexion": "Inicia sesión para presentar tu candidatura.",
+      "fonction": "Cargo / Oficio",
+      "fonction_placeholder": "Ej.: griot y narrador, antropólogo, profesor…",
+      "territoire": "Territorio de origen",
+      "territoire_choisir": "Seleccionar un territorio",
+      "biographie": "Biografía",
+      "biographie_placeholder": "Describe tu trayectoria, tus conocimientos y lo que deseas compartir…",
+      "biographie_aide": "{n} / {min} caracteres como mínimo",
+      "specialites": "Especialidades",
+      "en_cours": "Inscribiendo…",
+      "valider": "Validar mi inscripción",
+      "erreur": "Error durante la inscripción."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "No me gusta",
+    "recommander": "Recomendar",
+    "recommande": "Recomendado",
+    "connexion": "Inicia sesión para dar Me gusta, comentar o recomendar esta biblioteca humana.",
+    "recommandations": "Recomendaciones ({n})",
+    "commentaires": "Comentarios ({n})",
+    "commentaire_placeholder": "Comparte tu experiencia con esta biblioteca humana…",
+    "aucun_commentaire": "Aún no hay comentarios.",
+    "recommander_nom": "Recomendar a {nom}",
+    "temoignage_aide": "Añade un testimonio (opcional) para respaldar tu recomendación.",
+    "temoignage_placeholder": "Ej.: Un encuentro memorable, consejos valiosos…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Lo que puedes hacer",
+    "outils_titre": "Las herramientas a tu disposición",
+    "objectif_titre": "Nuestro objetivo",
+    "compris": "Entendido",
+    "humantech": {
+      "intro": "En África se dice que un anciano que muere es una biblioteca que arde. {marque} conecta a quienes poseen un saber —ancianos, griots, expertos, testigos de la historia— con quienes quieren aprender. Aquí no se prestan libros: se {ecoute}, se recogen sus experiencias de vida y se mantiene viva la memoria del continente y de sus diásporas.",
+      "ecoute": "escucha a las personas",
+      "objectif": "Preservar el patrimonio inmaterial vivo de África, transmitir directamente los saberes y las experiencias, y dar todo su lugar a quienes llevan esas memorias.",
+      "fonctionnalites": {
+        "devenir_titre": "Convertirte en biblioteca humana",
+        "devenir_texte": "Crea tu perfil y presenta los ámbitos y experiencias que deseas transmitir.",
+        "profils_titre": "Consultar los perfiles",
+        "profils_texte": "Recorre las biografías, especialidades y ámbitos de nuestras personas de referencia.",
+        "rechercher_titre": "Buscar una persona de referencia",
+        "rechercher_texte": "Encuentra a la persona adecuada con la búsqueda y los filtros por especialidad.",
+        "reagir_titre": "Reaccionar y recomendar",
+        "reagir_texte": "Da Me gusta, comenta y recomienda a las personas de referencia cuyo saber te haya marcado."
+      },
+      "outils": {
+        "repertoire": "Directorio de personas de referencia",
+        "recherche": "Búsqueda por especialidad",
+        "reactions": "Reacciones y recomendaciones"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} reúne los trabajos que hacen avanzar el conocimiento sobre África: trabajos de fin de estudios, tesis, estudios, informes y publicaciones. La idea es sencilla: hacer que estos recursos sean {faciles}, para que la investigación africana y sobre África beneficie al mayor número de personas.",
+      "faciles": "fáciles de encontrar, leer y descargar",
+      "objectif": "Ampliar el acceso al conocimiento, valorizar la investigación africana y sobre África, y difundir ampliamente los saberes estratégicos y los trabajos de referencia.",
+      "fonctionnalites": {
+        "publier_titre": "Publicar tus trabajos",
+        "publier_texte": "Sube trabajos de fin de estudios, tesis, informes, estudios y artículos con la información sobre el autor.",
+        "lire_titre": "Leer en línea",
+        "lire_texte": "Consulta los documentos directamente desde tu navegador, sin instalar nada.",
+        "rechercher_titre": "Buscar fácilmente",
+        "rechercher_texte": "Encuentra el recurso adecuado con la búsqueda por título y el filtro por tipo de documento.",
+        "telecharger_titre": "Descargar",
+        "telecharger_texte": "Descarga los archivos cuando el autor lo autorice."
+      },
+      "outils": {
+        "bibliotheque": "Biblioteca digital",
+        "moteur": "Motor de búsqueda",
+        "lecture": "Lectura en línea",
+        "telechargement": "Descarga segura",
+        "gestion": "Gestión documental"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Error de red",
+    "chargement_livres": "Error al cargar los libros",
+    "livre_introuvable": "Libro no encontrado",
+    "creation_livre": "Error al crear el libro",
+    "chargement_biblios": "Error al cargar las bibliotecas humanas",
+    "biblio_introuvable": "Biblioteca humana no encontrada",
+    "inscription": "Error durante la inscripción",
+    "authentification": "Autenticación requerida",
+    "chargement_specialites": "Error al cargar las especialidades",
+    "generique": "Error"
+  }
+}

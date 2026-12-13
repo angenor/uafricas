@@ -1,0 +1,179 @@
+{
+  "applis": {
+    "items": {
+      "codimoi": "Fifanakalozana ara-kolontsaina",
+      "afrolang": "Fiteny afrikanina",
+      "africalive": "Hetsika mivantana",
+      "africa_culture": "Kolontsaina afro",
+      "afromarket": "Tsena afrikanina",
+      "afripulse": "Fahafahana",
+      "sabbafrica": "Fifanakalozana sabatika",
+      "librafrica": "Tranomboky nomerika",
+      "mindshiftlab": "Fiofanana sy fahalalana",
+      "novagouv": "Fitantanana",
+      "africamood": "Haino aman-jery afrikanina",
+      "africantives": "Fanavaozana afrikanina",
+      "africonnect": "Hitady ny havanao",
+      "rootstree": "Hazon'ny firazanana",
+      "diapertise": "Tambajotran'ny manam-pahaizana"
+    },
+    "surtitre": "Tontolo nomerika",
+    "titre": "Ny aplikasionay",
+    "intro": "Tsidiho ny tontolon'ny aplikasionay mba hampifandray, hampandroso sy hanomezana lanja an'i Afrika."
+  },
+  "decouvrir": {
+    "intro": "Fantaro bebe kokoa ny fikambananay, ny iraka sahaninay ary ny fomba hanatevenana ny laharanay.",
+    "mission": {
+      "titre": "Ny iraka sahaninay",
+      "description": "Hampiroborobo ny soatoavina afrikanina sy an'ny taranaka afrikanina ho an'ny fampandrosoana maharitra."
+    },
+    "gouvernance": {
+      "titre": "Fitantanana",
+      "description": "Hampandray anjara ny olom-pirenena afrikanina amin'ny fanatsarana ny fitantanana ara-politika sy ara-tsosialy."
+    },
+    "partenaires": {
+      "titre": "Ny mpiara-miasa aminay",
+      "description": "Fantaro ireo fikambanana manohana ny iraka panafrikanina sahaninay."
+    },
+    "faq": {
+      "titre": "FAQ",
+      "description": "Hitady ny valin'ireo fanontaniana matetika apetraka."
+    },
+    "contact": {
+      "titre": "Hifandray aminay",
+      "description": "Ho an'izay fanontaniana, soso-kevitra na tolo-kevitra fiaraha-miasa rehetra."
+    },
+    "meta_description": "AfricanS, Afrikanina, taranaka afrikanina, Firenena sy fampandrosoana maharitra. Fantaro ny tontolon'ny aplikasiona panafrikanina."
+  },
+  "histoire": {
+    "titre": "Fantatrao ve ny tantaran'i Afrika?",
+    "texte": "Fantaro ny haren'ny kolontsaina afrikanina rehetra, ny faritra, ny kolontsaina, ny foko, ny angano sy ny tantara ary ny fifandraisan'ny kolontsaina tsirairay.",
+    "volets": {
+      "histoires": "Tantara",
+      "ethnies": "Foko",
+      "coutumes": "Fomba amam-panao",
+      "alliances": "Fifanekena"
+    }
+  },
+  "expert": {
+    "titre": "Hampiasa fahaiza-manao",
+    "texte": "Afrikanina na avy amin'ny fiaviana afrikanina ve ianao? Mitadiava manam-pahaizana an'arivony vonona hanolotena ho an'i Afrika sy ho anao.",
+    "bouton": "Hitady manam-pahaizana",
+    "illustration_alt": "Sehatry ny fahaiza-manao: fambolena, informatika, mekanika, fiompiana sy maro hafa"
+  },
+  "bienvenue": {
+    "entrer": "Hiditra ao amin'ny vondrom-piarahamonina",
+    "titre_1": "Afrikanina, taranaka afrikanina,",
+    "titre_2": "Firenena sy fampandrosoana maharitra",
+    "defiler": "Hidina hijery ny tohiny"
+  },
+  "fil": {
+    "titre_page": "Famoahan'ny Vondrom-piarahamonina | AfricanS",
+    "filtres": {
+      "titre": "Sivana",
+      "tous": "Rehetra",
+      "territoires": "Faritra nozaraina",
+      "decouvertes": "Zava-baovao nozaraina",
+      "profils": "Mombamomba nozaraina",
+      "videos": "Horonan-tsary nozaraina",
+      "medias": "Onjam-peo sy fahitalavitra",
+      "avis": "Filazana fikarohana"
+    },
+    "anonyme": "Tsy fantatra anarana",
+    "un_membre": "Mpikambana iray",
+    "lien_avis_copie": "Voadika ny rohin'ny filazana.",
+    "lien_copie": "Voadika ny rohy.",
+    "erreur_publications": "Tsy afaka nampakatra ny famoahana",
+    "erreur_creation": "Nisy hadisoana tamin'ny famoronana",
+    "publication_creee": "Voaforona ny famoahana.",
+    "erreur_commentaire": "Nisy hadisoana tamin'ny famoahana ny fanehoan-kevitra",
+    "partage": {
+      "territoire": {
+        "action": "nizara faritra iray"
+      },
+      "profil": {
+        "action": "nizara mombamomba iray",
+        "badge": "Mombamomba"
+      },
+      "contribution": {
+        "action": "nizara famoahana iray",
+        "badge": "Famoahana"
+      },
+      "video": {
+        "action": "nizara horonan-tsary iray"
+      },
+      "elements": {
+        "secteur": {
+          "action": "nizara sehatra misy fahafahana iray",
+          "badge": "Sehatra"
+        },
+        "recette": {
+          "action": "nizara fomba fahandro iray",
+          "badge": "Fomba fahandro"
+        },
+        "site": {
+          "action": "nizara toerana fizahan-tany iray",
+          "badge": "Toerana"
+        },
+        "personnalite": {
+          "action": "nizara olo-malaza iray",
+          "badge": "Olo-malaza"
+        },
+        "decouverte": {
+          "action": "nizara zava-baovao hita iray",
+          "badge": "Zava-baovao"
+        }
+      },
+      "medias": {
+        "chaine_tv": {
+          "action": "nizara fantsona fahitalavitra iray",
+          "badge": "Fantsona"
+        },
+        "station_radio": {
+          "action": "nizara onjam-peo iray",
+          "badge": "Onjam-peo"
+        },
+        "emission_tele": {
+          "action": "nizara fandaharana fahitalavitra iray",
+          "badge": "Fandaharana TV"
+        },
+        "emission_radio": {
+          "action": "nizara fandaharana onjam-peo iray",
+          "badge": "Fandaharana onjam-peo"
+        },
+        "episode_tele": {
+          "action": "nizara fizarana fahitalavitra iray",
+          "badge": "Fizarana TV"
+        },
+        "episode_radio": {
+          "action": "nizara fizarana onjam-peo iray",
+          "badge": "Fizarana onjam-peo"
+        },
+        "media": {
+          "action": "nizara haino aman-jery iray",
+          "badge": "Haino aman-jery"
+        }
+      }
+    },
+    "onglets": {
+      "pour_vous": "Ho anao",
+      "tendances": "Malaza"
+    },
+    "resultats": "{n} valiny | {n} valiny | {n} valiny",
+    "sur_publications": "amin'ny famoahana {total}",
+    "erreur_titre": "Tsy afaka nampakatra ny vaovao",
+    "vide": {
+      "aucun_resultat": "Tsy misy valiny ho an'ireo fepetra ireo",
+      "titre": "Mbola foana ny vaovao",
+      "essayer": "Andramo sokajy hafa, faritra hafa, na manomboka indray hatramin'ny voalohany.",
+      "texte": "Hiseho eto ny famoahana avy amin'ireo sampana ao amin'ny sehatra."
+    },
+    "reinitialiser_filtres": "Hamerina amin'ny laoniny ny sivana",
+    "mot_cle": "Teny fototra…",
+    "publications": "Famoahana {n} | Famoahana {n} | Famoahana {n}",
+    "comptes_sur": "Isaina amin'ny famoahana {total} nampakarina.",
+    "tous_territoires": "Faritra rehetra",
+    "membres": "Mpikambana ho fantarina",
+    "expertise_validee": "Fahaiza-manao voamarina"
+  }
+}

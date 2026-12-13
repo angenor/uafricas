@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa Culture | AfricanS",
+    "meta_description": "Discover Africa's cultural richness and the opportunities of the diaspora",
+    "sous_titre": "African cultural richness",
+    "aide": "What is Africa Culture?",
+    "accroche": "Four gateways to the cultures of the continent"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Promoting African Values",
+      "description": "Showcasing African and Afro-descendant cultural heritage"
+    },
+    "expertise": {
+      "titre": "Diaspora Expertise",
+      "description": "Highlighting the skills and talents of the African diaspora"
+    },
+    "opportunites": {
+      "titre": "Opportunities in Africa",
+      "description": "Detailed fact sheets on African opportunities"
+    },
+    "sabbatiques": {
+      "titre": "Sabbatical Exchanges",
+      "description": "Experience-sharing and continuing education exchange programme"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "A bridge between the cultures of Africa and its diaspora",
+    "intro": "African and Afro-descendant cultures are immensely rich, yet often scattered and barely visible. {marque} is an online space that connects the continent's cultural communities, people of African descent and the diaspora to {mission}.",
+    "intro_mission": "promote, pass on and bring our cultures into dialogue",
+    "ce_que_vous_pouvez": "What you can do there",
+    "valeurs_titre": "Promoting values",
+    "valeurs_texte": "Discover African and Afro-descendant cultural heritage, tangible and intangible, and the events, cultural centres and products that bring it to life.",
+    "expertise_titre": "Diaspora expertise",
+    "expertise_texte": "Explore the skills and talents of the African diaspora and discover its experts.",
+    "opportunites_titre": "Opportunities in Africa",
+    "opportunites_texte": "Browse detailed fact sheets on opportunities, sector by sector and territory by territory.",
+    "echanges_titre": "Sabbafrica exchanges",
+    "echanges_texte": "Offer or discover experience and training exchanges between the diaspora and organisations in Africa.",
+    "objectif_titre": "Our goal",
+    "objectif_texte": "To strengthen African and Afro-descendant identity, and foster intercultural dialogue and mutual understanding between our communities."
+  }
+}

@@ -13,7 +13,7 @@
  */
 import World from '@svg-maps/world'
 import { PAYS_AFRICAINS_ISO2 } from '~/constants/afripulsePaysAutorises'
-import { NOMS_PAYS_FR, AFRICA_VIEWBOX, PETITES_ILES, couleurChaleurAvis } from '~/utils/carteAfrique'
+import { NOMS_PAYS_FR, AFRICA_VIEWBOX, PETITES_ILES, couleurChaleurAvis, nomTerritoireLocalise } from '~/utils/carteAfrique'
 
 interface MapLocation {
   id: string
@@ -43,7 +43,7 @@ const props = withDefaults(defineProps<{
   estCliquable?: (iso: string) => boolean
   /** Classes d'état d'un pays (`pays-juste`, `pays-faux`, `pays-ouvert`…), qui portent les animations. */
   classePays?: (iso: string) => string | undefined
-  /** Texte de la bulle quand `libelleBulle` ne dit rien. Défaut : « Aucun avis ». */
+  /** Texte de la bulle quand `libelleBulle` ne dit rien. Défaut : « Aucun avis », traduit. */
   bulleVide?: string
   /**
    * Ne jamais écrire le nom du pays survolé, pour un jeu où il faut le trouver
@@ -66,7 +66,7 @@ const props = withDefaults(defineProps<{
   cadrerSur: undefined,
   estCliquable: undefined,
   classePays: undefined,
-  bulleVide: 'Aucun avis',
+  bulleVide: undefined,
 })
 
 const emit = defineEmits<{
@@ -202,6 +202,9 @@ const getMapColor = (id: string): string => {
   return isHovered ? '#d1d5db' : '#e5e7eb'
 }
 
+const { t } = useI18n()
+const { localeIntl } = useFormatLocale()
+
 const estCliquable = (id: string) =>
   props.estCliquable ? props.estCliquable(id.toLowerCase()) : props.cliquableAZero || compteFor(id) > 0
 
@@ -212,7 +215,7 @@ const handleMapClick = (location: MapLocation) => {
 const bulle = (id: string): string | null => {
   const compte = compteFor(id)
   if (props.libelleBulle) return props.libelleBulle(compte, id.toLowerCase())
-  return compte > 0 ? `${compte} avis · cliquer pour voir` : null
+  return compte > 0 ? t('coquille.carte_afrique.bulle', { n: compte }, compte) : null
 }
 </script>
 
@@ -254,12 +257,12 @@ const bulle = (id: string): string | null => {
         :style="{ left: mousePos.x + 15 + 'px', top: mousePos.y - 10 + 'px' }"
       >
         <span v-if="!masquerNoms" class="font-semibold">
-          {{ NOMS_PAYS_FR[hoveredCountry.id.toLowerCase()] || hoveredCountry.name }}
+          {{ nomTerritoireLocalise(hoveredCountry.id.toLowerCase(), localeIntl, NOMS_PAYS_FR[hoveredCountry.id.toLowerCase()] || hoveredCountry.name) }}
         </span>
         <span v-if="bulle(hoveredCountry.id)" class="text-xs opacity-80">
           {{ bulle(hoveredCountry.id) }}
         </span>
-        <span v-else-if="!masquerNoms" class="text-xs opacity-70">{{ bulleVide }}</span>
+        <span v-else-if="!masquerNoms" class="text-xs opacity-70">{{ bulleVide ?? t('coquille.carte_afrique.aucun_avis') }}</span>
       </div>
     </Transition>
   </div>

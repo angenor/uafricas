@@ -1,0 +1,95 @@
+{
+  "badges": {
+    "expert": "خبير",
+    "biblio": "مكتبة بشرية"
+  },
+  "champ": {
+    "non_renseigne": "غير محدد"
+  },
+  "partager": {
+    "titre": "مشاركة هذا الملف الشخصي",
+    "succes": "يظهر هذا الملف الشخصي الآن في صفحة المنشورات.",
+    "texte": "أنت تشارك الملف الشخصي لـ{nom} على حائط المجتمع."
+  },
+  "signaler": {
+    "titre": "الإبلاغ عن هذا الملف الشخصي",
+    "texte": "أنت تبلغ فريق الإشراف عن الملف الشخصي لـ{nom}.",
+    "motifs": {
+      "faux_profil": "ملف شخصي مزيف",
+      "arnaque": "احتيال / نصب",
+      "usurpation": "انتحال الهوية",
+      "harcelement": "تحرش",
+      "contenu_abusif": "محتوى مسيء أو غير لائق",
+      "autre": "أخرى"
+    }
+  },
+  "annuaire": {
+    "titre_page": "دليل الأعضاء | AfricanS",
+    "description_page": "اكتشف جميع الأعضاء المسجلين في منصة AfricanS.",
+    "titre": "المجتمع",
+    "sous_titre": "خبراء ومكتبات بشرية ومهتمون بالتنمية المستدامة في أفريقيا",
+    "types": {
+      "tous": "جميع الأعضاء",
+      "experts": "الخبراء",
+      "biblio": "المكتبات البشرية"
+    },
+    "membres_inscrits": "لا أعضاء مسجلين | {n} عضو مسجل | {n} أعضاء مسجلين",
+    "mon_profil": "ملفي الشخصي",
+    "afficher_plus": "عرض المزيد من الأعضاء",
+    "tout_vu": "لقد شاهدت العضو. | لقد شاهدت العضو. | لقد شاهدت الأعضاء الـ{n}.",
+    "affiches_sur": "لا أعضاء معروضين من أصل {total}. | {n} عضو معروض من أصل {total}. | {n} أعضاء معروضين من أصل {total}.",
+    "vide_aucun": "لا يوجد أعضاء مسجلون حاليًا",
+    "vide_filtre": "لا يوجد أعضاء يطابقون معاييرك",
+    "recherche_placeholder": "الاسم، الوظيفة، المدينة…",
+    "filtres": "عوامل التصفية",
+    "statistiques": "الإحصاءات",
+    "stat_membres": "الأعضاء",
+    "stat_affiches": "المعروضون"
+  },
+  "fiche": {
+    "erreur_partage": "خطأ أثناء المشاركة. أعد المحاولة.",
+    "deja_signale": "سبق أن أبلغت عن هذا الملف الشخصي.",
+    "signalement_pris": "شكرًا، تم تسجيل بلاغك.",
+    "erreur_signalement": "خطأ أثناء الإبلاغ. أعد المحاولة.",
+    "onglets": {
+      "apropos": "نبذة",
+      "expertise": "الخبرة"
+    },
+    "titre_page_defaut": "الملف الشخصي | AfricanS",
+    "profil": "الملف الشخصي",
+    "modifier_mon_profil": "تعديل ملفي الشخصي",
+    "introuvable": "الملف الشخصي غير موجود",
+    "introuvable_texte": "هذا الملف الشخصي غير موجود أو غير مرئي للعموم.",
+    "retour_annuaire": "الرجوع إلى الدليل",
+    "membre_depuis": "عضو منذ {date}",
+    "bio_vide_moi": "لم تضف سيرة ذاتية بعد.",
+    "bio_vide": "لا تتوفر سيرة ذاتية.",
+    "completer": "إكمال ملفي الشخصي",
+    "domaines_expertise": "مجالات الخبرة",
+    "profil_expert": "ملف الخبير",
+    "domaine": "المجال",
+    "experience": "الخبرة",
+    "annees": "{n} سنة | {n} سنة | {n} سنوات",
+    "biographie": "السيرة الذاتية",
+    "situation_pro": "الوضع المهني",
+    "portfolio": "معرض الأعمال",
+    "apercu_moi": "هذه بطاقتك كما يراها الأعضاء الآخرون.",
+    "entrer_contact": "التواصل",
+    "envoyer_message": "إرسال رسالة",
+    "proposer_rdv": "اقتراح موعد",
+    "connexion_pour_echanger": "سجّل الدخول للتواصل مع هذا العضو.",
+    "amis_requis": "يجب أن تكونا صديقين لإرسال رسالة.",
+    "actions": "الإجراءات",
+    "profil_signale": "تم الإبلاغ عن الملف الشخصي"
+  },
+  "compte": {
+    "erreur_chargement": "خطأ أثناء تحميل الملف الشخصي",
+    "erreur_reseau": "خطأ في الشبكة",
+    "erreur_modification": "خطأ أثناء تعديل الملف الشخصي",
+    "profil_modifie": "تم تعديل الملف الشخصي بنجاح",
+    "erreur_photo": "خطأ أثناء إرسال الصورة",
+    "photo_modifiee": "تم تحديث الصورة بنجاح",
+    "erreur_mot_de_passe": "خطأ أثناء تغيير كلمة المرور",
+    "mot_de_passe_modifie": "تم تغيير كلمة المرور بنجاح"
+  }
+}

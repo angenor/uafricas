@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "Siiwal bu",
+    "explication_proverbe": "Firi léebu bi",
+    "explication_citation": "Firi kàddu gi",
+    "bonne_pratique": "Jëf ju baax",
+    "histoire": "Taariix",
+    "il_y_a_minutes": "Am na {n} simili"
+  },
+  "commentaires": {
+    "placeholder": "Séddool sa xalaat...",
+    "respect": "Teeyal ci say waxtaan",
+    "jaime_compte": "Bëgg naa ({n})",
+    "vide_titre": "Amagul kàddu.",
+    "vide_texte": "Nekkal ki jëkk a séddoo xalaatam !"
+  },
+  "filtres": {
+    "titre": "Menu ngir wër",
+    "sous_titre": "Tànnal te defaraat say siiwal",
+    "rapides": "Tànn yu gaaw",
+    "avancee": "Seet bu xóot",
+    "territoire": "Réew :",
+    "territoire_choisir": "Tànnal benn réew",
+    "ethnie": "Xeet :",
+    "ethnie_choisir": "Tànnal benn xeet",
+    "categorie": "Wàll :",
+    "appliquer": "Jëfandikool tànn yi",
+    "mes_publications": "Samay siiwal",
+    "bonnes_pratiques": "Jëf yu baax",
+    "citations": "Kàddu yu siiw",
+    "proverbes_adages": "Léeb/Wax yu mag",
+    "histoire": "Taariix"
+  },
+  "types": {
+    "tous": "Xeet yépp",
+    "proverbes": "Léeb",
+    "citations": "Kàddu yu siiw",
+    "bonnes_pratiques": "Jëf yu baax",
+    "histoires": "Taariix yi"
+  }
+}

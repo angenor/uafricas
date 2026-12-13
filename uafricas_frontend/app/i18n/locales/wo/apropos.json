@@ -1,0 +1,94 @@
+{
+  "faq": {
+    "q1": {
+      "question": "Lan mooy AfricanS ?",
+      "reponse": "AfricanS (United Africa for Sustainable Development) ab mbootaay la ci àddina bi, buy dajale doomi Afrig yi ak ñi bokk ci askanu Afrig ci biir àddina, ngir yékkati céru aada, koom-koom ak xam-xamu Afrig. Mbootaay bi dafa bëgg kontinaa bi yokkute bu sax, jaare ko ci benoog askanu Afrig ak xam-xamu doomi Afrig yi dëkk bitim-réew."
+    },
+    "q2": {
+      "question": "Naka laa mënee binduwaal ci platfoorm bi ?",
+      "reponse": "Mën nga binduwaal, nga bës ci butoŋ « Duggal » ci barab bu kaw bi, ba noppi nga tànn « Sosal kont ». Feesal formileeru binduwaal bi ak say xibaar. Dinañu la yónnee imeel ngir dëggal sa kont."
+    },
+    "q3": {
+      "question": "Naka laa mënee nekk àndandoo AfricanS ?",
+      "reponse": "Ngir nekk àndandoo, demal ci xët wi « Nekk àndandoo » bi nga gis ci menu bi. Feesal formileeru ñaan àndandoo bi, nga wax sa mbootaay, li la ko tax ak xeetu àndandoo bi nga bëgg. Sunu kurél dina seetlu sa ñaan."
+    },
+    "q4": {
+      "question": "Lan mooy porogaraamu weccoo sabbatique bi ?",
+      "reponse": "Porogaraamu weccoo sabbatique bi dafay may cëri mbootaay bi ñu bokk ci weccoo yu am ci diggante réewi Afrig yi ak doomi Afrig yi dëkk bitim-réew. Dafa bëgg yombal séddoo xam-xam, jottali xereñte ak dëgëral lëkkaloo gi ci diggante mbooloo yu Afrig yi ci àddina sépp."
+    },
+    "q5": {
+      "question": "Naka laa mënee gis boroom xam-xam ci platfoorm bi ?",
+      "reponse": "Demal ci xaaj bi « Experts » ci menu bu mag bi. Mën nga seet boroom xam-xam yi ci seen mboor, seen réew walla seen xereñte. Porofilu boroom xam-xam bu nekk dafay wone ay diplomaam, li mu jëf ba tey ak li mu xam."
+    },
+    "q6": {
+      "question": "Naka laa mënee indi sama wàll ci doxalinu réew mi ?",
+      "reponse": "Xaaj bi « Gouvernance » dafa lay may nga bokk ci jaare ko ci ay jumtukaay : FactCheck ngir seetlu xibaar yi, IdeaForces ngir digal ay xalaat yu baax, ak BadGoodhabits ngir xamme aada yu bon yi ñu war a xeex. Wàll wu nekk dañu koy seetlu balaa muy siiwal."
+    },
+    "q7": {
+      "question": "Ndax platfoorm bi ci neen la ?",
+      "reponse": "Waaw, binduwaal ak jëfandikoo jumtukaay yu njëkk yu AfricanS yépp ci neen lañu. Platfoorm bi dafa sukkandiku ci yéene cër yi ak ndimbalu àndandoo yi. Ay liggéey yu wuute dinañu leen mën a digal ëllëg."
+    },
+    "q8": {
+      "question": "Naka laa mënee jokkoo ak kurélu AfricanS ?",
+      "reponse": "Mën nga nu bind ci imeel ci uafricas{'@'}gmail.com walla jaare ko ci sunu xët jokkoo. Sunu kurél dina jéem a tontu sa ñaan ci lu gaaw."
+    },
+    "badge": "Ndimbal",
+    "titre": "Laaj yi ñuy faral di laaj",
+    "intro": "Gisal tontu yi ci laaj yi ñuy gëna faral di laaj ci AfricanS.",
+    "pas_trouve": "Gisuloo sa tontu ?",
+    "contacter_directement": "Bul xaw a jokkoo ak nun.",
+    "titre_page": "FAQ - AfricanS",
+    "meta_description": "Laaj yi ñuy faral di laaj - Gisal tontu yi ci say laaj ci AfricanS."
+  },
+  "partenaires": {
+    "badge": "Ànd ngir Afrig",
+    "intro": "Xamal mbootaay yi nuy dimbali ci sunu liggéey bu Afrig bépp ngir yokkute bu sax.",
+    "reseau_titre": "Mbootaayu àndandoo yu jàppandi",
+    "texte": "AfricanS dafay liggéeyandoo ak ay mbootaay yu àddina bi, ay entrepriis ak ay kurél yu bokk ak nun gis-gis bu Afrig bu benn te naat. Sunu àndandoo yi dañuy dimbali bu baax ci yokkute aada, koom-koom ak xam-xamu kontinaa bi.",
+    "rejoindre": "Bëgg nga bokk ci sunu mbootaayu àndandoo ?",
+    "titre_page": "Sunu àndandoo yi - AfricanS",
+    "meta_description": "Xamal àndandoo yu AfricanS yi nuy dimbali ci yokkute bu sax ci Afrig."
+  },
+  "mission": {
+    "qui": {
+      "p1": "Nun ab mbootaay lanu ci àddina bi, buy dajale doomi Afrig yépp ak ñi bokk ci askanu Afrig ci biir àddina, ñi gëm céru Afrig yu baax yi ci aada, koom-koom ak xam-xam. Mbootaay bi dafay xiir doomi Afrig yi ñu delloosi seen gëm ci taariixu Afrig, ci aada yu am solo ak ci yokkute bu sax bu Afrig. Dafa sukkandiku ci yékkati benoog askanu Afrig, xam-xamu doomi Afrig yi dëkk bitim-réew ak xereñte yu baax yu sax yu kontinaa bi.",
+      "p2": "Africans am na Biro bu àddina bi, mooy kurél giy jiite ci àddina bi. Mbootaay bi am na itam ci réew mu nekk Komite bu réew buy lëkkale, te ñiy jiite ci biir dañu leen tànn ci wote te kurélu jiitukaay bu Africans nangu leen.",
+      "p3": "Biro bu àddina bi dafay taxawal ay Kër aada yu Afrig ak yu doomi Afrig yi ci réew yépp ngir yékkati céru aada, koom-koom ak xam-xamu Afrig. Biro bi dafa sukkandiku ci Komite yu réew yi ngir defar porogaraam te yombal jëf yi aju ci (i) porogaraamu weccoo sabbatique bi, (ii) yékkati ZLECAF, (iii) yokkute tuurism bu sax ci Afrig, (iv) siiwal Porose bi « Mbooloo yu benn yu Afrig ci biir dig yu réew yi ».",
+      "p4": "Africans dafa sukkandiku itam ci ay Kurélu xalaat ngir jëme kanam ay mbir yu am solo ci Afrig, niki : benoog Afrig, njàng, wér-gi-yaram, anam yokkute, aada ak yokkute, doomi Afrig yi dëkk bitim-réew ak seen wàll ci yokkute, xelu masin ak askan, résoo sosiyaal yi ak askan yu Afrig yu tey, ak yeneen.",
+      "titre": "Kan lanu ?"
+    },
+    "badge": "Sunu jàppandi",
+    "intro": "Yékkati céru Afrig ak doomi Afrig yu gëna baax yi ngir kontinaa bi yokkute bu sax.",
+    "responsable_role": "Kiy jiite AfricanS",
+    "objectifs": {
+      "titre": "Sunu jubluwaay yi",
+      "o1": "Yékkati céru aada yu Afrig ak doomi Afrig yu am solo",
+      "o2": "Dëgëral benoog askan yu bokk cosaan ci Afrig",
+      "o3": "Yombal ñibbisig doomi Afrig yi dëkk bitim-réew ak seen wàll ci yokkute",
+      "o4": "Dimbali yokkute marseb Afrig ak yékkati ZLECAF",
+      "o5": "Yékkati xam-xamu Afrig ci dayo yépp",
+      "o6": "Delloo taariixu Afrig ci boppam te ubbi yoon ay anam yokkute yu bees"
+    },
+    "titre_page": "Sunu liggéey - AfricanS",
+    "meta_description": "Xamal liggéey ak jubluwaayu AfricanS - United Africa for Sustainable Development."
+  },
+  "contact": {
+    "badge": "Nanu waxtaan",
+    "intro": "Am nga laaj, xalaat walla ndigal ngir liggéeyandoo ? Bul xaw a nu bind.",
+    "envoyer_message": "Yónne nu bataaxal",
+    "nom_complet": "Tur ak sant",
+    "sujet": "Mbir",
+    "sujet_placeholder": "Mbiru sa bataaxal",
+    "message": "Bataaxal",
+    "message_placeholder": "Waxal li nga bëgg...",
+    "envoyer": "Yónneel bataaxal bi",
+    "coordonnees": "Fan lanu nekk",
+    "telephone": "Telefon",
+    "suivez_nous": "Toppal nu",
+    "questions_frequentes": "Laaj yi ñuy faral di laaj",
+    "consulter_faq": "Xoolal sunu FAQ ngir gaaw a gis tontu yi.",
+    "voir_faq": "Gis FAQ bi",
+    "titre_page": "Jokkoo - AfricanS",
+    "meta_description": "Jokkool ak kurélu AfricanS ngir bépp laaj walla ndigal ngir liggéeyandoo."
+  }
+}

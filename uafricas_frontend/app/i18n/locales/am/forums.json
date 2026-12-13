@@ -1,0 +1,41 @@
+{
+  "carte": {
+    "publie_par": "የለጠፈው",
+    "explication_proverbe": "የምሳሌያዊ አነጋገሩ ማብራሪያ",
+    "explication_citation": "የጥቅሱ ማብራሪያ",
+    "bonne_pratique": "መልካም ተሞክሮ",
+    "histoire": "ታሪክ",
+    "il_y_a_minutes": "ከ{n} ደቂቃ በፊት"
+  },
+  "commentaires": {
+    "placeholder": "ሀሳብዎን ያጋሩ...",
+    "respect": "በውይይቶችዎ ውስጥ ጨዋነትን ይጠብቁ",
+    "jaime_compte": "ወድጄዋለሁ ({n})",
+    "vide_titre": "እስካሁን ምንም አስተያየት የለም።",
+    "vide_texte": "ሀሳብዎን ለማጋራት የመጀመሪያው ይሁኑ!"
+  },
+  "filtres": {
+    "titre": "የአሰሳ ምናሌ",
+    "sous_titre": "ይዘቶችዎን ያጣሩ እና ያደራጁ",
+    "rapides": "ፈጣን ማጣሪያዎች",
+    "avancee": "የላቀ ፍለጋ",
+    "territoire": "ግዛት:",
+    "territoire_choisir": "ግዛት ይምረጡ",
+    "ethnie": "ብሔረሰብ:",
+    "ethnie_choisir": "ብሔረሰብ ይምረጡ",
+    "categorie": "ምድብ:",
+    "appliquer": "ማጣሪያዎችን ተግብር",
+    "mes_publications": "ልጥፎቼ",
+    "bonnes_pratiques": "መልካም ተሞክሮዎች",
+    "citations": "ጥቅሶች",
+    "proverbes_adages": "ምሳሌያዊ አነጋገሮች",
+    "histoire": "ታሪክ"
+  },
+  "types": {
+    "tous": "ሁሉም ዓይነቶች",
+    "proverbes": "ምሳሌያዊ አነጋገሮች",
+    "citations": "ጥቅሶች",
+    "bonnes_pratiques": "መልካም ተሞክሮዎች",
+    "histoires": "ታሪኮች"
+  }
+}

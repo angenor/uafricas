@@ -1,0 +1,654 @@
+{
+  "decouverte": {
+    "sous_titre": "Ilé ẹ̀kọ́ gíga fún ìdàgbàsókè Áfíríkà",
+    "intro": "{nom} ń mú ẹ̀kọ́ gíga tó dára wà fún gbogbo ọmọ Áfíríkà, ibikíbi tí wọ́n bá wà lágbàáyé. Ilé ẹ̀kọ́ náà ń tan {formations} kálẹ̀ lórí àwọn ọ̀rọ̀ tó ṣe pàtàkì fún ìdàgbàsókè ilẹ̀ ńlá náà àti fún fífún ìjọba rẹ̀ lókun.",
+    "formations_masse": "ìdánilẹ́kọ̀ọ́ fún ọ̀pọ̀ ènìyàn",
+    "vision_titre": "Ìran wa",
+    "vision_texte": "Láti di àpẹẹrẹ ẹ̀kọ́ orí ayélujára ní Áfíríkà, nípa kíkọ́ afárá láàrin àwọn ilé ẹ̀kọ́ gíga tó dára jù ní ilẹ̀ ńlá náà àti àwọn akẹ́kọ̀ọ́ ní òkè òkun.",
+    "valeurs_titre": "Àwọn ìlànà wa",
+    "valeurs": {
+      "excellence": "Ìtayọ ẹ̀kọ́",
+      "accessibilite": "Ìrọ̀rùn ìwọlé àti ìfisípọ̀",
+      "innovation": "Ìmọ̀tuntun nínú ìkọ́ni",
+      "collaboration": "Ìfọwọ́sowọ́pọ̀ gbogbo Áfíríkà",
+      "durable": "Ìdàgbàsókè alágbero",
+      "integrite": "Ìwà títọ́ àti àìfọ̀rọ̀pamọ́"
+    },
+    "impact_titre": "Ipa wa",
+    "impact_texte": "Láti jẹ́ kí ẹgbẹẹgbẹ̀rún akẹ́kọ̀ọ́ rí ẹ̀kọ́ tó dára gbà, kí a sì kópa nínú ìdàgbàsókè òye àti ìyípadà sí ayélujára ní Áfíríkà."
+  },
+  "presentation": {
+    "sous_titre": "Yunifásítì orí ayélujára fún ìdàgbàsókè Áfíríkà",
+    "intro": "{nom} jẹ́ yunifásítì orí ayélujára fún gbogbo Áfíríkà tó mú ìdánilẹ́kọ̀ọ́ wà {portee}. Ó ń tan àwọn ẹ̀kọ́, ètò àti àpérò iṣẹ́ kálẹ̀ ní ìwọ̀n ńlá, tí a ṣe fún àwọn ìpèníjà ńlá ilẹ̀ ńlá náà, láti fún òye àwọn aráàlú, àwọn òṣìṣẹ́ àti àwọn àjọ lókun : kí ó sì ṣí ọ̀nà iṣẹ́ àti àṣeyọrí tó dára síi.",
+    "portee": "fún gbogbo ènìyàn",
+    "que_faire": "Ohun tí ẹ lè ṣe níbẹ̀",
+    "outils_titre": "Àwọn irinṣẹ́ tó wà fún yín",
+    "objectif_titre": "Èrò wa",
+    "objectif_texte": "Láti mú òye pọ̀ síi ní Áfíríkà ní ìwọ̀n ńlá, láti mú àǹfààní iṣẹ́ àti iṣẹ́ ṣíṣe dára síi, àti láti fún agbára àwọn àjọ Áfíríkà lókun.",
+    "compris": "Ó yé mi",
+    "fonctionnalites": {
+      "former_titre": "Kẹ́kọ̀ọ́ lórí ayélujára",
+      "former_texte": "Àwọn ẹ̀kọ́ tí a pín sí orí àti ẹ̀kọ́ kéékèèké, ní ìwọ̀n ìyára yín, pẹ̀lú àbójútó ìlọsíwájú.",
+      "competences_titre": "Mú òye yín pọ̀ síi",
+      "competences_texte": "Ìjọba, ìmọ̀tuntun, AI, iṣẹ́ òwò, ìdàgbàsókè ọrọ̀ ajé àti àwùjọ."
+    },
+    "outils": {
+      "elearning": "Pẹpẹ e-learning",
+      "inscription": "Ìforúkọsílẹ̀ fún ìdánilẹ́kọ̀ọ́",
+      "suivi": "Àbójútó ìlọsíwájú"
+    }
+  },
+  "formation": {
+    "type_defaut": "Ìdánilẹ́kọ̀ọ́",
+    "types": {
+      "mooc": "MOOC",
+      "clom": "CLOM",
+      "atelier": "Àpérò iṣẹ́",
+      "concertation": "Ìjíròrò",
+      "grand_public": "Ìdánilẹ́kọ̀ọ́ fún gbogbo ènìyàn"
+    },
+    "statuts": {
+      "inscriptions_ouvertes": "Ìforúkọsílẹ̀ ṣí sílẹ̀",
+      "complet": "Ó ti kún",
+      "en_cours": "Ó ń lọ lọ́wọ́",
+      "termine": "Ó ti parí",
+      "annule": "A ti fagilé e",
+      "programme": "A ti ṣètò rẹ̀",
+      "suspendu": "Ti dá dúró"
+    },
+    "prochainement": "Láìpẹ́",
+    "formats": {
+      "en_ligne": "Lórí ayélujára",
+      "presentiel": "Ní ojúkojú",
+      "hybride": "Àdàpọ̀"
+    },
+    "formateur": "Olùkọ́ni",
+    "debut": "Ìbẹ̀rẹ̀",
+    "places": "Àyè",
+    "inscrits_sur": "{inscrits}/{places} ti forúkọsílẹ̀"
+  },
+  "filtres": {
+    "titre": "Ṣẹ́ àwọn ìdánilẹ́kọ̀ọ́",
+    "type": "Irú ìdánilẹ́kọ̀ọ́",
+    "statut": "Ipò",
+    "reinitialiser": "Tún àwọn àṣẹ́ ṣètò"
+  },
+  "faculte": {
+    "ecole_partenaire": "Ilé ẹ̀kọ́ alábàáṣiṣẹ́pọ̀",
+    "licences": "kò sí ìwé ẹ̀rí àkọ́kọ́ | ìwé ẹ̀rí àkọ́kọ́ {n} | ìwé ẹ̀rí àkọ́kọ́ {n}",
+    "masters": "kò sí master | master {n} | master {n}",
+    "doctorats": "kò sí dókítà | dókítà {n} | dókítà {n}",
+    "certificats": "kò sí ìwé ẹ̀rí | ìwé ẹ̀rí {n} | ìwé ẹ̀rí {n}",
+    "interesses": "ẹni {n} nífẹ̀ẹ́ sí i | ẹni {n} nífẹ̀ẹ́ sí i | ènìyàn {n} nífẹ̀ẹ́ sí i",
+    "manifester_interet": "Fi ìfẹ́ mi hàn",
+    "erreur_chargement": "A kò lè gbé ẹ̀ka ẹ̀kọ́ yìí wọlé báyìí.",
+    "meta_titre": "Ẹ̀ka ẹ̀kọ́ | Muniversa",
+    "libelle": "Ẹ̀ka ẹ̀kọ́",
+    "programmes": {
+      "licences": "Ìwé ẹ̀rí àkọ́kọ́",
+      "masters": "Master",
+      "doctorats": "Dókítà",
+      "certificats": "Ìwé ẹ̀rí"
+    },
+    "non_chargee": "A kò lè gbé ẹ̀ka ẹ̀kọ́ yìí wọlé",
+    "introuvable": "A kò rí ẹ̀ka ẹ̀kọ́ náà",
+    "introuvable_texte": "Ẹ̀ka ẹ̀kọ́ tí ẹ ń wá kò sí tàbí kì í ṣe alábàáṣiṣẹ́pọ̀ mọ́.",
+    "retour": "Padà sí àwọn ẹ̀ka ẹ̀kọ́",
+    "a_propos": "Nípa",
+    "programmes_proposes": "Àwọn ètò tó wà",
+    "points_forts": "Àwọn agbára rẹ̀",
+    "domaines": "Àwọn ẹ̀ka ẹ̀kọ́",
+    "site": "Ojú-ìwé ilé ẹ̀kọ́ náà",
+    "conditions": "Àwọn ohun tí a béèrè fún ìgbàwọlé",
+    "diplome_minimum": "Ìwé ẹ̀rí tó kéré jù",
+    "langues_enseignement": "Àwọn èdè ìkọ́ni",
+    "frais_annuels": "Owó ọdọọdún",
+    "frais_fourchette": "{min} sí {max} FCFA",
+    "bourses": "Ẹ̀bùn ẹ̀kọ́ ṣeé ṣe",
+    "periodes": "Àwọn àsìkò ìforúkọsílẹ̀",
+    "effectifs": "Iye akẹ́kọ̀ọ́",
+    "inscrits_total": "Gbogbo àwọn tó forúkọsílẹ̀",
+    "cette_annee": "Ọdún yìí",
+    "candidater": "Bẹ̀ fún ìgbàwọlé"
+  },
+  "curriculum": {
+    "duree_h_min": "{h} wákàtí {m}",
+    "titre": "Ètò ìdánilẹ́kọ̀ọ́ náà",
+    "chapitres": "kò sí orí | orí {n} | orí {n}",
+    "lecons": "kò sí ẹ̀kọ́ | ẹ̀kọ́ {n} | ẹ̀kọ́ {n}",
+    "vide": "Ètò kíkún ìdánilẹ́kọ̀ọ́ yìí yóò wà láìpẹ́.",
+    "ma_progression": "Ìlọsíwájú mi",
+    "progression": "{faites}/{total} ẹ̀kọ́ · {pct} %",
+    "reserve_titre": "Àkóónú fún àwọn tó forúkọsílẹ̀ nìkan",
+    "reserve_texte": "Ẹ forúkọsílẹ̀ lọ́fẹ̀ẹ́ láti rí àwọn fídíò, ohun èlò àti orísun ẹ̀kọ́ kọ̀ọ̀kan.",
+    "inscrire_acceder": "Forúkọsílẹ̀ láti wọlé",
+    "chapitre_n": "Orí {n}.",
+    "document": "Ìwé",
+    "video_lecon": "Fídíò ẹ̀kọ́",
+    "telecharger_document": "Gba ìwé náà sílẹ̀",
+    "lecon_terminee": "Ẹ̀kọ́ ti parí",
+    "marquer_terminee": "Sàmì sí i pé ó ti parí"
+  },
+  "accueil": {
+    "meta_titre": "Muniversa : Ilé ẹ̀kọ́ gíga fún ìdàgbàsókè Áfíríkà | AfricanS",
+    "meta_description": "Títan ìdánilẹ́kọ̀ọ́ fún ọ̀pọ̀ ènìyàn kálẹ̀ lórí àwọn ọ̀rọ̀ ìdàgbàsókè àti ìjọba ní Áfíríkà.",
+    "sections": {
+      "facultes_titre": "Àwọn ẹ̀ka ẹ̀kọ́",
+      "facultes_description": "Ẹ ṣàwárí àwọn ẹ̀ka ẹ̀kọ́ alábàáṣiṣẹ́pọ̀ wa àti àwọn ètò ìtayọ wọn.",
+      "facultes_action": "Ṣàwárí àwọn ẹ̀ka ẹ̀kọ́",
+      "formations_titre": "Àwọn ìdánilẹ́kọ̀ọ́",
+      "formations_description": "MOOC, àpérò iṣẹ́ àti ìjíròrò láti mú òye yín pọ̀ síi."
+    },
+    "voir_formations": "Wo àwọn ìdánilẹ́kọ̀ọ́",
+    "aide": "Kí ni Muniversa ?",
+    "a_venir": "Àwọn ìdánilẹ́kọ̀ọ́ tó ń bọ̀",
+    "inscrits": "ẹni {n} ti forúkọsílẹ̀ | ẹni {n} ti forúkọsílẹ̀ | ènìyàn {n} ti forúkọsílẹ̀",
+    "aucune_titre": "Kò tíì sí ìdánilẹ́kọ̀ọ́ tó ń bọ̀",
+    "aucune_texte": "Àwọn ìpàdé tó kàn yóò hàn níbí ní kété tí wọ́n bá ṣí.",
+    "stats": {
+      "titre": "Ìṣirò",
+      "facultes": "Ẹ̀ka ẹ̀kọ́ alábàáṣiṣẹ́pọ̀",
+      "formations": "Ìdánilẹ́kọ̀ọ́ tó wà",
+      "apprenants": "Akẹ́kọ̀ọ́ tó forúkọsílẹ̀",
+      "territoires": "Agbègbè tó kópa"
+    }
+  },
+  "formations": {
+    "titre": "Àwọn ìdánilẹ́kọ̀ọ́ tó wà",
+    "sous_titre": "MOOC, CLOM, àpérò iṣẹ́ àti ìjíròrò láti mú òye yín pọ̀ síi",
+    "compteur": "kò sí ìdánilẹ́kọ̀ọ́ | ìdánilẹ́kọ̀ọ́ {n} | ìdánilẹ́kọ̀ọ́ {n}",
+    "rechercher": "Wá ìdánilẹ́kọ̀ọ́",
+    "recherche_placeholder": "Àkọlé, olùbánisọ̀rọ̀, ọ̀rọ̀ pàtàkì…",
+    "trier_par": "Tò lẹ́sẹẹsẹ nípa",
+    "aucune_critere": "Kò sí ìdánilẹ́kọ̀ọ́ tó bá àṣàyàn yín mu",
+    "aucune_programmee": "Kò tíì sí ìdánilẹ́kọ̀ọ́ tí a ṣètò",
+    "filtres": "Àwọn àṣẹ́",
+    "aussi": "Bákan náà nínú Muniversa",
+    "mon_espace": "Àyè mi",
+    "africalive": "Africalive",
+    "inscription_titre": "Forúkọsílẹ̀ fún ìdánilẹ́kọ̀ọ́",
+    "inscription_confirmer": "Ẹ fẹ́ forúkọsílẹ̀ fún {titre}.",
+    "inscription_en_cours": "Ń forúkọsílẹ̀…",
+    "meta_titre": "Àwọn ìdánilẹ́kọ̀ọ́ | Muniversa",
+    "inscription_reussie": "Ìforúkọsílẹ̀ ti yọrí sí rere !",
+    "inscription_erreur": "Àṣìṣe nígbà ìforúkọsílẹ̀. Ẹ rí i dájú pé ẹ ti wọlé."
+  },
+  "detail": {
+    "introuvable_titre": "A kò rí ìdánilẹ́kọ̀ọ́ náà",
+    "introuvable_texte": "Ìdánilẹ́kọ̀ọ́ yìí kò sí tàbí kò sí mọ́.",
+    "retour": "Padà sí àwọn ìdánilẹ́kọ̀ọ́",
+    "objectif": "Èrò",
+    "objectif_vide": "A ó ṣàlàyé àwọn èrò ìdánilẹ́kọ̀ọ́ yìí láìpẹ́.",
+    "presentation": "Ìfihàn",
+    "prerequis": "Ohun tí a nílò ṣáájú",
+    "intervenants": "Àwọn olùbánisọ̀rọ̀",
+    "responsable": "Olùdarí ìdánilẹ́kọ̀ọ́",
+    "autres_intervenants": "A lè kéde àwọn olùbánisọ̀rọ̀ mìíràn kí ó tó bẹ̀rẹ̀.",
+    "inscription": "Ìforúkọsílẹ̀",
+    "acces_en_ligne": "Ìwọlé lórí ayélujára",
+    "inscrit": "Ẹ ti forúkọsílẹ̀",
+    "fin": "Òpin",
+    "format": "Ọ̀nà",
+    "ville": "Ìlú",
+    "certifiante": "Ó ń fúnni ní ìwé ẹ̀rí",
+    "evaluation_finale": "Ìdánwò ìparí"
+  },
+  "facultes": {
+    "meta_titre": "Àwọn ẹ̀ka ẹ̀kọ́ alábàáṣiṣẹ́pọ̀ | Muniversa",
+    "titre": "Àwọn ẹ̀ka ẹ̀kọ́ alábàáṣiṣẹ́pọ̀ wa",
+    "sous_titre": "Àwọn ẹ̀ka ẹ̀kọ́ tó ń bá Muniversa ṣiṣẹ́ fún àṣeyọrí ẹ̀kọ́ yín",
+    "compteur": "kò sí ẹ̀ka ẹ̀kọ́ | ẹ̀ka ẹ̀kọ́ {n} | ẹ̀ka ẹ̀kọ́ {n}",
+    "inscriptions_fermees": "Ìforúkọsílẹ̀ ti tì",
+    "aucune": "Kò tíì sí ẹ̀ka ẹ̀kọ́ alábàáṣiṣẹ́pọ̀",
+    "aucune_critere": "Kò sí ẹ̀ka ẹ̀kọ́ tó bá àṣàyàn yín mu",
+    "recherche_placeholder": "Orúkọ, ìkékúrú, ẹ̀ka…",
+    "domaine": "Ẹ̀ka ẹ̀kọ́",
+    "tous_domaines": "Gbogbo ẹ̀ka",
+    "type_etablissement": "Irú ilé ẹ̀kọ́",
+    "tous_types": "Gbogbo irú",
+    "public": "Ti ìjọba",
+    "prive": "Aládàáni",
+    "ouvertes_uniquement": "Ìforúkọsílẹ̀ tó ṣí sílẹ̀ nìkan",
+    "interet_pour": "Ẹ ń fi ìfẹ́ yín hàn sí {titre}.",
+    "candidature_fermee": "Ìbẹ̀wẹ̀ lórí ayélujára kò tíì ṣí. Ní báyìí ná, ẹ kàn sí ilé ẹ̀kọ́ alábàáṣiṣẹ́pọ̀ náà tààrà.",
+    "erreur_liste": "Àṣìṣe nígbà gbígbé àwọn ẹ̀ka ẹ̀kọ́ wọlé",
+    "erreur_introuvable": "A kò rí ẹ̀ka ẹ̀kọ́ náà",
+    "erreur_detail": "Àṣìṣe nígbà gbígbé ẹ̀ka ẹ̀kọ́ wọlé"
+  },
+  "mon_espace": {
+    "titre": "Àyè INUDA mi",
+    "sous_titre": "Ẹ tẹ̀lé ìrìnàjò ìdánilẹ́kọ̀ọ́ yín",
+    "mes_inscriptions": "Àwọn ìforúkọsílẹ̀ mi",
+    "gerer": "Ẹ ṣàkóso àwọn ìdánilẹ́kọ̀ọ́ yín, kí ẹ sì tẹ̀lé ìlọsíwájú yín",
+    "retour": "Padà sí INUDA",
+    "stats": {
+      "suivies": "Ìdánilẹ́kọ̀ọ́ tí ẹ ń tẹ̀lé",
+      "terminees": "Tó ti parí"
+    },
+    "statuts": {
+      "en_cours": "Ó ń lọ lọ́wọ́",
+      "terminee": "Ó ti parí",
+      "non_commencee": "Kò tíì bẹ̀rẹ̀"
+    },
+    "demo_titre": "Ìpò àfihàn",
+    "demo_texte": "Ojú-ìwé yìí ń ṣàfihàn dátà àpẹẹrẹ. Ẹ wọlé láti rí àwọn ìforúkọsílẹ̀ gidi yín, kí ẹ sì tẹ̀lé ìlọsíwájú yín.",
+    "recherche_placeholder": "Wá ìdánilẹ́kọ̀ọ́...",
+    "tous_statuts": "Gbogbo ipò",
+    "progression": "Ìlọsíwájú",
+    "inscrit_le": "Forúkọsílẹ̀ ní {date}",
+    "heures_estimees": "wákàtí {n} ní ìfojúbù",
+    "certificat": "Ìwé ẹ̀rí",
+    "aucune": "A kò rí ìforúkọsílẹ̀ kankan",
+    "decouvrir": "Ṣàwárí àwọn ìdánilẹ́kọ̀ọ́",
+    "meta_titre": "Àyè mi - INUDA",
+    "fil_universite": "Yunifásítì",
+    "fil_mon_espace": "Àyè mi"
+  },
+  "gouvernance": {
+    "badhabits": {
+      "aide": "Kí ni BadGoodhabits ?",
+      "erreur_chargement": "A kò lè gbé àwọn ìdásí wọlé",
+      "feliciter": "Kí i kú iṣẹ́",
+      "gravite": "Bí ó ṣe le tó",
+      "impact": "Ipa",
+      "impact_niveau": "Ipa {niveau}",
+      "meta_description": "Fífi àwọn ìwà burúkú hàn àti kíkí àwọn ìṣe rere kú iṣẹ́.",
+      "meta_titre": "BadGoodhabits : Ìjọba aráàlú | AfricanS",
+      "preuve": "Ẹ̀rí",
+      "sous_titre": "Fífi àwọn ìwà burúkú hàn àti kíkí àwọn ìṣe rere kú iṣẹ́",
+      "vide": "Àwọn ìdásí tí a tẹ̀ jáde yóò hàn níbí."
+    },
+    "compteurs": {
+      "felicitations": "ìkíni {n} | ìkíni {n} | ìkíni {n}",
+      "likes": "ìfẹ́ràn {n} | ìfẹ́ràn {n} | ìfẹ́ràn {n}",
+      "soutiens": "àtìlẹ́yìn {n} | àtìlẹ́yìn {n} | àtìlẹ́yìn {n}"
+    },
+    "decouverte": {
+      "badhabits": {
+        "fonctions": {
+          "capitaliser": {
+            "texte": "Ẹ ṣe àkójọ àwọn ìṣe rere tí a lè tún ṣe.",
+            "titre": "Kó àwọn ìgbésẹ̀ jọ"
+          },
+          "partager": {
+            "texte": "Ẹ tan àwọn ìdásí kálẹ̀ sórí ògiri àwùjọ kí wọ́n lè di mímọ̀.",
+            "titre": "Pín káàkiri"
+          },
+          "signaler": {
+            "texte": "Ẹ ṣàkọsílẹ̀ àwọn ìwà burúkú pẹ̀lú ẹ̀rí (fọ́tò, ìwé PDF).",
+            "titre": "Jábọ̀ ohun tó ń panilára"
+          },
+          "valoriser": {
+            "texte": "Ẹ gbé àwọn ìgbésẹ̀ àwòkọ́ṣe tó ń ṣíni lórí lárugẹ.",
+            "titre": "Gbé èyí tó dára jù ga"
+          }
+        },
+        "intro": "Àwọn ìṣe wa ojoojúmọ́ ló ń ṣe Áfíríkà ọ̀la. {marque} jẹ́ àyè aráàlú láti {bonnes} àti láti {nuit} sí ire gbogbo ènìyàn, lórí àwọn òtítọ́ tí a lè ṣàyẹ̀wò : kí a lè jọ gbin ojúṣe, àìfọ̀rọ̀pamọ́ àti ìkópa aráàlú.",
+        "intro_bonnes": "ṣàfihàn àwọn ìṣe rere",
+        "intro_nuit": "jábọ̀ ohun tó ń panilára",
+        "objectif": "Láti fún ìwà ọmọlúàbí àti ìmọ̀lára ojúṣe lókun, láti gbé àìfọ̀rọ̀pamọ́ àti ìjíhìn lárugẹ, àti láti tan àwọn àpẹẹrẹ rere tó ń ṣíni lórí kálẹ̀.",
+        "outils": {
+          "gravite": "Bí ó ṣe le tó & ipa",
+          "partage": "Ìpín àwùjọ",
+          "photos": "Fọ́tò & ìwé (PDF)",
+          "signalements": "Ìjábọ̀ pẹ̀lú ẹ̀rí"
+        },
+        "sous_titre": "Ẹ fi ohun tó ń panilára hàn, ẹ kí ohun tó ń ṣíni lórí kú iṣẹ́"
+      },
+      "commun": {
+        "faire": "Ohun tí ẹ lè ṣe níbẹ̀",
+        "notre_objectif": "Èrò wa",
+        "outils": "Àwọn irinṣẹ́ tó wà fún yín"
+      },
+      "factcheck": {
+        "fonctions": {
+          "publier": {
+            "texte": "Ẹ pín àyẹ̀wò kọ̀ọ̀kan sí apá méjì : ẹ̀tanú àti òtítọ́.",
+            "titre": "Tẹ àwọn àyẹ̀wò jáde"
+          },
+          "reagir": {
+            "texte": "Ẹ fẹ́ràn àwọn apá, ẹ fèsì pẹ̀lú emoji, kí ẹ sì jábọ̀ àwọn àkóónú ẹ̀tàn.",
+            "titre": "Fèsì & jábọ̀"
+          },
+          "sources": {
+            "texte": "Ẹ tọ́ka sí orísun àkọ́kọ́, kí ẹ sì so ẹ̀rí kan mọ́ ọn (fọ́tò tàbí PDF).",
+            "titre": "Padà sí orísun"
+          },
+          "verifier": {
+            "texte": "Ẹ yẹ àwọn àpilẹ̀kọ, àwòrán, fídíò àti àhesọ wò fínnífínní, papọ̀.",
+            "titre": "Ṣàyẹ̀wò papọ̀"
+          }
+        },
+        "intro": "Lórí ayélujára, ọ̀pọ̀ èrò àtijọ́ àti ìròyìn èké ló ń lọ káàkiri nípa Áfíríkà. {marque} jẹ́ àyè tí a ti ń ṣàyẹ̀wò àwọn àkóónú tó ń lọ káàkiri {ensemble}, àpilẹ̀kọ, àwòrán, fídíò, àhesọ, láti ya òtítọ́ sọ́tọ̀ kúrò nínú irọ́, kí a sì sọ ìtàn Áfíríkà tó {fiable}.",
+        "intro_ensemble": "papọ̀",
+        "intro_fiable": "ṣeé gbẹ́kẹ̀lé, tó kún fún àlàyé, tí a sì ti ṣàyẹ̀wò",
+        "objectif": "Láti dín ìròyìn èké àti èrò òdì nípa Áfíríkà kù, láti fún ẹ̀mí ìrònú jinlẹ̀ gbogbo ènìyàn lókun, àti láti ṣàfihàn àwòrán ilẹ̀ ńlá náà tó tọ̀nà síi.",
+        "outils": {
+          "collaborative": "Àyẹ̀wò ìfọwọ́sowọ́pọ̀",
+          "reactions": "Ìfèsì & ìjábọ̀",
+          "sources": "Orísun & ẹ̀rí",
+          "volets": "Apá ẹ̀tanú / òtítọ́"
+        },
+        "sous_titre": "Ṣàyẹ̀wò ìròyìn, kí a sì gbèjà òtítọ́ nípa Áfíríkà"
+      },
+      "ideaforces": {
+        "fonctions": {
+          "cibler": {
+            "texte": "Ẹ so èrò yín mọ́ àkòrí kan : ìjọba, ẹ̀kọ́, ìlera, àyíká…",
+            "titre": "Dojú kọ ọ̀rọ̀ kan"
+          },
+          "diffuser": {
+            "texte": "Ẹ pín àwọn àbá tó ń ṣí yín lórí sórí ògiri àwùjọ.",
+            "titre": "Tàn án kálẹ̀ fún àwùjọ"
+          },
+          "explorer": {
+            "texte": "Ẹ wo àwọn èrò àwùjọ, kí ẹ sì ṣẹ́ wọn nípa àkòrí àti agbègbè.",
+            "titre": "Ṣàwárí àwọn àbá"
+          },
+          "proposer": {
+            "texte": "Ẹ tẹ àbá tó wà létòlétò jáde : èrò, ọ̀nà ìṣe gidi àti àwọn tí yóò jàǹfààní.",
+            "titre": "Dábàá èrò kan"
+          }
+        },
+        "intro": "Áfíríkà kún fún èrò àti ẹ̀bùn. {marque} jẹ́ yàrá ìwádìí ọgbọ́n àpapọ̀ : àyè tí a ti ń kó èrò, ìmọ̀ àti ìrírí jọ láti jọ ronú {reponses} sí àwọn ìpèníjà ilẹ̀ ńlá náà, ti àwọn ìran Áfíríkà àti ti àwọn ọmọ Áfíríkà ní òkè òkun.",
+        "intro_reponses": "àwọn ìdáhùn gidi",
+        "objectif": "Láti mú àwọn ojútùú tuntun wá fún ìdàgbàsókè Áfíríkà, láti mú ìkópa aráàlú nínú àwọn ìjíròrò ńlá gbòòrò síi, àti láti mú àwọn amòye, àwọn ilé iṣẹ́ ìjọba àti àwọn aráàlú sún mọ́ ara wọn.",
+        "outils": {
+          "categories": "Àwọn ẹ̀ka àkòrí",
+          "partage": "Ìpín àwùjọ",
+          "recherche": "Ìwádìí & àṣẹ́",
+          "structurees": "Àwọn àbá tó wà létòlétò"
+        },
+        "sous_titre": "Yàrá ìwádìí ọgbọ́n àpapọ̀ fún Áfíríkà"
+      }
+    },
+    "erreurs": {
+      "chargement": "Àṣìṣe nígbà gbígbé wọlé",
+      "inconnue": "Àṣìṣe tí a kò mọ̀",
+      "partage": "Àṣìṣe nígbà ìpín.",
+      "reaction": "Àṣìṣe nígbà ìfèsì",
+      "signalement": "Àṣìṣe nígbà ìjábọ̀"
+    },
+    "factcheck": {
+      "aide": "Kí ni Factcheck ?",
+      "meta_description": "Ṣíṣàyẹ̀wò papọ̀ àwọn èrò àtijọ́ àti ìròyìn èké tó ń lọ káàkiri nípa Áfíríkà.",
+      "meta_titre": "Factcheck : Ìjọba aráàlú | AfricanS",
+      "prejuge": "Ẹ̀tanú",
+      "preuve_pdf": "Ẹ̀rí (PDF)",
+      "preuve_photo": "Wo ẹ̀rí (fọ́tò)",
+      "publier": "Tẹ factcheck jáde",
+      "realite": "Òtítọ́",
+      "sans_preuve": "Kò sí ẹ̀rí",
+      "sources": "Orísun",
+      "sous_titre": "Ṣíṣàyẹ̀wò àwọn èrò àtijọ́ nípa Áfíríkà",
+      "type": {
+        "adage_legende": "Òwe / Ìtàn àròsọ",
+        "fait_vecu": "Ohun tí a rí tàbí tí a ní ìrírí rẹ̀",
+        "on_dit": "Wọ́n ní / tí a gbọ́"
+      },
+      "vide": "Àwọn àyẹ̀wò tí a tẹ̀ jáde yóò hàn níbí."
+    },
+    "filtres": {
+      "titre": "Àwọn àṣẹ́",
+      "tous_territoires": "Gbogbo agbègbè",
+      "verifies_uniquement": "Àwọn tí a ti jẹ́rìísí nìkan"
+    },
+    "ideaforces": {
+      "aide": "Kí ni Ideaforces ?",
+      "aucune": "A kò rí èrò kankan",
+      "meta_description": "Pípín èrò àti ìtọ́sọ́nà lórí àwọn ọ̀rọ̀ ìdàgbàsókè ilẹ̀ ńlá náà.",
+      "meta_titre": "Ideaforces : Ìjọba aráàlú | AfricanS",
+      "objectif": "Èrò",
+      "proposer": "Dábàá èrò kan",
+      "sous_titre": "Pípín èrò àti ìtọ́sọ́nà lórí àwọn ọ̀rọ̀ ìdàgbàsókè",
+      "vide": "Àwọn àbá tí a tẹ̀ jáde yóò hàn níbí."
+    },
+    "index": {
+      "aucune": "Kò tíì sí ìdásí kankan",
+      "contributions": "Àwọn ìdásí",
+      "dernieres": "Àwọn ìdásí tuntun",
+      "espaces": {
+        "badhabits": "Ìjábọ̀ àwọn ìwà burúkú àti àṣà tó ń panilára.",
+        "factcheck": "Ìṣàyẹ̀wò òtítọ́ àti ìjàkadì sí ìròyìn èké.",
+        "ideaforces": "Àbá èrò àti agbára rere fún Áfíríkà."
+      },
+      "espaces_titre": "Àyè aráàlú mẹ́ta náà",
+      "explorer": "Ṣàwárí",
+      "meta_description": "Kíkó àwọn aráàlú Áfíríkà, àwọn ìran Áfíríkà àti àwọn ọmọ Áfíríkà ní òkè òkun sínú ìmúdára ìjọba òṣèlú, àwùjọ àti ọrọ̀ ajé Áfíríkà.",
+      "meta_titre": "Novagouv : Ìjọba aráàlú | AfricanS",
+      "sous_titre": "Ẹ kópa nínú ìmúdára àwùjọ wa",
+      "vide": "Àwọn ìdásí àyè mẹ́tẹ̀ẹ̀ta yóò hàn níbí ní kété tí a bá tẹ̀ wọ́n jáde."
+    },
+    "liste": {
+      "aucun_resultat": "A kò rí àbájáde kankan",
+      "filtres": "(tí a ṣẹ́) | (tí a ṣẹ́) | (tí a ṣẹ́)",
+      "modifier_filtres": "Ẹ gbìyànjú láti yí àwọn àṣẹ́ ìwádìí yín padà.",
+      "resultats": "kò sí àbájáde | àbájáde {n} | àbájáde {n}"
+    },
+    "modale": {
+      "ajouter_url": "Fi URL kún",
+      "aucun_media": "Kò sí mídíà. Ẹ fi URL àwòrán, fídíò tàbí ìwé kún bí ó bá pọndandan.",
+      "choisir_image": "Yan àwòrán kan",
+      "date_publication": "Ọjọ́ tí a fipamọ́ ni ọjọ́ àtẹ̀jáde.",
+      "erreur_publication": "Àṣìṣe nígbà àtẹ̀jáde",
+      "erreur_territoires": "Àṣìṣe nígbà gbígbé àwọn agbègbè wọlé",
+      "erreurs": {
+        "territoire": "Ẹ jọ̀wọ́ ẹ yan agbègbè kan."
+      },
+      "image": "Àwòrán àpèjúwe",
+      "image_invalide": "Ẹ jọ̀wọ́ ẹ yan àwòrán kan (JPEG, PNG tàbí WebP).",
+      "joindre": "So fáìlì kan mọ́ ọn",
+      "localisation": "Ibi tí ó wà",
+      "medias": "Mídíà (URL àṣàyàn)",
+      "pdf_joint": "Ìwé PDF tí a so mọ́ ọn",
+      "photo_jointe": "Fọ́tò tí a so mọ́ ọn",
+      "preuve": "Ẹ̀rí (fọ́tò tàbí PDF)",
+      "publication_en_cours": "Ń tẹ̀ ẹ́ jáde…",
+      "publication_immediate": "A ó tẹ ìdásí yín jáde lẹ́sẹ̀kẹsẹ̀, gbogbo àwọn olùlò yóò sì rí i.",
+      "region": "Ẹkùn",
+      "retirer_image": "Yọ àwòrán kúrò",
+      "retirer_preuve": "Yọ ẹ̀rí kúrò",
+      "retirer_url": "Yọ URL {n} kúrò",
+      "selectionner_territoire": "Yan agbègbè kan",
+      "televersement": "Ń gbé e sókè…",
+      "televersement_impossible": "A kò lè gbé e sókè",
+      "ville": "Ìlú / Àdúgbò / Agbègbè kékeré"
+    },
+    "modale_badhabits": {
+      "ajouter_modalite": "Fi ọ̀nà ìṣe kún",
+      "ajouter_solution": "Fi àbá kún",
+      "anonyme": "Tẹ̀ ẹ́ jáde láìsí orúkọ",
+      "anonyme_aide": "Orúkọ yín kò ní hàn fún gbogbo ènìyàn",
+      "aucun_media": "Kò sí mídíà. Ẹ fi URL àwòrán tàbí fídíò kún bí ó bá pọndandan.",
+      "aucune_modalite": "Kò sí ọ̀nà ìṣe. Ẹ fi ó kéré tán ọ̀nà ìṣe gidi kan kún.",
+      "aucune_solution": "Kò sí àbá. Ẹ dábàá àwọn ojútùú gidi (àṣàyàn).",
+      "categories_bonne": {
+        "civisme": "Ìwà ọmọlúàbí aráàlú",
+        "education": "Ẹ̀kọ́",
+        "environnement": "Àyíká",
+        "initiative_citoyenne": "Ìgbésẹ̀ aráàlú",
+        "innovation_sociale": "Ìmọ̀tuntun àwùjọ",
+        "leadership_exemplaire": "Aṣáájú àwòkọ́ṣe",
+        "sante": "Ìlera",
+        "service_public_exemplaire": "Iṣẹ́ ìjọba àwòkọ́ṣe",
+        "solidarite": "Ìfọwọ́sowọ́pọ̀",
+        "transparence": "Àìfọ̀rọ̀pamọ́"
+      },
+      "categories_mauvaise": {
+        "acces_services_limite": "Ìwọlé sí iṣẹ́ tó lópin",
+        "corruption": "Ìwà ìbàjẹ́",
+        "infrastructure_degradee": "Ohun amáyédẹrùn tó ti bàjẹ́",
+        "insalubrite": "Ìdọ̀tí",
+        "probleme_securite": "Ìṣòro ààbò",
+        "service_public_defaillant": "Iṣẹ́ ìjọba tí kò ṣiṣẹ́ dáadáa"
+      },
+      "courriel": "Ímeèlì",
+      "description_placeholder_bonne": "Ẹ ṣàpèjúwe ìṣe rere yìí ní ṣókí…",
+      "description_placeholder_mauvaise": "Ẹ ṣàpèjúwe ìṣòro náà ní ṣókí…",
+      "details": "Àlàyé ìṣòro náà",
+      "details_placeholder": "Ẹ ṣàlàyé ìṣòro náà ní kíkún, àyíká rẹ̀, àwọn àbájáde rẹ̀…",
+      "erreurs": {
+        "courriel": "Ẹ kọ ímeèlì tó tọ̀nà.",
+        "details": "Àlàyé ìṣòro náà gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
+        "identite": "A nílò orúkọ àkọ́kọ́ àti orúkọ ìdílé yín gẹ́gẹ́ bí ó ṣe wà nínú ìwé ìdánimọ̀ fún ìjábọ̀.",
+        "modalite": "Ẹ fi ó kéré tán ọ̀nà àtúnṣe kan kún.",
+        "telephone": "Ẹ kọ nọ́mbà fóònù kan."
+      },
+      "etapes": {
+        "detail": "Àlàyé",
+        "pratique": "Ìṣe náà",
+        "preuves": "Ẹ̀rí & ibi",
+        "publication": "Ẹ̀yin & àtẹ̀jáde"
+      },
+      "identite": "Àlàyé ìdánimọ̀ yín",
+      "identite_aide": "Ìjábọ̀ kò lè jẹ́ aláìlórúkọ : ẹ gbọ́dọ̀ pín ìdánimọ̀ gidi yín àti bí a ṣe lè kàn sí yín.",
+      "modalite_placeholder": "Ọ̀nà ìṣe {n}…",
+      "modalites": "Àwọn ọ̀nà ìṣe gidi fún àtúnṣe",
+      "modalites_aide": "Ẹ ṣàpèjúwe àwọn ọ̀nà ìṣe láti tún ìṣe rere yìí ṣe : ìgbésẹ̀, àwọn ohun tí a nílò, ohun èlò…",
+      "modalites_max": "(ọ̀nà ìṣe 10 ní púpọ̀ jù)",
+      "nom": "Orúkọ ìdílé (ìwé ìdánimọ̀)",
+      "prenom": "Orúkọ àkọ́kọ́ (ìwé ìdánimọ̀)",
+      "preuves": "Ẹ̀rí (àwòrán tàbí PDF)",
+      "preuves_aide": "Títí dé fáìlì 5 (àwòrán JPEG, PNG, WebP tàbí PDF).",
+      "publication_bonne": "A ó tẹ ìkíni yín jáde lẹ́sẹ̀kẹsẹ̀. Ẹ dúró lórí òtítọ́, kí ẹ sì ṣíni lórí.",
+      "publication_mauvaise": "A ó tẹ ìjábọ̀ yín jáde lẹ́sẹ̀kẹsẹ̀. Ẹ dúró lórí òtítọ́, kí ẹ sì bọ̀wọ̀ fúnni.",
+      "reproductibilite": "Àtúnṣe / Ìgbékalẹ̀ sí ibòmíràn",
+      "reproductibilite_placeholder": "Báwo ni àwọn àwùjọ mìíràn ṣe lè tún ìgbésẹ̀ yìí ṣe ?",
+      "retirer_modalite": "Yọ ọ̀nà ìṣe {n} kúrò",
+      "retirer_preuve": "Yọ ẹ̀rí {n} kúrò",
+      "retirer_solution": "Yọ àbá {n} kúrò",
+      "solution_placeholder": "Àbá {n}…",
+      "solutions": "Àwọn ojútùú tí a dábàá",
+      "solutions_max": "(àbá 10 ní púpọ̀ jù)",
+      "sous_titre_bonne": "Gbé ìgbésẹ̀ ìjọba àwòkọ́ṣe kan lárugẹ",
+      "sous_titre_mauvaise": "Fi ìṣòro ìjọba kan hàn",
+      "telephone": "Olùbásọ̀rọ̀ (fóònù)",
+      "temoignages": "Ẹ̀rí àwọn ẹlẹ́rìí",
+      "temoignages_placeholder_bonne": "Ẹ̀rí àwọn ẹlẹ́rìí, iye, mídíà…",
+      "temoignages_placeholder_mauvaise": "Ẹ̀rí àwọn tí ó kàn tàbí tí wọ́n rí ohun tó ṣẹlẹ̀…",
+      "temoignages_preuves": "Ẹ̀rí ẹlẹ́rìí / Ẹ̀rí",
+      "titre_placeholder_bonne": "Ẹ ṣàkópọ̀ ìṣe rere náà ní gbólóhùn kan…",
+      "titre_placeholder_mauvaise": "Ẹ ṣàkópọ̀ ìwà burúkú náà ní gbólóhùn kan…"
+    },
+    "modale_factcheck": {
+      "caracteres": "àmì-ọ̀rọ̀ {n} (ó kéré tán 10)",
+      "contenu": "Àkóónú factcheck",
+      "contenu_placeholder": "Ẹ ṣàpèjúwe èrò àtijọ́ tí a fẹ́ ṣàyẹ̀wò, kí ẹ sì mú àyẹ̀wò òtítọ́ yín wá…",
+      "contenu_trop_court": "Àkóónú factcheck gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
+      "etapes": {
+        "affirmation": "Ọ̀rọ̀ tí a sọ",
+        "analyse": "Àyẹ̀wò"
+      },
+      "sinon_sans_preuve": "Bí bẹ́ẹ̀ kọ́, « Kò sí ẹ̀rí » ni yóò hàn.",
+      "source": "Orísun",
+      "sous_titre": "Ṣàyẹ̀wò èrò àtijọ́ kan nípa Áfíríkà",
+      "titre": "Tẹ FactCheck jáde",
+      "titre_prejuge": "Àkọlé ẹ̀tanú",
+      "titre_realite": "Àkọlé òtítọ́",
+      "type": "Irú",
+      "type_on_dit": "Wọ́n ní / tí a gbọ́ níbìkan",
+      "verdict": "Ìdájọ́",
+      "verdicts": {
+        "faux": "Irọ́",
+        "non_verifie": "A kò tíì ṣàyẹ̀wò",
+        "partiellement_vrai": "Òtítọ́ díẹ̀",
+        "trompeur": "Ẹ̀tàn",
+        "vrai": "Òtítọ́"
+      }
+    },
+    "modale_ideaforces": {
+      "ajouter_etape": "Fi ìgbésẹ̀ kún",
+      "aucune_etape": "Kò sí ìgbésẹ̀. Ẹ ṣàpèjúwe àwọn ìgbésẹ̀ gidi fún ìmúṣẹ (àṣàyàn).",
+      "categorie": "Ẹ̀ka",
+      "categories": {
+        "acces_energie": "Ìwọlé sí agbára iná",
+        "amelioration_gouvernance": "Ìmúdára ìjọba",
+        "autre": "Òmíràn",
+        "education_formation": "Ẹ̀kọ́ àti ìdánilẹ́kọ̀ọ́",
+        "emploi_jeunes": "Iṣẹ́ fún àwọn ọ̀dọ́",
+        "environnement": "Àyíká",
+        "infrastructures": "Ohun amáyédẹrùn",
+        "lutte_corruption": "Ìjàkadì sí ìwà ìbàjẹ́",
+        "retour_cerveaux": "Ìpadàbọ̀ àwọn ọlọ́gbọ́n",
+        "sante_publique": "Ìlera gbogbogbò",
+        "transport": "Ìrìnnà",
+        "union_africains": "Ìṣọ̀kan àwọn ọmọ Áfíríkà",
+        "union_diaspora": "Ìṣọ̀kan àwọn ọmọ Áfíríkà ní òkè òkun",
+        "urbanisation_durable": "Ìdàgbàsókè ìlú alágbero"
+      },
+      "description_generale": "Àpèjúwe gbogbogbò",
+      "description_placeholder": "Ẹ ṣàfihàn àbá yín ní ṣókí…",
+      "details": "Àlàyé àbá náà",
+      "details_placeholder": "Ẹ ṣàlàyé èrò yín ní kíkún : èrò, ọ̀nà ìṣe, àwọn tí yóò jàǹfààní…",
+      "erreurs": {
+        "categorie": "Ẹ jọ̀wọ́ ẹ yan ẹ̀ka kan.",
+        "description": "Àpèjúwe gbogbogbò gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
+        "details": "Àlàyé àbá náà gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 10.",
+        "titre": "Àkọlé gbọ́dọ̀ ní ó kéré tán àmì-ọ̀rọ̀ 5."
+      },
+      "etape_placeholder": "Ìgbésẹ̀ {n}…",
+      "etapes": {
+        "idee": "Èrò náà",
+        "localisation": "Ibi & mídíà",
+        "mise_en_oeuvre": "Ìmúṣẹ"
+      },
+      "impact": "Ipa tí a retí",
+      "impact_placeholder": "Àwọn àbájáde rere tí a retí ní kúkúrú àti ní ọjọ́ iwájú…",
+      "modalites": "Àwọn ọ̀nà ìṣe gidi tí a dábàá",
+      "modalites_max": "(ìgbésẹ̀ 10 ní púpọ̀ jù)",
+      "plan": "Ètò ìmúṣẹ",
+      "plan_placeholder": "Àwọn ìgbésẹ̀ gidi láti mú èrò náà ṣẹ…",
+      "preciser_categorie": "Ẹ ṣàlàyé ẹ̀ka náà",
+      "publication_immediate": "A ó tẹ àbá yín jáde lẹ́sẹ̀kẹsẹ̀, gbogbo àwùjọ yóò sì rí i.",
+      "ressources": "Àwọn ohun èlò tí a nílò",
+      "ressources_placeholder": "Ènìyàn, owó, ohun èlò…",
+      "retirer_etape": "Yọ ìgbésẹ̀ {n} kúrò",
+      "sous_titre": "Pín ìtọ́sọ́nà kan fún ìdàgbàsókè",
+      "titre": "Dábàá èrò alágbára kan",
+      "titre_placeholder": "Ẹ ṣàgbékalẹ̀ èrò yín ní gbólóhùn kan tó yéni…",
+      "titre_proposition": "Àkọlé àbá náà",
+      "urgence": "Kánjúkánjú",
+      "urgences": {
+        "critique": "Ó le gidigidi",
+        "elevee": "Ó ga",
+        "faible": "Ó kéré"
+      }
+    },
+    "niveaux": {
+      "gravite": {
+        "critique": "Ó le gidigidi",
+        "faible": "Ó kéré",
+        "grave": "Ó le",
+        "moyenne": "Àárín"
+      },
+      "impact": {
+        "exemplaire": "Àwòkọ́ṣe",
+        "faible": "Díẹ̀",
+        "fort": "Ó lágbára",
+        "moyen": "Àárín"
+      }
+    },
+    "partage": {
+      "email": "Ímeèlì",
+      "partager_mur": "Pín sórí ògiri",
+      "titre_modale": "Pín àtẹ̀jáde yìí",
+      "titre_mur": "Pín sórí ògiri /publications",
+      "vous_partagez": "Ẹ ń pín {titre} sórí ògiri àwùjọ."
+    },
+    "reactions": {
+      "coeur": "Ọkàn",
+      "jaime_pas": "Èmi kò fẹ́ràn rẹ̀",
+      "pouce": "Mo fẹ́ràn rẹ̀",
+      "rire": "Ó pa mí lẹ́rìn-ín"
+    },
+    "signalement": {
+      "confirmer": "Ẹ fẹ́ jábọ̀ àtẹ̀jáde yìí pé kò bójú mu tàbí pé ó jẹ́ ẹ̀tàn ?",
+      "deja_signale": "Ẹ ti jábọ̀ àtẹ̀jáde yìí tẹ́lẹ̀.",
+      "merci": "Ẹ ṣé, a ti gba ìjábọ̀ yín.",
+      "signale": "A ti jábọ̀ ọ́",
+      "suspendue": "A ti dá àtẹ̀jáde dúró : ìjábọ̀ rẹ̀ ti kọjá ààlà.",
+      "titre_signale": "Ẹ ti jábọ̀ àtẹ̀jáde yìí",
+      "titre_signaler": "Jábọ̀ àtẹ̀jáde yìí"
+    }
+  }
+}

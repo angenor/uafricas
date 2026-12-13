@@ -194,21 +194,23 @@ export interface EditionMemoireAPI {
   participations: ParticipationClasseeAPI[]
 }
 
+/** Clés i18n des phases (traduire à l'affichage avec `t()`). */
 export const LIBELLES_PHASE_PUBLIQUE: Record<PhaseConcoursPublique, string> = {
-  appel: 'Appel à participation',
-  vote: 'Vote en cours',
-  tableau: 'Tournoi en cours',
-  deliberation: 'Délibération du jury',
-  resultats: 'Résultats',
-  annule: 'Annulé',
+  appel: 'jeu.concours.phase.appel',
+  vote: 'jeu.concours.phase.vote',
+  tableau: 'jeu.concours.phase.tableau',
+  deliberation: 'jeu.concours.phase.deliberation',
+  resultats: 'jeu.concours.phase.resultats',
+  annule: 'jeu.concours.phase.annule',
 }
 
+/** Clés i18n des états de participation (traduire à l'affichage avec `t()`). */
 export const LIBELLES_MA_PARTICIPATION: Record<EtatMaParticipation, string> = {
-  en_attente: 'En attente de relecture',
-  publiee: 'Publiée',
-  rejetee: 'Refusée',
-  retiree: 'Retirée',
-  suspendue: 'Suspendue après signalements',
+  en_attente: 'jeu.concours.participation.en_attente',
+  publiee: 'jeu.concours.participation.publiee',
+  rejetee: 'jeu.concours.participation.rejetee',
+  retiree: 'jeu.concours.participation.retiree',
+  suspendue: 'jeu.concours.participation.suspendue',
 }
 
 interface ApiResponse<T> {

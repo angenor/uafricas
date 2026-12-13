@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Asusuna" },
+  "navigation": { "titre": "Asusuna", "aria": "Shafukan asusuna" },
+  "profil": {
+    "titre_page": "Bayanan martabata - AfricanS",
+    "voir_profil_public": "Duba bayanan martabata na jama'a",
+    "changer_photo": "Canza hotona",
+    "changer_photo_profil": "Canza hoton bayanan martabata",
+    "membre_depuis": "Memba tun {date}",
+    "gerer_supports": "Sarrafa kafofin yaɗa labaraina ({n})",
+    "proposer": "Gabatar",
+    "informations": { "titre": "Bayanan kai" },
+    "localisation": { "titre": "Wuri da zaɓuɓɓuka" },
+    "champs": {
+      "prenom": "Sunan farko",
+      "nom": "Suna",
+      "email": "Imel",
+      "telephone": "Waya",
+      "genre": "Jinsi",
+      "date_naissance": "Ranar haihuwa",
+      "fonction": "Sana'a",
+      "biographie": "Tarihin rayuwa",
+      "ville": "Birni",
+      "localite": "Gari / Unguwa",
+      "langue_preferee": "Harshen da aka fi so"
+    },
+    "placeholders": {
+      "fonction": "Misali: Mai haɓaka manhaja, Malami…",
+      "biographie": "Ku faɗi game da kanku…",
+      "ville": "Misali: Abidjan, Dakar…",
+      "localite": "Misali: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Namiji", "femme": "Mace", "non_precise": "Ba a bayyana ba" },
+    "langues": { "fr": "Faransanci", "en": "Turanci", "pt": "Fotugis", "ar": "Larabci", "sw": "Swahili" },
+    "etats": { "actif": "Mai aiki", "bloque": "An toshe" },
+    "africonnect": {
+      "trouvable": "Ana iya samun bayanan martaba",
+      "visible": "Bayanan martabarku suna bayyane don haɗawa",
+      "masque": "Bayanan martabarku a ɓoye suke",
+      "actif": "Mai aiki",
+      "inactif": "Ba ya aiki",
+      "parcours": "Tafiyar rayuwata",
+      "entrees": "babu shigarwar tafiyar rayuwa | shigarwar tafiyar rayuwa {n} | shigarwar tafiyar rayuwa {n}",
+      "gerer": "Sarrafa a cikin Africonnect"
+    },
+    "securite": {
+      "titre": "Tsaron asusu",
+      "informations": "Bayanan asusu",
+      "email_verifie": "An tabbatar da imel",
+      "date_inscription": "Kwanan watan rajista",
+      "derniere_connexion": "Shiga na ƙarshe",
+      "jamais": "Ba taɓa ba",
+      "etat_compte": "Matsayin asusu",
+      "changer_mdp": "Canza kalmar sirri",
+      "mdp_actuel": "Kalmar sirri ta yanzu",
+      "mdp_nouveau": "Sabuwar kalmar sirri",
+      "mdp_confirmer": "Tabbatar da kalmar sirri"
+    },
+    "demandes": {
+      "soumettre": "Aika buƙata",
+      "soumettre_nouvelle": "Aika sabuwar buƙata",
+      "en_attente": "Ana jiran amincewa",
+      "validee": "An amince da buƙata",
+      "rejetee": "An ƙi buƙata",
+      "refusee": "An ƙi buƙata",
+      "soumis_le": "An aika ranar {date}",
+      "motif_rejet": "Dalilin ƙin",
+      "motif_refus": "Dalilin ƙin"
+    },
+    "bibliotheque": {
+      "titre": "Ɗakin karatu na mutane",
+      "aucune": "Ba ku riga kun aika buƙatar shiga Ɗakin karatu na mutane ba.",
+      "fonction_declaree": "Sana'ar da aka bayyana",
+      "specialites": "Ƙwarewa ta musamman"
+    },
+    "expertise": {
+      "titre": "Ƙwarewata",
+      "aucune": "Ba ku riga kun aika buƙatar zama ƙwararre ba.",
+      "apporter": "Bayar da ƙwarewata",
+      "voir_fiche": "Duba takardar ƙwararre ta",
+      "domaine": "Fanni",
+      "annees_experience": "Shekarun gogewa"
+    },
+    "echanges": {
+      "titre": "Ayyukan musayata",
+      "intro": "Ku sarrafa neman shiga da aka karɓa kuma ku zaɓi ɗan takara na ƙarshe ga kowane aiki."
+    },
+    "evenements": {
+      "titre": "Tarukana",
+      "intro": "Ku sarrafa tarukanku: gyara, share, duba waɗanda suka yi rajista kuma ku fara watsa shirye-shiryenku kai tsaye."
+    },
+    "supports": {
+      "titre": "Kafofin yaɗa labaraina",
+      "invitations": "Gayyata",
+      "intro": "Tashoshin talabijin da na rediyo da kuke riƙe: ku tsara jadawalin shirye-shiryensu, ku yanke hukunci kan ra'ayoyi da buƙatun gabatarwa da aka karɓa, kuma ku sarrafa ƙungiyarku."
+    },
+    "menu": {
+      "aria": "Sassan asusuna",
+      "groupes": { "compte": "Asusuna", "demandes": "Buƙatuna", "anime": "Abin da nake jagoranta" },
+      "informations": "Bayanai",
+      "localisation": "Wuri",
+      "securite": "Tsaro",
+      "bibliotheque": "Ɗakin karatu",
+      "expertise": "Ƙwarewa",
+      "africonnect": "Africonnect",
+      "mes_supports": "Kafofin yaɗa labaraina",
+      "mes_evenements": "Tarukana",
+      "mes_echanges": "Musayata",
+      "mes_points": "Makina"
+    }
+  },
+  "contributions": {
+    "titre_page": "Gudummawata | AfricanS",
+    "titre": "Gudummawata",
+    "sous_titre": "Ku bi matsayin shawarwarinku a kan takardun yanki na Afripulse",
+    "voir_territoires": "Duba yankuna",
+    "decouvrir_territoires": "Gano yankuna",
+    "decompte": "Gudummawa {n} | Gudummawa {n} | Gudummawa {n}",
+    "decompte_filtre": "Gudummawa {n} (an tace) | Gudummawa {n} (an tace) | Gudummawa {n} (an tace)",
+    "vide": "Babu gudummawa a yanzu",
+    "vide_filtre": "Babu gudummawar da ta dace",
+    "vide_aide": "Ku inganta takardar yanki: girki, wuri, fitaccen mutum, ilimin aiki…",
+    "soumise_le": "An aika ranar {date}",
+    "traitee_le": "An duba ranar {date}",
+    "motif": "Dalili:",
+    "filtres": "Matattara",
+    "etat": "Matsayi",
+    "type": "Iri",
+    "tous_etats": "Dukkan matsayi",
+    "tous_types": "Dukkan iri",
+    "comment_titre": "Yadda yake aiki",
+    "comment_texte": "Kowace shawara mai gudanarwa ne ke duba ta kafin a wallafa. Gudummawa {obsolete} wata gyara ta daban ga abu ɗaya ta riga ta. Ku sake gabatar da ita daga takardar.",
+    "comment_obsolete": "tsohuwa",
+    "etats": {
+      "approuvee": "An amince",
+      "refusee": "An ƙi",
+      "obsolete": "Tsohuwa",
+      "obsolete_retiree": "Tsohuwa / an cire"
+    },
+    "types_objet": {
+      "fiche_pays": "Sabuwar takardar yanki",
+      "site_touristique": "Wurin yawon buɗe ido",
+      "secteur_developpement": "Fannin dama",
+      "personnalite_connue": "Fitaccen mutum",
+      "savoir_pratique": "Ilimin aiki",
+      "recommandation_visiteur": "Shawara",
+      "photo_visiteur": "Hoto",
+      "recette_culinaire": "Girki"
+    },
+    "types_contribution": { "ajout": "Ƙari", "modification": "Gyara", "suppression": "Sharewa" }
+  },
+  "recommandations": {
+    "titre_page": "Shawarwarin mai rakiya | AfricanS",
+    "fil": "Shawarwari",
+    "titre": "Shawarwarin mai rakiya na",
+    "intro": "An ba da shawarar ku don raka wasu ɗakunan Afrolang. Ku amince ko ku ƙi kowace shawara.",
+    "vide": "Babu shawarar da za a nuna.",
+    "filtres": { "acceptees": "An amince", "refusees": "An ƙi", "retirees": "An cire" }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "استثمر في مستقبل أفريقيا",
+    "titre": "مشاريع التنمية",
+    "sous_titre": "اكتشف مشاريع مبتكرة وساهم في التنمية المستدامة للقارة الأفريقية"
+  },
+  "carte": {
+    "debut": "البداية: {date}",
+    "non_specifie": "غير محدد"
+  },
+  "statuts": {
+    "valide": "مقبول",
+    "en_cours": "جارٍ",
+    "termine": "منتهٍ",
+    "soumis": "مُقدَّم",
+    "brouillon": "مسودة",
+    "rejete": "مرفوض"
+  },
+  "devises": {
+    "xof": "XOF (فرنك CFA غرب أفريقيا)",
+    "xaf": "XAF (فرنك CFA وسط أفريقيا)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "عوامل التصفية",
+    "appliquer": "تطبيق عوامل التصفية",
+    "reinitialiser_filtres": "إعادة ضبط عوامل التصفية",
+    "budget_max": "الحد الأقصى للميزانية",
+    "duree": "مدة المشروع",
+    "trier_par": "ترتيب حسب",
+    "tous_territoires": "جميع الأقاليم",
+    "budgets": {
+      "tous": "جميع الميزانيات",
+      "moins_1m": "أقل من مليون XOF",
+      "moins_5m": "أقل من 5 ملايين XOF",
+      "moins_10m": "أقل من 10 ملايين XOF",
+      "moins_50m": "أقل من 50 مليون XOF",
+      "moins_100m": "أقل من 100 مليون XOF"
+    },
+    "durees": {
+      "toutes": "جميع المدد",
+      "court": "قصير المدى (< 6 أشهر)",
+      "moyen": "متوسط المدى (6-24 شهرًا)",
+      "long": "طويل المدى (> 24 شهرًا)"
+    },
+    "tri": {
+      "recent": "الأحدث",
+      "titre": "أبجديًا (A-Z)",
+      "cout_asc": "الميزانية تصاعديًا",
+      "cout_desc": "الميزانية تنازليًا"
+    }
+  },
+  "statistiques": {
+    "titre": "إحصاءات",
+    "total_projets": "إجمالي المشاريع",
+    "resultats_filtres": "النتائج المصفّاة",
+    "resultats": "النتائج",
+    "projets": "المشاريع",
+    "projets_au_total": "مشروعًا إجمالًا",
+    "projets_valides": "المشاريع المقبولة",
+    "valides": "مقبولة",
+    "en_cours": "جارية",
+    "termines": "منتهية"
+  },
+  "recherche": {
+    "libelle": "ابحث عن مشروع",
+    "placeholder": "العنوان، صاحب المشروع، كلمة مفتاحية…",
+    "placeholder_court": "ابحث عن مشروع..."
+  },
+  "pagination": {
+    "precedente": "الصفحة السابقة",
+    "suivante": "الصفحة التالية"
+  },
+  "financer": {
+    "titre": "تمويل مشروع",
+    "meta_titre": "تمويل مشروع | AfricanS",
+    "meta_description": "اكتشف مشاريع تنموية مبتكرة في أفريقيا وساهم في تمويلها.",
+    "compteur": "{n} مشروع | {n} مشروع | {n} مشاريع",
+    "soumettre_mon_projet": "تقديم مشروعي",
+    "vide_filtre_titre": "لا توجد مشاريع تطابق معاييرك",
+    "vide_titre": "لا توجد مشاريع منشورة حتى الآن",
+    "vide_filtre_texte": "جرّب تعديل معايير البحث أو استكشف عوامل تصفية أخرى.",
+    "vide_texte": "كن أول من يقدّم مشروعه.",
+    "rail_titre": "هل لديك مشروع؟",
+    "rail_texte": "قدّمه واستفد من دعم مجتمعنا من المستثمرين والشركاء الأفارقة."
+  },
+  "soumettre": {
+    "titre": "تقديم مشروع",
+    "sous_titre": "اعرض مشروعك التنموي واستفد من دعم مجتمعنا من المستثمرين والشركاء الأفارقة",
+    "meta_titre": "تقديم مشروع | AfricanS",
+    "meta_description": "قدّم مشروعك التنموي الأفريقي واستفد من دعم مجتمعنا.",
+    "etape_sur": "الخطوة {n} من {total}",
+    "etapes_aria": "خطوات النموذج",
+    "etapes": {
+      "projet": {
+        "titre": "المشروع",
+        "resume": "العنوان، الوصف، الأهداف، الصورة"
+      },
+      "porteur": {
+        "titre": "صاحب المشروع",
+        "resume": "الجهة، المكان، جهة الاتصال"
+      },
+      "budget": {
+        "titre": "الميزانية والجدول الزمني",
+        "resume": "التكلفة، العملة، المدة، التاريخ"
+      },
+      "detail": {
+        "titre": "التفاصيل",
+        "resume": "النتائج، الأنشطة، المخاطر"
+      }
+    },
+    "succes_titre": "تم تقديم المشروع",
+    "succes_texte": "سيراجعه فريقنا قبل النشر، وسنُعلمك بالقرار.",
+    "voir_projets": "عرض المشاريع",
+    "soumettre_autre": "تقديم مشروع آخر",
+    "brouillon_retrouve": "تم استرجاع ما أدخلته سابقًا. أما صورة الغلاف فيجب اختيارها من جديد.",
+    "repartir_zero": "البدء من جديد",
+    "masquer_message": "إخفاء هذه الرسالة",
+    "etape_projet_aide": "الحقول الثلاثة في هذه الخطوة هي الوحيدة المطلوبة. يمكن استكمال الباقي لاحقًا.",
+    "etape_porteur_aide": "من يقف وراء المشروع، وأين، وكيف يمكن التواصل معك.",
+    "etape_budget_aide": "تكلفة المشروع، وموعد تنفيذه.",
+    "etape_detail_aide": "ما تنتظره منه، وكيف تنوي تحقيقه، وما قد يعيقه.",
+    "champs": {
+      "titre": "عنوان المشروع *",
+      "titre_placeholder": "مثال: إنشاء مركز للتدريب الرقمي",
+      "description": "وصف المشروع *",
+      "description_placeholder": "السياق، الاحتياجات المحددة، المقاربة المقترحة…",
+      "objectifs": "أهداف المشروع *",
+      "objectif_n": "الهدف {n}",
+      "retirer_objectif": "إزالة الهدف {n}",
+      "ajouter_objectif": "إضافة هدف",
+      "couverture": "صورة الغلاف",
+      "couverture_apercu": "معاينة الغلاف",
+      "retirer_image": "إزالة الصورة",
+      "couverture_taille": "5 ميغابايت كحد أقصى.",
+      "nom_organisation": "اسم الجهة",
+      "nom_organisation_placeholder": "مثال: منظمة التنمية المستدامة في أفريقيا",
+      "description_organisation": "وصف الجهة",
+      "description_organisation_placeholder": "قدّم جهتك باختصار…",
+      "site_web": "الموقع الإلكتروني",
+      "choisir_territoire": "اختر إقليمًا",
+      "ville": "المدينة",
+      "ville_placeholder": "مثال: داكار",
+      "courriel": "البريد الإلكتروني للتواصل",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "الهاتف",
+      "cout_total": "التكلفة الإجمالية التقديرية",
+      "cout_total_placeholder": "مثال: 5000000",
+      "devise": "العملة",
+      "choisir_duree": "اختر مدة",
+      "date_debut": "تاريخ البدء المرغوب",
+      "resultats": "النتائج المتوقعة",
+      "resultats_placeholder": "ما التغييرات الملموسة التي سيُحدثها هذا المشروع؟",
+      "activites": "الأنشطة المبرمجة",
+      "activites_placeholder": "الأنشطة الرئيسية المقررة.",
+      "echeanciers": "الجداول الزمنية",
+      "echeanciers_placeholder": "المراحل الرئيسية ومواعيدها.",
+      "autonomisation": "المساهمة في التمكين",
+      "autonomisation_placeholder": "كيف يجعل المشروع المستفيدين أكثر استقلالية؟",
+      "risques": "الصعوبات والمخاطر",
+      "risques_placeholder": "ما قد يهدد المشروع، وكيف تستبقه."
+    },
+    "duree_mois": "{n} شهر | {n} أشهر",
+    "duree_mois_5ans": "{n} شهرًا (5 سنوات)",
+    "soumettre_maintenant": "التقديم الآن",
+    "soumission_en_cours": "جارٍ التقديم…",
+    "soumettre_projet": "تقديم المشروع",
+    "progression": "التقدم",
+    "bon_a_savoir": {
+      "titre": "معلومات مفيدة",
+      "exiges": "المطلوب فقط العنوان والوصف وهدف واحد. يمكنك الإرسال بمجرد تعبئتها.",
+      "examen": "يراجع الفريق مشروعك قبل نشره.",
+      "brouillon": "يُحفظ ما أدخلته على هذا الجهاز إذا غادرت الصفحة، باستثناء صورة الغلاف."
+    },
+    "erreurs": {
+      "image_trop_lourde": "يجب ألا يتجاوز حجم الصورة 5 ميغابايت.",
+      "soumission_projet": "حدث خطأ أثناء تقديم المشروع.",
+      "soumission": "حدث خطأ أثناء التقديم."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "كن شريكًا - AfricanS",
+    "meta_description": "كن شريكًا لـ AfricanS وساهم في التنمية المستدامة للقارة الأفريقية.",
+    "hero": {
+      "badge": "انضم إلى شبكتنا",
+      "titre": "كن شريكًا",
+      "sous_titre": "انضم إلى شبكة AfricanS وساهم في التنمية المستدامة للقارة الأفريقية بأن تصبح شريكًا لمنصتنا."
+    },
+    "form": {
+      "titre": "طلب شراكة",
+      "intro": "املأ هذا النموذج لتقديم طلب شراكة مع AfricanS.",
+      "champs_obligatoires": "الحقول المميزة بـ {etoile} إلزامية.",
+      "succes": "تم تقديم طلب الشراكة بنجاح! سيراجعه فريقنا.",
+      "type_partenariat": "نوع الشراكة",
+      "motivation": "الدافع / وصف الشراكة",
+      "motivation_placeholder": "صف دافعك وما ترغب في تقديمه بصفتك شريكًا...",
+      "infos_organisation": "معلومات الجهة",
+      "nom_organisation": "اسم الجهة",
+      "type_organisation": "نوع الجهة",
+      "choisir_type": "اختر نوعًا",
+      "description_organisation_placeholder": "قدّم جهتك باختصار، ومهامها، وإنجازاتها...",
+      "numero_registre": "رقم السجل التجاري",
+      "localisation": "الموقع",
+      "ville_placeholder": "مثال: أبيدجان",
+      "adresse": "العنوان الكامل",
+      "adresse_placeholder": "مثال: Plateau، شارع التجارة، مبنى ألفا، الطابق الثالث",
+      "email": "البريد الإلكتروني للجهة",
+      "documents": "المستندات",
+      "logo": "شعار الجهة (5 ميغابايت كحد أقصى)",
+      "logo_apercu": "معاينة الشعار",
+      "retirer_logo": "إزالة الشعار",
+      "document_legal": "مستند قانوني: PDF (10 ميغابايت كحد أقصى)",
+      "retirer_document": "إزالة المستند",
+      "soumettre": "تقديم الطلب",
+      "numero_registre_placeholder": "مثال: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "راعٍ",
+        "description": "دعم مالي لبرامج المنصة وأنشطتها"
+      },
+      "contributeur": {
+        "label": "مساهم",
+        "description": "مساهمة بالموارد أو الكفاءات أو الخدمات"
+      },
+      "associe": {
+        "label": "شريك",
+        "description": "تعاون استراتيجي في مشاريع مشتركة"
+      }
+    },
+    "types_organisation": {
+      "ong": "منظمة غير حكومية",
+      "entreprise": "شركة",
+      "association": "جمعية",
+      "cooperative": "تعاونية"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "يجب ألا يتجاوز حجم الشعار 5 ميغابايت.",
+      "document_trop_lourd": "يجب ألا يتجاوز حجم المستند 10 ميغابايت.",
+      "soumission_demande": "حدث خطأ أثناء تقديم طلبك."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "الفساد",
+      "service_public_defaillant": "خدمة عامة متعثرة",
+      "infrastructure_degradee": "بنية تحتية متدهورة",
+      "acces_services_limite": "وصول محدود إلى الخدمات",
+      "insalubrite": "انعدام النظافة",
+      "probleme_securite": "الأمن",
+      "autre": "أخرى"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "الحوكمة",
+      "education_formation": "التعليم",
+      "sante_publique": "الصحة",
+      "emploi_jeunes": "تشغيل الشباب",
+      "environnement": "البيئة",
+      "transport": "النقل",
+      "union_africains": "وحدة الأفارقة",
+      "infrastructures": "البنى التحتية",
+      "retour_cerveaux": "عودة الكفاءات",
+      "union_diaspora": "وحدة الشتات",
+      "lutte_corruption": "مكافحة الفساد",
+      "urbanisation_durable": "التحضر المستدام",
+      "acces_energie": "الوصول إلى الطاقة",
+      "autre": "أخرى"
+    }
+  }
+}

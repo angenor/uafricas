@@ -22,7 +22,7 @@
  * Tailwind v4 pur (Principe VI).
  */
 import type { TeleSection } from '~/composables/useTelevision'
-import { LIBELLES_ROLE_DETENTEUR, type RoleDetenteur } from '~/composables/useMediaDetention'
+import type { RoleDetenteur } from '~/composables/useMediaDetention'
 
 const props = defineProps<{
   section: TeleSection
@@ -35,6 +35,9 @@ const props = defineProps<{
 }>()
 
 const { redirigerVersConnexion } = useAuth()
+const { t } = useI18n()
+const libelle = useLibelleMedia()
+const libelleCouverture = useLibelleCouverture()
 const userStore = useUserStore()
 
 const showPartage = ref(false)
@@ -87,7 +90,7 @@ const programmesMasques = computed(() =>
 
 /** Territoire et catégorie, sur une ligne, sans séparateur orphelin. */
 const meta = computed(() =>
-  [props.section.chaine.country, props.section.chaine.category].filter(Boolean).join(' · '),
+  [libelleCouverture(props.section.chaine.couverture), props.section.chaine.category].filter(Boolean).join(' · '),
 )
 </script>
 
@@ -125,14 +128,14 @@ const meta = computed(() =>
             v-if="section.chaine.isLive"
             class="rounded-full bg-af-live px-2 py-0.5 text-[10px] font-bold uppercase text-white"
           >
-            En direct
+            {{ t('commun.etats.en_direct') }}
           </span>
         </div>
         <p v-if="meta || section.totalEmissions" class="truncate text-xs text-af-atone">
           <span v-if="meta">{{ meta }}</span>
           <span v-if="meta && section.totalEmissions"> · </span>
           <span v-if="section.totalEmissions">
-            {{ section.totalEmissions }} programme{{ section.totalEmissions > 1 ? 's' : '' }}
+            {{ t('media.section_chaine.programmes', section.totalEmissions) }}
           </span>
         </p>
       </div>
@@ -145,11 +148,11 @@ const meta = computed(() =>
           v-if="lienGestion"
           :to="lienGestion"
           class="inline-flex items-center gap-2 rounded-full border border-af-chocolat bg-af-chocolat/10 px-3 py-1.5 text-xs font-semibold text-af-chocolat transition-colors hover:bg-af-chocolat/20"
-          :title="`Vous êtes ${LIBELLES_ROLE_DETENTEUR[monRole!].toLowerCase()} de cette chaîne`"
+          :title="t('media.section_chaine.vous_etes_role', { role: libelle('role_detenteur', monRole).toLowerCase() })"
         >
           <font-awesome-icon :icon="['fas', 'sliders']" class="h-3.5 w-3.5" />
-          <span class="hidden sm:inline">Gérer ma chaîne</span>
-          <span class="sm:hidden">Gérer</span>
+          <span class="hidden sm:inline">{{ t('media.section_chaine.gerer_ma_chaine') }}</span>
+          <span class="sm:hidden">{{ t('media.section_chaine.gerer') }}</span>
         </NuxtLink>
 
         <!-- Au doigt, aucun survol n'existe : le lien reste alors visible, et
@@ -159,8 +162,8 @@ const meta = computed(() =>
           :to="lienChaine"
           class="inline-flex items-center gap-1 text-xs font-semibold text-af-chocolat transition-opacity hover:opacity-70 focus-visible:opacity-100 md:opacity-0 md:group-hover/section:opacity-100 md:group-focus-within/section:opacity-100"
         >
-          <span class="hidden sm:inline">Explorer la chaîne</span>
-          <span class="sm:hidden">Explorer</span>
+          <span class="hidden sm:inline">{{ t('media.section_chaine.explorer_chaine') }}</span>
+          <span class="sm:hidden">{{ t('media.page_medias.explorer') }}</span>
           <font-awesome-icon :icon="['fas', 'chevron-right']" class="h-2.5 w-2.5" />
         </NuxtLink>
       </div>
@@ -198,12 +201,12 @@ const meta = computed(() =>
           <font-awesome-icon :icon="['fas', 'arrow-right']" />
         </span>
         <span class="px-3 text-center text-sm font-semibold">
-          Voir les {{ section.totalEmissions }} programmes
+          {{ t('media.section_chaine.voir_tous_programmes', { n: section.totalEmissions }) }}
         </span>
       </NuxtLink>
     </MediaRangeeContenus>
     <p v-else class="px-1 py-3 text-sm text-af-atone">
-      Cette chaîne n'a pas encore annoncé de programme.
+      {{ t('media.section_chaine.aucun_programme') }}
     </p>
 
     <!-- Pied de rangée : réagir et partager LA CHAÎNE sans quitter la page (la
@@ -230,7 +233,7 @@ const meta = computed(() =>
         :aria-expanded="detailsOuverts"
         @click="detailsOuverts = !detailsOuverts"
       >
-        À propos de la chaîne
+        {{ t('media.section_chaine.a_propos') }}
         <font-awesome-icon :icon="['fas', detailsOuverts ? 'chevron-up' : 'chevron-down']" class="h-2.5 w-2.5" />
       </button>
     </div>
@@ -261,7 +264,7 @@ const meta = computed(() =>
           @click="ouvrirSiConnecte(() => showIdee = true)"
         >
           <font-awesome-icon :icon="['fas', 'lightbulb']" />
-          Proposer une idée
+          {{ t('media.actions.proposer_idee') }}
         </button>
         <button
           type="button"
@@ -269,7 +272,8 @@ const meta = computed(() =>
           @click="ouvrirSiConnecte(() => showAnimation = true)"
         >
           <font-awesome-icon :icon="['fas', 'microphone']" />
-          Demander à animer
+          {{ t('media.actions.demander_animer') }}
+
         </button>
         <MediaSignalerBouton
           type-media="chaine_tv"

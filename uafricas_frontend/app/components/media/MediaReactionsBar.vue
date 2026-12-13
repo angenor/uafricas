@@ -25,6 +25,7 @@ const emit = defineEmits<{
 }>()
 
 const { reagir, estConnecte } = useMediaSocial()
+const { t } = useI18n()
 
 const likes = ref(props.nombreLikes)
 const dislikes = ref(props.nombreDislikes)
@@ -85,7 +86,7 @@ const basculer = async (type: TypeReaction) => {
       type="button"
       :disabled="enCours"
       :aria-pressed="maReaction === 'like'"
-      aria-label="J'aime"
+      :aria-label="t('commun.actions.aimer')"
       class="flex items-center justify-center gap-2 rounded-lg border px-4 font-medium transition-colors cursor-pointer disabled:opacity-60"
       :class="[
         compact ? 'py-1.5 text-sm' : 'py-2.5',
@@ -103,7 +104,7 @@ const basculer = async (type: TypeReaction) => {
       type="button"
       :disabled="enCours"
       :aria-pressed="maReaction === 'dislike'"
-      aria-label="Je n'aime pas"
+      :aria-label="t('media.reactions.je_n_aime_pas')"
       class="flex items-center justify-center gap-2 rounded-lg border px-4 font-medium transition-colors cursor-pointer disabled:opacity-60"
       :class="[
         compact ? 'py-1.5 text-sm' : 'py-2.5',
@@ -119,7 +120,7 @@ const basculer = async (type: TypeReaction) => {
 
     <button
       type="button"
-      aria-label="Commenter"
+      :aria-label="t('commun.actions.commenter')"
       class="flex items-center justify-center gap-2 rounded-lg border border-af-bordure bg-af-fond px-4 font-medium text-af-encre transition-colors cursor-pointer hover:bg-af-bordure"
       :class="compact ? 'py-1.5 text-sm' : 'py-2.5'"
       @click="emit('commenter')"
@@ -130,7 +131,8 @@ const basculer = async (type: TypeReaction) => {
 
     <button
       type="button"
-      aria-label="Partager"
+      :aria-label="t('commun.actions.partager')"
+
       class="flex items-center justify-center gap-2 rounded-lg border border-af-bordure bg-af-fond px-4 font-medium text-af-encre transition-colors cursor-pointer hover:bg-af-bordure"
       :class="compact ? 'py-1.5 text-sm' : 'py-2.5'"
       @click="emit('partager')"

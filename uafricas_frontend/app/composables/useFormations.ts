@@ -237,26 +237,6 @@ export const getActionLabel = (formation: FormationAPI): string => {
   return 'Prochainement'
 }
 
-/** Formater une date ISO en francais */
-export const formatDateFormation = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Formater une date ISO en format court */
-export const formatDateCourt = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
-
 /** Mapper format DB vers label frontend */
 export const mapperFormatFrontend = (format: string): string => {
   const map: Record<string, string> = {
@@ -265,6 +245,51 @@ export const mapperFormatFrontend = (format: string): string => {
     hybride: 'Hybride',
   }
   return map[format] || format
+}
+
+/**
+ * Libellés traduits (feature 015-i18n) — à appeler dans `setup`. Les fonctions
+ * pures ci-dessus restent exportées (français) pour compatibilité ; les écrans
+ * publics passent par celles-ci, qui suivent la langue courante.
+ */
+export const useLibellesFormation = () => {
+  const { t } = useI18n()
+  const { formaterDate } = useFormatLocale()
+  const TYPES = ['mooc', 'clom', 'atelier', 'concertation', 'grand_public']
+  const STATUTS = ['inscriptions_ouvertes', 'complet', 'en_cours', 'termine', 'annule', 'programme', 'suspendu']
+  const FORMATS = ['en_ligne', 'presentiel', 'hybride']
+
+  const libelleType = (type: string | null): string => {
+    if (!type) return t('universite.formation.type_defaut')
+    return TYPES.includes(type) ? t(`universite.formation.types.${type}`) : type.toUpperCase()
+  }
+  const libelleStatut = (statut: string): string =>
+    STATUTS.includes(statut) ? t(`universite.formation.statuts.${statut}`) : statut
+  const libelleAction = (formation: FormationAPI): string => {
+    if (formation.statut === 'complet') return t('universite.formation.statuts.complet')
+    if (formation.statut === 'termine') return t('universite.formation.statuts.termine')
+    if (formation.statut === 'en_cours') return t('universite.formation.statuts.en_cours')
+    if (formation.statut === 'inscriptions_ouvertes') return t('commun.actions.s_inscrire')
+    return t('universite.formation.prochainement')
+  }
+  const libelleFormat = (format: string): string =>
+    FORMATS.includes(format) ? t(`universite.formation.formats.${format}`) : format
+  const dateLongue = (dateStr: string): string => formaterDate(dateStr)
+  const dateCourte = (dateStr: string): string =>
+    formaterDate(dateStr, { day: 'numeric', month: 'short', year: 'numeric' })
+  const typesFormation = computed(() => TYPES_FORMATION.map(o => ({ value: o.value, label: libelleType(o.value) })))
+  const statutsFormation = computed(() => STATUTS_FORMATION.map(o => ({ value: o.value, label: libelleStatut(o.value) })))
+
+  return {
+    getTypeLabel: libelleType,
+    getStatutLabel: libelleStatut,
+    getActionLabel: libelleAction,
+    mapperFormatFrontend: libelleFormat,
+    formatDateFormation: dateLongue,
+    formatDateCourt: dateCourte,
+    typesFormation,
+    statutsFormation,
+  }
 }
 
 /** Transformer une URL relative (`/uploads/...`) en URL absolue */

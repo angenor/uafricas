@@ -13,7 +13,7 @@
       <img
         v-if="drapeauUrl"
         :src="drapeauUrl"
-        :alt="`Drapeau, ${nom}`"
+        :alt="$t('coquille.carte_territoire.drapeau', { nom })"
         class="absolute top-3 left-3 h-6 w-auto rounded shadow"
       />
       <span v-else-if="drapeau" class="absolute top-3 left-3 text-2xl leading-none">{{ drapeau }}</span>
@@ -36,7 +36,7 @@
       </p>
 
       <p class="text-[12px]/[1.4] text-af-atone">
-        {{ contributions }} Contribution{{ contributions > 1 ? 's' : '' }}
+        {{ $t('coquille.carte_territoire.contributions', contributions) }}
       </p>
     </div>
   </component>

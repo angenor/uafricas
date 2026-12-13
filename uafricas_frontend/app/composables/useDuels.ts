@@ -101,17 +101,20 @@ export interface EvenementDuel {
   expire_a?: string
 }
 
-/** Ce que le duel a donné, du point de vue du membre. */
+/**
+ * Ce que le duel a donné, du point de vue du membre : renvoie une CLÉ i18n
+ * (`''` si rien à dire), à traduire à l'affichage avec `t()`.
+ */
 export const resultatDuel = (duel: DuelAPI, moiId: string | null | undefined): string => {
   switch (duel.etat) {
     case 'termine':
-      if (duel.issue === 'nul') return 'Match nul'
-      if (duel.issue === 'sans_issue') return 'Sans vainqueur'
-      if (duel.vainqueur_id === moiId) return duel.issue === 'forfait' ? 'Gagné par forfait' : 'Victoire'
-      return duel.issue === 'forfait' ? 'Perdu par forfait' : 'Défaite'
-    case 'refuse': return 'Refusé'
-    case 'annule': return 'Annulé'
-    case 'expire': return 'Expiré'
+      if (duel.issue === 'nul') return 'jeu.duel.resultat.nul'
+      if (duel.issue === 'sans_issue') return 'jeu.duel.resultat.sans_vainqueur'
+      if (duel.vainqueur_id === moiId) return duel.issue === 'forfait' ? 'jeu.duel.resultat.gagne_forfait' : 'jeu.duel.resultat.victoire'
+      return duel.issue === 'forfait' ? 'jeu.duel.resultat.perdu_forfait' : 'jeu.duel.resultat.defaite'
+    case 'refuse': return 'jeu.duel.resultat.refuse'
+    case 'annule': return 'jeu.duel.resultat.annule'
+    case 'expire': return 'jeu.duel.resultat.expire'
     default: return ''
   }
 }

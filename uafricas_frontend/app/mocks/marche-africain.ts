@@ -385,36 +385,6 @@ export const getCountByType = (type: TypeEchange, annonces: Annonce[]): number =
   return annonces.filter(a => a.type_echange === type).length
 }
 
-// Formatage
-export const formatDate = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatDateCourte = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatPrix = (prix: number, devise: Devise): string => {
-  if (prix === 0) return 'Gratuit'
-
-  const deviseInfo = DEVISES.find(d => d.value === devise)
-  const symbol = deviseInfo?.symbol || devise
-
-  if (devise === 'XOF' || devise === 'NGN') {
-    return `${prix.toLocaleString('fr-FR')} ${symbol}`
-  } else {
-    return `${symbol}${prix.toLocaleString('fr-FR')}`
-  }
-}
-
 export const getTypeEchangeColor = (type: TypeEchange): string => {
   const typeInfo = TYPES_ECHANGE.find(t => t.value === type)
   return typeInfo?.color || 'bg-gray-100 text-gray-700'

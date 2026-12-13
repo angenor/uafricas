@@ -168,12 +168,26 @@ export interface EvenementFiltres {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const TYPES_EVENEMENT: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les types' },
-  { value: 'en_ligne', label: 'En ligne' },
-  { value: 'presentiel', label: 'En présentiel' },
-  { value: 'hybride', label: 'Hybride' },
+/**
+ * `label` reste en français (compatibilité) ; l'affichage passe par `cle`
+ * (clé i18n, traduite par le composant : jamais de `t()` au niveau module).
+ */
+export const TYPES_EVENEMENT: { value: string; label: string; cle: string }[] = [
+  { value: '', label: 'Tous les types', cle: 'evenements.format.tous' },
+  { value: 'en_ligne', label: 'En ligne', cle: 'evenements.format.en_ligne' },
+  { value: 'presentiel', label: 'En présentiel', cle: 'evenements.format.presentiel' },
+  { value: 'hybride', label: 'Hybride', cle: 'evenements.format.hybride' },
 ]
+
+/** Clé i18n d'un format, qu'il soit exprimé en valeur DB ou en libellé français. */
+export const CLES_FORMAT: Record<string, string> = {
+  'en_ligne': 'evenements.format.en_ligne',
+  'presentiel': 'evenements.format.presentiel',
+  'hybride': 'evenements.format.hybride',
+  'En ligne': 'evenements.format.en_ligne',
+  'En présentiel': 'evenements.format.presentiel',
+  'Hybride': 'evenements.format.hybride',
+}
 
 export const ANNEES = ['2026', '2027', '2028', '2029']
 
@@ -196,6 +210,43 @@ export const THEMATIQUES_EVENEMENT = [
   'Sport',
   'Autre',
 ]
+
+/**
+ * Clé i18n de chaque thématique. La valeur française reste celle envoyée à
+ * l'API et stockée en base ; seul le libellé affiché est traduit.
+ */
+export const CLES_THEMATIQUES: Record<string, string> = {
+  'Développement durable': 'evenements.thematiques.developpement_durable',
+  'Environnement & Climat': 'evenements.thematiques.environnement_climat',
+  'Entrepreneuriat': 'evenements.thematiques.entrepreneuriat',
+  'Éducation & Formation': 'evenements.thematiques.education_formation',
+  'Santé & Bien-être': 'evenements.thematiques.sante_bien_etre',
+  'Agriculture & Agroalimentaire': 'evenements.thematiques.agriculture',
+  'Technologie & Numérique': 'evenements.thematiques.technologie_numerique',
+  'Culture & Arts': 'evenements.thematiques.culture_arts',
+  'Gouvernance & Société civile': 'evenements.thematiques.gouvernance',
+  'Énergie': 'evenements.thematiques.energie',
+  'Économie & Finance': 'evenements.thematiques.economie_finance',
+  'Genre & Inclusion': 'evenements.thematiques.genre_inclusion',
+  'Jeunesse & Leadership': 'evenements.thematiques.jeunesse_leadership',
+  'Tourisme & Patrimoine': 'evenements.thematiques.tourisme_patrimoine',
+  'Sport': 'evenements.thematiques.sport',
+  'Autre': 'evenements.thematiques.autre',
+}
+
+/**
+ * Libellés traduits des formats et thématiques. À appeler dans `setup`
+ * (utilise `useI18n`) — jamais depuis un plugin. Une valeur inconnue
+ * (saisie libre, donnée héritée) est rendue telle quelle.
+ */
+export const useLibellesEvenement = () => {
+  const { t } = useI18n()
+  const libelleFormat = (v: string | null | undefined): string =>
+    v ? (CLES_FORMAT[v] ? t(CLES_FORMAT[v]) : v) : ''
+  const libelleThematique = (v: string | null | undefined): string =>
+    v ? (CLES_THEMATIQUES[v] ? t(CLES_THEMATIQUES[v]) : v) : ''
+  return { libelleFormat, libelleThematique }
+}
 
 export const PAYS_AFRICAINS = [
   'Afrique du Sud',
@@ -251,38 +302,6 @@ export const mapperFormatDb = (type: string): string => {
     'Hybride': 'hybride',
   }
   return map[type] || type.toLowerCase().replace(/ /g, '_')
-}
-
-/** Formater une date ISO en francais complet (ex: "mardi 15 janvier 2025") */
-export const formatDate = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-/** Formater une date ISO en format court (ex: "15 janvier 2025") */
-export const formatDateShort = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Extraire l'heure d'une date ISO (ex: "14:30") */
-export const getHeure = (dateStr: string | null): string => {
-  if (!dateStr) return ''
-  const date = new Date(dateStr)
-  return date.toLocaleTimeString('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  })
 }
 
 // `youtubeEmbedUrl` a été déplacé dans `~/utils/media`, où il rejoint les

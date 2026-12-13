@@ -1,0 +1,87 @@
+{
+  "anonyme": "Ongaziwa",
+  "africanite": {
+    "erreur_reseau": "Iphutha lenethiwekhi",
+    "publication_impossible": "Akukwazeki ukushicilela"
+  },
+  "composeur": {
+    "label": "Yabelana ngokuthile",
+    "placeholder": "Yabelana ngokuthile namuhla…"
+  },
+  "contribution": {
+    "prejuge": "Ukubandlulula",
+    "realite": "Iqiniso",
+    "objectif": "Inhloso",
+    "urgence": "Ukuphuthuma: {valeur}",
+    "gravite": "Ubungozi: {valeur}"
+  },
+  "direct": {
+    "live": "Live",
+    "sessions_ouvertes": "ayikho iseshini evuliwe | iseshini engu-{n} evuliwe | amaseshini angu-{n} avuliwe",
+    "suivre": "Landela okubukhoma",
+    "action": "uphethe igumbi elibukhoma"
+  },
+  "partage": {
+    "a_partage": "wabelane nge-{objet}",
+    "a_partage_publication": "wabelane ngokuthunyelwe",
+    "a_partage_profil": "wabelane ngephrofayela",
+    "a_partage_territoire": "wabelane ngendawo",
+    "a_partage_video": "wabelane ngevidiyo",
+    "decouvrir": "Thola",
+    "badge_profil": "Iphrofayela",
+    "badge_biblio": "Umtapo wolwazi"
+  },
+  "element": {
+    "secteur": {
+      "label": "Umkhakha",
+      "article": "umkhakha wamathuba",
+      "pied": "Umkhakha wamathuba"
+    },
+    "recette": {
+      "label": "Iresiphi",
+      "article": "iresiphi",
+      "pied": "Iresiphi yokupheka"
+    },
+    "site": {
+      "label": "Indawo",
+      "article": "indawo yezivakashi",
+      "pied": "Indawo yezivakashi"
+    },
+    "personnalite": {
+      "label": "Udumile",
+      "article": "umuntu odumile",
+      "pied": "Umuntu owaziwayo"
+    }
+  },
+  "media": {
+    "chaine_tv": {
+      "verbe": "wabelane ngesiteshi sethelevishini",
+      "badge": "Isiteshi"
+    },
+    "station_radio": {
+      "verbe": "wabelane ngesiteshi somsakazo",
+      "badge": "Isiteshi"
+    },
+    "emission_tele": {
+      "verbe": "wabelane ngohlelo lwethelevishini",
+      "badge": "Uhlelo lwe-TV"
+    },
+    "emission_radio": {
+      "verbe": "wabelane ngohlelo lomsakazo",
+      "badge": "Uhlelo lomsakazo"
+    },
+    "episode_tele": {
+      "verbe": "wabelane ngesiqephu sethelevishini",
+      "badge": "Isiqephu se-TV"
+    },
+    "episode_radio": {
+      "verbe": "wabelane ngesiqephu somsakazo",
+      "badge": "Isiqephu somsakazo"
+    }
+  },
+  "territoire": {
+    "capitale": "Inhloko-dolobha:",
+    "decouvrir": "Thola indawo",
+    "voir_fiche": "Bona ikhasi lolwazi"
+  }
+}

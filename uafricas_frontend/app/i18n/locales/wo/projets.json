@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Dugal xaalis ci ëllëgu Afrig",
+    "titre": "Porose yu Yokkute",
+    "sous_titre": "Gisal ay porose yu bees te indil sa wàll ci yokkute bu yàgg bu kontinaa Afrig"
+  },
+  "carte": {
+    "debut": "Tàmbali : {date}",
+    "non_specifie": "Waxuñu ko"
+  },
+  "statuts": {
+    "valide": "Dëggal nañu ko",
+    "en_cours": "Mi ngi dox",
+    "termine": "Jeex na",
+    "soumis": "Yónnee nañu ko",
+    "brouillon": "Mbind mu matul",
+    "rejete": "Gàntees na"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Sowwu)",
+    "xaf": "XAF (FCFA Digg)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Tànn yi",
+    "appliquer": "Jëfandikool tànn yi",
+    "reinitialiser_filtres": "Delloo tànn yi ci njàlbéen",
+    "budget_max": "Bùdse bi gëna rëy",
+    "duree": "Diiru porose bi",
+    "trier_par": "Toftalee ko ci",
+    "tous_territoires": "Réew yépp",
+    "budgets": {
+      "tous": "Bùdse yépp",
+      "moins_1m": "Ci suufu 1 milyoŋ XOF",
+      "moins_5m": "Ci suufu 5 milyoŋ XOF",
+      "moins_10m": "Ci suufu 10 milyoŋ XOF",
+      "moins_50m": "Ci suufu 50 milyoŋ XOF",
+      "moins_100m": "Ci suufu 100 milyoŋ XOF"
+    },
+    "durees": {
+      "toutes": "Diir yépp",
+      "court": "Diir bu gàtt (< 6 weer)",
+      "moyen": "Diir bu yem (6-24 weer)",
+      "long": "Diir bu gudd (> 24 weer)"
+    },
+    "tri": {
+      "recent": "Yi gëna bees",
+      "titre": "Ci abajada (A-Z)",
+      "cout_asc": "Bùdse bu yéeg",
+      "cout_desc": "Bùdse bu wàcc"
+    }
+  },
+  "statistiques": {
+    "titre": "Lim yi",
+    "total_projets": "Porose yépp",
+    "resultats_filtres": "Ngérte yi ñu tànn",
+    "resultats": "Ngérte yi",
+    "projets": "Porose yi",
+    "projets_au_total": "Porose yépp",
+    "projets_valides": "Porose yi ñu dëggal",
+    "valides": "Dëggal nañu leen",
+    "en_cours": "Ñu ngi dox",
+    "termines": "Jeex nañu"
+  },
+  "recherche": {
+    "libelle": "Seetal porose",
+    "placeholder": "Tur, ki ko yor, baat bu am solo…",
+    "placeholder_court": "Seetal porose..."
+  },
+  "pagination": {
+    "precedente": "Xët wi jiitu",
+    "suivante": "Xët wi topp"
+  },
+  "financer": {
+    "titre": "Fexeel porose",
+    "meta_titre": "Fexeel porose | AfricanS",
+    "meta_description": "Gisal ay porose yu bees yu yokkute ci Afrig te indil sa wàll ci seen fexe.",
+    "compteur": "{n} porose | {n} porose | {n} porose",
+    "soumettre_mon_projet": "Yónneel sama porose",
+    "vide_filtre_titre": "Amul benn porose bu dëppoo ak li nga seet",
+    "vide_titre": "Amagul benn porose bu ñu siiwal",
+    "vide_filtre_texte": "Jéemal a soppi li ngay seet walla nga xool yeneen tànn.",
+    "vide_texte": "Nekkal ki jëkk a yónnee sa bos.",
+    "rail_titre": "Am nga ab porose ?",
+    "rail_texte": "Yónneel ko te jariñu ndimbalu sunu mbooloo ñiy dugal xaalis ak sunuy àndandoo yu Afrig."
+  },
+  "soumettre": {
+    "titre": "Yónneel ab porose",
+    "sous_titre": "Wonal sa porose bu yokkute te jariñu ndimbalu sunu mbooloo ñiy dugal xaalis ak sunuy àndandoo yu Afrig",
+    "meta_titre": "Yónneel ab porose | AfricanS",
+    "meta_description": "Yónneel sa porose bu yokkute ci Afrig te jariñu ndimbalu sunu mbooloo.",
+    "etape_sur": "Tappaat {n} ci {total}",
+    "etapes_aria": "Tappaati formuleer bi",
+    "etapes": {
+      "projet": {
+        "titre": "Porose bi",
+        "resume": "Tur, firi, jubluwaay, nataal"
+      },
+      "porteur": {
+        "titre": "Ki ko yor",
+        "resume": "Kurél, bërëb, jokkoo"
+      },
+      "budget": {
+        "titre": "Bùdse ak arminaat",
+        "resume": "Njëg, xaalis, diir, taariix"
+      },
+      "detail": {
+        "titre": "Leeral yi",
+        "resume": "Ngérte, jëf, loraange"
+      }
+    },
+    "succes_titre": "Porose bi yónnee nañu ko",
+    "succes_texte": "Sunu ekib dina ko seet bala ñu koy siiwal. Dinañu la xamal ndogal li.",
+    "voir_projets": "Xoolal porose yi",
+    "soumettre_autre": "Yónneel beneen porose",
+    "brouillon_retrouve": "Li nga bindoon ba noppi gis nañu ko. Nataalu kow bi nak, war ngaa ko tànnaat.",
+    "repartir_zero": "Tàmbaliwaat ci njàlbéen",
+    "masquer_message": "Nëbbal bataaxal bii",
+    "etape_projet_aide": "Ñetti tool yi ci tappaat bii rekk a war. Li ci des mën nga ko matal ginnaaw.",
+    "etape_porteur_aide": "Kan moo yor porose bi, fan, ak naka lañu lay jokkoo.",
+    "etape_budget_aide": "Li porose bi di jar, ak kañ lay dox.",
+    "etape_detail_aide": "Li nga ci yaakaar, naka nga koy def ba mu am, ak lu ko mën a tee.",
+    "champs": {
+      "titre": "Turu porose bi *",
+      "titre_placeholder": "Misaal : tabax ab béreb bu tàggatee ci dijitaal",
+      "description": "Firi porose bi *",
+      "description_placeholder": "Li ko wër, soxla yi ñu gis, pexe mi ñu digal…",
+      "objectifs": "Jubluwaayi porose bi *",
+      "objectif_n": "Jubluwaay {n}",
+      "retirer_objectif": "Dindil jubluwaay {n}",
+      "ajouter_objectif": "Yokkal ab jubluwaay",
+      "couverture": "Nataalu kow",
+      "couverture_apercu": "Gisaat nataalu kow bi",
+      "retirer_image": "Dindil nataal bi",
+      "couverture_taille": "5 Mo lu ëpp.",
+      "nom_organisation": "Turu kurél gi",
+      "nom_organisation_placeholder": "Misaal : ONG Yokkute bu Yàgg ci Afrig",
+      "description_organisation": "Firi kurél gi",
+      "description_organisation_placeholder": "Wonal sa kurél ci lu gàtt…",
+      "site_web": "Sit web",
+      "choisir_territoire": "Tànnal benn réew",
+      "ville": "Dëkk",
+      "ville_placeholder": "Misaal : Ndakaaru",
+      "courriel": "Imeel bu ñuy jokkoo",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Telefon",
+      "cout_total": "Njëg li lépp di jar",
+      "cout_total_placeholder": "Misaal : 5000000",
+      "devise": "Xaalis",
+      "choisir_duree": "Tànnal ab diir",
+      "date_debut": "Taariixu tàmbali bi nga bëgg",
+      "resultats": "Ngérte yi ñuy xaar",
+      "resultats_placeholder": "Ban coppite yu wóor la porose bii di indi ?",
+      "activites": "Jëf yi ñu waajal",
+      "activites_placeholder": "Jëf yu mag yi ñu waajal.",
+      "echeanciers": "Arminaat yi",
+      "echeanciers_placeholder": "Tappaat yi ak seeni taariix.",
+      "autonomisation": "Wàll ci boroom-boppu",
+      "autonomisation_placeholder": "Naka la porose bi di jox ñi ci jariñu kàttanu taxaw ci seen bopp ?",
+      "risques": "Jafe-jafe ak loraange",
+      "risques_placeholder": "Lu mën a yàq porose bi, ak naka nga koy waajale."
+    },
+    "duree_mois": "{n} weer | {n} weer",
+    "duree_mois_5ans": "{n} weer (5 at)",
+    "soumettre_maintenant": "Yónneel leegi",
+    "soumission_en_cours": "Mi ngi yónnee…",
+    "soumettre_projet": "Yónneel porose bi",
+    "progression": "Fi mu tollu",
+    "bon_a_savoir": {
+      "titre": "Lu baax nga xam",
+      "exiges": "Tur wi, firi bi ak benn jubluwaay rekk a war. Mën nga yónnee bu ñu matee.",
+      "examen": "Ekib bi dina seet sa porose bala ñu koy siiwal.",
+      "brouillon": "Li nga bind dinañu ko denc ci masin bii su nga génnee xët wi. Nataalu kow bi bokku ci."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Nataal bi warul a ëpp 5 Mo.",
+      "soumission_projet": "Njuumte am na ci yónnee porose bi.",
+      "soumission": "Njuumte am na ci yónnee bi."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Nekk Àndandoo - AfricanS",
+    "meta_description": "Nekkal àndandoou AfricanS te indil sa wàll ci yokkute bu yàgg bu kontinaa Afrig.",
+    "hero": {
+      "badge": "Bokkal ci sunu rezo",
+      "titre": "Nekk Àndandoo",
+      "sous_titre": "Bokkal ci rezo AfricanS te indil sa wàll ci yokkute bu yàgg bu kontinaa Afrig, ci nekk àndandoou sunu platefoorm."
+    },
+    "form": {
+      "titre": "Ñaan àndandoo",
+      "intro": "Matalal formuleer bii ngir yónnee sa ñaan àndandoo ak AfricanS.",
+      "champs_obligatoires": "Tool yi am {etoile} war nañu.",
+      "succes": "Sa ñaan àndandoo yónnee nañu ko ! Sunu ekib dina ko seet.",
+      "type_partenariat": "Xeetu àndandoo",
+      "motivation": "Lu la ci tax / Firi àndandoo bi",
+      "motivation_placeholder": "Waxal lu la ci tax ak li nga bëgg a indi ni àndandoo...",
+      "infos_organisation": "Xibaari kurél gi",
+      "nom_organisation": "Turu kurél gi",
+      "type_organisation": "Xeetu kurél",
+      "choisir_type": "Tànnal benn xeet",
+      "description_organisation_placeholder": "Wonal sa kurél ci lu gàtt, ay liggéeyam ak li mu def...",
+      "numero_registre": "Nimerou rejistar komers",
+      "localisation": "Bërëb",
+      "ville_placeholder": "Misaal: Abijaan",
+      "adresse": "Adrees bu mat",
+      "adresse_placeholder": "Misaal: Plateau, Rue du Commerce, Immeuble Alpha, 3e étage",
+      "email": "Imeelu kurél gi",
+      "documents": "Këyit yi",
+      "logo": "Logou kurél gi (5 Mo lu ëpp)",
+      "logo_apercu": "Gisaat logo bi",
+      "retirer_logo": "Dindil logo bi",
+      "document_legal": "Këyitu yoon : PDF (10 Mo lu ëpp)",
+      "retirer_document": "Dindil këyit bi",
+      "soumettre": "Yónneel ñaan bi",
+      "numero_registre_placeholder": "Misaal : RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Sponsor",
+        "description": "Ndimbal ci xaalis ngir porogaraam ak jëfi platefoorm bi"
+      },
+      "contributeur": {
+        "label": "Ki indi wàll",
+        "description": "Indi ay jumtukaay, xam-xam walla ay liggéey"
+      },
+      "associe": {
+        "label": "Bokk",
+        "description": "Liggéeyandoo bu xóot ci porose yu ñu bokk"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Antrepriis",
+      "association": "Mbootaay",
+      "cooperative": "Kooperatiif"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Logo bi warul a ëpp 5 Mo.",
+      "document_trop_lourd": "Këyit bi warul a ëpp 10 Mo.",
+      "soumission_demande": "Njuumte am na ci yónnee sa ñaan."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Ger",
+      "service_public_defaillant": "Liggéeyu nguur bu baaxul",
+      "infrastructure_degradee": "Tabax yu yàqu",
+      "acces_services_limite": "Jot ci liggéey yi dafa tuuti",
+      "insalubrite": "Ñaawteef",
+      "probleme_securite": "Kaaraange",
+      "autre": "Leneen"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Njiiteef",
+      "education_formation": "Njàng",
+      "sante_publique": "Wér-gi-yaram",
+      "emploi_jeunes": "Liggéeyu ndaw ñi",
+      "environnement": "Wàllu dund",
+      "transport": "Yoonu dem ak dikk",
+      "union_africains": "Booloo Afrigeen yi",
+      "infrastructures": "Tabax yu mag",
+      "retour_cerveaux": "Delloo xel yi",
+      "union_diaspora": "Booloo ñi nekk bitim-réew",
+      "lutte_corruption": "Xeex ger",
+      "urbanisation_durable": "Tabaxu dëkk bu yàgg",
+      "acces_energie": "Jot ci kàttan",
+      "autre": "Leneen"
+    }
+  }
+}

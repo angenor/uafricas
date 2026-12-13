@@ -265,30 +265,6 @@ export const getProgrammationById = (
   return { centre, programmation }
 }
 
-export const formatDateFrancais = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatDateCourteFrancais = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(new Date(date))
-}
-
-export const formatHeureFrancais = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    hour: '2-digit',
-    minute: '2-digit'
-  }).format(new Date(date))
-}
-
 export const getTypeLabel = (type: TypeProgrammation): string => {
   const found = TYPES_PROGRAMMATION.find(t => t.value === type)
   return found ? found.label : type

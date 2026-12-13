@@ -24,6 +24,7 @@ const props = withDefaults(defineProps<{
 })
 
 const { listerEpisodes, lienEpisode, chargement } = useMediaEmissions()
+const { t } = useI18n()
 
 const episodes = ref<EpisodeAPI[]>([...props.initiaux])
 const page = ref(1)
@@ -47,17 +48,17 @@ onMounted(() => {
 })
 
 const dureeLisible = (minutes: number | null) =>
-  minutes ? (minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60}` : `${minutes} min`) : null
+  minutes ? (minutes >= 60 ? t('media.duree_heures', { h: Math.floor(minutes / 60), m: minutes % 60 }) : t('commun.temps.minutes', { n: minutes })) : null
 </script>
 
 <template>
   <section>
     <div class="flex items-baseline justify-between gap-4 mb-4">
       <h2 class="font-oswald text-xl font-bold text-af-encre">
-        Épisodes
+        {{ t('media.liste_episodes.titre') }}
       </h2>
       <span v-if="total" class="text-sm text-af-corps">
-        {{ total }} au total
+        {{ t('media.liste_episodes.au_total', { n: total }) }}
       </span>
     </div>
 
@@ -95,7 +96,7 @@ const dureeLisible = (minutes: number | null) =>
                 {{ dureeLisible(episode.duree_minutes) }}
               </span>
               <span v-if="episode.interactions?.nombre_commentaires">
-                {{ episode.interactions.nombre_commentaires }} commentaire(s)
+                {{ t('commun.compteurs.commentaires', episode.interactions.nombre_commentaires) }}
               </span>
             </p>
           </div>
@@ -104,7 +105,7 @@ const dureeLisible = (minutes: number | null) =>
     </ul>
 
     <p v-else-if="!chargement" class="text-af-atone text-sm">
-      Ce programme n'a pas encore d'épisode publié.
+      {{ t('media.liste_episodes.vide') }}
     </p>
 
     <div v-if="resteAcharger" class="mt-6 text-center">
@@ -115,7 +116,8 @@ const dureeLisible = (minutes: number | null) =>
         @click="chargerPage(page + 1)"
       >
         <font-awesome-icon v-if="chargement" :icon="['fas', 'spinner']" spin />
-        Voir plus d'épisodes
+        {{ t('media.liste_episodes.voir_plus') }}
+
       </button>
     </div>
   </section>

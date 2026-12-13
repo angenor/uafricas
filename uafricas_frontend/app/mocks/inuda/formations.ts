@@ -288,11 +288,3 @@ export const rechercherFormations = (
   })
 }
 
-// Fonction de formatage de date
-export const formatDateFormation = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  }).format(date)
-}

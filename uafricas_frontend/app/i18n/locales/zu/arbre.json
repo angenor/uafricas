@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Umuntu ofanayo",
+    "pere": "Ubaba ka-{nom}",
+    "mere": "Umama ka-{nom}",
+    "enfant": "Ingane ka-{nom}",
+    "grand_pere": "Umkhulu ka-{nom}",
+    "grand_mere": "Ugogo ka-{nom}",
+    "petit_enfant": "Umzukulu ka-{nom}",
+    "arriere_grand_pere": "Ukhokho (owesilisa) ka-{nom}",
+    "arriere_grand_mere": "Ukhokho (owesifazane) ka-{nom}",
+    "arriere_petit_enfant": "Umzukulwana ka-{nom}",
+    "frere": "Umfowabo ka-{nom}",
+    "soeur": "Udadewabo ka-{nom}",
+    "oncle": "Umalume ka-{nom}",
+    "tante": "Ubabekazi ka-{nom}",
+    "neveu": "Umshana (owesilisa) ka-{nom}",
+    "niece": "Umshana (owesifazane) ka-{nom}",
+    "grand_oncle": "Umalume omkhulu ka-{nom}",
+    "grand_tante": "Ubabekazi omkhulu ka-{nom}",
+    "petit_neveu": "Umzukulu womshana ka-{nom}",
+    "cousin": "Umzala (owesilisa) ka-{nom}",
+    "cousine": "Umzala (owesifazane) ka-{nom}",
+    "cousin_degre": "Umzala (owesilisa) wezinga lesi-{degre} ka-{nom}",
+    "cousine_degre": "Umzala (owesifazane) wezinga lesi-{degre} ka-{nom}",
+    "ancetre": "Ukhokho ka-{nom} (izizukulwane ezingu-{n})",
+    "descendant": "Inzalo ka-{nom} (izizukulwane ezingu-{n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Abazali abangekho",
+    "parent_manquant": "Umzali ongekho",
+    "mere_manquante": "Umama ongekho",
+    "pere_manquant": "Ubaba ongekho"
+  },
+  "assistant": {
+    "vous": "wena",
+    "cette_personne": "lo muntu",
+    "non_passer": "Cha, dlula",
+    "je_ne_sais_pas": "Angazi",
+    "a_rejoint": "{nom} ungene esihlahleni.",
+    "idle": "Kuhle kakhulu. Chofoza umuntu osesihlahleni ukuze umcebise ngemininingwane.",
+    "fin": "Siyakuhalalisela, isihlahla sakho siyabonakala! 🌳 Manje ungasicebisa ngokukhululeka ngokuchofoza abantu abasesihlahleni ngqo.",
+    "phases": {
+      "moi": "Wena",
+      "parents": "Abazali bakho",
+      "ascendants": "Okhokho bakho",
+      "enfants": "Izingane zakho",
+      "descendants": "Abazukulu bakho",
+      "fin": "Kuqediwe"
+    },
+    "menu": {
+      "parent": "Umzali",
+      "enfant": "Ingane",
+      "conjoint": "Umlingani womshado",
+      "fin": "Cha, yilokho kuphela"
+    },
+    "actions": {
+      "parent": "Engeza umzali",
+      "enfant": "Engeza ingane",
+      "conjoint": "Engeza umlingani womshado"
+    },
+    "questions": {
+      "moi": "Sawubona! Masakhe isihlahla sakho ndawonye. Okokuqala, sitshele ngawe: ubani igama lakho?",
+      "pere": "Ubani ubaba ka-{nom}?",
+      "mere": "Futhi ubani umama ka-{nom}?",
+      "asc_gate": "Ungathanda ukufaka abazali baka-{nom}?",
+      "gp_pere": "Ubani ubaba ka-{nom}?",
+      "gp_mere": "Futhi umama ka-{nom}?",
+      "enfants_gate": "Unazo izingane, {nom}?",
+      "premier_enfant": "Sitshele ngengane yakho yokuqala.",
+      "cet_enfant": "Sitshele ngale ngane.",
+      "enfants_encore": "Unayo enye ingane?",
+      "desc_gate": "Ingabe {nom} unazo izingane?",
+      "enfant_de": "Sitshele ngengane ka-{nom}.",
+      "desc_encore": "Ingabe {nom} unayo enye ingane?",
+      "ctx_menu": "Ungathanda ukwengeza ini ku-{nom}?",
+      "ctx_parent": "Ubani umzali ka-{nom}?",
+      "ctx_conjoint": "Ubani umlingani womshado ka-{nom}?",
+      "ctx_encore": "Ungathanda ukwengeza okunye ku-{nom}?"
+    },
+    "erreurs": {
+      "boucle": "Lesi sixhumanisi singadala umjikelezo esihlahleni (umuntu angeke abe ngukhokho wakhe uqobo).",
+      "lien_existant": "Isixhumanisi salolu hlobo sesivele sikhona phakathi kwalaba bantu ababili.",
+      "creation_lien": "Iphutha ekudaleni isixhumanisi.",
+      "creation_personne": "Iphutha ekudaleni umuntu.",
+      "connexion": "Uxhumano lulahlekile. Sicela uzame futhi."
+    },
+    "titre": "Umsizi wesihlahla",
+    "recommencer": "Qala kabusha",
+    "confirmer_recommencer": "Qala kabusha ingxoxo? Abantu asebengeziwe bazohlala esihlahleni.",
+    "invite_clic": "Chofoza umuntu osesihlahleni ukuze umcebise ngemininingwane.",
+    "voir_mon_arbre": "Bona isihlahla sami"
+  },
+  "genre": {
+    "homme": "Owesilisa",
+    "femme": "Owesifazane",
+    "autre": "Okunye",
+    "non_precise": "Akushiwongo",
+    "masculin": "Owesilisa",
+    "feminin": "Owesifazane",
+    "ne_souhaite_pas": "Angithandi ukusho"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Isibongo siyadingeka.",
+    "annee_invalide": "Unyaka wokuzalwa awulungile.",
+    "prenoms": "Igama/Amagama",
+    "nom_requis": "Isibongo *",
+    "annee_naiss_courte": "Unyaka wokuzalwa",
+    "lieu_naiss_courte": "Indawo yokuzalwa",
+    "personne_decedee": "Umuntu oshonile",
+    "annee_invalide_courte": "Unyaka awulungile",
+    "nom": "Isibongo",
+    "nom_famille": "Isibongo somndeni",
+    "prenoms_label": "Amagama",
+    "prenoms_optionnel": "Amagama (kuyazikhethela)",
+    "genre": "Ubulili",
+    "annee_naissance": "Unyaka wokuzalwa",
+    "annee_exemple": "isib.: 1920",
+    "lieu_naissance": "Indawo yokuzalwa",
+    "lieu_exemple": "isib.: Dakar, Senegal",
+    "statut": "Isimo",
+    "en_vie": "Usaphila",
+    "decede": "Ushonile",
+    "enregistrer_modifications": "Londoloza izinguquko",
+    "ajouter_personne": "Engeza umuntu"
+  },
+  "lecture_seule": {
+    "bandeau": "Isihlahla sika-{nom}, Ukufunda kuphela"
+  },
+  "permission": {
+    "edition": "Ukuhlela",
+    "lecture_seule": "Ukufunda kuphela"
+  },
+  "invitation": {
+    "invite": "{nom} ukumema ukuthi nisebenzisane",
+    "permission": "Imvume: {permission}",
+    "accepter": "Yamukela",
+    "refuser": "Yenqaba"
+  },
+  "personne": {
+    "ne_en": "wazalwa ngo-{annee}",
+    "decede_en": "washona ngo-{annee}",
+    "ne_abrege": "w. {annee}"
+  },
+  "modes": {
+    "complet": "Ukubuka konke",
+    "ascendant": "Okhokho",
+    "descendant": "Inzalo"
+  },
+  "barre_outils": {
+    "branches_a_completer": "igatsha okufanele liqedwe | igatsha okufanele liqedwe | amagatsha okufanele aqedwe"
+  },
+  "decouverte": {
+    "sous_titre": "Yakha, gcina futhi udlulise ifa lomndeni wakho",
+    "intro": "Umlando wemindeni yethu kwesinye isikhathi uyalahleka ngenxa yesikhathi, amabanga nokufuduka. {marque} ikusiza ukuthi wakhe kabusha isihlahla sakho sozalo sase-Afrika noma sabokudabuka e-Afrika, {memoire} futhi udlulisele ifa lakho ezizukulwaneni ezizayo, ndawonye, njengomndeni.",
+    "intro_memoire": "ugcine inkumbulo yabakini",
+    "ce_que_vous_pouvez": "Ongakwenza",
+    "outils": "Amathuluzi otholakala kuwe",
+    "objectif_titre": "Inhloso yethu",
+    "objectif": "Ukugcina inkumbulo yemindeni yase-Afrika neyabokudabuka e-Afrika, ukuxhumanisa kabusha izinzalo ezahlukaniswa ngumlando nokufuduka, nokuqinisa ubudlelwano phakathi kwezizukulwane.",
+    "fonctions": {
+      "construire_titre": "Yakha isihlahla sakho",
+      "construire_texte": "Yakha isihlahla sakho sozalo njengomndeni futhi uxhumanise izizukulwane, nibambisene.",
+      "photos_titre": "Engeza izithombe",
+      "photos_texte": "Nika abakini ubuso ngokunamathisela isithombe kumuntu ngamunye osesihlahleni.",
+      "correspondances_titre": "Thola okufanayo",
+      "correspondances_texte": "Thola amanye amalungu izihlahla zawo ezihlangana nesakho futhi niqinisekise ndawonye okufanayo."
+    },
+    "outils_liste": {
+      "interactif": "Isihlahla esisebenzisanayo",
+      "photos": "Izithombe",
+      "validation": "Ukuqinisekisa ngokubambisana"
+    },
+    "ce_que_vous_pouvez_y": "Ongakwenza lapha",
+    "compris": "Ngiyaqonda"
+  },
+  "mon_arbre": "Isihlahla sami",
+  "votre_arbre": "Isihlahla sakho",
+  "autre_arbre": "Esinye isihlahla",
+  "suggestion": {
+    "rejeter": "Yenqaba",
+    "attente_autre": "Kulindile ukuqinisekiswa yelinye ilungu",
+    "criteres": {
+      "nom_identique": "Isibongo esifanayo",
+      "nom_similaire": "Isibongo esifanayo ngokwengxenye",
+      "meme_lieu": "Indawo efanayo",
+      "lieu_proche": "Indawo eseduze",
+      "dates_compatibles": "Izinsuku ezihambisanayo",
+      "meme_genre": "Ubulili obufanayo"
+    },
+    "statuts": {
+      "en_attente": "Kulindile",
+      "confirmee_de_mon_cote": "Kuqinisekisiwe ngakuwe",
+      "confirmee": "Kuqinisekisiwe yinina nobabili",
+      "rejetee": "Kwenqatshiwe"
+    }
+  },
+  "lien": {
+    "pere": "Ubaba",
+    "mere": "Umama",
+    "parent": "Umzali",
+    "parent_non_precise": "Umzali (akushiwongo)",
+    "conjoint": "Umlingani womshado",
+    "parent_generique": "Umzali (okujwayelekile)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Sicela ukhethe umuntu",
+    "choisir_type": "Sicela ukhethe uhlobo lwesixhumanisi",
+    "relier_avec": "Xhumanisa no",
+    "rechercher_personne": "Sesha umuntu…",
+    "chargement_personnes": "Ilayisha abantu…",
+    "aucune_personne": "Akekho umuntu otholakele",
+    "type_lien": "Uhlobo lwesixhumanisi",
+    "creation": "Iyadala…",
+    "creer_lien": "Dala isixhumanisi"
+  },
+  "date_inconnue": "Akwaziwa",
+  "panneau": {
+    "ajouter_parent_de": "Engeza umzali ka-{nom}",
+    "ajouter_enfant_de": "Engeza ingane ka-{nom}",
+    "ajouter_conjoint_de": "Engeza umlingani womshado ka-{nom}",
+    "modifier_nom": "Hlela {nom}",
+    "fiche_personne": "Ikhadi lomuntu",
+    "nb_parents": "akukho mzali | {n} umzali | {n} abazali",
+    "nb_enfants": "ayikho ingane | {n} ingane | {n} izingane",
+    "nb_conjoints": "akukho mlingani womshado | {n} umlingani womshado | {n} abalingani bomshado",
+    "voir_detail": "Bona imininingwane ephelele",
+    "actions": "Izenzo",
+    "supprimer_question": "Susa {nom}?",
+    "personne_retiree": "Lo muntu uzosuswa esihlahleni.",
+    "liens_supprimes": "asikho isixhumanisi somndeni esizosuswa. | {n} isixhumanisi somndeni sizosuswa. | {n} izixhumanisi zomndeni zizosuswa.",
+    "suppression": "Iyasusa..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} ungubaba wakhe",
+    "est_sa_mere": "{nom} ungumama wakhe",
+    "est_son_parent": "{nom} ungumzali wakhe",
+    "non_renseigne": "Akufakiwe",
+    "non_renseignee": "Akufakiwe",
+    "personne_ajoutee": "Umuntu wengeziwe!",
+    "ajoute_a_arbre": "{nom} wengeziwe esihlahleni sakho sozalo.",
+    "etape": "Isinyathelo {n} / {total}",
+    "optionnel": "(kuyazikhethela)",
+    "quel_lien": "Buhlobo buni?",
+    "passer": "Dlula",
+    "prefere_classique": "Ukhetha ifomu elijwayelekile?",
+    "formulaire_rapide": "Ifomu elisheshayo",
+    "accroche": {
+      "ajout_parent": "Masengeze umzali ku-{nom}",
+      "ajout_enfant": "Masengeze ingane ku-{nom}",
+      "nom": "Ubani igama laleli lungu lomndeni wakho?",
+      "prenom_nom": "Kuhle kakhulu! Futhi ubani igama lika-{nom}?",
+      "prenom": "Futhi ubani igama lakhe?",
+      "genre_nom": "Ukuze simazi kangcono {nom}…",
+      "genre": "Ukuze simazi kangcono…",
+      "vivant_nom": "Ingabe {nom} usekhona phakathi kwethu?",
+      "vivant": "Ingabe lo muntu usekhona phakathi kwethu?",
+      "naissance_decede_nom": "Uyazi ukuthi {nom} wazalwa nini?",
+      "naissance_decede": "Uyazi ukuthi lo muntu wazalwa nini?",
+      "naissance_nom": "Uyazi ukuthi {nom} wazalwa nini?",
+      "naissance": "Uyazi ukuthi lo muntu wazalwa nini?",
+      "lieu_nom": "Futhi {nom} wazalelwa kuphi?",
+      "lieu": "Futhi wazalelwa kuphi?",
+      "recap_nom": "Nangu umfanekiso ka-{nom}!",
+      "recap": "Nasi isifinyezo!"
+    },
+    "transitions": {
+      "merci_souvenir": "Siyabonga ngale nkumbulo",
+      "honorons": "Masihloniphe inkumbulo yakhe",
+      "continuons": "Masiqhubeke…",
+      "parfait": "Kuphelele!",
+      "tres_bien": "Kuhle kakhulu!",
+      "presque": "Sekucishe kwaphela!",
+      "encore_un_peu": "Kusasele kancane…",
+      "bientot_fini": "Sekuzophela maduze!"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Isihlahla sami sozalo | AfricanS",
+    "pagination": "{debut}–{fin} kokungu-{total}",
+    "aide": "Yini i-Rootstree?",
+    "ajouter_personne": "Engeza umuntu",
+    "personnes_enregistrees": "akekho umuntu olondoloziwe | {n} umuntu olondoloziwe | {n} abantu abalondoloziwe",
+    "rechercher_personne": "Sesha umuntu",
+    "rechercher_placeholder": "Sesha ngesibongo noma igama…",
+    "arbre_vide": "Isihlahla sakho asinalutho",
+    "arbre_vide_texte": "Engeza umuntu wakho wokuqala ukuze uqale ukwakha isihlahla sakho sozalo.",
+    "ajouter_premiere": "Engeza umuntu wami wokuqala",
+    "mon_espace": "Isikhala sami",
+    "decouvertes": "Okutholakele",
+    "nouvelle_personne": "Umuntu omusha"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Iphutha ekulayisheni okutholakele",
+    "erreur_confirmation": "Iphutha ekuqinisekiseni",
+    "erreur_rejet": "Iphutha ekwenqabeni",
+    "titre": "Okutholakele Kwami",
+    "description": "Hlola okufanayo okutholakele phakathi kwesihlahla sakho nezamanye amalungu omphakathi.",
+    "vide_titre": "Akukho okufanayo okwamanje",
+    "vide_texte": "Cebisa isihlahla sakho sozalo ngabantu abaningi, amagama nezindawo ukuze wandise amathuba okuthola ubudlelwano bomndeni.",
+    "enrichir": "Cebisa isihlahla sami",
+    "nouvelles": "Iziphakamiso ezintsha",
+    "en_attente_autre": "Kulindile elinye ilungu",
+    "confirmees": "Okufanayo okuqinisekisiwe",
+    "confirmee": "Kuqinisekisiwe",
+    "voir_dans_arbre": "Bona esihlahleni"
+  },
+  "fiche": {
+    "sous_titre": "Ikhadi lomuntu osesihlahleni sakho",
+    "fiche": "Ikhadi",
+    "introuvable": "Umuntu akatholakali",
+    "introuvable_texte": "Leli khadi alikho noma aliyona ingxenye yesihlahla sakho.",
+    "retour_arbre": "Buyela esihlahleni",
+    "naissance": "Ukuzalwa",
+    "deces": "Ukushona",
+    "confirmer_suppression": "Qinisekisa ukususwa kuka-{nom}?",
+    "suppression_texte": "Lesi senzo sizosusa lo muntu esihlahleni sakho kanye nazo zonke izixhumanisi zomndeni ezihlobene naye.",
+    "suppression_en_cours": "Iyasusa…",
+    "supprimer_definitivement": "Susa unomphela",
+    "ajouter_lien": "Engeza isixhumanisi somndeni",
+    "nouveau_lien": "Isixhumanisi somndeni esisha",
+    "cette_fiche": "Leli khadi",
+    "visualisation": "Ukubuka",
+    "toutes_personnes": "Bonke abantu",
+    "parents": "Abazali",
+    "enfants": "Izingane",
+    "conjoints": "Abalingani bomshado",
+    "enfant": "Ingane",
+    "aucun_parent": "Akekho umzali olondoloziwe",
+    "aucun_enfant": "Ayikho ingane elondoloziwe",
+    "aucun_conjoint": "Akekho umlingani womshado olondoloziwe"
+  },
+  "visualisation": {
+    "erreur_chargement": "Iphutha ekulayisheni isihlahla",
+    "erreur_creation": "Iphutha ekudaleni",
+    "erreur_modification": "Iphutha ekuhleleni",
+    "erreur_suppression": "Iphutha ekususeni",
+    "chargement": "Ilayisha isihlahla...",
+    "vide_texte": "Vumela umsizi akuqondise ukuze usakhe isinyathelo ngesinyathelo.",
+    "construire_assistant": "Yakha isihlahla sami ngomsizi",
+    "assistant": "Umsizi"
+  }
+}

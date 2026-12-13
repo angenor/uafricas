@@ -28,7 +28,8 @@ import type { IssueReponse } from '~/composables/useJeu'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Partie | Activités | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('jeu.titre_page', { titre: t('jeu.partie.partie') }) })
 
 const route = useRoute()
 const id = computed(() => String(route.params.id))
@@ -172,7 +173,7 @@ const avancer = async () => {
     presentation.value = res
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Impossible de charger l\'épreuve suivante.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.echec_suivante'))
   }
   finally {
     envoi.value = false
@@ -193,7 +194,7 @@ const envoyer = async (reponse: ReponseJoueur | number | null) => {
   }
   catch (e) {
     choix.value = null
-    erreur.value = messageErreurJeu(e, 'Votre réponse n\'a pas pu être enregistrée.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.echec_reponse'))
   }
   finally {
     envoi.value = false
@@ -281,7 +282,7 @@ const passerInjouable = async () => {
     correction.value = await declarerInjouable(id.value, presentation.value.rang)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
   }
   finally {
     envoi.value = false
@@ -298,7 +299,7 @@ const rejouer = async () => {
   catch (e) {
     // Plus d'épreuve neuve : c'est la page du module qui annonce l'entraînement.
     if (estRefusEntrainement(e)) await navigateTo(`/activites/${module}`)
-    else erreur.value = messageErreurJeu(e, 'La partie n\'a pas pu être lancée.')
+    else erreur.value = messageErreurJeu(e, t('jeu.module_page.echec_lancement'))
   }
 }
 
@@ -337,7 +338,7 @@ const initialiser = async () => {
     if (partie.value?.etat === 'en_cours') await avancer()
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Cette partie est introuvable.')
+    erreur.value = messageErreurJeu(e, t('jeu.partie.introuvable'))
   }
   finally {
     chargement.value = false
@@ -378,7 +379,7 @@ watch(id, initialiser)
           class="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-bold text-af-corps transition hover:bg-af-bordure/60 hover:text-af-encre"
         >
           <font-awesome-icon icon="fa-solid fa-arrow-left" />
-          {{ estEtape ? 'Le Tour d\'Afrique' : (libelleModule ?? 'Activités') }}
+          {{ estEtape ? 'Le Tour d\'Afrique' : (libelleModule ?? t('jeu.activites')) }}
         </NuxtLink>
       </div>
     </header>
@@ -417,12 +418,12 @@ watch(id, initialiser)
 
         <template v-else-if="presentation?.epreuve">
           <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-bold tracking-[0.06em] text-af-atone uppercase">
-            <span>Épreuve {{ presentation.rang }} sur {{ presentation.sur }}</span>
+            <span>{{ t('jeu.partie.epreuve_sur', { rang: presentation.rang, sur: presentation.sur }) }}</span>
             <span v-if="libelleCadre" class="text-af-chocolat">{{ libelleCadre }}</span>
           </p>
 
           <p v-if="repriseSignalee" class="text-[13px]/[1.4] text-af-atone">
-            L'épreuve précédente est restée sans réponse : elle a été comptée ainsi.
+            {{ t('jeu.partie.reprise') }}
           </p>
 
           <!-- Étape du Tour (feature 025) : un habitant du pays pose l'épreuve. -->

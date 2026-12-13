@@ -9,7 +9,8 @@ import type { DuelAPI, MesDuelsAPI } from '~/composables/useDuels'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
-useHead({ title: 'Mes duels | Activités | AfricanS' })
+const { t } = useI18n()
+useHead({ title: () => t('jeu.titre_page', { titre: t('jeu.bilan.mes_duels') }) })
 
 const { listerDuels, accepter, refuser, jouer, signal } = useDuels()
 const userStore = useUserStore()
@@ -27,7 +28,7 @@ const charger = async () => {
     duels.value = await listerDuels()
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Impossible de charger vos duels.')
+    erreur.value = messageErreurJeu(e, t('jeu.mes_duels.echec'))
   }
   finally {
     chargement.value = false
@@ -42,7 +43,7 @@ const agir = async (action: () => Promise<unknown>) => {
     await charger()
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
   }
   finally {
     occupe.value = false
@@ -56,7 +57,7 @@ const lancer = async (duel: DuelAPI) => {
     if (res) await navigateTo(`/activites/partie/${res.partie_id}`)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
     await charger()
   }
   finally {
@@ -66,8 +67,8 @@ const lancer = async (duel: DuelAPI) => {
 
 const apresProposition = (duel: DuelAPI & { sera_compte: boolean }) => {
   message.value = duel.sera_compte
-    ? 'Défi envoyé.'
-    : 'Défi envoyé. Vous avez atteint le nombre de duels comptés du jour : celui-ci sera amical, sans gain.'
+    ? t('jeu.mes_duels.envoye')
+    : t('jeu.mes_duels.envoye_amical')
   charger()
 }
 
@@ -78,7 +79,7 @@ onMounted(charger)
 <template>
   <NuxtLayout name="africans">
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Activités', vers: '/activites' }, { libelle: 'Mes duels' }]" />
+      <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: t('jeu.bilan.mes_duels') }]" />
     </template>
 
     <template #rail>
@@ -87,7 +88,7 @@ onMounted(charger)
 
     <div class="flex flex-col gap-8 pb-24">
       <JeuEnTeteJeu
-        titre="Mes duels"
+        :titre="t('jeu.bilan.mes_duels')"
         accroche="Défiez un ami sur la même série d'épreuves : chacun joue quand il veut, le meilleur l'emporte."
         :images="['/medias-jeu/culture/djembe.jpg', '/medias-jeu/culture/talking-drum.jpg']"
         :regles="['Même série', 'Chacun son tour', '48 h pour jouer']"

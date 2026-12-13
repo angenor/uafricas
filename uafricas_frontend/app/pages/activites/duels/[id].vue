@@ -6,11 +6,14 @@
  * pas en connaissant le score à battre. Un duel amical (plafond du jour
  * atteint) le dit avant qu'on joue.
  */
-import { dureeRestante, messageErreurJeu } from '~/composables/useJeu'
+import { useDureeRestante, messageErreurJeu } from '~/composables/useJeu'
 import { resultatDuel, type DuelAPI } from '~/composables/useDuels'
 
 definePageMeta({ layout: false, middleware: 'auth' })
 
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+const dureeRestante = useDureeRestante()
 const route = useRoute()
 const id = computed(() => String(route.params.id))
 
@@ -24,10 +27,10 @@ const occupe = ref(false)
 const erreur = ref('')
 
 const nomAdversaire = computed(() =>
-  duel.value?.adversaire ? `${duel.value.adversaire.prenom} ${duel.value.adversaire.nom}` : 'Votre adversaire',
+  duel.value?.adversaire ? `${duel.value.adversaire.prenom} ${duel.value.adversaire.nom}` : t('jeu.duel_page.votre_adversaire'),
 )
 
-useHead(() => ({ title: `Duel contre ${nomAdversaire.value} | AfricanS` }))
+useHead(() => ({ title: t('jeu.duel_page.titre_page', { nom: nomAdversaire.value }) }))
 
 const jAiFini = computed(() => duel.value?.ma_partie != null && duel.value.ma_partie.etat !== 'en_cours')
 const peutJouer = computed(() =>
@@ -51,7 +54,7 @@ const rouvrirEnDiffere = async () => {
     if (nouveau) await navigateTo(`/activites/duels/${nouveau.id}`)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
   }
   finally {
     occupe.value = false
@@ -65,24 +68,30 @@ const statut = computed(() => {
     case 'propose':
       if (d.mode === 'direct') {
         return d.je_propose
-          ? `Duel en direct : en attente de ${nomAdversaire.value}. Il a quelques minutes pour accepter.`
-          : `${nomAdversaire.value} vous défie en direct.`
+          ? t('jeu.duel_page.statut.direct_attente', { nom: nomAdversaire.value })
+          : t('jeu.duel_page.statut.direct_defie', { nom: nomAdversaire.value })
       }
-      return d.je_propose ? `En attente de la réponse de ${nomAdversaire.value}.` : `${nomAdversaire.value} vous défie.`
+      return d.je_propose
+        ? t('jeu.duel_page.statut.attente_reponse', { nom: nomAdversaire.value })
+        : t('jeu.duel_page.statut.defie', { nom: nomAdversaire.value })
     case 'accepte':
     case 'en_cours':
       if (d.mode === 'direct') return ''
       return jAiFini.value
-        ? `Vous avez joué. Le résultat tombera quand ${nomAdversaire.value} aura joué, ou à l'échéance.`
-        : 'À vous de jouer.'
-    default:
-      return resultatDuel(d, moiId.value)
+        ? t('jeu.duel_page.statut.joue', { nom: nomAdversaire.value })
+        : t('jeu.duel_page.statut.a_vous')
+    default: {
+      const cle = resultatDuel(d, moiId.value)
+      return cle ? t(cle) : ''
+    }
   }
 })
 
 const duree = (ms: number) => {
   const s = Math.round(ms / 1000)
-  return s >= 60 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` : `${s} s`
+  return s >= 60
+    ? t('jeu.resultats_defi.duree_min', { m: Math.floor(s / 60), s: String(s % 60).padStart(2, '0') })
+    : t('jeu.minuteur.secondes', { n: s })
 }
 
 const charger = async () => {
@@ -90,7 +99,7 @@ const charger = async () => {
     duel.value = await obtenirDuel(id.value)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e, 'Ce duel est introuvable.')
+    erreur.value = messageErreurJeu(e, t('jeu.duel_page.introuvable'))
   }
   finally {
     chargement.value = false
@@ -104,7 +113,7 @@ const agir = async (action: () => Promise<DuelAPI | null>) => {
     duel.value = (await action()) ?? duel.value
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
     await charger()
   }
   finally {
@@ -119,7 +128,7 @@ const lancer = async () => {
     if (res) await navigateTo(`/activites/partie/${res.partie_id}`)
   }
   catch (e) {
-    erreur.value = messageErreurJeu(e)
+    erreur.value = messageErreurJeu(e, t('commun.etats.erreur_generique'))
     await charger()
   }
   finally {
@@ -151,7 +160,7 @@ const statsEnTete = computed(() => {
   return [
     ...(d.nombre_epreuves ? [{ valeur: d.nombre_epreuves, libelle: 'questions' }] : []),
     ...(ouvert.value ? [{ valeur: dureeRestante(d.echeance_at), libelle: 'pour jouer' }] : []),
-    ...(termine.value && d.mon_gain > 0 ? [{ valeur: `+${d.mon_gain}`, libelle: 'score gagné' }] : []),
+    ...(termine.value && d.mon_gain > 0 ? [{ valeur: `+${formaterNombre(d.mon_gain)}`, libelle: 'score gagné' }] : []),
   ]
 })
 </script>
@@ -161,9 +170,9 @@ const statsEnTete = computed(() => {
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Activités', vers: '/activites' },
-          { libelle: 'Mes duels', vers: '/activites/duels' },
-          { libelle: 'Duel' },
+          { libelle: t('jeu.activites'), vers: '/activites' },
+          { libelle: t('jeu.bilan.mes_duels'), vers: '/activites/duels' },
+          { libelle: t('jeu.duel_page.duel') },
         ]"
       />
     </template>
@@ -183,12 +192,12 @@ const statsEnTete = computed(() => {
       <div v-if="chargement" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
 
       <JeuEtatVide v-else-if="!duel" titre="Ce duel a quitté l'arène." :texte="erreur || 'Il est introuvable.'">
-        <JeuBoutonJeu icone="fa-solid fa-hand-fist" vers="/activites/duels">Mes duels</JeuBoutonJeu>
+        <JeuBoutonJeu icone="fa-solid fa-hand-fist" vers="/activites/duels">{{ t('jeu.bilan.mes_duels') }}</JeuBoutonJeu>
       </JeuEtatVide>
 
       <template v-else>
         <JeuEnTeteJeu
-          :sur-titre="`${duel.mode === 'direct' ? 'Duel en direct' : 'Duel'} · ${duel.module_libelle}`"
+          :sur-titre="`${duel.mode === 'direct' ? 'Duel en direct' : t('jeu.duel_page.duel')} · ${duel.module_libelle}`"
           :titre="`Vous contre ${duel.adversaire?.prenom ?? 'votre adversaire'}`"
           :accroche="statut || undefined"
           :images="['/medias-jeu/culture/talking-drum.jpg']"
@@ -196,8 +205,8 @@ const statsEnTete = computed(() => {
         >
           <template #action>
             <template v-if="duel.etat === 'propose' && !duel.je_propose">
-              <JeuBoutonJeu icone="fa-solid fa-check" :desactive="occupe" @click="agir(() => accepter(duel!.id))">Accepter</JeuBoutonJeu>
-              <JeuBoutonJeu variante="blanc" :desactive="occupe" @click="agir(() => refuser(duel!.id))">Refuser</JeuBoutonJeu>
+              <JeuBoutonJeu icone="fa-solid fa-check" :desactive="occupe" @click="agir(() => accepter(duel!.id))">{{ t('jeu.duel.accepter') }}</JeuBoutonJeu>
+              <JeuBoutonJeu variante="blanc" :desactive="occupe" @click="agir(() => refuser(duel!.id))">{{ t('jeu.duel.refuser') }}</JeuBoutonJeu>
             </template>
             <JeuBoutonJeu
               v-else-if="duel.etat === 'propose' && duel.je_propose"
@@ -205,13 +214,13 @@ const statsEnTete = computed(() => {
               :desactive="occupe"
               @click="agir(() => annuler(duel!.id))"
             >
-              Annuler le défi
+              {{ t('jeu.duel_page.annuler_defi') }}
             </JeuBoutonJeu>
             <JeuBoutonJeu v-if="convertible" icone="fa-solid fa-rotate-right" :desactive="occupe" @click="rouvrirEnDiffere">
-              Transformer en duel différé
+              {{ t('jeu.duel_page.transformer') }}
             </JeuBoutonJeu>
             <JeuBoutonJeu v-if="peutJouer" icone="fa-solid fa-play" :desactive="occupe" @click="lancer">
-              {{ duel.ma_partie ? 'Reprendre ma partie' : 'Jouer ma partie' }}
+              {{ duel.ma_partie ? t('jeu.duel_page.reprendre_partie') : t('jeu.duel_page.jouer_partie') }}
             </JeuBoutonJeu>
             <JeuBoutonJeu v-if="termine" variante="blanc" icone="fa-solid fa-hand-fist" vers="/activites/duels">Nouveau duel</JeuBoutonJeu>
             <p v-if="erreur" class="w-full text-[14px]/[1.4] font-semibold text-af-or" role="alert">{{ erreur }}</p>
@@ -236,7 +245,7 @@ const statsEnTete = computed(() => {
                 <template v-if="termine">
                   <span v-if="c.partie" class="text-[34px]/[1] font-bold tabular-nums">{{ c.partie.bonnes }}<span class="text-[16px] text-white/60">/{{ duel.nombre_epreuves }}</span></span>
                   <span v-if="c.partie" class="text-[12.5px] font-semibold text-white/75"><font-awesome-icon icon="fa-solid fa-stopwatch" class="mr-1" />{{ duree(c.partie.temps_total_ms) }}</span>
-                  <span v-else class="text-[13px] text-white/70">n'a pas joué à temps</span>
+                  <span v-else class="text-[13px] text-white/70">{{ t('jeu.duel_page.pas_joue') }}</span>
                 </template>
                 <span v-else class="rounded-full bg-white/15 px-2.5 py-1 text-[12px] font-bold">
                   <template v-if="c.cle === 'moi'">{{ jAiFini ? 'a joué' : peutJouer ? 'à vous !' : 'prêt' }}</template>
@@ -253,7 +262,7 @@ const statsEnTete = computed(() => {
           class="flex items-center gap-2.5 rounded-lg border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.5] text-af-corps"
         >
           <span class="grid size-8 shrink-0 place-items-center rounded-full bg-af-orange/15 text-af-chocolat"><font-awesome-icon icon="fa-solid fa-handshake" /></span>
-          Duel amical : le plafond de duels comptés du jour est atteint, celui-ci ne rapporte rien.
+          {{ t('jeu.duel_page.amical') }}
         </p>
 
         <!-- Duel direct : la salle, au même moment pour les deux -->

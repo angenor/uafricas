@@ -27,21 +27,21 @@
       <!-- Les pastilles ne sont pas décoratives : elles disent combien
            d'écrans restent, et ce sont des boutons, revenir en arrière sans
            refermer la modale doit être possible. -->
-      <div class="mr-auto flex items-center gap-2">
+      <div class="me-auto flex items-center gap-2">
         <button
           v-for="i in nombreEtapes"
           :key="i"
           type="button"
           class="size-2 rounded-full transition"
           :class="i - 1 === etape ? 'bg-af-chocolat' : 'bg-af-bordure hover:bg-af-atone-2'"
-          :aria-label="`Écran ${i} sur ${nombreEtapes}`"
+          :aria-label="$t('coquille.modale_decouverte.ecran', { i, total: nombreEtapes })"
           :aria-current="i - 1 === etape ? 'step' : undefined"
           @click="etape = i - 1"
         />
       </div>
 
       <AfricansBouton :icone="derniere ? undefined : 'fa-solid fa-arrow-right'" @click="suivant">
-        {{ derniere ? 'J\'ai compris' : 'Suivant' }}
+        {{ derniere ? $t('coquille.modale_decouverte.compris') : $t('commun.actions.suivant') }}
       </AfricansBouton>
     </template>
   </AfricansModale>

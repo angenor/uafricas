@@ -8,7 +8,7 @@
       <div
         v-for="session in sessions"
         :key="session.id"
-        class="relative pl-10"
+        class="relative ps-10"
       >
         <!-- Point sur la timeline -->
         <div
@@ -23,7 +23,7 @@
     <!-- Vide -->
     <div v-if="sessions.length === 0" class="text-center py-8 text-af-atone">
       <font-awesome-icon :icon="['fas', 'video']" class="w-8 h-8 text-af-atone-2 mb-3" />
-      <p>Aucune session pour le moment</p>
+      <p>{{ $t('afrolang.sessions.aucune') }}</p>
     </div>
   </div>
 </template>

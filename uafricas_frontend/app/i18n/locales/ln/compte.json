@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "Kɔnti na ngai" },
+  "navigation": { "titre": "Kɔnti na ngai", "aria": "Nkasa ya kɔnti na ngai" },
+  "profil": {
+    "titre_page": "Profil na ngai - AfricanS",
+    "voir_profil_public": "Komona profil na ngai ya polele",
+    "changer_photo": "Kobongola foto na ngai",
+    "changer_photo_profil": "Kobongola foto ya profil na ngai",
+    "membre_depuis": "Mosangani banda {date}",
+    "gerer_supports": "Kotambwisa ba-media na ngai ({n})",
+    "proposer": "Kopendekisa",
+    "informations": { "titre": "Makambo na ngai moko" },
+    "localisation": { "titre": "Esika mpe maponi" },
+    "champs": {
+      "prenom": "Kombo ya mbotama",
+      "nom": "Kombo",
+      "email": "E-mail",
+      "telephone": "Telefone",
+      "genre": "Mobali to mwasi",
+      "date_naissance": "Dati ya mbotama",
+      "fonction": "Mosala",
+      "biographie": "Lisolo ya bomoi",
+      "ville": "Engumba",
+      "localite": "Esika / Kartie",
+      "langue_preferee": "Lokota oyo bolingi"
+    },
+    "placeholders": {
+      "fonction": "Ndakisa: Mosali ya ba-programme, Molakisi…",
+      "biographie": "Bolobela biso na ntina na bino…",
+      "ville": "Ndakisa: Abidjan, Dakar…",
+      "localite": "Ndakisa: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Mobali", "femme": "Mwasi", "non_precise": "Elobami te" },
+    "langues": { "fr": "Lifalansɛ", "en": "Lingɛlɛsa", "pt": "Lipolitukɛ", "ar": "Liarabe", "sw": "Liswahili" },
+    "etats": { "actif": "Ezali kosala", "bloque": "Ekangami" },
+    "africonnect": {
+      "trouvable": "Profil ekoki komonana",
+      "visible": "Profil na bino emonanaka mpo na koyokanisa bato",
+      "masque": "Profil na bino ebombami",
+      "actif": "Ezali kosala",
+      "inactif": "Ezali kosala te",
+      "parcours": "Nzela na ngai",
+      "entrees": "eloko moko te na nzela | {n} eloko na nzela | {n} biloko na nzela",
+      "gerer": "Kotambwisa na Africonnect"
+    },
+    "securite": {
+      "titre": "Bobateli ya kɔnti",
+      "informations": "Makambo ya kɔnti",
+      "email_verifie": "E-mail etalelami",
+      "date_inscription": "Dati ya komikomisa",
+      "derniere_connexion": "Bokoti ya nsuka",
+      "jamais": "Ata mokolo moko te",
+      "etat_compte": "Ezalela ya kɔnti",
+      "changer_mdp": "Kobongola liloba ya sekele",
+      "mdp_actuel": "Liloba ya sekele ya sikawa",
+      "mdp_nouveau": "Liloba ya sekele ya sika",
+      "mdp_confirmer": "Kondima liloba ya sekele"
+    },
+    "demandes": {
+      "soumettre": "Kotinda bosenga",
+      "soumettre_nouvelle": "Kotinda bosenga ya sika",
+      "en_attente": "Ezali kozela bondimi",
+      "validee": "Bosenga endimami",
+      "rejetee": "Bosenga eboyami",
+      "refusee": "Bosenga eboyami",
+      "soumis_le": "Etindami na {date}",
+      "motif_rejet": "Ntina ya koboya",
+      "motif_refus": "Ntina ya koboya"
+    },
+    "bibliotheque": {
+      "titre": "Bibliotɛki ya Bato",
+      "aucune": "Botindi naino bosenga te mpo na kosangana na Bibliotɛki ya Bato.",
+      "fonction_declaree": "Mosala oyo elobami",
+      "specialites": "Boyebi ya sikisiki"
+    },
+    "expertise": {
+      "titre": "Boyebi na ngai",
+      "aucune": "Botindi naino bosenga te mpo na kokoma moyebi.",
+      "apporter": "Kopesa boyebi na ngai",
+      "voir_fiche": "Komona lokasa na ngai ya moyebi",
+      "domaine": "Etape",
+      "annees_experience": "Mibu ya bozwi mayele"
+    },
+    "echanges": {
+      "titre": "Mabongisi na ngai ya kobongola",
+      "intro": "Botambwisa masenga oyo bozwi mpe bopona moto ya nsuka mpo na mobongisi moko na moko."
+    },
+    "evenements": {
+      "titre": "Makita na ngai",
+      "intro": "Botambwisa makita na bino: bobongola, bolongola, botala bato bamikomisi mpe bobanda kolakisa na direct."
+    },
+    "supports": {
+      "titre": "Ba-media na ngai",
+      "invitations": "Mabengi",
+      "intro": "Ba-shene mpe ba-radio oyo bozali na yango: botonga molongo ya ba-emisio, bokata makambo ya makanisi mpe masenga ya kotambwisa emisio, mpe botambwisa ekipe na bino."
+    },
+    "menu": {
+      "aria": "Biteni ya kɔnti na ngai",
+      "groupes": { "compte": "Kɔnti na ngai", "demandes": "Masenga na ngai", "anime": "Oyo nazali kotambwisa" },
+      "informations": "Makambo",
+      "localisation": "Esika",
+      "securite": "Bobateli",
+      "bibliotheque": "Bibliotɛki",
+      "expertise": "Boyebi",
+      "africonnect": "Africonnect",
+      "mes_supports": "Ba-media na ngai",
+      "mes_evenements": "Makita na ngai",
+      "mes_echanges": "Mabongisi na ngai",
+      "mes_points": "Bapwa na ngai"
+    }
+  },
+  "contributions": {
+    "titre_page": "Masalisi na ngai | AfricanS",
+    "titre": "Masalisi na ngai",
+    "sous_titre": "Bolanda ezalela ya mapendekisi na bino na nkasa ya bituka ya Afripulse",
+    "voir_territoires": "Komona bituka",
+    "decouvrir_territoires": "Koyeba bituka",
+    "decompte": "{n} lisalisi | {n} lisalisi | {n} masalisi",
+    "decompte_filtre": "{n} lisalisi (eponami) | {n} lisalisi (eponami) | {n} masalisi (eponami)",
+    "vide": "Lisalisi moko te mpo na sikawa",
+    "vide_filtre": "Lisalisi moko te ekokani",
+    "vide_aide": "Bobakisa makambo na lokasa ya etuka: ndenge ya kolamba, esika, moto ya lokumu, boyebi ya mokolo na mokolo…",
+    "soumise_le": "Etindami na {date}",
+    "traitee_le": "Etalelami na {date}",
+    "motif": "Ntina:",
+    "filtres": "Kopona",
+    "etat": "Ezalela",
+    "type": "Lolenge",
+    "tous_etats": "Bizalela nyonso",
+    "tous_types": "Mimeseno nyonso",
+    "comment_titre": "Ndenge esalaka",
+    "comment_texte": "Mopendekisi moko na moko etalelamaka na moyangeli liboso ya kopanzama. Lisalisi {obsolete} ebongwanaki liboso na mbongwana mosusu ya eloko yango moko: bopendekisa yango lisusu uta na lokasa.",
+    "comment_obsolete": "ya kala",
+    "etats": {
+      "approuvee": "Endimami",
+      "refusee": "Eboyami",
+      "obsolete": "Ya kala",
+      "obsolete_retiree": "Ya kala / elongolami"
+    },
+    "types_objet": {
+      "fiche_pays": "Lokasa ya sika ya etuka",
+      "site_touristique": "Esika ya kotala",
+      "secteur_developpement": "Etape ya mabaku",
+      "personnalite_connue": "Moto ya lokumu",
+      "savoir_pratique": "Boyebi ya mokolo na mokolo",
+      "recommandation_visiteur": "Toli",
+      "photo_visiteur": "Foto",
+      "recette_culinaire": "Ndenge ya kolamba"
+    },
+    "types_contribution": { "ajout": "Bobakisi", "modification": "Mbongwana", "suppression": "Bolongoli" }
+  },
+  "recommandations": {
+    "titre_page": "Matoli ya mokambi | AfricanS",
+    "fil": "Matoli",
+    "titre": "Matoli na ngai lokola mokambi",
+    "intro": "Bapesi kombo na bino mpo na kokamba bandako mosusu ya Afrolang. Bondima to boboya mopendekisi moko na moko.",
+    "vide": "Toli moko te ya kolakisa.",
+    "filtres": { "acceptees": "Endimami", "refusees": "Eboyami", "retirees": "Elongolami" }
+  }
+}

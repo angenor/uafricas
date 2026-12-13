@@ -2,7 +2,7 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="annonce?.titre ?? 'Annonce'"
+        :titre="annonce?.titre ?? t('marche.detail.annonce')"
         :sous-titre="annonce ? `${annonce.categorie}${annonce.ville ? ' · ' + annonce.ville : ''}` : undefined"
         :image="annonce?.photo_url ?? null"
       >
@@ -13,7 +13,7 @@
               class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
               :class="classeTypeEchange(annonce.type_echange)"
             >
-              {{ annonce.type_echange }}
+              {{ libelleTypeEchange(annonce.type_echange) }}
             </span>
           </div>
         </template>
@@ -22,7 +22,7 @@
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? 'Annonce' }]"
+        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
       />
     </template>
 
@@ -32,10 +32,10 @@
 
     <div v-else-if="!annonce" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Annonce introuvable</p>
-      <p class="mt-2 text-[14px]/[1.4] text-af-corps">Elle a peut-être été retirée par son auteur.</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.detail.introuvable') }}</p>
+      <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ t('marche.detail.introuvable_texte') }}</p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain">
-        Retour aux annonces
+        {{ t('marche.detail.retour') }}
       </AfricansBouton>
     </div>
 
@@ -51,7 +51,7 @@
           </span>
           <span class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-calendar-days" />
-            Publié le {{ dateFormatee }}
+            {{ t('marche.detail.publie_le', { date: dateFormatee }) }}
           </span>
           <span class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-tag" />
@@ -64,8 +64,8 @@
         </p>
 
         <AfricansEtiquette v-if="annonce.quantite && annonce.quantite > 1" class="self-start">
-          <font-awesome-icon icon="fa-solid fa-boxes-stacked" class="mr-1.5" />
-          Quantité minimum : {{ annonce.quantite }} unités
+          <font-awesome-icon icon="fa-solid fa-boxes-stacked" class="me-1.5" />
+          {{ t('marche.detail.quantite_min', { n: annonce.quantite }) }}
         </AfricansEtiquette>
       </div>
 
@@ -76,13 +76,13 @@
         class="w-full rounded-lg border border-af-bordure object-cover"
       />
 
-      <AfricansAccordeon titre="Description" icone="fa-solid fa-align-left" fond="blanc" par-defaut-ouvert>
+      <AfricansAccordeon :titre="t('commun.general.description')" icone="fa-solid fa-align-left" fond="blanc" par-defaut-ouvert>
         <p class="text-[14px]/[1.4] whitespace-pre-line text-af-corps">{{ annonce.description }}</p>
       </AfricansAccordeon>
 
       <AfricansAccordeon
         v-if="annonce.type_annonceur === 'entreprise' && (annonce.nom_entreprise || annonce.contact_telephone || annonce.contact_email || annonce.contact_adresse)"
-        titre="Coordonnées de l'annonceur"
+        :titre="t('marche.detail.coordonnees')"
         icone="fa-solid fa-building"
       >
         <ul class="flex flex-col gap-3">
@@ -110,7 +110,7 @@
               class="flex items-center gap-3 text-[14px]/[1.4] font-bold text-af-chocolat transition hover:opacity-70"
             >
               <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" class="w-4" />
-              Site web / réseau social
+              {{ t('marche.detail.site_web') }}
             </a>
           </li>
         </ul>
@@ -119,7 +119,7 @@
 
     <template #rail>
       <template v-if="annonce">
-        <AfricansPanneau titre="Annonceur" icone="fa-solid fa-user">
+        <AfricansPanneau :titre="t('marche.detail.annonceur')" icone="fa-solid fa-user">
           <div class="flex flex-col gap-4">
             <div class="flex items-center gap-3">
               <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat/15 text-[17px]/[1.4] font-bold text-af-chocolat">
@@ -147,27 +147,27 @@
           </div>
         </AfricansPanneau>
 
-        <AfricansPanneau titre="Actions" icone="fa-solid fa-hand-point-up">
+        <AfricansPanneau :titre="t('marche.detail.actions')" icone="fa-solid fa-hand-point-up">
           <div v-if="estProprietaire" class="flex flex-col gap-3">
-            <p class="text-[14px]/[1.4] text-af-corps">Ceci est votre annonce.</p>
+            <p class="text-[14px]/[1.4] text-af-corps">{{ t('marche.detail.votre_annonce') }}</p>
             <AfricansBouton pleine-largeur icone="fa-solid fa-sliders" vers="/marche-africain/mes-annonces">
-              Gérer mes annonces
+              {{ t('marche.detail.gerer') }}
             </AfricansBouton>
           </div>
 
           <div v-else-if="isAuthenticated" class="flex flex-col gap-3">
             <AfricansBouton pleine-largeur icone="fa-solid fa-envelope" @click="ouvrirContact">
-              Contacter l'auteur
+              {{ t('marche.detail.contacter_auteur') }}
             </AfricansBouton>
             <MarcheFavoriBouton :annonce-id="annonce.id" avec-libelle variante="detail" class="w-full" />
           </div>
 
           <div v-else class="flex flex-col gap-3">
             <p class="text-[14px]/[1.4] text-af-corps">
-              Connectez-vous pour contacter l'auteur de cette annonce.
+              {{ t('marche.detail.connexion_requise') }}
             </p>
             <AfricansBouton pleine-largeur icone="fa-solid fa-right-to-bracket" :vers="`/login?redirect=/marche-africain/${annonce.id}`">
-              Se connecter
+              {{ t('commun.actions.se_connecter') }}
             </AfricansBouton>
           </div>
         </AfricansPanneau>
@@ -177,15 +177,15 @@
     <!-- Contact : la conversation s'ouvre ensuite dans la messagerie ancrée. -->
     <AfricansModale
       v-model="showContactModal"
-      titre="Contacter l'annonceur"
+      :titre="t('marche.detail.contacter_annonceur')"
       :sous-titre="annonce?.titre"
     >
       <div class="flex flex-col gap-4">
         <AfricansChamp
           v-model="messageContact"
-          libelle="Votre message"
+          :libelle="t('marche.detail.votre_message')"
           type="textarea"
-          placeholder="Bonjour, je suis intéressé(e) par votre annonce…"
+          :placeholder="t('marche.detail.message_placeholder')"
           obligatoire
         />
         <p v-if="erreurContact" role="alert" class="flex items-start gap-2 text-[12px]/[1.4] text-af-live">
@@ -200,7 +200,7 @@
           class="text-base font-bold text-af-corps transition hover:opacity-70"
           @click="showContactModal = false"
         >
-          Annuler
+          {{ t('commun.actions.annuler') }}
         </button>
         <AfricansBouton
           :desactive="contactEnCours"
@@ -208,7 +208,7 @@
           :icone="contactEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
           @click="envoyerContact"
         >
-          {{ contactEnCours ? 'Envoi…' : 'Envoyer' }}
+          {{ contactEnCours ? t('commun.etats.envoi') : t('commun.actions.envoyer') }}
         </AfricansBouton>
       </template>
     </AfricansModale>
@@ -220,8 +220,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   useMarcheAfricain,
-  formatPrix,
-  formatDate,
+  useLibellesMarche,
   classeTypeEchange,
   type AnnonceDetailAPI,
 } from '~/composables/useMarcheAfricain'
@@ -231,6 +230,9 @@ import { navigateTo } from '#app'
 
 definePageMeta({ layout: false })
 
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+const { libelleTypeEchange, prixLocal } = useLibellesMarche()
 const route = useRoute()
 const userStore = useUserStore()
 const { obtenirAnnonce, contacterAuteur, erreur } = useMarcheAfricain()
@@ -253,17 +255,17 @@ const estProprietaire = computed(
 
 const prixFormate = computed(() => {
   if (!annonce.value) return ''
-  return formatPrix(annonce.value.prix, annonce.value.devise)
+  return prixLocal(annonce.value.prix, annonce.value.devise)
 })
 
 const dateFormatee = computed(() => {
   if (!annonce.value) return ''
-  return formatDate(annonce.value.created_at)
+  return formaterDate(annonce.value.created_at)
 })
 
 const breadcrumbs = computed(() => [
-  { label: 'Marché Africain', to: '/marche-africain' },
-  { label: annonce.value?.titre || 'Détail', to: undefined },
+  { label: t('marche.presentation.titre'), to: '/marche-africain' },
+  { label: annonce.value?.titre || t('commun.general.details'), to: undefined },
 ])
 
 // Badges de credibilite de l'annonceur (vert = verifie, rouge = non verifie)
@@ -273,36 +275,37 @@ const badgesCredibilite = computed(() => {
     {
       cle: 'telephone',
       icone: 'phone',
-      libelle: 'Téléphone',
+      libelle: t('marche.detail.badges.telephone'),
       valide: !!u?.telephone_verifie,
-      libelleValide: 'Numéro de téléphone validé par OTP',
-      libelleInvalide: 'Numéro de téléphone non validé',
+      libelleValide: t('marche.detail.badges.telephone_valide'),
+      libelleInvalide: t('marche.detail.badges.telephone_invalide'),
     },
     {
       cle: 'identite',
       icone: 'id-card',
-      libelle: 'Identité',
+      libelle: t('marche.detail.badges.identite'),
       valide: !!u?.documents_verifie,
-      libelleValide: "Pièce d'identité vérifiée",
-      libelleInvalide: "Pièce d'identité non vérifiée",
+      libelleValide: t('marche.detail.badges.identite_valide'),
+      libelleInvalide: t('marche.detail.badges.identite_invalide'),
     },
     {
       cle: 'compte',
       icone: 'user-shield',
-      libelle: 'Compte validé',
+      libelle: t('marche.detail.badges.compte'),
       valide: !!u?.compte_valide,
-      libelleValide: "Compte validé par l'administration",
-      libelleInvalide: "Compte non validé par l'administration",
+      libelleValide: t('marche.detail.badges.compte_valide'),
+      libelleInvalide: t('marche.detail.badges.compte_invalide'),
     },
   ]
 })
 
+const nomTerritoire = useNomTerritoire()
 const paysAffiche = computed(() => {
   if (!annonce.value) return ''
   if (annonce.value.pays.length > 0) {
-    return annonce.value.pays.join(', ')
+    return annonce.value.pays.map(p => nomTerritoire(p)).join(', ')
   }
-  return 'Non spécifié'
+  return t('marche.detail.non_specifie')
 })
 
 const ouvrirContact = () => {
@@ -317,7 +320,7 @@ const ouvrirContact = () => {
 const envoyerContact = async () => {
   if (!annonce.value) return
   if (messageContact.value.trim().length === 0) {
-    erreurContact.value = 'Veuillez écrire un message.'
+    erreurContact.value = t('marche.detail.message_requis')
     return
   }
   contactEnCours.value = true
@@ -339,7 +342,7 @@ const envoyerContact = async () => {
         pays: null,
       })
     } else {
-      erreurContact.value = erreur.value || "Impossible de contacter l'auteur."
+      erreurContact.value = erreur.value || t('marche.detail.erreur_contact')
     }
   } finally {
     contactEnCours.value = false
@@ -359,7 +362,7 @@ onMounted(async () => {
 
   if (annonce.value) {
     useHead({
-      title: `${annonce.value.titre} - Marché Africain - AfricanS`,
+      title: () => t('marche.detail.titre_page', { titre: annonce.value?.titre ?? '' }),
       meta: [
         {
           name: 'description',

@@ -20,6 +20,21 @@ export const COULEURS_REGION: Record<string, string> = {
   'Afrique Australe': '#7B1FA2',
 }
 
+/**
+ * Clé i18n du libellé d'une région (la valeur venant de l'API reste la clé
+ * de `COULEURS_REGION`). `''` si la région est inconnue : afficher alors la
+ * valeur brute.
+ */
+const CLES_REGION: Record<string, string> = {
+  "Afrique de l'Ouest": 'opportunite.regions.ouest',
+  'Afrique Centrale': 'opportunite.regions.centrale',
+  "Afrique de l'Est": 'opportunite.regions.est',
+  'Afrique du Nord': 'opportunite.regions.nord',
+  'Afrique Australe': 'opportunite.regions.australe',
+}
+export const cleRegion = (region: string | null | undefined): string =>
+  (region && CLES_REGION[region]) || ''
+
 /** Territoire sélectionné sur la carte. */
 export const COULEUR_SELECTION = '#FFD700'
 /** Territoire sans fiche publiée : au repos, puis au survol. */

@@ -1,0 +1,343 @@
+{
+  "relation": {
+    "meme_personne": "Moto moko",
+    "pere": "Tata ya {nom}",
+    "mere": "Mama ya {nom}",
+    "enfant": "Mwana ya {nom}",
+    "grand_pere": "Nkoko mobali ya {nom}",
+    "grand_mere": "Nkoko mwasi ya {nom}",
+    "petit_enfant": "Mwana ya mwana ya {nom}",
+    "arriere_grand_pere": "Tata ya nkoko ya {nom}",
+    "arriere_grand_mere": "Mama ya nkoko ya {nom}",
+    "arriere_petit_enfant": "Nkoko ya nkoko ya {nom}",
+    "frere": "Ndeko mobali ya {nom}",
+    "soeur": "Ndeko mwasi ya {nom}",
+    "oncle": "Noko ya {nom}",
+    "tante": "Tata-mwasi to mama-leki ya {nom}",
+    "neveu": "Mwana mobali ya ndeko ya {nom}",
+    "niece": "Mwana mwasi ya ndeko ya {nom}",
+    "grand_oncle": "Noko ya tata to mama ya {nom}",
+    "grand_tante": "Tata-mwasi ya tata to mama ya {nom}",
+    "petit_neveu": "Mwana ya mwana ya ndeko ya {nom}",
+    "cousin": "Kozɛ mobali ya {nom}",
+    "cousine": "Kozɛ mwasi ya {nom}",
+    "cousin_degre": "Kozɛ mobali ya molongo ya {degre} ya {nom}",
+    "cousine_degre": "Kozɛ mwasi ya molongo ya {degre} ya {nom}",
+    "ancetre": "Nkoko ya kala ya {nom} (mabota {n})",
+    "descendant": "Mokitani ya {nom} (mabota {n})"
+  },
+  "incompletude": {
+    "parents_manquants": "Baboti bazangi",
+    "parent_manquant": "Moboti azangi",
+    "mere_manquante": "Mama azangi",
+    "pere_manquant": "Tata azangi"
+  },
+  "assistant": {
+    "vous": "bino",
+    "cette_personne": "moto oyo",
+    "non_passer": "Te, koleka",
+    "je_ne_sais_pas": "Nayebi te",
+    "a_rejoint": "{nom} akoti na nzete.",
+    "idle": "Malamu mingi. Bofina moto moko na nzete mpo na kobakisa makambo na ye.",
+    "fin": "Malamu, nzete na bino ezali kozwa lolenge ! 🌳 Sikawa bokoki kobakisa makambo na bonsomi na kofinaka bato ya nzete.",
+    "phases": {
+      "moi": "Bino",
+      "parents": "Baboti na bino",
+      "ascendants": "Bankoko na bino",
+      "enfants": "Bana na bino",
+      "descendants": "Bana ya bana na bino",
+      "fin": "Esili"
+    },
+    "menu": {
+      "parent": "Moboti moko",
+      "enfant": "Mwana moko",
+      "conjoint": "Molongani moko",
+      "fin": "Te, ekoki"
+    },
+    "actions": {
+      "parent": "Kobakisa moboti",
+      "enfant": "Kobakisa mwana",
+      "conjoint": "Kobakisa molongani"
+    },
+    "questions": {
+      "moi": "Mbote ! Totonga nzete na bino elongo. Mpo na kobanda, bolobela biso na ntina na bino: kombo na bino nani ?",
+      "pere": "Tata ya {nom} nani ?",
+      "mere": "Mpe mama ya {nom} nani ?",
+      "asc_gate": "Bolingi kokoma baboti ya {nom} ?",
+      "gp_pere": "Tata ya {nom} nani ?",
+      "gp_mere": "Mpe mama ya {nom} ?",
+      "enfants_gate": "Bozali na bana, {nom} ?",
+      "premier_enfant": "Bolobela biso na ntina ya mwana na bino ya liboso.",
+      "cet_enfant": "Bolobela biso na ntina ya mwana oyo.",
+      "enfants_encore": "Bozali na mwana mosusu ?",
+      "desc_gate": "{nom} azali na bana ?",
+      "enfant_de": "Bolobela biso na ntina ya mwana moko ya {nom}.",
+      "desc_encore": "{nom} azali na mwana mosusu ?",
+      "ctx_menu": "Bolingi kobakisa nini na {nom} ?",
+      "ctx_parent": "Moboti ya {nom} nani ?",
+      "ctx_conjoint": "Molongani ya {nom} nani ?",
+      "ctx_encore": "Bolingi kobakisa eloko mosusu na {nom} ?"
+    },
+    "erreurs": {
+      "boucle": "Boyokani oyo ekosala ezingi na nzete (moto akoki kozala nkoko na ye moko te).",
+      "lien_existant": "Boyokani ya lolenge oyo ezali kala kati na bato oyo mibale.",
+      "creation_lien": "Libunga na ntango ya kosala boyokani.",
+      "creation_personne": "Libunga na ntango ya kosala moto.",
+      "connexion": "Boyokani na internet ekatani. Bomeka lisusu."
+    },
+    "titre": "Mosungi ya nzete",
+    "recommencer": "Kobanda lisusu",
+    "confirmer_recommencer": "Kobanda lisolo lisusu ? Bato oyo basili kobakisama bakotikala na nzete.",
+    "invite_clic": "Bofina moto moko na nzete mpo na kobakisa makambo na ye.",
+    "voir_mon_arbre": "Komona nzete na ngai"
+  },
+  "genre": {
+    "homme": "Mobali",
+    "femme": "Mwasi",
+    "autre": "Mosusu",
+    "non_precise": "Elobami te",
+    "masculin": "Mobali",
+    "feminin": "Mwasi",
+    "ne_souhaite_pas": "Nalingi koloba te"
+  },
+  "formulaire": {
+    "nom_obligatoire": "Kombo esengeli.",
+    "annee_invalide": "Mobu ya mbotama ezali malamu te.",
+    "prenoms": "Kombo ya mbotama",
+    "nom_requis": "Kombo *",
+    "annee_naiss_courte": "Mobu ya mbot.",
+    "lieu_naiss_courte": "Esika ya mbot.",
+    "personne_decedee": "Moto akufa",
+    "annee_invalide_courte": "Mobu ezali malamu te",
+    "nom": "Kombo",
+    "nom_famille": "Kombo ya libota",
+    "prenoms_label": "Kombo ya mbotama",
+    "prenoms_optionnel": "Kombo ya mbotama (ezali na bopusi te)",
+    "genre": "Mobali to mwasi",
+    "annee_naissance": "Mobu ya mbotama",
+    "annee_exemple": "ndakisa: 1920",
+    "lieu_naissance": "Esika ya mbotama",
+    "lieu_exemple": "ndakisa: Dakar, Senegal",
+    "statut": "Ezalela",
+    "en_vie": "Azali na bomoi",
+    "decede": "Akufa",
+    "enregistrer_modifications": "Kobomba mbongwana",
+    "ajouter_personne": "Kobakisa moto"
+  },
+  "lecture_seule": {
+    "bandeau": "Nzete ya {nom}, Kotanga kaka"
+  },
+  "permission": {
+    "edition": "Kobongola",
+    "lecture_seule": "Kotanga kaka"
+  },
+  "invitation": {
+    "invite": "{nom} abengi bino mpo na kosala elongo",
+    "permission": "Ndingisa: {permission}",
+    "accepter": "Kondima",
+    "refuser": "Koboya"
+  },
+  "personne": {
+    "ne_en": "abotama na {annee}",
+    "decede_en": "akufa na {annee}",
+    "ne_abrege": "b. {annee}"
+  },
+  "modes": {
+    "complet": "Komona nyonso",
+    "ascendant": "Bankoko",
+    "descendant": "Bakitani"
+  },
+  "barre_outils": {
+    "branches_a_completer": "etape ya kotondisa | etape ya kotondisa | bitape ya kotondisa"
+  },
+  "decouverte": {
+    "sous_titre": "Kotonga, kobatela mpe koleka libula ya libota na bino",
+    "intro": "Lisolo ya mabota na biso ebungaka mbala mosusu na ntango, mosika mpe mobembo. {marque} esalisaka bino kotonga lisusu nzete ya libota na bino ya Afrika, {memoire} mpe koleka libula na bino na mabota oyo ekoya, elongo, na libota.",
+    "intro_memoire": "kobatela bokundoli ya bato na bino",
+    "ce_que_vous_pouvez": "Oyo bokoki kosala",
+    "outils": "Bisaleli oyo ezali mpo na bino",
+    "objectif_titre": "Mokano na biso",
+    "objectif": "Kobatela bokundoli ya mabota ya Afrika mpe ya bana ya Afrika na mokili, kokangisa lisusu mabota oyo lisolo mpe mobembo ekabolaki, mpe kolendisa boyokani kati na mabota.",
+    "fonctions": {
+      "construire_titre": "Botonga nzete na bino",
+      "construire_texte": "Botonga nzete ya libota na bino na libota mpe bokangisa mabota, loboko na loboko.",
+      "photos_titre": "Bobakisa bafoto",
+      "photos_texte": "Bopesa bato na bino elongi na kotiaka foto mpo na moto moko na moko ya nzete.",
+      "correspondances_titre": "Bozwa bato bakokani na bino",
+      "correspondances_texte": "Boyeba basangani mosusu oyo nzete na bango ekutani na oyo na bino mpe bondima elongo makokani na bino."
+    },
+    "outils_liste": {
+      "interactif": "Nzete ya kosalela",
+      "photos": "Bafoto",
+      "validation": "Bondimi elongo"
+    },
+    "ce_que_vous_pouvez_y": "Oyo bokoki kosala kuna",
+    "compris": "Nasosoli"
+  },
+  "mon_arbre": "Nzete na ngai",
+  "votre_arbre": "Nzete na bino",
+  "autre_arbre": "Nzete mosusu",
+  "suggestion": {
+    "rejeter": "Koboya",
+    "attente_autre": "Ezali kozela bondimi ya mosangani mosusu",
+    "criteres": {
+      "nom_identique": "Kombo moko",
+      "nom_similaire": "Kombo ekokani",
+      "meme_lieu": "Esika moko",
+      "lieu_proche": "Esika ya pene",
+      "dates_compatibles": "Badati eyokani",
+      "meme_genre": "Lolenge moko"
+    },
+    "statuts": {
+      "en_attente": "Ezali kozela",
+      "confirmee_de_mon_cote": "Endimami na ngambo na bino",
+      "confirmee": "Endimami na bato mibale",
+      "rejetee": "Eboyami"
+    }
+  },
+  "lien": {
+    "pere": "Tata",
+    "mere": "Mama",
+    "parent": "Moboti",
+    "parent_non_precise": "Moboti (elobami te)",
+    "conjoint": "Molongani",
+    "parent_generique": "Moboti (na bozindo te)"
+  },
+  "lien_form": {
+    "selectionner_personne": "Bopona moto moko",
+    "choisir_type": "Bopona lolenge ya boyokani",
+    "relier_avec": "Kokangisa na",
+    "rechercher_personne": "Koluka moto…",
+    "chargement_personnes": "Bato bazali koya…",
+    "aucune_personne": "Moto moko te amonani",
+    "type_lien": "Lolenge ya boyokani",
+    "creation": "Ezali kosalema…",
+    "creer_lien": "Kosala boyokani"
+  },
+  "date_inconnue": "Eyebani te",
+  "panneau": {
+    "ajouter_parent_de": "Kobakisa moboti ya {nom}",
+    "ajouter_enfant_de": "Kobakisa mwana ya {nom}",
+    "ajouter_conjoint_de": "Kobakisa molongani ya {nom}",
+    "modifier_nom": "Kobongola {nom}",
+    "fiche_personne": "Lokasa ya moto",
+    "nb_parents": "moboti moko te | moboti {n} | baboti {n}",
+    "nb_enfants": "mwana moko te | mwana {n} | bana {n}",
+    "nb_conjoints": "molongani moko te | molongani {n} | balongani {n}",
+    "voir_detail": "Komona makambo nyonso",
+    "actions": "Misala",
+    "supprimer_question": "Kolongola {nom} ?",
+    "personne_retiree": "Moto oyo akolongolama na nzete.",
+    "liens_supprimes": "boyokani moko te ya libota ekolongolama. | boyokani {n} ya libota ekolongolama. | boyokani {n} ya libota ekolongolama.",
+    "suppression": "Ezali kolongolama..."
+  },
+  "wizard": {
+    "est_son_pere": "{nom} azali tata na ye",
+    "est_sa_mere": "{nom} azali mama na ye",
+    "est_son_parent": "{nom} azali moboti na ye",
+    "non_renseigne": "Ekomami te",
+    "non_renseignee": "Ekomami te",
+    "personne_ajoutee": "Moto abakisami !",
+    "ajoute_a_arbre": "{nom} abakisami na nzete ya libota na bino.",
+    "etape": "Eteni {n} / {total}",
+    "optionnel": "(ezali na bopusi te)",
+    "quel_lien": "Boyokani nini ?",
+    "passer": "Koleka",
+    "prefere_classique": "Bolingi mingi formulɛrɛ ya momeseno ?",
+    "formulaire_rapide": "Formulɛrɛ ya noki",
+    "accroche": {
+      "ajout_parent": "Tobakisa moboti na {nom}",
+      "ajout_enfant": "Tobakisa mwana na {nom}",
+      "nom": "Moto oyo ya libota na bino abengami ndenge nini ?",
+      "prenom_nom": "Kitoko mingi ! Mpe kombo ya mbotama ya {nom} ezali nini ?",
+      "prenom": "Mpe kombo na ye ya mbotama ezali nini ?",
+      "genre_nom": "Mpo na koyeba {nom} malamu…",
+      "genre": "Mpo na koyeba ye malamu…",
+      "vivant_nom": "{nom} azali naino na bomoi ?",
+      "vivant": "Moto oyo azali naino na bomoi ?",
+      "naissance_decede_nom": "Boyebi ntango nini {nom} abotamaki ?",
+      "naissance_decede": "Boyebi ntango nini moto oyo abotamaki ?",
+      "naissance_nom": "Boyebi ntango nini {nom} abotamaki ?",
+      "naissance": "Boyebi ntango nini moto oyo abotamaki ?",
+      "lieu_nom": "Mpe {nom} abotamaki wapi ?",
+      "lieu": "Mpe abotamaki wapi ?",
+      "recap_nom": "Tala elilingi ya {nom} !",
+      "recap": "Tala makambo nyonso na mokuse !"
+    },
+    "transitions": {
+      "merci_souvenir": "Matondi mpo na bokundoli oyo",
+      "honorons": "Topesa bokundoli na ye lokumu",
+      "continuons": "Tokoba…",
+      "parfait": "Malamu koleka !",
+      "tres_bien": "Malamu mingi !",
+      "presque": "Ekomi pene ya kosila !",
+      "encore_un_peu": "Moke lisusu…",
+      "bientot_fini": "Ekosila noki !"
+    }
+  },
+  "index": {
+    "titre_page": "Rootstree: Nzete ya libota na ngai | AfricanS",
+    "pagination": "{debut}–{fin} na kati ya {total}",
+    "aide": "Rootstree ezali nini ?",
+    "ajouter_personne": "Kobakisa moto",
+    "personnes_enregistrees": "moto moko te abombami | moto {n} abombami | bato {n} babombami",
+    "rechercher_personne": "Koluka moto",
+    "rechercher_placeholder": "Koluka na kombo to kombo ya mbotama…",
+    "arbre_vide": "Nzete na bino ezali mpamba",
+    "arbre_vide_texte": "Bobakisa moto na bino ya liboso mpo na kobanda kotonga nzete ya libota na bino.",
+    "ajouter_premiere": "Kobakisa moto na ngai ya liboso",
+    "mon_espace": "Esika na ngai",
+    "decouvertes": "Makambo ya kokamwa",
+    "nouvelle_personne": "Moto ya sika"
+  },
+  "decouvertes": {
+    "erreur_chargement": "Libunga na ntango ya koyeisa makambo ya kokamwa",
+    "erreur_confirmation": "Libunga na ntango ya kondima",
+    "erreur_rejet": "Libunga na ntango ya koboya",
+    "titre": "Makambo na ngai ya kokamwa",
+    "description": "Bolukaluka makokani oyo emonani kati na nzete na bino mpe ya basangani mosusu ya lisanga.",
+    "vide_titre": "Bokokani moko te mpo na sikawa",
+    "vide_texte": "Bobakisa bato, bankombo mpe bisika mingi na nzete ya libota na bino mpo na kobakisa makoki ya koyeba boyokani ya libota.",
+    "enrichir": "Kobakisa makambo na nzete na ngai",
+    "nouvelles": "Mabongisi ya sika",
+    "en_attente_autre": "Ezali kozela mosangani mosusu",
+    "confirmees": "Makokani endimami",
+    "confirmee": "Endimami",
+    "voir_dans_arbre": "Komona na nzete"
+  },
+  "fiche": {
+    "sous_titre": "Lokasa ya moto moko ya nzete na bino",
+    "fiche": "Lokasa",
+    "introuvable": "Moto amonani te",
+    "introuvable_texte": "Lokasa oyo ezali te to ezali na nzete na bino te.",
+    "retour_arbre": "Kozonga na nzete",
+    "naissance": "Mbotama",
+    "deces": "Liwa",
+    "confirmer_suppression": "Kondima kolongola {nom} ?",
+    "suppression_texte": "Likambo oyo ekolongola moto na nzete na bino mpe boyokani nyonso ya libota oyo ekangami na ye.",
+    "suppression_en_cours": "Ezali kolongolama…",
+    "supprimer_definitivement": "Kolongola mpo na libela",
+    "ajouter_lien": "Kobakisa boyokani ya libota",
+    "nouveau_lien": "Boyokani ya sika ya libota",
+    "cette_fiche": "Lokasa oyo",
+    "visualisation": "Komona",
+    "toutes_personnes": "Bato nyonso",
+    "parents": "Baboti",
+    "enfants": "Bana",
+    "conjoints": "Balongani",
+    "enfant": "Mwana",
+    "aucun_parent": "Moboti moko te abombami",
+    "aucun_enfant": "Mwana moko te abombami",
+    "aucun_conjoint": "Molongani moko te abombami"
+  },
+  "visualisation": {
+    "erreur_chargement": "Libunga na ntango ya koyeisa nzete",
+    "erreur_creation": "Libunga na ntango ya kosala",
+    "erreur_modification": "Libunga na ntango ya kobongola",
+    "erreur_suppression": "Libunga na ntango ya kolongola",
+    "chargement": "Nzete ezali koya...",
+    "vide_texte": "Botika mosungi akamba bino mpo na kotonga yango moke moke.",
+    "construire_assistant": "Kotonga nzete na ngai na mosungi",
+    "assistant": "Mosungi"
+  }
+}

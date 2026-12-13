@@ -1,0 +1,158 @@
+{
+  "commun": {
+    "cadeaux": "{n} likabo | {n} likabo | {n} makabo"
+  },
+  "erreurs": {
+    "chargement_compte": "Ekoki koyeisa kɔnti na bino ya bomipesi te.",
+    "chargement_page": "Ekoki koyeisa bomipesi na bino sikawa te."
+  },
+  "page": {
+    "titre": "Bomipesi na ngai",
+    "titre_page": "Bomipesi na ngai | AfricanS",
+    "fil_compte": "Kɔnti na ngai",
+    "sous_titre": "Bapwa na bino, ezalela na bino, esika bapwa na bino euti mpe lisolo mobimba ya oyo bozwi.",
+    "vide_titre": "Bozali naino na bapwa te",
+    "vide_detail": "Tala nyonso oyo epesaka bapwa na plateforme. Kobanda na likambo na bino ya liboso oyo endimami, motango, ezalela mpe lisolo na bino ekomonana awa.",
+    "a_partir_de": "(kobanda na {n})",
+    "autres": "Mosusu"
+  },
+  "paiement_simule": {
+    "titre": "Kofuta ya komekama, ntango ya komeka",
+    "texte": "Mbongo moko te ezwami mpenza mpe mbongo moko te epesami mpenza.",
+    "purge": "Bapwa oyo ezwami na makabo na ntango oyo ekozala {retires} ntango kofuta ya solo ekobanda, elongo na bakesi oyo ekokani na yango.",
+    "retires": "elongolami"
+  },
+  "cagnotte": {
+    "titre": "Kesi na ngai",
+    "montant_cumule": "Mbongo esangisami",
+    "part_explication": "Eteni ya makabo « lisungi ya mbongo » oyo ezali ya bino.",
+    "versement_indisponible": "Kozwa mbongo ekoki naino te.",
+    "versement_explication": "Kesi na bino ezali kotonda mpe ekoki kofutama ntango kofuta ya solo ekobanda.",
+    "part_simulee": "Na kati {montant} euti na kofuta ya komekama (ntango ya komeka). Mbongo oyo, mpe bapwa oyo ekokani na yango, ekolongolama ntango kofuta ya solo ekobanda."
+  },
+  "badge_statut": {
+    "titre": "Ezalela : {libelle}"
+  },
+  "badge_succes": {
+    "obtenu_le": "Ezwami na {date}"
+  },
+  "badges": {
+    "titre": "Bilembo na ngai",
+    "obtenus": "Ezwami",
+    "a_debloquer": "Ya kofungola",
+    "aucun": "Elembo moko te mpo na sikawa. Makambo ya kokokisa ezali awa na nse.",
+    "distinction_manuelle": "Lokumu epesami na ekipi"
+  },
+  "cadeaux_recus": {
+    "titre": "Makabo ezwami",
+    "a_offert": "apesi {cadeau}"
+  },
+  "points_panel": {
+    "titre": "Bapwa na ngai",
+    "ce_mois": "{n} na sanza oyo",
+    "prochain_palier": "Eteni elandi :",
+    "encore": "etikali {n} bapwa",
+    "voir_tout": "Komona bomipesi na ngai nyonso",
+    "voir_tout_detail": "Esika bapwa na bino euti, bilembo na bino mpe lisolo na bino mobimba"
+  },
+  "resume": {
+    "solde": "Motango ya bapwa",
+    "points_ce_mois": "{nb} pwa na sanza oyo | {nb} pwa na sanza oyo | {nb} bapwa na sanza oyo",
+    "mon_statut": "Ezalela na ngai",
+    "derniere_activite": "Mosala ya suka na {date}",
+    "reputation": "Lokumu",
+    "score_confiance": "Motango ya bondimi",
+    "prochain_statut": "Ezalela elandi :",
+    "points_avant": "{nb} pwa liboso ya {statut} | {nb} pwa liboso ya {statut} | {nb} bapwa liboso ya {statut}",
+    "seuils": "{de} bapwa → {a} bapwa",
+    "statut_max": "Ezalela ya likolo koleka ekokisami",
+    "statut_max_detail": "Bokomi na ezalela ya likolo koleka. Bapwa na bino ezali kaka kobakisama."
+  },
+  "ventilation": {
+    "titre": "Esika bapwa na ngai euti",
+    "total_gagne": "{n} pwa ezwami na nyonso | {n} pwa ezwami na nyonso | {n} bapwa ezwami na nyonso",
+    "solde_courant": "motango ya sikawa :",
+    "ecart": "{solde} na bino ({valeur_solde}) ekeseni na motango {gagne} ({valeur_gagne}). Ezali malamu : motango ekoki soki moke te kokita na nse ya zero, yango wana bapwa oyo elongolami koleka ndelo wana etangamaka te.",
+    "ecart_solde": "Motango ya sikawa",
+    "ecart_gagne": "oyo ezwami",
+    "mouvements": "{n} mbongwana | {n} mbongwana | {n} mbongwana"
+  },
+  "historique": {
+    "titre": "Lisolo ya bapwa na ngai",
+    "categorie": "Lolenge",
+    "toutes_categories": "Malolenge nyonso",
+    "du": "Kobanda",
+    "au": "Kino",
+    "aucun_filtre": "Mbongwana moko te ekokani na maponi oyo.",
+    "aucun": "Mbongwana moko te mpo na sikawa.",
+    "ecrete": "ekatami na {nb} pwa (ndelo ya mokolo) | ekatami na {nb} pwa (ndelo ya mokolo) | ekatami na {nb} bapwa (ndelo ya mokolo)",
+    "plafond_atteint": "ndelo ekokisami, pwa moko te ebakisami",
+    "reputation": "lokumu {valeur}",
+    "solde": "motango {n}",
+    "pagination": "Lokasa {page} / {pages} - {nb} mbongwana | Lokasa {page} / {pages} - {nb} mbongwana | Lokasa {page} / {pages} - {nb} mbongwana"
+  },
+  "familles": {
+    "codimoi": "Codi-moi",
+    "factcheck": "Botaleli ya makambo",
+    "biblio_humaine": "Bibliotɛki ya bato",
+    "video": "Video Vidafrica",
+    "fiche_pays": "Lokasa ya etuka",
+    "profil": "Profil",
+    "chaine_tv": "Shene ya televizio",
+    "station_radio": "Radio",
+    "emission_tele": "Emisio ya televizio",
+    "emission_radio": "Emisio ya radio",
+    "episode_tele": "Eteni ya televizio",
+    "episode_radio": "Eteni ya radio",
+    "personnalite_connue": "Moto ya lokumu",
+    "recette_culinaire": "Ndenge ya kolamba",
+    "cadeau": "Likabo ya numeriki"
+  },
+  "mes_cadeaux": {
+    "titre": "Makabo",
+    "recus": "Ezwami",
+    "offerts": "Epesami",
+    "aucun_recu": "Bozwi naino likabo te.",
+    "aucun_offert": "Bopesi naino likabo te.",
+    "de": "ya {nom}",
+    "a": "epai ya {nom}",
+    "en_points": "likabo ya bapwa",
+    "simule": "ya komekama",
+    "simule_titre": "Kofuta ya komekama : ekolongolama ntango kofuta ya solo ekobanda"
+  },
+  "offrir": {
+    "bouton": "Kopesa likabo",
+    "titre": "Kopesa likabo",
+    "pour": "Mpo na {nom}",
+    "chargement_catalogue": "Katalogi ezali koya…",
+    "erreur_catalogue": "Katalogi ya makabo ezali te mpo na sikawa.",
+    "connexion_requise": "Bokota mpo na kopesa likabo.",
+    "erreur_envoi": "Botindi ekoki kobongisama te.",
+    "erreur_confirmation": "Bondimi ya kofuta elongi te.",
+    "choisir_cadeau": "Bopona likabo",
+    "plus_pts": "+{nb} pwa | +{nb} pwa | +{nb} bapwa",
+    "plus_points": "+{nb} pwa | +{nb} pwa | +{nb} bapwa",
+    "comment": "Ndenge nini bolingi kopesa yango ?",
+    "mode_soutien": "Lisungi ya mbongo",
+    "mode_soutien_detail": "{beneficiaire} ekokende na kesi ya moto oyo azwi, {plateforme} na plateforme. Azwaka mpe {points}.",
+    "mode_points": "Likabo ya bapwa",
+    "mode_points_detail": "Moto oyo azwi akozwa {points}, kozanga eteni ya mbongo : nyonso ezali ya plateforme.",
+    "message_libelle": "Liloba moko mpo na kokende na yango",
+    "message_placeholder": "Matondi mpo na likambo oyo !",
+    "recap_cadeau": "Likabo",
+    "recap_beneficiaire": "Moto oyo azwi",
+    "recap_montant": "Motango",
+    "recap_part_beneficiaire": "Eteni ya moto oyo azwi",
+    "recap_part_plateforme": "Eteni ya plateforme",
+    "recap_points": "Bapwa epesami",
+    "reference": "Elembo : {reference}",
+    "choisir_issue": "Bopona suka ya kofuta ya komekama :",
+    "succes_titre": "Likabo etindami !",
+    "succes_points": "{nom} azwi {cadeau} na bino mpe {points}.",
+    "succes_sans_points": "{nom} azwi {cadeau} na bino. Kopesa bapwa na nzela ya makabo etelemisami mpo na sikawa.",
+    "echec_titre": "Kofuta esili te",
+    "echec_detail": "Mbongo moko te ezwami, pwa moko te epesami. Bokoki kobanda lisusu ntango nyonso bolingi.",
+    "simuler_echec": "Komeka libunga",
+    "confirmer_paiement": "Kondima kofuta"
+  }
+}

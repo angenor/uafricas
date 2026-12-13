@@ -8,6 +8,7 @@
           <!-- Bouton fermer -->
           <button
             @click="emit('close')"
+            :aria-label="t('commun.actions.fermer')"
             class="absolute top-3 right-3 z-20 w-9 h-9 flex items-center justify-center rounded-full bg-white/90 hover:bg-af-surface shadow-md text-af-corps hover:text-af-encre transition-colors"
           >
             <font-awesome-icon icon="fa-solid fa-xmark" class="text-lg" />
@@ -15,7 +16,7 @@
 
           <!-- En-tête -->
           <div class="p-6 border-b border-af-bordure">
-            <div class="flex items-start justify-between pr-10">
+            <div class="flex items-start justify-between pe-10">
               <div class="flex items-center space-x-4">
                 <div class="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-xl bg-custom-chocolat">
                   {{ (post.auteur.prenom || post.auteur.nom).charAt(0) }}
@@ -25,11 +26,11 @@
                     {{ post.auteur.prenom }} {{ post.auteur.nom }}
                   </h2>
                   <div class="flex items-center flex-wrap gap-x-2 text-sm text-af-atone">
-                    <span>{{ formatDateRelative(post.created_at) }}</span>
+                    <span>{{ formaterRelatif(post.created_at) }}</span>
                     <span>&#8226;</span>
                     <span class="flex items-center">
-                      <font-awesome-icon icon="fa-solid fa-location-dot" class="mr-1" />
-                      {{ post.pays || 'Non spécifié' }}
+                      <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />
+                      {{ post.pays ? nomTerritoire(post.pays) : t('codimoi.carte.non_specifie') }}
                     </span>
                     <template v-if="post.groupe_ethnique">
                       <span>&#8226;</span>
@@ -42,7 +43,7 @@
                 class="px-4 py-2 rounded-full text-sm font-medium shrink-0"
                 :class="getCategoryStyle(post.type as CategoriePost)"
               >
-                {{ getCategoryLabel(post.type as CategoriePost) }}
+                {{ getCategoryLabel(post.type as CategoriePost, t) }}
               </span>
             </div>
           </div>
@@ -96,7 +97,7 @@
                   class="font-bold text-lg mb-2"
                   :class="post.image_arriere_plan_url ? 'text-white' : 'text-af-encre'"
                 >
-                  Explication
+                  {{ t('codimoi.carte.explication') }}
                 </h3>
                 <p
                   :class="post.image_arriere_plan_url ? 'text-af-surface' : 'text-af-corps'"
@@ -150,6 +151,7 @@
                   class="flex items-center space-x-2 text-af-corps hover:text-af-vert transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-share" class="text-xl" />
+                  <span class="sr-only">{{ t('commun.actions.partager') }}</span>
                 </button>
                 <EngagementOffrirCadeauBouton
                   type-objet="codimoi"
@@ -161,8 +163,8 @@
                 />
               </div>
               <div class="text-sm text-af-atone">
-                <font-awesome-icon icon="fa-solid fa-eye" class="mr-1" />
-                (vues non comptées)
+                <font-awesome-icon icon="fa-solid fa-eye" class="me-1" />
+                {{ t('codimoi.modale.vues_non_comptees') }}
               </div>
             </div>
           </div>
@@ -174,7 +176,7 @@
           <!-- Section Commentaires -->
           <div class="px-6 py-6 border-t border-af-bordure">
             <h3 class="font-bold text-xl text-af-encre mb-6">
-              Commentaires ({{ commentaires.length }})
+              {{ t('codimoi.modale.commentaires', { n: commentaires.length }) }}
             </h3>
 
             <!-- Formulaire commentaire -->
@@ -185,7 +187,7 @@
               <div class="flex-1">
                 <textarea
                   v-model="nouveauCommentaire"
-                  placeholder="Partagez votre réflexion..."
+                  :placeholder="t('codimoi.modale.commentaire_placeholder')"
                   class="w-full p-4 border border-af-bordure rounded-lg resize-none focus:outline-hidden focus:ring-2 focus:ring-custom-green text-sm"
                   rows="2"
                 ></textarea>
@@ -195,9 +197,9 @@
                     :disabled="!nouveauCommentaire.trim() || envoiCommentaire"
                     class="px-5 py-2 bg-custom-green text-white rounded-lg text-sm font-medium hover:bg-af-vert disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
-                    <font-awesome-icon v-if="envoiCommentaire" icon="fa-solid fa-spinner" class="animate-spin mr-2" />
-                    <font-awesome-icon v-else icon="fa-solid fa-paper-plane" class="mr-2" />
-                    Publier
+                    <font-awesome-icon v-if="envoiCommentaire" icon="fa-solid fa-spinner" class="animate-spin me-2" />
+                    <font-awesome-icon v-else icon="fa-solid fa-paper-plane" class="me-2" />
+                    {{ t('commun.actions.publier') }}
                   </button>
                 </div>
               </div>
@@ -224,13 +226,13 @@
                       {{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }}
                     </span>
                     <span class="text-xs text-af-atone">
-                      {{ formatDateRelative(commentaire.created_at) }}
+                      {{ formaterRelatif(commentaire.created_at) }}
                     </span>
                   </div>
                   <p class="text-af-corps text-sm">{{ commentaire.contenu }}</p>
                   <div class="flex items-center space-x-4 mt-2">
                     <button class="text-xs text-af-atone hover:text-custom-green flex items-center">
-                      <font-awesome-icon icon="fa-regular fa-heart" class="mr-1" />
+                      <font-awesome-icon icon="fa-regular fa-heart" class="me-1" />
                       {{ commentaire.nombre_likes }}
                     </button>
                   </div>
@@ -239,8 +241,8 @@
 
               <div v-if="commentaires.length === 0" class="text-center py-8">
                 <font-awesome-icon icon="fa-regular fa-comment-dots" class="text-4xl text-af-atone-2 mb-3" />
-                <p class="text-af-atone text-sm">Aucun commentaire pour le moment.</p>
-                <p class="text-af-atone text-xs mt-1">Soyez le premier à commenter !</p>
+                <p class="text-af-atone text-sm">{{ t('codimoi.modale.aucun_commentaire') }}</p>
+                <p class="text-af-atone text-xs mt-1">{{ t('codimoi.modale.premier_commentaire') }}</p>
               </div>
             </div>
           </div>
@@ -252,7 +254,6 @@
 
 <script setup lang="ts">
 import {
-  formatDateRelative,
   getCategoryStyle,
   getCategoryLabel,
   type CodiMoiPostAPI,
@@ -275,6 +276,8 @@ const emit = defineEmits<{
   commenter: [contenu: string]
 }>()
 
+const { t } = useI18n()
+const { formaterRelatif } = useFormatLocale()
 const userStore = useUserStore()
 const nouveauCommentaire = ref('')
 const envoiCommentaire = ref(false)
@@ -296,6 +299,9 @@ const soumettreCommentaire = async () => {
   nouveauCommentaire.value = ''
   envoiCommentaire.value = false
 }
+
+// Nom de territoire affiché dans la langue courante (la donnée reste le nom fr).
+const nomTerritoire = useNomTerritoire()
 </script>
 
 <style scoped>

@@ -65,3 +65,4 @@ pub mod media_support;
 pub mod zlecaf;
 pub mod partenaire;
 pub mod coffre;
+pub mod i18n;

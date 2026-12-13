@@ -1,0 +1,298 @@
+{
+  "decouverte": {
+    "sous_titre": "Ihe omume n'ịntanetị nke Afrịka na ndị ya nọ na mba ofesi",
+    "intro": "{marque} bụ ebe ihe omume gị dị 100 % n'ịntanetị iji chịkọta Afrịka, ndị ya nọ na mba ofesi na ndị sitere n'Afrịka. Webinar, ogbako, fọrụm ma ọ bụ ọmụmụ ihe: anyị na-ezukọ gburugburu nnukwu ihe ịma aka nke kọntinent iji {accent}.",
+    "intro_accent": "kerịta echiche, mụta ihe n'aka ibe anyị ma wuo ọnụ azịza doro anya",
+    "ce_que_vous_pouvez": "Ihe ị nwere ike ime ebe a",
+    "outils_titre": "Ngwa dị n'aka gị",
+    "objectif_titre": "Ebumnuche anyị",
+    "objectif_texte": "Ime ka ezi mkparịta ụka n'Afrịka niile dịrị ndụ: ịgbasa ihe ọmụma na omume ọma, na ịmụpụta mmekọ na nkwado ọhụrụ n'Afrịka niile na n'etiti ndị ya nọ na mba ofesi.",
+    "fonctions": {
+      "organiser_titre": "Hazie ihe omume gị",
+      "organiser_texte": "Webinar, ogbako, fọrụm ma ọ bụ ọmụmụ ihe mmekọ: malite ma duzie ihe omume gị site n'ịpị ole na ole.",
+      "participer_titre": "Sonye na ndụ",
+      "participer_texte": "Debanye aha n'ịntanetị, kwuo okwu n'oge mmemme ma jụọ ajụjụ gị ozugbo.",
+      "revoir_titre": "Lelee ọzọ mgbe ọ bụla",
+      "revoir_texte": "Mgbe ihe omume ahụ gwụchara, ị ga-enwe ike ilegharị ya anya mgbe ọ bụla ị chọrọ."
+    }
+  },
+  "outils": {
+    "visioconference": "Ogbako vidiyo",
+    "streaming": "Mgbasa na ndụ",
+    "chat": "Mkparịta ụka",
+    "inscriptions": "Njikwa ndebanye aha"
+  },
+  "format": {
+    "tous": "Ụdị niile",
+    "en_ligne": "N'ịntanetị",
+    "presentiel": "N'onwe",
+    "hybride": "Ngwakọta"
+  },
+  "thematiques": {
+    "developpement_durable": "Mmepe na-adigide",
+    "environnement_climat": "Gburugburu ebe obibi & Ihu igwe",
+    "entrepreneuriat": "Ọchụchụ ego",
+    "education_formation": "Agụmakwụkwọ & Ọzụzụ",
+    "sante_bien_etre": "Ahụike & Ọdịmma",
+    "agriculture": "Ọrụ ugbo & Nri",
+    "technologie_numerique": "Teknụzụ & Dijitalụ",
+    "culture_arts": "Omenala & Nka",
+    "gouvernance": "Ọchịchị & Ọha mmadụ",
+    "energie": "Ike ọkụ",
+    "economie_finance": "Akụ na ụba & Ego",
+    "genre_inclusion": "Okike & Nsonye",
+    "jeunesse_leadership": "Ndị ntorobịa & Nduzi",
+    "tourisme_patrimoine": "Njem nleta & Ihe nketa",
+    "sport": "Egwuregwu",
+    "autre": "Ọzọ"
+  },
+  "filtres": {
+    "tous_territoires": "Mpaghara niile",
+    "proposer": "Tụọ aro ihe omume"
+  },
+  "zones": {
+    "mondial": "Ụwa niile",
+    "afrique": "Afrịka",
+    "hors_afrique": "Na-abụghị Afrịka"
+  },
+  "direct": {
+    "controles": {
+      "couper_micro": "Gbanyụọ maịk",
+      "activer_micro": "Gbanwuo maịk",
+      "couper_camera": "Gbanyụọ kamera",
+      "activer_camera": "Gbanwuo kamera",
+      "arreter_ecran": "Kwụsị ịkesa ihuenyo",
+      "partager_ecran": "Kesaa ihuenyo",
+      "baisser_main": "Wedata aka",
+      "lever_main": "Welie aka",
+      "cloturer_direct": "Mechie mgbasa na ndụ",
+      "cloturer": "Mechie",
+      "quitter_direct": "Pụọ na mgbasa na ndụ"
+    },
+    "moderation": {
+      "titre": "Nhazi",
+      "demandes": "Arịrịọ ikwu okwu",
+      "aucune_demande": "Enweghị arịrịọ ugbu a.",
+      "promouvoir": "Bulie",
+      "participants": "Ndị sonyere",
+      "aucun_participant": "Enweghị onye ọzọ sonyere.",
+      "retrograder_titre": "Weghachi ya ka ọ bụrụ onye na-ele",
+      "retrograder": "Weghachi",
+      "retirer_titre": "Wepụ na mgbasa na ndụ"
+    },
+    "roles": {
+      "intervenant": "Onye na-ekwu okwu",
+      "spectateur": "Onye na-ele",
+      "organisateur": "Onye nhazi"
+    },
+    "envoyer_reaction": "Ziga mmeghachi {emoji}",
+    "chat": {
+      "titre": "Mkparịta ụka na ndụ",
+      "fermer": "Mechie mkparịta ụka",
+      "aucun_message": "Enweghị ozi ugbu a. Malite mkparịta ụka!",
+      "placeholder": "Ozi gị…",
+      "invite": "Ọbịa"
+    },
+    "salle": {
+      "direct": "Na ndụ",
+      "badge_direct": "NA NDỤ",
+      "reconnexion": "Ọ na-ejikọ ọzọ…",
+      "connexion_impossible": "Enweghị ike ijikọ na mgbasa na ndụ",
+      "service_indisponible": "Ọrụ mgbasa adịghị ugbu a. Biko, nwaa ọzọ n'oge na-adịghị anya.",
+      "lien_externe": "Sonye site na njikọ mpụga",
+      "revenir": "Laghachi na ihe omume",
+      "vous": " (gị)",
+      "activez_camera": "Gbanwuo kamera gị iji malite mgbasa.",
+      "attente_organisateur": "Na-eche mgbasa nke onye nhazi…"
+    },
+    "page": {
+      "connexion": "Ọ na-ejikọ na mgbasa na ndụ…",
+      "acces_impossible": "Enweghị ike ịbanye na mgbasa na ndụ",
+      "titre_page": "Na ndụ · {titre}",
+      "titre_page_defaut": "Na ndụ | AfricanS"
+    }
+  },
+  "presentation": {
+    "sous_titre": "Ihe omume gị n'ịntanetị n'Afrịka niile",
+    "compris": "Aghọtara m"
+  },
+  "partage": {
+    "texte_defaut": "Chọpụta “{titre}” na AfricanS",
+    "email": "Email",
+    "titre": "Kesaa ihe omume a",
+    "plus": "Ndị ọzọ…",
+    "lien_copie": "E detuola njikọ!",
+    "copie": "E detuola!",
+    "partager_sur": "Kesaa na {reseau}",
+    "plus_options": "Ụzọ ndị ọzọ isi kesaa"
+  },
+  "modal": {
+    "etape_sur": "Nzọụkwụ {n} n'ime {total}: {titre}",
+    "etapes_aria": "Nzọụkwụ nke aro",
+    "etapes": {
+      "evenement": "Ihe omume",
+      "quand_ou": "Mgbe na ebe",
+      "organisateur": "Onye nhazi"
+    },
+    "titre_label": "Aha *",
+    "titre_placeholder": "Aha ihe omume",
+    "description_label": "Nkọwa *",
+    "description_placeholder": "Kọwaa ihe omume gị…",
+    "thematique_label": "Isiokwu *",
+    "choisir_thematique": "Họrọ isiokwu",
+    "couverture": "Foto mkpuchi",
+    "facultative": "Ọ bụghị iwu",
+    "type_label": "Ụdị *",
+    "choisir_type": "Họrọ ụdị",
+    "territoire_label": "Mpaghara *",
+    "choisir_territoire": "Họrọ mpaghara",
+    "ville_label": "Obodo mepere emepe *",
+    "ville": "Obodo mepere emepe",
+    "debut_label": "Mmalite *",
+    "fin_label": "Njedebe *",
+    "adresse": "Adreesị doro anya",
+    "adresse_placeholder": "Okporo ụzọ, agbata obi, ụlọ…",
+    "lien_connexion": "Njikọ maka ịbanye",
+    "nombre_places": "Ọnụọgụ oche",
+    "places_placeholder": "Hapụ ya oghere ma ọ bụrụ na enweghị oke",
+    "vous_publiez": "Ị na-ebipụta *",
+    "nom_organisation_label": "Aha nzukọ *",
+    "nom_organisation_placeholder": "Aha nzukọ na-ahazi",
+    "courriel_contact": "Email kọntaktị",
+    "courriel_placeholder": "contact{'@'}exemple.org",
+    "telephone": "Ekwentị",
+    "site_web": "Websaịtị",
+    "site_web_placeholder": "https://www.exemple.org",
+    "soumettre": "Ziga",
+    "erreurs": {
+      "titre": "Aha dị mkpa.",
+      "description": "Nkọwa dị mkpa.",
+      "thematique": "Biko, họrọ isiokwu.",
+      "type": "Biko, họrọ ụdị ihe omume.",
+      "territoire": "Biko, họrọ mpaghara.",
+      "ville": "Obodo mepere emepe dị mkpa.",
+      "date_debut": "Ụbọchị mmalite dị mkpa.",
+      "date_fin": "Ụbọchị njedebe dị mkpa.",
+      "fin_apres_debut": "Njedebe ga-abịa mgbe mmalite gasịrị.",
+      "nom_organisation": "Aha nzukọ dị mkpa."
+    }
+  },
+  "organisateur": {
+    "personnel": "N'aha nke m",
+    "personnel_aide": "Ị bụ onye nhazi",
+    "organisation": "N'aha nzukọ",
+    "organisation_aide": "A ga-egosi aha nzukọ ahụ"
+  },
+  "mes": {
+    "vide": "Ị tụbeghị aro ihe omume ọ bụla.",
+    "inscrits_suffixe": "onye debanyere aha | onye debanyere aha | ndị debanyere aha",
+    "demarrer_direct": "Malite mgbasa na ndụ",
+    "inscrits": "Ndị debanyere aha",
+    "aucun_inscrit": "Enweghị onye debanyere aha ugbu a.",
+    "modifier_titre": "Dezie ihe omume",
+    "lien_participation": "Njikọ maka isonye n'ịntanetị",
+    "lien_enregistrement": "Njikọ ndekọ vidiyo (YouTube)",
+    "lien_enregistrement_aide": "A ga-egosi ya na peeji ahụ mgbe ihe omume ahụ gwụchara.",
+    "date_debut_label": "Ụbọchị & oge mmalite *",
+    "date_fin_label": "Ụbọchị & oge njedebe",
+    "nombre_total_places": "Ọnụọgụ oche niile",
+    "vide_illimite": "Oghere ma ọ bụrụ na enweghị oke",
+    "contact_organisateur": "Kọntaktị onye nhazi",
+    "email": "Email",
+    "apercu": "Nlele",
+    "conserver_image": "Hapụ ya oghere iji debe foto dị ugbu a.",
+    "supprimer_titre": "Hichapụ ihe omume a?",
+    "supprimer_texte": "A ga-ewepụ “{titre}” kpamkpam. Enweghị ike ịgbanwe nke a.",
+    "modification_echouee": "Mgbanwe ahụ agaghị nke ọma. Biko, nyochaa ngalaba ndị ahụ."
+  },
+  "etats": {
+    "annule": "A kagburu ya",
+    "termine": "Ọ gwụla"
+  },
+  "forum": {
+    "titre_page": "Fọrụm: Ihe omume & nzukọ | AfricanS",
+    "meta_description": "Codi-Moi, Afrolang na Africalive: ebe nzukọ atọ nke nyiwe a.",
+    "espaces": {
+      "codimoi": "Dee ma nyefee ihe ọmụma Afrịka, agụmakwụkwọ, ahụike, ọrụ ugbo.",
+      "afrolang": "Chọpụta asụsụ na omenala Afrịka site na mmemme asụsụ anyị.",
+      "evenements_titre": "Ihe omume & ọmụmụ ihe",
+      "evenements": "Sonye n'ihe omume omenala, ọmụmụ ihe na nzukọ nke obodo."
+    },
+    "titre": "Fọrụm",
+    "sous_titre": "Ihe omume & nzukọ",
+    "aide": "Gịnị bụ Africalive?",
+    "voir_evenements": "Hụ ihe omume",
+    "decouvrir": "Chọpụta"
+  },
+  "forums": {
+    "non_trouvee": "A hụghị mbipụta ahụ",
+    "retour": "Laghachi na fọrụm",
+    "fil_evenements": "Ihe omume",
+    "fil_forums": "Fọrụm",
+    "detail": "Nkọwa",
+    "titre_page_detail": "Nkọwa Fọrụm | AfricanS",
+    "hero_description": "Ka anyị chekwaa omenala anyị kachasị mma",
+    "faire_publication": "Mee mbipụta",
+    "aucune_publication": "A hụghị mbipụta ọ bụla",
+    "soyez_premier": "Bụrụ onye mbụ ga-ekesa ihe ọmụma gị!",
+    "titre_page": "Fọrụm - Ndekọ ụkpụrụ | AfricanS"
+  },
+  "detail": {
+    "evenement": "Ihe omume",
+    "introuvable": "A hụghị ihe omume ahụ",
+    "introuvable_aide": "Ikekwe a kagburu ya ma ọ bụ wepụ ya.",
+    "participants_connectes": "enweghị onye sonyere jikọrọ | onye sonyere {n} jikọrọ | ndị sonyere {n} jikọrọ",
+    "rejoindre_mon_direct": "Banye na mgbasa na ndụ m",
+    "rejoindre_direct": "Banye na mgbasa na ndụ",
+    "connectez_rejoindre": "Banye iji sonye",
+    "inscrivez_rejoindre": "Debanye aha iji sonye na mgbasa na ndụ",
+    "capacite_atteinte": "Ọ juputala, biko nwaa ọzọ ma emechaa",
+    "direct_pas_ouvert": "Emepebeghị mgbasa na ndụ.",
+    "ouvrir_direct": "Mepee mgbasa na ndụ",
+    "direct_termine": "Mgbasa na ndụ nke ihe omume a agwụla.",
+    "infos_pratiques": "Ozi bara uru",
+    "horaire": "Oge",
+    "format": "Ụdị",
+    "adresse": "Adreesị",
+    "lien_participation": "Njikọ maka isonye",
+    "rediffusion": "Mgbasa ọzọ",
+    "rediffusion_iframe": "Mgbasa ọzọ nke ihe omume ahụ",
+    "voir_rediffusion": "Lelee mgbasa ọzọ",
+    "retour_evenements": "Laghachi na ihe omume",
+    "inscription": "Ndebanye aha",
+    "sur_places": "n'ime oche {n} | n'ime oche {n} | n'ime oche {n}",
+    "inscription_confirmee": "E kwenyela ndebanye aha",
+    "s_inscrire": "Debanye aha maka ihe omume a",
+    "connectez_inscrire": "Banye iji debanye aha.",
+    "au_nom_de": "N'aha {nom}",
+    "nom_propre": "E bipụtara ya n'aha onwe",
+    "og_defaut": "Ihe omume & ọmụmụ ihe n'Afrịka niile | AfricanS",
+    "og_rejoignez": "Sonye na “{titre}” na AfricanS.",
+    "og_rejoignez_lieu": "Sonye na “{titre}” na {lieu} na AfricanS.",
+    "titre_page_defaut": "Ihe omume | AfricanS"
+  },
+  "statuts": {
+    "a_venir": "Na-abịa",
+    "en_cours": "Ọ na-aga n'ihu"
+  },
+  "liste": {
+    "titre_page": "Africalive: Ihe omume & ọmụmụ ihe | AfricanS",
+    "meta_description": "Webinar, ogbako, fọrụm na ọmụmụ ihe nke Afrịka na ndị ya nọ na mba ofesi.",
+    "sous_titre": "Webinar, ogbako, fọrụm na ọmụmụ ihe",
+    "grille": "Grid",
+    "carte": "Maapụ",
+    "erreur_chargement": "Njehie mgbe a na-ebu",
+    "aucun": "A hụghị ihe omume ọ bụla",
+    "aucun_aide": "Nwaa ịgbanwe nhọcha gị, ma ọ bụ tụọ aro ihe omume ọhụrụ.",
+    "nb_evenements": "ihe omume {n} | ihe omume {n} | ihe omume {n}",
+    "legende": {
+      "disponibles": "Ihe omume dịnụ",
+      "selectionne": "Ahọpụtara",
+      "aucun": "Enweghị ihe omume"
+    },
+    "cliquez_territoire": "Pịa mpaghara egosipụtara iji hụ ihe omume ya.",
+    "filtres": "Nhọcha",
+    "annee": "Afọ",
+    "zone": "Mpaghara ụwa"
+  }
+}

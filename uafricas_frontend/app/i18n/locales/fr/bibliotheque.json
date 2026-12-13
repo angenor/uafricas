@@ -1,0 +1,214 @@
+{
+  "accueil": {
+    "titre_page": "Librafrica - AfricanS",
+    "meta_description": "Explorez nos bibliothèques numériques et humaines africaines",
+    "accroche": "Explorez nos bibliothèques numériques et humaines africaines",
+    "explorer": "Explorer →",
+    "numerique": {
+      "alt": "Bibliothèque numérique",
+      "badge": "Numérique",
+      "titre": "Bibliothèque Numérique",
+      "texte": "Accédez à des milliers de livres, articles et documents africains. Votre patrimoine culturel à portée de clic.",
+      "tag_ebooks": "E-books",
+      "tag_documents": "Documents"
+    },
+    "humaine": {
+      "alt": "Bibliothèque humaine",
+      "badge": "Humaine",
+      "titre": "Bibliothèques Humaines",
+      "texte": "Rencontrez des personnes-livres et partagez des histoires vivantes. L'expérience humaine au cœur du savoir.",
+      "tag_temoignages": "Témoignages",
+      "tag_partages": "Partages"
+    },
+    "stats": {
+      "documents": "Documents Disponibles",
+      "personnes_livres": "Personnes-Livres",
+      "territoires": "Territoires Représentés",
+      "contenu": "Contenu Africain"
+    }
+  },
+  "numerique": {
+    "titre_page": "Librafrica : Bibliothèque numérique | AfricanS",
+    "meta_description": "Accédez à des milliers de livres et documents africains.",
+    "sous_titre": "Toute la connaissance sur l'Afrique, à portée de clic",
+    "aide": "C'est quoi Librafrica ?",
+    "deposer": "Déposer un document",
+    "rechercher_sr": "Rechercher un document",
+    "recherche_placeholder": "Titre, auteur, mot-clé…",
+    "cliquer_consulter": "Cliquer pour consulter",
+    "lecture_seule": "Lecture seule",
+    "telechargeable": "Téléchargeable",
+    "aucun_document": "Aucun document trouvé",
+    "aucun_document_aide": "Essayez un autre mot-clé ou un autre type de document.",
+    "contribuer_titre": "Contribuer",
+    "contribuer_texte": "Mémoire, thèse, rapport, étude ou publication : déposez vos travaux pour les rendre accessibles au plus grand nombre.",
+    "erreur_creation": "Erreur lors de la création du document."
+  },
+  "types_document": {
+    "livre": "Livre",
+    "article_revue": "Article de revue",
+    "rapport": "Rapport",
+    "roman": "Roman",
+    "these": "Thèse",
+    "memoire": "Mémoire",
+    "autre": "Autre"
+  },
+  "rapports": {
+    "auteur": "Auteur",
+    "co_auteur": "Co-auteur",
+    "aucun": "Aucun"
+  },
+  "depot": {
+    "titre": "Déposer un document",
+    "sous_titre": "Étape {n} sur {total} : {etape}",
+    "etapes_aria": "Étapes du dépôt",
+    "utilisateur": "Utilisateur",
+    "etapes": {
+      "document": "Le document",
+      "classement": "Le classement",
+      "auteur": "L'auteur"
+    },
+    "champs": {
+      "titre": "Titre du document *",
+      "titre_placeholder": "Saisissez le titre",
+      "description": "Description *",
+      "description_placeholder": "Décrivez le contenu du document",
+      "pdf": "Document PDF *",
+      "televerser": "Cliquez pour téléverser",
+      "couverture": "Image de couverture",
+      "facultative": "Facultative",
+      "type": "Type de document *",
+      "type_choisir": "Sélectionnez un type",
+      "acces": "Accès *",
+      "acces_choisir": "Sélectionnez un type d'accès",
+      "date": "Date de publication *",
+      "auteur": "Informations sur l'auteur *",
+      "auteur_placeholder": "Biographie et informations sur l'auteur",
+      "rapport": "Votre rapport avec le document",
+      "rapport_choisir": "Sélectionnez votre rapport",
+      "consentement": "Moi {nom}, j'accepte la diffusion de cette publication."
+    },
+    "manques": {
+      "titre": "Le titre du document est nécessaire.",
+      "description": "La description est nécessaire.",
+      "pdf": "Le document PDF est nécessaire.",
+      "type": "Choisissez un type de document.",
+      "acces": "Choisissez un type d'accès.",
+      "date": "La date de publication est nécessaire.",
+      "auteur": "Les informations sur l'auteur sont nécessaires.",
+      "consentement": "Vous devez accepter la diffusion de cette publication."
+    },
+    "envoi_en_cours": "Envoi en cours…",
+    "deposer": "Déposer"
+  },
+  "humaine": {
+    "titre_page": "Humantech : Bibliothèques humaines | AfricanS",
+    "meta_description": "Découvrez les personnes-livres et partagez des histoires vivantes.",
+    "sous_titre": "Rencontrer celles et ceux qui portent la mémoire du continent",
+    "aide": "C'est quoi Humantech ?",
+    "devenir": "Devenir bibliothèque humaine",
+    "statut": {
+      "en_attente_titre": "Votre demande est en cours d'examen",
+      "en_attente_texte": "Soumise le {date}, un administrateur la traitera prochainement.",
+      "valide_titre": "Vous êtes une bibliothèque humaine",
+      "valide_texte": "Votre inscription a été validée. Votre profil est visible dans la liste ci-dessous.",
+      "rejete_titre": "Votre demande n'a pas été retenue",
+      "rejete_texte": "Vous pouvez soumettre une nouvelle candidature."
+    },
+    "rechercher_sr": "Rechercher une personne ressource",
+    "recherche_placeholder": "Nom, spécialité, mot-clé…",
+    "voir_profil": "Voir le profil",
+    "aucune": "Aucune bibliothèque humaine trouvée",
+    "aucune_aide": "Essayez un autre mot-clé ou une autre spécialité.",
+    "transmettre_titre": "Transmettre",
+    "transmettre_texte": "Aîné, griot, expert, témoin de l'histoire : présentez ce que vous souhaitez transmettre et rejoignez le répertoire des personnes ressources.",
+    "inscription": {
+      "sous_titre": "Votre candidature sera examinée par un administrateur.",
+      "connexion": "Connectez-vous pour proposer votre candidature.",
+      "fonction": "Fonction / Métier",
+      "fonction_placeholder": "Ex. : griot et conteur, anthropologue, professeur…",
+      "territoire": "Territoire d'origine",
+      "territoire_choisir": "Sélectionner un territoire",
+      "biographie": "Biographie",
+      "biographie_placeholder": "Décrivez votre parcours, vos connaissances et ce que vous souhaitez partager…",
+      "biographie_aide": "{n} / {min} caractères minimum",
+      "specialites": "Spécialités",
+      "en_cours": "Inscription en cours…",
+      "valider": "Valider mon inscription",
+      "erreur": "Erreur lors de l'inscription."
+    }
+  },
+  "interactions": {
+    "ne_pas_aimer": "Je n'aime pas",
+    "recommander": "Recommander",
+    "recommande": "Recommandé",
+    "connexion": "Connectez-vous pour aimer, commenter ou recommander cette bibliothèque humaine.",
+    "recommandations": "Recommandations ({n})",
+    "commentaires": "Commentaires ({n})",
+    "commentaire_placeholder": "Partagez votre expérience avec cette bibliothèque humaine…",
+    "aucun_commentaire": "Aucun commentaire pour le moment.",
+    "recommander_nom": "Recommander {nom}",
+    "temoignage_aide": "Ajoutez un témoignage (facultatif) pour appuyer votre recommandation.",
+    "temoignage_placeholder": "Ex. : Une rencontre marquante, des conseils précieux…"
+  },
+  "decouverte": {
+    "ce_que_vous_pouvez": "Ce que vous pouvez y faire",
+    "outils_titre": "Les outils à votre disposition",
+    "objectif_titre": "Notre objectif",
+    "compris": "J'ai compris",
+    "humantech": {
+      "intro": "En Afrique, on dit qu'un vieillard qui meurt est une bibliothèque qui brûle. {marque} relie celles et ceux qui détiennent un savoir : aînés, griots, experts, témoins de l'histoire, à celles et ceux qui veulent apprendre. Ici, on ne prête pas des livres : on {ecoute}, on recueille leurs expériences de vie et on garde vivante la mémoire du continent et de ses diasporas.",
+      "ecoute": "écoute des personnes",
+      "objectif": "Préserver le patrimoine immatériel vivant de l'Afrique, transmettre directement les savoirs et les expériences, et donner toute leur place à celles et ceux qui portent ces mémoires.",
+      "fonctionnalites": {
+        "devenir_titre": "Devenir bibliothèque humaine",
+        "devenir_texte": "Créez votre profil et présentez les domaines et expériences que vous souhaitez transmettre.",
+        "profils_titre": "Consulter les profils",
+        "profils_texte": "Parcourez les biographies, les spécialités et les domaines de nos personnes ressources.",
+        "rechercher_titre": "Rechercher une personne ressource",
+        "rechercher_texte": "Trouvez la bonne personne grâce à la recherche et aux filtres par spécialité.",
+        "reagir_titre": "Réagir & recommander",
+        "reagir_texte": "Aimez, commentez et recommandez les personnes ressources dont le savoir vous a marqué."
+      },
+      "outils": {
+        "repertoire": "Répertoire de personnes ressources",
+        "recherche": "Recherche par spécialité",
+        "reactions": "Réactions & recommandations"
+      }
+    },
+    "librafrica": {
+      "intro": "{marque} rassemble les travaux qui font avancer la connaissance sur l'Afrique : mémoires, thèses, études, rapports et publications. L'idée est simple : rendre ces ressources {faciles}, pour que la recherche africaine et sur l'Afrique profite au plus grand nombre.",
+      "faciles": "faciles à trouver, à lire et à télécharger",
+      "objectif": "Élargir l'accès à la connaissance, valoriser la recherche africaine et sur l'Afrique, et faire circuler largement les savoirs stratégiques et les travaux de référence.",
+      "fonctionnalites": {
+        "publier_titre": "Publier vos travaux",
+        "publier_texte": "Déposez mémoires, thèses, rapports, études et articles avec les informations sur l'auteur.",
+        "lire_titre": "Lire en ligne",
+        "lire_texte": "Consultez les documents directement depuis votre navigateur, sans rien installer.",
+        "rechercher_titre": "Rechercher facilement",
+        "rechercher_texte": "Retrouvez la bonne ressource grâce à la recherche par titre et au filtre par type de document.",
+        "telecharger_titre": "Télécharger",
+        "telecharger_texte": "Récupérez les fichiers lorsque l'auteur l'autorise."
+      },
+      "outils": {
+        "bibliotheque": "Bibliothèque numérique",
+        "moteur": "Moteur de recherche",
+        "lecture": "Lecture en ligne",
+        "telechargement": "Téléchargement sécurisé",
+        "gestion": "Gestion documentaire"
+      }
+    }
+  },
+  "erreurs": {
+    "reseau": "Erreur réseau",
+    "chargement_livres": "Erreur lors du chargement des livres",
+    "livre_introuvable": "Livre non trouvé",
+    "creation_livre": "Erreur lors de la création du livre",
+    "chargement_biblios": "Erreur lors du chargement des bibliothèques humaines",
+    "biblio_introuvable": "Bibliothèque humaine non trouvée",
+    "inscription": "Erreur lors de l'inscription",
+    "authentification": "Authentification requise",
+    "chargement_specialites": "Erreur lors du chargement des spécialités",
+    "generique": "Erreur"
+  }
+}

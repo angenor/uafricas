@@ -17,7 +17,7 @@
       <div class="min-w-0">
         <p class="flex items-center gap-1.5 text-[12px] font-bold tracking-[0.12em] uppercase opacity-90">
           <font-awesome-icon :icon="jour ? 'fa-solid fa-bolt' : 'fa-solid fa-calendar-days'" />
-          {{ jour ? 'Défi du jour' : 'Défi de la semaine' }}
+          {{ jour ? t('jeu.defi.du_jour') : t('jeu.defi.de_la_semaine') }}
         </p>
         <h3 class="mt-1 text-[22px]/[1.1] font-bold text-balance">
           {{ defi.titre || (jour ? 'La série du jour' : 'Le grand défi de la semaine') }}
@@ -52,7 +52,7 @@
         <li class="rounded-full bg-white/15 px-2.5 py-1">
           <font-awesome-icon icon="fa-solid fa-star" class="text-af-or" /> {{ bonnes }} / {{ defi.nombre_epreuves }} bonnes
         </li>
-        <li class="rounded-full bg-white/15 px-2.5 py-1">+{{ defi.ma_partie?.score_gagne ?? 0 }} de score</li>
+        <li class="rounded-full bg-white/15 px-2.5 py-1">+{{ formaterNombre(defi.ma_partie?.score_gagne ?? 0) }} de score</li>
       </template>
       <template v-else>
         <li class="rounded-full bg-white/15 px-2.5 py-1">
@@ -89,14 +89,14 @@
         @click="$emit('jouer', defi)"
       >
         <font-awesome-icon icon="fa-solid fa-play" />
-        {{ etat === 'en_cours' ? 'Reprendre' : 'Relever le défi' }}
+        {{ etat === 'en_cours' ? t('jeu.carte_defi.reprendre') : t('jeu.carte_defi.relever') }}
       </button>
     </div>
   </article>
 </template>
 
 <script setup lang="ts">
-import { dureeRestante, type DefiAPI } from '~/composables/useJeu'
+import { useDureeRestante, type DefiAPI } from '~/composables/useJeu'
 
 const props = defineProps<{
   defi: DefiAPI
@@ -108,6 +108,10 @@ const props = defineProps<{
 }>()
 
 defineEmits<{ jouer: [defi: DefiAPI] }>()
+
+const { t } = useI18n()
+const { formaterNombre } = useFormatLocale()
+const dureeRestante = useDureeRestante()
 
 const jour = computed(() => props.defi.periodicite === 'jour')
 const serie = computed(() => props.serie ?? 0)

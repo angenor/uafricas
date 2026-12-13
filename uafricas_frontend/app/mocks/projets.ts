@@ -427,28 +427,6 @@ export const getStatutInfo = (statut: StatutProjet): { label: string; color: str
   return statutsLabels[statut] || { label: statut, color: 'bg-gray-100 text-gray-800' }
 }
 
-export const formatCurrency = (amount: number, devise: DeviseProjet = 'XOF'): string => {
-  const symbols: Record<DeviseProjet, string> = {
-    XOF: 'FCFA',
-    XAF: 'FCFA',
-    EUR: '€',
-    USD: '$',
-  }
-
-  return new Intl.NumberFormat('fr-FR', {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(amount) + ' ' + symbols[devise]
-}
-
-export const formatDate = (date: Date): string => {
-  return new Intl.DateTimeFormat('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(date)
-}
-
 export const getInitiales = (nom?: string, prenom?: string): string => {
   const n = nom?.charAt(0).toUpperCase() || ''
   const p = prenom?.charAt(0).toUpperCase() || ''

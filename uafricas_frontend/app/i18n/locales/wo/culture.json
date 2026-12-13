@@ -1,0 +1,43 @@
+{
+  "page": {
+    "titre_page": "Africa-culture | AfricanS",
+    "meta_description": "Gisal alalu aada Afrig ak cëslaay yi diaspora bi am",
+    "sous_titre": "Alalu aada Afrig",
+    "aide": "Lan mooy Africa-culture ?",
+    "accroche": "Ñeenti bunt ngir dugg ci aada yi kontinaa bi am"
+  },
+  "cartes": {
+    "promotion": {
+      "titre": "Yëkkati Jikko Afrig",
+      "description": "Yëkkati ndono aada Afrig ak ñu juddoo Afrig"
+    },
+    "expertise": {
+      "titre": "Xam-xamu Diaspora bi",
+      "description": "Wone mën-mën ak xareñ yi diaspora Afrig am"
+    },
+    "opportunites": {
+      "titre": "Cëslaay yi ci Afrig",
+      "description": "Xët yu leeral bu baax cëslaay yi ci Afrig"
+    },
+    "sabbatiques": {
+      "titre": "Weccante Sabbatique",
+      "description": "Porogaraamu weccante mën-mën ak tàggat gu dul dakk"
+    }
+  },
+  "decouverte": {
+    "sous_titre": "Pont ci diggante aada Afrig ak diaspora bi",
+    "intro": "Aada Afrig ak yu ñi juddoo Afrig am nañu alal ju réy, waaye yàqu nañu te feeñuñu bu baax. {marque} ab bërëb la ci internet buy boole mbooloo aada yi ci kontinaa bi, ñi juddoo Afrig ak diaspora bi ngir {mission}.",
+    "intro_mission": "yëkkati, jàngale ak waxtaanale sunu aada yi",
+    "ce_que_vous_pouvez": "Li nga fa mën a def",
+    "valeurs_titre": "Yëkkati jikko yi",
+    "valeurs_texte": "Gisal ndono aada Afrig ak ñi juddoo Afrig, li ñuy laal ak li ñu dul laal, ak ndaje yi, kër aada yi ak njaay yi koy dundal.",
+    "expertise_titre": "Xam-xamu diaspora bi",
+    "expertise_texte": "Xoolal mën-mën ak xareñ yi diaspora Afrig am te xam boroom xam-xam yi.",
+    "opportunites_titre": "Cëslaay yi ci Afrig",
+    "opportunites_texte": "Jàngal xët yu leeral bu baax cëslaay yi, wàll ak wàll, réew ak réew.",
+    "echanges_titre": "Weccante Sabbafrica",
+    "echanges_texte": "Digalal walla gisal weccante mën-mën ak tàggat ci diggante diaspora bi ak kurél yi ci Afrig.",
+    "objectif_titre": "Sunu jubluwaay",
+    "objectif_texte": "Dëgëral bopp-boppu Afrig ak ñi juddoo Afrig, te dundal waxtaan ci diggante aada yi ak déggoo ci sunu mbooloo yi."
+  }
+}

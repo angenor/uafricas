@@ -1,0 +1,160 @@
+{
+  "fil": { "mon_compte": "A minha conta" },
+  "navigation": { "titre": "A minha conta", "aria": "Páginas da minha conta" },
+  "profil": {
+    "titre_page": "O meu perfil - AfricanS",
+    "voir_profil_public": "Ver o meu perfil público",
+    "changer_photo": "Alterar a minha foto",
+    "changer_photo_profil": "Alterar a minha foto de perfil",
+    "membre_depuis": "Membro desde {date}",
+    "gerer_supports": "Gerir os meus meios de comunicação ({n})",
+    "proposer": "Propor",
+    "informations": { "titre": "Informações pessoais" },
+    "localisation": { "titre": "Localização e preferências" },
+    "champs": {
+      "prenom": "Nome próprio",
+      "nom": "Apelido",
+      "email": "E-mail",
+      "telephone": "Telefone",
+      "genre": "Género",
+      "date_naissance": "Data de nascimento",
+      "fonction": "Função",
+      "biographie": "Biografia",
+      "ville": "Cidade",
+      "localite": "Localidade / Bairro",
+      "langue_preferee": "Língua preferida"
+    },
+    "placeholders": {
+      "fonction": "Ex.: Programador, Professor…",
+      "biographie": "Fale de si…",
+      "ville": "Ex.: Abidjan, Dacar…",
+      "localite": "Ex.: Cocody, Plateau…"
+    },
+    "genres": { "homme": "Homem", "femme": "Mulher", "non_precise": "Não indicado" },
+    "langues": { "fr": "Francês", "en": "Inglês", "pt": "Português", "ar": "Árabe", "sw": "Suaíli" },
+    "etats": { "actif": "Ativo", "bloque": "Bloqueado" },
+    "africonnect": {
+      "trouvable": "Perfil encontrável",
+      "visible": "O seu perfil está visível para o matching",
+      "masque": "O seu perfil está oculto",
+      "actif": "Ativo",
+      "inactif": "Inativo",
+      "parcours": "O meu percurso",
+      "entrees": "nenhuma entrada de percurso | {n} entrada de percurso | {n} entradas de percurso",
+      "gerer": "Gerir no Africonnect"
+    },
+    "securite": {
+      "titre": "Segurança da conta",
+      "informations": "Informações da conta",
+      "email_verifie": "E-mail verificado",
+      "date_inscription": "Data de registo",
+      "derniere_connexion": "Última sessão",
+      "jamais": "Nunca",
+      "etat_compte": "Estado da conta",
+      "changer_mdp": "Alterar a palavra-passe",
+      "mdp_actuel": "Palavra-passe atual",
+      "mdp_nouveau": "Nova palavra-passe",
+      "mdp_confirmer": "Confirmar a palavra-passe"
+    },
+    "demandes": {
+      "soumettre": "Submeter um pedido",
+      "soumettre_nouvelle": "Submeter um novo pedido",
+      "en_attente": "A aguardar validação",
+      "validee": "Pedido validado",
+      "rejetee": "Pedido rejeitado",
+      "refusee": "Pedido recusado",
+      "soumis_le": "Submetido em {date}",
+      "motif_rejet": "Motivo da rejeição",
+      "motif_refus": "Motivo da recusa"
+    },
+    "bibliotheque": {
+      "titre": "Biblioteca Humana",
+      "aucune": "Ainda não submeteu nenhum pedido para integrar a Biblioteca Humana.",
+      "fonction_declaree": "Função declarada",
+      "specialites": "Especialidades"
+    },
+    "expertise": {
+      "titre": "A minha especialidade",
+      "aucune": "Ainda não submeteu nenhum pedido para se tornar especialista.",
+      "apporter": "Contribuir com a minha especialidade",
+      "voir_fiche": "Ver a minha ficha de especialista",
+      "domaine": "Área",
+      "annees_experience": "Anos de experiência"
+    },
+    "echanges": {
+      "titre": "Os meus projetos de intercâmbio",
+      "intro": "Gira as candidaturas recebidas e selecione o candidato final para cada projeto."
+    },
+    "evenements": {
+      "titre": "Os meus eventos",
+      "intro": "Gira os seus eventos: edite, elimine, consulte os inscritos e inicie as suas transmissões em direto."
+    },
+    "supports": {
+      "titre": "Os meus meios de comunicação",
+      "invitations": "Convites",
+      "intro": "Os canais e rádios que detém: construa a sua grelha de programação, decida sobre as ideias e pedidos de animação recebidos e gira a sua equipa."
+    },
+    "menu": {
+      "aria": "Secções da minha conta",
+      "groupes": { "compte": "A minha conta", "demandes": "Os meus pedidos", "anime": "O que animo" },
+      "informations": "Informações",
+      "localisation": "Localização",
+      "securite": "Segurança",
+      "bibliotheque": "Biblioteca",
+      "expertise": "Especialidade",
+      "africonnect": "Africonnect",
+      "mes_supports": "Os meus meios de comunicação",
+      "mes_evenements": "Os meus eventos",
+      "mes_echanges": "Os meus intercâmbios",
+      "mes_points": "Os meus pontos"
+    }
+  },
+  "contributions": {
+    "titre_page": "As minhas contribuições | AfricanS",
+    "titre": "As minhas contribuições",
+    "sous_titre": "Acompanhe o estado das suas propostas nas fichas de território Afripulse",
+    "voir_territoires": "Ver os territórios",
+    "decouvrir_territoires": "Descobrir os territórios",
+    "decompte": "{n} contribuição | {n} contribuição | {n} contribuições",
+    "decompte_filtre": "{n} contribuição (filtrada) | {n} contribuição (filtrada) | {n} contribuições (filtradas)",
+    "vide": "Nenhuma contribuição de momento",
+    "vide_filtre": "Nenhuma contribuição corresponde",
+    "vide_aide": "Enriqueça uma ficha de território: receita, local, personalidade, saber prático…",
+    "soumise_le": "Submetida em {date}",
+    "traitee_le": "Tratada em {date}",
+    "motif": "Motivo:",
+    "filtres": "Filtros",
+    "etat": "Estado",
+    "type": "Tipo",
+    "tous_etats": "Todos os estados",
+    "tous_types": "Todos os tipos",
+    "comment_titre": "Como funciona",
+    "comment_texte": "Cada proposta é examinada por um administrador antes da publicação. Uma contribuição {obsolete} foi ultrapassada por outra alteração do mesmo elemento: proponha-a novamente a partir da ficha.",
+    "comment_obsolete": "obsoleta",
+    "etats": {
+      "approuvee": "Aprovada",
+      "refusee": "Recusada",
+      "obsolete": "Obsoleta",
+      "obsolete_retiree": "Obsoleta / retirada"
+    },
+    "types_objet": {
+      "fiche_pays": "Nova ficha de território",
+      "site_touristique": "Local turístico",
+      "secteur_developpement": "Setor de oportunidade",
+      "personnalite_connue": "Personalidade conhecida",
+      "savoir_pratique": "Saber prático",
+      "recommandation_visiteur": "Recomendação",
+      "photo_visiteur": "Foto",
+      "recette_culinaire": "Receita culinária"
+    },
+    "types_contribution": { "ajout": "Adição", "modification": "Alteração", "suppression": "Eliminação" }
+  },
+  "recommandations": {
+    "titre_page": "Recomendações de acompanhante | AfricanS",
+    "fil": "Recomendações",
+    "titre": "As minhas recomendações de acompanhante",
+    "intro": "Foi recomendado(a) para acompanhar algumas salas Afrolang. Aceite ou recuse cada proposta.",
+    "vide": "Nenhuma recomendação a apresentar.",
+    "filtres": { "acceptees": "Aceites", "refusees": "Recusadas", "retirees": "Retiradas" }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "hero": {
+    "badge": "Ku zuba jari a makomar Afirka",
+    "titre": "Ayyukan Ci gaba",
+    "sous_titre": "Ku gano ayyuka na zamani, ku kuma ba da gudummawa ga ci gaba mai ɗorewa na nahiyar Afirka"
+  },
+  "carte": {
+    "debut": "Farawa: {date}",
+    "non_specifie": "Ba a fayyace ba"
+  },
+  "statuts": {
+    "valide": "An amince",
+    "en_cours": "Ana ci gaba",
+    "termine": "An gama",
+    "soumis": "An gabatar",
+    "brouillon": "Daftari",
+    "rejete": "An ƙi"
+  },
+  "devises": {
+    "xof": "XOF (FCFA Yamma)",
+    "xaf": "XAF (FCFA Tsakiya)",
+    "eur": "EUR (€)",
+    "usd": "USD ({'$'})"
+  },
+  "filtres": {
+    "titre": "Matatu",
+    "appliquer": "Aiwatar da matatun",
+    "reinitialiser_filtres": "Sake saita matatun",
+    "budget_max": "Mafi girman kasafi",
+    "duree": "Tsawon aikin",
+    "trier_par": "Jera bisa",
+    "tous_territoires": "Duk yankuna",
+    "budgets": {
+      "tous": "Duk kasafi",
+      "moins_1m": "Ƙasa da miliyan 1 XOF",
+      "moins_5m": "Ƙasa da miliyan 5 XOF",
+      "moins_10m": "Ƙasa da miliyan 10 XOF",
+      "moins_50m": "Ƙasa da miliyan 50 XOF",
+      "moins_100m": "Ƙasa da miliyan 100 XOF"
+    },
+    "durees": {
+      "toutes": "Duk tsawon lokaci",
+      "court": "Gajeren lokaci (< watanni 6)",
+      "moyen": "Matsakaicin lokaci (watanni 6-24)",
+      "long": "Dogon lokaci (> watanni 24)"
+    },
+    "tri": {
+      "recent": "Mafi sabo",
+      "titre": "Bisa haruffa (A-Z)",
+      "cout_asc": "Kasafi daga ƙarami",
+      "cout_desc": "Kasafi daga babba"
+    }
+  },
+  "statistiques": {
+    "titre": "Ƙididdiga",
+    "total_projets": "Jimillar ayyuka",
+    "resultats_filtres": "Sakamakon da aka tace",
+    "resultats": "Sakamako",
+    "projets": "Ayyuka",
+    "projets_au_total": "Jimillar ayyuka",
+    "projets_valides": "Ayyukan da aka amince",
+    "valides": "An amince",
+    "en_cours": "Ana ci gaba",
+    "termines": "An gama"
+  },
+  "recherche": {
+    "libelle": "Bincika aiki",
+    "placeholder": "Take, mai aiki, kalma…",
+    "placeholder_court": "Bincika aiki..."
+  },
+  "pagination": {
+    "precedente": "Shafin baya",
+    "suivante": "Shafi na gaba"
+  },
+  "financer": {
+    "titre": "Ɗauki nauyin aiki",
+    "meta_titre": "Ɗauki nauyin aiki | AfricanS",
+    "meta_description": "Ku gano ayyukan ci gaba na zamani a Afirka, ku kuma ba da gudummawa wajen ɗaukar nauyinsu.",
+    "compteur": "aiki {n} | aiki {n} | ayyuka {n}",
+    "soumettre_mon_projet": "Gabatar da aikina",
+    "vide_filtre_titre": "Babu aikin da ya dace da sharuɗɗanku",
+    "vide_titre": "Babu aikin da aka wallafa a yanzu",
+    "vide_filtre_texte": "Ku gwada canza sharuɗɗan bincikenku ko ku duba wasu matatu.",
+    "vide_texte": "Ku zama na farko da zai gabatar da nasa.",
+    "rail_titre": "Kuna da wani aiki?",
+    "rail_texte": "Ku gabatar da shi, ku sami tallafin al'ummarmu ta masu zuba jari da abokan hulɗa na Afirka."
+  },
+  "soumettre": {
+    "titre": "Gabatar da aiki",
+    "sous_titre": "Ku gabatar da aikin ci gabanku, ku sami tallafin al'ummarmu ta masu zuba jari da abokan hulɗa na Afirka",
+    "meta_titre": "Gabatar da aiki | AfricanS",
+    "meta_description": "Ku gabatar da aikin ci gaban Afirka naku, ku sami tallafin al'ummarmu.",
+    "etape_sur": "Mataki {n} cikin {total}",
+    "etapes_aria": "Matakan fom ɗin",
+    "etapes": {
+      "projet": {
+        "titre": "Aikin",
+        "resume": "Take, bayani, manufofi, hoto"
+      },
+      "porteur": {
+        "titre": "Mai aikin",
+        "resume": "Ƙungiya, wuri, tuntuɓa"
+      },
+      "budget": {
+        "titre": "Kasafi da jadawali",
+        "resume": "Kuɗi, kuɗin ƙasa, tsawon lokaci, kwanan wata"
+      },
+      "detail": {
+        "titre": "Cikakken bayani",
+        "resume": "Sakamako, ayyuka, haɗari"
+      }
+    },
+    "succes_titre": "An gabatar da aikin",
+    "succes_texte": "Tawagarmu za ta duba shi kafin a wallafa. Za a sanar da ku shawarar da aka yanke.",
+    "voir_projets": "Duba ayyukan",
+    "soumettre_autre": "Gabatar da wani aiki",
+    "brouillon_retrouve": "An sami abin da kuka rubuta a baya. Amma sai ku sake zaɓar hoton bango.",
+    "repartir_zero": "Fara daga farko",
+    "masquer_message": "Ɓoye wannan saƙo",
+    "etape_projet_aide": "Filaye uku na wannan mataki su kaɗai ne tilas. Sauran duka za a iya cike su daga baya.",
+    "etape_porteur_aide": "Wa ke da aikin, a ina, kuma yaya za a tuntuɓe ku.",
+    "etape_budget_aide": "Nawa aikin zai ci, kuma yaushe zai gudana.",
+    "etape_detail_aide": "Abin da kuke tsammani daga gare shi, yadda kuke shirin cimma shi, da abin da zai iya hana shi.",
+    "champs": {
+      "titre": "Taken aikin *",
+      "titre_placeholder": "Misali: gina cibiyar horo ta fasahar zamani",
+      "description": "Bayanin aikin *",
+      "description_placeholder": "Mahalli, buƙatun da aka gano, hanyar da aka gabatar…",
+      "objectifs": "Manufofin aikin *",
+      "objectif_n": "Manufa {n}",
+      "retirer_objectif": "Cire manufa {n}",
+      "ajouter_objectif": "Ƙara manufa",
+      "couverture": "Hoton bango",
+      "couverture_apercu": "Hangen hoton bango",
+      "retirer_image": "Cire hoton",
+      "couverture_taille": "Mafi yawa 5 MB.",
+      "nom_organisation": "Sunan ƙungiyar",
+      "nom_organisation_placeholder": "Misali: ONG Ci gaba Mai Ɗorewa Afirka",
+      "description_organisation": "Bayanin ƙungiyar",
+      "description_organisation_placeholder": "Ku gabatar da ƙungiyarku a taƙaice…",
+      "site_web": "Shafin intanet",
+      "choisir_territoire": "Zaɓi yanki",
+      "ville": "Birni",
+      "ville_placeholder": "Misali: Dakar",
+      "courriel": "Imel na tuntuɓa",
+      "courriel_placeholder": "contact{'@'}exemple.org",
+      "telephone": "Waya",
+      "cout_total": "Kiyasin jimillar kuɗi",
+      "cout_total_placeholder": "Misali: 5000000",
+      "devise": "Kuɗin ƙasa",
+      "choisir_duree": "Zaɓi tsawon lokaci",
+      "date_debut": "Kwanan watan farawa da ake so",
+      "resultats": "Sakamakon da ake tsammani",
+      "resultats_placeholder": "Wane sauyi na zahiri wannan aiki zai kawo?",
+      "activites": "Ayyukan da aka tsara",
+      "activites_placeholder": "Manyan ayyukan da aka shirya.",
+      "echeanciers": "Jadawalai",
+      "echeanciers_placeholder": "Matakai masu muhimmanci da kwanakinsu.",
+      "autonomisation": "Gudummawa ga dogaro da kai",
+      "autonomisation_placeholder": "Ta yaya aikin zai sa waɗanda za su amfana su dogara da kansu?",
+      "risques": "Wahalhalu da haɗari",
+      "risques_placeholder": "Abin da zai iya kawo cikas ga aikin, da yadda kuke shirin fuskantarsa."
+    },
+    "duree_mois": "wata {n} | watanni {n}",
+    "duree_mois_5ans": "watanni {n} (shekara 5)",
+    "soumettre_maintenant": "Gabatar yanzu",
+    "soumission_en_cours": "Ana gabatarwa…",
+    "soumettre_projet": "Gabatar da aikin",
+    "progression": "Ci gaba",
+    "bon_a_savoir": {
+      "titre": "Abin da ya kamata ku sani",
+      "exiges": "Take, bayani da manufa ɗaya kaɗai ne tilas. Kuna iya aikawa da zarar an cike su.",
+      "examen": "Tawagar za ta duba aikinku kafin a wallafa shi.",
+      "brouillon": "Ana adana abin da kuka rubuta a wannan na'ura idan kun bar shafin. Banda hoton bango."
+    },
+    "erreurs": {
+      "image_trop_lourde": "Kada hoton ya wuce 5 MB.",
+      "soumission_projet": "An sami kuskure wajen gabatar da aikin.",
+      "soumission": "An sami kuskure wajen gabatarwa."
+    }
+  },
+  "partenaire": {
+    "meta_titre": "Zama Abokin Hulɗa - AfricanS",
+    "meta_description": "Ku zama abokin hulɗar AfricanS, ku kuma ba da gudummawa ga ci gaba mai ɗorewa na nahiyar Afirka.",
+    "hero": {
+      "badge": "Ku shiga cibiyar sadarwarmu",
+      "titre": "Zama Abokin Hulɗa",
+      "sous_titre": "Ku shiga cibiyar sadarwar AfricanS, ku ba da gudummawa ga ci gaba mai ɗorewa na nahiyar Afirka ta hanyar zama abokin hulɗar dandalinmu."
+    },
+    "form": {
+      "titre": "Buƙatar haɗin gwiwa",
+      "intro": "Ku cike wannan fom don gabatar da buƙatar haɗin gwiwarku da AfricanS.",
+      "champs_obligatoires": "Filayen da ke da {etoile} tilas ne.",
+      "succes": "An gabatar da buƙatar haɗin gwiwarku cikin nasara! Tawagarmu za ta duba ta.",
+      "type_partenariat": "Nau'in haɗin gwiwa",
+      "motivation": "Dalili / Bayanin haɗin gwiwa",
+      "motivation_placeholder": "Ku bayyana dalilinku da abin da kuke son bayarwa a matsayin abokin hulɗa...",
+      "infos_organisation": "Bayanan ƙungiyar",
+      "nom_organisation": "Sunan ƙungiyar",
+      "type_organisation": "Nau'in ƙungiya",
+      "choisir_type": "Zaɓi nau'i",
+      "description_organisation_placeholder": "Ku gabatar da ƙungiyarku a taƙaice, ayyukanta da nasarorinta...",
+      "numero_registre": "Lambar rajistar kasuwanci",
+      "localisation": "Wuri",
+      "ville_placeholder": "Misali: Abidjan",
+      "adresse": "Cikakken adireshi",
+      "adresse_placeholder": "Misali: Plateau, Rue du Commerce, Gidan Alpha, bene na 3",
+      "email": "Imel na ƙungiyar",
+      "documents": "Takardu",
+      "logo": "Tambarin ƙungiyar (mafi yawa 5 MB)",
+      "logo_apercu": "Hangen tambarin",
+      "retirer_logo": "Cire tambarin",
+      "document_legal": "Takardar shari'a: PDF (mafi yawa 10 MB)",
+      "retirer_document": "Cire takardar",
+      "soumettre": "Gabatar da buƙatar",
+      "numero_registre_placeholder": "Misali: RCCM-CI-ABJ-2024-B-12345"
+    },
+    "types_partenariat": {
+      "sponsor": {
+        "label": "Mai ɗaukar nauyi",
+        "description": "Tallafin kuɗi ga shirye-shirye da ayyukan dandalin"
+      },
+      "contributeur": {
+        "label": "Mai ba da gudummawa",
+        "description": "Gudummawa ta kayayyaki, ƙwarewa ko ayyuka"
+      },
+      "associe": {
+        "label": "Abokin tarayya",
+        "description": "Haɗin gwiwa na dabaru kan ayyuka na bai ɗaya"
+      }
+    },
+    "types_organisation": {
+      "ong": "ONG",
+      "entreprise": "Kamfani",
+      "association": "Ƙungiya",
+      "cooperative": "Ƙungiyar haɗin gwiwa"
+    },
+    "erreurs": {
+      "logo_trop_lourd": "Kada tambarin ya wuce 5 MB.",
+      "document_trop_lourd": "Kada takardar ta wuce 10 MB.",
+      "soumission_demande": "An sami kuskure wajen gabatar da buƙatarku."
+    }
+  },
+  "gouvernance": {
+    "categories_probleme": {
+      "corruption": "Cin hanci",
+      "service_public_defaillant": "Raunin ayyukan gwamnati",
+      "infrastructure_degradee": "Lalacewar ababen more rayuwa",
+      "acces_services_limite": "Ƙarancin samun ayyuka",
+      "insalubrite": "Ƙazanta",
+      "probleme_securite": "Tsaro",
+      "autre": "Wani"
+    },
+    "categories_proposition": {
+      "amelioration_gouvernance": "Shugabanci",
+      "education_formation": "Ilimi",
+      "sante_publique": "Lafiya",
+      "emploi_jeunes": "Ayyukan matasa",
+      "environnement": "Muhalli",
+      "transport": "Sufuri",
+      "union_africains": "Haɗin kan 'yan Afirka",
+      "infrastructures": "Ababen more rayuwa",
+      "retour_cerveaux": "Dawowar masana",
+      "union_diaspora": "Haɗin kan 'yan ƙasashen waje",
+      "lutte_corruption": "Yaƙi da cin hanci",
+      "urbanisation_durable": "Raya birane mai ɗorewa",
+      "acces_energie": "Samun makamashi",
+      "autre": "Wani"
+    }
+  }
+}

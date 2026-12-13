@@ -13,7 +13,7 @@
         :class="badge.classes"
       >
         <font-awesome-icon :icon="badge.icone" />
-        {{ badge.label }}
+        {{ $t(badge.label) }}
       </span>
     </header>
 
@@ -28,7 +28,7 @@
         class="inline-flex items-center gap-1 rounded-full bg-af-fond px-2 py-0.5 text-[11px] text-af-corps"
       >
         <span v-if="pays.code_iso2">{{ drapeauEmoji(pays.code_iso2) }}</span>
-        {{ pays.nom }}
+        {{ nomTerritoire(pays.nom, pays.code_iso2) }}
       </span>
     </div>
 
@@ -39,14 +39,14 @@
         ? 'border-af-live/30 bg-af-live/5 text-af-live'
         : 'border-af-vert/30 bg-af-vert/5 text-af-vert'"
     >
-      <p class="mb-0.5 font-bold">Commentaire de l'administrateur</p>
+      <p class="mb-0.5 font-bold">{{ $t('afrolang.proposition_carte.commentaire_admin') }}</p>
       <p>{{ proposition.commentaire_decision }}</p>
     </div>
 
     <footer class="mt-4 flex flex-wrap items-center justify-between gap-3">
       <p class="text-[11px] text-af-atone">
-        Soumise le {{ formatDate(proposition.created_at) }}
-        <span v-if="proposition.decide_at">· Décidée le {{ formatDate(proposition.decide_at) }}</span>
+        {{ $t('afrolang.proposition_carte.soumise_le', { date: formaterDate(proposition.created_at) }) }}
+        <span v-if="proposition.decide_at">· {{ $t('afrolang.proposition_carte.decidee_le', { date: formaterDate(proposition.decide_at) }) }}</span>
       </p>
       <button
         v-if="proposition.statut === 'en_attente'"
@@ -59,7 +59,7 @@
           :icon="enRetrait ? 'fa-solid fa-spinner' : 'fa-solid fa-rotate-left'"
           :class="enRetrait && 'animate-spin'"
         />
-        {{ enRetrait ? 'Retrait…' : 'Retirer' }}
+        {{ enRetrait ? $t('afrolang.proposition_carte.retrait_en_cours') : $t('commun.actions.retirer') }}
       </button>
     </footer>
   </article>
@@ -78,6 +78,8 @@ const emit = defineEmits<{
 }>()
 
 const { retirerProposition } = useAfrolang()
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
 const enRetrait = ref(false)
 
 const badge = computed(() => badgePourStatut(props.proposition.statut))
@@ -85,19 +87,17 @@ const badge = computed(() => badgePourStatut(props.proposition.statut))
 function badgePourStatut(statut: StatutProposition) {
   switch (statut) {
     case 'en_attente':
-      return { label: 'En attente', icone: 'fa-solid fa-clock', classes: 'border-af-chocolat/30 bg-af-chocolat/5 text-af-chocolat' }
+      return { label: 'commun.etats.en_attente', icone: 'fa-solid fa-clock', classes: 'border-af-chocolat/30 bg-af-chocolat/5 text-af-chocolat' }
     case 'validee':
-      return { label: 'Validée', icone: 'fa-solid fa-circle-check', classes: 'border-af-vert/30 bg-af-vert/5 text-af-vert' }
+      return { label: 'afrolang.proposition_carte.statuts.validee', icone: 'fa-solid fa-circle-check', classes: 'border-af-vert/30 bg-af-vert/5 text-af-vert' }
     case 'rejetee':
-      return { label: 'Rejetée', icone: 'fa-solid fa-circle-xmark', classes: 'border-af-live/30 bg-af-live/5 text-af-live' }
+      return { label: 'afrolang.proposition_carte.statuts.rejetee', icone: 'fa-solid fa-circle-xmark', classes: 'border-af-live/30 bg-af-live/5 text-af-live' }
     case 'retiree':
-      return { label: 'Retirée', icone: 'fa-solid fa-rotate-left', classes: 'border-af-bordure bg-af-fond text-af-corps' }
+      return { label: 'afrolang.proposition_carte.statuts.retiree', icone: 'fa-solid fa-rotate-left', classes: 'border-af-bordure bg-af-fond text-af-corps' }
   }
 }
 
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', {
-  day: 'numeric', month: 'long', year: 'numeric',
-})
+
 
 const drapeauEmoji = (code: string): string => {
   if (!code || code.length !== 2) return ''
@@ -108,7 +108,7 @@ const drapeauEmoji = (code: string): string => {
 }
 
 const retirer = async () => {
-  if (!confirm('Voulez-vous vraiment retirer cette proposition ?')) return
+  if (!confirm(t('afrolang.proposition_carte.confirmer_retrait'))) return
   enRetrait.value = true
   try {
     const proposition = await retirerProposition(props.proposition.id)
@@ -118,4 +118,7 @@ const retirer = async () => {
     enRetrait.value = false
   }
 }
+
+// Nom de territoire affiché dans la langue courante (code ISO2 du référentiel).
+const nomTerritoire = useNomTerritoire()
 </script>

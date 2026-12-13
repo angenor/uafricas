@@ -2,14 +2,14 @@
   <NuxtLayout name="africans">
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Mon compte', vers: '/mon-compte/profil' }, { libelle: 'Mes supports médias' }]"
+        :segments="[{ libelle: t('media.nav.mon_compte'), vers: '/mon-compte/profil' }, { libelle: t('media.page_mes_supports.titre') }]"
       />
     </template>
 
     <div class="flex flex-col gap-6">
       <header>
-        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">Mes supports médias</h1>
-        <p class="mt-1 text-[14px]/[1.5] text-af-corps">Les chaînes et stations que vous détenez : leur grille de programmation, les demandes reçues et les personnes qui vous accompagnent.</p>
+        <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('media.page_mes_supports.titre') }}</h1>
+        <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ t('media.page_mes_supports.sous_titre') }}</p>
       </header>
       <MediaMesSupports />
     </div>
@@ -30,6 +30,8 @@
  */
 definePageMeta({ middleware: 'auth', layout: false })
 
-useHead({ title: 'Mes supports médias | UAfricas' })
+const { t } = useI18n()
+useHead({ title: () => t('media.page_mes_supports.meta_titre') })
+
 
 </script>

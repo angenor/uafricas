@@ -10,10 +10,37 @@ export default defineNuxtConfig({
     'aos/dist/aos.css',
     '@fortawesome/fontawesome-svg-core/styles.css',
   ],
+  // Les icônes sont enregistrées par `plugins/fontawesome.ts` dans l'instance
+  // de `@fortawesome/fontawesome-svg-core` du bundle. Laissé externe côté
+  // serveur, `vue-fontawesome` chargeait SA propre instance (vide) : aucune
+  // icône dans le rendu SSR (« Could not find one or more icon(s) ») et
+  // mismatch d'hydratation sur toutes les pages. Les transpiler les unifie.
+  build: {
+    transpile: ['@fortawesome/vue-fontawesome', '@fortawesome/fontawesome-svg-core'],
+  },
+
   vite: {
     plugins: [
       tailwindcss(),
     ],
+    // Drapeaux de compilation de vue-i18n (feature 015-i18n). Les déclarer
+    // évite l'avertissement « You are running the esm-bundler build… » et
+    // élague le code mort. Le COMPILATEUR DE MESSAGES reste embarqué
+    // (`__INTLIFY_DROP_MESSAGE_COMPILER__: false`) : une partie des messages
+    // arrive de l'API à l'exécution (`GET /api/i18n/messages/{code}`), ils ne
+    // peuvent donc pas être précompilés au build. Pour la même raison, ne
+    // JAMAIS aliaser `vue-i18n` vers son build `runtime`.
+    define: {
+      __VUE_I18N_FULL_INSTALL__: true,
+      __VUE_I18N_LEGACY_API__: false,
+      __INTLIFY_PROD_DEVTOOLS__: false,
+      __INTLIFY_DROP_MESSAGE_COMPILER__: false,
+    },
+  },
+
+  // `useI18n()` auto-importé partout, comme les composables du projet.
+  imports: {
+    presets: [{ from: 'vue-i18n', imports: ['useI18n'] }],
   },
 
   // Configuration d'execution pour l'URL de l'API backend
@@ -93,7 +120,7 @@ export default defineNuxtConfig({
         { rel: 'manifest', href: '/site.webmanifest' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Young+Serif&family=Source+Sans+3:wght@400;600;700&display=swap' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Young+Serif&family=Source+Sans+3:wght@400;600;700&display=swap' },
       ],
     },
   },

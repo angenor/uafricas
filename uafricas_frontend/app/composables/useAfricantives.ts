@@ -85,28 +85,29 @@ export interface AfricantiveFiltres {
 // Constantes
 // ──────────────────────────────────────────────────────────────
 
-export const DOMAINES_AFRICANTIVES: { value: string; label: string }[] = [
-  { value: '', label: 'Tous les domaines' },
-  { value: 'Agriculture', label: 'Agriculture' },
-  { value: 'Technologie', label: 'Technologie' },
-  { value: 'Éducation', label: 'Éducation' },
-  { value: 'Santé', label: 'Santé' },
-  { value: 'Énergie', label: 'Énergie' },
-  { value: 'Environnement', label: 'Environnement' },
-  { value: 'Finance', label: 'Finance' },
-  { value: 'Culture', label: 'Culture' },
-  { value: 'Transport', label: 'Transport' },
-  { value: 'Commerce', label: 'Commerce' },
-  { value: 'Associations de diaspora', label: 'Associations de diaspora' },
-  { value: 'Transfert d\'argent', label: 'Transfert d\'argent' },
-  { value: 'Investissements en Afrique', label: 'Investissements en Afrique' },
-  { value: 'Réseautage professionnel', label: 'Réseautage professionnel' },
-  { value: 'Intégration dans les pays d\'accueil', label: 'Intégration dans les territoires d\'accueil' },
-  { value: 'Associations de solidarité et de développement en Afrique', label: 'Associations de solidarité et de développement en Afrique' },
-  { value: 'Innovations', label: 'Innovations' },
-  { value: 'Entrepreneuriat', label: 'Entrepreneuriat' },
-  { value: 'Union des africains', label: 'Union des africains' },
-  { value: 'Autre', label: 'Autre' },
+/** `label` : libellé français historique ; `cle` : clé i18n à traduire à l'affichage. */
+export const DOMAINES_AFRICANTIVES: { value: string; label: string; cle: string }[] = [
+  { value: '', label: 'Tous les domaines', cle: 'africantives.domaines.tous' },
+  { value: 'Agriculture', label: 'Agriculture', cle: 'africantives.domaines.agriculture' },
+  { value: 'Technologie', label: 'Technologie', cle: 'africantives.domaines.technologie' },
+  { value: 'Éducation', label: 'Éducation', cle: 'africantives.domaines.education' },
+  { value: 'Santé', label: 'Santé', cle: 'africantives.domaines.sante' },
+  { value: 'Énergie', label: 'Énergie', cle: 'africantives.domaines.energie' },
+  { value: 'Environnement', label: 'Environnement', cle: 'africantives.domaines.environnement' },
+  { value: 'Finance', label: 'Finance', cle: 'africantives.domaines.finance' },
+  { value: 'Culture', label: 'Culture', cle: 'africantives.domaines.culture' },
+  { value: 'Transport', label: 'Transport', cle: 'africantives.domaines.transport' },
+  { value: 'Commerce', label: 'Commerce', cle: 'africantives.domaines.commerce' },
+  { value: 'Associations de diaspora', label: 'Associations de diaspora', cle: 'africantives.domaines.diaspora' },
+  { value: 'Transfert d\'argent', label: 'Transfert d\'argent', cle: 'africantives.domaines.transfert_argent' },
+  { value: 'Investissements en Afrique', label: 'Investissements en Afrique', cle: 'africantives.domaines.investissements' },
+  { value: 'Réseautage professionnel', label: 'Réseautage professionnel', cle: 'africantives.domaines.reseautage' },
+  { value: 'Intégration dans les pays d\'accueil', label: 'Intégration dans les territoires d\'accueil', cle: 'africantives.domaines.integration' },
+  { value: 'Associations de solidarité et de développement en Afrique', label: 'Associations de solidarité et de développement en Afrique', cle: 'africantives.domaines.solidarite' },
+  { value: 'Innovations', label: 'Innovations', cle: 'africantives.domaines.innovations' },
+  { value: 'Entrepreneuriat', label: 'Entrepreneuriat', cle: 'africantives.domaines.entrepreneuriat' },
+  { value: 'Union des africains', label: 'Union des africains', cle: 'africantives.domaines.union' },
+  { value: 'Autre', label: 'Autre', cle: 'africantives.domaines.autre' },
 ]
 
 export const PAYS_AFRICAINS = [
@@ -145,26 +146,6 @@ export const PAYS_AFRICAINS = [
 // Fonctions utilitaires
 // ──────────────────────────────────────────────────────────────
 
-/** Formater une date ISO en francais (ex: "15 janvier 2025") */
-export const formatDate = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
-}
-
-/** Formater une date ISO en format court (ex: "15 jan. 2025") */
-export const formatDateCourte = (dateStr: string): string => {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  })
-}
-
 /** Tronquer une description pour l'affichage en carte */
 export const tronquerDescription = (text: string, maxLength: number = 120): string => {
   if (text.length <= maxLength) return text
@@ -179,6 +160,7 @@ export const useAfricantives = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
   const userStore = useUserStore()
+  const { t } = useI18n()
 
   const chargement = ref(false)
   const erreur = ref<string | null>(null)
@@ -219,7 +201,7 @@ export const useAfricantives = () => {
       const reponse = await $fetch<ApiResponse<AfricantiveListeAPI>>(url)
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors du chargement des initiatives')
+        throw new Error(reponse.error || t('africantives.erreurs.chargement'))
       }
 
       // Resoudre les URLs d'images
@@ -231,7 +213,7 @@ export const useAfricantives = () => {
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('africantives.erreurs.reseau')
       erreur.value = message
       console.error('Erreur listerAfricantives:', e)
       return null
@@ -254,7 +236,7 @@ export const useAfricantives = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Initiative non trouvée')
+        throw new Error(reponse.error || t('africantives.erreurs.introuvable'))
       }
 
       // Resoudre les URLs d'images
@@ -266,7 +248,7 @@ export const useAfricantives = () => {
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('africantives.erreurs.reseau')
       erreur.value = message
       console.error('Erreur obtenirAfricantive:', e)
       return null
@@ -329,7 +311,7 @@ export const useAfricantives = () => {
       )
 
       if (!reponse.success || !reponse.data) {
-        throw new Error(reponse.error || 'Erreur lors de la création de l\'initiative')
+        throw new Error(reponse.error || t('africantives.erreurs.creation'))
       }
 
       // Resoudre les URLs d'images
@@ -341,7 +323,7 @@ export const useAfricantives = () => {
       return reponse.data
     }
     catch (e: any) {
-      const message = e?.data?.error || e?.message || 'Erreur réseau'
+      const message = e?.data?.error || e?.message || t('africantives.erreurs.reseau')
       erreur.value = message
       console.error('Erreur creerAfricantive:', e)
       return null

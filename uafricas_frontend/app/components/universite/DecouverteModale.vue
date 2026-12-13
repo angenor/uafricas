@@ -2,34 +2,30 @@
   <AfricansModaleDecouverte
     :model-value="modelValue"
     titre="Muniversa"
-    sous-titre="Institut universitaire pour le développement de l'Afrique"
+    :sous-titre="t('universite.decouverte.sous_titre')"
     icone="fa-solid fa-graduation-cap"
     :nombre-etapes="3"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <template #default="{ etape }">
       <div class="min-h-[240px]">
-        <p v-if="etape === 0" class="text-[14px]/[1.4] text-af-corps">
-          <strong class="font-bold text-af-encre">Muniversa</strong> démocratise l'accès à
-          l'enseignement supérieur de qualité pour tous les Africains, où qu'ils se trouvent dans le
-          monde. L'institut vulgarise des <strong class="font-bold text-af-encre">formations de
-          masse</strong> sur les enjeux qui comptent pour le développement du continent et le
-          renforcement de sa gouvernance.
-        </p>
+        <i18n-t scope="global" v-if="etape === 0" keypath="universite.decouverte.intro" tag="p" class="text-[14px]/[1.4] text-af-corps">
+          <template #nom><strong class="font-bold text-af-encre">Muniversa</strong></template>
+          <template #formations><strong class="font-bold text-af-encre">{{ t('universite.decouverte.formations_masse') }}</strong></template>
+        </i18n-t>
 
         <div v-else-if="etape === 1" class="flex flex-col gap-6">
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Notre vision</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('universite.decouverte.vision_titre') }}</h3>
             <p class="text-[14px]/[1.4] text-af-corps">
-              Devenir la référence de l'éducation numérique en Afrique, en créant un pont entre les
-              meilleures institutions académiques du continent et les apprenants de la diaspora.
+              {{ t('universite.decouverte.vision_texte') }}
             </p>
           </div>
 
           <div class="flex flex-col gap-3">
-            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">Nos valeurs</h3>
+            <h3 class="text-[17px]/[1.4] font-bold text-af-chocolat">{{ t('universite.decouverte.valeurs_titre') }}</h3>
             <div class="flex flex-wrap gap-2">
-              <AfricansEtiquette v-for="v in VALEURS" :key="v">{{ v }}</AfricansEtiquette>
+              <AfricansEtiquette v-for="v in VALEURS" :key="v">{{ t(`universite.decouverte.valeurs.${v}`) }}</AfricansEtiquette>
             </div>
           </div>
         </div>
@@ -37,11 +33,10 @@
         <div v-else class="flex flex-col gap-3">
           <h3 class="flex items-center gap-3 text-[17px]/[1.4] font-bold text-af-vert">
             <font-awesome-icon icon="fa-solid fa-seedling" class="size-6" />
-            Notre impact
+            {{ t('universite.decouverte.impact_titre') }}
           </h3>
           <p class="text-[14px]/[1.4] text-af-corps">
-            Permettre à des milliers d'apprenants d'accéder à une éducation de qualité, et contribuer
-            ainsi au développement des compétences et à la transformation numérique de l'Afrique.
+            {{ t('universite.decouverte.impact_texte') }}
           </p>
         </div>
       </div>
@@ -61,11 +56,8 @@
 defineProps<{ modelValue: boolean }>()
 defineEmits<{ 'update:modelValue': [boolean] }>()
 
-const VALEURS = [
-  'Excellence académique',
-  'Accessibilité et inclusion',
-  'Innovation pédagogique',
-  'Collaboration panafricaine',
-  'Développement durable',
-  'Intégrité et transparence']
+const { t } = useI18n()
+
+// Clés des valeurs (libellés traduits à l'affichage)
+const VALEURS = ['excellence', 'accessibilite', 'innovation', 'collaboration', 'durable', 'integrite']
 </script>

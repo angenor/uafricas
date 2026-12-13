@@ -2,7 +2,7 @@
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        :titre="programmation?.titre ?? 'Programmation'"
+        :titre="programmation?.titre ?? t('centres.detail.programmation')"
         :sous-titre="centreNom || undefined"
         :image="programmation?.image_couverture_url ?? null"
       >
@@ -10,7 +10,7 @@
           <div class="flex flex-wrap items-center justify-end gap-2">
             <CommonBoutonPartager sombre :texte="`${programmation.titre}${centreNom ? ` · ${centreNom}` : ''}, sur AfricanS`" />
             <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-              {{ getModeLabel(programmation.mode) }}
+              {{ getModeLabel(programmation.mode, t) }}
             </span>
           </div>
         </template>
@@ -20,9 +20,9 @@
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Afroculture', vers: '/centres' },
-          { libelle: centreNom || 'Centre', vers: `/centres/${centreId}` },
-          { libelle: programmation?.titre ?? 'Programmation' }]"
+          { libelle: 'Africa-culture', vers: '/centres' },
+          { libelle: centreNom || t('centres.detail.centre'), vers: `/centres/${centreId}` },
+          { libelle: programmation?.titre ?? t('centres.detail.programmation') }]"
       />
     </template>
 
@@ -32,20 +32,20 @@
 
     <div v-else-if="erreur || !programmation" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
-      <p class="mt-4 text-[16px]/[1.4] font-bold">Programmation introuvable</p>
-      <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur || "Cette programmation n'existe pas ou a été retirée." }}</p>
+      <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('centres.programmation.introuvable') }}</p>
+      <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur || t('centres.programmation.introuvable_texte') }}</p>
       <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" :vers="`/centres/${centreId}`">
-        Retour au centre
+        {{ t('centres.programmation.retour_centre') }}
       </AfricansBouton>
     </div>
 
     <div v-else class="flex flex-col gap-5">
-      <AfricansAccordeon titre="Informations pratiques" icone="fa-solid fa-circle-info" fond="blanc" par-defaut-ouvert>
+      <AfricansAccordeon :titre="t('centres.programmation.infos_pratiques')" icone="fa-solid fa-circle-info" fond="blanc" par-defaut-ouvert>
         <dl class="grid gap-5 sm:grid-cols-2">
           <div class="flex items-start gap-3">
             <font-awesome-icon icon="fa-solid fa-calendar-days" class="mt-0.5 size-5 shrink-0 text-af-chocolat" />
             <div class="min-w-0">
-              <dt class="text-[14px]/[1.4] text-af-corps">Dates</dt>
+              <dt class="text-[14px]/[1.4] text-af-corps">{{ t('centres.programmation.dates') }}</dt>
               <dd class="text-[14px]/[1.4] font-bold text-af-encre">{{ periode }}</dd>
             </div>
           </div>
@@ -56,7 +56,7 @@
           <div v-if="horaire" class="flex items-start gap-3">
             <font-awesome-icon icon="fa-solid fa-clock" class="mt-0.5 size-5 shrink-0 text-af-chocolat" />
             <div class="min-w-0">
-              <dt class="text-[14px]/[1.4] text-af-corps">Horaire</dt>
+              <dt class="text-[14px]/[1.4] text-af-corps">{{ t('centres.programmation.horaire') }}</dt>
               <dd class="text-[14px]/[1.4] font-bold text-af-encre">{{ horaire }}</dd>
             </div>
           </div>
@@ -64,7 +64,7 @@
           <div v-if="programmation.lieu" class="flex items-start gap-3">
             <font-awesome-icon icon="fa-solid fa-location-dot" class="mt-0.5 size-5 shrink-0 text-af-chocolat" />
             <div class="min-w-0">
-              <dt class="text-[14px]/[1.4] text-af-corps">Lieu</dt>
+              <dt class="text-[14px]/[1.4] text-af-corps">{{ t('commun.general.lieu') }}</dt>
               <dd class="text-[14px]/[1.4] font-bold text-af-encre">{{ programmation.lieu }}</dd>
             </div>
           </div>
@@ -72,8 +72,8 @@
           <div class="flex items-start gap-3">
             <font-awesome-icon icon="fa-solid fa-tag" class="mt-0.5 size-5 shrink-0 text-af-chocolat" />
             <div class="min-w-0">
-              <dt class="text-[14px]/[1.4] text-af-corps">Type</dt>
-              <dd class="text-[14px]/[1.4] font-bold text-af-encre">{{ getModeLabel(programmation.mode) }}</dd>
+              <dt class="text-[14px]/[1.4] text-af-corps">{{ t('centres.programmation.type') }}</dt>
+              <dd class="text-[14px]/[1.4] font-bold text-af-encre">{{ getModeLabel(programmation.mode, t) }}</dd>
             </div>
           </div>
 
@@ -83,7 +83,7 @@
           >
             <font-awesome-icon icon="fa-solid fa-link" class="mt-0.5 size-5 shrink-0 text-af-chocolat" />
             <div class="min-w-0">
-              <dt class="text-[14px]/[1.4] text-af-corps">Lien de participation</dt>
+              <dt class="text-[14px]/[1.4] text-af-corps">{{ t('centres.programmation.lien_participation') }}</dt>
               <dd>
                 <a
                   :href="programmation.lien_en_ligne"
@@ -99,28 +99,35 @@
         </dl>
       </AfricansAccordeon>
 
-      <AfricansAccordeon v-if="programmation.description" titre="Description" icone="fa-solid fa-align-left" par-defaut-ouvert>
+      <AfricansAccordeon v-if="programmation.description" :titre="t('commun.general.description')" icone="fa-solid fa-align-left" par-defaut-ouvert>
         <p class="text-[14px]/[1.4] whitespace-pre-line text-af-corps">{{ programmation.description }}</p>
       </AfricansAccordeon>
 
       <div class="flex flex-wrap items-center justify-between gap-4">
         <AfricansBouton variante="secondaire" icone="fa-solid fa-arrow-left" :vers="`/centres/${centreId}`">
-          Retour au centre
+          {{ t('centres.programmation.retour_centre') }}
         </AfricansBouton>
         <AfricansBouton variante="secondaire" icone="fa-solid fa-masks-theater" vers="/centres">
-          Tous les centres
+          {{ t('centres.programmation.tous_centres') }}
         </AfricansBouton>
       </div>
     </div>
 
     <template #rail>
-      <AfricansPanneau v-if="programmation" titre="Inscription" icone="fa-solid fa-user-plus">
+      <AfricansPanneau v-if="programmation" :titre="t('centres.programmation.inscription')" icone="fa-solid fa-user-plus">
         <div class="flex flex-col gap-4">
-          <p v-if="programmation.nombre_places" class="text-[14px]/[1.4] text-af-corps">
-            <span class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ placesRestantes }}</span>
-            place{{ (placesRestantes ?? 0) > 1 ? 's' : '' }} restante{{ (placesRestantes ?? 0) > 1 ? 's' : '' }}
-            sur {{ programmation.nombre_places }}
-          </p>
+          <i18n-t scope="global"
+            v-if="programmation.nombre_places"
+            keypath="centres.programmation.places_restantes"
+            :plural="placesRestantes ?? 0"
+            tag="p"
+            class="text-[14px]/[1.4] text-af-corps"
+          >
+            <template #nombre>
+              <span class="text-[20px]/[1.4] font-bold text-af-chocolat">{{ placesRestantes }}</span>
+            </template>
+            <template #total>{{ programmation.nombre_places }}</template>
+          </i18n-t>
 
           <AfricansBouton
             v-if="isAuthenticated"
@@ -131,15 +138,15 @@
             pleine-largeur
             @click="basculerInscription"
           >
-            {{ estInscrit ? 'Annuler mon inscription' : complet ? 'Complet' : "S'inscrire" }}
+            {{ estInscrit ? t('centres.programmation.annuler_inscription') : complet ? t('centres.programmation.complet') : t('commun.actions.s_inscrire') }}
           </AfricansBouton>
 
           <template v-else>
             <p class="text-[14px]/[1.4] text-af-corps">
-              Connectez-vous pour vous inscrire à cette programmation.
+              {{ t('centres.programmation.connectez_vous') }}
             </p>
             <AfricansBouton pleine-largeur icone="fa-solid fa-right-to-bracket" :vers="`/login?redirect=/centres/${centreId}/programmations/${programmationId}`">
-              Se connecter
+              {{ t('commun.actions.se_connecter') }}
             </AfricansBouton>
           </template>
 
@@ -152,11 +159,11 @@
         </div>
       </AfricansPanneau>
 
-      <AfricansPanneau v-if="centreNom" titre="Le centre" icone="fa-solid fa-masks-theater">
+      <AfricansPanneau v-if="centreNom" :titre="t('centres.programmation.le_centre')" icone="fa-solid fa-masks-theater">
         <div class="flex flex-col gap-3">
           <p class="text-[14px]/[1.4] font-bold text-af-encre">{{ centreNom }}</p>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-arrow-right" :vers="`/centres/${centreId}`">
-            Voir sa programmation
+            {{ t('centres.programmation.voir_programmation') }}
           </AfricansBouton>
         </div>
       </AfricansPanneau>
@@ -178,10 +185,13 @@
 
 definePageMeta({ layout: false })
 import type { ProgrammationDetailAPI } from '~/composables/useCentresCulturels'
-import { formatDateCourteFrancais, formatHeureFrancais, getModeLabel } from '~/composables/useCentresCulturels'
+import { getModeLabel } from '~/composables/useCentresCulturels'
 import { useUserStore } from '~/stores/user'
 
 useAOS()
+
+const { t } = useI18n()
+const { formaterDate, formaterHeure } = useFormatLocale()
 
 const route = useRoute()
 const userStore = useUserStore()
@@ -207,7 +217,7 @@ const { data: detail, status, error: fetchError } = await useAsyncData(
       `${apiBase}/api/centres-culturels/${centreId.value}/programmations/${programmationId.value}`,
     )
     if (!reponse.success || !reponse.data) {
-      throw createError({ message: reponse.error || 'Programmation non trouvée' })
+      throw createError({ message: reponse.error || t('centres.erreurs.programmation_introuvable') })
     }
     const url = reponse.data.programmation.image_couverture_url
     return {
@@ -259,9 +269,9 @@ const memeJournee = computed(() => {
 const periode = computed(() => {
   const p = programmation.value
   if (!p) return ''
-  const debut = formatDateCourteFrancais(p.date_heure_debut)
+  const debut = formaterDate(p.date_heure_debut)
   if (!p.date_heure_fin || memeJournee.value) return debut
-  return `${debut} - ${formatDateCourteFrancais(p.date_heure_fin)}`
+  return `${debut} - ${formaterDate(p.date_heure_fin)}`
 })
 
 /**
@@ -275,9 +285,9 @@ const periode = computed(() => {
 const horaire = computed(() => {
   const p = programmation.value
   if (!p || !memeJournee.value) return null
-  const debut = formatHeureFrancais(p.date_heure_debut)
+  const debut = formaterHeure(p.date_heure_debut)
   if (!p.date_heure_fin) return debut
-  const fin = formatHeureFrancais(p.date_heure_fin)
+  const fin = formaterHeure(p.date_heure_fin)
   return debut === fin ? debut : `${debut} - ${fin}`
 })
 
@@ -303,7 +313,7 @@ const basculerInscription = async () => {
       if (ok) {
         estInscrit.value = false
         nombreInscrits.value = Math.max(0, nombreInscrits.value - 1)
-        messageInscription.value = 'Votre inscription a été annulée.'
+        messageInscription.value = t('centres.programmation.inscription_annulee')
       }
     }
     finally {
@@ -323,11 +333,11 @@ const confirmerInscription = async (payload: import('~/composables/useCentresCul
     if (ok) {
       estInscrit.value = true
       nombreInscrits.value = nombreInscrits.value + 1
-      messageInscription.value = 'Inscription confirmée. À bientôt !'
+      messageInscription.value = t('centres.programmation.inscription_confirmee')
       showInscriptionModal.value = false
     }
     else {
-      messageInscription.value = 'Inscription impossible (programmation complète ou erreur).'
+      messageInscription.value = t('centres.programmation.inscription_impossible')
     }
   }
   finally {
@@ -339,8 +349,8 @@ onMounted(() => rafraichirStatut())
 
 useHead(() => ({
   title: programmation.value
-    ? `${programmation.value.titre} – AfricanS`
-    : 'Programmation – AfricanS',
+    ? t('centres.programmation.titre_page', { titre: programmation.value.titre })
+    : t('centres.programmation.titre_page_defaut'),
 }))
 useApercuSocial(() => programmation.value && {
   titre: programmation.value.titre,
