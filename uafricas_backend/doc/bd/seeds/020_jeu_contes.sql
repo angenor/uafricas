@@ -4,7 +4,7 @@
 -- GÉNÉRÉ par seeds/outils/generer_020_contes.py depuis contes_contenu.json :
 -- ne pas modifier à la main. Suppose la migration 52. Idempotent : un conte
 -- déjà présent n'est pas réécrit ; les fiches du répertoire sont mises à jour.
--- Relecture au nom de : Relecture locale (à remplacer) (compte de test local, pas un référent culturel).
+-- Relecture au nom de : Équipe éditoriale UAfricas (relecture éditoriale, sans référent culturel désigné).
 -- Les contes sont posés APPROUVÉS, pas publiés : dériver et revoir les
 -- épreuves du module « contes », puis publier depuis le back-office.
 
@@ -111,7 +111,7 @@ Même ouvrage, préface p. v-xiii : usages du récit, formules d''ouverture et d
     INSERT INTO jeu.detail_conte (scene_id, ordre, libelle, indice, indice_renforce, explication, u, v, tolerance) VALUES (v_scene, 1, 'La poupée collante', 'Trouvez le piège qu''Anansi a sculpté pour la fée.', 'Elle se tient sous le grand arbre, à gauche.', 'La poupée enduite de sève est un piège ancien des contes : on retrouve un piège de ce genre, en Amérique, dans les histoires de Brer Rabbit.', 0.38, 0.62, 7);
     UPDATE jeu.conte SET etat = 'approuve' WHERE id = v_conte;
     INSERT INTO jeu.relecture_conte (conte_id, relecteur_nom, qualite, decision, atteste_non_sacre, empreinte)
-    VALUES (v_conte, 'Relecture locale (à remplacer)', 'compte de test local, pas un référent culturel', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
+    VALUES (v_conte, 'Équipe éditoriale UAfricas', 'relecture éditoriale, sans référent culturel désigné', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
 END $$;
 
 -- ── Le singe et le requin ──
@@ -186,7 +186,7 @@ BEGIN
     INSERT INTO jeu.variante_conte (conte_id, ordre, peuple, resume, source) VALUES (v_conte, 1, 'Inde (Panchatantra)', 'Dans le Panchatantra, recueil indien très ancien, c''est un crocodile, poussé par sa femme, qui veut le cœur de son ami le singe ; le singe s''échappe avec la même excuse du cœur laissé dans l''arbre.', 'Panchatantra, livre IV, « Le singe et le crocodile »') RETURNING id INTO v_var;
     UPDATE jeu.conte SET etat = 'approuve' WHERE id = v_conte;
     INSERT INTO jeu.relecture_conte (conte_id, relecteur_nom, qualite, decision, atteste_non_sacre, empreinte)
-    VALUES (v_conte, 'Relecture locale (à remplacer)', 'compte de test local, pas un référent culturel', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
+    VALUES (v_conte, 'Équipe éditoriale UAfricas', 'relecture éditoriale, sans référent culturel désigné', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
 END $$;
 
 -- ── Unanana et l'éléphant à une défense ──
@@ -259,7 +259,7 @@ Trame relevée d''après Alice Werner, Myths and Legends of the Bantu, Londres, 
     INSERT INTO jeu.scene_personnage (scene_id, personnage_id, u, v, echelle) SELECT v_scene, id, 0.38, 0.82, 0.55 FROM jeu.personnage_conte WHERE slug = 'petite-fille-gardienne' AND deleted_at IS NULL;
     UPDATE jeu.conte SET etat = 'approuve' WHERE id = v_conte;
     INSERT INTO jeu.relecture_conte (conte_id, relecteur_nom, qualite, decision, atteste_non_sacre, empreinte)
-    VALUES (v_conte, 'Relecture locale (à remplacer)', 'compte de test local, pas un référent culturel', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
+    VALUES (v_conte, 'Équipe éditoriale UAfricas', 'relecture éditoriale, sans référent culturel désigné', 'approuve', TRUE, jeu.empreinte_conte(v_conte));
 END $$;
 
 COMMIT;
