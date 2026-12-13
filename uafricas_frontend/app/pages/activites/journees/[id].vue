@@ -24,6 +24,15 @@ const lancement = ref<string | null>(null)
 
 useHead(() => ({ title: detail.value ? `${detail.value.journee.titre} | Journée d'un pays | AfricanS` : 'Journée d\'un pays | AfricanS' }))
 
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-journee-${route.params.id}`, () => obtenirJournee(route.params.id as string))
+useApercuSocial(() => apercu.value && {
+  titre: `${apercu.value.journee.titre} : Journée d’un pays`,
+  description: apercu.value.journee.accroche,
+  image: photoSitePays(apercu.value.journee.code_iso2),
+})
+
 onMounted(async () => {
   try {
     detail.value = await obtenirJournee(route.params.id as string)
@@ -111,10 +120,11 @@ const jouer = async (module: string) => {
             { valeur: detail.phase === 'aujourdhui' ? 'Aujourd\'hui' : detail.phase === 'a_venir' ? 'À venir' : 'Terminée', libelle: 'journée' },
           ]"
         >
-          <template v-if="detail.modules.length" #action>
-            <JeuBoutonJeu icone="fa-solid fa-play" :desactive="lancement !== null" @click="jouer(detail.modules[0]!.code)">
+          <template #action>
+            <JeuBoutonJeu v-if="detail.modules.length" icone="fa-solid fa-play" :desactive="lancement !== null" @click="jouer(detail.modules[0]!.code)">
               {{ lancement ? 'Préparation…' : detail.phase === 'aujourdhui' ? `Jouer ×${detail.journee.multiplicateur}` : 'S\'entraîner' }}
             </JeuBoutonJeu>
+            <CommonBoutonPartager sombre :texte="`${detail.journee.titre} : jouez sur AfricanS`" />
           </template>
           <template #scene>
             <div class="relative mx-auto w-full max-w-xs">

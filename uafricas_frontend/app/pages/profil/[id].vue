@@ -205,6 +205,16 @@ useHead({
   ),
 })
 
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots. Seulement ce que la fiche publique montre déjà : nom, photo, pays, biographie.
+const { data: apercu } = await useAsyncData(`apercu-profil-${id}`, () => obtenirMembre(id).catch(() => null))
+useApercuSocial(() => apercu.value && {
+  titre: `${apercu.value.prenom} ${apercu.value.nom}`,
+  description: apercu.value.biographie || `Membre d’AfricanS${apercu.value.pays ? `, ${apercu.value.pays}` : ''}.`,
+  image: apercu.value.photoUrl,
+  type: 'profile',
+})
+
 const photoComplete = computed(() => {
   const url = profil.value?.photoUrl
   if (!url) return null

@@ -77,6 +77,16 @@ const onPisteModifiee = async () => {
 }
 
 onMounted(() => charger())
+
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-video-${slug}`, () => chargerVideo(slug), { server: true, lazy: false })
+useApercuSocial(() => apercu.value && {
+  titre: apercu.value.titre,
+  description: apercu.value.description,
+  image: apercu.value.vignetteUrl,
+  type: 'video.other',
+})
 </script>
 
 <template>

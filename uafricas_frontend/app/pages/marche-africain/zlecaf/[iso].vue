@@ -25,13 +25,11 @@ useHead(() => ({
   title: fiche.value
     ? `${fiche.value.pays.nom} : filières et acteurs du commerce | AfroZMarket`
     : 'AfroZMarket | AfricanS',
-  meta: [{
-    name: 'description',
-    content: fiche.value
-      ? `Filières (${fiche.value.filieres.map(f => f.nom).slice(0, 5).join(', ')}) et acteurs du commerce : ${fiche.value.pays.nom}.`
-      : 'Filières et acteurs du commerce africain.',
-  }],
 }))
+useApercuSocial(() => fiche.value && {
+  titre: `${fiche.value.pays.nom} : filières et acteurs du commerce`,
+  description: `Filières (${fiche.value.filieres.map(f => f.nom).slice(0, 5).join(', ')}) et acteurs du commerce : ${fiche.value.pays.nom}. AfroZMarket, le marché de la ZLECAf.`,
+})
 
 /** Groupes d'acteurs nationaux dans l'ordre des types, groupes vides retirés. */
 const groupes = computed(() =>
@@ -77,7 +75,7 @@ const sInscrire = () => {
     </div>
 
     <div v-else class="flex flex-col gap-10">
-      <header class="flex items-center gap-4">
+      <header class="flex flex-wrap items-center gap-4">
         <img
           :src="`https://flagcdn.com/${fiche.pays.code_iso2.toLowerCase()}.svg`"
           alt=""
@@ -90,6 +88,7 @@ const sInscrire = () => {
             {{ fiche.acteurs.length }} acteur{{ fiche.acteurs.length > 1 ? 's' : '' }} vérifié{{ fiche.acteurs.length > 1 ? 's' : '' }}
           </p>
         </div>
+        <CommonBoutonPartager class="ml-auto" :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />
       </header>
 
       <section aria-labelledby="titre-filieres" class="flex flex-col gap-4">

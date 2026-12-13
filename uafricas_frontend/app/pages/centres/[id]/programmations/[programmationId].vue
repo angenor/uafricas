@@ -7,9 +7,12 @@
         :image="programmation?.image_couverture_url ?? null"
       >
         <template v-if="programmation" #action>
-          <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ getModeLabel(programmation.mode) }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`${programmation.titre}${centreNom ? ` · ${centreNom}` : ''}, sur AfricanS`" />
+            <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
+              {{ getModeLabel(programmation.mode) }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
@@ -338,13 +341,13 @@ useHead(() => ({
   title: programmation.value
     ? `${programmation.value.titre} – AfricanS`
     : 'Programmation – AfricanS',
-  meta: [
-    {
-      name: 'description',
-      content: programmation.value?.description || 'Détails de la programmation culturelle',
-    },
-  ],
 }))
+useApercuSocial(() => programmation.value && {
+  titre: programmation.value.titre,
+  description: programmation.value.description || 'Programmation culturelle',
+  image: programmation.value.image_couverture_url,
+  type: 'article',
+})
 
 </script>
 

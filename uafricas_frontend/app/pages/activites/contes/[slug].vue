@@ -34,11 +34,14 @@ const { data: conte, error: erreurPresentation } = await useAsyncData(
 )
 
 useHead(() => ({ title: conte.value ? `${conte.value.titre} | Contes du terroir | AfricanS` : 'Conte du terroir | AfricanS' }))
-useSeoMeta({
-  ogTitle: () => conte.value?.titre ?? 'Conte du terroir',
-  ogDescription: () => conte.value?.accroche ?? 'Un conte africain raconté à la veillée, sur AfricanS.',
-  ogImage: () => urlConte(conte.value?.couverture_url) ?? undefined,
-})
+// Chemin brut : `useApercuSocial` le rend absolu sans lire la configuration
+// dans un getter (ce que fait `urlConte`, fatal au rendu serveur).
+useApercuSocial(() => ({
+  titre: conte.value?.titre ?? 'Conte du terroir',
+  description: conte.value?.accroche ?? 'Un conte africain raconté à la veillée, sur AfricanS.',
+  image: conte.value?.couverture_url,
+  type: 'article',
+}))
 
 const relirePresentation = async () => {
   try {
@@ -469,6 +472,7 @@ const revenirPresentation = () => {
               </p>
               <h1 class="text-[30px]/[1.1] text-balance text-af-encre sm:text-[38px]/[1.05]">{{ conte.titre }}</h1>
               <p v-if="conte.accroche" class="text-[16px]/[1.5] text-af-corps">{{ conte.accroche }}</p>
+              <CommonBoutonPartager class="self-start" :texte="`« ${conte.titre} », un conte à écouter à la veillée sur AfricanS`" />
             </div>
             <dl class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-af-corps">
               <div class="flex items-center gap-2"><font-awesome-icon icon="fa-solid fa-book-open" class="text-af-atone" /><dt class="sr-only">Scènes</dt><dd>{{ conte.nombre_scenes }} scènes</dd></div>

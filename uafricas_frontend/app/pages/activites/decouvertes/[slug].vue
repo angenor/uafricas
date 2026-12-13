@@ -23,10 +23,8 @@ if (error.value || !decouverte.value) {
 }
 
 useHead({ title: () => `${decouverte.value?.titre ?? 'Découverte'} | Les Découvertes | AfricanS` })
-useSeoMeta({
-  ogTitle: () => decouverte.value?.titre ?? 'Les Découvertes',
-  ogDescription: () => decouverte.value?.accroche ?? '',
-})
+// Le schéma est un SVG, que les réseaux n'affichent pas : le logo reste.
+useApercuSocial(() => decouverte.value && { titre: decouverte.value.titre, description: decouverte.value.accroche, type: 'article' })
 
 /** 1..n : les étapes ; n + 1 : la révélation. */
 const position = ref(1)
@@ -214,6 +212,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche))
               >
                 {{ userStore.isAuthenticated ? 'Passer l\'épreuve' : 'Se connecter pour passer l\'épreuve' }}
               </button>
+              <!-- Le titre seul : l'auteur est la réponse de l'énigme, il ne part pas dans le lien. -->
+              <CommonBoutonPartager :texte="`${decouverte.titre} : une découverte africaine à reconstituer sur AfricanS`" />
               <NuxtLink to="/activites/decouvertes" class="text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline">
                 Retour à l'atelier
               </NuxtLink>

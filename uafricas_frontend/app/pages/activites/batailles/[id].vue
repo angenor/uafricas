@@ -67,6 +67,15 @@ const charger = async () => {
 }
 onMounted(charger)
 
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-bataille-${route.params.id}`, () => obtenirBataille(route.params.id as string))
+useApercuSocial(() => apercu.value && {
+  titre: `${apercu.value.bataille.titre} : qui l’emporte ?`,
+  description: apercu.value.bataille.question,
+  image: apercu.value.champion?.vignette_url ?? apercu.value.carte?.manche.tenant.vignette_url,
+})
+
 </script>
 
 <template>
@@ -106,7 +115,11 @@ onMounted(charger)
           :images="imagesEnTete"
           :regles="manche ? ['Touchez votre photo', 'Un vote par manche', 'La gagnante reste'] : []"
           :stats="statsEnTete"
-        />
+        >
+          <template #action>
+            <CommonBoutonPartager sombre :texte="`${page.bataille.titre} : qui l’emporte ? Votez sur AfricanS`" />
+          </template>
+        </JeuEnTeteJeu>
 
         <section v-if="page.carte" aria-label="La manche en cours" class="w-full max-w-3xl">
           <JeuFilCarteBatailleFil arene :carte="{ id: `manche:${page.carte.manche.id}`, ...page.carte }" />

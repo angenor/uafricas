@@ -54,11 +54,8 @@ const imageOg = computed(() => {
 
 useSeoMeta({
   title: () => concours.value ? `${concours.value.titre} | Concours | AfricanS` : 'Concours | AfricanS',
-  description: () => concours.value?.theme ?? '',
-  ogTitle: () => concours.value?.titre ?? 'Concours AfricanS',
-  ogDescription: () => concours.value?.theme ?? '',
-  ogImage: () => imageOg.value,
 })
+useApercuSocial(() => concours.value && { titre: concours.value.titre, description: concours.value.theme, image: imageOg.value })
 
 const chargerGalerie = async () => {
   try {
@@ -189,6 +186,7 @@ const versConnexion = () => navigateTo({ path: '/login', query: { redirect: rout
             <NuxtLink v-if="memoire" to="/activites/memoire-des-familles" class="text-[13px] font-bold text-white/85 underline-offset-4 hover:underline">
               <font-awesome-icon icon="fa-solid fa-book-open" class="mr-1.5" />La galerie, édition par édition
             </NuxtLink>
+            <CommonBoutonPartager sombre :texte="`Concours « ${concours.titre} » sur AfricanS`" />
           </template>
         </JeuEnTeteJeu>
 

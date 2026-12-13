@@ -7,9 +7,12 @@
         :image="formation?.couverture_url || '/images/education.png'"
       >
         <template v-if="formation" #action>
-          <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ getStatutLabel(formation.statut) }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`Formation « ${formation.titre} » sur AfricanS`" />
+            <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
+              {{ getStatutLabel(formation.statut) }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
@@ -219,6 +222,15 @@ const sInscrire = async () => {
     erreurInscription.value = "Erreur lors de l'inscription. Vérifiez que vous êtes connecté."
   }
 }
+
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-formation-${route.params.id}`, () => obtenirFormation(route.params.id as string))
+useApercuSocial(() => apercu.value && {
+  titre: apercu.value.titre,
+  description: apercu.value.objectif || apercu.value.description,
+  image: apercu.value.couverture_url,
+})
 
 onMounted(async () => {
   const id = route.params.id as string

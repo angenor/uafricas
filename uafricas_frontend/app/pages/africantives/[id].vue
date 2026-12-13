@@ -87,6 +87,7 @@
             <h1 class="text-2xl md:text-3xl font-bold text-af-encre">
               {{ initiative.titre }}
             </h1>
+            <CommonBoutonPartager class="mt-3" :texte="`${initiative.titre}, une initiative à suivre sur AfricanS`" />
           </div>
 
           <!-- Image -->
@@ -326,6 +327,11 @@ const contacterPorteur = () => {
 }
 
 // Lifecycle
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-africantive-${route.params.id}`, () => obtenirAfricantive(route.params.id as string))
+useApercuSocial(() => apercu.value && { titre: apercu.value.titre, description: apercu.value.description, image: apercu.value.image_couverture_url })
+
 onMounted(async () => {
   const id = route.params.id as string
   const resultat = await obtenirAfricantive(id)

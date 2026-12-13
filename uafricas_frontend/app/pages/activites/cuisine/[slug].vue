@@ -20,10 +20,7 @@ if (error.value || !plat.value) {
 }
 
 useHead({ title: () => `${plat.value?.titre ?? 'Plat'} | En cuisine | AfricanS` })
-useSeoMeta({
-  ogTitle: () => `${plat.value?.titre ?? 'Plat'} : en cuisine`,
-  ogDescription: () => plat.value?.accroche ?? '',
-})
+useApercuSocial(() => plat.value && { titre: `${plat.value.titre} : en cuisine`, description: plat.value.accroche, image: plat.value.photo })
 
 type Temps = 'marche' | 'fourneaux' | 'table'
 const temps = ref<Temps>('marche')
@@ -161,6 +158,7 @@ const lancerEpreuve = async () => {
           >
             {{ userStore.isAuthenticated ? 'Passer l\'épreuve' : 'Se connecter pour passer l\'épreuve' }}
           </button>
+          <CommonBoutonPartager :texte="`${plat.titre} (${plat.pays.nom}) : au marché et aux fourneaux sur AfricanS`" />
           <NuxtLink to="/activites/cuisine" class="text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline">
             Retour aux plats
           </NuxtLink>

@@ -7,12 +7,15 @@
         :image="annonce?.photo_url ?? null"
       >
         <template v-if="annonce" #action>
-          <span
-            class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
-            :class="classeTypeEchange(annonce.type_echange)"
-          >
-            {{ annonce.type_echange }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`${annonce.titre}, sur AfroZMarket`" />
+            <span
+              class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
+              :class="classeTypeEchange(annonce.type_echange)"
+            >
+              {{ annonce.type_echange }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
@@ -342,6 +345,11 @@ const envoyerContact = async () => {
     contactEnCours.value = false
   }
 }
+
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-annonce-${route.params.id}`, () => obtenirAnnonce(route.params.id as string))
+useApercuSocial(() => apercu.value && { titre: apercu.value.titre, description: apercu.value.description, image: apercu.value.photo_url })
 
 // Lifecycle
 onMounted(async () => {
