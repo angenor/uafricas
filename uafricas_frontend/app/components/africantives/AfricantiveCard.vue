@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     :to="`/africantives/${africantive.id}`"
-    class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:-translate-y-1 hover:border-af-chocolat"
+    class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
   >
     <!-- Image container -->
     <div class="relative aspect-[16/10] shrink-0 overflow-hidden">
@@ -9,7 +9,7 @@
         v-if="africantive.image_couverture_url"
         :src="africantive.image_couverture_url"
         :alt="africantive.titre"
-        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        class="w-full h-full object-cover transition-transform duration-500"
       />
   <!-- Pas de `<img src="…placeholder.jpg">` : ce fichier n'a jamais existé, si
        bien qu'une annonce sans photo affichait une image CASSÉE avec son texte
@@ -29,7 +29,7 @@
       </span>
 
       <!-- Overlay gradient -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+      <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50"></div>
     </div>
 
     <!-- Contenu -->

@@ -116,10 +116,10 @@ const libelleEtat = (etat: string) => {
 
 const classEtat = (etat: string) => {
   switch (etat) {
-    case 'publiee': return 'bg-green-100 text-green-800'
-    case 'en_attente_validation': return 'bg-amber-100 text-amber-800'
-    case 'refusee': return 'bg-red-100 text-red-800'
-    default: return 'bg-gray-100 text-gray-700'
+    case 'publiee': return 'bg-af-vert/10 text-af-vert'
+    case 'en_attente_validation': return 'bg-af-or/15 text-af-chocolat'
+    case 'refusee': return 'bg-af-faux/10 text-af-faux'
+    default: return 'bg-af-fond text-af-corps'
   }
 }
 
@@ -138,21 +138,21 @@ watch(() => props.salleId, recharger)
 </script>
 
 <template>
-  <section class="rounded-lg border border-gray-200 bg-white">
-    <header class="flex items-center justify-between border-b border-gray-200 px-4 py-3">
-      <h3 class="text-sm font-semibold text-gray-900">{{ $t('afrolang.salle_ressources.titre') }}</h3>
+  <section class="rounded-lg border border-af-bordure bg-af-surface">
+    <header class="flex items-center justify-between border-b border-af-bordure px-4 py-3">
+      <h3 class="text-sm font-semibold text-af-encre">{{ $t('afrolang.salle_ressources.titre') }}</h3>
       <div class="flex gap-2">
         <button
           v-if="estModerateurAttitre"
           type="button"
-          class="rounded-md bg-custom-chocolat px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-800"
+          class="rounded-md bg-custom-chocolat px-3 py-1.5 text-xs font-medium text-white hover:bg-af-chocolat"
           @click="ouvrirModale('fichier')"
         >
           {{ $t('afrolang.salle_ressources.ajouter_fichier') }}
         </button>
         <button
           type="button"
-          class="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+          class="rounded-md border border-af-bordure bg-af-surface px-3 py-1.5 text-xs font-medium text-af-corps hover:bg-af-fond"
           @click="ouvrirModale('lien')"
         >
           {{ $t('afrolang.salle_ressources.ajouter_lien') }}
@@ -161,30 +161,30 @@ watch(() => props.salleId, recharger)
     </header>
 
     <div class="p-4 space-y-3">
-      <p v-if="chargement" class="text-center text-sm text-gray-500">{{ $t('commun.etats.chargement') }}</p>
-      <p v-else-if="ressources.length === 0" class="text-center text-sm text-gray-500">
+      <p v-if="chargement" class="text-center text-sm text-af-atone">{{ $t('commun.etats.chargement') }}</p>
+      <p v-else-if="ressources.length === 0" class="text-center text-sm text-af-atone">
         {{ $t('afrolang.salle_ressources.aucune') }}
       </p>
       <ul v-else class="space-y-2">
         <li
           v-for="r in ressources"
           :key="r.id"
-          class="flex items-center justify-between gap-3 rounded-md border border-gray-200 p-3"
+          class="flex items-center justify-between gap-3 rounded-md border border-af-bordure p-3"
         >
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
               <span :class="['rounded px-2 py-0.5 text-xs font-medium', classEtat(r.etat)]">
                 {{ libelleEtat(r.etat) }}
               </span>
-              <span class="text-xs text-gray-500">
+              <span class="text-xs text-af-atone">
                 {{ r.type_ressource === 'fichier' ? $t('afrolang.salle_ressources.fichier') : $t('commun.general.lien') }}
               </span>
             </div>
-            <p class="mt-1 truncate text-sm font-medium text-gray-900">{{ r.titre }}</p>
-            <p v-if="r.description" class="text-xs text-gray-500 line-clamp-2">
+            <p class="mt-1 truncate text-sm font-medium text-af-encre">{{ r.titre }}</p>
+            <p v-if="r.description" class="text-xs text-af-atone line-clamp-2">
               {{ r.description }}
             </p>
-            <p v-if="r.auteur_nom" class="text-xs text-gray-400 mt-1">
+            <p v-if="r.auteur_nom" class="text-xs text-af-atone mt-1">
               {{ $t('afrolang.salle_ressources.ajoute_par', { nom: `${r.auteur_prenom} ${r.auteur_nom}` }) }}
             </p>
           </div>
@@ -194,7 +194,7 @@ watch(() => props.salleId, recharger)
               :href="r.fichier_url"
               target="_blank"
               rel="noopener"
-              class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+              class="rounded-md border border-af-bordure px-3 py-1.5 text-xs font-medium text-af-corps hover:bg-af-fond"
             >
               {{ $t('commun.actions.telecharger') }}
             </a>
@@ -203,14 +203,14 @@ watch(() => props.salleId, recharger)
               :href="r.lien_url"
               target="_blank"
               rel="noopener"
-              class="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+              class="rounded-md border border-af-bordure px-3 py-1.5 text-xs font-medium text-af-corps hover:bg-af-fond"
             >
               {{ $t('commun.actions.ouvrir') }}
             </a>
             <button
               v-if="peutSupprimer(r)"
               type="button"
-              class="rounded-md border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50"
+              class="rounded-md border border-af-faux/30 px-3 py-1.5 text-xs font-medium text-af-faux hover:bg-af-faux/10"
               @click="supprimer(r.id)"
             >
               {{ $t('commun.actions.supprimer') }}
@@ -227,33 +227,33 @@ watch(() => props.salleId, recharger)
         class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
         @click.self="fermerModale"
       >
-        <div class="w-full max-w-lg rounded-lg bg-white p-6 space-y-4">
-          <h4 class="text-lg font-semibold text-gray-900">
+        <div class="w-full max-w-lg rounded-lg bg-af-surface p-6 space-y-4">
+          <h4 class="text-lg font-semibold text-af-encre">
             {{ modaleOuvert === 'fichier' ? $t('afrolang.salle_ressources.modale_fichier') : $t('afrolang.salle_ressources.modale_lien') }}
           </h4>
-          <p v-if="modaleOuvert === 'lien'" class="text-xs text-amber-700">
+          <p v-if="modaleOuvert === 'lien'" class="text-xs text-af-chocolat">
             {{ $t('afrolang.salle_ressources.lien_validation') }}
           </p>
 
           <div class="space-y-3">
             <label class="block">
-              <span class="text-sm font-medium text-gray-700">{{ $t('commun.general.titre') }}</span>
+              <span class="text-sm font-medium text-af-corps">{{ $t('commun.general.titre') }}</span>
               <input
                 v-model="formTitre"
                 type="text"
-                class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
+                class="mt-1 w-full rounded-md border border-af-bordure px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
               />
             </label>
             <label class="block">
-              <span class="text-sm font-medium text-gray-700">{{ $t('afrolang.ressource_form.description') }}</span>
+              <span class="text-sm font-medium text-af-corps">{{ $t('afrolang.ressource_form.description') }}</span>
               <textarea
                 v-model="formDescription"
                 rows="2"
-                class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
+                class="mt-1 w-full rounded-md border border-af-bordure px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
               />
             </label>
             <label v-if="modaleOuvert === 'fichier'" class="block">
-              <span class="text-sm font-medium text-gray-700">{{ $t('afrolang.salle_ressources.fichier_aide') }}</span>
+              <span class="text-sm font-medium text-af-corps">{{ $t('afrolang.salle_ressources.fichier_aide') }}</span>
               <input
                 type="file"
                 accept=".pdf,.png,.jpg,.jpeg,.mp3,.mp4,.webm,.ogg,.wav"
@@ -262,22 +262,22 @@ watch(() => props.salleId, recharger)
               />
             </label>
             <label v-if="modaleOuvert === 'lien'" class="block">
-              <span class="text-sm font-medium text-gray-700">URL</span>
+              <span class="text-sm font-medium text-af-corps">URL</span>
               <input
                 v-model="formUrl"
                 type="url"
                 placeholder="https://..."
-                class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
+                class="mt-1 w-full rounded-md border border-af-bordure px-3 py-2 text-sm focus:border-custom-chocolat focus:outline-none"
               />
             </label>
           </div>
 
-          <p v-if="messageErreur" class="text-sm text-red-700">{{ messageErreur }}</p>
+          <p v-if="messageErreur" class="text-sm text-af-faux">{{ messageErreur }}</p>
 
           <div class="flex justify-end gap-2">
             <button
               type="button"
-              class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              class="rounded-md border border-af-bordure bg-af-surface px-4 py-2 text-sm font-medium text-af-corps hover:bg-af-fond"
               @click="fermerModale"
             >
               {{ $t('commun.actions.annuler') }}
@@ -285,7 +285,7 @@ watch(() => props.salleId, recharger)
             <button
               type="button"
               :disabled="envoiEnCours"
-              class="rounded-md bg-custom-chocolat px-4 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:opacity-50"
+              class="rounded-md bg-custom-chocolat px-4 py-2 text-sm font-medium text-white hover:bg-af-chocolat disabled:opacity-50"
               @click="modaleOuvert === 'fichier' ? envoyerFichier() : envoyerLien()"
             >
               {{ $t('commun.actions.envoyer') }}

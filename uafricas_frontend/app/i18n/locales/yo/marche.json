@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Ti tẹ̀ jáde {quand}",
-    "bandeau": "{type} lórí Afromarket",
+    "bandeau": "{type} lórí AfroZMarket",
     "voir_annonce": "Wo ìpolówó náà",
     "un_membre": "Ọmọ ẹgbẹ́ kan",
     "action": "ti tẹ ìpolówó kan jáde",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Àwọn àyànfẹ́ mi",
-    "sous_titre": "Àwọn ìpolówó Afromarket tí ẹ ti fi pamọ́.",
+    "sous_titre": "Àwọn ìpolówó AfroZMarket tí ẹ ti fi pamọ́.",
     "vide_titre": "Kò sí àyànfẹ́",
     "vide_texte": "Ẹ ṣàwárí ọjà kí ẹ sì fi àwọn ìpolówó kún àwọn àyànfẹ́ yín.",
     "explorer": "Ṣàwárí ọjà",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Ṣé kí a pa ìpolówó yìí rẹ́ pátápátá ?"
   },
   "index": {
-    "titre_page": "Afromarket : Ọjà gbogbo Áfíríkà | AfricanS",
+    "titre_page": "AfroZMarket : Ọjà gbogbo Áfíríkà | AfricanS",
     "meta_description": "Àwọn ìpolówó títà, pàṣípààrọ̀ àti ẹ̀bùn kárí Áfíríkà : iṣẹ́ àgbẹ̀, kọ̀ǹpútà, ilé àti ilẹ̀ àti àwọn mìíràn.",
     "tri_recentes": "Àwọn tuntun jù lọ",
     "sous_titre": "Rà, tà, ṣe pàṣípààrọ̀ kí ẹ sì ran ara yín lọ́wọ́ kárí ilẹ̀ ńlá náà",
-    "aide": "Kí ni Afromarket ?",
+    "aide": "Kí ni AfroZMarket ?",
     "rechercher": "Wá ìpolówó kan",
     "recherche_placeholder": "Ọjà, iṣẹ́, ọ̀rọ̀ kókó…",
     "annonces_mot": "ìpolówó | ìpolówó | ìpolówó",

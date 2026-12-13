@@ -1,6 +1,9 @@
 <template>
   <div class="flex flex-col gap-4">
-    <div class="rounded-lg border border-af-bordure bg-af-fond/40 p-2">
+    <!-- La carte tient dans la hauteur de l'écran : sans borne, son bas
+         passait sous la barre « Valider » de l'écran de partie. La viewBox
+         garde les proportions et la centre. -->
+    <div class="rounded-lg border border-af-bordure bg-af-fond/40 p-2 [&_svg.africa-map]:max-h-[max(320px,calc(100svh-21rem))]!">
       <CommonCarteAfriqueValeurs
         :comptes="{}"
         :selected-iso="solution ? null : choisi"
@@ -37,7 +40,7 @@
         <template v-if="choisi">{{ t('jeu.reponse_carte.votre_choix') }} <strong class="text-af-encre">{{ nomPays(choisi) }}</strong></template>
         <template v-else>{{ t('jeu.reponse_carte.touchez') }}</template>
       </p>
-      <AfricansBouton icone="fa-solid fa-check" :desactive="verrouillee || !choisi" @click="valider">
+      <AfricansBouton v-if="!sansBouton" icone="fa-solid fa-check" :desactive="verrouillee || !choisi" @click="valider">
         {{ t('commun.actions.valider') }}
       </AfricansBouton>
     </div>
@@ -56,6 +59,8 @@ import type { ReponseJoueur, SolutionAPI } from '~/composables/useJeu'
  */
 const props = defineProps<{
   verrouillee?: boolean
+  /** La page porte le bouton de validation (barre d'action fixe) : le composant n'affiche pas le sien. */
+  sansBouton?: boolean
   /** Présente après la correction : colore le bon pays et le pays joué. */
   solution?: SolutionAPI | null
   jouee?: ReponseJoueur | null
@@ -82,6 +87,8 @@ const designer = (iso: string) => {
 const valider = () => {
   if (choisi.value && !props.verrouillee) emit('repondre', { pays: choisi.value })
 }
+
+defineExpose({ valider, pret: computed(() => choisi.value != null) })
 
 // Couleurs de la correction : vert pour le pays attendu, rouge pour un pays
 // joué à tort. Avant la correction, la sélection est colorée par la carte.

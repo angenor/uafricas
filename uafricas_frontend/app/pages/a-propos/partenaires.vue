@@ -1,92 +1,131 @@
+<script setup lang="ts">
+/**
+ * Page publique des partenaires et bailleurs : les organisations dont la
+ * demande a été acceptée, rangées par type de partenariat, et ce qu'apporte un
+ * partenariat (page, publicités dans le fil). Remplace les logos fictifs de
+ * `mocks/homepage`.
+ */
+import { usePartenariat, TYPES_PARTENARIAT, type PartenairePublic } from '~/composables/usePartenariat'
+
+definePageMeta({ layout: false })
+useHead({
+  title: 'Partenaires et bailleurs | AfricanS',
+  meta: [{
+    name: 'description',
+    content: 'Les organisations qui soutiennent AfricanS, et comment devenir partenaire ou bailleur de la plateforme.',
+  }],
+})
+
+const { listerPartenaires } = usePartenariat()
+const { data, status } = await useAsyncData('partenaires-publics', () => listerPartenaires())
+const partenaires = computed<PartenairePublic[]>(() => data.value ?? [])
+
+/** Groupes dans l'ordre des types ; un type inconnu tombe dans « Autres ». */
+const groupes = computed(() => {
+  const connus = TYPES_PARTENARIAT.map(t => ({
+    cle: t.value,
+    titre: t.value === 'Bailleur' ? 'Bailleurs de fonds' : `${t.label}s`,
+    partenaires: partenaires.value.filter(p => p.type_partenariat === t.value),
+  }))
+  const autres = partenaires.value.filter(p => !TYPES_PARTENARIAT.some(t => t.value === p.type_partenariat))
+  return [...connus, { cle: 'autres', titre: 'Autres partenaires', partenaires: autres }].filter(g => g.partenaires.length)
+})
+
+const APPORTS = [
+  { icone: 'fa-solid fa-handshake', titre: 'Une place sur cette page', texte: 'Votre organisation, son logo et son lien, dès l’acceptation de la demande.' },
+  { icone: 'fa-solid fa-bullhorn', titre: 'Des annonces dans le fil', texte: 'Un message, une image et un lien dans le fil d’actualité, relus par l’équipe, pour toute l’Afrique ou les pays de votre choix.' },
+  { icone: 'fa-solid fa-chart-line', titre: 'Des chiffres simples', texte: 'Le nombre d’affichages et de clics de chaque annonce, dans votre espace.' },
+]
+
+const siteAffiche = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
+</script>
+
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-gradient-to-br from-custom-chocolat via-amber-700 to-orange-700 overflow-hidden">
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
+  <NuxtLayout name="africans">
+    <template #fil-ariane>
+      <AfricansFilAriane :segments="[{ libelle: 'À propos', vers: '/a-propos' }, { libelle: 'Partenaires et bailleurs' }]">
+        <template #action>
+          <AfricansBouton icone="fa-solid fa-handshake" vers="/devenir-partenaire">Devenir partenaire</AfricansBouton>
+        </template>
+      </AfricansFilAriane>
+    </template>
+
+    <div class="flex flex-col gap-12">
+      <header class="max-w-prose">
+        <h1 class="text-[32px]/[1.15] text-af-encre">Partenaires et bailleurs</h1>
+        <p class="mt-3 text-[16px]/[1.5] text-af-corps">
+          Institutions, fondations, entreprises et associations qui financent ou accompagnent AfricanS
+          dans sa mission : relier l’Afrique, sa diaspora et ses amis autour de ses langues, de ses
+          cultures et de son développement.
+        </p>
+      </header>
+
+      <div v-if="status === 'pending'" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="n in 3" :key="n" class="h-44 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-8 text-center text-white select-none">
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-sm font-medium mb-4">
-          <font-awesome-icon :icon="['fas', 'handshake']" class="w-4 h-4" />
-          {{ t('apropos.partenaires.badge') }}
-        </div>
-        <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
-        <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
-          <h1 class="absolute inset-0 flex items-center justify-center text-2xl md:text-4xl font-bold font-display transition-opacity duration-300 group-hover:opacity-0">
-            {{ t('coquille.pied.partenaires') }}
-          </h1>
-          <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            {{ t('apropos.partenaires.intro') }}
-          </p>
-        </div>
-      </div>
+      <template v-else-if="groupes.length">
+        <section v-for="g in groupes" :key="g.cle" class="flex flex-col gap-4" :aria-labelledby="`groupe-${g.cle}`">
+          <h2 :id="`groupe-${g.cle}`" class="text-[22px]/[1.3] text-af-encre">
+            {{ g.titre }}
+            <span class="text-[14px]/[1] font-normal tabular-nums text-af-atone">{{ g.partenaires.length }}</span>
+          </h2>
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <article
+              v-for="p in g.partenaires"
+              :key="p.id"
+              class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-5"
+            >
+              <div class="flex h-16 items-center">
+                <img v-if="p.logo_url" :src="p.logo_url" :alt="`Logo de ${p.denomination}`" class="max-h-16 max-w-40 object-contain" />
+                <span v-else class="grid size-14 place-items-center rounded-full bg-af-fond text-[20px] text-af-chocolat">
+                  {{ p.denomination.charAt(0) }}
+                </span>
+              </div>
+              <div>
+                <h3 class="text-[18px]/[1.3] text-af-encre">{{ p.denomination }}</h3>
+                <p class="text-[13px]/[1.4] text-af-atone">
+                  {{ [p.type_organisation, [p.ville, p.pays].filter(Boolean).join(', ')].filter(Boolean).join(' · ') }}
+                </p>
+              </div>
+              <p v-if="p.description" class="line-clamp-3 text-[14px]/[1.5] text-af-corps">{{ p.description }}</p>
+              <a
+                v-if="p.site_web"
+                :href="p.site_web"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto flex items-center gap-1.5 text-[14px]/[1.4] text-af-chocolat hover:underline"
+              >
+                <font-awesome-icon icon="fa-solid fa-globe" class="size-3.5" />{{ siteAffiche(p.site_web) }}
+              </a>
+            </article>
+          </div>
+        </section>
+      </template>
 
-      <div class="absolute bottom-0 left-0 right-0">
-        <svg class="w-full h-12 md:h-16" viewBox="0 0 1440 54" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0 22L60 16.7C120 11 240 1 360 0.7C480 1 600 11 720 16.7C840 22 960 22 1080 16.7C1200 11 1320 1 1380 0.7L1440 0V54H1380C1320 54 1200 54 1080 54C960 54 840 54 720 54C600 54 480 54 360 54C240 54 120 54 60 54H0V22Z" fill="#f9fafb"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 py-4">
-        <CommonBreadcrumbNav />
-      </div>
-    </div>
-
-    <!-- Introduction -->
-    <section class="max-w-7xl mx-auto px-4 md:px-8 py-12">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-custom-chocolat text-2xl sm:text-3xl font-display mb-4">
-          <span class="font-bold">{{ titreReseau.charAt(0) }}</span>{{ titreReseau.slice(1) }}
-        </h2>
-        <p class="text-gray-600 leading-relaxed">
-          {{ t('apropos.partenaires.texte') }}
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center">
+        <p class="text-[16px]/[1.4] font-semibold text-af-encre">Les premiers partenaires arrivent</p>
+        <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
+          Votre organisation soutient l’Afrique et sa diaspora ? Proposez un partenariat : l’équipe vous répond.
         </p>
       </div>
 
-      <!-- Logos partenaires -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-12">
-        <div class="flex flex-wrap justify-center items-center gap-10 sm:gap-14 lg:gap-20">
-          <img
-            v-for="partenaire in partenaires"
-            :key="partenaire.id"
-            class="h-14 sm:h-16 lg:h-20 object-contain max-w-30 sm:max-w-37.5 grayscale hover:grayscale-0 transition-all duration-300"
-            :src="partenaire.logo"
-            :alt="partenaire.nom"
-            loading="lazy"
-          />
+      <section class="flex flex-col gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8" aria-labelledby="titre-apports">
+        <h2 id="titre-apports" class="text-[22px]/[1.3] text-af-encre">Ce qu’apporte un partenariat</h2>
+        <ul class="grid gap-5 md:grid-cols-3">
+          <li v-for="a in APPORTS" :key="a.titre" class="flex gap-3">
+            <font-awesome-icon :icon="a.icone" class="mt-1 size-5 shrink-0 text-af-chocolat" />
+            <div>
+              <p class="text-[16px]/[1.3] font-semibold text-af-encre">{{ a.titre }}</p>
+              <p class="mt-1 text-[14px]/[1.5] text-af-corps">{{ a.texte }}</p>
+            </div>
+          </li>
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <AfricansBouton icone="fa-solid fa-handshake" vers="/devenir-partenaire">Proposer un partenariat</AfricansBouton>
+          <AfricansBouton variante="secondaire" vers="/mon-compte/partenariat">Mon espace partenaire</AfricansBouton>
         </div>
-      </div>
-
-      <!-- CTA -->
-      <div class="text-center mt-12">
-        <p class="text-gray-600 mb-4">{{ t('apropos.partenaires.rejoindre') }}</p>
-        <NuxtLink
-          to="/devenir-partenaire"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-custom-green text-white rounded-full hover:bg-custom-green/90 transition-colors shadow-md"
-        >
-          <font-awesome-icon :icon="['fas', 'handshake']" />
-          {{ t('coquille.lateral.engager.liens.devenir_partenaire.label') }}
-        </NuxtLink>
-      </div>
-    </section>
-  </div>
+      </section>
+    </div>
+  </NuxtLayout>
 </template>
-
-<script setup lang="ts">
-import { partenaires } from '~/mocks/homepage'
-
-const { t } = useI18n()
-// Première lettre mise en gras par le gabarit, quelle que soit la langue.
-const titreReseau = computed(() => t('apropos.partenaires.reseau_titre'))
-
-useHead({
-  title: () => t('apropos.partenaires.titre_page'),
-  meta: [
-    { name: 'description', content: () => t('apropos.partenaires.meta_description') }
-  ]
-})
-</script>

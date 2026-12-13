@@ -185,7 +185,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
             <div class="flex flex-wrap items-center gap-3">
               <select
                 v-model="filtreEmblematique"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.tous_types') }}</option>
                 <option v-for="o in optionsEmblematiques" :key="o.value" :value="o.value">{{ t(o.cle) }}</option>
@@ -193,7 +193,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               <select
                 v-if="villesEmblematiques.length"
                 v-model="filtreVilleEmblematique"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.toutes_villes') }}</option>
                 <option v-for="v in villesEmblematiques" :key="v" :value="v">{{ v }}</option>
@@ -201,7 +201,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               <select
                 v-if="villagesEmblematiques.length"
                 v-model="filtreVillageEmblematique"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.tous_villages') }}</option>
                 <option v-for="v in villagesEmblematiques" :key="v" :value="v">{{ v }}</option>
@@ -217,12 +217,12 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
           </div>
 
           <div v-if="chargementEmblematiques" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
           </div>
 
           <div
             v-else-if="emblematiquesFiltres.length === 0"
-            class="rounded-[10px] border border-af-bordure bg-white py-10 text-center"
+            class="rounded-lg border border-af-bordure bg-af-surface py-10 text-center"
           >
             <p class="text-[14px]/[1.4] text-af-corps">
               {{ filtreEmblematique ? t('opportunite.sites.aucun_type') : t('opportunite.sites.aucun') }}
@@ -260,7 +260,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
             <div class="flex flex-wrap items-center gap-3">
               <select
                 v-model="filtrePrive"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.tous_types') }}</option>
                 <option v-for="o in optionsPrives" :key="o.value" :value="o.value">{{ t(o.cle) }}</option>
@@ -268,7 +268,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               <select
                 v-if="villesPrives.length"
                 v-model="filtreVillePrive"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.toutes_villes') }}</option>
                 <option v-for="v in villesPrives" :key="v" :value="v">{{ v }}</option>
@@ -276,7 +276,7 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
               <select
                 v-if="villagesPrives.length"
                 v-model="filtreVillagePrive"
-                class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               >
                 <option value="">{{ t('opportunite.sites.tous_villages') }}</option>
                 <option v-for="v in villagesPrives" :key="v" :value="v">{{ v }}</option>
@@ -292,12 +292,12 @@ const onDelete = (site: SiteTouristiqueAPI) => ouvrirContribution('suppression',
           </div>
 
           <div v-if="chargementPrives" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
           </div>
 
           <div
             v-else-if="privesFiltres.length === 0"
-            class="rounded-[10px] border border-af-bordure bg-white py-10 text-center"
+            class="rounded-lg border border-af-bordure bg-af-surface py-10 text-center"
           >
             <p class="text-[14px]/[1.4] text-af-corps">
               {{ filtrePrive ? t('opportunite.sites.aucun_type') : t('opportunite.sites.aucun') }}

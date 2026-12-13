@@ -179,7 +179,7 @@ onMounted(async () => {
 
       <!-- Chargement : squelettes à l'anatomie d'une carte du fil. -->
       <div v-if="chargement" class="flex flex-col gap-6">
-        <div v-for="n in 2" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 2" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="flex items-center gap-3 p-4">
             <div class="size-11 animate-pulse rounded-full bg-af-bordure" />
             <div class="h-3 w-1/3 animate-pulse rounded bg-af-bordure" />
@@ -204,7 +204,7 @@ onMounted(async () => {
         <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" :aria-label="$t('vidafrica.accueil.pagination')">
           <button
             type="button"
-            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="page === 1"
             :aria-label="$t('commun.actions.precedent')"
             @click="allerPage(page - 1)"
@@ -219,7 +219,7 @@ onMounted(async () => {
             class="h-10 min-w-10 rounded-lg px-3 text-[14px]/[1.4] font-bold transition"
             :class="p === page
               ? 'bg-af-degrade text-white'
-              : 'border border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
+              : 'border border-af-bordure bg-af-surface text-af-corps hover:bg-af-chocolat/[0.07]'"
             :aria-current="p === page ? 'page' : undefined"
             @click="allerPage(p)"
           >
@@ -228,7 +228,7 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="page === totalPages"
             :aria-label="$t('commun.actions.suivant')"
             @click="allerPage(page + 1)"
@@ -240,7 +240,7 @@ onMounted(async () => {
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
            n'existe », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-video-slash" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ aucunFiltreActif ? $t('vidafrica.accueil.vide') : $t('vidafrica.accueil.vide_recherche') }}

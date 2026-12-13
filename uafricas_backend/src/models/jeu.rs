@@ -39,6 +39,58 @@ pub struct ReglesJeu {
     pub prime_concours_participation: i16,
     /// Trois montants décroissants : 1ʳᵉ, 2ᵉ et 3ᵉ place d'un concours.
     pub prime_concours_podium: Vec<i16>,
+    /// Prime par étoile nouvelle d'une étape du Tour d'Afrique (feature 020).
+    #[serde(default = "prime_etoile_par_defaut")]
+    pub prime_etoile_tour: i16,
+    /// Départ du Tour d'un membre sans pays africain (feature 020, R5).
+    #[serde(default)]
+    pub pays_depart_tour_id: Option<Uuid>,
+    /// « Quatre regards, un mot » (feature 026) : coût d'un indice, en
+    /// pourcentage du score de l'épreuve. Jamais des points d'engagement.
+    #[serde(default = "cout_lettre_par_defaut")]
+    pub cout_indice_lettre_pct: i16,
+    #[serde(default = "cout_intrus_par_defaut")]
+    pub cout_indice_intrus_pct: i16,
+    /// Visites guidées (feature 023) : prime de la première visite terminée,
+    /// puis prime par étoile nouvelle. Bornes : `ck_regles_prime_*visite` (0 à 1000).
+    #[serde(default = "prime_visite_par_defaut")]
+    pub prime_visite: i16,
+    #[serde(default = "prime_etoile_visite_par_defaut")]
+    pub prime_etoile_visite: i16,
+    /// Contes du terroir (feature 027) : prime de la première lecture terminée,
+    /// puis prime par étoile nouvelle. Bornes : `ck_regles_prime_*conte` (0 à 1000).
+    #[serde(default = "prime_conte_par_defaut")]
+    pub prime_conte: i16,
+    #[serde(default = "prime_etoile_conte_par_defaut")]
+    pub prime_etoile_conte: i16,
+}
+
+fn prime_visite_par_defaut() -> i16 {
+    50
+}
+
+fn prime_etoile_visite_par_defaut() -> i16 {
+    20
+}
+
+fn prime_conte_par_defaut() -> i16 {
+    30
+}
+
+fn prime_etoile_conte_par_defaut() -> i16 {
+    15
+}
+
+fn cout_lettre_par_defaut() -> i16 {
+    25
+}
+
+fn cout_intrus_par_defaut() -> i16 {
+    30
+}
+
+fn prime_etoile_par_defaut() -> i16 {
+    5
 }
 
 pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_semaine, taille_duel, \
@@ -46,7 +98,9 @@ pub const REGLES_COLONNES: &str = "taille_partie, taille_defi_jour, taille_defi_
      prime_defi_semaine, prime_duel_victoire, prime_duel_nul, delai_duel_h, delai_direct_min, \
      grace_direct_s, pause_revelation_s, duels_comptes_par_paire_jour, \
      duels_comptes_par_membre_jour, joueurs_par_pays, majoration_ordre_paires_s, \
-     prime_concours_participation, prime_concours_podium";
+     prime_concours_participation, prime_concours_podium, prime_etoile_tour, pays_depart_tour_id, \
+     cout_indice_lettre_pct, cout_indice_intrus_pct, prime_visite, prime_etoile_visite, \
+     prime_conte, prime_etoile_conte";
 
 impl ReglesJeu {
     /// Score d'une bonne réponse selon le niveau de difficulté (1 à 3).
@@ -102,13 +156,39 @@ pub struct EpreuveRow {
     pub valeurs: Option<Vec<String>>,
     /// carte : le pays attendu.
     pub reponse_pays_id: Option<Uuid>,
+    /// pays_multiples (migration 60) : les pays à cocher tous, et ceux qu'on
+    /// peut cocher sans être compté faux.
+    pub pays_requis_ids: Option<Vec<Uuid>>,
+    pub pays_toleres_ids: Option<Vec<Uuid>>,
+    /// Forme de dérivation (`None` pour une saisie) : la silhouette et le
+    /// pays mystère ont des règles propres (feature 021).
+    pub forme: Option<String>,
+    /// Le pays dont parle l'épreuve.
+    pub pays_id: Option<Uuid>,
+    /// Auteur et licence du média (migration 46) : montrés à la correction
+    /// seulement, ils trahiraient souvent la réponse avec la question.
+    pub media_credit: Option<String>,
+    pub media_source_url: Option<String>,
+    /// mot (feature 026) : le mot attendu, dans sa graphie. JAMAIS servi avant
+    /// la réponse ; la réserve est dans `propositions`, une lettre par élément.
+    pub mot: Option<String>,
+    pub mot_langue: Option<String>,
+    pub mot_traduction: Option<String>,
+    /// mot : les quatre photos, tableaux alignés (url, texte alternatif neutre,
+    /// crédit « auteur · licence », page d'origine).
+    pub photos_url: Option<Vec<String>>,
+    pub photos_alt: Option<Vec<String>>,
+    pub photos_credit: Option<Vec<String>>,
+    pub photos_source: Option<Vec<String>>,
 }
 
 /// La SEULE liste de colonnes d'une épreuve : toute lecture d'[`EpreuveRow`]
 /// passe par elle, une colonne ajoutée ne peut donc être oubliée nulle part.
 pub const EPREUVE_COLONNES: &str = "e.id, e.module_code, e.enonce, e.media_type, e.media_url, \
      e.propositions, e.bonne_reponse, e.explication, e.difficulte, e.type_source, e.source_id, \
-     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id";
+     e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id, \
+     e.media_credit, e.media_source_url, e.mot, e.mot_langue, e.mot_traduction, e.photos_url, \
+     e.photos_alt, e.photos_credit, e.photos_source, e.pays_requis_ids, e.pays_toleres_ids";
 
 /// Une proposition telle qu'elle est servie : `cle` est son rang d'origine dans
 /// l'épreuve. Il ne révèle rien, le client ne sait pas lequel est le bon.
@@ -134,6 +214,50 @@ pub struct EpreuveServie {
     pub propositions: Vec<PropositionServie>,
     /// paires : la colonne de droite, mélangée indépendamment de la gauche.
     pub appariements: Option<Vec<PropositionServie>>,
+    /// mot (feature 026) : les quatre photos, sans crédit (il trahirait le mot).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub photos: Option<Vec<PhotoServie>>,
+    /// mot : le nombre de cases à remplir.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nb_lettres: Option<i16>,
+    /// mot : les indices déjà achetés pour ce rang, joints par l'appelant qui
+    /// connaît la partie (une épreuve seule ne les connaît pas).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub indices: Option<EtatIndices>,
+    /// pays_multiples : le nombre de pays requis ; choix_multiples : le nombre
+    /// de bonnes propositions (migration 60). Ne révèle pas lesquels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nb_attendus: Option<i16>,
+}
+
+/// Une photo d'épreuve « mot », telle que servie avant la réponse.
+#[derive(Debug, Clone, Serialize)]
+pub struct PhotoServie {
+    pub url: String,
+    pub alternative: String,
+}
+
+/// Une lettre révélée par indice : la case (à partir de 1) et la clé de la
+/// réserve qui la remplit, verrouillée.
+#[derive(Debug, Clone, Serialize)]
+pub struct LettreRevelee {
+    pub position: i16,
+    pub cle: i16,
+}
+
+/// État des indices d'une épreuve « mot » dans une partie (feature 026, R5).
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct EtatIndices {
+    pub lettres: Vec<LettreRevelee>,
+    /// Clés des lettres intruses, retirées de la réserve.
+    pub intrus: Vec<i16>,
+    /// Coût cumulé, en pourcentage du score de l'épreuve.
+    pub cout_pct: i16,
+    /// Faux en duel : le duel se gagne au compte des bonnes réponses.
+    pub disponibles: bool,
+    /// Prix de chaque indice, en pourcentage, pour l'afficher avant l'achat.
+    pub cout_lettre_pct: i16,
+    pub cout_intrus_pct: i16,
 }
 
 /// La réponse d'un membre, quel que soit le type de l'épreuve : UNE seule des
@@ -154,11 +278,26 @@ pub struct ReponseJoueur {
     /// carte : code ISO2 du pays désigné.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pays: Option<String>,
+    /// mot (feature 026) : clés de la réserve, dans l'ordre des cases.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lettres: Option<Vec<i16>>,
+    /// choix_multiples (migration 60) : les clés cochées, sans ordre.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cles: Option<Vec<i16>>,
+    /// pays_multiples (migration 60) : codes ISO2 des pays cochés.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pays_multiples: Option<Vec<String>>,
 }
 
 impl ReponseJoueur {
     pub fn est_vide(&self) -> bool {
-        self.cle.is_none() && self.ordre.is_none() && self.paires.is_none() && self.pays.is_none()
+        self.cle.is_none()
+            && self.ordre.is_none()
+            && self.paires.is_none()
+            && self.pays.is_none()
+            && self.lettres.is_none()
+            && self.cles.is_none()
+            && self.pays_multiples.is_none()
     }
 }
 
@@ -183,6 +322,18 @@ pub struct Solution {
     pub valeurs: Option<std::collections::BTreeMap<i16, String>>,
     /// carte : le bon pays.
     pub bon_pays: Option<PaysCorrection>,
+    /// pays_multiples (migration 60) : les pays requis, puis ceux tolérés.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bons_pays: Option<Vec<PaysCorrection>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_toleres: Option<Vec<PaysCorrection>>,
+    /// mot (feature 026) : le mot attendu, sa langue et sa traduction.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot_langue: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mot_traduction: Option<String>,
 }
 
 /// Ce qu'un membre reçoit APRÈS sa réponse, ou après l'expiration du temps.
@@ -202,6 +353,40 @@ pub struct Correction {
     pub lien: Option<String>,
     pub score_gagne: i32,
     pub signalable: bool,
+    /// Crédit du média de l'épreuve (auteur · licence), s'il en a un.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub credit_media: Option<String>,
+    /// Page d'origine du média, pour l'attribution CC BY.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_media: Option<String>,
+    /// mot (feature 026) : le crédit de chacune des quatre photos.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub credits_photos: Option<Vec<CreditPhoto>>,
+}
+
+/// Crédit d'une photo d'épreuve « mot », servi à la correction seulement.
+#[derive(Debug, Clone, Serialize)]
+pub struct CreditPhoto {
+    pub credit: String,
+    pub source: Option<String>,
+}
+
+impl CreditPhoto {
+    /// Les crédits alignés d'une épreuve « mot » ; `None` pour les autres types.
+    pub fn de(epreuve: &EpreuveRow) -> Option<Vec<CreditPhoto>> {
+        let credits = epreuve.photos_credit.as_ref()?;
+        let sources = epreuve.photos_source.clone().unwrap_or_default();
+        Some(
+            credits
+                .iter()
+                .enumerate()
+                .map(|(i, c)| CreditPhoto {
+                    credit: c.clone(),
+                    source: sources.get(i).filter(|s| !s.trim().is_empty()).cloned(),
+                })
+                .collect(),
+        )
+    }
 }
 
 // ─── Parties ─────────────────────────────────────────────────────────────────
@@ -222,10 +407,16 @@ pub struct PartieRow {
     pub score_gagne: i32,
     pub temps_total_ms: i32,
     pub created_at: DateTime<Utc>,
+    /// Le pays d'une partie filtrée, et celui d'une étape du Tour (feature 020).
+    pub pays_id: Option<Uuid>,
+    /// « Pose le pays » : zone et indice (feature 020).
+    pub zone: Option<String>,
+    pub indice: Option<String>,
 }
 
 pub const PARTIE_COLONNES: &str = "id, utilisateur_id, module_code, cadre, defi_id, duel_id, \
-     epreuve_ids, rang_courant, presentee_at, etat, bonnes, score_gagne, temps_total_ms, created_at";
+     epreuve_ids, rang_courant, presentee_at, etat, bonnes, score_gagne, temps_total_ms, created_at, \
+     pays_id, zone, indice";
 
 #[derive(Debug, Deserialize)]
 pub struct CreerPartieRequest {
@@ -274,6 +465,10 @@ pub struct PartieResponse {
     pub temps_epreuve_s: i16,
     pub bonnes: i16,
     pub score_gagne: i32,
+    /// Temps de réponse cumulé, mesuré par le serveur : celui que compare le
+    /// record de « Pose le pays » (feature 020). Les pauses entre deux
+    /// questions n'y sont pas.
+    pub temps_total_ms: i32,
     /// Renseignés seulement quand la partie est terminée ou close (le bilan).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub score_total: Option<i32>,
@@ -283,6 +478,16 @@ pub struct PartieResponse {
     /// score. Bilan seulement.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rang_saison: Option<i64>,
+    /// Bilan d'une série « Pose le pays » terminée (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pose: Option<crate::models::jeu_tour::BilanPose>,
+    /// Bilan d'une étape du Tour d'Afrique terminée (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub etape: Option<crate::models::jeu_tour::BilanEtape>,
+    /// Pays d'une étape du Tour, dès la première épreuve : l'en-tête de la
+    /// partie le nomme sans attendre le bilan (feature 020).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_etape: Option<PaysEtape>,
 }
 
 /// Réponse de `POST /parties/{id}/suivante`.
@@ -754,4 +959,11 @@ pub struct RepondreDirectRequest {
     pub rang: i16,
     #[serde(flatten)]
     pub reponse: ReponseJoueur,
+}
+
+/// Pays d'une étape du Tour d'Afrique (feature 020).
+#[derive(Debug, Serialize)]
+pub struct PaysEtape {
+    pub iso: String,
+    pub nom: String,
 }

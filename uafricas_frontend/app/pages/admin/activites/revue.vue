@@ -22,7 +22,38 @@ import type { ApiResponse, PaginatedResponse } from '~/types/admin'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
-const { listerModules, listerFormes, deriver, revue } = useAdminJeu()
+const { listerModules, listerFormes, deriver, revue, etatMediasExternes, rapatrierMedias } = useAdminJeu()
+
+// Médias externes (Lot 7) : une URL comme `flagcdn.com/ly.svg` donne la réponse
+// avant la réponse. On les compte, et on propose de les rapatrier.
+const mediasExternes = ref(0)
+const rapatriement = ref(false)
+const chargerMediasExternes = async () => {
+  try {
+    mediasExternes.value = await etatMediasExternes()
+  }
+  catch {
+    mediasExternes.value = 0
+  }
+}
+const lancerRapatriement = async () => {
+  rapatriement.value = true
+  erreur.value = ''
+  try {
+    const bilan = await rapatrierMedias()
+    message.value = bilan
+      ? `${bilan.rapatries} image${bilan.rapatries > 1 ? 's' : ''} rapatriée${bilan.rapatries > 1 ? 's' : ''}`
+        + (bilan.echecs.length ? `, ${bilan.echecs.length} échec${bilan.echecs.length > 1 ? 's' : ''} (à revoir)` : '')
+      : ''
+    await chargerMediasExternes()
+  }
+  catch (e) {
+    erreur.value = messageErreurAdminJeu(e)
+  }
+  finally {
+    rapatriement.value = false
+  }
+}
 const { adminFetch } = useAdmin()
 
 const modules = ref<ModuleAdminAPI[]>([])
@@ -137,9 +168,18 @@ const decider = async (decision: 'accepter' | 'rejeter', ids: string[], motif?: 
   if (ids.length === 0) return
   erreur.value = ''
   bilanRevue.value = null
+  // Quatre regards (feature 026, FR-018) : accepter une épreuve « mot » vaut
+  // confirmation qu'aucune de ses photos ne montre le mot écrit.
+  const avecMot = decision === 'accepter'
+    && epreuves.value.some(e => ids.includes(e.id) && e.type_reponse === 'mot')
+  let motAbsentConfirme = false
+  if (avecMot) {
+    motAbsentConfirme = confirm('Des épreuves « Quatre regards » sont sélectionnées. Confirmez-vous qu\'aucune de leurs photos ne montre le mot écrit ?')
+    if (!motAbsentConfirme) return
+  }
   enCours.value = true
   try {
-    const bilan = await revue(ids, decision, motif)
+    const bilan = await revue(ids, decision, motif, motAbsentConfirme)
     bilanRevue.value = bilan ?? null
     if (bilan) {
       notifier(decision === 'accepter'
@@ -174,7 +214,10 @@ watch(page, () => {
   chargerEpreuves().catch(e => { erreur.value = messageErreurAdminJeu(e) })
 })
 
-onMounted(rafraichir)
+onMounted(() => {
+  rafraichir()
+  chargerMediasExternes()
+})
 </script>
 
 <template>
@@ -192,6 +235,17 @@ onMounted(rafraichir)
     </div>
 
     <template v-else>
+      <div v-if="mediasExternes > 0" class="alert alert-warning mb-4 text-sm">
+        <span>
+          {{ mediasExternes }} épreuve{{ mediasExternes > 1 ? 's' : '' }} servent une image hébergée ailleurs.
+          Son adresse peut donner la réponse (par exemple le code du pays dans l'adresse d'un drapeau).
+        </span>
+        <button class="btn btn-sm" :disabled="rapatriement" @click="lancerRapatriement">
+          <span v-if="rapatriement" class="loading loading-spinner loading-xs" />
+          Rapatrier les images
+        </button>
+      </div>
+
       <!-- 1. Proposer des épreuves -->
       <section class="mb-6">
         <h2 class="mb-3 text-lg font-bold">Proposer des épreuves</h2>
@@ -342,13 +396,18 @@ onMounted(rafraichir)
                     alt=""
                     class="mt-2 h-16 rounded border border-base-300"
                   >
+                  <AdminJeuApercuQuatreRegards v-if="e.type_reponse === 'mot'" :epreuve="e" />
                   <AdminJeuApercuSolution
+                    v-else
                     :type-reponse="e.type_reponse"
                     :propositions="e.propositions"
                     :bonne-reponse="e.bonne_reponse"
                     :pays-nom="e.reponse_pays_nom"
                     :elements="e.elements_attendus"
                     :paires="e.paires_attendues"
+                    :solution="e.solution"
+                    :pays-requis="e.pays_requis_noms"
+                    :pays-toleres="e.pays_toleres_noms"
                   />
                   <p v-if="e.explication" class="mt-2 text-sm text-base-content/70">{{ e.explication }}</p>
                 </div>

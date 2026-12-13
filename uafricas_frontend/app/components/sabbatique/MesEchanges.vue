@@ -80,7 +80,7 @@
           v-for="c in candidatures"
           v-else
           :key="c.id"
-          class="bg-white border rounded-lg p-3 mb-2"
+          class="bg-af-surface border rounded-lg p-3 mb-2"
           :class="c.est_retenu ? 'border-af-vert' : 'border-af-bordure'"
         >
           <div class="flex items-start justify-between gap-3">

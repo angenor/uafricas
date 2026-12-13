@@ -299,8 +299,8 @@ onBeforeUnmount(() => {
   <div
     ref="racine"
     :style="styleFenetre"
-    class="fixed z-[80] bg-gray-900 flex flex-col overflow-hidden shadow-2xl border border-white/10"
-    :class="[deplace ? 'select-none' : '', plein ? 'rounded-none' : 'rounded-2xl']"
+    class="fixed z-[80] bg-af-encre flex flex-col overflow-hidden shadow-md border border-white/10"
+    :class="[deplace ? 'select-none' : '', plein ? 'rounded-none' : 'rounded-lg']"
   >
     <!-- En-tête (zone de déplacement) -->
     <header
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
             v-if="autre.photoUrl"
             :src="autre.photoUrl.startsWith('http') ? autre.photoUrl : `${config.public.apiBaseUrl}${autre.photoUrl}`"
             :alt="nomComplet"
-            class="w-24 h-24 rounded-full object-cover border-2 border-white/20 shadow-lg"
+            class="w-24 h-24 rounded-full object-cover border-2 border-white/20 shadow-md"
             :class="(etat === 'attente' || etat === 'connexion') ? 'animate-pulse' : ''"
           >
           <div
@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
         <font-awesome-icon
           v-else-if="etat === 'echec'"
           icon="fa-solid fa-triangle-exclamation"
-          class="text-2xl mb-3 text-amber-400"
+          class="text-2xl mb-3 text-af-or"
         />
         <font-awesome-icon
           v-else
@@ -394,7 +394,7 @@ onBeforeUnmount(() => {
         <button
           v-if="enRepli"
           type="button"
-          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition"
+          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition"
           @click="ouvrirMessagerie"
         >
           <font-awesome-icon icon="fa-solid fa-comments" />
@@ -404,11 +404,11 @@ onBeforeUnmount(() => {
 
       <!-- Flux local (vignette) : bascule à gauche quand la discussion est ouverte -->
       <div
-        class="absolute bottom-4 w-32 h-44 sm:w-40 sm:h-28 rounded-xl overflow-hidden border-2 border-white/30 shadow-lg bg-black transition-all"
+        class="absolute bottom-4 w-32 h-44 sm:w-40 sm:h-28 rounded-lg overflow-hidden border-2 border-white/30 shadow-md bg-black transition-all"
         :class="chatOuvert ? 'left-4' : 'right-4'"
       >
         <video ref="videoLocal" autoplay playsinline muted class="w-full h-full" :class="partageEcran ? 'object-contain' : 'object-cover'" />
-        <div v-if="!cameraActive && !partageEcran" class="absolute inset-0 flex items-center justify-center bg-gray-800 text-white/50">
+        <div v-if="!cameraActive && !partageEcran" class="absolute inset-0 flex items-center justify-center bg-af-encre text-white/50">
           <font-awesome-icon icon="fa-solid fa-video-slash" />
         </div>
         <div v-if="partageEcran" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-custom-green/90 text-white text-[10px] font-semibold flex items-center gap-1">
@@ -421,7 +421,7 @@ onBeforeUnmount(() => {
       <Transition name="slide-chat">
         <div
           v-if="chatOuvert"
-          class="absolute inset-y-0 right-0 w-full max-w-[22rem] bg-white flex flex-col shadow-2xl border-s border-gray-200 z-30"
+          class="absolute inset-y-0 right-0 w-full max-w-[22rem] bg-af-surface flex flex-col shadow-md border-s border-af-bordure z-30"
         >
           <SocialFenetreConversation :ami="autre" @retour="chatOuvert = false" />
         </div>
@@ -433,7 +433,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
-        :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
+        :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-af-faux text-white'"
         :aria-label="microActif ? t('social.salle.couper_micro') : t('social.salle.activer_micro')"
         @click="basculerMicro"
       >
@@ -442,7 +442,7 @@ onBeforeUnmount(() => {
       <button
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
-        :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
+        :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-af-faux text-white'"
         :aria-label="cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
         @click="basculerCamera"
       >
@@ -459,7 +459,7 @@ onBeforeUnmount(() => {
         <font-awesome-icon icon="fa-solid fa-comments" />
         <span
           v-if="nonLusChat > 0"
-          class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-gray-900"
+          class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 bg-af-faux text-white text-[10px] font-bold rounded-full flex items-center justify-center border border-af-encre"
         >{{ nonLusChat > 9 ? '9+' : nonLusChat }}</span>
       </button>
       <button
@@ -475,7 +475,7 @@ onBeforeUnmount(() => {
       </button>
       <button
         type="button"
-        class="w-14 h-12 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition"
+        class="w-14 h-12 rounded-full bg-af-faux hover:bg-af-faux text-white flex items-center justify-center transition"
         :aria-label="t('social.appel.raccrocher')"
         @click="quitter"
       >

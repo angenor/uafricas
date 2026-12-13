@@ -1,17 +1,17 @@
 <template>
-  <div class="fixed inset-0 z-[9998] flex h-screen flex-col bg-gray-900 text-white">
+  <div class="fixed inset-0 z-[9998] flex h-screen flex-col bg-af-encre text-white">
     <!-- En-tête -->
-    <header class="flex items-center justify-between gap-3 border-b border-gray-700 bg-gray-800 px-4 py-2">
+    <header class="flex items-center justify-between gap-3 border-b border-af-encre bg-af-encre px-4 py-2">
       <div class="flex min-w-0 items-center gap-3">
         <h2 class="truncate text-base font-bold sm:text-lg">{{ titre || t('evenements.direct.salle.direct') }}</h2>
         <span
           v-if="connectionState === 'connected'"
-          class="flex shrink-0 animate-pulse items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-medium text-white"
+          class="flex shrink-0 animate-pulse items-center gap-1 rounded-full bg-af-faux px-2 py-0.5 text-xs font-medium text-white"
         >
           <font-awesome-icon :icon="['fas', 'circle']" class="h-1.5 w-1.5" />
           {{ t('evenements.direct.salle.badge_direct') }}
         </span>
-        <span class="shrink-0 text-xs text-gray-400">
+        <span class="shrink-0 text-xs text-af-atone">
           <font-awesome-icon :icon="['fas', 'users']" class="me-1 h-3 w-3" />{{ nombrePresents }}
         </span>
       </div>
@@ -20,16 +20,16 @@
           v-if="estOrganisateur"
           type="button"
           class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-          :class="moderationOuverte ? 'bg-amber-500 text-white' : 'bg-gray-700/60 text-amber-300 hover:bg-gray-700'"
+          :class="moderationOuverte ? 'bg-af-or text-white' : 'bg-af-encre/60 text-af-or hover:bg-af-encre'"
           @click="moderationOuverte = !moderationOuverte"
         >
           <font-awesome-icon :icon="['fas', 'shield-halved']" class="h-4 w-4" />
-          <span v-if="demandes.length" class="rounded-full bg-amber-500 px-1.5 text-[10px] text-white">{{ demandes.length }}</span>
+          <span v-if="demandes.length" class="rounded-full bg-af-or px-1.5 text-[10px] text-white">{{ demandes.length }}</span>
         </button>
         <button
           type="button"
           class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-          :class="chatOuvert ? 'bg-custom-green text-white' : 'bg-gray-700/60 text-emerald-300 hover:bg-gray-700'"
+          :class="chatOuvert ? 'bg-custom-green text-white' : 'bg-af-encre/60 text-af-vert hover:bg-af-encre'"
           @click="chatOuvert = !chatOuvert"
         >
           <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4" />
@@ -40,7 +40,7 @@
     <!-- Bandeau d'état -->
     <div
       v-if="connectionState === 'reconnecting'"
-      class="flex items-center justify-center gap-2 border-b border-amber-500/40 bg-amber-500/20 px-4 py-2 text-center text-sm text-amber-300"
+      class="flex items-center justify-center gap-2 border-b border-af-or/40 bg-af-or/20 px-4 py-2 text-center text-sm text-af-or"
     >
       <font-awesome-icon :icon="['fas', 'spinner']" class="h-4 w-4 animate-spin" />
       {{ t('evenements.direct.salle.reconnexion') }}
@@ -48,10 +48,10 @@
 
     <!-- Repli en cas d'échec de connexion (FR-023) -->
     <div v-if="erreurConnexion" class="flex flex-1 items-center justify-center p-6">
-      <div class="max-w-md rounded-2xl bg-gray-800 p-8 text-center">
-        <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mb-4 text-4xl text-amber-400" />
+      <div class="max-w-md rounded-lg bg-af-encre p-8 text-center">
+        <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="mb-4 text-4xl text-af-or" />
         <h3 class="mb-2 text-lg font-semibold">{{ t('evenements.direct.salle.connexion_impossible') }}</h3>
-        <p class="mb-6 text-sm text-gray-400">
+        <p class="mb-6 text-sm text-af-atone">
           {{ t('evenements.direct.salle.service_indisponible') }}
         </p>
         <div class="flex flex-col items-center gap-3">
@@ -68,12 +68,12 @@
             :href="lienEnLigne"
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2 text-sm text-blue-300 hover:underline"
+            class="inline-flex items-center gap-2 text-sm text-af-surface hover:underline"
           >
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" />
             {{ t('evenements.direct.salle.lien_externe') }}
           </a>
-          <button type="button" class="text-sm text-gray-400 hover:text-white" @click="emit('quitter')">
+          <button type="button" class="text-sm text-af-atone hover:text-white" @click="emit('quitter')">
             {{ t('evenements.direct.salle.revenir') }}
           </button>
         </div>
@@ -83,7 +83,7 @@
     <!-- Zone principale : vidéos + panneaux -->
     <div v-else class="flex min-h-0 flex-1">
       <!-- Grille vidéo -->
-      <div class="relative flex flex-1 items-center justify-center overflow-hidden bg-gray-950 p-3">
+      <div class="relative flex flex-1 items-center justify-center overflow-hidden bg-af-encre p-3">
         <div
           v-if="tuilesVideo.length"
           class="grid h-full w-full gap-3"
@@ -92,7 +92,7 @@
           <div
             v-for="p in tuilesVideo"
             :key="p.identity + (p.screenTrack ? '-screen' : '')"
-            class="relative flex items-center justify-center overflow-hidden rounded-xl bg-gray-800"
+            class="relative flex items-center justify-center overflow-hidden rounded-lg bg-af-encre"
           >
             <video
               v-stream="p.screenTrack || p.videoTrack"
@@ -103,13 +103,13 @@
               :class="p.screenTrack ? 'object-contain' : 'object-cover'"
             />
             <span class="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-md bg-black/60 px-2 py-0.5 text-xs">
-              <font-awesome-icon v-if="p.isMuted" :icon="['fas', 'microphone-slash']" class="h-3 w-3 text-red-400" />
+              <font-awesome-icon v-if="p.isMuted" :icon="['fas', 'microphone-slash']" class="h-3 w-3 text-af-faux" />
               {{ p.name }}{{ p.isLocal ? t('evenements.direct.salle.vous') : '' }}
             </span>
           </div>
         </div>
         <!-- Placeholder si aucun diffuseur n'a activé sa caméra/écran -->
-        <div v-else class="text-center text-gray-400">
+        <div v-else class="text-center text-af-atone">
           <font-awesome-icon :icon="['fas', 'video']" class="mb-3 text-5xl opacity-40" />
           <p class="text-sm">
             {{ estDiffuseur ? t('evenements.direct.salle.activez_camera') : t('evenements.direct.salle.attente_organisateur') }}

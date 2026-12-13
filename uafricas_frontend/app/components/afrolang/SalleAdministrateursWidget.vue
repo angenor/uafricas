@@ -16,7 +16,7 @@ const isCompact = computed(() => props.taille === 'sm')
 </script>
 
 <template>
-  <div v-if="administrateurs.length > 0" class="rounded-xl border border-custom-chocolat/20 bg-amber-50/50 px-4 py-3">
+  <div v-if="administrateurs.length > 0" class="rounded-lg border border-custom-chocolat/20 bg-af-or/50 px-4 py-3">
     <div class="flex items-center gap-2 mb-2">
       <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-custom-chocolat/15 text-custom-chocolat text-xs font-bold">
         ★
@@ -24,7 +24,7 @@ const isCompact = computed(() => props.taille === 'sm')
       <span :class="[isCompact ? 'text-xs' : 'text-sm', 'font-semibold uppercase tracking-wide text-custom-chocolat']">
         {{ $t('afrolang.administrateurs.titre') }}
       </span>
-      <span :class="[isCompact ? 'text-xs' : 'text-xs', 'text-gray-500']">
+      <span :class="[isCompact ? 'text-xs' : 'text-xs', 'text-af-atone']">
         ({{ administrateurs.length }})
       </span>
     </div>
@@ -33,7 +33,7 @@ const isCompact = computed(() => props.taille === 'sm')
       <li
         v-for="a in visibles"
         :key="a.utilisateur_id"
-        class="inline-flex items-center gap-2 rounded-full bg-white border border-custom-chocolat/20 px-2.5 py-1 shadow-sm"
+        class="inline-flex items-center gap-2 rounded-full bg-af-surface border border-custom-chocolat/20 px-2.5 py-1 shadow-sm"
         :title="$t('afrolang.administrateurs.infobulle', { nom: `${a.prenom} ${a.nom}` })"
       >
         <img
@@ -48,7 +48,7 @@ const isCompact = computed(() => props.taille === 'sm')
         >
           {{ (a.prenom?.[0] || '') + (a.nom?.[0] || '') }}
         </span>
-        <span :class="[isCompact ? 'text-xs' : 'text-sm', 'text-gray-800']">
+        <span :class="[isCompact ? 'text-xs' : 'text-sm', 'text-af-encre']">
           {{ a.prenom }} {{ a.nom }}
         </span>
       </li>

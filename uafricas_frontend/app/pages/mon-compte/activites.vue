@@ -103,12 +103,12 @@ watch(page, () => {
       </header>
 
       <div v-if="chargement" class="flex flex-col gap-6">
-        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <p
         v-else-if="erreur || !jeu"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreur || t('jeu.mes_activites.echec_court') }}
@@ -129,10 +129,13 @@ watch(page, () => {
         <!-- Concours (feature 014) : absent si le membre n'a rien déposé -->
         <JeuMesParticipationsConcours />
 
+        <!-- Contes du terroir (feature 027) : le carnet des contes écoutés -->
+        <JeuConteCarnetContes />
+
         <!-- Distinctions du jeu -->
         <section
           v-if="distinctions.obtenues.length || distinctions.aDebloquer.length"
-          class="rounded-[10px] border border-af-bordure bg-af-surface p-6"
+          class="rounded-lg border border-af-bordure bg-af-surface p-6"
         >
           <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.distinctions') }}</h2>
           <p class="mt-1 text-[14px]/[1.5] text-af-corps">
@@ -164,7 +167,7 @@ watch(page, () => {
         <!-- État vide : rien joué encore -->
         <section
           v-if="jeu.score_total === 0 && (historique?.total ?? 0) === 0"
-          class="rounded-[10px] border border-af-bordure bg-af-surface p-8 text-center"
+          class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center"
         >
           <font-awesome-icon icon="fa-solid fa-gamepad" class="text-4xl text-af-chocolat" />
           <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.pas_joue') }}</h2>
@@ -175,7 +178,7 @@ watch(page, () => {
 
         <template v-else>
           <section class="grid gap-6 lg:grid-cols-2">
-            <div class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
+            <div class="rounded-lg border border-af-bordure bg-af-surface p-6">
               <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.par_module') }}</h2>
               <p v-if="jeu.par_module.length === 0" class="mt-3 text-[14px]/[1.5] text-af-atone">
                 {{ t('jeu.mes_activites.aucun_module') }}
@@ -192,7 +195,7 @@ watch(page, () => {
               </dl>
             </div>
 
-            <div class="rounded-[10px] border border-af-bordure bg-af-surface p-6">
+            <div class="rounded-lg border border-af-bordure bg-af-surface p-6">
               <h2 class="text-[17px]/[1.4] font-bold text-af-encre">{{ t('jeu.mes_activites.par_origine') }}</h2>
               <dl class="mt-3 flex flex-col">
                 <div
@@ -210,7 +213,7 @@ watch(page, () => {
             </div>
           </section>
 
-          <section class="rounded-[10px] border border-af-bordure bg-af-surface">
+          <section class="rounded-lg border border-af-bordure bg-af-surface">
             <h2 class="px-5 pt-5 pb-3 text-[17px]/[1.4] font-bold text-af-encre">
               {{ t('jeu.mes_activites.historique') }}
               <span class="font-normal text-af-atone">({{ historique?.total ?? 0 }})</span>

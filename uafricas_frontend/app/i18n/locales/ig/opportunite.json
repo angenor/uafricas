@@ -43,7 +43,10 @@
       "podium": "Ndị mmeri",
       "quatre_dix": "Ọkwa 4 ruo 10",
       "onze_vingt_cinq": "Ọkwa 11 ruo 25",
-      "au_dela": "Karịa nke ahụ"
+      "au_dela": "Karịa nke ahụ",
+      "premier": "1st",
+      "deuxieme": "2nd",
+      "troisieme": "3rd"
     }
   },
   "erreurs": {

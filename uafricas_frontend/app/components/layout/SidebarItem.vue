@@ -1,7 +1,7 @@
 <template>
   <div
     class="mt-5 cursor-pointer transition-all duration-200 text-center"
-    :class="active ? 'scale-110 text-custom-green drop-shadow-lg' : 'text-white hover:scale-110'"
+    :class="active ? 'scale-110 text-custom-green' : 'text-white'"
     @click="$emit('toggle')"
   >
     <div

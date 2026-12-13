@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-gradient-to-br from-af-chocolat/5 via-white to-af-vert/5 pt-16 pb-10">
+  <section class="pt-16 pb-10 bg-af-chocolat/5">
     <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
       <!-- Contenu texte -->
       <div class="flex-1 text-center md:text-start">
@@ -14,7 +14,7 @@
         <div v-if="estConnecte" class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
           <button
             @click="$emit('creer-avis')"
-            class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-lg transition-colors"
+            class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-md transition-colors"
           >
             <font-awesome-icon :icon="['fas', 'search']" class="me-2" />
             {{ t('amis.hero.creer_avis') }}
@@ -33,7 +33,7 @@
         <div v-else class="flex justify-center md:justify-start">
           <NuxtLink
             to="/login"
-            class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-lg transition-colors inline-block"
+            class="bg-af-chocolat text-white hover:bg-af-chocolat/90 rounded-lg px-6 py-3 font-semibold shadow-md transition-colors inline-block"
           >
             {{ t('amis.hero.connecter_commencer') }}
           </NuxtLink>

@@ -40,8 +40,8 @@ const classePastille = (actif: boolean) => [
   'inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors',
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange',
   actif
-    ? 'bg-af-orange text-black'
-    : 'bg-white/10 text-white ring-1 ring-white/25 backdrop-blur-xs hover:bg-white/20',
+    ? 'bg-af-orange text-af-encre hover:bg-af-orange'
+    : 'bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/20',
 ]
 </script>
 
@@ -53,7 +53,7 @@ const classePastille = (actif: boolean) => [
   <nav :aria-label="t('media.barre_filtres_tele.aria')"
  :class="enTete ? '' : 'max-w-6xl mx-auto px-4'">
     <div
-      class="flex flex-nowrap sm:flex-wrap items-center justify-start gap-2 sm:gap-3 overflow-x-auto rounded-2xl bg-linear-to-r from-black/85 via-af-chocolat/45 to-black/85 ring-1 ring-af-orange/35 backdrop-blur-md shadow-lg shadow-black/50 px-3 py-2.5"
+      class="flex flex-nowrap sm:flex-wrap items-center justify-start gap-2 sm:gap-3 overflow-x-auto rounded-lg ring-1 ring-af-orange/35 shadow-md shadow-black/50 px-3 py-2.5 bg-black/50"
       :class="enTete ? 'w-fit max-w-full' : 'sm:justify-center'"
     >
       <NuxtLink

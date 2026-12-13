@@ -74,13 +74,13 @@ const ESPACES = [
         v-for="espace in ESPACES"
         :key="espace.titre"
         :to="espace.vers"
-        class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat"
+        class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
       >
         <div class="aspect-[16/10] w-full overflow-hidden bg-af-fond">
           <img
             :src="espace.image"
             alt=""
-            class="size-full object-cover transition duration-300 group-hover:scale-105"
+            class="size-full object-cover transition duration-300"
           />
         </div>
         <div class="flex flex-1 flex-col gap-2 p-4">

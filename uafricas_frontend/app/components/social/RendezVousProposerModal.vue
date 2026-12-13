@@ -112,7 +112,7 @@ const soumettre = async () => {
           v-model="dateHeure"
           type="datetime-local"
           :min="minDateHeure"
-          class="w-full rounded-lg border border-af-bordure bg-white px-4 py-3 text-base text-af-encre transition focus:border-af-chocolat focus:outline-none"
+          class="w-full rounded-lg border border-af-bordure bg-af-surface px-4 py-3 text-base text-af-encre transition focus:border-af-chocolat focus:outline-none"
         >
       </div>
 
@@ -126,7 +126,7 @@ const soumettre = async () => {
             class="rounded-lg border py-2.5 text-[14px]/[1.4] font-bold transition"
             :class="dureeMinutes === d
               ? 'border-af-chocolat bg-af-chocolat text-white'
-              : 'border-af-bordure bg-white text-af-corps hover:border-af-chocolat'"
+              : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-chocolat'"
             @click="dureeMinutes = d"
           >
             {{ t('commun.temps.minutes', { n: d }) }}

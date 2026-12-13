@@ -275,7 +275,7 @@ const handleMapClick = (location: { id: string }) => {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="i in 4" :key="i" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="i in 4" :key="i" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <!-- Grille -->
@@ -288,7 +288,7 @@ const handleMapClick = (location: { id: string }) => {
           />
         </div>
 
-        <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-plane" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('sabbatique.liste.aucun_programme_titre') }}</p>
           <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -308,7 +308,7 @@ const handleMapClick = (location: { id: string }) => {
 
       <!-- Carte -->
       <template v-else>
-        <div class="rounded-[10px] border border-af-bordure bg-white p-2">
+        <div class="rounded-lg border border-af-bordure bg-af-surface p-2">
           <div class="relative" @mousemove="handleMapMouseMove">
             <svg
               ref="svgRef"
@@ -331,6 +331,8 @@ const handleMapClick = (location: { id: string }) => {
                 @mouseleave="hoveredCountry = null"
                 @click="handleMapClick(location)"
               />
+              <!-- Limite Maroc / Sahara occidental en pointillé, comme sur la carte de l'ONU. -->
+              <CommonFrontiereSaharaOccidental :remplissage="getMapColor" />
             </svg>
 
             <div
@@ -387,7 +389,7 @@ const handleMapClick = (location: { id: string }) => {
           </div>
         </div>
 
-        <p v-else class="rounded-[10px] border border-af-bordure bg-white p-6 text-center text-[14px]/[1.4] text-af-corps">
+        <p v-else class="rounded-lg border border-af-bordure bg-af-surface p-6 text-center text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-hand-pointer" class="me-2 text-af-atone-2" />
           {{ t('sabbatique.liste.carte_aide') }}
         </p>
@@ -409,7 +411,7 @@ const handleMapClick = (location: { id: string }) => {
               v-model="filtres.recherche"
               type="search"
               :placeholder="t('commun.formulaire.recherche_placeholder')"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
               @input="onSearchInput"
             />
           </label>
@@ -452,7 +454,7 @@ const handleMapClick = (location: { id: string }) => {
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="filtres.pays"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="pays in territoiresDisponibles" :key="pays.value" :value="pays.value">
                 {{ pays.value ? pays.label : t('sabbatique.tous_territoires') }}
@@ -464,7 +466,7 @@ const handleMapClick = (location: { id: string }) => {
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('sabbatique.liste.domaine') }}</span>
             <select
               v-model="filtres.domaine"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option v-for="domaine in DOMAINES" :key="domaine.value" :value="domaine.value">
                 {{ t(domaine.cle) }}

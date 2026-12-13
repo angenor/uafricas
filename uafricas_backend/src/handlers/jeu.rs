@@ -75,6 +75,9 @@ pub async fn lister_modules(pool: web::Data<PgPool>) -> Result<HttpResponse, Api
            FROM jeu.module mo
            LEFT JOIN (SELECT e.id, e.module_code {SERVABLE_SQL}) j ON j.module_code = mo.code
           WHERE mo.ouvert
+            -- Les contes ont leur propre page : leurs épreuves ne se jouent
+            -- qu'en fin de conte, jamais en partie par thème.
+            AND mo.code <> 'contes'
           GROUP BY mo.code, mo.libelle, mo.route, mo.icone, mo.ordre
           ORDER BY mo.ordre"
     ))
@@ -90,7 +93,7 @@ pub async fn lister_modules(pool: web::Data<PgPool>) -> Result<HttpResponse, Api
 
 /// Charge la partie du membre sous verrou. 404 si elle n'est pas la sienne :
 /// on ne dit pas qu'elle existe.
-async fn charger_partie_verrouillee(
+pub(crate) async fn charger_partie_verrouillee(
     conn: &mut PgConnection,
     partie_id: Uuid,
     utilisateur_id: Uuid,
@@ -106,7 +109,7 @@ async fn charger_partie_verrouillee(
     .ok_or_else(|| ApiErreur::NonTrouve("Partie introuvable".into()))
 }
 
-fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
+pub(crate) fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
     PartieResponse {
         id: partie.id,
         cadre: partie.cadre.clone(),
@@ -119,9 +122,13 @@ fn reponse_partie(partie: &PartieRow, regles: &ReglesJeu) -> PartieResponse {
         temps_epreuve_s: regles.temps_epreuve_s,
         bonnes: partie.bonnes,
         score_gagne: partie.score_gagne,
+        temps_total_ms: partie.temps_total_ms,
         score_total: None,
         reponses: None,
         rang_saison: None,
+        pose: None,
+        etape: None,
+        pays_etape: None,
     }
 }
 
@@ -264,6 +271,19 @@ pub async fn obtenir_partie(
 
     let mut reponse = reponse_partie(&partie, &regles);
 
+    // Étape du Tour (feature 020) : le pays, pour l'en-tête pendant la partie.
+    if partie.cadre == "etape" {
+        if let Some(pays_id) = partie.pays_id {
+            reponse.pays_etape = sqlx::query_as::<_, (String, String)>(
+                "SELECT LOWER(code_iso2), nom FROM shared.pays WHERE id = $1 AND code_iso2 IS NOT NULL",
+            )
+            .bind(pays_id)
+            .fetch_optional(pool.get_ref())
+            .await?
+            .map(|(iso, nom)| crate::models::jeu::PaysEtape { iso, nom });
+        }
+    }
+
     if partie.etat != "en_cours" {
         reponse.reponses = Some(
             sqlx::query_as::<_, ReponseBilan>(
@@ -283,6 +303,14 @@ pub async fn obtenir_partie(
             .await?
             .unwrap_or(0),
         );
+        // Feature 020 : bilan propre à « Pose le pays » et au Tour.
+        if partie.etat == "terminee" {
+            match partie.cadre.as_str() {
+                "pose" => reponse.pose = Some(crate::handlers::jeu_tour::bilan_pose(pool.get_ref(), &partie).await?),
+                "etape" => reponse.etape = crate::handlers::jeu_tour::bilan_etape(pool.get_ref(), &partie).await?,
+                _ => {}
+            }
+        }
         if let Some(saison) = saison_courante(pool.get_ref()).await? {
             reponse.rang_saison =
                 position_du_membre(pool.get_ref(), saison.id, None, utilisateur_id)
@@ -337,6 +365,13 @@ pub async fn partie_repondre(
 
     let mut tx = pool.begin().await?;
     let mut partie = charger_partie_verrouillee(&mut tx, path.into_inner(), utilisateur_id).await?;
+    // Pays mystère (feature 021) : on répond par les essais. Seule l'absence
+    // de réponse (temps écoulé) passe ici, pour clore la manche.
+    if partie.cadre == "mystere" && !body.reponse.est_vide() {
+        return Err(ApiErreur::Conflit(
+            "Au Pays mystère, proposez un pays par les essais".into(),
+        ));
+    }
     let (correction, vient_de_finir) =
         moteur::repondre(&mut tx, &mut partie, &regles, body.rang, &body.reponse, None).await?;
     tx.commit().await?;
@@ -348,6 +383,51 @@ pub async fn partie_repondre(
     }
 
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(correction), error: None }))
+}
+
+/// Corps de `POST /api/jeu/parties/{id}/indices` (feature 026).
+#[derive(Debug, serde::Deserialize)]
+pub struct IndiceRequest {
+    pub rang: i16,
+    /// `lettre` ou `intrus`.
+    pub nature: String,
+}
+
+/// POST /api/jeu/parties/{id}/indices : achète un indice pour l'épreuve
+/// « Quatre regards » affichée. Le coût est retiré du score que l'épreuve
+/// rapportera, jamais des points d'engagement (FR-009). Refusé en duel.
+pub async fn partie_indice(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<Uuid>,
+    body: web::Json<IndiceRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let utilisateur_id = garde_joueur(pool.get_ref(), &req).await?;
+    let regles = moteur::charger_regles(pool.get_ref()).await?;
+
+    let mut tx = pool.begin().await?;
+    let partie = charger_partie_verrouillee(&mut tx, path.into_inner(), utilisateur_id).await?;
+    let epreuve_id = *partie
+        .epreuve_ids
+        .get((body.rang - 1).max(0) as usize)
+        .ok_or_else(|| ApiErreur::Validation("Rang hors de la série".into()))?;
+    let epreuve = moteur::charger_epreuve(&mut tx, epreuve_id).await?;
+    let temps_ecoule = partie.presentee_at.is_some_and(|p| {
+        (chrono::Utc::now() - p).num_milliseconds() > moteur::delai_epreuve_ms(&regles, &epreuve)
+    });
+    let etat = crate::services::jeu_mot::acheter_indice(
+        &mut tx, &partie, &regles, body.rang, body.nature.trim(), &epreuve, temps_ecoule,
+    )
+    .await?;
+    tx.commit().await?;
+
+    // Ce que l'épreuve peut encore rapporter, pour l'afficher sous les boutons.
+    let score_possible =
+        crate::services::jeu_mot::appliquer_cout(regles.score_pour(epreuve.difficulte), etat.cout_pct);
+    let mut data = serde_json::to_value(&etat).unwrap_or_default();
+    data["score_possible"] = serde_json::json!(score_possible);
+
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None }))
 }
 
 /// POST /api/jeu/parties/{id}/injouable : le média de l'épreuve ne se charge

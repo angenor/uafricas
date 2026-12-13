@@ -26,16 +26,16 @@
   >
     <div
       v-if="isOpen"
-      class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl overflow-y-auto"
+      class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-af-surface z-50 shadow-md overflow-y-auto"
     >
       <!-- Header -->
-      <div class="flex items-center justify-between p-4 border-b border-gray-200">
-        <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+      <div class="flex items-center justify-between p-4 border-b border-af-bordure">
+        <h3 class="text-lg font-semibold text-af-encre flex items-center gap-2">
           <font-awesome-icon :icon="['fas', 'filter']" class="w-5 h-5 text-custom-green" />
           {{ t('projets.filtres.titre') }}
         </h3>
         <button
-          class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+          class="p-2 text-af-atone hover:text-af-corps hover:bg-af-fond rounded-lg transition-colors"
           :aria-label="t('commun.actions.fermer')"
           @click="$emit('close')"
         >
@@ -47,13 +47,13 @@
       <div class="p-4 space-y-6">
         <!-- Filtre par pays -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'globe-africa']" class="w-4 h-4 me-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'globe-africa']" class="w-4 h-4 me-2 text-af-atone" />
             {{ t('commun.general.territoire') }}
           </label>
           <select
             v-model="localFiltres.pays"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
             @change="emitChange"
           >
             <option v-for="pays in paysAfricains" :key="pays.value" :value="pays.value">
@@ -64,13 +64,13 @@
 
         <!-- Filtre par budget -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'coins']" class="w-4 h-4 me-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'coins']" class="w-4 h-4 me-2 text-af-atone" />
             {{ t('projets.filtres.budget_max') }}
           </label>
           <select
             v-model="localFiltres.budgetMax"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
             @change="emitChange"
           >
             <option v-for="budget in budgets" :key="budget.value" :value="budget.value">
@@ -81,13 +81,13 @@
 
         <!-- Filtre par durée -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'clock']" class="w-4 h-4 me-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'clock']" class="w-4 h-4 me-2 text-af-atone" />
             {{ t('projets.filtres.duree') }}
           </label>
           <select
             v-model="localFiltres.duree"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
             @change="emitChange"
           >
             <option v-for="duree in durees" :key="duree.value" :value="duree.value">
@@ -98,13 +98,13 @@
 
         <!-- Tri -->
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            <font-awesome-icon :icon="['fas', 'sort']" class="w-4 h-4 me-2 text-gray-400" />
+          <label class="block text-sm font-medium text-af-corps mb-2">
+            <font-awesome-icon :icon="['fas', 'sort']" class="w-4 h-4 me-2 text-af-atone" />
             {{ t('projets.filtres.trier_par') }}
           </label>
           <select
             v-model="localFiltres.sortBy"
-            class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
+            class="w-full p-3 bg-af-fond border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:border-transparent"
             @change="emitChange"
           >
             <option v-for="option in sortOptions" :key="option.value" :value="option.value">
@@ -114,15 +114,15 @@
         </div>
 
         <!-- Statistiques -->
-        <div class="pt-4 border-t border-gray-200">
+        <div class="pt-4 border-t border-af-bordure">
           <div class="space-y-3">
-            <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
-              <span class="text-sm text-gray-600">{{ t('projets.statistiques.total_projets') }}</span>
-              <span class="font-bold text-gray-900">{{ totalProjets }}</span>
+            <div class="flex justify-between items-center p-3 bg-af-fond rounded-lg">
+              <span class="text-sm text-af-corps">{{ t('projets.statistiques.total_projets') }}</span>
+              <span class="font-bold text-af-encre">{{ totalProjets }}</span>
             </div>
-            <div class="flex justify-between items-center p-3 bg-emerald-50 rounded-lg">
-              <span class="text-sm text-emerald-700">{{ t('projets.statistiques.resultats') }}</span>
-              <span class="font-bold text-emerald-600">{{ filteredCount }}</span>
+            <div class="flex justify-between items-center p-3 bg-af-vert/10 rounded-lg">
+              <span class="text-sm text-af-vert">{{ t('projets.statistiques.resultats') }}</span>
+              <span class="font-bold text-af-vert">{{ filteredCount }}</span>
             </div>
           </div>
         </div>
@@ -130,13 +130,13 @@
         <!-- Boutons d'action -->
         <div class="space-y-3 pt-4">
           <button
-            class="w-full p-3 bg-gradient-to-r from-custom-green to-emerald-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+            class="w-full p-3 text-white rounded-lg font-medium hover:shadow-md transition-all bg-custom-green"
             @click="$emit('close')"
           >
             {{ t('projets.filtres.appliquer') }}
           </button>
           <button
-            class="w-full p-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-all"
+            class="w-full p-3 bg-af-fond text-af-corps rounded-lg font-medium hover:bg-af-bordure transition-all"
             @click="resetAndClose"
           >
             {{ t('commun.actions.reinitialiser') }}

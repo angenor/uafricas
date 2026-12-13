@@ -1,0 +1,249 @@
+<title>Activités UAfricas — cartes de jeu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : planche de décision — diagnostic, bannière, 3 directions de cartes de jeu, rangée « En ce moment », page des visites. */
+:root{
+  --fond:#F5F3EF; --surface:#fff; --encre:#16161D; --corps:#3A3B45; --atone:#7D7D93; --filet:#E4DED4;
+  --chocolat:#A74916; --orange:#FF8746; --vert:#1C8C1C; --rouge:#D7261E; --indigo:#2B2D6E; --nuit:#14131C;
+  --f-titre:"Bricolage Grotesque","Inter",ui-sans-serif,system-ui,sans-serif;
+  --f-texte:"Inter",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--corps);font:15px/1.55 var(--f-texte);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1120px;margin:0 auto;padding-block:36px 72px;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--f-titre);color:var(--encre);margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800}
+h3{font-size:19px;font-weight:800}
+p{margin:0;max-width:70ch}
+code{font-size:.86em;background:color-mix(in srgb,var(--filet) 70%,transparent);padding:1px 5px;border-radius:4px}
+.sur{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chocolat)}
+section{display:flex;flex-direction:column;gap:22px}
+.tete{display:flex;flex-direction:column;gap:8px}
+
+/* Diagnostic */
+.diag{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.diag article{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.diag b{font-family:var(--f-titre);color:var(--encre);font-size:17px}
+.diag .cause{font-size:13.5px}
+.diag .remede{font-size:13.5px;color:var(--encre);border-top:1px solid var(--filet);padding-top:8px}
+
+/* Bannière */
+.bannieres{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.option{display:flex;flex-direction:column;gap:8px;min-width:0}
+.option .legende{font-size:13.5px}
+.ban{position:relative;border-radius:16px;overflow:hidden;min-height:210px;color:#fff;display:flex;align-items:flex-end}
+.ban .bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.ban .bg img{width:100%;height:100%;object-fit:cover;display:block}
+.ban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(80,30,6,.92) 0%,rgba(167,73,22,.75) 40%,rgba(167,73,22,.05) 100%)}
+.ban .txt{position:relative;z-index:1;padding:22px;display:flex;flex-direction:column;gap:6px;max-width:62%}
+.ban .txt b{font:800 34px/1 var(--f-titre)}
+.ban .txt span{font-size:14px;opacity:.9}
+.ban .stats{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.ban .stats i{font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);padding:4px 10px;border-radius:999px}
+.ban .griot{position:absolute;right:18px;bottom:0;z-index:1;width:120px}
+.ban.nuit{background:var(--nuit)}
+.ban.nuit::after{background:radial-gradient(circle at 75% 40%,rgba(255,135,70,.25),transparent 55%)}
+.ban.nuit .carte{position:absolute;right:30px;top:50%;transform:translateY(-50%);width:200px;opacity:.95;z-index:1}
+.ban.nuit .txt{max-width:55%}
+
+/* Cartes de jeu : 3 directions */
+.directions{display:flex;flex-direction:column;gap:34px}
+.dir{display:flex;flex-direction:column;gap:12px}
+.dir .titre{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.dir .titre span{font-size:13.5px;color:var(--atone)}
+.grille{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+/* A — Affiche */
+.aff{position:relative;border-radius:16px;overflow:hidden;min-height:190px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;isolation:isolate;transition:transform .2s}
+.aff:hover{transform:translateY(-3px)}
+.aff img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.aff:hover img{transform:scale(1.06)}
+.aff::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.85) 5%,rgba(0,0,0,.1) 65%)}
+.aff .chips{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:6px}
+.chip{font-size:11px;font-weight:800;letter-spacing:.04em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#16161D}
+.chip.vert{background:#1C8C1C;color:#fff}.chip.live{background:#D7261E;color:#fff}.chip.or{background:#FFC24B;color:#3a2200}
+.aff b{font:800 22px/1.05 var(--f-titre)}
+.aff p{font-size:13px;opacity:.85;margin-top:4px}
+.aff .bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.jouer{border:0;border-radius:999px;background:#FF8746;color:#1a0d04;font:800 13px var(--f-titre);padding:8px 16px;cursor:pointer}
+.prog{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.prog i{display:block;height:100%;background:#FFC24B;border-radius:9px}
+.etoiles{color:#FFC24B;font-size:13px;letter-spacing:1px}
+
+/* B — Boîte de jeu (motifs) */
+.boite{position:relative;border-radius:16px;overflow:hidden;min-height:190px;display:grid;grid-template-columns:92px 1fr;color:#fff;transition:transform .2s, box-shadow .2s;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.boite:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.boite .motif{display:grid;place-items:center;font-size:38px;position:relative}
+.boite .corps{padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--surface);color:var(--corps)}
+.boite .corps b{font:800 19px/1.1 var(--f-titre);color:var(--encre)}
+.boite .corps p{font-size:13px}
+.boite .corps .bas{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--atone)}
+.boite .corps .jouer{margin-left:auto}
+.m1{background:#A74916;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 18px),repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 6px,transparent 6px 18px)}
+.m2{background:#1C8C1C;background-image:radial-gradient(circle,rgba(255,255,255,.22) 3px,transparent 4px);background-size:16px 16px}
+.m3{background:#2B2D6E;background-image:linear-gradient(90deg,rgba(255,255,255,.14) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.14) 50%,transparent 50%);background-size:20px 20px}
+.m4{background:#7C2D5B;background-image:repeating-radial-gradient(circle at 0 0,rgba(255,255,255,.14) 0 4px,transparent 4px 14px)}
+.boite .motif span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.95);color:#16161D;font-size:26px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+
+/* C — Médaille et progression */
+.med{background:var(--surface);border:1px solid var(--filet);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;transition:transform .2s, border-color .2s}
+.med:hover{transform:translateY(-3px);border-color:var(--chocolat)}
+.anneau{position:relative;width:72px;height:72px;flex:none}
+.anneau svg{position:absolute;inset:0}
+.anneau span{position:absolute;inset:9px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#fff}
+.med .c{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.med b{font:800 18px/1.15 var(--f-titre);color:var(--encre)}
+.med p{font-size:13px}
+.med .bas{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--filet) 70%,transparent);color:var(--corps)}
+.pill.chaud{background:#FFE6D6;color:#A74916}
+
+/* En ce moment */
+.rangee{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.live{background:var(--surface);border:1px solid var(--filet);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.live .vis{height:96px;position:relative}
+.live .vis img{width:100%;height:100%;object-fit:cover;display:block}
+.live .vis .chip{position:absolute;top:8px;left:8px}
+.live .c{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.live b{font:800 15px/1.2 var(--f-titre);color:var(--encre)}
+.live small{font-size:12px;color:var(--atone)}
+.live .cta{margin-top:auto;padding-top:6px;font-size:12.5px;font-weight:800;color:var(--chocolat)}
+
+/* Visites */
+.visites{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.vliste{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.vcarte{border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--filet)}
+.vcarte img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.vcarte div{padding:10px 12px;font:800 14px/1.2 var(--f-titre);color:var(--encre)}
+.rail{display:flex;flex-direction:column;gap:12px}
+.bloc{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bloc b{font:800 14px var(--f-titre);color:var(--encre)}
+.tampons{display:flex;gap:8px;flex-wrap:wrap}
+.tampon{width:52px;height:52px;border-radius:50%;border:3px dashed #c9a27a;display:grid;place-items:center;font:800 10px var(--f-titre);color:#a07246;transform:rotate(-8deg);text-align:center;line-height:1.05}
+.tampon.ok{border-style:solid;border-color:#A74916;color:#A74916;background:rgba(167,73,22,.06)}
+.etapes{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+
+.reco{background:var(--encre);color:var(--fond);border-radius:14px;padding:18px 20px;font-size:14.5px}
+.reco b{color:#FFB86B}
+
+@media (max-width:860px){.diag,.bannieres,.grille,.rangee,.visites,.vliste{grid-template-columns:1fr}.ban .txt{max-width:100%}.ban .griot,.ban.nuit .carte{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<main class="page">
+<header class="tete">
+  <span class="sur">UAfricas · Activités · Propositions du 3 décembre</span>
+  <h1>Des cartes qui donnent envie de jouer</h1>
+  <p>Trois constats sur les captures, une bannière illustrée en deux variantes, trois directions pour les cartes de jeu, une rangée « En ce moment » sans vides, et la page des visites sans colonne morte. Les images sont celles de la médiathèque libre du jeu.</p>
+</header>
+
+<section>
+  <div class="tete"><span class="sur">1 · Diagnostic</span><h2>D'où viennent les grands vides</h2></div>
+  <div class="diag">
+    <article><b>« En ce moment » : un trou sous les cartes</b>
+      <p class="cause">La rangée réutilise les cartes du fil, de hauteurs très différentes : la bataille de photos et la joute font 600 px, la Journée du pays 200. La rangée prend la hauteur de la plus grande, d'où le vide sous les autres. Les cartes débordent aussi de la colonne et sont coupées à droite.</p>
+      <p class="remede">Une carte « direct » propre au hub, toutes à la même hauteur (visuel, statut, compte à rebours, un bouton), et une rangée bornée à la colonne.</p></article>
+    <article><b>Visites guidées : une colonne vide à droite</b>
+      <p class="cause">Au-delà de 1 280 px, le gabarit réserve toujours 312 px au rail, même quand la page n'y met rien. Sur la page des visites, le rail est vide, d'où la colonne blanche.</p>
+      <p class="remede">Remplir le rail avec ce qui sert au visiteur : « Mon carnet » (tampons) et « Comment ça marche ». À défaut, ne réserver la colonne que si la page fournit un rail.</p></article>
+    <article><b>Des cartes de jeu qui ressemblent à des liens</b>
+      <p class="cause">Toutes les tuiles sont blanches, avec une petite icône et deux lignes de texte : ce sont des liens de menu, pas des jeux. Rien ne montre l'état (progression, étoiles, bonus du jour, joueurs) ni ne pousse à cliquer.</p>
+      <p class="remede">Donner à chaque jeu une image ou un motif, un état visible et un bouton « Jouer » : voir les directions ci-dessous.</p></article>
+  </div>
+</section>
+
+<section>
+  <div class="tete"><span class="sur">2 · Bannière</span><h2>La bannière revient, illustrée</h2>
+    <p>Moins haute que l'ancienne (210 px au lieu de 420) et utile : elle montre le jeu et l'état du joueur.</p></div>
+  <div class="bannieres">
+    <div class="option">
+      <div class="ban">
+        <div class="bg"><img src="medias/sites/et-lalibela.jpg" alt=""><img src="medias/sites/ml-mosquee-djenne.jpg" alt=""><img src="medias/sites/zm-chutes-victoria.jpg" alt=""><img src="medias/culture/kora.jpg" alt=""></div>
+        <div class="txt"><b>Activités</b><span>Jouez, apprenez, faites gagner votre pays.</span>
+          <div class="stats"><i>🔥 série 6 jours</i><i>Ligue Baobab · 1ᵉ</i><i>Côte d'Ivoire · 2ᵉ</i></div></div>
+      </div>
+      <p class="legende"><b>A · Mosaïque de lieux.</b> Quatre photos de la médiathèque, un voile chocolat pour la lisibilité, et les repères du joueur en pastilles.</p>
+    </div>
+    <div class="option">
+      <div class="ban nuit">
+        <svg class="carte" viewBox="0 0 200 220" aria-hidden="true"><path d="M70 10 L120 8 L150 30 L170 60 L190 70 L175 110 L150 130 L140 170 L115 210 L95 205 L85 160 L70 120 L40 110 L15 80 L20 45 L45 20 Z" fill="#2c2a3a" stroke="#FF8746" stroke-width="2"/><circle cx="62" cy="70" r="5" fill="#FF8746"/><circle cx="160" cy="80" r="5" fill="#FFC24B"/><circle cx="110" cy="190" r="5" fill="#1C8C1C"/><path d="M62 70 Q110 40 160 80 Q140 150 110 190" fill="none" stroke="#FFC24B" stroke-dasharray="4 5" stroke-width="2"/></svg>
+        <div class="txt"><b>Activités</b><span>Jouez, apprenez, faites gagner votre pays.</span>
+          <div class="stats"><i>🔥 série 6 jours</i><i>12 pays visités sur 55</i></div></div>
+      </div>
+      <p class="legende"><b>B · Carte de nuit.</b> La carte d'Afrique avec votre parcours, dans le thème nuit déjà utilisé par la Télé. Plus « jeu vidéo », moins photo.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="tete"><span class="sur">3 · Cartes de jeu</span><h2>Trois directions, à mélanger si besoin</h2>
+    <p>Mêmes quatre jeux à chaque fois. Toutes gardent la même taille et la même structure : c'est la forme qui change, pas l'ordre.</p></div>
+  <div class="directions">
+    <div class="dir">
+      <div class="titre"><h3>A · Affiche</h3><span>Une photo plein cadre, l'état en surimpression, un bouton « Jouer ». Pour les jeux qui ont un lieu ou une image.</span></div>
+      <div class="grille">
+        <div class="aff"><img src="medias/sites/et-lalibela.jpg" alt=""><div class="chips"><span class="chip vert">NOUVEAU</span><span class="chip">6 visites</span></div><b>Visites guidées</b><p>Le griot vous fait visiter un site, arrêt par arrêt.</p><div class="bas"><span class="etoiles">★★☆</span><div class="prog"><i style="width:33%"></i></div><button class="jouer" type="button">Visiter</button></div></div>
+        <div class="aff"><img src="medias/sites/tz-kilimandjaro.jpg" alt=""><div class="chips"><span class="chip or">★ 14 étoiles</span><span class="chip">12/55 pays</span></div><b>Le Tour d'Afrique</b><p>Traversez le continent pays par pays.</p><div class="bas"><div class="prog"><i style="width:22%"></i></div><button class="jouer" type="button">Continuer</button></div></div>
+        <div class="aff"><img src="medias/sites/ml-tombouctou-djingareyber.jpg" alt=""><div class="chips"><span class="chip live">×2 AUJOURD'HUI</span><span class="chip">1 250 épreuves</span></div><b>Afripulse</b><p>Pays, capitales, sites et cultures.</p><div class="bas"><span style="font-size:12px;opacity:.85">Record 9/10</span><button class="jouer" type="button">Jouer</button></div></div>
+        <div class="aff"><img src="medias/culture/kente.jpg" alt=""><div class="chips"><span class="chip">Vote ouvert</span><span class="chip">2 j restants</span></div><b>Concours photo</b><p>Votez à l'aveugle, montez sur le podium.</p><div class="bas"><span style="font-size:12px;opacity:.85">48 participations</span><button class="jouer" type="button">Voter</button></div></div>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="titre"><h3>B · Boîte de jeu</h3><span>Un bandeau à motif inspiré des tissus (couleur par famille), une grosse icône, une ombre « jouet ». Pour les jeux sans image.</span></div>
+      <div class="grille">
+        <div class="boite"><div class="motif m1"><span>📍</span></div><div class="corps"><b>Pose le pays</b><p>Nom, capitale, drapeau ou silhouette : placez-le sur la carte.</p><div class="bas">Record 10/10 · 41 s<button class="jouer" type="button">Jouer</button></div></div></div>
+        <div class="boite"><div class="motif m2"><span>🧩</span></div><div class="corps"><b>Puzzle de la carte</b><p>Reconstituez une région, pièce par pièce.</p><div class="bas">Afrique de l'Ouest · 2 min 12<button class="jouer" type="button">Jouer</button></div></div></div>
+        <div class="boite"><div class="motif m3"><span>🔎</span></div><div class="corps"><b>Pays mystère</b><p>Chaud ou froid ? Six essais pour trouver.</p><div class="bas">Nouveau pays chaque jour<button class="jouer" type="button">Deviner</button></div></div></div>
+        <div class="boite"><div class="motif m4"><span>🗣️</span></div><div class="corps"><b>Afrolang</b><p>Mots, salutations et sons des langues d'Afrique.</p><div class="bas">66 épreuves<button class="jouer" type="button">Jouer</button></div></div></div>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="titre"><h3>C · Médaille et progression</h3><span>Sobre et compacte : un anneau montre l'avancement, des pastilles disent ce qui attend. Pour une liste longue de modules.</span></div>
+      <div class="grille">
+        <div class="med"><div class="anneau"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="none" stroke="#E4DED4" stroke-width="6"/><circle cx="36" cy="36" r="32" fill="none" stroke="#A74916" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="70" transform="rotate(-90 36 36)"/></svg><span style="background:#A74916">🌍</span></div><div class="c"><b>Afripulse</b><p>Pays, capitales, sites et cultures.</p><div class="bas"><span class="pill chaud">×2 aujourd'hui</span><span class="pill">65 % découvert</span></div></div></div>
+        <div class="med"><div class="anneau"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="none" stroke="#E4DED4" stroke-width="6"/><circle cx="36" cy="36" r="32" fill="none" stroke="#1C8C1C" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="150" transform="rotate(-90 36 36)"/></svg><span style="background:#1C8C1C">📜</span></div><div class="c"><b>Codimoi</b><p>Proverbes et citations du continent.</p><div class="bas"><span class="pill">25 % découvert</span><span class="pill">77 épreuves</span></div></div></div>
+        <div class="med"><div class="anneau"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="none" stroke="#E4DED4" stroke-width="6"/><circle cx="36" cy="36" r="32" fill="none" stroke="#2B2D6E" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="20" transform="rotate(-90 36 36)"/></svg><span style="background:#2B2D6E">⚖️</span></div><div class="c"><b>FactCheck</b><p>Vrai ou faux ? Démêlez les idées reçues.</p><div class="bas"><span class="pill chaud">Presque fini</span><span class="pill">35 épreuves</span></div></div></div>
+        <div class="med"><div class="anneau"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="32" fill="none" stroke="#E4DED4" stroke-width="6"/><circle cx="36" cy="36" r="32" fill="none" stroke="#7C2D5B" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="190" transform="rotate(-90 36 36)"/></svg><span style="background:#7C2D5B">🗣️</span></div><div class="c"><b>Afrolang</b><p>Les langues d'Afrique : mots et sons.</p><div class="bas"><span class="pill">Nouveaux sons</span><span class="pill">66 épreuves</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="reco"><b>Recommandation :</b> A pour « Explorer l'Afrique » et les concours (ils ont des images), B pour les jeux de carte et les affrontements, C pour les quiz par thème. Une famille = une forme, et chaque carte montre un état (progression, étoiles, record, bonus du jour). Les données existent déjà côté serveur (Tour, records, défis, journée ×2) ; seule la part « % découvert » d'un module demande un petit ajout d'API.</p>
+</section>
+
+<section>
+  <div class="tete"><span class="sur">4 · En ce moment</span><h2>Une rangée régulière, sans trou</h2>
+    <p>Quatre cartes de même hauteur dans la colonne : le visuel, le type, le temps restant, une action. Le détail (photos en duel, répliques) reste sur la page de l'activité.</p></div>
+  <div class="rangee">
+    <div class="live"><div class="vis"><img src="medias/sites/sn-ile-de-goree.jpg" alt=""><span class="chip or">JOURNÉE ×2</span></div><div class="c"><b>Journée du Sénégal</b><small>Jusqu'à minuit</small><span class="cta">Jouer →</span></div></div>
+    <div class="live"><div class="vis"><img src="medias/culture/djembe.jpg" alt=""><span class="chip live">EN DIRECT</span></div><div class="c"><b>Duel de conteurs : Côte d'Ivoire – Mali</b><small>Encore 18 min · 312 soutiens</small><span class="cta">Soutenir →</span></div></div>
+    <div class="live"><div class="vis"><img src="medias/sites/eg-pyramides-gizeh.jpg" alt=""><span class="chip">GRAND QUIZ</span></div><div class="c"><b>Grand Quiz du soir</b><small>Dans 2 h 10 · 8 questions</small><span class="cta">S'inscrire →</span></div></div>
+    <div class="live"><div class="vis"><img src="medias/culture/bogolan.jpg" alt=""><span class="chip">JOUTE</span></div><div class="c"><b>Sérères contre Peuls</b><small>Manche 1 · encore 12 h</small><span class="cta">Répliquer →</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="tete"><span class="sur">5 · Page des visites</span><h2>La colonne de droite au service du visiteur</h2>
+    <p>Le rail montre le carnet de voyage (tampons obtenus et à obtenir) et le mode d'emploi. Il comble le vide et donne une raison de faire toutes les visites.</p></div>
+  <div class="visites">
+    <div class="vliste">
+      <div class="vcarte"><img src="medias/sites/za-table-mountain.jpg" alt=""><div>Le Cap, de la Table au bout de l'Afrique</div></div>
+      <div class="vcarte"><img src="medias/sites/ml-mosquee-djenne.jpg" alt=""><div>Djenné, la grande mosquée de terre</div></div>
+      <div class="vcarte"><img src="medias/sites/zw-grand-zimbabwe.jpg" alt=""><div>Grand Zimbabwe, la cité de pierre</div></div>
+      <div class="vcarte"><img src="medias/sites/et-lalibela.jpg" alt=""><div>Lalibela, les églises taillées dans le roc</div></div>
+    </div>
+    <aside class="rail">
+      <div class="bloc"><b>Mon carnet · 2 / 6</b>
+        <div class="tampons"><span class="tampon ok">LE<br>CAP</span><span class="tampon ok">DJEN-<br>NÉ</span><span class="tampon">?</span><span class="tampon">?</span><span class="tampon">?</span><span class="tampon">?</span></div>
+        <span style="font-size:12px;color:var(--atone)">Badge « Explorateur de sites » à 10 visites</span></div>
+      <div class="bloc"><b>Comment ça marche</b>
+        <ol class="etapes"><li>Regardez autour de vous.</li><li>Touchez les détails que le griot indique.</li><li>Répondez à sa question.</li><li>Gagnez étoiles et tampon.</li></ol></div>
+    </aside>
+  </div>
+</section>
+</main>

@@ -43,7 +43,10 @@
       "podium": "Abaphambili abathathu",
       "quatre_dix": "Izikhundla 4 kuya ku-10",
       "onze_vingt_cinq": "Izikhundla 11 kuya ku-25",
-      "au_dela": "Ngaphezulu"
+      "au_dela": "Ngaphezulu",
+      "premier": "1st",
+      "deuxieme": "2nd",
+      "troisieme": "3rd"
     }
   },
   "erreurs": {

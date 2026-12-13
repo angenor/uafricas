@@ -1,5 +1,5 @@
 <template>
-  <section class="rounded-[10px] border border-af-bordure bg-white p-5">
+  <section class="rounded-lg border border-af-bordure bg-af-surface p-5">
     <label class="sr-only" :for="id">{{ $t('publications.composeur.label') }}</label>
     <textarea
       :id="id"

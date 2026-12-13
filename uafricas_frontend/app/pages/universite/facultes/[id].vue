@@ -77,11 +77,11 @@ const groupesProgrammes = computed(() => {
     </template>
 
     <div v-if="loading" class="flex flex-col gap-6">
-      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
     <!-- Une panne se dit. Elle ne se comble pas par une faculté inventée. -->
-    <div v-else-if="!faculte" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!faculte" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-building-columns" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">
         {{ erreur ? t('universite.faculte.non_chargee') : t('universite.faculte.introuvable') }}

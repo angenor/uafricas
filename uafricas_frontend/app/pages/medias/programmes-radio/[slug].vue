@@ -133,7 +133,7 @@ const enCours = computed(
 
         <!-- Identité et écoute -->
         <header class="flex flex-col sm:flex-row gap-6 mb-8">
-          <div class="w-full sm:w-64 aspect-square rounded-2xl overflow-hidden bg-af-fond shrink-0">
+          <div class="w-full sm:w-64 aspect-square rounded-lg overflow-hidden bg-af-fond shrink-0">
             <img
               v-if="emission.cover"
               :src="emission.cover"
@@ -173,7 +173,7 @@ const enCours = computed(
             <button
               type="button"
               class="self-start inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
-              :class="enCours ? 'bg-af-chocolat text-black' : 'bg-white text-black hover:bg-af-bordure'"
+              :class="enCours ? 'bg-af-chocolat text-af-encre' : 'bg-af-surface text-af-encre hover:bg-af-bordure'"
               @click="ecouter"
             >
               <font-awesome-icon :icon="['fas', enCours ? 'volume-high' : 'play']" />
@@ -278,7 +278,7 @@ const enCours = computed(
               v-for="voisin in voisins"
               :key="voisin.id"
               :to="`/medias/programmes-radio/${voisin.slug}`"
-              class="group block rounded-xl overflow-hidden bg-af-fond border border-af-bordure hover:border-af-chocolat/60 transition-colors"
+              class="group block rounded-lg overflow-hidden bg-af-fond border border-af-bordure hover:border-af-chocolat/60 transition-colors"
             >
               <div class="aspect-video bg-af-fond overflow-hidden">
                 <img
@@ -286,7 +286,7 @@ const enCours = computed(
                   :src="voisin.cover"
                   :alt="voisin.title"
                   loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  class="w-full h-full object-cover transition-transform duration-300"
                 >
               </div>
               <p class="p-3 text-sm text-af-encre line-clamp-2">{{ voisin.title }}</p>

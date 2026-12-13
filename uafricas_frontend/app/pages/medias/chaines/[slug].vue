@@ -108,7 +108,7 @@ useHead(() => {
       <div class="flex flex-col gap-6">
 
         <header class="flex flex-col sm:flex-row gap-6 items-start mb-8">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-af-fond shrink-0">
+          <div class="w-24 h-24 rounded-lg overflow-hidden bg-af-fond shrink-0">
             <img v-if="chaine.cover" :src="chaine.cover" :alt="chaine.name" class="w-full h-full object-cover">
             <span v-else class="w-full h-full flex items-center justify-center">
               <font-awesome-icon :icon="['fas', 'tv']" class="text-2xl text-af-atone-2" />
@@ -280,7 +280,7 @@ useHead(() => {
                     :src="contenu.banner"
                     :alt="contenu.title"
                     loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    class="w-full h-full object-cover transition-transform duration-300"
                   >
                   <span v-else class="w-full h-full flex items-center justify-center">
                     <font-awesome-icon :icon="['fas', 'image']" class="text-af-atone-2" />

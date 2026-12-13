@@ -40,6 +40,18 @@ pub struct ConcoursRequest {
     pub prime_participation: Option<i16>,
     #[serde(default)]
     pub prime_podium: Option<Vec<i16>>,
+    /// `aveugle` (par défaut) ou `tournoi` (feature 017).
+    #[serde(default)]
+    pub mode: Option<String>,
+    #[serde(default)]
+    pub taille_tableau: Option<i16>,
+    #[serde(default)]
+    pub duree_tour_heures: Option<i16>,
+    /// `memoire_familles` (feature 019) ou rien.
+    #[serde(default)]
+    pub collection: Option<String>,
+    #[serde(default)]
+    pub recit_requis: Option<bool>,
 }
 
 fn format_par_defaut() -> String {
@@ -56,9 +68,18 @@ impl ConcoursRequest {
     /// dire POURQUOI (FR-022).
     pub fn nettoyer(mut self) -> Result<Self, String> {
         self.format = self.format.trim().to_string();
-        if self.format != "photo" {
-            return Err("Format : seule la bataille de photos est disponible pour l'instant".into());
+        if self.format != "photo" && self.format != "video" {
+            return Err("Format : photo ou vidéo".into());
         }
+        // Mémoire des familles (feature 019) : une collection de photos à récit.
+        self.collection = texte(&self.collection);
+        match self.collection.as_deref() {
+            None => {}
+            Some("memoire_familles") if self.format == "photo" => {}
+            Some("memoire_familles") => return Err("Mémoire des familles : un concours de photos".into()),
+            Some(_) => return Err("Collection inconnue".into()),
+        }
+        self.recit_requis = Some(self.recit_requis.unwrap_or(false));
         self.titre = self.titre.trim().to_string();
         self.theme = self.theme.trim().to_string();
         self.reglement = self.reglement.trim().to_string();
@@ -109,6 +130,31 @@ impl ConcoursRequest {
                 return Err("Primes du podium : trois montants positifs, du premier au troisième, sans augmenter".into());
             }
         }
+        // Mode tournoi : taille du tableau et durée d'un tour, avec leurs
+        // défauts ; en mode aveugle, ni l'une ni l'autre (CHECK en base).
+        let mode = self.mode.as_deref().map(str::trim).unwrap_or("aveugle").to_string();
+        match mode.as_str() {
+            "aveugle" => {
+                self.taille_tableau = None;
+                self.duree_tour_heures = None;
+            }
+            "tournoi" => {
+                let taille = self.taille_tableau.unwrap_or(16);
+                if ![8, 16, 32].contains(&taille) {
+                    return Err("Taille du tableau : 8, 16 ou 32 photos".into());
+                }
+                let duree = self.duree_tour_heures.unwrap_or(24);
+                if !(12..=72).contains(&duree) {
+                    return Err("Durée d'un tour : de 12 à 72 heures".into());
+                }
+                self.taille_tableau = Some(taille);
+                self.duree_tour_heures = Some(duree);
+                // Un tournoi a besoin d'au moins quatre photos (FR-019).
+                self.minimum_participations = Some(self.minimum_participations.unwrap_or(4).max(4));
+            }
+            _ => return Err("Mode : vote à l'aveugle ou tournoi".into()),
+        }
+        self.mode = Some(mode);
         Ok(self)
     }
 }
@@ -148,6 +194,10 @@ pub struct ParticipationModeration {
     pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
     pub etat: String,
     pub motif_rejet: Option<String>,
     pub nombre_signalements: i32,

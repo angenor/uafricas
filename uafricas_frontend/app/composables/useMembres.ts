@@ -20,6 +20,10 @@ export interface MembreAPI {
   dateInscription: string
   estExpert: boolean
   estBiblio: boolean
+  /** Lien avec l'Afrique (absent si non renseigné) */
+  lienAfrique?: string
+  /** Pays de naissance, servi pour l'afro-descendant seulement */
+  paysNaissance?: string
 }
 
 /** Reponse paginee */

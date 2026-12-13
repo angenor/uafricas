@@ -38,7 +38,7 @@
         <li
           v-for="invitation in invitations"
           :key="invitation.id"
-          class="bg-white rounded-lg shadow-sm border border-af-bordure p-5"
+          class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-5"
           :class="{ 'opacity-60': invitation.expiree }"
         >
           <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
@@ -85,7 +85,7 @@
             </button>
             <button
               type="button"
-              class="cursor-pointer rounded-full border border-af-bordure bg-white px-5 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond disabled:cursor-not-allowed disabled:opacity-50"
+              class="cursor-pointer rounded-full border border-af-bordure bg-af-surface px-5 py-1.5 text-sm font-medium text-af-corps transition-colors hover:bg-af-fond disabled:cursor-not-allowed disabled:opacity-50"
               :disabled="enCours === invitation.id"
               @click="repondre(invitation, 'refuser')"
             >

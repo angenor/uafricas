@@ -50,7 +50,7 @@ const fuseauxDistincts = computed(() =>
 <template>
   <div
     v-if="enCours || suivant"
-    class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl bg-af-fond border border-af-bordure px-4 py-3 mb-6"
+    class="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-lg bg-af-fond border border-af-bordure px-4 py-3 mb-6"
   >
     <div v-if="enCours" class="flex items-center gap-3 min-w-0">
       <span

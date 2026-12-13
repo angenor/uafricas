@@ -275,7 +275,7 @@ onBeforeUnmount(() => {
                   class="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all"
                   :class="[
                     index === etapeCourante && !termine
-                      ? 'bg-af-chocolat text-white ring-4 ring-af-chocolat/20'
+                      ? 'bg-af-chocolat text-white ring-2 ring-af-chocolat/20'
                       : index < etapeCourante || termine
                         ? 'bg-af-vert text-white'
                         : 'bg-af-fond text-af-atone-2',
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
                         class="px-4 py-2 rounded-full text-sm font-medium transition-all border cursor-pointer"
                         :class="selections[etape.cle] === opt.value
                           ? 'bg-af-chocolat text-white border-af-chocolat'
-                          : 'bg-white text-af-corps border-af-bordure hover:border-af-chocolat hover:bg-af-fond'"
+                          : 'bg-af-surface text-af-corps border-af-bordure hover:border-af-chocolat hover:bg-af-fond'"
                         @click="choisirOption(etape, opt.value)"
                       >
                         {{ libelleOption(opt) }}
@@ -364,7 +364,7 @@ onBeforeUnmount(() => {
                     <div class="flex gap-2">
                       <button
                         type="button"
-                        class="px-5 py-2 rounded-lg text-sm font-semibold bg-af-degrade text-white hover:shadow-lg transition cursor-pointer"
+                        class="px-5 py-2 rounded-lg text-sm font-semibold bg-af-degrade text-white hover:shadow-md transition cursor-pointer"
                         @click="avancer"
                       >
                         {{ selections[etape.cle] ? t('commun.actions.valider') : t('experts.sur_mesure.passer') }}

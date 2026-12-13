@@ -43,7 +43,10 @@
       "podium": "የአሸናፊዎች መድረክ",
       "quatre_dix": "ከ4ኛ እስከ 10ኛ ደረጃ",
       "onze_vingt_cinq": "ከ11ኛ እስከ 25ኛ ደረጃ",
-      "au_dela": "ከዚያ በላይ"
+      "au_dela": "ከዚያ በላይ",
+      "premier": "1st",
+      "deuxieme": "2nd",
+      "troisieme": "3rd"
     }
   },
   "erreurs": {

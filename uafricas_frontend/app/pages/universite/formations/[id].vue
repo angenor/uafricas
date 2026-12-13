@@ -7,9 +7,12 @@
         :image="formation?.couverture_url || '/images/education.png'"
       >
         <template v-if="formation" #action>
-          <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ getStatutLabel(formation.statut) }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`Formation « ${formation.titre} » sur AfricanS`" />
+            <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
+              {{ getStatutLabel(formation.statut) }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
@@ -25,10 +28,10 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 2" :key="n" class="h-48 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!formation" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!formation" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-graduation-cap" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.detail.introuvable_titre') }}</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
@@ -58,7 +61,7 @@
         </p>
         <div
           v-if="formation.prerequis"
-          class="mt-5 flex items-start gap-3 rounded-[10px] border border-af-bordure bg-af-fond p-4"
+          class="mt-5 flex items-start gap-3 rounded-lg border border-af-bordure bg-af-fond p-4"
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" class="mt-0.5 size-4 shrink-0 text-af-vert" />
           <div class="min-w-0">
@@ -217,6 +220,15 @@ const sInscrire = async () => {
     erreurInscription.value = t('universite.formations.inscription_erreur')
   }
 }
+
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-formation-${route.params.id}`, () => obtenirFormation(route.params.id as string))
+useApercuSocial(() => apercu.value && {
+  titre: apercu.value.titre,
+  description: apercu.value.objectif || apercu.value.description,
+  image: apercu.value.couverture_url,
+})
 
 onMounted(async () => {
   const id = route.params.id as string

@@ -100,7 +100,7 @@ const enDefaut = computed(
 
 <template>
   <div>
-    <p :class="sombre ? 'text-sm text-gray-300 mb-2' : 'text-sm text-af-corps mb-2'">
+    <p :class="sombre ? 'text-sm text-af-atone-2 mb-2' : 'text-sm text-af-corps mb-2'">
       {{ t('media.selecteur_couverture.titre') }}
       <span v-if="requis" class="text-af-live">*</span>
     </p>
@@ -112,14 +112,14 @@ const enDefaut = computed(
         :disabled="disabled"
         class="text-start rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
         :class="continentale
-          ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-gray-900/5 border-af-encre')
+          ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-af-encre/5 border-af-encre')
           : (sombre ? 'bg-white/5 border-white/15 hover:border-white/40' : 'bg-af-surface border-af-bordure hover:border-af-bordure')"
         @click="basculerContinentale(true)"
       >
         <span class="block font-semibold" :class="sombre ? 'text-white' : 'text-af-encre'">
           {{ t('media.couverture.toute_afrique') }}
         </span>
-        <span class="block text-xs mt-0.5" :class="sombre ? 'text-gray-400' : 'text-af-atone'">
+        <span class="block text-xs mt-0.5" :class="sombre ? 'text-af-atone' : 'text-af-atone'">
           {{ t('media.selecteur_couverture.continentale_aide') }}
         </span>
       </button>
@@ -129,14 +129,14 @@ const enDefaut = computed(
         :disabled="disabled"
         class="text-start rounded-lg border px-4 py-3 transition-colors disabled:opacity-50"
         :class="!continentale
-          ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-gray-900/5 border-af-encre')
+          ? (sombre ? 'bg-af-chocolat/10 border-af-chocolat' : 'bg-af-encre/5 border-af-encre')
           : (sombre ? 'bg-white/5 border-white/15 hover:border-white/40' : 'bg-af-surface border-af-bordure hover:border-af-bordure')"
         @click="basculerContinentale(false)"
       >
         <span class="block font-semibold" :class="sombre ? 'text-white' : 'text-af-encre'">
           {{ t('media.selecteur_couverture.choisis') }}
         </span>
-        <span class="block text-xs mt-0.5" :class="sombre ? 'text-gray-400' : 'text-af-atone'">
+        <span class="block text-xs mt-0.5" :class="sombre ? 'text-af-atone' : 'text-af-atone'">
           {{ t('media.selecteur_couverture.selectionnes', territoires.length) }}
         </span>
       </button>
@@ -169,7 +169,7 @@ const enDefaut = computed(
               ? 'bg-af-chocolat border-af-chocolat text-af-encre font-semibold'
               : 'bg-af-chocolat border-af-chocolat text-white font-semibold')
             : (sombre
-              ? 'bg-white/5 border-white/15 text-gray-300 hover:border-af-chocolat'
+              ? 'bg-white/5 border-white/15 text-af-atone-2 hover:border-af-chocolat'
               : 'bg-af-surface border-af-bordure text-af-corps hover:border-af-chocolat')"
           @click="basculerTerritoire(territoire.id)"
         >

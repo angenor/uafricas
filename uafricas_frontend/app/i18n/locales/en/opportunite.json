@@ -43,7 +43,10 @@
       "podium": "Podium",
       "quatre_dix": "Ranks 4 to 10",
       "onze_vingt_cinq": "Ranks 11 to 25",
-      "au_dela": "Beyond"
+      "au_dela": "Beyond",
+      "premier": "1st",
+      "deuxieme": "2nd",
+      "troisieme": "3rd"
     }
   },
   "erreurs": {

@@ -133,7 +133,7 @@ const fermerTout = () => {
     <!-- Formulaire demande de retrait -->
     <div
       v-if="formulaireRetraitOuvert"
-      class="bg-white border border-af-bordure rounded-lg shadow-sm p-6 space-y-4"
+      class="bg-af-surface border border-af-bordure rounded-lg shadow-sm p-6 space-y-4"
     >
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-semibold text-af-encre">
@@ -187,7 +187,7 @@ const fermerTout = () => {
     <!-- Formulaire signalement -->
     <div
       v-if="formulaireSignalementOuvert"
-      class="bg-white border border-af-bordure rounded-lg shadow-sm p-6 space-y-4"
+      class="bg-af-surface border border-af-bordure rounded-lg shadow-sm p-6 space-y-4"
     >
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-semibold text-af-encre">
@@ -205,7 +205,7 @@ const fermerTout = () => {
         <select
           id="motif-signalement"
           v-model="motifSignalement"
-          class="w-full rounded-lg border border-af-bordure px-4 py-3 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-white"
+          class="w-full rounded-lg border border-af-bordure px-4 py-3 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-af-surface"
         >
           <option
             v-for="m in motifsSignalement"

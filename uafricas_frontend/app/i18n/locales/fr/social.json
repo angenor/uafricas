@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect : correspondances archivées",
       "avis_suspendu": "Africonnect : avis suspendus",
       "demande_retrait": "Africonnect : demandes de retrait",
-      "defaut": "Notification"
+      "defaut": "Notification",
+      "jeu_ligue": "Résultats de ligue",
+      "jeu_serie": "Séries en danger",
+      "jeu_tournoi": "Matchs de tournoi"
     },
     "africonnect": {
       "nouvelle_correspondance": "Une correspondance a été trouvée pour un de vos avis de recherche.",

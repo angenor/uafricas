@@ -100,15 +100,15 @@ onMounted(async () => {
           v-for="category in radioCategories"
           :key="category.id"
           :to="category.link"
-          class="group relative block h-64 overflow-hidden rounded-[10px] border border-af-bordure transition hover:border-af-chocolat"
+          class="group relative block h-64 overflow-hidden rounded-lg border border-af-bordure transition hover:border-af-chocolat"
         >
           <img
             :src="category.image"
             alt=""
-            class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+            class="absolute inset-0 size-full object-cover transition-transform duration-700"
             loading="lazy"
           />
-          <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
+          <div class="absolute inset-0 bg-black/50" />
 
           <span
             class="absolute top-4 right-4 rounded px-3 py-1 text-[12px]/[1.4] font-bold text-white"
@@ -129,7 +129,7 @@ onMounted(async () => {
       </div>
 
       <!-- Texte d'accueil : il présente le module, il n'avance aucun chiffre. -->
-      <section class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
+      <section class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
         <h2 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('media.page_radios.passerelle_titre') }}</h2>
         <p class="mx-auto mt-3 max-w-2xl text-[14px]/[1.6] text-af-corps">
           {{ t('media.page_radios.passerelle_texte') }}

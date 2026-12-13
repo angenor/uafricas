@@ -19,23 +19,23 @@ function formatContact(membre: MembreCentreAPI): string {
 </script>
 
 <template>
-  <div class="rounded-xl bg-white w-full md:w-1/2 p-4">
-    <div class="flex items-center text-gray-600 border-b-2 pb-2">
+  <div class="rounded-lg bg-af-surface w-full md:w-1/2 p-4">
+    <div class="flex items-center text-af-corps border-b-2 pb-2">
       <font-awesome-icon class="h-4" :icon="['fas', 'users']" />
-      <div class="text-xl font-extrabold ms-3">{{ t('centres.detail.equipe') }}</div>
+      <div class="text-xl font-bold ms-3">{{ t('centres.detail.equipe') }}</div>
     </div>
 
     <div class="mt-3 space-y-2">
       <div
         v-for="membre in membres"
         :key="membre.email"
-        class="flex items-start text-sm text-black hover:text-gray-600 transition-colors"
+        class="flex items-start text-sm text-af-encre hover:text-af-corps transition-colors"
       >
         <span class="w-2.5 h-2.5 bg-black rounded-full me-2 mt-1.5 flex-shrink-0"></span>
         <div>
           <span class="font-bold">{{ membre.role_label }}: </span>
           <span>{{ formatNomComplet(membre) }}</span>
-          <span class="text-gray-500 ms-1">({{ formatContact(membre) }})</span>
+          <span class="text-af-atone ms-1">({{ formatContact(membre) }})</span>
         </div>
       </div>
     </div>

@@ -4,13 +4,14 @@
  */
 import type { ApiResponse } from '~/types/admin'
 
-export type PhaseConcours = 'a_venir' | 'appel' | 'vote' | 'deliberation' | 'resultats' | 'annule'
+export type PhaseConcours = 'a_venir' | 'appel' | 'vote' | 'tableau' | 'deliberation' | 'resultats' | 'annule'
 export type EtatParticipation = 'en_attente' | 'publiee' | 'rejetee' | 'retiree' | 'suspendue'
 
 export const LIBELLES_PHASE: Record<PhaseConcours, string> = {
   a_venir: 'À venir',
   appel: 'Appel à participation',
   vote: 'Vote en cours',
+  tableau: 'Tournoi en cours',
   deliberation: 'Délibération du jury',
   resultats: 'Résultats',
   annule: 'Annulé',
@@ -44,6 +45,10 @@ export interface ConcoursAdminAPI {
   jury_delai_jours: number
   prime_participation: number | null
   prime_podium: number[] | null
+  /** `aveugle` ou `tournoi` (feature 017). */
+  mode: 'aveugle' | 'tournoi'
+  taille_tableau: number | null
+  duree_tour_heures: number | null
   etat: 'actif' | 'annule' | 'resultats'
   motif_annulation: string | null
   phase: PhaseConcours
@@ -74,6 +79,10 @@ export interface ConcoursForm {
   jury_delai_jours: number
   prime_participation: number | null
   prime_podium: number[] | null
+  /** `aveugle` ou `tournoi` (feature 017). */
+  mode: 'aveugle' | 'tournoi'
+  taille_tableau: number | null
+  duree_tour_heures: number | null
 }
 
 export interface ParticipationModerationAPI {

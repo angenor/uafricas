@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Kushicilelwe {quand}",
-    "bandeau": "{type} ku-Afromarket",
+    "bandeau": "{type} ku-AfroZMarket",
     "voir_annonce": "Bona isikhangiso",
     "un_membre": "Ilungu",
     "action": "lishicilele isikhangiso",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Engikuthandayo",
-    "sous_titre": "Izikhangiso ze-Afromarket ozilondolozile.",
+    "sous_titre": "Izikhangiso ze-AfroZMarket ozilondolozile.",
     "vide_titre": "Akukho okuthandwayo",
     "vide_texte": "Zulazula emakethe bese wengeza izikhangiso kokuthandwayo.",
     "explorer": "Hlola imakethe",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Susa lesi sikhangiso unomphela?"
   },
   "index": {
-    "titre_page": "Afromarket: Imakethe yase-Afrika yonke | AfricanS",
+    "titre_page": "AfroZMarket: Imakethe yase-Afrika yonke | AfricanS",
     "meta_description": "Izikhangiso zokuthengisa, zokushintshana nezezipho kulo lonke elase-Afrika: ezolimo, ezobuchwepheshe bekhompyutha, izakhiwo nokunye.",
     "tri_recentes": "Okusha kakhulu",
     "sous_titre": "Thenga, thengisa, shintshana futhi nisizane kulo lonke izwekazi",
-    "aide": "Iyini i-Afromarket?",
+    "aide": "Iyini i-AfroZMarket?",
     "rechercher": "Sesha isikhangiso",
     "recherche_placeholder": "Umkhiqizo, insizakalo, igama elingukhiye…",
     "annonces_mot": "isikhangiso | isikhangiso | izikhangiso",

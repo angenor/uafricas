@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect : ìbáramu tí a fi pamọ́",
       "avis_suspendu": "Africonnect : ìkéde tí a dá dúró",
       "demande_retrait": "Africonnect : ìbéèrè ìyọkúrò",
-      "defaut": "Ìfitónilétí"
+      "defaut": "Ìfitónilétí",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "A ti rí ìbáramu kan fún ọ̀kan lára àwọn ìkéde ìwákiri yín.",

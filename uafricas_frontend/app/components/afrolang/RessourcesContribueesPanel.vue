@@ -93,14 +93,14 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
 </script>
 
 <template>
-  <section class="bg-gradient-to-br from-amber-50/30 to-white border border-amber-100 rounded-2xl p-5 my-6">
+  <section class="border border-af-or/40 rounded-lg p-5 my-6 bg-af-or/30">
     <header class="flex items-start justify-between gap-3 mb-4">
       <div>
-        <h3 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h3 class="text-lg font-semibold text-af-encre flex items-center gap-2">
           <font-awesome-icon icon="fa-solid fa-users" class="text-custom-chocolat" />
           {{ $t('afrolang.ressources.panneau.titre') }}
         </h3>
-        <p class="text-xs text-gray-600 mt-1">{{ $t('afrolang.ressources.panneau.sous_titre') }}</p>
+        <p class="text-xs text-af-corps mt-1">{{ $t('afrolang.ressources.panneau.sous_titre') }}</p>
       </div>
       <button v-if="peutContribuer"
               type="button"
@@ -110,7 +110,7 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
         <span class="hidden sm:inline">{{ $t('afrolang.ressources.panneau.ajouter') }}</span>
       </button>
       <div v-else-if="motifBlocage"
-           class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-2 max-w-xs">
+           class="text-xs text-af-chocolat bg-af-or/15 border border-af-or/40 rounded-md px-3 py-2 max-w-xs">
         {{ motifBlocage }}
       </div>
     </header>
@@ -123,19 +123,19 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
               class="px-3 py-1 text-xs rounded-full border transition-colors"
               :class="typeFiltre === t.code
                 ? 'bg-custom-chocolat text-white border-custom-chocolat'
-                : 'bg-white text-gray-700 border-gray-200 hover:border-custom-chocolat hover:text-custom-chocolat'"
+                : 'bg-af-surface text-af-corps border-af-bordure hover:border-custom-chocolat hover:text-custom-chocolat'"
               @click="typeFiltre = t.code; page = 1">
         {{ $t(t.libelle) }}
       </button>
     </div>
 
     <!-- Liste -->
-    <div v-if="chargement && ressources.length === 0" class="text-center py-8 text-sm text-gray-500">
+    <div v-if="chargement && ressources.length === 0" class="text-center py-8 text-sm text-af-atone">
       <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-2xl text-custom-chocolat mb-2" />
       <p>{{ $t('commun.etats.chargement') }}</p>
     </div>
-    <div v-else-if="ressources.length === 0" class="text-center py-8 text-sm text-gray-500">
-      <font-awesome-icon icon="fa-regular fa-folder-open" class="text-3xl text-gray-300 mb-2" />
+    <div v-else-if="ressources.length === 0" class="text-center py-8 text-sm text-af-atone">
+      <font-awesome-icon icon="fa-regular fa-folder-open" class="text-3xl text-af-atone-2 mb-2" />
       <p>{{ $t('afrolang.ressources.panneau.aucune') }}</p>
     </div>
     <ul v-else class="flex flex-col gap-3">
@@ -151,21 +151,21 @@ const choixTypes: { code: TypeRessourceContribuee | null; libelle: string }[] = 
     <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-4">
       <button type="button"
               :disabled="page <= 1"
-              class="px-3 py-1 text-xs rounded-md border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+              class="px-3 py-1 text-xs rounded-md border border-af-bordure disabled:opacity-40 hover:bg-af-fond"
               @click="page = Math.max(1, page - 1)">
         {{ $t('commun.actions.precedent') }}
       </button>
-      <span class="text-xs text-gray-600">{{ $t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
+      <span class="text-xs text-af-corps">{{ $t('commun.compteurs.page_sur', { page, total: totalPages }) }}</span>
       <button type="button"
               :disabled="page >= totalPages"
-              class="px-3 py-1 text-xs rounded-md border border-gray-200 disabled:opacity-40 hover:bg-gray-50"
+              class="px-3 py-1 text-xs rounded-md border border-af-bordure disabled:opacity-40 hover:bg-af-fond"
               @click="page = Math.min(totalPages, page + 1)">
         {{ $t('commun.actions.suivant') }}
       </button>
     </div>
 
     <!-- Erreur globale -->
-    <div v-if="erreur" class="mt-3 text-sm text-red-700 bg-red-50 border border-red-200 rounded-md px-3 py-2">
+    <div v-if="erreur" class="mt-3 text-sm text-af-faux bg-af-faux/10 border border-af-faux/30 rounded-md px-3 py-2">
       {{ erreur }}
     </div>
 

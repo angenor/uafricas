@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Posted {quand}",
-    "bandeau": "{type} on Afromarket",
+    "bandeau": "{type} on AfroZMarket",
     "voir_annonce": "View listing",
     "un_membre": "A member",
     "action": "posted a listing",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "My favourites",
-    "sous_titre": "The Afromarket listings you have saved.",
+    "sous_titre": "The AfroZMarket listings you have saved.",
     "vide_titre": "No favourites",
     "vide_texte": "Browse the market and add listings to your favourites.",
     "explorer": "Explore the market",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Permanently delete this listing?"
   },
   "index": {
-    "titre_page": "Afromarket: Pan-African marketplace | AfricanS",
+    "titre_page": "AfroZMarket: Pan-African marketplace | AfricanS",
     "meta_description": "Listings for sale, barter and donation across Africa: agriculture, IT, real estate and more.",
     "tri_recentes": "Most recent",
     "sous_titre": "Buy, sell, exchange and help each other across the continent",
-    "aide": "What is Afromarket?",
+    "aide": "What is AfroZMarket?",
     "rechercher": "Search listings",
     "recherche_placeholder": "Product, service, keyword…",
     "annonces_mot": "listing | listing | listings",

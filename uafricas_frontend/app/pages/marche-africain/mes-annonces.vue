@@ -14,7 +14,7 @@
       <AfricansFilAriane
         :segments="[
           { libelle: 'Opafrica', vers: '/marche-africain' },
-          { libelle: 'Afromarket', vers: '/marche-africain' },
+          { libelle: 'AfroZMarket', vers: '/marche-africain' },
           { libelle: $t('marche.mes_annonces.titre') },
         ]"
       >
@@ -35,7 +35,7 @@
       </div>
 
       <!-- Vide -->
-      <div v-else-if="annonces.length === 0" class="text-center py-16 bg-white rounded-2xl shadow-xs">
+      <div v-else-if="annonces.length === 0" class="text-center py-16 bg-af-surface rounded-lg shadow-xs">
         <font-awesome-icon :icon="['fas', 'box-open']" class="w-16 h-16 text-af-atone-2 mx-auto mb-4" />
         <h3 class="text-lg font-semibold text-af-corps mb-2">{{ $t('marche.mes_annonces.vide_titre') }}</h3>
         <p class="text-af-atone">{{ $t('marche.mes_annonces.vide_texte') }}</p>
@@ -46,7 +46,7 @@
         <div
           v-for="a in annonces"
           :key="a.id"
-          class="flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white"
+          class="flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface"
         >
           <div class="relative aspect-[16/10] bg-af-fond">
             <img v-if="a.photo_url" :src="a.photo_url" :alt="a.titre" class="w-full h-full object-cover" />
@@ -205,7 +205,7 @@ const libelleEtat = (etat: string): string => {
 const badgeEtat = (etat: string): string => {
   switch (etat) {
     case 'publiee': return 'bg-af-vert text-white'
-    case 'conclue': return 'border border-af-bordure bg-white text-af-corps'
+    case 'conclue': return 'border border-af-bordure bg-af-surface text-af-corps'
     case 'suspendue': return 'bg-af-live text-white'
     default: return 'bg-af-chocolat text-white'
   }

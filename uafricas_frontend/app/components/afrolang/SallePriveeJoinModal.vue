@@ -20,7 +20,7 @@
           autocomplete="off"
           :disabled="loading"
           :placeholder="$t('afrolang.salle_privee_rejoindre.code_placeholder')"
-          class="h-11 rounded-md border bg-white px-4 text-center text-[16px]/[1.4] tracking-widest placeholder:tracking-normal placeholder:text-af-atone-2 focus:outline-none disabled:opacity-50"
+          class="h-11 rounded-md border bg-af-surface px-4 text-center text-[16px]/[1.4] tracking-widest placeholder:tracking-normal placeholder:text-af-atone-2 focus:outline-none disabled:opacity-50"
           :class="error ? 'border-af-live' : 'border-af-bordure focus:border-af-chocolat'"
         />
         <p v-if="error" role="alert" class="flex items-start gap-2 text-[12px]/[1.4] text-af-live">

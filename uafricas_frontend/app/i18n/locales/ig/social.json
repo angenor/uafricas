@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: ndakọrịta e debere",
       "avis_suspendu": "Africonnect: mkpọsa a kwụsịrị",
       "demande_retrait": "Africonnect: arịrịọ mwepụ",
-      "defaut": "Ọkwa"
+      "defaut": "Ọkwa",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "A hụla ndakọrịta maka otu n'ime mkpọsa nchọ gị.",

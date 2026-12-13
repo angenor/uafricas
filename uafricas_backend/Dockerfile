@@ -29,9 +29,11 @@ RUN touch src/main.rs && cargo build --release
 # Stage 2: Runtime minimal
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y \
+# ffmpeg : durée et nettoyage des vidéos des défis (feature 019, spec 015).
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
+    ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: በማህደር የተቀመጡ ተዛማጆች",
       "avis_suspendu": "Africonnect: የታገዱ ማስታወቂያዎች",
       "demande_retrait": "Africonnect: የማስወገድ ጥያቄዎች",
-      "defaut": "ማሳወቂያ"
+      "defaut": "ማሳወቂያ",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "ከፍለጋ ማስታወቂያዎችዎ ለአንዱ ተዛማጅ ተገኝቷል።",

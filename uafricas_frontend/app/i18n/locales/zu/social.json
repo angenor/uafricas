@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: okufanayo okugcinwe kunqolobane",
       "avis_suspendu": "Africonnect: izaziso zokusesha ezimisiwe",
       "demande_retrait": "Africonnect: izicelo zokususa",
-      "defaut": "Isaziso"
+      "defaut": "Isaziso",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "Kutholakale okufanayo kwesinye sezaziso zakho zokusesha.",

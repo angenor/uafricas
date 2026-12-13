@@ -154,7 +154,7 @@ onBeforeUnmount(nettoyer)
 </script>
 
 <template>
-  <div class="fixed inset-0 z-[70] bg-gray-900 flex flex-col">
+  <div class="fixed inset-0 z-[70] bg-af-encre flex flex-col">
     <!-- En-tête -->
     <header class="flex items-center justify-between px-4 py-3 text-white/90 shrink-0">
       <div class="min-w-0">
@@ -191,7 +191,7 @@ onBeforeUnmount(nettoyer)
         <font-awesome-icon
           v-else-if="etat === 'echec'"
           icon="fa-solid fa-triangle-exclamation"
-          class="text-3xl mb-4 text-amber-400"
+          class="text-3xl mb-4 text-af-or"
         />
         <font-awesome-icon
           v-else
@@ -204,7 +204,7 @@ onBeforeUnmount(nettoyer)
         <button
           v-if="enEchec"
           type="button"
-          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition"
+          class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition"
           @click="ouvrirMessagerie"
         >
           <font-awesome-icon icon="fa-solid fa-comments" />
@@ -213,9 +213,9 @@ onBeforeUnmount(nettoyer)
       </div>
 
       <!-- Flux local (vignette) -->
-      <div class="absolute bottom-4 right-4 w-32 h-44 sm:w-40 sm:h-28 rounded-xl overflow-hidden border-2 border-white/30 shadow-lg bg-black">
+      <div class="absolute bottom-4 right-4 w-32 h-44 sm:w-40 sm:h-28 rounded-lg overflow-hidden border-2 border-white/30 shadow-md bg-black">
         <video ref="videoLocal" autoplay playsinline muted class="w-full h-full object-cover" />
-        <div v-if="!cameraActive" class="absolute inset-0 flex items-center justify-center bg-gray-800 text-white/50">
+        <div v-if="!cameraActive" class="absolute inset-0 flex items-center justify-center bg-af-encre text-white/50">
           <font-awesome-icon icon="fa-solid fa-video-slash" />
         </div>
       </div>
@@ -226,7 +226,7 @@ onBeforeUnmount(nettoyer)
       <button
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
-        :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
+        :class="microActif ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-af-faux text-white'"
         :aria-label="microActif ? t('social.salle.couper_micro') : t('social.salle.activer_micro')"
         @click="basculerMicro"
       >
@@ -235,7 +235,7 @@ onBeforeUnmount(nettoyer)
       <button
         type="button"
         class="w-12 h-12 rounded-full flex items-center justify-center transition"
-        :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-red-500 text-white'"
+        :class="cameraActive ? 'bg-white/15 text-white hover:bg-white/25' : 'bg-af-faux text-white'"
         :aria-label="cameraActive ? t('social.salle.couper_camera') : t('social.salle.activer_camera')"
         @click="basculerCamera"
       >
@@ -243,7 +243,7 @@ onBeforeUnmount(nettoyer)
       </button>
       <button
         type="button"
-        class="w-14 h-12 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center transition"
+        class="w-14 h-12 rounded-full bg-af-faux hover:bg-af-faux text-white flex items-center justify-center transition"
         :aria-label="t('social.salle.quitter_visio')"
         @click="quitter"
       >

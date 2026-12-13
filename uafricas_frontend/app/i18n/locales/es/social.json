@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: coincidencias archivadas",
       "avis_suspendu": "Africonnect: avisos suspendidos",
       "demande_retrait": "Africonnect: solicitudes de retirada",
-      "defaut": "Notificación"
+      "defaut": "Notificación",
+      "jeu_ligue": "Resultados de liga",
+      "jeu_serie": "Rachas en peligro",
+      "jeu_tournoi": "Partidos de torneo"
     },
     "africonnect": {
       "nouvelle_correspondance": "Se ha encontrado una coincidencia para uno de tus avisos de búsqueda.",

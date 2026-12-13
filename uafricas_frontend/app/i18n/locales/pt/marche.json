@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Publicado {quand}",
-    "bandeau": "{type} no Afromarket",
+    "bandeau": "{type} no AfroZMarket",
     "voir_annonce": "Ver o anúncio",
     "un_membre": "Um membro",
     "action": "publicou um anúncio",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Os meus favoritos",
-    "sous_titre": "Os anúncios do Afromarket que guardou.",
+    "sous_titre": "Os anúncios do AfroZMarket que guardou.",
     "vide_titre": "Nenhum favorito",
     "vide_texte": "Percorra o mercado e adicione anúncios aos seus favoritos.",
     "explorer": "Explorar o mercado",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Eliminar definitivamente este anúncio?"
   },
   "index": {
-    "titre_page": "Afromarket: Mercado pan-africano | AfricanS",
+    "titre_page": "AfroZMarket: Mercado pan-africano | AfricanS",
     "meta_description": "Anúncios de venda, troca e doações em toda a África: agricultura, informática, imobiliário e mais.",
     "tri_recentes": "Os mais recentes",
     "sous_titre": "Comprar, vender, trocar e entreajudar-se em todo o continente",
-    "aide": "O que é o Afromarket?",
+    "aide": "O que é o AfroZMarket?",
     "rechercher": "Procurar um anúncio",
     "recherche_placeholder": "Produto, serviço, palavra-chave…",
     "annonces_mot": "anúncio | anúncio | anúncios",

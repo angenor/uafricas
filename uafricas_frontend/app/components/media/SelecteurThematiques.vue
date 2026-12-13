@@ -91,7 +91,7 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
 <template>
   <div>
     <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-      <p :class="sombre ? 'text-sm text-gray-300' : 'text-sm text-af-corps'">
+      <p :class="sombre ? 'text-sm text-af-atone-2' : 'text-sm text-af-corps'">
         {{ unique ? t('media.selecteur_thematiques.thematique_chaine') : t('media.nav.thematiques') }}
         <span v-if="requis" class="text-af-live">*</span>
         <span class="text-af-atone">
@@ -104,7 +104,7 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
         v-if="modelValue.length && !disabled"
         type="button"
         class="text-xs underline"
-        :class="sombre ? 'text-gray-400 hover:text-white' : 'text-af-atone hover:text-af-encre'"
+        :class="sombre ? 'text-af-atone hover:text-white' : 'text-af-atone hover:text-af-encre'"
         @click="viderSelection"
       >
         {{ t('media.barre_filtres_support.tout_decocher') }}
@@ -137,7 +137,7 @@ const enDefaut = computed(() => props.requis && props.modelValue.length === 0)
             ? 'bg-af-chocolat border-af-chocolat text-af-encre font-semibold'
             : 'bg-af-chocolat border-af-chocolat text-white font-semibold')
           : (sombre
-            ? 'bg-white/5 border-white/15 text-gray-300 hover:border-af-chocolat'
+            ? 'bg-white/5 border-white/15 text-af-atone-2 hover:border-af-chocolat'
             : 'bg-af-surface border-af-bordure text-af-corps hover:border-af-chocolat')"
         @click="basculer(theme.id)"
       >

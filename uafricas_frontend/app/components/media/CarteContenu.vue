@@ -56,7 +56,7 @@ const { t } = useI18n()
         class="absolute inset-0 bg-black/40 opacity-0 group-hover/carte:opacity-100 focus-visible:opacity-100 transition-opacity flex items-center justify-center"
         :class="enLecture ? 'opacity-100' : ''"
       >
-        <span class="h-12 w-12 rounded-full bg-white/90 text-black flex items-center justify-center">
+        <span class="h-12 w-12 rounded-full bg-white/90 text-af-encre flex items-center justify-center">
           <font-awesome-icon :icon="['fas', enLecture ? 'volume-high' : 'play']" />
         </span>
       </span>

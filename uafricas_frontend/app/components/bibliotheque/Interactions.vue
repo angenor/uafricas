@@ -134,14 +134,14 @@ onMounted(() => {
 <template>
   <div class="space-y-8">
     <!-- Barre d'actions : aimer / ne pas aimer / recommander -->
-    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-gray-100">
+    <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-af-bordure">
       <button
         type="button"
         :disabled="!peutInteragir || reactionEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border transition disabled:opacity-60 disabled:cursor-not-allowed"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition disabled:opacity-60 disabled:cursor-not-allowed"
         :class="maReaction === 'like'
           ? 'bg-custom-green text-white border-custom-green'
-          : 'border-gray-200 text-gray-600 hover:border-custom-green hover:text-custom-green'"
+          : 'border-af-bordure text-af-corps hover:border-custom-green hover:text-custom-green'"
         @click="reagir('like')"
       >
         <font-awesome-icon icon="fa-solid fa-thumbs-up" />
@@ -152,10 +152,10 @@ onMounted(() => {
       <button
         type="button"
         :disabled="!peutInteragir || reactionEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border transition disabled:opacity-60 disabled:cursor-not-allowed"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition disabled:opacity-60 disabled:cursor-not-allowed"
         :class="maReaction === 'dislike'
-          ? 'bg-gray-700 text-white border-gray-700'
-          : 'border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-800'"
+          ? 'bg-af-encre text-white border-af-encre'
+          : 'border-af-bordure text-af-corps hover:border-af-atone hover:text-af-encre'"
         @click="reagir('dislike')"
       >
         <font-awesome-icon icon="fa-solid fa-thumbs-down" />
@@ -167,7 +167,7 @@ onMounted(() => {
         v-if="!aRecommande"
         type="button"
         :disabled="!peutInteragir || recoEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border border-custom-chocolat text-custom-chocolat hover:bg-custom-chocolat hover:text-white transition disabled:opacity-60 disabled:cursor-not-allowed"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border border-custom-chocolat text-custom-chocolat hover:bg-custom-chocolat hover:text-white transition disabled:opacity-60 disabled:cursor-not-allowed"
         @click="ouvrirRecommandation"
       >
         <font-awesome-icon icon="fa-solid fa-award" />
@@ -178,7 +178,7 @@ onMounted(() => {
         v-else
         type="button"
         :disabled="recoEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-custom-chocolat text-white border border-custom-chocolat transition disabled:opacity-60"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-custom-chocolat text-white border border-custom-chocolat transition disabled:opacity-60"
         @click="retirerRecommandation"
       >
         <font-awesome-icon icon="fa-solid fa-award" />
@@ -187,13 +187,13 @@ onMounted(() => {
       </button>
     </div>
 
-    <p v-if="!peutInteragir" class="text-xs text-gray-400 -mt-4">
+    <p v-if="!peutInteragir" class="text-xs text-af-atone -mt-4">
       {{ t('bibliotheque.interactions.connexion') }}
     </p>
 
     <!-- Recommandations (témoignages) -->
     <div v-if="recommandations.length > 0">
-      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
+      <h3 class="text-sm font-semibold text-af-atone uppercase tracking-wide mb-3 flex items-center gap-2">
         <font-awesome-icon icon="fa-solid fa-award" class="text-custom-chocolat" />
         {{ t('bibliotheque.interactions.recommandations', { n: recommandations.length }) }}
       </h3>
@@ -201,7 +201,7 @@ onMounted(() => {
         <div
           v-for="r in recommandations"
           :key="r.id"
-          class="flex gap-3 p-4 rounded-xl bg-custom-chocolat/5 border border-custom-chocolat/10"
+          class="flex gap-3 p-4 rounded-lg bg-custom-chocolat/5 border border-custom-chocolat/10"
         >
           <NuxtLink :to="`/profil/${r.auteurId}`" class="shrink-0">
             <img
@@ -220,13 +220,13 @@ onMounted(() => {
           <div class="min-w-0">
             <NuxtLink
               :to="`/profil/${r.auteurId}`"
-              class="text-sm font-semibold text-gray-800 hover:text-custom-chocolat"
+              class="text-sm font-semibold text-af-encre hover:text-custom-chocolat"
             >
               {{ r.auteurPrenom }} {{ r.auteurNom }}
             </NuxtLink>
-            <span v-if="r.auteurFonction" class="text-xs text-gray-400"> · {{ r.auteurFonction }}</span>
-            <p v-if="r.message" class="text-sm text-gray-700 mt-1 whitespace-pre-line italic">« {{ r.message }} »</p>
-            <p class="text-xs text-gray-400 mt-1">{{ formatDate(r.createdAt) }}</p>
+            <span v-if="r.auteurFonction" class="text-xs text-af-atone"> · {{ r.auteurFonction }}</span>
+            <p v-if="r.message" class="text-sm text-af-corps mt-1 whitespace-pre-line italic">« {{ r.message }} »</p>
+            <p class="text-xs text-af-atone mt-1">{{ formatDate(r.createdAt) }}</p>
           </div>
         </div>
       </div>
@@ -234,7 +234,7 @@ onMounted(() => {
 
     <!-- Commentaires -->
     <div>
-      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3 flex items-center gap-2">
+      <h3 class="text-sm font-semibold text-af-atone uppercase tracking-wide mb-3 flex items-center gap-2">
         <font-awesome-icon icon="fa-solid fa-comment" class="text-custom-chocolat" />
         {{ t('bibliotheque.interactions.commentaires', { n: commentaires.length }) }}
       </h3>
@@ -246,14 +246,14 @@ onMounted(() => {
           rows="3"
           maxlength="2000"
           :placeholder="t('bibliotheque.interactions.commentaire_placeholder')"
-          class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
+          class="w-full rounded-lg border border-af-bordure px-4 py-2.5 text-sm text-af-corps focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
         ></textarea>
         <div class="flex items-center justify-between mt-2">
-          <span class="text-xs text-gray-400">{{ nouveauCommentaire.length }}/2000</span>
+          <span class="text-xs text-af-atone">{{ nouveauCommentaire.length }}/2000</span>
           <button
             type="button"
             :disabled="!nouveauCommentaire.trim() || commentaireEnCours"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl bg-custom-chocolat text-white hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-custom-chocolat text-white hover:shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed"
             @click="envoyerCommentaire"
           >
             <font-awesome-icon :icon="commentaireEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'" :class="{ 'animate-spin': commentaireEnCours }" />
@@ -267,7 +267,7 @@ onMounted(() => {
         <div
           v-for="c in commentaires"
           :key="c.id"
-          class="flex gap-3 p-4 rounded-xl bg-gray-50 border border-gray-100"
+          class="flex gap-3 p-4 rounded-lg bg-af-fond border border-af-bordure"
         >
           <NuxtLink :to="`/profil/${c.auteurId}`" class="shrink-0">
             <img
@@ -278,7 +278,7 @@ onMounted(() => {
             />
             <div
               v-else
-              class="w-10 h-10 rounded-full bg-gray-400 text-white flex items-center justify-center text-xs font-bold"
+              class="w-10 h-10 rounded-full bg-af-atone text-white flex items-center justify-center text-xs font-bold"
             >
               {{ initiales(c.auteurPrenom, c.auteurNom) }}
             </div>
@@ -287,26 +287,26 @@ onMounted(() => {
             <div class="flex items-center justify-between gap-2">
               <NuxtLink
                 :to="`/profil/${c.auteurId}`"
-                class="text-sm font-semibold text-gray-800 hover:text-custom-chocolat"
+                class="text-sm font-semibold text-af-encre hover:text-custom-chocolat"
               >
                 {{ c.auteurPrenom }} {{ c.auteurNom }}
               </NuxtLink>
               <button
                 v-if="c.auteurId === userStore.user?.id"
                 type="button"
-                class="text-xs text-gray-300 hover:text-red-500 transition"
+                class="text-xs text-af-atone-2 hover:text-af-faux transition"
                 :title="t('commun.actions.supprimer')"
                 @click="supprimerCommentaire(c.id)"
               >
                 <font-awesome-icon icon="fa-solid fa-trash" />
               </button>
             </div>
-            <p class="text-sm text-gray-700 mt-1 whitespace-pre-line">{{ c.contenu }}</p>
-            <p class="text-xs text-gray-400 mt-1">{{ formatDate(c.createdAt) }}</p>
+            <p class="text-sm text-af-corps mt-1 whitespace-pre-line">{{ c.contenu }}</p>
+            <p class="text-xs text-af-atone mt-1">{{ formatDate(c.createdAt) }}</p>
           </div>
         </div>
       </div>
-      <p v-else class="text-sm text-gray-400">{{ t('bibliotheque.interactions.aucun_commentaire') }}</p>
+      <p v-else class="text-sm text-af-atone">{{ t('bibliotheque.interactions.aucun_commentaire') }}</p>
     </div>
 
     <!-- Modale de recommandation -->
@@ -324,13 +324,13 @@ onMounted(() => {
           class="fixed inset-0 z-[90] flex items-center justify-center p-4"
           @click.self="afficherModalReco = false"
         >
-          <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-          <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
-            <h3 class="text-lg font-semibold text-gray-800 flex items-center gap-2 mb-1">
+          <div class="absolute inset-0 bg-black/50"></div>
+          <div class="relative bg-af-surface rounded-lg shadow-md w-full max-w-md p-6">
+            <h3 class="text-lg font-semibold text-af-encre flex items-center gap-2 mb-1">
               <font-awesome-icon icon="fa-solid fa-award" class="text-custom-chocolat" />
               {{ t('bibliotheque.interactions.recommander_nom', { nom: `${biblio.prenom} ${biblio.nom}` }) }}
             </h3>
-            <p class="text-sm text-gray-500 mb-4">
+            <p class="text-sm text-af-atone mb-4">
               {{ t('bibliotheque.interactions.temoignage_aide') }}
             </p>
             <textarea
@@ -338,13 +338,13 @@ onMounted(() => {
               rows="4"
               maxlength="1000"
               :placeholder="t('bibliotheque.interactions.temoignage_placeholder')"
-              class="w-full rounded-xl border border-gray-200 px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
+              class="w-full rounded-lg border border-af-bordure px-4 py-2.5 text-sm text-af-corps focus:outline-none focus:border-custom-chocolat focus:ring-1 focus:ring-custom-chocolat resize-none"
             ></textarea>
-            <span class="text-xs text-gray-400">{{ messageReco.length }}/1000</span>
+            <span class="text-xs text-af-atone">{{ messageReco.length }}/1000</span>
             <div class="flex items-center justify-end gap-3 mt-4">
               <button
                 type="button"
-                class="px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-700"
+                class="px-4 py-2 text-sm font-medium text-af-atone hover:text-af-corps"
                 @click="afficherModalReco = false"
               >
                 {{ t('commun.actions.annuler') }}
@@ -352,7 +352,7 @@ onMounted(() => {
               <button
                 type="button"
                 :disabled="recoEnCours"
-                class="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-xl bg-custom-chocolat text-white hover:shadow-lg transition disabled:opacity-50"
+                class="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-lg bg-custom-chocolat text-white hover:shadow-md transition disabled:opacity-50"
                 @click="soumettreRecommandation"
               >
                 <font-awesome-icon :icon="recoEnCours ? 'fa-solid fa-spinner' : 'fa-solid fa-check'" :class="{ 'animate-spin': recoEnCours }" />

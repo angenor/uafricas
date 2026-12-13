@@ -42,7 +42,7 @@ const reseaux = computed<OptionReseau[]>(() => [
     nom: 'X / Twitter',
     url: `https://twitter.com/intent/tweet?url=${encodeURIComponent(urlPartage.value)}&text=${encodeURIComponent(textePartage.value)}`,
     icon: ['fab', 'twitter'],
-    couleur: 'text-black',
+    couleur: 'text-af-encre',
   },
   {
     nom: 'LinkedIn',
@@ -66,7 +66,7 @@ const reseaux = computed<OptionReseau[]>(() => [
     nom: t('universite.gouvernance.partage.email'),
     url: `mailto:?subject=${encodeURIComponent(textePartage.value)}&body=${encodeURIComponent(`${textePartage.value} ${urlPartage.value}`)}`,
     icon: ['fas', 'envelope'],
-    couleur: 'text-gray-600',
+    couleur: 'text-af-corps',
     reseau: 'email',
   },
 ])
@@ -100,7 +100,7 @@ async function copierLien() {
   <div class="relative">
     <button
       type="button"
-      class="flex items-center gap-1.5 hover:text-gray-700 transition"
+      class="flex items-center gap-1.5 hover:text-af-corps transition"
       :title="t('commun.actions.partager')"
       @click.stop="ouvert = !ouvert"
     >
@@ -114,26 +114,26 @@ async function copierLien() {
     <!-- Menu -->
     <div
       v-if="ouvert"
-      class="absolute right-0 bottom-full mb-2 z-40 w-52 rounded-xl bg-white shadow-xl ring-1 ring-gray-200 p-2"
+      class="absolute right-0 bottom-full mb-2 z-40 w-52 rounded-lg bg-af-surface shadow-md ring-1 ring-af-bordure p-2"
       @click.stop
     >
       <button
         v-for="reseau in reseaux"
         :key="reseau.nom"
         type="button"
-        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition"
+        class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-af-corps hover:bg-af-fond transition"
         @click="partager(reseau)"
       >
         <font-awesome-icon :icon="reseau.icon" :class="reseau.couleur" class="w-4" />
         {{ reseau.nom }}
       </button>
 
-      <div class="my-1 border-t border-gray-100"></div>
+      <div class="my-1 border-t border-af-bordure"></div>
 
       <button
         type="button"
         class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition"
-        :class="copieOk ? 'text-green-700 bg-green-50' : 'text-gray-700 hover:bg-gray-50'"
+        :class="copieOk ? 'text-af-vert bg-af-vert/10' : 'text-af-corps hover:bg-af-fond'"
         @click="copierLien"
       >
         <font-awesome-icon :icon="copieOk ? ['fas', 'check'] : ['fas', 'link']" class="w-4" />

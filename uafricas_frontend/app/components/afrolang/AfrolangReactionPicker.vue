@@ -3,8 +3,8 @@
     <button
       ref="boutonRef"
       type="button"
-      class="flex h-12 w-12 items-center justify-center rounded-full bg-gray-700 text-white transition-all hover:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-50"
-      :class="ouvert ? 'ring-2 ring-amber-400' : ''"
+      class="flex h-12 w-12 items-center justify-center rounded-full bg-af-encre text-white transition-all hover:bg-af-encre disabled:cursor-not-allowed disabled:opacity-50"
+      :class="ouvert ? 'ring-2 ring-af-or' : ''"
       :disabled="!connected"
       :title="$t('afrolang.seance.reactions.envoyer')"
       :aria-label="$t('afrolang.seance.reactions.envoyer')"
@@ -25,14 +25,14 @@
       <div
         v-if="ouvert"
         ref="popoverRef"
-        class="absolute bottom-full left-1/2 z-50 mb-3 flex -translate-x-1/2 items-center gap-1 rounded-full border border-gray-700 bg-gray-800/95 px-3 py-2 shadow-2xl backdrop-blur-sm"
+        class="absolute bottom-full left-1/2 z-50 mb-3 flex -translate-x-1/2 items-center gap-1 rounded-full border border-af-encre bg-af-encre/95 px-3 py-2 shadow-md"
         role="menu"
       >
         <button
           v-for="emoji in EMOJIS"
           :key="emoji"
           type="button"
-          class="flex h-10 w-10 items-center justify-center rounded-full text-2xl transition-transform hover:scale-125 hover:bg-gray-700 active:scale-110"
+          class="flex h-10 w-10 items-center justify-center rounded-full text-2xl transition-transform hover:bg-af-encre active:scale-110"
           :title="$t('afrolang.seance.reactions.reagir_avec', { emoji })"
           :aria-label="$t('afrolang.seance.reactions.reagir_avec', { emoji })"
           @click="envoyer(emoji)"

@@ -14,7 +14,7 @@ import {
 import { useUserStore } from '~/stores/user'
 
 /**
- * Afromarket : porté sur le gabarit de la refonte.
+ * AfroZMarket : porté sur le gabarit de la refonte.
  *
  * Filtres, tri, recherche débattue et pagination serveur sont inchangés. Les
  * critères (type d'échange, fourchette de prix) passent dans le rail : ils
@@ -200,7 +200,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
   <NuxtLayout name="africans">
     <template #bandeau>
       <AfricansBandeauModule
-        titre="Afromarket"
+        titre="AfroZMarket"
         :sous-titre="t('marche.index.sous_titre')"
         image="/images/marche-afrique.png"
         :aide="t('marche.index.aide')"
@@ -209,7 +209,8 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     </template>
 
     <template #fil-ariane>
-      <AfricansFilAriane :segments="[{ libelle: 'Afromarket' }]">
+      <AfricansFilAriane :segments="[{ libelle: 'AfroZMarket' }]">
+        <template #centre><MarcheVolets /></template>
         <template #action>
           <AfricansBouton icone="fa-solid fa-plus" @click="handlePublish">
             {{ t('marche.hero.publier') }}
@@ -229,7 +230,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           v-model="filtres.recherche"
           type="search"
           :placeholder="t('marche.index.recherche_placeholder')"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 
@@ -260,7 +261,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <span class="text-[14px]/[1.4] text-af-corps">{{ t('marche.filtres.trier_par') }}</span>
           <select
             v-model="filtres.tri"
-            class="h-10 rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            class="h-10 rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
           >
             <option v-for="tri in TRIS" :key="tri.valeur" :value="tri.valeur">{{ t(tri.libelle) }}</option>
           </select>
@@ -268,10 +269,10 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
       </div>
 
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="erreur" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="erreur" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="text-4xl text-af-live" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.index.erreur_chargement') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
@@ -289,7 +290,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <button
             type="button"
             :disabled="currentPage === 1"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             :aria-label="t('marche.index.page_precedente')"
             @click="goToPage(currentPage - 1)"
           >
@@ -301,8 +302,8 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
             <button
               v-else
               type="button"
-              class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-              :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+              class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+              :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
               :aria-current="page === currentPage ? 'page' : undefined"
               @click="goToPage(page)"
             >
@@ -313,7 +314,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           <button
             type="button"
             :disabled="currentPage === totalPages"
-            class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
             :aria-label="t('marche.index.page_suivante')"
             @click="goToPage(currentPage + 1)"
           >
@@ -322,7 +323,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
         </nav>
       </template>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.index.vide_titre') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -364,7 +365,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 type="number"
                 min="0"
                 :placeholder="t('marche.filtres.min')"
-                class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
               <span class="text-af-atone">–</span>
               <input
@@ -372,7 +373,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
                 type="number"
                 min="0"
                 :placeholder="t('marche.filtres.max')"
-                class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+                class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
               />
             </div>
           </div>

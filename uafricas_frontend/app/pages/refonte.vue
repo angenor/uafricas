@@ -19,7 +19,7 @@
     <!-- ================= Colonne principale ================= -->
     <div class="flex flex-col gap-6">
       <!-- Bandeau de recette : disparaîtra quand les écrans réels seront portés. -->
-      <div class="rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/[0.07] px-5 py-4">
+      <div class="rounded-lg border border-af-chocolat/30 bg-af-chocolat/[0.07] px-5 py-4">
         <p class="text-sm/[1.4] text-af-corps">
           <strong class="text-af-chocolat">Page de recette de la refonte.</strong>
           Elle monte le gabarit et les composants de base avec les valeurs extraites
@@ -121,7 +121,7 @@
 
       <!-- Bloc de contrôle typographique : permet de comparer au Figma d'un
            coup d'œil, sans ouvrir l'inspecteur. -->
-      <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+      <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
         <h2 class="mb-5 text-[20px]/[1.4] font-bold text-af-chocolat">Contrôle typographique</h2>
         <div class="flex flex-col gap-4">
           <div v-for="t in echelle" :key="t.role" class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
@@ -133,7 +133,7 @@
       </section>
 
       <!-- Contrôle des couleurs. -->
-      <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+      <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
         <h2 class="mb-5 text-[20px]/[1.4] font-bold text-af-chocolat">Contrôle colorimétrique</h2>
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div v-for="c in couleurs" :key="c.nom">
@@ -150,7 +150,7 @@
       </section>
 
       <!-- Actifs sortis du fichier Figma, à valider visuellement. -->
-      <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+      <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
         <h2 class="mb-1 text-[20px]/[1.4] font-bold text-af-chocolat">Actifs extraits du Figma</h2>
         <p class="mb-5 text-[14px]/[1.4] text-af-corps">
           Redimensionnés et compressés. La définition d'origine est indiquée sous chacun.
@@ -187,7 +187,7 @@
         <input
           type="search"
           placeholder="Search for file, folder, etc…"
-          class="h-12 w-full rounded-lg border border-af-bordure bg-white pe-4 ps-14 text-sm placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+          class="h-12 w-full rounded-lg border border-af-bordure bg-af-surface pe-4 ps-14 text-sm placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
         />
       </label>
 
@@ -405,7 +405,7 @@ const actifs = [
     nom: 'Illustration : Codimoi',
     fichier: '/images/africans/illustrations/codimoi-personnage.svg',
     source: 'vectoriel, 40 Ko, fonds opaques retirés',
-    fond: 'bg-white',
+    fond: 'bg-af-surface',
   },
   {
     nom: 'Motif : tressage',

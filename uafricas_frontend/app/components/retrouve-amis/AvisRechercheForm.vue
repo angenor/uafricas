@@ -363,13 +363,13 @@ const lignesRecap = computed(() => {
 })
 
 // Classes communes pour les inputs
-const inputClass = 'w-full rounded-md border border-af-bordure bg-white px-4 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 outline-none transition focus:border-af-chocolat'
-const inputErrorClass = 'w-full rounded-md border border-af-live bg-white px-4 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 outline-none transition focus:border-af-chocolat'
+const inputClass = 'w-full rounded-md border border-af-bordure bg-af-surface px-4 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 outline-none transition focus:border-af-chocolat'
+const inputErrorClass = 'w-full rounded-md border border-af-live bg-af-surface px-4 py-2.5 text-[14px]/[1.4] placeholder:text-af-atone-2 outline-none transition focus:border-af-chocolat'
 const labelClass = 'mb-2 block text-[14px]/[1.4] text-af-atone italic'
 </script>
 
 <template>
-  <div ref="conteneurFormRef" class="w-full rounded-[10px] border border-af-bordure bg-white p-6 md:p-8">
+  <div ref="conteneurFormRef" class="w-full rounded-lg border border-af-bordure bg-af-surface p-6 md:p-8">
     <!-- Indicateur d'etapes -->
     <div ref="dotsRef" class="mb-8 flex items-center justify-center gap-1.5">
       <template v-for="etape in etapes" :key="etape.numero">

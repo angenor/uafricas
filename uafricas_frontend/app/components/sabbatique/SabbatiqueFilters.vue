@@ -1,9 +1,9 @@
 <template>
-  <div class="flex flex-wrap gap-2 items-center mb-6 bg-white rounded-lg shadow-sm p-3">
+  <div class="flex flex-wrap gap-2 items-center mb-6 bg-af-surface rounded-lg shadow-sm p-3">
     <!-- Filtre par type -->
     <select
       v-model="localFiltres.type"
-      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-white border border-af-chocolat text-af-chocolat focus:outline-hidden"
+      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-af-surface border border-af-chocolat text-af-chocolat focus:outline-hidden"
       @change="emitUpdate"
     >
       <option
@@ -18,7 +18,7 @@
     <!-- Filtre par pays -->
     <select
       v-model="localFiltres.pays"
-      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-white border border-af-chocolat text-af-chocolat focus:outline-hidden"
+      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-af-surface border border-af-chocolat text-af-chocolat focus:outline-hidden"
       @change="emitUpdate"
     >
       <option
@@ -33,7 +33,7 @@
     <!-- Filtre par domaine -->
     <select
       v-model="localFiltres.domaine"
-      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-white border border-af-chocolat text-af-chocolat focus:outline-hidden"
+      class="font-medium px-3 py-2 text-sm rounded-lg cursor-pointer bg-af-surface border border-af-chocolat text-af-chocolat focus:outline-hidden"
       @change="emitUpdate"
     >
       <option

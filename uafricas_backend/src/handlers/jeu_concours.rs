@@ -14,15 +14,17 @@ use crate::errors::ApiErreur;
 use crate::handlers::jeu::{garde_joueur, joueur_optionnel};
 use crate::models::jeu_concours::{
     AuteurParticipation, ConcoursPublic, ConcoursRow, MaParticipation, MoiConcours,
-    ParticipationAnonyme, Phase,
+    ParticipationAnonyme, Phase, MA_PARTICIPATION, PARTICIPATION_ANONYME,
 };
-use crate::services::image_validation;
+use crate::services::{image_validation, video};
 use crate::services::jeu_concours::{self as cycle};
 use crate::ApiResponse;
 
 /// Poids et longueur bornés d'un dépôt.
 const TAILLE_MAX_LECTURE: usize = 15 * 1024 * 1024;
 const LEGENDE_MAX: usize = 200;
+const RECIT_MIN: usize = 40;
+const RECIT_MAX: usize = 2000;
 
 async fn compter(pool: &PgPool, sql: &str, a: Uuid, b: Option<Uuid>) -> Result<i64, sqlx::Error> {
     sqlx::query_scalar(sql).bind(a).bind(b).fetch_one(pool).await
@@ -40,12 +42,11 @@ async fn vue_publique(
     let moi = match membre {
         None => None,
         Some(m) => {
-            let participations = sqlx::query_as::<_, MaParticipation>(
-                "SELECT id, etat, media_type, media_url, legende, motif_rejet, created_at
-                   FROM jeu.participation
+            let participations = sqlx::query_as::<_, MaParticipation>(&format!(
+                "SELECT {MA_PARTICIPATION} FROM jeu.participation
                   WHERE concours_id = $1 AND auteur_id = $2 AND etat <> 'retiree'
-                  ORDER BY created_at",
-            )
+                  ORDER BY created_at"
+            ))
             .bind(concours.id)
             .bind(m)
             .fetch_all(pool)
@@ -84,6 +85,12 @@ async fn vue_publique(
         jury: concours.jury,
         motif_annulation: concours.motif_annulation,
         participations_publiees: publiees,
+        mode: concours.mode,
+        taille_tableau: concours.taille_tableau,
+        duree_tour_heures: concours.duree_tour_heures,
+        qualification: concours.qualification,
+        collection: concours.collection.clone(),
+        recit_requis: concours.recit_requis,
         moi,
     })
 }
@@ -126,7 +133,7 @@ pub async fn lister_concours(
         let phase = concours.phase(Utc::now());
         let retenu = match filtre {
             "" => true,
-            "en_cours" => matches!(phase, Phase::Appel | Phase::Vote),
+            "en_cours" => matches!(phase, Phase::Appel | Phase::Vote | Phase::Tableau),
             "termines" => matches!(phase, Phase::Resultats | Phase::Deliberation),
             autre => phase.code() == autre,
         };
@@ -165,6 +172,10 @@ pub struct ParticipationClassee {
     pub media_type: String,
     pub media_url: String,
     pub legende: Option<String>,
+    pub recit: Option<String>,
+    pub annee: Option<i16>,
+    pub vignette_url: Option<String>,
+    pub duree_ms: Option<i32>,
     pub auteur_id: Uuid,
     pub auteur_nom: String,
     pub auteur_prenom: String,
@@ -198,65 +209,135 @@ pub async fn galerie(
 
     let data = match phase {
         Phase::AVenir => return Err(ApiErreur::NonTrouve("Concours introuvable".into())),
-        Phase::Appel | Phase::Vote | Phase::Deliberation => Galerie::Anonyme(
-            sqlx::query_as::<_, ParticipationAnonyme>(
-                "SELECT id, media_type, media_url, legende FROM jeu.participation
-                  WHERE concours_id = $1 AND etat = 'publiee' ORDER BY random() LIMIT 300",
-            )
+        Phase::Appel | Phase::Vote | Phase::Tableau | Phase::Deliberation => Galerie::Anonyme(
+            sqlx::query_as::<_, ParticipationAnonyme>(&format!(
+                "SELECT {PARTICIPATION_ANONYME} FROM jeu.participation
+                  WHERE concours_id = $1 AND etat = 'publiee' ORDER BY random() LIMIT 300"
+            ))
             .bind(concours.id)
             .fetch_all(pool.get_ref())
             .await?,
         ),
-        Phase::Resultats | Phase::Annule => {
-            let lignes = sqlx::query_as::<_, ParticipationClassee>(
-                "SELECT p.id, p.media_type, p.media_url, p.legende, u.id AS auteur_id,
-                        u.nom AS auteur_nom, u.prenom AS auteur_prenom, u.photo_url AS auteur_photo_url,
-                        r.rang, (r.taux * 100)::float8 AS taux, r.duels, r.sous_seuil, r.place_jury
-                   FROM jeu.participation p
-                   JOIN iam.utilisateur u ON u.id = p.auteur_id
-                   LEFT JOIN jeu.resultat_concours r ON r.participation_id = p.id
-                  WHERE p.concours_id = $1 AND p.etat = 'publiee'
-                  ORDER BY r.rang NULLS LAST, p.created_at",
-            )
-            .bind(concours.id)
-            .fetch_all(pool.get_ref())
-            .await?;
-            Galerie::Classee(
-                lignes
-                    .into_iter()
-                    .map(|l| {
-                        serde_json::json!({
-                            "id": l.id, "media_type": l.media_type, "media_url": l.media_url,
-                            "legende": l.legende,
-                            "auteur": AuteurParticipation {
-                                id: l.auteur_id, nom: l.auteur_nom, prenom: l.auteur_prenom,
-                                photo_url: l.auteur_photo_url,
-                            },
-                            "rang": l.rang, "taux": l.taux.map(|t| (t * 10.0).round() / 10.0),
-                            "duels": l.duels, "sous_seuil": l.sous_seuil, "place_jury": l.place_jury,
-                        })
-                    })
-                    .collect(),
-            )
-        }
+        Phase::Resultats | Phase::Annule => Galerie::Classee(participations_classees(pool.get_ref(), concours.id).await?),
     };
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(data), error: None }))
 }
 
-// ─── Dépôt ───────────────────────────────────────────────────────────────────
-
-/// Ce qu'un formulaire de dépôt a envoyé.
-struct Depot {
-    photo: Option<Vec<u8>>,
-    legende: Option<String>,
+/// Les participations publiées d'un concours clos, classées, auteurs révélés.
+pub async fn participations_classees(pool: &PgPool, concours_id: Uuid) -> Result<Vec<serde_json::Value>, sqlx::Error> {
+    let lignes = sqlx::query_as::<_, ParticipationClassee>(
+        "SELECT p.id, p.media_type, p.media_url, p.legende, p.recit, p.annee, p.vignette_url, p.duree_ms,
+                u.id AS auteur_id, u.nom AS auteur_nom, u.prenom AS auteur_prenom, u.photo_url AS auteur_photo_url,
+                r.rang, (r.taux * 100)::float8 AS taux, r.duels, r.sous_seuil, r.place_jury
+           FROM jeu.participation p
+           JOIN iam.utilisateur u ON u.id = p.auteur_id
+           LEFT JOIN jeu.resultat_concours r ON r.participation_id = p.id
+          WHERE p.concours_id = $1 AND p.etat = 'publiee'
+          ORDER BY r.rang NULLS LAST, p.created_at",
+    )
+    .bind(concours_id)
+    .fetch_all(pool)
+    .await?;
+    Ok(lignes
+        .into_iter()
+        .map(|l| {
+            serde_json::json!({
+                "id": l.id, "media_type": l.media_type, "media_url": l.media_url,
+                "legende": l.legende, "recit": l.recit, "annee": l.annee,
+                "vignette_url": l.vignette_url, "duree_ms": l.duree_ms,
+                "auteur": AuteurParticipation {
+                    id: l.auteur_id, nom: l.auteur_nom, prenom: l.auteur_prenom,
+                    photo_url: l.auteur_photo_url,
+                },
+                "rang": l.rang, "taux": l.taux.map(|t| (t * 10.0).round() / 10.0),
+                "duels": l.duels, "sous_seuil": l.sous_seuil, "place_jury": l.place_jury,
+            })
+        })
+        .collect())
 }
 
-async fn lire_depot(mut payload: actix_multipart::Multipart) -> Result<Depot, ApiErreur> {
+/// GET /api/jeu/memoire-des-familles — la galerie permanente (feature 019) :
+/// chaque édition terminée de la collection, la plus récente d'abord, avec
+/// ses participations classées et ses auteurs.
+pub async fn memoire_des_familles(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    let ids: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM jeu.concours WHERE collection = 'memoire_familles' AND etat <> 'annule' ORDER BY vote_fin DESC LIMIT 20",
+    )
+    .fetch_all(pool.get_ref())
+    .await?;
+    let mut editions = Vec::new();
+    for id in ids {
+        let c = cycle::resoudre_concours(pool.get_ref(), id).await?; // PC1
+        let phase = c.phase(Utc::now());
+        let participations = if phase == Phase::Resultats {
+            participations_classees(pool.get_ref(), id).await?
+        } else {
+            Vec::new()
+        };
+        editions.push(serde_json::json!({
+            "id": c.id, "titre": c.titre, "theme": c.theme, "image_url": c.image_url,
+            "phase": phase, "vote_fin": c.vote_fin, "resultats_at": c.resultats_at, "jury": c.jury,
+            "participations": participations,
+        }));
+    }
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(editions), error: None }))
+}
+
+// ─── Dépôt ───────────────────────────────────────────────────────────────────
+
+/// Ce qu'un formulaire de dépôt a envoyé. La vidéo, lourde, est écrite au fil
+/// de l'eau dans un fichier temporaire, jamais tenue en mémoire.
+struct Depot {
+    photo: Option<Vec<u8>>,
+    video: Option<std::path::PathBuf>,
+    legende: Option<String>,
+    recit: Option<String>,
+    annee: Option<i16>,
+    apercu_s: f64,
+    /// Le champ `recit` a-t-il été envoyé (même vide) ?
+    recit_envoye: bool,
+}
+
+impl Drop for Depot {
+    /// Un dépôt abandonné (refus, coupure) ne laisse pas de fichier temporaire.
+    fn drop(&mut self) {
+        if let Some(v) = self.video.take() {
+            let _ = std::fs::remove_file(v);
+        }
+    }
+}
+
+async fn lire_depot(mut payload: actix_multipart::Multipart, dossier: &str) -> Result<Depot, ApiErreur> {
     use futures_util::StreamExt;
-    let mut depot = Depot { photo: None, legende: None };
+    use std::io::Write;
+    let mut depot = Depot { photo: None, video: None, legende: None, recit: None, annee: None, apercu_s: 0.0, recit_envoye: false };
     while let Some(item) = payload.next().await {
         let mut champ = item.map_err(|e| ApiErreur::Upload(format!("Champ multipart invalide : {e}")))?;
         let nom = champ.content_disposition().and_then(|cd| cd.get_name()).unwrap_or("").to_string();
+        if nom == "video" {
+            std::fs::create_dir_all(dossier)
+                .map_err(|e| ApiErreur::Upload(format!("Impossible de créer le répertoire : {e}")))?;
+            let chemin = std::path::PathBuf::from(format!("{dossier}/{}.source", Uuid::new_v4()));
+            let mut fichier = std::fs::File::create(&chemin)
+                .map_err(|e| ApiErreur::Upload(format!("Impossible d'écrire la vidéo : {e}")))?;
+            depot.video = Some(chemin);
+            let mut poids: u64 = 0;
+            while let Some(morceau) = champ.next().await {
+                let morceau = morceau.map_err(|e| ApiErreur::Upload(format!("Envoi interrompu : {e}")))?;
+                poids += morceau.len() as u64;
+                if poids > video::POIDS_MAX {
+                    return Err(ApiErreur::Validation(format!(
+                        "Vidéo trop lourde : {} Mo au plus. Filmez en 1080p plutôt qu'en 4K.",
+                        video::POIDS_MAX / (1024 * 1024)
+                    )));
+                }
+                fichier.write_all(&morceau).map_err(|e| ApiErreur::Upload(format!("Impossible d'écrire la vidéo : {e}")))?;
+            }
+            if poids == 0 {
+                depot.video = None;
+            }
+            continue;
+        }
         let mut contenu: Vec<u8> = Vec::new();
         while let Some(morceau) = champ.next().await {
             let morceau = morceau.map_err(|e| ApiErreur::Upload(format!("Erreur de lecture : {e}")))?;
@@ -265,19 +346,98 @@ async fn lire_depot(mut payload: actix_multipart::Multipart) -> Result<Depot, Ap
             }
             contenu.extend_from_slice(&morceau);
         }
+        let texte = || String::from_utf8_lossy(&contenu).trim().to_string();
         match nom.as_str() {
             "photo" if !contenu.is_empty() => depot.photo = Some(contenu),
             "legende" => {
-                let texte = String::from_utf8_lossy(&contenu).trim().to_string();
-                if texte.chars().count() > LEGENDE_MAX {
+                let t = texte();
+                if t.chars().count() > LEGENDE_MAX {
                     return Err(ApiErreur::Validation(format!("Légende : {LEGENDE_MAX} signes au plus")));
                 }
-                depot.legende = Some(texte).filter(|t| !t.is_empty());
+                depot.legende = Some(t).filter(|t| !t.is_empty());
             }
+            "recit" => {
+                depot.recit_envoye = true;
+                depot.recit = Some(texte()).filter(|t| !t.is_empty());
+            }
+            "annee" => {
+                let t = texte();
+                if !t.is_empty() {
+                    let a: i16 = t.parse().map_err(|_| ApiErreur::Validation("Année : un nombre, par exemple 1965".into()))?;
+                    let max = Utc::now().format("%Y").to_string().parse::<i16>().unwrap_or(2100);
+                    if !(1850..=max).contains(&a) {
+                        return Err(ApiErreur::Validation(format!("Année : entre 1850 et {max}")));
+                    }
+                    depot.annee = Some(a);
+                }
+            }
+            "apercu_s" => depot.apercu_s = texte().parse::<f64>().ok().filter(|v| v.is_finite() && *v >= 0.0).unwrap_or(0.0),
             _ => {}
         }
     }
     Ok(depot)
+}
+
+/// Le récit d'une participation : 40 à 2 000 signes, obligatoire si le
+/// concours l'exige (feature 019, Mémoire des familles).
+fn controler_recit(concours: &ConcoursRow, recit: &Option<String>) -> Result<(), ApiErreur> {
+    match recit {
+        None if concours.recit_requis => Err(ApiErreur::Validation(
+            "Racontez l'histoire de cette photo : qui, où, quand (40 signes au moins)".into(),
+        )),
+        Some(r) if !(RECIT_MIN..=RECIT_MAX).contains(&r.chars().count()) => Err(ApiErreur::Validation(format!(
+            "Récit : de {RECIT_MIN} à {RECIT_MAX} signes ({} actuellement)",
+            r.chars().count()
+        ))),
+        _ => Ok(()),
+    }
+}
+
+/// Le média déposé, prêt à enregistrer : URL, type, et pour une vidéo sa
+/// vignette, sa durée et son poids.
+struct MediaDepose {
+    url: String,
+    media_type: &'static str,
+    vignette_url: Option<String>,
+    duree_ms: Option<i32>,
+    poids_octets: Option<i64>,
+}
+
+/// Contrôle et enregistre le média du dépôt selon le format du concours. Un
+/// concours ne mélange jamais photos et vidéos (spec 015, FR-001).
+async fn media_du_depot(
+    upload_dir: &str,
+    concours: &ConcoursRow,
+    depot: &mut Depot,
+) -> Result<Option<MediaDepose>, ApiErreur> {
+    if concours.format == "video" {
+        if depot.photo.is_some() {
+            return Err(ApiErreur::Validation("Ce défi attend une vidéo, pas une photo".into()));
+        }
+        let Some(source) = depot.video.take() else { return Ok(None) };
+        let v = video::traiter(source, depot.apercu_s).await?;
+        let url = |p: &std::path::Path| {
+            format!("/uploads/jeu/concours/{}/{}", concours.id, p.file_name().unwrap_or_default().to_string_lossy())
+        };
+        return Ok(Some(MediaDepose {
+            url: url(&v.fichier),
+            media_type: "video",
+            vignette_url: Some(url(&v.vignette)),
+            duree_ms: Some(v.duree_ms),
+            poids_octets: Some(v.poids_octets),
+        }));
+    }
+    if depot.video.is_some() {
+        return Err(ApiErreur::Validation("Ce concours attend une photo, pas une vidéo".into()));
+    }
+    let Some(octets) = depot.photo.take() else { return Ok(None) };
+    Ok(Some(MediaDepose {
+        url: enregistrer_photo(upload_dir, concours.id, &octets)?,
+        media_type: "image",
+        vignette_url: None,
+        duree_ms: None,
+        poids_octets: None,
+    }))
 }
 
 /// Normalise la photo (EXIF retirées) et l'écrit sous `uploads/jeu/concours/{id}/`.
@@ -338,7 +498,8 @@ fn exiger_appel(concours: &ConcoursRow) -> Result<(), ApiErreur> {
     Ok(())
 }
 
-/// POST /api/jeu/concours/{id}/participations — membre (multipart : photo, legende).
+/// POST /api/jeu/concours/{id}/participations — membre (multipart : `photo`
+/// ou `video`, `legende`, `recit`, `annee`, `apercu_s`).
 pub async fn deposer(
     req: HttpRequest,
     pool: web::Data<PgPool>,
@@ -351,23 +512,33 @@ pub async fn deposer(
     let concours = cycle::resoudre_concours(pool.get_ref(), id).await?;
     exiger_appel(&concours)?;
 
-    let depot = lire_depot(payload).await?;
-    let photo = depot.photo.ok_or_else(|| ApiErreur::Validation("Choisissez une photo".into()))?;
+    let dossier = format!("{}/jeu/concours/{id}", upload_dir.get_ref());
+    let mut depot = lire_depot(payload, &dossier).await?;
+    controler_recit(&concours, &depot.recit)?;
+    let media = media_du_depot(upload_dir.get_ref(), &concours, &mut depot)
+        .await?
+        .ok_or_else(|| ApiErreur::Validation(if concours.format == "video" { "Choisissez une vidéo" } else { "Choisissez une photo" }.into()))?;
 
     let mut tx = pool.begin().await?;
     let concours = verrouiller(&mut tx, id).await?;
     exiger_appel(&concours)?;
     verifier_plafond(&mut tx, &concours, membre).await?;
-    let media_url = enregistrer_photo(upload_dir.get_ref(), id, &photo)?;
-    let creee = sqlx::query_as::<_, MaParticipation>(
-        "INSERT INTO jeu.participation (concours_id, auteur_id, media_url, legende)
-         VALUES ($1, $2, $3, $4)
-         RETURNING id, etat, media_type, media_url, legende, motif_rejet, created_at",
-    )
+    let creee = sqlx::query_as::<_, MaParticipation>(&format!(
+        "INSERT INTO jeu.participation (concours_id, auteur_id, media_url, media_type, legende, recit, annee,
+                                        vignette_url, duree_ms, poids_octets)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+         RETURNING {MA_PARTICIPATION}"
+    ))
     .bind(id)
     .bind(membre)
-    .bind(&media_url)
+    .bind(&media.url)
+    .bind(media.media_type)
     .bind(&depot.legende)
+    .bind(&depot.recit)
+    .bind(depot.annee)
+    .bind(&media.vignette_url)
+    .bind(media.duree_ms)
+    .bind(media.poids_octets)
     .fetch_one(&mut *tx)
     .await?;
     tx.commit().await?;
@@ -381,10 +552,9 @@ async fn participation_du_membre(
     pid: Uuid,
     membre: Uuid,
 ) -> Result<MaParticipation, ApiErreur> {
-    sqlx::query_as::<_, MaParticipation>(
-        "SELECT id, etat, media_type, media_url, legende, motif_rejet, created_at
-           FROM jeu.participation WHERE id = $1 AND concours_id = $2 AND auteur_id = $3",
-    )
+    sqlx::query_as::<_, MaParticipation>(&format!(
+        "SELECT {MA_PARTICIPATION} FROM jeu.participation WHERE id = $1 AND concours_id = $2 AND auteur_id = $3"
+    ))
     .bind(pid)
     .bind(concours_id)
     .bind(membre)
@@ -415,7 +585,14 @@ pub async fn remplacer(
         ));
     }
 
-    let depot = lire_depot(payload).await?;
+    let dossier = format!("{}/jeu/concours/{id}", upload_dir.get_ref());
+    let mut depot = lire_depot(payload, &dossier).await?;
+    // Un récit non renvoyé garde l'ancien ; renvoyé vide, il est retiré.
+    let recit = if depot.recit_envoye { depot.recit.clone() } else { avant.recit.clone() };
+    controler_recit(&concours, &recit)?;
+    let annee = depot.annee.or(avant.annee);
+    let media = media_du_depot(upload_dir.get_ref(), &concours, &mut depot).await?;
+
     let mut tx = pool.begin().await?;
     let concours = verrouiller(&mut tx, id).await?;
     exiger_appel(&concours)?;
@@ -423,21 +600,27 @@ pub async fn remplacer(
         // Repasser en attente rend la participation active : le plafond compte.
         verifier_plafond(&mut tx, &concours, membre).await?;
     }
-    let media_url = match &depot.photo {
-        Some(octets) => enregistrer_photo(upload_dir.get_ref(), id, octets)?,
-        None => avant.media_url.clone(),
+    let (media_url, vignette_url, duree_ms, poids) = match &media {
+        Some(m) => (m.url.clone(), m.vignette_url.clone(), m.duree_ms, m.poids_octets),
+        None => (avant.media_url.clone(), avant.vignette_url.clone(), avant.duree_ms, None),
     };
-    let legende = if depot.photo.is_some() || depot.legende.is_some() { depot.legende } else { avant.legende };
-    let apres = sqlx::query_as::<_, MaParticipation>(
+    let legende = if media.is_some() || depot.legende.is_some() { depot.legende.clone() } else { avant.legende.clone() };
+    let apres = sqlx::query_as::<_, MaParticipation>(&format!(
         "UPDATE jeu.participation
-            SET media_url = $2, legende = $3, etat = 'en_attente', motif_rejet = NULL,
-                modere_par = NULL, modere_at = NULL, updated_at = NOW()
+            SET media_url = $2, legende = $3, recit = $4, annee = $5, vignette_url = $6, duree_ms = $7,
+                poids_octets = COALESCE($8, poids_octets),
+                etat = 'en_attente', motif_rejet = NULL, modere_par = NULL, modere_at = NULL, updated_at = NOW()
           WHERE id = $1
-          RETURNING id, etat, media_type, media_url, legende, motif_rejet, created_at",
-    )
+          RETURNING {MA_PARTICIPATION}"
+    ))
     .bind(pid)
     .bind(&media_url)
     .bind(&legende)
+    .bind(&recit)
+    .bind(annee)
+    .bind(&vignette_url)
+    .bind(duree_ms)
+    .bind(poids)
     .fetch_one(&mut *tx)
     .await?;
     tx.commit().await?;
@@ -477,7 +660,9 @@ pub struct ParticipationHistorique {
     pub concours_id: Uuid,
     pub concours_titre: String,
     pub etat: String,
+    pub media_type: String,
     pub media_url: String,
+    pub vignette_url: Option<String>,
     pub legende: Option<String>,
     pub motif_rejet: Option<String>,
     pub created_at: DateTime<Utc>,
@@ -507,7 +692,7 @@ pub async fn mes_participations(
     }
 
     let mut lignes = sqlx::query_as::<_, ParticipationHistorique>(
-        "SELECT p.id, p.concours_id, c.titre AS concours_titre, p.etat, p.media_url, p.legende,
+        "SELECT p.id, p.concours_id, c.titre AS concours_titre, p.etat, p.media_type, p.media_url, p.vignette_url, p.legende,
                 p.motif_rejet, p.created_at, r.rang, (r.taux * 100)::float8 AS taux,
                 COALESCE((SELECT SUM(g.montant) FROM jeu.gain g
                            WHERE g.annule_at IS NULL AND g.utilisateur_id = p.auteur_id
@@ -575,6 +760,27 @@ pub async fn voter(
     };
     let concours = concours_en_vote(pool.get_ref(), id).await?;
     let suivante = cycle::voter(pool.get_ref(), &concours, votant, confrontation, gauche).await?;
+    crate::services::jeu::noter_activite(pool.get_ref(), votant).await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(suivante), error: None }))
+}
+
+#[derive(Debug, Deserialize)]
+pub struct IllisibleRequest {
+    pub participation_id: Uuid,
+}
+
+/// POST /api/jeu/concours/{id}/confrontations/{cid}/illisible — « ne se lit
+/// pas » (spec 015, FR-018) : la paire est écartée sans vote, la suivante tirée.
+pub async fn declarer_illisible(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<(Uuid, Uuid)>,
+    body: web::Json<IllisibleRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let votant = garde_joueur(pool.get_ref(), &req).await?;
+    let (id, confrontation) = path.into_inner();
+    let concours = concours_en_vote(pool.get_ref(), id).await?;
+    let suivante = cycle::declarer_illisible(pool.get_ref(), &concours, votant, confrontation, body.participation_id).await?;
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(suivante), error: None }))
 }
 
@@ -661,4 +867,40 @@ pub async fn signaler(
         .await;
     }
     Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(serde_json::json!({ "signale": true })), error: None }))
+}
+
+// ─── Tournoi (feature 017) ───────────────────────────────────────────────────
+
+#[derive(Debug, Deserialize)]
+pub struct VoteMatchRequest {
+    pub choix_id: Uuid,
+}
+
+/// GET /api/jeu/concours/{id}/tableau — le tableau d'un concours tournoi.
+pub async fn tableau(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<Uuid>,
+) -> Result<HttpResponse, ApiErreur> {
+    let concours = cycle::resoudre_concours(pool.get_ref(), path.into_inner()).await?; // PC1
+    if concours.mode != "tournoi" || concours.phase(Utc::now()) == Phase::AVenir {
+        return Err(ApiErreur::NonTrouve("Ce concours n'a pas de tableau".into()));
+    }
+    let lecteur = crate::handlers::jeu::joueur_optionnel(&req);
+    let tableau = crate::services::jeu_tournoi::tableau_public(pool.get_ref(), &concours, lecteur).await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(tableau), error: None }))
+}
+
+/// POST /api/jeu/concours/{id}/matchs/{match_id}/voter — membre.
+pub async fn voter_match(
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    path: web::Path<(Uuid, Uuid)>,
+    body: web::Json<VoteMatchRequest>,
+) -> Result<HttpResponse, ApiErreur> {
+    let votant = garde_joueur(pool.get_ref(), &req).await?;
+    let (id, match_id) = path.into_inner();
+    let m = crate::services::jeu_tournoi::voter(pool.get_ref(), votant, id, match_id, body.choix_id).await?;
+    crate::services::jeu::noter_activite(pool.get_ref(), votant).await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(m), error: None }))
 }

@@ -1,7 +1,7 @@
 <template>
   <!-- Carte de centre culturel. Mesures Figma : 357 x 425, vignette 355 x 213
        (soit un ratio 5/3, et non le 16/9 des cartes de salle). -->
-  <article class="flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat">
+  <article class="flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat">
     <div class="aspect-[5/3] w-full overflow-hidden bg-af-bordure">
       <img v-if="image" :src="image" alt="" class="size-full object-cover" />
       <div v-else class="grid size-full place-items-center text-af-atone-2">

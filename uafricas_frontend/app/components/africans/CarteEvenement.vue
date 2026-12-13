@@ -1,5 +1,5 @@
 <template>
-  <article class="flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+  <article class="flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
     <div class="aspect-[16/9] w-full overflow-hidden bg-af-bordure">
       <img v-if="image" :src="image" alt="" class="size-full object-cover" />
     </div>

@@ -183,7 +183,7 @@ onMounted(() => {
 
     <div class="min-w-0">
         <!-- Barre de filtres -->
-        <div class="bg-white rounded-lg shadow-sm border border-af-bordure p-3 mb-6">
+        <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-3 mb-6">
           <div class="flex items-center gap-3">
             <label for="filtre-etat" class="text-sm font-medium text-af-corps shrink-0">
               {{ t('amis.mes_recherches.etat') }}
@@ -191,7 +191,7 @@ onMounted(() => {
             <select
               id="filtre-etat"
               :value="filtreEtat"
-              class="block w-full sm:w-56 px-3 py-2 bg-white border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
+              class="block w-full sm:w-56 px-3 py-2 bg-af-surface border border-af-bordure rounded-lg text-sm text-af-corps focus:outline-none focus:ring-2 focus:border-af-chocolat focus:border-af-chocolat"
               @change="onFiltrerEtat(($event.target as HTMLSelectElement).value)"
             >
               <option v-for="opt in optionsEtat" :key="opt.valeur" :value="opt.valeur">
@@ -207,7 +207,7 @@ onMounted(() => {
         </div>
 
         <!-- Etat vide -->
-        <div v-else-if="avisListe.length === 0" class="bg-white rounded-lg shadow-sm border border-af-bordure p-12 text-center">
+        <div v-else-if="avisListe.length === 0" class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-12 text-center">
           <div class="w-20 h-20 mx-auto mb-6 bg-af-fond text-af-atone-2 rounded-full flex items-center justify-center">
             <font-awesome-icon :icon="['fas', 'users-slash']" class="text-3xl" />
           </div>
@@ -232,7 +232,7 @@ onMounted(() => {
             <div
               v-for="avis in avisListe"
               :key="avis.id"
-              class="bg-white rounded-lg shadow-sm border border-af-bordure overflow-hidden hover:shadow-md transition-shadow"
+              class="bg-af-surface rounded-lg shadow-sm border border-af-bordure overflow-hidden hover:shadow-md transition-shadow"
             >
               <!-- Photo ou placeholder -->
               <div class="h-40 bg-af-fond overflow-hidden">

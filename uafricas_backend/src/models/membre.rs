@@ -13,6 +13,8 @@ pub const MEMBRE_COLONNES: &str = "u.id, u.nom, u.prenom, u.slug, u.photo_url,
      u.fonction, u.ville, u.biographie,
      u.created_at AS date_inscription,
      p.nom AS pays_nom,
+     u.lien_afrique,
+     (SELECT pn.nom FROM shared.pays pn WHERE pn.id = u.pays_naissance_id) AS pays_naissance_nom,
      ARRAY(
          SELECT r.slug FROM iam.role r
          JOIN iam.utilisateur_role ur ON ur.role_id = r.id
@@ -43,6 +45,8 @@ pub struct MembreRow {
     pub biographie: Option<String>,
     pub date_inscription: DateTime<Utc>,
     pub pays_nom: Option<String>,
+    pub lien_afrique: Option<String>,
+    pub pays_naissance_nom: Option<String>,
     pub roles: Vec<String>,
     pub est_expert: bool,
     pub est_biblio: bool,
@@ -72,6 +76,12 @@ pub struct MembreResponse {
     pub est_expert: bool,
     #[serde(rename = "estBiblio")]
     pub est_biblio: bool,
+    /// Lien avec l'Afrique (migration 55) ; absent si non renseigné
+    #[serde(rename = "lienAfrique", skip_serializing_if = "Option::is_none")]
+    pub lien_afrique: Option<String>,
+    /// Pays de naissance, servi pour l'afro-descendant seulement
+    #[serde(rename = "paysNaissance", skip_serializing_if = "Option::is_none")]
+    pub pays_naissance: Option<String>,
 }
 
 /// Reponse paginee pour la liste des membres
@@ -116,6 +126,12 @@ impl MembreRow {
             date_inscription: self.date_inscription,
             est_expert: self.est_expert,
             est_biblio: self.est_biblio,
+            lien_afrique: self.lien_afrique.clone(),
+            pays_naissance: if self.lien_afrique.as_deref() == Some("afrodescendant") {
+                self.pays_naissance_nom.clone()
+            } else {
+                None
+            },
         }
     }
 }

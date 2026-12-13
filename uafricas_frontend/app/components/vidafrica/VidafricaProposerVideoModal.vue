@@ -193,12 +193,12 @@ const soumettre = async () => {
       <div class="absolute inset-0 bg-black/50" @click="fermer" />
 
       <!-- Boîte -->
-      <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+      <div class="relative w-full max-w-lg bg-af-surface rounded-lg shadow-md max-h-[90vh] overflow-y-auto">
         <!-- En-tête -->
-        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 class="text-lg font-bold text-gray-900 font-['Oswald']">{{ $t('vidafrica.proposer.titre') }}</h2>
+        <div class="flex items-center justify-between px-6 py-4 border-b border-af-bordure">
+          <h2 class="text-lg font-bold text-af-encre font-['Oswald']">{{ $t('vidafrica.proposer.titre') }}</h2>
           <button
-            class="text-gray-400 hover:text-gray-600 transition-colors"
+            class="text-af-atone hover:text-af-corps transition-colors"
             :aria-label="$t('commun.actions.fermer')"
             :disabled="chargement"
             @click="fermer"
@@ -214,8 +214,8 @@ const soumettre = async () => {
             <div class="mx-auto w-14 h-14 rounded-full bg-custom-green/10 flex items-center justify-center mb-4">
               <font-awesome-icon icon="check" class="text-2xl text-custom-green" />
             </div>
-            <p class="text-lg font-semibold text-gray-900">{{ $t('vidafrica.proposer.succes_titre') }}</p>
-            <p class="text-sm text-gray-500 mt-2">
+            <p class="text-lg font-semibold text-af-encre">{{ $t('vidafrica.proposer.succes_titre') }}</p>
+            <p class="text-sm text-af-atone mt-2">
               {{ $t('vidafrica.proposer.succes_texte') }}
             </p>
             <button
@@ -228,37 +228,37 @@ const soumettre = async () => {
 
           <!-- Formulaire -->
           <form v-else class="space-y-4" @submit.prevent="soumettre">
-            <div v-if="erreur" class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
+            <div v-if="erreur" class="rounded-lg bg-af-faux/10 border border-af-faux/30 px-3 py-2 text-sm text-af-faux">
               {{ erreur }}
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('commun.general.titre') }} <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('commun.general.titre') }} <span class="text-af-faux">*</span></label>
               <input
                 v-model="titre"
                 type="text"
                 maxlength="300"
                 :placeholder="$t('vidafrica.proposer.titre_placeholder')"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('commun.general.description') }}</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('commun.general.description') }}</label>
               <textarea
                 v-model="description"
                 rows="3"
                 :placeholder="$t('vidafrica.proposer.description_placeholder')"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               />
             </div>
 
             <!-- Territoires -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.territoires') }}</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.proposer.territoires') }}</label>
               <select
                 v-model="territoireAAjouter"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
                 @change="ajouterTerritoire"
               >
                 <option value="">{{ $t('vidafrica.proposer.ajouter_territoire') }}</option>
@@ -270,7 +270,7 @@ const soumettre = async () => {
                   class="inline-flex items-center gap-1.5 ps-3 pe-2 py-1 rounded-full bg-custom-chocolat/10 text-custom-chocolat text-xs font-medium"
                 >
                   {{ nomTerritoire(t) }}
-                  <button type="button" class="hover:text-red-600" :aria-label="$t('commun.actions.retirer')" @click="retirerTerritoire(t)">
+                  <button type="button" class="hover:text-af-faux" :aria-label="$t('commun.actions.retirer')" @click="retirerTerritoire(t)">
                     <font-awesome-icon icon="xmark" />
                   </button>
                 </span>
@@ -279,10 +279,10 @@ const soumettre = async () => {
 
             <!-- Langue initiale de la vidéo -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.langue_initiale') }}</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.proposer.langue_initiale') }}</label>
               <select
                 v-model="langueChoisie"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
                 <option value="">{{ $t('vidafrica.proposer.selectionner_langue') }}</option>
                 <option v-for="l in languesAfrolang" :key="l" :value="l">{{ l }}</option>
@@ -294,62 +294,62 @@ const soumettre = async () => {
                 type="text"
                 maxlength="80"
                 :placeholder="$t('vidafrica.proposer.preciser_langue')"
-                class="mt-2 w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="mt-2 w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
-              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.langue_aide') }}</p>
+              <p class="text-xs text-af-atone mt-1">{{ $t('vidafrica.proposer.langue_aide') }}</p>
             </div>
 
             <!-- Auteur réel -->
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.auteur_reel') }}</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.proposer.auteur_reel') }}</label>
               <input
                 v-model="auteurReel"
                 type="text"
                 maxlength="300"
                 :placeholder="$t('vidafrica.proposer.auteur_reel_placeholder')"
-                class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
+                class="w-full px-3 py-2 rounded-lg border border-af-bordure text-sm text-af-encre focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat"
               >
             </div>
 
             <!-- Décharge de droits -->
-            <label class="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5 cursor-pointer">
+            <label class="flex items-start gap-2 rounded-lg bg-af-or/15 border border-af-or/40 px-3 py-2.5 cursor-pointer">
               <input
                 v-model="dechargeAcceptee"
                 type="checkbox"
-                class="mt-0.5 h-4 w-4 rounded border-gray-300 text-custom-chocolat focus:ring-custom-chocolat/40"
+                class="mt-0.5 h-4 w-4 rounded border-af-bordure text-custom-chocolat focus:ring-custom-chocolat/40"
               >
-              <span class="text-sm text-amber-900">
+              <span class="text-sm text-af-chocolat">
                 {{ $t('vidafrica.proposer.decharge') }}
-                <span class="text-red-500">*</span>
+                <span class="text-af-faux">*</span>
               </span>
             </label>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.fichier_video') }} <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.proposer.fichier_video') }} <span class="text-af-faux">*</span></label>
               <input
                 type="file"
                 accept=".mp4,.webm"
-                class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
+                class="block w-full text-sm text-af-corps file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-custom-chocolat/10 file:text-custom-chocolat hover:file:bg-custom-chocolat/20 cursor-pointer"
                 @change="onVideoChange"
               >
-              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.fichier_video_aide') }}</p>
+              <p class="text-xs text-af-atone mt-1">{{ $t('vidafrica.proposer.fichier_video_aide') }}</p>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">{{ $t('vidafrica.proposer.vignette') }}</label>
+              <label class="block text-sm font-medium text-af-corps mb-1">{{ $t('vidafrica.proposer.vignette') }}</label>
               <input
                 type="file"
                 accept=".jpg,.jpeg,.png,.webp"
-                class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer"
+                class="block w-full text-sm text-af-corps file:me-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-af-fond file:text-af-corps hover:file:bg-af-bordure cursor-pointer"
                 @change="onVignetteChange"
               >
-              <p class="text-xs text-gray-400 mt-1">{{ $t('vidafrica.proposer.vignette_aide') }}</p>
+              <p class="text-xs text-af-atone mt-1">{{ $t('vidafrica.proposer.vignette_aide') }}</p>
             </div>
 
             <div class="flex justify-end gap-2 pt-2">
               <button
                 type="button"
-                class="px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 transition-colors"
+                class="px-4 py-2 rounded-lg text-sm font-medium text-af-corps hover:bg-af-fond transition-colors"
                 :disabled="chargement"
                 @click="fermer"
               >

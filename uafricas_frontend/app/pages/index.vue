@@ -16,6 +16,12 @@ import type { ExpertAPI } from '~/composables/useExperts'
 import type { AuteurAfricanitesAPI } from '~/composables/useAfricanite'
 import type { MembreAPI } from '~/composables/useMembres'
 import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
+import type { CarteJeuAPI } from '~/composables/useJeuFil'
+import { intercalerCartesJeu } from '~/utils/intercalerCartesJeu'
+import { intercalerPublicites } from '~/utils/intercalerPublicites'
+import { intercalerContenus, varierSources } from '~/utils/varierFil'
+import type { ContenuFil } from '~/composables/useFilContenus'
+import { usePartenariat, type PubliciteFil } from '~/composables/usePartenariat'
 
 /**
  * Fil d'actualité : le mur unique de la plateforme, porté sur le gabarit de la
@@ -50,7 +56,7 @@ useHead({
   title: () => t('accueil.fil.titre_page'),
 })
 
-type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert'
+type FiltreValue = 'tous' | 'codimoi' | 'factcheck' | 'ideaforces' | 'badhabits' | 'territoire_partage' | 'element_partage' | 'profil_partage' | 'video_partage' | 'media_partage' | 'afrolang_direct' | 'avis_recherche' | 'annonce' | 'sabbatique' | 'expert' | 'activites'
 
 interface BasePublication {
   key: string
@@ -174,10 +180,13 @@ const FILTRES: { value: FiltreValue, label: string, icone: string }[] = [
   { value: 'video_partage', label: 'accueil.fil.filtres.videos', icone: 'fa-solid fa-video' },
   { value: 'media_partage', label: 'accueil.fil.filtres.medias', icone: 'fa-solid fa-tv' },
   { value: 'avis_recherche', label: 'accueil.fil.filtres.avis', icone: 'fa-solid fa-users' },
-  { value: 'annonce', label: 'Afromarket', icone: 'fa-solid fa-store' },
+  { value: 'annonce', label: 'AfroZMarket', icone: 'fa-solid fa-store' },
   { value: 'sabbatique', label: 'Sabbafrica', icone: 'fa-solid fa-plane' },
   { value: 'expert', label: 'Diapertise', icone: 'fa-solid fa-user-tie' },
-  { value: 'afrolang_direct', label: 'commun.etats.en_direct', icone: 'fa-solid fa-video' }]
+  { value: 'afrolang_direct', label: 'commun.etats.en_direct', icone: 'fa-solid fa-video' },
+  // Cartes de jeu (feature 016) : elles ne vivent pas dans `publications`,
+  // ce filtre ne montre qu'elles.
+  { value: 'activites', label: 'jeu.activites', icone: 'fa-solid fa-gamepad' }]
 
 /**
  * Onglets de la maquette. « Pour vous » garde l'ordre du fil : le plus récent
@@ -198,6 +207,30 @@ const erreurChargement = ref<string | null>(null)
 // APIs
 const { erreur: erreurCodimoi, listerPosts, creerPost, reagir, listerCommentaires, creerCommentaire } = useCodiMoi()
 const { getContributions, listerPartagesContributions } = useGouvernance()
+const { chargerCartes: chargerCartesJeu } = useJeuFil()
+const route = useRoute()
+
+/**
+ * Cartes de jeu du fil (feature 016) : une 14ᵉ source, chargée à part et en
+ * échec silencieux (FR-026). Elles ne sont pas des publications : la page les
+ * INTERCALE après tri et filtres (`intercalerCartesJeu`).
+ */
+const cartesJeu = ref<CarteJeuAPI[]>([])
+
+/**
+ * Annonces des partenaires (migration 57) : approuvées, dans leurs dates, ciblées
+ * par pays de résidence. Chargées à part, en échec silencieux, et intercalées
+ * comme les cartes de jeu (`intercalerPublicites`).
+ */
+const { publicitesDuFil } = usePartenariat()
+const publicites = ref<PubliciteFil[]>([])
+
+/**
+ * Contenus « à découvrir » (site, plat, personnalité, Découverte), tirés au
+ * hasard par le serveur pour que le fil ne soit pas une suite de proverbes.
+ */
+const { chargerContenusFil } = useFilContenus()
+const contenusFil = ref<ContenuFil[]>([])
 const { listerPartagesFiches, listerPartagesElements } = useOpportuniteAfrique()
 const { listerPartagesProfils } = useMembres()
 const { listerPartagesVideos } = useVidafrica()
@@ -293,6 +326,7 @@ const compteurs = computed<Record<FiltreValue, number>>(() => {
     annonce: 0,
     sabbatique: 0,
     expert: 0,
+    activites: cartesJeu.value.length,
   }
   // `Record<FiltreValue, number>` DEVRAIT interdire d'oublier une clé, mais le
   // build Nuxt ne typecheck pas : une clé manquante passait, et `c[…]++` sur
@@ -400,8 +434,23 @@ function engagementDe(pub: Publication): number {
 }
 
 const publicationsAffichees = computed<Publication[]>(() => {
-  if (ongletActif.value === 'pour-vous') return publicationsFiltrees.value
-  return [...publicationsFiltrees.value].sort((a, b) => engagementDe(b) - engagementDe(a))
+  // Jamais plus de deux publications de la même source à la suite.
+  if (ongletActif.value === 'pour-vous') return varierSources(publicationsFiltrees.value)
+  return varierSources([...publicationsFiltrees.value].sort((a, b) => engagementDe(b) - engagementDe(a)))
+})
+
+/**
+ * Le fil tel qu'il s'affiche : publications et cartes de jeu intercalées.
+ * Le filtre « Activités » ne montre que les cartes ; un filtre thématique, une
+ * recherche ou un pays n'en montrent aucune (FR-023).
+ */
+const filAffiche = computed(() => {
+  if (activeFilter.value === 'activites') {
+    return cartesJeu.value.map(c => ({ genre: 'jeu' as const, valeur: c }))
+  }
+  const avecJeu = activeFilter.value === 'tous' && !recherche.value && !paysSelectionne.value
+  const fil = intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
+  return intercalerContenus(intercalerPublicites(fil, avecJeu ? publicites.value : []), avecJeu ? contenusFil.value : [])
 })
 
 /**
@@ -529,6 +578,10 @@ const copierLien = (chemin: string) => {
 const chargerTout = async () => {
   loading.value = true
   erreurChargement.value = null
+  // En parallèle du reste, sans jamais bloquer ni casser le fil.
+  chargerCartesJeu().then((c) => { cartesJeu.value = c }).catch(() => { cartesJeu.value = [] })
+  publicitesDuFil().then((p) => { publicites.value = p ?? [] }).catch(() => { publicites.value = [] })
+  chargerContenusFil().then((c) => { contenusFil.value = c })
 
   const [resCodimoi, resGouv, resPartages, resPartagesElements, resPartagesProfils, resPartagesContrib, resPartagesVideos, resPartagesMedias, resSalles, resAvis, resAnnonces, resSabbatiques, resExperts] = await Promise.allSettled([
     listerPosts({ page: 1, par_page: 30 }),
@@ -707,7 +760,7 @@ const chargerTout = async () => {
     }
   }
   else if (resAnnonces.status === 'rejected') {
-    console.error('Erreur chargement Afromarket:', resAnnonces.reason)
+    console.error('Erreur chargement AfroZMarket:', resAnnonces.reason)
   }
 
   if (resSabbatiques.status === 'fulfilled' && resSabbatiques.value?.programmes) {
@@ -1038,6 +1091,17 @@ onMounted(async () => {
   await initAuth()
   await chargerTout()
 
+  // Retour de connexion sur une carte de jeu (`#carte-jeu-…`, research R11) :
+  // les cartes arrivent après le fil, on attend leur rendu pour défiler.
+  if (route.hash.startsWith('#carte-jeu-')) {
+    const cible = route.hash.slice(1)
+    for (let essai = 0; essai < 20; essai++) {
+      const el = document.getElementById(cible)
+      if (el) { el.scrollIntoView({ block: 'center' }); break }
+      await new Promise(r => setTimeout(r, 150))
+    }
+  }
+
   // Suggestions du rail : publiques, elles ne dépendent pas de la session.
   const liste = await listerMembres({ par_page: 5 })
   if (liste) membresDecouverte.value = liste.membres
@@ -1086,7 +1150,7 @@ onMounted(async () => {
 
       <!-- Chargement : squelettes à l'anatomie d'une carte du fil. -->
       <div v-if="loading" class="flex flex-col gap-6">
-        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="flex items-center gap-3 p-4">
             <div class="size-11 animate-pulse rounded-full bg-af-bordure" />
             <div class="flex-1 space-y-2">
@@ -1101,7 +1165,7 @@ onMounted(async () => {
 
       <!-- Erreur : le message technique est montré, pas masqué derrière un
            « une erreur est survenue » qui n'aide personne à diagnostiquer. -->
-      <div v-else-if="erreurChargement" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6">
+      <div v-else-if="erreurChargement" class="rounded-lg border border-af-live/30 bg-af-live/[0.05] p-6">
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
           {{ t('accueil.fil.erreur_titre') }}
@@ -1112,8 +1176,26 @@ onMounted(async () => {
         </AfricansBouton>
       </div>
 
-      <div v-else-if="publicationsAffichees.length" class="flex flex-col gap-6">
-        <template v-for="pub in publicationsAffichees" :key="pub.key">
+      <div v-else-if="filAffiche.length" class="flex flex-col gap-6">
+        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.genre === 'contenu' ? `contenu-${element.valeur.id}` : element.valeur.key">
+          <!-- Contenu « à découvrir » : site, plat, personnalité, Découverte. -->
+          <PublicationsCarteDecouvrir v-if="element.genre === 'contenu'" :contenu="element.valeur" />
+          <!-- Annonce d'un partenaire (migration 57). -->
+          <PartenairesCartePublicite v-else-if="element.genre === 'publicite'" :publicite="element.valeur" />
+          <!-- Cartes de jeu (feature 016). -->
+          <template v-else-if="element.genre === 'jeu'">
+            <JeuFilCarteBatailleFil v-if="element.valeur.type === 'bataille'" :carte="element.valeur" />
+            <JeuFilCarteVraiOuFakeFil v-else-if="element.valeur.type === 'vrai_ou_fake'" :carte="element.valeur" />
+            <JeuFilCarteMatchTournoiFil v-else-if="element.valeur.type === 'match_tournoi'" :carte="element.valeur" />
+            <JeuFilCarteJouteFil v-else-if="element.valeur.type === 'joute'" :carte="element.valeur" />
+            <JeuFilCarteDirectFil v-else-if="element.valeur.type === 'direct'" :carte="element.valeur" />
+            <JeuFilCarteGrandQuizFil v-else-if="element.valeur.type === 'grand_quiz'" :carte="element.valeur" />
+            <JeuFilCarteJourneeFil v-else-if="element.valeur.type === 'journee_pays'" :carte="element.valeur" />
+            <JeuFilCarteFresqueFil v-else-if="element.valeur.type === 'fresque'" :carte="element.valeur" />
+            <JeuFilCarteResultatJeuFil v-else :carte="element.valeur" />
+          </template>
+          <template v-else>
+          <template v-for="pub in [element.valeur]" :key="pub.key">
           <!-- Publication Codimoi : la carte du module, telle quelle. -->
           <CodiMoiCartePost
             v-if="pub.source === 'codimoi'"
@@ -1145,7 +1227,7 @@ onMounted(async () => {
             @partager="partagerAvisFil(pub.data)"
           />
 
-          <!-- Annonce Afromarket. -->
+          <!-- Annonce AfroZMarket. -->
           <MarcheCarteAnnonceFil
             v-else-if="pub.source === 'annonce'"
             :annonce="pub.data"
@@ -1168,10 +1250,12 @@ onMounted(async () => {
 
           <!-- Les six sources de partage : une seule et même carte. -->
           <PublicationsCartePartage v-else v-bind="partageEn(pub)!" />
+          </template>
+          </template>
         </template>
       </div>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-layer-group" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ hasFiltresActifs ? t('accueil.fil.vide.aucun_resultat') : t('accueil.fil.vide.titre') }}
@@ -1356,7 +1440,7 @@ onMounted(async () => {
     <Transition name="af-surgir">
       <div
         v-if="showToast"
-        class="fixed right-6 bottom-6 z-100 rounded-[10px] border border-af-vert bg-white px-5 py-4 shadow-xl font-af"
+        class="fixed right-6 bottom-6 z-100 rounded-lg border border-af-vert bg-af-surface px-5 py-4 shadow-md font-af"
         role="status"
       >
         <p class="flex items-center gap-3 text-[14px]/[1.4]">

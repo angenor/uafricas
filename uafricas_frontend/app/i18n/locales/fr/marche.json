@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Publié {quand}",
-    "bandeau": "{type} sur Afromarket",
+    "bandeau": "{type} sur AfroZMarket",
     "voir_annonce": "Voir l'annonce",
     "un_membre": "Un membre",
     "action": "a publié une annonce",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Mes favoris",
-    "sous_titre": "Les annonces d'Afromarket que vous avez sauvegardées.",
+    "sous_titre": "Les annonces d'AfroZMarket que vous avez sauvegardées.",
     "vide_titre": "Aucun favori",
     "vide_texte": "Parcourez le marché et ajoutez des annonces à vos favoris.",
     "explorer": "Explorer le marché",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Supprimer définitivement cette annonce ?"
   },
   "index": {
-    "titre_page": "Afromarket : Place de marché panafricaine | AfricanS",
+    "titre_page": "AfroZMarket : Place de marché panafricaine | AfricanS",
     "meta_description": "Annonces de vente, troc et dons à travers toute l'Afrique : agriculture, informatique, immobilier et plus.",
     "tri_recentes": "Les plus récentes",
     "sous_titre": "Acheter, vendre, échanger et s'entraider à travers le continent",
-    "aide": "C'est quoi Afromarket ?",
+    "aide": "C'est quoi AfroZMarket ?",
     "rechercher": "Rechercher une annonce",
     "recherche_placeholder": "Produit, service, mot-clé…",
     "annonces_mot": "annonce | annonce | annonces",

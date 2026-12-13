@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Epanzami {quand}",
-    "bandeau": "{type} na Afromarket",
+    "bandeau": "{type} na AfroZMarket",
     "voir_annonce": "Komona bosakoli",
     "un_membre": "Mosangani moko",
     "action": "apanzi bosakoli",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Oyo nalingi mingi",
-    "sous_titre": "Masakoli ya Afromarket oyo bobombi.",
+    "sous_titre": "Masakoli ya AfroZMarket oyo bobombi.",
     "vide_titre": "Eloko moko te",
     "vide_texte": "Botambola na zando mpe bobakisa masakoli na oyo bolingi mingi.",
     "explorer": "Kotala zando",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Kolongola bosakoli oyo mpo na libela ?"
   },
   "index": {
-    "titre_page": "Afromarket : Zando ya Afrika mobimba | AfricanS",
+    "titre_page": "AfroZMarket : Zando ya Afrika mobimba | AfricanS",
     "meta_description": "Masakoli ya koteka, kosombana mpe makabo na Afrika mobimba : bilanga, informatiki, bandako mpe mingi mosusu.",
     "tri_recentes": "Ya sika koleka",
     "sous_titre": "Kosomba, koteka, kosombana mpe kosalisana na kontina mobimba",
-    "aide": "Afromarket ezali nini ?",
+    "aide": "AfroZMarket ezali nini ?",
     "rechercher": "Koluka bosakoli",
     "recherche_placeholder": "Eloko, mosala, liloba ya ntina…",
     "annonces_mot": "bosakoli | bosakoli | masakoli",

@@ -37,7 +37,7 @@ use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::jeu::{
     valider_publication, BilanRevue, DecisionSignalementRequest, DefiAdmin, DefisQueryParams,
     DerivationRequest, EpreuveAdmin, EpreuveNettoyee, EpreuveRequest, EpreuveSignalee,
-    EpreuvesQueryParams, ModifierModuleRequest, ModuleAdmin, ProgrammerDefiRequest, RefusRevue,
+    EpreuvesQueryParams, ModifierModuleRequest, ModuleAdmin, ProgrammerDefiRequest, PublicationRequest, RefusRevue,
     RevueRequest, SaisonAdmin, SaisonRequest, SignalementAdmin, SignalementRow,
     SignalementsQueryParams, EPREUVE_ADMIN_SELECT,
 };
@@ -355,9 +355,10 @@ pub async fn creer_epreuve(
         "INSERT INTO jeu.epreuve
             (module_code, enonce, media_type, media_url, propositions, bonne_reponse,
              explication, difficulte, theme, pays_id, origine, type_source, source_id,
-             etat, cree_par, type_reponse, solution, appariements, valeurs, reponse_pays_id)
+             etat, cree_par, type_reponse, solution, appariements, valeurs, reponse_pays_id,
+             mot, mot_langue, mot_traduction, photos_url, photos_alt, photos_credit, photos_source)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'saisie', $11, $12, 'candidate', $13,
-                 $14, $15, $16, $17, $18)
+                 $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25)
          RETURNING id",
     )
     .bind(&epreuve.module)
@@ -378,6 +379,13 @@ pub async fn creer_epreuve(
     .bind(&epreuve.appariements)
     .bind(&epreuve.valeurs)
     .bind(epreuve.reponse_pays_id)
+    .bind(&epreuve.mot)
+    .bind(&epreuve.mot_langue)
+    .bind(&epreuve.mot_traduction)
+    .bind(&epreuve.photos_url)
+    .bind(&epreuve.photos_alt)
+    .bind(&epreuve.photos_credit)
+    .bind(&epreuve.photos_source)
     .fetch_one(pool.get_ref())
     .await?;
 
@@ -413,9 +421,31 @@ pub async fn modifier_epreuve(
     }
 
     let body = resoudre_pays_iso(pool.get_ref(), body.into_inner()).await?;
-    let epreuve = body.nettoyer().map_err(ApiErreur::Validation)?;
+    let mut epreuve = body.nettoyer().map_err(ApiErreur::Validation)?;
     verifier_references(pool.get_ref(), &epreuve).await?;
-    if avant.etat == "jouable" {
+
+    // Quatre regards (feature 026, FR-019) : si ni le mot, ni le nombre
+    // d'intrus, ni les photos ne changent, la réserve stockée est gardée (la
+    // retirer ferait danser les lettres à chaque correction de l'explication).
+    // Sinon elle est recalculée, la case de revue se décoche et une épreuve
+    // jouable repasse en revue.
+    let mut remise_en_revue = false;
+    if epreuve.type_reponse == "mot" {
+        let intrus_avant = avant.propositions.len().saturating_sub(avant.solution.as_ref().map_or(0, Vec::len));
+        let inchangee = avant.type_reponse == "mot"
+            && avant.mot.as_deref().map(crate::services::jeu_mot::normaliser_mot)
+                == epreuve.mot.as_deref().map(crate::services::jeu_mot::normaliser_mot)
+            && intrus_avant == epreuve.intrus
+            && avant.photos_url == epreuve.photos_url;
+        if inchangee {
+            epreuve.propositions = avant.propositions.clone();
+            epreuve.solution = avant.solution.clone();
+        } else {
+            remise_en_revue = true;
+        }
+    }
+
+    if avant.etat == "jouable" && !remise_en_revue {
         valider_publication(
             &epreuve.type_reponse, &epreuve.propositions, epreuve.explication.as_deref(), "conforme",
         )
@@ -427,7 +457,12 @@ pub async fn modifier_epreuve(
             SET module_code = $2, enonce = $3, media_type = $4, media_url = $5,
                 propositions = $6, bonne_reponse = $7, explication = $8, difficulte = $9,
                 theme = $10, pays_id = $11, type_reponse = $12, solution = $13,
-                appariements = $14, valeurs = $15, reponse_pays_id = $16, updated_at = NOW()
+                appariements = $14, valeurs = $15, reponse_pays_id = $16,
+                mot = $17, mot_langue = $18, mot_traduction = $19, photos_url = $20,
+                photos_alt = $21, photos_credit = $22, photos_source = $23,
+                mot_absent_confirme = mot_absent_confirme AND NOT $24,
+                etat = CASE WHEN $24 AND etat = 'jouable' THEN 'a_revoir' ELSE etat END,
+                updated_at = NOW()
           WHERE id = $1",
     )
     .bind(id)
@@ -446,6 +481,14 @@ pub async fn modifier_epreuve(
     .bind(&epreuve.appariements)
     .bind(&epreuve.valeurs)
     .bind(epreuve.reponse_pays_id)
+    .bind(&epreuve.mot)
+    .bind(&epreuve.mot_langue)
+    .bind(&epreuve.mot_traduction)
+    .bind(&epreuve.photos_url)
+    .bind(&epreuve.photos_alt)
+    .bind(&epreuve.photos_credit)
+    .bind(&epreuve.photos_source)
+    .bind(remise_en_revue)
     .execute(pool.get_ref())
     .await?;
 
@@ -477,6 +520,7 @@ pub async fn publier_epreuve(
     req: HttpRequest,
     pool: web::Data<PgPool>,
     path: web::Path<Uuid>,
+    body: Option<web::Json<PublicationRequest>>,
 ) -> Result<HttpResponse, ApiErreur> {
     verifier_permission!(admin, "jeu", "gerer");
     let id = path.into_inner();
@@ -492,12 +536,21 @@ pub async fn publier_epreuve(
         &avant.type_reponse, &avant.propositions, avant.explication.as_deref(), &avant.source_etat,
     )
         .map_err(ApiErreur::Validation)?;
+    // Quatre regards (feature 026, FR-018) : la publication exige la
+    // confirmation explicite qu'aucune photo ne montre le mot écrit.
+    let confirme = body.map(|b| b.mot_absent_confirme).unwrap_or(false);
+    if avant.type_reponse == "mot" && !confirme {
+        return Err(ApiErreur::Validation(
+            "Confirmez qu'aucune des quatre photos ne montre le mot écrit".into(),
+        ));
+    }
 
     // Pour une épreuve dérivée, publier (après revue) vaut acceptation de la
     // source telle qu'elle est aujourd'hui : on réenregistre son empreinte.
     let touchees = sqlx::query(
         "UPDATE jeu.epreuve e
             SET etat = 'jouable', valide_par = $2, valide_at = NOW(), updated_at = NOW(),
+                mot_absent_confirme = (e.type_reponse = 'mot'),
                 source_empreinte = COALESCE(
                     (SELECT s.empreinte FROM jeu.v_source s
                       WHERE s.type_source = e.type_source AND s.source_id = e.source_id),
@@ -676,11 +729,19 @@ pub async fn revue(
                 bilan.refus.push(RefusRevue { id, raison });
                 continue;
             }
+            if epreuve.type_reponse == "mot" && !body.mot_absent_confirme {
+                bilan.refus.push(RefusRevue {
+                    id,
+                    raison: "Confirmez qu'aucune des quatre photos ne montre le mot écrit".into(),
+                });
+                continue;
+            }
             // Accepter vaut acceptation de la source telle qu'elle est
             // aujourd'hui : on réenregistre son empreinte.
             sqlx::query(
                 "UPDATE jeu.epreuve e
                     SET etat = 'jouable', valide_par = $2, valide_at = NOW(), updated_at = NOW(),
+                        mot_absent_confirme = (e.type_reponse = 'mot'),
                         source_empreinte = COALESCE(
                             (SELECT s.empreinte FROM jeu.v_source s
                               WHERE s.type_source = e.type_source AND s.source_id = e.source_id),
@@ -1132,6 +1193,13 @@ fn verifier_bornes(r: &ReglesJeu) -> Result<(), String> {
     if podium.len() != 3 || podium[2] < 0 || podium[0] < podium[1] || podium[1] < podium[2] {
         return Err("Primes du podium d'un concours : trois montants positifs, du premier au troisième, sans augmenter".into());
     }
+    entre("Prime par étoile du Tour d'Afrique", r.prime_etoile_tour, 0, 100)?;
+    entre("Coût de l'indice « lettre » (% du score)", r.cout_indice_lettre_pct, 0, 50)?;
+    entre("Coût de l'indice « intrus » (% du score)", r.cout_indice_intrus_pct, 0, 50)?;
+    entre("Prime d'une visite terminée", r.prime_visite, 0, 1000)?;
+    entre("Prime par étoile d'une visite", r.prime_etoile_visite, 0, 1000)?;
+    entre("Prime d'un conte terminé", r.prime_conte, 0, 1000)?;
+    entre("Prime par étoile d'un conte", r.prime_etoile_conte, 0, 1000)?;
     Ok(())
 }
 
@@ -1147,6 +1215,26 @@ pub async fn modifier_regles(
     verifier_permission!(admin, "jeu", "gerer");
     verifier_bornes(&body).map_err(ApiErreur::Validation)?;
 
+    // Le départ par défaut du Tour doit être un pays de la carte du jeu.
+    if let Some(pays_id) = body.pays_depart_tour_id {
+        let codes: Vec<String> = crate::constants::afripulse_pays_autorises::PAYS_AFRICAINS_ISO2
+            .iter()
+            .map(|c| c.to_string())
+            .collect();
+        let sur_la_carte: bool = sqlx::query_scalar(
+            "SELECT EXISTS(SELECT 1 FROM shared.pays WHERE id = $1 AND LOWER(code_iso2) = ANY($2))",
+        )
+        .bind(pays_id)
+        .bind(&codes)
+        .fetch_one(pool.get_ref())
+        .await?;
+        if !sur_la_carte {
+            return Err(ApiErreur::Validation(
+                "Départ du Tour d'Afrique : choisissez un pays de la carte d'Afrique".into(),
+            ));
+        }
+    }
+
     let avant = moteur::charger_regles(pool.get_ref()).await?;
 
     sqlx::query(
@@ -1158,7 +1246,11 @@ pub async fn modifier_regles(
             pause_revelation_s = $16, duels_comptes_par_paire_jour = $17,
             duels_comptes_par_membre_jour = $18, joueurs_par_pays = $19,
             majoration_ordre_paires_s = $20, prime_concours_participation = $21,
-            prime_concours_podium = $22, updated_at = NOW()
+            prime_concours_podium = $22, prime_etoile_tour = $23,
+            pays_depart_tour_id = COALESCE($24, pays_depart_tour_id),
+            prime_conte = $25, prime_etoile_conte = $26,
+            cout_indice_lettre_pct = $27, cout_indice_intrus_pct = $28,
+            prime_visite = $29, prime_etoile_visite = $30, updated_at = NOW()
           WHERE id",
     )
     .bind(body.taille_partie)
@@ -1183,6 +1275,14 @@ pub async fn modifier_regles(
     .bind(body.majoration_ordre_paires_s)
     .bind(body.prime_concours_participation)
     .bind(&body.prime_concours_podium)
+    .bind(body.prime_etoile_tour)
+    .bind(body.pays_depart_tour_id)
+    .bind(body.prime_conte)
+    .bind(body.prime_etoile_conte)
+    .bind(body.cout_indice_lettre_pct)
+    .bind(body.cout_indice_intrus_pct)
+    .bind(body.prime_visite)
+    .bind(body.prime_etoile_visite)
     .execute(pool.get_ref())
     .await?;
 
@@ -1561,13 +1661,13 @@ pub async fn annuler_gains(
 /// Plafond d'un extrait sonore : environ 30 s à 256 kbit/s. La durée exacte est
 /// contrôlée par le navigateur de l'administrateur avant l'envoi ; ce plafond est
 /// le garde-fou côté serveur, sans bibliothèque audio.
-const TAILLE_MAX_AUDIO_EPREUVE: usize = 1024 * 1024;
+pub(crate) const TAILLE_MAX_AUDIO_EPREUVE: usize = 1024 * 1024;
 /// Lecture bornée d'un fichier déposé : au-delà, `normaliser_photo` refuserait.
 const TAILLE_MAX_LECTURE: usize = 15 * 1024 * 1024;
 
 /// Reconnaît un extrait sonore par sa SIGNATURE binaire, jamais par son
 /// extension : un PNG renommé en `.mp3` est refusé.
-fn format_audio(octets: &[u8]) -> Option<&'static str> {
+pub(crate) fn format_audio(octets: &[u8]) -> Option<&'static str> {
     let debut = |s: &[u8]| octets.starts_with(s);
     if debut(b"ID3") || (octets.len() > 1 && octets[0] == 0xFF && octets[1] & 0xE0 == 0xE0) {
         Some("mp3")
@@ -1663,4 +1763,99 @@ pub async fn deposer_media(
         data: Some(serde_json::json!({ "media_type": media_type, "media_url": media_url })),
         error: None,
     }))
+}
+
+// ─── Médias externes des épreuves (Lot 7) ────────────────────────────────────
+
+#[derive(Debug, serde::Serialize)]
+pub struct EtatMediasExternes {
+    /// Épreuves dont le média est encore une URL externe.
+    pub externes: i64,
+}
+
+#[derive(Debug, serde::Serialize)]
+pub struct BilanRapatriement {
+    pub rapatries: i64,
+    /// Épreuves dont l'image n'a pas pu être rapatriée (hôte non autorisé,
+    /// échec réseau, contenu non reconnu) : leur URL reste, à revoir.
+    pub echecs: Vec<Uuid>,
+}
+
+/// GET /api/admin/jeu/epreuves/medias-externes : combien d'épreuves servent
+/// encore une URL externe (qui peut donner la réponse, comme `flagcdn.com/ly.svg`).
+pub async fn etat_medias_externes(
+    admin: AdminUtilisateur,
+    pool: web::Data<PgPool>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let externes: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM jeu.epreuve WHERE media_url ~ '^https?://'",
+    )
+    .fetch_one(pool.get_ref())
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(EtatMediasExternes { externes }), error: None }))
+}
+
+/// POST /api/admin/jeu/epreuves/rapatrier-medias : copie chaque image externe
+/// sous `uploads/jeu/images/<uuid>` et réécrit l'URL de l'épreuve. Rejouable :
+/// une épreuve déjà rapatriée n'a plus d'URL externe.
+pub async fn rapatrier_medias(
+    admin: AdminUtilisateur,
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    upload_dir: web::Data<String>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let externes: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, media_url FROM jeu.epreuve WHERE media_url ~ '^https?://' ORDER BY created_at",
+    )
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let mut bilan = BilanRapatriement { rapatries: 0, echecs: Vec::new() };
+    for (id, url) in externes {
+        let Some(copie) = crate::services::media_externe::rapatrier(upload_dir.get_ref(), &url).await else {
+            bilan.echecs.push(id);
+            continue;
+        };
+        // Conditionnel sur l'ancienne URL : deux rapatriements simultanés ne
+        // s'écrasent pas.
+        let touchees = sqlx::query("UPDATE jeu.epreuve SET media_url = $2 WHERE id = $1 AND media_url = $3")
+            .bind(id)
+            .bind(&copie)
+            .bind(&url)
+            .execute(pool.get_ref())
+            .await?
+            .rows_affected();
+        if touchees == 1 {
+            bilan.rapatries += 1;
+        } else if let Some(nom) = copie.strip_prefix("/uploads/jeu/images/") {
+            let _ = std::fs::remove_file(std::path::Path::new(upload_dir.get_ref()).join("jeu/images").join(nom));
+        }
+    }
+
+    auditer(
+        pool.get_ref(), &req, admin.id, "MEDIAS_EPREUVES_RAPATRIES", "epreuve", None, None,
+        serde_json::to_value(&bilan).ok(),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(bilan), error: None }))
+}
+
+/// POST /api/admin/jeu/notifications/tournee : lance la tournée des
+/// notifications du jeu maintenant (feature 024). Idempotente.
+pub async fn lancer_tournee(
+    admin: AdminUtilisateur,
+    req: HttpRequest,
+    pool: web::Data<PgPool>,
+    smtp: web::Data<crate::config::SmtpConfig>,
+) -> Result<HttpResponse, ApiErreur> {
+    verifier_permission!(admin, "jeu", "gerer");
+    let bilan = crate::services::jeu_notifications::tournee(pool.get_ref(), smtp.get_ref()).await?;
+    auditer(
+        pool.get_ref(), &req, admin.id, "TOURNEE_NOTIFICATIONS_JEU", "envoi_notification", None, None,
+        serde_json::to_value(&bilan).ok(),
+    )
+    .await;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(bilan), error: None }))
 }

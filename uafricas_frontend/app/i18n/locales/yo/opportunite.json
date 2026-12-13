@@ -43,7 +43,10 @@
       "podium": "Pèpéle àwọn aṣẹ́gun",
       "quatre_dix": "Ipò 4 sí 10",
       "onze_vingt_cinq": "Ipò 11 sí 25",
-      "au_dela": "Ré kọjá bẹ́ẹ̀"
+      "au_dela": "Ré kọjá bẹ́ẹ̀",
+      "premier": "1st",
+      "deuxieme": "2nd",
+      "troisieme": "3rd"
     }
   },
   "erreurs": {

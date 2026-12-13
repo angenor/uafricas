@@ -1,5 +1,5 @@
 <template>
-  <div class="group relative bg-gradient-to-r from-af-vert via-af-vert to-af-vert pt-16 pb-6">
+  <div class="group relative pt-16 pb-6 bg-af-vert">
     <!-- Pattern overlay -->
     <div class="absolute inset-0 opacity-10">
       <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%222%22 fill=%22white%22/></svg>'); background-size: 40px 40px;"></div>
@@ -18,7 +18,7 @@
 
       <!-- Barre de recherche -->
       <div class="max-w-4xl mx-auto">
-        <div class="bg-white rounded-2xl shadow-2xl p-2 flex flex-col md:flex-row gap-2">
+        <div class="bg-af-surface rounded-lg shadow-md p-2 flex flex-col md:flex-row gap-2">
           <!-- Dropdown catégorie -->
           <div class="relative">
             <button
@@ -44,7 +44,7 @@
             >
               <div
                 v-if="showCategories"
-                class="absolute z-20 left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-2 border border-af-bordure"
+                class="absolute z-20 left-0 mt-2 w-56 bg-af-surface rounded-lg shadow-md py-2 border border-af-bordure"
               >
                 <button
                   v-for="cat in categories"
@@ -83,7 +83,7 @@
           <!-- Bouton publier -->
           <button
             @click="$emit('publish')"
-            class="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-af-chocolat to-af-chocolat/50 text-white font-semibold rounded-lg hover:from-af-chocolat hover:to-af-chocolat transition-all shadow-lg hover:shadow-xl"
+            class="flex items-center justify-center gap-2 px-6 py-3 text-white font-semibold rounded-lg transition-all shadow-md hover:shadow-md bg-af-chocolat"
           >
             <font-awesome-icon :icon="['fas', 'plus']" class="w-4 h-4" />
             <span class="whitespace-nowrap">{{ $t('marche.hero.publier') }}</span>

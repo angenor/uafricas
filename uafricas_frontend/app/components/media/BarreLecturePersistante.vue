@@ -93,7 +93,7 @@ onMounted(() => {
        messagerie et d'appel, qui doivent rester au-dessus. -->
   <div
     v-if="contenu"
-    class="fixed bottom-0 inset-x-0 z-40 bg-neutral-950/95 backdrop-blur-sm border-t border-white/10 text-white"
+    class="fixed bottom-0 inset-x-0 z-40 bg-af-encre/95 border-t border-white/10 text-white"
     role="region"
     :aria-label="t('media.lecteur.lecteur_audio')"
   >
@@ -118,16 +118,16 @@ onMounted(() => {
       <div class="min-w-0 flex-1">
         <p class="text-sm font-semibold truncate">{{ contenu.titre }}</p>
         <p class="text-xs text-white/70 truncate">
-          <span v-if="contenu.estDirect" class="text-red-400 font-semibold">● {{ t('commun.etats.en_direct') }}</span>
+          <span v-if="contenu.estDirect" class="text-af-faux font-semibold">● {{ t('commun.etats.en_direct') }}</span>
           <span v-if="contenu.estDirect && contenu.support"> · </span>
           <span v-if="contenu.support">{{ contenu.support }}</span>
-          <span v-if="enErreur" class="text-red-400"> · {{ t('media.lecteur.lecture_impossible') }}</span>
+          <span v-if="enErreur" class="text-af-faux"> · {{ t('media.lecteur.lecture_impossible') }}</span>
         </p>
       </div>
 
       <button
         type="button"
-        class="h-11 w-11 shrink-0 rounded-full bg-white text-black flex items-center justify-center hover:bg-gray-200 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+        class="h-11 w-11 shrink-0 rounded-full bg-af-surface text-af-encre flex items-center justify-center hover:bg-af-bordure transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
         :aria-label="enLecture ? t('media.lecteur.mettre_en_pause') : t('media.lecteur.reprendre_lecture')"
         @click="basculerLecture()"
       >
@@ -141,7 +141,7 @@ onMounted(() => {
           min="0"
           :max="duree"
           :value="position"
-          class="flex-1 accent-yellow-400 cursor-pointer"
+          class="flex-1 accent-af-or cursor-pointer"
           :aria-label="t('media.lecteur.position')"
           @input="deplacer"
         >
@@ -164,7 +164,7 @@ onMounted(() => {
           max="1"
           step="0.05"
           :value="coupe ? 0 : volume"
-          class="w-20 accent-yellow-400 cursor-pointer"
+          class="w-20 accent-af-or cursor-pointer"
           :aria-label="t('media.lecteur.volume')"
           @input="definirVolume(Number(($event.target as HTMLInputElement).value))"
         >

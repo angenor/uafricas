@@ -5,10 +5,10 @@
        `fond="blanc"` le laisse blanc, pour les sections que la maquette ne
        teinte pas. -->
   <section
-    class="overflow-hidden rounded-[10px] border transition-colors"
+    class="overflow-hidden rounded-lg border transition-colors"
     :class="[
       ouvert ? 'border-af-chocolat/30' : 'border-af-bordure',
-      ouvert && fond === 'peche' ? 'bg-af-chocolat/15' : 'bg-white']"
+      ouvert && fond === 'peche' ? 'bg-af-chocolat/15' : 'bg-af-surface']"
   >
     <h3>
       <button

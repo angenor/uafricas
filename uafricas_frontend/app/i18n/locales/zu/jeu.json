@@ -42,7 +42,8 @@
       "vote": "Ukuvota kuyaqhubeka",
       "deliberation": "Ukucabangisisa kwamajaji",
       "resultats": "Imiphumela",
-      "annule": "Kukhanseliwe"
+      "annule": "Kukhanseliwe",
+      "tableau": "Tournament under way"
     },
     "participation": {
       "en_attente": "Kulindile ukubuyekezwa",

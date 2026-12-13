@@ -166,12 +166,12 @@ export const OPTIONS_TRI: { value: string; cle: string }[] = [
 
 // `cle` : clé i18n du libellé, traduite à l'affichage.
 export const STATUTS_LABELS: Record<StatutProjet, { cle: string; color: string }> = {
-  valide: { cle: 'projets.statuts.valide', color: 'bg-green-100 text-green-800' },
-  en_cours: { cle: 'projets.statuts.en_cours', color: 'bg-blue-100 text-blue-800' },
-  termine: { cle: 'projets.statuts.termine', color: 'bg-gray-100 text-gray-800' },
-  soumis: { cle: 'projets.statuts.soumis', color: 'bg-yellow-100 text-yellow-800' },
-  brouillon: { cle: 'projets.statuts.brouillon', color: 'bg-orange-100 text-orange-800' },
-  rejete: { cle: 'projets.statuts.rejete', color: 'bg-red-100 text-red-800' },
+  valide: { cle: 'projets.statuts.valide', color: 'bg-af-vert/10 text-af-vert' },
+  en_cours: { cle: 'projets.statuts.en_cours', color: 'bg-af-indigo/10 text-af-indigo' },
+  termine: { cle: 'projets.statuts.termine', color: 'bg-af-fond text-af-encre' },
+  soumis: { cle: 'projets.statuts.soumis', color: 'bg-af-or/15 text-af-chocolat' },
+  brouillon: { cle: 'projets.statuts.brouillon', color: 'bg-af-chocolat/10 text-af-chocolat' },
+  rejete: { cle: 'projets.statuts.rejete', color: 'bg-af-faux/10 text-af-faux' },
 }
 
 export const DEVISES_LABELS: Record<DeviseProjet, string> = {
@@ -234,7 +234,7 @@ export const formatDate = (dateStr: string, locale: string = 'fr-FR'): string =>
 
 /** Obtenir les infos d'un statut (label + couleur) */
 export const getStatutInfo = (statut: StatutProjet) => {
-  return STATUTS_LABELS[statut] || { cle: '', color: 'bg-gray-100 text-gray-800' }
+  return STATUTS_LABELS[statut] || { cle: '', color: 'bg-af-fond text-af-encre' }
 }
 
 /** Obtenir les initiales d'un nom et prenom */

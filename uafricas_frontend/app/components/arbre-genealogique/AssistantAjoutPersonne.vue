@@ -468,7 +468,7 @@ const lignesRecapitulatif = computed(() => {
   >
     <div
       ref="contenuRef"
-      class="relative w-full max-w-lg rounded-2xl bg-white shadow-2xl overflow-hidden"
+      class="relative w-full max-w-lg rounded-lg bg-af-surface shadow-md overflow-hidden"
     >
       <!-- Zone confettis -->
       <div class="confettis-zone pointer-events-none absolute inset-0 overflow-hidden" />
@@ -485,7 +485,7 @@ const lignesRecapitulatif = computed(() => {
             :class="[
               i < Math.min(etapeCourante, 7) ? 'bg-[var(--color-custom-green)]' :
               i === Math.min(etapeCourante, 7) ? 'bg-[var(--color-custom-chocolat)]' :
-              'bg-stone-300'
+              'bg-af-bordure'
             ]"
           />
           <div
@@ -498,7 +498,7 @@ const lignesRecapitulatif = computed(() => {
 
       <!-- Bouton fermer -->
       <button
-        class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full text-stone-400 transition-colors hover:bg-stone-100 hover:text-stone-600"
+        class="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
         :aria-label="t('commun.actions.fermer')"
         @click="emit('annuler')"
       >
@@ -529,8 +529,8 @@ const lignesRecapitulatif = computed(() => {
               />
             </svg>
           </div>
-          <h2 class="mb-2 text-xl font-bold text-stone-800">{{ t('arbre.wizard.personne_ajoutee') }}</h2>
-          <p class="text-stone-500">
+          <h2 class="mb-2 text-xl font-bold text-af-encre">{{ t('arbre.wizard.personne_ajoutee') }}</h2>
+          <p class="text-af-atone">
             {{ t('arbre.wizard.ajoute_a_arbre', { nom: nomAffiche }) }}
           </p>
         </div>
@@ -545,13 +545,13 @@ const lignesRecapitulatif = computed(() => {
                 class="text-xl text-[var(--color-custom-chocolat)]"
               />
             </div>
-            <h2 class="text-lg font-bold text-stone-800">
+            <h2 class="text-lg font-bold text-af-encre">
               {{ obtenirTexteAccroche(etapeCourante) }}
             </h2>
-            <p class="mt-1 text-xs text-stone-400">
+            <p class="mt-1 text-xs text-af-atone">
               {{ t('arbre.wizard.etape', { n: Math.min(etapeCourante, 6), total: 6 }) }}
               <span v-if="etapeCourante <= 6 && !etapeEstObligatoire(etapeCourante)" class="ms-1">{{ t('arbre.wizard.optionnel') }}</span>
-              <span v-if="etapeEstObligatoire(etapeCourante)" class="ms-1 text-red-400">*</span>
+              <span v-if="etapeEstObligatoire(etapeCourante)" class="ms-1 text-af-faux">*</span>
             </p>
           </div>
 
@@ -559,7 +559,7 @@ const lignesRecapitulatif = computed(() => {
           <div v-if="etapeCourante === 1" class="space-y-4">
             <!-- Sélecteur type de lien (mode contextuel) -->
             <div v-if="aChoixTypeLien" class="space-y-2">
-              <p class="text-center text-sm font-medium text-stone-500">{{ t('arbre.wizard.quel_lien') }}</p>
+              <p class="text-center text-sm font-medium text-af-atone">{{ t('arbre.wizard.quel_lien') }}</p>
               <div class="flex flex-wrap justify-center gap-2">
                 <button
                   v-for="option in optionsTypeLien"
@@ -568,7 +568,7 @@ const lignesRecapitulatif = computed(() => {
                   class="rounded-lg border px-3 py-1.5 text-sm transition-all"
                   :class="typeLienChoisi === option.valeur
                     ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold text-[var(--color-custom-chocolat)]'
-                    : 'border-stone-300 text-stone-600 hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5'"
+                    : 'border-af-bordure text-af-corps hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5'"
                   @click="typeLienChoisi = option.valeur"
                 >
                   {{ option.label }}
@@ -581,11 +581,11 @@ const lignesRecapitulatif = computed(() => {
               type="text"
               :placeholder="t('arbre.formulaire.nom_famille')"
               autofocus
-              class="w-full rounded-xl border px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
-              :class="erreurChamp ? 'border-red-400' : 'border-stone-300'"
+              class="w-full rounded-lg border px-4 py-3 text-center text-lg text-af-encre placeholder-af-atone-2 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
+              :class="erreurChamp ? 'border-af-faux' : 'border-af-bordure'"
               @keyup.enter="allerSuivant"
             />
-            <p v-if="erreurChamp" class="text-center text-sm text-red-500">{{ erreurChamp }}</p>
+            <p v-if="erreurChamp" class="text-center text-sm text-af-faux">{{ erreurChamp }}</p>
           </div>
 
           <!-- Étape 2 : Prénoms -->
@@ -595,7 +595,7 @@ const lignesRecapitulatif = computed(() => {
               type="text"
               :placeholder="t('arbre.formulaire.prenoms_optionnel')"
               autofocus
-              class="w-full rounded-xl border border-stone-300 px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
+              class="w-full rounded-lg border border-af-bordure px-4 py-3 text-center text-lg text-af-encre placeholder-af-atone-2 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
               @keyup.enter="allerSuivant"
             />
           </div>
@@ -611,10 +611,10 @@ const lignesRecapitulatif = computed(() => {
               ]"
               :key="option.valeur"
               type="button"
-              class="w-full rounded-xl border px-4 py-3 text-start text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
+              class="w-full rounded-lg border px-4 py-3 text-start text-af-corps transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
               :class="formulaire.genre === option.valeur
                 ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold'
-                : 'border-stone-300'"
+                : 'border-af-bordure'"
               @click="formulaire.genre = option.valeur as Genre; allerSuivant()"
             >
               {{ option.label }}
@@ -630,13 +630,13 @@ const lignesRecapitulatif = computed(() => {
               ]"
               :key="String(option.valeur)"
               type="button"
-              class="flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-start text-stone-700 transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
+              class="flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-start text-af-corps transition-all hover:border-[var(--color-custom-chocolat)] hover:bg-[var(--color-custom-chocolat)]/5"
               :class="formulaire.est_decede === option.valeur
                 ? 'border-[var(--color-custom-chocolat)] bg-[var(--color-custom-chocolat)]/10 font-semibold'
-                : 'border-stone-300'"
+                : 'border-af-bordure'"
               @click="formulaire.est_decede = option.valeur; allerSuivant()"
             >
-              <font-awesome-icon :icon="['fas', option.icone]" class="text-stone-500" />
+              <font-awesome-icon :icon="['fas', option.icone]" class="text-af-atone" />
               {{ option.label }}
             </button>
           </div>
@@ -650,11 +650,11 @@ const lignesRecapitulatif = computed(() => {
               min="1"
               :max="new Date().getFullYear()"
               autofocus
-              class="w-full rounded-xl border px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
-              :class="erreurChamp ? 'border-red-400' : 'border-stone-300'"
+              class="w-full rounded-lg border px-4 py-3 text-center text-lg text-af-encre placeholder-af-atone-2 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
+              :class="erreurChamp ? 'border-af-faux' : 'border-af-bordure'"
               @keyup.enter="allerSuivant"
             />
-            <p v-if="erreurChamp" class="text-center text-sm text-red-500">{{ erreurChamp }}</p>
+            <p v-if="erreurChamp" class="text-center text-sm text-af-faux">{{ erreurChamp }}</p>
           </div>
 
           <!-- Étape 6 : Lieu de naissance -->
@@ -664,22 +664,22 @@ const lignesRecapitulatif = computed(() => {
               type="text"
               :placeholder="t('arbre.formulaire.lieu_exemple')"
               autofocus
-              class="w-full rounded-xl border border-stone-300 px-4 py-3 text-center text-lg text-stone-800 placeholder-stone-400 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
+              class="w-full rounded-lg border border-af-bordure px-4 py-3 text-center text-lg text-af-encre placeholder-af-atone-2 outline-none transition-shadow focus:ring-2 focus:ring-[var(--color-custom-chocolat)]/50"
               @keyup.enter="allerSuivant"
             />
           </div>
 
           <!-- Étape 7 : Récapitulatif -->
           <div v-if="etapeCourante === 7" class="space-y-4">
-            <div class="space-y-2 rounded-xl bg-stone-50 p-4">
+            <div class="space-y-2 rounded-lg bg-af-fond p-4">
               <div
                 v-for="ligne in lignesRecapitulatif"
                 :key="ligne.label"
-                class="flex items-center justify-between border-b border-stone-200 py-2 last:border-0"
+                class="flex items-center justify-between border-b border-af-bordure py-2 last:border-0"
               >
-                <span class="text-sm font-medium text-stone-500">{{ ligne.label }}</span>
+                <span class="text-sm font-medium text-af-atone">{{ ligne.label }}</span>
                 <div class="flex items-center gap-2">
-                  <span class="text-sm text-stone-800">{{ ligne.valeur }}</span>
+                  <span class="text-sm text-af-encre">{{ ligne.valeur }}</span>
                   <button
                     type="button"
                     class="text-xs text-[var(--color-custom-chocolat)] underline hover:no-underline"
@@ -692,7 +692,7 @@ const lignesRecapitulatif = computed(() => {
             </div>
 
             <!-- Erreur réseau -->
-            <div v-if="erreurReseau" class="rounded-lg bg-red-50 p-3 text-center text-sm text-red-600">
+            <div v-if="erreurReseau" class="rounded-lg bg-af-faux/10 p-3 text-center text-sm text-af-faux">
               {{ erreurReseau }}
               <button
                 type="button"
@@ -710,7 +710,7 @@ const lignesRecapitulatif = computed(() => {
             <button
               v-if="etapeCourante > 1"
               type="button"
-              class="flex items-center gap-2 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
+              class="flex items-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-semibold text-af-corps transition-colors hover:bg-af-fond"
               @click="allerPrecedent"
             >
               <font-awesome-icon :icon="['fas', 'chevron-left']" class="text-xs" />
@@ -723,7 +723,7 @@ const lignesRecapitulatif = computed(() => {
             <button
               v-if="etapeCourante < 7 && !etapeEstObligatoire(etapeCourante)"
               type="button"
-              class="text-sm text-stone-400 transition-colors hover:text-stone-600"
+              class="text-sm text-af-atone transition-colors hover:text-af-corps"
               @click="passerEtape"
             >
               {{ t('arbre.wizard.passer') }}
@@ -733,7 +733,7 @@ const lignesRecapitulatif = computed(() => {
             <button
               v-if="etapeCourante < 7"
               type="button"
-              class="flex items-center gap-2 rounded-xl bg-[var(--color-custom-chocolat)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              class="flex items-center gap-2 rounded-lg bg-[var(--color-custom-chocolat)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               @click="allerSuivant"
             >
               {{ t('commun.actions.suivant') }}
@@ -744,7 +744,7 @@ const lignesRecapitulatif = computed(() => {
               v-if="etapeCourante === 7"
               type="button"
               :disabled="loading"
-              class="flex items-center gap-2 rounded-xl bg-[var(--color-custom-green)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              class="flex items-center gap-2 rounded-lg bg-[var(--color-custom-green)] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
               @click="soumettre"
             >
               <font-awesome-icon v-if="loading" :icon="['fas', 'spinner']" class="animate-spin" />
@@ -755,7 +755,7 @@ const lignesRecapitulatif = computed(() => {
 
           <!-- Lien formulaire classique -->
           <div class="mt-6 text-center">
-            <p class="text-xs text-stone-400">
+            <p class="text-xs text-af-atone">
               {{ t('arbre.wizard.prefere_classique') }}
               <button
                 type="button"

@@ -22,7 +22,7 @@
           maxlength="1000"
           :disabled="enCours"
           :placeholder="$t('afrolang.seance.fermeture.motif_placeholder')"
-          class="rounded-md border border-af-bordure bg-white px-4 py-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
+          class="rounded-md border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none disabled:opacity-50"
         />
         <!-- Le seuil de dix signes est celui du serveur : l'annoncer ici évite
              un aller-retour pour un motif d'un mot. -->

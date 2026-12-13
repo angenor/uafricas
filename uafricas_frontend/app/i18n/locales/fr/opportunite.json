@@ -43,7 +43,10 @@
       "podium": "Podium",
       "quatre_dix": "Rangs 4 à 10",
       "onze_vingt_cinq": "Rangs 11 à 25",
-      "au_dela": "Au-delà"
+      "au_dela": "Au-delà",
+      "premier": "1er",
+      "deuxieme": "2e",
+      "troisieme": "3e"
     }
   },
   "erreurs": {

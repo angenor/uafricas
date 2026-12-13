@@ -42,7 +42,8 @@
       "vote": "Voting open",
       "deliberation": "Jury deliberation",
       "resultats": "Results",
-      "annule": "Cancelled"
+      "annule": "Cancelled",
+      "tableau": "Tournament under way"
     },
     "participation": {
       "en_attente": "Awaiting review",

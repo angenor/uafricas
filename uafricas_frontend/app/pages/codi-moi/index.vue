@@ -336,7 +336,7 @@ onMounted(async () => {
 
       <!-- Chargement : squelettes aux dimensions d'une carte de publication. -->
       <div v-if="loading && posts.length === 0" class="flex flex-col gap-6">
-        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 3" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="flex items-center gap-3 p-4">
             <div class="size-11 animate-pulse rounded-full bg-af-bordure" />
             <div class="flex-1 space-y-2">
@@ -345,7 +345,7 @@ onMounted(async () => {
             </div>
           </div>
           <div class="aspect-[16/10] w-full animate-pulse bg-af-bordure" />
-          <div class="h-10 animate-pulse bg-white" />
+          <div class="h-10 animate-pulse bg-af-surface" />
         </div>
       </div>
 
@@ -353,7 +353,7 @@ onMounted(async () => {
            « une erreur est survenue » qui n'aide personne à diagnostiquer. -->
       <div
         v-else-if="pageErreur && posts.length === 0"
-        class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6"
+        class="rounded-lg border border-af-live/30 bg-af-live/[0.05] p-6"
       >
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
@@ -393,7 +393,7 @@ onMounted(async () => {
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
            n'existe », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-file-circle-xmark" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ hasActiveFilters ? t('codimoi.page.aucune_correspondance') : t('codimoi.page.aucune_publication') }}
@@ -414,6 +414,14 @@ onMounted(async () => {
 
       <!-- Point d'entrée des activités ludiques du module (feature 013). -->
       <JeuPanneauActivites module="codimoi" />
+
+      <!-- Coffre familial (migration 59) : les documents qu'une famille garde sans les publier. -->
+      <AfricansPanneau titre="Coffre familial" icone="fa-solid fa-vault">
+        <p class="text-[14px]/[1.5] text-af-corps">
+          Numérisez le livre de famille, les actes et les photos anciennes sans les publier, et partagez-les avec vos seuls proches.
+        </p>
+        <AfricansBouton class="mt-4" variante="secondaire" icone="fa-solid fa-lock" vers="/codi-moi/coffre" pleine-largeur>Ouvrir mon coffre</AfricansBouton>
+      </AfricansPanneau>
 
       <AfricansPanneau :titre="t('codimoi.rail.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
@@ -466,7 +474,7 @@ onMounted(async () => {
           <li v-for="post in popularPosts" :key="post.id">
             <button
               type="button"
-              class="w-full rounded-[10px] border border-af-bordure p-3 text-start transition hover:bg-af-chocolat/[0.07]"
+              class="w-full rounded-lg border border-af-bordure p-3 text-start transition hover:bg-af-chocolat/[0.07]"
               @click="openPostDetail(post.id)"
             >
               <p class="line-clamp-2 text-[14px]/[1.4]">{{ post.contenu }}</p>
@@ -510,7 +518,7 @@ onMounted(async () => {
     <Transition name="af-surgir">
       <div
         v-if="showToast"
-        class="fixed right-6 bottom-6 z-100 max-w-sm rounded-[10px] border border-af-vert bg-white px-5 py-4 shadow-xl font-af"
+        class="fixed right-6 bottom-6 z-100 max-w-sm rounded-lg border border-af-vert bg-af-surface px-5 py-4 shadow-md font-af"
         role="status"
       >
         <p class="flex items-center gap-3 text-[14px]/[1.4]">

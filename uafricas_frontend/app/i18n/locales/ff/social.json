@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect : jokkondire danndaaɗe",
       "avis_suspendu": "Africonnect : kabaruuji darnaaɗi",
       "demande_retrait": "Africonnect : ɗaɓɓitanɗe ittugol",
-      "defaut": "Tintinol"
+      "defaut": "Tintinol",
+      "jeu_ligue": "Résultats de ligue",
+      "jeu_serie": "Séries en danger",
+      "jeu_tournoi": "Matchs de tournoi"
     },
     "africonnect": {
       "nouvelle_correspondance": "Jokkondire tawaama e kabaaru yiylo mon gooto.",

@@ -7,27 +7,30 @@
         :image="annonce?.photo_url ?? null"
       >
         <template v-if="annonce" #action>
-          <span
-            class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
-            :class="classeTypeEchange(annonce.type_echange)"
-          >
-            {{ libelleTypeEchange(annonce.type_echange) }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`${annonce.titre}, sur AfroZMarket`" />
+            <span
+              class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
+              :class="classeTypeEchange(annonce.type_echange)"
+            >
+              {{ libelleTypeEchange(annonce.type_echange) }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'Afromarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
+        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
       />
     </template>
 
     <div v-if="loading" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!annonce" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!annonce" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.detail.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ t('marche.detail.introuvable_texte') }}</p>
@@ -38,7 +41,7 @@
 
     <div v-else class="flex flex-col gap-5">
       <!-- Prix et métadonnées -->
-      <div class="flex flex-col gap-4 rounded-[10px] border border-af-bordure bg-white p-6">
+      <div class="flex flex-col gap-4 rounded-lg border border-af-bordure bg-af-surface p-6">
         <p class="text-[32px]/[1.2] font-bold text-af-chocolat">{{ prixFormate }}</p>
 
         <p class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px]/[1.4] text-af-atone">
@@ -70,7 +73,7 @@
         v-if="annonce.photo_url"
         :src="annonce.photo_url"
         :alt="annonce.titre"
-        class="w-full rounded-[10px] border border-af-bordure object-cover"
+        class="w-full rounded-lg border border-af-bordure object-cover"
       />
 
       <AfricansAccordeon :titre="t('commun.general.description')" icone="fa-solid fa-align-left" fond="blanc" par-defaut-ouvert>
@@ -345,6 +348,11 @@ const envoyerContact = async () => {
     contactEnCours.value = false
   }
 }
+
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-annonce-${route.params.id}`, () => obtenirAnnonce(route.params.id as string))
+useApercuSocial(() => apercu.value && { titre: apercu.value.titre, description: apercu.value.description, image: apercu.value.photo_url })
 
 // Lifecycle
 onMounted(async () => {

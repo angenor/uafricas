@@ -5,12 +5,12 @@
       <li
         v-for="(p, i) in podium"
         :key="p.id"
-        class="flex flex-col overflow-hidden rounded-[10px] border-2 bg-af-surface"
+        class="flex flex-col overflow-hidden rounded-lg border-2 bg-af-surface"
         :class="[ORDRE[i], p.rang === 1 ? 'border-af-orange' : 'border-af-bordure', MARCHE[p.rang ?? 3]]"
       >
         <div class="relative">
-          <img :src="urlMedia(p.media_url) ?? undefined" :alt="p.legende ?? t('jeu.podium.alt_photo', { rang: p.rang })" class="aspect-[4/3] w-full object-cover">
-          <span class="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-af-surface/95 px-3 py-1 text-[13px] font-bold text-af-encre">
+          <JeuMediaParticipation :participation="p" :alt="p.legende ?? t('jeu.podium.alt_photo', { rang: p.rang })" classe-cadre="aspect-[4/3] w-full" />
+          <span class="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-af-surface/95 px-3 py-1 text-[13px] font-bold text-af-encre">
             <font-awesome-icon icon="fa-solid fa-medal" :class="couleurMedaille(p.rang)" />
             {{ p.rang }}<sup>{{ suffixeRang(p.rang) }}</sup>
           </span>
@@ -21,6 +21,7 @@
             {{ p.auteur.prenom }} {{ p.auteur.nom }}
           </p>
           <p v-if="p.legende" class="text-[14px]/[1.4] text-af-corps">« {{ p.legende }} »</p>
+          <JeuRecitParticipation :recit="p.recit" :annee="p.annee" :lignes="3" />
           <p class="text-[13px]/[1.4] text-af-atone">
             <template v-if="p.place_jury">{{ t('jeu.podium.jury') }} · </template>{{ t('jeu.podium.taux', { taux: p.taux, duels: p.duels }) }}
           </p>

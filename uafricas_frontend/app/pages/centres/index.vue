@@ -115,7 +115,7 @@ const totalProgrammations = computed(() =>
       <!-- Chargement : squelettes aux dimensions réelles des cartes, pour que la
            mise en page ne saute pas à l'arrivée des données. -->
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 4" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="aspect-[5/3] w-full animate-pulse bg-af-bordure" />
           <div class="flex flex-col gap-3 p-4">
             <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
@@ -127,7 +127,7 @@ const totalProgrammations = computed(() =>
 
       <!-- Erreur : le message technique est montré, pas masqué derrière un
            « une erreur est survenue » qui n'aide personne à diagnostiquer. -->
-      <div v-else-if="erreur" class="rounded-[10px] border border-af-live/30 bg-af-live/[0.05] p-6">
+      <div v-else-if="erreur" class="rounded-lg border border-af-live/30 bg-af-live/[0.05] p-6">
         <p class="flex items-center gap-3 text-[16px]/[1.4] font-bold text-af-encre">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
           {{ t('centres.liste.erreur_chargement') }}
@@ -181,7 +181,7 @@ const totalProgrammations = computed(() =>
 
         <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
              n'existe », et la sortie proposée n'est pas la même. -->
-        <div v-if="!centresFiltres.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-if="!centresFiltres.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-masks-theater" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">
             {{ recherche ? t('centres.liste.aucune_correspondance') : t('centres.liste.aucun_centre') }}
@@ -202,6 +202,8 @@ const totalProgrammations = computed(() =>
       <!-- Concours rattachés à ce module (feature 014) -->
       <JeuPanneauConcours rattachement="afroculture" />
       <AfricansRecherche v-model="recherche" :placeholder="t('centres.liste.recherche_placeholder')" />
+      <!-- Jeux qui ont leur place ici : visites guidées, contes, concours. -->
+      <JeuPanneauActivites module="afroculture" />
 
       <AfricansPanneau :titre="t('centres.liste.statistiques')" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">

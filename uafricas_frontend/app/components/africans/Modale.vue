@@ -26,7 +26,7 @@
             role="dialog"
             aria-modal="true"
             :aria-labelledby="idTitre"
-            class="relative w-full overflow-hidden rounded-[10px] bg-af-surface shadow-xl"
+            class="relative w-full overflow-hidden rounded-lg bg-af-surface shadow-md"
             :class="taille === 'large' ? 'max-w-4xl' : 'max-w-[615px]'"
             tabindex="-1"
           >
@@ -101,7 +101,12 @@ function fermer() {
 }
 
 function surTouche(e: KeyboardEvent) {
-  if (e.key === 'Escape') fermer()
+  if (e.key !== 'Escape') return
+  // L'Échap qui ferme la modale est consommé : sans cela il remonterait
+  // jusqu'à la page, qui l'interprète souvent (« Quitter la partie ? »).
+  e.preventDefault()
+  e.stopPropagation()
+  fermer()
 }
 
 /**

@@ -18,8 +18,8 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
-      <div class="h-96 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div class="h-40 animate-pulse rounded-lg bg-af-bordure" />
+      <div class="h-96 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
     <div v-else-if="profil" class="flex flex-col gap-6">
@@ -27,7 +27,7 @@
            Le bandeau dégradé orange→vert qui coiffait cette carte est retiré :
            il n'appartient à aucun jeton de la refonte, et il ne servait que de
            support à un avatar posé à cheval dessus. -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-start">
+      <section class="flex flex-col items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 text-center sm:flex-row sm:items-start sm:text-start">
         <!-- La photo se change au survol de l'avatar. `focus-within` est
              indispensable : sans lui, le bouton reste invisible pour qui
              navigue au clavier, et donc inatteignable. -->
@@ -89,7 +89,7 @@
       >
         <div
           v-if="profilComposable.success.value"
-          class="flex items-center gap-2 rounded-[10px] border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
+          class="flex items-center gap-2 rounded-lg border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
         >
           <font-awesome-icon icon="fa-solid fa-circle-check" />
           {{ profilComposable.success.value }}
@@ -106,7 +106,7 @@
       >
         <div
           v-if="profilComposable.error.value"
-          class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+          class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
         >
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
           {{ profilComposable.error.value }}
@@ -118,7 +118,7 @@
            déjà la colonne de gauche avec la navigation de la plateforme, et
            deux menus verticaux côte à côte ne se distinguent plus l'un de
            l'autre. -->
-      <div ref="zoneOnglets" class="min-w-0 scroll-mt-28 rounded-[10px] border border-af-bordure bg-white p-6">
+      <div ref="zoneOnglets" class="min-w-0 scroll-mt-28 rounded-lg border border-af-bordure bg-af-surface p-6">
 
             <!-- ─── Onglet Informations ─── -->
             <div v-if="ongletActif === 'informations'" class="space-y-6">
@@ -156,7 +156,7 @@
                     <input
                       v-model="formulaire.prenom"
                       type="text"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -164,7 +164,7 @@
                     <input
                       v-model="formulaire.nom"
                       type="text"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -173,14 +173,14 @@
                       v-model="formulaire.telephone"
                       type="tel"
                       placeholder="+225 00 00 00 00"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
                     <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.genre') }}</label>
                     <select
                       v-model="formulaire.genre"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     >
                       <option value="non_precise">{{ t('compte.profil.genres.non_precise') }}</option>
                       <option value="homme">{{ t('compte.profil.genres.homme') }}</option>
@@ -192,7 +192,7 @@
                     <input
                       v-model="formulaire.date_naissance"
                       type="date"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -201,7 +201,7 @@
                       v-model="formulaire.fonction"
                       type="text"
                       :placeholder="t('compte.profil.placeholders.fonction')"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                 </div>
@@ -211,7 +211,7 @@
                     v-model="formulaire.biographie"
                     rows="4"
                     :placeholder="t('compte.profil.placeholders.biographie')"
-                    class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white resize-none"
+                    class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface resize-none"
                   ></textarea>
                 </div>
 
@@ -226,7 +226,7 @@
                   </button>
                   <button
                     type="submit"
-                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300 disabled:opacity-50"
                     :disabled="profilComposable.loading.value"
                   >
                     <font-awesome-icon
@@ -258,6 +258,15 @@
                 <ProfilChampLecture :label="t('compte.profil.champs.ville')" :valeur="profil.ville" icon="fa-solid fa-location-dot" />
                 <ProfilChampLecture :label="t('compte.profil.champs.localite')" :valeur="profil.localite" icon="fa-solid fa-map-pin" />
                 <ProfilChampLecture :label="t('compte.profil.champs.langue_preferee')" :valeur="langueLabel" icon="fa-solid fa-language" />
+                <ProfilChampLecture label="Pays de résidence" :valeur="nomPays(profil.pays_residence_id)" icon="fa-solid fa-home" />
+                <ProfilChampLecture label="Pays d'origine" :valeur="nomPays(profil.pays_origine_id)" icon="fa-solid fa-earth-africa" />
+                <ProfilChampLecture label="Lien avec l'Afrique" :valeur="libelleLienAfrique(profil.lien_afrique)" icon="fa-solid fa-users" />
+                <ProfilChampLecture
+                  v-if="profil.lien_afrique === 'afrodescendant'"
+                  label="Pays de naissance"
+                  :valeur="nomPays(profil.pays_naissance_id)"
+                  icon="fa-solid fa-flag"
+                />
               </div>
 
               <!-- Mode Edition -->
@@ -269,7 +278,7 @@
                       v-model="formulaireLocalisation.ville"
                       type="text"
                       :placeholder="t('compte.profil.placeholders.ville')"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
@@ -278,14 +287,14 @@
                       v-model="formulaireLocalisation.localite"
                       type="text"
                       :placeholder="t('compte.profil.placeholders.localite')"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="space-y-2">
                     <label class="text-sm font-medium text-af-corps block">{{ t('compte.profil.champs.langue_preferee') }}</label>
                     <select
                       v-model="formulaireLocalisation.langue_preferee"
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     >
                       <option value="fr">{{ t('compte.profil.langues.fr') }}</option>
                       <option value="en">{{ t('compte.profil.langues.en') }}</option>
@@ -294,7 +303,22 @@
                       <option value="sw">{{ t('compte.profil.langues.sw') }}</option>
                     </select>
                   </div>
+                  <AfricansChamp v-model="formulaireLocalisation.pays_residence_id" libelle="Pays de résidence" type="select">
+                    <option value="">Non renseigné</option>
+                    <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
+                  </AfricansChamp>
+                  <AfricansChamp v-model="formulaireLocalisation.pays_origine_id" libelle="Pays d'origine" type="select">
+                    <option value="">Non renseigné</option>
+                    <option v-for="p in listePays" :key="p.id" :value="p.id">{{ p.nom }}</option>
+                  </AfricansChamp>
                 </div>
+
+                <AfricansChoixLienAfrique
+                  v-model="formulaireLocalisation.lien_afrique"
+                  v-model:pays-naissance="formulaireLocalisation.pays_naissance_id"
+                  :liste-pays="listePays"
+                  :erreur-pays-naissance="erreurPaysNaissance ?? undefined"
+                />
 
                 <div class="flex items-center justify-end gap-3 pt-2">
                   <button
@@ -306,7 +330,7 @@
                   </button>
                   <button
                     type="submit"
-                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300 disabled:opacity-50"
+                    class="flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300 disabled:opacity-50"
                     :disabled="profilComposable.loading.value"
                   >
                     <font-awesome-icon
@@ -459,7 +483,7 @@
                       v-model="formulaireMdp.ancien_mot_de_passe"
                       type="password"
                       required
-                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                      class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                     />
                   </div>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -470,7 +494,7 @@
                         type="password"
                         required
                         minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                       />
                     </div>
                     <div class="space-y-2">
@@ -480,7 +504,7 @@
                         type="password"
                         required
                         minlength="6"
-                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-white"
+                        class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-af-vert focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                       />
                     </div>
                   </div>
@@ -514,7 +538,7 @@
                 <p class="text-af-atone text-sm mb-4">{{ t('compte.profil.bibliotheque.aucune') }}</p>
                 <NuxtLink
                   to="/bibliotheque/humaine"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
                   {{ t('compte.profil.demandes.soumettre') }}
@@ -571,7 +595,7 @@
                 <div v-if="maDemande.statut === 'rejete'" class="text-center pt-2">
                   <NuxtLink
                     to="/bibliotheque/humaine"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-right" />
                     {{ t('compte.profil.demandes.soumettre_nouvelle') }}
@@ -615,7 +639,7 @@
                 <p class="text-af-atone text-sm mb-4">{{ t('compte.profil.expertise.aucune') }}</p>
                 <NuxtLink
                   to="/devenir-expert"
-                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                 >
                   <font-awesome-icon icon="fa-solid fa-plus" />
                   {{ t('compte.profil.expertise.apporter') }}
@@ -672,7 +696,7 @@
                 <div v-if="maCandidatureExpert.statut === 'refuse'" class="text-center pt-2">
                   <NuxtLink
                     to="/devenir-expert"
-                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-lg transition-all duration-300"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-sm bg-af-degrade text-white font-medium rounded-lg hover:shadow-md transition-all duration-300"
                   >
                     <font-awesome-icon icon="fa-solid fa-rotate-left" />
                     {{ t('compte.profil.demandes.soumettre_nouvelle') }}
@@ -808,6 +832,7 @@
 import type { Profil, ModifierProfilForm } from '~/composables/useProfil'
 import type { MaDemandeAPI } from '~/composables/useBibliothequeHumaine'
 import type { MaCandidatureAPI } from '~/composables/useExperts'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 const { t } = useI18n()
 const { formaterDate } = useFormatLocale()
@@ -929,7 +954,27 @@ const formulaireLocalisation = reactive({
   ville: '',
   localite: '',
   langue_preferee: 'fr',
+  pays_residence_id: '',
+  pays_origine_id: '',
+  lien_afrique: '',
+  pays_naissance_id: '',
 })
+
+// ── Pays (résidence, origine, naissance) ──
+interface PaysOption { id: string, nom: string, continent?: string }
+const listePays = ref<PaysOption[]>([])
+const nomPays = (id?: string | null) => listePays.value.find(p => p.id === id)?.nom ?? null
+const erreurPaysNaissance = ref<string | null>(null)
+
+async function chargerPays() {
+  try {
+    const reponse = await $fetch<{ success: boolean, data: PaysOption[] | null }>(`${apiBase}/api/pays`)
+    if (reponse.success && reponse.data) listePays.value = reponse.data
+  }
+  catch {
+    // non bloquant : les pays s'affichent « non renseigné »
+  }
+}
 
 const formulaireMdp = reactive({
   ancien_mot_de_passe: '',
@@ -1057,6 +1102,11 @@ const activerEditionLocalisation = () => {
   formulaireLocalisation.ville = profil.value.ville || ''
   formulaireLocalisation.localite = profil.value.localite || ''
   formulaireLocalisation.langue_preferee = profil.value.langue_preferee || 'fr'
+  formulaireLocalisation.pays_residence_id = profil.value.pays_residence_id || ''
+  formulaireLocalisation.pays_origine_id = profil.value.pays_origine_id || ''
+  formulaireLocalisation.lien_afrique = profil.value.lien_afrique || ''
+  formulaireLocalisation.pays_naissance_id = profil.value.pays_naissance_id || ''
+  erreurPaysNaissance.value = null
   modeEditionLocalisation.value = true
 }
 
@@ -1072,8 +1122,23 @@ const sauvegarderProfil = async () => {
 }
 
 const sauvegarderLocalisation = async () => {
+  const f = formulaireLocalisation
+  erreurPaysNaissance.value = f.lien_afrique === 'afrodescendant' && !f.pays_naissance_id
+    ? 'Indiquez votre pays de naissance.'
+    : null
+  if (erreurPaysNaissance.value) return
+  // Un identifiant vide n'est pas un UUID : on n'envoie que les champs choisis.
+  const donnees: ModifierProfilForm = {
+    ville: f.ville,
+    localite: f.localite,
+    langue_preferee: f.langue_preferee,
+    ...(f.pays_residence_id ? { pays_residence_id: f.pays_residence_id } : {}),
+    ...(f.pays_origine_id ? { pays_origine_id: f.pays_origine_id } : {}),
+    ...(f.lien_afrique ? { lien_afrique: f.lien_afrique } : {}),
+    ...(f.lien_afrique === 'afrodescendant' ? { pays_naissance_id: f.pays_naissance_id } : {}),
+  }
   try {
-    const resultat = await profilComposable.modifierProfil(formulaireLocalisation)
+    const resultat = await profilComposable.modifierProfil(donnees)
     profil.value = resultat
     modeEditionLocalisation.value = false
   }
@@ -1125,6 +1190,7 @@ onMounted(async () => {
     return
   }
 
+  chargerPays()
   try {
     profil.value = await profilComposable.chargerProfil()
     // Charger le parcours Africonnect

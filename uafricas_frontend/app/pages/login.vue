@@ -85,7 +85,7 @@ const handleLogin = async () => {
       <div
         v-if="error"
         role="alert"
-        class="flex flex-col gap-2 rounded-[10px] border border-af-live/30 bg-af-live/[0.05] px-4 py-3"
+        class="flex flex-col gap-2 rounded-lg border border-af-live/30 bg-af-live/[0.05] px-4 py-3"
       >
         <p class="flex items-start gap-3 text-[14px]/[1.4] text-af-corps">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-1 shrink-0 text-af-live" />
@@ -124,7 +124,7 @@ const handleLogin = async () => {
     <button
       type="button"
       disabled
-      class="flex h-10 w-full cursor-not-allowed items-center justify-center gap-3 rounded-lg border border-af-bordure bg-white text-base font-bold text-af-atone-2"
+      class="flex h-10 w-full cursor-not-allowed items-center justify-center gap-3 rounded-lg border border-af-bordure bg-af-surface text-base font-bold text-af-atone-2"
     >
       <font-awesome-icon icon="fa-brands fa-google" />
       {{ t('auth.connexion.google_bientot') }}

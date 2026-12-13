@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect : bokokani oyo ebombami",
       "avis_suspendu": "Africonnect : mayebisi ya boluki oyo etelemisami",
       "demande_retrait": "Africonnect : masɛngi ya kolongola",
-      "defaut": "Liyebisi"
+      "defaut": "Liyebisi",
+      "jeu_ligue": "Résultats de ligue",
+      "jeu_serie": "Séries en danger",
+      "jeu_tournoi": "Matchs de tournoi"
     },
     "africonnect": {
       "nouvelle_correspondance": "Bokokani moko emonani mpo na moko ya mayebisi na bino ya boluki.",

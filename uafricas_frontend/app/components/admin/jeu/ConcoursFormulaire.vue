@@ -6,14 +6,48 @@
  * encore à venir restent modifiables (FR-024) : les autres champs sont
  * désactivés, et le serveur refuse de toute façon de les changer.
  */
-import type { ConcoursForm, PhaseConcours } from '~/composables/useAdminConcours'
+import type { PhaseConcours } from '~/composables/useAdminConcours'
+import { LIBELLES_COLLECTION, LIBELLES_FORMAT_CONCOURS, type ConcoursFormEvenement, type FormatConcours } from '~/composables/useAdminJeuEvenements'
 import { MODULES_PLATEFORME } from '~/utils/modulesPlateforme'
 
-const form = defineModel<ConcoursForm>({ required: true })
+const form = defineModel<ConcoursFormEvenement>({ required: true })
 const props = defineProps<{ phase?: PhaseConcours | null }>()
 
 /** Avant l'ouverture de l'appel (ou à la création), tout se modifie. */
 const libre = computed(() => !props.phase || props.phase === 'a_venir')
+
+/** Le mode tournoi a besoin d'une taille et d'une durée ; le mode aveugle d'aucune. */
+const ajusterMode = () => {
+  if (form.value.mode === 'tournoi') {
+    form.value.taille_tableau ??= 16
+    form.value.duree_tour_heures ??= 24
+  }
+  else {
+    form.value.taille_tableau = null
+    form.value.duree_tour_heures = null
+  }
+}
+
+/**
+ * Format et collection (feature 019). Le serveur refuse « Mémoire des familles »
+ * hors photo : le formulaire ne la laisse pas choisir. Le tournoi est ouvert
+ * aux deux formats (feature 024).
+ */
+const formats = Object.keys(LIBELLES_FORMAT_CONCOURS) as FormatConcours[]
+const changerFormat = (f: FormatConcours) => {
+  form.value.format = f
+  if (f === 'video') {
+    form.value.collection = null
+  }
+}
+/** « Mémoire des familles » coche « Récit obligatoire » par défaut. */
+const changerCollection = (ev: Event) => {
+  const v = (ev.target as HTMLSelectElement).value
+  form.value.collection = v === 'memoire_familles' ? 'memoire_familles' : null
+  if (form.value.collection) form.value.recit_requis = true
+}
+const unite = computed(() => (form.value.format === 'video' ? 'vidéo' : 'photo'))
+
 const maintenant = Date.now()
 const dateFigee = (iso: string) => !libre.value && new Date(iso).getTime() <= maintenant
 
@@ -81,6 +115,63 @@ const primesPodium = computed({
       </span>
     </label>
 
+    <!-- Format et collection (feature 019) -->
+    <div class="grid gap-4 md:grid-cols-3">
+      <fieldset class="flex flex-col gap-2">
+        <legend class="label-text mb-1 font-medium">Format</legend>
+        <div class="flex flex-wrap gap-4">
+          <label v-for="f in formats" :key="f" class="flex cursor-pointer items-center gap-2 text-sm">
+            <input type="radio" class="radio radio-sm" name="format-concours" :value="f" :checked="form.format === f" :disabled="!libre" @change="changerFormat(f)">
+            {{ LIBELLES_FORMAT_CONCOURS[f] }}
+          </label>
+        </div>
+        <span v-if="form.format === 'video'" class="text-xs text-base-content/60">
+          Une vidéo de 60 secondes au plus par participation, en vote à l'aveugle ou en tournoi.
+        </span>
+      </fieldset>
+      <label class="flex flex-col">
+        <span class="label-text mb-1 font-medium">Collection</span>
+        <select class="select select-bordered select-sm w-full" :value="form.collection ?? ''" :disabled="!libre || form.format !== 'photo'" @change="changerCollection">
+          <option value="">Aucune</option>
+          <option value="memoire_familles">{{ LIBELLES_COLLECTION.memoire_familles }} (photo seulement)</option>
+        </select>
+      </label>
+      <label class="flex items-center gap-2 self-end pb-1">
+        <input v-model="form.recit_requis" type="checkbox" class="checkbox checkbox-sm" :disabled="!libre">
+        <span class="label-text">Récit obligatoire</span>
+      </label>
+    </div>
+
+    <!-- Mode du concours (feature 017) : vote à l'aveugle ou tournoi -->
+    <div class="grid gap-4 md:grid-cols-3">
+      <label class="flex flex-col">
+        <span class="label-text mb-1 font-medium">Déroulement</span>
+        <select v-model="form.mode" class="select select-bordered select-sm w-full" :disabled="!libre" @change="ajusterMode">
+          <option value="aveugle">Vote à l'aveugle (classement)</option>
+          <option value="tournoi">Tournoi à élimination directe</option>
+        </select>
+      </label>
+      <template v-if="form.mode === 'tournoi'">
+        <label class="flex flex-col">
+          <span class="label-text mb-1">Taille du tableau</span>
+          <select v-model.number="form.taille_tableau" class="select select-bordered select-sm w-full" :disabled="!libre">
+            <option :value="8">8 photos</option>
+            <option :value="16">16 photos</option>
+            <option :value="32">32 photos</option>
+          </select>
+        </label>
+        <label class="flex flex-col">
+          <span class="label-text mb-1">Durée d'un tour (heures)</span>
+          <input v-model.number="form.duree_tour_heures" type="number" min="12" max="72" class="input input-bordered input-sm w-full" :disabled="!libre">
+        </label>
+        <p class="text-xs opacity-70 md:col-span-3">
+          À l'ouverture du vote : s'il y a plus de photos que de places, le vote à l'aveugle sert de qualification
+          jusqu'à la clôture du vote, puis le tableau commence ; sinon le tableau commence tout de suite, avec des
+          exemptions pour les meilleures têtes de série.
+        </p>
+      </template>
+    </div>
+
     <div class="grid gap-4 md:grid-cols-3">
       <label class="flex flex-col">
         <span class="label-text mb-1 font-medium">Ouverture de l'appel *</span>
@@ -101,11 +192,11 @@ const primesPodium = computed({
       <summary class="collapse-title text-sm font-medium">Réglages du concours</summary>
       <div class="collapse-content grid gap-4 md:grid-cols-3">
         <label class="flex flex-col">
-          <span class="label-text mb-1">Photos par membre</span>
+          <span class="label-text mb-1">{{ unite === 'vidéo' ? 'Vidéos' : 'Photos' }} par membre</span>
           <input v-model.number="form.participations_max" type="number" min="1" max="10" class="input input-bordered input-sm w-full" :disabled="!libre">
         </label>
         <label class="flex flex-col">
-          <span class="label-text mb-1">Minimum de photos publiées pour ouvrir le vote</span>
+          <span class="label-text mb-1">Minimum de {{ unite }}s publiées pour ouvrir le vote</span>
           <input v-model.number="form.minimum_participations" type="number" min="2" class="input input-bordered input-sm w-full" :disabled="!libre">
         </label>
         <label class="flex flex-col">

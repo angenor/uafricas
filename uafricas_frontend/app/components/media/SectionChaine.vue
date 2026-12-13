@@ -238,7 +238,7 @@ const meta = computed(() =>
       </button>
     </div>
 
-    <div v-if="detailsOuverts" class="mt-3 rounded-xl border border-af-bordure bg-af-surface px-4 py-4">
+    <div v-if="detailsOuverts" class="mt-3 rounded-lg border border-af-bordure bg-af-surface px-4 py-4">
       <!-- Extrait de description : ellipse figée, sans commande de dépliage :
            c'est la page de la chaîne qui déplie (FR-003). -->
       <CommonTexteRepliable

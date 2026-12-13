@@ -40,7 +40,7 @@
       tabindex="-1"
       :aria-label="t('commun.langue.liste')"
       :aria-activedescendant="ouvert ? idOption(indexActif) : undefined"
-      class="absolute right-0 z-50 mt-2 max-h-80 min-w-44 overflow-y-auto rounded-[10px] border border-af-bordure bg-af-surface py-1.5 shadow-lg focus:outline-none"
+      class="absolute right-0 z-50 mt-2 max-h-80 min-w-44 overflow-y-auto rounded-lg border border-af-bordure bg-af-surface py-1.5 shadow-md focus:outline-none"
       @keydown="surToucheListe"
     >
       <li

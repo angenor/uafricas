@@ -44,6 +44,9 @@
     <ClientOnly>
       <MediaBarreLecturePersistante />
     </ClientOnly>
+    <ClientOnly>
+      <JeuProposerJouer v-if="estConnecte" />
+    </ClientOnly>
   </div>
 </template>
 
@@ -52,6 +55,8 @@ import { useUserStore } from '~/stores/user'
 
 const userStore = useUserStore()
 const estConnecte = computed(() => userStore.isAuthenticated)
+
+// Couleurs et polices du carnet : posées sur le `body` par `app.vue` pour tout le site public.
 </script>
 
 <style>

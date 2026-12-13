@@ -28,14 +28,14 @@ const dateFormatee = computed(() =>
 
 // Libellé + style du badge de statut (statut persisté ou état dérivé).
 const badge = computed(() => {
-  if (props.rdv.etat_derive === 'expire') return { texte: t('social.rdv.statuts.expire'), classe: 'bg-gray-100 text-gray-500' }
-  if (props.rdv.etat_derive === 'termine') return { texte: t('social.rdv.statuts.termine'), classe: 'bg-gray-100 text-gray-500' }
+  if (props.rdv.etat_derive === 'expire') return { texte: t('social.rdv.statuts.expire'), classe: 'bg-af-fond text-af-atone' }
+  if (props.rdv.etat_derive === 'termine') return { texte: t('social.rdv.statuts.termine'), classe: 'bg-af-fond text-af-atone' }
   switch (props.rdv.statut) {
-    case 'propose': return { texte: t('social.rdv.statuts.propose'), classe: 'bg-amber-100 text-amber-700' }
-    case 'accepte': return { texte: t('social.rdv.statuts.accepte'), classe: 'bg-green-100 text-green-700' }
-    case 'refuse': return { texte: t('social.rdv.statuts.refuse'), classe: 'bg-red-100 text-red-600' }
-    case 'annule': return { texte: t('social.rdv.statuts.annule'), classe: 'bg-gray-100 text-gray-500' }
-    default: return { texte: props.rdv.statut, classe: 'bg-gray-100 text-gray-500' }
+    case 'propose': return { texte: t('social.rdv.statuts.propose'), classe: 'bg-af-or/15 text-af-chocolat' }
+    case 'accepte': return { texte: t('social.rdv.statuts.accepte'), classe: 'bg-af-vert/10 text-af-vert' }
+    case 'refuse': return { texte: t('social.rdv.statuts.refuse'), classe: 'bg-af-faux/10 text-af-faux' }
+    case 'annule': return { texte: t('social.rdv.statuts.annule'), classe: 'bg-af-fond text-af-atone' }
+    default: return { texte: props.rdv.statut, classe: 'bg-af-fond text-af-atone' }
   }
 })
 
@@ -48,30 +48,30 @@ const peutAnnuler = computed(() =>
 </script>
 
 <template>
-  <article class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+  <article class="bg-af-surface rounded-lg border border-af-bordure shadow-sm p-4">
     <!-- En-tête : membre + statut -->
     <div class="flex items-start gap-3">
       <div class="shrink-0">
         <img v-if="photo" :src="photo" :alt="nomComplet" class="w-11 h-11 rounded-full object-cover">
-        <div v-else class="w-11 h-11 rounded-full bg-linear-to-br from-custom-chocolat to-custom-green text-white flex items-center justify-center font-bold">
+        <div v-else class="w-11 h-11 rounded-full text-white flex items-center justify-center font-bold bg-custom-chocolat">
           {{ initiale }}
         </div>
       </div>
       <div class="min-w-0 flex-1">
         <div class="flex items-center justify-between gap-2">
-          <p class="font-semibold text-gray-800 truncate">{{ nomComplet }}</p>
+          <p class="font-semibold text-af-encre truncate">{{ nomComplet }}</p>
           <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full" :class="badge.classe">{{ badge.texte }}</span>
         </div>
-        <p v-if="rdv.autre.fonction" class="text-xs text-gray-500 truncate">{{ rdv.autre.fonction }}</p>
-        <p v-if="rdv.autre.pays" class="text-xs text-gray-400 truncate">{{ rdv.autre.pays }}</p>
+        <p v-if="rdv.autre.fonction" class="text-xs text-af-atone truncate">{{ rdv.autre.fonction }}</p>
+        <p v-if="rdv.autre.pays" class="text-xs text-af-atone truncate">{{ rdv.autre.pays }}</p>
       </div>
     </div>
 
     <!-- Sujet & créneau -->
     <div class="mt-3">
-      <p class="font-medium text-gray-800">{{ rdv.sujet }}</p>
-      <p v-if="rdv.description" class="text-sm text-gray-500 mt-0.5 line-clamp-2">{{ rdv.description }}</p>
-      <div class="flex items-center gap-3 text-xs text-gray-500 mt-2">
+      <p class="font-medium text-af-encre">{{ rdv.sujet }}</p>
+      <p v-if="rdv.description" class="text-sm text-af-atone mt-0.5 line-clamp-2">{{ rdv.description }}</p>
+      <div class="flex items-center gap-3 text-xs text-af-atone mt-2">
         <span class="inline-flex items-center gap-1">
           <font-awesome-icon icon="fa-solid fa-calendar" />
           {{ dateFormatee }}
@@ -84,7 +84,7 @@ const peutAnnuler = computed(() =>
     </div>
 
     <!-- Statut « en attente de l'autre » -->
-    <p v-if="enAttenteAutre" class="text-xs text-gray-400 mt-3">
+    <p v-if="enAttenteAutre" class="text-xs text-af-atone mt-3">
       {{ t('social.rdv.attente_reponse_de', { prenom: rdv.autre.prenom }) }}
     </p>
 
@@ -101,7 +101,7 @@ const peutAnnuler = computed(() =>
         </button>
         <button
           type="button"
-          class="px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 border border-red-200 hover:bg-red-50 transition"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-faux border border-af-faux/30 hover:bg-af-faux/10 transition"
           @click="emit('refuser')"
         >
           <font-awesome-icon icon="fa-solid fa-xmark" /> {{ t('social.amis.refuser') }}
@@ -120,7 +120,7 @@ const peutAnnuler = computed(() =>
         v-if="rdv.statut === 'accepte'"
         type="button"
         :disabled="!rdv.peut_rejoindre"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-linear-to-r from-custom-chocolat to-custom-green hover:shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white hover:shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed bg-custom-chocolat"
         :title="rdv.peut_rejoindre ? t('social.rdv.rejoindre_visio') : t('social.rdv.disponible_5_min')"
         @click="emit('rejoindre')"
       >
@@ -130,7 +130,7 @@ const peutAnnuler = computed(() =>
       <!-- Lien messagerie privée -->
       <button
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:bg-gray-100 transition"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-atone hover:bg-af-fond transition"
         @click="emit('messagerie')"
       >
         <font-awesome-icon icon="fa-solid fa-comments" /> {{ t('social.rdv.message') }}
@@ -140,7 +140,7 @@ const peutAnnuler = computed(() =>
       <button
         v-if="peutAnnuler"
         type="button"
-        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-red-600 hover:bg-red-50 transition ms-auto"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold text-af-atone hover:text-af-faux hover:bg-af-faux/10 transition ms-auto"
         @click="emit('annuler')"
       >
         <font-awesome-icon icon="fa-solid fa-ban" /> {{ t('commun.actions.annuler') }}

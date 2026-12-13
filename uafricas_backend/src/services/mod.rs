@@ -1,6 +1,7 @@
 pub mod afrolang_rate_limit;
 pub mod appels;
 pub mod audit;
+pub mod audio;
 pub mod contacts_media;
 pub mod engagement;
 /// Règles partagées de l'internationalisation (feature 015) : formats, paramètres, empreinte.
@@ -10,7 +11,28 @@ pub mod image_validation;
 /// Moteur des activités ludiques (feature 013) : épreuve servable, série, partie, score.
 pub mod jeu;
 /// Dérivation d'épreuves candidates depuis le contenu publié (feature 013).
+pub mod jeu_alliance;
+pub mod jeu_direct;
+pub mod jeu_fresque;
+pub mod jeu_journee;
+pub mod jeu_pose;
+pub mod jeu_mystere;
+pub mod jeu_mot;
+pub mod jeu_ligue_amis;
+pub mod jeu_notifications;
+pub mod media_externe;
+pub mod silhouette;
+pub mod jeu_tour;
+pub mod jeu_tour_decor;
+pub mod jeu_visite;
+pub mod jeu_conte;
+pub mod jeu_conte_relecture;
+pub mod video;
+pub mod jeu_bataille;
 pub mod jeu_concours;
+pub mod jeu_fil;
+pub mod jeu_ligue;
+pub mod jeu_tournoi;
 pub mod jeu_derivation;
 pub mod matching;
 pub mod messagerie_sse;
@@ -20,3 +42,4 @@ pub mod paiement;
 pub mod rate_limit_afripulse;
 pub mod rate_limit_ressources;
 pub mod youtube_url;
+pub mod coffre;

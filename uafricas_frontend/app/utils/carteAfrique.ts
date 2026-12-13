@@ -6,15 +6,15 @@
 
 /** Noms français des pays africains, indexés par code ISO2 (minuscule). */
 export const NOMS_PAYS_FR: Record<string, string> = {
-  dz: 'Algerie', ao: 'Angola', bj: 'Benin', bw: 'Botswana', bf: 'Burkina Faso',
+  dz: 'Algérie', ao: 'Angola', bj: 'Bénin', bw: 'Botswana', bf: 'Burkina Faso',
   bi: 'Burundi', cv: 'Cap-Vert', cm: 'Cameroun', cf: 'Centrafrique',
-  td: 'Tchad', km: 'Comores', cg: 'Congo', cd: 'RD Congo', ci: "Cote d'Ivoire",
-  dj: 'Djibouti', eg: 'Egypte', gq: 'Guinee equatoriale', er: 'Erythree',
-  sz: 'Eswatini', et: 'Ethiopie', ga: 'Gabon', gm: 'Gambie', gh: 'Ghana',
-  gn: 'Guinee', gw: 'Guinee-Bissau', ke: 'Kenya', ls: 'Lesotho', lr: 'Liberia',
+  td: 'Tchad', km: 'Comores', cg: 'Congo', cd: 'RD Congo', ci: "Côte d'Ivoire",
+  dj: 'Djibouti', eg: 'Égypte', gq: 'Guinée équatoriale', er: 'Érythrée',
+  sz: 'Eswatini', et: 'Éthiopie', ga: 'Gabon', gm: 'Gambie', gh: 'Ghana',
+  gn: 'Guinée', gw: 'Guinée-Bissau', ke: 'Kenya', ls: 'Lesotho', lr: 'Libéria',
   ly: 'Libye', mg: 'Madagascar', mw: 'Malawi', ml: 'Mali', mr: 'Mauritanie',
   mu: 'Maurice', ma: 'Maroc', mz: 'Mozambique', na: 'Namibie', ne: 'Niger',
-  ng: 'Nigeria', rw: 'Rwanda', st: 'Sao Tome-et-Principe', sn: 'Senegal',
+  ng: 'Nigéria', rw: 'Rwanda', st: 'Sao Tomé-et-Principe', sn: 'Sénégal',
   sc: 'Seychelles', sl: 'Sierra Leone', so: 'Somalie', za: 'Afrique du Sud',
   ss: 'Soudan du Sud', sd: 'Soudan', tz: 'Tanzanie', tg: 'Togo', tn: 'Tunisie',
   ug: 'Ouganda', zm: 'Zambie', zw: 'Zimbabwe', eh: 'Sahara occidental',
@@ -171,13 +171,21 @@ export const couleurChaleurAvis = (compte: number): string =>
  * ordonnée pour que le PREMIER palier atteint l'emporte.
  */
 // `libelle` : français (compatibilité) ; `cle` : clé i18n, à afficher par `t(palier.cle)`.
+/**
+ * Paliers de la carte du Championship, posée sur fond de nuit : le podium en
+ * or, argent et bronze (comme les médailles du classement), puis des orangés
+ * qui s'assombrissent avec le rang.
+ */
 export const PALIERS_RANG = [
-  { max: 3, couleur: '#7c2d12', libelle: 'Podium', cle: 'opportunite.carte_afrique.rang.podium' },
-  { max: 10, couleur: '#A54A1C', libelle: 'Rangs 4 à 10', cle: 'opportunite.carte_afrique.rang.quatre_dix' },
-  { max: 25, couleur: '#ea8a4f', libelle: 'Rangs 11 à 25', cle: 'opportunite.carte_afrique.rang.onze_vingt_cinq' },
-  { max: Infinity, couleur: '#f6c7a4', libelle: 'Au-delà', cle: 'opportunite.carte_afrique.rang.au_dela' }]
+  { max: 1, couleur: '#FFC24B', libelle: '1er', cle: 'opportunite.carte_afrique.rang.premier' },
+  { max: 2, couleur: '#c9ced6', libelle: '2e', cle: 'opportunite.carte_afrique.rang.deuxieme' },
+  { max: 3, couleur: '#d08a54', libelle: '3e', cle: 'opportunite.carte_afrique.rang.troisieme' },
+  { max: 10, couleur: '#f3a56e', libelle: 'Rangs 4 à 10', cle: 'opportunite.carte_afrique.rang.quatre_dix' },
+  { max: 25, couleur: '#c26a3a', libelle: 'Rangs 11 à 25', cle: 'opportunite.carte_afrique.rang.onze_vingt_cinq' },
+  { max: Infinity, couleur: '#7a5440', libelle: 'Au-delà', cle: 'opportunite.carte_afrique.rang.au_dela' }]
 
-export const COULEUR_SANS_JOUEUR = '#e5e7eb'
+/** Pays sans joueur : la teinte de la nuit, il se fond dans le fond. */
+export const COULEUR_SANS_JOUEUR = '#2f3d35'
 
 /** Couleur d'un pays selon son rang ; `null` (aucun score) en gris. */
 export const couleurRangPays = (rang: number | null | undefined): string =>

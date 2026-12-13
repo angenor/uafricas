@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
+  <div class="min-h-screen bg-af-fond">
     <!-- Breadcrumb -->
-    <div class="backdrop-blur-xs py-3 px-4 md:px-72 bg-white shadow-xs">
+    <div class=" py-3 px-4 md:px-72 bg-af-surface shadow-xs">
       <CommonBreadcrumbNav :custom-breadcrumbs="breadcrumbs" />
     </div>
 
@@ -16,10 +16,10 @@
 
     <!-- État non trouvé -->
     <div v-else class="text-center py-16">
-      <div class="text-5xl text-gray-300 mb-4">
+      <div class="text-5xl text-af-atone-2 mb-4">
         <font-awesome-icon icon="fa-solid fa-comment-slash" />
       </div>
-      <h3 class="text-xl font-semibold text-gray-500">
+      <h3 class="text-xl font-semibold text-af-atone">
         {{ t('evenements.forums.non_trouvee') }}
       </h3>
       <NuxtLink to="/evenements/forums" class="mt-4 inline-block text-custom-green hover:underline">

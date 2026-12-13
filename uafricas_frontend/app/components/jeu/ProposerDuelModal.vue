@@ -5,63 +5,84 @@
     icone="fa-solid fa-hand-fist"
     @update:model-value="$emit('update:modelValue', $event)"
   >
+    <!-- Trois gestes : toucher un ami, toucher un thème, défier. Le mode
+         direct n'est qu'un interrupteur, éteint par défaut : le différé
+         convient presque toujours. -->
     <form id="form-proposer-duel" class="flex flex-col gap-5" @submit.prevent="envoyer">
-      <p class="text-[14px]/[1.5] text-af-corps">
-        {{ t('jeu.proposer_duel.intro') }}
-      </p>
+      <p class="text-[14px]/[1.5] text-af-corps">{{ t('jeu.proposer_duel.intro') }}</p>
 
-      <!-- Ami -->
       <div>
-        <p class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.qui') }}</p>
-        <p v-if="chargement" class="text-[14px]/[1.5] text-af-atone">{{ t('jeu.proposer_duel.chargement_amis') }}</p>
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.qui') }}</p>
+        <div v-if="chargement" class="grid grid-cols-4 gap-3">
+          <span v-for="n in 4" :key="n" class="mx-auto size-16 animate-pulse rounded-full bg-af-bordure" />
+        </div>
         <p v-else-if="amis.length === 0" class="text-[14px]/[1.5] text-af-corps">
           {{ t('jeu.proposer_duel.aucun_ami') }}
           <NuxtLink to="/profil" class="font-bold text-af-chocolat underline-offset-2 hover:underline">
             {{ t('jeu.proposer_duel.trouver_membres') }}
           </NuxtLink>
         </p>
-        <ul v-else class="flex max-h-56 flex-col gap-1 overflow-y-auto" role="radiogroup" :aria-label="t('jeu.proposer_duel.ami_a_defier')">
+        <ul v-else class="grid max-h-64 grid-cols-3 gap-x-2 gap-y-3 overflow-y-auto p-1 sm:grid-cols-4" role="radiogroup" :aria-label="t('jeu.proposer_duel.ami_a_defier')">
           <li v-for="ami in amis" :key="ami.utilisateur.id">
-            <label
-              class="flex cursor-pointer items-center gap-3 rounded-lg border px-3 py-2 transition"
-              :class="adversaireId === ami.utilisateur.id
-                ? 'border-af-chocolat bg-af-chocolat/[0.07]'
-                : 'border-af-bordure hover:border-af-chocolat'"
+            <button
+              type="button"
+              role="radio"
+              :aria-checked="adversaireId === ami.utilisateur.id"
+              class="group flex w-full flex-col items-center gap-1.5 rounded-lg p-1.5 text-center focus-visible:outline-2 focus-visible:outline-af-chocolat"
+              @click="adversaireId = ami.utilisateur.id"
             >
-              <input v-model="adversaireId" type="radio" :value="ami.utilisateur.id" class="accent-af-chocolat">
-              <AfricansAvatar
-                :nom="`${ami.utilisateur.prenom} ${ami.utilisateur.nom}`"
-                :src="urlMedia(ami.utilisateur.photoUrl) ?? undefined"
-                :taille="32"
-              />
-              <span class="min-w-0 flex-1 truncate text-[15px]/[1.4] text-af-encre">
-                {{ ami.utilisateur.prenom }} {{ ami.utilisateur.nom }}
+              <span
+                class="relative rounded-full transition"
+                :class="adversaireId === ami.utilisateur.id ? 'scale-105 ring-2 ring-af-orange ring-offset-1' : 'opacity-80 group-hover:opacity-100'"
+              >
+                <AfricansAvatar
+                  :nom="`${ami.utilisateur.prenom} ${ami.utilisateur.nom}`"
+                  :src="urlMedia(ami.utilisateur.photoUrl) ?? undefined"
+                  :taille="60"
+                />
+                <span
+                  v-if="adversaireId === ami.utilisateur.id"
+                  class="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full bg-af-orange text-[11px] text-af-encre ring-2 ring-af-surface"
+                  aria-hidden="true"
+                >
+                  <font-awesome-icon icon="fa-solid fa-check" />
+                </span>
               </span>
-            </label>
+              <span class="w-full truncate text-[13px] font-bold" :class="adversaireId === ami.utilisateur.id ? 'text-af-chocolat' : 'text-af-encre'">
+                {{ ami.utilisateur.prenom }}
+              </span>
+            </button>
           </li>
         </ul>
       </div>
 
-      <!-- Module -->
-      <AfricansChamp v-model="module" :libelle="t('jeu.proposer_duel.module')" type="select" obligatoire>
-        <option v-for="m in modulesJouables" :key="m.code" :value="m.code">{{ m.libelle }}</option>
-      </AfricansChamp>
-
-      <!-- Mode -->
-      <fieldset>
-        <legend class="mb-2 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.comment') }}</legend>
-        <div class="flex flex-col gap-2">
-          <label
-            v-for="option in MODES"
-            :key="option.valeur"
-            class="flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2 transition"
-            :class="mode === option.valeur ? 'border-af-chocolat bg-af-chocolat/[0.07]' : 'border-af-bordure hover:border-af-chocolat'"
+      <div v-if="modulesJouables.length > 1">
+        <p class="mb-2.5 text-[14px]/[1.4] font-bold text-af-encre">{{ t('jeu.proposer_duel.module') }}</p>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Thème du duel">
+          <button
+            v-for="m in modulesJouables"
+            :key="m.code"
+            type="button"
+            role="radio"
+            :aria-checked="module === m.code"
+            class="inline-flex items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-[13.5px] font-bold transition"
+            :class="module === m.code ? 'border-af-orange bg-af-orange/15 text-af-chocolat' : 'border-af-bordure text-af-corps hover:border-af-orange/60'"
+            @click="module = m.code"
           >
-            <input v-model="mode" type="radio" :value="option.valeur" class="mt-1 accent-af-chocolat" name="mode-duel">
-            <span class="text-[14px]/[1.5] text-af-encre"><strong>{{ option.titre }}</strong> : {{ option.detail }}</span>
-          </label>
+            <font-awesome-icon :icon="`fa-solid fa-${m.icone || 'gamepad'}`" />
+            {{ m.libelle }}
+          </button>
         </div>
-      </fieldset>
+      </div>
+
+      <label class="flex cursor-pointer items-center gap-3 rounded-lg bg-af-fond px-3.5 py-2.5">
+        <input v-model="enDirect" type="checkbox" class="peer sr-only">
+        <span class="relative h-6 w-11 shrink-0 rounded-full bg-af-bordure transition peer-checked:bg-af-orange peer-focus-visible:outline-2 peer-focus-visible:outline-af-chocolat after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-af-surface after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true" />
+        <span class="flex flex-col">
+          <span class="text-[14px] font-bold text-af-encre"><font-awesome-icon icon="fa-solid fa-bolt" class="text-af-chocolat" /> Jouer en direct</span>
+          <span class="text-[12.5px] text-af-atone">{{ enDirect ? 'Au même moment : votre ami a quelques minutes pour accepter.' : 'Sinon, chacun joue quand il veut, dans les 48 h.' }}</span>
+        </span>
+      </label>
 
       <p v-if="erreur" class="text-[14px]/[1.4] text-af-live" role="alert">{{ erreur }}</p>
     </form>
@@ -74,13 +95,13 @@
       >
         {{ t('commun.actions.annuler') }}
       </button>
-      <AfricansBouton
+      <JeuBoutonJeu
         icone="fa-solid fa-hand-fist"
         :desactive="!adversaireId || !module || envoi"
         @click="envoyer"
       >
-        {{ t('jeu.proposer_duel.lancer') }}
-      </AfricansBouton>
+        {{ adversaire ? `Défier ${adversaire.utilisateur.prenom}` : 'Choisissez un ami' }}
+      </JeuBoutonJeu>
     </template>
   </AfricansModale>
 </template>
@@ -115,11 +136,8 @@ const module = ref('')
 const chargement = ref(false)
 const envoi = ref(false)
 const erreur = ref('')
-const mode = ref<'differe' | 'direct'>('differe')
-const MODES = computed(() => [
-  { valeur: 'differe' as const, titre: t('jeu.proposer_duel.modes.differe.titre'), detail: t('jeu.proposer_duel.modes.differe.detail') },
-  { valeur: 'direct' as const, titre: t('jeu.proposer_duel.modes.direct.titre'), detail: t('jeu.proposer_duel.modes.direct.detail') },
-])
+const enDirect = ref(false)
+const adversaire = computed(() => amis.value.find(a => a.utilisateur.id === adversaireId.value) ?? null)
 
 const modulesJouables = computed(() => modules.value.filter(m => m.disponible))
 
@@ -127,11 +145,13 @@ watch(() => props.modelValue, async (ouverte) => {
   if (!ouverte) return
   erreur.value = ''
   adversaireId.value = props.adversaireInitial ?? ''
-  mode.value = 'differe'
+  enDirect.value = false
   chargement.value = true
   try {
     const [a, m] = await Promise.all([listerAmis(), listerModules()])
     amis.value = a
+    // Un seul ami : il est déjà choisi.
+    if (!adversaireId.value && a.length === 1) adversaireId.value = a[0]!.utilisateur.id
     modules.value = m
     module.value = props.moduleInitial && modulesJouables.value.some(x => x.code === props.moduleInitial)
       ? props.moduleInitial
@@ -147,7 +167,7 @@ const envoyer = async () => {
   erreur.value = ''
   envoi.value = true
   try {
-    const duel = await proposerDuel(adversaireId.value, module.value, mode.value)
+    const duel = await proposerDuel(adversaireId.value, module.value, enDirect.value ? 'direct' : 'differe')
     if (duel) {
       emit('propose', duel)
       emit('update:modelValue', false)

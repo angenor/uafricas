@@ -73,36 +73,36 @@ function soumettre() {
   <form class="space-y-6" @submit.prevent="soumettre">
     <!-- Nom -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">
-        {{ t('arbre.formulaire.nom') }} <span class="text-red-500">*</span>
+      <label class="block text-sm font-semibold text-af-corps mb-1">
+        {{ t('arbre.formulaire.nom') }} <span class="text-af-faux">*</span>
       </label>
       <input
         v-model="nom"
         type="text"
         :placeholder="t('arbre.formulaire.nom_famille')"
-        class="w-full px-3 py-2 border rounded-lg text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
-        :class="erreurs.nom ? 'border-red-400' : 'border-stone-300'"
+        class="w-full px-3 py-2 border rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
+        :class="erreurs.nom ? 'border-af-faux' : 'border-af-bordure'"
       />
-      <p v-if="erreurs.nom" class="mt-1 text-xs text-red-500">{{ erreurs.nom }}</p>
+      <p v-if="erreurs.nom" class="mt-1 text-xs text-af-faux">{{ erreurs.nom }}</p>
     </div>
 
     <!-- Prénoms -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">{{ t('arbre.formulaire.prenoms_label') }}</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.prenoms_label') }}</label>
       <input
         v-model="prenoms"
         type="text"
         :placeholder="t('arbre.formulaire.prenoms_optionnel')"
-        class="w-full px-3 py-2 border border-stone-300 rounded-lg text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
+        class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       />
     </div>
 
     <!-- Genre -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">{{ t('arbre.formulaire.genre') }}</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.genre') }}</label>
       <select
         v-model="genre"
-        class="w-full px-3 py-2 border border-stone-300 rounded-lg text-stone-800 bg-white focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
+        class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre bg-af-surface focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       >
         <option value="">{{ t('arbre.genre.non_precise') }}</option>
         <option value="masculin">{{ t('arbre.genre.masculin') }}</option>
@@ -114,51 +114,51 @@ function soumettre() {
 
     <!-- Année de naissance -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">{{ t('arbre.formulaire.annee_naissance') }}</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.annee_naissance') }}</label>
       <input
         v-model="naissanceAnnee"
         type="number"
         :placeholder="t('arbre.formulaire.annee_exemple')"
         min="1"
         max="9999"
-        class="w-full px-3 py-2 border rounded-lg text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
-        :class="erreurs.naissanceAnnee ? 'border-red-400' : 'border-stone-300'"
+        class="w-full px-3 py-2 border rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
+        :class="erreurs.naissanceAnnee ? 'border-af-faux' : 'border-af-bordure'"
       />
-      <p v-if="erreurs.naissanceAnnee" class="mt-1 text-xs text-red-500">{{ erreurs.naissanceAnnee }}</p>
+      <p v-if="erreurs.naissanceAnnee" class="mt-1 text-xs text-af-faux">{{ erreurs.naissanceAnnee }}</p>
     </div>
 
     <!-- Lieu de naissance -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-1">{{ t('arbre.formulaire.lieu_naissance') }}</label>
+      <label class="block text-sm font-semibold text-af-corps mb-1">{{ t('arbre.formulaire.lieu_naissance') }}</label>
       <input
         v-model="naissanceLieu"
         type="text"
         :placeholder="t('arbre.formulaire.lieu_exemple')"
-        class="w-full px-3 py-2 border border-stone-300 rounded-lg text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
+        class="w-full px-3 py-2 border border-af-bordure rounded-lg text-af-encre placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/50"
       />
     </div>
 
     <!-- Statut vital -->
     <div>
-      <label class="block text-sm font-semibold text-stone-700 mb-2">{{ t('arbre.formulaire.statut') }}</label>
+      <label class="block text-sm font-semibold text-af-corps mb-2">{{ t('arbre.formulaire.statut') }}</label>
       <div class="flex gap-4">
         <label class="flex items-center gap-2 cursor-pointer">
           <input
             v-model="estDecede"
             type="radio"
             :value="false"
-            class="h-4 w-4 appearance-none rounded-full border-2 border-stone-400 checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
+            class="h-4 w-4 appearance-none rounded-full border-2 border-af-atone checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
           />
-          <span class="text-sm text-stone-700">{{ t('arbre.formulaire.en_vie') }}</span>
+          <span class="text-sm text-af-corps">{{ t('arbre.formulaire.en_vie') }}</span>
         </label>
         <label class="flex items-center gap-2 cursor-pointer">
           <input
             v-model="estDecede"
             type="radio"
             :value="true"
-            class="h-4 w-4 appearance-none rounded-full border-2 border-stone-400 checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
+            class="h-4 w-4 appearance-none rounded-full border-2 border-af-atone checked:border-custom-chocolat checked:bg-custom-chocolat checked:shadow-[inset_0_0_0_2px_white] transition-colors"
           />
-          <span class="text-sm text-stone-700">{{ t('arbre.formulaire.decede') }}</span>
+          <span class="text-sm text-af-corps">{{ t('arbre.formulaire.decede') }}</span>
         </label>
       </div>
     </div>
@@ -175,7 +175,7 @@ function soumettre() {
       </button>
       <button
         type="button"
-        class="px-4 py-2.5 border border-stone-300 text-stone-700 font-semibold rounded-lg hover:bg-stone-50 transition-colors"
+        class="px-4 py-2.5 border border-af-bordure text-af-corps font-semibold rounded-lg hover:bg-af-fond transition-colors"
         @click="emit('annuler')"
       >
         {{ t('commun.actions.annuler') }}

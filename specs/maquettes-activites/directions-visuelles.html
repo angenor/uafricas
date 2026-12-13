@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trois directions visuelles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=Anton&family=Work+Sans:wght@400;600;700&family=Oswald:wght@500;600&display=swap">
+<style>
+/* Planche : le même écran (arrivée au Mali + une épreuve « Quatre regards, un mot ») dans trois directions.
+   Les écrans ont leurs propres couleurs ; seule la planche autour suit le thème clair / sombre. */
+:root{
+  --fond:#F4F2EE; --surface:#FFFFFF; --encre:#18171C; --corps:#3B3A42; --atone:#6F6E7C; --filet:#DEDAD2; --marque:#A74916;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121115;--surface:#1B1A20;--encre:#F2F0EB;--corps:#CFCDD6;--atone:#9A98AA;--filet:#2E2C35;--marque:#E07A45;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121115;--surface:#1B1A20;--encre:#F2F0EB;--corps:#CFCDD6;--atone:#9A98AA;--filet:#2E2C35;--marque:#E07A45;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--corps);font:16px/1.55 "Source Sans 3",ui-sans-serif,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:48px 16px 80px}
+.page>header h1{font:600 clamp(28px,4vw,40px)/1.1 "Oswald",sans-serif;color:var(--encre);margin:0 0 12px;letter-spacing:.01em}
+.page>header p{max-width:68ch;margin:0 0 8px}
+.regle{font-size:14px;color:var(--atone)}
+.direction{border-top:1px solid var(--filet);padding:40px 0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px}
+.fiche h2{font:600 26px/1.15 "Oswald",sans-serif;color:var(--encre);margin:0 0 4px}
+.fiche .lettre{font:600 13px/1 "Oswald",sans-serif;color:var(--marque);letter-spacing:.12em;text-transform:uppercase}
+.fiche p{margin:12px 0}
+.fiche dl{margin:16px 0 0;font-size:14px}
+.fiche dt{color:var(--atone);margin-top:10px}
+.fiche dd{margin:2px 0 0;color:var(--encre)}
+.nuancier{display:flex;gap:6px;margin-top:6px}
+.nuancier span{width:28px;height:28px;border-radius:4px;border:1px solid var(--filet)}
+.ecrans{display:flex;gap:24px;flex-wrap:wrap}
+.legende-ecran{font-size:13px;color:var(--atone);margin:0 0 8px}
+/* Cadre de téléphone neutre, identique pour les trois directions */
+.tel{width:320px;height:660px;border-radius:32px;border:8px solid #111;overflow:hidden;position:relative;background:#000;flex:none}
+.ec{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden}
+.ec img{display:block;width:100%;object-fit:cover}
+.hud{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:13px}
+.hud .prog{display:flex;gap:4px}
+.hud .prog i{width:22px;height:4px;display:block}
+.credit{font-size:10px;line-height:1.3}
+.tuiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tuile{height:40px;display:grid;place-items:center;font-size:18px}
+.reponse{display:flex;gap:6px;justify-content:center}
+.case{width:38px;height:44px;display:grid;place-items:center;font-size:20px}
+.grille4{display:grid;grid-template-columns:1fr 1fr}
+.grille4 img{aspect-ratio:1/1;height:auto}
+.habitants{display:flex;flex-direction:column;gap:8px}
+.hab{display:flex;align-items:center;gap:10px;font-size:14px}
+.hab .av{width:36px;height:36px;flex:none;display:grid;place-items:center;font-weight:600;font-size:14px}
+.btn{display:block;text-align:center;padding:13px 16px;font-weight:600;font-size:15px;text-decoration:none}
+
+/* ---------- A. Carnet de route ---------- */
+.carnet .ec{background:#F1EADC;color:#2A251E;font-family:"Source Sans 3",sans-serif}
+.carnet .hud{color:#5C5346}
+.carnet .hud .prog i{background:#D6CBB6}.carnet .hud .prog i.ok{background:#A74916}
+.carnet .tirage{margin:4px 16px 0;background:#fff;padding:8px 8px 6px;border:1px solid #E2D8C5;transform:rotate(-1.2deg)}
+.carnet .tirage img{height:250px}
+.carnet .credit{color:#8A7F6E;margin-top:4px}
+.carnet .corps{padding:16px 20px 0;position:relative;flex:1;display:flex;flex-direction:column}
+.carnet .salut{font:400 34px/1.05 "Young Serif",serif;color:#1F1B16;margin:6px 0 2px}
+.carnet .trad{font-size:15px;color:#5C5346;margin:0}
+.carnet .pays{font:600 12px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A74916}
+.carnet .tampon{position:absolute;right:16px;top:-4px;width:92px;height:92px;transform:rotate(-12deg);opacity:.85}
+.carnet .habitants{margin-top:18px;border-top:1px dashed #BFB29B;padding-top:12px}
+.carnet .hab .av{border-radius:50%;background:#E3D6BF;color:#5C3A1E}
+.carnet .hab small{display:block;color:#7A6F5E}
+.carnet .btn{margin:auto 0 18px;background:#A74916;color:#FFF8EE;border-radius:4px}
+.carnet .q{padding:4px 16px 0;flex:1;display:flex;flex-direction:column;gap:14px}
+.carnet .consigne{font:400 22px/1.2 "Young Serif",serif;color:#1F1B16;margin:4px 4px 0}
+.carnet .grille4{gap:6px;background:#fff;padding:6px;border:1px solid #E2D8C5}
+.carnet .case{border-bottom:2px solid #2A251E;font:400 22px "Young Serif",serif}
+.carnet .tuile{background:#fff;border:1px solid #D6CBB6;border-radius:3px;font:400 18px "Young Serif",serif;color:#2A251E}
+.carnet .tuile.prise{background:transparent;border-style:dashed;color:transparent}
+.carnet .bulle{font-size:13px;color:#5C5346;border-left:3px solid #A74916;padding:2px 0 2px 10px;margin:0 4px}
+
+/* ---------- B. Musée de nuit ---------- */
+.musee .ec{background:#0F0E0C;color:#E9E2D4;font-family:"IBM Plex Sans",sans-serif}
+.musee .hud{color:#9C9383}
+.musee .hud .prog i{background:#2E2A24}.musee .hud .prog i.ok{background:#D9A441}
+.musee .photo img{height:250px}
+.musee .cartel{margin:-28px 16px 0;position:relative;background:#1A1815;border:1px solid #2E2A24;padding:14px 16px}
+.musee .pays{font:500 11px/1 "IBM Plex Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D9A441}
+.musee .salut{font:400 40px/1 "Instrument Serif",serif;word-spacing:.15em;color:#F4EEE2;margin:8px 0 2px}
+.musee .trad{font-size:14px;color:#B5AC9B;margin:0}
+.musee .credit{color:#7D7566;margin-top:10px}
+.musee .corps{padding:16px 16px 0;flex:1;display:flex;flex-direction:column}
+.musee .habitants{gap:0}
+.musee .hab{padding:7px 0;border-bottom:1px solid #26231E}
+.musee .hab .av{border:1px solid #4A4339;color:#D9A441;border-radius:2px}
+.musee .hab small{display:block;color:#8F8676;font-size:12px}
+.musee .btn{margin:auto 0 18px;border:1px solid #D9A441;color:#D9A441;border-radius:2px;letter-spacing:.04em}
+.musee .q{padding:4px 16px 0;flex:1;display:flex;flex-direction:column;gap:14px}
+.musee .consigne{font:italic 400 26px/1.15 "Instrument Serif",serif;color:#F4EEE2;margin:4px 0 0}
+.musee .grille4{gap:10px}
+.musee .grille4 img{outline:1px solid #2E2A24;outline-offset:3px}
+.musee .case{border:1px solid #4A4339;font:400 24px "Instrument Serif",serif;color:#F4EEE2}
+.musee .tuile{border:1px solid #4A4339;color:#E9E2D4;font:500 16px "IBM Plex Sans",sans-serif}
+.musee .tuile.prise{border-color:#1F1C18;color:transparent}
+.musee .bulle{font-size:12px;color:#8F8676;margin:0}
+
+/* ---------- C. Marché ---------- */
+.marche .ec{background:#FFF6E6;color:#1C1B2E;font-family:"Work Sans",sans-serif}
+.marche .hud{background:#2B2D6E;color:#fff}
+.marche .hud .prog i{background:#4B4E93}.marche .hud .prog i.ok{background:#FFC24B}
+.marche .photo{position:relative}
+.marche .photo img{height:270px}
+.marche .bandeau{background:#A74916;color:#fff;padding:14px 16px 12px}
+.marche .pays{font:400 12px/1 "Work Sans",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FFD98A}
+.marche .salut{font:400 46px/0.95 "Anton",sans-serif;text-transform:uppercase;margin:6px 0 4px}
+.marche .trad{font-size:15px;margin:0;font-weight:600}
+.marche .credit{color:#6A6680;padding:4px 16px 0}
+.marche .corps{padding:12px 16px 0;flex:1;display:flex;flex-direction:column}
+.marche .habitants{flex-direction:row;gap:8px}
+.marche .hab{flex-direction:column;align-items:flex-start;gap:6px;flex:1;background:#fff;padding:10px;font-size:13px;font-weight:600;line-height:1.2}
+.marche .hab:nth-child(1) .av{background:#1C8C1C}.marche .hab:nth-child(2) .av{background:#2B2D6E}.marche .hab:nth-child(3) .av{background:#A74916}
+.marche .hab .av{color:#fff;border-radius:0}
+.marche .hab small{display:block;font-weight:400;color:#5A5770;font-size:12px}
+.marche .btn{margin:auto 0 18px;background:#FFC24B;color:#1C1B2E;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.marche .q{padding:12px 16px 0;flex:1;display:flex;flex-direction:column;gap:12px}
+.marche .consigne{font:400 26px/1 "Anton",sans-serif;text-wrap:balance;text-transform:uppercase;margin:0}
+.marche .grille4{gap:0}
+.marche .case{background:#2B2D6E;color:#fff;font:400 24px "Anton",sans-serif}
+.marche .tuile{background:#fff;color:#1C1B2E;font:700 18px "Work Sans",sans-serif;border-bottom:3px solid #D9CDB4}
+.marche .tuile.prise{background:#F0E5CF;border-color:#F0E5CF;color:transparent}
+.marche .bulle{font-size:13px;margin:0;font-weight:600;color:#1C8C1C}
+
+/* Ce qui n'appartient qu'à une direction */
+.carnet .seul-musee,.carnet .seul-marche,.musee .seul-carnet,.musee .seul-marche,.marche .seul-carnet,.marche .seul-musee{display:none}
+
+.constat{border-top:1px solid var(--filet);padding-top:32px;max-width:72ch}
+.constat h2{font:600 22px/1.2 "Oswald",sans-serif;color:var(--encre);margin:0 0 8px}
+.constat li{margin:6px 0}
+.credits{font-size:12px;color:var(--atone);margin-top:24px}
+.credits a{color:inherit}
+
+@media (max-width:860px){
+  .direction{grid-template-columns:minmax(0,1fr)}
+  .ecrans{justify-content:center}
+}
+@media (max-width:360px){.tel{width:100%;}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Trois directions pour les activités</h1>
+    <p>Le même moment dans les trois cas : le joueur arrive au Mali, puis trois habitants lui posent ses épreuves. La première est « Quatre regards, un mot ». Seule la direction change : la mise en page, la typographie, la place des couleurs et le traitement des photos.</p>
+    <p class="regle">Règles communes : aucun dégradé, aucun flou, aucune lueur. Des photos réelles et créditées, des aplats et un mouvement qui accompagne une action. Le mot attendu n'est jamais écrit sur les photos.</p>
+  </header>
+
+  <!-- Gabarit commun, recopié trois fois par le script plus bas -->
+  <template id="gabarit">
+    <div class="ecrans">
+      <div>
+        <p class="legende-ecran">1. Arrivée dans le pays</p>
+        <div class="tel"><div class="ec">
+          <div class="hud"><span>✕ Quitter</span><span>Passeport 7 / 55</span></div>
+          <div class="seul-carnet tirage">
+            <img src="../../uafricas_frontend/public/medias-afripulse/sites/ml-falaise-de-bandiagara.jpg" alt="Falaise de Bandiagara, villages dogon au pied de l'escarpement">
+            <div class="credit">Falaise de Bandiagara · Ferdinand Reus · CC BY-SA 2.0</div>
+          </div>
+          <div class="seul-musee photo"><img src="../../uafricas_frontend/public/medias-afripulse/sites/ml-falaise-de-bandiagara.jpg" alt="Falaise de Bandiagara"></div>
+          <div class="seul-musee cartel">
+            <div class="pays">Mali · Pays dogon</div>
+            <div class="salut">I ni ce</div>
+            <p class="trad">« Bonjour »</p>
+            <div class="credit">Falaise de Bandiagara · Ferdinand Reus · CC BY-SA 2.0</div>
+          </div>
+          <div class="seul-marche photo"><img src="../../uafricas_frontend/public/medias-afripulse/sites/ml-falaise-de-bandiagara.jpg" alt="Falaise de Bandiagara"></div>
+          <div class="seul-marche bandeau">
+            <div class="pays">Mali</div>
+            <div class="salut">I ni ce !</div>
+            <p class="trad">Bonjour</p>
+          </div>
+          <div class="seul-marche credit">Falaise de Bandiagara · Ferdinand Reus · CC BY-SA 2.0</div>
+          <div class="corps">
+            <div class="seul-carnet">
+              <svg class="tampon" viewBox="0 0 100 100" aria-label="Tampon Mali, 3 décembre 2026">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#8E2F1A" stroke-width="3"/>
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#8E2F1A" stroke-width="1.2"/>
+                <text x="50" y="47" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="18" fill="#8E2F1A" letter-spacing="2">MALI</text>
+                <text x="50" y="64" text-anchor="middle" font-family="Oswald" font-size="9" fill="#8E2F1A" letter-spacing="1">03 · 12 · 2026</text>
+              </svg>
+              <div class="pays">Mali · étape 7</div>
+              <div class="salut">I ni ce !</div>
+              <p class="trad">« Bonjour »</p>
+            </div>
+            <div class="habitants">
+              <div class="hab"><span class="av">A</span><span>Awa<small>potière à Djenné</small></span></div>
+              <div class="hab"><span class="av">B</span><span>Bakary<small>guide à Bandiagara</small></span></div>
+              <div class="hab"><span class="av">F</span><span>Fatoumata<small>au marché de Mopti</small></span></div>
+            </div>
+            <a class="btn" href="#">Partir à la rencontre</a>
+          </div>
+        </div></div>
+      </div>
+      <div>
+        <p class="legende-ecran">2. Épreuve « Quatre regards, un mot »</p>
+        <div class="tel"><div class="ec">
+          <div class="hud"><span>✕</span><span class="prog"><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i></span><span>240</span></div>
+          <div class="q">
+            <p class="consigne">Qu'ont-ils en commun ?</p>
+            <div class="grille4">
+              <img src="../../uafricas_frontend/public/medias-jeu/sites/ml-mosquee-djenne.jpg" alt="Photo 1">
+              <img src="../../uafricas_frontend/public/medias-jeu/sites/ml-tombouctou-djingareyber.jpg" alt="Photo 2">
+              <img src="../../uafricas_frontend/public/medias-jeu/sites/ne-mosquee-agadez.jpg" alt="Photo 3">
+              <img src="../../uafricas_frontend/public/medias-jeu/sites/tg-koutammakou.jpg" alt="Photo 4">
+            </div>
+            <p class="bulle">Awa : « Mes mains le connaissent bien. »</p>
+            <div class="reponse"><span class="case">B</span><span class="case">A</span><span class="case"></span><span class="case"></span><span class="case"></span></div>
+            <div class="tuiles">
+              <span class="tuile">O</span><span class="tuile prise">B</span><span class="tuile">T</span><span class="tuile">N</span><span class="tuile prise">A</span><span class="tuile">R</span>
+              <span class="tuile">C</span><span class="tuile">E</span><span class="tuile">L</span><span class="tuile">I</span><span class="tuile">S</span><span class="tuile">U</span>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </template>
+
+  <section class="direction carnet" id="carnet">
+    <div class="fiche">
+      <div class="lettre">Direction A</div>
+      <h2>Carnet de route</h2>
+      <p>Un carnet de voyage tenu à la main : des tirages photo posés sur le papier, des tampons, de l'encre. Chaleureux et lisible en plein soleil. C'est la direction la plus proche du passeport et du sac déjà prévus par le Tour d'Afrique.</p>
+      <p><strong>Pour qui :</strong> tous publics, familles, scolaires. La plus facile à étendre au carnet commun.</p>
+      <dl>
+        <dt>Typographie</dt><dd>Young Serif (titres), Source Sans 3 (texte)</dd>
+        <dt>Couleurs</dt><dd><div class="nuancier"><span style="background:#F1EADC"></span><span style="background:#2A251E"></span><span style="background:#A74916"></span><span style="background:#8E2F1A"></span><span style="background:#FFFFFF"></span></div></dd>
+        <dt>Photo</dt><dd>Tirage à bord blanc, légèrement de travers, crédit dessous</dd>
+        <dt>Mouvement</dt><dd>Le tampon frappe, la page tourne</dd>
+        <dt>Risque</dt><dd>Tomber dans le « vieux papier » : pas de texture de papier froissé, pas de taches de café</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="direction musee" id="musee">
+    <div class="fiche">
+      <div class="lettre">Direction B</div>
+      <h2>Musée de nuit</h2>
+      <p>On visite un musée après la fermeture. Fond sombre, objets éclairés, un cartel sous chaque œuvre. Sobre et sérieux : le savoir passe d'abord, et c'est celle qui sert le mieux les Découvertes et la mémoire.</p>
+      <p><strong>Pour qui :</strong> adolescents, adultes, diaspora. Elle prolonge le thème nuit de la Télé.</p>
+      <dl>
+        <dt>Typographie</dt><dd>Instrument Serif (titres), IBM Plex Sans (texte)</dd>
+        <dt>Couleurs</dt><dd><div class="nuancier"><span style="background:#0F0E0C"></span><span style="background:#1A1815"></span><span style="background:#E9E2D4"></span><span style="background:#D9A441"></span><span style="background:#4A4339"></span></div></dd>
+        <dt>Photo</dt><dd>Grande, sans retouche, filet fin, cartel en dessous</dd>
+        <dt>Mouvement</dt><dd>Lent : l'objet s'éclaire, le cartel apparaît</dd>
+        <dt>Risque</dt><dd>Austère pour les plus jeunes ; contraste à tenir sur les textes secondaires</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="direction marche" id="marche">
+    <div class="fiche">
+      <div class="lettre">Direction C</div>
+      <h2>Marché</h2>
+      <p>Des couleurs franches en aplats, des photos serrées bord à bord, de gros titres. Énergique et populaire. Elle reprend les couleurs déjà présentes dans le jeu (chocolat, indigo, or, vert) au lieu de les fondre en dégradés.</p>
+      <p><strong>Pour qui :</strong> jeunes, mobile, parties courtes. Elle sert bien la cuisine et les défis.</p>
+      <dl>
+        <dt>Typographie</dt><dd>Anton (titres), Work Sans (texte)</dd>
+        <dt>Couleurs</dt><dd><div class="nuancier"><span style="background:#FFF6E6"></span><span style="background:#2B2D6E"></span><span style="background:#A74916"></span><span style="background:#FFC24B"></span><span style="background:#1C8C1C"></span></div></dd>
+        <dt>Photo</dt><dd>Recadrée serré, sans marge, sous un bandeau de couleur pleine</dd>
+        <dt>Mouvement</dt><dd>Vif et court : les tuiles se posent, le bandeau glisse</dd>
+        <dt>Risque</dt><dd>Bruyante si on multiplie les couleurs : une couleur dominante par écran</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="constat">
+    <h2>Ce que la planche permet de trancher</h2>
+    <ul>
+      <li>Choisir une direction, ou en mélanger deux (par exemple : la typographie de A avec les aplats de C).</li>
+      <li>Dans les trois cas, le texte posé sur une photo est placé dans un bloc de couleur pleine ou sous la photo, jamais sur un voile dégradé.</li>
+      <li>Une fois la direction choisie, elle est écrite dans <code>DESIGN.md</code> (couleurs, polices, règles, direction photo), puis appliquée aux composants du jeu, lot par lot.</li>
+    </ul>
+    <p class="credits">Photos (Wikimedia Commons) : Falaise de Bandiagara, Ferdinand Reus, CC BY-SA 2.0 · Grande mosquée de Djenné, BluesyPete, CC BY-SA 3.0 · Mosquée Djingareyber, upyernoz, CC BY 2.0 · Grande mosquée d'Agadez, Vincent van Zeijst, CC BY-SA 4.0 · Takienta du Koutammakou, Erik Kristensen, CC BY 2.0. Mot attendu : BANCO (la terre crue). Les habitants sont fictifs.</p>
+  </section>
+</div>
+<script>
+  const g = document.getElementById('gabarit');
+  document.querySelectorAll('.direction').forEach(s => s.appendChild(g.content.cloneNode(true)));
+</script>
+</body>
+</html>

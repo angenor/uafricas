@@ -333,7 +333,7 @@ onMounted(async () => {
       />
     </template>
 
-    <div v-if="!pays" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-if="!pays" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('opportunite.fiche.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -371,7 +371,7 @@ onMounted(async () => {
             v-else-if="pays.image_couverture"
             :src="resoudreUrlImage(pays.image_couverture)"
             :alt="nomAffiche"
-            class="w-full rounded-[10px] object-cover"
+            class="w-full rounded-lg object-cover"
           />
         </div>
       </AfricansAccordeon>
@@ -519,7 +519,7 @@ onMounted(async () => {
               class="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2.5 text-[14px]/[1.4] font-bold transition disabled:opacity-60"
               :class="pays.ma_reaction === 'like'
                 ? 'border-af-vert bg-af-vert text-white'
-                : 'border-af-bordure bg-white text-af-corps hover:border-af-vert'"
+                : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-vert'"
               @click="basculerReaction('like')"
             >
               <font-awesome-icon icon="fa-solid fa-thumbs-up" />
@@ -531,7 +531,7 @@ onMounted(async () => {
               class="flex flex-1 items-center justify-center gap-2 rounded-lg border py-2.5 text-[14px]/[1.4] font-bold transition disabled:opacity-60"
               :class="pays.ma_reaction === 'dislike'
                 ? 'border-af-live bg-af-live text-white'
-                : 'border-af-bordure bg-white text-af-corps hover:border-af-live'"
+                : 'border-af-bordure bg-af-surface text-af-corps hover:border-af-live'"
               @click="basculerReaction('dislike')"
             >
               <font-awesome-icon icon="fa-solid fa-thumbs-down" />

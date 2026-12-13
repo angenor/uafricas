@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: fifanarahana voatahiry an-tranom-boky",
       "avis_suspendu": "Africonnect: filazana naato",
       "demande_retrait": "Africonnect: fangatahana fanesorana",
-      "defaut": "Fampandrenesana"
+      "defaut": "Fampandrenesana",
+      "jeu_ligue": "Résultats de ligue",
+      "jeu_serie": "Séries en danger",
+      "jeu_tournoi": "Matchs de tournoi"
     },
     "africonnect": {
       "nouvelle_correspondance": "Nisy fifanarahana hita ho an'ny iray amin'ireo filazana fikarohanao.",

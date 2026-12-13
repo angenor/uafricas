@@ -1,0 +1,389 @@
+<title>Activités UAfricas — moins lire, plus jouer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : planche de décision — diagnostic, règles « sans texte », avant/après (joute, Pose le pays), Tour d'Afrique immersif en 3 écrans, Afrolang en parcours en 3 écrans, puis l'ordre des lots. */
+:root{
+  --fond:#F5F3EF; --surface:#fff; --encre:#16161D; --corps:#3A3B45; --atone:#7D7D93; --filet:#E4DED4;
+  --chocolat:#A74916; --orange:#FF8746; --or:#FFC24B; --vert:#1C8C1C; --vif:#2fbf4a; --rouge:#D7261E; --indigo:#2B2D6E; --nuit:#14131C;
+  --f-titre:"Bricolage Grotesque","Inter",ui-sans-serif,system-ui,sans-serif;
+  --f-texte:"Inter",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}}
+:root[data-theme="dark"]{--fond:#121216;--surface:#1C1C22;--encre:#F3F1EC;--corps:#CFCDD6;--atone:#9A98AC;--filet:#2E2D36;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--corps);font:15px/1.55 var(--f-texte);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1120px;margin:0 auto;padding-block:36px 72px;display:flex;flex-direction:column;gap:64px}
+h1,h2,h3{font-family:var(--f-titre);color:var(--encre);margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800}
+h3{font-size:18px;font-weight:800}
+p{margin:0;max-width:70ch}
+.sur{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chocolat)}
+section{display:flex;flex-direction:column;gap:22px}
+.tete{display:flex;flex-direction:column;gap:8px}
+.legende{font-size:13.5px;color:var(--atone)}
+.reco{border-left:4px solid var(--orange);background:var(--surface);padding:14px 16px;border-radius:0 10px 10px 0;color:var(--encre);font-size:14.5px}
+
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.carte-txt{background:var(--surface);border:1px solid var(--filet);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.carte-txt b{font-family:var(--f-titre);color:var(--encre);font-size:16.5px}
+.carte-txt span{font-size:13.5px}
+.chiffre{font:800 34px/1 var(--f-titre);color:var(--chocolat)}
+
+/* Règles sans texte */
+.regles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.regle{background:var(--surface);border:1px solid var(--filet);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.regle i{font-style:normal;font-size:26px}
+.regle b{color:var(--encre);font-size:14.5px}
+.regle span{font-size:13px}
+
+/* Avant / après */
+.ap{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+.avant{background:var(--surface);border:1px solid var(--filet);border-radius:14px;padding:16px;font-size:12.5px;color:var(--atone);display:flex;flex-direction:column;gap:8px;position:relative}
+.avant::after{content:"Aujourd'hui";position:absolute;top:-10px;left:12px;background:var(--atone);color:#fff;font:700 11px var(--f-texte);padding:2px 8px;border-radius:99px}
+.avant .ligne{height:8px;border-radius:9px;background:var(--filet)}
+.apres{position:relative}
+.apres::after{content:"Proposé";position:absolute;top:-10px;left:12px;background:var(--orange);color:#1a0d04;font:800 11px var(--f-texte);padding:2px 8px;border-radius:99px;z-index:3}
+
+/* Joute VS */
+.joute{border-radius:20px;overflow:hidden;background:var(--nuit);color:#fff;display:flex;flex-direction:column}
+.joute .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 18px 16px;background:linear-gradient(90deg,rgba(167,73,22,.85),rgba(20,19,28,.6) 45%,rgba(20,19,28,.6) 55%,rgba(28,140,28,.85))}
+.peuple{display:flex;flex-direction:column;align-items:center;gap:6px}
+.embleme{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:28px;border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.peuple b{font:800 18px var(--f-titre)}
+.score{font:800 44px/1 var(--f-titre);text-align:center}
+.score small{display:block;font:600 11px var(--f-texte);opacity:.7;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.defi{margin:0 16px;background:#fff;color:var(--encre);border-radius:16px;padding:12px 14px;font:700 15px/1.35 var(--f-titre);position:relative}
+.defi::after{content:"";position:absolute;left:28px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.repliques{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 16px 8px}
+.rep{border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.35;display:flex;flex-direction:column;gap:8px}
+.rep.a{background:rgba(167,73,22,.35);border:2px solid rgba(255,135,70,.6)}
+.rep.b{background:rgba(28,140,28,.3);border:2px solid rgba(47,191,74,.6)}
+.rep .vote{align-self:flex-start;border:0;border-radius:99px;padding:5px 12px;font:800 12px var(--f-titre);background:#fff;color:var(--encre);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.camps{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px 18px}
+.camp{border:0;border-radius:14px;padding:12px;font:800 15px var(--f-titre);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.camp.a{background:var(--chocolat)}.camp.b{background:var(--vert)}
+.aide{align-self:flex-end;margin:0 16px 12px;font-size:12px;opacity:.7}
+
+/* Écran de jeu plein écran (Pose le pays) */
+.ecran{border-radius:20px;overflow:hidden;background:var(--surface);border:1px solid var(--filet);display:flex;flex-direction:column}
+.hud{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--filet)}
+.hud .x{font-size:18px;color:var(--atone)}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:7px;border-radius:9px;background:var(--filet)}
+.segs i.ok{background:var(--vif)}.segs i.ko{background:var(--rouge)}.segs i.cur{background:var(--chocolat)}
+.hud .pill{font:800 12px var(--f-titre);background:var(--fond);border-radius:99px;padding:3px 9px;color:var(--encre)}
+.consigne{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.consigne img{width:48px}
+.bulle{background:var(--fond);border-radius:14px;padding:8px 12px;font:800 17px var(--f-titre);color:var(--encre)}
+.carte-zone{background:linear-gradient(#eef6ff,#e6eef8);margin:0 14px;border-radius:14px;aspect-ratio:16/10;position:relative;overflow:hidden}
+.carte-zone svg{position:absolute;inset:0;width:100%;height:100%}
+.barre-bas{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.chrono{width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--chocolat) .7turn,var(--filet) 0);display:grid;place-items:center}
+.chrono span{width:32px;height:32px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:800 12px var(--f-titre);color:var(--encre)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;font:800 14px var(--f-titre);padding:11px 20px;background:var(--orange);color:#1a0d04;box-shadow:0 4px 0 #b4561f}
+.btn.vert{background:var(--vif);color:#062b0f;box-shadow:0 4px 0 #157a28}
+.btn.gris{background:var(--filet);color:var(--atone);box-shadow:0 4px 0 #cfc8bc}
+
+/* Trois écrans côte à côte */
+.ecrans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ecrans figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ecrans figcaption{font-size:13px;color:var(--atone)}
+.ecrans figcaption b{color:var(--encre)}
+.tel{border-radius:24px;overflow:hidden;aspect-ratio:9/16;position:relative;background:var(--nuit);color:#fff;border:6px solid #0c0c12;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+
+/* Tour : carte du monde */
+.monde{position:absolute;inset:0;background:radial-gradient(circle at 40% 55%,#1f3b2a,#0d1a14 70%)}
+.monde svg{position:absolute;inset:0;width:100%;height:100%}
+.monde .hud-t{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:6px}
+.monde .hud-t span{background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border-radius:99px;padding:4px 9px;font:800 11px var(--f-titre)}
+.sac{position:absolute;bottom:12px;left:10px;right:10px;display:flex;gap:6px;justify-content:center}
+.sac i{font-style:normal;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:17px;border:1px solid rgba(255,255,255,.2)}
+.sac i.vide{opacity:.35}
+.pion{position:absolute;width:44px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4))}
+.bulle-t{position:absolute;background:#fff;color:var(--encre);border-radius:12px;padding:6px 10px;font:800 12px var(--f-titre);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+/* Tour : arrivée */
+.arrivee{position:absolute;inset:0}
+.arrivee img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arrivee::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 10%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.arrivee .haut{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:1}
+.tampon{border:3px dashed var(--or);color:var(--or);border-radius:50%;width:64px;height:64px;display:grid;place-items:center;font:800 10px/1.1 var(--f-titre);text-align:center;transform:rotate(-12deg)}
+.arrivee .bas{position:absolute;bottom:14px;left:14px;right:14px;z-index:1;display:flex;flex-direction:column;gap:8px}
+.arrivee .bas b{font:800 26px/1 var(--f-titre)}
+.arrivee .bas em{font-style:normal;font:700 15px var(--f-titre);color:var(--or)}
+.pastilles{display:flex;gap:5px}
+.pastilles i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:15px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4)}
+/* Tour : rencontre */
+.rencontre{position:absolute;inset:0;display:flex;flex-direction:column}
+.rencontre .photo{height:46%;position:relative}
+.rencontre .photo img{width:100%;height:100%;object-fit:cover}
+.perso{position:absolute;left:12px;bottom:-26px;width:64px;height:64px;border-radius:50%;border:4px solid #fff;background:#f4d7b8;display:grid;place-items:center;font-size:30px;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.rencontre .q{margin:34px 12px 10px;background:#fff;color:var(--encre);border-radius:14px;padding:10px 12px;font:800 14.5px/1.3 var(--f-titre);position:relative}
+.rencontre .q::before{content:"";position:absolute;left:26px;top:-8px;border:8px solid transparent;border-bottom-color:#fff;border-top:0}
+.rencontre .rep{margin:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rencontre .rep button{border:0;border-radius:12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);color:#fff;padding:10px 6px;font:700 13px var(--f-titre);display:flex;flex-direction:column;align-items:center;gap:4px}
+.rencontre .rep button img{width:46px;height:34px;object-fit:cover;border-radius:6px}
+
+/* Afrolang */
+.al{background:#fff;color:var(--encre)}
+.al .top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font:800 12px var(--f-titre)}
+.al .top span{display:flex;gap:4px;align-items:center}
+.chemin{position:absolute;inset:44px 0 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:6px}
+.unite{width:88%;border-radius:14px;padding:10px 12px;color:#fff;font:800 13px var(--f-titre);display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.noeud{width:58px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.2);border:0;position:relative}
+.noeud.fait{background:var(--or)}
+.noeud.cur{background:var(--vif);color:#fff;outline:6px solid rgba(47,191,74,.25)}
+.noeud.lock{background:#e7e3dc;color:#b5ad9f}
+.noeud .go{position:absolute;top:-30px;background:#fff;color:var(--vert);border:2px solid #e7e3dc;border-radius:10px;padding:3px 8px;font:800 11px var(--f-titre);white-space:nowrap}
+.ex{position:absolute;inset:0;display:flex;flex-direction:column;padding:12px}
+.ex .prog{height:12px;border-radius:9px;background:#eee;overflow:hidden;margin-bottom:12px}
+.ex .prog i{display:block;height:100%;width:55%;background:var(--vif);border-radius:9px}
+.ex .consigne-al{font:800 17px/1.2 var(--f-titre);margin-bottom:10px}
+.ex .ecoute{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.ex .ecoute img{width:56px}
+.ex .ecoute .hp{background:#e7f6ff;border:2px solid #b9e3fb;border-radius:14px;padding:8px 12px;font:800 15px var(--f-titre);color:#0b6aa2}
+.ligne-rep{min-height:46px;border-bottom:2px solid #eee;border-top:2px solid #eee;display:flex;gap:6px;align-items:center;padding:6px 0;flex-wrap:wrap;margin-bottom:14px}
+.tuile{border:2px solid #e5e5e5;border-radius:12px;padding:7px 11px;font:700 14px var(--f-texte);background:#fff;box-shadow:0 3px 0 #e5e5e5;color:var(--encre)}
+.tuile.prise{background:#eee;color:#eee;box-shadow:none}
+.tuiles{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.ex .valider{margin-top:auto;border:0;border-radius:14px;padding:13px;font:800 15px var(--f-titre);background:var(--vif);color:#fff;box-shadow:0 4px 0 #157a28}
+.fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:linear-gradient(#fff,#fff7ee)}
+.fin img{width:110px}
+.fin b{font:800 24px var(--f-titre);color:var(--chocolat)}
+.fin .stats-f{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%}
+.fin .stats-f div{border:2px solid;border-radius:12px;padding:6px 4px;text-align:center;font:800 16px var(--f-titre)}
+.fin .stats-f small{display:block;font:700 9.5px var(--f-texte);text-transform:uppercase;letter-spacing:.04em}
+
+.lots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lot{background:var(--surface);border:1px solid var(--filet);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.lot b{font:800 17px var(--f-titre);color:var(--encre)}
+.lot .tag{align-self:flex-start;font:800 11px var(--f-texte);padding:3px 9px;border-radius:99px;background:#FFE7D6;color:var(--chocolat)}
+.lot ul{margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+
+@media (max-width:860px){
+  .trois,.regles,.ap,.ecrans,.lots{grid-template-columns:1fr}
+  .tel{max-width:320px;margin:0 auto}
+}
+</style>
+
+<main class="page">
+  <header class="tete">
+    <p class="sur">Activités · proposition 3</p>
+    <h1>Moins lire, plus jouer</h1>
+    <p>Un joueur lit rarement plus d'une ligne avant de toucher l'écran. Aujourd'hui, la plupart des écrans expliquent le jeu au lieu de le montrer. Voici une règle pour tout le module, deux exemples refaits, puis deux grands chantiers : le Tour d'Afrique en voyage, et Afrolang en parcours de langue.</p>
+  </header>
+
+  <section>
+    <div class="tete"><p class="sur">Constat</p><h2>Ce que montrent vos captures</h2></div>
+    <div class="trois">
+      <div class="carte-txt"><span class="chiffre">≈ 120 mots</span><b>avant le premier geste</b><span>Sur une joute : la présentation, les règles du ton, la consigne, puis le formulaire. Le défi lui-même arrive en troisième écran.</span></div>
+      <div class="carte-txt"><span class="chiffre">3 zones</span><b>pour une seule action</b><span>Dans Pose le pays, la question est en haut, le griot sous la carte, la liste et « Valider » encore dessous : on fait défiler pendant que le chrono tourne.</span></div>
+      <div class="carte-txt"><span class="chiffre">0</span><b>moment de surprise</b><span>Une étape du Tour est une série de questions comme les autres : on ne sent ni le voyage, ni le pays où l'on arrive.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">1 · Une règle pour tout le module</p>
+      <h2>Montrer, pas dire</h2>
+    </div>
+    <div class="regles">
+      <div class="regle"><i>✋</i><b>Une phrase par écran</b><span>La consigne tient sur une ligne. Tout le reste se voit : couleurs, icônes, animations.</span></div>
+      <div class="regle"><i>🎓</i><b>On apprend en jouant</b><span>La première fois, le griot pointe l'élément à toucher. Pas de bloc « Comment ça marche ».</span></div>
+      <div class="regle"><i>❔</i><b>Les règles derrière un « ? »</b><span>Les règles détaillées s'ouvrent à la demande, en 3 pictos, jamais en paragraphe.</span></div>
+      <div class="regle"><i>🔊</i><b>Le retour se sent</b><span>Juste ou faux : couleur, son, vibration, griot qui réagit. Le texte d'explication vient après, en option.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">2 · Deux écrans refaits</p>
+      <h2>La joute : un face-à-face, pas un formulaire</h2>
+      <p class="legende">Les deux peuples s'affrontent comme deux équipes. Le défi est une bulle. On choisit son camp avec deux gros boutons à ses couleurs. Les règles du ton passent derrière le « ? ».</p>
+    </div>
+    <div class="ap">
+      <div class="avant">
+        <b style="color:var(--encre);font-size:14px">Sérères 0 – 0 Peuls</b>
+        <div class="ligne" style="width:70%"></div>
+        <span>▸ Les règles du ton (4 paragraphes)</span>
+        <div class="ligne"></div><div class="ligne" style="width:85%"></div><div class="ligne" style="width:60%"></div>
+        <span>Manche 1 · Complétez : « La chèvre broute… »</span>
+        <div class="ligne"></div><div class="ligne" style="width:75%"></div>
+        <span>Votre camp, pour toute la joute : ◯ Sérères ◯ Peuls</span>
+        <span>[ Votre réplique (280 caractères au plus) ]</span>
+        <span>Audio de 30 s (facultatif) · Choisir un fichier</span>
+      </div>
+      <div class="apres">
+        <div class="joute">
+          <div class="vs">
+            <div class="peuple"><span class="embleme" style="background:var(--chocolat)">🐐</span><b>Sérères</b></div>
+            <div class="score">0 – 0<small>manche 1 · 11 h</small></div>
+            <div class="peuple"><span class="embleme" style="background:var(--vert)">🐄</span><b>Peuls</b></div>
+          </div>
+          <p class="aide">❔ Règles du ton</p>
+          <div class="defi">« La chèvre broute là où elle est attachée… »</div>
+          <div class="repliques">
+            <div class="rep a">« …et le Peul broute partout où il passe ! »<button class="vote">❤ La meilleure</button></div>
+            <div class="rep b">« …mais le Sérère attache même sa chèvre au baobab. »<button class="vote">❤ La meilleure</button></div>
+          </div>
+          <div class="camps"><button class="camp a">Je suis Sérère</button><button class="camp b">Je suis Peul</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tete" style="margin-top:12px">
+      <h2>Pose le pays : tout l'écran pour la carte</h2>
+      <p class="legende">Même gabarit plein écran que les quiz : la question en une bulle du griot, la carte au centre, le chrono et « Valider » en bas, sans défilement. La liste des pays reste accessible au clavier, derrière un bouton.</p>
+    </div>
+    <div class="ap">
+      <div class="avant">
+        <span>Question 1 sur 10 · 6,3 s · ✓ 0</span>
+        <b style="color:var(--encre);font-size:14px">Où se trouve ce pays : Gambie ? Désignez-le sur la carte.</b>
+        <div style="height:120px;border-radius:10px;background:var(--filet)"></div>
+        <span>[griot] Afrique de l'Ouest, par le nom : à vous de jouer !</span>
+        <span>Ou choisissez dans la liste [ Sélectionnez un pays ▾ ]</span>
+        <span>[ Valider ] · Abandonner la série</span>
+      </div>
+      <div class="apres">
+        <div class="ecran">
+          <div class="hud"><span class="x">✕</span><div class="segs"><i class="ok"></i><i class="ok"></i><i class="ko"></i><i class="cur"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="pill">🔥 2</span><span class="pill">⭐ 40</span></div>
+          <div class="consigne"><img src="medias/griot/accueil.svg" alt=""><span class="bulle">Où est la <span style="color:var(--chocolat)">Gambie</span> ?</span></div>
+          <div class="carte-zone">
+            <svg viewBox="0 0 400 250" aria-hidden="true">
+              <path d="M60 70 L150 50 L230 60 L300 40 L360 80 L350 150 L300 200 L220 215 L150 190 L95 165 L55 120 Z" fill="#f3dcc6" stroke="#fff" stroke-width="3"/>
+              <path d="M95 100 L150 95 L160 140 L100 150 Z" fill="#f3dcc6" stroke="#fff" stroke-width="3"/>
+              <path d="M150 95 L230 90 L235 150 L160 140 Z" fill="#f3dcc6" stroke="#fff" stroke-width="3"/>
+              <path d="M78 118 L118 116 L118 122 L80 124 Z" fill="var(--orange)" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="barre-bas"><div class="chrono"><span>21</span></div><span class="legende">⌨ Liste des pays</span><button class="btn">✓ Valider</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">3 · Le Tour d'Afrique en voyage</p>
+      <h2>On voyage, et les questions viennent à nous</h2>
+      <p class="legende">Le Tour devient un monde : un pion qui se déplace de pays en pays, une arrivée en grand sur une photo du pays avec son ambiance sonore, puis des « rencontres » — un habitant pose la question, pas un formulaire. Chaque pays réussi tamponne le passeport et remplit le sac de souvenirs.</p>
+    </div>
+    <div class="ecrans">
+      <figure>
+        <div class="tel">
+          <div class="monde">
+            <svg viewBox="0 0 270 480" aria-hidden="true">
+              <path d="M40 120 L120 95 L190 100 L230 140 L225 210 L200 260 L210 330 L180 400 L140 430 L115 380 L100 300 L70 260 L35 200 Z" fill="#2f5a3f" stroke="#3f7a55" stroke-width="2"/>
+              <path d="M40 150 L85 140 L95 190 L50 200 Z" fill="#e8a06b" stroke="#ffd2a8" stroke-width="2"/>
+              <path d="M85 140 L130 135 L135 185 L95 190 Z" fill="#8ac26b" stroke="#c9f0b0" stroke-width="2"/>
+              <path d="M95 190 L135 185 L140 230 L100 232 Z" fill="#8ac26b" stroke="#c9f0b0" stroke-width="2" opacity=".85"/>
+              <path d="M62 172 Q 90 150 112 160" stroke="#FFC24B" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+              <circle cx="62" cy="172" r="5" fill="#FFC24B"/>
+            </svg>
+            <div class="hud-t"><span>🛂 12 / 55</span><span>⭐ 31</span><span>🔊</span></div>
+            <img class="pion" src="medias/griot/accueil.svg" alt="" style="left:84px;top:118px">
+            <span class="bulle-t" style="left:118px;top:150px">Mali →</span>
+            <div class="sac"><i>🥁</i><i>🍲</i><i>🧵</i><i class="vide">?</i><i class="vide">?</i></div>
+          </div>
+        </div>
+        <figcaption><b>La carte du voyage.</b> Les voisins ouverts brillent. Toucher un pays lance le trajet en pointillés (2 s, bruit de route) : on se déplace, on ne « choisit pas une étape ».</figcaption>
+      </figure>
+      <figure>
+        <div class="tel">
+          <div class="arrivee">
+            <img class="fond" src="medias/sites/ml-mosquee-djenne.jpg" alt="">
+            <div class="haut"><span class="pill" style="background:rgba(0,0,0,.45);border-radius:99px;padding:4px 9px;font:800 11px var(--f-titre)">🔊 marché de Djenné</span><span class="tampon">MALI<br>3 DÉC.</span></div>
+            <div class="bas">
+              <em>« I ni ce ! » — Bonjour, en bambara</em>
+              <b>Mali</b>
+              <div class="pastilles"><i>👩🏾‍🌾</i><i>🧑🏿‍🎨</i><i>👳🏿</i></div>
+              <button class="btn" style="align-self:flex-start">Partir à la rencontre</button>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>L'arrivée.</b> Photo du pays en plein écran, son d'ambiance, salut dans une langue locale. Trois habitants à rencontrer : ce sont les épreuves de l'étape.</figcaption>
+      </figure>
+      <figure>
+        <div class="tel">
+          <div class="rencontre">
+            <div class="photo"><img src="medias/sites/ml-tombouctou-djingareyber.jpg" alt=""><span class="perso">👳🏿</span></div>
+            <div class="q">« Voyageur, dans quelle ville se dresse cette mosquée de terre ? »</div>
+            <div class="rep">
+              <button>Tombouctou</button><button>Gao</button><button>Ségou</button><button>Kayes</button>
+            </div>
+            <div class="sac" style="bottom:12px"><i>🥁</i><i>🍲</i><i>🧵</i><i class="vide">?</i><i class="vide">?</i></div>
+          </div>
+        </div>
+        <figcaption><b>Une rencontre.</b> L'habitant pose la question sur une photo du pays. Bonne réponse : il vous offre un souvenir pour le sac. Trois rencontres réussies, et le passeport est tamponné.</figcaption>
+      </figure>
+    </div>
+    <p class="reco"><b>Ce qui existe déjà :</b> les étapes, les étoiles, les pays voisins, 38 photos de pays, des sons d'ambiance et le griot. <b>Ce qu'il faut ajouter :</b> un « décor » par pays (photo, son, salut local, 3 habitants dessinés), l'animation de trajet et le sac de souvenirs. Les règles du jeu et le score ne changent pas.</p>
+  </section>
+
+  <section>
+    <div class="tete">
+      <p class="sur">4 · Afrolang en parcours de langue</p>
+      <h2>Apprendre une langue, leçon après leçon</h2>
+      <p class="legende">Le principe de Duolingo, appliqué aux langues d'Afrique : on choisit une langue (wolof, swahili, yoruba, lingala, haoussa…), on suit un chemin d'unités (Salutations, Famille, Au marché, Nombres…), chaque leçon dure 3 minutes et mélange écouter, associer, remettre dans l'ordre. Le griot est le professeur.</p>
+    </div>
+    <div class="ecrans">
+      <figure>
+        <div class="tel al">
+          <div class="top"><span>🇸🇳 Wolof</span><span>🔥 6</span><span>💎 120</span></div>
+          <div class="chemin">
+            <div class="unite" style="background:var(--vert)"><span>Unité 1 · Salutations</span><span>📖</span></div>
+            <button class="noeud fait">⭐</button>
+            <button class="noeud fait" style="margin-left:70px">⭐</button>
+            <button class="noeud cur" style="margin-left:20px"><span class="go">COMMENCER</span>🗣️</button>
+            <button class="noeud lock" style="margin-right:60px">🔒</button>
+            <div class="unite" style="background:var(--chocolat)"><span>Unité 2 · Au marché</span><span>📖</span></div>
+            <button class="noeud lock">🔒</button>
+          </div>
+        </div>
+        <figcaption><b>Le chemin.</b> Une langue, des unités, des leçons en cercles. Série du jour et gemmes en haut : on revient chaque jour.</figcaption>
+      </figure>
+      <figure>
+        <div class="tel al">
+          <div class="ex">
+            <div class="prog"><i></i></div>
+            <p class="consigne-al">Écrivez en français</p>
+            <div class="ecoute"><img src="medias/griot/accueil.svg" alt=""><span class="hp">🔊 Na nga def ?</span></div>
+            <div class="ligne-rep"><span class="tuile">Comment</span><span class="tuile">vas</span></div>
+            <div class="tuiles"><span class="tuile prise">Comment</span><span class="tuile">tu</span><span class="tuile">merci</span><span class="tuile prise">vas</span><span class="tuile">bien</span><span class="tuile">-</span></div>
+            <button class="valider">Valider</button>
+          </div>
+        </div>
+        <figcaption><b>Un exercice.</b> Le griot prononce la phrase (enregistrement réel), on touche des tuiles. Cinq types : écouter, associer image et mot, remettre en ordre, compléter, répéter à voix haute.</figcaption>
+      </figure>
+      <figure>
+        <div class="tel al">
+          <div class="fin">
+            <img src="medias/griot/bravo.svg" alt="">
+            <b>Leçon terminée !</b>
+            <div class="stats-f">
+              <div style="border-color:var(--or);color:#b37f00">+15<small>points</small></div>
+              <div style="border-color:var(--vif);color:var(--vert)">90 %<small>justes</small></div>
+              <div style="border-color:var(--orange);color:var(--chocolat)">🔥 7<small>jours</small></div>
+            </div>
+            <button class="btn vert" style="width:100%;justify-content:center">Continuer</button>
+          </div>
+        </div>
+        <figcaption><b>La fin de leçon.</b> Trois chiffres, une célébration, et les erreurs reviennent dans la prochaine leçon pour être revues.</figcaption>
+      </figure>
+    </div>
+    <p class="reco"><b>Ce qui manque aujourd'hui :</b> Afrolang n'a que 66 épreuves de culture générale (« Quelle langue entendez-vous ? »), pas de cours ni de vocabulaire. Il faut un contenu nouveau : langues, unités, leçons, mots avec traduction, image et <b>enregistrement audio</b>. Les sons peuvent venir d'enregistrements libres (Lingua Libre, sous licence CC BY-SA, à vérifier langue par langue) et des salles Afrolang, où des locuteurs pourraient enregistrer leurs mots.</p>
+  </section>
+
+  <section>
+    <div class="tete"><p class="sur">5 · Ordre proposé</p><h2>Trois lots, du plus rapide au plus profond</h2></div>
+    <div class="lots">
+      <div class="lot"><span class="tag">Lot A · quelques jours</span><b>Moins lire, partout</b><ul><li>Pose le pays en plein écran</li><li>La joute en face-à-face</li><li>Règles derrière « ? », une phrase par écran</li><li>Premier passage guidé par le griot</li></ul></div>
+      <div class="lot"><span class="tag">Lot B · une spec</span><b>Le Tour en voyage</b><ul><li>Décor par pays (photo, son, salut, habitants)</li><li>Trajet animé et passeport tamponné</li><li>Rencontres et sac de souvenirs</li><li>Aucune règle de score modifiée</li></ul></div>
+      <div class="lot"><span class="tag">Lot C · une spec + du contenu</span><b>Afrolang en parcours</b><ul><li>Modèle langue → unité → leçon → mots</li><li>5 types d'exercices, revue des erreurs</li><li>Audio libre et contributions des locuteurs</li><li>Commencer par 1 langue et 3 unités</li></ul></div>
+    </div>
+    <p class="reco"><b>Ma recommandation :</b> le lot A tout de suite, ici. Puis le Tour (lot B) en spec, parce qu'il réutilise tout l'existant. Afrolang (lot C) en dernier : c'est le plus fort pour faire revenir les joueurs, mais il dépend d'un contenu à produire (mots, traductions, enregistrements) et d'une langue de départ à choisir avec vous.</p>
+  </section>
+</main>

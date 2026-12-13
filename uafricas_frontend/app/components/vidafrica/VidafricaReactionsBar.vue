@@ -49,10 +49,10 @@ const onPartage = () => {
       <button
         type="button"
         :disabled="!peutInteragir || reactionEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border transition disabled:opacity-60"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition disabled:opacity-60"
         :class="maReaction === 'like'
           ? 'bg-custom-green text-white border-custom-green'
-          : 'border-gray-200 text-gray-600 hover:border-custom-green hover:text-custom-green'"
+          : 'border-af-bordure text-af-corps hover:border-custom-green hover:text-custom-green'"
         @click="reagir('like')"
       >
         <font-awesome-icon icon="thumbs-up" />
@@ -64,10 +64,10 @@ const onPartage = () => {
       <button
         type="button"
         :disabled="!peutInteragir || reactionEnCours"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border transition disabled:opacity-60"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border transition disabled:opacity-60"
         :class="maReaction === 'dislike'
-          ? 'bg-gray-700 text-white border-gray-700'
-          : 'border-gray-200 text-gray-600 hover:border-gray-400 hover:text-gray-800'"
+          ? 'bg-af-encre text-white border-af-encre'
+          : 'border-af-bordure text-af-corps hover:border-af-atone hover:text-af-encre'"
         @click="reagir('dislike')"
       >
         <font-awesome-icon icon="thumbs-down" />
@@ -79,7 +79,7 @@ const onPartage = () => {
       <button
         type="button"
         :disabled="!peutInteragir"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-xl border border-gray-200 text-gray-600 hover:border-custom-chocolat hover:text-custom-chocolat transition disabled:opacity-60"
+        class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border border-af-bordure text-af-corps hover:border-custom-chocolat hover:text-custom-chocolat transition disabled:opacity-60"
         @click="showPartage = true"
       >
         <font-awesome-icon icon="share-nodes" />
@@ -88,7 +88,7 @@ const onPartage = () => {
       </button>
     </div>
 
-    <i18n-t scope="global" v-if="!peutInteragir" keypath="vidafrica.reactions.connexion_requise" tag="p" class="mt-2 text-xs text-gray-400">
+    <i18n-t scope="global" v-if="!peutInteragir" keypath="vidafrica.reactions.connexion_requise" tag="p" class="mt-2 text-xs text-af-atone">
       <template #lien>
         <NuxtLink to="/login" class="text-custom-chocolat hover:underline">{{ $t('vidafrica.reactions.connectez_vous') }}</NuxtLink>
       </template>

@@ -2,15 +2,15 @@
   <Transition name="modal-fade">
     <div
       v-if="open"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
       @click.self="$emit('close')"
     >
       <div
-        class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white shadow-2xl rounded-3xl overflow-hidden"
+        class="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-af-surface shadow-md rounded-lg overflow-hidden"
         @click.stop
       >
         <!-- En-tête -->
-        <div class="relative shrink-0 bg-linear-to-r from-af-chocolat to-af-chocolat/80 px-6 py-6 text-white">
+        <div class="relative shrink-0 px-6 py-6 text-white bg-af-chocolat">
           <button
             type="button"
             class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors"
@@ -21,7 +21,7 @@
           </button>
 
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center shrink-0">
+            <div class="w-12 h-12 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
               <font-awesome-icon :icon="['fas', 'tv']" class="w-6 h-6" />
             </div>
             <div>
@@ -48,9 +48,9 @@
               <div
                 v-for="item in fonctionnalites"
                 :key="item.titre"
-                class="flex gap-3 rounded-2xl border border-af-bordure bg-af-fond/60 p-4"
+                class="flex gap-3 rounded-lg border border-af-bordure bg-af-fond/60 p-4"
               >
-                <div class="w-10 h-10 rounded-xl bg-af-vert/10 text-af-vert flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-af-vert/10 text-af-vert flex items-center justify-center shrink-0">
                   <font-awesome-icon :icon="['fas', item.icone]" class="w-5 h-5" />
                 </div>
                 <div class="min-w-0">
@@ -79,7 +79,7 @@
           </div>
 
           <!-- Notre objectif -->
-          <div class="rounded-2xl bg-af-vert/5 border border-af-vert/15 p-5">
+          <div class="rounded-lg bg-af-vert/5 border border-af-vert/15 p-5">
             <h3 class="flex items-center gap-2 text-sm font-bold text-af-vert mb-2">
               <font-awesome-icon :icon="['fas', 'seedling']" class="w-4 h-4" />
               {{ t('media.presentation.objectif') }}

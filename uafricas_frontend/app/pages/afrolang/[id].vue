@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50">
+  <div class="min-h-screen flex items-center justify-center bg-af-fond">
     <div class="text-center">
-      <div class="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto mb-4" />
-      <p class="text-gray-500">{{ $t('afrolang.redirection.ouverture_livestream') }}</p>
+      <div class="animate-spin rounded-full h-12 w-12 border-4 border-af-indigo border-t-transparent mx-auto mb-4" />
+      <p class="text-af-atone">{{ $t('afrolang.redirection.ouverture_livestream') }}</p>
     </div>
   </div>
 </template>

@@ -3,6 +3,13 @@ import type { MembreLightAPI } from '~/composables/useAmis'
 import { useUserStore } from '~/stores/user'
 
 /**
+ * `sansDock` : seuls les services restent (appel entrant, salle d'appel,
+ * invitation à un duel) ; la barre ancrée n'est pas rendue. Le gabarit de jeu
+ * s'en sert, le dock recouvrant sa zone d'action en bas d'écran.
+ */
+defineProps<{ sansDock?: boolean }>()
+
+/**
  * Messagerie ancrée, sur le modèle de LinkedIn.
  *
  * Trois traits la définissent, et c'est ce qui la sépare de la fenêtre
@@ -110,7 +117,8 @@ const retourListe = () => {
          dépliée elle grandit vers le haut. C'est ce qui donne l'impression de
          dépliement plutôt que d'ouverture d'une fenêtre. -->
     <section
-      class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-[10px] border border-b-0 border-af-bordure bg-white font-af shadow-2xl transition-[height] duration-200"
+      v-if="!sansDock"
+      class="fixed right-6 z-50 flex w-[22rem] flex-col overflow-hidden rounded-t-lg border border-b-0 border-af-bordure bg-af-surface font-af shadow-md transition-[height] duration-200"
       :class="[lectureMediaActive ? 'bottom-24' : 'bottom-0', ouvert ? 'h-[32rem] max-h-[calc(100svh-6rem)]' : 'h-14']"
       :aria-label="t('social.messagerie.titre')"
     >

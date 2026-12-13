@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: correspondências arquivadas",
       "avis_suspendu": "Africonnect: avisos suspensos",
       "demande_retrait": "Africonnect: pedidos de remoção",
-      "defaut": "Notificação"
+      "defaut": "Notificação",
+      "jeu_ligue": "Resultados da liga",
+      "jeu_serie": "Sequências em risco",
+      "jeu_tournoi": "Jogos do torneio"
     },
     "africonnect": {
       "nouvelle_correspondance": "Foi encontrada uma correspondência para um dos seus avisos de procura.",

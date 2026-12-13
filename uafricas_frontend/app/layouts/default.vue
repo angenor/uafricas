@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col">
+  <div class="min-h-screen flex flex-col bg-af-fond font-af text-af-encre antialiased">
     <LayoutBoutonLateralGauche />
     <LayoutNavBar />
     <main class="flex-grow">

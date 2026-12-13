@@ -10,7 +10,7 @@
     </div>
 
     <div class="flex w-full items-center justify-center px-6 py-12 lg:w-[580px] lg:shrink-0">
-      <div class="w-full max-w-md overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+      <div class="w-full max-w-md overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
         <!-- Filet de marque de 17 px, puis en-tête BLANC : c'est l'idiome de
              `Modale`, et il est ici une nécessité. Le logo est chocolat et vert
              sur transparent : il n'existe aucune variante claire, et posé sur

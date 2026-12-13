@@ -24,7 +24,12 @@ percent-encoding = "2"
 bcrypt = "0.16"
 jsonwebtoken = "9"
 sha2 = "0.10"
+# Coffre familial (migration 59) : AES-256-GCM. `ring` et `base64` étaient
+# déjà tirés par jsonwebtoken, aucune bibliothèque nouvelle.
+ring = "0.17"
+base64 = "0.22"
 rand = "0.8"
+unicode-normalization = "0.1"
 lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder"] }
 livekit-api = "0.4"
 livekit-protocol = "0.7"

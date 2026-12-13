@@ -13,7 +13,7 @@
           v-if="salle.image_couverture_url"
           :src="salle.image_couverture_url"
           alt=""
-          class="size-full object-cover transition duration-300 group-hover:scale-105"
+          class="size-full object-cover transition duration-300"
         />
 
         <!-- Pastille de direct : rouge, clignotante, en haut à gauche comme sur
@@ -21,7 +21,7 @@
              ouvertes dans la salle : la liste des salles ne porte pas de
              décompte de spectateurs, et en afficher un serait inventé. -->
         <span class="absolute top-3 left-3 flex items-center gap-2 rounded bg-af-live px-2 py-1 text-[12px]/[1.4] font-bold text-white">
-          <span class="size-2 animate-pulse rounded-full bg-white" />
+          <span class="size-2 animate-pulse rounded-full bg-af-surface" />
           {{ $t('publications.direct.live') }}
         </span>
         <span

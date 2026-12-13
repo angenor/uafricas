@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+  <div class="flex items-center gap-3 p-3 bg-af-fond rounded-lg">
     <!-- Avatar -->
     <div
       v-if="participant.photo_url"
@@ -22,7 +22,7 @@
     <!-- Info -->
     <div class="min-w-0 flex-1">
       <div class="flex items-center gap-2">
-        <span class="text-sm font-medium text-gray-900 truncate">
+        <span class="text-sm font-medium text-af-encre truncate">
           {{ participant.prenom }} {{ participant.nom }}
         </span>
         <span
@@ -32,11 +32,11 @@
           {{ roleLabel }}
         </span>
       </div>
-      <div class="text-xs text-gray-500">
+      <div class="text-xs text-af-atone">
         <span v-if="participant.quitte_at">
           {{ dureeFormatee }}
         </span>
-        <span v-else class="text-emerald-600 flex items-center gap-1">
+        <span v-else class="text-af-vert flex items-center gap-1">
           <font-awesome-icon :icon="['fas', 'circle']" class="w-1.5 h-1.5" />
           {{ $t('afrolang.participant.connecte') }}
         </span>
@@ -79,19 +79,19 @@ const roleLabel = computed(() => {
 
 const roleBgClass = computed(() => {
   switch (props.participant.role_session) {
-    case 'moderateur': return 'bg-blue-500'
-    case 'participant': return 'bg-emerald-500'
-    case 'observateur': return 'bg-gray-400'
-    default: return 'bg-gray-400'
+    case 'moderateur': return 'bg-af-indigo'
+    case 'participant': return 'bg-af-vert'
+    case 'observateur': return 'bg-af-atone'
+    default: return 'bg-af-atone'
   }
 })
 
 const roleBadgeClass = computed(() => {
   switch (props.participant.role_session) {
-    case 'moderateur': return 'bg-blue-100 text-blue-700'
-    case 'participant': return 'bg-emerald-100 text-emerald-700'
-    case 'observateur': return 'bg-gray-100 text-gray-600'
-    default: return 'bg-gray-100 text-gray-600'
+    case 'moderateur': return 'bg-af-indigo/10 text-af-indigo'
+    case 'participant': return 'bg-af-vert/10 text-af-vert'
+    case 'observateur': return 'bg-af-fond text-af-corps'
+    default: return 'bg-af-fond text-af-corps'
   }
 })
 </script>

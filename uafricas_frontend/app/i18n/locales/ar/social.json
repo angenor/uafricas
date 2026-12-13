@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: التطابقات المؤرشفة",
       "avis_suspendu": "Africonnect: إعلانات البحث المعلّقة",
       "demande_retrait": "Africonnect: طلبات السحب",
-      "defaut": "إشعار"
+      "defaut": "إشعار",
+      "jeu_ligue": "نتائج الدوري",
+      "jeu_serie": "سلاسل مهددة",
+      "jeu_tournoi": "مباريات البطولة"
     },
     "africonnect": {
       "nouvelle_correspondance": "تم العثور على تطابق لأحد إعلانات البحث الخاصة بك.",

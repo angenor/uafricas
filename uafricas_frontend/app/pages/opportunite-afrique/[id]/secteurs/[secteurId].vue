@@ -33,7 +33,7 @@
         <!-- Contacts -->
         <section
           v-if="aContact"
-          class="rounded-[10px] border border-af-bordure bg-white p-6"
+          class="rounded-lg border border-af-bordure bg-af-surface p-6"
         >
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.detail.contacts') }}</h2>
           <div class="space-y-3 text-sm">
@@ -69,7 +69,7 @@
         </section>
 
         <!-- Réactions & partage -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.secteur.interesse') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="secteur_developpement"
@@ -91,7 +91,7 @@
         </section>
 
         <!-- Actions -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <NuxtLink
             :to="`/opportunite-afrique/${ficheId}`"
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
@@ -133,14 +133,14 @@
         <!-- Bandeau de suspension -->
         <div
           v-if="secteur.suspendu"
-          class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
+          class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
           <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Description -->
-        <section v-if="secteur.description" class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section v-if="secteur.description" class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <h2 class="mb-4 flex items-center gap-2 font-oswald text-xl font-bold text-af-encre">
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-vert/10 text-af-vert">
               <font-awesome-icon :icon="['fas', 'circle-info']" class="w-4 h-4" />
@@ -151,7 +151,7 @@
         </section>
 
         <!-- Références utiles -->
-        <section v-if="secteur.references_utiles" class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section v-if="secteur.references_utiles" class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <h2 class="mb-3 flex items-center gap-2 font-oswald text-xl font-bold text-af-encre">
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book']" class="w-4 h-4" />

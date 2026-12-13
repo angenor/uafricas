@@ -163,13 +163,13 @@ export const getTypeLabel = (type: string | null): string => {
 /** Classes CSS du badge type */
 export const getTypeClasses = (type: string | null): string => {
   const classes: Record<string, string> = {
-    mooc: 'bg-blue-100 text-blue-800',
-    clom: 'bg-purple-100 text-purple-800',
-    atelier: 'bg-green-100 text-green-800',
-    concertation: 'bg-orange-100 text-orange-800',
+    mooc: 'bg-af-indigo/10 text-af-indigo',
+    clom: 'bg-af-indigo/10 text-af-indigo',
+    atelier: 'bg-af-vert/10 text-af-vert',
+    concertation: 'bg-af-chocolat/10 text-af-chocolat',
     grand_public: 'bg-custom-chocolat/10 text-custom-chocolat',
   }
-  return type ? (classes[type] || 'bg-gray-100 text-gray-800') : 'bg-gray-100 text-gray-800'
+  return type ? (classes[type] || 'bg-af-fond text-af-encre') : 'bg-af-fond text-af-encre'
 }
 
 /** Label du statut */
@@ -189,37 +189,37 @@ export const getStatutLabel = (statut: string): string => {
 /** Couleur du point de statut */
 export const getStatutColor = (statut: string): string => {
   const colors: Record<string, string> = {
-    inscriptions_ouvertes: 'bg-green-500',
-    complet: 'bg-red-500',
-    en_cours: 'bg-blue-500',
-    termine: 'bg-gray-500',
-    annule: 'bg-red-500',
-    programme: 'bg-yellow-500',
+    inscriptions_ouvertes: 'bg-af-vert',
+    complet: 'bg-af-faux',
+    en_cours: 'bg-af-indigo',
+    termine: 'bg-af-atone',
+    annule: 'bg-af-faux',
+    programme: 'bg-af-or',
   }
-  return colors[statut] || 'bg-gray-500'
+  return colors[statut] || 'bg-af-atone'
 }
 
 /** Gradient du hero par type */
 export const getTypeGradient = (type: string | null): string => {
   const gradients: Record<string, string> = {
-    mooc: 'from-blue-600 to-blue-800',
-    clom: 'from-purple-600 to-purple-800',
-    atelier: 'from-green-600 to-green-800',
-    concertation: 'from-orange-600 to-orange-800',
-    grand_public: 'from-custom-chocolat to-amber-800',
+    mooc: 'from-af-indigo to-af-indigo',
+    clom: 'from-af-indigo to-af-indigo',
+    atelier: 'from-af-vert to-af-vert',
+    concertation: 'from-af-chocolat to-af-chocolat',
+    grand_public: 'from-custom-chocolat to-af-chocolat',
   }
-  return type ? (gradients[type] || 'from-gray-600 to-gray-800') : 'from-gray-600 to-gray-800'
+  return type ? (gradients[type] || 'from-af-encre to-af-encre') : 'from-af-encre to-af-encre'
 }
 
 /** Classes du badge statut */
 export const getStatutBadgeClass = (statut: string): string => {
   const classes: Record<string, string> = {
-    inscriptions_ouvertes: 'px-3 py-1 bg-green-500 text-white rounded-full text-sm font-medium',
-    en_cours: 'px-3 py-1 bg-blue-500 text-white rounded-full text-sm font-medium',
-    termine: 'px-3 py-1 bg-gray-500 text-white rounded-full text-sm font-medium',
-    complet: 'px-3 py-1 bg-red-500 text-white rounded-full text-sm font-medium',
+    inscriptions_ouvertes: 'px-3 py-1 bg-af-vert text-white rounded-full text-sm font-medium',
+    en_cours: 'px-3 py-1 bg-af-indigo text-white rounded-full text-sm font-medium',
+    termine: 'px-3 py-1 bg-af-atone text-white rounded-full text-sm font-medium',
+    complet: 'px-3 py-1 bg-af-faux text-white rounded-full text-sm font-medium',
   }
-  return classes[statut] || 'px-3 py-1 bg-gray-500 text-white rounded-full text-sm font-medium'
+  return classes[statut] || 'px-3 py-1 bg-af-atone text-white rounded-full text-sm font-medium'
 }
 
 /** Peut s'inscrire a une formation */

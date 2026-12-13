@@ -53,13 +53,13 @@ onMounted(compteurNonLues)
   <div class="relative">
     <!-- Cloche -->
     <button
-      class="relative rounded-lg p-2 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-700"
+      class="relative rounded-lg p-2 text-af-atone transition-colors hover:bg-af-fond hover:text-af-corps"
       @click="toggle"
     >
       <font-awesome-icon :icon="['fas', 'bell']" class="text-lg" />
       <span
         v-if="nbNonLues > 0"
-        class="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white"
+        class="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-af-faux text-[10px] font-bold text-white"
       >
         {{ nbNonLues > 9 ? '9+' : nbNonLues }}
       </span>
@@ -68,11 +68,11 @@ onMounted(compteurNonLues)
     <!-- Panneau déroulant -->
     <div
       v-if="ouvert"
-      class="absolute right-0 top-full z-50 mt-2 w-80 rounded-xl border border-stone-200 bg-white shadow-xl"
+      class="absolute right-0 top-full z-50 mt-2 w-80 rounded-lg border border-af-bordure bg-af-surface shadow-md"
     >
       <!-- En-tête -->
-      <div class="flex items-center justify-between border-b border-stone-100 px-4 py-3">
-        <h3 class="text-sm font-bold text-stone-800">{{ t('coquille.notifications.titre') }}</h3>
+      <div class="flex items-center justify-between border-b border-af-bordure px-4 py-3">
+        <h3 class="text-sm font-bold text-af-encre">{{ t('coquille.notifications.titre') }}</h3>
         <button
           v-if="nbNonLues > 0"
           class="text-xs text-[var(--color-custom-chocolat)] hover:underline"
@@ -84,17 +84,17 @@ onMounted(compteurNonLues)
 
       <!-- Liste -->
       <div class="max-h-80 overflow-y-auto">
-        <div v-if="chargement" class="p-4 text-center text-sm text-stone-400">{{ t('commun.etats.chargement') }}</div>
+        <div v-if="chargement" class="p-4 text-center text-sm text-af-atone">{{ t('commun.etats.chargement') }}</div>
         <div v-else-if="notifications.length === 0" class="p-6 text-center">
-          <font-awesome-icon :icon="['fas', 'bell']" class="mb-2 text-2xl text-stone-300" />
-          <p class="text-sm text-stone-400">{{ t('coquille.notifications.aucune') }}</p>
+          <font-awesome-icon :icon="['fas', 'bell']" class="mb-2 text-2xl text-af-atone-2" />
+          <p class="text-sm text-af-atone">{{ t('coquille.notifications.aucune') }}</p>
         </div>
         <button
           v-for="notif in notifications.slice(0, 20)"
           :key="notif.id"
           :class="[
-            'flex w-full items-start gap-3 border-b border-stone-50 px-4 py-3 text-start transition-colors last:border-b-0',
-            notif.lu ? 'bg-white' : 'bg-blue-50/50',
+            'flex w-full items-start gap-3 border-b border-af-bordure px-4 py-3 text-start transition-colors last:border-b-0',
+            notif.lu ? 'bg-af-surface' : 'bg-af-indigo/50',
           ]"
           @click="surClicNotif(notif)"
         >
@@ -103,17 +103,17 @@ onMounted(compteurNonLues)
             :class="['mt-0.5 text-sm', couleurNotification(notif.type_)]"
           />
           <div class="min-w-0 flex-1">
-            <p :class="['text-sm', notif.lu ? 'text-stone-600' : 'font-semibold text-stone-800']">
+            <p :class="['text-sm', notif.lu ? 'text-af-corps' : 'font-semibold text-af-encre']">
               {{ notif.message_cle ? t(notif.message_cle) : notif.message }}
             </p>
-            <p class="text-xs text-stone-400">{{ dateRelative(notif.created_at) }}</p>
+            <p class="text-xs text-af-atone">{{ dateRelative(notif.created_at) }}</p>
           </div>
-          <span v-if="!notif.lu" class="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
+          <span v-if="!notif.lu" class="mt-1 h-2 w-2 shrink-0 rounded-full bg-af-indigo" />
         </button>
       </div>
 
       <!-- Pied -->
-      <div class="border-t border-stone-100 px-4 py-2">
+      <div class="border-t border-af-bordure px-4 py-2">
         <NuxtLink
           to="/notifications"
           class="block text-center text-xs text-[var(--color-custom-chocolat)] hover:underline"

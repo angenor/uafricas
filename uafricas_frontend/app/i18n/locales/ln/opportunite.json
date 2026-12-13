@@ -43,7 +43,10 @@
       "podium": "Balongi ya liboso",
       "quatre_dix": "Bisika 4 kino 10",
       "onze_vingt_cinq": "Bisika 11 kino 25",
-      "au_dela": "Koleka"
+      "au_dela": "Koleka",
+      "premier": "1er",
+      "deuxieme": "2e",
+      "troisieme": "3e"
     }
   },
   "erreurs": {

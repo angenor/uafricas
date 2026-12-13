@@ -30,7 +30,7 @@ const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: '
 <template>
   <article
     :id="`contrib-${contribution.id}`"
-    class="scroll-mt-24 overflow-hidden rounded-[10px] border bg-white transition"
+    class="scroll-mt-24 overflow-hidden rounded-lg border bg-af-surface transition"
     :class="ciblee ? 'border-af-chocolat ring-2 ring-af-chocolat/30' : 'border-af-bordure hover:border-af-chocolat'"
   >
     <img
@@ -43,7 +43,7 @@ const formatDate = (date: Date) => formaterDate(date, { day: 'numeric', month: '
 
     <div class="flex flex-col gap-4 p-6">
       <div class="flex items-start gap-4">
-        <span class="grid size-12 shrink-0 place-items-center rounded-[10px] bg-af-chocolat/15 text-af-chocolat">
+        <span class="grid size-12 shrink-0 place-items-center rounded-lg bg-af-chocolat/15 text-af-chocolat">
           <font-awesome-icon :icon="icone" class="text-lg" />
         </span>
 

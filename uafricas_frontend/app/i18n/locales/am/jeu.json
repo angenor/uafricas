@@ -42,7 +42,8 @@
       "vote": "ድምጽ መስጠት በሂደት ላይ",
       "deliberation": "የዳኞች ምክክር",
       "resultats": "ውጤቶች",
-      "annule": "ተሰርዟል"
+      "annule": "ተሰርዟል",
+      "tableau": "Tournament under way"
     },
     "participation": {
       "en_attente": "ግምገማን በመጠባበቅ ላይ",

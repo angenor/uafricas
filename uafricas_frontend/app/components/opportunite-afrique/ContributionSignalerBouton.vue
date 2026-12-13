@@ -61,7 +61,7 @@ const soumettre = async (payload: { motif: string, description: string }) => {
       :disabled="aSignaleLocal"
       class="inline-flex items-center gap-1 font-medium transition-colors"
       :class="aSignaleLocal
-        ? 'text-gray-400 cursor-default'
+        ? 'text-af-atone cursor-default'
         : 'text-af-corps transition hover:text-af-live cursor-pointer'"
       :title="aSignaleLocal ? t('opportunite.signalement.deja_signale_titre') : t('opportunite.signalement.signaler_contribution')"
       @click="ouvrir"

@@ -42,7 +42,8 @@
       "vote": "Votación en curso",
       "deliberation": "Deliberación del jurado",
       "resultats": "Resultados",
-      "annule": "Cancelado"
+      "annule": "Cancelado",
+      "tableau": "Torneo en curso"
     },
     "participation": {
       "en_attente": "Pendiente de revisión",

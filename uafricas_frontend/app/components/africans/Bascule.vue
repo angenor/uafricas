@@ -5,7 +5,7 @@
   <div
     role="radiogroup"
     :aria-label="libelle"
-    class="inline-flex overflow-hidden rounded-lg border border-af-bordure bg-white"
+    class="inline-flex overflow-hidden rounded-lg border border-af-bordure bg-af-surface"
   >
     <button
       v-for="option in options"

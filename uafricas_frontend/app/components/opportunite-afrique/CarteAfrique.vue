@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded-[10px] border border-af-bordure bg-white p-2">
+  <div class="rounded-lg border border-af-bordure bg-af-surface p-2">
     <div class="relative" @mousemove="surDeplacement">
       <svg ref="svgRef" :viewBox="AFRICA_VIEWBOX" class="af-carte block h-auto w-full" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -17,6 +17,8 @@
           @mouseleave="survole = null"
           @click="surClic(location)"
         />
+        <!-- Limite Maroc / Sahara occidental en pointillé, comme sur la carte de l'ONU. -->
+        <CommonFrontiereSaharaOccidental :remplissage="couleurDe" />
       </svg>
 
       <Transition name="af-fondu">

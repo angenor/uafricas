@@ -42,7 +42,8 @@
       "vote": "Vote en cours",
       "deliberation": "Délibération du jury",
       "resultats": "Résultats",
-      "annule": "Annulé"
+      "annule": "Annulé",
+      "tableau": "Tournoi en cours"
     },
     "participation": {
       "en_attente": "En attente de relecture",

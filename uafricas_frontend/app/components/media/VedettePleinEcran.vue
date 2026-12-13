@@ -90,14 +90,10 @@ const lienDetail = computed(() =>
       </div>
     </div>
 
-    <!-- Voiles de lisibilité. Le texte est posé en bas à gauche : un dégradé
-         latéral l'assoit sans assombrir toute l'image, le dégradé bas fond la
-         vedette dans la barre de filtres, le léger voile haut adoucit la jonction
-         avec la barre supérieure. -->
+    <!-- Voile de lisibilité : un aplat sur le bas de l'image, sous le texte
+         posé en bas à gauche et la barre de filtres (pas de dégradé, DESIGN.md). -->
     <template v-if="programme">
-      <div class="absolute inset-0 bg-linear-to-r from-black/85 via-black/35 to-transparent pointer-events-none" />
-      <div class="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black via-black/60 to-transparent pointer-events-none" />
-      <div class="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-black/60 to-transparent pointer-events-none" />
+      <div class="absolute inset-x-0 bottom-0 h-2/3 bg-black/50 pointer-events-none" />
     </template>
 
     <!-- Identité du contenu. Le bas est réservé à la barre de filtres : le bloc
@@ -123,7 +119,7 @@ const lienDetail = computed(() =>
         </template>
       </div>
 
-      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight mb-2 line-clamp-2 drop-shadow-lg">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight tracking-tight mb-2 line-clamp-2">
         {{ programme.title }}
       </h1>
       <p v-if="programme.description" class="text-white/80 text-sm leading-relaxed line-clamp-2 mb-5 max-w-lg">
@@ -134,7 +130,7 @@ const lienDetail = computed(() =>
         <button
           v-if="commandesDisponibles"
           type="button"
-          class="inline-flex items-center gap-2 rounded-md bg-white text-black text-sm font-semibold px-5 py-2.5 hover:bg-white/85 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+          class="inline-flex items-center gap-2 rounded-full bg-af-surface text-af-encre font-semibold px-6 py-2.5 hover:bg-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
           :aria-label="enPause ? t('media.lecteur.reprendre_lecture') : t('media.lecteur.mettre_en_pause')"
           @click="basculerLecture"
         >
@@ -145,7 +141,7 @@ const lienDetail = computed(() =>
         <NuxtLink
           v-if="lienDetail"
           :to="lienDetail"
-          class="inline-flex items-center gap-2 rounded-md bg-white/20 backdrop-blur-sm text-white text-sm font-semibold px-5 py-2.5 hover:bg-white/30 transition-colors"
+          class="inline-flex items-center gap-2 rounded-full bg-white/20 text-white text-sm font-semibold px-5 py-2.5 hover:bg-white/30 transition-colors"
         >
           <font-awesome-icon :icon="['fas', 'circle-info']" />
           {{ t('commun.actions.en_savoir_plus') }}
@@ -158,7 +154,7 @@ const lienDetail = computed(() =>
     <button
       v-if="programme && commandesDisponibles"
       type="button"
-      class="absolute bottom-40 sm:bottom-36 right-4 sm:right-10 lg:right-14 inline-flex items-center justify-center h-10 w-10 rounded-full bg-black/30 backdrop-blur-sm text-white ring-1 ring-white/50 hover:bg-white/15 hover:ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
+      class="absolute bottom-40 sm:bottom-36 right-4 sm:right-10 lg:right-14 inline-flex items-center justify-center h-10 w-10 rounded-full bg-black/50 text-white ring-1 ring-white/50 hover:bg-white/15 hover:ring-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-orange"
       :aria-label="sonCoupe ? t('media.lecteur.retablir_son') : t('media.lecteur.couper_son')"
 
       :aria-pressed="!sonCoupe"

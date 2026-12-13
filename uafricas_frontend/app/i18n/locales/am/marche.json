@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "{quand} ታትሟል",
-    "bandeau": "{type} በAfromarket ላይ",
+    "bandeau": "{type} በAfroZMarket ላይ",
     "voir_annonce": "ማስታወቂያውን አሳይ",
     "un_membre": "አንድ አባል",
     "action": "ማስታወቂያ ለጥፏል",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "ተወዳጆቼ",
-    "sous_titre": "ያስቀመጧቸው የAfromarket ማስታወቂያዎች።",
+    "sous_titre": "ያስቀመጧቸው የAfroZMarket ማስታወቂያዎች።",
     "vide_titre": "ምንም ተወዳጅ የለም",
     "vide_texte": "ገበያውን ያስሱ እና ማስታወቂያዎችን ወደ ተወዳጆችዎ ያክሉ።",
     "explorer": "ገበያውን አስስ",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "ይህ ማስታወቂያ ሙሉ በሙሉ ይሰረዝ?"
   },
   "index": {
-    "titre_page": "Afromarket: የፓን-አፍሪካ የገበያ ቦታ | AfricanS",
+    "titre_page": "AfroZMarket: የፓን-አፍሪካ የገበያ ቦታ | AfricanS",
     "meta_description": "በመላው አፍሪካ የሽያጭ፣ የልውውጥ እና የስጦታ ማስታወቂያዎች፦ ግብርና፣ ኮምፒውተር፣ ሪል እስቴት እና ሌሎችም።",
     "tri_recentes": "በጣም የቅርብ ጊዜዎቹ",
     "sous_titre": "በመላው አህጉር ይግዙ፣ ይሽጡ፣ ይለዋወጡ እና ይረዳዱ",
-    "aide": "Afromarket ምንድን ነው?",
+    "aide": "AfroZMarket ምንድን ነው?",
     "rechercher": "ማስታወቂያ ፈልግ",
     "recherche_placeholder": "ምርት፣ አገልግሎት፣ ቁልፍ ቃል…",
     "annonces_mot": "ማስታወቂያ | ማስታወቂያ | ማስታወቂያዎች",

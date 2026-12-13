@@ -9,14 +9,14 @@
        entre le titre et la date dès que le titre tenait sur une seule ligne. -->
   <NuxtLink
     :to="`/echanges-sabbatiques/${programme.id}`"
-    class="group flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:-translate-y-1 hover:border-af-chocolat"
+    class="group flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat"
   >
     <div class="relative aspect-[16/10] shrink-0 overflow-hidden">
       <img
         v-if="couverture"
         :src="couverture"
         :alt="''"
-        class="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+        class="size-full object-cover transition-transform duration-500"
       />
       <!-- Repli en BALISAGE plutôt qu'en fichier. `/images/carte-afrique.jpg`
            existe bien, mais une carte de l'Afrique en couverture d'un

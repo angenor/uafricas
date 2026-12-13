@@ -127,6 +127,16 @@ pub async fn lister_experts(
         }
     }
 
+    // Filtre par lien avec l'Afrique (valeur fermée, liée comme les autres)
+    if let Some(ref lien) = params.lien {
+        let lien = lien.trim();
+        if crate::models::utilisateur::LIENS_AFRIQUE.contains(&lien) {
+            conditions.push(format!("u.lien_afrique = ${}", bind_index));
+            bind_values.push(lien.to_string());
+            bind_index += 1;
+        }
+    }
+
     // Recherche textuelle (nom, prenom, biographie, domaine)
     if let Some(ref recherche) = params.recherche {
         let trimmed = recherche.trim();

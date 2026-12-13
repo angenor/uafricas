@@ -1,12 +1,12 @@
 <template>
   <div
-    class="fixed inset-0 z-9999 flex h-screen bg-gray-900 text-white"
+    class="fixed inset-0 z-9999 flex h-screen bg-af-encre text-white"
     :class="{ 'select-none cursor-col-resize': redimensionneTableauBlanc }"
   >
     <!-- Zone video principale -->
     <div class="flex-1 flex flex-col min-w-0">
       <!-- Header -->
-      <div class="flex items-center justify-between px-4 py-2 bg-gray-800 border-b border-gray-700">
+      <div class="flex items-center justify-between px-4 py-2 bg-af-encre border-b border-af-encre">
         <div class="flex items-center gap-3 min-w-0">
           <div class="min-w-0 flex flex-col leading-tight">
             <h2 class="text-base sm:text-lg font-bold truncate">
@@ -14,22 +14,22 @@
             </h2>
             <span
               v-if="sousTitre"
-              class="text-xs text-gray-400 truncate"
+              class="text-xs text-af-atone truncate"
             >{{ sousTitre }}</span>
           </div>
           <span
             v-if="connectionState === 'connected'"
-            class="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-medium flex items-center gap-1 animate-pulse shrink-0"
+            class="bg-af-faux text-white px-2 py-0.5 rounded-full text-xs font-medium flex items-center gap-1 animate-pulse shrink-0"
           >
             <font-awesome-icon :icon="['fas', 'circle']" class="w-1.5 h-1.5" />
             {{ $t('afrolang.seance.salle.en_direct') }}
           </span>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <span class="text-sm text-gray-400 font-mono">{{ dureeFormatee }}</span>
+          <span class="text-sm text-af-atone font-mono">{{ dureeFormatee }}</span>
           <button
-            class="p-2 rounded-lg hover:bg-gray-700 transition-colors"
-            :class="sidebarOuverte ? 'bg-gray-700 text-blue-400' : 'text-gray-400'"
+            class="p-2 rounded-lg hover:bg-af-encre transition-colors"
+            :class="sidebarOuverte ? 'bg-af-encre text-af-indigo' : 'text-af-atone'"
             :aria-label="$t('afrolang.seance.salle.participants_aria')"
             @click="sidebarOuverte = !sidebarOuverte"
           >
@@ -37,8 +37,8 @@
           </button>
           <button
             v-if="monNiveauModerateurSession"
-            class="px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
-            :class="moderationPanelOuvert ? 'bg-amber-500 text-white' : 'bg-gray-700/60 text-amber-300'"
+            class="px-3 py-2 rounded-lg hover:bg-af-encre transition-colors flex items-center gap-2 text-sm font-medium"
+            :class="moderationPanelOuvert ? 'bg-af-or text-white' : 'bg-af-encre/60 text-af-or'"
             :aria-label="$t('afrolang.seance.salle.moderation_aria')"
             :title="$t('afrolang.seance.salle.moderation_titre')"
             @click="moderationPanelOuvert = !moderationPanelOuvert"
@@ -49,7 +49,7 @@
           <!-- Fermeture pour abus (admin plateforme OU admin de salle), FR-019 -->
           <button
             v-if="peutFermerPourAbus"
-            class="px-3 py-2 rounded-lg hover:bg-red-600 transition-colors flex items-center gap-2 text-sm font-medium bg-red-700/70 text-red-50"
+            class="px-3 py-2 rounded-lg hover:bg-af-faux transition-colors flex items-center gap-2 text-sm font-medium bg-af-faux/70 text-af-faux"
             :aria-label="$t('afrolang.seance.salle.fermer_abus_aria')"
             :title="$t('afrolang.seance.salle.fermer_abus_titre')"
             @click="fermetureModaleOuverte = true"
@@ -64,8 +64,8 @@
             :disabled="aSignaleSession"
             class="px-3 py-2 rounded-lg transition-colors flex items-center gap-2 text-sm font-medium"
             :class="aSignaleSession
-              ? 'bg-gray-700/40 text-gray-400 cursor-default'
-              : 'bg-gray-700/60 text-orange-300 hover:bg-orange-600 hover:text-white'"
+              ? 'bg-af-encre/40 text-af-atone cursor-default'
+              : 'bg-af-encre/60 text-af-orange hover:bg-af-chocolat hover:text-white'"
             :aria-label="aSignaleSession ? $t('afrolang.seance.salle.deja_signale') : $t('afrolang.signalement.titre')"
             :title="aSignaleSession ? $t('afrolang.seance.salle.deja_signale') : $t('afrolang.seance.salle.signaler_titre')"
             @click="signalementModaleOuverte = true"
@@ -75,8 +75,8 @@
           </button>
           <!-- Espace commentaires temps réel des participants -->
           <button
-            class="relative px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
-            :class="chatOuvert ? 'bg-sky-500 text-white' : 'bg-gray-700/60 text-sky-300'"
+            class="relative px-3 py-2 rounded-lg hover:bg-af-encre transition-colors flex items-center gap-2 text-sm font-medium"
+            :class="chatOuvert ? 'bg-af-indigo text-white' : 'bg-af-encre/60 text-af-surface'"
             :aria-label="$t('afrolang.seance.salle.commentaires_aria')"
             :title="$t('afrolang.seance.salle.commentaires_titre')"
             @click="chatOuvert = !chatOuvert"
@@ -85,15 +85,15 @@
             <span class="hidden sm:inline">{{ $t('commun.general.commentaires') }}</span>
             <span
               v-if="chatNonLus > 0 && !chatOuvert"
-              class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center"
+              class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-af-faux text-white text-[10px] font-bold flex items-center justify-center"
             >
               {{ chatNonLus > 99 ? '99+' : chatNonLus }}
             </span>
           </button>
           <!-- Ressources contribuées (feature 001-ressources-fermeture-session, US1) -->
           <button
-            class="px-3 py-2 rounded-lg hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm font-medium"
-            :class="ressourcesOuvertes ? 'bg-emerald-500 text-white' : 'bg-gray-700/60 text-emerald-300'"
+            class="px-3 py-2 rounded-lg hover:bg-af-encre transition-colors flex items-center gap-2 text-sm font-medium"
+            :class="ressourcesOuvertes ? 'bg-af-vert text-white' : 'bg-af-encre/60 text-af-vert'"
             :aria-label="$t('afrolang.seance.salle.ressources_aria')"
             :title="$t('afrolang.seance.salle.ressources_titre')"
             @click="ressourcesOuvertes = !ressourcesOuvertes"
@@ -107,18 +107,18 @@
       <!-- Etat de connexion -->
       <div
         v-if="connectionState === 'reconnecting'"
-        class="bg-amber-500/20 border-b border-amber-500/40 px-4 py-2 text-center text-amber-300 text-sm flex items-center justify-center gap-2"
+        class="bg-af-or/20 border-b border-af-or/40 px-4 py-2 text-center text-af-or text-sm flex items-center justify-center gap-2"
       >
         <font-awesome-icon :icon="['fas', 'spinner']" class="w-4 h-4 animate-spin" />
         {{ $t('afrolang.seance.salle.reconnexion') }}
       </div>
       <div
         v-if="connectionState === 'disconnected' && wasConnected"
-        class="bg-red-500/20 border-b border-red-500/40 px-4 py-3 text-center"
+        class="bg-af-faux/20 border-b border-af-faux/40 px-4 py-3 text-center"
       >
-        <p class="text-red-300 text-sm mb-2">{{ $t('afrolang.seance.salle.connexion_perdue') }}</p>
+        <p class="text-af-faux text-sm mb-2">{{ $t('afrolang.seance.salle.connexion_perdue') }}</p>
         <button
-          class="px-4 py-1.5 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition-colors"
+          class="px-4 py-1.5 bg-af-faux text-white text-sm rounded-lg hover:bg-af-faux transition-colors"
           @click="$emit('quitter')"
         >
           {{ $t('afrolang.seance.salle.revenir') }}
@@ -137,8 +137,8 @@
         <!-- Poignée de redimensionnement horizontal du tableau blanc (glisser-déposer) -->
         <div
           v-if="tableauBlancOuvert && session.tableau_blanc_actif"
-          class="w-1.5 shrink-0 cursor-col-resize bg-gray-700 hover:bg-blue-500/70 transition-colors touch-none"
-          :class="{ 'bg-blue-500/70': redimensionneTableauBlanc }"
+          class="w-1.5 shrink-0 cursor-col-resize bg-af-encre hover:bg-af-indigo/70 transition-colors touch-none"
+          :class="{ 'bg-af-indigo/70': redimensionneTableauBlanc }"
           :title="$t('afrolang.seance.salle.redimensionner')"
           @pointerdown="demarrerRedimTableauBlanc"
           @pointermove="surRedimTableauBlanc"
@@ -171,7 +171,7 @@
              il continue d'écouter les DataPackets pour tenir le compteur de non-lus. -->
         <aside
           v-show="chatOuvert"
-          class="w-full max-w-sm border-s border-gray-700"
+          class="w-full max-w-sm border-s border-af-encre"
         >
           <AfrolangSalleChat
             :session-id="session.id"
@@ -185,15 +185,15 @@
         <!-- Ressources contribuées (feature 001-ressources-fermeture-session, US1) -->
         <aside
           v-if="ressourcesOuvertes && salleIdPourRessources"
-          class="w-full max-w-md lg:max-w-lg xl:max-w-xl border-s border-gray-700 bg-gray-50 text-gray-900 overflow-y-auto"
+          class="w-full max-w-md lg:max-w-lg xl:max-w-xl border-s border-af-encre bg-af-fond text-af-encre overflow-y-auto"
         >
-          <div class="flex items-center justify-between px-4 py-2 bg-white border-b border-gray-200 sticky top-0">
+          <div class="flex items-center justify-between px-4 py-2 bg-af-surface border-b border-af-bordure sticky top-0">
             <span class="font-semibold text-sm flex items-center gap-2">
-              <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4 text-emerald-600" />
+              <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 h-4 text-af-vert" />
               {{ $t('afrolang.seance.salle.ressources_contribuees') }}
             </span>
             <button
-              class="text-gray-500 hover:text-gray-800"
+              class="text-af-atone hover:text-af-encre"
               :aria-label="$t('commun.actions.fermer')"
               @click="ressourcesOuvertes = false"
             >
@@ -249,14 +249,14 @@
       >
         <div
           v-if="bandeauMicroCoupe"
-          class="fixed bottom-28 left-1/2 -translate-x-1/2 z-10000 flex items-center gap-3 rounded-full bg-gray-800 border border-amber-500/50 px-4 py-2.5 text-sm text-amber-100 shadow-2xl"
+          class="fixed bottom-28 left-1/2 -translate-x-1/2 z-10000 flex items-center gap-3 rounded-full bg-af-encre border border-af-or/50 px-4 py-2.5 text-sm text-af-or shadow-md"
           role="status"
         >
-          <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-4 h-4 text-amber-400" />
+          <font-awesome-icon :icon="['fas', 'microphone-slash']" class="w-4 h-4 text-af-or" />
           <span>{{ $t('afrolang.seance.salle.micro_coupe') }}</span>
           <button
             type="button"
-            class="text-amber-300/70 hover:text-white"
+            class="text-af-or/70 hover:text-white"
             :aria-label="$t('commun.actions.fermer')"
             @click="bandeauMicroCoupe = false"
           >

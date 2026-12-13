@@ -147,7 +147,7 @@ pub async fn catalogue(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreu
             taux_commission: params.taux_commission,
             // C'est ce drapeau qui pilote le bandeau d'avertissement de phase de
             // test : le membre doit savoir qu'aucun argent ne circule.
-            paiement_simule: !params.paiement_reel_actif,
+            paiement_simule: !(params.paiement_reel_actif && paiement::PAIEMENT_REEL_DISPONIBLE),
             cadeaux,
         }),
         error: None,
@@ -460,13 +460,18 @@ pub async fn confirmer_paiement(
     tx.commit().await?;
 
     // ── Après le COMMIT seulement ────────────────────────────────────────────
-    engagement::crediter_cadeau(
-        pool.get_ref(),
-        transaction.beneficiaire_id,
-        transaction.id,
-        transaction.points,
-    )
-    .await;
+    // Un paiement simulé dont l'offreur choisit l'issue ne crédite AUCUN point
+    // (voir `paiement::simulation_credite_points`) : sans cette garde, offrir
+    // des cadeaux gratuits en boucle fabriquerait des statuts à volonté.
+    if !transaction.simule || paiement::simulation_credite_points() {
+        engagement::crediter_cadeau(
+            pool.get_ref(),
+            transaction.beneficiaire_id,
+            transaction.id,
+            transaction.points,
+        )
+        .await;
+    }
 
     // `points_credites` reflète ce que le catalogue promettait. Si la règle
     // `cadeau_recu` est désactivée, aucun point n'est réellement attribué : on
@@ -500,7 +505,11 @@ pub async fn confirmer_paiement(
         pool.get_ref(),
         transaction.beneficiaire_id,
         notification::engagement::CADEAU_RECU,
-        &format!("{offreur} vous a offert « {libelle_cadeau} » (+{points_credites} points)."),
+        &if points_credites > 0 {
+            format!("{offreur} vous a offert « {libelle_cadeau} » (+{points_credites} points).")
+        } else {
+            format!("{offreur} vous a offert « {libelle_cadeau} ».")
+        },
         Some(notification::engagement::LIEN_ESPACE),
     )
     .await;

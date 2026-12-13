@@ -79,17 +79,17 @@ onMounted(charger)
 <template>
   <div class="mt-28 min-h-screen">
     <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group bg-gradient-to-br from-[var(--color-custom-green)]/10 to-[var(--color-custom-chocolat)]/5 px-4 pt-6 pb-6 text-center select-none">
+    <div class="group (--color-custom-green)]/10 (--color-custom-chocolat)]/5 px-4 pt-6 pb-6 text-center select-none bg-[var">
       <div class="mx-auto max-w-2xl">
         <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-custom-green)]/20">
           <font-awesome-icon :icon="['fas', 'users']" class="text-2xl text-[var(--color-custom-green)]" />
         </div>
         <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
         <div class="relative flex items-center justify-center min-h-12 md:min-h-14">
-          <h1 class="absolute inset-0 flex items-center justify-center text-stone-800 text-2xl md:text-3xl font-bold transition-opacity duration-300 group-hover:opacity-0">
+          <h1 class="absolute inset-0 flex items-center justify-center text-af-encre text-2xl md:text-3xl font-bold transition-opacity duration-300 group-hover:opacity-0">
             {{ t('arbre.decouvertes.titre') }}
           </h1>
-          <p class="absolute inset-0 flex items-center justify-center text-stone-500 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <p class="absolute inset-0 flex items-center justify-center text-af-atone text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             {{ t('arbre.decouvertes.description') }}
           </p>
         </div>
@@ -99,12 +99,12 @@ onMounted(charger)
     <div class="mx-auto max-w-4xl px-4 py-8">
       <!-- Chargement -->
       <div v-if="chargement" class="space-y-4">
-        <div v-for="i in 3" :key="i" class="h-32 animate-pulse rounded-xl bg-stone-100" />
+        <div v-for="i in 3" :key="i" class="h-32 animate-pulse rounded-lg bg-af-fond" />
       </div>
 
       <!-- Erreur -->
       <div v-else-if="erreur" class="text-center py-12">
-        <p class="mb-4 text-lg text-red-600">{{ erreur }}</p>
+        <p class="mb-4 text-lg text-af-faux">{{ erreur }}</p>
         <button
           class="rounded-lg bg-[var(--color-custom-chocolat)] px-6 py-2 text-white transition-colors hover:bg-[var(--color-custom-chocolat)]/90"
           @click="charger"
@@ -115,11 +115,11 @@ onMounted(charger)
 
       <!-- État vide -->
       <div v-else-if="estVide" class="text-center py-16">
-        <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-stone-100">
-          <font-awesome-icon :icon="['fas', 'search']" class="text-3xl text-stone-400" />
+        <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-af-fond">
+          <font-awesome-icon :icon="['fas', 'search']" class="text-3xl text-af-atone" />
         </div>
-        <h2 class="mb-2 text-xl font-semibold text-stone-700">{{ t('arbre.decouvertes.vide_titre') }}</h2>
-        <p class="mb-6 max-w-md mx-auto text-stone-500">
+        <h2 class="mb-2 text-xl font-semibold text-af-corps">{{ t('arbre.decouvertes.vide_titre') }}</h2>
+        <p class="mb-6 max-w-md mx-auto text-af-atone">
           {{ t('arbre.decouvertes.vide_texte') }}
         </p>
         <NuxtLink
@@ -135,8 +135,8 @@ onMounted(charger)
         <!-- Suggestions en attente -->
         <section v-if="donnees.en_attente.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-stone-800">{{ t('arbre.decouvertes.nouvelles') }}</h2>
-            <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.nouvelles') }}</h2>
+            <span class="rounded-full bg-af-or/15 px-2.5 py-0.5 text-xs font-semibold text-af-chocolat">
               {{ donnees.en_attente.total }}
             </span>
           </div>
@@ -154,8 +154,8 @@ onMounted(charger)
         <!-- En cours de confirmation -->
         <section v-if="donnees.en_cours.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-stone-800">{{ t('arbre.decouvertes.en_attente_autre') }}</h2>
-            <span class="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-600">
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.en_attente_autre') }}</h2>
+            <span class="rounded-full bg-af-fond px-2.5 py-0.5 text-xs font-semibold text-af-corps">
               {{ donnees.en_cours.total }}
             </span>
           </div>
@@ -173,8 +173,8 @@ onMounted(charger)
         <!-- Correspondances confirmées -->
         <section v-if="donnees.confirmees.total > 0" class="mb-10">
           <div class="mb-4 flex items-center gap-2">
-            <h2 class="text-lg font-bold text-stone-800">{{ t('arbre.decouvertes.confirmees') }}</h2>
-            <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-700">
+            <h2 class="text-lg font-bold text-af-encre">{{ t('arbre.decouvertes.confirmees') }}</h2>
+            <span class="rounded-full bg-af-vert/10 px-2.5 py-0.5 text-xs font-semibold text-af-vert">
               {{ donnees.confirmees.total }}
             </span>
           </div>
@@ -182,15 +182,15 @@ onMounted(charger)
             <div
               v-for="s in donnees.confirmees.suggestions"
               :key="s.id"
-              class="rounded-xl border border-green-200 bg-green-50/50 p-4"
+              class="rounded-lg border border-af-vert/30 bg-af-vert/50 p-4"
             >
               <div class="mb-2 flex items-center justify-between">
-                <p class="font-semibold text-stone-800">
+                <p class="font-semibold text-af-encre">
                   {{ s.ma_personne.prenoms }} {{ s.ma_personne.nom }}
                   ↔
                   {{ s.personne_matchee.prenoms }} {{ s.personne_matchee.nom }}
                 </p>
-                <span class="text-xs text-green-600">{{ t('arbre.decouvertes.confirmee') }}</span>
+                <span class="text-xs text-af-vert">{{ t('arbre.decouvertes.confirmee') }}</span>
               </div>
               <div class="flex items-center gap-3">
                 <NuxtLink
@@ -199,7 +199,7 @@ onMounted(charger)
                 >
                   {{ t('arbre.decouvertes.voir_dans_arbre') }}
                 </NuxtLink>
-                <span class="text-xs text-stone-500">{{ s.membre_id_anonymise }}</span>
+                <span class="text-xs text-af-atone">{{ s.membre_id_anonymise }}</span>
               </div>
             </div>
           </div>

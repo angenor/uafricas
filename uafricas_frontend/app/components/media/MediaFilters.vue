@@ -29,10 +29,10 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
       <button
         @click="activeFilter = 'type'"
         :class="[
-          'px-6 py-3 text-sm font-medium rounded-t-xl transition-all duration-200 focus:outline-hidden',
+          'px-6 py-3 text-sm font-medium rounded-t-lg transition-all duration-200 focus:outline-hidden',
           activeFilter === 'type'
             ? 'bg-black/60 text-af-chocolat border-t-2 border-af-chocolat'
-            : 'bg-gray-900/60 text-af-corps hover:opacity-70'
+            : 'bg-af-encre/60 text-af-corps hover:opacity-70'
         ]"
       >
         <div class="flex items-center">
@@ -45,10 +45,10 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
       <button
         @click="activeFilter = 'country'"
         :class="[
-          'px-6 py-3 text-sm font-medium rounded-t-xl transition-all duration-200 focus:outline-hidden',
+          'px-6 py-3 text-sm font-medium rounded-t-lg transition-all duration-200 focus:outline-hidden',
           activeFilter === 'country'
             ? 'bg-black/60 text-af-chocolat border-t-2 border-af-chocolat'
-            : 'bg-gray-900/60 text-af-corps hover:opacity-70'
+            : 'bg-af-encre/60 text-af-corps hover:opacity-70'
         ]"
       >
         <div class="flex items-center">
@@ -61,10 +61,10 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
       <button
         @click="activeFilter = 'genre'"
         :class="[
-          'px-6 py-3 text-sm font-medium rounded-t-xl transition-all duration-200 focus:outline-hidden',
+          'px-6 py-3 text-sm font-medium rounded-t-lg transition-all duration-200 focus:outline-hidden',
           activeFilter === 'genre'
             ? 'bg-black/60 text-af-chocolat border-t-2 border-af-chocolat'
-            : 'bg-gray-900/60 text-af-corps hover:opacity-70'
+            : 'bg-af-encre/60 text-af-corps hover:opacity-70'
         ]"
       >
         <div class="flex items-center">
@@ -77,7 +77,7 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
     </div>
 
     <!-- Contenu des filtres -->
-    <div class="bg-black/60 backdrop-blur-md rounded-b-xl rounded-se-xl p-4 shadow-lg border border-gray-800">
+    <div class="bg-black/60 rounded-b-lg rounded-se-lg p-4 shadow-md border border-af-encre">
       <!-- Filtre par type de programme -->
       <div v-if="activeFilter === 'type'">
         <h2 class="text-xl font-bold text-af-chocolat mb-4 flex items-center">
@@ -95,8 +95,8 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
             :class="[
               'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
               selectedType === type
-                ? 'bg-yellow-500 text-black shadow-lg'
-                : 'bg-gray-800 text-af-corps hover:bg-gray-700'
+                ? 'bg-af-or text-af-encre shadow-md'
+                : 'bg-af-encre text-af-corps hover:bg-af-encre'
             ]"
           >
             {{ type }}
@@ -119,8 +119,8 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
             :class="[
               'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
               selectedCountry === 'Tous les territoires'
-                ? 'bg-yellow-500 text-black shadow-lg'
-                : 'bg-gray-800 text-af-corps hover:bg-gray-700'
+                ? 'bg-af-or text-af-encre shadow-md'
+                : 'bg-af-encre text-af-corps hover:bg-af-encre'
             ]"
           >
             {{ t('media.media_filters.tous_territoires') }}
@@ -132,8 +132,8 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
             :class="[
               'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
               selectedCountry === country
-                ? 'bg-yellow-500 text-black shadow-lg'
-                : 'bg-gray-800 text-af-corps hover:bg-gray-700'
+                ? 'bg-af-or text-af-encre shadow-md'
+                : 'bg-af-encre text-af-corps hover:bg-af-encre'
             ]"
           >
             {{ country }}
@@ -156,8 +156,8 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
             :class="[
               'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
               selectedGenre === 'Tous les genres'
-                ? 'bg-yellow-500 text-black shadow-lg'
-                : 'bg-gray-800 text-af-corps hover:bg-gray-700'
+                ? 'bg-af-or text-af-encre shadow-md'
+                : 'bg-af-encre text-af-corps hover:bg-af-encre'
             ]"
           >
             {{ t('media.media_filters.tous_genres') }}
@@ -170,8 +170,8 @@ const activeFilter = ref<'type' | 'country' | 'genre'>('type')
             :class="[
               'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
               selectedGenre === genre
-                ? 'bg-yellow-500 text-black shadow-lg'
-                : 'bg-gray-800 text-af-corps hover:bg-gray-700'
+                ? 'bg-af-or text-af-encre shadow-md'
+                : 'bg-af-encre text-af-corps hover:bg-af-encre'
             ]"
           >
             {{ genre }}

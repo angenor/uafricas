@@ -431,7 +431,8 @@ pub const FORMES: &[Forme] = &[
                      p.nom AS bonne,
                      o.titre || ', un plat de ce pays : ' || p.nom || '.'
                        || COALESCE(' ' || NULLIF(btrim(left(o.histoire, 300)), ''), '') AS explication,
-                     btrim(o.images[1]) AS media_url, p.id AS pays_id
+                     btrim(o.images[1]) AS media_url, p.id AS pays_id,
+                     o.credit_photo AS media_credit, o.source_photo_url AS media_source_url
                 FROM country_profile.recette_culinaire o
                 JOIN country_profile.fiche_pays fp ON fp.id = o.fiche_pays_id
                 JOIN shared.pays p ON p.id = fp.pays_id
@@ -452,7 +453,8 @@ pub const FORMES: &[Forme] = &[
                      p.nom AS bonne,
                      o.nom || ' se trouve dans ce pays : ' || p.nom || '.'
                        || COALESCE(' ' || NULLIF(btrim(left(o.description, 300)), ''), '') AS explication,
-                     btrim(o.image_url) AS media_url, p.id AS pays_id
+                     btrim(o.image_url) AS media_url, p.id AS pays_id,
+                     o.credit_photo AS media_credit, o.source_photo_url AS media_source_url
                 FROM country_profile.site_touristique o
                 JOIN country_profile.fiche_pays fp ON fp.id = o.fiche_pays_id
                 JOIN shared.pays p ON p.id = fp.pays_id
@@ -792,6 +794,90 @@ pub const FORMES: &[Forme] = &[
                WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)
                  AND btrim(COALESCE(p.capitale, '')) <> ''",
     },
+    // « Pose le pays » (feature 020) : le pays par son nom, puis par son
+    // drapeau. Une source par fiche : une série ne demande jamais deux fois le
+    // même pays.
+    Forme {
+        code: "carte_nom",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Désigner sur la carte un pays nommé",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Où se trouve ce pays : ' || p.nom || ' ? Désignez-le sur la carte.' AS enonce,
+                     p.nom AS bonne,
+                     COALESCE('Sa capitale : ' || NULLIF(btrim(p.capitale), '') || '.',
+                              'C''est ce pays : ' || p.nom || '.') AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)",
+    },
+    Forme {
+        code: "carte_drapeau",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Désigner sur la carte le pays d'un drapeau",
+        media_type: Some("image"),
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Désignez sur la carte le pays de ce drapeau.' AS enonce,
+                     p.nom AS bonne,
+                     'C''est le drapeau de ce pays : ' || p.nom || '.' AS explication,
+                     fp.image_drapeau_url AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)
+                 AND btrim(COALESCE(fp.image_drapeau_url, '')) <> ''",
+    },
+    // Silhouette (feature 021) : l'image est GÉNÉRÉE à la dérivation
+    // (`services::silhouette`) ; le marqueur `silhouette:<iso>` le demande.
+    // Mauvaises réponses tirées dans la même région : sinon la bonne se
+    // devinerait par la géographie plus que par la forme.
+    Forme {
+        code: "silhouette",
+        module: "afripulse",
+        type_reponse: "choix",
+        type_source: "fiche_pays",
+        libelle: "Pays d'une silhouette",
+        media_type: Some("image"),
+        distracteurs: Distracteurs::PaysAfricains,
+        sql: fiche!(
+            "'À quel pays appartient cette silhouette ?' AS enonce, p.nom AS bonne,
+             'C''est la forme de ce pays : ' || p.nom || '.' AS explication,
+             'silhouette:' || LOWER(p.code_iso2) AS media_url, LOWER(p.code_iso2) AS iso",
+            "TRUE"
+        ),
+    },
+    // Pays mystère (feature 021) : l'énoncé ne nomme PAS le pays ; les indices
+    // progressifs (dans `valeurs`) ne sont servis qu'essai après essai.
+    // Tenue hors des tirages ordinaires par `SERVABLE_SQL`.
+    Forme {
+        code: "mystere",
+        module: "afripulse",
+        type_reponse: "carte",
+        type_source: "fiche_pays",
+        libelle: "Pays mystère (chaud-froid)",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT fp.id AS source_id,
+                     'Trouvez le pays mystère : désignez un pays, je vous dirai si vous chauffez.' AS enonce,
+                     p.nom AS bonne,
+                     'Le pays mystère : ' || p.nom || COALESCE(', capitale ' || NULLIF(btrim(p.capitale), ''), '') || '.' AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id,
+                     LOWER(p.code_iso2) AS iso,
+                     array_remove(ARRAY[
+                         'Langue officielle : ' || NULLIF(btrim(fp.langue_officielle), '') || '.',
+                         'Sa capitale commence par « ' || upper(left(NULLIF(btrim(p.capitale), ''), 1)) || ' ».',
+                         'Monnaie : ' || NULLIF(btrim(fp.monnaie), '') || '.'
+                     ], NULL) AS elements
+                FROM country_profile.fiche_pays fp
+                JOIN shared.pays p ON p.id = fp.pays_id
+               WHERE fp.bloquee = FALSE AND LOWER(p.code_iso2) = ANY($1)",
+    },
     Forme {
         code: "carte_site",
         module: "afripulse",
@@ -941,6 +1027,110 @@ pub const FORMES: &[Forme] = &[
                  AND btrim(COALESCE(f.realite_titre, '')) <> ''
                  AND cardinality(o.prejuges) = 3 AND $1::text[] IS NOT NULL",
     },
+    // Contes du terroir (feature 027, research R3). La source est le conte
+    // approuvé ou publié : on dérive le quiz d'un texte relu, avant de publier.
+    Forme {
+        code: "conte_ordre_scenes",
+        module: "contes",
+        type_reponse: "ordre",
+        type_source: "conte",
+        libelle: "Remettre dans l'ordre les moments d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        // Quatre scènes tirées en gardant leur ordre : la première, la
+        // dernière, et deux aux tiers du récit.
+        sql: "SELECT c.id AS source_id,
+                     'Remettez dans l''ordre ces moments du conte « ' || c.titre || ' ».' AS enonce,
+                     c.titre AS bonne,
+                     'Dans l''ordre du récit : ' || t.detail || '.' AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     t.elements, t.valeurs_ordre
+                FROM jeu.conte c
+          CROSS JOIN LATERAL (SELECT COUNT(*) AS n FROM jeu.scene_conte s
+                               WHERE s.conte_id = c.id AND s.deleted_at IS NULL) nb
+          CROSS JOIN LATERAL (
+                     SELECT array_agg(x.titre ORDER BY x.r) AS elements,
+                            array_agg('Scène ' || x.r ORDER BY x.r) AS valeurs_ordre,
+                            string_agg(x.titre, ' → ' ORDER BY x.r) AS detail
+                       FROM (SELECT s.titre, ROW_NUMBER() OVER (ORDER BY s.ordre) AS r
+                               FROM jeu.scene_conte s
+                              WHERE s.conte_id = c.id AND s.deleted_at IS NULL) x
+                      WHERE x.r IN (1, CEIL(nb.n / 3.0), CEIL(2 * nb.n / 3.0), nb.n)) t
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND nb.n >= 4 AND $1::text[] IS NOT NULL",
+    },
+    Forme {
+        code: "conte_paires_personnages",
+        module: "contes",
+        type_reponse: "paires",
+        type_source: "conte",
+        libelle: "Associer les personnages d'un conte à leur trait",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT c.id AS source_id,
+                     'Associez chaque personnage du conte « ' || c.titre || ' » à son trait.' AS enonce,
+                     c.titre AS bonne,
+                     COALESCE('Chez les ' || c.peuple || ' : ', '') || x.detail || '.' AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     x.noms AS elements, x.traits AS droite
+                FROM jeu.conte c
+          CROSS JOIN LATERAL (
+                     SELECT array_agg(p.nom ORDER BY p.nom) AS noms,
+                            array_agg(p.trait ORDER BY p.nom) AS traits,
+                            string_agg(p.nom || ', ' || p.trait, ' ; ' ORDER BY p.nom) AS detail
+                       FROM (SELECT DISTINCT pe.nom, pe.trait
+                               FROM jeu.scene_conte s
+                               JOIN jeu.scene_personnage sp ON sp.scene_id = s.id
+                               JOIN jeu.personnage_conte pe ON pe.id = sp.personnage_id AND pe.deleted_at IS NULL
+                              WHERE s.conte_id = c.id AND s.deleted_at IS NULL
+                              ORDER BY pe.nom LIMIT 5) p) x
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND cardinality(x.noms) >= 3 AND $1::text[] IS NOT NULL",
+    },
+    // Les mauvaises réponses sont les « fausses morales » écrites par
+    // l'auteur : il en faut trois pour que la question soit dérivée.
+    Forme {
+        code: "conte_morale",
+        module: "contes",
+        type_reponse: "choix",
+        type_source: "conte",
+        libelle: "Retrouver la morale d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Fournis,
+        sql: "SELECT c.id AS source_id,
+                     'Quelle leçon le conte « ' || c.titre || ' » transmet-il ?' AS enonce,
+                     btrim(c.morale) AS bonne,
+                     COALESCE(NULLIF(btrim(left(c.contexte_recit, 400)), ''), btrim(c.morale)) AS explication,
+                     NULL::text AS media_url, pp.pays_id AS pays_id,
+                     c.morales_leurres AS distracteurs
+                FROM jeu.conte c
+           LEFT JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND btrim(COALESCE(c.morale, '')) <> '' AND $1::text[] IS NOT NULL",
+    },
+    // Un seul pays : un peuple partagé entre pays aurait plusieurs bonnes réponses.
+    Forme {
+        code: "conte_peuple_carte",
+        module: "contes",
+        type_reponse: "carte",
+        type_source: "conte",
+        libelle: "Situer sur la carte le pays d'un conte",
+        media_type: None,
+        distracteurs: Distracteurs::Aucun,
+        sql: "SELECT c.id AS source_id,
+                     'D''où vient le conte « ' || c.titre || ' » ? Désignez son pays sur la carte.' AS enonce,
+                     p.nom AS bonne,
+                     'Ce conte se raconte chez les ' || COALESCE(c.peuple, 'peuples de ce pays') || ' (' || p.nom || ').' AS explication,
+                     NULL::text AS media_url, p.id AS pays_id, p.id AS reponse_pays_id
+                FROM jeu.conte c
+                JOIN jeu.conte_pays pp ON pp.conte_id = c.id AND pp.principal
+                JOIN shared.pays p ON p.id = pp.pays_id
+               WHERE c.etat IN ('approuve', 'publie') AND c.deleted_at IS NULL
+                 AND (SELECT COUNT(*) FROM jeu.conte_pays x WHERE x.conte_id = c.id) = 1
+                 AND LOWER(p.code_iso2) = ANY($1)",
+    },
 ];
 
 #[derive(FromRow)]
@@ -951,6 +1141,11 @@ struct SourceEligible {
     explication: Option<String>,
     media_url: Option<String>,
     pays_id: Option<Uuid>,
+    /// Auteur et licence de la photo source (migration 49) ; formes à photo seulement.
+    #[sqlx(default)]
+    media_credit: Option<String>,
+    #[sqlx(default)]
+    media_source_url: Option<String>,
     /// Pour `Distracteurs::Fournis` seulement ; absente des autres requêtes.
     #[sqlx(default)]
     distracteurs: Option<Vec<String>>,
@@ -966,6 +1161,9 @@ struct SourceEligible {
     /// carte : le pays attendu.
     #[sqlx(default)]
     reponse_pays_id: Option<Uuid>,
+    /// Code ISO2 du pays (silhouette, pays mystère).
+    #[sqlx(default)]
+    iso: Option<String>,
 }
 
 /// Ce qu'une candidate écrit, selon le type de réponse de sa forme.
@@ -991,7 +1189,12 @@ fn tous_distincts(textes: &[String]) -> bool {
 fn composer_type(forme: &Forme, source: &SourceEligible) -> Option<Contenu> {
     use crate::models::admin::jeu::melanger;
     match forme.type_reponse {
-        "carte" => Some(Contenu { reponse_pays_id: Some(source.reponse_pays_id?), ..Default::default() }),
+        "carte" => Some(Contenu {
+            reponse_pays_id: Some(source.reponse_pays_id?),
+            // Pays mystère : les indices progressifs (feature 021).
+            valeurs: (forme.code == "mystere").then(|| source.elements.clone()).flatten(),
+            ..Default::default()
+        }),
         "ordre" => {
             let elements = source.elements.as_ref()?;
             if !(3..=6).contains(&elements.len()) || !tous_distincts(elements) {
@@ -1094,12 +1297,16 @@ pub async fn etat_des_formes(pool: &PgPool) -> Result<Vec<EtatForme>, sqlx::Erro
 /// d'une recette ne transforme pas une épreuve déjà revue en question sur une
 /// autre image.
 ///
-/// Une URL externe (`http…`) est gardée telle quelle : la copier demanderait un
-/// client HTTP, donc une dépendance nouvelle. `None` : fichier local introuvable.
+/// Une URL externe ne passe plus par ici : elle est rapatriée par
+/// `services::media_externe` (Lot 7). `None` : fichier local introuvable.
 fn copier_media(upload_dir: &str, url: &str) -> Option<String> {
     let url = url.trim();
+    // Silhouette (feature 021) : l'image est fabriquée, pas copiée.
+    if let Some(iso) = url.strip_prefix("silhouette:") {
+        return crate::services::silhouette::generer(upload_dir, iso);
+    }
     if url.starts_with("http://") || url.starts_with("https://") {
-        return Some(url.to_string());
+        return None;
     }
     let relatif = url.strip_prefix("/uploads/")?;
     if relatif.contains("..") {
@@ -1194,13 +1401,37 @@ pub async fn deriver_forme(
 
     let mut bilan = BilanForme { forme: forme.code, libelle: forme.libelle, ..Default::default() };
 
+    // (ISO2, nom) des pays d'Afrique : le réservoir régional des silhouettes.
+    let noms_par_iso: Vec<(String, String)> = if forme.code == "silhouette" {
+        sqlx::query_as("SELECT LOWER(code_iso2), nom FROM shared.pays WHERE LOWER(code_iso2) = ANY($1)")
+            .bind(codes_pays())
+            .fetch_all(pool)
+            .await?
+    } else {
+        Vec::new()
+    };
+
     for source in &sources {
         if deja.contains(&source.source_id) {
             bilan.deja_proposees += 1;
             continue;
         }
+        // Silhouette : les mauvaises réponses viennent de la même région.
+        let reservoir_region: Vec<String>;
+        let reservoir = match (forme.code, source.iso.as_deref()) {
+            ("silhouette", Some(iso)) => {
+                let region = crate::models::fiche_pays::region_depuis_code(Some(iso));
+                reservoir_region = noms_par_iso
+                    .iter()
+                    .filter(|(i, _)| crate::models::fiche_pays::region_depuis_code(Some(i)) == region)
+                    .map(|(_, n)| n.clone())
+                    .collect();
+                &reservoir_region
+            }
+            _ => &reservoir,
+        };
         let contenu = if forme.type_reponse == "choix" {
-            composer_propositions(forme, source, &reservoir).map(|(propositions, bonne)| Contenu {
+            composer_propositions(forme, source, reservoir).map(|(propositions, bonne)| Contenu {
                 propositions,
                 bonne_reponse: Some(bonne),
                 ..Default::default()
@@ -1215,6 +1446,17 @@ pub async fn deriver_forme(
 
         // Une forme à image copie son média ; sans fichier, pas de candidate.
         let media_url = match (forme.media_type, source.media_url.as_deref()) {
+            // Une image externe est RAPATRIÉE sous un nom aléatoire : son URL
+            // (flagcdn.com/ly.svg) donnerait la réponse avant la réponse.
+            (Some(_), Some(url)) if crate::services::media_externe::est_externe(url) => {
+                match crate::services::media_externe::rapatrier(upload_dir, url).await {
+                    Some(copie) => Some(copie),
+                    None => {
+                        bilan.sans_media += 1;
+                        continue;
+                    }
+                }
+            }
             (Some(_), Some(url)) => match copier_media(upload_dir, url) {
                 Some(copie) => Some(copie),
                 None => {
@@ -1232,9 +1474,9 @@ pub async fn deriver_forme(
                 (module_code, enonce, media_type, media_url, propositions, bonne_reponse,
                  explication, difficulte, pays_id, origine, type_source, source_id, forme,
                  source_empreinte, etat, type_reponse, solution, appariements, valeurs,
-                 reponse_pays_id)
+                 reponse_pays_id, media_credit, media_source_url)
              SELECT $1, $2, $3, $4, $5, $6, $7, 1, $8, 'derivee', $9, $10, $11,
-                    s.empreinte, 'candidate', $12, $13, $14, $15, $16
+                    s.empreinte, 'candidate', $12, $13, $14, $15, $16, $17, $18
                FROM jeu.v_source s
               WHERE s.type_source = $9 AND s.source_id = $10 AND s.visible
              ON CONFLICT (type_source, source_id, forme) WHERE origine = 'derivee' DO NOTHING",
@@ -1255,6 +1497,9 @@ pub async fn deriver_forme(
         .bind(&contenu.appariements)
         .bind(&contenu.valeurs)
         .bind(contenu.reponse_pays_id)
+        // Un crédit sans média violerait ck_epreuve_media_credit.
+        .bind(source.media_credit.as_deref().filter(|_| media_url.is_some()))
+        .bind(source.media_source_url.as_deref().filter(|_| media_url.is_some()))
         .execute(pool)
         .await?
         .rows_affected();

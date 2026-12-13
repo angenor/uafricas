@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { type ExpertAPI, PROFILS_PROFESSIONNELS } from '~/composables/useExperts'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 const { t } = useI18n()
 
@@ -49,27 +50,38 @@ const situations = computed(() =>
 
 const lieu = computed(() =>
   [props.expert.ville, props.expert.pays].filter(Boolean).join(', '))
+
+/** Lien avec l'Afrique ; l'afro-descendant porte aussi son pays de naissance. */
+const lien = computed(() => {
+  const libelle = libelleLienAfrique(props.expert.lienAfrique)
+  if (!libelle) return null
+  return props.expert.paysNaissance ? `${libelle} (${props.expert.paysNaissance})` : libelle
+})
 </script>
 
 <template>
-  <article class="flex flex-col overflow-hidden rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat">
+  <article class="flex flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat">
     <NuxtLink :to="`/profil/${expert.id}`" class="group relative block aspect-[4/3] overflow-hidden bg-af-fond">
       <img
         v-if="photo"
         :src="photo"
         :alt="t('experts.carte.photo_de', { nom: nomComplet })"
-        class="size-full object-cover transition duration-300 group-hover:scale-105"
+        class="size-full object-cover transition duration-300"
       />
       <span v-else class="grid size-full place-items-center text-4xl font-bold text-af-chocolat/40">
         {{ initiales }}
       </span>
 
-      <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4">
+      <div class="absolute inset-x-0 bottom-0 p-4 bg-black/50">
         <h3 class="text-[17px]/[1.4] font-bold text-white">{{ nomComplet }}</h3>
         <p class="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px]/[1.4] text-white/85">
           <span v-if="lieu" class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-location-dot" />
             {{ lieu }}
+          </span>
+          <span v-if="lien" class="flex items-center gap-1.5">
+            <font-awesome-icon icon="fa-solid fa-earth-africa" />
+            {{ lien }}
           </span>
           <span class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-briefcase" />

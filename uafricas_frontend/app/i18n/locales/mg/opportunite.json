@@ -43,7 +43,10 @@
       "podium": "Lampihazo",
       "quatre_dix": "Laharana 4 ka hatramin'ny 10",
       "onze_vingt_cinq": "Laharana 11 ka hatramin'ny 25",
-      "au_dela": "Mihoatra izany"
+      "au_dela": "Mihoatra izany",
+      "premier": "1er",
+      "deuxieme": "2e",
+      "troisieme": "3e"
     }
   },
   "erreurs": {

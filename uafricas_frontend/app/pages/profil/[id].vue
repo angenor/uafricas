@@ -1,15 +1,21 @@
 <script setup lang="ts">
+import type { TitreMembreAPI } from '~/composables/useLigue'
 import type { BiblioHumaineAPI } from '~/composables/useBibliothequeHumaine'
 import type { ExpertAPI } from '~/composables/useExperts'
 import type { MembreAPI } from '~/composables/useMembres'
 import type { EtatRelation, MembreLightAPI } from '~/composables/useAmis'
 import type { BadgeObtenu } from '~/composables/useEngagement'
 import { useUserStore } from '~/stores/user'
+import { libelleLienAfrique } from '~/utils/lienAfrique'
 
 definePageMeta({ layout: false })
 
 const route = useRoute()
 const id = route.params.id as string
+
+/** Titres de jeu détenus par le membre (feature 017) : Champion, Légende locale, Griot. */
+const { titresMembre } = useLigue()
+const titresJeu = ref<TitreMembreAPI[]>([])
 
 const { obtenirBiblio } = useBibliothequeHumaine()
 const { obtenirExpert } = useExperts()
@@ -29,12 +35,12 @@ const badgesPublics = ref<BadgeObtenu[]>([])
 const CLASSES_BADGE: Record<string, string> = {
   green: 'bg-custom-green/10 text-custom-green ring-custom-green/30',
   chocolat: 'bg-custom-chocolat/10 text-custom-chocolat ring-custom-chocolat/30',
-  amber: 'bg-amber-50 text-amber-700 ring-amber-200',
-  sky: 'bg-sky-50 text-sky-700 ring-sky-200',
-  violet: 'bg-violet-50 text-violet-700 ring-violet-200',
-  rose: 'bg-rose-50 text-rose-600 ring-rose-200',
-  slate: 'bg-slate-100 text-slate-700 ring-slate-300',
-  gray: 'bg-gray-100 text-gray-600 ring-gray-200',
+  amber: 'bg-af-or/15 text-af-chocolat ring-af-or/40',
+  sky: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
+  violet: 'bg-af-indigo/10 text-af-indigo ring-af-indigo/30',
+  rose: 'bg-af-faux/10 text-af-faux ring-af-faux/30',
+  slate: 'bg-af-fond text-af-corps ring-af-bordure',
+  gray: 'bg-af-fond text-af-corps ring-af-bordure',
 }
 
 const classesBadge = (couleur: string | null) =>
@@ -143,6 +149,8 @@ const profil = computed(() => {
       pays: membre.value.pays || biblio.value?.pays || expert.value?.pays || null,
       ville: membre.value.ville || biblio.value?.ville || expert.value?.ville || null,
       dateInscription: membre.value.dateInscription,
+      lienAfrique: membre.value.lienAfrique ?? expert.value?.lienAfrique ?? null,
+      paysNaissance: membre.value.paysNaissance ?? expert.value?.paysNaissance ?? null,
     }
   }
   // Fallback si l'endpoint membre echoue mais biblio/expert disponible
@@ -156,6 +164,8 @@ const profil = computed(() => {
       pays: biblio.value.pays,
       ville: biblio.value.ville,
       dateInscription: biblio.value.dateInscription,
+      lienAfrique: null,
+      paysNaissance: null,
     }
   }
   if (expert.value) {
@@ -168,6 +178,8 @@ const profil = computed(() => {
       pays: expert.value.pays,
       ville: expert.value.ville,
       dateInscription: expert.value.dateInscription,
+      lienAfrique: expert.value.lienAfrique ?? null,
+      paysNaissance: expert.value.paysNaissance ?? null,
     }
   }
   return null
@@ -195,6 +207,16 @@ useHead({
   ),
 })
 
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots. Seulement ce que la fiche publique montre déjà : nom, photo, pays, biographie.
+const { data: apercu } = await useAsyncData(`apercu-profil-${id}`, () => obtenirMembre(id).catch(() => null))
+useApercuSocial(() => apercu.value && {
+  titre: `${apercu.value.prenom} ${apercu.value.nom}`,
+  description: apercu.value.biographie || `Membre d’AfricanS${apercu.value.pays ? `, ${apercu.value.pays}` : ''}.`,
+  image: apercu.value.photoUrl,
+  type: 'profile',
+})
+
 const photoComplete = computed(() => {
   const url = profil.value?.photoUrl
   if (!url) return null
@@ -211,6 +233,7 @@ const dateInscriptionFormatee = computed(() => {
 
 onMounted(async () => {
   chargement.value = true
+  titresMembre(id).then((t) => { titresJeu.value = t }).catch(() => { titresJeu.value = [] })
   const [m, b, e, bg] = await Promise.all([
     obtenirMembre(id).catch(() => null),
     obtenirBiblio(id).catch(() => null),
@@ -268,11 +291,11 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-6">
-      <div class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
-      <div class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div class="h-40 animate-pulse rounded-lg bg-af-bordure" />
+      <div class="h-64 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!profil" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!profil" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-user-slash" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ $t('profil.fiche.introuvable') }}</p>
       <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
@@ -285,13 +308,23 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
 
     <div v-else class="flex flex-col gap-6">
       <!-- Identité -->
-      <section class="flex flex-col items-center gap-5 rounded-[10px] border border-af-bordure bg-white p-6 text-center sm:flex-row sm:items-start sm:text-start">
+      <section class="flex flex-col items-center gap-5 rounded-lg border border-af-bordure bg-af-surface p-6 text-center sm:flex-row sm:items-start sm:text-start">
         <AfricansAvatar :nom="`${profil.prenom} ${profil.nom}`" :src="photoComplete" :taille="112" />
 
         <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
             <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ profil.prenom }} {{ profil.nom }}</h1>
             <EngagementBadgeStatut :utilisateur-id="id" taille="sm" />
+          </div>
+          <div v-if="titresJeu.length" class="mt-2 flex flex-wrap justify-center gap-2 sm:justify-start">
+            <span
+              v-for="t in titresJeu"
+              :key="t.libelle"
+              class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat/10 px-2.5 py-0.5 text-[12px]/[1.4] font-semibold text-af-chocolat"
+            >
+              <font-awesome-icon :icon="t.titre === 'griot' ? 'fa-solid fa-feather' : t.titre === 'champion' ? 'fa-solid fa-crown' : 'fa-solid fa-fire'" />
+              {{ t.libelle }}
+            </span>
           </div>
           <p v-if="profil.fonction" class="mt-1 text-[16px]/[1.4] font-bold text-af-chocolat">
             {{ profil.fonction }}
@@ -325,6 +358,10 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
               <font-awesome-icon icon="fa-solid fa-location-dot" class="text-af-chocolat" />
               {{ [profil.ville, profil.pays].filter(Boolean).join(', ') }}
             </span>
+            <span v-if="libelleLienAfrique(profil.lienAfrique)" class="flex items-center gap-1.5">
+              <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-af-chocolat" />
+              {{ libelleLienAfrique(profil.lienAfrique) }}<template v-if="profil.paysNaissance"> (naissance : {{ profil.paysNaissance }})</template>
+            </span>
             <span v-if="dateInscriptionFormatee" class="flex items-center gap-1.5 text-af-atone">
               <font-awesome-icon icon="fa-solid fa-calendar" />
               {{ $t('profil.fiche.membre_depuis', { date: dateInscriptionFormatee }) }}
@@ -334,7 +371,7 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
       </section>
 
       <!-- Onglets : « À propos » toujours, les deux autres selon les rôles -->
-      <section class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+      <section class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
         <AfricansOnglets
           v-if="onglets.length > 1"
           :model-value="ongletActif"
@@ -394,11 +431,11 @@ const estVisiteurAnonyme = computed(() => !userStore.isAuthenticated)
             </h2>
 
             <div class="grid gap-4 sm:grid-cols-3">
-              <div class="rounded-[10px] bg-af-fond p-4">
+              <div class="rounded-lg bg-af-fond p-4">
                 <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.domaine') }}</p>
                 <p class="text-[14px]/[1.4] font-bold">{{ expert.expertiseInfo.domaine }}</p>
               </div>
-              <div class="rounded-[10px] bg-af-fond p-4">
+              <div class="rounded-lg bg-af-fond p-4">
                 <p class="mb-1 text-[12px]/[1.4] font-bold tracking-wide text-af-atone uppercase">{{ $t('profil.fiche.experience') }}</p>
                 <p class="text-[14px]/[1.4] font-bold">{{ $t('profil.fiche.annees', expert.expertiseInfo.nbAnneesExperience) }}</p>
               </div>

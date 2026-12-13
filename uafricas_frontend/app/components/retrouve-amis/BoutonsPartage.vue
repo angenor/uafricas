@@ -131,7 +131,7 @@ const reseaux = computed<OptionReseau[]>(() => [
 
 <template>
   <div class="mt-6">
-    <div class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-af-bordure/60">
+    <div class="rounded-lg bg-af-surface p-6 shadow-md ring-1 ring-af-bordure/60">
       <div class="flex items-center justify-between mb-5">
         <h2 class="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-af-atone-2">
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-af-chocolat" />

@@ -9,7 +9,7 @@
       <button
         @click="toggleSidebar"
         :class="state.show ? 'ms-6 w-12 h-12' : 'ms-20 w-14 h-14 rotate-180'"
-        class="rounded-full hover:text-indigo-800 bg-gray-500/40 -mt-4 cursor-pointer transition-all duration-300 flex items-center justify-center"
+        class="rounded-full hover:text-af-indigo bg-af-atone/40 -mt-4 cursor-pointer transition-all duration-300 flex items-center justify-center"
         :aria-label="state.show ? t('coquille.lateral.fermer') : t('coquille.lateral.ouvrir')"
       >
         <font-awesome-icon
@@ -29,7 +29,7 @@
 
       <!-- Soumettre un projet (lien direct) -->
       <NuxtLink to="/soumettre-projet" @click="state.pointer = null">
-        <div class="text-white mt-6 whitespace-normal cursor-pointer hover:scale-110 transition-transform text-center">
+        <div class="text-white mt-6 whitespace-normal cursor-pointer transition-transform text-center">
           <img class="w-10 h-10 mx-auto" src="/icons/soumettre.png" :alt="t('coquille.lateral.soumettre_alt')" />
           <div class="text-xs mt-1 px-1 leading-tight">{{ t('coquille.lateral.soumettre') }}</div>
         </div>
@@ -50,7 +50,7 @@
       <div
         v-if="state.show && state.pointer === item.id"
         :ref="(el) => { if (el) enregistrerPopup(el as HTMLElement) }"
-        class="fixed left-30 z-70 w-72 rounded-xl shadow-xl border border-gray-100 overflow-hidden bg-white"
+        class="fixed left-30 z-70 w-72 rounded-lg shadow-md border border-af-bordure overflow-hidden bg-af-surface"
         :style="{ top: item.popupTop }"
       >
         <!-- En-tête avec gradient -->
@@ -63,7 +63,7 @@
           />
           <div class="absolute inset-0 bg-black/10" />
           <div class="relative p-3.5 z-10">
-            <p class="text-white font-bold text-sm drop-shadow-sm">{{ t(item.label) }}</p>
+            <p class="text-white font-bold text-sm">{{ t(item.label) }}</p>
             <p class="text-white/80 text-[11px] mt-0.5 leading-snug">{{ t(item.description) }}</p>
           </div>
         </div>
@@ -74,17 +74,17 @@
             v-for="link in item.links"
             :key="link.to"
             :to="link.to"
-            class="group flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-gray-50 transition-all duration-150"
+            class="group flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-af-fond transition-all duration-150"
             @click="state.pointer = null"
           >
-            <div class="shrink-0 w-7 h-7 rounded-md bg-orange-50 text-custom-chocolat flex items-center justify-center mt-0.5 group-hover:bg-green-50 group-hover:text-custom-green transition-colors duration-150">
+            <div class="shrink-0 w-7 h-7 rounded-md bg-af-chocolat/10 text-custom-chocolat flex items-center justify-center mt-0.5 group-hover:bg-af-vert/10 group-hover:text-custom-green transition-colors duration-150">
               <font-awesome-icon :icon="link.icon" class="text-xs" />
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-medium text-gray-800 group-hover:text-custom-green transition-colors duration-150">
+              <p class="text-sm font-medium text-af-encre group-hover:text-custom-green transition-colors duration-150">
                 {{ t(link.label) }}
               </p>
-              <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">{{ t(link.description) }}</p>
+              <p class="text-[11px] text-af-atone mt-0.5 leading-snug">{{ t(link.description) }}</p>
             </div>
           </NuxtLink>
         </div>
@@ -226,7 +226,7 @@ const menuItems: MenuItem[] = [
     label: 'coquille.lateral.attout.label',
     description: 'coquille.lateral.attout.description',
     popupTop: '11rem',
-    gradient: 'bg-linear-to-br from-amber-700 to-orange-900',
+    gradient: 'bg-af-chocolat',
     image: '/images/danse-afrique.jpg',
     links: [
       { label: 'coquille.lateral.attout.liens.codi_moi.label', to: '/codi-moi', description: 'coquille.lateral.attout.liens.codi_moi.description', icon: 'fa-solid fa-book-open' },
@@ -252,7 +252,7 @@ const menuItems: MenuItem[] = [
     label: 'coquille.lateral.engager.label',
     description: 'coquille.lateral.engager.description',
     popupTop: '15.5rem',
-    gradient: 'bg-linear-to-br from-teal-600 to-cyan-800',
+    gradient: 'bg-af-vert',
     image: '/images/fiche-opportunite.jpg',
     links: [
       { label: 'coquille.lateral.engager.liens.devenir_expert.label', to: '/devenir-expert', description: 'coquille.lateral.engager.liens.devenir_expert.description', icon: 'fa-solid fa-hand-holding-heart' },
@@ -267,7 +267,7 @@ const menuItems: MenuItem[] = [
     label: 'coquille.lateral.reseautage.label',
     description: 'coquille.lateral.reseautage.description',
     popupTop: '21rem',
-    gradient: 'bg-linear-to-br from-violet-700 to-purple-900',
+    gradient: 'bg-af-indigo',
     image: '/images/education.png',
     links: [
       { label: 'coquille.lateral.reseautage.liens.retrouver_profil.label', to: '/retrouver-profil', description: 'coquille.lateral.reseautage.liens.retrouver_profil.description', icon: 'fa-solid fa-magnifying-glass' },

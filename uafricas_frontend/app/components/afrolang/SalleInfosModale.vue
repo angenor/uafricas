@@ -9,7 +9,7 @@
     <template v-if="salle">
       <!-- Vignette en tête, comme sur la maquette : elle rattache la modale à
            la carte d'où elle a été ouverte. -->
-      <div class="-mt-2 mb-6 aspect-[16/6] w-full overflow-hidden rounded-[10px] bg-af-bordure">
+      <div class="-mt-2 mb-6 aspect-[16/6] w-full overflow-hidden rounded-lg bg-af-bordure">
         <img v-if="salle.image_couverture_url" :src="salle.image_couverture_url" alt="" class="size-full object-cover" />
       </div>
 
@@ -32,7 +32,7 @@
            elle s'applique, parce qu'elle invalide toutes les suivantes. -->
       <p
         v-if="salle.desactivee_admin"
-        class="mt-6 flex items-start gap-3 rounded-[10px] border border-af-live/30 bg-af-live/[0.05] px-4 py-3 text-[14px]/[1.4] text-af-corps"
+        class="mt-6 flex items-start gap-3 rounded-lg border border-af-live/30 bg-af-live/[0.05] px-4 py-3 text-[14px]/[1.4] text-af-corps"
       >
         <font-awesome-icon icon="fa-solid fa-ban" class="mt-1 text-af-live" />
         <span>

@@ -140,7 +140,7 @@ chargerAvis()
 
     <div class="min-w-0">
       <!-- Filtres -->
-      <div class="bg-white rounded-lg shadow-sm border border-af-bordure p-3 mb-8">
+      <div class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-3 mb-8">
         <form @submit.prevent="soumettreRecherche" class="space-y-3">
           <!-- Barre de recherche -->
           <div class="relative">
@@ -166,7 +166,7 @@ chargerAvis()
               <select
                 id="filtre-pays"
                 v-model="paysId"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-white"
+                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-af-surface"
               >
                 <option value="">
                   {{ t('amis.rechercher.tous_territoires') }}
@@ -213,7 +213,7 @@ chargerAvis()
               <select
                 id="filtre-tri"
                 v-model="tri"
-                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-white"
+                class="w-full rounded-lg border border-af-bordure px-3 py-2 text-sm text-af-encre focus:border-af-chocolat focus:ring-2 focus:border-af-chocolat/20 focus:outline-none transition-colors bg-af-surface"
               >
                 <option value="created_at">
                   {{ t('amis.rechercher.plus_recents') }}
@@ -259,7 +259,7 @@ chargerAvis()
         <p class="text-af-live text-sm">{{ erreur }}</p>
       </div>
 
-      <div v-else-if="avis.length === 0" class="bg-white rounded-lg shadow-sm border border-af-bordure p-12 text-center">
+      <div v-else-if="avis.length === 0" class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-12 text-center">
         <div class="w-16 h-16 mx-auto mb-4 bg-af-fond text-af-atone-2 rounded-full flex items-center justify-center">
           <font-awesome-icon :icon="['fas', 'magnifying-glass']" class="text-xl" />
         </div>

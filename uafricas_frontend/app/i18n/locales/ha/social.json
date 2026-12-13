@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: daidaiton da aka adana",
       "avis_suspendu": "Africonnect: sanarwar nema da aka dakatar",
       "demande_retrait": "Africonnect: buƙatun cirewa",
-      "defaut": "Sanarwa"
+      "defaut": "Sanarwa",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "An sami daidaito ga ɗaya daga cikin sanarwar neman ku.",

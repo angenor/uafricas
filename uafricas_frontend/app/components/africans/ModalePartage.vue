@@ -35,6 +35,8 @@ const props = withDefaults(defineProps<{
    * connecter, à la place de la légende et du bouton d'envoi.
    */
   estConnecte?: boolean
+  /** Réseaux et lien seulement : pour un contenu qui n'a pas de place sur le mur. */
+  sansMur?: boolean
 }>(), {
   estConnecte: true,
 })
@@ -91,6 +93,23 @@ const partagerReseau = (r: { url: string, reseau?: ReseauExterne }) => {
   // pas empêcher le partage lui-même.
   if (r.reseau && props.typeObjet && props.objetId) {
     tracerPartage(props.typeObjet, props.objetId, r.reseau)
+  }
+}
+
+// Feuille de partage du téléphone (WhatsApp, Messenger, SMS…) quand le
+// navigateur en offre une : elle couvre les applications qui n'ont pas d'URL de
+// partage. Lue à l'ouverture, `navigator` n'existant pas au rendu serveur.
+const partageNatif = ref(false)
+watch(() => props.isOpen, (ouvert) => {
+  if (ouvert && import.meta.client) partageNatif.value = typeof navigator.share === 'function'
+}, { immediate: true })
+
+const partagerAvecLeTelephone = async () => {
+  try {
+    await navigator.share({ title: props.textePartage, text: props.textePartage, url: urlPage.value })
+  }
+  catch {
+    // Annulé par le membre, ou refusé par le navigateur : rien à signaler.
   }
 }
 
@@ -163,6 +182,16 @@ defineExpose({
           </button>
 
           <button
+            v-if="partageNatif"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-lg border border-af-bordure px-3.5 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
+            @click="partagerAvecLeTelephone"
+          >
+            <font-awesome-icon icon="fa-solid fa-share-nodes" />
+            Autres applications
+          </button>
+
+          <button
             type="button"
             class="inline-flex items-center gap-2 rounded-lg border border-af-bordure px-3.5 py-2.5 text-[14px]/[1.4] font-bold text-af-corps transition hover:border-af-chocolat"
             @click="copierLien"
@@ -174,6 +203,9 @@ defineExpose({
       </div>
 
       <!-- Invitation à se connecter, à la place de la légende. -->
+      <p v-if="sansMur && erreur" role="alert" class="text-[12px]/[1.4] text-af-live">{{ erreur }}</p>
+
+      <template v-if="!sansMur">
       <p v-if="!estConnecte" class="text-center text-[14px]/[1.4] text-af-corps">
         <i18n-t scope="global" keypath="coquille.partage.connexion_mur" tag="span">
           <template #lien>
@@ -203,9 +235,10 @@ defineExpose({
           </span>
         </div>
       </div>
+      </template>
     </div>
 
-    <template v-if="!succes && estConnecte" #actions>
+    <template v-if="!succes && estConnecte && !sansMur" #actions>
       <button
         type="button"
         :disabled="enCours"

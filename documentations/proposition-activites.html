@@ -1,0 +1,675 @@
+<title>Activités Africans, version 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap">
+<style>
+/* Mise en page : colonne de lecture + maquettes de téléphone à droite de chaque mécanique ; jetons repris de main.css (af-*) */
+:root{
+  --fond:#F5F5F5; --surface:#FFFFFF; --bordure:#E3E1DE; --encre:#16161D; --corps:#33363F; --atone:#7A7A93;
+  --chocolat:#A74916; --orange:#FF8746; --vert:#1C8C1C; --live:#E00004; --bleu:#2B5FB8; --or:#C98A12;
+  --teinte:#FBEFE7; --teinte-vert:#E7F3E7; --teinte-bleu:#E8EEF8;
+  --ombre:0 1px 2px rgba(22,22,29,.06),0 8px 24px rgba(22,22,29,.06);
+  --f-texte:"Inter",ui-sans-serif,system-ui,sans-serif; --f-titre:"Oswald","Arial Narrow",Impact,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fond:#0B0B0F; --surface:#17171C; --bordure:#2C2C35; --encre:#F5F5F7; --corps:#C6C6D0; --atone:#8F8FA6;
+  --chocolat:#E86A2C; --orange:#FF9A63; --vert:#3DB83D; --live:#FF3B3E; --bleu:#6E9BEA; --or:#E3A93A;
+  --teinte:#2A1C14; --teinte-vert:#15261A; --teinte-bleu:#162033;
+  --ombre:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --fond:#0B0B0F; --surface:#17171C; --bordure:#2C2C35; --encre:#F5F5F7; --corps:#C6C6D0; --atone:#8F8FA6;
+  --chocolat:#E86A2C; --orange:#FF9A63; --vert:#3DB83D; --live:#FF3B3E; --bleu:#6E9BEA; --or:#E3A93A;
+  --teinte:#2A1C14; --teinte-vert:#15261A; --teinte-bleu:#162033;
+  --ombre:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--fond);color:var(--corps);font-family:var(--f-texte);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1120px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:72px}
+h1,h2,h3{font-family:var(--f-titre);color:var(--encre);text-wrap:balance;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.1;text-transform:uppercase}
+h3{font-size:1.25rem;line-height:1.2}
+p{margin:0;max-width:65ch}
+.surtitre{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--chocolat)}
+.degrade{background:linear-gradient(90deg,var(--orange),var(--chocolat));color:#fff}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:600 .95rem var(--f-texte);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.btn-contour{background:transparent;color:var(--chocolat);border:1.5px solid var(--chocolat)}
+.pastille{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.p-live{background:var(--live);color:#fff}
+.p-vert{background:var(--teinte-vert);color:var(--vert)}
+.p-choc{background:var(--teinte);color:var(--chocolat)}
+.p-bleu{background:var(--teinte-bleu);color:var(--bleu)}
+.point-live{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* ── En-tête ── */
+.tete{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.tete .intro{display:flex;flex-direction:column;gap:18px}
+.tete .intro p{font-size:1.1rem}
+.chiffres{display:flex;flex-wrap:wrap;gap:24px;margin-top:6px}
+.chiffres div{display:flex;flex-direction:column}
+.chiffres b{font:700 1.8rem var(--f-titre);color:var(--encre);font-variant-numeric:tabular-nums}
+.chiffres span{font-size:.82rem;color:var(--atone)}
+.avant{background:var(--surface);border:1px solid var(--bordure);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--ombre)}
+.avant h3{font-size:1rem;text-transform:uppercase;letter-spacing:.05em}
+.avant ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.93rem}
+.avant li::marker{color:var(--chocolat)}
+
+/* ── Sections ── */
+section{display:flex;flex-direction:column;gap:24px}
+.sec-tete{display:flex;flex-direction:column;gap:10px}
+.boucles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.boucle{background:var(--surface);border:1px solid var(--bordure);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.boucle b{font:600 1.1rem var(--f-titre);color:var(--encre);text-transform:uppercase}
+.boucle span{font-size:.9rem}
+
+/* ── Mécanique : texte + maquette ── */
+.meca{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start;padding-top:32px;border-top:1px solid var(--bordure)}
+.meca:nth-of-type(even) .tel-zone{order:-1}
+.meca .txt{display:flex;flex-direction:column;gap:14px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.regles{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.regles li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;font-size:.93rem;padding-bottom:8px;border-bottom:1px dashed var(--bordure)}
+.regles li:last-child{border-bottom:0}
+.regles b{color:var(--encre);font-weight:600}
+.reutil{font-size:.88rem;background:var(--teinte-vert);color:var(--corps);border-radius:10px;padding:10px 14px}
+.reutil b{color:var(--vert)}
+.tel-zone{display:flex;justify-content:center}
+.tel{width:320px;max-width:100%;background:var(--fond);border:10px solid #16161D;border-radius:36px;overflow:hidden;box-shadow:var(--ombre);display:flex;flex-direction:column}
+.tel-barre{height:26px;display:flex;justify-content:center;align-items:center;background:var(--surface)}
+.tel-barre::before{content:"";width:80px;height:6px;border-radius:6px;background:var(--bordure)}
+.tel-app{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 10px;background:var(--surface);border-bottom:1px solid var(--bordure);font-size:.8rem}
+.logo{font:700 1rem var(--f-titre);color:var(--chocolat)}
+.tel-corps{padding:12px;display:flex;flex-direction:column;gap:10px;min-height:440px}
+.carte{background:var(--surface);border-radius:14px;border:1px solid var(--bordure);padding:12px;display:flex;flex-direction:column;gap:10px}
+.qui{display:flex;align-items:center;gap:8px;font-size:.78rem}
+.avatar{width:28px;height:28px;border-radius:50%;flex:none}
+.qui b{color:var(--encre);display:block;font-size:.82rem}
+.petit{font-size:.75rem;color:var(--atone)}
+
+/* Photos factices : scènes en dégradé */
+.photo{border-radius:10px;aspect-ratio:3/4;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:.72rem;font-weight:600;border:0;cursor:pointer;text-align:left;width:100%}
+.photo span{text-shadow:0 1px 3px rgba(0,0,0,.6);position:relative;z-index:1}
+.ph-a{background:radial-gradient(circle at 50% 55%,#F3E2B8 0 22%,#D9A75A 23% 30%,transparent 31%),radial-gradient(circle at 35% 40%,#E7663A 0 7%,transparent 8%),linear-gradient(160deg,#6B3A1F,#2E1A10)}
+.ph-b{background:radial-gradient(circle at 50% 55%,#C9572A 0 24%,#8E3414 25% 31%,transparent 32%),radial-gradient(circle at 60% 45%,#3F7D2C 0 6%,transparent 7%),linear-gradient(200deg,#1F3B5C,#0F1D2E)}
+.ph-c{background:linear-gradient(180deg,#F2A65A 0 35%,#B85C2E 35% 60%,#5B2C14 60%)}
+.ph-d{background:linear-gradient(180deg,#7FB8E0 0 45%,#2F7A3B 45% 70%,#1C4A24 70%)}
+.ph-e{background:repeating-linear-gradient(45deg,#1C8C1C 0 10px,#F2C230 10px 20px,#C0392B 20px 30px)}
+.ph-f{background:repeating-linear-gradient(-45deg,#2B5FB8 0 9px,#F5F5F5 9px 18px,#E86A2C 18px 27px)}
+.duel-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.vs{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 .85rem var(--f-titre);z-index:2;border:3px solid var(--surface)}
+.photo .res{position:absolute;inset:0;background:rgba(22,22,29,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:2;font-size:.75rem}
+.photo .res b{font:700 1.8rem var(--f-titre)}
+.photo.choisie{outline:3px solid var(--orange);outline-offset:2px}
+.barre-res{height:8px;border-radius:8px;background:var(--bordure);overflow:hidden;display:flex}
+.barre-res i{display:block;height:100%}
+.actions{display:flex;justify-content:space-between;font-size:.75rem;color:var(--atone)}
+
+/* Match en direct */
+.match{background:#101015;border-radius:14px;overflow:hidden;color:#fff;display:flex;flex-direction:column}
+.match-ecran{display:grid;grid-template-columns:1fr 1fr;height:190px;position:relative}
+.camp{display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:2px}
+.camp-a{background:linear-gradient(160deg,#F28C28,#7A3510)}
+.camp-b{background:linear-gradient(200deg,#2E8B57,#0E3B22)}
+.camp b{font:600 1rem var(--f-titre);text-transform:uppercase}
+.camp small{font-size:.68rem;opacity:.85}
+.chrono{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);border-radius:8px;padding:2px 10px;font:700 .95rem var(--f-titre);font-variant-numeric:tabular-nums}
+.score{display:flex;height:22px;font:700 .75rem var(--f-texte);font-variant-numeric:tabular-nums}
+.score div{display:flex;align-items:center;padding:0 8px;transition:width .6s ease}
+.score .sa{background:#F28C28;justify-content:flex-start}
+.score .sb{background:#2E8B57;justify-content:flex-end}
+.podium{display:flex;justify-content:space-between;padding:8px 10px;font-size:.68rem;gap:8px}
+.podium div{display:flex;gap:4px;align-items:center}
+.mini{width:20px;height:20px;border-radius:50%;border:2px solid #F2C230}
+.cadeaux{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 10px 10px}
+.cadeau{background:#1E1E26;border:1px solid #2C2C35;border-radius:10px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:600 .62rem var(--f-texte);cursor:pointer}
+.cadeau i{width:20px;height:20px;border-radius:6px;display:block}
+.cadeau em{font-style:normal;color:#A8A8BD;font-weight:500}
+.voix{margin:0 10px 10px;border-radius:10px;padding:8px;text-align:center;font-weight:700;font-size:.8rem}
+
+/* Tournoi */
+.tableau{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:.66rem}
+.tour{display:flex;flex-direction:column;gap:6px;justify-content:space-around;height:100%}
+.tour h4{margin:0;font:600 .66rem var(--f-texte);color:var(--atone);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.case{background:var(--surface);border:1px solid var(--bordure);border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;gap:4px}
+.case.g{border-color:var(--vert);color:var(--encre);font-weight:600}
+.case.enjeu{border-color:var(--orange);background:var(--teinte)}
+.case.vide{color:var(--atone);border-style:dashed}
+
+/* Joute */
+.bulle{border-radius:12px;padding:8px 10px;font-size:.78rem;max-width:88%}
+.bulle.g{background:var(--teinte);align-self:flex-start;border-bottom-left-radius:4px}
+.bulle.d{background:var(--teinte-bleu);align-self:flex-end;border-bottom-right-radius:4px}
+.bulle b{display:block;font-size:.68rem;color:var(--atone);font-weight:600}
+.reponses{display:flex;flex-direction:column;gap:6px}
+.rep{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--bordure);border-radius:10px;padding:7px 10px;font-size:.76rem;background:var(--surface);color:var(--corps);cursor:pointer;font-family:var(--f-texte);text-align:left}
+.rep.on{border-color:var(--orange);background:var(--teinte)}
+.rep span:last-child{font-weight:700;color:var(--chocolat);font-variant-numeric:tabular-nums}
+
+/* Quiz */
+.decompte{display:flex;gap:6px;justify-content:center}
+.decompte div{background:var(--encre);color:var(--surface);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;min-width:48px}
+.decompte b{font:700 1.3rem var(--f-titre);font-variant-numeric:tabular-nums}
+.decompte small{font-size:.6rem;text-transform:uppercase;opacity:.75}
+.question{font-weight:600;color:var(--encre);font-size:.9rem}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.choix div{border:1px solid var(--bordure);border-radius:10px;padding:8px;font-size:.78rem;text-align:center;background:var(--surface)}
+.choix div.ok{border-color:var(--vert);background:var(--teinte-vert);color:var(--vert);font-weight:700}
+.pays-restants{display:flex;flex-direction:column;gap:5px;font-size:.72rem}
+.pays-restants div{display:grid;grid-template-columns:70px 1fr 34px;gap:6px;align-items:center}
+.pays-restants i{display:block;height:7px;border-radius:7px;background:linear-gradient(90deg,var(--orange),var(--chocolat))}
+.pays-restants span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+
+/* Ligue */
+.ligue{display:flex;flex-direction:column;font-size:.76rem}
+.ligue div{display:grid;grid-template-columns:22px 1fr 54px;gap:6px;padding:6px 8px;border-radius:8px;align-items:center}
+.ligue .monte{background:var(--teinte-vert)}
+.ligue .moi{background:var(--teinte);font-weight:700;color:var(--encre)}
+.ligue .descend{background:rgba(224,0,4,.07)}
+.ligue span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ligue .sep{display:block;font-size:.62rem;color:var(--atone);text-transform:uppercase;letter-spacing:.06em;padding:4px 8px}
+.serie{display:flex;gap:4px;justify-content:space-between}
+.serie span{flex:1;height:30px;border-radius:7px;background:var(--bordure);display:grid;place-items:center;font-size:.62rem;font-weight:700;color:var(--atone)}
+.serie span.f{background:linear-gradient(180deg,var(--orange),var(--chocolat));color:#fff}
+
+/* Nouvelle page Activités */
+.ecran{background:var(--surface);border:1px solid var(--bordure);border-radius:16px;overflow:hidden;box-shadow:var(--ombre)}
+.ecran-barre{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--bordure);align-items:center}
+.ecran-barre i{width:10px;height:10px;border-radius:50%;background:var(--bordure)}
+.ecran-barre span{margin-left:12px;font-size:.78rem;color:var(--atone)}
+.ecran-grille{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;min-height:420px}
+.nav-l{border-right:1px solid var(--bordure);padding:14px 10px;display:flex;flex-direction:column;gap:4px;font-size:.78rem}
+.nav-l div{padding:6px 8px;border-radius:8px}
+.nav-l .on{background:var(--teinte);color:var(--chocolat);font-weight:700}
+.centre{padding:16px;display:flex;flex-direction:column;gap:14px;background:var(--fond);min-width:0}
+.une{border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:linear-gradient(120deg,#2A140A,#6B2A0E 55%,#A74916);color:#fff}
+.une h4{margin:4px 0;font:600 1.3rem var(--f-titre);text-transform:uppercase}
+.une p{font-size:.8rem;opacity:.85}
+.une .vsb{display:flex;align-items:center;gap:10px;font:700 1rem var(--f-titre)}
+.une .vsb i{width:44px;height:44px;border-radius:50%;display:block;border:2px solid #fff}
+.rangee-t{display:flex;justify-content:space-between;align-items:baseline}
+.rangee-t b{font:600 .95rem var(--f-titre);text-transform:uppercase;color:var(--encre)}
+.rangee-t span{font-size:.72rem;color:var(--chocolat);font-weight:600}
+.rangee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tuile{background:var(--surface);border:1px solid var(--bordure);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:.7rem}
+.tuile .mini-duel{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:56px}
+.tuile .mini-duel i{border-radius:6px;display:block}
+.tuile b{color:var(--encre);font-size:.74rem}
+.modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.module{background:var(--surface);border:1px solid var(--bordure);border-radius:12px;padding:10px;font-size:.72rem;display:flex;flex-direction:column;gap:2px}
+.module b{color:var(--encre);font-size:.8rem}
+.rail{border-left:1px solid var(--bordure);padding:14px;display:flex;flex-direction:column;gap:12px;font-size:.74rem;min-width:0}
+.rail h5{margin:0;font:600 .8rem var(--f-titre);text-transform:uppercase;color:var(--encre)}
+.legende{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem}
+.legende span{display:flex;gap:6px;align-items:baseline}
+.legende b{color:var(--chocolat);font-family:var(--f-titre)}
+
+/* Feuille de route */
+.lots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lot{background:var(--surface);border:1px solid var(--bordure);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:.86rem}
+.lot.prio{border-color:var(--chocolat);box-shadow:0 0 0 1px var(--chocolat)}
+.lot b{font:600 1rem var(--f-titre);color:var(--encre);text-transform:uppercase}
+.lot ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.lot .duree{font-size:.75rem;color:var(--atone)}
+.garde{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.garde div{background:var(--surface);border:1px solid var(--bordure);border-radius:12px;padding:14px;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.garde b{color:var(--encre)}
+.decisions{counter-reset:d;display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.decisions li{counter-increment:d;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--bordure);border-radius:12px;padding:12px 14px;font-size:.93rem}
+.decisions li::before{content:counter(d);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 .95rem var(--f-titre);background:var(--teinte);color:var(--chocolat)}
+.decisions b{color:var(--encre)}
+.tableau-scroll{overflow-x:auto}
+.mapping{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem;background:var(--surface);border-radius:12px;overflow:hidden}
+.mapping th,.mapping td{padding:10px 12px;border-bottom:1px solid var(--bordure);text-align:left;vertical-align:top}
+.mapping th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--atone);font-weight:600}
+.mapping td:first-child{font-weight:600;color:var(--encre)}
+footer{font-size:.8rem;color:var(--atone)}
+
+@media (max-width:900px){
+  .tete,.meca{grid-template-columns:minmax(0,1fr)}
+  .meca:nth-of-type(even) .tel-zone{order:0}
+  .boucles,.garde{grid-template-columns:minmax(0,1fr)}
+  .lots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecran-grille{grid-template-columns:minmax(0,1fr)}
+  .nav-l,.rail{display:none}
+  .rangee,.modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .lots{grid-template-columns:minmax(0,1fr)}
+  .regles li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .une{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<main class="page">
+
+<header class="tete">
+  <div class="intro">
+    <span class="surtitre">Proposition · Activités Africans · décembre 2026</span>
+    <h1>Le jeu sort de sa page et entre dans le fil</h1>
+    <p>Aujourd'hui, les activités ressemblent à un quiz rangé dans un coin. La proposition : des batailles que la communauté voit passer, commente et tranche, et où chaque jeu fait avancer l'un des 10 projets d'Africans World.</p>
+    <div class="chiffres">
+      <div><b>6</b><span>mécaniques maquettées</span></div>
+      <div><b>80 %</b><span>du moteur existe déjà</span></div>
+      <div><b>5</b><span>lots pour lancer</span></div>
+    </div>
+  </div>
+  <aside class="avant">
+    <h3>Ce qu'on voit aujourd'hui sur /activites</h3>
+    <ul>
+      <li>Un seul module jouable sur quatre (Afripulse, 1 449 épreuves), les autres « Bientôt disponible »</li>
+      <li>Rien n'apparaît dans le fil d'actualité : la communauté ne voit pas qui joue</li>
+      <li>Les formats se ressemblent tous : on répond seul, contre la montre</li>
+      <li>Le vote par paires existe déjà, mais reste enfermé dans les concours</li>
+      <li>La publication des activités dépend d'une revue manuelle qui bloque le contenu</li>
+    </ul>
+  </aside>
+</header>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">Le principe</span>
+    <h2>Trois boucles, une communauté qui regarde</h2>
+    <p>Chaque mécanique ci-dessous combine au moins deux de ces boucles. Le résultat d'une partie, d'un duel ou d'une bataille devient une carte dans le fil, que les autres membres peuvent rejoindre d'un tap.</p>
+  </div>
+  <div class="boucles">
+    <div class="boucle"><b>Jouer</b><span>Quiz, défis, séries de jours. Ce qui existe, rendu plus rythmé.</span></div>
+    <div class="boucle"><b>S'affronter</b><span>Batailles photo, joutes, matchs pays contre pays. L'issue est incertaine et la foule tranche.</span></div>
+    <div class="boucle"><b>Contribuer</b><span>Chaque concours fait entrer des photos, des proverbes ou des pratiques dans les modules.</span></div>
+  </div>
+</section>
+
+<!-- 1. Bataille photo -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 1 · à lancer en premier</span><span class="pastille p-vert">Projets 7 et 8</span></div>
+    <h2>« Qui l'emporte ? » : la bataille photo dans le fil</h2>
+    <p>Deux photos côte à côte, glissées entre les publications. On tape celle qu'on préfère, puis on découvre le score et le pays qui a le plus voté pour chacune. C'est le format des batailles TikTok, ramené à un geste.</p>
+    <ul class="regles">
+      <li><b>Thèmes</b><span>Plats, tenues, architecture, paysages, marchés, coiffures. Un thème par semaine.</span></li>
+      <li><b>Gameplay</b><span>1 vote par membre et par bataille. La photo gagnante reste en place et affronte la suivante (« roi de la colline »).</span></li>
+      <li><b>Durée</b><span>24 h par bataille. Résultat republié dans le fil avec le nom de l'auteur gagnant.</span></li>
+      <li><b>Récompense</b><span>Score de jeu, série de victoires affichée sur la photo, badge « Indétrônable » à 7 victoires.</span></li>
+      <li><b>Viralité</b><span>Bouton « Partage pour faire voter ton pays ». Lien direct vers la bataille.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> vote par paires à l'aveugle, modération des photos avant publication, signalement, anti-fraude des voix suspectes. Il manque la carte du fil et un score Elo.</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : bataille photo dans le fil">
+      <div class="tel-barre"></div>
+      <div class="tel-app"><span class="logo">AfricanS</span><span class="petit">Fil d'actualité</span></div>
+      <div class="tel-corps">
+        <div class="carte">
+          <div class="qui"><i class="avatar degrade"></i><div><b>Bataille de la semaine · Plats</b><span class="petit">Se termine dans 14 h · 3 812 votes</span></div></div>
+          <p class="question" style="font-size:.88rem">Quel plat te donne le plus envie ?</p>
+          <div class="duel-photos" id="duel">
+            <button class="photo ph-a" data-p="62" aria-label="Voter pour Attiéké poisson braisé"><span>Attiéké poisson braisé<br>Abidjan</span></button>
+            <button class="photo ph-b" data-p="38" aria-label="Voter pour Thiéboudienne"><span>Thiéboudienne<br>Saint-Louis</span></button>
+            <span class="vs degrade">VS</span>
+          </div>
+          <div class="barre-res" id="duel-barre" hidden><i style="width:62%;background:var(--orange)"></i><i style="width:38%;background:var(--bleu)"></i></div>
+          <p class="petit" id="duel-info">Tape une photo pour voter. Tenant : Attiéké, 4 victoires d'affilée.</p>
+          <div class="actions"><span>128 commentaires</span><span>Partager pour faire voter ton pays</span></div>
+        </div>
+        <div class="carte">
+          <div class="qui"><i class="avatar" style="background:var(--vert)"></i><div><b>Aminata K.</b><span class="petit">a gagné la bataille « Tenues de fête »</span></div></div>
+          <div class="duel-photos"><div class="photo ph-e" style="cursor:default;aspect-ratio:4/3"><span>Kente · gagnante</span></div><div class="photo ph-f" style="cursor:default;aspect-ratio:4/3;opacity:.55"><span>Bogolan</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 2. Match en direct -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 3 · après CinetPay</span><span class="pastille p-vert">Unité · monétisation</span></div>
+    <h2>Le Match en direct : pays contre pays, 5 minutes</h2>
+    <p>Deux camps à l'écran : deux créateurs, deux villes ou deux pays. Le public fait monter la barre de son camp avec sa voix gratuite et avec les cadeaux Gô, Boro, Digbate, Lass et Viemogo. C'est la mécanique des LIVE Match de TikTok, adaptée pour que l'argent ne décide pas seul du gagnant.</p>
+    <ul class="regles">
+      <li><b>Format</b><span>5 min, chrono visible, « sprint final » sur la dernière minute où les voix gratuites comptent double.</span></li>
+      <li><b>Points</b><span>1 voix gratuite par membre = 10 pts. Les cadeaux ajoutent des points, mais avec un rendement décroissant par donateur.</span></li>
+      <li><b>Soutiens</b><span>Podium des 3 meilleurs soutiens de chaque camp, affiché en direct et dans le récapitulatif.</span></li>
+      <li><b>Contenu</b><span>Défi annoncé à l'avance : chanson, danse, plaidoyer, quiz express entre les deux créateurs.</span></li>
+      <li><b>Après</b><span>Carte « Le Sénégal bat le Mali 1 240 à 1 105 » dans le fil, avec un replay de 30 s.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> LiveKit (salles Afrolang, événements en direct, coupure des micros), catalogue des cadeaux et répartition 90/10. Il manque le paiement réel (CinetPay) et l'écran de match.</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : match en direct">
+      <div class="tel-barre" style="background:#101015"></div>
+      <div class="tel-corps" style="background:#0B0B0F;padding:10px">
+        <div class="match">
+          <div class="match-ecran">
+            <div class="camp camp-a"><span class="pastille p-live" style="align-self:flex-start;margin-bottom:auto"><i class="point-live"></i>Direct</span><b>Côte d'Ivoire</b><small>@kady_chante</small></div>
+            <div class="camp camp-b"><b>Sénégal</b><small>@mamadou.flow</small></div>
+            <span class="chrono" id="chrono">03:42</span>
+          </div>
+          <div class="score"><div class="sa" id="sa" style="width:54%">1 284</div><div class="sb" id="sb" style="width:46%">1 097</div></div>
+          <div class="podium">
+            <div><i class="mini" style="background:#F28C28"></i><i class="mini" style="background:#C96A1E;border-color:#BFC1C6"></i><i class="mini" style="background:#8E4A16;border-color:#B07A4A"></i></div>
+            <span style="opacity:.7">Top soutiens</span>
+            <div><i class="mini" style="background:#8E4A16;border-color:#B07A4A"></i><i class="mini" style="background:#2E8B57;border-color:#BFC1C6"></i><i class="mini" style="background:#1E6B40"></i></div>
+          </div>
+          <button class="voix degrade btn" id="voix" style="justify-content:center">Ma voix gratuite pour la Côte d'Ivoire</button>
+          <div class="cadeaux">
+            <button class="cadeau" data-v="20"><i style="background:#F2C230"></i>Gô<em>20</em></button>
+            <button class="cadeau" data-v="50"><i style="background:#E86A2C"></i>Boro<em>50</em></button>
+            <button class="cadeau" data-v="100"><i style="background:#C0392B"></i>Digbate<em>100</em></button>
+            <button class="cadeau" data-v="300"><i style="background:#7D3C98"></i>Lass<em>300</em></button>
+            <button class="cadeau" data-v="500"><i style="background:#1C8C1C"></i>Viemogo<em>500</em></button>
+          </div>
+        </div>
+        <p style="color:#A8A8BD;font-size:.72rem;text-align:center">Maquette animée : la voix et les cadeaux font bouger la barre.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 3. Bataille des alliances -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 2</span><span class="pastille p-vert">Projets 9 et 10</span></div>
+    <h2>La Bataille des alliances : joutes entre cousins à plaisanterie</h2>
+    <p>Une joute amicale entre deux peuples liés par une alliance, à tour de rôle. Le défi : compléter un proverbe, le dire dans sa langue, répondre à une taquinerie traditionnelle. La communauté vote pour la meilleure réplique. C'est le Festival des alliances interethniques du projet 10, en version quotidienne sur Afrolang.</p>
+    <ul class="regles">
+      <li><b>Format</b><span>3 manches par joute, 24 h chacune. Une manche = un défi, chaque camp publie ses répliques (texte ou audio de 30 s).</span></li>
+      <li><b>Vote</b><span>Les membres votent pour la meilleure réplique de la manche. La réplique gagnante entre dans Codimoi après validation.</span></li>
+      <li><b>Ton</b><span>Taquinerie bienveillante uniquement. Modération avant publication, sujets sensibles exclus.</span></li>
+      <li><b>Récompense</b><span>Titre de « Griot de la semaine », proverbe signé dans Codimoi.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> Afrolang, Codimoi (proverbes), modération avant publication, vote. Il manque le format de joute par manches.</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : joute de proverbes">
+      <div class="tel-barre"></div>
+      <div class="tel-app"><span class="logo">Afrolang</span><span class="pastille p-choc">Manche 2 / 3</span></div>
+      <div class="tel-corps">
+        <div class="carte">
+          <b style="color:var(--encre);font-family:var(--f-titre);text-transform:uppercase">Alliance Sérère · Peul</b>
+          <span class="petit">Manche gagnée : Sérère 1 · Peul 0</span>
+          <div class="bulle g"><b>Défi de la manche</b>Complétez : « Le bâton dans l'eau ne devient pas… »</div>
+          <div class="bulle d"><b>Réplique Peul · audio 0:21</b>« …caïman, mais le Sérère croit encore que si. »</div>
+          <p class="question" style="font-size:.8rem">Quelle réplique l'emporte ?</p>
+          <div class="reponses" id="joute">
+            <button class="rep"><span>« …caïman, mais le Sérère croit encore que si. » <span class="petit">Peul</span></span><span>58 %</span></button>
+            <button class="rep"><span>« …caïman. Le Peul, lui, reste un berger. » <span class="petit">Sérère</span></span><span>42 %</span></button>
+          </div>
+          <span class="petit">Plus que 9 h · 612 votes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 4. Tournoi -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 2</span><span class="pastille p-vert">Projets 6 et 9</span></div>
+    <h2>Les tournois : un tableau, une finale qui fait événement</h2>
+    <p>Les concours de photos deviennent des tournois à élimination directe. 16 ou 32 photos, une manche par jour, chaque match est une carte de vote dans le fil. On suit qui avance, et la finale se joue en direct. Format adapté aux grands rendez-vous : « Mémoire des familles » (photos anciennes), « Prix des bonnes pratiques ».</p>
+    <ul class="regles">
+      <li><b>Format</b><span>16 photos retenues après modération, 4 tours (huitièmes, quarts, demies, finale), 24 h par tour.</span></li>
+      <li><b>Deux prix</b><span>Prix du public (vote gratuit, 1 voix) et prix du jury. Aucun cadeau ne compte dans un concours qui décerne un titre.</span></li>
+      <li><b>Contribution</b><span>Les photos lauréates entrent dans les fiches pays, Librafrica ou l'atlas des bonnes pratiques.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> cycle complet des concours (appel, modération, vote, jury, classement, distinction « Lauréat »). Il manque l'enchaînement en tours.</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : tableau de tournoi">
+      <div class="tel-barre"></div>
+      <div class="tel-app"><span class="logo">Mémoire des familles</span><span class="pastille p-bleu">Demi-finales</span></div>
+      <div class="tel-corps">
+        <div class="tableau">
+          <div class="tour"><h4>8ᵉ</h4>
+            <div class="case g"><span>Mariage 1962</span></div><div class="case"><span>Marché Kumasi</span></div>
+            <div class="case g"><span>Grand-mère Fès</span></div><div class="case"><span>École 1958</span></div>
+            <div class="case"><span>Pirogues</span></div><div class="case g"><span>Forge Dogon</span></div>
+            <div class="case g"><span>Chef de canton</span></div><div class="case"><span>Fête Tabaski</span></div>
+          </div>
+          <div class="tour"><h4>Quarts</h4>
+            <div class="case g">Mariage 1962</div><div class="case">Grand-mère Fès</div>
+            <div class="case g">Forge Dogon</div><div class="case">Chef de canton</div>
+          </div>
+          <div class="tour"><h4>Demies</h4>
+            <div class="case enjeu">Mariage 1962</div><div class="case enjeu">Forge Dogon</div>
+          </div>
+          <div class="tour"><h4>Finale</h4><div class="case vide">Dimanche 20 h</div></div>
+        </div>
+        <div class="carte">
+          <div class="qui"><span class="pastille p-choc">Demi-finale en cours</span><span class="petit">7 h restantes</span></div>
+          <div class="duel-photos"><div class="photo ph-c" style="cursor:default;aspect-ratio:4/3;filter:sepia(.6)"><span>Mariage, Bamako 1962</span></div><div class="photo ph-d" style="cursor:default;aspect-ratio:4/3;filter:sepia(.6)"><span>Forge, pays dogon</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 5. Grand Quiz -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 3</span><span class="pastille p-vert">Projets 1, 5, 7 et 8</span></div>
+    <h2>Le Grand Quiz du dimanche, pays contre pays</h2>
+    <p>Un rendez-vous fixe chaque dimanche à 20 h, annoncé par un compte à rebours dans le fil. 15 questions en direct, une erreur élimine le joueur, et l'écran montre quels pays ont encore le plus de survivants. Thème tournant : ZLECAf, histoire précoloniale, destinations, vrai ou faux.</p>
+    <ul class="regles">
+      <li><b>Format</b><span>15 questions, 10 s chacune, élimination à la première erreur. Repêchage possible une fois avec une série de 7 jours.</span></li>
+      <li><b>Enjeu</b><span>La gloire du pays : classement des pays par survivants, badge pour les finalistes. Aucun gain en argent.</span></li>
+      <li><b>Technique</b><span>Questions poussées par le serveur (SSE), sans vidéo : léger pour les connexions faibles.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> horloge serveur (la réponse ne part jamais avant), défis communs à tous, SSE de la messagerie, classement par pays. Il manque le mode « direct à élimination ».</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : grand quiz du dimanche">
+      <div class="tel-barre"></div>
+      <div class="tel-app"><span class="logo">AfricanS</span><span class="pastille p-live"><i class="point-live"></i>Direct</span></div>
+      <div class="tel-corps">
+        <div class="carte">
+          <b style="color:var(--encre);font-family:var(--f-titre);text-transform:uppercase">Grand Quiz · Thème ZLECAf</b>
+          <div class="decompte"><div><b>07</b><small>Question</small></div><div><b id="sec">08</b><small>Secondes</small></div><div><b>4 218</b><small>En jeu</small></div></div>
+          <p class="question">Combien de pays africains ont signé l'accord de la ZLECAf ?</p>
+          <div class="choix"><div>42</div><div class="ok">54</div><div>48</div><div>36</div></div>
+        </div>
+        <div class="carte">
+          <span class="petit">Pays avec le plus de survivants</span>
+          <div class="pays-restants">
+            <div><span>Cameroun</span><i style="width:92%"></i><span>612</span></div>
+            <div><span>Côte d'Ivoire</span><i style="width:81%"></i><span>540</span></div>
+            <div><span>RD Congo</span><i style="width:66%"></i><span>441</span></div>
+            <div><span>Sénégal</span><i style="width:52%"></i><span>348</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- 6. Ligues -->
+<article class="meca">
+  <div class="txt">
+    <div class="meta"><span class="pastille p-choc">Lot 2</span><span class="pastille p-vert">Fidélisation</span></div>
+    <h2>Ligues de la semaine et séries de jours</h2>
+    <p>Au lieu d'un classement unique où les nouveaux sont perdus en bas, chaque joueur est placé chaque lundi dans une ligue de 30 membres de niveau proche. Les 7 premiers montent, les 5 derniers descendent. La série compte les jours joués d'affilée. Le modèle de Duolingo, qui fait revenir chaque jour.</p>
+    <ul class="regles">
+      <li><b>Divisions</b><span>Baobab, Kilimandjaro, Niger, Zambèze, Sahara… Remise à zéro chaque lundi.</span></li>
+      <li><b>Série</b><span>1 partie ou 1 vote par jour suffit. Un « gel » de série s'achète avec des points d'engagement (pas d'argent).</span></li>
+      <li><b>Deux titres</b><span>Champion (meilleur score) et Légende locale (le plus assidu sur 90 jours), par module.</span></li>
+    </ul>
+    <p class="reutil"><b>Déjà construit :</b> score de jeu, saisons du Championship, classements. Il manque les groupes de 30 et la série.</p>
+  </div>
+  <div class="tel-zone">
+    <div class="tel" aria-label="Maquette téléphone : ligue hebdomadaire">
+      <div class="tel-barre"></div>
+      <div class="tel-app"><span class="logo">Ligue Kilimandjaro</span><span class="petit">Fin dans 2 j</span></div>
+      <div class="tel-corps">
+        <div class="carte">
+          <span class="petit">Série en cours : 12 jours</span>
+          <div class="serie"><span class="f">L</span><span class="f">M</span><span class="f">M</span><span class="f">J</span><span class="f">V</span><span>S</span><span>D</span></div>
+        </div>
+        <div class="carte ligue">
+          <span class="sep">Zone de montée</span>
+          <div class="monte"><span>1</span><span>Kofi A.</span><span>2 140</span></div>
+          <div class="monte"><span>2</span><span>Fatou D.</span><span>1 985</span></div>
+          <div class="monte moi"><span>3</span><span>Vous</span><span>1 870</span></div>
+          <div><span>4</span><span>Yao K.</span><span>1 702</span></div>
+          <div><span>5</span><span>Amina B.</span><span>1 655</span></div>
+          <span class="sep">…</span>
+          <div class="descend"><span>28</span><span>Moussa T.</span><span>210</span></div>
+          <span class="sep">Zone de descente</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">La page Activités</span>
+    <h2>Ce qui change sur africans-world.org/activites</h2>
+    <p>L'ordre de la page suit l'énergie : d'abord ce qui se joue maintenant, puis les batailles ouvertes, puis les modules. La ligue et la série restent visibles dans le rail.</p>
+  </div>
+  <div class="ecran" aria-label="Maquette bureau de la nouvelle page Activités">
+    <div class="ecran-barre"><i></i><i></i><i></i><span>africans-world.org/activites</span></div>
+    <div class="ecran-grille">
+      <nav class="nav-l"><div>Fil d'actualité</div><div>Africarise</div><div>Opafrica</div><div>Novagouv</div><div>Africamood</div><div class="on">Activités</div><div>Communauté</div></nav>
+      <div class="centre">
+        <div class="une">
+          <div><span class="pastille p-live"><i class="point-live"></i>Maintenant</span><h4>Match : Côte d'Ivoire contre Sénégal</h4><p>3 min restantes · 2 381 spectateurs · ta voix gratuite t'attend</p></div>
+          <div class="vsb"><i style="background:#F28C28"></i>VS<i style="background:#2E8B57"></i></div>
+        </div>
+        <div class="rangee-t"><b>Batailles ouvertes</b><span>Tout voir</span></div>
+        <div class="rangee">
+          <div class="tuile"><div class="mini-duel"><i class="ph-a"></i><i class="ph-b"></i></div><b>Plats</b><span class="petit">14 h · 3 812 votes</span></div>
+          <div class="tuile"><div class="mini-duel"><i class="ph-e"></i><i class="ph-f"></i></div><b>Tenues de fête</b><span class="petit">Résultat publié</span></div>
+          <div class="tuile"><div class="mini-duel"><i class="ph-c" style="filter:sepia(.6)"></i><i class="ph-d" style="filter:sepia(.6)"></i></div><b>Mémoire des familles</b><span class="petit">Demi-finale</span></div>
+          <div class="tuile"><div class="mini-duel"><i class="degrade"></i><i style="background:var(--bleu)"></i></div><b>Alliance Sérère · Peul</b><span class="petit">Manche 2 / 3</span></div>
+        </div>
+        <div class="rangee-t"><b>Défis</b><span>Grand Quiz dimanche 20 h</span></div>
+        <div class="modules">
+          <div class="module"><b>Défi du jour</b><span class="petit">5 épreuves · 3 h 35</span></div>
+          <div class="module"><b>Défi de la semaine</b><span class="petit">15 épreuves · 4 j</span></div>
+          <div class="module"><b>Vrai ou fake ?</b><span class="petit">FactCheck · 1 min</span></div>
+          <div class="module"><b>Duels entre amis</b><span class="petit">2 en attente</span></div>
+        </div>
+        <div class="rangee-t"><b>Modules</b><span>4 sur 4 ouverts</span></div>
+        <div class="modules">
+          <div class="module"><b>Afripulse</b><span class="petit">1 449 épreuves</span></div>
+          <div class="module"><b>Afrolang</b><span class="petit">à ouvrir (Lot 0)</span></div>
+          <div class="module"><b>Codimoi</b><span class="petit">à ouvrir (Lot 0)</span></div>
+          <div class="module"><b>FactCheck</b><span class="petit">à ouvrir (Lot 0)</span></div>
+        </div>
+      </div>
+      <aside class="rail">
+        <h5>Ma ligue · Kilimandjaro</h5><span>3ᵉ sur 30 · zone de montée</span>
+        <h5>Ma série</h5><span>12 jours d'affilée</span>
+        <h5>Journée du pays</h5><span>Ce samedi : le Ghana. Épreuves à points doublés, concours photo éclair.</span>
+        <h5>Concours en cours</h5><span>Mémoire des familles · finale dimanche</span>
+      </aside>
+    </div>
+  </div>
+  <div class="legende"><span><b>Haut</b> ce qui se joue maintenant</span><span><b>Milieu</b> batailles et défis ouverts</span><span><b>Bas</b> modules en libre accès</span><span><b>Rail</b> progression personnelle</span></div>
+</section>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">Le lien avec les 10 projets</span>
+    <h2>Chaque jeu sert une mission</h2>
+  </div>
+  <div class="tableau-scroll">
+    <table class="mapping">
+      <thead><tr><th>Mécanique</th><th>Projet servi</th><th>Ce que le jeu rapporte au projet</th></tr></thead>
+      <tbody>
+        <tr><td>« Qui l'emporte ? »</td><td>8 Tourisme · 7 Héritage</td><td>Des photos de destinations, de plats et d'architecture, triées par la communauté</td></tr>
+        <tr><td>Bataille des alliances</td><td>10 Langues · 9 Valeurs</td><td>Des proverbes et des enregistrements audio en langues locales, versés dans Codimoi et Afrolang</td></tr>
+        <tr><td>Tournoi « Mémoire des familles »</td><td>6 Mémoires</td><td>Des photos anciennes décrites (date, lieu, personnes), avec le consentement des familles</td></tr>
+        <tr><td>Prix des bonnes pratiques</td><td>9 Bonnes pratiques</td><td>Des fiches pour l'atlas des bonnes pratiques africaines</td></tr>
+        <tr><td>Grand Quiz · Vrai ou fake ?</td><td>1 ZLECAf · 5 Désinformation</td><td>Des citoyens qui connaissent la ZLECAf et repèrent les fausses informations</td></tr>
+        <tr><td>Journée d'un pays</td><td>8 Tourisme · « Découvre ton continent »</td><td>Une vitrine qui tourne entre les 55 pays, une fois par mois</td></tr>
+        <tr><td>Match en direct</td><td>Unité · financement</td><td>De la fierté entre pays, sans hostilité, et des revenus par les cadeaux</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">Les garde-fous</span>
+    <h2>Ludique, sans pay-to-win ni jeu d'argent</h2>
+  </div>
+  <div class="garde">
+    <div><b>L'argent ne décide pas seul</b><span>Une voix gratuite par membre. Les cadeaux pèsent avec un rendement décroissant, et jamais dans un concours qui décerne un titre.</span></div>
+    <div><b>Aucun gain en argent</b><span>Pas de cagnotte, pas de coffre aléatoire payant, pour ne pas être assimilé à un jeu d'argent. Validation juridique avant le Lot 3.</span></div>
+    <div><b>L'unité avant la rivalité</b><span>Batailles entre pays et entre peuples modérées, ton bienveillant, sujets qui divisent exclus.</span></div>
+    <div><b>Votes honnêtes</b><span>Comptes vérifiés et anciens pour voter, voix suspectes écartées sans le dire, temps minimal de vote relevé.</span></div>
+    <div><b>Mineurs protégés</b><span>Âge minimum pour envoyer des cadeaux et participer aux directs.</span></div>
+    <div><b>Connexions faibles</b><span>Images légères, scores poussés par le serveur, mode « score seul » pour les directs.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">Pour lancer</span>
+    <h2>Cinq lots, dans cet ordre</h2>
+    <p>Le Lot 0 n'est pas visible, mais sans lui le reste ne tient pas : on ne met pas en avant un système de points qu'on peut gonfler gratuitement.</p>
+  </div>
+  <div class="lots">
+    <div class="lot prio"><b>Lot 0 · Assainir</b><span class="duree">1 à 2 semaines</span><ul><li>Bloquer les points gratuits du paiement simulé</li><li>Plafonner J'aime et partages</li><li>Réparer les 6 badges inatteignables</li><li>Terminer la publication des activités : ouvrir Afrolang, Codimoi, FactCheck</li></ul></div>
+    <div class="lot prio"><b>Lot 1 · Le fil</b><span class="duree">2 à 3 semaines</span><ul><li>Carte « Qui l'emporte ? »</li><li>Carte « Vrai ou fake ? »</li><li>Résultats de duels et de concours dans le fil</li><li>Score Elo</li></ul></div>
+    <div class="lot"><b>Lot 2 · Les batailles</b><span class="duree">3 à 4 semaines</span><ul><li>Tournois à élimination</li><li>Bataille des alliances</li><li>Ligues et séries</li><li>Nouvelle page Activités</li></ul></div>
+    <div class="lot"><b>Lot 3 · Le direct</b><span class="duree">après CinetPay</span><ul><li>Match en direct</li><li>Grand Quiz du dimanche</li><li>Validation juridique</li></ul></div>
+    <div class="lot"><b>Lot 4 · Les événements</b><span class="duree">en continu</span><ul><li>Journée d'un pays</li><li>Concours annuel Mémoire des familles</li><li>Défis vidéo (spec 015)</li><li>Fresque d'Afrique</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-tete">
+    <span class="surtitre">À trancher en réunion</span>
+    <h2>Cinq décisions pour démarrer</h2>
+  </div>
+  <ol class="decisions">
+    <li><span><b>Valider le principe</b> « chaque jeu sert un des 10 projets » et choisir les deux projets à servir en premier.</span></li>
+    <li><span><b>Lancer par le fil</b> (Lot 1) ou par la refonte de la page Activités.</span></li>
+    <li><span><b>Le poids des cadeaux</b> dans les matchs : plafond par donateur ou rendement décroissant.</span></li>
+    <li><span><b>Qui alimente le contenu</b> : équipe éditoriale, contributeurs, ou les deux, et à quel rythme.</span></li>
+    <li><span><b>La date de CinetPay</b>, condition des matchs en direct et des cadeaux réels.</span></li>
+  </ol>
+</section>
+
+<footer>Maquettes indicatives : photos remplacées par des aplats de couleur, noms et chiffres fictifs. Références étudiées : TikTok LIVE Match, Duo et Stitch, sondages Instagram, GuruShots, Wiki Loves Africa, HQ Trivia, Trivia Crack, Duolingo, Strava, Reddit r/place, Pokémon GO, Big Brother Naija.</footer>
+</main>
+
+<script>
+(function(){
+  // Bataille photo : un vote révèle le score
+  var duel=document.getElementById('duel'), info=document.getElementById('duel-info'), barre=document.getElementById('duel-barre'), vote=false;
+  duel.querySelectorAll('.photo').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(vote) return; vote=true; b.classList.add('choisie');
+      duel.querySelectorAll('.photo').forEach(function(p){
+        var r=document.createElement('span'); r.className='res';
+        r.innerHTML='<b>'+p.dataset.p+' %</b>'+(p.dataset.p>50?'Côte d’Ivoire en tête':'Sénégal en tête');
+        p.appendChild(r);
+      });
+      barre.hidden=false; info.textContent='Merci ! 3 813 votes. Résultat final dans 14 h.';
+    });
+  });
+  // Match : chrono + barre de score
+  var a=1284,bb=1097,t=222,sa=document.getElementById('sa'),sb=document.getElementById('sb'),ch=document.getElementById('chrono');
+  function maj(){var tot=a+bb,pa=Math.round(a/tot*100);sa.style.width=pa+'%';sb.style.width=(100-pa)+'%';sa.textContent=a.toLocaleString('fr-FR');sb.textContent=bb.toLocaleString('fr-FR');}
+  function ajouter(n){a+=n;maj();}
+  document.getElementById('voix').addEventListener('click',function(){ajouter(10);this.textContent='Voix donnée · +10';this.disabled=true;});
+  document.querySelectorAll('.cadeau').forEach(function(c){c.addEventListener('click',function(){ajouter(Math.round(Math.sqrt(+c.dataset.v)*6));});});
+  var reduit=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduit){setInterval(function(){
+    if(t>0){t--;ch.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+    if(Math.random()<.5){bb+=Math.round(Math.random()*30);}else{a+=Math.round(Math.random()*25);}maj();
+  },1000);}
+  // Joute : choix d'une réplique
+  document.querySelectorAll('#joute .rep').forEach(function(r){r.addEventListener('click',function(){document.querySelectorAll('#joute .rep').forEach(function(x){x.classList.remove('on')});r.classList.add('on');});});
+  // Quiz : secondes
+  var s=8,sec=document.getElementById('sec');
+  if(!reduit){setInterval(function(){s=s>0?s-1:10;sec.textContent=String(s).padStart(2,'0');},1000);}
+})();
+</script>

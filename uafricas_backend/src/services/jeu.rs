@@ -31,14 +31,11 @@ use crate::models::jeu::{
 };
 use crate::services::engagement;
 
-/// La SEULE définition d'une épreuve servable : jouable, dans un module ouvert,
-/// et dont la source éventuelle est encore publiée et, pour une épreuve
-/// dérivée, inchangée depuis la dérivation (FR-011, FR-012). La jointure externe
-/// sur `v_source` fait qu'une source supprimée (aucune ligne) donne
-/// `visible` NULL, donc non servable.
-///
-/// S'emploie après un `SELECT …`, et se complète par des `AND …`.
-pub const SERVABLE_SQL: &str = "
+/// Le tronc commun des trois définitions qui suivent : une seule source pour la
+/// règle « jouable, module ouvert, source publiée et inchangée ».
+macro_rules! servable_commun {
+    () => {
+        "
     FROM jeu.epreuve e
     JOIN jeu.module m ON m.code = e.module_code
     LEFT JOIN jeu.v_source s
@@ -47,7 +44,41 @@ pub const SERVABLE_SQL: &str = "
      AND m.ouvert
      AND (e.type_source IS NULL
           OR (COALESCE(s.visible, FALSE)
-              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))";
+              AND (e.origine = 'saisie' OR s.empreinte = e.source_empreinte)))"
+    };
+}
+
+/// La SEULE définition d'une épreuve servable : jouable, dans un module ouvert,
+/// et dont la source éventuelle est encore publiée et, pour une épreuve
+/// dérivée, inchangée depuis la dérivation (FR-011, FR-012). La jointure externe
+/// sur `v_source` fait qu'une source supprimée (aucune ligne) donne
+/// `visible` NULL, donc non servable.
+///
+/// Les épreuves du Pays mystère et celles des Contes du terroir en sont
+/// exclues : chacune a son propre tirage ([`SERVABLE_MYSTERE_SQL`],
+/// [`SERVABLE_CONTE_SQL`]).
+///
+/// S'emploie après un `SELECT …`, et se complète par des `AND …`.
+pub const SERVABLE_SQL: &str = concat!(
+    servable_commun!(),
+    "
+     AND e.forme IS DISTINCT FROM 'mystere'
+     AND e.module_code <> 'contes'"
+);
+
+/// Les épreuves du Pays mystère (feature 021) : servables selon les MÊMES
+/// règles que [`SERVABLE_SQL`], mais tenues hors de tout autre tirage. Leur
+/// énoncé ne nomme pas le pays : servies dans une partie ordinaire, sans
+/// essais ni indices, elles seraient injouables.
+pub const SERVABLE_MYSTERE_SQL: &str = concat!(servable_commun!(), "
+     AND e.forme = 'mystere'");
+
+/// Les épreuves des Contes du terroir (feature 027) : servables selon les MÊMES
+/// règles, mais réservées au quiz de fin de conte. Elles portent sur un récit
+/// (ordre des scènes, morale, personnages) : tirées dans une partie libre, un
+/// défi ou un duel, elles interrogeraient sur un conte que le joueur n'a pas lu.
+pub const SERVABLE_CONTE_SQL: &str = concat!(servable_commun!(), "
+     AND e.forme IS DISTINCT FROM 'mystere'");
 
 /// Tirage VARIÉ parmi les servables restreintes par `filtre` (une suite de
 /// `AND …` sur `e`). Un `ORDER BY random()` nu enchaînait quatre drapeaux, ou
@@ -88,17 +119,20 @@ pub async fn charger_regles<'e, E: PgExecutor<'e>>(ex: E) -> Result<ReglesJeu, s
         .await
 }
 
-/// Nombre d'épreuves servables, éventuellement restreint.
+/// Nombre d'épreuves servables, éventuellement restreint. Avec un pays, les
+/// épreuves dont la réponse est ce pays ne comptent pas (elles ne sont pas
+/// tirées : `composer_serie`).
 pub async fn compter_servables<'e, E: PgExecutor<'e>>(
     ex: E,
     module: Option<&str>,
     pays_id: Option<Uuid>,
     theme: Option<&str>,
 ) -> Result<i64, sqlx::Error> {
+    let sans_reponse_pays = crate::services::jeu_tour::SANS_REPONSE_PAYS_SQL;
     sqlx::query_scalar(&format!(
         "SELECT COUNT(*) {SERVABLE_SQL}
             AND ($1::text IS NULL OR e.module_code = $1)
-            AND ($2::uuid IS NULL OR e.pays_id = $2)
+            AND ($2::uuid IS NULL OR (e.pays_id = $2 {sans_reponse_pays}))
             AND ($3::text IS NULL OR e.theme = $3)"
     ))
     .bind(module)
@@ -121,15 +155,18 @@ pub async fn composer_serie(
     taille: i16,
     neuves_seulement: bool,
 ) -> Result<Vec<Uuid>, sqlx::Error> {
-    let tirage = serie_variee_sql(
+    // Pays imposé (Journée d'un pays) : pas d'épreuve dont la réponse est ce
+    // pays même, elle serait donnée d'avance (voir `SANS_REPONSE_PAYS_SQL`).
+    let filtre = format!(
         "AND ($1::text IS NULL OR e.module_code = $1)
-         AND ($2::uuid IS NULL OR e.pays_id = $2)
+         AND ($2::uuid IS NULL OR (e.pays_id = $2 {}))
          AND ($3::text IS NULL OR e.theme = $3)
          AND (NOT $4 OR NOT EXISTS (
                  SELECT 1 FROM jeu.reponse r
                   WHERE r.utilisateur_id = $5 AND r.epreuve_id = e.id))",
-        "FALSE",
+        crate::services::jeu_tour::SANS_REPONSE_PAYS_SQL
     );
+    let tirage = serie_variee_sql(&filtre, "FALSE");
     sqlx::query_scalar(&format!("{tirage} LIMIT $6"))
     .bind(module)
     .bind(pays_id)
@@ -211,12 +248,24 @@ pub async fn crediter(
     .execute(&mut *conn)
     .await?;
 
+    // Ligue de la semaine (feature 017) : placement au premier gain, sous un
+    // point de sauvegarde qui n'annule jamais ce gain en cas d'échec.
+    crate::services::jeu_ligue::placer(conn, utilisateur_id).await;
+
     Ok(true)
+}
+
+/// Note une activité du jour pour la série (feature 017, research R4). Non
+/// bloquant : une série jamais à jour ne doit pas faire échouer un vote.
+pub async fn noter_activite(pool: &PgPool, utilisateur_id: Uuid) {
+    if let Err(e) = sqlx::query("SELECT jeu.noter_activite($1)").bind(utilisateur_id).execute(pool).await {
+        log::error!("Série : activité non notée pour {utilisateur_id} : {e}");
+    }
 }
 
 // ─── Déroulé d'une partie, commun aux cadres libre, entraînement, défi, duel ──
 
-async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow, ApiErreur> {
+pub(crate) async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow, ApiErreur> {
     sqlx::query_as::<_, EpreuveRow>(&format!(
         "SELECT {EPREUVE_COLONNES} FROM jeu.epreuve e WHERE e.id = $1"
     ))
@@ -230,11 +279,25 @@ async fn charger_epreuve(conn: &mut PgConnection, id: Uuid) -> Result<EpreuveRow
 /// L'ordre et les paires disposent d'un temps majoré : déplacer quatre
 /// éléments demande plus que cliquer une proposition (feature 014, D3).
 fn delai_ms(regles: &ReglesJeu, epreuve: &EpreuveRow) -> i64 {
+    // Pays mystère (feature 021) : six essais, deux minutes pour la manche.
+    if epreuve.forme.as_deref() == Some("mystere") {
+        return crate::services::jeu_mystere::DELAI_MANCHE_MS;
+    }
     let mut ms = i64::from(regles.temps_epreuve_s) * 1_000;
     if epreuve.media_type.is_some() {
         ms += MARGE_MEDIA_MS;
     }
-    if matches!(epreuve.type_reponse.as_str(), "ordre" | "paires") {
+    // « Quatre regards » (feature 026, R7) : quatre photos à charger et un mot
+    // à composer, la même majoration que l'ordre et les paires.
+    if epreuve.type_reponse == "mot" {
+        ms += MARGE_MEDIA_MS;
+    }
+    // Cocher plusieurs pays ou plusieurs propositions demande, comme l'ordre et
+    // les paires, plus qu'un clic (migration 60).
+    if matches!(
+        epreuve.type_reponse.as_str(),
+        "ordre" | "paires" | "mot" | "pays_multiples" | "choix_multiples"
+    ) {
         ms += i64::from(regles.majoration_ordre_paires_s) * 1_000;
     }
     ms
@@ -255,7 +318,12 @@ fn avec_cles(textes: &[String]) -> Vec<PropositionServie> {
 fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
     let mut rng = rand::thread_rng();
     let mut propositions = avec_cles(&epreuve.propositions);
-    propositions.shuffle(&mut rng);
+    // La réserve d'un « mot » est servie dans l'ordre STOCKÉ, déjà mélangé :
+    // la même pour tous les joueurs d'un défi ou d'un duel (feature 026, R2).
+    let est_mot = epreuve.type_reponse == "mot";
+    if !est_mot {
+        propositions.shuffle(&mut rng);
+    }
     let appariements = epreuve.appariements.as_deref().map(|droite| {
         let mut v = avec_cles(droite);
         v.shuffle(&mut rng);
@@ -271,7 +339,30 @@ fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
         difficulte: epreuve.difficulte,
         propositions,
         appariements,
+        photos: est_mot.then(|| photos_servies(epreuve)),
+        nb_lettres: est_mot.then(|| epreuve.solution.as_ref().map_or(0, |s| s.len() as i16)),
+        indices: None,
+        nb_attendus: match epreuve.type_reponse.as_str() {
+            "pays_multiples" => epreuve.pays_requis_ids.as_ref().map(|v| v.len() as i16),
+            "choix_multiples" => epreuve.solution.as_ref().map(|v| v.len() as i16),
+            _ => None,
+        },
     }
+}
+
+/// Les quatre photos d'une épreuve « mot », SANS leur crédit : un nom
+/// d'auteur ou de fichier source trahit souvent le mot (comme pour le média
+/// unique, migration 46).
+fn photos_servies(epreuve: &EpreuveRow) -> Vec<crate::models::jeu::PhotoServie> {
+    let urls = epreuve.photos_url.clone().unwrap_or_default();
+    let alts = epreuve.photos_alt.clone().unwrap_or_default();
+    urls.into_iter()
+        .enumerate()
+        .map(|(i, url)| crate::models::jeu::PhotoServie {
+            url,
+            alternative: alts.get(i).cloned().unwrap_or_default(),
+        })
+        .collect()
 }
 
 /// Comme [`servir`], mais avec un ordre STABLE pour une graine donnée : en duel
@@ -282,6 +373,9 @@ fn servir(epreuve: &EpreuveRow) -> EpreuveServie {
 pub fn servir_stable(epreuve: &EpreuveRow, graine: u64) -> EpreuveServie {
     use rand::SeedableRng;
     let mut servie = servir(epreuve);
+    if epreuve.type_reponse == "mot" {
+        return servie;
+    }
     servie.propositions.sort_by_key(|p| p.cle);
     servie.propositions.shuffle(&mut rand::rngs::StdRng::seed_from_u64(graine));
     if let Some(droite) = servie.appariements.as_mut() {
@@ -313,12 +407,14 @@ pub fn evaluer(
     epreuve: &EpreuveRow,
     reponse: &ReponseJoueur,
     pays_id: Option<Uuid>,
+    pays_coches: Option<&[Uuid]>,
 ) -> Result<Option<bool>, ApiErreur> {
     if reponse.est_vide() {
         return Ok(None);
     }
     let formes = [reponse.cle.is_some(), reponse.ordre.is_some(), reponse.paires.is_some(),
-                  reponse.pays.is_some()];
+                  reponse.pays.is_some(), reponse.lettres.is_some(), reponse.cles.is_some(),
+                  reponse.pays_multiples.is_some()];
     let autre_forme = || ApiErreur::Validation("Cette réponse ne correspond pas au type de l'épreuve".into());
     if formes.iter().filter(|f| **f).count() > 1 {
         return Err(autre_forme());
@@ -358,6 +454,35 @@ pub fn evaluer(
                 .ok_or_else(|| ApiErreur::Validation("Pays inconnu : désignez un pays d'Afrique".into()))?;
             Ok(Some(Some(id) == epreuve.reponse_pays_id))
         }
+        "mot" => {
+            let lettres = reponse.lettres.as_deref().ok_or_else(autre_forme)?;
+            Ok(Some(crate::services::jeu_mot::evaluer(epreuve, lettres)?))
+        }
+        // Migration 60 : tout ou rien, comme les autres types. L'ensemble
+        // coché doit être exactement celui des bonnes propositions.
+        "choix_multiples" => {
+            let cles = reponse.cles.as_deref().ok_or_else(autre_forme)?;
+            let mut vues = std::collections::BTreeSet::new();
+            if cles.is_empty()
+                || !cles.iter().all(|&c| c >= 1 && c as usize <= n && vues.insert(c))
+            {
+                return Err(ApiErreur::Validation("Cochez des propositions distinctes".into()));
+            }
+            let bonnes: std::collections::BTreeSet<i16> =
+                epreuve.solution.iter().flatten().copied().collect();
+            Ok(Some(vues == bonnes))
+        }
+        // Juste si tous les pays requis sont cochés et aucun pays hors des
+        // deux listes : un pays toléré ne compte ni pour ni contre.
+        "pays_multiples" => {
+            reponse.pays_multiples.as_ref().ok_or_else(autre_forme)?;
+            let coches = pays_coches.unwrap_or_default();
+            let requis = epreuve.pays_requis_ids.as_deref().unwrap_or_default();
+            let toleres = epreuve.pays_toleres_ids.as_deref().unwrap_or_default();
+            let tous_requis = requis.iter().all(|p| coches.contains(p));
+            let aucun_intrus = coches.iter().all(|p| requis.contains(p) || toleres.contains(p));
+            Ok(Some(tous_requis && aucun_intrus))
+        }
         _ => Err(autre_forme()),
     }
 }
@@ -385,6 +510,54 @@ async fn resoudre_pays_joue(
     .await?;
     id.map(Some)
         .ok_or_else(|| ApiErreur::Validation("Pays inconnu : désignez un pays d'Afrique".into()))
+}
+
+/// Résout les codes ISO2 d'une réponse « pays_multiples », bornés aux pays
+/// d'Afrique et sans doublon. `None` si la réponse n'est pas de ce type.
+async fn resoudre_pays_coches(
+    conn: &mut PgConnection,
+    reponse: &ReponseJoueur,
+) -> Result<Option<Vec<Uuid>>, ApiErreur> {
+    let Some(codes) = reponse.pays_multiples.as_deref() else {
+        return Ok(None);
+    };
+    let mut vus = std::collections::BTreeSet::new();
+    let codes: Vec<String> = codes.iter().map(|c| c.trim().to_lowercase()).collect();
+    if codes.is_empty() || codes.len() > 55 || !codes.iter().all(|c| vus.insert(c.clone())) {
+        return Err(ApiErreur::Validation("Cochez au moins un pays, chacun une fois".into()));
+    }
+    let afrique: Vec<String> = crate::constants::afripulse_pays_autorises::PAYS_AFRICAINS_ISO2
+        .iter()
+        .map(|c| c.to_lowercase())
+        .collect();
+    let ids: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM shared.pays WHERE LOWER(code_iso2) = ANY($1) AND LOWER(code_iso2) = ANY($2)",
+    )
+    .bind(&codes)
+    .bind(&afrique)
+    .fetch_all(conn)
+    .await?;
+    if ids.len() != codes.len() {
+        return Err(ApiErreur::Validation("Pays inconnu : cochez des pays d'Afrique".into()));
+    }
+    Ok(Some(ids))
+}
+
+/// Les pays d'une liste, dans l'ordre alphabétique de leur nom.
+async fn pays_corrections(
+    conn: &mut PgConnection,
+    ids: Option<&[Uuid]>,
+) -> Result<Option<Vec<PaysCorrection>>, sqlx::Error> {
+    let Some(ids) = ids else {
+        return Ok(None);
+    };
+    let lignes: Vec<(Option<String>, String)> = sqlx::query_as(
+        "SELECT LOWER(code_iso2), nom FROM shared.pays WHERE id = ANY($1) ORDER BY nom",
+    )
+    .bind(ids)
+    .fetch_all(conn)
+    .await?;
+    Ok(Some(lignes.into_iter().map(|(iso, nom)| PaysCorrection { iso: iso.unwrap_or_default(), nom }).collect()))
 }
 
 async fn pays_correction(
@@ -415,7 +588,20 @@ pub async fn solution_de(
         bonne_cle: epreuve.bonne_reponse,
         solution: epreuve.solution.clone(),
         valeurs,
-        bon_pays: pays_correction(conn, epreuve.reponse_pays_id).await?,
+        // La silhouette est une épreuve à choix : son pays, montré sur la carte
+        // à la correction, est celui de l'épreuve (feature 021).
+        bon_pays: pays_correction(
+            conn,
+            epreuve.reponse_pays_id.or_else(|| {
+                (epreuve.forme.as_deref() == Some("silhouette")).then_some(epreuve.pays_id).flatten()
+            }),
+        )
+        .await?,
+        bons_pays: pays_corrections(&mut *conn, epreuve.pays_requis_ids.as_deref()).await?,
+        pays_toleres: pays_corrections(&mut *conn, epreuve.pays_toleres_ids.as_deref()).await?,
+        mot: epreuve.mot.clone(),
+        mot_langue: epreuve.mot_langue.clone(),
+        mot_traduction: epreuve.mot_traduction.clone(),
     })
 }
 
@@ -426,17 +612,26 @@ pub async fn jouee_depuis(
     cle: Option<i16>,
     detail: Option<Vec<i16>>,
     pays_id: Option<Uuid>,
+    pays_ids: Option<Vec<Uuid>>,
 ) -> Result<ReponseJoueur, sqlx::Error> {
-    let (ordre, paires) = match epreuve.type_reponse.as_str() {
-        "ordre" => (detail, None),
-        "paires" => (None, detail),
-        _ => (None, None),
+    let (ordre, paires, lettres, cles) = match epreuve.type_reponse.as_str() {
+        "ordre" => (detail, None, None, None),
+        "paires" => (None, detail, None, None),
+        "mot" => (None, None, detail, None),
+        "choix_multiples" => (None, None, None, detail),
+        _ => (None, None, None, None),
     };
+    let pays_multiples = pays_corrections(&mut *conn, pays_ids.as_deref())
+        .await?
+        .map(|v| v.into_iter().map(|p| p.iso).collect());
     Ok(ReponseJoueur {
         cle,
         ordre,
         paires,
         pays: pays_correction(conn, pays_id).await?.map(|p| p.iso),
+        lettres,
+        cles,
+        pays_multiples,
     })
 }
 
@@ -515,9 +710,9 @@ async fn correction_existante(
     rang: i16,
 ) -> Result<Option<Correction>, ApiErreur> {
     #[allow(clippy::type_complexity)]
-    let ligne: Option<(Uuid, Uuid, Option<i16>, Option<Vec<i16>>, Option<Uuid>, String)> =
+    let ligne: Option<(Uuid, Uuid, Option<i16>, Option<Vec<i16>>, Option<Uuid>, String, Option<Vec<Uuid>>)> =
         sqlx::query_as(
-            "SELECT id, epreuve_id, proposition_choisie, reponse_detail, pays_choisi_id, issue
+            "SELECT id, epreuve_id, proposition_choisie, reponse_detail, pays_choisi_id, issue, pays_choisis_ids
                FROM jeu.reponse WHERE partie_id = $1 AND rang = $2",
         )
         .bind(partie.id)
@@ -525,7 +720,7 @@ async fn correction_existante(
         .fetch_optional(&mut *conn)
         .await?;
 
-    let Some((reponse_id, epreuve_id, cle_choisie, detail, pays_id, issue)) = ligne else {
+    let Some((reponse_id, epreuve_id, cle_choisie, detail, pays_id, issue, pays_ids)) = ligne else {
         return Ok(None);
     };
 
@@ -544,10 +739,11 @@ async fn correction_existante(
     let signalable =
         est_signalable(&mut *conn, epreuve_id, partie.utilisateur_id, &issue).await?;
     let solution = solution_de(&mut *conn, &epreuve).await?;
-    let jouee = jouee_depuis(&mut *conn, &epreuve, cle_choisie, detail, pays_id).await?;
+    let jouee = jouee_depuis(&mut *conn, &epreuve, cle_choisie, detail, pays_id, pays_ids).await?;
 
     Ok(Some(Correction {
         rang,
+        credits_photos: crate::models::jeu::CreditPhoto::de(&epreuve),
         epreuve_id,
         signalable,
         issue,
@@ -557,6 +753,8 @@ async fn correction_existante(
         explication: epreuve.explication,
         lien,
         score_gagne,
+        credit_media: epreuve.media_credit,
+        source_media: epreuve.media_source_url,
     }))
 }
 
@@ -586,7 +784,8 @@ async fn inscrire_reponse(
     // La forme de la réponse est contrôlée AVANT le temps : une réponse mal
     // formée est refusée, pas comptée fausse.
     let pays_joue = resoudre_pays_joue(&mut *conn, reponse).await?;
-    let juste = evaluer(&epreuve, reponse, pays_joue)?;
+    let pays_coches = resoudre_pays_coches(&mut *conn, reponse).await?;
+    let juste = evaluer(&epreuve, reponse, pays_joue, pays_coches.as_deref())?;
 
     let limite = delai_ms(regles, &epreuve);
     let ecoule = partie
@@ -603,8 +802,14 @@ async fn inscrire_reponse(
         _ => ("sans_reponse", ReponseJoueur::default()),
     };
     let cle_retenue = retenue.cle;
-    let detail_retenu = retenue.ordre.clone().or_else(|| retenue.paires.clone());
+    let detail_retenu = retenue
+        .ordre
+        .clone()
+        .or_else(|| retenue.paires.clone())
+        .or_else(|| retenue.lettres.clone())
+        .or_else(|| retenue.cles.clone());
     let pays_retenu = if retenue.pays.is_some() { pays_joue } else { None };
+    let pays_coches_retenus = if retenue.pays_multiples.is_some() { pays_coches } else { None };
     let temps_ms = ecoule.clamp(0, limite) as i32;
 
     // `ON CONFLICT DO NOTHING` sans cible : couvre `uq_reponse_rang` (rejeu du
@@ -612,8 +817,8 @@ async fn inscrire_reponse(
     let reponse_id: Option<Uuid> = sqlx::query_scalar(
         "INSERT INTO jeu.reponse
             (partie_id, utilisateur_id, epreuve_id, cadre, rang, proposition_choisie, issue, temps_ms,
-             reponse_detail, pays_choisi_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+             reponse_detail, pays_choisi_id, pays_choisis_ids)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
          ON CONFLICT DO NOTHING
          RETURNING id",
     )
@@ -627,11 +832,19 @@ async fn inscrire_reponse(
     .bind(temps_ms)
     .bind(&detail_retenu)
     .bind(pays_retenu)
+    .bind(&pays_coches_retenus)
     .fetch_optional(&mut *conn)
     .await?;
 
     let est_bonne = issue == "bonne";
     let mut score_gagne = 0;
+    // « Quatre regards » (feature 026, R5) : le coût des indices achetés se
+    // retire du score crédité, jamais des points d'engagement.
+    let cout_indices = if epreuve.type_reponse == "mot" {
+        crate::services::jeu_mot::cout_pct(&mut *conn, partie.id, rang).await?
+    } else {
+        0
+    };
 
     if let Some(reponse_id) = reponse_id {
         // Une épreuve injouable n'a pas été réellement présentée : elle n'entre
@@ -649,10 +862,60 @@ async fn inscrire_reponse(
             .await?;
         }
 
+        // « Pose le pays », le Tour (feature 020, R2) et les visites guidées
+        // (feature 023, R3), et les contes (feature 027) : une épreuve ne rapporte qu'à la DÉCOUVERTE,
+        // c'est-à-dire si le membre n'y avait jamais répondu, dans aucun cadre.
+        // Ces cadres se rejouent : sans cette règle, rejouer la même série
+        // ferait monter le Championship sans fin.
+        let decouverte = est_bonne
+            && matches!(partie.cadre.as_str(), "pose" | "etape" | "mystere" | "visite" | "conte" | "decouverte" | "cuisine")
+            && !sqlx::query_scalar::<_, bool>(
+                "SELECT EXISTS(SELECT 1 FROM jeu.reponse
+                                WHERE utilisateur_id = $1 AND epreuve_id = $2 AND id <> $3)",
+            )
+            .bind(partie.utilisateur_id)
+            .bind(epreuve.id)
+            .bind(reponse_id)
+            .fetch_one(&mut *conn)
+            .await?;
+        if decouverte {
+            // Pays mystère : score dégressif selon les essais (décision du
+            // porteur, feature 021).
+            let base = if epreuve.forme.as_deref() == Some("mystere") {
+                crate::services::jeu_mystere::score_selon_essais(
+                    crate::services::jeu_mystere::essais_de(&mut *conn, partie.id, rang).await?,
+                )
+            } else {
+                regles.score_pour(epreuve.difficulte)
+            };
+            let montant = crate::services::jeu_mot::appliquer_cout(
+                base * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?,
+                cout_indices,
+            );
+            if crediter(
+                &mut *conn,
+                partie.utilisateur_id,
+                montant,
+                "partie",
+                reponse_id,
+                Some(&epreuve.module_code),
+                &format!("decouverte:{}:{}", partie.utilisateur_id, epreuve.id),
+            )
+            .await?
+            {
+                score_gagne = montant;
+            }
+        }
+
         // Seuls la partie libre et le défi rapportent à la réponse. En duel,
         // c'est le résultat du duel qui rapporte ; en entraînement, rien.
         if est_bonne && matches!(partie.cadre.as_str(), "libre" | "defi") {
-            let montant = regles.score_pour(epreuve.difficulte);
+            // Journée d'un pays (feature 019) : score multiplié sur ses épreuves.
+            let montant = crate::services::jeu_mot::appliquer_cout(
+                regles.score_pour(epreuve.difficulte)
+                    * crate::services::jeu_journee::multiplicateur_epreuve(&mut *conn, epreuve.id).await?,
+                cout_indices,
+            );
             let origine = if partie.cadre == "defi" { "defi" } else { "partie" };
             if crediter(
                 &mut *conn,
@@ -693,10 +956,12 @@ async fn inscrire_reponse(
     let signalable =
         est_signalable(&mut *conn, epreuve.id, partie.utilisateur_id, issue).await?;
     let solution = solution_de(&mut *conn, &epreuve).await?;
-    let jouee = jouee_depuis(&mut *conn, &epreuve, cle_retenue, detail_retenu, pays_retenu).await?;
+    let jouee =
+        jouee_depuis(&mut *conn, &epreuve, cle_retenue, detail_retenu, pays_retenu, pays_coches_retenus).await?;
 
     Ok(Correction {
         rang,
+        credits_photos: crate::models::jeu::CreditPhoto::de(&epreuve),
         epreuve_id: epreuve.id,
         issue: issue.to_string(),
         solution,
@@ -706,6 +971,8 @@ async fn inscrire_reponse(
         lien,
         score_gagne,
         signalable,
+        credit_media: epreuve.media_credit,
+        source_media: epreuve.media_source_url,
     })
 }
 
@@ -736,7 +1003,103 @@ async fn terminer(
     if let Some(defi_id) = partie.defi_id {
         cloturer_defi(&mut *conn, partie, defi_id, regles).await?;
     }
+    match partie.cadre.as_str() {
+        "pose" => noter_record_pose(&mut *conn, partie).await?,
+        "etape" => cloturer_etape(&mut *conn, partie, regles).await?,
+        _ => {}
+    }
     Ok(true)
+}
+
+/// Record « Pose le pays » (feature 020, R8) : remplacé seulement par un
+/// résultat strictement meilleur, plus de bonnes réponses, puis moins de temps.
+/// Une partie close (abandonnée) n'arrive jamais ici.
+async fn noter_record_pose(conn: &mut PgConnection, partie: &PartieRow) -> Result<(), sqlx::Error> {
+    let (Some(zone), Some(indice)) = (partie.zone.as_deref(), partie.indice.as_deref()) else {
+        return Ok(());
+    };
+    sqlx::query(
+        "INSERT INTO jeu.record_pose (utilisateur_id, zone, indice, bonnes, total, temps_ms, partie_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         ON CONFLICT (utilisateur_id, zone, indice) DO UPDATE
+            SET bonnes = EXCLUDED.bonnes, total = EXCLUDED.total, temps_ms = EXCLUDED.temps_ms,
+                partie_id = EXCLUDED.partie_id, atteint_at = NOW()
+          WHERE EXCLUDED.bonnes > jeu.record_pose.bonnes
+             OR (EXCLUDED.bonnes = jeu.record_pose.bonnes
+                 AND EXCLUDED.temps_ms < jeu.record_pose.temps_ms)",
+    )
+    .bind(partie.utilisateur_id)
+    .bind(zone)
+    .bind(indice)
+    .bind(partie.bonnes)
+    .bind(partie.epreuve_ids.len() as i16)
+    .bind(partie.temps_total_ms)
+    .bind(partie.id)
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
+/// Étoiles et prime d'une étape du Tour qui se termine (feature 020, R3), dans
+/// la transaction de la partie. La meilleure note est gardée ; la prime est
+/// versée une fois par étoile, par sa clé.
+async fn cloturer_etape(
+    conn: &mut PgConnection,
+    partie: &mut PartieRow,
+    regles: &ReglesJeu,
+) -> Result<(), sqlx::Error> {
+    let Some(pays_id) = partie.pays_id else {
+        return Ok(());
+    };
+    let comptees: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM jeu.reponse WHERE partie_id = $1 AND issue <> 'injouable'",
+    )
+    .bind(partie.id)
+    .fetch_one(&mut *conn)
+    .await?;
+    let etoiles = crate::services::jeu_tour::etoiles(i64::from(partie.bonnes), comptees);
+
+    sqlx::query(
+        "INSERT INTO jeu.etape_tour (utilisateur_id, pays_id, etoiles, tentatives, premiere_reussite_at)
+         VALUES ($1, $2, $3, 1, CASE WHEN $3 >= 1 THEN NOW() END)
+         ON CONFLICT (utilisateur_id, pays_id) DO UPDATE
+            SET etoiles = GREATEST(jeu.etape_tour.etoiles, EXCLUDED.etoiles),
+                tentatives = jeu.etape_tour.tentatives + 1,
+                premiere_reussite_at = COALESCE(jeu.etape_tour.premiere_reussite_at,
+                                                EXCLUDED.premiere_reussite_at),
+                updated_at = NOW()",
+    )
+    .bind(partie.utilisateur_id)
+    .bind(pays_id)
+    .bind(etoiles)
+    .execute(&mut *conn)
+    .await?;
+
+    let mut prime = 0;
+    for k in 1..=etoiles {
+        if crediter(
+            &mut *conn,
+            partie.utilisateur_id,
+            i32::from(regles.prime_etoile_tour),
+            "tour",
+            partie.id,
+            None,
+            &format!("tour:{}:{pays_id}:{k}", partie.utilisateur_id),
+        )
+        .await?
+        {
+            prime += i32::from(regles.prime_etoile_tour);
+        }
+    }
+    if prime > 0 {
+        partie.score_gagne += prime;
+        sqlx::query("UPDATE jeu.partie SET score_gagne = $2 WHERE id = $1")
+            .bind(partie.id)
+            .bind(partie.score_gagne)
+            .execute(&mut *conn)
+            .await?;
+    }
+    Ok(())
 }
 
 /// Prime d'achèvement et série de jours d'une partie de défi qui se termine.
@@ -855,6 +1218,13 @@ pub async fn presenter_suivante(
     let epreuve =
         charger_epreuve(&mut *conn, partie.epreuve_ids[partie.rang_courant as usize - 1]).await?;
     let expire_a = maintenant + Duration::milliseconds(delai_ms(regles, &epreuve));
+    let mut servie = servir(&epreuve);
+    if epreuve.type_reponse == "mot" {
+        servie.indices = Some(
+            crate::services::jeu_mot::etat_indices(&mut *conn, partie, regles, partie.rang_courant, &epreuve)
+                .await?,
+        );
+    }
 
     Ok((
         Presentation {
@@ -863,7 +1233,7 @@ pub async fn presenter_suivante(
             sur,
             expire_a: Some(expire_a),
             maintenant,
-            epreuve: Some(servir(&epreuve)),
+            epreuve: Some(servie),
             precedente,
         },
         false,
@@ -948,6 +1318,8 @@ pub async fn clore(
 /// échouer une partie). Le jalon « première partie » est idempotent par sa clé :
 /// il ne s'écrit qu'une fois par membre.
 pub async fn apres_fin_de_partie(pool: &PgPool, partie: &PartieRow) {
+    noter_activite(pool, partie.utilisateur_id).await;
+    crate::services::jeu_journee::apres_partie(pool, partie.utilisateur_id, partie.id).await;
     engagement::attribuer(
         pool,
         partie.utilisateur_id,
@@ -957,6 +1329,33 @@ pub async fn apres_fin_de_partie(pool: &PgPool, partie: &PartieRow) {
         &format!("jeu:premiere:{}", partie.utilisateur_id),
     )
     .await;
+
+    // Tour d'Afrique (feature 020, R9) : première réussite d'un pays. La clé
+    // ne s'écrit qu'une fois par pays ; les badges comptent ces actions.
+    if partie.cadre == "etape" {
+        if let Some(pays_id) = partie.pays_id {
+            let reussi: bool = sqlx::query_scalar(
+                "SELECT EXISTS(SELECT 1 FROM jeu.etape_tour
+                                WHERE utilisateur_id = $1 AND pays_id = $2 AND etoiles >= 1)",
+            )
+            .bind(partie.utilisateur_id)
+            .bind(pays_id)
+            .fetch_one(pool)
+            .await
+            .unwrap_or(false);
+            if reussi {
+                engagement::attribuer(
+                    pool,
+                    partie.utilisateur_id,
+                    "jeu_tour_pays_reussi",
+                    Some("pays"),
+                    Some(pays_id),
+                    &format!("tour:reussi:{}:{pays_id}", partie.utilisateur_id),
+                )
+                .await;
+            }
+        }
+    }
 
     let Some(defi_id) = partie.defi_id else {
         return;
@@ -1373,10 +1772,10 @@ pub async fn etat_manche(
     let fin_question = debut + Duration::milliseconds(delai_ms(regles, &epreuve));
 
     #[allow(clippy::type_complexity)]
-    let lignes: Vec<(Uuid, Option<i16>, Option<Vec<i16>>, Option<Uuid>, String, DateTime<Utc>)> =
+    let lignes: Vec<(Uuid, Option<i16>, Option<Vec<i16>>, Option<Uuid>, String, DateTime<Utc>, Option<Vec<Uuid>>)> =
         sqlx::query_as(
         "SELECT r.utilisateur_id, r.proposition_choisie, r.reponse_detail, r.pays_choisi_id,
-                r.issue, r.created_at
+                r.issue, r.created_at, r.pays_choisis_ids
            FROM jeu.reponse r
            JOIN jeu.partie p ON p.id = r.partie_id
           WHERE p.duel_id = $1 AND r.rang = $2",
@@ -1400,8 +1799,8 @@ pub async fn etat_manche(
     };
 
     let mut reponses = Vec::with_capacity(lignes.len());
-    for (utilisateur_id, cle, detail, pays_id, issue, _) in lignes {
-        let jouee = jouee_depuis(&mut *conn, &epreuve, cle, detail, pays_id).await?;
+    for (utilisateur_id, cle, detail, pays_id, issue, _, pays_ids) in lignes {
+        let jouee = jouee_depuis(&mut *conn, &epreuve, cle, detail, pays_id, pays_ids).await?;
         reponses.push(ReponseManche { utilisateur_id, jouee, issue });
     }
 
@@ -1564,5 +1963,76 @@ async fn resoudre_direct(
         duel.rang_courant = suivante;
         duel.manche_debut_at = Some(debut);
         effets.push(EffetDuel::Manche { duel: duel.clone() });
+    }
+}
+
+#[cfg(test)]
+mod tests_reponses_multiples {
+    //! Migration 60 : jugement des épreuves à plusieurs pays et à plusieurs
+    //! bonnes propositions.
+    use super::*;
+
+    fn epreuve(type_reponse: &str) -> EpreuveRow {
+        EpreuveRow {
+            id: Uuid::nil(),
+            module_code: "langues".into(),
+            enonce: "?".into(),
+            media_type: None,
+            media_url: None,
+            propositions: vec!["A".into(), "B".into(), "C".into(), "D".into()],
+            bonne_reponse: None,
+            explication: None,
+            difficulte: 1,
+            type_source: None,
+            source_id: None,
+            type_reponse: type_reponse.into(),
+            solution: Some(vec![1, 3]),
+            appariements: None,
+            valeurs: None,
+            reponse_pays_id: None,
+            pays_requis_ids: Some(vec![Uuid::from_u128(1), Uuid::from_u128(2)]),
+            pays_toleres_ids: Some(vec![Uuid::from_u128(3)]),
+            forme: None,
+            pays_id: None,
+            media_credit: None,
+            media_source_url: None,
+            mot: None,
+            mot_langue: None,
+            mot_traduction: None,
+            photos_url: None,
+            photos_alt: None,
+            photos_credit: None,
+            photos_source: None,
+        }
+    }
+
+    fn cles(v: &[i16]) -> ReponseJoueur {
+        ReponseJoueur { cles: Some(v.to_vec()), ..Default::default() }
+    }
+
+    #[test]
+    fn choix_multiples_tout_ou_rien() {
+        let e = epreuve("choix_multiples");
+        assert_eq!(evaluer(&e, &cles(&[3, 1]), None, None).unwrap(), Some(true));
+        assert_eq!(evaluer(&e, &cles(&[1]), None, None).unwrap(), Some(false));
+        assert_eq!(evaluer(&e, &cles(&[1, 3, 4]), None, None).unwrap(), Some(false));
+        assert!(evaluer(&e, &cles(&[1, 1]), None, None).is_err());
+        assert!(evaluer(&e, &cles(&[5]), None, None).is_err());
+        assert!(evaluer(&e, &cles(&[]), None, None).is_err());
+    }
+
+    #[test]
+    fn pays_multiples_requis_et_toleres() {
+        let e = epreuve("pays_multiples");
+        let r = ReponseJoueur { pays_multiples: Some(vec![]), ..Default::default() };
+        let p = |n: u128| Uuid::from_u128(n);
+        let juge = |coches: &[Uuid]| evaluer(&e, &r, None, Some(coches)).unwrap();
+        assert_eq!(juge(&[p(1), p(2)]), Some(true));
+        assert_eq!(juge(&[p(2), p(1), p(3)]), Some(true), "un pays toléré ne compte pas faux");
+        assert_eq!(juge(&[p(1)]), Some(false), "un pays requis oublié");
+        assert_eq!(juge(&[p(1), p(2), p(9)]), Some(false), "un intrus");
+        // Une autre forme de réponse est refusée.
+        let carte = ReponseJoueur { pays: Some("sn".into()), ..Default::default() };
+        assert!(evaluer(&e, &carte, None, None).is_err());
     }
 }

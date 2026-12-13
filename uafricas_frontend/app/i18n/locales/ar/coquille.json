@@ -94,7 +94,7 @@
           "description": "تقديم خبرتك تطوعًا"
         },
         "afromarket": {
-          "label": "Afromarket",
+          "label": "AfroZMarket",
           "description": "سوق أفريقية شاملة"
         }
       }
@@ -284,7 +284,7 @@
           "description": "تبادلات ثقافية بين أفريقيا والشتات"
         },
         "marche_africain": {
-          "label": "Afromarket",
+          "label": "AfroZMarket",
           "description": "سوق أفريقية شاملة"
         },
         "experts": {

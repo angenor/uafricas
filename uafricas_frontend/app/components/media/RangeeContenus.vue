@@ -116,13 +116,13 @@ onBeforeUnmount(() => observateur?.disconnect())
     <div
       v-show="peutReculer"
       :style="styleVoile"
-      class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-linear-to-r from-af-fond to-transparent md:block"
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 md:block bg-af-fond"
     />
     <button
       v-show="peutReculer"
       type="button"
       :style="styleFleche"
-      class="absolute left-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-lg ring-1 ring-af-bordure transition hover:scale-105 hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
+      class="absolute left-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-md ring-1 ring-af-bordure transition hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
       :aria-label="t('media.rangee_contenus.precedents')"
       @click="defiler(-1)"
     >
@@ -144,15 +144,14 @@ onBeforeUnmount(() => observateur?.disconnect())
     <div
       v-show="peutAvancer"
       :style="styleVoile"
-      class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-linear-to-l from-af-fond to-transparent md:block"
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 md:block bg-af-fond"
     />
     <button
       v-show="peutAvancer"
       type="button"
       :style="styleFleche"
-      class="absolute right-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-lg ring-1 ring-af-bordure transition hover:scale-105 hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
+      class="absolute right-1 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-af-surface text-af-encre shadow-md ring-1 ring-af-bordure transition hover:text-af-chocolat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat md:flex"
       :aria-label="t('media.rangee_contenus.suivants')"
-
       @click="defiler(1)"
     >
       <font-awesome-icon :icon="['fas', 'chevron-right']" />

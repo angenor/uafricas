@@ -59,10 +59,10 @@ const urlEmail = computed(() =>
 const reseaux = computed<OptionReseau[]>(() => [
   { nom: 'WhatsApp', url: urlWhatsApp.value, icon: ['fab', 'whatsapp'], couleur: 'bg-[#25D366] hover:bg-[#1da851]', reseau: 'whatsapp' },
   { nom: 'Facebook', url: urlFacebook.value, icon: ['fab', 'facebook'], couleur: 'bg-[#1877F2] hover:bg-[#0d65d9]', reseau: 'facebook' },
-  { nom: 'X / Twitter', url: urlTwitter.value, icon: ['fab', 'twitter'], couleur: 'bg-black hover:bg-gray-800', reseau: 'x' },
+  { nom: 'X / Twitter', url: urlTwitter.value, icon: ['fab', 'twitter'], couleur: 'bg-black hover:bg-af-encre', reseau: 'x' },
   { nom: 'LinkedIn', url: urlLinkedIn.value, icon: ['fab', 'linkedin'], couleur: 'bg-[#0A66C2] hover:bg-[#084e96]', reseau: 'linkedin' },
   { nom: 'Telegram', url: urlTelegram.value, icon: ['fab', 'telegram'], couleur: 'bg-[#229ED9] hover:bg-[#1b7fae]', reseau: 'telegram' },
-  { nom: t('evenements.partage.email'), url: urlEmail.value, icon: ['fas', 'envelope'], couleur: 'bg-gray-600 hover:bg-gray-700', reseau: 'email' },
+  { nom: t('evenements.partage.email'), url: urlEmail.value, icon: ['fas', 'envelope'], couleur: 'bg-af-encre hover:bg-af-encre', reseau: 'email' },
 ])
 
 const { tracerPartage } = usePartageExterne()
@@ -121,7 +121,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
   <div v-if="variant === 'compact'" ref="racine" class="relative inline-block">
     <button
       type="button"
-      class="flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-gray-600 shadow-sm ring-1 ring-gray-200 hover:text-custom-green hover:ring-custom-green/40 transition-all active:scale-95 cursor-pointer"
+      class="flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-af-corps shadow-sm ring-1 ring-af-bordure hover:text-custom-green hover:ring-custom-green/40 transition-all active:scale-95 cursor-pointer"
       :title="t('evenements.partage.titre')"
       :aria-label="t('evenements.partage.titre')"
       @click.stop.prevent="menuOuvert = !menuOuvert"
@@ -132,14 +132,14 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
     <Transition name="menu-fade">
       <div
         v-if="menuOuvert"
-        class="absolute left-0 z-30 mt-2 w-48 rounded-xl bg-white p-2 shadow-xl ring-1 ring-gray-200"
+        class="absolute left-0 z-30 mt-2 w-48 rounded-lg bg-af-surface p-2 shadow-md ring-1 ring-af-bordure"
         @click.stop
       >
         <button
           v-for="reseau in reseaux"
           :key="reseau.nom"
           type="button"
-          class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+          class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-af-corps hover:bg-af-fond cursor-pointer"
           @click="partagerReseau(reseau)"
         >
           <font-awesome-icon :icon="reseau.icon" class="w-4 text-center" />
@@ -149,7 +149,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
         <button
           v-if="supporteWebShare"
           type="button"
-          class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+          class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-af-corps hover:bg-af-fond cursor-pointer"
           @click="partageNatif"
         >
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="w-4 text-center" />
@@ -159,7 +159,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
         <button
           type="button"
           class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm cursor-pointer"
-          :class="copieLienOk ? 'text-green-700' : 'text-gray-700 hover:bg-gray-50'"
+          :class="copieLienOk ? 'text-af-vert' : 'text-af-corps hover:bg-af-fond'"
           @click="copierLien"
         >
           <font-awesome-icon :icon="copieLienOk ? ['fas', 'check'] : ['fas', 'link']" class="w-4 text-center" />
@@ -171,8 +171,8 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
 
   <!-- Variante complète : barre de boutons -->
   <div v-else ref="racine">
-    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200/60">
-      <h2 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-gray-400">
+    <div class="rounded-lg bg-af-surface p-5 shadow-sm ring-1 ring-af-bordure/60">
+      <h2 class="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-af-atone">
         <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-custom-green" />
         {{ t('evenements.partage.titre') }}
       </h2>
@@ -182,7 +182,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
           v-for="reseau in reseaux"
           :key="reseau.nom"
           type="button"
-          class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
+          class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
           :class="reseau.couleur"
           :title="t('evenements.partage.partager_sur', { reseau: reseau.nom })"
           @click="partagerReseau(reseau)"
@@ -194,7 +194,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
         <button
           v-if="supporteWebShare"
           type="button"
-          class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-white bg-custom-chocolat hover:bg-custom-chocolat/90 shadow-sm transition-all active:scale-95 cursor-pointer"
+          class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white bg-custom-chocolat hover:bg-custom-chocolat/90 shadow-sm transition-all active:scale-95 cursor-pointer"
           :title="t('evenements.partage.plus_options')"
           @click="partageNatif"
         >
@@ -204,10 +204,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onClicExterieur))
 
         <button
           type="button"
-          class="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium shadow-sm transition-all active:scale-95 cursor-pointer"
+          class="flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium shadow-sm transition-all active:scale-95 cursor-pointer"
           :class="copieLienOk
-            ? 'bg-green-50 text-green-700 ring-1 ring-green-300'
-            : 'bg-gray-50 text-gray-700 ring-1 ring-gray-200 hover:bg-gray-100'"
+            ? 'bg-af-vert/10 text-af-vert ring-1 ring-af-vert/30'
+            : 'bg-af-fond text-af-corps ring-1 ring-af-bordure hover:bg-af-fond'"
           @click="copierLien"
         >
           <font-awesome-icon :icon="copieLienOk ? ['fas', 'check'] : ['fas', 'link']" />

@@ -51,11 +51,11 @@ const formaterDate = (iso: string) =>
        exhiber son absence de soutien. -->
   <section v-if="!chargement && cadeaux && cadeaux.total > 0" class="space-y-3">
     <header class="flex flex-wrap items-baseline justify-between gap-2">
-      <h3 class="font-oswald text-base font-bold" :class="sombre ? 'text-white' : 'text-gray-900'">
+      <h3 class="font-oswald text-base font-bold" :class="sombre ? 'text-white' : 'text-af-encre'">
         <font-awesome-icon icon="fa-solid fa-gift" class="me-1.5 text-custom-chocolat" />
         {{ t('engagement.cadeaux_recus.titre') }}
       </h3>
-      <span class="text-xs" :class="sombre ? 'text-gray-400' : 'text-gray-500'">
+      <span class="text-xs" :class="sombre ? 'text-af-atone' : 'text-af-atone'">
         {{ t('engagement.commun.cadeaux', cadeaux.total) }}
       </span>
     </header>
@@ -66,7 +66,7 @@ const formaterDate = (iso: string) =>
         v-for="r in cadeaux.resume"
         :key="r.code"
         class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs"
-        :class="sombre ? 'bg-white/10 text-gray-200' : 'bg-gray-100 text-gray-700'"
+        :class="sombre ? 'bg-white/10 text-af-atone-2' : 'bg-af-fond text-af-corps'"
         :title="`${r.nombre} × ${r.libelle}`"
       >
         <font-awesome-icon
@@ -74,7 +74,7 @@ const formaterDate = (iso: string) =>
           class="text-custom-chocolat"
         />
         <span class="font-medium">{{ r.libelle }}</span>
-        <span class="font-oswald font-bold" :class="sombre ? 'text-white' : 'text-gray-900'">×{{ r.nombre }}</span>
+        <span class="font-oswald font-bold" :class="sombre ? 'text-white' : 'text-af-encre'">×{{ r.nombre }}</span>
       </li>
     </ul>
 
@@ -84,7 +84,7 @@ const formaterDate = (iso: string) =>
         v-for="(d, i) in cadeaux.derniers"
         :key="`${d.offreur.id}-${d.created_at}-${i}`"
         class="flex items-start gap-2 text-xs"
-        :class="sombre ? 'text-gray-300' : 'text-gray-600'"
+        :class="sombre ? 'text-af-atone-2' : 'text-af-corps'"
       >
         <font-awesome-icon
           :icon="`fa-solid fa-${d.cadeau.icone || 'gift'}`"
@@ -94,11 +94,11 @@ const formaterDate = (iso: string) =>
           <NuxtLink
             :to="`/profil/${d.offreur.id}`"
             class="font-medium transition hover:text-custom-chocolat"
-            :class="sombre ? 'text-gray-100' : 'text-gray-800'"
+            :class="sombre ? 'text-af-surface' : 'text-af-encre'"
           >{{ d.offreur.nom_affiche }}</NuxtLink>
           {{ t('engagement.cadeaux_recus.a_offert', { cadeau: d.cadeau.libelle.toLowerCase() }) }}
-          <span class="text-gray-400">· {{ formaterDate(d.created_at) }}</span>
-          <em v-if="d.message" class="mt-0.5 block truncate text-gray-500">« {{ d.message }} »</em>
+          <span class="text-af-atone">· {{ formaterDate(d.created_at) }}</span>
+          <em v-if="d.message" class="mt-0.5 block truncate text-af-atone">« {{ d.message }} »</em>
         </span>
       </li>
     </ul>

@@ -21,7 +21,7 @@
          pour garantir la lisibilité du texte blanc. -->
     <div
       class="absolute inset-0"
-      :class="image ? 'bg-gradient-to-t from-black/80 via-black/45 to-black/25' : 'bg-af-degrade'"
+      :class="image ? 'bg-black/50' : 'bg-af-degrade'"
     />
 
     <div class="relative mx-auto flex min-h-af-bandeau max-w-af-conteneur items-end gap-6 px-6 pt-20 pb-8">
@@ -32,7 +32,7 @@
            le cadrage large est justement le sujet. -->
       <div
         v-if="portrait"
-        class="hidden size-40 shrink-0 overflow-hidden rounded-[10px] border-4 border-white/25 bg-af-fond sm:block"
+        class="hidden size-40 shrink-0 overflow-hidden rounded-lg border-4 border-white/25 bg-af-fond sm:block"
       >
         <img :src="portrait" :alt="titre" class="size-full object-cover object-top" />
       </div>
@@ -54,6 +54,15 @@
         <slot name="meta" />
       </div>
     </div>
+
+    <!-- Crédit de la photo (CC BY, CC BY-SA : auteur et licence obligatoires). -->
+    <p
+      v-if="credit && (image || portrait)"
+      class="absolute right-3 bottom-2 max-w-[60%] truncate text-right text-[11px]/[1.4] text-white/70"
+    >
+      <a v-if="sourceCredit" :href="sourceCredit" target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline">{{ credit }}</a>
+      <template v-else>{{ credit }}</template>
+    </p>
   </section>
 </template>
 
@@ -68,8 +77,14 @@ withDefaults(
     portrait?: string | null
     /** Position de l'image de fond (ex. `object-top`) */
     positionImage?: string
+    /** Auteur et licence de la photo (« Photo : X · CC BY-SA 4.0 »). */
+    credit?: string | null
+    /** Page d'origine de la photo (page Commons). */
+    sourceCredit?: string | null
   }>(),
   {
+    credit: null,
+    sourceCredit: null,
     sousTitre: null,
     image: null,
     portrait: null,

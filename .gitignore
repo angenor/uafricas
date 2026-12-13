@@ -46,3 +46,6 @@ nginx/ssl/
 
 # Override Docker local (spécifique à la machine)
 docker-compose.override.yml
+
+# Coffre familial (migration 59) : fichiers chiffrés, jamais versionnés.
+uafricas_backend/coffre/

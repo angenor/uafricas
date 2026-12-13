@@ -10,22 +10,22 @@
       data-aos-duration="1200"
     >
       <div
-        class="backdrop-blur-lg bg-white/95 rounded-2xl shadow-2xl border border-white/20 overflow-hidden"
+        class=" bg-white/95 rounded-lg shadow-md border border-white/20 overflow-hidden"
       >
         <!-- Header -->
         <div
-          class="bg-gradient-to-br from-gray-800 via-gray-900 to-black p-6 text-center relative overflow-hidden"
+          class="p-6 text-center relative overflow-hidden bg-black/50"
         >
           <div
-            class="absolute inset-0 bg-gradient-to-r from-custom-green/10 to-custom-chocolat/10"
+            class="absolute inset-0 bg-custom-green/10"
           ></div>
           <div class="relative z-10">
             <NuxtLink
               to="/"
-              class="inline-block transform hover:scale-105 transition-transform duration-300"
+              class="inline-block transform transition-transform duration-300"
             >
               <img
-                class="h-14 mx-auto filter drop-shadow-2xl"
+                class="h-14 mx-auto filter"
                 src="/logos/logo_uafracas.png"
                 alt="AfricanS"
               />
@@ -39,27 +39,27 @@
         <!-- Contenu -->
         <div class="p-8 text-center">
           <!-- Icone enveloppe -->
-          <div class="mx-auto w-20 h-20 bg-gradient-to-br from-custom-green/10 to-custom-chocolat/10 rounded-full flex items-center justify-center mb-6">
+          <div class="mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-6 bg-custom-green/10">
             <svg class="w-10 h-10 text-custom-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
           </div>
 
-          <p class="text-gray-700 text-base mb-2">
+          <p class="text-af-corps text-base mb-2">
             {{ t('auth.envoyee.envoye_a') }}
           </p>
           <p class="text-custom-green font-semibold text-lg mb-6">
             {{ email || t('auth.envoyee.votre_adresse') }}
           </p>
 
-          <p class="text-gray-500 text-sm mb-8 leading-relaxed">
+          <p class="text-af-atone text-sm mb-8 leading-relaxed">
             {{ t('auth.envoyee.instructions') }}
           </p>
 
           <!-- Message de succes apres renvoi -->
           <div
             v-if="envoye"
-            class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm mb-4"
+            class="bg-af-vert/10 border border-af-vert/30 text-af-vert px-4 py-3 rounded-lg text-sm mb-4"
           >
             <div class="flex items-center justify-center">
               <svg class="h-4 w-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@
           <!-- Message d'erreur -->
           <div
             v-if="erreurRenvoi"
-            class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm mb-4"
+            class="bg-af-faux/10 border border-af-faux/30 text-af-faux px-4 py-3 rounded-lg text-sm mb-4"
           >
             {{ erreurRenvoi }}
           </div>
@@ -80,7 +80,7 @@
           <!-- Bouton renvoyer -->
           <button
             type="button"
-            class="w-full bg-gradient-to-r from-custom-chocolat to-custom-green text-white font-semibold py-3 px-6 rounded-xl hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:ring-offset-2 mb-4"
+            class="w-full text-white font-semibold py-3 px-6 rounded-lg hover:shadow-md transform transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:ring-offset-1 mb-4 bg-custom-chocolat"
             :disabled="loading || compteur > 0"
             @click="handleRenvoyer"
           >
@@ -106,7 +106,7 @@
           </button>
 
           <!-- Lien retour connexion -->
-          <div class="text-sm text-gray-600">
+          <div class="text-sm text-af-corps">
             <NuxtLink
               to="/login"
               class="text-custom-green hover:text-custom-chocolat font-semibold transition-colors duration-300 hover:underline"
@@ -168,10 +168,6 @@ const handleRenvoyer = async () => {
   background-attachment: fixed;
 }
 
-.backdrop-blur-lg {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
 
 @media (max-width: 768px) {
   .bg-font-login {

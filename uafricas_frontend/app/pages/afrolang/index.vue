@@ -512,7 +512,7 @@ onMounted(async () => {
            un geste que l'utilisateur vient de faire dans la grille. -->
       <div
         v-if="erreurEntrer || erreurSallePrivee"
-        class="flex items-start gap-3 rounded-[10px] border border-af-live/30 bg-af-live/[0.05] px-5 py-4"
+        class="flex items-start gap-3 rounded-lg border border-af-live/30 bg-af-live/[0.05] px-5 py-4"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="mt-1 text-af-live" />
         <p class="flex-1 text-[14px]/[1.4] text-af-corps">{{ erreurEntrer || erreurSallePrivee }}</p>
@@ -529,7 +529,7 @@ onMounted(async () => {
       <!-- Chargement : squelettes aux dimensions réelles des cartes, pour que
            la mise en page ne saute pas à l'arrivée des données. -->
       <div v-if="initialLoading" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="n in 4" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="n in 4" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="aspect-video w-full animate-pulse bg-af-bordure" />
           <div class="flex flex-col gap-3 p-4">
             <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
@@ -612,7 +612,7 @@ onMounted(async () => {
             <Transition name="af-deplier">
               <section
                 v-if="expandedSalleId === salle.id"
-                class="col-span-full rounded-[10px] border border-af-chocolat/30 bg-af-chocolat/[0.07] p-5"
+                class="col-span-full rounded-lg border border-af-chocolat/30 bg-af-chocolat/[0.07] p-5"
               >
                 <div v-if="loadingPrivees" class="flex items-center justify-center gap-3 py-8 text-[14px]/[1.4] text-af-corps">
                   <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-af-chocolat" />
@@ -675,7 +675,7 @@ onMounted(async () => {
         <nav v-if="totalPages > 1" class="flex items-center justify-center gap-2" :aria-label="$t('afrolang.accueil.pagination')">
           <button
             type="button"
-            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="currentPage === 1"
             :aria-label="$t('afrolang.accueil.page_precedente')"
             @click="goToPage(currentPage - 1)"
@@ -691,7 +691,7 @@ onMounted(async () => {
               class="h-10 min-w-10 rounded-lg px-3 text-[14px]/[1.4] font-bold transition"
               :class="currentPage === page
                 ? 'bg-af-degrade text-white'
-                : 'border border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
+                : 'border border-af-bordure bg-af-surface text-af-corps hover:bg-af-chocolat/[0.07]'"
               :aria-current="currentPage === page ? 'page' : undefined"
               @click="goToPage(page as number)"
             >
@@ -701,7 +701,7 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+            class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
             :disabled="currentPage === totalPages"
             :aria-label="$t('afrolang.accueil.page_suivante')"
             @click="goToPage(currentPage + 1)"
@@ -713,7 +713,7 @@ onMounted(async () => {
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
            n'existe », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-door-open" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ aucunFiltreActif ? $t('afrolang.accueil.vide_titre') : $t('afrolang.accueil.vide_filtre_titre') }}
@@ -842,7 +842,7 @@ onMounted(async () => {
     <Transition name="af-surgir">
       <div
         v-if="toastCreation"
-        class="fixed right-6 bottom-6 z-100 max-w-sm rounded-[10px] border border-af-vert bg-white p-5 shadow-xl font-af"
+        class="fixed right-6 bottom-6 z-100 max-w-sm rounded-lg border border-af-vert bg-af-surface p-5 shadow-md font-af"
         role="status"
       >
         <div class="flex items-start gap-3">

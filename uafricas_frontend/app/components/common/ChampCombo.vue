@@ -115,7 +115,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', auClicExterieur)
       :aria-label="ariaLabel || placeholder"
       :placeholder="placeholder"
       :disabled="disabled"
-      class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition-colors focus:border-custom-chocolat focus:outline-none focus:ring-1 focus:ring-custom-chocolat disabled:cursor-not-allowed disabled:bg-gray-100"
+      class="w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 transition-colors focus:border-custom-chocolat focus:outline-none focus:ring-1 focus:ring-custom-chocolat disabled:cursor-not-allowed disabled:bg-af-fond"
       @input="auChangement"
       @focus="ouvert = true"
       @keydown="auClavier"
@@ -123,13 +123,13 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', auClicExterieur)
 
     <ul
       v-if="ouvert && filtrees.length"
-      class="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+      class="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-af-bordure bg-af-surface py-1 shadow-md"
     >
       <li
         v-for="(suggestion, index) in filtrees"
         :key="suggestion"
-        class="cursor-pointer px-3 py-2 text-sm text-gray-700 transition-colors"
-        :class="index === indexActif ? 'bg-custom-chocolat/10 text-custom-chocolat' : 'hover:bg-gray-50'"
+        class="cursor-pointer px-3 py-2 text-sm text-af-corps transition-colors"
+        :class="index === indexActif ? 'bg-custom-chocolat/10 text-custom-chocolat' : 'hover:bg-af-fond'"
         @mousedown.prevent="choisir(suggestion)"
         @mouseenter="indexActif = index"
       >

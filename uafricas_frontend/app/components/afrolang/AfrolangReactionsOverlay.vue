@@ -14,10 +14,10 @@
       }"
     >
       <div class="flex flex-col items-center gap-1">
-        <span class="text-5xl drop-shadow-lg sm:text-6xl">{{ r.emoji }}</span>
+        <span class="text-5xl sm:text-6xl">{{ r.emoji }}</span>
         <span
           v-if="r.identite"
-          class="rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white backdrop-blur-sm"
+          class="rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white"
         >
           {{ r.identite }}
         </span>

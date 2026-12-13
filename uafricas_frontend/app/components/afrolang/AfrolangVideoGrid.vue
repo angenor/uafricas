@@ -55,11 +55,11 @@
             :participant="participantSpotlight"
             :is-dominant="true"
             :prominent="true"
-            :class="spotlightEstAuto ? 'border-2 border-emerald-500 rounded-lg' : 'border-2 border-custom-chocolat rounded-lg'"
+            :class="spotlightEstAuto ? 'border-2 border-af-vert rounded-lg' : 'border-2 border-custom-chocolat rounded-lg'"
           >
             <span
               v-if="spotlightEstAuto"
-              class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-semibold tracking-wide"
+              class="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-af-vert text-white text-[11px] font-semibold tracking-wide"
             >
               <font-awesome-icon :icon="['fas', 'microphone']" class="w-3 h-3" />
               {{ $t('afrolang.seance.grille.en_train_de_parler') }}
@@ -93,10 +93,10 @@
     <!-- Empty state -->
     <div
       v-if="participants.length === 0"
-      class="flex-1 flex items-center justify-center text-gray-500"
+      class="flex-1 flex items-center justify-center text-af-atone"
     >
       <div class="text-center">
-        <font-awesome-icon :icon="['fas', 'video']" class="w-12 h-12 text-gray-600 mb-3" />
+        <font-awesome-icon :icon="['fas', 'video']" class="w-12 h-12 text-af-corps mb-3" />
         <p class="text-lg">{{ $t('afrolang.seance.grille.attente') }}</p>
       </div>
     </div>

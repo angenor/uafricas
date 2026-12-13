@@ -141,7 +141,7 @@ onMounted(async () => {
     <div class="flex flex-col gap-6">
       <!-- Chargement : squelettes aux dimensions réelles des cartes. -->
       <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-        <div v-for="i in 4" :key="i" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <div v-for="i in 4" :key="i" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="aspect-[16/10] w-full animate-pulse bg-af-bordure" />
           <div class="flex flex-col gap-3 p-4">
             <div class="h-4 w-2/3 animate-pulse rounded bg-af-bordure" />
@@ -169,7 +169,7 @@ onMounted(async () => {
 
         <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
              n'existe », et la sortie proposée n'est pas la même. -->
-        <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-earth-africa" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">
             {{ aucunFiltreActif ? t('opportunite.liste.aucun_territoire') : t('opportunite.liste.aucune_correspondance') }}

@@ -177,22 +177,22 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <div class="rounded-xl bg-custom-chocolat/5 ring-1 ring-custom-chocolat/15 p-3 mb-4">
+  <div class="rounded-lg bg-custom-chocolat/5 ring-1 ring-custom-chocolat/15 p-3 mb-4">
     <!-- Repère d'intervalle -->
     <div class="flex items-center justify-between gap-2 mb-2.5">
       <span class="flex items-center gap-2 text-xs font-bold text-custom-chocolat font-['Oswald'] uppercase tracking-wide">
         <font-awesome-icon icon="wand-magic-sparkles" /> {{ $t('vidafrica.capture.titre') }}
       </span>
-      <span class="font-mono text-xs text-gray-500 tabular-nums">
+      <span class="font-mono text-xs text-af-atone tabular-nums">
         {{ formaterTimestamp(curseurMs) }}
-        <span class="text-gray-400">→</span>
+        <span class="text-af-atone">→</span>
         {{ finMs !== null ? formaterTimestamp(finMs) : '…' }}
-        <span v-if="dureeSegment > 0" class="text-gray-400">({{ $t('vidafrica.capture.secondes', { n: formaterNombre(dureeSegment / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }})</span>
+        <span v-if="dureeSegment > 0" class="text-af-atone">({{ $t('vidafrica.capture.secondes', { n: formaterNombre(dureeSegment / 1000, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) }) }})</span>
       </span>
     </div>
 
     <!-- Piste non prête -->
-    <p v-if="!pisteId || !pisteEditable" class="text-sm text-gray-500 py-1">
+    <p v-if="!pisteId || !pisteEditable" class="text-sm text-af-atone py-1">
       {{ $t('vidafrica.capture.piste_requise') }}
     </p>
 
@@ -224,16 +224,16 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       </template>
 
       <button
-        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
+        class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-af-surface text-af-corps text-sm font-medium ring-1 ring-af-bordure hover:bg-af-fond transition-colors"
         :title="$t('vidafrica.capture.reecouter_titre')"
         @click="reecouter"
       >
         <font-awesome-icon icon="rotate-left" /> {{ $t('vidafrica.capture.reecouter') }}
       </button>
 
-      <i18n-t scope="global" keypath="vidafrica.capture.raccourci_couper" tag="span" class="text-xs text-gray-400 ms-auto hidden sm:block">
+      <i18n-t scope="global" keypath="vidafrica.capture.raccourci_couper" tag="span" class="text-xs text-af-atone ms-auto hidden sm:block">
         <template #espace>
-          <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.marquage.espace') }}</kbd>
+          <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">{{ $t('vidafrica.marquage.espace') }}</kbd>
         </template>
       </i18n-t>
     </div>
@@ -245,7 +245,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
         v-model="texte"
         rows="2"
         :placeholder="$t('vidafrica.capture.saisie_placeholder')"
-        class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat resize-none"
+        class="w-full px-3 py-2 rounded-lg border border-af-bordure bg-af-surface text-af-encre text-sm placeholder:text-af-atone focus:outline-none focus:ring-2 focus:ring-custom-chocolat/40 focus:border-custom-chocolat resize-none"
         @keydown.enter.exact.prevent="validerDirect"
       />
       <div class="flex flex-wrap items-center gap-2">
@@ -258,24 +258,24 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
           {{ $t('vidafrica.capture.valider_continuer') }}
         </button>
         <button
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-700 text-sm font-medium ring-1 ring-gray-300 hover:bg-gray-50 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-af-surface text-af-corps text-sm font-medium ring-1 ring-af-bordure hover:bg-af-fond transition-colors"
           :title="$t('vidafrica.capture.passer_titre')"
           @click="passerBlanc"
         >
           <font-awesome-icon icon="forward" /> {{ $t('vidafrica.capture.passer') }}
         </button>
         <button
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-gray-500 text-sm font-medium hover:bg-gray-100 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-af-atone text-sm font-medium hover:bg-af-fond transition-colors"
           @click="annulerCapture"
         >
           {{ $t('commun.actions.annuler') }}
         </button>
-        <i18n-t scope="global" keypath="vidafrica.capture.raccourcis_saisie" tag="span" class="text-xs text-gray-400 ms-auto hidden sm:block">
+        <i18n-t scope="global" keypath="vidafrica.capture.raccourcis_saisie" tag="span" class="text-xs text-af-atone ms-auto hidden sm:block">
           <template #entree>
-            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.capture.touche_entree') }}</kbd>
+            <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">{{ $t('vidafrica.capture.touche_entree') }}</kbd>
           </template>
           <template #echap>
-            <kbd class="px-1.5 py-0.5 rounded border border-gray-300 bg-white text-[0.7rem] font-mono text-gray-600">{{ $t('vidafrica.capture.touche_echap') }}</kbd>
+            <kbd class="px-1.5 py-0.5 rounded border border-af-bordure bg-af-surface text-[0.7rem] font-mono text-af-corps">{{ $t('vidafrica.capture.touche_echap') }}</kbd>
           </template>
         </i18n-t>
       </div>

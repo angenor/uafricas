@@ -18,7 +18,7 @@
           class="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer"
           :class="filtreStatut === ''
             ? 'bg-af-chocolat text-white border-af-chocolat'
-            : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
+            : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="filtreStatut = ''"
         >
           {{ t('commun.general.toutes') }}
@@ -30,7 +30,7 @@
           class="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer"
           :class="filtreStatut === statut
             ? 'bg-af-chocolat text-white border-af-chocolat'
-            : 'bg-white text-af-corps border-af-bordure hover:bg-af-fond'"
+            : 'bg-af-surface text-af-corps border-af-bordure hover:bg-af-fond'"
           @click="filtreStatut = statut"
         >
           {{ lib('statut_proposition', statut) || libelle }}
@@ -53,7 +53,7 @@
         <li
           v-for="proposition in propositions"
           :key="proposition.id"
-          class="bg-white rounded-lg shadow-sm border border-af-bordure p-5"
+          class="bg-af-surface rounded-lg shadow-sm border border-af-bordure p-5"
         >
           <div class="flex items-start justify-between gap-4 flex-wrap mb-2">
             <div class="min-w-0">

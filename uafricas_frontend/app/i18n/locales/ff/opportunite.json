@@ -43,7 +43,10 @@
       "podium": "Poɗiyom",
       "quatre_dix": "Tolnooje 4 haa 10",
       "onze_vingt_cinq": "Tolnooje 11 haa 25",
-      "au_dela": "Ko ɓuri ɗuum"
+      "au_dela": "Ko ɓuri ɗuum",
+      "premier": "1er",
+      "deuxieme": "2e",
+      "troisieme": "3e"
     }
   },
   "erreurs": {

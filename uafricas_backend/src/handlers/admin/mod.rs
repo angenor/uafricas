@@ -1,6 +1,12 @@
 pub mod utilisateurs;
 pub mod engagement;
 pub mod jeu;
+pub mod jeu_alliance;
+pub mod jeu_direct;
+pub mod jeu_evenement;
+pub mod jeu_tour;
+pub mod jeu_conte;
+pub mod jeu_bataille;
 pub mod jeu_concours;
 pub mod engagement_cadeau;
 pub mod organisations;
@@ -99,4 +105,6 @@ pub async fn admin_me(
     }))
 }
 pub mod media_proposition;
+pub mod zlecaf;
+pub mod partenaires_publicites;
 pub mod i18n;

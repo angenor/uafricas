@@ -226,7 +226,7 @@ onMounted(() => charger())
 
     <div class="flex flex-col gap-6">
       <div v-if="chargementInitial" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        <div v-for="n in 6" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 6" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="membres.length > 0">
@@ -237,7 +237,7 @@ onMounted(() => charger())
           <article
             v-for="membre in membres"
             :key="membre.id"
-            class="flex flex-col items-center rounded-[10px] border border-af-bordure bg-white p-5 text-center transition hover:border-af-chocolat"
+            class="flex flex-col items-center rounded-lg border border-af-bordure bg-af-surface p-5 text-center transition hover:border-af-chocolat"
           >
             <NuxtLink :to="`/profil/${membre.id}`" class="flex flex-col items-center gap-3">
               <AfricansAvatar :nom="nomComplet(membre)" :src="photoComplete(membre.photoUrl)" :taille="80" />
@@ -288,7 +288,7 @@ onMounted(() => charger())
              la première page. -->
         <div v-if="aSuite" ref="sentinelle" class="flex flex-col gap-5">
           <div v-if="chargementSuite" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
-            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+            <div v-for="n in 3" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
           </div>
           <AfricansBouton
             v-else
@@ -314,7 +314,7 @@ onMounted(() => charger())
 
       <!-- Deux vides distincts : « rien ne correspond » n'est pas « personne
            n'est inscrit », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-users-slash" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ aucunFiltreActif ? $t('profil.annuaire.vide_aucun') : $t('profil.annuaire.vide_filtre') }}

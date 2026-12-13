@@ -1,7 +1,7 @@
 <template>
   <section class="flex flex-col gap-5">
     <!-- Bandeau : manche, scores, présence de l'adversaire -->
-    <div class="flex flex-wrap items-center gap-4 rounded-[10px] border border-af-bordure bg-af-surface px-5 py-3">
+    <div class="flex flex-wrap items-center gap-4 rounded-lg border border-af-bordure bg-af-surface px-5 py-3">
       <span class="text-[14px]/[1.4] font-bold text-af-encre">
         <template v-if="etat && etat.rang > 0">{{ t('jeu.duel_direct.manche', { rang: etat.rang, sur: etat.sur }) }}</template>
         <template v-else>{{ t('jeu.duel_direct.salle') }}</template>
@@ -13,7 +13,7 @@
 
     <p
       v-if="etat && !etat.adversaire_present && etat.phase !== 'termine'"
-      class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.5] text-af-encre"
+      class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.5] text-af-encre"
       role="status"
     >
       <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-af-live" />
@@ -23,7 +23,7 @@
     <!-- Attente : l'autre n'est pas encore là, ou compte à rebours du départ -->
     <div
       v-if="!etat || etat.phase === 'attente'"
-      class="rounded-[10px] border border-af-bordure bg-af-surface p-10 text-center"
+      class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center"
     >
       <template v-if="departDans != null">
         <p class="text-[14px]/[1.4] text-af-atone">{{ t('jeu.duel_direct.depart_dans') }}</p>
@@ -68,7 +68,7 @@
 
       <section
         v-if="etat.phase === 'revelation' && etat.correction"
-        class="rounded-[10px] border border-af-bordure bg-af-surface p-5"
+        class="rounded-lg border border-af-bordure bg-af-surface p-5"
         aria-live="polite"
       >
         <p class="text-[15px]/[1.5] text-af-encre">

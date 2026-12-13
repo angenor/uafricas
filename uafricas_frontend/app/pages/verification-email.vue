@@ -10,22 +10,22 @@
       data-aos-duration="1200"
     >
       <div
-        class="backdrop-blur-lg bg-white/95 rounded-2xl shadow-2xl border border-white/20 overflow-hidden"
+        class=" bg-white/95 rounded-lg shadow-md border border-white/20 overflow-hidden"
       >
         <!-- Header -->
         <div
-          class="bg-gradient-to-br from-gray-800 via-gray-900 to-black p-6 text-center relative overflow-hidden"
+          class="p-6 text-center relative overflow-hidden bg-black/50"
         >
           <div
-            class="absolute inset-0 bg-gradient-to-r from-custom-green/10 to-custom-chocolat/10"
+            class="absolute inset-0 bg-custom-green/10"
           ></div>
           <div class="relative z-10">
             <NuxtLink
               to="/"
-              class="inline-block transform hover:scale-105 transition-transform duration-300"
+              class="inline-block transform transition-transform duration-300"
             >
               <img
-                class="h-14 mx-auto filter drop-shadow-2xl"
+                class="h-14 mx-auto filter"
                 src="/logos/logo_uafracas.png"
                 alt="AfricanS"
               />
@@ -40,27 +40,27 @@
         <div class="p-8 text-center">
           <!-- Etat : Chargement -->
           <div v-if="etat === 'chargement'">
-            <div class="mx-auto w-20 h-20 bg-gradient-to-br from-custom-green/10 to-custom-chocolat/10 rounded-full flex items-center justify-center mb-6">
+            <div class="mx-auto w-20 h-20 rounded-full flex items-center justify-center mb-6 bg-custom-green/10">
               <svg class="animate-spin w-10 h-10 text-custom-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
             </div>
-            <p class="text-gray-700 text-base mb-2">{{ t('auth.verification.en_cours') }}</p>
-            <p class="text-gray-500 text-sm">{{ t('auth.verification.patienter') }}</p>
+            <p class="text-af-corps text-base mb-2">{{ t('auth.verification.en_cours') }}</p>
+            <p class="text-af-atone text-sm">{{ t('auth.verification.patienter') }}</p>
           </div>
 
           <!-- Etat : Succes -->
           <div v-else-if="etat === 'succes'">
-            <div class="mx-auto w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6">
-              <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="mx-auto w-20 h-20 bg-af-vert/10 rounded-full flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-af-vert" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 class="text-xl font-bold text-gray-800 mb-2">{{ t('auth.verification.succes_titre') }}</h2>
-            <p class="text-gray-600 text-sm mb-6">
+            <h2 class="text-xl font-bold text-af-encre mb-2">{{ t('auth.verification.succes_titre') }}</h2>
+            <p class="text-af-corps text-sm mb-6">
               {{ t('auth.verification.succes_texte') }}
             </p>
-            <div class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm">
+            <div class="bg-af-vert/10 border border-af-vert/30 text-af-vert px-4 py-3 rounded-lg text-sm">
               <div class="flex items-center justify-center">
                 <svg class="h-4 w-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
@@ -72,22 +72,22 @@
 
           <!-- Etat : Erreur -->
           <div v-else-if="etat === 'erreur'">
-            <div class="mx-auto w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mb-6">
-              <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="mx-auto w-20 h-20 bg-af-faux/10 rounded-full flex items-center justify-center mb-6">
+              <svg class="w-10 h-10 text-af-faux" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </div>
-            <h2 class="text-xl font-bold text-gray-800 mb-2">{{ t('auth.verification.echec') }}</h2>
-            <p class="text-red-600 text-sm mb-6">{{ messageErreur }}</p>
+            <h2 class="text-xl font-bold text-af-encre mb-2">{{ t('auth.verification.echec') }}</h2>
+            <p class="text-af-faux text-sm mb-6">{{ messageErreur }}</p>
 
             <!-- Renvoyer un nouveau lien -->
             <div class="space-y-4">
               <div class="space-y-2">
-                <label class="text-sm font-medium text-gray-700 block">{{ t('auth.verification.votre_email') }}</label>
+                <label class="text-sm font-medium text-af-corps block">{{ t('auth.verification.votre_email') }}</label>
                 <input
                   v-model="emailRenvoi"
                   type="email"
-                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-custom-green focus:border-transparent transition-all duration-300 bg-gray-50 hover:bg-white"
+                  class="w-full px-4 py-3 border border-af-bordure rounded-lg focus:ring-2 focus:ring-custom-green focus:border-transparent transition-all duration-300 bg-af-fond hover:bg-af-surface"
                   :placeholder="t('auth.champs.email_placeholder')"
                 />
               </div>
@@ -95,7 +95,7 @@
               <!-- Message de succes apres renvoi -->
               <div
                 v-if="renvoyeOk"
-                class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm"
+                class="bg-af-vert/10 border border-af-vert/30 text-af-vert px-4 py-3 rounded-lg text-sm"
               >
                 <div class="flex items-center justify-center">
                   <svg class="h-4 w-4 me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -108,14 +108,14 @@
               <!-- Message d'erreur renvoi -->
               <div
                 v-if="erreurRenvoi"
-                class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm"
+                class="bg-af-faux/10 border border-af-faux/30 text-af-faux px-4 py-3 rounded-lg text-sm"
               >
                 {{ erreurRenvoi }}
               </div>
 
               <button
                 type="button"
-                class="w-full bg-gradient-to-r from-custom-chocolat to-custom-green text-white font-semibold py-3 px-6 rounded-xl hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:ring-offset-2"
+                class="w-full text-white font-semibold py-3 px-6 rounded-lg hover:shadow-md transform transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none focus:outline-hidden focus:ring-2 focus:ring-custom-green focus:ring-offset-1 bg-custom-chocolat"
                 :disabled="loadingRenvoi || !emailRenvoi || compteurRenvoi > 0"
                 @click="handleRenvoyer"
               >
@@ -138,7 +138,7 @@
           </div>
 
           <!-- Lien retour connexion -->
-          <div class="mt-6 text-sm text-gray-600">
+          <div class="mt-6 text-sm text-af-corps">
             <NuxtLink
               to="/login"
               class="text-custom-green hover:text-custom-chocolat font-semibold transition-colors duration-300 hover:underline"
@@ -246,10 +246,6 @@ const handleRenvoyer = async () => {
   background-attachment: fixed;
 }
 
-.backdrop-blur-lg {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
 
 @media (max-width: 768px) {
   .bg-font-login {

@@ -1,16 +1,16 @@
 <template>
-  <div class="bg-white rounded-lg shadow-md p-6">
+  <div class="bg-af-surface rounded-lg shadow-md p-6">
     <h3 class="text-lg font-bold mb-4">{{ t('universite.filtres.titre') }}</h3>
 
     <!-- Type de formation -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-gray-700 mb-2">{{ t('universite.filtres.type') }}</h4>
+      <h4 class="text-sm font-medium text-af-corps mb-2">{{ t('universite.filtres.type') }}</h4>
       <div class="space-y-2">
         <label v-for="type in typesFormation" :key="type.value" class="flex items-center">
           <input type="checkbox"
                  v-model="filtres.types"
                  :value="type.value"
-                 class="me-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
+                 class="me-2 rounded text-af-indigo focus:ring-3 focus:ring-af-indigo">
           <span class="text-sm">{{ type.label }}</span>
         </label>
       </div>
@@ -18,13 +18,13 @@
 
     <!-- Statut -->
     <div class="mb-6">
-      <h4 class="text-sm font-medium text-gray-700 mb-2">{{ t('universite.filtres.statut') }}</h4>
+      <h4 class="text-sm font-medium text-af-corps mb-2">{{ t('universite.filtres.statut') }}</h4>
       <div class="space-y-2">
         <label v-for="statut in statutsFormation" :key="statut.value" class="flex items-center">
           <input type="checkbox"
                  v-model="filtres.statuts"
                  :value="statut.value"
-                 class="me-2 rounded text-blue-600 focus:ring-3 focus:ring-blue-500">
+                 class="me-2 rounded text-af-indigo focus:ring-3 focus:ring-af-indigo">
           <span class="text-sm">{{ statut.label }}</span>
         </label>
       </div>
@@ -32,7 +32,7 @@
 
     <!-- Bouton reinitialiser -->
     <button @click="reinitialiser"
-            class="w-full py-2 text-sm text-gray-600 hover:text-gray-800 border border-gray-300 rounded-md hover:bg-gray-50 transition">
+            class="w-full py-2 text-sm text-af-corps hover:text-af-encre border border-af-bordure rounded-md hover:bg-af-fond transition">
       {{ t('universite.filtres.reinitialiser') }}
     </button>
   </div>

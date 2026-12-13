@@ -154,7 +154,7 @@ onMounted(async () => {
       />
 
       <div v-if="chargement && !sections.length" class="flex flex-col gap-6">
-        <div v-for="n in 2" :key="n" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 2" :key="n" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="sections.length">
@@ -174,7 +174,7 @@ onMounted(async () => {
       <!-- État vide explicite (FR-019) : dire ce qui manque, et pourquoi. Les
            deux cas restent distincts : « rien ne correspond » n'est pas « rien
            n'est publié », et la sortie proposée n'est pas la même. -->
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-radio" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ filtresActifs ? t('media.vitrine_stations_radio.aucune_filtre') : videTitre }}

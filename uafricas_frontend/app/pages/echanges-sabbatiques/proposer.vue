@@ -19,7 +19,7 @@
       />
     </template>
 
-    <div class="rounded-[10px] border border-af-bordure bg-white p-6 md:p-8">
+    <div class="rounded-lg border border-af-bordure bg-af-surface p-6 md:p-8">
       <h1 class="text-[20px]/[1.4] font-bold text-af-encre">
         {{ t('sabbatique.proposer.titre') }}
       </h1>
@@ -145,7 +145,7 @@
                 id="date-debut"
                 v-model="form.dateDebut"
                 type="date"
-                class="h-11 w-full rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] text-af-encre focus:border-af-chocolat focus:outline-none"
+                class="h-11 w-full rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] text-af-encre focus:border-af-chocolat focus:outline-none"
               />
             </div>
             <div class="flex flex-col gap-2">
@@ -156,7 +156,7 @@
                 id="date-fin"
                 v-model="form.dateFin"
                 type="date"
-                class="h-11 w-full rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] text-af-encre focus:border-af-chocolat focus:outline-none"
+                class="h-11 w-full rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] text-af-encre focus:border-af-chocolat focus:outline-none"
               />
             </div>
           </div>

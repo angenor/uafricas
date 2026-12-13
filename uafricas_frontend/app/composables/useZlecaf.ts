@@ -1,0 +1,195 @@
+/**
+ * AfroZMarket (migration 56) : filières de chaque pays et annuaire des acteurs
+ * de la ZLECAf. Lecture publique sous `/api/zlecaf` ; inscription d'un acteur
+ * par un membre, publiée après vérification du back-office.
+ */
+
+interface ApiResponse<T> {
+  success: boolean
+  data: T | null
+  error: string | null
+}
+
+export type TypeActeur =
+  | 'autorite_commerce'
+  | 'chambre_commerce'
+  | 'organisme_filiere'
+  | 'normes_controle'
+  | 'vendeur'
+  | 'transporteur'
+  | 'transitaire'
+
+export type Portee = 'national' | 'continental'
+export type EtatActeur = 'en_attente' | 'publie' | 'refuse' | 'suspendu'
+
+/** Ordre d'affichage : des institutions vers les opérateurs. */
+export const TYPES_ACTEUR: Array<{ valeur: TypeActeur, libelle: string, pluriel: string, icone: string, aide: string }> = [
+  { valeur: 'autorite_commerce', libelle: 'Autorité du commerce', pluriel: 'Autorités du commerce', icone: 'fa-solid fa-landmark', aide: 'Ministère, direction du commerce extérieur, point focal ZLECAf.' },
+  { valeur: 'chambre_commerce', libelle: 'Chambre de commerce', pluriel: 'Chambres de commerce', icone: 'fa-solid fa-building', aide: "Chambre de commerce et d'industrie, chambre d'agriculture." },
+  { valeur: 'organisme_filiere', libelle: 'Organisme de filière', pluriel: 'Organismes de filière', icone: 'fa-solid fa-seedling', aide: 'Conseil, office ou interprofession qui encadre un produit.' },
+  { valeur: 'normes_controle', libelle: 'Normes et contrôles', pluriel: 'Normes et contrôles', icone: 'fa-solid fa-clipboard-check', aide: 'Normalisation, certification, analyses et contrôles à l’importation.' },
+  { valeur: 'vendeur', libelle: 'Vendeur ou exportateur', pluriel: 'Vendeurs et exportateurs', icone: 'fa-solid fa-store', aide: 'Producteur, coopérative, négociant, exportateur.' },
+  { valeur: 'transporteur', libelle: 'Transporteur', pluriel: 'Transporteurs', icone: 'fa-solid fa-truck', aide: 'Transport routier, maritime, aérien ou ferroviaire.' },
+  { valeur: 'transitaire', libelle: 'Transitaire', pluriel: 'Transitaires', icone: 'fa-solid fa-boxes-stacked', aide: 'Commissionnaire en douane, logistique, dédouanement.' },
+]
+
+/** Seuls ces types peuvent couvrir tout le continent (règle tenue aussi en base). */
+export const TYPES_CONTINENTAUX: TypeActeur[] = ['vendeur', 'transporteur', 'transitaire']
+
+export const typeActeur = (valeur: string) => TYPES_ACTEUR.find(t => t.valeur === valeur)
+
+export const LIBELLES_ETAT: Record<EtatActeur, string> = {
+  en_attente: 'En vérification',
+  publie: 'Publiée',
+  refuse: 'Refusée',
+  suspendu: 'Suspendue',
+}
+
+export const FAMILLES_FILIERE: Record<string, string> = {
+  agriculture: 'Agriculture et forêt',
+  peche_elevage: 'Pêche et élevage',
+  mines: 'Mines',
+  energie: 'Énergie',
+  industrie: 'Industrie',
+  services: 'Services',
+}
+
+export interface FiliereAPI {
+  id: string
+  slug: string
+  nom: string
+  famille: string
+  nb_pays: number
+}
+
+export interface FilierePaysAPI {
+  id: string
+  slug: string
+  nom: string
+  famille: string
+  rang: number
+  precision: string | null
+}
+
+export interface PaysCarteAPI {
+  id: string
+  nom: string
+  code_iso2: string
+  nb_filieres: number
+  nb_acteurs: number
+  a_filiere: boolean
+}
+
+export interface PaysRefAPI {
+  id: string
+  nom: string
+  code_iso2: string
+}
+
+export interface ActeurAPI {
+  id: string
+  type_acteur: TypeActeur
+  nom: string
+  description: string
+  portee: Portee
+  pays: PaysRefAPI | null
+  ville: string | null
+  adresse: string | null
+  telephone: string | null
+  email: string | null
+  site_web: string | null
+  logo_url: string | null
+  filieres: Array<{ id: string, slug: string, nom: string }>
+  etat?: EtatActeur
+  motif_refus?: string | null
+  created_at?: string
+}
+
+export interface ActeurListeAPI {
+  acteurs: ActeurAPI[]
+  total: number
+  page: number
+  par_page: number
+}
+
+export interface PaysZlecafAPI {
+  pays: PaysRefAPI
+  filieres: FilierePaysAPI[]
+  acteurs: ActeurAPI[]
+  acteurs_continentaux: ActeurAPI[]
+}
+
+export interface ActeurSaisie {
+  type_acteur: TypeActeur | ''
+  nom: string
+  description: string
+  portee: Portee
+  pays_id: string | null
+  ville: string
+  adresse: string
+  telephone: string
+  email: string
+  site_web: string
+  filieres: string[]
+}
+
+export interface FiltresActeurs {
+  type_acteur?: string
+  pays?: string
+  filiere?: string
+  recherche?: string
+  page?: number
+}
+
+/** Message lisible d'une erreur d'API (`Validation: …` → `…`). */
+export const messageErreurZlecaf = (e: unknown): string => {
+  const brut = (e as { data?: { error?: string } })?.data?.error
+  return brut ? brut.replace(/^[A-Za-zé ]+:\s*/, '') : 'Une erreur est survenue. Réessayez.'
+}
+
+export const useZlecaf = () => {
+  const apiBase = useRuntimeConfig().public.apiBaseUrl as string
+  const userStore = useUserStore()
+  const { refreshAccessToken } = useAuth()
+
+  const entetes = (): Record<string, string> => {
+    const token = userStore.accessToken
+    return token ? { Authorization: `Bearer ${token}` } : {}
+  }
+
+  const appel = async <T>(
+    chemin: string,
+    options: { method?: 'GET' | 'POST' | 'PUT' | 'DELETE', body?: unknown, query?: Record<string, unknown> } = {},
+  ): Promise<T | null> => {
+    const lancer = () => $fetch<ApiResponse<T>>(`${apiBase}/api${chemin}`, {
+      method: options.method ?? 'GET',
+      body: options.body as Record<string, unknown> | undefined,
+      query: options.query,
+      headers: entetes(),
+    })
+    try {
+      return (await lancer()).data
+    }
+    catch (e) {
+      const statut = (e as { status?: number })?.status ?? (e as { statusCode?: number })?.statusCode
+      if (statut === 401 && userStore.accessToken && await refreshAccessToken()) return (await lancer()).data
+      throw e
+    }
+  }
+
+  /** Les champs vides partent absents : le serveur n'a pas à trier des chaînes vides. */
+  const nettoyer = (f: FiltresActeurs) =>
+    Object.fromEntries(Object.entries(f).filter(([, v]) => v !== undefined && v !== '' && v !== null))
+
+  return {
+    listerFilieres: () => appel<FiliereAPI[]>('/zlecaf/filieres'),
+    carte: (filiere?: string) => appel<PaysCarteAPI[]>('/zlecaf/carte', { query: filiere ? { filiere } : {} }),
+    obtenirPays: (iso2: string) => appel<PaysZlecafAPI>(`/zlecaf/pays/${encodeURIComponent(iso2)}`),
+    listerActeurs: (f: FiltresActeurs) => appel<ActeurListeAPI>('/zlecaf/acteurs', { query: nettoyer(f) }),
+    obtenirActeur: (id: string) => appel<ActeurAPI>(`/zlecaf/acteurs/${id}`),
+    mesActeurs: () => appel<ActeurAPI[]>('/zlecaf/acteurs/miens'),
+    inscrire: (s: ActeurSaisie) => appel<ActeurAPI>('/zlecaf/acteurs', { method: 'POST', body: s }),
+    modifier: (id: string, s: ActeurSaisie) => appel<ActeurAPI>(`/zlecaf/acteurs/${id}`, { method: 'PUT', body: s }),
+    retirer: (id: string) => appel<{ id: string }>(`/zlecaf/acteurs/${id}`, { method: 'DELETE' }),
+  }
+}

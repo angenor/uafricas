@@ -37,9 +37,9 @@ const dateFormatee = computed(() =>
 </script>
 
 <template>
-  <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-gray-200">
+  <div class="bg-af-surface rounded-lg shadow-md hover:shadow-md transition-all duration-300 overflow-hidden border border-af-bordure hover:border-af-bordure">
     <!-- Bande colorée -->
-    <div class="h-1.5 bg-linear-to-r from-purple-600 to-fuchsia-600"></div>
+    <div class="h-1.5 bg-af-indigo"></div>
 
     <div class="p-6">
       <!-- En-tête auteur -->
@@ -49,56 +49,56 @@ const dateFormatee = computed(() =>
             v-if="photoAuteur"
             :src="photoAuteur"
             :alt="nomAuteur"
-            class="w-11 h-11 rounded-full object-cover ring-2 ring-purple-500/20"
+            class="w-11 h-11 rounded-full object-cover ring-2 ring-af-indigo/20"
           >
           <div
             v-else
-            class="w-11 h-11 rounded-full bg-linear-to-br from-purple-600 to-fuchsia-600 flex items-center justify-center text-white font-bold text-sm"
+            class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm bg-af-indigo"
           >
             {{ initiales }}
           </div>
         </div>
         <div class="min-w-0">
-          <p class="text-sm text-gray-900">
+          <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_video') }}</span>
+            <span class="text-af-atone"> {{ $t('publications.partage.a_partage_video') }}</span>
           </p>
-          <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
+          <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
             {{ dateFormatee }}
           </p>
         </div>
-        <span class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide">
+        <span class="ms-auto shrink-0 flex items-center gap-1.5 px-2.5 py-0.5 bg-af-indigo/10 text-af-indigo rounded-full text-xs font-bold uppercase tracking-wide">
           <font-awesome-icon :icon="['fas', 'share-nodes']" class="text-[10px]" />
           {{ $t('commun.general.video') }}
         </span>
       </div>
 
       <!-- Légende -->
-      <p v-if="partage.legende" class="text-gray-700 text-sm leading-relaxed mb-4 italic border-s-4 border-purple-500/40 ps-3">
+      <p v-if="partage.legende" class="text-af-corps text-sm leading-relaxed mb-4 italic border-s-4 border-af-indigo/40 ps-3">
         « {{ partage.legende }} »
       </p>
 
       <!-- Aperçu cliquable de la vidéo -->
       <NuxtLink
         :to="`/vidafrica/${partage.video.slug}`"
-        class="group block rounded-xl overflow-hidden border border-gray-100 hover:border-purple-500/40 transition-all duration-300"
+        class="group block rounded-lg overflow-hidden border border-af-bordure hover:border-af-indigo/40 transition-all duration-300"
       >
         <!-- Vignette -->
-        <div class="relative aspect-video bg-gray-200 overflow-hidden">
+        <div class="relative aspect-video bg-af-bordure overflow-hidden">
           <img
             v-if="vignette"
             :src="vignette"
             :alt="partage.video.titre"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="w-full h-full object-cover transition-transform duration-500"
           >
-          <div v-else class="w-full h-full flex items-center justify-center bg-linear-to-br from-purple-700 to-fuchsia-700">
+          <div v-else class="w-full h-full flex items-center justify-center bg-af-indigo">
             <font-awesome-icon :icon="['fas', 'video']" class="text-4xl text-white/70" />
           </div>
 
           <!-- Icône lecture -->
           <div class="absolute inset-0 flex items-center justify-center">
-            <span class="w-14 h-14 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center group-hover:bg-purple-600/80 transition-colors">
+            <span class="w-14 h-14 rounded-full bg-black/50 flex items-center justify-center group-hover:bg-af-indigo/80 transition-colors">
               <font-awesome-icon :icon="['fas', 'play']" class="text-white text-lg ms-0.5" />
             </span>
           </div>
@@ -110,11 +110,11 @@ const dateFormatee = computed(() =>
         </div>
 
         <!-- Pied : titre -->
-        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
-          <h3 class="text-sm font-semibold text-gray-800 line-clamp-1 group-hover:text-purple-700 transition-colors">
+        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-af-fond">
+          <h3 class="text-sm font-semibold text-af-encre line-clamp-1 group-hover:text-af-indigo transition-colors">
             {{ partage.video.titre }}
           </h3>
-          <span class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-purple-600 group-hover:gap-2.5 transition-all">
+          <span class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-af-indigo group-hover:gap-2.5 transition-all">
             {{ $t('commun.actions.regarder') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />
           </span>

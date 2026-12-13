@@ -51,7 +51,21 @@ async fn servir_fichier_inline(
 ) -> actix_web::Result<NamedFile> {
     // match_info decode automatiquement les caracteres percent-encoded
     let chemin_relatif = req.match_info().query("chemin");
-    let chemin_complet = format!("{}/{}", upload_dir.get_ref(), chemin_relatif);
+    // Le décodage fait de `%2e%2e` un `..` : sans ce garde, `/uploads/%2e%2e/…`
+    // lisait n'importe quel fichier du serveur (`.env`, `/proc/self/environ`).
+    // Aucun segment vide, `.`, `..` ni caché ; puis le chemin résolu doit
+    // rester DANS le dossier des dépôts (un lien symbolique n'en sort pas).
+    let interdit = || actix_web::error::ErrorNotFound("Fichier introuvable");
+    if chemin_relatif.contains('\\')
+        || chemin_relatif.split('/').any(|s| s.is_empty() || s.starts_with('.'))
+    {
+        return Err(interdit());
+    }
+    let racine = std::fs::canonicalize(upload_dir.get_ref()).map_err(|_| interdit())?;
+    let chemin_complet = std::fs::canonicalize(racine.join(chemin_relatif)).map_err(|_| interdit())?;
+    if !chemin_complet.starts_with(&racine) || !chemin_complet.is_file() {
+        return Err(interdit());
+    }
 
     let nom_fichier = chemin_relatif
         .rsplit('/')
@@ -100,6 +114,10 @@ async fn main() -> std::io::Result<()> {
     let registre_sse = services::messagerie_sse::RegistreSse::new();
     // Registre des appels directs en cours (éphémère, mono-instance)
     let registre_appels = services::appels::RegistreAppels::new();
+
+    // Notifications du jeu (feature 024) : la seule tournée périodique du jeu,
+    // choisie pour pouvoir écrire par e-mail à un membre qui ne revient pas.
+    services::jeu_notifications::demarrer(pool.clone(), smtp_config.clone());
 
     log::info!(
         "Serveur en ecoute sur http://{}:{}",

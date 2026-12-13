@@ -75,6 +75,10 @@ export const TYPES_NOTIFICATION: Record<string, { icone: string, couleur: string
   'jeu.concours_resultats': { icone: 'trophy', couleur: 'text-amber-600' },
   'jeu.concours_laureat': { icone: 'medal', couleur: 'text-[var(--color-custom-chocolat)]' },
   'jeu.concours_annule': { icone: 'ban', couleur: 'text-stone-500' },
+  // Ligues entre amis et rappels du jeu (feature 024)
+  'jeu_ligue': { icone: 'ranking-star', couleur: 'text-[var(--color-custom-chocolat)]' },
+  'jeu_serie': { icone: 'fire', couleur: 'text-orange-500' },
+  'jeu_tournoi': { icone: 'trophy', couleur: 'text-amber-600' },
   'media.proposition_validee': { icone: 'tv', couleur: 'text-[var(--color-custom-green)]' },
   'media.proposition_rejetee': { icone: 'tv', couleur: 'text-red-600' },
   'media.codetenteur_ajoute': { icone: 'user-plus', couleur: 'text-blue-600' },

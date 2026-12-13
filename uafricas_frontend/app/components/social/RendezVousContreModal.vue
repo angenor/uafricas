@@ -72,7 +72,7 @@ const soumettre = async () => {
           v-model="dateHeure"
           type="datetime-local"
           :min="minDateHeure"
-          class="h-11 rounded-md border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
+          class="h-11 rounded-md border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:border-af-chocolat focus:outline-none"
         />
       </label>
 

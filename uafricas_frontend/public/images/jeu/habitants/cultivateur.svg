@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Le cultivateur et sa houe">
+  <title>Le cultivateur et sa houe</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#3E7D32"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#E9A23B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#E9A23B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 112 Q40 124 52 124" stroke="#3E7D32" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M116 110 Q134 96 132 72" stroke="#3E7D32" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="132" cy="68" r="7" fill="#5d3a26"/>
+  <rect x="130" y="40" width="5" height="56" rx="2" fill="#6b3a12" transform="rotate(14 132 68)"/><path d="M134 38 h18 l-4 10 h-14 Z" fill="#8a8f96" transform="rotate(14 132 68)"/>
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#47291a"/>
+  <circle cx="80" cy="62" r="24" fill="#5d3a26"/>
+  <circle cx="57" cy="64" r="5" fill="#47291a"/>
+  <circle cx="103" cy="64" r="5" fill="#47291a"/>
+  <ellipse cx="80" cy="44" rx="40" ry="8" fill="#E9A23B"/><path d="M62 44 Q64 22 80 22 Q96 22 98 44 Z" fill="#E9A23B"/><path d="M63 40 h34" stroke="#3E7D32" stroke-width="3"/>
+  <path d="M65 55 q6 -3 12 0 M83 55 q6 -3 12 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <path d="M70 72 q10 9 20 0" stroke="#2B1A10" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

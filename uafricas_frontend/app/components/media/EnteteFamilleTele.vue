@@ -38,10 +38,7 @@ const { t } = useI18n()
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-2xl">
           <h1 class="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-            <span v-if="famille === 'direct'" class="relative flex h-3 w-3">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-af-live opacity-60" />
-              <span class="relative inline-flex h-3 w-3 rounded-full bg-af-live" />
-            </span>
+            <span v-if="famille === 'direct'" class="inline-flex h-3 w-3 rounded-full bg-af-live" aria-hidden="true" />
             <font-awesome-icon v-else-if="icone" :icon="icone" class="text-af-orange text-xl sm:text-2xl" />
             {{ titre }}
           </h1>

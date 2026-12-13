@@ -21,7 +21,7 @@
             class="flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-[12px]/[1.4] transition max-xl:h-11"
             :class="zone === option.valeur
               ? 'border-af-chocolat bg-af-chocolat/15 font-bold text-af-chocolat'
-              : 'border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
+              : 'border-af-bordure bg-af-surface text-af-corps hover:bg-af-chocolat/[0.07]'"
           >
             <input v-model="zone" type="radio" :value="option.valeur" class="sr-only" />
             {{ $t(option.libelle) }}

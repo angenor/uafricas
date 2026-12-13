@@ -42,7 +42,8 @@
       "vote": "التصويت جارٍ",
       "deliberation": "مداولات لجنة التحكيم",
       "resultats": "النتائج",
-      "annule": "ملغاة"
+      "annule": "ملغاة",
+      "tableau": "البطولة جارية"
     },
     "participation": {
       "en_attente": "قيد انتظار المراجعة",

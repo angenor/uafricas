@@ -127,7 +127,7 @@ onUnmounted(() => {
           class="px-2 py-1 rounded text-sm font-medium transition-all"
           :class="{
             'bg-success text-success-content': i < motCourantIndex,
-            'bg-primary text-primary-content scale-110 shadow-lg': i === motCourantIndex && enCours,
+            'bg-primary text-primary-content scale-110 shadow-md': i === motCourantIndex && enCours,
             'bg-base-300 text-base-content/60': i > motCourantIndex || (!enCours && i === motCourantIndex),
           }"
         >

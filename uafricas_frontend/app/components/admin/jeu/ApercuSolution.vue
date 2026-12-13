@@ -13,6 +13,11 @@ defineProps<{
   paysNom?: string | null
   elements?: ElementOrdre[] | null
   paires?: PaireSaisie[] | null
+  /** choix_multiples : les clés des bonnes propositions (migration 60). */
+  solution?: number[] | null
+  /** pays_multiples : pays à cocher, puis pays tolérés. */
+  paysRequis?: string[] | null
+  paysToleres?: string[] | null
 }>()
 </script>
 
@@ -30,6 +35,24 @@ defineProps<{
         {{ proposition }}
       </li>
     </ul>
+
+    <ul v-else-if="typeReponse === 'choix_multiples'" class="flex flex-wrap gap-2">
+      <li
+        v-for="(proposition, index) in propositions"
+        :key="index"
+        class="badge"
+        :class="solution?.includes(index + 1) ? 'badge-success' : 'badge-ghost'"
+      >
+        {{ proposition }}
+      </li>
+    </ul>
+
+    <div v-else-if="typeReponse === 'pays_multiples'" class="flex flex-col gap-1 text-sm">
+      <p>À cocher : <span v-for="p in paysRequis ?? []" :key="p" class="badge badge-success mr-1">{{ p }}</span></p>
+      <p v-if="paysToleres?.length">
+        Tolérés : <span v-for="p in paysToleres" :key="p" class="badge badge-ghost mr-1">{{ p }}</span>
+      </p>
+    </div>
 
     <p v-else-if="typeReponse === 'carte'" class="text-sm">
       Pays attendu : <span class="badge badge-success">{{ paysNom ?? '—' }}</span>

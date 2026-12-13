@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "Navoaka {quand}",
-    "bandeau": "{type} ao amin'ny Afromarket",
+    "bandeau": "{type} ao amin'ny AfroZMarket",
     "voir_annonce": "Hijery ny filazana",
     "un_membre": "Mpikambana iray",
     "action": "namoaka filazana",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Ny ankafiziko",
-    "sous_titre": "Ireo filazana ao amin'ny Afromarket notahirizinao.",
+    "sous_titre": "Ireo filazana ao amin'ny AfroZMarket notahirizinao.",
     "vide_titre": "Tsy misy ankafizina",
     "vide_texte": "Tetezo ny tsena ary ampio amin'ny ankafizinao ireo filazana.",
     "explorer": "Hitety ny tsena",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Hamafa tanteraka ity filazana ity?"
   },
   "index": {
-    "titre_page": "Afromarket: Tsena panafrikanina | AfricanS",
+    "titre_page": "AfroZMarket: Tsena panafrikanina | AfricanS",
     "meta_description": "Filazana fivarotana, fifanakalozana ary fanomezana manerana an'i Afrika: fambolena, informatika, trano sy tany ary maro hafa.",
     "tri_recentes": "Vao indrindra",
     "sous_titre": "Mividy, mivarotra, mifanakalo ary mifanampy manerana ny kaontinanta",
-    "aide": "Inona no atao hoe Afromarket?",
+    "aide": "Inona no atao hoe AfroZMarket?",
     "rechercher": "Hikaroka filazana",
     "recherche_placeholder": "Vokatra, tolotra, teny fanalahidy…",
     "annonces_mot": "filazana | filazana | filazana",

@@ -1,594 +1,248 @@
-<template>
-  <div class="min-h-screen bg-gray-50">
-    <!-- Hero Section (compact, titre ↔ description au survol) -->
-    <div class="group relative bg-gradient-to-br from-custom-green via-emerald-600 to-teal-600 overflow-hidden">
-      <!-- Background pattern -->
-      <div class="absolute inset-0 opacity-10">
-        <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23ffffff&quot; fill-opacity=&quot;0.4&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');" />
-      </div>
-
-      <div class="relative max-w-4xl mx-auto px-4 pt-16 pb-6 text-center text-white select-none">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-2 rounded-full text-sm font-medium mb-4">
-          <font-awesome-icon :icon="['fas', 'handshake']" class="w-4 h-4" />
-          {{ t('projets.partenaire.hero.badge') }}
-        </div>
-
-        <!-- Conteneur fixe : le titre et la description se superposent (crossfade au survol) -->
-        <div class="relative flex items-center justify-center min-h-10 md:min-h-12">
-          <h1 class="absolute inset-0 flex items-center justify-center text-white text-2xl md:text-4xl font-bold transition-opacity duration-300 group-hover:opacity-0">
-            {{ t('projets.partenaire.hero.titre') }}
-          </h1>
-          <p class="absolute inset-0 flex items-center justify-center text-white/95 text-sm md:text-base px-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            {{ t('projets.partenaire.hero.sous_titre') }}
-          </p>
-        </div>
-      </div>
-
-      <!-- Wave bottom -->
-      <div class="absolute bottom-0 left-0 right-0">
-        <svg class="w-full h-12 md:h-16" viewBox="0 0 1440 54" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0 22L60 16.7C120 11 240 1 360 0.7C480 1 600 11 720 16.7C840 22 960 22 1080 16.7C1200 11 1320 1 1380 0.7L1440 0V54H1380C1320 54 1200 54 1080 54C960 54 840 54 720 54C600 54 480 54 360 54C240 54 120 54 60 54H0V22Z" fill="#f9fafb"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="bg-gray-50">
-      <div class="max-w-7xl mx-auto px-4 py-4">
-        <CommonBreadcrumbNav />
-      </div>
-    </div>
-
-    <!-- Formulaire -->
-    <section class="px-4 md:px-16 lg:px-64 py-8">
-      <div class="bg-white rounded-md shadow-lg border-t-8 border-custom-green max-w-3xl mx-auto">
-        <div class="px-6 md:px-10 py-8">
-          <h1 class="text-2xl font-bold text-custom-chocolat mb-2">
-            {{ t('projets.partenaire.form.titre') }}
-          </h1>
-          <p class="text-gray-500 text-sm mb-8">
-            {{ t('projets.partenaire.form.intro') }}
-            <i18n-t scope="global" keypath="projets.partenaire.form.champs_obligatoires" tag="span">
-              <template #etoile><span class="text-red-500">*</span></template>
-            </i18n-t>
-          </p>
-
-          <!-- Message de succès -->
-          <div
-            v-if="succes"
-            class="bg-green-50 border border-green-200 text-green-700 px-4 py-3 rounded-lg text-sm mb-6 flex items-center gap-2"
-          >
-            <font-awesome-icon :icon="['fas', 'circle-check']" />
-            {{ t('projets.partenaire.form.succes') }}
-          </div>
-
-          <!-- Message d'erreur -->
-          <div
-            v-if="erreurMessage"
-            class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-lg text-sm mb-6 flex items-center gap-2"
-          >
-            <font-awesome-icon :icon="['fas', 'circle-exclamation']" />
-            {{ erreurMessage }}
-          </div>
-
-          <form @submit.prevent="handleSubmit" class="space-y-6">
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Section 1 : Type de partenariat             -->
-            <!-- ═══════════════════════════════════════════ -->
-            <fieldset>
-              <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
-                <font-awesome-icon :icon="['fas', 'handshake']" class="text-custom-green" />
-                {{ t('projets.partenaire.form.type_partenariat') }}
-              </legend>
-
-              <!-- Radio cards -->
-              <div class="space-y-3 mb-4">
-                <label
-                  v-for="type in TYPES_PARTENARIAT"
-                  :key="type.value"
-                  class="flex items-start gap-3 p-4 border-2 rounded-lg cursor-pointer transition-all"
-                  :class="form.typePartenariat === type.value
-                    ? 'border-custom-green bg-custom-green/10'
-                    : 'border-gray-200 hover:border-gray-300'"
-                >
-                  <input
-                    v-model="form.typePartenariat"
-                    type="radio"
-                    name="typePartenariat"
-                    :value="type.value"
-                    class="mt-1 accent-custom-green"
-                  />
-                  <div>
-                    <div class="font-medium text-gray-800">{{ t(`${type.cle}.label`) }}</div>
-                    <div class="text-sm text-gray-500">{{ t(`${type.cle}.description`) }}</div>
-                  </div>
-                </label>
-              </div>
-
-              <!-- Motivation -->
-              <div>
-                <label for="description-partenariat" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.partenaire.form.motivation') }} <span class="text-red-500">*</span>
-                </label>
-                <textarea
-                  id="description-partenariat"
-                  v-model="form.descriptionPartenariat"
-                  rows="4"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  :placeholder="t('projets.partenaire.form.motivation_placeholder')"
-                />
-              </div>
-            </fieldset>
-
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Section 2 : Informations de l'organisation  -->
-            <!-- ═══════════════════════════════════════════ -->
-            <fieldset class="border-t pt-6">
-              <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
-                <font-awesome-icon :icon="['fas', 'building']" class="text-custom-green" />
-                {{ t('projets.partenaire.form.infos_organisation') }}
-              </legend>
-
-              <!-- Dénomination -->
-              <div class="mb-4">
-                <label for="denomination" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.partenaire.form.nom_organisation') }} <span class="text-red-500">*</span>
-                </label>
-                <input
-                  id="denomination"
-                  v-model="form.denomination"
-                  type="text"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                  :placeholder="t('projets.soumettre.champs.nom_organisation_placeholder')"
-                />
-              </div>
-
-              <!-- Type d'organisation -->
-              <div class="mb-4">
-                <label for="type-organisation" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.partenaire.form.type_organisation') }} <span class="text-red-500">*</span>
-                </label>
-                <select
-                  id="type-organisation"
-                  v-model="form.typeOrganisation"
-                  class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden"
-                >
-                  <option value="" disabled>{{ t('projets.partenaire.form.choisir_type') }}</option>
-                  <option
-                    v-for="type in TYPES_ORGANISATION"
-                    :key="type.value"
-                    :value="type.value"
-                  >
-                    {{ t(type.cle) }}
-                  </option>
-                </select>
-              </div>
-
-              <!-- Description de l'organisation -->
-              <div class="mb-4">
-                <label for="description-organisation" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.soumettre.champs.description_organisation') }}
-                </label>
-                <textarea
-                  id="description-organisation"
-                  v-model="form.descriptionOrganisation"
-                  rows="3"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  :placeholder="t('projets.partenaire.form.description_organisation_placeholder')"
-                />
-              </div>
-
-              <!-- Numéro de registre -->
-              <div>
-                <label for="numero-registre" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.partenaire.form.numero_registre') }}
-                </label>
-                <input
-                  id="numero-registre"
-                  v-model="form.numeroRegistre"
-                  type="text"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                  :placeholder="t('projets.partenaire.form.numero_registre_placeholder')"
-                />
-              </div>
-            </fieldset>
-
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Section 3 : Localisation                    -->
-            <!-- ═══════════════════════════════════════════ -->
-            <fieldset class="border-t pt-6">
-              <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
-                <font-awesome-icon :icon="['fas', 'earth-africa']" class="text-custom-green" />
-                {{ t('projets.partenaire.form.localisation') }}
-              </legend>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <label for="pays" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ t('commun.general.territoire') }}
-                  </label>
-                  <select
-                    id="pays"
-                    v-model="form.pays"
-                    class="w-full rounded-md border-2 px-2 py-2 border-custom-chocolat text-custom-chocolat focus:outline-hidden"
-                  >
-                    <option value="" disabled>{{ t('projets.soumettre.champs.choisir_territoire') }}</option>
-                    <option
-                      v-for="pays in paysPartenariatTries"
-                      :key="pays.value"
-                      :value="pays.value"
-                    >
-                      {{ nomTerritoire(pays.value) }}
-                    </option>
-                  </select>
-                </div>
-                <div>
-                  <label for="ville" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ t('projets.soumettre.champs.ville') }}
-                  </label>
-                  <input
-                    id="ville"
-                    v-model="form.ville"
-                    type="text"
-                    class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                    :placeholder="t('projets.partenaire.form.ville_placeholder')"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="adresse" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.partenaire.form.adresse') }}
-                </label>
-                <textarea
-                  id="adresse"
-                  v-model="form.adresse"
-                  rows="2"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green resize-y"
-                  :placeholder="t('projets.partenaire.form.adresse_placeholder')"
-                />
-              </div>
-            </fieldset>
-
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Section 4 : Contact                         -->
-            <!-- ═══════════════════════════════════════════ -->
-            <fieldset class="border-t pt-6">
-              <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
-                <font-awesome-icon :icon="['fas', 'address-book']" class="text-custom-green" />
-                {{ t('commun.general.contact') }}
-              </legend>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div>
-                  <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ t('projets.partenaire.form.email') }}
-                  </label>
-                  <input
-                    id="email"
-                    v-model="form.email"
-                    type="email"
-                    class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                    placeholder="contact@organisation.org"
-                  />
-                </div>
-                <div>
-                  <label for="telephone" class="block text-sm font-medium text-gray-700 mb-1">
-                    {{ t('projets.soumettre.champs.telephone') }}
-                  </label>
-                  <input
-                    id="telephone"
-                    v-model="form.telephone"
-                    type="tel"
-                    class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                    placeholder="+225 07 12 34 56 78"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="site-web" class="block text-sm font-medium text-gray-700 mb-1">
-                  {{ t('projets.soumettre.champs.site_web') }}
-                </label>
-                <input
-                  id="site-web"
-                  v-model="form.siteWeb"
-                  type="url"
-                  class="w-full border-2 rounded-md p-2 border-custom-green/70 focus:outline-hidden focus:border-custom-green"
-                  placeholder="https://www.exemple.org"
-                />
-              </div>
-            </fieldset>
-
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Section 5 : Documents                       -->
-            <!-- ═══════════════════════════════════════════ -->
-            <fieldset class="border-t pt-6">
-              <legend class="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-4 flex items-center gap-2">
-                <font-awesome-icon :icon="['fas', 'image']" class="text-custom-green" />
-                {{ t('projets.partenaire.form.documents') }}
-              </legend>
-
-              <!-- Logo -->
-              <div class="mb-4">
-                <div class="p-3 bg-custom-green/20 border border-custom-green rounded-md">
-                  <label for="logo" class="block text-sm font-medium text-custom-green mb-1">
-                    {{ t('projets.partenaire.form.logo') }}
-                  </label>
-                  <input
-                    id="logo"
-                    type="file"
-                    accept="image/*"
-                    @change="handleLogoChange"
-                    class="w-full text-sm text-gray-500 file:me-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-green file:text-white hover:file:bg-custom-green/90"
-                  />
-                </div>
-
-                <!-- Preview logo -->
-                <div v-if="logoPreview" class="mt-3 relative inline-block">
-                  <img
-                    :src="logoPreview"
-                    :alt="t('projets.partenaire.form.logo_apercu')"
-                    class="w-32 h-32 object-contain rounded-lg border border-gray-200 bg-white p-2"
-                  />
-                  <button
-                    type="button"
-                    class="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-600 transition-colors"
-                    :aria-label="t('projets.partenaire.form.retirer_logo')"
-                    @click="supprimerLogo"
-                  >
-                    <font-awesome-icon :icon="['fas', 'times']" />
-                  </button>
-                </div>
-              </div>
-
-              <!-- Document légal -->
-              <div>
-                <div class="p-3 bg-custom-chocolat/10 border border-custom-chocolat/30 rounded-md">
-                  <label for="document-legal" class="block text-sm font-medium text-custom-chocolat mb-1">
-                    {{ t('projets.partenaire.form.document_legal') }}
-                  </label>
-                  <input
-                    id="document-legal"
-                    type="file"
-                    accept="application/pdf"
-                    @change="handleDocumentLegalChange"
-                    class="w-full text-sm text-gray-500 file:me-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:bg-custom-chocolat file:text-white hover:file:bg-custom-chocolat/90"
-                  />
-                </div>
-
-                <!-- Nom du fichier sélectionné -->
-                <div v-if="documentLegalNom" class="mt-3 flex items-center gap-2 text-sm text-gray-600">
-                  <font-awesome-icon :icon="['fas', 'file-lines']" class="text-custom-chocolat" />
-                  <span>{{ documentLegalNom }}</span>
-                  <button
-                    type="button"
-                    class="ms-2 text-red-400 hover:text-red-600 transition-colors"
-                    :aria-label="t('projets.partenaire.form.retirer_document')"
-                    @click="supprimerDocumentLegal"
-                  >
-                    <font-awesome-icon :icon="['fas', 'times']" class="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- ═══════════════════════════════════════════ -->
-            <!-- Boutons d'action                            -->
-            <!-- ═══════════════════════════════════════════ -->
-            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-4 border-t">
-              <NuxtLink
-                to="/"
-                class="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors text-center"
-              >
-                {{ t('commun.actions.annuler') }}
-              </NuxtLink>
-              <button
-                type="submit"
-                :disabled="!isFormValid || loading"
-                class="px-6 py-2.5 bg-custom-green text-white rounded-md hover:bg-custom-green/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                <font-awesome-icon
-                  v-if="loading"
-                  :icon="['fas', 'spinner']"
-                  class="animate-spin"
-                />
-                {{ loading ? t('projets.soumettre.soumission_en_cours') : t('projets.partenaire.form.soumettre') }}
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </div>
-</template>
-
 <script setup lang="ts">
+/**
+ * Demande de partenariat (bailleur, sponsor, contributeur, associé). La demande
+ * part en examen ; une fois acceptée, l'organisation paraît sur la page des
+ * partenaires et peut proposer des annonces dans le fil depuis son espace.
+ *
+ * Le formulaire visait jusqu'ici une route qui n'existait pas : toute demande
+ * échouait. Il passe sur le gabarit de la refonte.
+ */
 import {
-  usePartenariat,
-  TYPES_PARTENARIAT,
-  TYPES_ORGANISATION,
-  PAYS_PARTENARIAT,
+  usePartenariat, TYPES_PARTENARIAT, TYPES_ORGANISATION, messageErreurPartenariat,
+  type DemandePartenariat,
 } from '~/composables/usePartenariat'
-import { useUserStore } from '~/stores/user'
 
+definePageMeta({ layout: false })
 const { t } = useI18n()
-
-// Territoires : nom affiché localisé, tri sur ce nom (options génériques en tête) ; la valeur reste le nom fr.
-const nomTerritoire = useNomTerritoire()
-const { localeIntl: localeTerritoires } = useFormatLocale()
-const paysPartenariatTries = computed(() => [...PAYS_PARTENARIAT].sort((a, b) => nomTerritoire(a.value).localeCompare(nomTerritoire(b.value), localeTerritoires.value)))
-
 useHead({
   title: () => t('projets.partenaire.meta_titre'),
-  meta: [
-    {
-      name: 'description',
-      content: () => t('projets.partenaire.meta_description'),
-    },
-  ],
+  meta: [{
+    name: 'description',
+    content: 'Bailleur, sponsor, contributeur ou associé : proposez un partenariat à AfricanS.',
+  }],
 })
 
-const router = useRouter()
 const userStore = useUserStore()
-const { soumettreDemande, chargement } = usePartenariat()
 const { redirigerVersConnexion } = useAuth()
+const { demanderPartenariat } = usePartenariat()
+const apiBase = useRuntimeConfig().public.apiBaseUrl as string
 
-// Auth guard
-onMounted(() => {
-  if (!userStore.isAuthenticated) {
-    redirigerVersConnexion()
-  }
-})
-
-// Form state
-const form = reactive({
-  // Partenariat
-  typePartenariat: '',
-  descriptionPartenariat: '',
-  // Organisation
+const form = reactive<DemandePartenariat>({
+  type_partenariat: '',
+  description_partenariat: '',
   denomination: '',
-  typeOrganisation: '',
-  descriptionOrganisation: '',
-  numeroRegistre: '',
-  // Localisation
+  type_organisation: '',
+  description_organisation: '',
+  numero_registre: '',
   pays: '',
   ville: '',
   adresse: '',
-  // Contact
   email: '',
   telephone: '',
-  siteWeb: '',
+  site_web: '',
 })
+const logo = ref<File | null>(null)
+const apercuLogo = ref<string | null>(null)
+const document = ref<File | null>(null)
+const pays = ref<Array<{ id: string, nom: string, continent?: string }>>([])
 
-// Fichiers
-const logoFile = ref<File | null>(null)
-const logoPreview = ref<string | null>(null)
-const documentLegalFile = ref<File | null>(null)
-const documentLegalNom = ref<string | null>(null)
+const envoi = ref(false)
+const erreur = ref<string | null>(null)
+const envoyee = ref(false)
 
-const loading = computed(() => chargement.value)
-const succes = ref(false)
-const erreurMessage = ref<string | null>(null)
-
-// Validation
-const isFormValid = computed(() => {
-  return (
-    form.typePartenariat.trim().length > 0 &&
-    form.denomination.trim().length > 0 &&
-    form.typeOrganisation.trim().length > 0 &&
-    form.descriptionPartenariat.trim().length > 0
-  )
-})
-
-// ── Gestion du logo ──────────────────────────────────────────
-const handleLogoChange = (event: Event) => {
-  const target = event.target as HTMLInputElement
-  if (!target.files || !target.files[0]) return
-
-  const file = target.files[0]
-
-  if (file.size > 5 * 1024 * 1024) {
-    erreurMessage.value = t('projets.partenaire.erreurs.logo_trop_lourd')
-    target.value = ''
-    return
-  }
-
-  logoFile.value = file
-
-  const reader = new FileReader()
-  reader.onload = (e) => {
-    logoPreview.value = e.target?.result as string
-  }
-  reader.readAsDataURL(file)
-}
-
-const supprimerLogo = () => {
-  logoFile.value = null
-  logoPreview.value = null
-  const input = document.getElementById('logo') as HTMLInputElement
-  if (input) input.value = ''
-}
-
-// ── Gestion du document légal ────────────────────────────────
-const handleDocumentLegalChange = (event: Event) => {
-  const target = event.target as HTMLInputElement
-  if (!target.files || !target.files[0]) return
-
-  const file = target.files[0]
-
-  if (file.size > 10 * 1024 * 1024) {
-    erreurMessage.value = t('projets.partenaire.erreurs.document_trop_lourd')
-    target.value = ''
-    return
-  }
-
-  documentLegalFile.value = file
-  documentLegalNom.value = file.name
-}
-
-const supprimerDocumentLegal = () => {
-  documentLegalFile.value = null
-  documentLegalNom.value = null
-  const input = document.getElementById('document-legal') as HTMLInputElement
-  if (input) input.value = ''
-}
-
-// ── Reset ────────────────────────────────────────────────────
-const resetForm = () => {
-  form.typePartenariat = ''
-  form.descriptionPartenariat = ''
-  form.denomination = ''
-  form.typeOrganisation = ''
-  form.descriptionOrganisation = ''
-  form.numeroRegistre = ''
-  form.pays = ''
-  form.ville = ''
-  form.adresse = ''
-  form.email = ''
-  form.telephone = ''
-  form.siteWeb = ''
-  supprimerLogo()
-  supprimerDocumentLegal()
-}
-
-// ── Submit ───────────────────────────────────────────────────
-const handleSubmit = async () => {
-  if (!isFormValid.value) return
-
-  erreurMessage.value = null
-  succes.value = false
-
+onMounted(async () => {
   try {
-    const result = await soumettreDemande(
-      {
-        type_partenariat: form.typePartenariat,
-        description_partenariat: form.descriptionPartenariat.trim(),
-        denomination: form.denomination.trim(),
-        type_organisation: form.typeOrganisation,
-        description_organisation: form.descriptionOrganisation || undefined,
-        numero_registre: form.numeroRegistre || undefined,
-        pays: form.pays || undefined,
-        ville: form.ville || undefined,
-        adresse: form.adresse || undefined,
-        email: form.email || undefined,
-        telephone: form.telephone || undefined,
-        site_web: form.siteWeb || undefined,
-      },
-      logoFile.value,
-      documentLegalFile.value,
-    )
+    const r = await $fetch<{ data: Array<{ id: string, nom: string, continent?: string }> }>(`${apiBase}/api/pays`)
+    pays.value = (r.data ?? []).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
+  }
+  catch { /* liste vide : le champ reste facultatif */ }
+})
+const paysAfrique = computed(() => pays.value.filter(p => p.continent === 'Afrique'))
+const paysAilleurs = computed(() => pays.value.filter(p => p.continent !== 'Afrique'))
 
-    if (result) {
-      succes.value = true
-      resetForm()
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    } else {
-      erreurMessage.value = t('projets.partenaire.erreurs.soumission_demande')
-    }
-  } catch (e: any) {
-    erreurMessage.value = e?.message || t('projets.soumettre.erreurs.soumission')
+const choisirLogo = (e: Event) => {
+  const f = (e.target as HTMLInputElement).files?.[0] ?? null
+  if (f && f.size > 5 * 1024 * 1024) {
+    erreur.value = t('projets.partenaire.erreurs.logo_trop_lourd')
+    return
+  }
+  logo.value = f
+  apercuLogo.value = f ? URL.createObjectURL(f) : null
+}
+const choisirDocument = (e: Event) => {
+  const f = (e.target as HTMLInputElement).files?.[0] ?? null
+  if (f && f.size > 10 * 1024 * 1024) {
+    erreur.value = t('projets.partenaire.erreurs.document_trop_lourd')
+    return
+  }
+  document.value = f
+}
+
+const valider = (): string | null => {
+  if (!form.type_partenariat) return 'Choisissez le type de partenariat.'
+  if (!form.description_partenariat.trim()) return 'Décrivez le partenariat envisagé.'
+  if (!form.denomination.trim()) return 'Indiquez le nom de l’organisation.'
+  if (!form.email.trim() && !form.telephone.trim()) return 'Indiquez un e-mail ou un téléphone de contact.'
+  return null
+}
+
+const envoyer = async () => {
+  if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  erreur.value = valider()
+  if (erreur.value) return
+  envoi.value = true
+  try {
+    await demanderPartenariat(form, logo.value, document.value)
+    envoyee.value = true
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  catch (e) {
+    erreur.value = messageErreurPartenariat(e)
+  }
+  finally {
+    envoi.value = false
   }
 }
 </script>
+
+<template>
+  <NuxtLayout name="africans">
+    <template #fil-ariane>
+      <AfricansFilAriane :segments="[{ libelle: 'Partenaires et bailleurs', vers: '/a-propos/partenaires' }, { libelle: 'Devenir partenaire' }]" />
+    </template>
+
+    <div v-if="envoyee" class="flex flex-col items-start gap-4 rounded-lg border border-af-bordure bg-af-surface p-8">
+      <font-awesome-icon icon="fa-solid fa-circle-check" class="size-8 text-af-vert" />
+      <h1 class="text-[26px]/[1.2] text-af-encre">Demande envoyée</h1>
+      <p class="max-w-prose text-[15px]/[1.5] text-af-corps">
+        L’équipe examine votre demande et vous répond. Vous suivez son état dans votre espace
+        partenaire ; une fois acceptée, vous pourrez y proposer des annonces pour le fil d’actualité.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <AfricansBouton vers="/mon-compte/partenariat">Mon espace partenaire</AfricansBouton>
+        <AfricansBouton variante="secondaire" vers="/a-propos/partenaires">Voir les partenaires</AfricansBouton>
+      </div>
+    </div>
+
+    <form v-else class="flex flex-col gap-8" novalidate @submit.prevent="envoyer">
+      <header class="max-w-prose">
+        <h1 class="text-[32px]/[1.15] text-af-encre">Devenir partenaire</h1>
+        <p class="mt-3 text-[16px]/[1.5] text-af-corps">
+          Bailleur, sponsor, contributeur ou associé : présentez votre organisation et ce que vous
+          envisagez. L’équipe examine chaque demande avant de l’afficher.
+        </p>
+        <p v-if="!userStore.isAuthenticated" class="mt-3 rounded border border-af-bordure bg-af-fond px-4 py-3 text-[14px]/[1.5] text-af-corps">
+          Il faut un compte AfricanS pour envoyer la demande : c’est lui qui donne accès à l’espace partenaire.
+        </p>
+      </header>
+
+      <fieldset class="flex flex-col gap-4">
+        <legend class="mb-3 text-[20px]/[1.3] text-af-encre">Le partenariat</legend>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label
+            v-for="t in TYPES_PARTENARIAT"
+            :key="t.value"
+            class="flex cursor-pointer gap-3 rounded border p-4"
+            :class="form.type_partenariat === t.value ? 'border-af-chocolat bg-af-chocolat/5' : 'border-af-bordure bg-af-surface'"
+          >
+            <input v-model="form.type_partenariat" type="radio" :value="t.value" class="mt-1 accent-af-chocolat" />
+            <span>
+              <span class="block text-[15px]/[1.3] font-semibold text-af-encre">{{ t.label }}</span>
+              <span class="mt-0.5 block text-[13px]/[1.4] text-af-atone">{{ t.description }}</span>
+            </span>
+          </label>
+        </div>
+        <AfricansChamp
+          v-model="form.description_partenariat"
+          type="textarea"
+          libelle="Ce que vous envisagez"
+          placeholder="Programmes à financer, événements à soutenir, contenus à apporter…"
+          obligatoire
+          :maxlength="3000"
+        />
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-4">
+        <legend class="mb-3 text-[20px]/[1.3] text-af-encre">L’organisation</legend>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <AfricansChamp v-model="form.denomination" libelle="Nom" obligatoire :maxlength="350" />
+          <AfricansChamp v-model="form.type_organisation" type="select" libelle="Type d’organisation">
+            <option value="">Choisir…</option>
+            <option v-for="t in TYPES_ORGANISATION" :key="t" :value="t">{{ t }}</option>
+          </AfricansChamp>
+        </div>
+        <AfricansChamp v-model="form.description_organisation" type="textarea" libelle="Présentation" :lignes="3" :maxlength="2000" />
+        <AfricansChamp v-model="form.numero_registre" libelle="Numéro d’enregistrement (registre, agrément)" :maxlength="150" />
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="flex flex-col gap-2">
+            <span class="text-[14px]/[1.4] text-af-atone italic">Logo (JPEG, PNG ou WebP, 5 Mo)</span>
+            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-af-bordure bg-af-surface p-3 hover:border-af-chocolat">
+              <img v-if="apercuLogo" :src="apercuLogo" alt="" class="size-12 object-contain" />
+              <font-awesome-icon v-else icon="fa-solid fa-image" class="size-6 text-af-atone-2" />
+              <span class="text-[14px]/[1.4] text-af-corps">{{ logo ? logo.name : 'Choisir un fichier' }}</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" class="sr-only" @change="choisirLogo" />
+            </label>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="text-[14px]/[1.4] text-af-atone italic">Document légal (PDF ou image, 10 Mo)</span>
+            <label class="flex cursor-pointer items-center gap-3 rounded-md border border-dashed border-af-bordure bg-af-surface p-3 hover:border-af-chocolat">
+              <font-awesome-icon icon="fa-solid fa-file-pdf" class="size-6 text-af-atone-2" />
+              <span class="truncate text-[14px]/[1.4] text-af-corps">{{ document ? document.name : 'Statuts, registre, agrément' }}</span>
+              <input type="file" accept="application/pdf,image/jpeg,image/png" class="sr-only" @change="choisirDocument" />
+            </label>
+            <span class="text-[12px]/[1.4] text-af-atone">Lu par l’équipe seulement, pour vérifier l’organisation.</span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-4">
+        <legend class="mb-3 text-[20px]/[1.3] text-af-encre">Où vous joindre</legend>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <AfricansChamp v-model="form.pays" type="select" libelle="Pays">
+            <option value="">Choisir…</option>
+            <optgroup label="Afrique">
+              <option v-for="p in paysAfrique" :key="p.id" :value="p.nom">{{ p.nom }}</option>
+            </optgroup>
+            <optgroup label="Ailleurs">
+              <option v-for="p in paysAilleurs" :key="p.id" :value="p.nom">{{ p.nom }}</option>
+            </optgroup>
+          </AfricansChamp>
+          <AfricansChamp v-model="form.ville" libelle="Ville" :maxlength="200" />
+        </div>
+        <AfricansChamp v-model="form.adresse" libelle="Adresse" :maxlength="300" />
+        <div class="grid gap-4 sm:grid-cols-2">
+          <AfricansChamp v-model="form.email" type="email" libelle="E-mail" icone="fa-solid fa-envelope" />
+          <AfricansChamp v-model="form.telephone" type="tel" libelle="Téléphone" icone="fa-solid fa-phone" :maxlength="30" />
+        </div>
+        <AfricansChamp v-model="form.site_web" type="url" libelle="Site web" icone="fa-solid fa-globe" placeholder="www.exemple.org" :maxlength="500" />
+      </fieldset>
+
+      <p v-if="erreur" role="alert" class="flex items-center gap-2 text-[14px]/[1.4] text-af-faux">
+        <font-awesome-icon icon="fa-solid fa-circle-exclamation" />{{ erreur }}
+      </p>
+
+      <div class="flex flex-wrap justify-end gap-3">
+        <AfricansBouton
+          type="submit"
+          :desactive="envoi"
+          :tourne="envoi"
+          :icone="envoi ? 'fa-solid fa-spinner' : 'fa-solid fa-paper-plane'"
+        >
+          {{ userStore.isAuthenticated ? 'Envoyer la demande' : 'Se connecter pour envoyer' }}
+        </AfricansBouton>
+      </div>
+    </form>
+
+    <template #rail>
+      <AfricansPanneau titre="Comment ça se passe" icone="fa-solid fa-handshake">
+        <ol class="flex flex-col gap-3 text-[14px]/[1.5] text-af-corps">
+          <li><span class="font-semibold text-af-encre">1.</span> Vous envoyez la demande.</li>
+          <li><span class="font-semibold text-af-encre">2.</span> L’équipe l’examine et vous répond dans votre espace.</li>
+          <li><span class="font-semibold text-af-encre">3.</span> Acceptée, votre organisation paraît sur la page des partenaires.</li>
+          <li><span class="font-semibold text-af-encre">4.</span> Vous proposez des annonces pour le fil, relues avant diffusion.</li>
+        </ol>
+      </AfricansPanneau>
+    </template>
+  </NuxtLayout>
+</template>

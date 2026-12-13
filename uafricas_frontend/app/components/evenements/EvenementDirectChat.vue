@@ -1,15 +1,15 @@
 <template>
   <!-- Chat texte éphémère du direct (DataPackets LiveKit reliable, aucun stockage).
        Rendu échappé par Vue (anti-XSS, Principe IV). Tailwind v4 pur. -->
-  <aside class="flex w-full max-w-sm flex-col border-s border-gray-700 bg-gray-850 bg-gray-800/95">
-    <div class="flex items-center justify-between border-b border-gray-700 px-4 py-2">
-      <span class="flex items-center gap-2 text-sm font-semibold text-gray-100">
+  <aside class="flex w-full max-w-sm flex-col border-s border-af-encre bg-af-encre bg-af-encre/95">
+    <div class="flex items-center justify-between border-b border-af-encre px-4 py-2">
+      <span class="flex items-center gap-2 text-sm font-semibold text-af-surface">
         <font-awesome-icon :icon="['fas', 'comments']" class="h-4 w-4 text-custom-green" />
         {{ t('evenements.direct.chat.titre') }}
       </span>
       <button
         type="button"
-        class="text-gray-400 hover:text-white"
+        class="text-af-atone hover:text-white"
         :aria-label="t('evenements.direct.chat.fermer')"
         @click="emit('fermer')"
       >
@@ -18,23 +18,23 @@
     </div>
 
     <div ref="filRef" class="flex-1 space-y-2 overflow-y-auto px-4 py-3">
-      <p v-if="messages.length === 0" class="text-center text-xs text-gray-500">
+      <p v-if="messages.length === 0" class="text-center text-xs text-af-atone">
         {{ t('evenements.direct.chat.aucun_message') }}
       </p>
       <div v-for="m in messages" :key="m.id" class="text-sm">
-        <span class="font-semibold" :class="m.mien ? 'text-custom-green' : 'text-blue-300'">{{ m.nom }}</span>
-        <span class="text-gray-500"> · </span>
-        <span class="break-words text-gray-100">{{ m.message }}</span>
+        <span class="font-semibold" :class="m.mien ? 'text-custom-green' : 'text-af-surface'">{{ m.nom }}</span>
+        <span class="text-af-atone"> · </span>
+        <span class="break-words text-af-surface">{{ m.message }}</span>
       </div>
     </div>
 
-    <form class="flex items-center gap-2 border-t border-gray-700 p-3" @submit.prevent="envoyer">
+    <form class="flex items-center gap-2 border-t border-af-encre p-3" @submit.prevent="envoyer">
       <input
         v-model="texte"
         type="text"
         maxlength="500"
         :placeholder="t('evenements.direct.chat.placeholder')"
-        class="min-w-0 flex-1 rounded-full bg-gray-700 px-4 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-custom-green"
+        class="min-w-0 flex-1 rounded-full bg-af-encre px-4 py-2 text-sm text-white placeholder-af-atone-2 focus:outline-none focus:ring-2 focus:ring-custom-green"
       />
       <button
         type="submit"

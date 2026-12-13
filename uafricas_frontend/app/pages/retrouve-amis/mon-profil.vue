@@ -120,7 +120,7 @@ onMounted(() => {
     <div class="flex flex-col gap-6">
       <p
         v-if="messageSucces"
-        class="flex items-center gap-2 rounded-[10px] border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
+        class="flex items-center gap-2 rounded-lg border border-af-vert/30 bg-af-vert/5 px-4 py-3 text-[14px]/[1.4] text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-circle-check" class="shrink-0" />
         {{ messageSucces }}
@@ -128,7 +128,7 @@ onMounted(() => {
 
       <p
         v-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-triangle-exclamation" class="shrink-0" />
         {{ erreur }}

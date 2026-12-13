@@ -38,7 +38,7 @@
             v-model="filtres.recherche"
             type="search"
             :placeholder="t('africantives.liste.recherche_placeholder')"
-            class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
         <AfricansBouton type="submit" icone="fa-solid fa-magnifying-glass">{{ t('commun.actions.rechercher') }}</AfricansBouton>
@@ -46,10 +46,10 @@
 
       <div ref="zoneListe" class="scroll-mt-24">
         <div v-if="chargement" class="grid gap-5 sm:grid-cols-2">
-          <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-[10px] bg-af-bordure" />
+          <div v-for="n in 4" :key="n" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
         </div>
 
-        <div v-else-if="erreur" class="rounded-[10px] border border-af-live/30 bg-white p-12 text-center">
+        <div v-else-if="erreur" class="rounded-lg border border-af-live/30 bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-circle-exclamation" class="text-4xl text-af-live" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('africantives.liste.erreur_titre') }}</p>
           <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">{{ erreur }}</p>
@@ -58,7 +58,7 @@
           </AfricansBouton>
         </div>
 
-        <div v-else-if="africantives.length === 0" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else-if="africantives.length === 0" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon icon="fa-solid fa-lightbulb" class="text-4xl text-af-atone-2" />
           <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('africantives.liste.vide_titre') }}</p>
           <p class="mx-auto mt-2 max-w-md text-[14px]/[1.4] text-af-corps">
@@ -82,7 +82,7 @@
             <button
               type="button"
               :disabled="currentPage === 1"
-              class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
               :aria-label="t('africantives.liste.page_precedente')"
               @click="goToPage(currentPage - 1)"
             >
@@ -93,8 +93,8 @@
               <button
                 v-else
                 type="button"
-                class="size-10 rounded-[10px] text-[14px]/[1.4] font-bold transition"
-                :class="currentPage === p ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-white hover:border-af-chocolat'"
+                class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
+                :class="currentPage === p ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
                 :aria-current="currentPage === p ? 'page' : undefined"
                 @click="goToPage(p as number)"
               >
@@ -104,7 +104,7 @@
             <button
               type="button"
               :disabled="currentPage === totalPages"
-              class="grid size-10 place-items-center rounded-[10px] border border-af-bordure bg-white transition hover:border-af-chocolat disabled:opacity-40"
+              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface transition hover:border-af-chocolat disabled:opacity-40"
               :aria-label="t('africantives.liste.page_suivante')"
               @click="goToPage(currentPage + 1)"
             >

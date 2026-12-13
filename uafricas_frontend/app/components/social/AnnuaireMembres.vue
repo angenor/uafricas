@@ -123,17 +123,17 @@ const pageSuivante = (): void => {
 <template>
   <div class="flex flex-col min-h-0">
     <!-- Barre de recherche -->
-    <div class="px-3 py-2 border-b border-gray-100 shrink-0">
+    <div class="px-3 py-2 border-b border-af-bordure shrink-0">
       <div class="relative">
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
-          class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"
+          class="absolute left-3 top-1/2 -translate-y-1/2 text-af-atone text-xs"
         />
         <input
           v-model="recherche"
           type="search"
           :placeholder="t('social.annuaire.rechercher_placeholder')"
-          class="w-full ps-8 pe-3 py-2 text-sm rounded-xl bg-gray-50 border border-gray-200 focus:border-custom-chocolat focus:outline-none transition"
+          class="w-full ps-8 pe-3 py-2 text-sm rounded-lg bg-af-fond border border-af-bordure focus:border-custom-chocolat focus:outline-none transition"
         >
       </div>
     </div>
@@ -141,7 +141,7 @@ const pageSuivante = (): void => {
     <!-- Erreur d'appel éventuelle -->
     <div
       v-if="erreurAppel"
-      class="mx-3 mt-2 px-3 py-2 text-xs text-red-700 bg-red-50 border border-red-100 rounded-lg shrink-0"
+      class="mx-3 mt-2 px-3 py-2 text-xs text-af-faux bg-af-faux/10 border border-af-faux/30 rounded-lg shrink-0"
     >
       {{ te(erreurAppel) ? t(erreurAppel) : erreurAppel }}
     </div>
@@ -153,18 +153,18 @@ const pageSuivante = (): void => {
         <p class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-custom-chocolat">
           {{ t('social.annuaire.mes_amis') }}
         </p>
-        <ul class="divide-y divide-gray-100">
+        <ul class="divide-y divide-af-bordure">
           <li
             v-for="u in amisFiltres"
             :key="u.id"
-            class="flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition"
+            class="flex items-center gap-3 px-3 py-2.5 hover:bg-af-fond transition"
           >
             <NuxtLink :to="`/profil/${u.id}`" class="shrink-0">
               <img
                 v-if="photoComplete(u.photoUrl)"
                 :src="photoComplete(u.photoUrl)!"
                 :alt="`${u.prenom} ${u.nom}`"
-                class="w-10 h-10 rounded-full object-cover border border-gray-200"
+                class="w-10 h-10 rounded-full object-cover border border-af-bordure"
               >
               <div
                 v-else
@@ -175,14 +175,14 @@ const pageSuivante = (): void => {
             </NuxtLink>
 
             <NuxtLink :to="`/profil/${u.id}`" class="flex-1 min-w-0">
-              <p class="font-semibold text-gray-800 text-sm truncate">{{ u.prenom }} {{ u.nom }}</p>
-              <p v-if="u.fonction" class="text-xs text-gray-500 truncate">{{ u.fonction }}</p>
+              <p class="font-semibold text-af-encre text-sm truncate">{{ u.prenom }} {{ u.nom }}</p>
+              <p v-if="u.fonction" class="text-xs text-af-atone truncate">{{ u.fonction }}</p>
             </NuxtLink>
 
             <!-- Message -->
             <button
               type="button"
-              class="shrink-0 w-9 h-9 rounded-full text-gray-500 hover:text-custom-chocolat hover:bg-custom-chocolat/10 flex items-center justify-center transition"
+              class="shrink-0 w-9 h-9 rounded-full text-af-atone hover:text-custom-chocolat hover:bg-custom-chocolat/10 flex items-center justify-center transition"
               :aria-label="t('social.annuaire.envoyer_message_a', { prenom: u.prenom })"
               :title="t('social.annuaire.message_a', { prenom: u.prenom })"
               @click="ouvrirMessage(u)"
@@ -216,12 +216,12 @@ const pageSuivante = (): void => {
       <!-- Section annuaire général -->
       <p
         v-if="amisFiltres.length > 0 && membresAffiches.length > 0"
-        class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-gray-400"
+        class="px-3 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wide text-af-atone"
       >
         {{ t('social.annuaire.tous_les_membres') }}
       </p>
 
-      <div v-if="chargement && membres.length === 0" class="flex items-center justify-center py-10 text-gray-400">
+      <div v-if="chargement && membres.length === 0" class="flex items-center justify-center py-10 text-af-atone">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin text-xl" />
       </div>
 
@@ -229,22 +229,22 @@ const pageSuivante = (): void => {
         v-else-if="membresAffiches.length === 0 && amisFiltres.length === 0"
         class="flex flex-col items-center justify-center text-center px-6 py-10"
       >
-        <font-awesome-icon icon="fa-solid fa-user-slash" class="text-2xl text-gray-300 mb-3" />
-        <p class="text-sm text-gray-500">{{ t('social.annuaire.aucun_membre') }}</p>
+        <font-awesome-icon icon="fa-solid fa-user-slash" class="text-2xl text-af-atone-2 mb-3" />
+        <p class="text-sm text-af-atone">{{ t('social.annuaire.aucun_membre') }}</p>
       </div>
 
-      <ul v-else-if="membresAffiches.length > 0" class="divide-y divide-gray-100">
+      <ul v-else-if="membresAffiches.length > 0" class="divide-y divide-af-bordure">
         <li
           v-for="m in membresAffiches"
           :key="m.id"
-          class="flex items-center gap-3 px-3 py-2.5 hover:bg-gray-50 transition"
+          class="flex items-center gap-3 px-3 py-2.5 hover:bg-af-fond transition"
         >
           <NuxtLink :to="`/profil/${m.id}`" class="shrink-0">
             <img
               v-if="photoComplete(m.photoUrl)"
               :src="photoComplete(m.photoUrl)!"
               :alt="`${m.prenom} ${m.nom}`"
-              class="w-10 h-10 rounded-full object-cover border border-gray-200"
+              class="w-10 h-10 rounded-full object-cover border border-af-bordure"
             >
             <div
               v-else
@@ -255,9 +255,9 @@ const pageSuivante = (): void => {
           </NuxtLink>
 
           <NuxtLink :to="`/profil/${m.id}`" class="flex-1 min-w-0">
-            <p class="font-semibold text-gray-800 text-sm truncate">{{ m.prenom }} {{ m.nom }}</p>
-            <p v-if="m.fonction" class="text-xs text-gray-500 truncate">{{ m.fonction }}</p>
-            <p v-else-if="localisation(m)" class="text-xs text-gray-400 truncate">
+            <p class="font-semibold text-af-encre text-sm truncate">{{ m.prenom }} {{ m.nom }}</p>
+            <p v-if="m.fonction" class="text-xs text-af-atone truncate">{{ m.fonction }}</p>
+            <p v-else-if="localisation(m)" class="text-xs text-af-atone truncate">
               <font-awesome-icon icon="fa-solid fa-location-dot" class="me-1" />{{ localisation(m) }}
             </p>
           </NuxtLink>
@@ -276,22 +276,22 @@ const pageSuivante = (): void => {
     <!-- Pagination -->
     <div
       v-if="totalPages > 1"
-      class="flex items-center justify-center gap-3 px-3 py-2 border-t border-gray-100 shrink-0"
+      class="flex items-center justify-center gap-3 px-3 py-2 border-t border-af-bordure shrink-0"
     >
       <button
         type="button"
         :disabled="page <= 1"
-        class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent transition"
+        class="p-1.5 rounded-lg text-af-atone hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-transparent transition"
         :aria-label="t('social.annuaire.page_precedente')"
         @click="pagePrecedente"
       >
         <font-awesome-icon icon="fa-solid fa-chevron-left" class="text-xs" />
       </button>
-      <span class="text-xs text-gray-500">{{ page }} / {{ totalPages }}</span>
+      <span class="text-xs text-af-atone">{{ page }} / {{ totalPages }}</span>
       <button
         type="button"
         :disabled="page >= totalPages"
-        class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 disabled:opacity-40 disabled:hover:bg-transparent transition"
+        class="p-1.5 rounded-lg text-af-atone hover:bg-af-fond disabled:opacity-40 disabled:hover:bg-transparent transition"
         :aria-label="t('social.annuaire.page_suivante')"
         @click="pageSuivante"
       >

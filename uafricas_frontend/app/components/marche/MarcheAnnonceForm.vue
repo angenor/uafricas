@@ -56,7 +56,7 @@
           <select
             id="categorie"
             v-model="form.categorieId"
-            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
+            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-af-surface"
           >
             <option value="" disabled>{{ $t('marche.form.choisir_categorie') }}</option>
             <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.nom }}</option>
@@ -67,7 +67,7 @@
           <select
             id="condition"
             v-model="form.conditionArticle"
-            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
+            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-af-surface"
           >
             <option value="non_applicable">{{ $t('marche.conditions.non_applicable') }}</option>
             <option value="neuf">{{ $t('marche.conditions.neuf') }}</option>
@@ -86,7 +86,7 @@
           <select
             id="secteur"
             v-model="form.secteurId"
-            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
+            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-af-surface"
           >
             <option value="">{{ $t('marche.form.aucun_secteur') }}</option>
             <option v-for="s in secteurs" :key="s.id" :value="s.id">{{ s.nom }}</option>
@@ -127,7 +127,7 @@
           <select
             id="devise"
             v-model="form.devise"
-            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-white"
+            class="w-full px-4 py-2.5 border border-af-bordure rounded-lg focus:outline-hidden focus:ring-2 focus:ring-af-vert bg-af-surface"
           >
             <option v-for="d in devises" :key="d.value" :value="d.value">{{ $t(d.label) }} ({{ d.symbol }})</option>
           </select>

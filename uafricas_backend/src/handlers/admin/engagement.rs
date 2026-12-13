@@ -120,6 +120,13 @@ pub const ACTIONS_INSTRUMENTEES: &[CatalogueAction] = &[
     ("jeu_concours_participation", "Participation publiée dans un concours", &["participation"], "services/jeu_concours (résultats ou annulation)"),
     ("jeu_concours_podium", "Place sur le podium d'un concours", &["participation"], "services/jeu_concours (résultats)"),
     ("jeu_concours_vote", "Votant actif dans un concours", &["concours"], "services/jeu_concours (résultats)"),
+    // Feature 017 : ligues et alliances (règles à 0 point, réputation seulement).
+    ("jeu_division_kilimandjaro", "Division Kilimandjaro atteinte", &["ligue"], "services/jeu_ligue (tableau du joueur)"),
+    ("jeu_griot_semaine", "Griot de la semaine", &["replique"], "services/jeu_alliance (griot de la semaine)"),
+    ("jeu_quiz_vainqueur", "Vainqueur d'un Grand Quiz", &["grand_quiz"], "services/jeu_direct (fin du quiz)"),
+    ("jeu_journee_pays", "A joué pendant une Journée d'un pays", &["journee_pays"], "services/jeu_journee (fin de partie)"),
+    ("jeu_fresque_pixel", "A peint la Fresque d'Afrique", &["fresque"], "services/jeu_fresque (première pose)"),
+    ("jeu_tour_pays_reussi", "Pays réussi au Tour d'Afrique", &["pays"], "services/jeu (fin d'étape du Tour)"),
     (
         "ajustement_admin",
         "Correction manuelle (administration)",

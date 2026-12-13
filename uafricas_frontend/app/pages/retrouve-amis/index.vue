@@ -383,7 +383,7 @@ onMounted(() => {
         </div>
 
         <template v-else>
-          <div class="rounded-[10px] border border-af-bordure bg-white p-4">
+          <div class="rounded-lg border border-af-bordure bg-af-surface p-4">
             <CommonCarteAfriqueValeurs
               :comptes="comptesParIso"
               :selected-iso="paysSelectionneIso"
@@ -428,7 +428,7 @@ onMounted(() => {
       <!-- ── Mode liste ── -->
       <template v-else>
         <div v-if="chargementAvis" class="flex flex-col gap-6">
-          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+          <div v-for="n in 2" :key="n" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
             <div class="flex items-center gap-3 p-4">
               <div class="size-11 animate-pulse rounded-full bg-af-bordure" />
               <div class="h-3 w-1/3 animate-pulse rounded bg-af-bordure" />
@@ -455,7 +455,7 @@ onMounted(() => {
           >
             <button
               type="button"
-              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
               :disabled="pageActuelle <= 1"
               :aria-label="t('amis.accueil.page_precedente')"
               @click="chargerAvisPublics(pageActuelle - 1)"
@@ -470,7 +470,7 @@ onMounted(() => {
                 class="h-10 min-w-10 rounded-lg px-3 text-[14px]/[1.4] font-bold transition"
                 :class="p === pageActuelle
                   ? 'bg-af-degrade text-white'
-                  : 'border border-af-bordure bg-white text-af-corps hover:bg-af-chocolat/[0.07]'"
+                  : 'border border-af-bordure bg-af-surface text-af-corps hover:bg-af-chocolat/[0.07]'"
                 :aria-current="p === pageActuelle ? 'page' : undefined"
                 @click="chargerAvisPublics(p)"
               >
@@ -480,7 +480,7 @@ onMounted(() => {
 
             <button
               type="button"
-              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-white text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
+              class="grid size-10 place-items-center rounded-lg border border-af-bordure bg-af-surface text-af-corps transition hover:bg-af-chocolat/[0.07] disabled:opacity-40"
               :disabled="pageActuelle >= pagination.pages"
               :aria-label="t('amis.accueil.page_suivante')"
               @click="chargerAvisPublics(pageActuelle + 1)"
@@ -492,7 +492,7 @@ onMounted(() => {
 
         <!-- Deux vides distincts : « rien ne correspond » n'est pas « rien
              n'existe », et la sortie proposée n'est pas la même. -->
-        <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
           <font-awesome-icon
             :icon="filtresActifs ? 'fa-solid fa-filter' : 'fa-solid fa-users'"
             class="text-4xl text-af-atone-2"
@@ -612,7 +612,7 @@ onMounted(() => {
     <Transition name="af-surgir">
       <div
         v-if="messageCopie"
-        class="fixed right-6 bottom-6 z-100 rounded-[10px] border border-af-vert bg-white px-5 py-4 shadow-xl font-af"
+        class="fixed right-6 bottom-6 z-100 rounded-lg border border-af-vert bg-af-surface px-5 py-4 shadow-md font-af"
         role="status"
       >
         <p class="flex items-center gap-3 text-[14px]/[1.4]">

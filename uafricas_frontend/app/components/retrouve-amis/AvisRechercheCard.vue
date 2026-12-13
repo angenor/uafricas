@@ -74,7 +74,7 @@ function onCloturer(event: Event) {
 
 <template>
   <article
-    class="bg-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 p-5 cursor-pointer border border-af-bordure"
+    class="bg-af-surface rounded-lg shadow-md hover:shadow-md transition-all duration-300 p-5 cursor-pointer border border-af-bordure"
     @click="emit('voir', avis.id)"
   >
     <!-- En-tete : nom + badge etat -->

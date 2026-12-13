@@ -87,7 +87,7 @@ const liensRapides = [
     <!-- Deuxieme rangee : notifications, statut trouvable, parcours -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <!-- Notifications non lues -->
-      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-4 shadow-sm">
         <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-af-live/5">
           <font-awesome-icon icon="bell" class="h-5 w-5 text-af-live" />
           <span
@@ -104,7 +104,7 @@ const liensRapides = [
       </div>
 
       <!-- Statut trouvable -->
-      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-4 shadow-sm">
         <div
           class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
           :class="donnees.est_trouvable ? 'bg-af-vert/10' : 'bg-af-fond'"
@@ -123,7 +123,7 @@ const liensRapides = [
       </div>
 
       <!-- Parcours -->
-      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-white p-4 shadow-sm">
+      <div class="flex items-center gap-3 rounded-lg border border-af-bordure bg-af-surface p-4 shadow-sm">
         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-af-chocolat/5">
           <font-awesome-icon icon="route" class="h-5 w-5 text-af-chocolat" />
         </div>
@@ -140,7 +140,7 @@ const liensRapides = [
         v-for="lien in liensRapides"
         :key="lien.destination"
         type="button"
-        class="inline-flex items-center gap-2 rounded-lg border border-af-bordure bg-white px-4 py-2.5 text-sm font-medium text-af-corps shadow-sm transition-colors hover:border-af-chocolat hover:text-af-chocolat"
+        class="inline-flex items-center gap-2 rounded-lg border border-af-bordure bg-af-surface px-4 py-2.5 text-sm font-medium text-af-corps shadow-sm transition-colors hover:border-af-chocolat hover:text-af-chocolat"
         @click="$emit('naviguer', lien.destination)"
       >
         <font-awesome-icon :icon="lien.icone" class="h-3.5 w-3.5" />

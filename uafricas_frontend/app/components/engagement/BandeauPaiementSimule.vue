@@ -6,10 +6,10 @@
  * trompeur : le membre croirait soutenir financièrement un auteur. Ce bandeau
  * doit donc précéder toute étape de paiement, jamais la suivre.
  *
- * Il mentionne aussi la purge à venir : les points obtenus par cadeau simulé
- * seront retirés à la mise en service de l'encaissement réel. Le dire à
- * l'avance est la seule façon que cette purge ne soit pas ressentie comme une
- * sanction arbitraire.
+ * Il dit aussi qu'un cadeau simulé ne rapporte aucun point (le serveur ne les
+ * crédite pas : l'offreur choisissant l'issue du paiement, ce serait des points
+ * gratuits), et que les cagnottes simulées seront purgées à la mise en service
+ * de l'encaissement réel.
  */
 const { t } = useI18n()
 
@@ -27,22 +27,22 @@ withDefaults(defineProps<{
 <template>
   <div
     v-if="simule"
-    class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900"
+    class="flex items-start gap-3 rounded-lg border border-af-or/40 bg-af-or/15 text-af-chocolat"
     :class="compact ? 'px-3 py-2' : 'px-4 py-3'"
     role="status"
   >
     <font-awesome-icon
       icon="fa-solid fa-triangle-exclamation"
-      class="mt-0.5 shrink-0 text-amber-600"
+      class="mt-0.5 shrink-0 text-af-chocolat"
     />
     <div :class="compact ? 'text-[11px] leading-relaxed' : 'text-xs leading-relaxed'">
       <p class="font-semibold">{{ t('engagement.paiement_simule.titre') }}</p>
       <p class="mt-0.5">
         {{ t('engagement.paiement_simule.texte') }}
         <template v-if="!compact">
-          <i18n-t scope="global" keypath="engagement.paiement_simule.purge" tag="span">
-            <template #retires><strong>{{ t('engagement.paiement_simule.retires') }}</strong></template>
-          </i18n-t>
+          Les cadeaux offerts pendant cette phase <strong>ne rapportent aucun point</strong>
+          à leur destinataire. Les cagnottes correspondantes seront retirées à la mise en
+          service du paiement réel.
         </template>
       </p>
     </div>

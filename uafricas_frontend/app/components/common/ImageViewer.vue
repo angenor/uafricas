@@ -69,7 +69,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
         <img
           :src="imageCourante"
           alt=""
-          class="max-w-full max-h-[88vh] object-contain rounded-lg shadow-2xl select-none"
+          class="max-w-full max-h-[88vh] object-contain rounded-lg shadow-md select-none"
           @click.stop
         >
 

@@ -6,7 +6,7 @@
         <div>
           <NuxtLink
             to="/"
-            class="text-gray-400 hover:text-gray-500 transition-colors duration-200"
+            class="text-af-atone hover:text-af-atone transition-colors duration-200"
           >
             <svg
               class="h-5 w-5 flex-shrink-0"
@@ -30,7 +30,7 @@
         <div class="flex items-center">
           <!-- Separator -->
           <svg
-            class="h-5 w-5 flex-shrink-0 text-gray-300"
+            class="h-5 w-5 flex-shrink-0 text-af-atone-2"
             fill="currentColor"
             viewBox="0 0 20 20"
             aria-hidden="true"
@@ -42,13 +42,13 @@
           <NuxtLink
             v-if="item.to && index < breadcrumbItems.length - 1"
             :to="item.to"
-            class="ms-2 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors duration-200"
+            class="ms-2 text-sm font-medium text-af-atone hover:text-af-corps transition-colors duration-200"
           >
             {{ item.label }}
           </NuxtLink>
           <span
             v-else
-            class="ms-2 text-sm font-medium text-gray-900"
+            class="ms-2 text-sm font-medium text-af-encre"
             :class="{ 'text-custom-green': index === breadcrumbItems.length - 1 }"
           >
             {{ item.label }}

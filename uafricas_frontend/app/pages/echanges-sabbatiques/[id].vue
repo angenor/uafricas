@@ -21,10 +21,10 @@
     </template>
 
     <div v-if="!chargeFaite || (chargement && !programme)" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="!programme" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="!programme" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-plane" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('sabbatique.detail.introuvable_titre') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ t('sabbatique.detail.introuvable_texte') }}</p>
@@ -34,7 +34,7 @@
     </div>
 
     <div v-else class="flex flex-col gap-5">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[10px] border border-af-bordure bg-white p-5 text-[12px]/[1.4] text-af-atone">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-af-bordure bg-af-surface p-5 text-[12px]/[1.4] text-af-atone">
         <span class="flex items-center gap-1.5">
           <font-awesome-icon icon="fa-solid fa-location-dot" />
           {{ nomTerritoire(programme.pays) }}<template v-if="programme.ville"> · {{ programme.ville }}</template>
@@ -56,7 +56,7 @@
            transparence de la feature, pas une fuite. -->
       <p
         v-if="programme.candidat_retenu"
-        class="flex items-center gap-3 rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-4 text-[14px]/[1.4] text-af-vert"
+        class="flex items-center gap-3 rounded-lg border border-af-vert/30 bg-af-vert/5 p-4 text-[14px]/[1.4] text-af-vert"
       >
         <font-awesome-icon icon="fa-solid fa-user-check" />
         <span>
@@ -234,7 +234,7 @@
           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8 overflow-y-auto"
           @click.self="modaleGestion = false"
         >
-          <div class="bg-white rounded-lg shadow-2xl max-w-2xl w-full my-auto">
+          <div class="bg-af-surface rounded-lg shadow-md max-w-2xl w-full my-auto">
             <div class="flex items-center justify-between px-6 py-4 border-b">
               <h2 class="text-lg font-bold text-af-chocolat">
                 {{ t('sabbatique.candidatures.recues') }}
@@ -309,7 +309,7 @@
       <Teleport to="body">
         <div
           v-if="toastSucces"
-          class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-af-vert text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-2"
+          class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-af-vert text-white px-5 py-3 rounded-lg shadow-md flex items-center gap-2"
         >
           <font-awesome-icon :icon="['fas', 'circle-check']" />
           {{ t('sabbatique.detail.candidature_envoyee') }}

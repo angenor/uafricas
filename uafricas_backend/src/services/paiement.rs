@@ -23,6 +23,27 @@ use uuid::Uuid;
 /// à la lecture, jamais par une tâche de fond.
 pub const EXPIRATION_MINUTES: i64 = 30;
 
+/// L'encaissement réel est-il branché ? Tant que `initier` fabrique des
+/// références `SIM-`, la réponse est NON, quoi que dise
+/// `parametre_monetisation.paiement_reel_actif` : le back-office ne peut pas
+/// annoncer « paiement réel » pour un paiement qui reste fictif. À passer à
+/// `true` dans le même commit que le branchement de CinetPay.
+pub const PAIEMENT_REEL_DISPONIBLE: bool = false;
+
+/// Un cadeau payé en simulation crédite-t-il des points d'engagement ?
+///
+/// En simulation, c'est l'offreur qui choisit l'issue du paiement : laisser ses
+/// cadeaux créditer des points revient à laisser n'importe quel membre fabriquer
+/// des points sans limite et hisser un complice jusqu'au statut Platinum. Par
+/// défaut, la réponse est donc NON : la transaction, la répartition et la
+/// cagnotte restent testables de bout en bout, sans effet sur les soldes.
+///
+/// `CADEAUX_SIMULES_CREDITENT=true` rétablit le crédit, pour la recette locale
+/// uniquement — jamais en production.
+pub fn simulation_credite_points() -> bool {
+    std::env::var("CADEAUX_SIMULES_CREDITENT").is_ok_and(|v| v.trim() == "true")
+}
+
 /// Intention de paiement retournée par le prestataire.
 pub struct IntentionPaiement {
     /// Référence opposable, unique. Sert de clé d'accès à la confirmation.

@@ -87,14 +87,14 @@ const definirCouverture = (index: number) => {
 
 <template>
   <div>
-    <label class="block text-sm font-medium text-gray-700 mb-1">{{ label ?? t('opportunite.upload.label_images', { n: max }) }}</label>
+    <label class="block text-sm font-medium text-af-corps mb-1">{{ label ?? t('opportunite.upload.label_images', { n: max }) }}</label>
 
     <div v-if="images.length" class="grid grid-cols-3 gap-3 mb-3">
       <div v-for="(url, i) in images" :key="url" class="relative group">
         <img
           :src="resoudreUrlImage(url)"
           :alt="t('opportunite.upload.image_n', { n: i + 1 })"
-          class="h-24 w-full object-cover rounded-md border border-gray-200"
+          class="h-24 w-full object-cover rounded-md border border-af-bordure"
         />
         <span
           v-if="i === 0"
@@ -106,14 +106,14 @@ const definirCouverture = (index: number) => {
           <button
             v-if="i !== 0"
             type="button"
-            class="px-1.5 py-0.5 rounded bg-white/90 text-custom-chocolat text-[10px] font-medium hover:bg-white"
+            class="px-1.5 py-0.5 rounded bg-white/90 text-custom-chocolat text-[10px] font-medium hover:bg-af-surface"
             @click="definirCouverture(i)"
           >
             {{ t('opportunite.upload.couverture') }}
           </button>
           <button
             type="button"
-            class="ms-auto px-1.5 py-0.5 rounded bg-white/90 text-red-600 text-[10px] font-medium hover:bg-white"
+            class="ms-auto px-1.5 py-0.5 rounded bg-white/90 text-af-faux text-[10px] font-medium hover:bg-af-surface"
             @click="retirer(i)"
           >
             {{ t('commun.actions.retirer') }}
@@ -124,7 +124,7 @@ const definirCouverture = (index: number) => {
 
     <label
       v-if="placesRestantes > 0"
-      class="flex items-center justify-center gap-2 w-full px-3 py-4 border border-dashed border-gray-300 rounded-md cursor-pointer hover:border-custom-chocolat hover:bg-custom-chocolat/5 transition-colors text-sm text-gray-600"
+      class="flex items-center justify-center gap-2 w-full px-3 py-4 border border-dashed border-af-bordure rounded-md cursor-pointer hover:border-custom-chocolat hover:bg-custom-chocolat/5 transition-colors text-sm text-af-corps"
     >
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -133,7 +133,7 @@ const definirCouverture = (index: number) => {
       <input type="file" accept="image/jpeg,image/png" multiple class="hidden" @change="onChange" />
     </label>
 
-    <p v-if="enChargement" class="text-xs text-gray-500 mt-1">{{ t('opportunite.upload.en_cours') }}</p>
-    <p v-if="erreurLocale" class="text-xs text-red-600 mt-1">{{ erreurLocale }}</p>
+    <p v-if="enChargement" class="text-xs text-af-atone mt-1">{{ t('opportunite.upload.en_cours') }}</p>
+    <p v-if="erreurLocale" class="text-xs text-af-faux mt-1">{{ erreurLocale }}</p>
   </div>
 </template>

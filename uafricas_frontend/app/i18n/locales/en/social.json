@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect: archived matches",
       "avis_suspendu": "Africonnect: suspended notices",
       "demande_retrait": "Africonnect: removal requests",
-      "defaut": "Notification"
+      "defaut": "Notification",
+      "jeu_ligue": "League results",
+      "jeu_serie": "Streaks at risk",
+      "jeu_tournoi": "Tournament matches"
     },
     "africonnect": {
       "nouvelle_correspondance": "A match was found for one of your search notices.",

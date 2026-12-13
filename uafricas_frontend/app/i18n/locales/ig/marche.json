@@ -57,7 +57,7 @@
   },
   "fil": {
     "publie": "E bipụtara ya {quand}",
-    "bandeau": "{type} na Afromarket",
+    "bandeau": "{type} na AfroZMarket",
     "voir_annonce": "Hụ mkpọsa",
     "un_membre": "Otu onye otu",
     "action": "bipụtara mkpọsa",
@@ -206,7 +206,7 @@
   },
   "favoris": {
     "titre": "Ndị ọkacha mmasị m",
-    "sous_titre": "Mkpọsa Afromarket ị chekwara.",
+    "sous_titre": "Mkpọsa AfroZMarket ị chekwara.",
     "vide_titre": "Enweghị ọkacha mmasị",
     "vide_texte": "Gagharịa n'ahịa ma tinye mkpọsa na ndị ọkacha mmasị gị.",
     "explorer": "Nyochaa ahịa",
@@ -224,11 +224,11 @@
     "confirmer_supprimer": "Hichapụ mkpọsa a kpamkpam?"
   },
   "index": {
-    "titre_page": "Afromarket: Ebe ahịa Afrịka niile | AfricanS",
+    "titre_page": "AfroZMarket: Ebe ahịa Afrịka niile | AfricanS",
     "meta_description": "Mkpọsa maka ire ahịa, mgbanwe ngwa na onyinye n'Afrịka niile: ọrụ ugbo, kọmputa, ụlọ na ala na ndị ọzọ.",
     "tri_recentes": "Nke kachasị ọhụrụ",
     "sous_titre": "Zụọ, ree, gbanwee ma nyerịta onwe gị aka n'Afrịka niile",
-    "aide": "Gịnị bụ Afromarket?",
+    "aide": "Gịnị bụ AfroZMarket?",
     "rechercher": "Chọọ mkpọsa",
     "recherche_placeholder": "Ngwaahịa, ọrụ, okwu isi…",
     "annonces_mot": "mkpọsa | mkpọsa | mkpọsa",

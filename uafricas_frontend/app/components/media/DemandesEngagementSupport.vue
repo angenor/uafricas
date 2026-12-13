@@ -102,7 +102,7 @@ const refuser = async (d: PropositionMediaAPI) => {
       <li
         v-for="demande in demandes"
         :key="demande.id"
-        class="rounded-2xl border border-af-bordure bg-white p-4"
+        class="rounded-lg border border-af-bordure bg-af-surface p-4"
       >
         <div class="flex flex-wrap items-start justify-between gap-2">
           <span
@@ -172,7 +172,7 @@ const refuser = async (d: PropositionMediaAPI) => {
           <button
             type="button"
             :disabled="(motifs[demande.id] ?? '').trim().length < 10 || traitement === demande.id"
-            class="mt-2 cursor-pointer rounded-full bg-gray-800 px-4 py-1.5 text-sm font-semibold text-af-encre transition-colors hover:bg-gray-900 disabled:cursor-default disabled:opacity-50"
+            class="mt-2 cursor-pointer rounded-full bg-af-encre px-4 py-1.5 text-sm font-semibold text-af-encre transition-colors hover:bg-af-encre disabled:cursor-default disabled:opacity-50"
             @click="refuser(demande)"
           >
             {{ t('media.demandes_engagement.confirmer_refus') }}

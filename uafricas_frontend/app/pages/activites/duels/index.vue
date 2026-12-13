@@ -21,6 +21,7 @@ const occupe = ref(false)
 const erreur = ref('')
 const proposition = ref(false)
 const message = ref('')
+const victoires = computed(() => duels.value?.termines.filter(d => d.vainqueur_id === userStore.user?.id).length ?? 0)
 
 const charger = async () => {
   try {
@@ -81,25 +82,44 @@ onMounted(charger)
       <AfricansFilAriane :segments="[{ libelle: t('jeu.activites'), vers: '/activites' }, { libelle: t('jeu.bilan.mes_duels') }]" />
     </template>
 
-    <div class="flex flex-col gap-6 pb-24">
-      <header class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 class="text-[24px]/[1.3] font-bold text-af-encre">{{ t('jeu.bilan.mes_duels') }}</h1>
-          <p v-if="duels" class="mt-1 text-[14px]/[1.5] text-af-corps">
-            {{ t('jeu.mes_duels.quotas', { n: duels.quotas.comptes_aujourdhui, plafond: duels.quotas.plafond }, duels.quotas.comptes_aujourdhui) }}
-          </p>
-        </div>
-        <AfricansBouton icone="fa-solid fa-hand-fist" @click="proposition = true">{{ t('jeu.proposer_duel.titre') }}</AfricansBouton>
-      </header>
+    <template #rail>
+      <JeuRailAffrontements actuel="/activites/duels" :astuces="['Choisissez un ami et un thème : vous jouez la même série d\'épreuves.', 'Chacun joue quand il veut, dans les 48 h.', 'Le plus de bonnes réponses gagne ; à égalité, le plus rapide.']" />
+    </template>
 
-      <p v-if="message" class="rounded-[10px] border border-af-vert/40 bg-af-vert/5 px-4 py-3 text-[14px]/[1.5] text-af-encre">
+    <div class="flex flex-col gap-8 pb-24">
+      <JeuEnTeteJeu
+        :titre="t('jeu.bilan.mes_duels')"
+        accroche="Défiez un ami sur la même série d'épreuves : chacun joue quand il veut, le meilleur l'emporte."
+        :images="['/medias-jeu/culture/djembe.jpg', '/medias-jeu/culture/talking-drum.jpg']"
+        :regles="['Même série', 'Chacun son tour', '48 h pour jouer']"
+        :stats="duels ? [
+          { valeur: victoires, libelle: victoires > 1 ? 'victoires' : 'victoire' },
+          { valeur: duels.a_repondre.length + duels.a_jouer.length, libelle: 'à vous de jouer' },
+          { valeur: `${duels.quotas.comptes_aujourdhui}/${duels.quotas.plafond}`, libelle: 'comptés aujourd\'hui' },
+        ] : []"
+      >
+        <template #action>
+          <JeuBoutonJeu variante="vert" icone="fa-solid fa-hand-fist" @click="proposition = true">Défier un ami</JeuBoutonJeu>
+          <span v-if="duels && duels.quotas.comptes_aujourdhui >= duels.quotas.plafond" class="text-[12.5px] text-white/75">Plafond du jour atteint : les prochains duels seront amicaux.</span>
+        </template>
+      </JeuEnTeteJeu>
+
+      <p v-if="message" class="rounded-lg border border-af-vert/40 bg-af-vert/5 px-4 py-3 text-[14px]/[1.5] text-af-encre">
         {{ message }}
       </p>
-      <p v-if="erreur" class="rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live" role="alert">
+      <p v-if="erreur" class="rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live" role="alert">
         {{ erreur }}
       </p>
 
-      <div v-if="chargement" class="h-64 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-if="chargement" class="h-64 animate-pulse rounded-lg bg-af-bordure" />
+      <JeuEtatVide
+        v-else-if="duels && !duels.a_repondre.length && !duels.a_jouer.length && !duels.en_attente.length && !duels.termines.length"
+        humeur="accueil"
+        titre="Aucun duel pour l'instant."
+        texte="Lancez le premier : choisissez un ami et un thème, il a 48 h pour relever le défi."
+      >
+        <JeuBoutonJeu variante="vert" icone="fa-solid fa-hand-fist" @click="proposition = true">Défier un ami</JeuBoutonJeu>
+      </JeuEtatVide>
       <JeuListeDuels
         v-else-if="duels"
         :duels="duels"

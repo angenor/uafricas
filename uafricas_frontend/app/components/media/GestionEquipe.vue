@@ -178,7 +178,7 @@ const detacher = (index: number) => {
 const classeChamp = computed(() =>
   props.sombre
     ? 'w-full rounded-lg border border-white/15 bg-af-fond px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 focus:border-af-chocolat focus:outline-none'
-    : 'w-full rounded-lg border border-af-bordure bg-white px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 focus:border-af-chocolat focus:outline-none focus:ring-1 focus:ring-af-chocolat',
+    : 'w-full rounded-lg border border-af-bordure bg-af-surface px-3 py-2 text-sm text-af-encre placeholder-af-atone-2 focus:border-af-chocolat focus:outline-none focus:ring-1 focus:ring-af-chocolat',
 )
 </script>
 

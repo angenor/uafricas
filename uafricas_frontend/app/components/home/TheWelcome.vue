@@ -10,7 +10,7 @@
     />
     <!-- Voile : le titre est blanc, et la moitié basse de la photographie est
          claire. Sans lui, deux lignes sur trois deviennent illisibles. -->
-    <div class="absolute inset-0 -z-10 bg-linear-to-b from-black/30 via-black/45 to-black/70" />
+    <div class="absolute inset-0 -z-10 bg-black/50" />
 
     <div class="mx-auto flex max-w-af-conteneur flex-col items-center gap-6 px-6 text-center">
       <!-- Cette page PRÉSENTE la plateforme ; le bouton y fait entrer. Le fil
@@ -31,7 +31,7 @@
     <a
       href="#histoire"
       :aria-label="$t('accueil.bienvenue.defiler')"
-      class="absolute bottom-8 left-1/2 grid size-12 -translate-x-1/2 animate-bounce place-items-center rounded-full bg-white/80 text-af-chocolat transition hover:bg-white"
+      class="absolute bottom-8 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full bg-white/80 text-af-chocolat transition hover:bg-af-surface"
     >
       <font-awesome-icon icon="fa-solid fa-arrow-down" class="text-xl" />
     </a>

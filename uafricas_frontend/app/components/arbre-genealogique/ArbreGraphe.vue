@@ -97,11 +97,9 @@ defineExpose({ fitView, setCenter })
 @import '@vue-flow/controls/dist/style.css';
 @import '@vue-flow/minimap/dist/style.css';
 
-/* Fond organique : canopée verte en haut → terre chocolat en bas */
+/* Fond : le papier du carnet, à plat (DESIGN.md : aucun dégradé décoratif). */
 .arbre-canevas {
-  background:
-    radial-gradient(120% 80% at 50% -10%, rgba(34, 139, 34, 0.10) 0%, transparent 55%),
-    linear-gradient(180deg, #eef5e6 0%, #f7f3ea 48%, #efe2d2 100%);
+  background: var(--color-af-fond);
 }
 
 /* Le canevas Vue Flow laisse voir le décor */
@@ -111,15 +109,9 @@ defineExpose({ fitView, setCenter })
   background: transparent !important;
 }
 
-/* Texture feuillage : pastilles vertes diffuses très légères */
+/* Ancienne texture « feuillage » retirée : le décor ne porte pas de motif. */
 .arbre-feuillage {
-  background-image:
-    radial-gradient(circle at 20% 25%, rgba(34, 139, 34, 0.06) 0 14px, transparent 15px),
-    radial-gradient(circle at 78% 18%, rgba(34, 139, 34, 0.05) 0 18px, transparent 19px),
-    radial-gradient(circle at 45% 12%, rgba(34, 139, 34, 0.05) 0 10px, transparent 11px),
-    radial-gradient(circle at 88% 40%, rgba(34, 139, 34, 0.04) 0 12px, transparent 13px),
-    radial-gradient(circle at 8% 55%, rgba(34, 139, 34, 0.04) 0 16px, transparent 17px);
-  background-repeat: no-repeat;
+  background-image: none;
 }
 
 .vue-flow__handle {

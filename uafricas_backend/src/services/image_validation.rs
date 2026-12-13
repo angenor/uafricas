@@ -74,6 +74,8 @@ pub enum ErreurValidationPhoto {
     FormatNonAutorise { format_detecte: Option<String> },
     DimensionsTropGrandes { largeur: u32, hauteur: u32, max: u32 },
     DecodageImpossible,
+    /// Un panorama équirectangulaire doit être deux fois plus large que haut.
+    ProportionsPanorama { largeur: u32, hauteur: u32 },
 }
 
 impl ErreurValidationPhoto {
@@ -92,6 +94,10 @@ impl ErreurValidationPhoto {
                 largeur, hauteur, max, max
             ),
             Self::DecodageImpossible => "Photo illisible ou corrompue.".to_string(),
+            Self::ProportionsPanorama { largeur, hauteur } => format!(
+                "Un panorama doit être deux fois plus large que haut (reçu {} × {}).",
+                largeur, hauteur
+            ),
         }
     }
 }
@@ -252,6 +258,219 @@ pub fn normaliser_photo(
     };
 
     Ok((out, format_sortie, nl, nh))
+}
+
+/// Grand format et vignette d'une photo de bataille (feature 016, research R8).
+///
+/// Contrairement à `normaliser_photo`, qui garde les octets d'origine d'une
+/// image déjà petite (et donc ses métadonnées), l'image est TOUJOURS décodée
+/// puis réencodée en JPEG : aucune donnée EXIF ni coordonnée GPS ne survit.
+/// Grand format : 1 600 px de côté au plus. Vignette : 480 px de large, pour
+/// le fil (FR-027).
+pub fn photo_et_vignette(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>), ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_ENTREE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_ENTREE,
+        });
+    }
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+
+    let img = image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+
+    let encoder = |image: &image::DynamicImage, qualite: u8| -> Result<Vec<u8>, ErreurValidationPhoto> {
+        let mut out = Vec::new();
+        JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), qualite)
+            .encode_image(image)
+            .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+        Ok(out)
+    };
+
+    let (l, h) = rgb.dimensions();
+    let grand = if l > 1600 || h > 1600 {
+        rgb.resize(1600, 1600, image::imageops::FilterType::Lanczos3)
+    } else {
+        rgb.clone()
+    };
+    let vignette = if l > 480 {
+        rgb.resize(480, u32::MAX, image::imageops::FilterType::Triangle)
+    } else {
+        rgb
+    };
+
+    Ok((encoder(&grand, 82)?, encoder(&vignette, 72)?))
+}
+
+/// Entrée maximale d'un média de visite guidée (feature 023, research R6) :
+/// un panorama d'origine dépasse souvent les 15 Mo d'une photo ordinaire.
+pub const TAILLE_MAX_MEDIA_VISITE: usize = 30 * 1024 * 1024;
+
+/// Un média de visite prêt à servir : grand format, vignette, dimensions servies.
+pub struct MediaVisite {
+    pub grand: Vec<u8>,
+    pub vignette: Vec<u8>,
+    pub largeur: u32,
+    pub hauteur: u32,
+}
+
+/// Panorama équirectangulaire d'un arrêt de visite (feature 023, research R6).
+///
+/// Comme [`photo_et_vignette`], l'image est TOUJOURS décodée puis réencodée en
+/// JPEG : aucune donnée EXIF ni coordonnée GPS ne survit. Rapport 2 pour 1 à
+/// ± 2 % exigé, largeur ramenée à 4 096 px au plus (au-delà, le poids pénalise
+/// le mobile en 3G sans gain visible), vignette de 480 px.
+pub fn panorama_et_vignette(bytes: &[u8]) -> Result<MediaVisite, ErreurValidationPhoto> {
+    reencoder_media_visite(bytes, true)
+}
+
+/// Photo d'un arrêt de visite : 1 600 px de côté au plus, réencodée, vignette.
+pub fn photo_visite_et_vignette(bytes: &[u8]) -> Result<MediaVisite, ErreurValidationPhoto> {
+    reencoder_media_visite(bytes, false)
+}
+
+fn reencoder_media_visite(bytes: &[u8], panorama: bool) -> Result<MediaVisite, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+
+    if bytes.len() > TAILLE_MAX_MEDIA_VISITE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_MEDIA_VISITE,
+        });
+    }
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+
+    let img = image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let (l, h) = img.dimensions();
+    if panorama && (l as i64 - 2 * h as i64).unsigned_abs() > (l as u64) / 50 {
+        return Err(ErreurValidationPhoto::ProportionsPanorama { largeur: l, hauteur: h });
+    }
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+
+    let grand = if panorama {
+        if l > 4096 { rgb.resize(4096, u32::MAX, image::imageops::FilterType::Lanczos3) } else { rgb.clone() }
+    } else if l > 1600 || h > 1600 {
+        rgb.resize(1600, 1600, image::imageops::FilterType::Lanczos3)
+    } else {
+        rgb.clone()
+    };
+    let vignette = if l > 480 {
+        rgb.resize(480, u32::MAX, image::imageops::FilterType::Triangle)
+    } else {
+        rgb
+    };
+
+    let encoder = |image: &image::DynamicImage, qualite: u8| -> Result<Vec<u8>, ErreurValidationPhoto> {
+        let mut out = Vec::new();
+        JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), qualite)
+            .encode_image(image)
+            .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+        Ok(out)
+    };
+    let (largeur, hauteur) = grand.dimensions();
+    Ok(MediaVisite {
+        grand: encoder(&grand, if panorama { 85 } else { 82 })?,
+        vignette: encoder(&vignette, 72)?,
+        largeur,
+        hauteur,
+    })
+}
+
+// ─── Contes du terroir (feature 027, research R6) ───────────────────────────
+
+/// Entrée maximale d'une couche de décor, d'une silhouette ou d'une couverture.
+pub const TAILLE_MAX_MEDIA_CONTE: usize = 15 * 1024 * 1024;
+
+/// Un média de conte prêt à servir.
+pub struct MediaConte {
+    pub octets: Vec<u8>,
+    /// `jpg` ou `webp`.
+    pub extension: &'static str,
+    pub largeur: u32,
+    pub hauteur: u32,
+}
+
+fn decoder_media_conte(bytes: &[u8]) -> Result<image::DynamicImage, ErreurValidationPhoto> {
+    if bytes.len() > TAILLE_MAX_MEDIA_CONTE {
+        return Err(ErreurValidationPhoto::TailleTropGrande {
+            taille_octets: bytes.len(),
+            max_octets: TAILLE_MAX_MEDIA_CONTE,
+        });
+    }
+    // Un SVG peut porter du script : il n'est pas une image reconnue ici, donc refusé.
+    match image::guess_format(bytes) {
+        Ok(image::ImageFormat::Jpeg | image::ImageFormat::Png | image::ImageFormat::WebP) => {}
+        Ok(autre) => {
+            return Err(ErreurValidationPhoto::FormatNonAutorise {
+                format_detecte: Some(format!("{:?}", autre).to_lowercase()),
+            });
+        }
+        Err(_) => return Err(ErreurValidationPhoto::FormatNonAutorise { format_detecte: None }),
+    }
+    image::load_from_memory(bytes).map_err(|_| ErreurValidationPhoto::DecodageImpossible)
+}
+
+/// Fond d'une scène : opaque, JPEG qualité 80, 2 400 px de large au plus.
+/// Toujours réencodé : aucune métadonnée ne survit.
+pub fn fond_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    use image::codecs::jpeg::JpegEncoder;
+    let img = decoder_media_conte(bytes)?;
+    let (l, _) = img.dimensions();
+    let rgb = image::DynamicImage::ImageRgb8(img.to_rgb8());
+    let grand = if l > 2400 { rgb.resize(2400, u32::MAX, image::imageops::FilterType::Lanczos3) } else { rgb };
+    let mut out = Vec::new();
+    JpegEncoder::new_with_quality(&mut Cursor::new(&mut out), 80)
+        .encode_image(&grand)
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    let (largeur, hauteur) = grand.dimensions();
+    Ok(MediaConte { octets: out, extension: "jpg", largeur, hauteur })
+}
+
+fn webp_sans_perte(img: image::DynamicImage) -> Result<MediaConte, ErreurValidationPhoto> {
+    use image::codecs::webp::WebPEncoder;
+    let rgba = img.to_rgba8();
+    let (largeur, hauteur) = rgba.dimensions();
+    let mut out = Vec::new();
+    WebPEncoder::new_lossless(&mut out)
+        .encode(rgba.as_raw(), largeur, hauteur, image::ExtendedColorType::Rgba8)
+        .map_err(|_| ErreurValidationPhoto::DecodageImpossible)?;
+    Ok(MediaConte { octets: out, extension: "webp", largeur, hauteur })
+}
+
+/// Plan médian ou avant-plan : transparence gardée, WebP SANS PERTE (les
+/// aplats du théâtre d'ombres s'y compressent très bien), 2 400 px de large au plus.
+pub fn couche_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    let img = decoder_media_conte(bytes)?;
+    let (l, _) = img.dimensions();
+    let img = if l > 2400 { img.resize(2400, u32::MAX, image::imageops::FilterType::Lanczos3) } else { img };
+    webp_sans_perte(img)
+}
+
+/// Silhouette d'un personnage : transparence gardée, WebP sans perte,
+/// 600 px de haut au plus.
+pub fn silhouette_conte(bytes: &[u8]) -> Result<MediaConte, ErreurValidationPhoto> {
+    let img = decoder_media_conte(bytes)?;
+    let (_, h) = img.dimensions();
+    let img = if h > 600 { img.resize(u32::MAX, 600, image::imageops::FilterType::Lanczos3) } else { img };
+    webp_sans_perte(img)
 }
 
 #[cfg(test)]

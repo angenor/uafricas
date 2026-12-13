@@ -137,7 +137,7 @@ const ecouterEmission = (emission: ProgrammeRadio) => {
       <div class="flex flex-col gap-6">
 
         <header class="flex flex-col sm:flex-row gap-6 items-start mb-8">
-          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-af-fond shrink-0">
+          <div class="w-24 h-24 rounded-lg overflow-hidden bg-af-fond shrink-0">
             <img v-if="station.cover" :src="station.cover" :alt="station.name" class="w-full h-full object-cover">
             <span v-else class="w-full h-full flex items-center justify-center">
               <font-awesome-icon :icon="['fas', 'radio']" class="text-2xl text-af-atone-2" />

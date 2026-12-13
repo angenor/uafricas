@@ -226,7 +226,7 @@ const dateLisible = (iso: string) => {
 
     <div
       v-else-if="grilleVide"
-      class="rounded-xl border border-af-bordure bg-af-fond px-6 py-12 text-center"
+      class="rounded-lg border border-af-bordure bg-af-fond px-6 py-12 text-center"
     >
       <font-awesome-icon :icon="['fas', 'calendar']" class="text-3xl text-af-atone-2 mb-3" />
       <p class="text-af-corps">{{ t('media.grille.vide') }}</p>
@@ -246,7 +246,7 @@ const dateLisible = (iso: string) => {
       <div
         v-for="colonne in colonnes"
         :key="colonne.jour"
-        class="rounded-xl border border-af-bordure bg-af-fond p-3 min-w-0"
+        class="rounded-lg border border-af-bordure bg-af-fond p-3 min-w-0"
       >
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold uppercase tracking-wide text-af-corps">
@@ -343,7 +343,7 @@ const dateLisible = (iso: string) => {
       class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-0 sm:p-4"
       @click.self="fermerPanneau"
     >
-      <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-af-bordure bg-af-fond p-6">
+      <div class="w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-lg sm:rounded-lg border border-af-bordure bg-af-fond p-6">
         <div class="flex items-start justify-between gap-4 mb-5">
           <h3 class="text-lg font-bold text-af-encre">
             {{ creneauEdite ? t('media.grille.modifier_titre') : t('media.grille.nouveau_titre') }}

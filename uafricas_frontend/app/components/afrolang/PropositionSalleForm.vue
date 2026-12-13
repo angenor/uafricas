@@ -82,7 +82,7 @@
       <input
         v-model="rechercheTerritoire"
         type="text"
-        class="h-11 w-full rounded-md border border-af-bordure bg-white px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
+        class="h-11 w-full rounded-md border border-af-bordure bg-af-surface px-4 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:border-af-chocolat focus:outline-none"
         :placeholder="$t('afrolang.proposition_form.territoire_recherche')"
       >
 

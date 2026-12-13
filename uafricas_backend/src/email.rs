@@ -49,7 +49,7 @@ pub async fn envoyer_email_verification(
 }
 
 /// Helper interne : construire le transport SMTP et envoyer un message HTML
-async fn envoyer_html(
+pub async fn envoyer_html(
     config: &SmtpConfig,
     destinataire_email: &str,
     sujet: &str,

@@ -15,7 +15,7 @@
         <div :key="type || 'defaut'" class="mt-3">
           <span
             v-if="contenu.badge"
-            class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs md:text-sm font-medium text-white backdrop-blur-sm"
+            class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs md:text-sm font-medium text-white"
           >
             <font-awesome-icon :icon="['fas', contenu.icon]" />
             {{ t(contenu.badge) }}

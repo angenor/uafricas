@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Le griot vous encourage">
+  <title>Le griot vous encourage</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <!-- Boubou -->
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#A54A1C"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#E9A23B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#E9A23B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 112 Q34 130 44 142" stroke="#A54A1C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="45" cy="143" r="6" fill="#8B5A3C"/>
+  <path d="M116 110 Q130 92 106 52" stroke="#A54A1C" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="104" cy="50" r="7" fill="#8B5A3C"/>
+  <!-- Tête -->
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#6E4429"/>
+  <circle cx="80" cy="62" r="24" fill="#8B5A3C"/>
+  <circle cx="57" cy="64" r="5" fill="#6E4429"/>
+  <circle cx="103" cy="64" r="5" fill="#6E4429"/>
+  <!-- Bonnet -->
+  <path d="M56 52 Q58 30 80 30 Q102 30 104 52 Z" fill="#228B22"/>
+  <path d="M57 48 h46" stroke="#E9A23B" stroke-width="3"/>
+  <!-- Visage -->
+  <path d="M65 54 q6 3 12 -1 M83 53 q6 4 12 1" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <ellipse cx="80" cy="75" rx="4" ry="5" fill="#2B1A10"/>
+  
+</svg>

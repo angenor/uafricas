@@ -15,6 +15,7 @@ pub const PROFIL_COLONNES: &str =
     "id, nom, prenom, email, mot_de_passe_hash, slug, photo_url,
      telephone, genre::text AS genre, date_naissance, fonction,
      localite, ville, biographie, langue_preferee,
+     pays_origine_id, pays_residence_id, lien_afrique, pays_naissance_id,
      etat::text AS etat, email_verifie, est_trouvable, derniere_connexion,
      created_at, updated_at, deleted_at";
 
@@ -55,6 +56,10 @@ pub struct ProfilUtilisateur {
     pub ville: Option<String>,
     pub biographie: Option<String>,
     pub langue_preferee: String,
+    pub pays_origine_id: Option<Uuid>,
+    pub pays_residence_id: Option<Uuid>,
+    pub lien_afrique: Option<String>,
+    pub pays_naissance_id: Option<Uuid>,
     pub etat: String,
     pub email_verifie: bool,
     pub est_trouvable: bool,
@@ -103,7 +108,15 @@ pub struct ModifierProfilRequest {
     pub biographie: Option<String>,
     pub langue_preferee: Option<String>,
     pub pays_residence_id: Option<Uuid>,
+    pub pays_origine_id: Option<Uuid>,
+    /// Lien avec l'Afrique : voir `LIENS_AFRIQUE`. Envoyé avec `pays_naissance_id`
+    /// quand il vaut `afrodescendant`.
+    pub lien_afrique: Option<String>,
+    pub pays_naissance_id: Option<Uuid>,
 }
+
+/// Valeurs admises pour `iam.utilisateur.lien_afrique` (CHECK de la migration 55).
+pub const LIENS_AFRIQUE: [&str; 4] = ["resident_afrique", "diaspora", "afrodescendant", "ami_afrique"];
 
 /// Corps de la requete POST /api/auth/changer-mot-de-passe
 #[derive(Debug, Deserialize)]
@@ -154,6 +167,11 @@ pub struct ProfilResponse {
     pub ville: Option<String>,
     pub biographie: Option<String>,
     pub langue_preferee: String,
+    pub pays_origine_id: Option<Uuid>,
+    pub pays_residence_id: Option<Uuid>,
+    /// `resident_afrique`, `diaspora`, `afrodescendant`, `ami_afrique` ; None = non renseigné
+    pub lien_afrique: Option<String>,
+    pub pays_naissance_id: Option<Uuid>,
     pub etat: String,
     pub email_verifie: bool,
     pub est_trouvable: bool,
@@ -197,6 +215,10 @@ impl ProfilUtilisateur {
             ville: self.ville.clone(),
             biographie: self.biographie.clone(),
             langue_preferee: self.langue_preferee.clone(),
+            pays_origine_id: self.pays_origine_id,
+            pays_residence_id: self.pays_residence_id,
+            lien_afrique: self.lien_afrique.clone(),
+            pays_naissance_id: self.pays_naissance_id,
             etat: self.etat.clone(),
             email_verifie: self.email_verifie,
             est_trouvable: self.est_trouvable,

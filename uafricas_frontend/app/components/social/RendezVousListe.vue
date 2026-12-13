@@ -49,7 +49,7 @@ const onMessagerie = (rdv: RendezVousAPI) => demanderOuverture(rdv.autre)
 <template>
   <div class="flex flex-col min-h-0">
     <!-- Filtres -->
-    <div class="flex shrink-0 border-b border-gray-100 overflow-x-auto">
+    <div class="flex shrink-0 border-b border-af-bordure overflow-x-auto">
       <button
         v-for="o in onglets"
         :key="o.id"
@@ -57,7 +57,7 @@ const onMessagerie = (rdv: RendezVousAPI) => demanderOuverture(rdv.autre)
         class="flex-1 min-w-max px-3 py-2.5 text-xs font-semibold transition whitespace-nowrap"
         :class="filtreCourant === o.id
           ? 'text-custom-chocolat border-b-2 border-custom-chocolat'
-          : 'text-gray-400 hover:text-gray-600'"
+          : 'text-af-atone hover:text-af-corps'"
         @click="changerFiltre(o.id)"
       >
         {{ o.label }}
@@ -65,22 +65,22 @@ const onMessagerie = (rdv: RendezVousAPI) => demanderOuverture(rdv.autre)
     </div>
 
     <!-- Erreur transitoire -->
-    <p v-if="messageErreur" class="m-3 text-xs text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2">
+    <p v-if="messageErreur" class="m-3 text-xs text-af-faux bg-af-faux/10 border border-af-faux/30 rounded-lg px-3 py-2">
       {{ messageErreur }}
     </p>
 
     <!-- Contenu -->
     <div class="flex-1 min-h-0 overflow-y-auto p-3 space-y-3">
-      <div v-if="chargement" class="flex justify-center py-10 text-gray-400">
+      <div v-if="chargement" class="flex justify-center py-10 text-af-atone">
         <font-awesome-icon icon="fa-solid fa-spinner" spin class="text-2xl" />
       </div>
 
       <div v-else-if="rendezVous.length === 0" class="flex flex-col items-center justify-center text-center py-10 px-6">
-        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-          <font-awesome-icon icon="fa-solid fa-video" class="text-2xl text-gray-400" />
+        <div class="w-16 h-16 bg-af-fond rounded-full flex items-center justify-center mb-4">
+          <font-awesome-icon icon="fa-solid fa-video" class="text-2xl text-af-atone" />
         </div>
-        <p class="text-sm font-semibold text-gray-700 mb-1">{{ t('social.rdv.aucun') }}</p>
-        <p class="text-xs text-gray-400">{{ t('social.rdv.aucun_aide') }}</p>
+        <p class="text-sm font-semibold text-af-corps mb-1">{{ t('social.rdv.aucun') }}</p>
+        <p class="text-xs text-af-atone">{{ t('social.rdv.aucun_aide') }}</p>
       </div>
 
       <template v-else>

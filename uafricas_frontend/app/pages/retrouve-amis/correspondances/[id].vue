@@ -131,14 +131,14 @@ onMounted(() => {
 
       <!-- Chargement -->
       <div v-if="chargement && !correspondance" class="flex flex-col items-center justify-center py-24">
-        <div class="w-12 h-12 border-4 border-af-chocolat/20 border-t-amber-700 rounded-full animate-spin mb-4" />
+        <div class="w-12 h-12 border-4 border-af-chocolat/20 border-t-af-or rounded-full animate-spin mb-4" />
         <p class="text-af-atone text-sm">{{ t('amis.correspondance_page.chargement') }}</p>
       </div>
 
       <!-- Non trouvee -->
       <div
         v-else-if="erreurPage === 'not_found'"
-        class="text-center py-24 bg-white rounded-2xl border border-af-bordure"
+        class="text-center py-24 bg-af-surface rounded-lg border border-af-bordure"
       >
         <font-awesome-icon :icon="['fas', 'circle-question']" class="text-5xl text-af-atone-2 mb-4" />
         <p class="text-af-corps text-lg mb-2">{{ t('amis.erreurs.correspondance_non_trouvee') }}</p>

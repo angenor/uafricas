@@ -45,9 +45,9 @@ const enCours = ref(false)
 
 const classeBouton = computed(() => {
   if (props.variante === 'detail') {
-    return 'px-4 py-2.5 rounded-lg border border-af-bordure bg-white hover:bg-af-fond'
+    return 'px-4 py-2.5 rounded-lg border border-af-bordure bg-af-surface hover:bg-af-fond'
   }
-  return 'w-9 h-9 rounded-full bg-white/90 shadow-sm hover:bg-white'
+  return 'w-9 h-9 rounded-full bg-white/90 shadow-sm hover:bg-af-surface'
 })
 
 const basculer = async () => {

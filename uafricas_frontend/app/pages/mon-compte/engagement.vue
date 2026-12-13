@@ -49,10 +49,17 @@ onMounted(async () => {
   }
 })
 
-/** Aucun mouvement : on montre le barème plutôt qu'un écran vide (FR-015). */
+/**
+ * Aucun point gagné. Se lit sur le TOTAL et non sur le nombre de catégories :
+ * une partie de jeu écrit une ligne à 0 point, qui faisait apparaître une
+ * catégorie « Activités » vide et masquait le barème d'un membre sans point.
+ */
 const aucunPoint = computed(
-  () => !chargement.value && (ventilation.value?.categories.length ?? 0) === 0,
+  () => !chargement.value && (ventilation.value?.total_gagne ?? 0) === 0,
 )
+
+/** Au moins un mouvement, même à 0 point : la ventilation et l'historique ont un sens. */
+const aDesMouvements = computed(() => (ventilation.value?.categories.length ?? 0) > 0)
 
 /** Le barème regroupé par catégorie, pour l'état vide pédagogique. */
 const baremeParCategorie = computed(() => {
@@ -92,12 +99,12 @@ const baremeParCategorie = computed(() => {
       </header>
 
       <div v-if="chargement" class="flex flex-col gap-6">
-        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 2" :key="n" class="h-40 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <p
         v-else-if="erreur"
-        class="flex items-center gap-2 rounded-[10px] border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
+        class="flex items-center gap-2 rounded-lg border border-af-live/30 bg-af-live/5 px-4 py-3 text-[14px]/[1.4] text-af-live"
       >
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreur }}
@@ -106,9 +113,18 @@ const baremeParCategorie = computed(() => {
       <div v-else class="flex flex-col gap-8">
         <EngagementResumeEngagement :compte="compte" />
 
-        <!-- État vide pédagogique : le barème vient de l'API, jamais du code front -->
-        <section v-if="aucunPoint" class="space-y-4">
-          <div class="rounded-[10px] border border-af-bordure bg-white p-8 text-center">
+        <template v-if="aDesMouvements">
+          <EngagementVentilationCategories :ventilation="ventilation" />
+        </template>
+
+        <EngagementMesBadges />
+
+        <!--
+          Le barème reste visible en permanence : savoir comment gagner des points
+          ne sert pas qu'au premier jour. Il vient de l'API, jamais du code front.
+        -->
+        <section class="space-y-4">
+          <div v-if="aucunPoint" class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
             <font-awesome-icon icon="fa-solid fa-seedling" class="text-4xl text-af-vert" />
             <h2 class="mt-4 text-[17px]/[1.4] font-bold text-af-encre">
               {{ t('engagement.page.vide_titre') }}
@@ -117,12 +133,15 @@ const baremeParCategorie = computed(() => {
               {{ t('engagement.page.vide_detail') }}
             </p>
           </div>
+          <h2 v-else class="text-[17px]/[1.4] font-bold text-af-encre">
+            Comment gagner des points
+          </h2>
 
           <ul v-if="baremeParCategorie.length > 0" class="grid gap-3 sm:grid-cols-2">
             <li
               v-for="groupe in baremeParCategorie"
               :key="groupe.libelle"
-              class="rounded-[10px] border border-af-bordure bg-white p-4"
+              class="rounded-lg border border-af-bordure bg-af-surface p-4"
             >
               <p class="flex items-center gap-2 text-[14px]/[1.4] font-bold text-af-encre">
                 <font-awesome-icon :icon="`fa-solid fa-${groupe.icone || 'circle-nodes'}`" class="text-af-chocolat" />
@@ -147,11 +166,7 @@ const baremeParCategorie = computed(() => {
           </ul>
         </section>
 
-        <template v-else>
-          <EngagementVentilationCategories :ventilation="ventilation" />
-          <EngagementMesBadges />
-          <EngagementHistoriquePoints :categories="ventilation?.categories ?? []" />
-        </template>
+        <EngagementHistoriquePoints v-if="aDesMouvements" :categories="ventilation?.categories ?? []" />
 
         <!--
           Cagnotte et cadeaux reçus (feature 008). Placés ici plutôt que sur une

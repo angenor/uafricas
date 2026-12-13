@@ -45,10 +45,10 @@ const handleArchiver = () => {
 </script>
 
 <template>
-  <div class="relative bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md transition-all">
+  <div class="relative bg-af-surface rounded-lg border border-af-bordure p-4 hover:shadow-md transition-all">
     <!-- Bandeau supérieur : badges -->
     <div class="flex items-start justify-between gap-2 mb-2">
-      <h5 class="font-medium text-gray-800 text-sm line-clamp-1 flex-1">
+      <h5 class="font-medium text-af-encre text-sm line-clamp-1 flex-1">
         {{ sallePrivee.titre }}
       </h5>
 
@@ -56,14 +56,14 @@ const handleArchiver = () => {
         <!-- En direct -->
         <span
           v-if="sallePrivee.session_en_cours"
-          class="inline-flex items-center gap-1 text-[11px] text-red-600 font-medium"
+          class="inline-flex items-center gap-1 text-[11px] text-af-faux font-medium"
         >
-          <span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
+          <span class="w-1.5 h-1.5 bg-af-faux rounded-full animate-pulse" />
           {{ $t('commun.etats.en_direct') }}
         </span>
 
         <!-- Cadenas -->
-        <span class="text-amber-500" :title="$t('afrolang.salle_privee_carte.protegee')">
+        <span class="text-af-chocolat" :title="$t('afrolang.salle_privee_carte.protegee')">
           <font-awesome-icon :icon="['fas', 'lock']" class="w-3 h-3" />
         </span>
 
@@ -71,7 +71,7 @@ const handleArchiver = () => {
         <template v-if="sallePrivee.est_auteur">
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded"
+            class="p-1 text-af-atone hover:text-af-corps hover:bg-af-fond rounded"
             :aria-label="$t('afrolang.salle_privee_carte.modifier_code')"
             :title="$t('afrolang.salle_privee_carte.modifier_code')"
             @click="handleModifierCode"
@@ -80,7 +80,7 @@ const handleArchiver = () => {
           </button>
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+            class="p-1 text-af-atone hover:text-af-faux hover:bg-af-faux/10 rounded"
             :aria-label="$t('afrolang.salle_privee_carte.supprimer')"
             :title="$t('afrolang.salle_privee_carte.supprimer')"
             @click="handleArchiver"
@@ -94,13 +94,13 @@ const handleArchiver = () => {
     <!-- Description -->
     <p
       v-if="sallePrivee.description"
-      class="text-xs text-gray-500 line-clamp-2 mb-3"
+      class="text-xs text-af-atone line-clamp-2 mb-3"
     >
       {{ sallePrivee.description }}
     </p>
 
     <!-- Auteur -->
-    <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+    <div class="flex items-center gap-2 text-xs text-af-atone mb-3">
       <div class="w-5 h-5 rounded-full bg-custom-chocolat/10 text-custom-chocolat flex items-center justify-center text-[10px] font-semibold">
         {{ initiales }}
       </div>
@@ -116,7 +116,7 @@ const handleArchiver = () => {
       class="w-full px-3 py-2 text-xs rounded-lg font-semibold transition-all flex items-center justify-center gap-1.5 disabled:opacity-60 disabled:cursor-wait"
       :class="sallePrivee.est_auteur
         ? 'bg-custom-chocolat text-white hover:bg-custom-chocolat/90'
-        : 'bg-amber-500 text-white hover:bg-amber-600'"
+        : 'bg-af-or text-white hover:bg-af-chocolat'"
       @click="handleAction"
     >
       <font-awesome-icon

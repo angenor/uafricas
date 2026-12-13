@@ -10,7 +10,7 @@ definePageMeta({ layout: 'admin', middleware: ['admin'] })
   <div>
     <AdminPageHeader
       titre="Participations aux concours"
-      sous-titre="Chaque photo est relue avant d'être publiée ; un refus exige un motif, que le membre reçoit"
+      sous-titre="Chaque photo ou vidéo est relue avant d'être publiée ; un refus exige un motif, que le membre reçoit"
     />
     <AdminJeuModerationParticipations />
   </div>

@@ -1,5 +1,5 @@
 <template>
-  <!-- Annonce Afromarket dans le fil. La carte de la vitrine
+  <!-- Annonce AfroZMarket dans le fil. La carte de la vitrine
        (`MarcheAnnonceCard`) est un `NuxtLink` qui enveloppe tout : elle ne
        peut pas porter la barre d'interactions du fil, dont les boutons
        seraient des liens imbriqués. D'où cette carte-ci, sur la coque

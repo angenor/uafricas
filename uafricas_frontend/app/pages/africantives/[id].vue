@@ -60,7 +60,7 @@
     <template v-else>
       <!-- Contenu principal -->
       <div class="flex flex-col gap-6">
-        <div class="bg-white rounded-[10px] border border-af-bordure overflow-hidden">
+        <div class="bg-af-surface rounded-lg border border-af-bordure overflow-hidden">
           <!-- Header -->
           <div class="p-6 md:p-8 border-b border-af-bordure">
             <!-- Breadcrumb -->
@@ -87,11 +87,12 @@
             <h1 class="text-2xl md:text-3xl font-bold text-af-encre">
               {{ initiative.titre }}
             </h1>
+            <CommonBoutonPartager class="mt-3" :texte="`${initiative.titre}, une initiative à suivre sur AfricanS`" />
           </div>
 
           <!-- Image -->
           <div v-if="initiative.image_couverture_url" class="p-6 md:p-8 border-b border-af-bordure">
-            <div class="rounded-[10px] overflow-hidden border border-af-bordure">
+            <div class="rounded-lg overflow-hidden border border-af-bordure">
               <img
                 :src="initiative.image_couverture_url"
                 :alt="initiative.titre"
@@ -187,7 +188,7 @@
               <div
                 v-for="(contact, idx) in contacts"
                 :key="idx"
-                class="bg-af-fond rounded-xl p-4 space-y-2"
+                class="bg-af-fond rounded-lg p-4 space-y-2"
               >
                 <p class="text-sm font-medium text-af-atone">{{ t('africantives.detail.contact_n', { n: idx + 1 }) }}</p>
                 <a
@@ -223,7 +224,7 @@
               <button
                 @click="contacterPorteur"
                 :disabled="contactEnvoye"
-                class="w-full py-4 font-semibold rounded-xl transition-all flex items-center justify-center gap-3"
+                class="w-full py-4 font-semibold rounded-lg transition-all flex items-center justify-center gap-3"
                 :class="contactEnvoye
                   ? 'bg-af-fond text-af-atone cursor-not-allowed'
                   : 'bg-af-degrade text-white transition hover:opacity-90'"
@@ -238,7 +239,7 @@
 
             <div
               v-else
-              class="bg-af-chocolat/5 border border-af-chocolat/20 rounded-xl p-6 text-center"
+              class="bg-af-chocolat/5 border border-af-chocolat/20 rounded-lg p-6 text-center"
             >
               <font-awesome-icon
                 :icon="['fas', 'lock']"
@@ -249,7 +250,7 @@
               </p>
               <NuxtLink
                 to="/login"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-af-chocolat text-white font-medium rounded-xl hover:bg-af-chocolat/90 transition-colors"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-af-chocolat text-white font-medium rounded-lg hover:bg-af-chocolat/90 transition-colors"
               >
                 <font-awesome-icon :icon="['fas', 'right-to-bracket']" class="w-4 h-4" />
                 {{ t('commun.actions.se_connecter') }}
@@ -328,6 +329,11 @@ const contacterPorteur = () => {
 }
 
 // Lifecycle
+// Aperçu sur les réseaux : chargé au rendu serveur, seul HTML que lisent leurs
+// robots (le contenu de la page, lui, se charge dans le navigateur).
+const { data: apercu } = await useAsyncData(`apercu-africantive-${route.params.id}`, () => obtenirAfricantive(route.params.id as string))
+useApercuSocial(() => apercu.value && { titre: apercu.value.titre, description: apercu.value.description, image: apercu.value.image_couverture_url })
+
 onMounted(async () => {
   const id = route.params.id as string
   const resultat = await obtenirAfricantive(id)

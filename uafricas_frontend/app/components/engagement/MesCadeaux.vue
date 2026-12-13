@@ -70,12 +70,12 @@ const formaterDate = (iso: string) =>
 <template>
   <section class="space-y-3">
     <header class="flex flex-wrap items-center justify-between gap-3">
-      <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.mes_cadeaux.titre') }}</h2>
-      <div class="inline-flex rounded-lg border border-gray-200 p-0.5 text-xs">
+      <h2 class="font-oswald text-xl font-bold text-af-encre">{{ t('engagement.mes_cadeaux.titre') }}</h2>
+      <div class="inline-flex rounded-lg border border-af-bordure p-0.5 text-xs">
         <button
           type="button"
           class="cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors"
-          :class="sens === 'recus' ? 'bg-custom-green text-white' : 'text-gray-600 hover:bg-gray-100'"
+          :class="sens === 'recus' ? 'bg-custom-green text-white' : 'text-af-corps hover:bg-af-fond'"
           @click="changerSens('recus')"
         >
           {{ t('engagement.mes_cadeaux.recus') }}
@@ -83,7 +83,7 @@ const formaterDate = (iso: string) =>
         <button
           type="button"
           class="cursor-pointer rounded-md px-3 py-1.5 font-medium transition-colors"
-          :class="sens === 'offerts' ? 'bg-custom-green text-white' : 'text-gray-600 hover:bg-gray-100'"
+          :class="sens === 'offerts' ? 'bg-custom-green text-white' : 'text-af-corps hover:bg-af-fond'"
           @click="changerSens('offerts')"
         >
           {{ t('engagement.mes_cadeaux.offerts') }}
@@ -91,19 +91,19 @@ const formaterDate = (iso: string) =>
       </div>
     </header>
 
-    <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-      <p v-if="chargement" class="px-5 py-8 text-center text-sm text-gray-400">
+    <div class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
+      <p v-if="chargement" class="px-5 py-8 text-center text-sm text-af-atone">
         <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" />
         {{ t('commun.etats.chargement') }}
       </p>
 
-      <p v-else-if="cadeaux.length === 0" class="px-5 py-8 text-center text-sm text-gray-400">
+      <p v-else-if="cadeaux.length === 0" class="px-5 py-8 text-center text-sm text-af-atone">
         {{ sens === 'recus'
           ? t('engagement.mes_cadeaux.aucun_recu')
           : t('engagement.mes_cadeaux.aucun_offert') }}
       </p>
 
-      <ul v-else class="divide-y divide-gray-50">
+      <ul v-else class="divide-y divide-af-bordure">
         <li
           v-for="c in cadeaux"
           :key="c.id"
@@ -115,12 +115,12 @@ const formaterDate = (iso: string) =>
               class="mt-0.5 shrink-0 text-lg text-custom-chocolat"
             />
             <div class="min-w-0">
-              <p class="truncate text-sm font-medium text-gray-800">
+              <p class="truncate text-sm font-medium text-af-encre">
                 {{ c.cadeau.libelle }}
                 <i18n-t scope="global"
                   :keypath="sens === 'recus' ? 'engagement.mes_cadeaux.de' : 'engagement.mes_cadeaux.a'"
                   tag="span"
-                  class="font-normal text-gray-500"
+                  class="font-normal text-af-atone"
                 >
                   <template #nom>
                     <NuxtLink
@@ -131,23 +131,23 @@ const formaterDate = (iso: string) =>
                 </i18n-t>
               </p>
               <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                <span class="text-gray-400">{{ formaterDate(c.created_at) }}</span>
-                <span class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-600">
+                <span class="text-af-atone">{{ formaterDate(c.created_at) }}</span>
+                <span class="rounded-full bg-af-fond px-2 py-0.5 text-af-corps">
                   {{ c.titre_cible || (LIBELLE_FAMILLE[c.type_objet] ? t(LIBELLE_FAMILLE[c.type_objet]!) : c.type_objet) }}
                 </span>
                 <span
                   v-if="c.mode === 'points'"
-                  class="rounded-full bg-sky-50 px-2 py-0.5 text-sky-700"
+                  class="rounded-full bg-af-indigo/10 px-2 py-0.5 text-af-indigo"
                 >{{ t('engagement.mes_cadeaux.en_points') }}</span>
                 <!-- Le membre doit pouvoir distinguer, ligne à ligne, ce que la
                      purge de fin de phase de test lui retirera. -->
                 <span
                   v-if="c.simule"
-                  class="rounded-full bg-amber-50 px-2 py-0.5 text-amber-700"
+                  class="rounded-full bg-af-or/15 px-2 py-0.5 text-af-chocolat"
                   :title="t('engagement.mes_cadeaux.simule_titre')"
                 >{{ t('engagement.mes_cadeaux.simule') }}</span>
               </div>
-              <em v-if="c.message" class="mt-1 block truncate text-xs text-gray-500">
+              <em v-if="c.message" class="mt-1 block truncate text-xs text-af-atone">
                 « {{ c.message }} »
               </em>
             </div>
@@ -157,7 +157,7 @@ const formaterDate = (iso: string) =>
             <span class="font-oswald text-base font-bold text-custom-green">+{{ formaterNombre(c.points) }}</span>
             <span
               v-if="c.montant !== null"
-              class="block text-[11px] text-gray-400"
+              class="block text-[11px] text-af-atone"
             >{{ formaterMontant(c.montant, undefined, localeIntl) }}</span>
           </div>
         </li>
@@ -165,22 +165,22 @@ const formaterDate = (iso: string) =>
 
       <div
         v-if="total > TAILLE"
-        class="flex items-center justify-between border-t border-gray-100 px-5 py-3"
+        class="flex items-center justify-between border-t border-af-bordure px-5 py-3"
       >
         <button
           type="button"
-          class="cursor-pointer text-sm text-gray-500 transition hover:text-gray-900 disabled:opacity-40"
+          class="cursor-pointer text-sm text-af-atone transition hover:text-af-encre disabled:opacity-40"
           :disabled="page <= 1"
           @click="charger(page - 1)"
         >
           <font-awesome-icon icon="fa-solid fa-chevron-left" /> {{ t('commun.actions.precedent') }}
         </button>
-        <span class="text-xs text-gray-400">
+        <span class="text-xs text-af-atone">
           {{ t('commun.compteurs.page_sur', { page, total: Math.max(1, Math.ceil(total / TAILLE)) }) }}
         </span>
         <button
           type="button"
-          class="cursor-pointer text-sm text-gray-500 transition hover:text-gray-900 disabled:opacity-40"
+          class="cursor-pointer text-sm text-af-atone transition hover:text-af-encre disabled:opacity-40"
           :disabled="page >= Math.ceil(total / TAILLE)"
           @click="charger(page + 1)"
         >

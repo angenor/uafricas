@@ -34,24 +34,24 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
 
 <template>
   <section class="space-y-6">
-    <h2 class="font-oswald text-xl font-bold text-gray-900">{{ t('engagement.badges.titre') }}</h2>
+    <h2 class="font-oswald text-xl font-bold text-af-encre">{{ t('engagement.badges.titre') }}</h2>
 
-    <p v-if="chargement" class="py-8 text-center text-sm text-gray-400">
+    <p v-if="chargement" class="py-8 text-center text-sm text-af-atone">
       <font-awesome-icon icon="fa-solid fa-spinner" class="animate-spin" /> {{ t('commun.etats.chargement') }}
     </p>
 
     <template v-else-if="badges">
       <!-- Obtenus -->
       <div class="space-y-3">
-        <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-700">
+        <h3 class="flex items-center gap-2 text-sm font-semibold text-af-corps">
           <font-awesome-icon icon="fa-solid fa-trophy" class="text-custom-chocolat" />
           {{ t('engagement.badges.obtenus') }}
-          <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-normal text-gray-600">
+          <span class="rounded-full bg-af-fond px-2 py-0.5 text-xs font-normal text-af-corps">
             {{ badges.obtenus.length }}
           </span>
         </h3>
 
-        <p v-if="badges.obtenus.length === 0" class="text-sm text-gray-400">
+        <p v-if="badges.obtenus.length === 0" class="text-sm text-af-atone">
           {{ t('engagement.badges.aucun') }}
         </p>
 
@@ -67,7 +67,7 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
             >
               <span
                 v-if="b.origine === 'manuel'"
-                class="mt-1 inline-block rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium text-gray-500"
+                class="mt-1 inline-block rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium text-af-atone"
               >
                 {{ t('engagement.badges.distinction_manuelle') }}
               </span>
@@ -78,10 +78,10 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
 
       <!-- À débloquer -->
       <div v-if="badges.a_debloquer.length > 0" class="space-y-3">
-        <h3 class="flex items-center gap-2 text-sm font-semibold text-gray-700">
-          <font-awesome-icon icon="fa-solid fa-lock-open" class="text-gray-400" />
+        <h3 class="flex items-center gap-2 text-sm font-semibold text-af-corps">
+          <font-awesome-icon icon="fa-solid fa-lock-open" class="text-af-atone" />
           {{ t('engagement.badges.a_debloquer') }}
-          <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-normal text-gray-600">
+          <span class="rounded-full bg-af-fond px-2 py-0.5 text-xs font-normal text-af-corps">
             {{ badges.a_debloquer.length }}
           </span>
         </h3>
@@ -101,13 +101,13 @@ const pourcentage = (actuel: number | null, cible: number | null) => {
                 induirait le membre en erreur.
               -->
               <div v-if="b.progression_cible !== null" class="mt-2">
-                <div class="h-1.5 w-full overflow-hidden rounded-full bg-gray-200">
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-af-bordure">
                   <div
                     class="h-full rounded-full bg-custom-chocolat/60 transition-all duration-500"
                     :style="{ width: pourcentage(b.progression_actuelle, b.progression_cible) + '%' }"
                   />
                 </div>
-                <p class="mt-1 text-[11px] text-gray-400">
+                <p class="mt-1 text-[11px] text-af-atone">
                   {{ b.progression_actuelle }} / {{ b.progression_cible }}
                 </p>
               </div>

@@ -251,7 +251,10 @@
       "correspondance_archivee": "Africonnect : dëppoo yu ñu denc",
       "avis_suspendu": "Africonnect : yéene yu ñu taxawal",
       "demande_retrait": "Africonnect : ñaan dindi",
-      "defaut": "Xibaar"
+      "defaut": "Xibaar",
+      "jeu_ligue": "Résultats de ligue",
+      "jeu_serie": "Séries en danger",
+      "jeu_tournoi": "Matchs de tournoi"
     },
     "africonnect": {
       "nouvelle_correspondance": "Gis nañu dëppoo ci benn ci say yéeneb seet.",

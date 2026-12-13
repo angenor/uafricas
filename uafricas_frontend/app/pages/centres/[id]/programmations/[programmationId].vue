@@ -7,9 +7,12 @@
         :image="programmation?.image_couverture_url ?? null"
       >
         <template v-if="programmation" #action>
-          <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
-            {{ getModeLabel(programmation.mode, t) }}
-          </span>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <CommonBoutonPartager sombre :texte="`${programmation.titre}${centreNom ? ` · ${centreNom}` : ''}, sur AfricanS`" />
+            <span class="rounded-lg bg-af-vert px-4 py-2 text-[14px]/[1.4] font-bold text-white">
+              {{ getModeLabel(programmation.mode, t) }}
+            </span>
+          </div>
         </template>
       </AfricansBandeauModule>
     </template>
@@ -24,10 +27,10 @@
     </template>
 
     <div v-if="chargement" class="flex flex-col gap-5">
-      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-[10px] bg-af-bordure" />
+      <div v-for="n in 3" :key="n" class="h-32 animate-pulse rounded-lg bg-af-bordure" />
     </div>
 
-    <div v-else-if="erreur || !programmation" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+    <div v-else-if="erreur || !programmation" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
       <font-awesome-icon icon="fa-solid fa-calendar-xmark" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('centres.programmation.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ erreur || t('centres.programmation.introuvable_texte') }}</p>
@@ -149,7 +152,7 @@
 
           <p
             v-if="messageInscription"
-            class="rounded-[10px] border border-af-vert/30 bg-af-vert/5 p-3 text-[12px]/[1.4] text-af-vert"
+            class="rounded-lg border border-af-vert/30 bg-af-vert/5 p-3 text-[12px]/[1.4] text-af-vert"
           >
             {{ messageInscription }}
           </p>
@@ -348,13 +351,13 @@ useHead(() => ({
   title: programmation.value
     ? t('centres.programmation.titre_page', { titre: programmation.value.titre })
     : t('centres.programmation.titre_page_defaut'),
-  meta: [
-    {
-      name: 'description',
-      content: programmation.value?.description || t('centres.programmation.meta_description_defaut'),
-    },
-  ],
 }))
+useApercuSocial(() => programmation.value && {
+  titre: programmation.value.titre,
+  description: programmation.value.description || 'Programmation culturelle',
+  image: programmation.value.image_couverture_url,
+  type: 'article',
+})
 
 </script>
 

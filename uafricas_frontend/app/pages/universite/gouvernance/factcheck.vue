@@ -294,21 +294,21 @@ watch(() => userStore.accessToken, (token, ancien) => {
         <span v-if="filtreActif"> {{ t('universite.gouvernance.liste.filtres', contributionsFiltrees.length) }}</span>
       </p>
 
-      <p v-if="erreurReaction" role="alert" class="flex items-center gap-2 rounded-[10px] bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
+      <p v-if="erreurReaction" role="alert" class="flex items-center gap-2 rounded-lg bg-af-live/10 p-3 text-[14px]/[1.4] text-af-live">
         <font-awesome-icon icon="fa-solid fa-circle-exclamation" />
         {{ erreurReaction }}
       </p>
 
-      <p v-if="messageInfo" class="flex items-center gap-2 rounded-[10px] bg-af-chocolat/10 p-3 text-[14px]/[1.4] text-af-chocolat">
+      <p v-if="messageInfo" class="flex items-center gap-2 rounded-lg bg-af-chocolat/10 p-3 text-[14px]/[1.4] text-af-chocolat">
         <font-awesome-icon icon="fa-solid fa-flag" />
         {{ messageInfo }}
       </p>
 
       <div v-if="chargement && !contributions.length" class="flex flex-col gap-5">
-        <div v-for="n in 3" :key="n" class="h-56 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="n in 3" :key="n" class="h-56 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
-      <div v-else-if="!contributionsFiltrees.length" class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else-if="!contributionsFiltrees.length" class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('universite.gouvernance.liste.aucun_resultat') }}</p>
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
@@ -364,7 +364,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
 
           <!-- Les deux volets : préjugé et réalité -->
           <div v-if="contribution.factcheck" class="grid gap-3 md:grid-cols-2">
-            <div class="flex flex-col rounded-[10px] border-s-4 border-af-live bg-af-live/5 p-3">
+            <div class="flex flex-col rounded-lg border-s-4 border-af-live bg-af-live/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-live uppercase">
                 <font-awesome-icon icon="fa-solid fa-xmark" class="me-1" />{{ t('universite.gouvernance.factcheck.prejuge') }}
               </p>
@@ -374,7 +374,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               <button
                 type="button"
                 class="mt-2 self-start rounded-full px-2.5 py-1 text-[12px]/[1.4] font-bold transition"
-                :class="contribution.aLikePrejuge ? 'bg-af-live text-white' : 'bg-white text-af-live hover:bg-af-live/10'"
+                :class="contribution.aLikePrejuge ? 'bg-af-live text-white' : 'bg-af-surface text-af-live hover:bg-af-live/10'"
                 @click.stop="reagirVolet(contribution, 'prejuge')"
               >
                 <font-awesome-icon icon="fa-solid fa-heart" class="me-1.5" />
@@ -382,7 +382,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               </button>
             </div>
 
-            <div class="flex flex-col rounded-[10px] border-s-4 border-af-vert bg-af-vert/5 p-3">
+            <div class="flex flex-col rounded-lg border-s-4 border-af-vert bg-af-vert/5 p-3">
               <p class="text-[12px]/[1.4] font-bold text-af-vert uppercase">
                 <font-awesome-icon icon="fa-solid fa-check" class="me-1" />{{ t('universite.gouvernance.factcheck.realite') }}
               </p>
@@ -392,7 +392,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               <button
                 type="button"
                 class="mt-2 self-start rounded-full px-2.5 py-1 text-[12px]/[1.4] font-bold transition"
-                :class="contribution.aLikeRealite ? 'bg-af-vert text-white' : 'bg-white text-af-vert hover:bg-af-vert/10'"
+                :class="contribution.aLikeRealite ? 'bg-af-vert text-white' : 'bg-af-surface text-af-vert hover:bg-af-vert/10'"
                 @click.stop="reagirVolet(contribution, 'realite')"
               >
                 <font-awesome-icon icon="fa-solid fa-heart" class="me-1.5" />
@@ -474,7 +474,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
               v-model="recherche"
               type="search"
               :placeholder="t('commun.formulaire.recherche_placeholder')"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface pe-3 ps-9 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
             />
           </label>
 
@@ -482,7 +482,7 @@ watch(() => userStore.accessToken, (token, ancien) => {
             <span class="text-[12px]/[1.4] font-bold text-af-atone uppercase">{{ t('commun.general.territoire') }}</span>
             <select
               v-model="paysSelectionne"
-              class="h-10 w-full rounded-[10px] border border-af-bordure bg-white px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="h-10 w-full rounded-lg border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">{{ t('universite.gouvernance.filtres.tous_territoires') }}</option>
               <option v-for="pays in paysDisponibles" :key="pays" :value="pays">{{ nomTerritoire(pays) }}</option>

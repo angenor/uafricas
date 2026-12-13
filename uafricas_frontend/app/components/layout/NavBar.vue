@@ -1,5 +1,5 @@
 <template>
-  <header class="absolute top-0 z-50 w-full bg-white font-af shadow-sm">
+  <header class="absolute top-0 z-50 w-full bg-af-surface font-af shadow-sm">
     <!-- Mobile : Logo + hamburger -->
     <div class="flex items-center justify-between lg:hidden px-4 h-16">
       <NuxtLink to="/">
@@ -83,7 +83,7 @@
         <!-- Bouton recherche compact -->
         <button
           @click="rechercheOuverte = true"
-          class="flex items-center justify-center w-9 h-9 bg-gray-50 hover:bg-gray-100 border border-gray-200/60 rounded-lg text-gray-400 hover:text-gray-500 transition-all cursor-pointer"
+          class="flex items-center justify-center w-9 h-9 bg-af-fond hover:bg-af-fond border border-af-bordure/60 rounded-lg text-af-atone hover:text-af-atone transition-all cursor-pointer"
           :aria-label="t('coquille.navbar.rechercher_raccourci')"
           :title="t('coquille.navbar.rechercher_raccourci')"
         >
@@ -97,7 +97,7 @@
           @mouseleave="pointer = null"
           class="relative"
         >
-          <div class="flex items-center gap-2 cursor-pointer px-2 py-1 rounded-lg hover:bg-gray-50 transition-colors">
+          <div class="flex items-center gap-2 cursor-pointer px-2 py-1 rounded-lg hover:bg-af-fond transition-colors">
             <img
               v-if="user?.photo_url"
               :src="urlMedia(user.photo_url)!"
@@ -112,7 +112,7 @@
             </div>
             <font-awesome-icon
               icon="fa-solid fa-chevron-down"
-              class="text-[10px] text-gray-400 transition-transform duration-200"
+              class="text-[10px] text-af-atone transition-transform duration-200"
               :class="{ 'rotate-180': pointer === 'profil' }"
             />
           </div>
@@ -128,10 +128,10 @@
           >
             <div
               v-if="pointer === 'profil'"
-              class="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50"
+              class="absolute right-0 top-full mt-2 w-56 bg-af-surface rounded-lg shadow-md border border-af-bordure overflow-hidden z-50"
             >
               <!-- En-tête profil -->
-              <div class="p-4 bg-gray-50/80 border-b border-gray-100 flex flex-col items-center gap-2">
+              <div class="p-4 bg-af-fond/80 border-b border-af-bordure flex flex-col items-center gap-2">
                 <img
                   v-if="user?.photo_url"
                   :src="urlMedia(user.photo_url)!"
@@ -145,8 +145,8 @@
                   {{ user?.prenom?.charAt(0)?.toUpperCase() }}{{ user?.nom?.charAt(0)?.toUpperCase() }}
                 </div>
                 <div class="text-center">
-                  <p class="font-semibold text-gray-800 text-sm">{{ fullName }}</p>
-                  <p class="text-xs text-gray-500">{{ user?.email }}</p>
+                  <p class="font-semibold text-af-encre text-sm">{{ fullName }}</p>
+                  <p class="text-xs text-af-atone">{{ user?.email }}</p>
                 </div>
               </div>
 
@@ -154,41 +154,41 @@
               <div class="py-1">
                 <NuxtLink
                   to="/mon-compte/profil"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-af-atone" />
                   {{ t('coquille.compte.profil') }}
                 </NuxtLink>
 
                 <NuxtLink
                   to="/mon-compte/profil?onglet=mes-points"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-af-atone" />
                   {{ t('coquille.navbar.mes_points') }}
                 </NuxtLink>
 
                 <NuxtLink
                   to="/mon-compte/amis"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-af-atone" />
                   {{ t('coquille.compte.amis') }}
                 </NuxtLink>
 
                 <NuxtLink
                   to="/mon-compte/contributions"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-af-atone" />
                   {{ t('coquille.compte.contributions') }}
                 </NuxtLink>
 
                 <NuxtLink
                   to="/mon-compte/recommandations-accompagnateur"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-user-graduate" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-user-graduate" class="w-4 text-af-atone" />
                   {{ t('coquille.compte.recommandations') }}
                   <span v-if="recommandationsAccompagnateurEnAttente > 0"
                         class="ms-auto bg-af-chocolat text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
@@ -199,18 +199,18 @@
                 <NuxtLink
                   v-if="isAdmin"
                   to="/admin"
-                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-af-vert transition-colors"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-af-corps hover:bg-af-fond hover:text-af-vert transition-colors"
                 >
-                  <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-gray-400" />
+                  <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-af-atone" />
                   {{ t('coquille.barre.administration') }}
                 </NuxtLink>
               </div>
 
               <!-- Déconnexion -->
-              <div class="border-t border-gray-100">
+              <div class="border-t border-af-bordure">
                 <button
                   @click="handleLogout"
-                  class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                  class="flex items-center gap-3 w-full px-4 py-2.5 text-sm text-af-faux hover:bg-af-faux/10 transition-colors"
                 >
                   <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4" />
                   {{ t('commun.actions.se_deconnecter') }}
@@ -242,7 +242,7 @@
     >
       <nav
         v-if="mobileOpen"
-        class="lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto"
+        class="lg:hidden bg-af-surface border-t border-af-bordure shadow-md max-h-[80vh] overflow-y-auto"
       >
         <div class="flex flex-col py-2">
           <!-- Sections de menu -->
@@ -250,18 +250,18 @@
             <!-- Menu avec sous-items : bouton accordéon -->
             <button
               v-if="menu.items.length > 0"
-              class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50 transition-colors"
+              class="w-full flex items-center justify-between px-4 py-3 hover:bg-af-fond transition-colors"
               @click="mobileSection = mobileSection === menu.id ? null : menu.id"
             >
               <div class="flex flex-col items-start">
                 <span class="text-sm font-bold text-af-encre">
                   {{ menu.label }}
                 </span>
-                <span class="text-[11px] text-gray-400">{{ menu.subtitle }}</span>
+                <span class="text-[11px] text-af-atone">{{ menu.subtitle }}</span>
               </div>
               <font-awesome-icon
                 :icon="mobileSection === menu.id ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down'"
-                class="text-xs text-gray-400 transition-transform duration-200"
+                class="text-xs text-af-atone transition-transform duration-200"
               />
             </button>
 
@@ -269,16 +269,16 @@
             <NuxtLink
               v-else
               :to="menu.to"
-              class="w-full flex items-center justify-between px-4 py-3 hover:bg-gray-50 transition-colors"
+              class="w-full flex items-center justify-between px-4 py-3 hover:bg-af-fond transition-colors"
               @click="mobileOpen = false"
             >
               <div class="flex flex-col items-start">
                 <span class="text-sm font-bold text-af-encre">
                   {{ menu.label }}
                 </span>
-                <span class="text-[11px] text-gray-400">{{ menu.subtitle }}</span>
+                <span class="text-[11px] text-af-atone">{{ menu.subtitle }}</span>
               </div>
-              <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-xs text-gray-400" />
+              <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-xs text-af-atone" />
             </NuxtLink>
 
             <!-- Sous-liens mobile avec descriptions -->
@@ -290,20 +290,20 @@
               leave-from-class="opacity-100 translate-y-0"
               leave-to-class="opacity-0 -translate-y-1"
             >
-              <div v-if="menu.items.length > 0 && mobileSection === menu.id" class="bg-gray-50/50 border-y border-gray-100/80 py-1">
+              <div v-if="menu.items.length > 0 && mobileSection === menu.id" class="bg-af-fond/50 border-y border-af-bordure/80 py-1">
                 <NuxtLink
                   v-for="item in menu.items"
                   :key="item.to"
                   :to="item.to"
-                  class="flex items-start gap-3 px-5 py-2.5 hover:bg-gray-100/50 transition-colors"
+                  class="flex items-start gap-3 px-5 py-2.5 hover:bg-af-fond/50 transition-colors"
                   @click="mobileOpen = false"
                 >
-                  <div class="shrink-0 w-7 h-7 rounded-md bg-orange-50 text-af-chocolat flex items-center justify-center mt-0.5">
+                  <div class="shrink-0 w-7 h-7 rounded-md bg-af-chocolat/10 text-af-chocolat flex items-center justify-center mt-0.5">
                     <font-awesome-icon :icon="item.icon" class="text-xs" />
                   </div>
                   <div>
-                    <p class="text-sm font-medium text-gray-700">{{ item.label }}</p>
-                    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">{{ item.description }}</p>
+                    <p class="text-sm font-medium text-af-corps">{{ item.label }}</p>
+                    <p class="text-[11px] text-af-atone mt-0.5 leading-snug">{{ item.description }}</p>
                   </div>
                 </NuxtLink>
               </div>
@@ -311,7 +311,7 @@
           </div>
 
           <!-- Auth mobile -->
-          <div class="border-t border-gray-200 mt-2 pt-2 px-4 pb-2">
+          <div class="border-t border-af-bordure mt-2 pt-2 px-4 pb-2">
             <template v-if="isAuthenticated">
               <!-- Profil utilisateur mobile -->
               <div class="flex items-center gap-3 mb-3">
@@ -328,60 +328,60 @@
                   {{ user?.prenom?.charAt(0)?.toUpperCase() }}{{ user?.nom?.charAt(0)?.toUpperCase() }}
                 </div>
                 <div>
-                  <p class="font-semibold text-gray-800 text-sm">{{ fullName }}</p>
-                  <p class="text-xs text-gray-500">{{ user?.email }}</p>
+                  <p class="font-semibold text-af-encre text-sm">{{ fullName }}</p>
+                  <p class="text-xs text-af-atone">{{ user?.email }}</p>
                 </div>
               </div>
 
               <NuxtLink
                 to="/mon-compte/profil"
-                class="flex items-center gap-3 py-2 text-sm text-gray-700 hover:text-af-vert transition-colors"
+                class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
               >
-                <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-gray-400" />
+                <font-awesome-icon icon="fa-solid fa-user" class="w-4 text-af-atone" />
                 {{ t('coquille.compte.profil') }}
               </NuxtLink>
 
               <NuxtLink
                 to="/mon-compte/profil?onglet=mes-points"
-                class="flex items-center gap-3 py-2 text-sm text-gray-700 hover:text-af-vert transition-colors"
+                class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
               >
-                <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-gray-400" />
+                <font-awesome-icon icon="fa-solid fa-medal" class="w-4 text-af-atone" />
                 {{ t('coquille.navbar.mes_points') }}
               </NuxtLink>
 
               <NuxtLink
                 to="/mon-compte/amis"
-                class="flex items-center gap-3 py-2 text-sm text-gray-700 hover:text-af-vert transition-colors"
+                class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
               >
-                <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-gray-400" />
+                <font-awesome-icon icon="fa-solid fa-user-check" class="w-4 text-af-atone" />
                 {{ t('coquille.compte.amis') }}
               </NuxtLink>
 
               <NuxtLink
                 to="/mon-compte/contributions"
-                class="flex items-center gap-3 py-2 text-sm text-gray-700 hover:text-af-vert transition-colors"
+                class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
               >
-                <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-gray-400" />
+                <font-awesome-icon icon="fa-solid fa-clipboard-list" class="w-4 text-af-atone" />
                 {{ t('coquille.compte.contributions') }}
               </NuxtLink>
 
               <NuxtLink
                 v-if="isAdmin"
                 to="/admin"
-                class="flex items-center gap-3 py-2 text-sm text-gray-700 hover:text-af-vert transition-colors"
+                class="flex items-center gap-3 py-2 text-sm text-af-corps hover:text-af-vert transition-colors"
                 @click="mobileOpen = false"
               >
-                <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-gray-400" />
+                <font-awesome-icon icon="fa-solid fa-shield-halved" class="w-4 text-af-atone" />
                 {{ t('coquille.barre.administration') }}
               </NuxtLink>
 
               <button
                 @click="handleLogout"
-                class="flex items-center gap-3 w-full mt-2 py-2 text-sm text-red-600 hover:text-red-700 transition-colors"
+                class="flex items-center gap-3 w-full mt-2 py-2 text-sm text-af-faux hover:text-af-faux transition-colors"
               >
                 <font-awesome-icon icon="fa-solid fa-right-from-bracket" class="w-4" />
                 {{ t('commun.actions.se_deconnecter') }}

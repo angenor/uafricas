@@ -28,7 +28,7 @@ export interface PropositionServieAPI {
 }
 
 /** Les façons de répondre (feature 014). */
-export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires'
+export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires' | 'mot' | 'pays_multiples' | 'choix_multiples'
 
 /**
  * L'épreuve AVANT la réponse : aucune clé de ce type ne dit la bonne réponse.
@@ -46,6 +46,37 @@ export interface EpreuveServieAPI {
   propositions: PropositionServieAPI[]
   /** paires : colonne de droite, mélangée indépendamment. */
   appariements: PropositionServieAPI[] | null
+  /** mot (feature 026) : les quatre photos, sans crédit. `propositions` est la réserve de lettres. */
+  photos?: PhotoServieAPI[]
+  /** mot : le nombre de cases à remplir. */
+  nb_lettres?: number
+  /** mot : les indices déjà achetés pour cette épreuve. */
+  indices?: EtatIndicesAPI
+  /** Plusieurs pays : pays requis ; plusieurs bonnes réponses : bonnes propositions (migration 60). */
+  nb_attendus?: number
+}
+
+/** Une photo d'épreuve « Quatre regards », avant la réponse. */
+export interface PhotoServieAPI {
+  url: string
+  alternative: string
+}
+
+/** Indices d'une épreuve « Quatre regards » (feature 026). */
+export interface EtatIndicesAPI {
+  /** Cases déjà remplies par indice (à partir de 1) et la clé de réserve qui les remplit. */
+  lettres: { position: number, cle: number }[]
+  /** Clés des lettres intruses, retirées de la réserve. */
+  intrus: number[]
+  /** Coût cumulé, en pourcentage du score de l'épreuve. */
+  cout_pct: number
+  /** Faux en duel. */
+  disponibles: boolean
+  /** Prix de chaque indice, en pourcentage du score de l'épreuve. */
+  cout_lettre_pct: number
+  cout_intrus_pct: number
+  /** Renvoyé par l'achat : ce que l'épreuve rapporte encore. */
+  score_possible?: number
 }
 
 /**
@@ -60,6 +91,12 @@ export interface ReponseJoueur {
   paires?: number[]
   /** carte : code ISO2 du pays désigné, en minuscules. */
   pays?: string
+  /** mot : clés de la réserve, dans l'ordre des cases. */
+  lettres?: number[]
+  /** Plusieurs bonnes réponses : les clés cochées (migration 60). */
+  cles?: number[]
+  /** Plusieurs pays : codes ISO2 des pays cochés, en minuscules (migration 60). */
+  pays_multiples?: string[]
 }
 
 /** Une réponse est-elle juste, au vu de la solution ? Sert l'affichage du duel direct. */
@@ -70,6 +107,19 @@ export const reponseJuste = (solution: SolutionAPI, reponse: ReponseJoueur | nul
     case 'carte': return reponse.pays != null && reponse.pays === solution.bon_pays?.iso
     case 'ordre': return JSON.stringify(reponse.ordre ?? null) === JSON.stringify(solution.solution)
     case 'paires': return JSON.stringify(reponse.paires ?? null) === JSON.stringify(solution.solution)
+    // Approché : deux lettres identiques échangées sont jugées justes par le
+    // serveur, mais pas ici. Sert seulement l'affichage du duel direct.
+    case 'mot': return JSON.stringify(reponse.lettres ?? null) === JSON.stringify(solution.solution)
+    case 'choix_multiples': {
+      const cles = [...(reponse.cles ?? [])].sort()
+      return cles.length > 0 && JSON.stringify(cles) === JSON.stringify([...(solution.solution ?? [])].sort())
+    }
+    case 'pays_multiples': {
+      const coches = reponse.pays_multiples ?? []
+      const requis = (solution.bons_pays ?? []).map(p => p.iso)
+      const permis = new Set([...requis, ...(solution.pays_toleres ?? []).map(p => p.iso)])
+      return coches.length > 0 && requis.every(p => coches.includes(p)) && coches.every(p => permis.has(p))
+    }
   }
 }
 
@@ -89,6 +139,13 @@ export interface SolutionAPI {
   valeurs: Record<string, string> | null
   /** carte : le bon pays. */
   bon_pays: PaysCorrectionAPI | null
+  /** Plusieurs pays (migration 60) : les pays requis, puis ceux qu'on pouvait cocher sans faute. */
+  bons_pays?: PaysCorrectionAPI[]
+  pays_toleres?: PaysCorrectionAPI[]
+  /** mot : le mot attendu, sa langue et sa traduction (feature 026). */
+  mot?: string
+  mot_langue?: string
+  mot_traduction?: string
 }
 
 export type IssueReponse = 'bonne' | 'mauvaise' | 'sans_reponse' | 'injouable'
@@ -105,9 +162,15 @@ export interface CorrectionAPI extends SolutionAPI {
   lien: string | null
   score_gagne: number
   signalable: boolean
+  /** Auteur et licence du média (« Photo : … · CC BY-SA 4.0 »), montrés après la réponse seulement. */
+  credit_media?: string
+  /** Page d'origine du média, pour l'attribution. */
+  source_media?: string
+  /** mot : le crédit de chacune des quatre photos. */
+  credits_photos?: { credit: string, source: string | null }[]
 }
 
-export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel'
+export type CadrePartie = 'libre' | 'entrainement' | 'defi' | 'duel' | 'pose' | 'etape' | 'decouverte' | 'cuisine'
 
 export interface PartieAPI {
   id: string
@@ -121,11 +184,56 @@ export interface PartieAPI {
   temps_epreuve_s: number
   bonnes: number
   score_gagne: number
+  /** Temps de réponse cumulé mesuré par le serveur, pauses exclues : celui du record. */
+  temps_total_ms: number
   /** Présents seulement sur une partie terminée ou close : le bilan. */
   score_total?: number
   /** Rang dans la saison en cours, s'il y en a une et que le membre y a du score. */
   rang_saison?: number
   reponses?: Array<{ rang: number, epreuve_id: string, issue: IssueReponse }>
+  /** « Pose le pays » terminée (feature 020). */
+  pose?: BilanPoseAPI
+  /** Étape du Tour d'Afrique terminée (feature 020). */
+  etape?: BilanEtapeAPI
+  /** Pays d'une étape du Tour, dès la première épreuve (feature 020). */
+  pays_etape?: { iso: string, nom: string }
+}
+
+export interface RecordPoseAPI {
+  bonnes: number
+  total: number
+  temps_ms: number
+  atteint_at: string
+}
+
+export interface BilanPoseAPI {
+  zone: string
+  indice: string
+  /** Cette partie EST le record de la combinaison. */
+  nouveau_record: boolean
+  record: RecordPoseAPI | null
+}
+
+export interface BilanEtapeAPI {
+  pays_id: string
+  iso: string
+  nom: string
+  /** Étoiles de CETTE partie. */
+  etoiles: number
+  /** Étoiles gardées sur l'étape (la meilleure note). */
+  meilleures_etoiles: number
+  /** Score versé par cette partie pour des étoiles nouvelles. */
+  prime: number
+  /** Pays que cette réussite vient d'ouvrir. */
+  pays_ouverts: string[]
+  /** Date du tampon du pays (première réussite), `null` sans étoile (feature 025). */
+  tampon_at?: string | null
+  /** Cette partie a posé le tampon. */
+  premier_tampon?: boolean
+  /** Souvenirs déballés par cette partie : un par étoile nouvelle. */
+  souvenirs_gagnes?: { rang: number, nom: string, image_url: string, alternative: string, credit: string, source_url: string | null }[]
+  /** Langue du salut du décor, révélée seulement ici. */
+  salut_langue?: string | null
 }
 
 export interface PresentationAPI {
@@ -375,6 +483,14 @@ export const useJeu = () => {
     return appelAuth<CorrectionAPI>(`/parties/${id}/repondre`, { method: 'POST', body: { rang, ...corps } })
   }
 
+  /**
+   * POST /api/jeu/parties/{id}/indices (feature 026) : achète « lettre » ou
+   * « intrus » pour l'épreuve affichée. Le coût se retire du score de
+   * l'épreuve, jamais des points d'engagement.
+   */
+  const acheterIndice = (id: string, rang: number, nature: 'lettre' | 'intrus') =>
+    appelAuth<EtatIndicesAPI>(`/parties/${id}/indices`, { method: 'POST', body: { rang, nature } })
+
   /** POST /api/jeu/parties/{id}/injouable : le média ne se charge pas. */
   const declarerInjouable = (id: string, rang: number) =>
     appelAuth<CorrectionAPI>(`/parties/${id}/injouable`, { method: 'POST', body: { rang } })
@@ -432,6 +548,7 @@ export const useJeu = () => {
     obtenirPartie,
     suivante,
     repondre,
+    acheterIndice,
     declarerInjouable,
   }
 }

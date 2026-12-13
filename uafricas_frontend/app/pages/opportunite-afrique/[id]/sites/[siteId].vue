@@ -13,6 +13,8 @@
         :titre="site.nom"
         :sous-titre="localisation"
         :image="galerie.length ? resoudreUrlImage(galerie[0]!) : null"
+        :credit="site.credit_photo"
+        :source-credit="site.source_photo_url"
       >
         <template #badges>
           <span v-if="libelleSousType" class="inline-flex items-center gap-1.5 rounded-full bg-af-chocolat px-3 py-1 text-sm font-bold text-white">
@@ -45,10 +47,24 @@
          et navigation ne disputent plus leur largeur au texte. -->
     <template #rail>
       <template v-if="site">
+        <!-- Visite guidée du site (feature 023, FR-023) -->
+        <NuxtLink
+          v-if="slugVisite"
+          :to="`/activites/visites/${slugVisite}`"
+          class="group flex items-center gap-4 rounded-lg border-2 border-af-chocolat/30 p-5 transition hover:border-af-chocolat bg-af-chocolat/10"
+        >
+          <span class="grid size-12 shrink-0 place-items-center rounded-full bg-af-chocolat text-[20px] text-white motion-safe:transition motion-safe:">
+            <font-awesome-icon icon="fa-solid fa-compass" />
+          </span>
+          <span>
+            <span class="block text-[16px]/[1.3] font-bold text-af-encre">Visiter ce site avec le griot</span>
+            <span class="mt-0.5 block text-[13px]/[1.45] text-af-corps">Visite guidée arrêt par arrêt, dans Activités.</span>
+          </span>
+        </NuxtLink>
         <!-- Informations pratiques -->
         <section
           v-if="localisation || site.gestionnaire || aGps || site.site_web_url"
-          class="rounded-[10px] border border-af-bordure bg-white p-6"
+          class="rounded-lg border border-af-bordure bg-af-surface p-6"
         >
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.infos_pratiques') }}</h2>
           <div class="space-y-3 text-sm">
@@ -94,7 +110,7 @@
         </section>
 
         <!-- Contacts -->
-        <section v-if="aContact" class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section v-if="aContact" class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.detail.contacts') }}</h2>
           <div class="space-y-3 text-sm">
             <a v-if="site.contact_telephone" :href="`tel:${site.contact_telephone}`" class="flex items-center gap-3 text-af-corps hover:text-af-vert">
@@ -119,7 +135,7 @@
         </section>
 
         <!-- Constitution légale -->
-        <section v-if="aConstitution" class="rounded-[10px] border border-af-bordure bg-white p-6 text-sm text-af-corps">
+        <section v-if="aConstitution" class="rounded-lg border border-af-bordure bg-af-surface p-6 text-sm text-af-corps">
           <h2 class="mb-3 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.constitution') }}</h2>
           <p v-if="site.constitution_statut_juridique">{{ t('opportunite.site.statut', { statut: site.constitution_statut_juridique }) }}</p>
           <p v-if="site.constitution_numero">{{ t('opportunite.site.numero', { numero: site.constitution_numero }) }}</p>
@@ -136,7 +152,7 @@
         </section>
 
         <!-- Réactions & partage -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.site.vous_plait') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="site_touristique"
@@ -158,7 +174,7 @@
         </section>
 
         <!-- Actions -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <NuxtLink
             :to="`/opportunite-afrique/${ficheId}`"
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
@@ -200,14 +216,14 @@
         <!-- Bandeau de suspension -->
         <div
           v-if="site.suspendu"
-          class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
+          class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
           <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Galerie -->
-        <section v-if="imageCourante" class="overflow-hidden rounded-[10px] border border-af-bordure bg-white">
+        <section v-if="imageCourante" class="overflow-hidden rounded-lg border border-af-bordure bg-af-surface">
           <div class="relative aspect-video bg-af-fond">
             <img :src="resoudreUrlImage(imageCourante)" :alt="site.nom" class="h-full w-full object-contain" />
             <button
@@ -252,7 +268,7 @@
         </section>
 
         <!-- Description -->
-        <section v-if="site.info_pertinente || site.description" class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section v-if="site.info_pertinente || site.description" class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <h2 class="mb-4 flex items-center gap-2 font-oswald text-xl font-bold text-af-encre">
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'circle-info']" class="w-4 h-4" />
@@ -266,7 +282,7 @@
         </section>
 
         <!-- Avis -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <OpportuniteAfriqueSiteAvisListe :site-id="site.id" :est-authentifie="userStore.isAuthenticated" />
         </section>
       </div>
@@ -333,6 +349,13 @@ const aGps = computed(() => site.value?.latitude !== null && site.value?.longitu
 const localisation = computed(() =>
   site.value ? [site.value.ville, site.value.village].filter(Boolean).join(', ') || null : null,
 )
+
+// Visite guidée rattachée au site, s'il y en a une publiée (feature 023).
+const { visiteDuSite } = useVisites()
+const slugVisite = ref<string | null>(null)
+onMounted(() => {
+  visiteDuSite(siteId).then((s) => { slugVisite.value = s ?? null }).catch(() => { slugVisite.value = null })
+})
 
 const onCle = (e: KeyboardEvent) => {
   if (e.key === 'ArrowRight') naviguer(1)

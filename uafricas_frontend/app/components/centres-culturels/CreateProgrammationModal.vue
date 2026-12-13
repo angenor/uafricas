@@ -64,15 +64,15 @@ const handleSubmit = () => {
   <Teleport to="body">
     <div
       v-if="isOpen"
-      class="z-50 min-h-screen backdrop-blur-xs w-screen bg-black/40 fixed inset-0 flex items-start justify-center pt-14 overflow-y-auto"
+      class="z-50 min-h-screen w-screen bg-black/40 fixed inset-0 flex items-start justify-center pt-14 overflow-y-auto"
       @click.self="emit('close')"
     >
       <div
-        class="bg-white px-6 py-5 w-full max-w-lg overflow-hidden rounded-md border-t-8 border-green-700 mb-10"
+        class="bg-af-surface px-6 py-5 w-full max-w-lg overflow-hidden rounded-md border-t-8 border-af-vert mb-10"
         data-aos="zoom-in"
         data-aos-duration="300"
       >
-        <h3 class="text-xl font-bold text-gray-800 mb-4">
+        <h3 class="text-xl font-bold text-af-encre mb-4">
           {{ t('centres.creer_programmation.titre') }}
         </h3>
 
@@ -110,11 +110,11 @@ const handleSubmit = () => {
           </div>
 
           <div class="flex items-center gap-3">
-            <label for="type" class="text-gray-700">{{ t('centres.creer_programmation.type') }}</label>
+            <label for="type" class="text-af-corps">{{ t('centres.creer_programmation.type') }}</label>
             <select
               id="type"
               v-model="form.type"
-              class="flex-1 px-3 py-2 rounded-xl cursor-pointer bg-white border border-custom-chocolat text-custom-chocolat"
+              class="flex-1 px-3 py-2 rounded-lg cursor-pointer bg-af-surface border border-custom-chocolat text-custom-chocolat"
             >
               <option v-for="type in TYPES_PROGRAMMATION" :key="type.value" :value="type.value">
                 {{ CLES_TYPE[type.value] ? t(CLES_TYPE[type.value]!) : type.label }}
@@ -123,7 +123,7 @@ const handleSubmit = () => {
           </div>
 
           <div>
-            <label class="text-sm text-gray-600">{{ t('centres.creer_programmation.date_debut') }}</label>
+            <label class="text-sm text-af-corps">{{ t('centres.creer_programmation.date_debut') }}</label>
             <input
               v-model="form.dateDebut"
               type="datetime-local"
@@ -133,7 +133,7 @@ const handleSubmit = () => {
           </div>
 
           <div>
-            <label class="text-sm text-gray-600">{{ t('centres.creer_programmation.date_fin') }}</label>
+            <label class="text-sm text-af-corps">{{ t('centres.creer_programmation.date_fin') }}</label>
             <input
               v-model="form.dateFin"
               type="datetime-local"
@@ -155,13 +155,13 @@ const handleSubmit = () => {
         <div class="flex space-x-4 justify-center mt-6">
           <button
             @click="emit('close')"
-            class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
+            class="px-4 py-2 bg-af-faux text-white rounded-md hover:bg-af-faux transition-colors"
           >
             {{ t('commun.actions.annuler') }}
           </button>
           <button
             @click="handleSubmit"
-            class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"
+            class="px-4 py-2 bg-af-vert text-white rounded-md hover:bg-af-vert transition-colors"
           >
             {{ t('centres.creer_programmation.soumettre') }}
           </button>

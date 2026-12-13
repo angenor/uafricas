@@ -1,7 +1,7 @@
 <template>
-  <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-gray-200">
+  <div class="bg-af-surface rounded-lg shadow-md hover:shadow-md transition-all duration-300 overflow-hidden border border-af-bordure hover:border-af-bordure">
     <!-- Bande colorée -->
-    <div class="h-1.5 bg-linear-to-r from-custom-green to-emerald-600"></div>
+    <div class="h-1.5 bg-custom-green"></div>
 
     <div class="p-6">
       <!-- En-tête auteur -->
@@ -15,17 +15,17 @@
           >
           <div
             v-else
-            class="w-11 h-11 rounded-full bg-linear-to-br from-custom-green to-emerald-600 flex items-center justify-center text-white font-bold text-sm"
+            class="w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm bg-custom-green"
           >
             {{ initiales }}
           </div>
         </div>
         <div class="min-w-0">
-          <p class="text-sm text-gray-900">
+          <p class="text-sm text-af-encre">
             <span class="font-bold">{{ nomAuteur }}</span>
-            <span class="text-gray-500"> {{ $t('publications.partage.a_partage_territoire') }}</span>
+            <span class="text-af-atone"> {{ $t('publications.partage.a_partage_territoire') }}</span>
           </p>
-          <p class="flex items-center gap-1.5 text-xs text-gray-400 mt-0.5">
+          <p class="flex items-center gap-1.5 text-xs text-af-atone mt-0.5">
             <font-awesome-icon :icon="['fas', 'calendar-days']" />
             {{ dateFormatee }}
           </p>
@@ -37,14 +37,14 @@
       </div>
 
       <!-- Légende -->
-      <p v-if="partage.legende" class="text-gray-700 text-sm leading-relaxed mb-4 italic border-s-4 border-custom-green/40 ps-3">
+      <p v-if="partage.legende" class="text-af-corps text-sm leading-relaxed mb-4 italic border-s-4 border-custom-green/40 ps-3">
         « {{ partage.legende }} »
       </p>
 
       <!-- Aperçu cliquable de la fiche -->
       <NuxtLink
         :to="`/opportunite-afrique/${partage.fiche.id}`"
-        class="group block rounded-xl overflow-hidden border border-gray-100 hover:border-custom-green/40 transition-all duration-300"
+        class="group block rounded-lg overflow-hidden border border-af-bordure hover:border-custom-green/40 transition-all duration-300"
       >
         <!-- Couverture -->
         <div class="relative h-40 overflow-hidden">
@@ -52,13 +52,13 @@
             v-if="couverture"
             :src="couverture"
             :alt="partage.fiche.nom"
-            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="w-full h-full object-cover transition-transform duration-500"
           >
           <div
             v-else
-            class="w-full h-full bg-linear-to-br from-custom-chocolat via-amber-700 to-custom-green"
+            class="w-full h-full bg-custom-chocolat"
           ></div>
-          <div class="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-black/50"></div>
 
           <!-- Drapeau -->
           <img
@@ -69,14 +69,14 @@
           >
 
           <!-- Badge région -->
-          <span class="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-0.5 bg-white/90 backdrop-blur-sm text-gray-800 rounded-full text-xs font-semibold">
+          <span class="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-0.5 bg-white/90 text-af-encre rounded-full text-xs font-semibold">
             <font-awesome-icon :icon="['fas', 'earth-africa']" class="text-custom-green text-[10px]" />
             {{ partage.fiche.region }}
           </span>
 
           <!-- Nom + slogan -->
           <div class="absolute bottom-0 left-0 right-0 p-4">
-            <h3 class="text-white font-bold text-lg leading-tight group-hover:text-amber-200 transition-colors">
+            <h3 class="text-white font-bold text-lg leading-tight group-hover:text-af-or transition-colors">
               {{ partage.fiche.nom }}
             </h3>
             <p v-if="partage.fiche.slogan" class="text-white/90 text-xs italic mt-0.5 line-clamp-1">
@@ -86,12 +86,12 @@
         </div>
 
         <!-- Pied : capitale -->
-        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-50">
-          <span v-if="partage.fiche.capitale" class="flex items-center gap-1.5 text-xs text-gray-500">
+        <div class="flex items-center justify-between gap-2 px-4 py-3 bg-af-fond">
+          <span v-if="partage.fiche.capitale" class="flex items-center gap-1.5 text-xs text-af-atone">
             <font-awesome-icon :icon="['fas', 'location-dot']" class="text-custom-chocolat" />
-            {{ $t('publications.territoire.capitale') }} <span class="font-medium text-gray-700">{{ partage.fiche.capitale }}</span>
+            {{ $t('publications.territoire.capitale') }} <span class="font-medium text-af-corps">{{ partage.fiche.capitale }}</span>
           </span>
-          <span v-else class="text-xs text-gray-400">{{ $t('publications.territoire.decouvrir') }}</span>
+          <span v-else class="text-xs text-af-atone">{{ $t('publications.territoire.decouvrir') }}</span>
           <span class="flex items-center gap-1.5 text-xs font-semibold text-custom-green group-hover:gap-2.5 transition-all">
             {{ $t('publications.territoire.voir_fiche') }}
             <font-awesome-icon :icon="['fas', 'arrow-up-right-from-square']" class="text-[10px]" />

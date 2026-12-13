@@ -181,13 +181,13 @@ const infoPagination = computed(() => {
           v-model="recherche"
           type="search"
           :placeholder="t('arbre.index.rechercher_placeholder')"
-          class="h-11 w-full rounded-[10px] border border-af-bordure bg-white pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+          class="h-11 w-full rounded-lg border border-af-bordure bg-af-surface pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
         />
       </label>
 
       <!-- Chargement : autant de squelettes que de cartes par page visible. -->
       <div v-if="chargement" class="grid gap-4 sm:grid-cols-2">
-        <div v-for="i in 6" :key="i" class="h-24 animate-pulse rounded-[10px] bg-af-bordure" />
+        <div v-for="i in 6" :key="i" class="h-24 animate-pulse rounded-lg bg-af-bordure" />
       </div>
 
       <template v-else-if="liste && liste.personnes.length > 0">
@@ -214,7 +214,7 @@ const infoPagination = computed(() => {
         </div>
       </template>
 
-      <div v-else class="rounded-[10px] border border-af-bordure bg-white p-12 text-center">
+      <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-12 text-center">
         <font-awesome-icon icon="fa-solid fa-users" class="text-4xl text-af-atone-2" />
         <p class="mt-4 text-[16px]/[1.4] font-bold">
           {{ recherche ? t('arbre.lien_form.aucune_personne') : t('arbre.index.arbre_vide') }}

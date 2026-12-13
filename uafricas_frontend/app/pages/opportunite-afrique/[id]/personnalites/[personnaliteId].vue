@@ -13,6 +13,8 @@
         :titre="personnalite.nom_complet"
         :sous-titre="periodeVie"
         :portrait="personnalite.portrait_url ? resoudreUrlImage(personnalite.portrait_url) : null"
+        :credit="personnalite.credit_photo"
+        :source-credit="personnalite.source_photo_url"
       >
         <template #badges>
           <span class="inline-flex items-center gap-1.5 rounded-full bg-af-vert px-3 py-1 text-sm font-bold text-white">
@@ -31,12 +33,12 @@
     <template #rail>
       <template v-if="personnalite">
         <!-- Fiche d'identité -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <!-- Le `-mt-16` d'origine faisait déborder le médaillon sur le hero,
                qu'il surplombait. Dans le rail, il le faisait dépasser du haut
                de sa propre carte, où il se coupait. Il porte aussi le portrait
                en mobile, où celui du bandeau est masqué. -->
-          <div class="mx-auto size-28 overflow-hidden rounded-[10px] border border-af-bordure bg-af-fond">
+          <div class="mx-auto size-28 overflow-hidden rounded-lg border border-af-bordure bg-af-fond">
             <img
               v-if="personnalite.portrait_url"
               :src="resoudreUrlImage(personnalite.portrait_url)"
@@ -45,7 +47,7 @@
             />
             <div
               v-else
-              class="flex h-full w-full items-center justify-center bg-gradient-to-br from-af-chocolat/20 to-af-vert/20 font-oswald text-4xl font-bold text-af-chocolat"
+              class="flex h-full w-full items-center justify-center font-oswald text-4xl font-bold text-af-chocolat bg-af-chocolat/20"
             >
               {{ initiales }}
             </div>
@@ -68,7 +70,7 @@
         </section>
 
         <!-- Réactions & partage -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <h2 class="mb-4 text-xs font-semibold uppercase tracking-wide text-af-atone">{{ t('opportunite.personnalite.inspire') }}</h2>
           <OpportuniteAfriqueReactionsBar
             type-objet="personnalite_connue"
@@ -99,7 +101,7 @@
         </section>
 
         <!-- Cadeaux reçus par cette personnalité -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <EngagementCadeauxRecus
             ref="cadeauxRef"
             type-objet="personnalite_connue"
@@ -108,7 +110,7 @@
         </section>
 
         <!-- Actions -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6">
           <NuxtLink
             :to="`/opportunite-afrique/${ficheId}`"
             class="flex w-full items-center justify-center gap-2 rounded-lg border border-af-bordure px-4 py-2.5 text-sm font-medium text-af-corps transition hover:bg-af-fond"
@@ -150,14 +152,14 @@
         <!-- Bandeau de suspension -->
         <div
           v-if="personnalite.suspendu"
-          class="flex items-start gap-2 rounded-[10px] border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
+          class="flex items-start gap-2 rounded-lg border border-af-chocolat/20 bg-af-chocolat/5 px-4 py-3 text-sm text-af-chocolat"
         >
           <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="w-4 h-4 mt-0.5 shrink-0" />
           <span>{{ t('opportunite.signalement.suspendue_moderation') }}</span>
         </div>
 
         <!-- Biographie -->
-        <section class="rounded-[10px] border border-af-bordure bg-white p-6 sm:p-8">
+        <section class="rounded-lg border border-af-bordure bg-af-surface p-6 sm:p-8">
           <h2 class="mb-4 flex items-center gap-2 font-oswald text-xl font-bold text-af-encre">
             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-af-chocolat/10 text-af-chocolat">
               <font-awesome-icon :icon="['fas', 'book-open']" class="w-4 h-4" />

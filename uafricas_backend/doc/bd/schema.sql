@@ -243,6 +243,41 @@
 -- GÉNÉRÉ par `pnpm i18n:seed` (uafricas_frontend) ; idempotent.
 \ir schemas/39b_i18n_seed.sql
 
+-- Assainissement de l'engagement (Lot 0) : plafonds, badges recâblés, paiement
+-- réel verrouillé. Données seulement. Suppose 35c à 35g.
+\ir schemas/39_engagement_assainissement.sql
+
+-- Le jeu entre dans le fil (feature 016) : batailles photo, cadre de partie
+-- « fil ». Suppose 37_jeu.sql.
+\ir schemas/40_jeu_fil.sql
+
+-- Ligues, séries, tournois et Bataille des alliances (feature 017).
+-- Suppose 37, 38 et 40.
+\ir schemas/41_jeu_ligues_tournois_alliances.sql
+
+-- Le direct : Match en direct et Grand Quiz (feature 018). Suppose 37 et 41.
+\ir schemas/42_jeu_direct.sql
+\ir schemas/43_jeu_evenements.sql
+\ir schemas/44_jeu_tour_afrique.sql
+\ir schemas/45_jeu_mini_jeux.sql
+\ir schemas/46_jeu_medias_credits.sql
+\ir schemas/47_jeu_visites.sql
+\ir schemas/48_jeu_ligues_amis_notifications.sql
+\ir schemas/49_afripulse_credits_photos.sql
+\ir schemas/50_jeu_tour_decors.sql
+\ir schemas/51_jeu_quatre_regards.sql
+\ir schemas/52_jeu_contes.sql
+\ir schemas/53_jeu_decouvertes.sql
+\ir schemas/54_jeu_cuisine.sql
+\ir schemas/55_iam_lien_afrique.sql
+\ir schemas/56_marketplace_zlecaf.sql
+\ir schemas/57_iam_partenaires_publicites.sql
+\ir schemas/58_jeu_decouvertes_afrodescendants.sql
+\ir schemas/59_coffre_familial.sql
+\ir schemas/60_jeu_reponses_multiples.sql
+-- Marque « AfroZMarket » dans les textes déjà semés par 39b (données seules).
+\ir schemas/61_i18n_afrozmarket.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

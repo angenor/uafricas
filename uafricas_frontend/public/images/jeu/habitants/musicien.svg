@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Le musicien et son tambour">
+  <title>Le musicien et son tambour</title>
+  <ellipse cx="80" cy="152" rx="46" ry="5" fill="#000" opacity=".12"/>
+  <path d="M38 150 Q40 98 80 92 Q120 98 122 150 Z" fill="#7B2D8B"/>
+  <path d="M80 92 L72 112 L80 150 L88 112 Z" fill="#FFC24B" opacity=".9"/>
+  <path d="M50 120 h60 M47 134 h66" stroke="#FFC24B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M44 112 Q40 124 52 124" stroke="#7B2D8B" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M116 110 Q134 96 132 72" stroke="#7B2D8B" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="132" cy="68" r="7" fill="#7A4B30"/>
+  <rect x="120" y="58" width="24" height="30" rx="5" fill="#8a5a2b"/><ellipse cx="132" cy="58" rx="12" ry="4" fill="#f6e3c0"/><path d="M122 66 l20 14 M142 66 l-20 14" stroke="#7a4a12" stroke-width="1.5"/>
+  <rect x="73" y="80" width="14" height="14" rx="4" fill="#5f3a24"/>
+  <circle cx="80" cy="62" r="24" fill="#7A4B30"/>
+  <circle cx="57" cy="64" r="5" fill="#5f3a24"/>
+  <circle cx="103" cy="64" r="5" fill="#5f3a24"/>
+  <path d="M56 52 Q58 30 80 30 Q102 30 104 52 Z" fill="#FFC24B"/><path d="M57 48 h46" stroke="#7B2D8B" stroke-width="3"/>
+  <path d="M65 55 q6 -3 12 0 M83 55 q6 -3 12 0" stroke="#2B1A10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="71" cy="63" r="3" fill="#2B1A10"/>
+  <circle cx="89" cy="63" r="3" fill="#2B1A10"/>
+  <path d="M70 72 q10 9 20 0" stroke="#2B1A10" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
