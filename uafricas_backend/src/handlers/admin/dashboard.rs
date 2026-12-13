@@ -4,7 +4,7 @@ use sqlx::PgPool;
 use crate::errors::ApiErreur;
 use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::dashboard::{
-    ActiviteRecenteItem, StatsRow, TendancePoint, TendancesQueryParams, TendancesResponse,
+    ActiviteRecenteItem, FileATraiter, StatsRow, TendancePoint, TendancesQueryParams, TendancesResponse,
 };
 use crate::ApiResponse;
 
@@ -315,6 +315,86 @@ pub async fn obtenir_tendances(
             evenements,
             contributions_pays: contributions,
         }),
+        error: None,
+    }))
+}
+
+/// Files de modération : une ligne par file, même vide (le client grise une
+/// file à jour au lieu de la cacher). Chaque sous-requête compte ce qui attend
+/// UNE DÉCISION d'un administrateur, pas un total : un contenu suspendu par ses
+/// signalements est compté, un contenu suspendu à la main ne l'est pas.
+const A_TRAITER_SQL: &str = "
+SELECT cle, nombre, plus_ancien FROM (
+  SELECT 'epreuves' AS cle, COUNT(*) AS nombre, MIN(created_at) AS plus_ancien
+    FROM jeu.epreuve WHERE etat = 'candidate'
+  UNION ALL SELECT 'signalements_jeu', COUNT(*), MIN(created_at)
+    FROM jeu.signalement_epreuve WHERE etat = 'en_attente'
+  UNION ALL SELECT 'contes', COUNT(*), MIN(updated_at)
+    FROM jeu.conte WHERE etat = 'en_relecture'
+  UNION ALL SELECT 'participations', COUNT(*), MIN(created_at)
+    FROM jeu.participation WHERE etat = 'en_attente'
+  UNION ALL SELECT 'repliques', COUNT(*), MIN(created_at)
+    FROM jeu.replique WHERE etat = 'en_attente'
+  UNION ALL SELECT 'acteurs_zlecaf', COUNT(*), MIN(updated_at)
+    FROM marketplace.acteur_zlecaf WHERE etat = 'en_attente'
+  UNION ALL SELECT 'annonces', COUNT(*), MIN(created_at)
+    FROM marketplace.annonce WHERE etat::text = 'en_attente' AND deleted_at IS NULL
+  UNION ALL SELECT 'partenariats', COUNT(*), MIN(created_at)
+    FROM iam.partenariat WHERE statut = 'en_attente'
+  UNION ALL SELECT 'publicites', COUNT(*), MIN(created_at)
+    FROM iam.publicite WHERE etat = 'en_attente'
+  UNION ALL SELECT 'experts', COUNT(*), MIN(created_at)
+    FROM iam.expertise WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'bibliotheques', COUNT(*), MIN(created_at)
+    FROM iam.demande_biblio_humaine WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'contributions', COUNT(*), MIN(created_at)
+    FROM country_profile.contribution_fiche WHERE etat::text = 'en_attente' AND deleted_at IS NULL
+  UNION ALL SELECT 'contributions_signalees', COUNT(*), MIN(m)
+    FROM (
+      SELECT updated_at AS m FROM country_profile.site_touristique WHERE suspendu
+      UNION ALL SELECT updated_at FROM country_profile.recette_culinaire WHERE suspendu
+      UNION ALL SELECT updated_at FROM country_profile.personnalite_connue WHERE suspendu
+      UNION ALL SELECT updated_at FROM country_profile.savoir_pratique WHERE suspendu
+      UNION ALL SELECT created_at FROM country_profile.secteur_developpement WHERE suspendu
+    ) s
+  UNION ALL SELECT 'episodes', COUNT(*), MIN(created_at)
+    FROM (
+      SELECT created_at FROM media_content.episode_tele WHERE etat = 'en_attente'
+      UNION ALL SELECT created_at FROM media_content.episode_radio WHERE etat = 'en_attente'
+    ) e
+  UNION ALL SELECT 'propositions_medias', COUNT(*), MIN(created_at)
+    FROM media_content.proposition_media WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'medias_signales', COUNT(*), MIN(updated_at)
+    FROM (
+      SELECT updated_at FROM media_content.chaine_tv WHERE etat = 'suspendu' AND nombre_signalements > 0
+      UNION ALL SELECT updated_at FROM media_content.station_radio WHERE etat = 'suspendu' AND nombre_signalements > 0
+      UNION ALL SELECT updated_at FROM media_content.emission_tele WHERE etat = 'suspendu' AND nombre_signalements > 0
+      UNION ALL SELECT updated_at FROM media_content.emission_radio WHERE etat = 'suspendu' AND nombre_signalements > 0
+      UNION ALL SELECT updated_at FROM media_content.episode_tele WHERE etat = 'suspendu' AND nombre_signalements > 0
+      UNION ALL SELECT updated_at FROM media_content.episode_radio WHERE etat = 'suspendu' AND nombre_signalements > 0
+    ) m
+  UNION ALL SELECT 'propositions_afrolang', COUNT(*), MIN(created_at)
+    FROM afrolang.proposition_salle WHERE statut::text = 'en_attente'
+  UNION ALL SELECT 'candidatures', COUNT(*), MIN(created_at)
+    FROM exchange.candidature WHERE statut::text IN ('soumise', 'en_revue')
+  UNION ALL SELECT 'factcheck_signales', COUNT(*), MIN(updated_at)
+    FROM governance.factcheck WHERE etat = 'suspendu' AND nombre_signalements > 0
+  UNION ALL SELECT 'signalements_retrouve_amis', COUNT(*), MIN(created_at)
+    FROM retrouve_amis.signalement WHERE etat::text = 'en_attente'
+) f";
+
+/// GET /api/admin/a-traiter
+pub async fn lister_a_traiter(
+    _admin: AdminUtilisateur,
+    pool: web::Data<PgPool>,
+) -> Result<HttpResponse, ApiErreur> {
+    let files = sqlx::query_as::<_, FileATraiter>(A_TRAITER_SQL)
+        .fetch_all(pool.get_ref())
+        .await?;
+
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(files),
         error: None,
     }))
 }

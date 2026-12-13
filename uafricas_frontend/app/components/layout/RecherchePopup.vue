@@ -94,7 +94,7 @@
               </section>
 
               <section role="group" :aria-label="t('coquille.recherche.acces_rapide')">
-                <h3 class="px-4 pb-1 pt-2 text-[13px] font-semibold text-af-atone sm:px-5">{{ t('coquille.recherche.acces_rapide') }}</h3>
+                <h3 class="px-4 pb-1 pt-2 text-[13px] font-semibold text-af-atone sm:px-5">{{ raccourcisTitre ?? t('coquille.recherche.acces_rapide') }}</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2">
                   <div
                     v-for="e in entreesDe('raccourci')"
@@ -108,7 +108,8 @@
                     @mouseenter="indexActif = e.index"
                   >
                     <font-awesome-icon :icon="e.icone" class="w-4 text-sm text-af-chocolat" />
-                    <span class="truncate text-af-corps">{{ e.libelle }}</span>
+                    <span class="flex-1 truncate text-af-corps">{{ e.libelle }}</span>
+                    <span v-if="e.sousTexte" class="shrink-0 text-xs text-af-atone tabular-nums">{{ e.sousTexte }}</span>
                   </div>
                 </div>
               </section>
@@ -120,7 +121,37 @@
             </p>
 
             <!-- Résultats -->
-            <template v-else-if="resultatsGroupes.length">
+            <template v-else-if="resultatsGroupes.length || ecransTrouves.length">
+              <section v-if="ecransTrouves.length" class="pb-1" role="group" :aria-label="ecransTitre">
+                <h3 class="px-4 pb-1 pt-2 text-[13px] font-semibold text-af-atone sm:px-5">{{ ecransTitre }}</h3>
+                <div
+                  v-for="e in entreesDe('ecran')"
+                  :id="`recherche-option-${e.index}`"
+                  :key="e.cle"
+                  role="option"
+                  :aria-selected="indexActif === e.index"
+                  class="flex cursor-pointer items-center gap-3 px-4 py-2 sm:px-5"
+                  :class="indexActif === e.index ? 'bg-af-fond' : 'hover:bg-af-fond'"
+                  @click="activer(e)"
+                  @mouseenter="indexActif = e.index"
+                >
+                  <font-awesome-icon :icon="e.icone" class="w-4 shrink-0 text-sm text-af-chocolat" />
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-af-encre">
+                      <template v-for="(m, i) in decouperSurlignage(e.libelle, termeRecherche)" :key="i">
+                        <mark v-if="m.surligne" class="bg-transparent font-semibold text-af-chocolat">{{ m.texte }}</mark>
+                        <template v-else>{{ m.texte }}</template>
+                      </template>
+                    </p>
+                    <p v-if="e.sousTexte" class="truncate text-[13px] text-af-atone">{{ e.sousTexte }}</p>
+                  </div>
+                  <font-awesome-icon
+                    icon="fa-solid fa-arrow-right"
+                    class="shrink-0 text-xs"
+                    :class="indexActif === e.index ? 'text-af-chocolat' : 'invisible'"
+                  />
+                </div>
+              </section>
               <section
                 v-for="groupe in resultatsGroupes"
                 :key="groupe.cle"
@@ -233,8 +264,20 @@
 
 <script setup lang="ts">
 import { LONGUEUR_MIN_RECHERCHE } from '~/composables/useRecherche'
+import type { LienRecherche } from '~/utils/rechercheTexte'
 
-const props = defineProps<{ ouvert: boolean }>()
+const props = defineProps<{
+  ouvert: boolean
+  /** Écrans cherchés par leur nom, en tête des résultats (back-office). */
+  ecrans?: LienRecherche[]
+  ecransTitre?: string
+  /** Remplacent les accès rapides du site quand la fenêtre est vide. */
+  raccourcis?: LienRecherche[]
+  raccourcisTitre?: string
+}>()
+
+/** Écrans montrés au plus, avant les contenus. */
+const MAX_ECRANS = 5
 const emit = defineEmits<{ fermer: [] }>()
 
 const router = useRouter()
@@ -272,11 +315,20 @@ const RACCOURCIS = [
   { cle: 'evenements', to: '/evenements', icone: 'fa-solid fa-calendar' },
 ]
 
+const ecransTrouves = computed<LienRecherche[]>(() => {
+  const terme = normaliserRecherche(termeRecherche.value.trim())
+  if (!props.ecrans?.length || terme.length < LONGUEUR_MIN_RECHERCHE) return []
+  return props.ecrans
+    .filter(e => normaliserRecherche(`${e.libelle} ${e.sousTexte ?? ''} ${e.motsCles ?? ''}`).includes(terme))
+    .sort((a, b) => rangPertinence(a.libelle, terme) - rangPertinence(b.libelle, terme))
+    .slice(0, MAX_ECRANS)
+})
+
 // ── Liste navigable : une seule suite d'entrées pour la souris et le clavier ──
 interface Entree {
   index: number
   cle: string
-  type: 'recente' | 'raccourci' | 'resultat' | 'tout'
+  type: 'recente' | 'raccourci' | 'ecran' | 'resultat' | 'tout'
   libelle: string
   sousTexte?: string
   icone?: string
@@ -288,11 +340,21 @@ const entrees = computed<Entree[]>(() => {
   const liste: Omit<Entree, 'index'>[] = []
   if (!termeSaisi.value) {
     for (const r of recherchesRecentes.value) liste.push({ cle: `r-${r}`, type: 'recente', libelle: r })
-    for (const r of RACCOURCIS) {
-      liste.push({ cle: `a-${r.to}`, type: 'raccourci', libelle: t(`coquille.recherche.categories.${r.cle}`), icone: r.icone, lien: r.to })
+    if (props.raccourcis) {
+      for (const r of props.raccourcis) {
+        liste.push({ cle: `a-${r.lien}`, type: 'raccourci', libelle: r.libelle, sousTexte: r.sousTexte, icone: r.icone, lien: r.lien })
+      }
+    }
+    else {
+      for (const r of RACCOURCIS) {
+        liste.push({ cle: `a-${r.to}`, type: 'raccourci', libelle: t(`coquille.recherche.categories.${r.cle}`), icone: r.icone, lien: r.to })
+      }
     }
   }
-  else if (!termeTropCourt.value && resultatsGroupes.value.length) {
+  else if (!termeTropCourt.value && (resultatsGroupes.value.length || ecransTrouves.value.length)) {
+    for (const e of ecransTrouves.value) {
+      liste.push({ cle: `e-${e.lien}`, type: 'ecran', libelle: e.libelle, sousTexte: e.sousTexte, icone: e.icone, lien: e.lien })
+    }
     for (const g of resultatsGroupes.value) {
       for (const r of g.resultats.slice(0, PAR_GROUPE)) {
         liste.push({ cle: `${g.cle}-${r.id}`, type: 'resultat', libelle: r.titre, sousTexte: r.sousTexte, icone: r.icone, groupe: g.cle, lien: r.lien })

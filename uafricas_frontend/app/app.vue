@@ -19,7 +19,7 @@ const urlCanonique = computed(() => `${site}${route.path === '/' ? '/' : route.p
 // Source Sans 3, titres en Young Serif. Posée sur le `body` pour que les modales
 // téléportées la portent aussi. Le back-office garde daisyUI et ses polices.
 const carnet = computed(() => !route.path.startsWith('/admin'))
-useHead({ bodyAttrs: { class: computed(() => (carnet.value ? 'af-carnet af-carnet-texte bg-af-fond text-af-encre' : '')) } })
+useHead({ bodyAttrs: { class: computed(() => (carnet.value ? 'af-carnet af-carnet-texte bg-af-fond text-af-encre' : 'af-admin')) } })
 
 useHead({
   link: [{ rel: 'canonical', href: urlCanonique, key: 'canonical' }],

@@ -62,3 +62,13 @@ export const decouperSurlignage = (texte: string, terme: string): MorceauTexte[]
   if (curseur < caracteres.length) morceaux.push({ texte: caracteres.slice(curseur).join(''), surligne: false })
   return morceaux
 }
+
+/** Lien de la fenêtre de recherche qui n'est pas un contenu (écran, raccourci). */
+export interface LienRecherche {
+  libelle: string
+  lien: string
+  icone: string
+  sousTexte?: string
+  /** Texte supplémentaire où chercher le terme (synonymes, espace). */
+  motsCles?: string
+}

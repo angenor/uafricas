@@ -334,3 +334,14 @@ pub struct TendancePoint {
     pub jour: NaiveDate,
     pub total: i64,
 }
+
+/// Une file « à traiter » du back-office : combien d'éléments attendent une
+/// décision, et depuis quand attend le plus ancien. Le libellé, l'espace et la
+/// page de destination vivent côté client (`utils/navigationAdmin.ts`) : la
+/// clé est le seul contrat.
+#[derive(Debug, Serialize, sqlx::FromRow)]
+pub struct FileATraiter {
+    pub cle: String,
+    pub nombre: i64,
+    pub plus_ancien: Option<chrono::DateTime<chrono::Utc>>,
+}

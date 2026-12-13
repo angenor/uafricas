@@ -1,7 +1,47 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
-  themes: light;
+  themes: false;
+}
+
+/* Thème du back-office (lot 2, documentations/back-office-fil-recherche-2026-12-13.html).
+   daisyUI reste réservé à /admin (Principe VI), mais ses couleurs sont celles du
+   carnet : papier en fond, surface pour ce qui se pose dessus, encre, chocolat
+   pour l'action. Deux rayons (4 px pour boutons et champs, 8 px pour les
+   feuilles), ni relief ni grain. Les valeurs recopient les jetons `af-*` : un
+   thème daisyUI n'accepte pas de `var()` vers un jeton déclaré dans `@theme`. */
+@plugin "daisyui/theme" {
+  name: "africans";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #FFFDF8;
+  --color-base-200: #F1EADC;
+  --color-base-300: #DDD1BB;
+  --color-base-content: #2A251E;
+  --color-primary: #A74916;
+  --color-primary-content: #FFFDF8;
+  --color-secondary: #2B2D6E;
+  --color-secondary-content: #FFFDF8;
+  --color-accent: #FFC24B;
+  --color-accent-content: #2A251E;
+  --color-neutral: #2A251E;
+  --color-neutral-content: #FFFDF8;
+  --color-info: #2B5F8C;
+  --color-info-content: #FFFDF8;
+  --color-success: #1C8C1C;
+  --color-success-content: #FFFDF8;
+  --color-warning: #B8730A;
+  --color-warning-content: #FFFDF8;
+  --color-error: #B3261E;
+  --color-error-content: #FFFDF8;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 /* Fix Tailwind v4 - Couleur de texte pour les champs de formulaire */
@@ -199,6 +239,15 @@
 /* Young Serif n'a qu'une graisse : sans `font-synthesis: none`, les
    `font-bold`/`font-extrabold` des titres existants produiraient un gras
    synthétique baveux. Hors couche, la règle l'emporte sur les utilitaires. */
+/* Back-office : Source Sans 3 partout, Young Serif pour les titres de page
+   (`font-display`, héritée d'Oswald). `.af-admin` est posée sur le `body` par
+   `app.vue` sous /admin, pour que modales et menus téléportés la reçoivent. */
+.af-admin { font-family: var(--font-af-carnet); }
+.af-admin .font-display,
+.af-admin h1 { font-family: var(--font-af-titre); font-weight: 400; font-synthesis: none; }
+.af-admin .font-body { font-family: var(--font-af-carnet); }
+.af-admin :is(th, .tabular) { font-variant-numeric: tabular-nums; }
+
 /* Écrans hérités (gabarit `default`) : Oswald et Open Sans y étaient posés par
    `font-display` / `font-body`. Sous le carnet, ils prennent ses deux polices. */
 .af-carnet-texte .font-display { font-family: var(--font-af-titre); font-weight: 400; font-synthesis: none; }

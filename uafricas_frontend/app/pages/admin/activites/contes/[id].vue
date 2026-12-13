@@ -19,6 +19,7 @@ const id = String(route.params.id)
 const api = useAdminContes()
 
 const conte = ref<ConteAdminAPI | null>(null)
+definirTitreAdmin(() => conte.value?.titre)
 const champs = ref<ConteChampsAPI | null>(null)
 const personnages = ref<PersonnageAdminAPI[]>([])
 const paysDispo = ref<Array<{ id: string, nom: string }>>([])
