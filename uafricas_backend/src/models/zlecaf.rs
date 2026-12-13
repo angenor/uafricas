@@ -55,6 +55,8 @@ pub struct PaysCarteResponse {
     pub nb_acteurs: i64,
     /// Vrai si la filière demandée (`?filiere=`) est posée pour ce pays
     pub a_filiere: bool,
+    /// Rang (1 à 10) de la filière demandée dans ce pays
+    pub rang_filiere: Option<i16>,
 }
 
 #[derive(Debug, Serialize)]
@@ -215,6 +217,8 @@ pub struct ActeurListeResponse {
 
 #[derive(Debug, Serialize)]
 pub struct PaysZlecafResponse {
+    /// Annonces publiées qui ciblent ce pays
+    pub nb_annonces: i64,
     pub pays: PaysRef,
     pub filieres: Vec<FilierePaysResponse>,
     /// Acteurs publiés rattachés au pays

@@ -53,7 +53,11 @@
     "chargement_favoris": "Kuskure wajen loda waɗanda aka fi so"
   },
   "carte": {
-    "quantite_min": "Ƙalla guda {n}"
+    "quantite_min": "Ƙalla guda {n}",
+    "vendeur_verifie": "Mai sayarwa da aka tabbatar",
+    "acheteur_verifie": "Mai saye da aka tabbatar",
+    "budget": "Kasafi: {prix}",
+    "verifie_aide": "yana cikin kundin AfroZMarket"
   },
   "fil": {
     "publie": "An wallafa {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Ana buƙatar sunan kamfani.",
       "lien": "Mahaɗin dole ya fara da http:// ko https://.",
       "generique": "An sami kuskure."
-    }
+    },
+    "filiere": "Fanni",
+    "toutes_filieres": "Duk fannoni",
+    "aucune_filiere": "Babu fanni",
+    "filiere_aide": "Koko, kashu, yadi… Tallan zai bayyana a shafin ƙasar da kuma taswirar fannin.",
+    "budget": "Kasafi"
   },
   "pagination": "Shafi {page} / {total}",
   "modale_sous_titre": "Sayarwa, musaya, kyauta ko damar zuba jari",
@@ -292,5 +301,16 @@
     "fiche_publique": "Bayanin jama'a, wanda ƙungiyar AfricanS ta tattara",
     "source": "tushe",
     "verifiee_le": "An tabbatar a {date}"
+  },
+  "sens": {
+    "libelle": "Tallanka",
+    "toutes": "Duka",
+    "je_vends": "Ina sayarwa",
+    "je_cherche": "Ina nema",
+    "je_vends_aide": "Tayi: kaya, sabis, ko tari.",
+    "je_cherche_aide": "Buƙatar saye: abin da kake son saya.",
+    "demande_achat": "Buƙatar saye",
+    "sur_devis": "Bisa ƙididdigar farashi",
+    "publier_demande": "Wallafa buƙatar saye"
   }
 }

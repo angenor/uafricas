@@ -10,9 +10,10 @@ import {
   type FiltresAnnonce,
   type Categorie,
   type TypeEchange,
+  type SensAnnonce,
 } from '~/composables/useMarcheAfricain'
 import { useUserStore } from '~/stores/user'
-import { useZlecaf, type PaysCarteAPI } from '~/composables/useZlecaf'
+import { useZlecaf, type FiliereAPI, type PaysCarteAPI } from '~/composables/useZlecaf'
 
 /**
  * AfroZMarket, volet annonces (`/marche-africain/annonces`) : porté sur le
@@ -21,6 +22,10 @@ import { useZlecaf, type PaysCarteAPI } from '~/composables/useZlecaf'
  * Filtres pays et ville (un marché panafricain sans filtre de lieu) ; le pays
  * et la recherche se lisent dans l'URL (`?pays=sn`, `?recherche=`), d'où
  * arrivent la page d'un pays et la recherche du bandeau.
+ *
+ * Étape 2 : offres (« Je vends ») et demandes d'achat (« Je cherche »), et
+ * filtre par filière de la ZLECAf ; tous deux dans l'URL (`?sens=demande`,
+ * `?filiere=cacao`).
  *
  * Filtres, tri, recherche débattue et pagination serveur sont inchangés. Les
  * critères (type d'échange, fourchette de prix) passent dans le rail : ils
@@ -47,7 +52,7 @@ useHead({
 const ITEMS_PER_PAGE = 12
 
 const { chargement, erreur, listerAnnonces } = useMarcheAfricain()
-const { carte } = useZlecaf()
+const { carte, listerFilieres } = useZlecaf()
 const route = useRoute()
 const lireQuery = (cle: string) => (typeof route.query[cle] === 'string' ? (route.query[cle] as string) : '')
 
@@ -81,6 +86,18 @@ const filtres = ref<FiltresAnnonce>({
 })
 const pays = ref(lireQuery('pays').toLowerCase())
 const ville = ref('')
+const lireSens = (): '' | SensAnnonce => {
+  const v = lireQuery('sens')
+  return v === 'offre' || v === 'demande' ? v : ''
+}
+const sens = ref<'' | SensAnnonce>(lireSens())
+const filiere = ref(lireQuery('filiere'))
+const filieres = ref<FiliereAPI[]>([])
+const filieresTriees = computed(() => [...filieres.value].sort((a, b) => a.nom.localeCompare(b.nom)))
+const SENS = [
+  { valeur: '' as const, libelle: 'marche.sens.toutes' },
+  { valeur: 'offre' as const, libelle: 'marche.sens.je_vends' },
+  { valeur: 'demande' as const, libelle: 'marche.sens.je_cherche' }]
 
 // `libelle` = clé i18n, traduite à l'affichage
 const TRIS = [
@@ -107,6 +124,8 @@ const buildApiFiltres = (): AnnonceFiltres => {
   if (filtres.value.prixMax != null) f.prix_max = filtres.value.prixMax
   if (pays.value) f.pays = pays.value
   if (ville.value.trim()) f.ville = ville.value.trim()
+  if (sens.value) f.sens = sens.value
+  if (filiere.value) f.filiere = filiere.value
   return f
 }
 
@@ -135,9 +154,10 @@ watch(
   { deep: true },
 )
 
-// Le pays se garde dans l'URL : la page d'un pays mène à ses annonces.
-watch(pays, (valeur) => {
-  navigateTo({ query: { ...route.query, pays: valeur || undefined } }, { replace: true })
+// Pays, sens et filière se gardent dans l'URL : la page d'un pays mène à ses
+// annonces, et une liste de demandes de cacao se partage.
+watch([pays, sens, filiere], ([p, s, f]) => {
+  navigateTo({ query: { ...route.query, pays: p || undefined, sens: s || undefined, filiere: f || undefined } }, { replace: true })
   currentPage.value = 1
   chargerAnnonces()
 })
@@ -157,7 +177,9 @@ watch(() => [filtres.value.recherche, ville.value], () => {
 
 onMounted(async () => {
   chargerAnnonces()
-  paysCarte.value = (await carte()) ?? []
+  const [p, f] = await Promise.all([carte(), listerFilieres()])
+  paysCarte.value = p ?? []
+  filieres.value = f ?? []
 })
 
 // ─── Pagination ───────────────────────────────────────────────────────────
@@ -201,6 +223,8 @@ const nombreFiltresActifs = computed(() => {
   if (filtres.value.recherche.trim() !== '') n++
   if (pays.value) n++
   if (ville.value.trim() !== '') n++
+  if (sens.value) n++
+  if (filiere.value) n++
   return n
 })
 
@@ -222,11 +246,21 @@ const resetFilters = () => {
   }
   pays.value = ''
   ville.value = ''
+  sens.value = ''
+  filiere.value = ''
   currentPage.value = 1
 }
 
+/** Sens proposé au formulaire : « Je cherche » quand on y vient depuis les demandes. */
+const sensPublication = ref<SensAnnonce>('offre')
 const handlePublish = () => {
   if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  sensPublication.value = sens.value === 'demande' ? 'demande' : 'offre'
+  showPublishModal.value = true
+}
+const publierDemande = () => {
+  if (!userStore.isAuthenticated) return redirigerVersConnexion()
+  sensPublication.value = 'demande'
   showPublishModal.value = true
 }
 
@@ -255,11 +289,27 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
     </template>
 
     <div class="flex flex-col gap-6">
+      <!-- Offres et demandes : un acheteur doit pouvoir dire ce qu'il cherche. -->
+      <div role="radiogroup" :aria-label="t('marche.sens.libelle')" class="inline-flex self-start overflow-hidden rounded border border-af-bordure bg-af-surface">
+        <button
+          v-for="s in SENS"
+          :key="s.valeur"
+          type="button"
+          role="radio"
+          :aria-checked="sens === s.valeur"
+          class="h-10 px-4 text-[14px]/[1.4] font-semibold transition focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-af-chocolat"
+          :class="sens === s.valeur ? 'bg-af-chocolat text-af-surface' : 'text-af-encre hover:bg-af-fond'"
+          @click="sens = s.valeur"
+        >
+          {{ t(s.libelle) }}
+        </button>
+      </div>
+
       <label class="relative block">
         <span class="sr-only">{{ t('marche.index.rechercher') }}</span>
         <font-awesome-icon
           icon="fa-solid fa-magnifying-glass"
-          class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2"
+          class="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-af-atone-2"
         />
         <input
           v-model="filtres.recherche"
@@ -270,25 +320,35 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
       </label>
 
       <!-- Le lieu d'abord : un marché panafricain se parcourt par pays. -->
-      <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex flex-col gap-1.5">
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <label class="flex min-w-0 flex-col gap-1.5">
           <span class="text-[14px]/[1.4] font-semibold text-af-encre">{{ t('marche.bandeau.filtre_pays') }}</span>
           <select
             v-model="pays"
-            class="h-11 rounded border border-af-bordure bg-af-surface px-3 text-[16px]/[1.4] text-af-encre focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full min-w-0 rounded border border-af-bordure bg-af-surface px-3 text-[16px]/[1.4] text-af-encre focus:outline-2 focus:outline-af-chocolat"
           >
             <option value="">{{ t('marche.bandeau.tous_pays') }}</option>
             <option v-for="p in paysListe" :key="p.id" :value="p.code_iso2.toLowerCase()">{{ p.affiche }}</option>
           </select>
         </label>
-        <label class="flex flex-col gap-1.5">
+        <label class="flex min-w-0 flex-col gap-1.5">
           <span class="text-[14px]/[1.4] font-semibold text-af-encre">{{ t('marche.bandeau.filtre_ville') }}</span>
           <input
             v-model="ville"
             type="search"
             :placeholder="t('marche.bandeau.ville_placeholder')"
-            class="h-11 rounded border border-af-bordure bg-af-surface px-3 text-[16px]/[1.4] text-af-encre placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full min-w-0 rounded border border-af-bordure bg-af-surface px-3 text-[16px]/[1.4] text-af-encre placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
+        </label>
+        <label class="flex min-w-0 flex-col gap-1.5">
+          <span class="text-[14px]/[1.4] font-semibold text-af-encre">{{ t('marche.form.filiere') }}</span>
+          <select
+            v-model="filiere"
+            class="h-11 w-full min-w-0 rounded border border-af-bordure bg-af-surface px-3 text-[16px]/[1.4] text-af-encre focus:outline-2 focus:outline-af-chocolat"
+          >
+            <option value="">{{ t('marche.form.toutes_filieres') }}</option>
+            <option v-for="f in filieresTriees" :key="f.slug" :value="f.slug">{{ f.nom }}</option>
+          </select>
         </label>
       </div>
 
@@ -299,7 +359,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
           :key="cat.key"
           type="button"
           class="rounded-full px-3 py-1.5 text-[12px]/[1.4] font-bold transition"
-          :class="filtres.categorie === cat.key ? 'bg-af-chocolat text-white' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
+          :class="filtres.categorie === cat.key ? 'bg-af-chocolat text-af-surface' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
           :aria-pressed="filtres.categorie === cat.key"
           @click="filtres.categorie = cat.key as Categorie | 'Tout'"
         >
@@ -361,7 +421,7 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
               v-else
               type="button"
               class="size-10 rounded-lg text-[14px]/[1.4] font-bold transition"
-              :class="page === currentPage ? 'bg-af-chocolat text-white' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
+              :class="page === currentPage ? 'bg-af-chocolat text-af-surface' : 'border border-af-bordure bg-af-surface hover:border-af-chocolat'"
               :aria-current="page === currentPage ? 'page' : undefined"
               @click="goToPage(page)"
             >
@@ -387,9 +447,14 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
         <p class="mt-2 text-[14px]/[1.4] text-af-corps">
           {{ t('marche.index.vide_texte') }}
         </p>
-        <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-rotate-left" @click="resetFilters">
-          {{ t('marche.filtres.reinitialiser') }}
-        </AfricansBouton>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <AfricansBouton icone="fa-solid fa-magnifying-glass" @click="publierDemande">
+            {{ t('marche.sens.publier_demande') }}
+          </AfricansBouton>
+          <AfricansBouton variante="secondaire" icone="fa-solid fa-rotate-left" @click="resetFilters">
+            {{ t('marche.filtres.reinitialiser') }}
+          </AfricansBouton>
+        </div>
       </div>
     </div>
 
@@ -458,7 +523,13 @@ const onPublicationReussie = async (detail: AnnonceDetailAPI) => {
       icone="fa-solid fa-plus"
       taille="large"
     >
-      <MarcheAnnonceForm @success="onPublicationReussie" @cancel="showPublishModal = false" />
+      <MarcheAnnonceForm
+        v-if="showPublishModal"
+        :sens-initial="sensPublication"
+        :filiere-initiale="filiere"
+        @success="onPublicationReussie"
+        @cancel="showPublishModal = false"
+      />
     </AfricansModale>
 
     <MarcheDecouverteModale v-model="decouverteOuverte" />

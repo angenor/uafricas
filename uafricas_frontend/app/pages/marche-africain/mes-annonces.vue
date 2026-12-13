@@ -64,9 +64,9 @@
             </span>
           </div>
           <div class="p-4 flex-1 flex flex-col">
-            <p class="text-xs text-af-atone-2 mb-1">{{ libelleTypeEchange(a.type_echange) }} · {{ a.categorie }}</p>
+            <p class="text-xs text-af-atone-2 mb-1">{{ a.sens === 'demande' ? t('marche.sens.demande_achat') : libelleTypeEchange(a.type_echange) }} · {{ a.filiere?.nom ?? a.categorie }}</p>
             <h3 class="font-semibold text-af-encre line-clamp-2 mb-2">{{ a.titre }}</h3>
-            <p class="text-af-chocolat font-bold mb-4">{{ prixLocal(a.prix, a.devise) }}</p>
+            <p class="text-af-chocolat font-bold mb-4">{{ a.sens === 'demande' ? (a.prix > 0 ? t('marche.carte.budget', { prix: prixLocal(a.prix, a.devise) }) : t('marche.sens.sur_devis')) : prixLocal(a.prix, a.devise) }}</p>
 
             <div class="mt-auto grid grid-cols-2 gap-2">
               <NuxtLink

@@ -53,7 +53,11 @@
     "chargement_favoris": "Could not load favourites"
   },
   "carte": {
-    "quantite_min": "Min. {n} units"
+    "quantite_min": "Min. {n} units",
+    "vendeur_verifie": "Verified seller",
+    "acheteur_verifie": "Verified buyer",
+    "budget": "Budget: {prix}",
+    "verifie_aide": "listed in the AfroZMarket directory"
   },
   "fil": {
     "publie": "Posted {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "The company name is required.",
       "lien": "The link must start with http:// or https://.",
       "generique": "Something went wrong."
-    }
+    },
+    "filiere": "Sector",
+    "toutes_filieres": "All sectors",
+    "aucune_filiere": "No sector",
+    "filiere_aide": "Cocoa, cashew, textiles… The listing then appears on the country page and on the sector map.",
+    "budget": "Budget"
   },
   "pagination": "Page {page} / {total}",
   "modale_sous_titre": "Sale, barter, donation or investment opportunity",
@@ -292,5 +301,16 @@
     "fiche_publique": "Public listing, compiled by the AfricanS team",
     "source": "source",
     "verifiee_le": "Verified on {date}"
+  },
+  "sens": {
+    "libelle": "Your listing",
+    "toutes": "All",
+    "je_vends": "I sell",
+    "je_cherche": "I'm looking for",
+    "je_vends_aide": "An offer: a product, a service, a batch.",
+    "je_cherche_aide": "A purchase request: what you want to buy.",
+    "demande_achat": "Purchase request",
+    "sur_devis": "On quotation",
+    "publier_demande": "Post a purchase request"
   }
 }

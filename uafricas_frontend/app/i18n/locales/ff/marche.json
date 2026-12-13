@@ -53,7 +53,11 @@
     "chargement_favoris": "Juumre e loowgol ko njiɗmi"
   },
   "carte": {
-    "quantite_min": "Ko ustii : {n}"
+    "quantite_min": "Ko ustii : {n}",
+    "vendeur_verifie": "Jeeyoowo ƴeewtaaɗo",
+    "acheteur_verifie": "Soodoowo ƴeewtaaɗo",
+    "budget": "Ñamaande: {prix}",
+    "verifie_aide": "winndaama e deftere AfroZMarket"
   },
   "fil": {
     "publie": "Bayyinaama {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Innde kompaañi ina waɗi.",
       "lien": "Jokkol ngol ina foti fuɗɗoraade http:// maa https://.",
       "generique": "Juumre waɗii."
-    }
+    },
+    "filiere": "Fannu",
+    "toutes_filieres": "Fannuuji fof",
+    "aucune_filiere": "Fannu alaa",
+    "filiere_aide": "Kakawo, kaasu, comci… Kabaaru oo feeñay e hello leydi ndi e karte fannu oo.",
+    "budget": "Ñamaande"
   },
   "pagination": "Hello {page} / {total}",
   "modale_sous_titre": "Sooteego, lomboondiral, dokkal maa fuɗɗorde jawdingol",
@@ -292,5 +301,16 @@
     "fiche_publique": "Fiise renndo, ekip AfricanS ndenndini ɗum",
     "source": "iwdi",
     "verifiee_le": "Ƴeewtaama ñalnde {date}"
+  },
+  "sens": {
+    "libelle": "Kabaaru maa",
+    "toutes": "Fof",
+    "je_vends": "Mi yeeyata",
+    "je_cherche": "Mi yiylotoo",
+    "je_vends_aide": "Hokkaande: jeyaangal, golle, walla kawral.",
+    "je_cherche_aide": "Ɗaɓɓitannde soodde: ko faalaa-ɗaa soodde.",
+    "demande_achat": "Ɗaɓɓitannde soodde",
+    "sur_devis": "E coggu nde haaldaa",
+    "publier_demande": "Muurtin ɗaɓɓitannde soodde"
   }
 }

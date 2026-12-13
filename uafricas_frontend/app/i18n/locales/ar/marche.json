@@ -53,7 +53,11 @@
     "chargement_favoris": "خطأ أثناء تحميل المفضلة"
   },
   "carte": {
-    "quantite_min": "الحد الأدنى {n} وحدة"
+    "quantite_min": "الحد الأدنى {n} وحدة",
+    "vendeur_verifie": "بائع موثَّق",
+    "acheteur_verifie": "مشترٍ موثَّق",
+    "budget": "الميزانية: {prix}",
+    "verifie_aide": "مسجَّل في دليل AfroZMarket"
   },
   "fil": {
     "publie": "نُشر {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "اسم الشركة مطلوب.",
       "lien": "يجب أن يبدأ الرابط بـ http:// أو https://.",
       "generique": "حدث خطأ."
-    }
+    },
+    "filiere": "القطاع",
+    "toutes_filieres": "كل القطاعات",
+    "aucune_filiere": "بدون قطاع",
+    "filiere_aide": "الكاكاو، الكاجو، النسيج… يظهر الإعلان عندئذٍ في صفحة البلد وعلى خريطة القطاع.",
+    "budget": "الميزانية"
   },
   "pagination": "الصفحة {page} / {total}",
   "modale_sous_titre": "بيع أو مقايضة أو تبرع أو فرصة استثمارية",
@@ -292,5 +301,16 @@
     "fiche_publique": "بطاقة عامة، جمعها فريق AfricanS",
     "source": "المصدر",
     "verifiee_le": "تم التحقق في {date}"
+  },
+  "sens": {
+    "libelle": "إعلانك",
+    "toutes": "الكل",
+    "je_vends": "أبيع",
+    "je_cherche": "أبحث عن",
+    "je_vends_aide": "عرض: منتج أو خدمة أو دفعة.",
+    "je_cherche_aide": "طلب شراء: ما تريد شراءه.",
+    "demande_achat": "طلب شراء",
+    "sur_devis": "حسب عرض السعر",
+    "publier_demande": "نشر طلب شراء"
   }
 }

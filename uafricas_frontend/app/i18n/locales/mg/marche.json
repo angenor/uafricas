@@ -53,7 +53,11 @@
     "chargement_favoris": "Hadisoana teo am-pakana ireo ankafizinao"
   },
   "carte": {
-    "quantite_min": "Farafahakeliny {n}"
+    "quantite_min": "Farafahakeliny {n}",
+    "vendeur_verifie": "Mpivarotra voamarina",
+    "acheteur_verifie": "Mpividy voamarina",
+    "budget": "Teti-bola: {prix}",
+    "verifie_aide": "voasoratra ao amin'ny lisitr'i AfroZMarket"
   },
   "fil": {
     "publie": "Navoaka {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Ilaina ny anaran'ny orinasa.",
       "lien": "Tsy maintsy manomboka amin'ny http:// na https:// ny rohy.",
       "generique": "Nisy hadisoana nitranga."
-    }
+    },
+    "filiere": "Sehatra",
+    "toutes_filieres": "Sehatra rehetra",
+    "aucune_filiere": "Tsy misy sehatra",
+    "filiere_aide": "Kakao, anakarda, lamba… Hiseho eo amin'ny pejin'ny firenena sy ny sarintanin'ny sehatra ilay filazana.",
+    "budget": "Teti-bola"
   },
   "pagination": "Pejy {page} / {total}",
   "modale_sous_titre": "Fivarotana, fifanakalozana, fanomezana na fahafahana hampiasa vola",
@@ -292,5 +301,16 @@
     "fiche_publique": "Fisiana ho an'ny besinimaro, nangonin'ny ekipan'i AfricanS",
     "source": "loharano",
     "verifiee_le": "Voamarina tamin'ny {date}"
+  },
+  "sens": {
+    "libelle": "Ny filazanao",
+    "toutes": "Rehetra",
+    "je_vends": "Mivarotra aho",
+    "je_cherche": "Mitady aho",
+    "je_vends_aide": "Tolotra: vokatra, tolotra asa, entana maromaro.",
+    "je_cherche_aide": "Fangatahana hividy: izay tianao hovidiana.",
+    "demande_achat": "Fangatahana hividy",
+    "sur_devis": "Araka ny tombana",
+    "publier_demande": "Hamoaka fangatahana hividy"
   }
 }

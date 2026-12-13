@@ -279,6 +279,7 @@
 \ir schemas/61_i18n_afrozmarket.sql
 -- AfroZMarket : fiches publiques d'institutions dans l'annuaire (origine, source).
 \ir schemas/62_marketplace_fiches_publiques.sql
+\ir schemas/63_marketplace_annonces_filieres.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

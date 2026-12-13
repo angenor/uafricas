@@ -53,7 +53,11 @@
     "chargement_favoris": "Error al cargar los favoritos"
   },
   "carte": {
-    "quantite_min": "Mín. {n} unidades"
+    "quantite_min": "Mín. {n} unidades",
+    "vendeur_verifie": "Vendedor verificado",
+    "acheteur_verifie": "Comprador verificado",
+    "budget": "Presupuesto: {prix}",
+    "verifie_aide": "inscrito en el directorio de AfroZMarket"
   },
   "fil": {
     "publie": "Publicado {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "El nombre de la empresa es obligatorio.",
       "lien": "El enlace debe empezar por http:// o https://.",
       "generique": "Se ha producido un error."
-    }
+    },
+    "filiere": "Sector",
+    "toutes_filieres": "Todos los sectores",
+    "aucune_filiere": "Ningún sector",
+    "filiere_aide": "Cacao, anacardo, textil… El anuncio aparece entonces en la página del país y en el mapa del sector.",
+    "budget": "Presupuesto"
   },
   "pagination": "Página {page} / {total}",
   "modale_sous_titre": "Venta, trueque, donación u oportunidad de inversión",
@@ -292,5 +301,16 @@
     "fiche_publique": "Ficha pública, recopilada por el equipo de AfricanS",
     "source": "fuente",
     "verifiee_le": "Verificada el {date}"
+  },
+  "sens": {
+    "libelle": "Su anuncio",
+    "toutes": "Todos",
+    "je_vends": "Vendo",
+    "je_cherche": "Busco",
+    "je_vends_aide": "Una oferta: un producto, un servicio, un lote.",
+    "je_cherche_aide": "Una solicitud de compra: lo que quiere comprar.",
+    "demande_achat": "Solicitud de compra",
+    "sur_devis": "Bajo presupuesto",
+    "publier_demande": "Publicar una solicitud de compra"
   }
 }

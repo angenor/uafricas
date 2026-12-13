@@ -10,6 +10,13 @@
           <div class="flex flex-wrap items-center justify-end gap-2">
             <CommonBoutonPartager sombre :texte="`${annonce.titre}, sur AfroZMarket`" />
             <span
+              v-if="annonce.sens === 'demande'"
+              class="rounded border border-af-encre bg-af-surface px-4 py-2 text-[14px]/[1.4] font-bold text-af-encre"
+            >
+              {{ t('marche.sens.je_cherche') }}
+            </span>
+            <span
+              v-else
               class="rounded-lg px-4 py-2 text-[14px]/[1.4] font-bold"
               :class="classeTypeEchange(annonce.type_echange)"
             >
@@ -57,10 +64,24 @@
             <font-awesome-icon icon="fa-solid fa-tag" />
             {{ annonce.categorie }}
           </span>
+          <NuxtLink
+            v-if="annonce.filiere"
+            :to="{ path: '/marche-africain', query: { filiere: annonce.filiere.slug } }"
+            class="flex items-center gap-1.5 text-af-chocolat hover:underline"
+          >
+            <font-awesome-icon icon="fa-solid fa-seedling" />
+            {{ annonce.filiere.nom }}
+          </NuxtLink>
           <span v-if="annonce.secteur" class="flex items-center gap-1.5">
             <font-awesome-icon icon="fa-solid fa-briefcase" />
             {{ annonce.secteur }}
           </span>
+        </p>
+
+        <p v-if="annonce.vendeur_verifie" class="flex items-center gap-1.5 text-[14px]/[1.4] font-semibold text-af-vert">
+          <font-awesome-icon icon="fa-solid fa-circle-check" />
+          {{ annonce.sens === 'demande' ? t('marche.carte.acheteur_verifie') : t('marche.carte.vendeur_verifie') }}
+          <span class="font-normal text-af-atone">· {{ t('marche.carte.verifie_aide') }}</span>
         </p>
 
         <AfricansEtiquette v-if="annonce.quantite && annonce.quantite > 1" class="self-start">
@@ -255,6 +276,12 @@ const estProprietaire = computed(
 
 const prixFormate = computed(() => {
   if (!annonce.value) return ''
+  // Pour une demande d'achat, le prix est un budget ; son absence n'est pas un don.
+  if (annonce.value.sens === 'demande') {
+    return annonce.value.prix > 0
+      ? t('marche.carte.budget', { prix: prixLocal(annonce.value.prix, annonce.value.devise) })
+      : t('marche.sens.sur_devis')
+  }
   return prixLocal(annonce.value.prix, annonce.value.devise)
 })
 

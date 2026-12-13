@@ -53,7 +53,11 @@
     "chargement_favoris": "Erreur lors du chargement des favoris"
   },
   "carte": {
-    "quantite_min": "Min. {n} unités"
+    "quantite_min": "Min. {n} unités",
+    "vendeur_verifie": "Vendeur vérifié",
+    "acheteur_verifie": "Acheteur vérifié",
+    "budget": "Budget : {prix}",
+    "verifie_aide": "inscrit à l'annuaire AfroZMarket"
   },
   "fil": {
     "publie": "Publié {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Le nom de l'entreprise est requis.",
       "lien": "Le lien doit commencer par http:// ou https://.",
       "generique": "Une erreur s'est produite."
-    }
+    },
+    "filiere": "Filière",
+    "toutes_filieres": "Toutes les filières",
+    "aucune_filiere": "Aucune filière",
+    "filiere_aide": "Cacao, anacarde, textile… L'annonce paraît alors sur la page du pays et sur la carte de la filière.",
+    "budget": "Budget"
   },
   "pagination": "Page {page} / {total}",
   "modale_sous_titre": "Vente, troc, don ou opportunité d'investissement",
@@ -292,5 +301,16 @@
     "fiche_publique": "Fiche publique, relevée par l'équipe AfricanS",
     "source": "source",
     "verifiee_le": "Vérifiée le {date}"
+  },
+  "sens": {
+    "libelle": "Votre annonce",
+    "toutes": "Toutes",
+    "je_vends": "Je vends",
+    "je_cherche": "Je cherche",
+    "je_vends_aide": "Une offre : un produit, un service, un lot.",
+    "je_cherche_aide": "Une demande d'achat : ce que vous voulez acheter.",
+    "demande_achat": "Demande d'achat",
+    "sur_devis": "Sur devis",
+    "publier_demande": "Publier une demande d'achat"
   }
 }

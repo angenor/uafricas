@@ -26,8 +26,23 @@ export interface AnnonceMediaAPI {
   ordre: number
 }
 
+export type SensAnnonce = 'offre' | 'demande'
+
+/** Filière servie avec une annonce. */
+export interface FiliereAnnonceAPI {
+  id: string
+  slug: string
+  nom: string
+}
+
 /** Annonce dans la liste */
 export interface AnnonceAPI {
+  /** « offre » = Je vends, « demande » = Je cherche (migration 63). */
+  sens?: SensAnnonce
+  /** Filière de la ZLECAf de l'annonce. */
+  filiere?: FiliereAnnonceAPI | null
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  vendeur_verifie?: boolean
   id: string
   titre: string
   slug: string | null
@@ -41,6 +56,8 @@ export interface AnnonceAPI {
   devise: string
   prix_negociable: boolean
   pays: string
+  /** Code ISO2 du premier pays ciblé. */
+  pays_iso?: string | null
   ville: string | null
   tel: string | null
   photo_url: string | null
@@ -53,6 +70,12 @@ export interface AnnonceAPI {
 
 /** Annonce detail (enrichie) */
 export interface AnnonceDetailAPI {
+  /** « offre » = Je vends, « demande » = Je cherche (migration 63). */
+  sens?: SensAnnonce
+  /** Filière de la ZLECAf de l'annonce. */
+  filiere?: FiliereAnnonceAPI | null
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  vendeur_verifie?: boolean
   id: string
   titre: string
   slug: string | null
@@ -102,6 +125,12 @@ export interface AnnonceListeAPI {
 
 /** Item « Mes annonces » (annonce + etat propriétaire) */
 export interface MesAnnonceItemAPI {
+  /** « offre » = Je vends, « demande » = Je cherche (migration 63). */
+  sens?: SensAnnonce
+  /** Filière de la ZLECAf de l'annonce. */
+  filiere?: FiliereAnnonceAPI | null
+  /** L'auteur tient une fiche publiée de l'annuaire AfroZMarket. */
+  vendeur_verifie?: boolean
   id: string
   titre: string
   slug: string | null
@@ -113,6 +142,8 @@ export interface MesAnnonceItemAPI {
   devise: string
   prix_negociable: boolean
   pays: string
+  /** Code ISO2 du premier pays ciblé. */
+  pays_iso?: string | null
   ville: string | null
   photo_url: string | null
   quantite: number | null
@@ -199,6 +230,9 @@ export interface CreerAnnonceForm {
   contactEmail?: string
   contactAdresse?: string
   siteWebUrl?: string
+  sens?: SensAnnonce
+  /** Identifiant de la filière, '' pour aucune. */
+  filiereId?: string
 }
 
 /** Reponse API standardisee */
@@ -218,6 +252,9 @@ export interface AnnonceFiltres {
   /** Code ISO2 du pays. */
   pays?: string
   ville?: string
+  /** Slug de la filière. */
+  filiere?: string
+  sens?: SensAnnonce
   tri?: string
   page?: number
   par_page?: number
@@ -437,6 +474,9 @@ export const useMarcheAfricain = () => {
     if (form.contactEmail) fd.set('contact_email', form.contactEmail)
     if (form.contactAdresse) fd.set('contact_adresse', form.contactAdresse)
     if (form.siteWebUrl) fd.set('site_web_url', form.siteWebUrl)
+    if (form.sens) fd.set('sens', form.sens)
+    // Toujours envoyée quand le formulaire la porte : '' vide la filière en édition.
+    if (form.filiereId !== undefined) fd.set('filiere_id', form.filiereId)
     if (form.photos) {
       for (const photo of form.photos) fd.append('photos', photo)
     }
@@ -460,6 +500,8 @@ export const useMarcheAfricain = () => {
       if (filtres.prix_max != null) params.set('prix_max', String(filtres.prix_max))
       if (filtres.pays) params.set('pays', filtres.pays)
       if (filtres.ville) params.set('ville', filtres.ville)
+      if (filtres.filiere) params.set('filiere', filtres.filiere)
+      if (filtres.sens) params.set('sens', filtres.sens)
       if (filtres.tri) params.set('tri', filtres.tri)
       if (filtres.page) params.set('page', String(filtres.page))
       if (filtres.par_page) params.set('par_page', String(filtres.par_page))

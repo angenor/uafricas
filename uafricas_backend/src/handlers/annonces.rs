@@ -33,6 +33,8 @@ struct ApiResponse<T: serde::Serialize> {
 
 const CONTENU_MESSAGE_MAX: usize = 2000;
 const MAX_PHOTOS_ANNONCE: usize = 5;
+/// « offre » = Je vends, « demande » = Je cherche (migration 63).
+const SENS_VALIDES: &[&str] = &["offre", "demande"];
 const TYPES_OPERATION_MEMBRE: &[&str] =
     &["vente", "troc", "don", "opportunite_investissement"];
 const CONDITIONS_VALIDES: &[&str] = &["neuf", "occasion", "reconditionne", "non_applicable"];
@@ -95,6 +97,31 @@ async fn resoudre_secteur_annonce(
         Ok((Some(sid), None))
     } else {
         Ok((None, nettoyer_opt(secteur_autre)))
+    }
+}
+
+/// Vérifie qu'une filière existe (identifiant de `marketplace.filiere`).
+async fn verifier_filiere(pool: &PgPool, filiere_id: Option<Uuid>) -> Result<Option<Uuid>, ApiErreur> {
+    let Some(fid) = filiere_id else { return Ok(None) };
+    let existe: bool =
+        sqlx::query_scalar("SELECT EXISTS(SELECT 1 FROM marketplace.filiere WHERE id = $1)")
+            .bind(fid)
+            .fetch_one(pool)
+            .await?;
+    if !existe {
+        return Err(ApiErreur::Validation("Filière inconnue".to_string()));
+    }
+    Ok(Some(fid))
+}
+
+/// Lit le sens d'une annonce (« offre » par défaut).
+fn lire_sens(sens: &Option<String>) -> Result<&'static str, ApiErreur> {
+    match sens.as_deref() {
+        None | Some("") | Some("offre") => Ok("offre"),
+        Some("demande") => Ok("demande"),
+        Some(_) => Err(ApiErreur::Validation(
+            "Sens d'annonce invalide (offre ou demande)".to_string(),
+        )),
     }
 }
 
@@ -228,48 +255,21 @@ pub async fn lister_annonces(
         _ => "ORDER BY a.created_at DESC",
     };
 
-    // ── Requete COUNT ────────────────────────────────────────
-    let count_query = format!(
-        "SELECT COUNT(*) FROM marketplace.annonce a
-         LEFT JOIN shared.categorie c ON c.id = a.categorie_id
-         WHERE a.deleted_at IS NULL
-           AND a.etat = 'publiee'
-           AND ($1::VARCHAR IS NULL OR a.type_operation::text = ANY(string_to_array($1, ',')))
-           AND ($2::VARCHAR IS NULL OR c.nom = $2 OR c.slug = $2)
-           AND ($3::FLOAT8 IS NULL OR a.prix >= $3)
-           AND ($4::FLOAT8 IS NULL OR a.prix <= $4)
-           AND ($5::VARCHAR IS NULL OR (
-               LOWER(a.titre) LIKE $5
-               OR LOWER(a.description) LIKE $5
-               OR LOWER(COALESCE(a.ville, '')) LIKE $5
-           ))
-           AND ($6::VARCHAR IS NULL OR EXISTS (
-               SELECT 1 FROM marketplace.annonce_pays ap
-               JOIN shared.pays p ON p.id = ap.pays_id
-               WHERE ap.annonce_id = a.id AND p.code_iso2 = $6
-           ))
-           AND ($7::VARCHAR IS NULL OR LOWER(COALESCE(a.ville, '')) LIKE $7)"
-    );
+    // Filière (slug) et sens (offre / demande).
+    let filiere_filtre: Option<String> = params
+        .filiere
+        .as_deref()
+        .map(str::trim)
+        .filter(|f| !f.is_empty())
+        .map(str::to_lowercase);
+    let sens_filtre: Option<String> = params
+        .sens
+        .as_deref()
+        .filter(|s| SENS_VALIDES.contains(s))
+        .map(str::to_string);
 
-    let total: (i64,) = sqlx::query_as(&count_query)
-        .bind(&type_operation_filtre)
-        .bind(&categorie_filtre)
-        .bind(params.prix_min)
-        .bind(params.prix_max)
-        .bind(&terme_recherche)
-        .bind(&pays_filtre)
-        .bind(&ville_filtre)
-        .fetch_one(pool.get_ref())
-        .await?;
-
-    // ── Requete principale ───────────────────────────────────
-    let query = format!(
-        "SELECT {colonnes}
-         FROM marketplace.annonce a
-         LEFT JOIN shared.categorie c ON c.id = a.categorie_id
-         LEFT JOIN shared.domaine_secteur ds ON ds.id = a.secteur_id
-         JOIN iam.utilisateur u ON u.id = a.cree_par
-         WHERE a.deleted_at IS NULL
+    // Une seule clause de filtres pour le décompte et la page.
+    let filtres = "a.deleted_at IS NULL
            AND a.etat = 'publiee'
            AND ($1::VARCHAR IS NULL OR a.type_operation::text = ANY(string_to_array($1, ',')))
            AND ($2::VARCHAR IS NULL OR c.nom = $2 OR c.slug = $2)
@@ -286,8 +286,41 @@ pub async fn lister_annonces(
                WHERE ap.annonce_id = a.id AND p.code_iso2 = $6
            ))
            AND ($7::VARCHAR IS NULL OR LOWER(COALESCE(a.ville, '')) LIKE $7)
+           AND ($8::VARCHAR IS NULL OR EXISTS (
+               SELECT 1 FROM marketplace.filiere f WHERE f.id = a.filiere_id AND f.slug = $8
+           ))
+           AND ($9::VARCHAR IS NULL OR a.sens = $9)";
+
+    // ── Requete COUNT ────────────────────────────────────────
+    let count_query = format!(
+        "SELECT COUNT(*) FROM marketplace.annonce a
+         LEFT JOIN shared.categorie c ON c.id = a.categorie_id
+         WHERE {filtres}"
+    );
+
+    let total: (i64,) = sqlx::query_as(&count_query)
+        .bind(&type_operation_filtre)
+        .bind(&categorie_filtre)
+        .bind(params.prix_min)
+        .bind(params.prix_max)
+        .bind(&terme_recherche)
+        .bind(&pays_filtre)
+        .bind(&ville_filtre)
+        .bind(&filiere_filtre)
+        .bind(&sens_filtre)
+        .fetch_one(pool.get_ref())
+        .await?;
+
+    // ── Requete principale ───────────────────────────────────
+    let query = format!(
+        "SELECT {colonnes}
+         FROM marketplace.annonce a
+         LEFT JOIN shared.categorie c ON c.id = a.categorie_id
+         LEFT JOIN shared.domaine_secteur ds ON ds.id = a.secteur_id
+         JOIN iam.utilisateur u ON u.id = a.cree_par
+         WHERE {filtres}
          {order}
-         LIMIT $8 OFFSET $9",
+         LIMIT $10 OFFSET $11",
         colonnes = ANNONCE_LISTE_COLONNES,
         order = order_clause
     );
@@ -300,6 +333,8 @@ pub async fn lister_annonces(
         .bind(&terme_recherche)
         .bind(&pays_filtre)
         .bind(&ville_filtre)
+        .bind(&filiere_filtre)
+        .bind(&sens_filtre)
         .bind(par_page)
         .bind(offset)
         .fetch_all(pool.get_ref())
@@ -489,6 +524,10 @@ struct ChampsAnnonce {
     contact_email: Option<String>,
     contact_adresse: Option<String>,
     site_web_url: Option<String>,
+    sens: Option<String>,
+    filiere_id: Option<Uuid>,
+    /// Vrai si le champ filière figure dans le multipart (permet de vider en édition).
+    filiere_modifiee: bool,
 }
 
 /// Parse un multipart d'annonce : champs texte + fichiers `photos[]`.
@@ -564,6 +603,11 @@ async fn parser_multipart_annonce(
             "contact_email" => champs.contact_email = Some(valeur),
             "contact_adresse" => champs.contact_adresse = Some(valeur),
             "site_web_url" => champs.site_web_url = Some(valeur),
+            "sens" => champs.sens = Some(valeur.trim().to_lowercase()),
+            "filiere_id" => {
+                champs.filiere_modifiee = true;
+                champs.filiere_id = Uuid::parse_str(valeur.trim()).ok();
+            }
             "pays_ids" | "pays_ids[]" => {
                 for part in valeur.split(',') {
                     if let Ok(id) = Uuid::parse_str(part.trim()) {
@@ -780,8 +824,11 @@ pub async fn creer_annonce_membre(
             return Err(ApiErreur::Validation("Condition d'article invalide".to_string()));
         }
     }
-    // Prix requis et > 0 si vente
-    if type_op == "vente" {
+    // « Je cherche » : ni photo ni prix exigés (le prix éventuel est un budget).
+    let sens = lire_sens(&champs.sens)?;
+    let est_demande = sens == "demande";
+    // Prix requis et > 0 pour une vente proposée
+    if type_op == "vente" && !est_demande {
         match champs.prix {
             Some(p) if p > 0.0 => {}
             _ => {
@@ -791,7 +838,7 @@ pub async fn creer_annonce_membre(
             }
         }
     }
-    if photos.is_empty() {
+    if photos.is_empty() && !est_demande {
         return Err(ApiErreur::Validation(
             "Au moins une photo est requise".to_string(),
         ));
@@ -845,6 +892,8 @@ pub async fn creer_annonce_membre(
     let (secteur_id, secteur_autre) =
         resoudre_secteur_annonce(pool.get_ref(), champs.secteur_id, &champs.secteur_autre).await?;
 
+    let filiere_id = verifier_filiere(pool.get_ref(), champs.filiere_id).await?;
+
     let slug = format!("{}-{}", generer_slug(titre), &Uuid::new_v4().to_string()[..8]);
     let id = Uuid::new_v4();
     let prix = if type_op == "vente" { champs.prix } else { None };
@@ -855,12 +904,12 @@ pub async fn creer_annonce_membre(
           prix, devise, prix_negociable, ville, adresse, longitude, latitude,
           type_contact, quantite, etat, cree_par,
           type_annonceur, nom_entreprise, contact_telephone, contact_email,
-          contact_adresse, site_web_url, secteur_id, secteur_autre)
+          contact_adresse, site_web_url, secteur_id, secteur_autre, sens, filiere_id)
          VALUES ($1, $2, $3, $4, $5::marketplace.type_operation, $6,
                  $7::marketplace.condition_article, $8, $9, $10, $11, $12, $13, $14,
                  'messagerie_plateforme'::marketplace.type_contact, $15,
                  'publiee'::marketplace.etat_annonce, $16,
-                 $17::marketplace.type_annonceur, $18, $19, $20, $21, $22, $23, $24)",
+                 $17::marketplace.type_annonceur, $18, $19, $20, $21, $22, $23, $24, $25, $26)",
     )
     .bind(id)
     .bind(titre)
@@ -886,6 +935,8 @@ pub async fn creer_annonce_membre(
     .bind(site_web_url.as_deref())
     .bind(secteur_id)
     .bind(secteur_autre.as_deref())
+    .bind(sens)
+    .bind(filiere_id)
     .execute(pool.get_ref())
     .await?;
 
@@ -1153,6 +1204,12 @@ pub async fn modifier_annonce_membre(
         binds_str.push(type_op.clone());
         idx += 1;
     }
+    if champs.sens.is_some() {
+        let sens = lire_sens(&champs.sens)?;
+        sets.push(format!("sens = ${}", idx));
+        binds_str.push(sens.to_string());
+        idx += 1;
+    }
     if let Some(ref cond) = champs.condition_article {
         if !CONDITIONS_VALIDES.contains(&cond.as_str()) {
             return Err(ApiErreur::Validation("Condition d'article invalide".to_string()));
@@ -1276,6 +1333,19 @@ pub async fn modifier_annonce_membre(
         )
         .bind(secteur_id)
         .bind(secteur_autre.as_deref())
+        .bind(id)
+        .execute(pool.get_ref())
+        .await?;
+    }
+
+    // Filière : appliquée seulement si le champ figure, ce qui autorise le vidage.
+    if champs.filiere_modifiee {
+        let filiere_id = verifier_filiere(pool.get_ref(), champs.filiere_id).await?;
+        sqlx::query(
+            "UPDATE marketplace.annonce SET filiere_id = $1, updated_at = NOW()
+             WHERE id = $2 AND deleted_at IS NULL",
+        )
+        .bind(filiere_id)
         .bind(id)
         .execute(pool.get_ref())
         .await?;

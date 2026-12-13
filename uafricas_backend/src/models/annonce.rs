@@ -10,7 +10,13 @@ use uuid::Uuid;
 /// Les enums PostgreSQL sont castes en ::text pour compatibilite sqlx
 /// Les DECIMAL sont castes en ::float8 pour mapping vers f64
 pub const ANNONCE_LISTE_COLONNES: &str =
-    "a.id, a.titre, a.slug, a.description,
+    "a.id, a.titre, a.slug, a.description, a.sens,
+     a.filiere_id,
+     (SELECT f.slug FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_slug,
+     (SELECT f.nom FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_nom,
+     EXISTS (SELECT 1 FROM marketplace.acteur_zlecaf az
+             WHERE az.cree_par = a.cree_par AND az.etat = 'publie'
+               AND az.origine = 'inscription' AND az.deleted_at IS NULL) AS vendeur_verifie,
      a.type_operation::text AS type_operation,
      a.condition_article::text AS condition_article,
      a.prix::float8 AS prix, a.devise,
@@ -29,13 +35,21 @@ pub const ANNONCE_LISTE_COLONNES: &str =
       LIMIT 1) AS photo_url,
      (SELECT p.nom FROM marketplace.annonce_pays ap
       JOIN shared.pays p ON p.id = ap.pays_id
-      WHERE ap.annonce_id = a.id LIMIT 1) AS pays_nom";
+      WHERE ap.annonce_id = a.id LIMIT 1) AS pays_nom,
+     (SELECT p.code_iso2 FROM marketplace.annonce_pays ap
+      JOIN shared.pays p ON p.id = ap.pays_id
+      WHERE ap.annonce_id = a.id LIMIT 1) AS pays_iso";
 
 // ── Row aplati pour le listing ───────────────────────────────
 
 /// Row unifie pour la requete de listing (annonce + jointures aplaties)
 #[derive(Debug, FromRow)]
 pub struct AnnonceListeRow {
+    pub sens: String,
+    pub filiere_id: Option<Uuid>,
+    pub filiere_slug: Option<String>,
+    pub filiere_nom: Option<String>,
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -67,6 +81,7 @@ pub struct AnnonceListeRow {
     pub auteur_compte_verifie_admin: Option<bool>,
     pub photo_url: Option<String>,
     pub pays_nom: Option<String>,
+    pub pays_iso: Option<String>,
 }
 
 // ── Row pour le detail (memes champs de base) ────────────────
@@ -74,6 +89,11 @@ pub struct AnnonceListeRow {
 /// Row pour la requete de detail (sans sous-requetes, les relations sont chargees a part)
 #[derive(Debug, FromRow)]
 pub struct AnnonceDetailRow {
+    pub sens: String,
+    pub filiere_id: Option<Uuid>,
+    pub filiere_slug: Option<String>,
+    pub filiere_nom: Option<String>,
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -115,7 +135,13 @@ pub struct AnnonceDetailRow {
 
 /// Colonnes SELECT pour le detail d'une annonce
 pub const ANNONCE_DETAIL_COLONNES: &str =
-    "a.id, a.titre, a.slug, a.description,
+    "a.id, a.titre, a.slug, a.description, a.sens,
+     a.filiere_id,
+     (SELECT f.slug FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_slug,
+     (SELECT f.nom FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_nom,
+     EXISTS (SELECT 1 FROM marketplace.acteur_zlecaf az
+             WHERE az.cree_par = a.cree_par AND az.etat = 'publie'
+               AND az.origine = 'inscription' AND az.deleted_at IS NULL) AS vendeur_verifie,
      a.type_operation::text AS type_operation,
      a.condition_article::text AS condition_article,
      a.prix::float8 AS prix, a.devise,
@@ -132,6 +158,21 @@ pub const ANNONCE_DETAIL_COLONNES: &str =
      u.telephone_verifie AS auteur_telephone_verifie,
      u.documents_verifie AS auteur_documents_verifie,
      u.compte_verifie_admin AS auteur_compte_verifie_admin";
+
+/// Filière d'une annonce, servie avec elle.
+#[derive(Debug, Serialize, Clone)]
+pub struct FiliereAnnonce {
+    pub id: Uuid,
+    pub slug: String,
+    pub nom: String,
+}
+
+fn filiere(id: Option<Uuid>, slug: &Option<String>, nom: &Option<String>) -> Option<FiliereAnnonce> {
+    match (id, slug, nom) {
+        (Some(id), Some(slug), Some(nom)) => Some(FiliereAnnonce { id, slug: slug.clone(), nom: nom.clone() }),
+        _ => None,
+    }
+}
 
 // ── Rows pour les relations ──────────────────────────────────
 
@@ -181,6 +222,13 @@ pub struct AnnonceMediaResponse {
 /// DTO pour une annonce dans la liste
 #[derive(Debug, Serialize)]
 pub struct AnnonceResponse {
+    /// « offre » (Je vends) ou « demande » (Je cherche).
+    pub sens: String,
+    /// Filière de la ZLECAf : { slug, nom }.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filiere: Option<FiliereAnnonce>,
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -194,6 +242,8 @@ pub struct AnnonceResponse {
     pub devise: String,
     pub prix_negociable: bool,
     pub pays: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_iso: Option<String>,
     pub ville: Option<String>,
     pub tel: Option<String>,
     pub photo_url: Option<String>,
@@ -207,6 +257,13 @@ pub struct AnnonceResponse {
 /// DTO pour le detail d'une annonce
 #[derive(Debug, Serialize)]
 pub struct AnnonceDetailResponse {
+    /// « offre » (Je vends) ou « demande » (Je cherche).
+    pub sens: String,
+    /// Filière de la ZLECAf : { slug, nom }.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filiere: Option<FiliereAnnonce>,
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -269,7 +326,13 @@ pub struct ContacterAuteurRequest {
 
 /// Colonnes SELECT pour « Mes annonces » (inclut `etat`, vue propriétaire).
 pub const MES_ANNONCES_COLONNES: &str =
-    "a.id, a.titre, a.slug, a.description,
+    "a.id, a.titre, a.slug, a.description, a.sens,
+     a.filiere_id,
+     (SELECT f.slug FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_slug,
+     (SELECT f.nom FROM marketplace.filiere f WHERE f.id = a.filiere_id) AS filiere_nom,
+     EXISTS (SELECT 1 FROM marketplace.acteur_zlecaf az
+             WHERE az.cree_par = a.cree_par AND az.etat = 'publie'
+               AND az.origine = 'inscription' AND az.deleted_at IS NULL) AS vendeur_verifie,
      a.type_operation::text AS type_operation,
      a.condition_article::text AS condition_article,
      a.prix::float8 AS prix, a.devise,
@@ -289,11 +352,19 @@ pub const MES_ANNONCES_COLONNES: &str =
      (SELECT p.nom FROM marketplace.annonce_pays ap
       JOIN shared.pays p ON p.id = ap.pays_id
       WHERE ap.annonce_id = a.id LIMIT 1) AS pays_nom,
+     (SELECT p.code_iso2 FROM marketplace.annonce_pays ap
+      JOIN shared.pays p ON p.id = ap.pays_id
+      WHERE ap.annonce_id = a.id LIMIT 1) AS pays_iso,
      (SELECT COUNT(*) FROM marketplace.annonce_media am WHERE am.annonce_id = a.id) AS nombre_medias";
 
 /// Row pour « Mes annonces » (listing propriétaire avec état).
 #[derive(Debug, FromRow)]
 pub struct MesAnnonceRow {
+    pub sens: String,
+    pub filiere_id: Option<Uuid>,
+    pub filiere_slug: Option<String>,
+    pub filiere_nom: Option<String>,
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -322,12 +393,20 @@ pub struct MesAnnonceRow {
     pub auteur_compte_verifie_admin: Option<bool>,
     pub photo_url: Option<String>,
     pub pays_nom: Option<String>,
+    pub pays_iso: Option<String>,
     pub nombre_medias: i64,
 }
 
 /// DTO d'un item « Mes annonces » (étend la réponse de liste avec `etat`).
 #[derive(Debug, Serialize)]
 pub struct MesAnnoncesItemResponse {
+    /// « offre » (Je vends) ou « demande » (Je cherche).
+    pub sens: String,
+    /// Filière de la ZLECAf : { slug, nom }.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filiere: Option<FiliereAnnonce>,
+    /// L'auteur tient une fiche publiée de l'annuaire AfroZMarket.
+    pub vendeur_verifie: bool,
     pub id: Uuid,
     pub titre: String,
     pub slug: Option<String>,
@@ -339,6 +418,8 @@ pub struct MesAnnoncesItemResponse {
     pub devise: String,
     pub prix_negociable: bool,
     pub pays: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_iso: Option<String>,
     pub ville: Option<String>,
     pub photo_url: Option<String>,
     pub quantite: Option<i32>,
@@ -353,6 +434,9 @@ pub struct MesAnnoncesItemResponse {
 impl MesAnnonceRow {
     pub fn to_response(&self) -> MesAnnoncesItemResponse {
         MesAnnoncesItemResponse {
+            sens: self.sens.clone(),
+            filiere: filiere(self.filiere_id, &self.filiere_slug, &self.filiere_nom),
+            vendeur_verifie: self.vendeur_verifie,
             id: self.id,
             titre: self.titre.clone(),
             slug: self.slug.clone(),
@@ -366,6 +450,7 @@ impl MesAnnonceRow {
             devise: self.devise.clone().unwrap_or_else(|| "XOF".to_string()),
             prix_negociable: self.prix_negociable.unwrap_or(false),
             pays: self.pays_nom.clone().unwrap_or_else(|| "Non spécifié".to_string()),
+            pays_iso: self.pays_iso.clone(),
             ville: self.ville.clone(),
             photo_url: self.photo_url.clone(),
             quantite: self.quantite,
@@ -410,6 +495,10 @@ pub struct AnnonceQueryParams {
     pub pays: Option<String>,
     /// Ville, comparée sans casse (contient).
     pub ville: Option<String>,
+    /// Slug d'une filière de la ZLECAf.
+    pub filiere: Option<String>,
+    /// « offre » ou « demande ».
+    pub sens: Option<String>,
     pub tri: Option<String>,
     pub page: Option<i64>,
     pub par_page: Option<i64>,
@@ -461,6 +550,9 @@ impl AnnonceListeRow {
     /// Convertir une row de listing en DTO de reponse
     pub fn to_response(&self) -> AnnonceResponse {
         AnnonceResponse {
+            sens: self.sens.clone(),
+            filiere: filiere(self.filiere_id, &self.filiere_slug, &self.filiere_nom),
+            vendeur_verifie: self.vendeur_verifie,
             id: self.id,
             titre: self.titre.clone(),
             slug: self.slug.clone(),
@@ -475,6 +567,7 @@ impl AnnonceListeRow {
             devise: self.devise.clone().unwrap_or_else(|| "XOF".to_string()),
             prix_negociable: self.prix_negociable.unwrap_or(false),
             pays: self.pays_nom.clone().unwrap_or_else(|| "Non spécifié".to_string()),
+            pays_iso: self.pays_iso.clone(),
             ville: self.ville.clone(),
             tel: self.contact_info.clone(),
             photo_url: self.photo_url.clone(),
@@ -511,6 +604,9 @@ impl AnnonceDetailRow {
         let est_entreprise = self.type_annonceur.as_deref() == Some("entreprise");
 
         AnnonceDetailResponse {
+            sens: self.sens.clone(),
+            filiere: filiere(self.filiere_id, &self.filiere_slug, &self.filiere_nom),
+            vendeur_verifie: self.vendeur_verifie,
             id: self.id,
             titre: self.titre.clone(),
             slug: self.slug.clone(),

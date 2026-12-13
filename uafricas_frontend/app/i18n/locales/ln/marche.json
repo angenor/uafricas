@@ -53,7 +53,11 @@
     "chargement_favoris": "Libunga na ntango ya koyeisa oyo bolingi mingi"
   },
   "carte": {
-    "quantite_min": "Moke {n} biloko"
+    "quantite_min": "Moke {n} biloko",
+    "vendeur_verifie": "Moteki oyo batalelaki",
+    "acheteur_verifie": "Mosombi oyo batalelaki",
+    "budget": "Mbongo ebongisami: {prix}",
+    "verifie_aide": "akomami na buku ya AfroZMarket"
   },
   "fil": {
     "publie": "Epanzami {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Nkombo ya kompani esengeli.",
       "lien": "Lyɛni esengeli kobanda na http:// to https://.",
       "generique": "Libunga moko esalemi."
-    }
+    },
+    "filiere": "Etando",
+    "toutes_filieres": "Bitando nyonso",
+    "aucune_filiere": "Etando moko te",
+    "filiere_aide": "Kakao, kasho, bilamba… Sango ekomonana na lokasa ya ekolo mpe na karte ya etando.",
+    "budget": "Mbongo ebongisami"
   },
   "pagination": "Lokasa {page} / {total}",
   "modale_sous_titre": "Koteka, kosombana, likabo to libaku ya kotia mbongo",
@@ -292,5 +301,16 @@
     "fiche_publique": "Lokasa ya bato nyonso, ekipe ya AfricanS nde esangisaki yango",
     "source": "esika ewutaki",
     "verifiee_le": "Etalelami na {date}"
+  },
+  "sens": {
+    "libelle": "Sango na yo",
+    "toutes": "Nyonso",
+    "je_vends": "Nateka",
+    "je_cherche": "Nazali koluka",
+    "je_vends_aide": "Likabo: eloko, mosala, to ebele.",
+    "je_cherche_aide": "Bosɛngi ya kosomba: oyo olingi kosomba.",
+    "demande_achat": "Bosɛngi ya kosomba",
+    "sur_devis": "Na motuya oyo bakoyokana",
+    "publier_demande": "Kotia bosɛngi ya kosomba"
   }
 }

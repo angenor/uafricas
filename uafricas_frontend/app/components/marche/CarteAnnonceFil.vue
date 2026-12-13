@@ -17,7 +17,7 @@
     <template #bandeau>
       <p class="flex items-center gap-2 px-4 py-2 text-[13px]/[1.4] font-bold text-white" :class="tonBandeau">
         <font-awesome-icon icon="fa-solid fa-store" />
-        {{ t('marche.fil.bandeau', { type: libelleTypeEchange(annonce.type_echange) }) }}
+        {{ annonce.sens === 'demande' ? t('marche.sens.demande_achat') : t('marche.fil.bandeau', { type: libelleTypeEchange(annonce.type_echange) }) }}
       </p>
     </template>
 
@@ -57,7 +57,12 @@ const auteur = computed(() => ({
  */
 const nomTerritoire = useNomTerritoire()
 const etiquettes = computed(() => [
-  props.annonce.type_echange === 'Vente' || props.annonce.type_echange === "Opportunité d'investissement"
+  // Une demande d'achat porte un budget, ou rien : « sur devis ».
+  props.annonce.sens === 'demande'
+    ? (props.annonce.prix > 0
+        ? t('marche.carte.budget', { prix: prixLocal(props.annonce.prix, props.annonce.devise) })
+        : t('marche.sens.sur_devis'))
+    : props.annonce.type_echange === 'Vente' || props.annonce.type_echange === "Opportunité d'investissement"
     ? prixLocal(props.annonce.prix, props.annonce.devise)
     : t('marche.fil.sans_contrepartie'),
   props.annonce.categorie,

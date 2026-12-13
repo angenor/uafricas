@@ -63,7 +63,10 @@ pub async fn carte(
                 ($1::text IS NOT NULL AND EXISTS (
                     SELECT 1 FROM marketplace.filiere_pays fp
                     JOIN marketplace.filiere f ON f.id = fp.filiere_id
-                    WHERE fp.pays_id = p.id AND f.slug = $1)) AS a_filiere
+                    WHERE fp.pays_id = p.id AND f.slug = $1)) AS a_filiere,
+                (SELECT fp.rang FROM marketplace.filiere_pays fp
+                 JOIN marketplace.filiere f ON f.id = fp.filiere_id
+                 WHERE fp.pays_id = p.id AND f.slug = $1) AS rang_filiere
          FROM shared.pays p
          WHERE p.continent = 'Afrique' AND p.actif = TRUE AND p.code_iso2 IS NOT NULL
          ORDER BY p.nom",
@@ -122,7 +125,17 @@ pub async fn obtenir_pays(
     .fetch_all(pool.get_ref())
     .await?;
 
+    let (nb_annonces,): (i64,) = sqlx::query_as(
+        "SELECT COUNT(*) FROM marketplace.annonce a
+         JOIN marketplace.annonce_pays ap ON ap.annonce_id = a.id
+         WHERE ap.pays_id = $1 AND a.etat = 'publiee' AND a.deleted_at IS NULL",
+    )
+    .bind(id)
+    .fetch_one(pool.get_ref())
+    .await?;
+
     Ok(ok(PaysZlecafResponse {
+        nb_annonces,
         pays: PaysRef { id, nom, code_iso2 },
         filieres,
         acteurs: acteurs.into_iter().map(|a| a.vers_reponse(false)).collect(),

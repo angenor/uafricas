@@ -5,8 +5,30 @@
     <!-- `v-show` et non `v-if` : l'étape des photos porte un champ de fichier,
          qui perdrait l'affichage du fichier choisi à chaque démontage. -->
     <div v-show="etapeCourante === 0" class="flex flex-col gap-6">
-      <!-- Type d'opération -->
+      <!-- Sens : je vends ou je cherche (demande d'achat) -->
       <div>
+        <span class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.sens.libelle') }} *</span>
+        <div role="radiogroup" :aria-label="$t('marche.sens.libelle')" class="grid grid-cols-2 gap-3">
+          <button
+            v-for="s in SENS_FORM"
+            :key="s.valeur"
+            type="button"
+            role="radio"
+            :aria-checked="form.sens === s.valeur"
+            class="flex flex-col items-start gap-0.5 rounded border px-3 py-2.5 text-start transition"
+            :class="form.sens === s.valeur
+              ? 'border-af-chocolat bg-af-chocolat/10 text-af-chocolat'
+              : 'border-af-bordure text-af-corps hover:border-af-chocolat'"
+            @click="form.sens = s.valeur"
+          >
+            <span class="text-sm font-semibold">{{ $t(s.libelle) }}</span>
+            <span class="text-xs text-af-atone">{{ $t(s.aide) }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Type d'opération (une demande d'achat est toujours un achat) -->
+      <div v-if="form.sens !== 'demande'">
         <label class="block text-sm font-semibold text-af-corps mb-2">{{ $t('marche.form.type_annonce') }} *</label>
         <div class="grid grid-cols-2 gap-3">
           <button
@@ -105,13 +127,31 @@
           />
         </div>
       </div>
+      <!-- Filière de la ZLECAf : l'annonce paraît sur la page du pays et la carte de la filière -->
+      <div>
+        <label class="block text-sm font-semibold text-af-corps mb-2" for="filiere">
+          {{ $t('marche.form.filiere') }} <span class="text-af-atone-2 font-normal">({{ $t('marche.form.facultatif') }})</span>
+        </label>
+        <select
+          id="filiere"
+          v-model="form.filiereId"
+          class="w-full px-4 py-2.5 border border-af-bordure rounded-lg bg-af-surface focus:outline-hidden focus:ring-2 focus:ring-af-vert"
+        >
+          <option value="">{{ $t('marche.form.aucune_filiere') }}</option>
+          <option v-for="f in filieresTriees" :key="f.id" :value="f.id">{{ f.nom }}</option>
+        </select>
+        <p class="mt-1 text-xs text-af-atone">{{ $t('marche.form.filiere_aide') }}</p>
+      </div>
     </div>
 
     <div v-show="etapeCourante === 1" class="flex flex-col gap-6">
-      <!-- Prix (vente uniquement) -->
+      <!-- Prix (vente uniquement) ; pour une demande, un budget facultatif -->
       <div v-if="form.typeEchange === 'Vente'" class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-1">
-          <label class="block text-sm font-semibold text-af-corps mb-2" for="prix">{{ $t('marche.form.prix') }} *</label>
+          <label class="block text-sm font-semibold text-af-corps mb-2" for="prix">
+            <template v-if="form.sens === 'demande'">{{ $t('marche.form.budget') }} <span class="text-af-atone-2 font-normal">({{ $t('marche.form.facultatif') }})</span></template>
+            <template v-else>{{ $t('marche.form.prix') }} *</template>
+          </label>
           <input
             id="prix"
             v-model.number="form.prix"
@@ -257,7 +297,7 @@
       <!-- Ajout de photos -->
       <div>
         <label class="block text-sm font-semibold text-af-corps mb-2">
-          {{ mode === 'edition' ? $t('marche.form.ajouter_photos') : $t('marche.form.photos') + ' *' }}
+          {{ mode === 'edition' ? $t('marche.form.ajouter_photos') : $t('marche.form.photos') + (form.sens === 'demande' ? '' : ' *') }}
           <span class="font-normal text-af-atone-2">{{ $t('marche.form.photos_aide', { n: MAX_PHOTOS }) }}</span>
         </label>
         <input
@@ -421,7 +461,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import {
   useMarcheAfricain,
   TYPES_ECHANGE,
@@ -434,14 +474,20 @@ import {
   type CreerAnnonceForm,
   type TypeEchange,
   type Devise,
+  type SensAnnonce,
 } from '~/composables/useMarcheAfricain'
+import { useZlecaf, type FiliereAPI } from '~/composables/useZlecaf'
 
 const props = withDefaults(
   defineProps<{
     mode?: 'creation' | 'edition'
     annonce?: AnnonceDetailAPI | null
+    /** Sens proposé à la création (« Je cherche » depuis les demandes). */
+    sensInitial?: SensAnnonce
+    /** Slug de la filière filtrée sur la liste, proposée à la création. */
+    filiereInitiale?: string
   }>(),
-  { mode: 'creation', annonce: null },
+  { mode: 'creation', annonce: null, sensInitial: 'offre', filiereInitiale: '' },
 )
 
 const emit = defineEmits<{
@@ -456,6 +502,12 @@ const TAILLE_MAX = 3 * 1024 * 1024
 const TYPES_MIME = ['image/jpeg', 'image/png', 'image/webp']
 
 const typesEchange = TYPES_ECHANGE
+const SENS_FORM = [
+  { valeur: 'offre' as const, libelle: 'marche.sens.je_vends', aide: 'marche.sens.je_vends_aide' },
+  { valeur: 'demande' as const, libelle: 'marche.sens.je_cherche', aide: 'marche.sens.je_cherche_aide' }]
+const { listerFilieres } = useZlecaf()
+const filieres = ref<FiliereAPI[]>([])
+const filieresTriees = computed(() => [...filieres.value].sort((a, b) => a.nom.localeCompare(b.nom)))
 const devises = DEVISES
 
 const { listerCategories, listerSecteurs, listerTerritoires, creerAnnonce, modifierAnnonce, supprimerMedia, erreur } =
@@ -529,6 +581,8 @@ const form = reactive<CreerAnnonceForm>({
   contactEmail: props.annonce?.contact_email ?? '',
   contactAdresse: props.annonce?.contact_adresse ?? '',
   siteWebUrl: props.annonce?.site_web_url ?? '',
+  sens: props.annonce?.sens ?? props.sensInitial,
+  filiereId: props.annonce?.filiere?.id ?? '',
 })
 
 const totalPhotos = computed(() => photosExistantes.value.length + nouvellesPhotos.value.length)
@@ -593,13 +647,13 @@ const manqueEtape = (i: number): string | null => {
       if (!form.categorieId) return t('marche.form.erreurs.categorie')
       return null
     case 1:
-      if (form.typeEchange === 'Vente' && (!form.prix || form.prix <= 0)) {
+      if (form.typeEchange === 'Vente' && form.sens !== 'demande' && (!form.prix || form.prix <= 0)) {
         return t('marche.form.erreurs.prix')
       }
       return null
     case 2:
       // En édition, les photos déjà en ligne suffisent.
-      if (props.mode === 'creation' && nouvellesPhotos.value.length === 0) {
+      if (props.mode === 'creation' && form.sens !== 'demande' && nouvellesPhotos.value.length === 0) {
         return t('marche.form.erreurs.photo_requise')
       }
       return null
@@ -657,12 +711,20 @@ const soumettre = async () => {
   }
 }
 
+// Une demande d'achat est un achat : ni troc ni don.
+watch(() => form.sens, (s) => { if (s === 'demande') form.typeEchange = 'Vente' })
+
 onMounted(async () => {
-  const [cats, secs, terrs] = await Promise.all([
+  const [cats, secs, terrs, fils] = await Promise.all([
     listerCategories(),
     listerSecteurs(),
     listerTerritoires(),
+    listerFilieres().catch(() => null),
   ])
+  filieres.value = fils ?? []
+  if (!props.annonce && props.filiereInitiale) {
+    form.filiereId = filieres.value.find(f => f.slug === props.filiereInitiale)?.id ?? ''
+  }
   categories.value = cats
   secteurs.value = secs
   territoires.value = terrs

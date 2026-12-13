@@ -45,6 +45,22 @@ export const LIBELLES_ETAT: Record<EtatActeur, string> = {
   suspendu: 'Suspendue',
 }
 
+/** Icône d'une famille de filières (les filières n'ont pas d'icône propre). */
+export const ICONES_FAMILLE: Record<string, string> = {
+  agriculture: 'fa-solid fa-seedling',
+  peche_elevage: 'fa-solid fa-fish',
+  mines: 'fa-solid fa-gem',
+  energie: 'fa-solid fa-bolt',
+  industrie: 'fa-solid fa-industry',
+  services: 'fa-solid fa-suitcase',
+}
+
+/** Outils officiels de la ZLECAf : tarifs et règles d'origine. */
+export const OUTILS_ZLECAF = {
+  etariff: 'https://etariff.au-afcfta.org/',
+  regles_origine: 'https://au-afcfta.org/wp-content/uploads/2024/02/RoO-Manual-English.pdf',
+}
+
 export const FAMILLES_FILIERE: Record<string, string> = {
   agriculture: 'Agriculture et forêt',
   peche_elevage: 'Pêche et élevage',
@@ -78,6 +94,8 @@ export interface PaysCarteAPI {
   nb_filieres: number
   nb_acteurs: number
   a_filiere: boolean
+  /** Rang (1 à 10) de la filière demandée dans ce pays. */
+  rang_filiere: number | null
 }
 
 export interface PaysRefAPI {
@@ -118,6 +136,8 @@ export interface ActeurListeAPI {
 }
 
 export interface PaysZlecafAPI {
+  /** Annonces publiées qui ciblent ce pays. */
+  nb_annonces: number
   pays: PaysRefAPI
   filieres: FilierePaysAPI[]
   acteurs: ActeurAPI[]

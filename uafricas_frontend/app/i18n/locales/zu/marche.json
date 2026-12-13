@@ -53,7 +53,11 @@
     "chargement_favoris": "Iphutha ekulayisheni okuthandwayo"
   },
   "carte": {
-    "quantite_min": "Okungenani amayunithi angu-{n}"
+    "quantite_min": "Okungenani amayunithi angu-{n}",
+    "vendeur_verifie": "Umthengisi oqinisekisiwe",
+    "acheteur_verifie": "Umthengi oqinisekisiwe",
+    "budget": "Isabelomali: {prix}",
+    "verifie_aide": "ubhalisiwe kuhla lwemibhalo lwe-AfroZMarket"
   },
   "fil": {
     "publie": "Kushicilelwe {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Igama lenkampani liyadingeka.",
       "lien": "Isixhumanisi kufanele siqale ngo-http:// noma https://.",
       "generique": "Kube nephutha."
-    }
+    },
+    "filiere": "Umkhakha",
+    "toutes_filieres": "Yonke imikhakha",
+    "aucune_filiere": "Awukho umkhakha",
+    "filiere_aide": "Ukhokho, ukhashu, izindwangu… Isikhangiso sizovela ekhasini lezwe nasemephini yomkhakha.",
+    "budget": "Isabelomali"
   },
   "pagination": "Ikhasi {page} / {total}",
   "modale_sous_titre": "Ukuthengisa, ukushintshana, isipho noma ithuba lokutshala imali",
@@ -292,5 +301,16 @@
     "fiche_publique": "Ikhadi lomphakathi, elihlanganiswe yithimba le-AfricanS",
     "source": "umthombo",
     "verifiee_le": "Kuqinisekiswe ngo-{date}"
+  },
+  "sens": {
+    "libelle": "Isikhangiso sakho",
+    "toutes": "Konke",
+    "je_vends": "Ngiyathengisa",
+    "je_cherche": "Ngifuna",
+    "je_vends_aide": "Okunikezwayo: umkhiqizo, insizakalo, inqwaba.",
+    "je_cherche_aide": "Isicelo sokuthenga: lokho ofuna ukukuthenga.",
+    "demande_achat": "Isicelo sokuthenga",
+    "sur_devis": "Ngesilinganiso sentengo",
+    "publier_demande": "Shicilela isicelo sokuthenga"
   }
 }

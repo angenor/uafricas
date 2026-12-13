@@ -53,7 +53,11 @@
     "chargement_favoris": "ተወዳጆችን በመጫን ላይ ስህተት ተፈጥሯል"
   },
   "carte": {
-    "quantite_min": "ቢያንስ {n} ብዛት"
+    "quantite_min": "ቢያንስ {n} ብዛት",
+    "vendeur_verifie": "የተረጋገጠ ሻጭ",
+    "acheteur_verifie": "የተረጋገጠ ገዢ",
+    "budget": "በጀት፦ {prix}",
+    "verifie_aide": "በAfroZMarket ማውጫ ውስጥ የተመዘገበ"
   },
   "fil": {
     "publie": "{quand} ታትሟል",
@@ -191,7 +195,12 @@
       "nom_entreprise": "የኩባንያው ስም ያስፈልጋል።",
       "lien": "ሊንኩ በhttp:// ወይም በhttps:// መጀመር አለበት።",
       "generique": "ስህተት ተፈጥሯል።"
-    }
+    },
+    "filiere": "ዘርፍ",
+    "toutes_filieres": "ሁሉም ዘርፎች",
+    "aucune_filiere": "ምንም ዘርፍ",
+    "filiere_aide": "ካካዎ፣ ካሼው፣ ጨርቃጨርቅ… ማስታወቂያው በአገሩ ገጽ እና በዘርፉ ካርታ ላይ ይታያል።",
+    "budget": "በጀት"
   },
   "pagination": "ገጽ {page} / {total}",
   "modale_sous_titre": "ሽያጭ፣ ልውውጥ፣ ስጦታ ወይም የኢንቨስትመንት ዕድል",
@@ -292,5 +301,16 @@
     "fiche_publique": "ይፋዊ መረጃ፣ በAfricanS ቡድን የተሰበሰበ",
     "source": "ምንጭ",
     "verifiee_le": "በ{date} ተረጋግጧል"
+  },
+  "sens": {
+    "libelle": "ማስታወቂያዎ",
+    "toutes": "ሁሉም",
+    "je_vends": "እሸጣለሁ",
+    "je_cherche": "እፈልጋለሁ",
+    "je_vends_aide": "ቅናሽ፦ ምርት፣ አገልግሎት ወይም ጭነት።",
+    "je_cherche_aide": "የግዢ ጥያቄ፦ መግዛት የሚፈልጉት።",
+    "demande_achat": "የግዢ ጥያቄ",
+    "sur_devis": "በዋጋ ግምት",
+    "publier_demande": "የግዢ ጥያቄ ያትሙ"
   }
 }

@@ -1,10 +1,16 @@
 <script setup lang="ts">
 /**
- * AfroZMarket, page d'un pays : ses filières (5 à 10, par ordre d'importance)
- * et ses acteurs vérifiés, rangés par type. Les transporteurs, transitaires et
- * vendeurs qui couvrent toute l'Afrique suivent, à part.
+ * AfroZMarket, page d'un pays : le guichet du pays (étape 2 de la refonte,
+ * `documentations/afrozmarket-refonte-2026-12-13.html`), en trois onglets :
+ *   - « Ce qu'il vend » : ses filières (5 à 10, par ordre d'importance) ;
+ *   - « Qui contacter » : ses acteurs, rangés par type, puis ceux qui couvrent
+ *     toute l'Afrique ; un type absent est dit, avec l'appel à s'inscrire ;
+ *   - « Annonces » : les offres et demandes qui ciblent le pays.
+ * « Ce qu'il achète » (importations) attend ses données : pas d'onglet vide.
+ * L'onglet se garde dans l'URL (`?onglet=contacts`), pour qu'on le partage.
  */
-import { useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, type PaysZlecafAPI } from '~/composables/useZlecaf'
+import { useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, OUTILS_ZLECAF, type PaysZlecafAPI } from '~/composables/useZlecaf'
+import { useMarcheAfricain, type AnnonceAPI } from '~/composables/useMarcheAfricain'
 
 definePageMeta({ layout: false })
 
@@ -37,6 +43,48 @@ const groupes = computed(() =>
     .map(t => ({ ...t, acteurs: fiche.value?.acteurs.filter(a => a.type_acteur === t.valeur) ?? [] }))
     .filter(g => g.acteurs.length),
 )
+/** Les types d'acteurs nationaux encore absents : on le dit plutôt que de taire le vide. */
+const typesManquants = computed(() =>
+  TYPES_ACTEUR.filter(t => !fiche.value?.acteurs.some(a => a.type_acteur === t.valeur)),
+)
+
+// ─── Onglets ────────────────────────────────────────────────────────────────
+type Onglet = 'filieres' | 'contacts' | 'annonces'
+const ONGLETS: Onglet[] = ['filieres', 'contacts', 'annonces']
+const lireOnglet = (): Onglet => {
+  const v = route.query.onglet
+  return typeof v === 'string' && (ONGLETS as string[]).includes(v) ? v as Onglet : 'filieres'
+}
+const onglet = ref<Onglet>(lireOnglet())
+watch(() => route.query.onglet, () => { onglet.value = lireOnglet() })
+watch(onglet, (v) => {
+  if (v !== lireOnglet()) navigateTo({ query: { ...route.query, onglet: v === 'filieres' ? undefined : v } }, { replace: true })
+  if (v === 'annonces') chargerAnnonces()
+})
+const onglets = computed(() => [
+  { valeur: 'filieres', libelle: 'Ses filières' },
+  { valeur: 'contacts', libelle: `Contacts (${(fiche.value?.acteurs.length ?? 0)})` },
+  { valeur: 'annonces', libelle: `Annonces (${fiche.value?.nb_annonces ?? 0})` },
+])
+
+// ─── Annonces du pays (chargées à l'ouverture de l'onglet) ──────────────────
+const { listerAnnonces } = useMarcheAfricain()
+const annonces = ref<AnnonceAPI[]>([])
+const annoncesChargees = ref(false)
+const chargementAnnonces = ref(false)
+const chargerAnnonces = async () => {
+  if (annoncesChargees.value) return
+  chargementAnnonces.value = true
+  try {
+    annonces.value = (await listerAnnonces({ pays: iso.value, par_page: 6 }))?.annonces ?? []
+    annoncesChargees.value = true
+  }
+  finally {
+    chargementAnnonces.value = false
+  }
+}
+watch(iso, () => { annoncesChargees.value = false; if (onglet.value === 'annonces') chargerAnnonces() })
+onMounted(() => { if (onglet.value === 'annonces') chargerAnnonces() })
 
 const inscriptionOuverte = ref(false)
 const confirmation = ref(false)
@@ -87,41 +135,57 @@ const sInscrire = () => {
             {{ fiche.acteurs.length }} acteur{{ fiche.acteurs.length > 1 ? 's' : '' }}
           </p>
         </div>
-        <CommonBoutonPartager class="ml-auto" :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />
+        <!-- Enveloppé : le composant rend un fragment, une classe posée dessus se perd. -->
+        <div class="ms-auto">
+          <CommonBoutonPartager :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />
+        </div>
       </header>
 
-      <section aria-labelledby="titre-filieres" class="flex flex-col gap-4">
-        <h2 id="titre-filieres" class="text-[22px]/[1.3] text-af-encre">Les filières</h2>
-        <ol v-if="fiche.filieres.length" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <li
-            v-for="f in fiche.filieres"
-            :key="f.id"
-            class="flex items-start gap-3 rounded border border-af-bordure bg-af-surface p-4"
-          >
-            <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-fond text-[13px]/[1] font-semibold tabular-nums text-af-chocolat">
-              {{ f.rang }}
-            </span>
-            <div class="min-w-0">
-              <NuxtLink
-                :to="{ path: '/marche-africain', query: { filiere: f.slug } }"
-                class="text-[16px]/[1.3] font-semibold text-af-encre hover:text-af-chocolat hover:underline"
-                :title="`Où trouve-t-on : ${f.nom} ?`"
-              >{{ f.nom }}</NuxtLink>
-              <p class="text-[12px]/[1.4] text-af-atone">{{ FAMILLES_FILIERE[f.famille] }}</p>
-              <p v-if="f.precision" class="mt-1 text-[14px]/[1.4] text-af-corps">{{ f.precision }}</p>
-            </div>
-          </li>
-        </ol>
-        <p v-else class="text-[14px]/[1.5] text-af-corps">Les filières de ce pays n’ont pas encore été renseignées.</p>
-        <p class="text-[12px]/[1.4] text-af-atone">
-          Principales exportations d’après l’Observatoire de la complexité économique et la CNUCED.
-        </p>
-      </section>
+      <!-- Commercer avec ce pays : les outils officiels de la ZLECAf -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 rounded border border-af-bordure bg-af-surface px-4 py-3 text-[14px]/[1.4]">
+        <span class="font-semibold text-af-encre">Commercer avec ce pays</span>
+        <a :href="OUTILS_ZLECAF.etariff" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-af-chocolat hover:underline">
+          Droits de douane ZLECAf (e-Tariff Book)
+          <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" class="size-3" />
+        </a>
+        <a :href="OUTILS_ZLECAF.regles_origine" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-af-chocolat hover:underline">
+          Règles d’origine (manuel, en anglais)
+          <font-awesome-icon icon="fa-solid fa-arrow-up-right-from-square" class="size-3" />
+        </a>
+      </div>
 
-      <section aria-labelledby="titre-acteurs" class="flex flex-col gap-6">
-        <h2 id="titre-acteurs" class="text-[22px]/[1.3] text-af-encre">Les acteurs</h2>
+      <div class="flex flex-col gap-6">
+        <AfricansOnglets v-model="onglet" :onglets="onglets" />
 
-        <template v-if="groupes.length">
+        <section v-if="onglet === 'filieres'" role="tabpanel" aria-label="Ce qu’il vend" class="flex flex-col gap-4">
+          <ol v-if="fiche.filieres.length" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <li
+              v-for="f in fiche.filieres"
+              :key="f.id"
+              class="flex items-start gap-3 rounded border border-af-bordure bg-af-surface p-4"
+            >
+              <span class="grid size-7 shrink-0 place-items-center rounded-full bg-af-fond text-[13px]/[1] font-semibold tabular-nums text-af-chocolat">
+                {{ f.rang }}
+              </span>
+              <div class="min-w-0">
+                <NuxtLink
+                  :to="{ path: '/marche-africain', query: { filiere: f.slug } }"
+                  class="text-[16px]/[1.3] font-semibold text-af-encre hover:text-af-chocolat hover:underline"
+                  :title="`Où trouve-t-on : ${f.nom} ?`"
+                >{{ f.nom }}</NuxtLink>
+                <p class="text-[12px]/[1.4] text-af-atone">{{ FAMILLES_FILIERE[f.famille] }}</p>
+                <p v-if="f.precision" class="mt-1 text-[14px]/[1.4] text-af-corps">{{ f.precision }}</p>
+              </div>
+            </li>
+          </ol>
+          <p v-else class="text-[14px]/[1.5] text-af-corps">Les filières de ce pays n’ont pas encore été renseignées.</p>
+          <p class="text-[12px]/[1.4] text-af-atone">
+            Principales exportations d’après l’Observatoire de la complexité économique et la CNUCED.
+            Ce que le pays achète aux autres pays d’Afrique viendra ensuite.
+          </p>
+        </section>
+
+        <section v-else-if="onglet === 'contacts'" role="tabpanel" aria-label="Qui contacter" class="flex flex-col gap-6">
           <div v-for="g in groupes" :key="g.valeur" class="flex flex-col gap-3">
             <h3 class="flex items-center gap-2 text-[16px]/[1.3] text-af-encre">
               <font-awesome-icon :icon="g.icone" class="size-4 text-af-chocolat" />
@@ -132,27 +196,68 @@ const sInscrire = () => {
               <MarcheZlecafCarteActeur v-for="a in g.acteurs" :key="a.id" :acteur="a" sans-pays />
             </div>
           </div>
-        </template>
 
-        <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
-          <p class="text-[16px]/[1.4] font-semibold text-af-encre">Aucun acteur pour l’instant</p>
-          <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
-            Ministère du commerce, chambre de commerce, organisme de filière, exportateur, transitaire :
-            inscrivez votre organisation pour qu’on vous trouve.
-          </p>
-          <AfricansBouton class="mt-6" icone="fa-solid fa-plus" @click="sInscrire">Inscrire mon organisation</AfricansBouton>
-        </div>
-      </section>
+          <!-- Ce qui manque encore, type par type : l'annuaire ne s'ouvre jamais muet. -->
+          <div v-if="typesManquants.length" class="rounded-lg border border-af-bordure bg-af-surface p-5">
+            <p class="text-[16px]/[1.4] font-semibold text-af-encre">
+              {{ groupes.length ? 'Encore personne pour :' : 'Aucun acteur pour l’instant' }}
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li
+                v-for="m in typesManquants"
+                :key="m.valeur"
+                class="inline-flex items-center gap-1.5 rounded-full bg-af-fond px-3 py-1 text-[12px]/[1.4] text-af-corps"
+              >
+                <font-awesome-icon :icon="m.icone" class="size-3 text-af-atone" />
+                {{ m.pluriel }}
+              </li>
+            </ul>
+            <p class="mt-3 max-w-prose text-[14px]/[1.5] text-af-corps">
+              Vous en êtes un dans ce pays, ou vous le desservez ? Inscrivez votre organisation : l’équipe la vérifie avant de la publier.
+            </p>
+            <AfricansBouton class="mt-4" icone="fa-solid fa-plus" @click="sInscrire">Inscrire mon organisation</AfricansBouton>
+          </div>
 
-      <section v-if="fiche.acteurs_continentaux.length" aria-labelledby="titre-continentaux" class="flex flex-col gap-4">
-        <div>
-          <h2 id="titre-continentaux" class="text-[22px]/[1.3] text-af-encre">Ils couvrent toute l’Afrique</h2>
-          <p class="mt-1 text-[14px]/[1.5] text-af-corps">Transporteurs, transitaires et vendeurs actifs d’un pays à l’autre.</p>
-        </div>
-        <div class="grid gap-5 sm:grid-cols-2">
-          <MarcheZlecafCarteActeur v-for="a in fiche.acteurs_continentaux" :key="a.id" :acteur="a" />
-        </div>
-      </section>
+          <div v-if="fiche.acteurs_continentaux.length" class="flex flex-col gap-3">
+            <div>
+              <h3 class="text-[16px]/[1.3] text-af-encre">Ils couvrent toute l’Afrique</h3>
+              <p class="mt-1 text-[14px]/[1.5] text-af-corps">Transporteurs, transitaires et vendeurs actifs d’un pays à l’autre.</p>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <MarcheZlecafCarteActeur v-for="a in fiche.acteurs_continentaux" :key="a.id" :acteur="a" />
+            </div>
+          </div>
+        </section>
+
+        <section v-else role="tabpanel" aria-label="Annonces" class="flex flex-col gap-4">
+          <div v-if="chargementAnnonces" class="grid gap-5 sm:grid-cols-2">
+            <div v-for="n in 2" :key="n" class="h-72 animate-pulse rounded-lg bg-af-bordure" />
+          </div>
+          <template v-else-if="annonces.length">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <MarcheAnnonceCard v-for="a in annonces" :key="a.id" :annonce="a" />
+            </div>
+            <AfricansBouton
+              v-if="fiche.nb_annonces > annonces.length"
+              class="self-center"
+              variante="secondaire"
+              icone="fa-solid fa-store"
+              :vers="`/marche-africain/annonces?pays=${iso}`"
+            >
+              Voir les {{ fiche.nb_annonces }} annonces
+            </AfricansBouton>
+          </template>
+          <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
+            <p class="text-[16px]/[1.4] font-semibold text-af-encre">Aucune annonce pour ce pays</p>
+            <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
+              Vous vendez vers ce pays, ou vous y cherchez un produit ? Publiez une offre ou une demande d’achat.
+            </p>
+            <AfricansBouton class="mt-6" icone="fa-solid fa-plus" :vers="`/marche-africain/annonces?pays=${iso}`">
+              Aller aux annonces
+            </AfricansBouton>
+          </div>
+        </section>
+      </div>
     </div>
 
     <template #rail>
@@ -162,7 +267,7 @@ const sInscrire = () => {
             La carte des filières
           </AfricansBouton>
           <AfricansBouton variante="secondaire" icone="fa-solid fa-store" :vers="`/marche-africain/annonces?pays=${iso}`">
-            Annonces de ce pays
+            Annonces du pays
           </AfricansBouton>
         </div>
       </AfricansPanneau>

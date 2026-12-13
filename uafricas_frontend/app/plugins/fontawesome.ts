@@ -1,6 +1,11 @@
 import { library, config } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import {
+  faGem,
+  faFish,
+  faIndustry,
+  faFileContract,
+  faBagShopping,
   faEraser,
   faTruck,
   faFlask,
@@ -302,6 +307,11 @@ config.autoAddCss = false
 
 // Add icons to library
 library.add(
+  faGem,
+  faFish,
+  faIndustry,
+  faFileContract,
+  faBagShopping,
   faTruck,
   faFlask,
   faVault,

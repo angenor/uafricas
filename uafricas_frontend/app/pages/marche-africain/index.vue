@@ -7,9 +7,14 @@
  *
  * Elle était sous `/marche-africain/zlecaf`, derrière les annonces : on
  * entrait par une liste vide. L'ancienne adresse redirige ici.
+ *
+ * Étape 2 de la refonte : une seule barre de filtres (filière, pays, type
+ * d'acteur) au-dessus de la carte, qui règle la carte ET l'annuaire ; les
+ * filières les plus répandues en vignettes ; une légende dans la carte ; les
+ * pays d'une filière en tuiles (drapeau, rang de la filière dans le pays).
  */
 import {
-  useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE,
+  useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, ICONES_FAMILLE,
   type ActeurAPI, type FiliereAPI, type PaysCarteAPI,
 } from '~/composables/useZlecaf'
 
@@ -119,7 +124,25 @@ const filieresParFamille = computed(() => {
     .map(([cle, libelle]) => ({ cle, libelle, filieres: groupes[cle]! }))
 })
 
-const paysAvecFiliere = computed(() => pays.value.filter(p => p.a_filiere))
+/** Les pays de la filière choisie, de celui où elle compte le plus au moins. */
+const paysAvecFiliere = computed(() =>
+  pays.value
+    .filter(p => p.a_filiere)
+    .sort((a, b) => (a.rang_filiere ?? 99) - (b.rang_filiere ?? 99) || a.nom.localeCompare(b.nom)))
+
+/** Les 8 filières présentes dans le plus de pays : l'entrée la plus courte. */
+const filieresVedettes = computed(() =>
+  [...filieres.value].sort((a, b) => b.nb_pays - a.nb_pays || a.nom.localeCompare(b.nom)).slice(0, 8))
+const basculerFiliere = (slug: string) => { filiere.value = filiere.value === slug ? '' : slug }
+
+const paysChoisi = computed(() => pays.value.find(p => p.code_iso2 === filtres.pays))
+const legende = computed(() => {
+  if (filiereChoisie.value) {
+    const n = paysAvecFiliere.value.length
+    return `En brun, ${n} pays où « ${filiereChoisie.value.nom} » compte parmi les principales filières.`
+  }
+  return 'En gris foncé, les pays dont les filières sont renseignées.'
+})
 
 const reinitialiser = () => {
   filtres.type_acteur = ''
@@ -155,19 +178,21 @@ const onEnregistre = () => {
 
     <div class="flex flex-col gap-10">
       <section class="flex flex-col gap-4" aria-labelledby="titre-carte">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="titre-carte" class="text-[22px]/[1.3] text-af-encre">La carte des filières</h2>
-            <p class="mt-1 max-w-prose text-[14px]/[1.5] text-af-corps">
-              Ce que chaque pays produit et exporte. Choisissez une filière pour voir où elle se trouve,
-              ou un pays pour ouvrir sa page.
-            </p>
-          </div>
-          <label class="flex flex-col gap-1">
+        <div>
+          <h2 id="titre-carte" class="text-[22px]/[1.3] text-af-encre">La carte des filières</h2>
+          <p class="mt-1 max-w-prose text-[14px]/[1.5] text-af-corps">
+            Ce que chaque pays produit et exporte. Choisissez une filière pour voir où elle se trouve,
+            ou un pays pour ouvrir sa page.
+          </p>
+        </div>
+
+        <!-- Une seule barre : elle règle la carte et l'annuaire. -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label class="flex min-w-0 flex-col gap-1">
             <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Filière</span>
             <select
               v-model="filiere"
-              class="h-10 min-w-56 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
             >
               <option value="">Toutes les filières</option>
               <optgroup v-for="g in filieresParFamille" :key="g.cle" :label="g.libelle">
@@ -175,28 +200,90 @@ const onEnregistre = () => {
               </optgroup>
             </select>
           </label>
+          <label class="flex min-w-0 flex-col gap-1">
+            <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Pays</span>
+            <select
+              v-model="filtres.pays"
+              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            >
+              <option value="">Tous les pays</option>
+              <option v-for="p in pays" :key="p.id" :value="p.code_iso2">{{ p.nom }}</option>
+            </select>
+          </label>
+          <label class="flex min-w-0 flex-col gap-1">
+            <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Type d’acteur</span>
+            <select
+              v-model="filtres.type_acteur"
+              class="w-full min-w-0 h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
+            >
+              <option value="">Tous les acteurs</option>
+              <option v-for="ta in TYPES_ACTEUR" :key="ta.valeur" :value="ta.valeur">{{ ta.pluriel }}</option>
+            </select>
+          </label>
         </div>
 
-        <div class="rounded-lg border border-af-bordure bg-af-surface p-4">
+        <!-- Les filières les plus répandues, à portée d'un clic -->
+        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Filières les plus répandues">
+          <li v-for="f in filieresVedettes" :key="f.slug">
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded border px-3 py-2.5 text-start transition focus-visible:outline-2 focus-visible:outline-af-chocolat"
+              :class="filiere === f.slug ? 'border-af-chocolat bg-af-chocolat text-af-surface' : 'border-af-bordure bg-af-surface text-af-encre hover:border-af-chocolat'"
+              :aria-pressed="filiere === f.slug"
+              @click="basculerFiliere(f.slug)"
+            >
+              <font-awesome-icon :icon="ICONES_FAMILLE[f.famille] ?? 'fa-solid fa-seedling'" class="size-4 shrink-0" :class="filiere === f.slug ? '' : 'text-af-chocolat'" />
+              <span class="min-w-0">
+                <span class="block truncate text-[14px]/[1.3] font-semibold">{{ f.nom }}</span>
+                <span class="block text-[12px]/[1.3] tabular-nums" :class="filiere === f.slug ? '' : 'text-af-atone'">{{ f.nb_pays }} pays</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+        <figure class="rounded-lg border border-af-bordure bg-af-surface p-4">
           <CommonCarteAfriqueValeurs
             :comptes="{}"
-            :selected-iso="null"
+            :selected-iso="paysChoisi ? paysChoisi.code_iso2.toLowerCase() : null"
             :couleur="couleur"
             :libelle-bulle="libelleBulle"
             :est-cliquable="estCliquable"
             bulle-vide=""
             @select="ouvrirPays"
           />
+          <figcaption class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-af-bordure pt-3 text-[13px]/[1.4] text-af-corps">
+            <span class="inline-flex items-center gap-2">
+              <span class="size-3 shrink-0 rounded-sm" :class="filiereChoisie ? 'bg-af-chocolat' : 'bg-af-atone-2'" aria-hidden="true" />
+              {{ legende }}
+            </span>
+            <span class="text-af-atone">Touchez un pays pour ouvrir sa page.</span>
+          </figcaption>
+        </figure>
+
+        <div v-if="filiereChoisie" class="flex flex-col gap-3">
+          <h3 class="text-[16px]/[1.3] text-af-encre">{{ filiereChoisie.nom }} : où la trouver</h3>
+          <ul v-if="paysAvecFiliere.length" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            <li v-for="p in paysAvecFiliere" :key="p.id">
+              <NuxtLink
+                :to="`/marche-africain/zlecaf/${p.code_iso2.toLowerCase()}`"
+                class="flex items-center gap-3 rounded border border-af-bordure bg-af-surface px-3 py-2.5 transition hover:border-af-chocolat"
+              >
+                <img :src="`https://flagcdn.com/${p.code_iso2.toLowerCase()}.svg`" alt="" class="h-5 w-7 shrink-0 rounded-sm border border-af-bordure object-cover" />
+                <span class="min-w-0">
+                  <span class="block truncate text-[14px]/[1.3] font-semibold text-af-encre">{{ p.nom }}</span>
+                  <span v-if="p.rang_filiere" class="block text-[12px]/[1.3] tabular-nums text-af-atone">
+                    {{ p.rang_filiere === 1 ? '1ʳᵉ filière du pays' : `${p.rang_filiere}ᵉ filière du pays` }}
+                  </span>
+                </span>
+              </NuxtLink>
+            </li>
+          </ul>
+          <p v-else class="text-[14px]/[1.5] text-af-corps">Aucun pays pour l’instant.</p>
         </div>
 
-        <p v-if="filiereChoisie" class="text-[14px]/[1.5] text-af-corps">
-          <span class="font-semibold text-af-encre">{{ filiereChoisie.nom }}</span> :
-          <template v-if="paysAvecFiliere.length">
-            <template v-for="(p, i) in paysAvecFiliere" :key="p.id">
-              <NuxtLink :to="`/marche-africain/zlecaf/${p.code_iso2.toLowerCase()}`" class="text-af-chocolat hover:underline">{{ p.nom }}</NuxtLink><span v-if="i < paysAvecFiliere.length - 1">, </span>
-            </template>
-          </template>
-          <template v-else>aucun pays pour l’instant.</template>
+        <p class="text-[12px]/[1.4] text-af-atone">
+          Principales exportations de chaque pays d’après l’Observatoire de la complexité économique (OEC) et la CNUCED,
+          relevées en décembre 2026, corrigées par l’équipe.
         </p>
       </section>
 
@@ -204,43 +291,21 @@ const onEnregistre = () => {
         <div>
           <h2 id="titre-annuaire" class="text-[22px]/[1.3] text-af-encre">L’annuaire des acteurs</h2>
           <p class="mt-1 max-w-prose text-[14px]/[1.5] text-af-corps">
-            Chaque fiche est inscrite par l’organisation elle-même, puis vérifiée par l’équipe.
+            Les institutions publiques sont relevées par l’équipe d’après leurs sources ; les autres fiches
+            sont inscrites par l’organisation elle-même, puis vérifiées. La barre au-dessus de la carte filtre aussi cette liste.
           </p>
         </div>
 
         <label class="relative block">
           <span class="sr-only">Rechercher un acteur</span>
-          <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-af-atone-2" />
+          <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="pointer-events-none absolute top-1/2 start-4 -translate-y-1/2 text-af-atone-2" />
           <input
             v-model="filtres.recherche"
             type="search"
             placeholder="Nom, produit, activité…"
-            class="h-11 w-full rounded border border-af-bordure bg-af-surface pr-4 pl-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
+            class="h-11 w-full rounded border border-af-bordure bg-af-surface pe-4 ps-11 text-[14px]/[1.4] placeholder:text-af-atone-2 focus:outline-2 focus:outline-af-chocolat"
           />
         </label>
-
-        <div class="flex flex-wrap gap-2">
-          <button
-            type="button"
-            class="rounded-full px-3 py-1.5 text-[12px]/[1.4] font-semibold transition"
-            :class="filtres.type_acteur === '' ? 'bg-af-chocolat text-af-surface' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
-            :aria-pressed="filtres.type_acteur === ''"
-            @click="filtres.type_acteur = ''"
-          >
-            Tous
-          </button>
-          <button
-            v-for="t in TYPES_ACTEUR"
-            :key="t.valeur"
-            type="button"
-            class="rounded-full px-3 py-1.5 text-[12px]/[1.4] font-semibold transition"
-            :class="filtres.type_acteur === t.valeur ? 'bg-af-chocolat text-af-surface' : 'bg-af-fond text-af-corps hover:bg-af-bordure'"
-            :aria-pressed="filtres.type_acteur === t.valeur"
-            @click="filtres.type_acteur = t.valeur"
-          >
-            {{ t.pluriel }}
-          </button>
-        </div>
 
         <p class="text-[14px]/[1.4] text-af-atone">
           <span class="font-semibold text-af-encre tabular-nums">{{ total }}</span> acteur{{ total > 1 ? 's' : '' }}
@@ -286,20 +351,6 @@ const onEnregistre = () => {
     </div>
 
     <template #rail>
-      <AfricansPanneau titre="Filtrer l’annuaire" icone="fa-solid fa-sliders" action-libelle="Réinitialiser" @action="reinitialiser">
-        <label class="flex flex-col gap-2">
-          <span class="text-[12px]/[1.4] font-semibold text-af-atone uppercase">Pays</span>
-          <select
-            v-model="filtres.pays"
-            class="h-10 rounded border border-af-bordure bg-af-surface px-3 text-[14px]/[1.4] focus:outline-2 focus:outline-af-chocolat"
-          >
-            <option value="">Tous les pays</option>
-            <option v-for="p in pays" :key="p.id" :value="p.code_iso2">{{ p.nom }}</option>
-          </select>
-          <span class="text-[12px]/[1.4] text-af-atone">Les acteurs qui couvrent toute l’Afrique restent listés.</span>
-        </label>
-      </AfricansPanneau>
-
       <AfricansPanneau titre="Qu’est-ce que la ZLECAf ?" icone="fa-solid fa-earth-africa">
         <p class="text-[14px]/[1.5] text-af-corps">
           La Zone de libre-échange continentale africaine réunit les pays de l’Union africaine en un

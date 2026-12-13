@@ -53,7 +53,11 @@
     "chargement_favoris": "Njuumte ci yebum li nga bëgg"
   },
   "carte": {
-    "quantite_min": "Lu néew : {n}"
+    "quantite_min": "Lu néew : {n}",
+    "vendeur_verifie": "Jaaykat bu ñu seetlu",
+    "acheteur_verifie": "Jëndkat bu ñu seetlu",
+    "budget": "Xaalis bu ñu wàll: {prix}",
+    "verifie_aide": "bindu na ci lisu AfroZMarket"
   },
   "fil": {
     "publie": "Siiwal na ko {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Turu entrepriis bi war na.",
       "lien": "Lëkkalekaay bi war na tàmbalee ci http:// walla https://.",
       "generique": "Njuumte am na."
-    }
+    },
+    "filiere": "Sektëer",
+    "toutes_filieres": "Sektëer yépp",
+    "aucune_filiere": "Amul sektëer",
+    "filiere_aide": "Kakawo, darkase, ndimo… Yéenekaay bi dina feeñ ci xëtu réew mi ak ci kàrtu sektëer bi.",
+    "budget": "Xaalis bu ñu wàll"
   },
   "pagination": "Xët {page} / {total}",
   "modale_sous_titre": "Jaay, weccoo, may walla oportinitey dugal xaalis",
@@ -292,5 +301,16 @@
     "fiche_publique": "Xët bu mbooloo mi, ekibu AfricanS moo ko dajale",
     "source": "cosaan",
     "verifiee_le": "Seetlu nañu ko ci {date}"
+  },
+  "sens": {
+    "libelle": "Sa yéenekaay",
+    "toutes": "Yépp",
+    "je_vends": "Damay jaay",
+    "je_cherche": "Damay seet",
+    "je_vends_aide": "Jox: njaay, liggéey, walla bokk.",
+    "je_cherche_aide": "Laaj ngir jënd: li nga bëgg a jënd.",
+    "demande_achat": "Laaj ngir jënd",
+    "sur_devis": "Ci njëg bu ñu waxtaan",
+    "publier_demande": "Siiwal laaj ngir jënd"
   }
 }

@@ -53,7 +53,11 @@
     "chargement_favoris": "Àṣìṣe nígbà tí a ń gbé àwọn àyànfẹ́ wọlé"
   },
   "carte": {
-    "quantite_min": "Ó kéré tán {n} ẹyọ"
+    "quantite_min": "Ó kéré tán {n} ẹyọ",
+    "vendeur_verifie": "Olùtajà tí a ti fìdí rẹ̀ múlẹ̀",
+    "acheteur_verifie": "Olùrà tí a ti fìdí rẹ̀ múlẹ̀",
+    "budget": "Ìnáwó: {prix}",
+    "verifie_aide": "wà nínú ìwé-àkọsílẹ̀ AfroZMarket"
   },
   "fil": {
     "publie": "Ti tẹ̀ jáde {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Orúkọ ilé iṣẹ́ jẹ́ dandan.",
       "lien": "Lìǹkì gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú http:// tàbí https://.",
       "generique": "Àṣìṣe kan ṣẹlẹ̀."
-    }
+    },
+    "filiere": "Ẹ̀ka",
+    "toutes_filieres": "Gbogbo ẹ̀ka",
+    "aucune_filiere": "Kò sí ẹ̀ka",
+    "filiere_aide": "Kòkó, kaṣú, aṣọ… Ìpolówó náà yóò hàn lórí ojú-ìwé orílẹ̀-èdè àti máàpù ẹ̀ka náà.",
+    "budget": "Ìnáwó"
   },
   "pagination": "Ojú-ìwé {page} / {total}",
   "modale_sous_titre": "Títà, pàṣípààrọ̀, ẹ̀bùn tàbí àǹfààní ìdókòwò",
@@ -292,5 +301,16 @@
     "fiche_publique": "Àkọsílẹ̀ gbangba, tí ẹgbẹ́ AfricanS kó jọ",
     "source": "orísun",
     "verifiee_le": "A ṣàyẹ̀wò rẹ̀ ní {date}"
+  },
+  "sens": {
+    "libelle": "Ìpolówó rẹ",
+    "toutes": "Gbogbo",
+    "je_vends": "Mo ń tà",
+    "je_cherche": "Mo ń wá",
+    "je_vends_aide": "Ìfilọ̀: ọjà, iṣẹ́, tàbí ìdìpọ̀.",
+    "je_cherche_aide": "Ìbéèrè rírà: ohun tí o fẹ́ rà.",
+    "demande_achat": "Ìbéèrè rírà",
+    "sur_devis": "Gẹ́gẹ́ bí ìdíyelé",
+    "publier_demande": "Ṣe àtẹ̀jáde ìbéèrè rírà"
   }
 }

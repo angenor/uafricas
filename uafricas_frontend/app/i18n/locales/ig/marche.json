@@ -53,7 +53,11 @@
     "chargement_favoris": "Njehie mgbe a na-ebu ndị ọkacha mmasị"
   },
   "carte": {
-    "quantite_min": "Opekata mpe {n}"
+    "quantite_min": "Opekata mpe {n}",
+    "vendeur_verifie": "Onye na-ere enyochara",
+    "acheteur_verifie": "Onye na-azụ enyochara",
+    "budget": "Mmefu ego: {prix}",
+    "verifie_aide": "debanyere aha na ndekọ AfroZMarket"
   },
   "fil": {
     "publie": "E bipụtara ya {quand}",
@@ -191,7 +195,12 @@
       "nom_entreprise": "Aha ụlọ ọrụ dị mkpa.",
       "lien": "Njikọ ga-amalite na http:// ma ọ bụ https://.",
       "generique": "Njehie mere."
-    }
+    },
+    "filiere": "Ngalaba",
+    "toutes_filieres": "Ngalaba niile",
+    "aucune_filiere": "Enweghị ngalaba",
+    "filiere_aide": "Koko, kashu, akwa… Mkpọsa ahụ ga-apụta na ibe mba ahụ na maapụ ngalaba ahụ.",
+    "budget": "Mmefu ego"
   },
   "pagination": "Peeji {page} / {total}",
   "modale_sous_titre": "Ire ahịa, mgbanwe ngwa, onyinye ma ọ bụ ohere itinye ego",
@@ -292,5 +301,16 @@
     "fiche_publique": "Ozi ọha, nke ndị otu AfricanS chịkọtara",
     "source": "isi mmalite",
     "verifiee_le": "Enyochara ya na {date}"
+  },
+  "sens": {
+    "libelle": "Mkpọsa gị",
+    "toutes": "Niile",
+    "je_vends": "Ana m ere",
+    "je_cherche": "Ana m achọ",
+    "je_vends_aide": "Onyinye: ngwaahịa, ọrụ, ma ọ bụ ụyọkọ.",
+    "je_cherche_aide": "Arịrịọ ịzụta: ihe ịchọrọ ịzụta.",
+    "demande_achat": "Arịrịọ ịzụta",
+    "sur_devis": "Dabere na ọnụahịa a ga-ekwu",
+    "publier_demande": "Bipụta arịrịọ ịzụta"
   }
 }
