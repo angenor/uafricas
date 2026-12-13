@@ -82,10 +82,42 @@ pub struct FragmentRow {
     pub audio_langue_url: Option<String>,
     pub credit_voix: Option<String>,
     pub licence_voix: Option<String>,
+    /// Cases illustrées du fragment (migration 66), en tableaux alignés.
+    pub cases_url: Vec<String>,
+    pub cases_largeur: Vec<i32>,
+    pub cases_hauteur: Vec<i32>,
+    pub cases_alt: Vec<String>,
+    pub cases_credit: Vec<String>,
+    pub cases_licence: Vec<String>,
 }
 
+/// Les cases sont jointes au fragment : elles ne partent qu'avec lui (un
+/// fragment `apres_pari` et ses cases n'arrivent qu'après le choix).
 pub const FRAGMENT_COLONNES: &str = "f.ordre, f.moment, f.texte, f.texte_langue, \
-    f.audio_url, f.audio_langue_url, f.credit_voix, f.licence_voix";
+    f.audio_url, f.audio_langue_url, f.credit_voix, f.licence_voix, \
+    COALESCE(cc.urls, '{}') AS cases_url, COALESCE(cc.largeurs, '{}') AS cases_largeur, \
+    COALESCE(cc.hauteurs, '{}') AS cases_hauteur, COALESCE(cc.alts, '{}') AS cases_alt, \
+    COALESCE(cc.credits, '{}') AS cases_credit, COALESCE(cc.licences, '{}') AS cases_licence";
+
+/// À joindre après `jeu.fragment_conte f` partout où `FRAGMENT_COLONNES` sert.
+pub const FRAGMENT_CASES_JOINTURE: &str = "LEFT JOIN LATERAL (
+        SELECT array_agg(c.image_url ORDER BY c.ordre) AS urls,
+               array_agg(c.largeur ORDER BY c.ordre) AS largeurs,
+               array_agg(c.hauteur ORDER BY c.ordre) AS hauteurs,
+               array_agg(c.texte_alternatif ORDER BY c.ordre) AS alts,
+               array_agg(COALESCE(c.credit_auteur, '') ORDER BY c.ordre) AS credits,
+               array_agg(COALESCE(c.licence, '') ORDER BY c.ordre) AS licences
+          FROM jeu.case_conte c
+         WHERE c.scene_id = f.scene_id AND c.fragment_ordre = f.ordre) cc ON TRUE";
+
+/// Une case illustrée, servie avec son fragment.
+#[derive(Debug, Clone, Serialize)]
+pub struct CaseConte {
+    pub url: String,
+    pub largeur: i32,
+    pub hauteur: i32,
+    pub alt: String,
+}
 
 /// Un personnage placé dans une scène, avec sa fiche du répertoire.
 #[derive(Debug, Clone, FromRow)]
@@ -201,6 +233,8 @@ pub struct Fragment {
     pub texte_langue: Option<String>,
     pub audio_url: Option<String>,
     pub audio_langue_url: Option<String>,
+    /// Vide quand le conte n'est pas encore illustré en cases.
+    pub cases: Vec<CaseConte>,
 }
 
 #[derive(Debug, Clone, Serialize)]

@@ -80,7 +80,8 @@ async fn pays_des_contes(
 
 async fn fragments_de(conn: &mut PgConnection, scene_id: Uuid) -> Result<Vec<FragmentRow>, sqlx::Error> {
     sqlx::query_as::<_, FragmentRow>(&format!(
-        "SELECT {FRAGMENT_COLONNES} FROM jeu.fragment_conte f WHERE f.scene_id = $1 ORDER BY f.ordre"
+        "SELECT {FRAGMENT_COLONNES} FROM jeu.fragment_conte f {FRAGMENT_CASES_JOINTURE}
+          WHERE f.scene_id = $1 ORDER BY f.ordre"
     ))
     .bind(scene_id)
     .fetch_all(conn)
@@ -126,6 +127,17 @@ fn fragment_servi(f: &FragmentRow) -> Fragment {
         texte_langue: f.texte_langue.clone(),
         audio_url: f.audio_url.clone(),
         audio_langue_url: f.audio_langue_url.clone(),
+        cases: f
+            .cases_url
+            .iter()
+            .enumerate()
+            .map(|(i, url)| CaseConte {
+                url: url.clone(),
+                largeur: f.cases_largeur.get(i).copied().unwrap_or(1),
+                hauteur: f.cases_hauteur.get(i).copied().unwrap_or(1),
+                alt: f.cases_alt.get(i).cloned().unwrap_or_default(),
+            })
+            .collect(),
     }
 }
 
@@ -169,6 +181,20 @@ fn credits_scene(s: &SceneRow, placements: &[PlacementRow], fragments: &[Fragmen
                 licence: p.licence.clone(),
                 source: p.credit_source_url.clone(),
             });
+        }
+    }
+    let mut cases_vues = HashSet::new();
+    for f in fragments {
+        for (i, auteur) in f.cases_credit.iter().enumerate() {
+            if !auteur.trim().is_empty() && cases_vues.insert(auteur.clone()) {
+                credits.push(Credit {
+                    objet: "cases".into(),
+                    libelle: "Cases illustrées".into(),
+                    auteur: auteur.clone(),
+                    licence: f.cases_licence.get(i).filter(|l| !l.is_empty()).cloned(),
+                    source: None,
+                });
+            }
         }
     }
     let mut voix_vues = HashSet::new();

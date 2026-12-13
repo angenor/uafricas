@@ -12,6 +12,14 @@ Les décors et silhouettes marqués **« provisoire »** sont des dessins réali
 licence CC BY-SA 4.0. Ils tiennent la place des illustrations commandées à des illustrateurs africains
 (cession écrite) et seront remplacés sans toucher au texte relu des contes.
 
+## Cases illustrées (format webtoon)
+
+Les 41 cases sous `<conte>/cases/` (une par fragment de narration) et les trois couvertures qui en
+reprennent une sont des dessins réalisés pour UAfricas, publiés sous licence CC BY-SA 4.0. Elles sont
+GÉNÉRÉES par `uafricas_backend/doc/bd/seeds/outils/generer_026_contes_cases.py` (bibliothèque de dessin
+`contes_cases_dessin.py`) : on les corrige là, pas à la main. Aucune case ne porte de texte, le texte relu
+reste dans les fragments.
+
 ## Voix
 
 Aucune voix n'est publiée sans l'accord écrit du conteur. Un conte retiré à la demande de sa source

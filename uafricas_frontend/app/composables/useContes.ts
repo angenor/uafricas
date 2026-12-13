@@ -35,6 +35,14 @@ export interface PersonnageAPI {
   miroir: boolean
 }
 
+/** Une case illustrée (format webtoon, migration 66) : jamais de texte dedans. */
+export interface CaseConteAPI {
+  url: string
+  largeur: number
+  hauteur: number
+  alt: string
+}
+
 export interface FragmentAPI {
   ordre: number
   moment: 'avant_pari' | 'apres_pari'
@@ -42,6 +50,8 @@ export interface FragmentAPI {
   texte_langue: string | null
   audio_url: string | null
   audio_langue_url: string | null
+  /** Vide quand le conte n'est pas encore illustré en cases. */
+  cases?: CaseConteAPI[]
 }
 
 export interface DetailServiAPI {

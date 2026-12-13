@@ -243,9 +243,9 @@
     "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/couverture.svg",
     "objet": "couverture",
     "titre": "Anansi et les histoires du dieu du ciel",
-    "auteur": "UAfricas (dessin provisoire)",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
     "licence": "CC BY-SA 4.0",
-    "provisoire": true
+    "provisoire": false
   },
   {
     "fichier": "le-singe-et-le-requin/fond-1.svg",
@@ -395,9 +395,9 @@
     "fichier": "le-singe-et-le-requin/couverture.svg",
     "objet": "couverture",
     "titre": "Le singe et le requin",
-    "auteur": "UAfricas (dessin provisoire)",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
     "licence": "CC BY-SA 4.0",
-    "provisoire": true
+    "provisoire": false
   },
   {
     "fichier": "unanana-et-l-elephant/fond-1.svg",
@@ -547,8 +547,336 @@
     "fichier": "unanana-et-l-elephant/couverture.svg",
     "objet": "couverture",
     "titre": "Unanana et l'éléphant à une défense",
-    "auteur": "UAfricas (dessin provisoire)",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
     "licence": "CC BY-SA 4.0",
-    "provisoire": true
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s1-f1.svg",
+    "objet": "case",
+    "titre": "Le soir sur un village akan : des villageois assis en silence devant leurs cases",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s1-f2.svg",
+    "objet": "case",
+    "titre": "Contre-plongée : Anansi, petite araignée à l'écharpe de kente, grimpe le long de",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s2-f1.svg",
+    "objet": "case",
+    "titre": "Le dieu du ciel, drapé de kente et un bandeau d'or au front, montre de la main t",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s2-f2.svg",
+    "objet": "case",
+    "titre": "Le dieu du ciel lève la main et fixe son prix. Au-dessus d'Anansi, qui transpire",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s2-f3.svg",
+    "objet": "case",
+    "titre": "Anansi se dresse, une patte levée, sûr de lui ; derrière lui des traits de lumiè",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s3-f1.svg",
+    "objet": "case",
+    "titre": "Devant la case, Aso, foulard orange et pagne indigo à pois, lève le doigt pour d",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s3-f2.svg",
+    "objet": "case",
+    "titre": "Anansi marche en portant la longue branche de palmier et se dispute tout seul, l",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s3-f3.svg",
+    "objet": "case",
+    "titre": "Le python s'est étendu de tout son long contre la branche pour prouver sa taille",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s4-f1.svg",
+    "objet": "case",
+    "titre": "Sous une feuille de bananier posée sur sa tête, Anansi tout mouillé asperge d'ea",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s4-f2.svg",
+    "objet": "case",
+    "titre": "Une file de frelons quitte le nid et plonge dans la calebasse ouverte, au pied d",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s5-f1.svg",
+    "objet": "case",
+    "titre": "La nuit, au clair de lune : Anansi a creusé une fosse profonde sur le chemin du ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s5-f2.svg",
+    "objet": "case",
+    "titre": "Au matin, le léopard furieux sort la tête de la fosse ; au bord, Anansi lui tend",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s6-f1.svg",
+    "objet": "case",
+    "titre": "Sous le grand arbre odum, Anansi pose une poupée de bois luisante de sève, un bo",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s6-f2.svg",
+    "objet": "case",
+    "titre": "La fée a frappé la poupée : ses mains restent collées à la sève. Caché derrière ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "anansi-et-les-histoires-du-dieu-du-ciel/cases/s6-f3.svg",
+    "objet": "case",
+    "titre": "L'assemblée du ciel : entouré des anciens, le dieu du ciel ouvre les bras. Devan",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s1-f1.svg",
+    "objet": "case",
+    "titre": "Un figuier penche au-dessus de la mer ; le singe est assis sur sa branche. Desso",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s1-f2.svg",
+    "objet": "case",
+    "titre": "Le singe lance des figues mûres au requin, qui les attrape en souriant : deux am",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s2-f1.svg",
+    "objet": "case",
+    "titre": "Le requin, la gueule ouverte, invite le singe à monter sur son dos ; le singe, q",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s2-f2.svg",
+    "objet": "case",
+    "titre": "En pleine mer, le singe est assis sur le dos du requin qui file vers le large ; ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s3-f1.svg",
+    "objet": "case",
+    "titre": "Au large, le requin se retourne avec un sourire plein de dents. Dans sa bulle : ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s3-f2.svg",
+    "objet": "case",
+    "titre": "Gros plan sur le singe, calme et malin, qui désigne la côte : dans sa bulle, un ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s4-f1.svg",
+    "objet": "case",
+    "titre": "Le soir : tout en haut du figuier, le singe s'est agrippé à la plus haute branch",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s4-f2.svg",
+    "objet": "case",
+    "titre": "Le requin, impatient, appelle vers la cime en ouvrant grand la gueule.",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s4-f3.svg",
+    "objet": "case",
+    "titre": "Le singe, accroché à sa branche, rit en regardant en bas. Dans sa bulle, un âne.",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s5-f1.svg",
+    "objet": "case",
+    "titre": "Dans la forêt, un lion amaigri est couché, malade. Le lièvre lui parle en montra",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s5-f2.svg",
+    "objet": "case",
+    "titre": "Le lion réclame en grondant ; le lièvre, l'air innocent, hausse les épaules. Dan",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s6-f1.svg",
+    "objet": "case",
+    "titre": "La nuit, sous la lune : le singe, sur sa branche, lève la main pour dire adieu a",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "le-singe-et-le-requin/cases/s6-f2.svg",
+    "objet": "case",
+    "titre": "Le requin s'éloigne seul vers le large, sous la lune, sans cœur de singe pour so",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s1-f1.svg",
+    "objet": "case",
+    "titre": "Devant sa case au bord d'un chemin, Unanana, coiffée du large chapeau rouge des ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s1-f2.svg",
+    "objet": "case",
+    "titre": "Les bêtes passent sur le chemin, une chèvre puis un lièvre, et s'arrêtent devant",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s2-f1.svg",
+    "objet": "case",
+    "titre": "Contre-plongée : un éléphant immense, à une seule défense, se dresse au-dessus d",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s2-f2.svg",
+    "objet": "case",
+    "titre": "Unanana revient, un fagot de bois sur la tête ; la petite fille, en larmes, lui ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s3-f1.svg",
+    "objet": "case",
+    "titre": "Unanana marche à grands pas sur le chemin, un grand couteau à la main ; elle int",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s3-f2.svg",
+    "objet": "case",
+    "titre": "Plan large : sous de grands arbres, un lieu semé de pierres blanches. Unanana ar",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s4-f1.svg",
+    "objet": "case",
+    "titre": "L'éléphant à une défense se penche, la trompe tendue, et avale Unanana qui tient",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s4-f2.svg",
+    "objet": "case",
+    "titre": "Dans le ventre de l'éléphant, sous une voûte de chair, s'étend tout un pays : de",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s4-f3.svg",
+    "objet": "case",
+    "titre": "Unanana a allumé un feu dans le ventre de l'éléphant et y fait griller des morce",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s5-f1.svg",
+    "objet": "case",
+    "titre": "Au crépuscule, l'éléphant malade s'est couché ; les autres bêtes, un lion et un ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s5-f2.svg",
+    "objet": "case",
+    "titre": "Unanana est sortie de l'éléphant par le passage ouvert au couteau, ses enfants a",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s6-f1.svg",
+    "objet": "case",
+    "titre": "Les gens délivrés remercient Unanana et lui donnent des vaches, des chèvres et d",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
+  },
+  {
+    "fichier": "unanana-et-l-elephant/cases/s6-f2.svg",
+    "objet": "case",
+    "titre": "Le soir, devant sa case, Unanana serre ses deux enfants contre elle ; la petite ",
+    "auteur": "UAfricas (dessins réalisés pour la plateforme)",
+    "licence": "CC BY-SA 4.0",
+    "provisoire": false
   }
 ]

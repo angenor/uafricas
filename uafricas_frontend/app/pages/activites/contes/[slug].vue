@@ -129,6 +129,19 @@ const ecouterVeillee = async () => {
 
 // ── Lecture d'un membre ────────────────────────────────────────────────────
 const detailsRestants = computed(() => scene.value?.details?.filter(d => !d.trouve && !d.passe).length ?? 0)
+
+/** Conte illustré en cases (format webtoon) : la bande remplace la scène. */
+const enCases = (s: { fragments: { cases?: unknown[] }[] } | null | undefined) =>
+  !!s?.fragments.some(f => f.cases?.length)
+/** En cases, la scène ne revient que pour chercher les détails, sous la bande et après elle. */
+const sceneSousBande = computed(() => enCases(scene.value) && narrationFinie.value && !!scene.value?.details?.length)
+const blocSceneSousBande = ref<HTMLElement | null>(null)
+watch(sceneSousBande, async (oui) => {
+  if (!oui || !import.meta.client) return
+  await nextTick()
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  blocSceneSousBande.value?.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' })
+})
 const pariAttendu = computed(() => !!scene.value?.pari && scene.value.pari.mon_choix == null)
 
 const chargerScene = async (rang: number) => {
@@ -521,7 +534,7 @@ const revenirPresentation = () => {
         <template v-if="page.scene">
           <h2 ref="titreScene" tabindex="-1" class="text-[24px]/[1.15] text-af-encre focus:outline-none">{{ page.scene.titre }}</h2>
           <JeuLudiqueGriot v-if="phraseGriot" :humeur="humeur" :phrase="phraseGriot" :taille="56" />
-          <div class="h-[44svh] min-h-64">
+          <div v-if="!enCases(page.scene)" class="h-[44svh] min-h-64">
             <JeuConteSceneConte :scene="page.scene" @personnage="ouvrirPersonnage" />
           </div>
           <JeuConteNarrationConte :fragments="page.scene.fragments" :son-actif="sonActif" @fin="ouvrirPageVeillee(page.rang + 1)" />
@@ -555,7 +568,7 @@ const revenirPresentation = () => {
           <h2 ref="titreScene" tabindex="-1" class="text-[24px]/[1.15] text-af-encre focus:outline-none">{{ scene.titre }}</h2>
           <p class="text-[13px] text-af-atone tabular-nums">Scène {{ scene.rang }} sur {{ etat.total }}</p>
         </div>
-        <div class="h-[46svh] min-h-64">
+        <div v-if="!enCases(scene)" class="h-[46svh] min-h-64">
           <JeuConteSceneConte
             :scene="scene"
             :visable="detailsRestants > 0"
@@ -565,7 +578,7 @@ const revenirPresentation = () => {
           />
         </div>
         <div class="grid gap-4 lg:grid-cols-[1fr_320px]">
-          <div class="flex flex-col gap-4">
+          <div class="flex min-w-0 flex-col gap-4">
             <JeuLudiqueGriot v-if="phraseGriot" :humeur="humeur" :phrase="phraseGriot" :taille="56" />
             <JeuConteNarrationConte
               ref="narration"
@@ -573,6 +586,18 @@ const revenirPresentation = () => {
               :son-actif="sonActif"
               @fin="narrationFinie = true"
             />
+            <section v-if="sceneSousBande" ref="blocSceneSousBande" class="flex scroll-mt-20 flex-col gap-2" aria-labelledby="titre-chercher">
+              <h3 id="titre-chercher" class="text-[18px] text-af-encre">Cherchez dans la scène</h3>
+              <div class="h-[46svh] min-h-64">
+                <JeuConteSceneConte
+                  :scene="scene"
+                  :visable="detailsRestants > 0"
+                  :verrouille="envoi"
+                  @viser="viser"
+                  @personnage="ouvrirPersonnage"
+                />
+              </div>
+            </section>
             <JeuContePariSuite
               v-if="scene.pari && ((narrationFinie && pariAttendu) || revelation)"
               :pari="scene.pari"

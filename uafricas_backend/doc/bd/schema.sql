@@ -283,6 +283,8 @@
 \ir schemas/64_marketplace_importations.sql
 -- En cuisine : fiches des ingrédients (photo créditée, climat, producteurs).
 \ir schemas/65_jeu_ingredients_fiches.sql
+-- Contes du terroir : cases illustrées, lecture en format webtoon.
+\ir schemas/66_jeu_cases_conte.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════
