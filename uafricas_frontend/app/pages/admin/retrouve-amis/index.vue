@@ -90,7 +90,7 @@ onMounted(() => {
   chargerAvis()
   chargerStatistiques()
 })
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerAvis())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerAvis())
 </script>
 
 <template>

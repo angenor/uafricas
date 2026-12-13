@@ -590,6 +590,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/dashboard/activite-recente", web::get().to(admin::dashboard::lister_activite_recente))
                     .route("/dashboard/tendances", web::get().to(admin::dashboard::obtenir_tendances))
                     .route("/a-traiter", web::get().to(admin::dashboard::lister_a_traiter))
+                    .route("/aujourdhui", web::get().to(admin::dashboard::obtenir_aujourdhui))
                     // Audit & Logs
                     .route("/audit", web::get().to(admin::audit::lister_audit))
                     .route("/audit/{id}", web::get().to(admin::audit::obtenir_audit))

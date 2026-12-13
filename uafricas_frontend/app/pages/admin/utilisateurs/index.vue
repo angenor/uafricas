@@ -65,7 +65,7 @@ const reinitialiser = () => {
 // Charger les donnees au montage et lors des changements de pagination/tri
 onMounted(() => chargerListe())
 
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => {
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => {
   chargerListe()
 })
 </script>

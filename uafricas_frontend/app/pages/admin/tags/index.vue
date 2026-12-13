@@ -15,7 +15,7 @@ const confirmerSuppression = (item: any) => { deleteTarget.value = { id: item.id
 const executerSuppression = async () => { if (!deleteTarget.value) return; deleteLoading.value = true; try { await supprimer(deleteTarget.value.id); showDelete.value = false; await chargerListe() } catch {} finally { deleteLoading.value = false } }
 const reinitialiser = () => { filtres.recherche = ''; reinitialiserPagination(); chargerListe() }
 onMounted(() => chargerListe())
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerListe())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerListe())
 </script>
 <template>
   <div>

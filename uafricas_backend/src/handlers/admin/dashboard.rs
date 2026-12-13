@@ -4,7 +4,7 @@ use sqlx::PgPool;
 use crate::errors::ApiErreur;
 use crate::middleware::admin::AdminUtilisateur;
 use crate::models::admin::dashboard::{
-    ActiviteRecenteItem, FileATraiter, StatsRow, TendancePoint, TendancesQueryParams, TendancesResponse,
+    ActiviteRecenteItem, AujourdhuiAdmin, FileATraiter, RendezVousAdmin, SemaineAdmin, StatsRow, TendancePoint, TendancesQueryParams, TendancesResponse,
 };
 use crate::ApiResponse;
 
@@ -395,6 +395,84 @@ pub async fn lister_a_traiter(
     Ok(HttpResponse::Ok().json(ApiResponse {
         success: true,
         data: Some(files),
+        error: None,
+    }))
+}
+
+const SEMAINE_SQL: &str = "
+SELECT
+  (SELECT COUNT(*) FROM iam.utilisateur
+    WHERE deleted_at IS NULL AND created_at >= NOW() - INTERVAL '7 days') AS inscriptions,
+  (SELECT COUNT(*) FROM iam.utilisateur
+    WHERE deleted_at IS NULL AND created_at >= NOW() - INTERVAL '14 days'
+      AND created_at < NOW() - INTERVAL '7 days') AS inscriptions_precedente,
+  (SELECT COUNT(*) FROM jeu.partie
+    WHERE created_at >= NOW() - INTERVAL '7 days') AS parties,
+  (SELECT COUNT(*) FROM governance.factcheck
+    WHERE deleted_at IS NULL AND etat = 'publie'
+      AND created_at >= NOW() - INTERVAL '7 days') AS factchecks_publies";
+
+/// Rendez-vous des 14 prochains jours. La journée d'un pays se tient le jour
+/// entier (UTC) : elle reste affichée tant que ce jour n'est pas fini.
+const A_VENIR_SQL: &str = "
+SELECT * FROM (
+  SELECT 'journee' AS genre,
+         COALESCE(NULLIF(j.titre, ''), 'Journée : ' || p.nom) AS titre,
+         (j.jour::timestamp AT TIME ZONE 'UTC') AS quand,
+         '/admin/activites/journees/' || j.id AS lien
+    FROM jeu.journee_pays j JOIN shared.pays p ON p.id = j.pays_id
+   WHERE j.etat = 'publiee'
+     AND j.jour >= (NOW() AT TIME ZONE 'UTC')::date
+     AND j.jour <= (NOW() AT TIME ZONE 'UTC')::date + 14
+  UNION ALL
+  SELECT 'quiz', q.titre, q.debut_at, '/admin/activites/quiz/' || q.id
+    FROM jeu.grand_quiz q
+   WHERE q.deleted_at IS NULL AND q.etat = 'publie' AND q.close_at IS NULL
+     AND q.debut_at > NOW() AND q.debut_at <= NOW() + INTERVAL '14 days'
+  UNION ALL
+  SELECT 'direct', m.titre, m.debut_at, '/admin/activites/directs/' || m.id
+    FROM jeu.match_direct m
+   WHERE m.deleted_at IS NULL AND m.etat = 'publie' AND m.close_at IS NULL
+     AND m.debut_at > NOW() AND m.debut_at <= NOW() + INTERVAL '14 days'
+  UNION ALL
+  SELECT 'saison', 'Fin de la saison ' || s.nom, s.fin_at, '/admin/activites/saisons'
+    FROM jeu.saison s
+   WHERE s.cloturee_at IS NULL
+     AND s.fin_at > NOW() AND s.fin_at <= NOW() + INTERVAL '14 days'
+  UNION ALL
+  SELECT 'concours', 'Ouverture du vote : ' || c.titre, c.vote_debut, '/admin/activites/concours/' || c.id
+    FROM jeu.concours c
+   WHERE c.etat = 'actif'
+     AND c.vote_debut > NOW() AND c.vote_debut <= NOW() + INTERVAL '14 days'
+  UNION ALL
+  SELECT 'concours', 'Fin du vote : ' || c.titre, c.vote_fin, '/admin/activites/concours/' || c.id
+    FROM jeu.concours c
+   WHERE c.etat = 'actif'
+     AND c.vote_fin > NOW() AND c.vote_fin <= NOW() + INTERVAL '14 days'
+  UNION ALL
+  SELECT 'evenement', e.titre, e.date_heure_debut, '/admin/evenements/' || e.id
+    FROM media_content.evenement e
+   WHERE e.deleted_at IS NULL AND e.etat = 'publie'
+     AND e.date_heure_debut > NOW() AND e.date_heure_debut <= NOW() + INTERVAL '14 days'
+) r
+ORDER BY quand
+LIMIT 8";
+
+/// GET /api/admin/aujourdhui
+pub async fn obtenir_aujourdhui(
+    _admin: AdminUtilisateur,
+    pool: web::Data<PgPool>,
+) -> Result<HttpResponse, ApiErreur> {
+    let semaine = sqlx::query_as::<_, SemaineAdmin>(SEMAINE_SQL)
+        .fetch_one(pool.get_ref())
+        .await?;
+    let a_venir = sqlx::query_as::<_, RendezVousAdmin>(A_VENIR_SQL)
+        .fetch_all(pool.get_ref())
+        .await?;
+
+    Ok(HttpResponse::Ok().json(ApiResponse {
+        success: true,
+        data: Some(AujourdhuiAdmin { semaine, a_venir }),
         error: None,
     }))
 }

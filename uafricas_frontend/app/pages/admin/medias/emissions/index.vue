@@ -125,7 +125,7 @@ watch(() => filtres.type, () => {
   }
 })
 
-watch(() => pagination.page, () => chargerEmissions())
+watch([() => pagination.page, () => pagination.parPage], () => chargerEmissions())
 
 onMounted(async () => {
   // Pré-filtrage depuis « Gérer les programmes » d'une chaîne ou d'une station.

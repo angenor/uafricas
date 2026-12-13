@@ -4,6 +4,25 @@ import type { TableColumn, FilterDefinition } from '~/types/admin'
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 
 const { annonces, filtres, pagination, sort, loading, chargerListe, supprimer, changerEtat, allerPage, changerTri, reinitialiserPagination } = useAdminAnnonces()
+const { rafraichir: rafraichirFiles } = useAdminATraiter()
+
+// ── Décisions groupées (chaque annonce passe par sa route unitaire) ──
+const selection = ref<string[]>([])
+const groupeEnCours = ref(false)
+const bilanGroupe = ref<{ ton: 'succes' | 'erreur', texte: string } | null>(null)
+
+const changerEtatGroupe = async (ids: string[], etat: 'publiee' | 'suspendue', verbe: string) => {
+  groupeEnCours.value = true
+  const bilan = await appliquerAChacun(ids, id => changerEtat(id, etat))
+  groupeEnCours.value = false
+  selection.value = []
+  const n = bilan.reussis.length
+  bilanGroupe.value = bilan.echecs.length
+    ? { ton: 'erreur', texte: `${n} annonce${n > 1 ? 's' : ''} ${verbe}${n > 1 ? 's' : ''} ; ${bilan.echecs.length} refusée${bilan.echecs.length > 1 ? 's' : ''} (${bilan.echecs[0]!.erreur}).` }
+    : { ton: 'succes', texte: `${n} annonce${n > 1 ? 's' : ''} ${verbe}${n > 1 ? 's' : ''}.` }
+  await chargerListe()
+  rafraichirFiles(true)
+}
 
 const showDelete = ref(false)
 const deleteTarget = ref<{ id: string; titre: string } | null>(null)
@@ -125,7 +144,7 @@ const reinitialiser = () => {
 }
 
 onMounted(() => chargerListe())
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerListe())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerListe())
 </script>
 
 <template>
@@ -145,7 +164,16 @@ watch([() => pagination.page, () => sort.column, () => sort.direction], () => ch
       @reinitialiser="reinitialiser"
     />
 
+    <div v-if="bilanGroupe" :role="bilanGroupe.ton === 'erreur' ? 'alert' : 'status'" class="alert mb-3" :class="bilanGroupe.ton === 'erreur' ? 'alert-error' : 'alert-success'">
+      <span>{{ bilanGroupe.texte }}</span>
+      <button type="button" class="btn btn-ghost btn-xs" aria-label="Fermer" @click="bilanGroupe = null">
+        <font-awesome-icon icon="xmark" />
+      </button>
+    </div>
+
     <AdminDataTable
+      v-model:selection="selection"
+      selectable
       :colonnes="colonnes"
       :donnees="annonces"
       :pagination="pagination"
@@ -155,6 +183,15 @@ watch([() => pagination.page, () => sort.column, () => sort.direction], () => ch
       @trier="changerTri"
       @aller-page="allerPage"
     >
+      <template #actions-groupees="{ ids }">
+        <button type="button" class="btn btn-success btn-sm" :disabled="groupeEnCours" @click="changerEtatGroupe(ids, 'publiee', 'publiée')">
+          <font-awesome-icon icon="check" /> Publier
+        </button>
+        <button type="button" class="btn btn-sm" :disabled="groupeEnCours" @click="changerEtatGroupe(ids, 'suspendue', 'suspendue')">
+          <font-awesome-icon icon="ban" /> Suspendre
+        </button>
+        <span v-if="groupeEnCours" class="loading loading-spinner loading-sm" />
+      </template>
       <template #cell-photo_url="{ value }">
         <div class="avatar">
           <div class="w-10 h-10 rounded">

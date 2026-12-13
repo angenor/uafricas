@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ESPACES_ADMIN, FILES_ADMIN } from '~/utils/navigationAdmin'
+import { ESPACES_ADMIN, FILES_ADMIN, lienFile } from '~/utils/navigationAdmin'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 useHead({ title: 'À traiter, Admin' })
@@ -72,7 +72,7 @@ const phrase = (n: number, attente?: [string, string]) => `${n} ${attente ? (n >
       </h2>
       <ul class="divide-y divide-base-300">
         <li v-for="{ entree, file } in s.lignes" :key="entree.route">
-          <NuxtLink :to="entree.route" class="group flex items-center gap-4 px-4 py-3 transition-colors hover:bg-base-200">
+          <NuxtLink :to="lienFile(entree)" class="group flex items-center gap-4 px-4 py-3 transition-colors hover:bg-base-200">
             <span class="grid size-9 shrink-0 place-items-center rounded bg-primary/10 text-primary">
               <font-awesome-icon :icon="['fas', entree.icone]" class="size-4" />
             </span>

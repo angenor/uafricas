@@ -76,10 +76,10 @@ const formaterDate = (iso: string) =>
       <h2 class="font-semibold mb-2">Ajustement manuel</h2>
       <div v-if="message" class="alert alert-success py-2 mb-2">{{ message }}</div>
       <div class="flex flex-wrap gap-2 items-end">
-        <label class="form-control">
-          <span class="label-text text-xs">ID utilisateur</span>
-          <input v-model="ajust.utilisateur_id" class="input input-sm input-bordered w-72" placeholder="UUID" />
-        </label>
+        <div class="form-control">
+          <span class="label-text text-xs">Membre</span>
+          <AdminSelecteurMembre v-model="ajust.utilisateur_id" libelle="Membre à ajuster" />
+        </div>
         <label class="form-control">
           <span class="label-text text-xs">Points</span>
           <input v-model.number="ajust.points" type="number" class="input input-sm input-bordered w-24" />
@@ -98,10 +98,10 @@ const formaterDate = (iso: string) =>
 
     <!-- Filtres -->
     <div class="flex flex-wrap gap-2 items-end">
-      <label class="form-control">
-        <span class="label-text text-xs">Filtrer par ID utilisateur</span>
-        <input v-model="filtres.utilisateur_id" class="input input-sm input-bordered w-72" placeholder="UUID (optionnel)" />
-      </label>
+      <div class="form-control">
+        <span class="label-text text-xs">Membre</span>
+        <AdminSelecteurMembre v-model="filtres.utilisateur_id" libelle="Filtrer par membre" placeholder="Tous les membres" />
+      </div>
       <label class="form-control">
         <span class="label-text text-xs">Type d'action</span>
         <input v-model="filtres.type_action" class="input input-sm input-bordered w-56" placeholder="ex. contribution_validee" />

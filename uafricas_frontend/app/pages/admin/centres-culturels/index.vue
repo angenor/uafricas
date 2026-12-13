@@ -47,7 +47,7 @@ const reinitialiser = () => {
 }
 
 onMounted(() => chargerListe())
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerListe())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerListe())
 </script>
 
 <template>

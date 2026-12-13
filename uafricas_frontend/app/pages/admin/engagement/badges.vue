@@ -414,10 +414,10 @@ const soumettreRetrait = async () => {
             Attribution manuelle : « {{ cible.badge.libelle }} »
           </h2>
           <div class="flex flex-wrap items-end gap-3">
-            <label class="form-control">
-              <span class="label-text text-xs">Identifiant du membre</span>
-              <input v-model="cible.utilisateur_id" class="input input-sm input-bordered w-80 font-mono" placeholder="UUID">
-            </label>
+            <div class="form-control">
+              <span class="label-text text-xs">Membre</span>
+              <AdminSelecteurMembre v-model="cible.utilisateur_id" libelle="Membre distingué" />
+            </div>
             <label class="form-control flex-1">
               <span class="label-text text-xs">Motif (tracé dans l'audit)</span>
               <input v-model="cible.motif" class="input input-sm input-bordered w-full" placeholder="Raison de la distinction">

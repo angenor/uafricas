@@ -9,65 +9,156 @@
  * À ne pas confondre avec `/admin/medias/propositions` : là-bas ce sont des
  * brouillons soumis par des contributeurs extérieurs, ici de vraies lignes
  * `episode_*` déjà rattachées à leur programme.
+ *
+ * Lot 3 du back-office : tableau commun, lecture dans un panneau latéral,
+ * décisions groupées (chaque épisode passe par sa route unitaire, donc garde
+ * sa transaction, sa notification et son audit).
  */
+import type { TableColumn, FilterDefinition } from '~/types/admin'
 import { MOTIF_REJET_MIN, type EpisodeAModerer } from '~/composables/useAdminMediaModeration'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
 useHead({ title: 'Épisodes à valider, Administration' })
 
 const {
-  file, total, pagination, filtres, loading, error,
+  file, pagination, filtres, loading, error,
   charger, valider, rejeter, delaiLisible, urgence,
 } = useAdminMediaModeration()
+const { rafraichir: rafraichirFiles } = useAdminATraiter()
+lireFiltresAdresse(useRoute().query, filtres, ['etat', 'type', 'tri'])
 
-const messageAction = ref<string | null>(null)
-const erreurAction = ref<string | null>(null)
+// ── Filtres et colonnes ───────────────────────────────────────
+const definitionsFiltres: FilterDefinition[] = [
+  { key: 'etat', label: 'État', type: 'select', defaultValue: 'en_attente', options: [
+    { label: 'En attente', value: 'en_attente' },
+    { label: 'Refusés', value: 'rejete' },
+    { label: 'Publiés', value: 'publie' },
+  ] },
+  { key: 'type', label: 'Famille', type: 'select', placeholder: 'télé et radio', options: [
+    { label: 'Télévision', value: 'tele' },
+    { label: 'Radio', value: 'radio' },
+  ] },
+  { key: 'tri', label: 'Tri', type: 'select', defaultValue: 'echeance', options: [
+    { label: 'Par échéance', value: 'echeance' },
+    { label: 'Par ancienneté', value: 'anciennete' },
+  ] },
+]
 
-const annoncer = (message: string) => {
-  messageAction.value = message
-  setTimeout(() => { messageAction.value = null }, 3500)
+const colonnes: TableColumn[] = [
+  { key: 'titre', label: 'Épisode' },
+  { key: 'emission', label: 'Programme' },
+  { key: 'auteur', label: 'Auteur', width: 'w-40' },
+  { key: 'anciennete_heures', label: 'Attente', width: 'w-24', align: 'right' },
+  { key: 'heures_avant_echeance', label: 'Diffusion', width: 'w-44' },
+]
+
+const enAttente = computed(() => !filtres.etat || filtres.etat === 'en_attente')
+
+const relire = () => {
+  pagination.page = 1
+  charger()
 }
 
-const executerValidation = async (episode: EpisodeAModerer) => {
+// ── Messages ──────────────────────────────────────────────────
+const messageAction = ref<string | null>(null)
+const erreurAction = ref<string | null>(null)
+const annoncer = (message: string) => {
+  messageAction.value = message
+  setTimeout(() => { messageAction.value = null }, 4500)
+}
+
+// ── Panneau de lecture ────────────────────────────────────────
+const ouvert = ref<EpisodeAModerer | null>(null)
+
+const suivantApres = (id: string) => {
+  const i = file.value.findIndex(e => e.id === id)
+  return file.value[i + 1] ?? file.value[i - 1] ?? null
+}
+
+const validerUn = async (episode: EpisodeAModerer) => {
   erreurAction.value = null
+  const suivant = suivantApres(episode.id)
   try {
     await valider(episode.id)
     annoncer(`« ${episode.titre} » est publié.`)
+    // Après une décision, l'épisode suivant s'affiche seul.
+    if (ouvert.value?.id === episode.id) ouvert.value = suivant
+    rafraichirFiles(true)
   }
   catch (e: any) {
     erreurAction.value = e?.data?.error || e?.message || 'Validation impossible'
   }
 }
 
-// ── Rejet motivé ──────────────────────────────────────────────
-const cibleRejet = ref<EpisodeAModerer | null>(null)
-const motif = ref('')
+// ── Sélection et décisions groupées ───────────────────────────
+const selection = ref<string[]>([])
+const enCours = ref(false)
 
+const bilanEnPhrase = (bilan: { reussis: string[], echecs: { erreur: string }[] }, verbe: string) => {
+  const ok = bilan.reussis.length
+  const ko = bilan.echecs.length
+  const debut = `${ok} épisode${ok > 1 ? 's' : ''} ${verbe}${ok > 1 ? 's' : ''}`
+  return ko ? `${debut} ; ${ko} refusé${ko > 1 ? 's' : ''} par le serveur (${bilan.echecs[0]!.erreur}).` : `${debut}.`
+}
+
+const validerGroupe = async (ids: string[]) => {
+  enCours.value = true
+  erreurAction.value = null
+  const bilan = await appliquerAChacun(ids, id => valider(id))
+  enCours.value = false
+  selection.value = []
+  ;(bilan.echecs.length ? (m: string) => { erreurAction.value = m } : annoncer)(bilanEnPhrase(bilan, 'publié'))
+  rafraichirFiles(true)
+  if (!file.value.length) charger()
+}
+
+// ── Rejet motivé (un ou plusieurs) ────────────────────────────
+const MOTIFS_PRETS = [
+  'Le média ne se lit pas ou le lien est mort.',
+  "Le contenu ne correspond pas au programme annoncé.",
+  'Le son ou l\'image est de trop mauvaise qualité pour la diffusion.',
+  'Le titre ou la description est incomplet.',
+]
+const cibleRejet = ref<EpisodeAModerer[] | null>(null)
+const motif = ref('')
 const motifValide = computed(() => motif.value.trim().length >= MOTIF_REJET_MIN)
 
-const ouvrirRejet = (episode: EpisodeAModerer) => {
-  cibleRejet.value = episode
+const ouvrirRejet = (episodes: EpisodeAModerer[]) => {
+  cibleRejet.value = episodes
   motif.value = ''
   erreurAction.value = null
 }
 
 const executerRejet = async () => {
-  if (!cibleRejet.value || !motifValide.value) return
-  const titre = cibleRejet.value.titre
-  try {
-    await rejeter(cibleRejet.value.id, motif.value.trim())
-    cibleRejet.value = null
-    annoncer(`« ${titre} » est refusé. Son auteur reçoit le motif et peut corriger.`)
+  const cibles = cibleRejet.value
+  if (!cibles?.length || !motifValide.value) return
+  enCours.value = true
+  const suivant = cibles.length === 1 ? suivantApres(cibles[0]!.id) : null
+  const bilan = await appliquerAChacun(cibles.map(e => e.id), id => rejeter(id, motif.value.trim()))
+  enCours.value = false
+  cibleRejet.value = null
+  selection.value = []
+  if (cibles.length === 1 && !bilan.echecs.length) {
+    annoncer(`« ${cibles[0]!.titre} » est refusé. Son auteur reçoit le motif et peut corriger.`)
+    if (ouvert.value?.id === cibles[0]!.id) ouvert.value = suivant
   }
-  catch (e: any) {
-    erreurAction.value = e?.data?.error || e?.message || 'Rejet impossible'
+  else if (bilan.echecs.length) {
+    erreurAction.value = bilanEnPhrase(bilan, 'refusé')
   }
+  else {
+    annoncer(`${bilanEnPhrase(bilan, 'refusé')} Leurs auteurs reçoivent le motif.`)
+  }
+  rafraichirFiles(true)
+  if (!file.value.length) charger()
 }
 
+const episodesDe = (ids: string[]) => file.value.filter(e => ids.includes(e.id))
+
+// ── Affichage ─────────────────────────────────────────────────
 const classeUrgence = (heures: number | null) => ({
   depassee: 'text-error font-semibold',
   proche: 'text-warning font-semibold',
-  normale: 'opacity-70',
+  normale: 'text-base-content/70',
 }[urgence(heures)])
 
 const ancienneteLisible = (heures: number) =>
@@ -75,14 +166,11 @@ const ancienneteLisible = (heures: number) =>
 
 const auteur = (episode: EpisodeAModerer) => episode.auteur_nom_complet || 'Membre'
 
-watch([() => filtres.type, () => filtres.tri, () => filtres.etat], () => {
-  pagination.page = 1
-  charger()
-})
-watch(() => pagination.page, charger)
-onMounted(charger)
+const estVideo = (url?: string | null) => !!url && /\.(mp4|webm|mov)(\?|$)/i.test(url)
+const estAudio = (url?: string | null) => !!url && /\.(mp3|ogg|wav|m4a|aac)(\?|$)/i.test(url)
 
-const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pagination.taille)))
+watch([() => pagination.page, () => pagination.parPage], charger)
+onMounted(charger)
 </script>
 
 <template>
@@ -90,145 +178,177 @@ const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pagination
     <AdminPageHeader titre="Épisodes à valider" sous-titre="Épisodes versés par les co-détenteurs des supports">
       <template #actions>
         <NuxtLink to="/admin/medias/emissions" class="btn btn-ghost btn-sm">
-          <font-awesome-icon icon="film" class="mr-1" /> Programmes
+          <font-awesome-icon icon="film" class="me-1" /> Programmes
         </NuxtLink>
       </template>
     </AdminPageHeader>
 
-    <div class="flex flex-wrap gap-3 mb-6">
-      <select v-model="filtres.type" class="select select-bordered select-sm">
-        <option value="">Les deux familles</option>
-        <option value="tele">Télévision</option>
-        <option value="radio">Radio</option>
-      </select>
-      <select v-model="filtres.etat" class="select select-bordered select-sm">
-        <option value="en_attente">En attente</option>
-        <option value="rejete">Refusés</option>
-        <option value="publie">Publiés</option>
-      </select>
-      <select v-model="filtres.tri" class="select select-bordered select-sm">
-        <option value="echeance">Par échéance de diffusion</option>
-        <option value="anciennete">Par ancienneté</option>
-      </select>
-      <span class="text-sm opacity-70 self-center ml-auto">{{ total }} épisode(s)</span>
-    </div>
+    <AdminFilters :filtres="definitionsFiltres" :model-value="filtres" @rechercher="relire" @reinitialiser="relire" />
 
-    <div v-if="error || erreurAction" class="alert alert-error mb-4">
+    <div v-if="erreurAction" role="alert" class="alert alert-error mb-3">
       <font-awesome-icon icon="circle-exclamation" />
-      <span>{{ erreurAction || error }}</span>
-      <button class="btn btn-ghost btn-xs" @click="erreurAction = null">x</button>
+      <span>{{ erreurAction }}</span>
+      <button type="button" class="btn btn-ghost btn-xs" aria-label="Fermer" @click="erreurAction = null">
+        <font-awesome-icon icon="xmark" />
+      </button>
     </div>
-    <div v-if="messageAction" class="alert alert-success mb-4">
+    <div v-if="messageAction" role="status" class="alert alert-success mb-3">
       <font-awesome-icon icon="circle-check" />
       <span>{{ messageAction }}</span>
     </div>
 
-    <div v-if="loading" class="flex justify-center py-16">
-      <span class="loading loading-spinner loading-lg" />
-    </div>
+    <AdminDataTable
+      v-model:selection="selection"
+      :colonnes="colonnes"
+      :donnees="file"
+      :pagination="pagination"
+      :loading="loading"
+      :erreur="error"
+      :selectable="enAttente"
+      cliquable
+      :vide="enAttente ? 'Aucun épisode n\'attend de validation.' : 'Aucun épisode dans cet état.'"
+      @aller-page="(p: number) => (pagination.page = p)"
+      @ouvrir="(e: EpisodeAModerer) => (ouvert = e)"
+      @reessayer="charger"
+    >
+      <template #cell-titre="{ item }">
+        <div class="font-semibold">
+          <span v-if="item.numero_episode" class="text-base-content/50">{{ item.numero_episode }}. </span>
+          {{ item.titre }}
+        </div>
+        <div v-if="!item.media_url" class="text-xs text-error">Média manquant</div>
+        <div v-else-if="item.motif_rejet" class="max-w-80 truncate text-xs text-base-content/60" :title="item.motif_rejet">
+          Refus : {{ item.motif_rejet }}
+        </div>
+      </template>
+      <template #cell-emission="{ item }">
+        <div>{{ item.emission?.nom || '–' }}</div>
+        <div class="text-xs text-base-content/60">
+          {{ item.support?.nom || '–' }} · {{ item.type_support === 'chaine_tv' ? 'Télé' : 'Radio' }}
+        </div>
+      </template>
+      <template #cell-auteur="{ item }">
+        {{ auteur(item) }}
+      </template>
+      <template #cell-anciennete_heures="{ item }">
+        {{ ancienneteLisible(item.anciennete_heures) }}
+      </template>
+      <template #cell-heures_avant_echeance="{ item }">
+        <span :class="classeUrgence(item.heures_avant_echeance)">{{ delaiLisible(item.heures_avant_echeance) }}</span>
+      </template>
 
-    <div v-else-if="!file.length" class="text-center py-16 opacity-60">
-      Rien à traiter dans cette file.
-    </div>
+      <template #actions="{ item }">
+        <template v-if="item.etat === 'en_attente'">
+          <button type="button" class="btn btn-ghost btn-xs text-success" :title="`Valider « ${item.titre} »`" @click="validerUn(item)">
+            <font-awesome-icon icon="check" />
+            <span class="sr-only">Valider</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-xs text-error" :title="`Refuser « ${item.titre} »`" @click="ouvrirRejet([item])">
+            <font-awesome-icon icon="xmark" />
+            <span class="sr-only">Refuser</span>
+          </button>
+        </template>
+      </template>
 
-    <div v-else class="overflow-x-auto">
-      <table class="table table-zebra">
-        <thead>
-          <tr>
-            <th>Épisode</th>
-            <th>Programme / support</th>
-            <th>Auteur</th>
-            <th class="w-32">Attente</th>
-            <th class="w-44">Prochaine diffusion</th>
-            <th class="w-56" />
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="episode in file" :key="episode.id">
-            <td>
-              <div class="font-medium">
-                <span v-if="episode.numero_episode" class="opacity-50">{{ episode.numero_episode }}. </span>
-                {{ episode.titre }}
-              </div>
-              <div class="text-xs opacity-60 line-clamp-1">{{ episode.description }}</div>
-              <a
-                v-if="episode.media_url"
-                :href="episode.media_url"
-                target="_blank"
-                rel="noopener"
-                class="text-xs link"
-              >
-                Ouvrir le média
-              </a>
-              <span v-else class="text-xs text-error">Média manquant</span>
-            </td>
-            <td>
-              <div>{{ episode.emission?.nom || '-' }}</div>
-              <div class="text-xs opacity-60">
-                {{ episode.support?.nom || '-' }}
-                <span class="badge badge-xs ml-1" :class="episode.type_support === 'chaine_tv' ? 'badge-info' : 'badge-accent'">
-                  {{ episode.type_support === 'chaine_tv' ? 'Télé' : 'Radio' }}
-                </span>
-              </div>
-            </td>
-            <td class="text-sm">{{ auteur(episode) }}</td>
-            <td class="text-sm whitespace-nowrap">{{ ancienneteLisible(episode.anciennete_heures) }}</td>
-            <td class="text-sm whitespace-nowrap" :class="classeUrgence(episode.heures_avant_echeance)">
-              {{ delaiLisible(episode.heures_avant_echeance) }}
-            </td>
-            <td>
-              <div class="flex gap-2 justify-end">
-                <NuxtLink :to="`/admin/medias/emissions/${episode.emission_id}`" class="btn btn-ghost btn-xs">
-                  Programme
-                </NuxtLink>
-                <template v-if="episode.etat === 'en_attente'">
-                  <button class="btn btn-success btn-xs" @click="executerValidation(episode)">
-                    <font-awesome-icon icon="check" class="mr-1" /> Valider
-                  </button>
-                  <button class="btn btn-error btn-xs" @click="ouvrirRejet(episode)">
-                    <font-awesome-icon icon="xmark" class="mr-1" /> Refuser
-                  </button>
-                </template>
-                <span v-else-if="episode.motif_rejet" class="text-xs opacity-70 max-w-48 truncate" :title="episode.motif_rejet">
-                  {{ episode.motif_rejet }}
-                </span>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <template #actions-groupees="{ ids }">
+        <button type="button" class="btn btn-success btn-sm" :disabled="enCours" @click="validerGroupe(ids)">
+          <font-awesome-icon icon="check" /> Valider
+        </button>
+        <button type="button" class="btn btn-sm" :disabled="enCours" @click="ouvrirRejet(episodesDe(ids))">
+          <font-awesome-icon icon="xmark" /> Refuser…
+        </button>
+        <span v-if="enCours" class="loading loading-spinner loading-sm" />
+      </template>
+    </AdminDataTable>
 
-    <div v-if="totalPages > 1" class="join mt-6 flex justify-center">
-      <button class="join-item btn btn-sm" :disabled="pagination.page <= 1" @click="pagination.page--">«</button>
-      <span class="join-item btn btn-sm btn-disabled">{{ pagination.page }} / {{ totalPages }}</span>
-      <button class="join-item btn btn-sm" :disabled="pagination.page >= totalPages" @click="pagination.page++">»</button>
-    </div>
+    <!-- Lecture d'un épisode -->
+    <AdminPanneau
+      :ouvert="!!ouvert"
+      :titre="ouvert?.titre"
+      :sous-titre="ouvert ? `${ouvert.emission?.nom || 'Programme'} · ${ouvert.support?.nom || ''}` : ''"
+      largeur="lg"
+      @fermer="ouvert = null"
+    >
+      <template v-if="ouvert">
+        <div v-if="ouvert.media_url" class="mb-4 overflow-hidden rounded-box border border-base-300 bg-base-200">
+          <video v-if="estVideo(ouvert.media_url)" :src="ouvert.media_url" controls preload="metadata" class="w-full" />
+          <audio v-else-if="estAudio(ouvert.media_url)" :src="ouvert.media_url" controls preload="metadata" class="w-full" />
+          <a v-else :href="ouvert.media_url" target="_blank" rel="noopener" class="flex items-center gap-2 p-3 link">
+            <font-awesome-icon icon="arrow-up-right-from-square" /> Ouvrir le média
+          </a>
+        </div>
+        <p v-else class="alert alert-warning mb-4">Aucun média n'est joint à cet épisode.</p>
+
+        <dl class="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2 text-sm">
+          <dt class="text-base-content/60">Auteur</dt>
+          <dd>{{ auteur(ouvert) }}</dd>
+          <dt class="text-base-content/60">Attend</dt>
+          <dd>depuis {{ ancienneteLisible(ouvert.anciennete_heures) }}</dd>
+          <dt class="text-base-content/60">Diffusion</dt>
+          <dd :class="classeUrgence(ouvert.heures_avant_echeance)">{{ delaiLisible(ouvert.heures_avant_echeance) }}</dd>
+          <template v-if="ouvert.motif_rejet">
+            <dt class="text-base-content/60">Motif du refus</dt>
+            <dd>{{ ouvert.motif_rejet }}</dd>
+          </template>
+        </dl>
+
+        <h3 class="mt-5 mb-1 text-sm font-semibold text-base-content/70">Description</h3>
+        <p class="whitespace-pre-line text-sm">{{ ouvert.description || 'Aucune description.' }}</p>
+      </template>
+
+      <template #pied>
+        <NuxtLink v-if="ouvert" :to="`/admin/medias/emissions/${ouvert.emission_id}`" class="btn btn-ghost btn-sm">
+          Voir le programme
+        </NuxtLink>
+        <template v-if="ouvert?.etat === 'en_attente'">
+          <button type="button" class="btn btn-outline btn-sm ms-auto" @click="ouvrirRejet([ouvert])">
+            Refuser…
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" @click="validerUn(ouvert)">
+            <font-awesome-icon icon="check" /> Valider
+          </button>
+        </template>
+      </template>
+    </AdminPanneau>
 
     <!-- Rejet : le motif est obligatoire, il part dans la notification -->
-    <div v-if="cibleRejet" class="modal modal-open">
-      <div class="modal-box">
-        <h3 class="font-bold text-lg mb-2">Refuser « {{ cibleRejet.titre }} »</h3>
+    <dialog class="modal" :open="!!cibleRejet">
+      <div v-if="cibleRejet" class="modal-box">
+        <h3 class="font-display text-lg mb-2">
+          {{ cibleRejet.length === 1 ? `Refuser « ${cibleRejet[0]!.titre} »` : `Refuser ${cibleRejet.length} épisodes` }}
+        </h3>
         <p class="text-sm text-base-content/70 mb-3">
-          Le motif est transmis à son auteur, qui pourra corriger et resoumettre l'épisode.
-          Un refus sans explication serait une impasse.
+          Le motif est transmis {{ cibleRejet.length === 1 ? 'à son auteur, qui pourra' : 'à chaque auteur, qui pourra' }}
+          corriger et resoumettre. Un refus sans explication serait une impasse.
         </p>
+        <div class="mb-2 flex flex-wrap gap-1.5">
+          <button
+            v-for="m in MOTIFS_PRETS"
+            :key="m"
+            type="button"
+            class="btn btn-xs btn-outline"
+            @click="motif = m"
+          >
+            {{ m }}
+          </button>
+        </div>
         <textarea
           v-model="motif"
-          class="textarea textarea-bordered w-full h-28"
-          :placeholder="`Motif du refus (${MOTIF_REJET_MIN} caractères minimum)`"
+          class="textarea w-full h-28"
+          aria-label="Motif du refus"
+          :placeholder="`Motif du refus (${MOTIF_REJET_MIN} caractères au moins)`"
         />
-        <p class="text-xs mt-1" :class="motifValide ? 'opacity-60' : 'text-warning'">
-          {{ motif.trim().length }} / {{ MOTIF_REJET_MIN }} caractères minimum
+        <p class="text-xs mt-1" :class="motifValide ? 'text-base-content/60' : 'text-warning'">
+          {{ motif.trim().length }} / {{ MOTIF_REJET_MIN }} caractères au moins
         </p>
         <div class="modal-action">
-          <button class="btn btn-ghost" @click="cibleRejet = null">Annuler</button>
-          <button class="btn btn-error" :disabled="!motifValide" @click="executerRejet">
-            Refuser l'épisode
+          <button type="button" class="btn btn-ghost" @click="cibleRejet = null">Annuler</button>
+          <button type="button" class="btn btn-error" :disabled="!motifValide || enCours" @click="executerRejet">
+            {{ cibleRejet.length === 1 ? "Refuser l'épisode" : `Refuser les ${cibleRejet.length} épisodes` }}
           </button>
         </div>
       </div>
       <div class="modal-backdrop" @click="cibleRejet = null" />
-    </div>
+    </dialog>
   </div>
 </template>

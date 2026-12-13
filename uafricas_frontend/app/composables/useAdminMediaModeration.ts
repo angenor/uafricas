@@ -29,23 +29,38 @@ export interface EpisodeAModerer extends AdminEpisode {
 export const MOTIF_REJET_MIN = 10
 
 export const useAdminMediaModeration = () => {
-  const { adminFetch, loading, error } = useAdmin()
+  // La pagination vient de useAdmin : taille gardée par écran, forme attendue
+  // par le tableau commun (« 1–25 sur 312 »).
+  const { adminFetch, pagination } = useAdmin()
+  const loading = ref(false)
+  const error = ref<string | null>(null)
 
   const file = ref<EpisodeAModerer[]>([])
   const total = ref(0)
-  const pagination = reactive({ page: 1, taille: 25 })
   /** `type` : '' (les deux) | 'tele' | 'radio'. `tri` : 'echeance' | 'anciennete'. */
   const filtres = reactive({ etat: 'en_attente', type: '', support_id: '', tri: 'echeance' })
 
   const charger = async () => {
-    const response = await adminFetch<ApiResponse<{
-      episodes: EpisodeAModerer[]
-      pagination: { page: number; taille: number; total: number }
-    }>>('/api/admin/medias/episodes', {
-      params: { ...filtres, page: pagination.page, taille: pagination.taille },
-    })
-    file.value = response.data?.episodes || []
-    total.value = response.data?.pagination.total || 0
+    loading.value = true
+    error.value = null
+    try {
+      const response = await adminFetch<ApiResponse<{
+        episodes: EpisodeAModerer[]
+        pagination: { page: number; taille: number; total: number }
+      }>>('/api/admin/medias/episodes', {
+        params: { ...filtres, page: pagination.page, taille: pagination.parPage },
+      })
+      file.value = response.data?.episodes || []
+      total.value = response.data?.pagination.total || 0
+      pagination.total = total.value
+      pagination.totalPages = Math.max(1, Math.ceil(total.value / pagination.parPage))
+    }
+    catch (e: any) {
+      error.value = e?.data?.error || e?.message || 'La file n\'a pas pu être lue'
+    }
+    finally {
+      loading.value = false
+    }
     return file.value
   }
 
@@ -60,8 +75,7 @@ export const useAdminMediaModeration = () => {
       `/api/admin/medias/episodes/${episodeId}/valider`,
       { method: 'PATCH' },
     )
-    file.value = file.value.filter(e => e.id !== episodeId)
-    total.value = Math.max(0, total.value - 1)
+    retirerDeLaFile(episodeId)
     return response.data
   }
 
@@ -74,9 +88,14 @@ export const useAdminMediaModeration = () => {
       `/api/admin/medias/episodes/${episodeId}/rejeter`,
       { method: 'PATCH', body: { motif } },
     )
+    retirerDeLaFile(episodeId)
+    return response.data
+  }
+
+  const retirerDeLaFile = (episodeId: string) => {
     file.value = file.value.filter(e => e.id !== episodeId)
     total.value = Math.max(0, total.value - 1)
-    return response.data
+    pagination.total = total.value
   }
 
   /** Restant avant diffusion, en clair. Négatif = échéance déjà passée. */

@@ -7,6 +7,45 @@ import type {
   SortState,
 } from '~/types/admin'
 
+/** Tailles de page proposées sous chaque tableau. */
+export const TAILLES_PAGE = [25, 50, 100]
+export const TAILLE_PAGE_DEFAUT = 25
+
+/** Bilan d'une action groupée : ce qui est passé, ce qui a été refusé et pourquoi. */
+export interface BilanGroupe {
+  reussis: string[]
+  echecs: { id: string, erreur: string }[]
+}
+
+/**
+ * Applique une action unitaire à chaque identifiant, quatre à la fois, sans
+ * s'arrêter au premier refus. Sert les écrans dont l'API ne connaît que la
+ * décision unitaire : chaque élément garde ainsi ses propres règles
+ * (transaction, notification, journal d'audit).
+ */
+export async function appliquerAChacun(
+  ids: string[],
+  action: (id: string) => Promise<unknown>,
+  parallele = 4,
+): Promise<BilanGroupe> {
+  const bilan: BilanGroupe = { reussis: [], echecs: [] }
+  let i = 0
+  const ouvrier = async () => {
+    while (i < ids.length) {
+      const id = ids[i++]!
+      try {
+        await action(id)
+        bilan.reussis.push(id)
+      }
+      catch (e: any) {
+        bilan.echecs.push({ id, erreur: e?.data?.error || e?.message || 'Refusé' })
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(parallele, ids.length) }, ouvrier))
+  return bilan
+}
+
 export const useAdmin = () => {
   const config = useRuntimeConfig()
   const apiBase = config.public.apiBaseUrl as string
@@ -14,12 +53,29 @@ export const useAdmin = () => {
   const router = useRouter()
 
   // ── Etat reactif de pagination ───────────────────────────
+  // La taille de page est gardée par écran sur l'appareil : qui choisit
+  // 100 lignes pour la revue les retrouve en revenant.
+  const route = useRoute()
+  const cleTaille = `admin-par-page:${route.path}`
+  const lireTaille = (): number => {
+    if (!import.meta.client) return TAILLE_PAGE_DEFAUT
+    const n = Number(localStorage.getItem(cleTaille))
+    return TAILLES_PAGE.includes(n) ? n : TAILLE_PAGE_DEFAUT
+  }
+
   const pagination = reactive<PaginationState>({
     page: 1,
-    parPage: 12,
+    parPage: lireTaille(),
     total: 0,
     totalPages: 1,
   })
+
+  if (import.meta.client) {
+    watch(() => pagination.parPage, (n) => {
+      if (n === TAILLE_PAGE_DEFAUT) localStorage.removeItem(cleTaille)
+      else localStorage.setItem(cleTaille, String(n))
+    })
+  }
 
   const sort = reactive<SortState>({
     column: 'created_at',
@@ -171,6 +227,7 @@ export const useAdmin = () => {
   }
 
   return {
+    appliquerAChacun,
     // Etat
     pagination,
     sort,

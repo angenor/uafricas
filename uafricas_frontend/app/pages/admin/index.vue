@@ -1,268 +1,227 @@
 <script setup lang="ts">
-import type { StatsCardData } from '~/types/admin'
-import type { ChartSegment } from '~/components/admin/AdminChart.vue'
+import { lienFile } from '~/utils/navigationAdmin'
+import { useUserStore } from '~/stores/user'
 
-definePageMeta({
-  layout: 'admin',
-  middleware: ['admin'],
-})
+/**
+ * Accueil « Aujourd'hui » du back-office : il répond à la question du matin,
+ * « qu'est-ce qui m'attend ? ». Les files de modération d'abord, chacune
+ * ouvrant sa liste déjà filtrée ; puis la semaine en trois chiffres et les
+ * rendez-vous à venir. Les totaux par module vivent sur /admin/statistiques.
+ */
+definePageMeta({ layout: 'admin', middleware: ['admin'] })
+useHead({ title: "Aujourd'hui, Admin" })
 
-const { stats, activiteRecente, tendances, loading, chargerStats, chargerActiviteRecente, chargerTendances } = useAdminDashboard()
-
-const periodeSelectionnee = ref('7j')
-
-// Charger toutes les donnees au montage
-onMounted(async () => {
-  await Promise.all([
-    chargerStats(),
-    chargerActiviteRecente(),
-    chargerTendances(periodeSelectionnee.value),
-  ])
-})
-
-// Recharger les tendances quand la periode change
-watch(periodeSelectionnee, (val) => chargerTendances(val))
-
-// ── KPIs principaux ─────────────────────────────────────────
-const kpis = computed<StatsCardData[]>(() => {
-  if (!stats.value) return []
-  const s = stats.value
-  return [
-    {
-      label: 'Utilisateurs actifs',
-      value: s.utilisateurs.actifs,
-      icon: 'users',
-      color: 'bg-primary/10 text-primary',
-    },
-    {
-      label: 'Annonces publiées',
-      value: s.annonces.publiees,
-      icon: 'bullhorn',
-      color: 'bg-success/10 text-success',
-    },
-    {
-      label: 'Événements a venir',
-      value: s.evenements.a_venir,
-      icon: 'calendar',
-      color: 'bg-info/10 text-info',
-    },
-    {
-      label: 'Projets en revue',
-      value: s.projets.en_revue,
-      icon: 'diagram-project',
-      color: 'bg-warning/10 text-warning',
-    },
-    {
-      label: 'Candidatures en attente',
-      value: s.programmes.candidatures_en_attente,
-      icon: 'graduation-cap',
-      color: 'bg-accent/10 text-accent',
-    },
-    {
-      label: 'Contributions territoires',
-      value: s.fiches_pays.contributions_en_attente,
-      icon: 'earth-africa',
-      color: 'bg-secondary/10 text-secondary',
-    },
-    {
-      label: 'Sessions AfroLang',
-      value: s.sessions_afrolang.en_cours,
-      icon: 'language',
-      color: 'bg-error/10 text-error',
-    },
-    {
-      label: 'MOOC en cours',
-      value: s.moocs.en_cours,
-      icon: 'graduation-cap',
-      color: 'bg-neutral/10 text-neutral',
-    },
-  ]
-})
-
-// ── Graphiques ──────────────────────────────────────────────
-const segmentsAnnonces = computed<ChartSegment[]>(() => {
-  if (!stats.value) return []
-  const a = stats.value.annonces
-  return [
-    { label: 'Publiées', valeur: a.publiees, couleur: 'bg-success' },
-    { label: 'En attente', valeur: a.en_attente, couleur: 'bg-warning' },
-    { label: 'Expirées', valeur: a.expirees, couleur: 'bg-error' },
-  ]
-})
-
-const segmentsFactchecks = computed<ChartSegment[]>(() => {
-  if (!stats.value) return []
-  const v = stats.value.factchecks.par_verdict
-  return [
-    { label: 'Vrai', valeur: v.vrai, couleur: 'text-success' },
-    { label: 'Faux', valeur: v.faux, couleur: 'text-error' },
-    { label: 'Partiellement vrai', valeur: v.partiellement_vrai, couleur: 'text-warning' },
-    { label: 'Trompeur', valeur: v.trompeur, couleur: 'text-info' },
-    { label: 'Non vérifié', valeur: v.non_verifie, couleur: 'text-neutral' },
-  ]
-})
-
-const segmentsBadHabits = computed<ChartSegment[]>(() => {
-  if (!stats.value) return []
-  const g = stats.value.bad_habits.par_gravite
-  return [
-    { label: 'Faible', valeur: g.faible, couleur: 'bg-success' },
-    { label: 'Elevee', valeur: g.elevee, couleur: 'bg-warning' },
-    { label: 'Critique', valeur: g.critique, couleur: 'bg-error' },
-  ]
-})
-
-// ── Courbe inscriptions (barres verticales CSS) ─────────────
-const maxInscription = computed(() => {
-  if (!tendances.value) return 1
-  return Math.max(...tendances.value.inscriptions_utilisateurs.map(p => p.total), 1)
-})
-
-const formatJour = (dateStr: string) => {
-  const d = new Date(dateStr)
-  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })
+interface RendezVous { genre: string, titre: string, quand: string, lien: string }
+interface Aujourdhui {
+  semaine: { inscriptions: number, inscriptions_precedente: number, parties: number, factchecks_publies: number }
+  a_venir: RendezVous[]
 }
 
-// ── Modules overview (totaux) ───────────────────────────────
-const modulesOverview = computed(() => {
-  if (!stats.value) return []
-  const s = stats.value
-  return [
-    { label: 'Utilisateurs', total: s.utilisateurs.total, icon: 'users', lien: '/admin/utilisateurs' },
-    { label: 'Organisations', total: s.organisations.total, icon: 'building', lien: '/admin/organisations' },
-    { label: 'Annonces', total: s.annonces.total, icon: 'bullhorn', lien: '/admin/annonces' },
-    { label: 'Programmes', total: s.programmes.total, icon: 'plane', lien: '/admin/programmes' },
-    { label: 'Innovations', total: s.innovations.total, icon: 'lightbulb', lien: '/admin/innovations' },
-    { label: 'Projets', total: s.projets.total, icon: 'diagram-project', lien: '/admin/projets' },
-    { label: 'Africantives', total: s.africantives.total, icon: 'rocket', lien: '/admin/africantives' },
-    { label: 'Centres culturels', total: s.centres_culturels.total, icon: 'landmark', lien: '/admin/centres-culturels' },
-    { label: 'Codi-Moi', total: s.codimoi.total, icon: 'quote-left', lien: '/admin/codimoi' },
-    { label: 'Événements', total: s.evenements.total, icon: 'calendar', lien: '/admin/evenements' },
-    { label: 'MOOC', total: s.moocs.total, icon: 'graduation-cap', lien: '/admin/mooc' },
-    { label: 'Livres', total: s.livres.total, icon: 'book', lien: '/admin/livres' },
-    { label: 'Radio', total: s.radio_tv.stations_radio, icon: 'radio', lien: '/admin/radio' },
-    { label: 'TV', total: s.radio_tv.chaines_tv, icon: 'tv', lien: '/admin/television' },
-    { label: 'Factchecks', total: s.factchecks.total, icon: 'scale-balanced', lien: '/admin/factcheck' },
-    { label: 'Fiches territoires', total: s.fiches_pays.total, icon: 'earth-africa', lien: '/admin/profils-pays' },
-  ]
+const userStore = useUserStore()
+const { adminFetch } = useAdmin()
+const { erreur: erreurFiles, rafraichir, total, enAttente, plusAncien, charge } = useAdminATraiter()
+
+const jour = ref<Aujourdhui | null>(null)
+const erreurJour = ref(false)
+
+const chargerJour = async () => {
+  erreurJour.value = false
+  try {
+    const r = await adminFetch<{ data: Aujourdhui | null }>('/api/admin/aujourdhui')
+    jour.value = r.data
+  }
+  catch {
+    erreurJour.value = true
+  }
+}
+
+onMounted(() => {
+  rafraichir(true)
+  chargerJour()
 })
+// Le jeton arrive parfois après le montage (session restaurée).
+watch(() => userStore.accessToken, (t) => { if (t && !jour.value) chargerJour() })
+
+const maintenant = ref(Date.now())
+let minuterie: ReturnType<typeof setInterval> | undefined
+onMounted(() => { minuterie = setInterval(() => { maintenant.value = Date.now() }, 60_000) })
+onBeforeUnmount(() => clearInterval(minuterie))
+
+const SEUIL_RETARD_MS = 48 * 3_600_000
+const enRetard = (iso: string | null) => !!iso && maintenant.value - new Date(iso).getTime() > SEUIL_RETARD_MS
+
+/** Les tuiles : les plus anciennes d'abord, car ce sont elles qui pressent. */
+const tuiles = computed(() =>
+  [...enAttente.value].sort((a, b) => (a.file.plus_ancien ?? '9').localeCompare(b.file.plus_ancien ?? '9')),
+)
+
+const prenom = computed(() => userStore.user?.prenom || '')
+
+const phrase = (n: number, attente?: [string, string]) =>
+  `${n} ${attente ? (n > 1 ? attente[1] : attente[0]) : 'en attente'}`
+
+// ── La semaine ─────────────────────────────────────────────
+const evolution = computed(() => {
+  const s = jour.value?.semaine
+  if (!s || !s.inscriptions_precedente) return null
+  const pct = Math.round(((s.inscriptions - s.inscriptions_precedente) / s.inscriptions_precedente) * 100)
+  return `${pct > 0 ? '+' : ''}${pct} % sur la semaine d'avant`
+})
+
+const nombre = (n: number) => n.toLocaleString('fr-FR')
+
+// ── À venir ────────────────────────────────────────────────
+const ICONES: Record<string, string> = {
+  journee: 'calendar-day',
+  quiz: 'circle-question',
+  direct: 'tower-broadcast',
+  saison: 'trophy',
+  concours: 'image',
+  evenement: 'calendar',
+}
+
+const quand = (iso: string, genre: string) => {
+  const d = new Date(iso)
+  const auj = new Date(maintenant.value)
+  const memeJour = (a: Date, b: Date) => a.toDateString() === b.toDateString()
+  const demain = new Date(auj); demain.setDate(auj.getDate() + 1)
+  const heure = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', ' h ')
+  // Une journée dure tout le jour : pas d'heure.
+  const avecHeure = genre !== 'journee'
+  if (memeJour(d, auj)) return avecHeure ? `aujourd'hui à ${heure}` : "aujourd'hui"
+  if (memeJour(d, demain)) return avecHeure ? `demain à ${heure}` : 'demain'
+  const date = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+  return avecHeure ? `${date} à ${heure}` : date
+}
 </script>
 
 <template>
-  <div>
-    <!-- En-tete -->
-    <div class="mb-8 flex items-center justify-between flex-wrap gap-2">
-      <div>
-        <h1 class="text-2xl font-display font-bold text-base-content">Dashboard</h1>
-        <p class="text-sm text-base-content/60 mt-1">Vue d'ensemble de la plateforme AfricanS</p>
-      </div>
-      <div v-if="stats" class="text-xs text-base-content/40 flex items-center gap-2">
-        <font-awesome-icon icon="clock-rotate-left" />
-        <span>{{ stats.audit.actions_aujourd_hui }} actions aujourd'hui</span>
-        <span class="text-base-content/20">|</span>
-        <span>{{ stats.audit.actions_cette_semaine }} cette semaine</span>
-      </div>
+  <div class="mx-auto max-w-5xl space-y-8">
+    <!-- Ce qui attend -->
+    <header>
+      <h1 class="font-display text-2xl">
+        {{ prenom ? `Bonjour ${prenom},` : 'Bonjour,' }}
+        <template v-if="charge && total > 0">
+          <span class="tabular-nums">{{ nombre(total) }}</span>
+          {{ total > 1 ? 'éléments vous attendent' : 'élément vous attend' }}
+        </template>
+        <template v-else-if="charge">
+          rien ne vous attend
+        </template>
+      </h1>
+      <p class="mt-1 text-base-content/70">
+        <template v-if="!charge && !erreurFiles">Lecture des files…</template>
+        <template v-else-if="total > 0">
+          Le plus ancien attend {{ ageAttente(plusAncien, maintenant) }}.
+        </template>
+        <template v-else-if="charge">
+          Toutes les files de modération sont à jour.
+        </template>
+      </p>
+    </header>
+
+    <div v-if="erreurFiles" role="alert" class="alert alert-error">
+      <span>Les files à traiter n'ont pas pu être lues.</span>
+      <button type="button" class="btn btn-sm" @click="rafraichir(true)">Réessayer</button>
     </div>
 
-    <!-- Loading state -->
-    <div v-if="loading && !stats" class="flex items-center justify-center py-24">
-      <font-awesome-icon icon="spinner" class="w-8 h-8 animate-spin text-custom-chocolat/40" />
-    </div>
+    <section aria-labelledby="titre-files">
+      <h2 id="titre-files" class="sr-only">Files à traiter</h2>
 
-    <template v-else-if="stats">
-      <!-- Section 1 : KPIs principaux -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
-        <AdminStatsCard v-for="kpi in kpis" :key="kpi.label" :stat="kpi" />
+      <div v-if="!charge && !erreurFiles" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div v-for="n in 6" :key="n" class="skeleton h-20" />
       </div>
 
-      <!-- Section 2 : Graphiques -->
-      <div class="mb-8">
-        <h2 class="text-lg font-display font-semibold text-base-content mb-4">Tendances & Répartition</h2>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-          <!-- Courbe inscriptions utilisateurs -->
-          <div class="card bg-base-100 border border-base-200 shadow-sm">
-            <div class="card-body p-5">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-display font-semibold">Inscriptions utilisateurs</h3>
-                <select
-                  v-model="periodeSelectionnee"
-                  class="select select-xs select-bordered"
-                >
-                  <option value="7j">7 jours</option>
-                  <option value="30j">30 jours</option>
-                  <option value="90j">90 jours</option>
-                </select>
-              </div>
-              <div v-if="tendances" class="flex items-end gap-px h-32 mt-2">
-                <div
-                  v-for="(point, i) in tendances.inscriptions_utilisateurs"
-                  :key="i"
-                  class="flex-1 flex flex-col items-center justify-end group relative"
-                >
-                  <div
-                    class="w-full bg-primary/80 rounded-t transition-all duration-300 hover:bg-primary min-h-[2px]"
-                    :style="{ height: `${Math.max((point.total / maxInscription) * 100, point.total > 0 ? 5 : 2)}%` }"
-                  />
-                  <div class="absolute -top-6 bg-base-300 text-xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-                    {{ point.total }} - {{ formatJour(point.jour) }}
-                  </div>
-                </div>
-              </div>
-              <div v-if="tendances && periodeSelectionnee === '7j'" class="flex justify-between text-[10px] text-base-content/40 mt-1">
-                <span v-for="(point, i) in tendances.inscriptions_utilisateurs" :key="i">
-                  {{ formatJour(point.jour) }}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Barres annonces par etat -->
-          <AdminChart
-            titre="Annonces par état"
-            type="barres"
-            :segments="segmentsAnnonces"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- Donut factchecks -->
-          <AdminChart
-            titre="Factchecks par verdict"
-            type="donut"
-            :segments="segmentsFactchecks"
-          />
-          <!-- Barres mauvaises pratiques -->
-          <AdminChart
-            titre="Mauvaises pratiques par gravité"
-            type="barres"
-            :segments="segmentsBadHabits"
-          />
-        </div>
-      </div>
-
-      <!-- Section 3 & 4 : Timeline + Actions rapides -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <AdminActivityTimeline :items="activiteRecente" />
-        <AdminQuickActions :stats="stats" />
-      </div>
-
-      <!-- Section 5 : Vue d'ensemble des modules -->
-      <div class="mb-8">
-        <h2 class="text-lg font-display font-semibold text-base-content mb-4">Tous les modules</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-3">
+      <ul v-else-if="tuiles.length" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li v-for="{ entree, file } in tuiles" :key="entree.route">
           <NuxtLink
-            v-for="mod in modulesOverview"
-            :key="mod.label"
-            :to="mod.lien"
-            class="flex flex-col items-center gap-1 p-3 rounded-xl border border-base-200 bg-base-100 hover:bg-base-200/50 hover:border-custom-chocolat/20 transition-all group"
+            :to="lienFile(entree)"
+            class="flex h-full items-start gap-3 rounded-box border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary"
           >
-            <font-awesome-icon :icon="mod.icon" class="w-5 h-5 text-base-content/40 group-hover:text-custom-chocolat transition-colors" />
-            <span class="text-xl font-bold font-display">{{ mod.total }}</span>
-            <span class="text-[10px] text-base-content/60 text-center leading-tight">{{ mod.label }}</span>
+            <span class="grid size-9 shrink-0 place-items-center rounded bg-primary/10 text-primary">
+              <font-awesome-icon :icon="['fas', entree.icone]" class="size-4" />
+            </span>
+            <span class="min-w-0">
+              <span class="block font-semibold leading-snug">{{ phrase(file.nombre, entree.attente) }}</span>
+              <span
+                v-if="file.plus_ancien"
+                class="mt-0.5 block text-sm"
+                :class="enRetard(file.plus_ancien) ? 'text-error' : 'text-base-content/60'"
+              >
+                {{ ageAttente(file.plus_ancien, maintenant) }}
+              </span>
+            </span>
           </NuxtLink>
+        </li>
+      </ul>
+
+      <p v-else-if="charge" class="rounded-box border border-base-300 bg-base-100 px-4 py-6 text-center text-base-content/70">
+        <font-awesome-icon icon="check" class="me-1 text-success" />
+        Aucune décision en attente.
+      </p>
+
+      <p v-if="tuiles.length" class="mt-3 text-sm">
+        <NuxtLink to="/admin/a-traiter" class="link link-hover text-primary">Voir toutes les files, par espace</NuxtLink>
+      </p>
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Cette semaine -->
+      <section class="rounded-box border border-base-300 bg-base-100 p-5" aria-labelledby="titre-semaine">
+        <h2 id="titre-semaine" class="text-sm font-semibold text-base-content/70">Ces 7 derniers jours</h2>
+
+        <div v-if="erreurJour" class="mt-3 text-sm text-error">
+          Chiffres indisponibles.
+          <button type="button" class="link" @click="chargerJour">Réessayer</button>
         </div>
-      </div>
-    </template>
+        <div v-else-if="!jour" class="mt-3 space-y-2">
+          <div v-for="n in 3" :key="n" class="skeleton h-6" />
+        </div>
+        <dl v-else class="mt-3 divide-y divide-base-300">
+          <div class="flex items-baseline justify-between gap-3 py-2">
+            <dt>Inscriptions</dt>
+            <dd class="text-end">
+              <span class="font-semibold tabular-nums">{{ nombre(jour.semaine.inscriptions) }}</span>
+              <span v-if="evolution" class="block text-xs text-base-content/60">{{ evolution }}</span>
+            </dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 py-2">
+            <dt>Parties jouées</dt>
+            <dd class="font-semibold tabular-nums">{{ nombre(jour.semaine.parties) }}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 py-2">
+            <dt>FactCheck publiés</dt>
+            <dd class="font-semibold tabular-nums">{{ nombre(jour.semaine.factchecks_publies) }}</dd>
+          </div>
+        </dl>
+        <NuxtLink to="/admin/statistiques" class="link link-hover mt-3 inline-block text-sm text-primary">
+          Toutes les statistiques
+        </NuxtLink>
+      </section>
+
+      <!-- À venir -->
+      <section class="rounded-box border border-base-300 bg-base-100 p-5" aria-labelledby="titre-venir">
+        <h2 id="titre-venir" class="text-sm font-semibold text-base-content/70">À venir, sur deux semaines</h2>
+
+        <div v-if="!jour && !erreurJour" class="mt-3 space-y-2">
+          <div v-for="n in 3" :key="n" class="skeleton h-6" />
+        </div>
+        <p v-else-if="jour && !jour.a_venir.length" class="mt-3 text-base-content/70">
+          Aucun rendez-vous programmé.
+          <NuxtLink to="/admin/activites/journees" class="link link-hover text-primary">Programmer une journée</NuxtLink>
+        </p>
+        <ul v-else-if="jour" class="mt-2 divide-y divide-base-300">
+          <li v-for="r in jour.a_venir" :key="`${r.lien}-${r.quand}`">
+            <NuxtLink :to="r.lien" class="-mx-2 flex items-start gap-3 rounded px-2 py-2 hover:bg-base-200">
+              <font-awesome-icon :icon="['fas', ICONES[r.genre] || 'calendar']" class="mt-1 size-3.5 shrink-0 text-base-content/50" />
+              <span class="min-w-0">
+                <span class="block truncate">{{ r.titre }}</span>
+                <span class="block text-sm text-base-content/60">{{ quand(r.quand, r.genre) }}</span>
+              </span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </section>
+    </div>
   </div>
 </template>

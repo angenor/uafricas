@@ -28,7 +28,7 @@ const executerSuppression = async () => {
 }
 const reinitialiser = () => { filtres.recherche = ''; filtres.contexte = ''; filtres.parent_id = ''; reinitialiserPagination(); chargerListe() }
 onMounted(() => chargerListe())
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerListe())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerListe())
 </script>
 <template>
   <div>

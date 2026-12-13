@@ -43,6 +43,8 @@ export interface EntreeAdmin {
   attente?: [singulier: string, pluriel: string]
   /** Synonymes pour ⌘K (« points » trouve le barème). */
   motsCles?: string[]
+  /** Filtres posés quand on ouvre l'écran DEPUIS sa file (tuile, « À traiter »). */
+  filtre?: Record<string, string>
 }
 
 export interface GroupeAdmin {
@@ -82,7 +84,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       {
         libelle: 'Gouvernance',
         entrees: [
-          { libelle: 'FactCheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', attente: ['FactCheck suspendu par ses signalements', 'FactCheck suspendus par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
+          { libelle: 'FactCheck', icone: 'circle-check', route: '/admin/factcheck', file: 'factcheck_signales', filtre: { etat: 'suspendu' }, attente: ['FactCheck suspendu par ses signalements', 'FactCheck suspendus par leurs signalements'], motsCles: ['préjugés', 'vérification'] },
           { libelle: 'Mauvaises pratiques', icone: 'triangle-exclamation', route: '/admin/bad-habits' },
           { libelle: 'Idées forces', icone: 'star', route: '/admin/idea-forces' },
         ],
@@ -224,7 +226,7 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
       {
         libelle: 'AfroZMarket',
         entrees: [
-          { libelle: 'Annonces du marché', icone: 'store', route: '/admin/annonces', file: 'annonces', attente: ['annonce du marché en attente', 'annonces du marché en attente'], motsCles: ['marketplace'] },
+          { libelle: 'Annonces du marché', icone: 'store', route: '/admin/annonces', file: 'annonces', filtre: { etat: 'en_attente' }, attente: ['annonce du marché en attente', 'annonces du marché en attente'], motsCles: ['marketplace'] },
           { libelle: 'Acteurs ZLECAf', icone: 'building', route: '/admin/zlecaf/acteurs', file: 'acteurs_zlecaf', attente: ['acteur AfroZMarket à vérifier', 'acteurs AfroZMarket à vérifier'], motsCles: ['annuaire', 'fiches'] },
           { libelle: 'Filières par pays', icone: 'seedling', route: '/admin/zlecaf/filieres' },
           { libelle: 'Lancement par pays', icone: 'user-check', route: '/admin/zlecaf/lancement', motsCles: ['référents', 'ouvert', 'bientôt'] },
@@ -270,10 +272,11 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         ],
       },
       {
-        libelle: 'Accès',
+        libelle: 'Accès et suivi',
         entrees: [
           { libelle: 'Rôles et permissions', icone: 'shield-halved', route: '/admin/roles' },
           { libelle: "Journal d'audit", icone: 'clock-rotate-left', route: '/admin/audit', motsCles: ['logs', 'historique'] },
+          { libelle: 'Statistiques', icone: 'chart-column', route: '/admin/statistiques', motsCles: ['tableau de bord', 'totaux', 'tendances', 'chiffres'] },
         ],
       },
     ],
@@ -315,4 +318,9 @@ export function libelleSegment(segment: string): string {
   if (/^[0-9a-f-]{8,}$/i.test(segment) || /^\d+$/.test(segment)) return 'Fiche'
   const texte = decodeURIComponent(segment).replace(/-/g, ' ')
   return texte.charAt(0).toUpperCase() + texte.slice(1)
+}
+
+/** Lien d'une file : l'écran, déjà filtré sur ce qui attend. */
+export function lienFile(entree: EntreeAdmin): string | { path: string, query: Record<string, string> } {
+  return entree.filtre ? { path: entree.route, query: entree.filtre } : entree.route
 }

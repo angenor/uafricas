@@ -345,3 +345,29 @@ pub struct FileATraiter {
     pub nombre: i64,
     pub plus_ancien: Option<chrono::DateTime<chrono::Utc>>,
 }
+
+/// La semaine écoulée (7 jours glissants) et la précédente, pour l'accueil
+/// « Aujourd'hui » du back-office.
+#[derive(Debug, Serialize, sqlx::FromRow)]
+pub struct SemaineAdmin {
+    pub inscriptions: i64,
+    pub inscriptions_precedente: i64,
+    pub parties: i64,
+    pub factchecks_publies: i64,
+}
+
+/// Un rendez-vous à venir (journée, quiz, direct, fin de saison, vote de
+/// concours, événement) et la page du back-office qui le règle.
+#[derive(Debug, Serialize, sqlx::FromRow)]
+pub struct RendezVousAdmin {
+    pub genre: String,
+    pub titre: String,
+    pub quand: chrono::DateTime<chrono::Utc>,
+    pub lien: String,
+}
+
+#[derive(Debug, Serialize)]
+pub struct AujourdhuiAdmin {
+    pub semaine: SemaineAdmin,
+    pub a_venir: Vec<RendezVousAdmin>,
+}

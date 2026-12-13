@@ -93,7 +93,7 @@ const reinitialiser = () => {
 onMounted(async () => {
   await Promise.all([chargerModules(), chargerEpreuves()])
 })
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerEpreuves())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerEpreuves())
 </script>
 
 <template>

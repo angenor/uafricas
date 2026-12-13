@@ -116,7 +116,7 @@ const executerModeration = async (etat: 'approuvee' | 'rejetee') => {
 // ── Lifecycle ───────────────────────────────────────────────
 
 onMounted(() => chargerListe())
-watch([() => pagination.page, () => sort.column, () => sort.direction], () => chargerListe())
+watch([() => pagination.page, () => pagination.parPage, () => sort.column, () => sort.direction], () => chargerListe())
 </script>
 
 <template>
