@@ -24,7 +24,33 @@
       "formations": "Horarwa",
       "sabbatiques": "Musayar Hutun Aiki",
       "opportunites": "Damammaki a Afirka",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Karin magana da maganganu",
+      "membres": "Membobi",
+      "factcheck": "FactCheck",
+      "activites": "Ayyuka"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Ana nema…",
+    "min_caracteres": "Rubuta aƙalla haruffa {n}.",
+    "erreur": "Neman ba ya amsawa yanzu.",
+    "reessayer": "Sake gwadawa",
+    "echec_partiel": "Sashe ɗaya bai amsa ba | Sassa {count} ba su amsa ba",
+    "retirer_recente": "Cire «{terme}» daga tarihi",
+    "voir_tout": "Duba duka",
+    "tous_resultats": "Duk sakamakon «{terme}»",
+    "page": {
+      "titre": "Nema",
+      "titre_avec_terme": "Sakamakon «{terme}»",
+      "chercher": "Nema",
+      "consigne": "Rubuta aƙalla haruffa {n} don fara nema.",
+      "rubriques": "Sassa",
+      "tout": "Duka",
+      "voir_n": "Duba sakamako {n}",
+      "plage": "{premier}–{dernier} cikin {total}",
+      "precedente": "Na baya",
+      "suivante": "Na gaba",
+      "vide_rubrique": "Babu komai a «{rubrique}» don wannan neman."
     }
   },
   "compte": {

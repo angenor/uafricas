@@ -138,10 +138,19 @@ pub async fn lister_contributions(
 
     let query = build_contributions_query(filtre_type);
 
+    // Recherche facultative : « %terme% » en minuscules, ou NULL (aucun filtre).
+    let recherche = params
+        .recherche
+        .as_deref()
+        .map(str::trim)
+        .filter(|r| r.chars().count() >= 2)
+        .map(|r| format!("%{}%", r.to_lowercase()));
+
     let rows = sqlx::query_as::<_, ContributionRow>(&query)
         .bind(par_page)
         .bind(offset)
         .bind(utilisateur_id)
+        .bind(recherche)
         .fetch_all(pool.get_ref())
         .await?;
 
@@ -265,7 +274,8 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
                        NULL::VARCHAR AS ma_reaction_general,
                        FALSE AS a_like_prejuge, FALSE AS a_like_realite, FALSE AS a_signale,
                        0::BIGINT AS total_count
-                WHERE FALSE"
+                WHERE FALSE AND $1::BIGINT IS NULL AND $2::BIGINT IS NULL
+                  AND $3::UUID IS NULL AND $4::TEXT IS NULL"
             .to_string();
     }
 
@@ -298,6 +308,11 @@ fn build_contributions_query(filtre_type: Option<&str>) -> String {
          FROM ({}) c
          LEFT JOIN iam.utilisateur u ON c.cree_par = u.id
          LEFT JOIN shared.pays p ON c.pays_id = p.id
+         WHERE $4::TEXT IS NULL
+            OR LOWER(c.titre) LIKE $4
+            OR LOWER(COALESCE(c.description, '')) LIKE $4
+            OR LOWER(COALESCE(c.prejuge_titre, '')) LIKE $4
+            OR LOWER(COALESCE(c.realite_titre, '')) LIKE $4
          ORDER BY c.created_at DESC
          LIMIT $1 OFFSET $2",
         union

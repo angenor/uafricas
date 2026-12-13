@@ -24,7 +24,33 @@
       "formations": "الدورات التدريبية",
       "sabbatiques": "التبادلات التفرغية",
       "opportunites": "فرص في أفريقيا",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "أمثال واقتباسات",
+      "membres": "الأعضاء",
+      "factcheck": "FactCheck",
+      "activites": "الأنشطة"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "جارٍ البحث…",
+    "min_caracteres": "اكتب {n} أحرف على الأقل.",
+    "erreur": "البحث لا يستجيب حاليًا.",
+    "reessayer": "إعادة المحاولة",
+    "echec_partiel": "قسم واحد لم يستجب | {count} أقسام لم تستجب",
+    "retirer_recente": "إزالة «{terme}» من السجل",
+    "voir_tout": "عرض الكل",
+    "tous_resultats": "كل النتائج لـ «{terme}»",
+    "page": {
+      "titre": "بحث",
+      "titre_avec_terme": "نتائج «{terme}»",
+      "chercher": "ابحث",
+      "consigne": "اكتب {n} أحرف على الأقل لبدء البحث.",
+      "rubriques": "الأقسام",
+      "tout": "الكل",
+      "voir_n": "عرض النتائج الـ {n}",
+      "plage": "{premier}–{dernier} من {total}",
+      "precedente": "السابق",
+      "suivante": "التالي",
+      "vide_rubrique": "لا شيء في «{rubrique}» لهذا البحث."
     }
   },
   "compte": {

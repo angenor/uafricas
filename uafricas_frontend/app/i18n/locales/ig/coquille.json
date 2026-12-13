@@ -24,7 +24,33 @@
       "formations": "Ọzụzụ",
       "sabbatiques": "Mgbanwe sabbatik",
       "opportunites": "Ohere n'Afrịka",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Ilu na nkọwa a hotara",
+      "membres": "Ndị otu",
+      "factcheck": "FactCheck",
+      "activites": "Ihe omume"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Na-achọ…",
+    "min_caracteres": "Dee opekata mpe mkpụrụedemede {n}.",
+    "erreur": "Nchọta anaghị aza ugbu a.",
+    "reessayer": "Nwaa ọzọ",
+    "echec_partiel": "Otu ngalaba azaghị | Ngalaba {count} azaghị",
+    "retirer_recente": "Wepụ «{terme}» na akụkọ",
+    "voir_tout": "Hụ ha niile",
+    "tous_resultats": "Nsonaazụ niile maka «{terme}»",
+    "page": {
+      "titre": "Nchọta",
+      "titre_avec_terme": "Nsonaazụ maka «{terme}»",
+      "chercher": "Chọọ",
+      "consigne": "Dee opekata mpe mkpụrụedemede {n} iji chọọ.",
+      "rubriques": "Ngalaba",
+      "tout": "Ha niile",
+      "voir_n": "Hụ nsonaazụ {n}",
+      "plage": "{premier}–{dernier} n’ime {total}",
+      "precedente": "Nke gara aga",
+      "suivante": "Nke ọzọ",
+      "vide_rubrique": "Ọ dịghị ihe dị na «{rubrique}» maka nchọta a."
     }
   },
   "compte": {

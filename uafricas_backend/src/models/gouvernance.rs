@@ -374,4 +374,6 @@ pub struct ContributionQueryParams {
     pub par_page: Option<i64>,
     #[serde(rename = "type")]
     pub type_contribution: Option<String>,
+    /// Recherche dans le texte (titre, contenu, volets préjugé / réalité).
+    pub recherche: Option<String>,
 }

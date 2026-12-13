@@ -24,7 +24,33 @@
       "formations": "Ukuqeqeshwa",
       "sabbatiques": "Ukushintshana Kwekhefu Lomsebenzi",
       "opportunites": "Amathuba e-Afrika",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Izaga nezicaphuno",
+      "membres": "Amalungu",
+      "factcheck": "FactCheck",
+      "activites": "Imisebenzi"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Kuyasesha…",
+    "min_caracteres": "Bhala okungenani izinhlamvu ezi-{n}.",
+    "erreur": "Ukusesha akuphenduli okwamanje.",
+    "reessayer": "Zama futhi",
+    "echec_partiel": "Isigaba esisodwa asiphendulanga | Izigaba ezi-{count} aziphendulanga",
+    "retirer_recente": "Susa «{terme}» emlandweni",
+    "voir_tout": "Bona konke",
+    "tous_resultats": "Yonke imiphumela ka-«{terme}»",
+    "page": {
+      "titre": "Sesha",
+      "titre_avec_terme": "Imiphumela ka-«{terme}»",
+      "chercher": "Sesha",
+      "consigne": "Bhala okungenani izinhlamvu ezi-{n} ukuze useshe.",
+      "rubriques": "Izigaba",
+      "tout": "Konke",
+      "voir_n": "Bona imiphumela engu-{n}",
+      "plage": "{premier}–{dernier} kokungu-{total}",
+      "precedente": "Okwangaphambili",
+      "suivante": "Okulandelayo",
+      "vide_rubrique": "Akukho lutho ku-«{rubrique}» kulokhu kusesha."
     }
   },
   "compte": {

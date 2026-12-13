@@ -24,7 +24,33 @@
       "formations": "Tàggat yi",
       "sabbatiques": "Weccoo yu sabbatik",
       "opportunites": "Ay jot ci Afrig",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Léebu ak waxi mag",
+      "membres": "Ñi bokk",
+      "factcheck": "FactCheck",
+      "activites": "Jëf yi"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Mu ngi seet…",
+    "min_caracteres": "Bindal benn araf {n} lu mu néew néew.",
+    "erreur": "Seet bi du tontu léegi.",
+    "reessayer": "Jéemaat",
+    "echec_partiel": "Benn xaaj tontuwul | {count} xaaj tontuwuñu",
+    "retirer_recente": "Far «{terme}» ci li weesu",
+    "voir_tout": "Gis lépp",
+    "tous_resultats": "Lépp lu ñu gis ci «{terme}»",
+    "page": {
+      "titre": "Seet",
+      "titre_avec_terme": "Li ñu gis ci «{terme}»",
+      "chercher": "Seet",
+      "consigne": "Bindal {n} araf lu mu néew néew ngir seet.",
+      "rubriques": "Xaaj yi",
+      "tout": "Lépp",
+      "voir_n": "Gis {n} yi ñu gis",
+      "plage": "{premier}–{dernier} ci {total}",
+      "precedente": "Yi jiitu",
+      "suivante": "Yi topp",
+      "vide_rubrique": "Dara amul ci «{rubrique}» ci seet bii."
     }
   },
   "compte": {

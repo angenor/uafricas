@@ -1,329 +1,394 @@
 <template>
   <Teleport to="body">
     <Transition
-      enter-active-class="transition-all duration-300 ease-out"
+      enter-active-class="transition-opacity duration-200 ease-out motion-reduce:transition-none"
       enter-from-class="opacity-0"
-      enter-to-class="opacity-100"
-      leave-active-class="transition-all duration-200 ease-in"
-      leave-from-class="opacity-100"
+      leave-active-class="transition-opacity duration-150 ease-out motion-reduce:transition-none"
       leave-to-class="opacity-0"
     >
       <div
         v-if="ouvert"
-        class="fixed inset-0 z-[60] bg-black/40 flex items-start justify-center pt-[10vh] sm:pt-[15vh] px-4"
+        class="fixed inset-0 z-[60] flex items-start justify-center bg-af-encre/40 px-3 pt-[8vh] sm:px-4 sm:pt-[12vh]"
         @click.self="emit('fermer')"
-        @keydown.escape="emit('fermer')"
       >
-        <!-- Conteneur glassmorphisme -->
-        <Transition
-          enter-active-class="transition-all duration-300 ease-out delay-75"
-          enter-from-class="opacity-0 scale-95 -translate-y-4"
-          enter-to-class="opacity-100 scale-100 translate-y-0"
-          leave-active-class="transition-all duration-200 ease-in"
-          leave-from-class="opacity-100 scale-100 translate-y-0"
-          leave-to-class="opacity-0 scale-95 -translate-y-4"
+        <div
+          class="flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-af-bordure bg-af-surface shadow-md"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="t('coquille.recherche.aria_dialogue')"
         >
-          <div
-            v-if="ouvert"
-            class="w-full max-w-2xl bg-white/70 border border-white/30 rounded-lg shadow-md overflow-hidden"
-            role="dialog"
-            aria-modal="true"
-            :aria-label="t('coquille.recherche.aria_dialogue')"
-          >
-            <!-- Barre de recherche -->
-            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/20">
-              <font-awesome-icon
-                icon="fa-solid fa-magnifying-glass"
-                class="text-custom-chocolat/60 text-lg flex-shrink-0"
-              />
-              <input
-                ref="champRecherche"
-                v-model="termeRecherche"
-                type="text"
-                :placeholder="t('coquille.recherche.placeholder')"
-                class="flex-1 bg-transparent text-af-encre placeholder-af-atone-2 text-lg outline-none font-body"
-                autocomplete="off"
-                :aria-label="t('coquille.recherche.aria_terme')"
-                @keydown.down.prevent="naviguerBas"
-                @keydown.up.prevent="naviguerHaut"
-                @keydown.enter.prevent="selectionnerActif"
-              />
-              <font-awesome-icon
-                v-if="enChargement"
-                icon="fa-solid fa-spinner"
-                class="text-custom-chocolat/50 animate-spin flex-shrink-0"
-              />
-              <kbd
-                v-if="!termeRecherche"
-                class="hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs text-af-atone bg-af-fond/50 border border-af-bordure/50 rounded-md font-body"
-              >
-                ESC
-              </kbd>
-              <button
-                v-else
-                @click="viderRecherche"
-                class="p-1 text-af-atone hover:text-af-corps transition-colors flex-shrink-0"
-                :aria-label="t('coquille.recherche.effacer_recherche')"
-              >
-                <font-awesome-icon icon="fa-solid fa-xmark" />
-              </button>
-            </div>
+          <!-- Champ -->
+          <form class="flex items-center gap-3 border-b border-af-bordure px-4 py-3 sm:px-5" role="search" @submit.prevent="valider">
+            <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="shrink-0 text-af-atone" />
+            <input
+              ref="champRecherche"
+              v-model="termeRecherche"
+              type="search"
+              role="combobox"
+              :aria-expanded="entrees.length > 0"
+              aria-controls="recherche-liste"
+              aria-autocomplete="list"
+              :aria-activedescendant="indexActif >= 0 ? `recherche-option-${indexActif}` : undefined"
+              :placeholder="t('coquille.recherche.placeholder')"
+              :aria-label="t('coquille.recherche.aria_terme')"
+              class="min-w-0 flex-1 bg-transparent text-lg text-af-encre outline-none placeholder:text-af-atone-2 [&::-webkit-search-cancel-button]:hidden"
+              autocomplete="off"
+              enterkeyhint="search"
+              @keydown.down.prevent="deplacer(1)"
+              @keydown.up.prevent="deplacer(-1)"
+            />
+            <font-awesome-icon v-if="enChargement" icon="fa-solid fa-spinner" class="shrink-0 animate-spin text-af-atone" />
+            <button
+              v-if="termeRecherche"
+              type="button"
+              class="shrink-0 rounded-sm p-1 text-af-atone hover:text-af-encre"
+              :aria-label="t('coquille.recherche.effacer_recherche')"
+              @click="effacer"
+            >
+              <font-awesome-icon icon="fa-solid fa-xmark" />
+            </button>
+            <button
+              type="button"
+              class="shrink-0 rounded-sm border border-af-bordure px-1.5 py-0.5 text-xs text-af-atone hover:text-af-encre"
+              :aria-label="t('coquille.recherche.fermer')"
+              @click="emit('fermer')"
+            >
+              <span class="hidden sm:inline">{{ t('coquille.recherche.touche_echap') }}</span>
+              <font-awesome-icon icon="fa-solid fa-xmark" class="sm:hidden" />
+            </button>
+          </form>
 
-            <!-- Zone de resultats -->
-            <div class="max-h-[60vh] overflow-y-auto">
-              <!-- Recherches recentes -->
-              <div v-if="!termeRecherche && recherchesRecentes.length > 0" class="p-4">
-                <div class="flex items-center justify-between mb-3">
-                  <h3 class="text-xs font-semibold text-af-atone uppercase tracking-wide">
-                    {{ t('coquille.recherche.recentes') }}
-                  </h3>
-                  <button
-                    @click="viderRecherchesRecentes"
-                    class="text-xs text-af-atone hover:text-custom-chocolat transition-colors"
-                  >
+          <!-- Contenu -->
+          <div id="recherche-liste" role="listbox" :aria-label="t('coquille.recherche.aria_dialogue')" class="min-h-0 flex-1 overflow-y-auto py-2">
+            <!-- Sans terme : récentes puis raccourcis -->
+            <template v-if="!termeSaisi">
+              <section v-if="recherchesRecentes.length" class="pb-2" role="group" :aria-label="t('coquille.recherche.recentes')">
+                <div class="flex items-center justify-between px-4 pb-1 pt-2 sm:px-5">
+                  <h3 class="text-[13px] font-semibold text-af-atone">{{ t('coquille.recherche.recentes') }}</h3>
+                  <button type="button" class="text-[13px] text-af-atone hover:text-af-chocolat hover:underline" @click="viderRecherchesRecentes">
                     {{ t('commun.actions.effacer') }}
                   </button>
                 </div>
                 <div
-                  v-for="(terme, index) in recherchesRecentes"
-                  :key="terme"
-                  class="flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-colors"
-                  :class="indexActifAbsolu === index ? 'bg-white/60' : 'hover:bg-white/50'"
-                  @click="selectionnerRecente(terme)"
+                  v-for="e in entreesDe('recente')"
+                  :id="`recherche-option-${e.index}`"
+                  :key="e.cle"
+                  role="option"
+                  :aria-selected="indexActif === e.index"
+                  class="group flex cursor-pointer items-center gap-3 px-4 py-2 sm:px-5"
+                  :class="indexActif === e.index ? 'bg-af-fond' : 'hover:bg-af-fond'"
+                  @click="activer(e)"
+                  @mouseenter="indexActif = e.index"
                 >
-                  <font-awesome-icon
-                    icon="fa-solid fa-clock-rotate-left"
-                    class="text-af-atone text-sm"
-                  />
-                  <span class="text-sm text-af-corps">{{ terme }}</span>
-                </div>
-              </div>
-
-              <!-- Acces rapide -->
-              <div v-else-if="!termeRecherche" class="p-4">
-                <h3 class="text-xs font-semibold text-af-atone uppercase tracking-wide mb-3">
-                  {{ t('coquille.recherche.acces_rapide') }}
-                </h3>
-                <div class="grid grid-cols-2 gap-2">
-                  <NuxtLink
-                    v-for="raccourci in raccourcisRapides"
-                    :key="raccourci.to"
-                    :to="raccourci.to"
-                    @click="emit('fermer')"
-                    class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg hover:bg-white/50 transition-colors"
+                  <font-awesome-icon icon="fa-solid fa-clock-rotate-left" class="w-4 text-sm text-af-atone" />
+                  <span class="flex-1 truncate text-af-corps">{{ e.libelle }}</span>
+                  <button
+                    type="button"
+                    class="rounded-sm p-1 text-af-atone-2 hover:text-af-encre"
+                    :aria-label="t('coquille.recherche.retirer_recente', { terme: e.libelle })"
+                    @click.stop="retirerRecherche(e.libelle)"
                   >
-                    <font-awesome-icon :icon="raccourci.icone" class="text-custom-chocolat/60 text-sm w-4" />
-                    <span class="text-sm text-af-corps">{{ t(raccourci.label) }}</span>
-                  </NuxtLink>
+                    <font-awesome-icon icon="fa-solid fa-xmark" class="text-xs" />
+                  </button>
                 </div>
-              </div>
+              </section>
 
-              <!-- Resultats groupes par categorie -->
-              <div v-else-if="resultatsGroupes.length > 0" class="py-2">
-                <div
-                  v-for="groupe in resultatsGroupes"
-                  :key="groupe.categorie"
-                  class="mb-1"
-                >
-                  <h3 class="px-5 py-2 text-xs font-semibold text-custom-chocolat/70 uppercase tracking-wide">
-                    {{ t(groupe.categorie) }}
-                    <span class="text-af-atone font-normal">({{ groupe.total || groupe.resultats.length }})</span>
-                  </h3>
+              <section role="group" :aria-label="t('coquille.recherche.acces_rapide')">
+                <h3 class="px-4 pb-1 pt-2 text-[13px] font-semibold text-af-atone sm:px-5">{{ t('coquille.recherche.acces_rapide') }}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2">
                   <div
-                    v-for="(resultat, rIndex) in groupe.resultats.slice(0, 3)"
-                    :key="resultat.id"
-                    class="flex items-center gap-3 px-5 py-2.5 cursor-pointer transition-colors"
-                    :class="indexActifAbsolu === getIndexAbsolu(groupe.categorie, rIndex)
-                      ? 'bg-custom-chocolat/5'
-                      : 'hover:bg-white/50'"
-                    @click="naviguerVersResultat(resultat)"
-                    @mouseenter="indexActifAbsolu = getIndexAbsolu(groupe.categorie, rIndex)"
+                    v-for="e in entreesDe('raccourci')"
+                    :id="`recherche-option-${e.index}`"
+                    :key="e.cle"
+                    role="option"
+                    :aria-selected="indexActif === e.index"
+                    class="flex cursor-pointer items-center gap-3 px-4 py-2 sm:px-5"
+                    :class="indexActif === e.index ? 'bg-af-fond' : 'hover:bg-af-fond'"
+                    @click="activer(e)"
+                    @mouseenter="indexActif = e.index"
                   >
-                    <font-awesome-icon
-                      :icon="resultat.icone"
-                      class="text-custom-chocolat/50 text-sm w-4 flex-shrink-0"
-                    />
-                    <div class="flex-1 min-w-0">
-                      <!-- eslint-disable-next-line vue/no-v-html -->
-                      <p class="text-sm text-af-encre truncate" v-html="sanitiserHtml(surligner(resultat.titre))" />
-                      <p v-if="resultat.sousTexte" class="text-xs text-af-atone truncate">
-                        {{ resultat.sousTexte }}
-                      </p>
-                    </div>
-                    <font-awesome-icon
-                      icon="fa-solid fa-arrow-right"
-                      class="text-af-atone-2 text-xs flex-shrink-0"
-                    />
+                    <font-awesome-icon :icon="e.icone" class="w-4 text-sm text-af-chocolat" />
+                    <span class="truncate text-af-corps">{{ e.libelle }}</span>
                   </div>
                 </div>
-              </div>
+              </section>
+            </template>
 
-              <!-- Aucun resultat -->
-              <div v-else-if="termeRecherche && !enChargement" class="p-8 text-center">
-                <font-awesome-icon
-                  icon="fa-solid fa-magnifying-glass"
-                  class="text-af-atone-2 text-3xl mb-3"
-                />
-                <p class="text-af-atone text-sm">
-                  <i18n-t scope="global" keypath="coquille.recherche.aucun_resultat" tag="span">
-                    <template #terme><strong>"{{ termeRecherche }}"</strong></template>
-                  </i18n-t>
-                </p>
-                <p class="text-af-atone text-xs mt-1">
-                  {{ t('coquille.recherche.essayer_autres') }}
-                </p>
-              </div>
+            <!-- Une seule lettre -->
+            <p v-else-if="termeTropCourt" class="px-5 py-8 text-center text-af-atone">
+              {{ t('coquille.recherche.min_caracteres', { n: LONGUEUR_MIN_RECHERCHE }) }}
+            </p>
+
+            <!-- Résultats -->
+            <template v-else-if="resultatsGroupes.length">
+              <section
+                v-for="groupe in resultatsGroupes"
+                :key="groupe.cle"
+                class="pb-1"
+                role="group"
+                :aria-label="t(groupe.categorie)"
+              >
+                <div class="flex items-baseline justify-between gap-3 px-4 pb-1 pt-2 sm:px-5">
+                  <h3 class="text-[13px] font-semibold text-af-atone">
+                    {{ t(groupe.categorie) }}
+                    <span class="font-normal tabular-nums">· {{ groupe.total }}</span>
+                  </h3>
+                  <NuxtLink
+                    v-if="groupe.total > groupe.resultats.slice(0, PAR_GROUPE).length"
+                    :to="lienPage(groupe.cle)"
+                    class="text-[13px] text-af-chocolat hover:underline"
+                    @click="allerVersPage"
+                  >
+                    {{ t('coquille.recherche.voir_tout') }}
+                  </NuxtLink>
+                </div>
+                <div
+                  v-for="e in entreesDuGroupe(groupe.cle)"
+                  :id="`recherche-option-${e.index}`"
+                  :key="e.cle"
+                  role="option"
+                  :aria-selected="indexActif === e.index"
+                  class="flex cursor-pointer items-center gap-3 px-4 py-2 sm:px-5"
+                  :class="indexActif === e.index ? 'bg-af-fond' : 'hover:bg-af-fond'"
+                  @click="activer(e)"
+                  @mouseenter="indexActif = e.index"
+                >
+                  <font-awesome-icon :icon="e.icone" class="w-4 shrink-0 text-sm text-af-atone" />
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-af-encre">
+                      <template v-for="(m, i) in decouperSurlignage(e.libelle, termeRecherche)" :key="i">
+                        <mark v-if="m.surligne" class="bg-transparent font-semibold text-af-chocolat">{{ m.texte }}</mark>
+                        <template v-else>{{ m.texte }}</template>
+                      </template>
+                    </p>
+                    <p v-if="e.sousTexte" class="truncate text-[13px] text-af-atone">{{ e.sousTexte }}</p>
+                  </div>
+                  <font-awesome-icon
+                    icon="fa-solid fa-arrow-right"
+                    class="shrink-0 text-xs"
+                    :class="indexActif === e.index ? 'text-af-chocolat' : 'invisible'"
+                  />
+                </div>
+              </section>
+            </template>
+
+            <!-- Première recherche en cours -->
+            <p v-else-if="enChargement" class="px-5 py-8 text-center text-af-atone">
+              {{ t('coquille.recherche.en_cours') }}
+            </p>
+
+            <!-- Rien ne répond -->
+            <div v-else-if="sourcesEnEchec > 0 && sourcesEnEchec >= nombreSourcesDistantes" class="px-5 py-8 text-center">
+              <p class="text-af-encre">{{ t('coquille.recherche.erreur') }}</p>
+              <button type="button" class="mt-3 rounded border border-af-encre px-3 py-1.5 text-sm text-af-encre" @click="relancer">
+                {{ t('coquille.recherche.reessayer') }}
+              </button>
             </div>
 
-            <!-- Footer -->
-            <div class="flex items-center justify-between px-5 py-3 border-t border-white/20 bg-white/30">
-              <div class="flex items-center gap-4 text-xs text-af-atone">
-                <span class="hidden sm:flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">↑↓</kbd>
-                  {{ t('coquille.recherche.naviguer') }}
-                </span>
-                <span class="hidden sm:flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">↵</kbd>
-                  {{ t('coquille.recherche.ouvrir') }}
-                </span>
-                <span class="flex items-center gap-1">
-                  <kbd class="px-1.5 py-0.5 bg-af-fond/50 border border-af-bordure/50 rounded text-[10px]">esc</kbd>
-                  {{ t('coquille.recherche.fermer') }}
-                </span>
-              </div>
-              <span v-if="termeRecherche && !enChargement" class="text-xs text-af-atone">
-                {{ t('commun.compteurs.resultats', nombreTotalResultats) }}
-              </span>
+            <!-- Aucun résultat -->
+            <div v-else class="px-5 py-8 text-center">
+              <p class="text-af-encre">
+                <i18n-t scope="global" keypath="coquille.recherche.aucun_resultat" tag="span">
+                  <template #terme><strong class="font-semibold">«&nbsp;{{ termeRecherche.trim() }}&nbsp;»</strong></template>
+                </i18n-t>
+              </p>
+              <p class="mt-1 text-sm text-af-atone">{{ t('coquille.recherche.essayer_autres') }}</p>
+            </div>
+
+            <!-- Lien vers la page complète, aussi au clavier -->
+            <div
+              v-for="e in entreesDe('tout')"
+              :id="`recherche-option-${e.index}`"
+              :key="e.cle"
+              role="option"
+              :aria-selected="indexActif === e.index"
+              class="mx-4 mt-1 flex cursor-pointer items-center gap-3 rounded border-t border-af-bordure px-1 py-2.5 sm:mx-5"
+              :class="indexActif === e.index ? 'bg-af-fond' : 'hover:bg-af-fond'"
+              @click="activer(e)"
+              @mouseenter="indexActif = e.index"
+            >
+              <font-awesome-icon icon="fa-solid fa-magnifying-glass" class="w-4 text-sm text-af-chocolat" />
+              <span class="flex-1 font-semibold text-af-chocolat">{{ e.libelle }}</span>
             </div>
           </div>
-        </Transition>
+
+          <!-- Pied -->
+          <div class="flex items-center justify-between gap-3 border-t border-af-bordure bg-af-fond px-4 py-2 text-xs text-af-atone sm:px-5">
+            <div class="hidden items-center gap-4 sm:flex">
+              <span class="flex items-center gap-1"><kbd class="rounded-sm border border-af-bordure bg-af-surface px-1.5">↑↓</kbd>{{ t('coquille.recherche.naviguer') }}</span>
+              <span class="flex items-center gap-1"><kbd class="rounded-sm border border-af-bordure bg-af-surface px-1.5">↵</kbd>{{ t('coquille.recherche.ouvrir') }}</span>
+            </div>
+            <span v-if="sourcesEnEchec > 0 && resultatsGroupes.length" class="truncate">
+              {{ t('coquille.recherche.echec_partiel', sourcesEnEchec) }}
+            </span>
+            <span v-else-if="resultatsGroupes.length && !enChargement" class="tabular-nums">
+              {{ t('commun.compteurs.resultats', nombreTotalResultats) }}
+            </span>
+          </div>
+        </div>
       </div>
     </Transition>
   </Teleport>
 </template>
 
 <script setup lang="ts">
-import type { ResultatRecherche } from '~/composables/useRecherche'
+import { LONGUEUR_MIN_RECHERCHE } from '~/composables/useRecherche'
 
-const props = defineProps<{
-  ouvert: boolean
-}>()
-
-const emit = defineEmits<{
-  fermer: []
-}>()
+const props = defineProps<{ ouvert: boolean }>()
+const emit = defineEmits<{ fermer: [] }>()
 
 const router = useRouter()
 const { t } = useI18n()
 const champRecherche = ref<HTMLInputElement | null>(null)
+
+/** Résultats montrés par groupe dans la fenêtre ; le reste est sur /recherche. */
+const PAR_GROUPE = 4
 
 const {
   termeRecherche,
   resultatsGroupes,
   enChargement,
   nombreTotalResultats,
+  sourcesEnEchec,
   recherchesRecentes,
+  sources,
   viderRecherche,
   viderRecherchesRecentes,
+  retirerRecherche,
   sauvegarderRecherche,
 } = useRecherche()
 
-const indexActifAbsolu = ref(-1)
+const nombreSourcesDistantes = sources.filter(s => s.endpoint).length
+const termeSaisi = computed(() => termeRecherche.value.trim().length > 0)
+const termeTropCourt = computed(() => termeSaisi.value && termeRecherche.value.trim().length < LONGUEUR_MIN_RECHERCHE)
 
-// Focus automatique a l'ouverture
-watch(() => props.ouvert, (val) => {
-  if (val) {
-    nextTick(() => {
-      champRecherche.value?.focus()
-    })
-    indexActifAbsolu.value = -1
+// ── Raccourcis sans saisie (`cle` = catégorie, libellé traduit) ──
+const RACCOURCIS = [
+  { cle: 'opportunites', to: '/opportunite-afrique', icone: 'fa-solid fa-earth-africa' },
+  { cle: 'activites', to: '/activites', icone: 'fa-solid fa-gamepad' },
+  { cle: 'factcheck', to: '/universite/gouvernance/factcheck', icone: 'fa-solid fa-scale-balanced' },
+  { cle: 'proverbes', to: '/codi-moi', icone: 'fa-solid fa-feather' },
+  { cle: 'marche', to: '/marche-africain', icone: 'fa-solid fa-store' },
+  { cle: 'evenements', to: '/evenements', icone: 'fa-solid fa-calendar' },
+]
+
+// ── Liste navigable : une seule suite d'entrées pour la souris et le clavier ──
+interface Entree {
+  index: number
+  cle: string
+  type: 'recente' | 'raccourci' | 'resultat' | 'tout'
+  libelle: string
+  sousTexte?: string
+  icone?: string
+  groupe?: string
+  lien?: string
+}
+
+const entrees = computed<Entree[]>(() => {
+  const liste: Omit<Entree, 'index'>[] = []
+  if (!termeSaisi.value) {
+    for (const r of recherchesRecentes.value) liste.push({ cle: `r-${r}`, type: 'recente', libelle: r })
+    for (const r of RACCOURCIS) {
+      liste.push({ cle: `a-${r.to}`, type: 'raccourci', libelle: t(`coquille.recherche.categories.${r.cle}`), icone: r.icone, lien: r.to })
+    }
   }
-  else {
-    termeRecherche.value = ''
+  else if (!termeTropCourt.value && resultatsGroupes.value.length) {
+    for (const g of resultatsGroupes.value) {
+      for (const r of g.resultats.slice(0, PAR_GROUPE)) {
+        liste.push({ cle: `${g.cle}-${r.id}`, type: 'resultat', libelle: r.titre, sousTexte: r.sousTexte, icone: r.icone, groupe: g.cle, lien: r.lien })
+      }
+    }
+    liste.push({ cle: 'tout', type: 'tout', libelle: t('coquille.recherche.tous_resultats', { terme: termeRecherche.value.trim() }) })
   }
+  return liste.map((e, index) => ({ ...e, index }))
 })
 
-// Verrouiller le scroll body
-watch(() => props.ouvert, (val) => {
-  if (import.meta.client) {
-    document.body.style.overflow = val ? 'hidden' : ''
+const entreesDe = (type: Entree['type']) => entrees.value.filter(e => e.type === type)
+const entreesDuGroupe = (cle: string) => entrees.value.filter(e => e.type === 'resultat' && e.groupe === cle)
+
+const indexActif = ref(-1)
+watch(entrees, () => { indexActif.value = -1 })
+
+const deplacer = (pas: number) => {
+  const n = entrees.value.length
+  if (!n) return
+  indexActif.value = indexActif.value < 0 ? (pas > 0 ? 0 : n - 1) : (indexActif.value + pas + n) % n
+  nextTick(() => document.getElementById(`recherche-option-${indexActif.value}`)?.scrollIntoView({ block: 'nearest' }))
+}
+
+// ── Actions ──
+const lienPage = (type?: string) => ({
+  path: '/recherche',
+  query: { q: termeRecherche.value.trim(), ...(type ? { type } : {}) },
+})
+
+const allerVersPage = () => {
+  sauvegarderRecherche(termeRecherche.value)
+  emit('fermer')
+}
+
+const activer = (e: Entree) => {
+  if (e.type === 'recente') {
+    termeRecherche.value = e.libelle
+    champRecherche.value?.focus()
+    return
+  }
+  if (e.type === 'tout') {
+    allerVersPage()
+    router.push(lienPage())
+    return
+  }
+  if (e.type === 'resultat') sauvegarderRecherche(termeRecherche.value)
+  emit('fermer')
+  if (e.lien) router.push(e.lien)
+}
+
+/** Entrée : l'option choisie au clavier, sinon la page de résultats. */
+const valider = () => {
+  const e = entrees.value[indexActif.value]
+  if (e) return activer(e)
+  if (termeRecherche.value.trim().length >= LONGUEUR_MIN_RECHERCHE) {
+    allerVersPage()
+    router.push(lienPage())
+  }
+}
+
+const effacer = () => {
+  viderRecherche()
+  champRecherche.value?.focus()
+}
+
+const relancer = () => {
+  const terme = termeRecherche.value
+  termeRecherche.value = ''
+  nextTick(() => { termeRecherche.value = terme })
+}
+
+// ── Ouverture, fermeture ──
+const surTouche = (ev: KeyboardEvent) => {
+  if (ev.key === 'Escape') {
+    ev.preventDefault()
+    emit('fermer')
+  }
+}
+
+watch(() => props.ouvert, (ouvert) => {
+  if (!import.meta.client) return
+  document.body.style.overflow = ouvert ? 'hidden' : ''
+  if (ouvert) {
+    document.addEventListener('keydown', surTouche)
+    indexActif.value = -1
+    nextTick(() => champRecherche.value?.focus())
+  }
+  else {
+    document.removeEventListener('keydown', surTouche)
+    viderRecherche()
   }
 })
 
 onUnmounted(() => {
-  if (import.meta.client) {
-    document.body.style.overflow = ''
-  }
+  if (!import.meta.client) return
+  document.body.style.overflow = ''
+  document.removeEventListener('keydown', surTouche)
 })
-
-// Raccourcis rapides (`label` = clé de traduction)
-const raccourcisRapides = [
-  { label: 'coquille.recherche.categories.evenements', to: '/evenements', icone: 'fa-solid fa-calendar' },
-  { label: 'coquille.recherche.categories.marche', to: '/marche-africain', icone: 'fa-solid fa-store' },
-  { label: 'coquille.recherche.categories.bibliotheque', to: '/bibliotheque/numerique', icone: 'fa-solid fa-book' },
-  { label: 'coquille.recherche.categories.experts', to: '/experts', icone: 'fa-solid fa-users' },
-  { label: 'coquille.recherche.categories.projets', to: '/financer-projet', icone: 'fa-solid fa-rocket' },
-  { label: 'coquille.recherche.categories.radios', to: '/medias/radios', icone: 'fa-solid fa-radio' },
-]
-
-// Navigation clavier
-const tousLesResultats = computed(() => {
-  const tous: Array<{ categorie: string; index: number; resultat: ResultatRecherche }> = []
-  for (const groupe of resultatsGroupes.value) {
-    for (let i = 0; i < Math.min(groupe.resultats.length, 3); i++) {
-      tous.push({ categorie: groupe.categorie, index: i, resultat: groupe.resultats[i] })
-    }
-  }
-  return tous
-})
-
-const getIndexAbsolu = (categorie: string, rIndex: number): number => {
-  let index = 0
-  for (const groupe of resultatsGroupes.value) {
-    if (groupe.categorie === categorie) return index + rIndex
-    index += Math.min(groupe.resultats.length, 3)
-  }
-  return -1
-}
-
-const naviguerBas = () => {
-  if (indexActifAbsolu.value < tousLesResultats.value.length - 1) {
-    indexActifAbsolu.value++
-  }
-}
-
-const naviguerHaut = () => {
-  if (indexActifAbsolu.value > 0) {
-    indexActifAbsolu.value--
-  }
-}
-
-const selectionnerActif = () => {
-  const item = tousLesResultats.value[indexActifAbsolu.value]
-  if (item) {
-    naviguerVersResultat(item.resultat)
-  }
-}
-
-const naviguerVersResultat = (resultat: ResultatRecherche) => {
-  sauvegarderRecherche(termeRecherche.value)
-  emit('fermer')
-  router.push(resultat.lien)
-}
-
-const selectionnerRecente = (terme: string) => {
-  termeRecherche.value = terme
-}
-
-// Surligner le terme dans le titre
-const surligner = (texte: string): string => {
-  if (!termeRecherche.value) return texte
-  const escaped = termeRecherche.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const regex = new RegExp(`(${escaped})`, 'gi')
-  return texte.replace(regex, '<mark class="bg-custom-chocolat/20 text-custom-chocolat rounded px-0.5">$1</mark>')
-}
 </script>
-
-<style scoped>
-@reference "~/assets/css/main.css";
-</style>

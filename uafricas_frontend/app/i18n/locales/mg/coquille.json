@@ -24,7 +24,33 @@
       "formations": "Fiofanana",
       "sabbatiques": "Fifanakalozana sabbatika",
       "opportunites": "Fahafahana any Afrika",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Ohabolana sy teny nalaina",
+      "membres": "Mpikambana",
+      "factcheck": "FactCheck",
+      "activites": "Hetsika"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Mitady…",
+    "min_caracteres": "Soraty litera {n} farafahakeliny.",
+    "erreur": "Tsy mamaly ny fikarohana amin’izao.",
+    "reessayer": "Andramo indray",
+    "echec_partiel": "Fizarana iray tsy namaly | Fizarana {count} tsy namaly",
+    "retirer_recente": "Esory amin’ny tantara «{terme}»",
+    "voir_tout": "Jereo daholo",
+    "tous_resultats": "Valiny rehetra ho an’ny «{terme}»",
+    "page": {
+      "titre": "Fikarohana",
+      "titre_avec_terme": "Valiny ho an’ny «{terme}»",
+      "chercher": "Karohy",
+      "consigne": "Soraty litera {n} farafahakeliny raha hikaroka.",
+      "rubriques": "Fizarana",
+      "tout": "Rehetra",
+      "voir_n": "Jereo ireo valiny {n}",
+      "plage": "{premier}–{dernier} amin’ny {total}",
+      "precedente": "Teo aloha",
+      "suivante": "Manaraka",
+      "vide_rubrique": "Tsy misy na inona na inona ao amin’ny «{rubrique}» amin’ity fikarohana ity."
     }
   },
   "compte": {

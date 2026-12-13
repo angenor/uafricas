@@ -24,7 +24,33 @@
       "formations": "ስልጠናዎች",
       "sabbatiques": "የሰንበት ዓመት ልውውጦች",
       "opportunites": "የአፍሪካ ዕድሎች",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "ምሳሌዎችና ጥቅሶች",
+      "membres": "አባላት",
+      "factcheck": "FactCheck",
+      "activites": "እንቅስቃሴዎች"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "በመፈለግ ላይ…",
+    "min_caracteres": "ቢያንስ {n} ፊደላት ይጻፉ።",
+    "erreur": "ፍለጋው አሁን ምላሽ እየሰጠ አይደለም።",
+    "reessayer": "እንደገና ይሞክሩ",
+    "echec_partiel": "አንድ ክፍል ምላሽ አልሰጠም | {count} ክፍሎች ምላሽ አልሰጡም",
+    "retirer_recente": "«{terme}»ን ከታሪክ አስወግድ",
+    "voir_tout": "ሁሉንም ይመልከቱ",
+    "tous_resultats": "ለ«{terme}» ሁሉም ውጤቶች",
+    "page": {
+      "titre": "ፍለጋ",
+      "titre_avec_terme": "የ«{terme}» ውጤቶች",
+      "chercher": "ፈልግ",
+      "consigne": "ለመፈለግ ቢያንስ {n} ፊደላት ይጻፉ።",
+      "rubriques": "ክፍሎች",
+      "tout": "ሁሉም",
+      "voir_n": "{n} ውጤቶችን ይመልከቱ",
+      "plage": "{premier}–{dernier} ከ{total}",
+      "precedente": "ቀዳሚ",
+      "suivante": "ቀጣይ",
+      "vide_rubrique": "ለዚህ ፍለጋ በ«{rubrique}» ውስጥ ምንም የለም።"
     }
   },
   "compte": {

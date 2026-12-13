@@ -24,7 +24,33 @@
       "formations": "Àwọn ìdánilẹ́kọ̀ọ́",
       "sabbatiques": "Pàṣípààrọ̀ ìsinmi iṣẹ́",
       "opportunites": "Àwọn àǹfààní Áfíríkà",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Òwe àti àyọkà",
+      "membres": "Àwọn ọmọ ẹgbẹ́",
+      "factcheck": "FactCheck",
+      "activites": "Àwọn ìgbòkègbodò"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "À ń wá a…",
+    "min_caracteres": "Kọ lẹ́tà {n} ó kéré tán.",
+    "erreur": "Ìwádìí kò dáhùn báyìí.",
+    "reessayer": "Tún gbìyànjú",
+    "echec_partiel": "Apá kan kò dáhùn | Apá {count} kò dáhùn",
+    "retirer_recente": "Yọ «{terme}» kúrò nínú ìtàn",
+    "voir_tout": "Wo gbogbo rẹ̀",
+    "tous_resultats": "Gbogbo èsì fún «{terme}»",
+    "page": {
+      "titre": "Ìwádìí",
+      "titre_avec_terme": "Èsì fún «{terme}»",
+      "chercher": "Wá",
+      "consigne": "Kọ lẹ́tà {n} ó kéré tán láti wá.",
+      "rubriques": "Àwọn apá",
+      "tout": "Gbogbo",
+      "voir_n": "Wo èsì {n}",
+      "plage": "{premier}–{dernier} nínú {total}",
+      "precedente": "Ti tẹ́lẹ̀",
+      "suivante": "Tó kàn",
+      "vide_rubrique": "Kò sí nǹkan nínú «{rubrique}» fún ìwádìí yìí."
     }
   },
   "compte": {

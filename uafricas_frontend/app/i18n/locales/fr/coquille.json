@@ -24,7 +24,33 @@
       "formations": "Formations",
       "sabbatiques": "Échanges Sabbatiques",
       "opportunites": "Opportunités Afrique",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Proverbes et citations",
+      "membres": "Membres",
+      "factcheck": "FactCheck",
+      "activites": "Activités"
+    },
+    "touche_echap": "Échap",
+    "en_cours": "Recherche en cours…",
+    "min_caracteres": "Tapez au moins {n} lettres.",
+    "erreur": "La recherche ne répond pas pour le moment.",
+    "reessayer": "Réessayer",
+    "echec_partiel": "Une rubrique n’a pas répondu | {count} rubriques n’ont pas répondu",
+    "retirer_recente": "Retirer « {terme} » de l’historique",
+    "voir_tout": "Voir tout",
+    "tous_resultats": "Tous les résultats pour « {terme} »",
+    "page": {
+      "titre": "Recherche",
+      "titre_avec_terme": "Résultats pour « {terme} »",
+      "chercher": "Chercher",
+      "consigne": "Tapez au moins {n} lettres pour lancer la recherche.",
+      "rubriques": "Rubriques",
+      "tout": "Tout",
+      "voir_n": "Voir les {n} résultats",
+      "plage": "{premier}–{dernier} sur {total}",
+      "precedente": "Précédents",
+      "suivante": "Suivants",
+      "vide_rubrique": "Rien dans « {rubrique} » pour cette recherche."
     }
   },
   "compte": {

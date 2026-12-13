@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back-office, fil et recherche : analyse et propositions</title>
+<meta name="claude:search" content="Analyse UX d'une plateforme panafricaine : recherche publique, back-office d'administration (navigation, tableau de bord, tableaux, barème d'engagement, activités, revue), présentation des FactCheck et fil d'actualité à la manière d'un réseau professionnel. Constats chiffrés, maquettes et plan par lots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F1EADC,#1b1814);--sf:light-dark(#FFFDF8,#26221c);--bd:light-dark(#DDD1BB,#3d362c);
+--ink:light-dark(#2A251E,#f3ece0);--txt:light-dark(#4A4238,#d6cdbf);--mut:light-dark(#6E6352,#a89c88);
+--ch:light-dark(#A74916,#e8854a);--chi:light-dark(#FFFDF8,#1b1814);--vert:light-dark(#1C8C1C,#5cc25c);--faux:light-dark(#B3261E,#ff7a70);--tp:light-dark(#8E2F1A,#ff9c7a);--or:#FFC24B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);line-height:1.15;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:21px}
+p{margin:0}a{color:var(--ch)}ul{margin:8px 0 0;padding-inline-start:20px}li+li{margin-top:4px}
+code{font-size:.86em;background:var(--bg);border:1px solid var(--bd);border-radius:2px;padding:0 4px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--bd)}
+.w{max-width:1180px;margin-inline:auto}
+.mut{color:var(--mut);font-size:15px}
+.lead{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:64ch;margin-top:16px}
+.kicker{font-weight:700;font-size:14px;color:var(--ch);letter-spacing:.02em;margin-bottom:8px}
+nav.scroll{display:flex;gap:22px;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--bd);background:var(--sf);font-weight:600;font-size:15px;white-space:nowrap;position:sticky;top:0;z-index:5}
+nav.scroll a{text-decoration:none;color:var(--ink);flex:none}nav.scroll a:hover{color:var(--ch)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:8px;overflow:hidden;margin-top:28px}
+@media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.figs div{background:var(--sf);padding:16px}
+.figs b{display:block;font:400 36px/1 "Young Serif",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.figs b.r{color:var(--faux)}
+.figs span{font-size:14px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.diag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:20px}
+@media(max-width:760px){.diag{grid-template-columns:minmax(0,1fr)}}
+.diag article{border-top:1px solid var(--bd);padding:16px 0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.diag .n{font:400 24px/1 "Young Serif",serif;color:var(--ch)}
+.diag h3{font-size:18px;margin-bottom:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:2px;margin-inline-end:6px;vertical-align:2px}
+.tag.g{background:var(--faux);color:var(--chi)}.tag.m{border:1px solid var(--mut);color:var(--mut)}.tag.b{border:1px solid var(--ch);color:var(--ch)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}
+.prop{margin-top:22px;display:grid;gap:14px}
+.prop .card p+p{margin-top:8px}
+.tbl{overflow-x:auto;margin-top:20px;border:1px solid var(--bd);border-radius:8px;background:var(--sf)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--bd);vertical-align:top}
+.tbl th{font-weight:700;color:var(--ink);background:var(--bg)}
+.tbl tr:last-child td{border-bottom:0}
+.num{font-variant-numeric:tabular-nums}
+/* ---------- maquettes ---------- */
+.mq{border:1px solid var(--bd);border-radius:8px;background:var(--bg);overflow:hidden;font-size:14px;margin-top:20px}
+.mq .cap{font-size:13px;color:var(--mut);padding:8px 14px;border-bottom:1px solid var(--bd);background:var(--sf)}
+.mq-adm{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:420px}
+@media(max-width:760px){.mq-adm{grid-template-columns:minmax(0,1fr)}.mq-adm aside{display:none}}
+.mq-adm aside{background:var(--sf);border-inline-end:1px solid var(--bd);padding:12px 10px;display:grid;align-content:start;gap:2px}
+.mq-adm aside .s{font-size:12px;font-weight:700;color:var(--mut);margin:12px 8px 4px}
+.mq-adm aside a{display:flex;justify-content:space-between;padding:6px 8px;border-radius:4px;color:var(--ink);text-decoration:none}
+.mq-adm aside a.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--ch)}
+.cnt{font-size:12px;font-weight:700;border-radius:99px;padding:0 7px;background:var(--ch);color:var(--chi);font-variant-numeric:tabular-nums}
+.cnt.z{background:transparent;color:var(--mut);border:1px solid var(--bd)}
+.mq-adm main{padding:16px 18px;display:grid;gap:14px;align-content:start}
+.cmd{display:flex;justify-content:space-between;border:1px solid var(--bd);background:var(--sf);border-radius:4px;padding:7px 10px;color:var(--mut)}
+.queue{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.queue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.queue div{background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:10px 12px}
+.queue b{font:400 24px/1 "Young Serif",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.queue small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.queue .late small{color:var(--faux)}
+.row{display:grid;grid-template-columns:24px minmax(0,2fr) minmax(0,1fr) 90px 80px;gap:10px;padding:8px 12px;border-bottom:1px solid var(--bd);background:var(--sf);align-items:center}
+.row.h{font-weight:700;color:var(--mut);font-size:12px;background:var(--bg)}
+.box{width:14px;height:14px;border:1px solid var(--mut);border-radius:2px;display:inline-block}
+.box.x{background:var(--ch);border-color:var(--ch)}
+.bulk{display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:4px;font-weight:600}
+.bulk span{margin-inline-end:auto}
+.bulk i{font-style:normal;border:1px solid var(--bg);border-radius:4px;padding:2px 10px}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:var(--mut);font-size:13px;background:var(--sf)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--sf);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--ink)}
+.chip.on{border-color:var(--ink)}
+/* règle lisible */
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.rule b{color:var(--ink)}
+.rule .pts{font:400 22px/1 "Young Serif",serif;color:var(--ch);text-align:end;font-variant-numeric:tabular-nums}
+.rule small{display:block;color:var(--mut);font-size:12px}
+.grp{padding:8px 14px;font-weight:700;color:var(--ink);background:var(--bg);border-bottom:1px solid var(--bd);display:flex;justify-content:space-between}
+/* revue deux volets */
+.rv{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:320px}
+@media(max-width:700px){.rv{grid-template-columns:minmax(0,1fr)}}
+.rv ul{list-style:none;margin:0;padding:0;border-inline-end:1px solid var(--bd);background:var(--sf)}
+.rv li{padding:9px 12px;border-bottom:1px solid var(--bd);margin:0}
+.rv li.on{background:var(--bg);box-shadow:inset 3px 0 0 var(--ch)}
+.rv li small{display:block;color:var(--mut);font-size:12px}
+.rv .det{padding:16px 18px;display:grid;gap:10px;align-content:start}
+.keys{display:flex;gap:8px;flex-wrap:wrap}
+.keys span{border:1px solid var(--bd);background:var(--sf);border-radius:4px;padding:4px 10px}
+.keys kbd{font:700 12px "Source Sans 3";border:1px solid var(--mut);border-radius:2px;padding:0 4px;margin-inline-end:6px}
+.keys .p{background:var(--ch);color:var(--chi);border-color:var(--ch)}
+/* fil */
+.feed{max-width:560px;margin:20px auto 0;display:grid;gap:12px}
+.post{background:var(--sf);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.post .hd{display:flex;gap:10px;padding:12px 14px 0;align-items:center}
+.av{width:40px;height:40px;border-radius:99px;background:var(--bd);display:grid;place-items:center;font-weight:700;color:var(--ink);flex:none}
+.post .hd b{color:var(--ink);display:block;line-height:1.2}
+.post .hd small{color:var(--mut);font-size:12px}
+.post .hd .fl{margin-inline-start:auto;color:var(--ch);font-weight:700;font-size:14px}
+.post .tx{padding:10px 14px;color:var(--ink)}
+.post .tx em{color:var(--mut);font-style:normal}
+.ph{background:repeating-linear-gradient(45deg,#d9ccb4 0 8px,#e4d8c2 8px 16px);display:grid;place-items:center;color:#6E6352;font-size:13px}
+.post .soc{display:flex;justify-content:space-between;padding:8px 14px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--bd)}
+.post .act{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:600;color:var(--txt);font-size:14px}
+.post .act span{padding:10px 0}
+.post .cm{padding:10px 14px;border-top:1px solid var(--bd);display:grid;gap:8px}
+.post .cm .in{border:1px solid var(--bd);border-radius:99px;padding:6px 12px;color:var(--mut)}
+.post .cm p{background:var(--bg);border-radius:4px;padding:6px 10px;font-size:14px}
+.post .cm p b{color:var(--ink)}
+.slides{display:flex;gap:8px;overflow:hidden;padding:0 14px 12px}
+.slide{flex:0 0 78%;aspect-ratio:4/5;border:1px solid var(--bd);border-radius:4px;background:var(--bg);padding:14px;display:grid;align-content:space-between}
+.slide b{font:400 19px/1.2 "Young Serif",serif;color:var(--ink)}
+.slide small{color:var(--mut)}
+.stamp{display:inline-grid;place-items:center;border:3px double var(--tp);color:var(--tp);border-radius:99px;width:96px;height:96px;transform:rotate(-10deg);font:700 13px/1.1 "Source Sans 3";text-align:center;letter-spacing:.04em}
+.claim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 14px 12px}
+.claim q{font:400 20px/1.3 "Young Serif",serif;color:var(--ink);quotes:"« " " »"}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 12px}
+.vote span{border:1px solid var(--ink);border-radius:4px;text-align:center;padding:8px;font-weight:600;color:var(--ink)}
+.bar{height:8px;background:var(--bd);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ch)}
+.lots{counter-reset:lot;display:grid;gap:12px;margin-top:22px}
+.lot{display:grid;grid-template-columns:56px minmax(0,1fr) 110px;gap:14px;background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:16px}
+@media(max-width:640px){.lot{grid-template-columns:44px minmax(0,1fr)}.lot .ef{grid-column:2}}
+.lot .n{font:400 30px/1 "Young Serif",serif;color:var(--ch)}
+.lot h3{font-size:19px;margin-bottom:4px}
+.lot .ef{font-size:14px;color:var(--mut);text-align:end}
+.lot .ef b{display:block;color:var(--ink);font-size:16px}
+footer{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="w">
+    <div class="kicker">Analyse · 13 décembre 2026</div>
+    <h1>Back-office, fil et recherche : ce qui freine, ce qu'on propose</h1>
+    <p class="lead">Le site public a pris la direction « Carnet de route ». Trois endroits n'ont pas suivi : la fenêtre de recherche, le back-office et la façon de présenter les FactCheck dans le fil. Ce document part de l'état réel du code et des écrans, puis propose une refonte par lots.</p>
+    <div class="figs">
+      <div><b>81</b><span>liens dans le menu admin, en 14 groupes</span></div>
+      <div><b class="r">52</b><span>pages admin avec un tableau fait à la main</span></div>
+      <div><b class="r">0</b><span>page avec sélection multiple branchée sur le tableau commun</span></div>
+      <div><b>5 / 15</b><span>files « à traiter » visibles sur le tableau de bord</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll">
+  <a href="#recherche">1. Recherche</a>
+  <a href="#backoffice">2. Back-office</a>
+  <a href="#tableaux">3. Tableaux</a>
+  <a href="#engagement">4. Engagement</a>
+  <a href="#activites">5. Activités et revue</a>
+  <a href="#factcheck">6. FactCheck</a>
+  <a href="#fil">7. Fil</a>
+  <a href="#lots">Plan par lots</a>
+  <a href="#decisions">Décisions</a>
+</nav>
+
+<!-- ================= 1. RECHERCHE ================= -->
+<section class="band" id="recherche"><div class="w">
+  <div class="kicker">1 · Recherche publique</div>
+  <h2>La fenêtre de recherche est restée dans l'ancien style</h2>
+  <p class="lead">Le bouton de la barre supérieure suit déjà les jetons. C'est la fenêtre qui s'ouvre au clic qui détonne : un panneau blanc translucide posé sur la page floutée.</p>
+  <div class="diag">
+    <article><div class="n">1</div><div><h3><span class="tag g">Style</span>Verre dépoli</h3><p>Fond <code>bg-white/70</code>, filets <code>border-white/30</code>, survols <code>bg-white/50</code>, entrée en <code>scale-95</code>, ancien jeton <code>custom-chocolat</code>. Tout ce que DESIGN.md interdit. La page reste visible à travers et les titres de groupe en capitales orange se lisent mal.</p></div></article>
+    <article><div class="n">2</div><div><h3><span class="tag g">Contenu</span>Elle ne cherche pas l'essentiel</h3><p>12 modules interrogés, mais ni les publications du fil, ni les membres, ni les FactCheck, ni Codimoi, ni les activités. Trois résultats par groupe et aucun « Voir tout ».</p></div></article>
+    <article><div class="n">3</div><div><h3><span class="tag m">Pertinence</span>« mali » trouve « Somalie »</h3><p>La recherche fait un « contient » sans classement : un résultat qui commence par le mot cherché ne passe pas devant un résultat qui le contient au milieu.</p></div></article>
+    <article><div class="n">4</div><div><h3><span class="tag m">Défauts</span>Petits bugs</h3><p>Avec une seule lettre, « Aucun résultat » s'affiche à tort. Les recherches récentes ne sont pas joignables au clavier. Pas de rôle <code>listbox</code> pour les lecteurs d'écran. Erreurs réseau ignorées sans le dire.</p></div></article>
+  </div>
+  <div class="prop">
+    <div class="card"><h3>Proposition</h3>
+      <ul>
+        <li><b>Feuille opaque</b> <code>bg-af-surface</code>, filets <code>af-bordure</code>, voile plein <code>bg-black/40</code> sans flou, <code>rounded-lg</code>, <code>shadow-md</code> (c'est ce qui flotte). Titres de groupe en Source Sans 600, 13 px, couleur <code>af-atone</code>, sans capitales.</li>
+        <li><b>Une ligne de résultat = icône du module + titre + une métadonnée</b> (pays, date, auteur). Surlignage en <code>af-chocolat</code> souligné plutôt qu'en fond coloré.</li>
+        <li><b>Ajouter</b> publications, membres, FactCheck, proverbes et activités. Classer : début de mot d'abord, puis titre, puis texte.</li>
+        <li><b>Page <code>/recherche?q=</code></b> avec onglets par type, atteinte par Entrée ou « Voir les N résultats » sous chaque groupe.</li>
+        <li><b>Sans saisie</b> : recherches récentes (supprimables), puis « Tendances » (pays du jour, journée en cours, concours ouvert) plutôt que 6 raccourcis figés.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 2. BACK-OFFICE ================= -->
+<section class="band" id="backoffice"><div class="w">
+  <div class="kicker">2 · Back-office : navigation et tableau de bord</div>
+  <h2>Un menu rangé par module, alors que le travail se fait par tâche</h2>
+  <p class="lead">L'administrateur arrive chaque matin avec une question : « qu'est-ce qui m'attend ? ». Aujourd'hui, il doit ouvrir 14 groupes pour la poser. Le tableau de bord montre des totaux (28 utilisateurs, 0 annonce…) qui ne disent pas quoi faire.</p>
+  <div class="diag">
+    <article><div class="n">1</div><div><h3>81 liens, 14 groupes, 20 rien que pour Activités</h3><p>Groupes en petites capitales grises, un seul ouvert à la fois, état non mémorisé. Le mode replié existe dans le composant mais n'est jamais activé. Ni recherche d'écran, ni favoris, ni compteurs.</p></div></article>
+    <article><div class="n">2</div><div><h3>Doublons et pages orphelines</h3><p>Deux « Catégories », deux « Signalements », deux « Programmes ». Cadeaux, Transactions et Bibliothèque humaine sont hors menu : on ne les atteint que par un bouton caché dans une autre page.</p></div></article>
+    <article><div class="n">3</div><div><h3>On ne sait pas où l'on est</h3><p>Le fil d'Ariane ne lit que le premier segment de l'adresse : les 29 écrans d'Activités s'appellent tous « Activités ». Le composant <code>AdminBreadcrumb</code> existe, deux pages s'en servent.</p></div></article>
+    <article><div class="n">4</div><div><h3>Le tableau de bord compte, il n'oriente pas</h3><p>8 chiffres, 4 graphiques, 16 tuiles de totaux. Seules 5 files à traiter apparaissent, et leurs liens n'appliquent aucun filtre. Absentes : épreuves à revoir, épisodes, propositions médias, signalements, contes à relire, participations, demandes de partenariat, acteurs AfroZMarket…</p></div></article>
+  </div>
+
+  <h3 style="margin-top:32px">Proposition : six espaces et une boîte « À traiter »</h3>
+  <div class="two">
+    <div class="card"><h3>Ranger par métier</h3>
+      <ul>
+        <li><b>À traiter</b> : une seule boîte qui réunit toutes les files de modération, avec l'âge de l'élément le plus ancien.</li>
+        <li><b>Contenus</b> : Afripulse, Codimoi, FactCheck, culture, médias, université, innovation.</li>
+        <li><b>Jeu</b> : épreuves et revue, contes, Découvertes, cuisine (voir §5).</li>
+        <li><b>Agenda</b> : tout ce qui a une date (journées, quiz, directs, défis, saisons, concours, batailles, événements).</li>
+        <li><b>Communauté et économie</b> : membres, experts, partenaires, AfroZMarket, engagement, cadeaux.</li>
+        <li><b>Réglages</b> : référentiels, traductions, accès et rôles, journal d'audit.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Se déplacer vite</h3>
+      <ul>
+        <li><b>⌘K cherche aussi les écrans</b> (« badges », « revue ») et les membres, pas seulement les contenus publics.</li>
+        <li><b>Compteurs</b> sur les entrées qui ont du travail en attente ; en gris quand tout est à jour.</li>
+        <li><b>Épingler</b> 3 à 5 écrans favoris en tête du menu.</li>
+        <li><b>Fil d'Ariane réel</b> sur toutes les pages (Jeu › Contes › « Anansi… » › Scène 3).</li>
+        <li><b>Menu repliable</b> en icônes, état gardé sur l'appareil.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mq">
+    <div class="cap">Maquette · tableau de bord « Aujourd'hui »</div>
+    <div class="mq-adm">
+      <aside>
+        <div class="cmd" style="margin:0 0 8px">Aller à… <span>⌘K</span></div>
+        <a class="on" href="#">Aujourd'hui</a>
+        <a href="#">À traiter <span class="cnt">37</span></a>
+        <div class="s">Épinglés</div>
+        <a href="#">Revue des épreuves <span class="cnt">24</span></a>
+        <a href="#">Barème</a>
+        <div class="s">Espaces</div>
+        <a href="#">Contenus <span class="cnt">6</span></a>
+        <a href="#">Jeu <span class="cnt">26</span></a>
+        <a href="#">Agenda</a>
+        <a href="#">Communauté et économie <span class="cnt">5</span></a>
+        <a href="#">Réglages</a>
+      </aside>
+      <main>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h3>Bonjour Issa, 37 éléments vous attendent</h3><span class="mut">le plus ancien attend depuis 4 jours</span></div>
+        <div class="queue">
+          <div><b>24</b><small>épreuves à revoir</small></div>
+          <div class="late"><b>3</b><small>signalements · 4 j</small></div>
+          <div><b>4</b><small>acteurs AfroZMarket à vérifier</small></div>
+          <div><b>2</b><small>contes à relire</small></div>
+          <div><b>3</b><small>participations de concours</small></div>
+          <div><b>1</b><small>demande de partenariat</small></div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+          <div class="card" style="padding:12px"><b style="color:var(--ink)">Cette semaine</b><p class="mut">+41 inscriptions (+12 % sur la semaine passée) · 318 parties jouées · 9 FactCheck publiés</p></div>
+          <div class="card" style="padding:12px"><b style="color:var(--ink)">À venir</b><p class="mut">Journée de l'Égypte aujourd'hui · Grand Quiz vendredi 19 h · fin de saison dans 6 jours</p></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="mut" style="margin-top:10px">Chaque tuile ouvre la liste déjà filtrée. Les totaux par module quittent l'accueil pour une page « Statistiques ».</p>
+</div></section>
+
+<!-- ================= 3. TABLEAUX ================= -->
+<section class="band" id="tableaux"><div class="w">
+  <div class="kicker">3 · Tableaux, filtres, pagination, actions groupées</div>
+  <h2>Deux façons de faire coexistent, aucune n'est complète</h2>
+  <div class="tbl"><table>
+    <tr><th>Constat</th><th>Où</th><th>Effet au quotidien</th></tr>
+    <tr><td>Un tableau commun existe (<code>AdminDataTable</code>), utilisé par 40 pages ; 52 autres ont le leur</td><td>Engagement, presque toutes les listes d'Activités</td><td>Chaque écran se lit et se manipule différemment</td></tr>
+    <tr><td>12 lignes par page, fixe ; le total n'apparaît que s'il y a plus d'une page</td><td><code>useAdmin.ts</code></td><td>On pagine sans cesse et on ignore combien il y a d'éléments</td></tr>
+    <tr><td>Ailleurs 20, 50 ou aucune pagination</td><td>Experts, revue, listes du jeu</td><td>Listes du jeu chargées d'un bloc</td></tr>
+    <tr><td>Sélection multiple prévue dans le composant, jamais activée</td><td>0 page</td><td>Aucune action groupée hors de la revue</td></tr>
+    <tr><td>Filtrer exige de cliquer « Filtrer » ; ailleurs le filtre part au changement</td><td><code>AdminFilters</code> contre pages maison</td><td>L'utilisateur ne sait jamais si son filtre est appliqué</td></tr>
+    <tr><td>Filtres saisis à la main : identifiant UUID, type d'action en texte libre</td><td>Journal des points, badges</td><td>Inutilisable sans ouvrir la base</td></tr>
+    <tr><td>Modification directement dans les cellules, bouton « Enregistrer » par ligne</td><td>Barème, badges, catégories</td><td>Un écran rempli de champs ; on perd ses modifications en changeant de ligne</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:32px">Proposition : un seul gabarit de liste</h3>
+  <div class="two">
+    <div class="card"><ul style="margin:0">
+      <li><b>Barre de filtres immédiate</b> : recherche à la frappe (300 ms), filtres en pastilles, filtres actifs visibles et retirables, le tout <b>dans l'adresse</b> pour qu'on puisse envoyer un lien filtré à un collègue.</li>
+      <li><b>Vues enregistrées</b> : « Signalés cette semaine », « En attente depuis +48 h ».</li>
+      <li><b>Pagination lisible</b> : « 1–25 sur 312 », taille 25 / 50 / 100 gardée par écran.</li>
+      <li><b>Sélection + barre d'actions groupées</b> qui apparaît en bas dès la première case cochée : publier, dépublier, rejeter avec motif, exporter, supprimer.</li>
+    </ul></div>
+    <div class="card"><ul style="margin:0">
+      <li><b>Lecture d'abord, modification à côté</b> : un clic sur une ligne ouvre un <b>panneau latéral</b> (détail, historique, actions). Plus de champs dans les cellules.</li>
+      <li><b>Sélecteur de membre</b> (nom, e-mail, avatar) partout où l'on demande aujourd'hui un UUID.</li>
+      <li><b>États clairs</b> : chargement en squelette, liste vide qui dit quoi faire, erreur qui propose de réessayer.</li>
+      <li><b>Densité</b> : lignes de 40 px, chiffres en <code>tabular-nums</code>, colonnes masquables.</li>
+    </ul></div>
+  </div>
+  <div class="mq">
+    <div class="cap">Maquette · liste avec sélection</div>
+    <div style="padding:12px;display:grid;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="cmd" style="flex:1 1 220px">Chercher un membre, un titre…</div><div class="chips"><span class="chip on">État : en attente ×</span><span class="chip">Pays</span><span class="chip">Module</span><span class="chip">+ Filtre</span></div></div>
+      <div>
+        <div class="row h"><span></span><span>Titre</span><span>Auteur</span><span>Âge</span><span>État</span></div>
+        <div class="row"><span class="box x"></span><span style="color:var(--ink)">Le baobab vit plus de 2 000 ans</span><span>Awa Diallo</span><span class="num">2 j</span><span>En attente</span></div>
+        <div class="row"><span class="box x"></span><span style="color:var(--ink)">L'Afrique compte 54 langues</span><span>Kofi Mensah</span><span class="num" style="color:var(--faux)">4 j</span><span>En attente</span></div>
+        <div class="row"><span class="box"></span><span style="color:var(--ink)">Le Nil traverse onze pays</span><span>Fatou Ba</span><span class="num">1 h</span><span>En attente</span></div>
+        <div class="pager"><span>1–25 sur 312</span><span>25 par page ▾ · ‹ 1 2 3 … 13 ›</span></div>
+      </div>
+      <div class="bulk"><span>2 sélectionnés</span><i>Publier</i><i>Rejeter…</i><i>Exporter</i></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 4. ENGAGEMENT ================= -->
+<section class="band" id="engagement"><div class="w">
+  <div class="kicker">4 · Barème d'engagement, badges, journal</div>
+  <h2>Un tableau de réglages techniques, pas une règle du jeu</h2>
+  <p class="lead">Le barème affiche 11 colonnes, 8 champs modifiables par ligne, des codes techniques en premier (<code>contribution_validee</code>), deux bandeaux bleus d'avertissement et, en bas, une section « mécanisme remplacé » encore modifiable. Les badges ont 12 champs par ligne. Le journal demande un UUID pour ajuster les points d'un membre.</p>
+  <div class="two">
+    <div>
+      <div class="mq" style="margin-top:0">
+        <div class="cap">Maquette · le barème se lit comme une phrase</div>
+        <div class="grp"><span>Popularité</span><span class="mut">3 règles</span></div>
+        <div class="rule"><div><b>Quand un membre reçoit un j'aime</b><small>au plus 50 points par jour et 600 par mois · déclenchée 1 204 fois</small></div><div class="pts">+1</div></div>
+        <div class="rule"><div><b>Quand un contenu est partagé</b><small>une fois par partageur · au plus 20 par jour</small></div><div class="pts">+1</div></div>
+        <div class="grp"><span>Contributions</span><span class="mut">2 règles</span></div>
+        <div class="rule"><div><b>Quand une contribution est validée</b><small>sert au badge « Voix qui porte » · aucun point</small></div><div class="pts">0</div></div>
+        <div class="rule"><div><b>Quand l'équipe met un contenu en avant</b><small>une fois par contenu</small></div><div class="pts">+5</div></div>
+        <div class="grp"><span>Archivées</span><span class="mut">9 règles, repliées</span></div>
+      </div>
+    </div>
+    <div class="card"><h3>Ce qui change</h3>
+      <ul style="margin:0">
+        <li>Lecture par défaut, <b>regroupée par catégorie</b>, phrase en clair ; le code technique passe en petit, dans le panneau.</li>
+        <li><b>Modifier</b> ouvre un panneau : points, plafonds, seuil, avec un <b>aperçu</b> (« un membre très actif gagnera au plus 600 points par mois ») et la liste des badges qui dépendent de la règle.</li>
+        <li>Les explications vivent à côté du champ concerné, pas en bandeaux bleus au-dessus.</li>
+        <li>Les « paliers de popularité » remplacés et les règles inactives passent dans <b>Archivées</b>.</li>
+        <li><b>Badges</b> : une grille d'insignes (visuel, nom, condition en clair, nombre d'obtentions), création en assistant de 3 étapes.</li>
+        <li><b>Journal</b> : sélecteur de membre, type d'action en liste, ajustement manuel dans une fenêtre qui demande le motif et confirme le nouveau solde.</li>
+        <li>Cadeaux et Transactions réintègrent le menu.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 5. ACTIVITÉS ================= -->
+<section class="band" id="activites"><div class="w">
+  <div class="kicker">5 · Activités et revue des épreuves</div>
+  <h2>20 entrées de menu sans fil conducteur</h2>
+  <p class="lead">Les sous-menus d'Activités mélangent trois métiers : <b>fabriquer</b> du contenu de jeu (épreuves, contes), <b>programmer</b> des rendez-vous (journées, quiz, directs, saisons) et <b>modérer</b> ce que les joueurs envoient (participations, répliques, signalements). Les listes n'ont ni pagination ni recherche, sauf une.</p>
+  <div class="two">
+    <div class="card"><h3>Trois portes au lieu de vingt</h3>
+      <ul style="margin:0">
+        <li><b>Jeu › Contenu</b> : revue, banque d'épreuves, contes, Découvertes, cuisine, couverture du Tour.</li>
+        <li><b>Agenda</b> : une vue <b>calendrier</b> (semaine, mois) où l'on crée une journée, un quiz, un direct ou un concours en cliquant sur une date ; on voit tout de suite les trous et les chevauchements.</li>
+        <li><b>À traiter</b> : participations, répliques et signalements du jeu rejoignent la boîte commune.</li>
+        <li>Règles, saisons et joueurs passent dans <b>Jeu › Réglages</b>.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>La revue, aujourd'hui</h3>
+      <p>Deux grandes sections empilées : une grille de cartes « Proposer » par module (avec des « à jour » et « +6 » peu parlants), puis une longue liste de cartes d'épreuves. Pour rejeter une seule épreuve, il faut la cocher puis passer par l'action groupée. L'image fait 64 px de haut : trop petite pour juger une photo.</p>
+      <p style="margin-top:8px"><b>Proposition</b> : « Proposer » devient un bouton qui ouvre un tiroir ; la revue passe en <b>deux volets</b> avec raccourcis clavier.</p>
+    </div>
+  </div>
+  <div class="mq">
+    <div class="cap">Maquette · revue en deux volets</div>
+    <div class="rv">
+      <ul>
+        <li class="on">Pays d'un proverbe<small>Codimoi · candidate · il y a 2 h</small></li>
+        <li>Capitale du Malawi<small>Afripulse · source modifiée</small></li>
+        <li>Quatre regards : « marché »<small>Regards · candidate</small></li>
+        <li>Idée reçue : vrai ou faux<small>FactCheck · candidate</small></li>
+        <li style="color:var(--mut)">… 20 autres</li>
+      </ul>
+      <div class="det">
+        <div class="chips"><span class="chip">Codimoi</span><span class="chip">Pays d'un proverbe</span><span class="chip">Ghana</span></div>
+        <h3>De quel pays vient ce proverbe : « Celui qui pose des questions ne se perd jamais » ?</h3>
+        <p>Réponse attendue : <b style="color:var(--vert)">✓ Ghana</b> · leurres : Togo, Bénin, Nigeria</p>
+        <p class="mut">Source : proverbe akan, fiche Codimoi publiée le 3 décembre</p>
+        <div class="keys"><span class="p"><kbd>A</kbd>Accepter</span><span><kbd>C</kbd>Corriger</span><span><kbd>R</kbd>Rejeter…</span><span><kbd>J</kbd><kbd>K</kbd>Suivante / précédente</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="mut" style="margin-top:10px">Rejet avec motifs prêts à l'emploi (« deux bonnes réponses », « source douteuse », « image qui donne la réponse ») plus un champ libre. Après une décision, l'épreuve suivante s'affiche seule.</p>
+</div></section>
+
+<!-- ================= 6. FACTCHECK ================= -->
+<section class="band" id="factcheck"><div class="w">
+  <div class="kicker">6 · FactCheck</div>
+  <h2>« Préjugé / Réalité » en deux cases colorées : un gabarit, pas une enquête</h2>
+  <p class="lead">Dans le fil, un FactCheck est deux encadrés côte à côte, rouge et vert, tronqués à deux lignes, avec des compteurs qu'on ne peut pas toucher et aucune page de détail. Ce qui fait la valeur d'une vérification (le verdict, les preuves, les sources, qui a vérifié) n'apparaît pas.</p>
+  <div class="diag">
+    <article><div class="n">1</div><div><h3><span class="tag g">Données</span>Le verdict existe mais n'est jamais montré</h3><p>La base distingue <i>vrai, faux, partiellement vrai, trompeur, non vérifié</i>. L'API publique ne l'envoie pas. Même chose pour la source d'origine.</p></div></article>
+    <article><div class="n">2</div><div><h3><span class="tag g">Bug</span>Sources et « Vérifié » toujours vides</h3><p>Le type côté site prévoit <code>sources</code> et <code>verified</code>, mais rien ne les remplit : le bloc Sources de la page et l'étiquette du fil ne s'affichent jamais.</p></div></article>
+    <article><div class="n">3</div><div><h3>Un seul média</h3><p>Une image de couverture, une preuve unique. Pas de diapositives, pas de vidéo, pas de chiffres mis en forme.</p></div></article>
+    <article><div class="n">4</div><div><h3>Un débat déjà prévu, mais caché</h3><p>Les commentaires ont un type <i>soutien / contradiction</i> en base. On pourrait en faire « Apporter une source » et « Contester », bien plus utiles qu'un cœur par volet.</p></div></article>
+  </div>
+
+  <div class="two" style="align-items:start">
+    <div class="card"><h3>Nouvelle forme : le dossier de vérification</h3>
+      <ol style="margin:0;padding-inline-start:20px">
+        <li><b>L'affirmation</b>, citée telle qu'on l'entend (« On dit que… »), en Young Serif.</li>
+        <li><b>Le pari du lecteur</b> avant la réponse : « J'y crois » / « Je n'y crois pas ». Le résultat montre ensuite la part des lecteurs qui s'étaient trompés. C'est le ressort du « Vrai ou fake » du jeu, au service de la vérification.</li>
+        <li><b>Le verdict en tampon</b> (FAUX, TROMPEUR, PARTIELLEMENT VRAI…), dans le vocabulaire du carnet : cachet double, posé de travers, couleur tampon.</li>
+        <li><b>L'essentiel en une phrase</b>, puis <b>un carrousel de 3 à 6 diapositives</b> : contexte, chiffre clé, carte, photo, courte vidéo, citation d'expert.</li>
+        <li><b>Sources numérotées</b> (éditeur, titre, date) et signature : « Vérifié par … le … ».</li>
+        <li><b>Débat utile</b> : « Apporter une source » ou « Contester », visibles sous la publication.</li>
+      </ol>
+    </div>
+    <div class="feed" style="margin-top:0">
+      <div class="post">
+        <div class="hd"><div class="av">FC</div><div><b>FactCheck AfricanS</b><small>Vérifié par Awa Diallo · 2 h</small></div><span class="fl">Suivre</span></div>
+        <div class="tx"><em>On dit que…</em></div>
+        <div class="claim"><q>L'Afrique est un pays</q><span class="stamp">FAUX<br>13·12·26</span></div>
+        <div class="tx" style="padding-top:0">L'Afrique compte 54 États membres de l'ONU, plus de 2 000 langues et des écarts de climat plus grands qu'entre l'Europe et l'Afrique du Nord.</div>
+        <div class="slides">
+          <div class="slide"><small>1 / 5 · Le chiffre</small><b>54 États, 1,4 milliard d'habitants</b><small>Source : ONU, 2024</small></div>
+          <div class="slide"><small>2 / 5 · La carte</small><b>De Tanger au Cap : 8 000 km</b><small>Plus que Paris–Pékin</small></div>
+        </div>
+        <div class="soc"><span>218 réactions · 64 % y croyaient</span><span>23 commentaires · 3 sources ajoutées</span></div>
+        <div class="act"><span>Réagir</span><span>Commenter</span><span>Partager</span><span>Envoyer</span></div>
+      </div>
+      <div class="post">
+        <div class="hd"><div class="av">FC</div><div><b>FactCheck AfricanS</b><small>avant la réponse</small></div></div>
+        <div class="claim"><q>Le Nil traverse onze pays</q></div>
+        <div class="vote"><span>J'y crois</span><span>Je n'y crois pas</span></div>
+        <div class="tx mut" style="padding-top:0">Votez pour voir le verdict et ce qu'en pensent 1 402 lecteurs.</div>
+      </div>
+    </div>
+  </div>
+  <p class="mut" style="margin-top:12px">Travaux côté données : exposer <code>verdict</code> et les sources dans l'API publique (et corriger leur lecture côté site), table des diapositives (ordre, type texte / image / vidéo / chiffre, légende, crédit), vote « j'y crois » par membre, page de détail <code>/factcheck/[slug]</code> avec aperçu de partage.</p>
+</div></section>
+
+<!-- ================= 7. FIL ================= -->
+<section class="band" id="fil"><div class="w">
+  <div class="kicker">7 · Fil d'actualité</div>
+  <h2>Oui à un fil « à la LinkedIn », adapté au carnet</h2>
+  <p class="lead">Aujourd'hui la colonne du fil fait 700 à 750 px et chaque image prend toute la largeur en 16/10 : une seule publication remplit l'écran. Les commentaires s'ouvrent dans une fenêtre à part ; la barre d'actions est une ligne de texte de 12 px. Il n'y a ni carrousel, ni vidéo dans le fil, ni sondage.</p>
+  <div class="two" style="align-items:start">
+    <div class="card"><h3>Anatomie d'une publication</h3>
+      <ul style="margin:0">
+        <li><b>Colonne de 560 px</b>, centrée entre la navigation et le rail. Plus de publications visibles par écran, lecture plus confortable.</li>
+        <li><b>En-tête</b> : avatar 40 px, nom, une ligne de contexte (rôle, pays, « a commenté », module), heure, « Suivre ».</li>
+        <li><b>Texte d'abord</b>, coupé à 3 lignes avec « …voir plus » sur place.</li>
+        <li><b>Médias à la bonne taille</b> : une image garde son format, plafonnée à 4/5 en hauteur ; 2 à 4 images en grille compacte ; au-delà, <b>carrousel de diapositives</b> (le « document » de LinkedIn) ; vidéo avec affiche, lancée au toucher, jamais en lecture automatique (3G).</li>
+        <li><b>Preuve sociale</b> en une ligne (« 218 réactions · 23 commentaires »), puis <b>4 actions</b> de même poids : Réagir (appui long pour choisir), Commenter, Partager, Envoyer en message.</li>
+        <li><b>Commentaires dans la carte</b> : champ en ligne, le commentaire le plus apprécié visible, « Voir les 22 autres » qui déplie sur place.</li>
+        <li><b>Nouveaux formats</b> : sondage (2 à 4 choix, durée), diaporama, vidéo courte, FactCheck à pari (§6).</li>
+      </ul>
+    </div>
+    <div class="feed" style="margin-top:0">
+      <div class="post">
+        <div class="hd"><div class="av">KM</div><div><b>Kofi Mensah</b><small>Guide à Cape Coast, Ghana · 5 h</small></div><span class="fl">Suivre</span></div>
+        <div class="tx">Retour au fort de Cape Coast avec une classe de 4e. Ce qui les a le plus marqués : la « porte du non-retour » et la taille des cachots. <em>…voir plus</em></div>
+        <div class="ph" style="aspect-ratio:4/3;margin:0 14px;border-radius:4px">photo au format d'origine</div>
+        <div class="soc" style="margin-top:8px"><span>86 réactions</span><span>12 commentaires · 4 partages</span></div>
+        <div class="act"><span>Réagir</span><span>Commenter</span><span>Partager</span><span>Envoyer</span></div>
+        <div class="cm"><p><b>Awa Diallo</b> · Merci pour le partage. Vous avez la visite guidée de Gorée dans les activités, ça prolonge bien.</p><div class="in">Ajouter un commentaire…</div></div>
+      </div>
+      <div class="post">
+        <div class="hd"><div class="av">AF</div><div><b>Afripulse</b><small>Sondage · se termine dans 2 j</small></div></div>
+        <div class="tx">Quel plat voulez-vous dans « En cuisine » le mois prochain ?</div>
+        <div style="padding:0 14px 12px;display:grid;gap:8px">
+          <div><div style="display:flex;justify-content:space-between"><span>Thiéboudienne</span><span class="num">48 %</span></div><div class="bar"><i style="width:48%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between"><span>Ndolé</span><span class="num">31 %</span></div><div class="bar"><i style="width:31%"></i></div></div>
+          <div><div style="display:flex;justify-content:space-between"><span>Pastilla</span><span class="num">21 %</span></div><div class="bar"><i style="width:21%"></i></div></div>
+        </div>
+        <div class="act" style="border-top:1px solid var(--bd)"><span>Réagir</span><span>Commenter</span><span>Partager</span><span>Envoyer</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="mut" style="margin-top:12px">Ce qui reste du carnet : papier et encre, Young Serif pour les citations et proverbes, photos créditées, aucune ombre sur les cartes. Ce qui vient de LinkedIn : la densité, la hiérarchie en-tête / texte / média / actions, et l'échange qui se fait dans la publication.</p>
+</div></section>
+
+<!-- ================= LOTS ================= -->
+<section class="band" id="lots"><div class="w">
+  <div class="kicker">Plan</div>
+  <h2>Sept lots, du plus rentable au plus lourd</h2>
+  <p class="lead">Les lots 1 à 3 changent la vie de l'administrateur sans toucher à la base. Le lot 6 demande des migrations (diapositives, vote, verdict exposé).</p>
+  <div class="lots">
+    <div class="lot"><div class="n">1</div><div><h3>Fenêtre de recherche au carnet et bugs</h3><p>Feuille opaque, jetons, accessibilité clavier, bug de la lettre unique, publications, membres et FactCheck dans les résultats, page <code>/recherche</code>.</p></div><div class="ef"><b>2 à 3 j</b>front + 3 routes</div></div>
+    <div class="lot"><div class="n">2</div><div><h3>Thème et gabarit du back-office</h3><p>Thème daisyUI tiré des jetons (papier, encre, chocolat, Source Sans 3, deux rayons), menu en six espaces avec compteurs, ⌘K sur les écrans, fil d'Ariane réel, menu repliable, pages orphelines rattachées.</p></div><div class="ef"><b>3 à 4 j</b>front + 1 route de compteurs</div></div>
+    <div class="lot"><div class="n">3</div><div><h3>Tableau commun complet et « À traiter »</h3><p>Filtres immédiats dans l'adresse, pagination lisible, taille de page, sélection et barre d'actions groupées, panneau latéral, sélecteur de membre ; boîte « À traiter » et accueil « Aujourd'hui ». Migration progressive des 52 tableaux maison, en commençant par la modération.</p></div><div class="ef"><b>6 à 8 j</b>front + routes groupées</div></div>
+    <div class="lot"><div class="n">4</div><div><h3>Engagement lisible</h3><p>Barème en phrases regroupées, panneau de modification avec aperçu, archives, badges en grille, journal avec sélecteur de membre.</p></div><div class="ef"><b>3 j</b>front</div></div>
+    <div class="lot"><div class="n">5</div><div><h3>Jeu : revue en deux volets et agenda</h3><p>Revue au clavier avec motifs de rejet, rejet unitaire ; calendrier des rendez-vous ; pagination et recherche sur les listes du jeu.</p></div><div class="ef"><b>5 à 6 j</b>front + 1 route agenda</div></div>
+    <div class="lot"><div class="n">6</div><div><h3>FactCheck en dossier de vérification</h3><p>Verdict et sources exposés, diapositives, pari « j'y crois », page de détail, débat soutien / contestation, saisie des diapositives au back-office.</p></div><div class="ef"><b>6 à 7 j</b>migration + API + front</div></div>
+    <div class="lot"><div class="n">7</div><div><h3>Fil « réseau professionnel »</h3><p>Colonne de 560 px, carte unique pour toutes les sources, médias au format d'origine, carrousel, vidéo, commentaires dans la carte, réactions au choix, sondages.</p></div><div class="ef"><b>8 à 10 j</b>migration + API + front</div></div>
+  </div>
+</div></section>
+
+<!-- ================= DÉCISIONS ================= -->
+<section class="band" id="decisions"><div class="w">
+  <div class="kicker">À trancher</div>
+  <h2>Quatre questions avant de commencer</h2>
+  <div class="tbl"><table>
+    <tr><th>Question</th><th>Recommandation</th><th>Pourquoi</th></tr>
+    <tr><td>Le back-office garde-t-il daisyUI ?</td><td>Oui, avec un thème tiré des jetons du carnet</td><td>Le principe VI le réserve à l'admin ; un thème suffit à le rattacher à la marque, sans réécrire 163 pages.</td></tr>
+    <tr><td>Par où commencer ?</td><td>Lots 1, 2 et 3 (recherche, gabarit, À traiter)</td><td>Gain immédiat au quotidien, sans migration en base.</td></tr>
+    <tr><td>FactCheck : vote avant la réponse ?</td><td>Oui, facultatif (on peut « voir directement »)</td><td>Le pari crée l'attention ; forcer le vote agacerait.</td></tr>
+    <tr><td>Vidéo dans le fil : lecture automatique ?</td><td>Non, affiche et lancement au toucher</td><td>Public surtout mobile, souvent en 3G.</td></tr>
+  </table></div>
+</div></section>
+
+<footer class="band"><div class="w">
+  Sources : code de <code>uafricas_frontend</code> (RecherchePopup, useRecherche, AdminSidebar, AdminDataTable, useAdmin, pages admin engagement et activités, CarteContribution, MosaiqueMedia, BarreInteractions) et du backend (modèle gouvernance, migrations 10, 10f, 10h), écrans relevés en local le 13 décembre 2026. Les maquettes sont indicatives ; chiffres de démonstration.
+</div></footer>
+</body>
+</html>

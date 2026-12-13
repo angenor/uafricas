@@ -24,7 +24,33 @@
       "formations": "Ekkitinoji",
       "sabbatiques": "Lonndiral Sabbatik",
       "opportunites": "Fursaaji Afirik",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Tindi e konguɗi",
+      "membres": "Tergal",
+      "factcheck": "FactCheck",
+      "activites": "Golle"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Ina yiyloo…",
+    "min_caracteres": "Winndu harfeeji {n} hay sinno.",
+    "erreur": "Yiylo ngoo jaabaaki jooni.",
+    "reessayer": "Fuɗɗito",
+    "echec_partiel": "Senngo gooto jaabaaki | Senngooji {count} jaabaaki",
+    "retirer_recente": "Itt «{terme}» e daartol",
+    "voir_tout": "Yiy fof",
+    "tous_resultats": "Jaabawuuji fof «{terme}»",
+    "page": {
+      "titre": "Yiylo",
+      "titre_avec_terme": "Jaabawuuji «{terme}»",
+      "chercher": "Yiylo",
+      "consigne": "Winndu harfeeji {n} hay sinno ngam yiylaade.",
+      "rubriques": "Senngooji",
+      "tout": "Fof",
+      "voir_n": "Yiy jaabawuuji {n}",
+      "plage": "{premier}–{dernier} e nder {total}",
+      "precedente": "Ɓennuɗi",
+      "suivante": "Ari ɗi",
+      "vide_rubrique": "Alaa hay huunde e «{rubrique}» e ndee yiylo."
     }
   },
   "compte": {

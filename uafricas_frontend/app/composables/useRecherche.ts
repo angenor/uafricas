@@ -1,4 +1,8 @@
-// Composable pour la recherche globale via les endpoints API reels
+// Recherche globale du site public : interroge en parallèle les listes
+// publiques de chaque module, plus le catalogue des jeux (local).
+// Sert la fenêtre ⌘K (`layout/RecherchePopup`) et la page `/recherche`.
+
+import { CATALOGUE_JEUX } from '~/utils/catalogueJeux'
 
 // ── Interfaces ──────────────────────────────────────────────────
 
@@ -13,6 +17,8 @@ export interface ResultatRecherche {
 }
 
 export interface GroupeResultats {
+  /** Identifiant court de la source, repris par `/recherche?type=`. */
+  cle: string
   /** CLÉ de traduction de la catégorie, traduite à l'affichage. */
   categorie: string
   icone: string
@@ -30,194 +36,242 @@ interface ApiResponse<T> {
 
 const CLE_RECHERCHES_RECENTES = 'uafricas_recherches_recentes'
 const MAX_RECHERCHES_RECENTES = 5
-const PAR_PAGE_RECHERCHE = 5
+const PAR_PAGE_FENETRE = 5
+export const LONGUEUR_MIN_RECHERCHE = 2
 
-// ── Definition des sources de recherche ─────────────────────────
+// ── Sources ─────────────────────────────────────────────────────
 
 interface SourceRecherche {
-  endpoint: string
-  categorie: string
+  cle: string
   icone: string
-  extraireResultats: (data: any) => ResultatRecherche[]
+  /** Absent : source locale (`chercherLocal`). */
+  endpoint?: string
+  /** Paramètres fixes ajoutés à la requête. */
+  parametres?: Record<string, string>
+  extraireResultats?: (data: any) => ResultatRecherche[]
+  chercherLocal?: (terme: string) => ResultatRecherche[]
 }
+
+const categorieDe = (cle: string) => `coquille.recherche.categories.${cle}`
+
+const joindre = (...morceaux: Array<string | null | undefined>) =>
+  morceaux.map(m => (m ?? '').toString().trim()).filter(Boolean).join(' · ')
+
+const couper = (texte: string, longueur = 110) =>
+  texte.length > longueur ? `${texte.slice(0, longueur).trimEnd()}…` : texte
+
+const resultat = (cle: string, icone: string, r: Omit<ResultatRecherche, 'categorie' | 'icone'>): ResultatRecherche => ({
+  ...r,
+  categorie: categorieDe(cle),
+  icone,
+})
 
 const definirSources = (t: (cle: string) => string): SourceRecherche[] => [
   {
-    endpoint: '/api/evenements',
-    categorie: 'coquille.recherche.categories.evenements',
-    icone: 'fa-solid fa-calendar',
-    extraireResultats: (data: any) =>
-      (data.evenements || []).map((e: any) => ({
-        id: e.id,
-        titre: e.titre,
-        sousTexte: `${e.type || ''} · ${e.pays || ''}${e.ville ? ', ' + e.ville : ''}`,
-        categorie: 'coquille.recherche.categories.evenements',
-        icone: 'fa-solid fa-calendar',
-        lien: `/evenements/${e.id}`,
-      })),
-  },
-  {
-    endpoint: '/api/annonces',
-    categorie: 'coquille.recherche.categories.marche',
-    icone: 'fa-solid fa-store',
-    extraireResultats: (data: any) =>
-      (data.annonces || []).map((a: any) => ({
-        id: a.id,
-        titre: a.titre,
-        sousTexte: `${a.categorie || ''} · ${a.type_echange || ''} · ${a.pays || ''}`,
-        categorie: 'coquille.recherche.categories.marche',
-        icone: 'fa-solid fa-store',
-        lien: `/marche-africain/${a.id}`,
-      })),
-  },
-  {
-    endpoint: '/api/livres',
-    categorie: 'coquille.recherche.categories.bibliotheque',
-    icone: 'fa-solid fa-book',
-    extraireResultats: (data: any) =>
-      (data.livres || []).map((l: any) => ({
-        id: l.id,
-        titre: l.titre,
-        sousTexte: `${l.type_document || ''} · ${l.info_auteur || ''}`,
-        categorie: 'coquille.recherche.categories.bibliotheque',
-        icone: 'fa-solid fa-book',
-        lien: `/bibliotheque/numerique`,
-      })),
-  },
-  {
-    endpoint: '/api/experts',
-    categorie: 'coquille.recherche.categories.experts',
-    icone: 'fa-solid fa-user-tie',
-    extraireResultats: (data: any) =>
-      (data.experts || []).map((exp: any) => ({
-        id: exp.id,
-        titre: `${exp.prenom || ''} ${exp.nom || ''}`.trim(),
-        sousTexte: `${exp.expertiseInfo?.domaine || ''} · ${exp.pays || ''}`,
-        categorie: 'coquille.recherche.categories.experts',
-        icone: 'fa-solid fa-user-tie',
-        lien: `/experts/${exp.id}`,
-      })),
-  },
-  {
-    endpoint: '/api/projets',
-    categorie: 'coquille.recherche.categories.projets',
-    icone: 'fa-solid fa-rocket',
-    extraireResultats: (data: any) =>
-      (data.projets || []).map((p: any) => ({
-        id: p.id,
-        titre: p.titre,
-        sousTexte: `${p.organisation || ''} · ${p.pays || ''}`,
-        categorie: 'coquille.recherche.categories.projets',
-        icone: 'fa-solid fa-rocket',
-        lien: `/financer-projet`,
-      })),
-  },
-  {
-    endpoint: '/api/television/chaines',
-    categorie: 'coquille.recherche.categories.television',
-    icone: 'fa-solid fa-tv',
-    extraireResultats: (data: any) =>
-      (data.chaines || []).map((c: any) => ({
-        id: c.id,
-        titre: c.nom,
-        sousTexte: `${c.categorie || ''} · ${c.pays || ''}`,
-        categorie: 'coquille.recherche.categories.television',
-        icone: 'fa-solid fa-tv',
-        lien: '/medias/tele',
-      })),
-  },
-  {
-    endpoint: '/api/stations-radio',
-    categorie: 'coquille.recherche.categories.radios',
-    icone: 'fa-solid fa-radio',
-    extraireResultats: (data: any) =>
-      (data.stations || []).map((r: any) => ({
-        id: r.id,
-        titre: r.nom,
-        sousTexte: `${r.genre || ''} · ${r.pays || ''}`,
-        categorie: 'coquille.recherche.categories.radios',
-        icone: 'fa-solid fa-radio',
-        lien: '/medias/radios',
-      })),
-  },
-  {
-    endpoint: '/api/centres-culturels',
-    categorie: 'coquille.recherche.categories.centres',
-    icone: 'fa-solid fa-masks-theater',
-    extraireResultats: (data: any) => {
-      // L'endpoint peut retourner un tableau ou un objet pagine
-      const centres = Array.isArray(data) ? data : (data.centres || [])
-      return centres.map((c: any) => ({
-        id: c.id,
-        titre: c.nom,
-        sousTexte: c.adresse || c.adress || '',
-        categorie: 'coquille.recherche.categories.centres',
-        icone: 'fa-solid fa-masks-theater',
-        lien: '/africa-culture',
-      }))
-    },
-  },
-  {
-    endpoint: '/api/moocs',
-    categorie: 'coquille.recherche.categories.formations',
-    icone: 'fa-solid fa-graduation-cap',
-    extraireResultats: (data: any) =>
-      (data.moocs || []).map((m: any) => ({
-        id: m.id,
-        titre: m.titre,
-        sousTexte: m.description ? m.description.substring(0, 60) + '...' : '',
-        categorie: 'coquille.recherche.categories.formations',
-        icone: 'fa-solid fa-graduation-cap',
-        lien: `/universite/formations`,
-      })),
-  },
-  {
-    endpoint: '/api/sabbatiques',
-    categorie: 'coquille.recherche.categories.sabbatiques',
-    icone: 'fa-solid fa-plane',
-    extraireResultats: (data: any) =>
-      (data.programmes || []).map((s: any) => ({
-        id: s.id,
-        titre: s.titre,
-        sousTexte: `${s.pays || ''}${s.ville ? ', ' + s.ville : ''}`,
-        categorie: 'coquille.recherche.categories.sabbatiques',
-        icone: 'fa-solid fa-plane',
-        lien: '/echanges-sabbatiques',
-      })),
-  },
-  {
-    endpoint: '/api/fiches-pays',
-    categorie: 'coquille.recherche.categories.opportunites',
+    cle: 'opportunites',
     icone: 'fa-solid fa-earth-africa',
+    endpoint: '/api/fiches-pays',
     extraireResultats: (data: any) => {
       const fiches = Array.isArray(data) ? data : (data.fiches || data.pays || [])
-      return fiches.map((p: any) => ({
+      return fiches.map((p: any) => resultat('opportunites', 'fa-solid fa-earth-africa', {
         id: p.id,
         titre: p.nom,
-        sousTexte: `${p.region || ''} · ${t('coquille.recherche.capitale')} ${p.capitale || ''}`,
-        categorie: 'coquille.recherche.categories.opportunites',
-        icone: 'fa-solid fa-earth-africa',
+        sousTexte: joindre(p.region, p.capitale ? `${t('coquille.recherche.capitale')} ${p.capitale}` : ''),
         lien: `/opportunite-afrique/${p.id}`,
       }))
     },
   },
   {
-    endpoint: '/api/africantives',
-    categorie: 'coquille.recherche.categories.africantives',
-    icone: 'fa-solid fa-lightbulb',
+    cle: 'activites',
+    icone: 'fa-solid fa-gamepad',
+    chercherLocal: (terme: string) => {
+      const q = normaliserRecherche(terme.trim())
+      return CATALOGUE_JEUX
+        .filter(j => normaliserRecherche(`${j.titre} ${j.phrase}`).includes(q))
+        .map(j => resultat('activites', j.icone, { id: j.vers, titre: j.titre, sousTexte: j.phrase, lien: j.vers }))
+    },
+  },
+  {
+    cle: 'proverbes',
+    icone: 'fa-solid fa-feather',
+    endpoint: '/api/codimoi',
     extraireResultats: (data: any) =>
-      (data.africantives || []).map((a: any) => ({
+      (data.posts || []).map((p: any) => resultat('proverbes', 'fa-solid fa-feather', {
+        id: p.id,
+        titre: couper(p.contenu || ''),
+        sousTexte: joindre(p.nom_auteur_originel, p.groupe_ethnique, p.pays),
+        lien: '/codi-moi',
+      })),
+  },
+  {
+    cle: 'factcheck',
+    icone: 'fa-solid fa-scale-balanced',
+    endpoint: '/api/gouvernance/contributions',
+    parametres: { type: 'factcheck' },
+    extraireResultats: (data: any) =>
+      (data.contributions || []).map((c: any) => resultat('factcheck', 'fa-solid fa-scale-balanced', {
+        id: c.id,
+        titre: couper(c.factcheck?.prejuge?.titre || c.titre || ''),
+        sousTexte: c.factcheck?.contrePrejuge?.titre ? couper(c.factcheck.contrePrejuge.titre, 90) : '',
+        lien: '/universite/gouvernance/factcheck',
+      })),
+  },
+  {
+    cle: 'membres',
+    icone: 'fa-solid fa-user',
+    endpoint: '/api/utilisateurs',
+    extraireResultats: (data: any) =>
+      (data.membres || []).map((m: any) => resultat('membres', 'fa-solid fa-user', {
+        id: m.id,
+        titre: `${m.prenom || ''} ${m.nom || ''}`.trim(),
+        sousTexte: joindre(m.fonction, m.ville, m.pays),
+        lien: `/profil/${m.id}`,
+      })),
+  },
+  {
+    cle: 'evenements',
+    icone: 'fa-solid fa-calendar',
+    endpoint: '/api/evenements',
+    extraireResultats: (data: any) =>
+      (data.evenements || []).map((e: any) => resultat('evenements', 'fa-solid fa-calendar', {
+        id: e.id,
+        titre: e.titre,
+        sousTexte: joindre(e.type, e.pays, e.ville),
+        lien: `/evenements/${e.id}`,
+      })),
+  },
+  {
+    cle: 'marche',
+    icone: 'fa-solid fa-store',
+    endpoint: '/api/annonces',
+    extraireResultats: (data: any) =>
+      (data.annonces || []).map((a: any) => resultat('marche', 'fa-solid fa-store', {
+        id: a.id,
+        titre: a.titre,
+        sousTexte: joindre(a.categorie, a.pays, a.ville),
+        lien: `/marche-africain/${a.id}`,
+      })),
+  },
+  {
+    cle: 'experts',
+    icone: 'fa-solid fa-user-tie',
+    endpoint: '/api/experts',
+    extraireResultats: (data: any) =>
+      (data.experts || []).map((exp: any) => resultat('experts', 'fa-solid fa-user-tie', {
+        id: exp.id,
+        titre: `${exp.prenom || ''} ${exp.nom || ''}`.trim(),
+        sousTexte: joindre(exp.expertiseInfo?.domaine, exp.pays),
+        lien: `/experts/${exp.id}`,
+      })),
+  },
+  {
+    cle: 'africantives',
+    icone: 'fa-solid fa-lightbulb',
+    endpoint: '/api/africantives',
+    extraireResultats: (data: any) =>
+      (data.africantives || []).map((a: any) => resultat('africantives', 'fa-solid fa-lightbulb', {
         id: a.id,
         titre: a.titre || a.nom,
-        sousTexte: `${a.domaine || ''} · ${a.pays || ''}`,
-        categorie: 'coquille.recherche.categories.africantives',
-        icone: 'fa-solid fa-lightbulb',
+        sousTexte: joindre(a.domaine, a.pays),
         lien: `/africantives/${a.id}`,
+      })),
+  },
+  {
+    cle: 'bibliotheque',
+    icone: 'fa-solid fa-book',
+    endpoint: '/api/livres',
+    extraireResultats: (data: any) =>
+      (data.livres || []).map((l: any) => resultat('bibliotheque', 'fa-solid fa-book', {
+        id: l.id,
+        titre: l.titre,
+        sousTexte: joindre(l.type_document, l.info_auteur),
+        lien: '/bibliotheque/numerique',
+      })),
+  },
+  {
+    cle: 'formations',
+    icone: 'fa-solid fa-graduation-cap',
+    endpoint: '/api/moocs',
+    extraireResultats: (data: any) =>
+      (data.moocs || []).map((m: any) => resultat('formations', 'fa-solid fa-graduation-cap', {
+        id: m.id,
+        titre: m.titre,
+        sousTexte: m.description ? couper(texteBrut(m.description, 200), 70) : '',
+        lien: `/universite/formations/${m.id}`,
+      })),
+  },
+  {
+    cle: 'projets',
+    icone: 'fa-solid fa-rocket',
+    endpoint: '/api/projets',
+    extraireResultats: (data: any) =>
+      (data.projets || []).map((p: any) => resultat('projets', 'fa-solid fa-rocket', {
+        id: p.id,
+        titre: p.titre,
+        sousTexte: joindre(p.organisation, p.pays),
+        lien: '/financer-projet',
+      })),
+  },
+  {
+    cle: 'television',
+    icone: 'fa-solid fa-tv',
+    endpoint: '/api/television/chaines',
+    extraireResultats: (data: any) =>
+      (data.chaines || []).map((c: any) => resultat('television', 'fa-solid fa-tv', {
+        id: c.id,
+        titre: c.nom,
+        sousTexte: joindre(c.categorie, c.country || c.pays),
+        lien: c.slug ? `/medias/chaines/${c.slug}` : '/medias/tele',
+      })),
+  },
+  {
+    cle: 'radios',
+    icone: 'fa-solid fa-radio',
+    endpoint: '/api/stations-radio',
+    extraireResultats: (data: any) =>
+      (data.stations || []).map((r: any) => resultat('radios', 'fa-solid fa-radio', {
+        id: r.id,
+        titre: r.nom,
+        sousTexte: joindre(r.genre, r.pays),
+        lien: r.slug ? `/medias/stations/${r.slug}` : '/medias/radios',
+      })),
+  },
+  {
+    cle: 'centres',
+    icone: 'fa-solid fa-masks-theater',
+    endpoint: '/api/centres-culturels',
+    extraireResultats: (data: any) => {
+      const centres = Array.isArray(data) ? data : (data.centres || [])
+      return centres.map((c: any) => resultat('centres', 'fa-solid fa-masks-theater', {
+        id: c.id,
+        titre: c.nom,
+        sousTexte: c.adresse || c.adress || '',
+        lien: `/centres/${c.id}`,
+      }))
+    },
+  },
+  {
+    cle: 'sabbatiques',
+    icone: 'fa-solid fa-plane',
+    endpoint: '/api/sabbatiques',
+    extraireResultats: (data: any) =>
+      (data.programmes || []).map((s: any) => resultat('sabbatiques', 'fa-solid fa-plane', {
+        id: s.id,
+        titre: s.titre,
+        sousTexte: joindre(s.pays, s.ville),
+        lien: '/echanges-sabbatiques',
       })),
   },
 ]
 
-// ── Composable principal ────────────────────────────────────────
+/** Classe les résultats d'un groupe : le titre qui commence par le terme d'abord. */
+const classer = (resultats: ResultatRecherche[], terme: string) =>
+  resultats
+    .map((r, i) => ({ r, i, rang: rangPertinence(r.titre, terme) }))
+    .sort((a, b) => a.rang - b.rang || a.i - b.i)
+    .map(x => x.r)
+
+// ── Composable ──────────────────────────────────────────────────
 
 export const useRecherche = () => {
   const config = useRuntimeConfig()
@@ -228,130 +282,148 @@ export const useRecherche = () => {
   const resultatsGroupes = ref<GroupeResultats[]>([])
   const enChargement = ref(false)
   const nombreTotalResultats = ref(0)
+  /** Nombre de rubriques qui n'ont pas répondu à la dernière recherche. */
+  const sourcesEnEchec = ref(0)
 
   const sources = definirSources(t)
+  const sourceParCle = (cle: string) => sources.find(s => s.cle === cle)
 
-  // Recherches recentes (localStorage)
+  /**
+   * Interroge UNE source. `null` : la rubrique n'a pas répondu (distinct
+   * d'une réponse vide, pour pouvoir le dire à l'écran).
+   */
+  const interrogerSource = async (
+    source: SourceRecherche,
+    terme: string,
+    page: number,
+    parPage: number,
+  ): Promise<{ resultats: ResultatRecherche[], total: number } | null> => {
+    if (source.chercherLocal) {
+      const tous = classer(source.chercherLocal(terme), terme)
+      return { resultats: tous.slice((page - 1) * parPage, page * parPage), total: tous.length }
+    }
+    try {
+      const params = new URLSearchParams({
+        ...(source.parametres ?? {}),
+        recherche: terme.trim(),
+        par_page: String(parPage),
+        page: String(page),
+      })
+      const reponse = await $fetch<ApiResponse<any>>(`${apiBase}${source.endpoint}?${params}`, { timeout: 6000 })
+      if (!reponse.success || !reponse.data) return null
+      const resultats = classer(source.extraireResultats!(reponse.data), terme)
+      return { resultats, total: Number(reponse.data.total) || resultats.length }
+    }
+    catch {
+      return null
+    }
+  }
+
+  /** Tous les groupes non vides pour un terme, les plus pertinents d'abord. */
+  const rechercherPartout = async (terme: string, parPage = PAR_PAGE_FENETRE) => {
+    const reponses = await Promise.all(sources.map(s => interrogerSource(s, terme, 1, parPage)))
+    let echecs = 0
+    const groupes: Array<GroupeResultats & { meilleurRang: number }> = []
+    reponses.forEach((rep, i) => {
+      const source = sources[i]!
+      if (rep === null) { echecs++; return }
+      if (rep.resultats.length === 0) return
+      groupes.push({
+        cle: source.cle,
+        categorie: categorieDe(source.cle),
+        icone: source.icone,
+        resultats: rep.resultats,
+        total: rep.total,
+        meilleurRang: rangPertinence(rep.resultats[0]!.titre, terme),
+      })
+    })
+    // Un groupe dont le meilleur titre commence par le terme passe devant ;
+    // à pertinence égale, l'ordre des sources (fixe) est gardé.
+    groupes.sort((a, b) => a.meilleurRang - b.meilleurRang)
+    return {
+      groupes: groupes.map(({ meilleurRang: _m, ...g }) => g),
+      total: groupes.reduce((s, g) => s + g.total, 0),
+      echecs,
+    }
+  }
+
+  // ── Recherches récentes (localStorage) ──
   const recherchesRecentes = ref<string[]>([])
 
   if (import.meta.client) {
     try {
       const stockees = localStorage.getItem(CLE_RECHERCHES_RECENTES)
-      if (stockees) {
-        recherchesRecentes.value = JSON.parse(stockees)
-      }
+      if (stockees) recherchesRecentes.value = JSON.parse(stockees)
     }
     catch {
-      // Ignorer erreur localStorage
+      // stockage indisponible : on se passe de l'historique
+    }
+  }
+
+  const ecrireRecentes = () => {
+    if (!import.meta.client) return
+    try {
+      if (recherchesRecentes.value.length) localStorage.setItem(CLE_RECHERCHES_RECENTES, JSON.stringify(recherchesRecentes.value))
+      else localStorage.removeItem(CLE_RECHERCHES_RECENTES)
+    }
+    catch {
+      // idem
     }
   }
 
   const sauvegarderRecherche = (terme: string) => {
-    if (!terme.trim()) return
-    const recentes = recherchesRecentes.value.filter(r => r !== terme)
-    recentes.unshift(terme)
-    recherchesRecentes.value = recentes.slice(0, MAX_RECHERCHES_RECENTES)
-    if (import.meta.client) {
-      try {
-        localStorage.setItem(CLE_RECHERCHES_RECENTES, JSON.stringify(recherchesRecentes.value))
-      }
-      catch {
-        // Ignorer
-      }
-    }
+    const propre = terme.trim()
+    if (propre.length < LONGUEUR_MIN_RECHERCHE) return
+    recherchesRecentes.value = [propre, ...recherchesRecentes.value.filter(r => r !== propre)].slice(0, MAX_RECHERCHES_RECENTES)
+    ecrireRecentes()
+  }
+
+  const retirerRecherche = (terme: string) => {
+    recherchesRecentes.value = recherchesRecentes.value.filter(r => r !== terme)
+    ecrireRecentes()
   }
 
   const viderRecherchesRecentes = () => {
     recherchesRecentes.value = []
-    if (import.meta.client) {
-      localStorage.removeItem(CLE_RECHERCHES_RECENTES)
-    }
+    ecrireRecentes()
   }
 
   const viderRecherche = () => {
     termeRecherche.value = ''
     resultatsGroupes.value = []
     nombreTotalResultats.value = 0
+    sourcesEnEchec.value = 0
   }
 
-  // Recherche parallele sur tous les endpoints
-  const effectuerRecherche = async (terme: string) => {
-    if (!terme.trim() || terme.trim().length < 2) {
-      resultatsGroupes.value = []
-      nombreTotalResultats.value = 0
-      enChargement.value = false
-      return
-    }
-
-    const params = new URLSearchParams({
-      recherche: terme.trim(),
-      par_page: String(PAR_PAGE_RECHERCHE),
-      page: '1',
-    })
-
-    // Appeler tous les endpoints en parallele
-    const promesses = sources.map(async (source): Promise<GroupeResultats | null> => {
-      try {
-        const url = `${apiBase}${source.endpoint}?${params.toString()}`
-        const reponse = await $fetch<ApiResponse<any>>(url, { timeout: 5000 })
-
-        if (!reponse.success || !reponse.data) return null
-
-        const resultats = source.extraireResultats(reponse.data)
-        if (resultats.length === 0) return null
-
-        const total = reponse.data.total || resultats.length
-
-        return {
-          categorie: source.categorie,
-          icone: source.icone,
-          resultats,
-          total,
-        }
-      }
-      catch {
-        // Endpoint indisponible ou erreur, on ignore silencieusement
-        return null
-      }
-    })
-
-    const resultats = await Promise.allSettled(promesses)
-
-    const groupes: GroupeResultats[] = []
-    let totalResultats = 0
-
-    for (const resultat of resultats) {
-      if (resultat.status === 'fulfilled' && resultat.value) {
-        groupes.push(resultat.value)
-        totalResultats += resultat.value.total
-      }
-    }
-
-    // Trier les groupes par nombre de resultats
-    groupes.sort((a, b) => b.total - a.total)
-
-    resultatsGroupes.value = groupes
-    nombreTotalResultats.value = totalResultats
-    enChargement.value = false
-  }
-
-  // Debounce 350ms (un peu plus que 250ms pour les appels reseau)
-  let timeoutId: ReturnType<typeof setTimeout> | null = null
+  // ── Recherche à la frappe (fenêtre) ──
+  // Chaque requête porte un numéro : une réponse lente d'un terme déjà
+  // remplacé ne doit pas écraser celle du terme courant.
+  let numeroRequete = 0
+  let minuterie: ReturnType<typeof setTimeout> | null = null
 
   watch(termeRecherche, (nouveau) => {
-    if (timeoutId) clearTimeout(timeoutId)
+    if (minuterie) clearTimeout(minuterie)
+    const terme = nouveau.trim()
+    numeroRequete++
 
-    if (!nouveau.trim() || nouveau.trim().length < 2) {
+    if (terme.length < LONGUEUR_MIN_RECHERCHE) {
       resultatsGroupes.value = []
       nombreTotalResultats.value = 0
+      sourcesEnEchec.value = 0
       enChargement.value = false
       return
     }
 
     enChargement.value = true
-    timeoutId = setTimeout(() => {
-      effectuerRecherche(nouveau)
-    }, 350)
+    const numero = numeroRequete
+    minuterie = setTimeout(async () => {
+      const { groupes, total, echecs } = await rechercherPartout(terme)
+      if (numero !== numeroRequete) return
+      resultatsGroupes.value = groupes
+      nombreTotalResultats.value = total
+      sourcesEnEchec.value = echecs
+      enChargement.value = false
+    }, 300)
   })
 
   return {
@@ -359,9 +431,15 @@ export const useRecherche = () => {
     resultatsGroupes,
     enChargement,
     nombreTotalResultats,
+    sourcesEnEchec,
     recherchesRecentes,
+    sources,
+    sourceParCle,
     viderRecherche,
     viderRecherchesRecentes,
+    retirerRecherche,
     sauvegarderRecherche,
+    rechercherPartout,
+    interrogerSource,
   }
 }

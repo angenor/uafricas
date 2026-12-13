@@ -24,7 +24,33 @@
       "formations": "Mateya",
       "sabbatiques": "Bosangani ya sabatiki",
       "opportunites": "Mabaku na Afrika",
-      "africantives": "Africantives"
+      "africantives": "Africantives",
+      "proverbes": "Masese mpe maloba ya bato",
+      "membres": "Bandimi",
+      "factcheck": "FactCheck",
+      "activites": "Misala"
+    },
+    "touche_echap": "Esc",
+    "en_cours": "Ezali koluka…",
+    "min_caracteres": "Koma ata balɛtɛlɛ {n}.",
+    "erreur": "Boluki ezali kozongisa eyano te sikoyo.",
+    "reessayer": "Meka lisusu",
+    "echec_partiel": "Eteni moko ezongisi te | Biteni {count} ezongisi te",
+    "retirer_recente": "Longola «{terme}» na lisolo",
+    "voir_tout": "Tala nyonso",
+    "tous_resultats": "Biloko nyonso mpo na «{terme}»",
+    "page": {
+      "titre": "Boluki",
+      "titre_avec_terme": "Biloko mpo na «{terme}»",
+      "chercher": "Luka",
+      "consigne": "Koma ata balɛtɛlɛ {n} mpo na koluka.",
+      "rubriques": "Biteni",
+      "tout": "Nyonso",
+      "voir_n": "Tala biloko {n}",
+      "plage": "{premier}–{dernier} na {total}",
+      "precedente": "Oyo eleki",
+      "suivante": "Oyo elandi",
+      "vide_rubrique": "Eloko moko te na «{rubrique}» mpo na boluki oyo."
     }
   },
   "compte": {
