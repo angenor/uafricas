@@ -876,6 +876,9 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     .route("/visites/tentatives/{tid}/terminer", web::post().to(jeu_visite::terminer))
                     .route("/visites/{id}/tentatives", web::post().to(jeu_visite::commencer))
                     .route("/cuisine", web::get().to(jeu_cuisine::lister))
+                    // Avant `/cuisine/{slug}` : « ingredients » serait pris pour un plat.
+                    .route("/cuisine/ingredients", web::get().to(jeu_cuisine::lister_ingredients))
+                    .route("/cuisine/ingredients/{slug}", web::get().to(jeu_cuisine::obtenir_ingredient))
                     .route("/cuisine/{slug}", web::get().to(jeu_cuisine::obtenir))
                     .route("/cuisine/{slug}/epreuve", web::post().to(jeu_cuisine::jouer))
                     .route("/decouvertes", web::get().to(jeu_decouverte::lister))

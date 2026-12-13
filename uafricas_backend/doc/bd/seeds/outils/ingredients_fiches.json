@@ -1,0 +1,447 @@
+{
+  "_note": "Fiches des ingrédients d'« En cuisine » (seed 025). Textes rédigés pour UAfricas. Producteurs : ISO2, principaux pays d'Afrique d'après FAOSTAT (ordre indicatif). Noms locaux : seulement ceux qui sont sûrs. Photos : uafricas_frontend/public/medias-cuisine/catalogue.json.",
+  "ingredients": {
+    "viande": {
+      "nom_scientifique": "Bos taurus, Ovis aries, Capra hircus",
+      "noms_locaux": [
+        "Swahili : nyama",
+        "Haoussa : nama",
+        "Wolof : yàpp"
+      ],
+      "climat": "L'élevage se pratique sous tous les climats du continent. Dans le Sahel et la Corne de l'Afrique, il est souvent pastoral : les troupeaux se déplacent avec les saisons, à la recherche de pâturages et d'eau.",
+      "producteurs": [
+        "ET",
+        "SD",
+        "TZ",
+        "TD",
+        "NG"
+      ],
+      "proprietes": "Riche en protéines complètes, en fer facilement assimilé, en zinc et en vitamine B12.",
+      "usages": "Ragoûts à l'arachide, brochettes (suya, dibi), plats en sauce et grillades de fête.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Viande"
+      ]
+    },
+    "arachide": {
+      "nom_scientifique": "Arachis hypogaea",
+      "noms_locaux": [
+        "Bambara : tiga",
+        "Wolof : gerte",
+        "Haoussa : gyaɗa",
+        "Swahili : karanga"
+      ],
+      "climat": "Plante des climats chauds, de 25 à 30 °C, qui demande 500 à 1 000 mm de pluie et des sols sableux et légers : ses gousses mûrissent sous terre. Elle s'est parfaitement adaptée aux savanes d'Afrique de l'Ouest.",
+      "producteurs": [
+        "NG",
+        "SD",
+        "SN",
+        "TD",
+        "GN"
+      ],
+      "proprietes": "Riche en huile, en protéines végétales, en vitamine E et en niacine. C'est aussi une légumineuse : elle enrichit le sol en azote.",
+      "usages": "Pâte d'arachide du mafé (tigadèguèna en bambara) et de la matapa, huile, arachides grillées, kuli-kuli.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Arachide"
+      ]
+    },
+    "tomate": {
+      "nom_scientifique": "Solanum lycopersicum",
+      "noms_locaux": [
+        "Swahili : nyanya",
+        "Haoussa : tumatur",
+        "Yoruba : tòmátì"
+      ],
+      "climat": "Demande de la chaleur (20 à 30 °C), beaucoup de soleil et un arrosage régulier ; elle craint le gel et les pluies trop fortes. En Afrique, elle se cultive surtout en saison sèche, irriguée.",
+      "producteurs": [
+        "EG",
+        "NG",
+        "MA",
+        "TN",
+        "DZ"
+      ],
+      "proprietes": "Riche en eau, en vitamine C et en lycopène, le pigment rouge qui est un antioxydant ; pauvre en calories.",
+      "usages": "Base de presque toutes les sauces d'Afrique de l'Ouest, du riz jollof, des salades d'Afrique du Nord.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Tomate"
+      ]
+    },
+    "patate-douce": {
+      "nom_scientifique": "Ipomoea batatas",
+      "noms_locaux": [
+        "Swahili : kiazi kitamu",
+        "Haoussa : dankali"
+      ],
+      "climat": "Plante tropicale qui aime la chaleur (plus de 20 °C) et pousse sur des sols pauvres, avec peu d'eau. Elle se bouture facilement, d'où sa place dans les jardins familiaux d'Afrique de l'Est.",
+      "producteurs": [
+        "MW",
+        "TZ",
+        "NG",
+        "AO",
+        "UG"
+      ],
+      "proprietes": "Riche en amidon, en fibres et, pour les variétés à chair orange, en bêta-carotène (provitamine A), utilisé contre les carences en vitamine A.",
+      "usages": "Cuite à l'eau, frite ou grillée, ajoutée aux ragoûts ; ses feuilles se mangent aussi.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Patate_douce"
+      ]
+    },
+    "oignon": {
+      "nom_scientifique": "Allium cepa",
+      "noms_locaux": [
+        "Wolof : soble",
+        "Haoussa : albasa",
+        "Swahili : kitunguu"
+      ],
+      "climat": "Préfère un climat frais pendant sa croissance puis sec et chaud pour former son bulbe. Au Sahel, on le cultive en saison sèche et fraîche, en maraîchage irrigué : l'oignon violet de Galmi, au Niger, est réputé dans toute la région.",
+      "producteurs": [
+        "EG",
+        "DZ",
+        "NG",
+        "NE",
+        "SD"
+      ],
+      "proprietes": "Apporte des fibres, de la vitamine C et des composés soufrés qui lui donnent son goût piquant.",
+      "usages": "Base aromatique de très nombreux plats : yassa, mafé, sauces et ragoûts.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Oignon"
+      ]
+    },
+    "piment": {
+      "nom_scientifique": "Capsicum annuum, Capsicum chinense",
+      "noms_locaux": [
+        "Wolof : kaani",
+        "Haoussa : barkono",
+        "Yoruba : ata",
+        "Swahili : pilipili"
+      ],
+      "climat": "Plante des pays chauds (20 à 30 °C), qui demande du soleil et des sols bien drainés. Il sèche facilement au soleil, ce qui permet de le conserver toute l'année.",
+      "producteurs": [
+        "NG",
+        "EG",
+        "ET",
+        "GH",
+        "DZ"
+      ],
+      "proprietes": "Très riche en vitamine C ; sa saveur brûlante vient de la capsaïcine.",
+      "usages": "Sauces pimentées, berbéré éthiopien, harissa tunisienne, piri-piri du Mozambique, condiments de table.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Piment"
+      ]
+    },
+    "teff": {
+      "nom_scientifique": "Eragrostis tef",
+      "noms_locaux": [
+        "Amharique : ጤፍ (ṭef)",
+        "Tigrigna : ጣፍ (ṭaf)"
+      ],
+      "climat": "Céréale des hauts plateaux d'Éthiopie et d'Érythrée, de 1 800 à 2 100 m d'altitude. Elle supporte aussi bien les sols gorgés d'eau que les sécheresses, ce qui en fait une culture sûre.",
+      "producteurs": [
+        "ET",
+        "ER"
+      ],
+      "proprietes": "Petit grain complet riche en fibres, en fer, en calcium et en protéines ; il ne contient pas de gluten.",
+      "usages": "Farine de l'injera, la grande galette fermentée d'Éthiopie et d'Érythrée ; aussi en bouillie.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Teff",
+        "https://www.fao.org/faostat/fr/#data/QCL"
+      ]
+    },
+    "lentilles": {
+      "nom_scientifique": "Lens culinaris",
+      "noms_locaux": [
+        "Amharique : ምስር (misir)",
+        "Arabe : ʿads"
+      ],
+      "climat": "Légumineuse des climats tempérés ou des hautes terres fraîches ; elle supporte la sécheresse mais pas la grande chaleur. En Afrique, elle se cultive sur les plateaux d'Éthiopie et au Maghreb.",
+      "producteurs": [
+        "ET",
+        "MA"
+      ],
+      "proprietes": "Riche en protéines végétales, en fibres, en fer et en folates (vitamine B9).",
+      "usages": "Misir wat éthiopien, koshari égyptien, soupes et harira.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Lentille_cultivée"
+      ]
+    },
+    "raisins-secs": {
+      "nom_scientifique": "Vitis vinifera (fruit séché)",
+      "noms_locaux": [
+        "Arabe : zabīb",
+        "Afrikaans : rosyne"
+      ],
+      "climat": "La vigne veut des étés chauds et secs et des hivers frais : un climat méditerranéen. En Afrique du Sud, les raisins sèchent au soleil le long du fleuve Orange.",
+      "producteurs": [
+        "ZA",
+        "EG"
+      ],
+      "proprietes": "Concentré de sucres naturels, de fibres et de potassium ; se conserve longtemps.",
+      "usages": "Bobotie sud-africain, couscous sucrés, tajines, pâtisseries.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Raisin_sec",
+        "https://www.fao.org/faostat/fr/#data/QCL"
+      ]
+    },
+    "curcuma": {
+      "nom_scientifique": "Curcuma longa",
+      "noms_locaux": [
+        "Swahili : manjano",
+        "Arabe : kurkum"
+      ],
+      "climat": "Plante des tropiques humides, qui veut de la chaleur, des pluies abondantes et des sols riches. On récolte sa racine (le rhizome), séchée puis broyée. L'Afrique en produit peu : l'Inde assure l'essentiel de la production mondiale.",
+      "producteurs": [],
+      "proprietes": "Son pigment jaune, la curcumine, colore les plats ; il apporte aussi du fer et du manganèse.",
+      "usages": "Riz jaune du bobotie, mélanges d'épices comme le curry et le ras el-hanout.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Curcuma_longa"
+      ]
+    },
+    "riz": {
+      "nom_scientifique": "Oryza sativa, Oryza glaberrima",
+      "noms_locaux": [
+        "Wolof : ceeb",
+        "Haoussa : shinkafa",
+        "Swahili : mchele"
+      ],
+      "climat": "Céréale des climats chauds et humides, cultivée inondée ou en pluvial. Le riz africain (Oryza glaberrima), domestiqué il y a plus de 2 000 ans dans le delta intérieur du Niger, coexiste avec le riz asiatique.",
+      "producteurs": [
+        "NG",
+        "EG",
+        "MG",
+        "TZ",
+        "ML"
+      ],
+      "proprietes": "Très riche en amidon : une source d'énergie ; il ne contient pas de gluten.",
+      "usages": "Thiéboudienne, riz jollof, koshari, riz au gras, riz jaune du bobotie.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Oryza_glaberrima"
+      ]
+    },
+    "laurier": {
+      "nom_scientifique": "Laurus nobilis",
+      "noms_locaux": [],
+      "climat": "Arbuste du pourtour méditerranéen, qui aime les étés secs et les hivers doux ; il pousse aussi au Maghreb. On cueille et sèche ses feuilles.",
+      "producteurs": [],
+      "proprietes": "Ses feuilles parfument les plats grâce à leurs huiles essentielles ; on les retire avant de servir.",
+      "usages": "Bobotie, ragoûts, bouillons, marinades.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Laurier-sauce"
+      ]
+    },
+    "curry": {
+      "nom_scientifique": "Mélange d'épices (curcuma, coriandre, cumin, fenugrec, piment…)",
+      "noms_locaux": [
+        "Swahili : bizari"
+      ],
+      "climat": "Ce n'est pas une plante mais un mélange, venu d'Inde. Il s'est installé en Afrique de l'Est et australe avec les communautés indiennes et les marchands de l'océan Indien.",
+      "producteurs": [],
+      "proprietes": "Ses épices apportent couleur et parfum ; le curcuma lui donne sa teinte jaune.",
+      "usages": "Bobotie et curries de Durban (bunny chow), plats swahilis de la côte.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Curry_(épices)"
+      ]
+    },
+    "pois-chiches": {
+      "nom_scientifique": "Cicer arietinum",
+      "noms_locaux": [
+        "Arabe : ḥummuṣ",
+        "Amharique : ሽምብራ (shimbra)"
+      ],
+      "climat": "Légumineuse des climats secs et doux, semée en fin de saison des pluies pour mûrir sur l'humidité restante du sol. Elle supporte bien la sécheresse.",
+      "producteurs": [
+        "ET",
+        "TZ",
+        "MA",
+        "SD"
+      ],
+      "proprietes": "Riche en protéines végétales, en fibres, en fer et en folates.",
+      "usages": "Koshari, couscous, harira, shiro éthiopien (en farine).",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Pois_chiche"
+      ]
+    },
+    "mais": {
+      "nom_scientifique": "Zea mays",
+      "noms_locaux": [
+        "Swahili : mahindi",
+        "Haoussa : masara",
+        "Wolof : mbóq"
+      ],
+      "climat": "Céréale des climats chauds, qui demande des pluies régulières pendant sa croissance. Arrivé des Amériques au XVIᵉ siècle, il est devenu l'aliment de base d'une grande partie de l'Afrique de l'Est et australe.",
+      "producteurs": [
+        "ZA",
+        "NG",
+        "ET",
+        "EG",
+        "TZ"
+      ],
+      "proprietes": "Riche en amidon et en fibres ; les variétés jaunes apportent un peu de provitamine A.",
+      "usages": "Ugali, nshima, pap, sadza (pâtes de farine), épis grillés, couscous de maïs.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Maïs"
+      ]
+    },
+    "manioc": {
+      "nom_scientifique": "Manihot esculenta",
+      "noms_locaux": [
+        "Haoussa : rogo",
+        "Yoruba : ẹ̀gẹ́",
+        "Swahili : muhogo"
+      ],
+      "climat": "Arbuste tropical qui pousse là où d'autres cultures échouent : sols pauvres, pluies irrégulières. Ses racines peuvent rester en terre des mois, une réserve contre la disette. Le Nigeria en est le premier producteur mondial.",
+      "producteurs": [
+        "NG",
+        "CD",
+        "GH",
+        "AO",
+        "CI"
+      ],
+      "proprietes": "Racine très riche en amidon ; elle doit être épluchée, rouie ou cuite pour éliminer ses composés toxiques. Ses feuilles sont riches en protéines.",
+      "usages": "Attiéké, gari, foufou, chikwangue, matapa (feuilles pilées), tapioca.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Manioc"
+      ]
+    },
+    "pates": {
+      "nom_scientifique": "Triticum durum (blé dur)",
+      "noms_locaux": [
+        "Arabe d'Égypte : makarōna"
+      ],
+      "climat": "Les pâtes sont faites de blé dur, une céréale des climats méditerranéens, semée en automne et récoltée au début de l'été. Le Maghreb en est un grand producteur et un grand consommateur.",
+      "producteurs": [
+        "DZ",
+        "MA",
+        "TN"
+      ],
+      "proprietes": "Riches en amidon, avec un peu de protéines ; une source d'énergie qui se conserve bien.",
+      "usages": "Koshari égyptien, macaronis du Maghreb, pâtes au poisson tunisiennes.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Blé_dur"
+      ]
+    },
+    "coco": {
+      "nom_scientifique": "Cocos nucifera",
+      "noms_locaux": [
+        "Swahili : nazi"
+      ],
+      "climat": "Palmier des côtes tropicales, chaudes et humides, qui supporte l'air salé. On le trouve tout le long de l'océan Indien et du golfe de Guinée.",
+      "producteurs": [
+        "TZ",
+        "GH",
+        "CI",
+        "MZ",
+        "KE"
+      ],
+      "proprietes": "Le lait de coco, tiré de la chair râpée, est riche en matières grasses et donne de l'onctuosité.",
+      "usages": "Matapa du Mozambique, plats swahilis, riz au coco, sauces de poisson.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Cocotier"
+      ]
+    },
+    "ail": {
+      "nom_scientifique": "Allium sativum",
+      "noms_locaux": [
+        "Swahili : kitunguu saumu",
+        "Arabe : thūm"
+      ],
+      "climat": "Se plante en saison fraîche et se récolte quand il fait sec ; il aime le soleil et les sols drainés. L'Égypte en est un grand producteur.",
+      "producteurs": [
+        "EG",
+        "ET",
+        "DZ"
+      ],
+      "proprietes": "Riche en composés soufrés au goût puissant, utilisé depuis l'Antiquité pour la santé.",
+      "usages": "Matapa, sauces, marinades, toum et plats d'Afrique du Nord.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Ail_cultivé"
+      ]
+    },
+    "crevettes": {
+      "nom_scientifique": "Penaeus, Farfantepenaeus",
+      "noms_locaux": [
+        "Swahili : kamba"
+      ],
+      "climat": "Pêchées dans les eaux chaudes et les estuaires de l'océan Indien et de l'Atlantique : le banc de Sofala, au Mozambique, est l'une des grandes zones de pêche du continent.",
+      "producteurs": [
+        "MZ",
+        "MG",
+        "NG"
+      ],
+      "proprietes": "Riches en protéines, en iode, en sélénium et en vitamine B12 ; pauvres en graisses.",
+      "usages": "Matapa aux crevettes, caril de camarão, riz aux fruits de mer.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Crevette"
+      ]
+    },
+    "oeufs": {
+      "nom_scientifique": "Gallus gallus domesticus (poule)",
+      "noms_locaux": [
+        "Swahili : mayai",
+        "Haoussa : ƙwai"
+      ],
+      "climat": "La poule s'élève sous tous les climats, en basse-cour ou en élevage ; c'est l'une des sources de protéines les plus répandues du continent.",
+      "producteurs": [
+        "NG",
+        "ZA",
+        "EG",
+        "MA"
+      ],
+      "proprietes": "Protéines complètes, vitamines B12 et D, choline.",
+      "usages": "Le nappage doré du bobotie, les œufs durs du doro wat, les omelettes de rue.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Œuf_de_poule"
+      ]
+    },
+    "chutney": {
+      "nom_scientifique": "Préparation de fruits cuits au vinaigre et au sucre",
+      "noms_locaux": [
+        "Afrikaans : blatjang"
+      ],
+      "climat": "Une préparation, pas une plante : les fruits (abricots, pêches, mangues) viennent des vergers du Cap. Le chutney est arrivé avec les communautés d'Asie du Sud et du Sud-Est installées au Cap.",
+      "producteurs": [
+        "ZA"
+      ],
+      "proprietes": "Sucré et acide, il relève les plats épicés ; riche en sucres.",
+      "usages": "Dans et à côté du bobotie, avec les curries du Cap.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Chutney"
+      ]
+    },
+    "gombo": {
+      "nom_scientifique": "Abelmoschus esculentus",
+      "noms_locaux": [
+        "Wolof : kànja",
+        "Haoussa : kuɓewa",
+        "Yoruba : ilá",
+        "Swahili : bamia"
+      ],
+      "climat": "Plante des pays chauds (plus de 20 °C), qui supporte la sécheresse. Probablement domestiqué en Afrique (Éthiopie ou Afrique de l'Ouest) ; le Nigeria est l'un des premiers producteurs mondiaux.",
+      "producteurs": [
+        "NG",
+        "CI",
+        "ML",
+        "SD",
+        "CM"
+      ],
+      "proprietes": "Riche en fibres et en mucilage, qui épaissit les sauces ; apporte de la vitamine C et du calcium.",
+      "usages": "Soupe kandia, sauce gombo, soupe ilá, bamia d'Égypte et du Soudan.",
+      "sources": [
+        "https://www.fao.org/faostat/fr/#data/QCL",
+        "https://fr.wikipedia.org/wiki/Gombo"
+      ]
+    }
+  }
+}

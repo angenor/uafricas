@@ -49,7 +49,66 @@ pub struct IngredientEtal {
     pub nom: String,
     pub region: String,
     pub origine: String,
+    pub photo_url: Option<String>,
     pub dans_le_plat: bool,
+}
+
+/// Un ingrédient dans la liste des fiches.
+#[derive(Debug, Serialize, FromRow)]
+pub struct IngredientResume {
+    pub slug: String,
+    pub nom: String,
+    pub region: String,
+    pub photo_url: Option<String>,
+}
+
+#[derive(Debug, FromRow)]
+pub struct IngredientRow {
+    pub id: Uuid,
+    pub slug: String,
+    pub nom: String,
+    pub region: String,
+    pub origine: String,
+    pub photo_url: Option<String>,
+    pub credit_photo: Option<String>,
+    pub source_photo_url: Option<String>,
+    pub nom_scientifique: Option<String>,
+    pub noms_locaux: Vec<String>,
+    pub climat: Option<String>,
+    pub producteurs: Vec<String>,
+    pub proprietes: Option<String>,
+    pub usages: Option<String>,
+    pub sources: Vec<String>,
+}
+
+/// Un plat publié qui met l'ingrédient dans son panier.
+#[derive(Debug, Serialize, FromRow)]
+pub struct PlatDeLIngredient {
+    pub slug: String,
+    pub titre: String,
+    pub pays_iso: Option<String>,
+    pub pays_nom: String,
+}
+
+/// La fiche d'un ingrédient : origine, photo créditée, climat, producteurs
+/// d'Afrique (ISO2, nommés par le client), propriétés, usages, plats.
+#[derive(Debug, Serialize)]
+pub struct IngredientFiche {
+    pub slug: String,
+    pub nom: String,
+    pub region: String,
+    pub origine: String,
+    pub photo_url: Option<String>,
+    pub credit_photo: Option<String>,
+    pub source_photo_url: Option<String>,
+    pub nom_scientifique: Option<String>,
+    pub noms_locaux: Vec<String>,
+    pub climat: Option<String>,
+    pub producteurs: Vec<String>,
+    pub proprietes: Option<String>,
+    pub usages: Option<String>,
+    pub sources: Vec<String>,
+    pub plats: Vec<PlatDeLIngredient>,
 }
 
 #[derive(Debug, Serialize)]

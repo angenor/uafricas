@@ -4,30 +4,49 @@
        d'où il vient. Aucun score ici : c'est l'apprentissage (FR-004). -->
   <div class="flex flex-col gap-4">
     <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3" role="list" aria-label="Étal du marché">
-      <li v-for="i in etal" :key="i.slug">
+      <li v-for="i in etal" :key="i.slug" class="flex flex-col gap-1">
         <button
           type="button"
-          class="flex min-h-14 w-full flex-col items-start gap-1 rounded border-2 bg-af-surface px-3 py-2 text-left transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
+          class="flex w-full flex-1 flex-col items-start overflow-hidden rounded border-2 bg-af-surface text-start transition-colors duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-af-chocolat"
           :class="classes(i)"
           :aria-pressed="panier.has(i.slug)"
           :disabled="verifie"
           @click="basculer(i.slug)"
         >
-          <span class="flex w-full items-center gap-2 text-[16px] font-semibold text-af-encre">
-            <font-awesome-icon v-if="!verifie && panier.has(i.slug)" icon="fa-solid fa-basket-shopping" class="text-[13px] text-af-chocolat" />
-            <font-awesome-icon v-else-if="verifie && i.dans_le_plat && panier.has(i.slug)" icon="fa-solid fa-circle-check" class="text-[14px] text-af-vert" />
-            <font-awesome-icon v-else-if="verifie && (i.dans_le_plat !== panier.has(i.slug))" icon="fa-solid fa-circle-xmark" class="text-[14px] text-af-faux" />
-            {{ i.nom }}
-          </span>
-          <template v-if="verifie">
-            <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-af-corps">
-              <span class="size-2.5 rounded-full" :class="PASTILLES[i.region]" aria-hidden="true" />
-              {{ LIBELLES_REGION[i.region] }}
+          <img
+            v-if="i.photo_url"
+            :src="i.photo_url"
+            alt=""
+            class="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          >
+          <span class="flex w-full flex-col items-start gap-1 px-3 py-2">
+            <span class="flex w-full items-center gap-2 text-[16px] font-semibold text-af-encre">
+              <font-awesome-icon v-if="!verifie && panier.has(i.slug)" icon="fa-solid fa-basket-shopping" class="text-[13px] text-af-chocolat" />
+              <font-awesome-icon v-else-if="verifie && i.dans_le_plat && panier.has(i.slug)" icon="fa-solid fa-circle-check" class="text-[14px] text-af-vert" />
+              <font-awesome-icon v-else-if="verifie && (i.dans_le_plat !== panier.has(i.slug))" icon="fa-solid fa-circle-xmark" class="text-[14px] text-af-faux" />
+              {{ i.nom }}
             </span>
-            <span class="text-[13px]/[1.4] text-af-corps">{{ i.origine }}</span>
-            <span v-if="i.dans_le_plat && !panier.has(i.slug)" class="text-[12px] font-semibold text-af-faux">Oublié : il est dans le plat</span>
-            <span v-else-if="!i.dans_le_plat && panier.has(i.slug)" class="text-[12px] font-semibold text-af-faux">Intrus : il n'y est pas</span>
-          </template>
+            <template v-if="verifie">
+              <span class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-af-corps">
+                <span class="size-2.5 rounded-full" :class="PASTILLES[i.region]" aria-hidden="true" />
+                {{ LIBELLES_REGION[i.region] }}
+              </span>
+              <span class="text-[13px]/[1.4] text-af-corps">{{ i.origine }}</span>
+              <span v-if="i.dans_le_plat && !panier.has(i.slug)" class="text-[12px] font-semibold text-af-faux">Oublié : il est dans le plat</span>
+              <span v-else-if="!i.dans_le_plat && panier.has(i.slug)" class="text-[12px] font-semibold text-af-faux">Intrus : il n'y est pas</span>
+            </template>
+          </span>
+        </button>
+        <!-- La fiche ne s'ouvre qu'après la vérification : elle nomme les plats
+             de l'ingrédient, et soufflerait donc la réponse. -->
+        <button
+          v-if="verifie && i.photo_url"
+          type="button"
+          class="self-start text-[13px] font-semibold text-af-chocolat underline-offset-2 hover:underline"
+          @click="ouvrirFiche(i.slug)"
+        >
+          <font-awesome-icon icon="fa-solid fa-book-open" class="me-1" />Fiche : {{ i.nom }}
         </button>
       </li>
     </ul>
@@ -79,23 +98,62 @@
         </button>
       </template>
     </div>
+
+    <AfricansModale v-model="modaleOuverte" :titre="fiche?.nom ?? 'Fiche de l’ingrédient'" ton="chocolat">
+      <p v-if="chargement" class="text-[15px] text-af-atone">Chargement de la fiche…</p>
+      <p v-else-if="erreurFiche" class="text-[15px] text-af-faux" role="alert">{{ erreurFiche }}</p>
+      <template v-else-if="fiche">
+        <JeuCuisineFicheIngredient :fiche="fiche" :avec-carte="false" :avec-plats="false" />
+        <NuxtLink
+          :to="`/activites/cuisine/ingredients/${fiche.slug}`"
+          target="_blank"
+          class="mt-4 inline-block text-[15px] font-semibold text-af-chocolat underline-offset-2 hover:underline"
+        >
+          La fiche complète, avec la carte des producteurs
+        </NuxtLink>
+      </template>
+    </AfricansModale>
   </div>
 </template>
 
 <script setup lang="ts">
-import { LIBELLES_REGION, type IngredientEtalAPI, type RegionOrigine } from '~/composables/useCuisine'
+import { LIBELLES_REGION, PASTILLES_REGION, type IngredientEtalAPI, type IngredientFicheAPI, type RegionOrigine } from '~/composables/useCuisine'
 
 const props = defineProps<{ etal: IngredientEtalAPI[] }>()
 defineEmits<{ reussi: [] }>()
 
-/** Une pastille par région d'origine, aux jetons du carnet. */
-const PASTILLES: Record<RegionOrigine, string> = {
-  afrique: 'bg-af-vert',
-  ameriques: 'bg-af-chocolat',
-  asie: 'bg-af-indigo',
-  proche_orient: 'bg-af-or',
-  europe: 'bg-af-atone',
-  local: 'bg-af-bordure',
+const PASTILLES = PASTILLES_REGION
+
+const { obtenirIngredient } = useCuisine()
+const modaleOuverte = ref(false)
+const fiche = ref<IngredientFicheAPI | null>(null)
+const chargement = ref(false)
+const erreurFiche = ref('')
+const fiches = new Map<string, IngredientFicheAPI>()
+
+const ouvrirFiche = async (slug: string) => {
+  modaleOuverte.value = true
+  erreurFiche.value = ''
+  const enCache = fiches.get(slug)
+  if (enCache) {
+    fiche.value = enCache
+    return
+  }
+  fiche.value = null
+  chargement.value = true
+  try {
+    const f = await obtenirIngredient(slug)
+    if (f) {
+      fiches.set(slug, f)
+      fiche.value = f
+    }
+  }
+  catch {
+    erreurFiche.value = 'La fiche n’a pas pu être chargée.'
+  }
+  finally {
+    chargement.value = false
+  }
 }
 
 const panier = ref(new Set<string>())

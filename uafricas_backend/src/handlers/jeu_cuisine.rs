@@ -9,7 +9,10 @@ use crate::errors::ApiErreur;
 use crate::handlers::jeu::{garde_joueur, joueur_optionnel, reponse_partie};
 use crate::handlers::jeu_tour::{assurer_joueur, clore_ouvertes};
 use crate::models::jeu::{PartieRow, PARTIE_COLONNES};
-use crate::models::jeu_cuisine::{IngredientEtal, PaysPlat, PlatDetail, PlatResume, PlatRow};
+use crate::models::jeu_cuisine::{
+    IngredientEtal, IngredientFiche, IngredientResume, IngredientRow, PaysPlat, PlatDeLIngredient, PlatDetail,
+    PlatResume, PlatRow,
+};
 use crate::services::jeu::{self as moteur, SERVABLE_SQL};
 use crate::ApiResponse;
 
@@ -92,7 +95,7 @@ async fn charger(pool: &PgPool, slug: &str) -> Result<PlatRow, ApiErreur> {
 pub async fn obtenir(pool: web::Data<PgPool>, path: web::Path<String>) -> Result<HttpResponse, ApiErreur> {
     let p = charger(pool.get_ref(), &path.into_inner()).await?;
     let etal = sqlx::query_as::<_, IngredientEtal>(
-        "SELECT i.slug, i.nom, i.region, i.origine, (pi.role = 'cle') AS dans_le_plat
+        "SELECT i.slug, i.nom, i.region, i.origine, i.photo_url, (pi.role = 'cle') AS dans_le_plat
            FROM jeu.plat_ingredient pi
            JOIN jeu.ingredient i ON i.id = pi.ingredient_id
           WHERE pi.plat_id = $1
@@ -159,4 +162,64 @@ pub async fn jouer(
         data: Some(reponse_partie(&partie, &regles)),
         error: None,
     }))
+}
+
+/// GET /api/jeu/cuisine/ingredients : les ingrédients qui ont une fiche
+/// (photo posée par le seed 025). Public.
+pub async fn lister_ingredients(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    let liste = sqlx::query_as::<_, IngredientResume>(
+        "SELECT slug, nom, region, photo_url FROM jeu.ingredient
+          WHERE photo_url IS NOT NULL
+          ORDER BY nom",
+    )
+    .fetch_all(pool.get_ref())
+    .await?;
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(liste), error: None }))
+}
+
+/// GET /api/jeu/cuisine/ingredients/{slug} : la fiche d'un ingrédient et les
+/// plats publiés dont il est un ingrédient clé (jamais un intrus). Public.
+pub async fn obtenir_ingredient(
+    pool: web::Data<PgPool>,
+    path: web::Path<String>,
+) -> Result<HttpResponse, ApiErreur> {
+    let i = sqlx::query_as::<_, IngredientRow>(
+        "SELECT id, slug, nom, region, origine, photo_url, credit_photo, source_photo_url, nom_scientifique,
+                noms_locaux, climat, producteurs, proprietes, usages, sources
+           FROM jeu.ingredient WHERE slug = $1",
+    )
+    .bind(path.into_inner())
+    .fetch_optional(pool.get_ref())
+    .await?
+    .ok_or_else(|| ApiErreur::NonTrouve("Ingrédient introuvable".into()))?;
+
+    let plats = sqlx::query_as::<_, PlatDeLIngredient>(&format!(
+        "SELECT q.slug, q.titre, q.pays_iso, q.pays_nom
+           FROM ({PLAT_SELECT}) q
+           JOIN jeu.plat_ingredient pi ON pi.plat_id = q.id AND pi.role = 'cle'
+          WHERE pi.ingredient_id = $1
+          ORDER BY q.titre"
+    ))
+    .bind(i.id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let fiche = IngredientFiche {
+        slug: i.slug,
+        nom: i.nom,
+        region: i.region,
+        origine: i.origine,
+        photo_url: i.photo_url,
+        credit_photo: i.credit_photo,
+        source_photo_url: i.source_photo_url,
+        nom_scientifique: i.nom_scientifique,
+        noms_locaux: i.noms_locaux,
+        climat: i.climat,
+        producteurs: i.producteurs,
+        proprietes: i.proprietes,
+        usages: i.usages,
+        sources: i.sources,
+        plats,
+    };
+    Ok(HttpResponse::Ok().json(ApiResponse { success: true, data: Some(fiche), error: None }))
 }

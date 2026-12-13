@@ -1,0 +1,209 @@
+{
+ "viande": {
+  "fichier": "viande.jpg",
+  "titre_commons": "Beef for sell 1.jpg",
+  "auteur": "ChisomAchukwu",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beef_for_sell_1.jpg",
+  "largeur": 750,
+  "hauteur": 1000
+ },
+ "arachide": {
+  "fichier": "arachide.jpg",
+  "titre_commons": "Groundnut at monday market 01.jpg",
+  "auteur": "Dorcas Atule",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Groundnut_at_monday_market_01.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "tomate": {
+  "fichier": "tomate.jpg",
+  "titre_commons": "Tomatoes at a market in Maracaibo.jpg",
+  "auteur": "Wilfredo Rodríguez (Wilfredor)",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomatoes_at_a_market_in_Maracaibo.jpg",
+  "largeur": 1000,
+  "hauteur": 644
+ },
+ "patate-douce": {
+  "fichier": "patate-douce.jpg",
+  "titre_commons": "Pile of Sweet Potatoes at Barkin Dogo Market, Kaduna North 01.jpg",
+  "auteur": "Samsule2",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pile_of_Sweet_Potatoes_at_Barkin_Dogo_Market,_Kaduna_North_01.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "oignon": {
+  "fichier": "oignon.jpg",
+  "titre_commons": "Onions at Bakin Dogo market Kaduna 01.jpg",
+  "auteur": "Weyham",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Onions_at_Bakin_Dogo_market_Kaduna_01.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "piment": {
+  "fichier": "piment.jpg",
+  "titre_commons": "Nigerian Scotch Bonnet Pepper.jpg",
+  "auteur": "Blossom Ozurumba",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nigerian_Scotch_Bonnet_Pepper.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "teff": {
+  "fichier": "teff.jpg",
+  "titre_commons": "Lalibela-Teff.jpg",
+  "auteur": "Ji-Elle",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lalibela-Teff.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "lentilles": {
+  "fichier": "lentilles.jpg",
+  "titre_commons": "Split Red Lentil.jpg",
+  "auteur": "Sanjay Acharya",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Split_Red_Lentil.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "raisins-secs": {
+  "fichier": "raisins-secs.jpg",
+  "titre_commons": "Raisins 01.jpg",
+  "auteur": "Paweł Kuźniar (Jojo_1, Jojo)",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg",
+  "largeur": 1000,
+  "hauteur": 628
+ },
+ "curcuma": {
+  "fichier": "curcuma.jpg",
+  "titre_commons": "Turmeric Root and Turmeric Powder.jpg",
+  "auteur": "formulatehealth",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Turmeric_Root_and_Turmeric_Powder.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "riz": {
+  "fichier": "riz.jpg",
+  "titre_commons": "Rice Grains at Bakin Dogo Market Kaduna North.jpg",
+  "auteur": "JoabJacob",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rice_Grains_at_Bakin_Dogo_Market_Kaduna_North.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "laurier": {
+  "fichier": "laurier.jpg",
+  "titre_commons": "Dried bay leaves (20240502).jpg",
+  "auteur": "Fumikas Sagisavas",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dried_bay_leaves_(20240502).jpg",
+  "largeur": 1000,
+  "hauteur": 1000
+ },
+ "pois-chiches": {
+  "fichier": "pois-chiches.jpg",
+  "titre_commons": "Dried chickpeas for sale - market in Israel.jpg",
+  "auteur": "Danielrosehill",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dried_chickpeas_for_sale_-_market_in_Israel.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "mais": {
+  "fichier": "mais.jpg",
+  "titre_commons": "Corn on the cob (sweet corn).jpg",
+  "auteur": "Nutrition, Food Safety & Health",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_(sweet_corn).jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "manioc": {
+  "fichier": "manioc.jpg",
+  "titre_commons": "Des tubercules de manioc dans une cuvette.jpg",
+  "auteur": "Kahoutoure",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Des_tubercules_de_manioc_dans_une_cuvette.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "pates": {
+  "fichier": "pates.jpg",
+  "titre_commons": "Macaronis.jpeg",
+  "auteur": "Popo le Chien",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Macaronis.jpeg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "coco": {
+  "fichier": "coco.jpg",
+  "titre_commons": "Coconut halves.JPG",
+  "auteur": "Clockery",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coconut_halves.JPG",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "ail": {
+  "fichier": "ail.jpg",
+  "titre_commons": "Garlic Bulbs (Unsplash).jpg",
+  "auteur": "Matthew Pilachowski matthewpilachowski",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Garlic_Bulbs_(Unsplash).jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "crevettes": {
+  "fichier": "crevettes.jpg",
+  "titre_commons": "Raw shrimp.jpg",
+  "auteur": "Fumikas Sagisavas",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raw_shrimp.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "oeufs": {
+  "fichier": "oeufs.jpg",
+  "titre_commons": "Eggs in basket 2020 G1.jpg",
+  "auteur": "George Chernilevsky",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Eggs_in_basket_2020_G1.jpg",
+  "largeur": 1000,
+  "hauteur": 1000
+ },
+ "gombo": {
+  "fichier": "gombo.jpg",
+  "titre_commons": "Okra at Bakin Dogo Market Kaduna North 01.jpg",
+  "auteur": "JoabJacob",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Okra_at_Bakin_Dogo_Market_Kaduna_North_01.jpg",
+  "largeur": 1000,
+  "hauteur": 750
+ },
+ "curry": {
+  "fichier": "curry.jpg",
+  "titre_commons": "Curry powder in the spice-bazaar in Istanbul.jpg",
+  "auteur": "Thomas Steiner",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Curry_powder_in_the_spice-bazaar_in_Istanbul.jpg",
+  "largeur": 1000,
+  "hauteur": 667
+ },
+ "chutney": {
+  "fichier": "chutney.jpg",
+  "titre_commons": "Mixed Fruit Chutney - Kolkata 2014-01-27 7539.JPG",
+  "auteur": "Biswarup Ganguly",
+  "licence": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mixed_Fruit_Chutney_-_Kolkata_2014-01-27_7539.JPG",
+  "largeur": 1000,
+  "hauteur": 665
+ }
+}

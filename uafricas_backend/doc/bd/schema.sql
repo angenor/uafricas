@@ -280,6 +280,8 @@
 -- AfroZMarket : fiches publiques d'institutions dans l'annuaire (origine, source).
 \ir schemas/62_marketplace_fiches_publiques.sql
 \ir schemas/63_marketplace_annonces_filieres.sql
+-- En cuisine : fiches des ingrédients (photo créditée, climat, producteurs).
+\ir schemas/65_jeu_ingredients_fiches.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

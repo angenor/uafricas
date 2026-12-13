@@ -12,10 +12,11 @@ useSeoMeta({
   ogDescription: 'Faites le marché, découvrez d\'où viennent les ingrédients, remettez la recette dans l\'ordre.',
 })
 
-const { lister } = useCuisine()
+const { lister, listerIngredients } = useCuisine()
 const userStore = useUserStore()
 
 const { data, status, refresh } = await useAsyncData('cuisine-plats', () => lister())
+const { data: ingredients } = await useAsyncData('cuisine-ingredients', () => listerIngredients())
 const marches = ref(new Set<string>())
 onMounted(() => {
   marches.value = lireMarches()
@@ -42,6 +43,22 @@ const maitrises = computed(() => plats.value.filter(p => p.maitrise).length)
           <li><strong class="font-semibold text-af-encre">À table.</strong> L'histoire du plat, sa photo, sa fiche.</li>
           <li><strong class="font-semibold text-af-encre">L'épreuve.</strong> Trois questions, rejouables ; seule la première bonne réponse rapporte.</li>
         </ol>
+      </section>
+
+      <section v-if="ingredients?.length" class="flex flex-col gap-3 rounded-lg border border-af-bordure bg-af-surface p-4" aria-labelledby="titre-ingredients">
+        <h2 id="titre-ingredients" class="text-[18px]/[1.3] text-af-encre">Les ingrédients</h2>
+        <p class="text-[14px]/[1.45] text-af-corps">D'où ils viennent, où ils poussent, ce qu'ils apportent.</p>
+        <ul class="grid grid-cols-3 gap-2" role="list">
+          <li v-for="i in ingredients" :key="i.slug">
+            <NuxtLink
+              :to="`/activites/cuisine/ingredients/${i.slug}`"
+              class="flex flex-col gap-1 text-[12px]/[1.25] text-af-corps hover:text-af-chocolat"
+            >
+              <img v-if="i.photo_url" :src="i.photo_url" alt="" class="aspect-square w-full rounded-sm object-cover" loading="lazy">
+              {{ i.nom }}
+            </NuxtLink>
+          </li>
+        </ul>
       </section>
     </template>
 
