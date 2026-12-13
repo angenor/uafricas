@@ -22,8 +22,9 @@ COPY . .
 ENV NUXT_PUBLIC_API_BASE_URL=
 
 # Relever le tas Node : le build Nuxt depasse le plafond par defaut (~2 Go)
-# et plantait en "JavaScript heap out of memory" (VPS a 11 Go de RAM)
-ENV NODE_OPTIONS=--max-old-space-size=4096
+# et plantait en "JavaScript heap out of memory" (VPS a 11 Go de RAM).
+# 4 Go ne suffisent plus depuis les 14 langues de l'i18n (decembre 2026).
+ENV NODE_OPTIONS=--max-old-space-size=6144
 
 RUN pnpm build
 
