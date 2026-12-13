@@ -987,6 +987,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/zlecaf")
                     .route("/filieres", web::get().to(zlecaf::lister_filieres))
+                    .route("/filieres/{slug}", web::get().to(zlecaf::obtenir_filiere))
                     .route("/carte", web::get().to(zlecaf::carte))
                     .route("/pays/{iso2}", web::get().to(zlecaf::obtenir_pays))
                     .route("/acteurs", web::get().to(zlecaf::lister_acteurs))

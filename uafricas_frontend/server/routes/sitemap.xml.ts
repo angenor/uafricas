@@ -27,6 +27,8 @@ const RUBRIQUES: Array<{ chemin: string, priorite: number, frequence: string }> 
   { chemin: '/experts', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/marche-africain', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/marche-africain/annonces', priorite: 0.6, frequence: 'daily' },
+  { chemin: '/marche-africain/filieres', priorite: 0.6, frequence: 'monthly' },
+  { chemin: '/marche-africain/guichet', priorite: 0.5, frequence: 'monthly' },
   { chemin: '/africantives', priorite: 0.6, frequence: 'weekly' },
   { chemin: '/echanges-sabbatiques', priorite: 0.5, frequence: 'monthly' },
   { chemin: '/arbre-genealogique', priorite: 0.5, frequence: 'monthly' },

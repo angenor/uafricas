@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "cacao",
+    "fichier": "filieres/cacao.jpg",
+    "sujet_fr": "Cabosses de cacao récoltées à Soubré, ouest de la Côte d'Ivoire",
+    "pays_iso2": "CI",
+    "auteur": "Milequem Diarassouba",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Cocoa_pods_in_Soubr%C3%A9.jpg"
+  },
+  {
+    "slug": "cafe",
+    "fichier": "filieres/cafe.jpg",
+    "sujet_fr": "Récolte de cerises de café, Ouganda",
+    "pays_iso2": "UG",
+    "auteur": "Denis kasozi",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Harvesting_Ugandan_coffee.jpg"
+  },
+  {
+    "slug": "anacarde",
+    "fichier": "filieres/anacarde.jpg",
+    "sujet_fr": "Pommes de cajou sur l'arbre, Bolama, Guinée-Bissau",
+    "pays_iso2": "GW",
+    "auteur": "Helena Maria Pestana",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Cajus,_Picada_da_Praia_de_Ofir,_Bolama,_Guin%C3%A9-Bissau_%E2%80%93_2018-03-03_%E2%80%93_DSCN1263.jpg"
+  },
+  {
+    "slug": "coton",
+    "fichier": "filieres/coton.jpg",
+    "sujet_fr": "Coton récolté dans un village du nord-ouest du Bénin",
+    "pays_iso2": "BJ",
+    "auteur": "Ji-Elle",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:B%C3%A9nin-R%C3%A9colte_de_coton_(2).jpg"
+  },
+  {
+    "slug": "or",
+    "fichier": "filieres/or.jpg",
+    "sujet_fr": "Fosse de la mine d'or de Damang, Ghana",
+    "pays_iso2": "GH",
+    "auteur": "Enock4seth",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Damang_Gold_Mine_01.jpg"
+  },
+  {
+    "slug": "petrole",
+    "fichier": "filieres/petrole.jpg",
+    "sujet_fr": "Plateforme pétrolière au large de Luanda, Angola",
+    "pays_iso2": "AO",
+    "auteur": "Paulo César Santos",
+    "licence": "CC0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Offshore_platform_on_move_to_final_destination,_Ilha_de_Luanda.JPG"
+  },
+  {
+    "slug": "peche",
+    "fichier": "filieres/peche.jpg",
+    "sujet_fr": "Pirogue débarquant des sardines sur la plage de Nouakchott, Mauritanie",
+    "pays_iso2": "MR",
+    "auteur": "Valerian Guillot",
+    "licence": "CC BY 2.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Fishermen_boat_carrying_sardines_on_Nouakchott_beach_(31809787767).jpg"
+  },
+  {
+    "slug": "betail",
+    "fichier": "filieres/betail.jpg",
+    "sujet_fr": "Marché hebdomadaire au bétail de Boubon, région de Tillabéri, Niger",
+    "pays_iso2": "NE",
+    "auteur": "Vincent van Zeijst",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Niger,_Boubon_(12),_weekly_cattle_market.jpg"
+  },
+  {
+    "slug": "bois",
+    "fichier": "filieres/bois.jpg",
+    "sujet_fr": "Grumier chargé de grumes près de Libongo, sud-est du Cameroun",
+    "pays_iso2": "CM",
+    "auteur": "JosepMGracia",
+    "licence": "CC BY-SA 4.0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Timber_transport_near_Libongo,_Cameroon_2014.jpg"
+  },
+  {
+    "slug": "the",
+    "fichier": "filieres/the.jpg",
+    "sujet_fr": "Plantation de thé de montagne, district de Nyabihu, Rwanda",
+    "pays_iso2": "RW",
+    "auteur": "Synkubito",
+    "licence": "CC0",
+    "url_source": "https://commons.wikimedia.org/wiki/File:Tea_plantation,_Western_Rwanda.jpg"
+  }
+]

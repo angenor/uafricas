@@ -39,7 +39,9 @@ pub(crate) async fn charger_acteur(pool: &PgPool, id: Uuid) -> Result<ActeurRow,
 pub async fn lister_filieres(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
     let filieres = sqlx::query_as::<_, FiliereResponse>(
         "SELECT f.id, f.slug, f.nom, f.famille,
-                (SELECT COUNT(*) FROM marketplace.filiere_pays fp WHERE fp.filiere_id = f.id) AS nb_pays
+                (SELECT COUNT(*) FROM marketplace.filiere_pays fp WHERE fp.filiere_id = f.id) AS nb_pays,
+                (SELECT COUNT(*) FROM marketplace.importation_pays ip WHERE ip.filiere_id = f.id) AS nb_importateurs,
+                f.icone
          FROM marketplace.filiere f
          ORDER BY f.nom",
     )
@@ -134,12 +136,103 @@ pub async fn obtenir_pays(
     .fetch_one(pool.get_ref())
     .await?;
 
+    let importations = sqlx::query_as::<_, ImportationRow>(&format!(
+        "SELECT {IMPORTATION_COLONNES}
+         FROM marketplace.importation_pays ip
+         JOIN marketplace.filiere f ON f.id = ip.filiere_id
+         JOIN shared.pays p ON p.id = ip.pays_id
+         WHERE ip.pays_id = $1
+         ORDER BY ip.rang"
+    ))
+    .bind(id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
     Ok(ok(PaysZlecafResponse {
+        importations: importations.into_iter().map(ImportationRow::vers_reponse).collect(),
         nb_annonces,
         pays: PaysRef { id, nom, code_iso2 },
         filieres,
         acteurs: acteurs.into_iter().map(|a| a.vers_reponse(false)).collect(),
         acteurs_continentaux: continentaux.into_iter().map(|a| a.vers_reponse(false)).collect(),
+    }))
+}
+
+// ─── GET /api/zlecaf/filieres/{slug} ─────────────────────────────────────────
+/// Page d'une filière : pays producteurs (rang), pays acheteurs (valeur et
+/// fournisseurs), acteurs publiés qui la déclarent, annonces rattachées.
+pub async fn obtenir_filiere(
+    pool: web::Data<PgPool>,
+    chemin: web::Path<String>,
+) -> Result<HttpResponse, ApiErreur> {
+    let slug = chemin.into_inner().trim().to_lowercase();
+    let (id, slug, nom, famille, icone, description): (Uuid, String, String, String, Option<String>, Option<String>) =
+        sqlx::query_as(
+            "SELECT id, slug, nom, famille, icone, description FROM marketplace.filiere WHERE slug = $1",
+        )
+        .bind(&slug)
+        .fetch_optional(pool.get_ref())
+        .await?
+        .ok_or_else(|| ApiErreur::NonTrouve("Filière introuvable".into()))?;
+
+    let producteurs = sqlx::query_as::<_, ProducteurRow>(
+        "SELECT p.id, p.nom, upper(p.code_iso2) AS code_iso2, fp.rang, fp.precision
+         FROM marketplace.filiere_pays fp
+         JOIN shared.pays p ON p.id = fp.pays_id
+         WHERE fp.filiere_id = $1
+         ORDER BY fp.rang, p.nom",
+    )
+    .bind(id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let importateurs = sqlx::query_as::<_, ImportationRow>(&format!(
+        "SELECT {IMPORTATION_COLONNES}
+         FROM marketplace.importation_pays ip
+         JOIN marketplace.filiere f ON f.id = ip.filiere_id
+         JOIN shared.pays p ON p.id = ip.pays_id
+         WHERE ip.filiere_id = $1
+         ORDER BY ip.valeur_musd DESC"
+    ))
+    .bind(id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let acteurs = sqlx::query_as::<_, ActeurRow>(&format!(
+        "SELECT {ACTEUR_COLONNES}
+         FROM marketplace.acteur_zlecaf a
+         LEFT JOIN shared.pays p ON p.id = a.pays_id
+         WHERE a.etat = 'publie' AND a.deleted_at IS NULL
+           AND EXISTS (SELECT 1 FROM marketplace.acteur_filiere af
+                       WHERE af.acteur_id = a.id AND af.filiere_id = $1)
+         ORDER BY a.type_acteur, a.nom
+         LIMIT 60"
+    ))
+    .bind(id)
+    .fetch_all(pool.get_ref())
+    .await?;
+
+    let (nb_offres, nb_demandes): (i64, i64) = sqlx::query_as(
+        "SELECT COUNT(*) FILTER (WHERE sens = 'offre'), COUNT(*) FILTER (WHERE sens = 'demande')
+         FROM marketplace.annonce
+         WHERE filiere_id = $1 AND etat = 'publiee' AND deleted_at IS NULL",
+    )
+    .bind(id)
+    .fetch_one(pool.get_ref())
+    .await?;
+
+    Ok(ok(FiliereDetailResponse {
+        id,
+        slug,
+        nom,
+        famille,
+        icone,
+        description,
+        producteurs,
+        importateurs: importateurs.into_iter().map(ImportationRow::vers_reponse).collect(),
+        acteurs: acteurs.into_iter().map(|a| a.vers_reponse(false)).collect(),
+        nb_offres,
+        nb_demandes,
     }))
 }
 

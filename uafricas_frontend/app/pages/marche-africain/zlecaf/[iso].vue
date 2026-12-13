@@ -6,10 +6,10 @@
  *   - « Qui contacter » : ses acteurs, rangés par type, puis ceux qui couvrent
  *     toute l'Afrique ; un type absent est dit, avec l'appel à s'inscrire ;
  *   - « Annonces » : les offres et demandes qui ciblent le pays.
- * « Ce qu'il achète » (importations) attend ses données : pas d'onglet vide.
+  * « Ses achats » : ce que le pays achète au reste de l'Afrique (migration 64).
  * L'onglet se garde dans l'URL (`?onglet=contacts`), pour qu'on le partage.
  */
-import { useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, OUTILS_ZLECAF, type PaysZlecafAPI } from '~/composables/useZlecaf'
+import { useZlecaf, TYPES_ACTEUR, FAMILLES_FILIERE, OUTILS_ZLECAF, SOURCE_IMPORTATIONS, formaterMusd, type PaysZlecafAPI } from '~/composables/useZlecaf'
 import { useMarcheAfricain, type AnnonceAPI } from '~/composables/useMarcheAfricain'
 
 definePageMeta({ layout: false })
@@ -49,8 +49,8 @@ const typesManquants = computed(() =>
 )
 
 // ─── Onglets ────────────────────────────────────────────────────────────────
-type Onglet = 'filieres' | 'contacts' | 'annonces'
-const ONGLETS: Onglet[] = ['filieres', 'contacts', 'annonces']
+type Onglet = 'filieres' | 'achats' | 'contacts' | 'annonces'
+const ONGLETS: Onglet[] = ['filieres', 'achats', 'contacts', 'annonces']
 const lireOnglet = (): Onglet => {
   const v = route.query.onglet
   return typeof v === 'string' && (ONGLETS as string[]).includes(v) ? v as Onglet : 'filieres'
@@ -62,10 +62,24 @@ watch(onglet, (v) => {
   if (v === 'annonces') chargerAnnonces()
 })
 const onglets = computed(() => [
-  { valeur: 'filieres', libelle: 'Ses filières' },
+  { valeur: 'filieres', libelle: 'Ses ventes' },
+  { valeur: 'achats', libelle: 'Ses achats' },
   { valeur: 'contacts', libelle: `Contacts (${(fiche.value?.acteurs.length ?? 0)})` },
   { valeur: 'annonces', libelle: `Annonces (${fiche.value?.nb_annonces ?? 0})` },
 ])
+
+// ─── Achats : les 8 premiers, le reste sur demande ───────────────────────────
+const NB_ACHATS_VISIBLES = 8
+const tousLesAchats = ref(false)
+const achatsVisibles = computed(() => {
+  const liste = fiche.value?.importations ?? []
+  return tousLesAchats.value ? liste : liste.slice(0, NB_ACHATS_VISIBLES)
+})
+/** Part de chaque achat dans le premier : une barre lisible sans axe. */
+const largeurAchat = (musd: number) => {
+  const max = fiche.value?.importations[0]?.valeur_musd ?? 0
+  return max > 0 ? `${Math.max(2, Math.round((100 * musd) / max))}%` : '0%'
+}
 
 // ─── Annonces du pays (chargées à l'ouverture de l'onglet) ──────────────────
 const { listerAnnonces } = useMarcheAfricain()
@@ -157,7 +171,7 @@ const sInscrire = () => {
       <div class="flex flex-col gap-6">
         <AfricansOnglets v-model="onglet" :onglets="onglets" />
 
-        <section v-if="onglet === 'filieres'" role="tabpanel" aria-label="Ce qu’il vend" class="flex flex-col gap-4">
+        <section v-if="onglet === 'filieres'" role="tabpanel" aria-label="Ses ventes" class="flex flex-col gap-4">
           <ol v-if="fiche.filieres.length" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <li
               v-for="f in fiche.filieres"
@@ -169,9 +183,8 @@ const sInscrire = () => {
               </span>
               <div class="min-w-0">
                 <NuxtLink
-                  :to="{ path: '/marche-africain', query: { filiere: f.slug } }"
+                  :to="`/marche-africain/filieres/${f.slug}`"
                   class="text-[16px]/[1.3] font-semibold text-af-encre hover:text-af-chocolat hover:underline"
-                  :title="`Où trouve-t-on : ${f.nom} ?`"
                 >{{ f.nom }}</NuxtLink>
                 <p class="text-[12px]/[1.4] text-af-atone">{{ FAMILLES_FILIERE[f.famille] }}</p>
                 <p v-if="f.precision" class="mt-1 text-[14px]/[1.4] text-af-corps">{{ f.precision }}</p>
@@ -181,8 +194,57 @@ const sInscrire = () => {
           <p v-else class="text-[14px]/[1.5] text-af-corps">Les filières de ce pays n’ont pas encore été renseignées.</p>
           <p class="text-[12px]/[1.4] text-af-atone">
             Principales exportations d’après l’Observatoire de la complexité économique et la CNUCED.
-            Ce que le pays achète aux autres pays d’Afrique viendra ensuite.
           </p>
+        </section>
+
+        <section v-else-if="onglet === 'achats'" role="tabpanel" aria-label="Ses achats" class="flex flex-col gap-4">
+          <p class="text-[14px]/[1.5] text-af-corps">
+            Ce que ce pays achète aux autres pays d’Afrique, et à qui. Un vendeur y voit où
+            il a déjà des concurrents africains, et où il peut prendre leur place.
+          </p>
+          <ol v-if="fiche.importations.length" class="flex flex-col gap-2">
+            <li
+              v-for="a in achatsVisibles"
+              :key="a.filiere.id"
+              class="flex flex-col gap-2 rounded border border-af-bordure bg-af-surface p-4"
+            >
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span class="text-[13px]/[1] font-semibold tabular-nums text-af-atone">{{ a.rang }}</span>
+                <NuxtLink
+                  :to="`/marche-africain/filieres/${a.filiere.slug}`"
+                  class="text-[16px]/[1.3] font-semibold text-af-encre hover:text-af-chocolat hover:underline"
+                >{{ a.filiere.nom }}</NuxtLink>
+                <span class="ms-auto text-[14px]/[1.3] font-semibold tabular-nums text-af-chocolat">
+                  {{ formaterMusd(a.valeur_musd) }} par an
+                </span>
+              </div>
+              <div class="h-1.5 rounded-full bg-af-fond" aria-hidden="true">
+                <div class="h-full rounded-full bg-af-chocolat" :style="{ width: largeurAchat(a.valeur_musd) }" />
+              </div>
+              <p v-if="a.fournisseurs.length" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]/[1.4] text-af-corps">
+                <span class="text-af-atone">Surtout de</span>
+                <NuxtLink
+                  v-for="f in a.fournisseurs"
+                  :key="f.code_iso2"
+                  :to="`/marche-africain/zlecaf/${f.code_iso2.toLowerCase()}`"
+                  class="flex items-center gap-1.5 hover:text-af-chocolat hover:underline"
+                >
+                  <img :src="`https://flagcdn.com/w20/${f.code_iso2.toLowerCase()}.png`" alt="" class="h-3 w-[18px] rounded-sm object-cover" loading="lazy" />
+                  {{ f.nom }} <span class="tabular-nums text-af-atone">{{ f.part }} %</span>
+                </NuxtLink>
+              </p>
+            </li>
+          </ol>
+          <p v-else class="text-[14px]/[1.5] text-af-corps">Aucun achat africain relevé pour ce pays.</p>
+          <button
+            v-if="fiche.importations.length > NB_ACHATS_VISIBLES"
+            type="button"
+            class="self-start text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline"
+            @click="tousLesAchats = !tousLesAchats"
+          >
+            {{ tousLesAchats ? 'Ne montrer que les premiers' : `Voir les ${fiche.importations.length - NB_ACHATS_VISIBLES} autres achats` }}
+          </button>
+          <p class="text-[12px]/[1.4] text-af-atone">{{ SOURCE_IMPORTATIONS }}</p>
         </section>
 
         <section v-else-if="onglet === 'contacts'" role="tabpanel" aria-label="Qui contacter" class="flex flex-col gap-6">

@@ -33,6 +33,9 @@ pub struct FiliereResponse {
     pub famille: String,
     /// Nombre de pays où la filière est posée
     pub nb_pays: i64,
+    /// Nombre de pays qui l'achètent au reste de l'Afrique (migration 64)
+    pub nb_importateurs: i64,
+    pub icone: Option<String>,
 }
 
 #[derive(Debug, Serialize, FromRow)]
@@ -225,6 +228,100 @@ pub struct PaysZlecafResponse {
     pub acteurs: Vec<ActeurResponse>,
     /// Transporteurs, transitaires et vendeurs qui opèrent dans toute l'Afrique
     pub acteurs_continentaux: Vec<ActeurResponse>,
+    /// Ce que le pays achète au reste de l'Afrique (migration 64)
+    pub importations: Vec<ImportationResponse>,
+}
+
+// ── Importations africaines (migration 64) ───────────────────────────────────
+
+/// Lit une importation ; `ip` = marketplace.importation_pays, `f` = filiere,
+/// `p` = le pays importateur. Les fournisseurs sont résolus de l'ISO3 au nom.
+pub const IMPORTATION_COLONNES: &str = "
+    f.id AS filiere_id, f.slug, f.nom, f.famille, ip.rang,
+    ip.valeur_musd::float8 AS valeur_musd, ip.periode,
+    p.id AS pays_id, p.nom AS pays_nom, upper(p.code_iso2) AS pays_iso2,
+    COALESCE((
+        SELECT json_agg(json_build_object('code_iso2', upper(fp.code_iso2), 'nom', fp.nom,
+                                          'part', (e->>'part')::int) ORDER BY o)
+        FROM jsonb_array_elements(ip.fournisseurs) WITH ORDINALITY AS x(e, o)
+        JOIN shared.pays fp ON fp.code_iso3 = e->>'iso3'
+    ), '[]'::json)::text AS fournisseurs_json";
+
+#[derive(Debug, FromRow)]
+pub struct ImportationRow {
+    pub filiere_id: Uuid,
+    pub slug: String,
+    pub nom: String,
+    pub famille: String,
+    pub rang: i16,
+    pub valeur_musd: f64,
+    pub periode: String,
+    pub pays_id: Uuid,
+    pub pays_nom: String,
+    pub pays_iso2: String,
+    pub fournisseurs_json: String,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct Fournisseur {
+    pub code_iso2: String,
+    pub nom: String,
+    /// Part de la valeur importée, en %
+    pub part: i32,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ImportationResponse {
+    pub filiere: FiliereRef,
+    pub famille: String,
+    pub rang: i16,
+    /// Millions de dollars par an, moyenne de la période
+    pub valeur_musd: f64,
+    pub periode: String,
+    /// Le pays importateur
+    pub pays: PaysRef,
+    pub fournisseurs: Vec<Fournisseur>,
+}
+
+impl ImportationRow {
+    pub fn vers_reponse(self) -> ImportationResponse {
+        ImportationResponse {
+            filiere: FiliereRef { id: self.filiere_id, slug: self.slug, nom: self.nom },
+            famille: self.famille,
+            rang: self.rang,
+            valeur_musd: self.valeur_musd,
+            periode: self.periode,
+            pays: PaysRef { id: self.pays_id, nom: self.pays_nom, code_iso2: self.pays_iso2 },
+            fournisseurs: serde_json::from_str(&self.fournisseurs_json).unwrap_or_default(),
+        }
+    }
+}
+
+/// Un pays qui produit ou exporte une filière.
+#[derive(Debug, Serialize, FromRow)]
+pub struct ProducteurRow {
+    pub id: Uuid,
+    pub nom: String,
+    pub code_iso2: String,
+    pub rang: i16,
+    pub precision: Option<String>,
+}
+
+/// Page d'une filière : qui la produit, qui l'achète, qui la travaille.
+#[derive(Debug, Serialize)]
+pub struct FiliereDetailResponse {
+    pub id: Uuid,
+    pub slug: String,
+    pub nom: String,
+    pub famille: String,
+    pub icone: Option<String>,
+    pub description: Option<String>,
+    pub producteurs: Vec<ProducteurRow>,
+    pub importateurs: Vec<ImportationResponse>,
+    pub acteurs: Vec<ActeurResponse>,
+    /// Annonces publiées rattachées à la filière : offres, puis demandes
+    pub nb_offres: i64,
+    pub nb_demandes: i64,
 }
 
 #[derive(Debug, Deserialize)]

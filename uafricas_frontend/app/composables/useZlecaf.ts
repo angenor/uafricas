@@ -76,6 +76,9 @@ export interface FiliereAPI {
   nom: string
   famille: string
   nb_pays: number
+  /** Pays qui l'achètent au reste de l'Afrique (migration 64). */
+  nb_importateurs: number
+  icone: string | null
 }
 
 export interface FilierePaysAPI {
@@ -142,6 +145,62 @@ export interface PaysZlecafAPI {
   filieres: FilierePaysAPI[]
   acteurs: ActeurAPI[]
   acteurs_continentaux: ActeurAPI[]
+  /** Ce que le pays achète au reste de l'Afrique, classé (tout, pas seulement les premières). */
+  importations: ImportationAPI[]
+}
+
+export interface FournisseurAPI {
+  code_iso2: string
+  nom: string
+  /** Part de la valeur importée, en %. */
+  part: number
+}
+
+/** Une filière achetée par un pays au reste de l'Afrique (BACI, CEPII). */
+export interface ImportationAPI {
+  filiere: { id: string, slug: string, nom: string }
+  famille: string
+  rang: number
+  /** Millions de dollars par an, moyenne de la période. */
+  valeur_musd: number
+  periode: string
+  /** Le pays acheteur. */
+  pays: PaysRefAPI
+  fournisseurs: FournisseurAPI[]
+}
+
+export interface ProducteurAPI {
+  id: string
+  nom: string
+  code_iso2: string
+  rang: number
+  precision: string | null
+}
+
+export interface FiliereDetailAPI {
+  id: string
+  slug: string
+  nom: string
+  famille: string
+  icone: string | null
+  description: string | null
+  producteurs: ProducteurAPI[]
+  /** Pays qui l'achètent, du plus gros au plus petit. */
+  importateurs: ImportationAPI[]
+  acteurs: ActeurAPI[]
+  nb_offres: number
+  nb_demandes: number
+}
+
+/** Source des importations, citée sous chaque tableau. */
+export const SOURCE_IMPORTATIONS =
+  'Importations venues d’autres pays d’Afrique, moyenne annuelle 2022-2024, d’après la base BACI du CEPII (via l’OEC).'
+
+/** « 2,3 Md$ », « 290 M$ », « 0,4 M$ » : un ordre de grandeur, pas une comptabilité. */
+export const formaterMusd = (musd: number): string => {
+  if (musd >= 1000) return `${(musd / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} Md$`
+  if (musd >= 10) return `${Math.round(musd).toLocaleString('fr-FR')} M$`
+  return `${musd.toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M$`
 }
 
 export interface ActeurSaisie {
@@ -209,6 +268,7 @@ export const useZlecaf = () => {
   return {
     listerFilieres: () => appel<FiliereAPI[]>('/zlecaf/filieres'),
     carte: (filiere?: string) => appel<PaysCarteAPI[]>('/zlecaf/carte', { query: filiere ? { filiere } : {} }),
+    obtenirFiliere: (slug: string) => appel<FiliereDetailAPI>(`/zlecaf/filieres/${encodeURIComponent(slug)}`),
     obtenirPays: (iso2: string) => appel<PaysZlecafAPI>(`/zlecaf/pays/${encodeURIComponent(iso2)}`),
     listerActeurs: (f: FiltresActeurs) => appel<ActeurListeAPI>('/zlecaf/acteurs', { query: nettoyer(f) }),
     obtenirActeur: (id: string) => appel<ActeurAPI>(`/zlecaf/acteurs/${id}`),

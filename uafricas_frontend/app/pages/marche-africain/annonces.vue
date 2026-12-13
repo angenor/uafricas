@@ -180,6 +180,11 @@ onMounted(async () => {
   const [p, f] = await Promise.all([carte(), listerFilieres()])
   paysCarte.value = p ?? []
   filieres.value = f ?? []
+  // Venu du guichet ou d'une page filière avec `?publier=1` : le formulaire s'ouvre d'emblée.
+  if (route.query.publier === '1') {
+    navigateTo({ query: { ...route.query, publier: undefined } }, { replace: true })
+    handlePublish()
+  }
 })
 
 // ─── Pagination ───────────────────────────────────────────────────────────

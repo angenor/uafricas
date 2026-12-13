@@ -66,7 +66,9 @@ const chargerActeurs = async () => {
 }
 
 onMounted(async () => {
-  filieres.value = (await listerFilieres()) ?? []
+  // La carte ne montre que ce que des pays produisent : les filières seulement
+  // achetées (céréales, médicaments…) vivent sur leurs pages et au guichet.
+  filieres.value = ((await listerFilieres()) ?? []).filter(f => f.nb_pays > 0)
   await Promise.all([chargerCarte(), chargerActeurs()])
 })
 
@@ -177,6 +179,11 @@ const onEnregistre = () => {
     </template>
 
     <div class="flex flex-col gap-10">
+      <section class="flex flex-col gap-3" aria-labelledby="titre-guichet">
+        <h2 id="titre-guichet" class="text-[22px]/[1.3] text-af-encre">Commercer d’un pays à l’autre</h2>
+        <MarchePhraseGuichet compact />
+      </section>
+
       <section class="flex flex-col gap-4" aria-labelledby="titre-carte">
         <div>
           <h2 id="titre-carte" class="text-[22px]/[1.3] text-af-encre">La carte des filières</h2>
@@ -261,7 +268,13 @@ const onEnregistre = () => {
         </figure>
 
         <div v-if="filiereChoisie" class="flex flex-col gap-3">
-          <h3 class="text-[16px]/[1.3] text-af-encre">{{ filiereChoisie.nom }} : où la trouver</h3>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-[16px]/[1.3] text-af-encre">{{ filiereChoisie.nom }} : où la trouver</h3>
+            <NuxtLink
+              :to="`/marche-africain/filieres/${filiereChoisie.slug}`"
+              class="text-[14px]/[1.4] font-semibold text-af-chocolat hover:underline"
+            >Qui l’achète, qui la travaille</NuxtLink>
+          </div>
           <ul v-if="paysAvecFiliere.length" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             <li v-for="p in paysAvecFiliere" :key="p.id">
               <NuxtLink
@@ -357,6 +370,13 @@ const onEnregistre = () => {
           marché unique : moins de droits de douane entre eux, des règles communes. Encore faut-il
           savoir qui produit quoi, qui contrôle et qui transporte : c’est l’objet de cet annuaire.
         </p>
+      </AfricansPanneau>
+
+      <AfricansPanneau titre="Par produit" icone="fa-solid fa-layer-group">
+        <p class="mb-3 text-[14px]/[1.5] text-af-corps">Pour chaque produit, qui le produit et qui l’achète en Afrique.</p>
+        <AfricansBouton variante="secondaire" icone="fa-solid fa-layer-group" vers="/marche-africain/filieres">
+          Toutes les filières
+        </AfricansBouton>
       </AfricansPanneau>
 
       <AfricansPanneau v-if="userStore.isAuthenticated" titre="Mon espace" icone="fa-solid fa-store">
