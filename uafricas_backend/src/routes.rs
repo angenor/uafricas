@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, partenaires};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, partenaires, fil_contenus};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -937,6 +937,8 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/partenariats/miens", web::get().to(partenaires::mes_partenariats))
             .route("/publicites", web::post().to(partenaires::deposer_publicite))
             .route("/publicites/fil", web::get().to(partenaires::publicites_du_fil))
+            // Contenus illustrés à intercaler dans le fil (sites, plats, personnes, Découvertes).
+            .route("/fil/contenus", web::get().to(fil_contenus::contenus_du_fil))
             .route("/publicites/{id}", web::delete().to(partenaires::retirer_publicite))
             .route("/publicites/{id}/clic", web::post().to(partenaires::noter_clic))
             // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.

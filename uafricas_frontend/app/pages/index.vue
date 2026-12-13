@@ -19,6 +19,8 @@ import type { BrouillonCodimoi } from '~/components/codi-moi/PublierModale.vue'
 import type { CarteJeuAPI } from '~/composables/useJeuFil'
 import { intercalerCartesJeu } from '~/utils/intercalerCartesJeu'
 import { intercalerPublicites } from '~/utils/intercalerPublicites'
+import { intercalerContenus, varierSources } from '~/utils/varierFil'
+import type { ContenuFil } from '~/composables/useFilContenus'
 import { usePartenariat, type PubliciteFil } from '~/composables/usePartenariat'
 
 /**
@@ -213,6 +215,13 @@ const cartesJeu = ref<CarteJeuAPI[]>([])
  */
 const { publicitesDuFil } = usePartenariat()
 const publicites = ref<PubliciteFil[]>([])
+
+/**
+ * Contenus « à découvrir » (site, plat, personnalité, Découverte), tirés au
+ * hasard par le serveur pour que le fil ne soit pas une suite de proverbes.
+ */
+const { chargerContenusFil } = useFilContenus()
+const contenusFil = ref<ContenuFil[]>([])
 const { listerPartagesFiches, listerPartagesElements } = useOpportuniteAfrique()
 const { listerPartagesProfils } = useMembres()
 const { listerPartagesVideos } = useVidafrica()
@@ -416,8 +425,9 @@ function engagementDe(pub: Publication): number {
 }
 
 const publicationsAffichees = computed<Publication[]>(() => {
-  if (ongletActif.value === 'pour-vous') return publicationsFiltrees.value
-  return [...publicationsFiltrees.value].sort((a, b) => engagementDe(b) - engagementDe(a))
+  // Jamais plus de deux publications de la même source à la suite.
+  if (ongletActif.value === 'pour-vous') return varierSources(publicationsFiltrees.value)
+  return varierSources([...publicationsFiltrees.value].sort((a, b) => engagementDe(b) - engagementDe(a)))
 })
 
 /**
@@ -431,7 +441,7 @@ const filAffiche = computed(() => {
   }
   const avecJeu = activeFilter.value === 'tous' && !recherche.value && !paysSelectionne.value
   const fil = intercalerCartesJeu(publicationsAffichees.value, avecJeu ? cartesJeu.value : [])
-  return intercalerPublicites(fil, avecJeu ? publicites.value : [])
+  return intercalerContenus(intercalerPublicites(fil, avecJeu ? publicites.value : []), avecJeu ? contenusFil.value : [])
 })
 
 /**
@@ -562,6 +572,7 @@ const chargerTout = async () => {
   // En parallèle du reste, sans jamais bloquer ni casser le fil.
   chargerCartesJeu().then((c) => { cartesJeu.value = c }).catch(() => { cartesJeu.value = [] })
   publicitesDuFil().then((p) => { publicites.value = p ?? [] }).catch(() => { publicites.value = [] })
+  chargerContenusFil().then((c) => { contenusFil.value = c })
 
   const [resCodimoi, resGouv, resPartages, resPartagesElements, resPartagesProfils, resPartagesContrib, resPartagesVideos, resPartagesMedias, resSalles, resAvis, resAnnonces, resSabbatiques, resExperts] = await Promise.allSettled([
     listerPosts({ page: 1, par_page: 30 }),
@@ -1155,9 +1166,11 @@ onMounted(async () => {
       </div>
 
       <div v-else-if="filAffiche.length" class="flex flex-col gap-6">
-        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.valeur.key">
+        <template v-for="element in filAffiche" :key="element.genre === 'jeu' ? `jeu-${element.valeur.id}` : element.genre === 'publicite' ? `pub-${element.valeur.id}` : element.genre === 'contenu' ? `contenu-${element.valeur.id}` : element.valeur.key">
+          <!-- Contenu « à découvrir » : site, plat, personnalité, Découverte. -->
+          <PublicationsCarteDecouvrir v-if="element.genre === 'contenu'" :contenu="element.valeur" />
           <!-- Annonce d'un partenaire (migration 57). -->
-          <PartenairesCartePublicite v-if="element.genre === 'publicite'" :publicite="element.valeur" />
+          <PartenairesCartePublicite v-else-if="element.genre === 'publicite'" :publicite="element.valeur" />
           <!-- Cartes de jeu (feature 016). -->
           <template v-else-if="element.genre === 'jeu'">
             <JeuFilCarteBatailleFil v-if="element.valeur.type === 'bataille'" :carte="element.valeur" />
