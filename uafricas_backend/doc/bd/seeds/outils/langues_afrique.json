@@ -1,0 +1,422 @@
+{
+  "critere": "« requis » : pays d'Afrique où la langue a un statut légal (langue officielle, co-officielle, langue de travail inscrite dans la constitution, ou langue nationale reconnue par la constitution, une loi ou la politique linguistique de l'État) ; « toleres » : pays sans statut légal pour cette langue, mais où une source de référence relève une communauté importante de locuteurs ou un usage véhiculaire majeur. Un pays toléré n'est jamais compté faux ; un pays requis oublié l'est.",
+  "langues": [
+    {
+      "slug": "swahili",
+      "nom": "le swahili",
+      "autres_noms": ["kiswahili"],
+      "requis": ["tz", "ke", "ug", "rw", "cd"],
+      "toleres": ["bi", "mz", "km", "ss"],
+      "explication": "Le swahili est langue nationale de la Tanzanie, officielle au Kenya, en Ouganda et au Rwanda, et l'une des quatre langues nationales de la RD Congo. Il sert aussi de langue d'échange au Burundi et dans le nord du Mozambique. C'est une langue bantoue qui a emprunté une part de son vocabulaire à l'arabe, au fil de siècles de commerce sur la côte de l'océan Indien.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Swahili_language",
+        "https://fr.wikipedia.org/wiki/Swahili",
+        "https://www.constituteproject.org/constitution/Kenya_2010",
+        "https://axl.cefan.ulaval.ca/afrique/ouganda.htm",
+        "https://axl.cefan.ulaval.ca/afrique/rwanda.htm",
+        "https://axl.cefan.ulaval.ca/afrique/czaire.htm"
+      ],
+      "notes": "Ouganda : seconde langue officielle depuis l'amendement constitutionnel de 2005. Rwanda : langue officielle par la loi de 2017. Burundi : non officiel (kirundi, français, anglais), mais véhiculaire à Bujumbura, d'où la tolérance. Comores : le comorien (shikomori) est une langue sabaki apparentée, parfois présentée comme un swahili ; toléré pour ne pas pénaliser ce rapprochement. Soudan du Sud : introduction annoncée dans l'enseignement, sans texte de loi, toléré."
+    },
+    {
+      "slug": "haoussa",
+      "nom": "le haoussa",
+      "autres_noms": ["hausa", "hawsa"],
+      "requis": ["ng", "ne"],
+      "toleres": ["gh", "cm", "td", "sd", "bj"],
+      "explication": "Le haoussa est la langue nationale du Niger depuis la Charte de la refondation de 2025, et l'une des trois grandes langues nommées par la constitution du Nigeria. C'est une langue de commerce dans tout le Sahel : on l'entend dans les quartiers zongo du Ghana, au nord du Cameroun et au Tchad. Il appartient à la famille tchadique, elle-même rattachée aux langues afro-asiatiques.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hausa_language",
+        "https://fr.wikipedia.org/wiki/Haoussa_(langue)",
+        "https://fr.allafrica.com/stories/202504080079.html",
+        "https://www.constituteproject.org/constitution/Nigeria_2011"
+      ],
+      "notes": "Nigeria : l'article 55 de la constitution de 1999 autorise le haoussa, l'igbo et le yoruba à l'Assemblée nationale ; ce n'est pas une officialité au sens plein, mais c'est un statut constitutionnel. Niger : article 12 de la Charte de la refondation (décret 2025-160 du 26 mars 2025). Ghana : le haoussa n'est pas parmi les langues soutenues par l'État, toléré pour son rôle véhiculaire dans le nord et les zongo."
+    },
+    {
+      "slug": "peul",
+      "nom": "le peul",
+      "autres_noms": ["fulfulde", "pulaar", "pular", "fula", "fulani"],
+      "requis": ["sn", "ml", "ne", "bf", "mr", "gn"],
+      "toleres": ["ng", "cm", "gm", "gw", "td", "bj", "sl", "cf", "sd", "tg"],
+      "explication": "Le peul est langue nationale au Sénégal (pulaar) et en Mauritanie, langue officielle au Mali depuis la constitution de 2023, et reconnu au Burkina Faso, au Niger et en Guinée (pular). C'est la langue d'Afrique de l'Ouest qui couvre le plus grand nombre de pays, du Sénégal au Soudan, portée par l'histoire pastorale et les grands États peuls comme le califat de Sokoto ou le Fouta-Djalon.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Fula_language",
+        "https://fr.wikipedia.org/wiki/Peul_(langue)",
+        "https://axl.cefan.ulaval.ca/afrique/mali-const-2023.htm",
+        "https://axl.cefan.ulaval.ca/afrique/burkina.htm",
+        "https://axl.cefan.ulaval.ca/afrique/mauritanie.htm",
+        "https://glottolog.org/resource/languoid/id/fula1264"
+      ],
+      "notes": "Niger : depuis la Charte de 2025, seul le haoussa est « langue nationale » ; le fulfulde y figure parmi les langues parlées du Niger nommées par le même article 12 (auparavant langue nationale par la loi 2001-037). Gardé requis, à rediscuter. Guinée : la constitution de 2025 fait des langues nationales des langues officielles sans les nommer ; le pular figure dans la liste historique des langues nationales guinéennes. Burkina : fulfuldé, mooré et dioula sont les trois langues nationales de référence, sans liste dans une loi. Nigeria et Cameroun : grandes communautés (le fulfulde est véhiculaire dans le nord du Cameroun) mais aucun statut légal, d'où la tolérance."
+    },
+    {
+      "slug": "mandingue",
+      "nom": "le mandingue",
+      "autres_noms": ["bambara", "bamanankan", "dioula", "jula", "malinké", "maninka", "mandinka"],
+      "requis": ["ml", "bf", "sn", "gn"],
+      "toleres": ["ci", "gm", "gw", "sl", "lr"],
+      "explication": "Le mandingue rassemble des parlers très proches : le bambara et le malinké, langues officielles du Mali, le dioula, langue nationale du Burkina Faso, le mandinka au Sénégal et le maninka en Guinée. Le dioula est aussi la grande langue de commerce de la Côte d'Ivoire, et le mandinka la langue la plus parlée de Gambie. Ces parlers descendent de la langue de l'empire du Mali.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Manding_languages",
+        "https://fr.wikipedia.org/wiki/Langues_mandingues",
+        "https://axl.cefan.ulaval.ca/afrique/mali-const-2023.htm",
+        "https://axl.cefan.ulaval.ca/afrique/senegal.htm",
+        "https://glottolog.org/resource/languoid/id/mand1436"
+      ],
+      "notes": "Formes nommées par la loi : bamanankan, maninkakan (et khassonké) au Mali, dioula au Burkina Faso, mandinka (malinké) au Sénégal, maninka en Guinée. Guinée : même réserve que pour le peul (langues nationales officielles sans liste dans la constitution de 2025). Côte d'Ivoire : dioula véhiculaire majeur, aucun statut légal. Gambie : aucune langue nationale nommée par la loi, mandinka toléré malgré son poids."
+    },
+    {
+      "slug": "wolof",
+      "nom": "le wolof",
+      "autres_noms": ["ouolof", "wollof"],
+      "requis": ["sn", "mr"],
+      "toleres": ["gm"],
+      "explication": "Le wolof est langue nationale du Sénégal, où il sert de langue commune bien au-delà du peuple wolof, et langue nationale de la Mauritanie, aux côtés du pulaar et du soninké. On le parle aussi largement en Gambie, surtout à Banjul. Les radios, la musique mbalax et la ville de Dakar ont fait de lui la langue de rue du Sénégal.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wolof_language",
+        "https://fr.wikipedia.org/wiki/Wolof",
+        "https://axl.cefan.ulaval.ca/afrique/senegal.htm",
+        "https://axl.cefan.ulaval.ca/afrique/mauritanie.htm"
+      ],
+      "notes": "Mauritanie : article 6 de la constitution (arabe officiel ; pulaar, soninké et wolof langues nationales). Gambie : aucune langue nationale par la loi, toléré."
+    },
+    {
+      "slug": "lingala",
+      "nom": "le lingala",
+      "autres_noms": ["ngala"],
+      "requis": ["cd", "cg"],
+      "toleres": [],
+      "explication": "Le lingala est l'une des quatre langues nationales de la RD Congo et l'une des deux langues nationales du Congo-Brazzaville. Langue de Kinshasa, de Brazzaville et de l'armée, il s'est répandu dans toute l'Afrique centrale grâce à la rumba congolaise.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lingala",
+        "https://fr.wikipedia.org/wiki/Lingala",
+        "https://axl.cefan.ulaval.ca/afrique/czaire.htm",
+        "https://axl.cefan.ulaval.ca/afrique/congo.htm"
+      ],
+      "notes": "RD Congo : article 1 de la constitution de 2006 (kikongo, lingala, swahili, tshiluba). Congo : constitution de 2015 (lingala et kituba). Des communautés existent en Angola et en Centrafrique, trop faibles d'après les sources pour être tolérées."
+    },
+    {
+      "slug": "kikongo",
+      "nom": "le kikongo",
+      "autres_noms": ["kongo", "kituba", "munukutuba", "kikongo ya leta"],
+      "requis": ["cd", "cg"],
+      "toleres": ["ao"],
+      "explication": "Le kikongo, sous la forme véhiculaire appelée kituba (kikongo ya leta), est langue nationale de la RD Congo et du Congo-Brazzaville. Le kikongo proprement dit est aussi parlé dans le nord de l'Angola, berceau de l'ancien royaume Kongo.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kongo_language",
+        "https://en.wikipedia.org/wiki/Kituba_language",
+        "https://axl.cefan.ulaval.ca/afrique/czaire.htm",
+        "https://axl.cefan.ulaval.ca/afrique/angola.htm"
+      ],
+      "notes": "La langue nommée par les constitutions est le kituba (Congo) ou le « kikongo » entendu comme kikongo ya leta (RD Congo) : un créole véhiculaire, distinct du kikongo des villages. Les deux sont réunis ici, comme le demande l'énoncé. Angola : le kikongo est l'une des langues nationales retenues par l'Institut des langues nationales, mais la constitution de 2010 ne nomme aucune langue nationale ; toléré plutôt que requis."
+    },
+    {
+      "slug": "sango",
+      "nom": "le sango",
+      "autres_noms": ["sangho"],
+      "requis": ["cf"],
+      "toleres": [],
+      "explication": "Le sango est langue officielle de la Centrafrique, à égalité avec le français. C'est un cas rare en Afrique : presque toute la population le parle, ce qui en fait une vraie langue commune du pays.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sango_language",
+        "https://fr.wikipedia.org/wiki/Sango",
+        "https://axl.cefan.ulaval.ca/afrique/centrafrique.htm"
+      ],
+      "notes": "Parlé aussi le long de l'Oubangui en RD Congo et dans le sud du Tchad, par des communautés trop faibles pour être tolérées d'après les sources."
+    },
+    {
+      "slug": "soninke",
+      "nom": "le soninké",
+      "autres_noms": ["sarakolé", "serahule", "maraka"],
+      "requis": ["ml", "sn", "mr"],
+      "toleres": ["gm"],
+      "explication": "Le soninké est langue officielle au Mali et langue nationale au Sénégal et en Mauritanie, dans la vallée du fleuve Sénégal. C'est la langue des héritiers de l'empire du Ghana (Wagadou), et l'une des plus présentes dans la diaspora ouest-africaine en France.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Soninke_language",
+        "https://fr.wikipedia.org/wiki/Sonink%C3%A9_(langue)",
+        "https://axl.cefan.ulaval.ca/afrique/mauritanie.htm",
+        "https://axl.cefan.ulaval.ca/afrique/senegal.htm"
+      ],
+      "notes": "Gambie (serahule) : communauté notable sans statut légal, tolérée."
+    },
+    {
+      "slug": "tamasheq",
+      "nom": "le tamasheq",
+      "autres_noms": ["touareg", "tamajaq", "tamahaq", "tamashek"],
+      "requis": ["ml", "ne"],
+      "toleres": ["dz", "ly", "bf"],
+      "explication": "Le tamasheq, langue des Touaregs, est langue officielle au Mali depuis 2023 et reconnu au Niger sous le nom de tamajaq. Il est aussi parlé dans le sud de l'Algérie et de la Libye et au nord du Burkina Faso. Il s'écrit traditionnellement en tifinagh, un alphabet berbère.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tuareg_languages",
+        "https://fr.wikipedia.org/wiki/Touareg_(langue)",
+        "https://axl.cefan.ulaval.ca/afrique/mali-const-2023.htm",
+        "https://axl.cefan.ulaval.ca/afrique/niger.htm"
+      ],
+      "notes": "C'est une langue amazighe (berbère) : en Algérie, le statut officiel du tamazight couvre en principe le tamahaq, mais la loi ne le nomme pas, d'où la tolérance. Niger : même réserve que pour le peul (charte de 2025). Burkina : communauté touarègue au nord, sans texte qui nomme la langue."
+    },
+    {
+      "slug": "kanouri",
+      "nom": "le kanouri",
+      "autres_noms": ["kanuri", "beriberi", "kanembou"],
+      "requis": ["ne"],
+      "toleres": ["ng", "td", "cm"],
+      "explication": "Le kanouri est reconnu au Niger, dans la région de Diffa. Son principal foyer est pourtant le nord-est du Nigeria, autour de Maiduguri, où il n'a pas de statut légal. C'était la langue de l'empire du Kanem-Bornou, qui a dominé le lac Tchad pendant près d'un millénaire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kanuri_language",
+        "https://fr.wikipedia.org/wiki/Kanouri",
+        "https://glottolog.org/resource/languoid/id/kanu1279",
+        "https://axl.cefan.ulaval.ca/afrique/niger.htm"
+      ],
+      "notes": "Niger : nommé parmi les langues parlées du Niger par l'article 12 de la Charte de 2025 (auparavant langue nationale par la loi 2001-037). Tchad : le kanembou, très proche, compte une communauté notable. Le Nigeria n'est que toléré malgré son poids : sa constitution ne nomme que le haoussa, l'igbo et le yoruba."
+    },
+    {
+      "slug": "somali",
+      "nom": "le somali",
+      "autres_noms": ["af-soomaali"],
+      "requis": ["so", "et", "dj"],
+      "toleres": ["ke"],
+      "explication": "Le somali est langue officielle de la Somalie, langue nationale de Djibouti et, depuis 2020, l'une des langues de travail de l'État fédéral éthiopien. On le parle aussi dans le nord-est du Kenya. Il ne s'écrit officiellement en alphabet latin que depuis 1972.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Somali_language",
+        "https://fr.wikipedia.org/wiki/Somali",
+        "https://en.wikipedia.org/wiki/Languages_of_Djibouti",
+        "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+      ],
+      "notes": "Djibouti : arabe et français officiels, afar et somali langues nationales (loi d'orientation du système éducatif, article 5). Éthiopie : langue de travail fédérale depuis 2020 et langue de la région Somali. Kenya : forte communauté dans l'ancienne province du Nord-Est, sans statut."
+    },
+    {
+      "slug": "afar",
+      "nom": "l'afar",
+      "autres_noms": ["qafar", "danakil"],
+      "requis": ["et", "dj", "er"],
+      "toleres": [],
+      "explication": "L'afar est l'une des langues de travail fédérales de l'Éthiopie depuis 2020, langue nationale de Djibouti et l'une des langues des neuf nationalités reconnues en Érythrée. Son territoire, le triangle Afar, est l'une des régions les plus chaudes du globe, là où fut découvert le squelette de Lucy.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Afar_language",
+        "https://fr.wikipedia.org/wiki/Afar_(langue)",
+        "https://en.wikipedia.org/wiki/Languages_of_Djibouti",
+        "https://en.wikipedia.org/wiki/Languages_of_Eritrea"
+      ],
+      "notes": "Érythrée : aucune langue officielle ; la constitution de 1997 (ratifiée mais jamais appliquée) garantit l'égalité de toutes les langues érythréennes, et l'afar est une des neuf langues de nationalité employées à l'école primaire. Requis parce que l'Érythrée fait partie de l'aire afar, mais c'est un choix discutable."
+    },
+    {
+      "slug": "tigrinya",
+      "nom": "le tigrinya",
+      "autres_noms": ["tigrigna", "tigrinia"],
+      "requis": ["er", "et"],
+      "toleres": [],
+      "explication": "Le tigrinya est la principale langue de travail de l'Érythrée et l'une des langues de travail fédérales de l'Éthiopie depuis 2020, langue de la région du Tigré. Il s'écrit avec l'alphasyllabaire guèze, comme l'amharique.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tigrinya_language",
+        "https://fr.wikipedia.org/wiki/Tigrigna",
+        "https://en.wikipedia.org/wiki/Languages_of_Eritrea",
+        "https://en.wikipedia.org/wiki/Languages_of_Ethiopia"
+      ],
+      "notes": "Érythrée : langue de travail de fait (avec l'arabe et l'anglais), sans texte promulgué la désignant ; requis car c'est la langue majoritaire et celle de l'État. À ne pas confondre avec le tigré, autre langue d'Érythrée."
+    },
+    {
+      "slug": "amazigh",
+      "nom": "l'amazigh",
+      "autres_noms": ["tamazight", "berbère", "kabyle", "chleuh", "rifain", "chaoui"],
+      "requis": ["ma", "dz"],
+      "toleres": ["ly", "ml", "ne", "tn"],
+      "explication": "L'amazigh (tamazight) est langue officielle du Maroc depuis la constitution de 2011 et de l'Algérie depuis la révision constitutionnelle de 2016. On le parle aussi en Libye (Djebel Nefoussa, Zouara) et, sous forme touarègue, au Mali et au Niger. Il s'écrit en tifinagh, en alphabet latin ou en alphabet arabe.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Berber_languages",
+        "https://fr.wikipedia.org/wiki/Langues_berb%C3%A8res",
+        "https://www.constituteproject.org/constitution/Morocco_2011",
+        "https://www.constituteproject.org/constitution/Algeria_2020"
+      ],
+      "notes": "Mali et Niger : le tamasheq, langue berbère, y a un statut (voir l'entrée tamasheq), mais sous un autre nom ; tolérés ici. Libye : aucun statut national. Tunisie : communauté réduite (Djerba, Matmata), en dessous du seuil ; tolérée seulement pour ne pas pénaliser un joueur qui pense à l'aire amazighe historique. L'Égypte (Siwa) et la Mauritanie (zenaga) n'ont que de très petites communautés et ne sont pas tolérées."
+    },
+    {
+      "slug": "sotho",
+      "nom": "le sotho",
+      "autres_noms": ["sesotho", "sotho du Sud"],
+      "requis": ["ls", "za", "zw"],
+      "toleres": [],
+      "explication": "Le sotho (sesotho) est langue officielle du Lesotho avec l'anglais, l'une des douze langues officielles de l'Afrique du Sud et l'une des seize langues officielles du Zimbabwe. Au Lesotho, presque toute la population le parle, chose rare en Afrique.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sotho_language",
+        "https://fr.wikipedia.org/wiki/Sotho_du_Sud",
+        "https://www.constituteproject.org/constitution/Zimbabwe_2013",
+        "https://www.constituteproject.org/constitution/South_Africa_2012"
+      ],
+      "notes": "Zimbabwe : section 6 de la constitution de 2013, qui nomme seize langues officielles dont le sotho, alors que sa communauté y est petite : un joueur l'ignorera souvent, mais le statut est réel. Le sotho du Nord (sepedi) est une autre langue officielle sud-africaine, non comprise ici."
+    },
+    {
+      "slug": "tswana",
+      "nom": "le tswana",
+      "autres_noms": ["setswana"],
+      "requis": ["bw", "za", "zw"],
+      "toleres": ["na"],
+      "explication": "Le tswana (setswana) est la langue nationale du Botswana, qui tire d'ailleurs son nom du peuple tswana. C'est aussi l'une des langues officielles de l'Afrique du Sud, où vivent plus de locuteurs qu'au Botswana, et l'une des seize du Zimbabwe.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tswana_language",
+        "https://fr.wikipedia.org/wiki/Tswana",
+        "https://www.constituteproject.org/constitution/Zimbabwe_2013",
+        "https://axl.cefan.ulaval.ca/afrique/botswana.htm"
+      ],
+      "notes": "Botswana : la constitution ne nomme aucune langue ; le setswana est langue nationale par la politique de l'État. Namibie : langue reconnue dans l'enseignement, sans statut constitutionnel, tolérée."
+    },
+    {
+      "slug": "swati",
+      "nom": "le swati",
+      "autres_noms": ["siswati", "swazi"],
+      "requis": ["sz", "za"],
+      "toleres": [],
+      "explication": "Le swati (siSwati) est langue officielle de l'Eswatini avec l'anglais, et l'une des douze langues officielles de l'Afrique du Sud, parlée surtout dans le Mpumalanga. C'est une langue nguni, proche du zoulou.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Swazi_language",
+        "https://fr.wikipedia.org/wiki/Swati",
+        "https://www.constituteproject.org/constitution/South_Africa_2012"
+      ],
+      "notes": "Une petite communauté existe au Mozambique, trop faible pour être tolérée d'après les sources."
+    },
+    {
+      "slug": "chichewa",
+      "nom": "le chichewa",
+      "autres_noms": ["chewa", "nyanja", "cinyanja"],
+      "requis": ["mw", "zm", "zw"],
+      "toleres": ["mz"],
+      "explication": "Le chichewa est la langue nationale du Malawi. Sous le nom de nyanja, c'est l'une des sept langues régionales officielles de la Zambie, la langue de Lusaka ; le chewa figure aussi parmi les seize langues officielles du Zimbabwe. On le parle encore dans le centre-ouest du Mozambique.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chewa_language",
+        "https://fr.wikipedia.org/wiki/Chichewa",
+        "https://www.constituteproject.org/constitution/Zimbabwe_2013",
+        "https://en.wikipedia.org/wiki/Languages_of_Zambia"
+      ],
+      "notes": "Zambie : les sept langues régionales officielles relèvent de la politique éducative, non de la constitution ; requis quand même vu le rôle du nyanja à Lusaka. Malawi : langue nationale par la politique linguistique depuis 1968. Mozambique : langue nationale reconnue sans être nommée par la constitution, tolérée."
+    },
+    {
+      "slug": "shona",
+      "nom": "le shona",
+      "autres_noms": ["chishona"],
+      "requis": ["zw"],
+      "toleres": ["mz"],
+      "explication": "Le shona est la langue la plus parlée du Zimbabwe, l'une de ses seize langues officielles. Des parlers du même groupe, comme le manyika et le ndau, se parlent aussi au Mozambique voisin. Le nom du Zimbabwe vient du shona : « maisons de pierre ».",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shona_language",
+        "https://fr.wikipedia.org/wiki/Shona_(langue)",
+        "https://www.constituteproject.org/constitution/Zimbabwe_2013"
+      ],
+      "notes": "Le ndau, rattaché au groupe shona, est nommé séparément par la constitution zimbabwéenne. Mozambique toléré pour le manyika et le ndau, sans statut légal."
+    },
+    {
+      "slug": "ewe",
+      "nom": "l'éwé",
+      "autres_noms": ["ewe", "eʋegbe"],
+      "requis": ["tg", "gh"],
+      "toleres": ["bj"],
+      "explication": "L'éwé est l'une des deux langues nationales du Togo, avec le kabiyè, et l'une des langues soutenues par l'État au Ghana, dans la région de la Volta. Le peuple éwé s'étend de part et d'autre de la frontière tracée à l'époque coloniale.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ewe_language",
+        "https://fr.wikipedia.org/wiki/%C3%89w%C3%A9_(langue)",
+        "https://axl.cefan.ulaval.ca/afrique/togo.htm",
+        "https://en.wikipedia.org/wiki/Languages_of_Ghana"
+      ],
+      "notes": "Togo : statut de langue nationale issu de la réforme de l'enseignement de 1975 (ordonnance 75-016), qui ne nomme pas les langues : le statut est établi « en principe » plus que par un texte. Ghana : langue soutenue par l'État (Bureau of Ghana Languages, enseignement), sans texte constitutionnel. Bénin : les langues gbe y sont majoritaires dans le sud (fon, mina), mais l'éwé proprement dit y est minoritaire, toléré."
+    },
+    {
+      "slug": "yoruba",
+      "nom": "le yoruba",
+      "autres_noms": ["yorùbá", "nago"],
+      "requis": ["ng"],
+      "toleres": ["bj", "tg"],
+      "explication": "Le yoruba est l'une des trois grandes langues nommées par la constitution du Nigeria, parlée dans le sud-ouest du pays et à Lagos. On le parle aussi au Bénin (nago) et dans une petite partie du Togo. Sa culture a voyagé jusqu'au Brésil et à Cuba avec la traite atlantique.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yoruba_language",
+        "https://fr.wikipedia.org/wiki/Yoruba_(langue)",
+        "https://www.constituteproject.org/constitution/Nigeria_2011"
+      ],
+      "notes": "Nigeria : article 55 de la constitution de 1999 (haoussa, igbo, yoruba à l'Assemblée nationale). Bénin : la constitution ne nomme aucune langue nationale ; communauté importante dans le sud-est, tolérée. Togo : communauté plus petite, tolérée par prudence."
+    },
+    {
+      "slug": "akan",
+      "nom": "l'akan",
+      "autres_noms": ["twi", "fanti", "asante", "akuapem"],
+      "requis": ["gh"],
+      "toleres": ["ci"],
+      "explication": "L'akan, qui réunit le twi et le fanti, est la langue la plus parlée du Ghana et l'une des langues soutenues par l'État. Des parlers apparentés, comme l'abron, se parlent dans l'est de la Côte d'Ivoire. C'était la langue du royaume ashanti, et les symboles adinkra portent des noms en twi.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Akan_language",
+        "https://fr.wikipedia.org/wiki/Akan_(langue)",
+        "https://en.wikipedia.org/wiki/Languages_of_Ghana"
+      ],
+      "notes": "Ghana : langue soutenue par l'État, sans texte constitutionnel. Côte d'Ivoire : le baoulé et l'agni sont des langues tano proches mais distinctes ; l'abron (bono) est un parler twi. Tolérée."
+    },
+    {
+      "slug": "francais",
+      "nom": "le français",
+      "autres_noms": [],
+      "requis": ["bj", "bf", "bi", "cm", "cf", "km", "cg", "cd", "ci", "dj", "gq", "ga", "gn", "mg", "ml", "ne", "rw", "sn", "sc", "td", "tg"],
+      "toleres": ["dz", "ma", "tn", "mr", "mu"],
+      "explication": "Le français a un statut légal dans 21 pays d'Afrique, ce qui fait du continent le premier espace francophone du monde. Au Mali, au Burkina Faso et au Niger, il n'est plus langue officielle mais « langue de travail » depuis les réformes de 2023 et 2025. Au Maghreb et à Maurice, il n'a pas de statut officiel mais reste très présent.",
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Langue_fran%C3%A7aise_en_Afrique",
+        "https://axl.cefan.ulaval.ca/afrique/mali-const-2023.htm",
+        "https://fr.allafrica.com/stories/202504080079.html",
+        "https://www.rtbf.be/article/le-burkina-revise-sa-constitution-le-francais-relegue-au-rang-de-langue-de-travail-11297268"
+      ],
+      "notes": "Mali (constitution 2023, art. 31), Burkina Faso (révision de décembre 2023, art. 35) et Niger (charte de 2025, art. 12) : français « langue de travail », gardé requis car c'est un statut constitutionnel. Maurice : seul l'anglais est désigné (langue de l'Assemblée, où l'on peut s'adresser au président en français) ; toléré. Algérie, Maroc, Tunisie, Mauritanie : aucun statut, usage très répandu, tolérés comme cas évidents."
+    },
+    {
+      "slug": "anglais",
+      "nom": "l'anglais",
+      "autres_noms": [],
+      "requis": ["bw", "bi", "cm", "sz", "gm", "gh", "ke", "ls", "lr", "mw", "mu", "na", "ng", "rw", "sc", "sl", "za", "ss", "tz", "ug", "zm", "zw"],
+      "toleres": ["sd", "er", "ne", "bf"],
+      "explication": "L'anglais a un statut officiel dans 22 pays d'Afrique, de la Gambie à l'Afrique du Sud, souvent aux côtés de langues africaines comme le swahili ou le tswana. Le Cameroun et le Rwanda l'ont aussi en partage avec le français, le Burundi depuis 2014.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/English_language_in_Africa",
+        "https://en.wikipedia.org/wiki/List_of_territorial_entities_where_English_is_an_official_language",
+        "https://axl.cefan.ulaval.ca/afrique/burundi.htm"
+      ],
+      "notes": "Soudan : officiel avec l'arabe sous la constitution intérimaire de 2005, mais la Charte constitutionnelle de 2019 ne désigne aucune langue ; toléré. Érythrée : langue de travail de fait (enseignement supérieur) sans texte, tolérée. Niger (2025) et Burkina Faso (2023) : l'anglais y est devenu « langue de travail » sur le papier, sans usage réel ; tolérés plutôt que requis pour ne pas piéger le joueur, choix discutable. Tanzanie et Maurice : la constitution ne désigne pas l'anglais comme officiel, mais il est langue de la justice et de l'administration (Maurice : langue de l'Assemblée) ; requis."
+    },
+    {
+      "slug": "portugais",
+      "nom": "le portugais",
+      "autres_noms": [],
+      "requis": ["ao", "cv", "gw", "mz", "st", "gq"],
+      "toleres": [],
+      "explication": "Le portugais est langue officielle dans cinq anciennes colonies portugaises (Angola, Cap-Vert, Guinée-Bissau, Mozambique, Sao Tomé-et-Principe) et en Guinée équatoriale, qui l'a adopté en 2010 pour rejoindre la Communauté des pays de langue portugaise. En Angola, il est devenu la langue maternelle d'une grande partie des citadins.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Portuguese_language_in_Africa",
+        "https://fr.wikipedia.org/wiki/Langue_portugaise_en_Afrique",
+        "https://en.wikipedia.org/wiki/Languages_of_Equatorial_Guinea"
+      ],
+      "notes": "Guinée équatoriale : officiel depuis 2010, usage réel très faible ; requis car c'est le statut qui compte."
+    },
+    {
+      "slug": "arabe",
+      "nom": "l'arabe",
+      "autres_noms": [],
+      "requis": ["dz", "eg", "ly", "ma", "tn", "mr", "sd", "so", "dj", "km", "td", "er", "eh"],
+      "toleres": ["ne", "ml", "ss"],
+      "explication": "L'arabe est langue officielle dans tout le nord du continent, de la Mauritanie à l'Égypte, et jusqu'au Soudan, au Tchad, en Somalie, à Djibouti et aux Comores. Il est aussi langue nationale au Niger et, sous la forme hassanya, au Mali. L'arabe parlé varie beaucoup d'un pays à l'autre : la darija marocaine et l'arabe égyptien sont difficiles à comprendre l'un pour l'autre.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Arabic",
+        "https://fr.wikipedia.org/wiki/Arabe",
+        "https://en.wikipedia.org/wiki/Languages_of_Eritrea",
+        "https://fr.wikipedia.org/wiki/R%C3%A9publique_arabe_sahraouie_d%C3%A9mocratique"
+      ],
+      "notes": "Soudan : officiel par la constitution de 2005 ; la Charte de 2019 n'en dit rien, mais l'arabe reste la langue de l'État : requis. Érythrée : langue de travail de fait avec le tigrinya et l'anglais, sans texte promulgué ; requis, discutable. Sahara occidental : langue officielle de la RASD (hassanya parlée) et langue officielle du Maroc qui administre la plus grande partie du territoire ; requis. Niger : langue nationale par la loi 2001-037, puis « langue parlée du Niger » dans la Charte de 2025 ; toléré, puisque l'entrée ne retient que l'officiel. Mali : le hassanya est langue nationale, donc officielle depuis 2023, toléré pour la même raison. Soudan du Sud : arabe de Juba véhiculaire, sans statut."
+    },
+    {
+      "slug": "espagnol",
+      "nom": "l'espagnol",
+      "autres_noms": ["castillan"],
+      "requis": ["gq"],
+      "toleres": ["eh", "ma"],
+      "explication": "La Guinée équatoriale est le seul pays d'Afrique où l'espagnol est langue officielle, héritage de la colonisation espagnole jusqu'en 1968. Il reste aussi une langue d'usage au Sahara occidental, ancienne colonie espagnole, et dans le nord du Maroc.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Spanish_language_in_Africa",
+        "https://fr.wikipedia.org/wiki/Espagnol_en_Afrique",
+        "https://en.wikipedia.org/wiki/Languages_of_Equatorial_Guinea"
+      ],
+      "notes": "Sahara occidental : l'espagnol est la seconde langue de la RASD, sans être langue officielle dans sa constitution ; toléré. Maroc : présence dans le Rif et à Tétouan, tolérée. Ceuta, Melilla et les Canaries sont espagnoles et ne figurent pas parmi les 55 pays."
+    }
+  ]
+}

@@ -28,7 +28,7 @@ export interface PropositionServieAPI {
 }
 
 /** Les façons de répondre (feature 014). */
-export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires' | 'mot'
+export type TypeReponse = 'choix' | 'carte' | 'ordre' | 'paires' | 'mot' | 'pays_multiples' | 'choix_multiples'
 
 /**
  * L'épreuve AVANT la réponse : aucune clé de ce type ne dit la bonne réponse.
@@ -52,6 +52,8 @@ export interface EpreuveServieAPI {
   nb_lettres?: number
   /** mot : les indices déjà achetés pour cette épreuve. */
   indices?: EtatIndicesAPI
+  /** Plusieurs pays : pays requis ; plusieurs bonnes réponses : bonnes propositions (migration 60). */
+  nb_attendus?: number
 }
 
 /** Une photo d'épreuve « Quatre regards », avant la réponse. */
@@ -91,6 +93,10 @@ export interface ReponseJoueur {
   pays?: string
   /** mot : clés de la réserve, dans l'ordre des cases. */
   lettres?: number[]
+  /** Plusieurs bonnes réponses : les clés cochées (migration 60). */
+  cles?: number[]
+  /** Plusieurs pays : codes ISO2 des pays cochés, en minuscules (migration 60). */
+  pays_multiples?: string[]
 }
 
 /** Une réponse est-elle juste, au vu de la solution ? Sert l'affichage du duel direct. */
@@ -104,6 +110,16 @@ export const reponseJuste = (solution: SolutionAPI, reponse: ReponseJoueur | nul
     // Approché : deux lettres identiques échangées sont jugées justes par le
     // serveur, mais pas ici. Sert seulement l'affichage du duel direct.
     case 'mot': return JSON.stringify(reponse.lettres ?? null) === JSON.stringify(solution.solution)
+    case 'choix_multiples': {
+      const cles = [...(reponse.cles ?? [])].sort()
+      return cles.length > 0 && JSON.stringify(cles) === JSON.stringify([...(solution.solution ?? [])].sort())
+    }
+    case 'pays_multiples': {
+      const coches = reponse.pays_multiples ?? []
+      const requis = (solution.bons_pays ?? []).map(p => p.iso)
+      const permis = new Set([...requis, ...(solution.pays_toleres ?? []).map(p => p.iso)])
+      return coches.length > 0 && requis.every(p => coches.includes(p)) && coches.every(p => permis.has(p))
+    }
   }
 }
 
@@ -123,6 +139,9 @@ export interface SolutionAPI {
   valeurs: Record<string, string> | null
   /** carte : le bon pays. */
   bon_pays: PaysCorrectionAPI | null
+  /** Plusieurs pays (migration 60) : les pays requis, puis ceux qu'on pouvait cocher sans faute. */
+  bons_pays?: PaysCorrectionAPI[]
+  pays_toleres?: PaysCorrectionAPI[]
   /** mot : le mot attendu, sa langue et sa traduction (feature 026). */
   mot?: string
   mot_langue?: string

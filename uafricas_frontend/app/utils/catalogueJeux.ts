@@ -31,6 +31,9 @@ export const CATALOGUE_JEUX: JeuCatalogue[] = [
   { vers: '/activites/memoire-des-familles', icone: 'fa-solid fa-images', titre: 'Mémoire des familles', phrase: 'Les photos et récits des familles.', applications: ['codimoi'] },
   { vers: '/activites/joutes', icone: 'fa-solid fa-feather', titre: 'Bataille des alliances', phrase: 'Joutes amicales entre peuples alliés.', applications: ['codimoi'] },
   { vers: '/activites/concours', icone: 'fa-solid fa-camera', titre: 'Concours', phrase: 'Une photo, un vote à l’aveugle, un podium.', applications: [] },
+  { vers: '/activites/langues', icone: 'fa-solid fa-comments', titre: 'Langue d’Afrique', phrase: 'Une langue : cochez tous les pays où on la parle.', applications: ['afrolang'], propose: true },
+  // Alliances : épreuves en relecture avant publication (seed 023).
+  { vers: '/activites/alliances', icone: 'fa-solid fa-handshake', titre: 'Alliances à plaisanterie', phrase: 'Retrouvez les alliés d’un peuple.', applications: ['codimoi'] },
   { vers: '/activites/regards', icone: 'fa-solid fa-eye', titre: 'Quatre regards, un mot', phrase: 'Quatre photos, un mot à trouver.', applications: [], propose: true },
 ]
 

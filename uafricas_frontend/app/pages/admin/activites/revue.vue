@@ -405,6 +405,9 @@ onMounted(() => {
                     :pays-nom="e.reponse_pays_nom"
                     :elements="e.elements_attendus"
                     :paires="e.paires_attendues"
+                    :solution="e.solution"
+                    :pays-requis="e.pays_requis_noms"
+                    :pays-toleres="e.pays_toleres_noms"
                   />
                   <p v-if="e.explication" class="mt-2 text-sm text-base-content/70">{{ e.explication }}</p>
                 </div>

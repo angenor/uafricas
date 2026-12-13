@@ -1,0 +1,867 @@
+{
+  "presentation": "Les alliances à plaisanterie (sanankuya au Mali, rakiré au Burkina Faso, kal au Sénégal, toukpê en Côte d'Ivoire) sont des pactes anciens qui unissent deux peuples, deux clans ou deux familles. Elles autorisent des railleries codifiées entre alliés mais imposent la paix, l'entraide et souvent l'interdit de se battre ou de se marier entre eux.",
+  "peuples": [
+    {
+      "slug": "sereres",
+      "nom": "les Sérères",
+      "pays": [
+        "sn",
+        "gm"
+      ],
+      "allies": [
+        {
+          "nom": "Diola",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://au-senegal.com/senegal-voyage-au-pays-du-cousinage,17880.html",
+            "https://afrique.le360.ma/societe/senegal-le-cousinage-a-plaisanterie-un-serieux-facteur-de-paix-et-de-stabilite-sociale_UK3EDRJ46VHJFOWXXOQAZ2WO6I/"
+          ]
+        },
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf",
+            "https://afrique.le360.ma/societe/senegal-le-cousinage-a-plaisanterie-un-serieux-facteur-de-paix-et-de-stabilite-sociale_UK3EDRJ46VHJFOWXXOQAZ2WO6I/",
+            "https://au-senegal.com/senegal-voyage-au-pays-du-cousinage,17880.html"
+          ]
+        }
+      ],
+      "leurres": [
+        "Soninké",
+        "Bassari",
+        "Mancagnes"
+      ],
+      "explication": "Les Sérères sont liés par le cousinage à plaisanterie (kal, ou maasir en sérère) aux Diola et aux Peuls, dont les Haalpulaar et les Toucouleurs. Selon la tradition, Aguène et Diambogne, deux sœurs séparées par le naufrage de leur pirogue, seraient les ancêtres l'une des Diola, l'autre des Sérères ; le lien avec les Peuls est rattaché à des migrations communes. Entre alliés, on se taquine sur « qui est le maître et qui est l'esclave », mais on ne se fait jamais la guerre.",
+      "notes": "Paires solides : Sérères–Diola et Sérères–Peuls (article universitaire de Boubacar Sy, UCAD 2016, et presse). Le même article cite aussi des liens de cousinage des Sérères avec les Mandingues, les Lébous et les Wolof : ces peuples ne sont donc JAMAIS proposés en leurres. Leurres choisis sans source contraire trouvée (Soninké, Bassari, Mancagnes)."
+    },
+    {
+      "slug": "diola",
+      "nom": "les Diola",
+      "pays": [
+        "sn",
+        "gm"
+      ],
+      "allies": [
+        {
+          "nom": "Sérères",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://au-senegal.com/senegal-voyage-au-pays-du-cousinage,17880.html",
+            "https://afrique.le360.ma/societe/senegal-le-cousinage-a-plaisanterie-un-serieux-facteur-de-paix-et-de-stabilite-sociale_UK3EDRJ46VHJFOWXXOQAZ2WO6I/"
+          ]
+        },
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf"
+          ]
+        }
+      ],
+      "leurres": [
+        "Wolof",
+        "Soninké",
+        "Bassari"
+      ],
+      "explication": "Les Diola de Casamance et les Sérères du Sine-Saloum se considèrent comme cousins à plaisanterie : selon la tradition, ils descendent de deux sœurs, Aguène et Diambogne, séparées par le naufrage de leur pirogue. Ce cousinage, célébré par un « Festival des origines » sérère-diola, a été invoqué pour favoriser la paix en Casamance.",
+      "notes": "Diola–Sérères : très solide. Diola–Peuls : attesté par deux articles universitaires, mais Kalidou Sy (Magana, 2023) le qualifie de parenté « de rattrapage plus qu'originelle » : paire la plus fragile de cette fiche. Leurre Wolof appuyé par Boubacar Sy (UCAD), qui écrit que le Diola aurait du mal à montrer des liens avec le Wolof."
+    },
+    {
+      "slug": "peuls",
+      "nom": "les Peuls",
+      "pays": [
+        "sn",
+        "gm",
+        "gn",
+        "ml",
+        "bf",
+        "ne"
+      ],
+      "allies": [
+        {
+          "nom": "Sérères",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf",
+            "https://afrique.le360.ma/societe/senegal-le-cousinage-a-plaisanterie-un-serieux-facteur-de-paix-et-de-stabilite-sociale_UK3EDRJ46VHJFOWXXOQAZ2WO6I/"
+          ]
+        },
+        {
+          "nom": "Diakhanké",
+          "sources": [
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf",
+            "https://guineenews.org/le-cousinage-a-plaisanterie-un-rempart-ancestral-contre-les-conflits-sociaux/"
+          ]
+        },
+        {
+          "nom": "Bobo",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://lefaso.net/spip.php?article151224",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Gourmantché",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Gourounsi",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Kanouri",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/",
+            "https://www.studiokalangou.org/14784-shara-salaire-entre-cousins-partie-parente-plaisanterie-niger"
+          ]
+        },
+        {
+          "nom": "Diola",
+          "sources": [
+            "https://rea.ucad.sn/index.php/rea/article/download/39/38/155",
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf"
+          ]
+        }
+      ],
+      "leurres": [
+        "Mossi",
+        "Lobi",
+        "Bissa"
+      ],
+      "explication": "Les Peuls (Haalpulaar, Fulbe), présents dans toute l'Afrique de l'Ouest, comptent parmi les peuples qui ont le plus d'alliés à plaisanterie (dendiraagal en pulaar) : les Sérères au Sénégal, les Diakhanké au Sénégal et en Guinée, les Bobo au Burkina Faso, les Kanouri au Niger, entre autres. Selon la tradition, le lien avec les Sérères vient de migrations communes. Ces alliances obligent à l'entraide et interdisent toute violence entre alliés.",
+      "notes": "Sérères, Diakhanké, Bobo, Kanouri : au moins deux sources chacun. Gourmantché et Gourounsi : une seule source (liste d'A. J. Sissao reprise par Burkina24). Diola : liens dits « de rattrapage » (Magana). Le quotidien nigérien Le Sahel note qu'il est rare au Niger de ne pas avoir de parenté à plaisanterie avec les Peuls : choisir des leurres pour ce peuple est délicat. Mossi, Lobi, Bissa : aucune alliance avec les Peuls dans les listes de Sissao et de Sogoba. Exclus des leurres car cités ailleurs comme alliés : Wolof du Fouta, Balantes, Dogon (Le360 Mali), Maouri, Haoussa, Bambara, Bwa, Samo (ouvrage d'A. Barry, « Alliances peules en pays samo »)."
+    },
+    {
+      "slug": "diakhanke",
+      "nom": "les Diakhanké",
+      "pays": [
+        "sn",
+        "gn",
+        "gm"
+      ],
+      "allies": [
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://zenodo.org/records/8411435/files/3.%20MAGANA-1(0)_SY.pdf",
+            "https://guineenews.org/le-cousinage-a-plaisanterie-un-rempart-ancestral-contre-les-conflits-sociaux/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Soussou",
+        "Kissi",
+        "Toma"
+      ],
+      "explication": "Les Diakhanké, lettrés musulmans d'origine mandingue installés en Guinée et au Sénégal oriental, sont les cousins à plaisanterie des Peuls. « Partout où un Peul et un Diakanké se retrouvent, c'est la bienveillance », résume un sociologue guinéen : quand l'un se fâche, l'autre lui rappelle leur cousinage et la querelle tourne à la taquinerie.",
+      "notes": "Un seul allié, mais confirmé par deux sources indépendantes (revue Magana, 2023 ; Guinéenews, 2025). Aucune autre alliance ethnique documentée trouvée pour les Diakhanké. Leurres : peuples de Guinée sans alliance trouvée avec eux."
+    },
+    {
+      "slug": "dogon",
+      "nom": "les Dogon",
+      "pays": [
+        "ml",
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Bozo",
+          "sources": [
+            "https://soas-repository.worktribe.com/output/441157/bozo-dogon-bantering-policing-access-to-djennes-building-trade-with-jests-and-spells",
+            "https://www.malirising.org/blog/2019/4/8/joking-kinship-in-mali-a-tool-for-social-cohesion",
+            "https://afrique.le360.ma/societe/mali-le-cousinage-a-plaisanterie-pour-que-regne-la-paix-sociale_AY5RYYXVLNAZ3PHN3ODP7RSCLQ/"
+          ]
+        },
+        {
+          "nom": "Songhaï",
+          "sources": [
+            "https://afrique.le360.ma/societe/mali-le-cousinage-a-plaisanterie-pour-que-regne-la-paix-sociale_AY5RYYXVLNAZ3PHN3ODP7RSCLQ/",
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Soninké",
+        "Touaregs",
+        "Sénoufo"
+      ],
+      "explication": "L'alliance entre Dogon et Bozo est l'exemple le plus célèbre de sanankuya au Mali : un pacte de sang qui interdit le mariage entre les deux peuples et oblige chacun à aider l'autre. Selon une tradition souvent racontée, lors d'une famine, un ancêtre aurait nourri son frère de pacte d'un morceau de sa propre chair. Les Dogon sont aussi les alliés à plaisanterie des Songhaï.",
+      "notes": "Dogon–Bozo : très solide (T. Marchand, SOAS ; presse malienne). Dogon–Songhaï : deux sources (Le360 Mali, liste de Sissao). Le récit de la chair offerte n'est documenté que par une source promotionnelle (festival Ogobagna) : il est présenté comme « tradition souvent racontée ». Le360 Mali cite aussi un pacte Dogon–Peuls (une seule source, contexte de conflit au centre du Mali) : non retenu comme allié, mais les Peuls ne sont jamais proposés en leurres ici."
+    },
+    {
+      "slug": "bozo",
+      "nom": "les Bozo",
+      "pays": [
+        "ml"
+      ],
+      "allies": [
+        {
+          "nom": "Dogon",
+          "sources": [
+            "https://soas-repository.worktribe.com/output/441157/bozo-dogon-bantering-policing-access-to-djennes-building-trade-with-jests-and-spells",
+            "https://www.malirising.org/blog/2019/4/8/joking-kinship-in-mali-a-tool-for-social-cohesion",
+            "https://afrique.le360.ma/societe/mali-le-cousinage-a-plaisanterie-pour-que-regne-la-paix-sociale_AY5RYYXVLNAZ3PHN3ODP7RSCLQ/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Soninké",
+        "Touaregs",
+        "Sénoufo"
+      ],
+      "explication": "Pêcheurs du fleuve Niger, les Bozo sont liés aux Dogon par un sanankuya ancien, scellé selon la tradition par un pacte de sang : un Bozo ne peut refuser un service à un Dogon, et les mariages entre les deux peuples sont interdits. À Djenné, les maçons bozo et les manœuvres dogon entretiennent ce lien par des plaisanteries rituelles.",
+      "notes": "Paire solide. Aucun autre allié ethnique documenté pour les Bozo dans les sources consultées. Leurres sans source contraire trouvée ; les Somono (pêcheurs voisins) sont écartés des leurres par prudence."
+    },
+    {
+      "slug": "songhai",
+      "nom": "les Songhaï",
+      "pays": [
+        "ml",
+        "ne"
+      ],
+      "allies": [
+        {
+          "nom": "Dogon",
+          "sources": [
+            "https://afrique.le360.ma/societe/mali-le-cousinage-a-plaisanterie-pour-que-regne-la-paix-sociale_AY5RYYXVLNAZ3PHN3ODP7RSCLQ/",
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Gourmantché",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/"
+          ]
+        },
+        {
+          "nom": "Gourounsi",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Soninké",
+        "Bobo",
+        "Mossi"
+      ],
+      "explication": "Les Songhaï de la boucle du Niger sont les alliés à plaisanterie des Dogon au Mali, et des Gourmantché et des Gourounsi plus au sud. Comme dans toute la région, ces alliances autorisent les railleries mais interdisent de verser le sang de l'allié.",
+      "notes": "Dogon : deux sources. Gourmantché : une seule source explicite (Kaya Maga, 2018). Gourounsi : une seule (liste de Sissao). La liste de Sissao cite aussi Songhaï–Zarma, mais les deux peuples sont si proches (aire songhaï-zarma) que la paire n'est pas retenue pour éviter la confusion ; les Zarma ne sont pas non plus proposés en leurres."
+    },
+    {
+      "slug": "mossi",
+      "nom": "les Mossi",
+      "pays": [
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Samo",
+          "sources": [
+            "https://lefaso.net/spip.php?article151224",
+            "https://burkina24.com/?p=108236",
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Samogo",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        }
+      ],
+      "leurres": [
+        "Bissa",
+        "Lobi",
+        "Bobo",
+        "Gourounsi"
+      ],
+      "explication": "Les Mossi et les Samo (San) forment l'un des couples de rakiré, la parenté à plaisanterie, les plus connus du Burkina Faso. Chaque année, leurs associations se rendent ensemble chez le Mogho Naaba, roi des Mossi de Ouagadougou, pour célébrer ce pacte, considéré comme un gage de paix et de cohésion sociale.",
+      "notes": "Mossi–Samo : très solide (Sissao interviewé par Lefaso.net en 2026, Burkina24). Mossi–Samogo : deux listes (Sissao, Sogoba). La liste de Sissao cite aussi les Dagara (une seule source) : non retenus, mais jamais proposés en leurres. Aucune alliance Mossi–Bissa, Mossi–Bobo, Mossi–Lobi ou Mossi–Gourounsi trouvée."
+    },
+    {
+      "slug": "samo",
+      "nom": "les Samo",
+      "pays": [
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Mossi",
+          "sources": [
+            "https://lefaso.net/spip.php?article151224",
+            "https://burkina24.com/?p=108236",
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Bissa",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        }
+      ],
+      "leurres": [
+        "Lobi",
+        "Gourmantché",
+        "Gourounsi"
+      ],
+      "explication": "Les Samo, qui se nomment San, sont les parents à plaisanterie des Mossi et des Bissa. Avec les Mossi, ils célèbrent chaque année leur rakiré à la cour du Mogho Naaba ; entre alliés, les railleries sont permises et même attendues, mais la violence est proscrite.",
+      "notes": "Les deux paires reposent sur deux sources chacune. Un ouvrage d'A. Barry, « Alliances peules en pays samo » (2004), suggère aussi des alliances Samo–Peuls : les Peuls ne sont donc pas proposés en leurres."
+    },
+    {
+      "slug": "bissa",
+      "nom": "les Bissa",
+      "pays": [
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Gourounsi",
+          "sources": [
+            "https://lefaso.net/spip.php?article151224",
+            "https://www.wakatsera.com/ouagadougou-retrouvailles-entre-gourousi-et-bissa-autour-de-la-parente-a-plaisanterie/",
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Samo",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Yarsé",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        }
+      ],
+      "leurres": [
+        "Mossi",
+        "Lobi",
+        "Bobo"
+      ],
+      "explication": "Bissa et Gourounsi sont l'un des couples de parenté à plaisanterie les plus vivants du Burkina Faso : en 2025, ils ont tenu à Ouagadougou leurs premières Journées Rakiré. Quand un différend éclate entre alliés, on s'assoit vite ensemble et la querelle se change en taquinerie. Les Bissa sont aussi alliés des Samo et des Yarsé.",
+      "notes": "Les trois paires reposent sur au moins deux sources (Yarsé noté « Yaadcé » chez Sogoba). Aucune alliance Bissa–Mossi trouvée."
+    },
+    {
+      "slug": "gourounsi",
+      "nom": "les Gourounsi",
+      "pays": [
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Bissa",
+          "sources": [
+            "https://lefaso.net/spip.php?article151224",
+            "https://www.wakatsera.com/ouagadougou-retrouvailles-entre-gourousi-et-bissa-autour-de-la-parente-a-plaisanterie/",
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Gourmantché",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Zarma",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Songhaï",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Mossi",
+        "Lobi",
+        "Bobo",
+        "Samo"
+      ],
+      "explication": "Les Gourounsi sont avant tout les alliés à plaisanterie des Bissa, avec qui ils célèbrent les Journées Rakiré. Le même pacte les lie aux Peuls, aux Gourmantché et, au-delà des frontières, aux Zarma et aux Songhaï du Niger.",
+      "notes": "Bissa : très solide. Peuls, Gourmantché, Zarma, Songhaï : une seule source chacun (liste d'A. J. Sissao reprise par Burkina24, cohérente avec la liste « Gourmantché » de la même source). « Gourounsi » regroupe plusieurs peuples (Nuna, Lyélé, Kasena…) ; les alliances peuvent varier de l'un à l'autre."
+    },
+    {
+      "slug": "bobo",
+      "nom": "les Bobo",
+      "pays": [
+        "bf",
+        "ml"
+      ],
+      "allies": [
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://lefaso.net/spip.php?article151224",
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Bambara",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Mossi",
+        "Bissa",
+        "Gourmantché",
+        "Lobi"
+      ],
+      "explication": "Bobo et Peuls forment un couple classique de parenté à plaisanterie dans l'ouest du Burkina Faso : chacun peut se moquer de l'autre sans qu'il s'en offense, et ce lien sert à désamorcer les tensions. Les Bobo sont aussi alliés des Bambara.",
+      "notes": "Bobo–Peuls : solide (Sissao, Lefaso.net 2026 ; listes de Burkina24 et Sogoba). Bobo–Bambara : une seule source. S. Hagberg (Cahiers d'études africaines 184, 2006, « Bobo buveurs, Yarse colporteurs ») étudie la parenté Bobo–Yarsé, non retenue faute d'avoir pu lire l'article : les Yarsé ne sont pas proposés en leurres. Éviter dans l'interface les stéréotypes que véhiculent certaines plaisanteries (boisson, ruse)."
+    },
+    {
+      "slug": "gourmantche",
+      "nom": "les Gourmantché",
+      "pays": [
+        "bf",
+        "ne"
+      ],
+      "allies": [
+        {
+          "nom": "Yarsé",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Haoussa",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Zarma",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/"
+          ]
+        },
+        {
+          "nom": "Gourounsi",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Songhaï",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Lobi",
+        "Bobo",
+        "Samo"
+      ],
+      "explication": "Les Gourmantché de l'est du Burkina Faso et du Niger ont de nombreux alliés à plaisanterie : les Yarsé, les Peuls, les Haoussa, les Gourounsi et, au Niger, les Zarma et les Songhaï. Ces pactes, qui traversent les frontières, servent de passerelle entre communautés voisines.",
+      "notes": "Zarma : deux sources (Sissao ; Kaya Maga, qui parle des Songhaï-Zarma). Les autres paires reposent sur une seule source (liste de Sissao reprise par Burkina24), à faire confirmer. La liste cite aussi Kotokoli et Bella, non retenus ici."
+    },
+    {
+      "slug": "lobi",
+      "nom": "les Lobi",
+      "pays": [
+        "bf",
+        "ci"
+      ],
+      "allies": [
+        {
+          "nom": "Sénoufo",
+          "sources": [
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/",
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Koulango",
+          "sources": [
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Birifor",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Toussian",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Mossi",
+        "Bissa",
+        "Samo",
+        "Gourmantché"
+      ],
+      "explication": "Les Lobi, établis entre le sud-ouest du Burkina Faso et le nord-est de la Côte d'Ivoire, sont les alliés à plaisanterie des Sénoufo, des Koulango, des Birifor et des Toussian. En Côte d'Ivoire, ces alliances sont vues comme des pactes de non-agression : on ne verse pas le sang d'un allié.",
+      "notes": "Sénoufo : trois sources (dont l'inventaire 2018 du ministère ivoirien de la Culture, qui cite les Lobi parmi les alliés des Tagbana, un peuple sénoufo). Birifor : deux listes. Koulango, Toussian : une seule source chacun."
+    },
+    {
+      "slug": "zarma",
+      "nom": "les Zarma",
+      "pays": [
+        "ne"
+      ],
+      "allies": [
+        {
+          "nom": "Touaregs",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/",
+            "https://www.studiokalangou.org/14784-shara-salaire-entre-cousins-partie-parente-plaisanterie-niger"
+          ]
+        },
+        {
+          "nom": "Haoussa",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/",
+            "https://www.studiokalangou.org/14784-shara-salaire-entre-cousins-partie-parente-plaisanterie-niger",
+            "https://burkina24.com/?p=41568"
+          ]
+        },
+        {
+          "nom": "Gourmantché",
+          "sources": [
+            "https://burkina24.com/?p=41568",
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/"
+          ]
+        },
+        {
+          "nom": "Gourounsi",
+          "sources": [
+            "https://burkina24.com/?p=41568"
+          ]
+        }
+      ],
+      "leurres": [
+        "Kanouri",
+        "Toubou",
+        "Maouri"
+      ],
+      "explication": "Au Niger, les Zarma sont les cousins à plaisanterie des Touaregs, des Haoussa du Gobir (Gobirawa) et des Gourmantché. Ce cousinage, qui vient selon la tradition d'une histoire commune, permet de se lancer des piques sans offense et sert de médiation lors des conflits.",
+      "notes": "Haoussa : la relation vise surtout les Haoussa du Gobir (Gobirawa), citée par Studio Kalangou et Kaya Maga. Touaregs : deux sources de presse, dont l'une les regroupe avec Zarma, Songhaï et Gobirawa sans paire explicite. Gourounsi : une seule source. Leurres : peuples de l'est et du sud du Niger sans alliance trouvée avec les Zarma."
+    },
+    {
+      "slug": "kanouri",
+      "nom": "les Kanouri",
+      "pays": [
+        "ne"
+      ],
+      "allies": [
+        {
+          "nom": "Peuls",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/",
+            "https://www.studiokalangou.org/14784-shara-salaire-entre-cousins-partie-parente-plaisanterie-niger"
+          ]
+        },
+        {
+          "nom": "Maouri",
+          "sources": [
+            "https://kayamaga.com/la-parente-a-plaisanterie-ou-la-solidarite-a-lafricaine/",
+            "https://www.studiokalangou.org/14784-shara-salaire-entre-cousins-partie-parente-plaisanterie-niger"
+          ]
+        }
+      ],
+      "leurres": [
+        "Zarma",
+        "Touaregs",
+        "Gourmantché"
+      ],
+      "explication": "Dans l'est du Niger, les Kanouri sont les cousins à plaisanterie des Peuls et des Maouri. Selon la tradition, les Maouri (Arawa) descendraient d'Ari, un guerrier kanouri venu du Manga et installé à Dogondoutchi ; leur lien serait donc celui d'un grand-père et de ses petits-enfants.",
+      "notes": "Deux sources de presse nigérienne ou régionale pour chaque paire (Studio Kalangou 2021, Kaya Maga 2018), qui ne citent pas de travaux universitaires. Le récit d'Ari vient de Kaya Maga seulement."
+    },
+    {
+      "slug": "dida",
+      "nom": "les Dida",
+      "pays": [
+        "ci"
+      ],
+      "allies": [
+        {
+          "nom": "Abbey",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.koaci.com/article/2024/11/19/cote-divoire/societe/cote-divoire-promotion-de-la-paix-et-la-cohesion-sociale-belmonde-dogo-veut-reactiver-les-alliances-interethniques-entre-les-differentes-communautes-ivoiriennes_182435.html",
+            "https://news.abidjan.net/articles/333865/resolution-de-la-crise-ivoirienne-le-professeur-adjo-guebi-expose-la-valeur-des-alliances-interethniques",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Akyé",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Abidji",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://news.abidjan.net/articles/333865/resolution-de-la-crise-ivoirienne-le-professeur-adjo-guebi-expose-la-valeur-des-alliances-interethniques",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Adjoukrou",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://news.abidjan.net/articles/333865/resolution-de-la-crise-ivoirienne-le-professeur-adjo-guebi-expose-la-valeur-des-alliances-interethniques",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Sénoufo",
+        "Lobi",
+        "Yacouba"
+      ],
+      "explication": "Les Dida ont noué des alliances, appelées toukpê, avec de nombreux peuples du sud ivoirien : Abbey, Akyé, Abidji, Adjoukrou… Selon la tradition, elles ont été scellées au fil des migrations et des guerres, comme des pactes de non-agression. Celle qui les lie aux Abbey est réputée la plus forte : elle est sacrée, et le mariage entre alliés y est interdit.",
+      "notes": "Exemple du client vérifié : Dida–Abbey est la paire la mieux sourcée de Côte d'Ivoire (inventaire 2018 du ministère de la Culture avec la Commission nationale pour l'UNESCO ; Koaci 2024 ; Abidjan.net 2009). Les Dida ont beaucoup d'autres alliés (Godié, Néyo, Kroumen, Alladian, Ahizi, Atchan, M'Batto, Bété, et les Godê/Kodê baoulé) : aucun de ces peuples ni les Baoulé ne sont proposés en leurres."
+    },
+    {
+      "slug": "abbey",
+      "nom": "les Abbey",
+      "pays": [
+        "ci"
+      ],
+      "allies": [
+        {
+          "nom": "Dida",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.koaci.com/article/2024/11/19/cote-divoire/societe/cote-divoire-promotion-de-la-paix-et-la-cohesion-sociale-belmonde-dogo-veut-reactiver-les-alliances-interethniques-entre-les-differentes-communautes-ivoiriennes_182435.html",
+            "https://news.abidjan.net/articles/333865/resolution-de-la-crise-ivoirienne-le-professeur-adjo-guebi-expose-la-valeur-des-alliances-interethniques",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Abidji",
+          "sources": [
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Sénoufo",
+        "Lobi",
+        "Gouro",
+        "Yacouba"
+      ],
+      "explication": "Les Abbey (ou Abé), peuple de la région d'Agboville, sont liés aux Dida par une alliance (toukpê) très ancienne : selon la tradition, elle aurait été scellée lors de la migration des Dida vers le sud-est. C'est un pacte sacré : on ne verse pas le sang de l'allié et on ne l'épouse pas.",
+      "notes": "Exemple du client : CONFIRMÉ. Abbey–Dida : trois sources indépendantes plus une liste. Koaci (2024) date l'alliance de l'époque de la traite négrière, Abidjan.net (2009) de la migration des Dida : les versions divergent, d'où le « selon la tradition ». Abbey–Abidji : une seule source (liste relayée par Connectionivoirienne). Les Akyé disent des Abbey qu'ils sont des « frères » (bon voisinage) : ils ne sont pas proposés en leurres."
+    },
+    {
+      "slug": "akye",
+      "nom": "les Akyé",
+      "pays": [
+        "ci"
+      ],
+      "allies": [
+        {
+          "nom": "Dida",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.koaci.com/article/2024/11/19/cote-divoire/societe/cote-divoire-promotion-de-la-paix-et-la-cohesion-sociale-belmonde-dogo-veut-reactiver-les-alliances-interethniques-entre-les-differentes-communautes-ivoiriennes_182435.html",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Baoulé",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        }
+      ],
+      "leurres": [
+        "Sénoufo",
+        "Lobi",
+        "Yacouba",
+        "Gouro"
+      ],
+      "explication": "Selon la tradition des Akyé (ou Attié) d'Adzopé, les Dida occupaient autrefois leur région ; après des guerres, un pacte de non-agression a été scellé entre les deux peuples. Les Akyé désignent d'ailleurs l'alliance par le mot tokpè, emprunté aux Dida. Ils sont aussi cités parmi les alliés des Baoulé.",
+      "notes": "Akyé–Dida : solide (l'inventaire 2018 le rapporte des deux côtés ; Koaci et la liste de Connectionivoirienne sous le nom Attié). Akyé–Baoulé : une seule source, côté baoulé (Akouè de Yamoussoukro) ; les Akyé parlent eux-mêmes de « cousins » de bon voisinage : paire fragile. La liste de Connectionivoirienne cite aussi Kroumen, M'Batto, Bakwé : non retenus, jamais en leurres."
+    },
+    {
+      "slug": "baoule",
+      "nom": "les Baoulé",
+      "pays": [
+        "ci"
+      ],
+      "allies": [
+        {
+          "nom": "Agni",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.aip.ci/cote-divoire-aip-les-alliances-interethniques-celebrees-aux-obseques-du-president-bedie/",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Abron",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Gouro",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        },
+        {
+          "nom": "Sénoufo",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        },
+        {
+          "nom": "Koulango",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        },
+        {
+          "nom": "Akyé",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        }
+      ],
+      "leurres": [
+        "Lobi",
+        "Yacouba",
+        "Abbey"
+      ],
+      "explication": "Chez les Baoulé, l'alliance se dit toukpê, de l'expression « Toû nan kpê », « déraciner et couper ». Ils sont notamment alliés aux Agni, aux Abron (Bron), aux Gouro et aux Koulango ; selon la tradition, certaines de ces alliances ont été scellées sur les bords de la Comoé lors de leur migration. L'alliance avec les Sénoufo est rattachée au pacte conclu par Félix Houphouët-Boigny et le patriarche Gon Coulibaly de Korhogo.",
+      "notes": "Agni : très solide (inventaire 2018 des deux côtés, AIP 2024, liste). Abron : deux sources. Gouro, Sénoufo, Koulango, Akyé : une seule source chacun (chefferie Akouè, inventaire 2018). Les Bété et les Dida ne sont pas proposés en leurres : une source évoque un lien Baoulé–Bété (« Kpoa ») et une autre une alliance entre les Dida et les Godê, éclaireurs baoulé."
+    },
+    {
+      "slug": "agni",
+      "nom": "les Agni",
+      "pays": [
+        "ci",
+        "gh"
+      ],
+      "allies": [
+        {
+          "nom": "Abron",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Baoulé",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://www.aip.ci/cote-divoire-aip-les-alliances-interethniques-celebrees-aux-obseques-du-president-bedie/",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        }
+      ],
+      "leurres": [
+        "Dida",
+        "Lobi",
+        "Yacouba"
+      ],
+      "explication": "Selon la tradition des Agni du Sanwi, un Bron (Abron) sauva un jour la vie de leur roi : depuis, une alliance scellée par un pacte de sang unit les deux peuples. L'allié devient roi chez l'autre, quel que soit son rang, et peut assister à toutes les funérailles. Les Agni sont aussi les alliés des Baoulé, une alliance rappelée aux obsèques du président Bédié en 2024.",
+      "notes": "Les deux paires reposent sur au moins deux sources. Le récit du Bron sauveur vient de la cour royale de Krindjabo (inventaire 2018)."
+    },
+    {
+      "slug": "senoufo",
+      "nom": "les Sénoufo",
+      "pays": [
+        "ci",
+        "ml",
+        "bf"
+      ],
+      "allies": [
+        {
+          "nom": "Yacouba",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Lobi",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/",
+            "https://www.memoireonline.com/07/21/12064/m_Apport-des-reseaux-sociaux--la-conservation-des-savoirs-locaux-au-Burkina-Faso-cas-de-la-parent4.html"
+          ]
+        },
+        {
+          "nom": "Gouro",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Koulango",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf",
+            "https://connectionivoirienne.net/2013/12/13/cote-divoire-les-alliances-ou-pacte-de-non-agression-entre-les-peuples-dorigine/"
+          ]
+        },
+        {
+          "nom": "Baoulé",
+          "sources": [
+            "https://webarchive.unesco.org/web/20211227233720/https://en.unesco.org/sites/default/files/rapport_final_inventaire_alliances_interethnique_sept_2018.pdf"
+          ]
+        }
+      ],
+      "leurres": [
+        "Dida",
+        "Abbey",
+        "Akyé"
+      ],
+      "explication": "Chez les Tagbana, un peuple sénoufo, l'alliance se dit « nambro kpoumon », « plaisanter avec quelqu'un ». Les Sénoufo sont alliés aux Yacouba (Dan), aux Lobi, aux Gouro et aux Koulango ; une légende yacouba raconte comment un guerrier sénoufo, venu en conquérant, finit par devenir l'obligé des Yacouba. Verser le sang d'un allié ou se quereller avec lui est interdit.",
+      "notes": "Yacouba, Lobi, Gouro, Koulango : deux sources chacun (inventaire 2018 recueilli chez les Tagbana-Fohobélé de Fronan, liste de Connectionivoirienne). Baoulé : une seule source, côté baoulé. Les alliances relevées concernent surtout les Sénoufo de Côte d'Ivoire ; au Burkina, la liste de Sissao ne cite que les Dafing. Les Agni ne sont pas proposés en leurres : une liste cite une alliance Ano (sous-groupe agni)–Sénoufo."
+    }
+  ]
+}

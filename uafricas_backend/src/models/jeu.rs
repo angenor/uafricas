@@ -156,6 +156,10 @@ pub struct EpreuveRow {
     pub valeurs: Option<Vec<String>>,
     /// carte : le pays attendu.
     pub reponse_pays_id: Option<Uuid>,
+    /// pays_multiples (migration 60) : les pays à cocher tous, et ceux qu'on
+    /// peut cocher sans être compté faux.
+    pub pays_requis_ids: Option<Vec<Uuid>>,
+    pub pays_toleres_ids: Option<Vec<Uuid>>,
     /// Forme de dérivation (`None` pour une saisie) : la silhouette et le
     /// pays mystère ont des règles propres (feature 021).
     pub forme: Option<String>,
@@ -184,7 +188,7 @@ pub const EPREUVE_COLONNES: &str = "e.id, e.module_code, e.enonce, e.media_type,
      e.propositions, e.bonne_reponse, e.explication, e.difficulte, e.type_source, e.source_id, \
      e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id, e.forme, e.pays_id, \
      e.media_credit, e.media_source_url, e.mot, e.mot_langue, e.mot_traduction, e.photos_url, \
-     e.photos_alt, e.photos_credit, e.photos_source";
+     e.photos_alt, e.photos_credit, e.photos_source, e.pays_requis_ids, e.pays_toleres_ids";
 
 /// Une proposition telle qu'elle est servie : `cle` est son rang d'origine dans
 /// l'épreuve. Il ne révèle rien, le client ne sait pas lequel est le bon.
@@ -220,6 +224,10 @@ pub struct EpreuveServie {
     /// connaît la partie (une épreuve seule ne les connaît pas).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub indices: Option<EtatIndices>,
+    /// pays_multiples : le nombre de pays requis ; choix_multiples : le nombre
+    /// de bonnes propositions (migration 60). Ne révèle pas lesquels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nb_attendus: Option<i16>,
 }
 
 /// Une photo d'épreuve « mot », telle que servie avant la réponse.
@@ -273,6 +281,12 @@ pub struct ReponseJoueur {
     /// mot (feature 026) : clés de la réserve, dans l'ordre des cases.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lettres: Option<Vec<i16>>,
+    /// choix_multiples (migration 60) : les clés cochées, sans ordre.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cles: Option<Vec<i16>>,
+    /// pays_multiples (migration 60) : codes ISO2 des pays cochés.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pays_multiples: Option<Vec<String>>,
 }
 
 impl ReponseJoueur {
@@ -282,6 +296,8 @@ impl ReponseJoueur {
             && self.paires.is_none()
             && self.pays.is_none()
             && self.lettres.is_none()
+            && self.cles.is_none()
+            && self.pays_multiples.is_none()
     }
 }
 
@@ -306,6 +322,11 @@ pub struct Solution {
     pub valeurs: Option<std::collections::BTreeMap<i16, String>>,
     /// carte : le bon pays.
     pub bon_pays: Option<PaysCorrection>,
+    /// pays_multiples (migration 60) : les pays requis, puis ceux tolérés.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bons_pays: Option<Vec<PaysCorrection>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pays_toleres: Option<Vec<PaysCorrection>>,
     /// mot (feature 026) : le mot attendu, sa langue et sa traduction.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub mot: Option<String>,

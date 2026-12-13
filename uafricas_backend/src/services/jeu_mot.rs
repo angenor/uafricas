@@ -269,6 +269,8 @@ mod tests {
             appariements: None,
             valeurs: None,
             reponse_pays_id: None,
+            pays_requis_ids: None,
+            pays_toleres_ids: None,
             forme: None,
             pays_id: None,
             media_credit: None,

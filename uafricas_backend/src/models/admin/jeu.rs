@@ -31,6 +31,9 @@ pub struct EpreuveAdmin {
     pub reponse_pays_id: Option<Uuid>,
     pub reponse_pays_nom: Option<String>,
     pub reponse_pays_iso: Option<String>,
+    /// pays_multiples (migration 60) : les noms des pays requis et tolérés.
+    pub pays_requis_noms: Option<Vec<String>>,
+    pub pays_toleres_noms: Option<Vec<String>>,
     /// ordre : les éléments remis dans l'ordre ATTENDU, pour l'édition et la revue.
     #[sqlx(skip)]
     pub elements_attendus: Option<Vec<ElementOrdre>>,
@@ -70,6 +73,12 @@ pub const EPREUVE_ADMIN_SELECT: &str = "
            e.bonne_reponse, e.explication, e.difficulte, e.theme, e.pays_id, p.nom AS pays_nom,
            e.type_reponse, e.solution, e.appariements, e.valeurs, e.reponse_pays_id,
            rp.nom AS reponse_pays_nom, LOWER(rp.code_iso2) AS reponse_pays_iso,
+           CASE WHEN e.pays_requis_ids IS NOT NULL THEN ARRAY(
+                SELECT nom FROM shared.pays WHERE id = ANY(e.pays_requis_ids) ORDER BY nom) END
+               AS pays_requis_noms,
+           CASE WHEN e.pays_toleres_ids IS NOT NULL THEN ARRAY(
+                SELECT nom FROM shared.pays WHERE id = ANY(e.pays_toleres_ids) ORDER BY nom) END
+               AS pays_toleres_noms,
            e.origine, e.type_source, e.source_id, e.forme, e.etat, e.motif_rejet,
            e.nombre_servie, e.nombre_bonnes,
            CASE WHEN e.nombre_servie > 0

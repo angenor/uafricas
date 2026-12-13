@@ -286,7 +286,7 @@ pub async fn repondre_vrai_ou_fake(
     }
 
     let reponse = ReponseJoueur { cle: Some(proposition), ..Default::default() };
-    let bonne = moteur::evaluer(&epreuve, &reponse, None)?.unwrap_or(false);
+    let bonne = moteur::evaluer(&epreuve, &reponse, None, None)?.unwrap_or(false);
     let issue = if bonne { "bonne" } else { "mauvaise" };
 
     let mut tx = pool.begin().await?;

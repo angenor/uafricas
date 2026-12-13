@@ -261,6 +261,7 @@
 \ir schemas/57_iam_partenaires_publicites.sql
 \ir schemas/58_jeu_decouvertes_afrodescendants.sql
 \ir schemas/59_coffre_familial.sql
+\ir schemas/60_jeu_reponses_multiples.sql
 
 
 -- ════════════════════════════════════════════════════════════════════════════

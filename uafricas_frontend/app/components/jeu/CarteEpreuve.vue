@@ -124,6 +124,29 @@
       :jouee="jouee"
       @repondre="$emit('repondre', $event)"
     />
+    <JeuReponsePaysMultiples
+      v-else-if="epreuve.type_reponse === 'pays_multiples'"
+      :key="`pays-multiples-${epreuve.id}`"
+      ref="reponse"
+      sans-bouton
+      :nb-attendus="epreuve.nb_attendus"
+      :verrouillee="verrouillee"
+      :solution="solution"
+      :jouee="jouee"
+      @repondre="$emit('repondre', $event)"
+    />
+    <JeuReponseChoixMultiples
+      v-else-if="epreuve.type_reponse === 'choix_multiples'"
+      :key="`choix-multiples-${epreuve.id}`"
+      ref="reponse"
+      sans-bouton
+      :propositions="epreuve.propositions"
+      :nb-attendus="epreuve.nb_attendus"
+      :verrouillee="verrouillee"
+      :solution="solution"
+      :jouee="jouee"
+      @repondre="$emit('repondre', $event)"
+    />
     <JeuReponseOrdre
       v-else-if="epreuve.type_reponse === 'ordre'"
       :key="`ordre-${epreuve.id}`"
@@ -247,6 +270,27 @@
       v-else-if="epreuve.type_reponse === 'carte'"
       :key="`carte-${epreuve.id}`"
       class="mt-6"
+      :verrouillee="verrouillee"
+      :solution="solution"
+      :jouee="jouee"
+      @repondre="$emit('repondre', $event)"
+    />
+    <JeuReponsePaysMultiples
+      v-else-if="epreuve.type_reponse === 'pays_multiples'"
+      :key="`pays-multiples-${epreuve.id}`"
+      class="mt-6"
+      :nb-attendus="epreuve.nb_attendus"
+      :verrouillee="verrouillee"
+      :solution="solution"
+      :jouee="jouee"
+      @repondre="$emit('repondre', $event)"
+    />
+    <JeuReponseChoixMultiples
+      v-else-if="epreuve.type_reponse === 'choix_multiples'"
+      :key="`choix-multiples-${epreuve.id}`"
+      class="mt-6"
+      :propositions="epreuve.propositions"
+      :nb-attendus="epreuve.nb_attendus"
       :verrouillee="verrouillee"
       :solution="solution"
       :jouee="jouee"

@@ -27,6 +27,11 @@ export interface EpreuveAdminAPI {
   elements_attendus: ElementOrdre[] | null
   /** Paires : chaque élément de gauche avec son correspondant. */
   paires_attendues: PaireSaisie[] | null
+  /** Ordre, paires, mot, choix_multiples : les clés stockées (pour choix_multiples, les bonnes). */
+  solution?: number[] | null
+  /** Plusieurs pays (migration 60) : pays à cocher, puis pays tolérés. */
+  pays_requis_noms?: string[] | null
+  pays_toleres_noms?: string[] | null
   explication: string | null
   difficulte: number
   theme: string | null
@@ -137,6 +142,8 @@ export const LIBELLES_TYPE_REPONSE: Record<TypeReponse, string> = {
   ordre: 'Ordre',
   paires: 'Paires',
   mot: 'Quatre regards',
+  pays_multiples: 'Plusieurs pays',
+  choix_multiples: 'Plusieurs bonnes réponses',
 }
 
 export interface BilanDerivationAPI {
