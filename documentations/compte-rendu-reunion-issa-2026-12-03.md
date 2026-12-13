@@ -57,6 +57,49 @@ Les quatre chantiers qu'il attend vraiment de toi :
 - **IA entraînée sur Africans World** (point 13 de sa liste) : à préciser avec lui.
 - **Stratégie d'affichage** (2 applications prioritaires mises en ligne par mois, et lancement de chaque application pays par pays) : après le lancement.
 
+## Suivi au 13 décembre 2026
+
+### Les quatre chantiers
+
+| Demande | État | Où |
+|---|---|---|
+| AfroZMarket : renommage, 5 à 10 filières par pays sur la carte, annuaire rempli par les acteurs, annonces conservées | Fait : filières semées pour 54 pays (sources OEC et CNUCED), inscription des acteurs vérifiée par l'équipe | migration 56, `bdfff215` |
+| Statut du membre (résident, diaspora, afro-descendant, ami de l'Afrique) et pays de naissance de l'afro-descendant, dans Diapertise et le profil | Fait | migration 55, `398fe3c2` |
+| Découvertes : inventeurs afro-descendants et leur pays de naissance, liens vers la fiche du pays et vers la personnalité | Fait : Latimer, West, Croak, sans carte d'Afrique | migration 58, `2fd6bc91` |
+| Découvertes : inventions d'actualité | En partie : le micro (West) et la téléphonie par internet (Croak) ; ni le téléphone ni internet eux-mêmes | `2fd6bc91` |
+| Jeux placés dans les applications concernées | Fait pour Afripulse, Codimoi et Afroculture ; reste Afrolang et Africa Live | `2fd6bc91` |
+| « Tu veux jouer ? » à la connexion | Fait, avec « Ne plus me le proposer » | `2fd6bc91` |
+| Bâtisseurs d'Afrique : top 3 des pays en pourcentage | Pas fait : aucun écran ne porte ce nom, à préciser avec Issa | — |
+| Langue d'Afrique (plusieurs pays à cocher) et Alliances interethniques | Faits, en relecture : 22 langues (pays de statut officiel ou national à cocher, pays de grande communauté acceptés) dans Afrolang, 22 peuples et 69 alliances sourcées (dont Abbey et Dida) dans Codimoi. Les 44 épreuves attendent d'être relues avant publication ; les alliances mériteraient un référent culturel par pays | migration 60 |
+| Comparaison avec la liste « 34 jeux » | Pas faite : la liste n'est pas dans le dépôt | — |
+| Page des partenaires et des bailleurs, annonces dans le fil | Fait : demande, validation par l'équipe, annonces relues, ciblées par pays | migration 57, `5cb1d5e2` |
+
+### Les points à vérifier
+
+| Point | État | Où |
+|---|---|---|
+| Fil d'actualité plus varié | Fait : sites, plats, personnalités et Découvertes intercalés, jamais plus de 2 publications de la même source à la suite | `bad4e1f4` |
+| Coffre-fort privé dans Codimoi et l'arbre généalogique | Fait : documents chiffrés, visibles des seuls proches invités, journal des ouvertures, rattachables à une personne de l'arbre | migration 59 |
+| Sahara occidental comme sur la carte des Nations Unies | Fait : territoire distinct, limite avec le Maroc en pointillé sur les 4 cartes du site | sans migration |
+| Logo avec la nouvelle carte | Chez Richemont | — |
+| Partage et compatibilité avec les réseaux sociaux | Fait : un lien collé dans WhatsApp, Facebook, LinkedIn, X ou Telegram montre le titre, le texte et la photo de la fiche (vidéos, annonces, formations, profils, initiatives, jeux, plats, contes, concours, filières, programmations) ; bouton « Partager » sur ces fiches, avec la feuille de partage du téléphone | sans migration |
+| Écran de validation des données existantes | À faire | — |
+| Tests de charge et sécurité | À faire. Le travail sur le coffre a déjà fermé une faille : l'adresse `/uploads/` permettait de lire n'importe quel fichier du serveur | — |
+| Données personnelles de Rootstree et d'Africonnect | En partie : le coffre protège les documents de famille ; l'audit des données personnelles reste à faire | — |
+| IA entraînée sur Africans World | À préciser avec Issa | — |
+| Stratégie d'affichage | Après le lancement | — |
+
+### Avant la mise en ligne
+
+- Appeler Angelo, puis faire pousser la branche par un compte qui en a le droit.
+- Coffre : générer `COFFRE_CLE` (`openssl rand -base64 32`), la garder aussi hors du serveur, appliquer la migration 59 et ajouter le volume `coffre_data` aux sauvegardes. Sans cette clé, les documents déposés sont perdus.
+
+### À demander à Issa
+
+- Quel écran il appelle « Bâtisseurs d'Afrique ».
+- La liste « Jeux africains » (34 jeux) et les « 10 projets portés par Africans World ».
+- Ce qu'il attend de l'IA entraînée sur Africans World.
+
 ## Organisation
 
 - **Appeler Angelo avant de pousser** : la refonte de l'apparence risque de casser son travail en cours sur Africamood (Télé) et Afrolang.
