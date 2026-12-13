@@ -239,6 +239,8 @@ const bulle = (id: string): string | null => {
         @mouseleave="hoveredCountry = null"
         @click="handleMapClick(location)"
       />
+      <!-- Limite Maroc / Sahara occidental en pointillé, comme sur la carte de l'ONU. -->
+      <CommonFrontiereSaharaOccidental :remplissage="getMapColor" :classe="iso => classePays?.(iso)" classe-trait="map-path" />
       <!-- Calque superposé (étoiles, cadenas…), placé dans le repère de la carte. -->
       <slot name="calque" :centres="centres" />
     </svg>

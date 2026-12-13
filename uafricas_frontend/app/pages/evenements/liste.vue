@@ -302,6 +302,8 @@ const handleMapClick = (location: { id: string }) => {
                 @mouseleave="hoveredCountry = null"
                 @click="handleMapClick(location)"
               />
+              <!-- Limite Maroc / Sahara occidental en pointillé, comme sur la carte de l'ONU. -->
+              <CommonFrontiereSaharaOccidental :remplissage="getMapColor" />
             </svg>
 
             <div

@@ -17,6 +17,8 @@
           @mouseleave="survole = null"
           @click="surClic(location)"
         />
+        <!-- Limite Maroc / Sahara occidental en pointillé, comme sur la carte de l'ONU. -->
+        <CommonFrontiereSaharaOccidental :remplissage="couleurDe" />
       </svg>
 
       <Transition name="af-fondu">
