@@ -39,6 +39,10 @@ const CLASSES: Record<string, { fond: string, texte: string, anneau: string }> =
   rose: { fond: 'bg-af-faux/10', texte: 'text-af-faux', anneau: 'ring-af-faux/30' },
   slate: { fond: 'bg-af-fond', texte: 'text-af-corps', anneau: 'ring-af-bordure' },
   gray: { fond: 'bg-af-fond', texte: 'text-af-corps', anneau: 'ring-af-bordure' },
+  // Couleurs posées par les migrations du jeu, jusque-là rendues en gris
+  emerald: { fond: 'bg-custom-green/10', texte: 'text-custom-green', anneau: 'ring-custom-green/30' },
+  orange: { fond: 'bg-af-or/15', texte: 'text-af-chocolat', anneau: 'ring-af-or/40' },
+  red: { fond: 'bg-af-faux/10', texte: 'text-af-faux', anneau: 'ring-af-faux/30' },
 }
 
 const { t } = useI18n()

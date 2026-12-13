@@ -5,6 +5,19 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use uuid::Uuid;
 
+/// Lit un champ `Option<Option<T>>` de modification partielle : absent = ne pas
+/// toucher (`None`), `null` = effacer (`Some(None)`), valeur = remplacer.
+///
+/// Sans lui, serde lit `null` comme un champ absent : un plafond, une catégorie
+/// ou un paramètre de badge ne pouvait jamais être vidé.
+fn absent_ou_nul<'de, T, D>(d: D) -> Result<Option<Option<T>>, D::Error>
+where
+    T: Deserialize<'de>,
+    D: serde::Deserializer<'de>,
+{
+    Option::<T>::deserialize(d).map(Some)
+}
+
 /// Règle de barème (édition admin).
 ///
 /// `instrumentee` dit si le **code** émet réellement ce `type_action` (catalogue
@@ -49,9 +62,13 @@ pub struct ModifierRegleRequest {
     pub libelle: Option<String>,
     pub points: Option<i32>,
     pub reputation_delta: Option<i32>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub plafond_journalier: Option<Option<i32>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub plafond_mensuel: Option<Option<i32>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub seuil_declencheur: Option<Option<i32>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub categorie_id: Option<Option<Uuid>>,
     pub actif: Option<bool>,
 }
@@ -98,9 +115,12 @@ pub struct CreerCategorieRequest {
 #[derive(Deserialize)]
 pub struct ModifierCategorieRequest {
     pub libelle: Option<String>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub description: Option<Option<String>>,
     pub ordre: Option<i16>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub couleur: Option<Option<String>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub icone: Option<Option<String>>,
     pub actif: Option<bool>,
 }
@@ -127,6 +147,7 @@ pub struct CreerPalierRequest {
 #[derive(Deserialize)]
 pub struct ModifierPalierRequest {
     pub points: Option<i32>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub type_objet: Option<Option<String>>,
     pub actif: Option<bool>,
 }
@@ -263,13 +284,20 @@ pub struct CreerBadgeRequest {
 pub struct ModifierBadgeRequest {
     pub libelle: Option<String>,
     pub description: Option<String>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub couleur: Option<Option<String>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub icone: Option<Option<String>>,
     pub manuel: Option<bool>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub type_condition: Option<Option<String>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub parametre_action: Option<Option<String>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub parametre_categorie_id: Option<Option<Uuid>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub parametre_niveau_code: Option<Option<String>>,
+    #[serde(default, deserialize_with = "absent_ou_nul")]
     pub seuil: Option<Option<i32>>,
     pub ordre: Option<i16>,
     pub actif: Option<bool>,

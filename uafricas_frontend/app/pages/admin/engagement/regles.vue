@@ -1,9 +1,16 @@
 <script setup lang="ts">
 /**
- * Back-office : règles de points et paliers de popularité (daisyUI autorisé ici).
+ * Back-office : le barème d'engagement, lu comme une règle du jeu.
  *
- * Les niveaux ont leur écran dédié (`/admin/engagement/niveaux`) : leurs mutations
- * rebasculent tous les comptes et méritent leur propre retour d'information.
+ * Lecture d'abord : une ligne par règle active, regroupée par catégorie, en
+ * phrase claire. Modifier ouvre un panneau avec un aperçu de ce que la règle
+ * peut rapporter et les badges qui en dépendent. Les règles inactives et les
+ * paliers de popularité (mécanisme remplacé par le crédit unitaire du j'aime)
+ * passent dans « Archivées ».
+ *
+ * Une règle inactive n'est jamais supprimée quand elle a déjà crédité : son
+ * montant d'origine est gardé et la réactiver rétablit le crédit sans
+ * redéploiement.
  */
 import { computed, ref, onMounted } from 'vue'
 import {
@@ -12,516 +19,499 @@ import {
   type AdminPalier,
   type AdminCategorie,
   type AdminActionDisponible,
+  type AdminBadge,
 } from '~/composables/useAdminEngagement'
 
 definePageMeta({ layout: 'admin', middleware: ['admin'] })
+useHead({ title: 'Barème, Administration' })
 
 const {
   listerRegles, listerActionsDisponibles, creerRegle, modifierRegle, supprimerRegle,
-  listerCategories,
-  listerPaliers, creerPalier, modifierPalier, desactiverPalier,
+  listerCategories, listerPaliers, listerBadges,
 } = useAdminEngagement()
 
 const regles = ref<AdminRegle[]>([])
 const paliers = ref<AdminPalier[]>([])
 const categories = ref<AdminCategorie[]>([])
+const badges = ref<AdminBadge[]>([])
 const actionsDisponibles = ref<AdminActionDisponible[]>([])
 const chargement = ref(true)
+const erreurChargement = ref('')
 const message = ref('')
-const erreur = ref('')
-
-/** Familles de contenus auxquelles un palier peut être restreint (miroir du serveur). */
-const FAMILLES = [
-  'codimoi', 'factcheck', 'video', 'biblio_humaine',
-  'chaine_tv', 'station_radio',
-  'emission_tele', 'emission_radio', 'episode_tele', 'episode_radio',
-]
-
-const nouveauPalier = ref<{ seuil_likes: number, points: number, type_objet: string }>({
-  seuil_likes: 0, points: 0, type_objet: '',
-})
-
-const formulaireRegle = ref(false)
-const nouvelleRegle = ref({
-  type_action: '',
-  libelle: '',
-  points: 0,
-  reputation_delta: 0,
-  plafond_journalier: null as number | null,
-  plafond_mensuel: null as number | null,
-  seuil_declencheur: null as number | null,
-  categorie_id: '' as string,
-})
 
 const rafraichir = async () => {
   chargement.value = true
-  ;[regles.value, paliers.value, categories.value, actionsDisponibles.value] = await Promise.all([
-    listerRegles(), listerPaliers(), listerCategories(), listerActionsDisponibles(),
-  ])
-  chargement.value = false
+  erreurChargement.value = ''
+  try {
+    ;[regles.value, paliers.value, categories.value, actionsDisponibles.value, badges.value] = await Promise.all([
+      listerRegles(), listerPaliers(), listerCategories(), listerActionsDisponibles(), listerBadges(),
+    ])
+  } catch {
+    erreurChargement.value = 'Le barème n\'a pas pu être chargé.'
+  } finally {
+    chargement.value = false
+  }
 }
-
 onMounted(rafraichir)
 
 const notifier = (m: string) => {
   message.value = m
-  erreur.value = ''
-  setTimeout(() => { message.value = '' }, 2500)
+  setTimeout(() => { if (message.value === m) message.value = '' }, 3000)
 }
 
-/** Les 409/400 du serveur portent un message français explicite : on l'affiche tel quel. */
-const signaler = (e: unknown) => {
-  message.value = ''
-  const data = (e as { data?: { error?: string } })?.data
-  erreur.value = data?.error || 'L\'opération a échoué.'
+const messageErreur = (e: unknown) =>
+  (e as { data?: { error?: string } })?.data?.error || 'L\'opération a échoué.'
+
+// ── Lecture : groupes par catégorie ─────────────────────────────────────────
+
+interface Groupe { cle: string, libelle: string, icone: string, regles: AdminRegle[] }
+
+const groupes = computed<Groupe[]>(() => {
+  const actives = regles.value.filter(r => r.actif)
+  const liste: Groupe[] = [...categories.value]
+    .sort((a, b) => a.ordre - b.ordre)
+    .map(c => ({
+      cle: c.id,
+      libelle: c.libelle,
+      icone: c.icone || 'layer-group',
+      regles: actives.filter(r => r.categorie_id === c.id),
+    }))
+  const sansCategorie = actives.filter(r => !r.categorie_id)
+  if (sansCategorie.length) liste.push({ cle: 'aucune', libelle: 'Sans catégorie', icone: 'circle-question', regles: sansCategorie })
+  // Les règles qui créditent d'abord, les compteurs à 0 point ensuite
+  for (const g of liste) g.regles.sort((a, b) => Math.abs(b.points) - Math.abs(a.points) || a.libelle.localeCompare(b.libelle))
+  return liste.filter(g => g.regles.length)
+})
+
+const archivees = computed(() => regles.value.filter(r => !r.actif))
+const nombreActives = computed(() => regles.value.length - archivees.value.length)
+const archivesOuvertes = ref(false)
+
+const badgesDe = (r: AdminRegle) => badgesDeRegle(r, badges.value)
+
+/** Une alerte par règle, seulement quand il y a quelque chose à faire. */
+const alerteRegle = (r: AdminRegle): string | null => {
+  if (!r.instrumentee) return 'Le code n\'émet pas cette action : elle ne créditera rien.'
+  if (r.actif && r.nombre_mouvements === 0 && r.points !== 0) return 'Jamais déclenchée.'
+  return null
 }
 
-// ── Règles ──────────────────────────────────────────────────────────────────
+const nombre = (n: number) => n.toLocaleString('fr-FR')
 
-/** Les actions du catalogue pas encore couvertes par une règle. */
+// ── Panneau : modifier ou créer ─────────────────────────────────────────────
+
+interface Formulaire {
+  type_action: string
+  libelle: string
+  categorie_id: string | null
+  points: number
+  reputation_delta: number
+  plafond_journalier: number | null
+  plafond_mensuel: number | null
+  seuil_declencheur: number | null
+  actif: boolean
+}
+
+const panneau = ref(false)
+/** Règle modifiée ; nulle quand on en crée une */
+const enCours = ref<AdminRegle | null>(null)
+const form = ref<Formulaire>(vierge())
+const enregistrement = ref(false)
+const erreurPanneau = ref('')
+
+function vierge(): Formulaire {
+  return {
+    type_action: '', libelle: '', categorie_id: null, points: 1, reputation_delta: 0,
+    plafond_journalier: null, plafond_mensuel: null, seuil_declencheur: null, actif: true,
+  }
+}
+
+const ouvrir = (r: AdminRegle) => {
+  enCours.value = r
+  form.value = {
+    type_action: r.type_action,
+    libelle: r.libelle,
+    categorie_id: r.categorie_id,
+    points: r.points,
+    reputation_delta: r.reputation_delta,
+    plafond_journalier: r.plafond_journalier,
+    plafond_mensuel: r.plafond_mensuel,
+    seuil_declencheur: r.seuil_declencheur,
+    actif: r.actif,
+  }
+  erreurPanneau.value = ''
+  panneau.value = true
+}
+
+const nouvelle = () => {
+  enCours.value = null
+  form.value = vierge()
+  erreurPanneau.value = ''
+  panneau.value = true
+}
+
+/** Les actions branchées dans le code et pas encore couvertes par une règle. */
 const actionsSansRegle = computed(() => actionsDisponibles.value.filter(a => !a.regle_existante))
 
-/** Pré-remplit le formulaire depuis le catalogue : évite la faute de frappe sur la clé. */
-const choisirAction = (typeAction: string) => {
-  const a = actionsDisponibles.value.find(x => x.type_action === typeAction)
-  if (a && !nouvelleRegle.value.libelle) nouvelleRegle.value.libelle = a.libelle_defaut
+const choisirAction = (a: AdminActionDisponible) => {
+  form.value.type_action = a.type_action
+  if (!form.value.libelle) form.value.libelle = a.libelle_defaut
 }
 
-const enregistrerRegle = async (r: AdminRegle) => {
-  try {
-    await modifierRegle(r.id, {
-      libelle: r.libelle,
-      points: r.points,
-      reputation_delta: r.reputation_delta,
-      plafond_journalier: r.plafond_journalier,
-      plafond_mensuel: r.plafond_mensuel,
-      seuil_declencheur: r.seuil_declencheur,
-      categorie_id: r.categorie_id,
-      actif: r.actif,
-    })
-    notifier('Règle enregistrée')
-  } catch (e) { signaler(e) }
-}
+/** Un champ numérique vidé revient en `""` : on le ramène à « pas de limite ». */
+const nul = (v: number | null | string) => (v === '' || v == null ? null : Number(v))
 
-const ajouterRegle = async () => {
-  const f = nouvelleRegle.value
-  if (!f.type_action.trim() || !f.libelle.trim()) {
-    erreur.value = 'L\'action et le libellé sont obligatoires.'
-    return
+const apercu = computed(() => apercuRegle({
+  points: Number(form.value.points) || 0,
+  plafond_journalier: nul(form.value.plafond_journalier),
+  plafond_mensuel: nul(form.value.plafond_mensuel),
+  seuil_declencheur: nul(form.value.seuil_declencheur),
+}))
+
+const badgesDuFormulaire = computed(() => enCours.value ? badgesDe({ ...enCours.value, categorie_id: form.value.categorie_id }) : [])
+
+/** Un plafond inférieur aux points d'une occurrence bloque tout crédit : le dire avant. */
+const plafondTropBas = computed(() => {
+  const p = Number(form.value.points) || 0
+  const j = nul(form.value.plafond_journalier)
+  return p > 0 && j != null && j < p
+})
+
+const enregistrer = async () => {
+  const f = form.value
+  if (!f.libelle.trim()) { erreurPanneau.value = 'Le libellé est obligatoire.'; return }
+  if (!enCours.value && !f.type_action.trim()) { erreurPanneau.value = 'Choisissez l\'action à récompenser.'; return }
+  enregistrement.value = true
+  erreurPanneau.value = ''
+  const corps = {
+    libelle: f.libelle.trim(),
+    categorie_id: f.categorie_id || null,
+    points: Number(f.points) || 0,
+    reputation_delta: Number(f.reputation_delta) || 0,
+    plafond_journalier: nul(f.plafond_journalier),
+    plafond_mensuel: nul(f.plafond_mensuel),
+    seuil_declencheur: nul(f.seuil_declencheur),
+    actif: f.actif,
   }
   try {
-    await creerRegle({
-      type_action: f.type_action.trim(),
-      libelle: f.libelle.trim(),
-      points: f.points,
-      reputation_delta: f.reputation_delta,
-      plafond_journalier: f.plafond_journalier,
-      plafond_mensuel: f.plafond_mensuel,
-      seuil_declencheur: f.seuil_declencheur,
-      categorie_id: f.categorie_id || null,
-    })
-    formulaireRegle.value = false
-    nouvelleRegle.value = {
-      type_action: '', libelle: '', points: 0, reputation_delta: 0,
-      plafond_journalier: null, plafond_mensuel: null, seuil_declencheur: null, categorie_id: '',
+    if (enCours.value) {
+      await modifierRegle(enCours.value.id, corps)
+      notifier(`« ${corps.libelle} » enregistrée.`)
+    } else {
+      await creerRegle({ type_action: f.type_action.trim(), ...corps })
+      notifier(`« ${corps.libelle} » ajoutée au barème.`)
     }
+    panneau.value = false
     await rafraichir()
-    notifier('Règle créée')
-  } catch (e) { signaler(e) }
+  } catch (e) {
+    erreurPanneau.value = messageErreur(e)
+  } finally {
+    enregistrement.value = false
+  }
 }
 
-const retirerRegle = async (r: AdminRegle) => {
-  if (r.nombre_mouvements > 0) {
-    erreur.value = 'Cette règle a déjà attribué des points : décochez « Actif » au lieu de la supprimer.'
-    return
+/** Archiver = désactiver : la règle garde son montant et se réactive d'un clic. */
+const basculerActif = async (r: AdminRegle, actif: boolean) => {
+  try {
+    await modifierRegle(r.id, { actif })
+    notifier(actif ? `« ${r.libelle} » réactivée : elle crédite de nouveau.` : `« ${r.libelle} » archivée.`)
+    panneau.value = false
+    await rafraichir()
+  } catch (e) {
+    erreurPanneau.value = messageErreur(e)
   }
-  if (!confirm(`Supprimer définitivement la règle « ${r.libelle} » ?`)) return
+}
+
+const supprimer = async (r: AdminRegle) => {
+  if (!confirm(`Supprimer définitivement la règle « ${r.libelle} » ? Elle n'a jamais crédité personne.`)) return
   try {
     await supprimerRegle(r.id)
+    notifier(`« ${r.libelle} » supprimée.`)
+    panneau.value = false
     await rafraichir()
-    notifier('Règle supprimée')
-  } catch (e) { signaler(e) }
-}
-
-// ── Filtre d'état des règles (feature 008) ──────────────────────────────────
-//
-// Depuis le recadrage, 3 règles sont actives et 9 inactives : l'état devient
-// l'information la plus importante de l'écran, alors qu'il n'était jusqu'ici
-// qu'une case à cocher perdue en avant-dernière colonne.
-const filtreEtat = ref<'toutes' | 'actives' | 'inactives'>('toutes')
-
-/** Les actives d'abord : une règle inactive ne doit pas se lire comme une active. */
-const reglesAffichees = computed(() => {
-  const filtrees = regles.value.filter((r) =>
-    filtreEtat.value === 'actives' ? r.actif
-      : filtreEtat.value === 'inactives' ? !r.actif
-        : true,
-  )
-  return [...filtrees].sort((a, b) => Number(b.actif) - Number(a.actif))
-})
-
-const nombreActives = computed(() => regles.value.filter((r) => r.actif).length)
-const nombreInactives = computed(() => regles.value.length - nombreActives.value)
-
-// ── Paliers, groupés par famille ────────────────────────────────────────────
-
-/** Les paliers globaux d'abord, puis un groupe par famille restreinte. */
-const paliersGroupes = computed(() => {
-  const groupes = new Map<string, AdminPalier[]>()
-  for (const p of paliers.value) {
-    const cle = p.type_objet ?? ''
-    if (!groupes.has(cle)) groupes.set(cle, [])
-    groupes.get(cle)!.push(p)
+  } catch (e) {
+    erreurPanneau.value = messageErreur(e)
   }
-  return [...groupes.entries()]
-    .sort(([a], [b]) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)))
-    .map(([famille, liste]) => ({ famille, liste }))
-})
-
-const enregistrerPalier = async (p: AdminPalier) => {
-  try {
-    await modifierPalier(p.id, { points: p.points, actif: p.actif })
-    notifier('Palier enregistré')
-  } catch (e) { signaler(e) }
 }
 
-const ajouterPalier = async () => {
-  if (nouveauPalier.value.seuil_likes <= 0) {
-    erreur.value = 'Le seuil de « j\'aime » doit être positif.'
-    return
-  }
-  try {
-    await creerPalier(
-      nouveauPalier.value.seuil_likes,
-      nouveauPalier.value.points,
-      nouveauPalier.value.type_objet || null,
-    )
-    nouveauPalier.value = { seuil_likes: 0, points: 0, type_objet: '' }
-    await rafraichir()
-    notifier('Palier ajouté')
-  } catch (e) { signaler(e) }
-}
+// ── Paliers (archivés) ──────────────────────────────────────────────────────
 
-const retirerPalier = async (p: AdminPalier) => {
-  try {
-    await desactiverPalier(p.id)
-    await rafraichir()
-  } catch (e) { signaler(e) }
-}
+const libelleFamille = (f: string | null) => (f ? f.replace(/_/g, ' ') : 'toutes familles')
 </script>
 
 <template>
-  <div class="p-6 space-y-8">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-2xl font-bold">Engagement, Barème</h1>
+  <div class="space-y-6 p-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">Barème</h1>
+        <p class="text-sm text-base-content/70">
+          Ce qui rapporte des points aux membres. Trois sources créditent : j'aime, partages et cadeaux reçus ;
+          les autres règles comptent pour la réputation et les badges.
+        </p>
+      </div>
       <div class="flex flex-wrap gap-2">
-        <NuxtLink to="/admin/engagement/categories" class="btn btn-sm btn-outline">
-          <font-awesome-icon icon="fa-solid fa-layer-group" /> Catégories
-        </NuxtLink>
-        <NuxtLink to="/admin/engagement/niveaux" class="btn btn-sm btn-outline">
-          <font-awesome-icon icon="fa-solid fa-medal" /> Niveaux
-        </NuxtLink>
-        <NuxtLink to="/admin/engagement/journal" class="btn btn-sm btn-outline">
-          <font-awesome-icon icon="fa-solid fa-list" /> Journal des points
-        </NuxtLink>
+        <NuxtLink to="/admin/engagement/categories" class="btn btn-sm btn-ghost">Catégories</NuxtLink>
+        <NuxtLink to="/admin/engagement/niveaux" class="btn btn-sm btn-ghost">Niveaux</NuxtLink>
+        <button class="btn btn-sm btn-primary" @click="nouvelle">
+          <font-awesome-icon icon="fa-solid fa-plus" /> Nouvelle règle
+        </button>
       </div>
     </div>
 
-    <div v-if="message" class="alert alert-success py-2">{{ message }}</div>
-    <div v-if="erreur" class="alert alert-error py-2">{{ erreur }}</div>
-    <div v-if="chargement" class="loading loading-spinner" />
+    <div v-if="message" role="status" class="alert alert-success py-2 text-sm">{{ message }}</div>
+
+    <div v-if="chargement" class="space-y-3" aria-busy="true">
+      <div v-for="n in 4" :key="n" class="skeleton h-16 w-full" />
+    </div>
+
+    <div v-else-if="erreurChargement" class="alert alert-error py-2 text-sm">
+      {{ erreurChargement }}
+      <button class="btn btn-xs" @click="rafraichir">Réessayer</button>
+    </div>
 
     <template v-else>
-      <!-- ─── Règles ─── -->
-      <section class="space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-semibold">
-            Règles de points
-            <span class="badge badge-success badge-sm ml-2">{{ nombreActives }} active(s)</span>
-            <span class="badge badge-ghost badge-sm">{{ nombreInactives }} inactive(s)</span>
-          </h2>
-          <div class="flex items-center gap-2">
-            <select v-model="filtreEtat" class="select select-sm select-bordered">
-              <option value="toutes">Toutes</option>
-              <option value="actives">Actives seulement</option>
-              <option value="inactives">Inactives seulement</option>
-            </select>
-            <button class="btn btn-sm btn-primary" @click="formulaireRegle = !formulaireRegle">
-              <font-awesome-icon :icon="formulaireRegle ? 'fa-solid fa-xmark' : 'fa-solid fa-plus'" />
-              {{ formulaireRegle ? 'Annuler' : 'Nouvelle règle' }}
+      <p class="text-sm text-base-content/70">
+        {{ nombreActives }} règles actives · {{ archivees.length }} archivées
+      </p>
+
+      <!-- ─── Règles actives, par catégorie ─── -->
+      <section
+        v-for="g in groupes"
+        :key="g.cle"
+        class="rounded-box border border-base-300 bg-base-100"
+        :aria-labelledby="`groupe-${g.cle}`"
+      >
+        <h2 :id="`groupe-${g.cle}`" class="flex items-center gap-2 border-b border-base-300 px-4 py-2.5 text-sm font-semibold">
+          <font-awesome-icon :icon="`fa-solid fa-${g.icone}`" class="text-primary" />
+          {{ g.libelle }}
+          <span class="font-normal text-base-content/60">{{ g.regles.length }} règle{{ g.regles.length > 1 ? 's' : '' }}</span>
+        </h2>
+        <ul class="divide-y divide-base-300">
+          <li v-for="r in g.regles" :key="r.id">
+            <button
+              type="button"
+              class="flex w-full items-center gap-4 px-4 py-3 text-start hover:bg-base-200 focus-visible:bg-base-200 focus-visible:outline-none"
+              @click="ouvrir(r)"
+            >
+              <span class="min-w-0 flex-1">
+                <span class="block font-medium">{{ r.libelle }}</span>
+                <span class="block text-xs text-base-content/70">
+                  {{ [...detailsRegle(r), `déclenchée ${nombre(r.nombre_mouvements)} fois`].join(' · ') }}
+                </span>
+                <span v-if="badgesDe(r).length" class="mt-0.5 block text-xs text-base-content/60">
+                  Compte pour {{ badgesDe(r).map(b => `« ${b.libelle} »`).join(', ') }}
+                </span>
+                <span v-if="alerteRegle(r)" class="mt-0.5 block text-xs text-warning">
+                  <font-awesome-icon icon="fa-solid fa-triangle-exclamation" /> {{ alerteRegle(r) }}
+                </span>
+              </span>
+              <span
+                class="w-14 shrink-0 text-end text-lg font-semibold tabular-nums"
+                :class="r.points > 0 ? 'text-success' : r.points < 0 ? 'text-error' : 'text-base-content/40'"
+              >{{ signe(r.points) }}</span>
+              <font-awesome-icon icon="fa-solid fa-chevron-right" class="text-xs text-base-content/40" />
             </button>
-          </div>
-        </div>
-
-        <!--
-          Une règle désactivée n'est PAS supprimée : son montant d'origine est
-          conservé et la réactiver rétablit le crédit sans redéploiement. C'est
-          la contrepartie exacte du recadrage, encore faut-il que le lecteur de
-          l'écran le sache avant de conclure que le barème a été amputé.
-        -->
-        <div class="alert alert-info py-2 text-sm">
-          <font-awesome-icon icon="fa-solid fa-circle-info" />
-          <span>
-            Le barème repose sur <strong>trois sources</strong> : j'aime reçus, partages reçus
-            et cadeaux virtuels reçus. Les autres règles sont <strong>désactivées, pas
-            supprimées</strong> : leurs montants d'origine sont conservés et les réactiver
-            rétablit le crédit immédiatement. Vérifiez toutefois la mention
-            « non instrumentée » : une règle réactivée dont plus aucun code n'émet l'action
-            ne créditerait rien.
-          </span>
-        </div>
-
-        <!--
-          Piège de paramétrage n°1 : le moteur compare la SOMME DES POINTS du jour
-          au plafond. Un administrateur qui saisit « 3 » en croyant limiter à 3
-          actions plafonne en réalité à 3 points.
-        -->
-        <div class="alert alert-info py-2 text-sm">
-          <font-awesome-icon icon="fa-solid fa-circle-info" />
-          <span>
-            Les plafonds sont exprimés <strong>en points, pas en nombre d'actions</strong>.
-            « 3 bonus de 10 points par jour » se paramètre donc à <strong>30</strong>, pas à 3.
-          </span>
-        </div>
-
-        <!-- Création : le catalogue d'actions d'abord -->
-        <div v-if="formulaireRegle" class="card bg-base-200">
-          <div class="card-body gap-3">
-            <h3 class="font-semibold">Créer une règle</h3>
-
-            <div v-if="actionsSansRegle.length > 0" class="space-y-1">
-              <p class="text-sm">
-                Actions <strong>branchées dans le code</strong> et pas encore couvertes par une règle :
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <button
-                  v-for="a in actionsSansRegle"
-                  :key="a.type_action"
-                  type="button"
-                  class="btn btn-xs btn-outline"
-                  :title="`Module : ${a.module}`"
-                  @click="nouvelleRegle.type_action = a.type_action; choisirAction(a.type_action)"
-                >
-                  {{ a.libelle_defaut }}
-                </button>
-              </div>
-            </div>
-            <p v-else class="text-sm opacity-70">
-              Toutes les actions instrumentées par le code sont déjà couvertes par une règle.
-            </p>
-
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-              <label class="form-control">
-                <span class="label-text text-xs">Action (clé technique)</span>
-                <input
-                  v-model="nouvelleRegle.type_action"
-                  class="input input-sm input-bordered font-mono"
-                  placeholder="ex. contribution_validee"
-                >
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Libellé affiché</span>
-                <input v-model="nouvelleRegle.libelle" class="input input-sm input-bordered">
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Catégorie</span>
-                <select v-model="nouvelleRegle.categorie_id" class="select select-sm select-bordered">
-                  <option value="">aucune</option>
-                  <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.libelle }}</option>
-                </select>
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Points (négatif = malus)</span>
-                <input v-model.number="nouvelleRegle.points" type="number" class="input input-sm input-bordered">
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Réputation</span>
-                <input v-model.number="nouvelleRegle.reputation_delta" type="number" class="input input-sm input-bordered">
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Plafond / jour (points)</span>
-                <input v-model.number="nouvelleRegle.plafond_journalier" type="number" class="input input-sm input-bordered" placeholder="∞">
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Plafond / mois (points)</span>
-                <input v-model.number="nouvelleRegle.plafond_mensuel" type="number" class="input input-sm input-bordered" placeholder="∞">
-              </label>
-              <label class="form-control">
-                <span class="label-text text-xs">Seuil déclencheur (occurrences)</span>
-                <input v-model.number="nouvelleRegle.seuil_declencheur" type="number" class="input input-sm input-bordered" placeholder="immédiat">
-              </label>
-            </div>
-
-            <div class="card-actions justify-end">
-              <button class="btn btn-sm btn-success" @click="ajouterRegle">Créer la règle</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="table table-zebra table-sm">
-            <thead>
-              <tr>
-                <th>Action</th><th>Libellé</th><th>Catégorie</th><th>Points</th><th>Réputation</th>
-                <th>Plafond / jour</th><th>Plafond / mois</th><th>Seuil décl.</th>
-                <th>Mouvements</th><th>Actif</th><th />
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="r in reglesAffichees" :key="r.id" :class="{ 'opacity-60': !r.actif }">
-                <td class="font-mono text-xs">
-                  <span
-                    class="mr-1.5 inline-block size-2 rounded-full align-middle"
-                    :class="r.actif ? 'bg-success' : 'bg-base-300'"
-                    :title="r.actif ? 'Règle active' : 'Règle inactive : ne crédite rien'"
-                  />
-                  {{ r.type_action }}
-                  <!--
-                    Les règles du jeu (feature 013) sont à 0 point PAR CONSTRUCTION :
-                    le jeu ne crédite aucun point d'engagement. Elles portent la
-                    réputation et servent de compteur aux badges `jeu_*`. Les
-                    désactiver comme « inutiles » figerait ces badges.
-                  -->
-                  <span
-                    v-if="r.type_action.startsWith('jeu_')"
-                    class="badge badge-ghost badge-xs ml-1 align-middle"
-                    title="Activités ludiques : 0 point par construction, la règle porte la réputation et compte pour les badges du jeu. La désactiver fige aussi le badge associé."
-                  >jeu · 0 point voulu</span>
-                  <!--
-                    Sans cette mention, une règle créée pour une action que le code
-                    n'émet pas resterait silencieusement stérile : c'est le bug le
-                    plus coûteux à diagnostiquer du paramétrage.
-                  -->
-                  <span
-                    v-if="!r.instrumentee"
-                    class="badge badge-warning badge-sm mt-1 block whitespace-normal text-left"
-                  >
-                    non instrumentée : aucun point ne sera attribué tant que le code n'émet pas cette action
-                  </span>
-                </td>
-                <td><input v-model="r.libelle" class="input input-sm input-bordered w-44"></td>
-                <td>
-                  <select v-model="r.categorie_id" class="select select-sm select-bordered w-36">
-                    <option :value="null">aucune</option>
-                    <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.libelle }}</option>
-                  </select>
-                </td>
-                <td><input v-model.number="r.points" type="number" class="input input-sm input-bordered w-20"></td>
-                <td><input v-model.number="r.reputation_delta" type="number" class="input input-sm input-bordered w-20"></td>
-                <td><input v-model.number="r.plafond_journalier" type="number" class="input input-sm input-bordered w-24" placeholder="∞"></td>
-                <td><input v-model.number="r.plafond_mensuel" type="number" class="input input-sm input-bordered w-24" placeholder="∞"></td>
-                <td><input v-model.number="r.seuil_declencheur" type="number" class="input input-sm input-bordered w-20" placeholder="-"></td>
-                <td class="text-xs">
-                  {{ r.nombre_mouvements }}
-                  <span v-if="r.actif && r.instrumentee && r.nombre_mouvements === 0" class="block text-warning">
-                    jamais déclenchée
-                  </span>
-                </td>
-                <td><input v-model="r.actif" type="checkbox" class="toggle toggle-sm"></td>
-                <td class="flex gap-1">
-                  <button class="btn btn-xs btn-primary" @click="enregistrerRegle(r)">Enregistrer</button>
-                  <button
-                    class="btn btn-xs btn-error btn-outline"
-                    :disabled="r.nombre_mouvements > 0"
-                    :title="r.nombre_mouvements > 0
-                      ? 'Règle déjà utilisée : désactivez-la plutôt'
-                      : 'Supprimer'"
-                    @click="retirerRegle(r)"
-                  >
-                    <font-awesome-icon icon="fa-solid fa-trash" />
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+          </li>
+        </ul>
       </section>
 
-      <!-- ─── Paliers de popularité, groupés par famille ─── -->
-      <section class="space-y-3">
-        <h2 class="text-lg font-semibold">
-          Paliers de popularité (« j'aime » → points)
-          <span class="badge badge-ghost badge-sm ml-2">mécanisme remplacé</span>
-        </h2>
-
-        <!--
-          L'écran est conservé, mais il ne pilote plus rien : le laisser tel quel
-          ferait croire qu'y créer un palier crédite encore quelqu'un.
-        -->
-        <div class="alert alert-warning py-2 text-sm">
-          <font-awesome-icon icon="fa-solid fa-triangle-exclamation" />
-          <span>
-            <strong>Ce mécanisme n'est plus alimenté.</strong> Les paliers ont été remplacés
-            par le <strong>crédit unitaire du « j'aime »</strong> : chaque j'aime reçu rapporte
-            désormais les points de la règle <code class="font-mono">jaime_recu</code>, une seule
-            fois par membre et par contenu. Tous les paliers ci-dessous sont inactifs et la règle
-            <code class="font-mono">popularite_palier</code> est désactivée ; la liste n'est
-            conservée que pour une réactivation éventuelle. Un palier ne se déclenche qu'une fois
-            <em>par contenu</em>, jamais par membre : c'est ce qui l'a rendu inutilisable pour
-            récompenser la popularité réelle.
+      <!-- ─── Archivées ─── -->
+      <section class="rounded-box border border-base-300 bg-base-100">
+        <button
+          type="button"
+          class="flex w-full items-center gap-2 px-4 py-2.5 text-start text-sm font-semibold"
+          :aria-expanded="archivesOuvertes"
+          aria-controls="archives"
+          @click="archivesOuvertes = !archivesOuvertes"
+        >
+          <font-awesome-icon :icon="archivesOuvertes ? 'fa-solid fa-chevron-down' : 'fa-solid fa-chevron-right'" class="w-3 text-xs" />
+          Archivées
+          <span class="font-normal text-base-content/60">
+            {{ archivees.length }} règles, {{ paliers.length }} paliers de popularité
           </span>
-        </div>
+        </button>
+        <div v-if="archivesOuvertes" id="archives" class="space-y-4 border-t border-base-300 px-4 py-3">
+          <p class="text-xs text-base-content/70">
+            Une règle archivée ne crédite plus rien, mais garde son montant : la réactiver rétablit le crédit
+            aussitôt.
+          </p>
+          <ul class="divide-y divide-base-300">
+            <li v-for="r in archivees" :key="r.id" class="flex items-center gap-4 py-2">
+              <button type="button" class="min-w-0 flex-1 text-start" @click="ouvrir(r)">
+                <span class="block text-sm text-base-content/80">{{ r.libelle }}</span>
+                <span class="block text-xs text-base-content/60">
+                  {{ signe(r.points) }} points · {{ r.categorie_libelle || 'sans catégorie' }} · déclenchée {{ nombre(r.nombre_mouvements) }} fois
+                  <template v-if="!r.instrumentee"> · le code n'émet plus cette action</template>
+                </span>
+              </button>
+              <button class="btn btn-xs btn-ghost" :disabled="!r.instrumentee" @click="basculerActif(r, true)">
+                Réactiver
+              </button>
+            </li>
+          </ul>
 
-        <!--
-          Sans ce rappel, un administrateur croira que les paliers d'une famille
-          S'AJOUTENT aux globaux, alors qu'ils les remplacent.
-        -->
-        <div class="alert alert-warning py-2 text-sm">
-          <font-awesome-icon icon="fa-solid fa-triangle-exclamation" />
-          <span>
-            Les paliers d'une famille <strong>remplacent</strong> les paliers globaux pour cette
-            famille : ils ne s'y ajoutent pas. Une famille sans palier propre suit les globaux.
-          </span>
-        </div>
-
-        <div v-for="groupe in paliersGroupes" :key="groupe.famille || 'global'" class="card bg-base-200">
-          <div class="card-body gap-2 py-4">
-            <h3 class="text-sm font-semibold">
-              <font-awesome-icon :icon="groupe.famille ? 'fa-solid fa-filter' : 'fa-solid fa-globe'" />
-              {{ groupe.famille ? `Famille « ${groupe.famille} »` : 'Paliers globaux (toutes familles)' }}
-            </h3>
-            <div class="overflow-x-auto">
-              <table class="table table-sm">
-                <thead><tr><th>Seuil (j'aime)</th><th>Points</th><th>Actif</th><th /></tr></thead>
-                <tbody>
-                  <tr v-for="p in groupe.liste" :key="p.id">
-                    <td>{{ p.seuil_likes }}</td>
-                    <td><input v-model.number="p.points" type="number" class="input input-sm input-bordered w-24"></td>
-                    <td><input v-model="p.actif" type="checkbox" class="toggle toggle-sm"></td>
-                    <td class="flex gap-2">
-                      <button class="btn btn-xs btn-primary" @click="enregistrerPalier(p)">Enregistrer</button>
-                      <button class="btn btn-xs btn-error btn-outline" @click="retirerPalier(p)">Désactiver</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="card bg-base-100 border border-base-300">
-          <div class="card-body flex-row flex-wrap items-end gap-3 py-4">
-            <label class="form-control">
-              <span class="label-text text-xs">Seuil (j'aime)</span>
-              <input v-model.number="nouveauPalier.seuil_likes" type="number" class="input input-sm input-bordered w-28" placeholder="ex. 2000">
-            </label>
-            <label class="form-control">
-              <span class="label-text text-xs">Points</span>
-              <input v-model.number="nouveauPalier.points" type="number" class="input input-sm input-bordered w-24" placeholder="ex. 80">
-            </label>
-            <label class="form-control">
-              <span class="label-text text-xs">Famille (vide = global)</span>
-              <select v-model="nouveauPalier.type_objet" class="select select-sm select-bordered w-44">
-                <option value="">Global (toutes familles)</option>
-                <option v-for="f in FAMILLES" :key="f" :value="f">{{ f }}</option>
-              </select>
-            </label>
-            <button class="btn btn-sm btn-success" @click="ajouterPalier">
-              <font-awesome-icon icon="fa-solid fa-plus" /> Ajouter le palier
-            </button>
+          <div v-if="paliers.length">
+            <h3 class="text-sm font-semibold">Paliers de popularité</h3>
+            <p class="text-xs text-base-content/70">
+              Mécanisme remplacé par le crédit de chaque j'aime reçu (règle « J'aime reçu sur un contenu »). Un palier
+              ne se déclenchait qu'une fois par contenu, jamais par membre. Gardés pour mémoire.
+            </p>
+            <ul class="mt-1 text-xs text-base-content/70">
+              <li v-for="p in paliers" :key="p.id" class="tabular-nums">
+                {{ nombre(p.seuil_likes) }} j'aime → {{ signe(p.points) }} points · {{ libelleFamille(p.type_objet) }}
+                <template v-if="p.actif"> · encore actif</template>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
     </template>
+
+    <!-- ─── Panneau de modification ─── -->
+    <AdminPanneau
+      :ouvert="panneau"
+      :titre="enCours ? enCours.libelle : 'Nouvelle règle'"
+      :sous-titre="enCours ? `Clé technique : ${enCours.type_action}` : 'Récompenser une action du site'"
+      @fermer="panneau = false"
+    >
+      <form id="form-regle" class="space-y-5" @submit.prevent="enregistrer">
+        <div v-if="erreurPanneau" role="alert" class="alert alert-error py-2 text-sm">{{ erreurPanneau }}</div>
+
+        <!-- Création : l'action à récompenser, tirée du catalogue -->
+        <fieldset v-if="!enCours" class="space-y-2">
+          <legend class="text-sm font-semibold">Action récompensée</legend>
+          <div v-if="actionsSansRegle.length" class="flex flex-wrap gap-1.5">
+            <button
+              v-for="a in actionsSansRegle"
+              :key="a.type_action"
+              type="button"
+              class="btn btn-xs"
+              :class="form.type_action === a.type_action ? 'btn-primary' : 'btn-outline'"
+              :aria-pressed="form.type_action === a.type_action"
+              @click="choisirAction(a)"
+            >
+              {{ a.libelle_defaut }}
+            </button>
+          </div>
+          <p v-else class="text-xs text-base-content/70">
+            Toutes les actions que le site sait émettre ont déjà leur règle. Une clé saisie à la main ne créditera rien
+            tant que le code ne l'émet pas.
+          </p>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs">Clé technique</span>
+            <input v-model="form.type_action" class="input input-sm input-bordered font-mono" placeholder="ex. contribution_validee">
+          </label>
+        </fieldset>
+
+        <label class="flex flex-col gap-1">
+          <span class="text-sm font-semibold">Ce que fait le membre</span>
+          <input v-model="form.libelle" required class="input input-bordered" placeholder="ex. J'aime reçu sur un contenu">
+          <span class="text-xs text-base-content/60">Lu par les membres dans leur historique de points.</span>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="text-sm font-semibold">Catégorie</span>
+          <select v-model="form.categorie_id" class="select select-bordered">
+            <option :value="null">Aucune</option>
+            <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.libelle }}</option>
+          </select>
+          <span class="text-xs text-base-content/60">
+            Changer de catégorie ne déplace pas les points déjà gagnés.
+          </span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-sm font-semibold">Points</span>
+            <input v-model.number="form.points" type="number" class="input input-bordered tabular-nums">
+            <span class="text-xs text-base-content/60">Négatif : retire des points.</span>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-sm font-semibold">Réputation</span>
+            <input v-model.number="form.reputation_delta" type="number" class="input input-bordered tabular-nums">
+          </label>
+        </div>
+
+        <fieldset class="space-y-2">
+          <legend class="text-sm font-semibold">Limites</legend>
+          <p class="text-xs text-base-content/70">
+            En <strong>points</strong>, pas en nombre d'actions : trois bonus de 10 points par jour se règlent à 30.
+            Vide : pas de limite.
+          </p>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-xs">Par jour</span>
+              <input v-model.number="form.plafond_journalier" type="number" min="0" class="input input-sm input-bordered tabular-nums" placeholder="aucune">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs">Par mois</span>
+              <input v-model.number="form.plafond_mensuel" type="number" min="0" class="input input-sm input-bordered tabular-nums" placeholder="aucune">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-xs">Toutes les N fois</span>
+              <input v-model.number="form.seuil_declencheur" type="number" min="1" class="input input-sm input-bordered tabular-nums" placeholder="chaque fois">
+            </label>
+          </div>
+          <p v-if="plafondTropBas" class="text-xs text-warning">
+            La limite du jour est plus basse que les points d'une seule action : la règle ne créditera rien.
+          </p>
+        </fieldset>
+
+        <div class="rounded-box bg-base-200 p-3 text-sm" aria-live="polite">
+          <p class="text-xs font-semibold uppercase tracking-wide text-base-content/60">Aperçu</p>
+          <p class="mt-1">{{ apercu }}</p>
+        </div>
+
+        <div v-if="enCours" class="space-y-1 text-sm">
+          <p class="font-semibold">Badges qui en dépendent</p>
+          <ul v-if="badgesDuFormulaire.length" class="text-base-content/80">
+            <li v-for="b in badgesDuFormulaire" :key="b.id">
+              « {{ b.libelle }} »
+              <span class="text-base-content/60">· obtenu par {{ nombre(b.nombre_detenteurs) }} membre{{ b.nombre_detenteurs > 1 ? 's' : '' }}</span>
+            </li>
+          </ul>
+          <p v-else class="text-base-content/60">Aucun. Archiver cette règle ne bloque aucun badge.</p>
+          <p v-if="badgesDuFormulaire.length && form.actif" class="text-xs text-base-content/60">
+            Archiver cette règle fige ces badges : plus personne ne pourra les obtenir.
+          </p>
+          <p class="pt-2 text-xs text-base-content/60">
+            Déclenchée {{ nombre(enCours.nombre_mouvements) }} fois.
+            <template v-if="!enCours.instrumentee"> Le code n'émet pas cette action : la règle ne crédite rien.</template>
+          </p>
+        </div>
+      </form>
+
+      <template #pied>
+        <div class="flex w-full flex-wrap items-center gap-2">
+          <template v-if="enCours">
+            <button
+              v-if="enCours.nombre_mouvements === 0"
+              type="button"
+              class="btn btn-sm btn-ghost text-error"
+              @click="supprimer(enCours)"
+            >Supprimer</button>
+            <button
+              v-else-if="enCours.actif"
+              type="button"
+              class="btn btn-sm btn-ghost"
+              @click="basculerActif(enCours, false)"
+            >Archiver</button>
+            <button
+              v-else
+              type="button"
+              class="btn btn-sm btn-ghost"
+              :disabled="!enCours.instrumentee"
+              @click="basculerActif(enCours, true)"
+            >Réactiver</button>
+          </template>
+          <span class="flex-1" />
+          <button type="button" class="btn btn-sm btn-ghost" @click="panneau = false">Annuler</button>
+          <button type="submit" form="form-regle" class="btn btn-sm btn-primary" :disabled="enregistrement">
+            <span v-if="enregistrement" class="loading loading-spinner loading-xs" />
+            {{ enCours ? 'Enregistrer' : 'Ajouter au barème' }}
+          </button>
+        </div>
+      </template>
+    </AdminPanneau>
   </div>
 </template>

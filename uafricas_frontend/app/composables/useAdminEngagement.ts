@@ -285,11 +285,13 @@ export const useAdminEngagement = () => {
     const r = await adminFetch<ApiResponse<AdminJournalPage>>('/api/admin/engagement/journal', { params })
     return r.data ?? { elements: [], total: 0, page: 1, taille: 30 }
   }
-  const ajuster = async (utilisateur_id: string, points: number, reputation_delta: number, motif: string): Promise<void> => {
-    await adminFetch('/api/admin/engagement/ajustement', {
+  /** Renvoie le solde de points du membre après l'ajustement */
+  const ajuster = async (utilisateur_id: string, points: number, reputation_delta: number, motif: string): Promise<number> => {
+    const r = await adminFetch<ApiResponse<{ solde_points: number }>>('/api/admin/engagement/ajustement', {
       method: 'POST',
       body: { utilisateur_id, points, reputation_delta, motif },
     })
+    return r.data?.solde_points ?? 0
   }
 
   // ── Mise en avant d'une contribution (règle +5) ──
