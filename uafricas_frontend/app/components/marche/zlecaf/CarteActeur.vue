@@ -3,6 +3,10 @@
  * Fiche d'un acteur de l'annuaire AfroZMarket : type, nom, pays ou portée
  * continentale, filières, contacts cliquables. L'état n'est montré qu'à son
  * auteur (page « Mes fiches »).
+ *
+ * Toute fiche publiée dit d'où elle vient : « Vérifiée le … » quand
+ * l'organisation l'a inscrite, « Fiche publique » avec sa source quand
+ * l'équipe l'a rédigée d'après un site officiel (migration 62).
  */
 import { typeActeur, LIBELLES_ETAT, type ActeurAPI } from '~/composables/useZlecaf'
 
@@ -21,6 +25,10 @@ const lieu = computed(() => {
 })
 const siteAffiche = computed(() => props.acteur.site_web?.replace(/^https?:\/\//, '').replace(/\/$/, ''))
 const telLien = computed(() => props.acteur.telephone?.replace(/[^\d+]/g, ''))
+
+const { t } = useI18n()
+const { formaterDate } = useFormatLocale()
+const estPublique = computed(() => props.acteur.origine === 'publique')
 </script>
 
 <template>
@@ -53,6 +61,19 @@ const telLien = computed(() => props.acteur.telephone?.replace(/[^\d+]/g, ''))
     </div>
 
     <p class="line-clamp-3 text-[14px]/[1.5] text-af-corps">{{ acteur.description }}</p>
+
+    <p v-if="!avecEtat && estPublique" class="flex flex-wrap items-center gap-x-1.5 text-[12px]/[1.4] text-af-atone">
+      <font-awesome-icon icon="fa-solid fa-landmark" class="size-3" />
+      {{ t('marche.zlecaf.fiche_publique') }}
+      <template v-if="acteur.source_url">
+        ·
+        <a :href="acteur.source_url" target="_blank" rel="noopener noreferrer nofollow" class="underline underline-offset-2 hover:text-af-chocolat">{{ t('marche.zlecaf.source') }}</a>
+      </template>
+    </p>
+    <p v-else-if="!avecEtat && acteur.valide_at" class="flex items-center gap-1.5 text-[12px]/[1.4] font-semibold text-af-vert">
+      <font-awesome-icon icon="fa-solid fa-circle-check" class="size-3" />
+      {{ t('marche.zlecaf.verifiee_le', { date: formaterDate(acteur.valide_at) }) }}
+    </p>
 
     <ul v-if="acteur.filieres.length" class="flex flex-wrap gap-1.5" aria-label="Filières">
       <li

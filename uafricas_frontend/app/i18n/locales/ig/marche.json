@@ -274,5 +274,23 @@
       "compte_valide": "Ndị nchịkwa kwadoro akaụntụ a",
       "compte_invalide": "Ndị nchịkwa akwadobeghị akaụntụ a"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Onye na-emepụta gịnị n'Afrịka, onye ị ga-akpọtụrụ iji zụọ ahịa site n'otu mba gaa na nke ọzọ, na mkpọsa ndị otu.",
+    "recherche_libelle": "Mba ma ọ bụ ngwaahịa",
+    "recherche_placeholder": "Senegal, kashu, kọfị…",
+    "suggestion_pays": "Ibe mba ahụ",
+    "suggestion_filiere": "Ngalaba · mba {n} | Ngalaba · mba {n}",
+    "suggestion_annonces": "Chọọ «{q}» n'ime mkpọsa",
+    "annonces_titre": "Mkpọsa ndị otu",
+    "filtre_pays": "Mba",
+    "tous_pays": "Mba niile",
+    "filtre_ville": "Obodo",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Ozi ọha, nke ndị otu AfricanS chịkọtara",
+    "source": "isi mmalite",
+    "verifiee_le": "Enyochara ya na {date}"
   }
 }

@@ -274,5 +274,23 @@
       "compte_valide": "I-akhawunti iqinisekiswe ngabaphathi",
       "compte_invalide": "I-akhawunti ayiqinisekiswanga ngabaphathi"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Ubani okhiqiza ini e-Afrika, ubani okufanele uxhumane naye ukuze uhwebe usuka kwelinye izwe uye kwelinye, kanye nezikhangiso zamalungu.",
+    "recherche_libelle": "Izwe noma umkhiqizo",
+    "recherche_placeholder": "ISenegal, ukhashu, ikhofi…",
+    "suggestion_pays": "Ikhasi lezwe",
+    "suggestion_filiere": "Umkhakha · izwe {n} | Umkhakha · amazwe {n}",
+    "suggestion_annonces": "Sesha «{q}» ezikhangisweni",
+    "annonces_titre": "Izikhangiso zamalungu",
+    "filtre_pays": "Izwe",
+    "tous_pays": "Wonke amazwe",
+    "filtre_ville": "Idolobha",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Ikhadi lomphakathi, elihlanganiswe yithimba le-AfricanS",
+    "source": "umthombo",
+    "verifiee_le": "Kuqinisekiswe ngo-{date}"
   }
 }

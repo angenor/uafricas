@@ -100,6 +100,11 @@ export interface ActeurAPI {
   site_web: string | null
   logo_url: string | null
   filieres: Array<{ id: string, slug: string, nom: string }>
+  /** `publique` : fiche rédigée par l'équipe d'après `source_url`, pas encore reprise par l'organisation. */
+  origine: 'inscription' | 'publique'
+  source_url?: string | null
+  /** Date de la vérification par l'équipe. */
+  valide_at?: string | null
   etat?: EtatActeur
   motif_refus?: string | null
   created_at?: string

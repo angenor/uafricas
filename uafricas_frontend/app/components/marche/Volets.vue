@@ -1,18 +1,18 @@
 <script setup lang="ts">
 /**
- * Les deux volets d'AfroZMarket : les annonces (vente, troc, don) et la ZLECAf
- * (filières de chaque pays, annuaire des acteurs du commerce). Posé dans le
- * slot `centre` du fil d'Ariane.
+ * Les deux volets d'AfroZMarket. La ZLECAf (filières de chaque pays, annuaire
+ * des acteurs du commerce) vient en premier : c'est l'entrée du module, et la
+ * seule partie remplie dès le départ. Les annonces des membres (vente, troc,
+ * don) suivent. Posé dans le slot `centre` du fil d'Ariane.
  */
 const route = useRoute()
 const VOLETS = [
-  { vers: '/marche-africain', libelle: 'Annonces', icone: 'fa-solid fa-store' },
-  { vers: '/marche-africain/zlecaf', libelle: 'Filières et annuaire', icone: 'fa-solid fa-map-location-dot' },
+  { vers: '/marche-africain', libelle: 'Filières et annuaire', icone: 'fa-solid fa-map-location-dot' },
+  { vers: '/marche-africain/annonces', libelle: 'Annonces', icone: 'fa-solid fa-store' },
 ]
-const actif = (vers: string) =>
-  vers === '/marche-africain/zlecaf'
-    ? route.path.startsWith('/marche-africain/zlecaf')
-    : !route.path.startsWith('/marche-africain/zlecaf')
+const estZlecaf = computed(() =>
+  route.path === '/marche-africain' || route.path === '/marche-africain/' || route.path.startsWith('/marche-africain/zlecaf'))
+const actif = (vers: string) => (vers === '/marche-africain' ? estZlecaf.value : !estZlecaf.value)
 </script>
 
 <template>

@@ -52,7 +52,6 @@ const sInscrire = () => {
       <AfricansFilAriane
         :segments="[
           { libelle: 'AfroZMarket', vers: '/marche-africain' },
-          { libelle: 'Filières et annuaire', vers: '/marche-africain/zlecaf' },
           { libelle: fiche?.pays.nom ?? '…' },
         ]"
       >
@@ -69,7 +68,7 @@ const sInscrire = () => {
 
     <div v-else-if="error || !fiche" class="rounded-lg border border-af-bordure bg-af-surface p-10 text-center">
       <p class="text-[16px]/[1.4] font-semibold text-af-encre">Ce pays n’est pas dans AfroZMarket.</p>
-      <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain/zlecaf">
+      <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain">
         Revenir à la carte
       </AfricansBouton>
     </div>
@@ -85,7 +84,7 @@ const sInscrire = () => {
           <h1 class="text-[28px]/[1.2] text-af-encre">{{ fiche.pays.nom }}</h1>
           <p class="text-[14px]/[1.4] text-af-atone">
             {{ fiche.filieres.length }} filière{{ fiche.filieres.length > 1 ? 's' : '' }} ·
-            {{ fiche.acteurs.length }} acteur{{ fiche.acteurs.length > 1 ? 's' : '' }} vérifié{{ fiche.acteurs.length > 1 ? 's' : '' }}
+            {{ fiche.acteurs.length }} acteur{{ fiche.acteurs.length > 1 ? 's' : '' }}
           </p>
         </div>
         <CommonBoutonPartager class="ml-auto" :texte="`${fiche.pays.nom} : filières et acteurs du commerce, sur AfroZMarket`" />
@@ -104,7 +103,7 @@ const sInscrire = () => {
             </span>
             <div class="min-w-0">
               <NuxtLink
-                :to="{ path: '/marche-africain/zlecaf', query: { filiere: f.slug } }"
+                :to="{ path: '/marche-africain', query: { filiere: f.slug } }"
                 class="text-[16px]/[1.3] font-semibold text-af-encre hover:text-af-chocolat hover:underline"
                 :title="`Où trouve-t-on : ${f.nom} ?`"
               >{{ f.nom }}</NuxtLink>
@@ -136,7 +135,7 @@ const sInscrire = () => {
         </template>
 
         <div v-else class="rounded-lg border border-af-bordure bg-af-surface p-8 text-center">
-          <p class="text-[16px]/[1.4] font-semibold text-af-encre">Aucun acteur vérifié pour l’instant</p>
+          <p class="text-[16px]/[1.4] font-semibold text-af-encre">Aucun acteur pour l’instant</p>
           <p class="mx-auto mt-2 max-w-prose text-[14px]/[1.5] text-af-corps">
             Ministère du commerce, chambre de commerce, organisme de filière, exportateur, transitaire :
             inscrivez votre organisation pour qu’on vous trouve.
@@ -159,11 +158,11 @@ const sInscrire = () => {
     <template #rail>
       <AfricansPanneau titre="AfroZMarket" icone="fa-solid fa-earth-africa">
         <div class="flex flex-col gap-3">
-          <AfricansBouton variante="secondaire" icone="fa-solid fa-map-location-dot" vers="/marche-africain/zlecaf">
+          <AfricansBouton variante="secondaire" icone="fa-solid fa-map-location-dot" vers="/marche-africain">
             La carte des filières
           </AfricansBouton>
-          <AfricansBouton variante="secondaire" icone="fa-solid fa-store" vers="/marche-africain">
-            Annonces AfroZMarket
+          <AfricansBouton variante="secondaire" icone="fa-solid fa-store" :vers="`/marche-africain/annonces?pays=${iso}`">
+            Annonces de ce pays
           </AfricansBouton>
         </div>
       </AfricansPanneau>

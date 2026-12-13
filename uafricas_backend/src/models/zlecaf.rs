@@ -72,6 +72,7 @@ pub const ACTEUR_COLONNES: &str = "
     a.pays_id, p.nom AS pays_nom, upper(p.code_iso2) AS pays_iso2,
     a.ville, a.adresse, a.telephone, a.email, a.site_web, a.logo_url,
     a.etat, a.motif_refus, a.cree_par, a.created_at,
+    a.origine, a.source_url, a.valide_at,
     COALESCE((
         SELECT json_agg(json_build_object('id', f.id, 'slug', f.slug, 'nom', f.nom) ORDER BY f.nom)
         FROM marketplace.acteur_filiere af
@@ -99,6 +100,9 @@ pub struct ActeurRow {
     pub motif_refus: Option<String>,
     pub cree_par: Uuid,
     pub created_at: DateTime<Utc>,
+    pub origine: String,
+    pub source_url: Option<String>,
+    pub valide_at: Option<DateTime<Utc>>,
     pub filieres_json: String,
 }
 
@@ -124,6 +128,14 @@ pub struct ActeurResponse {
     pub site_web: Option<String>,
     pub logo_url: Option<String>,
     pub filieres: Vec<FiliereRef>,
+    /// `inscription` (tenue par l'organisation) ou `publique` (rédigée par
+    /// l'équipe d'après `source_url`, pas encore reprise par l'organisation).
+    pub origine: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_url: Option<String>,
+    /// Date de la vérification par l'équipe, affichée sur la fiche.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub valide_at: Option<DateTime<Utc>>,
     /// Servis à l'auteur et au back-office seulement
     #[serde(skip_serializing_if = "Option::is_none")]
     pub etat: Option<String>,
@@ -154,6 +166,9 @@ impl ActeurRow {
             site_web: self.site_web,
             logo_url: self.logo_url,
             filieres: serde_json::from_str(&self.filieres_json).unwrap_or_default(),
+            origine: self.origine,
+            source_url: self.source_url,
+            valide_at: self.valide_at,
             etat: prive.then_some(self.etat),
             motif_refus: if prive { self.motif_refus } else { None },
             created_at: prive.then_some(self.created_at),

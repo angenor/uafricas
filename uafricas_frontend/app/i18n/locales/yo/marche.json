@@ -274,5 +274,23 @@
       "compte_valide": "Àkọọ́lẹ̀ tí ìṣàkóso ti fọwọ́sí",
       "compte_invalide": "Àkọọ́lẹ̀ tí ìṣàkóso kò tíì fọwọ́sí"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Ta ló ń ṣe kí ni ní Áfíríkà, ta ni kí o kàn sí láti ṣòwò láti orílẹ̀-èdè kan sí òmíràn, àti àwọn ìpolówó àwọn ọmọ ẹgbẹ́.",
+    "recherche_libelle": "Orílẹ̀-èdè tàbí ọjà",
+    "recherche_placeholder": "Senegal, kaṣú, kọfí…",
+    "suggestion_pays": "Ojú-ìwé orílẹ̀-èdè",
+    "suggestion_filiere": "Ẹ̀ka · orílẹ̀-èdè {n} | Ẹ̀ka · orílẹ̀-èdè {n}",
+    "suggestion_annonces": "Wá «{q}» nínú àwọn ìpolówó",
+    "annonces_titre": "Àwọn ìpolówó àwọn ọmọ ẹgbẹ́",
+    "filtre_pays": "Orílẹ̀-èdè",
+    "tous_pays": "Gbogbo orílẹ̀-èdè",
+    "filtre_ville": "Ìlú",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Àkọsílẹ̀ gbangba, tí ẹgbẹ́ AfricanS kó jọ",
+    "source": "orísun",
+    "verifiee_le": "A ṣàyẹ̀wò rẹ̀ ní {date}"
   }
 }

@@ -274,5 +274,23 @@
       "compte_valide": "Kaonty nohamarinin'ny fitantanana",
       "compte_invalide": "Kaonty tsy nohamarinin'ny fitantanana"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Iza no mamokatra inona any Afrika, iza no tokony hifandraisana mba hanaovana varotra avy amin'ny firenena iray mankany amin'ny hafa, ary ny filazana avy amin'ny mpikambana.",
+    "recherche_libelle": "Firenena na vokatra",
+    "recherche_placeholder": "Senegal, anakarda, kafe…",
+    "suggestion_pays": "Pejin'ny firenena",
+    "suggestion_filiere": "Sehatra · firenena {n} | Sehatra · firenena {n}",
+    "suggestion_annonces": "Hikaroka «{q}» ao amin'ny filazana",
+    "annonces_titre": "Filazan'ny mpikambana",
+    "filtre_pays": "Firenena",
+    "tous_pays": "Firenena rehetra",
+    "filtre_ville": "Tanàna",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Fisiana ho an'ny besinimaro, nangonin'ny ekipan'i AfricanS",
+    "source": "loharano",
+    "verifiee_le": "Voamarina tamin'ny {date}"
   }
 }

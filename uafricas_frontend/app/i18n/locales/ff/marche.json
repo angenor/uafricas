@@ -274,5 +274,23 @@
       "compte_valide": "Konte jaɓaama e laamu platform",
       "compte_invalide": "Konte jaɓaaka e laamu platform"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Ko hombo waɗata ko e Afrik, ko hombo ngoɗɗaa jokkondirde ngam yeeyde iwde e leydi wonndi haa e goɗɗi, e kabaruuji terɗe ɗee.",
+    "recherche_libelle": "Leydi walla jeyaangal",
+    "recherche_placeholder": "Senegaal, kaasu, kafe…",
+    "suggestion_pays": "Hello leydi ndi",
+    "suggestion_filiere": "Fannu · leydi {n} | Fannu · leyɗe {n}",
+    "suggestion_annonces": "Yiylo «{q}» e kabaruuji ɗii",
+    "annonces_titre": "Kabaruuji terɗe ɗee",
+    "filtre_pays": "Leydi",
+    "tous_pays": "Leyɗe fof",
+    "filtre_ville": "Wuro",
+    "ville_placeholder": "Abijan, Kaolak…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Fiise renndo, ekip AfricanS ndenndini ɗum",
+    "source": "iwdi",
+    "verifiee_le": "Ƴeewtaama ñalnde {date}"
   }
 }

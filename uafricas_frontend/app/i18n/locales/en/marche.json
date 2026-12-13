@@ -274,5 +274,23 @@
       "compte_valide": "Account approved by the administrators",
       "compte_invalide": "Account not approved by the administrators"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Who produces what in Africa, whom to contact to trade from one country to another, and members’ listings.",
+    "recherche_libelle": "A country or a product",
+    "recherche_placeholder": "Senegal, cashew, coffee…",
+    "suggestion_pays": "Country page",
+    "suggestion_filiere": "Sector · {n} country | Sector · {n} countries",
+    "suggestion_annonces": "Search “{q}” in listings",
+    "annonces_titre": "Members’ listings",
+    "filtre_pays": "Country",
+    "tous_pays": "All countries",
+    "filtre_ville": "City",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Public listing, compiled by the AfricanS team",
+    "source": "source",
+    "verifiee_le": "Verified on {date}"
   }
 }

@@ -274,5 +274,23 @@
       "compte_valide": "መለያው በአስተዳደሩ ተረጋግጧል",
       "compte_invalide": "መለያው በአስተዳደሩ አልተረጋገጠም"
     }
+  },
+  "bandeau": {
+    "sous_titre": "በአፍሪካ ማን ምን እንደሚያመርት፣ ከአንድ አገር ወደ ሌላ ለመነገድ ማንን ማነጋገር እንዳለብዎት እና የአባላት ማስታወቂያዎች።",
+    "recherche_libelle": "አገር ወይም ምርት",
+    "recherche_placeholder": "ሴኔጋል፣ ካሼው፣ ቡና…",
+    "suggestion_pays": "የአገሩ ገጽ",
+    "suggestion_filiere": "ዘርፍ · {n} አገር | ዘርፍ · {n} አገሮች",
+    "suggestion_annonces": "«{q}»ን በማስታወቂያዎች ውስጥ ፈልግ",
+    "annonces_titre": "የአባላት ማስታወቂያዎች",
+    "filtre_pays": "አገር",
+    "tous_pays": "ሁሉም አገሮች",
+    "filtre_ville": "ከተማ",
+    "ville_placeholder": "አቢጃን፣ ካኦላክ…"
+  },
+  "zlecaf": {
+    "fiche_publique": "ይፋዊ መረጃ፣ በAfricanS ቡድን የተሰበሰበ",
+    "source": "ምንጭ",
+    "verifiee_le": "በ{date} ተረጋግጧል"
   }
 }

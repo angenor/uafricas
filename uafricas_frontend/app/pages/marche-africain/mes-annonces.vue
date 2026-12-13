@@ -3,23 +3,24 @@
     <template #bandeau>
       <!-- L'image était hotlinkée sur Unsplash ; celle du module existait
            déjà dans le dépôt. -->
-      <AfricansBandeauModule
+      <MarcheBandeau
         :titre="$t('marche.mes_annonces.titre')"
         :sous-titre="$t('marche.mes_annonces.sous_titre')"
-        image="/images/marche-afrique.png"
+        :avec-aide="false"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Opafrica', vers: '/marche-africain' },
+          { libelle: 'Opafrica', vers: '/actions' },
           { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: $t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' },
           { libelle: $t('marche.mes_annonces.titre') },
         ]"
       >
         <template #action>
-          <AfricansBouton vers="/marche-africain" icone="fa-solid fa-plus">
+          <AfricansBouton vers="/marche-africain/annonces" icone="fa-solid fa-plus">
             {{ $t('marche.hero.publier') }}
           </AfricansBouton>
         </template>

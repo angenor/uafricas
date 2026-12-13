@@ -406,6 +406,10 @@ pub struct AnnonceQueryParams {
     pub categorie: Option<String>,
     pub prix_min: Option<f64>,
     pub prix_max: Option<f64>,
+    /// Code ISO2 d'un pays : annonces rattachées à ce pays.
+    pub pays: Option<String>,
+    /// Ville, comparée sans casse (contient).
+    pub ville: Option<String>,
     pub tri: Option<String>,
     pub page: Option<i64>,
     pub par_page: Option<i64>,

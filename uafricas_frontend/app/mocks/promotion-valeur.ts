@@ -35,8 +35,9 @@ export const promotionValeurCards: PromotionCard[] = [
     id: 3,
     title: 'AfroZMarket',
     description: "Découvrez l'artisanat, la gastronomie et les produits authentiques du continent africain.",
-    // Était hébergée sur img.static-rmg.be, même fragilité.
-    image: '/images/marche-afrique.png',
+    // Ni img.static-rmg.be (lien externe fragile), ni `marche-afrique.png`
+    // (illustration filigranée « pngtree », non licenciée, retirée du dépôt).
+    image: '/images/og-africans.png',
     link: '/marche-africain',
     buttonText: 'Découvrir',
   }]

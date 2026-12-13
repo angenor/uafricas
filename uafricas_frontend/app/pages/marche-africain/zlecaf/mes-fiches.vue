@@ -72,7 +72,7 @@ const confirmerRetrait = async () => {
       <AfricansFilAriane
         :segments="[
           { libelle: 'AfroZMarket', vers: '/marche-africain' },
-          { libelle: 'Filières et annuaire', vers: '/marche-africain/zlecaf' },
+          { libelle: 'Filières et annuaire', vers: '/marche-africain' },
           { libelle: 'Mes fiches' },
         ]"
       >

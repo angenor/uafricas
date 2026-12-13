@@ -274,5 +274,23 @@
       "compte_valide": "Saytukat yi dëggal nañu kont bi",
       "compte_invalide": "Saytukat yi dëggaluñu kont bi"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Kan moo def lan ci Afrig, kan nga wara jokkoo ngir jaay ak jënd ci benn réew jëm ci beneen, ak yéenekaay yu way-bokk yi.",
+    "recherche_libelle": "Réew walla njaay",
+    "recherche_placeholder": "Senegaal, darkase, kafe…",
+    "suggestion_pays": "Xëtu réew mi",
+    "suggestion_filiere": "Sektëer · {n} réew | Sektëer · {n} réew",
+    "suggestion_annonces": "Seet «{q}» ci yéenekaay yi",
+    "annonces_titre": "Yéenekaay yu way-bokk yi",
+    "filtre_pays": "Réew",
+    "tous_pays": "Réew yépp",
+    "filtre_ville": "Dëkk",
+    "ville_placeholder": "Abijaan, Kaolax…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Xët bu mbooloo mi, ekibu AfricanS moo ko dajale",
+    "source": "cosaan",
+    "verifiee_le": "Seetlu nañu ko ci {date}"
   }
 }

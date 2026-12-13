@@ -274,5 +274,23 @@
       "compte_valide": "Compte validé par l'administration",
       "compte_invalide": "Compte non validé par l'administration"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Qui produit quoi en Afrique, à qui s'adresser pour commercer d'un pays à l'autre, et les annonces des membres.",
+    "recherche_libelle": "Un pays ou un produit",
+    "recherche_placeholder": "Sénégal, anacarde, café…",
+    "suggestion_pays": "Page du pays",
+    "suggestion_filiere": "Filière · {n} pays | Filière · {n} pays",
+    "suggestion_annonces": "Chercher « {q} » dans les annonces",
+    "annonces_titre": "Annonces des membres",
+    "filtre_pays": "Pays",
+    "tous_pays": "Tous les pays",
+    "filtre_ville": "Ville",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Fiche publique, relevée par l'équipe AfricanS",
+    "source": "source",
+    "verifiee_le": "Vérifiée le {date}"
   }
 }

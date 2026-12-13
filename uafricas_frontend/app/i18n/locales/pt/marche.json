@@ -274,5 +274,23 @@
       "compte_valide": "Conta validada pela administração",
       "compte_invalide": "Conta não validada pela administração"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Quem produz o quê em África, a quem se dirigir para comerciar de um país para outro, e os anúncios dos membros.",
+    "recherche_libelle": "Um país ou um produto",
+    "recherche_placeholder": "Senegal, caju, café…",
+    "suggestion_pays": "Página do país",
+    "suggestion_filiere": "Setor · {n} país | Setor · {n} países",
+    "suggestion_annonces": "Procurar «{q}» nos anúncios",
+    "annonces_titre": "Anúncios dos membros",
+    "filtre_pays": "País",
+    "tous_pays": "Todos os países",
+    "filtre_ville": "Cidade",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Ficha pública, recolhida pela equipa AfricanS",
+    "source": "fonte",
+    "verifiee_le": "Verificada em {date}"
   }
 }

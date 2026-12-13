@@ -1,0 +1,956 @@
+{
+  "releve_le": "2026-12-13",
+  "note": "Relevé sur les sites officiels ; un contact absent d'une source officielle est laissé vide. Les pays ou institutions introuvables sont dans `manquants`.",
+  "entrees": [
+    {
+      "iso2": "BJ",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce intérieur, en charge de la Formalisation de l'économie",
+      "description": "Ministère chargé du commerce intérieur et de la formalisation des entreprises au Bénin ; il encadre l'exercice des activités commerciales sur le territoire. Le commerce extérieur relève depuis mai 2026 du ministère du Tourisme et du Commerce extérieur.",
+      "ville": "Cotonou",
+      "site_web": "https://industrie.gouv.bj",
+      "telephone": "+229 01 21 30 76 45",
+      "email": "commerce@gouv.bj",
+      "source_url": "https://industrie.gouv.bj/contact"
+    },
+    {
+      "iso2": "BJ",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie du Bénin",
+      "description": "Organe consulaire des entreprises béninoises ; il accompagne les opérateurs économiques dans leurs démarches, les informe sur les marchés et représente le secteur privé auprès des pouvoirs publics.",
+      "ville": "Cotonou",
+      "site_web": "https://www.cci.bj",
+      "telephone": "+229 21 31 20 81",
+      "email": "info@ccib.bj",
+      "source_url": "https://www.cci.bj/contact"
+    },
+    {
+      "iso2": "BF",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère de l'Industrie, du Commerce et de l'Artisanat",
+      "description": "Ministère chargé de la politique commerciale, de l'industrie et de l'artisanat au Burkina Faso ; il encadre les opérations d'importation et d'exportation et la création d'entreprises.",
+      "ville": "Ouagadougou",
+      "site_web": "https://www.commerce.gov.bf",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.commerce.gov.bf/fileadmin/user_upload/storage/fichiers/PPM_BP_MICA_GESTION_2025.03.14__3_.pdf"
+    },
+    {
+      "iso2": "BF",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie du Burkina Faso",
+      "description": "Chambre consulaire nationale des entreprises burkinabè ; elle informe et forme les opérateurs, délivre des documents utiles au commerce et facilite les relations d'affaires avec l'étranger.",
+      "ville": "Ouagadougou",
+      "site_web": "https://www.cci.bf",
+      "telephone": "+226 25 30 61 14",
+      "email": "info@cci.bf",
+      "source_url": "https://www.cci.bf"
+    },
+    {
+      "iso2": "CI",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce, de l'Industrie et de l'Artisanat",
+      "description": "Ministère chargé du commerce intérieur et extérieur, de l'industrie et de l'artisanat en Côte d'Ivoire ; il régule les marchés et accompagne les opérateurs vers l'exportation.",
+      "ville": "Abidjan",
+      "site_web": "https://www.commerce.gouv.ci",
+      "telephone": null,
+      "email": "info@commerce.gouv.ci",
+      "source_url": "https://www.gouv.ci/uploads/publications/1696200698ajustement-des-prix-a-la-pompe-du-Gasoil-et-du-Super.pdf"
+    },
+    {
+      "iso2": "CI",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie de Côte d'Ivoire",
+      "description": "Chambre consulaire des entreprises ivoiriennes ; elle représente le secteur privé, forme les opérateurs et les informe sur les débouchés commerciaux.",
+      "ville": "Abidjan",
+      "site_web": "https://www.cci.ci",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://kss.unglobalcompact.org/what-is-gc/participants/155349-CHAMBRE-DE-COMMERCE-ET-D-INDUSTRIE-DE-COTE-D-IVOIRE"
+    },
+    {
+      "iso2": "GM",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade, Industry, Regional Integration and Employment",
+      "description": "Ministère gambien chargé des politiques de commerce, d'investissement et d'industrie, ainsi que de l'intégration régionale ; il abrite le bureau national de la CEDEAO.",
+      "ville": "Banjul",
+      "site_web": "https://motie.gov.gm",
+      "telephone": null,
+      "email": "info@motie.gov.gm",
+      "source_url": "https://gambia.gov.gm/ministry-of-trade-industry-regional-integration-and-employment"
+    },
+    {
+      "iso2": "GM",
+      "type_acteur": "chambre_commerce",
+      "nom": "Gambia Chamber of Commerce and Industry",
+      "description": "Chambre de commerce nationale de Gambie ; elle représente les entreprises, organise la foire commerciale internationale et met en relation les opérateurs.",
+      "ville": "Bijilo",
+      "site_web": "https://gcci.gm",
+      "telephone": "+220 379 5505",
+      "email": "info@gcci.gm",
+      "source_url": "https://gambia.gov.gm/?p=7188"
+    },
+    {
+      "iso2": "GH",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade, Agribusiness and Industry",
+      "description": "Ministère ghanéen chargé du commerce, de l'agro-industrie et de l'industrie ; il conduit la politique commerciale et la mise en œuvre de la ZLECAf au Ghana.",
+      "ville": "Accra",
+      "site_web": "https://moti.gov.gh",
+      "telephone": "+233 302 686 528",
+      "email": "motichief@moti.gov.gh",
+      "source_url": "https://moti.gov.gh"
+    },
+    {
+      "iso2": "LR",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Commerce & Industry",
+      "description": "Ministère libérien chargé du commerce et de l'industrie ; il délivre les autorisations d'importation et d'exportation et encadre les activités commerciales.",
+      "ville": "Monrovia",
+      "site_web": "https://www.moci.gov.lr",
+      "telephone": null,
+      "email": "info@moci.gov.lr",
+      "source_url": "https://www.moci.gov.lr/contact"
+    },
+    {
+      "iso2": "MR",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce et du Tourisme",
+      "description": "Ministère mauritanien chargé du commerce et du tourisme ; il encadre les échanges commerciaux et l'approvisionnement des marchés.",
+      "ville": "Nouakchott",
+      "site_web": "https://www.commerce.gov.mr",
+      "telephone": null,
+      "email": "mail@commerce.gov.mr",
+      "source_url": "https://www.commerce.gov.mr"
+    },
+    {
+      "iso2": "NE",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce et de l'Industrie",
+      "description": "Ministère nigérien chargé du commerce et de l'industrie ; il encadre les importations, les exportations et l'approvisionnement du marché intérieur.",
+      "ville": "Niamey",
+      "site_web": "https://www.commerce.gouv.ne",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.commerce.gouv.ne"
+    },
+    {
+      "iso2": "NE",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie du Niger",
+      "description": "Chambre consulaire des entreprises nigériennes ; elle représente le secteur privé et appuie les opérateurs dans leurs démarches commerciales.",
+      "ville": "Niamey",
+      "site_web": "https://www.ccian.ne",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.tresor.economie.gouv.fr/PagesInternationales/Pages/9a03c693-6101-4c06-9d0c-993c4d8b82d2/files/d0310910-c977-4691-9ca0-0ccd90fc20f3"
+    },
+    {
+      "iso2": "NG",
+      "type_acteur": "autorite_commerce",
+      "nom": "Federal Ministry of Industry, Trade & Investment",
+      "description": "Ministère fédéral nigérian chargé de l'industrie, du commerce et de l'investissement ; il pilote la politique commerciale et la mise en œuvre de la ZLECAf au Nigeria.",
+      "ville": "Abuja",
+      "site_web": "https://fmiti.gov.ng",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://fmiti.gov.ng"
+    },
+    {
+      "iso2": "NG",
+      "type_acteur": "chambre_commerce",
+      "nom": "Nigerian Association of Chambers of Commerce, Industry, Mines and Agriculture",
+      "description": "Fédération nationale des chambres de commerce du Nigeria ; elle représente le secteur privé et oriente les entreprises vers les chambres et les partenaires commerciaux.",
+      "ville": "Lagos",
+      "site_web": "https://www.naccima.com",
+      "telephone": "+234 811 887 7562",
+      "email": "info@naccima.com",
+      "source_url": "https://www.naccima.com/contact-us/"
+    },
+    {
+      "iso2": "SN",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère de l'Industrie et du Commerce",
+      "description": "Ministère sénégalais chargé de l'industrie et du commerce intérieur et extérieur ; il encadre les importations, les exportations et la régulation des marchés.",
+      "ville": "Diamniadio",
+      "site_web": "https://industriecommerce.gouv.sn",
+      "telephone": "+221 33 869 21 20",
+      "email": null,
+      "source_url": "https://www.primature.sn/le-gouvernement/monsieur-serigne-gueye-diop-0"
+    },
+    {
+      "iso2": "SN",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce, d'Industrie et d'Agriculture de Dakar",
+      "description": "Principale chambre consulaire du Sénégal ; elle délivre des documents commerciaux, informe et forme les entreprises et organise la Foire internationale de Dakar.",
+      "ville": "Dakar",
+      "site_web": "https://www.cciad.sn",
+      "telephone": "+221 33 889 76 80",
+      "email": "cciad@orange.sn",
+      "source_url": "https://www.cciad.sn"
+    },
+    {
+      "iso2": "SL",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade and Industry",
+      "description": "Ministère sierra-léonais chargé du commerce intérieur et international et du développement industriel ; il tutelle le bureau des normes du pays.",
+      "ville": "Freetown",
+      "site_web": "https://moti.gov.sl",
+      "telephone": "+232 22 226 868",
+      "email": "info@moti.gov.sl",
+      "source_url": "https://moti.gov.sl"
+    },
+    {
+      "iso2": "TG",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère délégué chargé du Commerce et du Contrôle de Qualité",
+      "description": "Ministère togolais délégué auprès du ministre de l'Économie, chargé du commerce et du contrôle de la qualité des produits ; il encadre les échanges et la conformité des marchandises.",
+      "ville": "Lomé",
+      "site_web": "https://commerce.gouv.tg",
+      "telephone": "+228 22 21 05 52",
+      "email": null,
+      "source_url": "https://commerce.gouv.tg/contact/"
+    },
+    {
+      "iso2": "TG",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de commerce et d'industrie du Togo",
+      "description": "Chambre consulaire des entreprises togolaises ; elle informe les opérateurs, délivre des documents commerciaux et représente le secteur privé.",
+      "ville": "Lomé",
+      "site_web": "http://www.ccit.tg",
+      "telephone": "+228 22 21 70 65",
+      "email": "ccit@ccit.tg",
+      "source_url": "https://www.diplomatie.gouv.fr/fr/information-par-pays/togo/conseils-aux-voyageurs-voyages-d-affaires"
+    },
+    {
+      "iso2": "CM",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce",
+      "description": "Conçoit et applique la politique commerciale du Cameroun, encadre le commerce intérieur et extérieur et suit les accords commerciaux, dont la ZLECAf. C'est l'interlocuteur public des importateurs et exportateurs pour la réglementation et le contrôle des marchés.",
+      "ville": "Yaoundé",
+      "site_web": "https://www.mincommerce.gov.cm",
+      "telephone": "+237 222 23 36 06",
+      "email": "contact@mincommerce.gov.cm",
+      "source_url": "https://www.mincommerce.gov.cm/fr/contact"
+    },
+    {
+      "iso2": "CM",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce, d'Industrie, des Mines et de l'Artisanat du Cameroun (CCIMA)",
+      "description": "Chambre consulaire nationale qui représente les entreprises auprès des pouvoirs publics, délivre des certificats d'origine et accompagne les opérateurs dans leurs démarches d'exportation et d'importation.",
+      "ville": "Douala",
+      "site_web": "https://ccima.cm",
+      "telephone": "+237 233 42 67 87",
+      "email": "siege@ccima.cm",
+      "source_url": "https://ccima.cm"
+    },
+    {
+      "iso2": "CG",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce, des Approvisionnements et de la Consommation, chargé de la ZLECAf",
+      "description": "Définit la politique commerciale du Congo, veille à l'approvisionnement du marché et à la protection des consommateurs, et pilote la mise en œuvre nationale de la ZLECAf.",
+      "ville": "Brazzaville",
+      "site_web": "https://www.commerce.gouv.cg",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.commerce.gouv.cg"
+    },
+    {
+      "iso2": "CD",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce Extérieur",
+      "description": "Chargé des échanges commerciaux de la RDC avec l'étranger : réglementation des importations et exportations, négociations et accords commerciaux régionaux, dont la ZLECAf.",
+      "ville": "Kinshasa",
+      "site_web": "https://www.commerce.gouv.cd",
+      "telephone": "+243 821 419 414",
+      "email": null,
+      "source_url": "https://www.commerce.gouv.cd"
+    },
+    {
+      "iso2": "CD",
+      "type_acteur": "chambre_commerce",
+      "nom": "Fédération des Entreprises du Congo (FEC)",
+      "description": "Principale organisation patronale de la RDC, qui fait aussi office de chambre de commerce et d'industrie ; elle représente les entreprises auprès de l'État et les oriente dans leurs démarches commerciales.",
+      "ville": "Kinshasa",
+      "site_web": "https://fec-rdc.com",
+      "telephone": "+243 812 488 909",
+      "email": null,
+      "source_url": "https://fec-rdc.com"
+    },
+    {
+      "iso2": "BI",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère des Ressources Minières, Énergétiques, de l'Industrie, du Commerce et du Tourisme",
+      "description": "Ministère qui regroupe depuis 2025 le commerce, l'industrie, les mines, l'énergie et le tourisme au Burundi ; il fixe la politique commerciale et suit les engagements régionaux du pays.",
+      "ville": null,
+      "site_web": "https://mctit.gov.bi",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://mctit.gov.bi"
+    },
+    {
+      "iso2": "RW",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade and Industry (MINICOM)",
+      "description": "Ministère rwandais chargé de la politique commerciale et industrielle, de la promotion du « Made in Rwanda » et de la mise en œuvre des accords régionaux, dont la ZLECAf.",
+      "ville": "Kigali",
+      "site_web": "https://www.minicom.gov.rw",
+      "telephone": "3739",
+      "email": "info@minicom.gov.rw",
+      "source_url": "https://www.minicom.gov.rw"
+    },
+    {
+      "iso2": "RW",
+      "type_acteur": "chambre_commerce",
+      "nom": "Private Sector Federation (PSF)",
+      "description": "Organisation faîtière du secteur privé rwandais, qui a remplacé l'ancienne chambre de commerce et d'industrie ; elle regroupe les chambres professionnelles et représente les entreprises auprès des pouvoirs publics.",
+      "ville": "Kigali",
+      "site_web": "https://psf.org.rw",
+      "telephone": "+250 788 123 300",
+      "email": "secretariat@psf.org.rw",
+      "source_url": "https://psf.org.rw"
+    },
+    {
+      "iso2": "DZ",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre Algérienne de Commerce et d'Industrie (CACI)",
+      "description": "Chambre consulaire nationale qui représente les entreprises algériennes, délivre des documents d'exportation comme les certificats d'origine et organise des missions et rencontres d'affaires.",
+      "ville": "Alger",
+      "site_web": "https://www.caci.dz",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.caci.dz"
+    },
+    {
+      "iso2": "EG",
+      "type_acteur": "chambre_commerce",
+      "nom": "Federation of Egyptian Chambers of Commerce (FEDCOC)",
+      "description": "Fédération qui coordonne les chambres de commerce égyptiennes et défend leurs intérêts communs ; elle oriente les entreprises vers la chambre compétente et appuie les échanges commerciaux.",
+      "ville": "Le Caire",
+      "site_web": "http://www.fedcoc.org.eg",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.eoicairo.gov.in/page/doing-business-in-egypt/"
+    },
+    {
+      "iso2": "LY",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Economy and Trade (Wizarat al-Iqtisad wa at-Tijara)",
+      "description": "Ministère libyen chargé de la politique économique et commerciale, notamment de l'encadrement des importations et des exportations.",
+      "ville": "Tripoli",
+      "site_web": "https://economy.gov.ly",
+      "telephone": "+218 21 483 1731",
+      "email": null,
+      "source_url": "https://economy.gov.ly/contact"
+    },
+    {
+      "iso2": "LY",
+      "type_acteur": "chambre_commerce",
+      "nom": "General Union of Chambers of Commerce, Industry and Agriculture (al-Ittihad al-Aam li-Ghuraf at-Tijara wa as-Sinaa wa az-Ziraa)",
+      "description": "Union qui fédère les chambres de commerce, d'industrie et d'agriculture de Libye et représente les employeurs auprès des pouvoirs publics et des partenaires étrangers.",
+      "ville": "Tripoli",
+      "site_web": "https://glucc.ly",
+      "telephone": "+218 91 208 7492",
+      "email": null,
+      "source_url": "https://glucc.ly/contact.html"
+    },
+    {
+      "iso2": "MA",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère de l'Industrie, du Commerce, de l'Investissement et de l'Inclusion Économique",
+      "description": "Ministère marocain chargé de la politique industrielle et commerciale, du commerce extérieur et des accords de libre-échange, dont la ZLECAf.",
+      "ville": "Rabat",
+      "site_web": "https://www.mcinet.gov.ma",
+      "telephone": "+212 537 76 52 27",
+      "email": null,
+      "source_url": "https://www.mcinet.gov.ma"
+    },
+    {
+      "iso2": "MA",
+      "type_acteur": "chambre_commerce",
+      "nom": "Fédération des Chambres Marocaines de Commerce, d'Industrie et de Services (FCMCIS)",
+      "description": "Fédération qui regroupe les chambres régionales de commerce, d'industrie et de services du Maroc ; elle oriente les entreprises vers la chambre de leur région pour les formalités et l'appui à l'export.",
+      "ville": "Rabat",
+      "site_web": "http://www.fcmcis.ma",
+      "telephone": "+212 528 84 71 24",
+      "email": null,
+      "source_url": "https://mcinet.gov.ma/en/content/chambers-commerce-industry-and-services-ccis"
+    },
+    {
+      "iso2": "TN",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministère du Commerce et du Développement des Exportations",
+      "description": "Ministère tunisien chargé de la régulation du marché intérieur, du commerce extérieur et de la promotion des exportations.",
+      "ville": "Tunis",
+      "site_web": "https://www.commerce.gov.tn",
+      "telephone": "+216 71 242 628",
+      "email": "mincom.brc@tunisia.gov.tn",
+      "source_url": "https://www.commerce.gov.tn"
+    },
+    {
+      "iso2": "TN",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie de Tunis (CCITunis)",
+      "description": "Principale chambre de commerce tunisienne, qui délivre des documents commerciaux tels que les certificats d'origine et accompagne les entreprises dans leurs projets d'exportation.",
+      "ville": "Tunis",
+      "site_web": "https://www.ccitunis.org.tn",
+      "telephone": "+216 71 247 322",
+      "email": "ccitunis@planet.tn",
+      "source_url": "https://www.ccitunis.org.tn"
+    },
+    {
+      "iso2": "KE",
+      "type_acteur": "autorite_commerce",
+      "nom": "State Department for Trade (Ministry of Investments, Trade and Industry)",
+      "description": "Département d'État chargé de la politique commerciale, de la promotion des exportations et des négociations commerciales du Kenya. Il coordonne le comité national de facilitation des échanges.",
+      "ville": "Nairobi",
+      "site_web": "https://www.trade.go.ke",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://tfadatabase.org/en/members/kenya/contact-points"
+    },
+    {
+      "iso2": "KE",
+      "type_acteur": "chambre_commerce",
+      "nom": "Kenya National Chamber of Commerce and Industry (KNCCI)",
+      "description": "Chambre consulaire nationale qui représente les entreprises kényanes auprès des pouvoirs publics. Elle accompagne ses membres dans leurs démarches commerciales et à l'export.",
+      "ville": "Nairobi",
+      "site_web": "https://www.kenyachamber.or.ke",
+      "telephone": "+254 20 392 7000",
+      "email": "info@kenyachamber.or.ke",
+      "source_url": "https://www.kenyachamber.or.ke/about-kncci/"
+    },
+    {
+      "iso2": "TZ",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Industry and Trade (Wizara ya Viwanda na Biashara)",
+      "description": "Ministère qui élabore et suit les politiques industrielles et commerciales de la Tanzanie continentale, y compris l'intégration commerciale régionale. Il héberge le secrétariat du comité national de facilitation des échanges.",
+      "ville": "Dodoma",
+      "site_web": "https://www.mit.go.tz",
+      "telephone": null,
+      "email": "ps@mit.go.tz",
+      "source_url": "https://www.tbs.go.tz/uploads/speeches/docs/en-1779705393-HOTUBA%20YA%20BAJETI%20%20YA%20WIZARA%20FINAL%20KWA%20MWAKA%202026-27%20TO%20BUNGE_compressed.pdf"
+    },
+    {
+      "iso2": "UG",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade, Industry and Cooperatives",
+      "description": "Ministère chargé de la politique commerciale, industrielle et coopérative de l'Ouganda. Il suit les accords commerciaux régionaux et accompagne les opérateurs sur les questions d'échanges extérieurs.",
+      "ville": "Kampala",
+      "site_web": "https://www.mtic.go.ug",
+      "telephone": "+256 312 324 000",
+      "email": null,
+      "source_url": "https://www.mtic.go.ug/"
+    },
+    {
+      "iso2": "ET",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade and Regional Integration",
+      "description": "Ministère fédéral chargé de l'enregistrement et des licences commerciales, du contrôle de la qualité des importations et des négociations commerciales régionales de l'Éthiopie.",
+      "ville": "Addis-Abeba",
+      "site_web": "https://motri.gov.et",
+      "telephone": "+251 11 553 9177",
+      "email": null,
+      "source_url": "https://motri.gov.et/en/directorates"
+    },
+    {
+      "iso2": "ET",
+      "type_acteur": "chambre_commerce",
+      "nom": "Ethiopian Chamber of Commerce and Sectoral Associations (ECCSA)",
+      "description": "Organisation faîtière du secteur privé éthiopien. Elle propose de l'information commerciale, de l'arbitrage, des foires et un appui à l'import-export.",
+      "ville": "Addis-Abeba",
+      "site_web": "https://ethiopianchamber.com",
+      "telephone": "+251 115 514 005",
+      "email": "info@ethiopianchamber.com",
+      "source_url": "https://ethiopianchamber.com/"
+    },
+    {
+      "iso2": "MU",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Foreign Affairs, Regional Integration and International Trade – International Trade Division",
+      "description": "Division du ministère mauricien chargée de la politique commerciale et des accords bilatéraux, régionaux et multilatéraux. Elle est le point d'entrée pour les questions d'accès aux marchés.",
+      "ville": "Port-Louis",
+      "site_web": "https://foreign.govmu.org",
+      "telephone": "+230 260 2909",
+      "email": "regitd@govmu.org",
+      "source_url": "https://foreign.govmu.org/Pages/Contact-Us.aspx"
+    },
+    {
+      "iso2": "MU",
+      "type_acteur": "chambre_commerce",
+      "nom": "Mauritius Chamber of Commerce and Industry (MCCI)",
+      "description": "Chambre consulaire qui représente le secteur privé mauricien. Elle délivre des services aux entreprises engagées dans le commerce extérieur.",
+      "ville": "Port-Louis",
+      "site_web": "https://www.mcci.org",
+      "telephone": "+230 203 4830",
+      "email": null,
+      "source_url": "https://www.mcci.org/"
+    },
+    {
+      "iso2": "SC",
+      "type_acteur": "autorite_commerce",
+      "nom": "Trade & Investment Department – Ministry of Finance, Economic Planning, Trade and Investment",
+      "description": "Département chargé de la politique commerciale des Seychelles et de la facilitation des échanges. Son unité des permis instruit les demandes d'autorisation d'importation et d'exportation.",
+      "ville": "Victoria",
+      "site_web": "https://www.finance.gov.sc",
+      "telephone": "+248 438 2000",
+      "email": null,
+      "source_url": "https://www.finance.gov.sc/?p=912"
+    },
+    {
+      "iso2": "SC",
+      "type_acteur": "chambre_commerce",
+      "nom": "Seychelles Chamber of Commerce and Industry (SCCI)",
+      "description": "Chambre qui représente les entreprises seychelloises et les accompagne dans leur développement, notamment à travers un centre d'affaires.",
+      "ville": "Providence (Mahé)",
+      "site_web": "https://scci.sc",
+      "telephone": "+248 432 3812",
+      "email": "info@scci.sc",
+      "source_url": "https://scci.sc/contact/"
+    },
+    {
+      "iso2": "SO",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Commerce and Industry",
+      "description": "Ministère fédéral somalien chargé des licences et de l'enregistrement des entreprises, du commerce transfrontalier et du développement industriel.",
+      "ville": "Mogadiscio",
+      "site_web": "https://moci.gov.so",
+      "telephone": null,
+      "email": "info@moci.gov.so",
+      "source_url": "https://moci.gov.so/about-ministry/"
+    },
+    {
+      "iso2": "SO",
+      "type_acteur": "chambre_commerce",
+      "nom": "Somali Chamber of Commerce and Industry (SCCI)",
+      "description": "Organisation qui représente les entreprises somaliennes auprès des pouvoirs publics et des partenaires étrangers.",
+      "ville": "Mogadiscio",
+      "site_web": "https://somalichamber.so",
+      "telephone": "+252 61 147 8881",
+      "email": "info@somalichamber.so",
+      "source_url": "https://somalichamber.so/"
+    },
+    {
+      "iso2": "SD",
+      "type_acteur": "chambre_commerce",
+      "nom": "Sudanese Businessmen and Employers Federation (Ittihad Aam Ashab al-Amal al-Sudani)",
+      "description": "Fédération du secteur privé soudanais qui regroupe les organisations d'entreprises de l'industrie, de l'agriculture, du transport et des services. Elle tient lieu de principal interlocuteur des milieux d'affaires.",
+      "ville": "Khartoum",
+      "site_web": "https://www.sudabiz.org",
+      "telephone": null,
+      "email": "info@sudabiz.org",
+      "source_url": "https://www.sudabiz.org/"
+    },
+    {
+      "iso2": "MG",
+      "type_acteur": "chambre_commerce",
+      "nom": "Chambre de Commerce et d'Industrie d'Antananarivo (CCIA)",
+      "description": "Établissement public géré par le secteur privé, placé sous la tutelle technique du ministère chargé du Commerce. Il accompagne les entreprises dans l'accès aux marchés et la formation.",
+      "ville": "Antananarivo",
+      "site_web": "https://www.cci.mg",
+      "telephone": "+261 20 22 202 11",
+      "email": null,
+      "source_url": "https://www.cci.mg/"
+    },
+    {
+      "iso2": "AO",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministério da Indústria e Comércio (MINDCOM)",
+      "description": "Ministère angolais chargé de la politique industrielle et commerciale, qui encadre l'activité commerciale intérieure et les échanges extérieurs. C'est l'interlocuteur public pour les licences commerciales et les règles d'importation et d'exportation.",
+      "ville": "Luanda",
+      "site_web": "https://mindcom.gov.ao",
+      "telephone": null,
+      "email": "geral@mindcom.gov.ao",
+      "source_url": "https://mindcom.gov.ao/web/contactos"
+    },
+    {
+      "iso2": "BW",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade and Entrepreneurship",
+      "description": "Ministère botswanais chargé du commerce et de l'entrepreneuriat, qui délivre les licences commerciales et conduit la politique commerciale du pays. Il est le point d'entrée public pour les questions d'importation, d'exportation et d'accords commerciaux.",
+      "ville": "Gaborone",
+      "site_web": "https://www.gov.bw/ministries/ministry-trade-and-entrepreneurship",
+      "telephone": "+267 360 1202",
+      "email": "mtepru@gov.bw",
+      "source_url": "https://gov.bw/ministries/ministry-trade-and-entrepreneurship"
+    },
+    {
+      "iso2": "BW",
+      "type_acteur": "chambre_commerce",
+      "nom": "Business Botswana",
+      "description": "Principale organisation du secteur privé botswanais, issue de l'ancienne BOCCIM, qui joue le rôle de chambre de commerce et d'organisation patronale. Elle représente les entreprises auprès des pouvoirs publics et propose adhésion, formations et mises en relation.",
+      "ville": "Gaborone",
+      "site_web": "https://www.bb.org.bw",
+      "telephone": "+267 395 3459",
+      "email": null,
+      "source_url": "https://www.bb.org.bw/"
+    },
+    {
+      "iso2": "LS",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Trade, Industry, Business Development and Tourism",
+      "description": "Ministère lésothien chargé du commerce, de l'industrie, du développement des entreprises et du tourisme. Il enregistre les entreprises, délivre les licences et les visas d'importation et d'exportation et traite les mesures de défense commerciale.",
+      "ville": "Maseru",
+      "site_web": "https://www.gov.ls/government-ministries/trade-industry-business-development-and-tourism/",
+      "telephone": "+266 2231 2802",
+      "email": null,
+      "source_url": "https://www.gov.ls/government-ministries/trade-industry-business-development-and-tourism/"
+    },
+    {
+      "iso2": "LS",
+      "type_acteur": "chambre_commerce",
+      "nom": "Lesotho Chamber of Commerce and Industry (LCCI)",
+      "description": "Association d'entreprises fondée en 1976, qui défend les intérêts de ses membres auprès du gouvernement du Lesotho. Elle informe et accompagne les entreprises qui commercent dans le pays et au-delà.",
+      "ville": "Maseru",
+      "site_web": "https://www.lcci.org.ls",
+      "telephone": "+266 2231 1066",
+      "email": "info@lcci.org.ls",
+      "source_url": "https://www.lcci.org.ls/"
+    },
+    {
+      "iso2": "MW",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Industrialisation, Business, Trade and Tourism",
+      "description": "Ministère malawite chargé de l'industrialisation, des entreprises, du commerce et du tourisme. Il définit la politique commerciale et le cadre réglementaire dans lequel opèrent importateurs et exportateurs.",
+      "ville": "Lilongwe",
+      "site_web": "https://www.trade.gov.mw",
+      "telephone": "+265 1 774 000",
+      "email": "trademin@trade.gov.mw",
+      "source_url": "https://www.trade.gov.mw/"
+    },
+    {
+      "iso2": "MW",
+      "type_acteur": "chambre_commerce",
+      "nom": "Malawi Confederation of Chambers of Commerce and Industry (MCCCI)",
+      "description": "Confédération nationale des chambres de commerce et d'industrie du Malawi, qui représente le secteur privé auprès des pouvoirs publics. Elle organise notamment la foire commerciale internationale de Blantyre et oriente les entreprises vers les marchés.",
+      "ville": "Blantyre",
+      "site_web": "https://www.mccci.org",
+      "telephone": "+265 999 970 950",
+      "email": "mccci@mccci.org",
+      "source_url": "https://www.mccci.org/"
+    },
+    {
+      "iso2": "MZ",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministério da Economia",
+      "description": "Ministère mozambicain qui a repris en 2025 les attributions de l'ancien ministère de l'Industrie et du Commerce. Sa direction nationale du commerce extérieur tient un portail d'information sur les règles d'exportation et les accords commerciaux, dont la ZLECAf.",
+      "ville": "Maputo",
+      "site_web": "https://www.economia.gov.mz",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://portalcomercioexterno.gov.mz/"
+    },
+    {
+      "iso2": "MZ",
+      "type_acteur": "chambre_commerce",
+      "nom": "Confederação das Associações Económicas de Moçambique (CTA)",
+      "description": "Confédération qui fédère les associations économiques du Mozambique et porte la voix du secteur privé dans le dialogue avec le gouvernement. Elle offre un service d'appui aux entreprises et un médiateur pour les entrepreneurs.",
+      "ville": "Maputo",
+      "site_web": "https://cta.org.mz",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://cta.org.mz/"
+    },
+    {
+      "iso2": "NA",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of International Relations and Trade (MIRT)",
+      "description": "Ministère namibien des relations internationales qui a intégré en 2025 le département du commerce de l'ancien ministère de l'Industrialisation et du Commerce. Il conduit la politique commerciale et la diplomatie économique, dont l'accès des PME aux marchés extérieurs.",
+      "ville": "Windhoek",
+      "site_web": "https://mirt.gov.na",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://namembassy.fi/index.php/the-ministry-of-international-relations-and-trade-mirt"
+    },
+    {
+      "iso2": "NA",
+      "type_acteur": "chambre_commerce",
+      "nom": "Namibia Chamber of Commerce and Industry (NCCI)",
+      "description": "Chambre nationale de commerce et d'industrie de la Namibie, qui représente les entreprises et les accompagne dans leurs démarches commerciales. Elle relaie les opportunités d'échanges avec les marchés régionaux.",
+      "ville": "Windhoek",
+      "site_web": "https://www.ncci.org.na",
+      "telephone": "+264 61 228 809",
+      "email": "ncciinfo@ncci.org.na",
+      "source_url": "https://www.ncci.org.na/"
+    },
+    {
+      "iso2": "SZ",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Commerce, Industry and Trade",
+      "description": "Ministère eswatinien chargé du commerce, de l'industrie et des échanges extérieurs. Il délivre les licences commerciales et suit les accords commerciaux auxquels le pays est partie.",
+      "ville": "Mbabane",
+      "site_web": "https://www.gov.sz",
+      "telephone": null,
+      "email": null,
+      "source_url": "https://www.gov.sz"
+    },
+    {
+      "iso2": "SZ",
+      "type_acteur": "chambre_commerce",
+      "nom": "Business Eswatini",
+      "description": "Principale organisation du secteur privé d'Eswatini, issue de la fusion de la chambre de commerce et de la fédération des employeurs. Elle représente ses membres auprès des pouvoirs publics et tient un annuaire d'entreprises.",
+      "ville": "Mbabane",
+      "site_web": "https://business-eswatini.co.sz",
+      "telephone": "+268 2404 0768",
+      "email": "info@business-eswatini.co.sz",
+      "source_url": "https://business-eswatini.co.sz/who-we-are/"
+    },
+    {
+      "iso2": "ZA",
+      "type_acteur": "autorite_commerce",
+      "nom": "Department of Trade, Industry and Competition (the dtic)",
+      "description": "Département sud-africain chargé du commerce, de l'industrie et de la concurrence, qui conduit la politique commerciale et les négociations, dont la ZLECAf. Il gère aussi des dispositifs d'aide à l'exportation et à l'investissement.",
+      "ville": "Pretoria",
+      "site_web": "https://www.thedtic.gov.za",
+      "telephone": "0861 843 384",
+      "email": "contactus@thedtic.gov.za",
+      "source_url": "https://www.gov.za/about-government/contact-directory/departments/trade-industry-and-competition-department"
+    },
+    {
+      "iso2": "ZA",
+      "type_acteur": "chambre_commerce",
+      "nom": "South African Chamber of Commerce and Industry (SACCI)",
+      "description": "Organisation nationale qui fédère les chambres de commerce sud-africaines et représente les entreprises auprès du gouvernement. Elle oriente les exportateurs et importateurs vers le réseau des chambres locales.",
+      "ville": "Johannesburg",
+      "site_web": "https://sacci.org.za",
+      "telephone": "+27 11 446 3800",
+      "email": "info@sacci.org.za",
+      "source_url": "https://sacci.org.za/"
+    },
+    {
+      "iso2": "ZM",
+      "type_acteur": "chambre_commerce",
+      "nom": "Zambia Chamber of Commerce and Industry (ZACCI)",
+      "description": "Chambre nationale de commerce et d'industrie de la Zambie, qui représente le secteur privé et accompagne les entreprises dans leurs échanges. Elle est installée sur le site de la foire de Lusaka.",
+      "ville": "Lusaka",
+      "site_web": "https://www.zacci.co.zm",
+      "telephone": "+260 211 253 007",
+      "email": "secretariat@zacci.co.zm",
+      "source_url": "https://www.zacci.co.zm/"
+    },
+    {
+      "iso2": "ZW",
+      "type_acteur": "autorite_commerce",
+      "nom": "Ministry of Industry and Commerce",
+      "description": "Ministère zimbabwéen chargé de l'industrialisation et du commerce. Il fixe les règles de l'activité commerciale et soutient le développement des filières industrielles tournées vers l'export.",
+      "ville": "Harare",
+      "site_web": "https://www.mic.gov.zw",
+      "telephone": "+263 242 791823",
+      "email": "info@mic.gov.zw",
+      "source_url": "https://www.mic.gov.zw/"
+    },
+    {
+      "iso2": "ZW",
+      "type_acteur": "chambre_commerce",
+      "nom": "Zimbabwe National Chamber of Commerce (ZNCC)",
+      "description": "Chambre nationale de commerce du Zimbabwe, qui représente les entreprises auprès du gouvernement et leur propose informations et services commerciaux.",
+      "ville": "Harare",
+      "site_web": "https://www.zncc.co.zw",
+      "telephone": "+263 24 277 0551",
+      "email": "info@zncc.co.zw",
+      "source_url": "https://www.zncc.co.zw/"
+    }
+  ],
+  "manquants": [
+    {
+      "iso2": "CV",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministério da Economia, Comércio, Indústria e Transição Digital (intitulé confirmé, ministre António Baptista) : aucun site ni contact institutionnel vérifié."
+    },
+    {
+      "iso2": "CV",
+      "type_acteur": "chambre_commerce",
+      "raison": "Deux chambres régionales (Sotavento à Praia, Barlavento à Mindelo) sans chambre nationale unique ; aucun site ni contact vérifié (cciss.cv : certificat expiré, contenu non lisible)."
+    },
+    {
+      "iso2": "GN",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministère de l'Industrie et du Commerce (ministre Aboubacar Kourouma depuis juillet 2026) : l'ancien domaine commerce.gov.gn redirige vers un site tiers douteux ; aucun contact officiel vérifié."
+    },
+    {
+      "iso2": "GN",
+      "type_acteur": "chambre_commerce",
+      "raison": "CCIAG : cciag.org n'affiche qu'une page « en travaux » sans identité ; aucun contact vérifié."
+    },
+    {
+      "iso2": "GW",
+      "type_acteur": "autorite_commerce",
+      "raison": "Intitulé actuel du ministère chargé du commerce non confirmé après les remaniements de 2026 ; aucun site ni contact officiel trouvé."
+    },
+    {
+      "iso2": "GW",
+      "type_acteur": "chambre_commerce",
+      "raison": "CCIAS : aucun site ni contact vérifié."
+    },
+    {
+      "iso2": "LR",
+      "type_acteur": "chambre_commerce",
+      "raison": "liberiachamber.org paraît détourné (page contact remplie de publicités de jeux d'argent) ; site écarté, aucun autre contact sur source officielle."
+    },
+    {
+      "iso2": "ML",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministère de l'Industrie et du Commerce (ministre Moussa Alassane Diallo) : commerce.gouv.ml ne répond pas ; seul un téléphone listé par l'OMPI, non confirmé sur source gouvernementale."
+    },
+    {
+      "iso2": "ML",
+      "type_acteur": "chambre_commerce",
+      "raison": "CCIM : aucun site officiel trouvé (ccim.org.ml et ccim.ml n'existent pas) ; contacts seulement dans des annuaires privés."
+    },
+    {
+      "iso2": "MR",
+      "type_acteur": "chambre_commerce",
+      "raison": "CCIAM : aucun site officiel joignable (cci.mr inexistant) ni contact sur source officielle."
+    },
+    {
+      "iso2": "CF",
+      "type_acteur": "autorite_commerce",
+      "raison": "Aucun site officiel trouvé ; contacts seulement dans des annuaires tiers (OMPI, ISO) divergents, avec des adresses yahoo.fr ; intitulé possiblement changé en « Industrie et Commerce » en 2026."
+    },
+    {
+      "iso2": "CF",
+      "type_acteur": "chambre_commerce",
+      "raison": "Aucun site officiel ni contact vérifié pour la chambre de commerce de Bangui."
+    },
+    {
+      "iso2": "TD",
+      "type_acteur": "autorite_commerce",
+      "raison": "Pas de site officiel en ligne vérifié (projet de site avec l'ADETIC annoncé en janvier 2026) ; seul contact trouvé : bureau de propriété industrielle sur une page de l'OMPI."
+    },
+    {
+      "iso2": "TD",
+      "type_acteur": "chambre_commerce",
+      "raison": "La CCIAMA dit avoir créé un site web, mais aucune adresse vérifiée ; chambre sous administrateur provisoire depuis avril 2026."
+    },
+    {
+      "iso2": "CG",
+      "type_acteur": "chambre_commerce",
+      "raison": "Aucun site officiel trouvé pour la chambre de Brazzaville ; téléphones seulement dans un annuaire italien ancien."
+    },
+    {
+      "iso2": "GQ",
+      "type_acteur": "autorite_commerce",
+      "raison": "Aucun site officiel trouvé ; seul contact connu : une adresse Gmail dans un questionnaire OCDE de 2022. Intitulé 2026 : Ministerio de Comercio, Promoción de Empresas e Industrias (selon le PNUD)."
+    },
+    {
+      "iso2": "GQ",
+      "type_acteur": "chambre_commerce",
+      "raison": "Aucun site ni contact vérifié ; seule une entrée ancienne et incomplète (Cámara de Comercio Agrícola y Forestal de Malabo)."
+    },
+    {
+      "iso2": "GA",
+      "type_acteur": "autorite_commerce",
+      "raison": "commerce.gouv.ga n'existe pas ; aucun site officiel trouvé. Intitulé incertain (Commerce / Entrepreneuriat / PME-PMI), ministre Zenaba Gninga Chaning."
+    },
+    {
+      "iso2": "GA",
+      "type_acteur": "chambre_commerce",
+      "raison": "Le domaine cité par l'ASSECAA (chamcom-gabon.com) ne répond pas ; aucun autre site ni contact vérifié."
+    },
+    {
+      "iso2": "ST",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ni ministère du Commerce identifiable dans le gouvernement 2026, ni site officiel trouvé."
+    },
+    {
+      "iso2": "ST",
+      "type_acteur": "chambre_commerce",
+      "raison": "La CCIAS n'a pas de site trouvé ; contacts (cciasstp@gmail.com, +239 222 2723) publiés seulement sur un site de radio privé, non officiel."
+    },
+    {
+      "iso2": "BI",
+      "type_acteur": "chambre_commerce",
+      "raison": "Les deux domaines cités pour la CFCIB (cfcib.org, ccib.bi) ne résolvent pas ; contacts seulement dans des documents tiers anciens."
+    },
+    {
+      "iso2": "DZ",
+      "type_acteur": "autorite_commerce",
+      "raison": "commerce.gov.dz appartient au Ministère du Commerce Intérieur et de la Régulation du Marché National ; aucun site officiel trouvé pour le Ministère du Commerce Extérieur et de la Promotion des Exportations (K. Rezig), compétent pour la ZLECAf."
+    },
+    {
+      "iso2": "DJ",
+      "type_acteur": "autorite_commerce",
+      "raison": "Aucun site officiel trouvé pour le ministère du Commerce et du Tourisme ; seules des coordonnées COMESA anciennes (cabinet@commerce.gouv.dj, domaine non vérifiable) et une adresse Gmail."
+    },
+    {
+      "iso2": "ER",
+      "type_acteur": "autorite_commerce",
+      "raison": "Pas de site officiel ; seul un numéro (+291 1 117103) sur une fiche COMESA non datée, non confirmé par une page gouvernementale."
+    },
+    {
+      "iso2": "ER",
+      "type_acteur": "chambre_commerce",
+      "raison": "Aucun site ni contact vérifiable pour la chambre nationale ; seules des fiches d'annuaires anciennes."
+    },
+    {
+      "iso2": "KM",
+      "type_acteur": "autorite_commerce",
+      "raison": "Pas de site officiel du ministère de l'Économie ; l'intitulé 2025 n'est pas confirmé sur une source officielle ; seul contact = adresse Yahoo d'un agent (base TFA)."
+    },
+    {
+      "iso2": "KM",
+      "type_acteur": "chambre_commerce",
+      "raison": "UCCIA sans site officiel ni contact vérifié."
+    },
+    {
+      "iso2": "MG",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministère du Commerce et de la Consommation (créé en octobre 2025) sans site trouvé ; commerce.gov.mg ne résout plus."
+    },
+    {
+      "iso2": "SS",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministry of Trade and Industry sans site officiel ; seule une adresse Gmail rapportée par la presse."
+    },
+    {
+      "iso2": "SS",
+      "type_acteur": "chambre_commerce",
+      "raison": "South Sudan National Chamber of Commerce, Industry and Agriculture sans site ni contact vérifié (direction contestée)."
+    },
+    {
+      "iso2": "SD",
+      "type_acteur": "autorite_commerce",
+      "raison": "Ministère du Commerce et de l'Approvisionnement sans site joignable (mit.gov.sd ne résout pas) ; contacts COMESA anciens, siège de Khartoum perturbé par la guerre."
+    },
+    {
+      "iso2": "TZ",
+      "type_acteur": "chambre_commerce",
+      "raison": "Le site cité partout (tccia.com, y compris par l'ambassade de Tanzanie) redirige aujourd'hui vers un site de paris en ligne : domaine compromis ou perdu, aucun contact officiel vérifiable."
+    },
+    {
+      "iso2": "UG",
+      "type_acteur": "chambre_commerce",
+      "raison": "UNCCI : chamberuganda.com est à vendre ; le domaine chamberuganda.go.ug n'apparaît que sur une page de la PACCI, non confirmé."
+    },
+    {
+      "iso2": "AO",
+      "type_acteur": "chambre_commerce",
+      "raison": "Câmara de Comércio e Indústria de Angola (CCIA) : aucun site officiel confirmé (cciangola.com redirige vers un site sans rapport, ccia.ao vide) ; contacts seulement dans un annuaire italien ancien."
+    },
+    {
+      "iso2": "ZM",
+      "type_acteur": "autorite_commerce",
+      "raison": "Le Ministry of Commerce, Trade and Industry a été dissous fin octobre 2026 et scindé (Ministry of Trade and Exports, Ministry of Industry, selon la presse) ; aucun site ni contact officiel du nouveau ministère trouvé, mcti.gov.zm injoignable."
+    },
+    {
+      "iso2": "GH",
+      "type_acteur": "chambre_commerce",
+      "raison": "source : liste d'ambassade de 2018 dont le lien redirige ailleurs"
+    },
+    {
+      "iso2": "SL",
+      "type_acteur": "chambre_commerce",
+      "raison": "seul un téléphone relevé sur un site touristique, sans date"
+    },
+    {
+      "iso2": "EG",
+      "type_acteur": "autorite_commerce",
+      "raison": "source : presse seulement, site illisible (certificat)"
+    },
+    {
+      "iso2": "DJ",
+      "type_acteur": "chambre_commerce",
+      "raison": "site ccd.dj apparemment piraté (liens de casino injectés)"
+    }
+  ]
+}

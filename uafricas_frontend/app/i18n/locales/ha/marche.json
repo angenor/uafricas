@@ -274,5 +274,23 @@
       "compte_valide": "Hukuma ta amince da asusun",
       "compte_invalide": "Hukuma ba ta amince da asusun ba"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Wa ke samar da me a Afirka, wa za a tuntuba don kasuwanci daga wata ƙasa zuwa wata, da tallace-tallacen membobi.",
+    "recherche_libelle": "Ƙasa ko kaya",
+    "recherche_placeholder": "Senegal, kashu, kofi…",
+    "suggestion_pays": "Shafin ƙasar",
+    "suggestion_filiere": "Fanni · ƙasa {n} | Fanni · ƙasashe {n}",
+    "suggestion_annonces": "Nemo «{q}» a cikin tallace-tallace",
+    "annonces_titre": "Tallace-tallacen membobi",
+    "filtre_pays": "Ƙasa",
+    "tous_pays": "Duk ƙasashe",
+    "filtre_ville": "Birni",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Bayanin jama'a, wanda ƙungiyar AfricanS ta tattara",
+    "source": "tushe",
+    "verifiee_le": "An tabbatar a {date}"
   }
 }

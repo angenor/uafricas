@@ -193,6 +193,20 @@ pub async fn lister_annonces(
         .filter(|r| !r.trim().is_empty())
         .map(|r| format!("%{}%", r.to_lowercase()));
 
+    // Pays (ISO2, en capitales comme dans shared.pays) et ville (contient).
+    let pays_filtre: Option<String> = params
+        .pays
+        .as_deref()
+        .map(str::trim)
+        .filter(|p| p.len() == 2)
+        .map(str::to_uppercase);
+    let ville_filtre: Option<String> = params
+        .ville
+        .as_deref()
+        .map(str::trim)
+        .filter(|v| !v.is_empty())
+        .map(|v| format!("%{}%", v.to_lowercase()));
+
     // Preparer le filtre type_operation (supporte valeurs multiples separees par virgules)
     let type_operation_filtre: Option<String> = params
         .type_operation
@@ -228,7 +242,13 @@ pub async fn lister_annonces(
                LOWER(a.titre) LIKE $5
                OR LOWER(a.description) LIKE $5
                OR LOWER(COALESCE(a.ville, '')) LIKE $5
-           ))"
+           ))
+           AND ($6::VARCHAR IS NULL OR EXISTS (
+               SELECT 1 FROM marketplace.annonce_pays ap
+               JOIN shared.pays p ON p.id = ap.pays_id
+               WHERE ap.annonce_id = a.id AND p.code_iso2 = $6
+           ))
+           AND ($7::VARCHAR IS NULL OR LOWER(COALESCE(a.ville, '')) LIKE $7)"
     );
 
     let total: (i64,) = sqlx::query_as(&count_query)
@@ -237,6 +257,8 @@ pub async fn lister_annonces(
         .bind(params.prix_min)
         .bind(params.prix_max)
         .bind(&terme_recherche)
+        .bind(&pays_filtre)
+        .bind(&ville_filtre)
         .fetch_one(pool.get_ref())
         .await?;
 
@@ -258,8 +280,14 @@ pub async fn lister_annonces(
                OR LOWER(a.description) LIKE $5
                OR LOWER(COALESCE(a.ville, '')) LIKE $5
            ))
+           AND ($6::VARCHAR IS NULL OR EXISTS (
+               SELECT 1 FROM marketplace.annonce_pays ap
+               JOIN shared.pays p ON p.id = ap.pays_id
+               WHERE ap.annonce_id = a.id AND p.code_iso2 = $6
+           ))
+           AND ($7::VARCHAR IS NULL OR LOWER(COALESCE(a.ville, '')) LIKE $7)
          {order}
-         LIMIT $6 OFFSET $7",
+         LIMIT $8 OFFSET $9",
         colonnes = ANNONCE_LISTE_COLONNES,
         order = order_clause
     );
@@ -270,6 +298,8 @@ pub async fn lister_annonces(
         .bind(params.prix_min)
         .bind(params.prix_max)
         .bind(&terme_recherche)
+        .bind(&pays_filtre)
+        .bind(&ville_filtre)
         .bind(par_page)
         .bind(offset)
         .fetch_all(pool.get_ref())

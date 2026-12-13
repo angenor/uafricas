@@ -22,7 +22,7 @@
 
     <template #fil-ariane>
       <AfricansFilAriane
-        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
+        :segments="[{ libelle: 'AfroZMarket', vers: '/marche-africain' }, { libelle: t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' }, { libelle: annonce?.titre ?? t('marche.detail.annonce') }]"
       />
     </template>
 
@@ -34,7 +34,7 @@
       <font-awesome-icon icon="fa-solid fa-store" class="text-4xl text-af-atone-2" />
       <p class="mt-4 text-[16px]/[1.4] font-bold">{{ t('marche.detail.introuvable') }}</p>
       <p class="mt-2 text-[14px]/[1.4] text-af-corps">{{ t('marche.detail.introuvable_texte') }}</p>
-      <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain">
+      <AfricansBouton class="mt-6" variante="secondaire" icone="fa-solid fa-arrow-left" vers="/marche-africain/annonces">
         {{ t('marche.detail.retour') }}
       </AfricansBouton>
     </div>
@@ -264,7 +264,7 @@ const dateFormatee = computed(() => {
 })
 
 const breadcrumbs = computed(() => [
-  { label: t('marche.presentation.titre'), to: '/marche-africain' },
+  { label: t('marche.presentation.titre'), to: '/marche-africain/annonces' },
   { label: annonce.value?.titre || t('commun.general.details'), to: undefined },
 ])
 

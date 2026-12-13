@@ -215,6 +215,9 @@ export interface AnnonceFiltres {
   categorie?: string
   prix_min?: number
   prix_max?: number
+  /** Code ISO2 du pays. */
+  pays?: string
+  ville?: string
   tri?: string
   page?: number
   par_page?: number
@@ -455,6 +458,8 @@ export const useMarcheAfricain = () => {
       if (filtres.categorie) params.set('categorie', filtres.categorie)
       if (filtres.prix_min != null) params.set('prix_min', String(filtres.prix_min))
       if (filtres.prix_max != null) params.set('prix_max', String(filtres.prix_max))
+      if (filtres.pays) params.set('pays', filtres.pays)
+      if (filtres.ville) params.set('ville', filtres.ville)
       if (filtres.tri) params.set('tri', filtres.tri)
       if (filtres.page) params.set('page', String(filtres.page))
       if (filtres.par_page) params.set('par_page', String(filtres.par_page))

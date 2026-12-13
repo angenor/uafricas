@@ -274,5 +274,23 @@
       "compte_valide": "حساب أكّدته الإدارة",
       "compte_invalide": "حساب لم تؤكّده الإدارة"
     }
+  },
+  "bandeau": {
+    "sous_titre": "من ينتج ماذا في أفريقيا، وبمن تتصل للتجارة من بلد إلى آخر، وإعلانات الأعضاء.",
+    "recherche_libelle": "بلد أو منتج",
+    "recherche_placeholder": "السنغال، الكاجو، البن…",
+    "suggestion_pays": "صفحة البلد",
+    "suggestion_filiere": "قطاع · {n} بلد | قطاع · {n} بلدان",
+    "suggestion_annonces": "البحث عن «{q}» في الإعلانات",
+    "annonces_titre": "إعلانات الأعضاء",
+    "filtre_pays": "البلد",
+    "tous_pays": "كل البلدان",
+    "filtre_ville": "المدينة",
+    "ville_placeholder": "أبيدجان، كاولاك…"
+  },
+  "zlecaf": {
+    "fiche_publique": "بطاقة عامة، جمعها فريق AfricanS",
+    "source": "المصدر",
+    "verifiee_le": "تم التحقق في {date}"
   }
 }

@@ -274,5 +274,23 @@
       "compte_valide": "Kɔnti endimami na bokambi",
       "compte_invalide": "Kɔnti endimami na bokambi te"
     }
+  },
+  "bandeau": {
+    "sous_titre": "Nani abimisaka nini na Afrika, nani okosolola na ye mpo na kosala mombongo longwa na ekolo moko tii na mosusu, mpe ba sango ya bandeko.",
+    "recherche_libelle": "Ekolo to eloko",
+    "recherche_placeholder": "Senegal, kasho, kafe…",
+    "suggestion_pays": "Lokasa ya ekolo",
+    "suggestion_filiere": "Etando · ekolo {n} | Etando · bikolo {n}",
+    "suggestion_annonces": "Luka «{q}» na ba sango",
+    "annonces_titre": "Ba sango ya bandeko",
+    "filtre_pays": "Ekolo",
+    "tous_pays": "Bikolo nyonso",
+    "filtre_ville": "Engumba",
+    "ville_placeholder": "Abidjan, Kaolack…"
+  },
+  "zlecaf": {
+    "fiche_publique": "Lokasa ya bato nyonso, ekipe ya AfricanS nde esangisaki yango",
+    "source": "esika ewutaki",
+    "verifiee_le": "Etalelami na {date}"
   }
 }

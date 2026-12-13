@@ -3,18 +3,19 @@
     <template #bandeau>
       <!-- L'image était hotlinkée sur Unsplash ; celle du module existait
            déjà dans le dépôt. -->
-      <AfricansBandeauModule
+      <MarcheBandeau
         :titre="$t('marche.favoris.titre')"
         :sous-titre="$t('marche.favoris.sous_titre')"
-        image="/images/marche-afrique.png"
+        :avec-aide="false"
       />
     </template>
 
     <template #fil-ariane>
       <AfricansFilAriane
         :segments="[
-          { libelle: 'Opafrica', vers: '/marche-africain' },
+          { libelle: 'Opafrica', vers: '/actions' },
           { libelle: 'AfroZMarket', vers: '/marche-africain' },
+          { libelle: $t('marche.bandeau.annonces_titre'), vers: '/marche-africain/annonces' },
           { libelle: $t('marche.favoris.titre') },
         ]"
       >
@@ -40,7 +41,7 @@
         <h3 class="text-lg font-semibold text-af-corps mb-2">{{ $t('marche.favoris.vide_titre') }}</h3>
         <p class="text-af-atone mb-4">{{ $t('marche.favoris.vide_texte') }}</p>
         <NuxtLink
-          to="/marche-africain"
+          to="/marche-africain/annonces"
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-af-vert text-white font-medium hover:bg-af-vert transition-colors"
         >
           {{ $t('marche.favoris.explorer') }}
