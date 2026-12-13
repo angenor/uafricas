@@ -123,6 +123,9 @@
         </div>
       </div>
 
+      <!-- Documents du coffre familial rattachés à cette personne (migration 59). -->
+      <CoffreDocumentsPersonne :personne-id="detail.personne.id" />
+
       <!-- Liens familiaux : trois sections de même forme -->
       <AfricansAccordeon
         v-for="groupe in groupesLiens"

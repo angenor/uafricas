@@ -40,3 +40,4 @@ pub mod paiement;
 pub mod rate_limit_afripulse;
 pub mod rate_limit_ressources;
 pub mod youtube_url;
+pub mod coffre;

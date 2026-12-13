@@ -408,6 +408,14 @@ onMounted(async () => {
       <!-- Point d'entrée des activités ludiques du module (feature 013). -->
       <JeuPanneauActivites module="codimoi" />
 
+      <!-- Coffre familial (migration 59) : les documents qu'une famille garde sans les publier. -->
+      <AfricansPanneau titre="Coffre familial" icone="fa-solid fa-vault">
+        <p class="text-[14px]/[1.5] text-af-corps">
+          Numérisez le livre de famille, les actes et les photos anciennes sans les publier, et partagez-les avec vos seuls proches.
+        </p>
+        <AfricansBouton class="mt-4" variante="secondaire" icone="fa-solid fa-lock" vers="/codi-moi/coffre" pleine-largeur>Ouvrir mon coffre</AfricansBouton>
+      </AfricansPanneau>
+
       <AfricansPanneau titre="Statistiques Codimoi" icone="fa-solid fa-chart-line">
         <dl class="flex flex-col">
           <div class="flex items-baseline justify-between gap-4 pb-3">

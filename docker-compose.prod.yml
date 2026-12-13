@@ -58,8 +58,13 @@ services:
       SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-contact@africans-world.org}
       SMTP_FROM_NAME: ${SMTP_FROM_NAME:-UAfricas}
       EMAIL_VERIFICATION_EXPIRATION_HOURS: ${EMAIL_VERIFICATION_EXPIRATION_HOURS:-24}
+      # Coffre familial (migration 59) : fichiers chiffrés dans un volume que
+      # Nginx ne monte PAS (à la différence de uploads_data, servi à tous).
+      COFFRE_CLE: ${COFFRE_CLE}
+      COFFRE_DIR: /app/coffre
     volumes:
       - uploads_data:/app/uploads
+      - coffre_data:/app/coffre
     depends_on:
       postgres:
         condition: service_healthy
@@ -177,6 +182,7 @@ services:
 volumes:
   pgdata:
   uploads_data:
+  coffre_data:
 
 networks:
   uafricas_net:

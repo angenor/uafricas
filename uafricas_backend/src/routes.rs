@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, partenaires, fil_contenus};
+use crate::handlers::{africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, partenaires, fil_contenus, coffre};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -939,6 +939,27 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .route("/publicites/fil", web::get().to(partenaires::publicites_du_fil))
             // Contenus illustrés à intercaler dans le fil (sites, plats, personnes, Découvertes).
             .route("/fil/contenus", web::get().to(fil_contenus::contenus_du_fil))
+            // Coffre-fort familial (migration 59). `/personnes` AVANT `/{id}`.
+            .service(
+                web::scope("/coffres")
+                    .route("", web::get().to(coffre::mes_coffres))
+                    .route("", web::post().to(coffre::creer))
+                    .route("/personnes", web::get().to(coffre::personnes_rattachables))
+                    .route("/personnes/{personne_id}/documents", web::get().to(coffre::documents_personne))
+                    .route("/{id}", web::get().to(coffre::detail))
+                    .route("/{id}", web::patch().to(coffre::modifier))
+                    .route("/{id}", web::delete().to(coffre::supprimer))
+                    .route("/{id}/documents", web::get().to(coffre::documents))
+                    .route("/{id}/documents", web::post().to(coffre::deposer))
+                    .route("/{id}/documents/{doc}", web::patch().to(coffre::modifier_document))
+                    .route("/{id}/documents/{doc}", web::delete().to(coffre::supprimer_document))
+                    .route("/{id}/documents/{doc}/fichier", web::get().to(coffre::fichier))
+                    .route("/{id}/amis", web::get().to(coffre::amis_invitables))
+                    .route("/{id}/membres", web::post().to(coffre::inviter))
+                    .route("/{id}/membres/{uid}", web::patch().to(coffre::changer_role))
+                    .route("/{id}/membres/{uid}", web::delete().to(coffre::retirer_membre))
+                    .route("/{id}/journal", web::get().to(coffre::journal)),
+            )
             .route("/publicites/{id}", web::delete().to(partenaires::retirer_publicite))
             .route("/publicites/{id}/clic", web::post().to(partenaires::noter_clic))
             // AfroZMarket (ZLECAf) : filières par pays, annuaire des acteurs.

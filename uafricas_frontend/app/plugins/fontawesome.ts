@@ -4,6 +4,8 @@ import {
   faEraser,
   faTruck,
   faFlask,
+  faVault,
+  faArrowRightFromBracket,
   faArrowRight,
   faUpload,
   faDrawPolygon,
@@ -301,6 +303,8 @@ config.autoAddCss = false
 library.add(
   faTruck,
   faFlask,
+  faVault,
+  faArrowRightFromBracket,
   faEraser,
   faArrowRotateLeft,
   faAsterisk,

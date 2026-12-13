@@ -194,6 +194,9 @@ const surConfirmerSuppression = () => {
           </div>
         </div>
 
+        <!-- Documents du coffre familial rattachés à cette personne (migration 59). -->
+        <CoffreDocumentsPersonne :personne-id="personne.personne_id" />
+
         <!-- Bouton détail -->
         <NuxtLink
           :to="`/arbre-genealogique/${personne.personne_id}`"

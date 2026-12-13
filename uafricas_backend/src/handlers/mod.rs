@@ -70,3 +70,4 @@ pub mod media_support;
 pub mod zlecaf;
 pub mod partenaires;
 pub mod fil_contenus;
+pub mod coffre;
