@@ -148,6 +148,10 @@
     "trop_tentatives": "Demasiadas tentativas, aguarde alguns minutos",
     "verification_code": "Erro ao verificar o código"
   },
+  "espace": {
+    "meta_description": "Ouvir, falar e transmitir as línguas de África e dos povos afrodescendentes: 2299 línguas, uma sala por língua, o dicionário de todos.",
+    "titre_page": "AfroLang: ouvir, falar e transmitir as línguas de África | AfricanS"
+  },
   "filtres": {
     "appliquer": "Aplicar os filtros",
     "langues": "Línguas",

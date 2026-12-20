@@ -148,6 +148,10 @@
     "trop_tentatives": "Too many attempts, please wait a few minutes",
     "verification_code": "Could not verify the code"
   },
+  "espace": {
+    "meta_description": "Hear, speak and pass on the languages of Africa and of peoples of African descent: 2,299 languages, one room per language, a dictionary written by all.",
+    "titre_page": "AfroLang: hear, speak and pass on the languages of Africa | AfricanS"
+  },
   "filtres": {
     "appliquer": "Apply filters",
     "langues": "Languages",

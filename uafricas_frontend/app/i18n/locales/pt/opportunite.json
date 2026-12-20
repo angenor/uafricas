@@ -481,5 +481,9 @@
     "present": "presente",
     "personnalite": "Personalidade",
     "titre_page": "{nom}, Personalidade | AfricanS"
+  },
+  "afripulse": {
+    "titre_page": "Afripulse: viajar por África | AfricanS",
+    "meta_description": "Viajar por África: 54 países em fotos, vistos segundo o seu passaporte, clima, rotas da memória e agenda."
   }
 }

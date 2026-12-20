@@ -481,5 +481,9 @@
     "present": "manje",
     "personnalite": "Umuntu owaziwayo",
     "titre_page": "{nom}, Umuntu owaziwayo | AfricanS"
+  },
+  "afripulse": {
+    "titre_page": "Afripulse: ukuhamba e-Afrika | AfricanS",
+    "meta_description": "Ukuhamba e-Afrika: amazwe angu-54 ngezithombe, ama-visa ngokwepasipoti yakho, isimo sezulu, imizila yenkumbulo kanye nohlelo lwemicimbi."
   }
 }
