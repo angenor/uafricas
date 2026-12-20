@@ -1,0 +1,1649 @@
+/* Afripulse. Toutes les règles commencent par .afripulse : elles ne touchent pas le reste d'AfricanS. */
+
+[v-cloak] { visibility: hidden; }
+.afripulse {
+  --fond: #F1EADC;
+  --ivoire: #FFFDF8;
+  --terre: #2A251E;
+  --gris: #655A4A;
+  --bord: #DDD1BB;
+  --brun: #A74916;
+  --ocre: #FFC24B;
+  --vert: #187A18;
+  --orange: #FF8746;
+  --indigo: #2B2D6E;
+  --ombre: 0 18px 40px -18px rgb(42 30 22 / .45);
+  --titre: "Young Serif", Georgia, serif;
+  --haut-site: 0px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--haut-site));
+  background: var(--fond);
+  color: var(--terre);
+  color-scheme: light;
+  font: 17px/1.5 "Source Sans 3", system-ui, sans-serif;
+  overflow-x: clip;
+}
+.afripulse *, .afripulse *::before, .afripulse *::after { box-sizing: border-box; min-width: 0; }
+.afripulse :where(h1, h2, h3, p, ol, ul, dl, dd, blockquote, fieldset, legend) { margin: 0; padding: 0; border: 0; }
+.afripulse :where(ol, ul) { list-style: none; }
+.afripulse :is(h1, h2, .serif, blockquote) { font-family: var(--titre); font-weight: 400; line-height: 1.16; text-wrap: balance; }
+.afripulse h1 { font-size: clamp(28px, 2.6vw, 38px); outline: 0; }
+.afripulse h2 { font-size: 20px; }
+.afripulse .serif { font-size: 22px; }
+.afripulse :where(a) { color: var(--brun); }
+.afripulse :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.afripulse :where(button, select, summary) { cursor: pointer; }
+.afripulse button:disabled { opacity: .45; cursor: default; }
+.afripulse :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid #2F4A7A; outline-offset: 2px; }
+.afripulse .trait { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.afripulse .masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.afripulse .discret { font-size: 15px; color: var(--gris); }
+.afripulse .largeur { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+.afripulse .rangee { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.afripulse .bloc { padding: 16px 18px; border-radius: 12px; background: var(--ivoire); }
+.afripulse .bloc h2 { display: flex; align-items: center; gap: 8px; }
+
+/* Icônes illustrées : les couleurs d'AfricanS */
+.afripulse .illus { flex: none; width: 34px; height: 34px; }
+.afripulse .illus .t { fill: #A74916; } .afripulse .illus .o { fill: #FFC24B; } .afripulse .illus .v { fill: #187A18; } .afripulse .illus .n { fill: #2A251E; }
+.afripulse .illus .c { fill: #FFF1D6; } .afripulse .illus .s { fill: #E3D3B6; } .afripulse .illus .b { fill: #FFF; } .afripulse .illus .ciel { fill: #CFE8E4; }
+.afripulse .illus [class^=l] { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.afripulse .illus :is(.l, .ln) { stroke: #2A251E; } .afripulse .illus :is(.ll, .lc) { stroke: #FFF1D6; } .afripulse .illus :is(.lt, .ltt) { stroke: #A74916; }
+.afripulse .illus .lo { stroke: #FFC24B; } .afripulse .illus .lv { stroke: #187A18; } .afripulse .illus .pointille { stroke-dasharray: 2 3; } .afripulse .illus .epais { stroke-width: 3.2; }
+.afripulse .drapeau { flex: none; width: 27px; height: 18px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgb(42 37 30 / .16); }
+
+/* Boutons */
+.afripulse .bouton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: 1px solid transparent; border-radius: 8px; background: none; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: background .2s, color .2s, transform .15s; }
+.afripulse .bouton:active { transform: scale(.98); }
+.afripulse .bouton.grand { min-height: 52px; padding-inline: 24px; font-size: 18px; }
+.afripulse .bouton.plein { background: var(--brun); color: #FFF; }
+.afripulse .bouton.plein:hover:not(:disabled) { background: #8A3A0F; }
+.afripulse .bouton.vert { background: var(--vert); color: #FFF; }
+.afripulse .bouton.ocre { background: var(--ocre); color: var(--terre); }
+.afripulse .bouton.ocre:hover { background: #FFD57F; }
+.afripulse .bouton.contour { border-color: #D2B08F; background: var(--ivoire); color: var(--brun); }
+.afripulse .bouton.contour:hover:not(:disabled) { border-color: var(--brun); background: var(--brun); color: #FFF; }
+.afripulse .bouton.contour[aria-pressed=true] { border-color: var(--vert); background: var(--vert); color: #FFF; opacity: 1; }
+.afripulse .lien { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0; border: 0; background: none; color: var(--brun); font-weight: 700; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.afripulse .lien:hover { text-decoration-thickness: 2px; }
+.afripulse .lien.petit { min-height: 26px; font-size: 15px; }
+.afripulse .appel { animation: ap-appel 2.2s ease-in-out infinite; }
+@keyframes ap-appel { 50% { box-shadow: 0 0 0 7px rgb(255 135 70 / .28); } }
+
+/* En-tête et barre */
+.afripulse .entete { position: relative; z-index: 30; border-bottom: 1px solid var(--bord); background: var(--ivoire); }
+.afripulse .entete .largeur { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; }
+.afripulse .logo img { display: block; width: auto; height: 48px; }
+.afripulse .actions { display: flex; align-items: center; gap: 6px; }
+.afripulse .menu-haut { position: relative; }
+.afripulse .menu-haut summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; border-radius: 8px; font-weight: 600; list-style: none; }
+.afripulse summary::-webkit-details-marker { display: none; }
+.afripulse :is(.menu-haut summary, .rond-haut):hover, .afripulse .menu-haut[open] summary { background: var(--fond); }
+.afripulse .chevron { width: 16px; height: 16px; transition: transform .2s; }
+.afripulse [open] > summary .chevron { transform: rotate(180deg); }
+.afripulse .rond-haut { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--brun); }
+.afripulse .rond-haut .trait { width: 24px; height: 24px; }
+.afripulse .pastille-point { position: absolute; top: 8px; right: 8px; width: 11px; height: 11px; border: 2px solid var(--ivoire); border-radius: 50%; background: #C4321F; }
+.afripulse .avatar { flex: none; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.afripulse .volet { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 2px; width: max-content; min-width: 220px; max-width: min(340px, calc(100vw - 32px)); padding: 10px; border: 1px solid var(--bord); border-radius: 8px; background: #FFF; box-shadow: var(--ombre); }
+.afripulse .volet :is(p, button, span) { padding: 9px 12px; border: 0; border-radius: 6px; background: none; text-align: left; }
+.afripulse .volet button:hover { background: var(--fond); color: var(--brun); }
+.afripulse .langues { grid-template-columns: 1fr 1fr; min-width: 280px; }
+.afripulse .langues p { grid-column: 1 / -1; }
+.afripulse .langues .actuelle { background: var(--fond); color: var(--brun); font-weight: 700; }
+.afripulse .barre { position: relative; z-index: 20; border-bottom: 1px solid var(--bord); background: var(--ivoire); }
+.afripulse .barre .largeur { display: flex; align-items: center; gap: 8px 22px; min-height: 60px; }
+.afripulse .retour { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.afripulse .retour button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #D2B08F; border-radius: 50%; background: #FFF; color: var(--brun); }
+.afripulse .retour button:hover { background: var(--brun); color: #FFF; }
+.afripulse .retour a { color: #8F3E14; font-family: var(--titre); font-size: 20px; text-decoration: none; }
+.afripulse .mots { display: flex; gap: 4px; }
+.afripulse .mot { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 12px; background: linear-gradient(var(--ocre), var(--ocre)) center bottom 2px / 0 3px no-repeat; color: var(--terre); font-family: var(--titre); font-size: 18px; text-decoration: none; transition: background-size .2s; }
+.afripulse .mot:is(:hover, .actif) { background-size: calc(100% - 24px) 3px; }
+.afripulse .mot .illus { width: 36px; height: 36px; transition: transform .25s; }
+.afripulse .mot:hover .illus { transform: translateY(-2px) rotate(-4deg); }
+.afripulse .contribuer { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 4px 20px 4px 5px; border: 0; border-radius: 99px; background: linear-gradient(100deg, var(--ocre), var(--orange)); color: #3B1605; font-weight: 700; line-height: 1.1; text-align: left; }
+.afripulse .contribuer i { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; background: var(--brun); color: #FFF; }
+.afripulse .contribuer small { display: block; font-size: 14px; font-weight: 600; }
+.afripulse .contribuer.vibre { animation: ap-appel 2.2s ease-in-out infinite; }
+.afripulse .page { flex: 1; display: flex; flex-direction: column; }
+.afripulse .vide { display: grid; justify-items: center; gap: 16px; padding-block: 80px; }
+
+/* Photos */
+.afripulse .photo { position: relative; display: grid; place-items: center; overflow: hidden; background: #E3D3B6; }
+.afripulse .photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.afripulse .photo.dessinee { background: linear-gradient(140deg, #FFD88C, #FF9A5C); }
+.afripulse .photo.dessinee > * { grid-area: 1 / 1; }
+.afripulse .photo.dessinee > svg:not(.illus) { width: 82%; height: 82%; fill: #A74916; opacity: .3; }
+.afripulse .photo.dessinee .illus { width: min(44%, 90px); height: auto; aspect-ratio: 1; }
+.afripulse .photo small { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: 2px 9px; border-radius: 8px 0 0; background: rgb(42 37 30 / .72); color: #FFF; font-size: 13px; line-height: 1.35; }
+.afripulse .vue { position: relative; display: grid; overflow: hidden; border-radius: 12px; background: var(--terre); color: #FFF; text-decoration: none; }
+.afripulse .vue .photo { grid-area: 1 / 1; height: 100%; min-height: 0; }
+.afripulse .vue .photo img { position: absolute; inset: 0; transition: transform .6s; }
+.afripulse .vue:hover .photo img { transform: scale(1.05); }
+.afripulse .vue > span:last-child { z-index: 1; grid-area: 1 / 1; align-self: end; padding: 44px 14px 11px; background: linear-gradient(transparent, rgb(24 16 8 / .86)); font-size: 15px; line-height: 1.25; }
+.afripulse .vue b { display: block; font-family: var(--titre); font-size: 19px; font-weight: 400; line-height: 1.15; }
+.afripulse .fil { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: #8A3A0F; font-size: 15px; font-weight: 700; }
+.afripulse .fil :is(a, span) { display: inline-flex; align-items: center; gap: 7px; color: inherit; }
+.afripulse .fil .trait { width: 17px; height: 17px; }
+.afripulse .visa { display: inline-flex; align-items: center; gap: 7px; width: fit-content; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.afripulse .visa::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+/* Choisir un pays */
+.afripulse .choix-pays { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border: 1px solid #CDB998; border-radius: 8px; background: #FFF; }
+.afripulse .choix-pays:focus-within { border-color: var(--brun); box-shadow: 0 0 0 3px rgb(167 73 22 / .18); }
+.afripulse .choix-pays input { flex: 1; width: 100%; min-height: 44px; padding: 0; border: 0; outline: 0; background: none; font-weight: 600; }
+.afripulse .choix-pays input::placeholder { color: var(--gris); opacity: 1; font-weight: 400; }
+.afripulse .choix-pays input.plein::placeholder { color: var(--terre); font-weight: 700; }
+.afripulse .choix-pays > .trait { color: var(--brun); }
+.afripulse .liste-choix { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; right: 0; max-height: 260px; padding: 6px; overflow: auto; border: 1px solid var(--bord); border-radius: 10px; background: #FFF; box-shadow: var(--ombre); }
+.afripulse .liste-choix p { padding: 8px 10px 4px; color: var(--brun); font-size: 14px; font-weight: 700; }
+.afripulse .liste-choix button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 4px 10px; border: 0; border-radius: 6px; background: none; text-align: left; }
+.afripulse .liste-choix button:is(:hover, .vise) { background: var(--fond); }
+.afripulse .liste-choix [aria-selected=true] { color: var(--vert); font-weight: 700; }
+
+/* La carte */
+.afripulse .carte { position: relative; display: grid; min-height: 0; }
+.afripulse .carte > svg { display: block; width: 100%; height: 100%; min-height: 0; overflow: visible; touch-action: pan-y; }
+.afripulse .carte:not(.photos) > svg { overflow: hidden; }
+.afripulse .carte.saisie > svg { cursor: grabbing; }
+.afripulse .carte :is(.pays, .neutre, .contour) { vector-effect: non-scaling-stroke; }
+.afripulse .carte .pays { stroke: #FFFDF8; stroke-width: 1.1px; stroke-linejoin: round; cursor: pointer; outline: 0; transition: opacity .25s, fill .3s; }
+.afripulse .carte .neutre { fill: #DCCDB2; stroke: #FFFDF8; stroke-width: 1.1px; }
+.afripulse .carte .socle { fill: #8A3A0F; stroke: #8A3A0F; stroke-width: .6; transform: translate(.7px, 1.5px); filter: drop-shadow(1px 4px 4px rgb(60 25 8 / .35)); }
+.afripulse .carte .eteint { opacity: .28; }
+.afripulse .carte .survole { stroke: var(--terre); stroke-width: 2px; }
+.afripulse .carte.photos .pays { stroke-width: 1.6px; }
+.afripulse .carte.recadree { overflow: hidden; border-radius: 14px; background: #DCE9E4; }
+.afripulse .carte.recadree .socle { transform: none; filter: none; }
+.afripulse .carte.photos .choisi { opacity: 1; }
+.afripulse .carte .contour { fill: none; stroke: var(--ocre); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; filter: drop-shadow(0 0 2px rgb(60 25 8 / .8)); }
+.afripulse .carte .ile { fill: rgb(255 194 75 / .35); fill-opacity: .4; stroke: var(--brun); stroke-width: .5; cursor: pointer; }
+.afripulse .carte .ile.choisi { stroke: var(--ocre); stroke-width: 1.4; }
+.afripulse .carte .etiquette { fill: #2A251E; stroke: rgb(255 253 248 / .85); paint-order: stroke; font-weight: 600; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.afripulse .carte .arcs path { fill: none; stroke: var(--terre); stroke-dasharray: 2.4 1.6; stroke-linecap: round; opacity: 0; animation: ap-arc .5s forwards; pointer-events: none; }
+@keyframes ap-arc { to { opacity: .75; } }
+.afripulse .depart-carte circle { fill: var(--terre); stroke: #FFF; stroke-width: .7; }
+.afripulse .depart-carte .onde, .afripulse .point-carte .onde { stroke: none; opacity: .45; animation: ap-onde 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ap-onde { from { transform: scale(.4); opacity: .7; } to { transform: scale(1.7); opacity: 0; } }
+.afripulse .point-carte { cursor: pointer; outline: 0; }
+.afripulse .point-carte circle { stroke: #FFF; stroke-width: .6; }
+.afripulse .point-carte .cible { fill: transparent; stroke: none; }
+.afripulse .point-carte:is(:hover, :focus-visible) circle:last-child { r: 3.2px; }
+.afripulse .carte .route { fill: none; stroke: var(--terre); stroke-dasharray: .1 2.4; stroke-linecap: round; }
+.afripulse .etape-carte circle { fill: var(--terre); stroke: #FFF; stroke-width: .8; }
+.afripulse .etape-carte text { fill: #FFF; font-size: 5px; font-weight: 700; text-anchor: middle; }
+.afripulse .zoom { position: absolute; right: 0; bottom: 0; display: grid; overflow: hidden; border-radius: 8px; background: var(--ivoire); box-shadow: var(--ombre); }
+.afripulse .zoom button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; background: none; color: var(--brun); }
+.afripulse .zoom button:hover:not(:disabled) { background: var(--fond); }
+.afripulse .bulle-carte { position: absolute; z-index: 8; display: grid; width: max-content; max-width: 250px; padding: 9px 14px; border-radius: 8px; background: var(--terre); color: #F3E8D2; font-size: 15px; line-height: 1.35; pointer-events: none; transform: translate(16px, -50%); }
+.afripulse .bulle-carte.gauche { transform: translate(calc(-100% - 16px), -50%); }
+.afripulse .bulle-carte b { color: #FFF; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+.afripulse .sombre .pays { fill: #66543D; stroke: #2A251E; }
+.afripulse .sombre .pays:hover { fill: #85704F; }
+.afripulse .sombre .neutre { fill: #43392D; stroke: #2A251E; }
+.afripulse .sombre .socle { display: none; }
+.afripulse .sombre .point-carte circle { stroke: #2A251E; }
+.afripulse .sombre .ile { fill: none; stroke: #6B5840; }
+
+/* Accueil */
+.afripulse.p-accueil { background: var(--ivoire); }
+.afripulse .heros { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(50%, calc((100vh - var(--haut-site) - 160px) * 1.2))); grid-template-rows: minmax(0, 1fr) auto; gap: 0 20px; width: 100%; max-width: 1760px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
+.afripulse .promesse { align-self: center; display: grid; justify-items: start; gap: 8px; padding-block: 14px; }
+.afripulse .promesse h1 { color: var(--brun); font-size: clamp(50px, 5.6vw, 84px); line-height: 1; }
+.afripulse .quoi { padding: 2px 0; border: 0; border-bottom: 1px solid var(--bord); background: none; color: var(--gris); }
+.afripulse .quoi:hover { border-color: var(--brun); color: var(--brun); }
+.afripulse .devise { margin-block: 4px 8px; font-family: var(--titre); font-size: clamp(24px, 2.4vw, 34px); line-height: 1.18; }
+.afripulse .devise em { color: var(--brun); font-style: normal; }
+.afripulse .vie { width: min(100%, 470px); }
+.afripulse .vie legend { margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+.afripulse .deux-vies { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.afripulse .deux-vies button { position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 12px; border: 2px solid transparent; border-radius: 12px; background: var(--fond); font-family: var(--titre); font-size: 18px; line-height: 1.1; text-align: left; transition: border-color .2s, transform .2s; }
+.afripulse .deux-vies button:hover { transform: translateY(-2px); border-color: var(--ocre); }
+.afripulse .deux-vies .illus { width: 42px; height: 42px; }
+.afripulse .deux-vies .marque { display: none; }
+.afripulse .deux-vies [aria-pressed=true] { border-color: var(--vert); background: #E5F2DF; }
+.afripulse .deux-vies [aria-pressed=true] .marque { position: absolute; top: -9px; right: -7px; display: block; width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--vert); color: #FFF; stroke-width: 3; }
+.afripulse .suite-vie { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 10px; visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .3s; }
+.afripulse .suite-vie.vu { visibility: visible; opacity: 1; transform: none; }
+.afripulse .afrique-photos { position: relative; grid-area: 1 / 2 / 3; display: grid; min-height: 0; }
+.afripulse .afrique-photos .carte { padding-block: 8px 14px; }
+.afripulse .postale { position: absolute; left: 0; bottom: 7%; width: clamp(170px, 16vw, 236px); padding: 8px 8px 10px; border: 0; border-radius: 6px; background: #FFF; box-shadow: 0 16px 34px -12px rgb(42 30 22 / .55); text-align: left; transform: rotate(-3deg); transition: transform .25s; }
+.afripulse .postale:hover { transform: rotate(0) scale(1.03); }
+.afripulse .postale .photo { width: 100%; aspect-ratio: 3 / 2; }
+.afripulse .postale > span:last-child { display: block; padding: 8px 4px 0; color: var(--gris); font-size: 15px; line-height: 1.25; }
+.afripulse .postale b { display: flex; align-items: center; gap: 8px; color: var(--terre); font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .carte-postale-enter-active { animation: ap-poser .45s; }
+.afripulse .carte-postale-leave-active { opacity: 0; transition: opacity .15s; }
+@keyframes ap-poser { from { opacity: 0; transform: translateY(24px) rotate(5deg); } }
+.afripulse .portes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; padding-bottom: 8px; }
+.afripulse .porte { display: flex; align-items: center; gap: 10px; min-height: 66px; padding: 8px 12px; border: 0; border-radius: 12px; font-size: 15px; line-height: 1.2; text-align: left; transition: transform .2s, box-shadow .2s; }
+.afripulse .porte { grid-column: span 2; }
+.afripulse .porte:nth-child(n + 4) { grid-column: span 3; }
+.afripulse .porte:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+.afripulse .porte .illus { width: 42px; height: 42px; padding: 4px; border-radius: 10px; background: #FFF6E2; }
+.afripulse .porte b { display: block; font-family: var(--titre); font-size: 17px; font-weight: 400; line-height: 1.12; }
+.afripulse .porte.or { background: var(--ocre); }
+.afripulse .porte.vert { background: #1C7F1C; color: #FFF; }
+.afripulse .porte.brun { background: var(--brun); color: #FFF; }
+.afripulse .porte.nuit { background: var(--terre); color: #F7E9CC; }
+.afripulse .porte.creme { background: var(--fond); }
+.afripulse .pied { padding: 0 16px 8px; background: var(--ivoire); color: var(--gris); font-size: 14px; text-align: center; }
+.afripulse .pied .lien { margin-left: 8px; font-size: 14px; }
+
+/* Partir et composer : choix à gauche */
+.afripulse :is(.partir, .composer) { flex: 1; display: grid; gap: 18px; width: 100%; max-width: 1560px; margin-inline: auto; padding: 14px clamp(16px, 2.4vw, 34px); }
+.afripulse .partir { grid-template-columns: 306px minmax(0, 1fr) 290px; }
+.afripulse .composer { grid-template-columns: 306px minmax(0, 1fr) minmax(220px, 24vw); }
+.afripulse .choix { display: flex; flex-direction: column; gap: 10px; }
+.afripulse .choix h1 { font-size: 30px; }
+.afripulse .choix h2 { margin-bottom: 5px; font-size: 18px; }
+.afripulse .billet-depart { display: grid; gap: 3px; }
+.afripulse .billet-depart label { font-size: 15px; font-weight: 700; }
+.afripulse .objets + .billet-depart { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.afripulse .billet-depart .choix-pays { min-height: 44px; }
+.afripulse .billet-depart .choix-pays input { min-height: 40px; }
+.afripulse .mois { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.afripulse .mois button { min-height: 34px; padding: 0; border: 0; border-radius: 6px; background: var(--ivoire); font-size: 15px; font-weight: 600; }
+.afripulse .mois button:hover { background: #FFE5B3; }
+.afripulse .mois [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse .mois.grand { grid-template-columns: repeat(12, 1fr); }
+.afripulse .mois.grand button { min-height: 42px; }
+.afripulse :is(.envies, .objets) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.afripulse .objets.deux { grid-template-columns: 1fr 1fr; }
+.afripulse :is(.envies, .objets) button { display: grid; justify-items: center; gap: 2px; padding: 7px 2px 6px; border: 2px solid transparent; border-radius: 10px; background: var(--ivoire); font-size: 14px; font-weight: 600; line-height: 1.15; }
+.afripulse :is(.envies, .objets) button:hover { border-color: var(--ocre); }
+.afripulse :is(.envies, .objets) [aria-pressed=true] { border-color: var(--vert); background: #E5F2DF; color: #0F5C10; }
+.afripulse .interrupteur { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.2; text-align: left; }
+.afripulse .interrupteur i { position: relative; flex: none; width: 44px; height: 26px; border-radius: 99px; background: #BBA988; transition: background .2s; }
+.afripulse .interrupteur i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #FFF; transition: transform .2s; }
+.afripulse .interrupteur[aria-checked=true] i { background: var(--vert); }
+.afripulse .interrupteur[aria-checked=true] i::after { transform: translateX(18px); }
+.afripulse .plan { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; }
+.afripulse .couches { display: flex; justify-content: center; gap: 4px; }
+.afripulse .couches button { display: flex; align-items: center; gap: 6px; min-height: 42px; padding: 3px 13px 3px 7px; border: 0; border-radius: 99px; background: var(--ivoire); font-size: 15px; font-weight: 600; }
+.afripulse .couches .illus { width: 28px; height: 28px; }
+.afripulse .couches button:hover { background: #FFE5B3; }
+.afripulse .couches [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse .legende { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; font-size: 15px; }
+.afripulse .legende span { display: inline-flex; align-items: center; gap: 7px; }
+.afripulse .legende i { width: 14px; height: 14px; border-radius: 4px; }
+.afripulse .invite-carte { position: absolute; left: 0; bottom: 60px; display: flex; align-items: center; gap: 10px; max-width: 220px; padding: 12px 14px; border-radius: 10px; background: var(--ivoire); box-shadow: var(--ombre); font-weight: 600; line-height: 1.25; }
+.afripulse .trouves { display: flex; flex-direction: column; gap: 8px; }
+.afripulse .total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; font-size: 15px; }
+.afripulse .total b { font-family: var(--titre); font-size: 22px; font-weight: 400; }
+.afripulse .destination { flex: 1 1 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); max-height: 128px; overflow: hidden; border-radius: 10px; background: var(--ivoire); color: inherit; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.afripulse .destination:hover { transform: translateX(-4px); box-shadow: var(--ombre); }
+.afripulse .destination .photo img { position: absolute; inset: 0; }
+.afripulse .destination > span:last-child { align-self: center; display: grid; gap: 1px; padding: 5px 10px 6px 12px; line-height: 1.25; }
+.afripulse .destination b { font-family: var(--titre); font-size: 18px; font-weight: 400; line-height: 1.15; }
+.afripulse .destination small { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--gris); }
+.afripulse .destination small i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+.afripulse .destination .trait { width: 14px; height: 14px; }
+.afripulse .pages { display: inline-flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; }
+.afripulse .pages button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #D2B08F; border-radius: 50%; background: var(--ivoire); color: var(--brun); }
+.afripulse .pages button:hover:not(:disabled) { background: var(--brun); color: #FFF; }
+.afripulse .duo .bouton { flex: 1; padding-inline: 10px; }
+.afripulse .rien { display: grid; justify-items: center; gap: 10px; padding: 30px 10px; text-align: center; }
+.afripulse .rien .illus { width: 64px; height: 64px; }
+
+/* Un élément */
+.afripulse .element { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--ivoire); }
+.afripulse .element > .photo { min-height: 300px; }
+.afripulse .element > .photo > img { position: absolute; inset: 0; }
+.afripulse .element article { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 22px clamp(20px, 3.4vw, 56px); }
+.afripulse .element h1 { font-size: clamp(30px, 3.3vw, 48px); }
+.afripulse .element .texte { display: grid; gap: 12px; font-size: 18px; }
+.afripulse .geste { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: #FFEFCB; font-weight: 600; line-height: 1.3; }
+.afripulse .element dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 16px; }
+.afripulse .element dt { font-weight: 700; }
+.afripulse .aussi { padding-top: 12px; border-top: 1px solid var(--bord); }
+.afripulse .aussi > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+.afripulse .aussi a { display: flex; align-items: center; gap: 10px; color: inherit; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.afripulse .aussi a:hover { color: var(--brun); }
+.afripulse .aussi .photo { flex: none; width: 62px; height: 50px; border-radius: 8px; }
+
+/* La fiche d'un pays */
+.afripulse .fiche { flex: 1; display: grid; grid-template-columns: minmax(300px, 31%) minmax(0, 1fr); }
+.afripulse .couverture { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; overflow: hidden; background: var(--terre); color: #FFF; }
+.afripulse .couverture > .photo { position: absolute; inset: 0; }
+.afripulse .couverture > .photo small { right: auto; left: 0; top: 0; bottom: auto; border-radius: 0 0 8px; }
+.afripulse .couverture::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(24 16 8 / .92) 72%); }
+.afripulse :is(.identite, .gestes) { position: relative; z-index: 1; padding-inline: clamp(16px, 2.4vw, 34px); }
+.afripulse .identite > p { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.afripulse .identite .drapeau { width: 42px; height: 28px; }
+.afripulse .identite h1 { margin-block: 6px; font-size: clamp(36px, 4vw, 60px); line-height: 1; }
+.afripulse .identite blockquote { color: #FFD98F; font-size: 17px; }
+.afripulse .gestes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-block: 16px; }
+.afripulse .gestes button { display: grid; justify-items: center; gap: 4px; padding: 9px 2px 7px; border: 1px solid rgb(255 255 255 / .35); border-radius: 10px; background: rgb(42 37 30 / .4); font-size: 14px; font-weight: 600; line-height: 1.1; }
+.afripulse .gestes button:hover { background: rgb(255 255 255 / .18); }
+.afripulse .gestes [aria-pressed=true] { border-color: #5FBF5F; background: var(--vert); }
+.afripulse .contenu-fiche { display: flex; flex-direction: column; gap: 14px; padding: 10px clamp(16px, 2.4vw, 34px) 16px; }
+.afripulse .onglets { display: flex; gap: 2px; border-bottom: 1px solid var(--bord); }
+.afripulse .onglets button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 50px; padding: 4px 8px; border: 0; border-bottom: 4px solid transparent; background: none; font-weight: 600; line-height: 1.1; }
+.afripulse .onglets .illus { width: 30px; height: 30px; }
+.afripulse .onglets button:hover { border-color: var(--ocre); }
+.afripulse .onglets [aria-selected=true] { border-color: var(--vert); color: #0F5C10; font-weight: 700; }
+.afripulse :is(.vitrine, .racines-pays) { flex: 1; display: grid; grid-template-rows: minmax(170px, 3fr) minmax(150px, 2fr); gap: 12px; min-height: 0; }
+.afripulse .lieux { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; min-height: 0; }
+.afripulse .bas-vitrine { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
+.afripulse .gens { display: grid; gap: 8px; }
+.afripulse .gens a { display: flex; align-items: center; gap: 12px; padding: 5px 12px 5px 6px; border-radius: 12px; background: var(--ivoire); color: inherit; font-size: 15px; line-height: 1.2; text-decoration: none; }
+.afripulse .gens a:hover b { color: var(--brun); }
+.afripulse .gens b { display: block; font-family: var(--titre); font-size: 17px; font-weight: 400; }
+.afripulse .gens .photo { flex: none; width: 56px; height: 100%; min-height: 48px; max-height: 72px; border-radius: 8px; }
+.afripulse .gens .photo img { position: absolute; inset: 0; object-position: 50% 20%; }
+.afripulse .reperes { display: grid; align-content: space-evenly; padding: 6px 16px; border-radius: 12px; background: #FFE3A8; line-height: 1.2; }
+.afripulse .reperes div { display: flex; justify-content: space-between; gap: 12px; }
+.afripulse .reperes dt { font-size: 15px; }
+.afripulse .reperes dd { font-weight: 700; text-align: right; }
+
+/* Préparer : une carte d'embarquement */
+.afripulse .preparer { flex: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
+.afripulse .embarquement { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 32%); min-height: 128px; border-radius: 14px; background: var(--ivoire); box-shadow: 0 10px 26px -18px rgb(42 30 22 / .6); }
+.afripulse .embarquement > dl { display: flex; gap: 26px; padding: 0 22px 14px; line-height: 1.2; }
+.afripulse .embarquement dt { font-size: 14px; color: var(--gris); }
+.afripulse .embarquement dd { font-size: 18px; font-weight: 700; }
+.afripulse .trajet { display: flex; align-items: center; gap: 16px; padding: 14px 22px 8px; }
+.afripulse .trajet small { display: block; color: var(--gris); font-size: 14px; }
+.afripulse .trajet b { display: block; font-family: var(--titre); font-size: clamp(20px, 2vw, 27px); font-weight: 400; line-height: 1.05; }
+.afripulse .trajet i { flex: 1; position: relative; display: grid; place-items: center; min-width: 50px; color: var(--brun); }
+.afripulse .trajet i::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 2px dotted #C9A67F; }
+.afripulse .trajet i .trait { z-index: 1; width: 34px; height: 26px; padding-inline: 5px; background: var(--ivoire); }
+.afripulse .trajet:is(.sans, :last-child) { grid-column: 1 / -1; justify-content: space-between; padding-block: 20px; }
+.afripulse .trajet.sans .choix-pays { width: 300px; }
+.afripulse .cachet { grid-area: 1 / 2 / 3; display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 14px 20px 14px 26px; border-radius: 0 14px 14px 0; background: color-mix(in srgb, var(--c) 22%, #FFF); border-left: 3px dotted var(--fond); line-height: 1.25; }
+.afripulse .cachet b { display: flex; align-items: center; gap: 9px; font-family: var(--titre); font-size: 22px; font-weight: 400; line-height: 1.1; }
+.afripulse .cachet b::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--c); }
+.afripulse .cachet small { font-size: 14px; }
+.afripulse .pratique { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; min-height: 0; }
+.afripulse .pratique .bloc { display: flex; flex-direction: column; gap: 8px; }
+.afripulse .beaux { color: #0F5C10; font-size: 18px; font-weight: 700; line-height: 1.2; }
+.afripulse .climat { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; min-height: 120px; max-height: 230px; }
+.afripulse .climat button { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 2px; padding: 3px 0; border: 0; border-radius: 6px; background: none; font-size: 14px; line-height: 1.2; }
+.afripulse .climat em { font-size: 12.5px; font-style: normal; color: var(--gris); }
+.afripulse .climat i { display: flex; align-items: flex-end; }
+.afripulse .climat i b { width: 100%; border-radius: 4px 4px 0 0; transition: height .5s; }
+.afripulse .climat button:hover { background: var(--fond); }
+.afripulse .climat .ici { background: #FFE3A8; font-weight: 700; }
+.afripulse .poche { justify-content: space-evenly; }
+.afripulse .poche div { display: flex; align-items: center; justify-content: space-between; gap: 10px; line-height: 1.15; }
+.afripulse .poche dt { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.afripulse .poche dt .illus { width: 26px; height: 26px; }
+.afripulse .poche dd { font-weight: 700; text-align: right; }
+.afripulse .voisins { display: flex; flex-wrap: wrap; gap: 6px; }
+.afripulse .voisins a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 11px 3px 8px; border: 1px solid var(--bord); border-radius: 8px; background: #FFF; color: inherit; font-size: 15px; font-weight: 600; line-height: 1.15; text-decoration: none; }
+.afripulse .voisins a:hover { border-color: var(--brun); color: var(--brun); }
+.afripulse .voisins i { width: 11px; height: 11px; border-radius: 50%; }
+.afripulse .conseils { font-size: 15px; line-height: 1.35; }
+.afripulse .liens-bas { margin-top: auto; gap: 0 18px; }
+
+/* Goûter, racines, opportunités, avis */
+.afripulse .sortir { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; min-height: 280px; }
+.afripulse .vue.grande b { font-size: 28px; }
+.afripulse .vue.grande em { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: #FFD98F; font-style: normal; font-weight: 700; }
+.afripulse .vue.grande .photo small { top: 0; bottom: auto; border-radius: 0 0 0 8px; }
+.afripulse .adresses { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.afripulse .adresses h2 { font-size: 26px; }
+.afripulse .adresse { display: flex; align-items: center; gap: 12px; overflow: hidden; border-radius: 10px; background: var(--ivoire); color: inherit; font-size: 15px; line-height: 1.25; text-decoration: none; }
+.afripulse .adresse .photo { width: 84px; height: 66px; }
+.afripulse .adresse b { display: block; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+.afripulse .genres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.afripulse .genres button { display: grid; justify-items: center; gap: 4px; padding: 11px 4px 9px; border: 2px solid transparent; border-radius: 12px; background: var(--ivoire); font-size: 15px; font-weight: 600; line-height: 1.15; }
+.afripulse .genres button:hover { border-color: var(--ocre); }
+.afripulse .genres .illus { width: 42px; height: 42px; }
+.afripulse .sans-memoire { display: flex; align-items: center; gap: 22px; padding: 22px 28px; border-radius: 14px; background: var(--terre); color: #F7E9CC; }
+.afripulse .sans-memoire > div { flex: 1; }
+.afripulse .sans-memoire h2 { font-size: 26px; color: #FFF; }
+.afripulse .sans-memoire .illus { width: 84px; height: 84px; }
+.afripulse .bas-racines { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+.afripulse .peuples { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.afripulse .peuples span { padding: 2px 11px; border-radius: 99px; background: #FFE3A8; font-size: 15px; font-weight: 600; }
+.afripulse .modules { display: grid; gap: 8px; }
+.afripulse .modules button { display: flex; align-items: center; gap: 14px; padding: 8px 16px; border: 0; border-radius: 12px; background: var(--ivoire); font-size: 15px; line-height: 1.25; text-align: left; transition: transform .2s, box-shadow .2s; }
+.afripulse .modules button:hover { transform: translateY(-2px); box-shadow: var(--ombre); }
+.afripulse .modules span { flex: 1; }
+.afripulse .modules b { display: block; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+.afripulse .modules .illus { width: 42px; height: 42px; }
+.afripulse .rester { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.afripulse .grand-titre { font-size: clamp(26px, 2.8vw, 38px); }
+.afripulse .modules.larges { flex: 1; grid-template-columns: 1fr 1fr; gap: 12px; max-height: 320px; }
+.afripulse .modules.larges button { padding: 16px 20px; font-size: 16px; }
+.afripulse .modules.larges b { font-size: 22px; }
+.afripulse .modules.larges .illus { width: 62px; height: 62px; }
+.afripulse .secteurs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; background: #FFE3A8; }
+.afripulse .secteurs > p { flex: 1 1 200px; line-height: 1.3; }
+.afripulse .avis { flex: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; }
+.afripulse .noter { display: flex; flex-direction: column; gap: 10px; align-self: start; }
+.afripulse .noter h2 { font-size: 24px; }
+.afripulse .etoiles { display: inline-flex; color: #D9C7A4; }
+.afripulse .etoiles .trait { width: 19px; height: 19px; fill: currentColor; }
+.afripulse .etoiles button { padding: 1px; border: 0; background: none; color: #D9C7A4; line-height: 0; }
+.afripulse .etoiles .pleine { color: #F0A21C; }
+.afripulse .noter > .etoiles .trait { width: 38px; height: 38px; }
+.afripulse .criteres p { display: flex; align-items: center; justify-content: space-between; min-height: 32px; font-size: 16px; }
+.afripulse .criteres .trait { width: 23px; height: 23px; }
+.afripulse :is(textarea, .champs input:not(.masque), .champs select) { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #CDB998; border-radius: 8px; background: #FFF; resize: vertical; }
+.afripulse .lus { display: flex; flex-direction: column; gap: 10px; }
+.afripulse .moyenne { display: flex; align-items: center; gap: 12px; font-size: 18px; }
+.afripulse .moyenne b { font-family: var(--titre); font-size: 42px; font-weight: 400; line-height: 1; }
+.afripulse .lus blockquote { padding: 12px 16px; border-radius: 12px; background: var(--ivoire); font-size: 18px; line-height: 1.3; }
+.afripulse .lus footer { margin-top: 4px; font: 600 15px/1.3 "Source Sans 3", sans-serif; }
+.afripulse .lus em { margin-left: 10px; padding: 1px 9px; border-radius: 5px; background: #FFE3A8; font-style: normal; font-size: 14px; }
+
+/* Les routes de la mémoire */
+.afripulse.p-racines .page { background: radial-gradient(circle at 30% 40%, #4A3A26, #2A251E 60%); color: #F7E9CC; }
+.afripulse .memoire { flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: minmax(0, 1fr) auto; gap: 12px 26px; width: 100%; max-width: 1480px; margin-inline: auto; padding: 14px clamp(16px, 3vw, 40px); }
+.afripulse .recit { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 10px; }
+.afripulse .recit h1 { color: #FFF; }
+.afripulse .routes { display: flex; flex-wrap: wrap; gap: 6px; }
+.afripulse .routes button { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 3px 15px; border: 1px solid #6B5840; border-radius: 99px; background: none; font-size: 15px; font-weight: 600; }
+.afripulse .routes i { width: 12px; height: 12px; border-radius: 50%; background: var(--ocre); }
+.afripulse .routes .indien i { background: var(--orange); }
+.afripulse .routes .liberte i { background: #7FD07F; }
+.afripulse .routes button:hover { border-color: var(--ocre); }
+.afripulse .routes [aria-pressed=true] { border-color: var(--vert); background: var(--vert); color: #FFF; }
+.afripulse .halte { display: grid; grid-template-rows: minmax(150px, 1fr) auto; overflow: hidden; border-radius: 14px; background: var(--ivoire); color: var(--terre); animation: ap-venir .4s; }
+@keyframes ap-venir { from { opacity: .2; transform: translateX(18px); } }
+.afripulse .halte > .photo > img { position: absolute; inset: 0; }
+.afripulse .halte > div { display: grid; gap: 8px; padding: 14px 22px 16px; }
+.afripulse .halte h2 { font-size: clamp(24px, 2.4vw, 34px); }
+.afripulse .halte .resume { font-size: 16.5px; line-height: 1.4; }
+.afripulse .halte .rangee { justify-content: space-between; }
+.afripulse .memoire > .modules { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+.afripulse .memoire > .modules button { background: rgb(255 241 214 / .1); color: #F7E9CC; }
+.afripulse .memoire > .modules b { color: #FFF; }
+.afripulse .memoire > .modules .illus { padding: 4px; border-radius: 10px; background: #FFF1D6; }
+
+/* Agenda */
+.afripulse .agenda { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-block: 14px; }
+.afripulse .deux-agenda { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; min-height: 0; }
+.afripulse .fetes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+.afripulse .fete { display: grid; grid-template-rows: minmax(110px, 1fr) auto; max-width: 560px; max-height: 620px; overflow: hidden; border-radius: 14px; background: var(--ivoire); --c: var(--brun); }
+.afripulse .fete.memoire { display: grid; width: auto; margin: 0; padding: 0; gap: 0; grid-template-columns: none; }
+.afripulse .fete > .photo > img { position: absolute; inset: 0; }
+.afripulse .fete > div { display: grid; gap: 6px; padding: 12px 16px 14px; border-top: 5px solid var(--c); line-height: 1.3; }
+.afripulse .fete.festival { --c: var(--orange); } .afripulse .fete.memoire { --c: var(--terre); } .afripulse .fete.nature { --c: var(--vert); } .afripulse .fete.culture { --c: var(--ocre); }
+.afripulse .fete h2 { font-size: 23px; }
+.afripulse .quand-fete { display: flex; align-items: center; gap: 7px; font-weight: 700; }
+.afripulse .beau { display: flex; flex-direction: column; gap: 6px; align-self: start; }
+.afripulse .beau a { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--fond); color: inherit; text-decoration: none; }
+.afripulse .beau a:hover b { color: var(--brun); }
+.afripulse .beau a b { flex: 1; }
+.afripulse .beau a i { width: 12px; height: 12px; border-radius: 50%; }
+
+/* Composer */
+.afripulse .choix input[type=range] { width: 100%; height: 28px; accent-color: var(--vert); }
+.afripulse .composer .choix .bouton { margin-top: auto; }
+.afripulse .itineraire { display: flex; flex-direction: column; gap: 10px; }
+.afripulse .itineraire header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.afripulse .itineraire header h2 { font-size: 23px; }
+.afripulse .itineraire header .rangee { flex: none; flex-wrap: nowrap; }
+.afripulse .etapes { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; min-height: 0; }
+.afripulse .etapes article { display: grid; grid-template-rows: 62px minmax(110px, 1fr) auto auto; gap: 8px; max-width: 420px; max-height: 640px; padding-bottom: 12px; overflow: hidden; border-radius: 14px; background: var(--ivoire); animation: ap-venir .45s both; }
+.afripulse .etapes article:nth-child(2) { animation-delay: .1s; } .afripulse .etapes article:nth-child(3) { animation-delay: .2s; } .afripulse .etapes article:nth-child(4) { animation-delay: .3s; }
+.afripulse .jours { display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 0 9px; padding: 8px 12px 0; font-weight: 700; line-height: 1.1; }
+.afripulse .jours b { grid-row: 1 / 3; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--terre); color: #FFF; }
+.afripulse .jours small { flex-basis: 100%; padding-left: 36px; color: var(--gris); font-size: 13.5px; font-weight: 400; }
+.afripulse .etapes .vue { border-radius: 0; }
+.afripulse .etapes ul { padding-inline: 12px; font-size: 15px; line-height: 1.25; }
+.afripulse .etapes li a { display: flex; align-items: center; gap: 8px; min-height: 32px; color: inherit; font-weight: 600; text-decoration: none; }
+.afripulse .etapes li a:hover { color: var(--brun); }
+.afripulse .etapes li .trait { width: 22px; height: 18px; color: var(--brun); }
+.afripulse .etapes li .illus { width: 22px; height: 22px; }
+.afripulse .etapes .visa { margin-inline: 14px; }
+
+/* Comparer */
+.afripulse .comparer { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-block: 14px; }
+.afripulse .colonnes { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; min-height: 0; }
+.afripulse .colonnes article { display: grid; grid-template-rows: minmax(120px, 1fr) auto auto; border-radius: 14px; background: var(--ivoire); }
+.afripulse .colonnes .vue { border-radius: 14px 14px 0 0; }
+.afripulse .colonnes .vue b { font-size: 28px; }
+.afripulse .colonnes .choix-pays { margin: 10px 14px 4px; min-height: 44px; }
+.afripulse .colonnes dl { padding: 0 16px 10px; }
+.afripulse .colonnes dl div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 36px; border-bottom: 1px solid var(--fond); line-height: 1.2; }
+.afripulse .colonnes dt { flex: none; color: var(--gris); font-size: 15px; }
+.afripulse .colonnes dd { font-weight: 700; text-align: right; }
+
+/* Le jeu */
+.afripulse .jeu { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; background: var(--ivoire); }
+.afripulse .image-jeu { position: relative; min-height: 280px; animation: ap-paraitre .5s; }
+@keyframes ap-paraitre { from { opacity: 0; } }
+.afripulse .image-jeu .photo { position: absolute; inset: 0; }
+.afripulse .image-jeu .photo > img { position: absolute; inset: 0; }
+.afripulse .image-jeu .photo.dessinee > svg { opacity: 1; }
+.afripulse .question { display: flex; flex-direction: column; justify-content: center; gap: 13px; padding: 16px clamp(20px, 3.6vw, 60px); }
+.afripulse .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.afripulse .modes button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 3px 6px; border: 0; border-radius: 8px; background: var(--fond); font-size: 15px; font-weight: 600; }
+.afripulse .modes .illus { width: 26px; height: 26px; }
+.afripulse .modes [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse .suivi { display: flex; gap: 6px; }
+.afripulse .suivi i { flex: 1; height: 7px; border-radius: 9px; background: #E3D6BC; }
+.afripulse .suivi .fait { background: var(--vert); } .afripulse .suivi .ici { background: var(--ocre); }
+.afripulse .reponses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.afripulse .reponses button { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 16px; border: 2px solid var(--bord); border-radius: 12px; background: #FFF; font-family: var(--titre); font-size: 18px; line-height: 1.1; text-align: left; transition: transform .15s; }
+.afripulse .reponses button:hover:not(:disabled) { border-color: var(--ocre); transform: translateY(-2px); }
+.afripulse .reponses button:disabled { opacity: .5; }
+.afripulse .reponses .juste { border-color: var(--vert); background: #E5F2DF; color: #0F5C10; opacity: 1 !important; }
+.afripulse .reponses .faux { border-color: #B3261E; color: #B3261E; opacity: 1 !important; animation: ap-non .35s; }
+.afripulse .reponses .trait { margin-left: auto; stroke-width: 3; }
+@keyframes ap-non { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+.afripulse .revelation { display: flex; align-items: center; gap: 16px; font-size: 16px; line-height: 1.35; }
+.afripulse .revelation b { font-family: var(--titre); font-size: 20px; font-weight: 400; }
+.afripulse .revelation .tampon { flex: none; width: 118px; animation: ap-tamponner .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+.afripulse .revelation .tampon > b { display: none; }
+.afripulse .revelation p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
+@keyframes ap-tamponner { from { opacity: 0; transform: scale(2.4); } }
+.afripulse .score { grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 30px 16px; text-align: center; }
+.afripulse .score > .illus { width: 100px; height: 100px; }
+.afripulse .score h1 { color: var(--brun); font-size: 60px; line-height: 1; }
+.afripulse .tampons-gagnes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.afripulse .tampons-gagnes .tampon { width: 100px; }
+
+/* Les tampons et le passeport */
+.afripulse .tampon { display: grid; justify-items: center; color: #BBA988; font-size: 14px; line-height: 1.1; text-align: center; }
+.afripulse .tampon svg { display: block; width: 100%; overflow: visible; }
+.afripulse .tampon .bord { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-dasharray: 3 3; }
+.afripulse .tampon .fin { display: none; }
+.afripulse .tampon .pays { fill: currentColor; opacity: .45; }
+.afripulse .tampon > b { font-weight: 600; }
+.afripulse .tampon.obtenu .bord { stroke-width: 2.6; stroke-dasharray: none; }
+.afripulse .tampon.obtenu .fin { display: block; stroke-width: 1.2; }
+.afripulse .tampon.obtenu .pays { opacity: 1; }
+.afripulse .tampon.obtenu > b { display: none; }
+.afripulse .tampon .tour { fill: currentColor; font-size: 9.5px; font-weight: 700; letter-spacing: .05em; }
+.afripulse .tampon .tour.petit { font-size: 8px; }
+.afripulse .tampon.visite .bord:first-of-type { fill: rgb(255 194 75 / .22); }
+.afripulse .passeport { flex: 1; display: flex; padding-block: 18px; }
+.afripulse .livret { flex: 1; display: grid; grid-template-columns: 320px minmax(0, 1fr); overflow: hidden; border-radius: 16px; background: var(--ivoire); box-shadow: 0 24px 50px -28px rgb(42 30 22 / .7); }
+.afripulse .garde { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px 24px; background: linear-gradient(160deg, #8F3E14, #5E240A); box-shadow: inset -16px 0 22px -14px rgb(0 0 0 / .55); color: #FCE6C0; text-align: center; }
+.afripulse .garde .serif { color: var(--ocre); font-size: 25px; line-height: 1.1; }
+.afripulse .garde > img { border: 4px solid var(--ocre); border-radius: 50%; }
+.afripulse .garde h1 { color: #FFF; font-size: 28px; line-height: 1; }
+.afripulse .garde .discret { color: #F0CFA4; }
+.afripulse .vit { display: flex; align-items: center; gap: 8px; }
+.afripulse .grade { display: flex; align-items: center; gap: 12px; text-align: left; line-height: 1.2; }
+.afripulse .grade .illus { width: 50px; height: 50px; padding: 5px; border-radius: 12px; background: #FFF1D6; }
+.afripulse .grade b { display: block; font-family: var(--titre); font-size: 20px; font-weight: 400; }
+.afripulse .barre-points { width: 100%; height: 10px; overflow: hidden; border-radius: 9px; background: rgb(0 0 0 / .35); }
+.afripulse .barre-points i { display: block; height: 100%; border-radius: 9px; background: var(--ocre); transition: width .6s; }
+.afripulse .feuillets { display: flex; flex-direction: column; gap: 12px; padding: 10px 24px 18px; background: radial-gradient(circle at 100% 100%, #FFF0CF, transparent 60%); }
+.afripulse .feuillets .onglets button { min-height: 46px; }
+.afripulse .regions { display: flex; flex-wrap: wrap; gap: 6px; }
+.afripulse .regions button { min-height: 36px; padding: 3px 16px; border: 0; border-radius: 99px; background: var(--fond); font-size: 15px; font-weight: 600; }
+.afripulse .regions [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse .planche { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); align-content: space-evenly; gap: 10px 16px; }
+.afripulse .planche button { display: grid; justify-items: center; padding: 0; border: 0; background: none; transition: transform .2s; }
+.afripulse .planche button:hover { transform: scale(1.07); }
+.afripulse .planche .tampon { width: min(100%, 112px); }
+.afripulse .listes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 32px; }
+.afripulse .listes > div { display: grid; align-content: start; gap: 10px; justify-items: start; }
+.afripulse .ligne { display: flex; align-items: center; gap: 12px; width: 100%; padding-bottom: 8px; border-bottom: 1px solid var(--bord); line-height: 1.25; }
+.afripulse .ligne span { flex: 1; }
+.afripulse .ligne b { display: block; }
+.afripulse .ligne em { flex: none; padding: 2px 10px; border-radius: 6px; background: #FFE3A8; font-size: 15px; font-style: normal; font-weight: 600; }
+.afripulse .ligne .publiee { background: var(--vert); color: #FFF; }
+
+/* Contribuer */
+.afripulse .contribution { flex: 1; display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 26px; align-items: stretch; padding-block: 18px; }
+.afripulse .pays-envoi { display: flex; flex-direction: column; gap: 16px; }
+.afripulse .pays-envoi h1 { font-size: 32px; }
+.afripulse .anneau { --p: 0; display: grid; place-content: center; justify-items: center; width: 160px; aspect-ratio: 1; margin-top: 8px; border-radius: 50%; background: radial-gradient(closest-side, var(--fond) 78%, transparent 79%), conic-gradient(var(--vert) calc(var(--p) * 1%), #DCCBA9 0); line-height: 1.1; }
+.afripulse .anneau b { font-family: var(--titre); font-size: 34px; font-weight: 400; }
+.afripulse .tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.afripulse .tuiles button { position: relative; display: grid; align-content: center; justify-items: center; gap: 4px; min-height: 160px; max-height: 260px; padding: 14px 8px; border: 2px solid transparent; border-radius: 14px; background: var(--ivoire); line-height: 1.2; transition: transform .2s, border-color .2s; }
+.afripulse .tuiles button:hover:not(:disabled) { transform: translateY(-4px); border-color: var(--ocre); }
+.afripulse .tuiles .illus { width: 66px; height: 66px; margin-bottom: 4px; }
+.afripulse .tuiles b { font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .tuiles span { color: var(--gris); font-size: 15px; }
+.afripulse .tuiles em { position: absolute; top: 10px; right: 10px; padding: 1px 10px; border-radius: 99px; background: var(--ocre); font-size: 15px; font-style: normal; font-weight: 700; }
+.afripulse .formulaire { display: flex; flex-direction: column; gap: 14px; padding: 16px 24px 18px; }
+.afripulse .formulaire header { display: flex; align-items: center; gap: 12px; }
+.afripulse .formulaire header h2 { font-size: 24px; }
+.afripulse .formulaire header .illus { width: 46px; height: 46px; }
+.afripulse .champs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.afripulse .champs label { display: grid; align-content: start; gap: 4px; font-weight: 600; line-height: 1.25; }
+.afripulse .champs label i { color: #B3261E; }
+.afripulse .champs label em { margin-left: 8px; padding: 0 8px; border-radius: 99px; background: #E5F2DF; color: #0F5C10; font-size: 14px; font-style: normal; }
+.afripulse .champs :is(input, select, textarea) { font-weight: 400; }
+.afripulse .depot { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border: 2px dashed #CDB998; border-radius: 10px; color: var(--brun); cursor: pointer; }
+.afripulse .depot:hover, .afripulse .depot:focus-within { border-color: var(--brun); background: #FFF6E2; }
+.afripulse .depot img { width: 68px; height: 50px; border-radius: 6px; object-fit: cover; }
+.afripulse .formulaire footer { display: flex; align-items: center; gap: 16px; }
+.afripulse .gain-bouton { padding: 1px 10px; border-radius: 99px; background: var(--ocre); color: var(--terre); font-size: 16px; }
+.afripulse .merci { position: relative; grid-column: 1 / -1; display: grid; place-content: center; justify-items: center; gap: 12px; overflow: hidden; text-align: center; }
+.afripulse .merci > .illus { width: 110px; height: 110px; }
+.afripulse .merci h1 { color: var(--brun); font-size: 52px; line-height: 1; }
+.afripulse .gain { color: #0F5C10; font-size: 19px; font-weight: 700; }
+.afripulse .confettis i { position: absolute; top: -14px; left: calc(var(--n) * 4%); width: 9px; height: 15px; border-radius: 2px; background: var(--ocre); animation: ap-tomber 1.9s calc(var(--n) * 45ms) ease-in both; }
+.afripulse .confettis i:nth-child(3n) { background: var(--vert); } .afripulse .confettis i:nth-child(3n + 1) { background: var(--brun); }
+@keyframes ap-tomber { to { transform: translateY(620px) rotate(560deg); opacity: 0; } }
+.afripulse .moderation { display: grid; gap: 12px; padding-block: 18px; }
+.afripulse .moderation article { display: flex; align-items: center; gap: 18px; }
+.afripulse .moderation article > div:not(.rangee) { flex: 1; }
+.afripulse .moderation .photo { flex: none; width: 120px; height: 86px; border-radius: 8px; }
+
+/* Messages et fenêtres */
+.afripulse .annonce { position: fixed; z-index: 70; left: 50%; bottom: 24px; padding: 12px 22px; border-radius: 10px; background: var(--terre); color: #FFF; font-weight: 600; box-shadow: var(--ombre); transform: translateX(-50%); animation: ap-poser .3s; }
+.afripulse .voile { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 16px; background: rgb(42 37 30 / .6); }
+.afripulse .fenetre { position: relative; display: grid; gap: 16px; width: min(660px, 100%); max-height: calc(100vh - 32px); padding: 26px 30px 28px; overflow: auto; border-radius: 16px; background: var(--ivoire); }
+.afripulse .fenetre h2 { padding-right: 46px; font-size: 27px; }
+.afripulse .fermer { position: absolute; top: 14px; right: 14px; }
+.afripulse .aide { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.afripulse .aide button { display: flex; align-items: center; gap: 14px; padding: 14px; border: 2px solid transparent; border-radius: 12px; background: var(--fond); line-height: 1.25; text-align: left; }
+.afripulse .aide button:hover { border-color: var(--ocre); }
+.afripulse .aide .illus { width: 54px; height: 54px; }
+.afripulse .aide b { display: block; font-family: var(--titre); font-size: 21px; font-weight: 400; }
+.afripulse .sources { display: grid; gap: 2px; font-size: 16px; line-height: 1.4; }
+.afripulse .sources dt { margin-top: 8px; font-weight: 700; }
+
+/* Ordinateur : tout tient dans l'écran */
+@media (min-width: 1024px) and (min-height: 560px) {
+  .afripulse { height: calc(100vh - var(--haut-site)); min-height: 0; overflow: hidden; }
+  .afripulse :is(.page, .heros, .partir, .composer, .element, .cuisine, .fiche, .memoire, .agenda, .comparer, .jeu, .passeport, .contribution) { min-height: 0; }
+  .afripulse .page { overflow: hidden; }
+  .afripulse .moderation { align-content: start; overflow: auto; }
+  .afripulse .choix { overflow: visible; }
+  .afripulse .element article, .afripulse .contenu-fiche, .afripulse .choix, .afripulse .trouves, .afripulse .question, .afripulse .formulaire { min-height: 0; }
+  .afripulse .element article { overflow: auto; justify-content: safe center; }
+  .afripulse :is(.partir, .composer) { grid-template-rows: minmax(0, 1fr); }
+  .afripulse .fiche, .afripulse .element, .afripulse .cuisine, .afripulse .jeu, .afripulse .contribution { grid-template-rows: minmax(0, 1fr); }
+}
+/* Écrans bas : on resserre */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .promesse { gap: 5px; padding-block: 6px; }
+  .afripulse .promesse h1 { font-size: clamp(46px, 5vw, 66px); }
+  .afripulse .devise { margin-block: 2px 4px; font-size: 26px; }
+  .afripulse .deux-vies button { min-height: 56px; }
+  .afripulse .porte { min-height: 58px; padding-block: 6px; }
+  .afripulse .choix { gap: 7px; }
+  .afripulse .choix h1 { font-size: 26px; }
+  .afripulse .choix h2 { margin-bottom: 3px; font-size: 17px; }
+  .afripulse .mois button { min-height: 30px; }
+  .afripulse :is(.envies, .objets) button { padding-block: 4px 3px; }
+  .afripulse :is(.envies, .objets) .illus { width: 28px; height: 28px; }
+  .afripulse :is(.vitrine, .racines-pays) { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .afripulse .contenu-fiche { gap: 10px; padding-bottom: 12px; }
+  .afripulse .poche dt .illus { width: 22px; height: 22px; }
+  .afripulse .pratique .bloc { gap: 5px; padding: 12px 14px; }
+  .afripulse .element article { gap: 10px; padding-block: 12px; }
+  .afripulse .element .texte { font-size: 17px; }
+  .afripulse .halte .resume { font-size: 16px; line-height: 1.34; }
+  .afripulse .halte > div { gap: 6px; padding-block: 10px 12px; }
+  .afripulse .question { gap: 10px; padding-block: 10px; }
+  .afripulse .reponses button { min-height: 50px; }
+  .afripulse .revelation .tampon { width: 92px; }
+  .afripulse .revelation p { -webkit-line-clamp: 3; }
+  .afripulse .formulaire { gap: 9px; padding-block: 10px 12px; }
+  .afripulse .champs textarea { min-height: 62px; }
+  .afripulse .planche .tampon { width: min(100%, 96px); }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .afripulse .partir { grid-template-columns: 286px minmax(0, 1fr) 250px; gap: 14px; }
+  .afripulse .composer { grid-template-columns: 286px minmax(0, 1fr) 210px; gap: 14px; }
+  .afripulse .destination { grid-template-columns: 84px minmax(0, 1fr); }
+  .afripulse .porte { gap: 8px; padding-inline: 8px; }
+  .afripulse .porte b { font-size: 16px; }
+  .afripulse .fiche .onglets button { flex-direction: column; gap: 1px; font-size: 15px; }
+  .afripulse .couches button { padding-inline: 5px 9px; }
+}
+
+/* Petits ordinateurs portables : encore plus serré */
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .entete .largeur { min-height: 50px; }
+  .afripulse .logo img { height: 42px; }
+  .afripulse .barre .largeur { min-height: 52px; }
+  .afripulse .contribuer { min-height: 42px; }
+  .afripulse .contribuer i { width: 33px; height: 33px; }
+  .afripulse .promesse { align-self: start; gap: 2px; }
+  .afripulse .promesse h1 { font-size: 48px; }
+  .afripulse .devise { margin-block: 0 2px; font-size: 23px; }
+  .afripulse .vie legend { margin-bottom: 4px; font-size: 17px; }
+  .afripulse .deux-vies button { min-height: 50px; padding-block: 4px; }
+  .afripulse .deux-vies .illus { width: 36px; height: 36px; }
+  .afripulse .suite-vie { margin-top: 7px; }
+  .afripulse .suite-vie .bouton { min-height: 48px; }
+  .afripulse .portes { gap: 7px; padding-bottom: 4px; }
+  .afripulse .porte { min-height: 50px; padding-block: 4px; }
+  .afripulse .porte b { font-size: 16px; }
+  .afripulse .porte .illus { width: 36px; height: 36px; }
+  .afripulse :is(.partir, .composer) { padding-block: 9px; }
+  .afripulse .choix { gap: 5px; }
+  .afripulse .choix h1 { font-size: 23px; }
+  .afripulse .billet-depart .choix-pays { min-height: 38px; }
+  .afripulse .billet-depart .choix-pays input { min-height: 34px; }
+  .afripulse .billet-depart .lien { min-height: 20px; font-size: 14px; }
+  .afripulse .mois button { min-height: 27px; font-size: 14px; }
+  .afripulse :is(.envies, .objets) { gap: 4px; }
+  .afripulse :is(.envies, .objets) button { padding-block: 2px; font-size: 13.5px; }
+  .afripulse :is(.envies, .objets) .illus { width: 24px; height: 24px; }
+  .afripulse .interrupteur { min-height: 30px; font-size: 14px; }
+  .afripulse .trouves { gap: 6px; }
+  .afripulse .destination > span:last-child { padding-block: 2px; line-height: 1.16; }
+  .afripulse .duo .bouton { min-height: 38px; }
+  .afripulse .onglets button { min-height: 44px; }
+  .afripulse .embarquement { min-height: 0; }
+  .afripulse .embarquement > dl { padding-bottom: 9px; }
+  .afripulse .trajet { padding-block: 9px 4px; }
+  .afripulse .cachet { padding-block: 8px; }
+  .afripulse .cachet b { font-size: 20px; }
+  .afripulse .preparer, .afripulse .pratique { gap: 9px; }
+  .afripulse .pratique .bloc { gap: 3px; padding-block: 8px; }
+  .afripulse .climat { min-height: 60px; }
+  .afripulse .poche dt, .afripulse .poche dd { font-size: 14.5px; }
+  .afripulse .poche dt .illus { width: 20px; height: 20px; }
+  .afripulse .voisins a { min-height: 29px; }
+  .afripulse .memoire { gap: 8px 22px; padding-block: 9px; }
+  .afripulse .recit { gap: 6px; }
+  .afripulse .recit h1 { font-size: 26px; }
+  .afripulse .routes button { min-height: 32px; padding-inline: 11px; }
+  .afripulse .halte { grid-template-rows: minmax(90px, 1fr) auto; }
+  .afripulse .halte > div { gap: 5px; padding-block: 8px 9px; }
+  .afripulse .halte h2 { font-size: 23px; }
+  .afripulse .geste { padding-block: 3px; }
+  .afripulse .halte .geste .illus { width: 26px; height: 26px; }
+  .afripulse .modules button { padding-block: 4px; }
+  .afripulse .modules .illus { width: 34px; height: 34px; }
+  .afripulse .agenda { gap: 7px; padding-block: 9px; }
+  .afripulse .mois.grand button { min-height: 36px; }
+  .afripulse .fete { grid-template-rows: minmax(70px, 1fr) auto; }
+  .afripulse .fete > div { gap: 3px; padding-block: 7px 9px; }
+  .afripulse .fete h2 { font-size: 20px; }
+  .afripulse .fete .bouton { min-height: 38px; padding-inline: 12px; }
+  .afripulse .beau { gap: 2px; padding-block: 10px; }
+  .afripulse .beau a { min-height: 34px; }
+  .afripulse .sans-memoire { padding-block: 10px; }
+  .afripulse .racines-pays { grid-template-rows: minmax(0, 1fr) auto; }
+  .afripulse .bas-racines .bloc { padding-block: 10px; }
+  .afripulse .etapes article { grid-template-rows: 54px minmax(70px, 1fr) auto auto; gap: 4px; padding-bottom: 7px; }
+  .afripulse .etapes li a { min-height: 27px; }
+  .afripulse .composer .choix .bouton { min-height: 44px; }
+  .afripulse .contribution { padding-block: 10px; }
+  .afripulse .formulaire { gap: 6px; padding-block: 6px 8px; }
+  .afripulse .champs { gap: 5px 18px; }
+  .afripulse .champs label { gap: 2px; }
+  .afripulse .champs :is(input:not(.masque), select) { min-height: 38px; padding-block: 5px; }
+  .afripulse .champs textarea { min-height: 54px; height: 54px; padding-block: 5px; }
+  .afripulse .depot { min-height: 50px; padding-block: 4px; }
+  .afripulse .formulaire footer .bouton { min-height: 44px; }
+  .afripulse .passeport { padding-block: 10px; }
+  .afripulse .garde { gap: 6px; padding-block: 10px; }
+  .afripulse .garde .serif { font-size: 21px; }
+  .afripulse .garde > img { width: 66px; height: 66px; }
+  .afripulse .garde h1 { font-size: 23px; }
+  .afripulse .grade .illus { width: 40px; height: 40px; }
+  .afripulse .feuillets { gap: 7px; padding-block: 4px 8px; }
+  .afripulse .planche { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 4px 12px; }
+  .afripulse .planche .tampon { width: 92px; }
+  .afripulse .noter { gap: 5px; padding-block: 10px; }
+  .afripulse .noter > .etoiles .trait { width: 31px; height: 31px; }
+  .afripulse .criteres p { min-height: 26px; }
+  .afripulse .colonnes dl div { min-height: 32px; }
+  .afripulse .modules.larges button { padding-block: 8px; }
+  .afripulse .element h1 { font-size: 32px; }
+}
+
+/* Tablette et téléphone : tout défile */
+@media (max-width: 1023px) {
+  .afripulse .heros, .afripulse .partir, .afripulse .composer, .afripulse .element, .afripulse .fiche, .afripulse .memoire, .afripulse .deux-agenda, .afripulse .jeu, .afripulse .livret, .afripulse .contribution { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .afripulse .promesse { width: 100%; padding-top: 18px; }
+  .afripulse .afrique-photos { grid-area: auto; height: min(92vw, 620px); }
+  .afripulse .postale { left: 0; bottom: 4%; width: 38vw; max-width: 230px; }
+  .afripulse .portes { grid-template-columns: 1fr 1fr; padding-top: 12px; }
+  .afripulse .porte, .afripulse .porte:nth-child(n + 4) { grid-column: auto; }
+  .afripulse .plan { order: -1; }
+  .afripulse .plan .carte { height: min(92vw, 640px); }
+  .afripulse .composer > .carte { height: min(80vw, 520px); }
+  .afripulse .couches { justify-content: flex-start; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .afripulse .couches button { flex: none; }
+  .afripulse .choix h1 { font-size: 30px; }
+  .afripulse .destination { flex: none; min-height: 104px; }
+  .afripulse .element > .photo { height: 58vw; max-height: 460px; }
+  .afripulse .couverture { min-height: 340px; }
+  .afripulse .fiche .onglets { position: sticky; z-index: 10; top: 0; margin-inline: -16px; padding-inline: 8px; overflow-x: auto; background: var(--fond); scrollbar-width: none; }
+  .afripulse .fiche .onglets button { flex: none; flex-direction: column; gap: 1px; min-width: 76px; min-height: 58px; font-size: 15px; }
+  .afripulse :is(.vitrine, .racines-pays) { grid-template-rows: none; }
+  .afripulse .lieux { grid-auto-flow: row; }
+  .afripulse .lieux .vue { min-height: 220px; }
+  .afripulse .bas-vitrine, .afripulse .pratique, .afripulse .bas-racines, .afripulse .avis, .afripulse .modules.larges { grid-template-columns: minmax(0, 1fr); max-height: none; }
+  .afripulse .bas-vitrine .plat { min-height: 200px; }
+  .afripulse .reperes { gap: 10px; padding-block: 14px; }
+  .afripulse .sortir, .afripulse .fetes, .afripulse .etapes { grid-auto-flow: row; }
+  .afripulse .sortir .vue { min-height: 300px; }
+  .afripulse :is(.fete, .etapes article) { max-width: none; max-height: none; grid-template-rows: none; }
+  .afripulse .fete > .photo { height: 180px; }
+  .afripulse .etapes .vue { height: 190px; }
+  .afripulse .recit .carte { height: min(88vw, 560px); }
+  .afripulse .halte { grid-template-rows: 240px auto; }
+  .afripulse .memoire > .modules { grid-template-columns: 1fr 1fr; }
+  .afripulse .mois.grand { display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .afripulse .mois.grand button { flex: none; padding-inline: 14px; }
+  .afripulse .image-jeu { height: 62vw; max-height: 420px; }
+  .afripulse .garde { box-shadow: none; }
+  .afripulse .tuiles { grid-template-columns: 1fr 1fr; }
+  .afripulse .colonnes { display: flex; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scroll-snap-type: x mandatory; }
+  .afripulse .colonnes article { flex: none; width: min(80vw, 330px); grid-template-rows: 190px auto auto; scroll-snap-align: center; }
+  .afripulse .anneau { width: 120px; }
+}
+@media (max-width: 640px) {
+  .afripulse .nom-compte { display: none; }
+  .afripulse .barre .largeur { flex-wrap: wrap; padding-block: 8px 0; }
+  .afripulse .mots { order: 3; width: 100%; justify-content: space-between; }
+  .afripulse .mot { flex: 1; flex-direction: column; gap: 0; padding: 2px 2px 8px; font-size: 15px; }
+  .afripulse .mot .illus { width: 30px; height: 30px; }
+  .afripulse .contribuer small { display: none; }
+  .afripulse .suite-vie:not(.vu) { display: none; }
+  .afripulse .suite-vie { grid-template-columns: 1fr; }
+  .afripulse .deux-vies button { font-size: 17px; }
+  .afripulse .porte { min-height: 78px; }
+  .afripulse .porte:last-child { grid-column: 1 / -1; }
+  .afripulse .embarquement { grid-template-columns: 1fr; }
+  .afripulse .embarquement > dl { flex-wrap: wrap; gap: 8px 22px; }
+  .afripulse .cachet { grid-area: auto; border-left: 0; border-top: 3px dotted var(--fond); border-radius: 0 0 14px 14px; }
+  .afripulse .trajet.sans { flex-direction: column; align-items: stretch; }
+  .afripulse .trajet.sans .choix-pays { width: 100%; }
+  .afripulse .champs, .afripulse .aide, .afripulse .memoire > .modules { grid-template-columns: 1fr; }
+  .afripulse .aussi > div { grid-template-columns: 1fr; }
+  .afripulse .sans-memoire, .afripulse .moderation article, .afripulse .itineraire header { flex-direction: column; align-items: flex-start; }
+  .afripulse .genres { grid-template-columns: 1fr 1fr; }
+  .afripulse .modes button { flex-direction: column; gap: 0; }
+  .afripulse .reponses button { padding-inline: 10px; font-size: 17px; }
+  .afripulse .formulaire { padding-inline: 16px; }
+  .afripulse .fenetre { padding: 22px 18px; }
+  .afripulse .planche { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== Version 2 ===== */
+.afripulse .verifie { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; color: var(--vert); font: 700 14px/1 "Source Sans 3", sans-serif; }
+.afripulse .verifie svg { flex: none; width: 20px; height: 20px; }
+.afripulse .verifie path:first-child { fill: var(--vert); }
+.afripulse .verifie path:last-child { fill: none; stroke: #FFF; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.afripulse .verifie em { font-style: normal; }
+.afripulse .silhouette { display: block; overflow: visible; }
+.afripulse .silhouette .lisere { fill: none; stroke: #FFF; stroke-width: 5px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.afripulse .par { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.afripulse .par .illus { width: 22px; height: 22px; }
+.afripulse .par b { margin-left: auto; }
+
+/* Accueil : la question tient ses deux réponses */
+.afripulse .vie { position: relative; width: min(100%, 500px); margin-top: 12px; padding: 26px 14px 14px; border: 2px solid var(--ocre); border-radius: 16px; background: #FFF9EC; }
+.afripulse .vie legend { float: left; position: absolute; top: -18px; left: 14px; display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 16px 5px 11px; border-radius: 99px; background: var(--ocre); color: #3B1605; font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .deux-vies { grid-template-columns: 1fr auto 1fr; align-items: center; }
+.afripulse .deux-vies em { color: var(--gris); font-style: normal; font-weight: 600; }
+.afripulse .deux-vies button { gap: 8px; min-height: 58px; border-color: var(--bord); background: #FFF; font-size: 17px; }
+.afripulse .deux-vies .illus { width: 36px; height: 36px; }
+.afripulse .rond { flex: none; width: 20px; height: 20px; border: 2px solid #B59B72; border-radius: 50%; background: #FFF; }
+.afripulse .deux-vies [aria-checked=true] { border-color: var(--vert); background: #E5F2DF; }
+.afripulse .deux-vies [aria-checked=true] .rond { border: 6px solid var(--vert); }
+
+/* Fiche : silhouette au drapeau, sigle, couleurs */
+.afripulse .couverture .silhouette { position: absolute; z-index: 1; top: 34px; right: 20px; width: 34%; max-width: 170px; height: 24%; max-height: 170px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); }
+.afripulse .sigle { padding: 2px 10px; border-radius: 6px; background: var(--ocre); color: var(--terre); font-size: 17px; letter-spacing: .06em; }
+.afripulse .idee-accueil { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; margin-top: 8px; padding: 2px 13px 2px 9px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .16); color: #FFF; font-size: 15px; font-weight: 600; }
+.afripulse .idee-accueil:hover { background: rgb(255 255 255 / .3); }
+.afripulse .idee-accueil .trait { width: 17px; height: 17px; fill: var(--ocre); color: var(--ocre); }
+.afripulse .bande-drapeau { position: relative; z-index: 1; display: flex; height: 9px; }
+.afripulse .bande-drapeau i { flex: 1; }
+
+/* Onglets : des portes que l'on a envie d'ouvrir */
+.afripulse .portails { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.afripulse .portails button { position: relative; display: flex; align-items: center; gap: 9px; min-height: 62px; padding: 6px 10px 6px 7px; border: 2px solid transparent; border-radius: 12px; background: var(--ivoire); box-shadow: 0 3px 0 #DCCBA9; text-align: left; line-height: 1.12; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.afripulse .portails .illus { width: 42px; height: 42px; padding: 5px; border-radius: 10px; background: var(--p); transition: transform .25s; }
+.afripulse .portails b { display: block; font-family: var(--titre); font-size: 16px; font-weight: 400; }
+.afripulse .portails small { display: block; margin-top: 2px; color: var(--gris); font-size: 13.5px; }
+.afripulse .portails button:hover { transform: translateY(-3px); border-color: var(--ocre); box-shadow: 0 7px 0 #E8D6B2; }
+.afripulse .portails button:hover .illus { transform: scale(1.1) rotate(-5deg); }
+.afripulse .portails [aria-selected=true] { border-color: var(--vert); background: #E5F2DF; box-shadow: 0 3px 0 var(--vert); }
+.afripulse .portails [aria-selected=true]::after { content: ""; position: absolute; left: 50%; bottom: -13px; border: 7px solid transparent; border-top-color: var(--vert); border-bottom: 0; transform: translateX(-50%); }
+.afripulse .portails [aria-selected=true] b { color: #0F5C10; }
+
+/* Découvrir */
+.afripulse .vitrine { grid-template-columns: minmax(0, 1fr) minmax(214px, 25%); }
+.afripulse .bas-vitrine { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.afripulse .gens .trait { margin-left: auto; color: var(--brun); }
+.afripulse .carte-identite { grid-area: 1 / 2 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 14px 16px; overflow: hidden; border-radius: 14px; background: linear-gradient(165deg, #FFF6E0, #FFE1A3); }
+.afripulse .carte-identite header { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
+.afripulse .armoiries { width: 40%; max-width: 104px; max-height: 104px; object-fit: contain; }
+.afripulse .grand-drapeau { width: 42%; max-width: 110px; border-radius: 6px; box-shadow: 0 6px 14px -5px rgb(42 30 22 / .6); transform: rotate(3deg); }
+.afripulse .teintes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 14px; font-weight: 600; }
+.afripulse .teintes span { display: inline-flex; align-items: center; gap: 5px; }
+.afripulse .teintes i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(42 37 30 / .25); }
+.afripulse .carte-identite dl { font-size: 15px; line-height: 1.2; }
+.afripulse .carte-identite dl div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid rgb(167 73 22 / .2); }
+.afripulse .carte-identite dd { font-weight: 700; text-align: right; }
+
+/* Préparer son voyage */
+.afripulse .preparer { grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.afripulse .pratique { grid-template-columns: minmax(230px, 1fr) 2.5fr; gap: 12px; }
+.afripulse .essentiel { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 8px; }
+.afripulse .essentiel article { position: relative; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 6px 30px 6px 10px; border-radius: 12px; background: var(--ivoire); line-height: 1.15; }
+.afripulse .essentiel .illus { width: 40px; height: 40px; }
+.afripulse .essentiel small { display: block; color: var(--gris); font-size: 14px; }
+.afripulse .essentiel :is(b, a) { display: block; font-size: 16.5px; font-weight: 700; overflow-wrap: anywhere; }
+.afripulse .essentiel p > span { display: block; color: var(--gris); font-size: 14px; }
+.afripulse .essentiel button { position: absolute; top: 3px; right: 3px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: #A58A63; }
+.afripulse .essentiel button:hover { background: var(--fond); color: var(--brun); }
+.afripulse .essentiel button .trait { width: 16px; height: 16px; }
+.afripulse .essentiel .fort { background: #FFE1C9; }
+.afripulse .essentiel .manque { border: 2px dashed #D2B08F; background: none; }
+.afripulse .essentiel .manque b { color: var(--brun); }
+.afripulse .pied-pratique { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+.afripulse .pied-pratique .voisins { flex: 1; }
+
+/* Dormir, goûter, sortir */
+.afripulse .sortir { grid-auto-flow: row; grid-template-columns: minmax(0, 25%) minmax(0, 1fr); }
+.afripulse .vue.grande b { font-size: 23px; }
+.afripulse .adresses { justify-content: flex-start; gap: 9px; min-height: 0; }
+.afripulse .adresses > header { display: flex; align-items: center; gap: 8px; }
+.afripulse .adresses > header h2 { flex: 1; font-size: 25px; }
+.afripulse .adresses .bouton { min-height: 40px; padding-inline: 14px; }
+.afripulse .genres { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.afripulse .genres button { display: flex; align-items: center; gap: 7px; min-height: 46px; padding: 4px 6px; background: var(--ivoire); font-size: 14.5px; text-align: left; line-height: 1.1; }
+.afripulse .genres .illus { width: 34px; height: 34px; padding: 3px; border-radius: 8px; background: var(--p); }
+.afripulse .genres [aria-pressed=true] { border-color: var(--vert); background: #E5F2DF; color: #0F5C10; }
+.afripulse .annonces { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; max-height: 400px; }
+.afripulse .annonce-lieu { display: grid; grid-template-rows: minmax(48px, 1fr) auto; overflow: hidden; border: 2px solid transparent; border-radius: 14px; background: var(--ivoire); transition: transform .2s, box-shadow .2s; }
+.afripulse .annonce-lieu:hover { transform: translateY(-3px); box-shadow: var(--ombre); }
+.afripulse .annonce-lieu.tiree { border-color: var(--orange); box-shadow: 0 0 0 4px rgb(255 135 70 / .3); }
+.afripulse .annonce-lieu > a { position: relative; display: grid; min-height: 0; }
+.afripulse .enseigne { display: grid; place-items: center; min-height: 0; background: radial-gradient(circle at 50% 120%, #FFF8E6 0 38%, transparent 39%), var(--p); }
+.afripulse .enseigne .illus { height: 82%; width: auto; max-height: 96px; aspect-ratio: 1; }
+.afripulse .annonce-lieu .photo > img { position: absolute; inset: 0; }
+.afripulse .annonce-lieu > a em, .afripulse .catalogue .fil em { position: absolute; top: 7px; left: 7px; padding: 0 9px; border-radius: 6px; background: rgb(42 37 30 / .78); color: #FFF; font-size: 13px; font-style: normal; font-weight: 600; }
+.afripulse .annonce-lieu > div { display: grid; gap: 3px; padding: 7px 12px 8px; }
+.afripulse .annonce-lieu h3 { display: flex; align-items: center; gap: 6px; margin: 0; font-family: var(--titre); font-size: 17px; font-weight: 400; line-height: 1.12; }
+.afripulse .annonce-lieu h3 a { color: inherit; text-decoration: none; }
+.afripulse .annonce-lieu .verifie em { display: none; }
+.afripulse .etoiles-lieu { display: flex; align-items: center; gap: 6px; color: var(--gris); font-size: 14px; line-height: 1; }
+.afripulse .etoiles-lieu .trait { width: 16px; height: 16px; }
+.afripulse .mot-lieu { font-size: 14.5px; line-height: 1.25; }
+.afripulse .annonce-lieu footer { display: flex; gap: 4px; }
+.afripulse :is(.annonce-lieu footer, .pouces) button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 38px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: var(--fond); color: var(--brun); font-weight: 700; }
+.afripulse :is(.annonce-lieu footer, .pouces) button:hover { background: #FFE3A8; }
+.afripulse :is(.annonce-lieu footer, .pouces) [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse :is(.annonce-lieu footer, .pouces) .non[aria-pressed=true] { background: #B3261E; }
+.afripulse .pouces { display: inline-flex; gap: 4px; }
+.afripulse .pouces button { height: 44px; padding-inline: 15px; }
+.afripulse .annonces .rien { grid-column: 1 / -1; align-content: center; border-radius: 14px; background: var(--ivoire); }
+.afripulse .retours { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--fond); }
+.afripulse .retours h2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+.afripulse .retours h2 span { display: inline-flex; align-items: center; gap: 8px; font: 600 15px "Source Sans 3", sans-serif; }
+.afripulse .retour-lu { display: flex; flex-wrap: wrap; gap: 2px 9px; font-size: 16px; line-height: 1.3; }
+.afripulse .ecrire { display: flex; align-items: center; gap: 10px; }
+.afripulse .ecrire .etoiles .trait { width: 26px; height: 26px; }
+.afripulse :is(.ecrire, .copie, .idees, .position) input { flex: 1; width: 100%; min-height: 42px; padding: 7px 12px; border: 1px solid #CDB998; border-radius: 8px; background: #FFF; }
+
+/* Racines */
+.afripulse .racines-pays { grid-template-rows: minmax(0, 1fr) auto; }
+.afripulse .tresors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.afripulse .tresors section { display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; overflow: hidden; border-radius: 16px; background: var(--p); color: #FFF; }
+.afripulse .tresors h2 { display: flex; align-items: center; gap: 10px; padding: 9px 14px; font-size: 19px; }
+.afripulse .tresors h2 .illus { width: 36px; height: 36px; padding: 4px; border-radius: 10px; background: #FFF1D6; }
+.afripulse .tresors .vue { border-radius: 0; }
+.afripulse .tresors .vue > span:last-child { padding-bottom: 14px; }
+.afripulse .suite-tresor { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px; }
+.afripulse .suite-tresor a { padding: 3px 12px; border-radius: 99px; background: rgb(255 255 255 / .2); color: #FFF; font-size: 15px; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.afripulse .suite-tresor a:hover { background: #FFF; color: var(--terre); }
+.afripulse .a-offrir { grid-row: 2 / 4; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px; border: 0; background: radial-gradient(circle at 20% 15%, rgb(255 255 255 / .22) 0 3px, transparent 4px) 0 0 / 34px 34px, linear-gradient(160deg, #FFE7B8, #FFC98F); color: var(--terre); text-align: center; }
+.afripulse .a-offrir .illus { width: 92px; height: 92px; transition: transform .3s; }
+.afripulse .a-offrir:hover .illus { transform: scale(1.08) rotate(-4deg); }
+.afripulse .a-offrir b { font-family: var(--titre); font-size: 21px; font-weight: 400; line-height: 1.15; }
+.afripulse .a-offrir span { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 18px; border-radius: 99px; background: var(--p); color: #FFF; font-weight: 700; }
+.afripulse .bas-racines { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.afripulse .peuples { align-items: center; margin: 0; }
+.afripulse .peuples b { margin-right: 6px; }
+.afripulse .modules.petits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.afripulse .modules.petits.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.afripulse .modules.petits button { gap: 10px; padding: 6px 11px; font-size: 14px; line-height: 1.18; }
+.afripulse .modules.petits b { font-size: 16.5px; }
+.afripulse .modules.petits .illus { width: 36px; height: 36px; }
+
+/* Opportunités */
+.afripulse .rester { gap: 10px; min-height: 0; }
+.afripulse .rester > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.afripulse .croissance { display: flex; align-items: baseline; gap: 9px; padding: 2px 16px; border-radius: 99px; background: #E5F2DF; color: #0F5C10; font-weight: 600; }
+.afripulse .croissance b { font-family: var(--titre); font-size: 23px; font-weight: 400; }
+.afripulse .secteurs { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 9px; max-height: 480px; min-height: 0; padding: 0; background: none; }
+.afripulse .secteurs button { position: relative; display: flex; align-items: center; gap: 11px; padding: 6px 12px 6px 9px; border: 2px solid transparent; border-radius: 13px; background: var(--ivoire); font-size: 14.5px; line-height: 1.2; text-align: left; transition: transform .2s, border-color .2s; }
+.afripulse .secteurs button:hover { transform: translateY(-3px); border-color: var(--ocre); }
+.afripulse .secteurs img { flex: none; width: 52px; height: 52px; }
+.afripulse .secteurs b { display: block; margin-bottom: 2px; font-family: var(--titre); font-size: 17px; font-weight: 400; line-height: 1.1; }
+.afripulse .secteurs em { position: absolute; top: 6px; right: 6px; padding: 0 8px; border-radius: 99px; background: var(--vert); color: #FFF; font-size: 14px; font-style: normal; font-weight: 700; }
+.afripulse .tete-secteur { display: flex; align-items: center; gap: 18px; }
+.afripulse .idee-secteur { padding: 10px 14px; border-radius: 10px; background: var(--fond); }
+.afripulse .idee-secteur h3 { margin: 0; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+
+/* Agenda */
+.afripulse .calendrier { padding: 10px 14px 12px; border-radius: 16px; background: linear-gradient(100deg, #8F3E14, #C9601D 55%, #F39A3D); color: #FFF; }
+.afripulse .calendrier header { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 8px; }
+.afripulse .calendrier h1 { min-width: 11.5em; font-size: clamp(27px, 2.7vw, 38px); text-align: center; }
+.afripulse .calendrier h1 em { display: inline-block; color: #FFDF97; font-style: normal; animation: ap-venir .35s; }
+.afripulse .calendrier header button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .2); color: #FFF; }
+.afripulse .calendrier header button:hover { background: #FFF; color: var(--brun); }
+.afripulse .calendrier .mois.grand button { display: grid; align-content: center; justify-items: center; gap: 4px; min-height: 50px; border-radius: 10px; background: rgb(255 255 255 / .16); color: #FFF; transition: transform .2s, background .2s; }
+.afripulse .calendrier .mois button:hover { background: rgb(255 255 255 / .34); transform: translateY(-2px); }
+.afripulse .calendrier .mois [aria-pressed=true] { background: var(--vert); box-shadow: 0 0 0 3px #FFDF97; transform: translateY(-3px); }
+.afripulse .calendrier .mois b { font-size: 16px; line-height: 1; }
+.afripulse .calendrier .mois span { display: flex; gap: 3px; height: 7px; }
+.afripulse .calendrier .mois span i { width: 7px; height: 7px; border-radius: 50%; background: var(--ocre); }
+
+/* Circuits d'agences */
+.afripulse .deux-vues { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 12px; background: var(--ivoire); }
+.afripulse .deux-vues button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 3px 15px 3px 9px; border: 0; border-radius: 9px; background: none; font-weight: 600; }
+.afripulse .deux-vues .illus { width: 28px; height: 28px; }
+.afripulse .deux-vues em { padding: 0 8px; border-radius: 99px; background: var(--ocre); color: var(--terre); font-size: 14px; font-style: normal; }
+.afripulse .deux-vues [aria-pressed=true] { background: var(--vert); color: #FFF; }
+.afripulse .catalogue { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 12px; min-height: 0; max-height: 640px; }
+.afripulse .catalogue article { position: relative; display: grid; grid-template-rows: minmax(60px, 1fr) auto; overflow: hidden; border-radius: 14px; background: var(--ivoire); }
+.afripulse .catalogue .photo > img { position: absolute; inset: 0; }
+.afripulse .catalogue article > div { display: grid; gap: 4px; padding: 9px 14px 11px; }
+.afripulse .catalogue h2 { font-size: 18px; }
+.afripulse .parcours { font-size: 14.5px; line-height: 1.25; color: var(--gris); }
+.afripulse .ajout-circuit { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px; border: 2px dashed var(--brun); border-radius: 14px; background: #FFF3D9; color: var(--brun); text-align: left; line-height: 1.25; }
+.afripulse .ajout-circuit:hover { background: #FFE7B3; }
+.afripulse .ajout-circuit .illus { width: 60px; height: 60px; }
+.afripulse .ajout-circuit b { display: block; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+
+/* Contribuer */
+.afripulse .contribution { grid-template-columns: 290px minmax(0, 1fr); gap: 22px; }
+.afripulse .pays-envoi { gap: 14px; }
+.afripulse .pays-envoi h2 { margin-bottom: 6px; }
+.afripulse .qui > div { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.afripulse .qui button { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 5px 8px; border: 2px solid transparent; border-radius: 11px; background: var(--ivoire); font-size: 15px; font-weight: 600; line-height: 1.1; text-align: left; }
+.afripulse .qui button:hover { border-color: var(--ocre); }
+.afripulse .qui [aria-pressed=true] { border-color: var(--vert); background: #E5F2DF; color: #0F5C10; }
+.afripulse .etat-fiche { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px 16px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(150deg, #FFF6E0, #FFE1A3); line-height: 1.2; }
+.afripulse .etat-fiche .silhouette { width: 84px; height: 76px; filter: drop-shadow(0 4px 6px rgb(42 30 22 / .4)); }
+.afripulse .etat-fiche b { display: block; font-family: var(--titre); font-size: 29px; font-weight: 400; }
+.afripulse .etat-fiche > i { grid-column: 1 / -1; height: 9px; overflow: hidden; border-radius: 9px; background: rgb(167 73 22 / .2); }
+.afripulse .etat-fiche u { display: block; height: 100%; border-radius: 9px; background: var(--vert); }
+.afripulse .offres { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.afripulse .deux-portes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.afripulse .deux-portes button { position: relative; display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 12px 18px; border: 3px solid transparent; border-radius: 16px; color: #FFF; line-height: 1.25; text-align: left; opacity: .78; transition: opacity .2s, transform .2s; }
+.afripulse .deux-portes button:hover { opacity: 1; transform: translateY(-2px); }
+.afripulse .deux-portes .pays { background: linear-gradient(120deg, #8F3E14, #D06A22); }
+.afripulse .deux-portes .activite { background: linear-gradient(120deg, #0F5C10, #2E9E2E); }
+.afripulse .deux-portes [aria-pressed=true] { border-color: var(--ocre); box-shadow: 0 12px 24px -14px rgb(42 30 22 / .8); opacity: 1; }
+.afripulse .deux-portes .illus { width: 60px; height: 60px; padding: 6px; border-radius: 14px; background: #FFF1D6; }
+.afripulse .deux-portes :is(h1, b) { display: block; margin-bottom: 3px; font-family: var(--titre); font-size: clamp(20px, 1.7vw, 25px); font-weight: 400; line-height: 1.12; }
+.afripulse .offres .tuiles { flex: 1; grid-auto-rows: minmax(0, 1fr); gap: 11px; min-height: 0; max-height: 480px; }
+.afripulse .offres .tuiles button { min-height: 92px; max-height: none; padding: 8px; background: linear-gradient(180deg, var(--p), #FFFDF8 78%); }
+.afripulse .offres .tuiles .illus { width: auto; height: min(62px, 8.5vh); aspect-ratio: 1; margin-bottom: 2px; }
+.afripulse .offres .tuiles em { background: #FFF; color: #0F5C10; }
+.afripulse .tuiles.activites .large { grid-column: span 2; }
+.afripulse .promesse-coche { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.afripulse .champs.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.afripulse .position { display: flex; gap: 6px; }
+.afripulse .position button { flex: none; width: 44px; border: 0; border-radius: 8px; background: var(--vert); color: #FFF; }
+.afripulse .position .trait { vertical-align: middle; }
+.afripulse .formulaire header .par { margin-left: auto; }
+.afripulse .formulaire header .par .illus { width: 26px; height: 26px; }
+
+/* Fenêtres : partage, idées */
+.afripulse .reseaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.afripulse .reseaux a { display: grid; place-items: center; min-height: 54px; border-radius: 10px; background: var(--p); color: #FFF; font-weight: 700; text-decoration: none; transition: transform .2s; }
+.afripulse .reseaux a:hover { transform: translateY(-3px); }
+.afripulse .copie { display: flex; gap: 8px; }
+.afripulse .idees { display: grid; gap: 8px; }
+.afripulse .idees section { display: grid; gap: 8px; padding: 8px 14px; border: 2px solid transparent; border-radius: 12px; background: var(--fond); }
+.afripulse .idees section.ouvert { border-color: var(--ocre); background: #FFF6E2; }
+.afripulse .idees section > div { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.afripulse .idees b { flex: 1; }
+.afripulse .idees .etoiles .trait { width: 28px; height: 28px; }
+.afripulse .mot-voyageur { padding-top: 10px; border-top: 1px solid var(--bord); font-size: 17px; }
+.afripulse .mot-voyageur footer { font: 600 15px/1.4 "Source Sans 3", sans-serif; }
+.afripulse .mot-voyageur em { margin-left: 8px; padding: 0 8px; border-radius: 5px; background: #FFE3A8; font-style: normal; font-size: 14px; }
+
+@media (min-width: 1024px) and (max-width: 1300px) {
+  .afripulse .portails small { display: none; }
+  .afripulse .portails button { min-height: 52px; }
+  .afripulse .portails .illus { width: 36px; height: 36px; }
+  .afripulse .portails b { font-size: 15px; }
+  .afripulse .genres button { font-size: 13.5px; }
+  .afripulse .genres .illus { width: 28px; height: 28px; }
+  .afripulse .secteurs img { width: 40px; height: 40px; }
+  .afripulse .modules.petits.quatre span { font-size: 0; }
+  .afripulse .contribution { grid-template-columns: 262px minmax(0, 1fr); }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .vie { margin-top: 18px; padding: 23px 12px 11px; }
+  .afripulse .vie legend { font-size: 18px; }
+  .afripulse .portails button { min-height: 52px; padding-block: 3px; }
+  .afripulse .portails .illus { width: 38px; height: 38px; }
+  .afripulse .contenu-fiche { gap: 13px; }
+  .afripulse .armoiries { max-height: 78px; } .afripulse .grand-drapeau { max-width: 84px; }
+  .afripulse .carte-identite { gap: 4px; padding: 10px 14px; }
+  .afripulse .embarquement { min-height: 0; }
+  .afripulse .essentiel article { min-height: 0; }
+  .afripulse .essentiel .illus { width: 34px; height: 34px; }
+  .afripulse .calendrier { padding: 7px 12px 10px; }
+  .afripulse .calendrier header { margin-bottom: 6px; }
+  .afripulse .calendrier header button { width: 36px; height: 36px; }
+  .afripulse .calendrier .mois.grand button { min-height: 42px; }
+  .afripulse .fete { grid-template-rows: minmax(60px, 1fr) auto; }
+  .afripulse .deux-portes button { min-height: 76px; padding-block: 8px; }
+  .afripulse .offres { gap: 9px; }
+  .afripulse .offres .tuiles button { min-height: 0; }
+  .afripulse .offres .tuiles b { font-size: 17px; line-height: 1.1; }
+  .afripulse .qui button { min-height: 44px; }
+  .afripulse .etapes article { grid-template-rows: 54px minmax(60px, 1fr) auto auto; }
+}
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .vie { margin-top: 17px; padding: 20px 10px 9px; }
+  .afripulse .deux-vies button { min-height: 44px; }
+  .afripulse .deux-vies .illus { width: 30px; height: 30px; }
+  .afripulse .suite-vie .bouton { min-height: 44px; }
+  .afripulse .suite-vie .choix-pays { min-height: 44px; }
+  .afripulse .portails button { min-height: 44px; }
+  .afripulse .portails small { display: none; }
+  .afripulse .portails .illus { width: 32px; height: 32px; padding: 3px; }
+  .afripulse .contenu-fiche { gap: 11px; padding-block: 7px 8px; }
+  .afripulse .embarquement > dl { padding-bottom: 6px; } .afripulse .trajet { padding-block: 6px 2px; }
+  .afripulse .preparer { gap: 7px; }
+  .afripulse .essentiel { gap: 6px; }
+  .afripulse .essentiel article { padding-block: 2px; }
+  .afripulse .essentiel :is(b, a) { font-size: 15px; }
+  .afripulse .essentiel :is(small, p > span) { font-size: 13px; line-height: 1.1; }
+  .afripulse .essentiel .illus { width: 27px; height: 27px; }
+  .afripulse .carte-identite dl { font-size: 14px; }
+  .afripulse .carte-identite dl div { padding: 3px 0; }
+  .afripulse .armoiries { max-height: 58px; }
+  .afripulse .grand-drapeau { max-width: 66px; }
+  .afripulse .adresses { gap: 6px; }
+  .afripulse .adresses > header h2 { font-size: 21px; }
+  .afripulse .adresses .bouton { min-height: 34px; }
+  .afripulse .genres button { min-height: 36px; padding-block: 1px; }
+  .afripulse .genres .illus { width: 26px; height: 26px; }
+  .afripulse .annonce-lieu { grid-template-rows: minmax(34px, 1fr) auto; }
+  .afripulse .annonce-lieu > div { gap: 2px; padding-block: 4px 5px; }
+  .afripulse .annonce-lieu .par { display: none; }
+  .afripulse .annonce-lieu footer button { height: 28px; }
+  .afripulse .adresses .pages button { width: 30px; height: 30px; }
+  .afripulse .tresors section { grid-template-rows: auto minmax(80px, 1fr) auto; }
+  .afripulse .tresors h2 { padding-block: 5px; font-size: 17px; }
+  .afripulse .tresors h2 .illus { width: 28px; height: 28px; }
+  .afripulse .a-offrir { gap: 6px; padding: 8px; }
+  .afripulse .a-offrir .illus { width: 56px; height: 56px; }
+  .afripulse .a-offrir b { font-size: 18px; }
+  .afripulse .modules.petits button { padding-block: 3px; }
+  .afripulse .rester { gap: 7px; }
+  .afripulse .grand-titre { font-size: 24px; }
+  .afripulse .secteurs { gap: 6px; }
+  .afripulse .secteurs button { padding-block: 2px; font-size: 13.5px; }
+  .afripulse .secteurs img { width: 38px; height: 38px; }
+  .afripulse .secteurs b { font-size: 15.5px; }
+  .afripulse .calendrier h1 { font-size: 24px; }
+  .afripulse .calendrier .mois.grand button { min-height: 34px; gap: 2px; }
+  .afripulse .calendrier .mois b { font-size: 14px; }
+  .afripulse .deux-vues button { min-height: 32px; }
+  .afripulse .itineraire { gap: 6px; }
+  .afripulse .catalogue article > div { gap: 2px; padding-block: 5px 7px; }
+  .afripulse .catalogue article { grid-template-rows: minmax(36px, 1fr) auto; }
+  .afripulse .catalogue h2 { font-size: 16px; }
+  .afripulse .ajout-circuit .illus { width: 42px; height: 42px; }
+  .afripulse .pays-envoi { gap: 8px; }
+  .afripulse .pays-envoi h2 { margin-bottom: 3px; }
+  .afripulse .qui > div { gap: 5px; }
+  .afripulse .qui button { min-height: 40px; padding-block: 2px; font-size: 14px; }
+  .afripulse .qui .illus { width: 26px; height: 26px; }
+  .afripulse .etat-fiche { padding-block: 7px; }
+  .afripulse .etat-fiche .silhouette { height: 52px; }
+  .afripulse .deux-portes button { min-height: 60px; padding-block: 4px; }
+  .afripulse .deux-portes .illus { width: 44px; height: 44px; }
+  .afripulse .deux-portes :is(h1, b) { font-size: 18px; }
+  .afripulse .offres .tuiles { gap: 8px; }
+  .afripulse .offres .tuiles button { gap: 1px; padding: 4px; }
+  .afripulse .offres .tuiles b { font-size: 15.5px; }
+  .afripulse .fenetre { gap: 9px; padding-block: 16px; }
+  .afripulse .idees { gap: 5px; } .afripulse .idees section { padding-block: 4px; }
+}
+@media (max-width: 1023px) {
+  .afripulse .portails { display: flex; position: sticky; z-index: 10; top: 0; margin-inline: -16px; padding: 8px 16px 12px; overflow-x: auto; background: var(--fond); scrollbar-width: none; }
+  .afripulse .portails button { flex: none; min-height: 54px; }
+  .afripulse .portails small { display: none; }
+  .afripulse .vitrine, .afripulse .sortir, .afripulse .tresors, .afripulse .pratique { grid-template-columns: minmax(0, 1fr); }
+  .afripulse .carte-identite { grid-area: auto; }
+  .afripulse .couverture .silhouette { height: 130px; }
+  .afripulse .essentiel { grid-auto-rows: auto; }
+  .afripulse .pied-pratique { flex-wrap: wrap; }
+  .afripulse .genres { grid-template-columns: 1fr 1fr; }
+  .afripulse .annonces, .afripulse .catalogue { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); grid-auto-rows: auto; max-height: none; }
+  .afripulse .annonce-lieu { grid-template-rows: 130px auto; }
+  .afripulse .catalogue article { grid-template-rows: 170px auto; }
+  .afripulse .tresors .vue { min-height: 230px; }
+  .afripulse .a-offrir { min-height: 230px; }
+  .afripulse .secteurs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); max-height: none; }
+  .afripulse .secteurs button { min-height: 76px; }
+  .afripulse .modules.petits, .afripulse .modules.petits.quatre { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  .afripulse .contribution { grid-template-columns: minmax(0, 1fr); }
+  .afripulse .offres .tuiles { max-height: none; grid-auto-rows: auto; }
+  .afripulse .offres .tuiles button { min-height: 138px; }
+  .afripulse .calendrier .mois.grand { margin-inline: -14px; padding: 3px 14px 4px; }
+  .afripulse .champs.trois { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .afripulse .deux-vies { gap: 6px; }
+  .afripulse .deux-vies button { flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 8px 4px; text-align: center; }
+  .afripulse .deux-vies .illus { width: 32px; height: 32px; }
+  .afripulse .calendrier header { gap: 6px; }
+  .afripulse .calendrier h1 { flex: 1; min-width: 0; font-size: 23px; }
+  .afripulse .adresses > header { flex-wrap: wrap; }
+  .afripulse .adresses > header h2 { flex-basis: 100%; }
+  .afripulse .ecrire, .afripulse .rester > header { flex-wrap: wrap; }
+  .afripulse .deux-portes, .afripulse .champs.trois { grid-template-columns: 1fr; }
+  .afripulse .reseaux { grid-template-columns: 1fr 1fr; }
+  .afripulse .idees section > div { flex-wrap: wrap; gap: 4px 10px; }
+  .afripulse .formulaire header { flex-wrap: wrap; }
+  .afripulse .tete-secteur img { width: 60px; height: 60px; }
+}
+
+/* Réglages fins */
+.afripulse .verifie { margin-left: 8px; }
+.afripulse .annonce-lieu h3 .verifie { margin-left: 0; }
+.afripulse .annonce-lieu footer .par { min-width: 0; margin-left: auto; overflow: hidden; font-size: 13.5px; }
+.afripulse .mot-lieu, .afripulse .parcours { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.afripulse .calendrier .mois.grand [aria-pressed=true] { background: var(--vert); }
+.afripulse .champs.trois label:has(textarea) { grid-column: span 2; }
+@media (min-width: 1024px) {
+  .afripulse .portails { grid-template-columns: 1fr 1.22fr 1.4fr 1fr 1.28fr; }
+  .afripulse .preparer, .afripulse .pratique, .afripulse .pratique .bloc { min-height: 0; }
+  .afripulse .essentiel { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
+}
+@media (min-width: 1024px) and (max-width: 1420px) {
+  .afripulse .portails { gap: 6px; }
+  .afripulse .portails small { display: none; }
+  .afripulse .portails button { gap: 7px; padding-inline: 5px; }
+  .afripulse .portails b { font-size: 15px; }
+  .afripulse .portails .illus { width: 34px; height: 34px; }
+  .afripulse .genres button { gap: 5px; padding-inline: 4px; font-size: 13.5px; }
+  .afripulse .genres .illus { width: 28px; height: 28px; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .champs.trois { gap: 6px 18px; }
+  .afripulse .champs.trois :is(input:not(.masque), select) { min-height: 38px; padding-block: 5px; }
+  .afripulse .champs.trois textarea { min-height: 54px; height: 54px; }
+}
+@media (min-width: 1024px) and (max-width: 1420px) { .afripulse .annonce-lieu footer .par .illus { display: none; } .afripulse .annonce-lieu footer button { min-width: 32px; padding: 0 7px; } }
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .champs.trois { gap: 3px 18px; }
+  .afripulse .champs.trois textarea { min-height: 46px; height: 46px; }
+  .afripulse .vitrine { min-height: 0; grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .afripulse .bas-vitrine, .afripulse .bas-vitrine .gens { min-height: 0; }
+}
+.afripulse .secteurs { align-items: stretch; }
+.afripulse .carte-identite header { flex: 1; }
+.afripulse .pied-pratique > b { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .afripulse .composer.agences { grid-template-columns: 306px minmax(0, 1fr); }
+  .afripulse .armoiries { max-height: 14vh; } .afripulse .grand-drapeau { max-width: min(42%, 17vh); }
+  .afripulse .essentiel article:is(:nth-child(1), :nth-child(3)) { grid-column: span 2; }
+  .afripulse .agenda .discret { margin-top: 2px; }
+}
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .afripulse .portails b { font-size: 13.5px; }
+  .afripulse .portails .illus { width: 26px; height: 26px; }
+  .afripulse .genres .illus, .afripulse .essentiel .illus, .afripulse .modules.petits.quatre .illus { display: none; }
+  .afripulse .genres button { padding-left: 7px; border-left: 5px solid var(--p); font-size: 13px; }
+  .afripulse .gens a { padding-block: 3px; gap: 8px; }
+  .afripulse .gens .photo { width: 42px; min-height: 0; }
+  .afripulse .gens b { font-size: 14.5px; line-height: 1.05; }
+  .afripulse .gens .trait { display: none; }
+  .afripulse .cachet b { font-size: 17px; }
+}
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .essentiel article:not(:nth-child(1), :nth-child(3)) p > span { display: none; }
+  .afripulse .gens { gap: 5px; grid-auto-rows: minmax(0, 1fr); }
+}
+@media (max-width: 1023px) { .afripulse .pied-pratique .voisins { flex: 1 1 100%; order: 2; } .afripulse .pied-pratique > b { flex: 1; white-space: normal; } }
+
+/* ===== Une recette ===== */
+.afripulse .cuisine { flex: 1; display: grid; grid-template-columns: minmax(0, 31fr) minmax(0, 27fr) minmax(0, 42fr); gap: 0 18px; padding-right: 20px; background: radial-gradient(circle, rgb(167 73 22 / .1) 0 2px, transparent 2.5px) 0 0 / 26px 26px, #F6E7C8; }
+.afripulse .plat-vedette { position: relative; display: flex; align-items: flex-end; overflow: hidden; color: #FFF; }
+.afripulse .plat-vedette > .photo { position: absolute; inset: 0; }
+.afripulse .plat-vedette > .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(32 18 8 / .95) 8%, rgb(32 18 8 / .74) 42%, transparent 78%); }
+.afripulse .plat-vedette > .photo small { z-index: 1; }
+.afripulse .plat-vedette > div { position: relative; display: grid; gap: 8px; width: 100%; padding: 110px 26px 20px; }
+.afripulse .plat-vedette .fil { color: #FFF; }
+.afripulse .plat-vedette h1 { color: var(--ocre); font-size: clamp(32px, 3.1vw, 54px); line-height: 1.02; overflow-wrap: anywhere; }
+.afripulse .ou-mange { display: flex; align-items: flex-start; gap: 6px; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.afripulse .ou-mange .trait { flex: none; width: 17px; height: 17px; }
+.afripulse .histoire { font-size: 16px; line-height: 1.4; }
+.afripulse .plat-vedette .rangee .bouton { border-color: transparent; background: rgb(255 255 255 / .18); color: #FFF; }
+.afripulse .plat-vedette .rangee .bouton:hover { background: #FFF; color: var(--brun); }
+.afripulse .panier, .afripulse .fourneaux { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.afripulse .cuisine h2 { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 24px; }
+.afripulse .cuisine h2 > span { margin-left: auto; }
+.afripulse .panier { margin-block: 16px; padding: 10px 12px 12px; border-radius: 18px; background: linear-gradient(170deg, #FFC24B, #F79B3F); box-shadow: 0 16px 30px -20px rgb(120 60 10 / .9); }
+.afripulse .panier h2 > span { padding: 2px 12px; border-radius: 99px; background: #FFF8EC; color: var(--brun); font: 700 15px/1.5 "Source Sans 3", sans-serif; }
+.afripulse .panier h2 .illus { width: 38px; height: 38px; }
+.afripulse .panier ul { flex: 1; display: grid; grid-auto-rows: minmax(min-content, 72px); gap: 5px; min-height: 0; margin-top: 6px; }
+.afripulse .panier li { display: grid; }
+.afripulse .panier li button { display: flex; align-items: center; gap: 11px; padding: 3px 10px 3px 7px; border: 0; border-radius: 12px; background: #FFFDF8; font-size: 16px; line-height: 1.15; text-align: left; transition: transform .18s, background .18s; }
+.afripulse .panier li button:hover { transform: translateX(4px); }
+.afripulse .produit { flex: none; width: 36px; height: 36px; transition: transform .3s; }
+.afripulse .panier li button:hover .produit { transform: scale(1.16) rotate(-8deg); }
+.afripulse .panier li span { flex: 1; min-width: 0; }
+.afripulse .panier li b { margin-right: 6px; color: var(--brun); }
+.afripulse .panier li small { display: block; color: var(--gris); font-size: 13.5px; }
+.afripulse .panier li i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #D9BE8E; border-radius: 50%; color: transparent; }
+.afripulse .panier li i .trait { width: 15px; height: 15px; stroke-width: 3; }
+.afripulse .panier [aria-pressed=true] { background: #DDF0D5; }
+.afripulse .panier [aria-pressed=true] i { border-color: var(--vert); background: var(--vert); color: #FFF; }
+.afripulse .fourneaux { gap: 8px; padding-block: 16px 14px; }
+.afripulse .avancee { display: flex; gap: 5px; }
+.afripulse .avancee i { width: 24px; height: 8px; border-radius: 9px; background: #E2CDA0; transition: background .3s; }
+.afripulse .avancee .faite { background: var(--vert); }
+.afripulse .fourneaux ol { flex: 1; display: grid; grid-auto-rows: minmax(min-content, 92px); gap: 7px; min-height: 0; }
+.afripulse .fourneaux li { position: relative; display: grid; }
+.afripulse .fourneaux li:not(:last-child)::after { content: ""; position: absolute; z-index: 1; left: 28px; top: calc(50% + 19px); height: calc(100% - 31px); border-left: 3px dotted #E0A868; pointer-events: none; }
+.afripulse .fourneaux li button { display: flex; align-items: center; gap: 14px; padding: 5px 14px 5px 10px; border: 2px solid transparent; border-radius: 14px; background: #FFFDF8; font-size: 16px; line-height: 1.28; text-align: left; transition: border-color .2s, background .2s, box-shadow .2s; }
+.afripulse .fourneaux li button:hover { border-color: var(--ocre); }
+.afripulse .fourneaux em { position: relative; z-index: 2; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #FFE3A8; color: var(--brun); font-family: var(--titre); font-size: 20px; font-style: normal; transition: background .2s; }
+.afripulse .fourneaux .ici button { border-color: var(--orange); box-shadow: 0 10px 20px -14px rgb(167 73 22 / .9); }
+.afripulse .fourneaux .ici em { background: var(--brun); color: #FFF; }
+.afripulse .fourneaux .faite button { background: #E5F2DF; }
+.afripulse .fourneaux .faite em { background: var(--vert); color: #FFF; }
+.afripulse .a-table { position: absolute; z-index: 4; inset: auto 0 70px; display: flex; align-items: center; gap: 16px; overflow: hidden; padding: 14px 20px; border-radius: 16px; background: linear-gradient(110deg, #0F5C10, #2E9E2E); box-shadow: 0 18px 34px -14px rgb(20 50 10 / .9); color: #FFF; animation: ap-venir .35s; }
+.afripulse .a-table .illus { width: 62px; height: 62px; padding: 6px; border-radius: 50%; background: #FFF1D6; }
+.afripulse .a-table p { flex: 1; }
+.afripulse .a-table b { display: block; font-family: var(--titre); font-size: 28px; font-weight: 400; line-height: 1.1; }
+.afripulse .fourneaux footer { display: flex; align-items: flex-end; gap: 18px; }
+.afripulse .fourneaux footer > div { display: flex; align-items: center; gap: 16px; min-height: 42px; }
+.afripulse .fourneaux footer .lien { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.afripulse .fourneaux .retours { flex: 1; gap: 4px; padding: 0; background: none; }
+@media (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .plat-vedette > div { gap: 6px; padding: 90px 22px 14px; }
+  .afripulse .plat-vedette h1 { font-size: clamp(28px, 2.9vw, 42px); }
+  .afripulse .histoire { font-size: 15px; line-height: 1.33; }
+  .afripulse .panier { margin-block: 10px; padding: 6px 10px 10px; }
+  .afripulse .cuisine h2 { min-height: 36px; font-size: 21px; }
+  .afripulse .panier ul { gap: 4px; margin-top: 3px; }
+  .afripulse .panier li button { font-size: 15px; line-height: 1.1; }
+  .afripulse .panier li small { font-size: 13px; }
+  .afripulse .produit { width: 31px; height: 31px; }
+  .afripulse .fourneaux { gap: 5px; padding-block: 12px 10px; }
+  .afripulse .fourneaux ol { gap: 5px; }
+  .afripulse .fourneaux li button { padding-block: 2px; font-size: 15px; line-height: 1.22; }
+  .afripulse .fourneaux em { width: 33px; height: 33px; font-size: 18px; }
+  .afripulse .fourneaux li:not(:last-child)::after { left: 25px; top: calc(50% + 17px); height: calc(100% - 29px); }
+}
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .cuisine { gap: 0 12px; padding-right: 12px; }
+  .afripulse .plat-vedette > div { padding: 60px 16px 10px; }
+  .afripulse .histoire { font-size: 14px; line-height: 1.28; }
+  .afripulse .panier { margin-block: 8px; padding: 2px 8px 8px; }
+  .afripulse .cuisine h2 { min-height: 34px; font-size: 19px; }
+  .afripulse .panier h2 .illus { width: 28px; height: 28px; }
+  .afripulse .panier ul { gap: 3px; margin-top: 0; }
+  .afripulse .panier li button { gap: 8px; padding: 1px 7px; font-size: 14px; line-height: 1.05; }
+  .afripulse .panier li small { font-size: 12.5px; }
+  .afripulse .produit { width: 26px; height: 26px; }
+  .afripulse .panier li i { width: 20px; height: 20px; }
+  .afripulse .fourneaux { padding-block: 8px; }
+  .afripulse .fourneaux li button { gap: 10px; font-size: 14px; line-height: 1.16; }
+  .afripulse .fourneaux footer :is(input, .bouton) { min-height: 36px; padding-block: 3px; }
+  .afripulse .fourneaux footer > div { min-height: 36px; }
+}
+@media (max-width: 1023px) {
+  .afripulse .cuisine { grid-template-columns: minmax(0, 1fr); padding: 0 0 18px; }
+  .afripulse .plat-vedette { min-height: 520px; }
+  .afripulse .panier { margin: 16px; }
+  .afripulse .panier li button { min-height: 54px; }
+  .afripulse .fourneaux { padding: 4px 16px; }
+  .afripulse .fourneaux ol { grid-auto-rows: auto; }
+  .afripulse .fourneaux li button { min-height: 68px; padding-block: 10px; font-size: 17px; }
+  .afripulse .fourneaux footer { flex-wrap: wrap; margin-top: 8px; }
+  .afripulse .fourneaux .retours { flex-basis: 100%; }
+  .afripulse .a-table { position: sticky; inset: auto auto 12px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) { .afripulse .panier ul { grid-template-columns: 1fr 1fr; } }
+/* La photo montre le plat entier, le texte se lit dessous */
+.afripulse .plat-vedette { flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #5A2A0F, #2A1409); }
+.afripulse .plat-vedette > .photo { position: relative; inset: auto; flex: 1; min-height: 0; border-bottom: 5px solid var(--ocre); }
+.afripulse .plat-vedette > .photo > img { position: absolute; inset: 0; }
+.afripulse .plat-vedette > .photo::after { display: none; }
+.afripulse .plat-vedette > div { padding-top: 14px; }
+.afripulse .fete h2 a { color: inherit; text-decoration: none; }
+.afripulse .fete h2 a:hover { color: var(--brun); text-decoration: underline; }
+.afripulse .mot-fete { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.afripulse .pied-agenda { display: flex; align-items: center; gap: 6px 18px; }
+.afripulse .pied-agenda .lien { display: inline-flex; align-items: center; gap: 5px; }
+@media (min-width: 1024px) { .afripulse .fetes { grid-auto-columns: minmax(240px, 1fr); overflow-x: auto; scrollbar-width: thin; } }
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) { .afripulse .plat-vedette > div { padding-top: 8px; } }
+@media (max-width: 1023px) { .afripulse .plat-vedette { min-height: 0; } .afripulse .plat-vedette > .photo { flex: none; height: 62vw; max-height: 420px; } .afripulse .pied-agenda { flex-wrap: wrap; } }
+@media (min-width: 1024px) and (max-height: 740px) { .afripulse .bloc.beau { gap: 2px; padding-block: 8px; } .afripulse .bloc.beau a { min-height: 0; padding-block: 4px; } }
+/* Les appréciations */
+.afripulse .gouter { display: grid; gap: 7px; padding: 10px 14px 12px; border-radius: 14px; background: linear-gradient(120deg, #FFE3A8, #FFD07A); }
+.afripulse .gouter > p { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+.afripulse .gouter > p > b { font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .gouter > p > .etoiles .trait { width: 27px; height: 27px; }
+.afripulse .moyenne { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-left: auto; font-size: 15px; font-weight: 600; }
+.afripulse .moyenne > span { display: inline-flex; align-items: center; gap: 6px; }
+.afripulse .moyenne .etoiles .trait { width: 16px; height: 16px; }
+.afripulse .gouter blockquote { overflow: hidden; font-size: 15px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.afripulse .gouter cite { font-style: normal; font-weight: 700; }
+.afripulse .retours h2 .lien { font-family: "Source Sans 3", sans-serif; }
+.afripulse .fourneaux footer { justify-content: flex-end; }
+.afripulse .fourneaux footer > div { min-height: 0; }
+.afripulse .a-table { bottom: 150px; }
+@media (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .gouter { gap: 4px; padding: 5px 12px 7px; }
+  .afripulse .gouter > p > b { font-size: 17px; }
+  .afripulse .gouter > p > .etoiles .trait { width: 22px; height: 22px; }
+  .afripulse .gouter blockquote { display: none; }
+  .afripulse .gouter :is(input, .bouton) { min-height: 36px; padding-block: 3px; }
+  .afripulse .fourneaux li button { line-height: 1.16; }
+  .afripulse .a-table { bottom: 116px; padding-block: 9px; }
+}
+@media (min-width: 1024px) and (max-height: 675px), (min-width: 1024px) and (max-width: 1100px) and (max-height: 760px) {
+  .afripulse .fourneaux ol { gap: 3px; }
+  .afripulse .gouter { gap: 2px; padding-block: 3px 5px; }
+  .afripulse .gouter :is(input, .bouton) { min-height: 31px; }
+  .afripulse .gouter > p > b { font-size: 16px; }
+  .afripulse .fourneaux footer > div { min-height: 0; }
+}
+@media (max-width: 1023px) { .afripulse .a-table { bottom: 12px; } .afripulse .moyenne { margin-left: 0; } .afripulse .gouter blockquote { white-space: normal; } }
+@media (min-width: 1024px) and (max-width: 1500px), (min-width: 1024px) and (max-height: 800px) {
+  .afripulse .essentiel article { gap: 7px; padding: 3px 20px 3px 8px; line-height: 1.1; }
+  .afripulse .essentiel .illus { width: 27px; height: 27px; }
+  .afripulse .essentiel :is(small, p > span) { font-size: 13.5px; }
+  .afripulse .essentiel :is(b, a) { font-size: 15.5px; }
+  .afripulse .essentiel button { top: 0; right: 0; width: 24px; height: 24px; }
+}
+@media (min-width: 1024px) and (max-height: 740px) { .afripulse .essentiel article:is(:nth-child(4), :nth-child(7), :nth-child(8)) p > span { display: none; } }
+
+/* Les applis AfricanS : une barre sombre, jamais confondue avec le contenu */
+.afripulse .applis { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border-radius: 14px; background: linear-gradient(100deg, #2A251E, #4A3A28); color: #F3E6CC; }
+.afripulse .applis > p { flex: none; margin-right: 8px; font-size: 14px; line-height: 1.1; }
+.afripulse .applis > p b { display: block; color: #FFC24B; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+.afripulse .applis button { flex: 1 1 0; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 46px; padding: 4px 8px; border: 0; border-radius: 10px; background: none; color: inherit; text-align: left; transition: background .2s; }
+.afripulse .applis button:hover { background: rgb(255 255 255 / .14); }
+.afripulse .applis .illus { flex: none; width: 40px; height: 40px; padding: 5px; border-radius: 11px; background: #FFFDF8; }
+.afripulse .applis button > span:not(.illus) { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.15; }
+.afripulse .applis button b { display: block; color: #FFF; font-family: var(--titre); font-size: 16.5px; font-weight: 400; line-height: 1.1; }
+.afripulse .applis .trait { flex: none; width: 17px; height: 17px; color: #FFC24B; }
+.afripulse .memoire > .applis { grid-column: 1 / -1; background: rgb(255 241 214 / .1); }
+
+/* Opportunités : les secteurs rentables */
+.afripulse .ventes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; line-height: 1.2; }
+.afripulse .ventes > b { margin-right: 4px; }
+.afripulse .ventes span { display: inline-flex; align-items: center; gap: 7px; padding: 3px 12px 3px 4px; border-radius: 99px; background: #FFE3A8; font-size: 15px; font-weight: 600; }
+.afripulse .ventes i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brun); color: #FFF; font-size: 13px; font-style: normal; }
+.afripulse .barre-investir { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.afripulse .barre-investir .deux-vues { margin-right: auto; }
+.afripulse .opportunites { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 190px); gap: 10px; min-height: 0; overflow: auto; }
+.afripulse .opportunites button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: space-between; align-items: center; gap: 6px 12px; padding: 10px 14px; border: 2px solid transparent; border-radius: 15px; background: var(--ivoire); text-align: left; transition: border-color .2s, box-shadow .2s; }
+.afripulse .opportunites button:hover { border-color: var(--ocre); box-shadow: var(--ombre); }
+.afripulse .opportunites img { width: 50px; height: 50px; }
+.afripulse .opportunites button > span { color: var(--gris); font-size: 15px; line-height: 1.22; }
+.afripulse .opportunites span > b { display: block; margin-bottom: 2px; color: var(--terre); font-family: var(--titre); font-size: 18px; font-weight: 400; line-height: 1.12; }
+.afripulse .opportunites em:not(.sponsor) { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: baseline; gap: 7px; padding: 2px 13px; border-radius: 99px; background: #E5F2DF; color: #0F5C10; font-size: 14.5px; font-style: normal; font-weight: 600; }
+.afripulse .opportunites em:not(.sponsor) b { font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.afripulse .chiffres > div { padding: 10px 16px; border-radius: 12px; background: #E5F2DF; }
+.afripulse .chiffres dt { color: #0F5C10; font-weight: 600; }
+.afripulse .chiffres dd:not(.discret) { font-family: var(--titre); font-size: 25px; line-height: 1.15; }
+.afripulse .produits { display: flex; flex-wrap: wrap; gap: 7px; }
+.afripulse .produits span { padding: 4px 14px; border-radius: 99px; background: #FFE3A8; font-weight: 600; }
+
+/* Les listes complètes */
+.afripulse .tout-voir { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.afripulse .tout-voir > b { margin-right: 4px; }
+.afripulse .tout-voir a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 2px 7px 2px 9px; border: 2px solid transparent; border-radius: 99px; background: var(--ivoire); color: inherit; font-size: 15px; font-weight: 600; line-height: 1.1; text-decoration: none; }
+.afripulse .tout-voir a:hover { border-color: var(--ocre); }
+.afripulse .tout-voir .illus { width: 24px; height: 24px; }
+.afripulse .tout-voir em { min-width: 25px; padding: 1px 7px; border-radius: 99px; background: #FFE3A8; font-size: 14px; font-style: normal; text-align: center; }
+.afripulse .tout-voir [aria-current] { background: var(--vert); color: #FFF; }
+.afripulse .tout-voir [aria-current] em { color: var(--terre); }
+.afripulse .vitrine { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr) auto; }
+.afripulse .vitrine > .tout-voir { grid-column: 1; grid-row: 3; }
+.afripulse .vitrine > .carte-identite { grid-row: 1 / 4; grid-column: 2; }
+.afripulse .liste-pays { flex: 1; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.afripulse .cartes { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 11px; min-height: 0; animation: ap-venir .3s; }
+.afripulse .cartes .vue { min-height: 0; }
+.afripulse .cartes .vue b { font-size: 18px; line-height: 1.1; }
+.afripulse .cartes .vue > span:not(.photo) { font-size: 14px; line-height: 1.2; }
+.afripulse .ajouter-carte { display: grid; align-content: center; justify-items: center; gap: 6px; padding: 10px; border: 2px dashed #CDB998; border-radius: 14px; background: rgb(255 253 248 / .6); text-align: center; }
+.afripulse .ajouter-carte:hover { border-color: var(--brun); background: #FFF6E2; }
+.afripulse .ajouter-carte .illus { width: 50px; height: 50px; }
+.afripulse .ajouter-carte b { font-family: var(--titre); font-size: 18px; font-weight: 400; line-height: 1.1; }
+.afripulse .ajouter-carte span:last-child { display: inline-flex; align-items: center; gap: 6px; color: var(--brun); font-weight: 700; }
+.afripulse .tresors h2 { padding: 0; }
+.afripulse .tresors h2 a { flex: 1; display: flex; align-items: center; gap: 10px; padding: 9px 14px; color: inherit; text-decoration: none; }
+.afripulse .tresors h2 a:hover { background: rgb(255 255 255 / .16); }
+.afripulse .tresors h2 em { margin-left: auto; padding: 0 10px; border-radius: 99px; background: rgb(255 255 255 / .24); font: 700 16px/1.5 "Source Sans 3", sans-serif; }
+.afripulse .voir-liste { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; color: #FFF; font-weight: 700; text-decoration: none; }
+.afripulse .voir-liste:hover { background: #FFF; color: var(--terre); }
+.afripulse .voir-liste .trait { width: 18px; height: 18px; }
+.afripulse .aussi h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.afripulse .aussi h2 .lien { display: inline; }
+
+/* Mises en avant payantes */
+.afripulse .sponsor { display: inline-block; padding: 1px 10px; border-radius: 6px; background: var(--ocre); color: var(--terre); font: 700 13px/1.5 "Source Sans 3", sans-serif; }
+.afripulse :is(.vue, .opportunites button) > .sponsor { position: absolute; top: 8px; left: 8px; z-index: 1; }
+.afripulse .annonce-lieu > a .sponsor, .afripulse .catalogue .fil .sponsor { background: var(--ocre); color: var(--terre); font-weight: 700; }
+.afripulse .publicite { border-top: 5px solid var(--ocre); }
+.afripulse .publicite > .sponsor { position: absolute; top: 14px; left: 14px; z-index: 1; }
+.afripulse .ou-pub { display: flex; align-items: center; gap: 7px; }
+.afripulse .offre-pro { display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 12px; border: 2px solid var(--ocre); border-radius: 14px; background: #FFF3D2; text-align: left; line-height: 1.25; }
+.afripulse .offre-pro:hover { background: #FFE3A8; }
+.afripulse .offre-pro .illus { width: 46px; height: 46px; }
+.afripulse .offre-pro b { display: block; font-family: var(--titre); font-size: 20px; font-weight: 400; }
+.afripulse .formules { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.afripulse .formules button { display: grid; justify-items: center; align-content: start; gap: 5px; padding: 14px; border: 2px solid var(--bord); border-radius: 15px; background: #FFF; line-height: 1.25; text-align: center; }
+.afripulse .formules button:disabled { opacity: .6; }
+.afripulse .formules [aria-checked=true] { border-color: var(--vert); background: #E5F2DF; }
+.afripulse .formules .illus { width: 52px; height: 52px; }
+.afripulse .formules b { font-family: var(--titre); font-size: 20px; font-weight: 400; }
+.afripulse .formules strong { margin-top: 4px; color: var(--brun); font-size: 21px; }
+.afripulse .formules [aria-checked=true] strong { color: #0F5C10; }
+.afripulse .formules small { font-size: 15px; font-weight: 600; }
+.afripulse .promo-faite { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; background: #E5F2DF; line-height: 1.35; }
+.afripulse .promo-faite > .trait { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 50%; background: var(--vert); color: #FFF; }
+.afripulse .promo-faite b { display: block; color: #0F5C10; font-size: 18px; }
+.afripulse .tete-moderation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.afripulse .regie { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.afripulse .prix { display: grid; gap: 13px; }
+.afripulse .prix > label { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--fond); font-size: 15px; line-height: 1.25; }
+.afripulse .prix > label b { display: block; font-family: var(--titre); font-size: 18px; font-weight: 400; }
+.afripulse .prix > label .illus { width: 46px; height: 46px; }
+.afripulse .prix > .simple { grid-template-columns: 130px minmax(0, 1fr); padding: 0; background: none; font-size: 16px; font-weight: 600; }
+.afripulse .prix :is(input, select) { width: 100%; min-height: 44px; padding: 7px 12px; border: 1px solid #CDB998; border-radius: 8px; background: #FFF; }
+.afripulse .montant { display: flex; align-items: center; gap: 7px; }
+.afripulse .montant input { width: 112px; font-size: 18px; font-weight: 700; text-align: right; }
+.afripulse .montant i { min-width: 44px; font-style: normal; font-weight: 600; }
+.afripulse .demandes { display: grid; gap: 10px; }
+.afripulse .demandes h3 { margin: 0; font-family: var(--titre); font-size: 19px; font-weight: 400; }
+.afripulse .demandes article { gap: 14px; padding: 12px 16px; line-height: 1.3; }
+.afripulse .demandes em { padding: 2px 11px; border-radius: 6px; background: #EADFCB; font-style: normal; font-weight: 600; }
+.afripulse .demandes .publiee { background: var(--vert); color: #FFF; }
+
+@media (min-width: 1024px) and (min-height: 560px) {
+  .afripulse .feuillets .listes { min-height: 0; overflow: auto; }
+}
+@media (min-width: 1024px) and (max-width: 1400px) {
+  .afripulse .applis button > span:not(.illus) { font-size: 0; }
+  .afripulse .tout-voir a { padding-left: 6px; font-size: 14px; }
+  .afripulse .opportunites span > b { font-size: 16.5px; }
+}
+@media (min-width: 1024px) and (max-height: 740px) {
+  .afripulse .liste-pays { gap: 7px; }
+  .afripulse .tout-voir a { min-height: 30px; }
+  .afripulse .applis { padding-block: 3px; }
+  .afripulse .applis button { min-height: 38px; }
+  .afripulse .applis .illus { width: 32px; height: 32px; padding: 4px; }
+  .afripulse .voir-liste { min-height: 32px; }
+  .afripulse .tresors h2 a { padding-block: 5px; }
+  .afripulse .opportunites { gap: 7px; }
+  .afripulse .opportunites button { padding: 5px 11px; gap: 2px 10px; }
+  .afripulse .opportunites img { width: 38px; height: 38px; }
+  .afripulse .opportunites button > span { font-size: 14px; line-height: 1.12; }
+  .afripulse .opportunites span > b { font-size: 16px; }
+  .afripulse .opportunites em:not(.sponsor) { padding-block: 0; font-size: 13.5px; }
+  .afripulse .opportunites em:not(.sponsor) b { font-size: 16px; }
+  .afripulse .ventes span { padding-block: 1px; font-size: 14px; }
+  .afripulse .rester { gap: 6px; }
+}
+@media (max-width: 1023px) {
+  .afripulse .vitrine { grid-template-rows: none; }
+  .afripulse .vitrine > :is(.tout-voir, .carte-identite) { grid-column: auto; grid-row: auto; }
+  .afripulse .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 210px; }
+  .afripulse .opportunites { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); grid-auto-rows: auto; overflow: visible; }
+  .afripulse .applis { flex-wrap: wrap; padding: 12px; }
+  .afripulse .applis > p { flex: 1 1 100%; }
+  .afripulse .applis > p b { display: inline; margin-left: 5px; }
+  .afripulse .applis button { flex: 1 1 230px; }
+  .afripulse .regie { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .afripulse .formules { grid-template-columns: 1fr; }
+  .afripulse .prix > label:not(.simple) { grid-template-columns: 46px minmax(0, 1fr); }
+  .afripulse .prix > label .montant { grid-column: 1 / -1; }
+  .afripulse .montant input { flex: 1; width: auto; }
+  .afripulse .prix > .simple { grid-template-columns: 1fr; gap: 4px; }
+  .afripulse .ligne { flex-wrap: wrap; }
+}
+
+.afripulse .opportunites small { grid-column: 1 / -1; color: var(--gris); font-size: 14.5px; line-height: 1.2; }
+.afripulse .opportunites .ajouter-carte { grid-template-columns: none; align-content: center; justify-items: center; gap: 4px; border: 2px dashed #CDB998; background: rgb(255 253 248 / .6); text-align: center; }
+.afripulse .opportunites .ajouter-carte .illus { width: 42px; height: 42px; }
+.afripulse .opportunites .ajouter-carte b { font-family: var(--titre); font-size: 17px; font-weight: 400; }
+.afripulse .aussi h2 .lien { font: 600 16px "Source Sans 3", sans-serif; }
+@media (min-width: 1024px) and (max-width: 1700px) { .afripulse .fiche .applis button > span:not(.illus) { font-size: 0; } }
+@media (min-width: 1024px) and (max-width: 1320px) { .afripulse .applis { gap: 3px; padding-left: 12px; } .afripulse .applis button { gap: 8px; padding-inline: 5px; } .afripulse .fiche .applis .trait { display: none; } }
+@media (min-width: 1024px) and (max-height: 740px) { .afripulse .opportunites .ajouter-carte .illus { width: 30px; height: 30px; } .afripulse .opportunites small { font-size: 13.5px; } }
+@media (min-width: 1024px) and (max-width: 1180px) { .afripulse .fiche .applis > p { display: none; } .afripulse .fiche .applis { padding-left: 8px; } .afripulse .applis button b { font-size: 15.5px; } }
+@media (min-width: 1024px) and (max-height: 740px) {
+  .afripulse .gens b { font-size: 16px; line-height: 1.05; }
+  .afripulse .gens a { line-height: 1.05; }
+  .afripulse .moderation { gap: 8px; padding-block: 10px; }
+  .afripulse .regie .prix { gap: 7px; padding-block: 10px; }
+  .afripulse .prix > label:not(.simple) { padding-block: 5px; }
+  .afripulse .prix :is(input, select) { min-height: 38px; }
+  .afripulse .prix .bouton.grand { min-height: 44px; padding-block: 6px; }
+}
+@media (min-width: 1024px) and (max-width: 1640px) { .afripulse .fiche .applis .trait { display: none; } }
+@media (min-width: 1024px) and (max-width: 1500px) { .afripulse .liste-pays .tout-voir { gap: 5px; } .afripulse .liste-pays .tout-voir a { gap: 5px; padding: 2px 5px; font-size: 14px; } .afripulse .liste-pays .tout-voir .illus { width: 20px; height: 20px; } .afripulse .liste-pays .tout-voir em { min-width: 21px; padding-inline: 5px; font-size: 13px; } }
+
+@media (prefers-reduced-motion: reduce) { .afripulse *, .afripulse *::before, .afripulse *::after { animation: none !important; transition: none !important; } .afripulse .carte .arcs path { opacity: .75; } .afripulse .confettis { display: none; } }
+@media print { .afripulse { height: auto !important; overflow: visible !important; } .afripulse :is(.entete, .barre, .choix, .pied) { display: none !important; } .afripulse .composer { display: block; } .afripulse .composer > .carte { height: 420px; } }
+
+/* --- Vers un site officiel : visa, office de tourisme --- */
+.afripulse .vers-site { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin-top: 5px; padding: 4px 12px; border-radius: 10px; background: var(--terre); color: #FFF; text-decoration: none; line-height: 1.15; }
+.afripulse .vers-site:hover { background: var(--brun); }
+.afripulse .vers-site span { font-size: 14px; }
+.afripulse .vers-site b, .afripulse .cachet .vers-site b { display: block; font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.15; }
+.afripulse .cachet .vers-site b::before { content: none; }
+.afripulse .vers-site .trait { flex: none; width: 18px; height: 18px; }
+.afripulse .sans-site { margin: 2px 0 0; font-size: 14px; line-height: 1.25; }
+.afripulse .trajet.sans .vers-site { margin-top: 0; min-width: 230px; }
+.afripulse .trajet.sans .sans-site { max-width: 230px; }
+.afripulse .essentiel article:has(.dehors) p { min-width: 0; }
+.afripulse .essentiel article:has(.dehors) p > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.3; }
+.afripulse .essentiel .dehors .trait { display: inline-block; width: 14px; height: 14px; margin-left: 5px; vertical-align: -1px; }
+.afripulse .essentiel article:has(.dehors) { cursor: pointer; }
+.afripulse .essentiel .dehors::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.afripulse .essentiel article:has(.dehors) button { z-index: 1; }
+@media (min-width: 1024px) and (max-height: 700px) { .afripulse .cachet > span { display: none; } .afripulse .vers-site { min-height: 34px; padding-block: 2px; margin-top: 2px; } .afripulse .vers-site span { font-size: 13px; line-height: 1.1; } .afripulse .cachet .vers-site b { font-size: 15px; } }
+.afripulse .essentiel article:has(.dehors):hover { box-shadow: 0 0 0 2px var(--brun); }

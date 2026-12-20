@@ -359,6 +359,12 @@ SELECT cle, nombre, plus_ancien FROM (
     FROM iam.demande_biblio_humaine WHERE statut::text = 'en_attente'
   UNION ALL SELECT 'contributions', COUNT(*), MIN(created_at)
     FROM country_profile.contribution_fiche WHERE etat::text = 'en_attente' AND deleted_at IS NULL
+  UNION ALL SELECT 'afripulse_envois', COUNT(*), MIN(created_at)
+    FROM (
+      SELECT created_at FROM country_profile.afripulse_contribution WHERE statut = 'attente'
+      UNION ALL SELECT created_at FROM country_profile.afripulse_avis WHERE statut = 'attente'
+      UNION ALL SELECT created_at FROM country_profile.afripulse_promotion WHERE statut = 'attente'
+    ) a
   UNION ALL SELECT 'contributions_signalees', COUNT(*), MIN(m)
     FROM (
       SELECT updated_at AS m FROM country_profile.site_touristique WHERE suspendu
@@ -412,7 +418,7 @@ fn permissions_de_la_file(cle: &str) -> &'static [(&'static str, &'static str)] 
         "experts" => &[("expertise", "voir")],
         "identites" => &[("identite", "verifier")],
         "bibliotheques" => &[("bibliotheque_humaine", "voir")],
-        "contributions" | "contributions_signalees" => {
+        "contributions" | "contributions_signalees" | "afripulse_envois" => {
             &[("fiche_pays", "moderer"), ("fiche_pays", "gerer")]
         }
         "episodes" | "propositions_medias" | "medias_signales" => &[("media", "voir")],

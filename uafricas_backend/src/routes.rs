@@ -1,6 +1,6 @@
 use actix_web::web;
 
-use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
+use crate::handlers::{africalive_videos, africanite, admin, africantives, afripulse, afripulse_public, afrolang, afrolang_ressources, afrolang_lexique, amitie, annonces, appels, arbre_genealogique, auth, bibliotheques_humaines, centres_culturels, codimoi, collaboration, contribution_signalement, contributions_fiche, element_social, engagement, engagement_cadeau, evenements, evenement_streaming, experts, facultes, fiches_pays, fiche_pays_social, gouvernance, jeu, jeu_alliance, jeu_classement, jeu_concours, jeu_defi, jeu_direct, jeu_evenement, jeu_fil, jeu_ligue, jeu_duel, jeu_tour, jeu_mini_jeux, jeu_visite, jeu_conte, jeu_decouverte, jeu_cuisine, jeu_ligue_amis, livres, matching, media_detention, media_emission, media_episode, media_equipe, media_programmation, media_proposition, media_social, media_support, membres, messagerie, moocs, notification, profil_social, projets, rendez_vous, retrouve_amis, retrouve_amis_public, sabbatiques, session_signalement, stations_radio, television, vidafrica, vidafrica_contribution, zlecaf, zlecaf_referent, partenaires, fil_contenus, coffre, i18n, identite, contact};
 
 /// Configure toutes les routes de l'API
 pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
@@ -1269,6 +1269,28 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
                     // programme. Seule l'adresse de DÉTAIL est conservée, les
                     // slugs ayant survécu à 09q, elle résout sur l'épisode.
                     .route("/slug/{slug}", web::get().to(stations_radio::obtenir_episode_radio_slug)),
+            )
+            // Afripulse, la nouvelle page (migration 77). Membres et relecture
+            // dans le même scope : chaque handler pose sa garde. L'ordre compte :
+            // `/moi/voyages/{id}` AVANT `/moi/{genre}/{valeur}`, qui la capterait.
+            .service(
+                web::scope("/afripulse")
+                    .route("", web::get().to(afripulse::lire_public))
+                    .route("/moi", web::get().to(afripulse::lire_moi))
+                    .route("/moi/voyages", web::post().to(afripulse::garder_voyage))
+                    .route("/moi/voyages/{id}", web::delete().to(afripulse::oublier_voyage))
+                    .route("/moi/{genre}/{valeur}", web::put().to(afripulse::marquer))
+                    .route("/moi/{genre}/{valeur}", web::delete().to(afripulse::demarquer))
+                    .route("/reactions/{pays}/{rubrique}/{id}", web::put().to(afripulse::reagir))
+                    .route("/retours", web::post().to(afripulse::laisser_retour))
+                    .route("/retours/{id}", web::delete().to(afripulse::retirer_retour))
+                    .route("/contributions", web::post().to(afripulse::proposer_contribution))
+                    .route("/contributions/{id}/statut", web::put().to(afripulse::decider_contribution))
+                    .route("/avis", web::post().to(afripulse::donner_avis))
+                    .route("/avis/{id}/statut", web::put().to(afripulse::decider_avis))
+                    .route("/promotions", web::post().to(afripulse::demander_promotion))
+                    .route("/promotions/{id}/statut", web::put().to(afripulse::regler_promotion))
+                    .route("/tarifs", web::put().to(afripulse::regler_tarifs)),
             )
             // Routes des fiches pays (Opportunites en Afrique)
             .service(

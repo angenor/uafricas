@@ -8,7 +8,7 @@
  * facultatives ont pour défaut le comportement d'Africonnect, qui n'a rien eu
  * à changer.
  *
- * La carte d'Afripulse (`opportunite-afrique/CarteAfrique.vue`), couplée aux
+ * La carte d'Afripulse (`app/afripulse/CarteAfrique.vue`, maquette du 17/12/2026), couplée aux
  * fiches pays et colorée par région, reste distincte.
  */
 import World from '@svg-maps/world'

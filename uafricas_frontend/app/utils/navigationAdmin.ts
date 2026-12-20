@@ -31,6 +31,7 @@ export type CleFileAdmin =
   | 'bibliotheques'
   | 'contributions'
   | 'contributions_signalees'
+  | 'afripulse_envois'
   | 'episodes'
   | 'propositions_medias'
   | 'medias_signales'
@@ -90,6 +91,8 @@ export const ESPACES_ADMIN: EspaceAdmin[] = [
         entrees: [
           { libelle: 'Fiches territoires', icone: 'earth-africa', route: '/admin/profils-pays', motsCles: ['pays', 'profils', 'sites', 'recettes', 'personnalités'] },
           { libelle: 'Contributions', icone: 'clipboard-list', route: '/admin/profils-pays/contributions', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'contributions', attente: ['contribution aux fiches pays', 'contributions aux fiches pays'] },
+          // La nouvelle page relit elle-même ses envois (/afripulse/moderation).
+          { libelle: 'Envois de la page', icone: 'inbox', route: '/afripulse/moderation', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'afripulse_envois', attente: ['envoi Afripulse à relire', 'envois Afripulse à relire'], motsCles: ['afripulse', 'avis', 'mises en avant', 'publicité', 'prix'] },
           { libelle: 'Contributions signalées', icone: 'flag', route: '/admin/profils-pays/contributions-suspendues', acces: ['fiche_pays.moderer', 'fiche_pays.gerer'], file: 'contributions_signalees', attente: ['contribution suspendue par ses signalements', 'contributions suspendues par leurs signalements'] },
         ],
       },

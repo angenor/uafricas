@@ -309,6 +309,9 @@
 -- Vidéos courtes d'Africalive, seules ou rattachées à une initiative.
 \ir schemas/76_africalive_videos.sql
 
+-- Afripulse, la nouvelle page : marques, voyages, contributions, avis, mises en avant.
+\ir schemas/77_afripulse.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

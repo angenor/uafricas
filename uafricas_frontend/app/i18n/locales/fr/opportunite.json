@@ -481,5 +481,9 @@
     "present": "présent",
     "personnalite": "Personnalité",
     "titre_page": "{nom}, Personnalité | AfricanS"
+  },
+  "afripulse": {
+    "titre_page": "Afripulse : voyager en Afrique | AfricanS",
+    "meta_description": "Voyager en Afrique : 54 pays en photos, visas selon votre passeport, météo, routes de la mémoire et agenda."
   }
 }

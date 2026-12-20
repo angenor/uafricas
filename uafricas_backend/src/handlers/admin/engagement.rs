@@ -36,8 +36,8 @@ pub const ACTIONS_INSTRUMENTEES: &[CatalogueAction] = &[
     (
         "contribution_validee",
         "Contribution validée par modération",
-        &["codimoi", "video", "bad_habit", "ideaforce"],
-        "admin/codimoi_admin, admin/vidafrica, admin/gouvernance",
+        &["codimoi", "video", "bad_habit", "ideaforce", "afripulse"],
+        "admin/codimoi_admin, admin/vidafrica, admin/gouvernance, afripulse",
     ),
     (
         "contribution_mise_en_avant",

@@ -481,5 +481,9 @@
     "present": "present",
     "personnalite": "Public figure",
     "titre_page": "{nom}, Public figure | AfricanS"
+  },
+  "afripulse": {
+    "titre_page": "Afripulse: travel in Africa | AfricanS",
+    "meta_description": "Travel in Africa: 54 countries in pictures, visas for your passport, weather, memory routes and events calendar."
   }
 }

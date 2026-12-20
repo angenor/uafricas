@@ -16,7 +16,7 @@ const RUBRIQUES: Array<{ chemin: string, priorite: number, frequence: string }> 
   { chemin: '/medias/tele', priorite: 0.8, frequence: 'daily' },
   { chemin: '/medias/radios', priorite: 0.7, frequence: 'daily' },
   { chemin: '/vidafrica', priorite: 0.7, frequence: 'weekly' },
-  { chemin: '/opportunite-afrique', priorite: 0.8, frequence: 'weekly' },
+  { chemin: '/afripulse', priorite: 0.8, frequence: 'weekly' },
   { chemin: '/evenements', priorite: 0.7, frequence: 'daily' },
   { chemin: '/evenements/videos', priorite: 0.7, frequence: 'daily' },
   { chemin: '/evenements/themes', priorite: 0.6, frequence: 'monthly' },

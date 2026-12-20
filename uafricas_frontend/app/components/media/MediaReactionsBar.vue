@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Réactions, commentaires et partages d'un contenu média (US3).
-// Modèle : opportunite-afrique/ReactionsBar.vue, enrichi des deux compteurs
+// Modèle : l'ancienne opportunite-afrique/ReactionsBar.vue (retirée le 20/12/2026), enrichi des deux compteurs
 // annexes : un contenu a plus d'affordances qu'un sous-objet afripulse.
 
 import { useMediaSocial, type TypeMedia, type TypeReaction } from '~/composables/useMediaSocial'
