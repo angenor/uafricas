@@ -95,4 +95,13 @@ raccorder('composants.js', [
   ['export { ICONES, accorder,', 'export { reglerBaseMedias, ICONES, accorder,'],
 ])
 
+// 4. La fiche montre trois personnalités, vivantes ou non (Senghor parmi elles), mais
+//    « Tout voir » ne comptait que les vivantes : « Personnalités 1 » sous trois
+//    visages. La liste des personnalités les prend toutes, les vivantes d'abord ;
+//    les figures historiques gardent en plus leur liste à elles (Racines).
+raccorder('Afripulse.vue', [
+  ['liste: f.gens.filter((g) => !passe(g)).map(vers(\'gens\'',
+    'liste: [...f.gens.filter((g) => !passe(g)), ...f.gens.filter(passe)].map(vers(\'gens\''],
+])
+
 console.log('Afripulse installé dans app/afripulse et public/afripulse.')

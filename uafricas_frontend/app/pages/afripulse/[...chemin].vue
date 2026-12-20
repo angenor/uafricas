@@ -7,6 +7,8 @@
 // `app/afripulse/services.js` (routes `/api/afripulse`, `handlers/afripulse.rs`).
 import Afripulse from '~/afripulse/Afripulse.vue'
 import { reglerBaseMedias } from '~/afripulse/composants.js'
+import { PAYS } from '~/afripulse/pays.js'
+import { chargerFichesAfripulse } from '~/utils/afripulseFiches'
 import { useUserStore } from '~/stores/user'
 
 // Une seule instance : les filtres et les brouillons restent quand on change de page.
@@ -23,6 +25,14 @@ const api = `${apiBase}/api`
 reglerBaseMedias(apiBase)
 
 const chemin = computed(() => [route.params.chemin || []].flat().join('/'))
+
+// Les fiches de la maquette sont un relevé du 16/12 : on y fond celles de la base
+// (`utils/afripulseFiches.ts`) avant le premier rendu, la maquette les lisant sans réactivité.
+const fichesPretes = ref(false)
+onMounted(async () => {
+  await chargerFichesAfripulse(api, PAYS)
+  fichesPretes.value = true
+})
 
 /** `null`, ou `{ prenom, nom, photo, admin }` ; `admin` ouvre la relecture. */
 const utilisateur = computed(() => {
@@ -63,6 +73,7 @@ useHead({
     <!-- La page lit l'écran et la mémoire du navigateur : elle s'affiche côté client. -->
     <ClientOnly>
       <Afripulse
+        v-if="fichesPretes"
         mode="api"
         :api="api"
         :utilisateur="utilisateur"
@@ -94,5 +105,11 @@ useHead({
   --orange: var(--color-af-orange);
   --indigo: var(--color-af-indigo);
   --haut-site: var(--spacing-af-barre);
+}
+/* Sur ordinateur, la maquette cale la page sur la hauteur de l'écran : sur un
+   écran très haut (moniteur vertical), cartes et photos s'étiraient en bandes.
+   Au-delà de 1 200 px, la page garde cette hauteur et le papier continue dessous. */
+@media (min-width: 1024px) and (min-height: 1300px) {
+  :root .afripulse { height: 1200px; }
 }
 </style>

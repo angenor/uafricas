@@ -8,6 +8,7 @@
 // auteur, dates, points, prix, début et fin : il ne croit jamais le navigateur.
 //
 //   GET    /api/afripulse                          public : ce qui est publié, prix
+//   GET    /api/afripulse/fiches                   public : lieux, plats, personnalités des fiches pays
 //   GET    /api/afripulse/moi                      membre ; `aRelire` pour l'équipe
 //   PUT    /api/afripulse/moi/{genre}/{valeur}     visites, reves, tampons, aimes, rappels
 //   DELETE /api/afripulse/moi/{genre}/{valeur}
@@ -369,6 +370,45 @@ pub async fn lire_public(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErr
         "promotions": promotions,
         "tarifs": lire_tarifs(pool).await?,
     })))
+}
+
+/// Lieux, plats et personnalités publiés des fiches pays, par code ISO2 en
+/// minuscules. La page les fond dans le relevé de la maquette
+/// (`app/utils/afripulseFiches.ts`) : une fiche corrigée au back-office y paraît.
+/// Seuls les lieux emblématiques : les adresses privées passent par les contributions.
+const SQL_FICHES: &str = r#"
+SELECT COALESCE(jsonb_object_agg(f.code, jsonb_build_object(
+  'sites', COALESCE((SELECT jsonb_agg(jsonb_build_object(
+      'nom', s.nom, 'texte', s.description, 'ville', COALESCE(NULLIF(btrim(s.ville), ''), NULLIF(btrim(s.village), '')),
+      'lat', s.latitude, 'lon', s.longitude, 'sousType', s.sous_type,
+      'photo', COALESCE(NULLIF(s.image_url, ''), s.images[1]), 'credit', s.credit_photo, 'source', s.source_photo_url,
+      'lien', s.site_web_url) ORDER BY s.created_at, s.nom)
+    FROM country_profile.site_touristique s
+    WHERE s.fiche_pays_id = f.id AND s.deleted_at IS NULL AND NOT s.suspendu AND s.categorie = 'emblematique'), '[]'::jsonb),
+  'plats', COALESCE((SELECT jsonb_agg(jsonb_build_object(
+      'nom', r.titre, 'texte', r.histoire, 'ou', r.territoires_consommation,
+      'ingredients', to_jsonb(r.ingredients), 'etapes', to_jsonb(r.etapes_preparation),
+      'photo', r.images[1], 'credit', r.credit_photo, 'source', r.source_photo_url) ORDER BY r.created_at, r.titre)
+    FROM country_profile.recette_culinaire r
+    WHERE r.fiche_pays_id = f.id AND r.deleted_at IS NULL AND NOT r.suspendu), '[]'::jsonb),
+  'gens', COALESCE((SELECT jsonb_agg(jsonb_build_object(
+      'nom', g.nom_complet, 'texte', g.biographie_courte, 'domaine', g.domaine,
+      'naissance', g.annee_naissance, 'deces', g.annee_deces,
+      'photo', g.portrait_url, 'credit', g.credit_photo, 'source', g.source_photo_url, 'lien', g.lien_reference) ORDER BY g.created_at, g.nom_complet)
+    FROM country_profile.personnalite_connue g
+    WHERE g.fiche_pays_id = f.id AND g.deleted_at IS NULL AND NOT g.suspendu), '[]'::jsonb)
+)), '{}'::jsonb)
+FROM (SELECT fp.id, lower(p.code_iso2) AS code
+      FROM country_profile.fiche_pays fp JOIN shared.pays p ON p.id = fp.pays_id
+      WHERE NOT COALESCE(fp.bloquee, FALSE) AND p.code_iso2 IS NOT NULL) f
+"#;
+
+/// GET /api/afripulse/fiches : public, gardé 5 minutes par le navigateur.
+pub async fn lire_fiches(pool: web::Data<PgPool>) -> Result<HttpResponse, ApiErreur> {
+    let fiches: Value = sqlx::query_scalar(SQL_FICHES).fetch_one(pool.get_ref()).await?;
+    Ok(HttpResponse::Ok()
+        .insert_header((actix_web::http::header::CACHE_CONTROL, "public, max-age=300"))
+        .json(ApiResponse { success: true, data: Some(fiches), error: None }))
 }
 
 /// GET /api/afripulse/moi : ce qui est à moi, quel que soit son statut ; pour

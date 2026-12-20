@@ -1276,6 +1276,7 @@ pub fn configurer_routes(cfg: &mut web::ServiceConfig) {
             .service(
                 web::scope("/afripulse")
                     .route("", web::get().to(afripulse::lire_public))
+                    .route("/fiches", web::get().to(afripulse::lire_fiches))
                     .route("/moi", web::get().to(afripulse::lire_moi))
                     .route("/moi/voyages", web::post().to(afripulse::garder_voyage))
                     .route("/moi/voyages/{id}", web::delete().to(afripulse::oublier_voyage))

@@ -835,7 +835,7 @@ export default {
       return [
         { id: 'sites', ajout: 'sites', nom: 'Lieux', illus: 'souvenirs', liste: f.sites.map(vers('sites', (x) => x.genre)) },
         { id: 'plats', ajout: 'plats', nom: 'Plats', illus: 'gastronomie', liste: f.plats.map(vers('plats', (x) => x.ou)) },
-        { id: 'gens', ajout: 'gens', nom: 'Personnalités', illus: 'famille', liste: f.gens.filter((g) => !passe(g)).map(vers('gens', (x) => x.genre)) },
+        { id: 'gens', ajout: 'gens', nom: 'Personnalités', illus: 'famille', liste: [...f.gens.filter((g) => !passe(g)), ...f.gens.filter(passe)].map(vers('gens', (x) => x.genre)) },
         { id: 'fetes', ajout: 'fetes', nom: 'Fêtes', illus: 'festival', liste: f.fetes.map(vers('fetes', (x) => x.quand || x.mois)) },
         { id: 'memoires', ajout: 'memoires', nom: 'Lieux de mémoire', court: 'Mémoire', illus: 'memoire', couleur: '#B5501B', liste: [...lieux.map((m) => ({ ...m, sous: m.geste, va: this.lienEtape(m) })), ...ajoutes.map(vers('memoires', (x) => x.ville))] },
         { id: 'savoirs', ajout: 'savoirs', nom: 'Savoir-faire ancestraux', court: 'Savoir-faire', illus: 'origines', couleur: '#187A18', liste: f.savoirs.map(vers('savoirs', (x) => x.genre)) },
