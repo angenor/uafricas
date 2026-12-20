@@ -312,6 +312,10 @@
 -- Afripulse, la nouvelle page : marques, voyages, contributions, avis, mises en avant.
 \ir schemas/77_afripulse.sql
 
+-- AfroLang : inventaire des langues (Glottolog), noms, pays, rattachement des salles.
+-- Lignes : seed manuel seeds/028_afrolang_inventaire.sql.
+\ir schemas/78_afrolang_inventaire.sql
+
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- FIN DU SCHÉMA

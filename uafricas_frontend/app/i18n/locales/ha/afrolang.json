@@ -148,6 +148,10 @@
     "trop_tentatives": "Ƙoƙari ya yi yawa, ku jira 'yan mintuna",
     "verification_code": "Kuskure yayin tabbatar da lambar"
   },
+  "espace": {
+    "meta_description": "Saurara, yi magana kuma ka isar da harsunan Afirka da na al'ummomin zuriyar Afirka: harsuna 2299, ɗaki ɗaya ga kowane harshe, ƙamus na kowa.",
+    "titre_page": "AfroLang: saurara, yi magana kuma ka isar da harsunan Afirka | AfricanS"
+  },
   "filtres": {
     "appliquer": "Aiwatar da matattara",
     "langues": "Harsuna",

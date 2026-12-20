@@ -148,6 +148,10 @@
     "trop_tentatives": "Ìgbìyànjú ti pọ̀ jù, ẹ jọ̀wọ́ ẹ dúró ìṣẹ́jú díẹ̀",
     "verification_code": "Àṣìṣe nígbà àyẹ̀wò kóòdù"
   },
+  "espace": {
+    "meta_description": "Gbọ́, sọ, kí o sì fi àwọn èdè Áfíríkà àti ti àwọn ọmọ Áfíríkà lókè òkun lé àwọn ìran tó ń bọ̀ lọ́wọ́: èdè 2299, yàrá kan fún èdè kọ̀ọ̀kan, ìwé atúmọ̀ èdè gbogbo ènìyàn.",
+    "titre_page": "AfroLang: gbọ́, sọ, kí o sì fi àwọn èdè Áfíríkà lé àwọn ìran tó ń bọ̀ lọ́wọ́ | AfricanS"
+  },
   "filtres": {
     "appliquer": "Lo àwọn àṣẹ́",
     "langues": "Àwọn èdè",

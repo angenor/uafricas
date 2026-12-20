@@ -481,5 +481,9 @@
     "present": "አሁን",
     "personnalite": "ታዋቂ ሰው",
     "titre_page": "{nom}፣ ታዋቂ ሰው | AfricanS"
+  },
+  "afripulse": {
+    "titre_page": "Afripulse፦ በአፍሪካ መጓዝ | AfricanS",
+    "meta_description": "በአፍሪካ መጓዝ፦ 54 አገሮች በፎቶ፣ እንደ ፓስፖርትዎ ቪዛ፣ የአየር ሁኔታ፣ የትውስታ መንገዶችና የዝግጅቶች መርሐ ግብር።"
   }
 }
